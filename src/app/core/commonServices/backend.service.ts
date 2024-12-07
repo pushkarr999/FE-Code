@@ -212,7 +212,7 @@ export class BackendService {
     headers = headers.append('Authorization', 'Bearer ' + accessToken);
     return this.http.post<{
       message: string;
-    }>(backendUrl + 'auth/register', data, {
+    }>(backendUrl + 'auth/v3/register', data, {
       headers,
       observe: 'response',
     });

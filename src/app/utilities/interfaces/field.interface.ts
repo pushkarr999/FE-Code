@@ -77,6 +77,7 @@ export default interface FieldInterface {
   valueType?: number;
   visible?: any;
   fIcon?: string;
+  invalid?: boolean;
   help?: string;
   fieldType?: string;
   rekey?: string;

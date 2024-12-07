@@ -16,13 +16,15 @@
     class="filterDiv"
     [ngClass]="{ modalSearchDiv: element.page_type == 'modal' }"
   >
+  <div class="searchIconDiv">
     <mat-icon
       class="searchIcon"
       svgIcon="searchBar"
       [ngClass]="{ modalSearchIcon: element.page_type == 'modal' }"
-    ></mat-icon>
-    <input
-      *ngIf="element.page_type != 'modal'"
+    ></mat-icon></div>
+    <div class="inputAndChip">
+    <input class="filterInputClass"
+      *ngIf="element.page_type != 'modal'&&(element.page_type!='modal'&&chips.length==0)"
       matInput
       [placeholder]="element.placeHolder || ''"
       [disabled]="isMagicModeEnabled"
@@ -30,6 +32,40 @@
       (keyup.enter)="search(element)"
       [matMenuTriggerFor]="inputMenu"
     />
+    <div class="chipClass">
+    <ng-container *ngFor="let chip of chips; let i = index">
+      <mat-chip-row *ngIf="chip.type=='value'"
+        class="chip-row"
+        [editable]="true"
+        [aria-description]="'press enter to edit ' + chip.name"
+        >
+        <!-- (removed)="removeChip(i)" -->
+        <span class="chip-name">{{ chip.name }}:</span>
+        <div class="inputDivClass">
+          <input
+            [(ngModel)]="chip.editableValue"
+            class="chip-input"
+            />
+            <!-- (input)="chipInput($event)" -->
+            <!-- (keyup)="backspaceCalled($event,i)" -->
+            <!-- (click)="stopPropogation($event)" -->
+        </div>
+        <mat-icon
+          class="crossClass"
+          [svgIcon]="'removeUC'"
+          matChipRemove
+          
+          ></mat-icon>
+          <!-- (click)="removeChip(i)" -->
+      </mat-chip-row>
+      
+      <!-- Add small chip between adjacent chips if not the last chip -->
+      <ng-container *ngIf="chip.type=='operator'">
+        <!-- (click)="toggleOperator(i)" -->
+        <mat-chip-row  class="small-chip" >{{chip.name}}</mat-chip-row>
+      </ng-container>
+    </ng-container>
+  </div>
     <input
       *ngIf="element.page_type == 'modal'"
       matInput
@@ -38,7 +74,8 @@
       [(ngModel)]="element.fValue"
       (keyup.enter)="search(element)"
     />
-
+  </div>
+  <div class="filterIconDiv">
     <mat-icon
       (menuOpened)="menuOpened()"
       (menuClosed)="menuClosed()"
@@ -49,10 +86,10 @@
       #filterIcon="matMenuTrigger"
     ></mat-icon>
     <span class="applied-filter" *ngIf="showFilterDot()"></span>
-  </div>
+  </div></div>
 </mat-form-field>
 
-<!-- Existing Filter Icon Menu -->
+<!-- Filter Icon Menu -->
 <mat-menu class="customMenu" #menu="matMenu" xPosition="before">
   <div class="loaderContainer" *ngIf="loading">
     <mat-icon
@@ -81,11 +118,12 @@
 >
   <div class="inputMenuContent">
     <!-- <textarea name="Pata nahi" (resize)="false" id="abc" cols="30" rows="10" (click)="stopPropagation($event)"></textarea> -->
-    <app-focused-search
-      (textTyped)="onTextTyped($event, menuTrigger, inputMenuDropdown)"
+    <app-focused-search 
+      (textTyped)="onTextTyped($event, menuTrigger, inputMenuDropdown)" (enterPressedEmit)="enterPressedInFocus($event,focusedSearchMenuTrigger)" [firstElement]="firstElement"
     ></app-focused-search>
   </div>
 </mat-menu>
+<p mat-button style="height:0px;width: 0px;visibility:hidden" [matMenuTriggerFor]="inputMenu" #focusedSearchMenuTrigger="matMenuTrigger" ></p>
 <!-- {{showDropdown}} -->
 <!-- [ngStyle]="dropdownPosition" -->
 
@@ -121,16 +159,16 @@
           class="looperButtons"
           (click)="optionButtonClicked(option)"
         >
-          Search in {{ option.name }}
+          Search in &nbsp;<b> {{ option.name }}</b>
         </button>
       </div>
       <button
         *ngIf="showSeeMore"
         mat-button
-        class="looperButtons"
+        class="looperButtons seemoreButton"
         (click)="seeMoreClicked($event)"
       >
-        See More
+        See More...
       </button>
     </div>
   </div>

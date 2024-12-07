@@ -312,6 +312,7 @@
         [(ngModel)]="label"
         [placeholder]="elementData.placeHolder || 'Enter Label'"
         [ngClass]="magicModeEnabled ? 'placeholder' : 'ucPlaceholder'"
+        autocomplete="off"
       />
       <div class="allButtons">
         <app-magic-button
@@ -409,6 +410,7 @@
           class="labelEdit"
           [(ngModel)]="labelEdit"
           [ngClass]="{ invalidLabel: invalidEditLabel }"
+        autocomplete="off"
         />
         <div class="label-wrapper">
           <label for="key-input">Key:</label>
@@ -419,6 +421,7 @@
           [(ngModel)]="keyEdit"
           [disabled]="valueType == 0"
           [ngClass]="{ invalidKey: invalidEditKey, disabled: valueType == 0 }"
+          autocomplete="off"
         />
       </div>
     </div>

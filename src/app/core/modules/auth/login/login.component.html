@@ -17,6 +17,7 @@
       class="remeberMe"
       [element]="rememberMeElement"
     ></app-auth-checkbox>
+
     <div class="forgotPasswordLink" (click)="navigate('/forgotPassword')">
       Forgot Password?
     </div>
@@ -33,4 +34,7 @@
     (click)="navigate('signInWithLink')"
     [element]="{ name: 'Sign in with mail', canEdit: true, type: 'flat' }"
   ></app-auth-button>
+  <div class="signUpLink" (click)="navigate('/signUp')">
+    Don’t have an account? Sign Up
+  </div>
 </div>

@@ -1,8 +1,10 @@
 import {
   Component,
   ElementRef,
+  EventEmitter,
   Input,
   OnInit,
+  Output,
   SimpleChange,
   ViewChild,
 } from '@angular/core';
@@ -30,6 +32,8 @@ export class CheckboxComponent implements ControlValueAccessor, OnInit {
 
   @Input() element!: FieldInterface;
   @Input() rowValue!: any;
+  @Input() tableInput!:any;
+  @Output() valueChange = new EventEmitter<any>();
   @Input() magicModeEnabled!: boolean;
   @Input() set fValue(value: any) {
     this.element.fValue = value;
@@ -47,6 +51,11 @@ export class CheckboxComponent implements ControlValueAccessor, OnInit {
       this.element.visibility,
       this.element,
     );
+
+    //if this is a table textbox then deep copy the reference of row
+    if (!!this.tableInput) {
+      this.element = structuredClone(this.element);
+    }
 
     //assigning default value for boolean type
     if (this.element.fType == 0 && this.element.fValue == null) {
@@ -106,16 +115,11 @@ export class CheckboxComponent implements ControlValueAccessor, OnInit {
   }
 
   ngAfterViewInit() {
-    if (
-      this.labelContent?.nativeElement?.scrollWidth >
-        this.labelContent?.nativeElement?.clientWidth ||
-      this.labelContent?.nativeElement?.scrollWidth >
-        this.labelContent?.nativeElement?.offsetWidth ||
-      this.labelContent?.nativeElement?.scrollWidth >
-        this.labelContent?.nativeElement?.offsetWidth
-    ) {
-      this.tooltipText = this.element.name;
-    } else {
+    if( this.labelContent?.nativeElement?.scrollWidth > this.labelContent?.nativeElement?.clientWidth ||
+      this.labelContent?.nativeElement?.scrollWidth >  this.labelContent?.nativeElement?.offsetWidth){
+      this.tooltipText = this.element.name
+    }
+    else{
       this.tooltipText = undefined;
     }
   }
@@ -199,7 +203,7 @@ export class CheckboxComponent implements ControlValueAccessor, OnInit {
 
   writeValue(input: any) {
     console.log('This is the input', input);
-
+    this.valueChange.emit({ value: input, key: this.element.key });
     if (this.element.fType == 0) {
       this.element.fValue = input;
     } else if (this.element.fType == 16) {

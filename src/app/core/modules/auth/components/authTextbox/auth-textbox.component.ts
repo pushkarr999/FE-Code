@@ -81,6 +81,7 @@ export class AuthTextboxComponent {
 
       this.textboxFormField.statusChanges.subscribe((status: any) => {
         this.element.status = status;
+        this.fieldStatus.emit(status);
         console.log('status..', status, this.newPassword);
       });
     }
@@ -93,6 +94,13 @@ export class AuthTextboxComponent {
   // getErrors(control: any, errorKey: string) {
   //   return control.controls[errorKey]?.errors?.customError;
   // }
+
+  changeVisibility() {
+    console.log('$changeVisibility ', this.element, this.hide);
+    if (this.element.canEdit) {
+      this.hide = !this.hide;
+    }
+  }
 
   equalValidator(control: AbstractControl): ValidationErrors | null {
     let valid = false;

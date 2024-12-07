@@ -44,6 +44,7 @@ export class DateTimePickerComponent implements ControlValueAccessor {
   timeElement: FieldInterface = {
     1240: {
       valRepresentation: 18,
+      visibility: 3,
     },
     canEdit: true,
     fValue: '',
@@ -75,7 +76,7 @@ export class DateTimePickerComponent implements ControlValueAccessor {
   ngOnInit() {
     console.log('initiallll', this.element);
     let dateIntermediate: any;
-    if (!this.element.fValue || this.element.fValue == null) {
+    if (!this.element?.fValue || this.element?.fValue == null) {
       this.formattedDateTime = '';
       console.log('Updated elementdtb', structuredClone(this.element));
     } else if (Math.abs(this.element.fValue) <= 86401) {

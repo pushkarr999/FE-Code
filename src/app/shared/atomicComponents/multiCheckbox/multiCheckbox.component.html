@@ -99,6 +99,7 @@
           [for]="child.key"
           class="checkboxLabel"
           [ngClass]="!child.canEdit ? 'disabled' : ''"
+          [customToolTip]="child.label!.length >= 25 ? child.label + '' : ''"
         >
           {{ child.label }}
         </label>

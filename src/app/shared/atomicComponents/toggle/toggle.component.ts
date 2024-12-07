@@ -1,7 +1,9 @@
 import {
   Component,
   ElementRef,
+  EventEmitter,
   Input,
+  Output,
   SimpleChanges,
   ViewChild,
 } from '@angular/core';
@@ -31,6 +33,8 @@ export class ToggleComponent implements ControlValueAccessor {
   @Input() magicModeEnabled!: boolean;
   @Input() hideLabel!: boolean;
   @Input() isInsideForm = false;
+  @Input() tableInput!: any;
+  @Output() valueChange = new EventEmitter<any>();
 
   @ViewChild('labelContent') labelContent!: ElementRef;
   tooltipText: any = '';
@@ -47,17 +51,23 @@ export class ToggleComponent implements ControlValueAccessor {
     //   console.log('yesse', this.element.label);
     // }
 
+    //if this is a table textbox then deep copy the reference of row
+    if (this.tableInput != undefined) {
+      this.element = structuredClone(this.element);
+        
+      this.element.fValue = structuredClone(this.tableInput)
+    }
+
     //!WHAT WAS THIS USED FOR
     let toggleValue = this.commonService.getCanvasState(
       this.element.key as string,
     );
-    console.log('$toggle element ', this.element.fValue);
-    if (!isNotPresent(toggleValue)) {
+    if (!isNotPresent(toggleValue) && this.tableInput == undefined) {
       this.element.fValue = toggleValue;
     }
 
     //Set the value of caption label
-    if (this.element['1240'] && !!this.element['1240'].visibility) {
+    if (this.element['1240'] && !!this.element['1240'].visibility && this.tableInput == undefined) {
       const visibility = this.element['1240'].visibility;
       const valueOptions = this.element.valueOptions || [
         { key: true, label: 'True' },
@@ -95,11 +105,17 @@ export class ToggleComponent implements ControlValueAccessor {
 
   ngOnChanges(changes: SimpleChanges) {
     console.log('$TOGGLE CHANGES', changes, this.element);
-    this.element.fValue = this.element.fValue;
+    
+    if (changes['tableInput'] != undefined) {
+      this.element.fValue = changes['tableInput'].currentValue;      
+    }else{
+      this.element.fValue = this.element.fValue;
+    }
   }
+  
   valueChanged(value: boolean) {
     this.element.fValue = value;
-
+    this.valueChange.emit({ value: value, key: this.element.key });
     //This is for caption label
     if (this.element['1240'] && !!this.element['1240'].visibility) {
       const visibility = this.element['1240'].visibility;
@@ -125,7 +141,11 @@ export class ToggleComponent implements ControlValueAccessor {
   }
 
   writeValue(input: any) {
-    this.element.fValue = input;
+    if (this.tableInput != undefined) {
+      this.element.fValue = structuredClone(this.tableInput);      
+    }else{
+      this.element.fValue = input;
+    }
     if (this.element['1240'] && !!this.element['1240'].visibility) {
       const visibility = this.element['1240'].visibility;
       const valueOptions = this.element.valueOptions || [

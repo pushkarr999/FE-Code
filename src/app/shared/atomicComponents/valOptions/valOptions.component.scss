@@ -339,6 +339,9 @@
   font-family: Poppins;
   font-weight: 400;
   line-height: 130%;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  overflow: hidden;
 }
 
 .ucLabelText {

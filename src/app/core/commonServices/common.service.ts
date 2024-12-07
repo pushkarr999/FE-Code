@@ -69,6 +69,7 @@ export class CommonService {
     fields: {},
     fieldViews: {},
   };
+  modalFields:{[key:string]:string}= {};
 
   canvasStates: { [key: string]: boolean } = {};
 
@@ -528,6 +529,7 @@ export class CommonService {
     searchText: string;
     query: string;
     groupBy: string;
+    parameters?:any[]
   }) {
     this.applyFilterListener.next(value);
   }

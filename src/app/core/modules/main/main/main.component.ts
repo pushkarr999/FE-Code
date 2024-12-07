@@ -850,8 +850,14 @@ export class MainComponent {
     this.isLoading = true;
     this.backendService.readv4(data).subscribe(
       (result: any) => {
-        console.log('!! response from read', result);
+        console.log('!! response from read for navbarPolicy', result);
         this.isLoading = false;
+
+        const navbarFields=result.result.fields
+        const modalFields={};
+        navbarFields.forEach((field:FieldInterface) => {})
+        
+        
         // ! softCode this later
         this.navbarPolicy['header'] = structuredClone(
           this.viewMap.header,

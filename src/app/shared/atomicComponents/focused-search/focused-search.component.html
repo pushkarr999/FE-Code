@@ -1,4 +1,4 @@
-<div class="containerDiv">
+<div class="containerDiv" >
   <div class="searchIconDiv">
     <mat-icon [svgIcon]="'search'" class="searchIcon"></mat-icon>
   </div>
@@ -30,48 +30,59 @@
         </textarea>
     </div>  -->
 
-  <mat-form-field class="matFormClass">
-    <div class="textAreaDiv">
-      <mat-chip-grid #chipGrid aria-label="Chips for search" class="chipList">
-        <!-- Iterate over chips array -->
-        <mat-chip-row
-          class="chip-row"
-          *ngFor="let chip of chips; let i = index"
-          [editable]="true"
-          (removed)="removeChip(i)"
-          [aria-description]="'press enter to edit ' + chip.name"
-        >
-          <!-- (edited)="editChip(chip, $event)" -->
-          <span class="chip-name">{{ chip.name }}:</span>
-          <div class="inputDivClass">
-            <input
-              [(ngModel)]="chip.editableValue"
-              (click)="stopPropogation($event)"
-              class="chip-input"
-            />
-          </div>
-          <mat-icon
-            class="crossClass"
-            matChipRemove
-            [svgIcon]="'removeUC'"
-          ></mat-icon>
-        </mat-chip-row>
-
-        <!-- Input for adding new chips -->
-        <input
-          [placeholder]="chips.length > 0 ? '' : 'Search'"
-          class="inputClass"
-          [matChipInputFor]="chipGrid"
-          [matChipInputSeparatorKeyCodes]="separatorKeysCodes"
-          [matChipInputAddOnBlur]="addOnBlur"
-          [(ngModel)]="fValue"
-          (click)="stopPropogation($event)"
-          (input)="onInput($event)"
-        />
-        <!-- (matChipInputTokenEnd)="addChip($event)" -->
-      </mat-chip-grid>
-    </div>
-  </mat-form-field>
+    <mat-form-field class="matFormClass" (click)="containerClicked($event)">
+      <div class="textAreaDiv">
+        <mat-chip-grid #chipGrid aria-label="Chips for search" class="chipList">
+          <!-- Iterate over chips array -->
+          <ng-container *ngFor="let chip of chips; let i = index">
+            <mat-chip-row *ngIf="chip.type=='value'"
+              class="chip-row"
+              [editable]="true"
+              [aria-description]="'press enter to edit ' + chip.name"
+              >
+              <!-- (removed)="removeChip(i)" -->
+              <span class="chip-name">{{ chip.name }}:</span>
+              <div class="inputDivClass">
+                <input
+                  [(ngModel)]="chip.editableValue"
+                  (input)="chipInput($event)"
+                  class="chip-input"
+                  (click)="stopPropogation($event)"
+                  (keyup)="backspaceCalled($event,i)"
+                />
+              </div>
+              <mat-icon
+                class="crossClass"
+                [svgIcon]="'removeUC'"
+                matChipRemove
+                (click)="removeChip(i)"
+                
+              ></mat-icon>
+            </mat-chip-row>
+            
+            <!-- Add small chip between adjacent chips if not the last chip -->
+            <ng-container *ngIf="chip.type=='operator'">
+              <mat-chip-row  class="small-chip" (click)="toggleOperator(i)">{{chip.name}}</mat-chip-row>
+            </ng-container>
+          </ng-container>
+    
+          <!-- Input for adding new chips -->
+          <input #inputElement
+            [placeholder]="chips.length > 0 ? '' : 'Search'"
+            class="inputClass"
+            [matChipInputFor]="chipGrid"
+            [matChipInputSeparatorKeyCodes]="separatorKeysCodes"
+            [matChipInputAddOnBlur]="addOnBlur"
+            [(ngModel)]="fValue"
+            (click)="stopPropogation($event)"
+            (input)="onInput($event)"
+            (keyup.enter)="enterPressed($event)"
+            autofocus="true"
+          />
+        </mat-chip-grid>
+      </div>
+    </mat-form-field>
+    
 
   <div class="filterButtonDiv">
     <mat-icon [svgIcon]="'searchbar_filter'" class="filterIcon"></mat-icon>

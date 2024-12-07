@@ -34,7 +34,7 @@ import {
 import FieldInterface from 'src/app/utilities/interfaces/field.interface';
 import ViewMapInterface from 'src/app/utilities/interfaces/viewMap.interface';
 import { SearchSeeMoreComponent } from '../search-see-more/search-see-more.component';
-
+import { FocusedSearchComponent } from '../focused-search/focused-search.component';
 @Component({
   selector: 'app-filter',
   templateUrl: './filter.component.html',
@@ -56,6 +56,8 @@ export class FilterComponent {
   @ViewChild('filterIcon') filterIcon!: MatMenuTrigger;
   @ViewChild('menu') filterMenu!: MatMenuTrigger;
   @ViewChild('inputMenuDropdown', { static: true }) inputMenuDropdown!: MatMenu;
+  @ViewChild('focusedSearch', { static: true }) focusedSearch!: MatMenu;
+  // @ViewChild('focusedSearch') focusedSearch!:FocusedSearchComponent
   @Input() element: FieldInterface & { page_type: string } = {
     valRepresentation: 10,
     page_type: '',
@@ -312,11 +314,17 @@ export class FilterComponent {
   filter!: IFilter;
   noDataFound = false;
   opened = false;
+  chips:any[] = [];
   apiCalled = false;
   showDropdown = false; // Controls visibility of the dropdown
   dropdownPosition = {}; // Dropdown position dynamically
   options: { name: string; key: string }[] = []; // Options for the dropdown
-
+  firstElement!:any
+  enterPressedInFocus(event:any[],trigger:any){
+    console.log("Enter pressed in focus",event)
+    trigger.closeMenu()
+    this.chips=event
+  }
   onTextTyped(event: string, trigger: any, menu: MatMenu): void {
     console.log(
       'Something is being typed in focused-search',
@@ -388,10 +396,11 @@ export class FilterComponent {
       },
     };
     this.backendService.readv4(data).subscribe((result) => {
+      this.firstElement=result.result.data.listTable[0]
       console.log(
         'Logging result for deropdown read',
         result,
-        result.result.data.paginator,
+        result.result.data.paginator,this.firstElement
       );
       this.apiData = result;
       if (result.result.data.paginator > 6) {
@@ -422,7 +431,7 @@ export class FilterComponent {
     console.log('on init of filter');
     if (!this.apiCalled && this.element.page_type != 'modal') {
       setTimeout(() => {
-        this.callReadForDropdown();
+        // this.callReadForDropdown();
       }, 300);
       // this.callReadForDropdown()
     }
@@ -446,6 +455,7 @@ export class FilterComponent {
         if (params['tabId'] == undefined) {
           this.route.navigateByUrl('noPageFound');
         }
+        this.callReadForDropdown()
       },
     );
 
@@ -660,12 +670,19 @@ export class FilterComponent {
       this.commonService.setResourceModalSearchListener(this.searchText);
     } else {
       this.commonService.updateApplyFilterListener({
+        // filterAndGroupBy: this.savedFilter?.filterAndGroupBy || [],
+        // completeQuery: this.savedFilter?.completeQuery || '',
+        // saved_section: this.savedFilter?.saved_section || '',
+        // searchText: this.searchText,
+        // query: this.savedFilter?.query || '',
+        // groupBy: this.savedFilter?.groupBy || '',
         filterAndGroupBy: this.savedFilter?.filterAndGroupBy || [],
         completeQuery: this.savedFilter?.completeQuery || '',
         saved_section: this.savedFilter?.saved_section || '',
         searchText: this.searchText,
         query: this.savedFilter?.query || '',
         groupBy: this.savedFilter?.groupBy || '',
+        parameters:this.chips||[]
       });
     }
   }

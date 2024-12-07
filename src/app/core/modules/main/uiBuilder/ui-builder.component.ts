@@ -78,7 +78,8 @@ export class UiBuilderComponent {
   @Input() tabContainer: boolean = false;
   @Input() resourceId: string = '';
   @Input() canvasId: string = '';
-
+  //signifies it inside magic modal
+  @Input() inMagicModal: boolean = false;
   //signifies if it is inside table card
   @Input() isInsideTableCard: boolean = false;
 
@@ -437,17 +438,18 @@ export class UiBuilderComponent {
                 checkTabExists = true;
               }
             }
-
+            
             if (checkTabExists) {
               this.grid.opts.acceptWidgets = false;
             } else {
               this.isTabDragged = true;
               this.uiBuilderGrid = document.getElementById(
                 this.element && this.element.key
-                  ? this.element.key
-                  : this.viewMapId,
-              );
-              newClassStyles = ALLOWED_PLACEHOLDER;
+                ? this.element.key
+                : this.viewMapId,
+                );
+                newClassStyles = ALLOWED_PLACEHOLDER;
+                console.log("This is the check tab exists",this.uiBuilderGrid);
             }
           } else {
             newClassStyles = ALLOWED_PLACEHOLDER;
@@ -687,7 +689,7 @@ export class UiBuilderComponent {
         if (typeof element['isMagicEnabled'] == 'boolean') {
           console.log('Magic mode is called in ui builder ', element);
           this.magicModeEnabled = element['isMagicEnabled'];
-          if (this.magicModeEnabled) {
+          if (this.magicModeEnabled  && !this.inMagicModal) {
             this.gridstackEventListeners();
           } else {
             this.gridstackBlockEventListeners();
@@ -1057,7 +1059,7 @@ export class UiBuilderComponent {
   }
 
   gridstackBlockEventListeners() {
-    if (!this.magicModeEnabled && this.grid) {
+    if (!this.magicModeEnabled && this.grid ) {
       console.log('Blocking events');
       this.grid.setStatic(true);
       this.grid.opts.disableDrag = true;
@@ -1146,7 +1148,7 @@ export class UiBuilderComponent {
             if (this.uiBuilderGrid) {
               this.renderer.removeStyle(this.uiBuilderGrid, 'border');
             }
-            console.log('Cleared event handlers');
+            console.log('Cleared event handlers', this.uiBuilderGrid);
           }
 
           //delete dropped widget
@@ -1181,6 +1183,12 @@ export class UiBuilderComponent {
             view = match[1];
           }
 
+          console.log("We need to add tab",
+          !!UI_BUILDER_FIELDS[dropId] &&
+            Array.isArray(UI_BUILDER_FIELDS[dropId]) &&
+            UI_BUILDER_FIELDS[dropId].includes(id) &&
+            view == 'detail', view, UI_BUILDER_FIELDS, dropId, id);
+          
           // return;
           //for nav view
           if (fieldId && fieldVIewId && view == 'navbar') {
@@ -1263,6 +1271,8 @@ export class UiBuilderComponent {
             UI_BUILDER_FIELDS[dropId].includes(id) &&
             view == 'detail'
           ) {
+            console.log("We need to add tab");
+            
             //Add Widget
             if (id == '1' && dropId == 'components') {
               console.log('Add This Tab');
@@ -2510,7 +2520,7 @@ export class UiBuilderComponent {
       this.commonService.callCta(item);
     }
 
-    if (!isNotPresent(item.cta) && !this.magicModeEnabled) {
+    if (!isNotPresent(item.cta) && (!this.magicModeEnabled || this.inMagicModal)) {
       this.commonService.callCta(item);
     }
   }

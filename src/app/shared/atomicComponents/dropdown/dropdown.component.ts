@@ -57,6 +57,9 @@ export class DropdownComponent
   @Input() resourceId: string = '';
   @Output() selectEmitter: EventEmitter<any> = new EventEmitter();
 
+  @Input() tableInput!: any;
+  @Output() valueChange = new EventEmitter<any>();
+
   @ViewChild('labelContent') labelContent!: ElementRef;
   tooltipText: any = '';
 
@@ -93,6 +96,9 @@ export class DropdownComponent
     );
     this.isDropdownValueArray = this.checkDropdownValueisArray();
 
+    if (!!this.tableInput) {
+      this.element = structuredClone(this.element);
+    }
     //setting fvalue count, isMultiple and dropdownApiLimit depeding on ftype
     if (
       (Array.isArray(this.element.fValue) || this.element.fValue == null) &&

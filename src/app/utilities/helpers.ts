@@ -704,7 +704,7 @@ export const evaluateEditCondtions = (field: FieldInterface, data: any) => {
     );
     const functionExpression = evaluateFunction(
       field.edit.condition.expr,
-      newData,
+      newData, {}
     );
     // console.log('EVALUATING edit CONDITION', functionExpression, newData);
 
@@ -743,7 +743,7 @@ export const evaluateVisibleCondtions = (
     console.log('EVALUATING visible CONDITIONss data ', newData);
     const functionExpression = evaluateFunction(
       field.visible.condition.expr,
-      newData,
+      newData, {}
     );
     console.log(
       'EVALUATING visible CONDITIONss',
@@ -760,9 +760,9 @@ export const evaluateVisibleCondtions = (
   return field;
 };
 
-export function evaluateFunction(func: any, data: any) {
+export function evaluateFunction(func: any, data: any, fields: any) {
   try {
-    const newData = new Function(`return ${func}`)()(data);
+    const newData = new Function(`return ${func}`)()(data, fields);
     return newData;
   } catch (error) {
     console.log('Error in evaluate function ', error);
@@ -1911,7 +1911,8 @@ export function showAPIStatus(data: any, result: string, api?: string): any {
       api == 'login' ||
       api == 'forgotPassword' ||
       api == 'register' ||
-      api == 'mail'
+      api == 'mail' ||
+      api == 'sendMail'
     ) {
       msg.data.title = 'Error';
     } else {
@@ -2276,7 +2277,7 @@ export function expressionEvalution(
 
         const resultEdit = evaluateFunction(
           matchedPolicy.edit.condition.expr,
-          editDependentData,
+          editDependentData, {}
         );
         // console.log('Expression evaluation editResult ', resultEdit);
         matchedPolicy.canEdit = resultEdit;
@@ -2299,7 +2300,7 @@ export function expressionEvalution(
 
         const resultVisible = evaluateFunction(
           matchedPolicy.visible.condition.expr,
-          visibleDependentData,
+          visibleDependentData, {}
         );
         matchedPolicy['1240'].visible.isVisible = resultVisible;
         matchedPolicy.isVisible = resultVisible;
@@ -2355,12 +2356,14 @@ export function getDependentFieldDataByFieldView(
   dependentFields: Array<string>,
 ) {
   let result: any = {};
+  let policy: any = {}
 
   function traverseFields(fields: { [_id: string]: FieldInterface }) {
     for (const fieldId in fields) {
       const field = fields[fieldId];
 
       if (dependentFields.includes(field.fieldviews_id as string)) {
+        policy[field.key as string] = field;
         result[field.key as string] = field.fValue; //!changing mapping from _id to key to maintain readability in function
       }
 
@@ -2374,7 +2377,7 @@ export function getDependentFieldDataByFieldView(
   if (gridsterPolicy['body']) traverseFields(gridsterPolicy['body']);
   if (gridsterPolicy['footer']) traverseFields(gridsterPolicy['header']);
 
-  return result;
+  return [result, policy];
 }
 
 export function parseTypeSelectionAndM2MField(
@@ -3553,11 +3556,12 @@ export function applyAffectedv2(
           let reCalculate = false;
           const dependentFields = aff.dependentFields;
           if (dependentFields.length != 0) {
-            const dependentFieldData = getDependentFieldDataByFieldView(
+            const [dependentFieldData, dependentField] = getDependentFieldDataByFieldView(
               policy,
               dependentFields,
             );
-            const exprReturn = evaluateFunction(aff.expr, dependentFieldData);
+            
+            const exprReturn = evaluateFunction(aff.expr, dependentFieldData, dependentField);
             console.log('Data is here of affectee exprReturn ', exprReturn);
             for (let expr in exprReturn) {
               if (!fieldDef.access_view) {

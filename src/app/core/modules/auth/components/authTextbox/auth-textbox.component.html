@@ -32,7 +32,7 @@
       *ngIf="element.prefixIcon"
       matSuffix
       [svgIcon]="element.prefixIcon"
-      (click)="hide = !hide"
+      (click)="changeVisibility()"
     ></mat-icon>
     <mat-error class="matError">{{ element.error }}</mat-error>
 
@@ -65,7 +65,7 @@
       *ngIf="element.type == 'password'"
       matSuffix
       [svgIcon]="hide ? 'visibilityOff' : 'visibilityOn'"
-      (click)="hide = !hide"
+      (click)="changeVisibility()"
     ></mat-icon>
     <mat-error
       *ngIf="textboxFormField.errors && !textboxFormField.errors['customError']"

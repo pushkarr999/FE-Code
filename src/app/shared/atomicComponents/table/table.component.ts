@@ -1091,7 +1091,7 @@ export class TableComponent implements OnChanges, AfterViewInit {
             }
           }
         }
-        this.element.fValue.forEach((value: any, index: number) => {
+        this.element.fValue?.forEach((value: any, index: number) => {
           this.element.fValue[index] = flattenObject2(value);
           // !dangerous hardcode for checkbox in table
           this.element.fValue[index]['check'] = false;
@@ -2853,12 +2853,14 @@ export class TableComponent implements OnChanges, AfterViewInit {
 
   //listens to changes in table and sets to fValue
   setProperty(event: any, index: number) {
+    console.log("setting this property",event,index);
+    
     let fValue = this.element.fValue;
     let value = event.value;
     let key = event.key;
     if (fValue && fValue.length > 0) {
       let row = fValue[index];
-      if (row && row[key]) {
+      if (row && row[key] != undefined) {
         row[key] = value;
       }
     }

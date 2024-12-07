@@ -132,6 +132,7 @@
       (input)="validateAM($event); validateInput('meridian', $event)"
       (click)="focusInput($event)"
       (keydown)="backSpace('meridian', $event)"
+      [disabled]="magicModeEnabled || !element.canEdit"
       autocomplete="off"
     />
   </mat-form-field>

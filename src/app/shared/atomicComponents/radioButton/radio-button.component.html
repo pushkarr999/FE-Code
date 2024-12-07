@@ -105,7 +105,10 @@
             [value]="option.key"
             [disabled]="magicModeEnabled || !element.canEdit"
             *ngFor="let option of element.valueOptions"
-            >{{ option.label }}</mat-radio-button
+            [customToolTip]="option.label!.length >= 25 ? option.label + '' : ''"
+            >
+            {{ option.label }}
+            </mat-radio-button
           >
         </div>
       </mat-radio-group>

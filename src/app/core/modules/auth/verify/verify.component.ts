@@ -135,6 +135,18 @@ export class VerifyComponent implements OnInit {
             .then(() => {
               this.router.navigateByUrl(link);
             });
+        } else if (type == 'register') {
+          this.commonService.setAuthDetail({
+            // email: result.body.result.email,
+            type: 'register',
+            ...result.body.result,
+          });
+          link = 'register';
+          this.router
+            .navigateByUrl('/loader', { skipLocationChange: true })
+            .then(() => {
+              this.router.navigateByUrl(link);
+            });
         } else {
           const orgs = result.body.result.orgs;
           console.log('Orgs length', orgs.length, orgs);

@@ -7,12 +7,14 @@ export const ONE_SECS_IN_MS = 1000;
 export const LINK_EXPIRY_TIME = 900000;
 export const EMAIL_PATTERN =
   '^[a-zA-Z]{1,}[.+_-]{0,1}[a-zA-Z0-9]{1,}@[a-zA-Z]{1,}[.+_-]{1}[a-zA-Z]{2,}[.+_-]{0,1}[a-zA-Z]{0,3}$';
-export const NAME_PATTERN = '^[a-zA-z ]{3,25}$';
+export const NAME_PATTERN = '^[a-zA-z]{1}[a-zA-z ]{2,24}$';
 export const ORG_PATTERN = '^[a-zA-Z0-9. ]{3,25}$';
 export const COUNTRY_CODE_PATTERN = '^[+]([0-9]{1,3}-)?([0-9]{1,4})$';
 // export const MOBILE_NUM_PATTERN = '^[1-9]{1}[0-9]{6,11}$';
-export const MOBILE_NUM_PATTERN = '^[1-9]{1}[0-9]{9}$';
+export const MOBILE_NUM_PATTERN = '^\\d{10}$';
 
+export const PASSWORD_PATTERN =
+  '^(?=.*[a-z])(?=.*[A-Z])(?=.*\\d)(?=.*[@$!%*?&])[A-Za-z\\d@$!%*?&]{8,12}$';
 export const VIEW_MAP_TYPE: EnumInterface = {
   0: 'NAVBAR',
   1: 'LIST',
@@ -430,6 +432,14 @@ export const FIELDVIEW_PROPERTIES = [
   '1240.valRepresentation',
   '1440.valRepresentation',
   '2000.valRepresentation',
+  '900.editRepresentation',
+  '1240.editRepresentation',
+  '1440.editRepresentation',
+  '2000.editRepresentation',
+  '900.readRepresentation',
+  '1240.readRepresentation',
+  '1440.readRepresentation',
+  '2000.readRepresentation',
   '900.layout',
   '1240.layout',
   '1440.layout',
@@ -1211,7 +1221,7 @@ export const GROUPBY_FIELDS: DataInterface = {
 
 //! GIVE THE ID IN THE ARRAY AND NOT THE TYPE
 export const ADD_SIDEBAR_PER_VIEW: DataInterface = {
-  list: [[], ['15'], [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 16, 17, 18]],
+  list: [[], ['0', '1', '2', '3', '4', '5', '6', '7', '8', '9', '15', '16', '17', '18'], [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 16, 17, 18]],
   detail: [
     ['0', '1', '4', '5'],
     ['0', '1', '2', '3', '4', '5', '6', '7', '8', '9', '15', '16', '17', '18'],

@@ -340,6 +340,7 @@ export class FormBuilderComponent implements OnInit, OnChanges {
       this.numberOfChilds = 0;
     }
     this.magicModeEnabled = this.commonService.getMagicMode();
+  
     ////console.log('Received this element', this.element);
     this.activatedRoute.queryParams.subscribe((params) => {
       if (params['collection'] != undefined) {
@@ -2089,9 +2090,9 @@ export class FormBuilderComponent implements OnInit, OnChanges {
 
   selectItem(item: any, event?: any): void {
     // function called when clicked on element in magic mode.
-    //console.log('Calling Set ', item, this.magicModeEnabled);
+    console.log('Calling Set ', item, this.magicModeEnabled);
     if (event != undefined) event.stopPropagation();
-    if (this.magicModeEnabled) {
+    if (this.magicModeEnabled ) {
       if (item !== undefined)
         this.commonService.setSelectedElement({
           key: item,
@@ -2940,6 +2941,13 @@ export class FormBuilderComponent implements OnInit, OnChanges {
   onRefresh() {
     //console.log('Inside onrefresh');
     // this.commonService.changePage(0);
+    if (
+      this.magicModeEnabled ||
+      this.resourceId == 'addRecord' ||
+      this.resourceId == 'addResource'
+    ) {
+      return;
+    }
     const fieldKeys: any = {};
     Object.keys(this.gridsterPolicy).forEach((gridKey: string) => {
       console.log(

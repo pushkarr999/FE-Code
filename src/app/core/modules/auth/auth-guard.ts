@@ -39,7 +39,12 @@ export class AuthGuard implements CanActivate {
     }
     console.log('TOKEN IN auth guard: ', token, rememberMe, url);
 
-    const authUrls = ['/login', '/signInWithLink', '/forgotPassword'];
+    const authUrls = [
+      '/login',
+      '/signInWithLink',
+      '/forgotPassword',
+      '/signUp',
+    ];
 
     if (url == '/') {
       if (token == undefined) {
@@ -95,6 +100,18 @@ export class AuthGuard implements CanActivate {
       }
     } else if (url.includes('/changePassword')) {
       if (this.commonService.getUserVerified()) {
+        return true;
+      } else {
+        if (token == undefined) {
+          this.commonService.resetAuthDetail();
+          this.router.navigate(['/login']);
+        } else {
+          return false;
+        }
+      }
+    } else if (url.includes('/register')) {
+      console.log('$registration ', this.commonService.getAuthDetail());
+      if (this.commonService.getAuthDetail()) {
         return true;
       } else {
         if (token == undefined) {

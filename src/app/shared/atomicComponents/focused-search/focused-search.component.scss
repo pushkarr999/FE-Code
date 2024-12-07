@@ -13,6 +13,7 @@
   width: 100%;
   display: flex;
   justify-content: center;
+  // cursor: text;
   overflow: hidden;
   position: relative; /* Contain absolutely positioned elements */
 }
@@ -65,6 +66,7 @@
   // position: absolute;
   top: 8px; /* Adjust this based on the space above the textarea */
   left: 8px;
+  max-height: 100px;
   width: 100%; /* To ensure chips do not overflow */
   // z-index: 1; /* Ensure chips are on top of the textarea */
 }
@@ -96,9 +98,13 @@
   background: transparent;
   font-size: 12px;
   padding: 4px 6px;
-  width: 100px; /* Adjust the width of the input inside the chip */
+  width: auto;
+  min-width: 40px; /* minimum width */
+  max-width: 100%;  /* maximum width */
   color: #495057;
+  white-space: nowrap; /* Ensures text doesn't wrap */
 }
+
 .chip-input:focus-visible {
   border: none;
   outline: none;
@@ -126,6 +132,7 @@
   align-items: center;
   display: flex;
   background: white;
+  width: auto;
 }
 .spanDivClass {
   height: 100%;
@@ -154,6 +161,7 @@
 .matFormClass {
   width: 100%;
   height: 100%;
+  cursor:text
 }
 ::ng-deep .matFormClass .mat-mdc-form-field-infix {
   padding: 4px 0 0 0 !important;
@@ -180,10 +188,29 @@
 }
 .inputClass {
   font-size: 12px !important;
+  // height: 0 !important;
 }
 .inputClass::placeholder {
   color: #adb5bd !important;
 }
 .chip-row {
   border: 1px solid #adb5bd !important;
+  background: #DEE2E6 !important;
+  height: 24px;
+}
+::ng-deep .matFormClass .mat-mdc-form-field-subscript-wrapper{
+  height: 0;
+}
+::ng-deep .matFormClass .mat-mdc-form-field-flex{
+  height:90px !important;
+}
+::ng-deep .chipList .mdc-evolution-chip-set__chips{
+  display: flex;
+  align-items: center;
+  margin-top: 12px;
+}
+.small-chip{
+  border-radius: 12px;
+    width: 24px;
+    height: 24px;
 }

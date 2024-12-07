@@ -16,7 +16,56 @@
   right: 0px !important;
   left: auto !important;
 }
+.chip-row {
+  border: 1px solid #adb5bd !important;
+  background: #DEE2E6 !important;
+  height: 22px;
+  margin-right: 4px;
+}
+.chip-name {
+  margin-right: 8px;
+  // font-weight: bold;
+  color: #212529;
+  font-size: 12px;
+  margin-left: 8px;
+}
+.chip-input {
+  border: none;
+  background: transparent;
+  font-size: 12px;
+  padding: 4px 6px;
+  width: auto;
+  min-width: 40px; /* minimum width */
+  max-width: 100%;  /* maximum width */
+  color: #495057;
+  white-space: nowrap; /* Ensures text doesn't wrap */
+}
 
+.chip-input:focus-visible {
+  border: none;
+  outline: none;
+}
+.crossClass {
+  background: white;
+  border-top-right-radius: 16px;
+  border-bottom-right-radius: 16px;
+}
+.small-chip{
+  border-radius: 12px;
+    width: 24px;
+    height: 24px;
+    margin-right: 4px;
+}
+.inputDivClass {
+  height: 100%;
+  align-items: center;
+  display: flex;
+  background: white;
+  width: auto;
+}
+.seemoreButton{
+  color:#326ee9 !important
+}
 .filterBox {
   ::ng-deep .mdc-text-field--outlined {
     --mdc-outlined-text-field-focus-outline-color: var(
@@ -57,11 +106,11 @@
 }
 .filterDiv {
   display: flex;
-  width: 15rem;
+  width: 100%;
   height: 2rem;
   align-items: center;
   width: 100%;
-  margin-left: 1rem;
+  // margin-left: 1rem;
   justify-content: center;
 }
 
@@ -72,16 +121,19 @@
 
 .filterIconMenu {
   height: 1rem;
-  margin-inline-start: 1.5rem;
-  margin-inline-end: 1rem;
+  // margin-inline-start: 1.5rem;
+  // margin-inline-end: 1rem;
   cursor: pointer;
-  width: 2.5rem;
-  padding: 2px;
+  width: 100%;
+  // padding: 2px;
 }
 
 .filterIconMenu:hover {
   background-color: var(--textbox-background-hover-color);
   border-radius: 4px;
+}
+.filterIconDiv{
+  width:7%
 }
 
 .filterIconMenu:active {
@@ -163,6 +215,24 @@
   width: 254px !important;
   overflow-x: hidden;
 }
+.inputAndChip{
+  width: 82%;
+  height: 100%;
+  // padding-top: 3px;
+}
+.filterInputClass{
+  height: 86% !important;
+    padding: 0% !important;
+}
+::ng-deep .filterInputClass.mdc-text-field--no-label:not(.mdc-text-field--textarea){
+  padding-top: 0px !important;
+}
+.searchIconDiv{
+  display: flex;
+  // align-items: center;
+  justify-content:center;
+  width: 7%;
+}
 .custom-dropdown {
   position: absolute;
   z-index: 1000; /* Ensure it appears above other components */
@@ -184,7 +254,7 @@
   border: none;
   background: none;
   font-size: 12px !important;
-  color: #6c757d !important;
+  color: #6c757d ;
 }
 //this is for mat menu
 .customMenu ::ng-deep .mat-mdc-menu-content {
@@ -287,7 +357,15 @@
     background-color: #ead7c3;
   }
 }
-
+.chipClass{
+  display: flex;
+    height: 100%;
+    overflow: auto;
+    overflow-y: hidden;
+    padding-top: 4px;
+}.chipClass::-webkit-scrollbar{
+  display:none
+}
 .fontClass {
   font-size: var(--filter-font-size);
   font-weight: var(--filter-font-weight);
@@ -418,10 +496,10 @@
     cursor: auto;
     width: 1.5rem;
     height: 1.25rem;
-    padding-right: 0.75rem;
+    // padding-right: 0.75rem;
   }
   ::ng-deep .mat-mdc-form-field-input-control {
-    margin-top: 3px;
+    // margin-top: 3px;
   }
 }
 

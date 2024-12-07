@@ -53,7 +53,7 @@ export class ContainerComponent {
   @Input() gridKey!: string;
   @Input() tableData!: { [key: string]: any };
   @Input() gridFieldKey!: string;
-
+  @Input() inMagicModal: boolean = false;
   child: { [key: string]: FieldInterface } = {};
   magicModeEnabled!: boolean;
   VAL_REPRESENTATION: EnumInterface = VAL_REPRESENTATION;
@@ -111,7 +111,7 @@ export class ContainerComponent {
     private renderer: Renderer2,
     private activatedRoute: ActivatedRoute,
     private dialog: MatDialog,
-  ) {}
+  ) { }
 
   private eventHandlers = new Map<
     HTMLElement,
@@ -512,8 +512,8 @@ export class ContainerComponent {
           id,
           obj.element.id,
           CONTAINER_FIELDS[obj.element.id] == true ||
-            (typeof CONTAINER_FIELDS[obj.element.id] == 'object' &&
-              CONTAINER_FIELDS[obj.element.id].includes(id)),
+          (typeof CONTAINER_FIELDS[obj.element.id] == 'object' &&
+            CONTAINER_FIELDS[obj.element.id].includes(id)),
         );
         const newClassName = 'grid-stack-placeholder';
         let newClassStyles = '';
@@ -1244,8 +1244,7 @@ export class ContainerComponent {
           //dbConfig of actual table will be collection of related field
           let fieldData: any = [
             {
-              valueType: 8,
-              relation: {},
+              valueType: 3,
               dbConfig: {
                 source: result.object['dbConfig.source'].key,
                 idex: false,
@@ -1253,7 +1252,7 @@ export class ContainerComponent {
               },
             },
             {
-              fType: 110,
+              fType: 8,
               valueType: 3,
               relation: {},
               dbConfig: {
@@ -1269,6 +1268,7 @@ export class ContainerComponent {
             fieldData[1]['typeId'] = [this.viewMapType, '00000000'];
           else fieldData[1]['typeId'] = ['00000000'];
 
+          //one to many
           if (result.buttonId == '6') {
             const relations = {
               source: result.object['dbConfig.source'].key,
@@ -1276,18 +1276,19 @@ export class ContainerComponent {
               projectionKey: 'name',
               localKey: '_id',
             };
-            fieldData[0] = { ...fieldData[0], relation: relations, fType: 6 };
+            fieldData[0] = { ...fieldData[0], fType: 100 };
 
-            //!THIS WE HAVE TO CONFIRM
             fieldData[1] = { ...fieldData[1], relation: relations, fType: 6 };
-          } else if (result.buttonId == '8') {
+          }
+          //many to many 
+          else if (result.buttonId == '8') {
             const relations = {
               source: result.object.key,
               queryKey: '_id',
               projectionKey: 'name',
             };
             fieldData[0].dbConfig.source = result.object.key;
-            fieldData[0] = { ...fieldData[0], relation: relations, fType: 8 };
+            fieldData[0] = { ...fieldData[0], fType: 100 };
 
             //!THIS WE HAVE TO CONFIRM
             fieldData[1] = {
@@ -1317,6 +1318,7 @@ export class ContainerComponent {
       let fieldData: any = [
         {
           valueType: 8,
+          fType: 19,
           relation: {},
           dbConfig: {
             source: this.collection,
@@ -1395,7 +1397,7 @@ export class ContainerComponent {
       apiResult.forEach((data: any) => {
         if (data.data) {
           //this is a table
-          if (data.data.valueType == 8) {
+          if (data.data.fType == 100) {
             tableField = data.data;
             let viewObject = {
               '1240': {
@@ -1419,7 +1421,7 @@ export class ContainerComponent {
               name: data.data._id,
               view: viewObject,
             });
-          } else if (data.data.valueType == 3 || data.data.valueType == 4) {
+          } else if (data.data.fType != 100) {
             tableCardField = data.data;
             let viewObject = {
               '1240': {

@@ -773,7 +773,7 @@ export class WidgetRendererComponent implements AfterViewInit, OnDestroy {
 
       this.gridHeader.column(12, 'none');
 
-      this.gridInitialized = true;
+      // this.gridInitialized = true;
       // this.renderer.setStyle(
       //   element,
       //   'background-size',
@@ -828,8 +828,7 @@ export class WidgetRendererComponent implements AfterViewInit, OnDestroy {
       // this.grid.disable()
 
       this.gridBody.column(12, 'none');
-
-      this.gridInitialized = true;
+      
       // this.renderer.setStyle(
       //   element,
       //   'background-size',
@@ -842,6 +841,8 @@ export class WidgetRendererComponent implements AfterViewInit, OnDestroy {
       // // if (this.magicModeEnabled && !this.listeningGridEvents) {
       // //   setTimeout(() => {
       this.gridstackBodyEventListeners();
+      this.gridInitialized = true;
+
       // // }, 1500);
       // // }
       // // this.applyCustomColumnStyles(60);
