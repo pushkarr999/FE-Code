@@ -173,7 +173,20 @@ export class CommonService {
   private reCalulateContainer = new Subject();
 
   otherViewMapsHashmap: any = {};
+magicModalData:any = '';
+  setNavbarFields(fields:any){
+    this.modalFields=fields;
+  }
+  getNavbarFields(){
+    return this.modalFields;
+  }
 
+  setMagicModalData(collection:any){
+    this.magicModalData=collection;
+  }
+  getMagicModalData(){
+    return this.magicModalData;
+  }
   setOtherViewMaps(viewMaps: any) {
     this.otherViewMapsHashmap = viewMaps;
   }
@@ -480,8 +493,8 @@ export class CommonService {
   getWidgetDataListener() {
     return this.widgetDataListener.asObservable();
   }
-  setDataForChip(data: any) {
-    this.chipDataListener.next(data);
+  setDataForChip(data: any,pointer:any) {
+    this.chipDataListener.next({data,pointer});
   }
   getDataForChip() {
     return this.chipDataListener.asObservable();

@@ -22,16 +22,9 @@
       svgIcon="searchBar"
       [ngClass]="{ modalSearchIcon: element.page_type == 'modal' }"
     ></mat-icon></div>
-    <div class="inputAndChip">
-    <input class="filterInputClass"
-      *ngIf="element.page_type != 'modal'&&(element.page_type!='modal'&&chips.length==0)"
-      matInput
-      [placeholder]="element.placeHolder || ''"
-      [disabled]="isMagicModeEnabled"
-      [(ngModel)]="element.fValue"
-      (keyup.enter)="search(element)"
-      [matMenuTriggerFor]="inputMenu"
-    />
+    <div class="inputAndChip" [matMenuTriggerFor]="inputMenu" >
+    
+      <!-- [(ngModel)]="element.fValue" -->
     <div class="chipClass">
     <ng-container *ngFor="let chip of chips; let i = index">
       <mat-chip-row *ngIf="chip.type=='value'"
@@ -42,10 +35,10 @@
         <!-- (removed)="removeChip(i)" -->
         <span class="chip-name">{{ chip.name }}:</span>
         <div class="inputDivClass">
-          <input
-            [(ngModel)]="chip.editableValue"
+          <!-- [(ngModel)]="chip.editableValue" -->
+          <div
             class="chip-input"
-            />
+            >{{chip.editableValue}}</div>
             <!-- (input)="chipInput($event)" -->
             <!-- (keyup)="backspaceCalled($event,i)" -->
             <!-- (click)="stopPropogation($event)" -->
@@ -65,6 +58,15 @@
         <mat-chip-row  class="small-chip" >{{chip.name}}</mat-chip-row>
       </ng-container>
     </ng-container>
+    <input class="filterInputClass"
+      *ngIf="element.page_type != 'modal'"
+      matInput
+      [ngClass]="element.page_type != 'modal'&&(element.page_type!='modal'&&chips.length==0)?'filterInputClass':'filterInputDisabled'"
+      [placeholder]="element.placeHolder || ''"
+      [disabled]="isMagicModeEnabled"
+      (keyup.enter)="search(element)"
+      [matMenuTriggerFor]="inputMenu"
+      />
   </div>
     <input
       *ngIf="element.page_type == 'modal'"
@@ -158,8 +160,9 @@
           mat-button
           class="looperButtons"
           (click)="optionButtonClicked(option)"
-        >
-          Search in &nbsp;<b> {{ option.name }}</b>
+        ><div *ngIf="event!='$pointer$'">
+          Search in &nbsp;<b> {{ option.name }}</b></div>
+          <div *ngIf="event=='$pointer$'">{{option.name}}</div>
         </button>
       </div>
       <button

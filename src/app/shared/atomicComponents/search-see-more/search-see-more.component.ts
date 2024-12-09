@@ -372,7 +372,7 @@ export class SearchSeeMoreComponent {
     const qParams = this.activatedRoute.snapshot.queryParams;
 
     if (this.singleSelectedID.length > 0) {
-      this.commonService.setDataForChip(this.singleSelectedElement);
+      this.commonService.setDataForChip(this.singleSelectedElement,[]);
       //   if(!this.isRelationalModal){
       //     if (!this.data['isFieldList'] && this.data['type'] != 'addRelation') {
       //       addBtn['cta'] = {

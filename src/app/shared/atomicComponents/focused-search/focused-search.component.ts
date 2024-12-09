@@ -12,6 +12,7 @@ import {
 } from '@angular/core';
 import { Subscription } from 'rxjs';
 import { CommonService } from 'src/app/core/commonServices/common.service';
+import { isNotPresent } from 'src/app/utilities/helpers';
 
 @Component({
   selector: 'app-focused-search',
@@ -21,6 +22,7 @@ import { CommonService } from 'src/app/core/commonServices/common.service';
 export class FocusedSearchComponent implements OnInit, OnDestroy {
   fValue: string = ''; // User input
   @Input() firstElement!:object
+  index:number = 0;
   chips: {
     id: string;
     name: string;
@@ -42,12 +44,21 @@ export class FocusedSearchComponent implements OnInit, OnDestroy {
 
   ngOnInit() {
    
+    if (this.inputElement) {
+      this.inputElement.nativeElement.focus();
+    }
     this.getChipDataSubscription = this.commonService
     .getDataForChip()
     .subscribe((data: any) => {
       console.log('Receiving data from service:', data);
-     
-      this.addChip(data);
+     if(!isNotPresent(data.data.key)) {
+      console.log("Adding chip",data.data);
+      
+      this.addChip(data.data);}
+      else if(isNotPresent(data.data.key)&&!isNotPresent(data.pointer.key)) {
+        console.log("Adding chip - changing option",data.pointer,this.chips,this.index);
+        this.changeNameInChip(data.pointer,this.index)
+      }
     });
     
   }
@@ -105,10 +116,18 @@ export class FocusedSearchComponent implements OnInit, OnDestroy {
 
   }
   
-  onInput(event: Event): void {
-    const input = (event.target as HTMLTextAreaElement).value.trim();
-    console.log("Input value for onInput",typeof input) 
-    this.textTyped.emit(input); 
+  onInput(event: Event,chip?:any,index?:any): void {
+    console.log("onInput checks",event,chip,index)
+    if (event instanceof InputEvent) {
+      // Handle InputEvent logic
+      const input = (event.target as HTMLInputElement).value.trim();
+      console.log("InputEvent value for onInput:", input);
+      this.textTyped.emit(input);
+    } else if (event instanceof PointerEvent) {
+      // Handle PointerEvent logic
+      console.log("PointerEvent triggered on onInput");
+      this.textTyped.emit("$pointer$")
+      this.index=index }
   }
 
  
@@ -116,7 +135,20 @@ export class FocusedSearchComponent implements OnInit, OnDestroy {
     event.stopPropagation();
   }
 
- 
+  changeNameInChip(data:Partial<typeof this.chips[0]>,index:number) {
+    if(data){
+      if (index >= 0 && index < this.chips.length) {
+        // Update only matching keys
+        this.chips[index] = {
+          ...this.chips[index], // Preserve existing keys
+          ...data         // Update with matching keys from newContent
+        };
+        console.log(`Updated chip at index ${index}:`, this.chips[index]);
+      } else {
+        console.warn(`Index ${index} is out of bounds for the chips array.`);
+      }
+    }
+  }
   addChip(data: any) {
     if (data) {
       
@@ -155,6 +187,7 @@ export class FocusedSearchComponent implements OnInit, OnDestroy {
   toggleOperator(index: number) {
     if (this.chips[index] && this.chips[index].type === 'operator') {
       this.chips[index].name = this.chips[index].name === '||' ? '&' : '||';
+      this.chips[index].key=this.chips[index].key === 'or'?'and':'or'
     }
   }
   

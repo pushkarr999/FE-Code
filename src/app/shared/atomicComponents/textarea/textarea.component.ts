@@ -41,11 +41,11 @@ export class TextareaComponent implements ControlValueAccessor {
     private dialog: MatDialog,
     private commonService: CommonService,
     private router: Router,
-  ) {}
+  ) { }
   @Input() magicModeEnabled: boolean = false;
   @Input() element!: FieldInterface;
   @Input() selectedElement!: any;
-
+  @Input() inMagicModal: boolean = false;
   @ViewChild('labelContent') labelContent!: ElementRef;
   tooltipText: any = '';
 
@@ -85,14 +85,14 @@ export class TextareaComponent implements ControlValueAccessor {
   }
 
   openExpressionBuilder() {
-    if (this.magicModeEnabled) {
+    if (this.magicModeEnabled && !this.inMagicModal ) {
       this.dialogRef = this.dialog.open(MagicExpressionBuilderComponent, {
         height: '80%', // 55rem
         width: '79%', // 35rem
         panelClass: 'custom-panel-class',
         data: { element: this.selectedElement },
       }) as any;
-    } else if (!this.magicModeEnabled) {
+    } else if (!this.magicModeEnabled ||this.inMagicModal) {
       this.dialogRef = this.dialog.open(MagicExpressionBuilderComponent, {
         height: '79.53%', // 55rem
         width: '79.1%', // 35rem
@@ -102,7 +102,7 @@ export class TextareaComponent implements ControlValueAccessor {
     }
   }
   openCodeEditor() {
-    if (this.magicModeEnabled) {
+    if (this.magicModeEnabled && !this.inMagicModal) {
       this.dialogRef = this.dialog.open(PopupComponent, {
         height: '55rem', // 55rem
         width: '35rem', // 35rem
@@ -126,7 +126,7 @@ export class TextareaComponent implements ControlValueAccessor {
           // toBeUpdated: this.selectedElement['1240.theme'],
         },
       });
-    } else if (!this.magicModeEnabled) {
+    } else if ((!this.magicModeEnabled ||this.inMagicModal)) {
       this.dialogRef = this.dialog.open(PopupComponent, {
         height: '44.18rem', // 55rem
         width: '49rem', // 35rem
@@ -415,7 +415,7 @@ export class TextareaComponent implements ControlValueAccessor {
   openModal() {
     console.log('Modal opened');
 
-    if (!this.magicModeEnabled) {
+    if (!this.magicModeEnabled || this.inMagicModal) {
       this.newDataSubscription = this.commonService
         .getCodeUpdate()
         .subscribe((newCode: any) => {
@@ -653,7 +653,7 @@ export class TextareaComponent implements ControlValueAccessor {
       if (
         typeof this.element.fValue == 'object' &&
         this.element['1240'].valRepresentation ===
-          REV_VAL_REPRESENTATION['CODE_EDITOR']
+        REV_VAL_REPRESENTATION['CODE_EDITOR']
       ) {
         this.getModel = JSON.stringify(this.element.fValue, null, 2);
       } else {
@@ -701,14 +701,14 @@ export class TextareaComponent implements ControlValueAccessor {
   registerOnChange(onChange: any) {
     this.onChange = onChange;
   }
-  registerOnTouched(onTouched: any) {}
+  registerOnTouched(onTouched: any) { }
 
   ngAfterViewInit() {
     if (
       this.labelContent?.nativeElement?.scrollWidth >
-        this.labelContent?.nativeElement?.clientWidth ||
+      this.labelContent?.nativeElement?.clientWidth ||
       this.labelContent?.nativeElement?.scrollWidth >
-        this.labelContent?.nativeElement?.offsetWidth
+      this.labelContent?.nativeElement?.offsetWidth
     ) {
       this.tooltipText = this.element.name;
     } else {

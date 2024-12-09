@@ -135,7 +135,7 @@ export class ContainerComponent {
         animate: false,
         handle: '.drag',
         staticGrid: false,
-        disableDrag: this.magicModeEnabled ? false : true,
+        disableDrag: (this.magicModeEnabled && !this.inMagicModal)? false : true,
         disableResize: true,
         cellHeight: 24,
         minRow: 6,
@@ -225,7 +225,7 @@ export class ContainerComponent {
         // this.updateGridItems();
         console.log('Magic Mode has been toggled');
 
-        if (this.magicModeEnabled) {
+        if (this.magicModeEnabled && !this.inMagicModal) {
           this.gridstackEventListeners();
         } else {
           this.gridstackBlockEventListeners();
@@ -2209,7 +2209,7 @@ export class ContainerComponent {
   //this function emits selected element (used in magic mode for selecting an element)
   selectItem(item: any, event: any): void {
     event.stopPropagation();
-    if (this.magicModeEnabled) {
+    if (this.magicModeEnabled &&!this.inMagicModal) {
       if (item !== undefined)
         this.commonService.setSelectedElement({
           key: item,

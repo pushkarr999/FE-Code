@@ -41,7 +41,7 @@
               [aria-description]="'press enter to edit ' + chip.name"
               >
               <!-- (removed)="removeChip(i)" -->
-              <span class="chip-name">{{ chip.name }}:</span>
+              <span class="chip-name" (click)="onInput($event,chip,i)">{{ chip.name }}:</span>
               <div class="inputDivClass">
                 <input
                   [(ngModel)]="chip.editableValue"
@@ -77,7 +77,7 @@
             (click)="stopPropogation($event)"
             (input)="onInput($event)"
             (keyup.enter)="enterPressed($event)"
-            autofocus="true"
+            autofocus
           />
         </mat-chip-grid>
       </div>

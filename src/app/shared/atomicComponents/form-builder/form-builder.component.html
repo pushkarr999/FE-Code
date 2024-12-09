@@ -7,15 +7,15 @@
         *ngIf="!isLoading"
         [ngStyle]="{
           cursor:
-            magicModeEnabled ||
+            (magicModeEnabled ||
             resourceId == 'addRecord' ||
-            resourceId == 'addResource'
+            resourceId == 'addResource') && !inMagicModal
               ? 'not-allowed'
               : 'pointer',
           stroke:
-            magicModeEnabled ||
+          (  magicModeEnabled ||
             resourceId == 'addRecord' ||
-            resourceId == 'addResource'
+            resourceId == 'addResource') && !inMagicModal
               ? '#DEE2E6'
               : '#6C757D',
         }"
@@ -32,15 +32,15 @@
       <mat-icon
         [ngStyle]="{
           cursor:
-            magicModeEnabled ||
+            (magicModeEnabled ||
             resourceId == 'addRecord' ||
-            resourceId == 'addResource'
+            resourceId == 'addResource')&& !inMagicModal
               ? 'not-allowed'
               : 'pointer',
           stroke:
-            magicModeEnabled ||
+        (    magicModeEnabled ||
             resourceId == 'addRecord' ||
-            resourceId == 'addResource'
+            resourceId == 'addResource')&& !inMagicModal
               ? '#DEE2E6'
               : '#6C757D',
         }"
@@ -118,6 +118,7 @@
           >
             <app-toggle
               [formControlName]="item.key"
+              [inMagicModal]="inMagicModal"
               *ngIf="
                 item.key &&
                 item['1240'].valRepresentation &&
@@ -163,6 +164,7 @@
               [element]="item"
               [magicModeEnabled]="magicModeEnabled"
               [formControlName]="item.key"
+              [inMagicModal]="inMagicModal"
               *ngIf="
                 item.key &&
                 ((magicModeEnabled && !item.isVisible) || item.isVisible) &&
@@ -175,6 +177,7 @@
               [element]="item"
               [magicModeEnabled]="magicModeEnabled"
               [formControlName]="item.key"
+              [inMagicModal]="inMagicModal"
               *ngIf="
                 item.key &&
                 ((magicModeEnabled && !item.isVisible) || item.isVisible) &&
@@ -188,6 +191,7 @@
               [element]="item"
               [magicModeEnabled]="magicModeEnabled"
               [formControlName]="item.key"
+              [inMagicModal]="inMagicModal"
               *ngIf="
                 item.key &&
                 ((magicModeEnabled && !item.isVisible) || item.isVisible) &&
@@ -200,6 +204,7 @@
             <app-textarea
               [formControlName]="item.key"
               [magicModeEnabled]="magicModeEnabled"
+              [inMagicModal]="inMagicModal"
               *ngIf="
                 item['1240'].key !== undefined &&
                 item['1240'].valRepresentation !== undefined &&
@@ -213,6 +218,7 @@
             <app-theme-dropdown
               [formControlName]="item.key"
               [element]="item"
+              [inMagicModal]="inMagicModal"
               *ngIf="
                 item.key &&
                 item['1240'].valRepresentation &&
@@ -226,6 +232,7 @@
               [formControlName]="item.key"
               [element]="item"
               [magicModeEnabled]="magicModeEnabled"
+              [inMagicModal]="inMagicModal"
               (selectEmitter)="dropDownSelectionChanged($event, item.key)"
               *ngIf="
                 item.key &&
@@ -243,6 +250,7 @@
               [formControlName]="item.key"
               [element]="item"
               [magicModeEnabled]="magicModeEnabled"
+              [inMagicModal]="inMagicModal"
               (selectEmitter)="dropDownSelectionChanged($event, item.key)"
               *ngIf="
                 (item.key &&
@@ -263,6 +271,7 @@
               [magicModeEnabled]="magicModeEnabled"
               [element]="item"
               [fValue]="item.fValue"
+              [inMagicModal]="inMagicModal"
               *ngIf="
                 item.key &&
                 item['1240'].valRepresentation &&
@@ -275,6 +284,7 @@
               [formControlName]="item.key"
               [magicModeEnabled]="magicModeEnabled"
               [element]="item"
+              [inMagicModal]="inMagicModal"
               *ngIf="
                 item.key &&
                 item['1240'].valRepresentation &&
@@ -295,12 +305,14 @@
               [menuTrigger]="menuTrigger"
               [formControlName]="item.key"
               [parent]="'formBuilder'"
+              [inMagicModal]="inMagicModal"
             >
             </app-time-dropdown>
             <app-radio-button
               [formControlName]="item.key"
               [magicModeEnabled]="magicModeEnabled"
               [element]="item"
+              [inMagicModal]="inMagicModal"
               *ngIf="
                 item.key &&
                 item['1240'].valRepresentation &&
@@ -313,6 +325,7 @@
               [formControlName]="item.key"
               [magicModeEnabled]="magicModeEnabled"
               [element]="item"
+              [inMagicModal]="inMagicModal"
               *ngIf="
                 item.key &&
                 item['1240'].valRepresentation &&
@@ -331,6 +344,7 @@
               "
               [item]="item['1240']"
               [element]="item"
+              [inMagicModal]="inMagicModal"
             ></app-label-text>
 
             <app-icon
@@ -341,12 +355,14 @@
                 VAL_REPRESENTATION[item['1240'].valRepresentation] == 'ICON'
               "
               [element]="item['1240']"
+              [inMagicModal]="inMagicModal"
             ></app-icon>
 
             <app-button
               [element]="item"
               [formControlName]="item.key"
               (submitEmitter)="onSubmit(item)"
+              [inMagicModal]="inMagicModal"
               *ngIf="
                 item.key &&
                 item['1240'].valRepresentation &&
@@ -360,6 +376,7 @@
               [element]="item"
               [magicModeEnabled]="magicModeEnabled"
               [formControlName]="item.key"
+              [inMagicModal]="inMagicModal"
               *ngIf="
                 item.key &&
                 item['1240'].valRepresentation &&
@@ -373,6 +390,7 @@
               [magicModeEnabled]="magicModeEnabled"
               [formControlName]="item.key"
               [fValue]="item.fValue"
+              [inMagicModal]="inMagicModal"
               *ngIf="
                 item.key &&
                 item['1240'].valRepresentation &&
@@ -383,6 +401,7 @@
             ></app-date-picker>
             <app-textarea
               [formControlName]="item.key"
+              [inMagicModal]="inMagicModal"
               *ngIf="
                 ((magicModeEnabled && !item.isVisible) ||
                   !item.hidden ||
@@ -401,6 +420,7 @@
               [magicModeEnabled]="magicModeEnabled"
               [formControlName]="item.key"
               [fValue]="item.fValue"
+              [inMagicModal]="inMagicModal"
               *ngIf="
                 item.key &&
                 item['1240'].valRepresentation &&
@@ -414,6 +434,7 @@
               [element]="item"
               [formControlName]="item.key"
               [magicModeEnabled]="magicModeEnabled"
+              [inMagicModal]="inMagicModal"
               *ngIf="
                 item.key &&
                 item['1240'].valRepresentation &&
@@ -464,6 +485,7 @@
               [element]="item"
               [formControlName]="item.key"
               [selectedElement]="item"
+              [inMagicModal]="inMagicModal"
               (dataEmitted)="onDataEmitted($event)"
             ></app-label-button>
           </div>

@@ -854,9 +854,14 @@ export class MainComponent {
         this.isLoading = false;
 
         const navbarFields=result.result.fields
-        const modalFields={};
-        navbarFields.forEach((field:FieldInterface) => {})
-        
+        const modalFields:any={};
+        navbarFields.forEach((field:FieldInterface) => {
+          if(field.fType==12){
+            modalFields[field.key+'']=field._id
+          }
+        })
+        console.log('$modalFields', modalFields );
+        this.commonService.setNavbarFields(modalFields)
         
         // ! softCode this later
         this.navbarPolicy['header'] = structuredClone(

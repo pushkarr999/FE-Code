@@ -23,7 +23,7 @@
       "
       #labelContent
       [customToolTip]="tooltipText != undefined ? tooltipText : ''"
-      [ngClass]="{ 'disabled-label': !element.canEdit || magicModeEnabled }"
+      [ngClass]="{ 'disabled-label': !element.canEdit || (magicModeEnabled &&!inMagicModal) }"
       >{{ element.name }}</label
     >
     <span
@@ -77,7 +77,7 @@
     appearance="outline"
     class="dropDownInputField"
     [ngClass]="{
-      disabled: !element.canEdit || magicModeEnabled,
+      disabled: !element.canEdit || (magicModeEnabled && !inMagicModal),
       maxWidth:
         element &&
         ((element[1240] &&
@@ -96,7 +96,7 @@
         panelClass="userConsoleDropdown"
         #select="matSelect"
         #dropdown
-        [disabled]="!element.canEdit || magicModeEnabled || isEditable()"
+        [disabled]="!element.canEdit || (magicModeEnabled && !inMagicModal) || isEditable()"
         [(ngModel)]="dropdownValue"
         (opened)="callAPI(element)"
         (closed)="onClose()"

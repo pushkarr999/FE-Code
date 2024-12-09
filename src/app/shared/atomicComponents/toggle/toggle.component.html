@@ -87,7 +87,7 @@
       type="checkbox"
       [(ngModel)]="element.fValue"
       (ngModelChange)="valueChanged($event)"
-      [disabled]="!element.canEdit || magicModeEnabled"
+      [disabled]="!element.canEdit || (magicModeEnabled && !inMagicModal)"
     />
     <span
       class="slider"

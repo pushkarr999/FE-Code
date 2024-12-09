@@ -144,7 +144,7 @@ export class DetailViewComponent implements OnInit, OnDestroy {
   getTriggerGetViewMapSubscription!: Subscription;
   commonViewMapSubscription!: Subscription;
   gridstackOptions: GridStackOptions = {
-    staticGrid: true,
+    staticGrid: false,
     animate: false,
     handle: '.drag',
     disableDrag: false,
@@ -165,7 +165,7 @@ export class DetailViewComponent implements OnInit, OnDestroy {
     },
   };
   gridstackBodyOptions: GridStackOptions = {
-    staticGrid: true,
+    staticGrid: false,
     animate: false,
     handle: '.drag',
     disableDrag: false,

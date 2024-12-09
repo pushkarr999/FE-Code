@@ -51,6 +51,7 @@ export class DropdownComponent
   ) {}
   @Input() element: FieldInterface = {};
   @Input() magicModeEnabled!: boolean;
+  @Input() inMagicModal: boolean=false
   @Input() isLoading: boolean = false;
   VISIBILITY_ENUM = VISIBILITY_ENUM;
   @Input() isIcon: boolean = false;

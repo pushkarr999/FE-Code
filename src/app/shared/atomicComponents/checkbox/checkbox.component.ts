@@ -38,7 +38,7 @@ export class CheckboxComponent implements ControlValueAccessor, OnInit {
   @Input() set fValue(value: any) {
     this.element.fValue = value;
   }
-
+  @Input() inMagicModal: boolean=false;
   VISIBILITY_ENUM = VISIBILITY_ENUM;
   captionLabel: string = '';
   selectedCheckBoxes: any = {};

@@ -22,7 +22,6 @@ export class ChipsComponent implements OnChanges {
   @Input() tableInput!: any;
   @Output() chipRemoved = new EventEmitter<string>();
   @Output() valueChange = new EventEmitter<any>();
-  
   @ViewChild('labelContent') labelContent!: ElementRef;
   tooltipText: any = '';
 

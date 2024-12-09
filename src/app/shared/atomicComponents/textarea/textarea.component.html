@@ -1,6 +1,6 @@
 <div
   class="textareaContainer"
-  [ngClass]="{ invisibleField: magicModeEnabled && !element.isVisible }"
+  [ngClass]="{ invisibleField: (magicModeEnabled && !inMagicModal) && !element.isVisible }"
 >
   <div
     class="labelAndIcon"
@@ -87,7 +87,7 @@
       matInput
       class="textArea"
       (input)="inputChanges($event)"
-      [disabled]="magicModeEnabled || !element.canEdit"
+      [disabled]="(magicModeEnabled && !inMagicModal) || !element.canEdit"
       [placeholder]="element.placeHolder || ''"
       [(ngModel)]="element.fValue"
       >{{ element.fValue }}</textarea
@@ -105,7 +105,7 @@
       "
       matInput
       class="textArea"
-      [disabled]="magicModeEnabled || !element.canEdit"
+      [disabled]="(magicModeEnabled && !inMagicModal) || !element.canEdit"
       (click)="openModal()"
       (input)="inputChanges($event)"
       [placeholder]="element.placeHolder + ''"
@@ -121,7 +121,7 @@
       (keydown.enter)="convertToChip($event)"
       [placeholder]="element.placeHolder || ''"
       class="textArea"
-      [disabled]="magicModeEnabled || !element.canEdit"
+      [disabled]="(magicModeEnabled&& !inMagicModal) || !element.canEdit"
       >{{ element.fValue }}</textarea
     >
   </mat-form-field>
@@ -138,9 +138,9 @@
     "
     [svgIcon]="'fullscreen'"
     [ngStyle]="{
-      fill: magicModeEnabled || !element.canEdit ? '#D9D9D9' : '#adb5bd',
+      fill: (magicModeEnabled&& !inMagicModal) || !element.canEdit ? '#D9D9D9' : '#adb5bd',
     }"
-    (click)="openModal()"
+    (click)="element.canEdit? openModal() : {}"
   ></mat-icon>
   <!-- [svgIcon]="element.fIcon" -->
 </div>

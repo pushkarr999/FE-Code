@@ -114,7 +114,7 @@ export class MagicModalComponent {
     public dialogRef: MatDialogRef<MagicModalComponent>,
     @Inject(MAT_DIALOG_DATA) public data: any,
     private cdr: ChangeDetectorRef,
-  ) {}
+  ) { }
 
   ngOnInit() {
     console.log('Magic modal data is here ', this.data);
@@ -159,6 +159,15 @@ export class MagicModalComponent {
     getViewMapFromToggle?: boolean,
     addResource?: boolean,
   ) {
+    const tabandModalMapping: any = {
+      3: 'fieldviews',
+      4: 'fields'
+    }
+
+    const modalFields = this.commonService.getNavbarFields()
+    console.log('$modalFields', modalFields, this.data
+    );
+    const collection = tabandModalMapping[this.data.currentTab]
     const userCredentials = this.commonService.getUserCredentials();
 
     let data: any = {
@@ -166,10 +175,7 @@ export class MagicModalComponent {
       // departments_id: '00000001',
       users_id: userCredentials.userId,
       roles_id: userCredentials.roleId,
-      source:
-        this.data.currentTab === this.MAGIC_TAB['FIELDS']
-          ? '00000699'
-          : '00000734',
+      source: modalFields[tabandModalMapping[this.data.currentTab]],
       viewType: 2,
     };
 
@@ -178,6 +184,8 @@ export class MagicModalComponent {
         this.data.currentTab === this.MAGIC_TAB['FIELDS']
           ? this.data.field._id
           : this.data.field.fieldviews_id;
+
+    this.commonService.setMagicModalData({ collection: collection, resourceId: data['resourceId'] });
 
     if (type != undefined && type.length > 0) {
       data['type'] = type;

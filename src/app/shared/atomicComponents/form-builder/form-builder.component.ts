@@ -95,7 +95,7 @@ export class FormBuilderComponent implements OnInit, OnChanges {
   @Input() viewMapType: string = '';
   @Input() dontHandleSelect: boolean = false;
   @ViewChild(MatMenuTrigger) menuTrigger!: MatMenuTrigger;
-
+@Input() inMagicModal:boolean = false;
   oldValue: any;
   gridInitialized: boolean = false;
   isLoading: boolean = false;
@@ -2092,7 +2092,7 @@ export class FormBuilderComponent implements OnInit, OnChanges {
     // function called when clicked on element in magic mode.
     console.log('Calling Set ', item, this.magicModeEnabled);
     if (event != undefined) event.stopPropagation();
-    if (this.magicModeEnabled ) {
+    if (this.magicModeEnabled && !this.inMagicModal ) {
       if (item !== undefined)
         this.commonService.setSelectedElement({
           key: item,
@@ -2298,7 +2298,7 @@ export class FormBuilderComponent implements OnInit, OnChanges {
   // function called when form is submitted
   onSubmit(item: FieldInterface) {
     if (
-      !this.magicModeEnabled &&
+     ( !this.magicModeEnabled || this.inMagicModal) &&
       this.resourceId != 'addRecord' &&
       this.resourceId != 'addResource'
     ) {
@@ -2820,7 +2820,7 @@ export class FormBuilderComponent implements OnInit, OnChanges {
       if (
         !isNotPresent(item.fValue) &&
         Object.keys(item.fValue).length > 0 &&
-        !this.magicModeEnabled &&
+       ( !this.magicModeEnabled || this.inMagicModal) &&
         !errorMsg
       ) {
         this.updateAPI(item, oldValue, setOldValue);
@@ -2863,6 +2863,27 @@ export class FormBuilderComponent implements OnInit, OnChanges {
       }
     });
     data['_id'] = this.commonService.getResourceID();
+    if(this.inMagicModal){
+      const magicModalData=this.commonService.getMagicModalData()
+      this.collection=magicModalData.collection
+    
+      console.log('$MagicModa form save ',dataKeys);
+      let newDataWithoutModal:any={}
+    
+      dataKeys.forEach((key:string)=>{
+        let newKey = key
+        if(key.includes('magicModal') && this.inMagicModal){
+
+           newKey=key.slice(10)
+        }
+        newDataWithoutModal[newKey]=data[key]
+      })
+      data=newDataWithoutModal
+      data['_id']=magicModalData['resourceId']
+      console.log('$MagicModa form save ',data);
+
+
+    }
     const updateData: any = {
       orgs_id: userCredentials.orgId,
       users_id: userCredentials.userId,
@@ -2942,9 +2963,9 @@ export class FormBuilderComponent implements OnInit, OnChanges {
     //console.log('Inside onrefresh');
     // this.commonService.changePage(0);
     if (
-      this.magicModeEnabled ||
+      (this.magicModeEnabled ||
       this.resourceId == 'addRecord' ||
-      this.resourceId == 'addResource'
+      this.resourceId == 'addResource') && !this.inMagicModal
     ) {
       return;
     }

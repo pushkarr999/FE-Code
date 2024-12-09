@@ -34,8 +34,8 @@ export class ToggleComponent implements ControlValueAccessor {
   @Input() hideLabel!: boolean;
   @Input() isInsideForm = false;
   @Input() tableInput!: any;
+  @Input() inMagicModal: boolean=false;
   @Output() valueChange = new EventEmitter<any>();
-
   @ViewChild('labelContent') labelContent!: ElementRef;
   tooltipText: any = '';
 

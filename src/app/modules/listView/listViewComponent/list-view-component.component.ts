@@ -1143,14 +1143,27 @@ export class ListViewComponent implements OnInit {
       } else {
         this.filterObj.groupBy = '';
       }
-      if (obj.searchText != undefined && obj.searchText.length > 0) {
+      // if (obj.searchText != undefined && obj.searchText.length > 0) {
+        if(obj.parameters != undefined && obj.parameters){
+          obj.parameters.forEach((obj:any)=>{
+            if(obj.type=='value'){
+              this.filterObj.search +=`${obj.key} regex '${obj.editableValue}' `
+            }else if(obj.type=='operator'){
+              this.filterObj.search += `${obj.key} `;
+            }
+          })
+          // console.log("after assigning chips to search",obj.filterObj.search)
+        }
+        else{
+
+          this.filterObj.search = `name regex '${obj.searchText}'`;
+        }
         // query = '';
-        this.filterObj.search = `name regex '${obj.searchText}'`;
-      } else if (obj.search != undefined && obj.search.length > 0) {
-        this.filterObj.search = obj.search;
-      } else {
-        this.filterObj.search = '';
-      }
+      // } else if (obj.search != undefined && obj.search.length > 0) {
+      //   this.filterObj.search = obj.search;
+      // } else {
+      //   this.filterObj.search = '';
+      // }
     }
 
     this.getViewData(query, projection, fieldviews_id, skip, limit, sort);

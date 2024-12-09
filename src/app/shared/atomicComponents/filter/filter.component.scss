@@ -22,12 +22,19 @@
   height: 22px;
   margin-right: 4px;
 }
+.filterInputDisabled{
+  height: 1px !important;
+  width: 1px !important;
+  // visibility: hidden;
+}
 .chip-name {
   margin-right: 8px;
-  // font-weight: bold;
   color: #212529;
   font-size: 12px;
   margin-left: 8px;
+  max-width: 6ch;
+  text-overflow: ellipsis;
+  overflow: hidden;
 }
 .chip-input {
   border: none;
@@ -35,10 +42,12 @@
   font-size: 12px;
   padding: 4px 6px;
   width: auto;
-  min-width: 40px; /* minimum width */
-  max-width: 100%;  /* maximum width */
+  min-width: 0;
+  max-width: 6ch;
   color: #495057;
-  white-space: nowrap; /* Ensures text doesn't wrap */
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  overflow: hidden;
 }
 
 .chip-input:focus-visible {
@@ -218,11 +227,16 @@
 .inputAndChip{
   width: 82%;
   height: 100%;
+  display: flex;
+  cursor: text;
   // padding-top: 3px;
 }
 .filterInputClass{
   height: 86% !important;
     padding: 0% !important;
+    caret-color: transparent;
+    color: transparent;
+    margin-block: -3px !important;
 }
 ::ng-deep .filterInputClass.mdc-text-field--no-label:not(.mdc-text-field--textarea){
   padding-top: 0px !important;
