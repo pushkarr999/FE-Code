@@ -19,6 +19,18 @@ export class IconRegistryService {
       ),
     );
     this.iconRegistry.addSvgIcon(
+      'eazyCubeLoading',
+      this.sanitizer.bypassSecurityTrustResourceUrl(
+        '../assets/images/eazyCubeLoading.svg', //svg resource
+      ),
+    );
+    this.iconRegistry.addSvgIcon(
+      'eazyCube',
+      this.sanitizer.bypassSecurityTrustResourceUrl(
+        '../assets/images/favicon.svg', //svg resource
+      ),
+    );
+    this.iconRegistry.addSvgIcon(
       'matrix',
       this.sanitizer.bypassSecurityTrustResourceUrl(
         '../assets/images/Matrix.svg', //svg resource
