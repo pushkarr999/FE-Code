@@ -95,7 +95,7 @@ export class FormBuilderComponent implements OnInit, OnChanges {
   @Input() viewMapType: string = '';
   @Input() dontHandleSelect: boolean = false;
   @ViewChild(MatMenuTrigger) menuTrigger!: MatMenuTrigger;
-@Input() inMagicModal:boolean = false;
+  @Input() inMagicModal: boolean = false;
   oldValue: any;
   gridInitialized: boolean = false;
   isLoading: boolean = false;
@@ -255,7 +255,7 @@ export class FormBuilderComponent implements OnInit, OnChanges {
     private renderer: Renderer2,
     private activatedRoute: ActivatedRoute,
     private socketService: SocketService,
-  ) {}
+  ) { }
   private observer!: MutationObserver;
   private debounceTimeout: any;
 
@@ -340,7 +340,7 @@ export class FormBuilderComponent implements OnInit, OnChanges {
       this.numberOfChilds = 0;
     }
     this.magicModeEnabled = this.commonService.getMagicMode();
-  
+
     ////console.log('Received this element', this.element);
     this.activatedRoute.queryParams.subscribe((params) => {
       if (params['collection'] != undefined) {
@@ -753,7 +753,7 @@ export class FormBuilderComponent implements OnInit, OnChanges {
                     // update viewMap
                     this.backendService.updateAPI(viewMapToBeUpdated).subscribe(
                       (result) => {
-                        this.commonService.setCompleteViewMap(result.data);
+                        this.commonService.setCompleteViewMap(result.data[0].data);
                         this.grid.removeWidget(widget);
                         if (element._id == objectKeys[objectKeys.length - 1]) {
                           if (this.element._id)
@@ -971,8 +971,7 @@ export class FormBuilderComponent implements OnInit, OnChanges {
         this.renderer.setStyle(
           element,
           'background-size',
-          `100px 62px, calc(${
-            100 / (this.grid.getColumn() as number)
+          `100px 62px, calc(${100 / (this.grid.getColumn() as number)
           }% + 0px) 100px, 20px 20px, 20px 20px`,
         );
         //console.log('Initializing gridstack', this.grid);
@@ -1006,7 +1005,7 @@ export class FormBuilderComponent implements OnInit, OnChanges {
       this.grid.on('change', (event: Event, items: GridStackNode[]) => {
         let changedItems: any = {};
         console.log('Form Field Has changed once', event, items);
-        items.forEach((item: GridStackNode) => {
+        items?.forEach((item: GridStackNode) => {
           //console.log('This is change', item);
 
           let node: GridStackNode = item.el?.gridstackNode || {}; // {x, y, width, height, id, ....}
@@ -2092,7 +2091,7 @@ export class FormBuilderComponent implements OnInit, OnChanges {
     // function called when clicked on element in magic mode.
     console.log('Calling Set ', item, this.magicModeEnabled);
     if (event != undefined) event.stopPropagation();
-    if (this.magicModeEnabled && !this.inMagicModal ) {
+    if (this.magicModeEnabled && !this.inMagicModal) {
       if (item !== undefined)
         this.commonService.setSelectedElement({
           key: item,
@@ -2298,7 +2297,7 @@ export class FormBuilderComponent implements OnInit, OnChanges {
   // function called when form is submitted
   onSubmit(item: FieldInterface) {
     if (
-     ( !this.magicModeEnabled || this.inMagicModal) &&
+      (!this.magicModeEnabled || this.inMagicModal) &&
       this.resourceId != 'addRecord' &&
       this.resourceId != 'addResource'
     ) {
@@ -2353,7 +2352,7 @@ export class FormBuilderComponent implements OnInit, OnChanges {
                   //   'in validation of integer',
                   //   inputValue.includes('.'),
                   // );
-                  if (policyItem.fType == REV_TYPE_ENUM['DATETIME']) {
+                  if (policyItem.fType == REV_TYPE_ENUM['DATETIME'] || policyItem.fType == REV_TYPE_ENUM['DATE'] || policyItem.fType == REV_TYPE_ENUM['TIME']) {
                     //checking datetime format
                     if (
                       policyItem[1240].valRepresentation ==
@@ -2667,9 +2666,9 @@ export class FormBuilderComponent implements OnInit, OnChanges {
                     }
                     if (
                       policyItem[1240].valRepresentation ==
-                        REV_VAL_REPRESENTATION['DATE_TIME_PICKER'] ||
+                      REV_VAL_REPRESENTATION['DATE_TIME_PICKER'] ||
                       policyItem[1240].valRepresentation ==
-                        REV_VAL_REPRESENTATION['DATE_PICKER']
+                      REV_VAL_REPRESENTATION['DATE_PICKER']
                     ) {
                       inputValue = this.utcToEpoch(inputValue);
                     }
@@ -2820,7 +2819,7 @@ export class FormBuilderComponent implements OnInit, OnChanges {
       if (
         !isNotPresent(item.fValue) &&
         Object.keys(item.fValue).length > 0 &&
-       ( !this.magicModeEnabled || this.inMagicModal) &&
+        (!this.magicModeEnabled || this.inMagicModal) &&
         !errorMsg
       ) {
         this.updateAPI(item, oldValue, setOldValue);
@@ -2863,24 +2862,23 @@ export class FormBuilderComponent implements OnInit, OnChanges {
       }
     });
     data['_id'] = this.commonService.getResourceID();
-    if(this.inMagicModal){
-      const magicModalData=this.commonService.getMagicModalData()
-      this.collection=magicModalData.collection
-    
-      console.log('$MagicModa form save ',dataKeys);
-      let newDataWithoutModal:any={}
-    
-      dataKeys.forEach((key:string)=>{
-        let newKey = key
-        if(key.includes('magicModal') && this.inMagicModal){
+    if (this.inMagicModal) {
+      const magicModalData = this.commonService.getMagicModalData()
+      this.collection = magicModalData.collection
+      console.log('$MagicModa form save ', dataKeys);
+      let newDataWithoutModal: any = {}
 
-           newKey=key.slice(10)
+      dataKeys.forEach((key: string) => {
+        let newKey = key
+        if (key.includes('magicModal')) {
+
+          newKey = key.slice(10)
         }
-        newDataWithoutModal[newKey]=data[key]
+        newDataWithoutModal[newKey] = data[key]
       })
-      data=newDataWithoutModal
-      data['_id']=magicModalData['resourceId']
-      console.log('$MagicModa form save ',data);
+      data = newDataWithoutModal
+      data['_id'] = magicModalData['resourceId']
+      console.log('$MagicModa form save ', data);
 
 
     }
@@ -2906,6 +2904,7 @@ export class FormBuilderComponent implements OnInit, OnChanges {
     ) {
       if (selectedElementDbConfig.collectionType == true) {
         console.log('VIEWMAP TYPE ', this.viewMapType);
+        if(!this.inMagicModal)
         updateData.typeId = this.viewMapType;
         updateData.viewMapId = this.viewMapId.substring(0, 8);
       } else if (selectedElementDbConfig.collectionType == false) {
@@ -2964,8 +2963,8 @@ export class FormBuilderComponent implements OnInit, OnChanges {
     // this.commonService.changePage(0);
     if (
       (this.magicModeEnabled ||
-      this.resourceId == 'addRecord' ||
-      this.resourceId == 'addResource') && !this.inMagicModal
+        this.resourceId == 'addRecord' ||
+        this.resourceId == 'addResource') && !this.inMagicModal
     ) {
       return;
     }
@@ -2986,6 +2985,24 @@ export class FormBuilderComponent implements OnInit, OnChanges {
     const readSource = isNotPresent(this.element.readSource)
       ? 0
       : this.element.readSource;
+    if (this.inMagicModal) {
+      const magicModalData = this.commonService.getMagicModalData()
+      this.collection = magicModalData.collection
+      this.resourceId = magicModalData['resourceId']
+
+      console.log('$fieldKeys ', fieldKeys
+      );
+      const fieldKeysArray = Object.keys(fieldKeys || {})
+      let newFieldKeys: any = {}
+      fieldKeysArray.forEach((fieldKey: string) => {
+        if (fieldKey.includes('magicModal')) {
+          let newKey = fieldKey.slice(10)
+          newFieldKeys[newKey] = 1
+        }
+      })
+      fieldKeys = newFieldKeys
+
+    }
     const data = {
       orgs_id: userCredentials.orgId,
       users_id: userCredentials.userId,
@@ -3000,7 +3017,12 @@ export class FormBuilderComponent implements OnInit, OnChanges {
     this.backendService.readv4(data).subscribe(
       (result: any) => {
         console.log('OUTPUT OF FETCH  ', result);
-
+        if (this.inMagicModal) {
+          const dataKeys = Object.keys(result.result.data || {});
+          dataKeys.forEach((key: string) => {
+            result.result.data['magicModal'+key] = result.result.data[key]
+          })
+        }
         Object.keys(this.gridsterPolicy).forEach((gridKey: string) => {
           console.log(this.gridsterPolicy[gridKey].fValue, result.result.data);
           this.gridsterPolicy[gridKey].fValue = structuredClone(

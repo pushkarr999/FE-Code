@@ -30,6 +30,10 @@ export class MagicLabelButtonComponent implements OnInit, OnDestroy {
   ) {}
 
   ngOnInit(): void {
+    console.log('elementssss', this.element,this.selectedElement)
+    if(this.selectedElement == undefined){
+      this.selectedElement = this.element;
+    }
     this.valOptions = structuredClone(this.selectedElement.valueOptions || []);
   }
   ngOnChanges(changes: SimpleChanges) {

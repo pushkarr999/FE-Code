@@ -2308,7 +2308,7 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
             this.backendService.updateAPI(viewMapData).subscribe(
               (result) => {
                 console.log('!! response from updateAPI', result);
-
+                this.commonService.setCompleteViewMap(result.data[0].data);
                 this.snackBar.openFromComponent(
                   ToasterComponent,
                   showAPIStatus(
@@ -2653,7 +2653,7 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
     );
     const openMagicModal = this.dialog.open(MagicModalComponent, {
       height: '75vh',
-      width: '80vw',
+      width: '75vw',
       data: {
         currentTab: activeTab,
         field: this.selectedElement,

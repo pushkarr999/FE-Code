@@ -8,19 +8,27 @@
 }
 .labelAndIcon {
   display: flex;
-  min-width: 19ch;
+  min-width: 190px;
   max-width: 23ch;
+  font-family: inherit;
+// font-size: inherit;
+  color: inherit;
 }
 .textboxContainer {
   display: flex;
   min-width: 100%;
   max-width: 100%;
   justify-content: space-between;
+  color: #6c757d;
+  font-size: 0.75rem;
+  font-family: Poppins;
 
   .toggleLabel {
     // position: fixed;
-    font-size: 0.75rem;
-    color: #6c757d;
+    // font-size: 0.75rem;
+    font-family: inherit;
+    font-size: inherit;
+    color: inherit;
     margin-right: 4px;
     white-space: nowrap;
     // width: 23ch;

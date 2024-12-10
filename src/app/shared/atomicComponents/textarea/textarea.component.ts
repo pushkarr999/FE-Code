@@ -85,14 +85,14 @@ export class TextareaComponent implements ControlValueAccessor {
   }
 
   openExpressionBuilder() {
-    if (this.magicModeEnabled && !this.inMagicModal ) {
+    if (this.magicModeEnabled && !this.inMagicModal) {
       this.dialogRef = this.dialog.open(MagicExpressionBuilderComponent, {
-        height: '80%', // 55rem
-        width: '79%', // 35rem
+        height: '75vh',// '80%', // 55rem
+        width: '75vw',//'79%', // 35rem
         panelClass: 'custom-panel-class',
         data: { element: this.selectedElement },
       }) as any;
-    } else if (!this.magicModeEnabled ||this.inMagicModal) {
+    } else if (!this.magicModeEnabled || this.inMagicModal) {
       this.dialogRef = this.dialog.open(MagicExpressionBuilderComponent, {
         height: '79.53%', // 55rem
         width: '79.1%', // 35rem
@@ -102,6 +102,7 @@ export class TextareaComponent implements ControlValueAccessor {
     }
   }
   openCodeEditor() {
+    console.log('$openCodeEditor ', this.magicModeEnabled, this.inMagicModal);
     if (this.magicModeEnabled && !this.inMagicModal) {
       this.dialogRef = this.dialog.open(PopupComponent, {
         height: '55rem', // 55rem
@@ -126,10 +127,10 @@ export class TextareaComponent implements ControlValueAccessor {
           // toBeUpdated: this.selectedElement['1240.theme'],
         },
       });
-    } else if ((!this.magicModeEnabled ||this.inMagicModal)) {
+    } else if (!this.magicModeEnabled || this.inMagicModal) {
       this.dialogRef = this.dialog.open(PopupComponent, {
-        height: '44.18rem', // 55rem
-        width: '49rem', // 35rem
+        height: '75vh',//'44.18rem', // 55rem
+        width: '75vw',//'49rem', // 35rem
         data: {
           buttonLabel: 'Save',
           buttonIcon: 'save',
@@ -150,6 +151,7 @@ export class TextareaComponent implements ControlValueAccessor {
             '--body-regular': '#326EE9',
           },
           modalPolicy: this.codeModalPolicy,
+          inMagicModal:this.inMagicModal
           // toBeUpdated: this.selectedElement['1240.theme'],
         },
       });
@@ -218,6 +220,8 @@ export class TextareaComponent implements ControlValueAccessor {
     if (this.selectedElement.key !== undefined) {
       const expr = 'expr';
       const regexForExpr = new RegExp(`^${expr}.*(default|user)$`);
+      console.log('$check editor type ', this.selectedElement.key);
+
       if (/^expr\.(user|default)$/.test(this.selectedElement.key)) {
         this.isExpression = true;
         this.isCode = false;
@@ -229,7 +233,7 @@ export class TextareaComponent implements ControlValueAccessor {
         this.isExpression = false;
         this.isObject = false;
       } else if (
-        /^parsing\.[^.]+\.parsing$|[^.]+\.condition\.expr$/.test(
+        /parsing\.[^.]+\.parsing$|[^.]+\.condition\.expr$/.test(
           this.selectedElement.key,
         )
       ) {
@@ -237,7 +241,7 @@ export class TextareaComponent implements ControlValueAccessor {
         this.isCss = false;
         this.isExpression = false;
         this.isObject = false;
-        console.log('IScode is true', this.isCode);
+        console.log('IScode is true', this.isCode, this.selectedElement.key);
       }
       //!THIS IS VERY WRONG
       else if (/^(view|access)$/.test(this.selectedElement.key)) {
@@ -523,8 +527,8 @@ export class TextareaComponent implements ControlValueAccessor {
         }
 
         this.dialogRef = this.dialog.open(PopupComponent, {
-          height: '44.18rem', // 55rem
-          width: '49rem', // 35rem
+          height: '75vh', //'44.18rem', // 55rem
+          width: '75vw',//49rem', // 35rem
           data: {
             buttonLabel: 'Save',
             buttonIcon: 'save',

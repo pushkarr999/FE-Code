@@ -463,7 +463,7 @@ export class ContainerComponent {
                     (result) => {
                       console.log('!! response from updateAPI', result);
                       this.grid.removeWidget(widget, true, false);
-                      this.commonService.setCompleteViewMap(result.data);
+                      this.commonService.setCompleteViewMap(result.data[0].data);
                       //delete space from container
                       this.onDeleteContainerItems(element._id);
                       this.commonService.changePage(0);
@@ -772,7 +772,7 @@ export class ContainerComponent {
 
       this.grid.on('change', (event: Event, items: GridStackNode[]) => {
         let changedItems: any = {};
-        items.forEach((item: any) => {
+        items?.forEach((item: any) => {
           console.log(
             'This is change',
             item,
@@ -800,6 +800,7 @@ export class ContainerComponent {
           !this.containerFieldChangeDueToIncorrectDrop &&
           !this.containerFieldChangeDueMagicModeToggle &&
           !this.isTableCardDragged
+          && this.changedItems
         ) {
           this.containerFieldChanged(changedItems);
         } else {
@@ -1836,7 +1837,7 @@ export class ContainerComponent {
     this.backendService.updateAPI(data).subscribe(
       (result: any) => {
         console.log('!! response from updateAPI', result);
-        this.commonService.setCompleteViewMap(result.data);
+        this.commonService.setCompleteViewMap(result.data[0].data);
         this.commonService.setViewDetails(result.data.view, result.data._id);
         this.child[id] = newField;
         this.child = structuredClone(this.child);

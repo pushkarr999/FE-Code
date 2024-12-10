@@ -1,6 +1,8 @@
 <!-- labelWithIcon: visibility == 0,
 label: visibility != 0, -->
-<div class="labelContainer">
+<div class="labelContainer" [customStyle]="item">
+
+
   <div
     class="labelAndIcon"
     [ngClass]="{
@@ -26,6 +28,7 @@ label: visibility != 0, -->
     "
   >
     <label
+      class="label"
       [ngClass]="{
         label: visibility != 0,
         'disabled-label': !item.canEdit && item.fType && item.fType == 0,
@@ -45,7 +48,6 @@ label: visibility != 0, -->
       "
       #labelContents
       [customToolTip]="tooltipText != undefined ? tooltipText : ''"
-      [customStyle]="item"
       >{{ item.name }}
       <!-- [customToolTip]="
       showToolTip &&
@@ -73,6 +75,9 @@ label: visibility != 0, -->
         display: flex;
         align-items: center;
         padding-right: 4px;
+        font-family: inherit;
+        color: inherit;
+        font-size: inherit;
       "
     >
       :
@@ -100,6 +105,7 @@ label: visibility != 0, -->
     ></mat-icon>
   </div>
   <label
+    class="label" 
     *ngIf="
       item &&
       ((item[1240] &&
@@ -108,7 +114,6 @@ label: visibility != 0, -->
         (item.visibility !== undefined &&
           item.visibility != VISIBILITY_ENUM['LABEL']))
     "
-    [customStyle]="item"
     [customToolTip]="
       showToolTip && item.name && item.name.length > 25 ? item.name : ''
     "

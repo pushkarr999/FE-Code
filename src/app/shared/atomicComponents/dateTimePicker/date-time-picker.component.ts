@@ -1,4 +1,4 @@
-import { Component, Input, ViewChild, ElementRef } from '@angular/core';
+import { Component, Input, ViewChild, ElementRef, Output, EventEmitter, SimpleChanges } from '@angular/core';
 import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
 import { VISIBILITY_ENUM } from 'src/app/utilities/constants/constants';
 import FieldInterface from 'src/app/utilities/interfaces/field.interface';
@@ -36,6 +36,8 @@ export class DateTimePickerComponent implements ControlValueAccessor {
   @Input() set fValue(value: number | string) {
     this.ngOnInit();
   }
+  @Input() tableInput!: any;
+  @Output() valueChange = new EventEmitter<any>();
   VISIBILITY_ENUM = VISIBILITY_ENUM;
 
   showDatepicker: boolean = true;
@@ -76,6 +78,11 @@ export class DateTimePickerComponent implements ControlValueAccessor {
   ngOnInit() {
     console.log('initiallll', this.element);
     let dateIntermediate: any;
+    //if this is a table textbox then deep copy the reference of row
+    if (!!this.tableInput) {
+      this.element = structuredClone(this.element);
+    }
+
     if (!this.element?.fValue || this.element?.fValue == null) {
       this.formattedDateTime = '';
       console.log('Updated elementdtb', structuredClone(this.element));
@@ -126,6 +133,12 @@ export class DateTimePickerComponent implements ControlValueAccessor {
       }
     }
     console.log('Updated elementdt:', structuredClone(this.element));
+  }
+
+  ngOnChanges(change: SimpleChanges){
+    if (!!change['tableInput']) {
+      this.element.fValue = structuredClone(this.tableInput);
+    }
   }
 
   openMatMenu() {
@@ -255,10 +268,12 @@ export class DateTimePickerComponent implements ControlValueAccessor {
 
   onChange = (input: any) => {
     console.log('WRITE VALUE', input);
+    this.valueChange.emit({ value: input, key: this.element.key });
   };
 
   inputChanges(event: any) {
     console.log('inputchanges', event, event?.target?.value);
+    
     this.valueChanged(event?.target?.value);
     let date = event?.target?.value;
 

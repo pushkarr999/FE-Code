@@ -589,7 +589,7 @@ export class TabsComponent implements AfterViewInit {
                     this.backendService.updateAPI(viewMapToBeUpdated).subscribe(
                       (result) => {
                         console.log('!! response from updateAPI', result);
-                        this.commonService.setCompleteViewMap(result.data);
+                        this.commonService.setCompleteViewMap(result.data[0].data);
                         // this.notifyMain();
                         this.updateCorrespondingPositionOfTabs(element);
                         this.snackBar.openFromComponent(

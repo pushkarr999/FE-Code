@@ -99,10 +99,11 @@
   font-size: 12px;
   padding: 4px 6px;
   width: auto;
-  min-width: 40px; /* minimum width */
-  max-width: 100%;  /* maximum width */
+  min-width: 10ch; /* minimum width */
+  max-width: 15ch;  /* maximum width */
   color: #495057;
   white-space: nowrap; /* Ensures text doesn't wrap */
+  text-overflow: ellipsis;
 }
 
 .chip-input:focus-visible {
@@ -207,10 +208,16 @@
 ::ng-deep .chipList .mdc-evolution-chip-set__chips{
   display: flex;
   align-items: center;
-  margin-top: 12px;
+  margin-top: 0px;
+  margin-left: 0px !important;
 }
 .small-chip{
   border-radius: 12px;
-    width: 24px;
+    width: 32px;
     height: 24px;
+}
+::ng-deep .small-chip .mdc-evolution-chip__action{
+  background-color: white !important;
+  border: 1px solid #ADB5BD;
+  border-radius: 14px;
 }

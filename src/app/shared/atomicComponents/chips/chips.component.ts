@@ -53,7 +53,7 @@ export class ChipsComponent implements OnChanges {
       this.chips.push(this.tableInput || ['']);
       console.log('Initial chips', this.chips);
     }
-    if (this.chips.length == 0 && !this.tableInput) {
+    if (this.chips.length == 0 && this.tableInput == undefined) {
       // this.chips = this.element.fValue?.split(',') || [];
       this.chips.push(this.element.fValue || ['']);
 
@@ -62,6 +62,9 @@ export class ChipsComponent implements OnChanges {
   }
   ngOnChanges(changes: SimpleChanges) {
     console.log('CHipssss', changes, this.element.fValue);
+    if(this.tableInput != undefined){
+      this.element.fValue = this.tableInput;
+    }
   }
 
   ngAfterViewInit() {

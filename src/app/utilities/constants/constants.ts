@@ -1740,3 +1740,16 @@ export const AFFECTED_FIELD_CHANGES = [
   'name',
   'value',
 ];
+
+export const EMPTY_VALUES_PER_VALUETYPE:any = {
+  0: false,
+  1: null,
+  2: null,
+  3: "",
+  4: [],
+  5:{},
+  6:"",
+  7:[],
+  8:[],
+  9:[]
+}

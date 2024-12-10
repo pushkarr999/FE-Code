@@ -25,6 +25,8 @@ export class CodeEditorComponent implements AfterViewInit {
   @ViewChild('editor') private editor!: ElementRef<HTMLElement>;
   @Input() inputValue!: any;
   @Input() element!: any;
+@Input() inMagicModal!: boolean;
+
   magicModeEnabled!: boolean;
   aceEditor: any;
   type: string = '';
@@ -76,9 +78,9 @@ export class CodeEditorComponent implements AfterViewInit {
     this.aceEditor.session.setValue(`${this.inputValue}`); //  '{height:"2rem", width: "2rem",}'
     this.aceEditor.setOptions({ fontFamily: 'monospace' });
     this.aceEditor.setOption('printMargin', false);
-    if (this.magicModeEnabled) {
+    if (this.magicModeEnabled && !this.inMagicModal) {
       this.aceEditor.setTheme('ace/theme/twilight');
-    } else if (!this.magicModeEnabled) {
+    } else if (!this.magicModeEnabled|| this.inMagicModal) {
       this.aceEditor.setTheme('ace/theme/chrome');
     }
     console.log(

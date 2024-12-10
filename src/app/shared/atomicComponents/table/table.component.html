@@ -264,6 +264,9 @@
                             column.value['1240'].valRepresentation
                           ] === 'DROPDOWN'
                         "
+                        [ngStyle]="{
+                          'max-width':'80%'
+                        }"
                       >
                         <app-dropdown
                           [magicModeEnabled]="magicModeEnabled"
@@ -306,6 +309,116 @@
                           [tableInput]="row[column?.value?.key || '_id']"
                           [element]="column.value"
                         ></app-chips>
+                      </div>
+
+                      <div
+                        *ngIf="
+                          column.value['1240'].valRepresentation &&
+                          column.value['1240'].valRepresentation !==
+                            undefined &&
+                          VAL_REPRESENTATION[
+                            column.value['1240'].valRepresentation
+                          ] === 'CHIP'
+                        "
+                      >
+                        <app-chip
+                          (valueChange)="setProperty($event, j)"   
+                          [tableInput]="row[column?.value?.key || '_id']"
+                          [element]="column.value"
+                        ></app-chip>
+                      </div>
+
+                      <div
+                        *ngIf="
+                          column.value['1240'].valRepresentation &&
+                          column.value['1240'].valRepresentation !==
+                            undefined &&
+                          VAL_REPRESENTATION[
+                            column.value['1240'].valRepresentation
+                          ] === 'DATE_TIME_PICKER'
+                        "
+                      >
+                        <app-date-time-picker
+                          [fValue]="row[column?.value?.key || '_id']"
+                          [element]="column.value"
+                          [magicModeEnabled]="magicModeEnabled"
+                          (valueChange)="setProperty($event, j)"   
+                          [tableInput]="row[column?.value?.key || '_id']"
+                        ></app-date-time-picker>
+                      </div>
+
+                      <div
+                        *ngIf="
+                          column.value['1240'].valRepresentation &&
+                          column.value['1240'].valRepresentation !==
+                            undefined &&
+                          VAL_REPRESENTATION[
+                            column.value['1240'].valRepresentation
+                          ] === 'TIME_PICKER'
+                        "
+                      >
+                        <app-timepicker
+                          [element]="column.value"
+                          [magicModeEnabled]="magicModeEnabled"
+                          [fValue]="row[column?.value?.key || '_id']"
+                          (valueChange)="setProperty($event, j)"   
+                          [tableInput]="row[column?.value?.key || '_id']"
+                        ></app-timepicker>
+                      </div>
+
+                      <div
+                        *ngIf="
+                          column.value['1240'].valRepresentation &&
+                          column.value['1240'].valRepresentation !==
+                            undefined &&
+                          VAL_REPRESENTATION[
+                            column.value['1240'].valRepresentation
+                          ] === 'DATE_PICKER'
+                        "
+                      >
+                        <app-date-picker
+                          [element]="column.value"
+                          [magicModeEnabled]="magicModeEnabled"
+                          [fValue]="row[column?.value?.key || '_id']"
+                          (valueChange)="setProperty($event, j)"   
+                          [tableInput]="row[column?.value?.key || '_id']"
+                        ></app-date-picker>
+                      </div>
+                      
+                      <div
+                        *ngIf="
+                          column.value['1240'].valRepresentation &&
+                          column.value['1240'].valRepresentation !==
+                            undefined &&
+                          VAL_REPRESENTATION[
+                            column.value['1240'].valRepresentation
+                          ] === 'MULTI_DROPDOWN'
+                        "
+                      >
+                        <app-dropdown
+                          (valueChange)="setProperty($event, j)"                          
+                          [tableInput]="row[column?.value?.key || '_id']"
+                          [element]="column.value"
+                          [magicModeEnabled]="magicModeEnabled"
+                        ></app-dropdown>
+                      </div>
+
+                      <div
+                        *ngIf="
+                          column.value['1240'].valRepresentation &&
+                          column.value['1240'].valRepresentation !==
+                            undefined &&
+                          VAL_REPRESENTATION[
+                            column.value['1240'].valRepresentation
+                          ] === 'COPY_TEXTBOX'
+                        "
+                      >
+                        <app-textbox
+                          [element]="column.value"
+                          [magicModeEnabled]="magicModeEnabled"
+                          (valueChange)="setProperty($event, j)"   
+                          [tableInput]="row[column?.value?.key || '_id']"
+                        ></app-textbox>
                       </div>
 
                       <div

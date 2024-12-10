@@ -1,4 +1,4 @@
-<div class="dateTimeContainer">
+<div class="dateTimeContainer" [customStyle]="element">
   <div
     class="labelAndIcon"
     *ngIf="
@@ -66,6 +66,7 @@
   </div>
   <mat-form-field
     ngModel
+    ngDefaultControl
     class="inputBoxDate"
     appearance="outline"
     *ngIf="

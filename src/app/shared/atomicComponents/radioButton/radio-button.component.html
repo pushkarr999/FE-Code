@@ -1,4 +1,4 @@
-<div class="radioContainer">
+<div class="radioContainer" [customStyle]="element">
   <div
     class="labelAndIcon"
     *ngIf="
@@ -91,11 +91,13 @@
     <mat-radio-group
       class="options"
       [(ngModel)]="element.fValue"
+      ngDefaultControl
       (change)="valueChanged(element.fValue)"
     >
       <mat-radio-group
         class="options"
         [(ngModel)]="element.fValue"
+        ngDefaultControl
         (change)="valueChanged(element.fValue)"
       >
         <!-- for normal radio -->

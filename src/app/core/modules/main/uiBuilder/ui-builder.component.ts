@@ -639,7 +639,7 @@ export class UiBuilderComponent {
                     this.backendService.updateAPI(viewMapToBeUpdated).subscribe(
                       (result) => {
                         console.log('!! response from updateAPI', result);
-                        this.commonService.setCompleteViewMap(result.data);
+                        this.commonService.setCompleteViewMap(result.data[0].data);
                         // this.commonService.setUpdate(this.viewMap);
 
                         this.grid.removeWidget(widget);

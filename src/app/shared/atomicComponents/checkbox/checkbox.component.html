@@ -1,4 +1,4 @@
-<div class="checkboxWIthLabel" [ngClass]="{ invisibleField: magicModeEnabled && !element.isVisible }">
+<div class="checkboxWIthLabel" [ngClass]="{ invisibleField: magicModeEnabled && !element.isVisible }" [customStyle]="element">
   <div class="labelAndIcon" *ngIf="
       element &&
       ((element[1240] &&

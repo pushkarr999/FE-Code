@@ -159,6 +159,7 @@ export class CommonService {
   private previousSelectedGroupBy!: IGroupBy | null;
   private groupByArr!: Array<string>;
   private filter!: IFilter;
+private chipsArray!: Array<any>;
   private itemsPerPage: number | null = null;
   private gridsterPolicy: { [key: string]: FieldInterface } | null = null;
   private genericGridsterPolicy: { [key: string]: FieldInterface } | null =
@@ -1064,7 +1065,12 @@ magicModalData:any = '';
   getFilter() {
     return this.filter;
   }
-
+  setChipsForFilter(chips:Array<any>){
+    this.chipsArray=chips
+  }
+  getChipsForFilter(){
+    return this.chipsArray
+  }
   setItemsPerPage(itemsPerPage: number | null) {
     this.itemsPerPage = itemsPerPage;
   }

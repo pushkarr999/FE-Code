@@ -9,7 +9,7 @@
 
   .bodymagicModelView {
     background-color: white !important;
-    height: calc(100% - 129.5px);
+    height: calc(100% - 80px);
     display: block;
     overflow-x: hidden;
     overflow-y: scroll;
@@ -102,4 +102,11 @@
 }
 .headingText {
   padding-left: 1.5rem;
+}
+.magicModalFooter {
+  height: 2.4rem;
+  background-color: #ffffff;
+  border-top: 1px solid #eaf1f8;
+  display: flex;
+  justify-content: flex-end;
 }

@@ -97,8 +97,9 @@ export class DropdownComponent
     );
     this.isDropdownValueArray = this.checkDropdownValueisArray();
 
-    if (!!this.tableInput) {
+    if (this.tableInput != undefined) {
       this.element = structuredClone(this.element);
+      this.element.fValue = structuredClone(this.tableInput)
     }
     //setting fvalue count, isMultiple and dropdownApiLimit depeding on ftype
     if (
@@ -328,6 +329,9 @@ export class DropdownComponent
 
   ngOnChanges(changes: SimpleChanges): void {
     console.log('On changes in dropdown ', changes, this.dropdownValue);
+    if(changes['tableInput']){
+      this.element.fValue = structuredClone(this.tableInput)
+    }
     if (changes['element']) {
       //change the keys of type number to string so that dropdown can work
       if (this.element.fType != 6 && this.element.fType != 8) {
@@ -609,13 +613,25 @@ export class DropdownComponent
       this.idFvalue = [];
     }
 
+    //change the value type
+    if (this.element.valueType == REV_VALUETYPE_ENUM['ARRAY_OF_INTEGER']) {
+      if (Array.isArray(event.value)) {
+        event.value = event.value.map(str => parseInt(str, 10));
+      }
+    }
+    else if (this.element.valueType == REV_VALUETYPE_ENUM['ARRAY_OF_FLOAT']) {
+      if (Array.isArray(event.value)) {
+        event.value = event.value.map(str => parseFloat(str));
+      }
+    }
+
     //set the idFvalue to the select dropdown state
     this.idFvalue = event.value;
 
     //handles condition and inserts correct value in idFvalue array
     if (Array.isArray(this.idFvalue)) {
       this.idFvalue = this.idFvalue.map((key: any) => {
-        const value: any = this.getObjectById(key);
+        const value: any = this.getObjectById(key);        
         return value[this.keyToMap];
       });
     }
@@ -626,7 +642,7 @@ export class DropdownComponent
     }
 
     this.element.fValue = event.value;
-
+    this.valueChange.emit({ value: event.value, key: this.element.key });
     //ngModel is binded on this
     this.dropdownValue = this.element.fValue;
 
@@ -681,7 +697,7 @@ export class DropdownComponent
 
   getObjectById(id: string) {
     return this.element.valueOptions?.find(
-      (option: IValueOptions) => option[this.keyToMap] === id,
+      (option: IValueOptions) => option[this.keyToMap] == id,
     );
   }
 

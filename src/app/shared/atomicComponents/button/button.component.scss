@@ -10,6 +10,9 @@
   border-radius: 4px;
   font-family: poppins;
   overflow: hidden;
+  font-size: var(--button-font-size);
+  font-family: "Poppins";
+  // font-weight: var(--button-font-weight);
 }
 .modalButton {
   color: var(--body-regular);
@@ -73,11 +76,13 @@
 
 .labelButton {
   margin: 0.25rem;
-  font-family: "Poppins";
+  font-family: inherit;
   color: inherit;
-  font-size: var(--button-font-size);
-  font-weight: var(--button-font-weight);
-  line-height: var(--button-line-height);
+  // line-height: var(--button-line-height);
+  // font-size: var(--button-font-size);
+  // font-family: "Poppins";
+  font-weight: inherit;
+  font-size: inherit;
   text-overflow: ellipsis;
   white-space: nowrap;
   overflow: hidden;

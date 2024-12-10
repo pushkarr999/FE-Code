@@ -218,7 +218,7 @@ export class TableComponent implements OnChanges, AfterViewInit {
     return element.offsetWidth < element.scrollWidth;
   }
   compareFn(a: KeyValue<string, any>, b: KeyValue<string, any>): number {
-    return a.value[1240].layout.x - b.value[1240].layout.x;
+    return a?.value[1240]?.layout.x - b?.value[1240]?.layout.x;
   }
 
   private initializeGridStack(toggle?: boolean): void {
@@ -1962,7 +1962,7 @@ export class TableComponent implements OnChanges, AfterViewInit {
           this.backendService.updateAPI(viewMapToBeUpdated).subscribe(
             (result) => {
               console.log('!! response from updateAPI', result);
-              this.commonService.setCompleteViewMap(result.data);
+              this.commonService.setCompleteViewMap(result.data[0].data);
               this.grid.removeWidget(widget);
               // this.grid.compact();
               // this.commonService.changePage(0);
@@ -2011,6 +2011,7 @@ export class TableComponent implements OnChanges, AfterViewInit {
       fieldViews['1240']['layout'].y = itemComponent.y;
       fieldViews['1240']['layout'].rows = 1;
       fieldViews['1240']['layout'].cols = 5;
+      fieldViews['1240'].visibility = 3;
       this.commonService.setMagicModeLoaderListener(true);
       this.createFields(fields, fieldViews);
     } else if (
@@ -2142,7 +2143,7 @@ export class TableComponent implements OnChanges, AfterViewInit {
     };
     this.backendService.updateAPI(data).subscribe(
       (result: any) => {
-        this.commonService.setCompleteViewMap(result.data);
+        this.commonService.setCompleteViewMap(result.data[0].data);
         let projection = this.commonService.getFieldProjection();
         let fieldView = this.commonService.getFieldViewsId();
 

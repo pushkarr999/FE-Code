@@ -188,6 +188,9 @@ export class ListViewComponent implements OnInit {
     this.getCompleteViewMapSubscription = this.commonService
       .getCompleteViewMap()
       .subscribe((completeViewMap: any) => {
+        console.log("This is my complete viewMap",completeViewMap);
+        if(this.viewMapId == completeViewMap._id)
+        this.viewMap = completeViewMap.view;
         //getting sort for viewmap read after updating viewmap properties
         if (completeViewMap?.srt) {
           this.sortInViewMap = completeViewMap?.srt;
@@ -320,6 +323,8 @@ export class ListViewComponent implements OnInit {
   ngOnChanges(changes: SimpleChange) {}
 
   ngOnDestroy() {
+    console.log('$list view Destroyed');
+    this.commonService.setChipsForFilter([])
     this.activatedRouteSubscription &&
       this.activatedRouteSubscription.unsubscribe();
     this.magicModeToggleSubscription &&
@@ -332,7 +337,8 @@ export class ListViewComponent implements OnInit {
     this.groupByPaginationSubscription &&
       this.groupByPaginationSubscription.unsubscribe();
     this.commonService.setItemsPerPage(null);
-
+    this.applyAffecteeSubscription &&
+    this.applyAffecteeSubscription.unsubscribe();
     if (this.getCompleteViewMapSubscription)
       this.getCompleteViewMapSubscription.unsubscribe();
   }
@@ -1093,6 +1099,7 @@ export class ListViewComponent implements OnInit {
       'apply filter in list view',
       structuredClone(obj),
       structuredClone(this.filterObj),
+      this.viewMap
     );
     if (!this.applyFilterObj) this.applyFilterObj = obj;
 
@@ -1143,8 +1150,10 @@ export class ListViewComponent implements OnInit {
       } else {
         this.filterObj.groupBy = '';
       }
+      console.log("filter in modal or list view? ")
       // if (obj.searchText != undefined && obj.searchText.length > 0) {
         if(obj.parameters != undefined && obj.parameters){
+          this.filterObj.search=''
           obj.parameters.forEach((obj:any)=>{
             if(obj.type=='value'){
               this.filterObj.search +=`${obj.key} regex '${obj.editableValue}' `
@@ -1154,7 +1163,7 @@ export class ListViewComponent implements OnInit {
           })
           // console.log("after assigning chips to search",obj.filterObj.search)
         }
-        else{
+        else if(obj.searchText != undefined && obj.searchText.length > 0){ 
 
           this.filterObj.search = `name regex '${obj.searchText}'`;
         }
@@ -1169,8 +1178,5 @@ export class ListViewComponent implements OnInit {
     this.getViewData(query, projection, fieldviews_id, skip, limit, sort);
   }
 
-  ngOnDestory() {
-    this.applyAffecteeSubscription &&
-      this.applyAffecteeSubscription.unsubscribe();
-  }
+ 
 }

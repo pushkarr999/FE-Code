@@ -72,11 +72,12 @@
           element.visibility != VISIBILITY_ENUM['LABEL']))
     "
     [(ngModel)]="element.fValue"
+    ngDefaultControl
     class="timePicker"
     appearance="outline"
     [ngClass]="{ component: element[1240].valRepresentation == 17 }"
-    [customStyle]="element"
-  >
+    >
+    <!-- [customStyle]="element" -->
     <input
       id="hours"
       matInput
@@ -89,8 +90,8 @@
       (click)="focusInput($event)"
       [disabled]="magicModeEnabled || !element.canEdit"
       autocomplete="off"
-      [customStyle]="element"
-    />
+      />
+      <!-- [customStyle]="element" -->
     :
     <input
       id="minutes"

@@ -368,11 +368,17 @@ export class SearchSeeMoreComponent {
   }
 
   addBtnClicked(addBtn: any) {
-    console.log('This is the button ', this.singleSelectedElement);
+    console.log('This is the button ', this.singleSelectedElement, this.data);
     const qParams = this.activatedRoute.snapshot.queryParams;
 
     if (this.singleSelectedID.length > 0) {
-      this.commonService.setDataForChip(this.singleSelectedElement,[]);
+      if(this.data.data.eventType!='$pointer$'){
+        this.commonService.setDataForChip(this.singleSelectedElement,[]);
+        this.close()
+      }else if(this.data.data.eventType=='$pointer$'){
+        this.commonService.setDataForChip([],this.singleSelectedElement);
+        this.close()
+      }
       //   if(!this.isRelationalModal){
       //     if (!this.data['isFieldList'] && this.data['type'] != 'addRelation') {
       //       addBtn['cta'] = {

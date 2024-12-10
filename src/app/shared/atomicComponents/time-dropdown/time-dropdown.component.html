@@ -159,6 +159,7 @@
           <ngx-daterangepicker-material
             class="datePickerClass"
             [startDate]="selected.startDate"
+            ngDefaultControl
             [(ngModel)]="selected"
             (startDateChanged)="logSelectedDates($event)"
             (endDateChanged)="logSelectedDates($event)"

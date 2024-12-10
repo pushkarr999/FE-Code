@@ -15,7 +15,7 @@
   </div>
 </div>
 
-<div class="container">
+<div class="container" [customStyle]="element" >
   <div
     class="labelAndIcon"
     *ngIf="
@@ -100,8 +100,8 @@
       [ngClass]="{ disabled: magicModeEnabled }"
       False
       (click)="toggleChip(element)"
-      [customStyle]="element"
-    >
+      >
+      <!-- [customStyle]="element" -->
       <div class="operator">
         <p>{{ captionLabel }}</p>
       </div>

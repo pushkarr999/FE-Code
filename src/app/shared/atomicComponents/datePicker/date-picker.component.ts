@@ -42,6 +42,9 @@ export class DatePickerComponent implements ControlValueAccessor {
   }
   @Output() emitOutput: EventEmitter<any> = new EventEmitter();
 
+  @Input() tableInput!: any;
+  @Output() valueChange = new EventEmitter<any>();
+
   showDatepicker: boolean = true;
   formattedDateTime: string = '';
   validatedDate: boolean = true;
@@ -54,6 +57,11 @@ export class DatePickerComponent implements ControlValueAccessor {
   validDate: boolean = true;
 
   ngOnInit() {
+    if (!!this.tableInput) {
+      this.element = structuredClone(this.element);
+      this.element.fValue = structuredClone(this.tableInput);
+    }
+
     if (!this.element.fValue || this.element.fValue == null) {
       // this.element.fValue = new Date();
       // this.valueChanged(this.element.fValue);
@@ -91,6 +99,12 @@ export class DatePickerComponent implements ControlValueAccessor {
   //     // You can perform other actions here based on the new values
   //   }
   // }
+
+  ngOnChanges(change: SimpleChanges){
+    if (!!change['tableInput']) {
+      this.element.fValue = structuredClone(this.tableInput);
+    }
+  }
 
   openMatMenu() {
     this.dateTimePicker = structuredClone(this.dateTimeInput);
@@ -155,6 +169,7 @@ export class DatePickerComponent implements ControlValueAccessor {
 
   valueChanged(value: any): void {
     this.onChange(value);
+    this.valueChange.emit({ value: value, key: this.element.key });
     this.element.fValue = value;
   }
   writeValue(input: any) {

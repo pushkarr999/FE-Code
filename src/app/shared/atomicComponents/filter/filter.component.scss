@@ -9,12 +9,14 @@
   margin-inline: 1rem;
   align-items: center;
 }
-.first + .cdk-overlay-connected-position-bounding-box {
+::ng-deep .first + .cdk-overlay-connected-position-bounding-box {
+  top: 8.2% !important;
+  right: 0.87% !important;
 }
 ::ng-deep .second + .cdk-overlay-connected-position-bounding-box {
-  top: 164px !important;
+  top: 18.5% !important;
   right: 0px !important;
-  left: auto !important;
+  left: 54.8% !important;
 }
 .chip-row {
   border: 1px solid #adb5bd !important;
@@ -105,6 +107,7 @@
 }
 .inputMenu {
   background-color: red;
+
 }
 ::ng-deep .inputMenu.mat-mdc-menu-panel {
   width: 678px;
@@ -112,6 +115,7 @@
   min-width: 680px;
   margin-left: -44px;
   margin-top: -24px;
+  
 }
 .filterDiv {
   display: flex;
@@ -223,6 +227,7 @@
   min-height: 224px !important;
   width: 254px !important;
   overflow-x: hidden;
+  position: fixed;
 }
 .inputAndChip{
   width: 82%;
@@ -599,13 +604,13 @@
   height: 1.5rem;
   align-items: center;
   width: 100%;
-  margin-left: 1rem;
-  justify-content: center;
+  // margin-left: 1rem;
+  justify-content: space-evenly;
 }
 .modalSearchIcon {
-  width: 1rem !important;
-  height: 12px !important;
-  padding-right: 0.5rem !important;
+  width: 1.5rem !important;
+  height: 1.25rem !important;
+  // padding-right: 0.5rem !important;
 }
 
 ::ng-deep .mat-mdc-menu-content {

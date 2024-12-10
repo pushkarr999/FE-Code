@@ -3,16 +3,18 @@
   min-width: 100%;
   max-width: 100%;
   justify-content: space-between;
-
+  color: #6c757d;
+  font-size: 0.75rem;
+  font-family: Poppins;
   .chipsLabel {
     // position: fixed;
-    font-size: 0.75rem;
-    color: #6c757d;
+    // font-size: 0.75rem;
+    font-size: inherit;
+    // color: #6c757d;
+    color: inherit;
+    font-family: inherit;
     margin-right: 4px;
     white-space: nowrap;
-    // width: 23ch;
-    // max-width: 23ch;
-    // min-width: 23ch;
     text-overflow: ellipsis;
     white-space: nowrap;
     overflow: hidden;
@@ -22,9 +24,12 @@
 
 .labelAndIcon {
   display: flex;
-  width: 19ch;
-  max-width: 23ch;
+  width: 190px;
+  // max-width: 23ch;
   align-items: center;
+  font-family: inherit;
+  font-size: inherit;
+  color: inherit;
 }
 
 .iconStyle {

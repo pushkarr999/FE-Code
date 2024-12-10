@@ -95,7 +95,9 @@ export const makeGridsterPolicy = (
       } // adding parent label if available
       // console.log('EVALUATING CONDITION ', fields[fieldIndex]);
       // console.log('This is my fields', fields[fieldIndex], parentGridKey);
-
+      if(fields[fieldIndex].key=='unqv.condition.expr'){
+        console.log('$makeGridsterFIeld ', fields[fieldIndex]);
+      }
       fields[fieldIndex].parentGridKey = parentGridKey;
       if (fields[fieldIndex].accessControl) {
         const roleId = commonService?.getUserCredentials().roleId;
@@ -762,6 +764,7 @@ export const evaluateVisibleCondtions = (
 
 export function evaluateFunction(func: any, data: any, fields: any) {
   try {
+    console.log('$');
     const newData = new Function(`return ${func}`)()(data, fields);
     return newData;
   } catch (error) {
@@ -2965,7 +2968,7 @@ export function fieldValidationAccordingToValueType(
       inputValue.length > 0
     ) {
       console.log('in validation of integer', inputValue.includes('.'));
-      if (policyItem.fType == REV_TYPE_ENUM['DATETIME']) {
+      if (policyItem.fType == REV_TYPE_ENUM['DATETIME'] || policyItem.fType == REV_TYPE_ENUM['DATE'] || policyItem.fType == REV_TYPE_ENUM['TIME']) {
         //checking datetime format
         if (
           policyItem[1240].valRepresentation ==
@@ -3560,7 +3563,7 @@ export function applyAffectedv2(
               policy,
               dependentFields,
             );
-            
+            console.log('$affected dependentFieldData',dependentFieldData);
             const exprReturn = evaluateFunction(aff.expr, dependentFieldData, dependentField);
             console.log('Data is here of affectee exprReturn ', exprReturn);
             for (let expr in exprReturn) {
@@ -3597,4 +3600,43 @@ export function applyAffectedv2(
     // for (let aff of affectee) {
     // }
   }
+}
+
+export function  findMatchingFields(
+  policy: { [key: string]: FieldInterface },
+  keys: string[],
+): { [key: string]: FieldInterface }[] {
+  let result: { [key: string]: FieldInterface }[] = []; // Result is now an array of objects
+
+  for (const fieldid in policy) {
+    const currentField = policy[fieldid];
+    let keyIndex;
+    // Check if the key matches
+    console.log('currentfield', currentField, fieldid);
+
+    if (currentField.key) {
+      keyIndex = keys.indexOf(currentField.key);
+      if (keyIndex !== -1) {
+        // Push the entire fieldid element (as an object) into the result array
+        result.push({ [currentField.key]: currentField });
+
+        // Pop the matched key from the keys array
+        keys.splice(keyIndex, 1);
+      }
+    }
+
+    // Recursively check childs if they exist
+    if (currentField.childs) {
+      const childResult = findMatchingFields(currentField.childs, keys);
+      // Concatenate the child results into the main result array
+      result = result.concat(childResult);
+    }
+
+    // Stop traversing if no keys are left to match
+    if (keys.length === 0) {
+      break;
+    }
+  }
+
+  return result;
 }

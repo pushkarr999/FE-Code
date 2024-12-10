@@ -13,6 +13,7 @@ textarea {
   display: flex;
   max-width: 23ch;
   width: 19ch;
+  color: inherit;
 }
 .textAreaFormField {
   height: 4.5rem !important;
@@ -103,10 +104,14 @@ textarea {
   min-width: 100%;
   max-width: 100%;
   justify-content: space-between;
+  font-size: 0.75rem;
+  color: #6c757d;
+  font-family: Poppins;
+
   .textAreaLabel {
     // position: fixed;
-    font-size: 0.75rem;
-    color: #6c757d;
+    font-size: inherit;
+    color: inherit;
     margin-right: 4px;
     white-space: nowrap;
     // width: 23ch;

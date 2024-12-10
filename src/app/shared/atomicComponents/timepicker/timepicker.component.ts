@@ -48,6 +48,9 @@ export class TimepickerComponent implements ControlValueAccessor {
 
   timeOffset = new Date().getTimezoneOffset();
 
+  @Input() tableInput!: any;
+  @Output() valueChange = new EventEmitter<any>();
+
   getSelectedTime() {
     return {
       hours: this.hours,
@@ -69,6 +72,12 @@ export class TimepickerComponent implements ControlValueAccessor {
   blankfValue: boolean = false;
 
   ngOnInit() {
+
+    if (!!this.tableInput) {
+      this.element = structuredClone(this.element);
+      this.element.fValue = structuredClone(this.tableInput);
+    }
+
     if (
       (typeof this.element.fValue == 'string' && this.element.fValue == '') ||
       this.element.fValue == null
@@ -157,6 +166,11 @@ export class TimepickerComponent implements ControlValueAccessor {
 
   ngOnChanges(changes: SimpleChanges) {
     console.log('Input element changed');
+
+
+    if (!!changes['tableInput']) {
+      this.element.fValue = structuredClone(this.tableInput);
+    }
 
     if (changes['element']) {
       console.log(
@@ -312,6 +326,8 @@ export class TimepickerComponent implements ControlValueAccessor {
       console.log('timeperiods', period);
     }
     const formattedTimestring = `${formattedTime} ${period.toUpperCase()}`;
+
+    this.valueChange.emit({ value: formattedTimestring, key: this.element.key });
     this.onChange(formattedTimestring);
   }
 

@@ -3,12 +3,16 @@
   max-width: 100%;
   justify-content: space-between;
   display: flex;
+  font-size: 0.75rem;
+  color: #6c757d;
+  font-family: Poppins;
   .label,
   .labelValue {
     // position: fixed;
-    font-size: 0.75rem;
-    color: #6c757d;
     // margin-right: 22px;
+    font-family: inherit;
+    font-size: inherit;
+    color: inherit;
     margin-right: 4px;
     white-space: nowrap;
     // width: 26ch;
@@ -22,8 +26,11 @@
 
   .labelWithIcon {
     // position: fixed;
-    font-size: 0.75rem;
-    color: #6c757d;
+    // font-size: 0.75rem;
+    // color: #6c757d;
+    font-size: inherit;
+    color: inherit;
+    font-family: inherit;
     margin-right: 4px;
     white-space: nowrap;
     width: 18ch;
@@ -37,8 +44,10 @@
 
   .labelAndIcon {
     display: flex;
-    max-width: 19ch;
-    width: 19ch;
+    // max-width: 19ch;
+    width: 196px;
+    font-family: inherit;
+    color: inherit;
   }
 
   .savedlabelIcon {

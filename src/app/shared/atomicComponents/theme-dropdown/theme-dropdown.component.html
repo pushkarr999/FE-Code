@@ -68,8 +68,8 @@
     ></mat-icon>
   </div>
 
+  <!-- [customStyle]="element['1240']" -->
   <mat-form-field
-    [customStyle]="element['1240']"
     *ngIf="
       element &&
       ((element[1240] &&
@@ -99,6 +99,7 @@
         panelClass="userConsoleDropdown"
         #dropdown
         [(ngModel)]="dropdownValue"
+        ngDefaultControl
         (selectionChange)="callDropDownCta($event, element)"
         [placeholder]="
           element.placeHolder != undefined ? element.placeHolder + '' : ''
