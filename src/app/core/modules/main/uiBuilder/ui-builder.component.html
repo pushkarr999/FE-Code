@@ -68,7 +68,14 @@
   <ng-container *ngFor="let item of gridsterPolicy | keyvalue">
     <div
       class="grid-stack-item"
-      *ngIf="item && item.value && item.value['1240']"
+      *ngIf="
+        item &&
+        item.value &&
+        item.value['1240'] &&
+        item.value['1240'].visible != undefined &&
+          ((magicModeEnabled && !item.value['1240'].visible.isVisible) ||
+            item.value['1240'].visible.isVisible)
+      "
       [attr.gs-x]="item.value['1240'].layout.x"
       [attr.gs-y]="item.value['1240'].layout.y"
       [attr.gs-w]="item.value['1240'].layout.cols"

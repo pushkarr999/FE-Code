@@ -6,16 +6,25 @@
       [ngStyle]="{ width: magicModeEnabled ? '90%' : '95%' }"
       *ngIf="element.childs !== undefined"
     >
-      <div
-        class="tab"
-        [id]="tab.key + 'tab'"
+      <ng-container
         *ngFor="let tab of cloneTabs | keyvalue: compareFn; let i = index"
-        [ngClass]="i == activeTabIndex ? 'activeTab' : ''"
-        (click)="changeTab(tab, i)"
-        (click)="selectItem(tab.key, $event)"
       >
-        {{ tab.value.name }}
-      </div>
+        <div
+          class="tab"
+          [id]="tab.key + 'tab'"
+          [ngClass]="i == activeTabIndex ? 'activeTab' : ''"
+          (click)="changeTab(tab, i)"
+          (click)="selectItem(tab.key, $event)"
+          *ngIf="
+            tab.value['1240'] != undefined &&
+            tab.value['1240'].visible != undefined &&
+              ((magicModeEnabled && !tab.value['1240'].visible.isVisible) ||
+                tab.value['1240'].visible.isVisible)
+          "
+        >
+          {{ tab.value.name }}
+        </div>
+      </ng-container>
     </div>
 
     <div
@@ -84,14 +93,25 @@
       class="magicModeTab"
       *ngIf="element.childs !== undefined"
     >
-      <div
-        class="tab"
+      <ng-container
         *ngFor="let tabs of getObjectKeys(element.childs); let i = index"
-        [ngClass]="i == activeTabIndex ? 'activeTab' : ''"
-        (click)="changeTab(element.childs[tabs], i)"
       >
-        {{ element.childs[tabs].name }}
-      </div>
+        <div
+          class="tab"
+          [ngClass]="i == activeTabIndex ? 'activeTab' : ''"
+          (click)="changeTab(element.childs[tabs], i)"
+          *ngIf="
+            element.childs[tabs];
+            value: ['1240'] != undefined &&
+              element.childs[tabs]['1240'].visible != undefined &&
+                ((magicModeEnabled &&
+                  !element.childs[tabs]['1240'].visible.isVisible) ||
+                  element.childs[tabs]['1240'].visible.isVisible)
+          "
+        >
+          {{ element.childs[tabs].name }}
+        </div>
+      </ng-container>
     </div>
   </div>
   <!-- <app-ui-builder [gridsterOptions]="gridsterOptions" [bgColor]="'white'" [gridsterPolicy]="gridsterPolicy"
@@ -114,38 +134,44 @@
 >
   <div class="scrollbar">
     <div class="hamburgerOptions grid-stack editable" id="hamburger">
-      <div
-        class="grid-stack-item hamLabel"
-        [attr.gs-x]="0"
-        [attr.gs-y]="tabs[tab.key]['1240']?.layout?.x"
-        [attr.gs-w]="12"
-        [attr.gs-h]="1"
-        [attr.gs-id]="tab.key"
-        [id]="tab.key"
+      <ng-container
         *ngFor="let tab of tabs | keyvalue: compareFn; let i = index"
       >
         <div
-          class="grid-stack-content grid-content"
-          *ngIf="tab.key"
-          id="tab-{{ tab.key }}"
-          gs-autoPosition="false"
-          (click)="changeTab(tabs[tab.key], tabs[tab.key]['1240']?.layout?.x)"
-          [ngStyle]="{
-            color:
-              tabs[tab.key]['1240']?.layout?.x == activeTabIndex
-                ? '#326EE9'
-                : '#6C757D',
-          }"
+          class="grid-stack-item hamLabel"
+          [attr.gs-x]="0"
+          [attr.gs-y]="tabs[tab.key]['1240']?.layout?.x"
+          [attr.gs-w]="12"
+          [attr.gs-h]="1"
+          [attr.gs-id]="tab.key"
+          [id]="tab.key"
+          *ngIf="
+            tab.value['1240'] != undefined &&
+            tab.value['1240'].visible != undefined &&
+              ((magicModeEnabled && !tab.value['1240'].visible.isVisible) ||
+                tab.value['1240'].visible.isVisible)
+          "
         >
-          {{ tabs[tab.key].name }}
-          <mat-icon
-            *ngIf="magicModeEnabled"
-            class="dragIcon"
-            [svgIcon]="'move'"
-            [customStyle]="moveIcon"
-          ></mat-icon>
+          <div
+            class="grid-stack-content grid-content"
+            *ngIf="tab.key"
+            id="tab-{{ tab.key }}"
+            gs-autoPosition="false"
+            (click)="changeTab(tabs[tab.key], i)"
+            [ngStyle]="{
+              color: i == activeTabIndex ? '#326EE9' : '#6C757D',
+            }"
+          >
+            {{ tabs[tab.key].name }}
+            <mat-icon
+              *ngIf="magicModeEnabled"
+              class="dragIcon"
+              [svgIcon]="'move'"
+              [customStyle]="moveIcon"
+            ></mat-icon>
+          </div>
         </div>
-      </div>
+      </ng-container>
     </div>
   </div>
 </mat-menu>

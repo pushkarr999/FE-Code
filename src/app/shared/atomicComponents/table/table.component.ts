@@ -242,17 +242,53 @@ export class TableComponent implements OnChanges, AfterViewInit {
       this.totalColumnsInTable = 0;
       let columnKeys = Object.keys(this.columns || {});
       if (columnKeys.length > 0 && this.columns !== undefined) {
+        const visibleCol: any = {};
         //Calculate total number of columns occupied by the table
-        columnKeys.forEach((key: string) => {
+        columnKeys.forEach((key: string, index: number) => {
           if (this.columns !== undefined) {
             let column = this.columns[key];
-            this.totalColumnsInTable += column['1240']?.layout.cols;
+            if (column.visible.isVisible && !this.magicModeEnabled) {
+              this.totalColumnsInTable += column['1240']?.layout.cols;
+            } else if (this.magicModeEnabled) {
+              this.totalColumnsInTable =
+                this.totalColumnsInTable +
+                (column['1240'].oldCol
+                  ? column['1240'].oldCol
+                  : column['1240']?.layout.cols);
+              column['1240'].layout.cols = column['1240'].oldCol
+                ? column['1240'].oldCol
+                : column['1240'].layout.cols;
+            }
+            if (column.visible.isVisible) {
+              visibleCol[key] = column;
+            }
           }
         });
 
-        // if (this.totalColumnsInTable < 60) {
-        //   this.totalColumnsInTable = 60;
-        // }
+        const visibleColKeys = Object.keys(visibleCol);
+        if (
+          visibleColKeys.length > 0 &&
+          columnKeys.length > 0 &&
+          this.totalColumnsInTable < this.viewPortColumns &&
+          !this.magicModeEnabled
+        ) {
+          visibleColKeys.forEach((visibleKey: string, index: number) => {
+            if (index === visibleColKeys.length - 1) {
+              visibleCol[visibleKey]['1240'].oldCol =
+                visibleCol[visibleKey]['1240'].layout.cols;
+              visibleCol[visibleKey]['1240'].layout.cols =
+                visibleCol[visibleKey]['1240'].layout.cols +
+                (this.viewPortColumns - this.totalColumnsInTable);
+            }
+          });
+        }
+        if (
+          this.totalColumnsInTable < this.viewPortColumns &&
+          columnKeys.length > 0 &&
+          !this.magicModeEnabled
+        ) {
+          this.totalColumnsInTable = this.viewPortColumns;
+        }
         // this.totalColumnsInTable = 100;
         let widthScroll = Math.ceil(
           ((this.magicModeEnabled && !this.isInsideTableCard
@@ -293,6 +329,26 @@ export class TableComponent implements OnChanges, AfterViewInit {
         };
 
         this.grid = GridStack.init(this.rowOptions, element);
+        if (!this.magicModeEnabled) {
+          this.grid.compact('compact');
+        } else {
+          // this.grid.compact('list');
+          if (columnKeys.length > 0 && this.columns != undefined) {
+            columnKeys.forEach((colKey) => {
+              const getGridItems = document.getElementById(
+                `${this.columns[colKey].fieldviews_id}${this.columns[colKey]._id}`,
+              );
+              if (!!getGridItems) {
+                this.grid.update(getGridItems, {
+                  x: this.columns[colKey]['1240'].layout.x,
+                  y: this.columns[colKey]['1240'].layout.y,
+                  w: this.columns[colKey]['1240'].layout.cols || 5,
+                  h: this.columns[colKey]['1240'].layout.rows,
+                });
+              }
+            });
+          }
+        }
         this.gridInitialized = true;
 
         //Calculate the width for empty space

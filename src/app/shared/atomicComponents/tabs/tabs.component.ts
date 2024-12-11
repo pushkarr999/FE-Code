@@ -796,7 +796,7 @@ export class TabsComponent implements AfterViewInit {
   }
 
   changeTabHamburger(tab: FieldInterface, index: number) {
-    console.log('Change tab triggereddd', tab);
+    console.log('Change tab triggereddd', tab, ' index ', index);
     const containerElement = this.scrollableTabHeader.nativeElement;
 
     // Scroll to the right if the tab is beyond the visible range
@@ -844,7 +844,7 @@ export class TabsComponent implements AfterViewInit {
   changeTab(tab: any, index: number, cta = true) {
     //Setting timeout so that the close operation is done first
     setTimeout(() => {
-      console.log('Change tab triggereddd', tab);
+      console.log('Change tab triggereddd', tab, ' index ', index);
       const containerElement = this.scrollableTabHeader.nativeElement;
 
       // Scroll to the right if the tab is beyond the visible range
@@ -1296,7 +1296,7 @@ export class TabsComponent implements AfterViewInit {
         margin: 0,
         minRow: Object.keys(this.element.childs).length,
         maxRow: Object.keys(this.element.childs).length,
-        float: true,
+        float: false,
         acceptWidgets: false,
         draggable: {
           handle: '.dragIcon',

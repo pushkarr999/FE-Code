@@ -347,6 +347,7 @@ export const keysToInsertInsideScreen: string[] = [
   'edit',
   'access_view',
   'access_control',
+  'accessControl',
 ];
 
 export const screenSizes: string[] = ['1240'];
