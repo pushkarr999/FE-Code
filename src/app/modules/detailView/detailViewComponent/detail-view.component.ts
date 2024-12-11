@@ -543,7 +543,8 @@ export class DetailViewComponent implements OnInit, OnDestroy {
       viewType: 2,
     };
 
-    if (getViewMapFromToggle == undefined) data['resourceId'] = this.resourceId;
+    if (getViewMapFromToggle == undefined || this.collection == 'workflows')
+      data['resourceId'] = this.resourceId;
 
     if (
       type != undefined &&
