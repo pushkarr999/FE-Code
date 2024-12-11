@@ -84,7 +84,7 @@ export class TableCardComponent {
       .subscribe((data) => {
         console.log('Data is here of affectee', data);
 
-        if (data && data.field) {
+        if (data && data.field && !this.isMagicModeEnabled) {
           applyAffectedv2(data, this.gridstackPolicy);
         }
       });

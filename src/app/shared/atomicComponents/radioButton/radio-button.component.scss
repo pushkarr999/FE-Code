@@ -4,16 +4,23 @@
   // max-width: 26.5ch;
   // justify-content: space-between;
   align-items: start;
+  font-family: Poppins;
+  color: #6c757d;
+  font-size: 0.75rem;
   .Label {
     // position: fixed;
-    font-size: 0.75rem;
-    color: #6c757d;
+    font-size: inherit;
+    color: inherit;
+    font-family: inherit;
     margin-right: 4px;
     white-space: nowrap;
     text-overflow: ellipsis;
     white-space: nowrap;
     overflow: hidden;
     max-width: 158px;
+    font-family: inherit;
+    color: inherit;
+    font-size: inherit;
   }
 
   .optionInput {
@@ -134,6 +141,9 @@
 .labelAndIcon {
   display: flex;
   min-width: 185px;
+  font-family: inherit;
+  color: inherit;
+  font-size: inherit;
 }
 .unitOption {
   ::ng-deep .mdc-form-field > label {

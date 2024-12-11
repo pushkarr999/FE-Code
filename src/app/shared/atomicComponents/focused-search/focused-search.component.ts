@@ -78,7 +78,7 @@ export class FocusedSearchComponent implements OnInit,AfterViewInit, OnDestroy,O
     if(changes['isMenuOpen']){
 
       console.log("Firstelememt in focused search",this.firstElement,this.inputElement,this.isMenuOpen)
-    
+      this.textTyped.emit("")
     if (this.inputElement) {
       setTimeout(() => {
 

@@ -941,7 +941,7 @@ export class FormBuilderComponent implements OnInit, OnChanges {
           animate: false,
           handle: '.drag',
           staticGrid: false,
-          disableDrag: this.magicModeEnabled ? false : true,
+          disableDrag: (this.magicModeEnabled && !this.inMagicModal)? false : true,
           disableResize: true,
           cellHeight: 48,
           margin: 0,

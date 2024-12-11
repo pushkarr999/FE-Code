@@ -507,14 +507,14 @@ export class DetailViewComponent implements OnInit, OnDestroy {
     this.applyAffecteeSubscription = this.commonService
       .getApplyAffectee()
       .subscribe((data) => {
-        if (data && data.field) {
+        if (data && data.field && !this.isMagicModeEnabled) {
           applyAffectedv2(
             data,
             this.genericGridsterPolicy,
             true,
             this.commonService,
           );
-          if (Object.keys(this.gridsterPolicy).length != 0) {
+          if (Object.keys(this.gridsterPolicy).length != 0 ) {
             applyAffectedv2(
               data,
               this.gridsterPolicy,

@@ -374,7 +374,7 @@ abc:any;
   
         setTimeout(() => {
           
-          let overlayRef = this.trigger._overlayRef._pane
+          let overlayRef = this.trigger?._overlayRef?._pane
           if (overlayRef) {
     
             // Modify the position of the menu by setting the left property
@@ -405,7 +405,7 @@ abc:any;
       trigger.openMenu();
       this.opened = true;
       if (!this.apiCalled) {
-        this.callReadForDropdown();
+        // this.callReadForDropdown();
       }
       let focusSearchDocument = document.getElementById("focusedSearch")
       if (focusSearchDocument) {
@@ -476,7 +476,7 @@ abc:any;
           key: 1,
           limit: 'listTable limit 20',
           skip: 'listTable skip 0',
-          query: `dbConfig.source eq '${this.collection}' and state eq 0`,
+          query: `dbConfig.source eq '${this.collection}' and state eq 0 and fType in [0,1,2,3,4,5,6,7,8,9]`,
         },
         paginator: {
           _id: 1,
@@ -577,7 +577,11 @@ abc:any;
         if (params['tabId'] == undefined) {
           this.route.navigateByUrl('noPageFound');
         }
-        this.callReadForDropdown()
+        
+        console.log("Is api already called?",this.apiCalled)
+        if(!this.apiCalled){
+          this.callReadForDropdown()
+        }
       },
     );
 

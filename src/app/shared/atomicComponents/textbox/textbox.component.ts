@@ -53,13 +53,13 @@ export class TextboxComponent implements ControlValueAccessor {
   ) {}
   ngOnInit() {
     console.log('element in textbox', this.element, this.element.help);
+    //if this is a table textbox then deep copy the reference of row
+    if (this.tableInput != undefined) {
+      this.element = structuredClone(this.element);
+    }
 
     this.oldValue = structuredClone(this.element.fValue);
 
-    //if this is a table textbox then deep copy the reference of row
-    if (!!this.tableInput) {
-      this.element = structuredClone(this.element);
-    }
 
     if (
       this.element.valRepresentation == 29 ||
@@ -72,7 +72,7 @@ export class TextboxComponent implements ControlValueAccessor {
   }
 
   ngOnChanges(change: SimpleChanges) {
-    if (!!change['tableInput']) {
+    if (change['tableInput'] != undefined) {
       this.element.fValue = structuredClone(this.tableInput);
     }
   }

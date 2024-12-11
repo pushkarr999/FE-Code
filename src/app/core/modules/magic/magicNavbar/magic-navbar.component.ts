@@ -568,6 +568,7 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
   queryParamsSubscription!: Subscription;
   routerEventSubscription!: Subscription;
   navigatioBarSubscription!: Subscription;
+  getMagicNavbarDataSubscription!: Subscription;
   paramsKey!: string;
   navBarBodyPolicy!: { [key: string]: FieldInterface };
   updateFieldId: any;
@@ -937,6 +938,24 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
         console.log('MAGIC DATA: ', this.selectedElement);
       });
     this.commonService.getPageListener().subscribe((data) => {});
+
+    this.getMagicNavbarDataSubscription=  this.commonService.getMagicNavbarDataSubscription().subscribe((data) => {
+        console.log('$magicNavbarDataSubscription ',data);
+        if(data.collection=='fields'){
+          this.fieldsTabProperties.forEach((field) =>{
+            // console.log('$changingsTabProperties ',field);
+            field.fValue=data['data'][field.key+'']
+            this.fieldsNewCopy[field.key+''] = field.fValue;
+          })
+        }
+        else  if(data.collection=='fieldviews'){
+          this.fieldsViewProperties.forEach((field) =>{
+            console.log('$changingsTabProperties ',field);
+            field.fValue=data['data'][field.key+'']
+          })
+        }
+      })
+
 
     this.tableColumListenerSubscription = this.commonService
       .getTableColumnsListener()
@@ -2627,6 +2646,10 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
       this.deleteFieldViewSubscription.unsubscribe();
     if (this.deleteFieldSubscription)
       this.deleteFieldSubscription.unsubscribe();
+
+    if(this.getMagicNavbarDataSubscription){
+      this.getMagicNavbarDataSubscription.unsubscribe()
+    }
 
     this.dataInMagicNavBarSubscription &&
       this.dataInMagicNavBarSubscription.unsubscribe();
