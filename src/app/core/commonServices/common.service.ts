@@ -172,9 +172,21 @@ private chipsArray!: Array<any>;
   private userVerified = false;
   private applyAffected = new Subject<{ field: FieldInterface }>();
   private reCalulateContainer = new Subject();
+  private magicNavbarDataSubscription = new Subject<any>();
 
   otherViewMapsHashmap: any = {};
 magicModalData:any = '';
+
+setmagicNavbarData(data: any,collection:string){
+  const subscriptionData={
+    data: data,
+    collection: collection
+  }
+  this.magicNavbarDataSubscription.next(subscriptionData);
+}
+getMagicNavbarDataSubscription(){
+  return this.magicNavbarDataSubscription.asObservable()
+}
   setNavbarFields(fields:any){
     this.modalFields=fields;
   }

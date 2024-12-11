@@ -29,7 +29,7 @@
   border: 1px solid var(--chip-border-color);
   border-radius: 1rem;
   padding: 0rem 0.75rem;
-  background-color: var(--chip-background-color);
+  // background-color: var(--chip-background-color);
   height: 24px;
   overflow: hidden;
   width: auto;
@@ -83,20 +83,27 @@ p {
   // max-width: 26.5ch;
   // justify-content: space-between;
   align-items: center;
+  font-family: Poppins;
+  color: #6c757d;
+  font-size: 0.75rem;
   .Label {
     // position: fixed;
-    font-size: 0.75rem;
-    color: #6c757d;
     margin-right: 4px;
     white-space: nowrap;
     text-overflow: ellipsis;
     white-space: nowrap;
     overflow: hidden;
     max-width: 160px;
+    font-family: inherit;
+    color: inherit;
+    font-size: inherit;
   }
 }
 
 .labelAndIcon {
   display: flex;
   min-width: 19ch;
+  font-family: inherit;
+  color: inherit;
+  font-size: inherit;
 }

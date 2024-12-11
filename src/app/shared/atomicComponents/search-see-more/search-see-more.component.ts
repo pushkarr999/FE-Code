@@ -259,11 +259,11 @@ export class SearchSeeMoreComponent {
             (this.activepage > 0 ? this.activepage - 1 : this.activepage) *
             this.itemsPerpage
           }`,
-          query: `dbConfig.source eq '${this.collection}' and state eq 0`,
+          query: `dbConfig.source eq '${this.collection}' and state eq 0 and fType in [0,1,2,3,4,5,6,7,8,9]`,
         },
         paginator: {
           _id: 1,
-          query: `dbConfig.source eq '${this.collection}' and state eq 0`,
+          query: `dbConfig.source eq '${this.collection}' and state eq 0 and fType in [0,1,2,3,4,5,6,7,8,9]`,
         },
       },
     };

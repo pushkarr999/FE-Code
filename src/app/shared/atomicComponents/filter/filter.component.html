@@ -170,7 +170,7 @@
           class="looperButtons"
           (click)="optionButtonClicked(option)"
         ><div *ngIf="event!='$pointer$'">
-          Search in &nbsp;<b> {{ option.name }}</b></div>
+          Search in &nbsp;<span style="font-weight: 700;"> {{ option.name }}</span></div>
           <div *ngIf="event=='$pointer$'">{{option.name}}</div>
         </button>
       </div>

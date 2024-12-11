@@ -814,7 +814,17 @@ export const evaluateVisibleCondtions = (
 
 export function evaluateFunction(func: any, data: any, fields: any) {
   try {
-    console.log('$');
+    const dataKeys=Object.keys(data||{});
+    if (dataKeys.length>0){
+      dataKeys.forEach(key=>{
+        if(key.includes('magicModal')){
+          let newKey=key.slice(10);
+          data[newKey]=data[key]
+        }
+        
+      })
+    }
+    console.log('$NEW EVALUATION FUNCTION ',data);
     const newData = new Function(`return ${func}`)()(data, fields);
     return newData;
   } catch (error) {
@@ -3513,10 +3523,12 @@ export function findFieldByKeyInPolicy(
   key: { ref_id: string; action: string },
   policy: any
 ) {
+  console.log('$findFieldByKeyInPolicy ',key);
   let keySplit = key.ref_id.split('.').splice(1);
   let current = policy;
   for (let k = 0; k < keySplit.length; k++) {
     if (k === keySplit.length - 1) {
+      console.log('$Return findFieldByKeyInPolicy ',current);
       return current[keySplit[k]];
     } else {
       if (current && current[keySplit[k]]) {
@@ -3532,6 +3544,8 @@ export function findFieldByKeyInPolicy(
       }
     }
   }
+  console.log('$Return findFieldByKeyInPolicy ',current);
+
   return current;
 }
 
@@ -3614,6 +3628,7 @@ export function applyAffectedv2(
       if (!fieldDef && aff.ref_id.indexOf('body') != -1) {
         fieldDef = findFieldByKeyInPolicy(aff, policy['body']);
       }
+      // console.log(');
       if (!!fieldDef && !!fieldDef['1240'] && fieldDef['1240'].affected) {
         console.log('Field def ', fieldDef);
         for (let aff of fieldDef['1240'].affected) {

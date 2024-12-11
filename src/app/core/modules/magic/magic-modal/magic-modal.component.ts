@@ -9,6 +9,7 @@ import { ToasterComponent } from 'src/app/shared/atomicComponents/toaster/toaste
 import { FAILURE, SUCCESS, rowsBasedOnValRepresentation } from 'src/app/utilities/constants/constants';
 import {
   addAffectee,
+  applyAffectedv2,
   fieldValidationAccordingToValueType,
   findMatchingFields,
   findObjectWithValRepresentation,
@@ -170,6 +171,28 @@ export class MagicModalComponent {
     if (this.data) {
       this.resourceId = this.data.field._id;
     }
+
+
+    this.commonService
+    .getApplyAffectee()
+    .subscribe((data) => {
+      if (data && data.field) {
+        applyAffectedv2(
+          data,
+          this.genericGridsterPolicy,
+          true,
+          this.commonService,
+        );
+        // if (Object.keys(this.gridsterPolicy).length != 0 ) {
+        //   applyAffectedv2(
+        //     data,
+        //     this.gridsterPolicy,
+        //     true,
+        //     this.commonService,
+        //   );
+        // }
+      }
+    });
     this.activatedRoute.queryParams.subscribe((params) => {
       this.commonService.resetGlobalFormValue();
       // if (params['resourceType'] != undefined) {
@@ -181,7 +204,7 @@ export class MagicModalComponent {
 
       //   this.commonService.setResourceID(this.resourceId);
       // }
-
+      // this.collection=this.commonService.getMagicModalData().collection
       if (params['collection'] != undefined) {
         this.collection = params['collection'];
       }
@@ -198,30 +221,37 @@ export class MagicModalComponent {
 
       const formValue = this.commonService.getGlobalFormValue();
       // this.getValueFromForm(formValue.oldValue)
-      const differingValue = getNewValuesForDifferingKeys(
-        formValue.oldValue,
-        formValue.newValue,
-      );
+      const differingValue = this.getValueFromForm(formValue.oldValue)
       console.log(
         'Global Submit has been called',
         formValue,
         differingValue,
+        
       );
-      const differValueKeys = Object.keys(differingValue || {});
-      let valueWithoutMagicModal: any = {}
-      differValueKeys.forEach((key: string) => {
-        if (key.includes('magicModal')) {
+    const differingKeys = Object.keys(differingValue||{});
+    if(differingKeys.length>0){
 
-          let newKey = key.slice(10)
-          valueWithoutMagicModal[newKey] = differingValue[key + '']
-        }
-      })
-      console.log('$valueWithoutMagicModal ', valueWithoutMagicModal, formValue.newValue);
+      const collection=this.commonService.getMagicModalData().collection
+      this.commonService.setmagicNavbarData(differingValue,collection);
+    }
+    
       this.commonService.changePage(0);
 
     })
   }
-  getValueFromForm(value:any){}
+  getValueFromForm(data: any) {
+    let values: any = {}
+    const formKeys = Object.keys(data || {});
+    formKeys.forEach((formKey) => {
+      const fieldKeys = Object.keys(data[formKey] || {})
+      fieldKeys.forEach((fieldKey) => {
+        let newFieldKey=fieldKey.slice(10)
+        values[newFieldKey] = data[formKey][fieldKey]
+      })
+    })
+    return values
+
+  }
   onSave() {
     const formValue = this.commonService.getGlobalFormValue();
     const differingValue = getNewValuesForDifferingKeys(

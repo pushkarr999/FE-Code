@@ -105,7 +105,7 @@ export class ListViewComponent implements OnInit {
     this.applyAffecteeSubscription = this.commonService
       .getApplyAffectee()
       .subscribe((data) => {
-        if (data && data.field) {
+        if (data && data.field && !this.isMagicModeEnabled) {
           applyAffectedv2(data, this.gridsterPolicy);
         }
       });

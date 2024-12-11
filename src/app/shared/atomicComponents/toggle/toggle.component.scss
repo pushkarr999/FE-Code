@@ -5,9 +5,6 @@
 .toggleLabel {
   // display: flex;
   // align-items: center;
-  font-size: 0.75rem;
-  line-height: 0.975rem;
-  color: #6c757d;
   margin-right: 4px;
   white-space: nowrap;
   max-width: 163px;
@@ -15,6 +12,9 @@
   white-space: nowrap;
   overflow: hidden;
   padding-top: 1px;
+  font-family: inherit;
+  color: inherit;
+  font-size: inherit;
 }
 input[type="checkbox"]:disabled {
   pointer-events: none; /* Prevent the checkbox from blocking clicks */
@@ -33,9 +33,15 @@ input[type="checkbox"]:disabled {
   // max-width: 23ch;
   // justify-content: space-between;
   align-items: center;
+  font-family: Poppins;
+  color: #6c757d;
+  font-size: 0.75rem;
 }
 .labelAndIcon {
   display: flex;
+  font-family: inherit;
+  color: inherit;
+  font-size: inherit;
 }
 .minWidthLabelAndIcon {
   min-width: 19ch;
@@ -129,4 +135,5 @@ input + .slider {
   white-space: nowrap;
   overflow: hidden;
   max-width: 19ch;
+  color:inherit
 }
