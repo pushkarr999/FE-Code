@@ -1,4 +1,4 @@
-import { Component, Input } from '@angular/core';
+import { Component, EventEmitter, Input, Output } from '@angular/core';
 import { VISIBILITY_ENUM } from 'src/app/utilities/constants/constants';
 import FieldInterface from 'src/app/utilities/interfaces/field.interface';
 
@@ -9,6 +9,8 @@ import FieldInterface from 'src/app/utilities/interfaces/field.interface';
 })
 export class MagicToggleComponent {
   @Input() element!: FieldInterface;
+  @Input() removeLabelMinWith: boolean = false;
+  @Output() emitToggle: EventEmitter<boolean> = new EventEmitter<boolean>();
   VISIBILITY_ENUM = VISIBILITY_ENUM;
 
   ngOnInit() {
@@ -18,6 +20,9 @@ export class MagicToggleComponent {
   }
 
   toggle() {
-    if (this.element.canEdit) this.element.fValue = !this.element.fValue;
+    if (this.element.canEdit) {
+      this.element.fValue = !this.element.fValue;
+      this.emitToggle.emit(this.element.fValue);
+    }
   }
 }

@@ -69,7 +69,7 @@ export class CommonService {
     fields: {},
     fieldViews: {},
   };
-  modalFields:{[key:string]:string}= {};
+  modalFields: { [key: string]: string } = {};
 
   canvasStates: { [key: string]: boolean } = {};
 
@@ -129,6 +129,8 @@ export class CommonService {
   private handleFormDelete = new Subject<string>();
   private handleAccordionDrop = new Subject<string>();
   private handleAccordionDelete = new Subject<string>();
+  private viewmapModeSubscription = new Subject<boolean>();
+  private developerModeSubscription = new Subject<boolean>();
   private widgetDragStart = new Subject<{
     event: Event;
     element: GridHTMLElement;
@@ -159,7 +161,7 @@ export class CommonService {
   private previousSelectedGroupBy!: IGroupBy | null;
   private groupByArr!: Array<string>;
   private filter!: IFilter;
-private chipsArray!: Array<any>;
+  private chipsArray!: Array<any>;
   private itemsPerPage: number | null = null;
   private gridsterPolicy: { [key: string]: FieldInterface } | null = null;
   private genericGridsterPolicy: { [key: string]: FieldInterface } | null =
@@ -175,33 +177,47 @@ private chipsArray!: Array<any>;
   private magicNavbarDataSubscription = new Subject<any>();
 
   otherViewMapsHashmap: any = {};
-magicModalData:any = '';
+  magicModalData: any = '';
 
-setmagicNavbarData(data: any,collection:string){
-  const subscriptionData={
-    data: data,
-    collection: collection
+  setmagicNavbarData(data: any, collection: string) {
+    const subscriptionData = {
+      data: data,
+      collection: collection,
+    };
+    this.magicNavbarDataSubscription.next(subscriptionData);
   }
-  this.magicNavbarDataSubscription.next(subscriptionData);
-}
-getMagicNavbarDataSubscription(){
-  return this.magicNavbarDataSubscription.asObservable()
-}
-  setNavbarFields(fields:any){
-    this.modalFields=fields;
+  getMagicNavbarDataSubscription() {
+    return this.magicNavbarDataSubscription.asObservable();
   }
-  getNavbarFields(){
+  setNavbarFields(fields: any) {
+    this.modalFields = fields;
+  }
+  getNavbarFields() {
     return this.modalFields;
   }
 
-  setMagicModalData(collection:any){
-    this.magicModalData=collection;
+  setMagicModalData(collection: any) {
+    this.magicModalData = collection;
   }
-  getMagicModalData(){
+  getMagicModalData() {
     return this.magicModalData;
   }
   setOtherViewMaps(viewMaps: any) {
     this.otherViewMapsHashmap = viewMaps;
+  }
+
+  getViewmapModeSubscription() {
+    return this.viewmapModeSubscription;
+  }
+  setViewmapModeSubscription(event: boolean) {
+    this.viewmapModeSubscription.next(event);
+  }
+
+  getDeveloperModeSubscription() {
+    return this.developerModeSubscription;
+  }
+  setDeveloperModeSubscription(event: boolean) {
+    this.developerModeSubscription.next(event);
   }
 
   getOtherViewMaps() {
@@ -240,7 +256,7 @@ getMagicNavbarDataSubscription(){
         console.log(
           'Differences detected in widgetPolicies',
           this.widgetPolicies[obj],
-          policies[obj],
+          policies[obj]
         );
         this.widgetPolicies[obj] = policies[obj];
       }
@@ -249,7 +265,7 @@ getMagicNavbarDataSubscription(){
       '$Setting policies set',
       policies,
       policies.length,
-      this.widgetPolicies,
+      this.widgetPolicies
     );
   }
 
@@ -262,7 +278,7 @@ getMagicNavbarDataSubscription(){
     fields: FieldInterface[],
     fieldView: FieldInterface[],
     data: any,
-    isGeneric: boolean,
+    isGeneric: boolean
   ) {
     if (isGeneric) {
       this.genericViewInformation = {
@@ -363,7 +379,7 @@ getMagicNavbarDataSubscription(){
     };
     console.log(
       'Destorying detail view Reseting global form ',
-      this.globalFormValue,
+      this.globalFormValue
     );
   }
 
@@ -446,7 +462,7 @@ getMagicNavbarDataSubscription(){
     name: string;
   }[];
   private tableColumnsListener = new BehaviorSubject<typeof this.tableColumns>(
-    this.tableColumns,
+    this.tableColumns
   );
 
   private setDatainMagicNavbarlistener = new BehaviorSubject<any>({});
@@ -506,8 +522,8 @@ getMagicNavbarDataSubscription(){
   getWidgetDataListener() {
     return this.widgetDataListener.asObservable();
   }
-  setDataForChip(data: any,pointer:any) {
-    this.chipDataListener.next({data,pointer});
+  setDataForChip(data: any, pointer: any) {
+    this.chipDataListener.next({ data, pointer });
   }
   getDataForChip() {
     return this.chipDataListener.asObservable();
@@ -555,7 +571,7 @@ getMagicNavbarDataSubscription(){
     searchText: string;
     query: string;
     groupBy: string;
-    parameters?:any[]
+    parameters?: any[];
   }) {
     this.applyFilterListener.next(value);
   }
@@ -703,7 +719,7 @@ getMagicNavbarDataSubscription(){
   setToken(
     accessToken: string,
     refreshToken: string | null,
-    rememberMe: boolean,
+    rememberMe: boolean
   ) {
     if (accessToken != undefined || accessToken != null) {
       this.accessToken = accessToken;
@@ -895,7 +911,7 @@ getMagicNavbarDataSubscription(){
 
   setBreadcrumb(
     breadcrumb: BreadcrumbInterface[],
-    poppedItemArr?: BreadcrumbInterface[],
+    poppedItemArr?: BreadcrumbInterface[]
   ) {
     // if(breadcrumb.length > 1 && breadcrumb[0].name === 'toBeRemoved'){
     //     this.breadcrumb = breadcrumb.slice(1);
@@ -1077,11 +1093,11 @@ getMagicNavbarDataSubscription(){
   getFilter() {
     return this.filter;
   }
-  setChipsForFilter(chips:Array<any>){
-    this.chipsArray=chips
+  setChipsForFilter(chips: Array<any>) {
+    this.chipsArray = chips;
   }
-  getChipsForFilter(){
-    return this.chipsArray
+  getChipsForFilter() {
+    return this.chipsArray;
   }
   setItemsPerPage(itemsPerPage: number | null) {
     this.itemsPerPage = itemsPerPage;
@@ -1109,7 +1125,7 @@ getMagicNavbarDataSubscription(){
   }
 
   setselectElementForAddResource(
-    element: { key: string; name: string } | null,
+    element: { key: string; name: string } | null
   ) {
     this.selectElementForAddResource = element;
   }

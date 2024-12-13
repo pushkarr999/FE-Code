@@ -23,8 +23,10 @@ export const VIEW_MAP_TYPE: EnumInterface = {
 };
 
 export const VIEW_URL_ENUM: EnumInterface = {
+  0: 'navbar',
   1: 'list',
   2: 'detail',
+  3: 'search',
 };
 export const DEFAULT_VALUE_OF_TYPES: any = {
   1: 0,
@@ -1221,7 +1223,11 @@ export const GROUPBY_FIELDS: DataInterface = {
 
 //! GIVE THE ID IN THE ARRAY AND NOT THE TYPE
 export const ADD_SIDEBAR_PER_VIEW: DataInterface = {
-  list: [[], ['0', '1', '2', '3', '4', '5', '6', '7', '8', '9', '15', '16', '17', '18'], [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 16, 17, 18]],
+  list: [
+    [],
+    ['0', '1', '2', '3', '4', '5', '6', '7', '8', '9', '15', '16', '17', '18'],
+    [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 16, 17, 18],
+  ],
   detail: [
     ['0', '1', '4', '5'],
     ['0', '1', '2', '3', '4', '5', '6', '7', '8', '9', '15', '16', '17', '18'],
@@ -1741,15 +1747,15 @@ export const AFFECTED_FIELD_CHANGES = [
   'value',
 ];
 
-export const EMPTY_VALUES_PER_VALUETYPE:any = {
+export const EMPTY_VALUES_PER_VALUETYPE: any = {
   0: false,
   1: null,
   2: null,
-  3: "",
+  3: '',
   4: [],
-  5:{},
-  6:"",
-  7:[],
-  8:[],
-  9:[]
-}
+  5: {},
+  6: '',
+  7: [],
+  8: [],
+  9: [],
+};

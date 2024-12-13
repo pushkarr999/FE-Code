@@ -153,15 +153,15 @@ export class VerifyComponent implements OnInit {
           //type invitation
           if (type == 'invitation') {
             if (result.body.result.state == 0) {
-              console.log(
-                'localstorage getitem status',
-                localStorage.getItem('accessToken'),
-              );
+
               const rememberMe = localStorage.getItem('rememberMe');
               const accessToken =
                 localStorage.getItem('accessToken') ||
                 sessionStorage.getItem('accessToken');
-
+                console.log(
+                  'localstorage getitem status',
+                  rememberMe,accessToken
+                );
               if (rememberMe) {
                 if (rememberMe === 'true' && accessToken) {
                   console.log('uniqueOrgList:', orgs);
@@ -171,6 +171,8 @@ export class VerifyComponent implements OnInit {
                   const targetRoute = orgs.length === 1 ? 'main' : 'chooseOrg';
                   this.router.navigateByUrl(targetRoute);
                 } else if (rememberMe === 'false') {
+                  console.log('$rememberMe ');
+                  this.isLoading=false
                   if (accessToken) {
                     console.log('uniqueOrgList:', orgs);
                     this.commonService.setOrgList(orgs);
@@ -183,13 +185,22 @@ export class VerifyComponent implements OnInit {
                     console.log('Access token is not available');
                     this.router.navigateByUrl('login');
                   }
+                  else{
+                    setTimeout(()=>{
+                      this.router.navigateByUrl('login');
+
+                    },2000)
+                  }
                 } else {
                   console.log('Access token is not available');
                   this.router.navigateByUrl('login');
                 }
               } else {
                 console.log('RememberMe not found, redirecting to login page');
-                this.router.navigateByUrl('login');
+                setTimeout(()=>{
+                  this.router.navigateByUrl('login');
+
+                },2000)
               }
             } else if (result.body.result.state == 1) {
               this.commonService.setVerifyData(
@@ -224,11 +235,18 @@ export class VerifyComponent implements OnInit {
       },
       (error: any) => {
         console.log('Call Verify token error ', error);
-        localStorage.clear();
-        this.commonService.setUserVerified(false);
-        this.hasVerificationFailed = true;
         this.isLoading = false;
-        this.router.navigate(['login']);
+        this.commonService.setUserVerified(false);
+
+        localStorage.clear();
+        this.hasVerificationFailed = true;
+        if(error.error.message.message=='jwt expired'){
+          // this.hasVerificationFailed=true
+        }
+        else{
+
+          this.router.navigate(['login']);
+        }
       },
     );
   }

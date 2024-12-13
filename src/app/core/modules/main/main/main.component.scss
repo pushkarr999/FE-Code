@@ -29,12 +29,35 @@
     .magicHeader {
       height: 50%;
       background-color: var(--magic-tabs-background-color);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .magicHeaderDiv {
+      display: flex;
+      align-items: center;
+      gap: 1.25rem;
+      height: 100%;
     }
     .iconHeader {
       height: 65%;
-      width: 55%;
+      width: 120px;
       margin-left: 1rem;
       margin-top: 0.1rem;
+    }
+    .developerModeToggle {
+      background: #373a3d;
+      border: 1px solid #63666a;
+      width: 24px;
+      /* height: 32px; */
+      aspect-ratio: 1;
+      padding: 4px;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+    .developerModeEnabled {
+      background: #1f2123;
+      border: 1px solid #30d5c8;
     }
     .magicNavigation {
       background-color: var(--magic-toolbar-background-color);

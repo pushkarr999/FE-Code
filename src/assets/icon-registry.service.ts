@@ -120,6 +120,14 @@ export class IconRegistryService {
         '../assets/images/listViewFail.svg', //svg resource
       ),
     );
+
+    this.iconRegistry.addSvgIcon(
+      'devloperMode',
+      this.sanitizer.bypassSecurityTrustResourceUrl(
+        '../assets/images/devloperMode.svg', //svg resource
+      ),
+    );
+
     this.iconRegistry.addSvgIcon(
       'defaultIcon',
       this.sanitizer.bypassSecurityTrustResourceUrl(

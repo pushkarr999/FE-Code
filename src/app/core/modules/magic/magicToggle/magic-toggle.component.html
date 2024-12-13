@@ -1,6 +1,7 @@
 <div class="toggleContainer">
   <label
     class="toggleLabel"
+    [ngStyle]="{ width: removeLabelMinWith ? 'auto' : '23ch' }"
     [ngClass]="{ 'disabled-label': !element.canEdit }"
     for="element.name"
     *ngIf="
