@@ -228,7 +228,7 @@ export class DetailViewComponent implements OnInit, OnDestroy {
       if (this.commonService.getDbConfig())
         this.collectionType = this.commonService.getDbConfig().collectionType;
 
-      if (this.collection == 'workflows') {
+      if (this.collection == 'workflows' && this.resourceId != 'addRecord') {
         this.collectionType = true;
       }
     }, 500);
@@ -370,7 +370,10 @@ export class DetailViewComponent implements OnInit, OnDestroy {
           if (navbarPolicyBody[navPolicyBody].key == this.navigationKey) {
             this.collectionType = navbarPolicyBody[navPolicyBody].dbConfig
               ?.collectionType as boolean;
-            if (this.collection == 'workflows') {
+            if (
+              this.collection == 'workflows' &&
+              this.resourceId != 'addRecord'
+            ) {
               this.collectionType = true;
             }
           }
@@ -543,7 +546,10 @@ export class DetailViewComponent implements OnInit, OnDestroy {
       viewType: 2,
     };
 
-    if (getViewMapFromToggle == undefined || this.collection == 'workflows')
+    if (
+      getViewMapFromToggle == undefined ||
+      (this.collection == 'workflows' && this.resourceId != 'addRecord')
+    )
       data['resourceId'] = this.resourceId;
 
     if (
