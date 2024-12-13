@@ -4,6 +4,10 @@
   max-width: 25ch;
   justify-content: space-between;
   align-items: center;
+  font-size: 0.75rem;
+  color: #6c757d;
+  font-family: Poppins;
+
 
   // min-width: 100%;
   // max-width: 100%;
@@ -13,6 +17,11 @@
   display: flex;
   // width: 19ch;
   // max-width: 23ch;
+  min-width: 190px;
+  font-family: inherit;
+  color: inherit;
+  font-size: inherit;
+
 }
 .iconAndText {
   display: flex;
@@ -36,18 +45,19 @@
 
   .magicLabel {
     // position: fixed;
-    font-size: 0.75rem;
+    font-size: inherit;
+    font-family: inherit;
+    color: inherit;
     margin-right: 4px;
     white-space: nowrap;
     align-self: center;
     // width: 22ch;
-    max-width: 25ch;
+    max-width: 162px;
     // min-width: 22ch;
     text-overflow: ellipsis;
     white-space: nowrap;
     overflow: hidden;
     //   color: var(--magic-toolbar-title-color);
-    color: #6c757d;
   }
 
   .maxWidth {
@@ -76,4 +86,10 @@
     color: #326ee9;
     margin-top: 16px;
   }
+}
+.colon {
+  font-size: 0.75rem;
+  color: #6c757d;
+  margin-right: 4px;
+  white-space: nowrap;
 }

@@ -4,18 +4,24 @@
 
 .labelAndIcon {
   display: flex;
-  max-width: 23ch;
-  min-width: 19ch;
+  // max-width: 23ch;
+  min-width: 190px;
+  font-family: inherit;
+  color: inherit;
+  font-size: inherit;
 }
 .timeDropdownContainer {
   display: flex;
   // min-width: 100%;
   max-width: 100%;
   justify-content: flex-end;
+  font-size: 0.75rem;
+  color: #6c757d;    
   .timeDropdownLabel {
+    font-family: inherit;
+    color: inherit;
+    font-size: inherit; 
     // position: fixed;
-    font-size: 0.75rem;
-    color: #6c757d;
     margin-right: 4px;
     white-space: nowrap;
     // width: 23ch;

@@ -8,14 +8,16 @@
         [ngStyle]="{
           cursor:
             (magicModeEnabled ||
-            resourceId == 'addRecord' ||
-            resourceId == 'addResource') && !inMagicModal
+              resourceId == 'addRecord' ||
+              resourceId == 'addResource') &&
+            !inMagicModal
               ? 'not-allowed'
               : 'pointer',
           stroke:
-          (  magicModeEnabled ||
-            resourceId == 'addRecord' ||
-            resourceId == 'addResource') && !inMagicModal
+            (magicModeEnabled ||
+              resourceId == 'addRecord' ||
+              resourceId == 'addResource') &&
+            !inMagicModal
               ? '#DEE2E6'
               : '#6C757D',
         }"
@@ -33,14 +35,16 @@
         [ngStyle]="{
           cursor:
             (magicModeEnabled ||
-            resourceId == 'addRecord' ||
-            resourceId == 'addResource')&& !inMagicModal
+              resourceId == 'addRecord' ||
+              resourceId == 'addResource') &&
+            !inMagicModal
               ? 'not-allowed'
               : 'pointer',
           stroke:
-        (    magicModeEnabled ||
-            resourceId == 'addRecord' ||
-            resourceId == 'addResource')&& !inMagicModal
+            (magicModeEnabled ||
+              resourceId == 'addRecord' ||
+              resourceId == 'addResource') &&
+            !inMagicModal
               ? '#DEE2E6'
               : '#6C757D',
         }"
@@ -53,7 +57,11 @@
   </div>
   <div
     class="emptyState"
-    *ngIf="numberOfChilds == 0 && (magicModeEnabled && !inMagicModal) && !onMouseOverToggle"
+    *ngIf="
+      numberOfChilds == 0 &&
+      magicModeEnabled && !inMagicModal &&
+      !onMouseOverToggle
+    "
   >
     + Drag & Drop a field here
   </div>
@@ -89,6 +97,8 @@
           ((magicModeEnabled && !item.visible.isVisible) ||
             item?.visible?.isVisible)
         "
+        [customToolTip]="developerMode ? getTooltipContent(item) : ''"
+        [useMousePosition]="true"
       >
         <!-- " [attr.gs-no-move]="VAL_REPRESENTATION[item['1240'].valRepresentation] === 'FORM_HEADER'"
                   [attr.gs-no-resize]="VAL_REPRESENTATION[item['1240'].valRepresentation] === 'FORM_HEADER'"
@@ -148,6 +158,7 @@
                   'THEME_DROPDOWN'
               "
               [element]="item"
+              [magicModeEnabled]="magicModeEnabled"
               [formControlName]="item.key"
             ></app-theme-dropdown>
             <app-chips

@@ -684,11 +684,13 @@ export class MainComponent {
     key?: string,
   ) {
     for (let bodyKey in navbarBody) {
-      if (navbarBody[bodyKey].fType === 12) {
+      if (navbarBody[bodyKey].fType === 12 || navbarBody[bodyKey].fType === 21) {
         if (key === navbarBody[bodyKey]._id) {
           navbarBody[bodyKey]['1240'].selected = true;
           navbarBody[bodyKey]['1240'].stroke = true;
+          console.log("Setting selected model in main ", navbarBody[bodyKey])
           this.commonService.setDbConfig(navbarBody[bodyKey].dbConfig);
+          this.commonService.setClickedNavbarField(navbarBody[bodyKey])
         } else {
           navbarBody[bodyKey]['1240'].selected = false;
         }
@@ -853,16 +855,16 @@ export class MainComponent {
         console.log('!! response from read for navbarPolicy', result);
         this.isLoading = false;
 
-        const navbarFields=result.result.fields
-        const modalFields:any={};
-        navbarFields.forEach((field:FieldInterface) => {
-          if(field.fType==12){
-            modalFields[field.key+'']=field._id
+        const navbarFields = result.result.fields;
+        const modalFields: any = {};
+        navbarFields.forEach((field: FieldInterface) => {
+          if (field.fType == 12) {
+            modalFields[field.key + ''] = field._id;
           }
-        })
-        console.log('$modalFields', modalFields );
-        this.commonService.setNavbarFields(modalFields)
-        
+        });
+        console.log('$modalFields', modalFields);
+        this.commonService.setNavbarFields(modalFields);
+
         // ! softCode this later
         this.navbarPolicy['header'] = structuredClone(
           this.viewMap.header,

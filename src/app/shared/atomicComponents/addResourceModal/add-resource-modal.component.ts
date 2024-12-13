@@ -436,7 +436,7 @@ export class AddRecourceModalComponent {
             },
           };
         }
-
+        console.log("Add button cta while creating  a new resource", addBtn)
         if (this.searchBar && this.searchBar.cleanUpSubscription)
           this.searchBar.cleanUpSubscription(); // Unsubscribing all events in searchbar before calling
 

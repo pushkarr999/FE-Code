@@ -41,7 +41,7 @@ export class TextareaComponent implements ControlValueAccessor {
     private dialog: MatDialog,
     private commonService: CommonService,
     private router: Router,
-  ) { }
+  ) {}
   @Input() magicModeEnabled: boolean = false;
   @Input() element!: FieldInterface;
   @Input() selectedElement!: any;
@@ -87,8 +87,8 @@ export class TextareaComponent implements ControlValueAccessor {
   openExpressionBuilder() {
     if (this.magicModeEnabled && !this.inMagicModal) {
       this.dialogRef = this.dialog.open(MagicExpressionBuilderComponent, {
-        height: '75vh',// '80%', // 55rem
-        width: '75vw',//'79%', // 35rem
+        height: '75vh', // '80%', // 55rem
+        width: '75vw', //'79%', // 35rem
         panelClass: 'custom-panel-class',
         data: { element: this.selectedElement },
       }) as any;
@@ -129,8 +129,8 @@ export class TextareaComponent implements ControlValueAccessor {
       });
     } else if (!this.magicModeEnabled || this.inMagicModal) {
       this.dialogRef = this.dialog.open(PopupComponent, {
-        height: '75vh',//'44.18rem', // 55rem
-        width: '75vw',//'49rem', // 35rem
+        height: '75vh', //'44.18rem', // 55rem
+        width: '75vw', //'49rem', // 35rem
         data: {
           buttonLabel: 'Save',
           buttonIcon: 'save',
@@ -151,7 +151,7 @@ export class TextareaComponent implements ControlValueAccessor {
             '--body-regular': '#326EE9',
           },
           modalPolicy: this.codeModalPolicy,
-          inMagicModal:this.inMagicModal
+          inMagicModal: this.inMagicModal,
           // toBeUpdated: this.selectedElement['1240.theme'],
         },
       });
@@ -528,7 +528,7 @@ export class TextareaComponent implements ControlValueAccessor {
 
         this.dialogRef = this.dialog.open(PopupComponent, {
           height: '75vh', //'44.18rem', // 55rem
-          width: '75vw',//49rem', // 35rem
+          width: '75vw', //49rem', // 35rem
           data: {
             buttonLabel: 'Save',
             buttonIcon: 'save',
@@ -657,7 +657,7 @@ export class TextareaComponent implements ControlValueAccessor {
       if (
         typeof this.element.fValue == 'object' &&
         this.element['1240'].valRepresentation ===
-        REV_VAL_REPRESENTATION['CODE_EDITOR']
+          REV_VAL_REPRESENTATION['CODE_EDITOR']
       ) {
         this.getModel = JSON.stringify(this.element.fValue, null, 2);
       } else {
@@ -705,14 +705,14 @@ export class TextareaComponent implements ControlValueAccessor {
   registerOnChange(onChange: any) {
     this.onChange = onChange;
   }
-  registerOnTouched(onTouched: any) { }
+  registerOnTouched(onTouched: any) {}
 
   ngAfterViewInit() {
     if (
       this.labelContent?.nativeElement?.scrollWidth >
-      this.labelContent?.nativeElement?.clientWidth ||
+        this.labelContent?.nativeElement?.clientWidth ||
       this.labelContent?.nativeElement?.scrollWidth >
-      this.labelContent?.nativeElement?.offsetWidth
+        this.labelContent?.nativeElement?.offsetWidth
     ) {
       this.tooltipText = this.element.name;
     } else {

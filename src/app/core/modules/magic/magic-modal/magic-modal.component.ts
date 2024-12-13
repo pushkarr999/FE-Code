@@ -6,7 +6,11 @@ import { GridStackOptions } from 'gridstack';
 import { BackendService } from 'src/app/core/commonServices/backend.service';
 import { CommonService } from 'src/app/core/commonServices/common.service';
 import { ToasterComponent } from 'src/app/shared/atomicComponents/toaster/toaster.component';
-import { FAILURE, SUCCESS, rowsBasedOnValRepresentation } from 'src/app/utilities/constants/constants';
+import {
+  FAILURE,
+  SUCCESS,
+  rowsBasedOnValRepresentation,
+} from 'src/app/utilities/constants/constants';
 import {
   addAffectee,
   applyAffectedv2,
@@ -97,11 +101,12 @@ export class MagicModalComponent {
     // theme: this.elementData.buttonStyle,
     theme: {
       'margin-right': '1rem',
-      width: 'fit-content !important', border: '1px solid  #326EE9 !important',
+      width: 'fit-content !important',
+      border: '1px solid  #326EE9 !important',
       'border-radius': '4px !important',
-      color: "#326EE9"
-      , fill: "#326EE9"
-      , stroke: "#326EE9"
+      color: '#326EE9',
+      fill: '#326EE9',
+      stroke: '#326EE9',
     },
     visible: {
       isVisible: true,
@@ -164,7 +169,7 @@ export class MagicModalComponent {
     public dialogRef: MatDialogRef<MagicModalComponent>,
     @Inject(MAT_DIALOG_DATA) public data: any,
     private cdr: ChangeDetectorRef,
-  ) { }
+  ) {}
 
   ngOnInit() {
     console.log('Magic modal data is here ', this.data);
@@ -172,10 +177,7 @@ export class MagicModalComponent {
       this.resourceId = this.data.field._id;
     }
 
-
-    this.commonService
-    .getApplyAffectee()
-    .subscribe((data) => {
+    this.commonService.getApplyAffectee().subscribe((data) => {
       if (data && data.field) {
         applyAffectedv2(
           data,
@@ -221,36 +223,28 @@ export class MagicModalComponent {
 
       const formValue = this.commonService.getGlobalFormValue();
       // this.getValueFromForm(formValue.oldValue)
-      const differingValue = this.getValueFromForm(formValue.oldValue)
-      console.log(
-        'Global Submit has been called',
-        formValue,
-        differingValue,
-        
-      );
-    const differingKeys = Object.keys(differingValue||{});
-    if(differingKeys.length>0){
+      const differingValue = this.getValueFromForm(formValue.oldValue);
+      console.log('Global Submit has been called', formValue, differingValue);
+      const differingKeys = Object.keys(differingValue || {});
+      if (differingKeys.length > 0) {
+        const collection = this.commonService.getMagicModalData().collection;
+        this.commonService.setmagicNavbarData(differingValue, collection);
+      }
 
-      const collection=this.commonService.getMagicModalData().collection
-      this.commonService.setmagicNavbarData(differingValue,collection);
-    }
-    
       this.commonService.changePage(0);
-
-    })
+    });
   }
   getValueFromForm(data: any) {
-    let values: any = {}
+    let values: any = {};
     const formKeys = Object.keys(data || {});
     formKeys.forEach((formKey) => {
-      const fieldKeys = Object.keys(data[formKey] || {})
+      const fieldKeys = Object.keys(data[formKey] || {});
       fieldKeys.forEach((fieldKey) => {
-        let newFieldKey=fieldKey.slice(10)
-        values[newFieldKey] = data[formKey][fieldKey]
-      })
-    })
-    return values
-
+        let newFieldKey = fieldKey.slice(10);
+        values[newFieldKey] = data[formKey][fieldKey];
+      });
+    });
+    return values;
   }
   onSave() {
     const formValue = this.commonService.getGlobalFormValue();
@@ -258,21 +252,8 @@ export class MagicModalComponent {
       formValue.oldValue,
       formValue.newValue,
     );
-    console.log(
-      'Global Submit has been called',
-      formValue,
-      differingValue,
-    );
+    console.log('Global Submit has been called', formValue, differingValue);
     const differValueKeys = Object.keys(differingValue || {});
-
-
-
-
-
-
-
-
-
 
     let matchingFields = findMatchingFields(
       this.genericGridsterPolicy['body'],
@@ -303,7 +284,6 @@ export class MagicModalComponent {
           this.snackbar,
         );
         if (errorMsg === FAILURE) return;
-
       }
       console.log(key, differingValue[key]); // Outputs key and its corresponding value
     }
@@ -322,24 +302,25 @@ export class MagicModalComponent {
       return;
     }
     if (errorMsg === SUCCESS) {
-
-
-      let valueWithoutMagicModal: any = {}
-      let newDIfferKeys = Object.keys(differingValue)
+      let valueWithoutMagicModal: any = {};
+      let newDIfferKeys = Object.keys(differingValue);
       newDIfferKeys.forEach((key: string) => {
         if (key.includes('magicModal')) {
-
-          let newKey = key.slice(10)
-          valueWithoutMagicModal[newKey] = differingValue[key + '']
+          let newKey = key.slice(10);
+          valueWithoutMagicModal[newKey] = differingValue[key + ''];
         }
-
-      })
-      console.log('$global save Value ', valueWithoutMagicModal, differingValue, differValueKeys);
+      });
+      console.log(
+        '$global save Value ',
+        valueWithoutMagicModal,
+        differingValue,
+        differValueKeys,
+      );
       // return
       const userCredentials = this.commonService.getUserCredentials();
-      const magicModalData = this.commonService.getMagicModalData()
+      const magicModalData = this.commonService.getMagicModalData();
       console.log('$magicModalData ', magicModalData);
-      valueWithoutMagicModal['_id'] = magicModalData['resourceId']
+      valueWithoutMagicModal['_id'] = magicModalData['resourceId'];
       let updateData = {
         orgs_id: userCredentials.orgId,
         users_id: userCredentials.userId,
@@ -402,13 +383,12 @@ export class MagicModalComponent {
   ) {
     const tabandModalMapping: any = {
       3: 'fieldviews',
-      4: 'fields'
-    }
+      4: 'fields',
+    };
 
-    const modalFields = this.commonService.getNavbarFields()
-    console.log('$modalFields', modalFields, this.data
-    );
-    const collection = tabandModalMapping[this.data.currentTab]
+    const modalFields = this.commonService.getNavbarFields();
+    console.log('$modalFields', modalFields, this.data);
+    const collection = tabandModalMapping[this.data.currentTab];
     const userCredentials = this.commonService.getUserCredentials();
 
     let data: any = {
@@ -426,7 +406,10 @@ export class MagicModalComponent {
           ? this.data.field._id
           : this.data.field.fieldviews_id;
 
-    this.commonService.setMagicModalData({ collection: collection, resourceId: data['resourceId'] });
+    this.commonService.setMagicModalData({
+      collection: collection,
+      resourceId: data['resourceId'],
+    });
 
     if (type != undefined && type.length > 0) {
       data['type'] = type;

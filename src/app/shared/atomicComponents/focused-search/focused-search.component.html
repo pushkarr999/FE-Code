@@ -29,7 +29,7 @@
                   (input)="onInput($event)">
         </textarea>
     </div>  -->
-
+  <div class="matFormClassDiv">
   <mat-form-field class="matFormClass" (click)="containerClicked($event)">
     <div class="textAreaDiv">
       <mat-chip-grid #chipGrid aria-label="Chips for search" class="chipList">
@@ -41,13 +41,14 @@
             <span class="chip-name" (click)="onInput($event,chip,i)">{{ chip.name }}:</span>
             <div class="inputDivClass" [ngStyle]="{
                width:(chip.editableValue.length>0?chip.editableValue.length:1  ) *10+5+'px',
-               'min-width':'0','max-width':'15ch'
+               'max-width':'15ch'
               }">
 
               <!-- (input)="chipInput($event)" -->
+              <!-- 'min-width':'0', -->
               <input type="text" [disabled]="false" [(ngModel)]="chip.editableValue" [ngStyle]="{
-                width:(chip.editableValue.length>0?chip.editableValue.length:1  ) *10+'px',
-                'min-width':'0','max-width':'15ch'
+                width:(chip.editableValue.length>0?chip.editableValue.length+1:1  )+'ch',
+                'max-width':'15ch'
                }"
                 (ngModelChange)="changedNgModel($event)" (click)="stopPropogation($event)" class="chip-input"
                 (keydown)="backspaceCalled($event,i)" [contentEditable]="true" />
@@ -69,11 +70,11 @@
         <!-- [autofocus]="true"  -->
       </mat-chip-grid>
     </div>
-  </mat-form-field>
-
+  </mat-form-field></div>
+  
 
   <div class="filterButtonDiv">
-    <mat-icon [svgIcon]="'searchbar_filter'" class="filterIcon"></mat-icon>
+    <mat-icon [svgIcon]="'removeUC'" class="filterIcon" (click)="clearChips($event)"></mat-icon>
   </div>
 </div>
 

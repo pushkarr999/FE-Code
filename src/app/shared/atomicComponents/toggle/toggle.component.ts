@@ -34,7 +34,7 @@ export class ToggleComponent implements ControlValueAccessor {
   @Input() hideLabel!: boolean;
   @Input() isInsideForm = false;
   @Input() tableInput!: any;
-  @Input() inMagicModal: boolean=false;
+  @Input() inMagicModal: boolean = false;
   @Output() valueChange = new EventEmitter<any>();
   @ViewChild('labelContent') labelContent!: ElementRef;
   tooltipText: any = '';
@@ -54,8 +54,8 @@ export class ToggleComponent implements ControlValueAccessor {
     //if this is a table textbox then deep copy the reference of row
     if (this.tableInput != undefined) {
       this.element = structuredClone(this.element);
-        
-      this.element.fValue = structuredClone(this.tableInput)
+
+      this.element.fValue = structuredClone(this.tableInput);
     }
 
     //!WHAT WAS THIS USED FOR
@@ -67,7 +67,11 @@ export class ToggleComponent implements ControlValueAccessor {
     }
 
     //Set the value of caption label
-    if (this.element['1240'] && !!this.element['1240'].visibility && this.tableInput == undefined) {
+    if (
+      this.element['1240'] &&
+      !!this.element['1240'].visibility &&
+      this.tableInput == undefined
+    ) {
       const visibility = this.element['1240'].visibility;
       const valueOptions = this.element.valueOptions || [
         { key: true, label: 'True' },
@@ -105,14 +109,14 @@ export class ToggleComponent implements ControlValueAccessor {
 
   ngOnChanges(changes: SimpleChanges) {
     console.log('$TOGGLE CHANGES', changes, this.element);
-    
+
     if (changes['tableInput'] != undefined) {
-      this.element.fValue = changes['tableInput'].currentValue;      
-    }else{
+      this.element.fValue = changes['tableInput'].currentValue;
+    } else {
       this.element.fValue = this.element.fValue;
     }
   }
-  
+
   valueChanged(value: boolean) {
     this.element.fValue = value;
     this.valueChange.emit({ value: value, key: this.element.key });
@@ -142,8 +146,8 @@ export class ToggleComponent implements ControlValueAccessor {
 
   writeValue(input: any) {
     if (this.tableInput != undefined) {
-      this.element.fValue = structuredClone(this.tableInput);      
-    }else{
+      this.element.fValue = structuredClone(this.tableInput);
+    } else {
       this.element.fValue = input;
     }
     if (this.element['1240'] && !!this.element['1240'].visibility) {

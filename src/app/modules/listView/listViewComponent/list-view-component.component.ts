@@ -18,6 +18,7 @@ import {
   makeGridsterPolicy,
   newGETFormat,
   applyAffectedv2,
+  isNotPresent,
 } from 'src/app/utilities/helpers';
 import ViewMapInterface from 'src/app/utilities/interfaces/viewMap.interface';
 import { MatSnackBar } from '@angular/material/snack-bar';
@@ -93,6 +94,8 @@ export class ListViewComponent implements OnInit {
   groupResourceCount: any;
   tableLoading = false;
   applyAffecteeSubscription!: Subscription;
+  selectedNavbarField: any;
+  navbarPolicy!: { [key: string]: { [key: string]: FieldInterface; }; };
 
   constructor(
     private commonService: CommonService,
@@ -276,6 +279,11 @@ export class ListViewComponent implements OnInit {
         if (element.cta) {
           if (element.cta['click']?.type == 0) {
             this.ctaFunctionCaller(element);
+          }
+          this.selectedNavbarField=this.commonService.getClickedNavbarField()
+          this.navbarPolicy = this.commonService.getNavbarPolicy()
+          if(this.navbarPolicy){
+            console.log('navbar policy in list view', this.navbarPolicy,this.selectedNavbarField.expr.user)
           }
         }
       });
@@ -523,18 +531,32 @@ export class ListViewComponent implements OnInit {
         delete newFieldFormat[tableKey.key]['query'];
       }
     });
+console.log("$tableKeys ",this.tableKeys
+
+);
 
     if (this.tableKeys.length === 1) {
       const tableKey = this.tableKeys[0].key;
-      if (!!newFieldFormat.paginator && !!newFieldFormat[tableKey]) {
-        console.log('input for filter... updatedd');
-        newFieldFormat.paginator = { _id: 1 };
+      this.selectedNavbarField=this.commonService.getClickedNavbarField()
+      console.log('input for filter... updatedd ',this.selectedNavbarField);
+      if (!!newFieldFormat[tableKey]) {
+        // newFieldFormat.paginator = { _id: 1 };
         if (newFieldFormat[tableKey].query)
-          newFieldFormat.paginator.query = newFieldFormat[tableKey].query;
+          // newFieldFormat.paginator.query = newFieldFormat[tableKey].query;
         if (newFieldFormat[tableKey].search)
-          newFieldFormat.paginator.search = newFieldFormat[tableKey].search;
+          // newFieldFormat.paginator.search = newFieldFormat[tableKey].search;
         if (newFieldFormat[tableKey].groupBy)
           newFieldFormat.paginator.groupBy = newFieldFormat[tableKey].groupBy;
+        if(this.selectedNavbarField?.expr?.user){
+          if(newFieldFormat[tableKey].query&& newFieldFormat[tableKey].query.length>0){
+
+            newFieldFormat[tableKey].query += this.selectedNavbarField?.expr?.user 
+          }
+          else if(isNotPresent(newFieldFormat[tableKey].query)|| newFieldFormat[tableKey].query.length==0){
+            newFieldFormat[tableKey].query = this.selectedNavbarField?.expr?.user
+          }
+          // newFieldFormat.paginator.query+= this.selectedNavbarField.expr.user  //!SHUBHAM CHANGE THIS LATER
+        }
       }
     }
 

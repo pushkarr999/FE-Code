@@ -208,6 +208,7 @@ export class TableComponent implements OnChanges, AfterViewInit {
   finalWidthAfterResize: number = 0;
   resizedItem!: HTMLElement;
   tableFullToasterShown: boolean = true;
+  developerMode: boolean = false;
   private eventHandlers = new Map<
     HTMLElement,
     { mouseover: any; mouseleave: any }
@@ -2910,8 +2911,8 @@ export class TableComponent implements OnChanges, AfterViewInit {
 
   //listens to changes in table and sets to fValue
   setProperty(event: any, index: number) {
-    console.log("setting this property",event,index);
-    
+    console.log('setting this property', event, index);
+
     let fValue = this.element.fValue;
     let value = event.value;
     let key = event.key;
@@ -2926,5 +2927,14 @@ export class TableComponent implements OnChanges, AfterViewInit {
     this.fullData = fValue;
     this.dataSource = new MatTableDataSource<any>(this.element.fValue);
     // console.log('eventt  ',event, index, this.columnData);
+  }
+
+  //tooltip for developer mode
+  getTooltipContent(column: any): string {
+    return `
+      ${column.key},
+      ${column.value.fieldviews_id},
+      ${this.viewMapId.substring(0, 8)}
+    `;
   }
 }

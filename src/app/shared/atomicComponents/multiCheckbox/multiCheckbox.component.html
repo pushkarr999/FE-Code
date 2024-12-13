@@ -39,12 +39,13 @@
               VISIBILITY_ENUM['LABEL_WITH_COLON_AND_VALUE']))
       "
       style="
-        font-size: 12px; 
-        display: flex; 
+        font-size: 12px;
+        display: flex;
         padding-right: 4px;
         font-family: inherit;
         color: inherit;
-        font-size: inherit;"
+        font-size: inherit;
+      "
     >
       :
     </span>
@@ -94,17 +95,18 @@
             [id]="child.key"
             (click)="toggleCheckbox(child.key)"
             [(ngModel)]="checkboxStatus[i]"
+            [ngClass]="!element.canEdit || magicModeEnabled ? 'disabled' : ''"
           />
           <label
             [for]="child.key"
             class="checkbox"
-            [ngClass]="!element.canEdit ? 'disabled' : ''"
+            [ngClass]="!element.canEdit || magicModeEnabled ? 'disabled' : ''"
           ></label>
         </div>
         <label
           [for]="child.key"
           class="checkboxLabel"
-          [ngClass]="!child.canEdit ? 'disabled' : ''"
+          [ngClass]="!child.canEdit || magicModeEnabled ? 'disabled' : ''"
           [customToolTip]="child.label!.length >= 25 ? child.label + '' : ''"
         >
           {{ child.label }}
@@ -121,11 +123,12 @@
           [id]="element.key"
           (click)="toggleCheckbox(element.key + '')"
           [(ngModel)]="element.fValue"
+          [ngClass]="!element.canEdit || magicModeEnabled ? 'disabled' : ''"
         />
         <label
           [for]="element.key"
           class="checkbox"
-          [ngClass]="!element.canEdit ? 'disabled' : ''"
+          [ngClass]="!element.canEdit || magicModeEnabled ? 'disabled' : ''"
         ></label>
       </div>
     </ng-container>

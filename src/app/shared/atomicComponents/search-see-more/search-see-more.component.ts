@@ -372,12 +372,12 @@ export class SearchSeeMoreComponent {
     const qParams = this.activatedRoute.snapshot.queryParams;
 
     if (this.singleSelectedID.length > 0) {
-      if(this.data.data.eventType!='$pointer$'){
-        this.commonService.setDataForChip(this.singleSelectedElement,[]);
-        this.close()
-      }else if(this.data.data.eventType=='$pointer$'){
-        this.commonService.setDataForChip([],this.singleSelectedElement);
-        this.close()
+      if (this.data.data.eventType != '$pointer$') {
+        this.commonService.setDataForChip(this.singleSelectedElement, []);
+        this.close();
+      } else if (this.data.data.eventType == '$pointer$') {
+        this.commonService.setDataForChip([], this.singleSelectedElement);
+        this.close();
       }
       //   if(!this.isRelationalModal){
       //     if (!this.data['isFieldList'] && this.data['type'] != 'addRelation') {

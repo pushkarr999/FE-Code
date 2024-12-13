@@ -57,6 +57,7 @@ import {
   fieldValidationAccordingToValueType,
   mapViewMaps,
   applyAffectedv2,
+  getKeysFromObject,
 } from 'src/app/utilities/helpers';
 import FieldInterface from 'src/app/utilities/interfaces/field.interface';
 import ViewMapInterface, {
@@ -240,20 +241,62 @@ export class DetailViewComponent implements OnInit, OnDestroy {
     this.pageListener = this.commonService
       .getPageListener()
       .pipe(
-        filter((element: any) => element == 0), // Filter only if detail page change is called
+        filter((element: any) => element == 0 || typeof element == 'object'), // Filter only if detail page change is called
       )
       .subscribe((data) => {
-        this.viewMap = this.commonService.getViewDetails().viewMap;
-        this.viewMapId = this.commonService.getViewDetails().viewMapId;
-        console.log('get page listener ', data, this.viewMapTypes);
-        // this.getViewMap(this.viewMapType);
-        if (this.viewMapTypes.length > 0) {
-          this.getViewMap(this.viewMapTypes[0]._id, true, false);
-          if (this.viewMapTypes[1] !== undefined) {
-            this.getViewMap(this.viewMapTypes[1]._id, false, false);
+
+        //re-render condition
+        if(data == 0){
+          this.viewMap = this.commonService.getViewDetails().viewMap;
+          this.viewMapId = this.commonService.getViewDetails().viewMapId;
+          console.log('get page listener ', data, this.viewMapTypes);
+          // this.getViewMap(this.viewMapType);
+          if (this.viewMapTypes.length > 0) {
+            this.getViewMap(this.viewMapTypes[0]._id, true, false);
+            if (this.viewMapTypes[1] !== undefined) {
+              this.getViewMap(this.viewMapTypes[1]._id, false, false);
+            }
           }
         }
+        else{
+          //tab lazy loading get call
+          if(data.tabKey && data.viewMapId && data.tabContainerId){
+            let viewMap = {}
+            if(this.entireTypeViewMap && this.entireTypeViewMap._id == data.viewMapId){
+              viewMap = structuredClone(this.entireTypeViewMap);
+            }
+            else if(this.entireCommonViewMap && this.entireCommonViewMap._id == data.viewMapId){
+              viewMap = structuredClone(this.entireCommonViewMap);
+            }
+            let tabChilds = this.viewMap.body[data.tabContainerId].childs;
+            if(tabChilds){
+              let tabViewMap = tabChilds[data.tabKey].childs;
+
+              //canvas wont work directly, table also might not
+              if(tabViewMap){
+
+                let keys = {};
+                let fieldViewsIds:any = []
+                getKeysFromObject(
+                  tabViewMap,
+                  keys,
+                  fieldViewsIds,
+                  '',
+                  [],
+                  [],
+                )
+                
+                this.getTabData('',keys, fieldViewsIds,data, false)
+                console.log("These are the keys",keys,fieldViewsIds);
+                
+              }
+            }
+          }
+        }
+
       });
+
+
     this.subscription = this.commonService
       .getCtaListener()
       .subscribe((element: FieldInterface) => {
@@ -514,7 +557,7 @@ export class DetailViewComponent implements OnInit, OnDestroy {
             true,
             this.commonService,
           );
-          if (Object.keys(this.gridsterPolicy).length != 0 ) {
+          if (Object.keys(this.gridsterPolicy).length != 0) {
             applyAffectedv2(
               data,
               this.gridsterPolicy,
@@ -545,7 +588,7 @@ export class DetailViewComponent implements OnInit, OnDestroy {
 
     if (getViewMapFromToggle == undefined) data['resourceId'] = this.resourceId;
 
-    if (type != undefined && type.length > 0) {
+    if (type != undefined && type.length > 0 && this.collection != 'workflows') {
       data['type'] = type;
     }
     console.log('isMagicModeEnabled ', this.isMagicModeEnabled);
@@ -902,14 +945,7 @@ export class DetailViewComponent implements OnInit, OnDestroy {
             this.viewMap.header,
           ) as any;
         }
-        // makeGridsterPolicy(
-        //   isGeneric
-        //     ? this.genericGridsterPolicy['header']
-        //     : this.gridsterPolicy['header'],
-        //   result.result.fields,
-        //   result.result.fieldView,
-        //   result.result.data
-        // );
+
         if (isGeneric) {
           this.genericGridsterPolicy['body'] = structuredClone(
             this.genericViewMap.body,
@@ -919,35 +955,12 @@ export class DetailViewComponent implements OnInit, OnDestroy {
             this.viewMap.body,
           ) as any;
         }
-        // console.log(
-        //   'Gridster policy ycilop get view data before ',
-        //   structuredClone(this.gridsterPolicy),
-        // );
-        // makeGridsterPolicy(
-        //   isGeneric
-        //     ? this.genericGridsterPolicy['body']
-        //     : this.gridsterPolicy['body'],
-        //   result.result.fields,
-        //   result.result.fieldView,
-        //   result.result.data
-        // );
-        // console.log(
-        //   'Gridster policy ycilop get view data after ',
-        //   structuredClone(this.gridsterPolicy),
-        // );
-
         //This calculates the height of common container
 
         if (this.viewMap) {
           this.gridsterPolicy['footer'] = structuredClone(
             this.viewMap['footer'],
           );
-          // makeGridsterPolicy(
-          //   this.gridsterPolicy['footer'],
-          //   result.result.fields,
-          //   result.result.fieldView,
-          //   result.result.data
-          // );
         }
         console.log(
           'New gridster after footer',
@@ -958,10 +971,6 @@ export class DetailViewComponent implements OnInit, OnDestroy {
             const navbarPolicyBody =
               this.commonService.getNavbarPolicy()['body'];
             const field = findObjectByKey(navbarPolicyBody, this.navigationKey);
-            // this.genericdata['name'] = 'Add ' + field.name;
-            // this.genericdata['name'] = 'Add ' + field.name;
-            // this.genericdata['name'] = 'Add Record';
-            // this.genericdata['name'] = 'Add Record ';
 
             console.log(
               'NAVIGATION KEY: ',
@@ -1479,7 +1488,6 @@ export class DetailViewComponent implements OnInit, OnDestroy {
   returnChilds(elemet: any) {
     return Object.keys(elemet || {});
   }
-  hardocdeLoader: boolean = true;
 
   makeGenericPolicy() {
     this.genericGridsterPolicy['header'] = structuredClone(
@@ -1889,7 +1897,7 @@ export class DetailViewComponent implements OnInit, OnDestroy {
     this.isBodyLoading = true;
     this.processViewMapResponse(this.getViewMapResult, false, false, element);
   }
-  
+
   globalSubmit(element: FieldInterface) {
     const formValue = this.commonService.getGlobalFormValue();
     const differingValue = getNewValuesForDifferingKeys(
@@ -2251,6 +2259,164 @@ export class DetailViewComponent implements OnInit, OnDestroy {
 
     // Return false if no match is found at any level
     return false;
+  }
+
+  //calls read API for just the tabs
+  getTabData(
+    query: any,
+    projection: any,
+    fieldviews_id: string[],
+    tabInfo:any,
+    isGeneric?: boolean,
+    element?: FieldInterface,
+  ) {
+    console.log(
+      '$getting generic view map',
+      isGeneric,
+      structuredClone(element),
+    );
+    let newFieldFormat = newGETFormat(projection, '', [], query, '', '', '');
+    const userCredentials = this.commonService.getUserCredentials();
+    const readSource = isNotPresent(element?.readSource)
+      ? 0
+      : element?.readSource;
+    const data = {
+      orgs_id: userCredentials.orgId,
+      users_id: userCredentials.userId,
+      roles_id: userCredentials.roleId,
+      fields: { ...newFieldFormat, query: `_id eq '${this.resourceId}' ` },
+      fieldViews: fieldviews_id.filter((fv_id) => fv_id != null),
+      conditionSource: `getSource eq ${readSource}`,
+      collection: this.collection,
+    };
+
+    //this loader should only come in user mode
+    // if (!this.isMagicModeEnabled) {
+    //   this.isLoading = true;
+    //   this.isBodyLoading = true;
+    // }
+    this.backendService.readv4(data).subscribe(
+      (result: any) => {
+        // this.isBodyLoading = false;
+        if (isGeneric) {
+          this.genericFields.concat(result.result.fields);
+          this.genericFieldViews.concat(result.result.fieldView);
+          this.genericdata = {...this.genericdata,...result.result.data};
+          this.commonService.setViewInformation(
+            this.genericFields,
+            this.genericFieldViews,
+            this.genericdata,
+            true,
+          );
+        } else {
+          this.fields.concat(result.result.fields);
+          this.fieldViews.concat(result.result.fieldView);
+          this.data = { ...this.data, ...result.result.data};
+          this.commonService.setViewInformation(
+            this.fields,
+            this.fieldViews,
+            this.data,
+            false,
+          );
+        }
+        // makeGridsterPolicy()
+        // ! softCode this later
+
+        if (isGeneric) {
+          makeGridsterPolicy(
+            this.genericGridsterPolicy['body'][tabInfo.tabContainerId]['1240']['childs'][tabInfo.tabKey].childs,
+            result.result.fields,
+            result.result.fieldView,
+            this.genericdata,
+            0,
+            0,
+            0,
+            this.commonService,
+          );
+
+          const containerArray = findObjectWithValRepresentation(
+            this.genericGridsterPolicy['body'][tabInfo.tabContainerId]['1240']['childs'][tabInfo.tabKey].childs,
+            '1240',
+            26,
+            [],
+          );
+          const isMagicEnabled = this.commonService.getMagicMode();
+      
+          // containerKeys.forEach((key) => {
+          containerArray.forEach((containerObject: any) => {
+            const output = fixLayoutWithScreenSize(
+              containerObject['1240'].childs,
+              rowsBasedOnValRepresentation,
+              '1240',
+              isMagicEnabled,
+            );
+            const maxHeight = Math.max(output.maxHeight[0], output.maxHeight[1]);
+            containerObject['1240'].layout.rows = Math.ceil(maxHeight * 1.5) + 5;
+      
+            console.log('This is the container object', containerObject);
+          });
+          this.commonService.setTabPolicy(tabInfo)
+          this.commonService.emitGenericGridster(this.genericGridsterPolicy);
+          if (!this.viewMapType) {
+            this.commonService.emitGridster(this.genericGridsterPolicy);
+            // this.isBodyLoading = false;
+
+            this.commonService.setMagicModeLoaderListener(false);
+          }
+        } else {
+          console.log('$IS GENERIC ', this.gridsterPolicy['body'][tabInfo.tabContainerId]['1240']['childs'][tabInfo.tabKey]);
+          makeGridsterPolicy(
+            this.gridsterPolicy['body'][tabInfo.tabContainerId]['1240']['childs'][tabInfo.tabKey].childs,
+            result.result.fields,
+            result.result.fieldView,
+            this.data,
+            0,
+            0,
+            0,
+            this.commonService,
+            null,
+            null,
+            null,
+            'body',
+          )
+
+          const containerArray = findObjectWithValRepresentation(
+            this.gridsterPolicy['body'][tabInfo.tabContainerId]['1240']['childs'][tabInfo.tabKey].childs,
+            '1240',
+            26,
+            [],
+          );
+          const isMagicEnabled = this.commonService.getMagicMode();
+      
+          // containerKeys.forEach((key) => {
+          containerArray.forEach((containerObject: any) => {
+            const output = fixLayoutWithScreenSize(
+              containerObject['1240'].childs,
+              rowsBasedOnValRepresentation,
+              '1240',
+              isMagicEnabled,
+            );
+            const maxHeight = Math.max(output.maxHeight[0], output.maxHeight[1]);
+            containerObject['1240'].layout.rows = Math.ceil(maxHeight * 1.5) + 5;
+      
+            console.log('This is the container object', containerObject);
+          });
+
+          this.commonService.setTabPolicy(tabInfo)
+          this.commonService.emitGridster(this.gridsterPolicy);
+          // this.isBodyLoading = false;
+          this.commonService.setMagicModeLoaderListener(false);
+        }
+        console.log('ADDINGAFECTE');
+        addAffectee(this.commonService);
+      },
+      (error) => {
+        console.log('!! error from read', error);
+        this.commonService.setMagicModeLoaderListener(false);
+        this.isBodyLoading = false;
+        this.isLoading = false;
+      },
+    );
   }
 
   utcToEpoch(datestring: Date) {

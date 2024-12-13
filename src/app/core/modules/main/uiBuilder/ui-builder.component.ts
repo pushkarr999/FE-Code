@@ -151,6 +151,7 @@ export class UiBuilderComponent {
   //element of ui-builder
   uiBuilderGrid: any;
 
+  developerMode: boolean = false;
   //stores the currentView
   currentView: string = '';
   constructor(
@@ -438,18 +439,18 @@ export class UiBuilderComponent {
                 checkTabExists = true;
               }
             }
-            
+
             if (checkTabExists) {
               this.grid.opts.acceptWidgets = false;
             } else {
               this.isTabDragged = true;
               this.uiBuilderGrid = document.getElementById(
                 this.element && this.element.key
-                ? this.element.key
-                : this.viewMapId,
-                );
-                newClassStyles = ALLOWED_PLACEHOLDER;
-                console.log("This is the check tab exists",this.uiBuilderGrid);
+                  ? this.element.key
+                  : this.viewMapId,
+              );
+              newClassStyles = ALLOWED_PLACEHOLDER;
+              console.log('This is the check tab exists', this.uiBuilderGrid);
             }
           } else {
             newClassStyles = ALLOWED_PLACEHOLDER;
@@ -639,7 +640,9 @@ export class UiBuilderComponent {
                     this.backendService.updateAPI(viewMapToBeUpdated).subscribe(
                       (result) => {
                         console.log('!! response from updateAPI', result);
-                        this.commonService.setCompleteViewMap(result.data[0].data);
+                        this.commonService.setCompleteViewMap(
+                          result.data[0].data,
+                        );
                         // this.commonService.setUpdate(this.viewMap);
 
                         this.grid.removeWidget(widget);
@@ -689,7 +692,7 @@ export class UiBuilderComponent {
         if (typeof element['isMagicEnabled'] == 'boolean') {
           console.log('Magic mode is called in ui builder ', element);
           this.magicModeEnabled = element['isMagicEnabled'];
-          if (this.magicModeEnabled  && !this.inMagicModal) {
+          if (this.magicModeEnabled && !this.inMagicModal) {
             this.gridstackEventListeners();
           } else {
             this.gridstackBlockEventListeners();
@@ -1059,7 +1062,7 @@ export class UiBuilderComponent {
   }
 
   gridstackBlockEventListeners() {
-    if (!this.magicModeEnabled && this.grid ) {
+    if (!this.magicModeEnabled && this.grid) {
       console.log('Blocking events');
       this.grid.setStatic(true);
       this.grid.opts.disableDrag = true;
@@ -1183,12 +1186,18 @@ export class UiBuilderComponent {
             view = match[1];
           }
 
-          console.log("We need to add tab",
-          !!UI_BUILDER_FIELDS[dropId] &&
-            Array.isArray(UI_BUILDER_FIELDS[dropId]) &&
-            UI_BUILDER_FIELDS[dropId].includes(id) &&
-            view == 'detail', view, UI_BUILDER_FIELDS, dropId, id);
-          
+          console.log(
+            'We need to add tab',
+            !!UI_BUILDER_FIELDS[dropId] &&
+              Array.isArray(UI_BUILDER_FIELDS[dropId]) &&
+              UI_BUILDER_FIELDS[dropId].includes(id) &&
+              view == 'detail',
+            view,
+            UI_BUILDER_FIELDS,
+            dropId,
+            id,
+          );
+
           // return;
           //for nav view
           if (fieldId && fieldVIewId && view == 'navbar') {
@@ -1271,8 +1280,8 @@ export class UiBuilderComponent {
             UI_BUILDER_FIELDS[dropId].includes(id) &&
             view == 'detail'
           ) {
-            console.log("We need to add tab");
-            
+            console.log('We need to add tab');
+
             //Add Widget
             if (id == '1' && dropId == 'components') {
               console.log('Add This Tab');
@@ -1998,6 +2007,7 @@ export class UiBuilderComponent {
           viewMap.body[tabFieldId] = {
             fieldviews_id: tabFieldView[0].data['_id'],
             key: tabField[0].data.key,
+            elementType:2,
             childs: {},
           };
 
@@ -2348,8 +2358,8 @@ export class UiBuilderComponent {
               ToasterComponent,
               showAPIStatus(
                 fieldViewResult.data || [{ isSuccess: true }],
-                fieldViewResult.message,
-                fieldViewResult.body.message,
+                fieldViewResult?.message,
+                fieldViewResult?.body?.message,
               ),
             );
             console.log(
@@ -2520,7 +2530,10 @@ export class UiBuilderComponent {
       this.commonService.callCta(item);
     }
 
-    if (!isNotPresent(item.cta) && (!this.magicModeEnabled || this.inMagicModal)) {
+    if (
+      !isNotPresent(item.cta) &&
+      (!this.magicModeEnabled || this.inMagicModal)
+    ) {
       this.commonService.callCta(item);
     }
   }
@@ -2634,7 +2647,7 @@ export class UiBuilderComponent {
       data: { dropId },
     });
     dialogRef.afterClosed().subscribe((result) => {
-      console.log('The dialog was closed', result);
+      console.log('The dialog was closed', result,fieldViews);
 
       if (result) {
         let typeVar = result.type == 'yes' ? true : false;
@@ -2642,19 +2655,36 @@ export class UiBuilderComponent {
         let dbTypeVar = result.databaseType == 'application' ? 0 : 1;
         // let dbTypeVar=result.databaseType
         const userCredentials = this.commonService.getUserCredentials();
-        const data = {
-          orgs_id: userCredentials.orgId,
-          users_id: userCredentials.userId,
-          roles_id: userCredentials.roleId,
-          name: result.name,
-          key: result.key,
-          dbType: dbTypeVar,
-          collectionType: typeVar,
-          primaryKey: result.foreignKey,
-          // viewMapId: this.viewMapId.substring(0, 8),
-        };
+        let data={}
+        if(isNotPresent(result.isExisting)){
+
+          data = {
+            orgs_id: userCredentials.orgId,
+            users_id: userCredentials.userId,
+            roles_id: userCredentials.roleId,
+            name: result.name,
+            key: result.key,
+            dbType: dbTypeVar,
+            collectionType: typeVar,
+            primaryKey: result.foreignKey,
+            // viewMapId: this.viewMapId.substring(0, 8),
+          };
+          // this.commonService.setMagicModeLoaderListener(true);
+        }else if(!isNotPresent(result.isExisting)){
+          data={
+            orgs_id: userCredentials.orgId,
+            users_id: userCredentials.userId,
+            roles_id: userCredentials.roleId,
+            name: result.name,
+            key: result.key,
+            source:result.source
+          }
+        }
         this.commonService.setMagicModeLoaderListener(true);
+
         this.createSchema(data, fieldViews);
+
+
         // this.createFields(fields, fieldViews);
         // this.commonService.changePage(0);
       }
@@ -2742,16 +2772,23 @@ export class UiBuilderComponent {
         if (!collectionKey.endsWith('s')) {
           collectionKey = collectionKey + 's';
         }
-        result.result.modal.forEach((modal: FieldInterface) => {
-          console.log('modalField: ', data, modal);
+        if(Array.isArray(result.result.modal)){
 
-          if (modal.key == collectionKey) {
-            modalField = modal;
-          }
-        });
+          result?.result?.modal?.forEach((modal: FieldInterface) => {
+            console.log('modalField: ', data, modal);
+  
+            if (modal.key == collectionKey) {
+              modalField = modal;
+            }
+          });
+        } else if (result.result.modal && result.result.modal.key === collectionKey) {
+          // If modal is a single object
+          console.log('modalField: ', data, result.result.modal);
+          modalField = result.result.modal;
+        }
         console.log('modalField: ', modalField);
 
-        this.createFieldViews(fieldViews, modalField);
+        this.createFieldViews(fieldViews, modalField,data);
       },
       (error) => {
         console.log('!! error from write', error);
@@ -2844,7 +2881,7 @@ export class UiBuilderComponent {
   }
 
   // This creates field views on drag and drop of new fields
-  createFieldViews(fieldViews: FieldInterface, field: FieldInterface) {
+  createFieldViews(fieldViews: FieldInterface, field: FieldInterface,existingdata?:any) {
     let fieldId: string = field._id || '';
     let fieldKey: string = field.key || '';
 
@@ -2877,6 +2914,31 @@ export class UiBuilderComponent {
               data: {
                 params: {
                   collection: { _id: field._id, key: field.key },
+                },
+              },
+            },
+          },
+        },
+      };
+    }else if(field.fType==21 && existingdata){
+      let widgetField=this.commonService.getNavbarFields()
+      let id:any
+      for(const obj in widgetField){
+        if(existingdata.source==obj){
+          id=widgetField[obj]
+        }
+      }
+      data.data[0].view = {
+        ...data.data[0].view,
+        cta: {
+          click: {
+            type: 1,
+            detail: {
+              url: '',
+              view: 'list',
+              data: {
+                params: {
+                  collection: { _id: id, key: existingdata.source },
                 },
               },
             },
@@ -3223,5 +3285,14 @@ export class UiBuilderComponent {
       // this.onEmptyCellTable(item, layout);
       // this.fieldDropped = true;
     }
+  }
+
+  //tooltip for developer mode
+  getTooltipContent(column: any): string {
+    return `
+      ${column.key},
+      ${column.value.fieldviews_id},
+      ${this.viewMapId.substring(0, 8)}
+    `;
   }
 }

@@ -3,9 +3,9 @@
       element &&
       ((element[1240] &&
         element[1240].visibility !== undefined &&
-        element[1240].visibility !== VISIBILITY_ENUM['VALUE']) ||
+        element[1240].visibility !== VISIBILITY_ENUM['VALUE'] && element[1240].visibility !== VISIBILITY_ENUM['VALUE_WITH_CAPTION']  ) ||
         (element.visibility !== undefined &&
-          element.visibility !== VISIBILITY_ENUM['VALUE']))
+          element.visibility !== VISIBILITY_ENUM['VALUE'] && element.visibility !== VISIBILITY_ENUM['VALUE_WITH_CAPTION'] ))
     ">
     <label class="Label" *ngIf="
         element &&
@@ -36,6 +36,9 @@
         display: flex;
         align-items: center;
         padding-right: 4px;
+        font-family: inherit;
+        color: inherit;
+        font-size: inherit;
       ">
       :
     </span>
@@ -68,7 +71,8 @@
       <div *ngFor="let child of element.valueOptions">
         <div class="checkbox-container">
           <input [disabled]="(magicModeEnabled && !inMagicModal)" class="checkboxInput" type="checkbox" [id]="child.key"
-            (click)="toggleCheckbox(child.key)" [(ngModel)]="selectedCheckBoxes[child.key]" />
+            (click)="toggleCheckbox(child.key)" [(ngModel)]="selectedCheckBoxes[child.key]"
+            [ngClass]="!element.canEdit || magicModeEnabled ? 'disabled' : ''" />
           <label [for]="child.key" class="checkbox"></label>
         </div>
         <label [for]="child.key" class="checkboxLabel">
@@ -79,8 +83,9 @@
     <div class="checkboxAndCaption" *ngIf="element.fType == 0">
       <div class="checkbox-container">
         <input [disabled]="!element.canEdit || (magicModeEnabled&& !inMagicModal)" class="checkboxInput" type="checkbox"
-          [id]="element.key" (click)="toggleCheckbox(element.key + '')" [(ngModel)]="element.fValue" />
-        <label [for]="element.key" class="checkbox" [ngClass]="!element.canEdit ? 'disabled' : ''"></label>
+          [id]="element.key" (click)="toggleCheckbox(element.key + '')" [(ngModel)]="element.fValue"
+          [ngClass]="!element.canEdit || magicModeEnabled ? 'disabled' : ''" />
+        <label [for]="element.key" class="checkbox" [ngClass]="!element.canEdit || magicModeEnabled ? 'disabled' : ''"></label>
       </div>
       <!-- this is for the caption -->
       <div class="captions">

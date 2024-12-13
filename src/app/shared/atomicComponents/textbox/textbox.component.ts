@@ -35,7 +35,7 @@ export class TextboxComponent implements ControlValueAccessor {
   @Input() element!: FieldInterface;
   @Input() magicModeEnabled!: boolean;
   @Input() tableInput!: any;
-@Input() inMagicModal:boolean =false;
+  @Input() inMagicModal: boolean = false;
   @Output() valueChange = new EventEmitter<any>();
 
   @ViewChild('labelContent') labelContent!: ElementRef;
@@ -59,7 +59,6 @@ export class TextboxComponent implements ControlValueAccessor {
     }
 
     this.oldValue = structuredClone(this.element.fValue);
-
 
     if (
       this.element.valRepresentation == 29 ||

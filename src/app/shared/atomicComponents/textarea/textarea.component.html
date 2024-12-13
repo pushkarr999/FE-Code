@@ -1,6 +1,9 @@
 <div
-  class="textareaContainer"  [customStyle]="element"
-  [ngClass]="{ invisibleField: (magicModeEnabled && !inMagicModal) && !element.isVisible }"
+  class="textareaContainer"
+  [customStyle]="element"
+  [ngClass]="{
+    invisibleField: magicModeEnabled && !inMagicModal && !element.isVisible,
+  }"
 >
   <div
     class="labelAndIcon"
@@ -41,9 +44,14 @@
             element.visibility ==
               VISIBILITY_ENUM['LABEL_WITH_COLON_AND_VALUE']))
       "
-      style="font-size: 12px; display: flex; padding-right: 4px ;font-family: inherit;
-      color: inherit;
-      font-size: inherit;"
+      style="
+        font-size: 12px;
+        display: flex;
+        padding-right: 4px;
+        font-family: inherit;
+        color: inherit;
+        font-size: inherit;
+      "
     >
       : </span
     ><mat-icon
@@ -69,7 +77,7 @@
   </div>
   <mat-form-field
     class="textAreaFormField"
-    [ngClass]="element['1240'].valRepresentation == 28 ? 'code' : ''"
+    [ngClass]="element['1240'].valRepresentation == 28 && (!magicModeEnabled || element.canEdit) ? 'code' : ''"
     appearance="outline"
     *ngIf="
       element &&
@@ -125,7 +133,7 @@
       (keydown.enter)="convertToChip($event)"
       [placeholder]="element.placeHolder || ''"
       class="textArea"
-      [disabled]="(magicModeEnabled&& !inMagicModal) || !element.canEdit"
+      [disabled]="(magicModeEnabled && !inMagicModal) || !element.canEdit"
       >{{ element.fValue }}</textarea
     >
   </mat-form-field>
@@ -142,9 +150,12 @@
     "
     [svgIcon]="'fullscreen'"
     [ngStyle]="{
-      fill: (magicModeEnabled&& !inMagicModal) || !element.canEdit ? '#D9D9D9' : '#adb5bd',
+      fill:
+        (magicModeEnabled && !inMagicModal) || !element.canEdit
+          ? '#D9D9D9'
+          : '#adb5bd',
     }"
-    (click)="element.canEdit? openModal() : {}"
+    (click)="element.canEdit ? openModal() : {}"
   ></mat-icon>
   <!-- [svgIcon]="element.fIcon" -->
 </div>

@@ -100,7 +100,7 @@ export class DatePickerComponent implements ControlValueAccessor {
   //   }
   // }
 
-  ngOnChanges(change: SimpleChanges){
+  ngOnChanges(change: SimpleChanges) {
     if (!!change['tableInput']) {
       this.element.fValue = structuredClone(this.tableInput);
     }

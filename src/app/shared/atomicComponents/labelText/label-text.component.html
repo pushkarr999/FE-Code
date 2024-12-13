@@ -1,8 +1,6 @@
 <!-- labelWithIcon: visibility == 0,
 label: visibility != 0, -->
 <div class="labelContainer" [customStyle]="item">
-
-
   <div
     class="labelAndIcon"
     [ngClass]="{
@@ -38,6 +36,7 @@ label: visibility != 0, -->
           item.key === 'filterChipsContainer' ||
           item.key === 'groupByChipsContainer',
       }"
+      [ngStyle]="{'overflow':item.skipValidation?'visible':'hidden'}"
       *ngIf="
         item &&
         ((item[1240] &&
@@ -105,7 +104,7 @@ label: visibility != 0, -->
     ></mat-icon>
   </div>
   <label
-    class="label" 
+    class="label"
     *ngIf="
       item &&
       ((item[1240] &&

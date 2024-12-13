@@ -50,6 +50,7 @@ export class CommonService {
 
   dbConfigDetails!: any;
   dbConfig!: any;
+  clickedNavbarFields!: any;
   accessToken!: string;
   resourceId!: string;
   verifyData!: string;
@@ -69,7 +70,7 @@ export class CommonService {
     fields: {},
     fieldViews: {},
   };
-  modalFields:{[key:string]:string}= {};
+  modalFields: { [key: string]: string } = {};
 
   canvasStates: { [key: string]: boolean } = {};
 
@@ -106,6 +107,7 @@ export class CommonService {
     [key: string]: string | boolean;
   }>();
   private magicModeAction = new Subject<any>();
+  private setTabPolicyListener = new Subject<any>();
   private pageListener = new Subject<number>();
   private updateListener = new Subject<any>();
   private chipDataListener = new Subject<any>();
@@ -159,7 +161,7 @@ export class CommonService {
   private previousSelectedGroupBy!: IGroupBy | null;
   private groupByArr!: Array<string>;
   private filter!: IFilter;
-private chipsArray!: Array<any>;
+  private chipsArray!: Array<any>;
   private itemsPerPage: number | null = null;
   private gridsterPolicy: { [key: string]: FieldInterface } | null = null;
   private genericGridsterPolicy: { [key: string]: FieldInterface } | null =
@@ -175,29 +177,29 @@ private chipsArray!: Array<any>;
   private magicNavbarDataSubscription = new Subject<any>();
 
   otherViewMapsHashmap: any = {};
-magicModalData:any = '';
+  magicModalData: any = '';
 
-setmagicNavbarData(data: any,collection:string){
-  const subscriptionData={
-    data: data,
-    collection: collection
+  setmagicNavbarData(data: any, collection: string) {
+    const subscriptionData = {
+      data: data,
+      collection: collection,
+    };
+    this.magicNavbarDataSubscription.next(subscriptionData);
   }
-  this.magicNavbarDataSubscription.next(subscriptionData);
-}
-getMagicNavbarDataSubscription(){
-  return this.magicNavbarDataSubscription.asObservable()
-}
-  setNavbarFields(fields:any){
-    this.modalFields=fields;
+  getMagicNavbarDataSubscription() {
+    return this.magicNavbarDataSubscription.asObservable();
   }
-  getNavbarFields(){
+  setNavbarFields(fields: any) {
+    this.modalFields = fields;
+  }
+  getNavbarFields() {
     return this.modalFields;
   }
 
-  setMagicModalData(collection:any){
-    this.magicModalData=collection;
+  setMagicModalData(collection: any) {
+    this.magicModalData = collection;
   }
-  getMagicModalData(){
+  getMagicModalData() {
     return this.magicModalData;
   }
   setOtherViewMaps(viewMaps: any) {
@@ -506,8 +508,8 @@ getMagicNavbarDataSubscription(){
   getWidgetDataListener() {
     return this.widgetDataListener.asObservable();
   }
-  setDataForChip(data: any,pointer:any) {
-    this.chipDataListener.next({data,pointer});
+  setDataForChip(data: any, pointer: any) {
+    this.chipDataListener.next({ data, pointer });
   }
   getDataForChip() {
     return this.chipDataListener.asObservable();
@@ -555,7 +557,7 @@ getMagicNavbarDataSubscription(){
     searchText: string;
     query: string;
     groupBy: string;
-    parameters?:any[]
+    parameters?: any[];
   }) {
     this.applyFilterListener.next(value);
   }
@@ -795,6 +797,13 @@ getMagicNavbarDataSubscription(){
     this.dbConfig = dbConfig;
     console.log('setDbConfig in commonservice', dbConfig);
   }
+  setClickedNavbarField(field: any) {
+    this.clickedNavbarFields = field;
+    // console.log('setDbConfig in commonservice', dbConfig);
+  }
+  getClickedNavbarField() {
+    return this.clickedNavbarFields;
+  }
   getDbConfig() {
     return this.dbConfig;
   }
@@ -976,6 +985,14 @@ getMagicNavbarDataSubscription(){
     return this.magicModeAction.asObservable();
   }
 
+  setTabPolicy(element: any) {
+    this.setTabPolicyListener.next(element);
+  }
+
+  getTabPolicy() {
+    return this.setTabPolicyListener.asObservable();
+  }
+
   emitGridster(gridsterPolicy: { [key: string]: FieldInterface }) {
     this.gridsterPolicy = gridsterPolicy;
     this.gridsterListener.next(gridsterPolicy);
@@ -997,7 +1014,7 @@ getMagicNavbarDataSubscription(){
   getPageListener() {
     return this.pageListener.asObservable();
   }
-  changePage(page: number) {
+  changePage(page: any) {
     console.log('PAGE chnage event called in cs');
     this.pageListener.next(page);
   }
@@ -1077,11 +1094,11 @@ getMagicNavbarDataSubscription(){
   getFilter() {
     return this.filter;
   }
-  setChipsForFilter(chips:Array<any>){
-    this.chipsArray=chips
+  setChipsForFilter(chips: Array<any>) {
+    this.chipsArray = chips;
   }
-  getChipsForFilter(){
-    return this.chipsArray
+  getChipsForFilter() {
+    return this.chipsArray;
   }
   setItemsPerPage(itemsPerPage: number | null) {
     this.itemsPerPage = itemsPerPage;

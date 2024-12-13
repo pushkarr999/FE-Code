@@ -259,8 +259,8 @@ input:disabled {
 
 .labelAndIcon {
   display: flex;
-  width: 348px;
-  max-width: 23ch;
+  min-width: 190px;
+  // max-width: 23ch;
   font-family: inherit;
   color: inherit;
   font-size: inherit;

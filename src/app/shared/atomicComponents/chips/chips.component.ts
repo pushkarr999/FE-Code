@@ -62,7 +62,7 @@ export class ChipsComponent implements OnChanges {
   }
   ngOnChanges(changes: SimpleChanges) {
     console.log('CHipssss', changes, this.element.fValue);
-    if(this.tableInput != undefined){
+    if (this.tableInput != undefined) {
       this.element.fValue = this.tableInput;
     }
   }

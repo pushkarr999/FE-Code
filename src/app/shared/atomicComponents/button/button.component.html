@@ -20,7 +20,7 @@
       ? 'applyFilter'
       : element.key == 'saveCurrentFilter'
         ? 'save-current-filter'
-        : '',
+        : element.key=='clearFilter'?'clearFilter':'',
     VAL_REPRESENTATION[
       element.valRepresentation || element['1240'].valRepresentation
     ] == 'MODAL_BUTTON'

@@ -20,19 +20,16 @@ import { CustomTooltipComponent } from '../atomicComponents/customTooltip/custom
   selector: '[customToolTip]',
 })
 export class ToolTipRendererDirective {
-  /**
-   * This will be used to show tooltip or not
-   * This can be used to show the tooltip conditionally
-   */
   @Input() showToolTip: boolean = true;
-
-  //If this is specified then specified text will be showin in the tooltip
   @Input(`customToolTip`) text!: string | undefined;
-
-  //If this is specified then specified template will be rendered in the tooltip
   @Input() contentTemplate!: TemplateRef<any>;
 
+  // Input flag to decide whether to use mousemove or positionStrategy
+  @Input() useMousePosition: boolean = false;
+
   private _overlayRef!: OverlayRef;
+  private _lastPositionUpdateTime = 0;
+  private _throttleDelay = 10; // Milliseconds between position updates for throttling
 
   constructor(
     private _overlay: Overlay,
@@ -40,69 +37,76 @@ export class ToolTipRendererDirective {
     private _elementRef: ElementRef,
   ) {}
 
-  /**
-   * Init life cycle event handler
-   */
   ngOnInit() {
-    console.log('CUSTOM TOOLTIP ', this.text);
     if (!this.showToolTip && this.text == undefined) {
       return;
     }
-    const positionStrategy = this._overlayPositionBuilder
-      .flexibleConnectedTo(this._elementRef)
-      .withPositions([
-        {
-          originX: 'center',
-          originY: 'bottom',
-          overlayX: 'center',
-          overlayY: 'top',
-          offsetY: 5,
-        },
-      ]);
 
-    if (this.text != undefined)
-      this._overlayRef = this._overlay.create({ positionStrategy });
-  }
-
-  /**
-   * This method will be called whenever mouse enters in the Host element
-   * i.e. where this directive is applied
-   * This method will show the tooltip by instantiating the McToolTipComponent and attaching to the overlay
-   */
-  @HostListener('mouseenter')
-  show() {
-    //attach the component if it has not already attached to the overlay
-    if (this._overlayRef && !this._overlayRef.hasAttached()) {
-      const tooltipRef: ComponentRef<CustomTooltipComponent> =
-        this._overlayRef.attach(new ComponentPortal(CustomTooltipComponent));
-      tooltipRef.instance.text = this.text as string;
+    if (this.text != undefined) {
+      if (this.useMousePosition) {
+        // No position strategy when using mouse position
+        this._overlayRef = this._overlay.create();
+      } else {
+        // Use position strategy based on the host element
+        const positionStrategy = this._overlayPositionBuilder
+          .flexibleConnectedTo(this._elementRef)
+          .withPositions([
+            {
+              originX: 'center',
+              originY: 'bottom',
+              overlayX: 'center',
+              overlayY: 'top',
+              offsetY: 5,
+            },
+          ]);
+        this._overlayRef = this._overlay.create({ positionStrategy });
+      }
     }
   }
 
-  /**
-   * This method will be called when mouse goes out of the host element
-   * i.e. where this directive is applied
-   * This method will close the tooltip by detaching the overlay from the view
-   */
+  @HostListener('mouseenter', ['$event'])
+  show(event: MouseEvent) {
+    if (this._overlayRef && !this._overlayRef.hasAttached()) {
+      const tooltipRef: ComponentRef<CustomTooltipComponent> =
+        this._overlayRef.attach(new ComponentPortal(CustomTooltipComponent));
+
+      tooltipRef.instance.text = this.text as string; // Set the text of the tooltip
+
+      // If we're using mouse position, update position on mousemove
+      if (this.useMousePosition) {
+        this.updateTooltipPosition(event);
+      }
+    }
+  }
+
+  @HostListener('mousemove', ['$event'])
+  onMouseMove(event: MouseEvent) {
+    // Throttle the position updates to improve performance
+    if (this.useMousePosition) {
+      const now = Date.now();
+      if (now - this._lastPositionUpdateTime > this._throttleDelay) {
+        this._lastPositionUpdateTime = now;
+        this.updateTooltipPosition(event);
+      }
+    }
+  }
+
+  private updateTooltipPosition(event: MouseEvent) {
+    if (this._overlayRef && this._overlayRef.hasAttached()) {
+      const overlayElement = this._overlayRef.overlayElement;
+      overlayElement.style.transform = `translate(${event.clientX + 10}px, ${event.clientY + 10}px)`;
+    }
+  }
+
   @HostListener('mouseleave')
   hide() {
     this.closeToolTip();
   }
 
-  /**
-   * Destroy lifecycle event handler
-   * This method will make sure to close the tooltip
-   * It will be needed in case when app is navigating to different page
-   * and user is still seeing the tooltip; In that case we do not want to hang around the
-   * tooltip after the page [on which tooltip visible] is destroyed
-   */
   ngOnDestroy() {
     this.closeToolTip();
   }
 
-  /**
-   * This method will close the tooltip by detaching the component from the overlay
-   */
   private closeToolTip() {
     if (this._overlayRef) {
       this._overlayRef.detach();

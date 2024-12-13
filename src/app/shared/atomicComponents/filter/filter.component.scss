@@ -20,11 +20,12 @@
 }
 .chip-row {
   border: 1px solid #adb5bd !important;
-  background: #DEE2E6 !important;
-  height: 22px;
-  margin-right: 4px;
+  background: #dee2e6 !important;
+  height: 18px;
+  margin-right: 8px;
+  margin-top: 2px;
 }
-.filterInputDisabled{
+.filterInputDisabled {
   height: 1px !important;
   width: 1px !important;
   // visibility: hidden;
@@ -32,17 +33,21 @@
 .chip-name {
   margin-right: 8px;
   color: #212529;
-  font-size: 12px;
+  font-size: 10px;
   margin-left: 8px;
   max-width: 6ch;
   text-overflow: ellipsis;
   overflow: hidden;
 }
+.small-chip-div {
+  font-size: 10px;
+}
 .chip-input {
   border: none;
   background: transparent;
-  font-size: 12px;
-  padding: 4px 6px;
+  font-size: 10px;
+  padding: 0px 6px;
+  padding-right: 0;
   width: auto;
   min-width: 0;
   max-width: 6ch;
@@ -58,14 +63,26 @@
 }
 .crossClass {
   background: white;
-  border-top-right-radius: 16px;
-  border-bottom-right-radius: 16px;
+  // border-top-right-radius: 16px;
+  // border-bottom-right-radius: 16px;
+  height: 16px !important;
+  width: 16px !important;
+  padding: 0 !important;
+  margin-right: 8px !important;
 }
-.small-chip{
+.crossClass:hover {
+  background-color: #D5DAE3;
+}
+.crossClass:active{
+  background-color: #C4CAD6;
+}
+.small-chip {
   border-radius: 12px;
-    width: 24px;
-    height: 24px;
-    margin-right: 4px;
+  width: 24px;
+  height: 18px;
+  min-width: 24px;
+  margin-right: 8px;
+  margin-top: 3px;
 }
 .inputDivClass {
   height: 100%;
@@ -74,8 +91,8 @@
   background: white;
   width: auto;
 }
-.seemoreButton{
-  color:#326ee9 !important
+.seemoreButton {
+  color: #326ee9 !important;
 }
 .filterBox {
   ::ng-deep .mdc-text-field--outlined {
@@ -107,7 +124,6 @@
 }
 .inputMenu {
   background-color: red;
-
 }
 ::ng-deep .inputMenu.mat-mdc-menu-panel {
   width: 678px;
@@ -115,7 +131,7 @@
   min-width: 680px;
   margin-left: -44px;
   margin-top: -24px;
-  
+  border: 1px solid #326EE9;
 }
 .filterDiv {
   display: flex;
@@ -145,8 +161,8 @@
   background-color: var(--textbox-background-hover-color);
   border-radius: 4px;
 }
-.filterIconDiv{
-  width:7%
+.filterIconDiv {
+  width: 7%;
 }
 
 .filterIconMenu:active {
@@ -229,27 +245,28 @@
   overflow-x: hidden;
   position: fixed;
 }
-.inputAndChip{
+.inputAndChip {
   width: 82%;
   height: 100%;
   display: flex;
   cursor: text;
   // padding-top: 3px;
 }
-.filterInputClass{
+.filterInputClass {
   height: 86% !important;
-    padding: 0% !important;
-    caret-color: transparent;
-    color: transparent;
-    margin-block: -3px !important;
+  padding: 0% !important;
+  caret-color: transparent;
+  color: transparent;
+  margin-block: -3px !important;
 }
-::ng-deep .filterInputClass.mdc-text-field--no-label:not(.mdc-text-field--textarea){
+::ng-deep
+  .filterInputClass.mdc-text-field--no-label:not(.mdc-text-field--textarea) {
   padding-top: 0px !important;
 }
-.searchIconDiv{
+.searchIconDiv {
   display: flex;
   // align-items: center;
-  justify-content:center;
+  justify-content: center;
   width: 7%;
 }
 .custom-dropdown {
@@ -273,8 +290,8 @@
   border: none;
   background: none;
   font-size: 12px !important;
-  color: #6c757d ;
-  border-bottom: 1px solid #EAF1F8
+  color: #6c757d;
+  border-bottom: 1px solid #eaf1f8;
 }
 //this is for mat menu
 .customMenu ::ng-deep .mat-mdc-menu-content {
@@ -377,14 +394,15 @@
     background-color: #ead7c3;
   }
 }
-.chipClass{
+.chipClass {
   display: flex;
-    height: 100%;
-    overflow: auto;
-    overflow-y: hidden;
-    padding-top: 4px;
-}.chipClass::-webkit-scrollbar{
-  display:none
+  height: 100%;
+  overflow: auto;
+  overflow-y: hidden;
+  padding-top: 4px;
+}
+.chipClass::-webkit-scrollbar {
+  display: none;
 }
 .fontClass {
   font-size: var(--filter-font-size);

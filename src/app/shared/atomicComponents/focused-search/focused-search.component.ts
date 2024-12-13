@@ -239,10 +239,22 @@ export class FocusedSearchComponent implements OnInit,AfterViewInit, OnDestroy,O
         this.chips.splice(index, 1);
       }
     }
-  
-    console.log('Chip removed. Updated chips:', this.chips);
+    if (this.inputElement) {
+      this.inputElement.nativeElement.focus();
+    }
+    console.log('Chip removed. Updated chips:', this.chips,this.inputElement);
   }
-  
+  clearChips(event: Event){
+    console.log("Clearing Chip")
+    if(event){
+      event.stopPropagation();
+    }
+    if(this.chips && this.chips.length>0){
+      this.chips = []
+      this.commonService.setChipsForFilter([])
+      this.enterPressedEmit.emit([])
+    }
+  }
 
   // Toggle between editing and viewing a chip
   // toggleEdit(index: number,event:Event) {

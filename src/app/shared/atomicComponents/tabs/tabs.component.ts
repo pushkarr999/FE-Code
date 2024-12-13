@@ -24,6 +24,7 @@ import { CommonService } from 'src/app/core/commonServices/common.service';
 import {
   flattenObj,
   getBifurcatedDataFromField,
+  getKeysFromObject,
   insertFieldViewsIntoScreenSize,
   insertIntoViewMap,
   isNotPresent,
@@ -106,6 +107,7 @@ export class TabsComponent implements AfterViewInit {
   selectedSubscription!: Subscription;
   magicToggleSubscription!: Subscription;
   widgetDeleteSubscription!: Subscription;
+  tabListenerSubscription!: Subscription;
   tabIndex: number = 0;
   tabChilds: any;
   reOrderTabs: boolean = true;
@@ -158,6 +160,7 @@ export class TabsComponent implements AfterViewInit {
     }
     console.log('TAB INIT CALLED', tabIndexes);
     if (isNotPresent(tabIndexes[this.element.key])) {
+      console.log('TAB INIT CALLED', tabIndexes);
       this.activeTabKey = Object.keys(this.element.childs).sort((a, b) => {
         const valueA = this.element.childs[a][1240].layout.x;
         const valueB = this.element.childs[b][1240].layout.x;
@@ -188,7 +191,6 @@ export class TabsComponent implements AfterViewInit {
         '1240'
       ].layout.rows;
     this.element.layout.rows = containerRows + 4;
-
     //-----------------------define all the icons necessary for paginator
     this.moveIcon = {
       key: 'moveIcon' + this.element.key,
@@ -245,6 +247,41 @@ export class TabsComponent implements AfterViewInit {
     // }
 
     this.changeTabPolicy();
+
+    this.tabListenerSubscription = this.commonService
+      .getTabPolicy()
+      .pipe(
+        filter((element: any) => element.tabContainerId === this.element._id), // Filter based on the instance ID
+      )
+      .subscribe((data:any) => {
+
+        console.log("TAB POLICY GET");
+        
+        let containerKey = Object.keys(
+          this.element.childs[this.activeTabKey]['1240'].childs,
+        );
+        
+        let containerRows =
+        this.element.childs[this.activeTabKey]['1240'].childs[containerKey[0]][
+          '1240'
+        ].layout.rows;
+        this.element.layout.rows = containerRows + 4;
+        this.commonService.setTabIndexes(this.element.key, this.activeTabIndex);
+        this.changeTabPolicy();
+
+        let tab = this.cloneTabs(data.tabKey)
+
+        if (tab && !tab[1240]) {
+          this.close();
+          console.log('calling close now');
+          this.commonService.setChangetabHeight(tab.value);
+        } else if (tab && tab[1240]) {
+          this.close();
+          console.log('calling close now');
+          this.commonService.setChangetabHeight(tab);
+        }
+      });
+
     this.magicToggleSubscription = this.commonService
       .getMagicModeToggle()
       .subscribe((element: { [key: string]: string | boolean }) => {
@@ -589,7 +626,9 @@ export class TabsComponent implements AfterViewInit {
                     this.backendService.updateAPI(viewMapToBeUpdated).subscribe(
                       (result) => {
                         console.log('!! response from updateAPI', result);
-                        this.commonService.setCompleteViewMap(result.data[0].data);
+                        this.commonService.setCompleteViewMap(
+                          result.data[0].data,
+                        );
                         // this.notifyMain();
                         this.updateCorrespondingPositionOfTabs(element);
                         this.snackBar.openFromComponent(
@@ -638,6 +677,11 @@ export class TabsComponent implements AfterViewInit {
   ngOnChanges() {}
 
   ngOnDestroy() {
+
+    if(this.tabListenerSubscription){
+      this.tabListenerSubscription.unsubscribe()
+    }
+
     if (this.selectedSubscription) {
       this.selectedSubscription.unsubscribe();
     }
@@ -876,30 +920,47 @@ export class TabsComponent implements AfterViewInit {
         this.activeTabKey = tab.value._id || '';
       }
 
-      //checks if ui-builder has a tab and sets the rows of the height properly
-      //we can check by gridKey as tabs are only allowed on the top level of viewMaps
-      //screen size might come here later
+      console.log("This is the activeTabKeyNow");
+      
       let containerKey = Object.keys(
         this.element.childs[this.activeTabKey]['1240'].childs,
       );
-      let containerRows =
+
+
+      if(this.element.childs[this.activeTabKey]['1240'].childs[containerKey[0]]._id){
+        //checks if ui-builder has a tab and sets the rows of the height properly
+        //we can check by gridKey as tabs are only allowed on the top level of viewMaps
+        //screen size might come here later
+      
+        let containerRows =
         this.element.childs[this.activeTabKey]['1240'].childs[containerKey[0]][
           '1240'
         ].layout.rows;
-      this.element.layout.rows = containerRows + 4;
-      console.log('Active tab keyy', this.activeTabKey);
-      this.commonService.setTabIndexes(this.element.key, this.activeTabIndex);
-      this.changeTabPolicy();
+        this.element.layout.rows = containerRows + 4;
+        console.log('Active tab keyy', this.activeTabKey);
+        this.commonService.setTabIndexes(this.element.key, this.activeTabIndex);
+        this.changeTabPolicy();
 
-      if (tab && !tab[1240]) {
-        this.close();
-        console.log('calling close now');
-        this.commonService.setChangetabHeight(tab.value);
-      } else if (tab && tab[1240]) {
-        this.close();
-        console.log('calling close now');
-        this.commonService.setChangetabHeight(tab);
+        if (tab && !tab[1240]) {
+          this.close();
+          console.log('calling close now');
+          this.commonService.setChangetabHeight(tab.value);
+        } else if (tab && tab[1240]) {
+          this.close();
+          console.log('calling close now');
+          this.commonService.setChangetabHeight(tab);
+        }
       }
+      else{
+        //call read API for this tab
+        console.log("Call READ API for tab now", this.element);
+        this.commonService.setTabIndexes(this.element.key, this.activeTabIndex);
+        this.gridsterPolicy = {}
+        this.commonService.changePage({tabKey: this.activeTabKey, viewMapId: this.viewMapId.substring(0,8),
+        tabContainerId: this.element._id })
+        // this.callReadForTab(this.activeTabKey)
+      }
+
 
       if (cta) {
         // this.commonService.callCta(tab);
@@ -1532,5 +1593,31 @@ export class TabsComponent implements AfterViewInit {
   trackByKey(index: number, item: any): any {
     // Assuming each item has a unique fieldviews_id or key
     return item.key;
+  }
+
+  //this function calls read API for that particular tab
+  callReadForTab(tabKey: string){
+    let tabChilds = this.viewMap.body[this.element._id].childs;
+    if(tabChilds){
+      let tabViewMap = tabChilds[tabKey].childs;
+
+      //canvas wont work directly, table also might not
+      if(tabViewMap){
+
+        let keys = {};
+        let fieldViewsIds:any = []
+        getKeysFromObject(
+          tabViewMap,
+          keys,
+          fieldViewsIds,
+          '',
+          [],
+          [],
+        )
+
+        console.log("These are the keys",keys,fieldViewsIds);
+        
+      }
+    }
   }
 }

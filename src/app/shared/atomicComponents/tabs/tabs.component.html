@@ -18,8 +18,8 @@
           *ngIf="
             tab.value['1240'] != undefined &&
             tab.value['1240'].visible != undefined &&
-              ((magicModeEnabled && !tab.value['1240'].visible.isVisible) ||
-                tab.value['1240'].visible.isVisible)
+            ((magicModeEnabled && !tab.value['1240'].visible.isVisible) ||
+              tab.value['1240'].visible.isVisible)
           "
         >
           {{ tab.value.name }}
@@ -82,50 +82,6 @@
     [magicModeEnabled]="magicModeEnabled" [viewMap]="viewMap" [viewMapId]="viewMapId"></app-ui-builder>
 </div> -->
 
-<div
-  class="tabsContainer"
-  *ngIf="magicModeEnabled && element.elementType == 2"
-  [customStyle]="element"
->
-  <div #header class="magicModeTabsHeader">
-    <div
-      #scrollableTabHeader
-      class="magicModeTab"
-      *ngIf="element.childs !== undefined"
-    >
-      <ng-container
-        *ngFor="let tabs of getObjectKeys(element.childs); let i = index"
-      >
-        <div
-          class="tab"
-          [ngClass]="i == activeTabIndex ? 'activeTab' : ''"
-          (click)="changeTab(element.childs[tabs], i)"
-          *ngIf="
-            element.childs[tabs];
-            value: ['1240'] != undefined &&
-              element.childs[tabs]['1240'].visible != undefined &&
-                ((magicModeEnabled &&
-                  !element.childs[tabs]['1240'].visible.isVisible) ||
-                  element.childs[tabs]['1240'].visible.isVisible)
-          "
-        >
-          {{ element.childs[tabs].name }}
-        </div>
-      </ng-container>
-    </div>
-  </div>
-  <!-- <app-ui-builder [gridsterOptions]="gridsterOptions" [bgColor]="'white'" [gridsterPolicy]="gridsterPolicy"
-    [magicModeEnabled]="magicModeEnabled"></app-ui-builder> -->
-  <app-form-builder
-    style="overflow: scroll"
-    [dontHandleSelect]="true"
-    [bgColor]="bgColor"
-    [viewMapType]="viewMapType"
-    [gridsterPolicy]="gridsterPolicy"
-    [viewMap]="viewMap"
-    [viewMapId]="viewMapId"
-  ></app-form-builder>
-</div>
 
 <mat-menu
   class="hamburgerMenu"
@@ -148,8 +104,8 @@
           *ngIf="
             tab.value['1240'] != undefined &&
             tab.value['1240'].visible != undefined &&
-              ((magicModeEnabled && !tab.value['1240'].visible.isVisible) ||
-                tab.value['1240'].visible.isVisible)
+            ((magicModeEnabled && !tab.value['1240'].visible.isVisible) ||
+              tab.value['1240'].visible.isVisible)
           "
         >
           <div
