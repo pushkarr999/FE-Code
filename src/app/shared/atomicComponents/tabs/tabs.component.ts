@@ -123,7 +123,7 @@ export class TabsComponent implements AfterViewInit {
     private backendService: BackendService,
     private snackBar: MatSnackBar,
     private renderer: Renderer2,
-    private activatedRoute: ActivatedRoute,
+    private activatedRoute: ActivatedRoute
   ) {}
 
   getObjectKeys(obj: FieldInterface): string[] {
@@ -142,7 +142,7 @@ export class TabsComponent implements AfterViewInit {
         if (params['collection'] != undefined) {
           this.collection = params['collection'];
         }
-      },
+      }
     );
 
     this.magicModeEnabled = this.commonService.getMagicMode();
@@ -184,12 +184,12 @@ export class TabsComponent implements AfterViewInit {
     //we can check by gridKey as tabs are only allowed on the top level of viewMaps
     //screen size might come here later
     let containerKey = Object.keys(
-      this.element.childs[this.activeTabKey]['1240'].childs,
+      this.element.childs[this.activeTabKey]['1240'].childs
     );
     let containerRows =
       this.element.childs[this.activeTabKey]['1240'].childs[containerKey[0]][
         '1240'
-      ].layout.rows;
+      ]?.layout?.rows;
     this.element.layout.rows = containerRows + 4;
     //-----------------------define all the icons necessary for paginator
     this.moveIcon = {
@@ -251,25 +251,24 @@ export class TabsComponent implements AfterViewInit {
     this.tabListenerSubscription = this.commonService
       .getTabPolicy()
       .pipe(
-        filter((element: any) => element.tabContainerId === this.element._id), // Filter based on the instance ID
+        filter((element: any) => element.tabContainerId === this.element._id) // Filter based on the instance ID
       )
-      .subscribe((data:any) => {
+      .subscribe((data: any) => {
+        console.log('TAB POLICY GET');
 
-        console.log("TAB POLICY GET");
-        
         let containerKey = Object.keys(
-          this.element.childs[this.activeTabKey]['1240'].childs,
+          this.element.childs[this.activeTabKey]['1240'].childs
         );
-        
+
         let containerRows =
-        this.element.childs[this.activeTabKey]['1240'].childs[containerKey[0]][
-          '1240'
-        ].layout.rows;
+          this.element.childs[this.activeTabKey]['1240'].childs[
+            containerKey[0]
+          ]['1240'].layout.rows;
         this.element.layout.rows = containerRows + 4;
         this.commonService.setTabIndexes(this.element.key, this.activeTabIndex);
         this.changeTabPolicy();
 
-        let tab = this.cloneTabs(data.tabKey)
+        let tab = this.cloneTabs[data.tabKey];
 
         if (tab && !tab[1240]) {
           this.close();
@@ -296,7 +295,7 @@ export class TabsComponent implements AfterViewInit {
             this.element !== undefined
           ) {
             const element = document.getElementById(
-              preSelectedElement.key + 'tabs',
+              preSelectedElement.key + 'tabs'
             );
             console.log('Inside third if', element);
             if (element !== undefined && element !== null)
@@ -318,7 +317,7 @@ export class TabsComponent implements AfterViewInit {
             preSelectedElement.grid == 'tabs';
 
           return isMatchingKey; // Return true or false based on the condition
-        }),
+        })
       )
       .subscribe((elementKey: GridTypeInterface) => {
         const preSelectedElement = this.commonService.getSelectedElementKey();
@@ -354,7 +353,7 @@ export class TabsComponent implements AfterViewInit {
         ) {
           console.log('Inside second if in tabs in single tab');
           const element = document.getElementById(
-            preSelectedElement.key + 'tab',
+            preSelectedElement.key + 'tab'
           );
           if (element !== undefined) {
             this.renderer.removeStyle(element, 'outline');
@@ -362,7 +361,7 @@ export class TabsComponent implements AfterViewInit {
           }
 
           const elementSelected = document.getElementById(
-            elementKey.key + 'tab',
+            elementKey.key + 'tab'
           );
           if (elementSelected !== undefined) {
             this.commonService.handleSelect({
@@ -374,7 +373,7 @@ export class TabsComponent implements AfterViewInit {
             this.renderer.setStyle(
               elementSelected,
               'outline',
-              '1px solid #30D5C8',
+              '1px solid #30D5C8'
             );
             this.renderer.setStyle(elementSelected, 'outline-offset', '-3px');
           }
@@ -389,7 +388,7 @@ export class TabsComponent implements AfterViewInit {
           console.log('Inside third if in tabs in single tab');
 
           const element = document.getElementById(
-            preSelectedElement.key + 'tab',
+            preSelectedElement.key + 'tab'
           );
           if (element !== undefined) {
             this.renderer.removeStyle(element, 'outline');
@@ -457,7 +456,7 @@ export class TabsComponent implements AfterViewInit {
           this.element !== undefined
         ) {
           const element = document.getElementById(
-            preSelectedElement.key + 'tabs',
+            preSelectedElement.key + 'tabs'
           );
           console.log('Inside third if', element);
           this.tabElementSelected = false;
@@ -472,7 +471,7 @@ export class TabsComponent implements AfterViewInit {
           this.element !== undefined
         ) {
           const element = document.getElementById(
-            preSelectedElement.key + 'tabs',
+            preSelectedElement.key + 'tabs'
           );
           console.log('Inside third if', element);
           this.tabElementSelected = false;
@@ -488,7 +487,7 @@ export class TabsComponent implements AfterViewInit {
           this.element !== undefined
         ) {
           const element = document.getElementById(
-            preSelectedElement.key + 'tabs',
+            preSelectedElement.key + 'tabs'
           );
           this.commonService.handleSelect({
             field: this.element,
@@ -516,7 +515,7 @@ export class TabsComponent implements AfterViewInit {
           elementKey.key == 'addTab'
         ) {
           const element = document.getElementById(
-            preSelectedElement.key + 'tabs',
+            preSelectedElement.key + 'tabs'
           );
           setTimeout(() => {
             this.commonService.setSelectedElementKey({
@@ -535,7 +534,7 @@ export class TabsComponent implements AfterViewInit {
     this.widgetDeleteSubscription = this.commonService
       .getWidgetDeleted()
       .pipe(
-        filter((element: any) => element.parentGridKey === this.gridKey), // Filter based on the instance ID
+        filter((element: any) => element.parentGridKey === this.gridKey) // Filter based on the instance ID
       )
       .subscribe((element: any) => {
         let tabKeys = Object.keys(this.tabs);
@@ -580,26 +579,26 @@ export class TabsComponent implements AfterViewInit {
                     showAPIStatus(
                       result.data || [{ isSuccess: true }],
                       'Deleted Successfully',
-                      'Delete',
-                    ),
+                      'Delete'
+                    )
                   );
                   // this.completeViewMap = this.commonService.getCompleteViewMap();
                   // this.getViewMap();
                   if (this.viewMap != undefined) {
                     removedFieldViewId = removeFromViewMap(
                       this.viewMap['body'],
-                      element.fieldviews_id,
+                      element.fieldviews_id
                     );
                     if (this.viewMap['header'] && !removedFieldViewId) {
                       removedFieldViewId = removeFromViewMap(
                         this.viewMap['header'],
-                        element.fieldviews_id,
+                        element.fieldviews_id
                       );
                     }
                     if (this.viewMap['footer'] && !removedFieldViewId) {
                       removedFieldViewId = removeFromViewMap(
                         this.viewMap['footer'],
-                        element.fieldviews_id,
+                        element.fieldviews_id
                       );
                     }
                   }
@@ -627,7 +626,7 @@ export class TabsComponent implements AfterViewInit {
                       (result) => {
                         console.log('!! response from updateAPI', result);
                         this.commonService.setCompleteViewMap(
-                          result.data[0].data,
+                          result.data[0].data
                         );
                         // this.notifyMain();
                         this.updateCorrespondingPositionOfTabs(element);
@@ -636,17 +635,17 @@ export class TabsComponent implements AfterViewInit {
                           showAPIStatus(
                             result.data || [{ isSuccess: true }],
                             result.result.message,
-                            'Update',
-                          ),
+                            'Update'
+                          )
                         );
                       },
                       (error: any) => {
                         console.log('!! error from updateAPI', error);
                         this.snackBar.openFromComponent(
                           ToasterComponent,
-                          showAPIStatus([], error.error.message),
+                          showAPIStatus([], error.error.message)
                         );
-                      },
+                      }
                     );
                   }
                 },
@@ -654,14 +653,14 @@ export class TabsComponent implements AfterViewInit {
                   console.log('!! error from delete', error);
                   this.snackBar.openFromComponent(
                     ToasterComponent,
-                    showAPIStatus([], error.error.message),
+                    showAPIStatus([], error.error.message)
                   );
-                },
+                }
               );
             } else {
               this.snackBar.openFromComponent(
                 ToasterComponent,
-                showAPIStatus([], 'Cannot delete last tab', 'Delete'),
+                showAPIStatus([], 'Cannot delete last tab', 'Delete')
               );
             }
           }
@@ -677,9 +676,8 @@ export class TabsComponent implements AfterViewInit {
   ngOnChanges() {}
 
   ngOnDestroy() {
-
-    if(this.tabListenerSubscription){
-      this.tabListenerSubscription.unsubscribe()
+    if (this.tabListenerSubscription) {
+      this.tabListenerSubscription.unsubscribe();
     }
 
     if (this.selectedSubscription) {
@@ -720,7 +718,7 @@ export class TabsComponent implements AfterViewInit {
         flattenObj(this.tabs[childObjArray[i]]),
         fields,
         fieldViews,
-        extra,
+        extra
       );
       fieldViews = unflattenObject(fieldViews);
       fieldViews[1240].layout.x -= 1;
@@ -753,8 +751,8 @@ export class TabsComponent implements AfterViewInit {
             showAPIStatus(
               fieldViewResult.data || [{ isSuccess: true }],
               fieldViewResult.message,
-              'Update',
-            ),
+              'Update'
+            )
           );
 
           this.commonService.changePage(0);
@@ -763,10 +761,10 @@ export class TabsComponent implements AfterViewInit {
           console.log('!! error from updateAPI', error);
           this.snackBar.openFromComponent(
             ToasterComponent,
-            showAPIStatus([], error.error.message),
+            showAPIStatus([], error.error.message)
           );
           console.log('error while updating', error);
-        },
+        }
       );
     }
   }
@@ -872,7 +870,7 @@ export class TabsComponent implements AfterViewInit {
     //we can check by gridKey as tabs are only allowed on the top level of viewMaps
     //screen size might come here later
     let containerKey = Object.keys(
-      this.element.childs[this.activeTabKey]['1240'].childs,
+      this.element.childs[this.activeTabKey]['1240'].childs
     );
     let containerRows =
       this.element.childs[this.activeTabKey]['1240'].childs[containerKey[0]][
@@ -914,28 +912,33 @@ export class TabsComponent implements AfterViewInit {
       }
 
       this.activeTabIndex = index;
-      if (tab[1240]) {
-        this.activeTabKey = tab._id || '';
-      } else if (tab.value && tab.value[1240]) {
-        this.activeTabKey = tab.value._id || '';
+      if (tab.key && !tab[1240]) {
+        this.activeTabKey = tab.key;
+      } else {
+        this.activeTabKey = tab._id;
       }
-
-      console.log("This is the activeTabKeyNow");
-      
-      let containerKey = Object.keys(
-        this.element.childs[this.activeTabKey]['1240'].childs,
+      console.log(
+        'This is the activeTabKeyNow',
+        structuredClone(this.activeTabKey),
+        tab
       );
 
+      let containerKey = Object.keys(
+        this.element.childs[this.activeTabKey]['1240'].childs
+      );
 
-      if(this.element.childs[this.activeTabKey]['1240'].childs[containerKey[0]]._id){
+      if (
+        this.element.childs[this.activeTabKey]['1240'].childs[containerKey[0]]
+          ._id
+      ) {
         //checks if ui-builder has a tab and sets the rows of the height properly
         //we can check by gridKey as tabs are only allowed on the top level of viewMaps
         //screen size might come here later
-      
+
         let containerRows =
-        this.element.childs[this.activeTabKey]['1240'].childs[containerKey[0]][
-          '1240'
-        ].layout.rows;
+          this.element.childs[this.activeTabKey]['1240'].childs[
+            containerKey[0]
+          ]['1240'].layout.rows;
         this.element.layout.rows = containerRows + 4;
         console.log('Active tab keyy', this.activeTabKey);
         this.commonService.setTabIndexes(this.element.key, this.activeTabIndex);
@@ -950,17 +953,18 @@ export class TabsComponent implements AfterViewInit {
           console.log('calling close now');
           this.commonService.setChangetabHeight(tab);
         }
-      }
-      else{
+      } else {
         //call read API for this tab
-        console.log("Call READ API for tab now", this.element);
+        console.log('Call READ API for tab now', this.element);
         this.commonService.setTabIndexes(this.element.key, this.activeTabIndex);
-        this.gridsterPolicy = {}
-        this.commonService.changePage({tabKey: this.activeTabKey, viewMapId: this.viewMapId.substring(0,8),
-        tabContainerId: this.element._id })
+        this.gridsterPolicy = {};
+        this.commonService.changePage({
+          tabKey: this.activeTabKey,
+          viewMapId: this.viewMapId.substring(0, 8),
+          tabContainerId: this.element._id,
+        });
         // this.callReadForTab(this.activeTabKey)
       }
-
 
       if (cta) {
         // this.commonService.callCta(tab);
@@ -1065,8 +1069,8 @@ export class TabsComponent implements AfterViewInit {
             showAPIStatus(
               result.data || [{ isSuccess: true }],
               result.message,
-              'Create',
-            ),
+              'Create'
+            )
           );
           console.log('Field saved data ', result.data[0].data);
           this.fieldData.push(result.data[0].data);
@@ -1075,14 +1079,14 @@ export class TabsComponent implements AfterViewInit {
           this.commonService.setMagicModeLoaderListener(false);
           this.snackBar.openFromComponent(
             ToasterComponent,
-            showAPIStatus([], 'Some error occured while creating field'),
+            showAPIStatus([], 'Some error occured while creating field')
           );
         }
       },
       (err) => {
         this.commonService.setMagicModeLoaderListener(false);
         console.log('Error in tab while adding fields: ', err);
-      },
+      }
     );
   }
 
@@ -1163,7 +1167,7 @@ export class TabsComponent implements AfterViewInit {
       (error) => {
         this.commonService.setMagicModeLoaderListener(false);
         console.log('Error in tab while adding field view ', error);
-      },
+      }
     );
   }
 
@@ -1236,18 +1240,18 @@ export class TabsComponent implements AfterViewInit {
           showAPIStatus(
             result.data || [{ isSuccess: true }],
             result.message,
-            'Update',
-          ),
+            'Update'
+          )
         );
       },
       (err) => {
         this.commonService.setMagicModeLoaderListener(false);
         this.snackBar.openFromComponent(
           ToasterComponent,
-          showAPIStatus([], err.error.message),
+          showAPIStatus([], err.error.message)
         );
         console.log('search error: ', err);
-      },
+      }
     );
 
     let newField = { ...this.fieldData[0], ...this.fieldViewData[0].view };
@@ -1331,7 +1335,7 @@ export class TabsComponent implements AfterViewInit {
       setTimeout(() => {
         // Scroll to the active tab if it exists
         const activeElement = document.getElementById(
-          `tab-${this.activeTabKey}`,
+          `tab-${this.activeTabKey}`
         );
         if (activeElement) {
           activeElement.scrollIntoView({
@@ -1340,7 +1344,7 @@ export class TabsComponent implements AfterViewInit {
           });
         } else {
           console.warn(
-            `No element found for activeTabKey: ${this.activeTabKey}`,
+            `No element found for activeTabKey: ${this.activeTabKey}`
           );
         }
       }, 100);
@@ -1381,20 +1385,17 @@ export class TabsComponent implements AfterViewInit {
 
       this.grid.on('change', (event: Event, items: GridStackNode[]) => {
         // Handle grid changes and layout restoration logic...
-        let allGridItems = this.grid.getGridItems().reduce(
-          (acc, item) => {
-            const gridItem = {
-              x: parseInt(item.getAttribute('gs-x') || '1'),
-              y: parseInt(item.getAttribute('gs-y') || '1'),
-              h: parseInt(item.getAttribute('gs-h') || '1'),
-              id: item.id,
-              w: parseInt(item.getAttribute('gs-w') || '1'),
-            };
-            if (gridItem.id) acc[gridItem.id] = gridItem;
-            return acc;
-          },
-          {} as { [key: string]: any },
-        );
+        let allGridItems = this.grid.getGridItems().reduce((acc, item) => {
+          const gridItem = {
+            x: parseInt(item.getAttribute('gs-x') || '1'),
+            y: parseInt(item.getAttribute('gs-y') || '1'),
+            h: parseInt(item.getAttribute('gs-h') || '1'),
+            id: item.id,
+            w: parseInt(item.getAttribute('gs-w') || '1'),
+          };
+          if (gridItem.id) acc[gridItem.id] = gridItem;
+          return acc;
+        }, {} as { [key: string]: any });
 
         let objectKeys: any = Object.keys(allGridItems).sort((a, b) => {
           const valueA = allGridItems[a].y;
@@ -1466,7 +1467,7 @@ export class TabsComponent implements AfterViewInit {
                 flattenObj(this.element.childs[key]),
                 fields,
                 fieldViews,
-                extra,
+                extra
               );
 
               fieldViews = unflattenObject(fieldViews);
@@ -1506,14 +1507,14 @@ export class TabsComponent implements AfterViewInit {
               });
 
               this.activeTabIndex = keys.findIndex(
-                (temp) => temp == this.activeTabKey,
+                (temp) => temp == this.activeTabKey
               );
 
               //checks if ui-builder has a tab and sets the rows of the height properly
               //we can check by gridKey as tabs are only allowed on the top level of viewMaps
               //screen size might come here later
               let containerKey = Object.keys(
-                this.element.childs[this.activeTabKey]['1240'].childs,
+                this.element.childs[this.activeTabKey]['1240'].childs
               );
               let containerRows =
                 this.element.childs[this.activeTabKey]['1240'].childs[
@@ -1527,8 +1528,8 @@ export class TabsComponent implements AfterViewInit {
                 showAPIStatus(
                   fieldViewResult.data || [{ isSuccess: true }],
                   fieldViewResult.message,
-                  'Update',
-                ),
+                  'Update'
+                )
               );
 
               console.log('field updated', fieldViewResult);
@@ -1538,10 +1539,10 @@ export class TabsComponent implements AfterViewInit {
               this.commonService.setMagicModeLoaderListener(false);
               this.snackBar.openFromComponent(
                 ToasterComponent,
-                showAPIStatus([], error.error.message),
+                showAPIStatus([], error.error.message)
               );
               console.log('error while updating', error);
-            },
+            }
           );
         }
       });
@@ -1596,27 +1597,18 @@ export class TabsComponent implements AfterViewInit {
   }
 
   //this function calls read API for that particular tab
-  callReadForTab(tabKey: string){
+  callReadForTab(tabKey: string) {
     let tabChilds = this.viewMap.body[this.element._id].childs;
-    if(tabChilds){
+    if (tabChilds) {
       let tabViewMap = tabChilds[tabKey].childs;
 
       //canvas wont work directly, table also might not
-      if(tabViewMap){
-
+      if (tabViewMap) {
         let keys = {};
-        let fieldViewsIds:any = []
-        getKeysFromObject(
-          tabViewMap,
-          keys,
-          fieldViewsIds,
-          '',
-          [],
-          [],
-        )
+        let fieldViewsIds: any = [];
+        getKeysFromObject(tabViewMap, keys, fieldViewsIds, '', [], []);
 
-        console.log("These are the keys",keys,fieldViewsIds);
-        
+        console.log('These are the keys', keys, fieldViewsIds);
       }
     }
   }

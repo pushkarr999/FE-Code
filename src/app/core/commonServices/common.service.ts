@@ -242,7 +242,7 @@ export class CommonService {
         console.log(
           'Differences detected in widgetPolicies',
           this.widgetPolicies[obj],
-          policies[obj],
+          policies[obj]
         );
         this.widgetPolicies[obj] = policies[obj];
       }
@@ -251,7 +251,7 @@ export class CommonService {
       '$Setting policies set',
       policies,
       policies.length,
-      this.widgetPolicies,
+      this.widgetPolicies
     );
   }
 
@@ -264,7 +264,7 @@ export class CommonService {
     fields: FieldInterface[],
     fieldView: FieldInterface[],
     data: any,
-    isGeneric: boolean,
+    isGeneric: boolean
   ) {
     if (isGeneric) {
       this.genericViewInformation = {
@@ -365,7 +365,7 @@ export class CommonService {
     };
     console.log(
       'Destorying detail view Reseting global form ',
-      this.globalFormValue,
+      this.globalFormValue
     );
   }
 
@@ -440,7 +440,7 @@ export class CommonService {
     return this.filterAndGroupByGridKey;
   }
 
-  private triggerGetViewMap = new BehaviorSubject<any>([]);
+  private triggerGetViewMap = new Subject<any>();
   private setCommonViewMapSubscription = new BehaviorSubject<any>([]);
 
   tableColumns!: {
@@ -448,7 +448,7 @@ export class CommonService {
     name: string;
   }[];
   private tableColumnsListener = new BehaviorSubject<typeof this.tableColumns>(
-    this.tableColumns,
+    this.tableColumns
   );
 
   private setDatainMagicNavbarlistener = new BehaviorSubject<any>({});
@@ -705,7 +705,7 @@ export class CommonService {
   setToken(
     accessToken: string,
     refreshToken: string | null,
-    rememberMe: boolean,
+    rememberMe: boolean
   ) {
     if (accessToken != undefined || accessToken != null) {
       this.accessToken = accessToken;
@@ -904,7 +904,7 @@ export class CommonService {
 
   setBreadcrumb(
     breadcrumb: BreadcrumbInterface[],
-    poppedItemArr?: BreadcrumbInterface[],
+    poppedItemArr?: BreadcrumbInterface[]
   ) {
     // if(breadcrumb.length > 1 && breadcrumb[0].name === 'toBeRemoved'){
     //     this.breadcrumb = breadcrumb.slice(1);
@@ -1126,7 +1126,7 @@ export class CommonService {
   }
 
   setselectElementForAddResource(
-    element: { key: string; name: string } | null,
+    element: { key: string; name: string } | null
   ) {
     this.selectElementForAddResource = element;
   }
