@@ -27,7 +27,7 @@ export class SearchSeeMoreComponent {
 
     private route: Router,
 
-    @Inject(MAT_DIALOG_DATA) public data: any,
+    @Inject(MAT_DIALOG_DATA) public data: any
   ) {}
 
   displayedColumns: string[] = ['check'];
@@ -157,8 +157,6 @@ export class SearchSeeMoreComponent {
   ];
 
   ngOnInit() {
-    console.log('This is the data', this.data);
-
     this.activatedRouteSubscription = this.activatedRoute.queryParams.subscribe(
       (params) => {
         if (params['collectionId'] != undefined) {
@@ -179,7 +177,7 @@ export class SearchSeeMoreComponent {
         if (params['tabId'] == undefined) {
           this.route.navigateByUrl('noPageFound');
         }
-      },
+      }
     );
     if (
       (this.data && !this.data['isFieldList']) ||
@@ -202,7 +200,6 @@ export class SearchSeeMoreComponent {
         this.activepage = 1;
         this.filterElement['fValue'] = this.searchText;
         this.getTableData();
-        console.log('searchtext', this.searchText);
       });
 
     this.getTableData();
@@ -210,20 +207,16 @@ export class SearchSeeMoreComponent {
     this.groupByPaginationSubscription = this.commonService
       .getGroupbyPagination()
       .subscribe((data: { page: number; group: any }) => {
-        console.log('Pagination data in add resource modal ', data);
         this.activepage = data.page;
         this.getTableData();
       });
   }
 
   ngAfterViewInit() {
-    console.log('$ pag');
     // this.element = structuredClone(this.element);
     // this.filterElement.fValue = this.searchText;
   }
-  ngOnChanges(changes: SimpleChanges) {
-    console.log('$ pag');
-  }
+  ngOnChanges(changes: SimpleChanges) {}
 
   getTableData() {
     this.isLoading = true;
@@ -234,7 +227,7 @@ export class SearchSeeMoreComponent {
     if (this.collectionTitle.endsWith('s')) {
       this.collectionTitle = this.collectionTitle.slice(
         0,
-        this.collectionTitle.length - 1,
+        this.collectionTitle.length - 1
       );
     }
     this.filterElement.placeHolder = this.collectionTitle;
@@ -364,7 +357,6 @@ export class SearchSeeMoreComponent {
     //     element['check'] = true;
     //   }
     // }
-    console.log('This is clicked', element);
   }
 
   addBtnClicked(addBtn: any) {
@@ -372,7 +364,7 @@ export class SearchSeeMoreComponent {
     const qParams = this.activatedRoute.snapshot.queryParams;
 
     if (this.singleSelectedID.length > 0) {
-      this.commonService.setDataForChip(this.singleSelectedElement,[]);
+      this.commonService.setDataForChip(this.singleSelectedElement, []);
       //   if(!this.isRelationalModal){
       //     if (!this.data['isFieldList'] && this.data['type'] != 'addRelation') {
       //       addBtn['cta'] = {

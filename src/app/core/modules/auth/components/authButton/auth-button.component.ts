@@ -14,9 +14,7 @@ export class AuthButtonComponent {
 
   @Input() isLoading: boolean = false;
 
-  ngOnInit() {
-    console.log('element in auth button', structuredClone(this.element));
-  }
+  ngOnInit() {}
 
   btnClicked(element: FieldInterface) {}
 }

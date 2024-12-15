@@ -32,7 +32,6 @@ export class ChipsComponent implements OnChanges {
   VISIBILITY_ENUM = VISIBILITY_ENUM;
   removeChip(chip: string) {
     this.chipRemoved.emit(chip); // Remove chip
-    console.log('Chipsss', this.chips);
   }
   ngOnInit() {
     // this.iconElement = {
@@ -43,7 +42,6 @@ export class ChipsComponent implements OnChanges {
     //     'background-color': 'pink',
     //   },
     // };
-    console.log('CHipssss', this.element, this.chips, this.tableInput);
 
     if (this.element.name !== undefined && this.element.name?.length > 22) {
       this.element.name = this.element.name.substring(0, 22) + '...';
@@ -51,22 +49,15 @@ export class ChipsComponent implements OnChanges {
     if (this.chips.length == 0 && this.tableInput) {
       // this.chips = this.tableInput.split(',') || [];
       this.chips.push(this.tableInput || ['']);
-      console.log('Initial chips', this.chips);
     }
     if (this.chips.length == 0 && !this.tableInput) {
       // this.chips = this.element.fValue?.split(',') || [];
       this.chips.push(this.element.fValue || ['']);
-
-      console.log('Initial chips', this.chips);
     }
   }
-  ngOnChanges(changes: SimpleChanges) {
-    console.log('CHipssss', changes, this.element.fValue);
-  }
+  ngOnChanges(changes: SimpleChanges) {}
 
   ngAfterViewInit() {
-    console.log('ngAfterViewInitchip', this.element, this.labelContent);
-
     if (
       this.labelContent?.nativeElement?.scrollWidth >
         this.labelContent?.nativeElement?.clientWidth ||

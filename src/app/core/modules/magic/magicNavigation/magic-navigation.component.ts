@@ -94,7 +94,6 @@ export class MagicNavigationComponent implements OnInit {
   ngOnInit(): void {
     this.commonService.getNavbarPolicyListener().subscribe((nav) => {
       this.navbarPolicy = nav;
-      console.log('NAVBAR IN COMMONSERVICE ', this.navbarPolicy);
 
       this.populateNavigationType(this.navbarPolicy['body']);
     });
@@ -188,11 +187,7 @@ export class MagicNavigationComponent implements OnInit {
       .getNavbarPolicyListener()
       .subscribe(
         (nav: { [key: string]: { [key: string]: FieldInterface } }) => {
-          console.log('$$NAVBAR: ', nav);
           const navModels = traverseNestedObject(structuredClone(nav['body']));
-          console.log(navModels, '$$nav::');
-          // nav['body'] = navModels
-          console.log('$$NAVBAR:after ', nav);
 
           if (typeof nav == 'object' && Object.keys(nav).length > 0)
             this.navbarPolicy = nav;
@@ -217,8 +212,6 @@ export class MagicNavigationComponent implements OnInit {
     let objectKeys = Object.keys(policyBody);
     objectKeys.forEach((key: string) => {
       if (policyBody[key]._id == this.collectionId) {
-        console.log('$setDbConfig', policyBody[key].dbConfig);
-
         this.commonService.setDbConfig(policyBody[key].dbConfig);
         this.commonService.setNavigationKey(this.selectedCollection);
       }
@@ -231,7 +224,6 @@ export class MagicNavigationComponent implements OnInit {
     } else {
       if (queryParams.resourceId) delete queryParams.resourceId;
     }
-    console.log('Query params in select view ', structuredClone(queryParams));
     if (
       this.selectedCollection == 'workflows' &&
       (this.router.url.includes('detail?') ||
@@ -254,12 +246,6 @@ export class MagicNavigationComponent implements OnInit {
     this.collectionChangedFlag = false;
   }
   collectionChanged(event: Event) {
-    console.log('$event ', event);
-    console.log(
-      '$selectedCollection before',
-      structuredClone(this.selectedCollection)
-    );
-
     let eventValue = (event as any).value;
     this.navigationType?.valueOptions?.forEach((valueOption: any) => {
       if (eventValue == valueOption.key) {
@@ -270,7 +256,6 @@ export class MagicNavigationComponent implements OnInit {
       }
     });
     // this.selectedCollection = (event as any).value; //could cause problems
-    console.log('$selectedCollection after', this.selectedCollection);
     this.collectionChangedFlag = true;
     let url =
       this.activeViewIndex == 0
@@ -287,10 +272,9 @@ export class MagicNavigationComponent implements OnInit {
   populateNavigationType(navBar: { [key: string]: FieldInterface }) {
     if (typeof navBar == 'object' && Object.keys(navBar).length > 0) {
       const Keys = Object.keys(navBar);
-      console.log('$NAVBAR: ', Keys);
+
       this.navigationType.valueOptions = [];
       Keys.forEach((key) => {
-        console.log('$NAVBAR:  ', navBar[key]);
         if (!!navBar[key] && !!navBar[key][1240]) {
           const newType: any = {
             key: navBar[key]._id,
@@ -333,7 +317,6 @@ export class MagicNavigationComponent implements OnInit {
     this.isLoading = true;
     this.backendService.readv4(listPayload).subscribe(
       (result: any) => {
-        console.log('response from read in workflow', result);
         let data = result.result.data.listTable;
         let valOptions: any = [];
         this.workflowListFetched = true;
@@ -366,14 +349,11 @@ export class MagicNavigationComponent implements OnInit {
         this.flowType.fValue = valOptions[0].key;
         // this.commonService.setTriggerFlowChange(queryParams.resourceId);
       },
-      (error: any) => {
-        console.log('!! error from read', error);
-      }
+      (error: any) => {}
     );
   }
 
   flowChanged(event: any) {
-    console.log('Flow changed event ', event);
     this.flowType.fValue = (event as any).value;
     let url =
       this.activeViewIndex == 0

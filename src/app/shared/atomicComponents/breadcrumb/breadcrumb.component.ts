@@ -35,12 +35,7 @@ export interface BreadCrumb {
 export class BreadcrumbComponent implements OnInit, OnChanges {
   breadCrumbSubscription!: Subscription;
   breadCrumbMarginSubscription!: Subscription;
-  constructor(
-    private commonService: CommonService,
-    private router: Router,
-  ) {
-    console.log('breadcrumb constructor');
-  }
+  constructor(private commonService: CommonService, private router: Router) {}
 
   currentUrl = this.router.url;
   poppedItems!: BreadcrumbInterface[];
@@ -62,13 +57,6 @@ export class BreadcrumbComponent implements OnInit, OnChanges {
     this.visibleCrumbs = this.commonService.visibleCrumb;
     this.hiddenCrumbs = this.commonService.hiddenCrumb;
     this.poppedItems = this.commonService.poppedItem;
-    console.log(
-      'breadcrumb init',
-      this.breadcrumb,
-      this.visibleCrumbs,
-      this.hiddenCrumbs,
-      this.router.url,
-    );
 
     // this.breadcrumb = this.breadcrumb.slice( 0 ,this.hiddenCrumbs.length - 1);
     // this.commonService.setBreadcrumb(this.breadcrumb);
@@ -90,14 +78,11 @@ export class BreadcrumbComponent implements OnInit, OnChanges {
         }
       }
       if (str != null) {
-        console.log('localstorage', str, this.visibleCrumbs);
-
         let obj = JSON.parse(str);
 
         // this.breadcrumb.push(obj);
         // this.visibleCrumbs.push(obj);
         this.breadcrumb = obj;
-        console.log('local calling from breadcrumb', this.breadcrumb, obj);
 
         this.commonService.setBreadcrumb(this.breadcrumb, this.poppedItems);
         this.breadcrumb = this.commonService.breadcrumb;
@@ -105,14 +90,6 @@ export class BreadcrumbComponent implements OnInit, OnChanges {
         this.hiddenCrumbs = this.commonService.hiddenCrumb;
         this.poppedItems = this.commonService.poppedItem;
         this.lastCrumb = this.breadcrumb[this.breadcrumb.length - 1];
-        console.log(
-          'localstorage',
-          str,
-          this.poppedItems,
-          obj,
-          this.visibleCrumbs,
-          this.breadcrumb,
-        );
       }
     }
 
@@ -121,8 +98,6 @@ export class BreadcrumbComponent implements OnInit, OnChanges {
     this.breadCrumbSubscription = this.commonService
       .getBreadcrumbListener()
       .subscribe((breadcrumb: BreadcrumbInterface[]) => {
-        console.log('local from listener', this.breadcrumb, this.visibleCrumbs);
-
         this.breadcrumb = this.commonService.breadcrumb;
         this.visibleCrumbs = this.commonService.visibleCrumb;
         this.hiddenCrumbs = this.commonService.hiddenCrumb;
@@ -133,40 +108,18 @@ export class BreadcrumbComponent implements OnInit, OnChanges {
     this.breadCrumbMarginSubscription = this.commonService
       .getBreadCrumbMarginListener()
       .subscribe((margin: number) => {
-        console.log('Margin Loaded', margin);
         setTimeout(() => {
           this.margin = margin;
         }, 200);
       });
 
-    console.log(
-      'curl',
-      this.currentUrl,
-      this.breadcrumb[this.breadcrumb.length - 1],
-    );
-    console.log(
-      'curl',
-      this.compareUrlAndObject(
-        this.currentUrl,
-        this.breadcrumb[this.breadcrumb.length - 2],
-      ),
-    );
-
     if (
       this.compareUrlAndObject(
         this.currentUrl,
-        this.breadcrumb[this.breadcrumb.length - 2],
+        this.breadcrumb[this.breadcrumb.length - 2]
       ) &&
       structuredClone(this.poppedItems)
     ) {
-      console.log(
-        'curl back',
-        structuredClone(this.poppedItems),
-        this.compareUrlAndObject(
-          this.currentUrl,
-          this.breadcrumb[this.breadcrumb.length - 2],
-        ),
-      );
       // this.poppedItems.push(this.breadcrumb.slice(this.breadcrumb.length -1, this.breadcrumb.length)as any)
 
       //check if popped items not null
@@ -177,48 +130,29 @@ export class BreadcrumbComponent implements OnInit, OnChanges {
       //  )
 
       this.poppedItems.push(this.breadcrumb[this.breadcrumb.length - 1]);
-      console.log('curl compar back item', this.poppedItems);
       this.breadcrumb = this.breadcrumb.slice(0, this.breadcrumb.length - 1);
       this.commonService.setBreadcrumb(this.breadcrumb, this.poppedItems);
-      console.log('curl back ites', this.breadcrumb);
     }
-    console.log(
-      'curl comparing up',
-      this.currentUrl,
-      this.poppedItems[0],
-      this.poppedItems.length,
-    );
 
     if (this.poppedItems && this.poppedItems.length > 0) {
-      console.log(
-        'curl comparing',
-        this.currentUrl,
-        this.poppedItems,
-        this.poppedItems.length,
-        this.compareUrlAndObject(this.currentUrl, this.poppedItems[0]),
-      );
       if (
         this.compareUrlAndObject(
           this.currentUrl,
-          this.poppedItems[this.poppedItems.length - 1],
+          this.poppedItems[this.poppedItems.length - 1]
         )
       ) {
-        console.log('curl forward');
         let itemToAdd = this.poppedItems[this.poppedItems.length - 1];
         this.poppedItems = this.poppedItems.slice(
           0,
-          this.poppedItems.length - 1,
+          this.poppedItems.length - 1
         );
-        console.log('curl forward item', this.poppedItems, itemToAdd);
         this.breadcrumb.push(itemToAdd);
         this.commonService.setBreadcrumb(this.breadcrumb, this.poppedItems);
       }
     }
   }
 
-  ngOnChanges(changes: SimpleChanges): void {
-    console.log('changed...');
-  }
+  ngOnChanges(changes: SimpleChanges): void {}
 
   getIcon(item: any, i: number) {
     let icon = '';
@@ -245,17 +179,6 @@ export class BreadcrumbComponent implements OnInit, OnChanges {
   }
 
   onClick(item: BreadcrumbInterface, i: number, type: string) {
-    console.log('onclick...', this.lastCrumb, '>>>>', item);
-    console.log(
-      'current url:',
-      item,
-      i,
-      type,
-      this.breadcrumb,
-      this.visibleCrumbs,
-      this.hiddenCrumbs,
-      !areObjectsEqual(this.lastCrumb.params, item.params),
-    );
     if (
       item.name != '...' &&
       (this.lastCrumb.url != item.url ||
@@ -276,11 +199,10 @@ export class BreadcrumbComponent implements OnInit, OnChanges {
       if (type == 'visible')
         this.breadcrumb = this.breadcrumb.slice(
           0,
-          this.hiddenCrumbs.length + i + 1,
+          this.hiddenCrumbs.length + i + 1
         );
       else if (type == 'hidden')
         this.breadcrumb = this.breadcrumb.slice(0, i + 2);
-      console.log('slicing by:', this.hiddenCrumbs, i, i + 2);
 
       // this.breadcrumb.push(item); //! Need to check why are we pushing into breadcrumb again after slicing
       this.commonService.setBreadcrumb(this.breadcrumb);
@@ -291,8 +213,6 @@ export class BreadcrumbComponent implements OnInit, OnChanges {
     if (obj != undefined) {
       // Parse the URL and extract the parameters
       const urlParams = this.extractParams(urlString);
-      console.log('curl params', urlParams);
-      console.log('Object CURL Params:', obj.params, obj[0]?.params);
 
       // Check if the parameters match the object's params
       return (

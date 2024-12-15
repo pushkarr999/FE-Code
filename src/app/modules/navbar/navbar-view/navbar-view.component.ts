@@ -26,7 +26,7 @@ export class NavbarViewComponent {
   constructor(
     private commonService: CommonService,
     private backendService: BackendService,
-    private route: Router,
+    private route: Router
   ) {}
 
   navbarPolicy: any = {
@@ -80,15 +80,13 @@ export class NavbarViewComponent {
     this.isLoading = true;
     this.backendService.getViewMap(data).subscribe(
       (result: any) => {
-        console.log('!! response from read', result);
-
         this.viewMap = result.result.viewmaps[0].view;
         this.viewMapId = result.result.viewmaps[0]._id;
         this.sourceCollection = result.result.viewmaps[0].source;
         // this.viewMap = result.result.data.view;
         // this.sourceCollection = result.result.data.source;
         this.commonService.setNavbarViewMap(
-          structuredClone(result.result.viewmaps[0]),
+          structuredClone(result.result.viewmaps[0])
         );
         this.commonService.setCompleteViewMap(result.result.viewmaps[0]);
 
@@ -111,16 +109,13 @@ export class NavbarViewComponent {
       },
       (err) => {
         this.isLoading = false;
-
-        console.log('!! error from getViewMap', err);
-      },
+      }
     );
   }
 
   getViewData(query: any, projection: any, fieldviews_id: string[]) {
     let newFieldFormat = newGETFormat(projection, '', [], query, '', '', '');
 
-    console.log('projection', projection);
     const objectKeys = Object.keys(projection);
     let navbarQuery = '';
     objectKeys.forEach((key) => {
@@ -161,18 +156,17 @@ export class NavbarViewComponent {
     this.isLoading = true;
     this.backendService.readv4(data).subscribe(
       (result: any) => {
-        console.log('!! response from read navbarview', result);
         this.isLoading = false;
         // ! softCode this later
         this.navbarPolicy['header'] = structuredClone(
-          this.viewMap.header,
+          this.viewMap.header
         ) as any;
 
         makeGridsterPolicy(
           this.navbarPolicy['header'],
           result.result.fields,
           result.result.fieldView,
-          {},
+          {}
         );
 
         this.navbarPolicy['body'] = structuredClone(this.viewMap.body) as any;
@@ -180,27 +174,24 @@ export class NavbarViewComponent {
           this.navbarPolicy['body'],
           result.result.fields,
           result.result.fieldView,
-          {},
+          {}
         );
 
         this.navbarPolicy['footer'] = structuredClone(
-          this.viewMap.footer,
+          this.viewMap.footer
         ) as any;
         makeGridsterPolicy(
           this.navbarPolicy['footer'],
           result.result.fields,
           result.result.fieldView,
-          {},
+          {}
         );
         this.navbarPolicy = structuredClone(this.navbarPolicy);
         this.commonService.setNavbarPolicy(this.navbarPolicy);
-        console.log('NAVBAR POLICY SETED', this.navbarPolicy, this.viewMap);
       },
       (error) => {
         this.isLoading = false;
-
-        console.log('!! error from read', error);
-      },
+      }
     );
   }
   openMagicMode() {

@@ -44,12 +44,6 @@ export class TableGroupByComponent {
   constructor(private commonService: CommonService) {}
 
   ngOnInit() {
-    console.log(
-      'Data source in table groupby ',
-      structuredClone(this.dataSource),
-      this.expansionPanels,
-    );
-
     // this.dynamicHeight = this.dataSource.data.length * 52;
   }
 
@@ -58,16 +52,9 @@ export class TableGroupByComponent {
     // this.updateParentHeights(group);
     //console.log('dataaaa', this.dataSource);
 
-    console.log(
-      '$tablegroup Group while panel opened ',
-      structuredClone($group),
-    );
-
     if ($group.check) {
       this.setAutoScroll($group);
     }
-
-    console.log('Group while panel opened not structuredclone ', $group);
     // this.panelOpenedEvent.emit(group);
 
     // $group['paginator'] = {
@@ -89,10 +76,8 @@ export class TableGroupByComponent {
   panelClosed(group: any) {
     this.isPanelClosing = true;
     group.check = false;
-    console.log('$tablegroup closingpanel', group);
 
     this.updateAllHeights(true, group);
-    console.log('dataaa', this.dataSource);
     if (group.childs) delete group.childs;
     // // this.updateParentHeights(group);
     // console.log('closedd');
@@ -119,7 +104,6 @@ export class TableGroupByComponent {
         node.parentHeight = baseHeight;
       } else if (node.sfg_type == 'list') {
         node.parentHeight = 33;
-        console.log('baaseeeeeeeee', node);
       } else {
         node.parentHeight = baseHeight;
       }
@@ -150,7 +134,6 @@ export class TableGroupByComponent {
     }
 
     node.parentHeight = totalHeight;
-    console.log('baase final height: ' + node.parentHeight);
     // If not closing, add the base height, otherwise use only the totalHeight
     if (node.sfg_type == 'group') return totalHeight + baseHeight;
     else return totalHeight;
@@ -172,7 +155,6 @@ export class TableGroupByComponent {
       fValue: group.childs.data,
       _id: `${Math.floor(Math.random() * 10000000)}`,
     };
-    // console.log('gettingelement',ele);
 
     return {
       ...this.element,
@@ -195,7 +177,7 @@ export class TableGroupByComponent {
     }
     console.log(
       '$tablegroup closingpanel emitting from tablegb ',
-      $group.check,
+      $group.check
     );
     $event.stopPropagation();
     $group['paginator'] = {
@@ -207,7 +189,6 @@ export class TableGroupByComponent {
       pageNumber: 1,
       type: 'group',
     };
-    console.log('$group by', structuredClone($group.check));
     // this.updateAllHeights(false, null);
     if (!$group.check) {
       // $group.check=structuredClone($group.check)
@@ -215,7 +196,6 @@ export class TableGroupByComponent {
         this.commonService.setSelectedGroupBy(null);
         this.commonService.setPreviousSelectedGroupBy(null);
       }
-      console.log('setting expansion group', $group);
       this.commonService.setExpansionOpenGroupBy($group);
 
       // }
@@ -228,7 +208,6 @@ export class TableGroupByComponent {
       // const panel = this.expansionPanels.toArray()[index].nativeElement;
       const panel = document.getElementById($group.g_id);
       this.scrollToPanel(panel as HTMLElement);
-      console.log('Panel open clicked ', panel);
 
       if (panel) {
         panel.focus();

@@ -1,6 +1,8 @@
 <div
   class="textareaContainer"
-  [ngClass]="{ invisibleField: (magicModeEnabled && !inMagicModal) && !element.isVisible }"
+  [ngClass]="{
+    invisibleField: magicModeEnabled && !inMagicModal && !element.isVisible,
+  }"
 >
   <div
     class="labelAndIcon"
@@ -57,7 +59,7 @@
           (element.visibility !== undefined &&
             element.visibility ==
               VISIBILITY_ENUM['LABEL_WITH_COLON_AND_VALUE']) ||
-            element.visibility == VISIBILITY_ENUM['LABEL']) &&
+          element.visibility == VISIBILITY_ENUM['LABEL']) &&
         element.name.length > 0
       "
       [svgIcon]="'tooltip'"
@@ -121,7 +123,7 @@
       (keydown.enter)="convertToChip($event)"
       [placeholder]="element.placeHolder || ''"
       class="textArea"
-      [disabled]="(magicModeEnabled&& !inMagicModal) || !element.canEdit"
+      [disabled]="(magicModeEnabled && !inMagicModal) || !element.canEdit"
       >{{ element.fValue }}</textarea
     >
   </mat-form-field>
@@ -138,9 +140,12 @@
     "
     [svgIcon]="'fullscreen'"
     [ngStyle]="{
-      fill: (magicModeEnabled&& !inMagicModal) || !element.canEdit ? '#D9D9D9' : '#adb5bd',
+      fill:
+        (magicModeEnabled && !inMagicModal) || !element.canEdit
+          ? '#D9D9D9'
+          : '#adb5bd',
     }"
-    (click)="element.canEdit? openModal() : {}"
+    (click)="element.canEdit ? openModal() : {}"
   ></mat-icon>
   <!-- [svgIcon]="element.fIcon" -->
 </div>

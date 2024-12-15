@@ -69,7 +69,7 @@ export class CommonService {
     fields: {},
     fieldViews: {},
   };
-  modalFields:{[key:string]:string}= {};
+  modalFields: { [key: string]: string } = {};
 
   canvasStates: { [key: string]: boolean } = {};
 
@@ -173,18 +173,18 @@ export class CommonService {
   private reCalulateContainer = new Subject();
 
   otherViewMapsHashmap: any = {};
-magicModalData:any = '';
-  setNavbarFields(fields:any){
-    this.modalFields=fields;
+  magicModalData: any = '';
+  setNavbarFields(fields: any) {
+    this.modalFields = fields;
   }
-  getNavbarFields(){
+  getNavbarFields() {
     return this.modalFields;
   }
 
-  setMagicModalData(collection:any){
-    this.magicModalData=collection;
+  setMagicModalData(collection: any) {
+    this.magicModalData = collection;
   }
-  getMagicModalData(){
+  getMagicModalData() {
     return this.magicModalData;
   }
   setOtherViewMaps(viewMaps: any) {
@@ -216,32 +216,18 @@ magicModalData:any = '';
   setWidgetPolicies(policies: any) {
     for (let obj in policies) {
       if (policies === undefined) {
-        console.log('Resetting widgetPolicies to undefined');
         this.widgetPolicies[obj] = undefined;
         return;
       }
-      console.log('$Objj', obj);
       if (this.widgetPolicies[obj] === undefined) {
         this.widgetPolicies[obj] = policies[obj];
       } else if (this.widgetPolicies[obj] != policies[obj]) {
-        console.log(
-          'Differences detected in widgetPolicies',
-          this.widgetPolicies[obj],
-          policies[obj],
-        );
         this.widgetPolicies[obj] = policies[obj];
       }
     }
-    console.log(
-      '$Setting policies set',
-      policies,
-      policies.length,
-      this.widgetPolicies,
-    );
   }
 
   getWidgetPolicies() {
-    console.log('$Getting policies', this.widgetPolicies);
     return this.widgetPolicies;
   }
 
@@ -249,7 +235,7 @@ magicModalData:any = '';
     fields: FieldInterface[],
     fieldView: FieldInterface[],
     data: any,
-    isGeneric: boolean,
+    isGeneric: boolean
   ) {
     if (isGeneric) {
       this.genericViewInformation = {
@@ -274,7 +260,6 @@ magicModalData:any = '';
 
   setCanvasState(key: string, value: boolean) {
     this.canvasStates[key] = value;
-    console.log('isEditable ', this.canvasStates);
   }
   getCanvasState(key: string) {
     return this.canvasStates[key] || false;
@@ -285,20 +270,16 @@ magicModalData:any = '';
 
   resetWidgetData() {
     this.widgetData = {};
-    console.log('RESET WIDGET DATA ', this.widgetData);
   }
   setWidgetData(data: any) {
     for (let obj in data) {
       if (this.widgetData[obj] == undefined) {
-        console.log('$widgetData ', data[obj]);
         this.widgetData[obj] = data[obj];
       }
     }
-    console.log('$setwidgetData ', data, this.widgetData);
     // this.widgetData = data;
   }
   setWidgetDataSubscription(data: any) {
-    console.log('$Setting widget data ', data);
     this.widgetDataSubscriptionListener.next(data);
   }
   getWidgetDataSubscription() {
@@ -306,14 +287,12 @@ magicModalData:any = '';
   }
 
   getWidgetData() {
-    // console.log('$getWidgetData  ', this.widgetData);
-
     return this.widgetData;
   }
+
   setVerifyData(data: any, params: any) {
     this.verifyData = data;
     this.verifyParams = params;
-    console.log('setverifydata', this.verifyData, data, params);
   }
   getVerifyData() {
     return [this.verifyData, this.verifyParams];
@@ -334,6 +313,7 @@ magicModalData:any = '';
   getGlobalFormValue() {
     return this.globalFormValue;
   }
+
   setGlobalFormOldValue(formKey: string, value: any) {
     console.log('setting global form value ', formKey, value);
     this.globalFormValue.oldValue[formKey] = structuredClone(value);
@@ -348,10 +328,6 @@ magicModalData:any = '';
       oldValue: {},
       newValue: {},
     };
-    console.log(
-      'Destorying detail view Reseting global form ',
-      this.globalFormValue,
-    );
   }
 
   setGraphicData(value: { isLoading: boolean; data: any }) {
@@ -433,7 +409,7 @@ magicModalData:any = '';
     name: string;
   }[];
   private tableColumnsListener = new BehaviorSubject<typeof this.tableColumns>(
-    this.tableColumns,
+    this.tableColumns
   );
 
   private setDatainMagicNavbarlistener = new BehaviorSubject<any>({});
@@ -476,7 +452,6 @@ magicModalData:any = '';
   }
   setTableColums(columns: typeof this.tableColumns) {
     this.tableColumns = columns;
-    console.log('columns in commonService: ', this.tableColumns);
     this.tableColumnsListener.next(columns);
   }
 
@@ -493,8 +468,8 @@ magicModalData:any = '';
   getWidgetDataListener() {
     return this.widgetDataListener.asObservable();
   }
-  setDataForChip(data: any,pointer:any) {
-    this.chipDataListener.next({data,pointer});
+  setDataForChip(data: any, pointer: any) {
+    this.chipDataListener.next({ data, pointer });
   }
   getDataForChip() {
     return this.chipDataListener.asObservable();
@@ -542,7 +517,7 @@ magicModalData:any = '';
     searchText: string;
     query: string;
     groupBy: string;
-    parameters?:any[]
+    parameters?: any[];
   }) {
     this.applyFilterListener.next(value);
   }
@@ -676,21 +651,23 @@ magicModalData:any = '';
   setHandleAccordionDrop(accordionKey: string) {
     this.handleAccordionDrop.next(accordionKey);
   }
+
   getOrgList() {
     return this.orgList;
   }
+
   setRememberMe(rememberMe: boolean) {
     this.rememberMe = rememberMe;
     localStorage.setItem('rememberMe', rememberMe as any);
-    console.log('REMEMBER ME', this.rememberMe);
   }
+
   getRememberMe() {
     return this.rememberMe;
   }
   setToken(
     accessToken: string,
     refreshToken: string | null,
-    rememberMe: boolean,
+    rememberMe: boolean
   ) {
     if (accessToken != undefined || accessToken != null) {
       this.accessToken = accessToken;
@@ -773,14 +750,12 @@ magicModalData:any = '';
   }
 
   setCompleteViewMap(completeViewMap: any) {
-    console.log('setting newviewmap', completeViewMap);
     this.viewMap = completeViewMap.view;
     this.viewMapId = completeViewMap._id;
     this.completeViewMap.next(completeViewMap);
   }
   setDbConfig(dbConfig: any) {
     this.dbConfig = dbConfig;
-    console.log('setDbConfig in commonservice', dbConfig);
   }
   getDbConfig() {
     return this.dbConfig;
@@ -794,8 +769,6 @@ magicModalData:any = '';
   setNavbarPolicy(navbarPolicy: {
     [key: string]: { [key: string]: FieldInterface };
   }) {
-    console.log('$NAVBAR: ', navbarPolicy);
-
     this.navbarPolicy = navbarPolicy;
     this.navbarPolicyListener.next(navbarPolicy);
   }
@@ -872,7 +845,6 @@ magicModalData:any = '';
   // }
 
   callCta(element: FieldInterface) {
-    console.log('Calling callcta', element);
     this.ctaListener.next(element);
   }
 
@@ -882,12 +854,11 @@ magicModalData:any = '';
 
   setBreadcrumb(
     breadcrumb: BreadcrumbInterface[],
-    poppedItemArr?: BreadcrumbInterface[],
+    poppedItemArr?: BreadcrumbInterface[]
   ) {
     // if(breadcrumb.length > 1 && breadcrumb[0].name === 'toBeRemoved'){
     //     this.breadcrumb = breadcrumb.slice(1);
     // }
-    console.log('local entered set', breadcrumb);
 
     this.breadcrumb = breadcrumb;
     this.visibleCrumb = this.breadcrumb;
@@ -897,18 +868,14 @@ magicModalData:any = '';
       this.visibleCrumb = someArray[0];
       this.hiddenCrumb = someArray[1];
     }
-    console.log('local final state', this.breadcrumb, this.visibleCrumb);
 
     try {
-      console.log('got some solution..', structuredClone(this.breadcrumb));
       if (this.breadcrumb.length > 0) {
         localStorage.setItem('lastBreadcrumb', JSON.stringify(this.breadcrumb));
       }
       // if (this.poppedItem.length > 0) { //wrong logic
       localStorage.setItem('poppedItem', JSON.stringify(this.poppedItem));
-    } catch (error) {
-      console.log('got an error..');
-    }
+    } catch (error) {}
 
     // const str = localStorage.getItem('lastElement');
     // console.log("get string from local", str);
@@ -945,7 +912,6 @@ magicModalData:any = '';
     return this.magicModeToggleListener.asObservable();
   }
   setWidgetCardId(id: any) {
-    console.log('setWidgetCardId id', id);
     this.widgetCardIdListener.next(id);
   }
   getWidgetCardId() {
@@ -985,7 +951,6 @@ magicModalData:any = '';
     return this.pageListener.asObservable();
   }
   changePage(page: number) {
-    console.log('PAGE chnage event called in cs');
     this.pageListener.next(page);
   }
 
@@ -1091,7 +1056,7 @@ magicModalData:any = '';
   }
 
   setselectElementForAddResource(
-    element: { key: string; name: string } | null,
+    element: { key: string; name: string } | null
   ) {
     this.selectElementForAddResource = element;
   }

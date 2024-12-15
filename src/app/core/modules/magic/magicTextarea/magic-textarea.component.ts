@@ -24,7 +24,7 @@ export class MagicTextareaComponent implements OnInit, OnDestroy {
   constructor(
     public dialogRef: MatDialogRef<PopupComponent>,
     private dialog: MatDialog,
-    private commonService: CommonService,
+    private commonService: CommonService
   ) {}
   @Input() element!: FieldInterface;
   @Input() selectedElement!: any;
@@ -64,18 +64,12 @@ export class MagicTextareaComponent implements OnInit, OnDestroy {
 
     if (changes['selectedElement']) {
       this.clonedSelectedElement = structuredClone(this.selectedElement);
-      console.log(
-        'on changes in magic text...',
-        structuredClone(this.clonedSelectedElement),
-        changes,
-      );
     }
   }
 
   ngOnInit(): void {
     this.selectedElement = structuredClone(this.selectedElement);
     // this.selectedValRepresentation = this.selectedElement[1240].valRepresentation ? this.selectedElement[1240].valRepresentation :
-    console.log('CELEMENT', this.selectedElement, ' item ', this.element);
     if (
       this.selectedElement[1240]?.valRepresentation ||
       this.selectedElement?.['1240.valRepresentation']
@@ -96,17 +90,9 @@ export class MagicTextareaComponent implements OnInit, OnDestroy {
         this.isExpression = false;
         this.isSelection = false;
       }
-      console.log('CElement inside textarea', this.selectedElement);
     }
 
     // this.element.fValue = JSON.stringify(this.element.fValue);
-    console.log(
-      'element selected...',
-      structuredClone(this.element),
-      structuredClone(this.selectedElement),
-      this.selectedElement.fValue,
-    );
-    console.log('Element in ngoninit in magictextarea', this.element);
 
     // this.newDataSubscription = this.commonService
     //   .getCodeUpdate()
@@ -285,7 +271,7 @@ export class MagicTextareaComponent implements OnInit, OnDestroy {
           return match.trim();
         }
         return insideQuotes ? match : '';
-      },
+      }
     );
     return result;
   }
@@ -311,11 +297,9 @@ export class MagicTextareaComponent implements OnInit, OnDestroy {
         let trimmedValue: string = value; //.trim();
 
         // Remove any existing quotes around the value
-        console.log(trimmedValue, 'trimmed');
         if (trimmedValue.startsWith("'") && trimmedValue.endsWith("'")) {
           trimmedValue = trimmedValue.slice(1, -1);
         } else if (trimmedValue.startsWith('"') && trimmedValue.endsWith('"')) {
-          console.log('trimming');
           trimmedValue = trimmedValue.slice(1, -1);
         }
 
@@ -333,19 +317,14 @@ export class MagicTextareaComponent implements OnInit, OnDestroy {
     this.newDataSubscription = this.commonService
       .getCodeUpdate()
       .subscribe((newCode: any) => {
-        console.log('Code update...', structuredClone(newCode), typeof newCode);
-
         // this.selectedElement['1240.theme'] = JSON.parse(newCode);
         // this.selectedElement['1240.theme'] = newCode.replaceAll(/[\s\r\n]+/g, '');
         if (this.isExpression) {
-          console.log('setting expression ', this.selectedElement, newCode);
           this.selectedElement['expr.user'] = newCode;
           this.element.fValue = newCode;
         } else if (this.isSelection && this.activeTab == 3) {
-          console.log('setting selection', newCode);
           this.selectedElement.valueOptions = newCode;
           this.element.fValue = newCode;
-          console.log(this.element.fValue, 'aa');
         } else {
           // if (
           //   newCode != undefined && (newCode.includes('\n') ||
@@ -356,32 +335,22 @@ export class MagicTextareaComponent implements OnInit, OnDestroy {
           //   newCode = this.removeSpacesOutsideQuotes(newCode);
           // }
           if (newCode != undefined) {
-            console.log('New code before ', structuredClone(newCode));
             this.element.fValue = JSON.stringify(structuredClone(newCode));
             // newCode=this.cssStringToJson(newCode)
-            console.log('Stringify log', this.element.fValue, newCode);
 
             this.selectedElement = {
               ...this.selectedElement,
               [`${this.element.key}`]: {},
             };
             this.selectedElement[`${this.element.key}`] = JSON.stringify(
-              structuredClone(newCode),
+              structuredClone(newCode)
             );
             // newCode=JSON.parse(newCode);
-            console.log(
-              'THEMEEE',
-              newCode,
-              this.selectedElement[`${this.element.key}`],
-              this.element.key,
-              this.element,
-              this.selectedElement,
-            );
 
             //  newCode = JSON.parse(newCode);
             this.commonService.setDatainMagicNavbar(
               `${this.element.key}`,
-              newCode,
+              newCode
             );
             this.newDataSubscription && this.newDataSubscription.unsubscribe();
             // console.log(
@@ -398,15 +367,10 @@ export class MagicTextareaComponent implements OnInit, OnDestroy {
     } else if (this.isSelection && this.activeTab == 3) {
       this.openValOptions(this.valOptions);
     } else {
-      console.log('callFunction ');
       if (this.element.fValue == undefined) {
         this.element.fValue = '{}';
       }
-      console.log(
-        'openModal for theme',
-        structuredClone(this.element),
-        // structuredClone(this.selectedElement)
-      );
+
       let theme = structuredClone(this.element.fValue);
       if (!(typeof theme == 'string')) {
         // theme = JSON.stringify(theme);

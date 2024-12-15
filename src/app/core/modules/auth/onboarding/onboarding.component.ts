@@ -23,7 +23,7 @@ export class OnboardingComponent {
     private activatedRoute: ActivatedRoute,
     private snackBar: MatSnackBar,
     private router: Router,
-    private commonService: CommonService,
+    private commonService: CommonService
   ) {}
   verifyData: any = {};
   formData: any[] = [];
@@ -82,10 +82,7 @@ export class OnboardingComponent {
     // this.callLoginApi();
     this.commonService.setUserVerified(false);
     this.verifyData = this.commonService.getVerifyData();
-    console.log(
-      'verify data in onboarding component',
-      this.verifyData[0].body.result.orgs[0].orgs_id,
-    );
+
     if (
       this.verifyData &&
       this.verifyData[0].body &&
@@ -169,13 +166,7 @@ export class OnboardingComponent {
       password: password,
       orgs_id: this.verifyData[0].body.result.orgs[0].orgs_id,
     };
-    console.log('apiInput for continue api', apiInput);
 
-    console.log(
-      'data for register api',
-      this.verifyData,
-      this.validatePassword(password),
-    );
     if (
       this.unameElement.status == 'VALID' &&
       this.pnumElement.status == 'VALID'
@@ -218,13 +209,11 @@ export class OnboardingComponent {
   }
   onValueChanged(event: any, element: any) {
     const newValue = event.target.value;
-    console.log(`Changed value of ${element.name}:`, newValue);
-
     element.fValue = newValue;
 
     // Check if the element already exists in the array, update it if necessary
     const existingElement = this.formData.find(
-      (data) => data.name === element.name,
+      (data) => data.name === element.name
     );
 
     if (existingElement) {
@@ -236,8 +225,6 @@ export class OnboardingComponent {
         value: newValue,
       });
     }
-
-    console.log('Updated form data array:', this.formData);
   }
 
   validatePassword(inputStr: string): boolean {

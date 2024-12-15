@@ -37,7 +37,7 @@ export class TimeDropdownComponent
   constructor(
     public dialogRef: MatDialogRef<TimeDropdownComponent>,
     private commonService: CommonService,
-    private cdr: ChangeDetectorRef,
+    private cdr: ChangeDetectorRef
   ) {
     this.selected = {
       startDate: dayjs(),
@@ -94,7 +94,6 @@ export class TimeDropdownComponent
     this.updateTabStyles();
     const tabGroup = document.querySelector('.tabGroup');
     const activeTab = tabGroup?.querySelector('.mat-tab-label-active');
-    console.log('setting active color tab', activeTab);
     if (activeTab) {
       (activeTab as HTMLElement).style.backgroundColor = 'white';
     }
@@ -117,7 +116,6 @@ export class TimeDropdownComponent
     //   this.cdr.detectChanges();
     // }, 100);
     const tabLabels = document.querySelectorAll('.mat-tab-label');
-    console.log('setting tab labels', tabLabels);
     tabLabels.forEach((tab, index) => {
       const tabElement = tab as HTMLElement;
 
@@ -152,13 +150,12 @@ export class TimeDropdownComponent
   };
   // Handles changes to the duration input
   onDurationChange(value: number): void {
-    console.log('Duration changed:', value);
     this.duration = value;
   }
   convertUnixToDates(fValue: number[]): string {
     if (!Array.isArray(fValue) || fValue.length < 3) {
       throw new Error(
-        'Invalid input: fValue must be an array with at least three elements.',
+        'Invalid input: fValue must be an array with at least three elements.'
       );
     }
 
@@ -179,12 +176,10 @@ export class TimeDropdownComponent
     const startFormatted = formatter.format(startDate);
     const endFormatted = formatter.format(endDate);
 
-    console.log('Formatted Start and End: ', startFormatted, endFormatted);
     return `${startFormatted} - ${endFormatted}`;
   }
 
   selectValue(value: any) {
-    console.log('Getting value from buttons:', value);
     this.isRelative = true;
     this.event = value;
     this.element.fValue = value;
@@ -201,26 +196,13 @@ export class TimeDropdownComponent
   }
   logSelectedDates(event: any): void {
     this.isRelative = false;
-    console.log(
-      'Selected dates:',
-      event,
-      this.selected,
-      event.startDate?.format('YYYY-MM-DD HH:mm:ss'),
-      event.endDate?.format('YYYY-MM-DD HH:mm:ss'),
-    );
     this.event = event;
   }
   ngOnInit(): void {
     // if (this.pickerDirective) {
     //   this.pickerDirective.open(); // Automatically opens the datepicker
     // }
-    console.log(
-      'Checking viewchilds in time dropdown',
-      this.timepicker1,
-      this.timepicker2,
-      this.element,
-      this.parent,
-    );
+
     if (Array.isArray(this.element.fValue) && this.element.fValue[0] == 0) {
       console.log('Custom date range picker', this.selected);
       this.fValueCalculated = this.convertUnixToDates(this.element.fValue);
@@ -241,11 +223,9 @@ export class TimeDropdownComponent
       console.log('Relative date range picker');
       this.fValueCalculated = this.getMatchingLabel(
         this.element.valueOptions,
-        this.element.fValue,
+        this.element.fValue
       );
     }
-
-    console.log('Time element in time dropdown: ', this.event, this.resourceId);
     if (this.element['1240'] && this.resourceId) {
       this.element['1240'] = {
         ...this.element['1240'],
@@ -264,7 +244,6 @@ export class TimeDropdownComponent
     this.updateTabStyles();
     const tabGroup = document.querySelector('.tabGroup');
     const activeTab = tabGroup?.querySelector('.mat-tab-label-active');
-    console.log('setting active color tab', activeTab);
     if (activeTab) {
       (activeTab as HTMLElement).style.backgroundColor = 'white';
     }
@@ -287,7 +266,7 @@ export class TimeDropdownComponent
     console.log(
       'Checking viewchilds in time dropdown',
       this.timepicker1,
-      this.timepicker2,
+      this.timepicker2
     );
     if (!this.isRelative) {
       // Convert timepicker values to 24-hour format
@@ -295,25 +274,25 @@ export class TimeDropdownComponent
         parseInt(this.timepicker1.hours),
         parseInt(this.timepicker1.minutes),
         parseInt(this.timepicker1.secs),
-        this.timepicker1.meridian,
+        this.timepicker1.meridian
       );
       const endDateTime = this.convertTo24HrFormat(
         parseInt(this.timepicker2.hours),
         parseInt(this.timepicker2.minutes),
         parseInt(this.timepicker2.secs),
-        this.timepicker2.meridian,
+        this.timepicker2.meridian
       );
 
       // Replace the time portion in event.startDate and event.endDate with the new times
       const updatedStartDate = dayjs(
         this.event?.startDate?.format('YYYY-MM-DD') +
           ' ' +
-          startDateTime.split(' ')[1],
+          startDateTime.split(' ')[1]
       );
       const updatedEndDate = dayjs(
         this.event?.endDate?.format('YYYY-MM-DD') +
           ' ' +
-          endDateTime.split(' ')[1],
+          endDateTime.split(' ')[1]
       );
 
       const timepicker1Unix = updatedStartDate.unix();
@@ -331,13 +310,6 @@ export class TimeDropdownComponent
         return;
       }
 
-      console.log(
-        'logging final setbutton values',
-        `[0,${timepicker1Unix},${timepicker2Unix}]`,
-        timepicker1Unix,
-        timepicker2Unix,
-      );
-
       // Set the new values
       this.element.fValue = [0, timepicker1Unix, timepicker2Unix];
       if (this.element['1240']) {
@@ -345,11 +317,7 @@ export class TimeDropdownComponent
       }
 
       const localOffset = dayjs().utcOffset();
-      console.log(
-        'Setting element fvalue in time dropdown',
-        this.element.fValue,
-        updatedStartDate.utcOffset(localOffset).format('YYYY-MM-DD'),
-      );
+
       this.fValueCalculated = `${updatedStartDate
         .utcOffset(localOffset)
         .format('MM/DD/YYYY hh:mm a')} - ${updatedEndDate
@@ -357,7 +325,6 @@ export class TimeDropdownComponent
         .format('MM/DD/YYYY hh:mm a')}`;
       this.onChange(this.element.fValue);
       this.matMenuTrigger.closeMenu();
-      console.log('Element before callcta', this.element['1240']);
       this.commonService.callCta(this.element['1240']);
     } else if (this.isRelative) {
       // Handle relative case
@@ -367,12 +334,9 @@ export class TimeDropdownComponent
       }
       this.fValueCalculated = this.getMatchingLabel(
         this.element.valueOptions,
-        this.element.fValue,
+        this.element.fValue
       );
-      console.log(
-        'Setting element fvalue in time dropdown',
-        this.element.fValue,
-      );
+
       this.onChange(this.element.fValue);
       this.matMenuTrigger.closeMenu();
       console.log('Element before callcta', this.element['1240']);
@@ -403,7 +367,7 @@ export class TimeDropdownComponent
   }
   ngAfterViewChecked() {
     const activeTabContent = document.querySelector(
-      '.mat-mdc-tab-body-active .mat-mdc-tab-body-content',
+      '.mat-mdc-tab-body-active .mat-mdc-tab-body-content'
     );
     if (activeTabContent) {
       const contentElement = activeTabContent as HTMLElement;
@@ -415,7 +379,7 @@ export class TimeDropdownComponent
     hours: number,
     minutes: number,
     seconds: number,
-    meridian: string,
+    meridian: string
   ): string {
     let hourIn24Format = hours;
 
@@ -436,13 +400,10 @@ export class TimeDropdownComponent
     return formattedTime;
   }
   valueChanged(event: any): void {
-    console.log('Value changed in time dropdown', event);
-
     this.onChange(event);
   }
   writeValue(input: any) {
     if (input && input != null) this.element.fValue = input;
-    console.log('Logging value of fvalue in writevalue', this.element.fValue);
     this.commonService.callCta(this.element['1240']);
   }
 

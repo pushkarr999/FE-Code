@@ -129,10 +129,9 @@ export class ChooseOrgComponent implements OnInit {
     private commonService: CommonService,
     private backendService: BackendService,
     private snackBar: MatSnackBar,
-    private router: Router,
+    private router: Router
   ) {}
   searchOrg() {
-    console.log('searchOrgElement ', this.searchOrgElement);
     const filtered = this.orgList.filter((org) => {
       return org.title
         .toLowerCase()
@@ -142,11 +141,10 @@ export class ChooseOrgComponent implements OnInit {
   }
   ngOnInit(): void {
     const orgs = this.commonService.getOrgList();
-    console.log('ORGLIST', structuredClone(orgs));
     this.orgList = [];
     orgs?.forEach((org) => {
       const indexOf = this.orgList.findIndex(
-        (savedOrg) => savedOrg.orgs_id == org.orgs_id,
+        (savedOrg) => savedOrg.orgs_id == org.orgs_id
       );
       if (indexOf == -1) {
         this.orgList.push({
@@ -161,18 +159,15 @@ export class ChooseOrgComponent implements OnInit {
     this.filteredOrgList = this.orgList || [];
   }
   chooseOrg(org: any) {
-    console.log('CHOOSE ORG: ', org);
     const token = this.commonService.getLoginToken();
     const type = this.commonService.getLoginTokenType();
-    console.log('CHOOSE ORG: ', token, type);
-
     this.getToken(token, type, org.orgs_id, org.departments_id);
   }
   getToken(
     token: string,
     type: string,
     orgs_id: string,
-    departments_id: string,
+    departments_id: string
   ) {
     const tokenData = {
       token: token,
@@ -183,9 +178,6 @@ export class ChooseOrgComponent implements OnInit {
     this.backendService.getToken(tokenData).subscribe(
       (getTokenResult: any) => {
         this.commonService.setOrgList([]);
-
-        console.log('!! getTokenResult', getTokenResult);
-        // console.log('!! rememberMe', this.rememberMeElement.fValue);
         const accessToken = getTokenResult.headers.get('access-token');
         const refreshToken = getTokenResult.headers.get('refresh-token');
         const workflowToken = getTokenResult.headers.get('workflow-token');
@@ -221,9 +213,9 @@ export class ChooseOrgComponent implements OnInit {
       (error: any) => {
         this.snackBar.openFromComponent(
           ToasterComponent,
-          showAPIStatus([], error.error.message, 'chooseOrg'),
+          showAPIStatus([], error.error.message, 'chooseOrg')
         );
-      },
+      }
     );
   }
 }

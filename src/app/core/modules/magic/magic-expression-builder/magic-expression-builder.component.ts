@@ -181,7 +181,7 @@ export class MagicExpressionBuilderComponent implements OnInit {
     private backendService: BackendService,
     public dialogRef: MatDialogRef<MagicExpressionBuilderComponent>,
     @Inject(MAT_DIALOG_DATA) public elementData: any,
-    private activatedRoute: ActivatedRoute,
+    private activatedRoute: ActivatedRoute
   ) {}
 
   ngOnDestroy() {
@@ -189,7 +189,6 @@ export class MagicExpressionBuilderComponent implements OnInit {
       this.toggledExpressionBuilderOperatorSubscription.unsubscribe();
   }
   ngOnInit(): void {
-    console.log('elementData ', this.elementData);
     // this.expressionBuilderArray = transformExpression(this.expression);
 
     this.activatedRoute.queryParams.subscribe((params) => {
@@ -205,37 +204,24 @@ export class MagicExpressionBuilderComponent implements OnInit {
     this.commonService
       .getToggledExpressionBuilderOperatorSubscription()
       .subscribe((data: boolean) => {
-        console.log('EXPRESSionBUILDERARRay ', data);
-
         if (data) {
           this.isLoading = true;
           setTimeout(() => {
             this.isLoading = false;
           }, 500);
           const tempExpression = jsonToInfix(this.expressionBuilderArray);
-          console.log(
-            'toggleed  ',
-            this.expressionBuilderArray,
-            tempExpression,
-          );
+
           this.expressionBuilderArray = parseInfixToJSON(tempExpression);
-          console.log(
-            'toggleed ',
-            structuredClone(this.expressionBuilderArray),
-          );
+
           this.expressionBuilderArray = flattenExpression(
-            this.expressionBuilderArray,
+            this.expressionBuilderArray
           );
           const tempExpressionBuilder = structuredClone(
-            this.expressionBuilderArray,
+            this.expressionBuilderArray
           );
           this.expressionBuilderArray = [];
 
           this.expressionBuilderArray = structuredClone(tempExpressionBuilder);
-          console.log(
-            'toggleed ',
-            structuredClone(this.expressionBuilderArray),
-          );
         }
       });
   }
@@ -281,10 +267,8 @@ export class MagicExpressionBuilderComponent implements OnInit {
     this.dialogRef.close();
   }
   saveExpression(): void {
-    console.log('EXPRESSION ', this.expressionBuilderArray);
     //> this.expression=this.elementData['query.userQuery']
     this.expression = jsonToInfix(this.expressionBuilderArray);
-    console.log(' saveExpression ', this.expression, this.elementData);
     if (this.isMagicMode) {
       this.elementData.element['expr.user'] = this.expression;
     } else {
@@ -298,7 +282,6 @@ export class MagicExpressionBuilderComponent implements OnInit {
     // );
   }
   expressionChange(expression: any) {
-    console.log('setting expression ', expression);
     this.expressionBuilderArray = expression;
   }
   checkIfExpressionPresent() {
@@ -306,11 +289,6 @@ export class MagicExpressionBuilderComponent implements OnInit {
   }
   addNewRule() {
     const expressionBuilderKeys = Object.keys(this.expressionBuilderArray);
-    console.log(
-      'expressionBuilder ',
-      this.expressionBuilderArray,
-      expressionBuilderKeys,
-    );
     if (
       this.expressionBuilderArray.expression != undefined &&
       this.expressionBuilderArray.expression.length > 0
@@ -419,8 +397,6 @@ export class MagicExpressionBuilderComponent implements OnInit {
     this.existingFieldList = [];
     this.backendService.readv4(data).subscribe(
       (result: any) => {
-        console.log('getExistingFields success', result);
-
         result.result.data.listTable.forEach((field: FieldInterface) => {
           const existingField = {
             ...field,
@@ -438,33 +414,16 @@ export class MagicExpressionBuilderComponent implements OnInit {
         this.expression = this.isMagicMode
           ? this.elementData.element['expr.user']
           : this.elementData.element.fValue;
-        console.log('expression', this.expression, this.elementData);
         if (this.expression != null) {
           this.expressionBuilderArray = parseInfixToJSON(this.expression);
         } else {
           this.addNewRule();
         }
-        console.log(
-          'transformExpression(this.expression) ',
-          this.expressionBuilderArray,
-          this.expression,
-        );
-
-        // console.log(
-        //   'reverese  transformExpression(this.expression) ',
-        //   transformBuilderToExpression(this.expressionBuilderArray)
-        // );
-        console.log(
-          'reverese      convertJSONToPrefix(this.expression) ',
-          // convertJSONToPrefix(this.expressionBuilderArray)
-        );
-
-        console.log('EXPRESSionBUILDERARRay ', this.expressionBuilderArray);
       },
       (err: any) => {
         this.isLoading = false;
         console.log('getExistingFields error: ', err);
-      },
+      }
     );
   }
 }

@@ -40,8 +40,8 @@ export class TextareaComponent implements ControlValueAccessor {
     public dialogRef: MatDialogRef<PopupComponent>,
     private dialog: MatDialog,
     private commonService: CommonService,
-    private router: Router,
-  ) { }
+    private router: Router
+  ) {}
   @Input() magicModeEnabled: boolean = false;
   @Input() element!: FieldInterface;
   @Input() selectedElement!: any;
@@ -79,20 +79,19 @@ export class TextareaComponent implements ControlValueAccessor {
       } else {
         // Handle invalid email
         this.emailValid = false; // Flag for error style in template
-        console.log('Invalid email address');
       }
     }
   }
 
   openExpressionBuilder() {
-    if (this.magicModeEnabled && !this.inMagicModal ) {
+    if (this.magicModeEnabled && !this.inMagicModal) {
       this.dialogRef = this.dialog.open(MagicExpressionBuilderComponent, {
         height: '80%', // 55rem
         width: '79%', // 35rem
         panelClass: 'custom-panel-class',
         data: { element: this.selectedElement },
       }) as any;
-    } else if (!this.magicModeEnabled ||this.inMagicModal) {
+    } else if (!this.magicModeEnabled || this.inMagicModal) {
       this.dialogRef = this.dialog.open(MagicExpressionBuilderComponent, {
         height: '79.53%', // 55rem
         width: '79.1%', // 35rem
@@ -126,7 +125,7 @@ export class TextareaComponent implements ControlValueAccessor {
           // toBeUpdated: this.selectedElement['1240.theme'],
         },
       });
-    } else if ((!this.magicModeEnabled ||this.inMagicModal)) {
+    } else if (!this.magicModeEnabled || this.inMagicModal) {
       this.dialogRef = this.dialog.open(PopupComponent, {
         height: '44.18rem', // 55rem
         width: '49rem', // 35rem
@@ -156,8 +155,6 @@ export class TextareaComponent implements ControlValueAccessor {
     }
   }
   openJsonEditor() {
-    console.log('Opening JSON Editor Now');
-
     this.dialogRef = this.dialog.open(PopupComponent, {
       height: '44.18rem', // 55rem
       width: '49rem', // 35rem
@@ -230,14 +227,13 @@ export class TextareaComponent implements ControlValueAccessor {
         this.isObject = false;
       } else if (
         /^parsing\.[^.]+\.parsing$|[^.]+\.condition\.expr$/.test(
-          this.selectedElement.key,
+          this.selectedElement.key
         )
       ) {
         this.isCode = true;
         this.isCss = false;
         this.isExpression = false;
         this.isObject = false;
-        console.log('IScode is true', this.isCode);
       }
       //!THIS IS VERY WRONG
       else if (/^(view|access)$/.test(this.selectedElement.key)) {
@@ -248,12 +244,7 @@ export class TextareaComponent implements ControlValueAccessor {
       }
     }
     // this.selectedValRepresentation = this.selectedElement[1240].valRepresentation ? this.selectedElement[1240].valRepresentation :
-    console.log(
-      'CELEMENT',
-      this.selectedElement,
-      this.selectedElement[1240],
-      this.selectedElement['1240'],
-    );
+
     // if (
     //   this.selectedElement['1240']?.valRepresentation ||
     //   this.selectedElement?.['1240.valRepresentation'] || this.selectedElement[1240]?.valRepresentation
@@ -419,13 +410,6 @@ export class TextareaComponent implements ControlValueAccessor {
       this.newDataSubscription = this.commonService
         .getCodeUpdate()
         .subscribe((newCode: any) => {
-          console.log('this.dialogRef = ', this.dialogRef);
-          console.log(
-            'Code update...',
-            structuredClone(newCode),
-            typeof newCode,
-          );
-
           // this.selectedElement['1240.theme'] = JSON.parse(newCode);
           // this.selectedElement['1240.theme'] = newCode.replaceAll(/[\s\r\n]+/g, '');
           // if (this.isExpression) {
@@ -447,16 +431,10 @@ export class TextareaComponent implements ControlValueAccessor {
           //   newCode = this.removeSpacesOutsideQuotes(newCode);
           // }
           if (newCode != undefined) {
-            console.log(
-              'New code before ',
-              structuredClone(newCode),
-              typeof newCode,
-            );
             // this.element.fValue = JSON.stringify(structuredClone(newCode));
             this.element.fValue = newCode;
             if (this.isObject) {
               this.element.fValue = JSON.parse(newCode);
-              console.log('it is object', typeof newCode);
               // this.getModel = newCode;
             } else {
               // newCode=this.cssStringToJson(newCode)
@@ -465,19 +443,8 @@ export class TextareaComponent implements ControlValueAccessor {
                 [`${this.element.key}`]: {},
               };
               this.selectedElement[`${this.element.key}`] = newCode;
-              console.log('Stringify log', this.element.fValue, newCode);
             }
             // newCode=JSON.parse(newCode);
-            console.log(
-              'THEMEEE',
-              newCode,
-              this.element.fValue,
-              this.selectedElement[`${this.element.key}`],
-              this.element.key,
-              this.element,
-              this.selectedElement,
-            );
-            console.log('ONCHHHHHHHHHHHH ', typeof this.element.fValue);
 
             // this.onChange("sasaS")
             this.valueChanged(this.element.fValue);
@@ -508,15 +475,10 @@ export class TextareaComponent implements ControlValueAccessor {
       } else if (this.isObject) {
         this.openJsonEditor();
       } else {
-        console.log('callFunction ');
         if (this.element.fValue == undefined) {
           this.element.fValue = '{}';
         }
-        console.log(
-          'openModal for theme',
-          structuredClone(this.element),
-          // structuredClone(this.selectedElement)
-        );
+
         let theme = structuredClone(this.element.fValue);
         if (!(typeof theme == 'string')) {
           // theme = JSON.stringify(theme);
@@ -636,7 +598,6 @@ export class TextareaComponent implements ControlValueAccessor {
   }
 
   valueChanged(value: any) {
-    console.log('Value changed called textarea', value);
     this.onChange(value);
     this.element.fValue = value;
     if (typeof this.element.fValue == 'object') {
@@ -647,13 +608,12 @@ export class TextareaComponent implements ControlValueAccessor {
   }
 
   writeValue(input: any) {
-    console.log('Write value in textarea ', input);
     this.element.fValue = input;
     if (input != null) {
       if (
         typeof this.element.fValue == 'object' &&
         this.element['1240'].valRepresentation ===
-        REV_VAL_REPRESENTATION['CODE_EDITOR']
+          REV_VAL_REPRESENTATION['CODE_EDITOR']
       ) {
         this.getModel = JSON.stringify(this.element.fValue, null, 2);
       } else {
@@ -694,21 +654,19 @@ export class TextareaComponent implements ControlValueAccessor {
     // }
   }
 
-  onChange = (input: any) => {
-    console.log('onChange triggered in textArea', input);
-  };
+  onChange = (input: any) => {};
 
   registerOnChange(onChange: any) {
     this.onChange = onChange;
   }
-  registerOnTouched(onTouched: any) { }
+  registerOnTouched(onTouched: any) {}
 
   ngAfterViewInit() {
     if (
       this.labelContent?.nativeElement?.scrollWidth >
-      this.labelContent?.nativeElement?.clientWidth ||
+        this.labelContent?.nativeElement?.clientWidth ||
       this.labelContent?.nativeElement?.scrollWidth >
-      this.labelContent?.nativeElement?.offsetWidth
+        this.labelContent?.nativeElement?.offsetWidth
     ) {
       this.tooltipText = this.element.name;
     } else {

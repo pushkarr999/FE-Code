@@ -8,14 +8,16 @@
         [ngStyle]="{
           cursor:
             (magicModeEnabled ||
-            resourceId == 'addRecord' ||
-            resourceId == 'addResource') && !inMagicModal
+              resourceId == 'addRecord' ||
+              resourceId == 'addResource') &&
+            !inMagicModal
               ? 'not-allowed'
               : 'pointer',
           stroke:
-          (  magicModeEnabled ||
-            resourceId == 'addRecord' ||
-            resourceId == 'addResource') && !inMagicModal
+            (magicModeEnabled ||
+              resourceId == 'addRecord' ||
+              resourceId == 'addResource') &&
+            !inMagicModal
               ? '#DEE2E6'
               : '#6C757D',
         }"
@@ -33,14 +35,16 @@
         [ngStyle]="{
           cursor:
             (magicModeEnabled ||
-            resourceId == 'addRecord' ||
-            resourceId == 'addResource')&& !inMagicModal
+              resourceId == 'addRecord' ||
+              resourceId == 'addResource') &&
+            !inMagicModal
               ? 'not-allowed'
               : 'pointer',
           stroke:
-        (    magicModeEnabled ||
-            resourceId == 'addRecord' ||
-            resourceId == 'addResource')&& !inMagicModal
+            (magicModeEnabled ||
+              resourceId == 'addRecord' ||
+              resourceId == 'addResource') &&
+            !inMagicModal
               ? '#DEE2E6'
               : '#6C757D',
         }"

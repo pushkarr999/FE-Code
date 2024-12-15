@@ -21,11 +21,6 @@ export class MagicDropdownComponent implements OnChanges {
   @Output() selectEmitter: EventEmitter<any> = new EventEmitter();
 
   ngOnInit() {
-    console.log(
-      'property property of accordion ',
-      structuredClone(this.element),
-    );
-
     // !TEMPORARILY DISABLING DEFAULTVIEW DROPDOWN
     if (this.element.key?.includes('defaultView')) {
       this.element.canEdit = false;
@@ -43,7 +38,6 @@ export class MagicDropdownComponent implements OnChanges {
       // });
       // this.element.fValue='1'
     }
-    console.log('property property  ', structuredClone(this.element));
   }
   ngOnChanges(changes: SimpleChanges) {
     if (changes['element']) {
@@ -51,11 +45,8 @@ export class MagicDropdownComponent implements OnChanges {
     }
   }
 
-  changeViewType() {
-    console.log('viewType changed..');
-  }
+  changeViewType() {}
   selectionChange(event: MatSelectChange) {
-    console.log('selection change ', event, this.selectEmitter);
     this.selectEmitter.emit(event);
   }
 }

@@ -23,12 +23,9 @@ export class DebounceClickDirective implements OnInit, OnDestroy {
   constructor() {}
 
   ngOnInit() {
-    console.log('Debounce click');
-
     this.subscription = this.clicks
       .pipe(debounceTime(this.debounceTime))
       .subscribe((e: any) => {
-        console.log('Debouncing');
         this.debounceClick.emit(e);
       });
   }

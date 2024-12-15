@@ -29,7 +29,7 @@ export class ValOptionsComponent implements OnInit, AfterViewInit {
     private router: Router,
     @Inject(MAT_DIALOG_DATA) public elementData: any,
     public dialogRef: MatDialogRef<ValOptionsComponent>,
-    private commonService: CommonService,
+    private commonService: CommonService
   ) {}
 
   labels: { id: number; label: string; key: string; edit: boolean }[] = [];
@@ -156,8 +156,6 @@ export class ValOptionsComponent implements OnInit, AfterViewInit {
   };
 
   ngOnInit(): void {
-    console.log('elementdata', this.elementData);
-
     if (this.router.url.includes('magic=true')) {
       this.magicModeEnabled = true;
     } else {
@@ -199,11 +197,6 @@ export class ValOptionsComponent implements OnInit, AfterViewInit {
     }
 
     this.labels = exisitingLabels ? exisitingLabels : [];
-    console.log(
-      'element data in pop up component',
-      exisitingLabels,
-      this.labels,
-    );
   }
   ngAfterViewInit(): void {
     setTimeout(() => {
@@ -221,9 +214,6 @@ export class ValOptionsComponent implements OnInit, AfterViewInit {
       (this.currentEditLabel.key != this.keyEdit ||
         this.currentEditLabel.label != this.labelEdit)
     ) {
-      console.log(
-        'changes present without pressing the tickmark button, editing',
-      );
       // this.addLabel(this.currentEditLabel)
     }
 
@@ -281,7 +271,6 @@ export class ValOptionsComponent implements OnInit, AfterViewInit {
       });
     } else {
       this.isInvalidInput = this.label.trim() === '' && this.labels.length == 0;
-      console.log('Modal cant be empty!!');
       this.snackBar.openFromComponent(ToasterComponent, {
         duration: 5000,
         horizontalPosition: 'start',
@@ -295,7 +284,6 @@ export class ValOptionsComponent implements OnInit, AfterViewInit {
         },
       });
     }
-    console.log('>>>>>>>>', this.bodyPolicy);
   }
 
   addLabel(label: any) {
@@ -306,7 +294,6 @@ export class ValOptionsComponent implements OnInit, AfterViewInit {
         key: this.label,
       };
       const index = this.labels.findIndex((e) => e.id === label.id);
-      console.log('hello' + this.labels[index].label);
       let excludingSelf = this.labels.filter((item) => item.key !== label.key);
 
       if (
@@ -325,10 +312,6 @@ export class ValOptionsComponent implements OnInit, AfterViewInit {
       ) {
         this.invalidEditLabel = true;
         this.invalidEditKey = false;
-        console.log(
-          'duplcate edit label, editlabel flag: ',
-          this.invalidEditLabel,
-        );
         this.snackBar.openFromComponent(ToasterComponent, {
           duration: 5000,
           horizontalPosition: 'start',
@@ -348,13 +331,11 @@ export class ValOptionsComponent implements OnInit, AfterViewInit {
         }) ||
         excludingSelf.some((item) => {
           const labelString = item.label != null ? String(item.label) : '';
-          console.log('labelString', labelString);
           return (
             labelString.toLowerCase() === String(this.keyEdit).toLowerCase()
           );
         })
       ) {
-        console.log('duplicate edit key');
         this.invalidEditKey = true;
         this.invalidEditLabel = false;
         this.snackBar.openFromComponent(ToasterComponent, {
@@ -370,7 +351,6 @@ export class ValOptionsComponent implements OnInit, AfterViewInit {
           },
         });
       } else {
-        console.log('no duplicates found');
         this.invalidEditLabel = false;
         this.invalidEditKey = false;
         this.labels[index] = {
@@ -380,7 +360,6 @@ export class ValOptionsComponent implements OnInit, AfterViewInit {
           edit: false,
         };
         // edit logic
-        console.log(label);
         this.editCount = 0;
         this.editMode = false;
         label.edit = false;
@@ -392,8 +371,6 @@ export class ValOptionsComponent implements OnInit, AfterViewInit {
       //     console.log(item.label,this.label)
       //   }
       // }
-      console.log('Labels on add Label ', this.labels);
-      console.log('Labels in some');
 
       if (
         this.labels.some((item) => {
@@ -401,7 +378,6 @@ export class ValOptionsComponent implements OnInit, AfterViewInit {
           return labelString.toLowerCase() === String(this.label).toLowerCase();
         })
       ) {
-        console.log('duplicate inputlabel matching label');
         this.invalidLabel = true;
         this.snackBar.openFromComponent(ToasterComponent, {
           duration: 5000,
@@ -421,7 +397,6 @@ export class ValOptionsComponent implements OnInit, AfterViewInit {
           return keyString.toLowerCase() === String(this.label).toLowerCase();
         })
       ) {
-        console.log('duplicate inputlabel matching key');
         this.invalidLabel = true;
         this.snackBar.openFromComponent(ToasterComponent, {
           duration: 5000,
@@ -437,7 +412,6 @@ export class ValOptionsComponent implements OnInit, AfterViewInit {
         });
       } else if (this.valueType == 0 && !this.checkBoolean(this.label)) {
         //check keys if they contain either true, false
-        console.log('duplicate inputlabel matching key');
         this.invalidLabel = true;
         this.snackBar.openFromComponent(ToasterComponent, {
           duration: 5000,
@@ -479,7 +453,7 @@ export class ValOptionsComponent implements OnInit, AfterViewInit {
           },
         });
       } else {
-        console.log('no duplicate labels or keys found while adding new label');
+        //no duplicate labels or keys found while adding new label
         const newLabel = {
           id: this.labels.length + 1,
           label: this.label,
@@ -500,7 +474,6 @@ export class ValOptionsComponent implements OnInit, AfterViewInit {
   }
 
   editLabel(label: any) {
-    console.log(this.editCount);
     this.label = '';
     this.currentEditLabel = label;
     label.edit = true;
@@ -529,7 +502,7 @@ export class ValOptionsComponent implements OnInit, AfterViewInit {
   drop(
     event: CdkDragDrop<
       { id: number; label: string; key: string; edit: boolean }[]
-    >,
+    >
   ) {
     moveItemInArray(this.labels, event.previousIndex, event.currentIndex);
   }
@@ -548,11 +521,9 @@ export class ValOptionsComponent implements OnInit, AfterViewInit {
     this.currentEditLabel.edit = false;
     this.editMode = false;
     this.editCount = 0;
-    console.log('inputboxclicked!');
   }
 
   close() {
-    console.log('close called..');
     this.dialogRef.close();
   }
 

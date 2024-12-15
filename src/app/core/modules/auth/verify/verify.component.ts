@@ -40,14 +40,12 @@ export class VerifyComponent implements OnInit {
     private commonService: CommonService,
     private backendService: BackendService,
     private snackBar: MatSnackBar,
-    private router: Router,
+    private router: Router
   ) {}
 
   @HostListener('window:beforeunload', ['$event'])
   beforeUnloadHander(event: any) {
     event.preventDefault();
-    console.log('reload');
-
     return (event.returnValue = 'Are you sure you want to exit?');
   }
 
@@ -59,8 +57,6 @@ export class VerifyComponent implements OnInit {
       this.isVerifyMail = false;
     }
     this.activatedRoute.queryParams.subscribe((params: any) => {
-      console.log('params: ', params);
-
       this.paramsForOnboarding = params;
       this.verifyType = params.type;
       this.verifyToken = params.token;
@@ -69,7 +65,6 @@ export class VerifyComponent implements OnInit {
       } else if (this.isVerifyMail) {
         this.isLoading = false;
       }
-      console.log('params: ', this.verifyType, this.verifyToken);
       if (this.verifyToken != undefined && this.verifyType != undefined) {
         this.callVerifyToken(this.verifyToken, this.verifyType);
       }
@@ -78,8 +73,6 @@ export class VerifyComponent implements OnInit {
     this.startExpiryTimer();
     document.addEventListener('beforeunload', (event) => {
       event.preventDefault();
-      console.log('reload');
-
       return (event.returnValue = false);
     });
   }
@@ -104,7 +97,6 @@ export class VerifyComponent implements OnInit {
     this.resendTimeInString =
       this.resendTime > 9 ? '' + this.resendTime : '0' + this.resendTime;
     if (this.resendTime === 0) {
-      console.log('CLEAR INTERVAL ', this.resendTime);
       this.resendTime = 0;
       this.resendButton.canEdit = true;
       if (this.resendInterval != undefined) clearInterval(this.resendInterval);
@@ -149,14 +141,9 @@ export class VerifyComponent implements OnInit {
             });
         } else {
           const orgs = result.body.result.orgs;
-          console.log('Orgs length', orgs.length, orgs);
           //type invitation
           if (type == 'invitation') {
             if (result.body.result.state == 0) {
-              console.log(
-                'localstorage getitem status',
-                localStorage.getItem('accessToken'),
-              );
               const rememberMe = localStorage.getItem('rememberMe');
               const accessToken =
                 localStorage.getItem('accessToken') ||
@@ -164,7 +151,6 @@ export class VerifyComponent implements OnInit {
 
               if (rememberMe) {
                 if (rememberMe === 'true' && accessToken) {
-                  console.log('uniqueOrgList:', orgs);
                   this.commonService.setOrgList(orgs);
 
                   // Navigate based on orgs length
@@ -172,7 +158,6 @@ export class VerifyComponent implements OnInit {
                   this.router.navigateByUrl(targetRoute);
                 } else if (rememberMe === 'false') {
                   if (accessToken) {
-                    console.log('uniqueOrgList:', orgs);
                     this.commonService.setOrgList(orgs);
 
                     // Navigate based on orgs length
@@ -194,7 +179,7 @@ export class VerifyComponent implements OnInit {
             } else if (result.body.result.state == 1) {
               this.commonService.setVerifyData(
                 result,
-                this.paramsForOnboarding,
+                this.paramsForOnboarding
               );
               this.router.navigateByUrl('onboarding'); //!UNCOMMENT ONCE VERIFYPAGE IS DONE
             }
@@ -204,12 +189,12 @@ export class VerifyComponent implements OnInit {
                 result.headers.get('linkLogin'),
                 'linkLogin',
                 orgs[0].orgs_id,
-                orgs[0].departments_id,
+                orgs[0].departments_id
               );
             } else {
               this.commonService.setLoginToken(
                 result.headers.get('linkLogin'),
-                'linkLogin',
+                'linkLogin'
               );
               this.commonService.setOrgList(orgs);
               this.router.navigateByUrl('chooseOrg');
@@ -229,7 +214,7 @@ export class VerifyComponent implements OnInit {
         this.hasVerificationFailed = true;
         this.isLoading = false;
         this.router.navigate(['login']);
-      },
+      }
     );
   }
   resendMail() {
@@ -255,8 +240,8 @@ export class VerifyComponent implements OnInit {
             showAPIStatus(
               result.data || [{ isSuccess: true }],
               result.body.message,
-              'sendMail',
-            ),
+              'sendMail'
+            )
           );
           this.router.navigateByUrl('/verifyMail');
         },
@@ -265,9 +250,9 @@ export class VerifyComponent implements OnInit {
           console.log('!! error from sendLink', error);
           this.snackBar.openFromComponent(
             ToasterComponent,
-            showAPIStatus([], error.error.message, 'sendMail'),
+            showAPIStatus([], error.error.message, 'sendMail')
           );
-        },
+        }
       );
     }
   }
@@ -279,7 +264,7 @@ export class VerifyComponent implements OnInit {
     token: string,
     type: string,
     orgs_id: string,
-    departments_id: string,
+    departments_id: string
   ) {
     const tokenData = {
       token: token,
@@ -329,9 +314,9 @@ export class VerifyComponent implements OnInit {
       (error: any) => {
         this.snackBar.openFromComponent(
           ToasterComponent,
-          showAPIStatus([], error.error.message, 'chooseOrg'),
+          showAPIStatus([], error.error.message, 'chooseOrg')
         );
-      },
+      }
     );
   }
   navigate(url: string) {

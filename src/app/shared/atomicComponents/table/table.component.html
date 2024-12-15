@@ -268,7 +268,7 @@
                         <app-dropdown
                           [magicModeEnabled]="magicModeEnabled"
                           [element]="column.value"
-                          (valueChange)="setProperty($event, j)"                          
+                          (valueChange)="setProperty($event, j)"
                           [tableInput]="row[column?.value?.key || '_id']"
                         ></app-dropdown>
                       </div>
@@ -283,12 +283,12 @@
                           ] === 'TOGGLE'
                         "
                       >
-                          <app-toggle                          
-                            [magicModeEnabled]="magicModeEnabled"
-                            [element]="column.value"
-                            (valueChange)="setProperty($event, j)"                          
-                            [tableInput]="row[column?.value?.key || '_id']"
-                          ></app-toggle>
+                        <app-toggle
+                          [magicModeEnabled]="magicModeEnabled"
+                          [element]="column.value"
+                          (valueChange)="setProperty($event, j)"
+                          [tableInput]="row[column?.value?.key || '_id']"
+                        ></app-toggle>
                       </div>
 
                       <div
@@ -302,7 +302,7 @@
                         "
                       >
                         <app-chips
-                          (valueChange)="setProperty($event, j)"   
+                          (valueChange)="setProperty($event, j)"
                           [tableInput]="row[column?.value?.key || '_id']"
                           [element]="column.value"
                         ></app-chips>
@@ -319,7 +319,7 @@
                         "
                       >
                         <app-toggle-chip
-                          (valueChange)="setProperty($event, j)"   
+                          (valueChange)="setProperty($event, j)"
                           [tableInput]="row[column?.value?.key || '_id']"
                           [element]="column.value"
                         ></app-toggle-chip>

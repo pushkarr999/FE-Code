@@ -27,7 +27,7 @@ export class LabelButtonComponent implements ControlValueAccessor {
   private onTouched: () => void = () => {};
   constructor(
     private dialog: MatDialog,
-    private commonService: CommonService,
+    private commonService: CommonService
   ) {}
 
   ngOnInit(): void {
@@ -39,13 +39,7 @@ export class LabelButtonComponent implements ControlValueAccessor {
     //   // { label: 'test13', key: 'test13' },
     //   // { label: 'test14', key: 'test14' },
     // ];
-    console.log(
-      'elementss',
-      this.element,
-      this.element['1240'].fIcon,
-      this.valOptions,
-      this.selectedElement,
-    );
+
     this.buttonElement = {
       disabled: !this.element.edit?.isEditable,
       name: this.element.value[0],
@@ -71,12 +65,6 @@ export class LabelButtonComponent implements ControlValueAccessor {
   ngOnChanges(changes: SimpleChanges) {
     // console.log();
     this.valOptions = structuredClone(this.element.fValue || []);
-    console.log(
-      'elementss',
-      this.element,
-      this.valOptions,
-      this.selectedElement,
-    );
   }
   ngOnDestroy(): void {
     if (this.newDataSubscription) {
@@ -86,7 +74,6 @@ export class LabelButtonComponent implements ControlValueAccessor {
 
   openValOptions(valOptions: any, placeHolder: string) {
     let action = 'edit';
-    console.log('Open ValOptions');
 
     this.dialog.open(ValOptionsComponent, {
       height: '41.3rem',
@@ -99,11 +86,7 @@ export class LabelButtonComponent implements ControlValueAccessor {
     this.newDataSubscription = this.commonService
       .getCodeUpdate()
       .subscribe((newCode: any) => {
-        console.log('Code update...', structuredClone(newCode), typeof newCode);
-
         if (newCode != undefined) {
-          console.log('setting selection', newCode);
-
           //formatting
 
           const updatedArray = newCode.map((item: { name: any; key: any }) => {
@@ -115,11 +98,7 @@ export class LabelButtonComponent implements ControlValueAccessor {
           // this.selectedElement.valueOptions = updatedArray;
           this.element.fValue = updatedArray;
           this.valOptions = updatedArray;
-          console.log(
-            'updated array in label button',
-            updatedArray,
-            this.element.fValue,
-          );
+
           this.dataEmitted.emit({
             value: this.element.fValue,
           });

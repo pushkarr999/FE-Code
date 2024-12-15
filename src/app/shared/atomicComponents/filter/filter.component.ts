@@ -51,7 +51,7 @@ export class FilterComponent {
     private activatedRoute: ActivatedRoute,
     private route: Router,
     private commonService: CommonService,
-    private dialog: MatDialog,
+    private dialog: MatDialog
   ) {}
   @ViewChild('filterIcon') filterIcon!: MatMenuTrigger;
   @ViewChild('menu') filterMenu!: MatMenuTrigger;
@@ -314,27 +314,22 @@ export class FilterComponent {
   filter!: IFilter;
   noDataFound = false;
   opened = false;
-  chips:any[] = [];
+  chips: any[] = [];
   apiCalled = false;
-  event!:string
+  event!: string;
   showDropdown = false; // Controls visibility of the dropdown
   dropdownPosition = {}; // Dropdown position dynamically
   options: { name: string; key: string }[] = []; // Options for the dropdown
-  firstElement!:any
-  enterPressedInFocus(event:any[],trigger:any){
-    console.log("Enter pressed in focus",event)
-    trigger.closeMenu()
-    this.chips=event
+  firstElement!: any;
+  enterPressedInFocus(event: any[], trigger: any) {
+    console.log('Enter pressed in focus', event);
+    trigger.closeMenu();
+    this.chips = event;
   }
-  
+
   onTextTyped(event: string, trigger: any, menu: MatMenu): void {
-    console.log(
-      'Something is being typed in focused-search',
-      event,
-      trigger,
-      menu,
-    );
-    this.event=event
+    console.log('Something is being typed in focused-search');
+    this.event = event;
     this.showDropdown = true; // Show the dropdown on typing
     // if (!this.inputMenuDropdown.) {
     // this.inputMenuDropdown.closed = false;
@@ -399,12 +394,8 @@ export class FilterComponent {
       },
     };
     this.backendService.readv4(data).subscribe((result) => {
-      this.firstElement=result.result.data.listTable[0]
-      console.log(
-        'Logging result for deropdown read',
-        result,
-        result.result.data.paginator,this.firstElement
-      );
+      this.firstElement = result.result.data.listTable[0];
+
       this.apiData = result;
       if (result.result.data.paginator > 6) {
         this.showSeeMore = true;
@@ -414,7 +405,6 @@ export class FilterComponent {
             name: item.name,
             key: item.key,
           }));
-        console.log('options in listTable', this.options);
       } else {
         this.showSeeMore = false;
         this.options = result.result.data.listTable
@@ -427,23 +417,18 @@ export class FilterComponent {
     });
   }
   optionButtonClicked(options: any) {
-    console.log('Option button clicked', options,this.event);
-    if(this.event!='$pointer$'
-
-    ){
-
-      this.commonService.setDataForChip(options,[]);
-    }
-    else if(this.event=='$pointer$'){
-      this.commonService.setDataForChip([],options)
+    console.log('Option button clicked', options);
+    if (this.event != '$pointer$') {
+      this.commonService.setDataForChip(options, []);
+    } else if (this.event == '$pointer$') {
+      this.commonService.setDataForChip([], options);
     }
   }
-  optionChanged(options:any){
+  optionChanged(options: any) {
     console.log('Option changed', options);
     // this.commonService.setDataForChip(options);
   }
   ngOnInit() {
-    console.log('on init of filter');
     if (!this.apiCalled && this.element.page_type != 'modal') {
       setTimeout(() => {
         // this.callReadForDropdown();
@@ -470,17 +455,16 @@ export class FilterComponent {
         if (params['tabId'] == undefined) {
           this.route.navigateByUrl('noPageFound');
         }
-        this.callReadForDropdown()
-      },
+        this.callReadForDropdown();
+      }
     );
 
-    console.log('on init', structuredClone(this.element));
     //! Do not remove this
     // this.getViewMap('00000009');
     this.pageListenerSubscription = this.commonService
       .getPageListener()
       .pipe(
-        filter((element: any) => element == 0), // Filter only if filter page change is called
+        filter((element: any) => element == 0) // Filter only if filter page change is called
       )
       .subscribe((page: number) => {
         console.log('Change page has been called');
@@ -491,8 +475,6 @@ export class FilterComponent {
     this.updateSubscription = this.commonService
       .getUpdateListener()
       .subscribe((data: any) => {
-        console.log('updateListener', structuredClone(data));
-
         this.getViewMap(this.completeViewMap._id);
       });
     this.filter = this.commonService.getFilter();
@@ -505,7 +487,6 @@ export class FilterComponent {
       this.element.fValue = this.filter['searchText'];
     }
     this.savedFilter = this.filter;
-    console.log('Filter value in component ', this.filter);
   }
   ngOnDestroy() {
     this.cleanUpSubscription();
@@ -519,16 +500,9 @@ export class FilterComponent {
       this.pageListenerSubscription.unsubscribe();
   }
   ngOnChanges(changes: SimpleChanges) {
-    console.log(
-      'on changes',
-      structuredClone(this.filterPolicy),
-      structuredClone(this.viewMap),
-    );
     if (this.filterIcon) this.filterIcon.closeMenu();
   }
-  ngAfterViewInit() {
-    console.log('after view init', this.element);
-  }
+  ngAfterViewInit() {}
 
   setGridStackOptions() {
     this.headerOptions = {
@@ -599,7 +573,7 @@ export class FilterComponent {
   }
   private updateOverlayZIndex() {
     const overlayContainer = this.document.querySelector(
-      '.cdk-overlay-container',
+      '.cdk-overlay-container'
     );
     if (overlayContainer) {
       const zIndex = this.isMagicModeEnabled ? '0' : '1000000'; // Change '1000' to the desired z-index
@@ -607,8 +581,6 @@ export class FilterComponent {
     }
   }
   private initializeGridStack(): void {
-    console.log('initializing in filter component..');
-
     //> header
     const header = document.getElementById('headerGrid');
     if (header) {
@@ -635,17 +607,7 @@ export class FilterComponent {
 
       const filterBody = this.filterPolicy['body'];
       const sections = Object.keys(filterBody);
-      console.log(
-        'grid init in body..',
-        structuredClone(this.filterPolicy),
-        sections,
-      );
 
-      console.log(
-        '...check',
-        structuredClone(sections),
-        structuredClone(filterBody),
-      );
       sections.forEach((section: any, i: any) => {
         let currentGrid!: GridStack;
         const unitSection = document.getElementById(section);
@@ -670,24 +632,10 @@ export class FilterComponent {
 
       this.footerGrid.column(12, 'none');
     }
-    console.log('initialized..', this.bodyGrid);
   }
 
   search(searchElement: any) {
-    console.log(
-      'searching...',
-      structuredClone(searchElement),
-      structuredClone(this.savedFilter), {filterAndGroupBy: this.savedFilter?.filterAndGroupBy || [],
-      completeQuery: this.savedFilter?.completeQuery || '',
-      saved_section: this.savedFilter?.saved_section || '',
-      searchText: this.searchText,
-      query: this.savedFilter?.query || '',
-      groupBy: this.savedFilter?.groupBy || '',
-      parameters:this.chips||[]
-    }
-    );
     this.searchText = searchElement.fValue;
-    console.log('Type of page of element', this.element.page_type);
     if (this.element.page_type == 'modal') {
       this.commonService.setResourceModalSearchListener(this.searchText);
     } else {
@@ -704,7 +652,7 @@ export class FilterComponent {
         searchText: this.searchText,
         query: this.savedFilter?.query || '',
         groupBy: this.savedFilter?.groupBy || '',
-        parameters:this.chips||[]
+        parameters: this.chips || [],
       });
     }
   }
@@ -738,10 +686,6 @@ export class FilterComponent {
     //   this.commonService.setMagicModeLoaderListener(true);
     this.backendService.getViewMap(data).subscribe(
       (result: any) => {
-        console.log('...getViewMap result');
-
-        console.log('!! response from read', result);
-
         this.completeViewMap = result.result.viewmaps[0];
         this.viewMap = result.result.viewmaps[0].view;
         // this.sourceCollection = result.result.data.source;
@@ -768,24 +712,15 @@ export class FilterComponent {
         // }, 2000);
       },
       (error) => {
-        console.log('Error status ', error.s);
         this.commonService.setMagicModeLoaderListener(false);
         this.loading = false;
         if (error.status === NOT_FOUND) {
           this.noDataFound = true;
         }
-        console.log('!! error from read', error);
-      },
+      }
     );
   }
   getViewData(query: any, projection: any, fieldviews_id: string[]) {
-    console.log(
-      'getviewdata...',
-      structuredClone(projection),
-      fieldviews_id,
-      query,
-    );
-
     let newFieldFormat = newGETFormat(projection, '', [], query, '', '', '');
 
     // const data = {
@@ -814,11 +749,9 @@ export class FilterComponent {
 
     this.backendService.readv4(data).subscribe(
       (result: any) => {
-        console.log('...getViewData result');
-        console.log('!! response from read', result);
         // ! softCode this later
         this.filterPolicy['header'] = structuredClone(
-          this.viewMap.header,
+          this.viewMap.header
         ) as any;
         result.result.fields.forEach((field: FieldInterface) => {
           if (field.edit) field.edit.isEditable = true;
@@ -828,7 +761,7 @@ export class FilterComponent {
           this.filterPolicy['header'],
           result.result.fields,
           result.result.fieldView,
-          {},
+          {}
         );
 
         this.filterPolicy['body'] = structuredClone(this.viewMap.body) as any;
@@ -836,17 +769,17 @@ export class FilterComponent {
           this.filterPolicy['body'],
           result.result.fields,
           result.result.fieldView,
-          {},
+          {}
         );
 
         this.filterPolicy['footer'] = structuredClone(
-          this.viewMap.footer,
+          this.viewMap.footer
         ) as any;
         makeGridsterPolicy(
           this.filterPolicy['footer'],
           result.result.fields,
           result.result.fieldView,
-          {},
+          {}
         );
 
         // this.dataPack.completeViewMap = this.completeViewMap;
@@ -882,8 +815,8 @@ export class FilterComponent {
         if (error.status === NOT_FOUND) {
           this.noDataFound = true;
         }
-        console.log('!! error from read', error);
-      },
+        console.log('!! error from read');
+      }
     );
   }
   // showFilterMenu() {
@@ -895,7 +828,7 @@ export class FilterComponent {
     this.testFlag = true;
     console.log('... menu opened');
     const overlayPane = document.querySelector(
-      '.cdk-overlay-pane .mat-mdc-menu-panel',
+      '.cdk-overlay-pane .mat-mdc-menu-panel'
     );
     if (overlayPane) {
       (overlayPane as HTMLElement).style.marginTop = '20px';
@@ -937,7 +870,7 @@ export class FilterComponent {
         parent.fValue.push(child);
       } else {
         const index = parent.fValue.findIndex(
-          (obj: any) => obj.key === child.key,
+          (obj: any) => obj.key === child.key
         );
 
         if ((parent.key == 'Filter' || parent.key == 'GroupBy') && index != 0) {
@@ -1005,7 +938,7 @@ export class FilterComponent {
   }
 
   removeChip(filter: any, section: any, index: number) {
-    console.log('remove chip..', filter, section.fValue, index);
+    console.log('remove chip..');
 
     const ind = section.fValue.findIndex((obj: any) => obj.key === filter.key);
     if (ind != 0) {

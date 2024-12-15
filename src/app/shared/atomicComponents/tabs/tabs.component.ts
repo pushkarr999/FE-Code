@@ -156,7 +156,6 @@ export class TabsComponent implements AfterViewInit {
     if (tabIndexes[this.element.key] > this.lastTabIndex) {
       this.commonService.setTabIndexes(this.element.key, this.lastTabIndex);
     }
-    console.log('TAB INIT CALLED', tabIndexes);
 
     if (this.element.childs) {
       if (isNotPresent(tabIndexes[this.element.key])) {
@@ -268,7 +267,6 @@ export class TabsComponent implements AfterViewInit {
             const element = document.getElementById(
               preSelectedElement.key + 'tabs'
             );
-            console.log('Inside third if', element);
             if (element !== undefined && element !== null)
               this.renderer.setStyle(element, 'border', 'none');
           }
@@ -300,7 +298,6 @@ export class TabsComponent implements AfterViewInit {
           preSelectedElement.key != elementKey.key &&
           this.tabs[elementKey.key] !== undefined
         ) {
-          console.log('Inside first if in tabs in single tab');
           this.commonService.handleSelect({
             field: this.tabs[elementKey.key],
             action: 'edit',
@@ -322,7 +319,6 @@ export class TabsComponent implements AfterViewInit {
           preSelectedElement.key != elementKey.key &&
           this.tabs[elementKey.key] !== undefined
         ) {
-          console.log('Inside second if in tabs in single tab');
           const element = document.getElementById(
             preSelectedElement.key + 'tab'
           );
@@ -356,8 +352,6 @@ export class TabsComponent implements AfterViewInit {
           preSelectedElement.key !== elementKey.key &&
           this.tabs[elementKey.key] == undefined
         ) {
-          console.log('Inside third if in tabs in single tab');
-
           const element = document.getElementById(
             preSelectedElement.key + 'tab'
           );
@@ -373,8 +367,6 @@ export class TabsComponent implements AfterViewInit {
           preSelectedElement.key == elementKey.key &&
           this.tabs[elementKey.key] !== undefined
         ) {
-          console.log('Inside dourth if in tabs in single tab');
-
           this.commonService.handleSelect({
             field: this.tabs[elementKey.key],
             action: 'deselect',
@@ -401,7 +393,6 @@ export class TabsComponent implements AfterViewInit {
           elementKey.grid == GRID_TYPES[5] &&
           this.element !== undefined
         ) {
-          console.log('Inside first if', elementKey, this.element._id);
           this.commonService.handleSelect({
             field: this.element,
             action: 'edit',
@@ -429,7 +420,6 @@ export class TabsComponent implements AfterViewInit {
           const element = document.getElementById(
             preSelectedElement.key + 'tabs'
           );
-          console.log('Inside third if', element);
           this.tabElementSelected = false;
           if (element !== undefined && element !== null)
             this.renderer.setStyle(element, 'border', 'none');
@@ -444,7 +434,6 @@ export class TabsComponent implements AfterViewInit {
           const element = document.getElementById(
             preSelectedElement.key + 'tabs'
           );
-          console.log('Inside third if', element);
           this.tabElementSelected = false;
           if (element !== undefined && element !== null)
             this.renderer.setStyle(element, 'border', 'none');
@@ -471,7 +460,6 @@ export class TabsComponent implements AfterViewInit {
               gridKey: '',
             });
           }, 100);
-          console.log('Inside fourth if', element);
           this.tabElementSelected = false;
           if (element !== undefined && element !== null)
             this.renderer.setStyle(element, 'border', 'none');
@@ -543,7 +531,7 @@ export class TabsComponent implements AfterViewInit {
             if (tabKeys.length > 1) {
               this.backendService.delete(data).subscribe(
                 (result) => {
-                  console.log('!! response from delete', result);
+                  console.log('!! response from delete');
                   let removedFieldViewId = false;
                   this.snackBar.openFromComponent(
                     ToasterComponent,
@@ -595,7 +583,7 @@ export class TabsComponent implements AfterViewInit {
                     // update viewMap
                     this.backendService.updateAPI(viewMapToBeUpdated).subscribe(
                       (result) => {
-                        console.log('!! response from updateAPI', result);
+                        console.log('!! response from updateAPI');
                         this.commonService.setCompleteViewMap(result.data);
                         // this.notifyMain();
                         this.updateCorrespondingPositionOfTabs(element);
@@ -609,7 +597,7 @@ export class TabsComponent implements AfterViewInit {
                         );
                       },
                       (error: any) => {
-                        console.log('!! error from updateAPI', error);
+                        console.log('!! error from updateAPI');
                         this.snackBar.openFromComponent(
                           ToasterComponent,
                           showAPIStatus([], error.error.message)
@@ -619,7 +607,7 @@ export class TabsComponent implements AfterViewInit {
                   }
                 },
                 (error: any) => {
-                  console.log('!! error from delete', error);
+                  console.log('!! error from delete');
                   this.snackBar.openFromComponent(
                     ToasterComponent,
                     showAPIStatus([], error.error.message)
@@ -710,7 +698,7 @@ export class TabsComponent implements AfterViewInit {
 
       this.backendService.updateAPI(fieldViewData).subscribe(
         (fieldViewResult: any) => {
-          console.log('!! response from updateAPI', fieldViewResult);
+          console.log('!! response from updateAPI');
           this.snackBar.openFromComponent(
             ToasterComponent,
             showAPIStatus(
@@ -723,18 +711,16 @@ export class TabsComponent implements AfterViewInit {
           this.commonService.changePage(0);
         },
         (error: any) => {
-          console.log('!! error from updateAPI', error);
+          console.log('!! error from updateAPI');
           this.snackBar.openFromComponent(
             ToasterComponent,
             showAPIStatus([], error.error.message)
           );
-          console.log('error while updating', error);
         }
       );
     }
   }
   lastTab() {
-    console.log('Elements in last tab ', this.element);
     if (this.element['childs']) {
       const childObject = this.element['childs'];
       const childObjArray = Object.keys(childObject).sort((a, b) => {
@@ -749,7 +735,6 @@ export class TabsComponent implements AfterViewInit {
 
   sortOrder = (a: any, b: any): number => {
     if (this.tabs !== undefined) {
-      console.log('This is sort', a, b, this.tabs);
       return this.tabs[a.key]['1240'].layout.x >
         this.tabs[b.key]['1240'].layout.x
         ? 1
@@ -806,7 +791,7 @@ export class TabsComponent implements AfterViewInit {
   }
 
   changeTabHamburger(tab: FieldInterface, index: number) {
-    console.log('Change tab triggereddd', tab);
+    console.log('Change tab triggered', tab);
     const containerElement = this.scrollableTabHeader.nativeElement;
 
     // Scroll to the right if the tab is beyond the visible range
@@ -846,7 +831,6 @@ export class TabsComponent implements AfterViewInit {
       ].layout.rows;
     this.element.layout.rows = containerRows + 4;
 
-    console.log('Active tab keyy', this.activeTabKey);
     this.commonService.setTabIndexes(this.element.key, this.activeTabIndex);
     this.changeTabPolicy();
   }
@@ -854,7 +838,6 @@ export class TabsComponent implements AfterViewInit {
   changeTab(tab: any, index: number, cta = true) {
     //Setting timeout so that the close operation is done first
     setTimeout(() => {
-      console.log('Change tab triggereddd', tab);
       const containerElement = this.scrollableTabHeader.nativeElement;
 
       // Scroll to the right if the tab is beyond the visible range
@@ -897,17 +880,15 @@ export class TabsComponent implements AfterViewInit {
           '1240'
         ].layout.rows;
       this.element.layout.rows = containerRows + 4;
-      console.log('Active tab keyy', this.activeTabKey);
+      console.log('Active tab key', this.activeTabKey);
       this.commonService.setTabIndexes(this.element.key, this.activeTabIndex);
       this.changeTabPolicy();
 
       if (tab && !tab[1240]) {
         this.close();
-        console.log('calling close now');
         this.commonService.setChangetabHeight(tab.value);
       } else if (tab && tab[1240]) {
         this.close();
-        console.log('calling close now');
         this.commonService.setChangetabHeight(tab);
       }
 
@@ -1009,7 +990,6 @@ export class TabsComponent implements AfterViewInit {
     this.commonService.setMagicModeLoaderListener(true);
     this.backendService.write(apiData).subscribe(
       (result: any) => {
-        console.log('Field data created', result, type);
         if (result.data != undefined) {
           this.snackBar.openFromComponent(
             ToasterComponent,
@@ -1019,7 +999,6 @@ export class TabsComponent implements AfterViewInit {
               'Create'
             )
           );
-          console.log('Field saved data ', result.data[0].data);
           this.fieldData.push(result.data[0].data);
           this.addFieldViewForNewTab(result.data[0].data, type);
         } else if ('error' in result) {
@@ -1032,14 +1011,11 @@ export class TabsComponent implements AfterViewInit {
       },
       (err) => {
         this.commonService.setMagicModeLoaderListener(false);
-        console.log('Error in tab while adding fields: ', err);
       }
     );
   }
 
   addFieldViewForNewTab(field: FieldInterface, type: string) {
-    console.log('Field in add field view ', field);
-    console.log('Type in add field view ', type);
     const fieldViewData: { cta: object; '1240': object; theme?: object } = {
       cta: this.lastTabValue['1240']?.cta || this.lastTabValue.cta,
       '1240': {
@@ -1086,7 +1062,6 @@ export class TabsComponent implements AfterViewInit {
 
     this.backendService.write(fieldViewApiData).subscribe(
       (result) => {
-        console.log('Tab field added ', result);
         this.fieldViewData.push(result.data[0].data);
         this.tabIndex++;
         if (type == 'tab') {
@@ -1106,14 +1081,12 @@ export class TabsComponent implements AfterViewInit {
           };
           this.insertInViewMap(this.addFieldInViewMap);
         }
-        console.log('Tab index in add new Field views ', this.tabIndex);
         if (this.tabIndex < this.addTabAndContainer.length) {
           this.addFieldsForNewTab(this.addTabAndContainer[this.tabIndex]);
         }
       },
       (error) => {
         this.commonService.setMagicModeLoaderListener(false);
-        console.log('Error in tab while adding field view ', error);
       }
     );
   }
@@ -1130,11 +1103,8 @@ export class TabsComponent implements AfterViewInit {
     //     this.viewMap.footer[id] = obj;
     //   }
     // }
-    console.log('Obj in insert in view Map ', structuredClone(obj));
-    console.log('ViewMap inserted', structuredClone(this.viewMap));
-    console.log('Grid key in tab ', this.gridKey);
+
     insertIntoViewMap(this.viewMap['body'], this.gridFieldKey, obj, id);
-    console.log('ViewMap After insert into ', structuredClone(this.viewMap));
     //handle a case in if where the obj goes inside child
     // const data = {
     //   _id: '00000001',
@@ -1160,11 +1130,9 @@ export class TabsComponent implements AfterViewInit {
     };
     this.backendService.updateAPI(data).subscribe(
       (result: any) => {
-        console.log('result of update viewMap', result);
         this.gridsterPolicy[id] = newField;
         this.gridsterPolicy = structuredClone(this.gridsterPolicy);
         let floatingWindow = structuredClone(newField);
-        console.log('Floating Window', this.fieldViewData, this.fieldData);
         this.element.childs[id] = {
           '1240': this.fieldViewData[0].view['1240'],
           name: this.fieldData[0].name,
@@ -1177,7 +1145,6 @@ export class TabsComponent implements AfterViewInit {
         this.changeTab(newField, this.lastTabIndex, false);
         this.commonService.changePage(0);
         floatingWindow['fieldviews_id'] = this.fieldViewData[0]._id;
-        console.log('Sending data to floating window ', floatingWindow);
         this.commonService.handleSelect({
           field: floatingWindow as any,
           action: 'create',
@@ -1197,7 +1164,6 @@ export class TabsComponent implements AfterViewInit {
           ToasterComponent,
           showAPIStatus([], err.error.message)
         );
-        console.log('search error: ', err);
       }
     );
 
@@ -1245,7 +1211,6 @@ export class TabsComponent implements AfterViewInit {
   OnDragStart(item: any, itemComponent: any) {
     clearTimeout(this.resizeTimeout);
     this.resizeTimeout = setTimeout(() => {
-      console.log('Drag has started genuinely', item, itemComponent.el?.id);
       this.callUpdateTabApi = true;
     }, 200);
   }
@@ -1278,7 +1243,6 @@ export class TabsComponent implements AfterViewInit {
     let element = document.getElementById('hamburger');
 
     if (element) {
-      console.log('This is the gridstack', this.grid);
       setTimeout(() => {
         // Scroll to the active tab if it exists
         const activeElement = document.getElementById(
@@ -1395,15 +1359,11 @@ export class TabsComponent implements AfterViewInit {
           }
         });
 
-        console.log('These are changed items in tab', items);
         this.commonService.setMagicModeLoaderListener(true);
 
         let changedData: any = [];
         items.forEach((item: any, index: number) => {
-          console.log('This is change', item);
           if (this.magicModeEnabled) {
-            console.log('This is the input', item);
-
             let key = item.id || '';
 
             if (key !== '') {
@@ -1444,7 +1404,7 @@ export class TabsComponent implements AfterViewInit {
 
           this.backendService.updateAPI(fieldViewData).subscribe(
             (fieldViewResult: any) => {
-              console.log('!! response from updateAPI', fieldViewResult);
+              console.log('!! response from updateAPI');
               this.cloneTabs = structuredClone(this.element.childs);
 
               let keys = Object.keys(this.cloneTabs).sort((a, b) => {
@@ -1478,17 +1438,14 @@ export class TabsComponent implements AfterViewInit {
                   'Update'
                 )
               );
-
-              console.log('field updated', fieldViewResult);
             },
             (error: any) => {
-              console.log('!! error from updateAPI', error);
               this.commonService.setMagicModeLoaderListener(false);
               this.snackBar.openFromComponent(
                 ToasterComponent,
                 showAPIStatus([], error.error.message)
               );
-              console.log('error while updating', error);
+              console.log('error while updating');
             }
           );
         }
@@ -1500,15 +1457,9 @@ export class TabsComponent implements AfterViewInit {
     const containerElement = document.querySelector('.hamburgerOptions'); // Hamburger menu container
     const activeOption = document.getElementById(this.activeTabKey); // Find the highlighted tab in the menu
 
-    console.log('Active Tab Key:', this.activeTabKey);
-    console.log('Active Option Element:', activeOption);
-
     if (activeOption && containerElement) {
       const containerRect = containerElement.getBoundingClientRect();
       const optionRect = activeOption.getBoundingClientRect();
-
-      console.log('ContainerRect:', containerRect);
-      console.log('OptionRect:', optionRect);
 
       // Check if the highlighted option is out of view
       if (
@@ -1526,11 +1477,9 @@ export class TabsComponent implements AfterViewInit {
     }
   }
   handleClose() {
-    console.log('Calling close now');
     this.close();
   }
   close() {
-    console.log('close called in tabs');
     if (this.grid) {
       setTimeout(() => {
         this.grid.destroy(false); // Destroy the existing GridStack instance to reinitialize

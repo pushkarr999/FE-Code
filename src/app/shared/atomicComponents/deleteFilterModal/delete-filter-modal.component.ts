@@ -9,7 +9,7 @@ import { MAT_DIALOG_DATA, MatDialogRef } from '@angular/material/dialog';
 export class DeleteFilterModalComponent {
   constructor(
     public dialogRef: MatDialogRef<DeleteFilterModalComponent>,
-    @Inject(MAT_DIALOG_DATA) public data: any,
+    @Inject(MAT_DIALOG_DATA) public data: any
   ) {}
   // @Input() element!:any;
   modalType!: string;
@@ -31,8 +31,6 @@ export class DeleteFilterModalComponent {
   };
 
   ngOnInit() {
-    console.log('this.data', structuredClone(this.data));
-    console.log('this.datapart2', structuredClone(this.data));
     if (this.data.field && this.data.field == 'removeRelation') {
       this.removeRelation = true;
     }

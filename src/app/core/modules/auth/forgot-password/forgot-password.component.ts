@@ -18,7 +18,7 @@ export class ForgotPasswordComponent {
     private backendService: BackendService,
     private snackBar: MatSnackBar,
     private router: Router,
-    private commonService: CommonService,
+    private commonService: CommonService
   ) {}
 
   emailElement: any = {
@@ -57,34 +57,32 @@ export class ForgotPasswordComponent {
         email: emailElement.fValue,
         type: 'forgot',
       };
-      console.log('inside forgot password', emailElement, isEmailInvalid, data);
+
       this.backendService.sendLink(data).subscribe(
         (result: any) => {
           this.isLoading = false;
-          console.log('!! response from sendLink', result);
+
           this.commonService.setAuthDetail(data);
           this.snackBar.openFromComponent(
             ToasterComponent,
             showAPIStatus(
               result.data || [{ isSuccess: true }],
               result.body.message,
-              'mail',
-            ),
+              'mail'
+            )
           );
           this.router.navigateByUrl('/verifyMail');
         },
         (error: any) => {
           this.isLoading = false;
-          console.log('!! error from sendLink', error);
+
           this.snackBar.openFromComponent(
             ToasterComponent,
-            showAPIStatus([], error.error.message, 'mail'),
+            showAPIStatus([], error.error.message, 'mail')
           );
-        },
+        }
       );
     }
   }
-  onValueChanged(event: any, element: FieldInterface) {
-    console.log('Email changed ', event.target.value);
-  }
+  onValueChanged(event: any, element: FieldInterface) {}
 }

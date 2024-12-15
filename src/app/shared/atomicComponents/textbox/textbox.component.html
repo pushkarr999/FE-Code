@@ -55,7 +55,7 @@
           (element.visibility !== undefined &&
             element.visibility ==
               VISIBILITY_ENUM['LABEL_WITH_COLON_AND_VALUE']) ||
-            element.visibility == VISIBILITY_ENUM['LABEL']) &&
+          element.visibility == VISIBILITY_ENUM['LABEL']) &&
         element.help
       "
       [svgIcon]="'tooltip'"
@@ -102,7 +102,9 @@
       (input)="inputChanges($event)"
       [(ngModel)]="element.fValue"
       matInput
-      [disabled]="!element.canEdit || (magicModeEnabled && !inMagicModal ) || isEditable()"
+      [disabled]="
+        !element.canEdit || (magicModeEnabled && !inMagicModal) || isEditable()
+      "
       [placeholder]="
         element &&
         ((element[1240] &&

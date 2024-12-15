@@ -62,25 +62,15 @@ export class WidgetBuilderComponent
   constructor(
     private _backendService: BackendService,
     private commonService: CommonService,
-    private snackBar: MatSnackBar,
+    private snackBar: MatSnackBar
   ) {}
   ngOnChanges(changes: SimpleChanges): void {
-    console.log('Change triggered in widget builder ');
     this.loadData();
   }
   ngOnInit(): void {
-    console.log('This is the matchWIDGTE ');
-
-    console.log(
-      '$widgetBuilder Init This is the matchWIDGTE ',
-      this.widgetData,
-      this.widgetCardId,
-    );
-    console.log('');
     this.ctaListener = this.commonService
       .getCtaListener()
       .subscribe((ctaData: any) => {
-        console.log('CTA DATA ', ctaData);
         if (ctaData.cta) {
           if (ctaData.cta['click']?.type == 0) {
             this.ctaFunctionCaller(ctaData);
@@ -93,7 +83,7 @@ export class WidgetBuilderComponent
     this.widgetResizeListener = this.commonService
       .getWidgetResized()
       .subscribe((id: string) => {
-        console.log('$widgetBuilder resized ', this.widgetData, id);
+        console.log('$widgetBuilder resized ', id);
         if (id == this.widgetCardId) {
           // have to put widget id ( field Id of widget in chart field)
           if (this.widget) this.widget.resize();
@@ -122,21 +112,10 @@ export class WidgetBuilderComponent
     //     );
 
     //   });
-    console.log(
-      'widgetdata subscription value',
-      this.widgetDataSubscription,
-      this.apiSuccessCount,
-    );
   }
   loadData(): void {
     // this.isLoading = true;
     if (!isNotPresent(this.widgetOptions) && this.widgetTypeId != '00000003') {
-      console.log(
-        '%widgetCGECJ',
-        this.widgetOptions,
-        this.widgetTypeId,
-        structuredClone(this.isError),
-      );
       // this.isError = false;
       try {
         this.option = this.widgetOptions;
@@ -149,7 +128,6 @@ export class WidgetBuilderComponent
           this.isError = true;
           throw new Error('Widget options undefined');
         } else {
-          console.log('Setting widget options, isError is false');
           this.widget?.dispose();
 
           this.widget = echarts.init(this.widgetHTMLElement);
@@ -158,7 +136,6 @@ export class WidgetBuilderComponent
           this.isError = false;
         }
       } catch (error) {
-        console.log('EROR:', error, this.widgetOptions);
         this.isError = true;
         // this.isLoading=false
 
@@ -167,79 +144,12 @@ export class WidgetBuilderComponent
       }
     } else if (!isNotPresent(this.widgetOptions)) {
       this.isError = true;
-
-      console.log('$cardOptions ', this.widgetOptions);
     }
     // else{
     //   this.isError=true
     // }
 
     return;
-    if (this.widgetTypeId !== '00000003' && this.widgetTypeId !== '') {
-      try {
-        this.widget = echarts.init(this.widgetHTMLElement);
-        if ('options' in structuredClone(this.widgetData) == false) {
-          throw new Error('No widget options');
-        }
-        this.option = this.widgetData.options;
-        console.log(
-          '$widgetOptions ',
-          this.widgetCardId,
-          // widgetCardIdFromGV,
-          this.option,
-          !Array.isArray(this.option.series),
-        );
-        // this.isLoading=false
-        this.option = this.unstringifyFormatter(this.option);
-
-        // series object and series.data .lenght ==0 then throw error
-        // else setOption
-        // console.log("");
-
-        if (
-          typeof this.option.series == 'object' &&
-          (this.option?.series as any).data?.length == 0
-        ) {
-          // this.isLoading=false
-          throw new Error('Widget options undefined');
-        } else if ('options' in this.widgetData == false) {
-          throw new Error('No widget options');
-        } else {
-          this.widget.setOption(this.option);
-          // this.isLoading=false
-          console.log(
-            this.widgetData,
-            'Widget options set ',
-            this.option,
-            this.widget,
-            this.widget.setOption(this.option),
-          );
-        }
-        // if (
-        //   this.option &&
-        //   this.option?.series
-        // ){
-        //   this.widget.setOption(this.option);
-        // }else if((this.option?.series as any).data.length>0 ){
-        //   this.widget.setOption(this.option);
-        // }
-        // else {
-        //   throw new Error('Widget options undefined');
-        // }
-      } catch (error) {
-        console.log('EROR:', error);
-        this.isError = true;
-        // this.isLoading=false
-        console.log('Error: ', error);
-
-        console.log('EROR:', error);
-        // this.isLoading=false
-        // this.isError = true;
-      }
-      this.isLoading = false;
-    } else {
-      this.isLoading = false;
-    }
   }
   ngOnDestroy(): void {
     this.widgetResizeListener?.unsubscribe();
@@ -252,7 +162,6 @@ export class WidgetBuilderComponent
     if (element.cta) {
       if (element.cta['click'].detail?.url) {
         const functionName: string = element.cta['click'].detail?.url;
-        console.log('FUNCTION: ', functionName);
         switch (functionName) {
           case 'changeTimeRange':
             // this.fetchData(element);
@@ -264,13 +173,9 @@ export class WidgetBuilderComponent
 
   ngAfterViewInit(): void {
     this.widgetHTMLElement = document.getElementById(
-      'widget' + this.widgetCardId,
+      'widget' + this.widgetCardId
     ) as HTMLElement;
-    console.log(
-      'WidgetCard id in widget builder',
-      this.widgetCardId,
-      structuredClone(this.widgetOptions),
-    );
+
     setTimeout(() => {
       this.loadData();
     }, 500);

@@ -35,7 +35,7 @@ export class TextboxComponent implements ControlValueAccessor {
   @Input() element!: FieldInterface;
   @Input() magicModeEnabled!: boolean;
   @Input() tableInput!: any;
-@Input() inMagicModal:boolean =false;
+  @Input() inMagicModal: boolean = false;
   @Output() valueChange = new EventEmitter<any>();
 
   @ViewChild('labelContent') labelContent!: ElementRef;
@@ -49,11 +49,9 @@ export class TextboxComponent implements ControlValueAccessor {
 
   constructor(
     private commonService: CommonService,
-    private snackBar: MatSnackBar,
+    private snackBar: MatSnackBar
   ) {}
   ngOnInit() {
-    console.log('element in textbox', this.element, this.element.help);
-
     this.oldValue = structuredClone(this.element.fValue);
 
     //if this is a table textbox then deep copy the reference of row
@@ -91,21 +89,18 @@ export class TextboxComponent implements ControlValueAccessor {
 
   copyClicked(element: FieldInterface) {
     const textarea = document.createElement('textarea');
-    console.log('coping textarea', element.fValue, textarea.value);
     textarea.value = this.element.fValue;
     document.body.appendChild(textarea);
     textarea.select();
     document.execCommand('copy');
     document.body.removeChild(textarea);
 
-    console.log('copiedd');
-
     this.snackBar.openFromComponent(
       ToasterComponent,
       showAPIStatus(
         [{ isSuccess: true }],
-        element.name + ' copied to clipboard!!',
-      ),
+        element.name + ' copied to clipboard!!'
+      )
     );
   }
 

@@ -26,7 +26,7 @@ export class AuthTextboxComponent {
 
   constructor(
     private backendService: BackendService,
-    private commonService: CommonService,
+    private commonService: CommonService
   ) {}
 
   @Input() element: any = {
@@ -48,41 +48,31 @@ export class AuthTextboxComponent {
     // getting error if got pattern errors from api - reset password
     this.getPassErrorSubscription = this.commonService
       .getPassError()
-      .subscribe((error: any) => {
-        console.log(
-          'pass error from reset password',
-          error,
-          structuredClone(this.element),
-        );
-      });
+      .subscribe((error: any) => {});
     if (this.element.type == 'password') {
       this.hide = true;
     } else {
       this.hide = false;
     }
-    console.log('>>>', structuredClone(this.element));
 
     if (this.element.error && this.element.passType == 'change') {
-      console.log('first........');
       this.textboxFormField = new FormControl(
         { value: this.element.fValue, disabled: !this.element.canEdit },
-        [Validators.required, this.equalValidator.bind(this)],
+        [Validators.required, this.equalValidator.bind(this)]
       );
       this.textboxFormField.statusChanges.subscribe((status: any) => {
         this.element.status = status;
-        console.log('status..', status, this.newPassword);
       });
     } else if (this.element.error) {
       this.textboxFormField = new FormControl(
         { value: this.element.fValue, disabled: !this.element.canEdit },
-        [Validators.required, Validators.pattern(this.element.pattern)],
+        [Validators.required, Validators.pattern(this.element.pattern)]
       );
       // this.textboxFormField.markAsTouched()
 
       this.textboxFormField.statusChanges.subscribe((status: any) => {
         this.element.status = status;
         this.fieldStatus.emit(status);
-        console.log('status..', status, this.newPassword);
       });
     }
   }
@@ -96,7 +86,6 @@ export class AuthTextboxComponent {
   // }
 
   changeVisibility() {
-    console.log('$changeVisibility ', this.element, this.hide);
     if (this.element.canEdit) {
       this.hide = !this.hide;
     }
@@ -105,7 +94,6 @@ export class AuthTextboxComponent {
   equalValidator(control: AbstractControl): ValidationErrors | null {
     let valid = false;
     valid = control.value === this.newPassword;
-    console.log('IS VALID ', valid);
 
     return valid
       ? null
@@ -113,11 +101,10 @@ export class AuthTextboxComponent {
   }
 
   inputChanges(event: Event) {
-    console.log('INPUT CHANGED', event);
     this.input.emit(event);
   }
+
   valueChanges(event: Event) {
-    console.log('VALUE CHANGED', event);
     this.value.emit(event);
   }
 }

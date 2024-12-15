@@ -47,13 +47,12 @@ export class LoginComponent implements OnInit {
     private snackbar: MatSnackBar,
     private router: Router,
     private commonService: CommonService,
-    private snackBar: MatSnackBar,
+    private snackBar: MatSnackBar
   ) {}
   ngOnInit(): void {
     // this.callLoginApi();
   }
   onValueChanged(event: any, element: FieldInterface) {
-    console.log('check error..', event);
     // const regex = (event.target.value as string).match(EMAIL_PATTERN);
     // console.log('Email changed ', Validators.pattern());
   }
@@ -78,7 +77,7 @@ export class LoginComponent implements OnInit {
       password: this.passwordElement.fValue,
     };
     this.formSubmitted = true;
-    console.log('loginApi', loginApiInput, this.isEmailInvalid);
+
     if (
       loginApiInput.email != undefined &&
       loginApiInput.password != undefined &&
@@ -92,7 +91,7 @@ export class LoginComponent implements OnInit {
       this.backendService.login(loginApiInput).subscribe(
         (response: any) => {
           this.isLoading = false;
-          console.log('response ', response);
+
           // this.router
           //   .navigateByUrl('/loader', { skipLocationChange: true })
           //   .then(() => {
@@ -109,17 +108,17 @@ export class LoginComponent implements OnInit {
           //   }
           // });
           // console.log('org ', structuredClone(orgs));
-          console.log('uniqueOrgList: ', uniqueOrgList);
+
           if (uniqueOrgList.length == 1) {
             this.getToken(
               response.headers.get('emailLogin'),
               'emailLogin',
               uniqueOrgList[0].orgs_id,
-              uniqueOrgList[0].departments_id,
+              uniqueOrgList[0].departments_id
             );
           } else {
             this.commonService.setLoginToken(
-              response.headers.get('emailLogin'),
+              response.headers.get('emailLogin')
             );
             this.commonService.setRememberMe(this.rememberMeElement.fValue);
             this.commonService.setOrgList(uniqueOrgList);
@@ -130,18 +129,17 @@ export class LoginComponent implements OnInit {
             showAPIStatus(
               response.data || [{ isSuccess: true }],
               response.body.message,
-              'login',
-            ),
+              'login'
+            )
           );
         },
         (error) => {
-          console.log(error, 'arror');
           this.isLoading = false;
           this.snackbar.openFromComponent(
             ToasterComponent,
-            showAPIStatus([], error.error.message, 'login'),
+            showAPIStatus([], error.error.message, 'login')
           );
-        },
+        }
       );
     }
   }
@@ -150,7 +148,7 @@ export class LoginComponent implements OnInit {
     token: string,
     type: string,
     orgs_id: string,
-    departments_id: string,
+    departments_id: string
   ) {
     const tokenData = {
       token: token,
@@ -162,7 +160,6 @@ export class LoginComponent implements OnInit {
       (getTokenResult: any) => {
         this.commonService.setOrgList([]);
 
-        console.log('!! getTokenResult', getTokenResult);
         // console.log('!! rememberMe', this.rememberMeElement.fValue);
         const accessToken = getTokenResult.headers.get('access-token');
         const refreshToken = getTokenResult.headers.get('refresh-token');
@@ -198,12 +195,11 @@ export class LoginComponent implements OnInit {
           });
       },
       (error: any) => {
-        console.log(error, 'arror2');
         this.snackBar.openFromComponent(
           ToasterComponent,
-          showAPIStatus([], error.error.message, 'login'),
+          showAPIStatus([], error.error.message, 'login')
         );
-      },
+      }
     );
   }
 }

@@ -20,7 +20,7 @@ export class CodeEditorComponent implements AfterViewInit {
   constructor(
     private commonService: CommonService,
     public dialogRef: MatDialogRef<CodeEditorComponent>,
-    @Inject(MAT_DIALOG_DATA) public data: any,
+    @Inject(MAT_DIALOG_DATA) public data: any
   ) {}
   @ViewChild('editor') private editor!: ElementRef<HTMLElement>;
   @Input() inputValue!: any;
@@ -31,28 +31,18 @@ export class CodeEditorComponent implements AfterViewInit {
   // editorValue: any;
 
   ngOnInit() {
-    console.log(
-      'code editor initiated',
-      structuredClone(this.inputValue),
-      typeof this.inputValue,
-      this.data,
-    );
     this.magicModeEnabled = this.commonService.getMagicMode();
     // this.inputValue = '{height:"2rem", width: "2rem",}'
     this.type = this.data.aceType;
     if (typeof this.inputValue == 'string') {
-      console.log('parsing code');
-
       this.inputValue = JSON.parse(this.inputValue);
     }
-    console.log('is stringified?', this.inputValue);
     if (this.type == 'json') {
       this.inputValue = JSON.stringify(this.inputValue, null, 2);
     } else {
       this.inputValue = this.convertObjectToCssString(this.inputValue);
     }
     // this.inputValue = JSON.stringify(this.inputValue, null, 3);
-    console.log('is stringified?', this.inputValue);
   }
   convertObjectToCssString(cssObject: { [key: string]: string }): string {
     const cssRules = Object.entries(cssObject)
@@ -69,7 +59,7 @@ export class CodeEditorComponent implements AfterViewInit {
     }, 100);
     ace.config.set(
       'basePath',
-      'https://unpkg.com/ace-builds@1.4.12/src-noconflict',
+      'https://unpkg.com/ace-builds@1.4.12/src-noconflict'
     );
 
     // content to be shown in code editor
@@ -81,11 +71,6 @@ export class CodeEditorComponent implements AfterViewInit {
     } else if (!this.magicModeEnabled) {
       this.aceEditor.setTheme('ace/theme/chrome');
     }
-    console.log(
-      'data received from aceType',
-      'ace/mode/' + this.type,
-      this.type,
-    );
 
     this.aceEditor.session.setMode('ace/mode/' + this.type);
 

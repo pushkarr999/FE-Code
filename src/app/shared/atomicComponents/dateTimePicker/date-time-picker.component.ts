@@ -74,36 +74,22 @@ export class DateTimePickerComponent implements ControlValueAccessor {
   selectedTime: any;
 
   ngOnInit() {
-    console.log('initiallll', this.element);
     let dateIntermediate: any;
     if (!this.element?.fValue || this.element?.fValue == null) {
       this.formattedDateTime = '';
-      console.log('Updated elementdtb', structuredClone(this.element));
     } else if (Math.abs(this.element.fValue) <= 86401) {
       //valrep switch from time to date
       dateIntermediate = new Date().setHours(0, 0, 0, 0);
     } else {
-      console.log(
-        'Form value global add record Updated elementdtbbb',
-        structuredClone(this.element),
-        'typeof fValue',
-        typeof this.element.fValue,
-      );
       if (typeof this.element.fValue === 'string') {
         this.dateTimeInput = formatStrDateandTime(this.element.fValue);
       } else {
         dateIntermediate = this.epochToUtc(this.element.fValue);
         this.dateTimeInput = this.utcToLocal(structuredClone(dateIntermediate));
       }
-      console.log(
-        'Form value global add record datetimeinput ',
-        this.dateTimeInput,
-      );
+
       this.formattedDateTime = this.formatDateTime(this.dateTimeInput);
-      console.log(
-        'Form value global add record formattedDateTime ',
-        this.formattedDateTime,
-      );
+
       // setTimeout(() => {
       //   this.valueChanged(this.formattedDateTime);
       // }, 100);
@@ -119,13 +105,11 @@ export class DateTimePickerComponent implements ControlValueAccessor {
         let [day, month, year] = datePart.split('/').map(Number);
         let [time, period] = timePart.split(' ');
         let [hours, minutes, seconds] = time.split(':').map(Number);
-        console.log('inputt oninit', this.timeElement.fValue);
         if (period.toUpperCase() == 'PM' && hours < 12) hours = +hours + 12;
         else if (period.toUpperCase() === 'AM' && hours == 12) hours = 0;
         this.timeElement.fValue = hours * 3600 + minutes * 60 + +seconds;
       }
     }
-    console.log('Updated elementdt:', structuredClone(this.element));
   }
 
   openMatMenu() {
@@ -136,19 +120,10 @@ export class DateTimePickerComponent implements ControlValueAccessor {
       const [date, time] = this.formattedDateTime.split(', ');
       const [timePart, meridian] = time.split(' ');
       let [hours, minutes, seconds]: any = timePart.split(':');
-      console.log(hours, minutes, seconds, 'no dates timechecking');
 
       if (meridian.toUpperCase() == 'PM' && hours < 12) hours = +hours + 12;
       else if (meridian.toUpperCase() === 'AM' && hours == 12) hours = 0;
       this.timeElement.fValue = hours * 3600 + minutes * 60 + +seconds;
-      console.log(
-        'inputt mat menu',
-        this.timeElement.fValue,
-        hours,
-        minutes,
-        seconds,
-        meridian,
-      );
     } else if (
       this.formattedDateTime == 'Invalid Date' ||
       this.formattedDateTime == undefined
@@ -176,7 +151,6 @@ export class DateTimePickerComponent implements ControlValueAccessor {
         this.dateTimePicker == null ||
         this.dateTimePicker == undefined
       ) {
-        console.log('Invalidtime selected');
         event.stopPropagation();
         error = true;
         errorMsg = 'Invalid DateTime';
@@ -196,12 +170,7 @@ export class DateTimePickerComponent implements ControlValueAccessor {
           this.selectedTime = this.timePickerData.getSelectedTime();
           let a: any = this.updateTime(this.dateTimePicker, this.selectedTime);
           this.dateTimePicker = a;
-          console.log(
-            'Selected time from time picker:',
-            this.selectedTime,
-            this.dateTimePicker,
-            a,
-          );
+
           // You can now use the selected time as needed
         } else {
           console.log('Timepicker component not found');
@@ -216,12 +185,7 @@ export class DateTimePickerComponent implements ControlValueAccessor {
         // this.element.fValue = this.localToUtc(
         //   structuredClone(this.dateTimeInput)
         // );
-        console.log(
-          'updating fvalue',
-          this.element.fValue,
-          this.dateTimeInput,
-          this.dateTimePicker,
-        );
+
         this.valueChanged(this.formattedDateTime);
       }
     } else {
@@ -241,12 +205,9 @@ export class DateTimePickerComponent implements ControlValueAccessor {
       } else {
         this.dateTimeInput = new Date(epochToUtc(this.element.fValue));
       }
-      console.log(
-        'Form value global add record write value datetimeinput ',
-        this.dateTimeInput,
-      );
+
       this.formattedDateTime = structuredClone(
-        this.formatDateTime(this.dateTimeInput),
+        this.formatDateTime(this.dateTimeInput)
       );
     } else {
       this.formattedDateTime = '';
@@ -258,7 +219,6 @@ export class DateTimePickerComponent implements ControlValueAccessor {
   };
 
   inputChanges(event: any) {
-    console.log('inputchanges', event, event?.target?.value);
     this.valueChanged(event?.target?.value);
     let date = event?.target?.value;
 
@@ -267,13 +227,11 @@ export class DateTimePickerComponent implements ControlValueAccessor {
       // /^(\d{2})\/(\d{2})\/(\d{4}), (0[1-9]|1[0-2]):(0[0-9]|[1-5][0-9]):(0[0-9]|[1-5][0-9]) ([Aa][Mm]|[Pp][Mm])$/;
       /^([0-2][1-9]|3[01])\/(0[1-9]|1[0-2])\/(\d{4}), (0[1-9]|1[0-2]):(0[0-9]|[1-5][0-9]):(0[0-9]|[1-5][0-9]) ([Aa][Mm]|[Pp][Mm])$/;
 
-    console.log('emptydate', date, date.length == 0);
     if (date.length == 0) {
       this.validatedDate = true;
       this.dateTimeInput = null;
       this.dateTimePicker = null;
       this.timeElement.fValue = null;
-      console.log('inside emptydate');
     } else if (
       date.length == expectedLength &&
       formatRegex.test(date) &&
@@ -293,27 +251,13 @@ export class DateTimePickerComponent implements ControlValueAccessor {
       }
       let localDate = new Date(year, month - 1, day, hours, minutes, seconds);
       const timezoneOffset = localDate.getTimezoneOffset(); // in minutes
-      console.log(
-        'finaldate',
-        localDate,
-        datePart,
-        timePart,
-        this.element.fValue,
-      );
+
       localDate = new Date(localDate.getTime() + timezoneOffset);
       this.dateTimeInput = localDate;
       if (period.toUpperCase() == 'PM' && hours < 12) hours = +hours + 12;
       else if (period.toUpperCase() === 'AM' && hours == 12) hours = 0;
 
       this.timeElement.fValue = hours * 3600 + minutes * 60 + +seconds;
-      console.log(
-        'inputt changes',
-        this.timeElement.fValue,
-        hours,
-        minutes,
-        seconds,
-        period,
-      );
     } else {
       this.validatedDate = false;
     }
@@ -357,7 +301,7 @@ export class DateTimePickerComponent implements ControlValueAccessor {
     };
 
     let formattedDate = new Intl.DateTimeFormat('en-GB', options).format(
-      validDate,
+      validDate
     );
 
     // Replace comma with hyphen (leave AM/PM as uppercase)
@@ -374,14 +318,13 @@ export class DateTimePickerComponent implements ControlValueAccessor {
       minutes: string;
       seconds: string;
       meridian: string;
-    },
+    }
   ): Date | null {
     if (!dateObj) {
       console.log('Invalid date object');
       return null;
     }
 
-    console.log('updateobj', timeInput, dateObj);
     const { hours, minutes, seconds, meridian } = timeInput;
 
     // Convert the hours to a 24-hour format based on the meridian (AM/PM)
@@ -404,7 +347,7 @@ export class DateTimePickerComponent implements ControlValueAccessor {
       day,
       hours24,
       parseInt(minutes, 10),
-      parseInt(seconds, 10),
+      parseInt(seconds, 10)
     );
 
     return updatedDate;

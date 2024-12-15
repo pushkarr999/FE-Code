@@ -210,8 +210,6 @@ export class DetailViewComponent implements OnInit, OnDestroy {
   applyAffecteeSubscription!: Subscription;
   reCalculateContainerLayoutSubscription!: Subscription;
   sendMsg() {
-    console.log('RECEIVED MSG send');
-
     this.socketService.sendMessage(
       this.resourceId,
       this.resourceId,
@@ -219,8 +217,6 @@ export class DetailViewComponent implements OnInit, OnDestroy {
     );
   }
   ngOnInit(): void {
-    console.log('Detail View is not init ', this.commonService.getDbConfig());
-
     //clear viewmap hashmap
     this.otherViewMapsMappedAgainstFieldId = {};
 
@@ -245,7 +241,6 @@ export class DetailViewComponent implements OnInit, OnDestroy {
       .subscribe((data) => {
         this.viewMap = this.commonService.getViewDetails().viewMap;
         this.viewMapId = this.commonService.getViewDetails().viewMapId;
-        console.log('get page listener ', data, this.viewMapTypes);
         // this.getViewMap(this.viewMapType);
         if (this.viewMapTypes.length > 0) {
           this.getViewMap(this.viewMapTypes[0]._id, true, false);
@@ -267,7 +262,6 @@ export class DetailViewComponent implements OnInit, OnDestroy {
     this.commonViewMapSubscription = this.commonService
       .getCommonViewMapSubscription()
       .subscribe((data: any) => {
-        console.log('calling viewMapSubscription ', data);
         if (data.hasOwnProperty('isCommon')) {
           if (this.viewMapTypes == undefined) {
             this.viewMapTypes.push([]);
@@ -293,7 +287,6 @@ export class DetailViewComponent implements OnInit, OnDestroy {
         this.resourceType = params['resourceType'];
       }
       if (params['resourceId'] != undefined) {
-        console.log(' $this.resourceId ', this.resourceId);
         if (this.resourceId) {
           this.socketService.leaveRoom(
             this.collection + this.resourceId,
@@ -363,7 +356,6 @@ export class DetailViewComponent implements OnInit, OnDestroy {
         }
       }
       const navbarPolicy = this.commonService.getNavbarPolicy();
-      console.log('Nav bar policy in detail view', navbarPolicy);
       if (!!navbarPolicy && !!navbarPolicy['body']) {
         const navbarPolicyBody = navbarPolicy['body'];
         Object.keys(navbarPolicyBody).forEach((navPolicyBody) => {
@@ -396,11 +388,7 @@ export class DetailViewComponent implements OnInit, OnDestroy {
             JSON.stringify(currentDataArray) !=
             JSON.stringify(this.viewMapDataArray)
           ) {
-            console.log(
-              'trgigger getViewMap',
-              currentDataArray,
-              this.viewMapDataArray
-            );
+            console.log('trigger getViewMap');
             this.viewMapDataArray = currentDataArray;
             if (this.resourceId == undefined) {
               this.getViewMap(data[0]._id, true);
@@ -409,17 +397,11 @@ export class DetailViewComponent implements OnInit, OnDestroy {
               }
               if (data.length == 1 && this.collection != 'workflows') {
                 // !DOING THIS FOR TIMEBEING
-                console.log('Setting noviewmapfound');
 
                 this.noViewMapFound = true;
               }
             }
           } else {
-            console.log(
-              'trgigger getViewMap in else',
-              currentDataArray,
-              this.viewMapDataArray
-            );
           }
         }
       });
@@ -427,7 +409,6 @@ export class DetailViewComponent implements OnInit, OnDestroy {
     this.magicListener = this.commonService
       .getMagicModeToggle()
       .subscribe((element: { [key: string]: string | boolean }) => {
-        console.log('Got to magic mode', element);
         if (typeof element['isMagicEnabled'] == 'boolean') {
           this.isMagicModeEnabled = element['isMagicEnabled'];
         }
@@ -435,11 +416,6 @@ export class DetailViewComponent implements OnInit, OnDestroy {
   }
 
   ngOnDestroy() {
-    console.log(
-      'Widgets viewmap per card in common while destroying detail view',
-      this.widgetsViewMapPerCardInCommon
-    );
-
     this.commonService.setOtherViewMaps({});
 
     for (let obj in this.widgetsViewMapPerCardInCommon) {
@@ -459,9 +435,7 @@ export class DetailViewComponent implements OnInit, OnDestroy {
     if (this.pageListener) this.pageListener.unsubscribe();
 
     if (this.magicListener) this.magicListener.unsubscribe();
-    console.log('trgigger getViewMap destory before');
     if (this.getTriggerGetViewMapSubscription) {
-      console.log('trgigger getViewMap destory after');
       this.getTriggerGetViewMapSubscription.unsubscribe();
       this.commonService.setTriggerGetViewMap([]);
     }
@@ -559,7 +533,6 @@ export class DetailViewComponent implements OnInit, OnDestroy {
     ) {
       data['type'] = type;
     }
-    console.log('isMagicModeEnabled ', this.isMagicModeEnabled);
 
     //this loader should only be there in user mode
     if (!this.isMagicModeEnabled) {
@@ -576,7 +549,6 @@ export class DetailViewComponent implements OnInit, OnDestroy {
         this.noViewMapFound = false;
       },
       (error) => {
-        console.log('!! error from read', error);
         this.isLoading = false;
         this.isBodyLoading = false;
         this.noViewMapFound = true;
@@ -590,7 +562,6 @@ export class DetailViewComponent implements OnInit, OnDestroy {
     isGeneric?: boolean,
     element?: FieldInterface
   ): void {
-    console.log('!! response from getViewMap', result);
     this.isLoading = false;
     let completeViewMap!: any;
     // = result.data[0];
@@ -611,7 +582,6 @@ export class DetailViewComponent implements OnInit, OnDestroy {
     });
 
     //! commenting this for now need to come with better logic this is interfering in magic Mode.
-    console.log('Number of detail view map ', numberOfDetailViewMaps);
     if (
       !this.isMagicModeEnabled &&
       this.collection != 'workflows' &&
@@ -625,8 +595,6 @@ export class DetailViewComponent implements OnInit, OnDestroy {
 
     result.result.viewmaps.forEach((data: any) => {
       //include only common viewMaps and in case of workflows include viewMap with resourceId 00000000
-
-      console.log('$complete VIewmap ', data);
       if (
         data.vType !== '00000000' &&
         data.viewType == 2 &&
@@ -643,7 +611,6 @@ export class DetailViewComponent implements OnInit, OnDestroy {
         (data.resourceId == undefined ||
           (data.resourceId && data.resourceId == '00000000'))
       ) {
-        console.log('$complete VIewmap ', data);
         // completeViewMap = data;
 
         this.viewMapTypes[0] = { _id: '00000000' };
@@ -668,7 +635,6 @@ export class DetailViewComponent implements OnInit, OnDestroy {
         this.otherViewMaps.push(data);
       }
     });
-    console.log('These are other viewMaps ', this.otherViewMaps);
 
     if (completeViewMap != undefined) {
       if (this.widgetViewMaps.length > 0) {
@@ -706,7 +672,6 @@ export class DetailViewComponent implements OnInit, OnDestroy {
         });
       }
 
-      console.log('$complete VIewmap ', completeViewMap);
       this.commonService.setCompleteViewMap(completeViewMap);
       this.viewMap = structuredClone(completeViewMap.view);
       this.commonService.setViewDetails(this.viewMap, this.viewMapId);
@@ -732,13 +697,11 @@ export class DetailViewComponent implements OnInit, OnDestroy {
       this.getViewData(query, projection, fieldviews_id, isGeneric, element);
     }
     if (fetchGenericViewMap) {
-      console.log('Fetching generic view map');
       this.getGenericViewMap(genericData, element);
     }
   }
 
   getGenericViewMap(type?: string, element?: FieldInterface) {
-    console.log('$getting generic view map', type);
     const userCredentials = this.commonService.getUserCredentials();
     const data = {
       orgs_id: userCredentials.orgId,
@@ -832,11 +795,6 @@ export class DetailViewComponent implements OnInit, OnDestroy {
     isGeneric?: boolean,
     element?: FieldInterface
   ) {
-    console.log(
-      '$getting generic view map',
-      isGeneric,
-      structuredClone(element)
-    );
     let newFieldFormat = newGETFormat(projection, '', [], query, '', '', '');
     const userCredentials = this.commonService.getUserCredentials();
     const readSource = isNotPresent(element?.readSource)
@@ -859,14 +817,6 @@ export class DetailViewComponent implements OnInit, OnDestroy {
     }
     this.backendService.readv4(data).subscribe(
       (result: any) => {
-        console.log(
-          '!! result of getViewData()',
-          this.genericViewMap,
-          this.viewMap,
-          isGeneric,
-          result,
-          data
-        );
         this.isLoading = false;
         if (this.resourceId === 'addResource') {
           const selectedElementData =
@@ -960,10 +910,7 @@ export class DetailViewComponent implements OnInit, OnDestroy {
           //   result.result.data
           // );
         }
-        console.log(
-          'New gridster after footer',
-          structuredClone(this.gridsterPolicy)
-        );
+
         if (isGeneric) {
           if (this.resourceId == 'addRecord') {
             const navbarPolicyBody =
@@ -973,13 +920,6 @@ export class DetailViewComponent implements OnInit, OnDestroy {
             // this.genericdata['name'] = 'Add ' + field.name;
             // this.genericdata['name'] = 'Add Record';
             // this.genericdata['name'] = 'Add Record ';
-
-            console.log(
-              'NAVIGATION KEY: ',
-              field,
-              this.resourceId,
-              this.genericdata
-            );
           }
           this.makeGenericPolicy();
           this.commonService.emitGenericGridster(this.genericGridsterPolicy);
@@ -991,25 +931,16 @@ export class DetailViewComponent implements OnInit, OnDestroy {
             this.commonService.setMagicModeLoaderListener(false);
           }
         } else {
-          console.log('$IS GENERIC ', isGeneric, this.viewMap);
           this.makePolicy();
           this.commonService.emitGridster(this.gridsterPolicy);
           this.isBodyLoading = false;
 
           this.commonService.setMagicModeLoaderListener(false);
         }
-        console.log('ADDINGAFECTE');
         addAffectee(this.commonService);
-        console.log(
-          'Detail view gridsterPolicy ',
-          this.gridsterPolicy,
-          ' generic policy ',
-          this.genericGridsterPolicy
-        );
+
         //!THIS IS NOW FOR WIDGETS AND CANVAS
         if (isGeneric) {
-          console.log('This is the generic');
-
           //! ASSUMING WIDGET TYPE 109
           this.widgetFieldsInCommon = result.result.fields.filter(
             (obj: any) => obj.fType == 109
@@ -1017,11 +948,6 @@ export class DetailViewComponent implements OnInit, OnDestroy {
 
           this.widgetCardFieldsInCommon = result.result.fields.filter(
             (obj: any) => obj.fType == 15
-          );
-          console.log(
-            '$widget Fields ',
-            this.widgetFieldsInCommon,
-            this.widgetCardFieldsInCommon
           );
 
           //!THIS SHOULD BE OPTIMIZED LATER
@@ -1068,12 +994,6 @@ export class DetailViewComponent implements OnInit, OnDestroy {
 
           //construct viewMap of widgets according to data
           viewMapIds.forEach((widgetCardId: any, index: number) => {
-            console.log(
-              'These are the widget card fields',
-              widgetCardId,
-              this.widgetCardFieldsInCommon
-            );
-
             let widgetCardField = this.widgetCardFieldsInCommon.filter(
               (obj: any) => obj._id == widgetCardId
             )[0];
@@ -1086,13 +1006,6 @@ export class DetailViewComponent implements OnInit, OnDestroy {
             ].filter((obj: any) => obj._id == widgetCardWidgetId)[0];
 
             this.widgetDataPerIdInCommon[widgetCardId] = widgetData;
-
-            console.log(
-              'These are the viewmaps',
-              result.result.fieldView,
-              widgetInsideFields,
-              widgetCardViewMap.view.header
-            );
 
             makeGridsterPolicy(
               widgetCardViewMap.view.header,
@@ -1108,12 +1021,6 @@ export class DetailViewComponent implements OnInit, OnDestroy {
             );
           });
 
-          console.log(
-            'These are the viewmaps',
-            this.widgetDataPerIdInCommon,
-            this.widgetsViewMapPerCardInCommon
-          );
-
           this.commonService.setWidgetData(this.widgetDataPerIdInCommon);
           //You can now view at least the title and other things of widget card, everything apart from data(actual widget)
           // this.commonService.setWidgetPolicies(
@@ -1121,8 +1028,6 @@ export class DetailViewComponent implements OnInit, OnDestroy {
           // );
           this.widgetReadInCommon(result.result.data);
         } else {
-          console.log('This is the generic');
-
           //! ASSUMING WIDGET TYPE 109
           this.widgetFieldsInType = result.result.fields.filter(
             (obj: any) => obj.fType == 109
@@ -1131,30 +1036,18 @@ export class DetailViewComponent implements OnInit, OnDestroy {
           this.widgetCardFieldsInType = result.result.fields.filter(
             (obj: any) => obj.fType == 15
           );
-          console.log(
-            '$widget Fields ',
-            this.widgetFieldsInType,
-            this.widgetCardFieldsInType
-          );
 
           //!THIS SHOULD BE OPTIMIZED LATER
 
           if (this.canvasKeysInType && this.canvasKeysInType.length > 0) {
             let canvasChilds: any = {};
             for (let key of this.canvasKeysInType) {
-              console.log('These are the canvas keys in type', key);
               let individualCanvasChilds = this.getCanvasChilds(
                 this.gridsterPolicy['body'],
                 key
               );
               canvasChilds = { ...canvasChilds, ...individualCanvasChilds };
             }
-
-            console.log(
-              'These are the canvas keys in type',
-              canvasChilds,
-              this.gridsterPolicy['body']
-            );
 
             //get all widget cards and save their viewMap
             let canvasChildKeys = Object.keys(canvasChilds || {});
@@ -1205,20 +1098,12 @@ export class DetailViewComponent implements OnInit, OnDestroy {
               canvasData.forEach((data: any) => {
                 if (data._id == widgetCardWidgetId) {
                   widgetData = structuredClone(data);
-                  console.log('These are the widget card fields', widgetData);
                 }
               });
             });
 
             this.widgetDataPerIdInType[widgetCardId] =
               structuredClone(widgetData);
-
-            console.log(
-              'These are the viewmaps',
-              result.result.fieldView,
-              widgetInsideFields,
-              widgetCardViewMap.view.header
-            );
 
             makeGridsterPolicy(
               widgetCardViewMap.view.header,
@@ -1234,11 +1119,6 @@ export class DetailViewComponent implements OnInit, OnDestroy {
             );
           });
           // this.isBodyLoading = false;
-          console.log(
-            'These are the viewmaps',
-            this.widgetDataPerIdInType,
-            this.widgetsViewMapPerCardInType
-          );
 
           this.commonService.setWidgetData(this.widgetDataPerIdInType);
           //You can now view at least the title and other things of widget card, everything apart from data(actual widget)
@@ -1249,7 +1129,7 @@ export class DetailViewComponent implements OnInit, OnDestroy {
         }
       },
       (error) => {
-        console.log('!! error from read', error);
+        console.log('!! error from read');
         this.commonService.setMagicModeLoaderListener(false);
         this.isBodyLoading = false;
         this.isLoading = false;
@@ -1264,11 +1144,9 @@ export class DetailViewComponent implements OnInit, OnDestroy {
       const [fieldKeys, fieldViewIDs, tableKeys, tableViewIDs, canvasKeys] =
         getKeysFromViewMap(widgetCardViewMap.view, {}, []);
       let fieldKeyInCurrentViewMap = Object.keys(fieldKeys);
-      console.log('This is widget read in type');
 
       this.widgetFieldsInType.forEach((field: any) => {
         if (fieldKeyInCurrentViewMap.includes(field.key)) {
-          console.log('This is the viewMap', field);
           let widgetValueInField = widgetCard.value;
           if (Array.isArray(widgetValueInField)) {
             widgetValueInField = widgetValueInField[0];
@@ -1285,12 +1163,7 @@ export class DetailViewComponent implements OnInit, OnDestroy {
           });
 
           let matchingWidget = matchingWidgetInData;
-          console.log(
-            'This is the value',
-            matchingWidget,
-            widgetValueInField,
-            matchingWidgetInData
-          );
+
           const userCredentials = this.commonService.getUserCredentials();
           const readData: any = {
             orgs_id: userCredentials.orgId,
@@ -1312,7 +1185,6 @@ export class DetailViewComponent implements OnInit, OnDestroy {
           readData.fields[
             'query'
           ] = `parameters in ${parameter} and timeRange eq ${matchingWidget?.timeRange} and resourceId in ${resourceId} and source eq '${matchingWidget?.source}' and mathOperation eq '${matchingWidget?.mathOperation}'`;
-          console.log('Second Read Mock Payload', readData, matchingWidget);
 
           this.backendService.readWidget(readData).subscribe((read) => {
             let options = matchingWidget.options;
@@ -1324,7 +1196,6 @@ export class DetailViewComponent implements OnInit, OnDestroy {
             );
             this.isBodyLoading = false;
             this.commonService.setWidgetDataListener(widgetCard._id);
-            console.log('This is output of mock second read', read, options);
           });
         }
       });
@@ -1332,13 +1203,6 @@ export class DetailViewComponent implements OnInit, OnDestroy {
   }
 
   widgetReadInCommon(data: any) {
-    console.log(
-      'These are the viewMap ID',
-      data,
-      this.widgetCardFieldsInCommon,
-      this.widgetFieldsInCommon
-    );
-
     this.widgetCardFieldsInCommon.forEach((widgetCard: any) => {
       //Get the keys of current viewMap and match the fields received in second API (can there be duplicate keys?)
       let widgetCardViewMap =
@@ -1346,14 +1210,10 @@ export class DetailViewComponent implements OnInit, OnDestroy {
       const [fieldKeys, fieldViewIDs, tableKeys, tableViewIDs, canvasKeys] =
         getKeysFromViewMap(widgetCardViewMap?.view, {}, []);
       let fieldKeyInCurrentViewMap = Object.keys(fieldKeys);
-      // console.log(
-      //   'Mocking Second Read',
-      //   this.widgetFields,
-      //   fieldKeyInCurrentViewMap
-      // );
+
       this.widgetFieldsInCommon.forEach((field: any) => {
         if (fieldKeyInCurrentViewMap.includes(field.key)) {
-          console.log('This is the viewMap', field);
+          console.log('This is the viewMap');
           let widgetValueInField = widgetCard.value;
           //we will now find widget data received in API 2 corresponding to the widget with given key/id and present in current viewMap
           let matchingWidgetInData: any = [];
@@ -1363,12 +1223,7 @@ export class DetailViewComponent implements OnInit, OnDestroy {
             );
           });
           let matchingWidget = matchingWidgetInData[0];
-          console.log(
-            'This is the value',
-            matchingWidget,
-            widgetValueInField,
-            matchingWidgetInData
-          );
+
           const userCredentials = this.commonService.getUserCredentials();
           const readData: any = {
             orgs_id: userCredentials.orgId,
@@ -1390,7 +1245,6 @@ export class DetailViewComponent implements OnInit, OnDestroy {
           readData.fields[
             'query'
           ] = `parameters in ${parameter} and timeRange eq ${matchingWidget?.timeRange} and resourceId in ${resourceId} and source eq '${matchingWidget?.source}' and mathOperation eq '${matchingWidget?.mathOperation}'`;
-          console.log('Second Read Mock Payload', readData, matchingWidget);
 
           this.backendService.readWidget(readData).subscribe((read) => {
             let options = matchingWidget.options;
@@ -1402,7 +1256,6 @@ export class DetailViewComponent implements OnInit, OnDestroy {
             );
             this.isBodyLoading = false;
             this.commonService.setWidgetDataListener(widgetCard._id);
-            console.log('This is output of mock second read', read, options);
           });
         }
       });
@@ -1482,8 +1335,6 @@ export class DetailViewComponent implements OnInit, OnDestroy {
       );
       const maxHeight = Math.max(output.maxHeight[0], output.maxHeight[1]);
       containerObject['1240'].layout.rows = Math.ceil(maxHeight * 1.5) + 5;
-
-      console.log('This is the container object', containerObject);
     });
 
     // this.isBodyLoading = false;
@@ -1590,8 +1441,6 @@ export class DetailViewComponent implements OnInit, OnDestroy {
       const maxHeight = Math.max(output.maxHeight[0], output.maxHeight[1]);
       containerObject['1240'].layout.rows = Math.ceil(maxHeight * 1.5) + 3;
 
-      console.log('This is the container object', containerObject);
-
       this.genericContainerHeight = maxHeight * 1.5 * 16 + 48;
     });
   }
@@ -1601,16 +1450,12 @@ export class DetailViewComponent implements OnInit, OnDestroy {
       let updateFields: any = {};
 
       let formValues = this.commonService.getGlobalFormValue();
-      console.log('Form value global add record ', structuredClone(formValues));
       const differingValue = getNewValuesForDifferingKeys(
         formValues.oldValue,
         formValues.newValue,
         false
       );
-      console.log(
-        'Form value global add record differing value ',
-        structuredClone(differingValue)
-      );
+
       let keys = Object.keys(differingValue);
       let matchingFields = this.findMatchingFields(
         this.genericGridsterPolicy['body'],
@@ -1622,16 +1467,13 @@ export class DetailViewComponent implements OnInit, OnDestroy {
         );
       }
       let errorMsg = FAILURE;
-      console.log('Keys length ', keys, 'match fields ', matchingFields);
       const diffKeys = Object.keys(differingValue);
       // if (keys.length > 0) {
       for (let key of diffKeys) {
-        console.log('Keys length in loop ', key);
         // let unflattenObj = unflattenObject(differingValue[key]);
         // console.log
         // updateFields = deepMerge(unflattenObj, updateFields);
         const foundField = matchingFields.find((item: any) => item[key]);
-        console.log('Keys length Found field ', foundField);
         if (foundField) {
           let policyItem = foundField[key];
           errorMsg = fieldValidationAccordingToValueType(
@@ -1658,7 +1500,6 @@ export class DetailViewComponent implements OnInit, OnDestroy {
         };
 
         if (Object.keys(differingValue).length > 0) {
-          console.log('updated data in global save', updateData);
           this.isBodyLoading = true;
           this.backendService.write(updateData).subscribe(
             (result: any) => {
@@ -1688,7 +1529,6 @@ export class DetailViewComponent implements OnInit, OnDestroy {
               }
             },
             (error) => {
-              console.log('!! error from updateAPI', error);
               this.isBodyLoading = false;
               this.snackBar.openFromComponent(
                 ToasterComponent,
@@ -1697,7 +1537,7 @@ export class DetailViewComponent implements OnInit, OnDestroy {
             }
           );
         }
-        console.log('Add Record has been called', updateFields);
+        console.log('Add Record has been called');
       } else {
         this.snackBar.openFromComponent(
           ToasterComponent,
@@ -1714,7 +1554,6 @@ export class DetailViewComponent implements OnInit, OnDestroy {
       let updateFields: any = {};
 
       let formValues = this.commonService.getGlobalFormValue();
-      console.log('Differing value is here form values ', formValues);
       const differingValue = getNewValuesForDifferingKeys(
         formValues.oldValue,
         formValues.newValue,
@@ -1737,7 +1576,6 @@ export class DetailViewComponent implements OnInit, OnDestroy {
         // updateFields = deepMerge(unflattenObj, updateFields);
         // console.log('Add resource has been called', unflattenObj);
         const foundField = matchingFields.find((item: any) => item[key]);
-        console.log('Keys length Found field ', foundField);
         if (foundField) {
           let policyItem = foundField[key];
           errorMsg = fieldValidationAccordingToValueType(
@@ -1753,7 +1591,6 @@ export class DetailViewComponent implements OnInit, OnDestroy {
         let typeCollection =
           this.collection.substring(0, this.collection.length - 1) + 'types_id';
         differingValue[typeCollection] = this.resourceType;
-        console.log('Differing value is here ', differingValue);
         const userCredentials = this.commonService.getUserCredentials();
         const updateData = {
           orgs_id: userCredentials.orgId,
@@ -1796,7 +1633,7 @@ export class DetailViewComponent implements OnInit, OnDestroy {
               }
             },
             (error) => {
-              console.log('!! error from updateAPI', error);
+              console.log('!! error from updateAPI');
               this.isBodyLoading = false;
               this.snackBar.openFromComponent(
                 ToasterComponent,
@@ -1910,13 +1747,7 @@ export class DetailViewComponent implements OnInit, OnDestroy {
       formValue.oldValue,
       formValue.newValue
     );
-    console.log(
-      'Global Submit has been called',
-      element,
-      formValue,
-      differingValue,
-      this.resourceId
-    );
+    console.log('Global Submit has been called');
 
     //make array of keys to match
     let keysArray = Object.keys(differingValue);
@@ -1934,12 +1765,7 @@ export class DetailViewComponent implements OnInit, OnDestroy {
         this.findMatchingFields(this.gridsterPolicy['body'], keysArray)
       );
     }
-    console.log(
-      'foundfields',
-      matchingFields,
-      keysArray,
-      this.genericGridsterPolicy
-    );
+
     let errorMsg = SUCCESS;
     if (!this.isMagicModeEnabled) {
       // item = structuredClone(item);
@@ -2391,7 +2217,6 @@ export class DetailViewComponent implements OnInit, OnDestroy {
           //   );
           // }
         }
-        console.log(key, differingValue[key]); // Outputs key and its corresponding value
       }
     }
 
@@ -2412,7 +2237,6 @@ export class DetailViewComponent implements OnInit, OnDestroy {
     if (isNotPresent(element.partialEdit) || element.partialEdit) {
       value = differingValue;
     } else {
-      console.log('$partialEdit ', formValue, element.partialEdit);
       value = mergeOldandNewValue(formValue.oldValue, formValue.newValue);
     }
 
@@ -2437,12 +2261,10 @@ export class DetailViewComponent implements OnInit, OnDestroy {
       this.isBodyLoading = true;
       this.backendService.updateAPI(updateData).subscribe(
         (result: any) => {
-          console.log('UPDATE API RESULTS ', result);
           // console.log('UPDATE API RESULTS ', result);
           const updatedData = flattenObj(result.data[0].data);
           this.data = { ...this.data, ...updatedData };
           this.genericdata = { ...this.genericdata, ...updatedData };
-          console.log('$updated data ', this.data, updatedData);
           if (this.viewMap) {
             this.makePolicy(); //!Need to check
           }
@@ -2455,7 +2277,7 @@ export class DetailViewComponent implements OnInit, OnDestroy {
           );
         },
         (error) => {
-          console.log('!! error from updateAPI', error);
+          console.log('!! error from updateAPI');
           this.isBodyLoading = false;
           this.snackBar.openFromComponent(
             ToasterComponent,
@@ -2528,7 +2350,6 @@ export class DetailViewComponent implements OnInit, OnDestroy {
       const currentField = policy[fieldid];
       let keyIndex;
       // Check if the key matches
-      console.log('currentfield', currentField, fieldid);
 
       if (currentField.key) {
         keyIndex = keys.indexOf(currentField.key);
@@ -2573,11 +2394,11 @@ export class DetailViewComponent implements OnInit, OnDestroy {
     this.isBodyLoading = true;
     this.backendService.delete(data).subscribe(
       (result) => {
-        console.log('!! response from delete', result);
+        console.log('!! response from delete');
         this.deleteWidgetFieldView(policy);
       },
       (error: any) => {
-        console.log('!! error from delete', error);
+        console.log('!! error from delete');
       }
     );
   }
@@ -2598,12 +2419,9 @@ export class DetailViewComponent implements OnInit, OnDestroy {
 
     this.backendService.delete(data).subscribe(
       (result) => {
-        console.log('!! response from delete', result);
         this.removeWidgetFromViewMap(policy);
       },
-      (error: any) => {
-        console.log('!! error from delete', error);
-      }
+      (error: any) => {}
     );
   }
 
@@ -2653,7 +2471,6 @@ export class DetailViewComponent implements OnInit, OnDestroy {
         // update viewMap
         this.backendService.updateAPI(viewMapToBeUpdated).subscribe(
           (result) => {
-            console.log('!! response from updateAPI', result);
             this.updateResource(
               policy,
               updatedViewMap,
@@ -2661,9 +2478,7 @@ export class DetailViewComponent implements OnInit, OnDestroy {
               presentInType
             );
           },
-          (error: any) => {
-            console.log('!! error from updateAPI', error);
-          }
+          (error: any) => {}
         );
       }
     }
@@ -2714,13 +2529,10 @@ export class DetailViewComponent implements OnInit, OnDestroy {
     }
     this.backendService.updateAPI(updateData).subscribe(
       (result) => {
-        console.log('!! response from updateAPI', result);
         // this.mockGetViewMap();
         this.isBodyLoading = false;
       },
-      (error) => {
-        console.log('!! error from updateAPI', error);
-      }
+      (error) => {}
     );
   }
 

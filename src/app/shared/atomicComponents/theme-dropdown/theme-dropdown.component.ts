@@ -31,7 +31,6 @@ export class ThemeDropdownComponent implements OnChanges, ControlValueAccessor {
   filteredFIcon!: string;
   fValueToShow!: string;
   ngOnInit() {
-    console.log('Theme dopdown init', this.element);
     // this.findMatchingLabel(this.element.fValue)
 
     this.dropdownValue = 2;
@@ -41,12 +40,12 @@ export class ThemeDropdownComponent implements OnChanges, ControlValueAccessor {
       this.element.valueOptions &&
       this.element.valueOptions.some(
         (option: { key: any }) =>
-          option.key === this.element.fValue && 'fIcon' in option,
+          option.key === this.element.fValue && 'fIcon' in option
       )
     ) {
       this.filteredFIcon = this.findFIcon(
         this.element.valueOptions,
-        this.element.fValue,
+        this.element.fValue
       );
     } else {
       this.filteredFIcon = this.element.fValue;
@@ -54,7 +53,7 @@ export class ThemeDropdownComponent implements OnChanges, ControlValueAccessor {
 
     this.fValueToShow = this.findLabel(
       this.element.valueOptions,
-      this.element.fValue,
+      this.element.fValue
     );
   }
   onOptionSelect(selectedKey: any) {
@@ -78,16 +77,8 @@ export class ThemeDropdownComponent implements OnChanges, ControlValueAccessor {
     return null; // Return null if no matching key is found
   }
   getObjectById(id: string) {
-    console.log('gettingObjectById ', this.keyToMap);
-    console.log(
-      '$dropdown themeeee',
-      this.element.valueOptions?.find(
-        (option: IValueOptions) => option[this.keyToMap] === id,
-      ),
-    );
-
     return this.element.valueOptions?.find(
-      (option: IValueOptions) => option[this.keyToMap] === id,
+      (option: IValueOptions) => option[this.keyToMap] === id
     );
   }
 
@@ -97,16 +88,15 @@ export class ThemeDropdownComponent implements OnChanges, ControlValueAccessor {
   callDropDownCta(event: MatSelectChange, dropdown: FieldInterface) {
     console.log('Dropdown cta called', event);
 
-    console.log('$id fvalue', this.element.fValue, event.value);
     // this.element.fValue = this.getKeyByLabel(event.value)
     this.element.fValue = this.element.valueOptions[event.value].key;
     this.filteredFIcon = this.findFIcon(
       this.element.valueOptions,
-      this.element.fValue,
+      this.element.fValue
     );
     this.fValueToShow = this.findLabel(
       this.element.valueOptions,
-      this.element.fValue,
+      this.element.fValue
     );
     // this.element.fValue = event.value;
     // this.findMatchingLabel(this.element.fValue)
@@ -115,7 +105,7 @@ export class ThemeDropdownComponent implements OnChanges, ControlValueAccessor {
   }
   getKeyByLabel(label: string): string | undefined {
     const matchedOption = this.element.valueOptions?.find(
-      (option: IValueOptions) => option.label === label,
+      (option: IValueOptions) => option.label === label
     );
     return matchedOption ? matchedOption.key : undefined;
   }
@@ -123,12 +113,6 @@ export class ThemeDropdownComponent implements OnChanges, ControlValueAccessor {
   findMatchingLabel(input: any) {
     console.log('$Dropdown  ', input);
     const index = this.element.valueOptions.findIndex((option: any) => {
-      console.log(
-        '$checkOption ',
-        option.key,
-        input,
-        !arraysAreDifferent(option.key, input),
-      );
       return !arraysAreDifferent(option.key, input);
     });
     if (index != undefined) {
@@ -142,24 +126,9 @@ export class ThemeDropdownComponent implements OnChanges, ControlValueAccessor {
       console.log('$settingDropdown writeValue ', input);
       this.findMatchingLabel(input);
     }
-    console.log(
-      '$dropdownd writeValue fvalue',
-      this.element.fValue,
-      this.dropdownValue,
-      ' element ',
-      this.element,
-    );
   }
-  ngOnChanges(changes: SimpleChanges): void {
-    console.log('On changes in dropdown ', changes);
-    if (changes['element']) {
-      if (this.element.key == 'parameters')
-        console.log('$settingDropdown ngonchanges');
-    }
-  }
-  onChange = (input: any) => {
-    console.log('$dropdownd VALUE onchange', input);
-  };
+  ngOnChanges(changes: SimpleChanges): void {}
+  onChange = (input: any) => {};
   registerOnChange(onChange: any) {
     this.onChange = onChange;
   }

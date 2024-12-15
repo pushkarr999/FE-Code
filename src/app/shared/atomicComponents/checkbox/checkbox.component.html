@@ -1,13 +1,21 @@
-<div class="checkboxWIthLabel" [ngClass]="{ invisibleField: magicModeEnabled && !element.isVisible }">
-  <div class="labelAndIcon" *ngIf="
+<div
+  class="checkboxWIthLabel"
+  [ngClass]="{ invisibleField: magicModeEnabled && !element.isVisible }"
+>
+  <div
+    class="labelAndIcon"
+    *ngIf="
       element &&
       ((element[1240] &&
         element[1240].visibility !== undefined &&
         element[1240].visibility !== VISIBILITY_ENUM['VALUE']) ||
         (element.visibility !== undefined &&
           element.visibility !== VISIBILITY_ENUM['VALUE']))
-    ">
-    <label class="Label" *ngIf="
+    "
+  >
+    <label
+      class="Label"
+      *ngIf="
         element &&
         element[1240] &&
         element[1240].visibility !== undefined &&
@@ -16,10 +24,14 @@
           element[1240].visibility == VISIBILITY_ENUM['LABEL'] ||
           element[1240].visibility ==
             VISIBILITY_ENUM['LABEL_WITH_VALUE_AND_CAPTION'])
-      " [ngClass]="{ 'disabled-label': !element.canEdit }" #labelContent
-      [customToolTip]="tooltipText != undefined ? tooltipText : ''">{{ element.name }}
+      "
+      [ngClass]="{ 'disabled-label': !element.canEdit }"
+      #labelContent
+      [customToolTip]="tooltipText != undefined ? tooltipText : ''"
+      >{{ element.name }}
     </label>
-    <span *ngIf="
+    <span
+      *ngIf="
         element[1240].visibility ==
           VISIBILITY_ENUM['LABEL_WITH_COLON_AND_VALUE'] ||
         (element.name &&
@@ -31,16 +43,19 @@
             VISIBILITY_ENUM['LABEL_WITH_COLON_AND_VALUE'] ||
             element[1240].visibility ==
               VISIBILITY_ENUM['LABEL_WITH_VALUE_AND_CAPTION']))
-      " style="
+      "
+      style="
         font-size: 12px;
         display: flex;
         align-items: center;
         padding-right: 4px;
-      ">
+      "
+    >
       :
     </span>
 
-    <mat-icon *ngIf="
+    <mat-icon
+      *ngIf="
         element.name &&
         element.name.length > 0 &&
         element.help &&
@@ -52,23 +67,34 @@
           element[1240].visibility == VISIBILITY_ENUM['LABEL'] ||
           element[1240].visibility ==
             VISIBILITY_ENUM['LABEL_WITH_VALUE_AND_CAPTION'])
-      " [svgIcon]="'tooltip'" style="height: 18px; width: 12px; align-items: center; display: flex"
-      [customToolTip]="element.help"></mat-icon>
+      "
+      [svgIcon]="'tooltip'"
+      style="height: 18px; width: 12px; align-items: center; display: flex"
+      [customToolTip]="element.help"
+    ></mat-icon>
   </div>
 
-  <div *ngIf="
+  <div
+    *ngIf="
       element &&
       ((element[1240] &&
         element[1240].visibility !== undefined &&
         element[1240].visibility !== VISIBILITY_ENUM['LABEL']) ||
         (element.visibility !== undefined &&
           element.visibility !== VISIBILITY_ENUM['LABEL']))
-    ">
+    "
+  >
     <ng-container *ngIf="element.fType == 16" class="checkboxContainer">
       <div *ngFor="let child of element.valueOptions">
         <div class="checkbox-container">
-          <input [disabled]="(magicModeEnabled && !inMagicModal)" class="checkboxInput" type="checkbox" [id]="child.key"
-            (click)="toggleCheckbox(child.key)" [(ngModel)]="selectedCheckBoxes[child.key]" />
+          <input
+            [disabled]="magicModeEnabled && !inMagicModal"
+            class="checkboxInput"
+            type="checkbox"
+            [id]="child.key"
+            (click)="toggleCheckbox(child.key)"
+            [(ngModel)]="selectedCheckBoxes[child.key]"
+          />
           <label [for]="child.key" class="checkbox"></label>
         </div>
         <label [for]="child.key" class="checkboxLabel">
@@ -78,20 +104,34 @@
     </ng-container>
     <div class="checkboxAndCaption" *ngIf="element.fType == 0">
       <div class="checkbox-container">
-        <input [disabled]="!element.canEdit || (magicModeEnabled&& !inMagicModal)" class="checkboxInput" type="checkbox"
-          [id]="element.key" (click)="toggleCheckbox(element.key + '')" [(ngModel)]="element.fValue" />
-        <label [for]="element.key" class="checkbox" [ngClass]="!element.canEdit ? 'disabled' : ''"></label>
+        <input
+          [disabled]="!element.canEdit || (magicModeEnabled && !inMagicModal)"
+          class="checkboxInput"
+          type="checkbox"
+          [id]="element.key"
+          (click)="toggleCheckbox(element.key + '')"
+          [(ngModel)]="element.fValue"
+        />
+        <label
+          [for]="element.key"
+          class="checkbox"
+          [ngClass]="!element.canEdit ? 'disabled' : ''"
+        ></label>
       </div>
       <!-- this is for the caption -->
       <div class="captions">
-        <label class="Label" *ngIf="
+        <label
+          class="Label"
+          *ngIf="
             element &&
             element[1240] &&
             element[1240].visibility !== undefined &&
             (element[1240].visibility ==
               VISIBILITY_ENUM['LABEL_WITH_VALUE_AND_CAPTION'] ||
               element[1240].visibility == VISIBILITY_ENUM['VALUE_WITH_CAPTION'])
-          ">{{ captionLabel }}</label>
+          "
+          >{{ captionLabel }}</label
+        >
       </div>
     </div>
   </div>

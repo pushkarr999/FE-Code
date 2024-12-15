@@ -128,13 +128,7 @@ export class NavBarModalComponent implements OnInit, AfterViewInit {
   ];
   filteredLabels = this.labels;
 
-  ngOnInit(): void {
-    // console.log("DATAAAAA",this.data);
-    // if(this.data.dropId=='newFields'){
-    //   this.currentMode=2;
-    //   console.log("KUCH TOH AAYA",this.data.dropId,this.currentMode)
-    // }
-  }
+  ngOnInit(): void {}
   ngAfterViewInit(): void {}
 
   applyFilter(filterValue: string) {
@@ -145,7 +139,6 @@ export class NavBarModalComponent implements OnInit, AfterViewInit {
     );
   }
   valueChanged(event: any, key: string) {
-    console.log('valueChanged', event, key);
     if (key == 'key') {
       this.transformedKey = event.target.value;
     } else if (key == 'label') {
@@ -210,14 +203,6 @@ export class NavBarModalComponent implements OnInit, AfterViewInit {
   }
   action() {
     let isError = false;
-    console.log(
-      'click action ',
-      this.currentMode,
-      'a',
-      this.transformedKey,
-      'a',
-      this.selectedDatabase
-    );
     if (
       this.currentMode == 2 &&
       this.inputLabel != '' &&
@@ -231,7 +216,6 @@ export class NavBarModalComponent implements OnInit, AfterViewInit {
         databaseType: this.selectedDatabase,
         foreignKey: this.selectedForeignKey,
       };
-      console.log('newModelData.label ', newModelData.name);
       if (isNotPresent(newModelData) && newModelData.name.length < 2) {
         this.throwError('Invalid Name Format');
         isError = true;
@@ -253,7 +237,6 @@ export class NavBarModalComponent implements OnInit, AfterViewInit {
       this.transformedKey != '' &&
       this.selectedDatabase == 'application'
     ) {
-      console.log('invalid name');
       let newModelData: any = {
         name: this.inputLabel,
         key: this.transformedKey,
@@ -274,7 +257,6 @@ export class NavBarModalComponent implements OnInit, AfterViewInit {
         this.dialogRef.close(newModelData);
       }
     } else if (this.transformedKey == '' || this.inputLabel == '') {
-      console.log('IF NO LABEL ', this.transformedKey, this.inputLabel);
       if (this.transformedKey == '' && this.inputLabel == '') {
         isError = true;
         this.throwError('Name and Key is required');
@@ -292,7 +274,6 @@ export class NavBarModalComponent implements OnInit, AfterViewInit {
   }
 
   close() {
-    console.log('close called..');
     this.dialogRef.close();
   }
 

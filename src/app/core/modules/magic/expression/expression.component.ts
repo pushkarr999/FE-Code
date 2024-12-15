@@ -131,7 +131,7 @@ export class ExpressionComponent implements OnInit {
   constructor(
     private commonService: CommonService,
     private backendService: BackendService,
-    private activatedRoute: ActivatedRoute,
+    private activatedRoute: ActivatedRoute
   ) {}
 
   ngOnDestroy() {
@@ -148,7 +148,7 @@ export class ExpressionComponent implements OnInit {
             },
             exp,
             'field',
-            true,
+            true
           );
       });
     } else {
@@ -158,20 +158,20 @@ export class ExpressionComponent implements OnInit {
         },
         this.expression,
         'field',
-        true,
+        true
       );
     }
   }
   ngOnInit(): void {
     this.isMagicMode = this.commonService.getMagicMode();
     this.fieldELement.valueOptions = this.existingFields;
-    console.log('EXPRESSIONCOMPON ', this.expression);
+
     this.activatedRouteSubscription = this.activatedRoute.queryParams.subscribe(
       (params) => {
         if (params['collection'] != undefined) {
           this.collection = params['collection'];
         }
-      },
+      }
     );
     // if (!Array.isArray(this.expression[1])) {
     //   // this.showParentOperator = false;
@@ -179,10 +179,7 @@ export class ExpressionComponent implements OnInit {
     this.operator.value = this.expression.operator;
     if (this.expression.operator == 'and') {
       this.operator.name = 'And / &';
-      console.log('EXPRESSIONCOMPON and ', this.expression);
     } else if (this.expression.operator == 'or') {
-      console.log('EXPRESSIONCOMPON or ', this.expression);
-
       this.operator.name = 'Or / ||';
     }
     if (this.expression.expression) {
@@ -194,7 +191,7 @@ export class ExpressionComponent implements OnInit {
             },
             exp,
             'field',
-            true,
+            true
           );
       });
     } else {
@@ -204,22 +201,17 @@ export class ExpressionComponent implements OnInit {
         },
         this.expression,
         'field',
-        true,
+        true
       );
     }
   }
   toggleChip(element: FieldInterface) {
-    // element.fValue = structuredClone(element.data.pop());
-
-    // element.name = element.fValue;
-    // element.data.unshift(structuredClone(element.fValue));
-    console.log('expression ', this.expression);
     if (
       this.expression.expression != undefined &&
       this.expression.expression.length > 0
     ) {
       const currentIndex = element.data.findIndex(
-        (option: any) => option.value === element.value,
+        (option: any) => option.value === element.value
       );
       const nextIndex = (currentIndex + 1) % element.data.length; // Calculate the next index in a circular manner
 
@@ -227,7 +219,6 @@ export class ExpressionComponent implements OnInit {
       element.name = element.data[nextIndex].label;
 
       this.expression.operator = element.value;
-      console.log('TOGGLE: ', element, currentIndex, nextIndex);
       this.commonService.setToggleinExpressionBuilder();
     }
   }
@@ -236,20 +227,8 @@ export class ExpressionComponent implements OnInit {
     fValue: string,
     valueOptions?: any[],
     fType?: number,
-    item?: any,
+    item?: any
   ): any {
-    console.log(
-      'return field fiedl ',
-      field,
-      ' fValue ',
-      fValue,
-      ' valOptions ',
-      valueOptions,
-      ' type ',
-      fType,
-      ' item ',
-      item,
-    );
     let fValueObj: { key: string; label: string } | undefined = undefined;
     // const newField = structuredClone(field);
     if (valueOptions && valueOptions?.length > 0) {
@@ -280,11 +259,11 @@ export class ExpressionComponent implements OnInit {
             } else {
               return true;
             }
-          },
+          }
         );
 
         fValue = this.findMatchingKey(valueOption, fValue) as string;
-        // console.log("New fvalue",fValue);
+
         item.operator = fValue;
       } else if (!!item && field.name == 'Value') {
         if (fType == REV_TYPE_ENUM['BOOLEAN']) {
@@ -324,7 +303,7 @@ export class ExpressionComponent implements OnInit {
     if (fValueObj != undefined) {
       returnField = { ...returnField, fValueObj: fValueObj };
     }
-    console.log('Return field at last ', structuredClone(returnField));
+
     return returnField;
   }
   dropdownStyle: any = {
@@ -335,7 +314,7 @@ export class ExpressionComponent implements OnInit {
   findMatchingKey(
     array: any,
     fvalue: string,
-    isRelation: boolean = false,
+    isRelation: boolean = false
   ): string | { key: string; label: string } {
     // for (let obj of structuredClone(array)) {
     //   if (obj.key === fvalue) {
@@ -344,25 +323,16 @@ export class ExpressionComponent implements OnInit {
     // }
     if (!isRelation) {
       const index = array.findIndex(
-        (obj: { key: string }) => obj.key === fvalue,
+        (obj: { key: string }) => obj.key === fvalue
       );
       if (index != -1) {
         fvalue = array[index].key;
       } else {
         fvalue = array[0].key;
       }
-      console.log('val opt ', fvalue, index);
     } else {
-      console.log(
-        'Find matching key for relational field ',
-        array,
-        ' fvalue ',
-        fvalue,
-        ' isrelational ',
-        isRelation,
-      );
       const index = array.findIndex(
-        (obj: { key: string; label: string }) => obj.key === fvalue,
+        (obj: { key: string; label: string }) => obj.key === fvalue
       );
       if (index != -1) {
         fvalue = array[index];
@@ -374,18 +344,11 @@ export class ExpressionComponent implements OnInit {
     return fvalue;
   }
   changeValue(event: any, item: any, key: string, init?: boolean) {
-    console.log(
-      'CHANGE item in change value ',
-      event,
-      structuredClone(item),
-      key,
-    );
     if (event.target) {
       item[key] = event.target.value;
     } else {
       item[key] = event.value;
     }
-    console.log('CHANGE item', item);
     if (!init && key != 'value') {
       item.value = '';
     }
@@ -397,11 +360,8 @@ export class ExpressionComponent implements OnInit {
         (item.valueType == REV_TYPE_ENUM['INTEGER'] ||
           item.valueType == REV_TYPE_ENUM['FLOAT'])
       ) {
-        console.log('Item value when selection before ', structuredClone(item));
         item.value = parseInt(item.value);
-        console.log('Item value when selection after ', structuredClone(item));
       }
-      console.log('VALUECHNGE ', item);
     }
     if (key == 'field') {
       this.fieldChanged(item);
@@ -416,7 +376,6 @@ export class ExpressionComponent implements OnInit {
     item.valueType = field.valueType;
     if (field?.valueOptions) {
       item.valueOptions = field.valueOptions;
-      console.log('CHANGE ITEM field ', field, item);
     }
     if (
       item.fType == REV_TYPE_ENUM['SELECTION'] &&
@@ -426,10 +385,8 @@ export class ExpressionComponent implements OnInit {
       item.value = parseInt(item.value);
     }
     // item.value = '';
-    console.log('CHANGE ITEM field', field, item);
   }
   getValueOptionsFromApi(value: any) {
-    console.log('value from getValueOptionsFromAPI ', structuredClone(value));
     if (!value.apiCalled) {
       const userCredentials = this.commonService.getUserCredentials();
       const apitInput = {
@@ -455,7 +412,6 @@ export class ExpressionComponent implements OnInit {
       };
       value.isLoading = true;
       this.backendService.readv4(apitInput).subscribe((result: any) => {
-        console.log('result', result);
         const valueOptions: { key: any; label: string }[] = [];
         result.result.data.listTable.forEach((option: any) => {
           const data = {
@@ -480,10 +436,7 @@ export class ExpressionComponent implements OnInit {
       };
       this.expression = expression;
       this.expressionChanged.emit(this.expression);
-      console.log('expression', this.expression);
     } else {
-      console.log('adding expression', this.expression);
-
       const childExpression = structuredClone(this.expression.expression[1]);
       const newExpression = item;
       this.expression.expression = [
@@ -494,13 +447,6 @@ export class ExpressionComponent implements OnInit {
     }
   }
   deleteExpression(index: number) {
-    console.log(
-      'isParent ',
-      this.isParent,
-      index,
-      structuredClone(this.expression),
-    );
-
     if (this.isParent) {
       if (index == -1) {
         this.expression = {};
@@ -508,16 +454,13 @@ export class ExpressionComponent implements OnInit {
       } else {
         this.expression.expression.splice(index, 1);
         if (this.expression.expression.length == 1) {
-          console.log('expression ', this.expression);
           this.expression = this.expression.expression[0];
           this.expressionChanged.emit(this.expression);
         }
       }
     } else {
-      console.log('is CHild ', structuredClone(this.expression), index);
       this.expression.expression.splice(index, 1);
       if (this.expression.expression.length <= 1) {
-        console.log('if has only one sibling ', this.expression, index);
         if (this.expression.expression[0].hasOwnProperty('expression')) {
           this.expression = this.expression.expression[0];
         } else {
@@ -528,8 +471,6 @@ export class ExpressionComponent implements OnInit {
     }
   }
   childExpressionChanged(expression: any, index: number) {
-    console.log('expressionChanged', expression);
-    console.log('expressionChanged', structuredClone(this.expression), index);
     if (Object.keys(expression).length == 0) {
       if (this.isParent && this.expression.expression.length == 2) {
         this.expression = this.expression.expression[0];
@@ -538,7 +479,6 @@ export class ExpressionComponent implements OnInit {
       }
 
       if (this.expression.expression.length == 1) {
-        console.log('single expression');
         // this.expression.operator = 'and';
         this.toggleChip(this.operator);
         // this.commonService.setToggleinExpressionBuilder();
@@ -546,17 +486,13 @@ export class ExpressionComponent implements OnInit {
         this.expressionChanged.emit(this.expression);
       }
     } else {
-      console.log('double expression');
-
       this.expression.expression[index] = expression;
 
-      console.log('childExpressionChanged', this.expression);
       this.expressionChanged.emit(this.expression);
     }
   }
   addChildExpression(index: number, item: any) {
     let operator = 'or';
-    console.log('opea ', this.operator.fValue);
     if (this.operator.value == 'or') {
       operator = 'and';
     }
@@ -567,7 +503,6 @@ export class ExpressionComponent implements OnInit {
     if (this.expression.expression == undefined) {
       const tempExpression = { operator: 'and', expression: [this.expression] };
       this.expression = tempExpression;
-      console.log('new new parent ', this.expression, index);
       index = 0;
     }
 
@@ -586,12 +521,8 @@ export class ExpressionComponent implements OnInit {
     return Object.keys(this.expression.expression || {}).length > 0;
   }
 
-  print() {
-    console.log('this expression ', this.expression);
-  }
-  printItem(item: any) {
-    console.log('item ', item);
-  }
+  print() {}
+  printItem(item: any) {}
   trackByIndex(index: number, item: any): any {
     // Assuming each item has a unique fieldviews_id or key
     return index;

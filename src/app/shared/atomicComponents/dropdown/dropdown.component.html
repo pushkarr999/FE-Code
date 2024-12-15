@@ -23,7 +23,10 @@
       "
       #labelContent
       [customToolTip]="tooltipText != undefined ? tooltipText : ''"
-      [ngClass]="{ 'disabled-label': !element.canEdit || (magicModeEnabled &&!inMagicModal) }"
+      [ngClass]="{
+        'disabled-label':
+          !element.canEdit || (magicModeEnabled && !inMagicModal),
+      }"
       >{{ element.name }}</label
     >
     <span
@@ -54,7 +57,7 @@
           (element.visibility !== undefined &&
             element.visibility ==
               VISIBILITY_ENUM['LABEL_WITH_COLON_AND_VALUE']) ||
-            element.visibility == VISIBILITY_ENUM['LABEL']) &&
+          element.visibility == VISIBILITY_ENUM['LABEL']) &&
         element.help &&
         element.name &&
         element.name.length > 0
@@ -96,7 +99,11 @@
         panelClass="userConsoleDropdown"
         #select="matSelect"
         #dropdown
-        [disabled]="!element.canEdit || (magicModeEnabled && !inMagicModal) || isEditable()"
+        [disabled]="
+          !element.canEdit ||
+          (magicModeEnabled && !inMagicModal) ||
+          isEditable()
+        "
         [(ngModel)]="dropdownValue"
         (opened)="callAPI(element)"
         (closed)="onClose()"
