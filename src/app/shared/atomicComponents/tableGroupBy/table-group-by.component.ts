@@ -1,19 +1,32 @@
 import {
+  ChangeDetectorRef,
   Component,
   ElementRef,
   EventEmitter,
   Input,
   Output,
   QueryList,
-  ViewChild,
+  Renderer2,
   ViewChildren,
 } from '@angular/core';
-import { MatExpansionPanel } from '@angular/material/expansion';
-import { MatTableDataSource } from '@angular/material/table';
 import { CommonService } from 'src/app/core/commonServices/common.service';
 import { IGroupBy } from 'src/app/utilities/interfaces/common.interface';
 import FieldInterface from 'src/app/utilities/interfaces/field.interface';
-import { TableComponent } from '../table/table.component';
+import {
+  applyAffectee,
+  getCSSRuleValue,
+  newGETFormat,
+} from 'src/app/utilities/helpers';
+import { BackendService } from 'src/app/core/commonServices/backend.service';
+import { Subscription } from 'rxjs';
+import { ActivatedRoute, Router } from '@angular/router';
+import {
+  AFFECTED_ACTION,
+  REV_TYPE_ENUM,
+  REV_VAL_REPRESENTATION,
+  VAL_REPRESENTATION,
+} from 'src/app/utilities/constants/constants';
+import { KeyValue } from '@angular/common';
 
 @Component({
   selector: 'app-table-group-by',
@@ -31,6 +44,7 @@ export class TableGroupByComponent {
   dynamicHeight: number = 500;
   @Input() element!: FieldInterface;
   @Input() fullData: any;
+  @Input() totalColumns!: number;
 
   @Output() panelOpenedEvent = new EventEmitter<any>();
   @Output() panelClosedEvent = new EventEmitter<any>();
@@ -41,33 +55,110 @@ export class TableGroupByComponent {
   parentHeight = 0;
   expanded = false;
   isPanelClosing = false;
-  constructor(private commonService: CommonService) {}
+  activatedRouteSubscription!: Subscription;
+  collection!: string;
+  isMagicModeEnabled!: boolean;
+  VAL_REPRESENTATION = VAL_REPRESENTATION;
+  displayColumns: Array<string> = [];
+  childs!: { [key: string]: FieldInterface };
+  groupByPaginationSubscription!: Subscription;
+  projection: any;
+  fieldviews_id: any;
+  clickedCheckBoxes: Array<string> = [];
+  isListView!: boolean;
+  selectAllCheckBox: boolean = false;
+  hamburgerItems!: { [key: string]: FieldInterface };
+  checkKey: string = '';
+  idColumnPolicyForCTA!: any;
+  magicModeEnabled: boolean = false;
+  hoveredRowIndex!: number | null;
+  clickedRowIndex!: number | null;
+  activatePage = 1;
+  constructor(
+    private commonService: CommonService,
+    private backendService: BackendService,
+    private activatedRoute: ActivatedRoute,
+    private router: Router,
+    private renderer: Renderer2
+  ) {}
 
   ngOnInit() {
-    console.log(
-      'Data source in table groupby ',
-      structuredClone(this.dataSource),
-      this.expansionPanels,
+    this.isListView = this.router.url.includes('list');
+    this.activatedRouteSubscription = this.activatedRoute.queryParams.subscribe(
+      (params) => {
+        console.log('$paramssss', params);
+        if (params['collection'] != undefined) {
+          this.collection = params['collection'];
+        }
+        if (params['tabId'] == undefined) {
+          this.router.navigateByUrl('noPageFound');
+        }
+
+        //re-init flag when route params are changed
+        if (params['magic'] != undefined) {
+          this.isMagicModeEnabled = params['magic'];
+        }
+      }
     );
+
+    this.groupByPaginationSubscription = this.commonService
+      .getGroupbyPagination()
+      .subscribe((data: { page: number; group: any }) => {
+        this.activatePage = data.page;
+        data.group = { ...data.group, loading: true };
+        let groupFromDatasource: any = this.matchGroupInDataSource(
+          this.dataSource,
+          data.group
+        );
+        if (groupFromDatasource) {
+          Object.keys(data.group).forEach((grp) => {
+            if (!groupFromDatasource.hasOwnProperty(grp)) {
+              groupFromDatasource[grp] = data.group[grp];
+            }
+          });
+          groupFromDatasource.loading = true;
+          // setTimeout(() => {
+          this.getViewData(
+            [],
+            this.projection,
+            this.fieldviews_id,
+            groupFromDatasource
+          );
+          // }, 100);
+        }
+      });
+    if (this.element.childs) this.childs = this.element.childs;
+
+    this.hamburgerItems = structuredClone(this.childs) || {};
+
+    Object.keys(this.hamburgerItems).forEach((item: any) => {
+      if (this.hamburgerItems[item].key == 'check') {
+        this.checkKey = this.hamburgerItems[item].fieldviews_id || '';
+      }
+    });
+
+    let IDKey = '';
+    Object.keys(this.hamburgerItems).forEach((item: any) => {
+      if (this.hamburgerItems[item].key == '_id') {
+        IDKey = this.hamburgerItems[item]._id || '';
+      }
+    });
+
+    this.idColumnPolicyForCTA = this.childs[IDKey];
+    this.magicModeEnabled = this.commonService.getMagicMode();
 
     // this.dynamicHeight = this.dataSource.data.length * 52;
   }
 
   panelOpened($group: any) {
-    this.updateAllHeights(false, null);
+    // this.updateAllHeights(false, null);
     // this.updateParentHeights(group);
     //console.log('dataaaa', this.dataSource);
-
-    console.log(
-      '$tablegroup Group while panel opened ',
-      structuredClone($group),
-    );
 
     if ($group.check) {
       this.setAutoScroll($group);
     }
 
-    console.log('Group while panel opened not structuredclone ', $group);
     // this.panelOpenedEvent.emit(group);
 
     // $group['paginator'] = {
@@ -86,12 +177,321 @@ export class TableGroupByComponent {
     // }
   }
 
+  getViewData(
+    query: any,
+    projection: any,
+    fieldviews_id: string[],
+    group: any
+  ) {
+    const tableKeys = this.commonService.getTableKeys();
+    const { limit: limitC, sort: sortC } = this.commonService.getLimitAndSort();
+    let tablekey = tableKeys.find((tablekey: any) => {
+      return tablekey.elementType == 0;
+    });
+
+    let skip = '';
+    let limit = '';
+    let sort = '';
+    skip = `${tablekey.key} skip ${limitC * (this.activatePage - 1)}`;
+
+    //> update here to get skip, limit and sort from result of getView
+    // if (this.limitFromViewMap != undefined) {
+    limit = `${tablekey.key} limit ${limitC}`;
+    // } else {
+    //   limit = '';
+    // }
+    //skip = `${tableKeys[0]} skip 0`;
+    if (sortC != undefined) {
+      sort = sortC as unknown as string;
+    } else {
+      sort = '';
+    }
+
+    let projectionTemp = projection;
+    let newFieldFormat = newGETFormat(
+      projectionTemp,
+      query,
+      tableKeys,
+      '',
+      skip,
+      limit,
+      sort
+    );
+
+    console.log(
+      'input in get view data....',
+      structuredClone(skip),
+      structuredClone(limit),
+      tableKeys,
+      structuredClone(projection),
+      query
+    );
+
+    const userCredentials = this.commonService.getUserCredentials();
+    const filterObj = this.commonService.getFilter();
+    let grpArr: Array<any> = [];
+    let currGrp!: string;
+    tableKeys.forEach((tableKey: any) => {
+      if (filterObj.parameters != undefined && filterObj.parameters) {
+        filterObj.parameters.forEach((fObj: any) => {
+          if (fObj.type == 'value') {
+            newFieldFormat[tableKey.key]['search'] =
+              newFieldFormat[tableKey.key]['search'] != undefined
+                ? newFieldFormat[tableKey.key]['search'] +
+                  ` ${fObj.key} regex '${fObj.editableValue}'`
+                : `${fObj.key} regex '${fObj.editableValue}'`;
+          } else if (fObj.type == 'operator') {
+            newFieldFormat[tableKey.key]['search'] =
+              newFieldFormat[tableKey.key]['search'] != undefined
+                ? newFieldFormat[tableKey.key]['search'] + ` ${fObj.key} `
+                : `${fObj.key} `;
+          }
+        });
+        // console.log("after assigning chips to search",obj.filterObj.search)
+      } else if (
+        filterObj.searchText != undefined &&
+        filterObj.searchText.length > 0
+      ) {
+        newFieldFormat[tableKey.key][
+          'search'
+        ] = `name regex '${filterObj.searchText}'`;
+      } else if (filterObj.search != undefined && filterObj.search.length > 0) {
+        newFieldFormat[tableKey.key]['search'] = filterObj.search;
+      }
+    });
+    // if (filterObj.search != undefined && filterObj.search.length > 0) {
+    //   tableKeys.forEach((tableKey: any) => {
+    //     newFieldFormat[tableKey.key]['search'] = filterObj.search;
+    //   });
+    // }
+
+    if (
+      group.groupby.groupBy != undefined &&
+      group.groupby.groupBy.length > 0
+    ) {
+      grpArr = group.groupby.groupBy.split(' ').splice(1);
+      this.commonService.setGroupByArr(structuredClone(grpArr));
+      currGrp = grpArr.shift();
+
+      // this.currGrp = grpArr[0];
+      // if (grpArr.length > 1) {
+      tableKeys.forEach((tableKey: any) => {
+        if (currGrp) {
+          newFieldFormat[tableKey.key]['groupBy'] =
+            tableKey.key + " groupBy '" + currGrp + "'";
+        } else {
+          delete newFieldFormat[tableKey.key]['groupBy'];
+        }
+      });
+      // }
+    } else {
+      grpArr = [];
+      this.commonService.setGroupByArr(grpArr);
+      // this.currGrp = '';
+    }
+
+    tableKeys.forEach((tableKey: any) => {
+      const queryField = group.groupby.groupBy.split(' ')[0];
+      if (group.groupby.query) {
+        newFieldFormat[tableKey.key]['query'] += group.groupby.query;
+        if (queryField) {
+          newFieldFormat[tableKey.key]['query'] += ` and ${queryField} ${
+            group.value == 'Others' ? 'exists' : 'eq'
+          } ${
+            group.value == 'Others'
+              ? false
+              : typeof group.value === 'string'
+              ? "'" + group.value + "'"
+              : group.value
+          }`;
+        }
+      } else {
+        if (queryField) {
+          newFieldFormat[tableKey.key]['query'] += `${queryField} ${
+            group.value == 'Others' ? 'exists' : 'eq'
+          } ${
+            group.value == 'Others'
+              ? false
+              : typeof group.value === 'string'
+              ? "'" + group.value + "'"
+              : group.value
+          }`;
+        }
+      }
+    });
+
+    tableKeys.forEach((tableKey: any) => {
+      if (
+        newFieldFormat[tableKey.key] &&
+        newFieldFormat[tableKey.key]['query'].length <= 0
+      ) {
+        delete newFieldFormat[tableKey.key]['query'];
+      }
+    });
+
+    if (tableKeys.length === 1) {
+      const tableKey = tableKeys[0].key;
+      if (!!newFieldFormat.paginator && !!newFieldFormat[tableKey]) {
+        console.log('input for filter... updatedd');
+        newFieldFormat.paginator = { _id: 1 };
+        if (newFieldFormat[tableKey].query)
+          newFieldFormat.paginator.query = newFieldFormat[tableKey].query;
+        if (newFieldFormat[tableKey].search)
+          newFieldFormat.paginator.search = newFieldFormat[tableKey].search;
+        if (newFieldFormat[tableKey].groupBy && currGrp)
+          newFieldFormat.paginator.groupBy = newFieldFormat[tableKey].groupBy;
+        else delete newFieldFormat.paginator.groupBy;
+      }
+    }
+
+    const data = {
+      orgs_id: userCredentials.orgId,
+      users_id: userCredentials.userId,
+      roles_id: userCredentials.roleId,
+      fields: newFieldFormat,
+      fieldViews: fieldviews_id,
+      collection: this.collection,
+      // showHidden: this.showHiddenElement,
+    };
+
+    console.log('input in read...', structuredClone(data));
+    // this.commonService.setDeleteTableItems([]);
+    // this.commonService.setTableDataLoader(true);
+    this.backendService.readv4(data).subscribe(
+      (result: any) => {
+        group.loading = true;
+        console.log('!! response from read', result);
+        // makeGridsterPolicy()
+
+        // makeGridsterPolicy()
+        // ! softCode this later
+        if (result.result.data) {
+          let tempFilterObj: any = {};
+          tableKeys.forEach((tableKey: any) => {
+            if (tableKey.key == 'listTable') {
+              if (newFieldFormat[tableKey.key]['search'])
+                tempFilterObj['search'] =
+                  newFieldFormat[tableKey.key]['search'];
+
+              if (newFieldFormat[tableKey.key]['query'])
+                tempFilterObj['query'] = newFieldFormat[tableKey.key]['query'];
+            }
+          });
+
+          const listTable = result.result.data.listTable;
+          if (!!listTable && Array.isArray(listTable)) {
+            group.opened = true;
+            if (!group.childs) group.childs = {};
+            group.childs.data = listTable.map((d: any) => {
+              d.sfg_type = grpArr.length > 0 || currGrp ? 'group' : 'list';
+              d.parent = group._id;
+              d.parentValue =
+                group.parentValue != undefined
+                  ? `${group.parentValue}${group.value}`
+                  : group.value;
+              d.groupId = group.groupId + 1;
+              // d.paginator.fValue = result.result.data.paginator;
+              d.groupby = {
+                ...filterObj,
+                ...tempFilterObj,
+                groupBy: group.groupby.groupBy.split(' ').splice(1).join(' '),
+              };
+              return { ...d };
+            });
+            // group.childs.data = structuredClone(group.childs.data);
+            group.childs.sfg_type =
+              grpArr.length > 0 || currGrp ? 'group' : 'list';
+            group.childs.parentValue =
+              group.parentValue != undefined
+                ? `${group.parentValue}${group.value}`
+                : group.value;
+            group.paginator.fValue = result.result.data.paginator;
+            group.paginator.pageNumber = this.activatePage;
+
+            if (group.childs.sfg_type == 'list' && !!this.childs) {
+              setTimeout(() => {
+                Object.keys(this.childs)
+                  .sort(
+                    (a, b) =>
+                      this.childs[a]['1240'].layout.x -
+                      this.childs[b]['1240'].layout.y
+                  )
+                  .forEach((ch) => {
+                    if (
+                      this.childs[ch]['1240'] &&
+                      (this.childs[ch].key === '_id' ||
+                        this.childs[ch].key === 'name' ||
+                        (this.childs[ch]['1240'].visible &&
+                          this.childs[ch]['1240'].visible.isVisible))
+                    ) {
+                      group.childs.data.forEach((d: any) => {
+                        this.parseTableData(this.childs[ch], d);
+                      });
+                      const id = `${this.childs[ch].fieldviews_id}${this.childs[ch]._id}${group.childs.parentValue}groupby`;
+                      // console.log(
+                      //   'Table groupby in getViewData element id ',
+                      //   id
+                      // );
+                      const rowItem = document.getElementById(id);
+                      // console.log(
+                      //   'Table groupby in getViewData row item ',
+                      //   rowItem
+                      // );
+                      if (!!rowItem) {
+                        const gridWidth = getCSSRuleValue(
+                          `.gs-${this.totalColumns} > .grid-stack-item[gs-w="${this.childs[ch]['1240'].layout.cols}"]`,
+                          'width'
+                        );
+                        // console.log(
+                        //   'Table groupby in getViewData gridWidth ',
+                        //   gridWidth
+                        // );
+                        if (gridWidth) {
+                          const actualWidth = parseFloat(
+                            gridWidth.slice(0, gridWidth.length - 1)
+                          );
+
+                          this.renderer.setStyle(
+                            rowItem,
+                            'width',
+                            `${actualWidth}%`
+                          );
+                        }
+                      }
+                    }
+                  });
+              }, 100);
+            } else {
+            }
+          }
+          // if (this.activatePage == 1)
+          group.loading = false;
+          // this.findGroupForLoding(this.dataSource, group, false);
+          console.log(
+            'Table groupby in getViewData updated group ',
+            structuredClone(group),
+            ' display column ',
+            this.displayColumns
+          );
+        }
+      },
+      (error: any) => {
+        // this.tableLoading = false;
+        this.commonService.setTableDataLoader(false);
+        // this.isListViewLoading = false;
+        group.loading = false;
+        console.log('!! error from read', error);
+      }
+    );
+  }
+
   panelClosed(group: any) {
     this.isPanelClosing = true;
-    group.check = false;
+    group.opened = false;
+    group.init = false;
     console.log('$tablegroup closingpanel', group);
-
-    this.updateAllHeights(true, group);
+    this.activatePage = 1;
+    // this.updateAllHeights(true, group);
     console.log('dataaa', this.dataSource);
     if (group.childs) delete group.childs;
     // // this.updateParentHeights(group);
@@ -181,8 +581,135 @@ export class TableGroupByComponent {
     };
   }
 
-  callCta(element: any) {}
+  callCta(
+    column: FieldInterface,
+    row: any,
+    index: number,
+    data: Array<Record<string, any>>,
+    event?: Event
+  ) {
+    if (event != undefined) event.stopPropagation();
+    if (!column.edit?.isEditable) return;
+    const magicModeEnabled = this.commonService.getMagicMode();
+    if (!magicModeEnabled) {
+      console.log('Table Clicked', structuredClone(column), row);
+      let cta = column.cta;
 
+      //this cta routes
+      if (
+        cta !== undefined &&
+        column.key !== 'check' &&
+        column.key !== 'kebabMenu' &&
+        this.clickedCheckBoxes.length == 0 &&
+        !this.isM2oCTA(column.cta)
+      ) {
+        cta['click'].detail.url = row['_id'];
+        cta['click'].detail.data.params.resourceId = row['_id'];
+        column.name = row['name'] != undefined ? row['name'] : row['label'];
+        this.commonService.callCta(column);
+      } else if (column.key === 'check') {
+        index = data.findIndex((d) => d['_id'] === row._id);
+        if (index == -1) {
+          this.selectAllCheckBox = !this.selectAllCheckBox;
+          data.forEach((value: any, index: number) => {
+            data[index]['check'] = this.selectAllCheckBox;
+            if (this.selectAllCheckBox) {
+              this.clickedCheckBoxes.push(value._id);
+            } else {
+              this.clickedCheckBoxes = this.clickedCheckBoxes.filter(
+                (v) => v !== value._id
+              );
+            }
+          });
+          // this.element.fValue.forEach((value: any, index: number) => {
+          //   this.element.fValue[index]['check'] = this.selectAllCheckBox;
+          //   if (this.selectAllCheckBox) {
+          //     this.clickedCheckBoxes.push(index);
+          //   } else {
+          //     this.clickedCheckBoxes = this.clickedCheckBoxes.filter(
+          //       (v) => v !== index
+          //     );
+          //   }
+          // });
+        } else {
+          data[index]['check'] = !data[index]['check'];
+
+          //this is to get the active state
+          if (data[index]['check'] == true) {
+            this.clickedCheckBoxes.push(row._id);
+          } else {
+            this.clickedCheckBoxes = this.clickedCheckBoxes.filter(
+              (v) => v !== row._id
+            );
+          }
+
+          if (this.selectAllCheckBox && data[index]['check'] == false) {
+            this.selectAllCheckBox = false;
+          }
+          // check if all true
+          let allTrue = true;
+          data.forEach((value: any, ind: number) => {
+            if (!data[ind]['check']) {
+              allTrue = false;
+            }
+          });
+          if (allTrue) {
+            this.selectAllCheckBox = true;
+          }
+        }
+        // this.dataSource = new MatTableDataSource<any>(data);
+        const filteredIds = this.clickedCheckBoxes;
+        // .map(
+        //   (index) => data[index]['_id']
+        // );
+        console.log('Filtered ids ', filteredIds, 'affected ', column);
+        if (column.visible_edit_affectee) {
+          applyAffectee(
+            column.visible_edit_affectee as Array<string>,
+            this.commonService
+          );
+        }
+        if (column.affectee) {
+          // applyAffectee(column.affectee as Array<string>, this.commonService);
+          console.log('Data is here of affectee');
+          for (let aff of column.affectee) {
+            if (
+              !!aff &&
+              !!aff.action &&
+              aff.action.includes(AFFECTED_ACTION['onClick'])
+            ) {
+              this.commonService.setApplyAffectee(aff);
+            }
+          }
+        }
+        this.commonService.setDeleteTableItems(filteredIds);
+      } else if (
+        column.key !== 'kebabMenu' &&
+        this.clickedCheckBoxes.length == 0
+      ) {
+        let idCTAPolicy = structuredClone(this.idColumnPolicyForCTA);
+        if (idCTAPolicy) {
+          let idColumn = idCTAPolicy['1240'];
+          let idCTA = idColumn.cta;
+          idCTA['click'].detail.url = row['_id'];
+          idCTA['click'].detail.data.params.resourceId = row['_id'];
+          idColumn.name = row['name'] != undefined ? row['name'] : row['label'];
+          console.log('Column name idCTA ', idColumn);
+          this.commonService.callCta(idColumn);
+        }
+      }
+
+      //! dangerous hardcode for checkbox
+
+      console.log(
+        'Clicked in checkbox',
+        index,
+        cta,
+        this.clickedCheckBoxes,
+        this.element.fValue
+      );
+    }
+  }
   getGroupElement(group: any) {
     return { ...group, ...group.paginator, page_type: 'group' };
   }
@@ -195,30 +722,39 @@ export class TableGroupByComponent {
     }
     console.log(
       '$tablegroup closingpanel emitting from tablegb ',
-      $group.check,
+      $group.check
     );
     $event.stopPropagation();
+    // this.commonService.getItemsPerPage() != undefined
+    //   ? this.commonService.getItemsPerPage()
+    //   : 10,
     $group['paginator'] = {
       fValue: $group.count,
-      itemPerPage:
-        this.commonService.getItemsPerPage() != undefined
-          ? this.commonService.getItemsPerPage()
-          : 10,
+      itemPerPage: 10,
       pageNumber: 1,
       type: 'group',
     };
     console.log('$group by', structuredClone($group.check));
     // this.updateAllHeights(false, null);
-    if (!$group.check) {
-      // $group.check=structuredClone($group.check)
-      if ($group.parent == undefined) {
-        this.commonService.setSelectedGroupBy(null);
-        this.commonService.setPreviousSelectedGroupBy(null);
-      }
-      console.log('setting expansion group', $group);
-      this.commonService.setExpansionOpenGroupBy($group);
-
+    if (!$group.opened) {
+      console.log('Table groupby inside openPanel ', $group);
+      this.projection = this.commonService.getFieldProjection();
+      this.fieldviews_id = this.commonService.getFieldViewsId();
+      const query: any = [];
+      $group.loading = true;
+      $group.opened = true;
+      $group.init = true;
+      this.activatePage = 1;
+      this.getViewData(query, this.projection, this.fieldviews_id, $group);
+      // $group.check = structuredClone($group.check);
+      // if ($group.parent == undefined) {
+      //   this.commonService.setSelectedGroupBy(null);
+      //   this.commonService.setPreviousSelectedGroupBy(null);
       // }
+      // console.log('setting expansion group', $group);
+      // this.commonService.setExpansionOpenGroupBy($group);
+
+      // // }
       // this.expanded = true;
     }
   }
@@ -239,6 +775,165 @@ export class TableGroupByComponent {
   scrollToPanel(panel: HTMLElement) {
     if (panel) {
       panel.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+  }
+
+  compareFn(a: KeyValue<string, any>, b: KeyValue<string, any>): number {
+    return a?.value[1240]?.layout.x - b?.value[1240]?.layout.x;
+  }
+
+  isM2oCTA(cta: any) {
+    return (
+      this.isListView &&
+      cta?.click?.type !== undefined &&
+      Number.isInteger(cta.click.type) &&
+      typeof cta.click.detail?.url === 'string' &&
+      cta.click.detail.url.includes('m2o')
+    );
+  }
+
+  parseTableData(
+    element: FieldInterface,
+    tableData: any,
+    table: boolean = false
+  ) {
+    if (
+      element[1240] != undefined &&
+      element[1240].valRepresentation != undefined
+    ) {
+      if (
+        element[1240].valRepresentation === REV_VAL_REPRESENTATION['TEXT'] ||
+        element[1240].valRepresentation === REV_VAL_REPRESENTATION['TEXTBOX'] ||
+        element[1240].valRepresentation === REV_VAL_REPRESENTATION['TEXTAREA']
+      ) {
+        switch (element.fType) {
+          case REV_TYPE_ENUM['SELECTION']:
+            const keyValue = tableData[element.key as string];
+            const valOpValue = element.valueOptions?.find(
+              (vop) => vop.key === keyValue
+            )?.label;
+            tableData[element.key as string] =
+              valOpValue != undefined ? valOpValue : table ? '--' : null;
+            break;
+          case REV_TYPE_ENUM['MANY2ONE']: //Implement for many2many and one2many but for many2many it is getting multi fields because relation is with key
+            if (
+              tableData[element.key as string] != undefined &&
+              tableData[element.key as string].value != undefined &&
+              tableData[element.key as string].time != undefined
+            ) {
+              const $time = new Date(tableData[element.key as string].time);
+              let hours = $time.getHours();
+              let ampm = hours >= 12 ? 'PM' : 'AM';
+              const ist_time = `${String($time.getDate()).padStart(
+                2,
+                '0'
+              )}/${String($time.getMonth() + 1).padStart(2, '0')}/${String(
+                $time.getFullYear()
+              ).padStart(2, '0')}, ${String(
+                hours % 12 ? hours % 12 : 12
+              ).padStart(2, '0')}:${String($time.getMinutes()).padStart(
+                2,
+                '0'
+              )} ${ampm}`;
+              tableData[element.key as string] = ` ${
+                tableData[element.key as string].value
+              } \n \n ${ist_time} `;
+            } else {
+              tableData[element.key as string] =
+                tableData[element.key as string] != undefined &&
+                tableData[element.key as string].label != undefined //!REVERETED AGAIN TO LABEL because for now backend sends label
+                  ? tableData[element.key as string].label
+                  : tableData
+                  ? '--'
+                  : null;
+            }
+            break;
+          case REV_TYPE_ENUM['MANY2MANY']:
+            const data = tableData[element.key as string];
+            let fValue = '';
+            if (!!data && Array.isArray(data)) {
+              data.forEach((d: any, index: number) => {
+                if (index == 0) {
+                  if (d.label) fValue += d.label;
+                  else if (d.name) fValue += d.name;
+                } else {
+                  if (d.label) fValue += `,${d.label}`;
+                  else if (d.name) fValue += `,${d.name}`;
+                }
+              });
+              return fValue;
+            } else {
+              return data;
+            }
+          default:
+            tableData[element.key as string] =
+              tableData[element.key as string] != undefined
+                ? tableData[element.key as string]
+                : table
+                ? '--'
+                : null;
+            break;
+        }
+      } else if (
+        element[1240].valRepresentation === REV_VAL_REPRESENTATION['DROPDOWN']
+      ) {
+        switch (element.type) {
+          case REV_TYPE_ENUM['MANY2ONE']:
+            tableData[element.key as string] =
+              tableData[element.key as string] != undefined
+                ? tableData[element.key as string].key
+                : null;
+            break;
+          case REV_TYPE_ENUM['MANY2MANY']:
+            // return ['00001392', '00001393'];
+            tableData[element.key as string] = tableData[element.key as string];
+            return;
+          default:
+            tableData[element.key as string] =
+              tableData[element.key as string] != undefined
+                ? tableData[element.key as string]
+                : null;
+            break;
+        }
+      } else {
+        tableData[element.key as string] = tableData[element.key as string];
+      }
+    } else {
+      tableData[element.key as string] = tableData[element.key as string];
+    }
+  }
+
+  ngOnDestory() {
+    this.groupByPaginationSubscription &&
+      this.groupByPaginationSubscription.unsubscribe();
+    this.activatedRouteSubscription &&
+      this.activatedRouteSubscription.unsubscribe();
+  }
+
+  matchGroupInDataSource(dataSource: any, group: any) {
+    if (dataSource != undefined) {
+      for (let dS of dataSource) {
+        if (
+          (dS.parentValue === group.parentValue && dS.value === group.value) ||
+          (group.groupId === 0 && dS.value === group.value)
+        ) {
+          return dS;
+        }
+
+        if (
+          dS.childs &&
+          dS.childs.sfg_type === 'group' &&
+          dS.childs.data != undefined
+        ) {
+          const groupInDataSource: any = this.matchGroupInDataSource(
+            dS.childs.data,
+            group
+          );
+          if (groupInDataSource) {
+            return groupInDataSource;
+          }
+        }
+      }
     }
   }
 }
