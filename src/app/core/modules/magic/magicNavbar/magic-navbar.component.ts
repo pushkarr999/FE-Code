@@ -57,6 +57,7 @@ import { MagicModalComponent } from '../magic-modal/magic-modal.component';
 })
 export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
   isLoading: boolean = false;
+  isColumn: boolean = false;
   disableDelete: boolean = false;
   activeTabIndex: number = 0;
   previousStateOfGridComponents: any;
@@ -449,22 +450,32 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
       ],
     },
     {
-      key: 'help',
-      fValue: 'xy2z',
-      name: 'Help text',
+      key: 'placeHolder',
+      name: 'Place Holder',
+      placeholder: 'Enter Place Holder',
       valRepresentation: 11,
+      // fValue: 'xyz',
       canEdit: true,
       visibleType: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 16, 17, 18],
     },
     {
-      key: 'systemField',
-      fValue: true,
-      name: 'System Field',
-      valRepresentation: 19,
-      canEdit: false,
-      visibility: 2,
+      key: 'help',
+      fValue: 'xy2z',
+      name: 'Help text',
+      placeholder: 'Enter Help Text',
+      valRepresentation: 11,
+      canEdit: true,
       visibleType: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 16, 17, 18],
     },
+    // {
+    //   key: 'systemField',
+    //   fValue: true,
+    //   name: 'System Field',
+    //   valRepresentation: 19,
+    //   canEdit: false,
+    //   visibility: 2,
+    //   visibleType: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 16, 17, 18],
+    // },
     //below code can temporarily be commented in case of wrong data passed due to expression builder
     {
       key: 'expr.user',
@@ -474,7 +485,7 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
       valRepresentation: 12,
       canEdit: false,
       fIcon: 'fullscreen',
-      visibleType: [14],
+      visibleType: [14, 21],
     },
     {
       key: 'access.view',
@@ -496,6 +507,33 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
       fType: 8,
       elementType: 8,
       placeHolder: 'Select a Role',
+      visibleType: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 16, 17, 18],
+    },
+    {
+      key: 'reqv.isRequired',
+      fValue: false,
+      name: 'Required',
+      valRepresentation: 19,
+      canEdit: true,
+      visibility: 2,
+      visibleType: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 16, 17, 18],
+    },
+    {
+      key: 'edit.isEditable',
+      fValue: false,
+      name: 'Editable',
+      valRepresentation: 19,
+      canEdit: true,
+      visibility: 2,
+      visibleType: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 16, 17, 18],
+    },
+    {
+      key: 'visible.isVisible',
+      fValue: false,
+      name: 'Visible',
+      valRepresentation: 19,
+      canEdit: true,
+      visibility: 2,
       visibleType: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 16, 17, 18],
     },
   ];
@@ -900,7 +938,11 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
         (index: string) => NEW_FIELD_LIST[parseInt(index, 10)],
       );
       this.newFieldListLength = Math.ceil(this.newFieldList.length / 4);
-      console.log('THESE ARE THE FILTERED LIST', this.newFieldList);
+      console.log(
+        'THESE ARE THE FILTERED LIST',
+        this.newFieldList,
+        this.newFieldListLength,
+      );
 
       if (navbarComponents.length < 2) {
         this.existingFieldList = [];
@@ -939,23 +981,23 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
       });
     this.commonService.getPageListener().subscribe((data) => {});
 
-    this.getMagicNavbarDataSubscription=  this.commonService.getMagicNavbarDataSubscription().subscribe((data) => {
-        console.log('$magicNavbarDataSubscription ',data);
-        if(data.collection=='fields'){
-          this.fieldsTabProperties.forEach((field) =>{
+    this.getMagicNavbarDataSubscription = this.commonService
+      .getMagicNavbarDataSubscription()
+      .subscribe((data) => {
+        console.log('$magicNavbarDataSubscription ', data);
+        if (data.collection == 'fields') {
+          this.fieldsTabProperties.forEach((field) => {
             // console.log('$changingsTabProperties ',field);
-            field.fValue=data['data'][field.key+'']
-            this.fieldsNewCopy[field.key+''] = field.fValue;
-          })
+            field.fValue = data['data'][field.key + ''];
+            this.fieldsNewCopy[field.key + ''] = field.fValue;
+          });
+        } else if (data.collection == 'fieldviews') {
+          this.fieldsViewProperties.forEach((field) => {
+            console.log('$changingsTabProperties ', field);
+            field.fValue = data['data'][field.key + ''];
+          });
         }
-        else  if(data.collection=='fieldviews'){
-          this.fieldsViewProperties.forEach((field) =>{
-            console.log('$changingsTabProperties ',field);
-            field.fValue=data['data'][field.key+'']
-          })
-        }
-      })
-
+      });
 
     this.tableColumListenerSubscription = this.commonService
       .getTableColumnsListener()
@@ -1269,10 +1311,23 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
             | any,
         ) => {
           this.previousFieldView = element.field;
-          console.log('GETSELECT LISTENer ', element);
+
+          //to conditionally show edit visualization and read visualization dropdown for table columns only
+          if (element?.gridType == 'column') {
+            console.log('iscolumn', this.isColumn, element.gridType);
+            this.isColumn = true;
+          } else {
+            this.isColumn = false;
+          }
+          console.log(
+            'GETSELECT LISTENer ',
+            element,
+            this.commonService.getSelectedElementKey(),
+          );
           if (!isNotPresent(element.fType))
             this.selectedElementType = element.fType;
           else this.selectedElementType = 3;
+
           if (element.action == 'deselect') {
             this.selectTab(0, false);
           } else {
@@ -1340,6 +1395,11 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
                 help: 1,
                 'dbConfig.dbType': 1,
                 'dbConfig.primaryKey': 1,
+                'visible.isVisible': 1,
+                'edit.isEditable': 1,
+                'reqv.isRequired': 1,
+                placeHolder: 1,
+
                 query: `_id eq '${this.selectedElement._id}'`,
               },
               fieldViews: [this.selectedElement.fieldviews_id],
@@ -2213,7 +2273,11 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
       fields['accessControl'] = false;
     }
     fields = unflattenObject(fields);
-    console.log('These are the fields', fields, this.selectedElement);
+    console.log(
+      'These are the fields',
+      structuredClone(fields),
+      this.selectedElement,
+    );
 
     //if key is changed for m2o for m2m change localKey of relation as well
     if (
@@ -2647,8 +2711,8 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
     if (this.deleteFieldSubscription)
       this.deleteFieldSubscription.unsubscribe();
 
-    if(this.getMagicNavbarDataSubscription){
-      this.getMagicNavbarDataSubscription.unsubscribe()
+    if (this.getMagicNavbarDataSubscription) {
+      this.getMagicNavbarDataSubscription.unsubscribe();
     }
 
     this.dataInMagicNavBarSubscription &&

@@ -95,7 +95,7 @@ export const makeGridsterPolicy = (
       } // adding parent label if available
       // console.log('EVALUATING CONDITION ', fields[fieldIndex]);
       // console.log('This is my fields', fields[fieldIndex], parentGridKey);
-      if(fields[fieldIndex].key=='unqv.condition.expr'){
+      if (fields[fieldIndex].key == 'unqv.condition.expr') {
         console.log('$makeGridsterFIeld ', fields[fieldIndex]);
       }
       fields[fieldIndex].parentGridKey = parentGridKey;
@@ -109,6 +109,8 @@ export const makeGridsterPolicy = (
           fields[fieldIndex].canEdit = canEdit;
           fields[fieldIndex].access_view = isVisible;
           fields[fieldIndex].access_control = canEdit;
+          fields[fieldIndex].edit!.isEditable = canEdit;
+          fields[fieldIndex].visible.isVisible = isVisible;
         }
       } else {
         fields[fieldIndex].canEdit = fields[fieldIndex].edit?.isEditable;
@@ -239,6 +241,10 @@ export const makeGridsterPolicy = (
     //Setting the structuredClone of this function so that app-icon is set properly while setting icon in widget
     policy[element] = structuredClone(
       insertFieldViewsIntoScreenSize(policy[element]),
+    );
+    console.log(
+      'Policy by parent key is here ',
+      policy[parentGridKey as string],
     );
     if (policy[element].childs) {
       let parent = policy[element].name;
@@ -655,8 +661,11 @@ export const addAffectee = (
     dependentKey: string,
     affecteeKey: string,
   ) {
-    function searchAndAddAffectee(obj: any) {
-      console.log('AFFECTEEE key ', affecteeKey, dependentKey, policy);
+    function searchAndAddAffectee(
+      obj: any,
+      isAccess: boolean,
+      access_control: boolean,
+    ) {
       Object.keys(obj).forEach((fieldId) => {
         const field = obj[fieldId];
         // console.log('AFFeTCEE code ', field.key, affecteeKey);
@@ -673,16 +682,50 @@ export const addAffectee = (
           }
         }
 
+        if (isAccess && !access_control && field && field.edit != undefined) {
+          field.accessControl = isAccess;
+          field.access_control = access_control;
+          field.edit.isEditable = access_control;
+          field.canEdit = access_control;
+          if (!!field['1240']) field['1240'].canEdit = access_control;
+        }
+
+        // if (field.accessControl && field.access_control === false) {
+        //   field.edit.isEditable = false;
+        //   if (field['1240']) {
+        //     field['1240'].access_control = false;
+        //     field['1240'].edit.isEditable = false;
+        //   }
+        //   if (field.childs) {
+        //     Object.keys(field.childs).forEach((childId) => {
+        //       const child = field.childs[childId];
+        //       child.access_control = false;
+        //       child.edit.isEditable = false;
+
+        //       if (child['1240']) {
+        //         child['1240'].access_control = false;
+        //         child['1240'].edit.isEditable = false;
+        //       }
+        //       if (child.childs) searchAndAddAffectee(child.childs);
+        //     });
+        //   }
+        // } else {
         // Recursively check in childs if present
         if (field.childs) {
-          searchAndAddAffectee(field.childs);
+          console.log('Current field access control ', field);
+          searchAndAddAffectee(
+            field.childs,
+            field.accessControl,
+            field.access_control,
+          );
+          // }
         }
       });
     }
 
     // Start searching for the matching key in policy.body and policy.header
-    searchAndAddAffectee(policy.body);
-    searchAndAddAffectee(policy.header);
+    searchAndAddAffectee(policy.body, true, true);
+    searchAndAddAffectee(policy.header, true, true);
   }
 
   // Start the traversal for body and header
@@ -706,7 +749,8 @@ export const evaluateEditCondtions = (field: FieldInterface, data: any) => {
     );
     const functionExpression = evaluateFunction(
       field.edit.condition.expr,
-      newData, {}
+      newData,
+      {},
     );
     // console.log('EVALUATING edit CONDITION', functionExpression, newData);
 
@@ -742,10 +786,16 @@ export const evaluateVisibleCondtions = (
       policy,
       field.visible.condition.dependentField as string[],
     );
-    console.log('EVALUATING visible CONDITIONss data ', newData);
+    console.log(
+      'EVALUATING visible CONDITIONss data ',
+      newData,
+      ' fields ',
+      field,
+    );
     const functionExpression = evaluateFunction(
       field.visible.condition.expr,
-      newData, {}
+      newData,
+      {},
     );
     console.log(
       'EVALUATING visible CONDITIONss',
@@ -764,17 +814,16 @@ export const evaluateVisibleCondtions = (
 
 export function evaluateFunction(func: any, data: any, fields: any) {
   try {
-    const dataKeys=Object.keys(data||{});
-    if (dataKeys.length>0){
-      dataKeys.forEach(key=>{
-        if(key.includes('magicModal')){
-          let newKey=key.slice(10);
-          data[newKey]=data[key]
+    const dataKeys = Object.keys(data || {});
+    if (dataKeys.length > 0) {
+      dataKeys.forEach((key) => {
+        if (key.includes('magicModal')) {
+          let newKey = key.slice(10);
+          data[newKey] = data[key];
         }
-        
-      })
+      });
     }
-    console.log('$NEW EVALUATION FUNCTION ',data);
+    console.log('$NEW EVALUATION FUNCTION ', data);
     const newData = new Function(`return ${func}`)()(data, fields);
     return newData;
   } catch (error) {
@@ -1093,13 +1142,14 @@ export const getBifurcatedDataFromField = (
 };
 
 export const getKeysFromObject = (
-  mapObject: { [key: string]: viewMapHelperInterface } | undefined, //figure out how to get rid of this undefined (this comes because childs is optional)
+  mapObject: any, //figure out how to get rid of this undefined (this comes because childs is optional)
   keys: any,
   fieldviews: string[],
   tableElementKey?: string,
   tableKeys?: { key: string; elementType: number }[] | undefined,
   tableViewIds?: string[],
   canvasKeys?: any,
+  tabKeys?: any,
 ) => {
   // console.log('Map object in getKeys from object ', mapObject);
   if (mapObject !== undefined) {
@@ -1165,6 +1215,32 @@ export const getKeysFromObject = (
               tableViewIds,
               canvasKeys,
             );
+          }
+          // this else if is for tabs
+          else if (mapObject[obj].elementType == 2) {
+            keys[mapObject[obj].key] = 1;
+            let objectKeys: any = Object.keys(mapObject[obj].childs);
+            let tabFieldViews: any = [];
+            //only send the childs of the selected tab
+            objectKeys.forEach((key: string) => {
+              keys[mapObject[obj].childs[key].key] = 1;
+              fieldviews.push(mapObject[obj].childs[key].fieldviews_id);
+              tabFieldViews.push(mapObject[obj].childs[key].fieldviews_id);
+            });
+            tabKeys[obj] = tabFieldViews;
+            //dont call further childs as we want only the data of first child
+            // console.log("These are the childs",objectKeys, mapObject[obj].childs[objectKeys[0]]);
+            // if(objectKeys.length > 0 && mapObject[obj].childs != undefined && mapObject[obj].childs[objectKeys[0]] != undefined){
+            //   getKeysFromObject(
+            //     mapObject[obj].childs[objectKeys[0]].childs,
+            //     keys,
+            //     fieldviews,
+            //     '',
+            //     tableKeys,
+            //     tableViewIds,
+            //     canvasKeys,
+            //   );
+            // }
           } else {
             keys[mapObject[obj].key] = 1;
             getKeysFromObject(
@@ -1239,6 +1315,7 @@ export const getKeysFromViewMap = (
   tableViewIds?: string[],
   tableProjection?: any,
   canvasKeys?: any,
+  tabKeys?: any,
 ) => {
   if (!isNotPresent(viewMap['header'])) {
     let header: { [key: string]: viewMapHelperInterface } = viewMap['header'];
@@ -1262,6 +1339,7 @@ export const getKeysFromViewMap = (
       tableKeys,
       tableViewIds,
       canvasKeys,
+      tabKeys,
     );
   }
   if (!isNotPresent(viewMap['footer'])) {
@@ -1276,7 +1354,7 @@ export const getKeysFromViewMap = (
       canvasKeys,
     );
   }
-  return [keys, fieldviews, tableKeys, tableViewIds, canvasKeys];
+  return [keys, fieldviews, tableKeys, tableViewIds, canvasKeys, tabKeys];
 };
 
 export const getProjectionFromKeys = (keys: string[]) => {
@@ -2290,7 +2368,8 @@ export function expressionEvalution(
 
         const resultEdit = evaluateFunction(
           matchedPolicy.edit.condition.expr,
-          editDependentData, {}
+          editDependentData,
+          {},
         );
         // console.log('Expression evaluation editResult ', resultEdit);
         matchedPolicy.canEdit = resultEdit;
@@ -2313,7 +2392,8 @@ export function expressionEvalution(
 
         const resultVisible = evaluateFunction(
           matchedPolicy.visible.condition.expr,
-          visibleDependentData, {}
+          visibleDependentData,
+          {},
         );
         matchedPolicy['1240'].visible.isVisible = resultVisible;
         matchedPolicy.isVisible = resultVisible;
@@ -2345,7 +2425,12 @@ export function getDependentFieldData(
   function traverseFields(fields: { [_id: string]: FieldInterface }) {
     for (const fieldId in fields) {
       const field = fields[fieldId];
-
+      console.log(
+        'Traverse field in getDependentFieldData ',
+        field,
+        ' dependentFields ',
+        dependentFields,
+      );
       if (dependentFields.includes(field._id as string)) {
         result[field.key as string] = field.fValue; //!changing mapping from _id to key to maintain readability in function
       }
@@ -2369,7 +2454,7 @@ export function getDependentFieldDataByFieldView(
   dependentFields: Array<string>,
 ) {
   let result: any = {};
-  let policy: any = {}
+  let policy: any = {};
 
   function traverseFields(fields: { [_id: string]: FieldInterface }) {
     for (const fieldId in fields) {
@@ -2978,7 +3063,11 @@ export function fieldValidationAccordingToValueType(
       inputValue.length > 0
     ) {
       console.log('in validation of integer', inputValue.includes('.'));
-      if (policyItem.fType == REV_TYPE_ENUM['DATETIME'] || policyItem.fType == REV_TYPE_ENUM['DATE'] || policyItem.fType == REV_TYPE_ENUM['TIME']) {
+      if (
+        policyItem.fType == REV_TYPE_ENUM['DATETIME'] ||
+        policyItem.fType == REV_TYPE_ENUM['DATE'] ||
+        policyItem.fType == REV_TYPE_ENUM['TIME']
+      ) {
         //checking datetime format
         if (
           policyItem[1240].valRepresentation ==
@@ -3462,12 +3551,12 @@ export function findFieldByKeyInPolicy(
   key: { ref_id: string; action: string },
   policy: any,
 ) {
-  console.log('$findFieldByKeyInPolicy ',key);
+  console.log('$findFieldByKeyInPolicy ', key);
   let keySplit = key.ref_id.split('.').splice(1);
   let current = policy;
   for (let k = 0; k < keySplit.length; k++) {
     if (k === keySplit.length - 1) {
-      console.log('$Return findFieldByKeyInPolicy ',current);
+      console.log('$Return findFieldByKeyInPolicy ', current);
       return current[keySplit[k]];
     } else {
       if (current && current[keySplit[k]]) {
@@ -3483,7 +3572,7 @@ export function findFieldByKeyInPolicy(
       }
     }
   }
-  console.log('$Return findFieldByKeyInPolicy ',current);
+  console.log('$Return findFieldByKeyInPolicy ', current);
 
   return current;
 }
@@ -3574,12 +3663,14 @@ export function applyAffectedv2(
           let reCalculate = false;
           const dependentFields = aff.dependentFields;
           if (dependentFields.length != 0) {
-            const [dependentFieldData, dependentField] = getDependentFieldDataByFieldView(
-              policy,
-              dependentFields,
+            const [dependentFieldData, dependentField] =
+              getDependentFieldDataByFieldView(policy, dependentFields);
+            console.log('$affected dependentFieldData', dependentFieldData);
+            const exprReturn = evaluateFunction(
+              aff.expr,
+              dependentFieldData,
+              dependentField,
             );
-            console.log('$affected dependentFieldData',dependentFieldData);
-            const exprReturn = evaluateFunction(aff.expr, dependentFieldData, dependentField);
             console.log('Data is here of affectee exprReturn ', exprReturn);
             for (let expr in exprReturn) {
               if (!fieldDef.access_view) {
@@ -3617,7 +3708,7 @@ export function applyAffectedv2(
   }
 }
 
-export function  findMatchingFields(
+export function findMatchingFields(
   policy: { [key: string]: FieldInterface },
   keys: string[],
 ): { [key: string]: FieldInterface }[] {

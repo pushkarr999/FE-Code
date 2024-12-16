@@ -1,4 +1,4 @@
-<div class="magicLabelButtonContainer">
+<div class="magicLabelButtonContainer" [customStyle]="element">
   <div class="labelAndIcon">
     <label
       class="magicLabel"
@@ -8,8 +8,34 @@
       }}<span
         *ngIf="element.name && element.name.length > 0"
         class="magicLabel"
-      ></span></label
-    ><mat-icon
+      ></span
+    ></label>
+    <span
+      class="colon"
+      *ngIf="
+        element.name &&
+        element.name.length > 0 &&
+        element &&
+        ((element[1240] &&
+          element[1240].visibility !== undefined &&
+          element[1240].visibility ==
+            VISIBILITY_ENUM['LABEL_WITH_COLON_AND_VALUE']) ||
+          (element.visibility !== undefined &&
+            element.visibility ==
+              VISIBILITY_ENUM['LABEL_WITH_COLON_AND_VALUE']))
+      "
+      style="
+        font-size: 12px;
+        display: flex;
+        padding-right: 4px;
+        font-family: inherit;
+        color: inherit;
+        font-size: inherit;
+      "
+    >
+      :
+    </span>
+    <mat-icon
       *ngIf="element.name && element.name.length > 0 && element.help"
       [svgIcon]="'tooltip'"
       style="

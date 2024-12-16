@@ -341,3 +341,18 @@
   padding-inline: 1rem;
   cursor: pointer;
 }
+
+// .dropDownInputField{
+
+//   ::ng-deep .mat-mdc-form-field-type-mat-select .mat-mdc-text-field-wrapper:hover{
+//     background-color: #f8f9fa !important;
+//     border-radius: 4px;
+//   }
+// }
+.dropDownInputField {
+  ::ng-deep .mat-mdc-text-field-wrapper:hover {
+    // background-color: black !important;;
+    background-color: #f8f9fa !important;
+    border-radius: 4px;
+  }
+}

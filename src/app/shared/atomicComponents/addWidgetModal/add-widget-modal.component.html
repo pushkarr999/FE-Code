@@ -17,7 +17,11 @@
       ></mat-icon>
     </div>
     <div *ngIf="!isLoading" class="pageSearchDiv">
-      <app-filter *ngIf="!isLoading" [element]="filterElement" style="height: 1.25rem;"></app-filter>
+      <app-filter
+        *ngIf="!isLoading"
+        [element]="filterElement"
+        style="height: 1.25rem"
+      ></app-filter>
       <app-paginator
         *ngIf="!isLoading"
         [element]="page_element"

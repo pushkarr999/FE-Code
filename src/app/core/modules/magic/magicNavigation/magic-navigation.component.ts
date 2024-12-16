@@ -10,8 +10,6 @@ import { EnumInterface } from 'src/app/utilities/interfaces/common.interface';
 import FieldInterface from 'src/app/utilities/interfaces/field.interface';
 import { BackendService } from 'src/app/core/commonServices/backend.service';
 import { Subscription } from 'rxjs';
-import { query } from '@angular/animations';
-
 @Component({
   selector: 'app-magic-navigation',
   templateUrl: './magic-navigation.component.html',
@@ -103,7 +101,7 @@ export class MagicNavigationComponent implements OnInit, OnDestroy {
     private router: Router,
     private commonService: CommonService,
     private activeRoute: ActivatedRoute,
-    private backendService: BackendService
+    private backendService: BackendService,
   ) {}
 
   ngOnInit(): void {
@@ -223,7 +221,7 @@ export class MagicNavigationComponent implements OnInit, OnDestroy {
           if (typeof nav == 'object' && Object.keys(nav).length > 0)
             this.navbarPolicy = nav;
           this.populateNavigationType(navModels);
-        }
+        },
       );
   }
   ngOnDestroy(): void {
@@ -323,14 +321,14 @@ export class MagicNavigationComponent implements OnInit, OnDestroy {
               label: data.name,
               ...data,
             };
-          }
+          },
         );
         this.viewMapList.fValue = result.result.data.listTable[1]._id;
         this.viewMapSelected(result.result.data.listTable[1], true);
       },
       (error: any) => {
         console.log('!! error from read', error);
-      }
+      },
     );
   }
 
@@ -358,12 +356,20 @@ export class MagicNavigationComponent implements OnInit, OnDestroy {
     });
     console.log('$viewMapSelected ', url, collection, tabId, collectionId);
     // const collection=
+
+    let navigationUrl = `${url}?collection=${collection}&collectionId=${collectionId}&magic=true&developer=true`;
+
+    if (tabId != null || tabId != undefined) {
+      navigationUrl += `&tabId=${tabId}`;
+    }
+
+    if (typeId != null || typeId != undefined) {
+      navigationUrl += `&typeId=${typeId}`;
+    }
     this.router
       .navigateByUrl('/loader', { skipLocationChange: true })
       .then(() => {
-        this.router.navigateByUrl(
-          `${url}?collection=${collection}&collectionId=${collectionId}&tabId=${tabId}&typeId=${typeId}&magic=true&developer=true`
-        );
+        this.router.navigateByUrl(navigationUrl);
       });
   }
 
@@ -371,7 +377,7 @@ export class MagicNavigationComponent implements OnInit, OnDestroy {
     console.log('$event ', event);
     console.log(
       '$selectedCollection before',
-      structuredClone(this.selectedCollection)
+      structuredClone(this.selectedCollection),
     );
 
     let eventValue = (event as any).value;
@@ -390,12 +396,12 @@ export class MagicNavigationComponent implements OnInit, OnDestroy {
       this.activeViewIndex == 0
         ? 'list'
         : this.activeViewIndex == 1
-        ? 'detail'
-        : this.activeViewIndex == 2
-        ? 'search'
-        : this.activeViewIndex == 3
-        ? 'flow'
-        : 'navbar'; // ! IMPROVE THIS LOGIC
+          ? 'detail'
+          : this.activeViewIndex == 2
+            ? 'search'
+            : this.activeViewIndex == 3
+              ? 'flow'
+              : 'navbar'; // ! IMPROVE THIS LOGIC
     this.selectView(this.activeViewIndex, url);
   }
   populateNavigationType(navBar: { [key: string]: FieldInterface }) {
@@ -417,7 +423,7 @@ export class MagicNavigationComponent implements OnInit, OnDestroy {
             'ACCORDION'
           ) {
             this.populateNavigationType(
-              navBar[key].childs as { [key: string]: FieldInterface }
+              navBar[key].childs as { [key: string]: FieldInterface },
             );
           }
         }
@@ -466,12 +472,12 @@ export class MagicNavigationComponent implements OnInit, OnDestroy {
           this.activeViewIndex == 0
             ? 'list'
             : this.activeViewIndex == 1
-            ? 'detail'
-            : this.activeViewIndex == 2
-            ? 'search'
-            : this.activeViewIndex == 3
-            ? 'flow'
-            : 'navbar';
+              ? 'detail'
+              : this.activeViewIndex == 2
+                ? 'search'
+                : this.activeViewIndex == 3
+                  ? 'flow'
+                  : 'navbar';
 
         if (url == 'flow') {
           this.commonService.setTriggerFlowChange(valOptions[0].key);
@@ -482,7 +488,7 @@ export class MagicNavigationComponent implements OnInit, OnDestroy {
       },
       (error: any) => {
         console.log('!! error from read', error);
-      }
+      },
     );
   }
 
@@ -492,12 +498,12 @@ export class MagicNavigationComponent implements OnInit, OnDestroy {
       this.activeViewIndex == 0
         ? 'list'
         : this.activeViewIndex == 1
-        ? 'detail'
-        : this.activeViewIndex == 2
-        ? 'search'
-        : this.activeViewIndex == 3
-        ? 'flow'
-        : 'navbar';
+          ? 'detail'
+          : this.activeViewIndex == 2
+            ? 'search'
+            : this.activeViewIndex == 3
+              ? 'flow'
+              : 'navbar';
     let queryParams = {
       collection: this.selectedCollection,
       magic: true,

@@ -103,6 +103,7 @@ export class ContainerComponent {
   isTableCardDragged: boolean = false;
   changedItems: any;
   reCalculateContainerLayoutSubscription!: Subscription;
+  developerMode: boolean = false;
 
   constructor(
     private commonService: CommonService,
@@ -111,7 +112,7 @@ export class ContainerComponent {
     private renderer: Renderer2,
     private activatedRoute: ActivatedRoute,
     private dialog: MatDialog,
-  ) { }
+  ) {}
 
   private eventHandlers = new Map<
     HTMLElement,
@@ -135,7 +136,7 @@ export class ContainerComponent {
         animate: false,
         handle: '.drag',
         staticGrid: false,
-        disableDrag: (this.magicModeEnabled && !this.inMagicModal)? false : true,
+        disableDrag: this.magicModeEnabled && !this.inMagicModal ? false : true,
         disableResize: true,
         cellHeight: 24,
         minRow: 6,
@@ -463,7 +464,9 @@ export class ContainerComponent {
                     (result) => {
                       console.log('!! response from updateAPI', result);
                       this.grid.removeWidget(widget, true, false);
-                      this.commonService.setCompleteViewMap(result.data[0].data);
+                      this.commonService.setCompleteViewMap(
+                        result.data[0].data,
+                      );
                       //delete space from container
                       this.onDeleteContainerItems(element._id);
                       this.commonService.changePage(0);
@@ -512,8 +515,8 @@ export class ContainerComponent {
           id,
           obj.element.id,
           CONTAINER_FIELDS[obj.element.id] == true ||
-          (typeof CONTAINER_FIELDS[obj.element.id] == 'object' &&
-            CONTAINER_FIELDS[obj.element.id].includes(id)),
+            (typeof CONTAINER_FIELDS[obj.element.id] == 'object' &&
+              CONTAINER_FIELDS[obj.element.id].includes(id)),
         );
         const newClassName = 'grid-stack-placeholder';
         let newClassStyles = '';
@@ -799,8 +802,8 @@ export class ContainerComponent {
         if (
           !this.containerFieldChangeDueToIncorrectDrop &&
           !this.containerFieldChangeDueMagicModeToggle &&
-          !this.isTableCardDragged
-          && this.changedItems
+          !this.isTableCardDragged &&
+          this.changedItems
         ) {
           this.containerFieldChanged(changedItems);
         } else {
@@ -1281,7 +1284,7 @@ export class ContainerComponent {
 
             fieldData[1] = { ...fieldData[1], relation: relations, fType: 6 };
           }
-          //many to many 
+          //many to many
           else if (result.buttonId == '8') {
             const relations = {
               source: result.object.key,
@@ -1773,7 +1776,7 @@ export class ContainerComponent {
           fieldviews_id: result.data[0].data._id,
         };
         if (result.data[0].data.view['1240'].valRepresentation == 33) {
-          viewMapObj['elementType'] = 3;
+          // viewMapObj['elementType'] = 3;
         }
 
         this.insertInViewMap(viewMapObj, field, result.data[0].data);
@@ -2210,7 +2213,7 @@ export class ContainerComponent {
   //this function emits selected element (used in magic mode for selecting an element)
   selectItem(item: any, event: any): void {
     event.stopPropagation();
-    if (this.magicModeEnabled &&!this.inMagicModal) {
+    if (this.magicModeEnabled && !this.inMagicModal) {
       if (item !== undefined)
         this.commonService.setSelectedElement({
           key: item,
@@ -2218,5 +2221,13 @@ export class ContainerComponent {
           gridKey: this.gridKey,
         });
     }
+  }
+  //tooltip for developer mode
+  getTooltipContent(column: any): string {
+    return `
+      ${column.key},
+      ${column.value.fieldviews_id},
+      ${this.viewMapId.substring(0, 8)}
+    `;
   }
 }

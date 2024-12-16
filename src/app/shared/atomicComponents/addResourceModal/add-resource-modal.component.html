@@ -17,7 +17,11 @@
       ></mat-icon>
     </div>
     <div class="pageSearchDiv">
-      <app-filter [element]="filterElement" style="height: 1.25rem;" #searchBar></app-filter>
+      <app-filter
+        [element]="filterElement"
+        style="height: 1.25rem"
+        #searchBar
+      ></app-filter>
       <!-- adding #searchBar reference to get ngOnDestory method in ts -->
       <app-paginator
         *ngIf="!isLoading"

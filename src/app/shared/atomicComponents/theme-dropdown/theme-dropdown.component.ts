@@ -21,6 +21,8 @@ import { arraysAreDifferent } from 'src/app/utilities/helpers';
 })
 export class ThemeDropdownComponent implements OnChanges, ControlValueAccessor {
   @Input() element!: any;
+  @Input() magicModeEnabled!: any;
+
   VISIBILITY_ENUM = VISIBILITY_ENUM;
   dropdownValue!: any;
   valueIndex!: number;
@@ -31,7 +33,7 @@ export class ThemeDropdownComponent implements OnChanges, ControlValueAccessor {
   filteredFIcon!: string;
   fValueToShow!: string;
   ngOnInit() {
-    console.log('Theme dopdown init', this.element);
+    console.log('Theme dopdown init', this.element, this.magicModeEnabled);
     // this.findMatchingLabel(this.element.fValue)
 
     this.dropdownValue = 2;

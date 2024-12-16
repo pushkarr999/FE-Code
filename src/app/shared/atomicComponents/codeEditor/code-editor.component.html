@@ -3,7 +3,7 @@
     class="app-ace-editor"
     #editor
     [ngStyle]="
-      (magicModeEnabled && !inMagicModal)
+      magicModeEnabled && !inMagicModal
         ? { width: '500px', height: '750px' }
         : { width: '736px', height: '579px', border: '1px solid #ADB5BD' }
     "

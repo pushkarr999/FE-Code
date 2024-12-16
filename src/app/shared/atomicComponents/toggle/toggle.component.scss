@@ -44,7 +44,7 @@ input[type="checkbox"]:disabled {
   font-size: inherit;
 }
 .minWidthLabelAndIcon {
-  min-width: 19ch;
+  min-width: 190px;
 }
 
 .switch input {
@@ -135,5 +135,5 @@ input + .slider {
   white-space: nowrap;
   overflow: hidden;
   max-width: 19ch;
-  color:inherit
+  color: inherit;
 }

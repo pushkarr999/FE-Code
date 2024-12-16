@@ -19,6 +19,12 @@ export class IconRegistryService {
       ),
     );
     this.iconRegistry.addSvgIcon(
+      'clearCross',
+      this.sanitizer.bypassSecurityTrustResourceUrl(
+        '../assets/images/clearCross.svg', //svg resource
+      ),
+    );
+    this.iconRegistry.addSvgIcon(
       'eazyCubeLoading',
       this.sanitizer.bypassSecurityTrustResourceUrl(
         '../assets/images/eazyCubeLoading.svg', //svg resource

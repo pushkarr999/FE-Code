@@ -11,7 +11,7 @@
   min-width: 190px;
   max-width: 23ch;
   font-family: inherit;
-// font-size: inherit;
+  // font-size: inherit;
   color: inherit;
 }
 .textboxContainer {
@@ -70,7 +70,7 @@
     height: inherit;
   }
 
-  ::ng-deep .mat-mdc-text-field-wrapper:hover {
+  ::ng-deep .mat-mdc-text-field-wrapper:hover:not(.mdc-text-field--disabled) {
     background-color: var(--textbox-background-hover-color);
   }
 

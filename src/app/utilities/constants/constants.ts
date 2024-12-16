@@ -349,6 +349,7 @@ export const keysToInsertInsideScreen: string[] = [
   'edit',
   'access_view',
   'access_control',
+  'accessControl',
 ];
 
 export const screenSizes: string[] = ['1240'];
@@ -1166,7 +1167,7 @@ export const NEW_COMPONENT_DATA: DataInterface = {
 };
 
 export const NAVBAR_FIELDS: DataInterface = {
-  newFields: ['0', '12'],
+  newFields: ['0', '12', '15'],
   components: ['3'],
   existingField: true,
 };
@@ -1234,7 +1235,7 @@ export const ADD_SIDEBAR_PER_VIEW: DataInterface = {
     [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 16, 17, 18],
   ],
   search: [[], ['14', '15'], [0, 7, 4]],
-  navbar: [['3'], ['12', '15'], [12]],
+  navbar: [['3'], ['12', '15'], [12, 21]],
   flow: [[], []],
 };
 

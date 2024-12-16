@@ -32,13 +32,13 @@ export class CheckboxComponent implements ControlValueAccessor, OnInit {
 
   @Input() element!: FieldInterface;
   @Input() rowValue!: any;
-  @Input() tableInput!:any;
+  @Input() tableInput!: any;
   @Output() valueChange = new EventEmitter<any>();
   @Input() magicModeEnabled!: boolean;
   @Input() set fValue(value: any) {
     this.element.fValue = value;
   }
-  @Input() inMagicModal: boolean=false;
+  @Input() inMagicModal: boolean = false;
   VISIBILITY_ENUM = VISIBILITY_ENUM;
   captionLabel: string = '';
   selectedCheckBoxes: any = {};
@@ -115,11 +115,14 @@ export class CheckboxComponent implements ControlValueAccessor, OnInit {
   }
 
   ngAfterViewInit() {
-    if( this.labelContent?.nativeElement?.scrollWidth > this.labelContent?.nativeElement?.clientWidth ||
-      this.labelContent?.nativeElement?.scrollWidth >  this.labelContent?.nativeElement?.offsetWidth){
-      this.tooltipText = this.element.name
-    }
-    else{
+    if (
+      this.labelContent?.nativeElement?.scrollWidth >
+        this.labelContent?.nativeElement?.clientWidth ||
+      this.labelContent?.nativeElement?.scrollWidth >
+        this.labelContent?.nativeElement?.offsetWidth
+    ) {
+      this.tooltipText = this.element.name;
+    } else {
       this.tooltipText = undefined;
     }
   }

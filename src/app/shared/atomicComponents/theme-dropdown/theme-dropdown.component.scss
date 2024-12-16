@@ -35,8 +35,11 @@
 }
 .labelAndIcon {
   display: flex;
-  width: 19ch;
-  max-width: 23ch;
+  min-width: 190px;
+  // max-width: 23ch;
+  font-family: inherit;
+  color: inherit;
+  font-size: inherit;
 }
 .maxWidth {
   max-width: 12.5rem;
@@ -49,10 +52,17 @@
   min-width: 100%;
   justify-content: space-between;
   // align-items: center;
+  font-size: 0.75rem;
+  color: #6c757d;
+  font-family: Poppins;
+
   .dropdownLabel {
     // position: fixed;
-    font-size: 0.75rem;
-    color: #6c757d;
+    // font-size: 0.75rem;
+    // color: #6c757d;
+    font-size: inherit;
+    color: inherit;
+    font-family: inherit;
     margin-right: 4px;
     white-space: nowrap;
     max-width: 21ch;

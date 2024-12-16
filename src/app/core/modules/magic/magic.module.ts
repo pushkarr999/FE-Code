@@ -62,7 +62,8 @@ import { MagicModalComponent } from './magic-modal/magic-modal.component';
   exports: [
     MagicNavbarComponent,
     MagicNavigationComponent,
-    MagicExpressionBuilderComponent,MagicToggleComponent
+    MagicExpressionBuilderComponent,
+    MagicToggleComponent,
   ],
 })
 export class MagicModule {}

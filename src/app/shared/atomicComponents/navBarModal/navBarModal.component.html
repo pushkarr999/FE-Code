@@ -16,7 +16,7 @@
       <button class="modelButton" [autofocus]="false" (click)="newModel()">
         New Model
       </button>
-      <button class="modelButton" [disabled]="true" (click)="displayModel()">
+      <button class="modelButton" [disabled]="false" (click)="displayModel()">
         Exisiting Model
       </button>
     </div>
@@ -27,6 +27,7 @@
         <input type="text" [(ngModel)]="inputLabel" (ngModelChange)="transformLabel()" placeholder="Enter Label" /> -->
 
         <app-magic-textbox
+          (disabled)="(true)"
           (input)="valueChanged($event, 'label')"
           [element]="labelField"
         ></app-magic-textbox>
@@ -96,7 +97,7 @@
       <div *ngFor="let oneLabel of filteredLabels; let i = index">
         <div
           class="popupLabels"
-          (click)="selectModel(oneLabel.id)"
+          (click)="selectModel(i)"
           [ngClass]="{ editing: oneLabel.selected }"
         >
           <div class="labelText">{{ oneLabel.name }}</div>

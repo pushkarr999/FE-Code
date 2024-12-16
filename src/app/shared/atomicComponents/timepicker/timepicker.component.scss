@@ -15,6 +15,10 @@
     color: var(--body-regular) !important;
     padding: 0;
   }
+  ::ng-deep .mat-mdc-text-field-wrapper:hover {
+    background-color: #f8f9fa !important;
+    border-radius: 4px;
+  }
 
   ::ng-deep .mdc-text-field--outlined {
     --mdc-outlined-text-field-focus-outline-color: var(
@@ -81,6 +85,7 @@
 }
 
 .component {
+  height: 24px !important;
   .mat-mdc-form-field-input-control.mdc-text-field__input,
   .mat-mdc-text-field-wrapper .mat-mdc-form-field-input-control {
     // height: 10px !important;
@@ -115,8 +120,8 @@
 }
 .labelAndIcon {
   display: flex;
-  min-width: 19ch;
-  max-width: 23ch;
+  min-width: 190px;
+  // max-width: 23ch;
   font-size: inherit;
   font-family: inherit;
   color: inherit;

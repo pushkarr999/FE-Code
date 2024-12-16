@@ -25,7 +25,7 @@ export class CodeEditorComponent implements AfterViewInit {
   @ViewChild('editor') private editor!: ElementRef<HTMLElement>;
   @Input() inputValue!: any;
   @Input() element!: any;
-@Input() inMagicModal!: boolean;
+  @Input() inMagicModal!: boolean;
 
   magicModeEnabled!: boolean;
   aceEditor: any;
@@ -80,7 +80,7 @@ export class CodeEditorComponent implements AfterViewInit {
     this.aceEditor.setOption('printMargin', false);
     if (this.magicModeEnabled && !this.inMagicModal) {
       this.aceEditor.setTheme('ace/theme/twilight');
-    } else if (!this.magicModeEnabled|| this.inMagicModal) {
+    } else if (!this.magicModeEnabled || this.inMagicModal) {
       this.aceEditor.setTheme('ace/theme/chrome');
     }
     console.log(

@@ -36,6 +36,7 @@ export class MagicAccordionsComponent implements OnInit, OnChanges {
   gridstackInitSubscription!: Subscription;
   draggedItem: any;
   @Input() selectedViews!: any;
+  @Input() isColumn!: boolean;
 
   filteredList!: any[];
   searchText!: string;
@@ -43,6 +44,180 @@ export class MagicAccordionsComponent implements OnInit, OnChanges {
     placeholder: 'Search',
     canEdit: true,
     fIcon: 'search',
+  };
+
+  //array of all possible valreps
+
+  allValReps: any[] = [
+    {
+      key: 0,
+      label: 'Text',
+      valRepresentation: 0,
+      canEdit: true,
+      forFtypes: [1, 2, 3, 9],
+    },
+    {
+      key: 6,
+      label: 'Check Box Single Select',
+      valRepresentation: 6,
+      canEdit: true,
+      forFtypes: [0],
+    },
+    {
+      key: 8,
+      label: 'Chip',
+      valRepresentation: 8,
+      canEdit: true,
+      forFtypes: [1, 2, 3, 9],
+    },
+    {
+      key: 9,
+      label: 'Clickable Chip',
+      valRepresentation: 9,
+      canEdit: true,
+      forFtypes: [0],
+    },
+    {
+      key: 11,
+      label: 'Text Box',
+      valRepresentation: 11,
+      canEdit: true,
+      forFtypes: [1, 2, 3, 9],
+    },
+    {
+      key: 12,
+      label: 'Text Area',
+      valRepresentation: 12,
+      canEdit: true,
+      forFtypes: [1, 2, 3, 9],
+    },
+    {
+      key: 13,
+      label: 'Radio Button',
+      valRepresentation: 13,
+      canEdit: true,
+      forFtypes: [0, 4],
+    },
+    {
+      key: 16,
+      label: 'Date Picker',
+      valRepresentation: 16,
+      canEdit: true,
+      forFtypes: [17],
+    },
+    {
+      key: 17,
+      label: 'Time Picker',
+      valRepresentation: 17,
+      canEdit: true,
+      forFtypes: [18],
+    },
+    {
+      key: 18,
+      label: 'Date and Time',
+      valRepresentation: 18,
+      canEdit: true,
+      forFtypes: [5],
+    },
+    {
+      key: 19,
+      label: 'Toggle Button',
+      valRepresentation: 19,
+      canEdit: true,
+      forFtypes: [0],
+    },
+    {
+      key: 20,
+      label: 'Dropdown',
+      valRepresentation: 20,
+      canEdit: true,
+      forFtypes: [0, 4, 7],
+    },
+    {
+      key: 28,
+      label: 'Code Editor',
+      valRepresentation: 28,
+      canEdit: true,
+      forFtypes: [3, 9],
+    },
+    {
+      key: 29,
+      label: 'Password Text Box',
+      valRepresentation: 29,
+      canEdit: true,
+      forFtypes: [1, 2, 3],
+    },
+    {
+      key: 30,
+      label: 'Text Box with Copy',
+      valRepresentation: 30,
+      canEdit: true,
+      forFtypes: [1, 2, 3],
+    },
+    {
+      key: 38,
+      label: 'Multi Checkbox',
+      valRepresentation: 38,
+      canEdit: true,
+      forFtypes: [8, 16],
+    },
+    {
+      key: 39,
+      label: 'Multi Select Dropdown',
+      valRepresentation: 39,
+      canEdit: true,
+      forFtypes: [8, 16],
+    },
+  ];
+
+  //magic dropdown Element for Edit Visualization type
+  editVisualizationDropdown: any = {
+    name: 'Edit Visualization',
+    key: '1240.editRepresentation',
+    placeHolder: 'Enter Edit Visualization',
+    canEdit: true,
+    disabled: false,
+    valueOptions: [],
+  };
+
+  //magic dropdown Element for Read Visualization type
+  readVisualizationDropdown: any = {
+    name: 'Read Visualization',
+    key: '1240.readRepresentation',
+    placeHolder: 'Enter Read Visualization',
+    canEdit: true,
+    disabled: false,
+    valueOptions: [],
+  };
+
+  //magic dropdown Element for visibility
+  visibilityDropdown: any = {
+    name: 'Visibility',
+    key: '1240.visibility',
+    canEdit: true,
+    disabled: false,
+    valueOptions: [
+      {
+        key: 1,
+        label: 'Label',
+      },
+      {
+        key: 2,
+        label: 'Label with Colon and Value',
+      },
+      {
+        key: 3,
+        label: 'Value',
+      },
+      {
+        key: 4,
+        label: 'Label with Value and Caption',
+      },
+      {
+        key: 5,
+        label: 'Value with Caption',
+      },
+    ],
   };
 
   //STRING
@@ -306,7 +481,7 @@ export class MagicAccordionsComponent implements OnInit, OnChanges {
     disabled: false,
   };
 
-  //SELECTION
+  //MULTI SELECTION
   multiSelectionDropdown1440: any = {
     name: 'Visualization types',
     key: '1440.valRepresentation',
@@ -1438,6 +1613,8 @@ export class MagicAccordionsComponent implements OnInit, OnChanges {
     disabled: false,
   };
 
+  //DATE
+
   //DEFAULT VIEW
   defaultViewDropdown1440: any = {
     name: 'Default View',
@@ -1510,7 +1687,37 @@ export class MagicAccordionsComponent implements OnInit, OnChanges {
   ngOnInit(): void {
     console.log('ACCORDION ELEMENT ', structuredClone(this.element));
     if (this.element) {
-      console.log('inside ngoninit element', this.element);
+      //setting valueoptions for visualisation types dropdown based on fType
+      let valueoptions = this.allValReps.filter((item) =>
+        item.forFtypes.includes(this.element.fType),
+      );
+      this.readVisualizationDropdown.valueOptions = valueoptions;
+      this.editVisualizationDropdown.valueOptions = valueoptions;
+      console.log(
+        valueoptions,
+        this.element.fType,
+        'filtered valueoptionss',
+        this.readVisualizationDropdown,
+      );
+
+      //setting fvalue for visibility
+      this.visibilityDropdown.fValue = this.element['1240.visibility'];
+      //setting fvalue for read and edit Visualization
+      this.readVisualizationDropdown.fValue =
+        this.element['1240.readRepresentation'];
+      this.editVisualizationDropdown.fValue =
+        this.element['1240.editRepresentation'];
+
+      console.log(
+        'inside ngoninit element',
+        structuredClone(this.element),
+        this.visibilityDropdown,
+      );
+      if (this.element.fType != 0) {
+        this.visibilityDropdown.valueOptions =
+          this.visibilityDropdown.valueOptions.slice(0, 3);
+      }
+
       if (
         this.element.fType == REV_TYPE_ENUM['STRING'] &&
         this.element.valueType == REV_VALUETYPE_ENUM['STRING']
@@ -1670,6 +1877,9 @@ export class MagicAccordionsComponent implements OnInit, OnChanges {
 
         this.relatedDropdown500.fValue = this.element['500.valRepresentation'];
       }
+
+      //for visibility dropdown
+      // this.visibilityDropdown
     }
     this.filteredList = structuredClone(this.existingFieldList);
 

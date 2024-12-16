@@ -153,15 +153,15 @@ export class VerifyComponent implements OnInit {
           //type invitation
           if (type == 'invitation') {
             if (result.body.result.state == 0) {
-
               const rememberMe = localStorage.getItem('rememberMe');
               const accessToken =
                 localStorage.getItem('accessToken') ||
                 sessionStorage.getItem('accessToken');
-                console.log(
-                  'localstorage getitem status',
-                  rememberMe,accessToken
-                );
+              console.log(
+                'localstorage getitem status',
+                rememberMe,
+                accessToken,
+              );
               if (rememberMe) {
                 if (rememberMe === 'true' && accessToken) {
                   console.log('uniqueOrgList:', orgs);
@@ -172,7 +172,7 @@ export class VerifyComponent implements OnInit {
                   this.router.navigateByUrl(targetRoute);
                 } else if (rememberMe === 'false') {
                   console.log('$rememberMe ');
-                  this.isLoading=false
+                  this.isLoading = false;
                   if (accessToken) {
                     console.log('uniqueOrgList:', orgs);
                     this.commonService.setOrgList(orgs);
@@ -184,12 +184,10 @@ export class VerifyComponent implements OnInit {
                   } else if (!this.router.url.includes('verify?')) {
                     console.log('Access token is not available');
                     this.router.navigateByUrl('login');
-                  }
-                  else{
-                    setTimeout(()=>{
+                  } else {
+                    setTimeout(() => {
                       this.router.navigateByUrl('login');
-
-                    },2000)
+                    }, 2000);
                   }
                 } else {
                   console.log('Access token is not available');
@@ -197,10 +195,9 @@ export class VerifyComponent implements OnInit {
                 }
               } else {
                 console.log('RememberMe not found, redirecting to login page');
-                setTimeout(()=>{
+                setTimeout(() => {
                   this.router.navigateByUrl('login');
-
-                },2000)
+                }, 2000);
               }
             } else if (result.body.result.state == 1) {
               this.commonService.setVerifyData(
@@ -240,11 +237,9 @@ export class VerifyComponent implements OnInit {
 
         localStorage.clear();
         this.hasVerificationFailed = true;
-        if(error.error.message.message=='jwt expired'){
+        if (error.error.message.message == 'jwt expired') {
           // this.hasVerificationFailed=true
-        }
-        else{
-
+        } else {
           this.router.navigate(['login']);
         }
       },

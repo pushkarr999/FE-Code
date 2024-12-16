@@ -1,4 +1,4 @@
-<div class="chipsContainer"  [customStyle]="element">
+<div class="chipsContainer" [customStyle]="element">
   <div
     class="labelAndIcon"
     *ngIf="
@@ -62,7 +62,7 @@
           (element.visibility !== undefined &&
             element.visibility ==
               VISIBILITY_ENUM['LABEL_WITH_COLON_AND_VALUE']) ||
-            element.visibility == VISIBILITY_ENUM['LABEL']) &&
+          element.visibility == VISIBILITY_ENUM['LABEL']) &&
         element.help
       "
       [svgIcon]="'tooltip'"
@@ -86,14 +86,14 @@
         (element.visibility !== undefined &&
           element.visibility != VISIBILITY_ENUM['LABEL']))
     "
-    style="color: inherit; font-family: inherit;"
+    style="color: inherit; font-family: inherit"
   >
     <div
       *ngFor="let chip of chips"
       class="custom-chips"
       [ngClass]="{
         stateDisabled: element['1240']?.valRepresentation == 8,
-      }"  
+      }"
     >
       <mat-icon
         class="iconStyle onlineIcon"

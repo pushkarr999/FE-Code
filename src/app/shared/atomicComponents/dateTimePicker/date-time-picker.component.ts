@@ -1,4 +1,12 @@
-import { Component, Input, ViewChild, ElementRef, Output, EventEmitter, SimpleChanges } from '@angular/core';
+import {
+  Component,
+  Input,
+  ViewChild,
+  ElementRef,
+  Output,
+  EventEmitter,
+  SimpleChanges,
+} from '@angular/core';
 import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
 import { VISIBILITY_ENUM } from 'src/app/utilities/constants/constants';
 import FieldInterface from 'src/app/utilities/interfaces/field.interface';
@@ -135,7 +143,7 @@ export class DateTimePickerComponent implements ControlValueAccessor {
     console.log('Updated elementdt:', structuredClone(this.element));
   }
 
-  ngOnChanges(change: SimpleChanges){
+  ngOnChanges(change: SimpleChanges) {
     if (!!change['tableInput']) {
       this.element.fValue = structuredClone(this.tableInput);
     }
@@ -273,7 +281,7 @@ export class DateTimePickerComponent implements ControlValueAccessor {
 
   inputChanges(event: any) {
     console.log('inputchanges', event, event?.target?.value);
-    
+
     this.valueChanged(event?.target?.value);
     let date = event?.target?.value;
 

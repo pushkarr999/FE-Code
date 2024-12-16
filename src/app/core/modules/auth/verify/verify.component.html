@@ -36,16 +36,13 @@
     <div class="navbarLoader" *ngIf="isLoading && !isVerifyMail"></div>
   </div>
   <!-- *ngIf="verifyType=='invitation'" -->
-  <div class="verifyingInvitation" *ngIf="!hasVerificationFailed && !isLoading && verifyType=='invitation'">
-    <mat-icon
-      style="width: 3rem; height: 3rem"
-      [svgIcon]="'tick'"
-    ></mat-icon>
+  <div
+    class="verifyingInvitation"
+    *ngIf="!hasVerificationFailed && !isLoading && verifyType == 'invitation'"
+  >
+    <mat-icon style="width: 3rem; height: 3rem" [svgIcon]="'tick'"></mat-icon>
     <div class="header">{{ invitationTitle }}</div>
-    <div class="subtitle">
-      You will be navigated to Sign In
-    </div>
-
+    <div class="subtitle">You will be navigated to Sign In</div>
   </div>
   <div class="verifying" *ngIf="!hasVerificationFailed && isVerifyMail">
     <div class="header">{{ title }}</div>

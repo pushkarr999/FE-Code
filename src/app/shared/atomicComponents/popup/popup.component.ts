@@ -619,7 +619,10 @@ export class PopupComponent implements OnInit, AfterViewInit {
       this.commonService.callCta(item);
     }
 
-    if (!isNotPresent(item.cta) && (!this.magicModeEnabled || this.inMagicModal)) {
+    if (
+      !isNotPresent(item.cta) &&
+      (!this.magicModeEnabled || this.inMagicModal)
+    ) {
       this.commonService.callCta(item);
     }
   }

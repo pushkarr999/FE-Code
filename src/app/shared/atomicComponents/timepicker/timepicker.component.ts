@@ -72,7 +72,6 @@ export class TimepickerComponent implements ControlValueAccessor {
   blankfValue: boolean = false;
 
   ngOnInit() {
-
     if (!!this.tableInput) {
       this.element = structuredClone(this.element);
       this.element.fValue = structuredClone(this.tableInput);
@@ -166,7 +165,6 @@ export class TimepickerComponent implements ControlValueAccessor {
 
   ngOnChanges(changes: SimpleChanges) {
     console.log('Input element changed');
-
 
     if (!!changes['tableInput']) {
       this.element.fValue = structuredClone(this.tableInput);
@@ -327,7 +325,10 @@ export class TimepickerComponent implements ControlValueAccessor {
     }
     const formattedTimestring = `${formattedTime} ${period.toUpperCase()}`;
 
-    this.valueChange.emit({ value: formattedTimestring, key: this.element.key });
+    this.valueChange.emit({
+      value: formattedTimestring,
+      key: this.element.key,
+    });
     this.onChange(formattedTimestring);
   }
 

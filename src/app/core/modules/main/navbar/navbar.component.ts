@@ -44,7 +44,7 @@ export class NavbarComponent {
 
   hoverTimeout!: ReturnType<typeof setTimeout>;
   gridstackOptions: GridStackOptions = {
-    staticGrid: true,
+    staticGrid: false,
     animate: false,
     handle: '.drag',
     disableDrag: false,
@@ -128,6 +128,12 @@ export class NavbarComponent {
     //this is to make link in nav active on load
     for (let link in this.policy['body']) {
       let element = this.policy['body'][link][1240];
+      console.log(
+        'Element in navbar',
+        element,
+        this.policy['body'],
+        this.policy['body'][link],
+      );
       element['stroke'] = false;
 
       if (element.cta !== undefined) {

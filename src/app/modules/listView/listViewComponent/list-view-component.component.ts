@@ -18,6 +18,7 @@ import {
   makeGridsterPolicy,
   newGETFormat,
   applyAffectedv2,
+  isNotPresent,
 } from 'src/app/utilities/helpers';
 import ViewMapInterface from 'src/app/utilities/interfaces/viewMap.interface';
 import { MatSnackBar } from '@angular/material/snack-bar';
@@ -93,6 +94,8 @@ export class ListViewComponent implements OnInit {
   groupResourceCount: any;
   tableLoading = false;
   applyAffecteeSubscription!: Subscription;
+  selectedNavbarField: any;
+  navbarPolicy!: { [key: string]: { [key: string]: FieldInterface } };
 
   constructor(
     private commonService: CommonService,
@@ -188,9 +191,9 @@ export class ListViewComponent implements OnInit {
     this.getCompleteViewMapSubscription = this.commonService
       .getCompleteViewMap()
       .subscribe((completeViewMap: any) => {
-        console.log("This is my complete viewMap",completeViewMap);
-        if(this.viewMapId == completeViewMap._id)
-        this.viewMap = completeViewMap.view;
+        console.log('This is my complete viewMap', completeViewMap);
+        if (this.viewMapId == completeViewMap._id)
+          this.viewMap = completeViewMap.view;
         //getting sort for viewmap read after updating viewmap properties
         if (completeViewMap?.srt) {
           this.sortInViewMap = completeViewMap?.srt;
@@ -277,6 +280,15 @@ export class ListViewComponent implements OnInit {
           if (element.cta['click']?.type == 0) {
             this.ctaFunctionCaller(element);
           }
+          this.selectedNavbarField = this.commonService.getClickedNavbarField();
+          this.navbarPolicy = this.commonService.getNavbarPolicy();
+          if (this.navbarPolicy) {
+            console.log(
+              'navbar policy in list view',
+              this.navbarPolicy,
+              this.selectedNavbarField.expr.user,
+            );
+          }
         }
       });
 
@@ -324,7 +336,7 @@ export class ListViewComponent implements OnInit {
 
   ngOnDestroy() {
     console.log('$list view Destroyed');
-    this.commonService.setChipsForFilter([])
+    this.commonService.setChipsForFilter([]);
     this.activatedRouteSubscription &&
       this.activatedRouteSubscription.unsubscribe();
     this.magicModeToggleSubscription &&
@@ -338,7 +350,7 @@ export class ListViewComponent implements OnInit {
       this.groupByPaginationSubscription.unsubscribe();
     this.commonService.setItemsPerPage(null);
     this.applyAffecteeSubscription &&
-    this.applyAffecteeSubscription.unsubscribe();
+      this.applyAffecteeSubscription.unsubscribe();
     if (this.getCompleteViewMapSubscription)
       this.getCompleteViewMapSubscription.unsubscribe();
   }
@@ -523,18 +535,37 @@ export class ListViewComponent implements OnInit {
         delete newFieldFormat[tableKey.key]['query'];
       }
     });
+    console.log('$tableKeys ', this.tableKeys);
 
     if (this.tableKeys.length === 1) {
       const tableKey = this.tableKeys[0].key;
-      if (!!newFieldFormat.paginator && !!newFieldFormat[tableKey]) {
-        console.log('input for filter... updatedd');
-        newFieldFormat.paginator = { _id: 1 };
+      this.selectedNavbarField = this.commonService.getClickedNavbarField();
+      console.log('input for filter... updatedd ', this.selectedNavbarField);
+      if (!!newFieldFormat[tableKey]) {
+        // newFieldFormat.paginator = { _id: 1 };
         if (newFieldFormat[tableKey].query)
-          newFieldFormat.paginator.query = newFieldFormat[tableKey].query;
-        if (newFieldFormat[tableKey].search)
-          newFieldFormat.paginator.search = newFieldFormat[tableKey].search;
-        if (newFieldFormat[tableKey].groupBy)
-          newFieldFormat.paginator.groupBy = newFieldFormat[tableKey].groupBy;
+          if (newFieldFormat[tableKey].search)
+            if (newFieldFormat[tableKey].groupBy)
+              // newFieldFormat.paginator.query = newFieldFormat[tableKey].query;
+              // newFieldFormat.paginator.search = newFieldFormat[tableKey].search;
+              newFieldFormat.paginator.groupBy =
+                newFieldFormat[tableKey].groupBy;
+        if (this.selectedNavbarField?.expr?.user) {
+          if (
+            newFieldFormat[tableKey].query &&
+            newFieldFormat[tableKey].query.length > 0
+          ) {
+            newFieldFormat[tableKey].query +=
+              this.selectedNavbarField?.expr?.user;
+          } else if (
+            isNotPresent(newFieldFormat[tableKey].query) ||
+            newFieldFormat[tableKey].query.length == 0
+          ) {
+            newFieldFormat[tableKey].query =
+              this.selectedNavbarField?.expr?.user;
+          }
+          // newFieldFormat.paginator.query+= this.selectedNavbarField.expr.user  //!SHUBHAM CHANGE THIS LATER
+        }
       }
     }
 
@@ -727,6 +758,23 @@ export class ListViewComponent implements OnInit {
         this.tableLoading = false;
         this.commonService.setTableDataLoader(false);
         this.isListViewLoading = false;
+        let data: any = {};
+
+        //make table blank after error in search
+        data[this.tableKeys[0].key] = null;
+        makeGridsterPolicy(
+          this.gridsterPolicy['body'],
+          this.fields,
+          this.fieldViews,
+          data,
+          this.resourceCount, //pass deviceCount here
+          this.resourcePerPage, //pass items per page hardcode 50
+          this.activePage, //always first page is 1 while init
+          this.commonService,
+          this.sfgData.sfg_type,
+          this.filterObj,
+        );
+        //
         console.log('!! error from read', error);
       },
     );
@@ -1099,7 +1147,7 @@ export class ListViewComponent implements OnInit {
       'apply filter in list view',
       structuredClone(obj),
       structuredClone(this.filterObj),
-      this.viewMap
+      this.viewMap,
     );
     if (!this.applyFilterObj) this.applyFilterObj = obj;
 
@@ -1150,24 +1198,22 @@ export class ListViewComponent implements OnInit {
       } else {
         this.filterObj.groupBy = '';
       }
-      console.log("filter in modal or list view? ")
+      console.log('filter in modal or list view? ');
       // if (obj.searchText != undefined && obj.searchText.length > 0) {
-        if(obj.parameters != undefined && obj.parameters){
-          this.filterObj.search=''
-          obj.parameters.forEach((obj:any)=>{
-            if(obj.type=='value'){
-              this.filterObj.search +=`${obj.key} regex '${obj.editableValue}' `
-            }else if(obj.type=='operator'){
-              this.filterObj.search += `${obj.key} `;
-            }
-          })
-          // console.log("after assigning chips to search",obj.filterObj.search)
-        }
-        else if(obj.searchText != undefined && obj.searchText.length > 0){ 
-
-          this.filterObj.search = `name regex '${obj.searchText}'`;
-        }
-        // query = '';
+      if (obj.parameters != undefined && obj.parameters) {
+        this.filterObj.search = '';
+        obj.parameters.forEach((obj: any) => {
+          if (obj.type == 'value') {
+            this.filterObj.search += `${obj.key} regex '${obj.editableValue}' `;
+          } else if (obj.type == 'operator') {
+            this.filterObj.search += `${obj.key} `;
+          }
+        });
+        // console.log("after assigning chips to search",obj.filterObj.search)
+      } else if (obj.searchText != undefined && obj.searchText.length > 0) {
+        this.filterObj.search = `name regex '${obj.searchText}'`;
+      }
+      // query = '';
       // } else if (obj.search != undefined && obj.search.length > 0) {
       //   this.filterObj.search = obj.search;
       // } else {
@@ -1177,6 +1223,4 @@ export class ListViewComponent implements OnInit {
 
     this.getViewData(query, projection, fieldviews_id, skip, limit, sort);
   }
-
- 
 }

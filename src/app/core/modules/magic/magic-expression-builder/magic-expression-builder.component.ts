@@ -427,6 +427,7 @@ export class MagicExpressionBuilderComponent implements OnInit {
             icon: TYPE_ENUM_ICON[field.fType as number] || 'string',
             action: 'existingField',
             field_id: field['_id'],
+            label: field['name'],
             // key: field['_id'],
             // help: VALUE_TYPE_ENUM[field.valueType as number],
           };

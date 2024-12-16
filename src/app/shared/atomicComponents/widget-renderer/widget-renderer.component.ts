@@ -828,7 +828,7 @@ export class WidgetRendererComponent implements AfterViewInit, OnDestroy {
       // this.grid.disable()
 
       this.gridBody.column(12, 'none');
-      
+
       // this.renderer.setStyle(
       //   element,
       //   'background-size',

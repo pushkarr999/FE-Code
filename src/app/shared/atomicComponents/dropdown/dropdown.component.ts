@@ -51,7 +51,7 @@ export class DropdownComponent
   ) {}
   @Input() element: FieldInterface = {};
   @Input() magicModeEnabled!: boolean;
-  @Input() inMagicModal: boolean=false
+  @Input() inMagicModal: boolean = false;
   @Input() isLoading: boolean = false;
   VISIBILITY_ENUM = VISIBILITY_ENUM;
   @Input() isIcon: boolean = false;
@@ -99,7 +99,7 @@ export class DropdownComponent
 
     if (this.tableInput != undefined) {
       this.element = structuredClone(this.element);
-      this.element.fValue = structuredClone(this.tableInput)
+      this.element.fValue = structuredClone(this.tableInput);
     }
     //setting fvalue count, isMultiple and dropdownApiLimit depeding on ftype
     if (
@@ -329,8 +329,8 @@ export class DropdownComponent
 
   ngOnChanges(changes: SimpleChanges): void {
     console.log('On changes in dropdown ', changes, this.dropdownValue);
-    if(changes['tableInput']){
-      this.element.fValue = structuredClone(this.tableInput)
+    if (changes['tableInput']) {
+      this.element.fValue = structuredClone(this.tableInput);
     }
     if (changes['element']) {
       //change the keys of type number to string so that dropdown can work
@@ -527,8 +527,8 @@ export class DropdownComponent
                   const labelValue = otherKey ? item[otherKey] : 'name';
 
                   return {
-                    key: item._id,
-                    _id: item._id,
+                    key: item[this.keyToMap],
+                    _id: item[this.keyToMap],
                     label: labelValue, // Use the dynamically found key's value as `label`
                   };
                 } else {
@@ -601,6 +601,7 @@ export class DropdownComponent
   //this is called on selection change event in mat-select
   selectionChange(event: MatSelectChange, dropdown: FieldInterface) {
     //if the dropdown is of multiple select and idFvalue is null , then set to blank array
+    console.log(event, dropdown, 'dropppp');
     if (
       (this.element.fType == 16 ||
         this.element.fType == 6 ||
@@ -616,12 +617,11 @@ export class DropdownComponent
     //change the value type
     if (this.element.valueType == REV_VALUETYPE_ENUM['ARRAY_OF_INTEGER']) {
       if (Array.isArray(event.value)) {
-        event.value = event.value.map(str => parseInt(str, 10));
+        event.value = event.value.map((str) => parseInt(str, 10));
       }
-    }
-    else if (this.element.valueType == REV_VALUETYPE_ENUM['ARRAY_OF_FLOAT']) {
+    } else if (this.element.valueType == REV_VALUETYPE_ENUM['ARRAY_OF_FLOAT']) {
       if (Array.isArray(event.value)) {
-        event.value = event.value.map(str => parseFloat(str));
+        event.value = event.value.map((str) => parseFloat(str));
       }
     }
 
@@ -631,7 +631,7 @@ export class DropdownComponent
     //handles condition and inserts correct value in idFvalue array
     if (Array.isArray(this.idFvalue)) {
       this.idFvalue = this.idFvalue.map((key: any) => {
-        const value: any = this.getObjectById(key);        
+        const value: any = this.getObjectById(key);
         return value[this.keyToMap];
       });
     }
@@ -871,6 +871,7 @@ export class DropdownComponent
       apiInput: this.apiInput,
       isMultiple: this.isMultiple,
       totalCount: this.totalCount,
+      key: this.element.key,
     };
     console.log('seemore');
     if (!this.magicModeEnabled) {
