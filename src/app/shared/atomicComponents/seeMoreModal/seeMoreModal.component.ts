@@ -4,7 +4,10 @@ import { ActivatedRoute, Router } from '@angular/router';
 import { Subscription } from 'rxjs';
 import { BackendService } from 'src/app/core/commonServices/backend.service';
 import { CommonService } from 'src/app/core/commonServices/common.service';
-import { ADD_SIDEBAR_PER_VIEW, KEYS_WITH_BINDING_ON_KEY } from 'src/app/utilities/constants/constants';
+import {
+  ADD_SIDEBAR_PER_VIEW,
+  KEYS_WITH_BINDING_ON_KEY,
+} from 'src/app/utilities/constants/constants';
 import FieldInterface from 'src/app/utilities/interfaces/field.interface';
 import { FilterComponent } from '../filter/filter.component';
 
@@ -707,9 +710,7 @@ export class SeeMoreModalComponent {
             const keyArray: any = KEYS_WITH_BINDING_ON_KEY;
 
             //for keys like dbConfig.source map with key
-            if (
-              keyArray['fields'].includes(this.data.key)
-            ) {
+            if (keyArray['fields'].includes(this.data.key)) {
               keyToMap = 'key';
             }
             tableData.forEach((element: any) => {
@@ -837,9 +838,7 @@ export class SeeMoreModalComponent {
     const keyArray: any = KEYS_WITH_BINDING_ON_KEY;
 
     //for keys like dbConfig.source map with key
-    if (
-      keyArray['fields'].includes(this.data.key)
-    ) {
+    if (keyArray['fields'].includes(this.data.key)) {
       keyToMap = 'key';
     }
     // if(this.selectedItems && this.selectedItems.length>0)

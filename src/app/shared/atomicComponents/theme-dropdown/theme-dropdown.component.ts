@@ -33,7 +33,7 @@ export class ThemeDropdownComponent implements OnChanges, ControlValueAccessor {
   filteredFIcon!: string;
   fValueToShow!: string;
   ngOnInit() {
-    console.log('Theme dopdown init', this.element,this.magicModeEnabled);
+    console.log('Theme dopdown init', this.element, this.magicModeEnabled);
     // this.findMatchingLabel(this.element.fValue)
 
     this.dropdownValue = 2;

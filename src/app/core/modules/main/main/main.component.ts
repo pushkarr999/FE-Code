@@ -684,13 +684,16 @@ export class MainComponent {
     key?: string,
   ) {
     for (let bodyKey in navbarBody) {
-      if (navbarBody[bodyKey].fType === 12 || navbarBody[bodyKey].fType === 21) {
+      if (
+        navbarBody[bodyKey].fType === 12 ||
+        navbarBody[bodyKey].fType === 21
+      ) {
         if (key === navbarBody[bodyKey]._id) {
           navbarBody[bodyKey]['1240'].selected = true;
           navbarBody[bodyKey]['1240'].stroke = true;
-          console.log("Setting selected model in main ", navbarBody[bodyKey])
+          console.log('Setting selected model in main ', navbarBody[bodyKey]);
           this.commonService.setDbConfig(navbarBody[bodyKey].dbConfig);
-          this.commonService.setClickedNavbarField(navbarBody[bodyKey])
+          this.commonService.setClickedNavbarField(navbarBody[bodyKey]);
         } else {
           navbarBody[bodyKey]['1240'].selected = false;
         }

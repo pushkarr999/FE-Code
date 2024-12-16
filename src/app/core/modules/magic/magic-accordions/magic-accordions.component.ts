@@ -46,8 +46,6 @@ export class MagicAccordionsComponent implements OnInit, OnChanges {
     fIcon: 'search',
   };
 
-
-
   //array of all possible valreps
 
   allValReps: any[] = [
@@ -56,121 +54,120 @@ export class MagicAccordionsComponent implements OnInit, OnChanges {
       label: 'Text',
       valRepresentation: 0,
       canEdit: true,
-      forFtypes:[1,2,3,9]
+      forFtypes: [1, 2, 3, 9],
     },
     {
       key: 6,
       label: 'Check Box Single Select',
       valRepresentation: 6,
       canEdit: true,
-      forFtypes:[0]
+      forFtypes: [0],
     },
     {
       key: 8,
       label: 'Chip',
       valRepresentation: 8,
       canEdit: true,
-      forFtypes:[1,2,3,9]
+      forFtypes: [1, 2, 3, 9],
     },
     {
       key: 9,
       label: 'Clickable Chip',
       valRepresentation: 9,
       canEdit: true,
-      forFtypes:[0]
+      forFtypes: [0],
     },
     {
       key: 11,
       label: 'Text Box',
       valRepresentation: 11,
       canEdit: true,
-      forFtypes:[1,2,3,9]
+      forFtypes: [1, 2, 3, 9],
     },
     {
       key: 12,
       label: 'Text Area',
       valRepresentation: 12,
       canEdit: true,
-      forFtypes:[1,2,3,9]
+      forFtypes: [1, 2, 3, 9],
     },
     {
       key: 13,
       label: 'Radio Button',
       valRepresentation: 13,
       canEdit: true,
-      forFtypes:[0,4]
+      forFtypes: [0, 4],
     },
     {
       key: 16,
       label: 'Date Picker',
       valRepresentation: 16,
       canEdit: true,
-      forFtypes:[17]
+      forFtypes: [17],
     },
     {
       key: 17,
       label: 'Time Picker',
       valRepresentation: 17,
       canEdit: true,
-      forFtypes:[18]
+      forFtypes: [18],
     },
     {
       key: 18,
       label: 'Date and Time',
       valRepresentation: 18,
       canEdit: true,
-      forFtypes:[5]
+      forFtypes: [5],
     },
     {
       key: 19,
       label: 'Toggle Button',
       valRepresentation: 19,
       canEdit: true,
-      forFtypes:[0]
+      forFtypes: [0],
     },
     {
       key: 20,
       label: 'Dropdown',
       valRepresentation: 20,
       canEdit: true,
-      forFtypes:[0,4,7]
+      forFtypes: [0, 4, 7],
     },
     {
       key: 28,
       label: 'Code Editor',
       valRepresentation: 28,
       canEdit: true,
-      forFtypes:[3,9]
+      forFtypes: [3, 9],
     },
     {
       key: 29,
       label: 'Password Text Box',
       valRepresentation: 29,
       canEdit: true,
-      forFtypes:[1,2,3]
+      forFtypes: [1, 2, 3],
     },
     {
       key: 30,
       label: 'Text Box with Copy',
       valRepresentation: 30,
       canEdit: true,
-      forFtypes:[1,2,3]
+      forFtypes: [1, 2, 3],
     },
     {
       key: 38,
       label: 'Multi Checkbox',
       valRepresentation: 38,
       canEdit: true,
-      forFtypes:[8,16]
+      forFtypes: [8, 16],
     },
     {
       key: 39,
       label: 'Multi Select Dropdown',
       valRepresentation: 39,
       canEdit: true,
-      forFtypes:[8,16]
-    }
-
+      forFtypes: [8, 16],
+    },
   ];
 
   //magic dropdown Element for Edit Visualization type
@@ -178,26 +175,26 @@ export class MagicAccordionsComponent implements OnInit, OnChanges {
     name: 'Edit Visualization',
     key: '1240.editRepresentation',
     placeHolder: 'Enter Edit Visualization',
-    canEdit:true,
+    canEdit: true,
     disabled: false,
-    valueOptions: []
-  }
+    valueOptions: [],
+  };
 
   //magic dropdown Element for Read Visualization type
   readVisualizationDropdown: any = {
     name: 'Read Visualization',
     key: '1240.readRepresentation',
     placeHolder: 'Enter Read Visualization',
-    canEdit:true,
+    canEdit: true,
     disabled: false,
-    valueOptions: []
-  }
+    valueOptions: [],
+  };
 
   //magic dropdown Element for visibility
   visibilityDropdown: any = {
     name: 'Visibility',
     key: '1240.visibility',
-    canEdit:true,
+    canEdit: true,
     disabled: false,
     valueOptions: [
       {
@@ -220,11 +217,8 @@ export class MagicAccordionsComponent implements OnInit, OnChanges {
         key: 5,
         label: 'Value with Caption',
       },
-
-    ]
-  }
-
-
+    ],
+  };
 
   //STRING
   stringDropdown1440: any = {
@@ -1618,9 +1612,8 @@ export class MagicAccordionsComponent implements OnInit, OnChanges {
     canEdit: true,
     disabled: false,
   };
-  
-  //DATE
 
+  //DATE
 
   //DEFAULT VIEW
   defaultViewDropdown1440: any = {
@@ -1686,31 +1679,40 @@ export class MagicAccordionsComponent implements OnInit, OnChanges {
     },
   };
 
-  constructor(
-    private commonService: CommonService,
-    private router: Router,
-  ) {}
+  constructor(private commonService: CommonService, private router: Router) {}
 
   ngOnInit(): void {
     console.log('ACCORDION ELEMENT ', structuredClone(this.element));
     if (this.element) {
-
       //setting valueoptions for visualisation types dropdown based on fType
-      let valueoptions = this.allValReps.filter(item => item.forFtypes.includes(this.element.fType));
-      this.readVisualizationDropdown.valueOptions = valueoptions
-      this.editVisualizationDropdown.valueOptions = valueoptions
-      console.log(valueoptions,this.element.fType,'filtered valueoptionss',this.readVisualizationDropdown)
+      let valueoptions = this.allValReps.filter((item) =>
+        item.forFtypes.includes(this.element.fType)
+      );
+      this.readVisualizationDropdown.valueOptions = valueoptions;
+      this.editVisualizationDropdown.valueOptions = valueoptions;
+      console.log(
+        valueoptions,
+        this.element.fType,
+        'filtered valueoptionss',
+        this.readVisualizationDropdown
+      );
 
-      
       //setting fvalue for visibility
-      this.visibilityDropdown.fValue = this.element['1240.visibility']
+      this.visibilityDropdown.fValue = this.element['1240.visibility'];
       //setting fvalue for read and edit Visualization
-      this.readVisualizationDropdown.fValue = this.element['1240.readRepresentation']
-      this.editVisualizationDropdown.fValue = this.element['1240.editRepresentation']
-      
-      console.log('inside ngoninit element', structuredClone(this.element),this.visibilityDropdown);
-      if(this.element.fType != 0){
-      this.visibilityDropdown.valueOptions = this.visibilityDropdown.valueOptions.slice(0,3)
+      this.readVisualizationDropdown.fValue =
+        this.element['1240.readRepresentation'];
+      this.editVisualizationDropdown.fValue =
+        this.element['1240.editRepresentation'];
+
+      console.log(
+        'inside ngoninit element',
+        structuredClone(this.element),
+        this.visibilityDropdown
+      );
+      if (this.element.fType != 0) {
+        this.visibilityDropdown.valueOptions =
+          this.visibilityDropdown.valueOptions.slice(0, 3);
       }
 
       if (
@@ -1985,7 +1987,7 @@ export class MagicAccordionsComponent implements OnInit, OnChanges {
         'defaultViewDropdown',
         this.defaultViewDropdown1240.fValue,
         this.defaultViewDropdown1440.fValue,
-        this.defaultViewDropdown500,
+        this.defaultViewDropdown500
       );
       (this.stringDropdown1240.fValue =
         this.element['1240.valRepresentation'] + ''),
@@ -1993,7 +1995,7 @@ export class MagicAccordionsComponent implements OnInit, OnChanges {
           this.element['1240.valRepresentation'] + ''),
         console.log(
           'valRepresentation element abc: ',
-          this.booleanDropdown1240.fValue,
+          this.booleanDropdown1240.fValue
         );
       (this.selectionDropdown1240.fValue =
         this.element['1240.valRepresentation'] + ''),
@@ -2047,13 +2049,10 @@ export class MagicAccordionsComponent implements OnInit, OnChanges {
       tempList = this.existingFieldList;
     }
 
-    let hashmapResult = tempList.reduce(
-      (acc, item) => {
-        acc[item._id] = item;
-        return acc;
-      },
-      {} as { [key: string]: any },
-    );
+    let hashmapResult = tempList.reduce((acc, item) => {
+      acc[item._id] = item;
+      return acc;
+    }, {} as { [key: string]: any });
 
     this.gridExistingFields.batchUpdate(true);
     tempList.forEach((item: any, index) => {
@@ -2098,24 +2097,21 @@ export class MagicAccordionsComponent implements OnInit, OnChanges {
 
       let previousState = this.gridExistingFields.getGridItems();
 
-      this.hashmap = previousState.reduce(
-        (acc, item) => {
-          let contentElement = item.querySelector('.grid-stack-content');
-          let id: string = contentElement
-            ? contentElement.id.substring(0, 8)
-            : '';
-          acc[id] = item;
-          return acc;
-        },
-        {} as { [key: string]: any },
-      );
+      this.hashmap = previousState.reduce((acc, item) => {
+        let contentElement = item.querySelector('.grid-stack-content');
+        let id: string = contentElement
+          ? contentElement.id.substring(0, 8)
+          : '';
+        acc[id] = item;
+        return acc;
+      }, {} as { [key: string]: any });
       this.gridExistingFields.on(
         'change',
         (event: Event, items: GridStackNode[]) => {
           items.forEach((item: any) => {
             console.log('This is change', item);
           });
-        },
+        }
       );
 
       this.gridExistingFields.on(
@@ -2160,7 +2156,7 @@ export class MagicAccordionsComponent implements OnInit, OnChanges {
           }
 
           this.commonService.setWidgetDragStart(event, el);
-        },
+        }
       );
 
       this.gridExistingFields.on(
@@ -2173,7 +2169,7 @@ export class MagicAccordionsComponent implements OnInit, OnChanges {
             h: 1,
           });
           this.commonService.setWidgetDragStop(event, el);
-        },
+        }
       );
     }
   }

@@ -77,7 +77,12 @@
   </div>
   <mat-form-field
     class="textAreaFormField"
-    [ngClass]="element['1240'].valRepresentation == 28 && (!magicModeEnabled || element.canEdit) ? 'code' : ''"
+    [ngClass]="
+      element['1240'].valRepresentation == 28 &&
+      (!magicModeEnabled || element.canEdit)
+        ? 'code'
+        : ''
+    "
     appearance="outline"
     *ngIf="
       element &&

@@ -23,7 +23,7 @@ export class LabelButtonComponent implements ControlValueAccessor {
   @Input() selectedElement!: FieldInterface;
   @Output() dataEmitted: EventEmitter<any> = new EventEmitter<any>();
   newDataSubscription!: Subscription;
-  VISIBILITY_ENUM = VISIBILITY_ENUM
+  VISIBILITY_ENUM = VISIBILITY_ENUM;
   valOptions: any[] = [];
   private onChange: (value: any) => void = () => {};
   private onTouched: () => void = () => {};

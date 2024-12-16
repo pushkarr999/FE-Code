@@ -107,9 +107,20 @@
         [ngClass]="{
           'border-footer':
             ele?.value?.key !== 'applyFilter' &&
-            ele?.value?.key !== 'saveCurrentFilter' && ele?.value?.key !== 'clearFilter',
-          chipsInside: ele&&ele.value&&ele.value['1240']&&ele.value['1240'].valRepresentation&& ele.value['1240'].valRepresentation == 26,
-          footerItems: ele&&ele.value&&ele.value['1240']&&ele.value['1240'].valRepresentation&& ele.value['1240'].valRepresentation != 26,
+            ele?.value?.key !== 'saveCurrentFilter' &&
+            ele?.value?.key !== 'clearFilter',
+          chipsInside:
+            ele &&
+            ele.value &&
+            ele.value['1240'] &&
+            ele.value['1240'].valRepresentation &&
+            ele.value['1240'].valRepresentation == 26,
+          footerItems:
+            ele &&
+            ele.value &&
+            ele.value['1240'] &&
+            ele.value['1240'].valRepresentation &&
+            ele.value['1240'].valRepresentation != 26,
         }"
       >
         <div gs-autoPosition="false" class="grid-stack-content">

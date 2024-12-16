@@ -197,36 +197,40 @@
         *ngIf="element.fType == 16"
         [element]="multiSelectionDropdown1240"
         (selectEmitter)="
-          setProperty($event.value, multiSelectionDropdown1240.key)"
+          setProperty($event.value, multiSelectionDropdown1240.key)
+        "
       ></app-magic-dropdown>
       <app-magic-dropdown
         *ngIf="element.fType == 17"
         [element]="multiSelectionDropdown1240"
         (selectEmitter)="
-          setProperty($event.value, multiSelectionDropdown1240.key)"
+          setProperty($event.value, multiSelectionDropdown1240.key)
+        "
       ></app-magic-dropdown>
       <app-magic-dropdown
         *ngIf="element.fType == 18"
         [element]="multiSelectionDropdown1240"
         (selectEmitter)="
-          setProperty($event.value, multiSelectionDropdown1240.key)"
+          setProperty($event.value, multiSelectionDropdown1240.key)
+        "
       ></app-magic-dropdown>
       <app-magic-dropdown
-      *ngIf="isColumn && isColumn!= undefined" 
-      [element]="editVisualizationDropdown"
-      (selectEmitter)="
-        setProperty($event.value, editVisualizationDropdown.key)"
-    ></app-magic-dropdown>
-    <app-magic-dropdown 
-      *ngIf="isColumn && isColumn!= undefined"
-      [element]="readVisualizationDropdown"
-      (selectEmitter)="
-        setProperty($event.value, readVisualizationDropdown.key)"
-    ></app-magic-dropdown>
-      <app-magic-dropdown 
-        [element]="visibilityDropdown"
+        *ngIf="isColumn && isColumn != undefined"
+        [element]="editVisualizationDropdown"
         (selectEmitter)="
-          setProperty($event.value, visibilityDropdown.key)"
+          setProperty($event.value, editVisualizationDropdown.key)
+        "
+      ></app-magic-dropdown>
+      <app-magic-dropdown
+        *ngIf="isColumn && isColumn != undefined"
+        [element]="readVisualizationDropdown"
+        (selectEmitter)="
+          setProperty($event.value, readVisualizationDropdown.key)
+        "
+      ></app-magic-dropdown>
+      <app-magic-dropdown
+        [element]="visibilityDropdown"
+        (selectEmitter)="setProperty($event.value, visibilityDropdown.key)"
       ></app-magic-dropdown>
       <!-- <app-magic-textarea [element]="{
           name: 'Change theme',

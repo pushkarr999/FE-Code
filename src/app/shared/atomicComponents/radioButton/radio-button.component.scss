@@ -56,7 +56,7 @@
   }
 
   // hover
-  ::ng-deep .mdc-form-field:hover:not(.disabled) .mdc-radio__background  {
+  ::ng-deep .mdc-form-field:hover:not(.disabled) .mdc-radio__background {
     background-color: #f8f9fa !important;
     border-radius: 50%;
   }
@@ -64,19 +64,20 @@
     border-color: #adb5bd !important;
   }
 
-
   //disabled removing hover
-  ::ng-deep .disable-hover .mdc-form-field:hover .mdc-radio__background{
+  ::ng-deep .disable-hover .mdc-form-field:hover .mdc-radio__background {
     background-color: initial !important;
   }
   ::ng-deep .disable-hover .mdc-form-field:hover .mdc-radio__outer-circle {
-    border-color: initial ;
+    border-color: initial;
   }
-  ::ng-deep .disable-hover .mdc-form-field:active:not(.disabled) .mdc-radio__background {
+  ::ng-deep
+    .disable-hover
+    .mdc-form-field:active:not(.disabled)
+    .mdc-radio__background {
     background-color: transparent !important;
     border-radius: 50%;
   }
-
 
   // click
   ::ng-deep .mdc-form-field:active:not(.disabled) .mdc-radio__background {

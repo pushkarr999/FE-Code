@@ -27,7 +27,7 @@
         <input type="text" [(ngModel)]="inputLabel" (ngModelChange)="transformLabel()" placeholder="Enter Label" /> -->
 
         <app-magic-textbox
-        (disabled)="true"
+          (disabled)="(true)"
           (input)="valueChanged($event, 'label')"
           [element]="labelField"
         ></app-magic-textbox>

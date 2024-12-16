@@ -601,7 +601,7 @@ export class DropdownComponent
   //this is called on selection change event in mat-select
   selectionChange(event: MatSelectChange, dropdown: FieldInterface) {
     //if the dropdown is of multiple select and idFvalue is null , then set to blank array
-    console.log(event,dropdown,'dropppp')
+    console.log(event, dropdown, 'dropppp');
     if (
       (this.element.fType == 16 ||
         this.element.fType == 6 ||
@@ -871,7 +871,7 @@ export class DropdownComponent
       apiInput: this.apiInput,
       isMultiple: this.isMultiple,
       totalCount: this.totalCount,
-      key: this.element.key
+      key: this.element.key,
     };
     console.log('seemore');
     if (!this.magicModeEnabled) {

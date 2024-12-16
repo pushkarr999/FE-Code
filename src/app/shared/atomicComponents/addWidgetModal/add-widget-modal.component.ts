@@ -302,19 +302,18 @@ export class AddWidgetModalComponent {
     let viewMaps: any = {};
     let fetchedViewMaps = -1;
     this.commonService.setGraphicData({ isLoading: true, data: null });
-    const widgetField=this.commonService.getNavbarFields() 
-    let source=''
-    for(const obj in widgetField){
-      if(this.collection==obj){
-        source=widgetField[obj]
+    const widgetField = this.commonService.getNavbarFields();
+    let source = '';
+    for (const obj in widgetField) {
+      if (this.collection == obj) {
+        source = widgetField[obj];
       }
-      
     }
-     
+
     this.dialogRef.close();
     selectedWidgets.forEach((widgetId: string, index: number) => {
       const userCredentials = this.commonService.getUserCredentials();
-      console.log("$WidgetField",widgetField)
+      console.log('$WidgetField', widgetField);
       const viewMapData = {
         orgs_id: userCredentials.orgId,
         // departments_id: '00000001',

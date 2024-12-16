@@ -44,13 +44,13 @@
               VISIBILITY_ENUM['LABEL_WITH_COLON_AND_VALUE']))
       "
       style="
-      font-size: 12px;
-      display: flex;
-      padding-right: 4px;
-      font-family: inherit;
-      color: inherit;
-      font-size: inherit;
-    "
+        font-size: 12px;
+        display: flex;
+        padding-right: 4px;
+        font-family: inherit;
+        color: inherit;
+        font-size: inherit;
+      "
     >
       :
     </span>
@@ -107,7 +107,7 @@
         panelClass="userConsoleDropdown"
         #dropdown
         [(ngModel)]="dropdownValue"
-        [disabled]="!element.canEdit || magicModeEnabled "
+        [disabled]="!element.canEdit || magicModeEnabled"
         ngDefaultControl
         (selectionChange)="callDropDownCta($event, element)"
         [placeholder]="

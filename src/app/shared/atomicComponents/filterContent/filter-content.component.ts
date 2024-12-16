@@ -57,7 +57,7 @@ export class FilterContentComponent implements OnChanges {
     private dialog: MatDialog,
   ) {}
   @Input() isMagicModeEnabled: boolean = false;
-  @Input() trigger!:MatMenuTrigger
+  @Input() trigger!: MatMenuTrigger;
   @Input() filterPolicy!: { [key: string]: { [key: string]: FieldInterface } };
   @Input() completeViewMap!: any;
   collection!: string;
@@ -138,7 +138,8 @@ export class FilterContentComponent implements OnChanges {
 
   ngOnInit() {
     console.log(
-      '...on init inside filter content',this.trigger,
+      '...on init inside filter content',
+      this.trigger,
       // structuredClone(this.filterPolicy),
       structuredClone(this.savedFilter),
     );
@@ -1220,8 +1221,8 @@ export class FilterContentComponent implements OnChanges {
   }
 
   buttonClicked(element: any, event: any) {
-    console.log("Button clicked in button component",element);
-    
+    console.log('Button clicked in button component', element);
+
     let appliedFilter = this.commonService.getFilter();
     if (this.filterChips.length > 0 || this.groupByChips.length > 0) {
       const mapping: any = {
@@ -1363,13 +1364,12 @@ export class FilterContentComponent implements OnChanges {
             this.createFields(field, fieldViews);
           }
         });
-      }
-      else if(element.key=='clearFilter'){
-        console.log("trying to clear filters",this.trigger);
-        this.filterChips=[];
-        this.groupByChips=[];
+      } else if (element.key == 'clearFilter') {
+        console.log('trying to clear filters', this.trigger);
+        this.filterChips = [];
+        this.groupByChips = [];
         this.trigger.closeMenu();
-        setTimeout(()=>{
+        setTimeout(() => {
           this.commonService.updateApplyFilterListener({
             filterAndGroupBy: [],
             completeQuery: '',
@@ -1381,7 +1381,7 @@ export class FilterContentComponent implements OnChanges {
             query: '',
             groupBy: '',
           });
-        },200)
+        }, 200);
       }
     } else {
       if (element.key == 'applyFilter') {

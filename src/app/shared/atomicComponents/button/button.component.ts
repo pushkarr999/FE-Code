@@ -97,7 +97,6 @@ export class ButtonComponent {
         item.cta['click'] != undefined &&
         item.cta['click'].detail.url == 'closeMagic'
       ) {
-        
         this.commonService.callCta(item);
       } else if (
         item.edit &&
@@ -112,7 +111,7 @@ export class ButtonComponent {
           this.commonService.callCta(item);
         } else {
           if (!isNotPresent(item.cta)) {
-            console.log("Clicked on a navbar button");
+            console.log('Clicked on a navbar button');
             this.commonService.callCta(item);
           }
           this.submitEmitter.emit();

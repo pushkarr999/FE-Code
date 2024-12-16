@@ -87,11 +87,9 @@ textarea {
     background-color: var(--textbox-background-hover-color);
   }
 
-
   // ::ng-deep .mat-mdc-text-field-wrapper:hover:not(.disabled) {
   //   background-color: var(--textbox-background-hover-color);
   // }
-
 
   ::ng-deep
     .mdc-text-field--no-label:not(.mdc-text-field--textarea)

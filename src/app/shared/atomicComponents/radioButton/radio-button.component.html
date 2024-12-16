@@ -111,14 +111,14 @@
             [value]="option.key"
             [disabled]="magicModeEnabled || !element.canEdit"
             [ngClass]="{
-              'disable-hover': magicModeEnabled || !element.canEdit
+              'disable-hover': magicModeEnabled || !element.canEdit,
             }"
             *ngFor="let option of element.valueOptions"
             [customToolTip]="
               option.label!.length >= 25 ? option.label + '' : ''
             "
           >
-            {{ option.label }} {{magicModeEnabled || !element.canEdit}}
+            {{ option.label }} {{ magicModeEnabled || !element.canEdit }}
           </mat-radio-button>
         </div>
       </mat-radio-group>
