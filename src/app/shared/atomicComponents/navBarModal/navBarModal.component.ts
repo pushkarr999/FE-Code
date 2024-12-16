@@ -161,7 +161,7 @@ export class NavBarModalComponent implements OnInit, AfterViewInit {
     }
    this.query=`dbConfig.source eq 'navbars' and fType in [12] `
    if(idsForQuery.length>0){
-    this.query += `and _id nin [${idsForQuery}] `
+    this.query += `and _id nin [${idsForQuery.map(id => `'${id}'`).join(', ')}] `;
    }
     console.log('related modal opened, button id:', id, 'qurey', this.query);
     this.getExistingFields();

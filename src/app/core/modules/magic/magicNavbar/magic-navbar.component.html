@@ -214,10 +214,11 @@
       </ng-container>
       <app-magic-accordions
         [selectedViews]="selectedElement['allowedView']"
-        [label]="'TV'"
+        [label]="'TVs'"
         *ngIf="!isLoading"
         style="border-bottom: 1px solid #4f5358"
         [element]="selectedElement"
+        [isColumn]="isColumn"
       ></app-magic-accordions>
       <div class="advProperties">
         <!-- <p class="advProperties">Advanced Properties</p> -->

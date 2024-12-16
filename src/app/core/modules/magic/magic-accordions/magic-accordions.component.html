@@ -211,12 +211,14 @@
         (selectEmitter)="
           setProperty($event.value, multiSelectionDropdown1240.key)"
       ></app-magic-dropdown>
-      <app-magic-dropdown 
+      <app-magic-dropdown
+      *ngIf="isColumn && isColumn!= undefined" 
       [element]="editVisualizationDropdown"
       (selectEmitter)="
         setProperty($event.value, editVisualizationDropdown.key)"
     ></app-magic-dropdown>
     <app-magic-dropdown 
+      *ngIf="isColumn && isColumn!= undefined"
       [element]="readVisualizationDropdown"
       (selectEmitter)="
         setProperty($event.value, readVisualizationDropdown.key)"

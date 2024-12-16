@@ -57,6 +57,7 @@ import { MagicModalComponent } from '../magic-modal/magic-modal.component';
 })
 export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
   isLoading: boolean = false;
+  isColumn: boolean = false;
   disableDelete: boolean = false;
   activeTabIndex: number = 0;
   previousStateOfGridComponents: any;
@@ -1307,6 +1308,15 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
             | any,
         ) => {
           this.previousFieldView = element.field;
+          
+          //to conditionally show edit visualization and read visualization dropdown for table columns only
+          if(element?.gridType =='column'){
+            console.log('iscolumn',this.isColumn,element.gridType)
+            this.isColumn = true;
+          }
+          else{
+            this.isColumn = false;
+          }
           console.log('GETSELECT LISTENer ', element,this.commonService.getSelectedElementKey());
           if (!isNotPresent(element.fType))
             this.selectedElementType = element.fType;

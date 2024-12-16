@@ -281,6 +281,11 @@ export class AddRecourceModalComponent {
           `orgs_id in ['${userCredentials.orgId}'] and state eq 0`;
       }
     } else {
+      let idsForQuery:any[]=[]
+    let existingIds=this.commonService.getNavbarFields()
+    for(let ids in existingIds) {
+      idsForQuery.push(existingIds[ids]);
+    }
       let url = this.router.url;
       const match = url.match(/\/([^\/?#]+)/);
       if (match && match[1]) {
@@ -296,6 +301,10 @@ export class AddRecourceModalComponent {
           `dbConfig.source eq '${this.data['collection']}' and fType in [${magicNavExistingFieldsQuery}]`;
         listPayload.fields.paginator['query'] =
           `dbConfig.source eq '${this.data['collection']}' and fType in [${magicNavExistingFieldsQuery}]`;
+          if(idsForQuery.length>0){
+            listPayload.fields.listTable['query'] += `and _id nin [${idsForQuery.map(id => `'${id}'`).join(', ')}] `;
+            listPayload.fields.paginator['query'] += `and _id nin [${idsForQuery.map(id => `'${id}'`).join(', ')}] `;
+           }
       }
       // `dbConfig.source eq '${this.collection}' and type in [${this.magicNavExistingFieldsQuery}]`
     }

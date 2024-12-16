@@ -1452,6 +1452,7 @@ export class TableComponent implements OnChanges, AfterViewInit {
             this.commonService.handleSelect({
               field: this.columns[elementKey.key],
               action: 'edit',
+              gridType: elementKey.grid
             });
 
             this.commonService.setMagicModeLoaderListener(true);

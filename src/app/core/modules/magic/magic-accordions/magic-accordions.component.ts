@@ -36,6 +36,7 @@ export class MagicAccordionsComponent implements OnInit, OnChanges {
   gridstackInitSubscription!: Subscription;
   draggedItem: any;
   @Input() selectedViews!: any;
+  @Input() isColumn!: boolean;
 
   filteredList!: any[];
   searchText!: string;
@@ -175,7 +176,7 @@ export class MagicAccordionsComponent implements OnInit, OnChanges {
   //magic dropdown Element for Edit Visualization type
   editVisualizationDropdown: any = {
     name: 'Edit Visualization',
-    key: '1240.editVisualization',
+    key: '1240.editRepresentation',
     placeHolder: 'Enter Edit Visualization',
     canEdit:true,
     disabled: false,
@@ -185,7 +186,7 @@ export class MagicAccordionsComponent implements OnInit, OnChanges {
   //magic dropdown Element for Read Visualization type
   readVisualizationDropdown: any = {
     name: 'Read Visualization',
-    key: '1240.readVisualization',
+    key: '1240.readRepresentation',
     placeHolder: 'Enter Read Visualization',
     canEdit:true,
     disabled: false,
@@ -1703,6 +1704,10 @@ export class MagicAccordionsComponent implements OnInit, OnChanges {
       
       //setting fvalue for visibility
       this.visibilityDropdown.fValue = this.element['1240.visibility']
+      //setting fvalue for read and edit Visualization
+      this.readVisualizationDropdown.fValue = this.element['1240.readRepresentation']
+      this.editVisualizationDropdown.fValue = this.element['1240.editRepresentation']
+      
       console.log('inside ngoninit element', structuredClone(this.element),this.visibilityDropdown);
       if(this.element.fType != 0){
       this.visibilityDropdown.valueOptions = this.visibilityDropdown.valueOptions.slice(0,3)
