@@ -14,7 +14,7 @@
           {{ group.name && group.name != '--' ? group.name : group.label }} {{ " (" + group.count + ")" }}
         </div>
         <div class="margin-2-rem">
-          <app-paginator *ngIf="group.opened && (!group.loading || group.init)"
+          <app-paginator *ngIf="group.childs !== undefined &&group.opened && (!group.loading || group.init)"
             [element]="getGroupElement(group)"></app-paginator>
         </div>
         <!-- <app-paginator
@@ -50,7 +50,7 @@
                 {{ ch.name && ch.name !== '--' ? ch.name : ch.label }} {{ " (" + ch.count + ")" }}
               </div>
               <div class="margin-2-rem">
-                <app-paginator *ngIf="ch.opened && (!ch.loading || ch.init)"
+                <app-paginator *ngIf="ch.childs != undefined && ch.opened && (!ch.loading || ch.init)"
                   [element]="getGroupElement(ch)"></app-paginator>
               </div>
             </mat-panel-title>

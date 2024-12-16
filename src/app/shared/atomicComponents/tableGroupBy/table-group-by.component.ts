@@ -728,9 +728,10 @@ export class TableGroupByComponent {
     // this.commonService.getItemsPerPage() != undefined
     //   ? this.commonService.getItemsPerPage()
     //   : 10,
+    const { limit: limitC, sort: sortC } = this.commonService.getLimitAndSort();
     $group['paginator'] = {
-      fValue: $group.count,
-      itemPerPage: 10,
+      // fValue: $group.count,
+      itemPerPage: limitC,
       pageNumber: 1,
       type: 'group',
     };
