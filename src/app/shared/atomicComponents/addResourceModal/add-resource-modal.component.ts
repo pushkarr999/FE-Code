@@ -24,7 +24,7 @@ export class AddRecourceModalComponent {
     private commonService: CommonService,
     public dialogRef: MatDialogRef<AddRecourceModalComponent>,
     private activatedRoute: ActivatedRoute,
-    @Inject(MAT_DIALOG_DATA) public data: any,
+    @Inject(MAT_DIALOG_DATA) public data: any
   ) {}
 
   displayedColumns: string[] = ['check'];
@@ -205,7 +205,7 @@ export class AddRecourceModalComponent {
       if (this.collectionTitle.endsWith('s')) {
         this.collectionTitle = this.collectionTitle.slice(
           0,
-          this.collectionTitle.length - 1,
+          this.collectionTitle.length - 1
         );
       }
     }
@@ -228,6 +228,7 @@ export class AddRecourceModalComponent {
         listTable: {
           _id: 1,
           check: 1,
+          childOf: 1,
           sort: '',
           limit: `listTable limit ${this.itemsPerpage}`,
           skip: `listTable skip ${
@@ -247,10 +248,12 @@ export class AddRecourceModalComponent {
 
     if (!this.data['isFieldList'] && this.data['type'] != 'addRelation') {
       listPayload.fields.listTable['name'] = 1;
-      listPayload.fields.listTable['query'] =
-        `orgs_id in ['${userCredentials.orgId}'] and _id ne '00000000' and state eq 0`;
-      listPayload.fields.paginator['query'] =
-        `orgs_id in ['${userCredentials.orgId}'] and _id ne '00000000' and state eq 0`;
+      listPayload.fields.listTable[
+        'query'
+      ] = `orgs_id in ['${userCredentials.orgId}'] and _id ne '00000000' and state eq 0`;
+      listPayload.fields.paginator[
+        'query'
+      ] = `orgs_id in ['${userCredentials.orgId}'] and _id ne '00000000' and state eq 0`;
     } else if (
       !this.data['isFieldList'] &&
       this.data['type'] == 'addRelation'
@@ -262,30 +265,30 @@ export class AddRecourceModalComponent {
         this.data['selectedValues'] &&
         this.data['selectedValues'].length > 0
       ) {
-        listPayload.fields.listTable['query'] =
-          `orgs_id in ['${userCredentials.orgId}'] and _id nin [${this.data[
-            'selectedValues'
-          ].map((item: any) => {
-            return `'${item._id}'`;
-          })}] and state eq 0`;
-        listPayload.fields.paginator['query'] =
-          `orgs_id in ['${userCredentials.orgId}'] and _id nin [${this.data[
-            'selectedValues'
-          ].map((item: any) => {
-            return `'${item._id}'`;
-          })}] and state eq 0`;
+        listPayload.fields.listTable['query'] = `orgs_id in ['${
+          userCredentials.orgId
+        }'] and _id nin [${this.data['selectedValues'].map((item: any) => {
+          return `'${item._id}'`;
+        })}] and state eq 0`;
+        listPayload.fields.paginator['query'] = `orgs_id in ['${
+          userCredentials.orgId
+        }'] and _id nin [${this.data['selectedValues'].map((item: any) => {
+          return `'${item._id}'`;
+        })}] and state eq 0`;
       } else {
-        listPayload.fields.listTable['query'] =
-          `orgs_id in ['${userCredentials.orgId}'] and state eq 0`;
-        listPayload.fields.paginator['query'] =
-          `orgs_id in ['${userCredentials.orgId}'] and state eq 0`;
+        listPayload.fields.listTable[
+          'query'
+        ] = `orgs_id in ['${userCredentials.orgId}'] and state eq 0`;
+        listPayload.fields.paginator[
+          'query'
+        ] = `orgs_id in ['${userCredentials.orgId}'] and state eq 0`;
       }
     } else {
-      let idsForQuery:any[]=[]
-    let existingIds=this.commonService.getNavbarFields()
-    for(let ids in existingIds) {
-      idsForQuery.push(existingIds[ids]);
-    }
+      let idsForQuery: any[] = [];
+      let existingIds = this.commonService.getNavbarFields();
+      for (let ids in existingIds) {
+        idsForQuery.push(existingIds[ids]);
+      }
       let url = this.router.url;
       const match = url.match(/\/([^\/?#]+)/);
       if (match && match[1]) {
@@ -297,25 +300,33 @@ export class AddRecourceModalComponent {
         listPayload.fields.listTable['fType'] = 1;
         listPayload.fields.listTable['typeId'] = 1;
         listPayload.collection = 'fields';
-        listPayload.fields.listTable['query'] =
-          `dbConfig.source eq '${this.data['collection']}' and fType in [${magicNavExistingFieldsQuery}]`;
-        listPayload.fields.paginator['query'] =
-          `dbConfig.source eq '${this.data['collection']}' and fType in [${magicNavExistingFieldsQuery}]`;
-          if(idsForQuery.length>0){
-            listPayload.fields.listTable['query'] += `and _id nin [${idsForQuery.map(id => `'${id}'`).join(', ')}] `;
-            listPayload.fields.paginator['query'] += `and _id nin [${idsForQuery.map(id => `'${id}'`).join(', ')}] `;
-           }
+        listPayload.fields.listTable[
+          'query'
+        ] = `dbConfig.source eq '${this.data['collection']}' and fType in [${magicNavExistingFieldsQuery}]`;
+        listPayload.fields.paginator[
+          'query'
+        ] = `dbConfig.source eq '${this.data['collection']}' and fType in [${magicNavExistingFieldsQuery}]`;
+        if (idsForQuery.length > 0) {
+          listPayload.fields.listTable['query'] += `and _id nin [${idsForQuery
+            .map((id) => `'${id}'`)
+            .join(', ')}] `;
+          listPayload.fields.paginator['query'] += `and _id nin [${idsForQuery
+            .map((id) => `'${id}'`)
+            .join(', ')}] `;
+        }
       }
       // `dbConfig.source eq '${this.collection}' and type in [${this.magicNavExistingFieldsQuery}]`
     }
 
     if (this.searchText && this.searchText.length > 0) {
       if (!this.data['isFieldList']) {
-        listPayload.fields.listTable['search'] =
-          `name regex '${this.searchText}'`;
+        listPayload.fields.listTable[
+          'search'
+        ] = `name regex '${this.searchText}'`;
       } else {
-        listPayload.fields.listTable['search'] =
-          `name regex '${this.searchText}'`;
+        listPayload.fields.listTable[
+          'search'
+        ] = `name regex '${this.searchText}'`;
       }
       listPayload.fields.paginator.search = listPayload.fields.listTable.search;
     }
@@ -348,14 +359,14 @@ export class AddRecourceModalComponent {
         console.log(
           'response from readd:',
           this.page_element,
-          this.filterElement,
+          this.filterElement
         );
 
         this.isLoading = false;
       },
       (error: any) => {
         console.log('!! error from read', error);
-      },
+      }
     );
   }
 
@@ -379,7 +390,7 @@ export class AddRecourceModalComponent {
               key: this.singleSelectedElement._id,
               name: this.singleSelectedElement.name,
             }
-          : null,
+          : null
       );
     } else {
       console.log('This is single selected', this.singleSelectedID);

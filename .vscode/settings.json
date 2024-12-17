@@ -11,8 +11,10 @@
     "Fvalue",
     "gridstack",
     "gridster",
+    "tablekey",
     "Textbox",
     "unflatten",
+    "VALREPS",
     "viewmaps"
   ]
 }

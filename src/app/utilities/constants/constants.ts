@@ -1758,3 +1758,48 @@ export const EMPTY_VALUES_PER_VALUETYPE: any = {
   8: [],
   9: [],
 };
+
+export const DEFAULT_VALREPS_FOR_TABLE: any = {
+  0: {
+    edit: 19,
+    read: 19,
+  },
+  1: {
+    edit: 11,
+    read: 0,
+  },
+  2: {
+    edit: 11,
+    read: 0,
+  },
+  3: {
+    edit: 11,
+    read: 0,
+  },
+  4: {
+    edit: 20,
+    read: 0,
+  },
+  5: {
+    edit: 18,
+    read: 0,
+  },
+  6: {
+    edit: 0,
+    read: 0,
+  },
+  7: {
+    edit: 20,
+    read: 0,
+  },
+  8: {
+    edit: 0,
+    read: 0,
+  },
+  16: {
+    edit: 39,
+    read: 39,
+  },
+  17: {},
+  18: {},
+};
