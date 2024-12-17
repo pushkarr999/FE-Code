@@ -90,6 +90,8 @@ export class CommonService {
   // userId!: string;
   // roleId!: string;
   userCredentials!: UserCredentials;
+  developerModeEnabled: boolean = false;
+  viewMapModeEnabled: boolean = false;
   private filterAndGroupByGridKey!: string;
 
   private completeViewMap = new BehaviorSubject<any>('');
@@ -131,6 +133,8 @@ export class CommonService {
   private handleFormDelete = new Subject<string>();
   private handleAccordionDrop = new Subject<string>();
   private handleAccordionDelete = new Subject<string>();
+  private viewmapModeSubscription = new BehaviorSubject<boolean>(false);
+  private developerModeSubscription = new Subject<boolean>();
   private widgetDragStart = new Subject<{
     event: Event;
     element: GridHTMLElement;
@@ -175,6 +179,8 @@ export class CommonService {
   private applyAffected = new Subject<{ field: FieldInterface }>();
   private reCalulateContainer = new Subject();
   private magicNavbarDataSubscription = new Subject<any>();
+  private tableKeys: any;
+  private limitAndSort!: { limit: number; sort: number };
 
   otherViewMapsHashmap: any = {};
   magicModalData: any = '';
@@ -204,6 +210,29 @@ export class CommonService {
   }
   setOtherViewMaps(viewMaps: any) {
     this.otherViewMapsHashmap = viewMaps;
+  }
+
+  getViewmapModeSubscription() {
+    return this.viewmapModeSubscription;
+  }
+  setViewmapModeSubscription(event: boolean) {
+    this.viewMapModeEnabled = event;
+    this.viewmapModeSubscription.next(event);
+  }
+  getViewMapMode() {
+    return this.viewMapModeEnabled;
+  }
+
+  getDeveloperModeSubscription() {
+    return this.developerModeSubscription;
+  }
+  setDeveloperModeSubscription(event: boolean) {
+    console.log('$settings.developerModeSubscription');
+    this.developerModeEnabled = event;
+    this.developerModeSubscription.next(event);
+  }
+  getDeveloperMode() {
+    return this.developerModeEnabled;
   }
 
   getOtherViewMaps() {
@@ -1157,5 +1186,21 @@ export class CommonService {
 
   getReCalculateContainer() {
     return this.reCalulateContainer.asObservable();
+  }
+
+  setTableKeys(tableKeys: any) {
+    this.tableKeys = tableKeys;
+  }
+
+  getTableKeys() {
+    return this.tableKeys;
+  }
+
+  setLimitAndSort(limit: number, sort: number) {
+    this.limitAndSort = { limit, sort };
+  }
+
+  getLimitAndSort() {
+    return this.limitAndSort;
   }
 }

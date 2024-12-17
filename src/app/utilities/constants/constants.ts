@@ -23,8 +23,10 @@ export const VIEW_MAP_TYPE: EnumInterface = {
 };
 
 export const VIEW_URL_ENUM: EnumInterface = {
+  0: 'navbar',
   1: 'list',
   2: 'detail',
+  3: 'search',
 };
 export const DEFAULT_VALUE_OF_TYPES: any = {
   1: 0,
@@ -1165,7 +1167,7 @@ export const NEW_COMPONENT_DATA: DataInterface = {
 };
 
 export const NAVBAR_FIELDS: DataInterface = {
-  newFields: ['0', '12', '15'],
+  newFields: ['0', '12', '15', '21'],
   components: ['3'],
   existingField: true,
 };

@@ -40,7 +40,7 @@ export class PaginatorComponent implements AfterViewInit {
 
   ngOnChanges(changes: SimpleChanges) {
     //show changes
-    console.log('paginator changes', changes);
+    // console.log('paginator changes', changes);
     this.calculatePaginator(); //recalculate paginator data on changes
   }
 

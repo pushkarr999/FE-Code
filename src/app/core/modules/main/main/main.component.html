@@ -33,9 +33,21 @@
 
         <div *ngIf="magicModeEnabled" class="magicTopNavBav">
           <div class="magicHeader">
-            <div style="height: 100%; display: inline-table">
+            <div class="magicHeaderDiv">
               <mat-icon class="iconHeader" [svgIcon]="'magicHeader'"></mat-icon>
+              <mat-icon
+                class="developerModeToggle"
+                (click)="toggleDeveloperMode()"
+                [ngClass]="developerModeEnabled ? 'developerModeEnabled' : ''"
+                [svgIcon]="'devloperMode'"
+              ></mat-icon>
             </div>
+            <app-magic-toggle
+              *ngIf="developerModeEnabled"
+              (emitToggle)="viewMapEditToggled($event)"
+              [removeLabelMinWith]="true"
+              [element]="viewMapRecordField"
+            ></app-magic-toggle>
           </div>
           <div class="magicNavigation">
             <app-magic-navigation></app-magic-navigation>

@@ -1,18 +1,21 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnDestroy, OnInit } from '@angular/core';
 import { MatSelectChange } from '@angular/material/select';
 import { ActivatedRoute, NavigationEnd, Router } from '@angular/router';
 import { CommonService } from 'src/app/core/commonServices/common.service';
-import { VAL_REPRESENTATION } from 'src/app/utilities/constants/constants';
+import {
+  VAL_REPRESENTATION,
+  VIEW_URL_ENUM,
+} from 'src/app/utilities/constants/constants';
 import { EnumInterface } from 'src/app/utilities/interfaces/common.interface';
 import FieldInterface from 'src/app/utilities/interfaces/field.interface';
 import { BackendService } from 'src/app/core/commonServices/backend.service';
-
+import { Subscription } from 'rxjs';
 @Component({
   selector: 'app-magic-navigation',
   templateUrl: './magic-navigation.component.html',
   styleUrls: ['./magic-navigation.component.scss'],
 })
-export class MagicNavigationComponent implements OnInit {
+export class MagicNavigationComponent implements OnInit, OnDestroy {
   activeViewIndex: number = 0;
   navbarPolicy!: { [key: string]: { [key: string]: FieldInterface } };
   views: any = [
@@ -42,6 +45,7 @@ export class MagicNavigationComponent implements OnInit {
       url: 'navbar',
     },
   ];
+  viewMapRecord: boolean = false;
   selectedCollection: string = 'devices';
   collectionId!: string;
   tabId!: string;
@@ -65,6 +69,14 @@ export class MagicNavigationComponent implements OnInit {
     ],
   };
 
+  viewMapList: FieldInterface = {
+    key: 'viewMaps',
+    // name: 'Types',
+    // valRepresentation: 20,
+    canEdit: true,
+    valueOptions: [],
+  };
+
   flowType: FieldInterface = {
     key: 'flow',
     // label: 'Types',
@@ -83,13 +95,14 @@ export class MagicNavigationComponent implements OnInit {
   collectionChangedFlag: boolean = false;
   isWorkFlow: boolean = false;
   workflowListFetched: boolean = false;
-
+  viewMapRecordSubscription!: Subscription;
+  developerMode: boolean = false;
   constructor(
     private router: Router,
     private commonService: CommonService,
     private activeRoute: ActivatedRoute,
     private backendService: BackendService,
-  ) {}
+  ) { }
 
   ngOnInit(): void {
     this.commonService.getNavbarPolicyListener().subscribe((nav) => {
@@ -98,7 +111,27 @@ export class MagicNavigationComponent implements OnInit {
 
       this.populateNavigationType(this.navbarPolicy['body']);
     });
+    this.viewMapRecordSubscription = this.commonService
+      .getViewmapModeSubscription()
+      .subscribe((data: boolean) => {
+        console.log('$getViewmapModeSubscription ', data);
+        this.viewMapRecord = data;
 
+        const viewMapId=this.commonService.getViewDetails().viewMapId
+        this.viewMapList.fValue=viewMapId
+        if (data && this.viewMapList?.valueOptions && this.viewMapList?.valueOptions?.length > 0) {
+          // this.viewMapSelected(this.viewMapList?.valueOptions[0], true);
+
+        }
+        if (
+          this.viewMapList?.valueOptions &&
+          this.viewMapList?.valueOptions?.length <= 0 &&
+          data
+        ) {
+          this.getViewMapList();
+        }
+
+      });
     this.activeRoute.queryParams.subscribe((params) => {
       this.selectedCollection = params['collection'];
       this.collectionId = params['collectionId'];
@@ -200,6 +233,9 @@ export class MagicNavigationComponent implements OnInit {
         },
       );
   }
+  ngOnDestroy(): void {
+    this.viewMapRecordSubscription?.unsubscribe();
+  }
   selectView(index: number, url: string) {
     if (index === this.activeViewIndex && !this.collectionChangedFlag) return;
     console.log('navigationType ', this.navigationType, url);
@@ -253,6 +289,122 @@ export class MagicNavigationComponent implements OnInit {
       });
     this.collectionChangedFlag = false;
   }
+
+  getViewMapList() {
+    const userCredentials = this.commonService.getUserCredentials();
+
+    const data = {
+      orgs_id: userCredentials.orgId,
+      users_id: userCredentials.userId,
+      roles_id: userCredentials.roleId,
+      fields: {
+        _id: 1,
+        key: 1,
+        name: 1,
+        listTable: {
+          // check: 1,
+          _id: 1,
+          name: 1,
+          // state: 1,
+          query: "viewType ne 4", // and _id eq '00000058'
+          vType: 1,
+          source: 1,
+          viewType: 1,
+          tabId: 1,
+        },
+      },
+      // fieldViews: fieldviews_id,
+      collection: 'viewmaps',
+      // showHidden: this.showHiddenElement,
+    };
+
+    console.log('input in read...', structuredClone(data));
+    this.commonService.setMagicModeLoaderListener(true)
+    this.backendService.readv4(data).subscribe(
+      (result: any) => {
+        console.log('!! response from read', result);
+        this.viewMapList.valueOptions = result.result.data.listTable.map(
+          (data: any) => {
+            return {
+              key: data._id,
+              label: data.name,
+              ...data,
+            };
+          },
+        );
+        this.viewMapList.fValue = result.result.data.listTable[0]._id;
+        this.viewMapSelected(result.result.data.listTable[0], true);
+       this.commonService.setMagicModeLoaderListener(false);
+
+      },
+      (error: any) => {
+        console.log('!! error from read', error);
+      },
+    );
+  }
+
+  viewMapSelected(viewMap: any, fullViewMap: boolean) {
+    console.log('viewMapSelected', viewMap, this.viewMapList.valueOptions);
+    if (!fullViewMap) {
+      viewMap = this.viewMapList.valueOptions?.find((view) => {
+        return view.key == viewMap.value;
+      });
+      console.log('viewMapSelected after ', viewMap);
+    }
+
+    const navbarFields = this.commonService.getNavbarFields();
+
+    const url = VIEW_URL_ENUM[viewMap.viewType];
+    const navbarKeys = Object.keys(navbarFields);
+    let collection = '';
+    let tabId = viewMap.tabId;
+    const collectionId = viewMap.source.key;
+    const typeId = viewMap.vType;
+
+    this.collectionId=collectionId
+    this.navigationType.fValue=collectionId
+    console.log('$navigationType ',structuredClone(this.navigationType));
+    navbarKeys.forEach((key) => {
+      if (navbarFields[key] === viewMap.source.key) {
+        collection = key;
+      }
+    });
+    console.log('$viewMapSelected ', url, collection, tabId, collectionId, navbarFields);
+    // const collection=
+    let policyBody = this.navbarPolicy['body'];
+    let objectKeys = Object.keys(policyBody);
+    objectKeys.forEach((key: string) => {
+      if (policyBody[key]._id == collectionId) {
+        console.log('$setDbConfig', policyBody[key].dbConfig);
+
+        this.commonService.setDbConfig(policyBody[key].dbConfig);
+        this.commonService.setNavigationKey(this.selectedCollection);
+      }
+    });
+
+
+
+    let navigationUrl = `${url}?collection=${collection}&collectionId=${collectionId}&magic=true&developer=true`;
+
+    if (tabId != null || tabId != undefined) {
+      navigationUrl += `&tabId=${tabId}`;
+    }
+    else{
+        tabId=collectionId;
+      navigationUrl += `&tabId=${tabId}`;
+
+    }
+
+    if (typeId != null || typeId != undefined) {
+      navigationUrl += `&typeId=${typeId}`;
+    }
+    this.router
+      .navigateByUrl('/loader', { skipLocationChange: true })
+      .then(() => {
+        this.router.navigateByUrl(navigationUrl);
+      });
+  }
+
   collectionChanged(event: Event) {
     console.log('$event ', event);
     console.log(

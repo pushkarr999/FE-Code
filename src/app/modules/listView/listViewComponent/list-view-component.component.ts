@@ -30,7 +30,10 @@ import { AddRecourceModalComponent } from 'src/app/shared/atomicComponents/addRe
 import { InviteModalComponent } from 'src/app/shared/atomicComponents/invite-modal/invite-modal.component';
 import { DeleteFilterModalComponent } from 'src/app/shared/atomicComponents/deleteFilterModal/delete-filter-modal.component';
 import { API_SUCCESS } from 'src/app/utilities/constants/constants';
-import { IToaster } from 'src/app/utilities/interfaces/common.interface';
+import {
+  IFilter,
+  IToaster,
+} from 'src/app/utilities/interfaces/common.interface';
 
 @Component({
   selector: 'app-list-view-component',
@@ -199,6 +202,11 @@ export class ListViewComponent implements OnInit {
           this.sortInViewMap = completeViewMap?.srt;
           console.log('got viewmapp in list view', completeViewMap);
         }
+        //getting itemsPerPage for viewmap read after updating viewmap properties
+        if (completeViewMap?.lmt) {
+          this.limitFromViewMap = completeViewMap?.lmt;
+          this.resourcePerPage = this.limitFromViewMap;
+        }
       });
 
     this.applyFilterSubscription = this.commonService
@@ -209,7 +217,7 @@ export class ListViewComponent implements OnInit {
           : (this.sfgData.sfg_type = 'list');
         this.isListViewLoading = true;
         console.log('groupby check....', structuredClone(obj));
-        this.commonService.setFilter(obj);
+        this.commonService.setFilter({ ...this.filterObj, ...obj });
         this.filterObject = obj;
         this.activePage = 1;
         this.resourcePerPage = this.limitFromViewMap;
@@ -224,41 +232,41 @@ export class ListViewComponent implements OnInit {
           this.isMagicModeEnabled = element['isMagicEnabled'];
       });
 
-    this.groupByPaginationSubscription = this.commonService
-      .getGroupbyPagination()
-      .subscribe((data: { page: number; group: any }) => {
-        if (data.group != null) {
-          console.log('asdasd', data);
-          this.groupResourceCount = data.group.fValue;
-          console.log('updated fvalue', this.groupResourceCount);
+    // this.groupByPaginationSubscription = this.commonService
+    //   .getGroupbyPagination()
+    //   .subscribe((data: { page: number; group: any }) => {
+    //     if (data.group != null) {
+    //       console.log('asdasd', data);
+    //       this.groupResourceCount = data.group.fValue;
+    //       console.log('updated fvalue', this.groupResourceCount);
 
-          this.activeGroupbyPage = data.page;
-          this.isGroupPage = true;
-          let filteredObject: any = {
-            count: data.group.count,
-            value: data.group.value,
-            name: data.group.name,
-            groupby: data.group.groupby,
-            check: data.group.check,
-            paginator: data.group.paginator,
-          };
-          if (data.group.parent) {
-            filteredObject['parent'] = data.group.parent;
-          }
+    //       this.activeGroupbyPage = data.page;
+    //       this.isGroupPage = true;
+    //       let filteredObject: any = {
+    //         count: data.group.count,
+    //         value: data.group.value,
+    //         name: data.group.name,
+    //         groupby: data.group.groupby,
+    //         check: data.group.check,
+    //         paginator: data.group.paginator,
+    //       };
+    //       if (data.group.parent) {
+    //         filteredObject['parent'] = data.group.parent;
+    //       }
 
-          console.log(
-            this.activeGroupbyPage,
-            'fvalueee asdasd from getgroupby',
-            filteredObject,
-          );
-          // if (groupp.length != 0) this.currGrp = groupp[0];
-          this.commonService.setSelectedGroupBy(filteredObject);
-          this.commonService.setExpansionOpenGroupBy(filteredObject);
-          // this.filterObj = filteredObject;
-          // this.applyFilter(this.filterObj)
-          console.log('applying filter ffilterobj', this.filterObject);
-        }
-      });
+    //       console.log(
+    //         this.activeGroupbyPage,
+    //         'fvalueee asdasd from getgroupby',
+    //         filteredObject
+    //       );
+    //       // if (groupp.length != 0) this.currGrp = groupp[0];
+    //       this.commonService.setSelectedGroupBy(filteredObject);
+    //       this.commonService.setExpansionOpenGroupBy(filteredObject);
+    //       // this.filterObj = filteredObject;
+    //       // this.applyFilter(this.filterObj)
+    //       console.log('applying filter ffilterobj', this.filterObject);
+    //     }
+    //   });
 
     //! WRITE LOGIC TO CHANGE PAGE
     this.paginatorSubscription = this.commonService
@@ -410,6 +418,7 @@ export class ListViewComponent implements OnInit {
         this.fieldViewIds = fieldViewIDs || [];
         this.commonService.setFieldViewsId(fieldViewIDs);
         this.commonService.setFieldProjection(projection);
+        this.commonService.setTableKeys(this.tableKeys);
         this.fieldProjection = projection;
         let limit = '',
           skip = '',
@@ -450,6 +459,10 @@ export class ListViewComponent implements OnInit {
             sort = '';
           }
         }
+        this.commonService.setLimitAndSort(
+          this.limitFromViewMap,
+          sortFromViewMap,
+        );
 
         this.getViewData(query, projection, fieldviews_id, skip, limit, sort); //! PLEASE ADD QUERY OBJECT AGAIn
       },
@@ -478,7 +491,7 @@ export class ListViewComponent implements OnInit {
       query,
     );
 
-    let projectionTemp = projection;
+    let projectionTemp = structuredClone(projection);
 
     let newFieldFormat = newGETFormat(
       projectionTemp,

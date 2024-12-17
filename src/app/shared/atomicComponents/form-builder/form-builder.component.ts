@@ -79,6 +79,7 @@ import { RelatedModalComponent } from '../relatedModal/relatedModal.component';
 import { ActivatedRoute } from '@angular/router';
 import { AddRecourceModalComponent } from '../addResourceModal/add-resource-modal.component';
 import { MatMenuTrigger } from '@angular/material/menu';
+import { NewFieldModalComponent } from '../new-field-modal/new-field-modal.component';
 @Component({
   selector: 'app-form-builder',
   templateUrl: './form-builder.component.html',
@@ -1124,10 +1125,16 @@ export class FormBuilderComponent implements OnInit, OnChanges {
                   this.element.key + 'form',
                 );
                 this.renderer.removeStyle(formElement, 'border');
-                const openDialog = this.dialog.open(AddRecourceModalComponent, {
-                  height: '75vh',
-                  width: '60vw',
-                  data: data,
+                // const openDialog = this.dialog.open(AddRecourceModalComponent, {
+                //   height: '75vh',
+                //   width: '60vw',
+                //   data: data,
+                // });
+                // let height = 248px
+                const openDialog = this.dialog.open(NewFieldModalComponent, {
+                  height: '323px',
+                  width: '320px',
+                  data: {},
                 });
               }
             }
@@ -1758,6 +1765,8 @@ export class FormBuilderComponent implements OnInit, OnChanges {
     console.log('hellooooooutsie');
   }
 
+  openNewFieldsDialog(): void {}
+
   onEmptyCellForm(item: any, itemComponent: any, id: string, type: number) {
     const keysInPolicy = Object.keys(
       structuredClone(this.gridsterPolicy) || {},
@@ -1780,6 +1789,12 @@ export class FormBuilderComponent implements OnInit, OnChanges {
       fieldViews['1240']['visibility'] =
         VISIBILITY_ENUM['LABEL_WITH_COLON_AND_VALUE'];
       //console.log(item, 'thisisitemman', id, fields, fieldViews, item.action);
+
+      //call newFieldModal for every drop
+      //pass id,fields,fieldviws and action to modal
+      //open conditionally according to id
+      //call rest of modals in afterclose
+
       if (id == '5' || id == '16') {
         this.dialogFieldDropped = true;
         this.openValOptionsDialog(fields, fieldViews, item.action);

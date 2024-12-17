@@ -11,11 +11,14 @@ export class SaveFilterModalComponent {
 
   element = {
     name: 'Save as',
-    visibility: 0,
+    visibility: 2,
     valRepresentation: 11,
     canEdit: true,
     placeholder: 'Enter name',
     fValue: '',
+    1240: {
+      visibility: 2,
+    },
   };
 
   btnElement = {

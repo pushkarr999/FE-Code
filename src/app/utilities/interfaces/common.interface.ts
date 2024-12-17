@@ -32,6 +32,8 @@ export interface IFilter {
   searchText: string;
   query: string;
   groupBy: string;
+  search?: string;
+  parameters?: Array<Record<string, any>>;
 }
 
 export interface IToaster {

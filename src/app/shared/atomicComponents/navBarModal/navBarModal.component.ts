@@ -46,6 +46,7 @@ enum Mode {
 export class NavBarModalComponent implements OnInit, AfterViewInit {
   elementData: any = {};
   isLoading: boolean = false;
+  keyFieldChanged: boolean = false;
   constructor(
     // @Inject(MAT_DIALOG_DATA) public elementData: any,wwe
     public dialogRef: MatDialogRef<NavBarModalComponent>,
@@ -53,7 +54,7 @@ export class NavBarModalComponent implements OnInit, AfterViewInit {
     private snackBar: MatSnackBar,
     private backendService: BackendService,
     @Inject(MAT_DIALOG_DATA) public data: any,
-    private activatedRoute: ActivatedRoute
+    private activatedRoute: ActivatedRoute,
   ) {}
   labelField: FieldInterface = {
     name: 'Name',
@@ -254,23 +255,30 @@ export class NavBarModalComponent implements OnInit, AfterViewInit {
         if (params['collection'] != undefined) {
           this.collection = params['collection'];
         }
-      }
+      },
     );
     let id = this.elementData.buttonId;
     let idsForQuery: any[] = [];
     let existingIds = this.commonService.getNavbarFields();
+    let existingNavbarFields = this.commonService.getNavbarPolicy();
+    for (let id in existingNavbarFields['body']) {
+      idsForQuery.push(existingNavbarFields['body'][id]['_id']);
+    }
     console.log('elementData.buttonId', this.elementData.buttonId, existingIds);
-    for (let ids in existingIds) {
-      idsForQuery.push(existingIds[ids]);
-    }
-    this.query = `dbConfig.source eq 'navbars' and fType in [12] `;
-    if (idsForQuery.length > 0) {
-      this.query += `and _id nin [${idsForQuery
-        .map((id) => `'${id}'`)
-        .join(', ')}] `;
-    }
+    // for (let ids in existingIds) {
+    //   idsForQuery.push(existingIds[ids]);
+    // }
+    this.query = `dbConfig.source eq 'navbars' and fType in [12] and state eq 0 `;
+    // if (idsForQuery.length > 0) {
+    //   this.query += `and _id nin [${idsForQuery
+    //     .map((id) => `'${id}'`)
+    //     .join(', ')}] `;
+    // }
     console.log('related modal opened, button id:', id, 'qurey', this.query);
     this.getExistingFields();
+  }
+  next() {
+    this.currentMode = 2;
   }
   ngAfterViewInit(): void {}
   getExistingFields(source: string = 'devices') {
@@ -340,22 +348,34 @@ export class NavBarModalComponent implements OnInit, AfterViewInit {
         this.isLoading = false;
 
         console.log('getExistingFields error: ', err);
-      }
+      },
     );
   }
   applyFilter(filterValue: string) {
     filterValue = filterValue.trim(); // Remove whitespace
     filterValue = filterValue.toLowerCase(); // Convert to lowercase
     this.filteredLabels = this.labels.filter((item) =>
-      item.name.toLowerCase().includes(filterValue)
+      item.name.toLowerCase().includes(filterValue),
     );
   }
   valueChanged(event: any, key: string) {
     console.log('valueChanged', event, key);
     if (key == 'key') {
+      this.keyFieldChanged = true;
       this.transformedKey = event.target.value;
     } else if (key == 'label') {
+      if (this.keyFieldChanged == false) {
+        this.keyField.fValue = this.labelField.fValue
+          .toLowerCase()
+          .replace(/[^a-z]/g, '');
+        this.transformedKey = this.keyField.fValue;
+      }
       this.inputLabel = event.target.value;
+      console.log(
+        'Fvalue of label field',
+        this.labelField.fValue,
+        this.keyField.fValue,
+      );
     }
   }
 
@@ -371,27 +391,46 @@ export class NavBarModalComponent implements OnInit, AfterViewInit {
   }
 
   selectModel(id: number) {
-    console.log('selected: ', this.labels[id], id, this.labels[id]);
+    console.log(
+      'selected: ',
+      this.filteredLabels[id],
+      this.labels[id],
+      id,
+      this.labels[id],
+    );
     this.selectCount++;
     if (this.selectCount > 1) {
-      this.labels[this.currentSelected].selected = false;
+      // this.labels[this.currentSelected].selected = false;
+      this.filteredLabels[this.currentSelected].selected = false;
       this.selectCount--;
     }
-    this.labels[id].selected = true;
+    // this.labels[id].selected = true;
+    this.filteredLabels[id].selected = true;
     this.currentSelected = id;
-    this.transformedKey = this.labels[id].key;
-    this.inputLabel = this.labels[id].name;
+    // this.transformedKey = this.labels[id].key;
+    this.transformedKey = this.filteredLabels[id].key;
+    // this.inputLabel = this.labels[id].name;
+    this.inputLabel = this.filteredLabels[id].name;
     this.selectedDatabase =
-      this.labels[id]['dbConfig.dbType'] == 0 ? 'application' : 'timeSeries';
-    this.labels[id]['dbConfig.dbType'] = this.selectedDatabase;
-    this.selectedForeignKey = this.labels[id]['dbConfig.primaryKey'];
-    this.labels[id]['dbConfig.primaryKey'] = this.selectedForeignKey;
+      // this.labels[id]['dbConfig.dbType'] == 0 ? 'application' : 'timeSeries';
+      this.filteredLabels[id]['dbConfig.dbType'] == 0
+        ? 'application'
+        : 'timeSeries';
+    // this.labels[id]['dbConfig.dbType'] = this.selectedDatabase;
+    this.filteredLabels[id]['dbConfig.dbType'] = this.selectedDatabase;
+    // this.selectedForeignKey = this.labels[id]['dbConfig.primaryKey'];
+    this.selectedForeignKey = this.filteredLabels[id]['dbConfig.primaryKey'];
+    // this.labels[id]['dbConfig.primaryKey'] = this.selectedForeignKey;
+    this.filteredLabels[id]['dbConfig.primaryKey'] = this.selectedForeignKey;
     // this.keyField.fValue=this.labels[id].key;
     this.dataBaseField.fValue = this.selectedDatabase;
     this.foreignKeyField.fValue = this.selectedForeignKey;
     // this.labelField.fValue=this.labels[id].name
     this.collectionTypeField.fValue =
-      this.labels[id]['dbConfig.collectionType'] == false ? 'no' : 'yes';
+      // this.labels[id]['dbConfig.collectionType'] == false ? 'no' : 'yes';
+      this.filteredLabels[id]['dbConfig.collectionType'] == false
+        ? 'no'
+        : 'yes';
     if (this.existingFieldClicked) {
       this.dataBaseField.canEdit = false;
       this.collectionTypeField.canEdit = false;
@@ -442,7 +481,7 @@ export class NavBarModalComponent implements OnInit, AfterViewInit {
       'a',
       this.transformedKey,
       'a',
-      this.selectedDatabase
+      this.selectedDatabase,
     );
     if (
       this.currentMode == 2 &&
@@ -501,14 +540,15 @@ export class NavBarModalComponent implements OnInit, AfterViewInit {
           'new model data',
           newModelData,
           this.existingFieldClicked,
-          this.labels[this.currentSelected]
+          this.labels[this.currentSelected],
         );
         if (this.existingFieldClicked) {
           let newerData = {
             name: this.inputLabel,
             key: this.transformedKey,
             isExisting: true,
-            source: this.labels[this.currentSelected].key,
+            // source: this.labels[this.currentSelected].key,
+            source: this.filteredLabels[this.currentSelected].key,
           };
           this.dialogRef.close(newerData);
         } else if (!this.existingFieldClicked) {
@@ -531,11 +571,20 @@ export class NavBarModalComponent implements OnInit, AfterViewInit {
     if (this.currentMode == 3 && !isError) {
       console.log('Current selected', this.labels[this.currentSelected]);
       let newData = {
-        databaseType: this.labels[this.currentSelected]['dbConfig.dbType'],
-        foreignKey: this.labels[this.currentSelected]['dbConfig.primaryKey'],
-        key: this.labels[this.currentSelected]['key'],
-        name: this.labels[this.currentSelected]['name'],
-        type: this.labels[this.currentSelected]['dbConfig.collectionType'],
+        // databaseType: this.labels[this.currentSelected]['dbConfig.dbType'],
+        // foreignKey: this.labels[this.currentSelected]['dbConfig.primaryKey'],
+        // key: this.labels[this.currentSelected]['key'],
+        // name: this.labels[this.currentSelected]['name'],
+        // type: this.labels[this.currentSelected]['dbConfig.collectionType'],
+        databaseType:
+          this.filteredLabels[this.currentSelected]['dbConfig.dbType'],
+        foreignKey:
+          this.filteredLabels[this.currentSelected]['dbConfig.primaryKey'],
+        key: this.filteredLabels[this.currentSelected]['key'],
+        name: this.filteredLabels[this.currentSelected]['name'],
+        type: this.filteredLabels[this.currentSelected][
+          'dbConfig.collectionType'
+        ],
       };
       this.currentMode = 2;
       this.transformedKey = '';
@@ -562,7 +611,7 @@ export class NavBarModalComponent implements OnInit, AfterViewInit {
   throwError(message: string) {
     this.snackBar.openFromComponent(
       ToasterComponent,
-      showAPIStatus([], message)
+      showAPIStatus([], message),
     );
   }
 

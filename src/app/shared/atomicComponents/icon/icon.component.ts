@@ -25,7 +25,7 @@ export class IconComponent {
       for (let childs in this.element['childs']) {
         if (this.element['childs'][childs] !== undefined) {
           let childElement = this.element['childs'][childs];
-          if (childElement['1240'].layout !== undefined)
+          if (childElement['1240']?.layout !== undefined)
             this.menuRowHeight += childElement['1240'].layout?.rows;
         }
       }

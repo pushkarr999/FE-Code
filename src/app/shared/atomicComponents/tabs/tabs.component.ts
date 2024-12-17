@@ -1351,7 +1351,17 @@ export class TabsComponent implements AfterViewInit {
       if (this.grid) {
         this.grid.destroy(false); // Destroy the existing GridStack instance to reinitialize
       }
-
+      const tempElement = structuredClone(this.element);
+      for (let tempEl in tempElement.childs) {
+        if (
+          !this.magicModeEnabled &&
+          tempElement.childs[tempEl] &&
+          tempElement.childs[tempEl]['1240'] &&
+          !tempElement.childs[tempEl]['1240'].visible.isVisible
+        ) {
+          delete tempElement.childs[tempEl];
+        }
+      }
       let rowOptions: GridStackOptions = {
         animate: false,
         handle: '.drag',
@@ -1359,8 +1369,8 @@ export class TabsComponent implements AfterViewInit {
         disableResize: true,
         cellHeight: 32,
         margin: 0,
-        minRow: Object.keys(this.element.childs).length,
-        maxRow: Object.keys(this.element.childs).length,
+        minRow: Object.keys(tempElement.childs).length,
+        maxRow: Object.keys(tempElement.childs).length,
         float: false,
         acceptWidgets: false,
         draggable: {

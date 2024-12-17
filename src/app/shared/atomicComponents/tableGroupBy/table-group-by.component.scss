@@ -37,6 +37,10 @@
   padding-bottom: 0;
 }
 
+.displayFlex {
+  display: flex !important;
+}
+
 ::ng-deep {
   mat-expansion-panel {
     .mat-expansion-panel-body {
@@ -73,4 +77,479 @@
 
 .margin-2-rem {
   margin-left: 2rem;
+}
+
+.table-list {
+  width: 100%;
+}
+
+table {
+  border-collapse: collapse;
+  overflow-y: scroll;
+  border: none; // Remove table border
+}
+th {
+  border: none; // Remove border from table header
+}
+
+tr:hover {
+  background-color: var(--table-row-hover) !important;
+}
+
+tr:active {
+  background-color: var(--table-row-active) !important;
+}
+
+th,
+td {
+  margin-left: 0rem !important;
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+  flex-shrink: 0;
+}
+/* Track */
+::-webkit-scrollbar-track {
+  background: white;
+}
+/* Handle */
+::-webkit-scrollbar-thumb {
+  background: #97a1b6;
+  border-radius: 12px;
+}
+
+::-webkit-scrollbar:horizontal {
+  /* Set the height of the scrollbar thumb */
+  height: 6px; /* Adjust this value as needed */
+}
+/* Handle on hover */
+// ::-webkit-scrollbar-thumb:hover {
+//   background: #e4e4e4;
+// }
+
+.tableData {
+  color: var(--text-body-2-color);
+  font-size: 0.875rem;
+}
+
+.textRepresentation {
+  color: var(--text-body-2-color) !important;
+  font-size: 0.875rem;
+}
+
+.check {
+  border-spacing: 0.25rem;
+  padding-left: 0px !important;
+  padding-right: 0px !important;
+}
+
+.checkBoxTable {
+  border-spacing: 0.25rem !important;
+  //padding-left: 1rem !important;
+  //padding-right: 0px !important;
+  //min-width: 77px !important;
+  max-width: 77px !important;
+  padding-inline-start: 1rem;
+}
+
+.tableCheckbox {
+  margin-left: 1.2rem;
+  margin-top: 6px;
+}
+
+// .tableDropdown{
+//   margin-right: 1rem;
+// }
+
+.tableListContainer {
+  display: block;
+  overflow-y: auto;
+  overflow-x: auto; /* Enable horizontal scrolling */
+  max-width: 100%;
+  height: 100px;
+}
+
+// .pageLoader{
+//   height: 4rem;
+//   width:4rem;
+//   position: absolute;
+//   top: 50%;
+//   left: 50%;
+//   transform: translate(-50%, -50%);
+//   padding: 10px;
+// }
+.emptyPage {
+  height: 100%;
+  width: 100%;
+
+  top: 25%;
+  left: 30%;
+  position: relative;
+  height: 40%;
+  width: 40%;
+}
+.table-header {
+  z-index: 100 !important;
+  height: 2rem !important;
+}
+
+.tableRow {
+  height: 32px;
+  display: flex;
+  align-content: center;
+  flex-wrap: wrap;
+  background-color: var(--table-body-bg-color);
+  .width-100 {
+    width: 100%;
+  }
+}
+
+.tableList {
+  width: 100%;
+  border-collapse: collapse;
+  white-space: nowrap;
+}
+
+.tableHeader {
+  border-bottom: 1px solid var(--table-divider-color);
+}
+
+.tableHeaderCell {
+  height: 2rem;
+  background-color: var(--table-header-color) !important ;
+  font-weight: bold;
+  display: flex;
+  align-content: center;
+  flex-wrap: wrap;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.clickable {
+  cursor: pointer;
+}
+
+.tableHeaderText {
+  text-align: left;
+  padding-left: 10px;
+  font-size: 12px !important;
+  font-weight: 600 !important;
+  color: var(--table-header-text-color) !important;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  overflow: hidden;
+}
+
+.hoveredRow {
+  background-color: var(
+    --table-row-hover
+  ) !important; /* Change the background color as desired */
+}
+
+.clickedRow {
+  background-color: var(
+    --table-row-active
+  ) !important; /* Change the background color as desired */
+}
+
+.groupByHeader {
+  display: flex;
+}
+
+.tableHeight {
+  height: 100%;
+  // overflow: scroll;
+}
+
+.widthScroll {
+  overflow: revert !important;
+  height: 2rem;
+}
+
+.gridsterScroll {
+  overflow: scroll;
+  background-color: white;
+  height: calc(100% - 32px);
+  // scrollbar-gutter: stable;
+  scrollbar-gutter: stable both-edges;
+
+  width: calc(100% + 6px);
+}
+
+.gridsterScrollHeader {
+  overflow: hidden;
+  background-color: white;
+  height: 32px;
+}
+
+.gridsterScrollHeader::-webkit-scrollbar-thumb {
+  background: transparent;
+  border-radius: 12px;
+}
+
+.checkBoxInput {
+  cursor: pointer;
+}
+input[type="checkbox"]:disabled {
+  pointer-events: none; /* Prevent the checkbox from blocking clicks */
+}
+
+.columnHeight {
+  height: auto !important;
+}
+
+.listView {
+  display: flex;
+  height: 100%;
+}
+
+.listViewListNormal {
+  display: block;
+  width: 100%;
+  overflow: auto;
+  height: 100%;
+}
+
+.listViewListMagic {
+  display: block;
+  width: 97%;
+  overflow: auto;
+  height: 100%;
+}
+
+.listViewSelect {
+  position: absolute;
+  cursor: pointer;
+  width: 16px;
+  top: 0;
+}
+
+.tableSelect {
+  display: flex;
+  width: 34px;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  border-left: 1px solid #e5ecf6;
+}
+
+.tableBody {
+  height: 100%;
+}
+
+.grid-stack-content {
+  height: 100%;
+}
+
+.grid-stack {
+  position: relative;
+}
+
+.disable-select {
+  -webkit-user-select: none; /* Safari */
+  -moz-user-select: none; /* Firefox */
+  -ms-user-select: none; /* Internet Explorer/Edge */
+  user-select: none; /* Standard */
+}
+
+.ellipsisClass {
+  text-wrap: nowrap;
+  text-overflow: ellipsis;
+  overflow: hidden;
+  color: var(--table-body-text-color);
+  font-size: 12px;
+}
+
+.emptyColumn {
+  height: 2.04rem;
+  top: 0;
+  // width: 100%;
+  position: sticky;
+  background-color: var(--table-header-color);
+}
+
+.tableClass {
+  border: 0ch;
+  background-color: var(--table-body-bg-color);
+  .grid-stack-placeholder > .placeholder-content {
+    background-color: rgba(0, 0, 0, 0.1);
+    margin: 0;
+    position: absolute;
+    width: auto;
+  }
+}
+
+.tableColumns {
+  box-sizing: border-box;
+}
+
+.emptyTableSpace {
+  position: absolute;
+  right: 0;
+  height: 100%;
+  background: repeating-linear-gradient(
+    45deg,
+    #e6e6e6,
+    #e6e6e6 10px,
+    #f7f8f9 10px,
+    #f7f8f9 20px
+  );
+}
+
+::ng-deep.hamburgerMenu {
+  width: 12.5rem !important; //calculate this dynamically
+  height: auto !important;
+  max-height: 15rem !important;
+  display: block !important;
+  overflow-x: hidden !important;
+
+  ::ng-deep.cdk-overlay-container {
+    z-index: 998 !important;
+  }
+}
+
+.grid-content {
+  width: calc(100% - 2rem);
+  display: flex;
+  height: 100%;
+  justify-content: space-between;
+  padding-inline: 1rem;
+  align-items: center;
+
+  -webkit-user-select: none; /* Safari */
+  -moz-user-select: none; /* Firefox */
+  -ms-user-select: none; /* Internet Explorer/Edge */
+  user-select: none; /* Standard */
+}
+
+.hamburgerOptions {
+  display: block !important;
+  padding-inline: 1rem;
+  padding-block: 0.1rem;
+  overflow: auto;
+  cursor: pointer;
+  max-height: 230px !important;
+
+  font-size: var(--tabs-header-font-size);
+  font-weight: var(--tabs-header-font-weight);
+  line-height: var(--tabs-header-line-height);
+  color: var(--body-regular);
+
+  .lockAxis {
+    left: 0 !important;
+  }
+
+  .grid-stack-content {
+    height: 100%;
+  }
+}
+
+::ng-deep .grid-stack > .grid-stack-item {
+  min-width: 0 !important;
+}
+
+.tableClass {
+  border: 0ch;
+  .grid-stack-placeholder > .placeholder-content {
+    background-color: rgba(0, 0, 0, 0.1);
+    margin: 0;
+    position: absolute;
+    width: auto;
+  }
+}
+.tableHeaderCheckbox {
+  padding-left: 20px;
+}
+
+.dragIcon {
+  cursor: move;
+}
+
+.hoverClass:hover {
+  border-right: 2px solid #30d5c8;
+}
+
+::ng-deep .grid-stack > .grid-stack-item {
+  // min-width: 0 !important;
+}
+
+.overlayLoader {
+  width: 50px;
+  aspect-ratio: 1;
+  top: 40%;
+  left: 49%;
+  border-radius: 50%;
+  border: 8px solid #0000;
+  border-right-color: #326ee9;
+  position: relative;
+  animation: l24 1s infinite linear;
+}
+.overlayLoader:before,
+.overlayLoader:after {
+  content: "";
+  position: absolute;
+  inset: -8px;
+  border-radius: 50%;
+  border: inherit;
+  animation: inherit;
+  animation-duration: 2s;
+}
+.overlayLoader:after {
+  animation-duration: 4s;
+}
+@keyframes l24 {
+  100% {
+    transform: rotate(1turn);
+  }
+}
+
+.top-30-px {
+  top: 30px;
+}
+
+.max-height-87vh {
+  max-height: 87vh !important;
+}
+
+.max-height-85vh {
+  max-height: 85vh !important;
+}
+
+.max-height-81vh {
+  max-height: 81vh !important;
+}
+
+.position-fixed__groupby {
+  position: fixed !important;
+  top: 8.1rem !important;
+  width: 100%;
+}
+
+.iconStyle {
+  justify-content: center;
+  align-content: center;
+  flex-wrap: wrap;
+  display: flex;
+  width: 2rem;
+  height: 2rem;
+}
+
+.loader-container {
+  height: 600px;
+  width: 80%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+mat-expansion-panel {
+  overflow: unset !important;
+  .mat-expansion-panel-content {
+    overflow: unset !important;
+    &.ng-animating {
+      overflow: hidden !important;
+    }
+  }
 }
