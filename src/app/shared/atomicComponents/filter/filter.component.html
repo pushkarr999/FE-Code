@@ -14,6 +14,7 @@
 >
   <div
     class="filterDiv"
+    (click)="stopPropagation($event)"
     [ngClass]="{ modalSearchDiv: element.page_type == 'modal' }"
   >
     <div class="searchIconDiv" (click)="stopPropagation($event)">

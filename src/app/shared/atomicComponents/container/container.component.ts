@@ -1268,9 +1268,13 @@ export class ContainerComponent {
           ];
 
           //!do we need to insert typeId for o2m field
-          if (this.viewMapType !== undefined)
+          if (this.viewMapType !== undefined) {
+            fieldData[0]['typeId'] = [this.viewMapType, '00000000'];
             fieldData[1]['typeId'] = [this.viewMapType, '00000000'];
-          else fieldData[1]['typeId'] = ['00000000'];
+          } else {
+            fieldData[0]['typeId'] = ['00000000'];
+            fieldData[1]['typeId'] = ['00000000'];
+          }
 
           //one to many
           if (result.buttonId == '6') {
@@ -1315,24 +1319,14 @@ export class ContainerComponent {
           };
 
           this.commonService.setMagicModeLoaderListener(true);
-          this.createFieldsForTable(apiData, 'table', droppedWidget);
+          this.createFieldsForTable(apiData, dropId, droppedWidget);
         }
       });
     } else if (dropId == 'components' && inputId == '5') {
       let fieldData: any = [
         {
-          valueType: 8,
+          valueType: 9,
           fType: 19,
-          relation: {},
-          dbConfig: {
-            source: this.collection,
-            idex: false,
-            dbType: 0,
-          },
-        },
-        {
-          fType: 100,
-          valueType: 3,
           relation: {},
           dbConfig: {
             source: this.collection,
@@ -1344,9 +1338,8 @@ export class ContainerComponent {
 
       //!do we need to insert typeId for o2m field
       if (this.viewMapType !== undefined)
-        fieldData[1]['typeId'] = [this.viewMapType, '00000000'];
-      else fieldData[1]['typeId'] = ['00000000'];
-
+        fieldData[0]['typeId'] = [this.viewMapType, '00000000'];
+      else fieldData[0]['typeId'] = ['00000000'];
       const userCredentials = this.commonService.getUserCredentials();
       const apiData: any = {
         orgs_id: userCredentials.orgId,
@@ -1359,8 +1352,37 @@ export class ContainerComponent {
       };
 
       this.commonService.setMagicModeLoaderListener(true);
-      this.createFieldsForTable(apiData, 'table', droppedWidget);
+      this.createFieldsForAOO(apiData, 'table', droppedWidget);
     }
+  }
+
+  createFieldsForAOO(apiData: any, component: string, droppedWidget: any) {
+    this.backendService.write(apiData).subscribe(
+      (result: any) => {
+        console.log('Field data created', result);
+        if (result.data != undefined) {
+          this.snackBar.openFromComponent(
+            ToasterComponent,
+            showAPIStatus(
+              result.data || [{ isSuccess: true }],
+              result.message,
+              'Create',
+            ),
+          );
+          this.createFieldViewsForAOO(result.data, droppedWidget);
+        } else if ('error' in result) {
+          this.commonService.setMagicModeLoaderListener(false);
+          this.snackBar.openFromComponent(
+            ToasterComponent,
+            showAPIStatus([], 'Some error occured while creating field'),
+          );
+        }
+      },
+      (err) => {
+        this.commonService.setMagicModeLoaderListener(false);
+        console.log('Error in tab while adding fields: ', err);
+      },
+    );
   }
 
   createFieldsForTable(apiData: any, component: string, droppedWidget: any) {
@@ -1390,6 +1412,105 @@ export class ContainerComponent {
         console.log('Error in tab while adding fields: ', err);
       },
     );
+  }
+
+  createFieldViewsForAOO(apiResult: any, droppedWidget: any) {
+    let fieldViewData: any = [];
+    let tableField: any = {};
+    let tableCardField: any = {};
+    //Only proceed if all 3 fields are created
+    if (apiResult.length == 1) {
+      apiResult.forEach((data: any) => {
+        if (data.data) {
+          //this is a table
+          if (data.data.fType == 19) {
+            tableField = data.data;
+            let viewObject1 = {
+              '1240': {
+                elementType: 3,
+                layout: {
+                  x: 0,
+                  y: 0,
+                  rows: 26,
+                  cols: 12,
+                },
+                theme: {
+                  'font-size': '12px !important',
+                  'font-weight': '500',
+                  color: '#6C757D',
+                },
+                valRepresentation: 4,
+              },
+            };
+            fieldViewData.push({
+              fields_id: data.data._id,
+              name: data.data._id,
+              view: viewObject1,
+            });
+
+            tableCardField = data.data;
+            let viewObject2 = {
+              '1240': {
+                layout: {
+                  x: 0,
+                  y: droppedWidget.y,
+                  rows: 20,
+                  cols: 2,
+                },
+                valRepresentation: 44,
+              },
+            };
+            fieldViewData.push({
+              fields_id: data.data._id,
+              name: data.data._id,
+              view: viewObject2,
+            });
+          }
+        }
+      });
+
+      //further ensure if all fields are created
+      if (fieldViewData.length == 2) {
+        const userCredentials = this.commonService.getUserCredentials();
+
+        const fieldViewApiData = {
+          orgs_id: userCredentials.orgId,
+          users_id: userCredentials.userId,
+          roles_id: userCredentials.roleId,
+          action: 1,
+          data: fieldViewData,
+          collection: 'fieldviews',
+        };
+
+        this.backendService.write(fieldViewApiData).subscribe(
+          (result) => {
+            console.log('Table fieldView added ', result);
+            let tableFieldView = {};
+            let tableCardFieldView = {};
+
+            result.data.forEach((data: any) => {
+              if (data.data) {
+                //this is a table
+                if (data.data.view['1240'].valRepresentation == 4) {
+                  tableFieldView = data.data;
+                } else if (data.data.view['1240'].valRepresentation == 44) {
+                  tableCardFieldView = data.data;
+                }
+              }
+            });
+
+            //store field and fieldView of table and table card
+            let tableData = [tableField, tableFieldView];
+            let tableCardData = [tableCardField, tableCardFieldView];
+            this.createListViewMap(tableData, tableCardData);
+          },
+          (error) => {
+            this.commonService.setMagicModeLoaderListener(false);
+            console.log('Error in tab while adding field view ', error);
+          },
+        );
+      }
+    }
   }
 
   createFieldViewsForTable(apiResult: any, droppedWidget: any) {

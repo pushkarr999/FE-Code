@@ -1,21 +1,40 @@
 <div *ngFor="let group of dataSource; let i = index" class="zIndex">
   <!-- <mat-accordion> -->
-  <mat-expansion-panel (opened)="panelOpened(group)" (closed)="panelClosed(group)" togglePosition="before"
-    class="expansionPanel" [expanded]="group.opened" [id]="group.g_id" #groupByPanel [ngClass]="{
-        'transform-0deg': group.opened,
-        'transform-270deg': !group.opened,
-      }">
-    <mat-expansion-panel-header class="groupByHeader" [ngStyle]="{
-          'padding-left':
-            group.groupId == 0 ? '' : group.groupId * 40 + 10 + 'px',
-        }" (click)="openPanel($event, group, i)">
+  <mat-expansion-panel
+    (opened)="panelOpened(group)"
+    (closed)="panelClosed(group)"
+    togglePosition="before"
+    class="expansionPanel"
+    [expanded]="group.opened"
+    [id]="group.g_id"
+    #groupByPanel
+    [ngClass]="{
+      'transform-0deg': group.opened,
+      'transform-270deg': !group.opened,
+    }"
+  >
+    <mat-expansion-panel-header
+      class="groupByHeader"
+      [ngStyle]="{
+        'padding-left':
+          group.groupId == 0 ? '' : group.groupId * 40 + 10 + 'px',
+      }"
+      (click)="openPanel($event, group, i)"
+    >
       <mat-panel-title>
         <div class="alignGroup">
-          {{ group.name && group.name != '--' ? group.name : group.label }} {{ " (" + group.count + ")" }}
+          {{ group.name && group.name != "--" ? group.name : group.label }}
+          {{ " (" + group.count + ")" }}
         </div>
         <div class="margin-2-rem">
-          <app-paginator *ngIf="group.childs !== undefined &&group.opened && (!group.loading || group.init)"
-            [element]="getGroupElement(group)"></app-paginator>
+          <app-paginator
+            *ngIf="
+              group.childs !== undefined &&
+              group.opened &&
+              (!group.loading || group.init)
+            "
+            [element]="getGroupElement(group)"
+          ></app-paginator>
         </div>
         <!-- <app-paginator
             class="paginator"
@@ -23,46 +42,83 @@
           ></app-paginator> -->
       </mat-panel-title>
     </mat-expansion-panel-header>
-    <div *ngIf="group.childs !== undefined && !group.loading" class="expansionPanelBody"
-      [ngStyle]="{ height: group.parentHeight + 'px' }">
-      <ng-container *ngTemplateOutlet="nestedTemplate; context: { $implicit: group.childs }"></ng-container>
+    <div
+      *ngIf="group.childs !== undefined && !group.loading"
+      class="expansionPanelBody"
+      [ngStyle]="{ height: group.parentHeight + 'px' }"
+    >
+      <ng-container
+        *ngTemplateOutlet="nestedTemplate; context: { $implicit: group.childs }"
+      ></ng-container>
     </div>
     <div *ngIf="group.loading" class="loader-container">
-      <mat-icon class="iconStyle buttonLoader" [svgIcon]="'buttonLoader'"></mat-icon>
+      <mat-icon
+        class="iconStyle buttonLoader"
+        [svgIcon]="'buttonLoader'"
+      ></mat-icon>
     </div>
   </mat-expansion-panel>
   <!-- </mat-accordion> -->
   <ng-template #nestedTemplate let-child>
-    <ng-container *ngIf="child.sfg_type === 'group';else tableData">
+    <ng-container *ngIf="child.sfg_type === 'group'; else tableData">
       <ng-container *ngFor="let ch of child.data">
         <!-- <mat-accordion> -->
-        <mat-expansion-panel (opened)="panelOpened(ch)" (closed)="panelClosed(ch)" togglePosition="before"
-          class="expansionPanel" [expanded]="ch.opened" [id]="ch.g_id" #groupByPanel [ngClass]="{
-                'transform-0deg': ch.opened,
-                'transform-270deg': !ch.opened,
-              }">
-          <mat-expansion-panel-header class="groupByHeader" [ngStyle]="{
-                  'padding-left':
-                  ch.groupId == 0 ? '' : ch.groupId * 40 + 10 + 'px',
-                }" (click)="openPanel($event, ch, i)">
+        <mat-expansion-panel
+          (opened)="panelOpened(ch)"
+          (closed)="panelClosed(ch)"
+          togglePosition="before"
+          class="expansionPanel"
+          [expanded]="ch.opened"
+          [id]="ch.g_id"
+          #groupByPanel
+          [ngClass]="{
+            'transform-0deg': ch.opened,
+            'transform-270deg': !ch.opened,
+          }"
+        >
+          <mat-expansion-panel-header
+            class="groupByHeader"
+            [ngStyle]="{
+              'padding-left':
+                ch.groupId == 0 ? '' : ch.groupId * 40 + 10 + 'px',
+            }"
+            (click)="openPanel($event, ch, i)"
+          >
             <mat-panel-title>
               <div class="alignGroup">
-                {{ ch.name && ch.name !== '--' ? ch.name : ch.label }} {{ " (" + ch.count + ")" }}
+                {{ ch.name && ch.name !== "--" ? ch.name : ch.label }}
+                {{ " (" + ch.count + ")" }}
               </div>
               <div class="margin-2-rem">
-                <app-paginator *ngIf="ch.childs != undefined && ch.opened && (!ch.loading || ch.init)"
-                  [element]="getGroupElement(ch)"></app-paginator>
+                <app-paginator
+                  *ngIf="
+                    ch.childs != undefined &&
+                    ch.opened &&
+                    (!ch.loading || ch.init)
+                  "
+                  [element]="getGroupElement(ch)"
+                ></app-paginator>
               </div>
             </mat-panel-title>
           </mat-expansion-panel-header>
 
-          <div *ngIf="ch.childs !== undefined && !ch.loading" class="expansionPanelBody"
-            [ngStyle]="{ height: ch.parentHeight + 'px'}">
-            <ng-container *ngTemplateOutlet="nestedTemplate; context: { $implicit: ch.childs}"></ng-container>
-
+          <div
+            *ngIf="ch.childs !== undefined && !ch.loading"
+            class="expansionPanelBody"
+            [ngStyle]="{ height: ch.parentHeight + 'px' }"
+          >
+            <ng-container
+              *ngTemplateOutlet="
+                nestedTemplate;
+                context: { $implicit: ch.childs }
+              "
+            ></ng-container>
           </div>
           <div *ngIf="ch.loading" class="loader-container">
-            <mat-icon class="iconStyle buttonLoader" [svgIcon]="'buttonLoader'"></mat-icon>
+            <mat-icon
+              class="iconStyle buttonLoader"
+              [svgIcon]="'buttonLoader'"
+            ></mat-icon>
           </div>
         </mat-expansion-panel>
         <!-- </mat-accordion> -->
@@ -71,43 +127,83 @@
     <ng-template #tableData>
       <ng-container *ngIf="childs">
         <div class="displayFlex">
-          <div *ngFor="let column of childs | keyvalue: compareFn;let i =index"
-            [id]="column.value.fieldviews_id! + column.value._id + child.parentValue +'groupby'">
+          <div
+            *ngFor="let column of childs | keyvalue: compareFn; let i = index"
+            [id]="
+              column.value.fieldviews_id! +
+              column.value._id +
+              child.parentValue +
+              'groupby'
+            "
+          >
             <div
-              *ngIf="column.value && (column.value.key === '_id' || column.value.key === 'name' || (column.value['1240'].visible && column.value['1240'].visible.isVisible))"
-              class="tableGroupbyClass">
-              <div *ngFor="let row of child.data; let j = index" class="tableRow bgColors" [ngClass]="{
+              *ngIf="
+                column.value &&
+                (column.value.key === '_id' ||
+                  column.value.key === 'name' ||
+                  (column.value['1240'].visible &&
+                    column.value['1240'].visible.isVisible))
+              "
+              class="tableGroupbyClass"
+            >
+              <div
+                *ngFor="let row of child.data; let j = index"
+                class="tableRow bgColors"
+                [ngClass]="{
                   hoveredRow: !magicModeEnabled && hoveredRowIndex === row._id,
                   clickedRow:
-                    (clickedRowIndex === row._id || clickedCheckBoxes.includes(row._id)) &&
+                    (clickedRowIndex === row._id ||
+                      clickedCheckBoxes.includes(row._id)) &&
                     !magicModeEnabled,
-                }" [ngStyle]="{
+                }"
+                [ngStyle]="{
                   cursor: magicModeEnabled ? 'default' : 'pointer',
-                }" (mouseover)="hoveredRowIndex = row._id" (mouseout)="hoveredRowIndex = null"
-                (mousedown)="clickedRowIndex = row._id" (mouseup)="clickedRowIndex = null">
-                <div class="width-100" [ngClass]="{
+                }"
+                (mouseover)="hoveredRowIndex = row._id"
+                (mouseout)="hoveredRowIndex = null"
+                (mousedown)="clickedRowIndex = row._id"
+                (mouseup)="clickedRowIndex = null"
+              >
+                <div
+                  class="width-100"
+                  [ngClass]="{
                     check: column.value['1240'].valRepresentation == 12,
                     checkBoxTable: column.value['1240'].valRepresentation == 7,
-                  }">
-                  <span [ngClass]="
+                  }"
+                >
+                  <span
+                    [ngClass]="
                       column.value.clickable && !column.value.disabled
                         ? 'clickable'
                         : ''
-                    " class="tableData">
-                    <div *ngIf="column.value['1240'] !== undefined" class="textRepresentation"
-                      (click)="callCta(column.value['1240'], row, j, child.data)">
-                      <ng-container *ngIf="
+                    "
+                    class="tableData"
+                  >
+                    <div
+                      *ngIf="column.value['1240'] !== undefined"
+                      class="textRepresentation"
+                      (click)="
+                        callCta(column.value['1240'], row, j, child.data)
+                      "
+                    >
+                      <ng-container
+                        *ngIf="
                           column.value.key !== undefined &&
                           column.value['1240'].valRepresentation !==
                             undefined &&
                           VAL_REPRESENTATION[
                             column.value['1240'].valRepresentation
                           ] === 'TEXT'
-                        ">
-                        <div style="padding-left: 10px !important; padding: 5px" [customStyle]="column.value['1240']"
-                          class="ellipsisClass" [customToolTip]="
+                        "
+                      >
+                        <div
+                          style="padding-left: 10px !important; padding: 5px"
+                          [customStyle]="column.value['1240']"
+                          class="ellipsisClass"
+                          [customToolTip]="
                             element.name!.length >= 25 ? element.name + '' : ''
-                          ">
+                          "
+                        >
                           {{ row[column.value.key] }}
                         </div>
                       </ng-container>
@@ -273,16 +369,23 @@
                             [tableInput]="row[column?.value?.key || '_id']" [element]="column.value"></app-toggle-chip>
                         </div> -->
 
-                      <div style="padding-left: 20px !important; padding: 5px" *ngIf="
+                      <div
+                        style="padding-left: 20px !important; padding: 5px"
+                        *ngIf="
                           column.value.key !== undefined &&
                           column.value['1240'].valRepresentation !==
                             undefined &&
                           VAL_REPRESENTATION[
                             column.value['1240'].valRepresentation
                           ] === 'CHECKBOX'
-                        ">
-                        <input [disabled]="!column.value.canEdit" class="checkBoxInput" type="checkbox"
-                          [(ngModel)]="row[column.value.key]" />
+                        "
+                      >
+                        <input
+                          [disabled]="!column.value.canEdit"
+                          class="checkBoxInput"
+                          type="checkbox"
+                          [(ngModel)]="row[column.value.key]"
+                        />
                       </div>
                     </div>
                   </span>

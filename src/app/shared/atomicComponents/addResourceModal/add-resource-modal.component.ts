@@ -281,11 +281,20 @@ export class AddRecourceModalComponent {
           `orgs_id in ['${userCredentials.orgId}'] and state eq 0`;
       }
     } else {
-      let idsForQuery:any[]=[]
-    let existingIds=this.commonService.getNavbarFields()
-    for(let ids in existingIds) {
-      idsForQuery.push(existingIds[ids]);
-    }
+      let idsForQuery: any[] = [];
+      let existingIds = this.commonService.getNavbarFields();
+      let existingNavbarFields = this.commonService.getNavbarPolicy();
+      console.log(
+        'existing ids to be pushed in navbar array',
+        existingIds,
+        existingNavbarFields,
+      );
+      // for (let ids in existingIds) {
+      //   idsForQuery.push(existingIds[ids]);
+      // }
+      for (let id in existingNavbarFields['body']) {
+        idsForQuery.push(existingNavbarFields['body'][id]['_id']);
+      }
       let url = this.router.url;
       const match = url.match(/\/([^\/?#]+)/);
       if (match && match[1]) {
@@ -296,15 +305,18 @@ export class AddRecourceModalComponent {
         listPayload.fields.listTable['key'] = 1;
         listPayload.fields.listTable['fType'] = 1;
         listPayload.fields.listTable['typeId'] = 1;
+        listPayload.fields.listTable['relation.source'] = 1;
         listPayload.collection = 'fields';
         listPayload.fields.listTable['query'] =
-          `dbConfig.source eq '${this.data['collection']}' and fType in [${magicNavExistingFieldsQuery}]`;
+          `dbConfig.source eq '${this.data['collection']}' and fType in [${magicNavExistingFieldsQuery}] and state eq 0 `;
         listPayload.fields.paginator['query'] =
-          `dbConfig.source eq '${this.data['collection']}' and fType in [${magicNavExistingFieldsQuery}]`;
-          if(idsForQuery.length>0){
-            listPayload.fields.listTable['query'] += `and _id nin [${idsForQuery.map(id => `'${id}'`).join(', ')}] `;
-            listPayload.fields.paginator['query'] += `and _id nin [${idsForQuery.map(id => `'${id}'`).join(', ')}] `;
-           }
+          `dbConfig.source eq '${this.data['collection']}' and fType in [${magicNavExistingFieldsQuery}] and state eq 0 `;
+        if (idsForQuery.length > 0) {
+          listPayload.fields.listTable['query'] +=
+            `and _id nin [${idsForQuery.map((id) => `'${id}'`).join(', ')}] `;
+          listPayload.fields.paginator['query'] +=
+            `and _id nin [${idsForQuery.map((id) => `'${id}'`).join(', ')}] `;
+        }
       }
       // `dbConfig.source eq '${this.collection}' and type in [${this.magicNavExistingFieldsQuery}]`
     }
@@ -445,7 +457,12 @@ export class AddRecourceModalComponent {
             },
           };
         }
-        console.log('Add button cta while creating  a new resource', addBtn);
+        console.log(
+          'Add button cta while creating  a new resource',
+          addBtn,
+          this.singleSelectedElement,
+          this.singleSelected,
+        );
         if (this.searchBar && this.searchBar.cleanUpSubscription)
           this.searchBar.cleanUpSubscription(); // Unsubscribing all events in searchbar before calling
 

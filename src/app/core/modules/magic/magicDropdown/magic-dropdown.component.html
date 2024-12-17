@@ -27,6 +27,7 @@
         [multiple]="element.elementType == 8"
         (selectionChange)="selectionChange($event)"
         (openedChange)="(dropdown.toggle)"
+        (opened)="callApi()"
         [placeholder]="
           element.placeHolder != undefined ? element.placeHolder + '' : ''
         "
@@ -35,7 +36,26 @@
         <!-- <mat-option *ngIf="element?.valueOptions?.length == 0 " value="null" class="matOptions">
           <mat-icon svgIcon="loader"></mat-icon>
         </mat-option> -->
-        <ng-container *ngIf="!element.isLoading">
+
+        <!-- <mat-option
+        *ngIf="element?.valueOptions?.length == 0 && !isLoading"
+        value="null"
+        class="matOption"
+        disabled
+      >
+        <mat-icon
+          *ngIf="isLoading"
+          class="iconStyle Loader"
+          [svgIcon]="'buttonLoader'"
+        ></mat-icon>
+        <span
+          *ngIf="element?.valueOptions?.length == 0 && !isLoading"
+          class="no-data"
+          >No Data</span
+        >
+      </mat-option> -->
+
+        <ng-container *ngIf="!element.isLoading && !isLoading">
           <div class="optionDiv" *ngFor="let data of element.valueOptions">
             <mat-option
               class="matOption"
@@ -45,9 +65,25 @@
             >
           </div>
         </ng-container>
-        <mat-option class="matOption" [value]="" *ngIf="element.isLoading">
-          <div class="loader"></div>
-        </mat-option>
+        <!-- loader -->
+        <div class="optionDiv" *ngIf="element.isLoading || isLoading">
+          <mat-option
+            class="matOption"
+            [value]="null"
+            style="height: 224px !important"
+            disabled
+          >
+            <div class="loader"></div>
+          </mat-option>
+        </div>
+
+        <!-- empty state-->
+        <div class="optionDiv" *ngIf="isEmpty">
+          <mat-option class="matOption" [value]="null" disabled>
+            <!-- <div class="loader"></div> -->
+            No Data
+          </mat-option>
+        </div>
       </mat-select>
       <mat-icon
         class="dropdownIcon"

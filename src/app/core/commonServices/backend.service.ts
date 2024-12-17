@@ -36,7 +36,7 @@ export class BackendService {
     headers = headers.append('token', accessToken);
     return this.http.post<{
       message: string;
-    }>(backendUrl + 'v2/read', data, { headers });
+    }>(backendUrl + 'v3/read', data, { headers });
   }
 
   getAccessTokenFromRefresh(data: any): Observable<any> {
@@ -132,7 +132,7 @@ export class BackendService {
     headers = headers.append('token', accessToken);
     return this.http.post<{
       message: string;
-    }>(backendUrl + 'v3/update', data, { headers });
+    }>(backendUrl + 'v4/update', data, { headers });
   }
 
   delete(data: any): Observable<any> {

@@ -125,19 +125,19 @@
     overflow-y: overlay;
     display: flex;
     flex-direction: column;
-    background: var(--magic-toolbar-background-color);
+    background: #373a3d;
     width: 20rem;
     height: 36.25rem;
     padding-bottom: 1.25rem;
 
     .popupLabels.editing {
-      background-color: #39393b;
+      background-color: #434345;
     }
     .popupLabels:hover {
       background: #434345;
     }
     .popupLabels {
-      background-color: #535456;
+      background-color: transparent;
       display: flex;
       width: 20rem;
       height: 2.5rem;
@@ -194,6 +194,7 @@
   font-family: Poppins;
   font-weight: 400;
   line-height: 130%;
+  cursor: default;
 }
 
 .headerCross {
@@ -222,7 +223,7 @@
   width: 19.25rem;
   height: 3.75rem;
   border-bottom: 1px solid #6b7076;
-  background: #535456;
+  background: #373a3d;
 }
 
 .searchIcon {

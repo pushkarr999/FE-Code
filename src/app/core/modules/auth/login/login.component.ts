@@ -163,12 +163,11 @@ export class LoginComponent implements OnInit {
         this.commonService.setOrgList([]);
 
         console.log('!! getTokenResult', getTokenResult);
-        // console.log('!! rememberMe', this.rememberMeElement.fValue);
         const accessToken = getTokenResult.headers.get('access-token');
         const refreshToken = getTokenResult.headers.get('refresh-token');
         const workflowToken = getTokenResult.headers.get('workflow-token');
 
-        let rememberMe = this.commonService.getRememberMe();
+        let rememberMe = this.rememberMeElement.fValue;
         if (rememberMe == undefined) {
           rememberMe = true;
         }

@@ -24,6 +24,7 @@ import { RelatedModalComponent } from 'src/app/shared/atomicComponents/relatedMo
 import { ValOptionsComponent } from 'src/app/shared/atomicComponents/valOptions/valOptions.component';
 import { NavBarModalComponent } from 'src/app/shared/atomicComponents/navBarModal/navBarModal.component';
 import { MagicModalComponent } from './magic-modal/magic-modal.component';
+import { NewFieldModalComponent } from 'src/app/shared/atomicComponents/new-field-modal/new-field-modal.component';
 
 @NgModule({
   declarations: [
@@ -42,6 +43,7 @@ import { MagicModalComponent } from './magic-modal/magic-modal.component';
     ExpressionComponent,
     RelatedModalComponent,
     NavBarModalComponent,
+    NewFieldModalComponent,
     ValOptionsComponent,
     MagicModalComponent,
   ],
@@ -63,6 +65,7 @@ import { MagicModalComponent } from './magic-modal/magic-modal.component';
     MagicNavbarComponent,
     MagicNavigationComponent,
     MagicExpressionBuilderComponent,
+    MagicToggleComponent,
   ],
 })
 export class MagicModule {}

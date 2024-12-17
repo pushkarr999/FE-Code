@@ -140,7 +140,7 @@
   align-items: center;
   width: 100%;
   // margin-left: 1rem;
-  justify-content: center;
+  justify-content: space-between;
 }
 
 .filterIcon {
@@ -266,7 +266,7 @@
 .searchIconDiv {
   display: flex;
   // align-items: center;
-  justify-content: center;
+  justify-content: end;
   width: 7%;
 }
 .custom-dropdown {

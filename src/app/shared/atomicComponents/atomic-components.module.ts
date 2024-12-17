@@ -74,6 +74,8 @@ import { TableCardComponent } from './tableCard/table-card.component';
 import { FocusedSearchComponent } from './focused-search/focused-search.component';
 import { MatMenuModule } from '@angular/material/menu';
 import { SearchSeeMoreComponent } from './search-see-more/search-see-more.component';
+import { NewFieldModalComponent } from './new-field-modal/new-field-modal.component';
+// import { NewFieldModalComponent } from './new-field-modal/new-field-modal.component';
 // import { NgxDaterangepickerMd } from 'ngx-daterangepicker-material';
 
 @NgModule({
@@ -138,6 +140,8 @@ import { SearchSeeMoreComponent } from './search-see-more/search-see-more.compon
     TableCardComponent,
     FocusedSearchComponent,
     SearchSeeMoreComponent,
+    // NewFieldModalComponent,
+    // NewFieldModalComponent,
   ],
   imports: [
     CommonModule,

@@ -210,6 +210,13 @@ export class DetailViewComponent implements OnInit, OnDestroy {
   viewMapDataArray: any = [];
   applyAffecteeSubscription!: Subscription;
   reCalculateContainerLayoutSubscription!: Subscription;
+  viewMapMode: boolean = false;
+  developerMode: boolean = false;
+  viewMapModeSubscription!: Subscription;
+  developerModeSubscription!: Subscription;
+  typeId: string = '';
+  viewMapRecordSubscription!: Subscription;
+
   sendMsg() {
     console.log('RECEIVED MSG send');
 
@@ -250,11 +257,17 @@ export class DetailViewComponent implements OnInit, OnDestroy {
           this.viewMapId = this.commonService.getViewDetails().viewMapId;
           console.log('get page listener ', data, this.viewMapTypes);
           // this.getViewMap(this.viewMapType);
-          if (this.viewMapTypes.length > 0) {
+          const viewMapModeEnabled = this.commonService.getViewMapMode();
+
+          if (this.viewMapTypes.length > 0 && !viewMapModeEnabled) {
             this.getViewMap(this.viewMapTypes[0]._id, true, false);
             if (this.viewMapTypes[1] !== undefined) {
               this.getViewMap(this.viewMapTypes[1]._id, false, false);
             }
+          } else if (viewMapModeEnabled) {
+            console.log('$viewMapModeEnabled');
+            const isGeneric = this.typeId == '00000000';
+            this.getViewMap(this.typeId, isGeneric);
           }
         } else {
           //tab lazy loading get call
@@ -300,7 +313,17 @@ export class DetailViewComponent implements OnInit, OnDestroy {
           }
         }
       });
-
+    this.viewMapRecordSubscription = this.commonService
+      .getViewmapModeSubscription()
+      .subscribe((data: boolean) => {
+        if (!data && this.viewMapMode) {
+          console.log('$viewmapRecordSubscription url ', this.route.url);
+          let url = this.route.url;
+          url = url.replace('detail', 'list');
+          this.route.navigateByUrl(url);
+        }
+        this.viewMapMode = data;
+      });
     this.commonViewMapSubscription = this.commonService
       .getCommonViewMapSubscription()
       .subscribe((data: any) => {
@@ -325,8 +348,6 @@ export class DetailViewComponent implements OnInit, OnDestroy {
 
     // this.resourceId = this.route.url.split('/').at(-1) as string;
     this.activatedRoute.queryParams.subscribe((params) => {
-      console.log('This is the query Params', params);
-
       this.commonService.resetGlobalFormValue();
       if (params['resourceType'] != undefined) {
         this.resourceType = params['resourceType'];
@@ -358,6 +379,9 @@ export class DetailViewComponent implements OnInit, OnDestroy {
       if (params['collectionId'] != undefined) {
         this.collectionId = params['collectionId'];
       }
+      if (params['typeId'] != undefined) {
+        this.typeId = params['typeId'];
+      }
       if (!this.isMagicModeEnabled) {
         this.socketConnected = this.socketService.connect(
           this.commonService,
@@ -375,6 +399,7 @@ export class DetailViewComponent implements OnInit, OnDestroy {
         this.navigationKey = params['key'];
         this.commonService.setNavigationKey(params['key']);
       }
+      const viewMapModeEnabled = this.commonService.getViewMapMode();
       if (!this.isMagicModeEnabled || this.resourceId != undefined) {
         if (this.resourceId == 'addRecord') {
           this.getViewMap('00000000', true, false);
@@ -400,6 +425,10 @@ export class DetailViewComponent implements OnInit, OnDestroy {
         } else {
           this.getViewMap();
         }
+      } else if (viewMapModeEnabled) {
+        console.log('$viewMapModeEnabled');
+        const isGeneric = this.typeId == '00000000';
+        this.getViewMap(this.typeId, false);
       }
       const navbarPolicy = this.commonService.getNavbarPolicy();
       console.log('Nav bar policy in detail view', navbarPolicy);
@@ -438,7 +467,10 @@ export class DetailViewComponent implements OnInit, OnDestroy {
               this.viewMapDataArray,
             );
             this.viewMapDataArray = currentDataArray;
-            if (this.resourceId == undefined) {
+            const developerMode = this.commonService.getDeveloperMode();
+            const viewMapModeEnabled = this.commonService.getViewMapMode();
+            console.log('$viewMapModeEnabled', viewMapModeEnabled);
+            if (this.resourceId == undefined && !viewMapModeEnabled) {
               this.getViewMap(data[0]._id, true);
               if (data[1] !== undefined) {
                 this.getViewMap(data[1]._id, false);
@@ -449,6 +481,8 @@ export class DetailViewComponent implements OnInit, OnDestroy {
 
                 this.noViewMapFound = true;
               }
+            } else {
+              this.getViewMap(this.typeId, false);
             }
           } else {
             console.log(
@@ -507,6 +541,10 @@ export class DetailViewComponent implements OnInit, OnDestroy {
     this.commonService.resetGlobalFormValue();
     this.applyAffecteeSubscription &&
       this.applyAffecteeSubscription.unsubscribe();
+
+    if (this.viewMapRecordSubscription) {
+      this.viewMapRecordSubscription.unsubscribe();
+    }
   }
 
   ctaFunctionCaller(element: FieldInterface) {
@@ -1143,7 +1181,7 @@ export class DetailViewComponent implements OnInit, OnDestroy {
           // );
           this.widgetReadInCommon(result.result.data);
         } else {
-          console.log('This is the generic');
+          console.log('This is not the generic');
 
           //! ASSUMING WIDGET TYPE 109
           this.widgetFieldsInType = result.result.fields.filter(
@@ -2547,5 +2585,12 @@ export class DetailViewComponent implements OnInit, OnDestroy {
     // Regular expression to check if the string contains only digits
     const regex = /^\d+$/;
     return regex.test(str);
+  }
+
+  isPolicyPresent(policy: any): boolean {
+    const childKeys = Object.keys(policy);
+    let length = childKeys.length;
+
+    return length > 0;
   }
 }

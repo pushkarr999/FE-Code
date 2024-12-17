@@ -16,8 +16,12 @@
         [svgIcon]="'buttonLoader'"
       ></mat-icon>
     </div>
-    <div class="pageSearchDiv">
-      <app-filter [element]="filterElement" #searchBar></app-filter>
+    <div class="pageSearchDiv" *ngIf="!isLoading">
+      <app-filter
+        style="height: 1.25rem"
+        [element]="filterElement"
+        #searchBar
+      ></app-filter>
 
       <!-- <app-chips [element]="chipElement" class="chips"> </app-chips> -->
 

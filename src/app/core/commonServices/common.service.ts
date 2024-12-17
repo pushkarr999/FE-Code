@@ -90,6 +90,8 @@ export class CommonService {
   // userId!: string;
   // roleId!: string;
   userCredentials!: UserCredentials;
+  developerModeEnabled: boolean = false;
+  viewMapModeEnabled: boolean = false;
   private filterAndGroupByGridKey!: string;
 
   private completeViewMap = new BehaviorSubject<any>('');
@@ -131,6 +133,8 @@ export class CommonService {
   private handleFormDelete = new Subject<string>();
   private handleAccordionDrop = new Subject<string>();
   private handleAccordionDelete = new Subject<string>();
+  private viewmapModeSubscription = new BehaviorSubject<boolean>(false);
+  private developerModeSubscription = new Subject<boolean>();
   private widgetDragStart = new Subject<{
     event: Event;
     element: GridHTMLElement;
@@ -208,6 +212,29 @@ export class CommonService {
     this.otherViewMapsHashmap = viewMaps;
   }
 
+  getViewmapModeSubscription() {
+    return this.viewmapModeSubscription;
+  }
+  setViewmapModeSubscription(event: boolean) {
+    this.viewMapModeEnabled = event;
+    this.viewmapModeSubscription.next(event);
+  }
+  getViewMapMode() {
+    return this.viewMapModeEnabled;
+  }
+
+  getDeveloperModeSubscription() {
+    return this.developerModeSubscription;
+  }
+  setDeveloperModeSubscription(event: boolean) {
+    console.log('$settings.developerModeSubscription');
+    this.developerModeEnabled = event;
+    this.developerModeSubscription.next(event);
+  }
+  getDeveloperMode() {
+    return this.developerModeEnabled;
+  }
+
   getOtherViewMaps() {
     return this.otherViewMapsHashmap;
   }
@@ -244,7 +271,7 @@ export class CommonService {
         console.log(
           'Differences detected in widgetPolicies',
           this.widgetPolicies[obj],
-          policies[obj]
+          policies[obj],
         );
         this.widgetPolicies[obj] = policies[obj];
       }
@@ -253,7 +280,7 @@ export class CommonService {
       '$Setting policies set',
       policies,
       policies.length,
-      this.widgetPolicies
+      this.widgetPolicies,
     );
   }
 
@@ -266,7 +293,7 @@ export class CommonService {
     fields: FieldInterface[],
     fieldView: FieldInterface[],
     data: any,
-    isGeneric: boolean
+    isGeneric: boolean,
   ) {
     if (isGeneric) {
       this.genericViewInformation = {
@@ -367,7 +394,7 @@ export class CommonService {
     };
     console.log(
       'Destorying detail view Reseting global form ',
-      this.globalFormValue
+      this.globalFormValue,
     );
   }
 
@@ -450,7 +477,7 @@ export class CommonService {
     name: string;
   }[];
   private tableColumnsListener = new BehaviorSubject<typeof this.tableColumns>(
-    this.tableColumns
+    this.tableColumns,
   );
 
   private setDatainMagicNavbarlistener = new BehaviorSubject<any>({});
@@ -707,7 +734,7 @@ export class CommonService {
   setToken(
     accessToken: string,
     refreshToken: string | null,
-    rememberMe: boolean
+    rememberMe: boolean,
   ) {
     if (accessToken != undefined || accessToken != null) {
       this.accessToken = accessToken;
@@ -906,7 +933,7 @@ export class CommonService {
 
   setBreadcrumb(
     breadcrumb: BreadcrumbInterface[],
-    poppedItemArr?: BreadcrumbInterface[]
+    poppedItemArr?: BreadcrumbInterface[],
   ) {
     // if(breadcrumb.length > 1 && breadcrumb[0].name === 'toBeRemoved'){
     //     this.breadcrumb = breadcrumb.slice(1);
@@ -1026,7 +1053,6 @@ export class CommonService {
   }
 
   setGroupbyPagination(data: { page: number; group: any }) {
-    console.log('Set groupby pagination is called ', data);
     this.groupbyPaginationListener.next(data);
   }
 
@@ -1129,7 +1155,7 @@ export class CommonService {
   }
 
   setselectElementForAddResource(
-    element: { key: string; name: string } | null
+    element: { key: string; name: string } | null,
   ) {
     this.selectElementForAddResource = element;
   }

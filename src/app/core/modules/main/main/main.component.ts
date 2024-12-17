@@ -50,6 +50,7 @@ export class MainComponent {
   ) {}
   breadcrumb!: BreadcrumbInterface[];
   magicModeEnabled: boolean = false;
+  developerModeEnabled: boolean = false;
   sourceCollection: string = '';
 
   isLoading: Boolean = false;
@@ -72,6 +73,14 @@ export class MainComponent {
     footer: {},
   };
   getCtaSubscription!: Subscription;
+  viewMapRecordField: FieldInterface = {
+    key: 'systemField',
+    fValue: false,
+    name: 'Viewmap Mode',
+    valRepresentation: 19,
+    visibility: 2,
+    canEdit: true,
+  };
 
   ngOnDestroy() {
     console.log('Main Destroyed');
@@ -81,7 +90,27 @@ export class MainComponent {
     if (this.magicModeLoaderSubscription)
       this.magicModeLoaderSubscription.unsubscribe();
   }
+  viewMapEditToggled(event: boolean) {
+    console.log('$toggle ', event, this.viewMapRecordField);
+    this.viewMapRecordField.fValue = event;
+    this.commonService.setViewmapModeSubscription(event);
+    localStorage.setItem('viewMapMode', event + '');
+  }
+  toggleDeveloperMode() {
+    this.developerModeEnabled = !this.developerModeEnabled;
+    console.log('$toggleDeveloperMode ', this.developerModeEnabled);
 
+    const newQuery = { developer: this.developerModeEnabled };
+    this.viewMapRecordField.fValue = false;
+    localStorage.setItem('viewMapMode', false + '');
+    this.commonService.setViewmapModeSubscription(false);
+    this.commonService.setDeveloperModeSubscription(this.developerModeEnabled);
+    this.router.navigate([], {
+      relativeTo: this.route,
+      queryParams: newQuery,
+      queryParamsHandling: 'merge', // remove to replace all query params by provided
+    });
+  }
   ngOnInit() {
     console.log('main component init', this.router);
 
@@ -695,7 +724,14 @@ export class MainComponent {
           this.commonService.setDbConfig(navbarBody[bodyKey].dbConfig);
           this.commonService.setClickedNavbarField(navbarBody[bodyKey]);
         } else {
-          navbarBody[bodyKey]['1240'].selected = false;
+          if (
+            navbarBody &&
+            navbarBody[bodyKey] &&
+            navbarBody[bodyKey]['1240'] &&
+            navbarBody[bodyKey]['1240'].selected
+          ) {
+            navbarBody[bodyKey]['1240'].selected = false;
+          }
         }
       } else {
         if (!!navbarBody[bodyKey].childs) {
@@ -1064,6 +1100,19 @@ export class MainComponent {
           }
 
           this.route.queryParams.subscribe((params) => {
+            console.log('$routeParams ', params);
+
+            if (params['developer'] == 'true') {
+              this.developerModeEnabled = true;
+              const viewMapMode = localStorage.getItem('viewMapMode') == 'true';
+              this.viewMapRecordField.fValue = viewMapMode;
+              this.commonService.setViewmapModeSubscription(
+                this.viewMapRecordField.fValue,
+              );
+              this.commonService.setDeveloperModeSubscription(
+                this.developerModeEnabled,
+              );
+            }
             if (params['magic'] != undefined) {
               this.magicModeEnabled = params['magic'];
               if (this.magicModeEnabled) {
@@ -1353,7 +1402,12 @@ export class MainComponent {
 
   openMagicMode() {
     if (!this.magicModeEnabled) {
+      this.developerModeEnabled = false;
+      this.viewMapRecordField.fValue = false;
       console.log('Setting into magic mode');
+      localStorage.setItem('viewMapMode', 'false');
+      this.commonService.setDeveloperModeSubscription(false);
+      this.commonService.setViewmapModeSubscription(false);
 
       this.isLoading = true;
       // this.magicModeEnabled = true; // not needed
@@ -1368,6 +1422,7 @@ export class MainComponent {
         relativeTo: this.route,
         queryParams: {
           magic: true,
+          developer: false,
         },
         queryParamsHandling: 'merge',
         // preserve the existing query params in the route
@@ -1415,6 +1470,7 @@ export class MainComponent {
           relativeTo: this.route,
           queryParams: {
             magic: null,
+            developer: null,
           },
           queryParamsHandling: 'merge',
           // preserve the existing query params in the route

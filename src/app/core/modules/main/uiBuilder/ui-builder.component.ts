@@ -412,7 +412,8 @@ export class UiBuilderComponent {
           ((!!NAVBAR_FIELDS[obj.element.id] &&
             NAVBAR_FIELDS[obj.element.id] == true) ||
             (Array.isArray(NAVBAR_FIELDS[obj.element.id]) &&
-              NAVBAR_FIELDS[obj.element.id].includes(id))) &&
+              NAVBAR_FIELDS[obj.element.id].includes(id)) ||
+            obj.element.gridstackNode.el?.getAttribute('id') == 'navBarBody') &&
           view == 'navbar'
         ) {
           // Observe changes in the child elements of the host element
@@ -470,7 +471,7 @@ export class UiBuilderComponent {
             const field = findFieldInPolicy(policy['body'], fieldId);
             let fieldView: FieldInterface = {};
             getBifurcatedDataFromField(field, {}, fieldView, {});
-            if (field?.fType == 12) {
+            if (field?.fType == 12 || field.type == 21) {
               let newClassStyles = '';
               // const newClassName = 'grid-stack-placeholder';
               newClassStyles = ALLOWED_PLACEHOLDER;
@@ -728,7 +729,7 @@ export class UiBuilderComponent {
             elementKey.gridKey == this.gridKey &&
             this.gridsterPolicy[elementKey.key] !== undefined
           ) {
-            console.log('Inside first if');
+            console.log('Inside first if', elementKey);
             this.commonService.handleSelect({
               field: this.gridsterPolicy[elementKey.key],
               action: 'edit',
@@ -740,6 +741,8 @@ export class UiBuilderComponent {
             const element = document.getElementById(
               elementKey.key + this.gridKey + 'ui',
             );
+            console.log('Element while highlighting', element, this.gridKey);
+
             this.commonService.setMagicModeLoaderListener(true);
             if (element !== undefined) {
               this.renderer.setStyle(element, 'outline', '1px solid #30D5C8');
@@ -987,6 +990,8 @@ export class UiBuilderComponent {
       // this.applyCustomColumnStyles(60);
     }
   }
+
+  elementHighlightFunction() {}
 
   handleAccordionToggle(event: any) {
     const { id, action } = event;
@@ -2762,6 +2767,16 @@ export class UiBuilderComponent {
             'create',
           ),
         );
+        if (this.magicModeEnabled) {
+          if (result.result.modal._id)
+            setTimeout(() => {
+              this.commonService.setSelectedElement({
+                key: result.result.modal._id,
+                grid: GRID_TYPES[0],
+                gridKey: this.gridKey,
+              });
+            }, 4000);
+        }
         // let fields_id=result.result.modal[0]._id;
         // fieldViews={...fieldViews,fields_id: fields_id}
         console.log('FIELDVIEW IN CREATEFIELDVIEW', fieldViews);
@@ -2805,6 +2820,14 @@ export class UiBuilderComponent {
   createExistingFieldViews(itemComponent: any, item: any) {
     let fieldId: string = item._id;
     let fieldKey: string = item.key;
+    let navbarFields = this.commonService.getNavbarFields();
+    let id: any;
+    for (const obj in navbarFields) {
+      if (item?.['relation.source'] == obj) {
+        id = navbarFields[obj];
+      }
+    }
+    console.log('logging navbarfields', item, id, navbarFields);
 
     //! CAN BE OPTIMIZED
     let fieldViews: FieldInterface = {
@@ -2818,6 +2841,23 @@ export class UiBuilderComponent {
         theme: {
           // 'font-size': '12px !important',
           'font-weight': '400',
+        },
+      },
+      cta: {
+        click: {
+          type: 1,
+          detail: {
+            url: '',
+            view: 'list',
+            data: {
+              params: {
+                collection: {
+                  key: item?.['relation.source'],
+                  _id: id,
+                },
+              },
+            },
+          },
         },
       },
     };
@@ -2840,7 +2880,7 @@ export class UiBuilderComponent {
 
     this.backendService.write(data).subscribe(
       (result: any) => {
-        console.log('!! response from write', result);
+        // console.log('!! response from write', result);
         let fieldviews_id = result.data[0].data._id;
         let viewMapObj: any = {
           key: fieldKey,
@@ -3276,14 +3316,16 @@ export class UiBuilderComponent {
     let layout = cta?.click?.detail?.layout;
 
     if (gridKey == this.gridKey) {
-      console.log('This is the field', element);
       let data = cta?.click?.detail?.data;
+      console.log('This is the field', element, data);
+
       let item = {
         name: data.name,
         action: 'existingField',
         key: data.key,
         _id: data._id,
         field_id: data._id,
+        'relation.source': data?.['relation.source']?.key,
       };
 
       this.onEmptyCell(item, layout, '15', 'existingField');

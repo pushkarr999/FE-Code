@@ -298,14 +298,21 @@ export class AddWidgetModalComponent {
   }
 
   callGetViewMaps(selectedWidgets: any) {
-    console.log('These are selected widgets', selectedWidgets);
     let viewMaps: any = {};
     let fetchedViewMaps = -1;
     this.commonService.setGraphicData({ isLoading: true, data: null });
     const widgetField = this.commonService.getNavbarFields();
+    const selectedModal = this.commonService.getClickedNavbarField();
+    console.log(
+      'These are selected widgets',
+      selectedWidgets,
+      this.collection,
+      selectedModal,
+      widgetField,
+    );
     let source = '';
     for (const obj in widgetField) {
-      if (this.collection == obj) {
+      if (obj == 'widgets') {
         source = widgetField[obj];
       }
     }

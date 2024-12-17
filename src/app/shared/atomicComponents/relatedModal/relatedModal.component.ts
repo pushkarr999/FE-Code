@@ -162,6 +162,7 @@ export class RelatedModalComponent implements OnInit, AfterViewInit {
       roles_id: userCredentials.roleId,
       fields: {
         listTable: {
+          _id: 1,
           name: 1,
           key: 1,
           fType: 1,
@@ -183,7 +184,7 @@ export class RelatedModalComponent implements OnInit, AfterViewInit {
           result.result.data.listTable &&
           result.result.data.listTable.length > 0
         )
-          result.result.data.listTable.forEach((field: FieldInterface) => {
+          result.result.data.listTable.forEach((field: any) => {
             let existingField: any = {
               // ...field,
               // icon: TYPE_ENUM[field.fType as number] || 'string',
@@ -200,7 +201,10 @@ export class RelatedModalComponent implements OnInit, AfterViewInit {
             // existingField['dbConfig.source'] = field.dbConfig?.source;
             // existingField['relation.source'] = field.relation?.source;
             existingField = field;
-
+            existingField['dbConfig.source'] = {
+              key: field['dbConfig.source']._id,
+              label: field['dbConfig.source'].name,
+            };
             let updatedExistingField = { ...existingField, selected: false };
 
             // this.existingFieldList.push(existingField);
