@@ -110,6 +110,7 @@ export class MainComponent {
       queryParams: newQuery,
       queryParamsHandling: 'merge', // remove to replace all query params by provided
     });
+
   }
   ngOnInit() {
     console.log('main component init', this.router);

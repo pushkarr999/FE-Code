@@ -316,8 +316,8 @@ export class DetailViewComponent implements OnInit, OnDestroy {
     this.viewMapRecordSubscription = this.commonService
       .getViewmapModeSubscription()
       .subscribe((data: boolean) => {
+        console.log('$viewmapRecordSubscription url ',data,this.viewMapMode, this.route.url);
         if (!data && this.viewMapMode) {
-          console.log('$viewmapRecordSubscription url ', this.route.url);
           let url = this.route.url;
           url = url.replace('detail', 'list');
           this.route.navigateByUrl(url);

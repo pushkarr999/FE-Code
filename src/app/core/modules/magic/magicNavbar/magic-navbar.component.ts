@@ -1033,7 +1033,7 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
       .getTableColumnsListener()
       .subscribe((data) => {
         console.log('Get Table Columns Listener', data);
-        this.sortByFields = data;
+        this.sortByFields = data; 
         this.viewMapTabProperties.forEach((viewTab) => {
           if (viewTab.key == 'sortBy') {
             viewTab.valueOptions = this.sortByFields;
