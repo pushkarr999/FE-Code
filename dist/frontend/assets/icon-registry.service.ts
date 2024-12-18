@@ -19,6 +19,12 @@ export class IconRegistryService {
       ),
     );
     this.iconRegistry.addSvgIcon(
+      'modalBack',
+      this.sanitizer.bypassSecurityTrustResourceUrl(
+        '../assets/images/ep_back.svg', //svg resource
+      ),
+    );
+    this.iconRegistry.addSvgIcon(
       'clearCross',
       this.sanitizer.bypassSecurityTrustResourceUrl(
         '../assets/images/clearCross.svg', //svg resource
