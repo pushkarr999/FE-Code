@@ -40,7 +40,7 @@ export class TextareaComponent implements ControlValueAccessor {
     public dialogRef: MatDialogRef<PopupComponent>,
     private dialog: MatDialog,
     private commonService: CommonService,
-    private router: Router
+    private router: Router,
   ) {}
   @Input() magicModeEnabled: boolean = false;
   @Input() element!: FieldInterface;
@@ -86,8 +86,8 @@ export class TextareaComponent implements ControlValueAccessor {
   openExpressionBuilder() {
     if (this.magicModeEnabled && !this.inMagicModal) {
       this.dialogRef = this.dialog.open(MagicExpressionBuilderComponent, {
-        height: '80%', // 55rem
-        width: '79%', // 35rem
+        height: '75vh', // '80%', // 55rem
+        width: '75vw', //'79%', // 35rem
         panelClass: 'custom-panel-class',
         data: { element: this.selectedElement },
       }) as any;
@@ -127,8 +127,8 @@ export class TextareaComponent implements ControlValueAccessor {
       });
     } else if (!this.magicModeEnabled || this.inMagicModal) {
       this.dialogRef = this.dialog.open(PopupComponent, {
-        height: '44.18rem', // 55rem
-        width: '49rem', // 35rem
+        height: '75vh', //'44.18rem', // 55rem
+        width: '75vw', //'49rem', // 35rem
         data: {
           buttonLabel: 'Save',
           buttonIcon: 'save',
@@ -149,6 +149,7 @@ export class TextareaComponent implements ControlValueAccessor {
             '--body-regular': '#326EE9',
           },
           modalPolicy: this.codeModalPolicy,
+          inMagicModal: this.inMagicModal,
           // toBeUpdated: this.selectedElement['1240.theme'],
         },
       });
@@ -226,8 +227,8 @@ export class TextareaComponent implements ControlValueAccessor {
         this.isExpression = false;
         this.isObject = false;
       } else if (
-        /^parsing\.[^.]+\.parsing$|[^.]+\.condition\.expr$/.test(
-          this.selectedElement.key
+        /parsing\.[^.]+\.parsing$|[^.]+\.condition\.expr$/.test(
+          this.selectedElement.key,
         )
       ) {
         this.isCode = true;
@@ -485,8 +486,8 @@ export class TextareaComponent implements ControlValueAccessor {
         }
 
         this.dialogRef = this.dialog.open(PopupComponent, {
-          height: '44.18rem', // 55rem
-          width: '49rem', // 35rem
+          height: '75vh', //'44.18rem', // 55rem
+          width: '75vw', //49rem', // 35rem
           data: {
             buttonLabel: 'Save',
             buttonIcon: 'save',

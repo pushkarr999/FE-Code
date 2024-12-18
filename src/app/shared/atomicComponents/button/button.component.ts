@@ -48,7 +48,7 @@ export class ButtonComponent {
     private commonService: CommonService,
     private router: Router,
     private overlayContainer: OverlayContainer,
-    private renderer: Renderer2
+    private renderer: Renderer2,
   ) {}
 
   ngOnInit() {
@@ -67,7 +67,7 @@ export class ButtonComponent {
       if (type === 'menu') {
         this.commonService.setMenuOpen(true, this.menuTrigger);
         const overlayPane = document.querySelector(
-          '.cdk-overlay-pane .mat-mdc-menu-panel'
+          '.cdk-overlay-pane .mat-mdc-menu-panel',
         );
         if (overlayPane) {
           (overlayPane as HTMLElement).style.marginTop = '8px';

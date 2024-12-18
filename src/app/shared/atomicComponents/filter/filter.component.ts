@@ -1,6 +1,8 @@
 import { DOCUMENT } from '@angular/common';
 import {
   Component,
+  ElementRef,
+  HostListener,
   Inject,
   Input,
   Renderer2,
@@ -9,7 +11,7 @@ import {
 } from '@angular/core';
 import { MatDialog } from '@angular/material/dialog';
 import { MatMenu, MatMenuTrigger } from '@angular/material/menu';
-import { ActivatedRoute, Router } from '@angular/router';
+import { ActivatedRoute, NavigationEnd, Router } from '@angular/router';
 import {
   GridItemHTMLElement,
   GridStack,
@@ -35,6 +37,7 @@ import FieldInterface from 'src/app/utilities/interfaces/field.interface';
 import ViewMapInterface from 'src/app/utilities/interfaces/viewMap.interface';
 import { SearchSeeMoreComponent } from '../search-see-more/search-see-more.component';
 import { FocusedSearchComponent } from '../focused-search/focused-search.component';
+import { Overlay } from '@angular/cdk/overlay';
 @Component({
   selector: 'app-filter',
   templateUrl: './filter.component.html',
@@ -44,6 +47,7 @@ export class FilterComponent {
   collection: any;
   collectionId!: string;
   tabId: any;
+  abc: any;
   constructor(
     private backendService: BackendService,
     private renderer: Renderer2,
@@ -51,12 +55,15 @@ export class FilterComponent {
     private activatedRoute: ActivatedRoute,
     private route: Router,
     private commonService: CommonService,
-    private dialog: MatDialog
+    private dialog: MatDialog,
+    private overlay: Overlay,
   ) {}
   @ViewChild('filterIcon') filterIcon!: MatMenuTrigger;
   @ViewChild('menu') filterMenu!: MatMenuTrigger;
   @ViewChild('inputMenuDropdown', { static: true }) inputMenuDropdown!: MatMenu;
+  @ViewChild('filterInput') filterInput!: ElementRef;
   @ViewChild('focusedSearch', { static: true }) focusedSearch!: MatMenu;
+  @ViewChild('inputMenu') inputMenu!: MatMenu;
   // @ViewChild('focusedSearch') focusedSearch!:FocusedSearchComponent
   @Input() element: FieldInterface & { page_type: string } = {
     valRepresentation: 10,
@@ -309,27 +316,78 @@ export class FilterComponent {
   apiData!: any;
 
   activatedRouteSubscription!: Subscription;
+  // routeEventSubscription!: Subscription;
   pageListenerSubscription!: Subscription;
   loading: boolean = false;
+  trigger!: any;
+  currentUrlBeforeReinit: string = '';
+  currentUrlAfterReinit: string = '';
+  routerSubscription!: Subscription;
   filter!: IFilter;
   noDataFound = false;
+  tempChips!: any;
   opened = false;
   chips: any[] = [];
   apiCalled = false;
+  isMenuOpen = false;
   event!: string;
   showDropdown = false; // Controls visibility of the dropdown
   dropdownPosition = {}; // Dropdown position dynamically
   options: { name: string; key: string }[] = []; // Options for the dropdown
   firstElement!: any;
+  resizeTimeout!: ReturnType<typeof setTimeout>;
   enterPressedInFocus(event: any[], trigger: any) {
     console.log('Enter pressed in focus', event);
     trigger.closeMenu();
     this.chips = event;
+    if (this.filterInput) {
+      this.filterInput.nativeElement.focus();
+    }
+    this.search(this.element);
+  }
+  onMenuOpened() {
+    this.isMenuOpen = true;
+  }
+  onMenuClosed() {
+    this.isMenuOpen = false;
+    this.tempChips = this.commonService.getChipsForFilter();
+    if (this.tempChips && this.tempChips.length > 0) {
+      this.chips = this.tempChips;
+    }
+    console.log('$menuClosed', this.isMenuOpen);
+  }
+
+  //---handles resize events to resize table width
+  @HostListener('window:resize', ['$event'])
+  onResize(event: Event) {
+    clearTimeout(this.resizeTimeout);
+    this.resizeTimeout = setTimeout(() => {
+      let focusSearchDocument = document.getElementById('focusedSearch');
+      if (focusSearchDocument) {
+        // Using getBoundingClientRect to get position relative to the viewport
+        const rect = focusSearchDocument.getBoundingClientRect();
+
+        // Get the left position relative to the document
+        const leftPosition = rect.left + window.scrollX;
+        const topPosition = rect.top + window.scrollY;
+
+        setTimeout(() => {
+          let overlayRef = this.trigger?._overlayRef?._pane;
+          if (overlayRef) {
+            // Modify the position of the menu by setting the left property
+            overlayRef.style.left = `${leftPosition}px`;
+            overlayRef.style.position = 'fixed';
+            // overlayRef.style.top = `${topPosition+14}px`;
+          }
+        }, 0);
+      }
+    }, 50);
   }
 
   onTextTyped(event: string, trigger: any, menu: MatMenu): void {
     console.log('Something is being typed in focused-search');
     this.event = event;
+    this.trigger = trigger;
     this.showDropdown = true; // Show the dropdown on typing
     // if (!this.inputMenuDropdown.) {
     // this.inputMenuDropdown.closed = false;
@@ -340,10 +398,27 @@ export class FilterComponent {
       if (!this.apiCalled) {
         this.callReadForDropdown();
       }
+      let focusSearchDocument = document.getElementById('focusedSearch');
+      if (focusSearchDocument) {
+        // Using getBoundingClientRect to get position relative to the viewport
+        const rect = focusSearchDocument.getBoundingClientRect();
+
+        // Get the left position relative to the document
+        const leftPosition = rect.left + window.scrollX;
+
+        setTimeout(() => {
+          let overlayRef = trigger._overlayRef._pane;
+          if (overlayRef) {
+            // Modify the position of the menu by setting the left property
+            overlayRef.style.left = `${leftPosition}px`;
+            overlayRef.style.position = 'fixed';
+          }
+        }, 0);
+      }
     } else if (event.length <= 0) {
       trigger.closeMenu();
       this.opened = false;
-      this.apiCalled = false;
+      // this.apiCalled = false;
     }
     // setTimeout(() => {
     //   const overlay = document.querySelector('.cdk-overlay-connected-position-bounding-box');
@@ -361,6 +436,8 @@ export class FilterComponent {
     };
   }
   seeMoreClicked(event: Event) {
+    // const eventType= this.event
+    this.apiData = { ...this.apiData, eventType: this.event };
     const openDialog = this.dialog.open(SearchSeeMoreComponent, {
       height: '75vh',
       width: '60vw',
@@ -384,9 +461,10 @@ export class FilterComponent {
         listTable: {
           name: 1,
           key: 1,
+          _id: 1,
           limit: 'listTable limit 20',
           skip: 'listTable skip 0',
-          query: `dbConfig.source eq '${this.collection}' and state eq 0`,
+          query: `dbConfig.source eq '${this.collection}' and state eq 0 and fType in [0,1,2,3,4,5,6,7,8,9]`,
         },
         paginator: {
           _id: 1,
@@ -429,12 +507,28 @@ export class FilterComponent {
     // this.commonService.setDataForChip(options);
   }
   ngOnInit() {
-    if (!this.apiCalled && this.element.page_type != 'modal') {
-      setTimeout(() => {
-        // this.callReadForDropdown();
-      }, 300);
-      // this.callReadForDropdown()
+    console.log('on init of filter', this.route.url, this.chips);
+    // this.commonService.setChipsForFilter=([])
+    this.tempChips = this.commonService.getChipsForFilter();
+    if (this.tempChips && this.tempChips.length > 0) {
+      this.chips = this.tempChips;
     }
+
+    this.currentUrlBeforeReinit = window.location.href;
+    // this.routerSubscription=this.route.events.subscribe(event=>{
+    //   console.log('Navigation ended at: ', this.currentUrlAfterReinit,event);
+    //   if (event instanceof NavigationEnd) {
+    //     // This is triggered after navigation ends (or component is reloaded)
+    //     this.currentUrlAfterReinit = window.location.href;
+
+    //     // Compare URLs
+    //     if (this.currentUrlBeforeReinit !== this.currentUrlAfterReinit) {
+    //       console.log('$URL has changed!');
+    //     } else {
+    //       console.log('$URL is the same.');
+    //     }
+    //   }
+    // })
     this.activatedRouteSubscription = this.activatedRoute.queryParams.subscribe(
       (params) => {
         if (params['collectionId'] != undefined) {
@@ -456,7 +550,7 @@ export class FilterComponent {
           this.route.navigateByUrl('noPageFound');
         }
         this.callReadForDropdown();
-      }
+      },
     );
 
     //! Do not remove this
@@ -464,7 +558,7 @@ export class FilterComponent {
     this.pageListenerSubscription = this.commonService
       .getPageListener()
       .pipe(
-        filter((element: any) => element == 0) // Filter only if filter page change is called
+        filter((element: any) => element == 0), // Filter only if filter page change is called
       )
       .subscribe((page: number) => {
         console.log('Change page has been called');
@@ -573,7 +667,7 @@ export class FilterComponent {
   }
   private updateOverlayZIndex() {
     const overlayContainer = this.document.querySelector(
-      '.cdk-overlay-container'
+      '.cdk-overlay-container',
     );
     if (overlayContainer) {
       const zIndex = this.isMagicModeEnabled ? '0' : '1000000'; // Change '1000' to the desired z-index
@@ -639,6 +733,7 @@ export class FilterComponent {
     if (this.element.page_type == 'modal') {
       this.commonService.setResourceModalSearchListener(this.searchText);
     } else {
+      this.onMenuClosed();
       this.commonService.updateApplyFilterListener({
         // filterAndGroupBy: this.savedFilter?.filterAndGroupBy || [],
         // completeQuery: this.savedFilter?.completeQuery || '',
@@ -654,6 +749,7 @@ export class FilterComponent {
         groupBy: this.savedFilter?.groupBy || '',
         parameters: this.chips || [],
       });
+      this.commonService.setChipsForFilter(this.chips);
     }
   }
   getViewMap(_id: string) {
@@ -717,7 +813,7 @@ export class FilterComponent {
         if (error.status === NOT_FOUND) {
           this.noDataFound = true;
         }
-      }
+      },
     );
   }
   getViewData(query: any, projection: any, fieldviews_id: string[]) {
@@ -751,7 +847,7 @@ export class FilterComponent {
       (result: any) => {
         // ! softCode this later
         this.filterPolicy['header'] = structuredClone(
-          this.viewMap.header
+          this.viewMap.header,
         ) as any;
         result.result.fields.forEach((field: FieldInterface) => {
           if (field.edit) field.edit.isEditable = true;
@@ -761,7 +857,7 @@ export class FilterComponent {
           this.filterPolicy['header'],
           result.result.fields,
           result.result.fieldView,
-          {}
+          {},
         );
 
         this.filterPolicy['body'] = structuredClone(this.viewMap.body) as any;
@@ -769,17 +865,17 @@ export class FilterComponent {
           this.filterPolicy['body'],
           result.result.fields,
           result.result.fieldView,
-          {}
+          {},
         );
 
         this.filterPolicy['footer'] = structuredClone(
-          this.viewMap.footer
+          this.viewMap.footer,
         ) as any;
         makeGridsterPolicy(
           this.filterPolicy['footer'],
           result.result.fields,
           result.result.fieldView,
-          {}
+          {},
         );
 
         // this.dataPack.completeViewMap = this.completeViewMap;
@@ -816,7 +912,7 @@ export class FilterComponent {
           this.noDataFound = true;
         }
         console.log('!! error from read');
-      }
+      },
     );
   }
   // showFilterMenu() {
@@ -828,7 +924,7 @@ export class FilterComponent {
     this.testFlag = true;
     console.log('... menu opened');
     const overlayPane = document.querySelector(
-      '.cdk-overlay-pane .mat-mdc-menu-panel'
+      '.cdk-overlay-pane .mat-mdc-menu-panel',
     );
     if (overlayPane) {
       (overlayPane as HTMLElement).style.marginTop = '20px';
@@ -870,7 +966,7 @@ export class FilterComponent {
         parent.fValue.push(child);
       } else {
         const index = parent.fValue.findIndex(
-          (obj: any) => obj.key === child.key
+          (obj: any) => obj.key === child.key,
         );
 
         if ((parent.key == 'Filter' || parent.key == 'GroupBy') && index != 0) {

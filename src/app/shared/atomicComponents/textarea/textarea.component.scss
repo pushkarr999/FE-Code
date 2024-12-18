@@ -11,8 +11,11 @@ textarea {
 }
 .labelAndIcon {
   display: flex;
-  max-width: 23ch;
-  width: 19ch;
+  // max-width: 23ch;
+  min-width: 190px;
+  color: inherit;
+  font-family: inherit;
+  font-size: inherit;
 }
 .textAreaFormField {
   height: 4.5rem !important;
@@ -37,13 +40,13 @@ textarea {
   height: 6px; /* Adjust this value as needed */
 }
 .code {
-  ::ng-deep .mdc-text-field--outlined {
-    --mdc-outlined-text-field-disabled-outline-color: #adb5bd !important;
-  }
+  // ::ng-deep .mdc-text-field--outlined {
+  //   --mdc-outlined-text-field-disabled-outline-color: #adb5bd !important;
+  // }
 }
 
 .textAreaFormField {
-  --mdc-outlined-text-field-disabled-input-text-color: #6c757d;
+  --mdc-outlined-text-field-disabled-input-text-color: #6c757d !important;
   ::ng-deep.mdc-text-field--outlined {
     --mdc-outlined-text-field-focus-outline-color: var(
       --textbox-border-active-color
@@ -80,10 +83,13 @@ textarea {
   ::ng-deep .mat-mdc-text-field-wrapper {
     height: inherit;
   }
-
-  ::ng-deep .mat-mdc-text-field-wrapper:hover {
+  ::ng-deep .mat-mdc-text-field-wrapper:hover:not(.mdc-text-field--disabled) {
     background-color: var(--textbox-background-hover-color);
   }
+
+  // ::ng-deep .mat-mdc-text-field-wrapper:hover:not(.disabled) {
+  //   background-color: var(--textbox-background-hover-color);
+  // }
 
   ::ng-deep
     .mdc-text-field--no-label:not(.mdc-text-field--textarea)
@@ -103,10 +109,15 @@ textarea {
   min-width: 100%;
   max-width: 100%;
   justify-content: space-between;
+  font-size: 0.75rem;
+  color: #6c757d;
+  font-family: Poppins;
+
   .textAreaLabel {
     // position: fixed;
-    font-size: 0.75rem;
-    color: #6c757d;
+    font-size: inherit;
+    font-family: inherit;
+    color: inherit;
     margin-right: 4px;
     white-space: nowrap;
     // width: 23ch;

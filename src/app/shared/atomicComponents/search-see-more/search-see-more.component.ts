@@ -27,7 +27,7 @@ export class SearchSeeMoreComponent {
 
     private route: Router,
 
-    @Inject(MAT_DIALOG_DATA) public data: any
+    @Inject(MAT_DIALOG_DATA) public data: any,
   ) {}
 
   displayedColumns: string[] = ['check'];
@@ -177,7 +177,7 @@ export class SearchSeeMoreComponent {
         if (params['tabId'] == undefined) {
           this.route.navigateByUrl('noPageFound');
         }
-      }
+      },
     );
     if (
       (this.data && !this.data['isFieldList']) ||
@@ -227,7 +227,7 @@ export class SearchSeeMoreComponent {
     if (this.collectionTitle.endsWith('s')) {
       this.collectionTitle = this.collectionTitle.slice(
         0,
-        this.collectionTitle.length - 1
+        this.collectionTitle.length - 1,
       );
     }
     this.filterElement.placeHolder = this.collectionTitle;
@@ -247,16 +247,17 @@ export class SearchSeeMoreComponent {
         listTable: {
           name: 1,
           key: 1,
+          _id: 1,
           limit: `listTable limit ${this.itemsPerpage}`,
           skip: `listTable skip ${
             (this.activepage > 0 ? this.activepage - 1 : this.activepage) *
             this.itemsPerpage
           }`,
-          query: `dbConfig.source eq '${this.collection}' and state eq 0`,
+          query: `dbConfig.source eq '${this.collection}' and state eq 0 and fType in [0,1,2,3,4,5,6,7,8,9]`,
         },
         paginator: {
           _id: 1,
-          query: `dbConfig.source eq '${this.collection}' and state eq 0`,
+          query: `dbConfig.source eq '${this.collection}' and state eq 0 and fType in [0,1,2,3,4,5,6,7,8,9]`,
         },
       },
     };
@@ -364,7 +365,13 @@ export class SearchSeeMoreComponent {
     const qParams = this.activatedRoute.snapshot.queryParams;
 
     if (this.singleSelectedID.length > 0) {
-      this.commonService.setDataForChip(this.singleSelectedElement, []);
+      if (this.data.data.eventType != '$pointer$') {
+        this.commonService.setDataForChip(this.singleSelectedElement, []);
+        this.close();
+      } else if (this.data.data.eventType == '$pointer$') {
+        this.commonService.setDataForChip([], this.singleSelectedElement);
+        this.close();
+      }
       //   if(!this.isRelationalModal){
       //     if (!this.data['isFieldList'] && this.data['type'] != 'addRelation') {
       //       addBtn['cta'] = {

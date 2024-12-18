@@ -50,6 +50,7 @@ export class CommonService {
 
   dbConfigDetails!: any;
   dbConfig!: any;
+  clickedNavbarFields!: any;
   accessToken!: string;
   resourceId!: string;
   verifyData!: string;
@@ -89,6 +90,8 @@ export class CommonService {
   // userId!: string;
   // roleId!: string;
   userCredentials!: UserCredentials;
+  developerModeEnabled: boolean = false;
+  viewMapModeEnabled: boolean = false;
   private filterAndGroupByGridKey!: string;
 
   private completeViewMap = new BehaviorSubject<any>('');
@@ -106,6 +109,7 @@ export class CommonService {
     [key: string]: string | boolean;
   }>();
   private magicModeAction = new Subject<any>();
+  private setTabPolicyListener = new Subject<any>();
   private pageListener = new Subject<number>();
   private updateListener = new Subject<any>();
   private chipDataListener = new Subject<any>();
@@ -129,6 +133,8 @@ export class CommonService {
   private handleFormDelete = new Subject<string>();
   private handleAccordionDrop = new Subject<string>();
   private handleAccordionDelete = new Subject<string>();
+  private viewmapModeSubscription = new BehaviorSubject<boolean>(false);
+  private developerModeSubscription = new Subject<boolean>();
   private widgetDragStart = new Subject<{
     event: Event;
     element: GridHTMLElement;
@@ -159,6 +165,7 @@ export class CommonService {
   private previousSelectedGroupBy!: IGroupBy | null;
   private groupByArr!: Array<string>;
   private filter!: IFilter;
+  private chipsArray!: Array<any>;
   private itemsPerPage: number | null = null;
   private gridsterPolicy: { [key: string]: FieldInterface } | null = null;
   private genericGridsterPolicy: { [key: string]: FieldInterface } | null =
@@ -171,9 +178,23 @@ export class CommonService {
   private userVerified = false;
   private applyAffected = new Subject<{ field: FieldInterface }>();
   private reCalulateContainer = new Subject();
+  private magicNavbarDataSubscription = new Subject<any>();
+  private tableKeys: any;
+  private limitAndSort!: { limit: number; sort: number };
 
   otherViewMapsHashmap: any = {};
   magicModalData: any = '';
+
+  setmagicNavbarData(data: any, collection: string) {
+    const subscriptionData = {
+      data: data,
+      collection: collection,
+    };
+    this.magicNavbarDataSubscription.next(subscriptionData);
+  }
+  getMagicNavbarDataSubscription() {
+    return this.magicNavbarDataSubscription.asObservable();
+  }
   setNavbarFields(fields: any) {
     this.modalFields = fields;
   }
@@ -189,6 +210,29 @@ export class CommonService {
   }
   setOtherViewMaps(viewMaps: any) {
     this.otherViewMapsHashmap = viewMaps;
+  }
+
+  getViewmapModeSubscription() {
+    return this.viewmapModeSubscription;
+  }
+  setViewmapModeSubscription(event: boolean) {
+    this.viewMapModeEnabled = event;
+    this.viewmapModeSubscription.next(event);
+  }
+  getViewMapMode() {
+    return this.viewMapModeEnabled;
+  }
+
+  getDeveloperModeSubscription() {
+    return this.developerModeSubscription;
+  }
+  setDeveloperModeSubscription(event: boolean) {
+    console.log('$settings.developerModeSubscription');
+    this.developerModeEnabled = event;
+    this.developerModeSubscription.next(event);
+  }
+  getDeveloperMode() {
+    return this.developerModeEnabled;
   }
 
   getOtherViewMaps() {
@@ -235,7 +279,7 @@ export class CommonService {
     fields: FieldInterface[],
     fieldView: FieldInterface[],
     data: any,
-    isGeneric: boolean
+    isGeneric: boolean,
   ) {
     if (isGeneric) {
       this.genericViewInformation = {
@@ -409,7 +453,7 @@ export class CommonService {
     name: string;
   }[];
   private tableColumnsListener = new BehaviorSubject<typeof this.tableColumns>(
-    this.tableColumns
+    this.tableColumns,
   );
 
   private setDatainMagicNavbarlistener = new BehaviorSubject<any>({});
@@ -667,7 +711,7 @@ export class CommonService {
   setToken(
     accessToken: string,
     refreshToken: string | null,
-    rememberMe: boolean
+    rememberMe: boolean,
   ) {
     if (accessToken != undefined || accessToken != null) {
       this.accessToken = accessToken;
@@ -756,6 +800,12 @@ export class CommonService {
   }
   setDbConfig(dbConfig: any) {
     this.dbConfig = dbConfig;
+  }
+  setClickedNavbarField(field: any) {
+    this.clickedNavbarFields = field;
+  }
+  getClickedNavbarField() {
+    return this.clickedNavbarFields;
   }
   getDbConfig() {
     return this.dbConfig;
@@ -854,7 +904,7 @@ export class CommonService {
 
   setBreadcrumb(
     breadcrumb: BreadcrumbInterface[],
-    poppedItemArr?: BreadcrumbInterface[]
+    poppedItemArr?: BreadcrumbInterface[],
   ) {
     // if(breadcrumb.length > 1 && breadcrumb[0].name === 'toBeRemoved'){
     //     this.breadcrumb = breadcrumb.slice(1);
@@ -929,6 +979,14 @@ export class CommonService {
     return this.magicModeAction.asObservable();
   }
 
+  setTabPolicy(element: any) {
+    this.setTabPolicyListener.next(element);
+  }
+
+  getTabPolicy() {
+    return this.setTabPolicyListener.asObservable();
+  }
+
   emitGridster(gridsterPolicy: { [key: string]: FieldInterface }) {
     this.gridsterPolicy = gridsterPolicy;
     this.gridsterListener.next(gridsterPolicy);
@@ -950,7 +1008,7 @@ export class CommonService {
   getPageListener() {
     return this.pageListener.asObservable();
   }
-  changePage(page: number) {
+  changePage(page: any) {
     this.pageListener.next(page);
   }
 
@@ -1029,7 +1087,12 @@ export class CommonService {
   getFilter() {
     return this.filter;
   }
-
+  setChipsForFilter(chips: Array<any>) {
+    this.chipsArray = chips;
+  }
+  getChipsForFilter() {
+    return this.chipsArray;
+  }
   setItemsPerPage(itemsPerPage: number | null) {
     this.itemsPerPage = itemsPerPage;
   }
@@ -1056,7 +1119,7 @@ export class CommonService {
   }
 
   setselectElementForAddResource(
-    element: { key: string; name: string } | null
+    element: { key: string; name: string } | null,
   ) {
     this.selectElementForAddResource = element;
   }
@@ -1087,5 +1150,21 @@ export class CommonService {
 
   getReCalculateContainer() {
     return this.reCalulateContainer.asObservable();
+  }
+
+  setTableKeys(tableKeys: any) {
+    this.tableKeys = tableKeys;
+  }
+
+  getTableKeys() {
+    return this.tableKeys;
+  }
+
+  setLimitAndSort(limit: number, sort: number) {
+    this.limitAndSort = { limit, sort };
+  }
+
+  getLimitAndSort() {
+    return this.limitAndSort;
   }
 }

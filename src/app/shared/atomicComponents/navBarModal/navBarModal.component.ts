@@ -30,6 +30,8 @@ import {
 } from '@angular/cdk/drag-drop';
 import { ToasterComponent } from '../toaster/toaster.component';
 import { MatSnackBar } from '@angular/material/snack-bar';
+import { Subscription } from 'rxjs';
+import { ActivatedRoute } from '@angular/router';
 
 enum Mode {
   select = 1,
@@ -43,22 +45,27 @@ enum Mode {
 })
 export class NavBarModalComponent implements OnInit, AfterViewInit {
   elementData: any = {};
+  isLoading: boolean = false;
+  keyFieldChanged: boolean = false;
   constructor(
     // @Inject(MAT_DIALOG_DATA) public elementData: any,wwe
     public dialogRef: MatDialogRef<NavBarModalComponent>,
     private commonService: CommonService,
     private snackBar: MatSnackBar,
     private backendService: BackendService,
-    @Inject(MAT_DIALOG_DATA) public data: any
+    @Inject(MAT_DIALOG_DATA) public data: any,
+    private activatedRoute: ActivatedRoute,
   ) {}
   labelField: FieldInterface = {
     name: 'Name',
     canEdit: true,
+    fValue: '',
     placeholder: 'Enter Label',
   };
   keyField: FieldInterface = {
     name: 'Key',
     canEdit: true,
+    fValue: '',
     placeholder: 'Enter key',
   };
   dataBaseField: FieldInterface = {
@@ -104,7 +111,12 @@ export class NavBarModalComponent implements OnInit, AfterViewInit {
   };
   // editMode: boolean = false;
   transformedKey: string = '';
+  activatedRouteSubscription!: Subscription;
+
+  query: any = [];
+  collection!: string;
   inputLabel: string = '';
+  existingFieldClicked: boolean = false;
   currentMode: Mode = 1;
   currentSelected: number = 0;
   selectCount: number = 0;
@@ -112,58 +124,233 @@ export class NavBarModalComponent implements OnInit, AfterViewInit {
   selectedForeignKey: string = '_id';
   selectedDatabase: string = 'application';
 
-  labels: { id: number; name: string; key: string; selected: boolean }[] = [
-    { id: 1, name: 'Option 1', key: 'hi', selected: false },
-    { id: 2, name: 'Option 2', key: 'hi', selected: false },
-    { id: 3, name: 'Option 3', key: 'hi', selected: false },
-    { id: 4, name: 'Option 4', key: 'key4', selected: false },
-    { id: 5, name: 'Option 5', key: 'key5', selected: false },
-    { id: 6, name: 'Option 6', key: 'key6', selected: false },
-    { id: 7, name: 'Option 7', key: 'key7', selected: false },
-    { id: 8, name: 'Option 8', key: 'key8', selected: false },
-    { id: 9, name: 'Option 9', key: 'key9', selected: false },
-    { id: 10, name: 'Option 10', key: 'key10', selected: false },
-    { id: 11, name: 'Option 11', key: 'key11', selected: false },
-    { id: 12, name: 'Option 12', key: 'key12', selected: false },
-  ];
+  labels: {
+    id: number;
+    name: string;
+    key: string;
+    selected: boolean;
+    'dbConfig.dbType': any;
+    'dbConfig.primaryKey': string;
+    'dbConfig.collectionType': any;
+  }[] = [];
   filteredLabels = this.labels;
 
-  ngOnInit(): void {}
+  ngOnInit(): void {
+    // console.log("DATAAAAA",this.data);
+    // if(this.data.dropId=='newFields'){
+    //   this.currentMode=2;
+    //   console.log("KUCH TOH AAYA",this.data.dropId,this.currentMode)
+    // }
+    this.activatedRouteSubscription = this.activatedRoute.queryParams.subscribe(
+      (params) => {
+        if (params['collection'] != undefined) {
+          this.collection = params['collection'];
+        }
+      },
+    );
+    let id = this.elementData.buttonId;
+    let idsForQuery: any[] = [];
+    let existingIds = this.commonService.getNavbarFields();
+    let existingNavbarFields = this.commonService.getNavbarPolicy();
+    for (let id in existingNavbarFields['body']) {
+      idsForQuery.push(existingNavbarFields['body'][id]['_id']);
+    }
+    // for (let ids in existingIds) {
+    //   idsForQuery.push(existingIds[ids]);
+    // }
+    this.query = `dbConfig.source eq 'navbars' and fType in [12] and state eq 0 `;
+    // if (idsForQuery.length > 0) {
+    //   this.query += `and _id nin [${idsForQuery
+    //     .map((id) => `'${id}'`)
+    //     .join(', ')}] `;
+    // }
+    if (this.currentMode == 3) {
+      this.isLoading = true;
+      this.getExistingFields();
+    }
+  }
+  next() {
+    this.currentMode = 2;
+  }
   ngAfterViewInit(): void {}
+  getExistingFields(source: string = 'devices') {
+    //! OLD INPUT
+    this.isLoading = true;
+    const userCredentials = this.commonService.getUserCredentials();
+    const data = {
+      orgs_id: userCredentials.orgId,
+      // departments_id: '00000001',
+      users_id: userCredentials.userId,
+      roles_id: userCredentials.roleId,
+      fields: {
+        listTable: {
+          name: 1,
+          key: 1,
+          fType: 1,
+          'dbConfig.dbType': 1,
+          'dbConfig.primaryKey': 1,
+          'dbConfig.collectionType': 1,
+          // 'relation.source': 1,
+          // 'dbConfig.source': 1,
+          query: this.query,
+          // [['fieldListTable', 'skip', 0]],
+        },
+        query: '',
+      },
+      collection: 'fields',
+    };
+    this.isLoading = true;
+    // this.existingFieldList = [];
+    this.backendService.readv4(data).subscribe(
+      (result: any) => {
+        console.log('this is new result');
+        if (
+          result.result.data.listTable &&
+          result.result.data.listTable.length > 0
+        )
+          this.labels = [];
+        result.result.data.listTable.forEach((field: FieldInterface) => {
+          let existingField: any = {
+            // ...field,
+            // icon: TYPE_ENUM[field.fType as number] || 'string',
+            // action: 'existingField',
+            // field_id: field['_id'],
+            // selected: false
+            // key: field['_id'],
+            // help: VALUE_TYPE_ENUM[field.valueType as number],
+          };
+          // existingField['_id'] = field['_id'];
+          // existingField['name'] = field.name;
+          // existingField['key'] = field.key;
+          // existingField['type'] = field.type;
+          // existingField['dbConfig.source'] = field.dbConfig?.source;
+          // existingField['relation.source'] = field.relation?.source;
+          existingField = field;
 
+          let updatedExistingField = { ...existingField, selected: false };
+
+          // this.existingFieldList.push(existingField);
+          this.labels.push(updatedExistingField);
+        });
+        // this.filteredLabels=[]
+        this.filteredLabels = this.labels;
+        this.isLoading = false;
+      },
+      (err) => {
+        this.isLoading = false;
+
+        console.log('getExistingFields error: ');
+      },
+    );
+  }
   applyFilter(filterValue: string) {
     filterValue = filterValue.trim(); // Remove whitespace
     filterValue = filterValue.toLowerCase(); // Convert to lowercase
     this.filteredLabels = this.labels.filter((item) =>
-      item.name.toLowerCase().includes(filterValue)
+      item.name.toLowerCase().includes(filterValue),
     );
+  }
+  backButtonClicked(event: Event) {
+    // if(this.currentMode!=1){
+    //   this.currentMode--
+    // }
+    if (this.existingFieldClicked) {
+      if (this.currentMode == 2) {
+        this.currentMode = 3;
+        this.labelField.fValue = '';
+        this.keyField.fValue = '';
+        this.transformedKey = '';
+        this.inputLabel = '';
+        this.selectedDatabase = '';
+        this.selectedForeignKey = '';
+      } else if (this.currentMode == 3) {
+        this.currentMode = 1;
+        this.dataBaseField.canEdit = true;
+        this.collectionTypeField.canEdit = true;
+        this.foreignKeyField.canEdit = true;
+      }
+    } else {
+      if ((this.currentMode = 2)) {
+        this.currentMode = 1;
+        this.collectionTypeField.fValue = 'no';
+        this.foreignKeyField.fValue = '_id';
+        this.dataBaseField.fValue = 'application';
+      }
+    }
   }
   valueChanged(event: any, key: string) {
     if (key == 'key') {
+      this.keyFieldChanged = true;
       this.transformedKey = event.target.value;
     } else if (key == 'label') {
+      if (this.keyFieldChanged == false) {
+        this.keyField.fValue = this.labelField.fValue
+          .toLowerCase()
+          .replace(/[^a-z]/g, '');
+        this.transformedKey = this.keyField.fValue;
+      }
       this.inputLabel = event.target.value;
     }
   }
 
   newModel() {
     this.currentMode = 2;
+    this.existingFieldClicked = false;
+    this.collectionTypeField.fValue = 'no';
+    this.foreignKeyField.fValue = '_id';
+    this.dataBaseField.fValue = 'application';
   }
 
   displayModel() {
     //! now it is disabled so commented.
-    // this.currentMode = 3;
+    this.currentMode = 3;
+    this.existingFieldClicked = true;
+    if (this.currentMode == 3) {
+      this.getExistingFields();
+    }
+    // this.currentMode = 2;
   }
 
   selectModel(id: number) {
     this.selectCount++;
     if (this.selectCount > 1) {
-      this.labels[this.currentSelected - 1].selected = false;
+      // this.labels[this.currentSelected].selected = false;
+      this.filteredLabels[this.currentSelected].selected = false;
       this.selectCount--;
     }
-    this.labels[id - 1].selected = true;
+    // this.labels[id].selected = true;
+    this.filteredLabels[id].selected = true;
     this.currentSelected = id;
-    console.log('selected: ', this.labels[id - 1]);
+    // this.transformedKey = this.labels[id].key;
+    this.transformedKey = this.filteredLabels[id].key;
+    // this.inputLabel = this.labels[id].name;
+    this.inputLabel = this.filteredLabels[id].name;
+    this.selectedDatabase =
+      // this.labels[id]['dbConfig.dbType'] == 0 ? 'application' : 'timeSeries';
+      this.filteredLabels[id]['dbConfig.dbType'] == 0 ||
+      this.filteredLabels[id]['dbConfig.dbType'] == 'application'
+        ? 'application'
+        : 'timeSeries';
+    // this.labels[id]['dbConfig.dbType'] = this.selectedDatabase;
+    this.filteredLabels[id]['dbConfig.dbType'] = this.selectedDatabase;
+    // this.selectedForeignKey = this.labels[id]['dbConfig.primaryKey'];
+    this.selectedForeignKey = this.filteredLabels[id]['dbConfig.primaryKey'];
+    // this.labels[id]['dbConfig.primaryKey'] = this.selectedForeignKey;
+    this.filteredLabels[id]['dbConfig.primaryKey'] = this.selectedForeignKey;
+    // this.keyField.fValue=this.labels[id].key;
+    this.dataBaseField.fValue = this.selectedDatabase;
+    this.foreignKeyField.fValue = this.selectedForeignKey;
+    // this.labelField.fValue=this.labels[id].name
+    this.collectionTypeField.fValue =
+      // this.labels[id]['dbConfig.collectionType'] == false ? 'no' : 'yes';
+      this.filteredLabels[id]['dbConfig.collectionType'] == false
+        ? 'no'
+        : 'yes';
+    if (this.existingFieldClicked) {
+      this.dataBaseField.canEdit = false;
+      this.collectionTypeField.canEdit = false;
+      this.foreignKeyField.canEdit = false;
+    }
   }
 
   transformLabel() {
@@ -254,7 +441,18 @@ export class NavBarModalComponent implements OnInit, AfterViewInit {
         this.throwError('Invalid Key Format');
         isError = true;
       } else {
-        this.dialogRef.close(newModelData);
+        if (this.existingFieldClicked) {
+          let newerData = {
+            name: this.inputLabel,
+            key: this.transformedKey,
+            isExisting: true,
+            // source: this.labels[this.currentSelected].key,
+            source: this.filteredLabels[this.currentSelected].key,
+          };
+          this.dialogRef.close(newerData);
+        } else if (!this.existingFieldClicked) {
+          this.dialogRef.close(newModelData);
+        }
       }
     } else if (this.transformedKey == '' || this.inputLabel == '') {
       if (this.transformedKey == '' && this.inputLabel == '') {
@@ -269,7 +467,26 @@ export class NavBarModalComponent implements OnInit, AfterViewInit {
       }
     }
     if (this.currentMode == 3 && !isError) {
-      this.dialogRef.close(this.labels[this.currentSelected - 1]); //pass data here
+      let newData = {
+        // databaseType: this.labels[this.currentSelected]['dbConfig.dbType'],
+        // foreignKey: this.labels[this.currentSelected]['dbConfig.primaryKey'],
+        // key: this.labels[this.currentSelected]['key'],
+        // name: this.labels[this.currentSelected]['name'],
+        // type: this.labels[this.currentSelected]['dbConfig.collectionType'],
+        databaseType:
+          this.filteredLabels[this.currentSelected]['dbConfig.dbType'],
+        foreignKey:
+          this.filteredLabels[this.currentSelected]['dbConfig.primaryKey'],
+        key: this.filteredLabels[this.currentSelected]['key'],
+        name: this.filteredLabels[this.currentSelected]['name'],
+        type: this.filteredLabels[this.currentSelected][
+          'dbConfig.collectionType'
+        ],
+      };
+      this.currentMode = 2;
+      this.transformedKey = '';
+      this.inputLabel = '';
+      // this.dialogRef.close(newData); //pass data here
     }
   }
 
@@ -290,7 +507,7 @@ export class NavBarModalComponent implements OnInit, AfterViewInit {
   throwError(message: string) {
     this.snackBar.openFromComponent(
       ToasterComponent,
-      showAPIStatus([], message)
+      showAPIStatus([], message),
     );
   }
 

@@ -26,7 +26,7 @@ export class CustomCheckBoxComponent implements OnInit, OnDestroy {
     private commonService: CommonService,
     private backendService: BackendService,
     private route: ActivatedRoute,
-    private dialog: MatDialog
+    private dialog: MatDialog,
   ) {}
   @Input() element!: FieldInterface;
   @Input() completeElement!: FieldInterface;

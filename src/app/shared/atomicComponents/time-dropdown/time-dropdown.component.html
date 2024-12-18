@@ -1,5 +1,5 @@
 <!-- <button mat-button [matMenuTriggerFor]="menu" (click)="opened()">Open Menu</button> -->
-<div class="timeDropdownContainer">
+<div class="timeDropdownContainer" [customStyle]="element">
   <div
     class="labelAndIcon"
     *ngIf="
@@ -39,7 +39,14 @@
             element.visibility ==
               VISIBILITY_ENUM['LABEL_WITH_COLON_AND_VALUE']))
       "
-      style="font-size: 12px; display: flex; padding-right: 4px"
+      style="
+        font-size: 12px;
+        display: flex;
+        padding-right: 4px;
+        font-family: inherit;
+        color: inherit;
+        font-size: inherit;
+      "
     >
       :
     </span>
@@ -159,6 +166,7 @@
           <ngx-daterangepicker-material
             class="datePickerClass"
             [startDate]="selected.startDate"
+            ngDefaultControl
             [(ngModel)]="selected"
             (startDateChanged)="logSelectedDates($event)"
             (endDateChanged)="logSelectedDates($event)"

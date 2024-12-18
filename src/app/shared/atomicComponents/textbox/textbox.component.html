@@ -1,5 +1,4 @@
 <div class="textboxContainer" [customStyle]="element">
-  <!-- {{element.key}} -->
   <div
     class="labelAndIcon"
     *ngIf="
@@ -40,7 +39,14 @@
             element.visibility ==
               VISIBILITY_ENUM['LABEL_WITH_COLON_AND_VALUE']))
       "
-      style="font-size: 12px; display: flex; padding-right: 4px"
+      style="
+        font-size: 12px;
+        display: flex;
+        padding-right: 4px;
+        font-family: inherit;
+        color: inherit;
+        font-size: inherit;
+      "
     >
       :
     </span>

@@ -1,4 +1,4 @@
-<form class="formBuilder" [id]="element.key + 'form'">
+<form class="formBuilder" [id]="element.key + 'form'" [customStyle]="element">
   <div *ngIf="element !== undefined" class="formHeaderHC">
     <p class="formTitleNew">{{ element.name }}</p>
 
@@ -57,7 +57,12 @@
   </div>
   <div
     class="emptyState"
-    *ngIf="numberOfChilds == 0 && magicModeEnabled && !onMouseOverToggle"
+    *ngIf="
+      numberOfChilds == 0 &&
+      magicModeEnabled &&
+      !inMagicModal &&
+      !onMouseOverToggle
+    "
   >
     + Drag & Drop a field here
   </div>
@@ -93,6 +98,8 @@
           ((magicModeEnabled && !item.visible.isVisible) ||
             item?.visible?.isVisible)
         "
+        [customToolTip]="developerMode ? getTooltipContent(item) : ''"
+        [useMousePosition]="true"
       >
         <!-- " [attr.gs-no-move]="VAL_REPRESENTATION[item['1240'].valRepresentation] === 'FORM_HEADER'"
                   [attr.gs-no-resize]="VAL_REPRESENTATION[item['1240'].valRepresentation] === 'FORM_HEADER'"
@@ -152,6 +159,7 @@
                   'THEME_DROPDOWN'
               "
               [element]="item"
+              [magicModeEnabled]="magicModeEnabled"
               [formControlName]="item.key"
             ></app-theme-dropdown>
             <app-chips

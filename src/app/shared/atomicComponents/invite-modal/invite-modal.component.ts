@@ -34,7 +34,7 @@ export class InviteModalComponent {
     private commonService: CommonService,
     private backendService: BackendService,
     public dialogRef: MatDialogRef<InviteModalComponent>,
-    private snackbar: MatSnackBar
+    private snackbar: MatSnackBar,
   ) {}
   ngOnInit(): void {
     if (this.router.url.includes('magic')) {
@@ -44,7 +44,7 @@ export class InviteModalComponent {
     }
     setTimeout(() => {
       const inputElement = document.getElementById(
-        '.input-span'
+        '.input-span',
       ) as HTMLInputElement;
       inputElement?.focus(); // Focus the input field when the modal opens
     }, 0);
@@ -90,7 +90,7 @@ export class InviteModalComponent {
             } else {
               return item;
             }
-          }
+          },
         );
         this.element.valueOptions = result.result.data.listTable;
         // this.ids = result.result.data.listTable.map((item: { key: any }) => {
@@ -115,7 +115,7 @@ export class InviteModalComponent {
         this.inputValue = ''; // Clear input after adding valid email
         this.emailValid = true; // Email is valid
         const textareaElement = document.querySelector(
-          '.textArea'
+          '.textArea',
         ) as HTMLTextAreaElement;
         if (textareaElement) {
           textareaElement.scrollTop = textareaElement.scrollHeight;
@@ -216,7 +216,7 @@ export class InviteModalComponent {
       for (let key in data.body.data) {
         const statuses = data.body.data.map((item: any) => item.status);
         const allSuccess = statuses.every(
-          (status: any) => status === SUCCESSFUL || status === CREATED
+          (status: any) => status === SUCCESSFUL || status === CREATED,
         );
         const allFailure = statuses.every(
           (status: any) =>
@@ -224,10 +224,10 @@ export class InviteModalComponent {
             status === UNAUTHORIZED ||
             status === FORBIDDEN ||
             status === NOT_FOUND ||
-            status === INTERNAL_SERVER_ERROR
+            status === INTERNAL_SERVER_ERROR,
         );
         const failedCount = statuses.filter(
-          (status: any) => status !== SUCCESSFUL && status !== CREATED
+          (status: any) => status !== SUCCESSFUL && status !== CREATED,
         ).length;
         const totalCount = data.body.data.length;
 

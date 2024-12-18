@@ -181,7 +181,7 @@ export class MagicExpressionBuilderComponent implements OnInit {
     private backendService: BackendService,
     public dialogRef: MatDialogRef<MagicExpressionBuilderComponent>,
     @Inject(MAT_DIALOG_DATA) public elementData: any,
-    private activatedRoute: ActivatedRoute
+    private activatedRoute: ActivatedRoute,
   ) {}
 
   ngOnDestroy() {
@@ -214,10 +214,10 @@ export class MagicExpressionBuilderComponent implements OnInit {
           this.expressionBuilderArray = parseInfixToJSON(tempExpression);
 
           this.expressionBuilderArray = flattenExpression(
-            this.expressionBuilderArray
+            this.expressionBuilderArray,
           );
           const tempExpressionBuilder = structuredClone(
-            this.expressionBuilderArray
+            this.expressionBuilderArray,
           );
           this.expressionBuilderArray = [];
 
@@ -403,6 +403,7 @@ export class MagicExpressionBuilderComponent implements OnInit {
             icon: TYPE_ENUM_ICON[field.fType as number] || 'string',
             action: 'existingField',
             field_id: field['_id'],
+            label: field['name'],
             // key: field['_id'],
             // help: VALUE_TYPE_ENUM[field.valueType as number],
           };
@@ -423,7 +424,7 @@ export class MagicExpressionBuilderComponent implements OnInit {
       (err: any) => {
         this.isLoading = false;
         console.log('getExistingFields error: ', err);
-      }
+      },
     );
   }
 }

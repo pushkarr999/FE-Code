@@ -47,7 +47,7 @@ export class DropdownComponent
     private backendService: BackendService,
     private commonService: CommonService,
     private activatedRoute: ActivatedRoute,
-    private dialog: MatDialog
+    private dialog: MatDialog,
   ) {}
   @Input() element: FieldInterface = {};
   @Input() magicModeEnabled!: boolean;
@@ -92,8 +92,27 @@ export class DropdownComponent
   ngOnInit(): void {
     this.isDropdownValueArray = this.checkDropdownValueisArray();
 
-    if (!!this.tableInput) {
+    if (this.tableInput != undefined) {
       this.element = structuredClone(this.element);
+      this.element.fValue = structuredClone(this.tableInput);
+
+      if (
+        Array.isArray(this.tableInput) &&
+        this.tableInput.length > 0 &&
+        typeof this.tableInput[0] == 'object'
+      ) {
+        let valOptions: any = [];
+        if (this.element.fType == 8) {
+          this.tableInput.forEach((input: any) => {
+            let obj = {
+              key: input._id,
+              label: input.name,
+            };
+            valOptions.push(obj);
+          });
+          this.element.valueOptions = valOptions;
+        }
+      }
     }
     //setting fvalue count, isMultiple and dropdownApiLimit depeding on ftype
     if (
@@ -190,7 +209,7 @@ export class DropdownComponent
       this.idFvalue = structuredClone(this.element.fValue).map(
         (item: { _id: any }) => {
           return item._id;
-        }
+        },
       );
 
       //assign empty if already undefined
@@ -206,7 +225,7 @@ export class DropdownComponent
       this.element.valueOptions = this.element.valueOptions?.map(
         (valueOption: any) => {
           return { _id: valueOption.key, ...valueOption };
-        }
+        },
       );
     }
 
@@ -275,7 +294,7 @@ export class DropdownComponent
       this.dropdownValue = this.element.fValue;
       console.log(
         'THIS IS THE DROPDOWNVALUE ON INIT',
-        structuredClone(this.dropdownValue)
+        structuredClone(this.dropdownValue),
       );
     }
 
@@ -313,6 +332,10 @@ export class DropdownComponent
   }
 
   ngOnChanges(changes: SimpleChanges): void {
+    console.log('On changes in dropdown ', changes, this.dropdownValue);
+    if (changes['tableInput']) {
+      this.element.fValue = structuredClone(this.tableInput);
+    }
     if (changes['element']) {
       //change the keys of type number to string so that dropdown can work
       if (this.element.fType != 6 && this.element.fType != 8) {
@@ -401,7 +424,7 @@ export class DropdownComponent
           this.apiInput.fields['listTable']['query'] =
             element.relation.expr.replace(
               '${dbConfig.source}',
-              `'${element.dbConfig.source}'`
+              `'${element.dbConfig.source}'`,
             );
         } else {
           this.apiInput.fields['listTable']['query'] = element.relation.expr;
@@ -412,42 +435,35 @@ export class DropdownComponent
       if (this.apiInput.fields['listTable']['query']) {
         if (this.apiInput.fields['listTable']['query'] != '') {
           if (element.relation?.source == 'users') {
-            this.apiInput.fields['listTable'][
-              'query'
-            ] += ` and orgs.orgs_id eq '${userCredentials.orgId}'`;
+            this.apiInput.fields['listTable']['query'] +=
+              ` and orgs.orgs_id eq '${userCredentials.orgId}'`;
           } else {
-            this.apiInput.fields['listTable'][
-              'query'
-            ] += ` and orgs_id eq '${userCredentials.orgId}'`;
+            this.apiInput.fields['listTable']['query'] +=
+              ` and orgs_id eq '${userCredentials.orgId}'`;
           }
         } else {
           if (element.relation?.source == 'users') {
-            this.apiInput.fields['listTable'][
-              'query'
-            ] = `orgs.orgs_id eq '${userCredentials.orgId}'`;
+            this.apiInput.fields['listTable']['query'] =
+              `orgs.orgs_id eq '${userCredentials.orgId}'`;
           } else {
-            this.apiInput.fields['listTable'][
-              'query'
-            ] = `orgs_id eq '${userCredentials.orgId}'`;
+            this.apiInput.fields['listTable']['query'] =
+              `orgs_id eq '${userCredentials.orgId}'`;
           }
         }
       } else {
         if (element.relation?.source == 'users') {
-          this.apiInput.fields['listTable'][
-            'query'
-          ] = `orgs.orgs_id eq '${userCredentials.orgId}'`;
+          this.apiInput.fields['listTable']['query'] =
+            `orgs.orgs_id eq '${userCredentials.orgId}'`;
         } else {
-          this.apiInput.fields['listTable'][
-            'query'
-          ] = `orgs_id eq '${userCredentials.orgId}'`;
+          this.apiInput.fields['listTable']['query'] =
+            `orgs_id eq '${userCredentials.orgId}'`;
         }
       }
 
       //setting limit
       if (this.dropDownApiLimit > 0)
-        this.apiInput.fields['listTable'][
-          'limit'
-        ] = `listTable limit ${this.dropDownApiLimit}`;
+        this.apiInput.fields['listTable']['limit'] =
+          `listTable limit ${this.dropDownApiLimit}`;
       // apiInput.fields['listTable']['limit'] = `listTable limit 6`;
       //asking for paginator data
       this.apiInput.fields['paginator'] = {
@@ -476,7 +492,7 @@ export class DropdownComponent
           this.apiInput.fields.listTable.query += ` and _id nin [${this.element.fValue.map(
             (item: any) => {
               return `'${item._id}'`;
-            }
+            },
           )}] `;
         }
       }
@@ -504,7 +520,7 @@ export class DropdownComponent
                 if (item._id) {
                   // Find the key that is not `_id`
                   const otherKey = Object.keys(item).find(
-                    (key) => key !== '_id'
+                    (key) => key !== '_id',
                   );
                   const labelValue = otherKey ? item[otherKey] : 'name';
 
@@ -517,7 +533,7 @@ export class DropdownComponent
                   // If `_id` is missing, return item as-is or handle it differently
                   return item;
                 }
-              }
+              },
             );
 
             //assign valueOptions
@@ -546,7 +562,7 @@ export class DropdownComponent
           this.isDropdownLoaded = true;
           this.isError = true;
           this.element.valueOptions = [];
-        }
+        },
       );
     }
   }
@@ -593,6 +609,17 @@ export class DropdownComponent
       this.idFvalue = [];
     }
 
+    //change the value type
+    if (this.element.valueType == REV_VALUETYPE_ENUM['ARRAY_OF_INTEGER']) {
+      if (Array.isArray(event.value)) {
+        event.value = event.value.map((str) => parseInt(str, 10));
+      }
+    } else if (this.element.valueType == REV_VALUETYPE_ENUM['ARRAY_OF_FLOAT']) {
+      if (Array.isArray(event.value)) {
+        event.value = event.value.map((str) => parseFloat(str));
+      }
+    }
+
     //set the idFvalue to the select dropdown state
     this.idFvalue = event.value;
 
@@ -609,7 +636,7 @@ export class DropdownComponent
     }
 
     this.element.fValue = event.value;
-
+    this.valueChange.emit({ value: event.value, key: this.element.key });
     //ngModel is binded on this
     this.dropdownValue = this.element.fValue;
 
@@ -651,7 +678,7 @@ export class DropdownComponent
 
   getObjectById(id: string) {
     return this.element.valueOptions?.find(
-      (option: IValueOptions) => option[this.keyToMap] === id
+      (option: IValueOptions) => option[this.keyToMap] == id,
     );
   }
 
@@ -814,7 +841,7 @@ export class DropdownComponent
           if (this.element.valueOptions)
             this.element.valueOptions = this.mergeArraysWithoutDuplicates(
               this.element?.valueOptions,
-              result.valueOptions
+              result.valueOptions,
             );
 
           this.unselectedOptions = this.getUnselectedOptions();
@@ -851,7 +878,9 @@ export class DropdownComponent
     }
   }
 
-  onChange = (input: any) => {};
+  onChange = (input: any) => {
+    console.log('$dropdownd VALUE onchange', input);
+  };
 
   registerOnChange(onChange: any) {
     this.onChange = onChange;
@@ -936,7 +965,7 @@ export class DropdownComponent
       this.element.fType == 16
     ) {
       return (this.element.valueOptions || []).filter(
-        (opt) => !selectedKeys.includes(String(opt[this.keyToMap]))
+        (opt) => !selectedKeys.includes(String(opt[this.keyToMap])),
       );
     } //for boolean
     else if (
@@ -945,18 +974,18 @@ export class DropdownComponent
     ) {
       if (typeof selectedKeys[0] == 'boolean') {
         return (this.element.valueOptions || []).filter(
-          (opt) => !selectedKeys.includes(Boolean(opt[this.keyToMap]))
+          (opt) => !selectedKeys.includes(Boolean(opt[this.keyToMap])),
         );
       } else if (typeof selectedKeys[0] == 'string') {
         return (this.element.valueOptions || []).filter(
-          (opt) => !selectedKeys.includes(String(opt[this.keyToMap]))
+          (opt) => !selectedKeys.includes(String(opt[this.keyToMap])),
         );
       } else {
         return [];
       }
     } else {
       return (this.element.valueOptions || []).filter(
-        (opt) => !selectedKeys.includes(opt[this.keyToMap])
+        (opt) => !selectedKeys.includes(opt[this.keyToMap]),
       );
     }
   }
@@ -964,7 +993,7 @@ export class DropdownComponent
   getOptionLabel(optionKey: string | null): string {
     if (!optionKey) return '';
     const option = this.element.valueOptions?.find(
-      (opt) => opt[this.keyToMap] === optionKey
+      (opt) => opt[this.keyToMap] === optionKey,
     );
     return option?.label || option?.name || '';
   }
@@ -980,7 +1009,7 @@ export class DropdownComponent
 
   mergeArraysWithoutDuplicates<T extends { key: any }>(
     arr1: T[],
-    arr2: T[]
+    arr2: T[],
   ): T[] {
     const map = new Map<any, T>();
     for (const item of arr1) {

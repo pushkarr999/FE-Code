@@ -70,7 +70,7 @@
         }"
         class="title"
       >
-        Fields
+        New Field
       </div>
 
       <div
@@ -138,10 +138,21 @@
         ></app-magic-dropdown>
       </ng-container>
       <div class="advProperties">
-        <p class="advProperties">Advanced Properties</p>
+        <!-- <p class="advProperties">Advanced Properties</p> -->
+        <app-magic-button
+          (click)="openAdvanceViewMapProperties(MAGIC_TAB['VIEWMAPS'])"
+          [element]="{
+            name: 'Advance Properties',
+            canEdit: true,
+            theme: {
+              color: '#30d5c8',
+              'margin-left': 0,
+            },
+          }"
+        ></app-magic-button>
       </div>
       <div class="buttonContainer">
-        <div class="buttonDiv">
+        <div class="buttonDivSave">
           <app-magic-button
             (click)="saveViewMap()"
             [element]="{
@@ -214,10 +225,11 @@
       </ng-container>
       <app-magic-accordions
         [selectedViews]="selectedElement['allowedView']"
-        [label]="'TV'"
+        [label]="'TVs'"
         *ngIf="!isLoading"
         style="border-bottom: 1px solid #4f5358"
         [element]="selectedElement"
+        [isColumn]="isColumn"
       ></app-magic-accordions>
       <div class="advProperties">
         <!-- <p class="advProperties">Advanced Properties</p> -->

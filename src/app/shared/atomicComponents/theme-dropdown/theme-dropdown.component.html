@@ -43,6 +43,14 @@
             element.visibility ==
               VISIBILITY_ENUM['LABEL_WITH_COLON_AND_VALUE']))
       "
+      style="
+        font-size: 12px;
+        display: flex;
+        padding-right: 4px;
+        font-family: inherit;
+        color: inherit;
+        font-size: inherit;
+      "
     >
       :
     </span>
@@ -68,8 +76,8 @@
     ></mat-icon>
   </div>
 
+  <!-- [customStyle]="element['1240']" -->
   <mat-form-field
-    [customStyle]="element['1240']"
     *ngIf="
       element &&
       ((element[1240] &&
@@ -99,6 +107,8 @@
         panelClass="userConsoleDropdown"
         #dropdown
         [(ngModel)]="dropdownValue"
+        [disabled]="!element.canEdit || magicModeEnabled"
+        ngDefaultControl
         (selectionChange)="callDropDownCta($event, element)"
         [placeholder]="
           element.placeHolder != undefined ? element.placeHolder + '' : ''

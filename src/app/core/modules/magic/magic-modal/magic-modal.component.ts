@@ -1,18 +1,30 @@
 import { ChangeDetectorRef, Component, Inject } from '@angular/core';
 import { MAT_DIALOG_DATA, MatDialogRef } from '@angular/material/dialog';
+import { MatSnackBar } from '@angular/material/snack-bar';
 import { ActivatedRoute } from '@angular/router';
 import { GridStackOptions } from 'gridstack';
 import { BackendService } from 'src/app/core/commonServices/backend.service';
 import { CommonService } from 'src/app/core/commonServices/common.service';
-import { rowsBasedOnValRepresentation } from 'src/app/utilities/constants/constants';
+import { ToasterComponent } from 'src/app/shared/atomicComponents/toaster/toaster.component';
+import {
+  FAILURE,
+  SUCCESS,
+  rowsBasedOnValRepresentation,
+} from 'src/app/utilities/constants/constants';
 import {
   addAffectee,
+  applyAffectedv2,
+  fieldValidationAccordingToValueType,
+  findMatchingFields,
   findObjectWithValRepresentation,
   fixLayoutWithScreenSize,
+  flattenObj,
   getKeysFromViewMap,
+  getNewValuesForDifferingKeys,
   isNotPresent,
   makeGridsterPolicy,
   newGETFormat,
+  showAPIStatus,
 } from 'src/app/utilities/helpers';
 import FieldInterface from 'src/app/utilities/interfaces/field.interface';
 import ViewMapInterface from 'src/app/utilities/interfaces/viewMap.interface';
@@ -79,13 +91,56 @@ export class MagicModalComponent {
       scroll: true,
     },
   };
-
+  footerPolicy: { [key: string]: any } = {
+    layout: {
+      x: 0,
+      y: 4,
+      rows: 2,
+      cols: 1,
+    },
+    // theme: this.elementData.buttonStyle,
+    theme: {
+      'margin-right': '1rem',
+      width: 'fit-content !important',
+      border: '1px solid  #326EE9 !important',
+      'border-radius': '4px !important',
+      color: '#326EE9',
+      fill: '#326EE9',
+      stroke: '#326EE9',
+    },
+    visible: {
+      isVisible: true,
+      condition: {
+        dependentField: [],
+        expr: '',
+      },
+    },
+    valRepresentation: 2,
+    fIcon: 'save',
+    name: 'Save',
+    cta: {
+      click: {
+        type: 0,
+        detail: {
+          url: '',
+          view: '',
+        },
+      },
+    },
+    visibility: 1,
+    canEdit: false,
+    key: 'saveMagicModalField',
+    _id: '00000302',
+    fieldviews_id: '00001302',
+    stroke: false,
+  };
   closeButtonPolicy: { [key: string]: any } = {
     theme: {
       color: '#6C757D',
       '--button-background-color': '#EAF1F8',
       '--button-hover-color': '#DEE2E6',
       '--button-click-color': '#CED4DA',
+      '--button-disabled-color': '#636363',
     },
     // theme: {
     //   'background-color': '#282B2E',
@@ -98,11 +153,11 @@ export class MagicModalComponent {
     visibility: 1,
     canEdit: false,
     stroke: false,
-    white: true,
     elementType: 11,
   };
 
   MAGIC_TAB = {
+    VIEWMAPS: 2,
     FIELDVIEWS: 3,
     FIELDS: 4,
   };
@@ -111,15 +166,27 @@ export class MagicModalComponent {
     private backendService: BackendService,
     private commonService: CommonService,
     private activatedRoute: ActivatedRoute,
+    private snackbar: MatSnackBar,
     public dialogRef: MatDialogRef<MagicModalComponent>,
     @Inject(MAT_DIALOG_DATA) public data: any,
-    private cdr: ChangeDetectorRef
+    private cdr: ChangeDetectorRef,
   ) {}
 
   ngOnInit() {
     if (this.data) {
       this.resourceId = this.data.field._id;
     }
+
+    this.commonService.getApplyAffectee().subscribe((data) => {
+      if (data && data.field) {
+        applyAffectedv2(
+          data,
+          this.genericGridsterPolicy,
+          true,
+          this.commonService,
+        );
+      }
+    });
     this.activatedRoute.queryParams.subscribe((params) => {
       this.commonService.resetGlobalFormValue();
       // if (params['resourceType'] != undefined) {
@@ -143,6 +210,153 @@ export class MagicModalComponent {
     this.dialogRef.afterOpened().subscribe(() => {
       this.getViewMap();
     });
+    this.dialogRef.beforeClosed().subscribe(() => {
+      this.commonService.setMagicModeLoaderListener(true);
+
+      const formValue = this.commonService.getGlobalFormValue();
+      // this.getValueFromForm(formValue.oldValue)
+      const differingValue = this.getValueFromForm(formValue.oldValue);
+      const differingKeys = Object.keys(differingValue || {});
+      if (differingKeys.length > 0) {
+        const collection = this.commonService.getMagicModalData().collection;
+        this.commonService.setmagicNavbarData(differingValue, collection);
+      }
+
+      this.commonService.changePage(0);
+    });
+  }
+  getValueFromForm(data: any) {
+    let values: any = {};
+    const formKeys = Object.keys(data || {});
+    formKeys.forEach((formKey) => {
+      const fieldKeys = Object.keys(data[formKey] || {});
+      fieldKeys.forEach((fieldKey) => {
+        let newFieldKey = fieldKey.slice(10);
+        values[newFieldKey] = data[formKey][fieldKey];
+      });
+    });
+    return values;
+  }
+  onSave() {
+    const formValue = this.commonService.getGlobalFormValue();
+    const differingValue = getNewValuesForDifferingKeys(
+      formValue.oldValue,
+      formValue.newValue,
+    );
+    console.log('Global Submit has been called', formValue, differingValue);
+    const differValueKeys = Object.keys(differingValue || {});
+
+    let matchingFields = findMatchingFields(
+      this.genericGridsterPolicy['body'],
+      differValueKeys,
+    );
+    if (differValueKeys.length > 0) {
+      matchingFields = matchingFields.concat(
+        findMatchingFields(this.genericGridsterPolicy['body'], differValueKeys),
+      );
+    }
+    console.log(
+      'foundfields',
+      matchingFields,
+      differValueKeys,
+      this.genericGridsterPolicy,
+    );
+    let errorMsg = SUCCESS;
+
+    const diffKeys = Object.keys(differingValue);
+    for (let key of diffKeys) {
+      const foundField = matchingFields.find((item: any) => item[key]);
+      if (foundField) {
+        let policyItem = foundField[key];
+        errorMsg = fieldValidationAccordingToValueType(
+          policyItem,
+          differingValue,
+          key,
+          this.snackbar,
+        );
+        if (errorMsg === FAILURE) return;
+      }
+      console.log(key, differingValue[key]); // Outputs key and its corresponding value
+    }
+    if (Object.keys(differingValue).length == 0) {
+      // this.snackbar.openFromComponent(ToasterComponent, {
+      //   duration: 2000,
+      //   horizontalPosition: 'start',
+      //   verticalPosition: 'bottom',
+      //   data: {
+      //     isInfo: true,
+      //     title: 'No changes to save',
+      //   },
+      // });
+      this.dialogRef.close();
+
+      return;
+    }
+    if (errorMsg === SUCCESS) {
+      let valueWithoutMagicModal: any = {};
+      let newDIfferKeys = Object.keys(differingValue);
+      newDIfferKeys.forEach((key: string) => {
+        if (key.includes('magicModal')) {
+          let newKey = key.slice(10);
+          valueWithoutMagicModal[newKey] = differingValue[key + ''];
+        }
+      });
+      console.log(
+        '$global save Value ',
+        valueWithoutMagicModal,
+        differingValue,
+        differValueKeys,
+      );
+      // return
+      const userCredentials = this.commonService.getUserCredentials();
+      const magicModalData = this.commonService.getMagicModalData();
+      console.log('$magicModalData ', magicModalData);
+      valueWithoutMagicModal['_id'] = magicModalData['resourceId'];
+      let updateData = {
+        orgs_id: userCredentials.orgId,
+        users_id: userCredentials.userId,
+        roles_id: userCredentials.roleId,
+        data: [valueWithoutMagicModal],
+        collection: magicModalData.collection,
+        // typeId: this.viewMapType,
+        viewMapId: [this.genericViewMapId],
+        action: 1,
+        // query: [['_id', 'in', [this.resourceId]]],
+      };
+      if (this.viewMapId) updateData.viewMapId.push(this.viewMapId);
+
+      console.log('updated data in global save', updateData);
+      this.isBodyLoading = true;
+      this.backendService.updateAPI(updateData).subscribe(
+        (result: any) => {
+          console.log('UPDATE API RESULTS ', result);
+          // console.log('UPDATE API RESULTS ', result);
+          const updatedData = flattenObj(result.data[0].data);
+          this.data = { ...this.data, ...updatedData };
+          this.genericdata = { ...this.genericdata, ...updatedData };
+          console.log('$updated data ', this.data, updatedData);
+
+          this.makeGenericPolicy();
+          this.commonService.resetGlobalFormValue();
+          this.isBodyLoading = false;
+          this.snackbar.openFromComponent(
+            ToasterComponent,
+            showAPIStatus(result.data, result.message),
+          );
+          // this.commonService.changePage(0);
+
+          this.dialogRef.close();
+        },
+        (error) => {
+          console.log('!! error from updateAPI', error);
+          this.isBodyLoading = false;
+          this.snackbar.openFromComponent(
+            ToasterComponent,
+            showAPIStatus([], ''),
+          );
+        },
+      );
+    }
   }
 
   ngAfterViewInit() {
@@ -156,9 +370,10 @@ export class MagicModalComponent {
     type?: string,
     isGeneric?: boolean,
     getViewMapFromToggle?: boolean,
-    addResource?: boolean
+    addResource?: boolean,
   ) {
     const tabandModalMapping: any = {
+      2: 'viewmaps',
       3: 'fieldviews',
       4: 'fields',
     };
@@ -179,9 +394,9 @@ export class MagicModalComponent {
 
     if (getViewMapFromToggle == undefined)
       data['resourceId'] =
-        this.data.currentTab === this.MAGIC_TAB['FIELDS']
-          ? this.data.field._id
-          : this.data.field.fieldviews_id;
+        this.data.currentTab === this.MAGIC_TAB['FIELDVIEWS']
+          ? this.data.field.fieldviews_id
+          : this.data.field._id;
 
     this.commonService.setMagicModalData({
       collection: collection,
@@ -211,7 +426,7 @@ export class MagicModalComponent {
         this.isLoading = false;
         this.isBodyLoading = false;
         this.noViewMapFound = true;
-      }
+      },
     );
   }
 
@@ -219,7 +434,7 @@ export class MagicModalComponent {
     result: any,
     addResource?: boolean,
     isGeneric?: boolean,
-    element?: FieldInterface
+    element?: FieldInterface,
   ): void {
     this.isLoading = false;
     let completeViewMap!: any;
@@ -358,7 +573,7 @@ export class MagicModalComponent {
       this.genericViewMap = structuredClone(completeViewMap.view);
       this.commonService.setViewDetails(
         this.genericViewMap,
-        this.genericViewMapId
+        this.genericViewMapId,
       );
 
       const [fieldKeys, fieldViewIDs, tableKeys, tableViewIDs, canvasKeys] =
@@ -388,7 +603,7 @@ export class MagicModalComponent {
     projection: any,
     fieldviews_id: string[],
     isGeneric?: boolean,
-    element?: FieldInterface
+    element?: FieldInterface,
   ) {
     let newFieldFormat = newGETFormat(projection, '', [], query, '', '', '');
     const userCredentials = this.commonService.getUserCredentials();
@@ -403,9 +618,11 @@ export class MagicModalComponent {
       fieldViews: fieldviews_id.filter((fv_id) => fv_id != null),
       conditionSource: `getSource eq ${readSource}`,
       collection:
-        this.data.currentTab === this.MAGIC_TAB['FIELDS']
-          ? 'fields'
-          : 'fieldviews',
+        this.data.currentTab !== this.MAGIC_TAB['FIELDS']
+          ? this.data.currentTab == this.MAGIC_TAB['FIELDVIEWS']
+            ? 'fieldviews'
+            : 'viewmaps'
+          : 'fields',
     };
 
     //this loader should only come in user mode
@@ -425,7 +642,7 @@ export class MagicModalComponent {
             this.genericFields,
             this.genericFieldViews,
             this.genericdata,
-            true
+            true,
           );
         }
         // else {
@@ -443,7 +660,7 @@ export class MagicModalComponent {
         // ! softCode this later
         if (isGeneric) {
           this.genericGridsterPolicy['header'] = structuredClone(
-            this.genericViewMap.header
+            this.genericViewMap.header,
           ) as any;
         }
         //  else {
@@ -461,7 +678,7 @@ export class MagicModalComponent {
         // );
         if (isGeneric) {
           this.genericGridsterPolicy['body'] = structuredClone(
-            this.genericViewMap.body
+            this.genericViewMap.body,
           ) as any;
         }
         // else {
@@ -550,13 +767,13 @@ export class MagicModalComponent {
         this.commonService.setMagicModeLoaderListener(false);
         this.isBodyLoading = false;
         this.isLoading = false;
-      }
+      },
     );
   }
 
   makeGenericPolicy() {
     this.genericGridsterPolicy['header'] = structuredClone(
-      this.genericViewMap.header
+      this.genericViewMap.header,
     ) as any;
     makeGridsterPolicy(
       this.genericGridsterPolicy['header'],
@@ -566,11 +783,11 @@ export class MagicModalComponent {
       0,
       0,
       0,
-      this.commonService
+      this.commonService,
     );
 
     this.genericGridsterPolicy['body'] = structuredClone(
-      this.genericViewMap.body
+      this.genericViewMap.body,
     ) as any;
     makeGridsterPolicy(
       this.genericGridsterPolicy['body'],
@@ -580,14 +797,14 @@ export class MagicModalComponent {
       0,
       0,
       0,
-      this.commonService
+      this.commonService,
     );
 
     const containerArray = findObjectWithValRepresentation(
       this.genericGridsterPolicy['body'],
       '1240',
       26,
-      []
+      [],
     );
     const isMagicEnabled = this.commonService.getMagicMode();
 
@@ -596,7 +813,7 @@ export class MagicModalComponent {
         containerObject['1240'].childs,
         rowsBasedOnValRepresentation,
         '1240',
-        isMagicEnabled
+        false,
       );
       const maxHeight = Math.max(output.maxHeight[0], output.maxHeight[1]);
       containerObject['1240'].layout.rows = Math.ceil(maxHeight * 1.5) + 3;

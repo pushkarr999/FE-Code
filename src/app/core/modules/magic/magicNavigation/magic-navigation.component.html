@@ -1,12 +1,20 @@
 <div class="magicNavigationContainer">
   <app-magic-dropdown
+    *ngIf="!viewMapRecord"
     class="naviagtionType"
     [element]="navigationType"
     (selectEmitter)="collectionChanged($event)"
   ></app-magic-dropdown>
+  <app-magic-dropdown
+    *ngIf="viewMapRecord"
+    class="viewMapList"
+    [element]="viewMapList"
+    (selectEmitter)="viewMapSelected($event, false)"
+  ></app-magic-dropdown>
 
   <app-magic-dropdown
     *ngIf="
+      !viewMapRecord &&
       selectedCollection == 'workflows' &&
       (activeViewIndex == 1 || activeViewIndex == 3)
     "
@@ -15,7 +23,7 @@
     (selectEmitter)="flowChanged($event)"
   ></app-magic-dropdown>
 
-  <div class="viewSwitcher">
+  <div class="viewSwitcher" *ngIf="!viewMapRecord">
     <div
       *ngFor="let item of views; let index = index"
       [ngStyle]="{

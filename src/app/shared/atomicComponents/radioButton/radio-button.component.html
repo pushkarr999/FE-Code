@@ -1,4 +1,4 @@
-<div class="radioContainer">
+<div class="radioContainer" [customStyle]="element">
   <div
     class="labelAndIcon"
     *ngIf="
@@ -44,6 +44,9 @@
         display: flex;
         align-items: center;
         padding-right: 4px;
+        font-family: inherit;
+        color: inherit;
+        font-size: inherit;
       "
     >
       :
@@ -91,11 +94,14 @@
     <mat-radio-group
       class="options"
       [(ngModel)]="element.fValue"
+      ngDefaultControl
       (change)="valueChanged(element.fValue)"
     >
       <mat-radio-group
         class="options"
         [(ngModel)]="element.fValue"
+        [disabled]="magicModeEnabled || !element.canEdit"
+        ngDefaultControl
         (change)="valueChanged(element.fValue)"
       >
         <!-- for normal radio -->
@@ -104,12 +110,15 @@
             class="unitOption"
             [value]="option.key"
             [disabled]="magicModeEnabled || !element.canEdit"
+            [ngClass]="{
+              'disable-hover': magicModeEnabled || !element.canEdit,
+            }"
             *ngFor="let option of element.valueOptions"
             [customToolTip]="
               option.label!.length >= 25 ? option.label + '' : ''
             "
           >
-            {{ option.label }}
+            {{ option.label }} {{ magicModeEnabled || !element.canEdit }}
           </mat-radio-button>
         </div>
       </mat-radio-group>

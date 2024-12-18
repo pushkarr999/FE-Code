@@ -4,9 +4,11 @@ import {
   Output,
   Renderer2,
   OnInit,
+  OnChanges,
   OnDestroy,
   ElementRef,
   ViewChild,
+  AfterViewInit,
   Input,
   SimpleChanges,
 } from '@angular/core';
@@ -19,33 +21,35 @@ import { isNotPresent } from 'src/app/utilities/helpers';
   templateUrl: './focused-search.component.html',
   styleUrls: ['./focused-search.component.scss'],
 })
-export class FocusedSearchComponent implements OnInit, OnDestroy {
+export class FocusedSearchComponent
+  implements OnInit, AfterViewInit, OnDestroy, OnChanges
+{
   fValue: string = ''; // User input
   @Input() firstElement!: object;
   index: number = 0;
   chips: {
     id: string;
     name: string;
-    editableValue: string;
+    editableValue: any;
     isEditing: boolean;
     type: string;
     key: any;
   }[] = []; // Array to store chip data
   @Output() textTyped = new EventEmitter<string>();
   @Output() enterPressedEmit = new EventEmitter<any[]>();
+  @Input() isMenuOpen: boolean = false;
   getChipDataSubscription!: Subscription;
   separatorKeysCodes: number[] = [13, 188];
   addOnBlur = true;
   @ViewChild('inputElement', { static: false }) inputElement!: ElementRef;
+  tempChips!: any[];
   constructor(
     private renderer: Renderer2,
-    private commonService: CommonService
+    private commonService: CommonService,
   ) {}
 
   ngOnInit() {
-    if (this.inputElement) {
-      this.inputElement.nativeElement.focus();
-    }
+    console.log('isMenuOpen', this.isMenuOpen);
     this.getChipDataSubscription = this.commonService
       .getDataForChip()
       .subscribe((data: any) => {
@@ -59,11 +63,34 @@ export class FocusedSearchComponent implements OnInit, OnDestroy {
           this.changeNameInChip(data.pointer, this.index);
         }
       });
+    this.tempChips = this.commonService.getChipsForFilter();
+    if (this.tempChips && this.tempChips.length > 0) {
+      this.chips = this.tempChips;
+    }
   }
-
-  ngOnChanges(changes: SimpleChanges) {
+  ngAfterViewInit() {
+    console.log('$afterViewInit ');
     if (this.inputElement) {
       this.inputElement.nativeElement.focus();
+    }
+  }
+  changedNgModel(event: any) {
+    console.log('detecting change in model', event);
+  }
+  ngOnChanges(changes: SimpleChanges) {
+    if (changes['isMenuOpen']) {
+      console.log(
+        'Firstelememt in focused search',
+        this.firstElement,
+        this.inputElement,
+        this.isMenuOpen,
+      );
+      this.textTyped.emit('');
+      if (this.inputElement) {
+        setTimeout(() => {
+          this.inputElement.nativeElement.focus();
+        }, 0);
+      }
     }
   }
   ngOnDestroy() {
@@ -71,11 +98,19 @@ export class FocusedSearchComponent implements OnInit, OnDestroy {
       this.getChipDataSubscription.unsubscribe();
     }
   }
-  chipInput(event: any) {}
-  backspaceCalled(event: KeyboardEvent, index: number) {
+  chipInput(event: any) {
+  }
+  backspaceCalled(event: any, index: number) {
+    event.stopImmediatePropagation();
     if (event.key === 'Backspace') {
+    }
+    if (event instanceof KeyboardEvent && event.key == 'Enter') {
+      if (this.inputElement) {
+        this.inputElement.nativeElement.focus();
+        this.stopPropogation(event);
+      }
       if (this.chips[index].editableValue === '') {
-        // this.removeChip(index);
+        this.removeChip(index);
       }
     }
   }
@@ -99,6 +134,7 @@ export class FocusedSearchComponent implements OnInit, OnDestroy {
         this.enterPressedEmit.emit([]);
       }
     }
+    this.commonService.setChipsForFilter(this.chips);
   }
 
   onInput(event: Event, chip?: any, index?: any): void {
@@ -131,7 +167,7 @@ export class FocusedSearchComponent implements OnInit, OnDestroy {
     }
   }
   addChip(data: any) {
-    if (data) {
+    if (data && this.fValue != '') {
       this.chips.push({
         id: data._id,
         name: data.name,
@@ -154,7 +190,13 @@ export class FocusedSearchComponent implements OnInit, OnDestroy {
         }
       }
 
+      this.commonService.setChipsForFilter(this.chips);
       this.fValue = '';
+
+      console.log('Adding chip', data, this.fValue, this.chips);
+    }
+    if (this.inputElement) {
+      this.inputElement.nativeElement.focus();
     }
   }
 
@@ -181,6 +223,21 @@ export class FocusedSearchComponent implements OnInit, OnDestroy {
         // Remove the succeeding operator
         this.chips.splice(index, 1);
       }
+    }
+    if (this.inputElement) {
+      this.inputElement.nativeElement.focus();
+    }
+    console.log('Chip removed. Updated chips:', this.chips, this.inputElement);
+  }
+  clearChips(event: Event) {
+    console.log('Clearing Chip');
+    if (event) {
+      event.stopPropagation();
+    }
+    if (this.chips && this.chips.length > 0) {
+      this.chips = [];
+      this.commonService.setChipsForFilter([]);
+      this.enterPressedEmit.emit([]);
     }
   }
 

@@ -3,16 +3,18 @@
   min-width: 100%;
   max-width: 100%;
   justify-content: space-between;
-
+  color: #6c757d;
+  font-size: 0.75rem;
+  font-family: Poppins;
   .chipsLabel {
     // position: fixed;
-    font-size: 0.75rem;
-    color: #6c757d;
+    // font-size: 0.75rem;
+    font-size: inherit;
+    // color: #6c757d;
+    color: inherit;
+    font-family: inherit;
     margin-right: 4px;
     white-space: nowrap;
-    // width: 23ch;
-    // max-width: 23ch;
-    // min-width: 23ch;
     text-overflow: ellipsis;
     white-space: nowrap;
     overflow: hidden;
@@ -22,9 +24,12 @@
 
 .labelAndIcon {
   display: flex;
-  width: 19ch;
-  max-width: 23ch;
+  width: 190px;
+  // max-width: 23ch;
   align-items: center;
+  font-family: inherit;
+  font-size: inherit;
+  color: inherit;
 }
 
 .iconStyle {
@@ -66,7 +71,7 @@
   display: inline-flex;
   align-items: center;
   padding: 0px 5px;
-  background-color: #ffffff;
+  // background-color: #ffffff;
   border: 1px solid #adb5bd;
   border-radius: 25px;
   margin: 0px 2px;
@@ -74,6 +79,9 @@
   font-size: 12px;
   padding-inline-start: 8px;
   // margin-top: 6px;
+  font-family: inherit;
+  color: inherit;
+  font-size: inherit;
 }
 .hovered {
   background-color: #f8f9fa;
@@ -83,12 +91,14 @@
 }
 .chipLabel {
   width: auto;
-  color: #6c757d;
   max-width: 21ch;
   overflow: hidden;
   padding-right: 2px;
   white-space: nowrap;
   text-overflow: ellipsis;
+  font-family: inherit;
+  color: inherit;
+  font-size: inherit;
 }
 .green {
   fill: #36a84f;

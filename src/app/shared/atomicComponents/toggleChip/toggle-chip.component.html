@@ -15,7 +15,7 @@
   </div>
 </div>
 
-<div class="container">
+<div class="container" [customStyle]="element">
   <div
     class="labelAndIcon"
     *ngIf="
@@ -61,6 +61,9 @@
         display: flex;
         align-items: center;
         padding-right: 4px;
+        font-family: inherit;
+        color: inherit;
+        font-size: inherit;
       "
     >
       :
@@ -97,11 +100,11 @@
     <div
       *ngIf="element.fType == 0"
       class="custom-boolean-chip"
-      [ngClass]="{ disabled: magicModeEnabled }"
+      [ngClass]="{ disabled: magicModeEnabled || !element.canEdit }"
       False
       (click)="toggleChip(element)"
-      [customStyle]="element"
     >
+      <!-- [customStyle]="element" -->
       <div class="operator">
         <p>{{ captionLabel }}</p>
       </div>

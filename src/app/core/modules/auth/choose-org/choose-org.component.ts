@@ -129,7 +129,7 @@ export class ChooseOrgComponent implements OnInit {
     private commonService: CommonService,
     private backendService: BackendService,
     private snackBar: MatSnackBar,
-    private router: Router
+    private router: Router,
   ) {}
   searchOrg() {
     const filtered = this.orgList.filter((org) => {
@@ -144,7 +144,7 @@ export class ChooseOrgComponent implements OnInit {
     this.orgList = [];
     orgs?.forEach((org) => {
       const indexOf = this.orgList.findIndex(
-        (savedOrg) => savedOrg.orgs_id == org.orgs_id
+        (savedOrg) => savedOrg.orgs_id == org.orgs_id,
       );
       if (indexOf == -1) {
         this.orgList.push({
@@ -167,7 +167,7 @@ export class ChooseOrgComponent implements OnInit {
     token: string,
     type: string,
     orgs_id: string,
-    departments_id: string
+    departments_id: string,
   ) {
     const tokenData = {
       token: token,
@@ -196,10 +196,12 @@ export class ChooseOrgComponent implements OnInit {
           const orgId = getTokenResult.body.result.orgs[0].orgs_id;
           const userId = getTokenResult.body.result._id;
           const roleId = getTokenResult.body.result.orgs[0].roles_id;
+          const emailId = getTokenResult.body.result.email;
           const data = {
             orgId: orgId,
             userId: userId,
             roleId: roleId,
+            emailId: emailId,
           };
           this.commonService.setUserCredentials(data);
         }
@@ -213,9 +215,9 @@ export class ChooseOrgComponent implements OnInit {
       (error: any) => {
         this.snackBar.openFromComponent(
           ToasterComponent,
-          showAPIStatus([], error.error.message, 'chooseOrg')
+          showAPIStatus([], error.error.message, 'chooseOrg'),
         );
-      }
+      },
     );
   }
 }

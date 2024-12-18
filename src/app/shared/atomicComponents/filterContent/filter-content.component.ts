@@ -39,6 +39,7 @@ import { SaveFilterModalComponent } from '../saveFilterModal/save-filter-modal.c
 import { ActivatedRoute } from '@angular/router';
 import { KeyValue } from '@angular/common';
 import { CREATED } from 'src/app/utilities/constants/statusCode';
+import { MatMenuTrigger } from '@angular/material/menu';
 
 @Component({
   selector: 'app-filter-content',
@@ -53,9 +54,10 @@ export class FilterContentComponent implements OnChanges {
     private snackBar: MatSnackBar,
     private renderer: Renderer2,
     private activatedRoute: ActivatedRoute,
-    private dialog: MatDialog
+    private dialog: MatDialog,
   ) {}
   @Input() isMagicModeEnabled: boolean = false;
+  @Input() trigger!: MatMenuTrigger;
   @Input() filterPolicy!: { [key: string]: { [key: string]: FieldInterface } };
   @Input() completeViewMap!: any;
   collection!: string;
@@ -218,8 +220,8 @@ export class FilterContentComponent implements OnChanges {
                     showAPIStatus(
                       result.data || [{ isSuccess: true }],
                       result.message,
-                      'Update'
-                    )
+                      'Update',
+                    ),
                   );
                 });
             }
@@ -227,9 +229,9 @@ export class FilterContentComponent implements OnChanges {
           (error: any) => {
             this.snackBar.openFromComponent(
               ToasterComponent,
-              showAPIStatus([], error.error.message)
+              showAPIStatus([], error.error.message),
             );
-          }
+          },
         );
       });
 
@@ -286,7 +288,7 @@ export class FilterContentComponent implements OnChanges {
                   for (let val of filterAndGroupBy) {
                     let childIds = Object.values(menuBody[section].childs);
                     const child = childIds.find(
-                      (childId: any) => childId.key === val
+                      (childId: any) => childId.key === val,
                     ) as any;
                     if (child) {
                       child.fValue = true;
@@ -297,7 +299,7 @@ export class FilterContentComponent implements OnChanges {
                   if (!!saved_section) {
                     const savedChild = Object.values(menuBody[section].childs);
                     const child = savedChild.find(
-                      (sch: any) => sch.key === saved_section
+                      (sch: any) => sch.key === saved_section,
                     ) as FieldInterface;
                     if (child) {
                       child.fValue = true;
@@ -774,7 +776,7 @@ export class FilterContentComponent implements OnChanges {
             for (let val of data.value) {
               let childIds = Object.values(menuBody[section].childs);
               const child = childIds.find(
-                (childId: any) => childId.key === val
+                (childId: any) => childId.key === val,
               ) as any;
               if (child) {
                 child.fValue = data.fValue;
@@ -904,17 +906,17 @@ export class FilterContentComponent implements OnChanges {
               showAPIStatus(
                 fieldResult.data || [{ isSuccess: true }],
                 fieldResult.message,
-                'Update'
-              )
+                'Update',
+              ),
             );
           },
           (error: any) => {
             this.snackBar.openFromComponent(
               ToasterComponent,
-              showAPIStatus([], error.error.message)
+              showAPIStatus([], error.error.message),
             );
             console.log('!! error from updateAPI');
-          }
+          },
         );
       }
     }
@@ -1122,7 +1124,7 @@ export class FilterContentComponent implements OnChanges {
           data: Array<string>;
           expr: { user: string };
         }
-    >
+    >,
   ) {
     for (let index = 0; index < filters.length; index++) {
       if (filters[index].expr && filters[index].expr!.user.trim() === '') {
@@ -1256,6 +1258,24 @@ export class FilterContentComponent implements OnChanges {
             this.createFields(field, fieldViews);
           }
         });
+      } else if (element.key == 'clearFilter') {
+        console.log('trying to clear filters', this.trigger);
+        this.filterChips = [];
+        this.groupByChips = [];
+        this.trigger.closeMenu();
+        setTimeout(() => {
+          this.commonService.updateApplyFilterListener({
+            filterAndGroupBy: [],
+            completeQuery: '',
+            saved_section: '',
+            searchText:
+              appliedFilter && appliedFilter['searchText']
+                ? appliedFilter['searchText']
+                : '',
+            query: '',
+            groupBy: '',
+          });
+        }, 200);
       }
     } else {
       if (element.key == 'applyFilter') {
@@ -1288,7 +1308,7 @@ export class FilterContentComponent implements OnChanges {
   toggleChip(element: FieldInterface) {
     this.clearSavedFilters();
     element.fValue = structuredClone(
-      element.data.filter((d: string) => d !== element.fValue)[0]
+      element.data.filter((d: string) => d !== element.fValue)[0],
     );
     element.name = element.fValue;
     element.data.unshift(structuredClone(element.fValue));
@@ -1335,7 +1355,7 @@ export class FilterContentComponent implements OnChanges {
   throwError(message: string) {
     this.snackBar.openFromComponent(
       ToasterComponent,
-      showAPIStatus([], message)
+      showAPIStatus([], message),
     );
   }
   // This creates fields on drag and drop of new fields
@@ -1362,16 +1382,16 @@ export class FilterContentComponent implements OnChanges {
           showAPIStatus(
             result.data || [{ isSuccess: true }],
             result.message,
-            'Create'
-          )
+            'Create',
+          ),
         );
       },
       (error) => {
         this.snackBar.openFromComponent(
           ToasterComponent,
-          showAPIStatus([], error.error.message, 'Creat')
+          showAPIStatus([], error.error.message, 'Creat'),
         );
-      }
+      },
     );
   }
 
@@ -1429,23 +1449,23 @@ export class FilterContentComponent implements OnChanges {
           viewMapObj,
           fieldObj,
           result.savedData,
-          'existingField'
+          'existingField',
         );
         this.snackBar.openFromComponent(
           ToasterComponent,
           showAPIStatus(
             result.data || [{ isSuccess: true }],
             result.message,
-            'Create'
-          )
+            'Create',
+          ),
         );
       },
       (error) => {
         this.snackBar.openFromComponent(
           ToasterComponent,
-          showAPIStatus([], error.error.message, 'Create')
+          showAPIStatus([], error.error.message, 'Create'),
         );
-      }
+      },
     );
   }
 
@@ -1484,16 +1504,16 @@ export class FilterContentComponent implements OnChanges {
           showAPIStatus(
             result.data || [{ isSuccess: true }],
             result.message,
-            'Create'
-          )
+            'Create',
+          ),
         );
       },
       (error) => {
         this.snackBar.openFromComponent(
           ToasterComponent,
-          showAPIStatus([], error.error.message, 'Create')
+          showAPIStatus([], error.error.message, 'Create'),
         );
-      }
+      },
     );
   }
   // This updates viewMap on drag and drop of new fields
@@ -1501,7 +1521,7 @@ export class FilterContentComponent implements OnChanges {
     obj: any,
     field: FieldInterface,
     fieldView: FieldInterface,
-    action: string = 'create'
+    action: string = 'create',
   ) {
     let id: string = field._id || '';
     let savedChilds!: { [key: string]: viewMapHelperInterface };
@@ -1552,15 +1572,15 @@ export class FilterContentComponent implements OnChanges {
           this.commonService.setUpdate(this.viewMap);
           this.snackBar.openFromComponent(
             ToasterComponent,
-            showAPIStatus(result.data || [{ isSuccess: true }], result.message)
+            showAPIStatus(result.data || [{ isSuccess: true }], result.message),
           );
         },
         (error) => {
           this.snackBar.openFromComponent(
             ToasterComponent,
-            showAPIStatus([], error.error.message)
+            showAPIStatus([], error.error.message),
           );
-        }
+        },
       );
     }
   }

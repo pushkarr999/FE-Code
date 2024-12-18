@@ -74,7 +74,7 @@
       [attr.gs-w]="item.value['1240'].layout.cols"
       [attr.gs-h]="item.value['1240'].layout.rows"
       [attr.gs-id]="item.value.fieldviews_id"
-      [id]="id"
+      [id]="gridKey"
       [attr.fieldId]="item.key"
       [attr.gs-locked]="
         VAL_REPRESENTATION[item.value['1240'].valRepresentation] ===
@@ -728,6 +728,7 @@
           <app-code-editor
             [element]="item.value"
             [inputValue]="inputValue"
+            [inMagicModal]="inMagicModal"
           ></app-code-editor>
         </div>
       </ng-container>

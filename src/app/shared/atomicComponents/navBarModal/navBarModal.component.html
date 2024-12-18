@@ -1,6 +1,14 @@
 <div #popupContainer class="popupContainer">
   <div class="popupHeader">
     <div class="headerContainer">
+      <div class="backButton" style="cursor: pointer">
+        <mat-icon
+          [svgIcon]="'modalBack'"
+          class="backButtonIcon"
+          (click)="backButtonClicked($event)"
+          *ngIf="currentMode == 2 || currentMode == 3"
+        ></mat-icon>
+      </div>
       <span class="popup-title">Select Model Type</span>
       <mat-icon
         class="headerCross"
@@ -11,13 +19,19 @@
   </div>
 
   <div class="popupBody" #scrollMe>
+    <div
+      [ngStyle]="{ display: isLoading ? 'block' : 'none' }"
+      class="loaderArea"
+    >
+      <div class="loader"></div>
+    </div>
     <!-- select model -->
     <div *ngIf="currentMode == 1" class="selectModelType">
       <button class="modelButton" [autofocus]="false" (click)="newModel()">
         New Model
       </button>
-      <button class="modelButton" [disabled]="true" (click)="displayModel()">
-        Exisiting Model
+      <button class="modelButton" [disabled]="false" (click)="displayModel()">
+        Existing Model
       </button>
     </div>
     <!-- add model -->
@@ -27,6 +41,7 @@
         <input type="text" [(ngModel)]="inputLabel" (ngModelChange)="transformLabel()" placeholder="Enter Label" /> -->
 
         <app-magic-textbox
+          (disabled)="(true)"
           (input)="valueChanged($event, 'label')"
           [element]="labelField"
         ></app-magic-textbox>
@@ -96,7 +111,7 @@
       <div *ngFor="let oneLabel of filteredLabels; let i = index">
         <div
           class="popupLabels"
-          (click)="selectModel(oneLabel.id)"
+          (click)="selectModel(i)"
           [ngClass]="{ editing: oneLabel.selected }"
         >
           <div class="labelText">{{ oneLabel.name }}</div>
@@ -111,10 +126,28 @@
         <!-- <mat-icon class="saveIcon" svgIcon="magicSave"></mat-icon>
         <span class="save">Save</span> -->
         <app-magic-button
+          *ngIf="currentMode === 2"
           (submitEmitter)="action()"
           [element]="{
             name: 'Save',
             fIcon: 'magicSave',
+            canEdit: true,
+            disabled: false,
+            theme: {
+              color: '#30D5C8',
+              'background-color': 'transparent',
+              '--magic-button-hover-color': '#3D3D3D',
+              '--magic-button-click-color': '#181A1C',
+              '--magic-button-disabled-color': '#636363',
+            },
+          }"
+        ></app-magic-button>
+        <app-magic-button
+          *ngIf="currentMode === 3 && selectCount > 0"
+          (submitEmitter)="next()"
+          [element]="{
+            name: 'Next',
+
             canEdit: true,
             disabled: false,
             theme: {

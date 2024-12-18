@@ -47,7 +47,7 @@ export class LoginComponent implements OnInit {
     private snackbar: MatSnackBar,
     private router: Router,
     private commonService: CommonService,
-    private snackBar: MatSnackBar
+    private snackBar: MatSnackBar,
   ) {}
   ngOnInit(): void {
     // this.callLoginApi();
@@ -114,11 +114,11 @@ export class LoginComponent implements OnInit {
               response.headers.get('emailLogin'),
               'emailLogin',
               uniqueOrgList[0].orgs_id,
-              uniqueOrgList[0].departments_id
+              uniqueOrgList[0].departments_id,
             );
           } else {
             this.commonService.setLoginToken(
-              response.headers.get('emailLogin')
+              response.headers.get('emailLogin'),
             );
             this.commonService.setRememberMe(this.rememberMeElement.fValue);
             this.commonService.setOrgList(uniqueOrgList);
@@ -129,17 +129,17 @@ export class LoginComponent implements OnInit {
             showAPIStatus(
               response.data || [{ isSuccess: true }],
               response.body.message,
-              'login'
-            )
+              'login',
+            ),
           );
         },
         (error) => {
           this.isLoading = false;
           this.snackbar.openFromComponent(
             ToasterComponent,
-            showAPIStatus([], error.error.message, 'login')
+            showAPIStatus([], error.error.message, 'login'),
           );
-        }
+        },
       );
     }
   }
@@ -148,7 +148,7 @@ export class LoginComponent implements OnInit {
     token: string,
     type: string,
     orgs_id: string,
-    departments_id: string
+    departments_id: string,
   ) {
     const tokenData = {
       token: token,
@@ -165,7 +165,7 @@ export class LoginComponent implements OnInit {
         const refreshToken = getTokenResult.headers.get('refresh-token');
         const workflowToken = getTokenResult.headers.get('workflow-token');
 
-        let rememberMe = this.commonService.getRememberMe();
+        let rememberMe = this.rememberMeElement.fValue;
         if (rememberMe == undefined) {
           rememberMe = true;
         }
@@ -197,9 +197,9 @@ export class LoginComponent implements OnInit {
       (error: any) => {
         this.snackBar.openFromComponent(
           ToasterComponent,
-          showAPIStatus([], error.error.message, 'login')
+          showAPIStatus([], error.error.message, 'login'),
         );
-      }
+      },
     );
   }
 }

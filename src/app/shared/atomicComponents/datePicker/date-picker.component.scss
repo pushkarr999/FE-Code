@@ -228,11 +228,15 @@ input:disabled {
 
 .dateContainer {
   display: flex;
+  font-family: Poppins;
+  color: #6c757d;
+  font-size: 0.75rem;
 
   .dateLabel {
     // position: fixed;
-    font-size: 0.75rem;
-    color: #6c757d;
+    font-size: inherit;
+    color: inherit;
+    font-family: inherit;
     margin-right: 4px;
     white-space: nowrap;
     // width: 25ch;
@@ -255,8 +259,11 @@ input:disabled {
 
 .labelAndIcon {
   display: flex;
-  width: 348px;
-  max-width: 23ch;
+  min-width: 190px;
+  // max-width: 23ch;
+  font-family: inherit;
+  color: inherit;
+  font-size: inherit;
 }
 .inputBoxDate small .mat-form-field-label {
   color: red; /* Replace with your custom color */

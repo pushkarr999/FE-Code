@@ -38,10 +38,11 @@
 }
 
 .filterIcon {
-  height: 24px;
-  width: 24px;
-  margin-left: 6px;
-  margin-top: 6px;
+  height: 16px;
+  width: 16px;
+  margin-left: 10px;
+  margin-top: 12px;
+  cursor: pointer;
 }
 
 .textAreaDiv {
@@ -99,15 +100,23 @@
   font-size: 12px;
   padding: 4px 6px;
   width: auto;
-  min-width: 40px; /* minimum width */
-  max-width: 100%; /* maximum width */
+  // min-width: 5ch; /* minimum width */
+  max-width: 15ch; /* maximum width */
   color: #495057;
   white-space: nowrap; /* Ensures text doesn't wrap */
+  text-overflow: ellipsis;
+  padding-right: 0 !important;
 }
 
 .chip-input:focus-visible {
   border: none;
   outline: none;
+}
+.crossClass:hover {
+  background-color: #d5dae3;
+}
+.crossClass:active {
+  background-color: #c4cad6;
 }
 
 /* Remove icon for chips */
@@ -124,8 +133,12 @@
 }
 .crossClass {
   background: white;
-  border-top-right-radius: 16px;
-  border-bottom-right-radius: 16px;
+  // border-top-right-radius: 16px;
+  // border-bottom-right-radius: 16px;
+  height: 16px !important;
+  width: 16px !important;
+  padding: 0 !important;
+  margin-right: 8px !important;
 }
 .inputDivClass {
   height: 100%;
@@ -161,7 +174,8 @@
 .matFormClass {
   width: 100%;
   height: 100%;
-  cursor: text;
+  cursor: textt;
+  padding-bottom: 2px;
 }
 ::ng-deep .matFormClass .mat-mdc-form-field-infix {
   padding: 4px 0 0 0 !important;
@@ -185,13 +199,19 @@
 ::ng-deep .matFormClass .mdc-text-field--filled {
   --mdc-filled-text-field-active-indicator-height: 0px;
   --mdc-filled-text-field-focus-active-indicator-height: 0px;
+  height: 100px !important;
 }
 .inputClass {
   font-size: 12px !important;
+  margin-bottom: 4px;
+  margin-top: 2px;
   // height: 0 !important;
 }
 .inputClass::placeholder {
   color: #adb5bd !important;
+}
+.matFormClassDiv {
+  width: 100%;
 }
 .chip-row {
   border: 1px solid #adb5bd !important;
@@ -207,10 +227,16 @@
 ::ng-deep .chipList .mdc-evolution-chip-set__chips {
   display: flex;
   align-items: center;
-  margin-top: 12px;
+  margin-top: 0px;
+  margin-left: 0px !important;
 }
 .small-chip {
   border-radius: 12px;
-  width: 24px;
+  width: 32px;
   height: 24px;
+}
+::ng-deep .small-chip .mdc-evolution-chip__action {
+  background-color: white !important;
+  border: 1px solid #adb5bd;
+  border-radius: 25px;
 }

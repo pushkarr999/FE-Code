@@ -2,6 +2,7 @@
   display: flex;
   // align-items: center;
   flex-direction: column;
+  color: inherit;
   // padding: 20px;
 }
 input[type="checkbox"]:disabled {
@@ -10,6 +11,8 @@ input[type="checkbox"]:disabled {
 .labelAndIcon {
   display: flex;
   min-width: 194px;
+  font-family: inherit;
+  color: inherit;
 }
 .checkboxLabel {
   // padding-bottom: 0.25rem;
@@ -22,7 +25,10 @@ input[type="checkbox"]:disabled {
   text-overflow: ellipsis;
   white-space: nowrap;
   overflow: hidden;
-  color: #6c757d;
+  font-size: inherit;
+  color: inherit;
+  font-family: inherit;
+  padding-right: 2px;
 }
 input {
   position: absolute;
@@ -99,9 +105,11 @@ input {
 
 .Label {
   // position: fixed;
-  font-size: 0.75rem;
-  color: #6c757d;
+  font-size: inherit;
+  // color: #6c757d;
+  color: inherit;
   margin-right: 4px;
+  font-family: inherit;
   white-space: nowrap;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -112,7 +120,10 @@ input {
 .multiCheckboxWIthLabel {
   display: flex;
   min-width: 306px;
-  max-width: 23ch;
+  // max-width: 47ch;
+  color: #6c757d;
+  font-size: 0.75rem;
+  font-family: Poppins;
   // justify-content: space-between;
 }
 
@@ -134,4 +145,5 @@ input {
   display: flex;
   padding-bottom: 20px;
   align-items: center;
+  color: inherit;
 }

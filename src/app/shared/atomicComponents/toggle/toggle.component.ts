@@ -60,7 +60,7 @@ export class ToggleComponent implements ControlValueAccessor {
 
     //!WHAT WAS THIS USED FOR
     let toggleValue = this.commonService.getCanvasState(
-      this.element.key as string
+      this.element.key as string,
     );
     if (!isNotPresent(toggleValue) && this.tableInput == undefined) {
       this.element.fValue = toggleValue;
@@ -193,4 +193,9 @@ export class ToggleComponent implements ControlValueAccessor {
     this.onChange = onChange;
   }
   registerOnTouched(onTouched: any) {}
+
+  isOverflowing(element: HTMLElement): void {
+    if (!!element)
+      console.log('overflw', element.clientWidth, element.scrollWidth);
+  }
 }

@@ -14,18 +14,23 @@
 >
   <div
     class="filterDiv"
+    (click)="stopPropagation($event)"
     [ngClass]="{ modalSearchDiv: element.page_type == 'modal' }"
   >
-    <div class="searchIconDiv">
+    <div class="searchIconDiv" (click)="stopPropagation($event)">
       <mat-icon
         class="searchIcon"
         svgIcon="searchBar"
         [ngClass]="{ modalSearchIcon: element.page_type == 'modal' }"
       ></mat-icon>
     </div>
-    <div class="inputAndChip" [matMenuTriggerFor]="inputMenu">
+    <div
+      class="inputAndChip"
+      (click)="onMenuOpened()"
+      [matMenuTriggerFor]="element.page_type != 'modal' ? inputMenu : abc"
+    >
       <!-- [(ngModel)]="element.fValue" -->
-      <div class="chipClass">
+      <div class="chipClass" *ngIf="element.page_type != 'modal'">
         <ng-container *ngFor="let chip of chips; let i = index">
           <mat-chip-row
             *ngIf="chip.type == 'value'"
@@ -43,6 +48,7 @@
               <!-- (click)="stopPropogation($event)" -->
             </div>
             <mat-icon
+              [disabled]="true"
               class="crossClass"
               [svgIcon]="'removeUC'"
               matChipRemove
@@ -53,23 +59,28 @@
           <!-- Add small chip between adjacent chips if not the last chip -->
           <ng-container *ngIf="chip.type == 'operator'">
             <!-- (click)="toggleOperator(i)" -->
-            <mat-chip-row class="small-chip">{{ chip.name }}</mat-chip-row>
+            <mat-chip-row class="small-chip">
+              <div class="small-chip-div">{{ chip.name }}</div></mat-chip-row
+            >
           </ng-container>
         </ng-container>
         <input
           class="filterInputClass"
+          #filterInput
           *ngIf="element.page_type != 'modal'"
           matInput
           [ngClass]="
             element.page_type != 'modal' &&
-            element.page_type != 'modal' && chips.length == 0
+            element.page_type != 'modal' &&
+            chips.length == 0
               ? 'filterInputClass'
               : 'filterInputDisabled'
           "
-          [placeholder]="element.placeHolder || ''"
+          [placeholder]="chips.length == 0 ? element.placeHolder || '' : ''"
           [disabled]="isMagicModeEnabled"
           (keyup.enter)="search(element)"
-          [matMenuTriggerFor]="inputMenu"
+          [matMenuTriggerFor]="chips.length > 0 ? inputMenu : abc"
+          (click)="onMenuOpened()"
         />
       </div>
       <input
@@ -81,7 +92,7 @@
         (keyup.enter)="search(element)"
       />
     </div>
-    <div class="filterIconDiv">
+    <div class="filterIconDiv" *ngIf="element.page_type != 'modal'">
       <mat-icon
         (menuOpened)="menuOpened()"
         (menuClosed)="menuClosed()"
@@ -106,6 +117,7 @@
   </div>
   <app-filter-content
     *ngIf="testFlag && !loading && !noDataFound"
+    [trigger]="filterIcon"
     [completeViewMap]="completeViewMap"
     [filterPolicy]="filterPolicy"
     [savedFilter]="savedFilter"
@@ -118,15 +130,19 @@
 
 <!-- New Menu for Input Field -->
 <mat-menu
+  (backdropClick)="onMenuClosed()"
   class="inputMenu"
   #inputMenu="matMenu"
-  xPosition="after"
+  xPosition="before"
   [backdropClass]="'first'"
+  (opened)="onMenuOpened()"
+  (closed)="onMenuClosed()"
 >
   <div class="inputMenuContent">
     <!-- <textarea name="Pata nahi" (resize)="false" id="abc" cols="30" rows="10" (click)="stopPropagation($event)"></textarea> -->
     <app-focused-search
       (textTyped)="onTextTyped($event, menuTrigger, inputMenuDropdown)"
+      [isMenuOpen]="isMenuOpen"
       (enterPressedEmit)="enterPressedInFocus($event, focusedSearchMenuTrigger)"
       [firstElement]="firstElement"
     ></app-focused-search>
@@ -155,6 +171,7 @@
   #menuTrigger="matMenuTrigger"
   class="triggerInput"
 />
+
 <mat-menu
   class="inputMenuDropdown"
   #inputMenuDropdown="matMenu"
@@ -164,7 +181,7 @@
   style="top: 400px"
   (click)="stopPropagation($event)"
 >
-  <div class="inputMenuContent">
+  <div class="inputMenuContent" id="filterComponent">
     <!-- SARVESH -->
     <div *ngIf="showDropdown" class="custom-dropdown">
       <div *ngFor="let option of options" class="dropdown-option">
@@ -174,7 +191,9 @@
           (click)="optionButtonClicked(option)"
         >
           <div *ngIf="event != '$pointer$'">
-            Search in &nbsp;<b> {{ option.name }}</b>
+            Search in &nbsp;<span style="font-weight: 700">
+              {{ option.name }}</span
+            >
           </div>
           <div *ngIf="event == '$pointer$'">{{ option.name }}</div>
         </button>

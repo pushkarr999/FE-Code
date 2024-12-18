@@ -5,6 +5,7 @@
     <!-- <app-loader style="margin: 50%" *ngIf="isLoading"></app-loader> -->
     <app-ui-builder
       [bgColor]="'#fff'"
+      *ngIf="genericGridsterPolicy['header']"
       [gridstackOptions]="gridstackHeaderOptions"
       [gridsterPolicy]="genericGridsterPolicy['header']"
       [gridKey]="'header'"
@@ -26,7 +27,7 @@
       [bgColor]="'#FFFFFF'"
       [tabContainer]="true"
       [gridsterPolicy]="genericGridsterPolicy['body']"
-      *ngIf="!isBodyLoading && genericGridsterPolicy['body']"
+      *ngIf="!isBodyLoading && isPolicyPresent(genericGridsterPolicy['body'])"
       [gridKey]="'genericBody'"
       [viewMap]="genericViewMap"
       [viewMapType]="viewMapType"

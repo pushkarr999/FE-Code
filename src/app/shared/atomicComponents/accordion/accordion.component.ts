@@ -548,7 +548,9 @@ export class AccordionComponent implements AfterViewInit {
                         element._id,
                         objectKeys,
                       );
-                      this.commonService.setCompleteViewMap(result.data);
+                      this.commonService.setCompleteViewMap(
+                        result.data[0].data,
+                      );
                       this.grid.removeWidget(widget);
                       if (element._id == objectKeys[objectKeys.length - 1]) {
                         if (this.element._id)

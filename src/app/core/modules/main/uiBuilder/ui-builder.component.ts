@@ -151,6 +151,7 @@ export class UiBuilderComponent {
   //element of ui-builder
   uiBuilderGrid: any;
 
+  developerMode: boolean = false;
   //stores the currentView
   currentView: string = '';
   constructor(
@@ -160,7 +161,7 @@ export class UiBuilderComponent {
     private snackBar: MatSnackBar,
     private renderer: Renderer2,
     private dialog: MatDialog,
-    private activatedRoute: ActivatedRoute
+    private activatedRoute: ActivatedRoute,
   ) {}
 
   field: FieldInterface = {
@@ -216,7 +217,7 @@ export class UiBuilderComponent {
           groupBy: string;
         }) => {
           this.keysWithOperators = keysWithOperators;
-        }
+        },
       );
 
     this.setGridStackOptions();
@@ -370,7 +371,7 @@ export class UiBuilderComponent {
         let element: any = document.getElementById(
           this.element && this.element.key
             ? (this.element.key as string)
-            : this.viewMapId
+            : this.viewMapId,
         );
         if (element) {
           //Mouse over/leave event
@@ -401,7 +402,8 @@ export class UiBuilderComponent {
           ((!!NAVBAR_FIELDS[obj.element.id] &&
             NAVBAR_FIELDS[obj.element.id] == true) ||
             (Array.isArray(NAVBAR_FIELDS[obj.element.id]) &&
-              NAVBAR_FIELDS[obj.element.id].includes(id))) &&
+              NAVBAR_FIELDS[obj.element.id].includes(id)) ||
+            obj.element.gridstackNode.el?.getAttribute('id') == 'navBarBody') &&
           view == 'navbar'
         ) {
           // Observe changes in the child elements of the host element
@@ -436,7 +438,7 @@ export class UiBuilderComponent {
               this.uiBuilderGrid = document.getElementById(
                 this.element && this.element.key
                   ? this.element.key
-                  : this.viewMapId
+                  : this.viewMapId,
               );
               newClassStyles = ALLOWED_PLACEHOLDER;
             }
@@ -457,7 +459,7 @@ export class UiBuilderComponent {
             const field = findFieldInPolicy(policy['body'], fieldId);
             let fieldView: FieldInterface = {};
             getBifurcatedDataFromField(field, {}, fieldView, {});
-            if (field?.fType == 12) {
+            if (field?.fType == 12 || field.type == 21) {
               let newClassStyles = '';
               // const newClassName = 'grid-stack-placeholder';
               newClassStyles = ALLOWED_PLACEHOLDER;
@@ -574,26 +576,26 @@ export class UiBuilderComponent {
                     showAPIStatus(
                       result.data || [{ isSuccess: true }],
                       'Deleted Successfully',
-                      'uibuilder'
-                    )
+                      'uibuilder',
+                    ),
                   );
                   // this.completeViewMap = this.commonService.getCompleteViewMap();
                   // this.getViewMap();
                   if (this.viewMap != undefined) {
                     removedFieldViewId = removeFromViewMap(
                       this.viewMap['body'],
-                      element.fieldviews_id
+                      element.fieldviews_id,
                     );
                     if (this.viewMap['header'] && !removedFieldViewId) {
                       removedFieldViewId = removeFromViewMap(
                         this.viewMap['header'],
-                        element.fieldviews_id
+                        element.fieldviews_id,
                       );
                     }
                     if (this.viewMap['footer'] && !removedFieldViewId) {
                       removedFieldViewId = removeFromViewMap(
                         this.viewMap['footer'],
-                        element.fieldviews_id
+                        element.fieldviews_id,
                       );
                     }
                   }
@@ -619,7 +621,10 @@ export class UiBuilderComponent {
                     // update viewMap
                     this.backendService.updateAPI(viewMapToBeUpdated).subscribe(
                       (result) => {
-                        this.commonService.setCompleteViewMap(result.data);
+                        console.log('!! response from updateAPI');
+                        this.commonService.setCompleteViewMap(
+                          result.data[0].data,
+                        );
                         // this.commonService.setUpdate(this.viewMap);
 
                         this.grid.removeWidget(widget);
@@ -636,25 +641,25 @@ export class UiBuilderComponent {
                           showAPIStatus(
                             result.data || [{ isSuccess: true }],
                             result.message || result.body.message,
-                            'Update'
-                          )
+                            'Update',
+                          ),
                         );
                       },
                       (error: any) => {
                         this.snackBar.openFromComponent(
                           ToasterComponent,
-                          showAPIStatus([], 'Error from Update', 'Update')
+                          showAPIStatus([], 'Error from Update', 'Update'),
                         );
-                      }
+                      },
                     );
                   }
                 },
                 (error: any) => {
                   this.snackBar.openFromComponent(
                     ToasterComponent,
-                    showAPIStatus([], error.error.message, 'uib')
+                    showAPIStatus([], error.error.message, 'uib'),
                   );
-                }
+                },
               );
             }
           });
@@ -689,7 +694,7 @@ export class UiBuilderComponent {
               this.gridsterPolicy[preSelectedElement.key] !== undefined;
 
             return isMatchingKey; // Return true or false based on the condition
-          })
+          }),
         )
         .subscribe((elementKey: GridTypeInterface) => {
           const preSelectedElement = this.commonService.getSelectedElementKey();
@@ -710,7 +715,7 @@ export class UiBuilderComponent {
               this.commonService.setSelectedElementKey(elementKey);
             }, 100);
             const element = document.getElementById(
-              elementKey.key + this.gridKey + 'ui'
+              elementKey.key + this.gridKey + 'ui',
             );
             this.commonService.setMagicModeLoaderListener(true);
             if (element !== undefined) {
@@ -732,7 +737,7 @@ export class UiBuilderComponent {
             this.gridsterPolicy[preSelectedElement.key] !== undefined
           ) {
             const element = document.getElementById(
-              preSelectedElement.key + this.gridKey + 'ui'
+              preSelectedElement.key + this.gridKey + 'ui',
             );
             if (element !== undefined && element !== null) {
               this.renderer.removeStyle(element, 'outline-offset');
@@ -748,7 +753,7 @@ export class UiBuilderComponent {
             this.gridsterPolicy[preSelectedElement.key] !== undefined
           ) {
             const element = document.getElementById(
-              preSelectedElement.key + this.gridKey + 'ui'
+              preSelectedElement.key + this.gridKey + 'ui',
             );
 
             if (element !== undefined && element !== null) {
@@ -765,7 +770,7 @@ export class UiBuilderComponent {
             this.gridsterPolicy[preSelectedElement.key] !== undefined
           ) {
             const element = document.getElementById(
-              preSelectedElement.key + this.gridKey + 'ui'
+              preSelectedElement.key + this.gridKey + 'ui',
             );
             this.commonService.handleSelect({
               field: this.gridsterPolicy[elementKey.key],
@@ -792,7 +797,7 @@ export class UiBuilderComponent {
             elementKey.key == 'addTab'
           ) {
             const element = document.getElementById(
-              preSelectedElement.key + this.gridKey + 'ui'
+              preSelectedElement.key + this.gridKey + 'ui',
             );
             setTimeout(() => {
               this.commonService.setSelectedElementKey({
@@ -846,7 +851,7 @@ export class UiBuilderComponent {
     let element = document.getElementById(
       this.element && this.element.key
         ? (this.element.key as string)
-        : this.viewMapId
+        : this.viewMapId,
     );
 
     if (element) {
@@ -905,18 +910,21 @@ export class UiBuilderComponent {
       this.grid.column(this.totalColumns, 'none');
 
       this.gridInitialized = true;
-      this.gridItems = this.grid.getGridItems().reduce((acc, item) => {
-        const gridItem = {
-          x: parseInt(item.getAttribute('gs-x') || '1'),
-          y: parseInt(item.getAttribute('gs-y') || '1'),
-          h: item.getAttribute('gs-h'),
-          id: item.getAttribute('gs-id'),
-          w: parseInt(item.getAttribute('gs-w') || '1'),
-          el: item,
-        };
-        if (gridItem.id) acc[gridItem.id] = gridItem;
-        return acc;
-      }, {} as { [key: string]: any });
+      this.gridItems = this.grid.getGridItems().reduce(
+        (acc, item) => {
+          const gridItem = {
+            x: parseInt(item.getAttribute('gs-x') || '1'),
+            y: parseInt(item.getAttribute('gs-y') || '1'),
+            h: item.getAttribute('gs-h'),
+            id: item.getAttribute('gs-id'),
+            w: parseInt(item.getAttribute('gs-w') || '1'),
+            el: item,
+          };
+          if (gridItem.id) acc[gridItem.id] = gridItem;
+          return acc;
+        },
+        {} as { [key: string]: any },
+      );
       // this.renderer.setStyle(
       //   element,
       //   'background-size',
@@ -930,6 +938,8 @@ export class UiBuilderComponent {
       // this.applyCustomColumnStyles(60);
     }
   }
+
+  elementHighlightFunction() {}
 
   handleAccordionToggle(event: any) {
     const { id, action } = event;
@@ -953,7 +963,7 @@ export class UiBuilderComponent {
     function updateYPositionsFirstLevel(
       policy: any,
       baseY: number,
-      deltaY: number
+      deltaY: number,
     ) {
       for (let key in policy) {
         if (policy[key]['1240'].layout.y > baseY) {
@@ -983,7 +993,7 @@ export class UiBuilderComponent {
         updateYPositionsFirstLevel(
           this.gridsterPolicy,
           targetItem['1240'].layout.y,
-          rowDifference
+          rowDifference,
         );
       } else if (action === 'close') {
         // Reset to 1 row and height
@@ -995,7 +1005,7 @@ export class UiBuilderComponent {
         updateYPositionsFirstLevel(
           this.gridsterPolicy,
           targetItem['1240'].layout.y,
-          -rowsToRemove
+          -rowsToRemove,
         );
       }
     }
@@ -1063,7 +1073,7 @@ export class UiBuilderComponent {
         (
           event: Event,
           previousWidget: GridStackNode,
-          newWidget: GridStackNode
+          newWidget: GridStackNode,
         ) => {
           let element: any;
 
@@ -1072,7 +1082,7 @@ export class UiBuilderComponent {
           element = document.getElementById(
             this.element && this.element.key
               ? (this.element.key as string)
-              : this.viewMapId
+              : this.viewMapId,
           );
 
           if (element) {
@@ -1099,7 +1109,7 @@ export class UiBuilderComponent {
 
           // this.commonService.setWidgetDropped(previousWidget.el);
           let contentElement = previousWidget.el?.querySelector(
-            '.grid-stack-content'
+            '.grid-stack-content',
           );
           let id: string = contentElement ? contentElement.id : '';
           let dropId = previousWidget.el?.id || '';
@@ -1149,7 +1159,7 @@ export class UiBuilderComponent {
               viewMapObj,
               { _id: fieldId },
               { fieldviews_id: fieldVIewId, _id: fieldVIewId },
-              'existingFields'
+              'existingFields',
             );
             // }
           }
@@ -1209,7 +1219,7 @@ export class UiBuilderComponent {
             }
           }
           this.commonService.setWidgetDropped(previousWidget.el);
-        }
+        },
       );
 
       this.grid.on('dragstart', (event, item) => {
@@ -1274,7 +1284,7 @@ export class UiBuilderComponent {
     inputId: string,
     dropId: string,
     previousWidget: GridStackNode,
-    newWidget: GridStackNode
+    newWidget: GridStackNode,
   ) {
     let data = [];
     let item: any = {};
@@ -1527,7 +1537,7 @@ export class UiBuilderComponent {
   createFieldsForTabAndTable(
     apiData: any,
     component: string,
-    droppedWidget: any
+    droppedWidget: any,
   ) {
     this.backendService.write(apiData).subscribe(
       (result: any) => {
@@ -1537,8 +1547,8 @@ export class UiBuilderComponent {
             showAPIStatus(
               result.data || [{ isSuccess: true }],
               result.message,
-              'Create'
-            )
+              'Create',
+            ),
           );
 
           if (component == 'tab') this.createFieldViewsForTab(result.data);
@@ -1548,13 +1558,13 @@ export class UiBuilderComponent {
           this.commonService.setMagicModeLoaderListener(false);
           this.snackBar.openFromComponent(
             ToasterComponent,
-            showAPIStatus([], 'Some error occured while creating field')
+            showAPIStatus([], 'Some error occured while creating field'),
           );
         }
       },
       (err) => {
         this.commonService.setMagicModeLoaderListener(false);
-      }
+      },
     );
   }
 
@@ -1637,7 +1647,7 @@ export class UiBuilderComponent {
           },
           (error) => {
             this.commonService.setMagicModeLoaderListener(false);
-          }
+          },
         );
       }
     }
@@ -1739,7 +1749,7 @@ export class UiBuilderComponent {
           },
           (error) => {
             this.commonService.setMagicModeLoaderListener(false);
-          }
+          },
         );
       }
     }
@@ -1764,11 +1774,11 @@ export class UiBuilderComponent {
 
       if (tableFieldId && checkBoxFieldId) {
         let tableFieldView = fieldViewData.filter(
-          (data: any) => data.data.fields_id == tableFieldId
+          (data: any) => data.data.fields_id == tableFieldId,
         );
 
         let checkBoxFieldView = fieldViewData.filter(
-          (data: any) => data.data.fields_id == checkBoxFieldId
+          (data: any) => data.data.fields_id == checkBoxFieldId,
         );
 
         //only allow if table is dropped on body for now
@@ -1834,17 +1844,17 @@ export class UiBuilderComponent {
                 showAPIStatus(
                   result.data || [{ isSuccess: true }],
                   result.message,
-                  'Update'
-                )
+                  'Update',
+                ),
               );
             },
             (err) => {
               this.commonService.setMagicModeLoaderListener(false);
               this.snackBar.openFromComponent(
                 ToasterComponent,
-                showAPIStatus([], err.error.message)
+                showAPIStatus([], err.error.message),
               );
-            }
+            },
           );
         }
       }
@@ -1856,10 +1866,10 @@ export class UiBuilderComponent {
     if (fieldViewData.length == 3 && fieldData.length == 3) {
       let tabField = fieldData.filter((data: any) => data.data.fType == 101);
       let singleTabField = fieldData.filter(
-        (data: any) => data.data.fType == 102
+        (data: any) => data.data.fType == 102,
       );
       let containerField = fieldData.filter(
-        (data: any) => data.data.fType == 104
+        (data: any) => data.data.fType == 104,
       );
       let tabFieldId = '';
       let singleTabFieldId = '';
@@ -1877,15 +1887,15 @@ export class UiBuilderComponent {
       }
       if (tabFieldId && singleTabFieldId && containerFieldId) {
         let tabFieldView = fieldViewData.filter(
-          (data: any) => data.data.fields_id == tabFieldId
+          (data: any) => data.data.fields_id == tabFieldId,
         );
 
         let singleTabFieldView = fieldViewData.filter(
-          (data: any) => data.data.fields_id == singleTabFieldId
+          (data: any) => data.data.fields_id == singleTabFieldId,
         );
 
         let containerFieldView = fieldViewData.filter(
-          (data: any) => data.data.fields_id == containerFieldId
+          (data: any) => data.data.fields_id == containerFieldId,
         );
 
         //only allow if tab is dropped on body for now
@@ -1959,17 +1969,17 @@ export class UiBuilderComponent {
                 showAPIStatus(
                   result.data || [{ isSuccess: true }],
                   result.message,
-                  'Update'
-                )
+                  'Update',
+                ),
               );
             },
             (err) => {
               this.commonService.setMagicModeLoaderListener(false);
               this.snackBar.openFromComponent(
                 ToasterComponent,
-                showAPIStatus([], err.error.message)
+                showAPIStatus([], err.error.message),
               );
-            }
+            },
           );
         }
       }
@@ -1988,7 +1998,7 @@ export class UiBuilderComponent {
       //     ...data,
       //   },
       // }
-      showAPIStatus([], message)
+      showAPIStatus([], message),
     );
   }
 
@@ -2016,30 +2026,33 @@ export class UiBuilderComponent {
           showAPIStatus(
             fieldViewResult.data || [{ isSuccess: true }],
             fieldViewResult.message || fieldViewResult.body.message,
-            'Update'
-          )
+            'Update',
+          ),
         );
       },
       (error: any) => {
         this.snackBar.openFromComponent(
           ToasterComponent,
-          showAPIStatus([], error.error.message)
+          showAPIStatus([], error.error.message),
         );
-      }
+      },
     );
   }
   uiChanged(changedItems: any) {
-    let allGridItems = this.grid.getGridItems().reduce((acc, item) => {
-      const gridItem = {
-        x: parseInt(item.getAttribute('gs-x') || '1'),
-        y: parseInt(item.getAttribute('gs-y') || '1'),
-        h: parseInt(item.getAttribute('gs-h') || '1'),
-        id: item.querySelector('.grid-stack-content')?.id.substring(0, 8),
-        w: parseInt(item.getAttribute('gs-w') || '1'),
-      };
-      if (gridItem.id) acc[gridItem.id] = gridItem;
-      return acc;
-    }, {} as { [key: string]: any });
+    let allGridItems = this.grid.getGridItems().reduce(
+      (acc, item) => {
+        const gridItem = {
+          x: parseInt(item.getAttribute('gs-x') || '1'),
+          y: parseInt(item.getAttribute('gs-y') || '1'),
+          h: parseInt(item.getAttribute('gs-h') || '1'),
+          id: item.querySelector('.grid-stack-content')?.id.substring(0, 8),
+          w: parseInt(item.getAttribute('gs-w') || '1'),
+        };
+        if (gridItem.id) acc[gridItem.id] = gridItem;
+        return acc;
+      },
+      {} as { [key: string]: any },
+    );
 
     let objectKeys = Object.keys(allGridItems).sort((a, b) => {
       const valueA = allGridItems[a].y;
@@ -2050,13 +2063,13 @@ export class UiBuilderComponent {
     //conditions for dropped element
     if (!!this.droppedElement) {
       objectKeys = objectKeys.filter(
-        (objKey) => objKey != this.droppedElement.id
+        (objKey) => objKey != this.droppedElement.id,
       );
       if (this.droppedElement.y === 0) {
         objectKeys.unshift(this.droppedElement.id);
       } else {
         const index = objectKeys.findIndex(
-          (objKey) => allGridItems[objKey].y == this.droppedElement.y
+          (objKey) => allGridItems[objKey].y == this.droppedElement.y,
         );
 
         if (index != -1 && index != objectKeys.length) {
@@ -2127,7 +2140,7 @@ export class UiBuilderComponent {
           if (
             (this.gridsterPolicy[objectKeys[ind]] &&
               !isNotPresent(
-                this.gridsterPolicy[objectKeys[ind]][1240].childs
+                this.gridsterPolicy[objectKeys[ind]][1240].childs,
               )) ||
             (this.gridsterPolicy[objectKeys[ind]] &&
               this.gridsterPolicy[objectKeys[ind]][1240].valRepresentation ==
@@ -2178,7 +2191,7 @@ export class UiBuilderComponent {
             flattenObj(this.gridsterPolicy[key]),
             fields,
             fieldViews,
-            extra
+            extra,
           );
           fieldViews = unflattenObject(fieldViews);
           if (fieldViews['1240'].layout !== undefined) {
@@ -2216,18 +2229,18 @@ export class UiBuilderComponent {
               ToasterComponent,
               showAPIStatus(
                 fieldViewResult.data || [{ isSuccess: true }],
-                fieldViewResult.message,
-                fieldViewResult.body.message
-              )
+                fieldViewResult?.message,
+                fieldViewResult?.body?.message,
+              ),
             );
           },
           (err: any) => {
             this.commonService.setMagicModeLoaderListener(false);
             this.snackBar.openFromComponent(
               ToasterComponent,
-              showAPIStatus([], err.err.message)
+              showAPIStatus([], err.err.message),
             );
-          }
+          },
         );
       }
     }
@@ -2284,7 +2297,7 @@ export class UiBuilderComponent {
             //parent tabs
             if (!!tabsPolicy.childs) {
               const childTabs = Object.keys(
-                tabsPolicy.childs as { [key: string]: FieldInterface }
+                tabsPolicy.childs as { [key: string]: FieldInterface },
               );
               if (childTabs.length > 0) {
                 const subtabPolicy = tabsPolicy.childs[childTabs[0]];
@@ -2384,7 +2397,7 @@ export class UiBuilderComponent {
     if (event != undefined && !this.isInsideTableCard) event.stopPropagation();
     const presetElement = this.commonService.getSelectedElementKey();
     const element = document.getElementById(
-      presetElement.key + presetElement.gridKey + 'ui'
+      presetElement.key + presetElement.gridKey + 'ui',
     );
     if (!!element) {
       this.renderer.setStyle(element, 'border', 'none');
@@ -2453,7 +2466,7 @@ export class UiBuilderComponent {
       !keysInPolicy.includes(
         droppedElement['1240'] != undefined
           ? droppedElement['1240'].field_id
-          : droppedElement.field_id
+          : droppedElement.field_id,
       )
     ) {
       droppedElement['1240'] = {
@@ -2474,7 +2487,7 @@ export class UiBuilderComponent {
   openNavDialog(
     fields: FieldInterface,
     fieldViews: FieldInterface,
-    dropId: any
+    dropId: any,
   ) {
     const dialogRef = this.dialog.open(NavBarModalComponent, {
       height: '620px',
@@ -2488,18 +2501,30 @@ export class UiBuilderComponent {
         let dbTypeVar = result.databaseType == 'application' ? 0 : 1;
         // let dbTypeVar=result.databaseType
         const userCredentials = this.commonService.getUserCredentials();
-        const data = {
-          orgs_id: userCredentials.orgId,
-          users_id: userCredentials.userId,
-          roles_id: userCredentials.roleId,
-          name: result.name,
-          key: result.key,
-          dbType: dbTypeVar,
-          collectionType: typeVar,
-          primaryKey: result.foreignKey,
-          // viewMapId: this.viewMapId.substring(0, 8),
-        };
-
+        let data = {};
+        if (isNotPresent(result.isExisting)) {
+          data = {
+            orgs_id: userCredentials.orgId,
+            users_id: userCredentials.userId,
+            roles_id: userCredentials.roleId,
+            name: result.name,
+            key: result.key,
+            dbType: dbTypeVar,
+            collectionType: typeVar,
+            primaryKey: result.foreignKey,
+            // viewMapId: this.viewMapId.substring(0, 8),
+          };
+          // this.commonService.setMagicModeLoaderListener(true);
+        } else if (!isNotPresent(result.isExisting)) {
+          data = {
+            orgs_id: userCredentials.orgId,
+            users_id: userCredentials.userId,
+            roles_id: userCredentials.roleId,
+            name: result.name,
+            key: result.key,
+            source: result.source,
+          };
+        }
         this.commonService.setMagicModeLoaderListener(true);
         this.createSchema(data, fieldViews);
         // this.createFields(fields, fieldViews);
@@ -2510,7 +2535,7 @@ export class UiBuilderComponent {
   throwError(message: string) {
     this.snackBar.openFromComponent(
       ToasterComponent,
-      showAPIStatus([], message)
+      showAPIStatus([], message),
     );
   }
 
@@ -2537,8 +2562,8 @@ export class UiBuilderComponent {
           showAPIStatus(
             result.data || [{ isSuccess: true }],
             result.message || result.body.message,
-            'write'
-          )
+            'write',
+          ),
         );
         this.createFieldViews(fieldViews, result.data[0].data);
       },
@@ -2546,9 +2571,9 @@ export class UiBuilderComponent {
         this.commonService.setMagicModeLoaderListener(false);
         this.snackBar.openFromComponent(
           ToasterComponent,
-          showAPIStatus([], error.error.message, 'write')
+          showAPIStatus([], error.error.message, 'write'),
         );
-      }
+      },
     );
   }
 
@@ -2574,9 +2599,19 @@ export class UiBuilderComponent {
           showAPIStatus(
             result.data || [{ isSuccess: true }],
             result.message || result.body.message,
-            'create'
-          )
+            'create',
+          ),
         );
+        if (this.magicModeEnabled) {
+          if (result.result.modal._id)
+            setTimeout(() => {
+              this.commonService.setSelectedElement({
+                key: result.result.modal._id,
+                grid: GRID_TYPES[0],
+                gridKey: this.gridKey,
+              });
+            }, 4000);
+        }
         // let fields_id=result.result.modal[0]._id;
         // fieldViews={...fieldViews,fields_id: fields_id}
         let modalField = {};
@@ -2584,27 +2619,47 @@ export class UiBuilderComponent {
         if (!collectionKey.endsWith('s')) {
           collectionKey = collectionKey + 's';
         }
-        result.result.modal.forEach((modal: FieldInterface) => {
-          if (modal.key == collectionKey) {
-            modalField = modal;
-          }
-        });
+        if (Array.isArray(result.result.modal)) {
+          result?.result?.modal?.forEach((modal: FieldInterface) => {
+            console.log('modalField: ', data, modal);
 
-        this.createFieldViews(fieldViews, modalField);
+            if (modal.key == collectionKey) {
+              modalField = modal;
+            }
+          });
+        } else if (
+          result.result.modal &&
+          result.result.modal.key === collectionKey
+        ) {
+          // If modal is a single object
+          console.log('modalField: ', data, result.result.modal);
+          modalField = result.result.modal;
+        }
+        console.log('modalField: ', modalField);
+
+        this.createFieldViews(fieldViews, modalField, data);
       },
       (error) => {
         this.commonService.setMagicModeLoaderListener(false);
         this.snackBar.openFromComponent(
           ToasterComponent,
-          showAPIStatus([], error.error.message, 'write')
+          showAPIStatus([], error.error.message, 'write'),
         );
-      }
+      },
     );
   }
   // This creates field views on drag and drop of existing fields
   createExistingFieldViews(itemComponent: any, item: any) {
     let fieldId: string = item._id;
     let fieldKey: string = item.key;
+    let navbarFields = this.commonService.getNavbarFields();
+    let id: any;
+    for (const obj in navbarFields) {
+      if (item?.['relation.source'] == obj) {
+        id = navbarFields[obj];
+      }
+    }
+    console.log('logging navbarfields', item, id, navbarFields);
 
     //! CAN BE OPTIMIZED
     let fieldViews: FieldInterface = {
@@ -2618,6 +2673,23 @@ export class UiBuilderComponent {
         theme: {
           // 'font-size': '12px !important',
           'font-weight': '400',
+        },
+      },
+      cta: {
+        click: {
+          type: 1,
+          detail: {
+            url: '',
+            view: 'list',
+            data: {
+              params: {
+                collection: {
+                  key: item?.['relation.source'],
+                  _id: id,
+                },
+              },
+            },
+          },
         },
       },
     };
@@ -2664,21 +2736,25 @@ export class UiBuilderComponent {
           showAPIStatus(
             result.data || [{ isSuccess: true }],
             result.message || result.body.message,
-            'write'
-          )
+            'write',
+          ),
         );
       },
       (error) => {
         this.snackBar.openFromComponent(
           ToasterComponent,
-          showAPIStatus([], error.error.message, 'write')
+          showAPIStatus([], error.error.message, 'write'),
         );
-      }
+      },
     );
   }
 
   // This creates field views on drag and drop of new fields
-  createFieldViews(fieldViews: FieldInterface, field: FieldInterface) {
+  createFieldViews(
+    fieldViews: FieldInterface,
+    field: FieldInterface,
+    existingdata?: any,
+  ) {
     let fieldId: string = field._id || '';
     let fieldKey: string = field.key || '';
 
@@ -2717,6 +2793,31 @@ export class UiBuilderComponent {
           },
         },
       };
+    } else if (field.fType == 21 && existingdata) {
+      let widgetField = this.commonService.getNavbarFields();
+      let id: any;
+      for (const obj in widgetField) {
+        if (existingdata.source == obj) {
+          id = widgetField[obj];
+        }
+      }
+      data.data[0].view = {
+        ...data.data[0].view,
+        cta: {
+          click: {
+            type: 1,
+            detail: {
+              url: '',
+              view: 'list',
+              data: {
+                params: {
+                  collection: { _id: id, key: existingdata.source },
+                },
+              },
+            },
+          },
+        },
+      };
     }
 
     this.backendService.write(data).subscribe(
@@ -2747,17 +2848,17 @@ export class UiBuilderComponent {
           showAPIStatus(
             result.data || [{ isSuccess: true }],
             result.message || result.body.message,
-            'write'
-          )
+            'write',
+          ),
         );
       },
       (error) => {
         this.commonService.setMagicModeLoaderListener(false);
         this.snackBar.openFromComponent(
           ToasterComponent,
-          showAPIStatus([], error.error.message, 'write')
+          showAPIStatus([], error.error.message, 'write'),
         );
-      }
+      },
     );
   }
 
@@ -2766,7 +2867,7 @@ export class UiBuilderComponent {
     obj: any,
     field: FieldInterface,
     fieldView: FieldInterface,
-    action?: string
+    action?: string,
   ) {
     let id: string = field._id || '';
 
@@ -2831,17 +2932,17 @@ export class UiBuilderComponent {
           showAPIStatus(
             result.data || [{ isSuccess: true }],
             result.message,
-            'Update'
-          )
+            'Update',
+          ),
         );
       },
       (error) => {
         this.commonService.setMagicModeLoaderListener(false);
         this.snackBar.openFromComponent(
           ToasterComponent,
-          showAPIStatus([], error.error.message)
+          showAPIStatus([], error.error.message),
         );
-      }
+      },
     );
 
     let newField = {
@@ -2887,7 +2988,7 @@ export class UiBuilderComponent {
           flattenObj(this.gridsterPolicy[key]),
           fields,
           fieldViews,
-          extra
+          extra,
         );
         fieldViews = unflattenObject(fieldViews);
 
@@ -2927,17 +3028,17 @@ export class UiBuilderComponent {
             showAPIStatus(
               fieldViewResult.data || [{ isSuccess: true }],
               fieldViewResult.message || fieldViewResult.body.message,
-              'Update'
-            )
+              'Update',
+            ),
           );
           this.commonService.changePage(0);
         },
         (error: any) => {
           this.snackBar.openFromComponent(
             ToasterComponent,
-            showAPIStatus([], '')
+            showAPIStatus([], ''),
           );
-        }
+        },
       );
     }
   }
@@ -2960,7 +3061,7 @@ export class UiBuilderComponent {
               docEl,
               'height',
               `${tabHeight}px`,
-              RendererStyleFlags2.Important
+              RendererStyleFlags2.Important,
             );
           }
         }
@@ -2971,15 +3072,15 @@ export class UiBuilderComponent {
         if (!!telement.childs) {
           const childKey = Object.keys(telement.childs);
           if (childKey.length == 1) {
-            const containerRow = telement.childs[childKey[0]][1240].layout.rows;
-
+            const containerRow =
+              telement.childs[childKey[0]][1240]?.layout?.rows;
             const tabHeight = containerRow * 16; //16 is cell height of gridstack
 
             this.renderer.setStyle(
               docEl,
               'height',
               `${tabHeight}px`,
-              RendererStyleFlags2.Important
+              RendererStyleFlags2.Important,
             );
           }
         }
@@ -3014,11 +3115,21 @@ export class UiBuilderComponent {
         key: data.key,
         _id: data._id,
         field_id: data._id,
+        'relation.source': data?.['relation.source']?.key,
       };
 
       this.onEmptyCell(item, layout, '15', 'existingField');
       // this.onEmptyCellTable(item, layout);
       // this.fieldDropped = true;
     }
+  }
+
+  //tooltip for developer mode
+  getTooltipContent(column: any): string {
+    return `
+      ${column.key},
+      ${column.value.fieldviews_id},
+      ${this.viewMapId.substring(0, 8)}
+    `;
   }
 }

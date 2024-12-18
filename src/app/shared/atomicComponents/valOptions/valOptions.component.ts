@@ -29,7 +29,7 @@ export class ValOptionsComponent implements OnInit, AfterViewInit {
     private router: Router,
     @Inject(MAT_DIALOG_DATA) public elementData: any,
     public dialogRef: MatDialogRef<ValOptionsComponent>,
-    private commonService: CommonService
+    private commonService: CommonService,
   ) {}
 
   labels: { id: number; label: string; key: string; edit: boolean }[] = [];
@@ -502,7 +502,7 @@ export class ValOptionsComponent implements OnInit, AfterViewInit {
   drop(
     event: CdkDragDrop<
       { id: number; label: string; key: string; edit: boolean }[]
-    >
+    >,
   ) {
     moveItemInArray(this.labels, event.previousIndex, event.currentIndex);
   }

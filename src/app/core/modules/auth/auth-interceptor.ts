@@ -20,12 +20,12 @@ export class AuthInterceptorService implements HttpInterceptor {
   constructor(
     private authService: BackendService,
     private commonService: CommonService,
-    private router: Router
+    private router: Router,
   ) {}
 
   intercept(
     req: HttpRequest<any>,
-    next: HttpHandler
+    next: HttpHandler,
   ): Observable<HttpEvent<any>> {
     return next.handle(req).pipe(
       catchError((error: HttpErrorResponse) => {
@@ -45,7 +45,7 @@ export class AuthInterceptorService implements HttpInterceptor {
               switchMap((newToken) => {
                 // Clone the original request and add the new token
                 const accessToken = newToken.headers.get(
-                  'access-token'
+                  'access-token',
                 ) as string;
                 let headers: HttpHeaders = new HttpHeaders();
                 headers = headers.append('Content-Type', 'application/json');
@@ -69,7 +69,7 @@ export class AuthInterceptorService implements HttpInterceptor {
                 sessionStorage.clear();
                 this.router.navigate(['/login']);
                 return throwError(err);
-              })
+              }),
             );
           } else {
             // If the error is not a 401, just pass it along
@@ -79,7 +79,7 @@ export class AuthInterceptorService implements HttpInterceptor {
           // If the error is not a 401, just pass it along
           return throwError(error);
         }
-      })
+      }),
     );
   }
 }

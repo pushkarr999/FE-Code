@@ -102,7 +102,7 @@ export class WidgetRendererComponent implements AfterViewInit, OnDestroy {
     private commonService: CommonService,
     private renderer: Renderer2,
     private _backendService: BackendService,
-    private snackBar: MatSnackBar
+    private snackBar: MatSnackBar,
   ) {}
   getObjectValues(obj: any): any[] {
     // return policy as array
@@ -204,7 +204,7 @@ export class WidgetRendererComponent implements AfterViewInit, OnDestroy {
   reverseParseInputString(parsedArray: string[][]): string {
     // Step 1: Combine the elements of each sub-array into a single string with spaces
     const combinedStrings = parsedArray.map((innerArray) =>
-      innerArray.join(' ')
+      innerArray.join(' '),
     );
 
     // Step 2: Add single quotes around each combined string
@@ -244,7 +244,7 @@ export class WidgetRendererComponent implements AfterViewInit, OnDestroy {
   }
   setBodyHeight() {
     const bodyElement = document.getElementById(
-      this.policy._id + 'rendererBody'
+      this.policy._id + 'rendererBody',
     ) as HTMLElement;
 
     const bodyHeight = bodyElement.clientHeight;
@@ -261,10 +261,10 @@ export class WidgetRendererComponent implements AfterViewInit, OnDestroy {
       this.element.body,
       '1240',
       7,
-      []
+      [],
     )[0];
     const allWidgetData = structuredClone(
-      this.commonService.getWidgetInformation()
+      this.commonService.getWidgetInformation(),
     );
 
     this.widgetInformation = allWidgetData.find((widget: any) => {
@@ -328,7 +328,7 @@ export class WidgetRendererComponent implements AfterViewInit, OnDestroy {
         }
       });
     this.editMode = this.commonService.getCanvasState(
-      this.policy.key as string
+      this.policy.key as string,
     );
   }
   ngOnDestroy(): void {
@@ -359,26 +359,22 @@ export class WidgetRendererComponent implements AfterViewInit, OnDestroy {
       ?.map((item: any) => `'${item}'`)
       .join(',')}]`;
     //!THESE KEYS ARE SUPPOSEDLY HARDCODED IN BACKEND AS WELL THAT IS WHY HARDCODING ON FRONTEND TOO
-    readData.fields[
-      'query'
-    ] = `parameters in ${parameter} and resourceId in ${resourceId} and source eq '${matchingWidget?.source}' `;
+    readData.fields['query'] =
+      `parameters in ${parameter} and resourceId in ${resourceId} and source eq '${matchingWidget?.source}' `;
     if (!isNotPresent(matchingWidget.timeRange)) {
       if (matchingWidget.timeRange[0] == 0) {
-        readData.fields[
-          'query'
-        ] += ` and timeRange in [${matchingWidget?.timeRange}]`;
+        readData.fields['query'] +=
+          ` and timeRange in [${matchingWidget?.timeRange}]`;
       } else {
-        readData.fields[
-          'query'
-        ] += ` and timeRange in [${matchingWidget.timeRange[0]}, '${matchingWidget.timeRange[1]}', ${matchingWidget.timeRange[2]}]`;
+        readData.fields['query'] +=
+          ` and timeRange in [${matchingWidget.timeRange[0]}, '${matchingWidget.timeRange[1]}', ${matchingWidget.timeRange[2]}]`;
       }
       // readData.fields['query'] +=
       //   ` and timeRange in [1, P_1_D_X, null]`;
     }
     if (!isNotPresent(matchingWidget?.mathOperation)) {
-      readData.fields[
-        'query'
-      ] += ` and mathOperation eq '${matchingWidget?.mathOperation}'`;
+      readData.fields['query'] +=
+        ` and mathOperation eq '${matchingWidget?.mathOperation}'`;
     }
     const currentDate = new Date();
     const timeZoneOffset = currentDate.getTimezoneOffset();
@@ -401,7 +397,7 @@ export class WidgetRendererComponent implements AfterViewInit, OnDestroy {
           this.isLoading = false;
           this.isError = true;
           this.commonService.setWidgetOptions({}, this.widgetId);
-        }
+        },
       );
     }
   }
@@ -423,7 +419,7 @@ export class WidgetRendererComponent implements AfterViewInit, OnDestroy {
         this.isLoading = false;
         this.isError = true;
         this.commonService.setWidgetOptions({}, this.widgetId);
-      }
+      },
     );
   }
   periodicCall(data: any, periodicInterval: number) {
@@ -439,7 +435,7 @@ export class WidgetRendererComponent implements AfterViewInit, OnDestroy {
     }
     // console.log('$$ output of second read', read.body.result.data);
     this.widgetData = structuredClone(
-      read.body.result.data[matchingWidget['widgetField']['key']]
+      read.body.result.data[matchingWidget['widgetField']['key']],
     );
     // console.log('$widgetDATA ', this.widgetData);
     if (
@@ -449,7 +445,7 @@ export class WidgetRendererComponent implements AfterViewInit, OnDestroy {
     ) {
       this.widgetData.theme.area = this.adjustCardLayout(
         this.widgetData?.theme?.area,
-        this.widgetData?.series?.data?.length
+        this.widgetData?.series?.data?.length,
       );
     }
     this.commonService.setWidgetOptions(this.widgetData, this.widgetId);
@@ -475,20 +471,20 @@ export class WidgetRendererComponent implements AfterViewInit, OnDestroy {
   renderOptions() {
     const headerElement = document.getElementById(this.policy._id + 'header');
     const bodyElement = document.getElementById(
-      this.policy._id + 'rendererBody'
+      this.policy._id + 'rendererBody',
     );
     if (this.widgetData?.theme?.cardBodyColor) {
       this.renderer.setStyle(
         bodyElement,
         'background',
-        `${this.widgetData.theme.cardBodyColor}`
+        `${this.widgetData.theme.cardBodyColor}`,
       );
     }
     if (this.widgetData?.theme?.cardHeaderColor) {
       this.renderer.setStyle(
         headerElement,
         'background',
-        `${this.widgetData.theme.cardHeaderColor}`
+        `${this.widgetData.theme.cardHeaderColor}`,
       );
     }
     this.isLoading = false;
@@ -571,8 +567,8 @@ export class WidgetRendererComponent implements AfterViewInit, OnDestroy {
           showAPIStatus(
             result.data || [{ isSuccess: true }],
             result.message,
-            'Update'
-          )
+            'Update',
+          ),
         );
       },
       (error) => {
@@ -594,9 +590,9 @@ export class WidgetRendererComponent implements AfterViewInit, OnDestroy {
         }
         this.snackBar.openFromComponent(
           ToasterComponent,
-          showAPIStatus([], 'An error occured', 'Update')
+          showAPIStatus([], 'An error occured', 'Update'),
         );
-      }
+      },
     );
   }
 
@@ -607,7 +603,7 @@ export class WidgetRendererComponent implements AfterViewInit, OnDestroy {
           if (entry.isIntersecting) {
             setTimeout(() => {
               const options = this.commonService.getWidgetOptions(
-                this.widgetId
+                this.widgetId,
               );
               if (this.widgetInformation.builderType === 2) {
                 this.isCard = true;
@@ -642,7 +638,7 @@ export class WidgetRendererComponent implements AfterViewInit, OnDestroy {
       {
         root: null, // Observe within the viewport
         threshold: 0.5, // Trigger if 10% of the element is visible
-      }
+      },
     );
 
     this.observer.observe(this.widgetElement.nativeElement);
@@ -657,7 +653,7 @@ export class WidgetRendererComponent implements AfterViewInit, OnDestroy {
 
     this.commonService.setCanvasState(
       this.policy.key as string,
-      element.fValue
+      element.fValue,
     );
   }
 
@@ -795,8 +791,8 @@ export class WidgetRendererComponent implements AfterViewInit, OnDestroy {
         (
           event: Event,
           previousWidget: GridStackNode,
-          newWidget: GridStackNode
-        ) => {}
+          newWidget: GridStackNode,
+        ) => {},
       );
       this.gridHeader.on(
         'dragstart',
@@ -817,7 +813,7 @@ export class WidgetRendererComponent implements AfterViewInit, OnDestroy {
 
           this.dynamicallyAddedStyle = styleElement;
           // this.commonService.setWidgetDragStart(event, el);
-        }
+        },
       );
       this.gridHeader.on(
         'dragstop',
@@ -830,7 +826,7 @@ export class WidgetRendererComponent implements AfterViewInit, OnDestroy {
           //   this.dynamicallyAddedStyle = null; // Reset reference
           //   console.log('removed reorder placeholder');
           // }
-        }
+        },
       );
     }
   }
@@ -863,8 +859,8 @@ export class WidgetRendererComponent implements AfterViewInit, OnDestroy {
         (
           event: Event,
           previousWidget: GridStackNode,
-          newWidget: GridStackNode
-        ) => {}
+          newWidget: GridStackNode,
+        ) => {},
       );
       this.gridBody.on('dragstart', (event: Event, el: GridItemHTMLElement) => {
         console.log('entered grid dragstart', event, el);
@@ -913,7 +909,7 @@ export class WidgetRendererComponent implements AfterViewInit, OnDestroy {
   calculateHeight(heightPercentage: number, id: string): number {
     // Get the body element which has the chart/widget
     const bodyElement = document.getElementById(
-      this.policy._id + 'rendererBody'
+      this.policy._id + 'rendererBody',
     );
     // const headerElement =document.getElementById(this.policy._id + 'header')
     // Get the widget element whose height has to be fixed.

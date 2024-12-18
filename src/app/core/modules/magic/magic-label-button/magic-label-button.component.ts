@@ -26,10 +26,13 @@ export class MagicLabelButtonComponent implements OnInit, OnDestroy {
 
   constructor(
     private dialog: MatDialog,
-    private commonService: CommonService
+    private commonService: CommonService,
   ) {}
 
   ngOnInit(): void {
+    if (this.selectedElement == undefined) {
+      this.selectedElement = this.element;
+    }
     this.valOptions = structuredClone(this.selectedElement.valueOptions || []);
   }
   ngOnChanges(changes: SimpleChanges) {
@@ -77,7 +80,7 @@ export class MagicLabelButtonComponent implements OnInit, OnDestroy {
                   label: item.label,
                   key: item.key,
                 };
-              }
+              },
             );
             // this.selectedElement.valueOptions = updatedArray;
             this.element.fValue = updatedArray;

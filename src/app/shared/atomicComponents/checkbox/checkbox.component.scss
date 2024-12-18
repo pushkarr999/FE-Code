@@ -3,13 +3,19 @@
   // align-items: center;
   flex-direction: column;
   // padding: 20px;
+  font-size: 12px;
+  color: #6c757d;
+  font-family: Poppins;
 }
 input[type="checkbox"]:disabled {
   pointer-events: none; /* Prevent the checkbox from blocking clicks */
 }
 .labelAndIcon {
   display: flex;
-  min-width: 20ch;
+  min-width: 198px;
+  font-size: inherit;
+  font-family: inherit;
+  color: inherit;
 }
 .checkboxLabel {
   // padding-bottom: 0.25rem;
@@ -32,7 +38,7 @@ input {
 }
 
 .disabled {
-  cursor: not-allowed !important;
+  // cursor: not-allowed !important;
   border-color: #dee2e6 !important;
 }
 /* Styling the checkbox container */
@@ -98,8 +104,9 @@ input {
 
 .Label {
   // position: fixed;
-  font-size: 0.75rem;
-  color: #6c757d;
+  font-size: inherit;
+  color: inherit;
+  font-family: inherit;
   margin-right: 4px;
   white-space: nowrap;
   text-overflow: ellipsis;
@@ -113,6 +120,9 @@ input {
   // max-width: 23ch;
   // justify-content: space-between;
   align-items: center;
+  color: #6c757d;
+  font-family: Poppins;
+  font-size: 12px;
 }
 
 .captions {
@@ -121,9 +131,12 @@ input {
   white-space: nowrap;
   overflow: hidden;
   max-width: 19ch;
+  color: inherit;
+  font-family: inherit;
 }
 
 .checkboxAndCaption {
   display: flex;
   align-items: center;
+  color: inherit;
 }

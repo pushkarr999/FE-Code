@@ -28,7 +28,7 @@ export class SeeMoreModalComponent {
     private commonService: CommonService,
     public dialogRef: MatDialogRef<SeeMoreModalComponent>,
     private activatedRoute: ActivatedRoute,
-    @Inject(MAT_DIALOG_DATA) public data: any
+    @Inject(MAT_DIALOG_DATA) public data: any,
   ) {}
 
   displayedColumns: string[] = ['check'];
@@ -300,7 +300,7 @@ export class SeeMoreModalComponent {
         if (this.shouldCallApi <= this.activepage) {
           this.dataSource = this.dataSource.slice(
             skipForSelection,
-            falseItems.length + this.fValueCount
+            falseItems.length + this.fValueCount,
           );
         }
       } else if (this.data.fType == 4) {
@@ -336,7 +336,7 @@ export class SeeMoreModalComponent {
         if (this.shouldCallApi <= this.activepage) {
           this.dataSource = this.dataSource.slice(
             skipForSelection,
-            falseItems.length + this.fValueCount
+            falseItems.length + this.fValueCount,
           );
         }
       }
@@ -352,7 +352,7 @@ export class SeeMoreModalComponent {
         //as datasource contains skipped items, adding all values back from valueoptions
         this.dataSource = Object.keys(this.data.fValueMap).map((key) => {
           const existingCheckData = this.dataSource.find(
-            (item: any) => item._id == key
+            (item: any) => item._id == key,
           );
           return {
             _id: key,
@@ -362,7 +362,7 @@ export class SeeMoreModalComponent {
         });
         //search results
         this.dataSource = this.dataSource.filter((item: any) =>
-          item.name.toLowerCase().includes(this.searchText.toLowerCase())
+          item.name.toLowerCase().includes(this.searchText.toLowerCase()),
         );
 
         this.page_element = {
@@ -374,7 +374,7 @@ export class SeeMoreModalComponent {
         //adding limit and skip for search results
         this.dataSource = this.dataSource.slice(
           skipForSelection,
-          skipForSelection + this.itemsPerpage
+          skipForSelection + this.itemsPerpage,
         );
         this.dataSource = this.dataSource.slice(0, this.itemsPerpage);
       } else {
@@ -479,12 +479,12 @@ export class SeeMoreModalComponent {
             this.data.apiInput.fields.listTable.query += ` and _id nin [${this.data?.fValue.map(
               (id: any) => {
                 return `'${id}'`;
-              }
+              },
             )}] `;
         } else {
           this.dataSource = Object.entries(this.data.fValueMap)
             .filter(([key, value]) =>
-              this.data.fValue.some((fValueObj: any) => fValueObj._id == key)
+              this.data.fValue.some((fValueObj: any) => fValueObj._id == key),
             )
             .map(([key, value]) => ({
               _id: key, // You can keep `key` as a string or convert it if needed
@@ -511,7 +511,7 @@ export class SeeMoreModalComponent {
             this.data.apiInput.fields.listTable.query += ` and _id nin [${this.data?.fValue.map(
               (item: any) => {
                 return `'${item._id}'`;
-              }
+              },
             )}] `;
         }
 
@@ -537,7 +537,7 @@ export class SeeMoreModalComponent {
           this.itemsPerpage;
         this.dataSource = this.dataSource.slice(
           skipForSelectedItems,
-          skipForSelectedItems + this.itemsPerpage
+          skipForSelectedItems + this.itemsPerpage,
         );
 
         //limiting selected items to itemsPerPage
@@ -557,10 +557,10 @@ export class SeeMoreModalComponent {
       //filtering datasource for selected items based on search text
       if (this.searchText && this.searchText.length > 0) {
         this.dataSource = this.dataSource.filter((item: any) =>
-          item.name.toLowerCase().includes(this.searchText.toLowerCase())
+          item.name.toLowerCase().includes(this.searchText.toLowerCase()),
         );
         this.selectedCountAfterSearch = this.dataSource.filter(
-          (item: any) => item.check == true
+          (item: any) => item.check == true,
         ).length;
       }
 
@@ -575,10 +575,7 @@ export class SeeMoreModalComponent {
     ) {
       // this.data.apiInput.fields.listTable.query += ' and state eq 0 '
       if (this.shouldCallApi == this.activepage) {
-        this.data.apiInput.fields.listTable.limit = `listTable limit ${
-          this.seeMoreApiLimit +
-          (this.fValueCount - +this.selectedCountAfterSearch)
-        }`;
+        this.data.apiInput.fields.listTable.limit = `listTable limit ${this.seeMoreApiLimit + (this.fValueCount - +this.selectedCountAfterSearch)}`;
       } else {
         this.data.apiInput.fields.listTable.limit = `listTable limit ${this.itemsPerpage}`;
       }
@@ -586,17 +583,12 @@ export class SeeMoreModalComponent {
         (this.activepage > 0 ? this.activepage - 1 : this.activepage) *
         this.itemsPerpage;
       // this.data.apiInput.fields.listTable.skip = `listTable skip ${ skip > 0 ? skip - this.selectedCountAfterSearch : skip }` //- this.fValueCount
-      this.data.apiInput.fields.listTable.skip = `listTable skip ${
-        this.shouldCallApi < this.activepage
-          ? skip - this.selectedCountAfterSearch
-          : 0
-      }`;
+      this.data.apiInput.fields.listTable.skip = `listTable skip ${this.shouldCallApi < this.activepage ? skip - this.selectedCountAfterSearch : 0}`;
 
       if (this.searchText && this.searchText.length > 0) {
         // this.dataSource = []
-        this.data.apiInput.fields.listTable[
-          'search'
-        ] = `name regex '${this.searchText}'`;
+        this.data.apiInput.fields.listTable['search'] =
+          `name regex '${this.searchText}'`;
 
         //resetting active page to 1 and removing skip from api input
         // this.activepage = 1
@@ -676,7 +668,7 @@ export class SeeMoreModalComponent {
           //check for selected items and set check true if present
           this.calculateCheckboxValue();
         },
-        (error: any) => {}
+        (error: any) => {},
       );
     } else {
     }
@@ -715,7 +707,7 @@ export class SeeMoreModalComponent {
     else if (this.isMultiple) {
       if (element['check']) {
         const index = this.selectedItems.findIndex(
-          (option) => option._id == element._id
+          (option) => option._id == element._id,
         );
         if (index !== -1) {
           // Remove the element at that index
@@ -808,7 +800,7 @@ export class SeeMoreModalComponent {
 
   calculateCheckboxValue() {
     const selectedIds = new Set(
-      this.selectedItems.map((itemB: any) => itemB._id)
+      this.selectedItems.map((itemB: any) => itemB._id),
     );
     this.dataSource = this.dataSource.map((itemA: any) => ({
       ...itemA,

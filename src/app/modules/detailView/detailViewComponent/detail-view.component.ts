@@ -57,6 +57,7 @@ import {
   fieldValidationAccordingToValueType,
   mapViewMaps,
   applyAffectedv2,
+  getKeysFromObject,
 } from 'src/app/utilities/helpers';
 import FieldInterface from 'src/app/utilities/interfaces/field.interface';
 import ViewMapInterface, {
@@ -209,11 +210,18 @@ export class DetailViewComponent implements OnInit, OnDestroy {
   viewMapDataArray: any = [];
   applyAffecteeSubscription!: Subscription;
   reCalculateContainerLayoutSubscription!: Subscription;
+  viewMapMode: boolean = false;
+  developerMode: boolean = false;
+  viewMapModeSubscription!: Subscription;
+  developerModeSubscription!: Subscription;
+  typeId: string = '';
+  viewMapRecordSubscription!: Subscription;
+
   sendMsg() {
     this.socketService.sendMessage(
       this.resourceId,
       this.resourceId,
-      this.socketConnected
+      this.socketConnected,
     );
   }
   ngOnInit(): void {
@@ -236,19 +244,62 @@ export class DetailViewComponent implements OnInit, OnDestroy {
     this.pageListener = this.commonService
       .getPageListener()
       .pipe(
-        filter((element: any) => element == 0) // Filter only if detail page change is called
+        filter((element: any) => element == 0 || typeof element == 'object'), // Filter only if detail page change is called
       )
       .subscribe((data) => {
-        this.viewMap = this.commonService.getViewDetails().viewMap;
-        this.viewMapId = this.commonService.getViewDetails().viewMapId;
-        // this.getViewMap(this.viewMapType);
-        if (this.viewMapTypes.length > 0) {
-          this.getViewMap(this.viewMapTypes[0]._id, true, false);
-          if (this.viewMapTypes[1] !== undefined) {
-            this.getViewMap(this.viewMapTypes[1]._id, false, false);
+        //re-render condition
+        if (data == 0) {
+          this.viewMap = this.commonService.getViewDetails().viewMap;
+          this.viewMapId = this.commonService.getViewDetails().viewMapId;
+          console.log('get page listener ', data, this.viewMapTypes);
+          // this.getViewMap(this.viewMapType);
+          const viewMapModeEnabled = this.commonService.getViewMapMode();
+
+          if (this.viewMapTypes.length > 0 && !viewMapModeEnabled) {
+            this.getViewMap(this.viewMapTypes[0]._id, true, false);
+            if (this.viewMapTypes[1] !== undefined) {
+              this.getViewMap(this.viewMapTypes[1]._id, false, false);
+            }
+          } else if (viewMapModeEnabled) {
+            console.log('$viewMapModeEnabled');
+            const isGeneric = this.typeId == '00000000';
+            this.getViewMap(this.typeId, isGeneric);
+          }
+        } else {
+          //tab lazy loading get call
+          if (data.tabKey && data.viewMapId && data.tabContainerId) {
+            let viewMap: any = {};
+            let isGeneric = false;
+            if (
+              this.entireTypeViewMap &&
+              this.entireTypeViewMap._id == data.viewMapId
+            ) {
+              viewMap = structuredClone(this.entireTypeViewMap);
+            } else if (
+              this.entireCommonViewMap &&
+              this.entireCommonViewMap._id == data.viewMapId
+            ) {
+              viewMap = structuredClone(this.entireCommonViewMap);
+              isGeneric = true;
+            }
+            let tabChilds = viewMap.view.body[data.tabContainerId].childs;
+            if (tabChilds) {
+              let tabViewMap = tabChilds[data.tabKey].childs;
+
+              //canvas wont work directly, table also might not
+              if (tabViewMap) {
+                let keys = {};
+                let fieldViewsIds: any = [];
+                getKeysFromObject(tabViewMap, keys, fieldViewsIds, '', [], []);
+
+                this.getTabData('', keys, fieldViewsIds, data, isGeneric);
+                console.log('These are the keys', keys, fieldViewsIds);
+              }
+            }
           }
         }
       });
+
     this.subscription = this.commonService
       .getCtaListener()
       .subscribe((element: FieldInterface) => {
@@ -258,7 +309,17 @@ export class DetailViewComponent implements OnInit, OnDestroy {
           }
         }
       });
-
+    this.viewMapRecordSubscription = this.commonService
+      .getViewmapModeSubscription()
+      .subscribe((data: boolean) => {
+        if (!data && this.viewMapMode) {
+          console.log('$viewmapRecordSubscription url ', this.route.url);
+          let url = this.route.url;
+          url = url.replace('detail', 'list');
+          this.route.navigateByUrl(url);
+        }
+        this.viewMapMode = data;
+      });
     this.commonViewMapSubscription = this.commonService
       .getCommonViewMapSubscription()
       .subscribe((data: any) => {
@@ -290,7 +351,7 @@ export class DetailViewComponent implements OnInit, OnDestroy {
         if (this.resourceId) {
           this.socketService.leaveRoom(
             this.collection + this.resourceId,
-            this.socketConnected
+            this.socketConnected,
           );
         }
         this.resourceId = params['resourceId'];
@@ -312,11 +373,14 @@ export class DetailViewComponent implements OnInit, OnDestroy {
       if (params['collectionId'] != undefined) {
         this.collectionId = params['collectionId'];
       }
+      if (params['typeId'] != undefined) {
+        this.typeId = params['typeId'];
+      }
       if (!this.isMagicModeEnabled) {
         this.socketConnected = this.socketService.connect(
           this.commonService,
           this.collection,
-          this.resourceId
+          this.resourceId,
         );
       }
 
@@ -329,6 +393,7 @@ export class DetailViewComponent implements OnInit, OnDestroy {
         this.navigationKey = params['key'];
         this.commonService.setNavigationKey(params['key']);
       }
+      const viewMapModeEnabled = this.commonService.getViewMapMode();
       if (!this.isMagicModeEnabled || this.resourceId != undefined) {
         if (this.resourceId == 'addRecord') {
           this.getViewMap('00000000', true, false);
@@ -354,6 +419,10 @@ export class DetailViewComponent implements OnInit, OnDestroy {
         } else {
           this.getViewMap();
         }
+      } else if (viewMapModeEnabled) {
+        console.log('$viewMapModeEnabled');
+        const isGeneric = this.typeId == '00000000';
+        this.getViewMap(this.typeId, false);
       }
       const navbarPolicy = this.commonService.getNavbarPolicy();
       if (!!navbarPolicy && !!navbarPolicy['body']) {
@@ -390,7 +459,10 @@ export class DetailViewComponent implements OnInit, OnDestroy {
           ) {
             console.log('trigger getViewMap');
             this.viewMapDataArray = currentDataArray;
-            if (this.resourceId == undefined) {
+            const developerMode = this.commonService.getDeveloperMode();
+            const viewMapModeEnabled = this.commonService.getViewMapMode();
+            console.log('$viewMapModeEnabled', viewMapModeEnabled);
+            if (this.resourceId == undefined && !viewMapModeEnabled) {
               this.getViewMap(data[0]._id, true);
               if (data[1] !== undefined) {
                 this.getViewMap(data[1]._id, false);
@@ -400,6 +472,8 @@ export class DetailViewComponent implements OnInit, OnDestroy {
 
                 this.noViewMapFound = true;
               }
+            } else {
+              this.getViewMap(this.typeId, false);
             }
           } else {
           }
@@ -425,7 +499,7 @@ export class DetailViewComponent implements OnInit, OnDestroy {
     if (this.socketConnected)
       this.socketService.leaveRoom(
         this.collection + this.resourceId,
-        this.socketConnected
+        this.socketConnected,
       );
 
     if (this.subscription) this.subscription.unsubscribe();
@@ -445,6 +519,10 @@ export class DetailViewComponent implements OnInit, OnDestroy {
     this.commonService.resetGlobalFormValue();
     this.applyAffecteeSubscription &&
       this.applyAffecteeSubscription.unsubscribe();
+
+    if (this.viewMapRecordSubscription) {
+      this.viewMapRecordSubscription.unsubscribe();
+    }
   }
 
   ctaFunctionCaller(element: FieldInterface) {
@@ -479,24 +557,24 @@ export class DetailViewComponent implements OnInit, OnDestroy {
     private activatedRoute: ActivatedRoute,
     private snackBar: MatSnackBar,
     private dialog: MatDialog,
-    private socketService: SocketService
+    private socketService: SocketService,
   ) {
     this.applyAffecteeSubscription = this.commonService
       .getApplyAffectee()
       .subscribe((data) => {
-        if (data && data.field) {
+        if (data && data.field && !this.isMagicModeEnabled) {
           applyAffectedv2(
             data,
             this.genericGridsterPolicy,
             true,
-            this.commonService
+            this.commonService,
           );
           if (Object.keys(this.gridsterPolicy).length != 0) {
             applyAffectedv2(
               data,
               this.gridsterPolicy,
               true,
-              this.commonService
+              this.commonService,
             );
           }
         }
@@ -507,7 +585,7 @@ export class DetailViewComponent implements OnInit, OnDestroy {
     type?: string,
     isGeneric?: boolean,
     getViewMapFromToggle?: boolean,
-    addResource?: boolean
+    addResource?: boolean,
   ) {
     const userCredentials = this.commonService.getUserCredentials();
 
@@ -552,7 +630,7 @@ export class DetailViewComponent implements OnInit, OnDestroy {
         this.isLoading = false;
         this.isBodyLoading = false;
         this.noViewMapFound = true;
-      }
+      },
     );
   }
 
@@ -560,7 +638,7 @@ export class DetailViewComponent implements OnInit, OnDestroy {
     result: any,
     addResource?: boolean,
     isGeneric?: boolean,
-    element?: FieldInterface
+    element?: FieldInterface,
   ): void {
     this.isLoading = false;
     let completeViewMap!: any;
@@ -642,16 +720,16 @@ export class DetailViewComponent implements OnInit, OnDestroy {
         findAndInsertWidgetViewMaps(
           this.widgetViewMaps,
           completeViewMap.view.body,
-          viewMapIds
+          viewMapIds,
         );
         findAndInsertWidgetViewMaps(
           this.widgetViewMaps,
           completeViewMap.view.header,
-          viewMapIds
+          viewMapIds,
         );
         viewMapIds.forEach((id: any) => {
           let matchingView = this.widgetViewMaps.find(
-            (map: any) => map._id == id
+            (map: any) => map._id == id,
           );
           this.widgetViewMapsInType.push(structuredClone(matchingView));
         });
@@ -676,8 +754,17 @@ export class DetailViewComponent implements OnInit, OnDestroy {
       this.viewMap = structuredClone(completeViewMap.view);
       this.commonService.setViewDetails(this.viewMap, this.viewMapId);
 
-      const [fieldKeys, fieldViewIDs, tableKeys, tableViewIDs, canvasKeys] =
-        getKeysFromViewMap(this.viewMap, {}, [], [], [], {}, []);
+      const [
+        fieldKeys,
+        fieldViewIDs,
+        tableKeys,
+        tableViewIDs,
+        canvasKeys,
+        tabKeys,
+      ] = getKeysFromViewMap(this.viewMap, {}, [], [], [], {}, [], {});
+
+      console.log('These are the tab Keys', tabKeys);
+
       let query: any = '';
       //  [['_id', 'eq', this.resourceId]];
       let projection = fieldKeys;
@@ -687,14 +774,21 @@ export class DetailViewComponent implements OnInit, OnDestroy {
         mapViewMaps(
           completeViewMap.view.body,
           this.otherViewMaps,
-          this.otherViewMapsMappedAgainstFieldId
+          this.otherViewMapsMappedAgainstFieldId,
         );
         this.commonService.setOtherViewMaps(
-          this.otherViewMapsMappedAgainstFieldId
+          this.otherViewMapsMappedAgainstFieldId,
         );
       }
 
-      this.getViewData(query, projection, fieldviews_id, isGeneric, element);
+      this.getViewData(
+        query,
+        projection,
+        fieldviews_id,
+        isGeneric,
+        element,
+        tabKeys,
+      );
     }
     if (fetchGenericViewMap) {
       this.getGenericViewMap(genericData, element);
@@ -722,17 +816,17 @@ export class DetailViewComponent implements OnInit, OnDestroy {
         findAndInsertWidgetViewMaps(
           this.widgetViewMaps,
           completeViewMap.view.body,
-          viewMapIds
+          viewMapIds,
         );
         findAndInsertWidgetViewMaps(
           this.widgetViewMaps,
           completeViewMap.view.header,
-          viewMapIds
+          viewMapIds,
         );
 
         viewMapIds.forEach((id: any) => {
           let matchingView = this.widgetViewMaps.find(
-            (map: any) => map._id == id
+            (map: any) => map._id == id,
           );
 
           if (matchingView)
@@ -763,11 +857,17 @@ export class DetailViewComponent implements OnInit, OnDestroy {
       this.genericViewMap = structuredClone(completeViewMap.view);
       this.commonService.setViewDetails(
         this.genericViewMap,
-        this.genericViewMapId
+        this.genericViewMapId,
       );
 
-      const [fieldKeys, fieldViewIDs, tableKeys, tableViewIDs, canvasKeys] =
-        getKeysFromViewMap(this.genericViewMap, {}, [], [], [], {}, []);
+      const [
+        fieldKeys,
+        fieldViewIDs,
+        tableKeys,
+        tableViewIDs,
+        canvasKeys,
+        tabKeys,
+      ] = getKeysFromViewMap(this.genericViewMap, {}, [], [], [], {}, [], {});
 
       let query: any = '';
       let projection = fieldKeys;
@@ -777,14 +877,21 @@ export class DetailViewComponent implements OnInit, OnDestroy {
         mapViewMaps(
           completeViewMap.view.body,
           this.otherViewMaps,
-          this.otherViewMapsMappedAgainstFieldId
+          this.otherViewMapsMappedAgainstFieldId,
         );
         this.commonService.setOtherViewMaps(
-          this.otherViewMapsMappedAgainstFieldId
+          this.otherViewMapsMappedAgainstFieldId,
         );
       }
 
-      this.getViewData(query, projection, fieldviews_id, true, element);
+      this.getViewData(
+        query,
+        projection,
+        fieldviews_id,
+        true,
+        element,
+        tabKeys,
+      );
     }
   }
 
@@ -793,7 +900,8 @@ export class DetailViewComponent implements OnInit, OnDestroy {
     projection: any,
     fieldviews_id: string[],
     isGeneric?: boolean,
-    element?: FieldInterface
+    element?: FieldInterface,
+    tabKeys?: any,
   ) {
     let newFieldFormat = newGETFormat(projection, '', [], query, '', '', '');
     const userCredentials = this.commonService.getUserCredentials();
@@ -839,7 +947,7 @@ export class DetailViewComponent implements OnInit, OnDestroy {
             this.genericFields,
             this.genericFieldViews,
             this.genericdata,
-            true
+            true,
           );
         } else {
           this.fields = result.result.fields;
@@ -849,66 +957,36 @@ export class DetailViewComponent implements OnInit, OnDestroy {
             this.fields,
             this.fieldViews,
             this.data,
-            false
+            false,
           );
         }
         // makeGridsterPolicy()
         // ! softCode this later
         if (isGeneric) {
           this.genericGridsterPolicy['header'] = structuredClone(
-            this.genericViewMap.header
+            this.genericViewMap.header,
           ) as any;
         } else {
           this.gridsterPolicy['header'] = structuredClone(
-            this.viewMap.header
+            this.viewMap.header,
           ) as any;
         }
-        // makeGridsterPolicy(
-        //   isGeneric
-        //     ? this.genericGridsterPolicy['header']
-        //     : this.gridsterPolicy['header'],
-        //   result.result.fields,
-        //   result.result.fieldView,
-        //   result.result.data
-        // );
+
         if (isGeneric) {
           this.genericGridsterPolicy['body'] = structuredClone(
-            this.genericViewMap.body
+            this.genericViewMap.body,
           ) as any;
         } else {
           this.gridsterPolicy['body'] = structuredClone(
-            this.viewMap.body
+            this.viewMap.body,
           ) as any;
         }
-        // console.log(
-        //   'Gridster policy ycilop get view data before ',
-        //   structuredClone(this.gridsterPolicy),
-        // );
-        // makeGridsterPolicy(
-        //   isGeneric
-        //     ? this.genericGridsterPolicy['body']
-        //     : this.gridsterPolicy['body'],
-        //   result.result.fields,
-        //   result.result.fieldView,
-        //   result.result.data
-        // );
-        // console.log(
-        //   'Gridster policy ycilop get view data after ',
-        //   structuredClone(this.gridsterPolicy),
-        // );
-
         //This calculates the height of common container
 
         if (this.viewMap) {
           this.gridsterPolicy['footer'] = structuredClone(
-            this.viewMap['footer']
+            this.viewMap['footer'],
           );
-          // makeGridsterPolicy(
-          //   this.gridsterPolicy['footer'],
-          //   result.result.fields,
-          //   result.result.fieldView,
-          //   result.result.data
-          // );
         }
 
         if (isGeneric) {
@@ -943,11 +1021,11 @@ export class DetailViewComponent implements OnInit, OnDestroy {
         if (isGeneric) {
           //! ASSUMING WIDGET TYPE 109
           this.widgetFieldsInCommon = result.result.fields.filter(
-            (obj: any) => obj.fType == 109
+            (obj: any) => obj.fType == 109,
           );
 
           this.widgetCardFieldsInCommon = result.result.fields.filter(
-            (obj: any) => obj.fType == 15
+            (obj: any) => obj.fType == 15,
           );
 
           //!THIS SHOULD BE OPTIMIZED LATER
@@ -958,7 +1036,7 @@ export class DetailViewComponent implements OnInit, OnDestroy {
           ) {
             let canvasChilds = this.getCanvasChilds(
               this.genericGridsterPolicy['body'],
-              this.canvasKeysInCommon[0]
+              this.canvasKeysInCommon[0],
             );
 
             //get all canvas keys and store their data
@@ -995,7 +1073,7 @@ export class DetailViewComponent implements OnInit, OnDestroy {
           //construct viewMap of widgets according to data
           viewMapIds.forEach((widgetCardId: any, index: number) => {
             let widgetCardField = this.widgetCardFieldsInCommon.filter(
-              (obj: any) => obj._id == widgetCardId
+              (obj: any) => obj._id == widgetCardId,
             )[0];
 
             let widgetCardWidgetId = widgetCardField.value;
@@ -1011,13 +1089,13 @@ export class DetailViewComponent implements OnInit, OnDestroy {
               widgetCardViewMap.view.header,
               structuredClone(widgetInsideFields),
               result.result.fieldView,
-              structuredClone(widgetData)
+              structuredClone(widgetData),
             );
             makeGridsterPolicy(
               widgetCardViewMap.view.body,
               structuredClone(widgetInsideFields),
               result.result.fieldView,
-              widgetData
+              widgetData,
             );
           });
 
@@ -1030,11 +1108,11 @@ export class DetailViewComponent implements OnInit, OnDestroy {
         } else {
           //! ASSUMING WIDGET TYPE 109
           this.widgetFieldsInType = result.result.fields.filter(
-            (obj: any) => obj.fType == 109
+            (obj: any) => obj.fType == 109,
           );
 
           this.widgetCardFieldsInType = result.result.fields.filter(
-            (obj: any) => obj.fType == 15
+            (obj: any) => obj.fType == 15,
           );
 
           //!THIS SHOULD BE OPTIMIZED LATER
@@ -1044,7 +1122,7 @@ export class DetailViewComponent implements OnInit, OnDestroy {
             for (let key of this.canvasKeysInType) {
               let individualCanvasChilds = this.getCanvasChilds(
                 this.gridsterPolicy['body'],
-                key
+                key,
               );
               canvasChilds = { ...canvasChilds, ...individualCanvasChilds };
             }
@@ -1082,7 +1160,7 @@ export class DetailViewComponent implements OnInit, OnDestroy {
           //construct viewMap of widgets according to data
           viewMapIds.forEach((widgetCardId: any, index: number) => {
             let widgetCardField = this.widgetCardFieldsInType.filter(
-              (obj: any) => obj._id == widgetCardId
+              (obj: any) => obj._id == widgetCardId,
             )[0];
 
             let widgetCardWidgetId = widgetCardField.value;
@@ -1109,13 +1187,13 @@ export class DetailViewComponent implements OnInit, OnDestroy {
               widgetCardViewMap.view.header,
               structuredClone(widgetInsideFields),
               structuredClone(result.result.fieldView),
-              structuredClone(widgetData)
+              structuredClone(widgetData),
             );
             makeGridsterPolicy(
               widgetCardViewMap.view.body,
               structuredClone(widgetInsideFields),
               structuredClone(result.result.fieldView),
-              structuredClone(widgetData)
+              structuredClone(widgetData),
             );
           });
           // this.isBodyLoading = false;
@@ -1127,14 +1205,88 @@ export class DetailViewComponent implements OnInit, OnDestroy {
           // );
           this.widgetReadInType(result.result.data);
         }
+
+        //call read API to fetch tab fields and fieldViews
+        if (tabKeys && Object.keys(tabKeys).length > 0) {
+          this.fetchTabData(tabKeys, result.result.fieldView);
+        }
       },
       (error) => {
         console.log('!! error from read');
         this.commonService.setMagicModeLoaderListener(false);
         this.isBodyLoading = false;
         this.isLoading = false;
-      }
+      },
     );
+  }
+
+  fetchTabData(tabKeys: any, fieldViews: any) {
+    let arrayOfTabKeys = Object.keys(tabKeys);
+    let fieldViewsAsHashMap: any = {};
+
+    for (let fieldView of fieldViews) {
+      fieldViewsAsHashMap[fieldView._id] = {
+        x: fieldView.view['1240']?.layout?.x,
+        field_id: fieldView.fields_id,
+      };
+    }
+
+    for (let key of arrayOfTabKeys) {
+      // console.log('These are the keys', key, fieldViews);
+
+      let fieldViewIdsInTab = tabKeys[key];
+
+      //find the tab with minimum x
+      let minTabId = '';
+      let minTabLength = Infinity;
+      for (let fieldViewId of fieldViewIdsInTab) {
+        if (fieldViewsAsHashMap[fieldViewId] != undefined) {
+          if (fieldViewsAsHashMap[fieldViewId].x < minTabLength) {
+            minTabId = fieldViewsAsHashMap[fieldViewId].field_id;
+            minTabLength = fieldViewsAsHashMap[fieldViewId].x;
+          }
+        }
+      }
+
+      let data = {
+        tabKey: minTabId,
+        viewMapId: '00000058',
+        tabContainerId: key,
+      };
+
+      if (data.tabKey && data.viewMapId && data.tabContainerId) {
+        let viewMap: any = {};
+        let isGeneric = false;
+        if (
+          this.entireTypeViewMap &&
+          this.entireTypeViewMap._id == data.viewMapId
+        ) {
+          viewMap = structuredClone(this.entireTypeViewMap);
+        } else if (
+          this.entireCommonViewMap &&
+          this.entireCommonViewMap._id == data.viewMapId
+        ) {
+          isGeneric = true;
+          viewMap = structuredClone(this.entireCommonViewMap);
+        }
+
+        let tabChilds = viewMap.view.body[data.tabContainerId].childs;
+        if (tabChilds) {
+          let tabViewMap = tabChilds[data.tabKey].childs;
+          console.log('This is the viewMap', tabViewMap);
+
+          //canvas wont work directly, table also might not
+          if (tabViewMap) {
+            let keys = {};
+            let fieldViewsIds: any = [];
+            getKeysFromObject(tabViewMap, keys, fieldViewsIds, '', [], []);
+
+            this.getTabData('', keys, fieldViewsIds, data, isGeneric);
+            console.log('These are the keys', keys, fieldViewsIds, tabViewMap);
+          }
+        }
+      }
+    }
   }
 
   widgetReadInType(data: any) {
@@ -1182,9 +1334,8 @@ export class DetailViewComponent implements OnInit, OnDestroy {
             .map((item: any) => `'${item}'`)
             .join(',')}]`;
           //!THESE KEYS ARE SUPPOSEDLY HARDCODED IN BACKEND AS WELL THAT IS WHY HARDCODING ON FRONTEND TOO
-          readData.fields[
-            'query'
-          ] = `parameters in ${parameter} and timeRange eq ${matchingWidget?.timeRange} and resourceId in ${resourceId} and source eq '${matchingWidget?.source}' and mathOperation eq '${matchingWidget?.mathOperation}'`;
+          readData.fields['query'] =
+            `parameters in ${parameter} and timeRange eq ${matchingWidget?.timeRange} and resourceId in ${resourceId} and source eq '${matchingWidget?.source}' and mathOperation eq '${matchingWidget?.mathOperation}'`;
 
           this.backendService.readWidget(readData).subscribe((read) => {
             let options = matchingWidget.options;
@@ -1192,7 +1343,7 @@ export class DetailViewComponent implements OnInit, OnDestroy {
             insertOptionsAndDataIntoWidget(
               widgetCardViewMap.view.body,
               field.key,
-              options
+              options,
             );
             this.isBodyLoading = false;
             this.commonService.setWidgetDataListener(widgetCard._id);
@@ -1219,7 +1370,7 @@ export class DetailViewComponent implements OnInit, OnDestroy {
           let matchingWidgetInData: any = [];
           this.canvasKeysInCommon.forEach((key: string) => {
             matchingWidgetInData = data[key].filter(
-              (obj: any) => obj._id == widgetValueInField
+              (obj: any) => obj._id == widgetValueInField,
             );
           });
           let matchingWidget = matchingWidgetInData[0];
@@ -1242,9 +1393,8 @@ export class DetailViewComponent implements OnInit, OnDestroy {
             .map((item: any) => `'${item}'`)
             .join(',')}]`;
           //!THESE KEYS ARE SUPPOSEDLY HARDCODED IN BACKEND AS WELL THAT IS WHY HARDCODING ON FRONTEND TOO
-          readData.fields[
-            'query'
-          ] = `parameters in ${parameter} and timeRange eq ${matchingWidget?.timeRange} and resourceId in ${resourceId} and source eq '${matchingWidget?.source}' and mathOperation eq '${matchingWidget?.mathOperation}'`;
+          readData.fields['query'] =
+            `parameters in ${parameter} and timeRange eq ${matchingWidget?.timeRange} and resourceId in ${resourceId} and source eq '${matchingWidget?.source}' and mathOperation eq '${matchingWidget?.mathOperation}'`;
 
           this.backendService.readWidget(readData).subscribe((read) => {
             let options = matchingWidget.options;
@@ -1252,7 +1402,7 @@ export class DetailViewComponent implements OnInit, OnDestroy {
             insertOptionsAndDataIntoWidget(
               widgetCardViewMap.view.body,
               field.key,
-              options
+              options,
             );
             this.isBodyLoading = false;
             this.commonService.setWidgetDataListener(widgetCard._id);
@@ -1297,7 +1447,7 @@ export class DetailViewComponent implements OnInit, OnDestroy {
       0,
       0,
       0,
-      this.commonService
+      this.commonService,
     );
 
     this.gridsterPolicy['body'] = structuredClone(this.viewMap.body) as any;
@@ -1315,13 +1465,13 @@ export class DetailViewComponent implements OnInit, OnDestroy {
         null,
         null,
         null,
-        'body'
+        'body',
       );
     const containerArray = findObjectWithValRepresentation(
       this.gridsterPolicy['body'],
       '1240',
       26,
-      []
+      [],
     );
     const isMagicEnabled = this.commonService.getMagicMode();
 
@@ -1331,7 +1481,7 @@ export class DetailViewComponent implements OnInit, OnDestroy {
         containerObject['1240'].childs,
         rowsBasedOnValRepresentation,
         '1240',
-        isMagicEnabled
+        isMagicEnabled,
       );
       const maxHeight = Math.max(output.maxHeight[0], output.maxHeight[1]);
       containerObject['1240'].layout.rows = Math.ceil(maxHeight * 1.5) + 5;
@@ -1343,11 +1493,10 @@ export class DetailViewComponent implements OnInit, OnDestroy {
   returnChilds(elemet: any) {
     return Object.keys(elemet || {});
   }
-  hardocdeLoader: boolean = true;
 
   makeGenericPolicy() {
     this.genericGridsterPolicy['header'] = structuredClone(
-      this.genericViewMap.header
+      this.genericViewMap.header,
     ) as any;
     makeGridsterPolicy(
       this.genericGridsterPolicy['header'],
@@ -1357,7 +1506,7 @@ export class DetailViewComponent implements OnInit, OnDestroy {
       0,
       0,
       0,
-      this.commonService
+      this.commonService,
     );
 
     /**
@@ -1377,15 +1526,13 @@ export class DetailViewComponent implements OnInit, OnDestroy {
             const selectTypeElement =
               this.commonService.getselectElementForAddResource();
             if (this.genericGridsterPolicy['header'][gheader]) {
-              this.genericGridsterPolicy['header'][
-                gheader
-              ].fValue = `Add ${selectTypeElement?.name}`;
+              this.genericGridsterPolicy['header'][gheader].fValue =
+                `Add ${selectTypeElement?.name}`;
             }
 
             if (this.genericGridsterPolicy['header'][gheader]['1240']) {
-              this.genericGridsterPolicy['header'][gheader][
-                '1240'
-              ].fValue = `Add ${selectTypeElement?.name}`;
+              this.genericGridsterPolicy['header'][gheader]['1240'].fValue =
+                `Add ${selectTypeElement?.name}`;
             }
           }
         } else if (
@@ -1410,7 +1557,7 @@ export class DetailViewComponent implements OnInit, OnDestroy {
     }
 
     this.genericGridsterPolicy['body'] = structuredClone(
-      this.genericViewMap.body
+      this.genericViewMap.body,
     ) as any;
     makeGridsterPolicy(
       this.genericGridsterPolicy['body'],
@@ -1420,14 +1567,14 @@ export class DetailViewComponent implements OnInit, OnDestroy {
       0,
       0,
       0,
-      this.commonService
+      this.commonService,
     );
 
     const containerArray = findObjectWithValRepresentation(
       this.genericGridsterPolicy['body'],
       '1240',
       26,
-      []
+      [],
     );
     const isMagicEnabled = this.commonService.getMagicMode();
 
@@ -1436,7 +1583,7 @@ export class DetailViewComponent implements OnInit, OnDestroy {
         containerObject['1240'].childs,
         rowsBasedOnValRepresentation,
         '1240',
-        isMagicEnabled
+        isMagicEnabled,
       );
       const maxHeight = Math.max(output.maxHeight[0], output.maxHeight[1]);
       containerObject['1240'].layout.rows = Math.ceil(maxHeight * 1.5) + 3;
@@ -1453,17 +1600,17 @@ export class DetailViewComponent implements OnInit, OnDestroy {
       const differingValue = getNewValuesForDifferingKeys(
         formValues.oldValue,
         formValues.newValue,
-        false
+        false,
       );
 
       let keys = Object.keys(differingValue);
       let matchingFields = this.findMatchingFields(
         this.genericGridsterPolicy['body'],
-        keys
+        keys,
       );
       if (keys.length > 0) {
         matchingFields = matchingFields.concat(
-          this.findMatchingFields(this.gridsterPolicy['body'], keys)
+          this.findMatchingFields(this.gridsterPolicy['body'], keys),
         );
       }
       let errorMsg = FAILURE;
@@ -1480,7 +1627,7 @@ export class DetailViewComponent implements OnInit, OnDestroy {
             policyItem,
             differingValue,
             key,
-            this.snackBar
+            this.snackBar,
           );
           if (errorMsg === FAILURE) return;
         }
@@ -1510,7 +1657,7 @@ export class DetailViewComponent implements OnInit, OnDestroy {
                   error = true;
                   this.snackBar.openFromComponent(
                     ToasterComponent,
-                    showAPIStatus([], d.message, 'write')
+                    showAPIStatus([], d.message, 'write'),
                   );
                 }
               });
@@ -1532,16 +1679,16 @@ export class DetailViewComponent implements OnInit, OnDestroy {
               this.isBodyLoading = false;
               this.snackBar.openFromComponent(
                 ToasterComponent,
-                showAPIStatus([], error.error.message)
+                showAPIStatus([], error.error.message),
               );
-            }
+            },
           );
         }
         console.log('Add Record has been called');
       } else {
         this.snackBar.openFromComponent(
           ToasterComponent,
-          showAPIStatus([], 'No data to save', 'write')
+          showAPIStatus([], 'No data to save', 'write'),
         );
       }
     } else {
@@ -1557,16 +1704,16 @@ export class DetailViewComponent implements OnInit, OnDestroy {
       const differingValue = getNewValuesForDifferingKeys(
         formValues.oldValue,
         formValues.newValue,
-        false
+        false,
       );
       let keys = Object.keys(differingValue);
       let matchingFields = this.findMatchingFields(
         this.genericGridsterPolicy['body'],
-        keys
+        keys,
       );
       if (keys.length > 0) {
         matchingFields = matchingFields.concat(
-          this.findMatchingFields(this.gridsterPolicy['body'], keys)
+          this.findMatchingFields(this.gridsterPolicy['body'], keys),
         );
       }
       let errorMsg = FAILURE;
@@ -1582,7 +1729,7 @@ export class DetailViewComponent implements OnInit, OnDestroy {
             policyItem,
             differingValue,
             key,
-            this.snackBar
+            this.snackBar,
           );
           if (errorMsg === FAILURE) return;
         }
@@ -1617,7 +1764,7 @@ export class DetailViewComponent implements OnInit, OnDestroy {
                   error = true;
                   this.snackBar.openFromComponent(
                     ToasterComponent,
-                    showAPIStatus([], d.message, 'write')
+                    showAPIStatus([], d.message, 'write'),
                   );
                 }
               });
@@ -1637,15 +1784,15 @@ export class DetailViewComponent implements OnInit, OnDestroy {
               this.isBodyLoading = false;
               this.snackBar.openFromComponent(
                 ToasterComponent,
-                showAPIStatus([], error.error.message)
+                showAPIStatus([], error.error.message),
               );
-            }
+            },
           );
         }
       } else {
         this.snackBar.openFromComponent(
           ToasterComponent,
-          showAPIStatus([], 'No data to save', 'write')
+          showAPIStatus([], 'No data to save', 'write'),
         );
       }
     } else {
@@ -1664,7 +1811,7 @@ export class DetailViewComponent implements OnInit, OnDestroy {
         //This function checks if that canvas is present in given viewMap
         let foundInCommon = returnFieldPresentInViewMap(
           element.resourceId,
-          this.genericGridsterPolicy['body']
+          this.genericGridsterPolicy['body'],
         );
         if (foundInCommon !== undefined) {
           canvasFoundInCommon = foundInCommon;
@@ -1674,7 +1821,7 @@ export class DetailViewComponent implements OnInit, OnDestroy {
       if (this.gridsterPolicy !== undefined && !this.noViewMapFound) {
         let foundInType = returnFieldPresentInViewMap(
           element.resourceId,
-          this.gridsterPolicy['body']
+          this.gridsterPolicy['body'],
         );
         if (foundInType !== undefined) {
           canvasFoundInType = foundInType;
@@ -1745,7 +1892,7 @@ export class DetailViewComponent implements OnInit, OnDestroy {
     const formValue = this.commonService.getGlobalFormValue();
     const differingValue = getNewValuesForDifferingKeys(
       formValue.oldValue,
-      formValue.newValue
+      formValue.newValue,
     );
     console.log('Global Submit has been called');
 
@@ -1758,11 +1905,11 @@ export class DetailViewComponent implements OnInit, OnDestroy {
     //do validations and only then update
     let matchingFields = this.findMatchingFields(
       this.genericGridsterPolicy['body'],
-      keysArray
+      keysArray,
     );
     if (keysArray.length > 0) {
       matchingFields = matchingFields.concat(
-        this.findMatchingFields(this.gridsterPolicy['body'], keysArray)
+        this.findMatchingFields(this.gridsterPolicy['body'], keysArray),
       );
     }
 
@@ -1779,443 +1926,9 @@ export class DetailViewComponent implements OnInit, OnDestroy {
             policyItem,
             differingValue,
             key,
-            this.snackBar
+            this.snackBar,
           );
           if (errorMsg === FAILURE) return;
-          //! Temporary code for validation is commented
-          // if (policyItem.valueType != undefined) {
-          //   let inputValue = differingValue[key];
-
-          //   if (
-          //     VALUE_TYPE_ENUM[policyItem.valueType] == 'integer' &&
-          //     inputValue.length > 0
-          //   ) {
-          //     console.log('in validation of integer', inputValue.includes('.'));
-          //     if (policyItem.type == REV_TYPE_ENUM['DATETIME']) {
-          //       //checking datetime format
-          //       if (
-          //         policyItem[1240].valRepresentation ==
-          //         REV_VAL_REPRESENTATION['DATE_TIME_PICKER']
-          //       ) {
-          //         console.log(
-          //           'in validation of DateTime',
-          //           policyItem[1240].valRepresentation,
-          //         );
-
-          //         // const dateTimeRegex =
-          //         //   /^\d{2}\/\d{2}\/\d{4}, \d{2}:\d{2}:\d{2} (AM|PM)$/;
-          //         const dateTimeRegex =
-          //           /^(0[1-9]|[12]\d|3[01])\/(0[1-9]|1[0-2])\/\d{4}, (0[1-9]|1[0-2]):[0-5]\d:[0-5]\d ([Aa][Mm]|[Pp][Mm])$/;
-
-          //         // Validate the format first using regex
-          //         // &&
-          //         //   inputValue.length !== 23  //! reverify
-          //         if (!dateTimeRegex.test(inputValue)) {
-          //           // console.error('Invalid format: should be DD/MM/YYYY, HH:MM:SS AM/PM');
-          //           errorMsg = `${policyItem.label}: Invalid format`;
-          //         } else {
-          //           // Ensure the input has both date and time parts
-          //           const [datePart, timePartWithPeriod] =
-          //             inputValue.split(', '); // Split by comma and space
-          //           if (!datePart || !timePartWithPeriod) {
-          //             // console.error('Invalid input format: missing date or time part');
-          //             errorMsg = `${policyItem.label}: Invalid format`;
-          //           }
-
-          //           const [day, month, year] = datePart.split('/'); // Keep these as strings for now
-          //           const [timePart, period] = timePartWithPeriod.split(' '); // Split time and period (AM/PM)
-          //           const [hours, minutes, seconds] = timePart.split(':'); // Keep these as strings for now
-
-          //           // Ensure all parts are present
-          //           if (
-          //             !day ||
-          //             !month ||
-          //             !year ||
-          //             !hours ||
-          //             !minutes ||
-          //             !seconds ||
-          //             !period
-          //           ) {
-          //             // console.error('Incomplete date or time values');
-          //             errorMsg = `${policyItem.label}: Incomplete/Invalid date or time values`;
-          //           }
-
-          //           // Convert day, month, year, hours, minutes, and seconds to numbers
-          //           const dayNum = parseInt(day, 10);
-          //           const monthNum = parseInt(month, 10);
-          //           const yearNum = parseInt(year, 10);
-          //           const hoursNum = parseInt(hours, 10);
-          //           const minutesNum = parseInt(minutes, 10);
-          //           const secondsNum = parseInt(seconds, 10);
-
-          //           // Validate month range
-          //           if (monthNum < 1 || monthNum > 12) {
-          //             // console.error('Invalid month: must be between 1 and 12');
-          //             errorMsg = `${policyItem.label}: Invalid Date and Time`;
-          //           }
-
-          //           // Validate day range (considering leap years)
-          //           const isLeapYear = (year: number) =>
-          //             (year % 4 === 0 && year % 100 !== 0) || year % 400 === 0;
-          //           const daysInMonth = [
-          //             31,
-          //             isLeapYear(yearNum) ? 29 : 28,
-          //             31,
-          //             30,
-          //             31,
-          //             30,
-          //             31,
-          //             31,
-          //             30,
-          //             31,
-          //             30,
-          //             31,
-          //           ];
-
-          //           if (dayNum < 1 || dayNum > daysInMonth[monthNum - 1]) {
-          //             // console.error(
-          //             //   `Day must be between 1 and ${
-          //             //     daysInMonth[monthNum - 1]
-          //             //   } for month ${monthNum}`
-          //             // );
-          //             errorMsg = `${policyItem.label}: Invalid Date and Time`;
-          //           }
-
-          //           // Validate year range (optional, modify as per your requirement)
-          //           if (yearNum < 1000 || yearNum > 3500) {
-          //             // console.error('Invalid year');
-          //             errorMsg = `${policyItem.label}: Invalid Date`;
-          //           }
-
-          //           // Validate hours, minutes, and seconds range
-          //           if (hoursNum < 1 || hoursNum > 12) {
-          //             // console.error('Invalid hours: must be between 1 and 12');
-          //             errorMsg = `${policyItem.label}: Invalid Time`;
-          //           }
-          //           if (minutesNum < 0 || minutesNum >= 60) {
-          //             // console.error('Invalid minutes: must be between 0 and 59');
-          //             errorMsg = `${policyItem.label}: Invalid Time`;
-          //           }
-          //           if (secondsNum < 0 || secondsNum >= 60) {
-          //             // console.error('Invalid seconds: must be between 0 and 59');
-          //             errorMsg = `${policyItem.label}: Invalid Time`;
-          //           }
-
-          //           // Validate AM/PM
-          //           if (
-          //             period.toLowerCase() !== 'am' &&
-          //             period.toLowerCase() !== 'pm'
-          //           ) {
-          //             // console.error('Invalid period: must be AM or PM');
-          //             errorMsg = `${policyItem.label}: Invalid Time`;
-          //           }
-
-          //           // Convert to 24-hour format based on AM/PM
-          //           let hours24 = hoursNum;
-          //           if (period.toLowerCase() === 'pm' && hoursNum < 12) {
-          //             hours24 += 12;
-          //           } else if (
-          //             period.toLowerCase() === 'am' &&
-          //             hoursNum === 12
-          //           ) {
-          //             hours24 = 0; // Midnight case
-          //           }
-
-          //           // If all validations pass, create the Date object
-          //           let newDate = new Date(
-          //             yearNum,
-          //             monthNum - 1,
-          //             dayNum,
-          //             hours24,
-          //             minutesNum,
-          //             secondsNum,
-          //           );
-
-          //           // Convert the date to UTC or use as needed
-          //           inputValue = localToUtc(newDate);
-          //         }
-          //         if (inputValue === undefined || inputValue === null)
-          //           errorMsg = `${policyItem.label}: Invalid Date and Time`;
-          //         // this.valueChanged(this.element.fValue);
-          //         console.log(inputValue, 'successfully changed and saved');
-
-          //         // const dateTimeRegex =
-          //         //   /^(0[1-9]|[12][0-9]|3[01])\/(0[1-9]|1[0-2])\/\d{4}, (0[1-9]|1[0-2]):([0-5][0-9]):([0-5][0-9]) (AM|PM)$/;
-          //         // const dateTimeRegex =
-          //         //   /^(Mon|Tue|Wed|Thu|Fri|Sat|Sun), \d{1,2} (Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec) \d{4} \d{2}:\d{2}:\d{2} GMT$/;
-
-          //         // if (1) {
-          //         //   if (errorMsg.length > 0) {
-          //         //     errorMsg += `, ${policyItem.label} : invalid Format `;
-          //         //   } else {
-          //         //     errorMsg += `${policyItem.label}: invalid Format`;
-          //         //   }
-          //         // }
-          //       } else if (
-          //         policyItem[1240].valRepresentation ==
-          //         REV_VAL_REPRESENTATION['DATE_PICKER']
-          //       ) {
-          //         console.log(
-          //           'in validation of Date',
-          //           policyItem[1240].valRepresentation,
-          //         );
-          //         const dateRegex =
-          //           /^(0[1-9]|[12]\d|3[01])\/(0[1-9]|1[0-2])\/\d{4}$/;
-          //         // && inputValue.length !== 10) //! reverify
-          //         if (!dateRegex.test(inputValue)) {
-          //           errorMsg = `${policyItem.label}: Invalid format`;
-          //         } else {
-          //           // Split the date part
-          //           const [day, month, year] = inputValue.split('/'); // Keep these as strings for now
-
-          //           // Ensure all parts are present
-          //           if (!day || !month || !year) {
-          //             errorMsg = `${policyItem.label}: Incomplete/Invalid Date`;
-          //           }
-
-          //           // Convert day, month, and year to numbers
-          //           const dayNum = parseInt(day, 10);
-          //           const monthNum = parseInt(month, 10);
-          //           const yearNum = parseInt(year, 10);
-
-          //           // Validate month range
-          //           if (monthNum < 1 || monthNum > 12) {
-          //             errorMsg = `${policyItem.label}: Invalid Date`;
-          //           }
-
-          //           // Validate day range (considering leap years)
-          //           const isLeapYear = (year: number) =>
-          //             (year % 4 === 0 && year % 100 !== 0) || year % 400 === 0;
-          //           const daysInMonth = [
-          //             31,
-          //             isLeapYear(yearNum) ? 29 : 28,
-          //             31,
-          //             30,
-          //             31,
-          //             30,
-          //             31,
-          //             31,
-          //             30,
-          //             31,
-          //             30,
-          //             31,
-          //           ];
-
-          //           if (dayNum < 1 || dayNum > daysInMonth[monthNum - 1]) {
-          //             errorMsg = `${policyItem.label}: Invalid Date`;
-          //           }
-
-          //           // Validate year range (optional, modify as per your requirement)
-          //           if (yearNum < 1000 || yearNum > 3500) {
-          //             errorMsg = `${policyItem.label}: Invalid year`;
-          //           }
-
-          //           // If all validations pass, create the Date object
-          //           let newDate = new Date(yearNum, monthNum - 1, dayNum);
-
-          //           // Convert the date to UTC or use as needed
-          //           inputValue = localToUtc(newDate);
-          //         }
-          //         if (inputValue === undefined || inputValue === null)
-          //           errorMsg = `${policyItem.label}: Invalid Date`;
-          //         // this.valueChanged(this.element.fValue);
-          //         console.log(
-          //           inputValue,
-          //           this.utcToEpoch(inputValue),
-          //           'successfully changed and saved',
-          //         );
-          //       } else if (
-          //         policyItem[1240].valRepresentation ==
-          //         REV_VAL_REPRESENTATION['TIME_PICKER']
-          //       ) {
-          //         console.log(
-          //           'in validation of Time',
-          //           policyItem[1240].valRepresentation,
-          //         );
-
-          //         const timeRegex =
-          //           /^(0[0-9]|1[0-2]):([0-5][0-9]):([0-5][0-9]) ([Aa][Mm]|[Pp][Mm])$/;
-
-          //         if (!timeRegex.test(inputValue)) {
-          //           errorMsg = `${policyItem.label}: Invalid format`;
-          //         }
-
-          //         // Split the time into parts
-          //         const [time, period] = inputValue.split(' ');
-          //         const [hours, minutes, seconds] = time.split(':');
-
-          //         // Ensure all parts are present
-          //         if (!hours || !minutes || !seconds || !period) {
-          //           errorMsg = `${policyItem.label}: Incomplete/Invalid Time`;
-          //         }
-
-          //         // Convert hours, minutes, and seconds to numbers
-          //         const hoursNum = parseInt(hours, 10);
-          //         const minutesNum = parseInt(minutes, 10);
-          //         const secondsNum = parseInt(seconds, 10);
-
-          //         // Validate hour range (01-12 for 12-hour format)
-          //         if (hoursNum < 1 || hoursNum > 12) {
-          //           errorMsg = `${policyItem.label}: Invalid Time`;
-          //         }
-
-          //         // Validate minute and second range (0-59)
-          //         if (minutesNum < 0 || minutesNum > 59) {
-          //           errorMsg = `${policyItem.label}: Invalid Time`;
-          //         }
-
-          //         if (secondsNum < 0 || secondsNum > 59) {
-          //           errorMsg = `${policyItem.label}: Invalid Time`;
-          //         }
-
-          //         // Additional check for invalid characters like alphanumerics
-          //         if (
-          //           isNaN(hoursNum) ||
-          //           isNaN(minutesNum) ||
-          //           isNaN(secondsNum)
-          //         ) {
-          //           errorMsg = `${policyItem.label}: Invalid Time`;
-          //         }
-
-          //         // Apply AM/PM conversion to 24-hour format
-          //         let adjustedHours = hoursNum;
-
-          //         if (period.toUpperCase() === 'PM' && hoursNum !== 12) {
-          //           adjustedHours = hoursNum + 12; // Convert PM hours to 24-hour format
-          //         } else if (period.toUpperCase() === 'AM' && hoursNum === 12) {
-          //           adjustedHours = 0; // Midnight case (12 AM)
-          //         }
-
-          //         // If all validations pass, convert the time into seconds
-          //         if (!errorMsg) {
-          //           inputValue =
-          //             adjustedHours * 3600 + minutesNum * 60 + secondsNum;
-
-          //           // Use the validated time as needed
-          //           console.log(inputValue, 'successfully changed and saved');
-          //         } else {
-          //           console.error(errorMsg);
-          //         }
-          //       }
-          //       if (
-          //         policyItem[1240].valRepresentation ==
-          //           REV_VAL_REPRESENTATION['DATE_PICKER'] ||
-          //         policyItem[1240].valRepresentation ==
-          //           REV_VAL_REPRESENTATION['DATE_TIME_PICKER']
-          //       ) {
-          //         inputValue = this.utcToEpoch(inputValue);
-          //       }
-          //       differingValue[key] = inputValue;
-          //       console.log(
-          //         'inside epoch conversion',
-          //         typeof inputValue,
-          //         inputValue,
-          //         differingValue[key],
-          //       );
-          //     }
-          //     if (!this.isNumeric(inputValue)) {
-          //       if (!Number.isNaN(inputValue))
-          //         if (policyItem.type != 5)
-          //           if (inputValue.includes('.') || !this.isNumeric(inputValue)) {
-          //             if (errorMsg.length > 0) {
-          //               errorMsg += `, ${policyItem.label} , should be an integer`;
-          //             } else {
-          //               errorMsg += `${policyItem.label} should be an integer`;
-          //             }
-          //           }
-          //       // this.throwError(`not a number ${policyItem.label}`);
-          //     } else {
-          //       differingValue[key] = parseInt(differingValue[key]);
-          //       console.log(
-          //         'epoch valid integer ',
-          //         inputValue,
-          //         differingValue[key],
-          //       );
-          //     }
-          //   } else if (
-          //     VALUE_TYPE_ENUM[policyItem.valueType] == 'float' &&
-          //     inputValue !== null &&
-          //     inputValue?.length > 0
-          //   ) {
-          //     console.log('floasr');
-
-          //     if (this.isNumeric(inputValue)) {
-          //       differingValue[key] = parseFloat(inputValue);
-          //     }
-          //     if (Number.isInteger(parseFloat(inputValue))) {
-          //       differingValue[key] = parseFloat(differingValue[key]);
-          //       console.log(
-          //         'converting to float',
-          //         typeof differingValue[key],
-          //         differingValue[key],
-          //       );
-          //     } else if (
-          //       typeof inputValue == 'boolean' ||
-          //       typeof inputValue == 'string'
-          //     ) {
-          //       console.log(
-          //         'entered value is a string/boolean',
-          //         typeof +inputValue,
-          //       );
-          //       if (typeof inputValue == 'string') {
-          //         if (!isNaN(+inputValue)) {
-          //           differingValue[key] = +inputValue;
-          //         } else {
-          //           if (errorMsg.length > 0) {
-          //             errorMsg += `, ${policyItem.label} should be a float`;
-          //           } else {
-          //             errorMsg += `${policyItem.label} should be a float`;
-          //           }
-          //         }
-          //       } else {
-          //         if (errorMsg.length > 0) {
-          //           errorMsg += `, ${policyItem.label} should be a float`;
-          //         } else {
-          //           errorMsg += `${policyItem.label} should be a float`;
-          //         }
-          //       }
-          //     }
-          //     // if (!this.isFloat(inputValue)) {
-          //     //   if (errorMsg.length > 0) {
-          //     //     errorMsg += `, ${policyItem.label} should be a float`;
-          //     //   } else {
-          //     //     errorMsg += `${policyItem.label} should be a float`;
-          //     //   }
-          //     //   // this.throwError(`not a  ${policyItem.label}`);
-          //     // } else {
-          //     //   differingValue[key] = parseFloat(differingValue[key]);
-          //     // }
-          //   } else if (
-          //     VALUE_TYPE_ENUM[policyItem.valueType] == 'boolean' &&
-          //     inputValue !== null &&
-          //     inputValue.length > 0
-          //   ) {
-          //     console.log('in validation of boolean', typeof inputValue);
-          //     if (inputValue !== 'true' && inputValue !== 'false') {
-          //       if (errorMsg.length > 0) {
-          //         errorMsg += `, ${policyItem.label} should be a boolean`;
-          //       } else {
-          //         errorMsg += `${policyItem.label} should be a boolean`;
-          //       }
-          //     }
-          //   } else if (
-          //     VALUE_TYPE_ENUM[policyItem.valueType] == 'string' &&
-          //     inputValue?.length > 0
-          //   ) {
-          //     console.log('in validation of string', typeof inputValue);
-          //     differingValue[key] = inputValue;
-          //   }
-
-          //   if (errorMsg && errorMsg.length > 0) {
-          //     this.throwError(errorMsg);
-          //     return;
-          //   }
-          //   console.log(
-          //     'matching value type...',
-          //     typeof inputValue,
-          //     differingValue[key],
-          //   );
-          // }
         }
       }
     }
@@ -2273,7 +1986,7 @@ export class DetailViewComponent implements OnInit, OnDestroy {
           this.isBodyLoading = false;
           this.snackBar.openFromComponent(
             ToasterComponent,
-            showAPIStatus(result.data, result.message)
+            showAPIStatus(result.data, result.message),
           );
         },
         (error) => {
@@ -2281,68 +1994,17 @@ export class DetailViewComponent implements OnInit, OnDestroy {
           this.isBodyLoading = false;
           this.snackBar.openFromComponent(
             ToasterComponent,
-            showAPIStatus([], '')
+            showAPIStatus([], ''),
           );
-        }
+        },
       );
     }
     return;
-    // let updateFields: any = {};
-
-    // let formValues = this.commonService.getGlobalSave();
-    // let keys = Object.keys(formValues);
-
-    // if (keys.length > 0) {
-    //   for (let key of keys) {
-    //     let unflattenObj = unflattenObject(formValues[key]);
-    //     updateFields = deepMerge(unflattenObj, updateFields);
-    //   }
-    // }
-
-    // const userCredentials = this.commonService.getUserCredentials();
-    // updateFields['_id'] = this.resourceId;
-    // const updateData = {
-    //   orgs_id: userCredentials.orgId,
-    //   users_id: userCredentials.userId,
-    //   roles_id: userCredentials.roleId,
-    //   data: [updateFields],
-    //   collection: this.collection,
-    //   typeId: this.viewMapType,
-    //   viewMapId: this.viewMapId || this.genericViewMapId,
-    //   action: 1,
-    //   // query: [['_id', 'in', [this.resourceId]]],
-    // };
-
-    // console.log('updated data in global save', updateData);
-    // this.isBodyLoading = true;
-    // this.backendService.updateAPI(updateData).subscribe(
-    //   (result: any) => {
-    //     console.log('UPDATE API RESULTS ', result);
-    //     console.log('UPDATE API RESULTS ', result);
-    //     const updatedData = flattenObj(result.data);
-    //     this.data = { ...this.data, ...updatedData };
-    //     this.makePolicy();
-    //     this.commonService.clearGlobalSave();
-    //     this.isBodyLoading = false;
-    //     this.snackBar.openFromComponent(
-    //       ToasterComponent,
-    //       showAPIStatus(result.data, result.message)
-    //     );
-    //   },
-    //   (error) => {
-    //     console.log('!! error from updateAPI', error);
-    //     this.isBodyLoading = false;
-    //     this.snackBar.openFromComponent(
-    //       ToasterComponent,
-    //       showAPIStatus([], '')
-    //     );
-    //   }
-    // );
   }
 
   findMatchingFields(
     policy: { [key: string]: FieldInterface },
-    keys: string[]
+    keys: string[],
   ): { [key: string]: FieldInterface }[] {
     let result: { [key: string]: FieldInterface }[] = []; // Result is now an array of objects
 
@@ -2399,7 +2061,7 @@ export class DetailViewComponent implements OnInit, OnDestroy {
       },
       (error: any) => {
         console.log('!! error from delete');
-      }
+      },
     );
   }
 
@@ -2421,7 +2083,7 @@ export class DetailViewComponent implements OnInit, OnDestroy {
       (result) => {
         this.removeWidgetFromViewMap(policy);
       },
-      (error: any) => {}
+      (error: any) => {},
     );
   }
 
@@ -2431,25 +2093,25 @@ export class DetailViewComponent implements OnInit, OnDestroy {
     if (policy.fieldviews_id) {
       let presentInCommon = this.checkIfFieldViewIsPresentInViewMap(
         this.entireCommonViewMap.view.body,
-        policy.fieldviews_id
+        policy.fieldviews_id,
       );
 
       let presentInType = this.checkIfFieldViewIsPresentInViewMap(
         this.entireTypeViewMap.view.body,
-        policy.fieldviews_id
+        policy.fieldviews_id,
       );
 
       //field view could be present in either of the viewMaps
       if (presentInCommon && !presentInType) {
         removedFieldViewId = removeFromViewMap(
           this.entireCommonViewMap.view['body'],
-          policy.fieldviews_id
+          policy.fieldviews_id,
         );
         updatedViewMap = this.entireCommonViewMap;
       } else if (!presentInCommon && presentInType) {
         removedFieldViewId = removeFromViewMap(
           this.entireTypeViewMap.view['body'],
-          policy.fieldviews_id
+          policy.fieldviews_id,
         );
         updatedViewMap = this.entireTypeViewMap;
       }
@@ -2475,10 +2137,10 @@ export class DetailViewComponent implements OnInit, OnDestroy {
               policy,
               updatedViewMap,
               presentInCommon,
-              presentInType
+              presentInType,
             );
           },
-          (error: any) => {}
+          (error: any) => {},
         );
       }
     }
@@ -2488,7 +2150,7 @@ export class DetailViewComponent implements OnInit, OnDestroy {
     policy: any,
     viewMap: any,
     presentInCommon: boolean,
-    presentInType: boolean
+    presentInType: boolean,
   ) {
     let widgetIds: any = [];
     let widgetCardFields: any = [];
@@ -2532,13 +2194,13 @@ export class DetailViewComponent implements OnInit, OnDestroy {
         // this.mockGetViewMap();
         this.isBodyLoading = false;
       },
-      (error) => {}
+      (error) => {},
     );
   }
 
   checkIfFieldViewIsPresentInViewMap(
     viewMap: any,
-    fieldviews_id: string
+    fieldviews_id: string,
   ): boolean {
     for (let key in viewMap) {
       if (viewMap.hasOwnProperty(key)) {
@@ -2551,7 +2213,7 @@ export class DetailViewComponent implements OnInit, OnDestroy {
         if (viewMap[key].childs) {
           const result = this.checkIfFieldViewIsPresentInViewMap(
             viewMap[key].childs,
-            fieldviews_id
+            fieldviews_id,
           );
           if (result) {
             return true; // Return true if found in recursion
@@ -2564,6 +2226,180 @@ export class DetailViewComponent implements OnInit, OnDestroy {
     return false;
   }
 
+  //calls read API for just the tabs
+  getTabData(
+    query: any,
+    projection: any,
+    fieldviews_id: string[],
+    tabInfo: any,
+    isGeneric?: boolean,
+    element?: FieldInterface,
+  ) {
+    console.log(
+      '$getting generic view map',
+      isGeneric,
+      structuredClone(element),
+      tabInfo,
+    );
+    let newFieldFormat = newGETFormat(projection, '', [], query, '', '', '');
+    const userCredentials = this.commonService.getUserCredentials();
+    const readSource = isNotPresent(element?.readSource)
+      ? 0
+      : element?.readSource;
+    const data = {
+      orgs_id: userCredentials.orgId,
+      users_id: userCredentials.userId,
+      roles_id: userCredentials.roleId,
+      fields: { ...newFieldFormat, query: `_id eq '${this.resourceId}' ` },
+      fieldViews: fieldviews_id.filter((fv_id) => fv_id != null),
+      conditionSource: `getSource eq ${readSource}`,
+      collection: this.collection,
+    };
+
+    //this loader should only come in user mode
+    // if (!this.isMagicModeEnabled) {
+    //   this.isLoading = true;
+    //   this.isBodyLoading = true;
+    // }
+    this.backendService.readv4(data).subscribe(
+      (result: any) => {
+        // this.isBodyLoading = false;
+        if (isGeneric) {
+          this.genericFields.concat(result.result.fields);
+          this.genericFieldViews.concat(result.result.fieldView);
+          this.genericdata = { ...this.genericdata, ...result.result.data };
+          this.commonService.setViewInformation(
+            this.genericFields,
+            this.genericFieldViews,
+            this.genericdata,
+            true,
+          );
+        } else {
+          this.fields.concat(result.result.fields);
+          this.fieldViews.concat(result.result.fieldView);
+          this.data = { ...this.data, ...result.result.data };
+          this.commonService.setViewInformation(
+            this.fields,
+            this.fieldViews,
+            this.data,
+            false,
+          );
+        }
+        // makeGridsterPolicy()
+        // ! softCode this later
+
+        if (isGeneric) {
+          makeGridsterPolicy(
+            this.genericGridsterPolicy['body'][tabInfo.tabContainerId]['1240'][
+              'childs'
+            ][tabInfo.tabKey].childs,
+            result.result.fields,
+            result.result.fieldView,
+            this.genericdata,
+            0,
+            0,
+            0,
+            this.commonService,
+          );
+
+          const containerArray = findObjectWithValRepresentation(
+            this.genericGridsterPolicy['body'][tabInfo.tabContainerId]['1240'][
+              'childs'
+            ][tabInfo.tabKey].childs,
+            '1240',
+            26,
+            [],
+          );
+          const isMagicEnabled = this.commonService.getMagicMode();
+
+          // containerKeys.forEach((key) => {
+          containerArray.forEach((containerObject: any) => {
+            const output = fixLayoutWithScreenSize(
+              containerObject['1240'].childs,
+              rowsBasedOnValRepresentation,
+              '1240',
+              isMagicEnabled,
+            );
+            const maxHeight = Math.max(
+              output.maxHeight[0],
+              output.maxHeight[1],
+            );
+            containerObject['1240'].layout.rows =
+              Math.ceil(maxHeight * 1.5) + 5;
+
+            console.log('This is the container object', containerObject);
+          });
+          this.commonService.setTabPolicy(tabInfo);
+          this.commonService.emitGenericGridster(this.genericGridsterPolicy);
+          if (!this.viewMapType) {
+            this.commonService.emitGridster(this.genericGridsterPolicy);
+            // this.isBodyLoading = false;
+
+            this.commonService.setMagicModeLoaderListener(false);
+          }
+        } else {
+          makeGridsterPolicy(
+            this.gridsterPolicy['body'][tabInfo.tabContainerId]['1240'][
+              'childs'
+            ][tabInfo.tabKey].childs,
+            result.result.fields,
+            result.result.fieldView,
+            this.data,
+            0,
+            0,
+            0,
+            this.commonService,
+            null,
+            null,
+            null,
+            'body',
+          );
+
+          const containerArray = findObjectWithValRepresentation(
+            this.gridsterPolicy['body'][tabInfo.tabContainerId]['1240'][
+              'childs'
+            ][tabInfo.tabKey].childs,
+            '1240',
+            26,
+            [],
+          );
+          const isMagicEnabled = this.commonService.getMagicMode();
+
+          // containerKeys.forEach((key) => {
+          containerArray.forEach((containerObject: any) => {
+            const output = fixLayoutWithScreenSize(
+              containerObject['1240'].childs,
+              rowsBasedOnValRepresentation,
+              '1240',
+              isMagicEnabled,
+            );
+            const maxHeight = Math.max(
+              output.maxHeight[0],
+              output.maxHeight[1],
+            );
+            containerObject['1240'].layout.rows =
+              Math.ceil(maxHeight * 1.5) + 5;
+
+            console.log('This is the container object', containerObject);
+          });
+
+          this.commonService.setTabPolicy(tabInfo);
+          this.commonService.emitGridster(this.gridsterPolicy);
+          // this.isBodyLoading = false;
+          this.commonService.setMagicModeLoaderListener(false);
+        }
+        console.log('ADDINGAFECTE');
+        addAffectee(this.commonService);
+      },
+      (error) => {
+        console.log('!! error from read', error);
+        this.commonService.setMagicModeLoaderListener(false);
+        this.isBodyLoading = false;
+        this.isLoading = false;
+      },
+    );
+  }
+
   utcToEpoch(datestring: Date) {
     const date = new Date(datestring);
     return Math.floor(date.getTime() / 1000);
@@ -2571,12 +2407,19 @@ export class DetailViewComponent implements OnInit, OnDestroy {
   throwError(message: string) {
     this.snackBar.openFromComponent(
       ToasterComponent,
-      showAPIStatus([], message)
+      showAPIStatus([], message),
     );
   }
   isNumeric(str: string) {
     // Regular expression to check if the string contains only digits
     const regex = /^\d+$/;
     return regex.test(str);
+  }
+
+  isPolicyPresent(policy: any): boolean {
+    const childKeys = Object.keys(policy);
+    let length = childKeys.length;
+
+    return length > 0;
   }
 }

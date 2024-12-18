@@ -29,13 +29,13 @@ export class PopupComponent implements OnInit, AfterViewInit {
     @Inject(MAT_DIALOG_DATA) public elementData: any,
     public dialogRef: MatDialogRef<PopupComponent>,
     private commonService: CommonService,
-    private backendService: BackendService
+    private backendService: BackendService,
   ) {}
   noOfColumns: number = 30;
   fixedRowHeight: number = 16;
   headerFooterRowHeight: number = 40;
   magicModeEnabled: boolean = false;
-
+  inMagicModal: boolean = this.elementData.inMagicModal;
   inputValue = this.elementData.theme;
   currentInputValue = structuredClone(this.inputValue);
   title = this.elementData.key;
@@ -607,7 +607,10 @@ export class PopupComponent implements OnInit, AfterViewInit {
       this.commonService.callCta(item);
     }
 
-    if (!isNotPresent(item.cta) && !this.magicModeEnabled) {
+    if (
+      !isNotPresent(item.cta) &&
+      (!this.magicModeEnabled || this.inMagicModal)
+    ) {
       this.commonService.callCta(item);
     }
   }

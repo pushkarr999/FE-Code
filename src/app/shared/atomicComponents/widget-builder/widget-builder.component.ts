@@ -62,7 +62,7 @@ export class WidgetBuilderComponent
   constructor(
     private _backendService: BackendService,
     private commonService: CommonService,
-    private snackBar: MatSnackBar
+    private snackBar: MatSnackBar,
   ) {}
   ngOnChanges(changes: SimpleChanges): void {
     this.loadData();
@@ -150,6 +150,71 @@ export class WidgetBuilderComponent
     // }
 
     return;
+    if (this.widgetTypeId !== '00000003' && this.widgetTypeId !== '') {
+      try {
+        this.widget = echarts.init(this.widgetHTMLElement);
+        if ('options' in structuredClone(this.widgetData) == false) {
+          throw new Error('No widget options');
+        }
+        this.option = this.widgetData.options;
+        console.log(
+          '$widgetOptions ',
+          this.widgetCardId,
+          // widgetCardIdFromGV,
+          this.option,
+          !Array.isArray(this.option.series),
+        );
+        // this.isLoading=false
+        this.option = this.unstringifyFormatter(this.option);
+
+        // series object and series.data .lenght ==0 then throw error
+        // else setOption
+        // console.log("");
+
+        if (
+          typeof this.option.series == 'object' &&
+          (this.option?.series as any).data?.length == 0
+        ) {
+          // this.isLoading=false
+          throw new Error('Widget options undefined');
+        } else if ('options' in this.widgetData == false) {
+          throw new Error('No widget options');
+        } else {
+          this.widget.setOption(this.option);
+          // this.isLoading=false
+          console.log(
+            this.widgetData,
+            'Widget options set ',
+            this.option,
+            this.widget,
+            this.widget.setOption(this.option),
+          );
+        }
+        // if (
+        //   this.option &&
+        //   this.option?.series
+        // ){
+        //   this.widget.setOption(this.option);
+        // }else if((this.option?.series as any).data.length>0 ){
+        //   this.widget.setOption(this.option);
+        // }
+        // else {
+        //   throw new Error('Widget options undefined');
+        // }
+      } catch (error) {
+        console.log('EROR:', error);
+        this.isError = true;
+        // this.isLoading=false
+        console.log('Error: ', error);
+
+        console.log('EROR:', error);
+        // this.isLoading=false
+        // this.isError = true;
+      }
+      this.isLoading = false;
+    } else {
+      this.isLoading = false;
+    }
   }
   ngOnDestroy(): void {
     this.widgetResizeListener?.unsubscribe();
@@ -173,7 +238,7 @@ export class WidgetBuilderComponent
 
   ngAfterViewInit(): void {
     this.widgetHTMLElement = document.getElementById(
-      'widget' + this.widgetCardId
+      'widget' + this.widgetCardId,
     ) as HTMLElement;
 
     setTimeout(() => {

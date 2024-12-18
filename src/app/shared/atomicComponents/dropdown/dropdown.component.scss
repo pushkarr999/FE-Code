@@ -15,8 +15,11 @@
 }
 .labelAndIcon {
   display: flex;
-  width: 19ch;
-  max-width: 23ch;
+  min-width: 190px;
+  // max-width: 23ch;
+  font-family: inherit;
+  color: inherit;
+  font-size: inherit;
 }
 
 .maxWidth {
@@ -29,23 +32,30 @@
   max-width: 100%;
   min-width: 100%;
   justify-content: space-between;
+  font-size: 0.75rem;
+  color: #6c757d;
+  font-family: Poppins;
   // align-items: center;
   .dropdownLabel {
     // position: fixed;
-    font-size: 0.75rem;
-    color: #6c757d;
     margin-right: 4px;
     white-space: nowrap;
     max-width: 21ch;
     text-overflow: ellipsis;
     white-space: nowrap;
     overflow: hidden;
+    font-family: inherit;
+    color: inherit;
+    font-size: inherit;
   }
   .colon {
     font-size: 0.75rem;
     color: #6c757d;
     margin-right: 4px;
     white-space: nowrap;
+    font-family: inherit;
+    color: inherit;
+    font-size: inherit;
   }
 }
 .dropdown {
@@ -330,4 +340,19 @@
   align-items: center;
   padding-inline: 1rem;
   cursor: pointer;
+}
+
+// .dropDownInputField{
+
+//   ::ng-deep .mat-mdc-form-field-type-mat-select .mat-mdc-text-field-wrapper:hover{
+//     background-color: #f8f9fa !important;
+//     border-radius: 4px;
+//   }
+// }
+.dropDownInputField {
+  ::ng-deep .mat-mdc-text-field-wrapper:hover {
+    // background-color: black !important;;
+    background-color: #f8f9fa !important;
+    border-radius: 4px;
+  }
 }

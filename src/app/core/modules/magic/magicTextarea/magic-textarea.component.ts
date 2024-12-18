@@ -24,7 +24,7 @@ export class MagicTextareaComponent implements OnInit, OnDestroy {
   constructor(
     public dialogRef: MatDialogRef<PopupComponent>,
     private dialog: MatDialog,
-    private commonService: CommonService
+    private commonService: CommonService,
   ) {}
   @Input() element!: FieldInterface;
   @Input() selectedElement!: any;
@@ -271,7 +271,7 @@ export class MagicTextareaComponent implements OnInit, OnDestroy {
           return match.trim();
         }
         return insideQuotes ? match : '';
-      }
+      },
     );
     return result;
   }
@@ -343,14 +343,14 @@ export class MagicTextareaComponent implements OnInit, OnDestroy {
               [`${this.element.key}`]: {},
             };
             this.selectedElement[`${this.element.key}`] = JSON.stringify(
-              structuredClone(newCode)
+              structuredClone(newCode),
             );
             // newCode=JSON.parse(newCode);
 
             //  newCode = JSON.parse(newCode);
             this.commonService.setDatainMagicNavbar(
               `${this.element.key}`,
-              newCode
+              newCode,
             );
             this.newDataSubscription && this.newDataSubscription.unsubscribe();
             // console.log(

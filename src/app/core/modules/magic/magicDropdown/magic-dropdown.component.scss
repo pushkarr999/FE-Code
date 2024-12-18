@@ -53,6 +53,20 @@
     position: relative;
   }
 
+  .disabled {
+    ::ng-deep .mat-mdc-select-min-line,
+    .mat-mdc-select-placeholder,
+    .mat-mdc-select-value {
+      font-family: Poppins;
+      font-size: 12px;
+      font-weight: 400;
+      line-height: 130%;
+      color: #e3e6e8 !important;
+      top: -2px;
+      position: relative;
+    }
+  }
+
   ::ng-deep .mat-mdc-select-placeholder {
     font-family: Poppins;
     font-size: 12px;
@@ -106,6 +120,7 @@
 .matOption {
   color: #30d5c8 !important;
 }
+
 .optionDiv {
   ::ng-deep .mat-mdc-option .mdc-list-item__primary-text {
     text-wrap: nowrap !important;
@@ -113,9 +128,11 @@
     overflow: hidden;
   }
 }
+
 .mat-mdc-option:hover:not(.mdc-list-item--disabled) {
   // background-color: #494949 !important; // keep it
 }
+
 // .mat-mdc-option:focus.mdc-list-item,
 .mat-mdc-option.mat-mdc-option-active.mdc-list-item {
   // background-color: #3b3b3b !important; // keep it
@@ -134,9 +151,11 @@
 .dropDownOpen {
   transform: rotate(180deg);
 }
+
 .dropDownClose {
   transform: rotate(0deg);
 }
+
 .dropdownIcon {
   stroke: #d9d9d9;
   // stroke: #6c757d;
@@ -144,9 +163,11 @@
 }
 
 ::ng-deep .mat-mdc-select-panel:has(.optionDiv) {
-  max-height: 300px; /* Set the maximum height to enable scrolling */
+  max-height: 300px;
+  /* Set the maximum height to enable scrolling */
   width: 200px !important;
-  overflow-y: auto; /* Enable vertical scrolling */
+  overflow-y: auto;
+  /* Enable vertical scrolling */
 
   /* Custom scrollbar styles */
   &::-webkit-scrollbar {
@@ -168,6 +189,7 @@
   display: flex;
   flex-direction: column;
   gap: 0.5rem;
+
   ::ng-deep
     .mat-mdc-text-field-wrapper:not(.mdc-text-field--outlined)
     .mat-mdc-form-field-infix {
@@ -186,10 +208,7 @@
   }
   .disabled {
     ::ng-deep .mat-mdc-text-field-wrapper {
-      background-color: var(
-        --magic-auth-textbox-disable-background-color,
-        #3c3c3e
-      ) !important;
+      background-color: #495057 !important;
     }
   }
 }
@@ -252,24 +271,34 @@
 }
 
 .loader {
-  --loader-size: 50px;
+  --loader-size: 32px;
   width: var(--loader-size);
   aspect-ratio: 1;
 
   position: absolute;
-  top: calc(50% - var(--loader-size));
-  left: calc(50% - var(--loader-size));
+  top: calc(54% - var(--loader-size));
+  left: calc(58% - var(--loader-size));
 
   border-radius: 50%;
   background:
-    radial-gradient(farthest-side, #326ee9 94%, #0000) top/8px 8px no-repeat,
-    conic-gradient(#0000 30%, #326ee9);
+    radial-gradient(farthest-side, #30d5c8 94%, #0000) top/8px 8px no-repeat,
+    conic-gradient(#0000 30%, #30d5c8);
   -webkit-mask: radial-gradient(farthest-side, #0000 calc(100% - 8px), #000 0);
   mask: radial-gradient(farthest-side, #0000 calc(100% - 8px), #000 0);
   animation: l13 1s infinite linear;
 }
+
 @keyframes l13 {
   100% {
     transform: rotate(1turn);
   }
+}
+
+.iconStyle {
+  justify-content: center;
+  align-content: center;
+  flex-wrap: wrap;
+  display: flex;
+  height: 1rem;
+  width: 1rem;
 }

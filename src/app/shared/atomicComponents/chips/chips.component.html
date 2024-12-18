@@ -1,4 +1,4 @@
-<div class="chipsContainer">
+<div class="chipsContainer" [customStyle]="element">
   <div
     class="labelAndIcon"
     *ngIf="
@@ -44,6 +44,9 @@
         display: flex;
         align-items: center;
         padding-right: 4px;
+        font-family: inherit;
+        color: inherit;
+        font-size: inherit;
       "
     >
       :
@@ -83,6 +86,7 @@
         (element.visibility !== undefined &&
           element.visibility != VISIBILITY_ENUM['LABEL']))
     "
+    style="color: inherit; font-family: inherit"
   >
     <div
       *ngFor="let chip of chips"

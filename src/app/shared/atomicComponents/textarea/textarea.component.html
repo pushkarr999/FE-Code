@@ -1,5 +1,6 @@
 <div
   class="textareaContainer"
+  [customStyle]="element"
   [ngClass]="{
     invisibleField: magicModeEnabled && !inMagicModal && !element.isVisible,
   }"
@@ -43,7 +44,14 @@
             element.visibility ==
               VISIBILITY_ENUM['LABEL_WITH_COLON_AND_VALUE']))
       "
-      style="font-size: 12px; display: flex; padding-right: 4px"
+      style="
+        font-size: 12px;
+        display: flex;
+        padding-right: 4px;
+        font-family: inherit;
+        color: inherit;
+        font-size: inherit;
+      "
     >
       : </span
     ><mat-icon
@@ -69,7 +77,12 @@
   </div>
   <mat-form-field
     class="textAreaFormField"
-    [ngClass]="element['1240'].valRepresentation == 28 ? 'code' : ''"
+    [ngClass]="
+      element['1240'].valRepresentation == 28 &&
+      (!magicModeEnabled || element.canEdit)
+        ? 'code'
+        : ''
+    "
     appearance="outline"
     *ngIf="
       element &&
@@ -92,6 +105,7 @@
       [disabled]="(magicModeEnabled && !inMagicModal) || !element.canEdit"
       [placeholder]="element.placeHolder || ''"
       [(ngModel)]="element.fValue"
+      ngDefaultControl
       >{{ element.fValue }}</textarea
     >
     <!-- <div *ngIf="element['1240'].valRepresentation==28" class="textArea abc" (click)="openModal()"> -->
@@ -113,6 +127,7 @@
       [placeholder]="element.placeHolder + ''"
       style="overflow: hidden !important"
       [(ngModel)]="getModel"
+      ngDefaultControl
     ></textarea>
     <!-- </div> -->
     <!-- {{element.fValue | json}} -->

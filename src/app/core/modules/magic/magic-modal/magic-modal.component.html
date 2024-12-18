@@ -56,5 +56,8 @@
       [isMagic]="isMagicModeEnabled"
     ></app-ui-builder> -->
   </div>
+  <div class="magicModalFooter">
+    <app-button (click)="onSave()" [element]="footerPolicy"></app-button>
+  </div>
 </div>
 <div *ngIf="isBodyLoading" class="overlayMagicModelLoader"></div>

@@ -9,7 +9,7 @@ import { MAT_DIALOG_DATA, MatDialogRef } from '@angular/material/dialog';
 export class DeleteFilterModalComponent {
   constructor(
     public dialogRef: MatDialogRef<DeleteFilterModalComponent>,
-    @Inject(MAT_DIALOG_DATA) public data: any
+    @Inject(MAT_DIALOG_DATA) public data: any,
   ) {}
   // @Input() element!:any;
   modalType!: string;

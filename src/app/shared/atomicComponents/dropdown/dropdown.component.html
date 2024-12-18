@@ -67,8 +67,8 @@
       [customToolTip]="element.help"
     ></mat-icon>
   </div>
+  <!-- [customStyle]="element['1240']" -->
   <mat-form-field
-    [customStyle]="element['1240']"
     *ngIf="
       element &&
       ((element[1240] &&
@@ -99,6 +99,7 @@
         panelClass="userConsoleDropdown"
         #select="matSelect"
         #dropdown
+        ngDefaultControl
         [disabled]="
           !element.canEdit ||
           (magicModeEnabled && !inMagicModal) ||

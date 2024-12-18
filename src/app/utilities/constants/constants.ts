@@ -23,8 +23,10 @@ export const VIEW_MAP_TYPE: EnumInterface = {
 };
 
 export const VIEW_URL_ENUM: EnumInterface = {
+  0: 'navbar',
   1: 'list',
   2: 'detail',
+  3: 'search',
 };
 export const DEFAULT_VALUE_OF_TYPES: any = {
   1: 0,
@@ -347,6 +349,7 @@ export const keysToInsertInsideScreen: string[] = [
   'edit',
   'access_view',
   'access_control',
+  'accessControl',
 ];
 
 export const screenSizes: string[] = ['1240'];
@@ -498,9 +501,7 @@ export const NEW_FIELDS_DATA: DataInterface = {
       isVisible: true,
       '1240': {
         valRepresentation: 11,
-        visible: {
-          isVisible: true,
-        },
+
         layout: {
           rows: 2,
           cols: 5,
@@ -529,9 +530,7 @@ export const NEW_FIELDS_DATA: DataInterface = {
       '1240': {
         visibility: 1,
         valRepresentation: 11,
-        visible: {
-          isVisible: true,
-        },
+
         theme:
           '{\ncolor: var(--body-regular);\ndisplay: flex !important;\nalign-items: center !important;\njustify-content: flex-start !important;\n}',
         layout: {
@@ -558,9 +557,7 @@ export const NEW_FIELDS_DATA: DataInterface = {
       isVisible: true,
       '1240': {
         valRepresentation: 11,
-        visible: {
-          isVisible: true,
-        },
+
         layout: {
           rows: 1,
           cols: 1,
@@ -587,9 +584,7 @@ export const NEW_FIELDS_DATA: DataInterface = {
       isVisible: true,
       '1240': {
         valRepresentation: 19,
-        visible: {
-          isVisible: true,
-        },
+
         layout: {
           rows: 1,
           cols: 1,
@@ -611,9 +606,7 @@ export const NEW_FIELDS_DATA: DataInterface = {
       isVisible: true,
       '1240': {
         valRepresentation: 18,
-        visible: {
-          isVisible: true,
-        },
+
         layout: {
           rows: 1,
           cols: 1,
@@ -635,9 +628,7 @@ export const NEW_FIELDS_DATA: DataInterface = {
       isVisible: true,
       '1240': {
         valRepresentation: 20,
-        visible: {
-          isVisible: true,
-        },
+
         layout: {
           rows: 5,
           cols: 1,
@@ -659,9 +650,7 @@ export const NEW_FIELDS_DATA: DataInterface = {
       isVisible: true,
       '1240': {
         valRepresentation: 28,
-        visible: {
-          isVisible: true,
-        },
+
         layout: {
           rows: 5,
           cols: 1,
@@ -683,9 +672,7 @@ export const NEW_FIELDS_DATA: DataInterface = {
       isVisible: true,
       '1240': {
         valRepresentation: 20,
-        visible: {
-          isVisible: true,
-        },
+
         layout: {
           rows: 5,
           cols: 1,
@@ -707,9 +694,7 @@ export const NEW_FIELDS_DATA: DataInterface = {
       isVisible: true,
       '1240': {
         valRepresentation: 39,
-        visible: {
-          isVisible: true,
-        },
+
         layout: {
           rows: 5,
           cols: 1,
@@ -730,9 +715,7 @@ export const NEW_FIELDS_DATA: DataInterface = {
       isVisible: true,
       '1240': {
         valRepresentation: 20, // not sure change later(jacob)
-        visible: {
-          isVisible: true,
-        },
+
         layout: {
           rows: 1,
           cols: 1,
@@ -753,9 +736,7 @@ export const NEW_FIELDS_DATA: DataInterface = {
       isVisible: true,
       '1240': {
         valRepresentation: 20, // not sure change later(jacob)
-        visible: {
-          isVisible: true,
-        },
+
         layout: {
           rows: 1,
           cols: 1,
@@ -777,9 +758,7 @@ export const NEW_FIELDS_DATA: DataInterface = {
       isVisible: true,
       '1240': {
         valRepresentation: 0, // not sure change later(jacob)
-        visible: {
-          isVisible: true,
-        },
+
         layout: {
           rows: 1,
           cols: 1,
@@ -804,9 +783,7 @@ export const NEW_FIELDS_DATA: DataInterface = {
       '1440': {
         defaultView: 1,
         valRepresentation: 3,
-        visible: {
-          isVisible: true,
-        },
+
         layout: {
           rows: 1,
           cols: 1,
@@ -817,9 +794,7 @@ export const NEW_FIELDS_DATA: DataInterface = {
       '1240': {
         defaultView: 1,
         valRepresentation: 3,
-        visible: {
-          isVisible: true,
-        },
+
         layout: {
           rows: 1,
           cols: 1,
@@ -831,9 +806,7 @@ export const NEW_FIELDS_DATA: DataInterface = {
       '900': {
         defaultView: 1,
         valRepresentation: 3,
-        visible: {
-          isVisible: true,
-        },
+
         layout: {
           rows: 1,
           cols: 1,
@@ -844,9 +817,7 @@ export const NEW_FIELDS_DATA: DataInterface = {
       '600': {
         defaultView: 1,
         valRepresentation: 3,
-        visible: {
-          isVisible: true,
-        },
+
         layout: {
           rows: 1,
           cols: 1,
@@ -857,9 +828,7 @@ export const NEW_FIELDS_DATA: DataInterface = {
       '500': {
         defaultView: 1,
         valRepresentation: 3,
-        visible: {
-          isVisible: true,
-        },
+
         layout: {
           rows: 1,
           cols: 1,
@@ -885,9 +854,7 @@ export const NEW_FIELDS_DATA: DataInterface = {
       '1240': {
         visibility: 0,
         valRepresentation: 31,
-        visible: {
-          isVisible: true,
-        },
+
         layout: {
           rows: 1,
           cols: 1,
@@ -915,9 +882,7 @@ export const NEW_FIELDS_DATA: DataInterface = {
         visibility: 1,
 
         valRepresentation: 31,
-        visible: {
-          isVisible: true,
-        },
+
         theme:
           '{\ncolor: var(--body-regular);\ndisplay: flex !important;\nalign-items: center !important;\njustify-content: flex-start !important;\npadding-left: 0.5rem;\ngap: 0.5rem\n}',
         layout: {
@@ -1164,7 +1129,7 @@ export const NEW_COMPONENT_DATA: DataInterface = {
 };
 
 export const NAVBAR_FIELDS: DataInterface = {
-  newFields: ['0', '12'],
+  newFields: ['0', '12', '15', '21'],
   components: ['3'],
   existingField: true,
 };
@@ -1223,7 +1188,7 @@ export const GROUPBY_FIELDS: DataInterface = {
 export const ADD_SIDEBAR_PER_VIEW: DataInterface = {
   list: [
     [],
-    ['0', '1', '2', '3', '4', '5', '6', '7', '8', '9', '15', '16', '17', '18'],
+    ['0', '1', '2', '3', '4', '5', '7', '8', '15', '16', '17', '18'],
     [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 16, 17, 18],
   ],
   detail: [
@@ -1232,7 +1197,7 @@ export const ADD_SIDEBAR_PER_VIEW: DataInterface = {
     [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 16, 17, 18],
   ],
   search: [[], ['14', '15'], [0, 7, 4]],
-  navbar: [['3'], ['12', '15'], [12]],
+  navbar: [['3'], ['12', '15'], [12, 21]],
   flow: [[], []],
 };
 
@@ -1744,3 +1709,67 @@ export const AFFECTED_FIELD_CHANGES = [
   'name',
   'value',
 ];
+
+export const EMPTY_VALUES_PER_VALUETYPE: any = {
+  0: false,
+  1: null,
+  2: null,
+  3: '',
+  4: [],
+  5: {},
+  6: '',
+  7: [],
+  8: [],
+  9: [],
+};
+
+export const DEFAULT_VALREPS_FOR_TABLE: any = {
+  0: {
+    edit: 19,
+    read: 19,
+  },
+  1: {
+    edit: 11,
+    read: 0,
+  },
+  2: {
+    edit: 11,
+    read: 0,
+  },
+  3: {
+    edit: 11,
+    read: 0,
+  },
+  4: {
+    edit: 20,
+    read: 0,
+  },
+  5: {
+    edit: 18,
+    read: 0,
+  },
+  6: {
+    edit: 0,
+    read: 0,
+  },
+  7: {
+    edit: 20,
+    read: 0,
+  },
+  8: {
+    edit: 39,
+    read: 39,
+  },
+  16: {
+    edit: 39,
+    read: 39,
+  },
+  17: {
+    edit: 16,
+    read: 0,
+  },
+  18: {
+    edit: 17,
+    read: 0,
+  },
+};

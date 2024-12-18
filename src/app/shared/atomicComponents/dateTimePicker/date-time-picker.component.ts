@@ -1,4 +1,12 @@
-import { Component, Input, ViewChild, ElementRef } from '@angular/core';
+import {
+  Component,
+  Input,
+  ViewChild,
+  ElementRef,
+  Output,
+  EventEmitter,
+  SimpleChanges,
+} from '@angular/core';
 import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
 import { VISIBILITY_ENUM } from 'src/app/utilities/constants/constants';
 import FieldInterface from 'src/app/utilities/interfaces/field.interface';
@@ -36,6 +44,8 @@ export class DateTimePickerComponent implements ControlValueAccessor {
   @Input() set fValue(value: number | string) {
     this.ngOnInit();
   }
+  @Input() tableInput!: any;
+  @Output() valueChange = new EventEmitter<any>();
   VISIBILITY_ENUM = VISIBILITY_ENUM;
 
   showDatepicker: boolean = true;
@@ -75,6 +85,11 @@ export class DateTimePickerComponent implements ControlValueAccessor {
 
   ngOnInit() {
     let dateIntermediate: any;
+    //if this is a table textbox then deep copy the reference of row
+    if (!!this.tableInput) {
+      this.element = structuredClone(this.element);
+    }
+
     if (!this.element?.fValue || this.element?.fValue == null) {
       this.formattedDateTime = '';
     } else if (Math.abs(this.element.fValue) <= 86401) {
@@ -109,6 +124,13 @@ export class DateTimePickerComponent implements ControlValueAccessor {
         else if (period.toUpperCase() === 'AM' && hours == 12) hours = 0;
         this.timeElement.fValue = hours * 3600 + minutes * 60 + +seconds;
       }
+    }
+    console.log('Updated elementdt:', structuredClone(this.element));
+  }
+
+  ngOnChanges(change: SimpleChanges) {
+    if (!!change['tableInput']) {
+      this.element.fValue = structuredClone(this.tableInput);
     }
   }
 
@@ -207,7 +229,7 @@ export class DateTimePickerComponent implements ControlValueAccessor {
       }
 
       this.formattedDateTime = structuredClone(
-        this.formatDateTime(this.dateTimeInput)
+        this.formatDateTime(this.dateTimeInput),
       );
     } else {
       this.formattedDateTime = '';
@@ -216,6 +238,7 @@ export class DateTimePickerComponent implements ControlValueAccessor {
 
   onChange = (input: any) => {
     console.log('WRITE VALUE', input);
+    this.valueChange.emit({ value: input, key: this.element.key });
   };
 
   inputChanges(event: any) {
@@ -301,7 +324,7 @@ export class DateTimePickerComponent implements ControlValueAccessor {
     };
 
     let formattedDate = new Intl.DateTimeFormat('en-GB', options).format(
-      validDate
+      validDate,
     );
 
     // Replace comma with hyphen (leave AM/PM as uppercase)
@@ -318,7 +341,7 @@ export class DateTimePickerComponent implements ControlValueAccessor {
       minutes: string;
       seconds: string;
       meridian: string;
-    }
+    },
   ): Date | null {
     if (!dateObj) {
       console.log('Invalid date object');
@@ -347,7 +370,7 @@ export class DateTimePickerComponent implements ControlValueAccessor {
       day,
       hours24,
       parseInt(minutes, 10),
-      parseInt(seconds, 10)
+      parseInt(seconds, 10),
     );
 
     return updatedDate;

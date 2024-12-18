@@ -150,10 +150,10 @@ export class CheckboxComponent implements ControlValueAccessor, OnInit {
 
             if (isCaptionVisible) {
               const trueOption = valueOptions.find(
-                (option) => option.key === this.element.fValue
+                (option) => option.key === this.element.fValue,
               );
               const falseOption = valueOptions.find(
-                (option) => option.key === this.element.fValue
+                (option) => option.key === this.element.fValue,
               );
 
               if (this.element.fValue) {

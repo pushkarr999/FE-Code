@@ -20,11 +20,13 @@ export class CodeEditorComponent implements AfterViewInit {
   constructor(
     private commonService: CommonService,
     public dialogRef: MatDialogRef<CodeEditorComponent>,
-    @Inject(MAT_DIALOG_DATA) public data: any
+    @Inject(MAT_DIALOG_DATA) public data: any,
   ) {}
   @ViewChild('editor') private editor!: ElementRef<HTMLElement>;
   @Input() inputValue!: any;
   @Input() element!: any;
+  @Input() inMagicModal!: boolean;
+
   magicModeEnabled!: boolean;
   aceEditor: any;
   type: string = '';
@@ -59,16 +61,16 @@ export class CodeEditorComponent implements AfterViewInit {
     }, 100);
     ace.config.set(
       'basePath',
-      'https://unpkg.com/ace-builds@1.4.12/src-noconflict'
+      'https://unpkg.com/ace-builds@1.4.12/src-noconflict',
     );
 
     // content to be shown in code editor
     this.aceEditor.session.setValue(`${this.inputValue}`); //  '{height:"2rem", width: "2rem",}'
     this.aceEditor.setOptions({ fontFamily: 'monospace' });
     this.aceEditor.setOption('printMargin', false);
-    if (this.magicModeEnabled) {
+    if (this.magicModeEnabled && !this.inMagicModal) {
       this.aceEditor.setTheme('ace/theme/twilight');
-    } else if (!this.magicModeEnabled) {
+    } else if (!this.magicModeEnabled || this.inMagicModal) {
       this.aceEditor.setTheme('ace/theme/chrome');
     }
 

@@ -5,9 +5,11 @@
       element &&
       ((element[1240] &&
         element[1240].visibility !== undefined &&
-        element[1240].visibility !== VISIBILITY_ENUM['VALUE']) ||
+        element[1240].visibility !== VISIBILITY_ENUM['VALUE'] &&
+        element[1240].visibility !== VISIBILITY_ENUM['VALUE_WITH_CAPTION']) ||
         (element.visibility !== undefined &&
-          element.visibility !== VISIBILITY_ENUM['VALUE']))
+          element.visibility !== VISIBILITY_ENUM['VALUE'] &&
+          element.visibility !== VISIBILITY_ENUM['VALUE_WITH_CAPTION']))
     "
     [ngClass]="hideLabel ? '' : 'minWidthLabelAndIcon'"
   >
@@ -48,6 +50,9 @@
         display: flex;
         align-items: center;
         padding-right: 4px;
+        font-family: inherit;
+        color: inherit;
+        font-size: inherit;
       "
     >
       :
