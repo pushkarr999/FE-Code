@@ -275,7 +275,10 @@ export class NavBarModalComponent implements OnInit, AfterViewInit {
     //     .join(', ')}] `;
     // }
     console.log('related modal opened, button id:', id, 'qurey', this.query);
-    this.getExistingFields();
+    if(this.currentMode==3){
+      
+      this.getExistingFields();
+    }
   }
   next(){
     this.currentMode=2
@@ -382,6 +385,10 @@ export class NavBarModalComponent implements OnInit, AfterViewInit {
     //! now it is disabled so commented.
     this.currentMode = 3;
     this.existingFieldClicked = true;
+    if(this.currentMode==3){
+      
+      this.getExistingFields();
+    }
     // this.currentMode = 2;
   }
 

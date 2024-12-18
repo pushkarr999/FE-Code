@@ -145,6 +145,8 @@ export class NewFieldModalComponent implements OnInit, AfterViewInit {
   selectedForeignKey: string = '_id';
   selectedDatabase: string = 'application';
 
+  buttonId: string = '';
+
   ngOnInit(): void {
     this.activatedRouteSubscription = this.activatedRoute.queryParams.subscribe(
       (params) => {
@@ -153,10 +155,9 @@ export class NewFieldModalComponent implements OnInit, AfterViewInit {
         }
       },
     );
-    let id = this.elementData.buttonId;
+    this.buttonId = this.data.buttonId;
 
     console.log('elementData.buttonId', this.elementData.buttonId);
-    console.log('related modal opened, button id:', id, 'qurey', this.query);
   }
   ngAfterViewInit(): void {}
 

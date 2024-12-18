@@ -180,7 +180,7 @@ export class UiBuilderComponent {
     if (this.router.url.includes('magic=true')) {
       this.isMagic = true;
     }
-    console.log('uiBUILDER GRIDKEY ', this.gridKey);
+    // console.log('uiBUILDER GRIDKEY ', this.gridKey);
     this.activatedRoute.queryParams.subscribe((params) => {
       if (params['collection'] != undefined) {
         this.collection = params['collection'];
@@ -260,7 +260,7 @@ export class UiBuilderComponent {
             };
           }
         });
-        console.log('changed keys: ', changedKeys);
+        // console.log('changed keys: ', changedKeys);
 
         this.callUpdateAfterAccordionDrop(changedKeys);
       });
@@ -268,7 +268,7 @@ export class UiBuilderComponent {
     this.getHandleAccordionDrop = this.commonService
       .getHandleAccordionDrop()
       .subscribe((accordion: string) => {
-        console.log('handle', accordion);
+        // console.log('handle', accordion);
         let currentY = this.gridsterPolicy[accordion]['1240'].layout.y;
         let currentX = this.gridsterPolicy[accordion]['1240'].layout.x;
         let currentH = this.gridsterPolicy[accordion]['1240'].layout.rows;
@@ -300,7 +300,7 @@ export class UiBuilderComponent {
             }
           }
         });
-        console.log('changed keys: ', changedKeys);
+        // console.log('changed keys: ', changedKeys);
 
         this.callUpdateAfterAccordionDrop(changedKeys);
       });
@@ -327,7 +327,7 @@ export class UiBuilderComponent {
     this.widgetDragStopSubscription = this.commonService
       .getWidgetDragStop()
       .subscribe((obj: any) => {
-        console.log('DRAG START OF COLLECTION stopped drag');
+        // console.log('DRAG START OF COLLECTION stopped drag');
         // this.modelWidgetDropped = false;
         if (this.grid && this.grid.el)
           if (
@@ -741,7 +741,7 @@ export class UiBuilderComponent {
             const element = document.getElementById(
               elementKey.key + this.gridKey + 'ui',
             );
-            console.log('Element while highlighting', element, this.gridKey);
+            // console.log('Element while highlighting', element, this.gridKey);
 
             this.commonService.setMagicModeLoaderListener(true);
             if (element !== undefined) {
@@ -765,7 +765,7 @@ export class UiBuilderComponent {
             const element = document.getElementById(
               preSelectedElement.key + this.gridKey + 'ui',
             );
-            console.log('Inside third if', element);
+            // console.log('Inside third if', element);
             if (element !== undefined && element !== null) {
               this.renderer.removeStyle(element, 'outline-offset');
               this.renderer.removeStyle(element, 'outline');
@@ -783,7 +783,7 @@ export class UiBuilderComponent {
               preSelectedElement.key + this.gridKey + 'ui',
             );
 
-            console.log('Inside third if', element);
+            // console.log('Inside third if', element);
             if (element !== undefined && element !== null) {
               this.renderer.removeStyle(element, 'outline-offset');
               this.renderer.removeStyle(element, 'outline');
@@ -811,7 +811,7 @@ export class UiBuilderComponent {
                 gridKey: '',
               });
             }, 100);
-            console.log('Inside fourth if', element);
+            // console.log('Inside fourth if', element);
             if (element !== undefined && element !== null) {
               this.renderer.removeStyle(element, 'outline-offset');
               this.renderer.removeStyle(element, 'outline');

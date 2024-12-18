@@ -186,10 +186,7 @@
   }
   .disabled {
     ::ng-deep .mat-mdc-text-field-wrapper {
-      background-color: var(
-        --magic-auth-textbox-disable-background-color,
-        #3c3c3e
-      ) !important;
+      background-color: #495057 !important;
     }
   }
 }

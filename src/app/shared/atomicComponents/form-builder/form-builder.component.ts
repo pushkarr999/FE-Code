@@ -1125,16 +1125,10 @@ export class FormBuilderComponent implements OnInit, OnChanges {
                   this.element.key + 'form',
                 );
                 this.renderer.removeStyle(formElement, 'border');
-                // const openDialog = this.dialog.open(AddRecourceModalComponent, {
-                //   height: '75vh',
-                //   width: '60vw',
-                //   data: data,
-                // });
-                // let height = 248px
-                const openDialog = this.dialog.open(NewFieldModalComponent, {
-                  height: '323px',
-                  width: '320px',
-                  data: {},
+                const openDialog = this.dialog.open(AddRecourceModalComponent, {
+                  height: '75vh',
+                  width: '60vw',
+                  data: data,
                 });
               }
             }

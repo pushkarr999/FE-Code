@@ -120,7 +120,8 @@ export class MagicNavigationComponent implements OnInit, OnDestroy {
         const viewMapId=this.commonService.getViewDetails().viewMapId
         this.viewMapList.fValue=viewMapId
         if (data && this.viewMapList?.valueOptions && this.viewMapList?.valueOptions?.length > 0) {
-          // this.viewMapSelected(this.viewMapList?.valueOptions[0], true);
+          // const viewMapId = this.commonService.getViewDetails().viewMapId
+          // this.viewMapSelected({value:viewMapId},false);
 
         }
         if (
@@ -332,8 +333,7 @@ export class MagicNavigationComponent implements OnInit, OnDestroy {
             };
           },
         );
-        this.viewMapList.fValue = result.result.data.listTable[0]._id;
-        this.viewMapSelected(result.result.data.listTable[0], true);
+        this.viewMapSelected({value:this.viewMapList.fValue}, false);
        this.commonService.setMagicModeLoaderListener(false);
 
       },
@@ -365,7 +365,7 @@ export class MagicNavigationComponent implements OnInit, OnDestroy {
     this.navigationType.fValue=collectionId
     console.log('$navigationType ',structuredClone(this.navigationType));
     navbarKeys.forEach((key) => {
-      if (navbarFields[key] === viewMap.source.key) {
+      if (navbarFields[key] === viewMap.source._id) {
         collection = key;
       }
     });
