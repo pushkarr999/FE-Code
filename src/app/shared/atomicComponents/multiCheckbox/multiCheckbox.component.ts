@@ -33,11 +33,7 @@ export class MultiCheckboxComponent implements ControlValueAccessor, OnInit {
   checkboxStatus: boolean[] = [];
 
   ngOnInit(): void {
-    console.log(
-      'log for checkbox init, checking visibility',
-      this.element.visibility,
-      this.element,
-    );
+
     if (this.element.fType == 4 && this.element.fValue == null) {
       this.element.fValue = [];
       console.log('fvalueset', this.element.fValue, this.element.valueOptions);

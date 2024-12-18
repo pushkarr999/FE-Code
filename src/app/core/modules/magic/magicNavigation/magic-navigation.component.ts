@@ -120,6 +120,8 @@ export class MagicNavigationComponent implements OnInit, OnDestroy {
         const viewMapId=this.commonService.getViewDetails().viewMapId
         this.viewMapList.fValue=viewMapId
         if (data && this.viewMapList?.valueOptions && this.viewMapList?.valueOptions?.length > 0) {
+        // this.viewMapList.fValue=structuredClone(viewMapId)
+
           // const viewMapId = this.commonService.getViewDetails().viewMapId
           // this.viewMapSelected({value:viewMapId},false);
 
@@ -333,6 +335,9 @@ export class MagicNavigationComponent implements OnInit, OnDestroy {
             };
           },
         );
+
+        // const viewMapId=this.commonService.getViewDetails().viewMapId
+        // this.viewMapList.fValue=structuredClone(viewMapId)
         this.viewMapSelected({value:this.viewMapList.fValue}, false);
        this.commonService.setMagicModeLoaderListener(false);
 

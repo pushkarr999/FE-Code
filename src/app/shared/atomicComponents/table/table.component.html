@@ -307,7 +307,7 @@
                             [magicModeEnabled]="magicModeEnabled"
                             [element]="column.value"
                             (valueChange)="setProperty($event, j)"
-                            [tableInput]="row[column?.value?.key || '_id']"
+                            [tableInput]="row[column?.value?.key || '_id'] || false"
                           ></app-toggle>
                         </div>
 

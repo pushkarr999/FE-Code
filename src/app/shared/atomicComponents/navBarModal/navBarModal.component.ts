@@ -133,114 +133,7 @@ export class NavBarModalComponent implements OnInit, AfterViewInit {
     'dbConfig.primaryKey': string;
     'dbConfig.collectionType': any;
   }[] = [
-    {
-      id: 1,
-      name: 'Option 1',
-      key: 'hi',
-      selected: false,
-      'dbConfig.dbType': 0,
-      'dbConfig.primaryKey': '_id',
-      'dbConfig.collectionType': false,
-    },
-    {
-      id: 2,
-      name: 'Option 2',
-      key: 'hi',
-      selected: false,
-      'dbConfig.dbType': 0,
-      'dbConfig.primaryKey': '_id',
-      'dbConfig.collectionType': false,
-    },
-    {
-      id: 3,
-      name: 'Option 3',
-      key: 'hi',
-      selected: false,
-      'dbConfig.dbType': 0,
-      'dbConfig.primaryKey': '_id',
-      'dbConfig.collectionType': false,
-    },
-    {
-      id: 4,
-      name: 'Option 4',
-      key: 'key4',
-      selected: false,
-      'dbConfig.dbType': 0,
-      'dbConfig.primaryKey': '_id',
-      'dbConfig.collectionType': false,
-    },
-    {
-      id: 5,
-      name: 'Option 5',
-      key: 'key5',
-      selected: false,
-      'dbConfig.dbType': 0,
-      'dbConfig.primaryKey': '_id',
-      'dbConfig.collectionType': false,
-    },
-    {
-      id: 6,
-      name: 'Option 6',
-      key: 'key6',
-      selected: false,
-      'dbConfig.dbType': 0,
-      'dbConfig.primaryKey': '_id',
-      'dbConfig.collectionType': false,
-    },
-    {
-      id: 7,
-      name: 'Option 7',
-      key: 'key7',
-      selected: false,
-      'dbConfig.dbType': 0,
-      'dbConfig.primaryKey': '_id',
-      'dbConfig.collectionType': false,
-    },
-    {
-      id: 8,
-      name: 'Option 8',
-      key: 'key8',
-      selected: false,
-      'dbConfig.dbType': 0,
-      'dbConfig.primaryKey': '_id',
-      'dbConfig.collectionType': false,
-    },
-    {
-      id: 9,
-      name: 'Option 9',
-      key: 'key9',
-      selected: false,
-      'dbConfig.dbType': 0,
-      'dbConfig.primaryKey': '_id',
-      'dbConfig.collectionType': false,
-    },
-    {
-      id: 10,
-      name: 'Option 10',
-      key: 'key10',
-      selected: false,
-      'dbConfig.dbType': 0,
-      'dbConfig.primaryKey': '_id',
-      'dbConfig.collectionType': false,
-    },
-    {
-      id: 11,
-      name: 'Option 11',
-      key: 'key11',
-      selected: false,
-      'dbConfig.dbType': 0,
-      'dbConfig.primaryKey': '_id',
-      'dbConfig.collectionType': false,
-    },
-    {
-      id: 12,
-      name: 'Option 12',
-      key: 'key12',
-      selected: false,
-      'dbConfig.dbType': 0,
-      'dbConfig.primaryKey': '_id',
-      'dbConfig.collectionType': false,
-    },
+    
   ];
   filteredLabels = this.labels;
 
@@ -276,7 +169,7 @@ export class NavBarModalComponent implements OnInit, AfterViewInit {
     // }
     console.log('related modal opened, button id:', id, 'qurey', this.query);
     if(this.currentMode==3){
-      
+      this.isLoading = true;
       this.getExistingFields();
     }
   }
@@ -286,6 +179,7 @@ export class NavBarModalComponent implements OnInit, AfterViewInit {
   ngAfterViewInit(): void {}
   getExistingFields(source: string = 'devices') {
     //! OLD INPUT
+    this.isLoading=true
     const userCredentials = this.commonService.getUserCredentials();
     const data = {
       orgs_id: userCredentials.orgId,
@@ -361,6 +255,39 @@ export class NavBarModalComponent implements OnInit, AfterViewInit {
       item.name.toLowerCase().includes(filterValue),
     );
   }
+  backButtonClicked(event:Event){
+    // if(this.currentMode!=1){
+    //   this.currentMode--
+    // }
+    if(this.existingFieldClicked){
+
+      if(this.currentMode==2){
+        this.currentMode=3
+        this.labelField.fValue=''
+        this.keyField.fValue=''
+        this.transformedKey=''
+        this.inputLabel=''
+        this.selectedDatabase =''
+        this.selectedForeignKey=''
+      }
+      else if(this.currentMode==3){
+        this.currentMode=1
+        this.dataBaseField.canEdit = true;
+        this.collectionTypeField.canEdit = true;
+        this.foreignKeyField.canEdit = true;  
+
+      }
+    }else{
+      
+      if(this.currentMode=2){
+        this.currentMode=1
+        this.collectionTypeField.fValue='no'
+        this.foreignKeyField.fValue='_id'
+        this.dataBaseField.fValue='application'
+      }
+    }
+    
+  }
   valueChanged(event: any, key: string) {
     console.log('valueChanged', event, key);
     if (key == 'key') {
@@ -379,6 +306,10 @@ export class NavBarModalComponent implements OnInit, AfterViewInit {
 
   newModel() {
     this.currentMode = 2;
+    this.existingFieldClicked=false
+    this.collectionTypeField.fValue='no'
+        this.foreignKeyField.fValue='_id'
+        this.dataBaseField.fValue='application'
   }
 
   displayModel() {
@@ -409,7 +340,7 @@ export class NavBarModalComponent implements OnInit, AfterViewInit {
     this.inputLabel = this.filteredLabels[id].name;
     this.selectedDatabase =
       // this.labels[id]['dbConfig.dbType'] == 0 ? 'application' : 'timeSeries';
-      this.filteredLabels[id]['dbConfig.dbType'] == 0 ? 'application' : 'timeSeries';
+      this.filteredLabels[id]['dbConfig.dbType'] == 0||this.filteredLabels[id]['dbConfig.dbType']=='application' ? 'application' : 'timeSeries';
     // this.labels[id]['dbConfig.dbType'] = this.selectedDatabase;
     this.filteredLabels[id]['dbConfig.dbType'] = this.selectedDatabase;
     // this.selectedForeignKey = this.labels[id]['dbConfig.primaryKey'];

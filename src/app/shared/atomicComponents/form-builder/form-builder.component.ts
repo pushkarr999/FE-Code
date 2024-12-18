@@ -1784,10 +1784,7 @@ export class FormBuilderComponent implements OnInit, OnChanges {
         VISIBILITY_ENUM['LABEL_WITH_COLON_AND_VALUE'];
       //console.log(item, 'thisisitemman', id, fields, fieldViews, item.action);
 
-      //call newFieldModal for every drop
-      //pass id,fields,fieldviws and action to modal
-      //open conditionally according to id
-      //call rest of modals in afterclose
+   
 
       if (id == '5' || id == '16') {
         this.dialogFieldDropped = true;

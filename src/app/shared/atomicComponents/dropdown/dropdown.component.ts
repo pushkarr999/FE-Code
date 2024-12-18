@@ -100,6 +100,20 @@ export class DropdownComponent
     if (this.tableInput != undefined) {
       this.element = structuredClone(this.element);
       this.element.fValue = structuredClone(this.tableInput);
+
+      if(Array.isArray(this.tableInput) && this.tableInput.length > 0 && typeof this.tableInput[0] == 'object'){
+        let valOptions:any = [];
+        if(this.element.fType == 8){
+          this.tableInput.forEach((input:any) => {
+            let obj = {
+              key: input._id,
+              label: input.name
+            }
+            valOptions.push(obj)
+          })
+          this.element.valueOptions = valOptions;
+        }
+      }
     }
     //setting fvalue count, isMultiple and dropdownApiLimit depeding on ftype
     if (
@@ -363,6 +377,7 @@ export class DropdownComponent
           structuredClone(this.dropdownValue),
         );
       }
+      console.log('onchangesDropdown',structuredClone(this.dropdownValue) ,structuredClone(this.element))
     }
   }
 
@@ -540,6 +555,7 @@ export class DropdownComponent
 
             //assign valueOptions
             let results: any = result.result.data.listTable;
+            
             // element.valueOptions = result.result.data.listTable; concatinating below instead of just assigning
             element.valueOptions = element.valueOptions?.concat(results);
             console.log(structuredClone(element));

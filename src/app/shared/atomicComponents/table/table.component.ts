@@ -52,6 +52,8 @@ import { KeyValue } from '@angular/common';
 import { ActivatedRoute, Router } from '@angular/router';
 import { AddRecourceModalComponent } from '../addResourceModal/add-resource-modal.component';
 import { MatDialog } from '@angular/material/dialog';
+import { ValOptionsComponent } from '../valOptions/valOptions.component';
+import { RelatedModalComponent } from '../relatedModal/relatedModal.component';
 
 @Component({
   selector: 'app-table',
@@ -1394,9 +1396,9 @@ export class TableComponent implements OnChanges, AfterViewInit {
                 };
 
                 console.log('This is the itemcomponent', itemComponent);
-
+                
                 if (data.length > 0 || item.key !== undefined) {
-                  this.onEmptyCellTable(item, itemComponent);
+                  this.onEmptyCellTable(item, itemComponent, id);
                   this.fieldDropped = true;
                 }
               } else {
@@ -2205,7 +2207,7 @@ export class TableComponent implements OnChanges, AfterViewInit {
     );
   }
 
-  onEmptyCellTable(item: any, itemComponent: any) {
+  onEmptyCellTable(item: any, itemComponent: any, id:string) {
     console.log('DROPPED item', item, itemComponent);
     let droppedElement = item;
     let action = droppedElement['action'];
@@ -2222,23 +2224,26 @@ export class TableComponent implements OnChanges, AfterViewInit {
       fieldViews['1240']['layout'].rows = 1;
       fieldViews['1240']['layout'].cols = 5;
       fieldViews['1240'].visibility = 3;
-      this.commonService.setMagicModeLoaderListener(true);
-
+      fields['typeId'] = ["00000000"]
       let fType = fields['fType'];
       fieldViews['1240'].valRepresentation =
         DEFAULT_VALREPS_FOR_TABLE[fType].read;
       //for aoo fields should not be editable by default
       if (this.element.fType == 19) {
-        fields['edit'] = {
-          isEditable: false,
-        };
         fieldViews['1240'].readRepresentation =
           DEFAULT_VALREPS_FOR_TABLE[fType].read;
         fieldViews['1240'].editRepresentation =
           DEFAULT_VALREPS_FOR_TABLE[fType].edit;
       }
 
-      this.createFields(fields, fieldViews);
+      if (id == '5' || id == '16') {
+        this.openValOptionsDialog(fields, fieldViews, item.action);
+      } else if (id == '6' || id == '7' || id == '8' || id == '9') {
+        this.openRelatedDialog(fields, fieldViews, id);
+      } else {
+        this.commonService.setMagicModeLoaderListener(true);
+        this.createFields(fields, fieldViews);
+      }
     } else if (
       action === 'existingFields' &&
       !keysInPolicy.includes(item._id)
@@ -2261,6 +2266,97 @@ export class TableComponent implements OnChanges, AfterViewInit {
       ToasterComponent,
       showAPIStatus([], message),
     );
+  }
+
+  //opens related dialog for m2m,m2o
+  openRelatedDialog(
+    fields: FieldInterface,
+    fieldViews: FieldInterface,
+    buttonId: string,
+  ): void {
+
+    const dialogRef = this.dialog.open(RelatedModalComponent, {
+      height: '539px',
+      width: '320px',
+      data: { buttonId },
+    });
+
+    dialogRef.afterClosed().subscribe((result) => {
+      if (
+        result?.buttonId &&
+        result.buttonId != undefined &&
+        result.buttonId != null &&
+        result?.object &&
+        result?.object != undefined &&
+        result?.object != null
+      ) {
+        if (result.buttonId == '6') {
+          const relations = {
+            source: result.object['dbConfig.source'].key,
+            queryKey: result.object.key,
+            projectionKey: 'name',
+            localKey: '_id',
+          };
+          fields = { ...fields, relation: relations };
+        } else if (result.buttonId == '7') {
+          const relations = {
+            source: result.object.key,
+            queryKey: '_id',
+            projectionKey: 'name',
+          };
+          fields = { ...fields, relation: relations };
+        } else if (result.buttonId == '8') {
+          const relations = {
+            source: result.object.key,
+            queryKey: '_id',
+            projectionKey: 'name',
+          };
+          fields = { ...fields, relation: relations };
+        }
+        this.createFields(fields, fieldViews);
+      } else {
+      }
+    });
+  }
+
+  //opens val Options dialog
+  openValOptionsDialog(
+    fields: FieldInterface,
+    fieldViews: FieldInterface,
+    action: string,
+  ): void {
+
+    const dialogRef = this.dialog.open(ValOptionsComponent, {
+      height: '41.34rem',
+      width: '20rem',
+      data: { action },
+    });
+
+    dialogRef.afterClosed().subscribe((result) => {
+      if (
+        result?.labels &&
+        result.labels != undefined &&
+        result.labels != null &&
+        result?.action &&
+        result?.action != undefined &&
+        result?.action != null
+      ) {
+        if (result.action == 'create') {
+          //console.log(result.action, 'bro this is the action for modal');
+          const valOptions = result.labels.map(
+            (r: { id: number; label: string; key: string; edit: boolean }) => ({
+              label: r.label,
+              key: r.key,
+            }),
+          );
+          //console.log('Fields ', fields, 'fieldViews', fieldViews);
+          //console.log(valOptions, 'The valoptions dialog was closed');
+          fields = { ...fields, valueOptions: valOptions };
+          this.commonService.setMagicModeLoaderListener(true);
+          this.createFields(fields, fieldViews);
+        }
+      }
+    });
   }
 
   //This is for existing fields
@@ -3098,7 +3194,7 @@ export class TableComponent implements OnChanges, AfterViewInit {
       if (this.element.fType == 19) {
         this.childOfArray = data.childOf;
       }
-      this.onEmptyCellTable(item, layout);
+      this.onEmptyCellTable(item, layout,'');
       this.fieldDropped = true;
     }
   }
@@ -3115,14 +3211,14 @@ export class TableComponent implements OnChanges, AfterViewInit {
 
   //listens to changes in table and sets to fValue
   setProperty(event: any, index: number) {
-    console.log('setting this property', event, index);
-
+    
     let fValue = this.element.fValue;
     let value = event.value;
     let key = event.key;
     if (fValue && fValue.length > 0) {
       let row = fValue[index];
-      if (row && row[key] != undefined) {
+      if (row) {
+        console.log('setting this property', event, index);
         row[key] = value;
       }
     }

@@ -1,3 +1,28 @@
+.loaderArea {
+  flex-grow: 2;
+  .loader {
+    width: 32px;
+    aspect-ratio: 1;
+    position: absolute;
+    top: 50%;
+    right: 44.5%;
+    border-radius: 50%;
+    background:
+      radial-gradient(farthest-side, #30d5c8 94%, #0000) top/8px 8px no-repeat,
+      conic-gradient(#0000 30%, #30d5c8);
+    -webkit-mask: radial-gradient(
+      farthest-side,
+      #0000 calc(100% - 5px),
+      #000 0
+    );
+    animation: l13 1s infinite linear;
+  }
+  @keyframes l13 {
+    100% {
+      transform: rotate(1turn);
+    }
+  }
+}
 .popupContainer {
   display: flex;
   flex-direction: column;
@@ -5,7 +30,15 @@
   align-items: center;
   .popupHeader {
     // display: flex;
-
+    .backButtonIcon{
+      height: 21px;
+      width: 16px;
+      margin-top: -4px;
+    }
+    .backButton{
+      height: 16px;
+      width: 16px;
+    }
     width: 100%;
     max-width: 20rem;
     // justify-content: space-between;
@@ -13,7 +46,7 @@
     height: 2.5rem;
     // border-bottom: 1px solid var(--Colors-Outlines-divider, #eaf1f8);
   }
-
+  
   .popupBody.editing {
     height: 25rem;
   }
@@ -128,13 +161,13 @@
     background: #373a3d;
     width: 20rem;
     height: 36.25rem;
-    padding-bottom: 1.25rem;
+    // padding-bottom: 1.25rem;
 
     .popupLabels.editing {
-      background-color: #434345;
+      background-color: #27292B !important; 
     }
     .popupLabels:hover {
-      background: #434345;
+      background: #2F3134;
     }
     .popupLabels {
       background-color: transparent;
@@ -254,7 +287,8 @@
   font-size: 0.75rem;
   color: #e3e6e8;
   text-align: center;
-  flex-grow: 1;
+  // flex-grow: 1;
+  width: auto;
 }
 
 .save {

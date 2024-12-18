@@ -1105,10 +1105,14 @@ export class MainComponent {
             if (params['developer'] == 'true') {
               this.developerModeEnabled = true;
               const viewMapMode = localStorage.getItem('viewMapMode') == 'true';
+              console.log('$checking developer mode  ');
+              if(this.viewMapRecordField.fValue != viewMapMode){
+
+                this.commonService.setViewmapModeSubscription(
+                  viewMapMode
+                );
+              }
               this.viewMapRecordField.fValue = viewMapMode;
-              this.commonService.setViewmapModeSubscription(
-                this.viewMapRecordField.fValue,
-              );
               this.commonService.setDeveloperModeSubscription(
                 this.developerModeEnabled,
               );

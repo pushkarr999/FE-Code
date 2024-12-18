@@ -157,6 +157,7 @@ export class MagicModalComponent {
   };
 
   MAGIC_TAB = {
+    VIEWMAPS:2,
     FIELDVIEWS: 3,
     FIELDS: 4,
   };
@@ -382,6 +383,7 @@ export class MagicModalComponent {
     addResource?: boolean,
   ) {
     const tabandModalMapping: any = {
+      2:'viewmaps',
       3: 'fieldviews',
       4: 'fields',
     };
@@ -402,9 +404,9 @@ export class MagicModalComponent {
 
     if (getViewMapFromToggle == undefined)
       data['resourceId'] =
-        this.data.currentTab === this.MAGIC_TAB['FIELDS']
-          ? this.data.field._id
-          : this.data.field.fieldviews_id;
+        this.data.currentTab === this.MAGIC_TAB['FIELDVIEWS']
+          ?  this.data.field.fieldviews_id
+          :this.data.field._id;
 
     this.commonService.setMagicModalData({
       collection: collection,
@@ -636,9 +638,9 @@ export class MagicModalComponent {
       fieldViews: fieldviews_id.filter((fv_id) => fv_id != null),
       conditionSource: `getSource eq ${readSource}`,
       collection:
-        this.data.currentTab === this.MAGIC_TAB['FIELDS']
-          ? 'fields'
-          : 'fieldviews',
+        this.data.currentTab !== this.MAGIC_TAB['FIELDS']
+          ? this.data.currentTab==this.MAGIC_TAB['FIELDVIEWS']?'fieldviews':'viewmaps'
+          : 'fields',
     };
 
     //this loader should only come in user mode

@@ -22,7 +22,7 @@
   </div>
 
   <div class="tableDetailView">
-    <div class="tableHeaderHC">
+    <div class="tableHeaderHC"  *ngIf="!tableCardLoading">
       <!-- <p class="tableTitleNew">{{ element.name }}</p> -->
 
       <app-ui-builder
@@ -54,5 +54,6 @@
         [isInsideTableCard]="true"
       ></app-ui-builder>
     </div>
+    <div *ngIf="tableCardLoading" class="overlayLoader"></div>
   </div>
 </div>

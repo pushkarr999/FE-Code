@@ -80,6 +80,8 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
 
   gridComponents!: GridStack;
   gridNewFields!: GridStack;
+  viewMapModeSubscription!: Subscription;
+  viewMapModeEnabled: boolean = false;
   roleList!: Array<{
     // deviceTypeId?: any;
     key: string;
@@ -816,6 +818,7 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
   isTypeCollection = false;
   isNavBarPage = this.router.url.includes('navbar');
   MAGIC_TAB = {
+    VIEWMAPS:2,
     FIELDVIEWS: 3,
     FIELDS: 4,
   };
@@ -831,7 +834,7 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
     private activatedRoute: ActivatedRoute,
     private renderer: Renderer2,
     private el: ElementRef,
-  ) {}
+  ) { }
 
   selectTab(index: number, isDisabled: boolean | undefined): void {
     if (index < 2) {
@@ -899,7 +902,7 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
               console.log('property property ', value);
             });
             property.valueOptions = options;
-            if (options.length == 0 || !this.isDetailPage) {
+            if (options.length == 0 || !this.isDetailPage || this.viewMapModeEnabled) {
               property.isVisible = false;
             } else {
               property.isVisible = true;
@@ -975,6 +978,9 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
     }
 
     this.activeTabIndex = 0;
+    this.viewMapModeSubscription = this.commonService.getViewmapModeSubscription().subscribe((mode) => {
+      this.viewMapModeEnabled = mode
+    })
 
     this.isDetailPage = this.router.url.includes('detail');
     this.isNavBarPage = this.router.url.includes('navbar');
@@ -997,7 +1003,7 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
         }
         console.log('MAGIC DATA: ', this.selectedElement);
       });
-    this.commonService.getPageListener().subscribe((data) => {});
+    this.commonService.getPageListener().subscribe((data) => { });
 
     this.getMagicNavbarDataSubscription = this.commonService
       .getMagicNavbarDataSubscription()
@@ -1011,6 +1017,12 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
           });
         } else if (data.collection == 'fieldviews') {
           this.fieldsViewProperties.forEach((field) => {
+            console.log('$changingsTabProperties ', field);
+            field.fValue = data['data'][field.key + ''];
+          });
+        }
+        else if(data.collection=='viewmaps'){
+          this.viewMapTabProperties.forEach((field) => {
             console.log('$changingsTabProperties ', field);
             field.fValue = data['data'][field.key + ''];
           });
@@ -2783,6 +2795,23 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
       data: {
         currentTab: activeTab,
         field: this.selectedElement,
+      },
+    });
+  }
+  openAdvanceViewMapProperties(activeTab: number) {
+    console.log(
+      'Selected element in advanceProperties ',
+      // this.selectedElement,
+      this.commonService.getViewDetails(),
+      activeTab,
+    );
+    const viewMapId=this.commonService.getViewDetails().viewMapId
+    const openMagicModal = this.dialog.open(MagicModalComponent, {
+      height: '75vh',
+      width: '75vw',
+      data: {
+        currentTab: activeTab,
+        field: {_id:viewMapId},
       },
     });
   }

@@ -469,7 +469,7 @@ export class CommonService {
     return this.filterAndGroupByGridKey;
   }
 
-  private triggerGetViewMap = new Subject<any>();
+  private triggerGetViewMap = new BehaviorSubject<any>([]);
   private setCommonViewMapSubscription = new BehaviorSubject<any>([]);
 
   tableColumns!: {

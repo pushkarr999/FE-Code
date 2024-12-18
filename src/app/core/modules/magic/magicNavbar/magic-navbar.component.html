@@ -138,7 +138,18 @@
         ></app-magic-dropdown>
       </ng-container>
       <div class="advProperties">
-        <p class="advProperties">Advanced Properties</p>
+        <!-- <p class="advProperties">Advanced Properties</p> -->
+        <app-magic-button
+        (click)="openAdvanceViewMapProperties(MAGIC_TAB['VIEWMAPS'])"
+        [element]="{
+          name: 'Advance Properties',
+          canEdit: true,
+          theme: {
+            color: '#30d5c8',
+            'margin-left': 0,
+          },
+        }"
+      ></app-magic-button>
       </div>
       <div class="buttonContainer">
         <div class="buttonDivSave">

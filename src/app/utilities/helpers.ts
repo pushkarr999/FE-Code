@@ -2485,6 +2485,7 @@ export function parseTypeSelectionAndM2MField(
   value: any | null = null,
   table: boolean = false,
 ) {
+  
   if (
     element[1240] != undefined &&
     element[1240].valRepresentation != undefined
@@ -2524,8 +2525,8 @@ export function parseTypeSelectionAndM2MField(
             return ` ${value[element.key as string].value} \n \n ${ist_time} `;
           } else {
             return value[element.key as string] != undefined &&
-              value[element.key as string].label != undefined //!REVERETED AGAIN TO LABEL because for now backend sends label
-              ? value[element.key as string].label
+              value[element.key as string].name != undefined //!REVERETED AGAIN TO LABEL because for now backend sends label
+              ? value[element.key as string].name
               : table
                 ? '--'
                 : null;
@@ -3007,6 +3008,7 @@ export function sortChildsBasedOnY(element: any, screenSize: any) {
   // Sorting based on the "age" property
   let sortedData = {};
   if (element.childs) {
+    console.log('$sortChildsBasedOnY ',element.childs);
     sortedData = Object.fromEntries(
       Object.entries(element.childs).sort(
         ([, objA], [, objB]) =>

@@ -1,6 +1,9 @@
 <div #popupContainer class="popupContainer">
   <div class="popupHeader">
     <div class="headerContainer">
+      <div class="backButton" style="cursor: pointer;"   >
+        <mat-icon [svgIcon]="'modalBack'"class="backButtonIcon" (click)="backButtonClicked($event)" *ngIf="currentMode==2||currentMode==3"></mat-icon>
+      </div>
       <span class="popup-title">Select Model Type</span>
       <mat-icon
         class="headerCross"
@@ -11,6 +14,12 @@
   </div>
 
   <div class="popupBody" #scrollMe>
+    <div
+        [ngStyle]="{ display: isLoading ? 'block' : 'none' }"
+        class="loaderArea"
+      >
+        <div class="loader"></div>
+      </div>
     <!-- select model -->
     <div *ngIf="currentMode == 1" class="selectModelType">
       <button class="modelButton" [autofocus]="false" (click)="newModel()">

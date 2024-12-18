@@ -254,6 +254,7 @@ export class SearchSeeMoreComponent {
         listTable: {
           name: 1,
           key: 1,
+          '_id':1,
           limit: `listTable limit ${this.itemsPerpage}`,
           skip: `listTable skip ${
             (this.activepage > 0 ? this.activepage - 1 : this.activepage) *
