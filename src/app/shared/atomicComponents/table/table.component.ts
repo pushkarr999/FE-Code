@@ -2742,6 +2742,7 @@ export class TableComponent implements OnChanges, AfterViewInit {
           fieldKey,
           result.data[0].data._id,
           fieldViews,
+          'create',
         );
         // this.insertInViewMap(viewMapObj, field, result.savedData);
       },
