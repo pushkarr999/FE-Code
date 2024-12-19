@@ -39,6 +39,7 @@ import {
 import { ActivatedRoute } from '@angular/router';
 import { RelatedModalComponent } from '../relatedModal/relatedModal.component';
 import { MatDialog } from '@angular/material/dialog';
+import { NewFieldModalComponent } from '../new-field-modal/new-field-modal.component';
 
 @Component({
   selector: 'app-container',
@@ -104,6 +105,7 @@ export class ContainerComponent {
   changedItems: any;
   reCalculateContainerLayoutSubscription!: Subscription;
   developerMode: boolean = false;
+  dialogFieldDropped !: boolean;
 
   constructor(
     private commonService: CommonService,
@@ -780,6 +782,7 @@ export class ContainerComponent {
             'This is change',
             item,
             this.containerFieldChangeDueToIncorrectDrop,
+            this.dialogFieldDropped
           );
           let node: GridStackNode = item.el?.gridstackNode || {}; // {x, y, width, height, id, ....}
           let contentElement = item.el?.querySelector('.grid-stack-content');
@@ -803,6 +806,7 @@ export class ContainerComponent {
           !this.containerFieldChangeDueToIncorrectDrop &&
           !this.containerFieldChangeDueMagicModeToggle &&
           !this.isTableCardDragged &&
+          !this.dialogFieldDropped &&
           this.changedItems
         ) {
           this.containerFieldChanged(changedItems);
@@ -896,8 +900,12 @@ export class ContainerComponent {
               console.log('Add This Table');
               this.addTable(id, dropId, newWidget);
             } else {
-              if (data.length > 0)
-                this.onEmptyCellContainer(item, itemComponent);
+              if (data.length > 0){
+                //calling newfieldModal to get name and key and continuing rest of the flow
+                this.dialogFieldDropped = true;
+                this.openNewFieldDialog(item, itemComponent)
+                // this.onEmptyCellContainer(item, itemComponent);
+              }
             }
             console.log('Added widget in dropped grid:', newWidget);
           } else {
@@ -1227,86 +1235,176 @@ export class ContainerComponent {
     }
   }
 
+
+    openNewFieldDialog(item: any, itemComponent: any, id?: string, type?: number): void {
+
+      const openDialog = this.dialog.open(NewFieldModalComponent, {
+        height: (id == '5' || id == '16') ? '323px' : '248px', //greater height for valuetype and form header(form header configs not implemented yet)
+        width: '320px',
+        data: {
+          id:id,
+          item:item
+        },
+      });
+  
+      openDialog.afterClosed().subscribe((result) => {
+        console.log('afterclose of newfieldmodal',result)
+        if(result != null || result != undefined){
+          this.dialogFieldDropped = false
+          let updatedItem = result.item;
+          // this.onEmptyCellContainer(updatedItem, layout, id, type)
+          this.onEmptyCellContainer(item, itemComponent);
+
+        }
+      })
+    }
+
+
   //This function is responsible for creating a new table
   addTable(inputId: string, dropId: string, droppedWidget: any) {
-    if (dropId == 'newFields' && (inputId == '6' || inputId == '8')) {
-      const dialogRef = this.dialog.open(RelatedModalComponent, {
-        height: '539px',
-        width: '320px',
-        data: { buttonId: inputId },
-      });
+    //call modal for getting key and name and continue rest of the flow in afterclosed of modal
+    //making a dummy item for passing to modal
+    let item = {
+      action:'create',
+      data: [{}] // array with one empty object
+    }
+    this.dialogFieldDropped = true;
+    const openDialog = this.dialog.open(NewFieldModalComponent, {
+      height: ((inputId == '5' && dropId! == 'compenents') || (inputId == '16' && dropId! == 'compenents')) ? '323px' : '248px', //greater height for valuetype and form header(form header configs not implemented yet)
+      width: '320px',
+      data: {
+        id:(inputId == '5' && dropId! == 'compenents') || (inputId == '16' && dropId! == 'compenents')? inputId : null ,
+        item:item
+      },
+    });
 
-      dialogRef.afterClosed().subscribe((result) => {
-        if (
-          result?.buttonId &&
-          result.buttonId != undefined &&
-          result.buttonId != null &&
-          result?.object &&
-          result?.object != undefined &&
-          result?.object != null
-        ) {
-          //dbConfig of actual table will be collection of related field
+    openDialog.afterClosed().subscribe((result) => {
+      console.log('afterclose of newfieldmodal',result)
+      if(result != null || result != undefined){
+        this.dialogFieldDropped = false
+        const fieldName = result.item.data[0].name;
+        const fieldkey = result.item.data[0].key;
+        console.log('finalnewfieldmodal',fieldName,fieldkey,);
+        
+        // this.onEmptyCellContainer(updatedItem, layout, id, type)
+        // this.onEmptyCellContainer(item, itemComponent);
+
+
+        if (dropId == 'newFields' && (inputId == '6' || inputId == '8')) {
+          const dialogRef = this.dialog.open(RelatedModalComponent, {
+            height: '539px',
+            width: '320px',
+            data: { buttonId: inputId },
+          });
+    
+          dialogRef.afterClosed().subscribe((result) => {
+            if (
+              result?.buttonId &&
+              result.buttonId != undefined &&
+              result.buttonId != null &&
+              result?.object &&
+              result?.object != undefined &&
+              result?.object != null
+            ) {
+              //dbConfig of actual table will be collection of related field
+              let fieldData: any = [
+                {
+                  valueType: 3,
+                  dbConfig: {
+                    source: result.object['dbConfig.source'].key,
+                    idex: false,
+                    dbType: 0,
+                  },
+                },
+                {
+                  fType: 8,
+                  valueType: 3,
+                  relation: {},
+                  dbConfig: {
+                    source: this.collection,
+                    idex: false,
+                    dbType: 0,
+                  },
+                  name:fieldName,
+                  key:fieldkey
+                },
+              ];
+              console.log('injecting field name and key',structuredClone(fieldData),fieldName,fieldkey)
+              //!do we need to insert typeId for o2m field
+              if (this.viewMapType !== undefined) {
+                fieldData[0]['typeId'] = [this.viewMapType, '00000000'];
+                fieldData[1]['typeId'] = [this.viewMapType, '00000000'];
+              } else {
+                fieldData[0]['typeId'] = ['00000000'];
+                fieldData[1]['typeId'] = ['00000000'];
+              }
+    
+              //one to many
+              if (result.buttonId == '6') {
+                const relations = {
+                  source: result.object['dbConfig.source'].key,
+                  queryKey: result.object.key,
+                  projectionKey: 'name',
+                  localKey: '_id',
+                };
+                fieldData[0] = { ...fieldData[0], fType: 100 };
+    
+                fieldData[1] = { ...fieldData[1], relation: relations, fType: 6 };
+              }
+              //many to many
+              else if (result.buttonId == '8') {
+                const relations = {
+                  source: result.object.key,
+                  queryKey: '_id',
+                  projectionKey: 'name',
+                };
+                fieldData[0].dbConfig.source = result.object.key;
+                fieldData[0] = { ...fieldData[0], fType: 100 };
+    
+                //!THIS WE HAVE TO CONFIRM
+                fieldData[1] = {
+                  ...fieldData[1],
+                  relation: relations,
+                  fType: 8,
+                  valueType: 4,
+                };
+              }
+    
+              const userCredentials = this.commonService.getUserCredentials();
+              const apiData: any = {
+                orgs_id: userCredentials.orgId,
+                action: 1,
+                users_id: userCredentials.userId,
+                roles_id: userCredentials.roleId,
+                data: fieldData,
+                viewMapId: this.viewMapId.substring(0, 8),
+                collection: 'fields',
+              };
+    
+              this.commonService.setMagicModeLoaderListener(true);
+              this.createFieldsForTable(apiData, dropId, droppedWidget);
+            }
+          });
+        } else if (dropId == 'components' && inputId == '5') {
           let fieldData: any = [
             {
-              valueType: 3,
-              dbConfig: {
-                source: result.object['dbConfig.source'].key,
-                idex: false,
-                dbType: 0,
-              },
-            },
-            {
-              fType: 8,
-              valueType: 3,
+              valueType: 9,
+              fType: 19,
               relation: {},
               dbConfig: {
                 source: this.collection,
                 idex: false,
                 dbType: 0,
               },
+              name:fieldName,
+              key:fieldkey
             },
           ];
-
+    
           //!do we need to insert typeId for o2m field
-          if (this.viewMapType !== undefined) {
+          if (this.viewMapType !== undefined)
             fieldData[0]['typeId'] = [this.viewMapType, '00000000'];
-            fieldData[1]['typeId'] = [this.viewMapType, '00000000'];
-          } else {
-            fieldData[0]['typeId'] = ['00000000'];
-            fieldData[1]['typeId'] = ['00000000'];
-          }
-
-          //one to many
-          if (result.buttonId == '6') {
-            const relations = {
-              source: result.object['dbConfig.source'].key,
-              queryKey: result.object.key,
-              projectionKey: 'name',
-              localKey: '_id',
-            };
-            fieldData[0] = { ...fieldData[0], fType: 100 };
-
-            fieldData[1] = { ...fieldData[1], relation: relations, fType: 6 };
-          }
-          //many to many
-          else if (result.buttonId == '8') {
-            const relations = {
-              source: result.object.key,
-              queryKey: '_id',
-              projectionKey: 'name',
-            };
-            fieldData[0].dbConfig.source = result.object.key;
-            fieldData[0] = { ...fieldData[0], fType: 100 };
-
-            //!THIS WE HAVE TO CONFIRM
-            fieldData[1] = {
-              ...fieldData[1],
-              relation: relations,
-              fType: 8,
-              valueType: 4,
-            };
-          }
-
+          else fieldData[0]['typeId'] = ['00000000'];
           const userCredentials = this.commonService.getUserCredentials();
           const apiData: any = {
             orgs_id: userCredentials.orgId,
@@ -1317,43 +1415,17 @@ export class ContainerComponent {
             viewMapId: this.viewMapId.substring(0, 8),
             collection: 'fields',
           };
-
+    
           this.commonService.setMagicModeLoaderListener(true);
-          this.createFieldsForTable(apiData, dropId, droppedWidget);
+          this.createFieldsForAOO(apiData, 'table', droppedWidget);
         }
-      });
-    } else if (dropId == 'components' && inputId == '5') {
-      let fieldData: any = [
-        {
-          valueType: 9,
-          fType: 19,
-          relation: {},
-          dbConfig: {
-            source: this.collection,
-            idex: false,
-            dbType: 0,
-          },
-        },
-      ];
 
-      //!do we need to insert typeId for o2m field
-      if (this.viewMapType !== undefined)
-        fieldData[0]['typeId'] = [this.viewMapType, '00000000'];
-      else fieldData[0]['typeId'] = ['00000000'];
-      const userCredentials = this.commonService.getUserCredentials();
-      const apiData: any = {
-        orgs_id: userCredentials.orgId,
-        action: 1,
-        users_id: userCredentials.userId,
-        roles_id: userCredentials.roleId,
-        data: fieldData,
-        viewMapId: this.viewMapId.substring(0, 8),
-        collection: 'fields',
-      };
+      }
+    })
 
-      this.commonService.setMagicModeLoaderListener(true);
-      this.createFieldsForAOO(apiData, 'table', droppedWidget);
-    }
+
+
+
   }
 
   createFieldsForAOO(apiData: any, component: string, droppedWidget: any) {
@@ -1386,6 +1458,7 @@ export class ContainerComponent {
   }
 
   createFieldsForTable(apiData: any, component: string, droppedWidget: any) {
+    console.log('creatin fields for table',apiData)
     this.backendService.write(apiData).subscribe(
       (result: any) => {
         console.log('Field data created', result);

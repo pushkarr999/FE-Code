@@ -56,6 +56,7 @@ import { NavBarModalComponent } from 'src/app/shared/atomicComponents/navBarModa
 import { MatDialog } from '@angular/material/dialog';
 import { AddRecourceModalComponent } from 'src/app/shared/atomicComponents/addResourceModal/add-resource-modal.component';
 import { RelatedModalComponent } from 'src/app/shared/atomicComponents/relatedModal/relatedModal.component';
+import { NewFieldModalComponent } from 'src/app/shared/atomicComponents/new-field-modal/new-field-modal.component';
 
 @Component({
   selector: 'app-ui-builder',
@@ -1261,7 +1262,7 @@ export class UiBuilderComponent {
                 NAVBAR_FIELDS[dropId].includes(id))) &&
             view == 'navbar'
           ) {
-            this.addWidget(id, dropId, previousWidget, newWidget);
+            this.addWidget(id, dropId, previousWidget, newWidget,view);
           } else if (
             this.isFilter &&
             !!FILTER_FIELDS[dropId] &&
@@ -1378,6 +1379,7 @@ export class UiBuilderComponent {
     dropId: string,
     previousWidget: GridStackNode,
     newWidget: GridStackNode,
+    view?: string
   ) {
     let data = [];
     let item: any = {};
@@ -1486,9 +1488,41 @@ export class UiBuilderComponent {
       inputId != '15'
     ) {
       console.log('DEFAULT FIELVIEW OnEmptyCell ', this.gridKey);
-      this.onEmptyCell(item, itemComponent, inputId, dropId);
+
+      //calling new field modal and injecting name and key into item and continuing usual flow in afterclosed
+
+      this.openNewFieldDialog(item, itemComponent, inputId,dropId,view)
+      // this.onEmptyCell(item, itemComponent, inputId, dropId);
     }
     this.setGridStackOptions();
+  }
+
+  openNewFieldDialog(item: any, itemComponent: any, inputId: string, dropId: string,view?: string): void {
+    if(view!='navbar'){
+      const openDialog = this.dialog.open(NewFieldModalComponent, {
+        height: (inputId == '5' || inputId == '16') ? '323px' : '248px',
+        width: '320px',
+        data: {
+          id:inputId,
+          item:item,
+          // view:view
+        },
+      });
+
+      openDialog.afterClosed().subscribe((result) => {
+        console.log('afterclose of newfieldmodal',result)
+        if(result != null || result != undefined){
+          // this.dialogFieldDropped = false
+          let updatedItem = result.item;
+          this.onEmptyCell(updatedItem, itemComponent, inputId, dropId);
+          // this.onEmptyCell(updatedItem, layout, id, type)
+        }
+      })
+    }
+    else{
+      console.log('afterclose navbar,calling onemptycell',item)
+      this.onEmptyCell(item, itemComponent, inputId, dropId);
+    }
   }
 
   //This function is responsible for creating a new table
@@ -1570,59 +1604,95 @@ export class UiBuilderComponent {
     if (dropId == 'components' && inputId == '1') {
       console.log('This is the addTab', dropId, inputId);
 
-      let fieldData = [
-        {
-          fType: 101,
-          dbConfig: {
-            source: this.collection,
-            idex: false,
-            dbType: 0,
-          },
-        },
-        {
-          fType: 102,
-          dbConfig: {
-            source: this.collection,
-            idex: false,
-            dbType: 0,
-          },
-        },
-        {
-          fType: 104,
+      //calling new fields modal to inject name and key and continue usual flow in afterclose
+      let item = {
+        action:'create',
+        data: [{}] // array with one empty object
+      }
 
-          dbConfig: {
-            source: this.collection,
-            idex: false,
-            dbType: 0,
-          },
+      const openDialog = this.dialog.open(NewFieldModalComponent, {
+        // height: (inputId == '5' || inputId == '16') ? '323px' : '248px',
+        height: '248px',
+        width: '320px',
+        data: {
+          id:inputId,
+          item:item,
+          // view:view
         },
-      ];
-
-      fieldData.forEach((data: any) => {
-        if (this.viewMapType !== undefined)
-          data['typeId'] = [this.viewMapType, '00000000'];
-        else data['typeId'] = ['00000000'];
       });
-      //!FIX THIS LATER
-      // if (this.viewMapType !== undefined) {
-      //   fieldData.forEach((data: any) => {
-      //     data['typeId'] = this.viewMapType;
-      //   });
-      // }
 
-      const userCredentials = this.commonService.getUserCredentials();
-      const apiData: any = {
-        orgs_id: userCredentials.orgId,
-        action: 1,
-        users_id: userCredentials.userId,
-        roles_id: userCredentials.roleId,
-        data: fieldData,
-        viewMapId: this.viewMapId.substring(0, 8),
-        collection: 'fields',
-      };
+      openDialog.afterClosed().subscribe((result) => {
+        console.log('afterclose of newfieldmodal',result)
+        if(result != null || result != undefined){
+          // this.dialogFieldDropped = false
+          // let updatedItem = result.item;
+          // this.onEmptyCell(updatedItem, itemComponent, inputId, dropId);
+          // this.onEmptyCell(updatedItem, layout, id, type)
+          const fieldName = result.item.data[0].name;
+          const fieldkey = result.item.data[0].key;
+          console.log('finaldata',fieldName,fieldkey,)
+      //   }
+      // })
 
-      this.commonService.setMagicModeLoaderListener(true);
-      this.createFieldsForTabAndTable(apiData, 'tab', '');
+          let fieldData = [
+            {
+              fType: 101,
+              dbConfig: {
+                source: this.collection,
+                idex: false,
+                dbType: 0,
+              },
+              name:fieldName,
+              key:fieldkey
+            },
+            {
+              fType: 102,
+              dbConfig: {
+                source: this.collection,
+                idex: false,
+                dbType: 0,
+              },
+            },
+            {
+              fType: 104,
+
+              dbConfig: {
+                source: this.collection,
+                idex: false,
+                dbType: 0,
+              },
+            },
+          ];
+
+          fieldData.forEach((data: any) => {
+            if (this.viewMapType !== undefined)
+              data['typeId'] = [this.viewMapType, '00000000'];
+            else data['typeId'] = ['00000000'];
+          });
+          //!FIX THIS LATER
+          // if (this.viewMapType !== undefined) {
+          //   fieldData.forEach((data: any) => {
+          //     data['typeId'] = this.viewMapType;
+          //   });
+          // }
+
+          const userCredentials = this.commonService.getUserCredentials();
+          const apiData: any = {
+            orgs_id: userCredentials.orgId,
+            action: 1,
+            users_id: userCredentials.userId,
+            roles_id: userCredentials.roleId,
+            data: fieldData,
+            viewMapId: this.viewMapId.substring(0, 8),
+            collection: 'fields',
+          };
+
+          this.commonService.setMagicModeLoaderListener(true);
+          this.createFieldsForTabAndTable(apiData, 'tab', '');
+                    
+      }
+    })
+
     }
 
     this.setGridStackOptions();

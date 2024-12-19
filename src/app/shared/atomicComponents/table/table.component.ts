@@ -54,6 +54,7 @@ import { AddRecourceModalComponent } from '../addResourceModal/add-resource-moda
 import { MatDialog } from '@angular/material/dialog';
 import { ValOptionsComponent } from '../valOptions/valOptions.component';
 import { RelatedModalComponent } from '../relatedModal/relatedModal.component';
+import { NewFieldModalComponent } from '../new-field-modal/new-field-modal.component';
 
 @Component({
   selector: 'app-table',
@@ -1398,8 +1399,11 @@ export class TableComponent implements OnChanges, AfterViewInit {
                 console.log('This is the itemcomponent', itemComponent);
                 
                 if (data.length > 0 || item.key !== undefined) {
-                  this.onEmptyCellTable(item, itemComponent, id);
-                  this.fieldDropped = true;
+                  //calling modal to set name and key and then resuming usual flow ,calling onemptyCelltable in afterclosed of modal
+                  this.openNewFieldDialog(item, itemComponent, id)
+
+                  // this.onEmptyCellTable(item, itemComponent, id);
+                  // this.fieldDropped = true;
                 }
               } else {
                 data = NEW_FIELDS_DATA[id][0];
@@ -2267,6 +2271,35 @@ export class TableComponent implements OnChanges, AfterViewInit {
       showAPIStatus([], message),
     );
   }
+
+
+    openNewFieldDialog(item: any, itemComponent: any, id: string, type ?: number): void {
+      let modalheight:any;
+      // id=='6'||id=='7'||id=='8'||id=='9'?height = '248px': '320px'
+      // (id == '4' || id == '16')? '323px' : '248px'
+  
+  
+      const openDialog = this.dialog.open(NewFieldModalComponent, {
+        height: (id == '5' || id == '16') ? '323px' : '248px',
+        width: '320px',
+        data: {
+          id:id,
+          item:item
+        },
+      });
+  
+      openDialog.afterClosed().subscribe((result) => {
+        console.log('afterclose of newfieldmodal',result)
+        if(result != null || result != undefined){
+          // this.dialogFieldDropped = false
+          let updatedItem = result.item;
+          this.onEmptyCellTable(updatedItem, itemComponent, id);
+          this.fieldDropped = true;
+          // this.onEmptyCellTable(updatedItem, layout, id, type)
+        }
+      })
+    }
+
 
   //opens related dialog for m2m,m2o
   openRelatedDialog(

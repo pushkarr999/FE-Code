@@ -453,17 +453,18 @@ export class FormBuilderComponent implements OnInit, OnChanges {
         }
 
         //dont trigger change for these type of fields from NEW_FIELDS_DATA
-        if (
-          id == '5' ||
-          id == '6' ||
-          id == '7' ||
-          id == '8' ||
-          id == '9' ||
-          id == '15' ||
-          id == '16'
-        ) {
+        // if (
+        //   id == '5' ||
+        //   id == '6' ||
+        //   id == '7' ||
+        //   id == '8' ||
+        //   id == '9' ||
+        //   id == '15' ||
+        //   id == '16'
+        // ) {
+        //always triggering dialogFieldDropped true as newFieldModal is opened
           this.dialogFieldDropped = true;
-        }
+        // }
 
         if (
           FORM_FIELDS[obj.element.id] == true ||
@@ -1010,7 +1011,7 @@ export class FormBuilderComponent implements OnInit, OnChanges {
 
       this.grid.on('change', (event: Event, items: GridStackNode[]) => {
         let changedItems: any = {};
-        console.log('Form Field Has changed once', event, items);
+        console.log('Form Field Has changed onces', event, items,structuredClone(this.formFieldChangeDueToIncorrectDrop),structuredClone(this.dialogFieldDropped));
         items?.forEach((item: GridStackNode) => {
           //console.log('This is change', item);
 
@@ -1156,7 +1157,22 @@ export class FormBuilderComponent implements OnInit, OnChanges {
 
             if (data.length > 0 || item.key != undefined) {
               this.formFieldChangeDueToDrop = true;
-              this.onEmptyCellForm(item, layout, id, type || 0);
+
+              //call newfield modal and in after close call on empty cell form with modified item
+              //dialog field dropped?
+              //dont call on id 15 call straight on empty cell form
+              if(id=='15'){
+                //for existing field drop
+                this.onEmptyCellForm(item, layout, id, type || 0);
+              }
+              else{
+              this.dialogFieldDropped = true
+              console.log('Form Field Has changed onces dialog',structuredClone(this.dialogFieldDropped));
+              
+              this.openNewFieldDialog(item, layout, id, type || 0)
+              }
+
+              // this.onEmptyCellForm(item, layout, id, type || 0);
             }
             this.setGridStackOptions();
           } else {
@@ -1753,13 +1769,35 @@ export class FormBuilderComponent implements OnInit, OnChanges {
 
         this.formFieldChanged(this.changedItems, fieldViews);
         this.createFields(fields, fieldViews);
-      } else {
       }
     });
     console.log('hellooooooutsie');
   }
 
-  openNewFieldsDialog(): void {}
+  openNewFieldDialog(item: any, layout: any, id: string, type: number): void {
+    let modalheight:any;
+    // id=='6'||id=='7'||id=='8'||id=='9'?height = '248px': '320px'
+    // (id == '4' || id == '16')? '323px' : '248px'
+
+
+    const openDialog = this.dialog.open(NewFieldModalComponent, {
+      height: (id == '5' || id == '16') ? '323px' : '248px',
+      width: '320px',
+      data: {
+        id:id,
+        item:item
+      },
+    });
+
+    openDialog.afterClosed().subscribe((result) => {
+      console.log('afterclose of newfieldmodal',result)
+      if(result != null || result != undefined){
+        this.dialogFieldDropped = false
+        let updatedItem = result.item;
+        this.onEmptyCellForm(updatedItem, layout, id, type)
+      }
+    })
+  }
 
   onEmptyCellForm(item: any, itemComponent: any, id: string, type: number) {
     const keysInPolicy = Object.keys(
