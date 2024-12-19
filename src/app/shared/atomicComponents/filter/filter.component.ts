@@ -497,6 +497,7 @@ export class FilterComponent {
   optionButtonClicked(options: any) {
     console.log('Option button clicked', options);
     if (this.event != '$pointer$') {
+      // this.commonService.setChipsForFilter(this.chips)
       this.commonService.setDataForChip(options, []);
     } else if (this.event == '$pointer$') {
       this.commonService.setDataForChip([], options);
@@ -549,7 +550,11 @@ export class FilterComponent {
         if (params['tabId'] == undefined) {
           this.route.navigateByUrl('noPageFound');
         }
-        this.callReadForDropdown();
+
+        console.log('Is api already called?', this.apiCalled);
+        // if (!this.apiCalled) {
+        //   this.callReadForDropdown();
+        // }
       },
     );
 
@@ -592,6 +597,7 @@ export class FilterComponent {
     this.updateSubscription && this.updateSubscription.unsubscribe();
     this.pageListenerSubscription &&
       this.pageListenerSubscription.unsubscribe();
+    this.routerSubscription && this.routerSubscription.unsubscribe();
   }
   ngOnChanges(changes: SimpleChanges) {
     if (this.filterIcon) this.filterIcon.closeMenu();

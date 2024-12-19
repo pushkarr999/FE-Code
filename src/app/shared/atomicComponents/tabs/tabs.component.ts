@@ -82,6 +82,7 @@ export class TabsComponent implements AfterViewInit {
   callUpdateTabApi: boolean = false;
   @Input() magicModeEnabled: boolean = false;
 
+  isTabLoading: boolean = false;
   addIcon!: FieldInterface;
   moveIcon!: FieldInterface;
   frontArrow!: FieldInterface;
@@ -256,6 +257,8 @@ export class TabsComponent implements AfterViewInit {
       .subscribe((data: any) => {
         console.log('TAB POLICY GET');
 
+        //data sends whether the tab should make loader or policy
+        // if(data.type == 'policy'){
         let containerKey = Object.keys(
           this.element.childs[this.activeTabKey]['1240'].childs,
         );
@@ -279,6 +282,10 @@ export class TabsComponent implements AfterViewInit {
           console.log('calling close now');
           this.commonService.setChangetabHeight(tab);
         }
+        // }
+        // else if(data.type == 'loader'){
+        //   this.isTabLoading = data.fValue;
+        // }
       });
 
     this.magicToggleSubscription = this.commonService
@@ -981,6 +988,7 @@ export class TabsComponent implements AfterViewInit {
     });
     let key = objectKeys[this.activeTabIndex];
     this.gridsterPolicy = this.element.childs[key].childs || {};
+    this.isTabLoading = false;
   }
 
   paginationPrevious() {

@@ -2134,6 +2134,7 @@ export class TableComponent implements OnChanges, AfterViewInit {
       droppedElement['layout'].rows = 1;
       droppedElement['layout'].cols = 5;
       this.commonService.setMagicModeLoaderListener(true);
+
       this.createFieldViews(itemComponent, droppedElement, 'existingField');
     } else {
       this.throwError('Cannot add same field twice');

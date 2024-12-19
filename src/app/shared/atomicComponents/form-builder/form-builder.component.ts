@@ -2697,7 +2697,6 @@ export class FormBuilderComponent implements OnInit, OnChanges {
       const newValue = mergeArrayOfObjects(
         structuredClone(this.fieldsFormArray.value),
       );
-      console.log('Old value of form ', this.oldValue, ' newValue ', newValue);
       const oldValue = mergeArrayOfObjects(this.oldValue);
       const returnValue = getPartialEditValue(newValue, oldValue);
 
@@ -2801,7 +2800,16 @@ export class FormBuilderComponent implements OnInit, OnChanges {
     this.backendService.updateAPI(updateData).subscribe(
       (result: any) => {
         // const updatedData = flattenObj(result.data);
-        this.oldValue = structuredClone(newValue);
+        // this.oldValue = structuredClone(newValue);
+        let resultData = result.data[0].data;
+        let resultKeys = Object.keys(result.data[0].data);
+
+        for (let resultKey of resultKeys) {
+          if (this.oldValue[resultKey] != undefined) {
+            this.oldValue[resultKey] = structuredClone(resultData[resultKey]);
+          }
+        }
+
         this.isLoading = false;
 
         const oldValueObject = mergeArrayOfObjects(this.oldValue);
@@ -2890,12 +2898,14 @@ export class FormBuilderComponent implements OnInit, OnChanges {
           });
         }
         Object.keys(this.gridsterPolicy).forEach((gridKey: string) => {
-          this.gridsterPolicy[gridKey].fValue = structuredClone(
+          let parsedValues: any = structuredClone(
             parseTypeSelectionAndM2MField(
               this.gridsterPolicy[gridKey],
               result.result.data,
             ),
           );
+          this.gridsterPolicy[gridKey].fValue = parsedValues;
+          // this.gridsterPolicy[gridKey].valueOptions = parsedValues.valueOptions
 
           // this.gridsterPolicy = {
           //   ...this.gridsterPolicy, // spread the current gridsterPolicy to maintain other properties

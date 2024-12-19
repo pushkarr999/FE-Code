@@ -1888,6 +1888,7 @@ export class DetailViewComponent implements OnInit, OnDestroy {
     this.isBodyLoading = true;
     this.processViewMapResponse(this.getViewMapResult, false, false, element);
   }
+
   globalSubmit(element: FieldInterface) {
     const formValue = this.commonService.getGlobalFormValue();
     const differingValue = getNewValuesForDifferingKeys(
@@ -2329,6 +2330,7 @@ export class DetailViewComponent implements OnInit, OnDestroy {
 
             console.log('This is the container object', containerObject);
           });
+          tabInfo['type'] = 'policy';
           this.commonService.setTabPolicy(tabInfo);
           this.commonService.emitGenericGridster(this.genericGridsterPolicy);
           if (!this.viewMapType) {
@@ -2382,7 +2384,7 @@ export class DetailViewComponent implements OnInit, OnDestroy {
 
             console.log('This is the container object', containerObject);
           });
-
+          tabInfo['type'] = 'policy';
           this.commonService.setTabPolicy(tabInfo);
           this.commonService.emitGridster(this.gridsterPolicy);
           // this.isBodyLoading = false;

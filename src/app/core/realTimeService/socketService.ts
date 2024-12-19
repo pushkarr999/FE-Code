@@ -66,7 +66,7 @@ export class SocketService {
           // console.log('UPDATING TABLE DATA: ', tableData);
 
           Object.values(columnData).forEach((col: any) => {
-            const valueReturn = parseTypeSelectionAndM2MField(
+            const valueReturn: any = parseTypeSelectionAndM2MField(
               col,
               tableData,
               true,

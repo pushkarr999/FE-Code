@@ -454,6 +454,7 @@ export class GraphicalViewComponent implements OnInit, OnDestroy {
         );
 
         projection = fieldKeys;
+        projection = { ...projection, _id: 1 };
         this.canvasKeys = canvasKeys;
         fieldViews.push(...fieldViewIDs);
         console.log('These are the canvas keys', canvasKeys);

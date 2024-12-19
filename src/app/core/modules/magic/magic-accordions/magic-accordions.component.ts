@@ -1981,9 +1981,8 @@ export class MagicAccordionsComponent implements OnInit, OnChanges {
         this.element['1240.valRepresentation'] + ''),
         (this.booleanDropdown1240.fValue =
           this.element['1240.valRepresentation'] + ''),
-
-      (this.selectionDropdown1240.fValue =
-        this.element['1240.valRepresentation'] + ''),
+        (this.selectionDropdown1240.fValue =
+          this.element['1240.valRepresentation'] + ''),
         (this.intFloatDropdown1240.fValue =
           this.element['1240.valRepresentation'] + ''),
         (this.dateTimeDropdown1240.fValue =

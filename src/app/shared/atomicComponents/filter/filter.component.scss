@@ -132,7 +132,19 @@
   margin-left: -44px;
   margin-top: -24px;
   border: 1px solid #326ee9;
+  transform: translate(0px, 0px);
+  transform-origin: left center !important;
 }
+// ::ng-deep .inputMenu.cdk-overlay-pane {
+//   width: 678px;
+//   max-width: 678px;
+//   min-width: 680px;
+//   margin-left: -44px;
+//   margin-top: -24px;
+//   border: 1px solid #326ee9;
+//   transform: translate(0px, 0px);
+//   transform-origin:left center !important;
+// }
 .filterDiv {
   display: flex;
   width: 100%;

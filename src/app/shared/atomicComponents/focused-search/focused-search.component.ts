@@ -98,8 +98,7 @@ export class FocusedSearchComponent
       this.getChipDataSubscription.unsubscribe();
     }
   }
-  chipInput(event: any) {
-  }
+  chipInput(event: any) {}
   backspaceCalled(event: any, index: number) {
     event.stopImmediatePropagation();
     if (event.key === 'Backspace') {

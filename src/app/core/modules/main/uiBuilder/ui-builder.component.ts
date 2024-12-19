@@ -2526,7 +2526,9 @@ export class UiBuilderComponent {
           };
         }
         this.commonService.setMagicModeLoaderListener(true);
+
         this.createSchema(data, fieldViews);
+
         // this.createFields(fields, fieldViews);
         // this.commonService.changePage(0);
       }

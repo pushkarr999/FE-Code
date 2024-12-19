@@ -467,7 +467,6 @@ export class ListViewComponent implements OnInit {
     limit: string,
     sort: string,
   ) {
-
     let projectionTemp = structuredClone(projection);
 
     let newFieldFormat = newGETFormat(

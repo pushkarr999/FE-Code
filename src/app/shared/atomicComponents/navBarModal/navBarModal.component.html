@@ -20,6 +20,7 @@
 
   <div class="popupBody" #scrollMe>
     <div
+      *ngIf="isLoading && !isDropdownLoaded"
       [ngStyle]="{ display: isLoading ? 'block' : 'none' }"
       class="loaderArea"
     >

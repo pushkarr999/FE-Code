@@ -557,7 +557,7 @@ export class SeeMoreModalComponent {
       //filtering datasource for selected items based on search text
       if (this.searchText && this.searchText.length > 0) {
         this.dataSource = this.dataSource.filter((item: any) =>
-          item.name.toLowerCase().includes(this.searchText.toLowerCase()),
+          item.name?.toLowerCase().includes(this.searchText.toLowerCase()),
         );
         this.selectedCountAfterSearch = this.dataSource.filter(
           (item: any) => item.check == true,
@@ -618,7 +618,7 @@ export class SeeMoreModalComponent {
             }
           } else {
             let tableData = result.result.data.listTable;
-
+            //accumulating valueoptions from read data
             let keyToMap = '_id';
             const keyArray: any = KEYS_WITH_BINDING_ON_KEY;
 
@@ -626,7 +626,6 @@ export class SeeMoreModalComponent {
             if (keyArray['fields'].includes(this.data.key)) {
               keyToMap = 'key';
             }
-            //accumulating valueoptions from read data
             tableData.forEach((element: any) => {
               element['check'] = false;
               this.valueopt.push({

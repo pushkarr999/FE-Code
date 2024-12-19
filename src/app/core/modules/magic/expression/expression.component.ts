@@ -263,7 +263,7 @@ export class ExpressionComponent implements OnInit {
         );
 
         fValue = this.findMatchingKey(valueOption, fValue) as string;
-
+        // console.log("New fvalue",fValue);
         item.operator = fValue;
       } else if (!!item && field.name == 'Value') {
         if (fType == REV_TYPE_ENUM['BOOLEAN']) {
