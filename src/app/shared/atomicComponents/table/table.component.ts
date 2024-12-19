@@ -1482,7 +1482,7 @@ export class TableComponent implements OnChanges, AfterViewInit {
       console.log('$TABLE INIT1312', this.element);
       this.element.fValue.forEach((fV: any, index: number) => {
         Object.values(this.columns).forEach((col) => {
-          const valueReturn = parseTypeSelectionAndM2MField(col, fV, true);
+          const valueReturn:any = parseTypeSelectionAndM2MField(col, fV, true);
           fV[col.key as string] = valueReturn;
         });
         // console.log('EAZH TABLE ROW ', fV, index,this.element?.tempfValue[index]);

@@ -2822,6 +2822,7 @@ export class UiBuilderComponent {
     let fieldKey: string = item.key;
     let navbarFields = this.commonService.getNavbarFields();
     let id: any;
+    console.log("item for cta",item)
     for (const obj in navbarFields) {
       if (item?.['relation.source'] == obj) {
         id = navbarFields[obj];
@@ -3325,7 +3326,7 @@ export class UiBuilderComponent {
         key: data.key,
         _id: data._id,
         field_id: data._id,
-        'relation.source': data?.['relation.source']?.key,
+        'relation.source': data?.['relation.source']?._id,
       };
 
       this.onEmptyCell(item, layout, '15', 'existingField');

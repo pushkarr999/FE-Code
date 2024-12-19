@@ -38,6 +38,18 @@ export class BackendService {
       message: string;
     }>(backendUrl + 'v3/read', data, { headers });
   }
+  readv3(data: any): Observable<any> {
+    console.log('readv4', data);
+    // const accessToken = localStorage.getItem('accessToken') as string;
+    const accessToken = this.commonService.getToken().accessToken as string;
+
+    let headers: HttpHeaders = new HttpHeaders();
+    headers = headers.append('Content-Type', 'application/json');
+    headers = headers.append('token', accessToken);
+    return this.http.post<{
+      message: string;
+    }>(backendUrl + 'v2/read', data, { headers });
+  }
 
   getAccessTokenFromRefresh(data: any): Observable<any> {
     console.log('GET TOKEN', data);

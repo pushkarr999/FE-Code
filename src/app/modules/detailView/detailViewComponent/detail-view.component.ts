@@ -2427,6 +2427,7 @@ export class DetailViewComponent implements OnInit, OnDestroy {
       collection: this.collection,
     };
 
+
     //this loader should only come in user mode
     // if (!this.isMagicModeEnabled) {
     //   this.isLoading = true;
@@ -2500,6 +2501,7 @@ export class DetailViewComponent implements OnInit, OnDestroy {
 
             console.log('This is the container object', containerObject);
           });
+          tabInfo['type'] = 'policy'
           this.commonService.setTabPolicy(tabInfo);
           this.commonService.emitGenericGridster(this.genericGridsterPolicy);
           if (!this.viewMapType) {
@@ -2553,7 +2555,7 @@ export class DetailViewComponent implements OnInit, OnDestroy {
 
             console.log('This is the container object', containerObject);
           });
-
+          tabInfo['type'] = 'policy'
           this.commonService.setTabPolicy(tabInfo);
           this.commonService.emitGridster(this.gridsterPolicy);
           // this.isBodyLoading = false;

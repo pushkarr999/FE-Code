@@ -47,6 +47,7 @@ export class NavBarModalComponent implements OnInit, AfterViewInit {
   elementData: any = {};
   isLoading: boolean = false;
   keyFieldChanged: boolean=false;
+isDropdownLoaded: boolean=true;
   constructor(
     // @Inject(MAT_DIALOG_DATA) public elementData: any,wwe
     public dialogRef: MatDialogRef<NavBarModalComponent>,
@@ -275,7 +276,7 @@ export class NavBarModalComponent implements OnInit, AfterViewInit {
         this.dataBaseField.canEdit = true;
         this.collectionTypeField.canEdit = true;
         this.foreignKeyField.canEdit = true;  
-
+        this.filteredLabels=[]
       }
     }else{
       
@@ -316,6 +317,9 @@ export class NavBarModalComponent implements OnInit, AfterViewInit {
     //! now it is disabled so commented.
     this.currentMode = 3;
     this.existingFieldClicked = true;
+    if(!this.filteredLabels ||this.filteredLabels.length==0){
+      this.isDropdownLoaded=false
+    }
     if(this.currentMode==3){
       
       this.getExistingFields();

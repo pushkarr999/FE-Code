@@ -214,7 +214,8 @@ export class NavbarComponent {
           //  +
           // '/' +
           // element?.cta['click']?.detail?.url;
-          const queryParams: any = element?.cta['click']?.detail?.data.params;
+          console.log("cta of the existing field",element?.cta['click']?.detail,element)
+          const queryParams: any = element?.cta['click']?.detail?.data?.params;
           // this.router
           //   .navigateByUrl('/loader', { skipLocationChange: true })
           //   .then(() => {

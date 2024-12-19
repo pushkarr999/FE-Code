@@ -2791,7 +2791,7 @@ export class FormBuilderComponent implements OnInit, OnChanges {
                   VALUE_TYPE_ENUM[policyItem.valueType] == 'string' &&
                   inputValue?.length > 0
                 ) {
-                  console.log('in validation of string', typeof inputValue);
+                  // console.log('in validation of string', inputValue, policyItem);
                   item[currKey] = inputValue;
                 }
                 console.log('matching value type...', errorMsg);
@@ -2816,12 +2816,24 @@ export class FormBuilderComponent implements OnInit, OnChanges {
       const newValue = mergeArrayOfObjects(
         structuredClone(this.fieldsFormArray.value),
       );
-      console.log('Old value of form ', this.oldValue, ' newValue ', newValue);
       const oldValue = mergeArrayOfObjects(this.oldValue);
+      console.log('Old value of form ', structuredClone(oldValue), ' newValue ', structuredClone(newValue));
       const returnValue = getPartialEditValue(newValue, oldValue);
+      
+      // let values = Object.keys(returnValue);
+
+      //!TEMPORARY SOLUTION
+      
+      // values.forEach((value:string) =>{
+      //   if(this.gridsterPolicy[value] && this.gridsterPolicy[value].fType == 7 && typeof returnValue[value] == 'object'){
+      //     returnValue[value] = returnValue[value]._id
+      //   }
+      // })
 
       item.fValue = returnValue;
 
+      console.log("This is the returnValue now",returnValue);
+      
       //! HARDCODE CHANGE AFTERWARDS
       item.cta = {
         click: {
@@ -2934,7 +2946,16 @@ export class FormBuilderComponent implements OnInit, OnChanges {
       (result: any) => {
         console.log('UPDATE API RESULTS ', result);
         // const updatedData = flattenObj(result.data);
-        this.oldValue = structuredClone(newValue);
+        // this.oldValue = structuredClone(newValue);
+        let resultData = result.data[0].data;
+        let resultKeys = Object.keys(result.data[0].data);
+
+        for(let resultKey of resultKeys){
+          if(this.oldValue[resultKey] != undefined){
+            this.oldValue[resultKey] = structuredClone(resultData[resultKey])
+          }
+        }
+
         this.isLoading = false;
         console.log(
           'formValue ',
@@ -3035,12 +3056,15 @@ export class FormBuilderComponent implements OnInit, OnChanges {
         }
         Object.keys(this.gridsterPolicy).forEach((gridKey: string) => {
           console.log(this.gridsterPolicy[gridKey].fValue, result.result.data);
-          this.gridsterPolicy[gridKey].fValue = structuredClone(
+           let parsedValues: any= structuredClone(
             parseTypeSelectionAndM2MField(
               this.gridsterPolicy[gridKey],
               result.result.data,
             ),
           );
+          this.gridsterPolicy[gridKey].fValue = parsedValues
+          // this.gridsterPolicy[gridKey].valueOptions = parsedValues.valueOptions
+          
 
           // this.gridsterPolicy = {
           //   ...this.gridsterPolicy, // spread the current gridsterPolicy to maintain other properties

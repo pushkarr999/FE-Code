@@ -480,6 +480,7 @@ export class GraphicalViewComponent implements OnInit, OnDestroy {
         );
 
         projection = fieldKeys;
+        projection={...projection,_id:1}
         this.canvasKeys = canvasKeys;
         fieldViews.push(...fieldViewIDs);
         console.log('These are the canvas keys', canvasKeys, viewMap);
@@ -512,7 +513,7 @@ export class GraphicalViewComponent implements OnInit, OnDestroy {
     console.log('This is the read of second mock', readData);
   }
   mockFirstRead(apiData: any) {
-    this._backendService.readv4(apiData).subscribe((read) => {
+    this._backendService.readv3(apiData).subscribe((read) => {
       console.log('This is the result of first read', structuredClone(read));
       this.allFields = read.result.fields;
       this.allFieldViews = read.result.fieldView;
@@ -689,7 +690,7 @@ export class GraphicalViewComponent implements OnInit, OnDestroy {
                   widget['widgetField'] = field;
                 }
               });
-              console.log('$widgetInformation ', field, widgetCard);
+              console.log('$widgetInformation ',data[key], field, widgetCard);
               this.commonService.setWidgetInformation(data[key]);
               matchingWidgetInData = data[key].filter(
                 (obj: any) => obj._id == widgetValueInField,

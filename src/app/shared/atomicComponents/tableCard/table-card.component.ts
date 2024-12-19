@@ -493,6 +493,7 @@ export class TableCardComponent {
         // });
       },
       (error: any) => {
+        this.tableCardLoading = false;
         console.log('!! error from read', error);
       },
     );
@@ -979,6 +980,7 @@ export class TableCardComponent {
               );
             },
             (err) => {
+              this.tableCardLoading = false;
               this.snackBar.openFromComponent(
                 ToasterComponent,
                 showAPIStatus([], err.error.message),
@@ -1097,6 +1099,7 @@ export class TableCardComponent {
               );
             },
             (err) => {
+              this.tableCardLoading = false;
               this.snackBar.openFromComponent(
                 ToasterComponent,
                 showAPIStatus([], err.error.message),
@@ -1256,6 +1259,7 @@ export class TableCardComponent {
                 );
               },
               (err) => {
+                this.tableCardLoading = false;
                 this.snackBar.openFromComponent(
                   ToasterComponent,
                   showAPIStatus([], err.error.message),
@@ -1699,6 +1703,7 @@ export class TableCardComponent {
       this.callUpdateAPI(fValue);
     } else {
       // showAPIStatus()
+      this.tableCardLoading = false;
       this.snackBar.openFromComponent(ToasterComponent, {
         duration: 2000,
         horizontalPosition: 'start',
@@ -1733,7 +1738,7 @@ export class TableCardComponent {
     this.tableCardLoading = true;
     this.backendService.updateAPI(data).subscribe(
       (result) => {   
-        
+
         let keys = Object.keys(this.gridstackPolicy['body']);
 
         //re-assign values to tables
@@ -1772,6 +1777,7 @@ export class TableCardComponent {
         );
       },
       (error: any) => {
+        this.tableCardLoading = false;
         this.snackBar.openFromComponent(
           ToasterComponent,
           showAPIStatus([], error.error.message),

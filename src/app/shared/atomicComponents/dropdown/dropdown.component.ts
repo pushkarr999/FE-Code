@@ -136,6 +136,7 @@ export class DropdownComponent
     ) {
       this.isMultiple = false;
 
+      if(this.element.fValue != null)
       this.fValueCount = 1;
       this.dropDownApiLimit = 6 - this.fValueCount;
 
@@ -169,6 +170,8 @@ export class DropdownComponent
 
     // search bar filtered search
     this.filteredOptions = structuredClone(this.element.valueOptions as any);
+
+    if(this.filteredOptions && Array.isArray(this.filteredOptions))
     this.filteredOptions.forEach((obj) => (obj.hidden = false));
 
     //change selected collection
@@ -230,6 +233,8 @@ export class DropdownComponent
 
     //insert _id in valueOptions
     if (this.element.fType == 7) {
+
+      if(this.element.valueOptions && Array.isArray(this.element.valueOptions))
       this.element.valueOptions = this.element.valueOptions?.map(
         (valueOption: any) => {
           return { _id: valueOption.key, ...valueOption };
@@ -254,6 +259,8 @@ export class DropdownComponent
         keyArray[this.selectedCollection] &&
         keyArray[this.selectedCollection].includes(this.element.key)
       ) {
+        console.log("MAKE SELECTED COLLECTION KEY");
+        
         this.keyToMap = 'key';
       }
     }
@@ -323,15 +330,19 @@ export class DropdownComponent
       this.element.fType == 7
     ) {
       this.idNameMap = {};
+
+      if(this.element.valueOptions && Array.isArray(this.element.valueOptions))
       this.element.valueOptions?.forEach((item: any) => {
         this.idNameMap[item._id ? item._id : item.key] = item.label;
       });
       console.log('mapid', this.idNameMap);
     } else if (this.element.fType == 4 || this.element.fType == 16) {
       this.idNameMap = {};
-      this.element.valueOptions?.forEach((item: any) => {
-        this.idNameMap[item.key] = item.label;
-      });
+      if(this.element.valueOptions && Array.isArray(this.element.valueOptions)){
+        this.element.valueOptions?.forEach((item: any) => {
+          this.idNameMap[item.key] = item.label;
+        });
+      }
       console.log('mapidd', this.idNameMap, this.element);
     } else if (this.element.fType == 0) {
       this.idNameMap = {};
@@ -402,8 +413,6 @@ export class DropdownComponent
           this.commonService.setApplyAffectee(aff);
         }
       }
-    }
-    if (this.dropDownApiLimit > 0) {
     }
     //if condition to check if dropdown is not already loaded or there was an error before
     //and there are relation types
@@ -493,7 +502,12 @@ export class DropdownComponent
         ) {
           // this.apiInput.fields['listTable']['query'] +=
           //   `and _id ne '${this.element.fValue['key']}'`;
-          this.apiInput.fields.listTable.query += ` and _id nin ['${this.element.fValue['key']}'] `;
+
+          if(this.keyToMap == '_id')
+          this.apiInput.fields.listTable.query += ` and _id nin ['${this.element.fValue['_id']?this.element.fValue['_id']:this.element.fValue['key']}'] `;
+          else if(this.keyToMap == 'key')
+          this.apiInput.fields.listTable.query += ` and key nin ['${this.element.fValue['_id']?this.element.fValue['_id']:this.element.fValue['key']}'] `;
+          // this.apiInput.fields.listTable.query += ` and _id nin ['${this.element.fValue['key']}'] `;
         } else if (
           Array.isArray(this.element.fValue) &&
           (this.element.fType == 8 ||
@@ -504,11 +518,21 @@ export class DropdownComponent
           //   this.apiInput.fields['listTable']['query'] +=
           //     ` and _id ne '${item._id}'`;
           // });
-          this.apiInput.fields.listTable.query += ` and _id nin [${this.element.fValue.map(
-            (item: any) => {
-              return `'${item._id}'`;
-            },
-          )}] `;
+
+          if(this.keyToMap == '_id'){
+            this.apiInput.fields.listTable.query += ` and _id nin [${this.element.fValue.map(
+              (item: any) => {
+                return `'${item._id}'`;
+              },
+            )}] `;
+          }
+          else if(this.keyToMap == 'key'){
+            this.apiInput.fields.listTable.query += ` and key nin [${this.element.fValue.map(
+              (item: any) => {
+                return `'${item._id}'`;
+              },
+            )}] `;
+          }
         }
       }
       // else if(typeof this.element.fValue == 'string' && (this.element.fType == 4)){
@@ -518,6 +542,7 @@ export class DropdownComponent
       if (element.relation?.queryKey) {
         this.apiInput.fields['listTable'][element.relation.queryKey] = 1;
       }
+      this.apiInput.fields['listTable']['_id'] = 1;
       this.isError = false;
       this.isLoading = true;
       this.backendService.readv4(this.apiInput).subscribe(
@@ -555,9 +580,19 @@ export class DropdownComponent
 
             //assign valueOptions
             let results: any = result.result.data.listTable;
-            
+
+            //concat existing and result
+            let existingValOptions = structuredClone(element.valueOptions);
+
+            if(existingValOptions && existingValOptions.length > 0){
+              for(let option of existingValOptions){
+                if(option.key != undefined){
+                  results.push(option)
+                }
+              }
+            }
             // element.valueOptions = result.result.data.listTable; concatinating below instead of just assigning
-            element.valueOptions = element.valueOptions?.concat(results);
+            element.valueOptions = results
             console.log(structuredClone(element));
 
             //stores the _id or key, the ids that are stored in db
@@ -738,12 +773,17 @@ export class DropdownComponent
       this.element.fType == 4
     ) {
       this.idNameMap = {};
-      this.element.valueOptions?.forEach((item: any) => {
-        this.idNameMap[item.key] = item.label;
-      });
+
+      if(this.element.valueOptions && Array.isArray(this.element.valueOptions)){
+
+        this.element.valueOptions?.forEach((item: any) => {
+          this.idNameMap[item.key] = item.label;
+        });
+      }
     } else if (input && typeof input == 'object' && this.element.fType == 7) {
       this.idNameMap = {};
-      this.idNameMap[input.key] = input.label;
+      // this.idNameMap[input[this.keyToMap]] = input.name;
+      this.idNameMap[input['key']?input['key']:input['_id']] = input.name?input['name']:input['label'];
     }
     // else if(input && this.element.fType == 4){
     //   this.idNameMap = {}
@@ -756,8 +796,9 @@ export class DropdownComponent
     //if dropdown in multi-select
     if (input != null && typeof input === 'object') {
       if (!this.isDropdownLoaded) {
-        if (this.element.fType != 8) {
-          this.element.valueOptions = [{ ...input, _id: input.key }];
+        if (this.element.fType != 8 && this.element.fType ==7) {
+          // this.element.valueOptions = [{ ...input, _id: input.key }];
+          this.element.valueOptions = [{ ...input, _id: input._id, key: input._id, label:input.name }];
         } else {
           //fill valueOptions for type 8
           this.element.valueOptions = input?.map((valueOption: any) => {
@@ -771,13 +812,20 @@ export class DropdownComponent
       }
 
       if (this.element.fType != 8 && this.element.fType != 16) {
-        this.dropdownValue = input.key;
-      } else if (this.element.fType == 16) {
+        // this.dropdownValue = input[this.keyToMap];
+        this.dropdownValue = input['key']?input['key']:input['_id'];
+      } 
+      else if(this.element.fType != 8 && this.element.fType != 16 && this.element.fType ==7){
+        this.dropdownValue = input['key']?input['key']:input['_id'];
+        // console.log('calculatedVlueaa',structuredClone(this.dropdownValue),structuredClone(input))
+      }else if (this.element.fType == 16) {
         this.dropdownValue = input;
-      } else {
+      }  else {
         this.dropdownValue = input.map((i: any) => i[this.keyToMap]);
       }
-      console.log('[TYPE OF]', this.dropdownValue, this.element.name);
+      this.unselectedOptions = this.getUnselectedOptions();
+
+      console.log('[TYPE OF]', this.dropdownValue, this.element.name,this.element.valueOptions,this.keyToMap,input);
     } else {
       if (typeof input == 'number') {
         this.dropdownValue = input + '';
@@ -1018,7 +1066,8 @@ export class DropdownComponent
   onClose() {
     this.searchQuery = '';
     //clearing filters on options
-    this.filteredOptions = this.filteredOptions.map((option: any) => {
+    if(this.filteredOptions && Array.isArray(this.filteredOptions))
+    this.filteredOptions = this.filteredOptions?.map((option: any) => {
       return {
         ...option,
         hidden: false,
@@ -1037,46 +1086,45 @@ export class DropdownComponent
         this.element.valueType != REV_VALUETYPE_ENUM['BOOLEAN']) ||
       this.element.fType == 16
     ) {
-      console.log(
-        'selectedkeys',
-        selectedKeys,
-        this.element.valueOptions,
-        this.dropDownApiLimit,
-        (this.element.valueOptions || []).filter(
-          (opt) => !selectedKeys.includes(String(opt[this.keyToMap])),
-        ),
-      );
-      return (this.element.valueOptions || []).filter(
-        (opt) => !selectedKeys.includes(String(opt[this.keyToMap])),
+      let options:any = []
+      if(this.element.valueOptions && Array.isArray(this.element.valueOptions)){
+        options = this.element.valueOptions;
+      }
+      return (options).filter(
+        (opt:any) => !selectedKeys.includes(String(opt[this.keyToMap])),
       );
     } //for boolean
     else if (
       this.element.fType == 0 ||
       this.element.valueType == REV_VALUETYPE_ENUM['BOOLEAN']
     ) {
-      console.log(
-        'selectedkeysbool',
-        selectedKeys,
-        this.element.valueOptions,
-        this.dropDownApiLimit,
-        (this.element.valueOptions || []).filter(
-          (opt) => !selectedKeys.includes(Boolean(opt[this.keyToMap])),
-        ),
-      );
+
       if (typeof selectedKeys[0] == 'boolean') {
-        return (this.element.valueOptions || []).filter(
-          (opt) => !selectedKeys.includes(Boolean(opt[this.keyToMap])),
-        );
+        let options:any = []
+      if(this.element.valueOptions && Array.isArray(this.element.valueOptions)){
+        options = this.element.valueOptions;
+      }
+      return (options).filter(
+        (opt:any) => !selectedKeys.includes(Boolean(opt[this.keyToMap])),
+      );
       } else if (typeof selectedKeys[0] == 'string') {
-        return (this.element.valueOptions || []).filter(
-          (opt) => !selectedKeys.includes(String(opt[this.keyToMap])),
-        );
+        let options:any = []
+      if(this.element.valueOptions && Array.isArray(this.element.valueOptions)){
+        options = this.element.valueOptions;
+      }
+      return (options).filter(
+        (opt:any) => !selectedKeys.includes(String(opt[this.keyToMap])),
+      );
       } else {
         return [];
       }
     } else {
-      return (this.element.valueOptions || []).filter(
-        (opt) => !selectedKeys.includes(opt[this.keyToMap]),
+      let options:any = []
+      if(this.element.valueOptions && Array.isArray(this.element.valueOptions)){
+        options = this.element.valueOptions;
+      }
+      return (options).filter(
+        (opt:any) => !selectedKeys.includes(opt[this.keyToMap]),
       );
     }
   }
