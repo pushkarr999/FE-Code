@@ -25,11 +25,6 @@ export class LabelTextComponent implements OnInit {
 
   VISIBILITY_ENUM = VISIBILITY_ENUM;
   ngOnInit(): void {
-    console.log(
-      'element in label text component',
-      this.item,
-      this.labelContent,
-    );
     this.beforeTruncated = structuredClone(this.item.name);
     if (
       this.item.name &&
@@ -50,8 +45,6 @@ export class LabelTextComponent implements OnInit {
   }
 
   ngAfterViewInit() {
-    console.log('afetview', this.tooltipText, this.labelContent, this.element);
-
     setTimeout(() => {
       if (
         this.labelContent?.nativeElement?.scrollWidth >
@@ -61,7 +54,6 @@ export class LabelTextComponent implements OnInit {
         this.truncated
       ) {
         this.tooltipText = this.beforeTruncated;
-        console.log('afetview2', this.tooltipText);
       } else {
         this.tooltipText = undefined;
       }

@@ -31,8 +31,6 @@ export class DeleteFilterModalComponent {
   };
 
   ngOnInit() {
-    console.log('this.data', structuredClone(this.data));
-    console.log('this.datapart2', structuredClone(this.data));
     if (this.data.field && this.data.field == 'removeRelation') {
       this.removeRelation = true;
     }

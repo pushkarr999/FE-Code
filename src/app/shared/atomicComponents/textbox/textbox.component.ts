@@ -90,14 +90,11 @@ export class TextboxComponent implements ControlValueAccessor {
 
   copyClicked(element: FieldInterface) {
     const textarea = document.createElement('textarea');
-    console.log('coping textarea', element.fValue, textarea.value);
     textarea.value = this.element.fValue;
     document.body.appendChild(textarea);
     textarea.select();
     document.execCommand('copy');
     document.body.removeChild(textarea);
-
-    console.log('copiedd');
 
     this.snackBar.openFromComponent(
       ToasterComponent,

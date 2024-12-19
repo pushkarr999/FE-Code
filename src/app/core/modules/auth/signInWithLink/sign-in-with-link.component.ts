@@ -63,12 +63,7 @@ export class SignInWithLinkComponent {
         email: emailElement.fValue,
         type: 'linkLogin',
       };
-      console.log(
-        'inside sign in with link',
-        emailElement,
-        isEmailInvalid,
-        data,
-      );
+
       this.backendService.sendLink(data).subscribe(
         (result: any) => {
           this.isLoading = false;

@@ -44,7 +44,6 @@ export class AuthInterceptorService implements HttpInterceptor {
             return this.authService.getAccessTokenFromRefresh(tokenData).pipe(
               switchMap((newToken) => {
                 // Clone the original request and add the new token
-                console.log('newToken', newToken);
                 const accessToken = newToken.headers.get(
                   'access-token',
                 ) as string;

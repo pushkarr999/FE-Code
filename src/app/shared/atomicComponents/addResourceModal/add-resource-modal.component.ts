@@ -151,8 +151,6 @@ export class AddRecourceModalComponent {
   ];
 
   ngOnInit() {
-    console.log('This is the data', this.data);
-
     if (!this.data['isFieldList'] || this.data['type'] == 'addRelation') {
       this.displayedColumns.push('name');
     } else {
@@ -171,7 +169,6 @@ export class AddRecourceModalComponent {
         this.activepage = 1;
         this.filterElement['fValue'] = this.searchText;
         this.getTableData();
-        console.log('searchtext', this.searchText);
       });
 
     this.getTableData();
@@ -179,20 +176,16 @@ export class AddRecourceModalComponent {
     this.groupByPaginationSubscription = this.commonService
       .getGroupbyPagination()
       .subscribe((data: { page: number; group: any }) => {
-        console.log('Pagination data in add resource modal ', data);
         this.activepage = data.page;
         this.getTableData();
       });
   }
 
   ngAfterViewInit() {
-    console.log('$ pag');
     // this.element = structuredClone(this.element);
     // this.filterElement.fValue = this.searchText;
   }
-  ngOnChanges(changes: SimpleChanges) {
-    console.log('$ pag');
-  }
+  ngOnChanges(changes: SimpleChanges) {}
 
   getTableData() {
     this.collectionTitle = this.data['collection'];
@@ -334,7 +327,7 @@ export class AddRecourceModalComponent {
     this.isLoading = true;
     this.backendService.readv4(listPayload).subscribe(
       (result: any) => {
-        console.log('!! response from read', result);
+        console.log('!! response from read');
         if (
           result.result.data.listTable == null ||
           result.result.data.listTable == undefined
@@ -357,16 +350,11 @@ export class AddRecourceModalComponent {
           page_type: 'modal',
         };
         // this.element.fValue = result.result.data.listTable.length;
-        console.log(
-          'response from readd:',
-          this.page_element,
-          this.filterElement,
-        );
 
         this.isLoading = false;
       },
       (error: any) => {
-        console.log('!! error from read', error);
+        console.log('!! error from read');
       },
     );
   }
@@ -411,11 +399,9 @@ export class AddRecourceModalComponent {
         element['check'] = true;
       }
     }
-    console.log('This is clicked', element);
   }
 
   addBtnClicked(addBtn: any) {
-    console.log('This is the button ', this.data, addBtn);
     const qParams = this.activatedRoute.snapshot.queryParams;
 
     if (this.singleSelectedID.length > 0) {
@@ -443,8 +429,6 @@ export class AddRecourceModalComponent {
           this.data['isFieldList'] &&
           this.data['type'] != 'addRelation'
         ) {
-          console.log('Enetered in Else');
-
           addBtn['cta'] = {
             click: {
               type: 0,
@@ -457,12 +441,7 @@ export class AddRecourceModalComponent {
             },
           };
         }
-        console.log(
-          'Add button cta while creating  a new resource',
-          addBtn,
-          this.singleSelectedElement,
-          this.singleSelected,
-        );
+
         if (this.searchBar && this.searchBar.cleanUpSubscription)
           this.searchBar.cleanUpSubscription(); // Unsubscribing all events in searchbar before calling
 

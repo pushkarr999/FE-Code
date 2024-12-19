@@ -80,8 +80,6 @@ export class NavbarViewComponent {
     this.isLoading = true;
     this.backendService.getViewMap(data).subscribe(
       (result: any) => {
-        console.log('!! response from read', result);
-
         this.viewMap = result.result.viewmaps[0].view;
         this.viewMapId = result.result.viewmaps[0]._id;
         this.sourceCollection = result.result.viewmaps[0].source;
@@ -111,8 +109,6 @@ export class NavbarViewComponent {
       },
       (err) => {
         this.isLoading = false;
-
-        console.log('!! error from getViewMap', err);
       },
     );
   }
@@ -120,7 +116,6 @@ export class NavbarViewComponent {
   getViewData(query: any, projection: any, fieldviews_id: string[]) {
     let newFieldFormat = newGETFormat(projection, '', [], query, '', '', '');
 
-    console.log('projection', projection);
     const objectKeys = Object.keys(projection);
     let navbarQuery = '';
     objectKeys.forEach((key) => {
@@ -161,7 +156,6 @@ export class NavbarViewComponent {
     this.isLoading = true;
     this.backendService.readv4(data).subscribe(
       (result: any) => {
-        console.log('!! response from read navbarview', result);
         this.isLoading = false;
         // ! softCode this later
         this.navbarPolicy['header'] = structuredClone(
@@ -194,12 +188,9 @@ export class NavbarViewComponent {
         );
         this.navbarPolicy = structuredClone(this.navbarPolicy);
         this.commonService.setNavbarPolicy(this.navbarPolicy);
-        console.log('NAVBAR POLICY SETED', this.navbarPolicy, this.viewMap);
       },
       (error) => {
         this.isLoading = false;
-
-        console.log('!! error from read', error);
       },
     );
   }

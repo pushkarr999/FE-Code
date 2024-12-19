@@ -34,7 +34,6 @@ export class TimepickerComponent implements ControlValueAccessor {
   @Input() element!: FieldInterface;
   @Input() magicModeEnabled!: boolean;
   @Input() set fValue(value: any) {
-    console.log('fValue in time picker is changed ', value);
     // this.calcTime();
     this.ngOnInit();
   }
@@ -83,12 +82,7 @@ export class TimepickerComponent implements ControlValueAccessor {
     ) {
       this.blankfValue = true;
     }
-    console.log(
-      'timeeeeeee',
-      this.element,
-      this.element.fValue,
-      typeof this.element.fValue,
-    );
+
     if (!this.element.fValue || this.element.fValue == null) {
       // this.element.fValue = '';
       this.hours = '';
@@ -105,11 +99,7 @@ export class TimepickerComponent implements ControlValueAccessor {
         this.element.fValue.getHours() * 3600 +
         this.element.fValue.getMinutes() * 60 +
         this.element.fValue.getSeconds();
-      console.log(
-        'timeeeeeee2',
-        this.element.fValue,
-        typeof this.element.fValue,
-      );
+
       // this.element.fValue = 0;
     } else if (
       +this.element.fValue > 86401 &&
@@ -129,22 +119,10 @@ export class TimepickerComponent implements ControlValueAccessor {
         this.element.fValue.getMinutes() * 60 +
         this.element.fValue.getSeconds();
     }
-    console.log(
-      'timee',
-      structuredClone(this.element.fValue),
-      typeof this.element.fValue,
-    );
+
     //! CHECK
     if (this.element[1240].valRepresentation == 17)
       this.timeInput = this.element.fValue;
-
-    console.log(
-      'utimee',
-      this.timeOffset,
-      this.element.fValue,
-      typeof this.element.fValue,
-      this.timeInput,
-    );
 
     this.calcTime();
 
@@ -156,11 +134,6 @@ export class TimepickerComponent implements ControlValueAccessor {
       this.meridian = '';
     }
     // this.element.fValue = this.updateTime(this.element.fValue, this.timeInput);
-    console.log(
-      'utimeeupdate',
-      this.element.fValue,
-      typeof this.element.fValue,
-    );
   }
 
   ngOnChanges(changes: SimpleChanges) {
@@ -171,13 +144,6 @@ export class TimepickerComponent implements ControlValueAccessor {
     }
 
     if (changes['element']) {
-      console.log(
-        'Input element changed:',
-        changes['element'].currentValue,
-        this.element.fValue,
-        typeof this.element.fValue,
-        this.timeInput,
-      );
       // Handle the change as needed
       if (
         this.element.fValue instanceof Date &&
@@ -191,7 +157,6 @@ export class TimepickerComponent implements ControlValueAccessor {
           this.element.fValue.getSeconds();
         this.timeInput = this.element.fValue;
         this.calcTime();
-        console.log('calculatedTime', this.timeInput, this.hours);
       } else {
         this.timeInput = this.element.fValue;
         this.calcTime();
@@ -307,12 +272,7 @@ export class TimepickerComponent implements ControlValueAccessor {
     this.timeInput = timeinSeconds;
     // this.element.fValue = this.updateTime(this.element.fValue, timeinSeconds);
     // this.element.fValue = localToUtc(this.element.fValue);
-    console.log(
-      this.timeInput,
-      this.element.fValue,
-      'herrrrrrre',
-      this.element.fValue,
-    );
+
     let timeString = `${this.hours}:${this.minutes}:${this.secs} ${this.meridian}`;
     let [time, period] = timeString.split(' '); // Split into time and period (AM/PM)
     const formattedTime = time
@@ -321,7 +281,6 @@ export class TimepickerComponent implements ControlValueAccessor {
       .join(':');
     if (/^(AM|Am|aM|am|PM|Pm|pM|pm)/.test(period)) {
       period = period.slice(0, 2);
-      console.log('timeperiods', period);
     }
     const formattedTimestring = `${formattedTime} ${period.toUpperCase()}`;
 
@@ -349,9 +308,6 @@ export class TimepickerComponent implements ControlValueAccessor {
     if (value === 'PM') {
       this.element.fValue += 12 * 3600; // Add 12 hours
     }
-
-    // Log the valid value (you can remove this if not needed)
-    console.log('Validated value:', value);
   }
 
   focusInput(event: any): void {

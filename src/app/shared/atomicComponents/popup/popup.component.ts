@@ -408,11 +408,6 @@ export class PopupComponent implements OnInit, AfterViewInit {
   };
 
   ngOnInit(): void {
-    console.log(
-      'element data in pop up component',
-      this.headerPolicy,
-      this.elementData,
-    );
     this.magicModeEnabled = this.commonService.getMagicMode();
   }
   ngAfterViewInit(): void {
@@ -584,24 +579,17 @@ export class PopupComponent implements OnInit, AfterViewInit {
   }
 
   action() {
-    console.log('footer policy ..', this.footerPolicy);
-
-    console.log('>>>>>>>>', this.bodyPolicy);
-
     if (this.elementData.elementType == 6) {
       // save
 
       let newCode = this.bodyPolicy['00000123'].fValue;
       // newCode = this.cssStringToJson(newCode);
-      console.log('NEW STRING AFTER CONVERSION', newCode, typeof newCode);
 
       // newCode = JSON.parse(newCode);
-      console.log('updated code', newCode, typeof newCode);
 
       this.dialogRef.close();
       // this.commonService.setCodeUpdate(JSON.stringify(newCode));
       this.commonService.setCodeUpdate(newCode);
-      console.log('NEWCODEE', newCode);
     } else if (this.elementData.elementType == 7) {
       // delete
       this.dialogRef.close(this.elementData.fType);

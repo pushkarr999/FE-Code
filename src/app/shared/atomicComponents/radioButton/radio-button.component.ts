@@ -37,8 +37,6 @@ export class RadioButtonComponent implements ControlValueAccessor {
   VISIBILITY_ENUM = VISIBILITY_ENUM;
 
   valueChanged(event: any): void {
-    console.log('radio..', event);
-
     this.onChange(event);
     // this.element.fValue = value;
   }
@@ -84,7 +82,6 @@ export class RadioButtonComponent implements ControlValueAccessor {
     //     },
     //   ];
     // }
-    console.log('magiccheck', this.magicModeEnabled);
   }
 
   ngAfterViewInit() {

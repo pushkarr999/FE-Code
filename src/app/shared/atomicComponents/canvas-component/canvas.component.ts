@@ -121,7 +121,6 @@ export class CanvasComponent implements OnInit, OnDestroy, AfterViewInit {
   ) {}
   ngOnInit(): void {
     this.widgetPolicies = this.commonService.getWidgetPolicies();
-    console.log('$Widget policies: ', this.widgetPolicies);
 
     this.ctaSubscription = this.commonService
       .getCtaListener()
@@ -136,7 +135,6 @@ export class CanvasComponent implements OnInit, OnDestroy, AfterViewInit {
     this.addWidgetListener = this.commonService
       .getAddWidgetListener()
       .subscribe((addWidget: any) => {
-        console.log('addWidgetListener ', addWidget);
         const keys = Object.keys(addWidget);
         keys.forEach((key) => {
           if (this.element.childs)
@@ -164,11 +162,9 @@ export class CanvasComponent implements OnInit, OnDestroy, AfterViewInit {
   }
 
   private initializeGridStack(): void {
-    console.log('initializeGridStack ', this.element);
+    console.log('initializeGridStack ');
     if (this.element.key !== undefined) {
       let element = document.getElementById(this.element.key);
-
-      console.log('This is the gridstack initializeGridStack', element);
 
       if (element) {
         if (this.grid) {
@@ -176,7 +172,6 @@ export class CanvasComponent implements OnInit, OnDestroy, AfterViewInit {
         }
 
         const isEditable = this.commonService.getCanvasState(this.element.key);
-        console.log('$canvasState isEditable', isEditable);
         let policyKeys = Object.keys(this.element.childs || {});
         this.rowOptions = {
           animate: false,
@@ -220,11 +215,10 @@ export class CanvasComponent implements OnInit, OnDestroy, AfterViewInit {
 
   gridstackEventListener() {
     this.grid.on('change', (event: Event, items: GridStackNode[]) => {
-      console.log('These are change event', event, items);
+      console.log('These are change event');
       // window.dispatchEvent(new Event('resize'));
       let changedItems: any = {};
       items.forEach((item: any) => {
-        console.log('This is change', item);
         let node: GridStackNode = item.el?.gridstackNode || {}; // {x, y, width, height, id, ....}
         let contentElement = item.el?.querySelector('.grid-stack-content');
         let id: string = contentElement
@@ -240,10 +234,9 @@ export class CanvasComponent implements OnInit, OnDestroy, AfterViewInit {
   canvasFieldChanged(changedItem: any) {
     let changedKeys = Object.keys(changedItem);
     let changedData: any = [];
-    console.log('These are the changed keys', changedItem, changedKeys);
+    console.log('These are the changed keys', changedKeys);
 
     changedKeys.forEach((key: string) => {
-      console.log('TRIGGER RESIZE ', key);
       this.commonService.setWidgetResized(key);
       if (
         this.element.childs !== undefined &&
@@ -273,7 +266,6 @@ export class CanvasComponent implements OnInit, OnDestroy, AfterViewInit {
             _id: this.element.childs[key].fieldviews_id,
           });
         }
-        console.log('This is the changed fieldview', fieldViews);
       }
     });
 
@@ -288,12 +280,9 @@ export class CanvasComponent implements OnInit, OnDestroy, AfterViewInit {
         collection: 'fieldviews',
       };
 
-      console.log('Update this', fieldViewData);
-
       this.commonService.setGraphicData({ isLoading: true, data: null });
       this.backendService.updateAPI(fieldViewData).subscribe(
         (fieldViewResult: any) => {
-          console.log('!! response from updateAPI', fieldViewResult);
           this.snackBar.openFromComponent(
             ToasterComponent,
             showAPIStatus(
@@ -306,10 +295,8 @@ export class CanvasComponent implements OnInit, OnDestroy, AfterViewInit {
           this.commonService.setGraphicData({ isLoading: false, data: null });
 
           // this.onAddContainerItems(mainChangedItem)
-          console.log('field updated', fieldViewResult);
         },
         (error: any) => {
-          console.log('!! error from updateAPI', error);
           this.commonService.setMagicModeLoaderListener(false);
           this.snackBar.openFromComponent(
             ToasterComponent,
@@ -319,7 +306,6 @@ export class CanvasComponent implements OnInit, OnDestroy, AfterViewInit {
               'Update',
             ),
           );
-          console.log('error while updating', error);
         },
       );
     }
@@ -347,7 +333,6 @@ export class CanvasComponent implements OnInit, OnDestroy, AfterViewInit {
   }
 
   toggleEditWidget(toggleElement: FieldInterface) {
-    console.log('This is toggleEditWidget', toggleElement);
     if (toggleElement.fValue) {
       this.grid.enable();
     } else {

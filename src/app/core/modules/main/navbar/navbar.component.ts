@@ -99,14 +99,6 @@ export class NavbarComponent {
   @Input() policy: { [key: string]: { [key: string]: FieldInterface } } = {};
   @Input() magicMode: boolean = false;
   ngOnInit() {
-    console.log(
-      'navbar policy in navbar ',
-      this.policy,
-      this.router.url,
-      'viewMap ',
-      this.viewMap,
-    );
-
     //set the current dbConfig on init
     const currentKey = this.activatedRoute.snapshot.paramMap.get('key');
     let policyBody = this.policy['body'];
@@ -120,7 +112,6 @@ export class NavbarComponent {
 
     if (this.router.url.includes('magic')) {
       this.magicMode = true;
-      console.log('magicMode value', this.magicMode);
     } else {
       this.magicMode = false;
     }
@@ -128,12 +119,6 @@ export class NavbarComponent {
     //this is to make link in nav active on load
     for (let link in this.policy['body']) {
       let element = this.policy['body'][link][1240];
-      console.log(
-        'Element in navbar',
-        element,
-        this.policy['body'],
-        this.policy['body'][link],
-      );
       element['stroke'] = false;
 
       if (element.cta !== undefined) {
@@ -173,17 +158,10 @@ export class NavbarComponent {
       .getCtaListener()
       .subscribe((element: FieldInterface) => {
         if (element.cta && element?.cta['click']?.type === 1) {
-          console.log(
-            'THIS IS THE ELEMENT',
-            element.cta['click'],
-            this.commonService.getDbConfig(),
-          );
-
           let currentNavKey = this.commonService.getNavigationKey();
 
           let newCollection =
             element.cta['click'].detail?.data?.params?.collection['_id'];
-          console.log('check new collection', newCollection, currentNavKey);
           //this is to set the active collection to widget if we switch from graphical view to detail view from widget kebab
           if (currentNavKey != newCollection) {
             let policyBody = this.policy['body'];
@@ -191,7 +169,6 @@ export class NavbarComponent {
             objectKeys.forEach((key: string) => {
               if (policyBody[key]._id == newCollection) {
                 this.commonService.setDbConfig(policyBody[key].dbConfig);
-                console.log('$tab id', newCollection, policyBody[key].name);
                 this.commonService.setNavigationKey(newCollection);
                 policyBody[key]['1240'].stroke = true;
               }
@@ -214,8 +191,7 @@ export class NavbarComponent {
           //  +
           // '/' +
           // element?.cta['click']?.detail?.url;
-          console.log("cta of the existing field",element?.cta['click']?.detail,element)
-          const queryParams: any = element?.cta['click']?.detail?.data?.params;
+          const queryParams: any = element?.cta['click']?.detail?.data.params;
           // this.router
           //   .navigateByUrl('/loader', { skipLocationChange: true })
           //   .then(() => {
@@ -241,14 +217,10 @@ export class NavbarComponent {
           }
         }
       });
-    // console.log('MAHIC Toggle MAHIC Toggle ', this.magicMode);
-    // this.magicMode = this.commonService.getMagicMode();
-    // console.log('Updated Magic Mode', this.magicMode);
 
     this.getMagicToggleSubscription = this.commonService
       .getMagicModeToggle()
       .subscribe((element: { [key: string]: string | boolean }) => {
-        console.log('MAHIC Toggle ', element);
         this.magicMode = element['magicMode'] as boolean;
         setTimeout(() => {
           // this.setHeaderOptions();

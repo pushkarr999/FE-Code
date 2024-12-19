@@ -46,8 +46,8 @@ enum Mode {
 export class NavBarModalComponent implements OnInit, AfterViewInit {
   elementData: any = {};
   isLoading: boolean = false;
-  keyFieldChanged: boolean=false;
-isDropdownLoaded: boolean=true;
+  keyFieldChanged: boolean = false;
+  isDropdownLoaded: boolean = true;
   constructor(
     // @Inject(MAT_DIALOG_DATA) public elementData: any,wwe
     public dialogRef: MatDialogRef<NavBarModalComponent>,
@@ -133,9 +133,7 @@ isDropdownLoaded: boolean=true;
     'dbConfig.dbType': any;
     'dbConfig.primaryKey': string;
     'dbConfig.collectionType': any;
-  }[] = [
-    
-  ];
+  }[] = [];
   filteredLabels = this.labels;
 
   ngOnInit(): void {
@@ -154,11 +152,10 @@ isDropdownLoaded: boolean=true;
     let id = this.elementData.buttonId;
     let idsForQuery: any[] = [];
     let existingIds = this.commonService.getNavbarFields();
-    let existingNavbarFields=this.commonService.getNavbarPolicy()
+    let existingNavbarFields = this.commonService.getNavbarPolicy();
     for (let id in existingNavbarFields['body']) {
       idsForQuery.push(existingNavbarFields['body'][id]['_id']);
     }
-    console.log('elementData.buttonId', this.elementData.buttonId, existingIds);
     // for (let ids in existingIds) {
     //   idsForQuery.push(existingIds[ids]);
     // }
@@ -168,19 +165,18 @@ isDropdownLoaded: boolean=true;
     //     .map((id) => `'${id}'`)
     //     .join(', ')}] `;
     // }
-    console.log('related modal opened, button id:', id, 'qurey', this.query);
-    if(this.currentMode==3){
+    if (this.currentMode == 3) {
       this.isLoading = true;
       this.getExistingFields();
     }
   }
-  next(){
-    this.currentMode=2
+  next() {
+    this.currentMode = 2;
   }
   ngAfterViewInit(): void {}
   getExistingFields(source: string = 'devices') {
     //! OLD INPUT
-    this.isLoading=true
+    this.isLoading = true;
     const userCredentials = this.commonService.getUserCredentials();
     const data = {
       orgs_id: userCredentials.orgId,
@@ -208,7 +204,7 @@ isDropdownLoaded: boolean=true;
     // this.existingFieldList = [];
     this.backendService.readv4(data).subscribe(
       (result: any) => {
-        console.log('this is new result', result);
+        console.log('this is new result');
         if (
           result.result.data.listTable &&
           result.result.data.listTable.length > 0
@@ -239,13 +235,12 @@ isDropdownLoaded: boolean=true;
         });
         // this.filteredLabels=[]
         this.filteredLabels = this.labels;
-        console.log(this.filteredLabels, this.labels, ' after map');
         this.isLoading = false;
       },
       (err) => {
         this.isLoading = false;
 
-        console.log('getExistingFields error: ', err);
+        console.log('getExistingFields error: ');
       },
     );
   }
@@ -256,79 +251,72 @@ isDropdownLoaded: boolean=true;
       item.name.toLowerCase().includes(filterValue),
     );
   }
-  backButtonClicked(event:Event){
+  backButtonClicked(event: Event) {
     // if(this.currentMode!=1){
     //   this.currentMode--
     // }
-    if(this.existingFieldClicked){
-
-      if(this.currentMode==2){
-        this.currentMode=3
-        this.labelField.fValue=''
-        this.keyField.fValue=''
-        this.transformedKey=''
-        this.inputLabel=''
-        this.selectedDatabase =''
-        this.selectedForeignKey=''
-      }
-      else if(this.currentMode==3){
-        this.currentMode=1
+    if (this.existingFieldClicked) {
+      if (this.currentMode == 2) {
+        this.currentMode = 3;
+        this.labelField.fValue = '';
+        this.keyField.fValue = '';
+        this.transformedKey = '';
+        this.inputLabel = '';
+        this.selectedDatabase = '';
+        this.selectedForeignKey = '';
+      } else if (this.currentMode == 3) {
+        this.currentMode = 1;
         this.dataBaseField.canEdit = true;
         this.collectionTypeField.canEdit = true;
-        this.foreignKeyField.canEdit = true;  
-        this.filteredLabels=[]
+        this.foreignKeyField.canEdit = true;
+        this.filteredLabels = [];
       }
-    }else{
-      
-      if(this.currentMode=2){
-        this.currentMode=1
-        this.collectionTypeField.fValue='no'
-        this.foreignKeyField.fValue='_id'
-        this.dataBaseField.fValue='application'
+    } else {
+      if ((this.currentMode = 2)) {
+        this.currentMode = 1;
+        this.collectionTypeField.fValue = 'no';
+        this.foreignKeyField.fValue = '_id';
+        this.dataBaseField.fValue = 'application';
       }
     }
-    
   }
   valueChanged(event: any, key: string) {
-    console.log('valueChanged', event, key);
     if (key == 'key') {
-      this.keyFieldChanged=true
+      this.keyFieldChanged = true;
       this.transformedKey = event.target.value;
-      
     } else if (key == 'label') {
-      if(this.keyFieldChanged==false){
-        this.keyField.fValue=this.labelField.fValue.toLowerCase().replace(/[^a-z]/g, '');   
-        this.transformedKey=this.keyField.fValue  
+      if (this.keyFieldChanged == false) {
+        this.keyField.fValue = this.labelField.fValue
+          .toLowerCase()
+          .replace(/[^a-z]/g, '');
+        this.transformedKey = this.keyField.fValue;
       }
       this.inputLabel = event.target.value;
-      console.log("Fvalue of label field",this.labelField.fValue,this.keyField.fValue); 
     }
   }
 
   newModel() {
     this.currentMode = 2;
-    this.existingFieldClicked=false
-    this.collectionTypeField.fValue='no'
-        this.foreignKeyField.fValue='_id'
-        this.dataBaseField.fValue='application'
+    this.existingFieldClicked = false;
+    this.collectionTypeField.fValue = 'no';
+    this.foreignKeyField.fValue = '_id';
+    this.dataBaseField.fValue = 'application';
   }
 
   displayModel() {
     //! now it is disabled so commented.
     this.currentMode = 3;
     this.existingFieldClicked = true;
-    if(!this.filteredLabels ||this.filteredLabels.length==0){
-      this.isDropdownLoaded=false
+    if (!this.filteredLabels || this.filteredLabels.length == 0) {
+      this.isDropdownLoaded = false;
     }
-    if(this.currentMode==3){
-      
+    if (this.currentMode == 3) {
       this.getExistingFields();
     }
     // this.currentMode = 2;
   }
 
   selectModel(id: number) {
-    console.log('selected: ',this.filteredLabels[id], this.labels[id], id, this.labels[id]);
     this.selectCount++;
     if (this.selectCount > 1) {
       // this.labels[this.currentSelected].selected = false;
@@ -344,7 +332,10 @@ isDropdownLoaded: boolean=true;
     this.inputLabel = this.filteredLabels[id].name;
     this.selectedDatabase =
       // this.labels[id]['dbConfig.dbType'] == 0 ? 'application' : 'timeSeries';
-      this.filteredLabels[id]['dbConfig.dbType'] == 0||this.filteredLabels[id]['dbConfig.dbType']=='application' ? 'application' : 'timeSeries';
+      this.filteredLabels[id]['dbConfig.dbType'] == 0 ||
+      this.filteredLabels[id]['dbConfig.dbType'] == 'application'
+        ? 'application'
+        : 'timeSeries';
     // this.labels[id]['dbConfig.dbType'] = this.selectedDatabase;
     this.filteredLabels[id]['dbConfig.dbType'] = this.selectedDatabase;
     // this.selectedForeignKey = this.labels[id]['dbConfig.primaryKey'];
@@ -357,7 +348,9 @@ isDropdownLoaded: boolean=true;
     // this.labelField.fValue=this.labels[id].name
     this.collectionTypeField.fValue =
       // this.labels[id]['dbConfig.collectionType'] == false ? 'no' : 'yes';
-      this.filteredLabels[id]['dbConfig.collectionType'] == false ? 'no' : 'yes';
+      this.filteredLabels[id]['dbConfig.collectionType'] == false
+        ? 'no'
+        : 'yes';
     if (this.existingFieldClicked) {
       this.dataBaseField.canEdit = false;
       this.collectionTypeField.canEdit = false;
@@ -402,14 +395,6 @@ isDropdownLoaded: boolean=true;
   }
   action() {
     let isError = false;
-    console.log(
-      'click action ',
-      this.currentMode,
-      'a',
-      this.transformedKey,
-      'a',
-      this.selectedDatabase,
-    );
     if (
       this.currentMode == 2 &&
       this.inputLabel != '' &&
@@ -423,7 +408,6 @@ isDropdownLoaded: boolean=true;
         databaseType: this.selectedDatabase,
         foreignKey: this.selectedForeignKey,
       };
-      console.log('newModelData.label ', newModelData.name);
       if (isNotPresent(newModelData) && newModelData.name.length < 2) {
         this.throwError('Invalid Name Format');
         isError = true;
@@ -445,7 +429,6 @@ isDropdownLoaded: boolean=true;
       this.transformedKey != '' &&
       this.selectedDatabase == 'application'
     ) {
-      console.log('invalid name');
       let newModelData: any = {
         name: this.inputLabel,
         key: this.transformedKey,
@@ -463,12 +446,6 @@ isDropdownLoaded: boolean=true;
         this.throwError('Invalid Key Format');
         isError = true;
       } else {
-        console.log(
-          'new model data',
-          newModelData,
-          this.existingFieldClicked,
-          this.labels[this.currentSelected],
-        );
         if (this.existingFieldClicked) {
           let newerData = {
             name: this.inputLabel,
@@ -483,7 +460,6 @@ isDropdownLoaded: boolean=true;
         }
       }
     } else if (this.transformedKey == '' || this.inputLabel == '') {
-      console.log('IF NO LABEL ', this.transformedKey, this.inputLabel);
       if (this.transformedKey == '' && this.inputLabel == '') {
         isError = true;
         this.throwError('Name and Key is required');
@@ -496,18 +472,21 @@ isDropdownLoaded: boolean=true;
       }
     }
     if (this.currentMode == 3 && !isError) {
-      console.log('Current selected', this.labels[this.currentSelected]);
       let newData = {
         // databaseType: this.labels[this.currentSelected]['dbConfig.dbType'],
         // foreignKey: this.labels[this.currentSelected]['dbConfig.primaryKey'],
         // key: this.labels[this.currentSelected]['key'],
         // name: this.labels[this.currentSelected]['name'],
         // type: this.labels[this.currentSelected]['dbConfig.collectionType'],
-        databaseType: this.filteredLabels[this.currentSelected]['dbConfig.dbType'],
-        foreignKey: this.filteredLabels[this.currentSelected]['dbConfig.primaryKey'],
+        databaseType:
+          this.filteredLabels[this.currentSelected]['dbConfig.dbType'],
+        foreignKey:
+          this.filteredLabels[this.currentSelected]['dbConfig.primaryKey'],
         key: this.filteredLabels[this.currentSelected]['key'],
         name: this.filteredLabels[this.currentSelected]['name'],
-        type: this.filteredLabels[this.currentSelected]['dbConfig.collectionType'],
+        type: this.filteredLabels[this.currentSelected][
+          'dbConfig.collectionType'
+        ],
       };
       this.currentMode = 2;
       this.transformedKey = '';
@@ -517,7 +496,6 @@ isDropdownLoaded: boolean=true;
   }
 
   close() {
-    console.log('close called..');
     this.dialogRef.close();
   }
 

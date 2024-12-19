@@ -82,7 +82,7 @@ export class TabsComponent implements AfterViewInit {
   callUpdateTabApi: boolean = false;
   @Input() magicModeEnabled: boolean = false;
 
-  isTabLoading:boolean = false; 
+  isTabLoading: boolean = false;
   addIcon!: FieldInterface;
   moveIcon!: FieldInterface;
   frontArrow!: FieldInterface;
@@ -259,29 +259,29 @@ export class TabsComponent implements AfterViewInit {
 
         //data sends whether the tab should make loader or policy
         // if(data.type == 'policy'){
-          let containerKey = Object.keys(
-            this.element.childs[this.activeTabKey]['1240'].childs,
-          );
-  
-          let containerRows =
-            this.element.childs[this.activeTabKey]['1240'].childs[
-              containerKey[0]
-            ]['1240'].layout.rows;
-          this.element.layout.rows = containerRows + 4;
-          this.commonService.setTabIndexes(this.element.key, this.activeTabIndex);
-          this.changeTabPolicy();
-  
-          let tab = this.cloneTabs[data.tabKey];
-  
-          if (tab && !tab[1240]) {
-            this.close();
-            console.log('calling close now');
-            this.commonService.setChangetabHeight(tab.value);
-          } else if (tab && tab[1240]) {
-            this.close();
-            console.log('calling close now');
-            this.commonService.setChangetabHeight(tab);
-          }
+        let containerKey = Object.keys(
+          this.element.childs[this.activeTabKey]['1240'].childs,
+        );
+
+        let containerRows =
+          this.element.childs[this.activeTabKey]['1240'].childs[
+            containerKey[0]
+          ]['1240'].layout.rows;
+        this.element.layout.rows = containerRows + 4;
+        this.commonService.setTabIndexes(this.element.key, this.activeTabIndex);
+        this.changeTabPolicy();
+
+        let tab = this.cloneTabs[data.tabKey];
+
+        if (tab && !tab[1240]) {
+          this.close();
+          console.log('calling close now');
+          this.commonService.setChangetabHeight(tab.value);
+        } else if (tab && tab[1240]) {
+          this.close();
+          console.log('calling close now');
+          this.commonService.setChangetabHeight(tab);
+        }
         // }
         // else if(data.type == 'loader'){
         //   this.isTabLoading = data.fValue;

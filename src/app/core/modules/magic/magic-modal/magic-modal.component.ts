@@ -157,7 +157,7 @@ export class MagicModalComponent {
   };
 
   MAGIC_TAB = {
-    VIEWMAPS:2,
+    VIEWMAPS: 2,
     FIELDVIEWS: 3,
     FIELDS: 4,
   };
@@ -173,7 +173,6 @@ export class MagicModalComponent {
   ) {}
 
   ngOnInit() {
-    console.log('Magic modal data is here ', this.data);
     if (this.data) {
       this.resourceId = this.data.field._id;
     }
@@ -186,14 +185,6 @@ export class MagicModalComponent {
           true,
           this.commonService,
         );
-        // if (Object.keys(this.gridsterPolicy).length != 0 ) {
-        //   applyAffectedv2(
-        //     data,
-        //     this.gridsterPolicy,
-        //     true,
-        //     this.commonService,
-        //   );
-        // }
       }
     });
     this.activatedRoute.queryParams.subscribe((params) => {
@@ -207,7 +198,7 @@ export class MagicModalComponent {
 
       //   this.commonService.setResourceID(this.resourceId);
       // }
-      // this.collection=this.commonService.getMagicModalData().collection
+
       if (params['collection'] != undefined) {
         this.collection = params['collection'];
       }
@@ -225,7 +216,6 @@ export class MagicModalComponent {
       const formValue = this.commonService.getGlobalFormValue();
       // this.getValueFromForm(formValue.oldValue)
       const differingValue = this.getValueFromForm(formValue.oldValue);
-      console.log('Global Submit has been called', formValue, differingValue);
       const differingKeys = Object.keys(differingValue || {});
       if (differingKeys.length > 0) {
         const collection = this.commonService.getMagicModalData().collection;
@@ -383,13 +373,13 @@ export class MagicModalComponent {
     addResource?: boolean,
   ) {
     const tabandModalMapping: any = {
-      2:'viewmaps',
+      2: 'viewmaps',
       3: 'fieldviews',
       4: 'fields',
     };
 
     const modalFields = this.commonService.getNavbarFields();
-    console.log('$modalFields', modalFields, this.data);
+
     const collection = tabandModalMapping[this.data.currentTab];
     const userCredentials = this.commonService.getUserCredentials();
 
@@ -405,8 +395,8 @@ export class MagicModalComponent {
     if (getViewMapFromToggle == undefined)
       data['resourceId'] =
         this.data.currentTab === this.MAGIC_TAB['FIELDVIEWS']
-          ?  this.data.field.fieldviews_id
-          :this.data.field._id;
+          ? this.data.field.fieldviews_id
+          : this.data.field._id;
 
     this.commonService.setMagicModalData({
       collection: collection,
@@ -462,7 +452,6 @@ export class MagicModalComponent {
     });
 
     //! commenting this for now need to come with better logic this is interfering in magic Mode.
-    console.log('Number of detail view map ', numberOfDetailViewMaps);
     if (
       !this.isMagicModeEnabled &&
       this.collection != 'workflows' &&
@@ -476,8 +465,6 @@ export class MagicModalComponent {
 
     result.result.viewmaps.forEach((data: any) => {
       //include only common viewMaps and in case of workflows include viewMap with resourceId 00000000
-
-      console.log('$complete VIewmap ', data);
       // if (
       //   data.vType !== '00000000' &&
       //   data.viewType == 2 &&
@@ -520,13 +507,11 @@ export class MagicModalComponent {
       // }
     });
     if (fetchGenericViewMap) {
-      console.log('Fetching generic view map');
       this.getGenericViewMap(genericData, element);
     }
   }
 
   getGenericViewMap(type?: string, element?: FieldInterface) {
-    console.log('$getting generic view map', type);
     const userCredentials = this.commonService.getUserCredentials();
     const data = {
       orgs_id: userCredentials.orgId,
@@ -620,11 +605,6 @@ export class MagicModalComponent {
     isGeneric?: boolean,
     element?: FieldInterface,
   ) {
-    console.log(
-      '$getting generic view map',
-      isGeneric,
-      structuredClone(element),
-    );
     let newFieldFormat = newGETFormat(projection, '', [], query, '', '', '');
     const userCredentials = this.commonService.getUserCredentials();
     const readSource = isNotPresent(element?.readSource)
@@ -639,7 +619,9 @@ export class MagicModalComponent {
       conditionSource: `getSource eq ${readSource}`,
       collection:
         this.data.currentTab !== this.MAGIC_TAB['FIELDS']
-          ? this.data.currentTab==this.MAGIC_TAB['FIELDVIEWS']?'fieldviews':'viewmaps'
+          ? this.data.currentTab == this.MAGIC_TAB['FIELDVIEWS']
+            ? 'fieldviews'
+            : 'viewmaps'
           : 'fields',
     };
 
@@ -650,13 +632,6 @@ export class MagicModalComponent {
     }
     this.backendService.readv4(data).subscribe(
       (result: any) => {
-        console.log(
-          '!! result of getViewData()',
-          this.genericViewMap,
-          isGeneric,
-          result,
-          data,
-        );
         this.isLoading = false;
         // this.isBodyLoading = false;
         if (isGeneric) {
@@ -776,14 +751,10 @@ export class MagicModalComponent {
 
         //   this.commonService.setMagicModeLoaderListener(false);
         // }
-        console.log('ADDINGAFECTE');
+
         this.changePolicyKey(this.genericGridsterPolicy);
         addAffectee(this.commonService);
 
-        console.log(
-          'Gridsterpolicy in getViewData magic modal ',
-          this.genericGridsterPolicy,
-        );
         // console.log(
         //   'Detail view gridsterPolicy ',
         //   this.gridsterPolicy,
@@ -846,9 +817,6 @@ export class MagicModalComponent {
       );
       const maxHeight = Math.max(output.maxHeight[0], output.maxHeight[1]);
       containerObject['1240'].layout.rows = Math.ceil(maxHeight * 1.5) + 3;
-
-      console.log('This is the container object', containerObject);
-
       this.genericContainerHeight = maxHeight * 1.5 * 16 + 48;
     });
   }

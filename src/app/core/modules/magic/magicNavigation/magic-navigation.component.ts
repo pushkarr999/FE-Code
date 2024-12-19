@@ -102,12 +102,11 @@ export class MagicNavigationComponent implements OnInit, OnDestroy {
     private commonService: CommonService,
     private activeRoute: ActivatedRoute,
     private backendService: BackendService,
-  ) { }
+  ) {}
 
   ngOnInit(): void {
     this.commonService.getNavbarPolicyListener().subscribe((nav) => {
       this.navbarPolicy = nav;
-      console.log('NAVBAR IN COMMONSERVICE ', this.navbarPolicy);
 
       this.populateNavigationType(this.navbarPolicy['body']);
     });
@@ -117,14 +116,16 @@ export class MagicNavigationComponent implements OnInit, OnDestroy {
         console.log('$getViewmapModeSubscription ', data);
         this.viewMapRecord = data;
 
-        const viewMapId=this.commonService.getViewDetails().viewMapId
-        this.viewMapList.fValue=viewMapId
-        if (data && this.viewMapList?.valueOptions && this.viewMapList?.valueOptions?.length > 0) {
-        // this.viewMapList.fValue=structuredClone(viewMapId)
-
+        const viewMapId = this.commonService.getViewDetails().viewMapId;
+        this.viewMapList.fValue = viewMapId;
+        if (
+          data &&
+          this.viewMapList?.valueOptions &&
+          this.viewMapList?.valueOptions?.length > 0
+        ) {
+          // this.viewMapList.fValue=structuredClone(viewMapId)
           // const viewMapId = this.commonService.getViewDetails().viewMapId
           // this.viewMapSelected({value:viewMapId},false);
-
         }
         if (
           this.viewMapList?.valueOptions &&
@@ -133,7 +134,6 @@ export class MagicNavigationComponent implements OnInit, OnDestroy {
         ) {
           this.getViewMapList();
         }
-
       });
     this.activeRoute.queryParams.subscribe((params) => {
       this.selectedCollection = params['collection'];
@@ -224,11 +224,7 @@ export class MagicNavigationComponent implements OnInit, OnDestroy {
       .getNavbarPolicyListener()
       .subscribe(
         (nav: { [key: string]: { [key: string]: FieldInterface } }) => {
-          console.log('$$NAVBAR: ', nav);
           const navModels = traverseNestedObject(structuredClone(nav['body']));
-          console.log(navModels, '$$nav::');
-          // nav['body'] = navModels
-          console.log('$$NAVBAR:after ', nav);
 
           if (typeof nav == 'object' && Object.keys(nav).length > 0)
             this.navbarPolicy = nav;
@@ -256,8 +252,6 @@ export class MagicNavigationComponent implements OnInit, OnDestroy {
     let objectKeys = Object.keys(policyBody);
     objectKeys.forEach((key: string) => {
       if (policyBody[key]._id == this.collectionId) {
-        console.log('$setDbConfig', policyBody[key].dbConfig);
-
         this.commonService.setDbConfig(policyBody[key].dbConfig);
         this.commonService.setNavigationKey(this.selectedCollection);
       }
@@ -270,7 +264,6 @@ export class MagicNavigationComponent implements OnInit, OnDestroy {
     } else {
       if (queryParams.resourceId) delete queryParams.resourceId;
     }
-    console.log('Query params in select view ', structuredClone(queryParams));
     if (
       this.selectedCollection == 'workflows' &&
       (this.router.url.includes('detail?') ||
@@ -309,7 +302,7 @@ export class MagicNavigationComponent implements OnInit, OnDestroy {
           _id: 1,
           name: 1,
           // state: 1,
-          query: "viewType ne 4", // and _id eq '00000058'
+          query: 'viewType ne 4', // and _id eq '00000058'
           vType: 1,
           source: 1,
           viewType: 1,
@@ -322,7 +315,7 @@ export class MagicNavigationComponent implements OnInit, OnDestroy {
     };
 
     console.log('input in read...', structuredClone(data));
-    this.commonService.setMagicModeLoaderListener(true)
+    this.commonService.setMagicModeLoaderListener(true);
     this.backendService.readv4(data).subscribe(
       (result: any) => {
         console.log('!! response from read', result);
@@ -338,9 +331,8 @@ export class MagicNavigationComponent implements OnInit, OnDestroy {
 
         // const viewMapId=this.commonService.getViewDetails().viewMapId
         // this.viewMapList.fValue=structuredClone(viewMapId)
-        this.viewMapSelected({value:this.viewMapList.fValue}, false);
-       this.commonService.setMagicModeLoaderListener(false);
-
+        this.viewMapSelected({ value: this.viewMapList.fValue }, false);
+        this.commonService.setMagicModeLoaderListener(false);
       },
       (error: any) => {
         console.log('!! error from read', error);
@@ -366,15 +358,22 @@ export class MagicNavigationComponent implements OnInit, OnDestroy {
     const collectionId = viewMap.source._id;
     const typeId = viewMap.vType;
 
-    this.collectionId=collectionId
-    this.navigationType.fValue=collectionId
-    console.log('$navigationType ',structuredClone(this.navigationType));
+    this.collectionId = collectionId;
+    this.navigationType.fValue = collectionId;
+    console.log('$navigationType ', structuredClone(this.navigationType));
     navbarKeys.forEach((key) => {
       if (navbarFields[key] === viewMap.source._id) {
         collection = key;
       }
     });
-    console.log('$viewMapSelected ', url, collection, tabId, collectionId, navbarFields);
+    console.log(
+      '$viewMapSelected ',
+      url,
+      collection,
+      tabId,
+      collectionId,
+      navbarFields,
+    );
     // const collection=
     let policyBody = this.navbarPolicy['body'];
     let objectKeys = Object.keys(policyBody);
@@ -387,17 +386,13 @@ export class MagicNavigationComponent implements OnInit, OnDestroy {
       }
     });
 
-
-
     let navigationUrl = `${url}?collection=${collection}&collectionId=${collectionId}&magic=true&developer=true`;
 
     if (tabId != null || tabId != undefined) {
       navigationUrl += `&tabId=${tabId}`;
-    }
-    else{
-        tabId=collectionId;
+    } else {
+      tabId = collectionId;
       navigationUrl += `&tabId=${tabId}`;
-
     }
 
     if (typeId != null || typeId != undefined) {
@@ -411,12 +406,6 @@ export class MagicNavigationComponent implements OnInit, OnDestroy {
   }
 
   collectionChanged(event: Event) {
-    console.log('$event ', event);
-    console.log(
-      '$selectedCollection before',
-      structuredClone(this.selectedCollection),
-    );
-
     let eventValue = (event as any).value;
     this.navigationType?.valueOptions?.forEach((valueOption: any) => {
       if (eventValue == valueOption.key) {
@@ -427,7 +416,6 @@ export class MagicNavigationComponent implements OnInit, OnDestroy {
       }
     });
     // this.selectedCollection = (event as any).value; //could cause problems
-    console.log('$selectedCollection after', this.selectedCollection);
     this.collectionChangedFlag = true;
     let url =
       this.activeViewIndex == 0
@@ -444,10 +432,9 @@ export class MagicNavigationComponent implements OnInit, OnDestroy {
   populateNavigationType(navBar: { [key: string]: FieldInterface }) {
     if (typeof navBar == 'object' && Object.keys(navBar).length > 0) {
       const Keys = Object.keys(navBar);
-      console.log('$NAVBAR: ', Keys);
+
       this.navigationType.valueOptions = [];
       Keys.forEach((key) => {
-        console.log('$NAVBAR:  ', navBar[key]);
         if (!!navBar[key] && !!navBar[key][1240]) {
           const newType: any = {
             key: navBar[key]._id,
@@ -490,7 +477,6 @@ export class MagicNavigationComponent implements OnInit, OnDestroy {
     this.isLoading = true;
     this.backendService.readv4(listPayload).subscribe(
       (result: any) => {
-        console.log('response from read in workflow', result);
         let data = result.result.data.listTable;
         let valOptions: any = [];
         this.workflowListFetched = true;
@@ -523,14 +509,12 @@ export class MagicNavigationComponent implements OnInit, OnDestroy {
         this.flowType.fValue = valOptions[0].key;
         // this.commonService.setTriggerFlowChange(queryParams.resourceId);
       },
-      (error: any) => {
-        console.log('!! error from read', error);
-      },
+      (error: any) => {},
     );
   }
 
   flowChanged(event: any) {
-    console.log('Flow changed event ', event);
+    this.flowType.fValue = (event as any).value;
     let url =
       this.activeViewIndex == 0
         ? 'list'
@@ -546,6 +530,7 @@ export class MagicNavigationComponent implements OnInit, OnDestroy {
       magic: true,
       resourceId: (event as any).value,
       tabId: this.navigationType.fValue,
+      collectionId: this.navigationType.fValue,
     };
 
     if (url == 'detail') {

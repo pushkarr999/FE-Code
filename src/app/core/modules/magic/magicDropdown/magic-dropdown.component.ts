@@ -37,10 +37,6 @@ export class MagicDropdownComponent implements OnChanges {
   isEmpty: boolean = false;
 
   ngOnInit() {
-    console.log(
-      'property property of accordion ',
-      structuredClone(this.element),
-    );
     if (
       this.element.key == 'saveSearch' &&
       this.element.valueOptions?.length == 0
@@ -73,11 +69,9 @@ export class MagicDropdownComponent implements OnChanges {
       // });
       // this.element.fValue='1'
     }
-    console.log('property property  ', structuredClone(this.element));
   }
   ngOnChanges(changes: SimpleChanges) {
     if (changes['element']) {
-      console.log('changes in magic dropdown', this.element);
       this.cdr.detectChanges(); // Ensure changes are reflected
     }
   }
@@ -86,7 +80,6 @@ export class MagicDropdownComponent implements OnChanges {
     console.log('viewType changed..');
   }
   selectionChange(event: MatSelectChange) {
-    console.log('selection change ', event, this.selectEmitter);
     this.selectEmitter.emit(event);
   }
 
@@ -97,7 +90,6 @@ export class MagicDropdownComponent implements OnChanges {
       this.element.valueOptions?.length == 0 &&
       this.isEmpty != true
     ) {
-      console.log('saveSearchinside');
       const userCredentials = this.commonService.getUserCredentials();
       const apitInput = {
         orgs_id: userCredentials.orgId,
@@ -119,7 +111,7 @@ export class MagicDropdownComponent implements OnChanges {
 
       this.backendService.readv4(apitInput).subscribe(
         (result: any) => {
-          console.log('result of GetSavedSearch ', result);
+          console.log('result of GetSavedSearch ');
           const options: any[] = [
             //   { key: '00000000', label: 'Generic View Map' },
           ];

@@ -23,12 +23,6 @@ export class AuthComponent implements OnInit {
       if (event instanceof NavigationEnd) {
         this.previousUrl = this.currentUrl;
         this.currentUrl = event.url;
-
-        console.log(
-          'previous and current route...',
-          this.previousUrl,
-          this.currentUrl,
-        );
       }
     });
   }

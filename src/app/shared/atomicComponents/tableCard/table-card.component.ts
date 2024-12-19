@@ -37,7 +37,7 @@ export class TableCardComponent {
   @Input() element!: FieldInterface;
   @Input() parentViewMapId!: string;
   isElementSelectedInMagicMode: boolean = false;
-  tableCardLoading:boolean = false;
+  tableCardLoading: boolean = false;
   isMagicModeEnabled: boolean = false;
   viewMap!: any;
   viewMapId: string = '';
@@ -396,7 +396,7 @@ export class TableCardComponent {
 
         //append data to table if aoo is present
         if (this.element.fType == 19) {
-          if (this.element.key && this.tableKeys.length == 1) {
+          if (this.element.key && this.tableKeys.length == 1 && this.data) {
             this.tablefValue = structuredClone(this.data[this.element.key]);
           }
         }
@@ -809,26 +809,25 @@ export class TableCardComponent {
   }
 
   //this cta changes representation by edit mode toggle
-  editModeToggle(element: FieldInterface){
+  editModeToggle(element: FieldInterface) {
     let bodyKeys = Object.keys(this.gridstackPolicy['body']);
-    if(bodyKeys.length > 0){
+    if (bodyKeys.length > 0) {
       let bodyPolicy = this.gridstackPolicy['body'][bodyKeys[0]];
       let columnKeys = Object.keys(bodyPolicy.childs);
 
-      columnKeys.forEach((columnKey:string) => {
+      columnKeys.forEach((columnKey: string) => {
         let columnPolicy = bodyPolicy.childs[columnKey];
-        if(columnPolicy.edit.isEditable && columnPolicy.key != 'check'){
+        if (columnPolicy.edit.isEditable && columnPolicy.key != 'check') {
           let readRepresentation = columnPolicy['1240'].readRepresentation || 0;
           let editRepresentation = columnPolicy['1240'].editRepresentation || 0;
-          if(element.fValue){
-            columnPolicy['1240'].valRepresentation = editRepresentation
-          }else{
-            columnPolicy['1240'].valRepresentation = readRepresentation
+          if (element.fValue) {
+            columnPolicy['1240'].valRepresentation = editRepresentation;
+          } else {
+            columnPolicy['1240'].valRepresentation = readRepresentation;
           }
         }
-      })
+      });
     }
-    
   }
 
   //this calls update API in case of one to many
@@ -873,19 +872,24 @@ export class TableCardComponent {
             updateData.push(obj);
           }
 
-          console.log("This is the navBarInfo",updateSource,this.commonService.getNavbarPolicy(),this.commonService.getClickedNavbarField());
+          console.log(
+            'This is the navBarInfo',
+            updateSource,
+            this.commonService.getNavbarPolicy(),
+            this.commonService.getClickedNavbarField(),
+          );
 
           //!CHANGE TO ALL TYPE 12 FIELDS
           let navBarPolicy = this.commonService.getNavbarPolicy();
-          let typeId = ''
-          if(navBarPolicy){
+          let typeId = '';
+          if (navBarPolicy) {
             let bodyKeys = Object.keys(navBarPolicy['body']);
-            for(let key of bodyKeys){
-              if(navBarPolicy['body'][key]){
+            for (let key of bodyKeys) {
+              if (navBarPolicy['body'][key]) {
                 let dbConfig = navBarPolicy['body'][key].dbConfig;
                 let collectionType = dbConfig?.collectionType;
 
-                if(collectionType){
+                if (collectionType) {
                   typeId = this.resourceId;
                 }
               }
@@ -893,7 +897,7 @@ export class TableCardComponent {
           }
 
           const userCredentials = this.commonService.getUserCredentials();
-          const data:any = {
+          const data: any = {
             orgs_id: userCredentials.orgId,
             viewMapId: [this.viewMapId, this.parentViewMapId],
             users_id: userCredentials.userId,
@@ -903,8 +907,8 @@ export class TableCardComponent {
             collection: updateSource,
           };
 
-          if(typeId.length > 0){
-            data['typeId'] = typeId
+          if (typeId.length > 0) {
+            data['typeId'] = typeId;
           }
           console.log('This is the payload', data);
           this.tableCardLoading = true;
@@ -1129,18 +1133,22 @@ export class TableCardComponent {
 
     // Compare keys and values between obj1 and obj2
     for (const key of keys1) {
-      if (!Array.isArray(obj1[key]) && obj1[key] !== obj2[key] && obj1[key] != '--') {        
+      if (
+        !Array.isArray(obj1[key]) &&
+        obj1[key] !== obj2[key] &&
+        obj1[key] != '--'
+      ) {
         differences[key] = obj1[key]; // Value is different, add to differences
       } else if (Array.isArray(obj1[key])) {
-        if(obj2[key] == null){
-          obj2[key] = []
+        if (obj2[key] == null) {
+          obj2[key] = [];
         }
-        if(obj1[key] == null){
-          obj1[key] = []
+        if (obj1[key] == null) {
+          obj1[key] = [];
         }
         if (
-         (obj1[key].length !== obj2[key].length ||
-          obj1[key].sort().toString() !== obj2[key].sort().toString())
+          obj1[key].length !== obj2[key].length ||
+          obj1[key].sort().toString() !== obj2[key].sort().toString()
         ) {
           differences[key] = obj1[key]; // Arrays are different, add to differences
         }
@@ -1737,32 +1745,34 @@ export class TableCardComponent {
     };
     this.tableCardLoading = true;
     this.backendService.updateAPI(data).subscribe(
-      (result) => {   
-
+      (result) => {
         let keys = Object.keys(this.gridstackPolicy['body']);
 
         //re-assign values to tables
-        if(keys.length > 0){
-          let value = this.gridstackPolicy['body'][keys[0]].fValue
+        if (keys.length > 0) {
+          let value = this.gridstackPolicy['body'][keys[0]].fValue;
           let resultData =
-          result.data[0].data[this.gridstackPolicy['body'][keys[0]].key];
+            result.data[0].data[this.gridstackPolicy['body'][keys[0]].key];
 
           // Convert array to map using idx as key
-          const map: { [key: number]: any } = resultData.reduce((acc:any, item:any) => {
-            acc[item.idx] = item;  // Using idx as the key
-            return acc;
-          }, {});
+          const map: { [key: number]: any } = resultData.reduce(
+            (acc: any, item: any) => {
+              acc[item.idx] = item; // Using idx as the key
+              return acc;
+            },
+            {},
+          );
 
-          value.forEach((val:any) => {
-            if(map[val.idx]){
+          value.forEach((val: any) => {
+            if (map[val.idx]) {
               let valueKeys = Object.keys(map[val.idx]);
-              valueKeys.forEach((key:string) => {
-                if(val[key] != undefined){
-                  val[key] = map[val.idx][key]
+              valueKeys.forEach((key: string) => {
+                if (val[key] != undefined) {
+                  val[key] = map[val.idx][key];
                 }
-              })
+              });
             }
-          })
+          });
         }
 
         this.tableCardLoading = false;

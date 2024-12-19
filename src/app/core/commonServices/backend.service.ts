@@ -27,7 +27,7 @@ export class BackendService {
   ) {}
   periodicSignals: any = [];
   readv4(data: any): Observable<any> {
-    console.log('readv4', data);
+    // console.log('readv4', data);
     // const accessToken = localStorage.getItem('accessToken') as string;
     const accessToken = this.commonService.getToken().accessToken as string;
 
@@ -52,7 +52,7 @@ export class BackendService {
   }
 
   getAccessTokenFromRefresh(data: any): Observable<any> {
-    console.log('GET TOKEN', data);
+    // console.log('GET TOKEN', data);
     // const accessToken = getObj('accessToken') as string;
     let headers: HttpHeaders = new HttpHeaders();
     headers = headers.append('Content-Type', 'application/json');
@@ -160,7 +160,7 @@ export class BackendService {
   }
 
   getToken(data: any): Observable<any> {
-    console.log('GET TOKEN', data);
+    // console.log('GET TOKEN', data);
     // const accessToken = getObj('accessToken') as string;
     let headers: HttpHeaders = new HttpHeaders();
     headers = headers.append('Content-Type', 'application/json');
@@ -183,7 +183,7 @@ export class BackendService {
   }
 
   verifyLink(data: any): Observable<any> {
-    console.log('verifyLink', data);
+    // console.log('verifyLink', data);
     // const accessToken = getObj('accessToken') as string;
     let headers: HttpHeaders = new HttpHeaders();
     headers = headers.append('Content-Type', 'application/json');
@@ -216,7 +216,7 @@ export class BackendService {
   }
 
   register(data: any, params: any): Observable<any> {
-    console.log('dataaa in register', data, params);
+    // console.log('dataaa in register', data, params);
     const accessToken = params.token;
     // const accessToken = getObj('accessToken') as string;
     let headers: HttpHeaders = new HttpHeaders();
@@ -266,7 +266,7 @@ export class BackendService {
     });
   }
   periodicReadWidget(data: any, interval: number) {
-    console.log('$periodicReadWidget ', data, interval);
+    // console.log('$periodicReadWidget ', data, interval);
     const stopSignal$ = new Subject<void>();
     let matchingIndex = -1;
     matchingIndex = this.periodicSignals.findIndex(
@@ -274,7 +274,7 @@ export class BackendService {
     );
     if (matchingIndex != -1) {
       // this.stopPeriodicWidgetDataCall(data.wId);
-      console.log('$periodicReadWidget stopping previous ', data.resourceId);
+      // console.log('$periodicReadWidget stopping previous ', data.resourceId);
       this.stopOnePeriodicCall(data.resourceId);
       this.periodicSignals.splice(matchingIndex, 1);
     }
@@ -333,13 +333,13 @@ export class BackendService {
     const subscriptionIndex = this.periodicSignals.findIndex((data: any) => {
       return data.id === id;
     });
-    console.log('$periodicReadWidget stopped subscription ', subscriptionIndex);
+    // console.log('$periodicReadWidget stopped subscription ', subscriptionIndex);
     if (subscriptionIndex != -1) {
       this.periodicSignals[subscriptionIndex]?.subscription.next();
     }
   }
   stopallPeriodicCalls() {
-    console.log('$periodicReadWidget stopped', this.periodicSignals);
+    // console.log('$periodicReadWidget stopped', this.periodicSignals);
 
     this.periodicSignals.forEach((signal: any) => signal.subscription.next());
     this.periodicSignals = [];

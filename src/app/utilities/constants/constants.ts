@@ -715,7 +715,7 @@ export const NEW_FIELDS_DATA: DataInterface = {
       isVisible: true,
       '1240': {
         valRepresentation: 20, // not sure change later(jacob)
- 
+
         layout: {
           rows: 1,
           cols: 1,
@@ -758,7 +758,7 @@ export const NEW_FIELDS_DATA: DataInterface = {
       isVisible: true,
       '1240': {
         valRepresentation: 0, // not sure change later(jacob)
- 
+
         layout: {
           rows: 1,
           cols: 1,
@@ -794,7 +794,7 @@ export const NEW_FIELDS_DATA: DataInterface = {
       '1240': {
         defaultView: 1,
         valRepresentation: 3,
-       
+
         layout: {
           rows: 1,
           cols: 1,
@@ -806,7 +806,7 @@ export const NEW_FIELDS_DATA: DataInterface = {
       '900': {
         defaultView: 1,
         valRepresentation: 3,
-       
+
         layout: {
           rows: 1,
           cols: 1,
@@ -817,7 +817,7 @@ export const NEW_FIELDS_DATA: DataInterface = {
       '600': {
         defaultView: 1,
         valRepresentation: 3,
-    
+
         layout: {
           rows: 1,
           cols: 1,
@@ -828,7 +828,7 @@ export const NEW_FIELDS_DATA: DataInterface = {
       '500': {
         defaultView: 1,
         valRepresentation: 3,
-     
+
         layout: {
           rows: 1,
           cols: 1,
@@ -854,7 +854,7 @@ export const NEW_FIELDS_DATA: DataInterface = {
       '1240': {
         visibility: 0,
         valRepresentation: 31,
-     
+
         layout: {
           rows: 1,
           cols: 1,
@@ -882,7 +882,7 @@ export const NEW_FIELDS_DATA: DataInterface = {
         visibility: 1,
 
         valRepresentation: 31,
-     
+
         theme:
           '{\ncolor: var(--body-regular);\ndisplay: flex !important;\nalign-items: center !important;\njustify-content: flex-start !important;\npadding-left: 0.5rem;\ngap: 0.5rem\n}',
         layout: {
@@ -1765,11 +1765,11 @@ export const DEFAULT_VALREPS_FOR_TABLE: any = {
     read: 39,
   },
   17: {
-    edit:16,
-    read:0
+    edit: 16,
+    read: 0,
   },
   18: {
-    edit:17,
-    read:0
+    edit: 17,
+    read: 0,
   },
 };

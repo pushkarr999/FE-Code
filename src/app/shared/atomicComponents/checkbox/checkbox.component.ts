@@ -46,12 +46,6 @@ export class CheckboxComponent implements ControlValueAccessor, OnInit {
   constructor(private commonService: CommonService) {}
 
   ngOnInit(): void {
-    console.log(
-      'log for checkbox init, checking visibility',
-      this.element.visibility,
-      this.element,
-    );
-
     //if this is a table textbox then deep copy the reference of row
     if (!!this.tableInput) {
       this.element = structuredClone(this.element);
@@ -60,10 +54,8 @@ export class CheckboxComponent implements ControlValueAccessor, OnInit {
     //assigning default value for boolean type
     if (this.element.fType == 0 && this.element.fValue == null) {
       this.element.fValue = false;
-      console.log('defaultvalset');
     } else if (this.element.fType == 16 && this.element.fValue == null) {
       this.element.fValue = [];
-      console.log('defaultvalset');
     }
 
     //store the selected options
@@ -130,7 +122,6 @@ export class CheckboxComponent implements ControlValueAccessor, OnInit {
   toggleCheckbox(key: string): void {
     if (this.element.fType == 0 && this.element.fValue == null) {
       this.element.fValue = false;
-      console.log('defaultvalset');
     }
 
     // Check element type before proceeding
@@ -175,9 +166,7 @@ export class CheckboxComponent implements ControlValueAccessor, OnInit {
         } else {
           // Set fValue to default if undefined or another type
           this.element.fValue = false;
-          console.log('Elementinelse', this.element);
         }
-        console.log('Element in elementType 10 ', this.element);
         this.onChange(this.element.fValue);
         if (this.element.affectee && this.element.affectee.length != 0) {
           applyAffectee(this.element.affectee, this.commonService);
@@ -205,7 +194,6 @@ export class CheckboxComponent implements ControlValueAccessor, OnInit {
   }
 
   writeValue(input: any) {
-    console.log('This is the input', input);
     this.valueChange.emit({ value: input, key: this.element.key });
     if (this.element.fType == 0) {
       this.element.fValue = input;
@@ -246,20 +234,7 @@ export class CheckboxComponent implements ControlValueAccessor, OnInit {
   isOverflowing(element: HTMLElement) {
     if (element && element.scrollWidth > element.clientWidth) {
       this.tooltipText = this.element.name?.slice(0, 5); // Return the name if the text is overflowing
-      console.log(
-        'Overflowingss',
-        element.scrollWidth,
-        element.clientWidth,
-        this.tooltipText,
-        this.element.name,
-      );
     } else {
-      console.log(
-        'Overflowingssnoo',
-        element.scrollWidth,
-        element.clientWidth,
-        this.tooltipText,
-      );
       this.tooltipText = undefined; // Return undefined otherwise
     }
   }

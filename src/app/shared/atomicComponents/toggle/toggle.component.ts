@@ -108,8 +108,6 @@ export class ToggleComponent implements ControlValueAccessor {
   }
 
   ngOnChanges(changes: SimpleChanges) {
-    console.log('$TOGGLE CHANGES', changes, this.element);
-
     if (changes['tableInput'] != undefined) {
       this.element.fValue = changes['tableInput'].currentValue;
     } else {

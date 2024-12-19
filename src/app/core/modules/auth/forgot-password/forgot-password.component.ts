@@ -57,11 +57,11 @@ export class ForgotPasswordComponent {
         email: emailElement.fValue,
         type: 'forgot',
       };
-      console.log('inside forgot password', emailElement, isEmailInvalid, data);
+
       this.backendService.sendLink(data).subscribe(
         (result: any) => {
           this.isLoading = false;
-          console.log('!! response from sendLink', result);
+
           this.commonService.setAuthDetail(data);
           this.snackBar.openFromComponent(
             ToasterComponent,
@@ -75,7 +75,7 @@ export class ForgotPasswordComponent {
         },
         (error: any) => {
           this.isLoading = false;
-          console.log('!! error from sendLink', error);
+
           this.snackBar.openFromComponent(
             ToasterComponent,
             showAPIStatus([], error.error.message, 'mail'),
@@ -84,7 +84,5 @@ export class ForgotPasswordComponent {
       );
     }
   }
-  onValueChanged(event: any, element: FieldInterface) {
-    console.log('Email changed ', event.target.value);
-  }
+  onValueChanged(event: any, element: FieldInterface) {}
 }

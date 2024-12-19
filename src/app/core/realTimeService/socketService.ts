@@ -30,7 +30,7 @@ export class SocketService {
     fValue: any = {},
     columnData: any = {},
   ): any {
-    console.log('$Socket CONNECTING  ', nameSpace, roomId);
+    // console.log('$Socket CONNECTING  ', nameSpace, roomId);
     if (this.nameSpaceConnected != nameSpace) {
       if (this.socket) this.socket.disconnect();
       this.socket = io('https://uatworkflow.eazyiot.in/', {
@@ -50,23 +50,23 @@ export class SocketService {
     });
     if (Object.keys(tableData).length > 0) {
       this.socket.on('commonServiceEmitter', (message) => {
-        console.log('RECIVED SOCKET:', message);
+        // console.log('RECIVED SOCKET:', message);
 
         if (isNotPresent(message.data) || message.data._id !== connectedRoom) {
           return;
         } else {
           // if(message.data?._id==tableData._id){
-          console.log(' RECEIVED TABLE DATA:', message.data, roomId);
+          // console.log(' RECEIVED TABLE DATA:', message.data, roomId);
           // tableData={...tableData,...message.data}
           const dataKey = Object.keys(message.data);
           dataKey.forEach((key) => {
             tableData[key] = message.data[key];
           });
           // tableData.name='SARVESSSSSSS'
-          console.log('UPDATING TABLE DATA: ', tableData);
+          // console.log('UPDATING TABLE DATA: ', tableData);
 
           Object.values(columnData).forEach((col: any) => {
-            const valueReturn:any = parseTypeSelectionAndM2MField(
+            const valueReturn: any = parseTypeSelectionAndM2MField(
               col,
               tableData,
               true,
@@ -74,14 +74,14 @@ export class SocketService {
             // console.log('UPDATING TABLE DATA: ', col.key,valueReturn);
             fValue[col.key as string] = valueReturn;
           });
-          console.log(' RECEIVED TABLE DATA:', message.data, tableData);
+          // console.log(' RECEIVED TABLE DATA:', message.data, tableData);
 
           // }
         }
       });
     } else {
       this.socket.on('commonServiceEmitter', (message) => {
-        console.log('RECIVED SOCKET:', message);
+        // console.log('RECIVED SOCKET:', message);
         if (isNotPresent(message.data) || message.data._id !== connectedRoom) {
           return;
         } else {
@@ -160,11 +160,11 @@ export class SocketService {
     socket.emit('message', { roomId, message });
   }
   joinRoom(roomId: string, socket: Socket) {
-    console.log('$socket, join room', roomId, socket);
+    // console.log('$socket, join room', roomId, socket);
     socket.emit('joinRoom', roomId);
   }
   leaveRoom = (roomId: string, socket: Socket) => {
-    console.log('$socket, leave room', roomId, socket);
+    // console.log('$socket, leave room', roomId, socket);
     socket.emit('leaveRoom', roomId);
     socket.off('commonServiceEmitter');
     // this.socket.disconnect()

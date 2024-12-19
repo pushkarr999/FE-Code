@@ -28,19 +28,15 @@ export class PaginatorComponent implements AfterViewInit {
   constructor(private commonService: CommonService) {}
 
   ngOnInit() {
-    console.log('$$ Paginatior init ', this.element);
     this.calculatePaginator();
   }
 
   ngAfterViewInit() {
-    console.log('$ pagg');
-
     this.element = structuredClone(this.element);
   }
 
   ngOnChanges(changes: SimpleChanges) {
     //show changes
-    // console.log('paginator changes', changes);
     this.calculatePaginator(); //recalculate paginator data on changes
   }
 
@@ -52,7 +48,6 @@ export class PaginatorComponent implements AfterViewInit {
         this.element.page_type === 'group'
       ) {
         let data = { page: this.pageNumber + 1, group: this.element };
-        console.log('setting page number to ' + +this.pageNumber);
 
         this.commonService.setGroupbyPagination(data);
       } else if (
@@ -60,7 +55,6 @@ export class PaginatorComponent implements AfterViewInit {
         this.element.page_type === 'modal'
       ) {
         let data = { page: this.pageNumber + 1, group: null };
-        console.log('setting resourceModal page number to :', this.pageNumber);
         this.commonService.setGroupbyPagination(data);
       } else {
         this.commonService.changePage(this.pageNumber + 1);
@@ -76,8 +70,6 @@ export class PaginatorComponent implements AfterViewInit {
         typeof this.element.page_type == 'string' &&
         this.element.page_type == 'group'
       ) {
-        console.log('it is a group');
-
         let data = { page: this.pageNumber - 1, group: this.element };
         this.commonService.setGroupbyPagination(data);
       } else if (
@@ -85,7 +77,6 @@ export class PaginatorComponent implements AfterViewInit {
         this.element.page_type === 'modal'
       ) {
         let data = { page: this.pageNumber - 1, group: null };
-        console.log('setting resourceModal page number to :', this.pageNumber);
         this.commonService.setGroupbyPagination(data);
       } else {
         this.commonService.changePage(this.pageNumber - 1);

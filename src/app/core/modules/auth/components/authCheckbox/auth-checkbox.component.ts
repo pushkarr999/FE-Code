@@ -11,7 +11,6 @@ export class AuthCheckboxComponent implements OnInit {
   @Input() selectedElement!: FieldInterface;
   @Output() emitClick: EventEmitter<boolean> = new EventEmitter<boolean>();
   toggleCheckbox(event: any, key: string | undefined): void {
-    console.log('ELEMENT : ', this.selectedElement, this.element);
     this.emitClick.emit(this.element.fValue);
     if (this.selectedElement)
       (this.selectedElement as any)[this.element.key as string] =
@@ -19,9 +18,7 @@ export class AuthCheckboxComponent implements OnInit {
     this.onChange(this.element.fValue);
   }
 
-  ngOnInit(): void {
-    console.log('Element in checkbox ', this.element);
-  }
+  ngOnInit(): void {}
 
   writeValue(input: any) {
     this.element.fValue = input;

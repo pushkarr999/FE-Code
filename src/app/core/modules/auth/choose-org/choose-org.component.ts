@@ -132,7 +132,6 @@ export class ChooseOrgComponent implements OnInit {
     private router: Router,
   ) {}
   searchOrg() {
-    console.log('searchOrgElement ', this.searchOrgElement);
     const filtered = this.orgList.filter((org) => {
       return org.title
         .toLowerCase()
@@ -142,7 +141,6 @@ export class ChooseOrgComponent implements OnInit {
   }
   ngOnInit(): void {
     const orgs = this.commonService.getOrgList();
-    console.log('ORGLIST', structuredClone(orgs));
     this.orgList = [];
     orgs?.forEach((org) => {
       const indexOf = this.orgList.findIndex(
@@ -161,11 +159,8 @@ export class ChooseOrgComponent implements OnInit {
     this.filteredOrgList = this.orgList || [];
   }
   chooseOrg(org: any) {
-    console.log('CHOOSE ORG: ', org);
     const token = this.commonService.getLoginToken();
     const type = this.commonService.getLoginTokenType();
-    console.log('CHOOSE ORG: ', token, type);
-
     this.getToken(token, type, org.orgs_id, org.departments_id);
   }
   getToken(
@@ -183,9 +178,6 @@ export class ChooseOrgComponent implements OnInit {
     this.backendService.getToken(tokenData).subscribe(
       (getTokenResult: any) => {
         this.commonService.setOrgList([]);
-
-        console.log('!! getTokenResult', getTokenResult);
-        // console.log('!! rememberMe', this.rememberMeElement.fValue);
         const accessToken = getTokenResult.headers.get('access-token');
         const refreshToken = getTokenResult.headers.get('refresh-token');
         const workflowToken = getTokenResult.headers.get('workflow-token');

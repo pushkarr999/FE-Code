@@ -58,19 +58,10 @@ export class ButtonComponent {
       this.isMagicMode = true;
     }
     if (this.element) {
-      console.log(
-        'element passed to app-button',
-        this.element,
-        this.labelContent,
-      );
     }
   }
 
   callCta(item: FieldInterface, event: Event, type: string) {
-    console.log(
-      'Overlay container ',
-      this.overlayContainer.getContainerElement(),
-    );
     if (!this.isLoading) {
       this.isMenuOpen = !this.isMenuOpen;
       if (type === 'menu') {
@@ -78,7 +69,6 @@ export class ButtonComponent {
         const overlayPane = document.querySelector(
           '.cdk-overlay-pane .mat-mdc-menu-panel',
         );
-        console.log('Menu trigger ', overlayPane);
         if (overlayPane) {
           (overlayPane as HTMLElement).style.marginTop = '8px';
         }
@@ -111,7 +101,6 @@ export class ButtonComponent {
           this.commonService.callCta(item);
         } else {
           if (!isNotPresent(item.cta)) {
-            console.log('Clicked on a navbar button');
             this.commonService.callCta(item);
           }
           this.submitEmitter.emit();
@@ -128,7 +117,6 @@ export class ButtonComponent {
         item['resourceId'] = this.resourceId;
         item['canvasId'] = this.canvasId;
         this.commonService.callCta(item);
-        console.log('Remove Widget Called');
       } else if (
         item.edit &&
         item.edit?.isEditable &&
@@ -138,7 +126,6 @@ export class ButtonComponent {
       ) {
         item['resourceId'] = this.resourceId;
         this.commonService.callCta(item);
-        console.log('Remove Widget Called');
       } else {
         if (!isNotPresent(item.cta)) {
           this.commonService.callCta(item);
@@ -164,18 +151,10 @@ export class ButtonComponent {
     // }, 3000);
   }
 
-  setContainerStyle($event: any) {
-    console.log(
-      'Button component style \n',
-      $event,
-      ' \n ',
-      this.overlayContainer,
-    );
-  }
+  setContainerStyle($event: any) {}
 
   closeMenu() {
     this.isMenuOpen = !this.isMenuOpen;
-    console.log('Menu trigger closeMenu', this.isMenuOpen);
   }
 
   isEditable() {

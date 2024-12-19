@@ -33,10 +33,8 @@ export class MultiCheckboxComponent implements ControlValueAccessor, OnInit {
   checkboxStatus: boolean[] = [];
 
   ngOnInit(): void {
-
     if (this.element.fType == 4 && this.element.fValue == null) {
       this.element.fValue = [];
-      console.log('fvalueset', this.element.fValue, this.element.valueOptions);
     } else if (
       this.element.type == REV_TYPE_ENUM['SELECTION'] &&
       this.element.fValue != null &&
@@ -44,11 +42,6 @@ export class MultiCheckboxComponent implements ControlValueAccessor, OnInit {
     ) {
       this.checkboxStatus = this.element?.valueOptions.map((item) =>
         this.element.fValue.includes(item.key),
-      );
-      console.log(
-        'fvalueset forvalue',
-        this.element.fValue,
-        this.checkboxStatus,
       );
     }
     this.element = structuredClone(this.element);
@@ -59,8 +52,6 @@ export class MultiCheckboxComponent implements ControlValueAccessor, OnInit {
     }
   }
   toggleCheckbox(key: string): void {
-    console.log('toggle checkbox ', key, this.element);
-
     // Check element type before proceeding
     if (this.element['1240'].elementType != 10) {
       if (this.element.canEdit) {
@@ -88,19 +79,12 @@ export class MultiCheckboxComponent implements ControlValueAccessor, OnInit {
         this.element.fValue == false;
       }
       this.element.fValue = !this.element.fValue;
-      console.log(
-        'Fvalue of ',
-        this.element.key,
-        'in togglecheckbox',
-        this.element.fValue,
-      );
 
       this.onChange(this.element.fValue);
     }
   }
 
   writeValue(input: any) {
-    console.log('writeValuecalled', input);
     if (input && input != null) {
       this.element.fValue = input;
       if (
@@ -108,11 +92,6 @@ export class MultiCheckboxComponent implements ControlValueAccessor, OnInit {
         this.element.fValue == null
       ) {
         this.element.fValue = [];
-        console.log(
-          'fvalueset',
-          this.element.fValue,
-          this.element.valueOptions,
-        );
       } else if (
         this.element.type == REV_TYPE_ENUM['SELECTION'] &&
         this.element.fValue != null &&
@@ -120,11 +99,6 @@ export class MultiCheckboxComponent implements ControlValueAccessor, OnInit {
       ) {
         this.checkboxStatus = this.element?.valueOptions.map((item) =>
           this.element.fValue.includes(item.key),
-        );
-        console.log(
-          'fvalueset forvalue',
-          this.element.fValue,
-          this.checkboxStatus,
         );
       }
     }

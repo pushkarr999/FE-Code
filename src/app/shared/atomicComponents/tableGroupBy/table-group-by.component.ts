@@ -518,7 +518,6 @@ export class TableGroupByComponent {
         node.parentHeight = baseHeight;
       } else if (node.sfg_type == 'list') {
         node.parentHeight = 33;
-        console.log('baaseeeeeeeee', node);
       } else {
         node.parentHeight = baseHeight;
       }
@@ -549,7 +548,6 @@ export class TableGroupByComponent {
     }
 
     node.parentHeight = totalHeight;
-    console.log('baase final height: ' + node.parentHeight);
     // If not closing, add the base height, otherwise use only the totalHeight
     if (node.sfg_type == 'group') return totalHeight + baseHeight;
     else return totalHeight;
@@ -571,7 +569,6 @@ export class TableGroupByComponent {
       fValue: group.childs.data,
       _id: `${Math.floor(Math.random() * 10000000)}`,
     };
-    // console.log('gettingelement',ele);
 
     return {
       ...this.element,
@@ -734,7 +731,6 @@ export class TableGroupByComponent {
       pageNumber: 1,
       type: 'group',
     };
-    console.log('$group by', structuredClone($group.check));
     // this.updateAllHeights(false, null);
     if (!$group.opened) {
       console.log('Table groupby inside openPanel ', $group);
@@ -751,10 +747,6 @@ export class TableGroupByComponent {
       //   this.commonService.setSelectedGroupBy(null);
       //   this.commonService.setPreviousSelectedGroupBy(null);
       // }
-      // console.log('setting expansion group', $group);
-      // this.commonService.setExpansionOpenGroupBy($group);
-
-      // // }
       // this.expanded = true;
     }
   }
@@ -764,7 +756,6 @@ export class TableGroupByComponent {
       // const panel = this.expansionPanels.toArray()[index].nativeElement;
       const panel = document.getElementById($group.g_id);
       this.scrollToPanel(panel as HTMLElement);
-      console.log('Panel open clicked ', panel);
 
       if (panel) {
         panel.focus();

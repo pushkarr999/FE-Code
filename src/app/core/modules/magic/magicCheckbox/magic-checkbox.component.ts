@@ -13,7 +13,7 @@ export class MagicCheckboxComponent implements OnInit {
   @Output() emitClick: EventEmitter<boolean> = new EventEmitter<boolean>();
   VISIBILITY_ENUM = VISIBILITY_ENUM;
   toggleCheckbox(event: any, key: string | undefined): void {
-    console.log('ELEMENT in checkbox : ', this.selectedElement, this.element);
+    // console.log('ELEMENT in checkbox : ', this.selectedElement, this.element);
     this.emitClick.emit(this.element.fValue);
     if (this.selectedElement)
       (this.selectedElement as any)[this.element.key as string] =
@@ -22,7 +22,7 @@ export class MagicCheckboxComponent implements OnInit {
   }
 
   toggleArrayCheckbox(event: any, key: string) {
-    console.log('toggleArrayCheckbox ', event, key);
+    // console.log('toggleArrayCheckbox ', event, key);
     if (this.element.fValue == undefined) {
       this.element.fValue = [];
     }
@@ -36,10 +36,10 @@ export class MagicCheckboxComponent implements OnInit {
     }
     this.emitClick.emit(this.element.fValue);
     this.onChange(this.element.fValue);
-    console.log('toggle toggle', this.element);
+    // console.log('toggle toggle', this.element);
   }
   ngOnInit(): void {
-    console.log('Element in checkbox ', this.element);
+    // console.log('Element in checkbox ', this.element);
     this.element.valueOptions?.forEach((openOption) => {
       if (this.element.fValue.includes(openOption.key)) {
         openOption.fValue = true;
@@ -47,7 +47,7 @@ export class MagicCheckboxComponent implements OnInit {
         openOption.fValue = false;
       }
     });
-    console.log('$$ checkbox ', structuredClone(this.element.valueOptions));
+    // console.log('$$ checkbox ', structuredClone(this.element.valueOptions));
   }
 
   writeValue(input: any) {

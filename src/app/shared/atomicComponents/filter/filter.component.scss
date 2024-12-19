@@ -133,7 +133,7 @@
   margin-top: -24px;
   border: 1px solid #326ee9;
   transform: translate(0px, 0px);
-  transform-origin:left center !important;
+  transform-origin: left center !important;
 }
 // ::ng-deep .inputMenu.cdk-overlay-pane {
 //   width: 678px;
@@ -176,10 +176,6 @@
 .filterIconDiv {
   width: 7%;
 }
-// ::ng-deep .cdk-overlay-pane{
-//   transform: translate(0px, 0px);
-//   transform-origin:right center ;
-// }
 
 .filterIconMenu:active {
   background-color: #e9ecef;

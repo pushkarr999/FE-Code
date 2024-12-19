@@ -21,7 +21,6 @@ export class AuthCardsComponent implements OnInit {
     });
   }
   clickCard(org: any) {
-    console.log('org ');
     this.emitClick.emit(org);
   }
 }

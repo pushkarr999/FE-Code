@@ -19,7 +19,6 @@ export class MagicTextboxComponent {
     // console.log('EVENT CHANGED', event, this.input);
     if (event.target && event.target.value) {
       if (this.element.fType === 1 || this.element.fType === 2) {
-        console.log('event.target.value  1st');
         event.target.value = parseFloat(event.target.value);
       }
     }

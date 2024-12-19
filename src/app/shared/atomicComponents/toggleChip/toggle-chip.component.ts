@@ -41,7 +41,6 @@ export class ToggleChipComponent implements ControlValueAccessor {
     //assigning default value for boolean type
     if (this.element.fType == 0 && this.element.fValue == null) {
       this.element.fValue = false;
-      console.log('defaultvalset');
     }
 
     //if this is a table textbox then deep copy the reference of row
@@ -55,15 +54,12 @@ export class ToggleChipComponent implements ControlValueAccessor {
   }
 
   ngOnChanges(changes: SimpleChanges) {
-    console.log('$TOGGLE CHANGES', changes, this.element);
-
     if (changes['tableInput'] != undefined) {
       this.element.fValue = changes['tableInput'].currentValue;
     }
   }
 
   callCta(element: FieldInterface) {
-    console.log(element);
     element.fValue = structuredClone(element.data.pop());
     element.data.unshift(structuredClone(element.fValue));
   }
@@ -83,7 +79,6 @@ export class ToggleChipComponent implements ControlValueAccessor {
   }
 
   writeValue(value: any): void {
-    console.log('writevalueboolean', value);
     this.valueChange.emit({ value: value, key: this.element.key });
     this.element.fValue = value;
     this.setCaptions();

@@ -157,8 +157,6 @@ export class SearchSeeMoreComponent {
   ];
 
   ngOnInit() {
-    console.log('This is the data', this.data);
-
     this.activatedRouteSubscription = this.activatedRoute.queryParams.subscribe(
       (params) => {
         if (params['collectionId'] != undefined) {
@@ -202,7 +200,6 @@ export class SearchSeeMoreComponent {
         this.activepage = 1;
         this.filterElement['fValue'] = this.searchText;
         this.getTableData();
-        console.log('searchtext', this.searchText);
       });
 
     this.getTableData();
@@ -210,20 +207,16 @@ export class SearchSeeMoreComponent {
     this.groupByPaginationSubscription = this.commonService
       .getGroupbyPagination()
       .subscribe((data: { page: number; group: any }) => {
-        console.log('Pagination data in add resource modal ', data);
         this.activepage = data.page;
         this.getTableData();
       });
   }
 
   ngAfterViewInit() {
-    console.log('$ pag');
     // this.element = structuredClone(this.element);
     // this.filterElement.fValue = this.searchText;
   }
-  ngOnChanges(changes: SimpleChanges) {
-    console.log('$ pag');
-  }
+  ngOnChanges(changes: SimpleChanges) {}
 
   getTableData() {
     this.isLoading = true;
@@ -254,7 +247,7 @@ export class SearchSeeMoreComponent {
         listTable: {
           name: 1,
           key: 1,
-          '_id':1,
+          _id: 1,
           limit: `listTable limit ${this.itemsPerpage}`,
           skip: `listTable skip ${
             (this.activepage > 0 ? this.activepage - 1 : this.activepage) *
@@ -365,11 +358,10 @@ export class SearchSeeMoreComponent {
     //     element['check'] = true;
     //   }
     // }
-    console.log('This is clicked', element);
   }
 
   addBtnClicked(addBtn: any) {
-    console.log('This is the button ', this.singleSelectedElement, this.data);
+    console.log('This is the button ', this.singleSelectedElement);
     const qParams = this.activatedRoute.snapshot.queryParams;
 
     if (this.singleSelectedID.length > 0) {

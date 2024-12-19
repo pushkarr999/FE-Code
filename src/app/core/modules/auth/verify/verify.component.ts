@@ -46,8 +46,6 @@ export class VerifyComponent implements OnInit {
   @HostListener('window:beforeunload', ['$event'])
   beforeUnloadHander(event: any) {
     event.preventDefault();
-    console.log('reload');
-
     return (event.returnValue = 'Are you sure you want to exit?');
   }
 
@@ -59,8 +57,6 @@ export class VerifyComponent implements OnInit {
       this.isVerifyMail = false;
     }
     this.activatedRoute.queryParams.subscribe((params: any) => {
-      console.log('params: ', params);
-
       this.paramsForOnboarding = params;
       this.verifyType = params.type;
       this.verifyToken = params.token;
@@ -69,7 +65,6 @@ export class VerifyComponent implements OnInit {
       } else if (this.isVerifyMail) {
         this.isLoading = false;
       }
-      console.log('params: ', this.verifyType, this.verifyToken);
       if (this.verifyToken != undefined && this.verifyType != undefined) {
         this.callVerifyToken(this.verifyToken, this.verifyType);
       }
@@ -78,8 +73,6 @@ export class VerifyComponent implements OnInit {
     this.startExpiryTimer();
     document.addEventListener('beforeunload', (event) => {
       event.preventDefault();
-      console.log('reload');
-
       return (event.returnValue = false);
     });
   }
@@ -104,7 +97,6 @@ export class VerifyComponent implements OnInit {
     this.resendTimeInString =
       this.resendTime > 9 ? '' + this.resendTime : '0' + this.resendTime;
     if (this.resendTime === 0) {
-      console.log('CLEAR INTERVAL ', this.resendTime);
       this.resendTime = 0;
       this.resendButton.canEdit = true;
       if (this.resendInterval != undefined) clearInterval(this.resendInterval);
@@ -149,7 +141,6 @@ export class VerifyComponent implements OnInit {
             });
         } else {
           const orgs = result.body.result.orgs;
-          console.log('Orgs length', orgs.length, orgs);
           //type invitation
           if (type == 'invitation') {
             if (result.body.result.state == 0) {
@@ -157,24 +148,17 @@ export class VerifyComponent implements OnInit {
               const accessToken =
                 localStorage.getItem('accessToken') ||
                 sessionStorage.getItem('accessToken');
-              console.log(
-                'localstorage getitem status',
-                rememberMe,
-                accessToken,
-              );
+
               if (rememberMe) {
                 if (rememberMe === 'true' && accessToken) {
-                  console.log('uniqueOrgList:', orgs);
                   this.commonService.setOrgList(orgs);
 
                   // Navigate based on orgs length
                   const targetRoute = orgs.length === 1 ? 'main' : 'chooseOrg';
                   this.router.navigateByUrl(targetRoute);
                 } else if (rememberMe === 'false') {
-                  console.log('$rememberMe ');
                   this.isLoading = false;
                   if (accessToken) {
-                    console.log('uniqueOrgList:', orgs);
                     this.commonService.setOrgList(orgs);
 
                     // Navigate based on orgs length

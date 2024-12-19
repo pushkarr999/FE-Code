@@ -1697,7 +1697,6 @@ export class MagicAccordionsComponent implements OnInit, OnChanges {
   ) {}
 
   ngOnInit(): void {
-    console.log('ACCORDION ELEMENT ', structuredClone(this.element));
     if (this.element) {
       //setting valueoptions for visualisation types dropdown based on fType
       let valueoptions = this.allValReps.filter((item) =>
@@ -1705,12 +1704,6 @@ export class MagicAccordionsComponent implements OnInit, OnChanges {
       );
       this.readVisualizationDropdown.valueOptions = valueoptions;
       this.editVisualizationDropdown.valueOptions = valueoptions;
-      console.log(
-        valueoptions,
-        this.element.fType,
-        'filtered valueoptionss',
-        this.readVisualizationDropdown,
-      );
 
       //setting fvalue for visibility
       this.visibilityDropdown.fValue = this.element['1240.visibility'];
@@ -1719,12 +1712,6 @@ export class MagicAccordionsComponent implements OnInit, OnChanges {
         this.element['1240.readRepresentation'];
       this.editVisualizationDropdown.fValue =
         this.element['1240.editRepresentation'];
-
-      console.log(
-        'inside ngoninit element',
-        structuredClone(this.element),
-        this.visibilityDropdown,
-      );
       if (this.element.fType != 0) {
         this.visibilityDropdown.valueOptions =
           this.visibilityDropdown.valueOptions.slice(0, 3);
@@ -1889,9 +1876,6 @@ export class MagicAccordionsComponent implements OnInit, OnChanges {
 
         this.relatedDropdown500.fValue = this.element['500.valRepresentation'];
       }
-
-      //for visibility dropdown
-      // this.visibilityDropdown
     }
     this.filteredList = structuredClone(this.existingFieldList);
 
@@ -1899,7 +1883,6 @@ export class MagicAccordionsComponent implements OnInit, OnChanges {
       .getGridStackInitListener()
       .subscribe((key: string) => {
         setTimeout(() => {
-          console.log('This is the filtered list', this.filteredList);
           if (this.filteredList) this.initializeGridStack();
         }, 100);
       });
@@ -1936,7 +1919,6 @@ export class MagicAccordionsComponent implements OnInit, OnChanges {
   }
 
   ngOnChanges(changes: SimpleChanges): void {
-    console.log(' ACCORDION ON CHANGE ', this.selectedViews);
     let views = [
       {
         key: 1,
@@ -1965,8 +1947,6 @@ export class MagicAccordionsComponent implements OnInit, OnChanges {
     // });
 
     views.forEach((view) => {
-      console.log('$$$ defaultViewOption ', this.selectedViews, view.key);
-
       if (this.selectedViews?.includes(view.key)) {
         defaultViewOption.push({
           key: view.key,
@@ -1974,7 +1954,6 @@ export class MagicAccordionsComponent implements OnInit, OnChanges {
         });
       }
     });
-    console.log('$$$ defaultViewOption ', defaultViewOption, this.element);
 
     if (this.element) {
       (this.defaultViewDropdown1440.fValue =
@@ -1998,22 +1977,12 @@ export class MagicAccordionsComponent implements OnInit, OnChanges {
       this.defaultViewDropdown900.valueOptions = defaultViewOption;
       this.defaultViewDropdown600.valueOptions = defaultViewOption;
       this.defaultViewDropdown500.valueOptions = defaultViewOption;
-      console.log(
-        'defaultViewDropdown',
-        this.defaultViewDropdown1240.fValue,
-        this.defaultViewDropdown1440.fValue,
-        this.defaultViewDropdown500,
-      );
       (this.stringDropdown1240.fValue =
         this.element['1240.valRepresentation'] + ''),
         (this.booleanDropdown1240.fValue =
           this.element['1240.valRepresentation'] + ''),
-        console.log(
-          'valRepresentation element abc: ',
-          this.booleanDropdown1240.fValue,
-        );
-      (this.selectionDropdown1240.fValue =
-        this.element['1240.valRepresentation'] + ''),
+        (this.selectionDropdown1240.fValue =
+          this.element['1240.valRepresentation'] + ''),
         (this.intFloatDropdown1240.fValue =
           this.element['1240.valRepresentation'] + ''),
         (this.dateTimeDropdown1240.fValue =
@@ -2056,7 +2025,6 @@ export class MagicAccordionsComponent implements OnInit, OnChanges {
     // this.gridExistingFields.destroy(true);
 
     this.searchText = (event?.target?.value).toLowerCase();
-    console.log('FILTERING EXISTING FIELDS', event, this.existingFieldList);
     let tempList = this.existingFieldList.filter((field) => {
       return field.label?.toLowerCase().includes(this.searchText.toLowerCase());
     });
@@ -2085,19 +2053,15 @@ export class MagicAccordionsComponent implements OnInit, OnChanges {
       }
     }
     this.gridExistingFields.batchUpdate(false);
-    console.log('These are the results', this.hashmap, tempList);
 
     // this.filteredList = tempList;
   }
 
   setProperty(value: any, key: string) {
-    console.log('visible', value, key);
     this.element[key] = value;
     if (value == 8 && !this.element.fIcon) {
       // this.element = { ...this.element, fIcon: 'onlineDot' };
       // this.element.fIcon = 'onlineDot';
-
-      console.log('appended something in element', key, value, this.element);
       // this.element['1240'].fIcon = 'onlineIcon';
     }
   }
@@ -2126,14 +2090,6 @@ export class MagicAccordionsComponent implements OnInit, OnChanges {
         },
         {} as { [key: string]: any },
       );
-      this.gridExistingFields.on(
-        'change',
-        (event: Event, items: GridStackNode[]) => {
-          items.forEach((item: any) => {
-            console.log('This is change', item);
-          });
-        },
-      );
 
       this.gridExistingFields.on(
         'dragstart',
@@ -2152,7 +2108,6 @@ export class MagicAccordionsComponent implements OnInit, OnChanges {
             : '';
 
           const field = this.filteredList.find((field: any) => field._id == id);
-          console.log('This is the field', field);
 
           el.setAttribute('name', field.name);
           el.setAttribute('field_id', id);
@@ -2171,7 +2126,6 @@ export class MagicAccordionsComponent implements OnInit, OnChanges {
             node.w = 1;
           }
           if (this.router.url.includes('navbar?')) {
-            console.log('I am inside if of navbar', this.router.url);
             node.w = 12;
             node.h = 1;
           }

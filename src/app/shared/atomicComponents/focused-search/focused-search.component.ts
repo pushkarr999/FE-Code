@@ -55,19 +55,11 @@ export class FocusedSearchComponent
       .subscribe((data: any) => {
         console.log('Receiving data from service:', data);
         if (!isNotPresent(data.data.key)) {
-          console.log('Adding chip', data.data);
-
           this.addChip(data.data);
         } else if (
           isNotPresent(data.data.key) &&
           !isNotPresent(data.pointer.key)
         ) {
-          console.log(
-            'Adding chip - changing option',
-            data.pointer,
-            this.chips,
-            this.index,
-          );
           this.changeNameInChip(data.pointer, this.index);
         }
       });
@@ -102,17 +94,12 @@ export class FocusedSearchComponent
     }
   }
   ngOnDestroy() {
-    console.log('On destroy called');
-
     if (this.getChipDataSubscription) {
       this.getChipDataSubscription.unsubscribe();
     }
   }
-  chipInput(event: any) {
-    console.log('Event in chipInput', event);
-  }
+  chipInput(event: any) {}
   backspaceCalled(event: any, index: number) {
-    console.log('$backspaceCalled', event);
     event.stopImmediatePropagation();
     if (event.key === 'Backspace') {
     }
@@ -133,7 +120,6 @@ export class FocusedSearchComponent
     }
   }
   enterPressed(event: Event) {
-    console.log('enter pressedd', this.firstElement);
     if (this.fValue) {
       this.addChip(this.firstElement);
       if (this.inputElement) {
@@ -141,7 +127,6 @@ export class FocusedSearchComponent
       }
       this.textTyped.emit('');
     } else if (!this.fValue) {
-      console.log('sending to filter', this.chips);
       if (this.chips) {
         this.enterPressedEmit.emit(this.chips);
       } else {
@@ -152,15 +137,12 @@ export class FocusedSearchComponent
   }
 
   onInput(event: Event, chip?: any, index?: any): void {
-    console.log('onInput checks', event, chip, index);
     if (event instanceof InputEvent) {
       // Handle InputEvent logic
       const input = (event.target as HTMLInputElement).value.trim();
-      console.log('InputEvent value for onInput:', input);
       this.textTyped.emit(input);
     } else if (event instanceof PointerEvent) {
       // Handle PointerEvent logic
-      console.log('PointerEvent triggered on onInput');
       this.textTyped.emit('$pointer$');
       this.index = index;
     }
@@ -178,7 +160,6 @@ export class FocusedSearchComponent
           ...this.chips[index], // Preserve existing keys
           ...data, // Update with matching keys from newContent
         };
-        console.log(`Updated chip at index ${index}:`, this.chips[index]);
       } else {
         console.warn(`Index ${index} is out of bounds for the chips array.`);
       }

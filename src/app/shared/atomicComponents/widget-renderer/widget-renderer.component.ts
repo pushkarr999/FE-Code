@@ -115,22 +115,15 @@ export class WidgetRendererComponent implements AfterViewInit, OnDestroy {
   }
 
   adjustCardLayout(layout: string, noOfParams: number): any {
-    console.log('$adjustCardLayout ', layout);
+    // console.log('$adjustCardLayout ', layout);
     if (layout != undefined) {
       let layoutArray = this.parseInputString(layout);
-      console.log(
-        '$adjustCardLayout ',
-        layoutArray,
-        noOfParams,
-        this.widgetInformation.name,
-      );
 
       layoutArray.forEach((layoutRow: any, layoutRowIndex: any) => {
         let newLayoutRow: any = [];
 
         layoutRow.forEach((layoutCell: any, layoutCellIndex: number) => {
           if (this.hasNumberGreaterThan(layoutCell, noOfParams)) {
-            console.log('$replacingWithDot', layoutCell);
             layoutCell = '.';
           } else if (
             layoutCell.includes('icon') &&
@@ -142,15 +135,10 @@ export class WidgetRendererComponent implements AfterViewInit, OnDestroy {
         });
 
         layoutArray[layoutRowIndex] = newLayoutRow;
-        console.log(
-          '$newLayoutRow ',
-          newLayoutRow,
-          this.widgetInformation.name,
-        );
       });
       layoutArray = this.removeExcessDots(layoutArray);
       const newArea = this.reverseParseInputString(layoutArray);
-      console.log('$newLayoutRow ', layoutArray, newArea);
+      // console.log('$newLayoutRow ', layoutArray, newArea);
       return newArea;
     } else {
       return null;
@@ -179,7 +167,6 @@ export class WidgetRendererComponent implements AfterViewInit, OnDestroy {
     removeIndex.forEach((idex: number) => {
       input.splice(idex, 1);
     });
-    console.log('$remove excess dots ', input);
 
     // Now, process the layout and remove dots in columns that don't have non-dot elements
     return input.map((row) => {
@@ -261,13 +248,6 @@ export class WidgetRendererComponent implements AfterViewInit, OnDestroy {
     ) as HTMLElement;
 
     const bodyHeight = bodyElement.clientHeight;
-    console.log(
-      'setBodyHeight',
-      bodyHeight,
-      bodyHeight / 5,
-      this.gridBody.getColumn(),
-      this.gridBody.getRow(),
-    );
     this.gridBody.cellHeight(bodyHeight / 5, true);
   }
 
@@ -286,15 +266,9 @@ export class WidgetRendererComponent implements AfterViewInit, OnDestroy {
     const allWidgetData = structuredClone(
       this.commonService.getWidgetInformation(),
     );
-    console.log(
-      'Body element in widget renderer',
-      // (widgetInformation),
-      this.policy._id,
-      this.element.header,
-    );
 
     this.widgetInformation = allWidgetData.find((widget: any) => {
-      console.log('$widgetInfo ', widget.widgetCardId, this.policy._id);
+      // console.log('$widgetInfo ', widget.widgetCardId, this.policy._id);
       return widget.widgetCardId == this.policy._id;
     });
     this.widgetId = this.widgetInformation._id;
@@ -356,7 +330,6 @@ export class WidgetRendererComponent implements AfterViewInit, OnDestroy {
     this.editMode = this.commonService.getCanvasState(
       this.policy.key as string,
     );
-    console.log('Widget renderer init', this.element.header);
   }
   ngOnDestroy(): void {
     if (this.ctaListener) this.ctaListener?.unsubscribe();
@@ -385,7 +358,6 @@ export class WidgetRendererComponent implements AfterViewInit, OnDestroy {
     let resourceId = `[${matchingWidget?.resourceId
       ?.map((item: any) => `'${item}'`)
       .join(',')}]`;
-    console.log('TIme range parameter', matchingWidget?.timeRange);
     //!THESE KEYS ARE SUPPOSEDLY HARDCODED IN BACKEND AS WELL THAT IS WHY HARDCODING ON FRONTEND TOO
     readData.fields['query'] =
       `parameters in ${parameter} and resourceId in ${resourceId} and source eq '${matchingWidget?.source}' `;
@@ -407,7 +379,7 @@ export class WidgetRendererComponent implements AfterViewInit, OnDestroy {
     const currentDate = new Date();
     const timeZoneOffset = currentDate.getTimezoneOffset();
     readData.fields['query'] += ` and timeZone eq ${timeZoneOffset}`;
-    console.log('Second Read Mock Payload', readData, matchingWidget);
+    // console.log('Second Read Mock Payload', readData, matchingWidget);
     this.isError = false;
 
     if (
@@ -432,7 +404,7 @@ export class WidgetRendererComponent implements AfterViewInit, OnDestroy {
   periodicReadWidget(readData: any, matchingWidget: any) {
     this.periodicCall(readData, matchingWidget.periodicInterval).subscribe(
       (data) => {
-        console.log('$periodicCall output ', data, this.widgetInformation);
+        // console.log('$periodicCall output ', data, this.widgetInformation);
         this.isError = false;
         if (isNotPresent(data)) {
           // throw new Error('periodic call failed')
@@ -461,11 +433,11 @@ export class WidgetRendererComponent implements AfterViewInit, OnDestroy {
     if (isNotPresent(options?.series)) {
       options = { ...options, series: { data: {} } };
     }
-    console.log('$$ output of second read', read.body.result.data);
+    // console.log('$$ output of second read', read.body.result.data);
     this.widgetData = structuredClone(
       read.body.result.data[matchingWidget['widgetField']['key']],
     );
-    console.log('$widgetDATA ', this.widgetData);
+    // console.log('$widgetDATA ', this.widgetData);
     if (
       this.widgetData &&
       this.widgetData?.theme &&
@@ -478,11 +450,6 @@ export class WidgetRendererComponent implements AfterViewInit, OnDestroy {
     }
     this.commonService.setWidgetOptions(this.widgetData, this.widgetId);
     this.renderOptions();
-    console.log(
-      'showIcon ',
-      this.widgetInformation,
-      this.widgetData?.series?.data,
-    );
     if (
       this.widgetInformation.builderType === 2 &&
       this.widgetData?.series?.data?.length > 1
@@ -490,10 +457,10 @@ export class WidgetRendererComponent implements AfterViewInit, OnDestroy {
       this.showIcon = false;
     }
     if (this.isUiBuilder) {
-      console.log('$UIBUILder ', this.element.body, this.widgetData);
+      // console.log('$UIBUILder ', this.element.body, this.widgetData);
       const bodyIds = Object.keys(this.element.body);
       bodyIds.forEach((id: string) => {
-        console.log('$setFVUALE ', this.element.body[id]);
+        // console.log('$setFVUALE ', this.element.body[id]);
         if (this.element.body[id].key == matchingWidget['widgetField']['key']) {
           this.element.body[id].fValue = this.widgetData.series.data;
           this.element.body[id]['1240'].fValue = this.widgetData.series.data;
@@ -502,7 +469,6 @@ export class WidgetRendererComponent implements AfterViewInit, OnDestroy {
     }
   }
   renderOptions() {
-    console.log('$widgetOpts in rendrere ', this.widgetData);
     const headerElement = document.getElementById(this.policy._id + 'header');
     const bodyElement = document.getElementById(
       this.policy._id + 'rendererBody',
@@ -528,7 +494,7 @@ export class WidgetRendererComponent implements AfterViewInit, OnDestroy {
     if (element.cta) {
       if (element.cta['click'].detail?.url) {
         const functionName: string = element.cta['click'].detail?.url;
-        console.log('FUNCTION: ', functionName, element);
+        // console.log('FUNCTION: ', functionName, element);
         switch (functionName) {
           case 'removeWidget':
             this.removeWidget(element);
@@ -540,11 +506,6 @@ export class WidgetRendererComponent implements AfterViewInit, OnDestroy {
             if (element['resourceId'] == this.widgetInformation._id) {
               this.widgetInformation.timeRange = element.fValue;
               this.isLoading = true;
-              console.log(
-                'widgetInformation ',
-                this.widgetInformation._id,
-                element['resourceId'],
-              );
               this.callReadWidget(this.widgetInformation);
             }
             break;
@@ -558,12 +519,6 @@ export class WidgetRendererComponent implements AfterViewInit, OnDestroy {
   updateApi(element: any) {
     const userCredentials = this.commonService.getUserCredentials();
     const selectedElementDbConfig = this.commonService.getDbConfig();
-    console.log(
-      '$callingUPDATEAPI ',
-      this.widgetInformation,
-      this.widgetData,
-      element,
-    );
 
     const commands: any[] = [];
     let value = element.fValue;
@@ -571,10 +526,6 @@ export class WidgetRendererComponent implements AfterViewInit, OnDestroy {
       this.widgetData.parameterFields[0].valueType != 0 &&
       this.widgetData.parameterFields[0].valueOptions
     ) {
-      console.log(
-        '$valueTypeSTring ',
-        this.widgetData.parameterFields[0].valueOptions,
-      );
       if (element.fValue) {
         value = this.widgetData.parameterFields[0].valueOptions[1].key;
       } else {
@@ -625,14 +576,8 @@ export class WidgetRendererComponent implements AfterViewInit, OnDestroy {
         this.isLoading = false;
 
         if (this.isUiBuilder) {
-          console.log('$UIBUILder ', this.element.body, this.widgetData);
           const bodyIds = Object.keys(this.element.body);
           bodyIds.forEach((id: string) => {
-            console.log(
-              '$setFVUALE ',
-              this.element.body[id],
-              structuredClone(this.widgetData.series.data),
-            );
             if (
               this.element.body[id].key ==
               this.widgetInformation['widgetField']['key']
@@ -657,19 +602,8 @@ export class WidgetRendererComponent implements AfterViewInit, OnDestroy {
         entries.forEach((entry) => {
           if (entry.isIntersecting) {
             setTimeout(() => {
-              console.log(
-                '$lazyLoading Widget Renderer is visible in the viewport! ',
-                this.widgetData,
-                this.widgetInformation,
-              );
-
               const options = this.commonService.getWidgetOptions(
                 this.widgetId,
-              );
-              console.log(
-                'WIDGETOPTION_ON_LOAD  ',
-                options,
-                this.widgetInformation,
               );
               if (this.widgetInformation.builderType === 2) {
                 this.isCard = true;
@@ -698,11 +632,6 @@ export class WidgetRendererComponent implements AfterViewInit, OnDestroy {
                 this.renderOptions();
               }
             }, 1000);
-          } else {
-            console.log(
-              '$lazyLoading Widget Renderer is out of the viewport! ',
-              this.widgetData,
-            );
           }
         });
       },
@@ -711,7 +640,7 @@ export class WidgetRendererComponent implements AfterViewInit, OnDestroy {
         threshold: 0.5, // Trigger if 10% of the element is visible
       },
     );
-    console.log('$lazyLoading ', this.widgetElement);
+
     this.observer.observe(this.widgetElement.nativeElement);
 
     this.initializeGridStack();
@@ -733,16 +662,10 @@ export class WidgetRendererComponent implements AfterViewInit, OnDestroy {
 
     let headerElement = document.getElementById(this.policy._id + 'header');
 
-    console.log(
-      'This is the gridstack initializeGridStack in widget',
-      headerElement,
-    );
-
     if (headerElement) {
       if (this.gridHeader) {
         this.gridHeader.destroy(false); // Destroy the existing GridStack instance to reinitialize
       }
-      console.log('This is the gridHeader initializeGridStack', headerElement);
 
       this.headerOptions = {
         animate: false,
@@ -781,10 +704,6 @@ export class WidgetRendererComponent implements AfterViewInit, OnDestroy {
       //     100 / (this.grid.getColumn() as number)
       //   }% + 0px) 100px, 20px 20px, 20px 20px`
       // );
-      console.log(
-        'Initializing gridstack initializeGridStack',
-        this.gridHeader,
-      );
 
       // // if (this.magicModeEnabled && !this.listeningGridEvents) {
       // //   setTimeout(() => {
@@ -836,7 +755,6 @@ export class WidgetRendererComponent implements AfterViewInit, OnDestroy {
       //     100 / (this.grid.getColumn() as number)
       //   }% + 0px) 100px, 20px 20px, 20px 20px`
       // );
-      console.log('Initializing gridstack initializeGridStack', this.gridBody);
 
       // // if (this.magicModeEnabled && !this.listeningGridEvents) {
       // //   setTimeout(() => {
@@ -850,7 +768,6 @@ export class WidgetRendererComponent implements AfterViewInit, OnDestroy {
   }
   gridstackHeaderEventListeners() {
     if (this.magicModeEnabled && this.gridHeader) {
-      console.log('Listening to events in form');
       this.listeningGridEvents = true;
       this.gridHeader.setStatic(false);
 
@@ -859,8 +776,6 @@ export class WidgetRendererComponent implements AfterViewInit, OnDestroy {
       this.gridHeader.on('change', (event: Event, items: GridStackNode[]) => {
         let changedItems: any = {};
         items.forEach((item: GridStackNode) => {
-          console.log('This is change', item);
-
           let node: GridStackNode = item.el?.gridstackNode || {}; // {x, y, width, height, id, ....}
           let contentElement = item.el?.querySelector('.grid-stack-content');
           let id: string = contentElement
@@ -894,9 +809,6 @@ export class WidgetRendererComponent implements AfterViewInit, OnDestroy {
           `;
           const styleElement = this.renderer.createElement('style');
           styleElement.innerHTML = `.graphicalBody > .${newClassName} { ${newClassStyles} }`;
-
-          console.log('This is the grid', this.gridHeader.el);
-
           this.renderer.appendChild(this.gridHeader.el, styleElement);
 
           this.dynamicallyAddedStyle = styleElement;
@@ -906,7 +818,6 @@ export class WidgetRendererComponent implements AfterViewInit, OnDestroy {
       this.gridHeader.on(
         'dragstop',
         (event: Event, el: GridItemHTMLElement) => {
-          console.log('entered dragstop placeholder');
           // if (
           //   this.dynamicallyAddedStyle &&
           //   this.dynamicallyAddedStyle.parentNode === this.grid.el
@@ -921,7 +832,6 @@ export class WidgetRendererComponent implements AfterViewInit, OnDestroy {
   }
   gridstackBodyEventListeners() {
     if (this.magicModeEnabled && this.gridBody) {
-      console.log('Listening to events in form');
       setTimeout(() => {
         this.setBodyHeight();
       }, 0);
@@ -934,8 +844,6 @@ export class WidgetRendererComponent implements AfterViewInit, OnDestroy {
       this.gridBody.on('change', (event: Event, items: GridStackNode[]) => {
         let changedItems: any = {};
         items.forEach((item: GridStackNode) => {
-          console.log('This is change', item);
-
           let node: GridStackNode = item.el?.gridstackNode || {}; // {x, y, width, height, id, ....}
           let contentElement = item.el?.querySelector('.grid-stack-content');
           let id: string = contentElement
@@ -968,15 +876,12 @@ export class WidgetRendererComponent implements AfterViewInit, OnDestroy {
         const styleElement = this.renderer.createElement('style');
         styleElement.innerHTML = `.graphicalBody > .${newClassName} { ${newClassStyles} }`;
 
-        console.log('This is the grid', this.gridBody.el);
-
         this.renderer.appendChild(this.gridBody.el, styleElement);
 
         this.dynamicallyAddedStyle = styleElement;
         // this.commonService.setWidgetDragStart(event, el);
       });
       this.gridBody.on('dragstop', (event: Event, el: GridItemHTMLElement) => {
-        console.log('entered dragstop placeholder');
         // if (
         //   this.dynamicallyAddedStyle &&
         //   this.dynamicallyAddedStyle.parentNode === this.grid.el

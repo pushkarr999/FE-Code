@@ -30,12 +30,12 @@
   align-items: center;
   .popupHeader {
     // display: flex;
-    .backButtonIcon{
+    .backButtonIcon {
       height: 21px;
       width: 16px;
       margin-top: -4px;
     }
-    .backButton{
+    .backButton {
       height: 16px;
       width: 16px;
     }
@@ -46,7 +46,7 @@
     height: 2.5rem;
     // border-bottom: 1px solid var(--Colors-Outlines-divider, #eaf1f8);
   }
-  
+
   .popupBody.editing {
     height: 25rem;
   }
@@ -164,10 +164,10 @@
     // padding-bottom: 1.25rem;
 
     .popupLabels.editing {
-      background-color: #27292B !important; 
+      background-color: #27292b !important;
     }
     .popupLabels:hover {
-      background: #2F3134;
+      background: #2f3134;
     }
     .popupLabels {
       background-color: transparent;

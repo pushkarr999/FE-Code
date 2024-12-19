@@ -1,69 +1,76 @@
 <div #popupContainer class="popupContainer">
-    <div class="popupHeader">
-      <div class="headerContainer">
-        <span class="popup-title">Select Model Type</span>
-        <mat-icon
-          class="headerCross"
-          svgIcon="modalcross"
-          (click)="close()"
-        ></mat-icon>
-      </div>
+  <div class="popupHeader">
+    <div class="headerContainer">
+      <span class="popup-title">Select Model Type</span>
+      <mat-icon
+        class="headerCross"
+        svgIcon="modalcross"
+        (click)="close()"
+      ></mat-icon>
     </div>
-  
-    <div class="popupBody" #scrollMe>
-      <!-- add model -->
-      <div *ngIf="true" class="addModel">
-        <div class="inputItem">
-          <!-- <label class="modelLabel">Name:</label>
+  </div>
+
+  <div class="popupBody" #scrollMe>
+    <!-- add model -->
+    <div *ngIf="true" class="addModel">
+      <div class="inputItem">
+        <!-- <label class="modelLabel">Name:</label>
           <input type="text" [(ngModel)]="inputLabel" (ngModelChange)="transformLabel()" placeholder="Enter Label" /> -->
-  
-          <app-magic-textbox
-            (disabled)="(true)"
-            (input)="valueChanged($event, 'label')"
-            [element]="labelField"
-          ></app-magic-textbox>
-        </div>
-        <div class="inputItem" style="pointer-events: auto">
-          <app-magic-textbox
-            (input)="valueChanged($event, 'key')"
-            [element]="keyField"
-          ></app-magic-textbox>
-          <!-- <label class="modelLabel">Key:</label>
-          <input type="text" [(ngModel)]="transformedKey" [value]="transformedKey" placeholder="Key" /> -->
-        </div>
-        <div class="inputItem" *ngIf="buttonId == '7' || buttonId == '8' || buttonId == '9' || buttonId == '6' ">
-          <app-magic-dropdown
-            (selectEmitter)="onOptionSelected($event, 'type')"
-            [element]="dataTypeField"
-          ></app-magic-dropdown>
-        </div>
+
+        <app-magic-textbox
+          (disabled)="(true)"
+          (input)="valueChanged($event, 'label')"
+          [element]="labelField"
+        ></app-magic-textbox>
       </div>
-      <!-- display -->
+      <div class="inputItem" style="pointer-events: auto">
+        <app-magic-textbox
+          (input)="valueChanged($event, 'key')"
+          [element]="keyField"
+        ></app-magic-textbox>
+        <!-- <label class="modelLabel">Key:</label>
+          <input type="text" [(ngModel)]="transformedKey" [value]="transformedKey" placeholder="Key" /> -->
+      </div>
+      <div
+        class="inputItem"
+        *ngIf="
+          buttonId == '7' ||
+          buttonId == '8' ||
+          buttonId == '9' ||
+          buttonId == '6'
+        "
+      >
+        <app-magic-dropdown
+          (selectEmitter)="onOptionSelected($event, 'type')"
+          [element]="dataTypeField"
+        ></app-magic-dropdown>
+      </div>
     </div>
-  
-    <div class="popupFooter">
-      <div class="footerContainer">
-        <div *ngIf="true" class="icon-text">
-          <!-- <mat-icon class="saveIcon" svgIcon="magicSave"></mat-icon>
+    <!-- display -->
+  </div>
+
+  <div class="popupFooter">
+    <div class="footerContainer">
+      <div *ngIf="true" class="icon-text">
+        <!-- <mat-icon class="saveIcon" svgIcon="magicSave"></mat-icon>
           <span class="save">Save</span> -->
-          <app-magic-button
-            (submitEmitter)="action()"
-            [element]="{
-              name: 'Save',
-              fIcon: 'magicSave',
-              canEdit: true,
-              disabled: false,
-              theme: {
-                color: '#30D5C8',
-                'background-color': 'transparent',
-                '--magic-button-hover-color': '#3D3D3D',
-                '--magic-button-click-color': '#181A1C',
-                '--magic-button-disabled-color': '#636363',
-              },
-            }"
-          ></app-magic-button>
-        </div>
+        <app-magic-button
+          (submitEmitter)="action()"
+          [element]="{
+            name: 'Save',
+            fIcon: 'magicSave',
+            canEdit: true,
+            disabled: false,
+            theme: {
+              color: '#30D5C8',
+              'background-color': 'transparent',
+              '--magic-button-hover-color': '#3D3D3D',
+              '--magic-button-click-color': '#181A1C',
+              '--magic-button-disabled-color': '#636363',
+            },
+          }"
+        ></app-magic-button>
       </div>
     </div>
   </div>
-  
+</div>

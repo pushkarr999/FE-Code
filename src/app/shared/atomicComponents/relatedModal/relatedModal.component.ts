@@ -117,7 +117,6 @@ export class RelatedModalComponent implements OnInit, AfterViewInit {
         }
       },
     );
-    console.log(this.elementData, 'aaaaaaaaaa');
     let id = this.elementData.buttonId;
     this.butId = id;
 
@@ -179,7 +178,6 @@ export class RelatedModalComponent implements OnInit, AfterViewInit {
     // this.existingFieldList = [];
     this.backendService.readv4(data).subscribe(
       (result: any) => {
-        console.log('this is new result', result);
         if (
           result.result.data.listTable &&
           result.result.data.listTable.length > 0
@@ -211,13 +209,10 @@ export class RelatedModalComponent implements OnInit, AfterViewInit {
             this.labels.push(updatedExistingField);
           });
         this.filteredLabels = this.labels;
-        console.log(this.filteredLabels, ' after map');
         this.isLoading = false;
       },
       (err) => {
         this.isLoading = false;
-
-        console.log('getExistingFields error: ', err);
       },
     );
   }
@@ -230,8 +225,6 @@ export class RelatedModalComponent implements OnInit, AfterViewInit {
     );
   }
   selectModel(id: number) {
-    console.log('Clicked selectModel', id);
-
     if (this.currentSelectedElement == id) {
       this.currentSelectedElement = null;
     } else {
@@ -239,7 +232,6 @@ export class RelatedModalComponent implements OnInit, AfterViewInit {
     }
     this.selectCount++;
     let index = this.filteredLabels.findIndex((label) => label._id == id);
-    // console.log(this.filteredLabels[index],"selectModel");
     if (this.selectCount > 1) {
       this.filteredLabels[this.currentSelectedId].selected = false;
       this.selectCount--;
@@ -250,7 +242,6 @@ export class RelatedModalComponent implements OnInit, AfterViewInit {
 
   dropDown() {
     this.showDropdown = !this.showDropdown;
-    console.log('yeyeye');
   }
 
   showSubModel(
@@ -260,7 +251,6 @@ export class RelatedModalComponent implements OnInit, AfterViewInit {
     dbConfig: { key: string; name: string },
     oneLabel: any,
   ) {
-    console.log('showSubModal Called', oneLabel);
     this.currentTitle = label;
     this.showSubModal = true;
     this.breadcrumb.push({ name: label, key: key });
@@ -268,23 +258,12 @@ export class RelatedModalComponent implements OnInit, AfterViewInit {
     // this.filteredLabels = [...this.subLabels]; // update data here
     this.labels = [];
     this.filteredLabels = [];
-    // console.log('Display array before:', this.filteredLabels);
     if (this.butId == '9') {
       this.query = [];
       // this.query.push(['fieldListTable', 'skip', 0]);
-      console.log('relate', relation);
       this.query = `dbConfig.source eq '${relation.key}'`;
     }
     this.getExistingFields(relation.key);
-
-    console.log(
-      'flitered array after:',
-      this.filteredLabels,
-      'labels',
-      this.labels,
-    );
-    console.log(this.entityArrays, ' array pages');
-    console.log(this.breadcrumb, ' breadcrumb');
   }
 
   goBack() {
@@ -308,27 +287,20 @@ export class RelatedModalComponent implements OnInit, AfterViewInit {
       this.breadcrumb.pop();
       this.entityArrays.pop();
       this.currentTitle = this.breadcrumb[this.breadcrumb.length - 1].name;
-      console.log(this.entityArrays);
-      console.log(this.breadcrumb);
     } else {
       this.close();
     }
   }
 
   breadcrumbNavigation(breadcrumbKey: string) {
-    console.log('breadcrumbNavigation', breadcrumbKey);
-
     let updatedArray = this.entityArrays.find(
       (models) => models.key == breadcrumbKey,
     );
     if (updatedArray) {
       this.filteredLabels = [...updatedArray.model];
       this.labels = [...updatedArray.model];
-      console.log('found');
     } else {
       this.filteredLabels = []; // or any default value
-      // console.log(this.breadcrumb[this.breadcrumb.length - 1].key,'asdwadd');
-      console.log('not found');
     }
 
     //find index of matching key in breadcrumb
@@ -343,8 +315,6 @@ export class RelatedModalComponent implements OnInit, AfterViewInit {
     // this.breadcrumb.pop();
     // this.entityArrays.pop();
     this.currentTitle = this.breadcrumb[index - 1].name;
-
-    console.log('finalbread', index, this.breadcrumb, this.entityArrays);
   }
 
   onNoClick(): void {
@@ -352,7 +322,6 @@ export class RelatedModalComponent implements OnInit, AfterViewInit {
   }
 
   action() {
-    // console.log('breadcrumbkey',this.breadcrumb[this.breadcrumb.length -1].key)
     this.dialogRef.close({
       object: this.filteredLabels[this.currentSelectedId],
       breadcrumb: this.breadcrumb,

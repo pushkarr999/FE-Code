@@ -54,7 +54,6 @@ export class ChangePasswordComponent implements OnInit {
     newPassword: FieldInterface,
     confirmPassword: FieldInterface,
   ) {
-    console.log('Email changed ', event.target.value);
     if (newPassword.fValue !== confirmPassword.fValue) {
       this.arePasswordsDifferent = true;
     } else if (newPassword.fValue === confirmPassword.fValue) {
@@ -73,8 +72,6 @@ export class ChangePasswordComponent implements OnInit {
       newPassword.fValue != '' &&
       !this.isLoading
     ) {
-      // console.log('password...', newPassword, confirmPassword, typeof newPassword.fValue);
-
       const authData = this.commonService.getAuthDetail();
       const data = {
         password: newPassword.fValue,
@@ -85,7 +82,6 @@ export class ChangePasswordComponent implements OnInit {
       };
 
       if (!this.validatePassword(confirmPassword.fValue)) {
-        console.log('invalid password');
         this.snackBar.openFromComponent(ToasterComponent, {
           duration: 5000,
           horizontalPosition: 'start',
@@ -115,7 +111,6 @@ export class ChangePasswordComponent implements OnInit {
       this.backendService.changePassword(data).subscribe(
         (result) => {
           this.isLoading = false;
-          console.log('change password result', result);
           this.commonService.resetAuthDetail();
           this.snackBar.openFromComponent(
             ToasterComponent,
@@ -136,8 +131,6 @@ export class ChangePasswordComponent implements OnInit {
             // this.setError.next(error);
             this.commonService.setPassError(error);
           }
-
-          console.log('!! error from change password', error);
           this.snackBar.openFromComponent(
             ToasterComponent,
             showAPIStatus([], error.error.message, 'changePassword'),
