@@ -544,12 +544,16 @@ input[type="checkbox"]:disabled {
   align-items: center;
 }
 
-mat-expansion-panel {
-  overflow: unset !important;
-  .mat-expansion-panel-content {
-    overflow: unset !important;
-    &.ng-animating {
-      overflow: hidden !important;
-    }
-  }
+.no-data-container {
+  height: 32px;
+  align-content: center;
+  border-bottom: 1px solid #f8f9fa;
+}
+
+.no-data-content {
+  width: 80%;
+  display: flex;
+  justify-content: center;
+  font-size: 12px;
+  line-height: 15.6px;
 }
