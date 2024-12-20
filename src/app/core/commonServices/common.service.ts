@@ -184,6 +184,7 @@ export class CommonService {
 
   otherViewMapsHashmap: any = {};
   magicModalData: any = '';
+  resourceType: string = '';
 
   setmagicNavbarData(data: any, collection: string) {
     const subscriptionData = {
@@ -857,6 +858,14 @@ export class CommonService {
 
   getDeleteTableItems() {
     return this.deleteTableItems;
+  }
+
+  setResourceType(resourceType: string) {
+    this.resourceType = resourceType;
+  }
+
+  getResourceType() {
+    return this.resourceType;
   }
 
   setDeleteTableItems(deleteTableItem: string[]) {

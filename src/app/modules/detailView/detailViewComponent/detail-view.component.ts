@@ -682,6 +682,7 @@ export class DetailViewComponent implements OnInit, OnDestroy {
         this.viewMapId = data._id;
         this.viewMapType = data.vType;
         this.entireTypeViewMap = structuredClone(data);
+        this.commonService.setResourceType(data.vType);
         this.viewMapTypes[1] = { _id: data.vType };
       } else if (
         data.vType == '00000000' &&
@@ -709,6 +710,7 @@ export class DetailViewComponent implements OnInit, OnDestroy {
         this.viewMapTypes[1] = {
           _id: data.resourceId,
         };
+        this.commonService.setResourceType(data.vType);
       } else {
         this.otherViewMaps.push(data);
       }

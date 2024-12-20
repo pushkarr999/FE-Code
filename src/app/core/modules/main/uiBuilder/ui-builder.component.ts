@@ -177,6 +177,7 @@ export class UiBuilderComponent {
   >();
 
   ngOnInit(): void {
+    console.log("gridster policy in uibuilder init",this.gridsterPolicy)
     if (this.router.url.includes('magic=true')) {
       this.isMagic = true;
     }
