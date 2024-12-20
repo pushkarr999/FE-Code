@@ -106,10 +106,13 @@ export const makeGridsterPolicy = (
           fields[fieldIndex].visible.isVisible = isVisible;
         }
       } else {
-        fields[fieldIndex].canEdit = fields[fieldIndex].edit?.isEditable;
-        fields[fieldIndex].isVisible = fields[fieldIndex].visible?.isVisible;
-        fields[fieldIndex].access_view = fields[fieldIndex].visible?.isVisible;
-        fields[fieldIndex].access_control = fields[fieldIndex].edit?.isEditable;
+        // fields[fieldIndex].canEdit = fields[fieldIndex].edit?.isEditable;
+        // fields[fieldIndex].isVisible = fields[fieldIndex].visible?.isVisible;
+        /**
+         * Setting it to true because field is open
+         */
+        fields[fieldIndex].access_view = true;
+        fields[fieldIndex].access_control = true;
       }
       if (fields[fieldIndex].access_view && fields[fieldIndex].access_control) {
         if (

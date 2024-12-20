@@ -31,7 +31,7 @@ export class NavbarComponent {
   constructor(
     private commonService: CommonService,
     private router: Router,
-    private activatedRoute: ActivatedRoute,
+    private activatedRoute: ActivatedRoute
   ) {}
 
   hideSideNav: boolean = false;
@@ -231,7 +231,7 @@ export class NavbarComponent {
   serialize(obj: any): string {
     return Object.keys(obj)
       .map(
-        (key) => `${encodeURIComponent(key)}=${encodeURIComponent(obj[key])}`,
+        (key) => `${encodeURIComponent(key)}=${encodeURIComponent(obj[key])}`
       )
       .join('&');
   }

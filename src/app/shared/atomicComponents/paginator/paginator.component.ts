@@ -16,7 +16,15 @@ import FieldInterface from 'src/app/utilities/interfaces/field.interface';
 })
 export class PaginatorComponent implements AfterViewInit {
   @Input() element!: FieldInterface & { page_type: string };
-  @Output() emitPage: EventEmitter<number> = new EventEmitter<number>();
+  @Output() emitPage: EventEmitter<{
+    page: number;
+    type: string;
+    group: Record<string, any>;
+  }> = new EventEmitter<{
+    page: number;
+    type: string;
+    group: Record<string, any>;
+  }>();
 
   itemPerPage: number = 10;
   itemCount: number = 20;
@@ -49,6 +57,7 @@ export class PaginatorComponent implements AfterViewInit {
       ) {
         let data = { page: this.pageNumber + 1, group: this.element };
 
+        this.emitPage.emit({ ...data, type: this.element.page_type });
         this.commonService.setGroupbyPagination(data);
       } else if (
         typeof this.element.page_type === 'string' &&
@@ -59,7 +68,6 @@ export class PaginatorComponent implements AfterViewInit {
       } else {
         this.commonService.changePage(this.pageNumber + 1);
       }
-      this.emitPage.emit(+1);
     }
   }
 
@@ -71,6 +79,7 @@ export class PaginatorComponent implements AfterViewInit {
         this.element.page_type == 'group'
       ) {
         let data = { page: this.pageNumber - 1, group: this.element };
+        this.emitPage.emit({ ...data, type: this.element.page_type });
         this.commonService.setGroupbyPagination(data);
       } else if (
         typeof this.element.page_type === 'string' &&
@@ -81,7 +90,6 @@ export class PaginatorComponent implements AfterViewInit {
       } else {
         this.commonService.changePage(this.pageNumber - 1);
       }
-      this.emitPage.emit(-1);
     }
   }
 

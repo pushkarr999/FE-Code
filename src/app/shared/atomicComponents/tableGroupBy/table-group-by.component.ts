@@ -45,9 +45,19 @@ export class TableGroupByComponent {
   @Input() element!: FieldInterface;
   @Input() fullData: any;
   @Input() totalColumns!: number;
+  @Input() set selectAllFromTable(val: { value: boolean }) {
+    console.log('Table groupby select all data ', val.value);
+    if (val.value === false) this.selectedIds = [];
+    this.checkAllListData(this.dataSource, val.value);
+    console.log(
+      'Table groupby select all data updated dataSource ',
+      this.dataSource
+    );
+  }
 
   @Output() panelOpenedEvent = new EventEmitter<any>();
   @Output() panelClosedEvent = new EventEmitter<any>();
+  @Output() listCheckboxEvent = new EventEmitter<any>();
 
   @ViewChildren('groupByPanel')
   expansionPanels!: QueryList<ElementRef>;
@@ -61,7 +71,6 @@ export class TableGroupByComponent {
   VAL_REPRESENTATION = VAL_REPRESENTATION;
   displayColumns: Array<string> = [];
   childs!: { [key: string]: FieldInterface };
-  groupByPaginationSubscription!: Subscription;
   projection: any;
   fieldviews_id: any;
   clickedCheckBoxes: Array<string> = [];
@@ -74,12 +83,14 @@ export class TableGroupByComponent {
   hoveredRowIndex!: number | null;
   clickedRowIndex!: number | null;
   activatePage = 1;
+  selectedIds: Array<string> = [];
+  visibleIds: Array<string> = [];
   constructor(
     private commonService: CommonService,
     private backendService: BackendService,
     private activatedRoute: ActivatedRoute,
     private router: Router,
-    private renderer: Renderer2,
+    private renderer: Renderer2
   ) {}
 
   ngOnInit() {
@@ -98,35 +109,9 @@ export class TableGroupByComponent {
         if (params['magic'] != undefined) {
           this.isMagicModeEnabled = params['magic'];
         }
-      },
+      }
     );
 
-    this.groupByPaginationSubscription = this.commonService
-      .getGroupbyPagination()
-      .subscribe((data: { page: number; group: any }) => {
-        this.activatePage = data.page;
-        data.group = { ...data.group, loading: true };
-        let groupFromDatasource: any = this.matchGroupInDataSource(
-          this.dataSource,
-          data.group,
-        );
-        if (groupFromDatasource) {
-          Object.keys(data.group).forEach((grp) => {
-            if (!groupFromDatasource.hasOwnProperty(grp)) {
-              groupFromDatasource[grp] = data.group[grp];
-            }
-          });
-          groupFromDatasource.loading = true;
-          // setTimeout(() => {
-          this.getViewData(
-            [],
-            this.projection,
-            this.fieldviews_id,
-            groupFromDatasource,
-          );
-          // }, 100);
-        }
-      });
     if (this.element.childs) this.childs = this.element.childs;
 
     this.hamburgerItems = structuredClone(this.childs) || {};
@@ -181,7 +166,7 @@ export class TableGroupByComponent {
     query: any,
     projection: any,
     fieldviews_id: string[],
-    group: any,
+    group: any
   ) {
     const tableKeys = this.commonService.getTableKeys();
     const { limit: limitC, sort: sortC } = this.commonService.getLimitAndSort();
@@ -207,7 +192,7 @@ export class TableGroupByComponent {
       sort = '';
     }
 
-    let projectionTemp = projection;
+    let projectionTemp = structuredClone(projection);
     let newFieldFormat = newGETFormat(
       projectionTemp,
       query,
@@ -215,7 +200,7 @@ export class TableGroupByComponent {
       '',
       skip,
       limit,
-      sort,
+      sort
     );
 
     console.log(
@@ -225,6 +210,8 @@ export class TableGroupByComponent {
       tableKeys,
       structuredClone(projection),
       query,
+      ' newFieldFormat ',
+      structuredClone(newFieldFormat)
     );
 
     const userCredentials = this.commonService.getUserCredentials();
@@ -252,8 +239,9 @@ export class TableGroupByComponent {
         filterObj.searchText != undefined &&
         filterObj.searchText.length > 0
       ) {
-        newFieldFormat[tableKey.key]['search'] =
-          `name regex '${filterObj.searchText}'`;
+        newFieldFormat[tableKey.key][
+          'search'
+        ] = `name regex '${filterObj.searchText}'`;
       } else if (filterObj.search != undefined && filterObj.search.length > 0) {
         newFieldFormat[tableKey.key]['search'] = filterObj.search;
       }
@@ -300,8 +288,8 @@ export class TableGroupByComponent {
             group.value == 'Others'
               ? false
               : typeof group.value === 'string'
-                ? "'" + group.value + "'"
-                : group.value
+              ? "'" + group.value + "'"
+              : group.value
           }`;
         }
       } else {
@@ -312,8 +300,8 @@ export class TableGroupByComponent {
             group.value == 'Others'
               ? false
               : typeof group.value === 'string'
-                ? "'" + group.value + "'"
-                : group.value
+              ? "'" + group.value + "'"
+              : group.value
           }`;
         }
       }
@@ -386,7 +374,7 @@ export class TableGroupByComponent {
               d.parent = group._id;
               d.parentValue =
                 group.parentValue != undefined
-                  ? `${group.parentValue}${group.value}`
+                  ? `${group.parentValue}_${group.value}`
                   : group.value;
               d.groupId = group.groupId + 1;
               // d.paginator.fValue = result.result.data.paginator;
@@ -395,6 +383,8 @@ export class TableGroupByComponent {
                 ...tempFilterObj,
                 groupBy: group.groupby.groupBy.split(' ').splice(1).join(' '),
               };
+              if (d.sfg_type === 'list' && !this.visibleIds.includes(d._id))
+                this.visibleIds.push(d._id);
               return { ...d };
             });
             // group.childs.data = structuredClone(group.childs.data);
@@ -402,7 +392,7 @@ export class TableGroupByComponent {
               grpArr.length > 0 || currGrp ? 'group' : 'list';
             group.childs.parentValue =
               group.parentValue != undefined
-                ? `${group.parentValue}${group.value}`
+                ? `${group.parentValue}_${group.value}`
                 : group.value;
             group.paginator.fValue = result.result.data.paginator;
             group.paginator.pageNumber = this.activatePage;
@@ -413,7 +403,7 @@ export class TableGroupByComponent {
                   .sort(
                     (a, b) =>
                       this.childs[a]['1240'].layout.x -
-                      this.childs[b]['1240'].layout.y,
+                      this.childs[b]['1240'].layout.y
                   )
                   .forEach((ch) => {
                     if (
@@ -439,7 +429,7 @@ export class TableGroupByComponent {
                       if (!!rowItem) {
                         const gridWidth = getCSSRuleValue(
                           `.gs-${this.totalColumns} > .grid-stack-item[gs-w="${this.childs[ch]['1240'].layout.cols}"]`,
-                          'width',
+                          'width'
                         );
                         // console.log(
                         //   'Table groupby in getViewData gridWidth ',
@@ -447,21 +437,24 @@ export class TableGroupByComponent {
                         // );
                         if (gridWidth) {
                           const actualWidth = parseFloat(
-                            gridWidth.slice(0, gridWidth.length - 1),
+                            gridWidth.slice(0, gridWidth.length - 1)
                           );
 
                           this.renderer.setStyle(
                             rowItem,
                             'width',
-                            `${actualWidth}%`,
+                            `${actualWidth}%`
                           );
                         }
                       }
                     }
                   });
               }, 100);
-            } else {
+              this.listCheckboxEvent.emit(false);
             }
+            group.noData = false;
+          } else {
+            group.noData = true;
           }
           // if (this.activatePage == 1)
           group.loading = false;
@@ -470,7 +463,7 @@ export class TableGroupByComponent {
             'Table groupby in getViewData updated group ',
             structuredClone(group),
             ' display column ',
-            this.displayColumns,
+            this.displayColumns
           );
         }
       },
@@ -478,9 +471,10 @@ export class TableGroupByComponent {
         // this.tableLoading = false;
         this.commonService.setTableDataLoader(false);
         // this.isListViewLoading = false;
+        group.noData = true;
         group.loading = false;
         console.log('!! error from read', error);
-      },
+      }
     );
   }
 
@@ -492,6 +486,19 @@ export class TableGroupByComponent {
     this.activatePage = 1;
     // this.updateAllHeights(true, group);
     console.log('dataaa', this.dataSource);
+    //Remove id's from filterIds for current closed group.
+    // this.listCheckboxEvent.emit(false);
+    this.removeIdsFromSelectIdsAfterGroupClose(group);
+
+    const isAllSelect = this.visibleIds.every((vI) =>
+      this.selectedIds.includes(vI)
+    );
+
+    if (this.selectedIds.length === 0) {
+      this.listCheckboxEvent.emit(false);
+    } else if (isAllSelect) {
+      this.listCheckboxEvent.emit(isAllSelect);
+    }
     if (group.childs) delete group.childs;
     // // this.updateParentHeights(group);
     // console.log('closedd');
@@ -582,7 +589,7 @@ export class TableGroupByComponent {
     row: any,
     index: number,
     data: Array<Record<string, any>>,
-    event?: Event,
+    event?: Event
   ) {
     if (event != undefined) event.stopPropagation();
     if (!column.edit?.isEditable) return;
@@ -606,17 +613,23 @@ export class TableGroupByComponent {
       } else if (column.key === 'check') {
         index = data.findIndex((d) => d['_id'] === row._id);
         if (index == -1) {
-          this.selectAllCheckBox = !this.selectAllCheckBox;
-          data.forEach((value: any, index: number) => {
-            data[index]['check'] = this.selectAllCheckBox;
-            if (this.selectAllCheckBox) {
-              this.clickedCheckBoxes.push(value._id);
-            } else {
-              this.clickedCheckBoxes = this.clickedCheckBoxes.filter(
-                (v) => v !== value._id,
-              );
-            }
-          });
+          // this.selectAllCheckBox = !this.selectAllCheckBox;
+          // data.forEach((value: any, index: number) => {
+          //   data[index]['check'] = this.selectAllCheckBox;
+          //   if (this.selectAllCheckBox) {
+          //     this.clickedCheckBoxes.push(value._id);
+          //   } else {
+          //     this.clickedCheckBoxes = this.clickedCheckBoxes.filter(
+          //       (v) => v !== value._id
+          //     );
+          //   }
+          // });
+          console.log(
+            '!!IMP Unkown row is getting selected ',
+            row,
+            ' column ',
+            column
+          );
           // this.element.fValue.forEach((value: any, index: number) => {
           //   this.element.fValue[index]['check'] = this.selectAllCheckBox;
           //   if (this.selectAllCheckBox) {
@@ -632,29 +645,33 @@ export class TableGroupByComponent {
 
           //this is to get the active state
           if (data[index]['check'] == true) {
-            this.clickedCheckBoxes.push(row._id);
+            this.selectedIds.push(row._id);
           } else {
-            this.clickedCheckBoxes = this.clickedCheckBoxes.filter(
-              (v) => v !== row._id,
-            );
+            this.selectedIds = this.selectedIds.filter((v) => v !== row._id);
+            // this.listCheckboxEvent.emit(false);
           }
 
-          if (this.selectAllCheckBox && data[index]['check'] == false) {
-            this.selectAllCheckBox = false;
-          }
+          const isAllSelect = this.visibleIds.every((vI) =>
+            this.selectedIds.includes(vI)
+          );
+          this.listCheckboxEvent.emit(isAllSelect);
+
+          // if (this.selectAllCheckBox && data[index]['check'] == false) {
+          //   this.selectAllCheckBox = false;
+          // }
           // check if all true
-          let allTrue = true;
-          data.forEach((value: any, ind: number) => {
-            if (!data[ind]['check']) {
-              allTrue = false;
-            }
-          });
-          if (allTrue) {
-            this.selectAllCheckBox = true;
-          }
+          // let allTrue = true;
+          // data.forEach((value: any, ind: number) => {
+          //   if (!data[ind]['check']) {
+          //     allTrue = false;
+          //   }
+          // });
+          // if (allTrue) {
+          //   this.selectAllCheckBox = true;
+          // }
         }
         // this.dataSource = new MatTableDataSource<any>(data);
-        const filteredIds = this.clickedCheckBoxes;
+        const filteredIds = this.selectedIds;
         // .map(
         //   (index) => data[index]['_id']
         // );
@@ -662,7 +679,7 @@ export class TableGroupByComponent {
         if (column.visible_edit_affectee) {
           applyAffectee(
             column.visible_edit_affectee as Array<string>,
-            this.commonService,
+            this.commonService
           );
         }
         if (column.affectee) {
@@ -702,7 +719,7 @@ export class TableGroupByComponent {
         index,
         cta,
         this.clickedCheckBoxes,
-        this.element.fValue,
+        this.element.fValue
       );
     }
   }
@@ -718,7 +735,7 @@ export class TableGroupByComponent {
     }
     console.log(
       '$tablegroup closingpanel emitting from tablegb ',
-      $group.check,
+      $group.check
     );
     $event.stopPropagation();
     // this.commonService.getItemsPerPage() != undefined
@@ -786,7 +803,7 @@ export class TableGroupByComponent {
   parseTableData(
     element: FieldInterface,
     tableData: any,
-    table: boolean = false,
+    table: boolean = false
   ) {
     if (
       element[1240] != undefined &&
@@ -801,7 +818,7 @@ export class TableGroupByComponent {
           case REV_TYPE_ENUM['SELECTION']:
             const keyValue = tableData[element.key as string];
             const valOpValue = element.valueOptions?.find(
-              (vop) => vop.key === keyValue,
+              (vop) => vop.key === keyValue
             )?.label;
             tableData[element.key as string] =
               valOpValue != undefined ? valOpValue : table ? '--' : null;
@@ -817,14 +834,14 @@ export class TableGroupByComponent {
               let ampm = hours >= 12 ? 'PM' : 'AM';
               const ist_time = `${String($time.getDate()).padStart(
                 2,
-                '0',
+                '0'
               )}/${String($time.getMonth() + 1).padStart(2, '0')}/${String(
-                $time.getFullYear(),
+                $time.getFullYear()
               ).padStart(2, '0')}, ${String(
-                hours % 12 ? hours % 12 : 12,
+                hours % 12 ? hours % 12 : 12
               ).padStart(2, '0')}:${String($time.getMinutes()).padStart(
                 2,
-                '0',
+                '0'
               )} ${ampm}`;
               tableData[element.key as string] = ` ${
                 tableData[element.key as string].value
@@ -835,8 +852,8 @@ export class TableGroupByComponent {
                 tableData[element.key as string].label != undefined //!REVERETED AGAIN TO LABEL because for now backend sends label
                   ? tableData[element.key as string].label
                   : tableData
-                    ? '--'
-                    : null;
+                  ? '--'
+                  : null;
             }
             break;
           case REV_TYPE_ENUM['MANY2MANY']:
@@ -861,8 +878,8 @@ export class TableGroupByComponent {
               tableData[element.key as string] != undefined
                 ? tableData[element.key as string]
                 : table
-                  ? '--'
-                  : null;
+                ? '--'
+                : null;
             break;
         }
       } else if (
@@ -895,10 +912,11 @@ export class TableGroupByComponent {
   }
 
   ngOnDestory() {
-    this.groupByPaginationSubscription &&
-      this.groupByPaginationSubscription.unsubscribe();
     this.activatedRouteSubscription &&
       this.activatedRouteSubscription.unsubscribe();
+    this.selectedIds = [];
+    this.visibleIds = [];
+    this.commonService.setDeleteTableItems(this.selectedIds);
   }
 
   matchGroupInDataSource(dataSource: any, group: any) {
@@ -908,6 +926,7 @@ export class TableGroupByComponent {
           (dS.parentValue === group.parentValue && dS.value === group.value) ||
           (group.groupId === 0 && dS.value === group.value)
         ) {
+          console.log('Table groupby data in matchGroupInDataSource ', dS);
           return dS;
         }
 
@@ -918,13 +937,77 @@ export class TableGroupByComponent {
         ) {
           const groupInDataSource: any = this.matchGroupInDataSource(
             dS.childs.data,
-            group,
+            group
           );
           if (groupInDataSource) {
             return groupInDataSource;
           }
         }
       }
+    }
+  }
+
+  checkAllListData(dataSource: any, check: boolean) {
+    for (let dS of dataSource) {
+      if (dS.childs != undefined && dS.childs.data != undefined) {
+        if (dS.childs.sfg_type === 'list') {
+          for (let chd of dS.childs.data) {
+            chd.check = check;
+            if (check && !this.selectedIds.includes(chd._id))
+              this.selectedIds.push(chd._id);
+          }
+          this.commonService.setDeleteTableItems(this.selectedIds);
+        } else {
+          this.checkAllListData(dS.childs.data, check);
+        }
+      }
+    }
+  }
+
+  removeIdsFromSelectIdsAfterGroupClose(group: any) {
+    if (group.childs) {
+      if (group.childs.data && group.childs.sfg_type === 'list') {
+        this.selectedIds = this.selectedIds.filter(
+          (sI) => !group.childs.data.find((chd: any) => chd._id === sI)
+        );
+        this.visibleIds = this.visibleIds.filter(
+          (vI) => !group.childs.data.find((chd: any) => chd._id === vI)
+        );
+        this.commonService.setDeleteTableItems(this.selectedIds);
+      } else {
+        for (let gdata of group.childs.data) {
+          this.removeIdsFromSelectIdsAfterGroupClose(gdata);
+        }
+      }
+    }
+  }
+
+  handleChangePage(pageValue: {
+    page: number;
+    type: string;
+    group: Record<string, any>;
+  }) {
+    console.log('Handle Change page in table groupby ', pageValue);
+    this.activatePage = pageValue.page;
+    pageValue.group = { ...pageValue.group, loading: true };
+    let groupFromDatasource: any = this.matchGroupInDataSource(
+      this.dataSource,
+      pageValue.group
+    );
+    if (groupFromDatasource) {
+      Object.keys(pageValue.group).forEach((grp) => {
+        if (!groupFromDatasource.hasOwnProperty(grp)) {
+          groupFromDatasource[grp] = pageValue.group[grp];
+        }
+      });
+      groupFromDatasource.loading = true;
+      this.removeIdsFromSelectIdsAfterGroupClose(groupFromDatasource);
+      this.getViewData(
+        [],
+        this.projection,
+        this.fieldviews_id,
+        groupFromDatasource
+      );
     }
   }
 }
