@@ -264,7 +264,7 @@ export class FilterComponent {
   @Input() isMagicModeEnabled: boolean = false;
   @Input() isInsideTableCard: boolean = false;
   @Input() savedFilter!: {
-    filterAndGroupBy: Array<string>;
+    filterAndGroupBy: string;
     completeQuery: string;
     saved_section: string;
     searchText: string;
@@ -337,7 +337,7 @@ export class FilterComponent {
   firstElement!: any;
   resizeTimeout!: ReturnType<typeof setTimeout>;
   enterPressedInFocus(event: any[], trigger: any) {
-    console.log('Enter pressed in focus', event);
+    console.log('Enter pressed in focus', event, this.filterInput);
     trigger.closeMenu();
     this.chips = event;
     if (this.filterInput) {
@@ -385,7 +385,15 @@ export class FilterComponent {
   }
 
   onTextTyped(event: string, trigger: any, menu: MatMenu): void {
-    console.log('Something is being typed in focused-search');
+    console.log(
+      'Something is being typed in focused-search',
+      event,
+      trigger,
+      menu,
+    );
+    // if (!this.apiCalled) {
+    //   this.callReadForDropdown();
+    // }
     this.event = event;
     this.trigger = trigger;
     this.showDropdown = true; // Show the dropdown on typing
@@ -436,6 +444,7 @@ export class FilterComponent {
     };
   }
   seeMoreClicked(event: Event) {
+    console.log('event before see more called', this.event);
     // const eventType= this.event
     this.apiData = { ...this.apiData, eventType: this.event };
     const openDialog = this.dialog.open(SearchSeeMoreComponent, {
@@ -461,7 +470,7 @@ export class FilterComponent {
         listTable: {
           name: 1,
           key: 1,
-          _id: 1,
+          _id:1,
           limit: 'listTable limit 20',
           skip: 'listTable skip 0',
           query: `dbConfig.source eq '${this.collection}' and state eq 0 and fType in [0,1,2,3,4,5,6,7,8,9]`,
@@ -473,7 +482,12 @@ export class FilterComponent {
     };
     this.backendService.readv4(data).subscribe((result) => {
       this.firstElement = result.result.data.listTable[0];
-
+      console.log(
+        'Logging result for deropdown read',
+        result,
+        result.result.data.paginator,
+        this.firstElement,
+      );
       this.apiData = result;
       if (result.result.data.paginator > 6) {
         this.showSeeMore = true;
@@ -483,6 +497,7 @@ export class FilterComponent {
             name: item.name,
             key: item.key,
           }));
+        console.log('options in listTable', this.options);
       } else {
         this.showSeeMore = false;
         this.options = result.result.data.listTable
@@ -495,7 +510,7 @@ export class FilterComponent {
     });
   }
   optionButtonClicked(options: any) {
-    console.log('Option button clicked', options);
+    console.log('Option button clicked', options, this.event);
     if (this.event != '$pointer$') {
       // this.commonService.setChipsForFilter(this.chips)
       this.commonService.setDataForChip(options, []);
@@ -508,7 +523,7 @@ export class FilterComponent {
     // this.commonService.setDataForChip(options);
   }
   ngOnInit() {
-    console.log('on init of filter', this.route.url, this.chips);
+    console.log('on init of filter', this.route.url, this.chips,this.element);
     // this.commonService.setChipsForFilter=([])
     this.tempChips = this.commonService.getChipsForFilter();
     if (this.tempChips && this.tempChips.length > 0) {
@@ -532,6 +547,8 @@ export class FilterComponent {
     // })
     this.activatedRouteSubscription = this.activatedRoute.queryParams.subscribe(
       (params) => {
+        console.log('params in filter', params);
+
         if (params['collectionId'] != undefined) {
           this.collectionId = params['collectionId'];
         }
@@ -558,6 +575,7 @@ export class FilterComponent {
       },
     );
 
+    console.log('on init', structuredClone(this.element));
     //! Do not remove this
     // this.getViewMap('00000009');
     this.pageListenerSubscription = this.commonService
@@ -574,6 +592,8 @@ export class FilterComponent {
     this.updateSubscription = this.commonService
       .getUpdateListener()
       .subscribe((data: any) => {
+        console.log('updateListener', structuredClone(data));
+
         this.getViewMap(this.completeViewMap._id);
       });
     this.filter = this.commonService.getFilter();
@@ -586,9 +606,13 @@ export class FilterComponent {
       this.element.fValue = this.filter['searchText'];
     }
     this.savedFilter = this.filter;
+    console.log('Filter value in component ', this.filter,this.element);
   }
   ngOnDestroy() {
+    console.log('Destroying filter');
+
     this.cleanUpSubscription();
+    // this.chips = [];
   }
 
   cleanUpSubscription() {
@@ -600,9 +624,16 @@ export class FilterComponent {
     this.routerSubscription && this.routerSubscription.unsubscribe();
   }
   ngOnChanges(changes: SimpleChanges) {
+    console.log(
+      'on changes',
+      structuredClone(this.filterPolicy),
+      structuredClone(this.viewMap),
+    );
     if (this.filterIcon) this.filterIcon.closeMenu();
   }
-  ngAfterViewInit() {}
+  ngAfterViewInit() {
+    console.log('after view init', this.element);
+  }
 
   setGridStackOptions() {
     this.headerOptions = {
@@ -681,6 +712,8 @@ export class FilterComponent {
     }
   }
   private initializeGridStack(): void {
+    console.log('initializing in filter component..');
+
     //> header
     const header = document.getElementById('headerGrid');
     if (header) {
@@ -707,7 +740,17 @@ export class FilterComponent {
 
       const filterBody = this.filterPolicy['body'];
       const sections = Object.keys(filterBody);
+      console.log(
+        'grid init in body..',
+        structuredClone(this.filterPolicy),
+        sections,
+      );
 
+      console.log(
+        '...check',
+        structuredClone(sections),
+        structuredClone(filterBody),
+      );
       sections.forEach((section: any, i: any) => {
         let currentGrid!: GridStack;
         const unitSection = document.getElementById(section);
@@ -732,10 +775,26 @@ export class FilterComponent {
 
       this.footerGrid.column(12, 'none');
     }
+    console.log('initialized..', this.bodyGrid);
   }
 
   search(searchElement: any) {
+    console.log(
+      'searching...',
+      structuredClone(searchElement),
+      structuredClone(this.savedFilter),
+      {
+        filterAndGroupBy: this.savedFilter?.filterAndGroupBy || [],
+        completeQuery: this.savedFilter?.completeQuery || '',
+        saved_section: this.savedFilter?.saved_section || '',
+        searchText: this.searchText,
+        query: this.savedFilter?.query || '',
+        groupBy: this.savedFilter?.groupBy || '',
+        parameters: this.chips || [],
+      },
+    );
     this.searchText = searchElement.fValue;
+    console.log('Type of page of element', this.element.page_type);
     if (this.element.page_type == 'modal') {
       this.commonService.setResourceModalSearchListener(this.searchText);
     } else {
@@ -747,7 +806,7 @@ export class FilterComponent {
         // searchText: this.searchText,
         // query: this.savedFilter?.query || '',
         // groupBy: this.savedFilter?.groupBy || '',
-        filterAndGroupBy: this.savedFilter?.filterAndGroupBy || [],
+        filterAndGroupBy: this.savedFilter?.filterAndGroupBy || '',
         completeQuery: this.savedFilter?.completeQuery || '',
         saved_section: this.savedFilter?.saved_section || '',
         searchText: this.searchText,
@@ -788,6 +847,10 @@ export class FilterComponent {
     //   this.commonService.setMagicModeLoaderListener(true);
     this.backendService.getViewMap(data).subscribe(
       (result: any) => {
+        console.log('...getViewMap result');
+
+        console.log('!! response from read', result);
+
         this.completeViewMap = result.result.viewmaps[0];
         this.viewMap = result.result.viewmaps[0].view;
         // this.sourceCollection = result.result.data.source;
@@ -814,15 +877,24 @@ export class FilterComponent {
         // }, 2000);
       },
       (error) => {
+        console.log('Error status ', error.s);
         this.commonService.setMagicModeLoaderListener(false);
         this.loading = false;
         if (error.status === NOT_FOUND) {
           this.noDataFound = true;
         }
+        console.log('!! error from read', error);
       },
     );
   }
   getViewData(query: any, projection: any, fieldviews_id: string[]) {
+    console.log(
+      'getviewdata...',
+      structuredClone(projection),
+      fieldviews_id,
+      query,
+    );
+
     let newFieldFormat = newGETFormat(projection, '', [], query, '', '', '');
 
     // const data = {
@@ -851,6 +923,8 @@ export class FilterComponent {
 
     this.backendService.readv4(data).subscribe(
       (result: any) => {
+        console.log('...getViewData result');
+        console.log('!! response from read', result);
         // ! softCode this later
         this.filterPolicy['header'] = structuredClone(
           this.viewMap.header,
@@ -917,7 +991,7 @@ export class FilterComponent {
         if (error.status === NOT_FOUND) {
           this.noDataFound = true;
         }
-        console.log('!! error from read');
+        console.log('!! error from read', error);
       },
     );
   }
@@ -1040,7 +1114,7 @@ export class FilterComponent {
   }
 
   removeChip(filter: any, section: any, index: number) {
-    console.log('remove chip..');
+    console.log('remove chip..', filter, section.fValue, index);
 
     const ind = section.fValue.findIndex((obj: any) => obj.key === filter.key);
     if (ind != 0) {

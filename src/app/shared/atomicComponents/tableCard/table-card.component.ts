@@ -76,6 +76,7 @@ export class TableCardComponent {
   data: any;
   readAPIData: any = {};
   tablefValue: any;
+  resourceType:string = '';
 
   constructor(
     private commonService: CommonService,
@@ -544,7 +545,26 @@ export class TableCardComponent {
       updateData[0][this.element.key] = [{}];
       updateData[0]['_id'] = this.resourceId;
     }
-    const apiData = {
+
+    //!CHANGE TO ALL TYPE 12 FIELDS
+    let navBarPolicy = this.commonService.getNavbarPolicy();
+    let typeId = '';
+    if (navBarPolicy) {
+      let bodyKeys = Object.keys(navBarPolicy['body']);
+      for (let key of bodyKeys) {
+        if (navBarPolicy['body'][key]) {
+          let dbConfig = navBarPolicy['body'][key].dbConfig;
+          let collectionType = dbConfig?.collectionType;
+
+          if (collectionType) {
+            typeId = this.resourceId;
+          }
+        }
+      }
+    }
+
+    
+    const apiData:any = {
       orgs_id: userCredentials.orgId,
       viewMapId: [this.parentViewMapId, this.viewMapId],
       users_id: userCredentials.userId,
@@ -554,6 +574,14 @@ export class TableCardComponent {
       data: updateData,
       collection: this.element.dbConfig?.source,
     };
+
+    if (typeId.length > 0 && this.element.dbConfig?.source != 'workflows') {
+      let resourceType = this.commonService.getResourceType();
+
+      if(resourceType && resourceType.length > 0){
+        apiData['typeId'] = resourceType;
+      }
+    }
 
     this.backendService.updateAPI(apiData).subscribe(
       (result) => {
@@ -583,8 +611,13 @@ export class TableCardComponent {
         );
 
         insertObj['idx'] = max.idx;
-
-        tableData.splice(0, 0, insertObj);
+        
+        if(tableData != null && tableData.length > 0){
+          tableData.splice(0, 0, insertObj);
+        }
+        else{
+          tableData = [insertObj];
+        }
         if (tableData.length > this.resourcePerPage) {
           tableData.pop();
         }
@@ -697,8 +730,26 @@ export class TableCardComponent {
           obj[updateKey] = resultIds;
           let updateData = [obj];
 
+          //!CHANGE TO ALL TYPE 12 FIELDS
+          let navBarPolicy = this.commonService.getNavbarPolicy();
+          let typeId = '';
+          if (navBarPolicy) {
+            let bodyKeys = Object.keys(navBarPolicy['body']);
+            for (let key of bodyKeys) {
+              if (navBarPolicy['body'][key]) {
+                let dbConfig = navBarPolicy['body'][key].dbConfig;
+                let collectionType = dbConfig?.collectionType;
+
+                if (collectionType) {
+                  typeId = this.resourceId;
+                }
+              }
+            }
+          }
+
+          
           const userCredentials = this.commonService.getUserCredentials();
-          const data = {
+          const data:any = {
             orgs_id: userCredentials.orgId,
             viewMapId: this.parentViewMapId,
             users_id: userCredentials.userId,
@@ -707,6 +758,9 @@ export class TableCardComponent {
             data: updateData,
             collection: updateSource,
           };
+          if (typeId.length > 0 && updateSource != 'workflows') {
+            data['typeId'] = typeId;
+          }
 
           console.log('This is the payload', data);
 
@@ -907,7 +961,7 @@ export class TableCardComponent {
             collection: updateSource,
           };
 
-          if (typeId.length > 0) {
+          if (typeId.length > 0 && updateSource != 'workflows') {
             data['typeId'] = typeId;
           }
           console.log('This is the payload', data);
@@ -1045,9 +1099,25 @@ export class TableCardComponent {
           };
           obj[updateKey] = resultIds;
           let updateData = [obj];
+          //!CHANGE TO ALL TYPE 12 FIELDS
+          let navBarPolicy = this.commonService.getNavbarPolicy();
+          let typeId = '';
+          if (navBarPolicy) {
+            let bodyKeys = Object.keys(navBarPolicy['body']);
+            for (let key of bodyKeys) {
+              if (navBarPolicy['body'][key]) {
+                let dbConfig = navBarPolicy['body'][key].dbConfig;
+                let collectionType = dbConfig?.collectionType;
+
+                if (collectionType) {
+                  typeId = this.resourceId;
+                }
+              }
+            }
+          }
 
           const userCredentials = this.commonService.getUserCredentials();
-          const data = {
+          const data:any = {
             orgs_id: userCredentials.orgId,
             viewMapId: this.parentViewMapId,
             users_id: userCredentials.userId,
@@ -1056,6 +1126,9 @@ export class TableCardComponent {
             data: updateData,
             collection: updateSource,
           };
+          if (typeId.length > 0 && updateSource != 'workflows') {
+            data['typeId'] = typeId;
+          }
 
           console.log('This is the payload', data);
           this.tableCardLoading = true;
@@ -1229,8 +1302,26 @@ export class TableCardComponent {
           obj[updateKey] = removedIds;
           let updateData = [obj];
 
+          //!CHANGE TO ALL TYPE 12 FIELDS
+          let navBarPolicy = this.commonService.getNavbarPolicy();
+          let typeId = '';
+          if (navBarPolicy) {
+            let bodyKeys = Object.keys(navBarPolicy['body']);
+            for (let key of bodyKeys) {
+              if (navBarPolicy['body'][key]) {
+                let dbConfig = navBarPolicy['body'][key].dbConfig;
+                let collectionType = dbConfig?.collectionType;
+
+                if (collectionType) {
+                  typeId = this.resourceId;
+                }
+              }
+            }
+          }
+
+          
           const userCredentials = this.commonService.getUserCredentials();
-          const data = {
+          const data:any = {
             orgs_id: userCredentials.orgId,
             viewMapId: [this.parentViewMapId, this.viewMapId],
             users_id: userCredentials.userId,
@@ -1240,7 +1331,14 @@ export class TableCardComponent {
             operation: 0,
             collection: updateSource,
           };
-
+          
+          if (typeId.length > 0 && this.element.dbConfig?.source != 'workflows') {
+            let resourceType = this.commonService.getResourceType();
+      
+            if(resourceType && resourceType.length > 0){
+              data['typeId'] = resourceType;
+            }
+          }
           console.log('This is the payload', data);
           this.tableCardLoading = true;
           if (removedIds.length > 0) {
@@ -1733,7 +1831,26 @@ export class TableCardComponent {
       updateData[0][this.element.key] = fValue;
       updateData[0]['_id'] = this.resourceId;
     }
-    const data = {
+
+    //!CHANGE TO ALL TYPE 12 FIELDS
+    let navBarPolicy = this.commonService.getNavbarPolicy();
+    let typeId = '';
+    if (navBarPolicy) {
+      let bodyKeys = Object.keys(navBarPolicy['body']);
+      for (let key of bodyKeys) {
+        if (navBarPolicy['body'][key]) {
+          let dbConfig = navBarPolicy['body'][key].dbConfig;
+          let collectionType = dbConfig?.collectionType;
+
+          if (collectionType) {
+            typeId = this.resourceId;
+          }
+        }
+      }
+    }
+
+    
+    const data:any = {
       orgs_id: userCredentials.orgId,
       viewMapId: [this.parentViewMapId, this.viewMapId],
       users_id: userCredentials.userId,
@@ -1743,6 +1860,13 @@ export class TableCardComponent {
       data: updateData,
       collection: this.element.dbConfig?.source,
     };
+    if (typeId.length > 0 && this.element.dbConfig?.source != 'workflows') {
+      let resourceType = this.commonService.getResourceType();
+
+      if(resourceType && resourceType.length > 0){
+        data['typeId'] = resourceType;
+      }
+    }
     this.tableCardLoading = true;
     this.backendService.updateAPI(data).subscribe(
       (result) => {

@@ -323,7 +323,6 @@ export class DropdownComponent
         this.element.valueOptions?.forEach((item: any) => {
           this.idNameMap[item._id ? item._id : item.key] = item.label;
         });
-
     } else if (this.element.fType == 4 || this.element.fType == 16) {
       this.idNameMap = {};
       if (

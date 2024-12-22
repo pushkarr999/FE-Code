@@ -26,7 +26,7 @@ export interface IGroupBy {
 }
 
 export interface IFilter {
-  filterAndGroupBy: Array<string>;
+  filterAndGroupBy: string;
   completeQuery: string;
   saved_section: string;
   searchText: string;

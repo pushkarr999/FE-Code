@@ -111,7 +111,7 @@ export class MainComponent {
     });
   }
   ngOnInit() {
-    console.log('main component init');
+    console.log('main component init',window.location.host);
 
     this.commonService.setUserVerified(false);
 

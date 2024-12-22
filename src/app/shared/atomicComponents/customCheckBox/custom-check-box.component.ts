@@ -43,6 +43,7 @@ export class CustomCheckBoxComponent implements OnInit, OnDestroy {
 
   // sectionKey = this.section.key;
   ngOnInit() {
+    console.log('Filter content element in custom-checkbox ', this.element);
     this.completeElement.fValue = false;
 
     this.route.queryParams.subscribe((params) => {

@@ -65,7 +65,7 @@ export class FilterContentComponent implements OnChanges {
   headerGridInitialized: boolean = false;
   footerGridInitialized: boolean = false;
   @Input() savedFilter!: {
-    filterAndGroupBy: Array<string>;
+    filterAndGroupBy: string;
     completeQuery: string;
     saved_section: string | undefined;
     searchText: string;
@@ -207,7 +207,7 @@ export class FilterContentComponent implements OnChanges {
                     this.groupByChips = [];
                   }
                   if (!!this.savedFilter) {
-                    this.savedFilter.filterAndGroupBy = [];
+                    this.savedFilter.filterAndGroupBy = '';
                     this.savedFilter.saved_section = undefined;
                   }
 
@@ -240,7 +240,7 @@ export class FilterContentComponent implements OnChanges {
       .subscribe((obj: any) => {
         let data = obj.element;
         let sectionKey = obj.sectionKey;
-
+        console.log('Filter content checkbox listener ', data, ' oobj ', obj);
         // if (sectionKey == 'saved')
         this.singleSelect(data);
         if (data.value && data.value.length > 0) {
@@ -249,7 +249,7 @@ export class FilterContentComponent implements OnChanges {
           this.checkBoxClicked(data);
         }
       });
-
+    console.log('Filter content savedFilter ', this.savedFilter);
     if (this.savedFilter && !!this.savedFilter.saved_section) {
       this.saved_key = this.savedFilter.saved_section;
     }
@@ -274,9 +274,10 @@ export class FilterContentComponent implements OnChanges {
 
         //>
         if (!!this.savedFilter) {
-          const { filterAndGroupBy, completeQuery, saved_section } =
+          let { filterAndGroupBy, completeQuery, saved_section } =
             this.savedFilter;
-          if (filterAndGroupBy.length > 0) {
+          let tempfilterAndGroupBy = filterAndGroupBy.split(' ');
+          if (tempfilterAndGroupBy.length > 0) {
             let menuBody: any = this.filterPolicy['body'];
 
             let sections: any = Object.keys(menuBody);
@@ -285,14 +286,14 @@ export class FilterContentComponent implements OnChanges {
             if (menuBody && sections) {
               sections.forEach((section: any) => {
                 if (menuBody[section].key !== 'saved') {
-                  for (let val of filterAndGroupBy) {
+                  for (let val of tempfilterAndGroupBy) {
                     let childIds = Object.values(menuBody[section].childs);
                     const child = childIds.find(
-                      (childId: any) => childId.key === val,
+                      (childId: any) => childId._id === val,
                     ) as any;
                     if (child) {
                       child.fValue = true;
-                      this.checkBoxClicked(child, filterAndGroupBy);
+                      this.checkBoxClicked(child, tempfilterAndGroupBy);
                     }
                   }
                 } else {
@@ -756,15 +757,18 @@ export class FilterContentComponent implements OnChanges {
 
     if (data.fType == 14) {
       parent = this.filterChips;
+      // this.saved_key = '';
     } else if (
       ADD_SIDEBAR_PER_VIEW['search'][2].includes(data.fType) &&
       data.fType != 13
     ) {
       parent = this.groupByChips;
+      // this.saved_key = '';
     } else if (data.fType == 13) {
       this.clearAll();
 
-      this.saved_value = data.value;
+      let dataValueArr = data.value.split(' ');
+      this.saved_value = dataValueArr;
       this.saved_key = data.key;
       let menuBody: any = this.filterPolicy['body'];
 
@@ -773,14 +777,14 @@ export class FilterContentComponent implements OnChanges {
       if (menuBody && sections) {
         sections.forEach((section: any) => {
           if (menuBody[section].key !== 'saved') {
-            for (let val of data.value) {
+            for (let val of dataValueArr) {
               let childIds = Object.values(menuBody[section].childs);
               const child = childIds.find(
-                (childId: any) => childId.key === val,
+                (childId: any) => childId._id === val,
               ) as any;
               if (child) {
                 child.fValue = data.fValue;
-                this.checkBoxClicked(child, data.value);
+                this.checkBoxClicked(child, dataValueArr);
               }
             }
           }
@@ -793,7 +797,8 @@ export class FilterContentComponent implements OnChanges {
         //> checked
         if (this.filterChips.length > 0 && data.fType == 14) {
           if (value != undefined) {
-            const index = value.findIndex((v) => v === data.key);
+            console.log('Filter content value in click checkbox ', value);
+            const index = value.findIndex((v) => v === data._id);
 
             const mapping: any = {
               and: '&',
@@ -816,6 +821,7 @@ export class FilterContentComponent implements OnChanges {
         parent.push(data);
       } else if (data.fValue == false) {
         //> unchecked
+        console.log('Filter content parent and data ', parent, ' data ', data);
         const index = parent.findIndex((obj: any) => obj.key === data.key);
 
         if (index >= 0) {
@@ -925,7 +931,7 @@ export class FilterContentComponent implements OnChanges {
   singleSelect(data: any) {
     let menuBody: any = this.filterPolicy['body'];
     let sections: any = Object.keys(menuBody);
-
+    console.log('Filter content data in singleSelect ', data);
     if (menuBody && sections) {
       sections.forEach((section: any) => {
         if (menuBody[section].key == 'saved' && !!menuBody[section].childs) {
@@ -1142,7 +1148,7 @@ export class FilterContentComponent implements OnChanges {
         '&': 'and',
         '||': 'or',
       };
-      let saveOutput: any = [];
+      let saveOutput: any = '';
       let applyOutput: any = '';
       let filterOutput: any = '';
       let groupByOutput: any = '';
@@ -1180,19 +1186,43 @@ export class FilterContentComponent implements OnChanges {
 
         // saving keys
         this.filterChips.forEach((chip: any, i: number) => {
+          // if (i % 2 == 0) {
+          //   if (chip.key) {
+          //     saveOutput.push(chip.key);
+          //   }
+          // } else if (i % 2 === 1) {
+          //   saveOutput.push(mapping[chip.fValue]);
+          // }
+          console.log('Filter content chips data ', chip);
           if (i % 2 == 0) {
-            if (chip.key) {
-              saveOutput.push(chip.key);
+            if (chip._id) {
+              if (!saveOutput) {
+                saveOutput += chip._id;
+              } else {
+                saveOutput += ` ${chip._id}`;
+              }
             }
           } else if (i % 2 === 1) {
-            saveOutput.push(mapping[chip.fValue]);
+            if (!saveOutput) {
+              saveOutput += mapping[chip.fValue];
+            } else {
+              saveOutput += ` ${mapping[chip.fValue]}`;
+            }
           }
         });
         this.groupByChips.forEach((chip) => {
-          if (chip.key) {
-            saveOutput.push(chip.key);
+          // if (chip.key) {
+          //   saveOutput.push(chip.key);
+          // }
+          if (chip._id) {
+            if (!saveOutput) {
+              saveOutput += chip._id;
+            } else {
+              saveOutput += ` ${chip._id}`;
+            }
           }
         });
+        console.log('Filter content saveOutput is here ', saveOutput);
         this.commonService.updateApplyFilterListener({
           filterAndGroupBy: saveOutput,
           completeQuery: applyOutput,
@@ -1215,20 +1245,41 @@ export class FilterContentComponent implements OnChanges {
         saveDialog.afterClosed().subscribe((result: any) => {
           if (!!result && result.action === 'save') {
             this.filterChips.forEach((chip: any, i: number) => {
+              console.log(
+                'Save output when save search is clicked chips filter ',
+                chip,
+              );
               if (i % 2 == 0) {
-                if (chip.key) {
-                  saveOutput.push(chip.key);
+                if (chip._id) {
+                  if (!saveOutput) {
+                    saveOutput += chip._id;
+                  } else {
+                    saveOutput += ` ${chip._id}`;
+                  }
                 }
               } else if (i % 2 === 1) {
-                saveOutput.push(mapping[chip.fValue]);
+                if (!saveOutput) {
+                  saveOutput += mapping[chip.fValue];
+                } else {
+                  saveOutput += ` ${mapping[chip.fValue]}`;
+                }
               }
             });
             this.groupByChips.forEach((chip) => {
-              if (chip.key) {
-                saveOutput.push(chip.key);
+              console.log(
+                'Save output when save search is clicked chips groupby ',
+                chip,
+              );
+              if (chip._id) {
+                if (!saveOutput) {
+                  saveOutput += chip._id;
+                } else {
+                  saveOutput += ` ${chip._id}`;
+                }
               }
             });
             //>
+            console.log('Save output when save search is clicked ', saveOutput);
             let field = NEW_FIELDS_DATA['13'][0];
             let fieldViews = NEW_FIELDS_DATA['13'][1];
 
@@ -1265,7 +1316,7 @@ export class FilterContentComponent implements OnChanges {
         this.trigger.closeMenu();
         setTimeout(() => {
           this.commonService.updateApplyFilterListener({
-            filterAndGroupBy: [],
+            filterAndGroupBy: '',
             completeQuery: '',
             saved_section: '',
             searchText:
@@ -1281,7 +1332,7 @@ export class FilterContentComponent implements OnChanges {
       if (element.key == 'applyFilter') {
         // this.throwError('Empty query, please select some fields!');
         this.commonService.updateApplyFilterListener({
-          filterAndGroupBy: [],
+          filterAndGroupBy: '',
           completeQuery: '',
           saved_section: '',
           searchText:
@@ -1566,7 +1617,7 @@ export class FilterContentComponent implements OnChanges {
           this.filterChips = [];
           this.groupByChips = [];
           if (!!this.savedFilter) {
-            this.savedFilter.filterAndGroupBy = [''];
+            this.savedFilter.filterAndGroupBy = '';
             this.savedFilter.saved_section = undefined;
           }
           this.commonService.setUpdate(this.viewMap);

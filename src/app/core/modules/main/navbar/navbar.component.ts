@@ -31,7 +31,7 @@ export class NavbarComponent {
   constructor(
     private commonService: CommonService,
     private router: Router,
-    private activatedRoute: ActivatedRoute
+    private activatedRoute: ActivatedRoute,
   ) {}
 
   hideSideNav: boolean = false;
@@ -119,32 +119,34 @@ export class NavbarComponent {
     //this is to make link in nav active on load
     for (let link in this.policy['body']) {
       let element = this.policy['body'][link][1240];
-      element['stroke'] = false;
+      if (element != undefined) {
+        element['stroke'] = false;
 
-      if (element.cta !== undefined) {
-        const url: string =
-          '/' +
-          element?.cta['click']?.detail?.view +
-          '/' +
-          element?.cta['click']?.detail?.url;
+        if (element.cta !== undefined) {
+          const url: string =
+            '/' +
+            element?.cta['click']?.detail?.view +
+            '/' +
+            element?.cta['click']?.detail?.url;
 
-        if (url == this.router.url) {
-          element['stroke'] = true;
-        }
+          if (url == this.router.url) {
+            element['stroke'] = true;
+          }
 
-        if (element.hasOwnProperty('childs')) {
-          for (let child in element['childs']) {
-            if (element['childs'][child][1240]?.cta !== undefined) {
-              let cta = element['childs'][child]?.cta;
-              if (cta !== undefined) {
-                const childUrl: string =
-                  '/' +
-                  cta['click']?.detail?.view +
-                  '/' +
-                  cta['click']?.detail?.url;
-                if (childUrl == this.router.url) {
-                  element['childs'][child][1240]['stroke'] = true;
-                  element['stroke'] = true;
+          if (element.hasOwnProperty('childs')) {
+            for (let child in element['childs']) {
+              if (element['childs'][child][1240]?.cta !== undefined) {
+                let cta = element['childs'][child]?.cta;
+                if (cta !== undefined) {
+                  const childUrl: string =
+                    '/' +
+                    cta['click']?.detail?.view +
+                    '/' +
+                    cta['click']?.detail?.url;
+                  if (childUrl == this.router.url) {
+                    element['childs'][child][1240]['stroke'] = true;
+                    element['stroke'] = true;
+                  }
                 }
               }
             }
@@ -231,7 +233,7 @@ export class NavbarComponent {
   serialize(obj: any): string {
     return Object.keys(obj)
       .map(
-        (key) => `${encodeURIComponent(key)}=${encodeURIComponent(obj[key])}`
+        (key) => `${encodeURIComponent(key)}=${encodeURIComponent(obj[key])}`,
       )
       .join('&');
   }

@@ -177,6 +177,7 @@ export class UiBuilderComponent {
   >();
 
   ngOnInit(): void {
+    console.log("gridster policy in uibuilder init",this.gridsterPolicy)
     if (this.router.url.includes('magic=true')) {
       this.isMagic = true;
     }
@@ -209,7 +210,7 @@ export class UiBuilderComponent {
       .getApplyFilterListener()
       .subscribe(
         (keysWithOperators: {
-          filterAndGroupBy: Array<string>;
+          filterAndGroupBy: string;
           completeQuery: string;
           saved_section: string;
           searchText: string;
