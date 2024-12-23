@@ -18,6 +18,24 @@ export class IconRegistryService {
         '../assets/images/changePassword.svg', //svg resource
       ),
     );
+  this.iconRegistry.addSvgIcon(
+      'devValOptions',
+      this.sanitizer.bypassSecurityTrustResourceUrl(
+        '../assets/images/devValOptions.svg', //svg resource
+      ),
+    );
+    this.iconRegistry.addSvgIcon(
+      'userValOptions',
+      this.sanitizer.bypassSecurityTrustResourceUrl(
+        '../assets/images/userValOptions.svg', //svg resource
+      ),
+    );
+    this.iconRegistry.addSvgIcon(
+      'next_button',
+      this.sanitizer.bypassSecurityTrustResourceUrl(
+        '../assets/images/next_button.svg', //svg resource
+      ),
+    );
     this.iconRegistry.addSvgIcon(
       'edit',
       this.sanitizer.bypassSecurityTrustResourceUrl(

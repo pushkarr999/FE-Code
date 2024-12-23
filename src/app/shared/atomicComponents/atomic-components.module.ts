@@ -165,7 +165,7 @@ import { AuthModule } from 'src/app/core/modules/auth/auth.module';
     ColorPickerModule,
     ClipboardModule,
     NgxDaterangepickerMd.forRoot(),
-    AuthModule,
+    // AuthModule,
   ],
   schemas: [CUSTOM_ELEMENTS_SCHEMA],
   exports: [

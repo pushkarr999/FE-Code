@@ -221,6 +221,7 @@ export class AddRecourceModalComponent {
         listTable: {
           _id: 1,
           check: 1,
+          childOf:1,
           sort: '',
           limit: `listTable limit ${this.itemsPerpage}`,
           skip: `listTable skip ${

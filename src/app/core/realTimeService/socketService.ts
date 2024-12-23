@@ -9,6 +9,7 @@ import {
   isNotPresent,
   parseTypeSelectionAndM2MField,
 } from 'src/app/utilities/helpers';
+import { PROD } from 'src/app/utilities/constants/constants';
 
 @Injectable({
   providedIn: 'root',
@@ -33,7 +34,14 @@ export class SocketService {
     // console.log('$Socket CONNECTING  ', nameSpace, roomId);
     if (this.nameSpaceConnected != nameSpace) {
       if (this.socket) this.socket.disconnect();
-      this.socket = io('https://uatworkflow.eazyiot.in', {
+      let prod = PROD;
+      let url = ''
+      if(prod){
+        url = 'https://uatrunwal.eazyiot.in/'
+      }else{
+        url = 'https://uatworkflow.eazyiot.in/'
+      }
+      this.socket = io(url, {
         transports: ['websocket'], // Only allow WebSocket transport
         upgrade: false, // Disable upgrading from polling to WebSocket
       });

@@ -2064,6 +2064,9 @@ export class TableComponent implements OnChanges, AfterViewInit {
     console.log('Update Table Field Now', fieldId, this.childOfArray);
 
     let childOf: any = [];
+    if(this.childOfArray == null || this.childOfArray == undefined){
+      this.childOfArray = []
+    }
     this.childOfArray.forEach((child: any) => {
       childOf.push(child._id);
     });

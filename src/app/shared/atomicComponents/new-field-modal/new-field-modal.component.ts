@@ -156,6 +156,11 @@ export class NewFieldModalComponent implements OnInit, AfterViewInit {
 
   valueChanged(event: any, key: string) {
     // console.log('valueChanged', event, key);
+    if(key=='key'){
+      console.log('$vakye ',event.target.value);
+        event.target.value = (event.target.value).
+        replace(/\s/g, '')
+    }
   }
 
   onOptionSelected(event: any, dropdown: string) {

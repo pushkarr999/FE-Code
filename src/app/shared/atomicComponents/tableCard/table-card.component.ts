@@ -630,6 +630,7 @@ export class TableCardComponent {
         });
 
         data[this.gridstackPolicy['body'][keys[0]].key] = tableData;
+        this.tablefValue = structuredClone(tableData)
         console.log('This is the data now', data);
         makeGridsterPolicy(
           this.gridstackPolicy['header'],
@@ -1371,8 +1372,8 @@ export class TableCardComponent {
             }
           }
           console.log('This is the payload', data);
-          this.tableCardLoading = true;
           if (removedIds.length > 0) {
+            this.tableCardLoading = true;
             this.backendService.updateAPI(data).subscribe(
               (result: any) => {
                 //call READ api again
@@ -1404,6 +1405,17 @@ export class TableCardComponent {
                 console.log('search error: ', err);
               },
             );
+          }
+          else{
+            this.snackBar.openFromComponent(ToasterComponent, {
+              duration: 2000,
+              horizontalPosition: 'start',
+              verticalPosition: 'bottom',
+              data: {
+                isInfo: true,
+                title: 'No rows selected',
+              },
+            });
           }
         }
       }
