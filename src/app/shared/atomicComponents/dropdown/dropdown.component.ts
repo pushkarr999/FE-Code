@@ -59,6 +59,7 @@ export class DropdownComponent
   @Output() selectEmitter: EventEmitter<any> = new EventEmitter();
 
   @Input() tableInput!: any;
+  @Input() valueOptions!: any;
   @Output() valueChange = new EventEmitter<any>();
 
   @ViewChild('labelContent') labelContent!: ElementRef;
@@ -92,28 +93,7 @@ export class DropdownComponent
   ngOnInit(): void {
     this.isDropdownValueArray = this.checkDropdownValueisArray();
 
-    if (this.tableInput != undefined) {
-      this.element = structuredClone(this.element);
-      this.element.fValue = structuredClone(this.tableInput);
-
-      if (
-        Array.isArray(this.tableInput) &&
-        this.tableInput.length > 0 &&
-        typeof this.tableInput[0] == 'object'
-      ) {
-        let valOptions: any = [];
-        if (this.element.fType == 8) {
-          this.tableInput.forEach((input: any) => {
-            let obj = {
-              key: input._id,
-              label: input.name,
-            };
-            valOptions.push(obj);
-          });
-          this.element.valueOptions = valOptions;
-        }
-      }
-    }
+    
     //setting fvalue count, isMultiple and dropdownApiLimit depeding on ftype
     if (
       (Array.isArray(this.element.fValue) || this.element.fValue == null) &&
@@ -345,7 +325,38 @@ export class DropdownComponent
   ngOnChanges(changes: SimpleChanges): void {
     console.log('On changes in dropdown ', changes, this.dropdownValue);
     if (changes['tableInput']) {
-      this.element.fValue = structuredClone(this.tableInput);
+      if (this.tableInput != undefined) {
+        this.element = structuredClone(this.element);
+        this.element.fValue = structuredClone(this.tableInput);
+  
+        if (
+          Array.isArray(this.valueOptions) &&
+          this.valueOptions.length > 0 &&
+          typeof this.valueOptions[0] == 'object'
+        ) {
+          let valOptions: any = [];
+          if (this.element.fType == 8) {
+            this.valueOptions.forEach((input: any) => {
+              let obj = {
+                key: input._id,
+                label: input.name,
+              };
+              valOptions.push(obj);
+            });
+            this.element.valueOptions = valOptions;
+          }
+        }else{
+          if(this.element.fType == 7){
+            if(this.valueOptions._id && this.valueOptions.name){
+              let obj = {
+                key: this.valueOptions._id,
+                label: this.valueOptions.name,
+              };
+              this.element.valueOptions = [structuredClone(obj)]
+            }
+          }
+        }
+      }
     }
     if (changes['element']) {
       //change the keys of type number to string so that dropdown can work
@@ -353,7 +364,13 @@ export class DropdownComponent
         //change the keys of type number to string so that dropdown can work
         if (typeof this.element.fValue == 'number') {
           this.dropdownValue = this.element.fValue + '';
-        } else {
+        } else if(typeof this.element.fValue == 'object' && !Array.isArray(this.element.fValue) && this.element.fType == 7) {
+          if(this.element.fValue._id){
+            this.dropdownValue = this.element.fValue._id;
+          }
+        }else if(this.element.fValue == '--'){
+          this.dropdownValue = '';
+        }else{
           this.dropdownValue = this.element.fValue;
         }
       } else if (this.element.fType == 8) {
@@ -888,11 +905,13 @@ export class DropdownComponent
       totalCount: this.totalCount,
       key: this.element.key,
     };
-    if (!this.magicModeEnabled) {
+    if (!this.magicModeEnabled || this.inMagicModal) {
       // element['collection'] = this.collection;
       const openDialog = this.dialog.open(SeeMoreModalComponent, {
+        // height: '75vh',
+        // width: '60vw',
         height: '75vh',
-        width: '60vw',
+        width: '75vw',
         data: data,
       });
 
@@ -1037,9 +1056,10 @@ export class DropdownComponent
         Array.isArray(this.element.valueOptions)
       ) {
         options = this.element.valueOptions;
-      }
+      }     
+      
       return options.filter(
-        (opt: any) => !selectedKeys.includes(String(opt[this.keyToMap])),
+        (opt: any) => !selectedKeys.includes((opt[this.keyToMap])),
       );
     } //for boolean
     else if (

@@ -66,6 +66,7 @@ import ViewMapInterface, {
 
 import { Socket } from 'socket.io-client';
 import { UNAUTHORIZED } from 'src/app/utilities/constants/statusCode';
+import { ChangePasswordModalComponent } from 'src/app/shared/atomicComponents/change-password-modal/change-password-modal.component';
 
 @Component({
   selector: 'app-detail-view',
@@ -545,6 +546,9 @@ export class DetailViewComponent implements OnInit, OnDestroy {
             break;
           case 'globalFetch':
             this.globalFetch(element);
+            break;
+          case 'changePassword':
+            this.changePassword(element);
             break;
         }
       }
@@ -1884,7 +1888,11 @@ export class DetailViewComponent implements OnInit, OnDestroy {
       });
     }
   }
-
+  changePassword(element:FieldInterface){
+    console.log("change password called in detail view");
+    const changePasswordDialog=this.dialog.open(ChangePasswordModalComponent, {height: '29vh', width: '24vw'})
+    
+  }
   globalFetch(element: FieldInterface) {
     // this.getViewMap();
     this.isBodyLoading = true;
@@ -1960,7 +1968,7 @@ export class DetailViewComponent implements OnInit, OnDestroy {
       const userCredentials = this.commonService.getUserCredentials();
 
       differingValue['_id'] = this.resourceId;
-      let updateData = {
+      let updateData:any = {
         orgs_id: userCredentials.orgId,
         users_id: userCredentials.userId,
         roles_id: userCredentials.roleId,
@@ -1971,6 +1979,8 @@ export class DetailViewComponent implements OnInit, OnDestroy {
         action: 1,
         // query: [['_id', 'in', [this.resourceId]]],
       };
+
+      if(this.collection == 'workflows') delete updateData['typeId']
       if (this.viewMapId) updateData.viewMapId.push(this.viewMapId);
 
       console.log('updated data in global save', updateData);

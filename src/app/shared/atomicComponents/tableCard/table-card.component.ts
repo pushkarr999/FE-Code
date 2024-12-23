@@ -77,6 +77,7 @@ export class TableCardComponent {
   readAPIData: any = {};
   tablefValue: any;
   resourceType:string = '';
+  collectionId: string = ''
 
   constructor(
     private commonService: CommonService,
@@ -102,6 +103,10 @@ export class TableCardComponent {
     this.activatedRoute.queryParams.subscribe((params) => {
       if (params['resourceId'] != undefined) {
         this.resourceId = params['resourceId'];
+      }
+      
+      if(params['collectionId'] != undefined){
+        this.collectionId = params['collectionId']
       }
 
       if (this.router.url.includes('magic=true')) {
@@ -547,21 +552,7 @@ export class TableCardComponent {
     }
 
     //!CHANGE TO ALL TYPE 12 FIELDS
-    let navBarPolicy = this.commonService.getNavbarPolicy();
-    let typeId = '';
-    if (navBarPolicy) {
-      let bodyKeys = Object.keys(navBarPolicy['body']);
-      for (let key of bodyKeys) {
-        if (navBarPolicy['body'][key]) {
-          let dbConfig = navBarPolicy['body'][key].dbConfig;
-          let collectionType = dbConfig?.collectionType;
-
-          if (collectionType) {
-            typeId = this.resourceId;
-          }
-        }
-      }
-    }
+    let typeId = this.isCollectionOfType()
 
     
     const apiData:any = {
@@ -731,21 +722,21 @@ export class TableCardComponent {
           let updateData = [obj];
 
           //!CHANGE TO ALL TYPE 12 FIELDS
-          let navBarPolicy = this.commonService.getNavbarPolicy();
-          let typeId = '';
-          if (navBarPolicy) {
-            let bodyKeys = Object.keys(navBarPolicy['body']);
-            for (let key of bodyKeys) {
-              if (navBarPolicy['body'][key]) {
-                let dbConfig = navBarPolicy['body'][key].dbConfig;
-                let collectionType = dbConfig?.collectionType;
+          // let navBarPolicy = this.commonService.getNavbarPolicy();
+          let typeId = this.isCollectionOfType();
+          // if (navBarPolicy) {
+          //   let bodyKeys = Object.keys(navBarPolicy['body']);
+          //   for (let key of bodyKeys) {
+          //     if (navBarPolicy['body'][key]) {
+          //       let dbConfig = navBarPolicy['body'][key].dbConfig;
+          //       let collectionType = dbConfig?.collectionType;
 
-                if (collectionType) {
-                  typeId = this.resourceId;
-                }
-              }
-            }
-          }
+          //       if (this.collectionId && this.collectionId === key && collectionType) {
+          //         typeId = this.resourceId;
+          //       }
+          //     }
+          //   }
+          // }
 
           
           const userCredentials = this.commonService.getUserCredentials();
@@ -934,22 +925,22 @@ export class TableCardComponent {
           );
 
           //!CHANGE TO ALL TYPE 12 FIELDS
-          let navBarPolicy = this.commonService.getNavbarPolicy();
-          let typeId = '';
-          if (navBarPolicy) {
-            let bodyKeys = Object.keys(navBarPolicy['body']);
-            for (let key of bodyKeys) {
-              if (navBarPolicy['body'][key]) {
-                let dbConfig = navBarPolicy['body'][key].dbConfig;
-                let collectionType = dbConfig?.collectionType;
+          // let navBarPolicy = this.commonService.getNavbarPolicy();
+          let typeId = this.isCollectionOfType();
+          // if (navBarPolicy) {
+          //   let bodyKeys = Object.keys(navBarPolicy['body']);
+          //   for (let key of bodyKeys) {
+          //     if (navBarPolicy['body'][key]) {
+          //       let dbConfig = navBarPolicy['body'][key].dbConfig;
+          //       let collectionType = dbConfig?.collectionType;
 
-                if (collectionType) {
-                  typeId = this.resourceId;
-                }
-              }
-            }
-          }
-
+          //       if (this.collectionId && this.collectionId === key && collectionType) {
+          //         typeId = this.resourceId;
+          //       }
+          //     }
+          //   }
+          // }
+        
           const userCredentials = this.commonService.getUserCredentials();
           const data: any = {
             orgs_id: userCredentials.orgId,
@@ -1100,21 +1091,21 @@ export class TableCardComponent {
           obj[updateKey] = resultIds;
           let updateData = [obj];
           //!CHANGE TO ALL TYPE 12 FIELDS
-          let navBarPolicy = this.commonService.getNavbarPolicy();
-          let typeId = '';
-          if (navBarPolicy) {
-            let bodyKeys = Object.keys(navBarPolicy['body']);
-            for (let key of bodyKeys) {
-              if (navBarPolicy['body'][key]) {
-                let dbConfig = navBarPolicy['body'][key].dbConfig;
-                let collectionType = dbConfig?.collectionType;
+          // let navBarPolicy = this.commonService.getNavbarPolicy();
+          let typeId = this.isCollectionOfType();
+          // if (navBarPolicy) {
+          //   let bodyKeys = Object.keys(navBarPolicy['body']);
+          //   for (let key of bodyKeys) {
+          //     if (navBarPolicy['body'][key]) {
+          //       let dbConfig = navBarPolicy['body'][key].dbConfig;
+          //       let collectionType = dbConfig?.collectionType;
 
-                if (collectionType) {
-                  typeId = this.resourceId;
-                }
-              }
-            }
-          }
+          //       if (this.collectionId && this.collectionId === key && collectionType) {
+          //         typeId = this.resourceId;
+          //       }
+          //     }
+          //   }
+          // }
 
           const userCredentials = this.commonService.getUserCredentials();
           const data:any = {
@@ -1207,11 +1198,27 @@ export class TableCardComponent {
     // Compare keys and values between obj1 and obj2
     for (const key of keys1) {
       if (
-        !Array.isArray(obj1[key]) &&
+        !Array.isArray(obj1[key]) && typeof(obj1[key]) != 'object' &&
         obj1[key] !== obj2[key] &&
         obj1[key] != '--'
       ) {
         differences[key] = obj1[key]; // Value is different, add to differences
+      }else if (
+        !Array.isArray(obj1[key]) && typeof(obj1[key]) == 'object' &&
+        obj1[key] != '--'
+      ) {
+        let id1='';
+        let id2=''
+        if(obj1[key] && obj1[key]._id){
+          id1 = obj1[key]._id
+        }
+        if(obj2[key] && obj2[key]._id){
+          id2 = obj2[key]._id
+        }
+
+        if(id1 != id2){
+          differences[key] = obj1[key]; // Value is different, add to differences
+        }
       } else if (Array.isArray(obj1[key])) {
         if (obj2[key] == null) {
           obj2[key] = [];
@@ -1242,15 +1249,25 @@ export class TableCardComponent {
 
     let differingObjects: any = [];
 
-    console.log('This is the tableFValue', fValue, this.tablefValue);
+    
+    if(this.tablefValue == null){
+      this.tablefValue = []
+    };
+    
+    this.parseValuesAsPerType(fValue);
+    this.parseValuesAsPerType(this.tablefValue);
 
+    console.log('This is the tableFValue', fValue, this.tablefValue);
     for (let key in fValue) {
       if (this.tablefValue.length >= key) {
-        delete this.tablefValue[key]['check'];
+
+        if(this.tablefValue[key]){
+          delete this.tablefValue[key]['check'];
+        }
         delete fValue[key]['check'];
         let unequalObjects = this.areObjectsEqual(
           fValue[key],
-          this.tablefValue[key],
+          this.tablefValue[key] || [],
         );
         console.log('These are unequal objects', unequalObjects);
 
@@ -1264,6 +1281,21 @@ export class TableCardComponent {
     this.onSubmit(differingObjects);
   }
 
+  //parses data as per type
+  parseValuesAsPerType(data:any){
+    let keys = Object.keys(this.gridstackPolicy['body']);
+    let childs = this.gridstackPolicy['body'][keys[0]].childs;
+    let childKeys = Object.keys(this.gridstackPolicy['body'][keys[0]].childs);
+    for(let key of childKeys){
+      let fType = childs[key]?.fType
+      let objKey = childs[key]?.key
+      if(fType == 7){
+        if(data[key] && typeof data[key] == 'object'){
+          data[key] = data[key]._id
+        }
+      }
+    }
+  }
   //this calls delete in aoo
   deleteRowsArrayOfObjects() {
     const deleteDialog = this.dialog.open(DeleteFilterModalComponent, {
@@ -1303,21 +1335,21 @@ export class TableCardComponent {
           let updateData = [obj];
 
           //!CHANGE TO ALL TYPE 12 FIELDS
-          let navBarPolicy = this.commonService.getNavbarPolicy();
-          let typeId = '';
-          if (navBarPolicy) {
-            let bodyKeys = Object.keys(navBarPolicy['body']);
-            for (let key of bodyKeys) {
-              if (navBarPolicy['body'][key]) {
-                let dbConfig = navBarPolicy['body'][key].dbConfig;
-                let collectionType = dbConfig?.collectionType;
+          // let navBarPolicy = this.commonService.getNavbarPolicy();
+          let typeId = this.isCollectionOfType();
+          // if (navBarPolicy) {
+          //   let bodyKeys = Object.keys(navBarPolicy['body']);
+          //   for (let key of bodyKeys) {
+          //     if (navBarPolicy['body'][key]) {
+          //       let dbConfig = navBarPolicy['body'][key].dbConfig;
+          //       let collectionType = dbConfig?.collectionType;
 
-                if (collectionType) {
-                  typeId = this.resourceId;
-                }
-              }
-            }
-          }
+          //       if (this.collectionId && this.collectionId === key && collectionType) {
+          //         typeId = this.resourceId;
+          //       }
+          //     }
+          //   }
+          // }
 
           
           const userCredentials = this.commonService.getUserCredentials();
@@ -1832,22 +1864,21 @@ export class TableCardComponent {
       updateData[0]['_id'] = this.resourceId;
     }
 
-    //!CHANGE TO ALL TYPE 12 FIELDS
-    let navBarPolicy = this.commonService.getNavbarPolicy();
-    let typeId = '';
-    if (navBarPolicy) {
-      let bodyKeys = Object.keys(navBarPolicy['body']);
-      for (let key of bodyKeys) {
-        if (navBarPolicy['body'][key]) {
-          let dbConfig = navBarPolicy['body'][key].dbConfig;
-          let collectionType = dbConfig?.collectionType;
-
-          if (collectionType) {
-            typeId = this.resourceId;
-          }
-        }
-      }
-    }
+    // !CHANGE TO ALL TYPE 12 FIELDS
+    // let navBarPolicy = this.commonService.getNavbarPolicy();
+    let typeId = this.isCollectionOfType();
+    // if (navBarPolicy) {
+    //   let bodyKeys = Object.keys(navBarPolicy['body']);
+    //   for (let key of bodyKeys) {
+    //     if (navBarPolicy['body'][key]) {
+    //       let dbConfig = navBarPolicy['body'][key].dbConfig;
+    //       let collectionType = dbConfig?.collectionType;
+    //       if (this.collectionId && this.collectionId === key && collectionType) {
+    //         typeId = this.resourceId;
+    //       }
+    //     }
+    //   }
+    // }
 
     
     const data:any = {
@@ -1860,9 +1891,10 @@ export class TableCardComponent {
       data: updateData,
       collection: this.element.dbConfig?.source,
     };
+    console.log("Table card component typeId ", typeId, " source ", this.element.dbConfig?.source)
     if (typeId.length > 0 && this.element.dbConfig?.source != 'workflows') {
       let resourceType = this.commonService.getResourceType();
-
+      console.log("Table card component resourceType ", resourceType)
       if(resourceType && resourceType.length > 0){
         data['typeId'] = resourceType;
       }
@@ -1897,6 +1929,8 @@ export class TableCardComponent {
               });
             }
           });
+
+          this.tablefValue = structuredClone(value)
         }
 
         this.tableCardLoading = false;
@@ -1971,4 +2005,24 @@ export class TableCardComponent {
     // If no match is found
     return false;
   }
+  
+  isCollectionOfType(){
+    let navBarPolicy = this.commonService.getNavbarPolicy();
+    let typeId = '';
+    if (navBarPolicy) {
+      let bodyKeys = Object.keys(navBarPolicy['body']);
+      for (let key of bodyKeys) {
+        if (navBarPolicy['body'][key]) {
+          let dbConfig = navBarPolicy['body'][key].dbConfig;
+          let collectionType = dbConfig?.collectionType;
+
+          if (this.collectionId && this.collectionId === key && collectionType) {
+            typeId = this.resourceId;
+          }
+        }
+      }
+    }
+    return typeId
+  }
 }
+

@@ -336,6 +336,8 @@ export class FilterComponent {
   options: { name: string; key: string }[] = []; // Options for the dropdown
   firstElement!: any;
   resizeTimeout!: ReturnType<typeof setTimeout>;
+viewMapFetched!: boolean;
+
   enterPressedInFocus(event: any[], trigger: any) {
     console.log('Enter pressed in focus', event, this.filterInput);
     trigger.closeMenu();
@@ -560,7 +562,7 @@ export class FilterComponent {
           this.tabId = params['tabId'];
 
           this.commonService.setNavigationKey(this.tabId);
-          if (this.isMagicModeEnabled && this.route.url.includes('search'))
+          if (this.isMagicModeEnabled && this.route.url.includes('search')&& !this.viewMapFetched )
             this.getViewMap('');
         }
 
@@ -850,7 +852,7 @@ export class FilterComponent {
         console.log('...getViewMap result');
 
         console.log('!! response from read', result);
-
+        this.viewMapFetched=true
         this.completeViewMap = result.result.viewmaps[0];
         this.viewMap = result.result.viewmaps[0].view;
         // this.sourceCollection = result.result.data.source;

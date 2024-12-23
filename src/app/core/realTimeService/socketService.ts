@@ -33,7 +33,7 @@ export class SocketService {
     // console.log('$Socket CONNECTING  ', nameSpace, roomId);
     if (this.nameSpaceConnected != nameSpace) {
       if (this.socket) this.socket.disconnect();
-      this.socket = io('https://uatworkflow.eazyiot.in/', {
+      this.socket = io('https://uatworkflow.eazyiot.in', {
         transports: ['websocket'], // Only allow WebSocket transport
         upgrade: false, // Disable upgrading from polling to WebSocket
       });

@@ -736,6 +736,7 @@ export class ContainerComponent {
 
         let objectKeys = Object.keys(changedItems);
         objectKeys.forEach((gridId: string) => {
+          console.log('$gridId ',gridId);
           this.changedItems[gridId] = {
             x: structuredClone(changedItems[gridId].x),
             y: structuredClone(changedItems[gridId].y),
@@ -2092,14 +2093,14 @@ export class ContainerComponent {
 
     this.backendService.updateAPI(fieldViewData).subscribe(
       (fieldViewResult: any) => {
-        this.snackBar.openFromComponent(
-          ToasterComponent,
-          showAPIStatus(
-            fieldViewResult.data || [{ isSuccess: true }],
-            fieldViewResult.message,
-            'Update',
-          ),
-        );
+        // this.snackBar.openFromComponent(
+        //   ToasterComponent,
+        //   showAPIStatus(
+        //     fieldViewResult.data || [{ isSuccess: true }],
+        //     fieldViewResult.message,
+        //     'Update',
+        //   ),
+        // );
         this.commonService.changePage(0);
       },
       (error: any) => {

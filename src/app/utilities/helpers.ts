@@ -1873,6 +1873,7 @@ export function findObjectByKey(data: any, searchKey: string) {
 }
 
 export function showAPIStatus(data: any, result: string, api?: string): any {
+  // console.log('$SHOWAPISTATUS', data,result,api);
   let msg: any = {
     duration: 5000,
     horizontalPosition: 'start',
@@ -1940,7 +1941,12 @@ export function showAPIStatus(data: any, result: string, api?: string): any {
       api == 'sendMail'
     ) {
       msg.data.title = 'Error';
-    } else {
+      
+    }else if(api=='passwordError'){
+      msg.title="Password doesn't satisfy conditions"
+      msg.data.message="- Minimum 6 and Maximum 12 Characters \n- Contains 1 uppercase and 1 lowercase letter \n- Contains 1 number \n- Contains 1 special character"
+    } 
+    else {
       if (api) {
         msg.data.title = `Failed to ${api} data`;
       } else {
@@ -3495,7 +3501,7 @@ export function applyAffectedv2(
   commonService?: CommonService,
 ) {
   const aff = data.field;
-
+  const commonservice = new CommonService()
   if (!!aff && !!aff.ref_id && !!aff.action) {
     // const affectee = field.affectee as Array<{
     //   ref_id: string;
@@ -3514,14 +3520,16 @@ export function applyAffectedv2(
           let reCalculate = false;
           const dependentFields = aff.dependentFields;
           if (dependentFields.length != 0) {
-            const [dependentFieldData, dependentField] =
+            let [dependentFieldData, dependentField] =
               getDependentFieldDataByFieldView(policy, dependentFields);
-
-            const exprReturn = evaluateFunction(
-              aff.expr,
-              dependentFieldData,
-              dependentField,
-            );
+              const userCredentials=commonservice?.getUserCredentials()
+              // console.log("Logging the visibility data",typeof dependentFieldData)
+              if(dependentFieldData) {dependentFieldData={...dependentFieldData,userCredentials:userCredentials}}
+              const exprReturn = evaluateFunction(
+                aff.expr,
+                dependentFieldData,
+                dependentField,
+              );
             for (let expr in exprReturn) {
               if (!fieldDef.access_view) {
                 if (expr === 'edit.isEditable') delete exprReturn[expr];
@@ -3532,9 +3540,10 @@ export function applyAffectedv2(
               }
               if (expr === 'visible.isVisible') reCalculate = true;
             }
-
+            console.log("fieldDef", fieldDef, exprReturn);
+            
             if (
-              Object.keys(exprReturn).length != 0 &&
+              Object.keys(exprReturn||{}).length != 0 &&
               !checkReturnKeyAreValid(exprReturn)
             ) {
               const unflattenExprR = unflattenExprReturn(exprReturn);

@@ -94,6 +94,7 @@ export const VAL_REPRESENTATION: EnumInterface = {
   43: 'TIME_MENU',
   44: 'TABLE_CARD',
   45: 'FORM_HEADER',
+  46: 'RELATED_TEXT'
 };
 export const VALREP_FOR_TYPE: any = {
   0: 19,
@@ -109,6 +110,7 @@ export const VALREP_FOR_TYPE: any = {
   7: 20,
   8: 39,
   5: 18,
+  16:39
 };
 
 export const REV_VAL_REPRESENTATION = {
@@ -151,6 +153,7 @@ export const REV_VAL_REPRESENTATION = {
   ICON_DROPDOWN: 36,
   MULTI_DROPDOWN: 39,
   FORM_HEADER: 45,
+  RELATED_TEXT:46
 };
 
 export const VALUE_TYPE_ENUM: EnumInterface = {
@@ -1742,7 +1745,7 @@ export const DEFAULT_VALREPS_FOR_TABLE: any = {
   },
   4: {
     edit: 20,
-    read: 0,
+    read: 46,
   },
   5: {
     edit: 18,
@@ -1754,15 +1757,15 @@ export const DEFAULT_VALREPS_FOR_TABLE: any = {
   },
   7: {
     edit: 20,
-    read: 0,
+    read: 46,
   },
   8: {
     edit: 39,
-    read: 39,
+    read: 46,
   },
   16: {
     edit: 39,
-    read: 39,
+    read: 46,
   },
   17: {
     edit: 16,

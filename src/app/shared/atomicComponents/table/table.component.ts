@@ -3070,4 +3070,28 @@ export class TableComponent implements OnChanges, AfterViewInit {
     this.selectAllCheckBox = value;
     // this.selectAllToGroupby = value;
   }
+
+  getDropdownValues(value:any, column:any){
+    if(value != null){
+      if(column.fType == 7){
+        if(typeof value == 'object' && !Array.isArray(value)){
+          return value._id;
+        }else{
+          return value;
+        }
+      }else if(column.fType == 8){
+        if(typeof value == 'object' && Array.isArray(value)){
+          let returnValue:any = []
+          value.forEach((val:any) => {
+            returnValue.push(val._id)
+          })
+          return returnValue;
+        }else{
+          return value;
+        }
+      }else{
+        return value;
+      }
+    }
+  }
 }

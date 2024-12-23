@@ -31,6 +31,7 @@ import {
   VIEW_URL_ENUM,
 } from 'src/app/utilities/constants/constants';
 import { Subscription } from 'rxjs';
+import { ChangeOrgModalComponent } from 'src/app/shared/atomicComponents/change-org-modal/change-org-modal.component';
 
 @Component({
   selector: 'app-main',
@@ -1300,11 +1301,21 @@ export class MainComponent {
           case 'closeMagic':
             this.closeMagicMode();
             break;
+          case 'changeOrgModal':
+            this.changeOrgModal();
+            break;
         }
       }
     }
   }
-
+  changeOrgModal(){
+    console.log("Change Org initialized")
+     this.dialog.open(ChangeOrgModalComponent, {
+      height: '75vh',
+      width: '60vw',
+      
+    })
+  }
   openMagicMode() {
     if (!this.magicModeEnabled) {
       this.developerModeEnabled = false;
@@ -1376,6 +1387,7 @@ export class MainComponent {
           queryParams: {
             magic: null,
             developer: null,
+            typeId: null,
           },
           queryParamsHandling: 'merge',
           // preserve the existing query params in the route

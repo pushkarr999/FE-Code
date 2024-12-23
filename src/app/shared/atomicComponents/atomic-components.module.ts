@@ -75,6 +75,10 @@ import { FocusedSearchComponent } from './focused-search/focused-search.componen
 import { MatMenuModule } from '@angular/material/menu';
 import { SearchSeeMoreComponent } from './search-see-more/search-see-more.component';
 import { NewFieldModalComponent } from './new-field-modal/new-field-modal.component';
+import { ChangePasswordModalComponent } from './change-password-modal/change-password-modal.component';
+import { ChangeOrgModalComponent } from './change-org-modal/change-org-modal.component';
+import { AuthModule } from 'src/app/core/modules/auth/auth.module';
+// import { ChooseOrgComponent } from 'src/app/core/modules/auth/choose-org/choose-org.component';
 // import { NewFieldModalComponent } from './new-field-modal/new-field-modal.component';
 // import { NgxDaterangepickerMd } from 'ngx-daterangepicker-material';
 
@@ -140,7 +144,10 @@ import { NewFieldModalComponent } from './new-field-modal/new-field-modal.compon
     TableCardComponent,
     FocusedSearchComponent,
     SearchSeeMoreComponent,
+    ChangePasswordModalComponent,
+    ChangeOrgModalComponent,
     // NewFieldModalComponent,
+    // ChooseOrgComponent
     // NewFieldModalComponent,
   ],
   imports: [
@@ -158,6 +165,7 @@ import { NewFieldModalComponent } from './new-field-modal/new-field-modal.compon
     ColorPickerModule,
     ClipboardModule,
     NgxDaterangepickerMd.forRoot(),
+    AuthModule
   ],
   schemas: [CUSTOM_ELEMENTS_SCHEMA],
   exports: [

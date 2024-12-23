@@ -35,6 +35,7 @@ import ViewMapInterface from 'src/app/utilities/interfaces/viewMap.interface';
   styleUrls: ['./magic-modal.component.scss'],
 })
 export class MagicModalComponent {
+  modalTitle :string=''
   collectionId!: string;
   resourceId!: string;
   collection!: string;
@@ -140,7 +141,6 @@ export class MagicModalComponent {
       '--button-background-color': '#EAF1F8',
       '--button-hover-color': '#DEE2E6',
       '--button-click-color': '#CED4DA',
-      '--button-disabled-color': '#636363',
     },
     // theme: {
     //   'background-color': '#282B2E',
@@ -153,6 +153,7 @@ export class MagicModalComponent {
     visibility: 1,
     canEdit: false,
     stroke: false,
+    white: true,
     elementType: 11,
   };
 
@@ -174,7 +175,10 @@ export class MagicModalComponent {
 
   ngOnInit() {
     if (this.data) {
-      this.resourceId = this.data.field._id;
+      // this.resourceId = this.data.field._id;
+      this.resourceId=  this.data.currentTab === this.MAGIC_TAB['FIELDVIEWS']
+      ? this.data.field.fieldviews_id
+      : this.data.field._id;
     }
 
     this.commonService.getApplyAffectee().subscribe((data) => {
@@ -377,7 +381,12 @@ export class MagicModalComponent {
       3: 'fieldviews',
       4: 'fields',
     };
-
+    const tabAndTitleMapping: any = {
+      2: 'Viewmap',
+      3: 'Fieldview',
+      4: 'Field',
+    };
+    this.modalTitle=tabAndTitleMapping[this.data.currentTab]
     const modalFields = this.commonService.getNavbarFields();
 
     const collection = tabandModalMapping[this.data.currentTab];
@@ -391,13 +400,13 @@ export class MagicModalComponent {
       source: modalFields[tabandModalMapping[this.data.currentTab]],
       viewType: 2,
     };
-
     if (getViewMapFromToggle == undefined)
       data['resourceId'] =
-        this.data.currentTab === this.MAGIC_TAB['FIELDVIEWS']
-          ? this.data.field.fieldviews_id
-          : this.data.field._id;
-
+    this.data.currentTab === this.MAGIC_TAB['FIELDVIEWS']
+    ? this.data.field.fieldviews_id
+    : this.data.field._id;
+    
+    console.log('$magicModalData',this.data);
     this.commonService.setMagicModalData({
       collection: collection,
       resourceId: data['resourceId'],
@@ -569,7 +578,7 @@ export class MagicModalComponent {
       // }
 
       this.genericViewMapId = completeViewMap._id;
-      this.commonService.setCompleteViewMap(completeViewMap);
+      // this.commonService.setCompleteViewMap(completeViewMap);
       this.genericViewMap = structuredClone(completeViewMap.view);
       this.commonService.setViewDetails(
         this.genericViewMap,

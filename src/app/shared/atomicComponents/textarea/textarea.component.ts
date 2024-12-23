@@ -101,7 +101,9 @@ export class TextareaComponent implements ControlValueAccessor {
     }
   }
   openCodeEditor() {
+    console.log('$openCodeEditor');
     if (this.magicModeEnabled && !this.inMagicModal) {
+
       this.dialogRef = this.dialog.open(PopupComponent, {
         height: '55rem', // 55rem
         width: '35rem', // 35rem
@@ -122,6 +124,7 @@ export class TextareaComponent implements ControlValueAccessor {
             right: '1.5rem',
           },
           modalPolicy: this.codeModalPolicy,
+          inMagicModal:this.inMagicModal
           // toBeUpdated: this.selectedElement['1240.theme'],
         },
       });
@@ -179,6 +182,8 @@ export class TextareaComponent implements ControlValueAccessor {
           '--body-regular': '#326EE9',
         },
         modalPolicy: this.codeModalPolicy,
+        inMagicModal:this.inMagicModal
+
         // toBeUpdated: this.selectedElement['1240.theme'],
       },
     });
@@ -215,6 +220,7 @@ export class TextareaComponent implements ControlValueAccessor {
     }
     if (this.selectedElement.key !== undefined) {
       const expr = 'expr';
+      console.log('$selectedELelement ',this.selectedElement.key);
       const regexForExpr = new RegExp(`^${expr}.*(default|user)$`);
       if (/^expr\.(user|default)$/.test(this.selectedElement.key)) {
         this.isExpression = true;
@@ -237,7 +243,7 @@ export class TextareaComponent implements ControlValueAccessor {
         this.isObject = false;
       }
       //!THIS IS VERY WRONG
-      else if (/^(view|access)$/.test(this.selectedElement.key)) {
+      else if (/^(view|access|magicModalview)$/.test(this.selectedElement.key)) {
         this.isObject = true;
         this.isCss = false;
         this.isExpression = false;
@@ -508,6 +514,8 @@ export class TextareaComponent implements ControlValueAccessor {
               '--body-regular': '#326EE9',
             },
             modalPolicy: this.codeModalPolicy,
+        inMagicModal:this.inMagicModal
+
             // toBeUpdated: this.selectedElement['1240.theme'],
           },
         });
@@ -588,6 +596,7 @@ export class TextareaComponent implements ControlValueAccessor {
           right: '1.5rem',
         },
         modalPolicy: this.codeModalPolicy,
+        inMagicModal:this.inMagicModal
         // toBeUpdated: this.selectedElement['1240.theme'],
       },
     });

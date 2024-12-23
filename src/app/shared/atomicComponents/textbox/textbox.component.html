@@ -1,6 +1,7 @@
 <div class="textboxContainer" [customStyle]="element">
   <div
-    class="labelAndIcon"
+  [ngClass]="isChangePassModal? 'labelAndIconCPM':'labelAndIcon'"
+    
     *ngIf="
       element &&
       ((element[1240] &&

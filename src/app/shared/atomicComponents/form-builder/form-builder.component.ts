@@ -1503,14 +1503,14 @@ export class FormBuilderComponent implements OnInit, OnChanges {
             //console.log('!! response from updateAPI', fieldViewResult);
 
             if (!this.dialogFieldDropped) {
-              this.snackBar.openFromComponent(
-                ToasterComponent,
-                showAPIStatus(
-                  fieldViewResult.data || [{ isSuccess: true }],
-                  fieldViewResult.message,
-                  'update',
-                ),
-              );
+              // this.snackBar.openFromComponent(
+              //   ToasterComponent,
+              //   showAPIStatus(
+              //     fieldViewResult.data || [{ isSuccess: true }],
+              //     fieldViewResult.message,
+              //     'update',
+              //   ),
+              // );
             }
 
             if (
@@ -1765,10 +1765,10 @@ export class FormBuilderComponent implements OnInit, OnChanges {
       (result: any) => {
         //console.log('!! response from write', result);
         this.createFieldViews(fieldViews, result.data[0].data);
-        this.snackBar.openFromComponent(
-          ToasterComponent,
-          showAPIStatus(result.data, result.message, 'Create'),
-        );
+        // this.snackBar.openFromComponent(
+        //   ToasterComponent,
+        //   showAPIStatus(result.data, result.message, 'Create'),
+        // );
       },
       (error) => {
         //console.log('!! error from write', error);
@@ -1839,10 +1839,10 @@ export class FormBuilderComponent implements OnInit, OnChanges {
           result.data[0].data,
           'existingField',
         );
-        this.snackBar.openFromComponent(
-          ToasterComponent,
-          showAPIStatus(result.data, result.message, 'Create'),
-        );
+        // this.snackBar.openFromComponent(
+        //   ToasterComponent,
+        //   showAPIStatus(result.data, result.message, 'Create'),
+        // );
       },
       (error) => {
         //console.log('!! error from write', error);
@@ -1885,14 +1885,14 @@ export class FormBuilderComponent implements OnInit, OnChanges {
         };
 
         this.insertInViewMap(viewMapObj, field, result.data[0].data);
-        this.snackBar.openFromComponent(
-          ToasterComponent,
-          showAPIStatus(
-            result.data || [{ isSuccess: true }],
-            result.message,
-            'create',
-          ),
-        );
+        // this.snackBar.openFromComponent(
+        //   ToasterComponent,
+        //   showAPIStatus(
+        //     result.data || [{ isSuccess: true }],
+        //     result.message,
+        //     'create',
+        //   ),
+        // );
       },
       (error) => {
         //console.log('!! error from write', error);
@@ -1906,7 +1906,7 @@ export class FormBuilderComponent implements OnInit, OnChanges {
   }
 
   // This updates viewMap on drag and drop of new fields
-  insertInViewMap(
+    insertInViewMap(
     obj: any,
     field: FieldInterface,
     fieldView: FieldInterface,

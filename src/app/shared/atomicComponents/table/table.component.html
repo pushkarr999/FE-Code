@@ -144,6 +144,21 @@
                           </div>
                         </ng-container>
 
+                        <ng-container *ngIf="
+                            column.value.key !== undefined &&
+                            column.value['1240'].valRepresentation !==
+                              undefined &&
+                            VAL_REPRESENTATION[
+                              column.value['1240'].valRepresentation
+                            ] === 'RELATED_TEXT'
+                          ">
+                          <app-label-text
+                          [item]="column.value"
+                          [element]="column.value"
+                          [tableInput]="row[column?.value?.key || '_id']"
+                        ></app-label-text>
+                        </ng-container>
+
                         <div *ngIf="
                             column.value['1240'].valRepresentation !==
                               undefined &&
@@ -188,7 +203,9 @@
                           }">
                           <app-dropdown [magicModeEnabled]="magicModeEnabled" [element]="column.value"
                             (valueChange)="setProperty($event, j)"
-                            [tableInput]="row[column?.value?.key || '_id']"></app-dropdown>
+                            [tableInput]="
+                            getDropdownValues(row[column?.value?.key || '_id'],column.value)
+                          " [valueOptions]="row[column?.value?.key || '_id']"></app-dropdown>
                         </div>
 
                         <div *ngIf="
@@ -334,22 +351,23 @@
           [totalColumns]="totalColumnsInTable" [selectAllFromTable]="selectAllToGroupby"
           (listCheckboxEvent)="handleAllSelectFromGroup($any($event))"></app-table-group-by>
       </div>
-
-      <div class="tableSelect" *ngIf="magicModeEnabled && !isInsideTableCard">
-        <!-- <mat-icon
-      class="listViewSelect"
-      (click)="openTableProperties(element)"
-      (click)="selectItemTable(element._id, $event)"
-      [svgIcon]="'select'"
-    ></mat-icon> -->
-        <mat-icon [svgIcon]="hamburger.fValue" class="listViewSelect buttonState" (menuOpened)="opened()"
-          [customStyle]="hamburger" [matMenuTriggerFor]="hamburgerMenu"></mat-icon>
-        <mat-icon *ngIf="magicModeEnabled" class="iconStyle buttonState" [svgIcon]="'select'"
-          (click)="selectItemTable(element._id || '', $event)"
-          [ngStyle]="{ 'background-color': tableSelected ? '#e9ecef' : '' }" [customStyle]="selectIcon"></mat-icon>
-      </div>
+      
     </div>
-
+  </div>
+    <div class="tableSelect" *ngIf="magicModeEnabled && !isInsideTableCard">
+      <!-- <mat-icon
+    class="listViewSelect"
+    (click)="openTableProperties(element)"
+    (click)="selectItemTable(element._id, $event)"
+    [svgIcon]="'select'"
+  ></mat-icon> -->
+      <mat-icon [svgIcon]="hamburger.fValue" class="listViewSelect buttonState" (menuOpened)="opened()"
+        [customStyle]="hamburger" [matMenuTriggerFor]="hamburgerMenu"></mat-icon>
+      <mat-icon *ngIf="magicModeEnabled" class="iconStyle buttonState" [svgIcon]="'select'"
+        (click)="selectItemTable(element._id || '', $event)"
+        [ngStyle]="{ 'background-color': tableSelected ? '#e9ecef' : '' }" [customStyle]="selectIcon"></mat-icon>
+    </div>
+  </div>
     <mat-menu class="hamburgerMenu" #hamburgerMenu="matMenu" (closed)="close()">
       <div class="hamburgerOptions grid-stack editable" id="hamburger" *ngIf="sfgData.sfg_type == 'list'">
         <ng-container *ngFor="let column of columns | keyvalue: compareFn; let i = index">

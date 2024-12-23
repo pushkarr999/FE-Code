@@ -3118,9 +3118,9 @@ export class UiBuilderComponent {
         key: data.key,
         _id: data._id,
         field_id: data._id,
-        'relation.source': data?.['relation.source']?.key,
+        'relation.source': data?.['relation.source']?.['_id']
       };
-
+      console.log("data in relation source",data)
       this.onEmptyCell(item, layout, '15', 'existingField');
       // this.onEmptyCellTable(item, layout);
       // this.fieldDropped = true;

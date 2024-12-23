@@ -37,6 +37,7 @@ export class TextboxComponent implements ControlValueAccessor {
   @Input() tableInput!: any;
   @Input() inMagicModal: boolean = false;
   @Output() valueChange = new EventEmitter<any>();
+  @Input() isChangePassModal: boolean = false;
 
   @ViewChild('labelContent') labelContent!: ElementRef;
   tooltipText: any = '';
@@ -72,7 +73,11 @@ export class TextboxComponent implements ControlValueAccessor {
 
   ngOnChanges(change: SimpleChanges) {
     if (change['tableInput'] != undefined) {
-      this.element.fValue = structuredClone(this.tableInput);
+      if(this.tableInput == '--'){
+        this.element.fValue = null
+      }else{
+        this.element.fValue = structuredClone(this.tableInput);
+      }
     }
   }
 
