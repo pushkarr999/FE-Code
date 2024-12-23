@@ -97,6 +97,7 @@
     line-height: 130%;
     font-size: 12px;
     font-family: var(--magic-font-family);
+    caret-color: #ADB5BD;
   }
   ::ng-deep ::placeholder {
     color: #adb5bd !important;
@@ -108,4 +109,28 @@
   .mat-mdc-text-field-wrapper .mat-mdc-form-field-input-control {
     margin-top: 2px;
   }
+
+  .shortHeight{
+    ::ng-deep .mat-mdc-text-field-wrapper {
+      // height: inherit;
+      height: 16px !important;
+    }
+    ::ng-deep .mdc-text-field--outlined .mdc-text-field__input {
+      color: #e3e6e8 !important;
+      line-height: 130%;
+      font-size: 8px;
+      font-family: var(--magic-font-family);
+      height: 10px !important;
+    }
+  }
+  .error{
+    ::ng-deep .mdc-text-field--outlined {
+      --mdc-outlined-text-field-focus-outline-color: #F36565 !important;
+      --mdc-outlined-text-field-outline-color: #F36565 !important;
+      --mdc-outlined-text-field-hover-outline-color: #F36565 !important;
+      // --mdc-outlined-text-field-disabled-outline-color: #63666a;
+      // background-color: var(--magic-textbox-background-color);
+    }
+  }
+
 }

@@ -117,6 +117,7 @@ export class FormBuilderComponent implements OnInit, OnChanges {
   magicModeEnabled: boolean = false; // whether magic mode is enabled
   resultDate!: any;
 
+  droppedFieldView:any; //dropped field view for change event
   developerMode: boolean = false;
   formTheme: any = {
     key: 'icon123',
@@ -505,7 +506,7 @@ export class FormBuilderComponent implements OnInit, OnChanges {
     this.widgetDragStopSubscription = this.commonService
       .getWidgetDragStop()
       .subscribe((obj: any) => {
-        this.dialogFieldDropped = false;
+        this.dialogFieldDropped = true;
         //console.log('Cleared event handlers get drag stop', this.eventHandlers);
         let element: any = document.getElementById(this.element.key || '');
         if (element) {
@@ -759,7 +760,7 @@ export class FormBuilderComponent implements OnInit, OnChanges {
                         this.commonService.setCompleteViewMap(
                           result.data[0].data,
                         );
-                        this.grid.removeWidget(widget);
+                        this.grid.removeWidget(widget,false,true);
                         if (element._id == objectKeys[objectKeys.length - 1]) {
                           if (this.element._id)
                             this.commonService.setHandleFormDelete(
@@ -1011,7 +1012,9 @@ export class FormBuilderComponent implements OnInit, OnChanges {
 
       this.grid.on('change', (event: Event, items: GridStackNode[]) => {
         let changedItems: any = {};
-        console.log('Form Field Has changed onces', event, items,structuredClone(this.formFieldChangeDueToIncorrectDrop),structuredClone(this.dialogFieldDropped));
+        console.log('Form Field Has changed onces',!this.formFieldChangeDueToIncorrectDrop&& !this.dialogFieldDropped,
+          structuredClone(this.formFieldChangeDueToIncorrectDrop),
+          structuredClone(this.dialogFieldDropped));
         items?.forEach((item: GridStackNode) => {
           //console.log('This is change', item);
 
@@ -1165,10 +1168,7 @@ export class FormBuilderComponent implements OnInit, OnChanges {
                 //for existing field drop
                 this.onEmptyCellForm(item, layout, id, type || 0);
               }
-              else{
-              this.dialogFieldDropped = true
-              console.log('Form Field Has changed onces dialog',structuredClone(this.dialogFieldDropped));
-              
+              else{              
               this.openNewFieldDialog(item, layout, id, type || 0)
               }
 
@@ -1540,6 +1540,7 @@ export class FormBuilderComponent implements OnInit, OnChanges {
       let changedData: any = [];
       console.log('[CHANGE] these are the changed items', changedKeys);
 
+      this.droppedFieldView = {}
       changedKeys.forEach((key: string, ind: number) => {
         if (this.gridsterPolicy[key] !== undefined) {
           let fields: FieldInterface = {};
@@ -1640,10 +1641,12 @@ export class FormBuilderComponent implements OnInit, OnChanges {
     let formElement = document.getElementById(this.element.key + 'form');
     this.renderer.removeStyle(formElement, 'border');
 
+    console.log('fields in valoptions',fields)
+
     const dialogRef = this.dialog.open(ValOptionsComponent, {
       height: '41.34rem',
       width: '20rem',
-      data: { action },
+      data: { action, valueType: fields.valueType, },
     });
 
     dialogRef.afterClosed().subscribe((result) => {
@@ -1674,7 +1677,7 @@ export class FormBuilderComponent implements OnInit, OnChanges {
           //console.log(valOptions, 'The valoptions dialog was closed');
           fields = { ...fields, valueOptions: valOptions };
 
-          this.formFieldChanged(this.changedItems, fieldViews);
+          // this.formFieldChanged(this.changedItems, fieldViews);
           this.createFields(fields, fieldViews);
         }
       }
@@ -1767,7 +1770,7 @@ export class FormBuilderComponent implements OnInit, OnChanges {
         }
         console.log('helloooo', fields);
 
-        this.formFieldChanged(this.changedItems, fieldViews);
+        // this.formFieldChanged(this.changedItems, fieldViews);
         this.createFields(fields, fieldViews);
       }
     });
@@ -1775,11 +1778,6 @@ export class FormBuilderComponent implements OnInit, OnChanges {
   }
 
   openNewFieldDialog(item: any, layout: any, id: string, type: number): void {
-    let modalheight:any;
-    // id=='6'||id=='7'||id=='8'||id=='9'?height = '248px': '320px'
-    // (id == '4' || id == '16')? '323px' : '248px'
-
-
     const openDialog = this.dialog.open(NewFieldModalComponent, {
       height: (id == '5' || id == '16') ? '323px' : '248px',
       width: '320px',
@@ -1822,17 +1820,14 @@ export class FormBuilderComponent implements OnInit, OnChanges {
         VISIBILITY_ENUM['LABEL_WITH_COLON_AND_VALUE'];
       //console.log(item, 'thisisitemman', id, fields, fieldViews, item.action);
 
-   
+      this.droppedFieldView = fieldViews;
 
       if (id == '5' || id == '16') {
-        this.dialogFieldDropped = true;
         this.openValOptionsDialog(fields, fieldViews, item.action);
         console.log('Type in onemptycellform', id, action, item.data);
       } else if (id == '6' || id == '7' || id == '8' || id == '9') {
-        this.dialogFieldDropped = true;
         this.openRelatedDialog(fields, fieldViews, id);
       } else {
-        this.dialogFieldDropped = false;
         this.createFields(fields, fieldViews);
       }
     } else if (
@@ -2083,6 +2078,9 @@ export class FormBuilderComponent implements OnInit, OnChanges {
     }
     this.backendService.updateAPI(data).subscribe(
       (result: any) => {
+
+        this.formFieldChanged(this.changedItems, this.droppedFieldView);
+
         //console.log('!! response from updateAPI', result);
         // this.commonService.setCompleteViewMap(result.data);
         this.commonService.setCommonViewMap(result.data);

@@ -104,10 +104,6 @@ export class NewFieldModalComponent implements OnInit, AfterViewInit {
       key: '8',
       label: 'Array of Float',
     },
-    {
-      key: '9',
-      label: 'Array of Object',
-    },
   ]
   headerContentField: FieldInterface = {
     name: 'Data Type',
@@ -128,10 +124,16 @@ export class NewFieldModalComponent implements OnInit, AfterViewInit {
 
 
   buttonId: string = '';
+  saveOrNext: boolean = false;
 
   ngOnInit(): void {
 
     this.buttonId = this.data?.id;
+
+    if(this.buttonId == '5' || this.buttonId == '16' || this.buttonId == '6' || 
+      this.buttonId == '7' || this.buttonId == '8' || this.buttonId == '9'){
+      this.saveOrNext = true;
+    } 
 
     if (this.buttonId === '5') {
       this.dataTypeField['valueOptions'] = this.selectValueOptions 

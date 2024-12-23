@@ -2362,7 +2362,7 @@ export class TableComponent implements OnChanges, AfterViewInit {
     const dialogRef = this.dialog.open(ValOptionsComponent, {
       height: '41.34rem',
       width: '20rem',
-      data: { action },
+      data: { action, valueType: fields.valueType },
     });
 
     dialogRef.afterClosed().subscribe((result) => {

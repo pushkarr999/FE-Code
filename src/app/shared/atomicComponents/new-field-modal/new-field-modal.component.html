@@ -49,8 +49,8 @@
           <app-magic-button
             (submitEmitter)="action()"
             [element]="{
-              name: 'Save',
-              fIcon: 'magicSave',
+              name: saveOrNext ? 'Next' : 'Save',
+              fIcon: saveOrNext ? 'next_button' : 'magicSave',
               canEdit: true,
               disabled: false,
               theme: {

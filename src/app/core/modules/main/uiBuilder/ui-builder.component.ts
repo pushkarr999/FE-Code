@@ -171,6 +171,7 @@ export class UiBuilderComponent {
   };
 
   breadcrumb!: BreadcrumbInterface[];
+  dialogFieldDropped!:boolean;
   isChangeEvent: boolean = false;
   private eventHandlers = new Map<
     HTMLElement,
@@ -330,6 +331,7 @@ export class UiBuilderComponent {
       .subscribe((obj: any) => {
         // console.log('DRAG START OF COLLECTION stopped drag');
         // this.modelWidgetDropped = false;
+        this.dialogFieldDropped = true;
         if (this.grid && this.grid.el)
           if (
             this.dynamicallyAddedStyle &&
@@ -356,10 +358,19 @@ export class UiBuilderComponent {
             element.removeEventListener('mouseleave', handlers.mouseleave);
           });
           this.isTabDragged = false;
-          (this.grid.opts.acceptWidgets =
-            this.gridstackOptions !== undefined
-              ? this.gridstackOptions.acceptWidgets
-              : false),
+
+          if(this.unitOptions != undefined){
+            (this.grid.opts.acceptWidgets =
+              this.unitOptions !== undefined
+                ? this.unitOptions.acceptWidgets
+                : false)
+          }
+          else{
+            (this.grid.opts.acceptWidgets =
+              this.gridstackOptions !== undefined
+                ? this.gridstackOptions.acceptWidgets
+                : false)
+          }
             // Clear the event handlers map
             this.eventHandlers.clear();
           console.log('Cleared event handlers');
@@ -369,6 +380,7 @@ export class UiBuilderComponent {
     this.widgetDragStartSubscription = this.commonService
       .getWidgetDragStart()
       .subscribe((obj: any) => {
+        this.dialogFieldDropped = true;
         let contentElement = obj.element.querySelector('.grid-stack-content');
         let id: string = contentElement
           ? contentElement.id.substring(0, 8)
@@ -540,6 +552,7 @@ export class UiBuilderComponent {
       //   filter((element: any) => element.parentGridKey === this.gridKey) // Filter based on the instance ID
       // )
       .subscribe((element: any) => {
+        this.dialogFieldDropped = false;
         console.log(
           '$widget deleted in uibuilder ',
           element.parentGridKey,
@@ -647,7 +660,8 @@ export class UiBuilderComponent {
                         );
                         // this.commonService.setUpdate(this.viewMap);
 
-                        this.grid.removeWidget(widget);
+                        this.isChangeEvent = true;
+                        this.grid.removeWidget(widget,true,true);
                         this.commonService.changePage(0);
                         // if (element._id == objectKeys[objectKeys.length - 1]) {
                         //   if (this.element._id)
@@ -1110,9 +1124,11 @@ export class UiBuilderComponent {
             changedItems[id] = node;
           });
           this.changedItems = { ...this.changedItems, ...changedItems };
-          console.log('Change has triggered', this.isChangeEvent);
+          console.log('Change has triggered', !this.uiFieldChangeDueToIncorrectDrop && !this.dialogFieldDropped &&
+            this.isChangeEvent &&
+            this.magicModeEnabled, !this.uiFieldChangeDueToIncorrectDrop, !this.dialogFieldDropped, this.isChangeEvent);
           if (
-            !this.uiFieldChangeDueToIncorrectDrop &&
+            !this.uiFieldChangeDueToIncorrectDrop && !this.dialogFieldDropped &&
             this.isChangeEvent &&
             this.magicModeEnabled
           ) {
@@ -1163,14 +1179,6 @@ export class UiBuilderComponent {
           //delete dropped widget
           let elementDelete: any = newWidget.el;
           this.grid.removeWidget(elementDelete, true, false);
-          console.log(
-            '...inside ui builder',
-            // structuredClone(this.gridsterPolicy),
-            this.gridKey,
-            previousWidget,
-            newWidget,
-          );
-
           // this.commonService.setWidgetDropped(previousWidget.el);
           let contentElement = previousWidget.el?.querySelector(
             '.grid-stack-content',
@@ -1191,19 +1199,6 @@ export class UiBuilderComponent {
           if (match && match[1]) {
             view = match[1];
           }
-
-          console.log(
-            'We need to add tab',
-            !!UI_BUILDER_FIELDS[dropId] &&
-              Array.isArray(UI_BUILDER_FIELDS[dropId]) &&
-              UI_BUILDER_FIELDS[dropId].includes(id) &&
-              view == 'detail',
-            view,
-            UI_BUILDER_FIELDS,
-            dropId,
-            id,
-          );
-
           // return;
           //for nav view
           if (fieldId && fieldVIewId && view == 'navbar') {
@@ -1221,15 +1216,7 @@ export class UiBuilderComponent {
               cols: 12,
               rows: 1,
             };
-            console.log(
-              'DROPPED ID OF NEWWIDGET',
-              fieldId,
-              fieldVIewId,
-              // this.gridKey,
-              policy,
-              field,
-              fieldView,
-            );
+
             // return;
             // ! DO THIS FOR ALL SCREEN SIZE
 
@@ -1321,11 +1308,13 @@ export class UiBuilderComponent {
         newClassStyles = ALLOWED_PLACEHOLDER;
         const styleElement = this.renderer.createElement('style');
         if (this.isGroupBy) {
+          this.dialogFieldDropped = false;
           this.uiFieldChangeDueToIncorrectDrop = false;
           newClassStyles = ALLOWED_PLACEHOLDER;
           styleElement.innerHTML = `.group > .${newClassName} { ${newClassStyles} }`;
         } else if (this.isFilter) {
           this.uiFieldChangeDueToIncorrectDrop = false;
+          this.dialogFieldDropped = false;
           newClassStyles = ALLOWED_PLACEHOLDER;
           styleElement.innerHTML = `.filter > .${newClassName} { ${newClassStyles} }`;
         } else {
@@ -1340,7 +1329,7 @@ export class UiBuilderComponent {
         this.commonService.setFilterAndGroupByGridKey(this.gridKey);
         if (!this.modelWidgetDropped) this.isChangeEvent = true;
 
-        this.commonService.setWidgetDragStart(event, item);
+        // this.commonService.setWidgetDragStart(event, item);
       });
       this.grid.on('drag', (event) => {
         console.log('Getting drag event ', event);
@@ -1369,7 +1358,7 @@ export class UiBuilderComponent {
               this.isChangeEvent = false;
           }
         }
-        this.commonService.setWidgetDragStop(event, item);
+        // this.commonService.setWidgetDragStop(event, item);
       });
     }
   }
@@ -1481,6 +1470,7 @@ export class UiBuilderComponent {
       };
       let key = previousWidget.el?.getAttribute('key') as string;
       let id = previousWidget.el?.getAttribute('field_id') as string;
+      this.dialogFieldDropped = false;
       this.createFieldViews(fieldViews, { _id: id, key: key });
     } else if (
       (data.length > 0 || item.key !== undefined) &&
@@ -1511,6 +1501,7 @@ export class UiBuilderComponent {
 
       openDialog.afterClosed().subscribe((result) => {
         console.log('afterclose of newfieldmodal',result)
+        this.dialogFieldDropped = false;
         if(result != null || result != undefined){
           // this.dialogFieldDropped = false
           let updatedItem = result.item;
@@ -1623,8 +1614,8 @@ export class UiBuilderComponent {
 
       openDialog.afterClosed().subscribe((result) => {
         console.log('afterclose of newfieldmodal',result)
+        this.dialogFieldDropped = false
         if(result != null || result != undefined){
-          // this.dialogFieldDropped = false
           // let updatedItem = result.item;
           // this.onEmptyCell(updatedItem, itemComponent, inputId, dropId);
           // this.onEmptyCell(updatedItem, layout, id, type)
@@ -2141,7 +2132,7 @@ export class UiBuilderComponent {
               this.gridsterPolicy = structuredClone(this.gridsterPolicy);
 
               //-----------------------------------------------
-              // this.uiChanged(this.changedItems)
+              this.uiChanged(this.changedItems)
 
               this.commonService.changePage(0);
 
@@ -3176,7 +3167,7 @@ export class UiBuilderComponent {
     this.backendService.updateAPI(data).subscribe(
       (result: any) => {
         console.log('!! response from updateAPI', result);
-
+        this.uiChanged(this.changedItems)
         this.listeningGridEvents = false;
         // this.initializeGridStack();
         this.commonService.changePage(0);

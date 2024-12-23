@@ -465,7 +465,9 @@ export class ContainerComponent {
                   this.backendService.updateAPI(viewMapToBeUpdated).subscribe(
                     (result) => {
                       console.log('!! response from updateAPI', result);
-                      this.grid.removeWidget(widget, true, false);
+                      // this.containerFieldChanged(this.changedItems);
+                      this.dialogFieldDropped = false;
+                      this.grid.removeWidget(widget, true, true);
                       this.commonService.setCompleteViewMap(
                         result.data[0].data,
                       );
@@ -506,6 +508,8 @@ export class ContainerComponent {
     this.widgetDragStartSubscription = this.commonService
       .getWidgetDragStart()
       .subscribe((obj: any) => {
+
+        this.dialogFieldDropped = true;
         let contentElement = obj.element.querySelector('.grid-stack-content');
         let id: string = contentElement
           ? contentElement.id.substring(0, 8)
@@ -593,6 +597,8 @@ export class ContainerComponent {
     this.widgetDragStopSubscription = this.commonService
       .getWidgetDragStop()
       .subscribe((obj: any) => {
+
+        this.dialogFieldDropped = true;
         if (
           this.dynamicallyAddedStyle &&
           this.dynamicallyAddedStyle.parentNode === this.grid.el
@@ -777,13 +783,14 @@ export class ContainerComponent {
 
       this.grid.on('change', (event: Event, items: GridStackNode[]) => {
         let changedItems: any = {};
+        console.log(
+          'This is changes new',
+          !this.containerFieldChangeDueToIncorrectDrop &&
+        !this.containerFieldChangeDueMagicModeToggle &&
+        !this.isTableCardDragged &&
+        !this.dialogFieldDropped, this.containerFieldChangeDueToIncorrectDrop,this.containerFieldChangeDueMagicModeToggle,this.isTableCardDragged,this.dialogFieldDropped
+        );
         items?.forEach((item: any) => {
-          console.log(
-            'This is change',
-            item,
-            this.containerFieldChangeDueToIncorrectDrop,
-            this.dialogFieldDropped
-          );
           let node: GridStackNode = item.el?.gridstackNode || {}; // {x, y, width, height, id, ....}
           let contentElement = item.el?.querySelector('.grid-stack-content');
           let id: string = contentElement
@@ -792,16 +799,23 @@ export class ContainerComponent {
           changedItems[id] = node;
         });
 
+        if(this.changedItems == undefined){
+          this.changedItems = {};
+        };
+        
         let objectKeys = Object.keys(changedItems);
         objectKeys.forEach((gridId: string) => {
-          this.changedItems[gridId] = {
-            x: structuredClone(changedItems[gridId].x),
-            y: structuredClone(changedItems[gridId].y),
-            w: structuredClone(changedItems[gridId].w),
-            h: structuredClone(changedItems[gridId].h),
-            id: structuredClone(changedItems[gridId].id),
-          };
+          if(changedItems[gridId]){            
+            this.changedItems[gridId] = {
+              x: structuredClone(changedItems[gridId].x),
+              y: structuredClone(changedItems[gridId].y),
+              w: structuredClone(changedItems[gridId].w),
+              h: structuredClone(changedItems[gridId].h),
+              id: structuredClone(changedItems[gridId].id),
+            };
+          }
         });
+
         if (
           !this.containerFieldChangeDueToIncorrectDrop &&
           !this.containerFieldChangeDueMagicModeToggle &&
@@ -902,7 +916,6 @@ export class ContainerComponent {
             } else {
               if (data.length > 0){
                 //calling newfieldModal to get name and key and continuing rest of the flow
-                this.dialogFieldDropped = true;
                 this.openNewFieldDialog(item, itemComponent)
                 // this.onEmptyCellContainer(item, itemComponent);
               }
@@ -954,6 +967,7 @@ export class ContainerComponent {
         this.dynamicallyAddedStyle = styleElement;
 
         this.changedItems = {};
+        this.dialogFieldDropped = false;
         // this.commonService.setWidgetDragStart(event, el);
       });
       this.grid.on('dragstop', (event: Event, el: GridItemHTMLElement) => {
@@ -1253,7 +1267,7 @@ export class ContainerComponent {
           this.dialogFieldDropped = false
           let updatedItem = result.item;
           // this.onEmptyCellContainer(updatedItem, layout, id, type)
-          this.onEmptyCellContainer(item, itemComponent);
+          this.onEmptyCellContainer(updatedItem, itemComponent);
 
         }
       })
@@ -1296,7 +1310,8 @@ export class ContainerComponent {
             width: '320px',
             data: { buttonId: inputId },
           });
-    
+          
+          this.dialogFieldDropped = false;
           dialogRef.afterClosed().subscribe((result) => {
             if (
               result?.buttonId &&
@@ -1796,6 +1811,7 @@ export class ContainerComponent {
   onEmptyCellContainer(item: any, itemComponent: any) {
     const keysInPolicy = Object.keys(this.child);
     let action = item['action'];
+    this.dialogFieldDropped = false;
 
     if (action === 'create' && item.data !== undefined) {
       // item = item['1240'];
@@ -2033,6 +2049,10 @@ export class ContainerComponent {
     };
     this.backendService.updateAPI(data).subscribe(
       (result: any) => {
+
+        this.containerFieldChanged(this.changedItems);
+
+
         console.log('!! response from updateAPI', result);
         this.commonService.setCompleteViewMap(result.data[0].data);
         this.commonService.setViewDetails(result.data.view, result.data._id);
