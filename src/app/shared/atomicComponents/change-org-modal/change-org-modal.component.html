@@ -1,15 +1,15 @@
 <div Class="listViewListNormal">
-    <div class="header">
-      <span class="headingText"> Choose Org</span>
-      <div class="cross"></div>
-      <app-button
-        (click)="close()"
-        [element]="closeButtonPolicy"
-        style="padding-right: 1rem"
-      ></app-button>
-    </div>
-    <div class="body">
-      <!-- <div *ngIf="isLoading" class="loaderContainer">
+  <div class="header">
+    <span class="headingText"> Choose Org</span>
+    <div class="cross"></div>
+    <app-button
+      (click)="close()"
+      [element]="closeButtonPolicy"
+      style="padding-right: 1rem"
+    ></app-button>
+  </div>
+  <div class="body">
+    <!-- <div *ngIf="isLoading" class="loaderContainer">
         <mat-icon
           *ngIf="isLoading"
           class="iconStyle buttonLoader"
@@ -99,10 +99,14 @@
           No Data in {{ collectionTitle }} List
         </div>
       </div> -->
-      <!-- <app-button [element]="addBtn"></app-button> -->
-       <app-choose-org (orgSelected)="close()" [isChangeOrgModal]="true" class="chooseOrgComponent"></app-choose-org>
-    </div>
-    <!-- <div class="footer">
+    <!-- <app-button [element]="addBtn"></app-button> -->
+    <app-choose-org
+      (orgSelected)="close()"
+      [isChangeOrgModal]="true"
+      class="chooseOrgComponent"
+    ></app-choose-org>
+  </div>
+  <!-- <div class="footer">
       <button
         class="buttonStyle"
         mat-flat-button
@@ -121,5 +125,4 @@
         </p>
       </button>
     </div> -->
-  </div>
-  
+</div>

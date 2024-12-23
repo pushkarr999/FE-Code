@@ -15,7 +15,6 @@ const routes: Routes = [
     loadChildren: () =>
       import('./core/modules/auth/auth.module').then((m) => m.AuthModule),
   },
- 
 ];
 
 @NgModule({

@@ -76,8 +76,8 @@ export class TableCardComponent {
   data: any;
   readAPIData: any = {};
   tablefValue: any;
-  resourceType:string = '';
-  collectionId: string = ''
+  resourceType: string = '';
+  collectionId: string = '';
 
   constructor(
     private commonService: CommonService,
@@ -104,9 +104,9 @@ export class TableCardComponent {
       if (params['resourceId'] != undefined) {
         this.resourceId = params['resourceId'];
       }
-      
-      if(params['collectionId'] != undefined){
-        this.collectionId = params['collectionId']
+
+      if (params['collectionId'] != undefined) {
+        this.collectionId = params['collectionId'];
       }
 
       if (this.router.url.includes('magic=true')) {
@@ -552,10 +552,9 @@ export class TableCardComponent {
     }
 
     //!CHANGE TO ALL TYPE 12 FIELDS
-    let typeId = this.isCollectionOfType()
+    let typeId = this.isCollectionOfType();
 
-    
-    const apiData:any = {
+    const apiData: any = {
       orgs_id: userCredentials.orgId,
       viewMapId: [this.parentViewMapId, this.viewMapId],
       users_id: userCredentials.userId,
@@ -569,7 +568,7 @@ export class TableCardComponent {
     if (typeId.length > 0 && this.element.dbConfig?.source != 'workflows') {
       let resourceType = this.commonService.getResourceType();
 
-      if(resourceType && resourceType.length > 0){
+      if (resourceType && resourceType.length > 0) {
         apiData['typeId'] = resourceType;
       }
     }
@@ -602,11 +601,10 @@ export class TableCardComponent {
         );
 
         insertObj['idx'] = max.idx;
-        
-        if(tableData != null && tableData.length > 0){
+
+        if (tableData != null && tableData.length > 0) {
           tableData.splice(0, 0, insertObj);
-        }
-        else{
+        } else {
           tableData = [insertObj];
         }
         if (tableData.length > this.resourcePerPage) {
@@ -738,9 +736,8 @@ export class TableCardComponent {
           //   }
           // }
 
-          
           const userCredentials = this.commonService.getUserCredentials();
-          const data:any = {
+          const data: any = {
             orgs_id: userCredentials.orgId,
             viewMapId: this.parentViewMapId,
             users_id: userCredentials.userId,
@@ -940,7 +937,7 @@ export class TableCardComponent {
           //     }
           //   }
           // }
-        
+
           const userCredentials = this.commonService.getUserCredentials();
           const data: any = {
             orgs_id: userCredentials.orgId,
@@ -1108,7 +1105,7 @@ export class TableCardComponent {
           // }
 
           const userCredentials = this.commonService.getUserCredentials();
-          const data:any = {
+          const data: any = {
             orgs_id: userCredentials.orgId,
             viewMapId: this.parentViewMapId,
             users_id: userCredentials.userId,
@@ -1198,25 +1195,27 @@ export class TableCardComponent {
     // Compare keys and values between obj1 and obj2
     for (const key of keys1) {
       if (
-        !Array.isArray(obj1[key]) && typeof(obj1[key]) != 'object' &&
+        !Array.isArray(obj1[key]) &&
+        typeof obj1[key] != 'object' &&
         obj1[key] !== obj2[key] &&
         obj1[key] != '--'
       ) {
         differences[key] = obj1[key]; // Value is different, add to differences
-      }else if (
-        !Array.isArray(obj1[key]) && typeof(obj1[key]) == 'object' &&
+      } else if (
+        !Array.isArray(obj1[key]) &&
+        typeof obj1[key] == 'object' &&
         obj1[key] != '--'
       ) {
-        let id1='';
-        let id2=''
-        if(obj1[key] && obj1[key]._id){
-          id1 = obj1[key]._id
+        let id1 = '';
+        let id2 = '';
+        if (obj1[key] && obj1[key]._id) {
+          id1 = obj1[key]._id;
         }
-        if(obj2[key] && obj2[key]._id){
-          id2 = obj2[key]._id
+        if (obj2[key] && obj2[key]._id) {
+          id2 = obj2[key]._id;
         }
 
-        if(id1 != id2){
+        if (id1 != id2) {
           differences[key] = obj1[key]; // Value is different, add to differences
         }
       } else if (Array.isArray(obj1[key])) {
@@ -1249,19 +1248,17 @@ export class TableCardComponent {
 
     let differingObjects: any = [];
 
-    
-    if(this.tablefValue == null){
-      this.tablefValue = []
-    };
-    
+    if (this.tablefValue == null) {
+      this.tablefValue = [];
+    }
+
     this.parseValuesAsPerType(fValue);
     this.parseValuesAsPerType(this.tablefValue);
 
     console.log('This is the tableFValue', fValue, this.tablefValue);
     for (let key in fValue) {
       if (this.tablefValue.length >= key) {
-
-        if(this.tablefValue[key]){
+        if (this.tablefValue[key]) {
           delete this.tablefValue[key]['check'];
         }
         delete fValue[key]['check'];
@@ -1282,16 +1279,16 @@ export class TableCardComponent {
   }
 
   //parses data as per type
-  parseValuesAsPerType(data:any){
+  parseValuesAsPerType(data: any) {
     let keys = Object.keys(this.gridstackPolicy['body']);
     let childs = this.gridstackPolicy['body'][keys[0]].childs;
     let childKeys = Object.keys(this.gridstackPolicy['body'][keys[0]].childs);
-    for(let key of childKeys){
-      let fType = childs[key]?.fType
-      let objKey = childs[key]?.key
-      if(fType == 7){
-        if(data[key] && typeof data[key] == 'object'){
-          data[key] = data[key]._id
+    for (let key of childKeys) {
+      let fType = childs[key]?.fType;
+      let objKey = childs[key]?.key;
+      if (fType == 7) {
+        if (data[key] && typeof data[key] == 'object') {
+          data[key] = data[key]._id;
         }
       }
     }
@@ -1351,9 +1348,8 @@ export class TableCardComponent {
           //   }
           // }
 
-          
           const userCredentials = this.commonService.getUserCredentials();
-          const data:any = {
+          const data: any = {
             orgs_id: userCredentials.orgId,
             viewMapId: [this.parentViewMapId, this.viewMapId],
             users_id: userCredentials.userId,
@@ -1363,11 +1359,14 @@ export class TableCardComponent {
             operation: 0,
             collection: updateSource,
           };
-          
-          if (typeId.length > 0 && this.element.dbConfig?.source != 'workflows') {
+
+          if (
+            typeId.length > 0 &&
+            this.element.dbConfig?.source != 'workflows'
+          ) {
             let resourceType = this.commonService.getResourceType();
-      
-            if(resourceType && resourceType.length > 0){
+
+            if (resourceType && resourceType.length > 0) {
               data['typeId'] = resourceType;
             }
           }
@@ -1880,8 +1879,7 @@ export class TableCardComponent {
     //   }
     // }
 
-    
-    const data:any = {
+    const data: any = {
       orgs_id: userCredentials.orgId,
       viewMapId: [this.parentViewMapId, this.viewMapId],
       users_id: userCredentials.userId,
@@ -1891,11 +1889,16 @@ export class TableCardComponent {
       data: updateData,
       collection: this.element.dbConfig?.source,
     };
-    console.log("Table card component typeId ", typeId, " source ", this.element.dbConfig?.source)
+    console.log(
+      'Table card component typeId ',
+      typeId,
+      ' source ',
+      this.element.dbConfig?.source,
+    );
     if (typeId.length > 0 && this.element.dbConfig?.source != 'workflows') {
       let resourceType = this.commonService.getResourceType();
-      console.log("Table card component resourceType ", resourceType)
-      if(resourceType && resourceType.length > 0){
+      console.log('Table card component resourceType ', resourceType);
+      if (resourceType && resourceType.length > 0) {
         data['typeId'] = resourceType;
       }
     }
@@ -1930,7 +1933,7 @@ export class TableCardComponent {
             }
           });
 
-          this.tablefValue = structuredClone(value)
+          this.tablefValue = structuredClone(value);
         }
 
         this.tableCardLoading = false;
@@ -2005,8 +2008,8 @@ export class TableCardComponent {
     // If no match is found
     return false;
   }
-  
-  isCollectionOfType(){
+
+  isCollectionOfType() {
     let navBarPolicy = this.commonService.getNavbarPolicy();
     let typeId = '';
     if (navBarPolicy) {
@@ -2016,13 +2019,16 @@ export class TableCardComponent {
           let dbConfig = navBarPolicy['body'][key].dbConfig;
           let collectionType = dbConfig?.collectionType;
 
-          if (this.collectionId && this.collectionId === key && collectionType) {
+          if (
+            this.collectionId &&
+            this.collectionId === key &&
+            collectionType
+          ) {
             typeId = this.resourceId;
           }
         }
       }
     }
-    return typeId
+    return typeId;
   }
 }
-

@@ -73,9 +73,9 @@ export class TextboxComponent implements ControlValueAccessor {
 
   ngOnChanges(change: SimpleChanges) {
     if (change['tableInput'] != undefined) {
-      if(this.tableInput == '--'){
-        this.element.fValue = null
-      }else{
+      if (this.tableInput == '--') {
+        this.element.fValue = null;
+      } else {
         this.element.fValue = structuredClone(this.tableInput);
       }
     }

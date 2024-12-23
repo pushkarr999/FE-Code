@@ -13,14 +13,14 @@ export class FlowViewComponent implements OnInit, OnDestroy {
   url: SafeResourceUrl = ''; // SafeResourceUrl to bind sanitized URLs
   triggerFlowChanged!: Subscription;
   flowId: string = '';
-  baseUrl = window.location.protocol + '//' + window.location.hostname + ':1880/#flow/';
+  baseUrl =
+    window.location.protocol + '//' + window.location.hostname + ':1880/#flow/';
 
   constructor(
     private sanitizer: DomSanitizer,
     private commonService: CommonService,
     private cdr: ChangeDetectorRef, // Inject ChangeDetectorRef
-  ) {
-  }
+  ) {}
 
   // Function to sanitize the URL
   sanitizeUrl(url: string): SafeResourceUrl {

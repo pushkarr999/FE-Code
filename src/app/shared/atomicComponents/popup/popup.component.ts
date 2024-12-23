@@ -408,7 +408,7 @@ export class PopupComponent implements OnInit, AfterViewInit {
 
   ngOnInit(): void {
     this.magicModeEnabled = this.commonService.getMagicMode();
-    console.log('$popupComponent ',this.elementData,this.inMagicModal);
+    console.log('$popupComponent ', this.elementData, this.inMagicModal);
   }
   ngAfterViewInit(): void {
     setTimeout(() => {

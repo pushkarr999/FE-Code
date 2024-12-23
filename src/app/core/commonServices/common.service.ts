@@ -713,9 +713,8 @@ export class CommonService {
     accessToken: string,
     refreshToken: string | null,
     rememberMe: boolean,
-  ) 
-  {
-    console.log("SetToken Log", rememberMe, refreshToken)
+  ) {
+    console.log('SetToken Log', rememberMe, refreshToken);
     if (accessToken != undefined || accessToken != null) {
       this.accessToken = accessToken;
     }

@@ -12,7 +12,7 @@ import { showAPIStatus } from 'src/app/utilities/helpers';
   styleUrls: ['./choose-org.component.scss'],
 })
 export class ChooseOrgComponent implements OnInit {
-  @Input() isChangeOrgModal:boolean = false;
+  @Input() isChangeOrgModal: boolean = false;
   @Output() orgSelected: EventEmitter<any> = new EventEmitter<any>();
   orgList: Array<any> = [
     {
@@ -142,27 +142,26 @@ export class ChooseOrgComponent implements OnInit {
     this.filteredOrgList = filtered;
   }
   ngOnInit(): void {
-    
     let orgs = this.commonService.getOrgList();
-    if(this.isChangeOrgModal){
-      const userCredentials=this.commonService.getUserCredentials()
+    if (this.isChangeOrgModal) {
+      const userCredentials = this.commonService.getUserCredentials();
       const data = {
         roles_id: userCredentials.roleId,
         users_id: userCredentials.userId,
         orgs_id: userCredentials.orgId,
-        collection:'users',
-        fields:{
-          nameOfOrgs:1,
-          query:`_id eq '${userCredentials.userId}'`
-        }
-      }
-      this.backendService.readv4(data).subscribe((result:any)=>{
-        console.log("orgs list read result",result.result.data.nameOfOrgs);
-        if(result.result.data.nameOfOrgs){
-          orgs=result.result.data.nameOfOrgs.map((org:any)=>({
-            title:name,
-            orgs_id:org._id,
-            orgs_name:org.name,
+        collection: 'users',
+        fields: {
+          nameOfOrgs: 1,
+          query: `_id eq '${userCredentials.userId}'`,
+        },
+      };
+      this.backendService.readv4(data).subscribe((result: any) => {
+        console.log('orgs list read result', result.result.data.nameOfOrgs);
+        if (result.result.data.nameOfOrgs) {
+          orgs = result.result.data.nameOfOrgs.map((org: any) => ({
+            title: name,
+            orgs_id: org._id,
+            orgs_name: org.name,
           }));
 
           orgs?.forEach((org) => {
@@ -177,9 +176,9 @@ export class ChooseOrgComponent implements OnInit {
                 icon: 'magicAdd',
               });
             }
-          })
+          });
         }
-      })
+      });
     }
     this.orgList = [];
     orgs?.forEach((org) => {
@@ -195,26 +194,36 @@ export class ChooseOrgComponent implements OnInit {
         });
       }
     });
-    
-    console.log("$chooseOrg Init",orgs,this.orgList);
+
+    console.log('$chooseOrg Init', orgs, this.orgList);
     this.filteredOrgList = this.orgList || [];
   }
   chooseOrg(org: any) {
-    this.orgSelected.emit(org)
-    const token =this.isChangeOrgModal?this.getTokenForModal(): this.commonService.getLoginToken();
-    const type = this.isChangeOrgModal?'refreshToken': this.commonService.getLoginTokenType();
-    console.log("Logging the orgs ", token,type,org.orgs_id,org.departments_id)
+    this.orgSelected.emit(org);
+    const token = this.isChangeOrgModal
+      ? this.getTokenForModal()
+      : this.commonService.getLoginToken();
+    const type = this.isChangeOrgModal
+      ? 'refreshToken'
+      : this.commonService.getLoginTokenType();
+    console.log(
+      'Logging the orgs ',
+      token,
+      type,
+      org.orgs_id,
+      org.departments_id,
+    );
     this.getToken(token, type, org.orgs_id);
   }
   getTokenForModal(): string {
     const rememberMe = localStorage.getItem('rememberMe');
     const sessionToken = sessionStorage.getItem('refreshToken');
     const localToken = localStorage.getItem('refreshToken');
-  
-    console.log("rememberMe flag for choose Org:", rememberMe);
-    console.log("localStorage accessToken:", localToken);
-    console.log("sessionStorage accessToken:", sessionToken);
-  
+
+    console.log('rememberMe flag for choose Org:', rememberMe);
+    console.log('localStorage accessToken:', localToken);
+    console.log('sessionStorage accessToken:', sessionToken);
+
     if (rememberMe && rememberMe !== 'false') {
       // Use the token from localStorage
       return localToken ?? '';
@@ -225,13 +234,8 @@ export class ChooseOrgComponent implements OnInit {
     // Fallback: return an empty string
     return '';
   }
-  
-  
-  getToken(
-    token: string,
-    type: string,
-    orgs_id: string
-  ) {
+
+  getToken(token: string, type: string, orgs_id: string) {
     const tokenData = {
       token: token,
       type: type,
@@ -245,7 +249,8 @@ export class ChooseOrgComponent implements OnInit {
         const refreshToken = getTokenResult.headers.get('refresh-token');
         const workflowToken = getTokenResult.headers.get('workflow-token');
 
-        let rememberMe = localStorage.getItem('rememberMe')=='true'? true : false;
+        let rememberMe =
+          localStorage.getItem('rememberMe') == 'true' ? true : false;
         if (rememberMe == undefined) {
           rememberMe = true;
         }

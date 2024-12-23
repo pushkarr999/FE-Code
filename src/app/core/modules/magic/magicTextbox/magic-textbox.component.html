@@ -1,7 +1,7 @@
 <div class="magictextboxContainer">
   <label
     class="magicTexboxLabel"
-    *ngIf="element.name && element.name.length > 0"
+    *ngIf="element.name && element.name.length > 0 && element.visibility != 3"
     [ngClass]="{ 'disabled-label': !element.canEdit }"
     >{{ element.name
     }}<span
@@ -14,6 +14,8 @@
     [ngClass]="{
       maxWidth: element.visibility != 3,
       disabled: !element.canEdit,
+      shortHeight: smallTextbox,
+      error: error,
     }"
     class="textBox small"
     appearance="outline"

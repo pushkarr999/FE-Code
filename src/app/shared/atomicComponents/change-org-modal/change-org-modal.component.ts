@@ -1,4 +1,3 @@
-
 import { Component, Inject, SimpleChanges, ViewChild } from '@angular/core';
 import { MAT_DIALOG_DATA, MatDialogRef } from '@angular/material/dialog';
 import { ActivatedRoute, Router } from '@angular/router';
@@ -11,7 +10,7 @@ import { FilterComponent } from '../filter/filter.component';
 @Component({
   selector: 'app-change-org-modal',
   templateUrl: './change-org-modal.component.html',
-  styleUrls: ['./change-org-modal.component.scss']
+  styleUrls: ['./change-org-modal.component.scss'],
 })
 export class ChangeOrgModalComponent {
   @ViewChild('searchBar') searchBar!: FilterComponent; //Child reference for filter component

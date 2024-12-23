@@ -112,7 +112,7 @@ export class MainComponent {
     });
   }
   ngOnInit() {
-    console.log('main component init',window.location.host);
+    console.log('main component init', window.location.host);
 
     this.commonService.setUserVerified(false);
 
@@ -1308,13 +1308,12 @@ export class MainComponent {
       }
     }
   }
-  changeOrgModal(){
-    console.log("Change Org initialized")
-     this.dialog.open(ChangeOrgModalComponent, {
+  changeOrgModal() {
+    console.log('Change Org initialized');
+    this.dialog.open(ChangeOrgModalComponent, {
       height: '75vh',
       width: '60vw',
-      
-    })
+    });
   }
   openMagicMode() {
     if (!this.magicModeEnabled) {

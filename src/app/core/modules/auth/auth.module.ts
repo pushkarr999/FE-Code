@@ -37,7 +37,7 @@ import { RegisterComponent } from './register/register.component';
     ChooseOrgComponent,
     OnboardingComponent,
     SignupComponent,
-    RegisterComponent
+    RegisterComponent,
   ],
   imports: [
     CommonModule,

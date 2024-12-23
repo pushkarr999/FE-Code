@@ -244,7 +244,7 @@ export class MagicNavigationComponent implements OnInit, OnDestroy {
       magic: true,
       tabId: this.navigationType.fValue,
       collectionId: this.collectionId,
-      developer:this.commonService.getDeveloperMode()
+      developer: this.commonService.getDeveloperMode(),
     };
 
     //!RESET SELECTED FLOW TO DEFAULT

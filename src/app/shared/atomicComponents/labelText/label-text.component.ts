@@ -1,9 +1,19 @@
-import { Component, Input, OnInit, ViewChild, ElementRef, SimpleChanges } from '@angular/core';
+import {
+  Component,
+  Input,
+  OnInit,
+  ViewChild,
+  ElementRef,
+  SimpleChanges,
+} from '@angular/core';
 import FieldInterface from 'src/app/utilities/interfaces/field.interface';
 import { ClipboardModule } from '@angular/cdk/clipboard';
 import { MatSnackBar } from '@angular/material/snack-bar';
 import { ToasterComponent } from '../toaster/toaster.component';
-import { REV_TYPE_ENUM, VISIBILITY_ENUM } from 'src/app/utilities/constants/constants';
+import {
+  REV_TYPE_ENUM,
+  VISIBILITY_ENUM,
+} from 'src/app/utilities/constants/constants';
 
 @Component({
   selector: 'app-label-text',
@@ -17,7 +27,7 @@ export class LabelTextComponent implements OnInit {
   @Input() visibility!: any;
   @Input() isMagicModeEnabled!: boolean;
   @Input() showToolTip: boolean = false;
-  @Input() tableInput:any;
+  @Input() tableInput: any;
 
   @ViewChild('labelContents') labelContent!: ElementRef;
   tooltipText: any = '';
@@ -26,9 +36,8 @@ export class LabelTextComponent implements OnInit {
 
   VISIBILITY_ENUM = VISIBILITY_ENUM;
   ngOnInit(): void {
-    
-    if(this.tableInput !== undefined){
-      this.item = structuredClone(this.item)
+    if (this.tableInput !== undefined) {
+      this.item = structuredClone(this.item);
     }
 
     this.beforeTruncated = structuredClone(this.item.name);
@@ -50,71 +59,70 @@ export class LabelTextComponent implements OnInit {
     }
   }
 
-  ngOnChanges(changes: SimpleChanges){
+  ngOnChanges(changes: SimpleChanges) {
     //this is for related text
     if (this.tableInput != undefined && changes['tableInput']) {
       this.item = structuredClone(this.item);
-      if(this.item.fType == REV_TYPE_ENUM['SELECTION']){
+      if (this.item.fType == REV_TYPE_ENUM['SELECTION']) {
         let value = this.tableInput;
-        if(this.item.valueOptions && this.item.valueOptions.length > 0){
+        if (this.item.valueOptions && this.item.valueOptions.length > 0) {
           let valueFound = false;
-          for(let option of this.item.valueOptions){
-            if(option.key == value){
+          for (let option of this.item.valueOptions) {
+            if (option.key == value) {
               this.item.fValue = option.label;
               valueFound = true;
             }
           }
 
-          if(!valueFound){
+          if (!valueFound) {
             // this.item.fValue = "--"
           }
         }
-      }else if(this.item.fType == REV_TYPE_ENUM['MULTI_SELECTION']){
+      } else if (this.item.fType == REV_TYPE_ENUM['MULTI_SELECTION']) {
         let value = this.tableInput;
-        let text = ''
-        if(this.item.valueOptions && this.item.valueOptions.length > 0){
-          for(let option of this.item.valueOptions){            
-            if(value.includes(option.key)){
+        let text = '';
+        if (this.item.valueOptions && this.item.valueOptions.length > 0) {
+          for (let option of this.item.valueOptions) {
+            if (value.includes(option.key)) {
               text += option.label + ',';
             }
           }
 
-          if(text.length == 0){
+          if (text.length == 0) {
             // this.item.fValue = "--"
-          }else{
-            this.item.fValue = text.substring(0,text.length - 1)
+          } else {
+            this.item.fValue = text.substring(0, text.length - 1);
           }
         }
-      }else if(this.item.fType == REV_TYPE_ENUM['MANY2ONE']){
-        if(this.tableInput.name){
+      } else if (this.item.fType == REV_TYPE_ENUM['MANY2ONE']) {
+        if (this.tableInput.name) {
           this.item.fValue = structuredClone(this.tableInput.name);
-          this.item.valueOptions = structuredClone([this.tableInput])
-        }else{
+          this.item.valueOptions = structuredClone([this.tableInput]);
+        } else {
           // this.item.fValue = '--'
         }
-      }else if(this.item.fType == REV_TYPE_ENUM['MANY2MANY']){
-
-        if(Array.isArray(this.tableInput) && this.tableInput.length > 0){
+      } else if (this.item.fType == REV_TYPE_ENUM['MANY2MANY']) {
+        if (Array.isArray(this.tableInput) && this.tableInput.length > 0) {
           let text = '';
-          for(let input of this.tableInput){
-            if(input.name){
-              text += structuredClone(input.name) + ','
+          for (let input of this.tableInput) {
+            if (input.name) {
+              text += structuredClone(input.name) + ',';
             }
           }
-          if(text.length == 0){
+          if (text.length == 0) {
             // this.item.fValue = '--'
-          }else{
-            this.item.fValue = text.substring(0,text.length - 1)
+          } else {
+            this.item.fValue = text.substring(0, text.length - 1);
           }
 
-          this.item.valueOptions = structuredClone(this.tableInput)
-        }else{
+          this.item.valueOptions = structuredClone(this.tableInput);
+        } else {
           // this.item.fValue = '--'
         }
       }
     }
 
-    if(this.tableInput == null){
+    if (this.tableInput == null) {
       // this.item.fValue = '--'
     }
   }

@@ -1482,9 +1482,8 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
                   if (
                     field.key != undefined &&
                     // (field.key == 'key' ||
-                       field.key == 'primaryKey'
-                      // )
-                       &&
+                    field.key == 'primaryKey' &&
+                    // )
                     // ||
                     // field.key == 'dbConfig.dbType')
                     element.action == 'create'

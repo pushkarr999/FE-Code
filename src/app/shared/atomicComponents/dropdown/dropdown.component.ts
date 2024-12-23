@@ -93,7 +93,6 @@ export class DropdownComponent
   ngOnInit(): void {
     this.isDropdownValueArray = this.checkDropdownValueisArray();
 
-    
     //setting fvalue count, isMultiple and dropdownApiLimit depeding on ftype
     if (
       (Array.isArray(this.element.fValue) || this.element.fValue == null) &&
@@ -303,7 +302,6 @@ export class DropdownComponent
         this.element.valueOptions?.forEach((item: any) => {
           this.idNameMap[item._id ? item._id : item.key] = item.label;
         });
-
     } else if (this.element.fType == 4 || this.element.fType == 16) {
       this.idNameMap = {};
       if (
@@ -328,7 +326,7 @@ export class DropdownComponent
       if (this.tableInput != undefined) {
         this.element = structuredClone(this.element);
         this.element.fValue = structuredClone(this.tableInput);
-  
+
         if (
           Array.isArray(this.valueOptions) &&
           this.valueOptions.length > 0 &&
@@ -345,14 +343,14 @@ export class DropdownComponent
             });
             this.element.valueOptions = valOptions;
           }
-        }else{
-          if(this.element.fType == 7){
-            if(this.valueOptions._id && this.valueOptions.name){
+        } else {
+          if (this.element.fType == 7) {
+            if (this.valueOptions._id && this.valueOptions.name) {
               let obj = {
                 key: this.valueOptions._id,
                 label: this.valueOptions.name,
               };
-              this.element.valueOptions = [structuredClone(obj)]
+              this.element.valueOptions = [structuredClone(obj)];
             }
           }
         }
@@ -364,13 +362,17 @@ export class DropdownComponent
         //change the keys of type number to string so that dropdown can work
         if (typeof this.element.fValue == 'number') {
           this.dropdownValue = this.element.fValue + '';
-        } else if(typeof this.element.fValue == 'object' && !Array.isArray(this.element.fValue) && this.element.fType == 7) {
-          if(this.element.fValue._id){
+        } else if (
+          typeof this.element.fValue == 'object' &&
+          !Array.isArray(this.element.fValue) &&
+          this.element.fType == 7
+        ) {
+          if (this.element.fValue._id) {
             this.dropdownValue = this.element.fValue._id;
           }
-        }else if(this.element.fValue == '--'){
+        } else if (this.element.fValue == '--') {
           this.dropdownValue = '';
-        }else{
+        } else {
           this.dropdownValue = this.element.fValue;
         }
       } else if (this.element.fType == 8) {
@@ -1056,10 +1058,10 @@ export class DropdownComponent
         Array.isArray(this.element.valueOptions)
       ) {
         options = this.element.valueOptions;
-      }     
-      
+      }
+
       return options.filter(
-        (opt: any) => !selectedKeys.includes((opt[this.keyToMap])),
+        (opt: any) => !selectedKeys.includes(opt[this.keyToMap]),
       );
     } //for boolean
     else if (

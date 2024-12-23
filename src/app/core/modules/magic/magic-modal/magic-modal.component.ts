@@ -35,7 +35,7 @@ import ViewMapInterface from 'src/app/utilities/interfaces/viewMap.interface';
   styleUrls: ['./magic-modal.component.scss'],
 })
 export class MagicModalComponent {
-  modalTitle :string=''
+  modalTitle: string = '';
   collectionId!: string;
   resourceId!: string;
   collection!: string;
@@ -176,9 +176,10 @@ export class MagicModalComponent {
   ngOnInit() {
     if (this.data) {
       // this.resourceId = this.data.field._id;
-      this.resourceId=  this.data.currentTab === this.MAGIC_TAB['FIELDVIEWS']
-      ? this.data.field.fieldviews_id
-      : this.data.field._id;
+      this.resourceId =
+        this.data.currentTab === this.MAGIC_TAB['FIELDVIEWS']
+          ? this.data.field.fieldviews_id
+          : this.data.field._id;
     }
 
     this.commonService.getApplyAffectee().subscribe((data) => {
@@ -386,7 +387,7 @@ export class MagicModalComponent {
       3: 'Fieldview',
       4: 'Field',
     };
-    this.modalTitle=tabAndTitleMapping[this.data.currentTab]
+    this.modalTitle = tabAndTitleMapping[this.data.currentTab];
     const modalFields = this.commonService.getNavbarFields();
 
     const collection = tabandModalMapping[this.data.currentTab];
@@ -402,11 +403,11 @@ export class MagicModalComponent {
     };
     if (getViewMapFromToggle == undefined)
       data['resourceId'] =
-    this.data.currentTab === this.MAGIC_TAB['FIELDVIEWS']
-    ? this.data.field.fieldviews_id
-    : this.data.field._id;
-    
-    console.log('$magicModalData',this.data);
+        this.data.currentTab === this.MAGIC_TAB['FIELDVIEWS']
+          ? this.data.field.fieldviews_id
+          : this.data.field._id;
+
+    console.log('$magicModalData', this.data);
     this.commonService.setMagicModalData({
       collection: collection,
       resourceId: data['resourceId'],

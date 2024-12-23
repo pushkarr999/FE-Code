@@ -1888,10 +1888,12 @@ export class DetailViewComponent implements OnInit, OnDestroy {
       });
     }
   }
-  changePassword(element:FieldInterface){
-    console.log("change password called in detail view");
-    const changePasswordDialog=this.dialog.open(ChangePasswordModalComponent, {height: '29vh', width: '24vw'})
-    
+  changePassword(element: FieldInterface) {
+    console.log('change password called in detail view');
+    const changePasswordDialog = this.dialog.open(
+      ChangePasswordModalComponent,
+      { height: '29vh', width: '24vw' },
+    );
   }
   globalFetch(element: FieldInterface) {
     // this.getViewMap();
@@ -1968,7 +1970,7 @@ export class DetailViewComponent implements OnInit, OnDestroy {
       const userCredentials = this.commonService.getUserCredentials();
 
       differingValue['_id'] = this.resourceId;
-      let updateData:any = {
+      let updateData: any = {
         orgs_id: userCredentials.orgId,
         users_id: userCredentials.userId,
         roles_id: userCredentials.roleId,
@@ -1980,7 +1982,7 @@ export class DetailViewComponent implements OnInit, OnDestroy {
         // query: [['_id', 'in', [this.resourceId]]],
       };
 
-      if(this.collection == 'workflows') delete updateData['typeId']
+      if (this.collection == 'workflows') delete updateData['typeId'];
       if (this.viewMapId) updateData.viewMapId.push(this.viewMapId);
 
       console.log('updated data in global save', updateData);

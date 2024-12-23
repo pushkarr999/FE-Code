@@ -8,7 +8,7 @@ describe('ChangePasswordModalComponent', () => {
 
   beforeEach(() => {
     TestBed.configureTestingModule({
-      declarations: [ChangePasswordModalComponent]
+      declarations: [ChangePasswordModalComponent],
     });
     fixture = TestBed.createComponent(ChangePasswordModalComponent);
     component = fixture.componentInstance;
