@@ -1183,23 +1183,23 @@ export class CommonService {
 
   setUrl(url: any) {
 
-      // Create a URL object to parse the URL
-      const urlObj = new URL(url);  // 'window.location.href' is needed for relative URLs
-    
-      // Get the path (without query params)
-      const path = urlObj.pathname;
-    
-      // Convert query parameters into an object
-      const queryParams: { [key: string]: string } = {};
-      urlObj.searchParams.forEach((value, key) => {
-        queryParams[key] = value;
-      });
+    // Create a URL object to parse the URL
+    const urlObj = new URL(url);  // 'window.location.href' is needed for relative URLs
+  
+    // Get the path (without query params)
+    const path = urlObj.pathname;
+  
+    // Convert query parameters into an object
+    const queryParams: { [key: string]: string } = {};
+    urlObj.searchParams.forEach((value, key) => {
+      queryParams[key] = value;
+    });
 
     this.url = url;
     this.currentView = path
-    this.queryParams = {}
+    this.queryParams = {queryParams}
   }
   getUrl() {
-    return { url: this.url, queryParams: this.queryParams };
+    return { view: this.currentView, queryParams: this.queryParams };
   }
 }
