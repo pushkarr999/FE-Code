@@ -1,4 +1,5 @@
 import { Component, Input, ViewChild } from '@angular/core';
+import { MatMenu,MatMenuTrigger } from '@angular/material/menu';
 import { CompactType, DisplayGrid, GridType } from 'angular-gridster2';
 import { CommonService } from 'src/app/core/commonServices/common.service';
 import FieldInterface from 'src/app/utilities/interfaces/field.interface';
@@ -14,7 +15,7 @@ export class IconComponent {
   @Input() resourceId: string = '';
   @Input() canvasId: string = '';
   @Input() magicModeEnabled: boolean = false;
-
+  @ViewChild('menuIcon') menuIcon!: MatMenu;
   isMenuOpen: boolean = false;
   menuRowHeight: number = 0;
 
@@ -32,8 +33,11 @@ export class IconComponent {
   }
 
   closeMenu() {
+    console.log("Calling closeMenu")
     this.isMenuOpen = !this.isMenuOpen;
-    
+  }
+  closeMenuTrigger(trigger:any){
+
   }
 
   callCta(element: FieldInterface) {

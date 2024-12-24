@@ -1111,7 +1111,7 @@ export class ContainerComponent {
     let changedKeys = Object.keys(changedItem);
     maxHeight = maxHeight0 >= maxHeight1 ? maxHeight0 : maxHeight1;
 
-    this.commonService.setMagicModeLoaderListener(true);
+
     let changedData: any = [];
     changedKeys.forEach((key: string) => {
       if (this.child[key] !== undefined) {
@@ -1157,6 +1157,7 @@ export class ContainerComponent {
     }, 1000);
 
     if (changedData.length > 0) {
+      this.commonService.setMagicModeLoaderListener(true);
       this.onChangeContainerItems(maxHeight, changedData);
     }
   }

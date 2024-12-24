@@ -5,6 +5,7 @@
       [svgIcon]="element.fValue || element.fIcon"
       [customStyle]="element"
       [matMenuTriggerFor]="menuIcon"
+      #menuIconTrigger="matMenuTrigger"
       (click)="callCta(element)"
       [ngClass]="element.childs !== undefined ? 'cursorClass' : ''"
     ></mat-icon>
@@ -27,7 +28,7 @@
     ]"
   ></mat-icon>
 </div>
-<mat-menu #menuIcon="matMenu" style="height: 200px" (click)="closeMenu()" (close)="closeMenu()">
+<mat-menu #menuIcon="matMenu" style="height: 200px"  (close)="closeMenu()" >
   <!-- changes have occurred -->
   <app-ui-builder
     [bgColor]="'white'"

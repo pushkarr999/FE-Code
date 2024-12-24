@@ -1486,9 +1486,7 @@ export class FormBuilderComponent implements OnInit, OnChanges {
             fieldViews['1240'].layout.cols = changedItem[key].w;
           }
 
-          if (!this.dialogFieldDropped) {
-            this.commonService.setMagicModeLoaderListener(true);
-          }
+
 
           if (this.gridsterPolicy[key].fieldviews_id != undefined) {
             changedData.push({
@@ -1501,6 +1499,9 @@ export class FormBuilderComponent implements OnInit, OnChanges {
       });
 
       if (changedData.length > 0) {
+        if (!this.dialogFieldDropped) {
+          this.commonService.setMagicModeLoaderListener(true);
+        }
         const userCredentials = this.commonService.getUserCredentials();
         const fieldViewData = {
           orgs_id: userCredentials.orgId,

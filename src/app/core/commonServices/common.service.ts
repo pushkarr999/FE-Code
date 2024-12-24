@@ -187,7 +187,7 @@ export class CommonService {
   resourceType: string = '';
   queryParams!: any;
   url!: any;
-  currentView!: string;
+  currentView!: any;
 
   setmagicNavbarData(data: any, collection: string) {
     const subscriptionData = {
@@ -1182,22 +1182,24 @@ export class CommonService {
   }
 
   setUrl(url: any) {
-
-    // Create a URL object to parse the URL
-    const urlObj = new URL(url);  // 'window.location.href' is needed for relative URLs
+    if(url){
+      const urlObj = new URL(url,window.location.href);  
+      const path = urlObj.pathname;
+      // Convert query parameters into an object
+      const queryParams: { [key: string]: string } = {};
+      urlObj.searchParams.forEach((value, key) => {
+        queryParams[key] = value;
+      });
   
-    // Get the path (without query params)
-    const path = urlObj.pathname;
-  
-    // Convert query parameters into an object
-    const queryParams: { [key: string]: string } = {};
-    urlObj.searchParams.forEach((value, key) => {
-      queryParams[key] = value;
-    });
-
-    this.url = url;
-    this.currentView = path
-    this.queryParams = {queryParams}
+      this.url = url;
+      this.currentView = path
+      this.queryParams = queryParams
+    }
+    else{
+      this.url = null;
+      this.currentView = null;
+      this.queryParams = null;
+    }
   }
   getUrl() {
     return { view: this.currentView, queryParams: this.queryParams };

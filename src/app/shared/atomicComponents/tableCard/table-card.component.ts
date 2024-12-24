@@ -1993,6 +1993,7 @@ export class TableCardComponent {
 
     console.log('setting urls',this.router.url,this.router,this.activatedRoute)
     this.commonService.setUrl(this.router.url)
+    console.log('setting urls2',this.commonService.getUrl())
 
     this.router.navigate(['list'], {
       queryParams: {

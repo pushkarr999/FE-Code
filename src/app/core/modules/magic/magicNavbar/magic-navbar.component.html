@@ -374,12 +374,12 @@
       <mat-icon class="exitIcon" svgIcon="exit"></mat-icon> Exit
     </div> -->
     <app-magic-button
-    (click)="{}"
+    (click)="navigateBack()"
     [element]="{
       name: 'Back',
       fIcon: 'magicNavBack',
       disabled: disableBack,
-      canEdit: disableBack,
+      canEdit: !disableBack,
       theme: { 
       fill: disableBack?'#343A40':'#DEE2E6',
       color: disableBack ?'#343A40':'#DEE2E6',

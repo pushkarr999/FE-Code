@@ -1049,6 +1049,12 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
     this.queryParamsSubscription = this.activatedRoute.queryParams.subscribe(
       (params) => {
         this.ViewMapArray = [];
+        console.log('getting url',this.commonService.getUrl())
+        let urlObj = this.commonService.getUrl()
+        if((urlObj?.view != undefined || urlObj?.view != null) && (urlObj?.queryParams != undefined || urlObj?.queryParams != null)) {
+          console.log('getting url back true')
+          this.disableBack = false
+        }
         this.isDetailPage = this.router.url.includes('detail?');
         this.isNavBarPage = this.router.url.includes('navbar?');
         this.isListPage = this.router.url.includes('list?');
@@ -2652,5 +2658,14 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
         field: { _id: viewMapId },
       },
     });
+  }
+
+  navigateBack(){
+    let urlObj = this.commonService.getUrl()
+        if((urlObj?.view != undefined || urlObj?.view != null) && (urlObj?.queryParams != undefined || urlObj?.queryParams != null)) {
+          this.router.navigate([urlObj?.view], { queryParams: urlObj?.queryParams });
+          this.disableBack = true;
+          console.log('getting url back true',this.disableBack)
+        }
   }
 }
