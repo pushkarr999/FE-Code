@@ -914,316 +914,328 @@ export class DetailViewComponent implements OnInit, OnDestroy {
     const readSource = isNotPresent(element?.readSource)
       ? 0
       : element?.readSource;
-    const data = {
-      orgs_id: userCredentials.orgId,
-      users_id: userCredentials.userId,
-      roles_id: userCredentials.roleId,
-      fields: { ...newFieldFormat, query: `_id eq '${this.resourceId}' ` },
-      fieldViews: fieldviews_id.filter((fv_id) => fv_id != null),
-      conditionSource: `getSource eq ${readSource}`,
-      collection: this.collection,
-    };
 
-    //this loader should only come in user mode
-    if (!this.isMagicModeEnabled) {
-      this.isLoading = true;
-      this.isBodyLoading = true;
-    }
-    this.backendService.readv4(data).subscribe(
-      (result: any) => {
-        this.isLoading = false;
-        if (this.resourceId === 'addResource') {
-          const selectedElementData =
-            this.commonService.getselectElementForAddResource();
-          if (
-            selectedElementData != null &&
-            result.result.data[`${this.collection.slice(0, -1)}types_id`] ==
-              null
-          ) {
-            result.result.data[`${this.collection.slice(0, -1)}types_id`] =
-              selectedElementData;
+    if(Object.keys(newFieldFormat).length > 1){      
+      const data = {
+        orgs_id: userCredentials.orgId,
+        users_id: userCredentials.userId,
+        roles_id: userCredentials.roleId,
+        fields: { ...newFieldFormat, query: `_id eq '${this.resourceId}' ` },
+        fieldViews: fieldviews_id.filter((fv_id) => fv_id != null),
+        conditionSource: `getSource eq ${readSource}`,
+        collection: this.collection,
+      };
+  
+      //this loader should only come in user mode
+      if (!this.isMagicModeEnabled) {
+        this.isLoading = true;
+        this.isBodyLoading = true;
+      }
+      this.backendService.readv4(data).subscribe(
+        (result: any) => {
+          this.isLoading = false;
+          if (this.resourceId === 'addResource') {
+            const selectedElementData =
+              this.commonService.getselectElementForAddResource();
+            if (
+              selectedElementData != null &&
+              result.result.data[`${this.collection.slice(0, -1)}types_id`] ==
+                null
+            ) {
+              result.result.data[`${this.collection.slice(0, -1)}types_id`] =
+                selectedElementData;
+            }
           }
-        }
-        // this.isBodyLoading = false;
-        if (isGeneric) {
-          this.genericFields = result.result.fields;
-          this.genericFieldViews = result.result.fieldView;
-          this.genericdata = result.result.data || {};
-          this.commonService.setViewInformation(
-            this.genericFields,
-            this.genericFieldViews,
-            this.genericdata,
-            true,
-          );
-        } else {
-          this.fields = result.result.fields;
-          this.fieldViews = result.result.fieldView;
-          this.data = result.result.data || {};
-          this.commonService.setViewInformation(
-            this.fields,
-            this.fieldViews,
-            this.data,
-            false,
-          );
-        }
-        // makeGridsterPolicy()
-        // ! softCode this later
-        if (isGeneric) {
-          this.genericGridsterPolicy['header'] = structuredClone(
-            this.genericViewMap.header,
-          ) as any;
-        } else {
-          this.gridsterPolicy['header'] = structuredClone(
-            this.viewMap.header,
-          ) as any;
-        }
-
-        if (isGeneric) {
-          this.genericGridsterPolicy['body'] = structuredClone(
-            this.genericViewMap.body,
-          ) as any;
-        } else {
-          this.gridsterPolicy['body'] = structuredClone(
-            this.viewMap.body,
-          ) as any;
-        }
-        //This calculates the height of common container
-
-        if (this.viewMap) {
-          this.gridsterPolicy['footer'] = structuredClone(
-            this.viewMap['footer'],
-          );
-        }
-
-        if (isGeneric) {
-          if (this.resourceId == 'addRecord') {
-            const navbarPolicyBody =
-              this.commonService.getNavbarPolicy()['body'];
-            const field = findObjectByKey(navbarPolicyBody, this.navigationKey);
-            // this.genericdata['name'] = 'Add ' + field.name;
-            // this.genericdata['name'] = 'Add ' + field.name;
-            // this.genericdata['name'] = 'Add Record';
-            // this.genericdata['name'] = 'Add Record ';
+          // this.isBodyLoading = false;
+          if (isGeneric) {
+            this.genericFields = result.result.fields;
+            this.genericFieldViews = result.result.fieldView;
+            this.genericdata = result.result.data || {};
+            this.commonService.setViewInformation(
+              this.genericFields,
+              this.genericFieldViews,
+              this.genericdata,
+              true,
+            );
+          } else {
+            this.fields = result.result.fields;
+            this.fieldViews = result.result.fieldView;
+            this.data = result.result.data || {};
+            this.commonService.setViewInformation(
+              this.fields,
+              this.fieldViews,
+              this.data,
+              false,
+            );
           }
-          this.makeGenericPolicy();
-          this.commonService.emitGenericGridster(this.genericGridsterPolicy);
-
-          if (!this.viewMapType) {
-            this.commonService.emitGridster(this.genericGridsterPolicy);
+          // makeGridsterPolicy()
+          // ! softCode this later
+          if (isGeneric) {
+            this.genericGridsterPolicy['header'] = structuredClone(
+              this.genericViewMap.header,
+            ) as any;
+          } else {
+            this.gridsterPolicy['header'] = structuredClone(
+              this.viewMap.header,
+            ) as any;
+          }
+  
+          if (isGeneric) {
+            this.genericGridsterPolicy['body'] = structuredClone(
+              this.genericViewMap.body,
+            ) as any;
+          } else {
+            this.gridsterPolicy['body'] = structuredClone(
+              this.viewMap.body,
+            ) as any;
+          }
+          //This calculates the height of common container
+  
+          if (this.viewMap) {
+            this.gridsterPolicy['footer'] = structuredClone(
+              this.viewMap['footer'],
+            );
+          }
+  
+          if (isGeneric) {
+            if (this.resourceId == 'addRecord') {
+              const navbarPolicyBody =
+                this.commonService.getNavbarPolicy()['body'];
+              const field = findObjectByKey(navbarPolicyBody, this.navigationKey);
+              // this.genericdata['name'] = 'Add ' + field.name;
+              // this.genericdata['name'] = 'Add ' + field.name;
+              // this.genericdata['name'] = 'Add Record';
+              // this.genericdata['name'] = 'Add Record ';
+            }
+            this.makeGenericPolicy();
+            this.commonService.emitGenericGridster(this.genericGridsterPolicy);
+  
+            if (!this.viewMapType) {
+              this.commonService.emitGridster(this.genericGridsterPolicy);
+              this.isBodyLoading = false;
+  
+              this.commonService.setMagicModeLoaderListener(false);
+            }
+          } else {
+            this.makePolicy();
+            this.commonService.emitGridster(this.gridsterPolicy);
             this.isBodyLoading = false;
-
+  
             this.commonService.setMagicModeLoaderListener(false);
           }
-        } else {
-          this.makePolicy();
-          this.commonService.emitGridster(this.gridsterPolicy);
-          this.isBodyLoading = false;
-
-          this.commonService.setMagicModeLoaderListener(false);
-        }
-        addAffectee(this.commonService);
-
-        //!THIS IS NOW FOR WIDGETS AND CANVAS
-        if (isGeneric) {
-          //! ASSUMING WIDGET TYPE 109
-          this.widgetFieldsInCommon = result.result.fields.filter(
-            (obj: any) => obj.fType == 109,
-          );
-
-          this.widgetCardFieldsInCommon = result.result.fields.filter(
-            (obj: any) => obj.fType == 15,
-          );
-
-          //!THIS SHOULD BE OPTIMIZED LATER
-
-          if (
-            this.canvasKeysInCommon !== undefined &&
-            this.canvasKeysInCommon.length > 0
-          ) {
-            let canvasChilds = this.getCanvasChilds(
-              this.genericGridsterPolicy['body'],
-              this.canvasKeysInCommon[0],
+          addAffectee(this.commonService);
+  
+          //!THIS IS NOW FOR WIDGETS AND CANVAS
+          if (isGeneric) {
+            //! ASSUMING WIDGET TYPE 109
+            this.widgetFieldsInCommon = result.result.fields.filter(
+              (obj: any) => obj.fType == 109,
             );
-
-            //get all canvas keys and store their data
-            this.canvasKeysInCommon.forEach((key: string) => {
-              this.widgetDataPerCanvasKeyInCommon[key] = {};
-              this.widgetDataPerCanvasKeyInCommon[key] =
-                result.result.data[key];
-            });
-            //get all widget cards and save their viewMap
-            let canvasChildKeys = Object.keys(canvasChilds || {});
-            canvasChildKeys.forEach((widgetCardKey: string) => {
-              let widgetViewMapIds = Object.keys(this.widgetViewMapsInCommon);
-
-              widgetViewMapIds.forEach((viewMapId: string) => {
-                if (
-                  this.widgetViewMapsInCommon[viewMapId]._id ==
-                  canvasChilds[widgetCardKey].viewMapId
-                ) {
-                  this.widgetsViewMapPerCardInCommon[widgetCardKey] =
-                    structuredClone(this.widgetViewMapsInCommon[viewMapId]);
-                }
-              });
-            });
-          }
-
-          let viewMapIds = Object.keys(this.widgetsViewMapPerCardInCommon);
-          let widgetInsideFields: any = [];
-          result.result.fields.forEach((field: any) => {
-            if (field.dbConfig.source == 'widgets') {
-              widgetInsideFields.push(field);
-            }
-          });
-
-          //construct viewMap of widgets according to data
-          viewMapIds.forEach((widgetCardId: any, index: number) => {
-            let widgetCardField = this.widgetCardFieldsInCommon.filter(
-              (obj: any) => obj._id == widgetCardId,
-            )[0];
-
-            let widgetCardWidgetId = widgetCardField.value;
-            let widgetCardViewMap =
-              this.widgetsViewMapPerCardInCommon[widgetCardId];
-            let widgetData: any = result.result.data[
-              this.canvasKeysInCommon[0]
-            ].filter((obj: any) => obj._id == widgetCardWidgetId)[0];
-
-            this.widgetDataPerIdInCommon[widgetCardId] = widgetData;
-
-            makeGridsterPolicy(
-              widgetCardViewMap.view.header,
-              structuredClone(widgetInsideFields),
-              result.result.fieldView,
-              structuredClone(widgetData),
+  
+            this.widgetCardFieldsInCommon = result.result.fields.filter(
+              (obj: any) => obj.fType == 15,
             );
-            makeGridsterPolicy(
-              widgetCardViewMap.view.body,
-              structuredClone(widgetInsideFields),
-              result.result.fieldView,
-              widgetData,
-            );
-          });
-
-          this.commonService.setWidgetData(this.widgetDataPerIdInCommon);
-          //You can now view at least the title and other things of widget card, everything apart from data(actual widget)
-          // this.commonService.setWidgetPolicies(
-          //   this.widgetsViewMapPerCardInCommon
-          // );
-          this.widgetReadInCommon(result.result.data);
-        } else {
-          //! ASSUMING WIDGET TYPE 109
-          this.widgetFieldsInType = result.result.fields.filter(
-            (obj: any) => obj.fType == 109,
-          );
-
-          this.widgetCardFieldsInType = result.result.fields.filter(
-            (obj: any) => obj.fType == 15,
-          );
-
-          //!THIS SHOULD BE OPTIMIZED LATER
-
-          if (this.canvasKeysInType && this.canvasKeysInType.length > 0) {
-            let canvasChilds: any = {};
-            for (let key of this.canvasKeysInType) {
-              let individualCanvasChilds = this.getCanvasChilds(
-                this.gridsterPolicy['body'],
-                key,
+  
+            //!THIS SHOULD BE OPTIMIZED LATER
+  
+            if (
+              this.canvasKeysInCommon !== undefined &&
+              this.canvasKeysInCommon.length > 0
+            ) {
+              let canvasChilds = this.getCanvasChilds(
+                this.genericGridsterPolicy['body'],
+                this.canvasKeysInCommon[0],
               );
-              canvasChilds = { ...canvasChilds, ...individualCanvasChilds };
-            }
-
-            //get all widget cards and save their viewMap
-            let canvasChildKeys = Object.keys(canvasChilds || {});
-            canvasChildKeys.forEach((widgetCardKey: string) => {
-              let widgetViewMapIds = Object.keys(this.widgetViewMapsInType);
-
-              widgetViewMapIds.forEach((viewMapId: string) => {
-                if (
-                  this.widgetViewMapsInType[viewMapId]._id ==
-                  canvasChilds[widgetCardKey].viewMapId
-                ) {
-                  this.widgetsViewMapPerCardInType[widgetCardKey] =
-                    structuredClone(this.widgetViewMapsInType[viewMapId]);
-                }
+  
+              //get all canvas keys and store their data
+              this.canvasKeysInCommon.forEach((key: string) => {
+                this.widgetDataPerCanvasKeyInCommon[key] = {};
+                this.widgetDataPerCanvasKeyInCommon[key] =
+                  result.result.data[key];
               });
+              //get all widget cards and save their viewMap
+              let canvasChildKeys = Object.keys(canvasChilds || {});
+              canvasChildKeys.forEach((widgetCardKey: string) => {
+                let widgetViewMapIds = Object.keys(this.widgetViewMapsInCommon);
+  
+                widgetViewMapIds.forEach((viewMapId: string) => {
+                  if (
+                    this.widgetViewMapsInCommon[viewMapId]._id ==
+                    canvasChilds[widgetCardKey].viewMapId
+                  ) {
+                    this.widgetsViewMapPerCardInCommon[widgetCardKey] =
+                      structuredClone(this.widgetViewMapsInCommon[viewMapId]);
+                  }
+                });
+              });
+            }
+  
+            let viewMapIds = Object.keys(this.widgetsViewMapPerCardInCommon);
+            let widgetInsideFields: any = [];
+            result.result.fields.forEach((field: any) => {
+              if (field.dbConfig.source == 'widgets') {
+                widgetInsideFields.push(field);
+              }
             });
-
-            //get all canvas keys and store their data
-            this.canvasKeysInType.forEach((key: string) => {
-              this.widgetDataPerCanvasKeyInType[key] = {};
-              this.widgetDataPerCanvasKeyInType[key] = result.result.data[key];
+  
+            //construct viewMap of widgets according to data
+            viewMapIds.forEach((widgetCardId: any, index: number) => {
+              let widgetCardField = this.widgetCardFieldsInCommon.filter(
+                (obj: any) => obj._id == widgetCardId,
+              )[0];
+  
+              let widgetCardWidgetId = widgetCardField.value;
+              let widgetCardViewMap =
+                this.widgetsViewMapPerCardInCommon[widgetCardId];
+              let widgetData: any = result.result.data[
+                this.canvasKeysInCommon[0]
+              ].filter((obj: any) => obj._id == widgetCardWidgetId)[0];
+  
+              this.widgetDataPerIdInCommon[widgetCardId] = widgetData;
+  
+              makeGridsterPolicy(
+                widgetCardViewMap.view.header,
+                structuredClone(widgetInsideFields),
+                result.result.fieldView,
+                structuredClone(widgetData),
+              );
+              makeGridsterPolicy(
+                widgetCardViewMap.view.body,
+                structuredClone(widgetInsideFields),
+                result.result.fieldView,
+                widgetData,
+              );
             });
+  
+            this.commonService.setWidgetData(this.widgetDataPerIdInCommon);
+            //You can now view at least the title and other things of widget card, everything apart from data(actual widget)
+            // this.commonService.setWidgetPolicies(
+            //   this.widgetsViewMapPerCardInCommon
+            // );
+            this.widgetReadInCommon(result.result.data);
+          } else {
+            //! ASSUMING WIDGET TYPE 109
+            this.widgetFieldsInType = result.result.fields.filter(
+              (obj: any) => obj.fType == 109,
+            );
+  
+            this.widgetCardFieldsInType = result.result.fields.filter(
+              (obj: any) => obj.fType == 15,
+            );
+  
+            //!THIS SHOULD BE OPTIMIZED LATER
+  
+            if (this.canvasKeysInType && this.canvasKeysInType.length > 0) {
+              let canvasChilds: any = {};
+              for (let key of this.canvasKeysInType) {
+                let individualCanvasChilds = this.getCanvasChilds(
+                  this.gridsterPolicy['body'],
+                  key,
+                );
+                canvasChilds = { ...canvasChilds, ...individualCanvasChilds };
+              }
+  
+              //get all widget cards and save their viewMap
+              let canvasChildKeys = Object.keys(canvasChilds || {});
+              canvasChildKeys.forEach((widgetCardKey: string) => {
+                let widgetViewMapIds = Object.keys(this.widgetViewMapsInType);
+  
+                widgetViewMapIds.forEach((viewMapId: string) => {
+                  if (
+                    this.widgetViewMapsInType[viewMapId]._id ==
+                    canvasChilds[widgetCardKey].viewMapId
+                  ) {
+                    this.widgetsViewMapPerCardInType[widgetCardKey] =
+                      structuredClone(this.widgetViewMapsInType[viewMapId]);
+                  }
+                });
+              });
+  
+              //get all canvas keys and store their data
+              this.canvasKeysInType.forEach((key: string) => {
+                this.widgetDataPerCanvasKeyInType[key] = {};
+                this.widgetDataPerCanvasKeyInType[key] = result.result.data[key];
+              });
+            }
+            let viewMapIds = Object.keys(this.widgetsViewMapPerCardInType);
+            let widgetInsideFields: any = [];
+            result.result.fields.forEach((field: any) => {
+              if (field.dbConfig.source == 'widgets') {
+                widgetInsideFields.push(field);
+              }
+            });
+  
+            //construct viewMap of widgets according to data
+            viewMapIds.forEach((widgetCardId: any, index: number) => {
+              let widgetCardField = this.widgetCardFieldsInType.filter(
+                (obj: any) => obj._id == widgetCardId,
+              )[0];
+  
+              let widgetCardWidgetId = widgetCardField.value;
+              if (Array.isArray(widgetCardWidgetId)) {
+                widgetCardWidgetId = widgetCardWidgetId[0];
+              }
+              let widgetCardViewMap =
+                this.widgetsViewMapPerCardInType[widgetCardId];
+  
+              let widgetData = {};
+              this.canvasKeysInType.forEach((canvasKey: string) => {
+                let canvasData = result.result.data[canvasKey];
+                canvasData.forEach((data: any) => {
+                  if (data._id == widgetCardWidgetId) {
+                    widgetData = structuredClone(data);
+                  }
+                });
+              });
+  
+              this.widgetDataPerIdInType[widgetCardId] =
+                structuredClone(widgetData);
+  
+              makeGridsterPolicy(
+                widgetCardViewMap.view.header,
+                structuredClone(widgetInsideFields),
+                structuredClone(result.result.fieldView),
+                structuredClone(widgetData),
+              );
+              makeGridsterPolicy(
+                widgetCardViewMap.view.body,
+                structuredClone(widgetInsideFields),
+                structuredClone(result.result.fieldView),
+                structuredClone(widgetData),
+              );
+            });
+            // this.isBodyLoading = false;
+  
+            this.commonService.setWidgetData(this.widgetDataPerIdInType);
+            //You can now view at least the title and other things of widget card, everything apart from data(actual widget)
+            // this.commonService.setWidgetPolicies(
+            //   this.widgetsViewMapPerCardInType
+            // );
+            this.widgetReadInType(result.result.data);
           }
-          let viewMapIds = Object.keys(this.widgetsViewMapPerCardInType);
-          let widgetInsideFields: any = [];
-          result.result.fields.forEach((field: any) => {
-            if (field.dbConfig.source == 'widgets') {
-              widgetInsideFields.push(field);
-            }
-          });
+  
+          //call read API to fetch tab fields and fieldViews
+          if (tabKeys && Object.keys(tabKeys).length > 0) {
+            this.fetchTabData(tabKeys, result.result.fieldView);
+          }
+        },
+        (error) => {
+          console.log('!! error from read');
+          this.commonService.setMagicModeLoaderListener(false);
+          this.isBodyLoading = false;
+          this.isLoading = false;
+        },
+      );
+    }else{
 
-          //construct viewMap of widgets according to data
-          viewMapIds.forEach((widgetCardId: any, index: number) => {
-            let widgetCardField = this.widgetCardFieldsInType.filter(
-              (obj: any) => obj._id == widgetCardId,
-            )[0];
-
-            let widgetCardWidgetId = widgetCardField.value;
-            if (Array.isArray(widgetCardWidgetId)) {
-              widgetCardWidgetId = widgetCardWidgetId[0];
-            }
-            let widgetCardViewMap =
-              this.widgetsViewMapPerCardInType[widgetCardId];
-
-            let widgetData = {};
-            this.canvasKeysInType.forEach((canvasKey: string) => {
-              let canvasData = result.result.data[canvasKey];
-              canvasData.forEach((data: any) => {
-                if (data._id == widgetCardWidgetId) {
-                  widgetData = structuredClone(data);
-                }
-              });
-            });
-
-            this.widgetDataPerIdInType[widgetCardId] =
-              structuredClone(widgetData);
-
-            makeGridsterPolicy(
-              widgetCardViewMap.view.header,
-              structuredClone(widgetInsideFields),
-              structuredClone(result.result.fieldView),
-              structuredClone(widgetData),
-            );
-            makeGridsterPolicy(
-              widgetCardViewMap.view.body,
-              structuredClone(widgetInsideFields),
-              structuredClone(result.result.fieldView),
-              structuredClone(widgetData),
-            );
-          });
-          // this.isBodyLoading = false;
-
-          this.commonService.setWidgetData(this.widgetDataPerIdInType);
-          //You can now view at least the title and other things of widget card, everything apart from data(actual widget)
-          // this.commonService.setWidgetPolicies(
-          //   this.widgetsViewMapPerCardInType
-          // );
-          this.widgetReadInType(result.result.data);
-        }
-
-        //call read API to fetch tab fields and fieldViews
-        if (tabKeys && Object.keys(tabKeys).length > 0) {
-          this.fetchTabData(tabKeys, result.result.fieldView);
-        }
-      },
-      (error) => {
-        console.log('!! error from read');
-        this.commonService.setMagicModeLoaderListener(false);
-        this.isBodyLoading = false;
-        this.isLoading = false;
-      },
-    );
+      if(isGeneric){
+        this.genericGridsterPolicy['header'] = {}
+        this.genericGridsterPolicy['body'] = {}
+      }else{
+        this.gridsterPolicy['header'] = {}
+        this.gridsterPolicy['body'] = {}
+      }
+    }
   }
 
   fetchTabData(tabKeys: any, fieldViews: any) {
@@ -1275,8 +1287,8 @@ export class DetailViewComponent implements OnInit, OnDestroy {
           isGeneric = true;
           viewMap = structuredClone(this.entireCommonViewMap);
         }
-
-        let tabChilds = viewMap.view.body[data.tabContainerId].childs;
+        
+        let tabChilds = viewMap.view?.body[data.tabContainerId]?.childs;
         if (tabChilds) {
           let tabViewMap = tabChilds[data.tabKey].childs;
           console.log('This is the viewMap', tabViewMap);
@@ -2261,159 +2273,173 @@ export class DetailViewComponent implements OnInit, OnDestroy {
     const readSource = isNotPresent(element?.readSource)
       ? 0
       : element?.readSource;
-    const data = {
-      orgs_id: userCredentials.orgId,
-      users_id: userCredentials.userId,
-      roles_id: userCredentials.roleId,
-      fields: { ...newFieldFormat, query: `_id eq '${this.resourceId}' ` },
-      fieldViews: fieldviews_id.filter((fv_id) => fv_id != null),
-      conditionSource: `getSource eq ${readSource}`,
-      collection: this.collection,
-    };
 
-    //this loader should only come in user mode
-    // if (!this.isMagicModeEnabled) {
-    //   this.isLoading = true;
-    //   this.isBodyLoading = true;
-    // }
-    this.backendService.readv4(data).subscribe(
-      (result: any) => {
-        // this.isBodyLoading = false;
-        if (isGeneric) {
-          this.genericFields.concat(result.result.fields);
-          this.genericFieldViews.concat(result.result.fieldView);
-          this.genericdata = { ...this.genericdata, ...result.result.data };
-          this.commonService.setViewInformation(
-            this.genericFields,
-            this.genericFieldViews,
-            this.genericdata,
-            true,
-          );
-        } else {
-          this.fields.concat(result.result.fields);
-          this.fieldViews.concat(result.result.fieldView);
-          this.data = { ...this.data, ...result.result.data };
-          this.commonService.setViewInformation(
-            this.fields,
-            this.fieldViews,
-            this.data,
-            false,
-          );
-        }
-        // makeGridsterPolicy()
-        // ! softCode this later
-
-        if (isGeneric) {
-          makeGridsterPolicy(
-            this.genericGridsterPolicy['body'][tabInfo.tabContainerId]['1240'][
-              'childs'
-            ][tabInfo.tabKey].childs,
-            result.result.fields,
-            result.result.fieldView,
-            this.genericdata,
-            0,
-            0,
-            0,
-            this.commonService,
-          );
-
-          const containerArray = findObjectWithValRepresentation(
-            this.genericGridsterPolicy['body'][tabInfo.tabContainerId]['1240'][
-              'childs'
-            ][tabInfo.tabKey].childs,
-            '1240',
-            26,
-            [],
-          );
-          const isMagicEnabled = this.commonService.getMagicMode();
-
-          // containerKeys.forEach((key) => {
-          containerArray.forEach((containerObject: any) => {
-            const output = fixLayoutWithScreenSize(
-              containerObject['1240'].childs,
-              rowsBasedOnValRepresentation,
+    if(Object.keys(newFieldFormat).length > 1){
+      const data = {
+        orgs_id: userCredentials.orgId,
+        users_id: userCredentials.userId,
+        roles_id: userCredentials.roleId,
+        fields: { ...newFieldFormat, query: `_id eq '${this.resourceId}' ` },
+        fieldViews: fieldviews_id.filter((fv_id) => fv_id != null),
+        conditionSource: `getSource eq ${readSource}`,
+        collection: this.collection,
+      };
+  
+      //this loader should only come in user mode
+      // if (!this.isMagicModeEnabled) {
+      //   this.isLoading = true;
+      //   this.isBodyLoading = true;
+      // }
+      this.backendService.readv4(data).subscribe(
+        (result: any) => {
+          // this.isBodyLoading = false;
+          if (isGeneric) {
+            this.genericFields.concat(result.result.fields);
+            this.genericFieldViews.concat(result.result.fieldView);
+            this.genericdata = { ...this.genericdata, ...result.result.data };
+            this.commonService.setViewInformation(
+              this.genericFields,
+              this.genericFieldViews,
+              this.genericdata,
+              true,
+            );
+          } else {
+            this.fields.concat(result.result.fields);
+            this.fieldViews.concat(result.result.fieldView);
+            this.data = { ...this.data, ...result.result.data };
+            this.commonService.setViewInformation(
+              this.fields,
+              this.fieldViews,
+              this.data,
+              false,
+            );
+          }
+          // makeGridsterPolicy()
+          // ! softCode this later
+  
+          if (isGeneric) {
+            makeGridsterPolicy(
+              this.genericGridsterPolicy['body'][tabInfo.tabContainerId]['1240'][
+                'childs'
+              ][tabInfo.tabKey].childs,
+              result.result.fields,
+              result.result.fieldView,
+              this.genericdata,
+              0,
+              0,
+              0,
+              this.commonService,
+            );
+  
+            const containerArray = findObjectWithValRepresentation(
+              this.genericGridsterPolicy['body'][tabInfo.tabContainerId]['1240'][
+                'childs'
+              ][tabInfo.tabKey].childs,
               '1240',
-              isMagicEnabled,
+              26,
+              [],
             );
-            const maxHeight = Math.max(
-              output.maxHeight[0],
-              output.maxHeight[1],
+            const isMagicEnabled = this.commonService.getMagicMode();
+  
+            // containerKeys.forEach((key) => {
+            containerArray.forEach((containerObject: any) => {
+              const output = fixLayoutWithScreenSize(
+                containerObject['1240'].childs,
+                rowsBasedOnValRepresentation,
+                '1240',
+                isMagicEnabled,
+              );
+              const maxHeight = Math.max(
+                output.maxHeight[0],
+                output.maxHeight[1],
+              );
+              containerObject['1240'].layout.rows =
+                Math.ceil(maxHeight * 1.5) + 5;
+  
+              console.log('This is the container object', containerObject);
+            });
+            tabInfo['type'] = 'policy';
+            this.commonService.setTabPolicy(tabInfo);
+            this.commonService.emitGenericGridster(this.genericGridsterPolicy);
+            if (!this.viewMapType) {
+              this.commonService.emitGridster(this.genericGridsterPolicy);
+              // this.isBodyLoading = false;
+  
+              this.commonService.setMagicModeLoaderListener(false);
+            }
+          } else {
+            makeGridsterPolicy(
+              this.gridsterPolicy['body'][tabInfo.tabContainerId]['1240'][
+                'childs'
+              ][tabInfo.tabKey].childs,
+              result.result.fields,
+              result.result.fieldView,
+              this.data,
+              0,
+              0,
+              0,
+              this.commonService,
+              null,
+              null,
+              null,
+              'body',
             );
-            containerObject['1240'].layout.rows =
-              Math.ceil(maxHeight * 1.5) + 5;
-
-            console.log('This is the container object', containerObject);
-          });
-          tabInfo['type'] = 'policy';
-          this.commonService.setTabPolicy(tabInfo);
-          this.commonService.emitGenericGridster(this.genericGridsterPolicy);
-          if (!this.viewMapType) {
-            this.commonService.emitGridster(this.genericGridsterPolicy);
+  
+            const containerArray = findObjectWithValRepresentation(
+              this.gridsterPolicy['body'][tabInfo.tabContainerId]['1240'][
+                'childs'
+              ][tabInfo.tabKey].childs,
+              '1240',
+              26,
+              [],
+            );
+            const isMagicEnabled = this.commonService.getMagicMode();
+  
+            // containerKeys.forEach((key) => {
+            containerArray.forEach((containerObject: any) => {
+              const output = fixLayoutWithScreenSize(
+                containerObject['1240'].childs,
+                rowsBasedOnValRepresentation,
+                '1240',
+                isMagicEnabled,
+              );
+              const maxHeight = Math.max(
+                output.maxHeight[0],
+                output.maxHeight[1],
+              );
+              containerObject['1240'].layout.rows =
+                Math.ceil(maxHeight * 1.5) + 5;
+  
+              console.log('This is the container object', containerObject);
+            });
+            tabInfo['type'] = 'policy';
+            this.commonService.setTabPolicy(tabInfo);
+            this.commonService.emitGridster(this.gridsterPolicy);
             // this.isBodyLoading = false;
-
             this.commonService.setMagicModeLoaderListener(false);
           }
-        } else {
-          makeGridsterPolicy(
-            this.gridsterPolicy['body'][tabInfo.tabContainerId]['1240'][
-              'childs'
-            ][tabInfo.tabKey].childs,
-            result.result.fields,
-            result.result.fieldView,
-            this.data,
-            0,
-            0,
-            0,
-            this.commonService,
-            null,
-            null,
-            null,
-            'body',
-          );
-
-          const containerArray = findObjectWithValRepresentation(
-            this.gridsterPolicy['body'][tabInfo.tabContainerId]['1240'][
-              'childs'
-            ][tabInfo.tabKey].childs,
-            '1240',
-            26,
-            [],
-          );
-          const isMagicEnabled = this.commonService.getMagicMode();
-
-          // containerKeys.forEach((key) => {
-          containerArray.forEach((containerObject: any) => {
-            const output = fixLayoutWithScreenSize(
-              containerObject['1240'].childs,
-              rowsBasedOnValRepresentation,
-              '1240',
-              isMagicEnabled,
-            );
-            const maxHeight = Math.max(
-              output.maxHeight[0],
-              output.maxHeight[1],
-            );
-            containerObject['1240'].layout.rows =
-              Math.ceil(maxHeight * 1.5) + 5;
-
-            console.log('This is the container object', containerObject);
-          });
-          tabInfo['type'] = 'policy';
-          this.commonService.setTabPolicy(tabInfo);
-          this.commonService.emitGridster(this.gridsterPolicy);
-          // this.isBodyLoading = false;
+          console.log('ADDINGAFECTE');
+          addAffectee(this.commonService);
+        },
+        (error) => {
+          console.log('!! error from read', error);
           this.commonService.setMagicModeLoaderListener(false);
+          this.isBodyLoading = false;
+          this.isLoading = false;
+        },
+      );
+    } 
+      else{
+
+        if(isGeneric){
+          this.genericGridsterPolicy['header'] = {}
+          this.genericGridsterPolicy['body'] = {}
+        }else{
+          this.gridsterPolicy['header'] = {}
+          this.gridsterPolicy['body'] = {}
         }
-        console.log('ADDINGAFECTE');
-        addAffectee(this.commonService);
-      },
-      (error) => {
-        console.log('!! error from read', error);
-        this.commonService.setMagicModeLoaderListener(false);
-        this.isBodyLoading = false;
-        this.isLoading = false;
-      },
-    );
+      }
+    
   }
 
   utcToEpoch(datestring: Date) {

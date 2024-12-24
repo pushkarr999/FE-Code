@@ -1990,6 +1990,10 @@ export class TableCardComponent {
   //used to navigate to the magic mode of the embedded viewMap
   openEditMode(event: any) {
     event.stopPropagation();
+
+    console.log('setting urls',this.router.url,this.router,this.activatedRoute)
+    this.commonService.setUrl(this.router.url)
+
     this.router.navigate(['list'], {
       queryParams: {
         collection:

@@ -185,6 +185,9 @@ export class CommonService {
   otherViewMapsHashmap: any = {};
   magicModalData: any = '';
   resourceType: string = '';
+  queryParams!: any;
+  url!: any;
+  currentView!: string;
 
   setmagicNavbarData(data: any, collection: string) {
     const subscriptionData = {
@@ -1176,5 +1179,27 @@ export class CommonService {
 
   getLimitAndSort() {
     return this.limitAndSort;
+  }
+
+  setUrl(url: any) {
+
+      // Create a URL object to parse the URL
+      const urlObj = new URL(url);  // 'window.location.href' is needed for relative URLs
+    
+      // Get the path (without query params)
+      const path = urlObj.pathname;
+    
+      // Convert query parameters into an object
+      const queryParams: { [key: string]: string } = {};
+      urlObj.searchParams.forEach((value, key) => {
+        queryParams[key] = value;
+      });
+
+    this.url = url;
+    this.currentView = path
+    this.queryParams = {}
+  }
+  getUrl() {
+    return { url: this.url, queryParams: this.queryParams };
   }
 }

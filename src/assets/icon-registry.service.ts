@@ -13,6 +13,12 @@ export class IconRegistryService {
   ) {}
   registerIconsFromSVG() {
     this.iconRegistry.addSvgIcon(
+      'magicNavBack',
+      this.sanitizer.bypassSecurityTrustResourceUrl(
+        '../assets/images/backButton.svg', //svg resource
+      ),
+    );
+    this.iconRegistry.addSvgIcon(
       'changePassword',
       this.sanitizer.bypassSecurityTrustResourceUrl(
         '../assets/images/changePassword.svg', //svg resource

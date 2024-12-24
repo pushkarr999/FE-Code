@@ -373,6 +373,26 @@
     <!-- <div class="exitButton" (click)="closeMagicMode()">
       <mat-icon class="exitIcon" svgIcon="exit"></mat-icon> Exit
     </div> -->
+    <app-magic-button
+    (click)="{}"
+    [element]="{
+      name: 'Back',
+      fIcon: 'magicNavBack',
+      disabled: disableBack,
+      canEdit: disableBack,
+      theme: { 
+      fill: disableBack?'#343A40':'#DEE2E6',
+      color: disableBack ?'#343A40':'#DEE2E6',
+      'background-color':'transparent',
+      'disabled-color':'',
+      'margin-top': '4px',
+      'border-radius': '4px !important',
+      'padding-inline': '8px',
+      'margin-right': '-8px',
+      'margin-left': '6px',
+       },
+    }"
+  ></app-magic-button>
     <app-button
       (click)="closeMagicMode()"
       [element]="footerPolicy"

@@ -1573,8 +1573,6 @@ export class UiBuilderComponent {
                 idex: false,
                 dbType: 0,
               },
-              name: fieldName,
-              key: fieldkey,
             },
             {
               fType: 102,
@@ -1583,6 +1581,8 @@ export class UiBuilderComponent {
                 idex: false,
                 dbType: 0,
               },
+              name: fieldName,
+              key: fieldkey,
             },
             {
               fType: 104,

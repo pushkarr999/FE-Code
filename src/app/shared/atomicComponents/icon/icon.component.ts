@@ -20,7 +20,7 @@ export class IconComponent {
 
   constructor(private commonService: CommonService) {}
   ngOnInit() {
-    if (this.element.hasOwnProperty('childs')) {
+    if (this.element && this.element.hasOwnProperty('childs')) {
       for (let childs in this.element['childs']) {
         if (this.element['childs'][childs] !== undefined) {
           let childElement = this.element['childs'][childs];
@@ -33,11 +33,13 @@ export class IconComponent {
 
   closeMenu() {
     this.isMenuOpen = !this.isMenuOpen;
+    
   }
 
   callCta(element: FieldInterface) {
     if (!this.magicModeEnabled) {
       this.isMenuOpen = !this.isMenuOpen;
+      console.log("In callCta of icon component", this.isMenuOpen)
       this.commonService.callCta(element);
     }
   }

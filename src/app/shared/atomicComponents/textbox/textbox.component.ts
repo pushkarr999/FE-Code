@@ -38,6 +38,7 @@ export class TextboxComponent implements ControlValueAccessor {
   @Input() inMagicModal: boolean = false;
   @Output() valueChange = new EventEmitter<any>();
   @Input() isChangePassModal: boolean = false;
+  @Output() input = new EventEmitter<any>();
 
   @ViewChild('labelContent') labelContent!: ElementRef;
   tooltipText: any = '';
@@ -84,7 +85,7 @@ export class TextboxComponent implements ControlValueAccessor {
   inputChanges(event: any) {
     this.valueChange.emit({ value: event.target.value, key: this.element.key });
     this.valueChanged(event?.target?.value);
-
+    this.input.emit(event);
     if (this.element.cta !== undefined) {
       clearTimeout(this.changeTimeout);
       this.changeTimeout = setTimeout(() => {

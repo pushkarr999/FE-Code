@@ -761,7 +761,7 @@ export class ContainerComponent {
           !this.containerFieldChangeDueMagicModeToggle &&
           !this.isTableCardDragged &&
           !this.dialogFieldDropped &&
-          this.changedItems
+          Object.keys(changedItems).length > 0
         ) {
           this.containerFieldChanged(changedItems);
         } else {

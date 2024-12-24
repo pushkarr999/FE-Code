@@ -78,6 +78,8 @@ import { NewFieldModalComponent } from './new-field-modal/new-field-modal.compon
 import { ChangePasswordModalComponent } from './change-password-modal/change-password-modal.component';
 import { ChangeOrgModalComponent } from './change-org-modal/change-org-modal.component';
 import { AuthModule } from 'src/app/core/modules/auth/auth.module';
+import { ChooseOrgUcComponent } from './choose-org-uc/choose-org-uc.component';
+import { OrgCardsComponent } from './org-cards/org-cards.component';
 // import { ChooseOrgComponent } from 'src/app/core/modules/auth/choose-org/choose-org.component';
 // import { NewFieldModalComponent } from './new-field-modal/new-field-modal.component';
 // import { NgxDaterangepickerMd } from 'ngx-daterangepicker-material';
@@ -146,6 +148,8 @@ import { AuthModule } from 'src/app/core/modules/auth/auth.module';
     SearchSeeMoreComponent,
     ChangePasswordModalComponent,
     ChangeOrgModalComponent,
+    ChooseOrgUcComponent,
+    OrgCardsComponent,
     // NewFieldModalComponent,
     // ChooseOrgComponent
     // NewFieldModalComponent,
@@ -165,7 +169,7 @@ import { AuthModule } from 'src/app/core/modules/auth/auth.module';
     ColorPickerModule,
     ClipboardModule,
     NgxDaterangepickerMd.forRoot(),
-    // AuthModule,
+    AuthModule, //! Need to find a solution, this brings the auth page in nav view and search-view
   ],
   schemas: [CUSTOM_ELEMENTS_SCHEMA],
   exports: [

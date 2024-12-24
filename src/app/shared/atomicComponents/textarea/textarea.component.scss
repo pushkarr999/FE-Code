@@ -107,7 +107,9 @@ textarea {
     height: 100% !important;
   }
 }
-
+.textArea::placeholder{
+  color: #ADB5BD !important;
+}
 .textareaContainer {
   display: flex;
   min-width: 100%;

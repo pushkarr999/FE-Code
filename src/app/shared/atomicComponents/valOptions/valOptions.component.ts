@@ -395,8 +395,6 @@ export class ValOptionsComponent implements OnInit, AfterViewInit {
             );
           }
           return;
-        } else if (0) {
-          //checking for valueType
         } else if (
           this.valueType == REV_VALUETYPE_ENUM['BOOLEAN'] &&
           !this.checkBoolean(String(this.keyTextboxElement.fValue))

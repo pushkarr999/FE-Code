@@ -117,7 +117,7 @@ export class MagicModalComponent {
       },
     },
     valRepresentation: 2,
-    fIcon: 'save',
+    fIcon: 'saveBlue',
     name: 'Save',
     cta: {
       click: {

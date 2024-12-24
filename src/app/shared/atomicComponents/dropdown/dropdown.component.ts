@@ -358,7 +358,7 @@ export class DropdownComponent
     }
     if (changes['element']) {
       //change the keys of type number to string so that dropdown can work
-      if (this.element.fType != 6 && this.element.fType != 8) {
+      if (this.element.fType != 6 && this.element.fType != 8 && this.element.fValue != null) {
         //change the keys of type number to string so that dropdown can work
         if (typeof this.element.fValue == 'number') {
           this.dropdownValue = this.element.fValue + '';
@@ -919,18 +919,19 @@ export class DropdownComponent
 
       openDialog.afterClosed().subscribe((result) => {
         if (result != null) {
-          console.log('final data in dropdown');
-          this.dropdownValue = result.returnData;
+          console.log('final data in dropdown',result);
+          this.isDropdownValueArray = this.checkDropdownValueisArray();
           this.element.fValue = result.returnData;
           this.fvalueCopy = result.returnData;
-
+          
           //adding new valueoptions without duplication
           if (this.element.valueOptions)
-            this.element.valueOptions = this.mergeArraysWithoutDuplicates(
-              this.element?.valueOptions,
-              result.valueOptions,
+          this.element.valueOptions = this.mergeArraysWithoutDuplicates(
+            this.element?.valueOptions,
+            result.valueOptions,
             );
-
+            
+          this.dropdownValue = result.returnData;
           this.unselectedOptions = this.getUnselectedOptions();
 
           //recalculating idNameMap

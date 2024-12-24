@@ -293,7 +293,7 @@ export class VerifyComponent implements OnInit {
         const refreshToken = getTokenResult.headers.get('refresh-token');
         const workflowToken = getTokenResult.headers.get('workflow-token');
 
-        let rememberMe = this.commonService.getRememberMe();
+        let rememberMe =localStorage.getItem('rememberMe') as any;
         if (rememberMe == undefined) {
           rememberMe = true;
         }

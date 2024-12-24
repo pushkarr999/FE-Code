@@ -1,4 +1,4 @@
-<div *ngIf="element.fValue !== undefined || element.fIcon !== undefined">
+<div *ngIf="element !== undefined && (element.fValue !== undefined || element.fIcon !== undefined)">
   <div class="hoverIcon" *ngIf="element.childs">
     <mat-icon
       *ngIf="element.childs && !magicModeEnabled"
@@ -27,13 +27,13 @@
     ]"
   ></mat-icon>
 </div>
-<mat-menu #menuIcon="matMenu" style="height: 200px" (close)="closeMenu()">
+<mat-menu #menuIcon="matMenu" style="height: 200px" (click)="closeMenu()" (close)="closeMenu()">
   <!-- changes have occurred -->
   <app-ui-builder
     [bgColor]="'white'"
     [resourceId]="resourceId"
     [canvasId]="canvasId"
-    *ngIf="element.childs != undefined && isMenuOpen"
+    *ngIf="element !== undefined && element.childs != undefined && isMenuOpen"
     class="heightClass"
     [gridsterPolicy]="element.childs"
     [ngStyle]="{ height: menuRowHeight * 16 + 'px' }"

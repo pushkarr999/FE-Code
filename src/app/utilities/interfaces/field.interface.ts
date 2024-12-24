@@ -1,4 +1,5 @@
 export default interface FieldInterface {
+
   parentGridKey?: string;
   parent?: string;
   gridKey?: string;
@@ -152,4 +153,5 @@ export default interface FieldInterface {
   visible_edit_affectee?: Array<string>;
   access_view?: boolean;
   access_control?: boolean;
+  prefixIcon?: any;
 }

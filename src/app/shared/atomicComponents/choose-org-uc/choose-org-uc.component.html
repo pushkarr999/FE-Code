@@ -1,0 +1,22 @@
+<div class="chooseOrgContainer">
+    <div class="loaderClass" *ngIf="isLoading"><mat-icon
+        *ngIf="isLoading"
+        class="iconStyle buttonLoader"
+        [svgIcon]="'buttonLoader'"
+      ></mat-icon></div>
+    <div class="searchField" *ngIf="!isLoading">
+     
+      <div class="internalSearch">
+      <app-textbox (input)="searchOrg()" [element]="searchOrgElement"></app-textbox>
+    </div></div>
+    <div class="orgCards" *ngIf="!isLoading">
+      <app-org-cards
+        (emitClick)="chooseOrg($event)"
+        (isLoading)="isLoading"
+        *ngIf="filteredOrgList.length > 0"
+        [elementList]="filteredOrgList"
+      ></app-org-cards>
+    </div>
+    <div *ngIf="filteredOrgList.length == 0 && !isLoading">No orgs found</div>
+  </div>
+  

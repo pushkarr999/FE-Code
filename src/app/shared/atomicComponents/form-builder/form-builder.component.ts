@@ -976,7 +976,7 @@ export class FormBuilderComponent implements OnInit, OnChanges {
         this.changedItems = changedItems;
         if (
           !this.formFieldChangeDueToIncorrectDrop &&
-          !this.dialogFieldDropped
+          !this.dialogFieldDropped  && Object.keys(changedItems).length > 0
         ) {
           console.log('Form Field Has changed once', changedItems);
           this.formFieldChanged(changedItems, {});
@@ -1792,7 +1792,7 @@ export class FormBuilderComponent implements OnInit, OnChanges {
       action: 1,
     };
 
-    this.commonService.setMagicModeLoaderListener(true);
+    // this.commonService.setMagicModeLoaderListener(true);
 
     this.backendService.write(data).subscribe(
       (result: any) => {

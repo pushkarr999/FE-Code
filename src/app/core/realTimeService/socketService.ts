@@ -54,7 +54,7 @@ export class SocketService {
     });
 
     this.socket.on('disconnect', (reason) => {
-      console.warn('$Socket Disconnected:', reason);
+      // console.warn('$Socket Disconnected:', reason);
     });
     if (Object.keys(tableData).length > 0) {
       this.socket.on('commonServiceEmitter', (message) => {
