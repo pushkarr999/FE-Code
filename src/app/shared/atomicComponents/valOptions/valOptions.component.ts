@@ -478,7 +478,7 @@ export class ValOptionsComponent implements OnInit, AfterViewInit {
           if (
             change.newKey &&
             tempLabelsCopy.some(
-              (item) => item.key === change.newKey && item.id !== tempItem.id,
+              (item) => item.key == change.newKey && item.id !== tempItem.id,
             )
           ) {
             itemErrors.push(

@@ -169,7 +169,7 @@ import { OrgCardsComponent } from './org-cards/org-cards.component';
     ColorPickerModule,
     ClipboardModule,
     NgxDaterangepickerMd.forRoot(),
-    AuthModule, //! Need to find a solution, this brings the auth page in nav view and search-view
+    // AuthModule, //! Need to find a solution, this brings the auth page in nav view and search-view
   ],
   schemas: [CUSTOM_ELEMENTS_SCHEMA],
   exports: [

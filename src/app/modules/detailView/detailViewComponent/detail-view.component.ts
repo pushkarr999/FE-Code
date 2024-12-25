@@ -915,12 +915,16 @@ export class DetailViewComponent implements OnInit, OnDestroy {
       ? 0
       : element?.readSource;
 
-    if(Object.keys(newFieldFormat).length > 1){      
+      if(Object.keys(newFieldFormat).length > 1){ 
+        if(!isNaN(parseInt(this.resourceId))){
+          newFieldFormat={ ...newFieldFormat, query: `_id eq '${this.resourceId}' ` }     
+        }
       const data = {
         orgs_id: userCredentials.orgId,
         users_id: userCredentials.userId,
         roles_id: userCredentials.roleId,
-        fields: { ...newFieldFormat, query: `_id eq '${this.resourceId}' ` },
+        
+        fields: newFieldFormat,
         fieldViews: fieldviews_id.filter((fv_id) => fv_id != null),
         conditionSource: `getSource eq ${readSource}`,
         collection: this.collection,

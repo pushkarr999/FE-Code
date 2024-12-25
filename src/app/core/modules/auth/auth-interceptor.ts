@@ -54,6 +54,7 @@ export class AuthInterceptorService implements HttpInterceptor {
                 // const refreshToken = newToken.headers.get(
                 //   'refresh-token'
                 // ) as string;
+                // let rememberMe=this.commonService.getRememberMe()
                 let rememberMe = localStorage.getItem('rememberMe') as any;
                 if (rememberMe == undefined) {
                   rememberMe = true;

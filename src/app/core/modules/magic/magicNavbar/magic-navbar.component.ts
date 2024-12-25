@@ -2663,9 +2663,10 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
   navigateBack(){
     let urlObj = this.commonService.getUrl()
         if((urlObj?.view != undefined || urlObj?.view != null) && (urlObj?.queryParams != undefined || urlObj?.queryParams != null)) {
-          this.router.navigate([urlObj?.view], { queryParams: urlObj?.queryParams });
           this.disableBack = true;
-          console.log('getting url back true',this.disableBack)
+          this.commonService.setUrl(null)
+          this.router.navigate([urlObj?.view], { queryParams: urlObj?.queryParams });
+          console.log('getting url back true',urlObj,this.disableBack)
         }
   }
 }
