@@ -302,9 +302,9 @@ export class AddRecourceModalComponent {
         listPayload.fields.listTable['relation.source'] = 1;
         listPayload.collection = 'fields';
         listPayload.fields.listTable['query'] =
-          `dbConfig.source eq '${this.data['collection']}' and fType in [${magicNavExistingFieldsQuery}] and state eq 0 `;
+          `dbConfig.source eq '${this.data['collection']}' and fType in [${magicNavExistingFieldsQuery}] and state eq 0 and key ne 'navbars'`;
         listPayload.fields.paginator['query'] =
-          `dbConfig.source eq '${this.data['collection']}' and fType in [${magicNavExistingFieldsQuery}] and state eq 0 `;
+          `dbConfig.source eq '${this.data['collection']}' and fType in [${magicNavExistingFieldsQuery}] and state eq 0 and key ne 'navbars'`;
         if (idsForQuery.length > 0) {
           listPayload.fields.listTable['query'] +=
             `and _id nin [${idsForQuery.map((id) => `'${id}'`).join(', ')}] `;

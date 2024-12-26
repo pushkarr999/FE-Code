@@ -1073,6 +1073,8 @@ export class ContainerComponent {
     //!NEED TO CHANGE THIS
     fieldViews[1240].layout.rows += 2;
 
+    console.log("This is the child now",this.child, this.child[formKey],formKey);
+    
     changedData.push({
       view: { ...fieldViews },
       _id: this.child[formKey].fieldviews_id,
@@ -1159,6 +1161,8 @@ export class ContainerComponent {
     if (changedData.length > 0) {
       this.commonService.setMagicModeLoaderListener(true);
       this.onChangeContainerItems(maxHeight, changedData);
+    }else{
+      this.commonService.changePage(0);
     }
   }
 
@@ -1976,7 +1980,7 @@ export class ContainerComponent {
         this.onAddContainerItems(id);
 
         //--------seemed unnecessary as of now
-        // this.commonService.changePage(0);
+        
 
         // window.dispatchEvent(new Event('resize'));
         this.snackBar.openFromComponent(

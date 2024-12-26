@@ -1200,7 +1200,7 @@ export const ADD_SIDEBAR_PER_VIEW: DataInterface = {
     [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 16, 17, 18],
   ],
   search: [[], ['14', '15'], [0, 7, 4]],
-  navbar: [['3'], ['12', '15'], [12, 21]],
+  navbar: [[], ['12', '15'], [12, 21]], //add 3 for accordion
   flow: [[], []],
 };
 

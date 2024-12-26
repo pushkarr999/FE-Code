@@ -56,7 +56,8 @@ export class AuthInterceptorService implements HttpInterceptor {
                 // ) as string;
                 // let rememberMe=this.commonService.getRememberMe()
                 let rememberMe = localStorage.getItem('rememberMe') as any;
-                if (rememberMe == undefined) {
+                console.log('$rememberMe', rememberMe);
+                if (rememberMe === undefined) {
                   rememberMe = true;
                 }
                 this.commonService.setToken(accessToken, null, rememberMe);

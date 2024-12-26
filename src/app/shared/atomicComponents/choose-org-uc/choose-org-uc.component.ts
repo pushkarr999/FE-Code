@@ -161,20 +161,29 @@ export class ChooseOrgUcComponent implements OnInit, OnChanges {
         collection: 'users',
         fields: {
           nameOfOrgs: 1,
+          orgs:1,
           query: `_id eq '${userCredentials.userId}'`,
         },
       };
       this.isLoading = true;
       this.backendService.readv4(data).subscribe((result: any) => {
-        console.log('orgs list read result', result.result.data.nameOfOrgs);
+        console.log('orgs list read result', result.result.data);
         if (result.result.data.nameOfOrgs) {
-          orgs = result.result.data.nameOfOrgs.map((org: any) => ({
-            title: name,
-            orgs_id: org._id,
-            orgs_name: org.name,
-          }));
+          // orgs = result.result.data.nameOfOrgs.map((org: any) => ({
+          //   title: name,
+          //   orgs_id: org._id,
+          //   orgs_name: org.name,
+          // }));
+          const orgs = result.result.data.nameOfOrgs
+  .filter((org: any) => result.result.data.orgs.some((user: any) => user.orgs_id === org._id && user.users_state))
+  .map((org: any) => ({
+    title: org.name,
+    orgs_id: org._id,
+    orgs_name: org.name,
+  }));
 
-          orgs?.forEach((org) => {
+
+          orgs?.forEach((org: { orgs_id: any; orgs_name: any; departments_id: any; }) => {
             const indexOf = this.orgList.findIndex(
               (savedOrg) => savedOrg.orgs_id == org.orgs_id,
             );

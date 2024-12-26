@@ -715,17 +715,18 @@ export class CommonService {
   setToken(
     accessToken: string,
     refreshToken: string | null,
-    rememberMe: boolean,
+    rememberMe: boolean |string,
   ) {
-    console.log('SetToken Log', rememberMe, refreshToken);
+    console.log('SetToken Log', structuredClone(rememberMe), refreshToken);
     if (accessToken != undefined || accessToken != null) {
       this.accessToken = accessToken;
     }
     if (refreshToken != undefined || refreshToken != null) {
       this.refreshToken = refreshToken;
     }
-    localStorage.setItem('rememberMe', rememberMe as any);
-    if (rememberMe) {
+    console.log('$rememberMe ',structuredClone(rememberMe));
+    if (rememberMe=='true' || (typeof rememberMe=='boolean' && rememberMe)) {
+      console.log('$rememberMe is true');
       localStorage.setItem('accessToken', accessToken);
       localStorage.setItem('rememberMe', rememberMe as any);
       if (refreshToken) {
@@ -739,6 +740,8 @@ export class CommonService {
         sessionStorage.setItem('refreshToken', refreshToken as string);
       }
     }
+    localStorage.setItem('rememberMe', rememberMe as any);
+
   }
 
   getToken() {

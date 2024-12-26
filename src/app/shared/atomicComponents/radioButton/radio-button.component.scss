@@ -1,3 +1,6 @@
+.disabledRadio{
+  cursor: not-allowed;
+}
 .radioContainer {
   display: flex;
   min-width: 26.5ch;
@@ -7,6 +10,7 @@
   font-family: Poppins;
   color: #6c757d;
   font-size: 0.75rem;
+
   .Label {
     // position: fixed;
     font-size: inherit;

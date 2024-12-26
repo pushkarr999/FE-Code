@@ -1488,11 +1488,18 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
                     field.key != undefined &&
                     selectedKeys.includes(field.key as string)
                   ) {
+                    
                     if (
                       !Array.isArray((this.selectedElement as any)[field.key])
-                    ) {
-                      field.fValue =
-                        (this.selectedElement as any)[field.key] || '';
+                      ) {
+                      console.log("This is the key found",field.key, (this.selectedElement as any)[field.key]);
+
+                      if((this.selectedElement as any)[field.key] == undefined || (this.selectedElement as any)[field.key] == null){
+                        field.fValue ='';
+                      }
+                      else{
+                        field.fValue = (this.selectedElement as any)[field.key]
+                      }
                       // this.cdr.detectChanges();
                     } else if (
                       Array.isArray((this.selectedElement as any)[field.key]) &&
@@ -1881,12 +1888,12 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
       },
     });
     if (
-      this.router.url.includes('search') ||
-      this.router.url.includes('navbar')
+      this.router.url.includes('search?') ||
+      this.router.url.includes('navbar?')
     ) {
       let url = this.router.url;
-      url = url.replace('search', 'list');
-      url = url.replace('navbar', 'list');
+      url = url.replace('search?', 'list?');
+      url = url.replace('navbar?', 'list?');
       url = url.replace('&magic=true', '');
       this.router.navigateByUrl(url);
     }

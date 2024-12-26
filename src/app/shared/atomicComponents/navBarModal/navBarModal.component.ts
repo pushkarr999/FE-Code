@@ -71,7 +71,7 @@ export class NavBarModalComponent implements OnInit, AfterViewInit {
   };
   dataBaseField: FieldInterface = {
     name: 'Database Type',
-    canEdit: true,
+    canEdit: false,
     fValue: 'application',
     valueOptions: [
       {
@@ -101,7 +101,7 @@ export class NavBarModalComponent implements OnInit, AfterViewInit {
   };
   foreignKeyField: FieldInterface = {
     name: 'Foreign Key',
-    canEdit: true,
+    canEdit: false,
     fValue: '_id',
     valueOptions: [
       {

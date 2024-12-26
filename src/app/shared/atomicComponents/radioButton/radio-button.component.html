@@ -1,4 +1,6 @@
-<div class="radioContainer" [customStyle]="element">
+<div class="radioContainer" [customStyle]="element"
+  [ngClass]="{ 'disabledRadio': !element.canEdit }"
+>
   <div
     class="labelAndIcon"
     *ngIf="
@@ -103,6 +105,8 @@
         [disabled]="magicModeEnabled || !element.canEdit"
         ngDefaultControl
         (change)="valueChanged(element.fValue)"
+    
+
       >
         <!-- for normal radio -->
         <div *ngIf="element[1240].valRepresentation !== 41" class="options">

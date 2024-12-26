@@ -938,6 +938,7 @@ export class DetailViewComponent implements OnInit, OnDestroy {
       this.backendService.readv4(data).subscribe(
         (result: any) => {
           this.isLoading = false;
+          this.isBodyLoading = false;
           if (this.resourceId === 'addResource') {
             const selectedElementData =
               this.commonService.getselectElementForAddResource();
@@ -1231,7 +1232,8 @@ export class DetailViewComponent implements OnInit, OnDestroy {
         },
       );
     }else{
-
+      this.isBodyLoading = false;
+      this.isLoading = false;
       if(isGeneric){
         this.genericGridsterPolicy['header'] = {}
         this.genericGridsterPolicy['body'] = {}
@@ -2434,7 +2436,8 @@ export class DetailViewComponent implements OnInit, OnDestroy {
       );
     } 
       else{
-
+        this.isBodyLoading = false;
+        this.isLoading = false;
         if(isGeneric){
           this.genericGridsterPolicy['header'] = {}
           this.genericGridsterPolicy['body'] = {}

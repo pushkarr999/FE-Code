@@ -1638,7 +1638,7 @@ export class FormBuilderComponent implements OnInit, OnChanges {
         result?.object &&
         result?.object != undefined &&
         result?.object != null
-      ) {
+      ) {        
         if (result.buttonId == '6') {
           const relations = {
             source: result.object['dbConfig.source'].key,
@@ -1648,6 +1648,14 @@ export class FormBuilderComponent implements OnInit, OnChanges {
           };
           fields = { ...fields, relation: relations };
         } else if (result.buttonId == '7') {
+
+          //set textbox valRep for influx fields
+          if(result.object['dbConfig.dbType'] != undefined){
+            if(result.object['dbConfig.dbType'] == 1){
+              fieldViews[1240].valRepresentation = 11;
+            }
+          }
+
           const relations = {
             source: result.object.key,
             queryKey: '_id',
