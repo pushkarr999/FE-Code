@@ -8,6 +8,9 @@
   mat-flat-button
   (click)="callCta(element, $event, 'button')"
   [customStyle]="element"
+  [ngStyle]="{
+    stroke: element.stroke && element.stroke == true ? '#e3e6e8' : '',
+  }"
   [disabled]="isEditable() ? isEditable() : element.disabled"
   color="primary"
   [ngClass]="[

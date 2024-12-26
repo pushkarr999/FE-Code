@@ -110,7 +110,7 @@ export class NavbarComponent {
       }
     });
 
-    if (this.router.url.includes('magic')) {
+    if (this.router.url.includes('magic=true')) {
       this.magicMode = true;
     } else {
       this.magicMode = false;

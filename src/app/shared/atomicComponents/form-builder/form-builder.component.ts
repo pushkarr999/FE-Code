@@ -117,6 +117,7 @@ export class FormBuilderComponent implements OnInit, OnChanges {
   magicModeEnabled: boolean = false; // whether magic mode is enabled
   resultDate!: any;
 
+  droppedFieldView: any; //dropped field view for change event
   developerMode: boolean = false;
   formTheme: any = {
     key: 'icon123',
@@ -410,17 +411,18 @@ export class FormBuilderComponent implements OnInit, OnChanges {
         }
 
         //dont trigger change for these type of fields from NEW_FIELDS_DATA
-        if (
-          id == '5' ||
-          id == '6' ||
-          id == '7' ||
-          id == '8' ||
-          id == '9' ||
-          id == '15' ||
-          id == '16'
-        ) {
-          this.dialogFieldDropped = true;
-        }
+        // if (
+        //   id == '5' ||
+        //   id == '6' ||
+        //   id == '7' ||
+        //   id == '8' ||
+        //   id == '9' ||
+        //   id == '15' ||
+        //   id == '16'
+        // ) {
+        //always triggering dialogFieldDropped true as newFieldModal is opened
+        this.dialogFieldDropped = true;
+        // }
 
         if (
           FORM_FIELDS[obj.element.id] == true ||
@@ -461,7 +463,8 @@ export class FormBuilderComponent implements OnInit, OnChanges {
     this.widgetDragStopSubscription = this.commonService
       .getWidgetDragStop()
       .subscribe((obj: any) => {
-        this.dialogFieldDropped = false;
+        this.dialogFieldDropped = true;
+        //console.log('Cleared event handlers get drag stop', this.eventHandlers);
         let element: any = document.getElementById(this.element.key || '');
         if (element) {
           // Remove all event listeners
@@ -712,7 +715,7 @@ export class FormBuilderComponent implements OnInit, OnChanges {
                         this.commonService.setCompleteViewMap(
                           result.data[0].data,
                         );
-                        this.grid.removeWidget(widget);
+                        this.grid.removeWidget(widget, false, true);
                         if (element._id == objectKeys[objectKeys.length - 1]) {
                           if (this.element._id)
                             this.commonService.setHandleFormDelete(
@@ -973,7 +976,8 @@ export class FormBuilderComponent implements OnInit, OnChanges {
         this.changedItems = changedItems;
         if (
           !this.formFieldChangeDueToIncorrectDrop &&
-          !this.dialogFieldDropped
+          !this.dialogFieldDropped &&
+          Object.keys(changedItems).length > 0
         ) {
           console.log('Form Field Has changed once', changedItems);
           this.formFieldChanged(changedItems, {});
@@ -1099,7 +1103,18 @@ export class FormBuilderComponent implements OnInit, OnChanges {
 
             if (data.length > 0 || item.key != undefined) {
               this.formFieldChangeDueToDrop = true;
-              this.onEmptyCellForm(item, layout, id, type || 0);
+
+              //call newfield modal and in after close call on empty cell form with modified item
+              //dialog field dropped?
+              //dont call on id 15 call straight on empty cell form
+              if (id == '15') {
+                //for existing field drop
+                this.onEmptyCellForm(item, layout, id, type || 0);
+              } else {
+                this.openNewFieldDialog(item, layout, id, type || 0);
+              }
+
+              // this.onEmptyCellForm(item, layout, id, type || 0);
             }
             this.setGridStackOptions();
           } else {
@@ -1451,6 +1466,7 @@ export class FormBuilderComponent implements OnInit, OnChanges {
       let changedData: any = [];
       console.log('[CHANGE] these are the changed items', changedKeys);
 
+      this.droppedFieldView = {};
       changedKeys.forEach((key: string, ind: number) => {
         if (this.gridsterPolicy[key] !== undefined) {
           let fields: FieldInterface = {};
@@ -1471,10 +1487,6 @@ export class FormBuilderComponent implements OnInit, OnChanges {
             fieldViews['1240'].layout.cols = changedItem[key].w;
           }
 
-          if (!this.dialogFieldDropped) {
-            this.commonService.setMagicModeLoaderListener(true);
-          }
-
           if (this.gridsterPolicy[key].fieldviews_id != undefined) {
             changedData.push({
               view: { ...fieldViews },
@@ -1486,6 +1498,9 @@ export class FormBuilderComponent implements OnInit, OnChanges {
       });
 
       if (changedData.length > 0) {
+        if (!this.dialogFieldDropped) {
+          this.commonService.setMagicModeLoaderListener(true);
+        }
         const userCredentials = this.commonService.getUserCredentials();
         const fieldViewData = {
           orgs_id: userCredentials.orgId,
@@ -1503,14 +1518,14 @@ export class FormBuilderComponent implements OnInit, OnChanges {
             //console.log('!! response from updateAPI', fieldViewResult);
 
             if (!this.dialogFieldDropped) {
-              this.snackBar.openFromComponent(
-                ToasterComponent,
-                showAPIStatus(
-                  fieldViewResult.data || [{ isSuccess: true }],
-                  fieldViewResult.message,
-                  'update',
-                ),
-              );
+              // this.snackBar.openFromComponent(
+              //   ToasterComponent,
+              //   showAPIStatus(
+              //     fieldViewResult.data || [{ isSuccess: true }],
+              //     fieldViewResult.message,
+              //     'update',
+              //   ),
+              // );
             }
 
             if (
@@ -1554,7 +1569,7 @@ export class FormBuilderComponent implements OnInit, OnChanges {
     const dialogRef = this.dialog.open(ValOptionsComponent, {
       height: '41.34rem',
       width: '20rem',
-      data: { action },
+      data: { action, valueType: fields.valueType },
     });
 
     dialogRef.afterClosed().subscribe((result) => {
@@ -1585,7 +1600,7 @@ export class FormBuilderComponent implements OnInit, OnChanges {
           //console.log(valOptions, 'The valoptions dialog was closed');
           fields = { ...fields, valueOptions: valOptions };
 
-          this.formFieldChanged(this.changedItems, fieldViews);
+          // this.formFieldChanged(this.changedItems, fieldViews);
           this.createFields(fields, fieldViews);
         }
       }
@@ -1632,6 +1647,13 @@ export class FormBuilderComponent implements OnInit, OnChanges {
           };
           fields = { ...fields, relation: relations };
         } else if (result.buttonId == '7') {
+          //set textbox valRep for influx fields
+          if (result.object['dbConfig.dbType'] != undefined) {
+            if (result.object['dbConfig.dbType'] == 1) {
+              fieldViews[1240].valRepresentation = 11;
+            }
+          }
+
           const relations = {
             source: result.object.key,
             queryKey: '_id',
@@ -1676,14 +1698,32 @@ export class FormBuilderComponent implements OnInit, OnChanges {
           }
         }
 
-        this.formFieldChanged(this.changedItems, fieldViews);
+        // this.formFieldChanged(this.changedItems, fieldViews);
         this.createFields(fields, fieldViews);
       } else {
       }
     });
   }
 
-  openNewFieldsDialog(): void {}
+  openNewFieldDialog(item: any, layout: any, id: string, type: number): void {
+    const openDialog = this.dialog.open(NewFieldModalComponent, {
+      height: id == '5' || id == '16' ? '323px' : '248px',
+      width: '320px',
+      data: {
+        id: id,
+        item: item,
+      },
+    });
+
+    openDialog.afterClosed().subscribe((result) => {
+      console.log('afterclose of newfieldmodal', result);
+      if (result != null || result != undefined) {
+        this.dialogFieldDropped = false;
+        let updatedItem = result.item;
+        this.onEmptyCellForm(updatedItem, layout, id, type);
+      }
+    });
+  }
 
   onEmptyCellForm(item: any, itemComponent: any, id: string, type: number) {
     const keysInPolicy = Object.keys(
@@ -1707,14 +1747,14 @@ export class FormBuilderComponent implements OnInit, OnChanges {
       fieldViews['1240']['visibility'] =
         VISIBILITY_ENUM['LABEL_WITH_COLON_AND_VALUE'];
       //console.log(item, 'thisisitemman', id, fields, fieldViews, item.action);
+
+      this.droppedFieldView = fieldViews;
+
       if (id == '5' || id == '16') {
-        this.dialogFieldDropped = true;
         this.openValOptionsDialog(fields, fieldViews, item.action);
       } else if (id == '6' || id == '7' || id == '8' || id == '9') {
-        this.dialogFieldDropped = true;
         this.openRelatedDialog(fields, fieldViews, id);
       } else {
-        this.dialogFieldDropped = false;
         this.createFields(fields, fieldViews);
       }
     } else if (
@@ -1759,16 +1799,16 @@ export class FormBuilderComponent implements OnInit, OnChanges {
       action: 1,
     };
 
-    this.commonService.setMagicModeLoaderListener(true);
+    // this.commonService.setMagicModeLoaderListener(true);
 
     this.backendService.write(data).subscribe(
       (result: any) => {
         //console.log('!! response from write', result);
         this.createFieldViews(fieldViews, result.data[0].data);
-        this.snackBar.openFromComponent(
-          ToasterComponent,
-          showAPIStatus(result.data, result.message, 'Create'),
-        );
+        // this.snackBar.openFromComponent(
+        //   ToasterComponent,
+        //   showAPIStatus(result.data, result.message, 'Create'),
+        // );
       },
       (error) => {
         //console.log('!! error from write', error);
@@ -1839,10 +1879,10 @@ export class FormBuilderComponent implements OnInit, OnChanges {
           result.data[0].data,
           'existingField',
         );
-        this.snackBar.openFromComponent(
-          ToasterComponent,
-          showAPIStatus(result.data, result.message, 'Create'),
-        );
+        // this.snackBar.openFromComponent(
+        //   ToasterComponent,
+        //   showAPIStatus(result.data, result.message, 'Create'),
+        // );
       },
       (error) => {
         //console.log('!! error from write', error);
@@ -1885,14 +1925,14 @@ export class FormBuilderComponent implements OnInit, OnChanges {
         };
 
         this.insertInViewMap(viewMapObj, field, result.data[0].data);
-        this.snackBar.openFromComponent(
-          ToasterComponent,
-          showAPIStatus(
-            result.data || [{ isSuccess: true }],
-            result.message,
-            'create',
-          ),
-        );
+        // this.snackBar.openFromComponent(
+        //   ToasterComponent,
+        //   showAPIStatus(
+        //     result.data || [{ isSuccess: true }],
+        //     result.message,
+        //     'create',
+        //   ),
+        // );
       },
       (error) => {
         //console.log('!! error from write', error);
@@ -1960,6 +2000,8 @@ export class FormBuilderComponent implements OnInit, OnChanges {
     }
     this.backendService.updateAPI(data).subscribe(
       (result: any) => {
+        this.formFieldChanged(this.changedItems, this.droppedFieldView);
+
         //console.log('!! response from updateAPI', result);
         // this.commonService.setCompleteViewMap(result.data);
         this.commonService.setCommonViewMap(result.data);

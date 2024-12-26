@@ -73,6 +73,7 @@
                 </div> -->
         <ng-container *ngIf="section.value">
           <app-ui-builder
+            class="uiBuilderBody"
             [gridsterPolicy]="section.value.childs || {}"
             [viewMapId]="completeViewMap._id"
             [viewMap]="viewMap"
@@ -80,6 +81,7 @@
             [isGroupBy]="i == 1"
             [isSaved]="i == 2"
             [gridKey]="section.key"
+            [autoHeight]="true"
             [unitOptions]="
               i == 2 ? optionsForSaved : optionsForFilterAndGroupBy
             "

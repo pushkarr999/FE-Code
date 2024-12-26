@@ -93,10 +93,12 @@
       [(ngModel)]="element.fValue"
       (ngModelChange)="valueChanged($event)"
       [disabled]="!element.canEdit || (magicModeEnabled && !inMagicModal)"
+      [ngClass]="{ disabledToggle: !element.canEdit }"
     />
     <span
       class="slider"
       [ngClass]="element.fValue ? 'checked' : 'unchecked'"
+      [ngClass]="{ disabledToggle: !element.canEdit }"
     ></span>
   </label>
 

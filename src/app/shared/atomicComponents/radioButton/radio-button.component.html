@@ -1,4 +1,8 @@
-<div class="radioContainer" [customStyle]="element">
+<div
+  class="radioContainer"
+  [customStyle]="element"
+  [ngClass]="{ disabledRadio: !element.canEdit }"
+>
   <div
     class="labelAndIcon"
     *ngIf="
@@ -118,7 +122,7 @@
               option.label!.length >= 25 ? option.label + '' : ''
             "
           >
-            {{ option.label }} {{ magicModeEnabled || !element.canEdit }}
+            {{ option.label }}
           </mat-radio-button>
         </div>
       </mat-radio-group>

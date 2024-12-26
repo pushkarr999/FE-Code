@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
 import { MatSnackBar } from '@angular/material/snack-bar';
 import { Router } from '@angular/router';
 import { BackendService } from 'src/app/core/commonServices/backend.service';
@@ -12,6 +12,8 @@ import { showAPIStatus } from 'src/app/utilities/helpers';
   styleUrls: ['./choose-org.component.scss'],
 })
 export class ChooseOrgComponent implements OnInit {
+  @Input() isChangeOrgModal: boolean = false;
+  @Output() orgSelected: EventEmitter<any> = new EventEmitter<any>();
   orgList: Array<any> = [
     {
       title: 'Org 1',
@@ -140,7 +142,44 @@ export class ChooseOrgComponent implements OnInit {
     this.filteredOrgList = filtered;
   }
   ngOnInit(): void {
-    const orgs = this.commonService.getOrgList();
+    let orgs = this.commonService.getOrgList();
+    if (this.isChangeOrgModal) {
+      const userCredentials = this.commonService.getUserCredentials();
+      const data = {
+        roles_id: userCredentials.roleId,
+        users_id: userCredentials.userId,
+        orgs_id: userCredentials.orgId,
+        collection: 'users',
+        fields: {
+          nameOfOrgs: 1,
+          query: `_id eq '${userCredentials.userId}'`,
+        },
+      };
+      this.backendService.readv4(data).subscribe((result: any) => {
+        console.log('orgs list read result', result.result.data.nameOfOrgs);
+        if (result.result.data.nameOfOrgs) {
+          orgs = result.result.data.nameOfOrgs.map((org: any) => ({
+            title: name,
+            orgs_id: org._id,
+            orgs_name: org.name,
+          }));
+
+          orgs?.forEach((org) => {
+            const indexOf = this.orgList.findIndex(
+              (savedOrg) => savedOrg.orgs_id == org.orgs_id,
+            );
+            if (indexOf == -1) {
+              this.orgList.push({
+                title: org.orgs_name,
+                orgs_id: org.orgs_id,
+                departments_id: org.departments_id,
+                icon: 'magicAdd',
+              });
+            }
+          });
+        }
+      });
+    }
     this.orgList = [];
     orgs?.forEach((org) => {
       const indexOf = this.orgList.findIndex(
@@ -159,16 +198,43 @@ export class ChooseOrgComponent implements OnInit {
     this.filteredOrgList = this.orgList || [];
   }
   chooseOrg(org: any) {
-    const token = this.commonService.getLoginToken();
-    const type = this.commonService.getLoginTokenType();
-    this.getToken(token, type, org.orgs_id, org.departments_id);
+    this.orgSelected.emit(org);
+    const token = this.isChangeOrgModal
+      ? this.getTokenForModal()
+      : this.commonService.getLoginToken();
+    const type = this.isChangeOrgModal
+      ? 'refreshToken'
+      : this.commonService.getLoginTokenType();
+    console.log(
+      'Logging the orgs ',
+      token,
+      type,
+      org.orgs_id,
+      org.departments_id,
+    );
+    this.getToken(token, type, org.orgs_id);
   }
-  getToken(
-    token: string,
-    type: string,
-    orgs_id: string,
-    departments_id: string,
-  ) {
+  getTokenForModal(): string {
+    const rememberMe = localStorage.getItem('rememberMe');
+    const sessionToken = sessionStorage.getItem('refreshToken');
+    const localToken = localStorage.getItem('refreshToken');
+
+    console.log('rememberMe flag for choose Org:', rememberMe);
+    console.log('localStorage accessToken:', localToken);
+    console.log('sessionStorage accessToken:', sessionToken);
+
+    if (rememberMe && rememberMe !== 'false') {
+      // Use the token from localStorage
+      return localToken ?? '';
+    } else if (sessionToken) {
+      // Use the token from sessionStorage
+      return sessionToken;
+    }
+    // Fallback: return an empty string
+    return '';
+  }
+
+  getToken(token: string, type: string, orgs_id: string) {
     const tokenData = {
       token: token,
       type: type,
@@ -182,7 +248,8 @@ export class ChooseOrgComponent implements OnInit {
         const refreshToken = getTokenResult.headers.get('refresh-token');
         const workflowToken = getTokenResult.headers.get('workflow-token');
 
-        let rememberMe = this.commonService.getRememberMe();
+        let rememberMe =
+          localStorage.getItem('rememberMe') == 'true' ? true : false;
         if (rememberMe == undefined) {
           rememberMe = true;
         }

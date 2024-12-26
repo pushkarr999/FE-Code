@@ -152,4 +152,5 @@ export default interface FieldInterface {
   visible_edit_affectee?: Array<string>;
   access_view?: boolean;
   access_control?: boolean;
+  prefixIcon?: any;
 }

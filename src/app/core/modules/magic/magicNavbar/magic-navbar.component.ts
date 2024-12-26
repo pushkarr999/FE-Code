@@ -59,6 +59,7 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
   isLoading: boolean = false;
   isColumn: boolean = false;
   disableDelete: boolean = false;
+  disableBack: boolean = true;
   activeTabIndex: number = 0;
   previousStateOfGridComponents: any;
   previousStateOfGridFields: any;
@@ -115,6 +116,8 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
       rows: 1,
       cols: 1,
     },
+    disabled: !this.disableBack,
+    canEdit: this.disableBack,
     theme: {
       '--button-background-color': '#282B2E',
       '--button-hover-color': '#3D3D3D',
@@ -152,11 +155,35 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
       },
     },
     visibility: 1,
-    canEdit: false,
     key: 'reportsSidebarLink',
     _id: '00000302',
     fieldviews_id: '00001302',
     stroke: false,
+  };
+  backButttonPolicy: { [key: string]: any } = {
+    disabled: false,
+    canEdit: true,
+    name: 'Back',
+    key: 'back',
+    theme: {
+      'margin-top': '4px',
+      'border-radius': '4px !important',
+      'padding-inline': '8px',
+      'margin-right': '-8px',
+      'margin-left': '6px',
+      stroke: 'red',
+      color: '#fff',
+      fill: 'red',
+      disabledFill: 'red',
+      '--disabled-color': '',
+      '--button-hover-color': '#F8F9FA',
+      '--button-click-color': '#E9ECEF',
+      '--button-disabled-color': '#DEE2E6',
+      width: '70px !important',
+      'justify-content': 'space-around !important',
+    },
+    fIcon: 'modalBack',
+    valRepresentation: 2,
   };
 
   rowOptionsNewFields: GridStackOptions = {
@@ -625,6 +652,7 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
   fieldsNewCopy: any = {};
   fieldsOldCopy: any = {};
   viewMapTabCopy: any = {};
+  isError: boolean = false;
   showHiddenElements(event: any, key: string | undefined) {
     if (key == 'showHiddenElements') {
       this.commonService.setHiddenElements(event);
@@ -1022,6 +1050,15 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
     this.queryParamsSubscription = this.activatedRoute.queryParams.subscribe(
       (params) => {
         this.ViewMapArray = [];
+        console.log('getting url', this.commonService.getUrl());
+        let urlObj = this.commonService.getUrl();
+        if (
+          (urlObj?.view != undefined || urlObj?.view != null) &&
+          (urlObj?.queryParams != undefined || urlObj?.queryParams != null)
+        ) {
+          console.log('getting url back true');
+          this.disableBack = false;
+        }
         this.isDetailPage = this.router.url.includes('detail?');
         this.isNavBarPage = this.router.url.includes('navbar?');
         this.isListPage = this.router.url.includes('list?');
@@ -1458,8 +1495,20 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
                     if (
                       !Array.isArray((this.selectedElement as any)[field.key])
                     ) {
-                      field.fValue =
-                        (this.selectedElement as any)[field.key] || '';
+                      console.log(
+                        'This is the key found',
+                        field.key,
+                        (this.selectedElement as any)[field.key],
+                      );
+
+                      if (
+                        (this.selectedElement as any)[field.key] == undefined ||
+                        (this.selectedElement as any)[field.key] == null
+                      ) {
+                        field.fValue = '';
+                      } else {
+                        field.fValue = (this.selectedElement as any)[field.key];
+                      }
                       // this.cdr.detectChanges();
                     } else if (
                       Array.isArray((this.selectedElement as any)[field.key]) &&
@@ -1481,7 +1530,9 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
                   }
                   if (
                     field.key != undefined &&
-                    (field.key == 'key' || field.key == 'primaryKey') &&
+                    // (field.key == 'key' ||
+                    field.key == 'primaryKey' &&
+                    // )
                     // ||
                     // field.key == 'dbConfig.dbType')
                     element.action == 'create'
@@ -1846,12 +1897,12 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
       },
     });
     if (
-      this.router.url.includes('search') ||
-      this.router.url.includes('navbar')
+      this.router.url.includes('search?') ||
+      this.router.url.includes('navbar?')
     ) {
       let url = this.router.url;
-      url = url.replace('search', 'list');
-      url = url.replace('navbar', 'list');
+      url = url.replace('search?', 'list?');
+      url = url.replace('navbar?', 'list?');
       url = url.replace('&magic=true', '');
       this.router.navigateByUrl(url);
     }
@@ -1897,6 +1948,16 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
         } else if (value.key == 'sortOrder') {
           sortOrder = value.fValue;
         } else if (value.key == 'lmt' && keys.includes('lmt')) {
+          console.log('fvalue of lmt ', parseInt(value.fValue));
+          if (parseInt(value.fValue) == 0) {
+            this.snackBar.openFromComponent(
+              ToasterComponent,
+              showAPIStatus([], 'Items Per Page must be greater than 0'),
+            );
+            this.isError = true;
+          } else {
+            this.isError = false;
+          }
           data[value.key] = parseInt(value.fValue);
         } else if (
           value.key != 'showHiddenElements' &&
@@ -1943,31 +2004,33 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
         },
       });
     } else {
-      this.commonService.setMagicModeLoaderListener(true);
-      this.backendService.updateAPI(viewMapData).subscribe(
-        (result) => {
-          this.snackBar.openFromComponent(
-            ToasterComponent,
-            showAPIStatus(
-              result.data || [{ isSuccess: true }],
-              result.message || result.body?.message,
-            ),
-          );
-          //updating viewmap with new data and calling setCompleteViewMap
-          Object.keys(data).forEach((key) => {
-            this.completeViewMap[key] = data[key];
-          });
-          this.commonService.setCompleteViewMap(this.completeViewMap);
-          this.commonService.changePage(0);
-        },
-        (error) => {
-          this.commonService.setMagicModeLoaderListener(false);
-          this.snackBar.openFromComponent(
-            ToasterComponent,
-            showAPIStatus([], error.error.message),
-          );
-        },
-      );
+      if (!this.isError) {
+        this.commonService.setMagicModeLoaderListener(true);
+        this.backendService.updateAPI(viewMapData).subscribe(
+          (result) => {
+            this.snackBar.openFromComponent(
+              ToasterComponent,
+              showAPIStatus(
+                result.data || [{ isSuccess: true }],
+                result.message || result.body?.message,
+              ),
+            );
+            //updating viewmap with new data and calling setCompleteViewMap
+            Object.keys(data).forEach((key) => {
+              this.completeViewMap[key] = data[key];
+            });
+            this.commonService.setCompleteViewMap(this.completeViewMap);
+            this.commonService.changePage(0);
+          },
+          (error) => {
+            this.commonService.setMagicModeLoaderListener(false);
+            this.snackBar.openFromComponent(
+              ToasterComponent,
+              showAPIStatus([], error.error.message),
+            );
+          },
+        );
+      }
     }
   }
 
@@ -2616,5 +2679,20 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
         field: { _id: viewMapId },
       },
     });
+  }
+
+  navigateBack() {
+    let urlObj = this.commonService.getUrl();
+    if (
+      (urlObj?.view != undefined || urlObj?.view != null) &&
+      (urlObj?.queryParams != undefined || urlObj?.queryParams != null)
+    ) {
+      this.disableBack = true;
+      this.commonService.setUrl(null);
+      this.router.navigate([urlObj?.view], {
+        queryParams: urlObj?.queryParams,
+      });
+      console.log('getting url back true', urlObj, this.disableBack);
+    }
   }
 }

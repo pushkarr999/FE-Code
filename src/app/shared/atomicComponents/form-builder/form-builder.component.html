@@ -94,8 +94,9 @@
         *ngIf="
           item &&
           item['1240'] &&
-          ((magicModeEnabled && !item.isVisible) || item?.isVisible) &&
-          ((magicModeEnabled && !item.visible.isVisible) ||
+          item?.visible &&
+          ((magicModeEnabled && !item?.isVisible) || item?.isVisible) &&
+          ((magicModeEnabled && !item?.visible?.isVisible) ||
             item?.visible?.isVisible)
         "
         [customToolTip]="developerMode ? getTooltipContent(item) : ''"

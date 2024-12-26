@@ -391,6 +391,7 @@ export class ListViewComponent implements OnInit {
         let saveSearch = result.result.viewmaps[0].saveSearch;
         this.commonService.setItemsPerPage(this.limitFromViewMap);
         this.commonService.setCompleteViewMap(result.result.viewmaps[0]);
+
         this.commonService.setViewDetails(this.viewMap, this.viewMapId);
         //remember source of the viewMap
         let passObj = {

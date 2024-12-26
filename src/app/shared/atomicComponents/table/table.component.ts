@@ -54,6 +54,7 @@ import { AddRecourceModalComponent } from '../addResourceModal/add-resource-moda
 import { MatDialog } from '@angular/material/dialog';
 import { ValOptionsComponent } from '../valOptions/valOptions.component';
 import { RelatedModalComponent } from '../relatedModal/relatedModal.component';
+import { NewFieldModalComponent } from '../new-field-modal/new-field-modal.component';
 
 @Component({
   selector: 'app-table',
@@ -259,10 +260,12 @@ export class TableComponent implements OnChanges, AfterViewInit {
             if (this.columns !== undefined) {
               let column = this.columns[key];
               if (
-                (column.key === 'name' || column.visible.isVisible) &&
+                (column.key === '_id' ||
+                  column.key === 'name' ||
+                  column.visible.isVisible) &&
                 !this.magicModeEnabled
               ) {
-                this.totalColumnsInTable += column['1240']?.layout.cols;
+                this.totalColumnsInTable += column['1240']?.layout.cols || 5;
               } else if (this.magicModeEnabled) {
                 //In magic mode setting width of old column if column width are changed in magic mode
                 this.totalColumnsInTable =
@@ -275,19 +278,17 @@ export class TableComponent implements OnChanges, AfterViewInit {
                   : column['1240'].layout.cols;
               }
               //Maintaining visible column object
-              if (column.key === 'name' || column.visible.isVisible) {
+              if (
+                column.key === '_id' ||
+                column.key === 'name' ||
+                column.visible.isVisible
+              ) {
                 visibleCol[key] = structuredClone(column);
               }
             }
           });
 
         //Setting last column reamining width to occupy viewPortColumn width
-        console.log(
-          'Visible columns and columns in table ',
-          visibleCol,
-          ' columns ',
-          this.columns,
-        );
         const visibleColKeys = Object.keys(visibleCol);
         if (
           visibleColKeys.length > 0 &&
@@ -372,12 +373,6 @@ export class TableComponent implements OnChanges, AfterViewInit {
                   `${visibleCol[visibleC].fieldviews_id}${visibleCol[visibleC]._id}`,
                 );
 
-                console.log(
-                  'Table visible keys DOM id is ',
-                  `${visibleCol[visibleC].fieldviews_id}${visibleCol[visibleC]._id}`,
-                  ' gridItems ',
-                  getGridItems,
-                );
                 if (
                   visibleCol[visibleColKeys[index - 1]] &&
                   visibleCol[visibleColKeys[index - 1]]['1240'].layout.x !=
@@ -387,15 +382,12 @@ export class TableComponent implements OnChanges, AfterViewInit {
                 ) {
                   visibleCol[visibleC]['1240'].layout.x =
                     visibleCol[visibleColKeys[index - 1]]['1240'].layout.x +
-                    (visibleCol[visibleColKeys[index - 1]]['1240'].layout.cols
+                    (visibleCol[visibleColKeys[index - 1]]['1240'].layout
+                      .cols >= 3
                       ? visibleCol[visibleColKeys[index - 1]]['1240'].layout
                           .cols
                       : 5);
                 }
-                console.log(
-                  'Table visible keys visibleCols ',
-                  visibleCol[visibleC],
-                );
                 //Calculating x of visible column for proper layout
                 if (!!getGridItems) {
                   this.grid.update(getGridItems, {
@@ -419,7 +411,6 @@ export class TableComponent implements OnChanges, AfterViewInit {
                           gridItemWidth.length - 1,
                         ) as string,
                       );
-
                       updatedWidth += parseWidth;
                       if (index === visibleColKeys.length - 1) {
                         //Set width to grid-stack container
@@ -1207,11 +1198,17 @@ export class TableComponent implements OnChanges, AfterViewInit {
             }
           }
         }
-        this.element.fValue?.forEach((value: any, index: number) => {
-          this.element.fValue[index] = flattenObject2(value);
-          // !dangerous hardcode for checkbox in table
-          this.element.fValue[index]['check'] = false;
-        });
+        if (
+          this.element &&
+          this.element.fValue &&
+          Array.isArray(this.element.fValue)
+        ) {
+          this.element.fValue?.forEach((value: any, index: number) => {
+            this.element.fValue[index] = flattenObject2(value);
+            // !dangerous hardcode for checkbox in table
+            this.element.fValue[index]['check'] = false;
+          });
+        }
         this.columnData = this.element.fValue;
 
         // if (this.columnData['type'] == 'list')
@@ -1339,8 +1336,11 @@ export class TableComponent implements OnChanges, AfterViewInit {
                 };
 
                 if (data.length > 0 || item.key !== undefined) {
-                  this.onEmptyCellTable(item, itemComponent, id);
-                  this.fieldDropped = true;
+                  //calling modal to set name and key and then resuming usual flow ,calling onemptyCelltable in afterclosed of modal
+                  this.openNewFieldDialog(item, itemComponent, id);
+
+                  // this.onEmptyCellTable(item, itemComponent, id);
+                  // this.fieldDropped = true;
                 }
               } else {
                 data = NEW_FIELDS_DATA[id][0];
@@ -2079,6 +2079,9 @@ export class TableComponent implements OnChanges, AfterViewInit {
     console.log('Update Table Field Now', fieldId, this.childOfArray);
 
     let childOf: any = [];
+    if (this.childOfArray == null || this.childOfArray == undefined) {
+      this.childOfArray = [];
+    }
     this.childOfArray.forEach((child: any) => {
       childOf.push(child._id);
     });
@@ -2174,6 +2177,37 @@ export class TableComponent implements OnChanges, AfterViewInit {
     );
   }
 
+  openNewFieldDialog(
+    item: any,
+    itemComponent: any,
+    id: string,
+    type?: number,
+  ): void {
+    let modalheight: any;
+    // id=='6'||id=='7'||id=='8'||id=='9'?height = '248px': '320px'
+    // (id == '4' || id == '16')? '323px' : '248px'
+
+    const openDialog = this.dialog.open(NewFieldModalComponent, {
+      height: id == '5' || id == '16' ? '323px' : '248px',
+      width: '320px',
+      data: {
+        id: id,
+        item: item,
+      },
+    });
+
+    openDialog.afterClosed().subscribe((result) => {
+      console.log('afterclose of newfieldmodal', result);
+      if (result != null || result != undefined) {
+        // this.dialogFieldDropped = false
+        let updatedItem = result.item;
+        this.onEmptyCellTable(updatedItem, itemComponent, id);
+        this.fieldDropped = true;
+        // this.onEmptyCellTable(updatedItem, layout, id, type)
+      }
+    });
+  }
+
   //opens related dialog for m2m,m2o
   openRelatedDialog(
     fields: FieldInterface,
@@ -2233,7 +2267,7 @@ export class TableComponent implements OnChanges, AfterViewInit {
     const dialogRef = this.dialog.open(ValOptionsComponent, {
       height: '41.34rem',
       width: '20rem',
-      data: { action },
+      data: { action, valueType: fields.valueType },
     });
 
     dialogRef.afterClosed().subscribe((result) => {
@@ -3094,5 +3128,29 @@ export class TableComponent implements OnChanges, AfterViewInit {
     console.log('Handle all select from group value ', value);
     this.selectAllCheckBox = value;
     // this.selectAllToGroupby = value;
+  }
+
+  getDropdownValues(value: any, column: any) {
+    if (value != null) {
+      if (column.fType == 7) {
+        if (typeof value == 'object' && !Array.isArray(value)) {
+          return value._id;
+        } else {
+          return value;
+        }
+      } else if (column.fType == 8) {
+        if (typeof value == 'object' && Array.isArray(value)) {
+          let returnValue: any = [];
+          value.forEach((val: any) => {
+            returnValue.push(val._id);
+          });
+          return returnValue;
+        } else {
+          return value;
+        }
+      } else {
+        return value;
+      }
+    }
   }
 }

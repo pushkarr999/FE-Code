@@ -185,6 +185,9 @@ export class CommonService {
   otherViewMapsHashmap: any = {};
   magicModalData: any = '';
   resourceType: string = '';
+  queryParams!: any;
+  url!: any;
+  currentView!: any;
 
   setmagicNavbarData(data: any, collection: string) {
     const subscriptionData = {
@@ -712,7 +715,7 @@ export class CommonService {
   setToken(
     accessToken: string,
     refreshToken: string | null,
-    rememberMe: boolean,
+    rememberMe: boolean | string,
   ) {
     if (accessToken != undefined || accessToken != null) {
       this.accessToken = accessToken;
@@ -720,8 +723,12 @@ export class CommonService {
     if (refreshToken != undefined || refreshToken != null) {
       this.refreshToken = refreshToken;
     }
-    localStorage.setItem('rememberMe', rememberMe as any);
-    if (rememberMe) {
+    console.log('$rememberMe ', structuredClone(rememberMe));
+    if (
+      rememberMe == 'true' ||
+      (typeof rememberMe == 'boolean' && rememberMe)
+    ) {
+      console.log('$rememberMe is true');
       localStorage.setItem('accessToken', accessToken);
       localStorage.setItem('rememberMe', rememberMe as any);
       if (refreshToken) {
@@ -735,6 +742,7 @@ export class CommonService {
         sessionStorage.setItem('refreshToken', refreshToken as string);
       }
     }
+    localStorage.setItem('rememberMe', rememberMe as any);
   }
 
   getToken() {
@@ -1175,5 +1183,28 @@ export class CommonService {
 
   getLimitAndSort() {
     return this.limitAndSort;
+  }
+
+  setUrl(url: any) {
+    if (url) {
+      const urlObj = new URL(url, window.location.href);
+      const path = urlObj.pathname;
+      // Convert query parameters into an object
+      const queryParams: { [key: string]: string } = {};
+      urlObj.searchParams.forEach((value, key) => {
+        queryParams[key] = value;
+      });
+
+      this.url = url;
+      this.currentView = path;
+      this.queryParams = queryParams;
+    } else {
+      this.url = null;
+      this.currentView = null;
+      this.queryParams = null;
+    }
+  }
+  getUrl() {
+    return { view: this.currentView, queryParams: this.queryParams };
   }
 }

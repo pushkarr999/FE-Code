@@ -1940,6 +1940,10 @@ export function showAPIStatus(data: any, result: string, api?: string): any {
       api == 'sendMail'
     ) {
       msg.data.title = 'Error';
+    } else if (api == 'passwordError') {
+      msg.title = "Password doesn't satisfy conditions";
+      msg.data.message =
+        '- Minimum 6 and Maximum 12 Characters \n- Contains 1 uppercase and 1 lowercase letter \n- Contains 1 number \n- Contains 1 special character';
     } else {
       if (api) {
         msg.data.title = `Failed to ${api} data`;
@@ -3495,7 +3499,7 @@ export function applyAffectedv2(
   commonService?: CommonService,
 ) {
   const aff = data.field;
-
+  const commonservice = new CommonService();
   if (!!aff && !!aff.ref_id && !!aff.action) {
     // const affectee = field.affectee as Array<{
     //   ref_id: string;
@@ -3514,9 +3518,16 @@ export function applyAffectedv2(
           let reCalculate = false;
           const dependentFields = aff.dependentFields;
           if (dependentFields.length != 0) {
-            const [dependentFieldData, dependentField] =
+            let [dependentFieldData, dependentField] =
               getDependentFieldDataByFieldView(policy, dependentFields);
-
+            const userCredentials = commonservice?.getUserCredentials();
+            // console.log("Logging the visibility data",typeof dependentFieldData)
+            if (dependentFieldData) {
+              dependentFieldData = {
+                ...dependentFieldData,
+                userCredentials: userCredentials,
+              };
+            }
             const exprReturn = evaluateFunction(
               aff.expr,
               dependentFieldData,
@@ -3534,7 +3545,7 @@ export function applyAffectedv2(
             }
 
             if (
-              Object.keys(exprReturn).length != 0 &&
+              Object.keys(exprReturn || {}).length != 0 &&
               !checkReturnKeyAreValid(exprReturn)
             ) {
               const unflattenExprR = unflattenExprReturn(exprReturn);
@@ -3599,11 +3610,17 @@ export function getCSSRuleValue(
   // Loop through all stylesheets in the document
   for (const stylesheet of Array.from(document.styleSheets)) {
     try {
-      const rules = stylesheet.cssRules || stylesheet.rules;
-      for (const rule of Array.from(rules)) {
-        if (rule instanceof CSSStyleRule && rule.selectorText === selector) {
-          // If selector matches, return the value of the desired property
-          return rule.style.getPropertyValue(property);
+      if (
+        stylesheet.href?.includes('styles.css') ||
+        (stylesheet.href?.includes('eazyiot.in') &&
+          stylesheet.href.match(/styles.*.css$/))
+      ) {
+        const rules = stylesheet.cssRules || stylesheet.rules;
+        for (const rule of Array.from(rules)) {
+          if (rule instanceof CSSStyleRule && rule.selectorText === selector) {
+            // If selector matches, return the value of the desired property
+            return rule.style.getPropertyValue(property);
+          }
         }
       }
     } catch (e) {

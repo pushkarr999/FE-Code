@@ -62,6 +62,10 @@ textarea {
     padding-left: 12px !important;
     padding-top: 6px !important;
     width: 100% !important;
+
+    ::ng-deep .mat-mdc-select-placeholder {
+      color: var(--body-light) !important;
+    }
   }
 
   ::ng-deep .mat-form-field-appearance-outline.mat-form-field-disabled,
@@ -103,7 +107,9 @@ textarea {
     height: 100% !important;
   }
 }
-
+.textArea::placeholder {
+  color: #adb5bd !important;
+}
 .textareaContainer {
   display: flex;
   min-width: 100%;

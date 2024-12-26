@@ -12,6 +12,9 @@ export const ORG_PATTERN = '^[a-zA-Z0-9. ]{3,25}$';
 export const COUNTRY_CODE_PATTERN = '^[+]([0-9]{1,3}-)?([0-9]{1,4})$';
 // export const MOBILE_NUM_PATTERN = '^[1-9]{1}[0-9]{6,11}$';
 export const MOBILE_NUM_PATTERN = '^\\d{10}$';
+export const CONFIG = {
+  SOCKET_URL: 'https://uatworkflow.eazyiot.in/',
+};
 
 export const PASSWORD_PATTERN =
   '^(?=.*[a-z])(?=.*[A-Z])(?=.*\\d)(?=.*[@$!%*?&])[A-Za-z\\d@$!%*?&]{8,12}$';
@@ -94,6 +97,7 @@ export const VAL_REPRESENTATION: EnumInterface = {
   43: 'TIME_MENU',
   44: 'TABLE_CARD',
   45: 'FORM_HEADER',
+  46: 'RELATED_TEXT',
 };
 export const VALREP_FOR_TYPE: any = {
   0: 19,
@@ -109,6 +113,7 @@ export const VALREP_FOR_TYPE: any = {
   7: 20,
   8: 39,
   5: 18,
+  16: 39,
 };
 
 export const REV_VAL_REPRESENTATION = {
@@ -151,6 +156,7 @@ export const REV_VAL_REPRESENTATION = {
   ICON_DROPDOWN: 36,
   MULTI_DROPDOWN: 39,
   FORM_HEADER: 45,
+  RELATED_TEXT: 46,
 };
 
 export const VALUE_TYPE_ENUM: EnumInterface = {
@@ -1197,7 +1203,7 @@ export const ADD_SIDEBAR_PER_VIEW: DataInterface = {
     [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 16, 17, 18],
   ],
   search: [[], ['14', '15'], [0, 7, 4]],
-  navbar: [['3'], ['12', '15'], [12, 21]],
+  navbar: [[], ['12', '15'], [12, 21]], //add 3 for accordion
   flow: [[], []],
 };
 
@@ -1744,7 +1750,7 @@ export const DEFAULT_VALREPS_FOR_TABLE: any = {
   },
   4: {
     edit: 20,
-    read: 0,
+    read: 46,
   },
   5: {
     edit: 18,
@@ -1756,15 +1762,15 @@ export const DEFAULT_VALREPS_FOR_TABLE: any = {
   },
   7: {
     edit: 20,
-    read: 0,
+    read: 46,
   },
   8: {
     edit: 39,
-    read: 39,
+    read: 46,
   },
   16: {
     edit: 39,
-    read: 39,
+    read: 46,
   },
   17: {
     edit: 16,

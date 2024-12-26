@@ -43,6 +43,7 @@ export class FocusedSearchComponent
   addOnBlur = true;
   @ViewChild('inputElement', { static: false }) inputElement!: ElementRef;
   tempChips!: any[];
+  enterCount = 0;
   constructor(
     private renderer: Renderer2,
     private commonService: CommonService,
@@ -53,7 +54,10 @@ export class FocusedSearchComponent
     this.getChipDataSubscription = this.commonService
       .getDataForChip()
       .subscribe((data: any) => {
-        console.log('Receiving data from service:', data);
+        console.log(
+          'focused search is here Receiving data from service:',
+          data,
+        );
         if (!isNotPresent(data.data.key)) {
           this.addChip(data.data);
         } else if (
@@ -63,7 +67,8 @@ export class FocusedSearchComponent
           this.changeNameInChip(data.pointer, this.index);
         }
       });
-    this.tempChips = this.commonService.getChipsForFilter();
+    this.tempChips = structuredClone(this.commonService.getChipsForFilter());
+    console.log('focused search is here tempChips ', this.tempChips);
     if (this.tempChips && this.tempChips.length > 0) {
       this.chips = this.tempChips;
     }
@@ -233,10 +238,17 @@ export class FocusedSearchComponent
     if (event) {
       event.stopPropagation();
     }
+    const filterData = this.commonService.getFilter();
+    console.log('Filter Data in focused search ', filterData);
     if (this.chips && this.chips.length > 0) {
       this.chips = [];
       this.commonService.setChipsForFilter([]);
-      this.enterPressedEmit.emit([]);
+      if (
+        filterData &&
+        (filterData.parameters || (filterData.parameters != undefined && (filterData.parameters as Array<any>).length == 0))
+      ) {
+        this.enterPressedEmit.emit([]);
+      }
     }
   }
 

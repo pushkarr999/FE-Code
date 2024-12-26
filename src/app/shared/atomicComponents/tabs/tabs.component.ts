@@ -798,7 +798,8 @@ export class TabsComponent implements AfterViewInit {
   };
 
   arrangeTabs() {
-    this.tabChilds = Object.keys(structuredClone(this.element.childs));
+    if (this.element && this.element.childs)
+      this.tabChilds = Object.keys(structuredClone(this.element.childs));
     // this.tabs = this.tabs.sort((a: string, b: string) => {
     //   if (
     //     this.element.childs[a]['1240'].layout.x <

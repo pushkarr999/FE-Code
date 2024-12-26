@@ -190,7 +190,7 @@
           <!-- Show the selected options first -->
           <ng-container *ngIf="dropdownValue">
             <!-- Handle single selection ftype -->
-            <mat-option *ngIf="!isDropdownValueArray" [value]="dropdownValue">
+            <mat-option [value]="dropdownValue">
               {{ idNameMap[dropdownValue] || "--" }}
             </mat-option>
 

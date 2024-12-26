@@ -68,5 +68,26 @@
 }
 
 .navbarBody {
-  // overflow: scroll !important;
+  overflow-y: scroll !important;
+  height: 100%;
+  display: block;
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+  flex-shrink: 0;
+}
+/* Track */
+::-webkit-scrollbar-track {
+  background: white;
+}
+/* Handle */
+::-webkit-scrollbar-thumb {
+  background: #e1e4ea;
+  border-radius: 12px;
+}
+
+::-webkit-scrollbar:horizontal {
+  /* Set the height of the scrollbar thumb */
+  height: 6px; /* Adjust this value as needed */
 }

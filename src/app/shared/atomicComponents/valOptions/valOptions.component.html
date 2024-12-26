@@ -2,6 +2,23 @@
   <div class="popupHeader">
     <div [ngClass]="magicModeEnabled ? 'headerContainer' : 'ucHeaderContainer'">
       <!-- <app-label-text [item]="headerPolicy"></app-label-text> -->
+      <app-magic-button
+        *ngIf="magicModeEnabled && isDeveloperMode"
+        (click)="toggleDevMode()"
+        [element]="{
+          elementType: 9,
+          name: '',
+          fIcon: devMode ? 'devValOptions' : 'userValOptions',
+          canEdit: true,
+          theme: {
+            color: '#30D5C8',
+            'background-color': 'transparent',
+            '--magic-button-hover-color': '#0000001F',
+            '--magic-button-click-color': '#0000003D',
+            '--magic-button-disabled-color': '#636363',
+          },
+        }"
+      ></app-magic-button>
       <span
         *ngIf="valueType != 0"
         [ngClass]="magicModeEnabled ? 'popup-title' : 'uc-popup-title'"
@@ -12,12 +29,6 @@
         [ngClass]="magicModeEnabled ? 'popup-title' : 'uc-popup-title'"
         >Labels</span
       >
-      <!-- <mat-icon
-        *ngIf="magicModeEnabled"
-        class="headerCross"
-        svgIcon="removeWhite"
-        (click)="close()"
-      ></mat-icon> -->
       <app-magic-button
         *ngIf="magicModeEnabled"
         (click)="close()"
@@ -55,14 +66,7 @@
           elementType: 11,
         }"
       ></app-button>
-      <!-- <mat-icon
-        *ngIf="!magicModeEnabled"
-        class="headerCross"
-        svgIcon="removeUC"
-        (click)="close()"
-      ></mat-icon> -->
     </div>
-    <!-- X -->
   </div>
 
   <div
@@ -72,6 +76,7 @@
       editing: editMode,
       popupBody: magicModeEnabled,
       ucPopupBody: !magicModeEnabled,
+      devMode: devMode,
     }"
     (cdkDropListDropped)="drop($event)"
     #dropList="cdkDropList"
@@ -79,13 +84,17 @@
   >
     <div *ngFor="let oneLabel of labels; let i = index">
       <div
-        [ngClass]="{ editing: oneLabel.edit && editCount == 1 }"
+        [ngClass]="{
+          editing: oneLabel.edit && editCount == 1,
+          devMode: devMode,
+        }"
         class="popupLabels"
         *ngIf="labels.length > 0"
         cdkDragLockAxis="y"
         cdkDrag
         [cdkDragDisabled]="oneLabel.edit"
       >
+        <!-- preview -->
         <div
           *cdkDragPreview
           [ngClass]="
@@ -100,6 +109,8 @@
             {{ oneLabel.label }}
           </span>
         </div>
+
+        <!-- placeHolder -->
         <div
           [ngClass]="
             magicModeEnabled
@@ -108,9 +119,12 @@
           "
           *cdkDragPlaceholder
         ></div>
+
+        <!-- drag icons -->
         <mat-icon
           *ngIf="magicModeEnabled"
           class="dragItem"
+          [ngClass]="{ devMode: devMode }"
           svgIcon="dragItem"
           cdkDragHandle
         ></mat-icon>
@@ -120,107 +134,304 @@
           svgIcon="dragItemBlue"
           cdkDragHandle
         ></mat-icon>
-        <div [ngClass]="magicModeEnabled ? 'labelText' : 'ucLabelText'">
-          {{ oneLabel.label }}
-        </div>
+
+        <!-- Normal mode -->
+        <ng-container *ngIf="!devMode">
+          <!-- label -->
+          <div [ngClass]="magicModeEnabled ? 'labelText' : 'ucLabelText'">
+            {{ oneLabel.label }}
+          </div>
+          <!-- buttons -->
+          <div class="allButtons">
+            <app-magic-button
+              *ngIf="!oneLabel.edit && magicModeEnabled"
+              (click)="editLabel(oneLabel)"
+              [element]="{
+                elementType: 9,
+                name: '',
+                fIcon: 'edit',
+                canEdit: true,
+                theme: {
+                  color: '#30D5C8',
+                  'background-color': 'transparent',
+                  '--magic-button-hover-color': '#0000001F',
+                  '--magic-button-click-color': '#0000003D',
+                  '--magic-button-disabled-color': '#636363',
+                },
+              }"
+            ></app-magic-button>
+            <app-magic-button
+              *ngIf="!oneLabel.edit && !magicModeEnabled"
+              (click)="editLabel(oneLabel)"
+              [element]="{
+                elementType: 9,
+                name: '',
+                fIcon: 'editWhite',
+                canEdit: true,
+                theme: {
+                  color: '#30D5C8',
+                  'background-color': 'transparent',
+                  '--magic-button-hover-color': '#D5DAE3',
+                  '--magic-button-click-color': '#C4CAD6',
+                  '--magic-button-disabled-color': '#636363',
+                },
+              }"
+            ></app-magic-button>
+
+            <app-magic-button
+              *ngIf="!oneLabel.edit && magicModeEnabled"
+              (click)="deleteLabel(oneLabel.id)"
+              [element]="{
+                elementType: 9,
+                name: '',
+                fIcon: 'valOptionDelete',
+                canEdit: valueType == 0 ? false : true,
+                theme: {
+                  color: '#30D5C8',
+                  'background-color': 'transparent',
+                  '--magic-button-hover-color': '#0000001F',
+                  '--magic-button-click-color': '#0000003D',
+                  '--magic-button-disabled-color': '#636363',
+                },
+              }"
+            ></app-magic-button>
+            <app-magic-button
+              *ngIf="!oneLabel.edit && !magicModeEnabled"
+              (click)="deleteLabel(oneLabel.id)"
+              [element]="{
+                elementType: 9,
+                name: '',
+                fIcon: 'valOptionDeleteUC',
+                canEdit: true,
+                theme: {
+                  color: '#30D5C8',
+                  'background-color': 'transparent',
+                  '--magic-button-hover-color': '#D5DAE3',
+                  '--magic-button-click-color': '#C4CAD6',
+                  '--magic-button-disabled-color': '#636363',
+                },
+              }"
+            ></app-magic-button>
+            <!-- <mat-icon
+            *ngIf="!oneLabel.edit"
+            class="deleteIcon"
+            svgIcon="valOptionDelete"
+            (click)="deleteLabel(oneLabel.id)"
+          ></mat-icon> -->
+
+            <app-magic-button
+              *ngIf="oneLabel.edit && !magicModeEnabled"
+              (click)="addLabel(oneLabel)"
+              [element]="{
+                elementType: 9,
+                name: '',
+                fIcon: 'tickMark',
+                canEdit: true,
+                theme: {
+                  color: '#30D5C8',
+                  'background-color': 'transparent',
+                  '--magic-button-hover-color': '#D5DAE3',
+                  '--magic-button-click-color': '#C4CAD6',
+                  '--magic-button-disabled-color': '#636363',
+                  stroke: '#6C757D',
+                },
+              }"
+            ></app-magic-button>
+            <app-magic-button
+              *ngIf="oneLabel.edit && magicModeEnabled"
+              (click)="addLabel(oneLabel)"
+              [element]="{
+                elementType: 9,
+                name: '',
+                fIcon: 'tickMark',
+                canEdit: true,
+                theme: {
+                  color: '#30D5C8',
+                  'background-color': 'transparent',
+                  '--magic-button-hover-color': '#0000001F',
+                  '--magic-button-click-color': '#0000003D',
+                  '--magic-button-disabled-color': '#636363',
+                  stroke: '#E3E6E8',
+                },
+              }"
+            ></app-magic-button>
+            <!-- <mat-icon
+            *ngIf="oneLabel.edit"
+            class="modalCross"
+            svgIcon="tickMark"
+            (click)="addLabel(oneLabel)"
+          ></mat-icon> -->
+
+            <app-magic-button
+              *ngIf="oneLabel.edit && magicModeEnabled"
+              (click)="cancel(oneLabel)"
+              [element]="{
+                elementType: 9,
+                name: '',
+                fIcon: 'removeWhite',
+                canEdit: true,
+                theme: {
+                  color: '#30D5C8',
+                  'background-color': 'transparent',
+                  '--magic-button-hover-color': '#0000001F',
+                  '--magic-button-click-color': '#0000003D',
+                  '--magic-button-disabled-color': '#636363',
+                },
+              }"
+            ></app-magic-button>
+            <app-magic-button
+              *ngIf="oneLabel.edit && !magicModeEnabled"
+              (click)="cancel(oneLabel)"
+              [element]="{
+                elementType: 9,
+                name: '',
+                fIcon: 'removeUC',
+                canEdit: true,
+                theme: {
+                  color: '#30D5C8',
+                  'background-color': 'transparent',
+                  '--magic-button-hover-color': '#D5DAE3',
+                  '--magic-button-click-color': '#C4CAD6',
+                  '--magic-button-disabled-color': '#636363',
+                },
+              }"
+            ></app-magic-button>
+          </div>
+        </ng-container>
+
+        <!-- Dev Mode -->
+        <ng-container *ngIf="devMode">
+          <div class="popupLabelsDev">
+            <div class="labelKeyContainer">
+              <div class="createLabelDev">
+                <label class="magicTexboxLabel"
+                  >{{ labelTextboxElement.name
+                  }}<span class="magicTexboxLabel">:</span></label
+                >
+                <app-magic-textbox
+                  (input)="labelInputChanged($event, i, oneLabel.id)"
+                  [error]="oneLabel.isLabelError"
+                  [element]="{
+                    key: 'label',
+                    name: 'Label',
+                    valRepresentation: 11,
+                    placeholder: 'Enter Label',
+                    fValue: oneLabel.label,
+                    canEdit: true,
+                    visibility: 3,
+                  }"
+                ></app-magic-textbox>
+              </div>
+              <div class="createKeyDev">
+                <label
+                  class="magicTexboxLabel"
+                  style="font-size: 10px !important; display: flex"
+                  >{{ keyTextboxElement.name
+                  }}<span
+                    class="magicTexboxLabel"
+                    style="font-size: 10px !important; display: flex"
+                    >:</span
+                  ></label
+                >
+                <app-magic-textbox
+                  (input)="keyInputChanged($event, i, oneLabel.id)"
+                  [error]="oneLabel.isKeyError"
+                  [element]="{
+                    key: 'key',
+                    name: 'Key',
+                    valRepresentation: 11,
+                    placeholder: 'Enter Key',
+                    fValue: oneLabel.key,
+                    canEdit: valueType == 0 ? false : true,
+                    visibility: 3,
+                  }"
+                  [smallTextbox]="true"
+                ></app-magic-textbox>
+              </div>
+            </div>
+            <div class="buttonsDev">
+              <app-magic-button
+                *ngIf="magicModeEnabled"
+                (click)="editField(oneLabel.id)"
+                [element]="{
+                  elementType: 9,
+                  name: '',
+                  fIcon: 'tickMark',
+                  canEdit: true,
+                  theme: {
+                    color: '#30D5C8',
+                    'background-color': 'transparent',
+                    '--magic-button-hover-color': '#0000001F',
+                    '--magic-button-click-color': '#0000003D',
+                    '--magic-button-disabled-color': '#636363',
+                    stroke: '#E3E6E8',
+                  },
+                }"
+              ></app-magic-button>
+              <app-magic-button
+                *ngIf="!oneLabel.edit && magicModeEnabled"
+                (click)="deleteLabel(oneLabel.id)"
+                [element]="{
+                  elementType: 9,
+                  name: '',
+                  fIcon: 'valOptionDelete',
+                  canEdit: valueType == 0 ? false : true,
+                  theme: {
+                    color: '#30D5C8',
+                    'background-color': 'transparent',
+                    '--magic-button-hover-color': '#0000001F',
+                    '--magic-button-click-color': '#0000003D',
+                    '--magic-button-disabled-color': '#636363',
+                  },
+                }"
+              ></app-magic-button>
+            </div>
+          </div>
+        </ng-container>
+      </div>
+    </div>
+
+    <!-- Create field -->
+    <div
+      *ngIf="valueType != 0"
+      class="popupInput"
+      [ngClass]="{
+        invalid: isInvalidInput,
+        invalidInput: invalidLabel,
+        devMode: devMode,
+      }"
+    >
+      <!-- drag icons for create-->
+      <mat-icon
+        *ngIf="magicModeEnabled"
+        class="dragItem"
+        svgIcon="dragItem"
+        [ngClass]="{ devMode: devMode }"
+        cdkDragHandle
+      ></mat-icon>
+      <mat-icon
+        *ngIf="!magicModeEnabled"
+        class="dragItem"
+        svgIcon="dragItemBlue"
+        cdkDragHandle
+      ></mat-icon>
+
+      <!-- create field normal -->
+      <ng-container *ngIf="!devMode">
+        <input
+          type="text"
+          id="labelInput"
+          (click)="clickInput()"
+          (keyup.enter)="addLabel(null)"
+          [(ngModel)]="label"
+          [placeholder]="elementData.placeHolder || 'Enter Label'"
+          [ngClass]="magicModeEnabled ? 'placeholder' : 'ucPlaceholder'"
+          autocomplete="off"
+        />
         <div class="allButtons">
           <app-magic-button
-            *ngIf="!oneLabel.edit && magicModeEnabled"
-            (click)="editLabel(oneLabel)"
-            [element]="{
-              elementType: 9,
-              name: '',
-              fIcon: 'edit',
-              canEdit: true,
-              theme: {
-                color: '#30D5C8',
-                'background-color': 'transparent',
-                '--magic-button-hover-color': '#0000001F',
-                '--magic-button-click-color': '#0000003D',
-                '--magic-button-disabled-color': '#636363',
-              },
-            }"
-          ></app-magic-button>
-          <app-magic-button
-            *ngIf="!oneLabel.edit && !magicModeEnabled"
-            (click)="editLabel(oneLabel)"
-            [element]="{
-              elementType: 9,
-              name: '',
-              fIcon: 'editWhite',
-              canEdit: true,
-              theme: {
-                color: '#30D5C8',
-                'background-color': 'transparent',
-                '--magic-button-hover-color': '#D5DAE3',
-                '--magic-button-click-color': '#C4CAD6',
-                '--magic-button-disabled-color': '#636363',
-              },
-            }"
-          ></app-magic-button>
-
-          <app-magic-button
-            *ngIf="!oneLabel.edit && magicModeEnabled"
-            (click)="deleteLabel(oneLabel.id)"
-            [element]="{
-              elementType: 9,
-              name: '',
-              fIcon: 'valOptionDelete',
-              canEdit: valueType == 0 ? false : true,
-              theme: {
-                color: '#30D5C8',
-                'background-color': 'transparent',
-                '--magic-button-hover-color': '#0000001F',
-                '--magic-button-click-color': '#0000003D',
-                '--magic-button-disabled-color': '#636363',
-              },
-            }"
-          ></app-magic-button>
-          <app-magic-button
-            *ngIf="!oneLabel.edit && !magicModeEnabled"
-            (click)="deleteLabel(oneLabel.id)"
-            [element]="{
-              elementType: 9,
-              name: '',
-              fIcon: 'valOptionDeleteUC',
-              canEdit: true,
-              theme: {
-                color: '#30D5C8',
-                'background-color': 'transparent',
-                '--magic-button-hover-color': '#D5DAE3',
-                '--magic-button-click-color': '#C4CAD6',
-                '--magic-button-disabled-color': '#636363',
-              },
-            }"
-          ></app-magic-button>
-          <!-- <mat-icon
-          *ngIf="!oneLabel.edit"
-          class="deleteIcon"
-          svgIcon="valOptionDelete"
-          (click)="deleteLabel(oneLabel.id)"
-        ></mat-icon> -->
-
-          <app-magic-button
-            *ngIf="oneLabel.edit && !magicModeEnabled"
-            (click)="addLabel(oneLabel)"
-            [element]="{
-              elementType: 9,
-              name: '',
-              fIcon: 'tickMark',
-              canEdit: true,
-              theme: {
-                color: '#30D5C8',
-                'background-color': 'transparent',
-                '--magic-button-hover-color': '#D5DAE3',
-                '--magic-button-click-color': '#C4CAD6',
-                '--magic-button-disabled-color': '#636363',
-                stroke: '#6C757D',
-              },
-            }"
-          ></app-magic-button>
-          <app-magic-button
-            *ngIf="oneLabel.edit && magicModeEnabled"
-            (click)="addLabel(oneLabel)"
+            *ngIf="magicModeEnabled"
+            (click)="addLabel(null)"
             [element]="{
               elementType: 9,
               name: '',
@@ -236,16 +447,32 @@
               },
             }"
           ></app-magic-button>
+          <app-magic-button
+            *ngIf="!magicModeEnabled"
+            (click)="addLabel(null)"
+            [element]="{
+              elementType: 9,
+              name: '',
+              fIcon: 'tickMark',
+              canEdit: true,
+              theme: {
+                color: '#30D5C8',
+                'background-color': 'transparent',
+                '--magic-button-hover-color': '#D5DAE3',
+                '--magic-button-click-color': '#C4CAD6',
+                '--magic-button-disabled-color': '#636363',
+                stroke: '#6C757D',
+              },
+            }"
+          ></app-magic-button>
           <!-- <mat-icon
-          *ngIf="oneLabel.edit"
           class="modalCross"
           svgIcon="tickMark"
-          (click)="addLabel(oneLabel)"
+          (click)="addLabel(null)"
         ></mat-icon> -->
-
           <app-magic-button
-            *ngIf="oneLabel.edit && magicModeEnabled"
-            (click)="cancel(oneLabel)"
+            *ngIf="magicModeEnabled"
+            (click)="cancel(null)"
             [element]="{
               elementType: 9,
               name: '',
@@ -261,8 +488,8 @@
             }"
           ></app-magic-button>
           <app-magic-button
-            *ngIf="oneLabel.edit && !magicModeEnabled"
-            (click)="cancel(oneLabel)"
+            *ngIf="!magicModeEnabled"
+            (click)="cancel(null)"
             [element]="{
               elementType: 9,
               name: '',
@@ -278,129 +505,93 @@
             }"
           ></app-magic-button>
         </div>
-        <!-- <mat-icon
-          *ngIf="oneLabel.edit"
-          class="modalCross"
-          svgIcon="modalcross"
-          (click)="cancel(oneLabel)"
-        ></mat-icon> -->
-      </div>
-    </div>
+      </ng-container>
 
-    <div
-      *ngIf="valueType != 0"
-      class="popupInput"
-      [ngClass]="{ invalid: isInvalidInput, invalidInput: invalidLabel }"
-    >
-      <mat-icon
-        *ngIf="magicModeEnabled"
-        class="dragItem"
-        svgIcon="dragItem"
-        cdkDragHandle
-      ></mat-icon>
-      <mat-icon
-        *ngIf="!magicModeEnabled"
-        class="dragItem"
-        svgIcon="dragItemBlue"
-        cdkDragHandle
-      ></mat-icon>
-      <input
-        type="text"
-        id="labelInput"
-        (click)="clickInput()"
-        (keyup.enter)="addLabel(null)"
-        [(ngModel)]="label"
-        [placeholder]="elementData.placeHolder || 'Enter Label'"
-        [ngClass]="magicModeEnabled ? 'placeholder' : 'ucPlaceholder'"
-        autocomplete="off"
-      />
-      <div class="allButtons">
-        <app-magic-button
-          *ngIf="magicModeEnabled"
-          (click)="addLabel(null)"
-          [element]="{
-            elementType: 9,
-            name: '',
-            fIcon: 'tickMark',
-            canEdit: true,
-            theme: {
-              color: '#30D5C8',
-              'background-color': 'transparent',
-              '--magic-button-hover-color': '#0000001F',
-              '--magic-button-click-color': '#0000003D',
-              '--magic-button-disabled-color': '#636363',
-              stroke: '#E3E6E8',
-            },
-          }"
-        ></app-magic-button>
-        <app-magic-button
-          *ngIf="!magicModeEnabled"
-          (click)="addLabel(null)"
-          [element]="{
-            elementType: 9,
-            name: '',
-            fIcon: 'tickMark',
-            canEdit: true,
-            theme: {
-              color: '#30D5C8',
-              'background-color': 'transparent',
-              '--magic-button-hover-color': '#D5DAE3',
-              '--magic-button-click-color': '#C4CAD6',
-              '--magic-button-disabled-color': '#636363',
-              stroke: '#6C757D',
-            },
-          }"
-        ></app-magic-button>
-        <!-- <mat-icon
-        class="modalCross"
-        svgIcon="tickMark"
-        (click)="addLabel(null)"
-      ></mat-icon> -->
-        <app-magic-button
-          *ngIf="magicModeEnabled"
-          (click)="cancel(null)"
-          [element]="{
-            elementType: 9,
-            name: '',
-            fIcon: 'removeWhite',
-            canEdit: true,
-            theme: {
-              color: '#30D5C8',
-              'background-color': 'transparent',
-              '--magic-button-hover-color': '#0000001F',
-              '--magic-button-click-color': '#0000003D',
-              '--magic-button-disabled-color': '#636363',
-            },
-          }"
-        ></app-magic-button>
-        <app-magic-button
-          *ngIf="!magicModeEnabled"
-          (click)="cancel(null)"
-          [element]="{
-            elementType: 9,
-            name: '',
-            fIcon: 'removeUC',
-            canEdit: true,
-            theme: {
-              color: '#30D5C8',
-              'background-color': 'transparent',
-              '--magic-button-hover-color': '#D5DAE3',
-              '--magic-button-click-color': '#C4CAD6',
-              '--magic-button-disabled-color': '#636363',
-            },
-          }"
-        ></app-magic-button>
-      </div>
-      <!-- <mat-icon
-        class="modalCross"
-        svgIcon="removeWhite"
-        (click)="cancel(null)"
-      ></mat-icon> -->
+      <!-- create field dev mode -->
+      <ng-container *ngIf="devMode">
+        <div class="popupInputDev">
+          <div class="labelKeyContainer">
+            <div class="createLabelDev">
+              <label class="magicTexboxLabel"
+                >{{ labelTextboxElement.name
+                }}<span class="magicTexboxLabel">:</span></label
+              >
+              <app-magic-textbox
+                [element]="labelTextboxElement"
+                [error]="invalidDevLabel"
+                (input)="autoGenerateKeys($event)"
+                (enterPress)="enterPressed($event)"
+              ></app-magic-textbox>
+            </div>
+            <div class="createKeyDev">
+              <label
+                class="magicTexboxLabel"
+                style="font-size: 10px !important; display: flex"
+                >{{ keyTextboxElement.name
+                }}<span
+                  class="magicTexboxLabel"
+                  style="font-size: 10px !important; display: flex"
+                  >:</span
+                ></label
+              >
+              <app-magic-textbox
+                [element]="keyTextboxElement"
+                [error]="invalidDevKey"
+                [smallTextbox]="true"
+                (enterPress)="enterPressed($event)"
+              >
+              </app-magic-textbox>
+            </div>
+          </div>
+          <div class="buttonsDev">
+            <app-magic-button
+              *ngIf="magicModeEnabled"
+              (click)="addValOption()"
+              [element]="{
+                elementType: 9,
+                name: '',
+                fIcon: 'tickMark',
+                canEdit: true,
+                theme: {
+                  color: '#30D5C8',
+                  'background-color': 'transparent',
+                  '--magic-button-hover-color': '#0000001F',
+                  '--magic-button-click-color': '#0000003D',
+                  '--magic-button-disabled-color': '#636363',
+                  stroke: '#E3E6E8',
+                },
+              }"
+            ></app-magic-button>
+            <app-magic-button
+              *ngIf="magicModeEnabled"
+              (click)="clearCreateFieldContent()"
+              [element]="{
+                elementType: 9,
+                name: '',
+                fIcon: 'removeWhite',
+                canEdit: true,
+                theme: {
+                  color: '#30D5C8',
+                  'background-color': 'transparent',
+                  '--magic-button-hover-color': '#0000001F',
+                  '--magic-button-click-color': '#0000003D',
+                  '--magic-button-disabled-color': '#636363',
+                },
+              }"
+            ></app-magic-button>
+          </div>
+        </div>
+      </ng-container>
     </div>
   </div>
 
   <div [ngClass]="magicModeEnabled ? 'popupFooter' : 'ucPopupFooter'">
-    <div class="editContainer" [ngClass]="{ editing: !editMode }">
+    <!-- editing container -->
+    <div
+      class="editContainer"
+      *ngIf="!devMode"
+      [ngClass]="{ editing: !editMode }"
+    >
       <div class="container" *ngIf="editMode">
         <div class="label-wrapper">
           <label for="label-input">Label:</label>

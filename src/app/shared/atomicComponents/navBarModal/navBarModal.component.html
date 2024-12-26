@@ -6,7 +6,7 @@
           [svgIcon]="'modalBack'"
           class="backButtonIcon"
           (click)="backButtonClicked($event)"
-          *ngIf="currentMode == 2 || currentMode == 3"
+          *ngIf="currentMode != 1 && !isLoading"
         ></mat-icon>
       </div>
       <span class="popup-title">Select Model Type</span>

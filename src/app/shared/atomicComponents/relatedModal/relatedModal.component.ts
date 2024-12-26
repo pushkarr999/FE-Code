@@ -165,6 +165,7 @@ export class RelatedModalComponent implements OnInit, AfterViewInit {
           name: 1,
           key: 1,
           fType: 1,
+          'dbConfig.dbType': 1,
           'relation.source': 1,
           'dbConfig.source': 1,
           query: this.query,
@@ -247,8 +248,8 @@ export class RelatedModalComponent implements OnInit, AfterViewInit {
   showSubModel(
     label: string,
     key: string,
-    relation: { key: string; name: string },
-    dbConfig: { key: string; name: string },
+    relation: { _id: string; name: string },
+    dbConfig: { _id: string; name: string },
     oneLabel: any,
   ) {
     this.currentTitle = label;
@@ -261,9 +262,9 @@ export class RelatedModalComponent implements OnInit, AfterViewInit {
     if (this.butId == '9') {
       this.query = [];
       // this.query.push(['fieldListTable', 'skip', 0]);
-      this.query = `dbConfig.source eq '${relation.key}'`;
+      this.query = `dbConfig.source eq '${relation._id}'`;
     }
-    this.getExistingFields(relation.key);
+    this.getExistingFields(relation._id);
   }
 
   goBack() {

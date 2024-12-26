@@ -10,7 +10,6 @@ import { AuthGuard } from './core/modules/auth/auth-guard';
 import { GridstackModule } from 'gridstack/dist/angular';
 import { AuthInterceptorService } from './core/modules/auth/auth-interceptor';
 import { MatMenuModule } from '@angular/material/menu';
-// import { FocusedSearchComponent } from './focused-search/focused-search.component';
 
 @NgModule({
   declarations: [AppComponent],

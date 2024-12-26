@@ -49,6 +49,6 @@ import { RegisterComponent } from './register/register.component';
     MaterialModule,
     MatInputModule,
   ],
-  exports: [],
+  exports: [ChooseOrgComponent],
 })
 export class AuthModule {}

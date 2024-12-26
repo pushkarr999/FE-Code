@@ -54,7 +54,7 @@ export class ButtonComponent {
   ngOnInit() {
     this.elementType = this.element.elementType || -1;
 
-    if (this.router.url.includes('magic')) {
+    if (this.router.url.includes('magic=true')) {
       this.isMagicMode = true;
     }
     if (this.element) {

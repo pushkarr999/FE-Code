@@ -336,6 +336,8 @@ export class FilterComponent {
   options: { name: string; key: string }[] = []; // Options for the dropdown
   firstElement!: any;
   resizeTimeout!: ReturnType<typeof setTimeout>;
+  viewMapFetched!: boolean;
+
   enterPressedInFocus(event: any[], trigger: any) {
     console.log('Enter pressed in focus', event, this.filterInput);
     trigger.closeMenu();
@@ -354,6 +356,7 @@ export class FilterComponent {
     if (this.tempChips && this.tempChips.length > 0) {
       this.chips = this.tempChips;
     }
+    this.search(this.element);
     console.log('$menuClosed', this.isMenuOpen);
   }
 
@@ -470,7 +473,7 @@ export class FilterComponent {
         listTable: {
           name: 1,
           key: 1,
-          _id:1,
+          _id: 1,
           limit: 'listTable limit 20',
           skip: 'listTable skip 0',
           query: `dbConfig.source eq '${this.collection}' and state eq 0 and fType in [0,1,2,3,4,5,6,7,8,9]`,
@@ -523,7 +526,7 @@ export class FilterComponent {
     // this.commonService.setDataForChip(options);
   }
   ngOnInit() {
-    console.log('on init of filter', this.route.url, this.chips,this.element);
+    console.log('on init of filter', this.route.url, this.chips, this.element);
     // this.commonService.setChipsForFilter=([])
     this.tempChips = this.commonService.getChipsForFilter();
     if (this.tempChips && this.tempChips.length > 0) {
@@ -560,7 +563,11 @@ export class FilterComponent {
           this.tabId = params['tabId'];
 
           this.commonService.setNavigationKey(this.tabId);
-          if (this.isMagicModeEnabled && this.route.url.includes('search'))
+          if (
+            this.isMagicModeEnabled &&
+            this.route.url.includes('search') &&
+            !this.viewMapFetched
+          )
             this.getViewMap('');
         }
 
@@ -606,7 +613,7 @@ export class FilterComponent {
       this.element.fValue = this.filter['searchText'];
     }
     this.savedFilter = this.filter;
-    console.log('Filter value in component ', this.filter,this.element);
+    console.log('Filter value in component ', this.filter, this.element);
   }
   ngOnDestroy() {
     console.log('Destroying filter');
@@ -798,7 +805,8 @@ export class FilterComponent {
     if (this.element.page_type == 'modal') {
       this.commonService.setResourceModalSearchListener(this.searchText);
     } else {
-      this.onMenuClosed();
+      //! Commenting menu close because already it is triggered on enter
+      // this.onMenuClosed();
       this.commonService.updateApplyFilterListener({
         // filterAndGroupBy: this.savedFilter?.filterAndGroupBy || [],
         // completeQuery: this.savedFilter?.completeQuery || '',
@@ -850,7 +858,7 @@ export class FilterComponent {
         console.log('...getViewMap result');
 
         console.log('!! response from read', result);
-
+        this.viewMapFetched = true;
         this.completeViewMap = result.result.viewmaps[0];
         this.viewMap = result.result.viewmaps[0].view;
         // this.sourceCollection = result.result.data.source;

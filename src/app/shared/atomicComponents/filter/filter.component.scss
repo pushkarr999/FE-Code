@@ -20,11 +20,29 @@
 }
 .chip-row {
   border: 1px solid #adb5bd !important;
-  background: #dee2e6 !important;
+  background-color: white !important;
+  padding-right: 1rem;
   height: 18px;
   margin-right: 8px;
   margin-top: 2px;
+
+  ::ng-deep .mat-mdc-chip-focus-overlay {
+    opacity: 0 !important;
+  }
+  ::ng-deep .mat-mdc-chip-action {
+    background: #dee2e6 !important;
+    border-radius: 10px;
+  }
 }
+
+.chip-row:hover {
+  background-color: white !important;
+}
+
+.chip-row:active {
+  background-color: white !important;
+}
+
 .filterInputDisabled {
   height: 1px !important;
   width: 1px !important;
@@ -70,12 +88,12 @@
   padding: 0 !important;
   margin-right: 8px !important;
 }
-.crossClass:hover {
-  background-color: #d5dae3;
-}
-.crossClass:active {
-  background-color: #c4cad6;
-}
+// .crossClass:hover {
+//   background-color: #d5dae3;
+// }
+// .crossClass:active {
+//   background-color: #c4cad6;
+// }
 .small-chip {
   border-radius: 12px;
   width: 24px;

@@ -62,7 +62,9 @@ input[type="checkbox"]:disabled {
   -webkit-transition: 0.4s;
   transition: 0.4s;
 }
-
+.disabledToggle {
+  cursor: not-allowed !important;
+}
 .slider:before {
   position: absolute;
   content: "";

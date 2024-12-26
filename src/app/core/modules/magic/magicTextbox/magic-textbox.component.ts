@@ -8,6 +8,8 @@ import FieldInterface from 'src/app/utilities/interfaces/field.interface';
 })
 export class MagicTextboxComponent {
   @Input() element!: FieldInterface;
+  @Input() smallTextbox!: boolean;
+  @Input() error!: boolean;
   @Output() change = new EventEmitter<any>();
   @Output() input = new EventEmitter<any>();
   @Output() enterPress = new EventEmitter<any>();

@@ -188,6 +188,7 @@ export class NavbarViewComponent {
         );
         this.navbarPolicy = structuredClone(this.navbarPolicy);
         this.commonService.setNavbarPolicy(this.navbarPolicy);
+        this.commonService.setMagicModeLoaderListener(false);
       },
       (error) => {
         this.isLoading = false;

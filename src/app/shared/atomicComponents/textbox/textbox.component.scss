@@ -9,6 +9,22 @@
 .labelAndIcon {
   display: flex;
   min-width: 190px;
+  // min-width: inherit;
+  max-width: 23ch;
+  font-family: inherit;
+  // font-size: inherit;
+  color: inherit;
+}
+.prefixIconClass {
+  width: 16px;
+  height: 24px;
+  // margin-left: -6px;
+  margin-right: 6px;
+}
+.labelAndIconCPM {
+  display: flex;
+  min-width: 181px;
+  // min-width: inherit;
   max-width: 23ch;
   font-family: inherit;
   // font-size: inherit;

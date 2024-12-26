@@ -9,6 +9,7 @@ import {
   isNotPresent,
   parseTypeSelectionAndM2MField,
 } from 'src/app/utilities/helpers';
+import { CONFIG } from 'src/app/utilities/constants/constants';
 
 @Injectable({
   providedIn: 'root',
@@ -33,7 +34,7 @@ export class SocketService {
     // console.log('$Socket CONNECTING  ', nameSpace, roomId);
     if (this.nameSpaceConnected != nameSpace) {
       if (this.socket) this.socket.disconnect();
-      this.socket = io('https://uatworkflow.eazyiot.in/', {
+      this.socket = io(CONFIG.SOCKET_URL, {
         transports: ['websocket'], // Only allow WebSocket transport
         upgrade: false, // Disable upgrading from polling to WebSocket
       });
@@ -46,7 +47,7 @@ export class SocketService {
     });
 
     this.socket.on('disconnect', (reason) => {
-      console.warn('$Socket Disconnected:', reason);
+      // console.warn('$Socket Disconnected:', reason);
     });
     if (Object.keys(tableData).length > 0) {
       this.socket.on('commonServiceEmitter', (message) => {

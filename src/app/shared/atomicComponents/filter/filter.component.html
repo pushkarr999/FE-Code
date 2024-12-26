@@ -47,12 +47,7 @@
               <!-- (keyup)="backspaceCalled($event,i)" -->
               <!-- (click)="stopPropogation($event)" -->
             </div>
-            <mat-icon
-              [disabled]="true"
-              class="crossClass"
-              [svgIcon]="'removeUC'"
-              matChipRemove
-            ></mat-icon>
+            <!-- <mat-icon [disabled]="true" class="crossClass" [svgIcon]="'removeUC'" matChipRemove></mat-icon> -->
             <!-- (click)="removeChip(i)" -->
           </mat-chip-row>
 
@@ -60,8 +55,8 @@
           <ng-container *ngIf="chip.type == 'operator'">
             <!-- (click)="toggleOperator(i)" -->
             <mat-chip-row class="small-chip">
-              <div class="small-chip-div">{{ chip.name }}</div></mat-chip-row
-            >
+              <div class="small-chip-div">{{ chip.name }}</div>
+            </mat-chip-row>
           </ng-container>
         </ng-container>
         <input
@@ -192,10 +187,20 @@
         >
           <div *ngIf="event != '$pointer$'">
             Search in &nbsp;<span style="font-weight: 700">
-              {{ option.name }}</span
+              {{
+                option.name && option.name.length > 22
+                  ? option.name.slice(0, 22) + "..."
+                  : option.name
+              }}</span
             >
           </div>
-          <div *ngIf="event == '$pointer$'">{{ option.name }}</div>
+          <div *ngIf="event == '$pointer$'">
+            Search in &nbsp;<span style="font-weight: 700">{{
+              option.name && option.name.length > 22
+                ? option.name.slice(0, 22) + "..."
+                : option.name
+            }}</span>
+          </div>
         </button>
       </div>
       <button

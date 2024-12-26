@@ -8,36 +8,36 @@ import {
   inject,
 } from '@angular/core';
 import { MAT_DIALOG_DATA, MatDialogRef } from '@angular/material/dialog';
-import {
-  DisplayGrid,
-  GridType,
-  CompactType,
-  GridsterConfig,
-} from 'angular-gridster2';
-import { BackendService } from 'src/app/core/commonServices/backend.service';
-import { CommonService } from 'src/app/core/commonServices/common.service';
+// import {
+//   DisplayGrid,
+//   GridType,
+//   CompactType,
+//   GridsterConfig,
+// } from 'angular-gridster2';
+// import { BackendService } from 'src/app/core/commonServices/backend.service';
+// import { CommonService } from 'src/app/core/commonServices/common.service';
 import { VAL_REPRESENTATION } from 'src/app/utilities/constants/constants';
 import { isNotPresent, showAPIStatus } from 'src/app/utilities/helpers';
 import FieldInterface from 'src/app/utilities/interfaces/field.interface';
 
-import {
-  CdkDragDrop,
-  CdkDropList,
-  CdkDragPreview,
-  CdkDrag,
-  CdkDragHandle,
-  moveItemInArray,
-} from '@angular/cdk/drag-drop';
+// import {
+//   CdkDragDrop,
+//   CdkDropList,
+//   CdkDragPreview,
+//   CdkDrag,
+//   CdkDragHandle,
+//   moveItemInArray,
+// } from '@angular/cdk/drag-drop';
 import { ToasterComponent } from '../toaster/toaster.component';
 import { MatSnackBar } from '@angular/material/snack-bar';
 import { Subscription } from 'rxjs';
 import { ActivatedRoute } from '@angular/router';
 
-enum Mode {
-  select = 1,
-  add = 2,
-  display = 3,
-}
+// enum Mode {
+//   select = 1,
+//   add = 2,
+//   display = 3,
+// }
 @Component({
   selector: 'app-new-field-modal',
   templateUrl: './new-field-modal.component.html',
@@ -49,11 +49,11 @@ export class NewFieldModalComponent implements OnInit, AfterViewInit {
   constructor(
     // @Inject(MAT_DIALOG_DATA) public elementData: any,wwe
     public dialogRef: MatDialogRef<NewFieldModalComponent>,
-    private commonService: CommonService,
+    // private commonService: CommonService,
     private snackBar: MatSnackBar,
-    private backendService: BackendService,
+    // private backendService: BackendService,
     @Inject(MAT_DIALOG_DATA) public data: any,
-    private activatedRoute: ActivatedRoute,
+    // private activatedRoute: ActivatedRoute,
   ) {}
   labelField: FieldInterface = {
     name: 'Name',
@@ -72,49 +72,39 @@ export class NewFieldModalComponent implements OnInit, AfterViewInit {
     canEdit: true,
     fValue: '',
     placeHolder: 'Choose a Data Type',
-    valueOptions: [
-      {
-        key: '0',
-        label: 'Boolean',
-      },
-      {
-        key: '1',
-        label: 'Integer',
-      },
-      {
-        key: '2',
-        label: 'Float',
-      },
-      {
-        key: '3',
-        label: 'String',
-      },
-      {
-        key: '4',
-        label: 'Array of String',
-      },
-      {
-        key: '5',
-        label: 'Object',
-      },
-      // {
-      //   key: '6',
-      //   label: 'String',
-      // },
-      {
-        key: '7',
-        label: 'Array of Integer',
-      },
-      {
-        key: '8',
-        label: 'Array of Float',
-      },
-      {
-        key: '9',
-        label: 'Array of Object',
-      },
-    ],
   };
+  selectValueOptions: any = [
+    {
+      key: '0',
+      label: 'Boolean',
+    },
+    {
+      key: '1',
+      label: 'Integer',
+    },
+    {
+      key: '2',
+      label: 'Float',
+    },
+    {
+      key: '3',
+      label: 'String',
+    },
+  ];
+  multiSelectValueOptions: any = [
+    {
+      key: '4',
+      label: 'Array of String',
+    },
+    {
+      key: '7',
+      label: 'Array of Integer',
+    },
+    {
+      key: '8',
+      label: 'Array of Float',
+    },
+  ];
   headerContentField: FieldInterface = {
     name: 'Data Type',
     canEdit: true,
@@ -131,77 +121,123 @@ export class NewFieldModalComponent implements OnInit, AfterViewInit {
       },
     ],
   };
-  // editMode: boolean = false;
-  activatedRouteSubscription!: Subscription;
-
-  query: any = [];
-  collection!: string;
-  inputLabel: string = '';
-  existingFieldClicked: boolean = false;
-  currentMode: Mode = 1;
-  currentSelected: number = 0;
-  selectCount: number = 0;
-  selectedType: string = 'no';
-  selectedForeignKey: string = '_id';
-  selectedDatabase: string = 'application';
 
   buttonId: string = '';
+  saveOrNext: boolean = false;
 
   ngOnInit(): void {
-    this.activatedRouteSubscription = this.activatedRoute.queryParams.subscribe(
-      (params) => {
-        if (params['collection'] != undefined) {
-          this.collection = params['collection'];
-        }
-      },
-    );
-    this.buttonId = this.data.buttonId;
+    this.buttonId = this.data?.id;
 
-    console.log('elementData.buttonId', this.elementData.buttonId);
+    if (
+      this.buttonId == '5' ||
+      this.buttonId == '16' ||
+      this.buttonId == '6' ||
+      this.buttonId == '7' ||
+      this.buttonId == '8' ||
+      this.buttonId == '9'
+    ) {
+      this.saveOrNext = true;
+    }
+
+    if (this.buttonId === '5') {
+      this.dataTypeField['valueOptions'] = this.selectValueOptions;
+    } else if (this.buttonId == '16') {
+      this.dataTypeField['valueOptions'] = this.multiSelectValueOptions;
+    }
+    console.log(
+      'elementData.buttonId',
+      this.elementData.buttonId,
+      this.buttonId,
+      this.data,
+      this.dataTypeField,
+    );
   }
   ngAfterViewInit(): void {}
 
   valueChanged(event: any, key: string) {
-    console.log('valueChanged', event, key);
+    // console.log('valueChanged', event, key);
+    if (key == 'key') {
+      console.log('$vakye ', event.target.value);
+      event.target.value = event.target.value.replace(/\s/g, '');
+    }
   }
 
   onOptionSelected(event: any, dropdown: string) {
     const value = event.value;
-    console.log('OPTION SELECTED ', value, dropdown);
-
-    switch (dropdown) {
-      case 'type':
-        this.selectedType = value;
-        break;
-      case 'database':
-        this.selectedDatabase = value;
-        break;
-      case 'foreignKey':
-        this.selectedForeignKey = value;
-        break;
-      default:
-        break;
-    }
   }
 
   onNoClick(): void {
     this.dialogRef.close();
   }
-  action() {}
+  action(): void {
+    let data: any = [];
+    let fieldItem = this.data.item.data[0];
+    let isError = false;
+    console.log('save of new-field-modal', fieldItem);
+
+    if (
+      this.labelField?.fValue?.length > 0 &&
+      this.keyField?.fValue?.length > 0
+    ) {
+      this.data.item.data[0]['name'] = this.labelField.fValue;
+      this.data.item.data[0]['key'] = this.keyField.fValue;
+
+      if (this.buttonId === '5' || this.buttonId === '16') {
+        if (
+          this.dataTypeField?.fValue != null &&
+          this.dataTypeField.fValue !== ''
+        ) {
+          this.data.item.data[0]['valueType'] = parseInt(
+            this.dataTypeField.fValue,
+            10,
+          );
+          console.log(
+            'no error new-field-modal',
+            this.labelField,
+            this.keyField,
+            this.dataTypeField,
+          );
+          this.dialogRef.close(this.data);
+          return;
+        } else {
+          console.log(
+            'error new-field-modal invalid value type',
+            this.labelField,
+            this.keyField,
+            this.dataTypeField,
+          );
+          this.snackBar.openFromComponent(
+            ToasterComponent,
+            showAPIStatus([], 'Invalid Data Type', 'mail'),
+          );
+          return;
+        }
+      }
+
+      this.dialogRef.close(this.data);
+      console.log(
+        'no error new-field-modal',
+        this.labelField,
+        this.keyField,
+        this.dataTypeField,
+      );
+    } else {
+      console.log(
+        'error new-field-modal invalid label and key',
+        this.labelField,
+        this.keyField,
+        this.dataTypeField,
+      );
+      this.snackBar.openFromComponent(
+        ToasterComponent,
+        showAPIStatus([], 'Invalid Label or Key', 'mail'),
+      );
+    }
+  }
 
   close() {
     console.log('close called..');
     this.dialogRef.close();
-  }
-
-  callCta(item: FieldInterface) {
-    if (item['cta'] && item?.cta['click']) {
-      this.commonService.callCta(item);
-    }
-
-    if (!isNotPresent(item.cta)) {
-      this.commonService.callCta(item);
-    }
   }
 
   throwError(message: string) {
