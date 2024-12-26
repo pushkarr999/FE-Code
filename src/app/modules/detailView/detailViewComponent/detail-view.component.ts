@@ -916,7 +916,7 @@ export class DetailViewComponent implements OnInit, OnDestroy {
       : element?.readSource;
 
       if(Object.keys(newFieldFormat).length > 1){ 
-        if(!isNaN(parseInt(this.resourceId))){
+        if((this.resourceId)){
           newFieldFormat={ ...newFieldFormat, query: `_id eq '${this.resourceId}' ` }     
         }
       const data = {
