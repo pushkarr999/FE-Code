@@ -116,6 +116,8 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
       rows: 1,
       cols: 1,
     },
+    disabled: !this.disableBack,
+      canEdit: this.disableBack,
     theme: {
       '--button-background-color': '#282B2E',
       '--button-hover-color': '#3D3D3D',
@@ -153,7 +155,7 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
       },
     },
     visibility: 1,
-    canEdit: false,
+   
     key: 'reportsSidebarLink',
     _id: '00000302',
     fieldviews_id: '00001302',
