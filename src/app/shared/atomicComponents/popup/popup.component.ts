@@ -41,7 +41,6 @@ export class PopupComponent implements OnInit, AfterViewInit {
   title = this.elementData.key;
   buttonLabel = this.elementData.buttonLabel;
   buttonIcon = this.elementData.buttonIcon;
-
   @ViewChild('popupContainer') popupContainer!: ElementRef;
   bodyPolicy: { [key: string]: any } = this.elementData.modalPolicy;
   headerPolicy: { [key: string]: any } = {
@@ -409,6 +408,7 @@ export class PopupComponent implements OnInit, AfterViewInit {
 
   ngOnInit(): void {
     this.magicModeEnabled = this.commonService.getMagicMode();
+    console.log('$popupComponent ', this.elementData, this.inMagicModal);
   }
   ngAfterViewInit(): void {
     setTimeout(() => {

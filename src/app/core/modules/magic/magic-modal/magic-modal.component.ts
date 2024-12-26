@@ -407,6 +407,7 @@ export class MagicModalComponent {
           ? this.data.field.fieldviews_id
           : this.data.field._id;
 
+    console.log('$magicModalData', this.data);
     this.commonService.setMagicModalData({
       collection: collection,
       resourceId: data['resourceId'],

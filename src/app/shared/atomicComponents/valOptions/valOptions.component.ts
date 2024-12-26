@@ -202,6 +202,7 @@ export class ValOptionsComponent implements OnInit, AfterViewInit {
   };
 
   ngOnInit(): void {
+    console.log('elementdata', this.elementData);
     if (this.router.url.includes('magic=true')) {
       this.magicModeEnabled = true;
     } else {
@@ -611,6 +612,7 @@ export class ValOptionsComponent implements OnInit, AfterViewInit {
         'You need to enter a label in the field or else it cannot be added in the selection.',
       );
     }
+    console.log('>>>>>>>>', this.bodyPolicy);
   }
 
   addLabel(label: any) {
@@ -621,6 +623,7 @@ export class ValOptionsComponent implements OnInit, AfterViewInit {
         key: this.label,
       };
       const index = this.labels.findIndex((e) => e.id === label.id);
+      console.log('hello' + this.labels[index].label);
       let excludingSelf = this.labels.filter((item) => item.key !== label.key);
 
       if (
@@ -654,11 +657,13 @@ export class ValOptionsComponent implements OnInit, AfterViewInit {
         }) ||
         excludingSelf.some((item) => {
           const labelString = item.label != null ? String(item.label) : '';
+          console.log('labelString', labelString);
           return (
             labelString.toLowerCase() === String(this.keyEdit).toLowerCase()
           );
         })
       ) {
+        console.log('duplicate edit key');
         this.invalidEditKey = true;
         this.invalidEditLabel = false;
         this.showToaster(
@@ -689,6 +694,7 @@ export class ValOptionsComponent implements OnInit, AfterViewInit {
         this.invalidEditKey = true;
         this.showToaster('Invalid Key', 'Please Enter Float values only ');
       } else {
+        console.log('no duplicates found');
         this.invalidEditLabel = false;
         this.invalidEditKey = false;
         this.labels[index] = {
@@ -698,6 +704,7 @@ export class ValOptionsComponent implements OnInit, AfterViewInit {
           edit: false,
         };
         // edit logic
+        console.log(label);
         this.editCount = 0;
         this.editMode = false;
         label.edit = false;
@@ -710,6 +717,8 @@ export class ValOptionsComponent implements OnInit, AfterViewInit {
       //     console.log(item.label,this.label)
       //   }
       // }
+      console.log('Labels on add Label ', this.labels);
+      console.log('Labels in some');
 
       if (
         this.labels.some((item) => {
@@ -717,6 +726,7 @@ export class ValOptionsComponent implements OnInit, AfterViewInit {
           return labelString.toLowerCase() === String(this.label).toLowerCase();
         })
       ) {
+        console.log('duplicate inputlabel matching label');
         this.invalidLabel = true;
         this.showToaster(
           'Name already exists',
@@ -728,6 +738,7 @@ export class ValOptionsComponent implements OnInit, AfterViewInit {
           return keyString.toLowerCase() === String(this.label).toLowerCase();
         })
       ) {
+        console.log('duplicate inputlabel matching key');
         this.invalidLabel = true;
         this.showToaster(
           'Invalid Input',
@@ -858,6 +869,7 @@ export class ValOptionsComponent implements OnInit, AfterViewInit {
   }
 
   close() {
+    console.log('close called..');
     this.dialogRef.close();
   }
 

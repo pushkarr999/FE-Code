@@ -717,6 +717,7 @@ export class CommonService {
     refreshToken: string | null,
     rememberMe: boolean | string,
   ) {
+    console.log('SetToken Log', structuredClone(rememberMe), refreshToken);
     if (accessToken != undefined || accessToken != null) {
       this.accessToken = accessToken;
     }

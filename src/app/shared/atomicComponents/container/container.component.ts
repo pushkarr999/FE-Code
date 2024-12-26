@@ -1073,6 +1073,13 @@ export class ContainerComponent {
     //!NEED TO CHANGE THIS
     fieldViews[1240].layout.rows += 2;
 
+    console.log(
+      'This is the child now',
+      this.child,
+      this.child[formKey],
+      formKey,
+    );
+
     changedData.push({
       view: { ...fieldViews },
       _id: this.child[formKey].fieldviews_id,

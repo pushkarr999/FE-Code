@@ -934,7 +934,6 @@ export class DropdownComponent
               this.element?.valueOptions,
               result.valueOptions,
             );
-
           this.dropdownValue = result.returnData;
           this.unselectedOptions = this.getUnselectedOptions();
 

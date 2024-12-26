@@ -1873,6 +1873,7 @@ export function findObjectByKey(data: any, searchKey: string) {
 }
 
 export function showAPIStatus(data: any, result: string, api?: string): any {
+  // console.log('$SHOWAPISTATUS', data,result,api);
   let msg: any = {
     duration: 5000,
     horizontalPosition: 'start',
@@ -3543,6 +3544,7 @@ export function applyAffectedv2(
               }
               if (expr === 'visible.isVisible') reCalculate = true;
             }
+            console.log('fieldDef', fieldDef, exprReturn);
 
             if (
               Object.keys(exprReturn || {}).length != 0 &&

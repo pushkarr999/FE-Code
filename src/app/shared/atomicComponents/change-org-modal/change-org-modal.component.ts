@@ -40,7 +40,6 @@ export class ChangeOrgModalComponent {
       '--button-hover-color': '#DEE2E6',
       '--button-click-color': '#CED4DA',
     },
-
     valRepresentation: 2,
     fIcon: 'modalcross',
     name: '',

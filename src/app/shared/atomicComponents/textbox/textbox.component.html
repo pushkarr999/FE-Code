@@ -89,7 +89,8 @@
         (element.visibility !== undefined &&
           element.visibility != VISIBILITY_ENUM['LABEL']))
     "
-    ><div *ngIf="element && element.prefixIcon" class="prefixIconClass">
+  >
+    <div *ngIf="element && element.prefixIcon" class="prefixIconClass">
       <mat-icon
         [svgIcon]="element.prefixIcon"
         class="prefixIconClassInternal"

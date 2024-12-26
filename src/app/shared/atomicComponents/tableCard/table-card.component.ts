@@ -1900,6 +1900,12 @@ export class TableCardComponent {
       data: updateData,
       collection: this.element.dbConfig?.source,
     };
+    console.log(
+      'Table card component typeId ',
+      typeId,
+      ' source ',
+      this.element.dbConfig?.source,
+    );
     if (typeId.length > 0 && this.element.dbConfig?.source != 'workflows') {
       let resourceType = this.commonService.getResourceType();
       if (resourceType && resourceType.length > 0) {

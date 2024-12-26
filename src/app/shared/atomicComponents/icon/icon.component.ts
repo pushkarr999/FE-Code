@@ -33,6 +33,7 @@ export class IconComponent {
   }
 
   closeMenu() {
+    console.log('Calling closeMenu');
     this.isMenuOpen = !this.isMenuOpen;
   }
   closeMenuTrigger(trigger: any) {}
@@ -40,6 +41,7 @@ export class IconComponent {
   callCta(element: FieldInterface) {
     if (!this.magicModeEnabled) {
       this.isMenuOpen = !this.isMenuOpen;
+      console.log('In callCta of icon component', this.isMenuOpen);
       this.commonService.callCta(element);
     }
   }

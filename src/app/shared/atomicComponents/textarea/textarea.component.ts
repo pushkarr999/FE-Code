@@ -101,6 +101,7 @@ export class TextareaComponent implements ControlValueAccessor {
     }
   }
   openCodeEditor() {
+    console.log('$openCodeEditor');
     if (this.magicModeEnabled && !this.inMagicModal) {
       this.dialogRef = this.dialog.open(PopupComponent, {
         height: '55rem', // 55rem
@@ -218,6 +219,7 @@ export class TextareaComponent implements ControlValueAccessor {
     }
     if (this.selectedElement.key !== undefined) {
       const expr = 'expr';
+      console.log('$selectedELelement ', this.selectedElement.key);
       const regexForExpr = new RegExp(`^${expr}.*(default|user)$`);
       if (/^expr\.(user|default)$/.test(this.selectedElement.key)) {
         this.isExpression = true;

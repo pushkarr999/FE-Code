@@ -1072,7 +1072,15 @@ export class UiBuilderComponent {
             changedItems[id] = node;
           });
           this.changedItems = { ...this.changedItems, ...changedItems };
-          console.log('Change has triggered', this.isChangeEvent);
+          console.log(
+            'Change has triggered',
+            !this.uiFieldChangeDueToIncorrectDrop &&
+              !this.dialogFieldDropped &&
+              this.isChangeEvent &&
+              this.magicModeEnabled,
+            this.uiFieldChangeDueToIncorrectDrop,
+            this.dialogFieldDropped,
+          );
           if (
             !this.uiFieldChangeDueToIncorrectDrop &&
             !this.dialogFieldDropped &&
@@ -1242,7 +1250,7 @@ export class UiBuilderComponent {
       );
 
       this.grid.on('dragstart', (event, item) => {
-        console.log('entered grid dragstart');
+        console.log('entered grid dragstart', item);
 
         let node: GridStackNode = item.gridstackNode || {};
         let newClassStyles = '';

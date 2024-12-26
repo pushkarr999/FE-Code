@@ -252,6 +252,7 @@ export class RelatedModalComponent implements OnInit, AfterViewInit {
     dbConfig: { _id: string; name: string },
     oneLabel: any,
   ) {
+    console.log('$showSubModel ', relation);
     this.currentTitle = label;
     this.showSubModal = true;
     this.breadcrumb.push({ name: label, key: key });

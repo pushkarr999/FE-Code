@@ -195,6 +195,7 @@ export class ChooseOrgComponent implements OnInit {
       }
     });
 
+    console.log('$chooseOrg Init', orgs, this.orgList);
     this.filteredOrgList = this.orgList || [];
   }
   chooseOrg(org: any) {

@@ -926,13 +926,11 @@ export class DetailViewComponent implements OnInit, OnDestroy {
         orgs_id: userCredentials.orgId,
         users_id: userCredentials.userId,
         roles_id: userCredentials.roleId,
-
         fields: newFieldFormat,
         fieldViews: fieldviews_id.filter((fv_id) => fv_id != null),
         conditionSource: `getSource eq ${readSource}`,
         collection: this.collection,
       };
-
       //this loader should only come in user mode
       if (!this.isMagicModeEnabled) {
         this.isLoading = true;
@@ -998,13 +996,11 @@ export class DetailViewComponent implements OnInit, OnDestroy {
             ) as any;
           }
           //This calculates the height of common container
-
           if (this.viewMap) {
             this.gridsterPolicy['footer'] = structuredClone(
               this.viewMap['footer'],
             );
           }
-
           if (isGeneric) {
             if (this.resourceId == 'addRecord') {
               const navbarPolicyBody =
@@ -1035,7 +1031,6 @@ export class DetailViewComponent implements OnInit, OnDestroy {
             this.commonService.setMagicModeLoaderListener(false);
           }
           addAffectee(this.commonService);
-
           //!THIS IS NOW FOR WIDGETS AND CANVAS
           if (isGeneric) {
             //! ASSUMING WIDGET TYPE 109
@@ -1057,7 +1052,6 @@ export class DetailViewComponent implements OnInit, OnDestroy {
                 this.genericGridsterPolicy['body'],
                 this.canvasKeysInCommon[0],
               );
-
               //get all canvas keys and store their data
               this.canvasKeysInCommon.forEach((key: string) => {
                 this.widgetDataPerCanvasKeyInCommon[key] = {};
@@ -1225,7 +1219,6 @@ export class DetailViewComponent implements OnInit, OnDestroy {
             // );
             this.widgetReadInType(result.result.data);
           }
-
           //call read API to fetch tab fields and fieldViews
           if (tabKeys && Object.keys(tabKeys).length > 0) {
             this.fetchTabData(tabKeys, result.result.fieldView);
@@ -1300,7 +1293,6 @@ export class DetailViewComponent implements OnInit, OnDestroy {
           isGeneric = true;
           viewMap = structuredClone(this.entireCommonViewMap);
         }
-
         let tabChilds = viewMap.view?.body[data.tabContainerId]?.childs;
         if (tabChilds) {
           let tabViewMap = tabChilds[data.tabKey].childs;
@@ -2297,7 +2289,6 @@ export class DetailViewComponent implements OnInit, OnDestroy {
         conditionSource: `getSource eq ${readSource}`,
         collection: this.collection,
       };
-
       //this loader should only come in user mode
       // if (!this.isMagicModeEnabled) {
       //   this.isLoading = true;
@@ -2353,7 +2344,6 @@ export class DetailViewComponent implements OnInit, OnDestroy {
               [],
             );
             const isMagicEnabled = this.commonService.getMagicMode();
-
             // containerKeys.forEach((key) => {
             containerArray.forEach((containerObject: any) => {
               const output = fixLayoutWithScreenSize(
@@ -2368,7 +2358,6 @@ export class DetailViewComponent implements OnInit, OnDestroy {
               );
               containerObject['1240'].layout.rows =
                 Math.ceil(maxHeight * 1.5) + 5;
-
               console.log('This is the container object', containerObject);
             });
             tabInfo['type'] = 'policy';
@@ -2377,7 +2366,6 @@ export class DetailViewComponent implements OnInit, OnDestroy {
             if (!this.viewMapType) {
               this.commonService.emitGridster(this.genericGridsterPolicy);
               // this.isBodyLoading = false;
-
               this.commonService.setMagicModeLoaderListener(false);
             }
           } else {
@@ -2397,7 +2385,6 @@ export class DetailViewComponent implements OnInit, OnDestroy {
               null,
               'body',
             );
-
             const containerArray = findObjectWithValRepresentation(
               this.gridsterPolicy['body'][tabInfo.tabContainerId]['1240'][
                 'childs'
@@ -2407,7 +2394,6 @@ export class DetailViewComponent implements OnInit, OnDestroy {
               [],
             );
             const isMagicEnabled = this.commonService.getMagicMode();
-
             // containerKeys.forEach((key) => {
             containerArray.forEach((containerObject: any) => {
               const output = fixLayoutWithScreenSize(
@@ -2422,7 +2408,6 @@ export class DetailViewComponent implements OnInit, OnDestroy {
               );
               containerObject['1240'].layout.rows =
                 Math.ceil(maxHeight * 1.5) + 5;
-
               console.log('This is the container object', containerObject);
             });
             tabInfo['type'] = 'policy';

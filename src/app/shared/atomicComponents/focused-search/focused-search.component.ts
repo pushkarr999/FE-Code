@@ -245,7 +245,9 @@ export class FocusedSearchComponent
       this.commonService.setChipsForFilter([]);
       if (
         filterData &&
-        (filterData.parameters || (filterData.parameters != undefined && (filterData.parameters as Array<any>).length == 0))
+        (filterData.parameters ||
+          (filterData.parameters != undefined &&
+            (filterData.parameters as Array<any>).length == 0))
       ) {
         this.enterPressedEmit.emit([]);
       }

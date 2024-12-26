@@ -36,6 +36,12 @@ export class CodeEditorComponent implements AfterViewInit {
     this.magicModeEnabled = this.commonService.getMagicMode();
     // this.inputValue = '{height:"2rem", width: "2rem",}'
     this.type = this.data.aceType;
+    console.log(
+      '$inMagicModal ',
+      this.inMagicModal,
+      this.inputValue,
+      this.type,
+    );
     if (typeof this.inputValue == 'string') {
       this.inputValue = JSON.parse(this.inputValue);
     }
