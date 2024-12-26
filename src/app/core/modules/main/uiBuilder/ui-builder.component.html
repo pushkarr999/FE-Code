@@ -3,7 +3,7 @@
 <div
   class="grid-stack editable overlayHidden"
   [ngClass]="[
-    autoHeight ? '' : 'fullHeight',
+    autoHeight ? 'noScroll' : 'fullHeight',
     isGroupBy ? 'group' : isFilter ? 'filter' : isSaved ? 'saved' : 'uiBuilder',
     inlinePadding > 0 ? 'scroll' : '',
     isGroupBy || isFilter || isSaved ? 'overflow-y__auto' : '',

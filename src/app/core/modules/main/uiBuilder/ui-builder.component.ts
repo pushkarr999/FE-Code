@@ -523,7 +523,7 @@ export class UiBuilderComponent {
         if (this.grid) this.renderer.appendChild(this.grid.el, styleElement);
 
         this.dynamicallyAddedStyle = styleElement;
-
+        
         this.previousStateOfGrid = this.grid?.getGridItems().map((item) => ({
           x: item.getAttribute('gs-x'),
           y: item.getAttribute('gs-y'),
@@ -1069,7 +1069,10 @@ export class UiBuilderComponent {
             changedItems[id] = node;
           });
           this.changedItems = { ...this.changedItems, ...changedItems };
-          console.log('Change has triggered', this.isChangeEvent);
+          console.log('Change has triggered', !this.uiFieldChangeDueToIncorrectDrop &&
+          !this.dialogFieldDropped &&
+          this.isChangeEvent &&
+          this.magicModeEnabled, this.uiFieldChangeDueToIncorrectDrop, this.dialogFieldDropped);
           if (
             !this.uiFieldChangeDueToIncorrectDrop &&
             !this.dialogFieldDropped &&
@@ -1239,7 +1242,7 @@ export class UiBuilderComponent {
       );
 
       this.grid.on('dragstart', (event, item) => {
-        console.log('entered grid dragstart');
+        console.log('entered grid dragstart',item);
 
         let node: GridStackNode = item.gridstackNode || {};
         let newClassStyles = '';
@@ -1256,6 +1259,15 @@ export class UiBuilderComponent {
           this.dialogFieldDropped = false;
           newClassStyles = ALLOWED_PLACEHOLDER;
           styleElement.innerHTML = `.filter > .${newClassName} { ${newClassStyles} }`;
+        }
+        //this is for navbar re-order 
+        else if(this.router.url.includes('navbar?')){
+          console.log("now present in navbar");
+          
+          this.uiFieldChangeDueToIncorrectDrop = false;
+          this.dialogFieldDropped = false;
+          newClassStyles = ALLOWED_PLACEHOLDER;
+          styleElement.innerHTML = `.uiBuilder > .${newClassName} { ${newClassStyles} }`;
         } else {
           styleElement.innerHTML = `.uiBuilder > .${newClassName} { ${newClassStyles} }`;
         }
@@ -1266,7 +1278,8 @@ export class UiBuilderComponent {
         this.commonService.setFilterAndGroupByGridKey(this.gridKey);
         if (!this.modelWidgetDropped) this.isChangeEvent = true;
 
-        this.commonService.setWidgetDragStart(event, item);
+        //-----------------KEEP THIS COMMENTED
+        // this.commonService.setWidgetDragStart(event, item);
       });
 
       this.grid.on('dragstop', (event: any, item) => {

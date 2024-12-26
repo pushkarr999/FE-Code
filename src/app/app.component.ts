@@ -13,6 +13,17 @@ export class AppComponent {
   title = 'EazyIoT';
   magicToggleSubscription!: Subscription;
   magicModeEnabled: boolean = false;
+  uatworkflowClarity = `(function(c,l,a,r,i,t,y){
+    c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+    t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+    y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+})(window, document, "clarity", "script", "pjx22yeuhy");`
+
+uatRunwalClarity = `(function(c,l,a,r,i,t,y){
+    c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+    t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+    y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+})(window, document, "clarity", "script", "pjy3ty95cr");`
   // subscription: Subscription;
   constructor(
     private iconRegistryService: IconRegistryService,
@@ -27,6 +38,18 @@ export class AppComponent {
     //     }
     //   }
     // })
+    const getHeadElement = document.getElementsByTagName('head')
+    if(getHeadElement && getHeadElement.length === 1){
+      const headElement = getHeadElement[0]
+      const scriptTag = document.createElement('script')
+      scriptTag.setAttribute('type', 'text/javascript')
+      if(window.origin.includes('uatrunwal')){
+        scriptTag.textContent = this.uatRunwalClarity
+      }else if(window.origin.includes("uatworkflow")){
+        scriptTag.textContent = this.uatworkflowClarity
+      }
+      headElement.appendChild(scriptTag)
+    }
   }
 
   ngOnDestroy() {
