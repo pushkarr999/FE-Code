@@ -1,7 +1,7 @@
 import { EnumInterface, DataInterface } from '../interfaces/common.interface';
 import widgetLayout from '../interfaces/wigetLayout.interface';
 export const RESIZE_DEBOUNCE_TIME_IN_MS = 500;
-export const PROD = false;
+export const PROD = true;
 export const HOVER_DEBOUNCE_TIME_IN_MS = 100;
 export const ONE_SECS_IN_MS = 1000;
 export const LINK_EXPIRY_TIME = 900000;
