@@ -1170,9 +1170,6 @@ export class FormBuilderComponent implements OnInit, OnChanges {
   updateField(typeId: any, id: string, remove: boolean) {
     let typeArray = [];
 
-    console.log("THIS IS THE EXISTING TYPEID",typeId);
-  
-
     let includesType = true;
     if (typeId == undefined || typeId == null) {
       typeArray = [];
