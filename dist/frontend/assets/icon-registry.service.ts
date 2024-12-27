@@ -973,6 +973,13 @@ export class IconRegistryService {
     );
 
     this.iconRegistry.addSvgIcon(
+      'rcityLogo',
+      this.sanitizer.bypassSecurityTrustResourceUrl(
+        '../assets/images/rcity.svg', //svg resource
+      ),
+    );
+    
+    this.iconRegistry.addSvgIcon(
       'dashboards',
       this.sanitizer.bypassSecurityTrustResourceUrl(
         '../assets/images/dashboards.svg', //svg resource

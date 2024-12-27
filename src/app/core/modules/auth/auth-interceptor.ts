@@ -7,7 +7,7 @@ import {
   HttpErrorResponse,
   HttpHeaders,
 } from '@angular/common/http';
-import { Observable, throwError } from 'rxjs';
+import { Observable, throwError,of  } from 'rxjs';
 import { catchError, switchMap } from 'rxjs/operators';
 import { BackendService } from '../../commonServices/backend.service';
 import { CommonService } from '../../commonServices/common.service';
@@ -27,6 +27,12 @@ export class AuthInterceptorService implements HttpInterceptor {
     req: HttpRequest<any>,
     next: HttpHandler,
   ): Observable<HttpEvent<any>> {
+    let shouldProceed: boolean = this.commonService.checkUserSession();
+    if(!shouldProceed  && req.url.includes('/api/')){
+      console.log('$api failed ',req);
+      this.commonService.setInvalidSessionSubscription(false) 
+      return of(); 
+    }
     return next.handle(req).pipe(
       catchError((error: HttpErrorResponse) => {
         if (error.status === UNAUTHORIZED) {

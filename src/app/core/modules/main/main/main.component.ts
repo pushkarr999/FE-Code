@@ -39,6 +39,7 @@ import { ChangeOrgModalComponent } from 'src/app/shared/atomicComponents/change-
   styleUrls: ['./main.component.scss'],
 })
 export class MainComponent {
+  invalidSessionSubscription!: Subscription;
   constructor(
     private commonService: CommonService,
     private _overlay: Overlay,
@@ -90,6 +91,8 @@ export class MainComponent {
     if (this.getCtaSubscription) this.getCtaSubscription.unsubscribe();
     if (this.magicModeLoaderSubscription)
       this.magicModeLoaderSubscription.unsubscribe();
+    if(this.invalidSessionSubscription)
+      this.invalidSessionSubscription?.unsubscribe()
   }
   viewMapEditToggled(event: boolean) {
     console.log('$toggle ', event, this.viewMapRecordField);
@@ -115,6 +118,13 @@ export class MainComponent {
     console.log('main component init', window.location.host);
 
     this.commonService.setUserVerified(false);
+
+
+    this.invalidSessionSubscription= this.commonService.getInvalidSessionSubscription().subscribe((data)=>{
+      if(!data){
+        this.DelayedLogout()
+      }
+    })
 
     // this.openExpressionBuilder();
     // const userDetails: UserDetailInterface = {
@@ -1407,6 +1417,25 @@ export class MainComponent {
       this.commonService.setMagicModeToggle(passObject);
       this.getViewMap('');
     }
+  }
+
+  DelayedLogout(){
+    console.log('$delayedLogout');
+   const snackbarRef= this.snackBar.openFromComponent(ToasterComponent, {
+      duration: 5000,
+      horizontalPosition: 'start',
+      verticalPosition: 'bottom',
+      data: {
+        isInfo: true,
+        title: 'Invalid session',
+        message: 'Org mismatch error',
+      },
+    });
+    snackbarRef.afterDismissed().subscribe(()=>{
+      console.log('$snackbarRef.afterDismissed');
+      this.logout()
+    });
+    
   }
 
   logout() {

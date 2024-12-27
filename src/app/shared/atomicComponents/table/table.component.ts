@@ -6,6 +6,7 @@ import {
   getCSSRuleValue,
   parseTypeSelectionAndM2MField,
   removeFromViewMap,
+  returnAPIStatus,
   showAPIStatus,
   unflattenObject,
 } from './../../../utilities/helpers';
@@ -2338,6 +2339,7 @@ export class TableComponent implements OnChanges, AfterViewInit {
 
     this.backendService.write(data).subscribe(
       (result: any) => {
+        if(returnAPIStatus(result.data)){
         let fieldviews_id = result.data[0].data._id;
         let viewMapObj: any = {
           key: fieldKey,
@@ -2359,6 +2361,10 @@ export class TableComponent implements OnChanges, AfterViewInit {
           fieldViews,
           action,
         );
+      }else{
+        this.commonService.setMagicModeLoaderListener(false);
+        this.snackBar.openFromComponent(ToasterComponent,showAPIStatus([],result.data[0].message))
+      }
       },
       (err) => {
         this.commonService.setMagicModeLoaderListener(false);
@@ -2753,8 +2759,13 @@ export class TableComponent implements OnChanges, AfterViewInit {
 
     this.backendService.write(data).subscribe(
       (result: any) => {
+        if(returnAPIStatus(result.data)){
         this.droppedFieldKey = result.data[0].data._id;
         this.createNewFieldViews(fieldViews, result.data[0].data);
+        }else{
+          this.commonService.setMagicModeLoaderListener(false);
+          this.snackBar.openFromComponent(ToasterComponent,showAPIStatus([],result.data[0].message))
+        }
       },
       (err) => {
         this.commonService.setMagicModeLoaderListener(false);
@@ -2785,6 +2796,7 @@ export class TableComponent implements OnChanges, AfterViewInit {
     };
     this.backendService.write(data).subscribe(
       (result: any) => {
+        if(returnAPIStatus(result.data)){
         let viewMapObj: any = {
           key: fieldKey,
           fieldviews_id: result.data[0].data._id,
@@ -2806,6 +2818,10 @@ export class TableComponent implements OnChanges, AfterViewInit {
           'create',
         );
         // this.insertInViewMap(viewMapObj, field, result.savedData);
+      }else{
+        this.commonService.setMagicModeLoaderListener(false);
+        this.snackBar.openFromComponent(ToasterComponent,showAPIStatus([],result.data[0].message))
+      }
       },
       (err) => {
         this.commonService.setMagicModeLoaderListener(false);

@@ -28,6 +28,7 @@ import {
   insertIntoViewMap,
   isNotPresent,
   makeGridsterPolicy,
+  returnAPIStatus,
   showAPIStatus,
 } from 'src/app/utilities/helpers';
 import ViewMapInterface, {
@@ -1411,6 +1412,7 @@ export class FilterContentComponent implements OnChanges {
 
     this.backendService.write(data).subscribe(
       (result: any) => {
+        if(returnAPIStatus(result.data)){
         if (result.data[0].status === CREATED) {
           this.createFieldViews(fieldViews, result.data[0].data);
         }
@@ -1422,6 +1424,12 @@ export class FilterContentComponent implements OnChanges {
             'Create',
           ),
         );
+      }else{
+        this.snackBar.openFromComponent(
+          ToasterComponent,
+          showAPIStatus([], result.data[0].message, 'Create'),
+        );
+      }
       },
       (error) => {
         this.snackBar.openFromComponent(
@@ -1471,6 +1479,7 @@ export class FilterContentComponent implements OnChanges {
 
     this.backendService.write(data).subscribe(
       (result: any) => {
+        if(returnAPIStatus(result.savedData)){
         let fieldviews_id = result.savedData._id;
         let viewMapObj: any = {
           key: item.key,
@@ -1495,7 +1504,13 @@ export class FilterContentComponent implements OnChanges {
             result.message,
             'Create',
           ),
-        );
+        );}
+        else{
+          this.snackBar.openFromComponent(
+            ToasterComponent,
+            showAPIStatus([], result.savedData[0].message, 'Create'),
+          );
+        }
       },
       (error) => {
         this.snackBar.openFromComponent(
@@ -1530,6 +1545,7 @@ export class FilterContentComponent implements OnChanges {
 
     this.backendService.write(data).subscribe(
       (result: any) => {
+        if(returnAPIStatus(result.data)){
         let viewMapObj: any = {
           key: fieldKey,
           fieldviews_id: result.data[0].data._id,
@@ -1544,6 +1560,12 @@ export class FilterContentComponent implements OnChanges {
             'Create',
           ),
         );
+      }else{
+        this.snackBar.openFromComponent(
+          ToasterComponent,
+          showAPIStatus([], result.data[0].message, 'Create'),
+        );
+      }
       },
       (error) => {
         this.snackBar.openFromComponent(

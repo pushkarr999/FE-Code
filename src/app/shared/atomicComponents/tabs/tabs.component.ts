@@ -29,6 +29,7 @@ import {
   insertIntoViewMap,
   isNotPresent,
   removeFromViewMap,
+  returnAPIStatus,
   showAPIStatus,
   unflattenObject,
 } from 'src/app/utilities/helpers';
@@ -1071,6 +1072,7 @@ export class TabsComponent implements AfterViewInit {
     this.commonService.setMagicModeLoaderListener(true);
     this.backendService.write(apiData).subscribe(
       (result: any) => {
+        if(returnAPIStatus(result.data)){
         console.log('Field data created', result, type);
         if (result.data != undefined) {
           this.snackBar.openFromComponent(
@@ -1089,6 +1091,12 @@ export class TabsComponent implements AfterViewInit {
           this.snackBar.openFromComponent(
             ToasterComponent,
             showAPIStatus([], 'Some error occured while creating field'),
+          );
+        }}else{
+          this.commonService.setMagicModeLoaderListener(false);
+          this.snackBar.openFromComponent(
+            ToasterComponent,
+            showAPIStatus([], result.data[0].message),
           );
         }
       },
@@ -1148,6 +1156,7 @@ export class TabsComponent implements AfterViewInit {
 
     this.backendService.write(fieldViewApiData).subscribe(
       (result) => {
+        if(returnAPIStatus(result.data)){
         console.log('Tab field added ', result);
         this.fieldViewData.push(result.data[0].data);
         this.tabIndex++;
@@ -1171,6 +1180,10 @@ export class TabsComponent implements AfterViewInit {
         console.log('Tab index in add new Field views ', this.tabIndex);
         if (this.tabIndex < this.addTabAndContainer.length) {
           this.addFieldsForNewTab(this.addTabAndContainer[this.tabIndex]);
+        }}
+        else{
+          this.commonService.setMagicModeLoaderListener(false);
+          this.snackBar.openFromComponent(ToasterComponent,showAPIStatus([],result.data[0].message))
         }
       },
       (error) => {

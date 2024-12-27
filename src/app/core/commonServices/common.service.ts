@@ -117,6 +117,7 @@ export class CommonService {
   private widgetDataListener = new BehaviorSubject<any>(null);
   private groupbyPaginationListener = new Subject<any>();
   private resourceModalSearchListener = new Subject<any>();
+  private sessionInvalidSubscription = new Subject<any>();
 
   private breadcrumbListener = new Subject<BreadcrumbInterface[]>();
   private selectListener = new Subject<any | any>();
@@ -234,6 +235,14 @@ export class CommonService {
     console.log('$settings.developerModeSubscription');
     this.developerModeEnabled = event;
     this.developerModeSubscription.next(event);
+  }
+
+  getInvalidSessionSubscription() {
+    return this.sessionInvalidSubscription;
+  }
+  setInvalidSessionSubscription(event: boolean) {
+    console.log('$settings.InvalidSessionSubscription');
+    this.sessionInvalidSubscription.next(event);
   }
   getDeveloperMode() {
     return this.developerModeEnabled;
@@ -492,7 +501,7 @@ export class CommonService {
     }
   }
   getUserCredentials() {
-    let rememberMe = this.getRememberMe();
+    let rememberMe = this.getRememberMe()
     let orgId
     let userId
     let roleId
@@ -503,7 +512,7 @@ export class CommonService {
       roleId = localStorage.getItem('roleId') as string;
       emailId = localStorage.getItem('emailId') as string;
 
-    }else{
+    } else {
 
       orgId = sessionStorage.getItem('orgId') as string;
       userId = sessionStorage.getItem('userId') as string;
@@ -731,7 +740,7 @@ export class CommonService {
   }
 
   setRememberMe(rememberMe: boolean) {
-    console.log('$setting.rememberMe ',rememberMe);
+    console.log('$setting.rememberMe ', rememberMe);
     this.rememberMe = rememberMe;
     if (rememberMe == true) {
 
@@ -746,16 +755,12 @@ export class CommonService {
     // return this.rememberMe;
     let rememberMeInSessionStorage = sessionStorage.getItem('rememberMe');
     let rememberMeInLocalStorage = localStorage.getItem('rememberMe');
-    if(rememberMeInLocalStorage && rememberMeInSessionStorage && rememberMeInLocalStorage!=rememberMeInSessionStorage){
-      const orgIdInSessionStorage =sessionStorage.getItem('orgId');
-      const orgIdInLocalStorage=localStorage.getItem('orgId');
 
-    }
-    let rememberMe = sessionStorage.getItem('rememberMe');
+    let rememberMe = rememberMeInSessionStorage
     if (rememberMe) {
       return rememberMe === 'true'
     }
-    rememberMe= localStorage.getItem('rememberMe');
+    rememberMe = rememberMeInLocalStorage
     return rememberMe === 'true'
 
   }
@@ -790,13 +795,28 @@ export class CommonService {
     }
     // localStorage.setItem('rememberMe', rememberMe as any);
   }
+  checkUserSession() {
+    let sessionValid = true
+    let rememberMeInSessionStorage = sessionStorage.getItem('rememberMe');
+    let rememberMeInLocalStorage = localStorage.getItem('rememberMe');
 
+
+    let orgIdInSessionStorage = sessionStorage.getItem('orgId');
+    let orgIdInLocalStorage = localStorage.getItem('orgId');
+
+    if (rememberMeInLocalStorage && rememberMeInSessionStorage && rememberMeInLocalStorage != rememberMeInSessionStorage && orgIdInSessionStorage && orgIdInLocalStorage && orgIdInLocalStorage!=orgIdInSessionStorage){
+      
+      sessionValid=false;
+    }
+    return sessionValid;
+  }
   getToken() {
     // const rememberMe = localStorage.getItem('rememberMe');
-    const rememberMe = this.getRememberMe()
+    const rememberMeData = this.getRememberMe()
+    const rememberMe = rememberMeData
     let accessToken, refreshToken;
 
-    if (rememberMe ) {
+    if (rememberMe) {
       accessToken = localStorage.getItem('accessToken');
       refreshToken = localStorage.getItem('refreshToken');
     } else {

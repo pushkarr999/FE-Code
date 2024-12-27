@@ -57,6 +57,7 @@ import {
   parseTypeSelectionAndM2MField,
   removeFromViewMap,
   showAPIStatus,
+  returnAPIStatus,
   unflattenObject,
   parseInfluxData,
 } from 'src/app/utilities/helpers';
@@ -992,7 +993,8 @@ export class FormBuilderComponent implements OnInit, OnChanges {
           newWidget: GridStackNode,
         ) => {
           //delete dropped widget
-
+          console.log("Dropped a widget");
+          
           let elementN: any = document.getElementById(this.element.key || '');
           //console.log('Cleared event handlers', this.eventHandlers, elementN);
           if (elementN) {
@@ -1800,14 +1802,23 @@ export class FormBuilderComponent implements OnInit, OnChanges {
     this.backendService.write(data).subscribe(
       (result: any) => {
         //console.log('!! response from write', result);
-        this.createFieldViews(fieldViews, result.data[0].data);
+
+        if(returnAPIStatus(result.data)){
+          this.createFieldViews(fieldViews, result.data[0].data);
+        }else {
+          this.commonService.setMagicModeLoaderListener(false);
+          this.snackBar.openFromComponent(
+            ToasterComponent,
+            showAPIStatus([], result.data[0].message, 'Create'),
+          );
+        }
         // this.snackBar.openFromComponent(
         //   ToasterComponent,
         //   showAPIStatus(result.data, result.message, 'Create'),
         // );
       },
       (error) => {
-        //console.log('!! error from write', error);
+        console.log('!! error from write', error);
         this.commonService.setMagicModeLoaderListener(false);
         this.snackBar.openFromComponent(
           ToasterComponent,
@@ -1858,6 +1869,9 @@ export class FormBuilderComponent implements OnInit, OnChanges {
     this.backendService.write(data).subscribe(
       (result: any) => {
         //console.log('!! response from write', result, item);
+        if(returnAPIStatus(result.data)){
+
+        
         let fieldviews_id = result.data[0].data._id;
         let viewMapObj: any = {
           key: item.key,
@@ -1879,7 +1893,12 @@ export class FormBuilderComponent implements OnInit, OnChanges {
         //   ToasterComponent,
         //   showAPIStatus(result.data, result.message, 'Create'),
         // );
-      },
+      }else{
+        this.snackBar.openFromComponent(
+          ToasterComponent,
+          showAPIStatus([], result.data[0].message, 'Create'),
+        );
+      }},
       (error) => {
         //console.log('!! error from write', error);
         this.snackBar.openFromComponent(
@@ -1914,6 +1933,9 @@ export class FormBuilderComponent implements OnInit, OnChanges {
 
     this.backendService.write(data).subscribe(
       (result: any) => {
+        if(returnAPIStatus(result.data)){
+
+      
         //console.log('!! response from write', result);
         let viewMapObj: any = {
           key: fieldKey,
@@ -1929,7 +1951,13 @@ export class FormBuilderComponent implements OnInit, OnChanges {
         //     'create',
         //   ),
         // );
-      },
+      }else{
+        this.commonService.setMagicModeLoaderListener(false);
+        this.snackBar.openFromComponent(
+          ToasterComponent,
+          showAPIStatus([], result.data[0].message, 'Create'),
+        );
+      }},
       (error) => {
         //console.log('!! error from write', error);
         this.commonService.setMagicModeLoaderListener(false);

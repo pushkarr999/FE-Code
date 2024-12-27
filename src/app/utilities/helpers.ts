@@ -1957,6 +1957,26 @@ export function showAPIStatus(data: any, result: string, api?: string): any {
   return msg;
 }
 
+export function returnAPIStatus(data:any){
+  let failedCount = 0;
+  let successCount = 0;
+  let dataLength = data.length;
+  data.forEach((item: any) => {
+    if (!API_SUCCESS.includes(item.status)) {
+      failedCount++;
+    }
+    if (API_SUCCESS.includes(item.status)) {
+      successCount++;
+    }
+  });
+
+  if (failedCount > 0) {
+    console.log("One of the api's failed")
+    return false;
+  } else {
+    return true;
+  }
+}
 export function deepMerge(obj1: any, obj2: any): any {
   const result: any = {};
 

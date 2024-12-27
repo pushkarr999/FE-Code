@@ -58,6 +58,7 @@ import {
   mapViewMaps,
   applyAffectedv2,
   getKeysFromObject,
+  returnAPIStatus,
 } from 'src/app/utilities/helpers';
 import FieldInterface from 'src/app/utilities/interfaces/field.interface';
 import ViewMapInterface, {
@@ -1673,6 +1674,9 @@ export class DetailViewComponent implements OnInit, OnDestroy {
           this.isBodyLoading = true;
           this.backendService.write(updateData).subscribe(
             (result: any) => {
+              if(returnAPIStatus(result.data)){
+
+            
               let error = false;
               this.isBodyLoading = false;
               result.data.forEach((d: any) => {
@@ -1696,6 +1700,12 @@ export class DetailViewComponent implements OnInit, OnDestroy {
                     // key: qParams['key'],
                   },
                 });
+              }}else{
+                this.isBodyLoading = false;
+                this.snackBar.openFromComponent(
+                  ToasterComponent,
+                  showAPIStatus([],result.data[0].message, 'write'),
+                );
               }
             },
             (error) => {
@@ -1780,6 +1790,7 @@ export class DetailViewComponent implements OnInit, OnDestroy {
           this.isBodyLoading = true;
           this.backendService.write(updateData).subscribe(
             (result: any) => {
+              if(returnAPIStatus(result.data)){
               let error = false;
               this.isBodyLoading = false;
               result.data.forEach((d: any) => {
@@ -1801,6 +1812,13 @@ export class DetailViewComponent implements OnInit, OnDestroy {
                   },
                 });
               }
+            }else{
+              this.isBodyLoading = false;
+              this.snackBar.openFromComponent(
+                ToasterComponent,
+                showAPIStatus([], result.data[0].message, 'write'),
+              );
+            }
             },
             (error) => {
               console.log('!! error from updateAPI');
