@@ -216,7 +216,7 @@ export class ChooseOrgComponent implements OnInit {
     this.getToken(token, type, org.orgs_id);
   }
   getTokenForModal(): string {
-    const rememberMe = localStorage.getItem('rememberMe');
+    const rememberMe = this.commonService.getRememberMe()
     const sessionToken = sessionStorage.getItem('refreshToken');
     const localToken = localStorage.getItem('refreshToken');
 
@@ -224,7 +224,7 @@ export class ChooseOrgComponent implements OnInit {
     console.log('localStorage accessToken:', localToken);
     console.log('sessionStorage accessToken:', sessionToken);
 
-    if (rememberMe && rememberMe !== 'false') {
+    if (rememberMe ) {
       // Use the token from localStorage
       return localToken ?? '';
     } else if (sessionToken) {
@@ -249,12 +249,7 @@ export class ChooseOrgComponent implements OnInit {
         const refreshToken = getTokenResult.headers.get('refresh-token');
         const workflowToken = getTokenResult.headers.get('workflow-token');
 
-        let rememberMe =
-          localStorage.getItem('rememberMe') == 'true' ? true : false;
-        if (rememberMe == undefined) {
-          rememberMe = true;
-        }
-        this.commonService.setToken(accessToken, refreshToken, rememberMe);
+        this.commonService.setToken(accessToken, refreshToken);
         this.commonService.setWorkflowToken(workflowToken);
 
         if (

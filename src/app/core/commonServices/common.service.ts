@@ -470,22 +470,48 @@ export class CommonService {
   }
 
   setUserCredentials(userCredentials: UserCredentials) {
+    let rememberMe = this.getRememberMe();
     this.userCredentials = userCredentials;
 
     const orgId = userCredentials.orgId;
     const userId = userCredentials.userId;
     const roleId = userCredentials.roleId;
     const emailId = userCredentials.emailId;
-    localStorage.setItem('userId', userId as string);
-    localStorage.setItem('orgId', orgId as string);
-    localStorage.setItem('roleId', roleId as string);
-    localStorage.setItem('emailId', emailId as string);
+    if (rememberMe) {
+
+      localStorage.setItem('userId', userId as string);
+      localStorage.setItem('orgId', orgId as string);
+      localStorage.setItem('roleId', roleId as string);
+      localStorage.setItem('emailId', emailId as string);
+    } else {
+      sessionStorage.setItem('userId', userId as string);
+      sessionStorage.setItem('orgId', orgId as string);
+      sessionStorage.setItem('roleId', roleId as string);
+      sessionStorage.setItem('emailId', emailId as string);
+
+    }
   }
   getUserCredentials() {
-    const orgId = localStorage.getItem('orgId') as string;
-    const userId = localStorage.getItem('userId') as string;
-    const roleId = localStorage.getItem('roleId') as string;
-    const emailId = localStorage.getItem('emailId') as string;
+    let rememberMe = this.getRememberMe();
+    let orgId
+    let userId
+    let roleId
+    let emailId
+    if (rememberMe) {
+      orgId = localStorage.getItem('orgId') as string;
+      userId = localStorage.getItem('userId') as string;
+      roleId = localStorage.getItem('roleId') as string;
+      emailId = localStorage.getItem('emailId') as string;
+
+    }else{
+
+      orgId = sessionStorage.getItem('orgId') as string;
+      userId = sessionStorage.getItem('userId') as string;
+      roleId = sessionStorage.getItem('roleId') as string;
+      emailId = sessionStorage.getItem('emailId') as string;
+    }
+
+
     this.userCredentials = {
       orgId,
       userId,
@@ -705,18 +731,40 @@ export class CommonService {
   }
 
   setRememberMe(rememberMe: boolean) {
+    console.log('$setting.rememberMe ',rememberMe);
     this.rememberMe = rememberMe;
-    localStorage.setItem('rememberMe', rememberMe as any);
+    if (rememberMe == true) {
+
+      localStorage.setItem('rememberMe', rememberMe as any);
+    }
+    else {
+      sessionStorage.setItem('rememberMe', rememberMe as any);
+    }
   }
 
   getRememberMe() {
-    return this.rememberMe;
+    // return this.rememberMe;
+    let rememberMeInSessionStorage = sessionStorage.getItem('rememberMe');
+    let rememberMeInLocalStorage = localStorage.getItem('rememberMe');
+    if(rememberMeInLocalStorage && rememberMeInSessionStorage && rememberMeInLocalStorage!=rememberMeInSessionStorage){
+      const orgIdInSessionStorage =sessionStorage.getItem('orgId');
+      const orgIdInLocalStorage=localStorage.getItem('orgId');
+
+    }
+    let rememberMe = sessionStorage.getItem('rememberMe');
+    if (rememberMe) {
+      return rememberMe === 'true'
+    }
+    rememberMe= localStorage.getItem('rememberMe');
+    return rememberMe === 'true'
+
   }
   setToken(
     accessToken: string,
     refreshToken: string | null,
-    rememberMe: boolean | string,
+    // rememberMe: boolean | string,
   ) {
+    let rememberMe = this.getRememberMe()
     console.log('SetToken Log', structuredClone(rememberMe), refreshToken);
     if (accessToken != undefined || accessToken != null) {
       this.accessToken = accessToken;
@@ -725,33 +773,30 @@ export class CommonService {
       this.refreshToken = refreshToken;
     }
     console.log('$rememberMe ', structuredClone(rememberMe));
-    if (
-      rememberMe == 'true' ||
-      (typeof rememberMe == 'boolean' && rememberMe)
-    ) {
+    if (rememberMe) {
       console.log('$rememberMe is true');
       localStorage.setItem('accessToken', accessToken);
-      localStorage.setItem('rememberMe', rememberMe as any);
+      // localStorage.setItem('rememberMe', rememberMe as any);
       if (refreshToken) {
         localStorage.setItem('refreshToken', refreshToken as string);
       }
     } else {
-      localStorage.setItem('rememberMe', rememberMe as any);
+      // localStorage.setItem('rememberMe', rememberMe as any);
 
       sessionStorage.setItem('accessToken', accessToken);
       if (refreshToken) {
         sessionStorage.setItem('refreshToken', refreshToken as string);
       }
     }
-    localStorage.setItem('rememberMe', rememberMe as any);
+    // localStorage.setItem('rememberMe', rememberMe as any);
   }
 
   getToken() {
-    const rememberMe = localStorage.getItem('rememberMe');
     // const rememberMe = localStorage.getItem('rememberMe');
+    const rememberMe = this.getRememberMe()
     let accessToken, refreshToken;
 
-    if (rememberMe == 'true') {
+    if (rememberMe ) {
       accessToken = localStorage.getItem('accessToken');
       refreshToken = localStorage.getItem('refreshToken');
     } else {
@@ -943,7 +988,7 @@ export class CommonService {
       }
       // if (this.poppedItem.length > 0) { //wrong logic
       localStorage.setItem('poppedItem', JSON.stringify(this.poppedItem));
-    } catch (error) {}
+    } catch (error) { }
 
     // const str = localStorage.getItem('lastElement');
     // console.log("get string from local", str);
@@ -1197,9 +1242,10 @@ export class CommonService {
       });
 
       this.url = url;
-      this.currentView = path;
-      this.queryParams = queryParams;
-    } else {
+      this.currentView = path
+      this.queryParams = queryParams
+    }
+    else {
       this.url = null;
       this.currentView = null;
       this.queryParams = null;

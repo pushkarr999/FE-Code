@@ -355,6 +355,7 @@ export class AddRecourceModalComponent {
         this.isLoading = false;
       },
       (error: any) => {
+        this.dialogRef.close();
         console.log('!! error from read');
       },
     );

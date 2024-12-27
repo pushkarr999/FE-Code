@@ -1032,7 +1032,7 @@ export class FormBuilderComponent implements OnInit, OnChanges {
               data = NEW_COMPONENT_DATA[id];
               data[0].dbConfig.source = this.collection;
               if (this.viewMapType !== undefined) {
-                data[0]['typeId'] = [this.viewMapType, '00000000'];
+                data[0]['typeId'] = [this.viewMapType];
               } else {
                 data[0]['typeId'] = ['00000000'];
               }
@@ -1045,7 +1045,7 @@ export class FormBuilderComponent implements OnInit, OnChanges {
                 data = NEW_FIELDS_DATA[id];
                 data[0].dbConfig.source = this.collection;
                 if (this.viewMapType !== undefined) {
-                  data[0]['typeId'] = [this.viewMapType, '00000000'];
+                  data[0]['typeId'] = [this.viewMapType];
                 } else {
                   data[0]['typeId'] = ['00000000'];
                 }
@@ -1170,15 +1170,14 @@ export class FormBuilderComponent implements OnInit, OnChanges {
   updateField(typeId: any, id: string, remove: boolean) {
     let typeArray = [];
 
-    if (typeof typeId == 'string') {
-      const validJsonStr = typeId.replace(/'/g, '"');
-      // Parse the modified string using JSON.parse
-      typeArray = JSON.parse(validJsonStr);
-    }
+    console.log("THIS IS THE EXISTING TYPEID",typeId);
+  
 
     let includesType = true;
-    if (typeArray == undefined) {
+    if (typeId == undefined || typeId == null) {
       typeArray = [];
+    }else{
+      typeArray = typeId
     }
     if (this.viewMapType !== undefined) {
       if (!typeId.includes(this.viewMapType) && !remove) {

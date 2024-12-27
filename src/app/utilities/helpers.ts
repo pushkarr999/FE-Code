@@ -3522,7 +3522,7 @@ export function applyAffectedv2(
             let [dependentFieldData, dependentField] =
               getDependentFieldDataByFieldView(policy, dependentFields);
             const userCredentials = commonservice?.getUserCredentials();
-            // console.log("Logging the visibility data",typeof dependentFieldData)
+            console.log("Logging the visibility data",dependentFieldData)
             if (dependentFieldData) {
               dependentFieldData = {
                 ...dependentFieldData,

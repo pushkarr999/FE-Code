@@ -169,7 +169,7 @@ export class LoginComponent implements OnInit {
         if (rememberMe == undefined) {
           rememberMe = true;
         }
-        this.commonService.setToken(accessToken, refreshToken, rememberMe);
+        this.commonService.setToken(accessToken, refreshToken);
         this.commonService.setWorkflowToken(workflowToken);
         if (
           getTokenResult.body.result &&

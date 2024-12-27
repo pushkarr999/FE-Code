@@ -34,7 +34,7 @@ export class AuthInterceptorService implements HttpInterceptor {
           // const refreshToken = localStorage.getItem('refreshToken') as string;
           const tokens = this.commonService.getToken();
           const refreshToken = tokens.refreshToken;
-          const orgId = localStorage.getItem('orgId') as string;
+          const orgId = this.commonService.getUserCredentials().orgId;
           const tokenData = {
             token: refreshToken,
             type: 'refreshToken',
@@ -55,12 +55,8 @@ export class AuthInterceptorService implements HttpInterceptor {
                 //   'refresh-token'
                 // ) as string;
                 // let rememberMe=this.commonService.getRememberMe()
-                let rememberMe = localStorage.getItem('rememberMe') as any;
-                console.log('$rememberMe', rememberMe);
-                if (rememberMe === undefined) {
-                  rememberMe = true;
-                }
-                this.commonService.setToken(accessToken, null, rememberMe);
+              
+                this.commonService.setToken(accessToken, null);
                 // Retry the original request with the new token
                 return next.handle(clonedReq);
               }),

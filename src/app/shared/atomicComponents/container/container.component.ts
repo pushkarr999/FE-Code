@@ -815,7 +815,7 @@ export class ContainerComponent {
               data[0].dbConfig.source = this.collection;
 
               if (this.viewMapType !== undefined) {
-                data[0]['typeId'] = [this.viewMapType, '00000000'];
+                data[0]['typeId'] = [this.viewMapType];
               } else {
                 data[0]['typeId'] = ['00000000'];
               }
@@ -824,7 +824,7 @@ export class ContainerComponent {
               data[0].dbConfig.source = this.collection;
             }
             if (this.viewMapType !== undefined) {
-              data[0]['typeId'] = [this.viewMapType, '00000000'];
+              data[0]['typeId'] = [this.viewMapType];
             } else {
               data[0]['typeId'] = ['00000000'];
             }
@@ -1281,8 +1281,8 @@ export class ContainerComponent {
               );
               //!do we need to insert typeId for o2m field
               if (this.viewMapType !== undefined) {
-                fieldData[0]['typeId'] = [this.viewMapType, '00000000'];
-                fieldData[1]['typeId'] = [this.viewMapType, '00000000'];
+                fieldData[0]['typeId'] = [this.viewMapType];
+                fieldData[1]['typeId'] = [this.viewMapType];
               } else {
                 fieldData[0]['typeId'] = ['00000000'];
                 fieldData[1]['typeId'] = ['00000000'];

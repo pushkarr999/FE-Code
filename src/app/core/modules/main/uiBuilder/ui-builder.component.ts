@@ -1510,7 +1510,7 @@ export class UiBuilderComponent {
 
       fieldData.forEach((data: any) => {
         if (this.viewMapType !== undefined)
-          data['typeId'] = [this.viewMapType, '00000000'];
+          data['typeId'] = [this.viewMapType];
         else data['typeId'] = ['00000000'];
       });
 
@@ -1618,7 +1618,7 @@ export class UiBuilderComponent {
 
           fieldData.forEach((data: any) => {
             if (this.viewMapType !== undefined)
-              data['typeId'] = [this.viewMapType, '00000000'];
+              data['typeId'] = [this.viewMapType];
             else data['typeId'] = ['00000000'];
           });
           //!FIX THIS LATER
@@ -2673,6 +2673,7 @@ export class UiBuilderComponent {
     this.backendService.write(data).subscribe(
       (result: any) => {
         this.newField = result.data[0].data._id;
+
         this.snackBar.openFromComponent(
           ToasterComponent,
           showAPIStatus(
@@ -2710,6 +2711,15 @@ export class UiBuilderComponent {
     this.backendService.createSchema(data).subscribe(
       (result: any) => {
         console.log('!! response from write', result);
+
+        //in case of type 12 set navbar field
+        let navbarFields = this.commonService.getNavbarFields();
+        result.result.modal.forEach((field:any) => {
+          navbarFields[field.key] = field._id;          
+        });
+
+        this.commonService.setNavbarFields(navbarFields);
+        //-----------------------------------------
         this.snackBar.openFromComponent(
           ToasterComponent,
           showAPIStatus(

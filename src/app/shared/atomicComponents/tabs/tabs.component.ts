@@ -1064,7 +1064,7 @@ export class TabsComponent implements AfterViewInit {
     };
 
     if (this.viewMapType !== undefined) {
-      apiData.data[0]['typeId'] = [this.viewMapType, '00000000'];
+      apiData.data[0]['typeId'] = [this.viewMapType];
     } else {
       apiData.data[0]['typeId'] = ['00000000'];
     }

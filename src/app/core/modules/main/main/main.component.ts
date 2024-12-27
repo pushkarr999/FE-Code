@@ -849,6 +849,7 @@ export class MainComponent {
             modalFields[field.key + ''] = field._id;
           }
         });
+        
         this.commonService.setNavbarFields(modalFields);
 
         // ! softCode this later
