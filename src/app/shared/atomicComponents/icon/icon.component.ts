@@ -15,6 +15,8 @@ export class IconComponent {
   @Input() resourceId: string = '';
   @Input() canvasId: string = '';
   @Input() magicModeEnabled: boolean = false;
+  @Input() parentPolicy!: any;
+  @Input() isWidgetRenderer = false;
   @ViewChild('menuIcon') menuIcon!: MatMenu;
   isMenuOpen: boolean = false;
   menuRowHeight: number = 0;

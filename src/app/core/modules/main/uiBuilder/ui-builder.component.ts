@@ -28,6 +28,7 @@ import {
   NEW_FIELDS_DATA,
   NOT_ALLOWED_PLACEHOLDER,
   REV_TYPE_ENUM,
+  REV_VAL_REPRESENTATION,
   UI_BUILDER_FIELDS,
   VAL_REPRESENTATION,
   VISIBILITY_ENUM,
@@ -87,6 +88,7 @@ export class UiBuilderComponent {
 
   @Input() bgColor!: string;
   VAL_REPRESENTATION: EnumInterface = VAL_REPRESENTATION;
+  REV_VAL_REPRESENTATION = REV_VAL_REPRESENTATION;
   @Input() gridsterOptions!: GridsterConfig;
   @Input() viewMap!: ViewMapInterface;
   @Input() viewMapId!: string;
@@ -188,7 +190,7 @@ export class UiBuilderComponent {
       if (params['collection'] != undefined) {
         this.collection = params['collection'];
       }
-      if (this.router.url.includes('navbar')) {
+      if (this.router.url.includes('navbar?')) {
         this.collection = 'navbars';
       }
 
@@ -1510,8 +1512,7 @@ export class UiBuilderComponent {
       ];
 
       fieldData.forEach((data: any) => {
-        if (this.viewMapType !== undefined)
-          data['typeId'] = [this.viewMapType];
+        if (this.viewMapType !== undefined) data['typeId'] = [this.viewMapType];
         else data['typeId'] = ['00000000'];
       });
 
@@ -1656,27 +1657,28 @@ export class UiBuilderComponent {
   ) {
     this.backendService.write(apiData).subscribe(
       (result: any) => {
-        if(returnAPIStatus(result.data)){
-        if (result.data != undefined) {
-          this.snackBar.openFromComponent(
-            ToasterComponent,
-            showAPIStatus(
-              result.data || [{ isSuccess: true }],
-              result.message,
-              'Create',
-            ),
-          );
+        if (returnAPIStatus(result.data)) {
+          if (result.data != undefined) {
+            this.snackBar.openFromComponent(
+              ToasterComponent,
+              showAPIStatus(
+                result.data || [{ isSuccess: true }],
+                result.message,
+                'Create',
+              ),
+            );
 
-          if (component == 'tab') this.createFieldViewsForTab(result.data);
-          else if (component == 'table')
-            this.createFieldViewsForTable(result.data, droppedWidget);
-        } else if ('error' in result) {
-          this.commonService.setMagicModeLoaderListener(false);
-          this.snackBar.openFromComponent(
-            ToasterComponent,
-            showAPIStatus([], result.data[0].message),
-          );
-        }}else{
+            if (component == 'tab') this.createFieldViewsForTab(result.data);
+            else if (component == 'table')
+              this.createFieldViewsForTable(result.data, droppedWidget);
+          } else if ('error' in result) {
+            this.commonService.setMagicModeLoaderListener(false);
+            this.snackBar.openFromComponent(
+              ToasterComponent,
+              showAPIStatus([], result.data[0].message),
+            );
+          }
+        } else {
           this.commonService.setMagicModeLoaderListener(false);
           this.snackBar.openFromComponent(
             ToasterComponent,
@@ -1757,23 +1759,23 @@ export class UiBuilderComponent {
 
         this.backendService.write(fieldViewApiData).subscribe(
           (result) => {
-            if(returnAPIStatus(result.data)){
-            this.droppedElement = {
-              x: result.data[0].data.view['1240'].layout.x,
-              y: result.data[0].data.view['1240'].layout.y,
-              w: result.data[0].data.view['1240'].layout.cols,
-              h: result.data[0].data.view['1240'].layout.rows,
-              id: result.data[0].data.fields_id,
-            };
+            if (returnAPIStatus(result.data)) {
+              this.droppedElement = {
+                x: result.data[0].data.view['1240'].layout.x,
+                y: result.data[0].data.view['1240'].layout.y,
+                w: result.data[0].data.view['1240'].layout.cols,
+                h: result.data[0].data.view['1240'].layout.rows,
+                id: result.data[0].data.fields_id,
+              };
 
-            this.insertTableIntoViewMap(result.data, apiResult);
-          }else{
-            this.commonService.setMagicModeLoaderListener(false);
-            this.snackBar.openFromComponent(
-              ToasterComponent,
-              showAPIStatus([], result.data[0].message),
-            );
-          }
+              this.insertTableIntoViewMap(result.data, apiResult);
+            } else {
+              this.commonService.setMagicModeLoaderListener(false);
+              this.snackBar.openFromComponent(
+                ToasterComponent,
+                showAPIStatus([], result.data[0].message),
+              );
+            }
           },
           (error) => {
             this.commonService.setMagicModeLoaderListener(false);
@@ -1867,23 +1869,23 @@ export class UiBuilderComponent {
 
         this.backendService.write(fieldViewApiData).subscribe(
           (result) => {
-            if(returnAPIStatus(result.data)){
-            this.droppedElement = {
-              x: result.data[0].data.view['1240'].layout.x,
-              y: result.data[0].data.view['1240'].layout.y,
-              w: result.data[0].data.view['1240'].layout.cols,
-              h: result.data[0].data.view['1240'].layout.rows,
-              id: result.data[0].data.fields_id,
-            };
+            if (returnAPIStatus(result.data)) {
+              this.droppedElement = {
+                x: result.data[0].data.view['1240'].layout.x,
+                y: result.data[0].data.view['1240'].layout.y,
+                w: result.data[0].data.view['1240'].layout.cols,
+                h: result.data[0].data.view['1240'].layout.rows,
+                id: result.data[0].data.fields_id,
+              };
 
-            this.insertTabIntoViewMap(result.data, apiResult);
-          }else{
-            this.commonService.setMagicModeLoaderListener(false);
-            this.snackBar.openFromComponent(
-              ToasterComponent,
-              showAPIStatus([], result.data[0].message),
-            );
-          }
+              this.insertTabIntoViewMap(result.data, apiResult);
+            } else {
+              this.commonService.setMagicModeLoaderListener(false);
+              this.snackBar.openFromComponent(
+                ToasterComponent,
+                showAPIStatus([], result.data[0].message),
+              );
+            }
           },
           (error) => {
             this.commonService.setMagicModeLoaderListener(false);
@@ -2696,23 +2698,25 @@ export class UiBuilderComponent {
 
     this.backendService.write(data).subscribe(
       (result: any) => {
-        if(returnAPIStatus(result.data)){
-        
-        this.newField = result.data[0].data._id;
+        if (returnAPIStatus(result.data)) {
+          this.newField = result.data[0].data._id;
 
-        this.snackBar.openFromComponent(
-          ToasterComponent,
-          showAPIStatus(
-            result.data || [{ isSuccess: true }],
-            result.message || result.body.message,
-            'write',
-          ),
-        );
-        this.createFieldViews(fieldViews, result.data[0].data);
-      } else{
-        this.commonService.setMagicModeLoaderListener(false);
-        this.snackBar.openFromComponent(ToasterComponent, showAPIStatus([], result.data[0].message),)
-      }
+          this.snackBar.openFromComponent(
+            ToasterComponent,
+            showAPIStatus(
+              result.data || [{ isSuccess: true }],
+              result.message || result.body.message,
+              'write',
+            ),
+          );
+          this.createFieldViews(fieldViews, result.data[0].data);
+        } else {
+          this.commonService.setMagicModeLoaderListener(false);
+          this.snackBar.openFromComponent(
+            ToasterComponent,
+            showAPIStatus([], result.data[0].message),
+          );
+        }
       },
       (error) => {
         this.commonService.setMagicModeLoaderListener(false);
@@ -2744,8 +2748,8 @@ export class UiBuilderComponent {
 
         //in case of type 12 set navbar field
         let navbarFields = this.commonService.getNavbarFields();
-        result.result.modal.forEach((field:any) => {
-          navbarFields[field.key] = field._id;          
+        result.result.modal.forEach((field: any) => {
+          navbarFields[field.key] = field._id;
         });
 
         this.commonService.setNavbarFields(navbarFields);
@@ -2868,40 +2872,40 @@ export class UiBuilderComponent {
 
     this.backendService.write(data).subscribe(
       (result: any) => {
-        if(returnAPIStatus(result.data)){
-        let fieldviews_id = result.data[0].data._id;
-        let viewMapObj: any = {
-          key: fieldKey,
-          fieldviews_id: result.data[0].data._id,
-        };
+        if (returnAPIStatus(result.data)) {
+          let fieldviews_id = result.data[0].data._id;
+          let viewMapObj: any = {
+            key: fieldKey,
+            fieldviews_id: result.data[0].data._id,
+          };
 
-        let fieldObj = {
-          _id: fieldId,
-        };
+          let fieldObj = {
+            _id: fieldId,
+          };
 
-        this.droppedElement = {
-          x: result.data[0].data.view['1240'].layout.x,
-          y: result.data[0].data.view['1240'].layout.y,
-          w: result.data[0].data.view['1240'].layout.cols,
-          h: result.data[0].data.view['1240'].layout.rows,
-          id: result.data[0].data.fields_id,
-        };
+          this.droppedElement = {
+            x: result.data[0].data.view['1240'].layout.x,
+            y: result.data[0].data.view['1240'].layout.y,
+            w: result.data[0].data.view['1240'].layout.cols,
+            h: result.data[0].data.view['1240'].layout.rows,
+            id: result.data[0].data.fields_id,
+          };
 
-        this.insertInViewMap(viewMapObj, fieldObj, result.data[0].data);
-        this.snackBar.openFromComponent(
-          ToasterComponent,
-          showAPIStatus(
-            result.data || [{ isSuccess: true }],
-            result.message || result.body.message,
-            'write',
-          ),
-        );
-      }else{
-        this.snackBar.openFromComponent(
-          ToasterComponent,
-          showAPIStatus([], result.data[0].message, 'Create'),
-        );
-      }
+          this.insertInViewMap(viewMapObj, fieldObj, result.data[0].data);
+          this.snackBar.openFromComponent(
+            ToasterComponent,
+            showAPIStatus(
+              result.data || [{ isSuccess: true }],
+              result.message || result.body.message,
+              'write',
+            ),
+          );
+        } else {
+          this.snackBar.openFromComponent(
+            ToasterComponent,
+            showAPIStatus([], result.data[0].message, 'Create'),
+          );
+        }
       },
       (error) => {
         this.snackBar.openFromComponent(
@@ -2985,43 +2989,43 @@ export class UiBuilderComponent {
 
     this.backendService.write(data).subscribe(
       (result: any) => {
-        if(returnAPIStatus(result.data)){
-        let viewMapObj: any = {
-          key: fieldKey,
-          fieldviews_id: result.data[0].data._id,
-        };
-        //Use by shubham while adding navbar model
-        this.droppedElement = {
-          x: result.data[0].data.view['1240'].layout.x,
-          y: result.data[0].data.view['1240'].layout.y,
-          w: result.data[0].data.view['1240'].layout.cols,
-          h: result.data[0].data.view['1240'].layout.rows,
-          id: result.data[0].data.fields_id,
-        };
-        this.insertInViewMap(viewMapObj, field, result.data[0].data);
-        // this.insertInViewMapTemp(
-        //   fieldId,
-        //   fieldKey,
-        //   viewMapObj.fieldviews_id,
-        //   fieldViews,
-        //   field,
-        // );
+        if (returnAPIStatus(result.data)) {
+          let viewMapObj: any = {
+            key: fieldKey,
+            fieldviews_id: result.data[0].data._id,
+          };
+          //Use by shubham while adding navbar model
+          this.droppedElement = {
+            x: result.data[0].data.view['1240'].layout.x,
+            y: result.data[0].data.view['1240'].layout.y,
+            w: result.data[0].data.view['1240'].layout.cols,
+            h: result.data[0].data.view['1240'].layout.rows,
+            id: result.data[0].data.fields_id,
+          };
+          this.insertInViewMap(viewMapObj, field, result.data[0].data);
+          // this.insertInViewMapTemp(
+          //   fieldId,
+          //   fieldKey,
+          //   viewMapObj.fieldviews_id,
+          //   fieldViews,
+          //   field,
+          // );
 
-        this.snackBar.openFromComponent(
-          ToasterComponent,
-          showAPIStatus(
-            result.data || [{ isSuccess: true }],
-            result.message || result.body.message,
-            'write',
-          ),
-        );
-      }else{
-        this.commonService.setMagicModeLoaderListener(false);
-        this.snackBar.openFromComponent(
-          ToasterComponent,
-          showAPIStatus([], result.data[0].message, 'Create'),
-        );
-      }
+          this.snackBar.openFromComponent(
+            ToasterComponent,
+            showAPIStatus(
+              result.data || [{ isSuccess: true }],
+              result.message || result.body.message,
+              'write',
+            ),
+          );
+        } else {
+          this.commonService.setMagicModeLoaderListener(false);
+          this.snackBar.openFromComponent(
+            ToasterComponent,
+            showAPIStatus([], result.data[0].message, 'Create'),
+          );
+        }
       },
       (error) => {
         this.commonService.setMagicModeLoaderListener(false);

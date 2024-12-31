@@ -37,6 +37,7 @@ export class FocusedSearchComponent
   }[] = []; // Array to store chip data
   @Output() textTyped = new EventEmitter<string>();
   @Output() enterPressedEmit = new EventEmitter<any[]>();
+  @Output() showChipHighlighted = new EventEmitter<Record<string, any>>();
   @Input() isMenuOpen: boolean = false;
   getChipDataSubscription!: Subscription;
   separatorKeysCodes: number[] = [13, 188];
@@ -81,6 +82,7 @@ export class FocusedSearchComponent
   }
   changedNgModel(event: any) {
     console.log('detecting change in model', event);
+    this.commonService.setChipsForFilter(this.chips);
   }
   ngOnChanges(changes: SimpleChanges) {
     if (changes['isMenuOpen']) {
@@ -151,6 +153,7 @@ export class FocusedSearchComponent
       this.textTyped.emit('$pointer$');
       this.index = index;
     }
+    this.showChipHighlighted.emit(chip);
   }
 
   stopPropogation(event: any) {
@@ -165,6 +168,7 @@ export class FocusedSearchComponent
           ...this.chips[index], // Preserve existing keys
           ...data, // Update with matching keys from newContent
         };
+        this.commonService.setChipsForFilter(this.chips);
       } else {
         console.warn(`Index ${index} is out of bounds for the chips array.`);
       }
@@ -208,6 +212,7 @@ export class FocusedSearchComponent
     if (this.chips[index] && this.chips[index].type === 'operator') {
       this.chips[index].name = this.chips[index].name === '||' ? '&' : '||';
       this.chips[index].key = this.chips[index].key === 'or' ? 'and' : 'or';
+      this.commonService.setChipsForFilter(this.chips);
     }
   }
 
@@ -231,7 +236,12 @@ export class FocusedSearchComponent
     if (this.inputElement) {
       this.inputElement.nativeElement.focus();
     }
-    console.log('Chip removed. Updated chips:', this.chips, this.inputElement);
+    this.commonService.setChipsForFilter(this.chips);
+    console.log(
+      'Filter data in filter.component.ts Chip removed. Updated chips:',
+      this.chips,
+      this.inputElement,
+    );
   }
   clearChips(event: Event) {
     console.log('Clearing Chip');

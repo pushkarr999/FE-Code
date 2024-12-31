@@ -1072,27 +1072,28 @@ export class TabsComponent implements AfterViewInit {
     this.commonService.setMagicModeLoaderListener(true);
     this.backendService.write(apiData).subscribe(
       (result: any) => {
-        if(returnAPIStatus(result.data)){
-        console.log('Field data created', result, type);
-        if (result.data != undefined) {
-          this.snackBar.openFromComponent(
-            ToasterComponent,
-            showAPIStatus(
-              result.data || [{ isSuccess: true }],
-              result.message,
-              'Create',
-            ),
-          );
-          console.log('Field saved data ', result.data[0].data);
-          this.fieldData.push(result.data[0].data);
-          this.addFieldViewForNewTab(result.data[0].data, type);
-        } else if ('error' in result) {
-          this.commonService.setMagicModeLoaderListener(false);
-          this.snackBar.openFromComponent(
-            ToasterComponent,
-            showAPIStatus([], 'Some error occured while creating field'),
-          );
-        }}else{
+        if (returnAPIStatus(result.data)) {
+          console.log('Field data created', result, type);
+          if (result.data != undefined) {
+            this.snackBar.openFromComponent(
+              ToasterComponent,
+              showAPIStatus(
+                result.data || [{ isSuccess: true }],
+                result.message,
+                'Create',
+              ),
+            );
+            console.log('Field saved data ', result.data[0].data);
+            this.fieldData.push(result.data[0].data);
+            this.addFieldViewForNewTab(result.data[0].data, type);
+          } else if ('error' in result) {
+            this.commonService.setMagicModeLoaderListener(false);
+            this.snackBar.openFromComponent(
+              ToasterComponent,
+              showAPIStatus([], 'Some error occured while creating field'),
+            );
+          }
+        } else {
           this.commonService.setMagicModeLoaderListener(false);
           this.snackBar.openFromComponent(
             ToasterComponent,
@@ -1156,34 +1157,37 @@ export class TabsComponent implements AfterViewInit {
 
     this.backendService.write(fieldViewApiData).subscribe(
       (result) => {
-        if(returnAPIStatus(result.data)){
-        console.log('Tab field added ', result);
-        this.fieldViewData.push(result.data[0].data);
-        this.tabIndex++;
-        if (type == 'tab') {
-          this.addFieldInViewMap = {
-            key: field.key,
-            fieldviews_id: result.data[0].data._id,
-          };
-        } else if (type == 'container') {
-          this.addFieldInViewMap = {
-            ...this.addFieldInViewMap,
-            childs: {
-              [field['_id'] as string]: {
-                key: field.key,
-                fieldviews_id: result.data[0].data._id,
+        if (returnAPIStatus(result.data)) {
+          console.log('Tab field added ', result);
+          this.fieldViewData.push(result.data[0].data);
+          this.tabIndex++;
+          if (type == 'tab') {
+            this.addFieldInViewMap = {
+              key: field.key,
+              fieldviews_id: result.data[0].data._id,
+            };
+          } else if (type == 'container') {
+            this.addFieldInViewMap = {
+              ...this.addFieldInViewMap,
+              childs: {
+                [field['_id'] as string]: {
+                  key: field.key,
+                  fieldviews_id: result.data[0].data._id,
+                },
               },
-            },
-          };
-          this.insertInViewMap(this.addFieldInViewMap);
-        }
-        console.log('Tab index in add new Field views ', this.tabIndex);
-        if (this.tabIndex < this.addTabAndContainer.length) {
-          this.addFieldsForNewTab(this.addTabAndContainer[this.tabIndex]);
-        }}
-        else{
+            };
+            this.insertInViewMap(this.addFieldInViewMap);
+          }
+          console.log('Tab index in add new Field views ', this.tabIndex);
+          if (this.tabIndex < this.addTabAndContainer.length) {
+            this.addFieldsForNewTab(this.addTabAndContainer[this.tabIndex]);
+          }
+        } else {
           this.commonService.setMagicModeLoaderListener(false);
-          this.snackBar.openFromComponent(ToasterComponent,showAPIStatus([],result.data[0].message))
+          this.snackBar.openFromComponent(
+            ToasterComponent,
+            showAPIStatus([], result.data[0].message),
+          );
         }
       },
       (error) => {

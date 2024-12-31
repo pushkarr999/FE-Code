@@ -7,6 +7,12 @@
     isGroupBy ? 'group' : isFilter ? 'filter' : isSaved ? 'saved' : 'uiBuilder',
     inlinePadding > 0 ? 'scroll' : '',
     isGroupBy || isFilter || isSaved ? 'overflow-y__auto' : '',
+    isInsideTableCard && viewMapId.indexOf('tableCardHeader') != -1
+      ? 'border-top-left-radius-6px border-top-right-radius-6px'
+      : '',
+    isInsideTableCard && viewMapId.indexOf('tableCardBody') != -1
+      ? 'border-bottom-left-radius-6px border-bottom-right-radius-6px'
+      : '',
   ]"
   *ngIf="gridsterPolicy"
   [id]="element && element.key ? element.key : viewMapId"

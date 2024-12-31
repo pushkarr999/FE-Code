@@ -7,7 +7,7 @@ import {
   HttpErrorResponse,
   HttpHeaders,
 } from '@angular/common/http';
-import { Observable, throwError,of  } from 'rxjs';
+import { Observable, throwError, of } from 'rxjs';
 import { catchError, switchMap } from 'rxjs/operators';
 import { BackendService } from '../../commonServices/backend.service';
 import { CommonService } from '../../commonServices/common.service';
@@ -28,10 +28,10 @@ export class AuthInterceptorService implements HttpInterceptor {
     next: HttpHandler,
   ): Observable<HttpEvent<any>> {
     let shouldProceed: boolean = this.commonService.checkUserSession();
-    if(!shouldProceed  && req.url.includes('/api/')){
-      console.log('$api failed ',req);
-      this.commonService.setInvalidSessionSubscription(false) 
-      return of(); 
+    if (!shouldProceed && req.url.includes('/api/')) {
+      console.log('$api failed ', req);
+      this.commonService.setInvalidSessionSubscription(false);
+      return of();
     }
     return next.handle(req).pipe(
       catchError((error: HttpErrorResponse) => {
@@ -61,7 +61,7 @@ export class AuthInterceptorService implements HttpInterceptor {
                 //   'refresh-token'
                 // ) as string;
                 // let rememberMe=this.commonService.getRememberMe()
-              
+
                 this.commonService.setToken(accessToken, null);
                 // Retry the original request with the new token
                 return next.handle(clonedReq);

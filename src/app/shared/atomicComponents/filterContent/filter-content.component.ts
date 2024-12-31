@@ -378,7 +378,7 @@ export class FilterContentComponent implements OnChanges {
       margin: 0,
       float: false,
       staticGrid: true,
-      minRow: 1,
+      minRow: 7,
       // maxRow: 1000,
       acceptWidgets: false,
       draggable: {
@@ -394,7 +394,7 @@ export class FilterContentComponent implements OnChanges {
       cellHeight: 32,
       margin: 0,
       float: false,
-      minRow: 9,
+      minRow: 7,
       maxRow: 1000,
       acceptWidgets: function (el) {
         let id = el.getAttribute('id') || '0';
@@ -1412,24 +1412,24 @@ export class FilterContentComponent implements OnChanges {
 
     this.backendService.write(data).subscribe(
       (result: any) => {
-        if(returnAPIStatus(result.data)){
-        if (result.data[0].status === CREATED) {
-          this.createFieldViews(fieldViews, result.data[0].data);
+        if (returnAPIStatus(result.data)) {
+          if (result.data[0].status === CREATED) {
+            this.createFieldViews(fieldViews, result.data[0].data);
+          }
+          this.snackBar.openFromComponent(
+            ToasterComponent,
+            showAPIStatus(
+              result.data || [{ isSuccess: true }],
+              result.message,
+              'Create',
+            ),
+          );
+        } else {
+          this.snackBar.openFromComponent(
+            ToasterComponent,
+            showAPIStatus([], result.data[0].message, 'Create'),
+          );
         }
-        this.snackBar.openFromComponent(
-          ToasterComponent,
-          showAPIStatus(
-            result.data || [{ isSuccess: true }],
-            result.message,
-            'Create',
-          ),
-        );
-      }else{
-        this.snackBar.openFromComponent(
-          ToasterComponent,
-          showAPIStatus([], result.data[0].message, 'Create'),
-        );
-      }
       },
       (error) => {
         this.snackBar.openFromComponent(
@@ -1479,33 +1479,33 @@ export class FilterContentComponent implements OnChanges {
 
     this.backendService.write(data).subscribe(
       (result: any) => {
-        if(returnAPIStatus(result.savedData)){
-        let fieldviews_id = result.savedData._id;
-        let viewMapObj: any = {
-          key: item.key,
-          fieldviews_id: result.savedData._id,
-        };
+        if (returnAPIStatus(result.savedData)) {
+          let fieldviews_id = result.savedData._id;
+          let viewMapObj: any = {
+            key: item.key,
+            fieldviews_id: result.savedData._id,
+          };
 
-        let fieldObj = {
-          _id: item.field_id,
-          field_id: item.field_id,
-        };
+          let fieldObj = {
+            _id: item.field_id,
+            field_id: item.field_id,
+          };
 
-        this.insertInViewMap(
-          viewMapObj,
-          fieldObj,
-          result.savedData,
-          'existingField',
-        );
-        this.snackBar.openFromComponent(
-          ToasterComponent,
-          showAPIStatus(
-            result.data || [{ isSuccess: true }],
-            result.message,
-            'Create',
-          ),
-        );}
-        else{
+          this.insertInViewMap(
+            viewMapObj,
+            fieldObj,
+            result.savedData,
+            'existingField',
+          );
+          this.snackBar.openFromComponent(
+            ToasterComponent,
+            showAPIStatus(
+              result.data || [{ isSuccess: true }],
+              result.message,
+              'Create',
+            ),
+          );
+        } else {
           this.snackBar.openFromComponent(
             ToasterComponent,
             showAPIStatus([], result.savedData[0].message, 'Create'),
@@ -1545,27 +1545,27 @@ export class FilterContentComponent implements OnChanges {
 
     this.backendService.write(data).subscribe(
       (result: any) => {
-        if(returnAPIStatus(result.data)){
-        let viewMapObj: any = {
-          key: fieldKey,
-          fieldviews_id: result.data[0].data._id,
-        };
+        if (returnAPIStatus(result.data)) {
+          let viewMapObj: any = {
+            key: fieldKey,
+            fieldviews_id: result.data[0].data._id,
+          };
 
-        this.insertInViewMap(viewMapObj, field, result.data[0].data);
-        this.snackBar.openFromComponent(
-          ToasterComponent,
-          showAPIStatus(
-            result.data || [{ isSuccess: true }],
-            result.message,
-            'Create',
-          ),
-        );
-      }else{
-        this.snackBar.openFromComponent(
-          ToasterComponent,
-          showAPIStatus([], result.data[0].message, 'Create'),
-        );
-      }
+          this.insertInViewMap(viewMapObj, field, result.data[0].data);
+          this.snackBar.openFromComponent(
+            ToasterComponent,
+            showAPIStatus(
+              result.data || [{ isSuccess: true }],
+              result.message,
+              'Create',
+            ),
+          );
+        } else {
+          this.snackBar.openFromComponent(
+            ToasterComponent,
+            showAPIStatus([], result.data[0].message, 'Create'),
+          );
+        }
       },
       (error) => {
         this.snackBar.openFromComponent(

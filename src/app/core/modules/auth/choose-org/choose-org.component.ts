@@ -216,7 +216,7 @@ export class ChooseOrgComponent implements OnInit {
     this.getToken(token, type, org.orgs_id);
   }
   getTokenForModal(): string {
-    const rememberMe = this.commonService.getRememberMe()
+    const rememberMe = this.commonService.getRememberMe();
     const sessionToken = sessionStorage.getItem('refreshToken');
     const localToken = localStorage.getItem('refreshToken');
 
@@ -224,7 +224,7 @@ export class ChooseOrgComponent implements OnInit {
     console.log('localStorage accessToken:', localToken);
     console.log('sessionStorage accessToken:', sessionToken);
 
-    if (rememberMe ) {
+    if (rememberMe) {
       // Use the token from localStorage
       return localToken ?? '';
     } else if (sessionToken) {

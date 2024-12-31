@@ -993,8 +993,8 @@ export class FormBuilderComponent implements OnInit, OnChanges {
           newWidget: GridStackNode,
         ) => {
           //delete dropped widget
-          console.log("Dropped a widget");
-          
+          console.log('Dropped a widget');
+
           let elementN: any = document.getElementById(this.element.key || '');
           //console.log('Cleared event handlers', this.eventHandlers, elementN);
           if (elementN) {
@@ -1175,8 +1175,8 @@ export class FormBuilderComponent implements OnInit, OnChanges {
     let includesType = true;
     if (typeId == undefined || typeId == null) {
       typeArray = [];
-    }else{
-      typeArray = typeId
+    } else {
+      typeArray = typeId;
     }
     if (this.viewMapType !== undefined) {
       if (!typeId.includes(this.viewMapType) && !remove) {
@@ -1803,9 +1803,9 @@ export class FormBuilderComponent implements OnInit, OnChanges {
       (result: any) => {
         //console.log('!! response from write', result);
 
-        if(returnAPIStatus(result.data)){
+        if (returnAPIStatus(result.data)) {
           this.createFieldViews(fieldViews, result.data[0].data);
-        }else {
+        } else {
           this.commonService.setMagicModeLoaderListener(false);
           this.snackBar.openFromComponent(
             ToasterComponent,
@@ -1869,36 +1869,35 @@ export class FormBuilderComponent implements OnInit, OnChanges {
     this.backendService.write(data).subscribe(
       (result: any) => {
         //console.log('!! response from write', result, item);
-        if(returnAPIStatus(result.data)){
+        if (returnAPIStatus(result.data)) {
+          let fieldviews_id = result.data[0].data._id;
+          let viewMapObj: any = {
+            key: item.key,
+            fieldviews_id: result.data[0].data._id,
+          };
 
-        
-        let fieldviews_id = result.data[0].data._id;
-        let viewMapObj: any = {
-          key: item.key,
-          fieldviews_id: result.data[0].data._id,
-        };
+          let fieldObj = {
+            _id: item.field_id,
+            field_id: item.field_id,
+          };
 
-        let fieldObj = {
-          _id: item.field_id,
-          field_id: item.field_id,
-        };
-
-        this.insertInViewMap(
-          viewMapObj,
-          fieldObj,
-          result.data[0].data,
-          'existingField',
-        );
-        // this.snackBar.openFromComponent(
-        //   ToasterComponent,
-        //   showAPIStatus(result.data, result.message, 'Create'),
-        // );
-      }else{
-        this.snackBar.openFromComponent(
-          ToasterComponent,
-          showAPIStatus([], result.data[0].message, 'Create'),
-        );
-      }},
+          this.insertInViewMap(
+            viewMapObj,
+            fieldObj,
+            result.data[0].data,
+            'existingField',
+          );
+          // this.snackBar.openFromComponent(
+          //   ToasterComponent,
+          //   showAPIStatus(result.data, result.message, 'Create'),
+          // );
+        } else {
+          this.snackBar.openFromComponent(
+            ToasterComponent,
+            showAPIStatus([], result.data[0].message, 'Create'),
+          );
+        }
+      },
       (error) => {
         //console.log('!! error from write', error);
         this.snackBar.openFromComponent(
@@ -1933,31 +1932,30 @@ export class FormBuilderComponent implements OnInit, OnChanges {
 
     this.backendService.write(data).subscribe(
       (result: any) => {
-        if(returnAPIStatus(result.data)){
+        if (returnAPIStatus(result.data)) {
+          //console.log('!! response from write', result);
+          let viewMapObj: any = {
+            key: fieldKey,
+            fieldviews_id: result.data[0].data._id,
+          };
 
-      
-        //console.log('!! response from write', result);
-        let viewMapObj: any = {
-          key: fieldKey,
-          fieldviews_id: result.data[0].data._id,
-        };
-
-        this.insertInViewMap(viewMapObj, field, result.data[0].data);
-        // this.snackBar.openFromComponent(
-        //   ToasterComponent,
-        //   showAPIStatus(
-        //     result.data || [{ isSuccess: true }],
-        //     result.message,
-        //     'create',
-        //   ),
-        // );
-      }else{
-        this.commonService.setMagicModeLoaderListener(false);
-        this.snackBar.openFromComponent(
-          ToasterComponent,
-          showAPIStatus([], result.data[0].message, 'Create'),
-        );
-      }},
+          this.insertInViewMap(viewMapObj, field, result.data[0].data);
+          // this.snackBar.openFromComponent(
+          //   ToasterComponent,
+          //   showAPIStatus(
+          //     result.data || [{ isSuccess: true }],
+          //     result.message,
+          //     'create',
+          //   ),
+          // );
+        } else {
+          this.commonService.setMagicModeLoaderListener(false);
+          this.snackBar.openFromComponent(
+            ToasterComponent,
+            showAPIStatus([], result.data[0].message, 'Create'),
+          );
+        }
+      },
       (error) => {
         //console.log('!! error from write', error);
         this.commonService.setMagicModeLoaderListener(false);

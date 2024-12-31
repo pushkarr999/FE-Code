@@ -592,30 +592,33 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
       fValue: '',
       name: 'Limit',
       valRepresentation: 20,
-      valueOptions:[{
-        key: 15,
-        label: '15',
-        canEdit: false,
-      },
-      {
-        key: 25,
-        label: '25',
-        canEdit: false,
-      },
-      {
-        key: 50,
-        label: '50',
-        canEdit: false,
-      },{
-        key: 75,
-        label: '75',
-        canEdit: false,
-      },{
-        key: 100,
-        label: '100',
-        canEdit: false,
-      },
-    ],
+      valueOptions: [
+        {
+          key: 15,
+          label: '15',
+          canEdit: false,
+        },
+        {
+          key: 25,
+          label: '25',
+          canEdit: false,
+        },
+        {
+          key: 50,
+          label: '50',
+          canEdit: false,
+        },
+        {
+          key: 75,
+          label: '75',
+          canEdit: false,
+        },
+        {
+          key: 100,
+          label: '100',
+          canEdit: false,
+        },
+      ],
       isVisible: this.isListPage,
       canEdit: true,
     },

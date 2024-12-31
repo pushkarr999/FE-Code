@@ -1957,7 +1957,7 @@ export function showAPIStatus(data: any, result: string, api?: string): any {
   return msg;
 }
 
-export function returnAPIStatus(data:any){
+export function returnAPIStatus(data: any) {
   let failedCount = 0;
   let successCount = 0;
   let dataLength = data.length;
@@ -1971,7 +1971,7 @@ export function returnAPIStatus(data:any){
   });
 
   if (failedCount > 0) {
-    console.log("One of the api's failed")
+    console.log("One of the api's failed");
     return false;
   } else {
     return true;
@@ -3542,7 +3542,7 @@ export function applyAffectedv2(
             let [dependentFieldData, dependentField] =
               getDependentFieldDataByFieldView(policy, dependentFields);
             const userCredentials = commonservice?.getUserCredentials();
-            console.log("Logging the visibility data",dependentFieldData)
+            console.log('Logging the visibility data', dependentFieldData);
             if (dependentFieldData) {
               dependentFieldData = {
                 ...dependentFieldData,

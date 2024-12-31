@@ -91,8 +91,8 @@ export class MainComponent {
     if (this.getCtaSubscription) this.getCtaSubscription.unsubscribe();
     if (this.magicModeLoaderSubscription)
       this.magicModeLoaderSubscription.unsubscribe();
-    if(this.invalidSessionSubscription)
-      this.invalidSessionSubscription?.unsubscribe()
+    if (this.invalidSessionSubscription)
+      this.invalidSessionSubscription?.unsubscribe();
   }
   viewMapEditToggled(event: boolean) {
     console.log('$toggle ', event, this.viewMapRecordField);
@@ -119,12 +119,13 @@ export class MainComponent {
 
     this.commonService.setUserVerified(false);
 
-
-    this.invalidSessionSubscription= this.commonService.getInvalidSessionSubscription().subscribe((data)=>{
-      if(!data){
-        this.DelayedLogout()
-      }
-    })
+    this.invalidSessionSubscription = this.commonService
+      .getInvalidSessionSubscription()
+      .subscribe((data) => {
+        if (!data) {
+          this.DelayedLogout();
+        }
+      });
 
     // this.openExpressionBuilder();
     // const userDetails: UserDetailInterface = {
@@ -859,7 +860,7 @@ export class MainComponent {
             modalFields[field.key + ''] = field._id;
           }
         });
-        
+
         this.commonService.setNavbarFields(modalFields);
 
         // ! softCode this later
@@ -1419,9 +1420,9 @@ export class MainComponent {
     }
   }
 
-  DelayedLogout(){
+  DelayedLogout() {
     console.log('$delayedLogout');
-   const snackbarRef= this.snackBar.openFromComponent(ToasterComponent, {
+    const snackbarRef = this.snackBar.openFromComponent(ToasterComponent, {
       duration: 5000,
       horizontalPosition: 'start',
       verticalPosition: 'bottom',
@@ -1431,11 +1432,10 @@ export class MainComponent {
         message: 'Org mismatch error',
       },
     });
-    snackbarRef.afterDismissed().subscribe(()=>{
+    snackbarRef.afterDismissed().subscribe(() => {
       console.log('$snackbarRef.afterDismissed');
-      this.logout()
+      this.logout();
     });
-    
   }
 
   logout() {

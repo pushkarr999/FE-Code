@@ -1674,37 +1674,36 @@ export class DetailViewComponent implements OnInit, OnDestroy {
           this.isBodyLoading = true;
           this.backendService.write(updateData).subscribe(
             (result: any) => {
-              if(returnAPIStatus(result.data)){
-
-            
-              let error = false;
-              this.isBodyLoading = false;
-              result.data.forEach((d: any) => {
-                if (d.status === UNAUTHORIZED) {
-                  error = true;
-                  this.snackBar.openFromComponent(
-                    ToasterComponent,
-                    showAPIStatus([], d.message, 'write'),
-                  );
-                }
-              });
-
-              if (!error) {
-                this.commonService.resetGlobalFormValue();
-                const qParams = this.activatedRoute.snapshot.queryParams;
-                this.route.navigate(['/list'], {
-                  queryParams: {
-                    collection: qParams['collection'],
-                    collectionId: qParams['collectionId'],
-                    tabId: qParams['tabId'],
-                    // key: qParams['key'],
-                  },
+              if (returnAPIStatus(result.data)) {
+                let error = false;
+                this.isBodyLoading = false;
+                result.data.forEach((d: any) => {
+                  if (d.status === UNAUTHORIZED) {
+                    error = true;
+                    this.snackBar.openFromComponent(
+                      ToasterComponent,
+                      showAPIStatus([], d.message, 'write'),
+                    );
+                  }
                 });
-              }}else{
+
+                if (!error) {
+                  this.commonService.resetGlobalFormValue();
+                  const qParams = this.activatedRoute.snapshot.queryParams;
+                  this.route.navigate(['/list'], {
+                    queryParams: {
+                      collection: qParams['collection'],
+                      collectionId: qParams['collectionId'],
+                      tabId: qParams['tabId'],
+                      // key: qParams['key'],
+                    },
+                  });
+                }
+              } else {
                 this.isBodyLoading = false;
                 this.snackBar.openFromComponent(
                   ToasterComponent,
-                  showAPIStatus([],result.data[0].message, 'write'),
+                  showAPIStatus([], result.data[0].message, 'write'),
                 );
               }
             },
@@ -1790,35 +1789,35 @@ export class DetailViewComponent implements OnInit, OnDestroy {
           this.isBodyLoading = true;
           this.backendService.write(updateData).subscribe(
             (result: any) => {
-              if(returnAPIStatus(result.data)){
-              let error = false;
-              this.isBodyLoading = false;
-              result.data.forEach((d: any) => {
-                if (!API_SUCCESS.includes(d.status)) {
-                  error = true;
-                  this.snackBar.openFromComponent(
-                    ToasterComponent,
-                    showAPIStatus([], d.message, 'write'),
-                  );
-                }
-              });
-              if (!error) {
-                const qParams = this.activatedRoute.snapshot.queryParams;
-                this.route.navigate(['/list'], {
-                  queryParams: {
-                    collection: qParams['collection'],
-                    collectionId: qParams['collectionId'],
-                    tabId: qParams['tabId'],
-                  },
+              if (returnAPIStatus(result.data)) {
+                let error = false;
+                this.isBodyLoading = false;
+                result.data.forEach((d: any) => {
+                  if (!API_SUCCESS.includes(d.status)) {
+                    error = true;
+                    this.snackBar.openFromComponent(
+                      ToasterComponent,
+                      showAPIStatus([], d.message, 'write'),
+                    );
+                  }
                 });
+                if (!error) {
+                  const qParams = this.activatedRoute.snapshot.queryParams;
+                  this.route.navigate(['/list'], {
+                    queryParams: {
+                      collection: qParams['collection'],
+                      collectionId: qParams['collectionId'],
+                      tabId: qParams['tabId'],
+                    },
+                  });
+                }
+              } else {
+                this.isBodyLoading = false;
+                this.snackBar.openFromComponent(
+                  ToasterComponent,
+                  showAPIStatus([], result.data[0].message, 'write'),
+                );
               }
-            }else{
-              this.isBodyLoading = false;
-              this.snackBar.openFromComponent(
-                ToasterComponent,
-                showAPIStatus([], result.data[0].message, 'write'),
-              );
-            }
             },
             (error) => {
               console.log('!! error from updateAPI');

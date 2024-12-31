@@ -4,7 +4,25 @@
     (element.fValue !== undefined || element.fIcon !== undefined)
   "
 >
-  <div class="hoverIcon" *ngIf="element.childs">
+  <div
+    class="hoverIcon"
+    *ngIf="element.childs"
+    [ngClass]="{
+      'margin-left-12px':
+        isWidgetRenderer &&
+        parentPolicy &&
+        parentPolicy['1240'] &&
+        parentPolicy['1240'].layout &&
+        parentPolicy['1240'].layout.cols >= 4 &&
+        parentPolicy['1240'].layout.cols < 6,
+      'margin-left-32px':
+        isWidgetRenderer &&
+        parentPolicy &&
+        parentPolicy['1240'] &&
+        parentPolicy['1240'].layout &&
+        parentPolicy['1240'].layout.cols >= 6,
+    }"
+  >
     <mat-icon
       *ngIf="element.childs && !magicModeEnabled"
       [svgIcon]="element.fValue || element.fIcon"

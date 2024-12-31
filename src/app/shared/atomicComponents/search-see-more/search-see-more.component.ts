@@ -285,8 +285,18 @@ export class SearchSeeMoreComponent {
         this.dataSource = [];
       } else {
         let tableData = result.result.data.listTable;
+        const selectedOption = this.data.data.selectedOption;
         tableData.forEach((element: any) => {
-          element['check'] = false;
+          if (selectedOption != undefined) {
+            this.singleSelected = true;
+            if (selectedOption.key === element.key) {
+              this.singleSelectedID = element._id;
+              element['check'] = true;
+              this.singleSelectedElement = element;
+            }
+          } else {
+            element['check'] = false;
+          }
         });
         // this.dataSource = [];
         this.dataSource = tableData;

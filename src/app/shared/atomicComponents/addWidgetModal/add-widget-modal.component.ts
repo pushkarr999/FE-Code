@@ -6,7 +6,11 @@ import { MAT_DIALOG_DATA, MatDialogRef } from '@angular/material/dialog';
 import { Subscription } from 'rxjs';
 import { BackendService } from 'src/app/core/commonServices/backend.service';
 import { CommonService } from 'src/app/core/commonServices/common.service';
-import { insertRectangles, isNotPresent, returnAPIStatus } from 'src/app/utilities/helpers';
+import {
+  insertRectangles,
+  isNotPresent,
+  returnAPIStatus,
+} from 'src/app/utilities/helpers';
 import FieldInterface from 'src/app/utilities/interfaces/field.interface';
 import { ToasterComponent } from '../toaster/toaster.component';
 import { MatSnackBar } from '@angular/material/snack-bar';
@@ -374,41 +378,39 @@ export class AddWidgetModalComponent {
 
     this.backendService.write(data).subscribe(
       (result: any) => {
-        if(returnAPIStatus(result.data)){
-        let isError = false;
+        if (returnAPIStatus(result.data)) {
+          let isError = false;
 
-        result.data.forEach((field: any) => {
-          if (viewMaps[field.data.value]) {
-            fieldToViewMapMapping[field.data._id] = viewMaps[field.data.value];
-          }
-          if (field.status > 300) {
-            isError = true;
-          }
-          this.dataToBeUpdated['fields'].push(field.data);
-        });
+          result.data.forEach((field: any) => {
+            if (viewMaps[field.data.value]) {
+              fieldToViewMapMapping[field.data._id] =
+                viewMaps[field.data.value];
+            }
+            if (field.status > 300) {
+              isError = true;
+            }
+            this.dataToBeUpdated['fields'].push(field.data);
+          });
 
-        if (isError) {
-          this.showToaster(
-            { isError: true },
-            'Failed to add widget. Please try again.',
-          );
+          if (isError) {
+            this.showToaster(
+              { isError: true },
+              'Failed to add widget. Please try again.',
+            );
+            this.commonService.setGraphicData({
+              isLoading: false,
+              data: null,
+            });
+          } else {
+            this.createFieldViews(viewMaps, result.data, fieldToViewMapMapping);
+          }
+        } else {
+          this.showToaster({ isError: true }, result.data[0].message);
           this.commonService.setGraphicData({
             isLoading: false,
             data: null,
           });
-        } else {
-          this.createFieldViews(viewMaps, result.data, fieldToViewMapMapping);
         }
-      }else{
-        this.showToaster(
-          { isError: true },
-          result.data[0].message,
-        );
-        this.commonService.setGraphicData({
-          isLoading: false,
-          data: null,
-        });
-      }
       },
       (error) => {
         this.showToaster(
@@ -484,26 +486,23 @@ export class AddWidgetModalComponent {
     data.data = fieldViewsData;
     this.backendService.write(data).subscribe(
       (result: any) => {
-        if(returnAPIStatus(result.data)){
-        result.data.forEach((fieldView: any) => {
-          this.dataToBeUpdated['fieldViews'].push(fieldView.data);
-          if (viewMapObjects[fieldView.data.fields_id]) {
-            viewMapObjects[fieldView.data.fields_id]['fieldviews_id'] =
-              fieldView.data._id;
+        if (returnAPIStatus(result.data)) {
+          result.data.forEach((fieldView: any) => {
+            this.dataToBeUpdated['fieldViews'].push(fieldView.data);
+            if (viewMapObjects[fieldView.data.fields_id]) {
+              viewMapObjects[fieldView.data.fields_id]['fieldviews_id'] =
+                fieldView.data._id;
 
-            if (fieldToViewMapMapping[fieldView.data.fields_id])
-              viewMapObjects[fieldView.data.fields_id]['viewMapId'] =
-                fieldToViewMapMapping[fieldView.data.fields_id]._id;
-          }
-        });
+              if (fieldToViewMapMapping[fieldView.data.fields_id])
+                viewMapObjects[fieldView.data.fields_id]['viewMapId'] =
+                  fieldToViewMapMapping[fieldView.data.fields_id]._id;
+            }
+          });
 
-        this.insertWidgetsIntoViewMap(viewMapObjects);
-      }else{
-        this.showToaster(
-          { isError: true },
-          result.data[0].message,
-        );
-      }
+          this.insertWidgetsIntoViewMap(viewMapObjects);
+        } else {
+          this.showToaster({ isError: true }, result.data[0].message);
+        }
       },
       (error) => {
         this.showToaster(

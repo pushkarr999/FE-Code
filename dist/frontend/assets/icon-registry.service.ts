@@ -978,7 +978,7 @@ export class IconRegistryService {
         '../assets/images/rcity.svg', //svg resource
       ),
     );
-    
+
     this.iconRegistry.addSvgIcon(
       'dashboards',
       this.sanitizer.bypassSecurityTrustResourceUrl(

@@ -141,6 +141,7 @@
       [isMenuOpen]="isMenuOpen"
       (enterPressedEmit)="enterPressedInFocus($event, focusedSearchMenuTrigger)"
       [firstElement]="firstElement"
+      (showChipHighlighted)="onShowChipHighlightHandle($event)"
     ></app-focused-search>
   </div>
 </mat-menu>
@@ -178,39 +179,55 @@
 >
   <div class="inputMenuContent" id="filterComponent">
     <!-- SARVESH -->
-    <div *ngIf="showDropdown" class="custom-dropdown">
-      <div *ngFor="let option of options" class="dropdown-option">
-        <button
-          mat-button
-          class="looperButtons"
-          (click)="optionButtonClicked(option)"
-        >
-          <div *ngIf="event != '$pointer$'">
-            Search in &nbsp;<span style="font-weight: 700">
-              {{
+    <div
+      *ngIf="showDropdown"
+      class="custom-dropdown"
+      [ngClass]="{ 'height-100%': isLoading || noData }"
+    >
+      <div class="loaderContainer" *ngIf="isLoading">
+        <mat-icon
+          class="iconStyle buttonLoader"
+          [svgIcon]="'buttonLoader'"
+        ></mat-icon>
+      </div>
+      <ng-container *ngIf="!isLoading && !noData">
+        <div *ngFor="let option of options" class="dropdown-option">
+          <button
+            mat-button
+            class="looperButtons"
+            (click)="optionButtonClicked(option)"
+            [ngClass]="{ 'selected-option': option.check }"
+          >
+            <div *ngIf="event != '$pointer$'">
+              Search in &nbsp;<span style="font-weight: 700">
+                {{
+                  option.name && option.name.length > 22
+                    ? option.name.slice(0, 22) + "..."
+                    : option.name
+                }}</span
+              >
+            </div>
+            <div *ngIf="event == '$pointer$'">
+              Search in &nbsp;<span style="font-weight: 700">{{
                 option.name && option.name.length > 22
                   ? option.name.slice(0, 22) + "..."
                   : option.name
-              }}</span
-            >
-          </div>
-          <div *ngIf="event == '$pointer$'">
-            Search in &nbsp;<span style="font-weight: 700">{{
-              option.name && option.name.length > 22
-                ? option.name.slice(0, 22) + "..."
-                : option.name
-            }}</span>
-          </div>
+              }}</span>
+            </div>
+          </button>
+        </div>
+        <button
+          *ngIf="showSeeMore"
+          mat-button
+          class="looperButtons seemoreButton"
+          (click)="seeMoreClicked($event)"
+        >
+          See More...
         </button>
+      </ng-container>
+      <div *ngIf="!isLoading && noData" class="loaderContainer font-size-12_px">
+        No Data Found
       </div>
-      <button
-        *ngIf="showSeeMore"
-        mat-button
-        class="looperButtons seemoreButton"
-        (click)="seeMoreClicked($event)"
-      >
-        See More...
-      </button>
     </div>
   </div>
 </mat-menu>

@@ -371,7 +371,7 @@ export class TableComponent implements OnChanges, AfterViewInit {
               )
               .forEach((visibleC, index: number) => {
                 const getGridItems = document.getElementById(
-                  `${visibleCol[visibleC].fieldviews_id}${visibleCol[visibleC]._id}`,
+                  `${visibleCol[visibleC].fieldviews_id}${visibleC}`,
                 );
 
                 if (
@@ -416,10 +416,14 @@ export class TableComponent implements OnChanges, AfterViewInit {
                       if (index === visibleColKeys.length - 1) {
                         //Set width to grid-stack container
                         if (updatedWidth > 0) {
+                          let styleUpdatedWidth = `${updatedWidth}%`;
+                          if (this.magicModeEnabled) {
+                            styleUpdatedWidth = `calc(${updatedWidth}% - 6px)`;
+                          }
                           this.renderer.setStyle(
                             element,
                             'width',
-                            `calc(${updatedWidth}% - 6px)`,
+                            styleUpdatedWidth,
                           );
                         }
                       }
@@ -2339,32 +2343,35 @@ export class TableComponent implements OnChanges, AfterViewInit {
 
     this.backendService.write(data).subscribe(
       (result: any) => {
-        if(returnAPIStatus(result.data)){
-        let fieldviews_id = result.data[0].data._id;
-        let viewMapObj: any = {
-          key: fieldKey,
-          fieldviews_id: result.data[0].data._id,
-        };
-        let floatingWindow = { ...result.data[0].data.view };
-        floatingWindow['field_id'] = fieldId;
-        floatingWindow['_id'] = fieldId;
-        floatingWindow['fieldviews_id'] = result.data[0].data._id;
-        this.commonService.handleSelect({
-          field: floatingWindow,
-          action: action, // can be existingField
-        });
+        if (returnAPIStatus(result.data)) {
+          let fieldviews_id = result.data[0].data._id;
+          let viewMapObj: any = {
+            key: fieldKey,
+            fieldviews_id: result.data[0].data._id,
+          };
+          let floatingWindow = { ...result.data[0].data.view };
+          floatingWindow['field_id'] = fieldId;
+          floatingWindow['_id'] = fieldId;
+          floatingWindow['fieldviews_id'] = result.data[0].data._id;
+          this.commonService.handleSelect({
+            field: floatingWindow,
+            action: action, // can be existingField
+          });
 
-        this.updateViewMap(
-          fieldId,
-          fieldKey,
-          fieldviews_id,
-          fieldViews,
-          action,
-        );
-      }else{
-        this.commonService.setMagicModeLoaderListener(false);
-        this.snackBar.openFromComponent(ToasterComponent,showAPIStatus([],result.data[0].message))
-      }
+          this.updateViewMap(
+            fieldId,
+            fieldKey,
+            fieldviews_id,
+            fieldViews,
+            action,
+          );
+        } else {
+          this.commonService.setMagicModeLoaderListener(false);
+          this.snackBar.openFromComponent(
+            ToasterComponent,
+            showAPIStatus([], result.data[0].message),
+          );
+        }
       },
       (err) => {
         this.commonService.setMagicModeLoaderListener(false);
@@ -2759,12 +2766,15 @@ export class TableComponent implements OnChanges, AfterViewInit {
 
     this.backendService.write(data).subscribe(
       (result: any) => {
-        if(returnAPIStatus(result.data)){
-        this.droppedFieldKey = result.data[0].data._id;
-        this.createNewFieldViews(fieldViews, result.data[0].data);
-        }else{
+        if (returnAPIStatus(result.data)) {
+          this.droppedFieldKey = result.data[0].data._id;
+          this.createNewFieldViews(fieldViews, result.data[0].data);
+        } else {
           this.commonService.setMagicModeLoaderListener(false);
-          this.snackBar.openFromComponent(ToasterComponent,showAPIStatus([],result.data[0].message))
+          this.snackBar.openFromComponent(
+            ToasterComponent,
+            showAPIStatus([], result.data[0].message),
+          );
         }
       },
       (err) => {
@@ -2796,32 +2806,35 @@ export class TableComponent implements OnChanges, AfterViewInit {
     };
     this.backendService.write(data).subscribe(
       (result: any) => {
-        if(returnAPIStatus(result.data)){
-        let viewMapObj: any = {
-          key: fieldKey,
-          fieldviews_id: result.data[0].data._id,
-        };
-        this.droppedFieldViewId = result.data[0].data._id;
-        let floatingWindow = { ...field, ...result.data[0].data };
-        floatingWindow['_id'] = fieldId;
-        floatingWindow['field_id'] = fieldId;
-        floatingWindow['fieldviews_id'] = result.data[0].data._id;
-        this.commonService.handleSelect({
-          field: floatingWindow,
-          action: 'create', // can be existingField
-        });
-        this.updateViewMap(
-          fieldId,
-          fieldKey,
-          result.data[0].data._id,
-          fieldViews,
-          'create',
-        );
-        // this.insertInViewMap(viewMapObj, field, result.savedData);
-      }else{
-        this.commonService.setMagicModeLoaderListener(false);
-        this.snackBar.openFromComponent(ToasterComponent,showAPIStatus([],result.data[0].message))
-      }
+        if (returnAPIStatus(result.data)) {
+          let viewMapObj: any = {
+            key: fieldKey,
+            fieldviews_id: result.data[0].data._id,
+          };
+          this.droppedFieldViewId = result.data[0].data._id;
+          let floatingWindow = { ...field, ...result.data[0].data };
+          floatingWindow['_id'] = fieldId;
+          floatingWindow['field_id'] = fieldId;
+          floatingWindow['fieldviews_id'] = result.data[0].data._id;
+          this.commonService.handleSelect({
+            field: floatingWindow,
+            action: 'create', // can be existingField
+          });
+          this.updateViewMap(
+            fieldId,
+            fieldKey,
+            result.data[0].data._id,
+            fieldViews,
+            'create',
+          );
+          // this.insertInViewMap(viewMapObj, field, result.savedData);
+        } else {
+          this.commonService.setMagicModeLoaderListener(false);
+          this.snackBar.openFromComponent(
+            ToasterComponent,
+            showAPIStatus([], result.data[0].message),
+          );
+        }
       },
       (err) => {
         this.commonService.setMagicModeLoaderListener(false);
