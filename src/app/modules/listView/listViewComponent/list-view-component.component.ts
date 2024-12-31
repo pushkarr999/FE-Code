@@ -19,6 +19,7 @@ import {
   newGETFormat,
   applyAffectedv2,
   isNotPresent,
+  returnAPIStatus,
 } from 'src/app/utilities/helpers';
 import ViewMapInterface from 'src/app/utilities/interfaces/viewMap.interface';
 import { MatSnackBar } from '@angular/material/snack-bar';
@@ -1088,6 +1089,8 @@ export class ListViewComponent implements OnInit {
 
             this.backendService.updateAPI(tableItemstobeArchived).subscribe(
               (archiveResult: any) => {
+                let apiResponse=returnAPIStatus(archiveResult.data);
+                if(apiResponse.success){
                 let errorCount = 0;
                 let toasterData: IToaster = {
                   duration: 5000,
@@ -1120,6 +1123,22 @@ export class ListViewComponent implements OnInit {
                   this.applyFilter(this.filterObject);
                 }
                 this.snackBar.openFromComponent(ToasterComponent, toasterData);
+              }else{
+                let toasterData: IToaster = {
+                  duration: 5000,
+                  horizontalPosition: 'start',
+                  verticalPosition: 'bottom',
+                  data: {},
+                };
+                this.snackBar.openFromComponent(ToasterComponent, {
+                  ...toasterData,
+                  data: {
+                    ...toasterData.data,
+                    isError: true,
+                    title: 'Failed to archive records. Please check the status of the records.',
+                  },
+                });
+              }
               },
               (error) => {
                 console.log('Error while updating');

@@ -355,8 +355,13 @@ export class AddRecourceModalComponent {
         this.isLoading = false;
       },
       (error: any) => {
-        this.dialogRef.close();
-        console.log('!! error from read');
+        //!commenting this as even if search fails it was closing the dialog
+        console.log('!! error from read ',error);
+        // this.dialogRef.close();
+
+        this.dataSource = [];
+
+        this.isLoading=false;
       },
     );
   }

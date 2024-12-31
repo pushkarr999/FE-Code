@@ -69,10 +69,13 @@ export class AuthInterceptorService implements HttpInterceptor {
               catchError((err) => {
                 // If refreshing the token fails, handle the error (e.g., redirect to login)
                 // this.authService.logout();
+                // if (err.status === UNAUTHORIZED) {
                 localStorage.clear();
                 sessionStorage.clear();
                 this.router.navigate(['/login']);
+                // }
                 return throwError(err);
+
               }),
             );
           } else {

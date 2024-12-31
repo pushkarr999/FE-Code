@@ -40,6 +40,7 @@ import {
   getPartialEditValue,
   isNotPresent,
   removeFromViewMap,
+  returnAPIStatus,
   showAPIStatus,
   unflattenObject,
   updateKeyInViewMap,
@@ -626,7 +627,7 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
       key: 'sortBy',
       fValue: '00000000',
       name: 'Sort by',
-      placeholder: 'Sort by',
+      placeHolder: 'Sort by',
       valRepresentation: 20,
       canEdit: true,
       isVisible: this.isListPage,
@@ -635,7 +636,7 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
     {
       key: 'sortOrder',
       fValue: '00000000',
-      placeholder: 'Sort Order',
+      placeHolder: 'Sort Order',
       name: 'Sort Order',
       valRepresentation: 20,
       canEdit: true,
@@ -656,7 +657,7 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
     {
       key: 'saveSearch',
       fValue: '',
-      placeholder: 'Select Search',
+      placeHolder: 'Select Search',
       name: 'Default Search',
       valRepresentation: 20,
       canEdit: true,
@@ -2035,6 +2036,8 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
         this.commonService.setMagicModeLoaderListener(true);
         this.backendService.updateAPI(viewMapData).subscribe(
           (result) => {
+            let apiResponse=returnAPIStatus(result.data);
+            if(apiResponse.success){
             this.snackBar.openFromComponent(
               ToasterComponent,
               showAPIStatus(
@@ -2048,6 +2051,14 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
             });
             this.commonService.setCompleteViewMap(this.completeViewMap);
             this.commonService.changePage(0);
+          }
+          else{
+            this.commonService.setMagicModeLoaderListener(false)
+            this.snackBar.openFromComponent(
+              ToasterComponent,
+              showAPIStatus([], result.data[apiResponse.failedIndex||0].message),
+            );
+          }
           },
           (error) => {
             this.commonService.setMagicModeLoaderListener(false);
@@ -2133,6 +2144,8 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
     this.commonService.setMagicModeLoaderListener(true);
     this.backendService.updateAPI(fieldViewData).subscribe(
       (fieldResult: any) => {
+        let apiResponse=returnAPIStatus(fieldResult.data);
+        if(apiResponse.success){
         if (isNotPresent(this.selectedElement.isTable))
           this.commonService.changePage(0);
 
@@ -2145,6 +2158,13 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
             fieldResult.message || fieldResult.body.message,
           ),
         );
+      }else{
+        this.commonService.setMagicModeLoaderListener(false)
+        this.snackBar.openFromComponent(
+          ToasterComponent,
+          showAPIStatus([], fieldResult.data[apiResponse.failedIndex||0].message),
+        );
+      }
       },
       (error: any) => {
         this.commonService.setMagicModeLoaderListener(false);
@@ -2298,6 +2318,8 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
       this.commonService.setMagicModeLoaderListener(true);
       this.backendService.updateAPI(fieldData).subscribe(
         (fieldResult: any) => {
+          let apiResponse=returnAPIStatus(fieldResult.data);
+          if(apiResponse.success){
           if (
             fields.key &&
             fields.key != undefined &&
@@ -2354,6 +2376,8 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
             this.commonService.setMagicModeLoaderListener(true);
             this.backendService.updateAPI(viewMapData).subscribe(
               (result) => {
+                let apiResponseInternal=returnAPIStatus(result.data);
+                if(apiResponseInternal.success){
                 this.commonService.setCompleteViewMap(result.data[0].data);
                 this.snackBar.openFromComponent(
                   ToasterComponent,
@@ -2365,6 +2389,14 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
                 this.fieldsTabProperties[1].canEdit = false;
                 this.commonService.changePage(0);
                 this.commonService.setUpdate(this.completeViewMap.view);
+              }
+              else{
+                this.snackBar.openFromComponent(
+                  ToasterComponent,
+                  showAPIStatus([], fieldResult.data[apiResponseInternal.failedIndex||0].message),
+                );
+                this.commonService.setMagicModeLoaderListener(false)
+              }
               },
               (error) => {
                 this.commonService.setMagicModeLoaderListener(false);
@@ -2385,7 +2417,13 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
             );
             this.commonService.changePage(0);
           }
-
+        }else{
+          this.snackBar.openFromComponent(
+            ToasterComponent,
+            showAPIStatus([], fieldResult.data[apiResponse.failedIndex||0].message),
+          );
+          this.commonService.setMagicModeLoaderListener(false)
+        }
           // this.notifyMain();
         },
         (error: any) => {

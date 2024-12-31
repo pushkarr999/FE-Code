@@ -100,6 +100,9 @@ export class TextareaComponent implements ControlValueAccessor {
       }) as any;
     }
   }
+  isEditable() {
+    return (this.element.edit && !this.element.edit.isEditable) as boolean;
+  }
   openCodeEditor() {
     console.log('$openCodeEditor');
     if (this.magicModeEnabled && !this.inMagicModal) {

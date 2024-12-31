@@ -1957,26 +1957,49 @@ export function showAPIStatus(data: any, result: string, api?: string): any {
   return msg;
 }
 
+// export function returnAPIStatus(data:any){
+//   let failedCount = 0;
+//   let successCount = 0;
+//   let dataLength = data.length;
+//   data.forEach((item: any) => {
+//     if (!API_SUCCESS.includes(item.status)) {
+//       failedCount++;
+//     }
+//     if (API_SUCCESS.includes(item.status)) {
+//       successCount++;
+//     }
+//   });
+
+//   if (failedCount > 0) {
+//     console.log("One of the api's failed")
+//     return false;
+//   } else {
+//     return true;
+//   }
+// }
 export function returnAPIStatus(data: any) {
   let failedCount = 0;
   let successCount = 0;
-  let dataLength = data.length;
-  data.forEach((item: any) => {
-    if (!API_SUCCESS.includes(item.status)) {
+  let failedIndex: number | null = null; // Store the index of the first failure
+
+  data.forEach((item: any, index: number) => {
+    if (!API_SUCCESS.includes(item.status) && failedIndex === null) {
+      failedIndex = index; // Capture the index of the first failure
       failedCount++;
-    }
-    if (API_SUCCESS.includes(item.status)) {
+    } else if (API_SUCCESS.includes(item.status)) {
       successCount++;
     }
   });
 
   if (failedCount > 0) {
-    console.log("One of the api's failed");
-    return false;
+    // console.log(`One of the API's failed at index: ${failedIndex}`);
+    return { success: false, failedIndex };
   } else {
-    return true;
+    // console.log(`One of the API's failed at index: ${failedIndex}`);
+    return { success: true, failedIndex: 0 };
   }
 }
+
 export function deepMerge(obj1: any, obj2: any): any {
   const result: any = {};
 

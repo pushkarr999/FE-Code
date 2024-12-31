@@ -211,6 +211,9 @@ td {
 .checkBoxInput {
   cursor: pointer;
 }
+.checkBoxInputDisabled{
+  cursor: not-allowed;
+}
 input[type="checkbox"]:disabled {
   pointer-events: none; /* Prevent the checkbox from blocking clicks */
 }

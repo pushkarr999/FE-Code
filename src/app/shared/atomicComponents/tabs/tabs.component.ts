@@ -632,6 +632,8 @@ export class TabsComponent implements AfterViewInit {
                     // update viewMap
                     this.backendService.updateAPI(viewMapToBeUpdated).subscribe(
                       (result) => {
+                        let apiResponse=returnAPIStatus(result.data);
+                        if(apiResponse.success){
                         console.log('!! response from updateAPI', result);
                         this.commonService.setCompleteViewMap(
                           result.data[0].data,
@@ -645,7 +647,13 @@ export class TabsComponent implements AfterViewInit {
                             result.result.message,
                             'Update',
                           ),
-                        );
+                        );}
+                        else{
+                          this.snackBar.openFromComponent(
+                            ToasterComponent,
+                            showAPIStatus([],result.data[apiResponse.failedIndex||0].message),
+                          );
+                        }
                       },
                       (error: any) => {
                         console.log('!! error from updateAPI', error);
@@ -753,6 +761,8 @@ export class TabsComponent implements AfterViewInit {
 
       this.backendService.updateAPI(fieldViewData).subscribe(
         (fieldViewResult: any) => {
+          let apiResponse=returnAPIStatus(fieldViewResult.data);
+                if(apiResponse.success){
           console.log('!! response from updateAPI', fieldViewResult);
           this.snackBar.openFromComponent(
             ToasterComponent,
@@ -764,6 +774,12 @@ export class TabsComponent implements AfterViewInit {
           );
 
           this.commonService.changePage(0);
+        }else{
+          this.snackBar.openFromComponent(
+            ToasterComponent,
+            showAPIStatus([], fieldViewResult.data[apiResponse.failedIndex||0].message),
+          );
+        }
         },
         (error: any) => {
           console.log('!! error from updateAPI', error);
@@ -1072,32 +1088,35 @@ export class TabsComponent implements AfterViewInit {
     this.commonService.setMagicModeLoaderListener(true);
     this.backendService.write(apiData).subscribe(
       (result: any) => {
-        if (returnAPIStatus(result.data)) {
-          console.log('Field data created', result, type);
-          if (result.data != undefined) {
-            this.snackBar.openFromComponent(
-              ToasterComponent,
-              showAPIStatus(
-                result.data || [{ isSuccess: true }],
-                result.message,
-                'Create',
-              ),
-            );
-            console.log('Field saved data ', result.data[0].data);
-            this.fieldData.push(result.data[0].data);
-            this.addFieldViewForNewTab(result.data[0].data, type);
-          } else if ('error' in result) {
-            this.commonService.setMagicModeLoaderListener(false);
-            this.snackBar.openFromComponent(
-              ToasterComponent,
-              showAPIStatus([], 'Some error occured while creating field'),
-            );
-          }
-        } else {
+        let apiResponse=returnAPIStatus(result.data);
+        console.log("apiResponse: " + apiResponse)
+        if(apiResponse.success==true){
+        console.log('Field data created', result, type);
+        if (result.data != undefined) {
+          this.snackBar.openFromComponent(
+            ToasterComponent,
+            showAPIStatus(
+              result.data || [{ isSuccess: true }],
+              result.message,
+              'Create',
+            ),
+          );
+          console.log('Field saved data ', result.data[0].data);
+          this.fieldData.push(result.data[0].data);
+          this.addFieldViewForNewTab(result.data[0].data, type);
+        } else if ('error' in result) {
+          console.log("error in tabs",result.data[apiResponse.failedIndex||0].message)
           this.commonService.setMagicModeLoaderListener(false);
           this.snackBar.openFromComponent(
             ToasterComponent,
-            showAPIStatus([], result.data[0].message),
+            showAPIStatus([], 'Some error occured while creating field'),
+          );
+        }}else{
+          this.commonService.setMagicModeLoaderListener(false);
+          
+          this.snackBar.openFromComponent(
+            ToasterComponent,
+            showAPIStatus([], result.data[apiResponse.failedIndex||0].message),
           );
         }
       },
@@ -1157,25 +1176,25 @@ export class TabsComponent implements AfterViewInit {
 
     this.backendService.write(fieldViewApiData).subscribe(
       (result) => {
-        if (returnAPIStatus(result.data)) {
-          console.log('Tab field added ', result);
-          this.fieldViewData.push(result.data[0].data);
-          this.tabIndex++;
-          if (type == 'tab') {
-            this.addFieldInViewMap = {
-              key: field.key,
-              fieldviews_id: result.data[0].data._id,
-            };
-          } else if (type == 'container') {
-            this.addFieldInViewMap = {
-              ...this.addFieldInViewMap,
-              childs: {
-                [field['_id'] as string]: {
-                  key: field.key,
-                  fieldviews_id: result.data[0].data._id,
-                },
+        let apiResponse=returnAPIStatus(result.data);
+        if(apiResponse.success){
+        console.log('Tab field added ', result);
+        this.fieldViewData.push(result.data[0].data);
+        this.tabIndex++;
+        if (type == 'tab') {
+          this.addFieldInViewMap = {
+            key: field.key,
+            fieldviews_id: result.data[0].data._id,
+          };
+        } else if (type == 'container') {
+          this.addFieldInViewMap = {
+            ...this.addFieldInViewMap,
+            childs: {
+              [field['_id'] as string]: {
+                key: field.key,
+                fieldviews_id: result.data[0].data._id,
               },
-            };
+            }};
             this.insertInViewMap(this.addFieldInViewMap);
           }
           console.log('Tab index in add new Field views ', this.tabIndex);
@@ -1184,10 +1203,7 @@ export class TabsComponent implements AfterViewInit {
           }
         } else {
           this.commonService.setMagicModeLoaderListener(false);
-          this.snackBar.openFromComponent(
-            ToasterComponent,
-            showAPIStatus([], result.data[0].message),
-          );
+          this.snackBar.openFromComponent(ToasterComponent,showAPIStatus([],result.data[apiResponse.failedIndex||0].message))
         }
       },
       (error) => {
@@ -1239,6 +1255,8 @@ export class TabsComponent implements AfterViewInit {
     };
     this.backendService.updateAPI(data).subscribe(
       (result: any) => {
+        let apiResponse=returnAPIStatus(result.data);
+                if(apiResponse.success){
         console.log('result of update viewMap', result);
         this.gridsterPolicy[id] = newField;
         this.gridsterPolicy = structuredClone(this.gridsterPolicy);
@@ -1268,7 +1286,14 @@ export class TabsComponent implements AfterViewInit {
             result.message,
             'Update',
           ),
-        );
+        );}
+        else{
+          this.commonService.setMagicModeLoaderListener(false);
+          this.snackBar.openFromComponent(
+            ToasterComponent,
+            showAPIStatus([], result.data[apiResponse.failedIndex||0].message),
+          );
+        }
       },
       (err) => {
         this.commonService.setMagicModeLoaderListener(false);
@@ -1536,6 +1561,8 @@ export class TabsComponent implements AfterViewInit {
 
           this.backendService.updateAPI(fieldViewData).subscribe(
             (fieldViewResult: any) => {
+              let apiResponse=returnAPIStatus(fieldViewResult.data);
+                if(apiResponse.success){
               console.log('!! response from updateAPI', fieldViewResult);
               this.cloneTabs = structuredClone(this.element.childs);
 
@@ -1572,6 +1599,18 @@ export class TabsComponent implements AfterViewInit {
               );
 
               console.log('field updated', fieldViewResult);
+            }else{
+              this.commonService.setMagicModeLoaderListener(false);
+              this.snackBar.openFromComponent(
+                ToasterComponent,
+                showAPIStatus(
+                  [],
+                  fieldViewResult.data[apiResponse.failedIndex||0].message,
+                  'Update',
+                ),
+              );
+              // console.log('error while updating', error);
+            }
             },
             (error: any) => {
               console.log('!! error from updateAPI', error);

@@ -123,7 +123,9 @@
 .mat-icon[matChipRemove] {
   font-size: 14px;
   color: #6c757d;
-  height: 100% !important;
+  // height: 100% !important;
+  height: 16px;
+  border-radius: 4px;
 }
 
 /* Ensure chips are visible inside textarea */

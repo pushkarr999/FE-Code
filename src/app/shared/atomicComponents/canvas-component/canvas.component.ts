@@ -23,6 +23,7 @@ import {
 import {
   flattenObj,
   getBifurcatedDataFromField,
+  returnAPIStatus,
   showAPIStatus,
   unflattenObject,
 } from 'src/app/utilities/helpers';
@@ -283,6 +284,8 @@ export class CanvasComponent implements OnInit, OnDestroy, AfterViewInit {
       this.commonService.setGraphicData({ isLoading: true, data: null });
       this.backendService.updateAPI(fieldViewData).subscribe(
         (fieldViewResult: any) => {
+          let apiResponse=returnAPIStatus(fieldViewResult.data);
+          if(apiResponse.success){
           this.snackBar.openFromComponent(
             ToasterComponent,
             showAPIStatus(
@@ -295,6 +298,17 @@ export class CanvasComponent implements OnInit, OnDestroy, AfterViewInit {
           this.commonService.setGraphicData({ isLoading: false, data: null });
 
           // this.onAddContainerItems(mainChangedItem)
+        }else{
+          this.commonService.setMagicModeLoaderListener(false);
+          this.snackBar.openFromComponent(
+            ToasterComponent,
+            showAPIStatus(
+              [],
+              fieldViewResult.data[apiResponse.failedIndex||0].message,
+              'Update',
+            ),
+          );
+        }
         },
         (error: any) => {
           this.commonService.setMagicModeLoaderListener(false);

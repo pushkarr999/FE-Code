@@ -1674,11 +1674,12 @@ export class DetailViewComponent implements OnInit, OnDestroy {
           this.isBodyLoading = true;
           this.backendService.write(updateData).subscribe(
             (result: any) => {
-              if (returnAPIStatus(result.data)) {
+              let apiResponse=returnAPIStatus(result.data);
+              if(apiResponse.success){
                 let error = false;
                 this.isBodyLoading = false;
                 result.data.forEach((d: any) => {
-                  if (d.status === UNAUTHORIZED) {
+                  if (!API_SUCCESS.includes(d.status)) {
                     error = true;
                     this.snackBar.openFromComponent(
                       ToasterComponent,
@@ -1686,7 +1687,6 @@ export class DetailViewComponent implements OnInit, OnDestroy {
                     );
                   }
                 });
-
                 if (!error) {
                   this.commonService.resetGlobalFormValue();
                   const qParams = this.activatedRoute.snapshot.queryParams;
@@ -1703,7 +1703,7 @@ export class DetailViewComponent implements OnInit, OnDestroy {
                 this.isBodyLoading = false;
                 this.snackBar.openFromComponent(
                   ToasterComponent,
-                  showAPIStatus([], result.data[0].message, 'write'),
+                  showAPIStatus([],result.data[apiResponse.failedIndex||0].message, 'write'),
                 );
               }
             },
@@ -1789,17 +1789,27 @@ export class DetailViewComponent implements OnInit, OnDestroy {
           this.isBodyLoading = true;
           this.backendService.write(updateData).subscribe(
             (result: any) => {
-              if (returnAPIStatus(result.data)) {
-                let error = false;
-                this.isBodyLoading = false;
-                result.data.forEach((d: any) => {
-                  if (!API_SUCCESS.includes(d.status)) {
-                    error = true;
-                    this.snackBar.openFromComponent(
-                      ToasterComponent,
-                      showAPIStatus([], d.message, 'write'),
-                    );
-                  }
+              let apiResponse=returnAPIStatus(result.data);
+              if(apiResponse.success){
+              let error = false;
+              this.isBodyLoading = false;
+              result.data.forEach((d: any) => {
+                if (!API_SUCCESS.includes(d.status)) {
+                  error = true;
+                  this.snackBar.openFromComponent(
+                    ToasterComponent,
+                    showAPIStatus([], d.message, 'write'),
+                  );
+                }
+              });
+              if (!error) {
+                const qParams = this.activatedRoute.snapshot.queryParams;
+                this.route.navigate(['/list'], {
+                  queryParams: {
+                    collection: qParams['collection'],
+                    collectionId: qParams['collectionId'],
+                    tabId: qParams['tabId'],
+                  },
                 });
                 if (!error) {
                   const qParams = this.activatedRoute.snapshot.queryParams;
@@ -1818,6 +1828,13 @@ export class DetailViewComponent implements OnInit, OnDestroy {
                   showAPIStatus([], result.data[0].message, 'write'),
                 );
               }
+            }else{
+              this.isBodyLoading = false;
+              this.snackBar.openFromComponent(
+                ToasterComponent,
+                showAPIStatus([], result.data[apiResponse.failedIndex||0].message, 'write'),
+              );
+            }
             },
             (error) => {
               console.log('!! error from updateAPI');
@@ -2023,6 +2040,8 @@ export class DetailViewComponent implements OnInit, OnDestroy {
       this.isBodyLoading = true;
       this.backendService.updateAPI(updateData).subscribe(
         (result: any) => {
+          let apiResponse=returnAPIStatus(result.data);
+          if(apiResponse.success){
           // console.log('UPDATE API RESULTS ', result);
           const updatedData = flattenObj(result.data[0].data);
           this.data = { ...this.data, ...updatedData };
@@ -2037,6 +2056,12 @@ export class DetailViewComponent implements OnInit, OnDestroy {
             ToasterComponent,
             showAPIStatus(result.data, result.message),
           );
+        }else{
+          this.snackBar.openFromComponent(
+            ToasterComponent,
+            showAPIStatus([], result.data[apiResponse.failedIndex||0].message),
+          );
+        }
         },
         (error) => {
           console.log('!! error from updateAPI');
@@ -2182,12 +2207,20 @@ export class DetailViewComponent implements OnInit, OnDestroy {
         // update viewMap
         this.backendService.updateAPI(viewMapToBeUpdated).subscribe(
           (result) => {
+            let apiResponse=returnAPIStatus(result.data);
+            if(apiResponse.success){
             this.updateResource(
               policy,
               updatedViewMap,
               presentInCommon,
               presentInType,
             );
+          }else{
+            this.snackBar.openFromComponent(
+              ToasterComponent,
+              showAPIStatus([], result.data[apiResponse.failedIndex||0].message),
+            );
+          }
           },
           (error: any) => {},
         );
@@ -2240,8 +2273,18 @@ export class DetailViewComponent implements OnInit, OnDestroy {
     }
     this.backendService.updateAPI(updateData).subscribe(
       (result) => {
+        let apiResponse=returnAPIStatus(result.data);
+        if(apiResponse.success){
+          this.isBodyLoading = false;
+
+        }
+        else{
+          this.snackBar.openFromComponent(
+            ToasterComponent,
+            showAPIStatus([], result.data[apiResponse.failedIndex||0].message),
+          );
+        }
         // this.mockGetViewMap();
-        this.isBodyLoading = false;
       },
       (error) => {},
     );

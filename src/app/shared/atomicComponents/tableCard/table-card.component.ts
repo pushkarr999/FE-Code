@@ -11,6 +11,7 @@ import {
   localToUtc,
   makeGridsterPolicy,
   newGETFormat,
+  returnAPIStatus,
   showAPIStatus,
 } from 'src/app/utilities/helpers';
 import FieldInterface from 'src/app/utilities/interfaces/field.interface';
@@ -575,6 +576,8 @@ export class TableCardComponent {
 
     this.backendService.updateAPI(apiData).subscribe(
       (result) => {
+        let apiResponse=returnAPIStatus(result.data);
+        if(apiResponse.success){
         let data: any = [];
         let keys = Object.keys(this.gridstackPolicy['body']);
         let tableData = this.gridstackPolicy['body'][keys[0]].fValue;
@@ -667,6 +670,12 @@ export class TableCardComponent {
             'Update',
           ),
         );
+      }else{
+        this.snackBar.openFromComponent(
+          ToasterComponent,
+          showAPIStatus([], result.data[apiResponse.failedIndex||0].message),
+        );
+      }
       },
       (error: any) => {
         this.snackBar.openFromComponent(
@@ -755,6 +764,8 @@ export class TableCardComponent {
 
           this.backendService.updateAPI(data).subscribe(
             (result: any) => {
+              let apiResponse=returnAPIStatus(result.data);
+              if(apiResponse.success){
               // this.commonService.changePage(0);
 
               //give response to table again
@@ -837,6 +848,16 @@ export class TableCardComponent {
                   'Update',
                 ),
               );
+            }else{
+              this.snackBar.openFromComponent(
+                ToasterComponent,
+                showAPIStatus(
+                  [],
+                  result.data[apiResponse.failedIndex||0].message,
+                  'Error',
+                ),
+              );
+            }
             },
             (err) => {
               this.snackBar.openFromComponent(
@@ -957,6 +978,8 @@ export class TableCardComponent {
           this.tableCardLoading = true;
           this.backendService.updateAPI(data).subscribe(
             (result: any) => {
+              let apiResponse=returnAPIStatus(result.data);
+              if(apiResponse.success){
               //call READ api again
               let existingFValue = this.element.fValue;
 
@@ -1025,6 +1048,14 @@ export class TableCardComponent {
                   'Update',
                 ),
               );
+            }else{
+              this.tableCardLoading = false;
+              this.snackBar.openFromComponent(
+                ToasterComponent,
+                showAPIStatus([], result.data[apiResponse.failedIndex||0].message),
+              );
+              // console.log('search error: ', err);
+            }
             },
             (err) => {
               this.tableCardLoading = false;
@@ -1123,6 +1154,8 @@ export class TableCardComponent {
           this.tableCardLoading = true;
           this.backendService.updateAPI(data).subscribe(
             (result: any) => {
+              let apiResponse=returnAPIStatus(result.data);
+              if (apiResponse.success) {
               // this.commonService.changePage(0);
 
               //give response to table again
@@ -1162,7 +1195,17 @@ export class TableCardComponent {
                   result.message,
                   'Update',
                 ),
-              );
+              );}
+              else{
+                this.snackBar.openFromComponent(
+                  ToasterComponent,
+                  showAPIStatus(
+                    [],
+                    result.data[apiResponse.failedIndex||0].message,
+                    'Update',
+                  ),
+                );
+              }
             },
             (err) => {
               this.tableCardLoading = false;
@@ -1376,6 +1419,8 @@ export class TableCardComponent {
             this.tableCardLoading = true;
             this.backendService.updateAPI(data).subscribe(
               (result: any) => {
+                let apiResponse=returnAPIStatus(result.data);
+                if(apiResponse.success){
                 //call READ api again
                 this.element.fValue =
                   result.data[0].data[this.element.key || ''];
@@ -1395,6 +1440,18 @@ export class TableCardComponent {
                     'Update',
                   ),
                 );
+              }
+              else{
+                this.tableCardLoading = false;
+                this.snackBar.openFromComponent(
+                  ToasterComponent,
+                  showAPIStatus(
+                   [],
+                    result.data[apiResponse.failedIndex||0].message,
+                    'Update',
+                  ),
+                );
+              }
               },
               (err) => {
                 this.tableCardLoading = false;
@@ -1915,6 +1972,8 @@ export class TableCardComponent {
     this.tableCardLoading = true;
     this.backendService.updateAPI(data).subscribe(
       (result) => {
+        let apiResponse=returnAPIStatus(result.data);
+        if(apiResponse.success){
         let keys = Object.keys(this.gridstackPolicy['body']);
 
         //re-assign values to tables
@@ -1956,6 +2015,14 @@ export class TableCardComponent {
             'Update',
           ),
         );
+      }
+      else{
+        this.tableCardLoading = false;
+        this.snackBar.openFromComponent(
+          ToasterComponent,
+          showAPIStatus([], result.data[apiResponse.failedIndex||0].message),
+        );
+      }
       },
       (error: any) => {
         this.tableCardLoading = false;

@@ -902,6 +902,8 @@ export class FilterContentComponent implements OnChanges {
 
         this.backendService.updateAPI(fViewData).subscribe(
           (fieldResult: any) => {
+            let apiResponse=returnAPIStatus(fieldResult.data);
+            if (apiResponse.success) {
             console.log('!! response from updateAPI');
             // if (isNotPresent(this.selectedElement.isTable))
             //   this.commonService.changePage(0);
@@ -915,7 +917,13 @@ export class FilterContentComponent implements OnChanges {
                 fieldResult.message,
                 'Update',
               ),
-            );
+            );}
+            else{
+              this.snackBar.openFromComponent(
+                ToasterComponent,
+                showAPIStatus([], fieldResult.data[apiResponse.failedIndex||0].message),
+              );
+            }
           },
           (error: any) => {
             this.snackBar.openFromComponent(
@@ -1412,24 +1420,25 @@ export class FilterContentComponent implements OnChanges {
 
     this.backendService.write(data).subscribe(
       (result: any) => {
-        if (returnAPIStatus(result.data)) {
-          if (result.data[0].status === CREATED) {
-            this.createFieldViews(fieldViews, result.data[0].data);
-          }
-          this.snackBar.openFromComponent(
-            ToasterComponent,
-            showAPIStatus(
-              result.data || [{ isSuccess: true }],
-              result.message,
-              'Create',
-            ),
-          );
-        } else {
-          this.snackBar.openFromComponent(
-            ToasterComponent,
-            showAPIStatus([], result.data[0].message, 'Create'),
-          );
+        let apiResponse=returnAPIStatus(result.data);
+        if(apiResponse.success){
+        if (result.data[0].status === CREATED) {
+          this.createFieldViews(fieldViews, result.data[0].data);
         }
+        this.snackBar.openFromComponent(
+          ToasterComponent,
+          showAPIStatus(
+            result.data || [{ isSuccess: true }],
+            result.message,
+            'Create',
+          ),
+        );
+      }else{
+        this.snackBar.openFromComponent(
+          ToasterComponent,
+          showAPIStatus([], result.data[apiResponse.failedIndex||0].message, 'Create'),
+        );
+      }
       },
       (error) => {
         this.snackBar.openFromComponent(
@@ -1479,36 +1488,37 @@ export class FilterContentComponent implements OnChanges {
 
     this.backendService.write(data).subscribe(
       (result: any) => {
-        if (returnAPIStatus(result.savedData)) {
-          let fieldviews_id = result.savedData._id;
-          let viewMapObj: any = {
-            key: item.key,
-            fieldviews_id: result.savedData._id,
-          };
+        let apiResponse=returnAPIStatus(result.savedData);
+        if(apiResponse.success){
+        let fieldviews_id = result.savedData._id;
+        let viewMapObj: any = {
+          key: item.key,
+          fieldviews_id: result.savedData._id,
+        };
 
-          let fieldObj = {
-            _id: item.field_id,
-            field_id: item.field_id,
-          };
+        let fieldObj = {
+          _id: item.field_id,
+          field_id: item.field_id,
+        };
 
-          this.insertInViewMap(
-            viewMapObj,
-            fieldObj,
-            result.savedData,
-            'existingField',
-          );
+        this.insertInViewMap(
+          viewMapObj,
+          fieldObj,
+          result.savedData,
+          'existingField',
+        );
+        this.snackBar.openFromComponent(
+          ToasterComponent,
+          showAPIStatus(
+            result.data || [{ isSuccess: true }],
+            result.message,
+            'Create',
+          ),
+        );}
+        else{
           this.snackBar.openFromComponent(
             ToasterComponent,
-            showAPIStatus(
-              result.data || [{ isSuccess: true }],
-              result.message,
-              'Create',
-            ),
-          );
-        } else {
-          this.snackBar.openFromComponent(
-            ToasterComponent,
-            showAPIStatus([], result.savedData[0].message, 'Create'),
+            showAPIStatus([], result.savedData[apiResponse.failedIndex||0].message, 'Create'),
           );
         }
       },
@@ -1545,27 +1555,28 @@ export class FilterContentComponent implements OnChanges {
 
     this.backendService.write(data).subscribe(
       (result: any) => {
-        if (returnAPIStatus(result.data)) {
-          let viewMapObj: any = {
-            key: fieldKey,
-            fieldviews_id: result.data[0].data._id,
-          };
+        let apiResponse=returnAPIStatus(result.data);
+        if(apiResponse.success){
+        let viewMapObj: any = {
+          key: fieldKey,
+          fieldviews_id: result.data[0].data._id,
+        };
 
-          this.insertInViewMap(viewMapObj, field, result.data[0].data);
-          this.snackBar.openFromComponent(
-            ToasterComponent,
-            showAPIStatus(
-              result.data || [{ isSuccess: true }],
-              result.message,
-              'Create',
-            ),
-          );
-        } else {
-          this.snackBar.openFromComponent(
-            ToasterComponent,
-            showAPIStatus([], result.data[0].message, 'Create'),
-          );
-        }
+        this.insertInViewMap(viewMapObj, field, result.data[0].data);
+        this.snackBar.openFromComponent(
+          ToasterComponent,
+          showAPIStatus(
+            result.data || [{ isSuccess: true }],
+            result.message,
+            'Create',
+          ),
+        );
+      }else{
+        this.snackBar.openFromComponent(
+          ToasterComponent,
+          showAPIStatus([], result.data[apiResponse.failedIndex||0].message, 'Create'),
+        );
+      }
       },
       (error) => {
         this.snackBar.openFromComponent(
@@ -1620,6 +1631,8 @@ export class FilterContentComponent implements OnChanges {
 
       this.backendService.updateAPI(data).subscribe(
         (result: any) => {
+          let apiResponse=returnAPIStatus(result.data);
+          if(apiResponse.success) {
           this.setGridStackOptions();
 
           this.filterChips = [];
@@ -1632,7 +1645,13 @@ export class FilterContentComponent implements OnChanges {
           this.snackBar.openFromComponent(
             ToasterComponent,
             showAPIStatus(result.data || [{ isSuccess: true }], result.message),
-          );
+          );}
+          else{
+            this.snackBar.openFromComponent(
+              ToasterComponent,
+              showAPIStatus([], result.data[apiResponse.failedIndex||0].message),
+            );
+          }
         },
         (error) => {
           this.snackBar.openFromComponent(

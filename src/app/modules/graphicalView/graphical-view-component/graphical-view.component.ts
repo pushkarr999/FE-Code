@@ -483,7 +483,7 @@ export class GraphicalViewComponent implements OnInit, OnDestroy {
     this.mockFirstRead(readData);
   }
   mockFirstRead(apiData: any) {
-    this._backendService.readv4(apiData).subscribe((read) => {
+    this._backendService.readv3(apiData).subscribe((read) => {
       this.allFields = read.result.fields;
       this.allFieldViews = read.result.fieldView;
       this.graphicData = read.result.data;
