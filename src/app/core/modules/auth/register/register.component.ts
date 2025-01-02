@@ -28,7 +28,7 @@ export class RegisterComponent {
       pattern: EMAIL_PATTERN,
       error: 'Invalid Email Format',
       status: '',
-      autoComplete: false
+      autoComplete: false,
     },
     {
       name: 'User Name',
@@ -39,7 +39,7 @@ export class RegisterComponent {
       pattern: NAME_PATTERN,
       error: 'Invalid User Name',
       status: '',
-      autoComplete: false
+      autoComplete: false,
     },
     {
       name: 'Company Name',
@@ -50,7 +50,7 @@ export class RegisterComponent {
       pattern: ORG_PATTERN,
       error: 'Invalid Company Name',
       status: '',
-      autoComplete: false
+      autoComplete: false,
     },
     {
       name: 'Phone Number',
@@ -61,7 +61,7 @@ export class RegisterComponent {
       pattern: MOBILE_NUM_PATTERN,
       error: 'Invalid Phone Number',
       status: '',
-      autoComplete: false
+      autoComplete: false,
     },
     {
       name: 'Password',
@@ -73,7 +73,7 @@ export class RegisterComponent {
       type: 'password',
       error: 'Invalid Password',
       status: '',
-      autoComplete: false
+      autoComplete: false,
     },
   ];
   authData!: any;

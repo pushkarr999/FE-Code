@@ -372,3 +372,9 @@ button {
   // border-radius: 4px;
   margin-right: 16px;
 }
+
+.position-widget {
+  position: absolute;
+  top: 10px;
+  right: var(--device-pixel-right, -19px);
+}

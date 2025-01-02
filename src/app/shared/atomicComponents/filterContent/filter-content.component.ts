@@ -902,26 +902,29 @@ export class FilterContentComponent implements OnChanges {
 
         this.backendService.updateAPI(fViewData).subscribe(
           (fieldResult: any) => {
-            let apiResponse=returnAPIStatus(fieldResult.data);
+            let apiResponse = returnAPIStatus(fieldResult.data);
             if (apiResponse.success) {
-            console.log('!! response from updateAPI');
-            // if (isNotPresent(this.selectedElement.isTable))
-            //   this.commonService.changePage(0);
+              console.log('!! response from updateAPI');
+              // if (isNotPresent(this.selectedElement.isTable))
+              //   this.commonService.changePage(0);
 
-            // this.autoResizeTable(this.selectedElement.fieldviews_id || '');
-            // // this.notifyMain();
-            this.snackBar.openFromComponent(
-              ToasterComponent,
-              showAPIStatus(
-                fieldResult.data || [{ isSuccess: true }],
-                fieldResult.message,
-                'Update',
-              ),
-            );}
-            else{
+              // this.autoResizeTable(this.selectedElement.fieldviews_id || '');
+              // // this.notifyMain();
               this.snackBar.openFromComponent(
                 ToasterComponent,
-                showAPIStatus([], fieldResult.data[apiResponse.failedIndex||0].message),
+                showAPIStatus(
+                  fieldResult.data || [{ isSuccess: true }],
+                  fieldResult.message,
+                  'Update',
+                ),
+              );
+            } else {
+              this.snackBar.openFromComponent(
+                ToasterComponent,
+                showAPIStatus(
+                  [],
+                  fieldResult.data[apiResponse.failedIndex || 0].message,
+                ),
               );
             }
           },
@@ -1420,25 +1423,29 @@ export class FilterContentComponent implements OnChanges {
 
     this.backendService.write(data).subscribe(
       (result: any) => {
-        let apiResponse=returnAPIStatus(result.data);
-        if(apiResponse.success){
-        if (result.data[0].status === CREATED) {
-          this.createFieldViews(fieldViews, result.data[0].data);
+        let apiResponse = returnAPIStatus(result.data);
+        if (apiResponse.success) {
+          if (result.data[0].status === CREATED) {
+            this.createFieldViews(fieldViews, result.data[0].data);
+          }
+          this.snackBar.openFromComponent(
+            ToasterComponent,
+            showAPIStatus(
+              result.data || [{ isSuccess: true }],
+              result.message,
+              'Create',
+            ),
+          );
+        } else {
+          this.snackBar.openFromComponent(
+            ToasterComponent,
+            showAPIStatus(
+              [],
+              result.data[apiResponse.failedIndex || 0].message,
+              'Create',
+            ),
+          );
         }
-        this.snackBar.openFromComponent(
-          ToasterComponent,
-          showAPIStatus(
-            result.data || [{ isSuccess: true }],
-            result.message,
-            'Create',
-          ),
-        );
-      }else{
-        this.snackBar.openFromComponent(
-          ToasterComponent,
-          showAPIStatus([], result.data[apiResponse.failedIndex||0].message, 'Create'),
-        );
-      }
       },
       (error) => {
         this.snackBar.openFromComponent(
@@ -1488,37 +1495,41 @@ export class FilterContentComponent implements OnChanges {
 
     this.backendService.write(data).subscribe(
       (result: any) => {
-        let apiResponse=returnAPIStatus(result.savedData);
-        if(apiResponse.success){
-        let fieldviews_id = result.savedData._id;
-        let viewMapObj: any = {
-          key: item.key,
-          fieldviews_id: result.savedData._id,
-        };
+        let apiResponse = returnAPIStatus(result.savedData);
+        if (apiResponse.success) {
+          let fieldviews_id = result.savedData._id;
+          let viewMapObj: any = {
+            key: item.key,
+            fieldviews_id: result.savedData._id,
+          };
 
-        let fieldObj = {
-          _id: item.field_id,
-          field_id: item.field_id,
-        };
+          let fieldObj = {
+            _id: item.field_id,
+            field_id: item.field_id,
+          };
 
-        this.insertInViewMap(
-          viewMapObj,
-          fieldObj,
-          result.savedData,
-          'existingField',
-        );
-        this.snackBar.openFromComponent(
-          ToasterComponent,
-          showAPIStatus(
-            result.data || [{ isSuccess: true }],
-            result.message,
-            'Create',
-          ),
-        );}
-        else{
+          this.insertInViewMap(
+            viewMapObj,
+            fieldObj,
+            result.savedData,
+            'existingField',
+          );
           this.snackBar.openFromComponent(
             ToasterComponent,
-            showAPIStatus([], result.savedData[apiResponse.failedIndex||0].message, 'Create'),
+            showAPIStatus(
+              result.data || [{ isSuccess: true }],
+              result.message,
+              'Create',
+            ),
+          );
+        } else {
+          this.snackBar.openFromComponent(
+            ToasterComponent,
+            showAPIStatus(
+              [],
+              result.savedData[apiResponse.failedIndex || 0].message,
+              'Create',
+            ),
           );
         }
       },
@@ -1555,28 +1566,32 @@ export class FilterContentComponent implements OnChanges {
 
     this.backendService.write(data).subscribe(
       (result: any) => {
-        let apiResponse=returnAPIStatus(result.data);
-        if(apiResponse.success){
-        let viewMapObj: any = {
-          key: fieldKey,
-          fieldviews_id: result.data[0].data._id,
-        };
+        let apiResponse = returnAPIStatus(result.data);
+        if (apiResponse.success) {
+          let viewMapObj: any = {
+            key: fieldKey,
+            fieldviews_id: result.data[0].data._id,
+          };
 
-        this.insertInViewMap(viewMapObj, field, result.data[0].data);
-        this.snackBar.openFromComponent(
-          ToasterComponent,
-          showAPIStatus(
-            result.data || [{ isSuccess: true }],
-            result.message,
-            'Create',
-          ),
-        );
-      }else{
-        this.snackBar.openFromComponent(
-          ToasterComponent,
-          showAPIStatus([], result.data[apiResponse.failedIndex||0].message, 'Create'),
-        );
-      }
+          this.insertInViewMap(viewMapObj, field, result.data[0].data);
+          this.snackBar.openFromComponent(
+            ToasterComponent,
+            showAPIStatus(
+              result.data || [{ isSuccess: true }],
+              result.message,
+              'Create',
+            ),
+          );
+        } else {
+          this.snackBar.openFromComponent(
+            ToasterComponent,
+            showAPIStatus(
+              [],
+              result.data[apiResponse.failedIndex || 0].message,
+              'Create',
+            ),
+          );
+        }
       },
       (error) => {
         this.snackBar.openFromComponent(
@@ -1631,25 +1646,31 @@ export class FilterContentComponent implements OnChanges {
 
       this.backendService.updateAPI(data).subscribe(
         (result: any) => {
-          let apiResponse=returnAPIStatus(result.data);
-          if(apiResponse.success) {
-          this.setGridStackOptions();
+          let apiResponse = returnAPIStatus(result.data);
+          if (apiResponse.success) {
+            this.setGridStackOptions();
 
-          this.filterChips = [];
-          this.groupByChips = [];
-          if (!!this.savedFilter) {
-            this.savedFilter.filterAndGroupBy = '';
-            this.savedFilter.saved_section = undefined;
-          }
-          this.commonService.setUpdate(this.viewMap);
-          this.snackBar.openFromComponent(
-            ToasterComponent,
-            showAPIStatus(result.data || [{ isSuccess: true }], result.message),
-          );}
-          else{
+            this.filterChips = [];
+            this.groupByChips = [];
+            if (!!this.savedFilter) {
+              this.savedFilter.filterAndGroupBy = '';
+              this.savedFilter.saved_section = undefined;
+            }
+            this.commonService.setUpdate(this.viewMap);
             this.snackBar.openFromComponent(
               ToasterComponent,
-              showAPIStatus([], result.data[apiResponse.failedIndex||0].message),
+              showAPIStatus(
+                result.data || [{ isSuccess: true }],
+                result.message,
+              ),
+            );
+          } else {
+            this.snackBar.openFromComponent(
+              ToasterComponent,
+              showAPIStatus(
+                [],
+                result.data[apiResponse.failedIndex || 0].message,
+              ),
             );
           }
         },

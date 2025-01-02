@@ -1089,56 +1089,60 @@ export class ListViewComponent implements OnInit {
 
             this.backendService.updateAPI(tableItemstobeArchived).subscribe(
               (archiveResult: any) => {
-                let apiResponse=returnAPIStatus(archiveResult.data);
-                if(apiResponse.success){
-                let errorCount = 0;
-                let toasterData: IToaster = {
-                  duration: 5000,
-                  horizontalPosition: 'start',
-                  verticalPosition: 'bottom',
-                  data: {},
-                };
-                archiveResult.data.forEach((d: any) => {
-                  if (!API_SUCCESS.includes(d)) {
-                    errorCount++;
-                  }
-                });
-                if (errorCount > 0) {
-                  toasterData.data['isError'] = true;
-                  if (errorCount === resourceIds.length) {
-                    toasterData.data['title'] = `Failed to update records`;
+                let apiResponse = returnAPIStatus(archiveResult.data);
+                if (apiResponse.success) {
+                  let errorCount = 0;
+                  let toasterData: IToaster = {
+                    duration: 5000,
+                    horizontalPosition: 'start',
+                    verticalPosition: 'bottom',
+                    data: {},
+                  };
+                  archiveResult.data.forEach((d: any) => {
+                    if (!API_SUCCESS.includes(d)) {
+                      errorCount++;
+                    }
+                  });
+                  if (errorCount > 0) {
+                    toasterData.data['isError'] = true;
+                    if (errorCount === resourceIds.length) {
+                      toasterData.data['title'] = `Failed to update records`;
+                    } else {
+                      toasterData.data['title'] = `${
+                        resourceIds.length - errorCount
+                      } out of the ${
+                        resourceIds.length
+                      } records updated successfully`;
+                      this.applyFilter(this.filterObject);
+                    }
                   } else {
-                    toasterData.data['title'] = `${
-                      resourceIds.length - errorCount
-                    } out of the ${
-                      resourceIds.length
-                    } records updated successfully`;
+                    toasterData.data['isSuccess'] = true;
+                    toasterData.data['title'] = `Record${
+                      errorCount > 1 ? 's' : ''
+                    } updated successfully`;
                     this.applyFilter(this.filterObject);
                   }
+                  this.snackBar.openFromComponent(
+                    ToasterComponent,
+                    toasterData,
+                  );
                 } else {
-                  toasterData.data['isSuccess'] = true;
-                  toasterData.data['title'] = `Record${
-                    errorCount > 1 ? 's' : ''
-                  } updated successfully`;
-                  this.applyFilter(this.filterObject);
+                  let toasterData: IToaster = {
+                    duration: 5000,
+                    horizontalPosition: 'start',
+                    verticalPosition: 'bottom',
+                    data: {},
+                  };
+                  this.snackBar.openFromComponent(ToasterComponent, {
+                    ...toasterData,
+                    data: {
+                      ...toasterData.data,
+                      isError: true,
+                      title:
+                        'Failed to archive records. Please check the status of the records.',
+                    },
+                  });
                 }
-                this.snackBar.openFromComponent(ToasterComponent, toasterData);
-              }else{
-                let toasterData: IToaster = {
-                  duration: 5000,
-                  horizontalPosition: 'start',
-                  verticalPosition: 'bottom',
-                  data: {},
-                };
-                this.snackBar.openFromComponent(ToasterComponent, {
-                  ...toasterData,
-                  data: {
-                    ...toasterData.data,
-                    isError: true,
-                    title: 'Failed to archive records. Please check the status of the records.',
-                  },
-                });
-              }
               },
               (error) => {
                 console.log('Error while updating');

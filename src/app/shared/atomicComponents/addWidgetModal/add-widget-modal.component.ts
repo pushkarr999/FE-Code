@@ -278,14 +278,13 @@ export class AddWidgetModalComponent {
 
       this.backendService.updateAPI(viewMapData).subscribe(
         (result) => {
-          let apiResponse=returnAPIStatus(result.data);
-          if(apiResponse.success){
+          let apiResponse = returnAPIStatus(result.data);
+          if (apiResponse.success) {
             this.callGetViewMaps(this.selectedWidgets);
-          }
-          else{
+          } else {
             this.showToaster(
               { isError: true },
-              result.data[apiResponse.failedIndex||0].message,
+              result.data[apiResponse.failedIndex || 0].message,
             );
           }
         },
@@ -387,9 +386,9 @@ export class AddWidgetModalComponent {
 
     this.backendService.write(data).subscribe(
       (result: any) => {
-        let apiResponse=returnAPIStatus(result.data);
-        if(apiResponse.success){
-        let isError = false;
+        let apiResponse = returnAPIStatus(result.data);
+        if (apiResponse.success) {
+          let isError = false;
 
           if (isError) {
             this.showToaster(
@@ -485,27 +484,27 @@ export class AddWidgetModalComponent {
     data.data = fieldViewsData;
     this.backendService.write(data).subscribe(
       (result: any) => {
-        let apiResponse=returnAPIStatus(result.data);
-        if(apiResponse.success){
-        result.data.forEach((fieldView: any) => {
-          this.dataToBeUpdated['fieldViews'].push(fieldView.data);
-          if (viewMapObjects[fieldView.data.fields_id]) {
-            viewMapObjects[fieldView.data.fields_id]['fieldviews_id'] =
-              fieldView.data._id;
+        let apiResponse = returnAPIStatus(result.data);
+        if (apiResponse.success) {
+          result.data.forEach((fieldView: any) => {
+            this.dataToBeUpdated['fieldViews'].push(fieldView.data);
+            if (viewMapObjects[fieldView.data.fields_id]) {
+              viewMapObjects[fieldView.data.fields_id]['fieldviews_id'] =
+                fieldView.data._id;
 
-            if (fieldToViewMapMapping[fieldView.data.fields_id])
-              viewMapObjects[fieldView.data.fields_id]['viewMapId'] =
-                fieldToViewMapMapping[fieldView.data.fields_id]._id;
-          }
-        });
+              if (fieldToViewMapMapping[fieldView.data.fields_id])
+                viewMapObjects[fieldView.data.fields_id]['viewMapId'] =
+                  fieldToViewMapMapping[fieldView.data.fields_id]._id;
+            }
+          });
 
-        this.insertWidgetsIntoViewMap(viewMapObjects);
-      }else{
-        this.showToaster(
-          { isError: true },
-          result.data[apiResponse.failedIndex||0].message,
-        );
-      }
+          this.insertWidgetsIntoViewMap(viewMapObjects);
+        } else {
+          this.showToaster(
+            { isError: true },
+            result.data[apiResponse.failedIndex || 0].message,
+          );
+        }
       },
       (error) => {
         this.showToaster(
@@ -544,20 +543,20 @@ export class AddWidgetModalComponent {
     this.backendService.updateAPI(viewMapData).subscribe(
       (result) => {
         // this.dialogRef.close();
-        let apiResponse=returnAPIStatus(result.data);
-        if(apiResponse.success){
-        this.dataToBeUpdated['resourceViewMapView'] = viewMapUpdated;
-        this.commonService.setGraphicData({
-          isLoading: false,
-          data: this.dataToBeUpdated,
-        });
-        this.showToaster({ isSuccess: true }, 'Widget added successfully!');
-      }else{
-        this.showToaster(
-          { isError: true },
-          result.data[apiResponse.failedIndex||0].message,
-        );
-      }
+        let apiResponse = returnAPIStatus(result.data);
+        if (apiResponse.success) {
+          this.dataToBeUpdated['resourceViewMapView'] = viewMapUpdated;
+          this.commonService.setGraphicData({
+            isLoading: false,
+            data: this.dataToBeUpdated,
+          });
+          this.showToaster({ isSuccess: true }, 'Widget added successfully!');
+        } else {
+          this.showToaster(
+            { isError: true },
+            result.data[apiResponse.failedIndex || 0].message,
+          );
+        }
       },
       (error) => {
         this.showToaster(

@@ -356,12 +356,12 @@ export class AddRecourceModalComponent {
       },
       (error: any) => {
         //!commenting this as even if search fails it was closing the dialog
-        console.log('!! error from read ',error);
+        console.log('!! error from read ', error);
         // this.dialogRef.close();
 
         this.dataSource = [];
 
-        this.isLoading=false;
+        this.isLoading = false;
       },
     );
   }

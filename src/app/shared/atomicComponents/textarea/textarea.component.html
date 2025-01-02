@@ -77,7 +77,15 @@
   </div>
   <mat-form-field
     class="textAreaFormField"
-    [ngStyle]="{cursor: element.canEdit ||element['1240'].canEdit|| !isEditable() || element.edit?.isEditable ? 'text':'not-allowed'}"
+    [ngStyle]="{
+      cursor:
+        element.canEdit ||
+        element['1240'].canEdit ||
+        !isEditable() ||
+        element.edit?.isEditable
+          ? 'text'
+          : 'not-allowed',
+    }"
     [ngClass]="
       element['1240'].valRepresentation == 28 &&
       (!magicModeEnabled || element.canEdit)
@@ -144,7 +152,7 @@
     >
   </mat-form-field>
   <mat-icon
-    [ngClass]="element.canEdit? 'textAreaIcon':'textAreaIconDisabled'"
+    [ngClass]="element.canEdit ? 'textAreaIcon' : 'textAreaIconDisabled'"
     *ngIf="
       element['1240'].valRepresentation == 28 &&
       element &&

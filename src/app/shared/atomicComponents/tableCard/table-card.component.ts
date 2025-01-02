@@ -576,106 +576,113 @@ export class TableCardComponent {
 
     this.backendService.updateAPI(apiData).subscribe(
       (result) => {
-        let apiResponse=returnAPIStatus(result.data);
-        if(apiResponse.success){
-        let data: any = [];
-        let keys = Object.keys(this.gridstackPolicy['body']);
-        let tableData = this.gridstackPolicy['body'][keys[0]].fValue;
-        let insertObj: any = {};
-        let columnKeys = Object.keys(
-          this.gridstackPolicy['body'][keys[0]].childs,
-        );
+        let apiResponse = returnAPIStatus(result.data);
+        if (apiResponse.success) {
+          let data: any = [];
+          let keys = Object.keys(this.gridstackPolicy['body']);
+          let tableData = this.gridstackPolicy['body'][keys[0]].fValue;
+          let insertObj: any = {};
+          let columnKeys = Object.keys(
+            this.gridstackPolicy['body'][keys[0]].childs,
+          );
 
-        columnKeys.forEach((fieldId: string) => {
-          let valueType =
-            this.gridstackPolicy['body'][keys[0]].childs[fieldId].valueType;
-          let nullValue = EMPTY_VALUES_PER_VALUETYPE[valueType];
-          insertObj[this.gridstackPolicy['body'][keys[0]].childs[fieldId].key] =
-            nullValue;
-        });
+          columnKeys.forEach((fieldId: string) => {
+            let valueType =
+              this.gridstackPolicy['body'][keys[0]].childs[fieldId].valueType;
+            let nullValue = EMPTY_VALUES_PER_VALUETYPE[valueType];
+            insertObj[
+              this.gridstackPolicy['body'][keys[0]].childs[fieldId].key
+            ] = nullValue;
+          });
 
-        let resultData =
-          result.data[0].data[this.gridstackPolicy['body'][keys[0]].key];
+          let resultData =
+            result.data[0].data[this.gridstackPolicy['body'][keys[0]].key];
 
-        const max = resultData.reduce(
-          (prev: any, current: any) =>
-            prev.idx > current.idx ? prev : current,
-          0,
-        );
+          const max = resultData.reduce(
+            (prev: any, current: any) =>
+              prev.idx > current.idx ? prev : current,
+            0,
+          );
 
-        insertObj['idx'] = max.idx;
+          insertObj['idx'] = max.idx;
 
-        if (tableData != null && tableData.length > 0) {
-          tableData.splice(0, 0, insertObj);
-        } else {
-          tableData = [insertObj];
-        }
-        if (tableData.length > this.resourcePerPage) {
-          tableData.pop();
-        }
-
-        //add 1 to paginator
-        let headerKeys = Object.keys(this.gridstackPolicy['header']);
-        let paginatorValue;
-        headerKeys.forEach((headerKey: string) => {
-          //add one to paginator
-          if (this.gridstackPolicy['header'][headerKey].fType == 20) {
-            if (this.gridstackPolicy['header'][headerKey].fValue != undefined) {
-              this.gridstackPolicy['header'][headerKey].fValue += 1;
-              paginatorValue = this.gridstackPolicy['header'][headerKey].fValue;
-            } else {
-              this.gridstackPolicy['header'][headerKey].fValue = 1;
-              paginatorValue = 1;
-            }
-            data[this.gridstackPolicy['header'][headerKey].key] =
-              paginatorValue;
+          if (tableData != null && tableData.length > 0) {
+            tableData.splice(0, 0, insertObj);
+          } else {
+            tableData = [insertObj];
           }
-        });
+          if (tableData.length > this.resourcePerPage) {
+            tableData.pop();
+          }
 
-        data[this.gridstackPolicy['body'][keys[0]].key] = tableData;
-        this.tablefValue = structuredClone(tableData);
-        console.log('This is the data now', data);
-        makeGridsterPolicy(
-          this.gridstackPolicy['header'],
-          this.fields,
-          this.fieldView,
-          data,
-          150, //pass deviceCount here
-          this.resourcePerPage, //pass items per page hardcode 50
-          this.activePage, //always first page is 1 while init
-          this.commonService,
-          'list',
-          {},
-        );
-        // this.element.fValue = result.data[0].data[this.element.key || ''];
-        makeGridsterPolicy(
-          this.gridstackPolicy['body'],
-          this.fields,
-          this.fieldView,
-          data,
-          150, //pass deviceCount here
-          this.resourcePerPage, //pass items per page hardcode 50
-          this.activePage, //always first page is 1 while init
-          this.commonService,
-          'list',
-          {},
-        );
-        addAffectee(this.commonService, this.gridstackPolicy);
+          //add 1 to paginator
+          let headerKeys = Object.keys(this.gridstackPolicy['header']);
+          let paginatorValue;
+          headerKeys.forEach((headerKey: string) => {
+            //add one to paginator
+            if (this.gridstackPolicy['header'][headerKey].fType == 20) {
+              if (
+                this.gridstackPolicy['header'][headerKey].fValue != undefined
+              ) {
+                this.gridstackPolicy['header'][headerKey].fValue += 1;
+                paginatorValue =
+                  this.gridstackPolicy['header'][headerKey].fValue;
+              } else {
+                this.gridstackPolicy['header'][headerKey].fValue = 1;
+                paginatorValue = 1;
+              }
+              data[this.gridstackPolicy['header'][headerKey].key] =
+                paginatorValue;
+            }
+          });
 
-        this.snackBar.openFromComponent(
-          ToasterComponent,
-          showAPIStatus(
-            result.data || [{ isSuccess: true }],
-            result.message,
-            'Update',
-          ),
-        );
-      }else{
-        this.snackBar.openFromComponent(
-          ToasterComponent,
-          showAPIStatus([], result.data[apiResponse.failedIndex||0].message),
-        );
-      }
+          data[this.gridstackPolicy['body'][keys[0]].key] = tableData;
+          this.tablefValue = structuredClone(tableData);
+          console.log('This is the data now', data);
+          makeGridsterPolicy(
+            this.gridstackPolicy['header'],
+            this.fields,
+            this.fieldView,
+            data,
+            150, //pass deviceCount here
+            this.resourcePerPage, //pass items per page hardcode 50
+            this.activePage, //always first page is 1 while init
+            this.commonService,
+            'list',
+            {},
+          );
+          // this.element.fValue = result.data[0].data[this.element.key || ''];
+          makeGridsterPolicy(
+            this.gridstackPolicy['body'],
+            this.fields,
+            this.fieldView,
+            data,
+            150, //pass deviceCount here
+            this.resourcePerPage, //pass items per page hardcode 50
+            this.activePage, //always first page is 1 while init
+            this.commonService,
+            'list',
+            {},
+          );
+          addAffectee(this.commonService, this.gridstackPolicy);
+
+          this.snackBar.openFromComponent(
+            ToasterComponent,
+            showAPIStatus(
+              result.data || [{ isSuccess: true }],
+              result.message,
+              'Update',
+            ),
+          );
+        } else {
+          this.snackBar.openFromComponent(
+            ToasterComponent,
+            showAPIStatus(
+              [],
+              result.data[apiResponse.failedIndex || 0].message,
+            ),
+          );
+        }
       },
       (error: any) => {
         this.snackBar.openFromComponent(
@@ -764,100 +771,100 @@ export class TableCardComponent {
 
           this.backendService.updateAPI(data).subscribe(
             (result: any) => {
-              let apiResponse=returnAPIStatus(result.data);
-              if(apiResponse.success){
-              // this.commonService.changePage(0);
+              let apiResponse = returnAPIStatus(result.data);
+              if (apiResponse.success) {
+                // this.commonService.changePage(0);
 
-              //give response to table again
-              let data: any = [];
-              let keys = Object.keys(this.gridstackPolicy['body']);
-              let response = result.data[0].data[this.element.key || ''];
-              let responseLength = response.length;
-              let oldData = this.gridstackPolicy['body'][keys[0]].fValue;
+                //give response to table again
+                let data: any = [];
+                let keys = Object.keys(this.gridstackPolicy['body']);
+                let response = result.data[0].data[this.element.key || ''];
+                let responseLength = response.length;
+                let oldData = this.gridstackPolicy['body'][keys[0]].fValue;
 
-              let newData = response.filter((item: any) =>
-                newIds.includes(item._id),
-              );
+                let newData = response.filter((item: any) =>
+                  newIds.includes(item._id),
+                );
 
-              let finalData = newData.concat(oldData);
+                let finalData = newData.concat(oldData);
 
-              if (finalData.length > this.resourcePerPage) {
-                while (finalData.length > this.resourcePerPage) {
-                  finalData.pop();
-                }
-              }
-
-              data[this.gridstackPolicy['body'][keys[0]].key] = finalData;
-              console.log('This is the data now', data);
-
-              //add 1 to paginator
-              let headerKeys = Object.keys(this.gridstackPolicy['header']);
-              let paginatorValue;
-              headerKeys.forEach((headerKey: string) => {
-                //add one to paginator
-                if (this.gridstackPolicy['header'][headerKey].fType == 20) {
-                  if (
-                    this.gridstackPolicy['header'][headerKey].fValue !=
-                    undefined
-                  ) {
-                    paginatorValue = responseLength;
-                  } else {
-                    paginatorValue = responseLength;
+                if (finalData.length > this.resourcePerPage) {
+                  while (finalData.length > this.resourcePerPage) {
+                    finalData.pop();
                   }
-                  data[this.gridstackPolicy['header'][headerKey].key] =
-                    paginatorValue;
                 }
-              });
 
-              console.log('This is the data now', data);
-              makeGridsterPolicy(
-                this.gridstackPolicy['header'],
-                this.fields,
-                this.fieldView,
-                data,
-                150, //pass deviceCount here
-                this.resourcePerPage, //pass items per page hardcode 50
-                this.activePage, //always first page is 1 while init
-                this.commonService,
-                'list',
-                {},
-              );
-              // this.element.fValue = result.data[0].data[this.element.key || ''];
-              makeGridsterPolicy(
-                this.gridstackPolicy['body'],
-                this.fields,
-                this.fieldView,
-                data,
-                150, //pass deviceCount here
-                this.resourcePerPage, //pass items per page hardcode 50
-                this.activePage, //always first page is 1 while init
-                this.commonService,
-                'list',
-                {},
-              );
-              addAffectee(this.commonService, this.gridstackPolicy);
-              // this.getViewData(this.readAPIData.query, this.readAPIData.projection,
-              //     this.readAPIData.fieldviews_id, this.readAPIData.skip, this.readAPIData.limit,
-              //     this.readAPIData.sort);
+                data[this.gridstackPolicy['body'][keys[0]].key] = finalData;
+                console.log('This is the data now', data);
 
-              this.snackBar.openFromComponent(
-                ToasterComponent,
-                showAPIStatus(
-                  result.data || [{ isSuccess: true }],
-                  result.message,
-                  'Update',
-                ),
-              );
-            }else{
-              this.snackBar.openFromComponent(
-                ToasterComponent,
-                showAPIStatus(
-                  [],
-                  result.data[apiResponse.failedIndex||0].message,
-                  'Error',
-                ),
-              );
-            }
+                //add 1 to paginator
+                let headerKeys = Object.keys(this.gridstackPolicy['header']);
+                let paginatorValue;
+                headerKeys.forEach((headerKey: string) => {
+                  //add one to paginator
+                  if (this.gridstackPolicy['header'][headerKey].fType == 20) {
+                    if (
+                      this.gridstackPolicy['header'][headerKey].fValue !=
+                      undefined
+                    ) {
+                      paginatorValue = responseLength;
+                    } else {
+                      paginatorValue = responseLength;
+                    }
+                    data[this.gridstackPolicy['header'][headerKey].key] =
+                      paginatorValue;
+                  }
+                });
+
+                console.log('This is the data now', data);
+                makeGridsterPolicy(
+                  this.gridstackPolicy['header'],
+                  this.fields,
+                  this.fieldView,
+                  data,
+                  150, //pass deviceCount here
+                  this.resourcePerPage, //pass items per page hardcode 50
+                  this.activePage, //always first page is 1 while init
+                  this.commonService,
+                  'list',
+                  {},
+                );
+                // this.element.fValue = result.data[0].data[this.element.key || ''];
+                makeGridsterPolicy(
+                  this.gridstackPolicy['body'],
+                  this.fields,
+                  this.fieldView,
+                  data,
+                  150, //pass deviceCount here
+                  this.resourcePerPage, //pass items per page hardcode 50
+                  this.activePage, //always first page is 1 while init
+                  this.commonService,
+                  'list',
+                  {},
+                );
+                addAffectee(this.commonService, this.gridstackPolicy);
+                // this.getViewData(this.readAPIData.query, this.readAPIData.projection,
+                //     this.readAPIData.fieldviews_id, this.readAPIData.skip, this.readAPIData.limit,
+                //     this.readAPIData.sort);
+
+                this.snackBar.openFromComponent(
+                  ToasterComponent,
+                  showAPIStatus(
+                    result.data || [{ isSuccess: true }],
+                    result.message,
+                    'Update',
+                  ),
+                );
+              } else {
+                this.snackBar.openFromComponent(
+                  ToasterComponent,
+                  showAPIStatus(
+                    [],
+                    result.data[apiResponse.failedIndex || 0].message,
+                    'Error',
+                  ),
+                );
+              }
             },
             (err) => {
               this.snackBar.openFromComponent(
@@ -978,84 +985,87 @@ export class TableCardComponent {
           this.tableCardLoading = true;
           this.backendService.updateAPI(data).subscribe(
             (result: any) => {
-              let apiResponse=returnAPIStatus(result.data);
-              if(apiResponse.success){
-              //call READ api again
-              let existingFValue = this.element.fValue;
+              let apiResponse = returnAPIStatus(result.data);
+              if (apiResponse.success) {
+                //call READ api again
+                let existingFValue = this.element.fValue;
 
-              if (result.data && result.data.length > 0) {
-                for (let resultData of result.data) {
-                  console.log('This is data', resultData);
+                if (result.data && result.data.length > 0) {
+                  for (let resultData of result.data) {
+                    console.log('This is data', resultData);
 
-                  const findIndex = existingFValue.findIndex(
-                    (value: any) => value._id == resultData.data._id,
-                  );
+                    const findIndex = existingFValue.findIndex(
+                      (value: any) => value._id == resultData.data._id,
+                    );
 
-                  findIndex !== -1 && existingFValue.splice(findIndex, 1);
+                    findIndex !== -1 && existingFValue.splice(findIndex, 1);
+                  }
                 }
+                this.element.fValue = existingFValue;
+
+                this.getViewData(
+                  this.readAPIData.query,
+                  this.readAPIData.projection,
+                  this.readAPIData.fieldviews_id,
+                  this.readAPIData.skip,
+                  this.readAPIData.limit,
+                  this.readAPIData.sort,
+                );
+
+                //give response to table again
+                // let data: any = [];
+                // let keys = Object.keys(this.gridstackPolicy['body']);
+                // let existingfValue = this.gridstackPolicy['body'][keys[0]].fValue;
+
+                // console.log('This is existing fValue', existingfValue);
+
+                // if (result.data && result.data.length > 0) {
+                //   for (let resultData of result.data) {
+                //     console.log('This is data', resultData);
+
+                //     const findIndex = existingfValue.findIndex(
+                //       (value: any) => value._id == resultData.data._id
+                //     );
+
+                //     findIndex !== -1 && existingfValue.splice(findIndex, 1);
+                //   }
+                // }
+                // data[this.gridstackPolicy['body'][keys[0]].key] = existingfValue;
+                // console.log('this is the data now', data);
+
+                // makeGridsterPolicy(
+                //   this.gridstackPolicy['body'],
+                //   this.fields,
+                //   this.fieldView,
+                //   data,
+                //   150, //pass deviceCount here
+                //   this.resourcePerPage, //pass items per page hardcode 50
+                //   this.activePage, //always first page is 1 while init
+                //   this.commonService,
+                //   'list',
+                //   {}
+                // );
+                // addAffectee(this.commonService, this.gridstackPolicy);
+
+                this.snackBar.openFromComponent(
+                  ToasterComponent,
+                  showAPIStatus(
+                    result.data || [{ isSuccess: true }],
+                    result.message,
+                    'Update',
+                  ),
+                );
+              } else {
+                this.tableCardLoading = false;
+                this.snackBar.openFromComponent(
+                  ToasterComponent,
+                  showAPIStatus(
+                    [],
+                    result.data[apiResponse.failedIndex || 0].message,
+                  ),
+                );
+                // console.log('search error: ', err);
               }
-              this.element.fValue = existingFValue;
-
-              this.getViewData(
-                this.readAPIData.query,
-                this.readAPIData.projection,
-                this.readAPIData.fieldviews_id,
-                this.readAPIData.skip,
-                this.readAPIData.limit,
-                this.readAPIData.sort,
-              );
-
-              //give response to table again
-              // let data: any = [];
-              // let keys = Object.keys(this.gridstackPolicy['body']);
-              // let existingfValue = this.gridstackPolicy['body'][keys[0]].fValue;
-
-              // console.log('This is existing fValue', existingfValue);
-
-              // if (result.data && result.data.length > 0) {
-              //   for (let resultData of result.data) {
-              //     console.log('This is data', resultData);
-
-              //     const findIndex = existingfValue.findIndex(
-              //       (value: any) => value._id == resultData.data._id
-              //     );
-
-              //     findIndex !== -1 && existingfValue.splice(findIndex, 1);
-              //   }
-              // }
-              // data[this.gridstackPolicy['body'][keys[0]].key] = existingfValue;
-              // console.log('this is the data now', data);
-
-              // makeGridsterPolicy(
-              //   this.gridstackPolicy['body'],
-              //   this.fields,
-              //   this.fieldView,
-              //   data,
-              //   150, //pass deviceCount here
-              //   this.resourcePerPage, //pass items per page hardcode 50
-              //   this.activePage, //always first page is 1 while init
-              //   this.commonService,
-              //   'list',
-              //   {}
-              // );
-              // addAffectee(this.commonService, this.gridstackPolicy);
-
-              this.snackBar.openFromComponent(
-                ToasterComponent,
-                showAPIStatus(
-                  result.data || [{ isSuccess: true }],
-                  result.message,
-                  'Update',
-                ),
-              );
-            }else{
-              this.tableCardLoading = false;
-              this.snackBar.openFromComponent(
-                ToasterComponent,
-                showAPIStatus([], result.data[apiResponse.failedIndex||0].message),
-              );
-              // console.log('search error: ', err);
-            }
             },
             (err) => {
               this.tableCardLoading = false;
@@ -1154,54 +1164,55 @@ export class TableCardComponent {
           this.tableCardLoading = true;
           this.backendService.updateAPI(data).subscribe(
             (result: any) => {
-              let apiResponse=returnAPIStatus(result.data);
+              let apiResponse = returnAPIStatus(result.data);
               if (apiResponse.success) {
-              // this.commonService.changePage(0);
+                // this.commonService.changePage(0);
 
-              //give response to table again
-              // let data: any = [];
-              // let keys = Object.keys(this.gridstackPolicy['body']);
-              // data[this.gridstackPolicy['body'][keys[0]].key] =
-              //   result.data[0].data[this.element.key || ''];
-              // console.log('This is the data now', data);
-              // // this.element.fValue = result.data[0].data[this.element.key || ''];
-              // makeGridsterPolicy(
-              //   this.gridstackPolicy['body'],
-              //   this.fields,
-              //   this.fieldView,
-              //   data,
-              //   150, //pass deviceCount here
-              //   this.resourcePerPage, //pass items per page hardcode 50
-              //   this.activePage, //always first page is 1 while init
-              //   this.commonService,
-              //   'list',
-              //   {}
-              // );
-              // addAffectee(this.commonService, this.gridstackPolicy);
-              //call READ api again
-              this.element.fValue = result.data[0].data[this.element.key || ''];
-              this.getViewData(
-                this.readAPIData.query,
-                this.readAPIData.projection,
-                this.readAPIData.fieldviews_id,
-                this.readAPIData.skip,
-                this.readAPIData.limit,
-                this.readAPIData.sort,
-              );
-              this.snackBar.openFromComponent(
-                ToasterComponent,
-                showAPIStatus(
-                  result.data || [{ isSuccess: true }],
-                  result.message,
-                  'Update',
-                ),
-              );}
-              else{
+                //give response to table again
+                // let data: any = [];
+                // let keys = Object.keys(this.gridstackPolicy['body']);
+                // data[this.gridstackPolicy['body'][keys[0]].key] =
+                //   result.data[0].data[this.element.key || ''];
+                // console.log('This is the data now', data);
+                // // this.element.fValue = result.data[0].data[this.element.key || ''];
+                // makeGridsterPolicy(
+                //   this.gridstackPolicy['body'],
+                //   this.fields,
+                //   this.fieldView,
+                //   data,
+                //   150, //pass deviceCount here
+                //   this.resourcePerPage, //pass items per page hardcode 50
+                //   this.activePage, //always first page is 1 while init
+                //   this.commonService,
+                //   'list',
+                //   {}
+                // );
+                // addAffectee(this.commonService, this.gridstackPolicy);
+                //call READ api again
+                this.element.fValue =
+                  result.data[0].data[this.element.key || ''];
+                this.getViewData(
+                  this.readAPIData.query,
+                  this.readAPIData.projection,
+                  this.readAPIData.fieldviews_id,
+                  this.readAPIData.skip,
+                  this.readAPIData.limit,
+                  this.readAPIData.sort,
+                );
+                this.snackBar.openFromComponent(
+                  ToasterComponent,
+                  showAPIStatus(
+                    result.data || [{ isSuccess: true }],
+                    result.message,
+                    'Update',
+                  ),
+                );
+              } else {
                 this.snackBar.openFromComponent(
                   ToasterComponent,
                   showAPIStatus(
                     [],
-                    result.data[apiResponse.failedIndex||0].message,
+                    result.data[apiResponse.failedIndex || 0].message,
                     'Update',
                   ),
                 );
@@ -1419,39 +1430,38 @@ export class TableCardComponent {
             this.tableCardLoading = true;
             this.backendService.updateAPI(data).subscribe(
               (result: any) => {
-                let apiResponse=returnAPIStatus(result.data);
-                if(apiResponse.success){
-                //call READ api again
-                this.element.fValue =
-                  result.data[0].data[this.element.key || ''];
-                this.getViewData(
-                  this.readAPIData.query,
-                  this.readAPIData.projection,
-                  this.readAPIData.fieldviews_id,
-                  this.readAPIData.skip,
-                  this.readAPIData.limit,
-                  this.readAPIData.sort,
-                );
-                this.snackBar.openFromComponent(
-                  ToasterComponent,
-                  showAPIStatus(
-                    result.data || [{ isSuccess: true }],
-                    result.message,
-                    'Update',
-                  ),
-                );
-              }
-              else{
-                this.tableCardLoading = false;
-                this.snackBar.openFromComponent(
-                  ToasterComponent,
-                  showAPIStatus(
-                   [],
-                    result.data[apiResponse.failedIndex||0].message,
-                    'Update',
-                  ),
-                );
-              }
+                let apiResponse = returnAPIStatus(result.data);
+                if (apiResponse.success) {
+                  //call READ api again
+                  this.element.fValue =
+                    result.data[0].data[this.element.key || ''];
+                  this.getViewData(
+                    this.readAPIData.query,
+                    this.readAPIData.projection,
+                    this.readAPIData.fieldviews_id,
+                    this.readAPIData.skip,
+                    this.readAPIData.limit,
+                    this.readAPIData.sort,
+                  );
+                  this.snackBar.openFromComponent(
+                    ToasterComponent,
+                    showAPIStatus(
+                      result.data || [{ isSuccess: true }],
+                      result.message,
+                      'Update',
+                    ),
+                  );
+                } else {
+                  this.tableCardLoading = false;
+                  this.snackBar.openFromComponent(
+                    ToasterComponent,
+                    showAPIStatus(
+                      [],
+                      result.data[apiResponse.failedIndex || 0].message,
+                      'Update',
+                    ),
+                  );
+                }
               },
               (err) => {
                 this.tableCardLoading = false;
@@ -1972,57 +1982,59 @@ export class TableCardComponent {
     this.tableCardLoading = true;
     this.backendService.updateAPI(data).subscribe(
       (result) => {
-        let apiResponse=returnAPIStatus(result.data);
-        if(apiResponse.success){
-        let keys = Object.keys(this.gridstackPolicy['body']);
+        let apiResponse = returnAPIStatus(result.data);
+        if (apiResponse.success) {
+          let keys = Object.keys(this.gridstackPolicy['body']);
 
-        //re-assign values to tables
-        if (keys.length > 0) {
-          let value = this.gridstackPolicy['body'][keys[0]].fValue;
-          let resultData =
-            result.data[0].data[this.gridstackPolicy['body'][keys[0]].key];
+          //re-assign values to tables
+          if (keys.length > 0) {
+            let value = this.gridstackPolicy['body'][keys[0]].fValue;
+            let resultData =
+              result.data[0].data[this.gridstackPolicy['body'][keys[0]].key];
 
-          // Convert array to map using idx as key
-          const map: { [key: number]: any } = resultData.reduce(
-            (acc: any, item: any) => {
-              acc[item.idx] = item; // Using idx as the key
-              return acc;
-            },
-            {},
+            // Convert array to map using idx as key
+            const map: { [key: number]: any } = resultData.reduce(
+              (acc: any, item: any) => {
+                acc[item.idx] = item; // Using idx as the key
+                return acc;
+              },
+              {},
+            );
+
+            value.forEach((val: any) => {
+              if (map[val.idx]) {
+                let valueKeys = Object.keys(map[val.idx]);
+                valueKeys.forEach((key: string) => {
+                  if (val[key] != undefined) {
+                    val[key] = map[val.idx][key];
+                  }
+                });
+              }
+            });
+
+            this.tablefValue = structuredClone(value);
+          }
+
+          this.tableCardLoading = false;
+
+          this.snackBar.openFromComponent(
+            ToasterComponent,
+            showAPIStatus(
+              result.data || [{ isSuccess: true }],
+              result.message,
+              'Update',
+            ),
           );
-
-          value.forEach((val: any) => {
-            if (map[val.idx]) {
-              let valueKeys = Object.keys(map[val.idx]);
-              valueKeys.forEach((key: string) => {
-                if (val[key] != undefined) {
-                  val[key] = map[val.idx][key];
-                }
-              });
-            }
-          });
-
-          this.tablefValue = structuredClone(value);
+        } else {
+          this.tableCardLoading = false;
+          this.snackBar.openFromComponent(
+            ToasterComponent,
+            showAPIStatus(
+              [],
+              result.data[apiResponse.failedIndex || 0].message,
+            ),
+          );
         }
-
-        this.tableCardLoading = false;
-
-        this.snackBar.openFromComponent(
-          ToasterComponent,
-          showAPIStatus(
-            result.data || [{ isSuccess: true }],
-            result.message,
-            'Update',
-          ),
-        );
-      }
-      else{
-        this.tableCardLoading = false;
-        this.snackBar.openFromComponent(
-          ToasterComponent,
-          showAPIStatus([], result.data[apiResponse.failedIndex||0].message),
-        );
-      }
       },
       (error: any) => {
         this.tableCardLoading = false;

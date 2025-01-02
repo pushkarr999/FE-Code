@@ -80,7 +80,9 @@
             element.visibility !== VISIBILITY_ENUM['VALUE'])),
     }"
     class="textBox small"
-    [ngStyle]="{cursor: element.canEdit || !isEditable()? 'text':'not-allowed'}"
+    [ngStyle]="{
+      cursor: element.canEdit || !isEditable() ? 'text' : 'not-allowed',
+    }"
     appearance="outline"
     *ngIf="
       element &&
@@ -115,7 +117,9 @@
       (input)="inputChanges($event)"
       [(ngModel)]="element.fValue"
       matInput
-      [ngStyle]="{cursor: element.canEdit || isEditable()? 'text':'not-allowed'}"
+      [ngStyle]="{
+        cursor: element.canEdit || isEditable() ? 'text' : 'not-allowed',
+      }"
       [disabled]="
         !element.canEdit || (magicModeEnabled && !inMagicModal) || isEditable()
       "

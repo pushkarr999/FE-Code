@@ -2036,29 +2036,31 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
         this.commonService.setMagicModeLoaderListener(true);
         this.backendService.updateAPI(viewMapData).subscribe(
           (result) => {
-            let apiResponse=returnAPIStatus(result.data);
-            if(apiResponse.success){
-            this.snackBar.openFromComponent(
-              ToasterComponent,
-              showAPIStatus(
-                result.data || [{ isSuccess: true }],
-                result.message || result.body?.message,
-              ),
-            );
-            //updating viewmap with new data and calling setCompleteViewMap
-            Object.keys(data).forEach((key) => {
-              this.completeViewMap[key] = data[key];
-            });
-            this.commonService.setCompleteViewMap(this.completeViewMap);
-            this.commonService.changePage(0);
-          }
-          else{
-            this.commonService.setMagicModeLoaderListener(false)
-            this.snackBar.openFromComponent(
-              ToasterComponent,
-              showAPIStatus([], result.data[apiResponse.failedIndex||0].message),
-            );
-          }
+            let apiResponse = returnAPIStatus(result.data);
+            if (apiResponse.success) {
+              this.snackBar.openFromComponent(
+                ToasterComponent,
+                showAPIStatus(
+                  result.data || [{ isSuccess: true }],
+                  result.message || result.body?.message,
+                ),
+              );
+              //updating viewmap with new data and calling setCompleteViewMap
+              Object.keys(data).forEach((key) => {
+                this.completeViewMap[key] = data[key];
+              });
+              this.commonService.setCompleteViewMap(this.completeViewMap);
+              this.commonService.changePage(0);
+            } else {
+              this.commonService.setMagicModeLoaderListener(false);
+              this.snackBar.openFromComponent(
+                ToasterComponent,
+                showAPIStatus(
+                  [],
+                  result.data[apiResponse.failedIndex || 0].message,
+                ),
+              );
+            }
           },
           (error) => {
             this.commonService.setMagicModeLoaderListener(false);
@@ -2144,27 +2146,30 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
     this.commonService.setMagicModeLoaderListener(true);
     this.backendService.updateAPI(fieldViewData).subscribe(
       (fieldResult: any) => {
-        let apiResponse=returnAPIStatus(fieldResult.data);
-        if(apiResponse.success){
-        if (isNotPresent(this.selectedElement.isTable))
-          this.commonService.changePage(0);
+        let apiResponse = returnAPIStatus(fieldResult.data);
+        if (apiResponse.success) {
+          if (isNotPresent(this.selectedElement.isTable))
+            this.commonService.changePage(0);
 
-        this.autoResizeTable(this.selectedElement.fieldviews_id || '');
-        // this.notifyMain();
-        this.snackBar.openFromComponent(
-          ToasterComponent,
-          showAPIStatus(
-            fieldResult.data || [{ isSuccess: true }],
-            fieldResult.message || fieldResult.body.message,
-          ),
-        );
-      }else{
-        this.commonService.setMagicModeLoaderListener(false)
-        this.snackBar.openFromComponent(
-          ToasterComponent,
-          showAPIStatus([], fieldResult.data[apiResponse.failedIndex||0].message),
-        );
-      }
+          this.autoResizeTable(this.selectedElement.fieldviews_id || '');
+          // this.notifyMain();
+          this.snackBar.openFromComponent(
+            ToasterComponent,
+            showAPIStatus(
+              fieldResult.data || [{ isSuccess: true }],
+              fieldResult.message || fieldResult.body.message,
+            ),
+          );
+        } else {
+          this.commonService.setMagicModeLoaderListener(false);
+          this.snackBar.openFromComponent(
+            ToasterComponent,
+            showAPIStatus(
+              [],
+              fieldResult.data[apiResponse.failedIndex || 0].message,
+            ),
+          );
+        }
       },
       (error: any) => {
         this.commonService.setMagicModeLoaderListener(false);
@@ -2318,30 +2323,22 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
       this.commonService.setMagicModeLoaderListener(true);
       this.backendService.updateAPI(fieldData).subscribe(
         (fieldResult: any) => {
-          let apiResponse=returnAPIStatus(fieldResult.data);
-          if(apiResponse.success){
-          if (
-            fields.key &&
-            fields.key != undefined &&
-            fields.key != null &&
-            fields.key != this.selectedElement.key
-          ) {
-            this.selectedElement.key = fields.key; //Add this, needed for setting new key for selected element after updating
-            let currentViewMap = this.findViewMapbyFieldId(
-              this.ViewMapArray,
-              this.updateFieldId,
-            );
+          let apiResponse = returnAPIStatus(fieldResult.data);
+          if (apiResponse.success) {
+            if (
+              fields.key &&
+              fields.key != undefined &&
+              fields.key != null &&
+              fields.key != this.selectedElement.key
+            ) {
+              this.selectedElement.key = fields.key; //Add this, needed for setting new key for selected element after updating
+              let currentViewMap = this.findViewMapbyFieldId(
+                this.ViewMapArray,
+                this.updateFieldId,
+              );
 
-            let shouldStop = updateKeyInViewMap(
-              currentViewMap.view['body'],
-              this.selectedElement._id,
-              this.selectedElement.fieldviews_id,
-              fields.key,
-            );
-
-            if (!shouldStop) {
-              shouldStop = updateKeyInViewMap(
-                currentViewMap.view['header'],
+              let shouldStop = updateKeyInViewMap(
+                currentViewMap.view['body'],
                 this.selectedElement._id,
                 this.selectedElement.fieldviews_id,
                 fields.key,
@@ -2349,81 +2346,95 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
 
               if (!shouldStop) {
                 shouldStop = updateKeyInViewMap(
-                  currentViewMap.view['footer'],
+                  currentViewMap.view['header'],
                   this.selectedElement._id,
                   this.selectedElement.fieldviews_id,
                   fields.key,
                 );
+
+                if (!shouldStop) {
+                  shouldStop = updateKeyInViewMap(
+                    currentViewMap.view['footer'],
+                    this.selectedElement._id,
+                    this.selectedElement.fieldviews_id,
+                    fields.key,
+                  );
+                }
               }
+              const userCredentials = this.commonService.getUserCredentials();
+              let data = {
+                // _id: this.completeViewMap._id,
+                _id: currentViewMap?._id,
+                view: currentViewMap.view,
+              };
+              const viewMapData = {
+                orgs_id: userCredentials.orgId,
+                // departments_id: '00000001',
+                users_id: userCredentials.userId,
+                roles_id: userCredentials.roleId,
+                data: [data],
+                action: 1,
+                collection: 'viewmaps',
+                // "viewMapId": "00000001",
+                // query: [['_id', 'in', [this.completeViewMap._id]]],
+              };
+              this.commonService.setMagicModeLoaderListener(true);
+              this.backendService.updateAPI(viewMapData).subscribe(
+                (result) => {
+                  let apiResponseInternal = returnAPIStatus(result.data);
+                  if (apiResponseInternal.success) {
+                    this.commonService.setCompleteViewMap(result.data[0].data);
+                    this.snackBar.openFromComponent(
+                      ToasterComponent,
+                      showAPIStatus(
+                        result.data || [{ isSuccess: true }],
+                        result.message || result.body.message,
+                      ),
+                    );
+                    this.fieldsTabProperties[1].canEdit = false;
+                    this.commonService.changePage(0);
+                    this.commonService.setUpdate(this.completeViewMap.view);
+                  } else {
+                    this.snackBar.openFromComponent(
+                      ToasterComponent,
+                      showAPIStatus(
+                        [],
+                        fieldResult.data[apiResponseInternal.failedIndex || 0]
+                          .message,
+                      ),
+                    );
+                    this.commonService.setMagicModeLoaderListener(false);
+                  }
+                },
+                (error) => {
+                  this.commonService.setMagicModeLoaderListener(false);
+                  this.snackBar.openFromComponent(
+                    ToasterComponent,
+                    showAPIStatus([], error.error.message),
+                  );
+                },
+              );
+            } else {
+              this.commonService.setUpdate(this.completeViewMap.view);
+              this.snackBar.openFromComponent(
+                ToasterComponent,
+                showAPIStatus(
+                  fieldResult.data || [{ isSuccess: true }],
+                  fieldResult.message || fieldResult.body.message,
+                ),
+              );
+              this.commonService.changePage(0);
             }
-            const userCredentials = this.commonService.getUserCredentials();
-            let data = {
-              // _id: this.completeViewMap._id,
-              _id: currentViewMap?._id,
-              view: currentViewMap.view,
-            };
-            const viewMapData = {
-              orgs_id: userCredentials.orgId,
-              // departments_id: '00000001',
-              users_id: userCredentials.userId,
-              roles_id: userCredentials.roleId,
-              data: [data],
-              action: 1,
-              collection: 'viewmaps',
-              // "viewMapId": "00000001",
-              // query: [['_id', 'in', [this.completeViewMap._id]]],
-            };
-            this.commonService.setMagicModeLoaderListener(true);
-            this.backendService.updateAPI(viewMapData).subscribe(
-              (result) => {
-                let apiResponseInternal=returnAPIStatus(result.data);
-                if(apiResponseInternal.success){
-                this.commonService.setCompleteViewMap(result.data[0].data);
-                this.snackBar.openFromComponent(
-                  ToasterComponent,
-                  showAPIStatus(
-                    result.data || [{ isSuccess: true }],
-                    result.message || result.body.message,
-                  ),
-                );
-                this.fieldsTabProperties[1].canEdit = false;
-                this.commonService.changePage(0);
-                this.commonService.setUpdate(this.completeViewMap.view);
-              }
-              else{
-                this.snackBar.openFromComponent(
-                  ToasterComponent,
-                  showAPIStatus([], fieldResult.data[apiResponseInternal.failedIndex||0].message),
-                );
-                this.commonService.setMagicModeLoaderListener(false)
-              }
-              },
-              (error) => {
-                this.commonService.setMagicModeLoaderListener(false);
-                this.snackBar.openFromComponent(
-                  ToasterComponent,
-                  showAPIStatus([], error.error.message),
-                );
-              },
-            );
           } else {
-            this.commonService.setUpdate(this.completeViewMap.view);
             this.snackBar.openFromComponent(
               ToasterComponent,
               showAPIStatus(
-                fieldResult.data || [{ isSuccess: true }],
-                fieldResult.message || fieldResult.body.message,
+                [],
+                fieldResult.data[apiResponse.failedIndex || 0].message,
               ),
             );
-            this.commonService.changePage(0);
+            this.commonService.setMagicModeLoaderListener(false);
           }
-        }else{
-          this.snackBar.openFromComponent(
-            ToasterComponent,
-            showAPIStatus([], fieldResult.data[apiResponse.failedIndex||0].message),
-          );
-          this.commonService.setMagicModeLoaderListener(false)
-        }
           // this.notifyMain();
         },
         (error: any) => {

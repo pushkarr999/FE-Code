@@ -19,7 +19,10 @@ import FieldInterface from 'src/app/utilities/interfaces/field.interface';
 import { distinctUntilChanged, every, filter, map, Subscription } from 'rxjs';
 import { CommonService } from 'src/app/core/commonServices/common.service';
 import BreadcrumbInterface from 'src/app/utilities/interfaces/breadcrumb.interface';
-import { areObjectsEqual } from 'src/app/utilities/helpers';
+import {
+  areObjectsEqual,
+  compareUrlAndObject,
+} from 'src/app/utilities/helpers';
 
 export interface BreadCrumb {
   name?: string;
@@ -71,9 +74,15 @@ export class BreadcrumbComponent implements OnInit, OnChanges {
     // });
 
     if (this.breadcrumb && this.breadcrumb.length == 0) {
-      const str = localStorage.getItem('lastBreadcrumb');
+      let str = sessionStorage.getItem('lastBreadcrumb');
+      // if(str == undefined || str.length == 0){
+      //   str = localStorage.getItem('lastBreadcrumb')
+      // }
       if (this.poppedItems && this.poppedItems.length == 0) {
-        const popped = localStorage.getItem('poppedItem');
+        let popped = sessionStorage.getItem('poppedItem');
+        // if(popped == undefined || popped.length == 0){
+        //   popped = localStorage.getItem('poppedItem')
+        // }
         if (popped != null) {
           let poppedObj = JSON.parse(popped);
           this.poppedItems = poppedObj;
@@ -117,7 +126,7 @@ export class BreadcrumbComponent implements OnInit, OnChanges {
       });
 
     if (
-      this.compareUrlAndObject(
+      compareUrlAndObject(
         this.currentUrl,
         this.breadcrumb[this.breadcrumb.length - 2],
       ) &&
@@ -139,17 +148,17 @@ export class BreadcrumbComponent implements OnInit, OnChanges {
 
     if (this.poppedItems && this.poppedItems.length > 0) {
       if (
-        this.compareUrlAndObject(
+        compareUrlAndObject(
           this.currentUrl,
           this.poppedItems[this.poppedItems.length - 1],
         )
       ) {
-        let itemToAdd = this.poppedItems[this.poppedItems.length - 1];
+        // let itemToAdd = this.poppedItems[this.poppedItems.length - 1];
         this.poppedItems = this.poppedItems.slice(
           0,
           this.poppedItems.length - 1,
         );
-        this.breadcrumb.push(itemToAdd);
+        // this.breadcrumb.push(itemToAdd);
         this.commonService.setBreadcrumb(this.breadcrumb, this.poppedItems);
       }
     }

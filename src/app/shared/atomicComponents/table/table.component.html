@@ -492,13 +492,21 @@
                               column.value['1240'].valRepresentation
                             ] === 'CHECKBOX'
                           "
-                        > 
+                        >
                           <input
                             [disabled]="
                               !column.value.canEdit || magicModeEnabled
                             "
-                            [ngStyle]="{cursor: column.value.canEdit? 'pointer':'not-allowed !important'}"
-                            [ngClass]="column.value.canEdit? 'checkBoxInput':'checkBoxInputDisabled'"
+                            [ngStyle]="{
+                              cursor: column.value.canEdit
+                                ? 'pointer'
+                                : 'not-allowed !important',
+                            }"
+                            [ngClass]="
+                              column.value.canEdit
+                                ? 'checkBoxInput'
+                                : 'checkBoxInputDisabled'
+                            "
                             type="checkbox"
                             [(ngModel)]="row[column.value.key]"
                           />

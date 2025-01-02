@@ -68,6 +68,7 @@ export class MainComponent {
   //has the first collection in the navbar
   firstElement: FieldInterface | null = null;
   firstAccordion: FieldInterface | null = null;
+  selectedElement: FieldInterface | null = null;
 
   navbarPolicy: any = {
     header: {},
@@ -217,15 +218,16 @@ export class MainComponent {
             console.log('setbready', url, this.commonService.poppedItem);
 
             if (
-              this.commonService.poppedItem.length != 0 &&
-              queryParams.collection ==
-                this.commonService?.poppedItem[
-                  this.commonService.poppedItem.length - 1
-                ]?.params.collection &&
-              url ==
-                this.commonService?.poppedItem[
-                  this.commonService.poppedItem.length - 1
-                ].url
+              (this.commonService.poppedItem.length != 0 &&
+                queryParams.collection ==
+                  this.commonService?.poppedItem[
+                    this.commonService.poppedItem.length - 1
+                  ]?.params.collection &&
+                url ==
+                  this.commonService?.poppedItem[
+                    this.commonService.poppedItem.length - 1
+                  ].url) ||
+              this.commonService.poppedItem.length == 0
             ) {
               let poppeditems: BreadcrumbInterface[] = this.breadcrumb;
               this.commonService.poppedItem = poppeditems;
@@ -251,7 +253,9 @@ export class MainComponent {
             );
             // {} as BreadcrumbInterface[]
           } else {
-            let poppedItems: BreadcrumbInterface[] = [];
+            let poppedItems: BreadcrumbInterface[] = JSON.parse(
+              sessionStorage.getItem('poppedItem') as string,
+            );
             this.setBreadCrumb(element, url, queryParams, poppedItems);
             element['stroke'] = true;
           }
@@ -350,7 +354,11 @@ export class MainComponent {
     const lastCrumb = this.breadcrumb[this.breadcrumb.length - 1];
     // let poppedItems : BreadcrumbInterface [] = []
 
-    if (!this.breadcrumb.length || crumb.url != lastCrumb.url) {
+    if (
+      !this.breadcrumb.length ||
+      (crumb.url != lastCrumb.url && lastCrumb.url != 'graphical')
+    ) {
+      console.log('Main component.ts condition satisfied');
       this.breadcrumb.push(crumb);
       this.commonService.setBreadcrumb(this.breadcrumb, popped);
     }
@@ -692,6 +700,7 @@ export class MainComponent {
         if (key === navbarBody[bodyKey]._id) {
           navbarBody[bodyKey]['1240'].selected = true;
           navbarBody[bodyKey]['1240'].stroke = true;
+          this.selectedElement = navbarBody[bodyKey];
           this.commonService.setDbConfig(navbarBody[bodyKey].dbConfig);
           this.commonService.setClickedNavbarField(navbarBody[bodyKey]);
         } else {
@@ -717,6 +726,7 @@ export class MainComponent {
             )[nbodychilds]['1240'].selected;
             if (childSelected) {
               navbarBody[bodyKey]['1240'].selected = true;
+              this.selectedElement = navbarBody[bodyKey];
               break;
             }
           }
@@ -1012,6 +1022,44 @@ export class MainComponent {
               this.navbarPolicy['body'],
               id,
             );
+            if (this.selectedElement != null) {
+              const getLastBreadcrumb =
+                sessionStorage.getItem('lastBreadcrumb');
+              console.log(
+                'Breadcrumb component.ts getLastBreadcrumb ',
+                getLastBreadcrumb,
+              );
+              // if(){
+              let poppeditem: BreadcrumbInterface[] = [];
+              let parseGetBreadcrumb = JSON.parse(getLastBreadcrumb as string);
+              if (
+                parseGetBreadcrumb[0] &&
+                parseGetBreadcrumb[0].url == 'list'
+              ) {
+                parseGetBreadcrumb[0].name = this.selectedElement.name;
+              }
+              this.breadcrumb =
+                !parseGetBreadcrumb || parseGetBreadcrumb.length == 0
+                  ? []
+                  : parseGetBreadcrumb;
+              this.commonService.setBreadcrumb(this.breadcrumb, poppeditem);
+              console.log(
+                'Main component.ts router.url ',
+                this.router.url,
+                ' selectedElement ',
+                this.selectedElement,
+              );
+              this.setBreadCrumb(
+                this.selectedElement,
+                VIEW_URL_ENUM[this.selectedElement.defaultView || 1],
+                {
+                  collection: this.route.snapshot.queryParams['collection'],
+                  collectionId: this.route.snapshot.queryParams['collectionId'],
+                  tabId: this.route.snapshot.queryParams['tabId'],
+                },
+              );
+              // }
+            }
             // for (let bodyKey in this.navbarPolicy['body']) {
             //   if (this.navbarPolicy['body'][bodyKey].fType === 12) {
             //     if (key === this.navbarPolicy['body'][bodyKey].key) {

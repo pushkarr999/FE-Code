@@ -94,7 +94,6 @@
     <ng-container *ngIf="element.fType == 16" class="checkboxContainer">
       <div *ngFor="let child of element.valueOptions">
         <div class="checkbox-container">
-          
           <input
             [disabled]="magicModeEnabled && !inMagicModal"
             class="checkboxInput"
@@ -104,8 +103,11 @@
             [(ngModel)]="selectedCheckBoxes[child.key]"
             [ngClass]="!element.canEdit || magicModeEnabled ? 'disabled' : ''"
           />
-          
-          <label [for]="child.key" [ngClass]="element.canEdit? 'checkbox':'checkboxDisabled'"></label>
+
+          <label
+            [for]="child.key"
+            [ngClass]="element.canEdit ? 'checkbox' : 'checkboxDisabled'"
+          ></label>
         </div>
         <label [for]="child.key" class="checkboxLabel">
           {{ child.label }}
@@ -125,8 +127,11 @@
         />
         <label
           [for]="element.key"
-          [ngClass]="element.canEdit || magicModeEnabled? 'checkbox':'checkboxDisabled disabled' "
-         
+          [ngClass]="
+            element.canEdit || magicModeEnabled
+              ? 'checkbox'
+              : 'checkboxDisabled disabled'
+          "
         ></label>
       </div>
       <!-- this is for the caption -->

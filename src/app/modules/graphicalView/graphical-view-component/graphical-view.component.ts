@@ -1,11 +1,15 @@
-import { removeFromViewMap, showAPIStatus } from './../../../utilities/helpers';
+import {
+  compareUrlAndObject,
+  removeFromViewMap,
+  showAPIStatus,
+} from './../../../utilities/helpers';
 import viewMapInterface, {
   viewMapHelperInterface,
 } from './../../../utilities/interfaces/viewMap.interface';
 import { Component, OnDestroy, OnInit } from '@angular/core';
 import { MatDialog } from '@angular/material/dialog';
 import { MatSnackBar } from '@angular/material/snack-bar';
-import { ActivatedRoute } from '@angular/router';
+import { ActivatedRoute, Router } from '@angular/router';
 import { DisplayGrid } from 'angular-gridster2';
 import * as echarts from 'echarts';
 import { Subject, Subscription, filter } from 'rxjs';
@@ -13,6 +17,7 @@ import { BackendService } from 'src/app/core/commonServices/backend.service';
 import { CommonService } from 'src/app/core/commonServices/common.service';
 import { AddWidgetModalComponent } from 'src/app/shared/atomicComponents/addWidgetModal/add-widget-modal.component';
 import { ToasterComponent } from 'src/app/shared/atomicComponents/toaster/toaster.component';
+import { VIEW_URL_ENUM } from 'src/app/utilities/constants/constants';
 import {
   getFieldViewsOfCanvas,
   getKeysFromViewMap,
@@ -23,6 +28,7 @@ import {
   mergeArrayToObject,
   mergeArraysToArray,
 } from 'src/app/utilities/helpers';
+import BreadcrumbInterface from 'src/app/utilities/interfaces/breadcrumb.interface';
 import FieldInterface from 'src/app/utilities/interfaces/field.interface';
 @Component({
   selector: 'app-graphical-view-component',
@@ -83,6 +89,8 @@ export class GraphicalViewComponent implements OnInit, OnDestroy {
   allFieldViews: any;
   graphicData: any;
   isEmpty: boolean = false;
+  nameField: FieldInterface | null = null;
+  breadcrumb!: BreadcrumbInterface[];
 
   constructor(
     private commonService: CommonService,
@@ -90,6 +98,7 @@ export class GraphicalViewComponent implements OnInit, OnDestroy {
     private activatedRoute: ActivatedRoute,
     private dialog: MatDialog,
     private snackBar: MatSnackBar,
+    private router: Router,
   ) {}
   ngOnInit() {
     this.widgetDeleteSubscription = this.commonService
@@ -548,6 +557,24 @@ export class GraphicalViewComponent implements OnInit, OnDestroy {
         fieldViews,
         data,
       );
+      Object.keys(this.dashBoardViewMap.view.header).forEach((headerKey) => {
+        console.log(
+          'Graphical component.ts dashboardViewMap ',
+          this.dashBoardViewMap.view.header,
+          ' headerKey ',
+          this.dashBoardViewMap.view.header[headerKey],
+        );
+        if (this.dashBoardViewMap.view.header[headerKey].key === 'name') {
+          this.nameField = this.dashBoardViewMap.view.header[headerKey];
+          if (this.nameField != null) {
+            this.setBreadCrumb(
+              { name: this.nameField.fValue },
+              'graphical',
+              this.activatedRoute.snapshot.queryParams,
+            );
+          }
+        }
+      });
       makeGridsterPolicy(
         this.dashBoardViewMap.view.body,
         dashboardsFields,
@@ -784,5 +811,41 @@ export class GraphicalViewComponent implements OnInit, OnDestroy {
         }
       }
     }
+  }
+
+  setBreadCrumb(
+    element: any,
+    url: any,
+    queryParams: any,
+    popped?: BreadcrumbInterface[],
+  ) {
+    const crumb = { name: element.name, url: url, params: queryParams };
+
+    this.breadcrumb = this.commonService.breadcrumb;
+    if (
+      compareUrlAndObject(
+        this.router.url,
+        this.breadcrumb[this.breadcrumb.length - 2],
+      )
+    ) {
+      popped = JSON.parse(sessionStorage.getItem('poppedItem') as string) || [];
+      popped?.push(this.breadcrumb[this.breadcrumb.length - 1]);
+      this.breadcrumb = this.breadcrumb.splice(0, this.breadcrumb.length - 1);
+    } else {
+      const lastCrumb = this.breadcrumb[this.breadcrumb.length - 1];
+      console.log(
+        'Main component.ts common setBreadCrumb ',
+        this.breadcrumb,
+        ' last breadcrumb ',
+        lastCrumb,
+      );
+      // let poppedItems : BreadcrumbInterface [] = []
+
+      if (!this.breadcrumb.length || crumb.url != lastCrumb.url) {
+        console.log('Main component.ts common condition satisfied');
+        this.breadcrumb.push(crumb);
+      }
+    }
+    this.commonService.setBreadcrumb(this.breadcrumb, popped);
   }
 }

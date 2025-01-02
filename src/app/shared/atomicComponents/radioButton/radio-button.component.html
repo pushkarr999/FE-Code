@@ -1,8 +1,7 @@
-
 <div
   class="radioContainer"
   [customStyle]="element"
-  [ngClass]="{ disabledRadio: !element.canEdit}"
+  [ngClass]="{ disabledRadio: !element.canEdit }"
 >
   <div
     class="labelAndIcon"
@@ -28,7 +27,7 @@
             VISIBILITY_ENUM['LABEL_WITH_VALUE_AND_CAPTION'])
       "
       #labelContent
-      [ngStyle]="{cursor:element.canEdit? 'pointer':'not-allowed'}"
+      [ngStyle]="{ cursor: element.canEdit ? 'pointer' : 'not-allowed' }"
       [customToolTip]="tooltipText != undefined ? tooltipText : ''"
       >{{ element.name }}
     </label>
@@ -111,8 +110,10 @@
         (change)="valueChanged(element.fValue)"
       >
         <!-- for normal radio -->
-        <div *ngIf="element[1240].valRepresentation !== 41" [ngClass]="element.canEdit? 'options':'disabledOptions'">
-        
+        <div
+          *ngIf="element[1240].valRepresentation !== 41"
+          [ngClass]="element.canEdit ? 'options' : 'disabledOptions'"
+        >
           <mat-radio-button
             class="unitOption"
             [value]="option.key"

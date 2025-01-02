@@ -66,7 +66,7 @@ input {
   // background-color: #ccc; /* Change color as desired */
   border-radius: 3px; /* Optional: Rounded corners */
 }
-.checkbox-container .checkboxDisabled{
+.checkbox-container .checkboxDisabled {
   position: absolute;
   top: 0;
   left: 0;
@@ -75,7 +75,7 @@ input {
   border: 1px solid #adb5bd;
   cursor: not-allowed;
   // background-color: #ccc; /* Change color as desired */
-  border-radius: 3px; 
+  border-radius: 3px;
 }
 
 .checkbox-container .checkbox:hover:not(.disabled) {

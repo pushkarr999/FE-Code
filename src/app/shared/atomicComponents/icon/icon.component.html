@@ -8,19 +8,12 @@
     class="hoverIcon"
     *ngIf="element.childs"
     [ngClass]="{
-      'margin-left-12px':
+      'kebab-menu-position':
         isWidgetRenderer &&
         parentPolicy &&
         parentPolicy['1240'] &&
         parentPolicy['1240'].layout &&
-        parentPolicy['1240'].layout.cols >= 4 &&
-        parentPolicy['1240'].layout.cols < 6,
-      'margin-left-32px':
-        isWidgetRenderer &&
-        parentPolicy &&
-        parentPolicy['1240'] &&
-        parentPolicy['1240'].layout &&
-        parentPolicy['1240'].layout.cols >= 6,
+        parentPolicy['1240'].layout.cols >= 4,
     }"
   >
     <mat-icon
