@@ -17,18 +17,26 @@ export class IconComponent {
   @Input() magicModeEnabled: boolean = false;
   @Input() parentPolicy!: any;
   @Input() isWidgetRenderer = false;
+
   @ViewChild('menuIcon') menuIcon!: MatMenu;
   isMenuOpen: boolean = false;
   menuRowHeight: number = 0;
 
-  constructor(private commonService: CommonService) {}
+  constructor(private commonService: CommonService) { }
   ngOnInit() {
     if (this.element && this.element.hasOwnProperty('childs')) {
+      console.log('$element has childs', this.element);
       for (let childs in this.element['childs']) {
+        console.log('$element has childs', this.element);
+
         if (this.element['childs'][childs] !== undefined) {
+          console.log('$element has childs', this.element);
+
           let childElement = this.element['childs'][childs];
           if (childElement['1240']?.layout !== undefined)
-            this.menuRowHeight += childElement['1240'].layout?.rows;
+            console.log('$element has childs', this.element);
+
+          this.menuRowHeight += childElement['1240'].layout?.rows;
         }
       }
     }
@@ -38,7 +46,7 @@ export class IconComponent {
     console.log('Calling closeMenu');
     this.isMenuOpen = !this.isMenuOpen;
   }
-  closeMenuTrigger(trigger: any) {}
+  closeMenuTrigger(trigger: any) { }
 
   callCta(element: FieldInterface) {
     if (!this.magicModeEnabled) {

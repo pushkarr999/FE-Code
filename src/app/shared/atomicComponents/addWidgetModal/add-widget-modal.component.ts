@@ -29,7 +29,7 @@ export class AddWidgetModalComponent {
     private snackBar: MatSnackBar,
     public dialogRef: MatDialogRef<AddWidgetModalComponent>,
     @Inject(MAT_DIALOG_DATA) public data: any,
-  ) {}
+  ) { }
 
   activepage: number = 1;
   searchText: string = '';
@@ -167,10 +167,9 @@ export class AddWidgetModalComponent {
           // limit: 'listTable limit 10',
           // skip: 'listTable skip 0',
           limit: `listTable limit ${this.itemsPerpage}`,
-          skip: `listTable skip ${
-            (this.activepage > 0 ? this.activepage - 1 : this.activepage) *
+          skip: `listTable skip ${(this.activepage > 0 ? this.activepage - 1 : this.activepage) *
             this.itemsPerpage
-          }`,
+            }`,
         },
         paginator: {
           query: query,
@@ -210,7 +209,7 @@ export class AddWidgetModalComponent {
 
         this.isLoading = false;
       },
-      (error: any) => {},
+      (error: any) => { },
     );
   }
   // triggerPageChange() {
@@ -281,7 +280,8 @@ export class AddWidgetModalComponent {
           let apiResponse = returnAPIStatus(result.data);
           if (apiResponse.success) {
             this.callGetViewMaps(this.selectedWidgets);
-          } else {
+          }
+          else {
             this.showToaster(
               { isError: true },
               result.data[apiResponse.failedIndex || 0].message,
@@ -389,19 +389,25 @@ export class AddWidgetModalComponent {
         let apiResponse = returnAPIStatus(result.data);
         if (apiResponse.success) {
           let isError = false;
+          result.data.forEach((field: any) => {
+            if (viewMaps[field.data.value]) {
+              fieldToViewMapMapping[field.data._id] = viewMaps[field.data.value];
+            }
+            this.dataToBeUpdated['fields'].push(field.data);
+          });
 
-          if (isError) {
-            this.showToaster(
-              { isError: true },
-              'Failed to add widget. Please try again.',
-            );
-            this.commonService.setGraphicData({
-              isLoading: false,
-              data: null,
-            });
-          } else {
-            this.createFieldViews(viewMaps, result.data, fieldToViewMapMapping);
-          }
+          // if (isError) {
+          //   this.showToaster(
+          //     { isError: true },
+          //     'Failed to add widget. Please try again.',
+          //   );
+          //   this.commonService.setGraphicData({
+          //     isLoading: false,
+          //     data: null,
+          //   });
+          // } else {
+          this.createFieldViews(viewMaps, result.data, fieldToViewMapMapping);
+          // }
         } else {
           this.showToaster({ isError: true }, result.data[0].message);
           this.commonService.setGraphicData({
@@ -415,6 +421,10 @@ export class AddWidgetModalComponent {
           { isError: true },
           'Failed to add widget. Please try again.',
         );
+        this.commonService.setGraphicData({
+          isLoading: false,
+          data: null,
+        });
       },
     );
   }
@@ -486,6 +496,7 @@ export class AddWidgetModalComponent {
       (result: any) => {
         let apiResponse = returnAPIStatus(result.data);
         if (apiResponse.success) {
+          console.log('fieldToViewMapMapping ', fieldToViewMapMapping);
           result.data.forEach((fieldView: any) => {
             this.dataToBeUpdated['fieldViews'].push(fieldView.data);
             if (viewMapObjects[fieldView.data.fields_id]) {
@@ -511,6 +522,10 @@ export class AddWidgetModalComponent {
           { isError: true },
           'Failed to add widget. Please try again.',
         );
+        this.commonService.setGraphicData({
+          isLoading: false,
+          data: null,
+        });
         console.log('!! error from write', error);
       },
     );
@@ -524,6 +539,7 @@ export class AddWidgetModalComponent {
       viewMapObjects,
     );
 
+    console.log('$viewMapUpdated ', viewMapObjects);
     const userCredentials = this.commonService.getUserCredentials();
     const viewMapData = {
       orgs_id: userCredentials.orgId,

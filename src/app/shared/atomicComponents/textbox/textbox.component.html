@@ -45,6 +45,7 @@
         padding-right: 4px;
         font-family: inherit;
         color: inherit;
+        cursor: default;
         font-size: inherit;
       "
     >
@@ -69,6 +70,7 @@
       [customToolTip]="element.help"
     ></mat-icon>
   </div>
+  
   <mat-form-field
     [ngClass]="{
       maxWidth:
@@ -117,9 +119,7 @@
       (input)="inputChanges($event)"
       [(ngModel)]="element.fValue"
       matInput
-      [ngStyle]="{
-        cursor: element.canEdit || isEditable() ? 'text' : 'not-allowed',
-      }"
+      [ngStyle]="{cursor: element.canEdit || !isEditable()? 'text':'not-allowed'}"
       [disabled]="
         !element.canEdit || (magicModeEnabled && !inMagicModal) || isEditable()
       "

@@ -77,12 +77,6 @@ export class SeeMoreModalComponent {
     },
   };
 
-  //   ffilterElement: FieldInterface & { page_type: string } = {
-  //     canEdit: true,
-  //     fIcon: 'search',
-  //     placeholder: 'Search',
-  //     page_type: 'modal',
-  //   };
 
   closeButtonPolicy: { [key: string]: any } = {
     theme: {
@@ -105,34 +99,6 @@ export class SeeMoreModalComponent {
     white: true,
     elementType: 11,
   };
-
-  //   sample = {
-  //     defaultView: 1,
-  //     visible: {
-  //       isVisible: true,
-  //       condition: {
-  //         dependentField: [],
-  //         expr: '',
-  //       },
-  //     },
-  //     valRepresentation: 24,
-  //     visibility: 1,
-  //     layout: {
-  //       x: 10,
-  //       y: 3,
-  //       rows: 2,
-  //       cols: 2,
-  //     },
-  //     name: 'Devices',
-  //     itemCount: 150,
-  //     itemPerPage: 20,
-  //     pageNumber: 1,
-  //     fValue: 39,
-  //     canEdit: false,
-  //     key: 'paginator',
-  //     _id: '00002106',
-  //     fieldviews_id: '00002230',
-  //   };
 
   addBtn = {
     valRepresentation: 2,
@@ -169,17 +135,10 @@ export class SeeMoreModalComponent {
     fieldviews_id: '00000000',
   };
   dataSource: any = [
-    // {
-    //   name: 'ILM 2',
-    //   check: false,
-    // },
-    // {
-    //   name: 'ILM 3',
-    //   check: false,
-    // },
   ];
 
   ngOnInit() {
+    console.log('data is seemore', this.data)
     this.fValueCount = this.data.fValueCount;
     if (this.data.fValue == null) this.fValueCount = 0;
     this.selectedCountAfterSearch = this.fValueCount;
@@ -195,12 +154,14 @@ export class SeeMoreModalComponent {
     // this.displayedColumns.push('name');
     //   this.displayedColumns.push('key');
     // }
-
-    if (
-      this.data.fType == 7 ||
-      this.data.fType == 8 ||
-      this.data.fType == 4 ||
-      this.data.fType == 16
+    console.log('checking for columns',this.data.fType,this.data.queryKey,(this.data.ftype == 7 || this.data.ftype == 8) && this.data.queryKey == 'key')
+    if((this.data.fType == 7 || this.data.fType == 8) && this.data.queryKey == 'key'){
+      this.displayedColumns.push('name');
+      this.displayedColumns.push('key');
+    }
+    else if (
+      (this.data.fType == 4 ||
+      this.data.fType == 16 || ((this.data.fType == 7 || this.data.fType == 8) && this.data.queryKey == '_id')) 
     ) {
       this.displayedColumns.push('name');
       this.displayedColumns.push('_id');
@@ -401,6 +362,13 @@ export class SeeMoreModalComponent {
       if (this.data.fType == 7) {
         // if(Array.isArray(this.data.fValue))
         // this.dataSource.push({_id:this.data.fValue.key, name:this.data.fValue.label, check:true});
+        let keyToMap = '_id';
+        const keyArray: any = KEYS_WITH_BINDING_ON_KEY;
+
+        //for keys like dbConfig.source map with key
+        if (keyArray['fields'].includes(this.data.key)) {
+          keyToMap = 'key';
+        }
         if (typeof this.data.fValue == 'object' && this.data.fValue != null) {
           this.dataSource = Object.entries(this.data.fValueMap)
             .filter(([key, value]) => key == this.data.fValue.key)

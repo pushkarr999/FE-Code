@@ -50,6 +50,7 @@
         padding-right: 4px;
         font-family: inherit;
         color: inherit;
+        cursor: default;
         font-size: inherit;
       "
     >
@@ -134,7 +135,7 @@
       (click)="openModal()"
       (input)="inputChanges($event)"
       [placeholder]="element.placeHolder + ''"
-      style="overflow: hidden !important"
+      [ngStyle]="{overflow: 'hidden !important', cursor: !element.canEdit||magicModeEnabled?'not-allowed':'text'}"
       [(ngModel)]="getModel"
       ngDefaultControl
     ></textarea>

@@ -59,6 +59,7 @@
       [type]="hide ? 'password' : 'text'"
       [placeholder]="element.placeholder || 'placeholder'"
       [(ngModel)]="element.fValue"
+      [attr.autocomplete]="(element?.autoComplete != null || element?.autoComplete != undefined ) && element.autoComplete== false? 'new-password':null"
     />
     <mat-icon
       class="passwordVisibility"

@@ -39,11 +39,15 @@
         <!-- Checkbox Column with Checkbox Header -->
         <ng-container matColumnDef="check">
           <th mat-header-cell *matHeaderCellDef class="check-column">
-            <input type="checkbox" [disabled]="true" />
+            <input type="checkbox" [disabled]="true" style="cursor: not-allowed;"/>
           </th>
           <td mat-cell *matCellDef="let element" class="check-column">
             <input
               type="checkbox"
+              [ngStyle]="{cursor:!isRelationalModal &&
+                singleSelected &&
+                singleSelectedID != element._id
+                  ?'not-allowed':'pointer'}"
               [disabled]="
                 !isRelationalModal &&
                 singleSelected &&

@@ -17,6 +17,7 @@
     <textarea
       [disabled]="!element.canEdit"
       [rows]="2"
+      [ngStyle]="{cursor: element.canEdit?'pointer':'not-allowed'}"
       matInput
       class="textArea"
       [placeholder]="element.placeholder || ''"
@@ -26,9 +27,10 @@
   <mat-icon
     class="textAreaIcon"
     [ngClass]="{ expression: !isExpression }"
+    [ngStyle]="{cursor: element.canEdit?'pointer':'not-allowed'}"
     style="fill: #d9d9d9"
     *ngIf="element.fIcon"
     [svgIcon]="element.fIcon"
-    (click)="openModal()"
+    (click)="element.canEdit? openModal():''"
   ></mat-icon>
 </div>

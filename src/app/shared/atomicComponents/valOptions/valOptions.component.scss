@@ -363,6 +363,7 @@
   text-overflow: ellipsis;
   white-space: nowrap;
   overflow: hidden;
+  cursor:default
 }
 
 .ucLabelText {
@@ -373,6 +374,7 @@
   font-family: Poppins;
   font-weight: 400;
   line-height: 130%;
+  cursor: default;
 }
 
 .dragItem.devMode {
@@ -432,6 +434,7 @@
   color: #e3e6e8;
   text-align: center;
   flex-grow: 1;
+  cursor: default;
 }
 .uc-popup-title {
   font-size: 0.75rem;
@@ -439,6 +442,7 @@
   text-align: start;
   flex-grow: 1;
   padding-left: 8px;
+  cursor: default;
 }
 
 .save {

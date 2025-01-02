@@ -43,6 +43,7 @@
               type="checkbox"
               [disabled]="alreadyAddedWidgets.includes(element._id)"
               [(ngModel)]="element.check"
+              [ngStyle]="{cursor: !alreadyAddedWidgets.includes(element._id)? 'pointer':'not-allowed'}"
               (click)="onChecked(element)"
             />
           </td>

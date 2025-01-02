@@ -493,6 +493,7 @@ export class GraphicalViewComponent implements OnInit, OnDestroy {
   }
   mockFirstRead(apiData: any) {
     this._backendService.readv3(apiData).subscribe((read) => {
+      console.log('$graphicalRead');
       this.allFields = read.result.fields;
       this.allFieldViews = read.result.fieldView;
       this.graphicData = read.result.data;
@@ -510,6 +511,7 @@ export class GraphicalViewComponent implements OnInit, OnDestroy {
       });
       //! ASSUMING WIDGET TYPE 109
       this.widgetFields = fields.filter((obj: any) => obj.fType == 109);
+      console.log('$graphicalRead');
 
       //!THIS SHOULD BE OPTIMIZED LATER
       let canvasChilds = this.getCanvasChilds(
@@ -530,6 +532,8 @@ export class GraphicalViewComponent implements OnInit, OnDestroy {
         this.widgetCardFields = [];
         this.isBodyLoading = false;
       }
+      console.log('$graphicalRead');
+
       canvasChildKeys.forEach((widgetCardKey: string) => {
         let widgetViewMapIds = Object.keys(this.widgetsViewMap);
 
@@ -551,6 +555,8 @@ export class GraphicalViewComponent implements OnInit, OnDestroy {
           dashboardsFields.push(field);
         }
       });
+      console.log('$graphicalRead');
+
       makeGridsterPolicy(
         this.dashBoardViewMap.view.header,
         dashboardsFields,
@@ -589,6 +595,7 @@ export class GraphicalViewComponent implements OnInit, OnDestroy {
           widgetInsideFields.push(field);
         }
       });
+      console.log('$graphicalRead ',viewMapIds);
 
       //construct viewMap of widgets according to data
       viewMapIds.forEach((widgetCardId: any, index: number) => {
@@ -603,6 +610,7 @@ export class GraphicalViewComponent implements OnInit, OnDestroy {
         )[0];
 
         this.widgetDataPerId[widgetCardId] = widgetData;
+        console.log('$graphicalRead ',this.isBodyLoading);
 
         makeGridsterPolicy(
           widgetCardViewMap.view.header,
@@ -656,8 +664,10 @@ export class GraphicalViewComponent implements OnInit, OnDestroy {
               );
             });
             let matchingWidget = matchingWidgetInData[0];
+            setTimeout(() => {
 
-            this.isBodyLoading = false;
+              this.isBodyLoading = false;
+            },5000)
 
             return;
             // const userCredentials = this.commonService.getUserCredentials();
@@ -790,6 +800,7 @@ export class GraphicalViewComponent implements OnInit, OnDestroy {
         });
       }
     });
+    // this.isBodyLoading=false;
   }
 
   getCanvasChilds(viewMap: any, canvasKey: string) {

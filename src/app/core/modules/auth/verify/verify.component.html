@@ -56,8 +56,10 @@
     <div class="resend" [ngClass]="resendTime == 0 ? 'hide' : 'show'">
       Resend link in <span class="resendTime">00:{{ resendTimeInString }}</span>
     </div>
+    
     <app-auth-button
       [element]="resendButton"
+      [ngStyle]="{cursor:resendButton.canEdit?'pointer':'not-allowed'}"
       (click)="resendButton.canEdit ? resendMail() : {}"
     ></app-auth-button>
   </div>

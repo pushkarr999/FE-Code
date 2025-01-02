@@ -79,6 +79,7 @@
     "
     appearance="outline"
     class="dropDownInputField"
+    [ngStyle]="{cursor:!element.canEdit||magicModeEnabled?'not-allowed':'pointer'}"
     [ngClass]="{
       disabled: !element.canEdit || (magicModeEnabled && !inMagicModal),
       maxWidth:
@@ -188,9 +189,10 @@
           [ngClass]="!isDropdownLoaded ? 'hideOption' : ''"
         >
           <!-- Show the selected options first -->
-          <ng-container *ngIf="dropdownValue">
+          <ng-container *ngIf="(isDropdownValueArray && dropdownValue && dropdownValue.length > 0) || 
+          (!isDropdownValueArray && dropdownValue)">
             <!-- Handle single selection ftype -->
-            <mat-option [value]="dropdownValue">
+            <mat-option [value]="dropdownValue" *ngIf="!isDropdownValueArray">
               {{ idNameMap[dropdownValue] || "--" }}
             </mat-option>
 
@@ -202,7 +204,7 @@
               "
             >
               <mat-option *ngIf="j < 6" [value]="selectedKey">
-                {{ idNameMap[selectedKey] }}
+                {{ idNameMap[selectedKey] || "--" }}
               </mat-option>
             </div>
           </ng-container>

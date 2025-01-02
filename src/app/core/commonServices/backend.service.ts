@@ -241,7 +241,7 @@ export class BackendService {
     });
   }
 
-  changePassword(data: any): Observable<any> {
+  resetPassword(data: any): Observable<any> {
     let headers: HttpHeaders = new HttpHeaders();
     headers = headers.append('Content-Type', 'application/json');
     return this.http.post<{
@@ -251,6 +251,19 @@ export class BackendService {
       observe: 'response',
     });
   }
+
+  changePassword(data: any): Observable<any> {
+    let headers: HttpHeaders = new HttpHeaders();
+    headers = headers.append('Content-Type', 'application/json');
+    return this.http.post<{
+      message: string;
+    }>(backendUrl + 'auth/changePassword', data, {
+      headers,
+      observe: 'response',
+    });
+  }
+
+
 
   readWidget(data: any): Observable<any> {
     let headers: HttpHeaders = new HttpHeaders();

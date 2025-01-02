@@ -45,6 +45,7 @@
         padding-right: 4px;
         font-family: inherit;
         color: inherit;
+        cursor: default;
         font-size: inherit;
       "
     >
@@ -98,6 +99,7 @@
       (click)="focusInput($event)"
       [disabled]="magicModeEnabled || !element.canEdit"
       autocomplete="off"
+      [ngStyle]="{cursor:!element.canEdit||magicModeEnabled?'not-allowed':'text'}"
     />
     <!-- [customStyle]="element" -->
     :
@@ -113,6 +115,7 @@
       (click)="focusInput($event)"
       (keydown)="backSpace('minutes', $event)"
       [disabled]="magicModeEnabled || !element.canEdit"
+      [ngStyle]="{cursor:!element.canEdit||magicModeEnabled?'not-allowed':'text'}"
       autocomplete="off"
     />
     :
@@ -128,6 +131,7 @@
       (click)="focusInput($event)"
       (keydown)="backSpace('secs', $event)"
       [disabled]="magicModeEnabled || !element.canEdit"
+      [ngStyle]="{cursor:!element.canEdit||magicModeEnabled?'not-allowed':'text'}"
       autocomplete="off"
     />
     <input
@@ -142,6 +146,7 @@
       (click)="focusInput($event)"
       (keydown)="backSpace('meridian', $event)"
       [disabled]="magicModeEnabled || !element.canEdit"
+      [ngStyle]="{cursor:!element.canEdit||magicModeEnabled?'not-allowed':'text'}"
       autocomplete="off"
     />
   </mat-form-field>

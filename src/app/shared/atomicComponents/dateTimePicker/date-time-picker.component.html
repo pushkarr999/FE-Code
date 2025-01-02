@@ -44,6 +44,7 @@
         padding-right: 4px;
         font-family: inherit;
         color: inherit;
+        cursor: default;
         font-size: inherit;
       "
     >
@@ -74,6 +75,7 @@
   <mat-form-field
     ngModel
     ngDefaultControl
+    [ngStyle]="{cursor:!element.canEdit||magicModeEnabled?'not-allowed':'text'}"
     class="inputBoxDate"
     appearance="outline"
     *ngIf="

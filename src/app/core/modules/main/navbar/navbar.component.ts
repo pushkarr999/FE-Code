@@ -32,7 +32,7 @@ export class NavbarComponent {
     private commonService: CommonService,
     private router: Router,
     private activatedRoute: ActivatedRoute,
-  ) {}
+  ) { }
 
   hideSideNav: boolean = false;
   sideNavHover: boolean = false;
@@ -161,7 +161,7 @@ export class NavbarComponent {
       .subscribe((element: FieldInterface) => {
         if (element.cta && element?.cta['click']?.type === 1) {
           let currentNavKey = this.commonService.getNavigationKey();
-
+          console.log('setting db config ', element.cta['click'].detail?.data?.params?.collection,currentNavKey);
           let newCollection =
             element.cta['click'].detail?.data?.params?.collection['_id'];
           //this is to set the active collection to widget if we switch from graphical view to detail view from widget kebab
@@ -170,6 +170,7 @@ export class NavbarComponent {
             let objectKeys = Object.keys(policyBody);
             objectKeys.forEach((key: string) => {
               if (policyBody[key]._id == newCollection) {
+                console.log('setting db config ', policyBody[key]);
                 this.commonService.setDbConfig(policyBody[key].dbConfig);
                 this.commonService.setNavigationKey(newCollection);
                 policyBody[key]['1240'].stroke = true;
