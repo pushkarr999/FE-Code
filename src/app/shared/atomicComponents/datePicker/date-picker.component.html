@@ -90,7 +90,7 @@
     "
     ngModel
     ngDefaultControl
-    [ngStyle]="{cursor: element.canEdit ? 'text':'not-allowed'}"
+    [ngStyle]="{ cursor: element.canEdit ? 'text' : 'not-allowed' }"
     class="inputBoxDate small"
     appearance="outline"
     style="--textbox-placeholder-font-color: red !important"
@@ -104,7 +104,10 @@
       [(ngModel)]="formattedDateTime"
       matInput
       (input)="inputChanges($event)"
-      [ngStyle]="{'--textbox-placeholder-font-color': 'red !important', cursor: magicModeEnabled||!element.canEdit?'not-allowed':''}"
+      [ngStyle]="{
+        '--textbox-placeholder-font-color': 'red !important',
+        cursor: magicModeEnabled || !element.canEdit ? 'not-allowed' : '',
+      }"
     />
     <mat-icon
       matSuffix

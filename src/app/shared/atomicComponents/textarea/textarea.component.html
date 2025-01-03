@@ -135,7 +135,10 @@
       (click)="openModal()"
       (input)="inputChanges($event)"
       [placeholder]="element.placeHolder + ''"
-      [ngStyle]="{overflow: 'hidden !important', cursor: !element.canEdit||magicModeEnabled?'not-allowed':'text'}"
+      [ngStyle]="{
+        overflow: 'hidden !important',
+        cursor: !element.canEdit || magicModeEnabled ? 'not-allowed' : 'text',
+      }"
       [(ngModel)]="getModel"
       ngDefaultControl
     ></textarea>

@@ -22,7 +22,7 @@ export class IconComponent {
   isMenuOpen: boolean = false;
   menuRowHeight: number = 0;
 
-  constructor(private commonService: CommonService) { }
+  constructor(private commonService: CommonService) {}
   ngOnInit() {
     if (this.element && this.element.hasOwnProperty('childs')) {
       console.log('$element has childs', this.element);
@@ -46,7 +46,7 @@ export class IconComponent {
     console.log('Calling closeMenu');
     this.isMenuOpen = !this.isMenuOpen;
   }
-  closeMenuTrigger(trigger: any) { }
+  closeMenuTrigger(trigger: any) {}
 
   callCta(element: FieldInterface) {
     if (!this.magicModeEnabled) {

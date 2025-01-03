@@ -263,8 +263,6 @@ export class BackendService {
     });
   }
 
-
-
   readWidget(data: any): Observable<any> {
     let headers: HttpHeaders = new HttpHeaders();
     headers = headers.append('Content-Type', 'application/json');

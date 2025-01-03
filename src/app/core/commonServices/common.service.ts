@@ -871,7 +871,7 @@ export class CommonService {
     this.completeViewMap.next(completeViewMap);
   }
   setDbConfig(dbConfig: any) {
-    console.log('setting db config ',dbConfig);
+    console.log('setting db config ', dbConfig);
     this.dbConfig = dbConfig;
   }
   setClickedNavbarField(field: any) {
@@ -1001,10 +1001,10 @@ export class CommonService {
 
     try {
       if (this.breadcrumb.length > 0) {
-        localStorage.setItem('lastBreadcrumb', JSON.stringify(this.breadcrumb));
+        sessionStorage.setItem('lastBreadcrumb', JSON.stringify(this.breadcrumb));
       }
       // if (this.poppedItem.length > 0) { //wrong logic
-      localStorage.setItem('poppedItem', JSON.stringify(this.poppedItem));
+      sessionStorage.setItem('poppedItem', JSON.stringify(this.poppedItem));
     } catch (error) {}
 
     // const str = localStorage.getItem('lastElement');

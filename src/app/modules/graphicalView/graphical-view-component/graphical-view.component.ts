@@ -595,7 +595,7 @@ export class GraphicalViewComponent implements OnInit, OnDestroy {
           widgetInsideFields.push(field);
         }
       });
-      console.log('$graphicalRead ',viewMapIds);
+      console.log('$graphicalRead ', viewMapIds);
 
       //construct viewMap of widgets according to data
       viewMapIds.forEach((widgetCardId: any, index: number) => {
@@ -610,7 +610,7 @@ export class GraphicalViewComponent implements OnInit, OnDestroy {
         )[0];
 
         this.widgetDataPerId[widgetCardId] = widgetData;
-        console.log('$graphicalRead ',this.isBodyLoading);
+        console.log('$graphicalRead ', this.isBodyLoading);
 
         makeGridsterPolicy(
           widgetCardViewMap.view.header,
@@ -665,9 +665,8 @@ export class GraphicalViewComponent implements OnInit, OnDestroy {
             });
             let matchingWidget = matchingWidgetInData[0];
             setTimeout(() => {
-
               this.isBodyLoading = false;
-            },5000)
+            }, 5000);
 
             return;
             // const userCredentials = this.commonService.getUserCredentials();

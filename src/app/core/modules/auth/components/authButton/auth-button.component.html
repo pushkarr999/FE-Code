@@ -1,5 +1,4 @@
 <div class="buttonParent">
-  
   <button
     [ngClass]="[
       element.type == 'flat'
@@ -10,7 +9,7 @@
           ? 'blueButtonStyle'
           : ' blueButtonStyle disabled',
     ]"
-    [ngStyle]="{cursor:element.canEdit?'pointer':'not-allowed'}"
+    [ngStyle]="{ cursor: element.canEdit ? 'pointer' : 'not-allowed' }"
     mat-flat-button
     (click)="btnClicked(element)"
     [disabled]="!element.canEdit"

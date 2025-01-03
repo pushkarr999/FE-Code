@@ -15,7 +15,7 @@
         parentPolicy['1240'].layout &&
         parentPolicy['1240'].layout.cols >= 4,
     }"
-  > 
+  >
     <mat-icon
       *ngIf="element.childs && !magicModeEnabled"
       [svgIcon]="element.fValue || element.fIcon"
@@ -44,10 +44,11 @@
     ]"
   ></mat-icon>
 </div>
-<mat-menu #menuIcon="matMenu" style="height: 200px" (close)="closeMenu()" 
-[xPosition]="(isWidgetRenderer?'before':'after')"
->{{
-menuRowHeight}}
+<mat-menu
+  #menuIcon="matMenu"
+  style="height: 200px"
+  (close)="closeMenu()"
+  [xPosition]="isWidgetRenderer ? 'before' : 'after'">
   <!-- changes have occurred -->
   <app-ui-builder
     [bgColor]="'white'"

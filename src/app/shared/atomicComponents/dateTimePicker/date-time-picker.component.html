@@ -75,7 +75,9 @@
   <mat-form-field
     ngModel
     ngDefaultControl
-    [ngStyle]="{cursor:!element.canEdit||magicModeEnabled?'not-allowed':'text'}"
+    [ngStyle]="{
+      cursor: !element.canEdit || magicModeEnabled ? 'not-allowed' : 'text',
+    }"
     class="inputBoxDate"
     appearance="outline"
     *ngIf="
