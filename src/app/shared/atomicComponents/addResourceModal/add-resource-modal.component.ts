@@ -25,7 +25,7 @@ export class AddRecourceModalComponent {
     public dialogRef: MatDialogRef<AddRecourceModalComponent>,
     private activatedRoute: ActivatedRoute,
     @Inject(MAT_DIALOG_DATA) public data: any,
-  ) { }
+  ) {}
 
   displayedColumns: string[] = ['check'];
 
@@ -185,7 +185,7 @@ export class AddRecourceModalComponent {
     // this.element = structuredClone(this.element);
     // this.filterElement.fValue = this.searchText;
   }
-  ngOnChanges(changes: SimpleChanges) { }
+  ngOnChanges(changes: SimpleChanges) {}
 
   getTableData() {
     this.collectionTitle = this.data['collection'];
@@ -224,9 +224,10 @@ export class AddRecourceModalComponent {
           childOf: 1,
           sort: '',
           limit: `listTable limit ${this.itemsPerpage}`,
-          skip: `listTable skip ${(this.activepage > 0 ? this.activepage - 1 : this.activepage) *
+          skip: `listTable skip ${
+            (this.activepage > 0 ? this.activepage - 1 : this.activepage) *
             this.itemsPerpage
-            }`,
+          }`,
         },
         paginator: {
           sort: 'state sort -1',
@@ -382,9 +383,9 @@ export class AddRecourceModalComponent {
       this.commonService.setselectElementForAddResource(
         this.singleSelectedElement != null
           ? {
-            key: this.singleSelectedElement._id,
-            name: this.singleSelectedElement.name,
-          }
+              key: this.singleSelectedElement._id,
+              name: this.singleSelectedElement.name,
+            }
           : null,
       );
     } else {
@@ -450,11 +451,11 @@ console.log('singleSelectedID ',this.singleSelectedID,this.isRelationalModal,thi
 
         if (this.searchBar && this.searchBar.cleanUpSubscription)
           this.searchBar.cleanUpSubscription(); // Unsubscribing all events in searchbar before calling
-        if (addBtn.cta['click'].detail?.data?.params?.collection){
-
-          addBtn.cta['click'].detail.data.params.collection = { _id: qParams['collectionId'], key: qParams['collection'], }
-        }
-console.log('$calling cta ',addBtn);
+        if (addBtn.cta['click'].detail?.data?.params?.collection)
+          (addBtn.cta['click'].detail.data.params.collection = {
+            _id: qParams['collectionId'],
+            key: qParams['collection'],
+          }),
             this.commonService.callCta(addBtn);
 
         this.dialogRef.close();

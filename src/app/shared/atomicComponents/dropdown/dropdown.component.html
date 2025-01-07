@@ -192,8 +192,14 @@
           [ngClass]="!isDropdownLoaded ? 'hideOption' : ''"
         >
           <!-- Show the selected options first -->
-          <ng-container *ngIf="(isDropdownValueArray && dropdownValue && dropdownValue.length > 0) || 
-          (!isDropdownValueArray && dropdownValue)">
+          <ng-container
+            *ngIf="
+              (isDropdownValueArray &&
+                dropdownValue &&
+                dropdownValue.length > 0) ||
+              (!isDropdownValueArray && dropdownValue)
+            "
+          >
             <!-- Handle single selection ftype -->
             <mat-option [value]="dropdownValue" *ngIf="!isDropdownValueArray">
               {{ idNameMap[dropdownValue] || "--" }}

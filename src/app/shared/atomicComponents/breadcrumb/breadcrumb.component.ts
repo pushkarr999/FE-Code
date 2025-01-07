@@ -220,48 +220,4 @@ export class BreadcrumbComponent implements OnInit, OnChanges {
       this.commonService.setBreadcrumb(this.breadcrumb);
     }
   }
-
-  compareUrlAndObject(urlString: string, obj: any): boolean {
-    if (obj != undefined) {
-      // Parse the URL and extract the parameters
-      const urlParams = this.extractParams(urlString);
-
-      // Check if the parameters match the object's params
-      return (
-        urlParams.url === obj.url &&
-        urlParams.key === obj.params.key &&
-        urlParams.resourceId === obj.params.resourceId &&
-        urlParams.collection === obj.params.collection
-      );
-    } else {
-      return false;
-    }
-  }
-
-  // Helper function to extract parameters from the string
-  private extractParams(urlString: string): {
-    url: string;
-    resourceId?: string;
-    key: string;
-    collection: string;
-  } {
-    const urlParts = urlString.split('?');
-    const baseUrl = urlParts[0].slice(1); // Extract base URL
-    const queryParams = urlParts[1] ? urlParts[1].split('&') : [];
-
-    const params: { [key: string]: string } = {};
-    queryParams.forEach((param) => {
-      const [key, value] = param.split('=');
-      if (key) {
-        params[key] = decodeURIComponent(value || '');
-      }
-    });
-
-    return {
-      url: baseUrl,
-      resourceId: params['resourceId'],
-      key: params['key'] || '',
-      collection: params['collection'] || '',
-    };
-  }
 }

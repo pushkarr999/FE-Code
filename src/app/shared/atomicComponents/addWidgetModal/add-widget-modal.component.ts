@@ -29,7 +29,7 @@ export class AddWidgetModalComponent {
     private snackBar: MatSnackBar,
     public dialogRef: MatDialogRef<AddWidgetModalComponent>,
     @Inject(MAT_DIALOG_DATA) public data: any,
-  ) { }
+  ) {}
 
   activepage: number = 1;
   searchText: string = '';
@@ -167,9 +167,10 @@ export class AddWidgetModalComponent {
           // limit: 'listTable limit 10',
           // skip: 'listTable skip 0',
           limit: `listTable limit ${this.itemsPerpage}`,
-          skip: `listTable skip ${(this.activepage > 0 ? this.activepage - 1 : this.activepage) *
+          skip: `listTable skip ${
+            (this.activepage > 0 ? this.activepage - 1 : this.activepage) *
             this.itemsPerpage
-            }`,
+          }`,
         },
         paginator: {
           query: query,
@@ -209,7 +210,7 @@ export class AddWidgetModalComponent {
 
         this.isLoading = false;
       },
-      (error: any) => { },
+      (error: any) => {},
     );
   }
   // triggerPageChange() {
@@ -280,8 +281,7 @@ export class AddWidgetModalComponent {
           let apiResponse = returnAPIStatus(result.data);
           if (apiResponse.success) {
             this.callGetViewMaps(this.selectedWidgets);
-          }
-          else {
+          } else {
             this.showToaster(
               { isError: true },
               result.data[apiResponse.failedIndex || 0].message,
@@ -391,7 +391,8 @@ export class AddWidgetModalComponent {
           let isError = false;
           result.data.forEach((field: any) => {
             if (viewMaps[field.data.value]) {
-              fieldToViewMapMapping[field.data._id] = viewMaps[field.data.value];
+              fieldToViewMapMapping[field.data._id] =
+                viewMaps[field.data.value];
             }
             this.dataToBeUpdated['fields'].push(field.data);
           });

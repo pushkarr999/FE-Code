@@ -871,7 +871,7 @@ export class CommonService {
     this.completeViewMap.next(completeViewMap);
   }
   setDbConfig(dbConfig: any) {
-    console.log('setting db config ',dbConfig);
+    console.log('setting db config ', dbConfig);
     this.dbConfig = dbConfig;
   }
   setClickedNavbarField(field: any) {

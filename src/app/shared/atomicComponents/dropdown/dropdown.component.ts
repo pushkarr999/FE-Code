@@ -294,7 +294,11 @@ export class DropdownComponent
     ) {
       this.unselectedOptions = this.getUnselectedOptions();
     }
-    console.log('dropdownvaluee2', structuredClone(this.dropdownValue),this.element.key);
+    console.log(
+      'dropdownvaluee2',
+      structuredClone(this.dropdownValue),
+      this.element.key,
+    );
     //recalculating idnameMap
     if (
       ((Array.isArray(this.element.fValue) || this.element.fValue == null) &&
@@ -331,14 +335,20 @@ export class DropdownComponent
   }
 
   ngOnChanges(changes: SimpleChanges): void {
-    console.log('dropdownt onchanges before',this.element.key,this.element,this.idFvalue,this.dropdownValue,this.valueOptions)
+    console.log(
+      'dropdownt onchanges before',
+      this.element.key,
+      this.element,
+      this.idFvalue,
+      this.dropdownValue,
+      this.valueOptions,
+    );
     console.log('On changes in dropdown ', changes, this.dropdownValue);
     if (changes['tableInput']) {
       if (this.tableInput != undefined) {
         this.element = structuredClone(this.element);
         this.element.fValue = structuredClone(this.tableInput);
-        this.idFvalue = structuredClone(this.tableInput)
-        console.log('$M2MDROPDOWN ',this.element,this.valueOptions);
+        this.idFvalue = structuredClone(this.tableInput);
 
         if (
           Array.isArray(this.valueOptions) &&
@@ -372,14 +382,18 @@ export class DropdownComponent
         console.log('calculating idnamemap before',this.idNameMap,this.valueOptions,this.element.fValue,)
         //recalculating idnameMap
         if (
-          ((Array.isArray(this.element.fValue) || this.element.fValue == null) &&
+          ((Array.isArray(this.element.fValue) ||
+            this.element.fValue == null) &&
             this.element.fType == 8) ||
           this.element.fType == 9 ||
           this.element.fType == 7
         ) {
           this.idNameMap = {};
 
-          if (this.element.valueOptions && Array.isArray(this.element.valueOptions))
+          if (
+            this.element.valueOptions &&
+            Array.isArray(this.element.valueOptions)
+          )
             this.element.valueOptions?.forEach((item: any) => {
               this.idNameMap[item._id ? item._id : item.key] = item.label;
             });
@@ -399,12 +413,21 @@ export class DropdownComponent
             this.idNameMap[item.key] = item.label;
           });
         }
-        console.log('calculating idnamemap afrer',this.idNameMap,this.element.fValue,this.element)
-
-
+        console.log(
+          'calculating idnamemap afrer',
+          this.idNameMap,
+          this.element.fValue,
+          this.element,
+        );
       }
     }
-    console.log('dropdownt onchanges middle',this.element.key,structuredClone(this.element),this.idFvalue,this.dropdownValue)
+    console.log(
+      'dropdownt onchanges middle',
+      this.element.key,
+      structuredClone(this.element),
+      this.idFvalue,
+      this.dropdownValue,
+    );
 
     if (changes['element']) {
       //change the keys of type number to string so that dropdown can work
@@ -433,7 +456,13 @@ export class DropdownComponent
         if (this.idFvalue == undefined) {
           this.idFvalue = [];
         }
-        console.log('dropdownt onchanges checking',this.element.key,structuredClone(this.element),structuredClone(this.idFvalue),this.dropdownValue)
+        console.log(
+          'dropdownt onchanges checking',
+          this.element.key,
+          structuredClone(this.element),
+          structuredClone(this.idFvalue),
+          this.dropdownValue,
+        );
         //handles condition and inserts correct value in idFvalue array
         if (
           Array.isArray(this.idFvalue) &&
@@ -445,12 +474,24 @@ export class DropdownComponent
           });
         }
         this.element.fValue = this.idFvalue;
-        console.log('dropdownt onchanges final',this.element.key,structuredClone(this.element),structuredClone(this.idFvalue),this.dropdownValue)
+        console.log(
+          'dropdownt onchanges final',
+          this.element.key,
+          structuredClone(this.element),
+          structuredClone(this.idFvalue),
+          this.dropdownValue,
+        );
         //ngModel is binded on this
         this.dropdownValue = this.element.fValue;
       }
     }
-    console.log('dropdownt onchanges after',this.element.key,this.element,this.idFvalue,this.dropdownValue)
+    console.log(
+      'dropdownt onchanges after',
+      this.element.key,
+      this.element,
+      this.idFvalue,
+      this.dropdownValue,
+    );
   }
 
   ngAfterViewInit() {
@@ -994,7 +1035,6 @@ console.log('$writeValue ',input);
           this.element.fValue = result.returnData;
           this.fvalueCopy = result.returnData;
 
-
           //adding new valueoptions without duplication
           if (this.element.valueOptions)
             this.element.valueOptions = this.mergeArraysWithoutDuplicates(
@@ -1030,7 +1070,10 @@ console.log('$writeValue ',input);
           this.element = structuredClone(this.element);
           this.element = { ...this.element };
           this.onChange(result.returnData);
-          this.valueChange.emit({ value: result.returnData , key: this.element.key });
+          this.valueChange.emit({
+            value: result.returnData,
+            key: this.element.key,
+          });
         }
         if (result == null || result == undefined) {
         }
@@ -1132,12 +1175,11 @@ console.log('$writeValue ',input);
       ) {
         options = this.element.valueOptions;
       }
-      if(typeof selectedKeys[0] == 'string') {
+      if (typeof selectedKeys[0] == 'string') {
         return options.filter(
           (opt: any) => !selectedKeys.includes(String(opt[this.keyToMap])),
         );
-      }
-      else{
+      } else {
         return options.filter(
           (opt: any) => !selectedKeys.includes(opt[this.keyToMap]),
         );
@@ -1197,7 +1239,7 @@ console.log('$writeValue ',input);
   }
 
   checkDropdownValueisArray(): boolean {
-    console.log('Checking dropdown value is array',this.dropdownValue);
+    console.log('Checking dropdown value is array', this.dropdownValue);
     return Array.isArray(this.dropdownValue);
   }
   onTouched: any = () => {};

@@ -237,7 +237,7 @@ export class DetailViewComponent implements OnInit, OnDestroy {
     setTimeout(() => {
       if (this.commonService.getDbConfig())
         this.collectionType = this.commonService.getDbConfig().collectionType;
-      console.log('$collectionType ',structuredClone( this.collectionType ));
+      console.log('$collectionType ', structuredClone(this.collectionType));
       if (this.collection == 'workflows' && this.resourceId != 'addRecord') {
         this.collectionType = true;
       }

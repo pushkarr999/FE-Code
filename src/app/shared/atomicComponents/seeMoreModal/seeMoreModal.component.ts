@@ -77,7 +77,6 @@ export class SeeMoreModalComponent {
     },
   };
 
-
   closeButtonPolicy: { [key: string]: any } = {
     theme: {
       color: '#6C757D',
@@ -134,11 +133,10 @@ export class SeeMoreModalComponent {
     _id: '00000000',
     fieldviews_id: '00000000',
   };
-  dataSource: any = [
-  ];
+  dataSource: any = [];
 
   ngOnInit() {
-    console.log('data is seemore', this.data)
+    console.log('data is seemore', this.data);
     this.fValueCount = this.data.fValueCount;
     if (this.data.fValue == null) this.fValueCount = 0;
     this.selectedCountAfterSearch = this.fValueCount;
@@ -154,14 +152,24 @@ export class SeeMoreModalComponent {
     // this.displayedColumns.push('name');
     //   this.displayedColumns.push('key');
     // }
-    console.log('checking for columns',this.data.fType,this.data.queryKey,(this.data.ftype == 7 || this.data.ftype == 8) && this.data.queryKey == 'key')
-    if((this.data.fType == 7 || this.data.fType == 8) && this.data.queryKey == 'key'){
+    console.log(
+      'checking for columns',
+      this.data.fType,
+      this.data.queryKey,
+      (this.data.ftype == 7 || this.data.ftype == 8) &&
+        this.data.queryKey == 'key',
+    );
+    if (
+      (this.data.fType == 7 || this.data.fType == 8) &&
+      this.data.queryKey == 'key'
+    ) {
       this.displayedColumns.push('name');
       this.displayedColumns.push('key');
-    }
-    else if (
-      (this.data.fType == 4 ||
-      this.data.fType == 16 || ((this.data.fType == 7 || this.data.fType == 8) && this.data.queryKey == '_id')) 
+    } else if (
+      this.data.fType == 4 ||
+      this.data.fType == 16 ||
+      ((this.data.fType == 7 || this.data.fType == 8) &&
+        this.data.queryKey == '_id')
     ) {
       this.displayedColumns.push('name');
       this.displayedColumns.push('_id');

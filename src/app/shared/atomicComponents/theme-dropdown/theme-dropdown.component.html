@@ -89,7 +89,7 @@
     "
     appearance="outline"
     class="dropDownInputField themeDropdown"
-    [ngStyle]="{cursor: element.canEdit ? 'pointer':'not-allowed'}"
+    [ngStyle]="{ cursor: element.canEdit ? 'pointer' : 'not-allowed' }"
     [ngClass]="{
       maxWidth:
         element &&

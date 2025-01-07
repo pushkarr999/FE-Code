@@ -6,7 +6,10 @@ import { ToasterComponent } from '../toaster/toaster.component';
 import { showAPIStatus } from 'src/app/utilities/helpers';
 import { Router } from '@angular/router';
 import { MatSnackBar } from '@angular/material/snack-bar';
-import { BAD_REQUEST, UNAUTHORIZED } from 'src/app/utilities/constants/statusCode';
+import {
+  BAD_REQUEST,
+  UNAUTHORIZED,
+} from 'src/app/utilities/constants/statusCode';
 
 @Component({
   selector: 'app-change-password-modal',
@@ -52,15 +55,21 @@ export class ChangePasswordModalComponent {
         },
       });
       return;
-    } else if (isNewPassProper && this.currentPasswordElement.fValue == this.newPasswordElement.fValue) {
+    } else if (
+      isNewPassProper &&
+      this.currentPasswordElement.fValue == this.newPasswordElement.fValue
+    ) {
       this.snackBar.openFromComponent(
         ToasterComponent,
-        showAPIStatus([], 'Please enter password that is not matching with the current password'),
+        showAPIStatus(
+          [],
+          'Please enter password that is not matching with the current password',
+        ),
       );
       return;
     } else if (isNewPassProper && this.currentPasswordElement.fValue != '') {
       const userCredentials = this.commonService.getUserCredentials();
-      
+
       const data = {
         orgs_id: userCredentials.orgId,
         users_id: userCredentials.userId,
@@ -70,7 +79,7 @@ export class ChangePasswordModalComponent {
       };
       //Waiting for API payload and endpoint
 
-      console.log('api input',data);
+      console.log('api input', data);
 
       // this.isLoading = true;
       this.backendService.changePassword(data).subscribe(
@@ -91,7 +100,7 @@ export class ChangePasswordModalComponent {
           sessionStorage.clear();
           this.router.navigate(['/login']);
         },
-        (error) => {  
+        (error) => {
           console.log('error', error);
           // this.isLoading = false;
           // if (
@@ -108,7 +117,6 @@ export class ChangePasswordModalComponent {
         },
       );
 
-
       // this.snackBar.openFromComponent(
       //   ToasterComponent,
       //   showAPIStatus(
@@ -120,7 +128,6 @@ export class ChangePasswordModalComponent {
       //     'Waiting for API payload and endpoint',
       //   ),
       // );
-      
     } else if (this.currentPasswordElement.fValue == '') {
       this.snackBar.openFromComponent(
         ToasterComponent,
