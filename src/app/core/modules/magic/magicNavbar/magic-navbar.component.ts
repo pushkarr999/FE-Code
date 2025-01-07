@@ -37,6 +37,7 @@ import {
 } from 'src/app/utilities/constants/constants';
 import {
   flattenObj,
+  getBifurcatedDataFromField,
   getPartialEditValue,
   isNotPresent,
   removeFromViewMap,
@@ -880,7 +881,7 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
     public dialogRef: MatDialogRef<PopupComponent>,
     private activatedRoute: ActivatedRoute,
     private renderer: Renderer2,
-    private el: ElementRef,
+    private el: ElementRef
   ) {}
 
   selectTab(index: number, isDisabled: boolean | undefined): void {
@@ -973,7 +974,7 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
             property.isVisible = false;
           }
         });
-      },
+      }
     );
   }
 
@@ -999,10 +1000,10 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
 
       // Map indices to values in the original list
       this.componentList = navbarComponents[0].map(
-        (index: string) => COMPONENT_LIST[parseInt(index, 10)],
+        (index: string) => COMPONENT_LIST[parseInt(index, 10)]
       );
       this.newFieldList = navbarComponents[1].map(
-        (index: string) => NEW_FIELD_LIST[parseInt(index, 10)],
+        (index: string) => NEW_FIELD_LIST[parseInt(index, 10)]
       );
       this.newFieldListLength = Math.ceil(this.newFieldList.length / 4);
 
@@ -1130,7 +1131,7 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
         if (params['collectionId'] != undefined) {
           this.collectionId = params['collectionId'];
         }
-      },
+      }
     );
 
     //! Make it conditional according to type exists or not
@@ -1222,7 +1223,7 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
           saveSearch = completeViewMap?.saveSearch;
           // Find the index of the item with the same _id
           const index = this.ViewMapArray.findIndex(
-            (existingItem) => existingItem._id === completeViewMap._id,
+            (existingItem) => existingItem._id === completeViewMap._id
           );
 
           if (index !== -1) {
@@ -1241,7 +1242,7 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
           // Iterate through viewmap in the array and check if _id is present in viewmap array
           completeViewMap.forEach((viewmapResponse: any) => {
             const index = this.ViewMapArray.findIndex(
-              (existingItem) => existingItem._id === viewmapResponse.data._id,
+              (existingItem) => existingItem._id === viewmapResponse.data._id
             );
             //if present check the keys in the viewmap response data and update that data only at the matching viewmap array index
             if (index !== -1) {
@@ -1311,7 +1312,7 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
           contentWrapper.classList.add('fillParent');
           this.renderer.appendChild(
             widgetElement,
-            contentElement.cloneNode(true),
+            contentElement.cloneNode(true)
           );
           content_id = contentElement.id != undefined ? contentElement.id : '';
         }
@@ -1340,7 +1341,7 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
             this.renderer.insertBefore(
               componentTab,
               widgetElement,
-              referenceChild,
+              referenceChild
             );
           }
           this.gridComponents.makeWidget(widgetElement);
@@ -1360,7 +1361,7 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
             this.renderer.insertBefore(
               fieldsTab,
               widgetElement,
-              referenceChild,
+              referenceChild
             );
           }
           this.gridNewFields.makeWidget(widgetElement);
@@ -1379,9 +1380,11 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
         (
           element:
             | { field: FieldInterface; action: string; fType?: number }
-            | any,
+            | any
         ) => {
           this.previousFieldView = element.field;
+
+          console.log('THIS IS THE SELECTED ELEMENT', element);
 
           //to conditionally show edit visualization and read visualization dropdown for table columns only
           if (element?.gridType == 'column') {
@@ -1396,7 +1399,7 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
             this.selectTab(0, false);
           } else {
             this.selectedElement = element.field;
-            let parentGridKey = this.selectedElement['parentGridKey'];
+            let parentGridKey = this.selectedElement['parentGridKey'] || '';
             if (this.selectedElement && this.selectedElement['field_id']) {
               this.selectedElement._id = this.selectedElement['field_id'];
             }
@@ -1419,20 +1422,6 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
             } else {
               this.disableFieldDeleteBtn = false;
             }
-            //! OLD INPUT
-            // const input = {
-            //   orgs_id: '00000002',
-            //   departments_id: '00000001',
-            //   users_id: '00000001',
-            //   roles_id: '00000001',
-            //   resource_id: [this.selectedElement._id],
-            //   fields: {
-            //     projection: {},
-            //     fieldViews: [this.selectedElement.fieldviews_id],
-            //   },
-            //   fieldViews: [this.selectedElement.fieldviews_id],
-            //   collection: 'fields',
-            // };
 
             //! NEW INPUT
             const userCredentials = this.commonService.getUserCredentials();
@@ -1469,189 +1458,178 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
               collection: 'fields',
             };
 
-            this.isLoading = true;
-            this.magicNavLoader = true;
-            this.backendService.readv4(input).subscribe(
-              (data: any) => {
-                let editingFieldView = {
-                  ...flattenObj(data.result.fieldView[0].view),
-                  fieldviews_id: structuredClone(data.result.fieldView[0]._id),
-                };
-                const editingField = flattenObj(data.result.data);
-                editingFieldView = flattenObj(editingFieldView);
-                this.selectedElement = {
-                  ...editingFieldView,
-                  ...editingField,
-                  fieldviews_id: structuredClone(data.result.fieldView[0]._id),
-                };
+            this.populateFieldAndFieldViewTab(element.field, parentGridKey);
+            // this.isLoading = true;
+            // this.magicNavLoader = true;
+            // this.backendService.readv4(input).subscribe(
+            //   (data: any) => {
+            //     let editingFieldView = {
+            //       ...flattenObj(data.result.fieldView[0].view),
+            //       fieldviews_id: structuredClone(data.result.fieldView[0]._id),
+            //     };
+            //     const editingField = flattenObj(data.result.data);
+            //     editingFieldView = flattenObj(editingFieldView);
+            //     this.selectedElement = {
+            //       ...editingFieldView,
+            //       ...editingField,
+            //       fieldviews_id: structuredClone(data.result.fieldView[0]._id),
+            //     };
 
-                this.selectedElement['parentGridKey'] = parentGridKey;
+            //     this.selectedElement['parentGridKey'] = parentGridKey;
 
-                if (
-                  (this.router.url.includes('list?') &&
-                    this.paramsKey != this.collectionId) ||
-                  element.field.systemField
-                ) {
-                  this.disableFieldDeleteBtn = true;
-                } else {
-                  this.disableFieldDeleteBtn = false;
-                }
+            //     if (
+            //       (this.router.url.includes('list?') &&
+            //         this.paramsKey != this.collectionId) ||
+            //       element.field.systemField
+            //     ) {
+            //       this.disableFieldDeleteBtn = true;
+            //     } else {
+            //       this.disableFieldDeleteBtn = false;
+            //     }
 
-                const selectedKeys = Object.keys(this.selectedElement);
-                this.fieldsViewProperties.forEach((field: any) => {
-                  if (
-                    field.key != undefined &&
-                    selectedKeys.includes(field.key as string)
-                  ) {
-                    field.fValue = (this.selectedElement as any)[field.key];
-                  }
-                  if (
-                    field.visibleType &&
-                    !field.visibleType?.includes(this.selectedElement.fType)
-                  ) {
-                    field.hidden = true;
-                  } else {
-                    field.hidden = false;
-                  }
-                });
-                this.fieldsTabProperties.forEach((field: FieldInterface) => {
-                  // field.fValuex` = '';
-                  if (
-                    field.key != undefined &&
-                    selectedKeys.includes(field.key as string)
-                  ) {
-                    if (
-                      !Array.isArray((this.selectedElement as any)[field.key])
-                    ) {
-                      console.log(
-                        'This is the key found',
-                        field.key,
-                        (this.selectedElement as any)[field.key],
-                      );
+            //     const selectedKeys = Object.keys(this.selectedElement);
+            //     this.fieldsViewProperties.forEach((field: any) => {
+            //       if (
+            //         field.key != undefined &&
+            //         selectedKeys.includes(field.key as string)
+            //       ) {
+            //         field.fValue = (this.selectedElement as any)[field.key];
+            //       }
+            //       if (
+            //         field.visibleType &&
+            //         !field.visibleType?.includes(this.selectedElement.fType)
+            //       ) {
+            //         field.hidden = true;
+            //       } else {
+            //         field.hidden = false;
+            //       }
+            //     });
+            //     this.fieldsTabProperties.forEach((field: FieldInterface) => {
+            //       // field.fValuex` = '';
+            //       if (
+            //         field.key != undefined &&
+            //         selectedKeys.includes(field.key as string)
+            //       ) {
+            //         if (
+            //           !Array.isArray((this.selectedElement as any)[field.key])
+            //         ) {
+            //           if (
+            //             (this.selectedElement as any)[field.key] == undefined ||
+            //             (this.selectedElement as any)[field.key] == null
+            //           ) {
+            //             field.fValue = '';
+            //           } else {
+            //             field.fValue = (this.selectedElement as any)[field.key];
+            //           }
+            //           // this.cdr.detectChanges();
+            //         } else if (
+            //           Array.isArray((this.selectedElement as any)[field.key]) &&
+            //           field.key == 'valueOptions'
+            //         ) {
+            //           field.fValue = (this.selectedElement as any)[field.key];
+            //         } else if (
+            //           Array.isArray((this.selectedElement as any)[field.key])
+            //         ) {
+            //           //Commenting below code for assigning fvalue for multiselect Dropdown
+            //           // field.fValue = (this.selectedElement as any)[field.key]
+            //           //   .map((item: any) => item.name)
+            //           //   .join(', ');
+            //           field.fValue = (this.selectedElement as any)[
+            //             field.key
+            //           ].map((item: any) => item._id);
+            //           //  this.cdr.detectChanges();
+            //         }
+            //       }
+            //       if (
+            //         field.key != undefined &&
+            //         // (field.key == 'key' ||
+            //         field.key == 'primaryKey' &&
+            //         // )
+            //         // ||
+            //         // field.key == 'dbConfig.dbType')
+            //         element.action == 'create'
+            //       ) {
+            //         field.canEdit = true;
+            //       } else if (field.key != undefined && field.key == 'key') {
+            //         field.canEdit = false;
+            //       }
+            //       if (
+            //         field.visibleType &&
+            //         !field.visibleType?.includes(
+            //           this.selectedElement.fType as number
+            //         )
+            //       ) {
+            //         field.hidden = true;
+            //       } else {
+            //         field.hidden = false;
+            //       }
+            //       if (
+            //         field.key != undefined &&
+            //         (field.key == 'access.view' ||
+            //           field.key == 'access.control')
+            //       ) {
+            //         const roles: any = [];
+            //         this.roleList?.forEach((role: any) => {
+            //           roles.push({
+            //             key: role['_id'],
+            //             label: role['name'],
+            //           });
+            //         });
+            //         field.valueOptions = roles;
+            //       }
+            //     });
 
-                      if (
-                        (this.selectedElement as any)[field.key] == undefined ||
-                        (this.selectedElement as any)[field.key] == null
-                      ) {
-                        field.fValue = '';
-                      } else {
-                        field.fValue = (this.selectedElement as any)[field.key];
-                      }
-                      // this.cdr.detectChanges();
-                    } else if (
-                      Array.isArray((this.selectedElement as any)[field.key]) &&
-                      field.key == 'valueOptions'
-                    ) {
-                      field.fValue = (this.selectedElement as any)[field.key];
-                    } else if (
-                      Array.isArray((this.selectedElement as any)[field.key])
-                    ) {
-                      //Commenting below code for assigning fvalue for multiselect Dropdown
-                      // field.fValue = (this.selectedElement as any)[field.key]
-                      //   .map((item: any) => item.name)
-                      //   .join(', ');
-                      field.fValue = (this.selectedElement as any)[
-                        field.key
-                      ].map((item: any) => item._id);
-                      //  this.cdr.detectChanges();
-                    }
-                  }
-                  if (
-                    field.key != undefined &&
-                    // (field.key == 'key' ||
-                    field.key == 'primaryKey' &&
-                    // )
-                    // ||
-                    // field.key == 'dbConfig.dbType')
-                    element.action == 'create'
-                  ) {
-                    field.canEdit = true;
-                  } else if (field.key != undefined && field.key == 'key') {
-                    field.canEdit = false;
-                  }
-                  if (
-                    field.visibleType &&
-                    !field.visibleType?.includes(
-                      this.selectedElement.fType as number,
-                    )
-                  ) {
-                    field.hidden = true;
-                  } else {
-                    field.hidden = false;
-                  }
-                  if (
-                    field.key != undefined &&
-                    (field.key == 'access.view' ||
-                      field.key == 'access.control')
-                  ) {
-                    const roles: any = [];
-                    this.roleList?.forEach((role: any) => {
-                      roles.push({
-                        key: role['_id'],
-                        label: role['name'],
-                      });
-                    });
-                    field.valueOptions = roles;
-                  }
-                });
+            //     //keeping a copy of feilds properties to compare changes while saving
+            //     this.fieldsTabProperties.forEach((field) => {
+            //       if (
+            //         field.key != undefined &&
+            //         field.fValue != undefined &&
+            //         field.hidden != true
+            //       ) {
+            //         // if(field.key != 'valueOptions')
+            //         this.fieldsNewCopy[field.key] = field.fValue;
+            //         // if(field.key == 'valueOptions')
+            //         // console.log('fieldsnewcopyval',field,field.fValue)
+            //       }
+            //     });
 
-                //keeping a copy of feilds properties to compare changes while saving
-                this.fieldsTabProperties.forEach((field) => {
-                  if (
-                    field.key != undefined &&
-                    field.fValue != undefined &&
-                    field.hidden != true
-                  ) {
-                    // if(field.key != 'valueOptions')
-                    this.fieldsNewCopy[field.key] = field.fValue;
-                    // if(field.key == 'valueOptions')
-                    // console.log('fieldsnewcopyval',field,field.fValue)
-                  }
-                });
+            //     this.cdr.detectChanges();
+            //     this.magicNavLoader = false;
 
-                this.cdr.detectChanges();
-                this.magicNavLoader = false;
+            //     this.isLoading = false;
+            //     this.commonService.setMagicModeLoaderListener(false);
+            //   },
+            //   (err) => {
+            //     this.isLoading = false;
+            //     this.magicNavLoader = false;
+            //     this.commonService.setMagicModeLoaderListener(false);
+            //   }
+            // );
 
-                this.isLoading = false;
-                this.commonService.setMagicModeLoaderListener(false);
-              },
-              (err) => {
-                this.isLoading = false;
-                this.magicNavLoader = false;
-                this.commonService.setMagicModeLoaderListener(false);
-              },
-            );
-
-            this.toggleDisabledTabs(false);
-            // this.fieldsTabProperties[4].fValue =
-            // this.selectedElement?.query?.userQuery;
-            // this.fieldsTabProperties[4].fValue =
-            //   '_id == 1 and fields.desc == True and ( country_id == 001 or phone_sanitized == "" or ( email == "" and lang == "en_IN" ) or type == "contact" )';
-            this.selectTab(3, false);
+            // this.toggleDisabledTabs(false);
+            // // this.fieldsTabProperties[4].fValue =
+            // // this.selectedElement?.query?.userQuery;
+            // // this.fieldsTabProperties[4].fValue =
+            // //   '_id == 1 and fields.desc == True and ( country_id == 001 or phone_sanitized == "" or ( email == "" and lang == "en_IN" ) or type == "contact" )';
+            // this.selectTab(3, false);
           }
         },
         (error) => {
           console.log('error while subscribing', error);
-        },
+        }
       );
   }
 
   loadNavGrid() {
-    let hashmapNewField = this.newFieldList.reduce(
-      (acc: any, item: any) => {
-        acc[item.id] = item;
-        return acc;
-      },
-      {} as { [key: string]: any },
-    );
+    let hashmapNewField = this.newFieldList.reduce((acc: any, item: any) => {
+      acc[item.id] = item;
+      return acc;
+    }, {} as { [key: string]: any });
 
-    let hashmapComponents = this.componentList.reduce(
-      (acc: any, item: any) => {
-        acc[item.id] = item;
-        return acc;
-      },
-      {} as { [key: string]: any },
-    );
+    let hashmapComponents = this.componentList.reduce((acc: any, item: any) => {
+      acc[item.id] = item;
+      return acc;
+    }, {} as { [key: string]: any });
 
     let i = 0;
     // console.log('Component grid ', this.componentGrid);
@@ -1668,14 +1646,14 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
           });
           i++;
           const component = this.el.nativeElement.querySelector(
-            `[data-target='components_${id}']`,
+            `[data-target='components_${id}']`
           );
           // item.style.visibility = 'visible';
           this.renderer.setStyle(component, 'visibility', 'visible');
         } else {
           // item.style.visibility = 'hidden';
           const component = this.el.nativeElement.querySelector(
-            `[data-target='components_${id}']`,
+            `[data-target='components_${id}']`
           );
           this.renderer.setStyle(component, 'visibility', 'hidden');
         }
@@ -1696,12 +1674,12 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
           });
           i++;
           const element = this.el.nativeElement.querySelector(
-            `[data-target='newFields_${id}']`,
+            `[data-target='newFields_${id}']`
           );
           this.renderer.setStyle(element, 'visibility', 'visible');
         } else {
           const element = this.el.nativeElement.querySelector(
-            `[data-target='newFields_${id}']`,
+            `[data-target='newFields_${id}']`
           );
           this.renderer.setStyle(element, 'visibility', 'hidden');
         }
@@ -1724,10 +1702,10 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
 
         // Map indices to values in the original list
         this.componentList = navbarComponents[0].map(
-          (index: string) => COMPONENT_LIST[parseInt(index, 10)],
+          (index: string) => COMPONENT_LIST[parseInt(index, 10)]
         );
         this.newFieldList = navbarComponents[1].map(
-          (index: string) => NEW_FIELD_LIST[parseInt(index, 10)],
+          (index: string) => NEW_FIELD_LIST[parseInt(index, 10)]
         );
         this.newFieldListLength = Math.ceil(this.newFieldList.length / 4);
 
@@ -1768,7 +1746,7 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
           if (obj.view.body[fieldId].childs) {
             const result = searchInChilds(
               obj.view.body[fieldId].childs,
-              fieldIdToFind,
+              fieldIdToFind
             );
             if (result) {
               return obj;
@@ -1787,7 +1765,7 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
         if (childs[childId].childs) {
           const foundInChilds = searchInChilds(
             childs[childId].childs,
-            fieldIdToFind,
+            fieldIdToFind
           );
           if (foundInChilds) {
             return true;
@@ -1880,7 +1858,7 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
       },
       (err: any) => {
         this.isLoading = false;
-      },
+      }
     );
   }
 
@@ -1980,7 +1958,7 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
           if (parseInt(value.fValue) == 0) {
             this.snackBar.openFromComponent(
               ToasterComponent,
-              showAPIStatus([], 'Items Per Page must be greater than 0'),
+              showAPIStatus([], 'Items Per Page must be greater than 0')
             );
             this.isError = true;
           } else {
@@ -2042,8 +2020,8 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
                 ToasterComponent,
                 showAPIStatus(
                   result.data || [{ isSuccess: true }],
-                  result.message || result.body?.message,
-                ),
+                  result.message || result.body?.message
+                )
               );
               //updating viewmap with new data and calling setCompleteViewMap
               Object.keys(data).forEach((key) => {
@@ -2057,8 +2035,8 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
                 ToasterComponent,
                 showAPIStatus(
                   [],
-                  result.data[apiResponse.failedIndex || 0].message,
-                ),
+                  result.data[apiResponse.failedIndex || 0].message
+                )
               );
             }
           },
@@ -2066,9 +2044,9 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
             this.commonService.setMagicModeLoaderListener(false);
             this.snackBar.openFromComponent(
               ToasterComponent,
-              showAPIStatus([], error.error.message),
+              showAPIStatus([], error.error.message)
             );
-          },
+          }
         );
       }
     }
@@ -2157,8 +2135,8 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
             ToasterComponent,
             showAPIStatus(
               fieldResult.data || [{ isSuccess: true }],
-              fieldResult.message || fieldResult.body.message,
-            ),
+              fieldResult.message || fieldResult.body.message
+            )
           );
         } else {
           this.commonService.setMagicModeLoaderListener(false);
@@ -2166,8 +2144,8 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
             ToasterComponent,
             showAPIStatus(
               [],
-              fieldResult.data[apiResponse.failedIndex || 0].message,
-            ),
+              fieldResult.data[apiResponse.failedIndex || 0].message
+            )
           );
         }
       },
@@ -2175,9 +2153,9 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
         this.commonService.setMagicModeLoaderListener(false);
         this.snackBar.openFromComponent(
           ToasterComponent,
-          showAPIStatus([], error.error.message),
+          showAPIStatus([], error.error.message)
         );
-      },
+      }
     );
   }
   setSelectedElementProperty(value: any, key: any) {
@@ -2334,14 +2312,14 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
               this.selectedElement.key = fields.key; //Add this, needed for setting new key for selected element after updating
               let currentViewMap = this.findViewMapbyFieldId(
                 this.ViewMapArray,
-                this.updateFieldId,
+                this.updateFieldId
               );
 
               let shouldStop = updateKeyInViewMap(
                 currentViewMap.view['body'],
                 this.selectedElement._id,
                 this.selectedElement.fieldviews_id,
-                fields.key,
+                fields.key
               );
 
               if (!shouldStop) {
@@ -2349,7 +2327,7 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
                   currentViewMap.view['header'],
                   this.selectedElement._id,
                   this.selectedElement.fieldviews_id,
-                  fields.key,
+                  fields.key
                 );
 
                 if (!shouldStop) {
@@ -2357,7 +2335,7 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
                     currentViewMap.view['footer'],
                     this.selectedElement._id,
                     this.selectedElement.fieldviews_id,
-                    fields.key,
+                    fields.key
                   );
                 }
               }
@@ -2388,8 +2366,8 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
                       ToasterComponent,
                       showAPIStatus(
                         result.data || [{ isSuccess: true }],
-                        result.message || result.body.message,
-                      ),
+                        result.message || result.body.message
+                      )
                     );
                     this.fieldsTabProperties[1].canEdit = false;
                     this.commonService.changePage(0);
@@ -2400,8 +2378,8 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
                       showAPIStatus(
                         [],
                         fieldResult.data[apiResponseInternal.failedIndex || 0]
-                          .message,
-                      ),
+                          .message
+                      )
                     );
                     this.commonService.setMagicModeLoaderListener(false);
                   }
@@ -2410,9 +2388,9 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
                   this.commonService.setMagicModeLoaderListener(false);
                   this.snackBar.openFromComponent(
                     ToasterComponent,
-                    showAPIStatus([], error.error.message),
+                    showAPIStatus([], error.error.message)
                   );
-                },
+                }
               );
             } else {
               this.commonService.setUpdate(this.completeViewMap.view);
@@ -2420,8 +2398,8 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
                 ToasterComponent,
                 showAPIStatus(
                   fieldResult.data || [{ isSuccess: true }],
-                  fieldResult.message || fieldResult.body.message,
-                ),
+                  fieldResult.message || fieldResult.body.message
+                )
               );
               this.commonService.changePage(0);
             }
@@ -2430,8 +2408,8 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
               ToasterComponent,
               showAPIStatus(
                 [],
-                fieldResult.data[apiResponse.failedIndex || 0].message,
-              ),
+                fieldResult.data[apiResponse.failedIndex || 0].message
+              )
             );
             this.commonService.setMagicModeLoaderListener(false);
           }
@@ -2441,9 +2419,9 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
           this.commonService.setMagicModeLoaderListener(false);
           this.snackBar.openFromComponent(
             ToasterComponent,
-            showAPIStatus([], error.error.message),
+            showAPIStatus([], error.error.message)
           );
-        },
+        }
       );
     }
   }
@@ -2551,7 +2529,7 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
 
       this.gridComponents = GridStack.init(
         this.rowOptionsComponents,
-        components,
+        components
       );
 
       this.gridComponents.column(12);
@@ -2573,7 +2551,7 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
           let isCanvas = false;
           if (el.getAttribute('id') == 'components') {
             const componentId = (el.childNodes[0] as HTMLElement).getAttribute(
-              'id',
+              'id'
             );
             if (componentData[componentId as string][0].fType == '8') {
               isCanvas = true;
@@ -2582,7 +2560,7 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
 
           if (el.getAttribute('id') == 'components') {
             const componentId = (el.childNodes[0] as HTMLElement).getAttribute(
-              'id',
+              'id'
             );
             if (componentData[componentId as string][0].fType == '101') {
               node.h = 1;
@@ -2604,7 +2582,7 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
           }
 
           this.commonService.setWidgetDragStart(event, el);
-        },
+        }
       );
 
       this.gridComponents.on(
@@ -2618,7 +2596,7 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
           });
           this.commonService.setWidgetDragStop(event, el);
           this.loadNavGrid();
-        },
+        }
       );
     }
 
@@ -2662,7 +2640,7 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
           }
 
           this.commonService.setWidgetDragStart(event, el);
-        },
+        }
       );
 
       this.gridNewFields.on(
@@ -2676,7 +2654,7 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
           });
           this.commonService.setWidgetDragStop(event, el);
           this.loadNavGrid();
-        },
+        }
       );
     }
 
@@ -2770,5 +2748,146 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
       });
       console.log('getting url back true', urlObj, this.disableBack);
     }
+  }
+
+  populateFieldAndFieldViewTab(element: FieldInterface, parentGridKey: string) {
+    let fields: FieldInterface = {};
+    let fieldViews: FieldInterface = {};
+    let extra = {};
+    // getBifurcatedDataFromField(flattenObj(element), fields, fieldViews, extra);
+    let flattenedElement = flattenObj(element);
+    console.log('THIS IS THE SELECTED ELEMENT', flattenedElement);
+
+    this.isLoading = true;
+    this.magicNavLoader = true;
+
+    // let editingFieldView = {
+    //   ...flattenObj(data.result.fieldView[0].view),
+    //   fieldviews_id: structuredClone(data.result.fieldView[0]._id),
+    // };
+    // const editingField = flattenObj(data.result.data);
+    // editingFieldView = flattenObj(editingFieldView);
+    this.selectedElement = flattenedElement;
+
+    this.selectedElement['parentGridKey'] = parentGridKey;
+
+    if (
+      (this.router.url.includes('list?') &&
+        this.paramsKey != this.collectionId) ||
+      element.systemField
+    ) {
+      this.disableFieldDeleteBtn = true;
+    } else {
+      this.disableFieldDeleteBtn = false;
+    }
+
+    const selectedKeys = Object.keys(this.selectedElement);
+    this.fieldsViewProperties.forEach((field: any) => {
+      if (
+        field.key != undefined &&
+        selectedKeys.includes(field.key as string)
+      ) {
+        field.fValue = (this.selectedElement as any)[field.key];
+      }
+      if (
+        field.visibleType &&
+        !field.visibleType?.includes(this.selectedElement.fType)
+      ) {
+        field.hidden = true;
+      } else {
+        field.hidden = false;
+      }
+    });
+
+    this.fieldsTabProperties.forEach((field: FieldInterface) => {
+      // field.fValuex` = '';
+      if (
+        field.key != undefined &&
+        selectedKeys.includes(field.key as string)
+      ) {
+        if (!Array.isArray((this.selectedElement as any)[field.key])) {
+          if (
+            (this.selectedElement as any)[field.key] == undefined ||
+            (this.selectedElement as any)[field.key] == null
+          ) {
+            field.fValue = '';
+          } else {
+            field.fValue = (this.selectedElement as any)[field.key];
+          }
+          // this.cdr.detectChanges();
+        } else if (
+          Array.isArray((this.selectedElement as any)[field.key]) &&
+          field.key == 'valueOptions'
+        ) {
+          field.fValue = (this.selectedElement as any)[field.key];
+        } else if (Array.isArray((this.selectedElement as any)[field.key])) {
+          //Commenting below code for assigning fvalue for multiselect Dropdown
+          // field.fValue = (this.selectedElement as any)[field.key]
+          //   .map((item: any) => item.name)
+          //   .join(', ');
+          field.fValue = (this.selectedElement as any)[field.key].map(
+            (item: any) => item._id
+          );
+          //  this.cdr.detectChanges();
+        }
+      }
+      if (
+        field.key != undefined &&
+        // (field.key == 'key' ||
+        field.key == 'primaryKey' &&
+        // )
+        // ||
+        // field.key == 'dbConfig.dbType')
+        element.action == 'create'
+      ) {
+        field.canEdit = true;
+      } else if (field.key != undefined && field.key == 'key') {
+        field.canEdit = false;
+      }
+      if (
+        field.visibleType &&
+        !field.visibleType?.includes(this.selectedElement.fType as number)
+      ) {
+        field.hidden = true;
+      } else {
+        field.hidden = false;
+      }
+      if (
+        field.key != undefined &&
+        (field.key == 'access.view' || field.key == 'access.control')
+      ) {
+        const roles: any = [];
+        this.roleList?.forEach((role: any) => {
+          roles.push({
+            key: role['_id'],
+            label: role['name'],
+          });
+        });
+        field.valueOptions = roles;
+      }
+    });
+
+    //keeping a copy of feilds properties to compare changes while saving
+    this.fieldsTabProperties.forEach((field) => {
+      if (
+        field.key != undefined &&
+        field.fValue != undefined &&
+        field.hidden != true
+      ) {
+        // if(field.key != 'valueOptions')
+        this.fieldsNewCopy[field.key] = field.fValue;
+        // if(field.key == 'valueOptions')
+        // console.log('fieldsnewcopyval',field,field.fValue)
+      }
+    });
+
+    this.cdr.detectChanges();
+    this.magicNavLoader = false;
+
+    this.isLoading = false;
+    this.commonService.setMagicModeLoaderListener(false);
+
+    this.toggleDisabledTabs(false);
+    this.selectTab(3, false);
   }
 }

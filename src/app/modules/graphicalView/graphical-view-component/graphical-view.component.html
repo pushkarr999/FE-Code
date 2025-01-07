@@ -16,7 +16,9 @@
 
   <div
     class="bodyListView"
-    *ngIf="widgetCardFields?.length != 0 && !isBodyLoading"
+    *ngIf="widgetCardFields?.length != 0"
+    #bodyGraphicalView
+    id="bodyGraphicalView"
   >
     <app-ui-builder
       [bgColor]="'#fff'"

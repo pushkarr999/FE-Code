@@ -36,6 +36,7 @@ export class ButtonComponent {
   tooltipText: any = '';
 
   @Output() submitEmitter: EventEmitter<any> = new EventEmitter();
+  @Output() clickEmitter: EventEmitter<any> = new EventEmitter();
   @ViewChild(MatMenuTrigger) menuTrigger!: MatMenuTrigger;
   isMenuOpen: boolean = false;
   isLinkActive: boolean = false;
@@ -48,7 +49,7 @@ export class ButtonComponent {
     private commonService: CommonService,
     private router: Router,
     private overlayContainer: OverlayContainer,
-    private renderer: Renderer2,
+    private renderer: Renderer2
   ) {}
 
   ngOnInit() {
@@ -64,10 +65,12 @@ export class ButtonComponent {
   callCta(item: FieldInterface, event: Event, type: string) {
     if (!this.isLoading) {
       this.isMenuOpen = !this.isMenuOpen;
+
+      this.clickEmitter.emit(event);
       if (type === 'menu') {
         this.commonService.setMenuOpen(true, this.menuTrigger);
         const overlayPane = document.querySelector(
-          '.cdk-overlay-pane .mat-mdc-menu-panel',
+          '.cdk-overlay-pane .mat-mdc-menu-panel'
         );
         if (overlayPane) {
           (overlayPane as HTMLElement).style.marginTop = '8px';
@@ -103,6 +106,7 @@ export class ButtonComponent {
           if (!isNotPresent(item.cta)) {
             this.commonService.callCta(item);
           }
+
           this.submitEmitter.emit();
         }
       }

@@ -97,6 +97,7 @@ export class CommonService {
   private completeViewMap = new BehaviorSubject<any>('');
   private passwordError = new BehaviorSubject<any>('');
   private codeUpdateListener = new Subject<any>();
+  private gridInit = new Subject<any>();
   private filterMenuListener = new Subject<any>();
   private magicModeLoaderListener = new Subject<any>();
   private widgetDataSubscriptionListener = new Subject<any>();
@@ -292,7 +293,7 @@ export class CommonService {
     fields: FieldInterface[],
     fieldView: FieldInterface[],
     data: any,
-    isGeneric: boolean,
+    isGeneric: boolean
   ) {
     if (isGeneric) {
       this.genericViewInformation = {
@@ -466,7 +467,7 @@ export class CommonService {
     name: string;
   }[];
   private tableColumnsListener = new BehaviorSubject<typeof this.tableColumns>(
-    this.tableColumns,
+    this.tableColumns
   );
 
   private setDatainMagicNavbarlistener = new BehaviorSubject<any>({});
@@ -758,7 +759,7 @@ export class CommonService {
   }
   setToken(
     accessToken: string,
-    refreshToken: string | null,
+    refreshToken: string | null
     // rememberMe: boolean | string,
   ) {
     let rememberMe = this.getRememberMe();
@@ -920,6 +921,14 @@ export class CommonService {
     this.selectedElement = key;
   }
 
+  getGridInitialized() {
+    return this.gridInit.asObservable();
+  }
+
+  setGridInitialized(gridKey: any) {
+    this.gridInit.next(gridKey);
+  }
+
   getCodeUpdate() {
     return this.codeUpdateListener.asObservable();
   }
@@ -985,7 +994,7 @@ export class CommonService {
 
   setBreadcrumb(
     breadcrumb: BreadcrumbInterface[],
-    poppedItemArr?: BreadcrumbInterface[],
+    poppedItemArr?: BreadcrumbInterface[]
   ) {
     // if(breadcrumb.length > 1 && breadcrumb[0].name === 'toBeRemoved'){
     //     this.breadcrumb = breadcrumb.slice(1);
@@ -1199,7 +1208,7 @@ export class CommonService {
   }
 
   setselectElementForAddResource(
-    element: { key: string; name: string } | null,
+    element: { key: string; name: string } | null
   ) {
     this.selectElementForAddResource = element;
   }

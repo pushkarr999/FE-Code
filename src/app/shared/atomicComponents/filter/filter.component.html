@@ -111,7 +111,7 @@
     ></mat-icon>
   </div>
   <app-filter-content
-    *ngIf="testFlag && !loading && !noDataFound"
+    *ngIf="testFlag && !noDataFound"
     [trigger]="filterIcon"
     [completeViewMap]="completeViewMap"
     [filterPolicy]="filterPolicy"
@@ -178,7 +178,6 @@
   (click)="stopPropagation($event)"
 >
   <div class="inputMenuContent" id="filterComponent">
-    <!-- SARVESH -->
     <div
       *ngIf="showDropdown"
       class="custom-dropdown"

@@ -21,6 +21,7 @@ export class IconComponent {
   @ViewChild('menuIcon') menuIcon!: MatMenu;
   isMenuOpen: boolean = false;
   menuRowHeight: number = 0;
+  @ViewChild(MatMenuTrigger) trigger!: MatMenuTrigger;
 
   constructor(private commonService: CommonService) {}
   ngOnInit() {

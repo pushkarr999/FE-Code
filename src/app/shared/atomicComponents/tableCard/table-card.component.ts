@@ -86,7 +86,7 @@ export class TableCardComponent {
     private activatedRoute: ActivatedRoute,
     public router: Router,
     private snackBar: MatSnackBar,
-    private dialog: MatDialog,
+    private dialog: MatDialog
   ) {
     this.applyAffecteeSubscription = this.commonService
       .getApplyAffectee()
@@ -100,6 +100,7 @@ export class TableCardComponent {
   }
 
   ngOnInit() {
+    this.commonService.setGridInitialized(this.element.parentGridKey);
     //we need resource ID to fetch data of table
     this.activatedRoute.queryParams.subscribe((params) => {
       if (params['resourceId'] != undefined) {
@@ -247,7 +248,7 @@ export class TableCardComponent {
     fieldviews_id: string[],
     skip: string,
     limit: string,
-    sort: string,
+    sort: string
   ) {
     let projectionTemp = projection;
 
@@ -258,7 +259,7 @@ export class TableCardComponent {
       '',
       skip,
       limit,
-      sort,
+      sort
     );
 
     const userCredentials = this.commonService.getUserCredentials();
@@ -337,7 +338,7 @@ export class TableCardComponent {
           }' and ${this.element.key}.idx in [${this.element.fValue.map(
             (item: any) => {
               return `${item.idx}`;
-            },
+            }
           )}]`;
         } else if (newFieldFormat[tableKey.key]['query'] == undefined) {
           newFieldFormat[tableKey.key]['query'] = `_id eq '${
@@ -345,7 +346,7 @@ export class TableCardComponent {
           }' and ${this.element.key}.idx in [${this.element.fValue.map(
             (item: any) => {
               return `${item.idx}`;
-            },
+            }
           )}]`;
         } else {
           newFieldFormat[tableKey.key]['query'] = ` and _id eq '${
@@ -353,7 +354,7 @@ export class TableCardComponent {
           }' and ${this.element.key}.idx in [${this.element.fValue.map(
             (item: any) => {
               return `${item.idx}`;
-            },
+            }
           )}]`;
         }
       }
@@ -409,7 +410,7 @@ export class TableCardComponent {
         }
 
         this.gridstackPolicy['header'] = structuredClone(
-          this.viewMap.view.header,
+          this.viewMap.view.header
         ) as any;
 
         //set paginator manually for aoo
@@ -441,15 +442,15 @@ export class TableCardComponent {
           result.result.data,
           fValueLength, //pass deviceCount here
           this.resourcePerPage, //pass items per page hardcode 50
-          this.activePage, //always first page is 1 while init
+          this.activePage //always first page is 1 while init
         );
 
         this.gridstackPolicy['body'] = structuredClone(
-          this.viewMap.view.body,
+          this.viewMap.view.body
         ) as any;
         console.log(
           'list view data...',
-          structuredClone(this.viewMap.view.body),
+          structuredClone(this.viewMap.view.body)
         );
 
         //for aoo we take the parent elements data
@@ -464,7 +465,7 @@ export class TableCardComponent {
           this.activePage, //always first page is 1 while init
           this.commonService,
           'list',
-          {},
+          {}
         );
 
         addAffectee(this.commonService, this.gridstackPolicy);
@@ -502,7 +503,7 @@ export class TableCardComponent {
       (error: any) => {
         this.tableCardLoading = false;
         console.log('!! error from read', error);
-      },
+      }
     );
   }
 
@@ -583,7 +584,7 @@ export class TableCardComponent {
           let tableData = this.gridstackPolicy['body'][keys[0]].fValue;
           let insertObj: any = {};
           let columnKeys = Object.keys(
-            this.gridstackPolicy['body'][keys[0]].childs,
+            this.gridstackPolicy['body'][keys[0]].childs
           );
 
           columnKeys.forEach((fieldId: string) => {
@@ -601,7 +602,7 @@ export class TableCardComponent {
           const max = resultData.reduce(
             (prev: any, current: any) =>
               prev.idx > current.idx ? prev : current,
-            0,
+            0
           );
 
           insertObj['idx'] = max.idx;
@@ -649,7 +650,7 @@ export class TableCardComponent {
             this.activePage, //always first page is 1 while init
             this.commonService,
             'list',
-            {},
+            {}
           );
           // this.element.fValue = result.data[0].data[this.element.key || ''];
           makeGridsterPolicy(
@@ -662,7 +663,7 @@ export class TableCardComponent {
             this.activePage, //always first page is 1 while init
             this.commonService,
             'list',
-            {},
+            {}
           );
           addAffectee(this.commonService, this.gridstackPolicy);
 
@@ -671,25 +672,22 @@ export class TableCardComponent {
             showAPIStatus(
               result.data || [{ isSuccess: true }],
               result.message,
-              'Update',
-            ),
+              'Update'
+            )
           );
         } else {
           this.snackBar.openFromComponent(
             ToasterComponent,
-            showAPIStatus(
-              [],
-              result.data[apiResponse.failedIndex || 0].message,
-            ),
+            showAPIStatus([], result.data[apiResponse.failedIndex || 0].message)
           );
         }
       },
       (error: any) => {
         this.snackBar.openFromComponent(
           ToasterComponent,
-          showAPIStatus([], error.error.message),
+          showAPIStatus([], error.error.message)
         );
-      },
+      }
     );
   }
   //this is used to add relations in many to many
@@ -783,7 +781,7 @@ export class TableCardComponent {
                 let oldData = this.gridstackPolicy['body'][keys[0]].fValue;
 
                 let newData = response.filter((item: any) =>
-                  newIds.includes(item._id),
+                  newIds.includes(item._id)
                 );
 
                 let finalData = newData.concat(oldData);
@@ -827,7 +825,7 @@ export class TableCardComponent {
                   this.activePage, //always first page is 1 while init
                   this.commonService,
                   'list',
-                  {},
+                  {}
                 );
                 // this.element.fValue = result.data[0].data[this.element.key || ''];
                 makeGridsterPolicy(
@@ -840,7 +838,7 @@ export class TableCardComponent {
                   this.activePage, //always first page is 1 while init
                   this.commonService,
                   'list',
-                  {},
+                  {}
                 );
                 addAffectee(this.commonService, this.gridstackPolicy);
                 // this.getViewData(this.readAPIData.query, this.readAPIData.projection,
@@ -852,8 +850,8 @@ export class TableCardComponent {
                   showAPIStatus(
                     result.data || [{ isSuccess: true }],
                     result.message,
-                    'Update',
-                  ),
+                    'Update'
+                  )
                 );
               } else {
                 this.snackBar.openFromComponent(
@@ -861,18 +859,18 @@ export class TableCardComponent {
                   showAPIStatus(
                     [],
                     result.data[apiResponse.failedIndex || 0].message,
-                    'Error',
-                  ),
+                    'Error'
+                  )
                 );
               }
             },
             (err) => {
               this.snackBar.openFromComponent(
                 ToasterComponent,
-                showAPIStatus([], err.error.message),
+                showAPIStatus([], err.error.message)
               );
               console.log('search error: ', err);
-            },
+            }
           );
         }
       }
@@ -947,7 +945,7 @@ export class TableCardComponent {
             'This is the navBarInfo',
             updateSource,
             this.commonService.getNavbarPolicy(),
-            this.commonService.getClickedNavbarField(),
+            this.commonService.getClickedNavbarField()
           );
 
           //!CHANGE TO ALL TYPE 12 FIELDS
@@ -995,7 +993,7 @@ export class TableCardComponent {
                     console.log('This is data', resultData);
 
                     const findIndex = existingFValue.findIndex(
-                      (value: any) => value._id == resultData.data._id,
+                      (value: any) => value._id == resultData.data._id
                     );
 
                     findIndex !== -1 && existingFValue.splice(findIndex, 1);
@@ -1009,7 +1007,7 @@ export class TableCardComponent {
                   this.readAPIData.fieldviews_id,
                   this.readAPIData.skip,
                   this.readAPIData.limit,
-                  this.readAPIData.sort,
+                  this.readAPIData.sort
                 );
 
                 //give response to table again
@@ -1052,8 +1050,8 @@ export class TableCardComponent {
                   showAPIStatus(
                     result.data || [{ isSuccess: true }],
                     result.message,
-                    'Update',
-                  ),
+                    'Update'
+                  )
                 );
               } else {
                 this.tableCardLoading = false;
@@ -1061,8 +1059,8 @@ export class TableCardComponent {
                   ToasterComponent,
                   showAPIStatus(
                     [],
-                    result.data[apiResponse.failedIndex || 0].message,
-                  ),
+                    result.data[apiResponse.failedIndex || 0].message
+                  )
                 );
                 // console.log('search error: ', err);
               }
@@ -1071,10 +1069,10 @@ export class TableCardComponent {
               this.tableCardLoading = false;
               this.snackBar.openFromComponent(
                 ToasterComponent,
-                showAPIStatus([], err.error.message),
+                showAPIStatus([], err.error.message)
               );
               console.log('search error: ', err);
-            },
+            }
           );
         }
       }
@@ -1197,15 +1195,15 @@ export class TableCardComponent {
                   this.readAPIData.fieldviews_id,
                   this.readAPIData.skip,
                   this.readAPIData.limit,
-                  this.readAPIData.sort,
+                  this.readAPIData.sort
                 );
                 this.snackBar.openFromComponent(
                   ToasterComponent,
                   showAPIStatus(
                     result.data || [{ isSuccess: true }],
                     result.message,
-                    'Update',
-                  ),
+                    'Update'
+                  )
                 );
               } else {
                 this.snackBar.openFromComponent(
@@ -1213,8 +1211,8 @@ export class TableCardComponent {
                   showAPIStatus(
                     [],
                     result.data[apiResponse.failedIndex || 0].message,
-                    'Update',
-                  ),
+                    'Update'
+                  )
                 );
               }
             },
@@ -1222,10 +1220,10 @@ export class TableCardComponent {
               this.tableCardLoading = false;
               this.snackBar.openFromComponent(
                 ToasterComponent,
-                showAPIStatus([], err.error.message),
+                showAPIStatus([], err.error.message)
               );
               console.log('search error: ', err);
-            },
+            }
           );
         }
       }
@@ -1319,7 +1317,7 @@ export class TableCardComponent {
         delete fValue[key]['check'];
         let unequalObjects = this.areObjectsEqual(
           fValue[key],
-          this.tablefValue[key] || [],
+          this.tablefValue[key] || []
         );
         console.log('These are unequal objects', unequalObjects);
 
@@ -1441,15 +1439,15 @@ export class TableCardComponent {
                     this.readAPIData.fieldviews_id,
                     this.readAPIData.skip,
                     this.readAPIData.limit,
-                    this.readAPIData.sort,
+                    this.readAPIData.sort
                   );
                   this.snackBar.openFromComponent(
                     ToasterComponent,
                     showAPIStatus(
                       result.data || [{ isSuccess: true }],
                       result.message,
-                      'Update',
-                    ),
+                      'Update'
+                    )
                   );
                 } else {
                   this.tableCardLoading = false;
@@ -1458,8 +1456,8 @@ export class TableCardComponent {
                     showAPIStatus(
                       [],
                       result.data[apiResponse.failedIndex || 0].message,
-                      'Update',
-                    ),
+                      'Update'
+                    )
                   );
                 }
               },
@@ -1467,10 +1465,10 @@ export class TableCardComponent {
                 this.tableCardLoading = false;
                 this.snackBar.openFromComponent(
                   ToasterComponent,
-                  showAPIStatus([], err.error.message),
+                  showAPIStatus([], err.error.message)
                 );
                 console.log('search error: ', err);
-              },
+              }
             );
           } else {
             this.snackBar.openFromComponent(ToasterComponent, {
@@ -1518,8 +1516,8 @@ export class TableCardComponent {
                     showAPIStatus(
                       [],
                       `${policyItem?.name} cannot be empty`,
-                      'Update',
-                    ),
+                      'Update'
+                    )
                   );
                   return;
                 }
@@ -1663,7 +1661,7 @@ export class TableCardComponent {
                           dayNum,
                           hours24,
                           minutesNum,
-                          secondsNum,
+                          secondsNum
                         );
 
                         // Convert the date to UTC or use as needed
@@ -1971,7 +1969,7 @@ export class TableCardComponent {
       'Table card component typeId ',
       typeId,
       ' source ',
-      this.element.dbConfig?.source,
+      this.element.dbConfig?.source
     );
     if (typeId.length > 0 && this.element.dbConfig?.source != 'workflows') {
       let resourceType = this.commonService.getResourceType();
@@ -1998,7 +1996,7 @@ export class TableCardComponent {
                 acc[item.idx] = item; // Using idx as the key
                 return acc;
               },
-              {},
+              {}
             );
 
             value.forEach((val: any) => {
@@ -2022,17 +2020,14 @@ export class TableCardComponent {
             showAPIStatus(
               result.data || [{ isSuccess: true }],
               result.message,
-              'Update',
-            ),
+              'Update'
+            )
           );
         } else {
           this.tableCardLoading = false;
           this.snackBar.openFromComponent(
             ToasterComponent,
-            showAPIStatus(
-              [],
-              result.data[apiResponse.failedIndex || 0].message,
-            ),
+            showAPIStatus([], result.data[apiResponse.failedIndex || 0].message)
           );
         }
       },
@@ -2040,16 +2035,16 @@ export class TableCardComponent {
         this.tableCardLoading = false;
         this.snackBar.openFromComponent(
           ToasterComponent,
-          showAPIStatus([], error.error.message),
+          showAPIStatus([], error.error.message)
         );
-      },
+      }
     );
   }
 
   throwError(message: string) {
     this.snackBar.openFromComponent(
       ToasterComponent,
-      showAPIStatus([], message),
+      showAPIStatus([], message)
     );
   }
 
@@ -2072,7 +2067,7 @@ export class TableCardComponent {
       'setting urls',
       this.router.url,
       this.router,
-      this.activatedRoute,
+      this.activatedRoute
     );
     this.commonService.setUrl(this.router.url);
     console.log('setting urls2', this.commonService.getUrl());

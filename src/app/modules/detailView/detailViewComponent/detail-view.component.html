@@ -1,6 +1,6 @@
 <app-breadcrumb *ngIf="!isMagicModeEnabled"></app-breadcrumb>
 
-<div class="detailViewComponent" *ngIf="!isBodyLoading">
+<div class="detailViewComponent" #bodyContainer>
   <div class="headerdetailView" *ngIf="!isMagicModeEnabled">
     <!-- <app-loader style="margin: 50%" *ngIf="isLoading"></app-loader> -->
     <app-ui-builder
@@ -27,7 +27,7 @@
       [bgColor]="'#FFFFFF'"
       [tabContainer]="true"
       [gridsterPolicy]="genericGridsterPolicy['body']"
-      *ngIf="!isBodyLoading && isPolicyPresent(genericGridsterPolicy['body'])"
+      *ngIf="isPolicyPresent(genericGridsterPolicy['body'])"
       [gridKey]="'genericBody'"
       [viewMap]="genericViewMap"
       [viewMapType]="viewMapType"
@@ -42,7 +42,7 @@
     <app-ui-builder
       [bgColor]="'#F9FAFA'"
       [gridsterPolicy]="gridsterPolicy['body']"
-      *ngIf="!isBodyLoading && !noViewMapFound && collectionType"
+      *ngIf="!noViewMapFound && collectionType"
       [gridKey]="'body'"
       [viewMap]="viewMap"
       [tabContainer]="true"
@@ -50,7 +50,7 @@
       [viewMapId]="viewMapId + 'header'"
       [totalColumns]="12"
       [gridstackOptions]="gridstackBodyOptions"
-      [autoHeight]="false"
+      [autoHeight]="true"
       [isMagic]="isMagicModeEnabled"
     ></app-ui-builder>
   </div>
