@@ -7,6 +7,7 @@
 >
   <div
     class="labelAndIcon"
+    [ngStyle]="{cursor:magicModeEnabled?'pointer':''}"
     *ngIf="
       element &&
       ((element[1240] &&
@@ -18,6 +19,7 @@
   >
     <label
       class="textAreaLabel"
+      [ngStyle]="{cursor:magicModeEnabled?'pointer':''}"
       *ngIf="
         element &&
         ((element[1240] &&
@@ -32,6 +34,7 @@
       >{{ element.name }}
     </label>
     <span
+    [ngStyle]="{cursor:magicModeEnabled?'pointer':'default'}"
       *ngIf="
         element.name &&
         element.name.length > 0 &&
@@ -80,10 +83,9 @@
     class="textAreaFormField"
     [ngStyle]="{
       cursor:
-        element.canEdit ||
-        element['1240'].canEdit ||
-        !isEditable() ||
-        element.edit?.isEditable
+        (element.canEdit ||
+        element['1240'].canEdit||
+        element.edit?.isEditable)&&(!magicModeEnabled || inMagicModal)
           ? 'text'
           : 'not-allowed',
     }"
@@ -135,7 +137,10 @@
       (click)="openModal()"
       (input)="inputChanges($event)"
       [placeholder]="element.placeHolder + ''"
-      [ngStyle]="{overflow: 'hidden !important', cursor: !element.canEdit||magicModeEnabled?'not-allowed':'text'}"
+      [ngStyle]="{overflow: 'hidden !important',cursor:
+      (element.canEdit && element.edit?.isEditable && !magicModeEnabled)||(inMagicModal && magicModeEnabled && element.canEdit) 
+        ? 'text'
+        : 'not-allowed',}"
       [(ngModel)]="getModel"
       ngDefaultControl
     ></textarea>
@@ -153,7 +158,7 @@
     >
   </mat-form-field>
   <mat-icon
-    [ngClass]="element.canEdit ? 'textAreaIcon' : 'textAreaIconDisabled'"
+    [ngClass]="(element.canEdit && element.edit?.isEditable && !magicModeEnabled)||(inMagicModal && magicModeEnabled && element.canEdit)  ? 'textAreaIcon' : 'textAreaIconDisabled'"
     *ngIf="
       element['1240'].valRepresentation == 28 &&
       element &&

@@ -3273,6 +3273,7 @@ export class TableComponent implements OnChanges, AfterViewInit {
   }
 
   getDropdownValues(value: any, column: any) {
+    console.log('$getDropdownValues',value);
     if (value != null) {
       if (column.fType == 7) {
         if (typeof value == 'object' && !Array.isArray(value)) {

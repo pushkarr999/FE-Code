@@ -145,6 +145,7 @@ export class TimeDropdownComponent
   timeElement1: any = {
     '1240': {
       valRepresentation: 18,
+      visibility:3
     },
     canEdit: true,
     name: 'Start Time',
@@ -153,6 +154,7 @@ export class TimeDropdownComponent
   timeElement2: any = {
     '1240': {
       valRepresentation: 18,
+      visibility:3
     },
     canEdit: true,
     fValue: 0,

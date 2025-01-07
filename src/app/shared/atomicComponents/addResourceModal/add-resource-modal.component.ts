@@ -409,7 +409,7 @@ export class AddRecourceModalComponent {
 
   addBtnClicked(addBtn: any) {
     const qParams = this.activatedRoute.snapshot.queryParams;
-
+console.log('singleSelectedID ',this.singleSelectedID,this.isRelationalModal,this.data);
     if (this.singleSelectedID.length > 0) {
       if (!this.isRelationalModal) {
         if (!this.data['isFieldList'] && this.data['type'] != 'addRelation') {
@@ -450,9 +450,11 @@ export class AddRecourceModalComponent {
 
         if (this.searchBar && this.searchBar.cleanUpSubscription)
           this.searchBar.cleanUpSubscription(); // Unsubscribing all events in searchbar before calling
-        if (addBtn.cta['click'].detail?.data?.params?.collection)
-          addBtn.cta['click'].detail.data.params.collection = { _id: qParams['collectionId'], key: qParams['collection'], },
+        if (addBtn.cta['click'].detail?.data?.params?.collection){
 
+          addBtn.cta['click'].detail.data.params.collection = { _id: qParams['collectionId'], key: qParams['collection'], }
+        }
+console.log('$calling cta ',addBtn);
             this.commonService.callCta(addBtn);
 
         this.dialogRef.close();

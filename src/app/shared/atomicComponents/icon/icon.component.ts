@@ -25,18 +25,14 @@ export class IconComponent {
   constructor(private commonService: CommonService) { }
   ngOnInit() {
     if (this.element && this.element.hasOwnProperty('childs')) {
-      console.log('$element has childs', this.element);
       for (let childs in this.element['childs']) {
-        console.log('$element has childs', this.element);
 
         if (this.element['childs'][childs] !== undefined) {
-          console.log('$element has childs', this.element);
 
           let childElement = this.element['childs'][childs];
           if (childElement['1240']?.layout !== undefined)
-            console.log('$element has childs', this.element);
 
-          this.menuRowHeight += childElement['1240'].layout?.rows;
+            this.menuRowHeight += childElement['1240'].layout?.rows;
         }
       }
     }

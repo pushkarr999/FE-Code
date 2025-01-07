@@ -1824,6 +1824,7 @@ export class DetailViewComponent implements OnInit, OnDestroy {
                   }
                 });
                 if (!error) {
+                  this.snackBar.openFromComponent(ToasterComponent,showAPIStatus(result.data,result.message))
                   const qParams = this.activatedRoute.snapshot.queryParams;
                   this.route.navigate(['/list'], {
                     queryParams: {

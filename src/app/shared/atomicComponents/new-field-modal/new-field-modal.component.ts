@@ -180,7 +180,7 @@ export class NewFieldModalComponent implements OnInit, AfterViewInit {
       this.keyField?.fValue?.length > 0
     ) {
       this.data.item.data[0]['name'] = this.labelField.fValue;
-      this.data.item.data[0]['key'] = this.keyField.fValue;
+      this.data.item.data[0]['key'] = this.keyField.fValue.replace(/\s/g, '');
 
       if (this.buttonId === '5' || this.buttonId === '16') {
         if (

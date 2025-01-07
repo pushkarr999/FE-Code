@@ -443,7 +443,7 @@
                             (valueChange)="setProperty($event, j)"
                             [tableInput]="row[column?.value?.key || '_id']"
                             [element]="column.value"
-                            [magicModeEnabled]="magicModeEnabled"
+                            [magicModeEnabled]="magicModeEnabled" [valueOptions]="row[column?.value?.key || '_id']"
                           ></app-dropdown>
                         </div>
 

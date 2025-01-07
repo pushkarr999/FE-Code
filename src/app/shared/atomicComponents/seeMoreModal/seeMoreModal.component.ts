@@ -166,6 +166,7 @@ export class SeeMoreModalComponent {
       this.displayedColumns.push('name');
       this.displayedColumns.push('_id');
     }
+    console.log('displayed columns: ', this.displayedColumns);
     // if(this.data.ftype == 4 || this.data.ftype == 16){
     //   this.displayedColumns.push('label');
     //   this.displayedColumns.push('key');
@@ -371,9 +372,9 @@ export class SeeMoreModalComponent {
         }
         if (typeof this.data.fValue == 'object' && this.data.fValue != null) {
           this.dataSource = Object.entries(this.data.fValueMap)
-            .filter(([key, value]) => key == this.data.fValue.key)
+            .filter(([key, value]) => this.data.fValue.key?key == this.data.fValue.key: key == this.data.fValue._id) // checking for both key or _id
             .map(([key, value]) => ({
-              _id: key,
+              [this.data?.queryKey == 'key' ? 'key' : '_id']: key,
               name: value,
               check: true,
             }));
@@ -386,13 +387,14 @@ export class SeeMoreModalComponent {
               this.data.apiInput.fields.listTable.query.slice(0, index).trim(); // Trim to remove extra spaces if needed
           }
           //add new query for changed fvalue
-          this.data.apiInput.fields.listTable.query += ` and _id nin ['${this.data.fValue?.key}'] `;
+          this.data.apiInput.fields.listTable.query += ` and ${this.data?.queryKey == 'key' ? 'key' : '_id'} nin ['${this.data.fValue?.key}'] `;
         } else if (
           typeof this.data.fValue == 'string' &&
           this.data.fValue != null
         ) {
+          let key = 
           this.dataSource.push({
-            _id: this.data.fValue,
+            [this.data?.queryKey == 'key' ? 'key' : '_id']: this.data.fValue,
             name: this.data.fValueMap[this.data.fValue],
             check: true,
           });
@@ -405,7 +407,7 @@ export class SeeMoreModalComponent {
               this.data.apiInput.fields.listTable.query.slice(0, index).trim(); // Trim to remove extra spaces if needed
           }
           //add new query for changed fvalue
-          this.data.apiInput.fields.listTable.query += ` and _id nin ['${this.data?.fValue}'] `;
+          this.data.apiInput.fields.listTable.query += ` and ${this.data?.queryKey == 'key' ? 'key' : '_id'} nin ['${this.data?.fValue}'] `;
         }
         //setting selected data & pushing to selected items
         if (

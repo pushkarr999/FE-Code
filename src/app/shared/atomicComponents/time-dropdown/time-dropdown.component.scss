@@ -10,6 +10,9 @@
   color: inherit;
   font-size: inherit;
 }
+.placeHolderDiv{
+  color:#adb5bd !important;
+}
 .timeDropdownContainer {
   display: flex;
   // min-width: 100%;
@@ -285,6 +288,7 @@ button {
 .outerFormFieldFb {
   width: 310px;
   max-width: 310px;
+  cursor: pointer;
   // min-width: 200px;
   margin-bottom: 0 !important;
   ::ng-deep
@@ -324,7 +328,7 @@ button {
 .labelDiv {
   font-size: 12px !important;
   font-family: poppins;
-  color: #6c757d !important;
+  color: #6c757d ;
   max-width: 37ch;
   text-overflow: ellipsis !important;
   display: flex;

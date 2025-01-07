@@ -6,12 +6,30 @@
     rgba(255, 255, 255, 0.75) 100%
   );
   backdrop-filter: blur(4px);
-  padding: 0.25rem 1rem;
+  border-radius: 4px;
+  // padding: 0.25rem 1rem;
+
+  padding: 0.5rem 1rem;
+  height: max-content;
+  width: max-content;
+  max-width: 20rem;
+  max-height: 10rem;
   .tooltipText {
-    box-sizing: 0px 4px 4px 0px #ffffff40 inset;
+    // box-sizing: 0px 4px 4px 0px #ffffff40 inset;
     font-size: 0.75rem;
     font-family: "Poppins";
-    text-wrap: nowrap;
+    // text-wrap: nowrap;
+
+    line-height: 16px;
+    white-space: pre-line;        
+    overflow: hidden;         
+    text-overflow: ellipsis;         
+    display: block;  
+    // padding-top: 0.5rem;
+    // height:6rem;
+  max-height: 10rem;
+
+
   }
   .title {
     //styleName: text-body-bold;
