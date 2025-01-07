@@ -47,7 +47,7 @@
     (click)="callCta(element)"
     [ngClass]="[
       element.childs !== undefined ? 'cursorClass' : '',
-      selected ? 'strokeColor' : ''
+      selected ? 'strokeColor' : '',
     ]"
   ></mat-icon>
 </div>
@@ -58,6 +58,7 @@
   [xPosition]="isWidgetRenderer ? 'before' : 'after'"
 >
   <!-- changes have occurred -->
+
   <app-ui-builder
     [bgColor]="'white'"
     [resourceId]="resourceId"

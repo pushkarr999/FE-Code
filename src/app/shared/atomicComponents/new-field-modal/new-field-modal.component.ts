@@ -52,9 +52,10 @@ export class NewFieldModalComponent implements OnInit, AfterViewInit {
     // private commonService: CommonService,
     private snackBar: MatSnackBar,
     // private backendService: BackendService,
-    @Inject(MAT_DIALOG_DATA) public data: any
-  ) // private activatedRoute: ActivatedRoute,
-  {}
+    @Inject(MAT_DIALOG_DATA) public data: any,
+  ) {
+    // private activatedRoute: ActivatedRoute,
+  }
   labelField: FieldInterface = {
     name: 'Name',
     canEdit: true,
@@ -149,7 +150,7 @@ export class NewFieldModalComponent implements OnInit, AfterViewInit {
       this.elementData.buttonId,
       this.buttonId,
       this.data,
-      this.dataTypeField
+      this.dataTypeField,
     );
   }
   ngAfterViewInit(): void {}
@@ -188,13 +189,13 @@ export class NewFieldModalComponent implements OnInit, AfterViewInit {
         ) {
           this.data.item.data[0]['valueType'] = parseInt(
             this.dataTypeField.fValue,
-            10
+            10,
           );
           console.log(
             'no error new-field-modal',
             this.labelField,
             this.keyField,
-            this.dataTypeField
+            this.dataTypeField,
           );
           this.dialogRef.close(this.data);
           return;
@@ -203,11 +204,11 @@ export class NewFieldModalComponent implements OnInit, AfterViewInit {
             'error new-field-modal invalid value type',
             this.labelField,
             this.keyField,
-            this.dataTypeField
+            this.dataTypeField,
           );
           this.snackBar.openFromComponent(
             ToasterComponent,
-            showAPIStatus([], 'Invalid Data Type', 'mail')
+            showAPIStatus([], 'Invalid Data Type', 'mail'),
           );
           return;
         }
@@ -218,18 +219,18 @@ export class NewFieldModalComponent implements OnInit, AfterViewInit {
         'no error new-field-modal',
         this.labelField,
         this.keyField,
-        this.dataTypeField
+        this.dataTypeField,
       );
     } else {
       console.log(
         'error new-field-modal invalid label and key',
         this.labelField,
         this.keyField,
-        this.dataTypeField
+        this.dataTypeField,
       );
       this.snackBar.openFromComponent(
         ToasterComponent,
-        showAPIStatus([], 'Invalid Label or Key', 'mail')
+        showAPIStatus([], 'Invalid Label or Key', 'mail'),
       );
     }
   }
@@ -242,7 +243,7 @@ export class NewFieldModalComponent implements OnInit, AfterViewInit {
   throwError(message: string) {
     this.snackBar.openFromComponent(
       ToasterComponent,
-      showAPIStatus([], message)
+      showAPIStatus([], message),
     );
   }
 

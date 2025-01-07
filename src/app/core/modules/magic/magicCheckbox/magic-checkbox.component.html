@@ -43,26 +43,30 @@
       <div class="checkbox-container">
         <input
           [disabled]="!child.canEdit"
-          [ngStyle]="{cursor:child.canEdit?'pointer':'not-allowed'}"
+          [ngStyle]="{ cursor: child.canEdit ? 'pointer' : 'not-allowed' }"
           (click)="toggleArrayCheckbox($event, child.key)"
           class="checkboxInput"
           type="checkbox"
           id="checkbox"
           [id]="child.key"
           [(ngModel)]="child.fValue"
-        /> 
+        />
         <label
           [for]="child.key"
           class="checkbox"
-          [ngStyle]="{cursor:child.canEdit?'pointer':'not-allowed !important'}"
-          [ngClass]="child.canEdit==false ? 'disabled' : ''"
+          [ngStyle]="{
+            cursor: child.canEdit ? 'pointer' : 'not-allowed !important',
+          }"
+          [ngClass]="child.canEdit == false ? 'disabled' : ''"
         ></label>
       </div>
       <label
         [for]="child.key"
-        [ngStyle]="{cursor:child.canEdit?'pointer':'not-allowed !important'}"
+        [ngStyle]="{
+          cursor: child.canEdit ? 'pointer' : 'not-allowed !important',
+        }"
         class="checkboxLabel"
-        [ngClass]="child.canEdit==false ? 'disabledCheck' : ''"
+        [ngClass]="child.canEdit == false ? 'disabledCheck' : ''"
       >
         {{ child.label }}
       </label>

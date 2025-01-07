@@ -3,7 +3,7 @@ label: visibility != 0, -->
 <div class="labelContainer" [customStyle]="item">
   <div
     class="labelAndIcon"
-    [ngStyle]="{cursor:isMagicModeEnabled?'pointer':''}"
+    [ngStyle]="{ cursor: isMagicModeEnabled ? 'pointer' : '' }"
     [ngClass]="{
       savedlabelIcon: item.key === 'saved',
       chipsWidthTo0:
@@ -28,11 +28,11 @@ label: visibility != 0, -->
   >
     <label
       class="label"
-      [ngStyle]="{cursor:isMagicModeEnabled?'pointer !important':''}"
+      [ngStyle]="{ cursor: isMagicModeEnabled ? 'pointer !important' : '' }"
       [ngClass]="{
         label: visibility != 0,
         'disabled-label': !item.canEdit && item.fType && item.fType == 0,
-       
+
         savelabel: visibility === 0 && item.key === 'saved',
         chipsLabel:
           item.key === 'filterChipsContainer' ||

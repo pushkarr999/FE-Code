@@ -118,7 +118,7 @@ export class CanvasComponent implements OnInit, OnDestroy, AfterViewInit {
   constructor(
     private commonService: CommonService,
     private backendService: BackendService,
-    private snackBar: MatSnackBar
+    private snackBar: MatSnackBar,
   ) {}
   ngOnInit(): void {
     this.widgetPolicies = this.commonService.getWidgetPolicies();
@@ -252,7 +252,7 @@ export class CanvasComponent implements OnInit, OnDestroy, AfterViewInit {
           flattenObj(this.element.childs[key]),
           fields,
           fieldViews,
-          extra
+          extra,
         );
         fieldViews = unflattenObject(fieldViews);
 
@@ -293,8 +293,8 @@ export class CanvasComponent implements OnInit, OnDestroy, AfterViewInit {
               showAPIStatus(
                 fieldViewResult.data || [{ isSuccess: true }],
                 'Widget updated successfully',
-                'Update'
-              )
+                'Update',
+              ),
             );
 
             this.commonService.setGraphicData({ isLoading: false, data: null });
@@ -307,8 +307,8 @@ export class CanvasComponent implements OnInit, OnDestroy, AfterViewInit {
               showAPIStatus(
                 [],
                 fieldViewResult.data[apiResponse.failedIndex || 0].message,
-                'Update'
-              )
+                'Update',
+              ),
             );
           }
         },
@@ -319,10 +319,10 @@ export class CanvasComponent implements OnInit, OnDestroy, AfterViewInit {
             showAPIStatus(
               [],
               'Failed to add widget. Please try again.',
-              'Update'
-            )
+              'Update',
+            ),
           );
-        }
+        },
       );
     }
   }
@@ -357,7 +357,7 @@ export class CanvasComponent implements OnInit, OnDestroy, AfterViewInit {
 
     this.commonService.setCanvasState(
       this.element.key as string,
-      toggleElement.fValue
+      toggleElement.fValue,
     );
   }
 

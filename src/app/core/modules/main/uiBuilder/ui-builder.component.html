@@ -1,4 +1,5 @@
 <!-- autoHeight ? '' : 'fullHeight', !!Need to check why this condition is added-->
+
 <div
   class="grid-stack editable overlayHidden"
   [ngClass]="[
@@ -12,7 +13,7 @@
       : '',
     isInsideTableCard && viewMapId.indexOf('tableCardBody') != -1
       ? 'border-bottom-left-radius-6px border-bottom-right-radius-6px'
-      : ''
+      : '',
   ]"
   *ngIf="gridsterPolicy"
   [id]="element && element.key ? element.key : viewMapId"
@@ -52,10 +53,10 @@
       id == "filters"
         ? " Filters"
         : id == "groupBy"
-        ? " Groups"
-        : id == "saved"
-        ? " Saved Searches"
-        : " Data"
+          ? " Groups"
+          : id == "saved"
+            ? " Saved Searches"
+            : " Data"
     }}
   </div>
 
@@ -149,7 +150,7 @@
             !item.value['1240'].visible.isVisible &&
             showHiddenElements
               ? 'hiddenElement'
-              : ''
+              : '',
           ]"
           *ngIf="
             item.value['1240'].layout !== undefined &&

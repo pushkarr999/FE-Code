@@ -1,7 +1,7 @@
 <div class="dateTimeContainer" [customStyle]="element">
   <div
     class="labelAndIcon"
-    [ngStyle]="{cursor:magicModeEnabled?'pointer':''}"
+    [ngStyle]="{ cursor: magicModeEnabled ? 'pointer' : '' }"
     *ngIf="
       element &&
       ((element[1240] &&
@@ -12,7 +12,7 @@
     "
   >
     <label
-    [ngStyle]="{cursor:magicModeEnabled?'pointer':''}"
+      [ngStyle]="{ cursor: magicModeEnabled ? 'pointer' : '' }"
       class="dateTimeLabel"
       *ngIf="
         element &&
@@ -28,7 +28,7 @@
       >{{ element.name }}
     </label>
     <span
-    [ngStyle]="{cursor:magicModeEnabled?'pointer':'default'}"
+      [ngStyle]="{ cursor: magicModeEnabled ? 'pointer' : 'default' }"
       *ngIf="
         element.name &&
         element.name.length > 0 &&

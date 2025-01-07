@@ -4,7 +4,7 @@
   // cursor: pointer;
   align-items: center;
 }
-.disabledCheck{
+.disabledCheck {
   cursor: not-allowed;
 }
 // .disabledCheckBoxLabel{
@@ -21,7 +21,7 @@
     position: relative;
     // cursor: pointer;
   }
-  
+
   input[type="checkbox"]:checked {
     background-color: #30d5c8;
     border: 1px solid #63666a;
@@ -53,9 +53,8 @@
 }
 
 .checkboxLabel {
- 
   align-items: center;
-  
+
   margin-left: 1rem;
   color: #d6d8d9;
   font-family: Poppins;
@@ -64,7 +63,6 @@
   line-height: 130%;
   text-align: left;
 }
-
 
 .Label {
   align-items: center;

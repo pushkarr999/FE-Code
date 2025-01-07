@@ -76,8 +76,8 @@
   <mat-form-field
     appearance="outline"
     #matMenuTrigger
-        matInput
-        [matMenuTriggerFor]="menu"
+    matInput
+    [matMenuTriggerFor]="menu"
     (click)="opened()"
     [ngClass]="[
       parent == 'formBuilder' ? 'outerFormFieldFb' : 'outerFormField',
@@ -98,8 +98,13 @@
           element.visibility !== VISIBILITY_ENUM['LABEL']))
     "
   >
-    <div class="labelDiv"[ngClass]="fValueCalculated && fValueCalculated.length>0?'':'placeHolderDiv'">
-      {{ fValueCalculated||element.placeHolder }}
+    <div
+      class="labelDiv"
+      [ngClass]="
+        fValueCalculated && fValueCalculated.length > 0 ? '' : 'placeHolderDiv'
+      "
+    >
+      {{ fValueCalculated || element.placeHolder }}
     </div>
     <div class="iconInputContainer">
       <input

@@ -5,7 +5,7 @@
 >
   <div
     class="labelAndIcon"
-    [ngStyle]="{cursor:magicModeEnabled?'pointer':''}"
+    [ngStyle]="{ cursor: magicModeEnabled ? 'pointer' : '' }"
     *ngIf="
       element &&
       ((element[1240] &&
@@ -19,7 +19,7 @@
   >
     <label
       class="Label"
-      [ngStyle]="{cursor:magicModeEnabled?'pointer':''}"
+      [ngStyle]="{ cursor: magicModeEnabled ? 'pointer' : '' }"
       *ngIf="
         element &&
         element[1240] &&
@@ -36,7 +36,7 @@
       >{{ element.name }}
     </label>
     <span
-    [ngStyle]="{cursor:magicModeEnabled?'pointer':'default'}"
+      [ngStyle]="{ cursor: magicModeEnabled ? 'pointer' : 'default' }"
       *ngIf="
         element[1240].visibility ==
           VISIBILITY_ENUM['LABEL_WITH_COLON_AND_VALUE'] ||
@@ -110,7 +110,12 @@
 
           <label
             [for]="child.key"
-            [ngClass]="(element.canEdit&&!magicModeEnabled)||(element.canEdit&&inMagicModal) ? 'checkbox' : 'checkboxDisabled'"
+            [ngClass]="
+              (element.canEdit && !magicModeEnabled) ||
+              (element.canEdit && inMagicModal)
+                ? 'checkbox'
+                : 'checkboxDisabled'
+            "
           ></label>
         </div>
         <label [for]="child.key" class="checkboxLabel">
@@ -132,7 +137,7 @@
         <label
           [for]="element.key"
           [ngClass]="
-          element.canEdit&& (!magicModeEnabled || inMagicModal)
+            element.canEdit && (!magicModeEnabled || inMagicModal)
               ? 'checkbox'
               : 'checkboxDisabled disabled'
           "
