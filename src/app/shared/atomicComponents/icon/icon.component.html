@@ -1,8 +1,13 @@
-<div *ngIf="
+<div
+  *ngIf="
     element !== undefined &&
     (element.fValue !== undefined || element.fIcon !== undefined)
-  ">
-  <div class="hoverIcon" *ngIf="element.childs" [ngClass]="{
+  "
+>.
+  <div
+    class="hoverIcon"
+    *ngIf="element.childs"
+    [ngClass]="{
       'margin-left-12px':
         isWidgetRenderer &&
         parentPolicy &&
@@ -16,25 +21,51 @@
         parentPolicy['1240'] &&
         parentPolicy['1240'].layout &&
         parentPolicy['1240'].layout.cols >= 6,
-    }">
-    <mat-icon *ngIf="element.childs && !magicModeEnabled" [svgIcon]="element.fValue || element.fIcon"
-      [customStyle]="element" [matMenuTriggerFor]="menuIcon" #menuIconTrigger="matMenuTrigger"
-      (click)="callCta(element)" [ngClass]="element.childs !== undefined ? 'cursorClass' : ''"></mat-icon>
+    }"
+  >
+    <mat-icon
+      *ngIf="element.childs && !magicModeEnabled"
+      [svgIcon]="element.fValue || element.fIcon"
+      [customStyle]="element"
+      [matMenuTriggerFor]="menuIcon"
+      #menuIconTrigger="matMenuTrigger"
+      (click)="callCta(element)"
+      [ngClass]="element.childs !== undefined ? 'cursorClass' : ''"
+    ></mat-icon>
 
-    <mat-icon *ngIf="element.childs && magicModeEnabled" [svgIcon]="element.fValue || element.fIcon"
-      [customStyle]="element" [ngClass]="element.childs !== undefined ? 'cursorClass' : ''"></mat-icon>
+    <mat-icon
+      *ngIf="element.childs && magicModeEnabled"
+      [svgIcon]="element.fValue || element.fIcon"
+      [customStyle]="element"
+      [ngClass]="element.childs !== undefined ? 'cursorClass' : ''"
+    ></mat-icon>
   </div>
-  <mat-icon *ngIf="!element.childs" [svgIcon]="element.fValue || element.fIcon" [customStyle]="element"
-    (click)="callCta(element)" [ngClass]="[
+  <mat-icon
+    *ngIf="!element.childs"
+    [svgIcon]="element.fValue || element.fIcon"
+    [customStyle]="element"
+    (click)="callCta(element)"
+    [ngClass]="[
       element.childs !== undefined ? 'cursorClass' : '',
       selected ? 'strokeColor' : '',
-    ]"></mat-icon>
+    ]"
+  ></mat-icon>
 </div>
-<mat-menu #menuIcon="matMenu" style="height: 200px" (close)="closeMenu()"
-  [xPosition]="(isWidgetRenderer?'before':'after')">
+<mat-menu
+  #menuIcon="matMenu"
+  style="height: 200px"
+  (close)="closeMenu()"
+  [xPosition]="isWidgetRenderer ? 'before' : 'after'"
+>
   <!-- changes have occurred -->
-   
-  <app-ui-builder [bgColor]="'white'" [resourceId]="resourceId" [canvasId]="canvasId"
-    *ngIf="element !== undefined && element.childs != undefined && isMenuOpen" class="heightClass"
-    [gridsterPolicy]="element.childs" [ngStyle]="{ height: menuRowHeight * 16 + 'px' }"></app-ui-builder>
+
+  <app-ui-builder
+    [bgColor]="'white'"
+    [resourceId]="resourceId"
+    [canvasId]="canvasId"
+    *ngIf="element !== undefined && element.childs != undefined && isMenuOpen"
+    class="heightClass"
+    [gridsterPolicy]="element.childs"
+    [ngStyle]="{ height: menuRowHeight * 16 + 'px' }"
+  ></app-ui-builder>
 </mat-menu>

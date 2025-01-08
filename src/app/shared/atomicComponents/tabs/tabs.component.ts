@@ -342,7 +342,7 @@ export class TabsComponent implements AfterViewInit {
             field: this.tabs[elementKey.key],
             action: 'edit',
           });
-          this.commonService.setMagicModeLoaderListener(true);
+          // this.commonService.setMagicModeLoaderListener(true);
           const element = document.getElementById(elementKey.key + 'tab');
           if (element !== undefined) {
             this.renderer.setStyle(element, 'outline', '1px solid #30D5C8');
@@ -377,7 +377,7 @@ export class TabsComponent implements AfterViewInit {
               action: 'edit',
             });
             this.commonService.setSelectedElementKey(elementKey);
-            this.commonService.setMagicModeLoaderListener(true);
+            // this.commonService.setMagicModeLoaderListener(true);
             this.renderer.setStyle(
               elementSelected,
               'outline',
@@ -452,7 +452,7 @@ export class TabsComponent implements AfterViewInit {
           }, 100);
           const element = document.getElementById(elementKey.key + 'tabs');
           this.tabElementSelected = true;
-          this.commonService.setMagicModeLoaderListener(true);
+          // this.commonService.setMagicModeLoaderListener(true);
           if (element !== undefined)
             this.renderer.setStyle(element, 'border', '4px solid #30D5C8');
         }

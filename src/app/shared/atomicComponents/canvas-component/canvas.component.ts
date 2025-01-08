@@ -163,7 +163,7 @@ export class CanvasComponent implements OnInit, OnDestroy, AfterViewInit {
   }
 
   private initializeGridStack(): void {
-    console.log('initializeGridStack ');
+    console.log('initializeGridStack in canvas ');
     if (this.element.key !== undefined) {
       let element = document.getElementById(this.element.key);
 
@@ -210,6 +210,8 @@ export class CanvasComponent implements OnInit, OnDestroy, AfterViewInit {
         });
         this.gridstackEventListener();
         this.gridInitialized = true;
+
+        this.commonService.setGridInitialized(this.element.parentGridKey);
       }
     }
   }

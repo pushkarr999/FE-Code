@@ -3,57 +3,43 @@ import {
   OnDestroy,
   OnInit,
   ElementRef,
-  ChangeDetectionStrategy,
-  ChangeDetectorRef,
+  ViewChild,
 } from '@angular/core';
-import { MatDialog, MAT_DIALOG_DATA } from '@angular/material/dialog';
+import { MatDialog } from '@angular/material/dialog';
 import { MatSnackBar } from '@angular/material/snack-bar';
-import { ActivatedRoute, NavigationEnd, Router } from '@angular/router';
-import {
-  CompactType,
-  DisplayGrid,
-  GridType,
-  GridsterConfig,
-} from 'angular-gridster2';
-import { GridItemHTMLElement, GridStack, GridStackOptions } from 'gridstack';
-import { Subscription, filter } from 'rxjs';
+import { ActivatedRoute, Router } from '@angular/router';
+import { GridStackOptions } from 'gridstack';
+import { Subscription, debounceTime, filter } from 'rxjs';
 import { BackendService } from 'src/app/core/commonServices/backend.service';
 import { CommonService } from 'src/app/core/commonServices/common.service';
 import { SocketService } from 'src/app/core/realTimeService/socketService';
 import { AddWidgetModalComponent } from 'src/app/shared/atomicComponents/addWidgetModal/add-widget-modal.component';
 import { ToasterComponent } from 'src/app/shared/atomicComponents/toaster/toaster.component';
 import {
-  REV_TYPE_ENUM,
-  REV_VAL_REPRESENTATION,
-  VALUE_TYPE_ENUM,
   rowsBasedOnValRepresentation,
   SUCCESS,
   FAILURE,
   API_SUCCESS,
+  REV_VAL_REPRESENTATION,
+  LOADER_FALLBACK_TIMEOUT,
 } from 'src/app/utilities/constants/constants';
 import {
   addAffectee,
-  convertArrayToObject,
-  deepMerge,
   findAndInsertWidgetViewMaps,
-  findFieldInPolicy,
   findObjectByKey,
   findObjectWithValRepresentation,
   fixLayoutWithScreenSize,
   flattenObj,
-  getFieldViewsOfCanvas,
   getKeysFromViewMap,
   getNewValuesForDifferingKeys,
   insertOptionsAndDataIntoWidget,
   isNotPresent,
-  localToUtc,
   makeGridsterPolicy,
   mergeOldandNewValue,
   newGETFormat,
   removeFromViewMap,
   returnFieldPresentInViewMap,
   showAPIStatus,
-  unflattenObject,
   fieldValidationAccordingToValueType,
   mapViewMaps,
   applyAffectedv2,
@@ -65,9 +51,6 @@ import FieldInterface from 'src/app/utilities/interfaces/field.interface';
 import ViewMapInterface, {
   viewMapHelperInterface,
 } from 'src/app/utilities/interfaces/viewMap.interface';
-
-import { Socket } from 'socket.io-client';
-import { UNAUTHORIZED } from 'src/app/utilities/constants/statusCode';
 import { ChangePasswordModalComponent } from 'src/app/shared/atomicComponents/change-password-modal/change-password-modal.component';
 import BreadcrumbInterface from 'src/app/utilities/interfaces/breadcrumb.interface';
 
@@ -139,6 +122,7 @@ export class DetailViewComponent implements OnInit, OnDestroy {
   };
   isLoading: Boolean = true;
   isWorkflow: boolean = false;
+  timeOutId!: ReturnType<typeof setTimeout>;
   subscription!: Subscription;
   pageListener!: Subscription;
   magicListener!: Subscription;
@@ -220,9 +204,10 @@ export class DetailViewComponent implements OnInit, OnDestroy {
   developerModeSubscription!: Subscription;
   typeId: string = '';
   viewMapRecordSubscription!: Subscription;
-  nameField: FieldInterface | null = null;
-  breadcrumb!: BreadcrumbInterface[];
-
+  gridInitSubscription!: Subscription;
+  gridInits: number = 0;
+  numberOfGridsForLoaderInit: number = 0;
+  @ViewChild('bodyContainer') bodyContainer!: ElementRef;
   sendMsg() {
     this.socketService.sendMessage(
       this.resourceId,
@@ -306,6 +291,34 @@ export class DetailViewComponent implements OnInit, OnDestroy {
         }
       });
 
+    this.gridInitSubscription = this.commonService
+      .getGridInitialized()
+      .pipe(
+        filter((element: string) => {
+          return element.includes('container');
+        }),
+      )
+      .subscribe((element: string) => {
+        if (element == 'containerInit') {
+          this.numberOfGridsForLoaderInit += 1;
+        } else if (element == 'containerDestroy') {
+          this.numberOfGridsForLoaderInit -= 1;
+        } else if (element == 'container') {
+          this.gridInits += 1;
+          this.isBodyLoading = true;
+          if (
+            this.bodyContainer &&
+            this.gridInits == this.numberOfGridsForLoaderInit
+          ) {
+            console.log('Stop the loader now', this.timeOutId);
+
+            this.bodyContainer.nativeElement.style.display = 'block';
+            this.isBodyLoading = false;
+            clearTimeout(this.timeOutId);
+          }
+        }
+      });
+
     this.subscription = this.commonService
       .getCtaListener()
       .subscribe((element: FieldInterface) => {
@@ -350,6 +363,7 @@ export class DetailViewComponent implements OnInit, OnDestroy {
     // this.resourceId = this.route.url.split('/').at(-1) as string;
     this.activatedRoute.queryParams.subscribe((params) => {
       this.commonService.resetGlobalFormValue();
+      clearTimeout(this.timeOutId);
       if (params['resourceType'] != undefined) {
         this.resourceType = params['resourceType'];
       }
@@ -513,7 +527,7 @@ export class DetailViewComponent implements OnInit, OnDestroy {
       this.widgetDeleteSubscription.unsubscribe();
 
     if (this.pageListener) this.pageListener.unsubscribe();
-
+    if (this.gridInitSubscription) this.gridInitSubscription.unsubscribe();
     if (this.magicListener) this.magicListener.unsubscribe();
     if (this.getTriggerGetViewMapSubscription) {
       this.getTriggerGetViewMapSubscription.unsubscribe();
@@ -529,6 +543,7 @@ export class DetailViewComponent implements OnInit, OnDestroy {
     if (this.viewMapRecordSubscription) {
       this.viewMapRecordSubscription.unsubscribe();
     }
+    clearTimeout(this.timeOutId);
   }
 
   ctaFunctionCaller(element: FieldInterface) {
@@ -625,19 +640,25 @@ export class DetailViewComponent implements OnInit, OnDestroy {
     if (!this.isMagicModeEnabled) {
       this.isLoading = true;
       this.isBodyLoading = true;
+      this.gridInits = 0;
+      if (this.bodyContainer) {
+        this.bodyContainer.nativeElement.style.display = 'none';
+      }
     }
+
+    if (this.timeOutId == undefined) this.loaderFallBackCondition();
     this.noViewMapFound = false;
 
     this.backendService.getViewMap(data).subscribe(
       (result: any) => {
         this.getViewMapResult = result;
-        this.isBodyLoading = false;
+
         this.processViewMapResponse(result, addResource, isGeneric);
         this.noViewMapFound = false;
       },
       (error) => {
         this.isLoading = false;
-        this.isBodyLoading = false;
+
         this.noViewMapFound = true;
       },
     );
@@ -937,14 +958,44 @@ export class DetailViewComponent implements OnInit, OnDestroy {
         collection: this.collection,
       };
       //this loader should only come in user mode
-      if (!this.isMagicModeEnabled) {
-        this.isLoading = true;
-        this.isBodyLoading = true;
-      }
+      //-----------remove loader here
+      // if (!this.isMagicModeEnabled) {
+      //   this.isLoading = true;
+      //   this.isBodyLoading = true;
+      //   if (this.bodyContainer) {
+      //     this.bodyContainer.nativeElement.style.display = 'none';
+      //   }
+      // }
       this.backendService.readv4(data).subscribe(
         (result: any) => {
           this.isLoading = false;
-          this.isBodyLoading = false;
+
+          // //this is to count number of containers for loaders
+          // let fieldData = result.result.fields;
+          // result.result.fieldView.forEach((fieldViewObject: any) => {
+          //   if (
+          //     fieldViewObject.view['1240'].valRepresentation ==
+          //       REV_VAL_REPRESENTATION['TABS'] ||
+          //     fieldViewObject.view.valRepresentation ==
+          //       REV_VAL_REPRESENTATION['TABS']
+          //   ) {
+          //     let fieldViewId = fieldViewObject._id;
+          //     let fieldId = fieldViewObject.fields_id;
+          //     fieldData.forEach((field: any) => {
+          //       if (field._id == fieldId && field.fType == 101) {
+          //         console.log(
+          //           'This is the loader field',
+          //           field,
+          //           fieldViewObject
+          //         );
+          //         this.numberOfGridsForLoaderInit += 1;
+          //       }
+          //     });
+          //     //this add is for common container
+          //     if (!isGeneric) this.numberOfGridsForLoaderInit += 1;
+          //   }
+          // });
+
           if (this.resourceId === 'addResource') {
             const selectedElementData =
               this.commonService.getselectElementForAddResource();
@@ -957,7 +1008,7 @@ export class DetailViewComponent implements OnInit, OnDestroy {
                 selectedElementData;
             }
           }
-          // this.isBodyLoading = false;
+          //
           if (isGeneric) {
             this.genericFields = result.result.fields;
             this.genericFieldViews = result.result.fieldView;
@@ -1024,14 +1075,12 @@ export class DetailViewComponent implements OnInit, OnDestroy {
 
             if (!this.viewMapType) {
               this.commonService.emitGridster(this.genericGridsterPolicy);
-              this.isBodyLoading = false;
 
               this.commonService.setMagicModeLoaderListener(false);
             }
           } else {
             this.makePolicy();
             this.commonService.emitGridster(this.gridsterPolicy);
-            this.isBodyLoading = false;
 
             this.commonService.setMagicModeLoaderListener(false);
           }
@@ -1215,7 +1264,7 @@ export class DetailViewComponent implements OnInit, OnDestroy {
                 structuredClone(widgetData),
               );
             });
-            // this.isBodyLoading = false;
+            //
 
             this.commonService.setWidgetData(this.widgetDataPerIdInType);
             //You can now view at least the title and other things of widget card, everything apart from data(actual widget)
@@ -1232,12 +1281,11 @@ export class DetailViewComponent implements OnInit, OnDestroy {
         (error) => {
           console.log('!! error from read');
           this.commonService.setMagicModeLoaderListener(false);
-          this.isBodyLoading = false;
+
           this.isLoading = false;
         },
       );
     } else {
-      this.isBodyLoading = false;
       this.isLoading = false;
       if (isGeneric) {
         this.genericGridsterPolicy['header'] = {};
@@ -1373,7 +1421,7 @@ export class DetailViewComponent implements OnInit, OnDestroy {
               field.key,
               options,
             );
-            this.isBodyLoading = false;
+
             this.commonService.setWidgetDataListener(widgetCard._id);
           });
         }
@@ -1432,7 +1480,7 @@ export class DetailViewComponent implements OnInit, OnDestroy {
               field.key,
               options,
             );
-            this.isBodyLoading = false;
+
             this.commonService.setWidgetDataListener(widgetCard._id);
           });
         }
@@ -1515,7 +1563,7 @@ export class DetailViewComponent implements OnInit, OnDestroy {
       containerObject['1240'].layout.rows = Math.ceil(maxHeight * 1.5) + 5;
     });
 
-    // this.isBodyLoading = false;
+    //
   }
 
   returnChilds(elemet: any) {
@@ -1563,7 +1611,7 @@ export class DetailViewComponent implements OnInit, OnDestroy {
               `Add ${selectTypeElement?.name}`;
           }
         }
-        this.nameField = this.genericGridsterPolicy['header'][gheader];
+        // this.nameField = this.genericGridsterPolicy['header'][gheader];
       } else if (
         this.genericGridsterPolicy['header'][gheader] &&
         this.genericGridsterPolicy['header'][gheader].key === 'fetch' &&
@@ -1585,17 +1633,17 @@ export class DetailViewComponent implements OnInit, OnDestroy {
     });
     // }
 
-    console.log('Detail component.ts nameField ', this.nameField);
-    if (this.nameField != null) {
-      this.setBreadCrumb(
-        { name: this.nameField.fValue },
-        this.route.url.slice(
-          this.route.url.indexOf('/') + 1,
-          this.route.url.indexOf('?'),
-        ),
-        this.activatedRoute.snapshot.queryParams,
-      );
-    }
+    // console.log('Detail component.ts nameField ', this.nameField);
+    // if (this.nameField != null) {
+    //   this.setBreadCrumb(
+    //     { name: this.nameField.fValue },
+    //     this.route.url.slice(
+    //       this.route.url.indexOf('/') + 1,
+    //       this.route.url.indexOf('?'),
+    //     ),
+    //     this.activatedRoute.snapshot.queryParams,
+    //   );
+    // }
 
     this.genericGridsterPolicy['body'] = structuredClone(
       this.genericViewMap.body,
@@ -1617,6 +1665,7 @@ export class DetailViewComponent implements OnInit, OnDestroy {
       26,
       [],
     );
+
     const isMagicEnabled = this.commonService.getMagicMode();
 
     containerArray.forEach((containerObject: any) => {
@@ -1689,12 +1738,18 @@ export class DetailViewComponent implements OnInit, OnDestroy {
 
         if (Object.keys(differingValue).length > 0) {
           this.isBodyLoading = true;
+          if (this.bodyContainer) {
+            this.gridInits = 0;
+            this.bodyContainer.nativeElement.style.display = 'none';
+          }
+          if (this.timeOutId == undefined) this.loaderFallBackCondition();
+
           this.backendService.write(updateData).subscribe(
             (result: any) => {
               let apiResponse = returnAPIStatus(result.data);
               if (apiResponse.success) {
                 let error = false;
-                this.isBodyLoading = false;
+
                 result.data.forEach((d: any) => {
                   if (!API_SUCCESS.includes(d.status)) {
                     error = true;
@@ -1717,7 +1772,6 @@ export class DetailViewComponent implements OnInit, OnDestroy {
                   });
                 }
               } else {
-                this.isBodyLoading = false;
                 this.snackBar.openFromComponent(
                   ToasterComponent,
                   showAPIStatus(
@@ -1729,7 +1783,6 @@ export class DetailViewComponent implements OnInit, OnDestroy {
               }
             },
             (error) => {
-              this.isBodyLoading = false;
               this.snackBar.openFromComponent(
                 ToasterComponent,
                 showAPIStatus([], error.error.message),
@@ -1808,12 +1861,17 @@ export class DetailViewComponent implements OnInit, OnDestroy {
         if (Object.keys(differingValue).length > 0) {
           console.log('updated data in global save', updateData);
           this.isBodyLoading = true;
+          if (this.bodyContainer) {
+            this.gridInits = 0;
+            this.bodyContainer.nativeElement.style.display = 'none';
+          }
+          if (this.timeOutId == undefined) this.loaderFallBackCondition();
           this.backendService.write(updateData).subscribe(
             (result: any) => {
               let apiResponse = returnAPIStatus(result.data);
               if (apiResponse.success) {
                 let error = false;
-                this.isBodyLoading = false;
+
                 result.data.forEach((d: any) => {
                   if (!API_SUCCESS.includes(d.status)) {
                     error = true;
@@ -1824,7 +1882,10 @@ export class DetailViewComponent implements OnInit, OnDestroy {
                   }
                 });
                 if (!error) {
-                  this.snackBar.openFromComponent(ToasterComponent,showAPIStatus(result.data,result.message))
+                  this.snackBar.openFromComponent(
+                    ToasterComponent,
+                    showAPIStatus(result.data, result.message),
+                  );
                   const qParams = this.activatedRoute.snapshot.queryParams;
                   this.route.navigate(['/list'], {
                     queryParams: {
@@ -1844,14 +1905,12 @@ export class DetailViewComponent implements OnInit, OnDestroy {
                     });
                   }
                 } else {
-                  this.isBodyLoading = false;
                   this.snackBar.openFromComponent(
                     ToasterComponent,
                     showAPIStatus([], result.data[0].message, 'write'),
                   );
                 }
               } else {
-                this.isBodyLoading = false;
                 this.snackBar.openFromComponent(
                   ToasterComponent,
                   showAPIStatus(
@@ -1864,7 +1923,7 @@ export class DetailViewComponent implements OnInit, OnDestroy {
             },
             (error) => {
               console.log('!! error from updateAPI');
-              this.isBodyLoading = false;
+
               this.snackBar.openFromComponent(
                 ToasterComponent,
                 showAPIStatus([], error.error.message),
@@ -1975,6 +2034,11 @@ export class DetailViewComponent implements OnInit, OnDestroy {
   globalFetch(element: FieldInterface) {
     // this.getViewMap();
     this.isBodyLoading = true;
+    if (this.bodyContainer) {
+      this.gridInits = 0;
+      this.bodyContainer.nativeElement.style.display = 'none';
+    }
+    if (this.timeOutId == undefined) this.loaderFallBackCondition();
     this.processViewMapResponse(this.getViewMapResult, false, false, element);
   }
 
@@ -2064,6 +2128,11 @@ export class DetailViewComponent implements OnInit, OnDestroy {
 
       console.log('updated data in global save', updateData);
       this.isBodyLoading = true;
+      if (this.bodyContainer) {
+        this.gridInits = 0;
+        this.bodyContainer.nativeElement.style.display = 'none';
+      }
+      if (this.timeOutId == undefined) this.loaderFallBackCondition();
       this.backendService.updateAPI(updateData).subscribe(
         (result: any) => {
           let apiResponse = returnAPIStatus(result.data);
@@ -2077,7 +2146,7 @@ export class DetailViewComponent implements OnInit, OnDestroy {
             }
             this.makeGenericPolicy();
             this.commonService.resetGlobalFormValue();
-            this.isBodyLoading = false;
+
             this.snackBar.openFromComponent(
               ToasterComponent,
               showAPIStatus(result.data, result.message),
@@ -2094,7 +2163,7 @@ export class DetailViewComponent implements OnInit, OnDestroy {
         },
         (error) => {
           console.log('!! error from updateAPI');
-          this.isBodyLoading = false;
+
           this.snackBar.openFromComponent(
             ToasterComponent,
             showAPIStatus([], ''),
@@ -2157,6 +2226,11 @@ export class DetailViewComponent implements OnInit, OnDestroy {
       resourceIds: [policy._id],
     };
     this.isBodyLoading = true;
+    if (this.bodyContainer) {
+      this.gridInits = 0;
+      this.bodyContainer.nativeElement.style.display = 'none';
+    }
+    if (this.timeOutId == undefined) this.loaderFallBackCondition();
     this.backendService.delete(data).subscribe(
       (result) => {
         console.log('!! response from delete');
@@ -2307,7 +2381,6 @@ export class DetailViewComponent implements OnInit, OnDestroy {
       (result) => {
         let apiResponse = returnAPIStatus(result.data);
         if (apiResponse.success) {
-          this.isBodyLoading = false;
         } else {
           this.snackBar.openFromComponent(
             ToasterComponent,
@@ -2389,7 +2462,7 @@ export class DetailViewComponent implements OnInit, OnDestroy {
       // }
       this.backendService.readv4(data).subscribe(
         (result: any) => {
-          // this.isBodyLoading = false;
+          //
           if (isGeneric) {
             this.genericFields.concat(result.result.fields);
             this.genericFieldViews.concat(result.result.fieldView);
@@ -2451,14 +2524,13 @@ export class DetailViewComponent implements OnInit, OnDestroy {
               );
               containerObject['1240'].layout.rows =
                 Math.ceil(maxHeight * 1.5) + 5;
-              console.log('This is the container object', containerObject);
             });
             tabInfo['type'] = 'policy';
             this.commonService.setTabPolicy(tabInfo);
             this.commonService.emitGenericGridster(this.genericGridsterPolicy);
             if (!this.viewMapType) {
               this.commonService.emitGridster(this.genericGridsterPolicy);
-              // this.isBodyLoading = false;
+              //
               this.commonService.setMagicModeLoaderListener(false);
             }
           } else {
@@ -2501,12 +2573,11 @@ export class DetailViewComponent implements OnInit, OnDestroy {
               );
               containerObject['1240'].layout.rows =
                 Math.ceil(maxHeight * 1.5) + 5;
-              console.log('This is the container object', containerObject);
             });
             tabInfo['type'] = 'policy';
             this.commonService.setTabPolicy(tabInfo);
             this.commonService.emitGridster(this.gridsterPolicy);
-            // this.isBodyLoading = false;
+            //
             this.commonService.setMagicModeLoaderListener(false);
           }
           console.log('ADDINGAFECTE');
@@ -2515,12 +2586,11 @@ export class DetailViewComponent implements OnInit, OnDestroy {
         (error) => {
           console.log('!! error from read', error);
           this.commonService.setMagicModeLoaderListener(false);
-          this.isBodyLoading = false;
+
           this.isLoading = false;
         },
       );
     } else {
-      this.isBodyLoading = false;
       this.isLoading = false;
       if (isGeneric) {
         this.genericGridsterPolicy['header'] = {};
@@ -2555,48 +2625,81 @@ export class DetailViewComponent implements OnInit, OnDestroy {
     return length > 0;
   }
 
-  setBreadCrumb(
-    element: any,
-    url: any,
-    queryParams: any,
-    popped?: BreadcrumbInterface[],
-  ) {
-    const crumb = { name: element.name, url: url, params: queryParams };
+  // setBreadCrumb(
+  //   element: any,
+  //   url: any,
+  //   queryParams: any,
+  //   popped?: BreadcrumbInterface[],
+  // ) {
+  //   const crumb = { name: element.name, url: url, params: queryParams };
 
-    this.breadcrumb = this.commonService.breadcrumb;
-    console.log('Main component.ts setBreadCrumb ', this.breadcrumb);
-    if (
-      compareUrlAndObject(
-        this.route.url,
-        this.breadcrumb[this.breadcrumb.length - 2],
-      )
-    ) {
-      popped = JSON.parse(sessionStorage.getItem('poppedItem') as string) || [];
-      popped?.push(this.breadcrumb[this.breadcrumb.length - 1]);
-      this.breadcrumb = this.breadcrumb.splice(0, this.breadcrumb.length - 1);
-    } else {
-      const lastCrumb = this.breadcrumb[this.breadcrumb.length - 1];
-      const secondLastCrumb = this.breadcrumb[this.breadcrumb.length - 2];
-      // let poppedItems : BreadcrumbInterface [] = []
+  //   this.breadcrumb = this.commonService.breadcrumb;
+  //   console.log('Main component.ts setBreadCrumb ', this.breadcrumb);
+  //   if (
+  //     compareUrlAndObject(
+  //       this.route.url,
+  //       this.breadcrumb[this.breadcrumb.length - 2],
+  //     )
+  //   ) {
+  //     popped = JSON.parse(sessionStorage.getItem('poppedItem') as string) || [];
+  //     popped?.push(this.breadcrumb[this.breadcrumb.length - 1]);
+  //     this.breadcrumb = this.breadcrumb.splice(0, this.breadcrumb.length - 1);
+  //   } else {
+  //     const lastCrumb = this.breadcrumb[this.breadcrumb.length - 1];
+  //     const secondLastCrumb = this.breadcrumb[this.breadcrumb.length - 2];
+  //     // let poppedItems : BreadcrumbInterface [] = []
 
-      if (
-        !this.breadcrumb.length ||
-        crumb.url != lastCrumb.url ||
-        (secondLastCrumb &&
-          secondLastCrumb.url == 'graphical' &&
-          crumb.url == lastCrumb.url)
-      ) {
-        if (
-          secondLastCrumb &&
-          secondLastCrumb.url == 'graphical' &&
-          crumb.url == lastCrumb.url
-        ) {
-          this.breadcrumb.pop();
+  //     if (
+  //       !this.breadcrumb.length ||
+  //       crumb.url != lastCrumb.url ||
+  //       (secondLastCrumb &&
+  //         secondLastCrumb.url == 'graphical' &&
+  //         crumb.url == lastCrumb.url)
+  //     ) {
+  //       if (
+  //         secondLastCrumb &&
+  //         secondLastCrumb.url == 'graphical' &&
+  //         crumb.url == lastCrumb.url
+  //       ) {
+  //         this.breadcrumb.pop();
+  //       }
+  //       console.log('Detail component.ts common breadcrumb ', this.breadcrumb);
+  //       this.breadcrumb.push(crumb);
+  //     }
+  //   }
+  //   this.commonService.setBreadcrumb(this.breadcrumb, popped);
+  // }
+
+  loaderFallBackCondition() {
+    //fallback condition if loading not stopped
+    this.timeOutId = setTimeout(() => {
+      let style = this.bodyContainer.nativeElement.style.display;
+
+      if (this.isBodyLoading && style != 'block') {
+        this.snackBar.openFromComponent(ToasterComponent, {
+          duration: 5000,
+          horizontalPosition: 'start',
+          verticalPosition: 'bottom',
+          data: {
+            isError: true,
+            title: `Something went wrong!`,
+            message: `Please contact admin`,
+            textElipsis: false,
+            element: {
+              theme: {
+                'white-space': 'pre-line',
+                width: '20rem !important',
+                'line-height': '8px',
+                'padding-top': '0.5rem',
+              },
+            },
+          },
+        });
+        this.isBodyLoading = false;
+        if (this.bodyContainer) {
+          this.bodyContainer.nativeElement.style.display = 'block';
         }
-        console.log('Detail component.ts common breadcrumb ', this.breadcrumb);
-        this.breadcrumb.push(crumb);
       }
-    }
-    this.commonService.setBreadcrumb(this.breadcrumb, popped);
+    }, LOADER_FALLBACK_TIMEOUT);
   }
 }

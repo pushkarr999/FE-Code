@@ -6,6 +6,7 @@ import {
   ViewChild,
   ElementRef,
   inject,
+  HostListener,
 } from '@angular/core';
 import { MAT_DIALOG_DATA, MatDialogRef } from '@angular/material/dialog';
 // import {
@@ -53,8 +54,9 @@ export class NewFieldModalComponent implements OnInit, AfterViewInit {
     private snackBar: MatSnackBar,
     // private backendService: BackendService,
     @Inject(MAT_DIALOG_DATA) public data: any,
+  ) {
     // private activatedRoute: ActivatedRoute,
-  ) {}
+  }
   labelField: FieldInterface = {
     name: 'Name',
     canEdit: true,
@@ -124,6 +126,8 @@ export class NewFieldModalComponent implements OnInit, AfterViewInit {
 
   buttonId: string = '';
   saveOrNext: boolean = false;
+  keyFieldChanged: boolean = false;
+  transformedKey: string = '';
 
   ngOnInit(): void {
     this.buttonId = this.data?.id;
@@ -154,11 +158,25 @@ export class NewFieldModalComponent implements OnInit, AfterViewInit {
   }
   ngAfterViewInit(): void {}
 
+  @HostListener('window:keyup.Enter', ['$event'])
+  onDialogClick(event: KeyboardEvent): void {
+    this.action();
+  }
+
   valueChanged(event: any, key: string) {
     // console.log('valueChanged', event, key);
     if (key == 'key') {
-      console.log('$vakye ', event.target.value);
       event.target.value = event.target.value.replace(/\s/g, '');
+    }
+
+    if (key == 'key') {
+      this.keyFieldChanged = true;
+    } else if (key == 'label') {
+      if (this.keyFieldChanged == false) {
+        this.keyField.fValue = this.labelField.fValue
+          .toLowerCase()
+          .replace(/[^a-z]/g, '');
+      }
     }
   }
 

@@ -112,9 +112,7 @@
         [disabled]="!element.canEdit || magicModeEnabled"
         ngDefaultControl
         (selectionChange)="callDropDownCta($event, element)"
-        [placeholder]="
-          element.placeHolder ? element.placeHolder + '' : ''
-        "
+        [placeholder]="element.placeHolder ? element.placeHolder + '' : ''"
         disableRipple
       >
         <mat-select-trigger
@@ -122,14 +120,20 @@
           class="matSelectTrigger"
         >
           <!-- Conditionally display the icon if available -->
-          <mat-icon *ngIf="fValueToShow && fValueToShow.length>0 && filteredFIcon"
+          <mat-icon
+            *ngIf="fValueToShow && fValueToShow.length > 0 && filteredFIcon"
             [svgIcon]="filteredFIcon"
             style="width: 1rem; height: 1rem; min-width: 1rem !important"
           >
           </mat-icon>
-          <span class="labelDiv" [ngClass]="fValueToShow && fValueToShow.length>0?'':'placeHolderDiv'">
-          {{ fValueToShow||element.placeHolder}}
-        </span>
+          <span
+            class="labelDiv"
+            [ngClass]="
+              fValueToShow && fValueToShow.length > 0 ? '' : 'placeHolderDiv'
+            "
+          >
+            {{ fValueToShow || element.placeHolder }}
+          </span>
         </mat-select-trigger>
         <mat-option
           *ngIf="element?.valueOptions?.length == 0"

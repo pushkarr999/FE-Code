@@ -10,7 +10,7 @@ import {
 } from '@angular/core';
 import { MatSnackBar } from '@angular/material/snack-bar';
 import { GridStack, GridStackOptions } from 'gridstack';
-import { Observable, Subscription } from 'rxjs';
+import { Observable, Subscription, filter } from 'rxjs';
 import { BackendService } from 'src/app/core/commonServices/backend.service';
 import { CommonService } from 'src/app/core/commonServices/common.service';
 import {
@@ -263,6 +263,9 @@ export class FilterContentComponent implements OnChanges {
       this.checkboxListenerSubscription.unsubscribe();
     this.deleteFilterSubscription &&
       this.deleteFilterSubscription.unsubscribe();
+    console.log('FILTER IS DESTROYED');
+
+    this.commonService.setGridInitialized('searchDestroyed');
   }
 
   ngOnChanges(changes: SimpleChanges) {

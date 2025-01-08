@@ -97,6 +97,7 @@ export class CommonService {
   private completeViewMap = new BehaviorSubject<any>('');
   private passwordError = new BehaviorSubject<any>('');
   private codeUpdateListener = new Subject<any>();
+  private gridInit = new Subject<any>();
   private filterMenuListener = new Subject<any>();
   private magicModeLoaderListener = new Subject<any>();
   private widgetDataSubscriptionListener = new Subject<any>();
@@ -920,6 +921,14 @@ export class CommonService {
     this.selectedElement = key;
   }
 
+  getGridInitialized() {
+    return this.gridInit.asObservable();
+  }
+
+  setGridInitialized(gridKey: any) {
+    this.gridInit.next(gridKey);
+  }
+
   getCodeUpdate() {
     return this.codeUpdateListener.asObservable();
   }
@@ -1001,7 +1010,10 @@ export class CommonService {
 
     try {
       if (this.breadcrumb.length > 0) {
-        sessionStorage.setItem('lastBreadcrumb', JSON.stringify(this.breadcrumb));
+        sessionStorage.setItem(
+          'lastBreadcrumb',
+          JSON.stringify(this.breadcrumb),
+        );
       }
       // if (this.poppedItem.length > 0) { //wrong logic
       sessionStorage.setItem('poppedItem', JSON.stringify(this.poppedItem));

@@ -80,7 +80,7 @@ export const makeGridsterPolicy = (
     const fieldViewIndex = fieldViews.findIndex((fieldView: FieldInterface) => {
       return fieldView._id == policy[element].fieldviews_id;
     });
-  
+
     if (fieldViewIndex != -1 && fieldIndex != -1) {
       policy[element] = {
         ...policy[element],
@@ -2756,7 +2756,7 @@ export function fixLayoutWithScreenSize(
       if (element[screenSize]?.valRepresentation == 44) {
         extraRowForMagicMode = 0;
       }
-      const totalRows = Math.ceil(childRows * 2 + 1.5) + extraRowForMagicMode;
+      const totalRows = Math.ceil(childRows) + extraRowForMagicMode;
       maxHeight[1] = maxHeight[1] + totalRows;
       currentY[1] = currentY[1] + totalRows;
     }
@@ -2807,8 +2807,7 @@ export function fixLayoutWithScreenSize(
       }
 
       //a buffer of 2 is added
-      const totalRows =
-        Math.ceil(childRows * 2 + 1.5) + extraRowForMagicMode + 2;
+      const totalRows = Math.ceil(childRows) + extraRowForMagicMode + 2;
 
       maxHeight[element.layout.x] = maxHeight[element.layout.x] + totalRows;
 
@@ -3566,18 +3565,24 @@ export function applyAffectedv2(
             let [dependentFieldData, dependentField] =
               getDependentFieldDataByFieldView(policy, dependentFields);
             const userCredentials = commonservice?.getUserCredentials();
-            console.log('Logging the visibility data', dependentFieldData);
+            console.log(
+              'Logging the visibility data',
+              dependentFieldData,
+              fieldDef.fieldviews_id,
+            );
             if (dependentFieldData) {
               dependentFieldData = {
                 ...dependentFieldData,
                 userCredentials: userCredentials,
               };
             }
-            const exprReturn = evaluateFunction(
+            let exprReturn = evaluateFunction(
               aff.expr,
               dependentFieldData,
               dependentField,
             );
+            exprReturn = {};
+            console.log('$exprReturn', exprReturn, fieldDef);
             for (let expr in exprReturn) {
               if (!fieldDef.access_view) {
                 if (expr === 'edit.isEditable') delete exprReturn[expr];
@@ -3718,3 +3723,13 @@ export function extractParams(urlString: string): {
     collection: params['collection'] || '',
   };
 }
+
+// export function applyEditableAndVisibleToChild(field: FieldInterface){
+//   if(field.childs){
+//     for(let ch in field.childs){
+//       if(field.childs[ch] && field.childs[ch].edit) {field.childs[ch].edit?.isEditable = field.edit?.isEditable}
+//       if(field.childs[ch].visible) field.childs[ch].visible.isVisible = field.visible.isVisible
+//       if(!!field.childs[ch].childs) applyEditableAndVisibleToChild(field.childs[ch].childs)
+//     }
+//   }
+// }

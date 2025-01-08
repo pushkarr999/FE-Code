@@ -380,7 +380,11 @@ export class SeeMoreModalComponent {
         }
         if (typeof this.data.fValue == 'object' && this.data.fValue != null) {
           this.dataSource = Object.entries(this.data.fValueMap)
-            .filter(([key, value]) => this.data.fValue.key?key == this.data.fValue.key: key == this.data.fValue._id) // checking for both key or _id
+            .filter(([key, value]) =>
+              this.data.fValue.key
+                ? key == this.data.fValue.key
+                : key == this.data.fValue._id,
+            ) // checking for both key or _id
             .map(([key, value]) => ({
               [this.data?.queryKey == 'key' ? 'key' : '_id']: key,
               name: value,
@@ -400,8 +404,7 @@ export class SeeMoreModalComponent {
           typeof this.data.fValue == 'string' &&
           this.data.fValue != null
         ) {
-          let key = 
-          this.dataSource.push({
+          let key = this.dataSource.push({
             [this.data?.queryKey == 'key' ? 'key' : '_id']: this.data.fValue,
             name: this.data.fValueMap[this.data.fValue],
             check: true,

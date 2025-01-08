@@ -1,7 +1,7 @@
 <div class="timeContainer" [customStyle]="element">
   <div
     class="labelAndIcon"
-    [ngStyle]="{cursor:magicModeEnabled?'pointer':''}"
+    [ngStyle]="{ cursor: magicModeEnabled ? 'pointer' : '' }"
     *ngIf="
       element[1240].valRepresentation == 17 &&
       element &&
@@ -13,7 +13,7 @@
     "
   >
     <label
-    [ngStyle]="{cursor:magicModeEnabled?'pointer':''}"
+      [ngStyle]="{ cursor: magicModeEnabled ? 'pointer' : '' }"
       class="timeLabel"
       *ngIf="
         element[1240].valRepresentation == 17 &&
@@ -29,7 +29,7 @@
       >{{ element.name }}
     </label>
     <span
-    [ngStyle]="{cursor:magicModeEnabled?'pointer':'default'}"
+      [ngStyle]="{ cursor: magicModeEnabled ? 'pointer' : 'default' }"
       *ngIf="
         element.name &&
         element.name.length > 0 &&

@@ -528,7 +528,7 @@ export class FormBuilderComponent implements OnInit, OnChanges {
           const element = document.getElementById(
             elementKey.key + this.gridKey + 'form',
           );
-          this.commonService.setMagicModeLoaderListener(true);
+          // this.commonService.setMagicModeLoaderListener(true);
           if (element !== undefined)
             this.renderer.setStyle(element, 'border', '1px solid #30D5C8');
         }
@@ -934,6 +934,9 @@ export class FormBuilderComponent implements OnInit, OnChanges {
         this.grid.column(1, 'none');
 
         this.gridInitialized = true;
+        this.commonService.setGridInitialized(this.element.parentGridKey);
+        console.log('Form Grid initialised now');
+
         this.renderer.setStyle(
           element,
           'background-size',

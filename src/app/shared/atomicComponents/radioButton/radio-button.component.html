@@ -1,11 +1,7 @@
-<div
-  class="radioContainer"
-  [customStyle]="element"
-  
->
+<div class="radioContainer" [customStyle]="element">
   <div
     class="labelAndIcon"
-    [ngStyle]="{cursor:magicModeEnabled?'pointer':''}"
+    [ngStyle]="{ cursor: magicModeEnabled ? 'pointer' : '' }"
     *ngIf="
       element &&
       ((element[1240] &&
@@ -17,7 +13,7 @@
   >
     <label
       class="Label"
-      [ngStyle]="{cursor:magicModeEnabled?'pointer':''}"
+      [ngStyle]="{ cursor: magicModeEnabled ? 'pointer' : '' }"
       *ngIf="
         element &&
         element[1240] &&
@@ -115,14 +111,17 @@
         <!-- for normal radio -->
         <div
           *ngIf="element[1240].valRepresentation !== 41"
-          [ngClass]="element.canEdit&&!magicModeEnabled ? 'options' : 'disabledOptions'"
+          [ngClass]="
+            element.canEdit && !magicModeEnabled ? 'options' : 'disabledOptions'
+          "
         >
           <mat-radio-button
             class="unitOption"
             [value]="option.key"
             [disabled]="magicModeEnabled || !element.canEdit"
             [ngClass]="{
-              'disable-hover': magicModeEnabled || !element.canEdit, disabledRadio: !element.canEdit ||magicModeEnabled 
+              'disable-hover': magicModeEnabled || !element.canEdit,
+              disabledRadio: !element.canEdit || magicModeEnabled,
             }"
             *ngFor="let option of element.valueOptions"
             [customToolTip]="

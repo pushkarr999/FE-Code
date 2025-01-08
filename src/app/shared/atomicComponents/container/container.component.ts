@@ -19,6 +19,7 @@ import {
   NEW_COMPONENT_DATA,
   NEW_FIELDS_DATA,
   NOT_ALLOWED_PLACEHOLDER,
+  REV_VAL_REPRESENTATION,
   VAL_REPRESENTATION,
   VISIBILITY_ENUM,
   rowsBasedOnValRepresentation,
@@ -65,6 +66,7 @@ export class ContainerComponent {
   widgetDeleteSubscription!: Subscription;
   widgetDragStartSubscription!: Subscription;
   widgetDragStopSubscription!: Subscription;
+  gridInitSubscription!: Subscription;
   formDeleteSubscription!: Subscription;
   magicModeToggleSubscription!: Subscription;
   numberOfChilds!: number;
@@ -73,6 +75,7 @@ export class ContainerComponent {
   totalFormUpdatesAfterDelete = 0;
   containerGridster: any;
   listeningGridEvents: boolean = false;
+  numberOfFormsVisible: number = 0;
   // Store a reference to the dynamically created style element
   dynamicallyAddedStyle!: any;
   previousStateOfGrid: any;
@@ -107,7 +110,7 @@ export class ContainerComponent {
   reCalculateContainerLayoutSubscription!: Subscription;
   developerMode: boolean = false;
   dialogFieldDropped!: boolean;
-
+  formsInit: number = 0;
   constructor(
     private commonService: CommonService,
     private backendService: BackendService,
@@ -175,7 +178,37 @@ export class ContainerComponent {
   }
 
   ngOnInit() {
+    //calculates number of forms for loader stopping
+    let childValues = Object.values(this.element.childs);
+    childValues.forEach((child: any) => {
+      console.log('This is the childs', child);
+      let isValidForm = true;
+      if (child.access_view != undefined && child.access_view == false) {
+        isValidForm = false;
+      }
+
+      if (
+        child['1240'].visible?.isVisible != undefined &&
+        child['1240'].visible?.isVisible == false
+      ) {
+        isValidForm = false;
+      }
+
+      if (
+        child['1240'].valRepresentation !=
+          REV_VAL_REPRESENTATION['FORM_BUILDER'] &&
+        child['1240'].valRepresentation != REV_VAL_REPRESENTATION['TABLE_CARD']
+      ) {
+        isValidForm = false;
+      }
+
+      if (isValidForm) {
+        this.numberOfFormsVisible += 1;
+      }
+    });
+
     //calculate number of childs to build the no data state
+    this.commonService.setGridInitialized('containerInit');
     if (
       this.element['1240'].childs !== undefined &&
       this.element['1240'].childs !== null
@@ -183,6 +216,11 @@ export class ContainerComponent {
       this.numberOfChilds = Object.keys(this.element['1240'].childs).length;
     } else {
       this.numberOfChilds = 0;
+    }
+
+    //if there are no forms already everything is init
+    if (this.numberOfChilds == 0) {
+      this.commonService.setGridInitialized('container');
     }
 
     this.containerFieldChangeDueMagicModeToggle = false;
@@ -270,7 +308,7 @@ export class ContainerComponent {
           const element = document.getElementById(
             elementKey.key + this.gridKey + 'container',
           );
-          this.commonService.setMagicModeLoaderListener(true);
+          // this.commonService.setMagicModeLoaderListener(true);
           if (element !== undefined)
             this.renderer.setStyle(element, 'border', '1px solid #30D5C8');
         }
@@ -573,6 +611,18 @@ export class ContainerComponent {
         }));
       });
 
+    this.gridInitSubscription = this.commonService
+      .getGridInitialized()
+      .subscribe((element: FieldInterface) => {
+        if (element == this.element._id) {
+          this.formsInit += 1;
+          //check all visible forms only
+          if (this.numberOfFormsVisible == this.formsInit) {
+            this.commonService.setGridInitialized('container');
+          }
+        }
+      });
+
     this.widgetDragStopSubscription = this.commonService
       .getWidgetDragStop()
       .subscribe((obj: any) => {
@@ -654,6 +704,9 @@ export class ContainerComponent {
   }
 
   ngOnDestroy() {
+    //tell detail that container has destroyed
+    this.commonService.setGridInitialized('containerDestroy');
+
     if (this.selectedSubscription) this.selectedSubscription.unsubscribe();
 
     if (this.formDeleteSubscription) this.formDeleteSubscription.unsubscribe();
@@ -671,6 +724,8 @@ export class ContainerComponent {
 
     if (this.widgetDragStopSubscription)
       this.widgetDragStopSubscription.unsubscribe();
+
+    if (this.gridInitSubscription) this.gridInitSubscription.unsubscribe();
 
     this.reCalculateContainerLayoutSubscription &&
       this.reCalculateContainerLayoutSubscription.unsubscribe();

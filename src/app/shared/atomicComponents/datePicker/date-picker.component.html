@@ -11,7 +11,7 @@
 <div class="dateContainer" [customStyle]="element">
   <div
     class="labelAndIcon"
-    [ngStyle]="{cursor:magicModeEnabled?'pointer':''}"
+    [ngStyle]="{ cursor: magicModeEnabled ? 'pointer' : '' }"
     *ngIf="
       element &&
       ((element[1240] &&
@@ -23,7 +23,7 @@
   >
     <label
       class="dateLabel"
-      [ngStyle]="{cursor:magicModeEnabled?'pointer':''}"
+      [ngStyle]="{ cursor: magicModeEnabled ? 'pointer' : '' }"
       *ngIf="
         element &&
         ((element[1240] &&
@@ -38,7 +38,7 @@
       >{{ element.name }}
     </label>
     <span
-    [ngStyle]="{cursor:magicModeEnabled?'pointer':'default'}"
+      [ngStyle]="{ cursor: magicModeEnabled ? 'pointer' : 'default' }"
       *ngIf="
         element.name &&
         element.name.length > 0 &&
@@ -93,9 +93,12 @@
     "
     ngModel
     ngDefaultControl
-    [ngStyle]="{cursor: element.canEdit&&!magicModeEnabled ? 'text':'not-allowed'}"
+    [ngStyle]="{
+      cursor: element.canEdit && !magicModeEnabled ? 'text' : 'not-allowed',
+    }"
     class="inputBoxDate small"
-    appearance="outline"s
+    appearance="outline"
+    s
     style="--textbox-placeholder-font-color: red !important"
   >
     <!-- [(ngModel)]="formattedDateTime" //commenting because not defined in ts -->

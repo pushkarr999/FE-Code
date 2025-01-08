@@ -97,6 +97,11 @@
           ? true
           : false
       "
+      [attr.gs-min-h]="
+        VAL_REPRESENTATION[item.value['1240'].valRepresentation] === 'TABS'
+          ? '15'
+          : ''
+      "
       [attr.gs-no-move]="
         VAL_REPRESENTATION[item.value['1240'].valRepresentation] ===
           'CONTAINER' || isInsideTableCard
@@ -186,6 +191,7 @@
         >
           <!-- {{ item.value["1240"].layout.y }} -->
           <app-button
+            (clickEmitter)="onButtonClick($event)"
             [element]="item.value['1240']"
             [resourceId]="resourceId"
             [canvasId]="canvasId"

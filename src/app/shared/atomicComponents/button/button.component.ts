@@ -36,6 +36,7 @@ export class ButtonComponent {
   tooltipText: any = '';
 
   @Output() submitEmitter: EventEmitter<any> = new EventEmitter();
+  @Output() clickEmitter: EventEmitter<any> = new EventEmitter();
   @ViewChild(MatMenuTrigger) menuTrigger!: MatMenuTrigger;
   isMenuOpen: boolean = false;
   isLinkActive: boolean = false;
@@ -64,6 +65,8 @@ export class ButtonComponent {
   callCta(item: FieldInterface, event: Event, type: string) {
     if (!this.isLoading) {
       this.isMenuOpen = !this.isMenuOpen;
+
+      this.clickEmitter.emit(event);
       if (type === 'menu') {
         this.commonService.setMenuOpen(true, this.menuTrigger);
         const overlayPane = document.querySelector(
@@ -103,6 +106,7 @@ export class ButtonComponent {
           if (!isNotPresent(item.cta)) {
             this.commonService.callCta(item);
           }
+
           this.submitEmitter.emit();
         }
       }

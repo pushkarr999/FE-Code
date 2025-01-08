@@ -1,6 +1,6 @@
 <div class="textboxContainer" [customStyle]="element">
   <div
-    [ngStyle]="{cursor:magicModeEnabled?'pointer':''}"
+    [ngStyle]="{ cursor: magicModeEnabled ? 'pointer' : '' }"
     [ngClass]="isChangePassModal ? 'labelAndIconCPM' : 'labelAndIcon'"
     *ngIf="
       element &&
@@ -13,7 +13,7 @@
   >
     <label
       class="toggleLabel"
-      [ngStyle]="{cursor:magicModeEnabled?'pointer':''}"
+      [ngStyle]="{ cursor: magicModeEnabled ? 'pointer' : '' }"
       *ngIf="
         element &&
         ((element[1240] &&
@@ -29,7 +29,7 @@
     </label>
     <!-- <span style="width: 1rem; align-items: end; position: relative"> </span> -->
     <span
-    [ngStyle]="{cursor:magicModeEnabled?'pointer':'default'}"
+      [ngStyle]="{ cursor: magicModeEnabled ? 'pointer' : 'default' }"
       *ngIf="
         element.name &&
         element.name.length > 0 &&
@@ -88,8 +88,9 @@
     [ngStyle]="{
       cursor:
         (element.canEdit ||
-        element['1240'].canEdit||
-        element.edit?.isEditable)&&(!magicModeEnabled || inMagicModal)
+          element['1240'].canEdit ||
+          element.edit?.isEditable) &&
+        (!magicModeEnabled || inMagicModal)
           ? 'text'
           : 'not-allowed',
     }"
@@ -127,7 +128,12 @@
       (input)="inputChanges($event)"
       [(ngModel)]="element.fValue"
       matInput
-      [ngStyle]="{cursor: element.canEdit&& (!magicModeEnabled || inMagicModal)? 'text':'not-allowed'}"
+      [ngStyle]="{
+        cursor:
+          element.canEdit && (!magicModeEnabled || inMagicModal)
+            ? 'text'
+            : 'not-allowed',
+      }"
       [disabled]="
         !element.canEdit || (magicModeEnabled && !inMagicModal) || isEditable()
       "

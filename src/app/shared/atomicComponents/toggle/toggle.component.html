@@ -1,7 +1,7 @@
 <div class="toggleContainer" [customStyle]="element">
   <div
     class="labelAndIcon"
-    [ngStyle]="{cursor:magicModeEnabled?'pointer':''}"
+    [ngStyle]="{ cursor: magicModeEnabled ? 'pointer' : '' }"
     *ngIf="
       element &&
       ((element[1240] &&
@@ -15,7 +15,7 @@
     [ngClass]="hideLabel ? '' : 'minWidthLabelAndIcon'"
   >
     <label
-    [ngStyle]="{cursor:magicModeEnabled?'pointer':''}"
+      [ngStyle]="{ cursor: magicModeEnabled ? 'pointer' : '' }"
       class="toggleLabel"
       for="element.name"
       [ngClass]="{ 'disabled-label': !element.canEdit }"
@@ -35,7 +35,7 @@
       >{{ element.name }}
     </label>
     <span
-    [ngStyle]="{cursor:magicModeEnabled?'pointer':'default'}"
+      [ngStyle]="{ cursor: magicModeEnabled ? 'pointer' : 'default' }"
       class="colonSpace"
       *ngIf="
         element.name &&
@@ -103,7 +103,12 @@
       class="slider"
       [ngClass]="element.fValue ? 'checked' : 'unchecked'"
       [ngClass]="{ disabledToggle: !element.canEdit }"
-      [ngStyle]="{cursor:element.canEdit&& (!magicModeEnabled || inMagicModal)?'pointer':'not-allowed'}"
+      [ngStyle]="{
+        cursor:
+          element.canEdit && (!magicModeEnabled || inMagicModal)
+            ? 'pointer'
+            : 'not-allowed',
+      }"
     ></span>
   </label>
 

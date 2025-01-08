@@ -8,11 +8,14 @@ import {
   findFieldInPolicy,
   showAPIStatus,
   returnAPIStatus,
+  findObjectWithValRepresentation,
 } from './../../../../utilities/helpers';
 import {
   Component,
   ElementRef,
+  EventEmitter,
   Input,
+  Output,
   Renderer2,
   RendererStyleFlags2,
   SimpleChanges,
@@ -117,6 +120,7 @@ export class UiBuilderComponent {
   getHandleAccordionDrop!: Subscription;
   dragStartSubscription!: Subscription;
   widgetDragStopSubscription!: Subscription;
+  gridInitSubscription!: Subscription;
   widgetDroppedSubscription!: Subscription;
   applyFilterSubscription!: Subscription;
   subscription!: Subscription;
@@ -145,7 +149,8 @@ export class UiBuilderComponent {
   collection!: string;
   draggedItem: any;
   numberOfChilds!: number;
-
+  //remove this logic when you calculate height of tab based on container
+  giveFullHeight: boolean = false;
   keysWithOperators!: IFilter;
   onMouseOverToggle: boolean = false;
   droppedElement: any;
@@ -174,6 +179,7 @@ export class UiBuilderComponent {
   };
 
   breadcrumb!: BreadcrumbInterface[];
+  @Output() eventEmitter: EventEmitter<any> = new EventEmitter();
   dialogFieldDropped!: boolean;
   isChangeEvent: boolean = false;
   private eventHandlers = new Map<
@@ -319,6 +325,21 @@ export class UiBuilderComponent {
     if (this.router.url.includes('magic=true')) {
       this.magicModeEnabled = true;
     }
+
+    this.gridInitSubscription = this.commonService
+      .getGridInitialized()
+      .pipe(
+        filter((element: string) => {
+          return element == this.gridKey;
+        }),
+      )
+      .subscribe((element: any) => {
+        if (element == this.gridKey) {
+          console.log('Set grid initialized');
+
+          this.commonService.setGridInitialized('canvas-ui');
+        }
+      });
 
     this.widgetDragStopSubscription = this.commonService
       .getWidgetDragStop()
@@ -749,7 +770,7 @@ export class UiBuilderComponent {
             const element = document.getElementById(
               elementKey.key + this.gridKey + 'ui',
             );
-            this.commonService.setMagicModeLoaderListener(true);
+            // this.commonService.setMagicModeLoaderListener(true);
             if (element !== undefined) {
               this.renderer.setStyle(element, 'outline', '1px solid #30D5C8');
 
@@ -968,6 +989,10 @@ export class UiBuilderComponent {
 
       this.gridstackEventListeners();
 
+      //for loader
+      if (this.isFilter || this.isGroupBy || this.isSaved) {
+        this.commonService.setGridInitialized('search');
+      }
       // this.applyCustomColumnStyles(60);
     }
   }
@@ -2557,6 +2582,7 @@ export class UiBuilderComponent {
   }
 
   ngOnDestroy() {
+    if (this.gridInitSubscription) this.gridInitSubscription.unsubscribe();
     if (this.widgetDeleteSubscription)
       this.widgetDeleteSubscription.unsubscribe();
     if (this.widgetDragStartSubscription)
@@ -2583,9 +2609,23 @@ export class UiBuilderComponent {
 
   ngOnChanges(changes: SimpleChanges): void {
     if (this.gridsterPolicy !== undefined && this.gridsterPolicy !== null) {
+      let objectKeys = Object.keys(this.gridsterPolicy);
       this.numberOfChilds = Object.keys(this.gridsterPolicy).length;
+
+      //this logic currently is for detail view body only
+      if (this.gridKey == 'body') {
+        objectKeys.forEach((key: string) => {
+          if (
+            this.gridsterPolicy[key]['1240']?.valRepresentation ==
+            REV_VAL_REPRESENTATION['TABS']
+          ) {
+            this.giveFullHeight = true;
+          }
+        });
+      }
     } else {
       this.numberOfChilds = 0;
+      this.giveFullHeight = true;
     }
 
     if (changes['gridsterPolicy'] && this.gridsterPolicy) {
@@ -2829,10 +2869,10 @@ export class UiBuilderComponent {
 
     this.backendService.createSchema(data).subscribe(
       (result: any) => {
-        console.log('!! response from write', result);
+        let navbarFields = this.commonService.getNavbarFields();
+        console.log('!! response from write', result, navbarFields);
 
         //in case of type 12 set navbar field
-        let navbarFields = this.commonService.getNavbarFields();
         result.result.modal.forEach((field: any) => {
           navbarFields[field.key] = field._id;
         });
@@ -3437,5 +3477,10 @@ export class UiBuilderComponent {
       ${column.value.fieldviews_id},
       ${this.viewMapId.substring(0, 8)}
     `;
+  }
+
+  //emit event
+  onButtonClick(event: Event) {
+    this.eventEmitter.emit(event);
   }
 }

@@ -27,7 +27,6 @@ export class BackendService {
   ) {}
   periodicSignals: any = [];
 
-
   readv4(data: any): Observable<any> {
     // console.log('readv4', data);
     // const accessToken = localStorage.getItem('accessToken') as string;

@@ -323,6 +323,7 @@ export class FilterComponent {
   currentUrlBeforeReinit: string = '';
   currentUrlAfterReinit: string = '';
   routerSubscription!: Subscription;
+  gridInitSubscription!: Subscription;
   filter!: IFilter;
   noDataFound = false;
   tempChips!: any;
@@ -339,6 +340,7 @@ export class FilterComponent {
   viewMapFetched!: boolean;
   noData = false;
   isLoading = false;
+  gridsInit: number = 0;
   selectedOptions!: Record<string, any> | undefined;
 
   enterPressedInFocus(event: any[], trigger: any) {
@@ -589,6 +591,33 @@ export class FilterComponent {
     //     }
     //   }
     // })
+
+    this.gridInitSubscription = this.commonService
+      .getGridInitialized()
+      .pipe(
+        filter((element: string) => {
+          return element == 'search' || element == 'searchDestroyed';
+        }),
+      )
+      .subscribe((element: string) => {
+        if (element == 'search') {
+          this.gridsInit += 1;
+          if (this.gridsInit == 3) {
+            setTimeout(() => {
+              this.loading = false;
+            }, 100);
+            console.log('This is the search view init');
+          }
+        }
+        if (element == 'searchDestroyed') {
+          this.filterPolicy = {
+            header: {},
+            body: {},
+            footer: {},
+          };
+        }
+      });
+
     this.activatedRouteSubscription = this.activatedRoute.queryParams.subscribe(
       (params) => {
         console.log('params in filter', params);
@@ -664,6 +693,7 @@ export class FilterComponent {
   }
 
   cleanUpSubscription() {
+    if (this.gridInitSubscription) this.gridInitSubscription.unsubscribe();
     this.activatedRouteSubscription &&
       this.activatedRouteSubscription.unsubscribe();
     this.updateSubscription && this.updateSubscription.unsubscribe();
@@ -891,6 +921,7 @@ export class FilterComponent {
       viewType: 3,
     };
     this.loading = true;
+    this.gridsInit = 0;
 
     // if (this.isMagicModeEnabled)
     //   this.commonService.setMagicModeLoaderListener(true);
@@ -1015,7 +1046,7 @@ export class FilterComponent {
         this.completeViewMap = { ...this.completeViewMap };
 
         setTimeout(() => {
-          this.loading = false;
+          // this.loading = false;
           this.commonService.setMagicModeLoaderListener(false);
         }, 200);
         // <<<<<<<<<<<<<<
