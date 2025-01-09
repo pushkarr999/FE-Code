@@ -3,7 +3,7 @@
     element !== undefined &&
     (element.fValue !== undefined || element.fIcon !== undefined)
   "
->.
+>
   <div
     class="hoverIcon"
     *ngIf="element.childs"
@@ -59,6 +59,7 @@
 >
   <!-- changes have occurred -->
 
+  <!-- (eventEmitter)="closeMenu()" -->
   <app-ui-builder
     [bgColor]="'white'"
     [resourceId]="resourceId"
