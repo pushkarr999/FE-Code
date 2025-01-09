@@ -141,6 +141,27 @@ export class MagicAccordionsComponent implements OnInit, OnChanges {
       visibleTypes: [3, 9],
     },
     {
+      key: 47,
+      label: 'Expression Builder',
+      valRepresentation: 47,
+      canEdit: true,
+      visibleTypes: [3, 9],
+    },
+    {
+      key: 48,
+      label: 'Css Editor',
+      valRepresentation: 48,
+      canEdit: true,
+      visibleTypes: [3, 9],
+    },
+    {
+      key: 49,
+      label: 'JSON Editor',
+      valRepresentation: 49,
+      canEdit: true,
+      visibleTypes: [3, 9],
+    },
+    {
       key: 29,
       label: 'Password Text Box',
       valRepresentation: 29,
@@ -309,6 +330,24 @@ export class MagicAccordionsComponent implements OnInit, OnChanges {
         key: 28,
         label: 'Code Editor',
         valRepresentation: 28,
+        canEdit: true,
+      },
+      {
+        key: 47,
+        label: 'Expression Builder',
+        valRepresentation: 47,
+        canEdit: true,
+      },
+      {
+        key: 48,
+        label: 'Css Editor',
+        valRepresentation: 48,
+        canEdit: true,
+      },
+      {
+        key: 49,
+        label: 'JSON Editor',
+        valRepresentation: 49,
         canEdit: true,
       },
       {

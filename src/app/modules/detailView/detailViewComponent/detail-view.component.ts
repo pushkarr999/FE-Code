@@ -393,9 +393,20 @@ export class DetailViewComponent implements OnInit, OnDestroy {
       if (params['collectionId'] != undefined) {
         this.collectionId = params['collectionId'];
       }
+
       if (params['typeId'] != undefined) {
         this.typeId = params['typeId'];
       }
+      if (this.route.url.includes('magic=true')) {
+        this.isMagicModeEnabled = true;
+      } else {
+        this.isMagicModeEnabled = false;
+      }
+
+      //re-init flag when route params are changed
+      // if (params['magic'] != undefined) {
+      //   this.isMagicModeEnabled = params['magic'];
+      // }
       if (!this.isMagicModeEnabled) {
         this.socketConnected = this.socketService.connect(
           this.commonService,
@@ -404,10 +415,6 @@ export class DetailViewComponent implements OnInit, OnDestroy {
         );
       }
 
-      //re-init flag when route params are changed
-      if (params['magic'] != undefined) {
-        this.isMagicModeEnabled = params['magic'];
-      }
       // console.log("Params key in detail view while setting navigation key",params['key'])
       if (params['key'] !== undefined) {
         this.navigationKey = params['key'];
@@ -485,7 +492,12 @@ export class DetailViewComponent implements OnInit, OnDestroy {
             if (this.resourceId == undefined && !viewMapModeEnabled) {
               this.getViewMap(data[0]._id, true);
               if (data[1] !== undefined) {
-                this.getViewMap(data[1]._id, false);
+                if (this.typeId == undefined) {
+                  this.getViewMap(data[1]._id, false);
+                } else {
+                  this.collectionType = true;
+                  this.getViewMap(this.typeId, false);
+                }
               }
               if (data.length == 1 && this.collection != 'workflows') {
                 // !DOING THIS FOR TIMEBEING
@@ -570,6 +582,9 @@ export class DetailViewComponent implements OnInit, OnDestroy {
           case 'changePassword':
             this.changePassword(element);
             break;
+          case 'navigateToDeviceDetailPage':
+            this.navigateToDeviceDetailPage(element);
+            break;
         }
       }
     }
@@ -602,6 +617,20 @@ export class DetailViewComponent implements OnInit, OnDestroy {
             );
           }
         }
+      });
+  }
+
+  navigateToDeviceDetailPage(field: FieldInterface) {
+    // detail?collection=devices&magic=true&tabId=00013212&collectionId=00013212&developer=false
+    const modalFields = this.commonService.getNavbarFields();
+    const deviceFieldId = modalFields['devices'];
+    let url = `detail?collection=devices&magic=true&tabId=${deviceFieldId}&collectionId=${deviceFieldId}&developer=false&typeId=${this.resourceId}`;
+    this.commonService.setDbConfig({ collectionType: true });
+
+    this.route
+      .navigateByUrl('/loader', { skipLocationChange: false })
+      .then(() => {
+        this.route.navigateByUrl(url);
       });
   }
 
@@ -1549,9 +1578,10 @@ export class DetailViewComponent implements OnInit, OnDestroy {
       26,
       [],
     );
-    const isMagicEnabled = this.commonService.getMagicMode();
+    const isMagicEnabled = this.isMagicModeEnabled;
 
     // containerKeys.forEach((key) => {
+    console.log('$ isMagicEnabled ', isMagicEnabled);
     containerArray.forEach((containerObject: any) => {
       const output = fixLayoutWithScreenSize(
         containerObject['1240'].childs,
@@ -1666,7 +1696,7 @@ export class DetailViewComponent implements OnInit, OnDestroy {
       [],
     );
 
-    const isMagicEnabled = this.commonService.getMagicMode();
+    const isMagicEnabled = this.isMagicModeEnabled;
 
     containerArray.forEach((containerObject: any) => {
       const output = fixLayoutWithScreenSize(

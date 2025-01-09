@@ -77,7 +77,7 @@ import {
 import { ValOptionsComponent } from '../valOptions/valOptions.component';
 import { MatDialog } from '@angular/material/dialog';
 import { RelatedModalComponent } from '../relatedModal/relatedModal.component';
-import { ActivatedRoute } from '@angular/router';
+import { ActivatedRoute, Router } from '@angular/router';
 import { AddRecourceModalComponent } from '../addResourceModal/add-resource-modal.component';
 import { MatMenuTrigger } from '@angular/material/menu';
 import { NewFieldModalComponent } from '../new-field-modal/new-field-modal.component';
@@ -259,6 +259,7 @@ export class FormBuilderComponent implements OnInit, OnChanges {
     private renderer: Renderer2,
     private activatedRoute: ActivatedRoute,
     private socketService: SocketService,
+    private route: Router,
   ) {}
   private observer!: MutationObserver;
   private debounceTimeout: any;
@@ -314,8 +315,12 @@ export class FormBuilderComponent implements OnInit, OnChanges {
     } else {
       this.numberOfChilds = 0;
     }
-    this.magicModeEnabled = this.commonService.getMagicMode();
-
+    // this.magicModeEnabled = this.commonService.getMagicMode();
+    if (this.route.url.includes('magic=true')) {
+      this.magicModeEnabled = true;
+    } else {
+      this.magicModeEnabled = false;
+    }
     this.activatedRoute.queryParams.subscribe((params) => {
       if (params['collection'] != undefined) {
         this.collection = params['collection'];

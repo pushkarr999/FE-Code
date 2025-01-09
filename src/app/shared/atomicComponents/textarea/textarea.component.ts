@@ -222,7 +222,7 @@ export class TextareaComponent implements ControlValueAccessor {
     }
     if (this.selectedElement.key !== undefined) {
       const expr = 'expr';
-      console.log('$selectedELelement ', this.selectedElement.key);
+      console.log('$selectedELelement ', this.selectedElement);
       const regexForExpr = new RegExp(`^${expr}.*(default|user)$`);
       if (/^expr\.(user|default)$/.test(this.selectedElement.key)) {
         this.isExpression = true;
@@ -474,16 +474,16 @@ export class TextareaComponent implements ControlValueAccessor {
           // );
           // }
         });
-      if (this.isExpression) {
+      if (this.selectedElement['1240'].valRepresentation == 47) {
         this.openExpressionBuilder();
-      } else if (this.isCode) {
+      } else if (this.selectedElement['1240'].valRepresentation == 28) {
         if (!this.element.fValue) {
           this.element.fValue = '';
         }
         this.openCodeEditor();
-      } else if (this.isCss) {
+      } else if (this.selectedElement['1240'].valRepresentation == 48) {
         this.openCssEditor();
-      } else if (this.isObject) {
+      } else if (this.selectedElement['1240'].valRepresentation == 49) {
         this.openJsonEditor();
       } else {
         if (this.element.fValue == undefined) {
