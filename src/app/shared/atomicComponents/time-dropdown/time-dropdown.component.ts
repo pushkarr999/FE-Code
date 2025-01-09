@@ -106,18 +106,19 @@ export class TimeDropdownComponent
     if (activeTab) {
       (activeTab as HTMLElement).style.backgroundColor = 'white';
     }
-
-    //for tooltip
-    if (
-      this.labelContent?.nativeElement?.scrollWidth >
-        this.labelContent?.nativeElement?.clientWidth ||
-      this.labelContent?.nativeElement?.scrollWidth >
-        this.labelContent?.nativeElement?.offsetWidth
-    ) {
-      this.tooltipText = this.element.name;
-    } else {
-      this.tooltipText = undefined;
-    }
+    setTimeout(() => {
+      //for tooltip
+      if (
+        this.labelContent?.nativeElement?.scrollWidth >
+          this.labelContent?.nativeElement?.clientWidth ||
+        this.labelContent?.nativeElement?.scrollWidth >
+          this.labelContent?.nativeElement?.offsetWidth
+      ) {
+        this.tooltipText = this.element.name;
+      } else {
+        this.tooltipText = undefined;
+      }
+    }, 1000);
   }
   updateTabStyles() {
     // Get all tab elements

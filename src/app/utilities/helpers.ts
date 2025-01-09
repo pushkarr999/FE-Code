@@ -2521,7 +2521,12 @@ export function parseTypeSelectionAndM2MField(
     } else if (
       element[1240].valRepresentation === REV_VAL_REPRESENTATION['DROPDOWN']
     ) {
-      switch (element.type) {
+      console.log(
+        'Type selection returning: ',
+        element,
+        value[element.key as string]?.key,
+      );
+      switch (element.fType) {
         case REV_TYPE_ENUM['MANY2ONE']:
           return value[element.key as string] != undefined
             ? value[element.key as string].key

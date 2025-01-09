@@ -162,8 +162,8 @@ export class TextareaComponent implements ControlValueAccessor {
   }
   openJsonEditor() {
     this.dialogRef = this.dialog.open(PopupComponent, {
-      height: '44.18rem', // 55rem
-      width: '49rem', // 35rem
+      height: '75vh', // 55rem
+      width: '75vw', // 35rem
       data: {
         buttonLabel: 'Save',
         buttonIcon: 'save',
@@ -676,15 +676,17 @@ export class TextareaComponent implements ControlValueAccessor {
   registerOnTouched(onTouched: any) {}
 
   ngAfterViewInit() {
-    if (
-      this.labelContent?.nativeElement?.scrollWidth >
-        this.labelContent?.nativeElement?.clientWidth ||
-      this.labelContent?.nativeElement?.scrollWidth >
-        this.labelContent?.nativeElement?.offsetWidth
-    ) {
-      this.tooltipText = this.element.name;
-    } else {
-      this.tooltipText = undefined;
-    }
+    setTimeout(() => {
+      if (
+        this.labelContent?.nativeElement?.scrollWidth >
+          this.labelContent?.nativeElement?.clientWidth ||
+        this.labelContent?.nativeElement?.scrollWidth >
+          this.labelContent?.nativeElement?.offsetWidth
+      ) {
+        this.tooltipText = this.element.name;
+      } else {
+        this.tooltipText = undefined;
+      }
+    }, 1000);
   }
 }

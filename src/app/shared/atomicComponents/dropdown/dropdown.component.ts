@@ -333,7 +333,9 @@ export class DropdownComponent
       if (this.element.valueOptions && Array.isArray(this.element.valueOptions))
         this.element.valueOptions?.forEach((item: any) => {
           console.log('$idNameMap ', item);
-          this.idNameMap[item._id ? item._id : item.key] = item.label;
+          this.idNameMap[item._id ? item._id : item.key] = item.label
+            ? item.label
+            : item.name;
         });
       console.log(
         '$idNameMap ',
@@ -537,16 +539,18 @@ export class DropdownComponent
   }
 
   ngAfterViewInit() {
-    if (
-      this.labelContent?.nativeElement?.scrollWidth >
-        this.labelContent?.nativeElement?.clientWidth ||
-      this.labelContent?.nativeElement?.scrollWidth >
-        this.labelContent?.nativeElement?.offsetWidth
-    ) {
-      this.tooltipText = this.element.name;
-    } else {
-      this.tooltipText = undefined;
-    }
+    setTimeout(() => {
+      if (
+        this.labelContent?.nativeElement?.scrollWidth >
+          this.labelContent?.nativeElement?.clientWidth ||
+        this.labelContent?.nativeElement?.scrollWidth >
+          this.labelContent?.nativeElement?.offsetWidth
+      ) {
+        this.tooltipText = this.element.name;
+      } else {
+        this.tooltipText = undefined;
+      }
+    }, 1000);
   }
 
   //this calls read API for type o2m,m2o,m2m,related

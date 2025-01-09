@@ -1860,122 +1860,122 @@ export class TableComponent implements OnChanges, AfterViewInit {
   }
 
   callCta(column: FieldInterface, row: any, index: number, event?: Event) {
-    // if (event != undefined) event.stopPropagation();
-    // // return
-    // if (!column.access_control) return;
-    // const magicModeEnabled = this.commonService.getMagicMode();
+    if (event != undefined) event.stopPropagation();
+    // return
+    if (!column.access_control || this.element.editMode) return;
+    const magicModeEnabled = this.commonService.getMagicMode();
 
-    // if (!magicModeEnabled) {
-    //   console.log('Table Clicked', structuredClone(column), row);
-    //   let cta = column.cta;
+    if (!magicModeEnabled) {
+      console.log('Table Clicked', structuredClone(column), row);
+      let cta = column.cta;
 
-    //   //this cta routes
-    //   if (
-    //     cta !== undefined &&
-    //     column.key !== 'check' &&
-    //     column.key !== 'kebabMenu' &&
-    //     this.clickedCheckBoxes.length == 0 &&
-    //     !this.isM2oCTA(column.cta)
-    //   ) {
-    //     cta['click'].detail.url = row['_id'];
-    //     cta['click'].detail.data.params.resourceId = row['_id'];
-    //     column.name = row['name'] != undefined ? row['name'] : row['label'];
-    //     this.commonService.callCta(column);
-    //   } else if (column.key === 'check') {
-    //     console.log('Check clicked ', column);
-    //     if (column?.canEdit) {
-    //       if (index == -1) {
-    //         this.selectAllCheckBox = !this.selectAllCheckBox;
-    //         if (this.sfgData.sfg_type === 'group') {
-    //           this.selectAllToGroupby = structuredClone({
-    //             value: this.selectAllCheckBox,
-    //           });
-    //         } else {
-    //           this.element.fValue.forEach((value: any, index: number) => {
-    //             this.element.fValue[index]['check'] = this.selectAllCheckBox;
-    //             if (this.selectAllCheckBox) {
-    //               this.clickedCheckBoxes.push(index);
-    //             } else {
-    //               this.clickedCheckBoxes = this.clickedCheckBoxes.filter(
-    //                 (v) => v !== index,
-    //               );
-    //             }
-    //           });
-    //         }
-    //       } else {
-    //         this.element.fValue[index]['check'] =
-    //           !this.element.fValue[index]['check'];
+      //this cta routes
+      if (
+        cta !== undefined &&
+        column.key !== 'check' &&
+        column.key !== 'kebabMenu' &&
+        this.clickedCheckBoxes.length == 0 &&
+        !this.isM2oCTA(column.cta)
+      ) {
+        cta['click'].detail.url = row['_id'];
+        cta['click'].detail.data.params.resourceId = row['_id'];
+        column.name = row['name'] != undefined ? row['name'] : row['label'];
+        this.commonService.callCta(column);
+      } else if (column.key === 'check') {
+        console.log('Check clicked ', column);
+        if (column?.canEdit) {
+          if (index == -1) {
+            this.selectAllCheckBox = !this.selectAllCheckBox;
+            if (this.sfgData.sfg_type === 'group') {
+              this.selectAllToGroupby = structuredClone({
+                value: this.selectAllCheckBox,
+              });
+            } else {
+              this.element.fValue.forEach((value: any, index: number) => {
+                this.element.fValue[index]['check'] = this.selectAllCheckBox;
+                if (this.selectAllCheckBox) {
+                  this.clickedCheckBoxes.push(index);
+                } else {
+                  this.clickedCheckBoxes = this.clickedCheckBoxes.filter(
+                    (v) => v !== index,
+                  );
+                }
+              });
+            }
+          } else {
+            this.element.fValue[index]['check'] =
+              !this.element.fValue[index]['check'];
 
-    //         //this is to get the active state
-    //         if (this.element.fValue[index]['check'] == true) {
-    //           this.clickedCheckBoxes.push(index);
-    //         } else {
-    //           this.clickedCheckBoxes = this.clickedCheckBoxes.filter(
-    //             (v) => v !== index,
-    //           );
-    //         }
+            //this is to get the active state
+            if (this.element.fValue[index]['check'] == true) {
+              this.clickedCheckBoxes.push(index);
+            } else {
+              this.clickedCheckBoxes = this.clickedCheckBoxes.filter(
+                (v) => v !== index,
+              );
+            }
 
-    //         if (
-    //           this.selectAllCheckBox &&
-    //           this.element.fValue[index]['check'] == false
-    //         ) {
-    //           this.selectAllCheckBox = false;
-    //         }
-    //         // check if all true
-    //         let allTrue = true;
-    //         this.element.fValue.forEach((value: any, ind: number) => {
-    //           if (!this.element.fValue[ind]['check']) {
-    //             allTrue = false;
-    //           }
-    //         });
-    //         if (allTrue) {
-    //           this.selectAllCheckBox = true;
-    //         }
-    //       }
-    //       this.dataSource = new MatTableDataSource<any>(this.element.fValue);
-    //       const filteredIds = this.clickedCheckBoxes.map(
-    //         (index) => this.element.fValue[index]._id,
-    //       );
-    //       if (column.visible_edit_affectee) {
-    //         applyAffectee(
-    //           column.visible_edit_affectee as Array<string>,
-    //           this.commonService,
-    //         );
-    //       }
-    //       if (column.affectee) {
-    //         // applyAffectee(column.affectee as Array<string>, this.commonService);
-    //         for (let aff of column.affectee) {
-    //           if (
-    //             !!aff &&
-    //             !!aff.action &&
-    //             aff.action.includes(AFFECTED_ACTION['onClick'])
-    //           ) {
-    //             this.commonService.setApplyAffectee(aff);
-    //           }
-    //         }
-    //       }
-    //       setTimeout(() => {
-    //         this.initializeGridStack();
-    //       }, 100);
-    //       this.commonService.setDeleteTableItems(filteredIds);
-    //     }
-    //   } else if (
-    //     column.key !== 'kebabMenu' &&
-    //     this.clickedCheckBoxes.length == 0
-    //   ) {
-    //     let idCTAPolicy = structuredClone(this.idColumnPolicyForCTA);
-    //     if (idCTAPolicy) {
-    //       let idColumn = idCTAPolicy['1240'];
-    //       let idCTA = idColumn.cta;
-    //       idCTA['click'].detail.url = row['_id'];
-    //       idCTA['click'].detail.data.params.resourceId = row['_id'];
-    //       idColumn.name = row['name'] != undefined ? row['name'] : row['label'];
-    //       this.commonService.callCta(idColumn);
-    //     }
-    //   }
+            if (
+              this.selectAllCheckBox &&
+              this.element.fValue[index]['check'] == false
+            ) {
+              this.selectAllCheckBox = false;
+            }
+            // check if all true
+            let allTrue = true;
+            this.element.fValue.forEach((value: any, ind: number) => {
+              if (!this.element.fValue[ind]['check']) {
+                allTrue = false;
+              }
+            });
+            if (allTrue) {
+              this.selectAllCheckBox = true;
+            }
+          }
+          this.dataSource = new MatTableDataSource<any>(this.element.fValue);
+          const filteredIds = this.clickedCheckBoxes.map(
+            (index) => this.element.fValue[index]._id,
+          );
+          if (column.visible_edit_affectee) {
+            applyAffectee(
+              column.visible_edit_affectee as Array<string>,
+              this.commonService,
+            );
+          }
+          if (column.affectee) {
+            // applyAffectee(column.affectee as Array<string>, this.commonService);
+            for (let aff of column.affectee) {
+              if (
+                !!aff &&
+                !!aff.action &&
+                aff.action.includes(AFFECTED_ACTION['onClick'])
+              ) {
+                this.commonService.setApplyAffectee(aff);
+              }
+            }
+          }
+          setTimeout(() => {
+            this.initializeGridStack();
+          }, 100);
+          this.commonService.setDeleteTableItems(filteredIds);
+        }
+      } else if (
+        column.key !== 'kebabMenu' &&
+        this.clickedCheckBoxes.length == 0
+      ) {
+        let idCTAPolicy = structuredClone(this.idColumnPolicyForCTA);
+        if (idCTAPolicy) {
+          let idColumn = idCTAPolicy['1240'];
+          let idCTA = idColumn.cta;
+          idCTA['click'].detail.url = row['_id'];
+          idCTA['click'].detail.data.params.resourceId = row['_id'];
+          idColumn.name = row['name'] != undefined ? row['name'] : row['label'];
+          this.commonService.callCta(idColumn);
+        }
+      }
 
-    //   //! dangerous hardcode for checkbox
-    // }
+      //! dangerous hardcode for checkbox
+    }
   }
 
   tableFieldDeleted(

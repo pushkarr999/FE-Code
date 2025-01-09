@@ -514,7 +514,7 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
       name: 'Expression',
       placeholder: 'Add Condition',
       valRepresentation: 12,
-      canEdit: false,
+      canEdit: true,
       fIcon: 'fullscreen',
       visibleType: [14, 12, 21],
     },

@@ -140,7 +140,7 @@ export class LabelTextComponent implements OnInit {
       } else {
         this.tooltipText = undefined;
       }
-    }, 100);
+    }, 1000);
   }
 
   copyClicked(label: any) {
