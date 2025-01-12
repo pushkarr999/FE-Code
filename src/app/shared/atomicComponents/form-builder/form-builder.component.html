@@ -357,7 +357,7 @@
                 item.key != undefined &&
                 item['1240'].valRepresentation != undefined &&
                 ((magicModeEnabled && !item.isVisible) || item.isVisible) &&
-                VAL_REPRESENTATION[item['1240'].valRepresentation] == 'TEXT'
+                (VAL_REPRESENTATION[item['1240'].valRepresentation] == 'TEXT')
               "
               [isMagicModeEnabled]="magicModeEnabled"
               [item]="item"

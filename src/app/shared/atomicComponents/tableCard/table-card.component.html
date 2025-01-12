@@ -22,7 +22,7 @@
   </div>
 
   <div class="tableDetailView border-radius-6px">
-    <div class="tableHeaderHC" *ngIf="!tableCardLoading">
+    <div class="tableHead erHC" *ngIf="!tableCardLoading">
       <!-- <p class="tableTitleNew">{{ element.name }}</p> -->
 
       <app-ui-builder
@@ -40,7 +40,7 @@
       ></app-ui-builder>
 
       <app-ui-builder
-        *ngIf="gridstackPolicy && gridstackPolicy['body']"
+        *ngIf="gridstackPolicy && gridstackPolicy['body'] "
         style="height: calc(100% - 32px); width: 100%"
         [bgColor]="'white'"
         [gridsterPolicy]="gridstackPolicy['body']"
@@ -54,6 +54,6 @@
         [isInsideTableCard]="true"
       ></app-ui-builder>
     </div>
-    <div *ngIf="tableCardLoading" class="overlayLoader"></div>
+    <div *ngIf="tableCardLoading " class="overlayLoader"></div>
   </div>
 </div>

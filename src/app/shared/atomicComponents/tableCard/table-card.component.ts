@@ -40,6 +40,7 @@ export class TableCardComponent {
   @Input() parentViewMapId!: string;
   isElementSelectedInMagicMode: boolean = false;
   tableCardLoading: boolean = false;
+  // tableCardBodyLoading: boolean = false;
   isMagicModeEnabled: boolean = false;
   viewMap!: any;
   viewMapId: string = '';
@@ -1347,9 +1348,9 @@ export class TableCardComponent {
     this.gridstackPolicy['body'][tableField._id]['1240']['fValue'].push(newRow);
     this.m2mRows.push(newRow);
 
-    setTimeout(() => {
-      this.tableCardLoading = false;
-    });
+    // setTimeout(() => {
+    //   this.tableCardLoading = false;
+    // });
   }
   addRelationManyToMany(element: FieldInterface) {
     console.log('This is the element in tablecard', element, this.viewMap.view);
@@ -1539,6 +1540,7 @@ export class TableCardComponent {
 
   //this cta changes representation by edit mode toggle
   editModeToggle(element: FieldInterface) {
+    // this.tableCardBodyLoading = true;
     let bodyKeys = Object.keys(this.gridstackPolicy['body']);
     if (bodyKeys.length > 0) {
       let bodyPolicy = this.gridstackPolicy['body'][bodyKeys[0]];
@@ -1558,6 +1560,9 @@ export class TableCardComponent {
         }
       });
     }
+    // setTimeout(() => {
+    //   this.tableCardBodyLoading = false;
+    // }, 100);
   }
 
   //this calls update API in case of one to many
