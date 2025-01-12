@@ -468,6 +468,23 @@ export class TableCardComponent {
         addAffectee(this.commonService, this.gridstackPolicy);
 
         this.tableCardLoading = false;
+
+        //this logic sets readVisulization as default valRepresentation on load
+        let bodyKeys = Object.keys(this.gridstackPolicy['body']);
+        if (bodyKeys.length > 0) {
+          let bodyPolicy = this.gridstackPolicy['body'][bodyKeys[0]];
+          let columnKeys = Object.keys(bodyPolicy.childs);
+          columnKeys.forEach((columnKey: string) => {
+            let columnPolicy = bodyPolicy.childs[columnKey];
+            if (columnPolicy.edit.isEditable && columnPolicy.key != 'check') {
+              let readRepresentation =
+                columnPolicy['1240'].readRepresentation || 0;
+
+              columnPolicy['1240'].valRepresentation = readRepresentation;
+            }
+          });
+        }
+
         // console.log("to be added in groupby element", result);
 
         // this.tableKeys.forEach((tableKey) => {
@@ -884,7 +901,7 @@ export class TableCardComponent {
         name: '',
         key: '',
         valueType: 3,
-        realTimeUpdate: true,
+        realTimeUpdate: false,
         'dbConfig.source': 'devices',
         'dbConfig.primaryKey': '_id',
         fType: 3,
@@ -894,7 +911,7 @@ export class TableCardComponent {
         'edit.isEditable': true,
         'create.canStore': true,
         'read.getSource': 2,
-        'updt.sendToDevice': true,
+        'updt.sendToDevice': false,
         'updt.updateSource': 0,
       };
     }
@@ -909,179 +926,6 @@ export class TableCardComponent {
     setTimeout(() => {
       this.tableCardLoading = false;
     });
-    // data['selectedValues'] = fValueIds;
-
-    // const openDialog = this.dialog.open(AddRecourceModalComponent, {
-    //   height: '75vh',
-    //   width: '60vw',
-    //   data: data,
-    // });
-
-    // openDialog.afterClosed().subscribe((result: any) => {
-    //   console.log('This is the selected elements', result);
-    //   if (result && result.length > 0) {
-    //     let updateSource = this.element.dbConfig?.source;
-    //     let updateKey = this.element.key;
-    //     let fValueManyToMany = this.element.fValue;
-    //     let resultIds = [];
-    //     let newIds = structuredClone(result);
-    //     if (!fValueManyToMany) {
-    //       fValueManyToMany = [];
-    //     }
-
-    //     for (let value of fValueManyToMany) {
-    //       resultIds.push(value['_id']);
-    //     }
-
-    //     resultIds = resultIds.concat(result);
-    //     if (updateSource && updateKey && this.resourceId) {
-    //       let obj: any = {
-    //         _id: this.resourceId,
-    //       };
-    //       obj[updateKey] = resultIds;
-    //       let updateData = [obj];
-
-    //       //!CHANGE TO ALL TYPE 12 FIELDS
-    //       // let navBarPolicy = this.commonService.getNavbarPolicy();
-    //       let typeId = this.isCollectionOfType();
-    //       // if (navBarPolicy) {
-    //       //   let bodyKeys = Object.keys(navBarPolicy['body']);
-    //       //   for (let key of bodyKeys) {
-    //       //     if (navBarPolicy['body'][key]) {
-    //       //       let dbConfig = navBarPolicy['body'][key].dbConfig;
-    //       //       let collectionType = dbConfig?.collectionType;
-
-    //       //       if (this.collectionId && this.collectionId === key && collectionType) {
-    //       //         typeId = this.resourceId;
-    //       //       }
-    //       //     }
-    //       //   }
-    //       // }
-
-    //       const userCredentials = this.commonService.getUserCredentials();
-    //       const data: any = {
-    //         orgs_id: userCredentials.orgId,
-    //         viewMapId: this.parentViewMapId,
-    //         users_id: userCredentials.userId,
-    //         roles_id: userCredentials.roleId,
-    //         action: 1,
-    //         data: updateData,
-    //         collection: updateSource,
-    //       };
-    //       if (typeId.length > 0 && updateSource != 'workflows') {
-    //         data['typeId'] = typeId;
-    //       }
-
-    //       console.log('This is the payload', data);
-
-    //       this.backendService.updateAPI(data).subscribe(
-    //         (result: any) => {
-    //           let apiResponse = returnAPIStatus(result.data);
-    //           if (apiResponse.success) {
-    //             // this.commonService.changePage(0);
-
-    //             //give response to table again
-    //             let data: any = [];
-    //             let keys = Object.keys(this.gridstackPolicy['body']);
-    //             let response = result.data[0].data[this.element.key || ''];
-    //             let responseLength = response.length;
-    //             let oldData = this.gridstackPolicy['body'][keys[0]].fValue;
-
-    //             let newData = response.filter((item: any) =>
-    //               newIds.includes(item._id),
-    //             );
-
-    //             let finalData = newData.concat(oldData);
-
-    //             if (finalData.length > this.resourcePerPage) {
-    //               while (finalData.length > this.resourcePerPage) {
-    //                 finalData.pop();
-    //               }
-    //             }
-
-    //             data[this.gridstackPolicy['body'][keys[0]].key] = finalData;
-    //             console.log('This is the data now', data);
-
-    //             //add 1 to paginator
-    //             let headerKeys = Object.keys(this.gridstackPolicy['header']);
-    //             let paginatorValue;
-    //             headerKeys.forEach((headerKey: string) => {
-    //               //add one to paginator
-    //               if (this.gridstackPolicy['header'][headerKey].fType == 20) {
-    //                 if (
-    //                   this.gridstackPolicy['header'][headerKey].fValue !=
-    //                   undefined
-    //                 ) {
-    //                   paginatorValue = responseLength;
-    //                 } else {
-    //                   paginatorValue = responseLength;
-    //                 }
-    //                 data[this.gridstackPolicy['header'][headerKey].key] =
-    //                   paginatorValue;
-    //               }
-    //             });
-
-    //             console.log('This is the data now', data);
-    //             makeGridsterPolicy(
-    //               this.gridstackPolicy['header'],
-    //               this.fields,
-    //               this.fieldView,
-    //               data,
-    //               150, //pass deviceCount here
-    //               this.resourcePerPage, //pass items per page hardcode 50
-    //               this.activePage, //always first page is 1 while init
-    //               this.commonService,
-    //               'list',
-    //               {},
-    //             );
-    //             // this.element.fValue = result.data[0].data[this.element.key || ''];
-    //             makeGridsterPolicy(
-    //               this.gridstackPolicy['body'],
-    //               this.fields,
-    //               this.fieldView,
-    //               data,
-    //               150, //pass deviceCount here
-    //               this.resourcePerPage, //pass items per page hardcode 50
-    //               this.activePage, //always first page is 1 while init
-    //               this.commonService,
-    //               'list',
-    //               {},
-    //             );
-    //             addAffectee(this.commonService, this.gridstackPolicy);
-    //             // this.getViewData(this.readAPIData.query, this.readAPIData.projection,
-    //             //     this.readAPIData.fieldviews_id, this.readAPIData.skip, this.readAPIData.limit,
-    //             //     this.readAPIData.sort);
-
-    //             this.snackBar.openFromComponent(
-    //               ToasterComponent,
-    //               showAPIStatus(
-    //                 result.data || [{ isSuccess: true }],
-    //                 result.message,
-    //                 'Update',
-    //               ),
-    //             );
-    //           } else {
-    //             this.snackBar.openFromComponent(
-    //               ToasterComponent,
-    //               showAPIStatus(
-    //                 [],
-    //                 result.data[apiResponse.failedIndex || 0].message,
-    //                 'Error',
-    //               ),
-    //             );
-    //           }
-    //         },
-    //         (err) => {
-    //           this.snackBar.openFromComponent(
-    //             ToasterComponent,
-    //             showAPIStatus([], err.error.message),
-    //           );
-    //           console.log('search error: ', err);
-    //         },
-    //       );
-    //     }
-    //   }
-    // });
   }
   addRelationManyToMany(element: FieldInterface) {
     console.log('This is the element in tablecard', element, this.viewMap.view);

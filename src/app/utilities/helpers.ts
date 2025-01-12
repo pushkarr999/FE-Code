@@ -769,6 +769,7 @@ export function evaluateFunction(func: any, data: any, fields: any) {
     const newData = new Function(`return ${func}`)()(data, fields);
     return newData;
   } catch (error) {
+
     return false;
   }
 }
@@ -2521,7 +2522,12 @@ export function parseTypeSelectionAndM2MField(
     } else if (
       element[1240].valRepresentation === REV_VAL_REPRESENTATION['DROPDOWN']
     ) {
-      switch (element.type) {
+      console.log(
+        'Type selection returning: ',
+        element,
+        value[element.key as string]?.key,
+      );
+      switch (element.fType) {
         case REV_TYPE_ENUM['MANY2ONE']:
           return value[element.key as string] != undefined
             ? value[element.key as string].key
@@ -3581,8 +3587,8 @@ export function applyAffectedv2(
               dependentFieldData,
               dependentField,
             );
-            exprReturn = {};
-            console.log('$exprReturn', exprReturn, fieldDef);
+       
+            console.log('$exprReturn',dependentFieldData, exprReturn, fieldDef);
             for (let expr in exprReturn) {
               if (!fieldDef.access_view) {
                 if (expr === 'edit.isEditable') delete exprReturn[expr];

@@ -1854,7 +1854,6 @@ export class TableComponent implements OnChanges, AfterViewInit {
   }
 
   callCta(column: FieldInterface, row: any, index: number, event?: Event) {
-    console.log('$callingCta in table ', this.element, column);
     if (event != undefined) event.stopPropagation();
     // return
     if (!column.access_control || this.element.editMode) return;

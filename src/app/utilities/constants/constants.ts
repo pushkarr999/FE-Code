@@ -99,6 +99,9 @@ export const VAL_REPRESENTATION: EnumInterface = {
   44: 'TABLE_CARD',
   45: 'FORM_HEADER',
   46: 'RELATED_TEXT',
+  47: 'EXPRESSION_BUILDER',
+  48: 'CSS_EDITOR',
+  49: 'JSON_EDITOR',
 };
 export const VALREP_FOR_TYPE: any = {
   0: 19,
@@ -1681,6 +1684,9 @@ export const rowsBasedOnValRepresentation: any = {
   38: { useValOptions: true, rows: 1 },
   41: { useValOptions: true, rows: 1 },
   44: { useValOptions: false, rows: 20, useChilds: false, ignoreElement: true },
+  47: { useValOptions: false, rows: 2 },
+  48: { useValOptions: false, rows: 2 },
+  49: { useValOptions: false, rows: 2 },
 };
 
 export const FAILURE = -1;
@@ -1737,7 +1743,7 @@ export const EMPTY_VALUES_PER_VALUETYPE: any = {
 export const DEFAULT_VALREPS_FOR_TABLE: any = {
   0: {
     edit: 19,
-    read: 19,
+    read: 0,
   },
   1: {
     edit: 11,

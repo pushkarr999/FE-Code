@@ -141,6 +141,27 @@ export class MagicAccordionsComponent implements OnInit, OnChanges {
       visibleTypes: [3, 9],
     },
     {
+      key: 47,
+      label: 'Expression Builder',
+      valRepresentation: 47,
+      canEdit: true,
+      visibleTypes: [3, 9],
+    },
+    {
+      key: 48,
+      label: 'Css Editor',
+      valRepresentation: 48,
+      canEdit: true,
+      visibleTypes: [3, 9],
+    },
+    {
+      key: 49,
+      label: 'JSON Editor',
+      valRepresentation: 49,
+      canEdit: true,
+      visibleTypes: [3, 9],
+    },
+    {
       key: 29,
       label: 'Password Text Box',
       valRepresentation: 29,
@@ -309,6 +330,24 @@ export class MagicAccordionsComponent implements OnInit, OnChanges {
         key: 28,
         label: 'Code Editor',
         valRepresentation: 28,
+        canEdit: true,
+      },
+      {
+        key: 47,
+        label: 'Expression Builder',
+        valRepresentation: 47,
+        canEdit: true,
+      },
+      {
+        key: 48,
+        label: 'Css Editor',
+        valRepresentation: 48,
+        canEdit: true,
+      },
+      {
+        key: 49,
+        label: 'JSON Editor',
+        valRepresentation: 49,
         canEdit: true,
       },
       {
@@ -1691,18 +1730,23 @@ export class MagicAccordionsComponent implements OnInit, OnChanges {
     },
   };
 
-  constructor(
-    private commonService: CommonService,
-    private router: Router,
-  ) {}
+  constructor(private commonService: CommonService, private router: Router) {}
 
   ngOnInit(): void {
     if (this.element) {
       //setting valueoptions for visualisation types dropdown based on fType
       let valueoptions = this.allValReps.filter((item) =>
-        item.visibleTypes.includes(this.element.fType),
+        item.visibleTypes.includes(this.element.fType)
       );
-      this.readVisualizationDropdown.valueOptions = valueoptions;
+      const readValReps = structuredClone(valueoptions);
+      readValReps.push({
+        key: 0,
+        label: 'Text',
+        valRepresentation: 0,
+        canEdit: true,
+        visibleTypes: [1, 2, 3, 9],
+      });
+      this.readVisualizationDropdown.valueOptions = readValReps;
       this.editVisualizationDropdown.valueOptions = valueoptions;
 
       //setting fvalue for visibility
@@ -2032,13 +2076,10 @@ export class MagicAccordionsComponent implements OnInit, OnChanges {
       tempList = this.existingFieldList;
     }
 
-    let hashmapResult = tempList.reduce(
-      (acc, item) => {
-        acc[item._id] = item;
-        return acc;
-      },
-      {} as { [key: string]: any },
-    );
+    let hashmapResult = tempList.reduce((acc, item) => {
+      acc[item._id] = item;
+      return acc;
+    }, {} as { [key: string]: any });
 
     this.gridExistingFields.batchUpdate(true);
     tempList.forEach((item: any, index) => {
@@ -2079,17 +2120,14 @@ export class MagicAccordionsComponent implements OnInit, OnChanges {
 
       let previousState = this.gridExistingFields.getGridItems();
 
-      this.hashmap = previousState.reduce(
-        (acc, item) => {
-          let contentElement = item.querySelector('.grid-stack-content');
-          let id: string = contentElement
-            ? contentElement.id.substring(0, 8)
-            : '';
-          acc[id] = item;
-          return acc;
-        },
-        {} as { [key: string]: any },
-      );
+      this.hashmap = previousState.reduce((acc, item) => {
+        let contentElement = item.querySelector('.grid-stack-content');
+        let id: string = contentElement
+          ? contentElement.id.substring(0, 8)
+          : '';
+        acc[id] = item;
+        return acc;
+      }, {} as { [key: string]: any });
 
       this.gridExistingFields.on(
         'dragstart',
@@ -2131,7 +2169,7 @@ export class MagicAccordionsComponent implements OnInit, OnChanges {
           }
 
           this.commonService.setWidgetDragStart(event, el);
-        },
+        }
       );
 
       this.gridExistingFields.on(
@@ -2144,7 +2182,7 @@ export class MagicAccordionsComponent implements OnInit, OnChanges {
             h: 1,
           });
           this.commonService.setWidgetDragStop(event, el);
-        },
+        }
       );
     }
   }

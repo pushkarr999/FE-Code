@@ -1765,7 +1765,7 @@ export class FormBuilderComponent implements OnInit, OnChanges {
     const keysInPolicy = Object.keys(
       structuredClone(this.gridsterPolicy) || {}
     );
-
+    console.log('onEmptyCellForm ', item, itemComponent, type);
     let action = item['action'];
 
     //console.log('existing fieldview to be created ', itemComponent);
@@ -1875,12 +1875,18 @@ export class FormBuilderComponent implements OnInit, OnChanges {
     let fieldId: string = item.key;
     let fieldKey: string = item.field_key;
 
+    let valRepForInfluxRelatedField;
+    if (item.dbType == 1) {
+      valRepForInfluxRelatedField = 11;
+    }
     //! CAN BE OPTIMIZED
     let fieldViews: FieldInterface = {
       name: item.name,
       '1240': {
         valRepresentation:
-          VALREP_FOR_TYPE[item.fType as keyof typeof VALREP_FOR_TYPE] || 11,
+          valRepForInfluxRelatedField ||
+          VALREP_FOR_TYPE[item.fType as keyof typeof VALREP_FOR_TYPE] ||
+          11,
         visibility: VISIBILITY_ENUM['LABEL_WITH_COLON_AND_VALUE'],
         layout: item.layout,
         theme: {
@@ -2326,6 +2332,7 @@ export class FormBuilderComponent implements OnInit, OnChanges {
   }
 
   addExistingField(element: any) {
+    console.log('$element ', element);
     let cta = element.cta;
     let gridKey = cta?.click?.detail?.gridKey;
     let layout = cta?.click?.detail?.layout;

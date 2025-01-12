@@ -91,7 +91,10 @@
           : 'not-allowed',
     }"
     [ngClass]="
-      element['1240'].valRepresentation == 28 &&
+      (element['1240'].valRepresentation == 28 ||
+        element['1240'].valRepresentation == 47 ||
+        element['1240'].valRepresentation == 48 ||
+        element['1240'].valRepresentation == 49) &&
       (!magicModeEnabled || element.canEdit)
         ? 'code'
         : ''
@@ -110,11 +113,22 @@
       rows="4"
       *ngIf="
         element['1240'].valRepresentation != 28 &&
+        element['1240'].valRepresentation != 47 &&
+        element['1240'].valRepresentation != 48 &&
+        element['1240'].valRepresentation != 49 &&
         element['1240'].valRepresentation != 37
       "
       matInput
       class="textArea"
       (input)="inputChanges($event)"
+      [ngStyle]="{
+        overflow: 'hidden !important',
+        cursor:
+          (element.canEdit && element.edit?.isEditable && !magicModeEnabled) ||
+          (inMagicModal && magicModeEnabled && element.canEdit)
+            ? 'text'
+            : 'not-allowed',
+      }"
       [disabled]="(magicModeEnabled && !inMagicModal) || !element.canEdit"
       [placeholder]="element.placeHolder || ''"
       [(ngModel)]="element.fValue"
@@ -124,7 +138,10 @@
     <!-- <div *ngIf="element['1240'].valRepresentation==28" class="textArea abc" (click)="openModal()"> -->
     <textarea
       *ngIf="
-        element['1240'].valRepresentation == 28 &&
+        (element['1240'].valRepresentation == 28 ||
+          element['1240'].valRepresentation == 47 ||
+          element['1240'].valRepresentation == 48 ||
+          element['1240'].valRepresentation == 49) &&
         element &&
         ((element[1240] &&
           element[1240].visibility !== undefined &&
@@ -170,7 +187,10 @@
         : 'textAreaIconDisabled'
     "
     *ngIf="
-      element['1240'].valRepresentation == 28 &&
+      (element['1240'].valRepresentation == 28 ||
+        element['1240'].valRepresentation == 47 ||
+        element['1240'].valRepresentation == 48 ||
+        element['1240'].valRepresentation == 49) &&
       element &&
       ((element[1240] &&
         element[1240].visibility !== undefined &&

@@ -49,7 +49,8 @@ import {
   GridStackNode,
   GridStackOptions,
 } from 'gridstack';
-import { ActivatedRoute } from '@angular/router';
+
+import { ActivatedRoute, Router } from '@angular/router';
 
 @Component({
   selector: 'app-tabs',
@@ -126,6 +127,7 @@ export class TabsComponent implements AfterViewInit {
     private snackBar: MatSnackBar,
     private renderer: Renderer2,
     private activatedRoute: ActivatedRoute,
+    private route:Router,
   ) {}
 
   getObjectKeys(obj: FieldInterface): string[] {
@@ -147,8 +149,12 @@ export class TabsComponent implements AfterViewInit {
       },
     );
 
-    this.magicModeEnabled = this.commonService.getMagicMode();
-
+    // this.magicModeEnabled = this.commonService.getMagicMode();
+    if (this.route.url.includes('magic=true')) {
+      this.magicModeEnabled = true;
+    } else {
+      this.magicModeEnabled = false;
+    }
     this.cloneTabs = structuredClone(this.element.childs);
 
     this.tabs = this.element.childs;

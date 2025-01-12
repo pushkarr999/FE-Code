@@ -177,6 +177,6 @@ export class ButtonComponent {
       } else {
         this.tooltipText = undefined;
       }
-    }, 100);
+    }, 1000);
   }
 }
