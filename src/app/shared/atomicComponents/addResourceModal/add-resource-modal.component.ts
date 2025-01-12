@@ -7,6 +7,9 @@ import { CommonService } from 'src/app/core/commonServices/common.service';
 import { ADD_SIDEBAR_PER_VIEW } from 'src/app/utilities/constants/constants';
 import FieldInterface from 'src/app/utilities/interfaces/field.interface';
 import { FilterComponent } from '../filter/filter.component';
+import { returnAPIStatus, showAPIStatus } from 'src/app/utilities/helpers';
+import { MatSnackBar } from '@angular/material/snack-bar';
+import { ToasterComponent } from '../toaster/toaster.component';
 
 @Component({
   selector: 'app-add-resource-modal',
@@ -24,6 +27,7 @@ export class AddRecourceModalComponent {
     private commonService: CommonService,
     public dialogRef: MatDialogRef<AddRecourceModalComponent>,
     private activatedRoute: ActivatedRoute,
+    private snackBar: MatSnackBar,
     @Inject(MAT_DIALOG_DATA) public data: any
   ) {}
 
@@ -153,7 +157,6 @@ export class AddRecourceModalComponent {
   ngOnInit() {
     if (!this.data['isFieldList'] || this.data['type'] == 'addRelation') {
       this.displayedColumns.push('name');
-      this.displayedColumns.push('installStatus');
     } else {
       this.displayedColumns.push('name');
       this.displayedColumns.push('key');
@@ -213,6 +216,9 @@ export class AddRecourceModalComponent {
       this.typeCollection = collection;
     }
 
+    if (this.typeCollection == 'devicetypes') {
+      this.displayedColumns.push('installStatus');
+    }
     const userCredentials = this.commonService.getUserCredentials();
     let listPayload: any = {
       orgs_id: userCredentials.orgId,
@@ -224,6 +230,7 @@ export class AddRecourceModalComponent {
           check: 1,
           childOf: 1,
           sort: '',
+          uniqueCode: 1,
           limit: `listTable limit ${this.itemsPerpage}`,
           skip: `listTable skip ${
             (this.activepage > 0 ? this.activepage - 1 : this.activepage) *
@@ -337,7 +344,8 @@ export class AddRecourceModalComponent {
     }
     // listPayload.fields.paginator = 1;
     this.isLoading = true;
-    if (!this.data['isFieldList']) {
+
+    if (this.typeCollection == 'devicetypes') {
       this.backendService.readResourceType(listPayload).subscribe(
         (result: any) => {
           console.log('!! response from read');
@@ -426,17 +434,27 @@ export class AddRecourceModalComponent {
     }
   }
 
-  importResourceType() {
+  importResourceType(uniqueCode: string, addBtn: any) {
     const userCredentials = this.commonService.getUserCredentials();
     const importApiPayload = {
       orgs_id: userCredentials.orgId,
       users_id: userCredentials.userId,
       roles_id: userCredentials.roleId,
-      source: 'devicetypes',
-      unique_id: 'UT-GW01',
+      source: this.typeCollection,
+      unique_id: uniqueCode,
     };
     this.backendService.importResourceType(importApiPayload).subscribe(
-      (data) => {},
+      (result) => {
+        // let apiResponse = returnAPIStatus(result.data);
+        // if (apiResponse.success) {
+        this.snackBar.openFromComponent(
+          ToasterComponent,
+          showAPIStatus([{ isSuccess: true }], result.message, 'Update')
+        );
+        // } else {
+        this.actionAfterAddBtnClicked(addBtn);
+        // }
+      },
       (err) => {}
     );
   }
@@ -484,9 +502,15 @@ export class AddRecourceModalComponent {
   }
 
   addBtnClicked(addBtn: any) {
-    // this.importResourceType();
+    console.log('addBtnClicked', addBtn);
+    if (this.singleSelectedElement?.installStatus == 0) {
+      this.importResourceType(this.singleSelectedElement.uniqueCode, addBtn);
 
-    // return;
+      return;
+    }
+    this.actionAfterAddBtnClicked(addBtn);
+  }
+  actionAfterAddBtnClicked(addBtn: any) {
     const qParams = this.activatedRoute.snapshot.queryParams;
     if (this.singleSelectedID.length > 0) {
       if (!this.isRelationalModal) {
