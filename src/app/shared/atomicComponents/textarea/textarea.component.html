@@ -121,6 +121,14 @@
       matInput
       class="textArea"
       (input)="inputChanges($event)"
+      [ngStyle]="{
+        overflow: 'hidden !important',
+        cursor:
+          (element.canEdit && element.edit?.isEditable && !magicModeEnabled) ||
+          (inMagicModal && magicModeEnabled && element.canEdit)
+            ? 'text'
+            : 'not-allowed',
+      }"
       [disabled]="(magicModeEnabled && !inMagicModal) || !element.canEdit"
       [placeholder]="element.placeHolder || ''"
       [(ngModel)]="element.fValue"

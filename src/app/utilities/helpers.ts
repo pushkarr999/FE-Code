@@ -769,6 +769,7 @@ export function evaluateFunction(func: any, data: any, fields: any) {
     const newData = new Function(`return ${func}`)()(data, fields);
     return newData;
   } catch (error) {
+
     return false;
   }
 }
@@ -3586,8 +3587,8 @@ export function applyAffectedv2(
               dependentFieldData,
               dependentField,
             );
-            exprReturn = {};
-            console.log('$exprReturn', exprReturn, fieldDef);
+       
+            console.log('$exprReturn',dependentFieldData, exprReturn, fieldDef);
             for (let expr in exprReturn) {
               if (!fieldDef.access_view) {
                 if (expr === 'edit.isEditable') delete exprReturn[expr];

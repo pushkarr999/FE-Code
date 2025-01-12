@@ -107,6 +107,7 @@ label: visibility != 0, -->
     ></mat-icon>
   </div>
   <label
+  #labelContents
     class="label"
     *ngIf="
       item &&
@@ -116,13 +117,7 @@ label: visibility != 0, -->
         (item.visibility !== undefined &&
           item.visibility != VISIBILITY_ENUM['LABEL']))
     "
-    [customToolTip]="
-      showToolTip && item.name && item.name.length > 25
-        ? item.name
-        : item.fValue && item.fValue.length > 25
-          ? item.fValue
-          : ''
-    "
+    [customToolTip]="headerTooltipText!=undefined?headerTooltipText:''"
     [ngClass]="{
       labelWithIcon: visibility == 0,
       labelValue: visibility != 0,
@@ -130,6 +125,13 @@ label: visibility != 0, -->
     }"
     >{{ item.fValue }}</label
   >
+  <!-- [customToolTip]="
+  showToolTip && item.name && item.name.length > 25
+    ? item.name
+    : item.fValue && item.fValue.length > 25
+      ? item.fValue
+      : ''
+" -->
   <span class="copyContainer">
     <mat-icon
       (click)="copyClicked(item.name)"

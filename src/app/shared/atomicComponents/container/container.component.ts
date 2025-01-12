@@ -38,7 +38,7 @@ import {
   GridStackNode,
   GridStackOptions,
 } from 'gridstack';
-import { ActivatedRoute } from '@angular/router';
+import { ActivatedRoute, Router } from '@angular/router';
 import { RelatedModalComponent } from '../relatedModal/relatedModal.component';
 import { MatDialog } from '@angular/material/dialog';
 import { NewFieldModalComponent } from '../new-field-modal/new-field-modal.component';
@@ -117,6 +117,7 @@ export class ContainerComponent {
     private snackBar: MatSnackBar,
     private renderer: Renderer2,
     private activatedRoute: ActivatedRoute,
+    private route: Router,
     private dialog: MatDialog,
   ) {}
 
@@ -245,7 +246,12 @@ export class ContainerComponent {
       .subscribe((formKey: string) => {
         this.updateContainerOnFormDelete(formKey);
       });
-    this.magicModeEnabled = this.commonService.getMagicMode();
+    // this.magicModeEnabled = this.commonService.getMagicMode();
+    if (this.route.url.includes('magic=true')) {
+      this.magicModeEnabled = true;
+    } else {
+      this.magicModeEnabled = false;
+    }
     this.magicModeToggleSubscription = this.commonService
       .getMagicModeToggle()
       .subscribe((element: { [key: string]: string | boolean }) => {
@@ -272,7 +278,7 @@ export class ContainerComponent {
           }
         }
       });
-    this.magicModeEnabled = this.commonService.getMagicMode();
+    // this.magicModeEnabled = this.commonService.getMagicMode();
     // this.setGridsterOptions();
     //This listener is for editing field and fieldView of selected element
     this.selectedSubscription = this.commonService

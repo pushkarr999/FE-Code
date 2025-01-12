@@ -120,10 +120,16 @@ export class TextareaComponent implements ControlValueAccessor {
           buttonStyle: {
             'background-color': '#282B2E !important',
             height: '2rem !important',
-            width: '5rem !important',
-            color: '#30D5C8',
+            // width: '5rem !important',
+            // color: '#30D5C8',
             position: 'absolute',
             right: '1.5rem',
+            width: 'fit-content !important',
+      border: '1px solid  #326EE9 !important',
+      'border-radius': '4px !important',
+      color: '#326EE9',
+      fill: '#326EE9',
+      stroke: '#326EE9', 
           },
           modalPolicy: this.codeModalPolicy,
           inMagicModal: this.inMagicModal,
@@ -147,11 +153,18 @@ export class TextareaComponent implements ControlValueAccessor {
             '--button-hover-color': '#F8F9FA',
             '--button-active-color': '#E9ECEF',
             height: '2rem !important',
-            width: '5rem !important',
-            color: '#326EE9',
+            // width: '5rem !important',
+            // color: '#326EE9',
             position: 'absolute',
             right: '1.5rem',
             '--body-regular': '#326EE9',
+            'margin-right': '1rem',
+      width: 'fit-content !important',
+      border: '1px solid  #326EE9 !important',
+      'border-radius': '4px !important',
+      color: '#326EE9',
+      fill: '#326EE9',
+      stroke: '#326EE9',  
           },
           modalPolicy: this.codeModalPolicy,
           inMagicModal: this.inMagicModal,
@@ -177,11 +190,17 @@ export class TextareaComponent implements ControlValueAccessor {
           '--button-hover-color': '#F8F9FA',
           '--button-active-color': '#E9ECEF',
           height: '2rem !important',
-          width: '5rem !important',
-          color: '#326EE9',
+          // width: '5rem !important',
+          // color: '#326EE9',
           position: 'absolute',
           right: '1.5rem',
           '--body-regular': '#326EE9',
+          width: 'fit-content !important',
+      border: '1px solid  #326EE9 !important',
+      'border-radius': '4px !important',
+      color: '#326EE9',
+      fill: '#326EE9',
+      stroke: '#326EE9', 
         },
         modalPolicy: this.codeModalPolicy,
         inMagicModal: this.inMagicModal,
@@ -222,22 +241,22 @@ export class TextareaComponent implements ControlValueAccessor {
     }
     if (this.selectedElement.key !== undefined) {
       const expr = 'expr';
-      console.log('$selectedELelement ', this.selectedElement);
+      console.log('$selectedELelement ', this.selectedElement['1240'].valRepresentation);
       const regexForExpr = new RegExp(`^${expr}.*(default|user)$`);
-      if (/^expr\.(user|default)$/.test(this.selectedElement.key)) {
+      if ((/^expr\.(user|default)$/.test(this.selectedElement.key))||this.selectedElement['1240'].valRepresentation==47) {
         this.isExpression = true;
         this.isCode = false;
         this.isCss = false;
         this.isObject = false;
-      } else if (this.selectedElement.key == '1240.theme') {
+      } else if ((this.selectedElement.key == '1240.theme')||this.selectedElement['1240'].valRepresentation==48) {
         this.isCode = false;
         this.isCss = true;
         this.isExpression = false;
         this.isObject = false;
-      } else if (
+      } else if ((
         /parsing\.[^.]+\.parsing$|[^.]+\.condition\.expr$/.test(
           this.selectedElement.key,
-        )
+        )||this.selectedElement['1240'].valRepresentation==28)
       ) {
         this.isCode = true;
         this.isCss = false;
@@ -245,9 +264,10 @@ export class TextareaComponent implements ControlValueAccessor {
         this.isObject = false;
       }
       //!THIS IS VERY WRONG
-      else if (
+      else if ((
         /^(view|access|magicModalview)$/.test(this.selectedElement.key)
-      ) {
+      )||this.selectedElement['1240'].valRepresentation==49) {
+        console.log("Logging the else condition");
         this.isObject = true;
         this.isCss = false;
         this.isExpression = false;
@@ -489,7 +509,7 @@ export class TextareaComponent implements ControlValueAccessor {
         if (this.element.fValue == undefined) {
           this.element.fValue = '{}';
         }
-
+        
         let theme = structuredClone(this.element.fValue);
         if (!(typeof theme == 'string')) {
           // theme = JSON.stringify(theme);
