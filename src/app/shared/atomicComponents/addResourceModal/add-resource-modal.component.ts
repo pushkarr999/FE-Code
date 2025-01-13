@@ -216,7 +216,7 @@ export class AddRecourceModalComponent {
       this.typeCollection = collection;
     }
 
-    if (this.typeCollection == 'devicetypes') {
+    if (this.data['useImport']) {
       this.displayedColumns.push('installStatus');
     }
     const userCredentials = this.commonService.getUserCredentials();
@@ -345,7 +345,7 @@ export class AddRecourceModalComponent {
     // listPayload.fields.paginator = 1;
     this.isLoading = true;
 
-    if (this.typeCollection == 'devicetypes') {
+    if (this.data['useImport']) {
       this.backendService.readResourceType(listPayload).subscribe(
         (result: any) => {
           console.log('!! response from read');
