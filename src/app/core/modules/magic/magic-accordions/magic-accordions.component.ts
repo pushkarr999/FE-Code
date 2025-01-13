@@ -1390,6 +1390,12 @@ export class MagicAccordionsComponent implements OnInit, OnChanges {
         valRepresentation: 0,
         canEdit: true,
       },
+      {
+        key: 11,
+        label: 'Text Box',
+        valRepresentation: 11,
+        canEdit: true,
+      },
     ],
     canEdit: true,
     disabled: false,
