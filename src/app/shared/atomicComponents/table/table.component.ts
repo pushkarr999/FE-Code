@@ -2393,7 +2393,7 @@ export class TableComponent implements OnChanges, AfterViewInit {
             field: floatingWindow,
             action: action, // can be existingField
           });
-
+          this.createdFieldView = result.data;
           this.updateViewMap(
             fieldId,
             fieldKey,
@@ -3185,8 +3185,14 @@ export class TableComponent implements OnChanges, AfterViewInit {
           (fieldViewResult: any) => {
             let apiResponse = returnAPIStatus(fieldViewResult.data);
             if (apiResponse.success) {
-              // this.commonService.setMagicModeLoaderListener(false);
-              this.commonService.changePage(0);
+              this.commonService.setMagicModeLoaderListener(false);
+              // this.commonService.changePage(0);
+              this.commonService.setUpdateDataInPolicyListener({
+                type: 'reorder',
+                data: {
+                  update: fieldViewResult.data,
+                },
+              });
 
               this.snackBar.openFromComponent(
                 ToasterComponent,
@@ -3250,7 +3256,37 @@ export class TableComponent implements OnChanges, AfterViewInit {
       if (this.element.fType == 19) {
         this.childOfArray = data.childOf;
       }
-      this.onEmptyCellTable(item, layout, '');
+
+      const userCredentials = this.commonService.getUserCredentials();
+
+      let readData = {
+        orgs_id: userCredentials.orgId,
+        users_id: userCredentials.userId,
+        roles_id: userCredentials.roleId,
+        fields: { [data.key as string]: 1 },
+        fieldViews: [],
+        collection: this.collection,
+      };
+
+      //read api to insert in policy
+      this.backendService.readv4(readData).subscribe(
+        (result: any) => {
+          this.createdField = [];
+          for (let field of result.result.fields) {
+            this.createdField.push({
+              data: field,
+            });
+          }
+          this.onEmptyCellTable(item, layout, '');
+        },
+        (error) => {
+          console.log('!! error from read');
+          this.commonService.setMagicModeLoaderListener(false);
+
+          this.isLoading = false;
+        }
+      );
+
       this.fieldDropped = true;
     }
   }

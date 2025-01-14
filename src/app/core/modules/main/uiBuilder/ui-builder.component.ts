@@ -144,6 +144,7 @@ export class UiBuilderComponent {
   previousStateOfGrid: any;
   uiFieldChangeDueToIncorrectDrop!: boolean;
   uiFieldChangeDueToDrop: boolean = false;
+  uiFieldChangeDueToReorder: boolean = false;
   uiFieldChangeDueToDelete!: boolean;
   newField!: string;
   gridItems: any;
@@ -1118,10 +1119,13 @@ export class UiBuilderComponent {
       this.grid.on('change', (event: Event, items: GridStackNode[]) => {
         let changedItems: any = {};
         const previousGridKey = this.commonService.getFilterAndGroupByGridKey();
+
         if (
           previousGridKey == this.gridKey ||
           this.gridKey == 'navBarBody' ||
-          this.gridKey == 'genericBody'
+          this.gridKey == 'genericBody' ||
+          (this.dialogFieldDropped &&
+            (this.id == 'filters' || this.id == 'groupBy'))
         ) {
           items.forEach((item: GridStackNode) => {
             let node: GridStackNode = item.el?.gridstackNode || {};
@@ -1132,15 +1136,7 @@ export class UiBuilderComponent {
             changedItems[id] = node;
           });
           this.changedItems = { ...this.changedItems, ...changedItems };
-          console.log(
-            'Change has triggered',
-            !this.uiFieldChangeDueToIncorrectDrop &&
-              !this.dialogFieldDropped &&
-              this.isChangeEvent &&
-              this.magicModeEnabled,
-            this.uiFieldChangeDueToIncorrectDrop,
-            this.dialogFieldDropped
-          );
+          console.log('Change has triggered');
           if (
             !this.uiFieldChangeDueToIncorrectDrop &&
             !this.dialogFieldDropped &&
@@ -1343,6 +1339,7 @@ export class UiBuilderComponent {
         this.renderer.appendChild(this.grid.el, styleElement);
 
         this.dynamicallyAddedStyle = styleElement;
+        this.uiFieldChangeDueToReorder = true;
         this.commonService.setFilterAndGroupByGridKey(this.gridKey);
         if (!this.modelWidgetDropped) this.isChangeEvent = true;
 
@@ -1353,6 +1350,9 @@ export class UiBuilderComponent {
       this.grid.on('dragstop', (event: any, item) => {
         this.uiFieldDragStop = true;
         console.log('entered dragstop placeholder');
+        setTimeout(() => {
+          this.uiFieldChangeDueToReorder = false;
+        }, 1000);
         if (
           this.dynamicallyAddedStyle &&
           this.dynamicallyAddedStyle.parentNode === this.grid.el
@@ -2476,6 +2476,17 @@ export class UiBuilderComponent {
             if (apiResponse.success) {
               this.commonService.setMagicModeLoaderListener(false);
 
+              if (this.uiFieldChangeDueToReorder) {
+                this.uiFieldChangeDueToReorder = false;
+                this.commonService.setUpdateDataInPolicyListener({
+                  type: 'reorder',
+                  data: {
+                    update: fieldViewResult.data,
+                  },
+                });
+                this.commonService.setMagicModeLoaderListener(false);
+              }
+
               if (this.uiFieldChangeDueToDrop) {
                 this.uiFieldChangeDueToDrop = false;
                 this.commonService.setUpdateDataInPolicyListener({
@@ -3056,7 +3067,7 @@ export class UiBuilderComponent {
             h: result.data[0].data.view['1240'].layout.rows,
             id: result.data[0].data.fields_id,
           };
-
+          this.createdFieldView = result.data;
           this.insertInViewMap(viewMapObj, fieldObj, result.data[0].data);
           this.snackBar.openFromComponent(
             ToasterComponent,
@@ -3523,7 +3534,35 @@ export class UiBuilderComponent {
         'relation.source': data?.['relation.source']?.['_id'],
       };
       console.log('data in relation source', data);
-      this.onEmptyCell(item, layout, '15', 'existingField');
+
+      const userCredentials = this.commonService.getUserCredentials();
+
+      let readData = {
+        orgs_id: userCredentials.orgId,
+        users_id: userCredentials.userId,
+        roles_id: userCredentials.roleId,
+        fields: { [data.key as string]: 1 },
+        fieldViews: [],
+        collection: this.collection,
+      };
+
+      //read api to insert in policy
+      this.backendService.readv4(readData).subscribe(
+        (result: any) => {
+          this.createdField = [];
+          for (let field of result.result.fields) {
+            this.createdField.push({
+              data: field,
+            });
+          }
+          this.onEmptyCell(item, layout, '15', 'existingField');
+        },
+        (error) => {
+          console.log('!! error from read');
+          this.commonService.setMagicModeLoaderListener(false);
+        }
+      );
+
       // this.onEmptyCellTable(item, layout);
       // this.fieldDropped = true;
     }

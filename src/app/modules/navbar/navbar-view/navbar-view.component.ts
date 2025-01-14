@@ -133,6 +133,27 @@ export class NavbarViewComponent {
           );
         }
 
+        if (element.type == 'reorder') {
+          if (this.fieldViewData) {
+            for (let fieldView of this.fieldViewData) {
+              for (let fieldViewUpdated of element.data.update) {
+                if (fieldView._id == fieldViewUpdated.data._id) {
+                  if (fieldView.view) {
+                    fieldView.view = fieldViewUpdated.data.view;
+                  }
+                }
+              }
+            }
+          }
+
+          makeGridsterPolicy(
+            this.navbarPolicy['body'],
+            this.fieldData,
+            this.fieldViewData,
+            {}
+          );
+        }
+
         if (element.type == 'create') {
           let viewMap = element.data.viewMap;
           this.navbarPolicy['body'] = structuredClone(viewMap.view.body);

@@ -107,6 +107,7 @@ export class FormBuilderComponent implements OnInit, OnChanges {
   listeningGridEvents: boolean = false;
   totalChangeEventsAfterFormFieldDelete: number = 0;
   formFieldChangeDueToDelete: boolean = false;
+  formFieldChangeDueToReorder: boolean = false;
   formFieldChangeDueToDrop: boolean = false;
   formFieldChangeDueToIncorrectDrop: boolean = false;
   numberOfChilds!: number;
@@ -1188,7 +1189,7 @@ export class FormBuilderComponent implements OnInit, OnChanges {
         styleElement.innerHTML = `.formClass > .${newClassName} { ${newClassStyles} }`;
 
         //console.log('This is the grid', this.grid.el);
-
+        this.formFieldChangeDueToReorder = true;
         this.renderer.appendChild(this.grid.el, styleElement);
 
         this.dynamicallyAddedStyle = styleElement;
@@ -1202,6 +1203,9 @@ export class FormBuilderComponent implements OnInit, OnChanges {
         ) {
           this.renderer.removeChild(this.grid.el, this.dynamicallyAddedStyle);
           this.dynamicallyAddedStyle = null; // Reset reference
+          setTimeout(() => {
+            this.formFieldChangeDueToReorder = false;
+          }, 1000);
           //console.log('removed reorder placeholder');
         }
       });
@@ -1569,6 +1573,17 @@ export class FormBuilderComponent implements OnInit, OnChanges {
                 //     'update',
                 //   ),
                 // );
+              }
+
+              if (this.formFieldChangeDueToReorder) {
+                this.formFieldChangeDueToReorder = false;
+                this.commonService.setUpdateDataInPolicyListener({
+                  type: 'reorder',
+                  data: {
+                    update: fieldViewResult.data,
+                  },
+                });
+                this.commonService.setMagicModeLoaderListener(false);
               }
 
               if (this.formFieldChangeDueToDrop) {
@@ -1972,6 +1987,7 @@ export class FormBuilderComponent implements OnInit, OnChanges {
             field_id: item.field_id,
           };
 
+          this.createdFieldView = result.data;
           this.insertInViewMap(
             viewMapObj,
             fieldObj,
@@ -2405,9 +2421,35 @@ export class FormBuilderComponent implements OnInit, OnChanges {
         _id: data._id,
         field_id: data._id,
       };
+      const userCredentials = this.commonService.getUserCredentials();
 
+      let readData = {
+        orgs_id: userCredentials.orgId,
+        users_id: userCredentials.userId,
+        roles_id: userCredentials.roleId,
+        fields: { [data.key as string]: 1 },
+        fieldViews: [],
+        collection: this.collection,
+      };
       this.formFieldChangeDueToDrop = true;
-      this.onEmptyCellForm(item, layout, data._id, data.fType || 0);
+      //read api to insert in policy
+      this.backendService.readv4(readData).subscribe(
+        (result: any) => {
+          this.createdField = [];
+          for (let field of result.result.fields) {
+            this.createdField.push({
+              data: field,
+            });
+          }
+          this.onEmptyCellForm(item, layout, data._id, data.fType || 0);
+        },
+        (error) => {
+          console.log('!! error from read');
+          this.commonService.setMagicModeLoaderListener(false);
+
+          this.isLoading = false;
+        }
+      );
       this.updateField(data.typeId, data._id || '', false);
     }
   }

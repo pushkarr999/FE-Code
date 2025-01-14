@@ -338,6 +338,33 @@ export class ListViewComponent implements OnInit {
           );
         }
 
+        if (element.type == 'reorder') {
+          if (this.fieldViewData) {
+            for (let fieldView of this.fieldViewData) {
+              for (let fieldViewUpdated of element.data.update) {
+                if (fieldView._id == fieldViewUpdated.data._id) {
+                  if (fieldView.view) {
+                    fieldView.view = fieldViewUpdated.data.view;
+                  }
+                }
+              }
+            }
+          }
+
+          makeGridsterPolicy(
+            this.gridsterPolicy['body'],
+            this.fieldData,
+            this.fieldViewData,
+            this.apiData,
+            this.resourceCount, //pass deviceCount here
+            this.resourcePerPage, //pass items per page hardcode 50
+            this.activePage, //always first page is 1 while init
+            this.commonService,
+            this.sfgData.sfg_type,
+            this.filterObj
+          );
+        }
+
         if (element.type == 'create') {
           let viewMap = element.data.viewMap;
           this.gridsterPolicy['body'] = structuredClone(viewMap.view.body);

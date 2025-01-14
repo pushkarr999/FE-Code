@@ -668,6 +668,27 @@ export class FilterComponent {
           );
         }
 
+        if (element.type == 'reorder') {
+          if (this.fieldViewData) {
+            for (let fieldView of this.fieldViewData) {
+              for (let fieldViewUpdated of element.data.update) {
+                if (fieldView._id == fieldViewUpdated.data._id) {
+                  if (fieldView.view) {
+                    fieldView.view = fieldViewUpdated.data.view;
+                  }
+                }
+              }
+            }
+          }
+
+          makeGridsterPolicy(
+            this.filterPolicy['body'],
+            this.fieldData,
+            this.fieldViewData,
+            {}
+          );
+        }
+
         if (element.type == 'create') {
           let viewMap = element.data.viewMap;
           this.filterPolicy['body'] = structuredClone(viewMap.view.body);

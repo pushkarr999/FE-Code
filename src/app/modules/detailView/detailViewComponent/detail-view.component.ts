@@ -713,6 +713,175 @@ export class DetailViewComponent implements OnInit, OnDestroy {
           }
         }
 
+        if (element.type == 'reorder') {
+          let foundInGeneric = undefined;
+          for (let fieldView of this.genericFieldViews) {
+            for (let fieldViewUpdated of element.data.update) {
+              if (fieldView._id == fieldViewUpdated.data._id) {
+                foundInGeneric = true;
+                if (fieldView.view) {
+                  fieldView.view = fieldViewUpdated.data.view;
+                }
+              }
+            }
+          }
+
+          if (this.fieldViews) {
+            for (let fieldView of this.fieldViews) {
+              for (let fieldViewUpdated of element.data.fieldViews) {
+                if (fieldView._id == fieldViewUpdated.data._id) {
+                  foundInGeneric = false;
+                  if (fieldView.view) {
+                    fieldView.view = fieldViewUpdated.data.view;
+                  }
+                }
+              }
+            }
+          }
+
+          if (foundInGeneric == true) {
+            makeGridsterPolicy(
+              this.genericGridsterPolicy['body'],
+              this.genericFields,
+              this.genericFieldViews,
+              this.genericdata,
+              0,
+              0,
+              0,
+              this.commonService
+            );
+
+            const containerArray = findObjectWithValRepresentation(
+              this.genericGridsterPolicy['body'],
+              '1240',
+              26,
+              []
+            );
+
+            const isMagicEnabled = this.commonService.getMagicMode();
+
+            containerArray.forEach((containerObject: any) => {
+              const output = fixLayoutWithScreenSize(
+                containerObject['1240'].childs,
+                rowsBasedOnValRepresentation,
+                '1240',
+                isMagicEnabled
+              );
+              const maxHeight = Math.max(
+                output.maxHeight[0],
+                output.maxHeight[1]
+              );
+              containerObject['1240'].layout.rows =
+                Math.ceil(maxHeight * 1.5) + 3;
+
+              this.genericContainerHeight = maxHeight * 1.5 * 16 + 48;
+            });
+          } else if (foundInGeneric == false) {
+            makeGridsterPolicy(
+              this.gridsterPolicy['body'],
+              this.fields,
+              this.fieldViews,
+              this.data,
+              0,
+              0,
+              0,
+              this.commonService
+            );
+
+            const containerArray = findObjectWithValRepresentation(
+              this.gridsterPolicy['body'],
+              '1240',
+              26,
+              []
+            );
+
+            const isMagicEnabled = this.commonService.getMagicMode();
+
+            containerArray.forEach((containerObject: any) => {
+              const output = fixLayoutWithScreenSize(
+                containerObject['1240'].childs,
+                rowsBasedOnValRepresentation,
+                '1240',
+                isMagicEnabled
+              );
+              const maxHeight = Math.max(
+                output.maxHeight[0],
+                output.maxHeight[1]
+              );
+              containerObject['1240'].layout.rows =
+                Math.ceil(maxHeight * 1.5) + 3;
+            });
+          } else {
+            makeGridsterPolicy(
+              this.genericGridsterPolicy['body'],
+              this.genericFields,
+              this.genericFieldViews,
+              this.genericdata,
+              0,
+              0,
+              0,
+              this.commonService
+            );
+            const isMagicEnabled = this.commonService.getMagicMode();
+            const containerArrayGeneric = findObjectWithValRepresentation(
+              this.genericGridsterPolicy['body'],
+              '1240',
+              26,
+              []
+            );
+
+            containerArrayGeneric.forEach((containerObject: any) => {
+              const output = fixLayoutWithScreenSize(
+                containerObject['1240'].childs,
+                rowsBasedOnValRepresentation,
+                '1240',
+                isMagicEnabled
+              );
+              const maxHeight = Math.max(
+                output.maxHeight[0],
+                output.maxHeight[1]
+              );
+              containerObject['1240'].layout.rows =
+                Math.ceil(maxHeight * 1.5) + 3;
+
+              this.genericContainerHeight = maxHeight * 1.5 * 16 + 48;
+            });
+
+            makeGridsterPolicy(
+              this.gridsterPolicy['body'],
+              this.fields,
+              this.fieldViews,
+              this.data,
+              0,
+              0,
+              0,
+              this.commonService
+            );
+
+            const containerArray = findObjectWithValRepresentation(
+              this.gridsterPolicy['body'],
+              '1240',
+              26,
+              []
+            );
+
+            containerArray.forEach((containerObject: any) => {
+              const output = fixLayoutWithScreenSize(
+                containerObject['1240'].childs,
+                rowsBasedOnValRepresentation,
+                '1240',
+                isMagicEnabled
+              );
+              const maxHeight = Math.max(
+                output.maxHeight[0],
+                output.maxHeight[1]
+              );
+              containerObject['1240'].layout.rows =
+                Math.ceil(maxHeight * 1.5) + 3;
+            });
+          }
+        }
+
         if (element.type == 'create') {
           let viewMap = element.data.viewMap;
 
@@ -753,7 +922,7 @@ export class DetailViewComponent implements OnInit, OnDestroy {
           }
           let foundInGeneric = undefined;
           for (let fieldView of this.genericFieldViews) {
-            for (let fieldViewUpdated of element.data.fieldViews) {
+            for (let fieldViewUpdated of element.data.update) {
               if (fieldView._id == fieldViewUpdated.data._id) {
                 foundInGeneric = true;
                 if (fieldView.view) {
@@ -765,7 +934,7 @@ export class DetailViewComponent implements OnInit, OnDestroy {
 
           if (this.fieldViews) {
             for (let fieldView of this.fieldViews) {
-              for (let fieldViewUpdated of element.data.fieldViews) {
+              for (let fieldViewUpdated of element.data.update) {
                 if (fieldView._id == fieldViewUpdated.data._id) {
                   foundInGeneric = false;
                   if (fieldView.view) {

@@ -84,6 +84,7 @@ export class ContainerComponent {
   containerFieldChangeDueToDrop: boolean = false;
   containerFieldChangeDueMagicModeToggle: boolean = false;
   containerFieldChangeDueToDelete: boolean = false;
+  containerFieldChangeDueToReorder: boolean = false;
   grid!: GridStack;
   containerWidgets!: GridItemHTMLElement[];
   rowOptions: GridStackOptions = {
@@ -185,6 +186,9 @@ export class ContainerComponent {
 
   ngOnInit() {
     //calculates number of forms for loader stopping
+    if (this.element.childs == undefined) {
+      this.element.childs = {};
+    }
     let childValues = Object.values(this.element.childs);
     childValues.forEach((child: any) => {
       console.log('This is the childs', child);
@@ -565,6 +569,7 @@ export class ContainerComponent {
     this.widgetDragStartSubscription = this.commonService
       .getWidgetDragStart()
       .subscribe((obj: any) => {
+        this.containerFieldChangeDueToDrop = false;
         this.dialogFieldDropped = true;
         let contentElement = obj.element.querySelector('.grid-stack-content');
         let id: string = contentElement
@@ -945,6 +950,7 @@ export class ContainerComponent {
               (dropId == 'components' && id == '5')
             ) {
               console.log('Add This Table');
+              this.containerFieldChangeDueToDrop = true;
               this.addTable(id, dropId, newWidget);
             } else {
               if (data.length > 0) {
@@ -991,7 +997,7 @@ export class ContainerComponent {
         this.renderer.appendChild(this.grid.el, styleElement);
 
         this.dynamicallyAddedStyle = styleElement;
-
+        this.containerFieldChangeDueToReorder = true;
         this.changedItems = {};
         this.dialogFieldDropped = false;
         // this.commonService.setWidgetDragStart(event, el);
@@ -1003,6 +1009,9 @@ export class ContainerComponent {
         ) {
           this.renderer.removeChild(this.grid.el, this.dynamicallyAddedStyle);
           this.dynamicallyAddedStyle = null; // Reset reference
+          setTimeout(() => {
+            this.containerFieldChangeDueToReorder = false;
+          }, 1000);
         }
       });
     }
@@ -1210,7 +1219,7 @@ export class ContainerComponent {
     this.updateContainerHeight(-3, changedData);
   }
 
-  containerFieldChanged(changedItem: any) {
+  containerFieldChanged(changedItem: any, type?: string) {
     let maxHeight: number;
     let maxHeight0: number = 0;
     let maxHeight1: number = 0;
@@ -1263,7 +1272,7 @@ export class ContainerComponent {
 
     if (changedData.length > 0) {
       this.commonService.setMagicModeLoaderListener(true);
-      this.onChangeContainerItems(maxHeight, changedData);
+      this.onChangeContainerItems(maxHeight, changedData, type);
     } else {
       // this.commonService.changePage(0);
     }
@@ -1482,6 +1491,7 @@ export class ContainerComponent {
         let apiResponse = returnAPIStatus(result.data);
         if (apiResponse.success) {
           if (result.data != undefined) {
+            this.createdField = result.data;
             this.snackBar.openFromComponent(
               ToasterComponent,
               showAPIStatus(
@@ -1517,6 +1527,7 @@ export class ContainerComponent {
         let apiResponse = returnAPIStatus(result.data);
         if (apiResponse.success) {
           if (result.data != undefined) {
+            this.createdField = result.data;
             this.snackBar.openFromComponent(
               ToasterComponent,
               showAPIStatus(
@@ -1620,7 +1631,7 @@ export class ContainerComponent {
             if (apiResponse.success) {
               let tableFieldView = {};
               let tableCardFieldView = {};
-
+              this.createdFieldView = result.data;
               result.data.forEach((data: any) => {
                 if (data.data) {
                   //this is a table
@@ -1730,7 +1741,7 @@ export class ContainerComponent {
             if (apiResponse.success) {
               let tableFieldView = {};
               let tableCardFieldView = {};
-
+              this.createdFieldView = result.data;
               result.data.forEach((data: any) => {
                 if (data.data) {
                   //this is a table
@@ -1859,8 +1870,13 @@ export class ContainerComponent {
         (result: any) => {
           let apiResponse = returnAPIStatus(result.data);
           if (apiResponse.success) {
-            this.containerFieldChanged(this.changedItems);
-            // this.commonService.changePage(0);
+            this.updatedViewMap = result.data[0].data;
+
+            if (Object.keys(this.changedItems).length > 0) {
+              this.containerFieldChanged(this.changedItems, 'table');
+            } else {
+              this.commonService.changePage(0);
+            }
             this.commonService.setMagicModeLoaderListener(false);
             this.snackBar.openFromComponent(
               ToasterComponent,
@@ -2322,7 +2338,7 @@ export class ContainerComponent {
     }
   }
 
-  onChangeContainerItems(maxHeight: number, changedData: any) {
+  onChangeContainerItems(maxHeight: number, changedData: any, type?: string) {
     let fields: FieldInterface = {};
     let fieldViews: FieldInterface = {};
     let extra = {};
@@ -2366,6 +2382,18 @@ export class ContainerComponent {
           console.log('ON CHANGE HAS BEEN CALLED');
 
           this.commonService.setMagicModeLoaderListener(false);
+
+          if (this.containerFieldChangeDueToReorder) {
+            this.containerFieldChangeDueToReorder = false;
+            this.commonService.setUpdateDataInPolicyListener({
+              type: 'reorder',
+              data: {
+                update: fieldViewResult.data,
+              },
+            });
+            this.commonService.setMagicModeLoaderListener(false);
+          }
+
           if (this.containerFieldChangeDueToDelete) {
             this.containerFieldChangeDueToDelete = false;
             this.commonService.setUpdateDataInPolicyListener({
@@ -2377,7 +2405,7 @@ export class ContainerComponent {
             });
           }
 
-          if (this.containerFieldChangeDueToDrop) {
+          if (this.containerFieldChangeDueToDrop && type != 'table') {
             this.containerFieldChangeDueToDrop = false;
             this.commonService.setUpdateDataInPolicyListener({
               type: 'create',
@@ -2388,8 +2416,9 @@ export class ContainerComponent {
                 update: fieldViewResult.data,
               },
             });
+          } else if (this.containerFieldChangeDueToDrop && type == 'table') {
+            this.commonService.changePage(0);
           }
-          // this.commonService.changePage(0);
         } else {
           this.snackBar.openFromComponent(
             ToasterComponent,
