@@ -22,6 +22,7 @@ export class MagicExpressionBuilderComponent implements OnInit {
   existingFieldList: any[] = [];
   collection!: string;
   toggledExpressionBuilderOperatorSubscription!: Subscription;
+  activatedRouteSubscription!: Subscription;
   // expression: any = ['deviceListTable', 'limit', 1];
   // expression: any = [
   //   'and',
@@ -181,25 +182,28 @@ export class MagicExpressionBuilderComponent implements OnInit {
     private backendService: BackendService,
     public dialogRef: MatDialogRef<MagicExpressionBuilderComponent>,
     @Inject(MAT_DIALOG_DATA) public elementData: any,
-    private activatedRoute: ActivatedRoute,
+    private activatedRoute: ActivatedRoute
   ) {}
 
   ngOnDestroy() {
     if (this.toggledExpressionBuilderOperatorSubscription)
       this.toggledExpressionBuilderOperatorSubscription.unsubscribe();
+    this.activatedRouteSubscription?.unsubscribe();
   }
   ngOnInit(): void {
     // this.expressionBuilderArray = transformExpression(this.expression);
 
-    this.activatedRoute.queryParams.subscribe((params) => {
-      if (params['collection'] != undefined) {
-        this.collection = params['collection'];
-        // this.viewMapKey =
-        this.commonService.setNavigationKey(params['key']);
-      }
+    this.activatedRouteSubscription = this.activatedRoute.queryParams.subscribe(
+      (params) => {
+        if (params['collection'] != undefined) {
+          this.collection = params['collection'];
+          // this.viewMapKey =
+          this.commonService.setNavigationKey(params['key']);
+        }
 
-      if (params['magic'] != undefined) this.isMagicMode = true;
-    });
+        if (params['magic'] != undefined) this.isMagicMode = true;
+      }
+    );
     this.getExistingFields();
     this.commonService
       .getToggledExpressionBuilderOperatorSubscription()
@@ -214,10 +218,10 @@ export class MagicExpressionBuilderComponent implements OnInit {
           this.expressionBuilderArray = parseInfixToJSON(tempExpression);
 
           this.expressionBuilderArray = flattenExpression(
-            this.expressionBuilderArray,
+            this.expressionBuilderArray
           );
           const tempExpressionBuilder = structuredClone(
-            this.expressionBuilderArray,
+            this.expressionBuilderArray
           );
           this.expressionBuilderArray = [];
 
@@ -424,7 +428,7 @@ export class MagicExpressionBuilderComponent implements OnInit {
       (err: any) => {
         this.isLoading = false;
         console.log('getExistingFields error: ', err);
-      },
+      }
     );
   }
 }

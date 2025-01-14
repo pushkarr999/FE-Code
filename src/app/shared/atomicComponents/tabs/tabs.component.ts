@@ -639,7 +639,10 @@ export class TabsComponent implements AfterViewInit {
                             result.data[0].data
                           );
                           // this.notifyMain();
-                          this.updateCorrespondingPositionOfTabs(element);
+                          this.updateCorrespondingPositionOfTabs(
+                            element,
+                            result.data[0].data
+                          );
                           this.snackBar.openFromComponent(
                             ToasterComponent,
                             showAPIStatus(
@@ -699,6 +702,9 @@ export class TabsComponent implements AfterViewInit {
       this.tabListenerSubscription.unsubscribe();
     }
 
+    if (this.activatedRouteSubscription)
+      this.activatedRouteSubscription.unsubscribe();
+
     if (this.selectedSubscription) {
       this.selectedSubscription.unsubscribe();
     }
@@ -715,7 +721,7 @@ export class TabsComponent implements AfterViewInit {
     }
   }
 
-  updateCorrespondingPositionOfTabs(element: any) {
+  updateCorrespondingPositionOfTabs(element: any, viewMap: any) {
     const childObjArray = Object.keys(this.tabs).sort((a, b) => {
       const valueA = this.element.childs[a][1240].layout.x;
       const valueB = this.element.childs[b][1240].layout.x;
@@ -725,7 +731,14 @@ export class TabsComponent implements AfterViewInit {
     let index = childObjArray.indexOf(element._id);
 
     if (index == childObjArray.length - 1) {
-      this.commonService.changePage(0);
+      this.commonService.setUpdateDataInPolicyListener({
+        type: 'delete',
+        data: {
+          viewMap: viewMap,
+          fieldViews: [],
+        },
+      });
+      // this.commonService.changePage(0);
     }
 
     let changedData: any = [];
@@ -775,8 +788,14 @@ export class TabsComponent implements AfterViewInit {
                 'Update'
               )
             );
-
-            this.commonService.changePage(0);
+            this.commonService.setUpdateDataInPolicyListener({
+              type: 'delete',
+              data: {
+                viewMap: viewMap,
+                fieldViews: fieldViewResult.data,
+              },
+            });
+            // this.commonService.changePage(0);
           } else {
             this.snackBar.openFromComponent(
               ToasterComponent,

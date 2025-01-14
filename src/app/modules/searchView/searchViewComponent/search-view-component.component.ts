@@ -19,7 +19,7 @@ export class SearchViewComponent {
     private backendService: BackendService,
     private snackBar: MatSnackBar,
     private activatedRoute: ActivatedRoute,
-    private route: Router,
+    private route: Router
   ) {}
   isMagicModeEnabled: boolean = false;
   viewMap!: ViewMapInterface;
@@ -30,11 +30,6 @@ export class SearchViewComponent {
     if (this.route.url.includes('magic=true')) {
       this.isMagicModeEnabled = true;
     }
-    this.activatedRoute.queryParams.subscribe((params) => {
-      if (params['collection'] != undefined) {
-        // this.collection = params['collection'];
-      }
-    });
 
     this.magicModeToggleSubscription = this.commonService
       .getMagicModeToggle()

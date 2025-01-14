@@ -71,6 +71,7 @@ export class TableCardComponent {
   applyAffecteeSubscription!: Subscription;
   pageListenerSubscription!: Subscription;
   subscription!: Subscription;
+  activatedRouteSubscription!: Subscription;
   //stores read result
   fields: FieldInterface[] | undefined;
   fieldView: any;
@@ -102,19 +103,21 @@ export class TableCardComponent {
   ngOnInit() {
     this.commonService.setGridInitialized(this.element.parentGridKey);
     //we need resource ID to fetch data of table
-    this.activatedRoute.queryParams.subscribe((params) => {
-      if (params['resourceId'] != undefined) {
-        this.resourceId = params['resourceId'];
-      }
+    this.activatedRouteSubscription = this.activatedRoute.queryParams.subscribe(
+      (params) => {
+        if (params['resourceId'] != undefined) {
+          this.resourceId = params['resourceId'];
+        }
 
-      if (params['collectionId'] != undefined) {
-        this.collectionId = params['collectionId'];
-      }
+        if (params['collectionId'] != undefined) {
+          this.collectionId = params['collectionId'];
+        }
 
-      if (this.router.url.includes('magic=true')) {
-        this.isMagicModeEnabled = true;
+        if (this.router.url.includes('magic=true')) {
+          this.isMagicModeEnabled = true;
+        }
       }
-    });
+    );
 
     //this is a typical cta listener
     this.subscription = this.commonService
@@ -170,6 +173,8 @@ export class TableCardComponent {
   }
 
   ngOnDestroy() {
+    if (this.activatedRouteSubscription)
+      this.activatedRouteSubscription.unsubscribe();
     if (this.selectedSubscription) this.selectedSubscription.unsubscribe();
     if (this.applyAffecteeSubscription)
       this.applyAffecteeSubscription.unsubscribe();

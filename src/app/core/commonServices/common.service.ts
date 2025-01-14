@@ -103,6 +103,7 @@ export class CommonService {
   private widgetDataSubscriptionListener = new Subject<any>();
   private applyFilterListener = new Subject<any>();
   private deleteFilterListener = new Subject<any>();
+  private updateDataInPolicy = new Subject<any>();
   private checkBoxListener = new Subject<any>();
   private ctaListener = new Subject<FieldInterface>();
   private gridsterListener = new Subject<{ [key: string]: FieldInterface }>();
@@ -293,7 +294,7 @@ export class CommonService {
     fields: FieldInterface[],
     fieldView: FieldInterface[],
     data: any,
-    isGeneric: boolean,
+    isGeneric: boolean
   ) {
     if (isGeneric) {
       this.genericViewInformation = {
@@ -373,7 +374,6 @@ export class CommonService {
   }
 
   setGlobalFormOldValue(formKey: string, value: any) {
-    console.log('setting global form value ', formKey, value);
     this.globalFormValue.oldValue[formKey] = structuredClone(value);
   }
 
@@ -467,7 +467,7 @@ export class CommonService {
     name: string;
   }[];
   private tableColumnsListener = new BehaviorSubject<typeof this.tableColumns>(
-    this.tableColumns,
+    this.tableColumns
   );
 
   private setDatainMagicNavbarlistener = new BehaviorSubject<any>({});
@@ -572,6 +572,15 @@ export class CommonService {
   getCheckBoxListener() {
     return this.checkBoxListener.asObservable();
   }
+
+  setUpdateDataInPolicyListener(data: any) {
+    this.updateDataInPolicy.next(data);
+  }
+
+  getUpdateDataInPolicyListener() {
+    return this.updateDataInPolicy.asObservable();
+  }
+
   updateDeleteFilterListener(data: any) {
     this.deleteFilterListener.next(data);
   }
@@ -759,7 +768,7 @@ export class CommonService {
   }
   setToken(
     accessToken: string,
-    refreshToken: string | null,
+    refreshToken: string | null
     // rememberMe: boolean | string,
   ) {
     let rememberMe = this.getRememberMe();
@@ -994,7 +1003,7 @@ export class CommonService {
 
   setBreadcrumb(
     breadcrumb: BreadcrumbInterface[],
-    poppedItemArr?: BreadcrumbInterface[],
+    poppedItemArr?: BreadcrumbInterface[]
   ) {
     // if(breadcrumb.length > 1 && breadcrumb[0].name === 'toBeRemoved'){
     //     this.breadcrumb = breadcrumb.slice(1);
@@ -1012,7 +1021,7 @@ export class CommonService {
       if (this.breadcrumb.length > 0) {
         sessionStorage.setItem(
           'lastBreadcrumb',
-          JSON.stringify(this.breadcrumb),
+          JSON.stringify(this.breadcrumb)
         );
       }
       // if (this.poppedItem.length > 0) { //wrong logic
@@ -1211,7 +1220,7 @@ export class CommonService {
   }
 
   setselectElementForAddResource(
-    element: { key: string; name: string } | null,
+    element: { key: string; name: string } | null
   ) {
     this.selectElementForAddResource = element;
   }

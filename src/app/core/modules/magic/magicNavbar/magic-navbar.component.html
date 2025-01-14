@@ -4,7 +4,7 @@
       class="tab"
       [ngClass]="[
         tab.active ? 'activeTab' : '',
-        tab.disabled ? 'disabled' : '',
+        tab.disabled ? 'disabled' : ''
       ]"
       *ngFor="let tab of tabs; let index = index"
       (click)="selectTab(index, tab.disabled)"
@@ -142,7 +142,7 @@
         <app-magic-button
           (click)="openAdvanceViewMapProperties(MAGIC_TAB['VIEWMAPS'])"
           [element]="{
-            name: 'Advance Properties',
+            name: 'Advanced Properties',
             canEdit: true,
             theme: {
               color: '#30d5c8',
@@ -236,7 +236,7 @@
         <app-magic-button
           (click)="openAdvanceProperties(MAGIC_TAB['FIELDVIEWS'])"
           [element]="{
-            name: 'Advance Properties',
+            name: 'Advanced Properties',
             canEdit: true,
             theme: {
               color: '#30d5c8',
@@ -325,7 +325,7 @@
         <app-magic-button
           (click)="openAdvanceProperties(MAGIC_TAB['FIELDS'])"
           [element]="{
-            name: 'Advance Properties',
+            name: 'Advanced Properties',
             canEdit: true,
             theme: {
               color: '#30d5c8',

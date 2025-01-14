@@ -3618,9 +3618,6 @@ export function findMatchingFields(
   for (const fieldid in policy) {
     const currentField = policy[fieldid];
     let keyIndex;
-    // Check if the key matches
-    console.log('currentfield', currentField, fieldid);
-
     if (currentField.key) {
       keyIndex = keys.indexOf(currentField.key);
       if (keyIndex !== -1) {
@@ -3717,3 +3714,17 @@ export function extractParams(urlString: string): {
     collection: params['collection'] || '',
   };
 }
+
+// export function updateDataInPolicyForField(data: any, policy: any): void {
+//   let objectKeys = Object.keys(policy);
+//   for(let key of objectKeys){
+//     if(key == data._id){
+
+//     }
+//     else{
+//       if(!isNotPresent(policy[key].childs)){
+//         updateDataInPolicyForField(data,policy[key].childs)
+//       }
+//     }
+//   }
+// }

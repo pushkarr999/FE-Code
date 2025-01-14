@@ -56,7 +56,7 @@ export class FilterComponent {
     private route: Router,
     private commonService: CommonService,
     private dialog: MatDialog,
-    private overlay: Overlay,
+    private overlay: Overlay
   ) {}
   @ViewChild('filterIcon') filterIcon!: MatMenuTrigger;
   @ViewChild('menu') filterMenu!: MatMenuTrigger;
@@ -289,6 +289,8 @@ export class FilterComponent {
     },
   };
   VAL_REPRESENTATION: EnumInterface = VAL_REPRESENTATION;
+  fieldData: any;
+  fieldViewData: any;
 
   toggleElement = {
     key: 'toggleElement',
@@ -324,6 +326,7 @@ export class FilterComponent {
   currentUrlAfterReinit: string = '';
   routerSubscription!: Subscription;
   gridInitSubscription!: Subscription;
+  updateDataInPolicySubscription!: Subscription;
   filter!: IFilter;
   noDataFound = false;
   tempChips!: any;
@@ -415,7 +418,7 @@ export class FilterComponent {
       'Something is being typed in focused-search',
       event,
       trigger,
-      menu,
+      menu
     );
     // if (!this.apiCalled) {
     //   this.callReadForDropdown();
@@ -514,7 +517,7 @@ export class FilterComponent {
     this.backendService.readv4(data).subscribe(
       (result) => {
         const getNameField = result.result.data.listTable.find(
-          (lT: any) => lT.key === 'name',
+          (lT: any) => lT.key === 'name'
         );
         if (getNameField != undefined) {
           this.firstElement = getNameField;
@@ -525,7 +528,7 @@ export class FilterComponent {
           'Logging result for deropdown read',
           result,
           result.result.data.paginator,
-          this.firstElement,
+          this.firstElement
         );
         this.apiData = result;
         if (result.result.data.paginator > 6) {
@@ -552,7 +555,7 @@ export class FilterComponent {
       (error) => {
         this.isLoading = false;
         this.noData = true;
-      },
+      }
     );
   }
   optionButtonClicked(options: any) {
@@ -592,12 +595,124 @@ export class FilterComponent {
     //   }
     // })
 
+    //when we update field, fieldview update it in policy
+    this.updateDataInPolicySubscription = this.commonService
+      .getUpdateDataInPolicyListener()
+      .subscribe((element: any) => {
+        console.log('This is the updated data', element);
+        if (
+          element.type == 'field' ||
+          element.type == 'form_global_fields' ||
+          element.type == 'form_fields'
+        ) {
+          if (this.fieldData) {
+            for (let field of this.fieldData) {
+              if (field._id == element.data._id) {
+                let dataKeys = Object.keys(element.data);
+                for (let dataKey of dataKeys) {
+                  field[dataKey] = element.data[dataKey];
+                }
+              }
+            }
+
+            makeGridsterPolicy(
+              this.filterPolicy['body'],
+              this.fieldData,
+              this.fieldViewData,
+              {}
+            );
+          }
+        }
+
+        if (
+          element.type == 'fieldView' ||
+          element.type == 'form_global_fieldviews' ||
+          element.type == 'form_fieldviews'
+        ) {
+          if (this.fieldViewData) {
+            for (let fieldView of this.fieldViewData) {
+              if (fieldView._id == element.data._id) {
+                if (fieldView.view) fieldView.view = element.data.view;
+              }
+            }
+          }
+
+          makeGridsterPolicy(
+            this.filterPolicy['body'],
+            this.fieldData,
+            this.fieldViewData,
+            {}
+          );
+        }
+
+        if (element.type == 'delete') {
+          let viewMap = element.data.viewMap;
+          this.filterPolicy['body'] = structuredClone(viewMap.view.body);
+          if (this.fieldViewData) {
+            for (let fieldView of this.fieldViewData) {
+              for (let fieldViewUpdated of element.data.fieldViews) {
+                if (fieldView._id == fieldViewUpdated.data._id) {
+                  if (fieldView.view) {
+                    fieldView.view = fieldViewUpdated.data.view;
+                  }
+                }
+              }
+            }
+          }
+
+          makeGridsterPolicy(
+            this.filterPolicy['body'],
+            this.fieldData,
+            this.fieldViewData,
+            {}
+          );
+        }
+
+        if (element.type == 'create') {
+          let viewMap = element.data.viewMap;
+          this.filterPolicy['body'] = structuredClone(viewMap.view.body);
+
+          //push field and fieldViews
+          if (this.fieldData) {
+            let createdFields = element.data.field;
+            for (let fields of createdFields) {
+              this.fieldData.push(fields.data);
+            }
+          }
+
+          if (this.fieldViewData) {
+            let createdFieldViews = element.data.fieldViews;
+            for (let fieldViews of createdFieldViews) {
+              this.fieldViewData.push(fieldViews.data);
+            }
+          }
+
+          if (this.fieldViewData) {
+            for (let fieldView of this.fieldViewData) {
+              for (let fieldViewUpdated of element.data.update) {
+                if (fieldView._id == fieldViewUpdated.data._id) {
+                  if (fieldView.view) {
+                    fieldView.view = fieldViewUpdated.data.view;
+                  }
+                }
+              }
+            }
+          }
+
+          makeGridsterPolicy(
+            this.filterPolicy['body'],
+            this.fieldData,
+            this.fieldViewData,
+            {}
+          );
+        }
+      });
     this.gridInitSubscription = this.commonService
       .getGridInitialized()
       .pipe(
         filter((element: string) => {
           return element == 'search' || element == 'searchDestroyed';
-        }),
+        })
       )
       .subscribe((element: string) => {
         if (element == 'search') {
@@ -649,7 +764,7 @@ export class FilterComponent {
         // if (!this.apiCalled) {
         //   this.callReadForDropdown();
         // }
-      },
+      }
     );
 
     console.log('on init', structuredClone(this.element));
@@ -658,7 +773,7 @@ export class FilterComponent {
     this.pageListenerSubscription = this.commonService
       .getPageListener()
       .pipe(
-        filter((element: any) => element == 0), // Filter only if filter page change is called
+        filter((element: any) => element == 0) // Filter only if filter page change is called
       )
       .subscribe((page: number) => {
         console.log('Change page has been called');
@@ -671,7 +786,7 @@ export class FilterComponent {
       .subscribe((data: any) => {
         console.log('updateListener', structuredClone(data));
 
-        this.getViewMap(this.completeViewMap._id);
+        // this.getViewMap(this.completeViewMap._id);
       });
     this.filter = this.commonService.getFilter();
 
@@ -693,6 +808,8 @@ export class FilterComponent {
   }
 
   cleanUpSubscription() {
+    if (this.updateDataInPolicySubscription)
+      this.updateDataInPolicySubscription.unsubscribe();
     if (this.gridInitSubscription) this.gridInitSubscription.unsubscribe();
     this.activatedRouteSubscription &&
       this.activatedRouteSubscription.unsubscribe();
@@ -705,7 +822,7 @@ export class FilterComponent {
     console.log(
       'on changes',
       structuredClone(this.filterPolicy),
-      structuredClone(this.viewMap),
+      structuredClone(this.viewMap)
     );
     if (this.filterIcon) this.filterIcon.closeMenu();
   }
@@ -782,7 +899,7 @@ export class FilterComponent {
   }
   private updateOverlayZIndex() {
     const overlayContainer = this.document.querySelector(
-      '.cdk-overlay-container',
+      '.cdk-overlay-container'
     );
     if (overlayContainer) {
       const zIndex = this.isMagicModeEnabled ? '0' : '1000000'; // Change '1000' to the desired z-index
@@ -821,13 +938,13 @@ export class FilterComponent {
       console.log(
         'grid init in body..',
         structuredClone(this.filterPolicy),
-        sections,
+        sections
       );
 
       console.log(
         '...check',
         structuredClone(sections),
-        structuredClone(filterBody),
+        structuredClone(filterBody)
       );
       sections.forEach((section: any, i: any) => {
         let currentGrid!: GridStack;
@@ -869,7 +986,7 @@ export class FilterComponent {
         query: this.savedFilter?.query || '',
         groupBy: this.savedFilter?.groupBy || '',
         parameters: this.chips || [],
-      },
+      }
     );
     this.searchText = searchElement.fValue;
     console.log('Type of page of element', this.element.page_type);
@@ -964,7 +1081,7 @@ export class FilterComponent {
           this.noDataFound = true;
         }
         console.log('!! error from read', error);
-      },
+      }
     );
   }
   getViewData(query: any, projection: any, fieldviews_id: string[]) {
@@ -972,23 +1089,10 @@ export class FilterComponent {
       'getviewdata...',
       structuredClone(projection),
       fieldviews_id,
-      query,
+      query
     );
 
     let newFieldFormat = newGETFormat(projection, '', [], query, '', '', '');
-
-    // const data = {
-    //   orgs_id: '00000002',
-    //   departments_id: '00000001',
-    //   users_id: '00000001',
-    //   roles_id: '00000001',
-    //   fields: {
-    //     projection: projection,
-    //     query: query,
-    //     fieldViews: fieldviews_id,
-    //   },
-    //   collection: 'devices',
-    // };
 
     const userCredentials = this.commonService.getUserCredentials();
     const data = {
@@ -1007,7 +1111,7 @@ export class FilterComponent {
         console.log('!! response from read', result);
         // ! softCode this later
         this.filterPolicy['header'] = structuredClone(
-          this.viewMap.header,
+          this.viewMap.header
         ) as any;
         result.result.fields.forEach((field: FieldInterface) => {
           if (field.edit) field.edit.isEditable = true;
@@ -1017,7 +1121,7 @@ export class FilterComponent {
           this.filterPolicy['header'],
           result.result.fields,
           result.result.fieldView,
-          {},
+          {}
         );
 
         this.filterPolicy['body'] = structuredClone(this.viewMap.body) as any;
@@ -1025,17 +1129,20 @@ export class FilterComponent {
           this.filterPolicy['body'],
           result.result.fields,
           result.result.fieldView,
-          {},
+          {}
         );
 
+        this.fieldData = result.result.fields;
+        this.fieldViewData = result.result.fieldView;
+
         this.filterPolicy['footer'] = structuredClone(
-          this.viewMap.footer,
+          this.viewMap.footer
         ) as any;
         makeGridsterPolicy(
           this.filterPolicy['footer'],
           result.result.fields,
           result.result.fieldView,
-          {},
+          {}
         );
 
         // this.dataPack.completeViewMap = this.completeViewMap;
@@ -1072,7 +1179,7 @@ export class FilterComponent {
           this.noDataFound = true;
         }
         console.log('!! error from read', error);
-      },
+      }
     );
   }
   // showFilterMenu() {
@@ -1084,7 +1191,7 @@ export class FilterComponent {
     this.testFlag = true;
     console.log('... menu opened');
     const overlayPane = document.querySelector(
-      '.cdk-overlay-pane .mat-mdc-menu-panel',
+      '.cdk-overlay-pane .mat-mdc-menu-panel'
     );
     if (overlayPane) {
       (overlayPane as HTMLElement).style.marginTop = '20px';
@@ -1126,7 +1233,7 @@ export class FilterComponent {
         parent.fValue.push(child);
       } else {
         const index = parent.fValue.findIndex(
-          (obj: any) => obj.key === child.key,
+          (obj: any) => obj.key === child.key
         );
 
         if ((parent.key == 'Filter' || parent.key == 'GroupBy') && index != 0) {
