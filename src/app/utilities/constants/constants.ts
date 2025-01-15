@@ -162,6 +162,9 @@ export const REV_VAL_REPRESENTATION = {
   TABLE_CARD: 44,
   FORM_HEADER: 45,
   RELATED_TEXT: 46,
+  EXPRESSION_BUILDER: 47,
+  CSS_EDITOR: 48,
+  JSON_EDITOR: 49,
 };
 
 export const VALUE_TYPE_ENUM: EnumInterface = {
@@ -683,7 +686,7 @@ export const NEW_FIELDS_DATA: DataInterface = {
     {
       isVisible: true,
       '1240': {
-        valRepresentation: 20,
+        valRepresentation:  20,
 
         layout: {
           rows: 5,

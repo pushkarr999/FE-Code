@@ -222,16 +222,15 @@ export class TextareaComponent implements ControlValueAccessor {
     if (this.router.url.includes('magic=true')) {
       this.magicModeEnabled = true;
     }
-
     if (this.element.valueType == REV_VALUETYPE_ENUM['ARRAY_OF_OBJECT']) {
       this.isObject = true;
     }
-
     if (this.element.fValue) {
       if (typeof this.element.fValue == 'string') {
         this.getModel = this.element.fValue;
       } else if (typeof this.element.fValue == 'object') {
         this.getModel = JSON.stringify(this.element.fValue, null, 2);
+        console.log("Logging fvalue of textarea for checking modals ",structuredClone(this.element.fValue), typeof this.element.fValue,structuredClone(this.getModel), typeof this.getModel)
       }
     } else if (!this.element.fValue) {
       // this.getModel = this.element.placeHolder + '';
@@ -435,12 +434,12 @@ export class TextareaComponent implements ControlValueAccessor {
   };
 
   openModal() {
-    console.log('Modal opened');
-
+    
     if (!this.magicModeEnabled || this.inMagicModal) {
+      console.log('Modal opened');
       this.newDataSubscription = this.commonService
-        .getCodeUpdate()
-        .subscribe((newCode: any) => {
+      .getCodeUpdate()
+      .subscribe((newCode: any) => {
           // this.selectedElement['1240.theme'] = JSON.parse(newCode);
           // this.selectedElement['1240.theme'] = newCode.replaceAll(/[\s\r\n]+/g, '');
           // if (this.isExpression) {
@@ -645,9 +644,9 @@ export class TextareaComponent implements ControlValueAccessor {
     this.element.fValue = input;
     if (input != null) {
       if (
-        typeof this.element.fValue == 'object' &&
+        typeof this.element.fValue == 'object' && (
         this.element['1240'].valRepresentation ===
-          REV_VAL_REPRESENTATION['CODE_EDITOR']
+          REV_VAL_REPRESENTATION['CODE_EDITOR']|| this.element['1240'].valRepresentation ==REV_VAL_REPRESENTATION['EXPRESSION_BUILDER']|| this.element['1240'].valRepresentation ==REV_VAL_REPRESENTATION['CSS_EDITOR']|| this.element['1240'].valRepresentation ==REV_VAL_REPRESENTATION['JSON_EDITOR'])
       ) {
         this.getModel = JSON.stringify(this.element.fValue, null, 2);
       } else {

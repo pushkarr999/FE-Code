@@ -3599,7 +3599,8 @@ export function applyAffectedv2(
               }
               if (expr === 'visible.isVisible') reCalculate = true;
             }
-            console.log('fieldDef', fieldDef, exprReturn);
+            console.log('fieldDef',structuredClone(fieldDef), exprReturn);
+
 
             if (
               Object.keys(exprReturn || {}).length != 0 &&

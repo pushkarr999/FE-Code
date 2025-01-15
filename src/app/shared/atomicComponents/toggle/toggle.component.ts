@@ -31,6 +31,7 @@ import FieldInterface from 'src/app/utilities/interfaces/field.interface';
 export class ToggleComponent implements ControlValueAccessor {
   @Input() element!: FieldInterface;
   @Input() magicModeEnabled!: boolean;
+  @Input() inDashboard!:boolean
   @Input() hideLabel!: boolean;
   @Input() isInsideForm = false;
   @Input() tableInput!: any;
@@ -44,7 +45,7 @@ export class ToggleComponent implements ControlValueAccessor {
   constructor(private commonService: CommonService) {}
 
   ngOnInit(): void {
-    console.log('$toggleOnInit ', this.element);
+    
     // this.commonService.setCanvasState(this.element.key as string,false)
     // if (!this.element.label?.endsWith(' ')) {
     //   this.element.label += ' ';
@@ -62,7 +63,8 @@ export class ToggleComponent implements ControlValueAccessor {
     let toggleValue = this.commonService.getCanvasState(
       this.element.key as string,
     );
-    if (!isNotPresent(toggleValue) && this.tableInput == undefined) {
+    console.log('$toggleOnInit ', this.element,toggleValue,this.inDashboard);
+    if (!isNotPresent(toggleValue) && this.inDashboard&& this.tableInput == undefined) {
       this.element.fValue = toggleValue;
     }
 
@@ -111,13 +113,16 @@ export class ToggleComponent implements ControlValueAccessor {
 
   ngOnChanges(changes: SimpleChanges) {
     if (changes['tableInput'] != undefined) {
+      
       this.element.fValue = changes['tableInput'].currentValue;
     } else {
+      console.log("changing the toggle fvalue",this.element.fValue);
       this.element.fValue = this.element.fValue;
     }
   }
 
   valueChanged(value: boolean) {
+    console.log("changing the toggle fvalue",this.element.fValue,value)
     this.element.fValue = value;
     this.valueChange.emit({ value: value, key: this.element.key });
     //This is for caption label
@@ -145,6 +150,8 @@ export class ToggleComponent implements ControlValueAccessor {
   }
 
   writeValue(input: any) {
+    console.log("writevalue called in toggle", input, this.element,this.tableInput);
+    
     if (this.tableInput != undefined) {
       this.element.fValue = structuredClone(this.tableInput);
     } else {

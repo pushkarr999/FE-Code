@@ -75,6 +75,7 @@ export class UiBuilderComponent {
    */
   @Input() autoHeight: boolean = false;
   @Input() id!: string;
+  @Input() inDashboard!:boolean
   @Input() gridsterPolicy: { [key: string]: FieldInterface } = {};
   @Input() totalColumns: number = 1;
   @Input() gridKey: string = '';
