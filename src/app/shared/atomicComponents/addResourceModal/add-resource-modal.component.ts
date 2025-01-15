@@ -459,7 +459,13 @@ export class AddRecourceModalComponent {
         this.actionAfterAddBtnClicked(addBtn);
         // }
       },
-      (err) => {}
+      (err) => {
+        this.isApiCalled = false;
+        this.snackBar.openFromComponent(
+          ToasterComponent,
+          showAPIStatus([], err.error.message, 'Import')
+        );
+      }
     );
   }
 
