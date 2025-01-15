@@ -1746,7 +1746,7 @@ export const EMPTY_VALUES_PER_VALUETYPE: any = {
 export const DEFAULT_VALREPS_FOR_TABLE: any = {
   0: {
     edit: 19,
-    read: 19,
+    read: 0,
   },
   1: {
     edit: 11,

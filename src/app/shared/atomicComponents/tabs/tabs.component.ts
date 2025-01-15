@@ -1277,7 +1277,6 @@ export class TabsComponent implements AfterViewInit {
 
           this.insertInViewMap(this.addFieldInViewMap);
         }
-        console.log('Tab index in add new Field views ', this.tabIndex);
       },
       (error) => {
         this.commonService.setMagicModeLoaderListener(false);

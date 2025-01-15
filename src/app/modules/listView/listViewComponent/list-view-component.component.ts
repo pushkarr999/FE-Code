@@ -1027,6 +1027,9 @@ export class ListViewComponent implements OnInit {
           case 'addResourceModal':
             this.addResourceModal(element);
             break;
+          case 'importResourceModal':
+            this.importResourceModal(element);
+            break;
           case 'inviteModal':
             this.inviteModal(element);
             break;
@@ -1110,6 +1113,18 @@ export class ListViewComponent implements OnInit {
   addResourceModal(element: any) {
     if (!this.isMagicModeEnabled) {
       element['collection'] = this.collection;
+      const openDialog = this.dialog.open(AddRecourceModalComponent, {
+        height: '75vh',
+        width: '60vw',
+        data: element,
+      });
+    }
+  }
+
+  importResourceModal(element: any) {
+    if (!this.isMagicModeEnabled) {
+      element['collection'] = this.collection;
+      element['useImport'] = true;
       const openDialog = this.dialog.open(AddRecourceModalComponent, {
         height: '75vh',
         width: '60vw',

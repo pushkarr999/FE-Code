@@ -4,6 +4,7 @@
   class="grid-stack editable overlayHidden"
   [ngClass]="[
     autoHeight ? 'noScroll' : 'fullHeight',
+
     numberOfChilds == 0 ||
     (numberOfChilds > 0 && giveFullHeight && gridKey) == 'body'
       ? 'fullHeight'

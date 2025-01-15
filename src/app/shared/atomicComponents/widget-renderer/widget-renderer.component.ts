@@ -615,8 +615,7 @@ export class WidgetRendererComponent implements AfterViewInit, OnDestroy {
               );
               if (this.widgetInformation.builderType === 2) {
                 this.isCard = true;
-              }
-              if (this.widgetInformation.builderType === 3) {
+              } else if (this.widgetInformation.builderType === 3) {
                 this.isUiBuilder = true;
               }
               if (isNotPresent(options)) {

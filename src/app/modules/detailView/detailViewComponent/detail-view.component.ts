@@ -398,9 +398,7 @@ export class DetailViewComponent implements OnInit, OnDestroy {
         if (params['collectionId'] != undefined) {
           this.collectionId = params['collectionId'];
         }
-        if (params['typeId'] != undefined) {
-          this.typeId = params['typeId'];
-        }
+        
 
       if (params['typeId'] != undefined) {
         this.typeId = params['typeId'];
