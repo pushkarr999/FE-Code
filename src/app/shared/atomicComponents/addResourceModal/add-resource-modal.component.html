@@ -93,9 +93,20 @@
           </td>
         </ng-container>
         <ng-container matColumnDef="installStatus" *ngIf="true">
-          <th mat-header-cell *matHeaderCellDef class="label-column">Installation Status</th>
+          <th mat-header-cell *matHeaderCellDef class="label-column">
+            Installation Status
+          </th>
           <td mat-cell *matCellDef="let element" class="label-column">
-            {{ element.installStatus }}
+            <div class="installStatusChip">
+              <div
+                class="installStatusDot"
+                [ngStyle]="{
+                  'background-color':
+                    element.installStatus == 1 ? '#36A84F' : '#EA3939'
+                }"
+              ></div>
+              {{ element.installStatus == 1 ? "Installed" : "Uninstalled" }}
+            </div>
           </td>
         </ng-container>
 
@@ -131,11 +142,17 @@
         class="iconStyle"
         mat-icon-button
         [svgIcon]="addBtn.fIcon"
-        *ngIf="addBtn.fIcon"
+        *ngIf="addBtn.fIcon && !isApiCalled"
       ></mat-icon>
-      <p *ngIf="addBtn.name !== undefined" class="labelButton">
+      <p *ngIf="addBtn.name !== undefined && !isApiCalled" class="labelButton">
         {{ addBtn.name }}
       </p>
+
+      <mat-icon
+        *ngIf="isApiCalled"
+        class="iconStyle buttonLoader"
+        [svgIcon]="'buttonLoader'"
+      ></mat-icon>
     </button>
   </div>
 </div>

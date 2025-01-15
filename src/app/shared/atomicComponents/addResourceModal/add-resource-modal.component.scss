@@ -213,8 +213,8 @@ th.mat-header-cell mat-checkbox {
   height: auto;
   aspect-ratio: 1;
   border-radius: 50%;
-  background:
-    radial-gradient(farthest-side, #326ee9 94%, #0000) top/4px 4px no-repeat,
+  background: radial-gradient(farthest-side, #326ee9 94%, #0000) top/4px 4px
+      no-repeat,
     conic-gradient(#0000 30%, #326ee9);
   -webkit-mask: radial-gradient(farthest-side, #0000 calc(100% - 4px), #000 0);
   animation: l13 1s infinite linear;
@@ -257,4 +257,30 @@ th.mat-header-cell mat-checkbox {
   line-height: 12px;
   text-align: left;
   color: #adb5bd;
+}
+
+.installStatusChip {
+  width: 88px;
+  height: 20px;
+  // padding: 3px 0px 3px 0px;
+  gap: 10px;
+  border-radius: 25px;
+  display: flex;
+  align-items: center;
+  border: 1px solid #adb5bd;
+
+  font-family: "Poppins";
+  font-size: 10px;
+  font-weight: 400;
+  line-height: 13px;
+  text-align: left;
+  color: #6c757d;
+
+  .installStatusDot {
+    height: 0.5rem;
+    width: 0.5rem;
+    margin-left: 0.5rem;
+    border-radius: 50%;
+    background-color: red;
+  }
 }

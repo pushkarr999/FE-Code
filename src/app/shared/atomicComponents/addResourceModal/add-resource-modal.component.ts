@@ -38,6 +38,7 @@ export class AddRecourceModalComponent {
   itemsPerpage: number = 20;
 
   isLoading: boolean = true;
+  isApiCalled: boolean = false;
   singleSelected: boolean = false;
   singleSelectedElement: any;
   singleSelectedID: any = '';
@@ -443,15 +444,18 @@ export class AddRecourceModalComponent {
       source: this.typeCollection,
       unique_id: uniqueCode,
     };
+    this.isApiCalled = true;
     this.backendService.importResourceType(importApiPayload).subscribe(
       (result) => {
         // let apiResponse = returnAPIStatus(result.data);
         // if (apiResponse.success) {
         this.snackBar.openFromComponent(
           ToasterComponent,
-          showAPIStatus([{ isSuccess: true }], result.message, 'Update')
+          showAPIStatus([{ isSuccess: true }], result.message, 'Import')
         );
         // } else {
+        this.isApiCalled = false;
+        this.singleSelectedID = result.data[0]._id;
         this.actionAfterAddBtnClicked(addBtn);
         // }
       },
