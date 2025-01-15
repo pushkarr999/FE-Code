@@ -3,6 +3,9 @@
   width: 100%;
   height: 1.5rem;
 }
+.textBox:disabled {
+  cursor: not-allowed;
+}
 .maxWidth {
   max-width: 12.5rem;
 }
@@ -108,6 +111,7 @@
   }
   input[type="text"]:disabled {
     pointer-events: none; /* Prevent the checkbox from blocking clicks */
+    cursor: not-allowed;
   }
 
   input::placeholder {

@@ -1,0 +1,86 @@
+<div
+  [ngClass]="
+    isMagicMode ? 'expressionBuilderContainer' : 'expressionBuilderContainerUC'
+  "
+>
+  <div [ngClass]="isMagicMode ? 'header' : 'headerUC'">
+    <div class="title">Expression Builder</div>
+    <!-- <div class="closeModal" (click)="closeModal()">
+      <mat-icon class="modalcross" svgIcon="modalcross"></mat-icon>
+    </div> -->
+    <app-magic-button
+      *ngIf="isMagicMode"
+      (click)="closeModal()"
+      [element]="{
+        elementType: 9,
+        name: '',
+        fIcon: 'removeWhite',
+        canEdit: true,
+        theme: {
+          color: '#30D5C8',
+          'background-color': 'transparent',
+          '--magic-button-hover-color': '#3D3D3D',
+          '--magic-button-click-color': '#181A1C',
+          '--magic-button-disabled-color': '#636363',
+        },
+      }"
+    ></app-magic-button>
+    <app-button
+      *ngIf="!isMagicMode"
+      (click)="closeModal()"
+      [element]="{
+        theme: {
+          color: '#6C757D',
+          '--button-background-color': '#EAF1F8',
+          '--button-hover-color': '#DEE2E6',
+          '--button-click-color': '#CED4DA',
+          '--button-disabled-color': '#636363',
+        },
+        valRepresentation: 2,
+        fIcon: 'modalcross',
+        name: '',
+        visibility: 1,
+        canEdit: false,
+        stroke: false,
+        elementType: 11,
+      }"
+    ></app-button>
+  </div>
+  <div class="expressionBuilder">
+    <app-expression
+      *ngIf="checkIfExpressionPresent() && !isLoading"
+      [expression]="expressionBuilderArray"
+      [existingFields]="existingFieldList"
+      (expressionChanged)="expressionChange($event)"
+    ></app-expression>
+    <div
+      [ngClass]="isMagicMode ? 'addNew' : 'addNewUC'"
+      style="cursor: pointer"
+      *ngIf="!isLoading"
+      (click)="addNewRule()"
+    >
+      <mat-icon
+        [svgIcon]="isMagicMode ? 'selectedMagicAdd' : 'ucSelectedAdd'"
+      ></mat-icon>
+      Add new rule
+    </div>
+    <div class="loader" *ngIf="isLoading"></div>
+  </div>
+  <div class="footer">
+    <!-- <div class="matIcon" (click)="saveExpression()" class="saveExpression">
+      <mat-icon [svgIcon]="'magicSave'" style="width: 1rem"></mat-icon> Save
+    </div> -->
+    <app-button
+      *ngIf="isMagicMode"
+      class="saveExpression"
+      (click)="saveExpression()"
+      [element]="footerPolicy"
+    ></app-button>
+    <app-button
+      *ngIf="!isMagicMode"
+      class="saveExpression"
+      (click)="saveExpression()"
+      [element]="footerPolicyUC"
+    ></app-button>
+  </div>
+</div>

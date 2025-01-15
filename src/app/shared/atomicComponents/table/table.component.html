@@ -241,6 +241,7 @@
                             [item]="column.value"
                             [element]="column.value"
                             [tableInput]="row[column?.value?.key || '_id']"
+                            [fromTable]="true"
                           ></app-label-text>
                         </ng-container>
 
@@ -497,7 +498,16 @@
                             [disabled]="
                               !column.value.canEdit || magicModeEnabled
                             "
-                            class="checkBoxInput"
+                            [ngStyle]="{
+                              cursor: column.value.canEdit
+                                ? 'pointer'
+                                : 'not-allowed !important',
+                            }"
+                            [ngClass]="
+                              column.value.canEdit
+                                ? 'checkBoxInput'
+                                : 'checkBoxInputDisabled'
+                            "
                             type="checkbox"
                             [(ngModel)]="row[column.value.key]"
                           />

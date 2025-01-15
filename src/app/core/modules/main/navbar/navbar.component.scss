@@ -15,6 +15,7 @@
   left: 50%;
   top: 17%;
   max-width: 260px;
+  overflow-y: auto;
 }
 
 .body {
@@ -68,7 +69,7 @@
 }
 
 .navbarBody {
-  overflow-y: scroll !important;
+  // overflow-y: scroll !important;
   height: 100%;
   display: block;
 }

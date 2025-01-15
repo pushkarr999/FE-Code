@@ -1,0 +1,246 @@
+.inviteModalHeader {
+  display: flex;
+  height: 40px;
+  background-color: #eaf1f8;
+  justify-content: space-between;
+  align-items: center;
+  box-shadow: 0px 0px 4px 0px #00000040;
+
+  /* border-bottom:1px solid #EAF1F8; */
+}
+.wholeModal {
+  height: 264px;
+  width: 250px;
+  border-radius: 4px;
+  // display: block;
+
+  box-shadow: 0px 0px 8px 0px #00000040;
+}
+.headerLabel {
+  margin-left: 24px;
+  font-family: Poppins !important;
+  font-weight: 500;
+  color: #212529;
+}
+.crossIcon {
+  // margin-right: 27px;
+}
+.inviteModalFooter {
+  height: 40px;
+  background-color: #ffffff;
+  display: flex;
+  justify-content: end;
+  align-items: center;
+  box-shadow: 0px 0px 4px 0px #00000040;
+}
+.crossIcon {
+  cursor: pointer;
+  width: 1rem;
+  justify-content: center;
+}
+.textArea {
+  width: 200px;
+  height: 72px; /* Ensure minimum height but can grow with content */
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: flex-start; /* Align items vertically in the middle */
+  border: 1px solid #adb5bd; /* Add border for visibility */
+  border-radius: 4px;
+  padding: 5px;
+  overflow: auto; /* Ensure content stays within the box */
+  position: relative;
+}
+
+.textArea ::-webkit-scrollbar-thumb {
+  margin-right: 14px; /* Push the thumb away from the right edge */
+}
+.textArea:has(.input-span:focus) {
+  border: 2px solid #326ee9;
+}
+.chip {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 5px;
+  background-color: #ffffff;
+  border: 1px solid #adb5bd;
+  border-radius: 25px;
+  margin: 2px;
+  height: 24px;
+  font-size: 12px;
+  padding-inline-start: 8px;
+}
+.input-span.error {
+  border: 1px solid red;
+  height: 26px;
+  overflow: hidden;
+  border-radius: 16px;
+  line-height: 12px;
+  margin-top: 1px;
+}
+.dropdownElement {
+  width: 100%;
+}
+
+.input-span {
+  outline: none;
+  height: 100%;
+  resize: none;
+  font-size: 0.75rem;
+  flex-grow: 1;
+  min-width: 10px;
+  border: none;
+  padding: 5px;
+  box-sizing: border-box;
+  width: auto; /* Let it grow based on the text */
+  color: #6c757d;
+  height: 100%;
+}
+.input-span:hover {
+  background-color: #f8f9fa;
+}
+.button {
+  width: 200px;
+  height: 24.45px;
+  gap: 24px;
+  opacity: 0px;
+}
+.inviteModalBody {
+  height: 183px;
+  display: grid;
+  align-items: center;
+  justify-content: center;
+}
+.inviteButton {
+  height: 32px;
+  width: 52px;
+  background: transparent;
+  color: #326ee9;
+  border: 1px solid #326ee9;
+  border-radius: 4px;
+  margin-right: 16px;
+}
+.headerCross {
+  width: 1rem;
+  height: 1rem;
+  cursor: pointer;
+  margin-right: 16px;
+  border-radius: 4px;
+  display: flex;
+}
+.headerCross:hover {
+  background-color: #dee2e6;
+}
+.headerCross:active {
+  background-color: #ced4da;
+}
+.dropDownOpen {
+  transform: rotate(180deg);
+}
+.dropDownClose {
+  transform: rotate(0deg);
+}
+.dropdownIcon {
+  stroke: #495057;
+  width: 0.75rem;
+}
+.disabled {
+  .dropdownIcon {
+    stroke: #adb5bd;
+  }
+}
+.labelAndIcon {
+  display: flex;
+  width: 17.6ch;
+  max-width: 23ch;
+}
+.maxWidth {
+  max-width: 12.5rem;
+}
+.dropdownContainer {
+  display: flex;
+  width: 100%;
+  height: 1.5rem;
+  max-width: 100%;
+  min-width: 100%;
+  justify-content: center;
+  // align-items: center;
+  .dropdownLabel {
+    // position: fixed;
+    font-size: 0.75rem;
+    color: #6c757d;
+    margin-right: 4px;
+    white-space: nowrap;
+    // width: 23ch;
+    // max-width: 23ch;
+    // min-width: 23ch;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    overflow: hidden;
+  }
+}
+.dropdown {
+  display: flex;
+
+  justify-content: space-between;
+  width: 100%;
+}
+.dropDownInputField {
+  ::ng-deep
+    .mat-mdc-text-field-wrapper.mdc-text-field--outlined
+    .mat-mdc-form-field-infix {
+    padding-top: 0 !important;
+  }
+}
+.matOptions {
+  height: 2rem;
+  ::ng-deep .mdc-list-item__primary-text {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+  }
+}
+
+::ng-deep .mdc-text-field--outlined {
+  --mdc-outlined-text-field-focus-outline-color: var(
+    --textbox-border-active-color
+  );
+  --mdc-outlined-text-field-outline-color: var(--textbox-border-color);
+  --mdc-outlined-text-field-hover-outline-color: var(
+    --textbox-border-hover-color
+  );
+  --mdc-outlined-text-field-disabled-outline-color: var(
+    --textbox-border-disabled-color
+  );
+}
+
+.iconStyle {
+  justify-content: center;
+  align-content: center;
+  flex-wrap: wrap;
+  display: flex;
+  height: 1rem;
+  width: 1rem;
+}
+
+.buttonLoader {
+  margin: 0 auto;
+  width: 30px;
+  height: auto;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background:
+    radial-gradient(farthest-side, #326ee9 94%, #0000) top/7px 7px no-repeat,
+    conic-gradient(#0000 30%, #326ee9);
+  -webkit-mask: radial-gradient(farthest-side, #0000 calc(100% - 6px), #000 0);
+  animation: l13 1s infinite linear;
+}
+.input-span::placeholder {
+  color: #adb5bd;
+}
+
+@keyframes l13 {
+  100% {
+    transform: rotate(1turn);
+  }
+}

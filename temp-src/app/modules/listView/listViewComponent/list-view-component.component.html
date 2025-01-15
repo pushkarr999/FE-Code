@@ -1,0 +1,45 @@
+<div
+  class="listViewComponent"
+  *ngIf="!isListViewLoading"
+  [ngClass]="{ 'height-unset': tableLoading }"
+>
+  <div class="headerListView" *ngIf="!isMagicModeEnabled">
+    <app-breadcrumb></app-breadcrumb>
+    <app-ui-builder
+      style="height: 97px; display: block"
+      [bgColor]="'#fff'"
+      [gridstackOptions]="gridstackHeaderOptions"
+      [gridsterPolicy]="gridsterPolicy['header']"
+      [gridKey]="'header'"
+      [viewMap]="viewMap"
+      [viewMapId]="viewMapId + 'header'"
+      [totalColumns]="12"
+    ></app-ui-builder>
+  </div>
+
+  <div class="bodyListView" *ngIf="!tableLoading">
+    <app-ui-builder
+      [bgColor]="'#FFFFFF'"
+      [gridsterPolicy]="gridsterPolicy['body']"
+      [tableData]="tableData"
+      [gridKey]="'body'"
+      [viewMap]="viewMap"
+      [viewMapId]="viewMapId + 'body'"
+      [totalColumns]="12"
+      [sfgData]="sfgData"
+    ></app-ui-builder>
+  </div>
+</div>
+
+<div class="loaderContainer" *ngIf="tableLoading">
+  <mat-icon
+    class="iconStyle buttonLoader"
+    [svgIcon]="'buttonLoader'"
+  ></mat-icon>
+</div>
+<div *ngIf="isListViewLoading && !tableLoading" class="overlayLoader"></div>
+<mat-icon
+  *ngIf="!isListViewLoading && !viewApiSuccess"
+  [svgIcon]="'listViewFail'"
+  class="listViewFail"
+></mat-icon>

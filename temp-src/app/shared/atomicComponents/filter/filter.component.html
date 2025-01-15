@@ -1,0 +1,233 @@
+<div class="overlayLoader" *ngIf="loading && isMagicModeEnabled"></div>
+<mat-form-field
+  class="filterBox"
+  appearance="outline"
+  [ngClass]="{
+    filterBoxMagic: isMagicModeEnabled,
+    modalSearchbox: element.page_type == 'modal',
+  }"
+  *ngIf="!isMagicModeEnabled"
+  [customStyle]="element.theme"
+  [ngStyle]="{
+    'margin-top': isInsideTableCard ? '3%' : '',
+  }"
+>
+  <div
+    class="filterDiv"
+    (click)="stopPropagation($event)"
+    [ngClass]="{ modalSearchDiv: element.page_type == 'modal' }"
+  >
+    <div class="searchIconDiv" (click)="stopPropagation($event)">
+      <mat-icon
+        class="searchIcon"
+        svgIcon="searchBar"
+        [ngClass]="{ modalSearchIcon: element.page_type == 'modal' }"
+      ></mat-icon>
+    </div>
+    <div
+      class="inputAndChip"
+      (click)="onMenuOpened()"
+      [matMenuTriggerFor]="element.page_type != 'modal' ? inputMenu : abc"
+    >
+      <!-- [(ngModel)]="element.fValue" -->
+      <div class="chipClass" *ngIf="element.page_type != 'modal'">
+        <ng-container *ngFor="let chip of chips; let i = index">
+          <mat-chip-row
+            *ngIf="chip.type == 'value'"
+            class="chip-row"
+            [editable]="true"
+            [aria-description]="'press enter to edit ' + chip.name"
+          >
+            <!-- (removed)="removeChip(i)" -->
+            <span class="chip-name">{{ chip.name }}:</span>
+            <div class="inputDivClass">
+              <!-- [(ngModel)]="chip.editableValue" -->
+              <div class="chip-input">{{ chip.editableValue }}</div>
+              <!-- (input)="chipInput($event)" -->
+              <!-- (keyup)="backspaceCalled($event,i)" -->
+              <!-- (click)="stopPropogation($event)" -->
+            </div>
+            <!-- <mat-icon [disabled]="true" class="crossClass" [svgIcon]="'removeUC'" matChipRemove></mat-icon> -->
+            <!-- (click)="removeChip(i)" -->
+          </mat-chip-row>
+
+          <!-- Add small chip between adjacent chips if not the last chip -->
+          <ng-container *ngIf="chip.type == 'operator'">
+            <!-- (click)="toggleOperator(i)" -->
+            <mat-chip-row class="small-chip">
+              <div class="small-chip-div">{{ chip.name }}</div>
+            </mat-chip-row>
+          </ng-container>
+        </ng-container>
+        <input
+          class="filterInputClass"
+          #filterInput
+          *ngIf="element.page_type != 'modal'"
+          matInput
+          [ngClass]="
+            element.page_type != 'modal' &&
+            element.page_type != 'modal' &&
+            chips.length == 0
+              ? 'filterInputClass'
+              : 'filterInputDisabled'
+          "
+          [placeholder]="chips.length == 0 ? element.placeHolder || '' : ''"
+          [disabled]="isMagicModeEnabled"
+          (keyup.enter)="search(element)"
+          [matMenuTriggerFor]="chips.length > 0 ? inputMenu : abc"
+          (click)="onMenuOpened()"
+        />
+      </div>
+      <input
+        *ngIf="element.page_type == 'modal'"
+        matInput
+        [placeholder]="element.placeHolder || ''"
+        [disabled]="isMagicModeEnabled"
+        [(ngModel)]="element.fValue"
+        (keyup.enter)="search(element)"
+      />
+    </div>
+    <div class="filterIconDiv" *ngIf="element.page_type != 'modal'">
+      <mat-icon
+        (menuOpened)="menuOpened()"
+        (menuClosed)="menuClosed()"
+        class="filterIconMenu"
+        *ngIf="element.fIcon !== undefined"
+        [svgIcon]="'searchbar_filter'"
+        [matMenuTriggerFor]="menu"
+        #filterIcon="matMenuTrigger"
+      ></mat-icon>
+      <span class="applied-filter" *ngIf="showFilterDot()"></span>
+    </div>
+  </div>
+</mat-form-field>
+
+<!-- Filter Icon Menu -->
+<mat-menu class="customMenu" #menu="matMenu" xPosition="before">
+  <div class="loaderContainer" *ngIf="loading">
+    <mat-icon
+      class="iconStyle buttonLoader"
+      [svgIcon]="'buttonLoader'"
+    ></mat-icon>
+  </div>
+  <app-filter-content
+    *ngIf="testFlag && !loading && !noDataFound"
+    [trigger]="filterIcon"
+    [completeViewMap]="completeViewMap"
+    [filterPolicy]="filterPolicy"
+    [savedFilter]="savedFilter"
+    [isMagicModeEnabled]="isMagicModeEnabled"
+  ></app-filter-content>
+  <div class="loaderContainer font-size-12_px" *ngIf="!loading && noDataFound">
+    <div>No Data Found</div>
+  </div>
+</mat-menu>
+
+<!-- New Menu for Input Field -->
+<mat-menu
+  (backdropClick)="onMenuClosed()"
+  class="inputMenu"
+  #inputMenu="matMenu"
+  xPosition="after"
+  yPosition="below"
+  [backdropClass]="'first'"
+  (opened)="onMenuOpened()"
+  (closed)="onMenuClosed()"
+>
+  <div class="inputMenuContent">
+    <!-- <textarea name="Pata nahi" (resize)="false" id="abc" cols="30" rows="10" (click)="stopPropagation($event)"></textarea> -->
+    <app-focused-search
+      (textTyped)="onTextTyped($event, menuTrigger, inputMenuDropdown)"
+      [isMenuOpen]="isMenuOpen"
+      (enterPressedEmit)="enterPressedInFocus($event, focusedSearchMenuTrigger)"
+      [firstElement]="firstElement"
+      (showChipHighlighted)="onShowChipHighlightHandle($event)"
+    ></app-focused-search>
+  </div>
+</mat-menu>
+<p
+  mat-button
+  style="height: 0px; width: 0px; visibility: hidden"
+  [matMenuTriggerFor]="inputMenu"
+  #focusedSearchMenuTrigger="matMenuTrigger"
+></p>
+<!-- {{showDropdown}} -->
+<!-- [ngStyle]="dropdownPosition" -->
+
+<app-filter-content
+  [completeViewMap]="completeViewMap"
+  [filterPolicy]="filterPolicy"
+  *ngIf="isMagicModeEnabled"
+  [isMagicModeEnabled]="isMagicModeEnabled"
+></app-filter-content>
+
+<input
+  matInput
+  [placeholder]="'Search'"
+  [matMenuTriggerFor]="inputMenuDropdown"
+  #menuTrigger="matMenuTrigger"
+  class="triggerInput"
+/>
+
+<mat-menu
+  class="inputMenuDropdown"
+  #inputMenuDropdown="matMenu"
+  xPosition="before"
+  [backdropClass]="'second'"
+  style="top: 400px"
+  (click)="stopPropagation($event)"
+>
+  <div class="inputMenuContent" id="filterComponent">
+    <!-- SARVESH -->
+    <div
+      *ngIf="showDropdown"
+      class="custom-dropdown"
+      [ngClass]="{ 'height-100%': isLoading || noData }"
+    >
+      <div class="loaderContainer" *ngIf="isLoading">
+        <mat-icon
+          class="iconStyle buttonLoader"
+          [svgIcon]="'buttonLoader'"
+        ></mat-icon>
+      </div>
+      <ng-container *ngIf="!isLoading && !noData">
+        <div *ngFor="let option of options" class="dropdown-option">
+          <button
+            mat-button
+            class="looperButtons"
+            (click)="optionButtonClicked(option)"
+            [ngClass]="{ 'selected-option': option.check }"
+          >
+            <div *ngIf="event != '$pointer$'">
+              Search in &nbsp;<span style="font-weight: 700">
+                {{
+                  option.name && option.name.length > 22
+                    ? option.name.slice(0, 22) + "..."
+                    : option.name
+                }}</span
+              >
+            </div>
+            <div *ngIf="event == '$pointer$'">
+              Search in &nbsp;<span style="font-weight: 700">{{
+                option.name && option.name.length > 22
+                  ? option.name.slice(0, 22) + "..."
+                  : option.name
+              }}</span>
+            </div>
+          </button>
+        </div>
+        <button
+          *ngIf="showSeeMore"
+          mat-button
+          class="looperButtons seemoreButton"
+          (click)="seeMoreClicked($event)"
+        >
+          See More...
+        </button>
+      </ng-container>
+      <div *ngIf="!isLoading && noData" class="loaderContainer font-size-12_px">
+        No Data Found
+      </div>
+    </div>
+  </div>
+</mat-menu>

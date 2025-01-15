@@ -45,6 +45,7 @@
         padding-right: 4px;
         font-family: inherit;
         color: inherit;
+        cursor: default;
         font-size: inherit;
       "
     >
@@ -74,7 +75,16 @@
   <!-- class="outerFormField" -->
   <mat-form-field
     appearance="outline"
-    [ngClass]="parent == 'formBuilder' ? 'outerFormFieldFb' : 'outerFormField'"
+    [ngClass]="[
+      parent == 'formBuilder' ? 'outerFormFieldFb' : 'outerFormField',
+      isWidgetRenderer &&
+      parentPolicy &&
+      parentPolicy['1240'] &&
+      parentPolicy['1240'].layout &&
+      parentPolicy['1240'].layout.cols >= 6
+        ? 'position-widget'
+        : '',
+    ]"
     *ngIf="
       element &&
       ((element[1240] &&

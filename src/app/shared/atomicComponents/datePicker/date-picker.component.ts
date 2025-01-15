@@ -35,6 +35,7 @@ import FieldInterface from 'src/app/utilities/interfaces/field.interface';
 export class DatePickerComponent implements ControlValueAccessor {
   @Input() element!: FieldInterface;
   @Input() magicModeEnabled!: boolean;
+  @Input() expression = false;
   @ViewChild('labelContent') labelContent!: ElementRef;
   tooltipText: any = '';
   @Input() set fValue(value: number | string) {
@@ -141,6 +142,7 @@ export class DatePickerComponent implements ControlValueAccessor {
       // this.dateTimeInput = structuredClone(this.dateTimePicker);
       this.showDatepicker = false;
       // this.element.fValue = localToUtc(structuredClone(this.dateTimeInput));
+      console.log('Inside date picker dateTimeInput ', this.dateTimeInput);
       this.formattedDateTime = this.formatDateTime(this.dateTimeInput);
       this.valueChanged(this.formattedDateTime);
     } else {

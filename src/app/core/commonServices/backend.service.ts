@@ -26,6 +26,7 @@ export class BackendService {
     private commonService: CommonService,
   ) {}
   periodicSignals: any = [];
+
   readv4(data: any): Observable<any> {
     // console.log('readv4', data);
     // const accessToken = localStorage.getItem('accessToken') as string;
@@ -241,12 +242,23 @@ export class BackendService {
     });
   }
 
-  changePassword(data: any): Observable<any> {
+  resetPassword(data: any): Observable<any> {
     let headers: HttpHeaders = new HttpHeaders();
     headers = headers.append('Content-Type', 'application/json');
     return this.http.post<{
       message: string;
     }>(backendUrl + 'auth/forgotpassword', data, {
+      headers,
+      observe: 'response',
+    });
+  }
+
+  changePassword(data: any): Observable<any> {
+    let headers: HttpHeaders = new HttpHeaders();
+    headers = headers.append('Content-Type', 'application/json');
+    return this.http.post<{
+      message: string;
+    }>(backendUrl + 'auth/changePassword', data, {
       headers,
       observe: 'response',
     });

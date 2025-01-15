@@ -1,0 +1,67 @@
+.customcheckboxContainer {
+  display: flex;
+  align-items: center;
+  height: 1rem;
+  justify-content: space-between;
+  //   padding-top: 1rem;
+  //   padding-left: 1rem;
+}
+input[type="checkbox"]:disabled {
+  pointer-events: none; /* Prevent the checkbox from blocking clicks */
+}
+.checkbox {
+  cursor: pointer;
+}
+.disabled {
+  cursor: not-allowed;
+}
+.fontClass {
+  font-size: var(--filter-font-size);
+  font-weight: var(--filter-font-weight);
+  line-height: var(--filter-line-height);
+  color: var(--filter-field-font-color);
+  margin-left: 0.5rem;
+}
+.deleteIcon {
+  cursor: pointer;
+  height: 1rem;
+  width: 1rem;
+  padding: 4px;
+  // margin-left: 3rem;
+}
+
+.deleteIcon:hover {
+  background-color: #f8f9fa;
+  border-radius: 4px;
+}
+
+.deleteIcon:active {
+  background-color: #e9ecef;
+  border-radius: 4px;
+}
+
+.actionIcon {
+  display: flex;
+  align-items: center;
+  // margin-inline: 1rem;
+  margin-right: 1rem;
+}
+
+.checkBoxAndLabel {
+  display: flex;
+  align-items: center;
+}
+.disabled-icon {
+  color: rgba(0, 0, 0, 0.2); /* or any color indicating disabled */
+  pointer-events: none; /* Prevents interaction */
+  cursor: not-allowed;
+}
+
+.checkboxInput {
+  cursor: pointer;
+}
+
+input[type="checkbox"]:hover {
+  background-color: red;
+  color: rebeccapurple;
+}

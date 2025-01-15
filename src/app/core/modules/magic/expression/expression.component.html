@@ -76,7 +76,13 @@
             item.fType == REV_TYPE_ENUM['LINK'])
         "
         [element]="
-          returnField(booleanElement, item.value, item.valueOptions, item.fType)
+          returnField(
+            booleanElement,
+            item.value,
+            item.valueOptions,
+            item.fType,
+            item
+          )
         "
       ></app-magic-dropdown>
       <app-dropdown
@@ -90,7 +96,13 @@
             item.fType == REV_TYPE_ENUM['LINK'])
         "
         [element]="
-          returnField(booleanElement, item.value, item.valueOptions, item.fType)
+          returnField(
+            booleanElement,
+            item.value,
+            item.valueOptions,
+            item.fType,
+            item
+          )
         "
       ></app-dropdown>
       <app-magic-dropdown
@@ -103,16 +115,18 @@
             item.fType == REV_TYPE_ENUM['MANY2ONE'] ||
             item.fType == REV_TYPE_ENUM['MANY2MANY'])
         "
-        (click)="getValueOptionsFromApi(item)"
         [element]="
           returnField(
             booleanElement,
             item.value,
             item.valueOptions,
             item.fType,
-            item
+            item,
+            item.field,
+            item.operator
           )
         "
+        (changeValueOptions)="updateValueOptions($event, item)"
       ></app-magic-dropdown>
       <app-dropdown
         (selectEmitter)="changeValue($event, item, 'value')"
@@ -124,20 +138,30 @@
             item.fType == REV_TYPE_ENUM['MANY2ONE'] ||
             item.fType == REV_TYPE_ENUM['MANY2MANY'])
         "
-        (click)="getValueOptionsFromApi(item)"
         [element]="
           returnField(
-            booleanElement,
+            relationalValueElement,
+            item.value,
+            item.valueOptions,
+            item.fType,
+            item,
+            item.field,
+            item.operator
+          )
+        "
+      ></app-dropdown>
+      <app-date-picker
+        [element]="
+          returnField(
+            valueElement,
             item.value,
             item.valueOptions,
             item.fType,
             item
           )
         "
-      ></app-dropdown>
-      <app-date-picker
-        [element]="returnField(valueElement, item.value, item.valueOptions)"
-        (emitOutput)="changeValue($event, item, 'value')"
+        (valueChange)="changeValue($event, item, 'value')"
+        [expression]="true"
         *ngIf="
           item.expression == undefined &&
           item.valRepresentation == REV_VAL_REPRESENTATION['DATE_TIME_PICKER']
@@ -283,20 +307,29 @@
           )
         "
       ></app-dropdown>
-      <!-- <app-magic-dropdown (selectEmitter)="changeValue($event, expression, 'value')" *ngIf="
-          isMagicMode && expression.valRepresentation == REV_VAL_REPRESENTATION['DROPDOWN'] &&
-          (expression.type == REV_TYPE_ENUM['ONE2MANY'] ||
-            expression.type == REV_TYPE_ENUM['MANY2ONE'] ||
-            expression.type == REV_TYPE_ENUM['MANY2MANY'])
-        " (click)="getValueOptionsFromApi(expression)" [element]="
+      <!-- (click)="getValueOptionsFromApi(expression)" -->
+      <app-magic-dropdown
+        (selectEmitter)="changeValue($event, expression, 'value')"
+        *ngIf="
+          isMagicMode &&
+          expression.valRepresentation == REV_VAL_REPRESENTATION['DROPDOWN'] &&
+          (expression.fType == REV_TYPE_ENUM['ONE2MANY'] ||
+            expression.fType == REV_TYPE_ENUM['MANY2ONE'] ||
+            expression.fType == REV_TYPE_ENUM['MANY2MANY'])
+        "
+        [element]="
           returnField(
             booleanElement,
             expression.value,
             expression.valueOptions,
-            expression.type,
-            expression
+            expression.fType,
+            expression,
+            expression.field,
+            expression.operator
           )
-        "></app-magic-dropdown> -->
+        "
+        (changeValueOptions)="updateValueOptions($event, expression)"
+      ></app-magic-dropdown>
       <app-dropdown
         (selectEmitter)="changeValue($event, expression, 'value')"
         *ngIf="
@@ -309,19 +342,28 @@
         (click)="getValueOptionsFromApi(expression)"
         [element]="
           returnField(
-            booleanElement,
+            relationalValueElement,
+            expression.value,
+            expression.valueOptions,
+            expression.fType,
+            expression,
+            expression.field,
+            expression.operator
+          )
+        "
+      ></app-dropdown>
+      <app-date-picker
+        [element]="
+          returnField(
+            valueElement,
             expression.value,
             expression.valueOptions,
             expression.fType,
             expression
           )
         "
-      ></app-dropdown>
-      <app-date-picker
-        [element]="
-          returnField(valueElement, expression.value, expression.valueOptions)
-        "
-        (emitOutput)="changeValue($event, expression, 'value')"
+        (valueChange)="changeValue($event, expression, 'value')"
+        [expression]="true"
         *ngIf="
           expression.valRepresentation ==
           REV_VAL_REPRESENTATION['DATE_TIME_PICKER']

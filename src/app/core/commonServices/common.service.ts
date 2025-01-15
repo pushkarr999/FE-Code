@@ -28,6 +28,7 @@ export class CommonService {
   visibleCrumb: BreadcrumbInterface[] = [];
   hiddenCrumb: BreadcrumbInterface[] = [];
   poppedItem: BreadcrumbInterface[] = [];
+  wholeBreadcrumb: BreadcrumbInterface[] = [];
   tabIndexes: { [key: string]: number } = {};
   deleteTableItems: string[] = [];
   fieldViewIds: string[] = [];
@@ -97,6 +98,7 @@ export class CommonService {
   private completeViewMap = new BehaviorSubject<any>('');
   private passwordError = new BehaviorSubject<any>('');
   private codeUpdateListener = new Subject<any>();
+  private gridInit = new Subject<any>();
   private filterMenuListener = new Subject<any>();
   private magicModeLoaderListener = new Subject<any>();
   private widgetDataSubscriptionListener = new Subject<any>();
@@ -117,6 +119,7 @@ export class CommonService {
   private widgetDataListener = new BehaviorSubject<any>(null);
   private groupbyPaginationListener = new Subject<any>();
   private resourceModalSearchListener = new Subject<any>();
+  private sessionInvalidSubscription = new Subject<any>();
 
   private breadcrumbListener = new Subject<BreadcrumbInterface[]>();
   private selectListener = new Subject<any | any>();
@@ -181,6 +184,7 @@ export class CommonService {
   private magicNavbarDataSubscription = new Subject<any>();
   private tableKeys: any;
   private limitAndSort!: { limit: number; sort: number };
+  private callViewMapList = new Subject<any>();
 
   otherViewMapsHashmap: any = {};
   magicModalData: any = '';
@@ -234,6 +238,14 @@ export class CommonService {
     console.log('$settings.developerModeSubscription');
     this.developerModeEnabled = event;
     this.developerModeSubscription.next(event);
+  }
+
+  getInvalidSessionSubscription() {
+    return this.sessionInvalidSubscription;
+  }
+  setInvalidSessionSubscription(event: boolean) {
+    console.log('$settings.InvalidSessionSubscription');
+    this.sessionInvalidSubscription.next(event);
   }
   getDeveloperMode() {
     return this.developerModeEnabled;
@@ -470,22 +482,43 @@ export class CommonService {
   }
 
   setUserCredentials(userCredentials: UserCredentials) {
+    let rememberMe = this.getRememberMe();
     this.userCredentials = userCredentials;
 
     const orgId = userCredentials.orgId;
     const userId = userCredentials.userId;
     const roleId = userCredentials.roleId;
     const emailId = userCredentials.emailId;
-    localStorage.setItem('userId', userId as string);
-    localStorage.setItem('orgId', orgId as string);
-    localStorage.setItem('roleId', roleId as string);
-    localStorage.setItem('emailId', emailId as string);
+    if (rememberMe) {
+      localStorage.setItem('userId', userId as string);
+      localStorage.setItem('orgId', orgId as string);
+      localStorage.setItem('roleId', roleId as string);
+      localStorage.setItem('emailId', emailId as string);
+    } else {
+      sessionStorage.setItem('userId', userId as string);
+      sessionStorage.setItem('orgId', orgId as string);
+      sessionStorage.setItem('roleId', roleId as string);
+      sessionStorage.setItem('emailId', emailId as string);
+    }
   }
   getUserCredentials() {
-    const orgId = localStorage.getItem('orgId') as string;
-    const userId = localStorage.getItem('userId') as string;
-    const roleId = localStorage.getItem('roleId') as string;
-    const emailId = localStorage.getItem('emailId') as string;
+    let rememberMe = this.getRememberMe();
+    let orgId;
+    let userId;
+    let roleId;
+    let emailId;
+    if (rememberMe) {
+      orgId = localStorage.getItem('orgId') as string;
+      userId = localStorage.getItem('userId') as string;
+      roleId = localStorage.getItem('roleId') as string;
+      emailId = localStorage.getItem('emailId') as string;
+    } else {
+      orgId = sessionStorage.getItem('orgId') as string;
+      userId = sessionStorage.getItem('userId') as string;
+      roleId = sessionStorage.getItem('roleId') as string;
+      emailId = sessionStorage.getItem('emailId') as string;
+    }
+
     this.userCredentials = {
       orgId,
       userId,
@@ -705,18 +738,33 @@ export class CommonService {
   }
 
   setRememberMe(rememberMe: boolean) {
+    console.log('$setting.rememberMe ', rememberMe);
     this.rememberMe = rememberMe;
-    localStorage.setItem('rememberMe', rememberMe as any);
+    if (rememberMe == true) {
+      localStorage.setItem('rememberMe', rememberMe as any);
+    } else {
+      sessionStorage.setItem('rememberMe', rememberMe as any);
+    }
   }
 
   getRememberMe() {
-    return this.rememberMe;
+    // return this.rememberMe;
+    let rememberMeInSessionStorage = sessionStorage.getItem('rememberMe');
+    let rememberMeInLocalStorage = localStorage.getItem('rememberMe');
+
+    let rememberMe = rememberMeInSessionStorage;
+    if (rememberMe) {
+      return rememberMe === 'true';
+    }
+    rememberMe = rememberMeInLocalStorage;
+    return rememberMe === 'true';
   }
   setToken(
     accessToken: string,
     refreshToken: string | null,
-    rememberMe: boolean | string,
+    // rememberMe: boolean | string,
   ) {
+    let rememberMe = this.getRememberMe();
     console.log('SetToken Log', structuredClone(rememberMe), refreshToken);
     if (accessToken != undefined || accessToken != null) {
       this.accessToken = accessToken;
@@ -725,33 +773,50 @@ export class CommonService {
       this.refreshToken = refreshToken;
     }
     console.log('$rememberMe ', structuredClone(rememberMe));
-    if (
-      rememberMe == 'true' ||
-      (typeof rememberMe == 'boolean' && rememberMe)
-    ) {
+    if (rememberMe) {
       console.log('$rememberMe is true');
       localStorage.setItem('accessToken', accessToken);
-      localStorage.setItem('rememberMe', rememberMe as any);
+      // localStorage.setItem('rememberMe', rememberMe as any);
       if (refreshToken) {
         localStorage.setItem('refreshToken', refreshToken as string);
       }
     } else {
-      localStorage.setItem('rememberMe', rememberMe as any);
+      // localStorage.setItem('rememberMe', rememberMe as any);
 
       sessionStorage.setItem('accessToken', accessToken);
       if (refreshToken) {
         sessionStorage.setItem('refreshToken', refreshToken as string);
       }
     }
-    localStorage.setItem('rememberMe', rememberMe as any);
+    // localStorage.setItem('rememberMe', rememberMe as any);
   }
+  checkUserSession() {
+    let sessionValid = true;
+    let rememberMeInSessionStorage = sessionStorage.getItem('rememberMe');
+    let rememberMeInLocalStorage = localStorage.getItem('rememberMe');
 
+    let orgIdInSessionStorage = sessionStorage.getItem('orgId');
+    let orgIdInLocalStorage = localStorage.getItem('orgId');
+
+    if (
+      rememberMeInLocalStorage &&
+      rememberMeInSessionStorage &&
+      rememberMeInLocalStorage != rememberMeInSessionStorage &&
+      orgIdInSessionStorage &&
+      orgIdInLocalStorage &&
+      orgIdInLocalStorage != orgIdInSessionStorage
+    ) {
+      sessionValid = false;
+    }
+    return sessionValid;
+  }
   getToken() {
-    const rememberMe = localStorage.getItem('rememberMe');
     // const rememberMe = localStorage.getItem('rememberMe');
+    const rememberMeData = this.getRememberMe();
+    const rememberMe = rememberMeData;
     let accessToken, refreshToken;
 
-    if (rememberMe == 'true') {
+    if (rememberMe) {
       accessToken = localStorage.getItem('accessToken');
       refreshToken = localStorage.getItem('refreshToken');
     } else {
@@ -857,6 +922,14 @@ export class CommonService {
     this.selectedElement = key;
   }
 
+  getGridInitialized() {
+    return this.gridInit.asObservable();
+  }
+
+  setGridInitialized(gridKey: any) {
+    this.gridInit.next(gridKey);
+  }
+
   getCodeUpdate() {
     return this.codeUpdateListener.asObservable();
   }
@@ -927,7 +1000,6 @@ export class CommonService {
     // if(breadcrumb.length > 1 && breadcrumb[0].name === 'toBeRemoved'){
     //     this.breadcrumb = breadcrumb.slice(1);
     // }
-
     this.breadcrumb = breadcrumb;
     this.visibleCrumb = this.breadcrumb;
     if (poppedItemArr) this.poppedItem = poppedItemArr;
@@ -936,13 +1008,38 @@ export class CommonService {
       this.visibleCrumb = someArray[0];
       this.hiddenCrumb = someArray[1];
     }
+    // this.wholeBreadcrumb = [...this.wholeBreadcrumb, ...this.breadcrumb, ...this.poppedItem]
+    for (let breadc of breadcrumb) {
+      const isExists = this.wholeBreadcrumb.find(
+        (wBreadC) =>
+          wBreadC.url === breadc.url &&
+          wBreadC.params.collectionId === breadc.params.collectionId,
+      );
+      if (!isExists) {
+        this.wholeBreadcrumb.push(breadc);
+      }
+    }
+
+    for (let poppedI of this.poppedItem) {
+      const isExists = this.wholeBreadcrumb.find(
+        (wBreadC) =>
+          wBreadC.url === poppedI.url &&
+          wBreadC.params.collectionId === poppedI.params.collectionId,
+      );
+      if (!isExists) {
+        this.wholeBreadcrumb.push(poppedI);
+      }
+    }
 
     try {
       if (this.breadcrumb.length > 0) {
-        localStorage.setItem('lastBreadcrumb', JSON.stringify(this.breadcrumb));
+        sessionStorage.setItem(
+          'lastBreadcrumb',
+          JSON.stringify(this.breadcrumb),
+        );
       }
       // if (this.poppedItem.length > 0) { //wrong logic
-      localStorage.setItem('poppedItem', JSON.stringify(this.poppedItem));
+      sessionStorage.setItem('poppedItem', JSON.stringify(this.poppedItem));
     } catch (error) {}
 
     // const str = localStorage.getItem('lastElement');
@@ -1207,5 +1304,13 @@ export class CommonService {
   }
   getUrl() {
     return { view: this.currentView, queryParams: this.queryParams };
+  }
+
+  setCallViewMapList() {
+    this.callViewMapList.next('');
+  }
+
+  getCallViewMapList() {
+    this.callViewMapList.asObservable();
   }
 }

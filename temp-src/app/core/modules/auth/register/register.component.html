@@ -1,0 +1,21 @@
+<div class="registerContainer">
+  <ng-container *ngIf="!isLoading">
+    <app-auth-textbox
+      *ngFor="let item of registerElements"
+      [element]="item"
+      (fieldStatus)="setInvalid($event, item)"
+    ></app-auth-textbox>
+  </ng-container>
+
+  <mat-icon
+    [svgIcon]="'eazyCube'"
+    class="loaderIcon"
+    *ngIf="isLoading"
+  ></mat-icon>
+  <app-auth-button
+    *ngIf="!isLoading"
+    [isLoading]="isLoading"
+    [element]="{ name: 'Continue', canEdit: true }"
+    (click)="registerUser()"
+  ></app-auth-button>
+</div>

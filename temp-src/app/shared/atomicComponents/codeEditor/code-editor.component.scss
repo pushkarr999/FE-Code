@@ -1,0 +1,22 @@
+.app-ace-editor {
+  // border: 2px solid #f8f9fa;
+  // box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.15);
+  font-family: monospace !important;
+  border-radius: 4px;
+}
+.editor-container {
+  display: inline-block;
+  margin: 1.5rem;
+}
+
+.editor-container {
+  ::ng-deep .ace_editor * {
+    font-family: monospace;
+  }
+}
+.ace_editor div {
+  font: inherit !important;
+}
+::ng-deep .ace_scrollbar-v {
+  margin-right: 4px !important;
+}

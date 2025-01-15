@@ -58,6 +58,8 @@ import {
   mapViewMaps,
   applyAffectedv2,
   getKeysFromObject,
+  returnAPIStatus,
+  compareUrlAndObject,
 } from 'src/app/utilities/helpers';
 import FieldInterface from 'src/app/utilities/interfaces/field.interface';
 import ViewMapInterface, {
@@ -67,6 +69,7 @@ import ViewMapInterface, {
 import { Socket } from 'socket.io-client';
 import { UNAUTHORIZED } from 'src/app/utilities/constants/statusCode';
 import { ChangePasswordModalComponent } from 'src/app/shared/atomicComponents/change-password-modal/change-password-modal.component';
+import BreadcrumbInterface from 'src/app/utilities/interfaces/breadcrumb.interface';
 
 @Component({
   selector: 'app-detail-view',
@@ -217,6 +220,8 @@ export class DetailViewComponent implements OnInit, OnDestroy {
   developerModeSubscription!: Subscription;
   typeId: string = '';
   viewMapRecordSubscription!: Subscription;
+  nameField: FieldInterface | null = null;
+  breadcrumb!: BreadcrumbInterface[];
 
   sendMsg() {
     this.socketService.sendMessage(
@@ -1535,48 +1540,61 @@ export class DetailViewComponent implements OnInit, OnDestroy {
     /**
      * While adding record or resource we are adding title and hiding fetch button
      */
-    if (this.resourceId === 'addRecord' || this.resourceId === 'addResource') {
-      Object.keys(this.genericGridsterPolicy['header']).forEach((gheader) => {
-        if (
-          this.genericGridsterPolicy['header'][gheader] &&
-          this.genericGridsterPolicy['header'][gheader].key === 'name'
-        ) {
-          if (this.resourceId === 'addRecord') {
-            this.genericGridsterPolicy['header'][gheader].fValue = 'Add Record';
-            this.genericGridsterPolicy['header'][gheader]['1240'].fValue =
-              'Add Record';
-          } else {
-            const selectTypeElement =
-              this.commonService.getselectElementForAddResource();
-            if (this.genericGridsterPolicy['header'][gheader]) {
-              this.genericGridsterPolicy['header'][gheader].fValue =
-                `Add ${selectTypeElement?.name}`;
-            }
-
-            if (this.genericGridsterPolicy['header'][gheader]['1240']) {
-              this.genericGridsterPolicy['header'][gheader]['1240'].fValue =
-                `Add ${selectTypeElement?.name}`;
-            }
-          }
-        } else if (
-          this.genericGridsterPolicy['header'][gheader] &&
-          this.genericGridsterPolicy['header'][gheader].key === 'fetch' &&
-          (this.resourceId === 'addRecord' || this.resourceId === 'addResource')
-        ) {
-          if (this.genericGridsterPolicy['header'][gheader]['1240']) {
-            this.genericGridsterPolicy['header'][gheader][
-              '1240'
-            ].visible.isVisible = false;
-            this.genericGridsterPolicy['header'][gheader]['1240'].isVisible =
-              false;
-          }
+    // if (this.resourceId === 'addRecord' || this.resourceId === 'addResource') {
+    Object.keys(this.genericGridsterPolicy['header']).forEach((gheader) => {
+      if (
+        this.genericGridsterPolicy['header'][gheader] &&
+        this.genericGridsterPolicy['header'][gheader].key === 'name'
+      ) {
+        if (this.resourceId === 'addRecord') {
+          this.genericGridsterPolicy['header'][gheader].fValue = 'Add Record';
+          this.genericGridsterPolicy['header'][gheader]['1240'].fValue =
+            'Add Record';
+        } else if (this.resourceId === 'addResource') {
+          const selectTypeElement =
+            this.commonService.getselectElementForAddResource();
           if (this.genericGridsterPolicy['header'][gheader]) {
-            this.genericGridsterPolicy['header'][gheader].visible.isVisible =
-              false;
-            this.genericGridsterPolicy['header'][gheader].isVisible = false;
+            this.genericGridsterPolicy['header'][gheader].fValue =
+              `Add ${selectTypeElement?.name}`;
+          }
+
+          if (this.genericGridsterPolicy['header'][gheader]['1240']) {
+            this.genericGridsterPolicy['header'][gheader]['1240'].fValue =
+              `Add ${selectTypeElement?.name}`;
           }
         }
-      });
+        this.nameField = this.genericGridsterPolicy['header'][gheader];
+      } else if (
+        this.genericGridsterPolicy['header'][gheader] &&
+        this.genericGridsterPolicy['header'][gheader].key === 'fetch' &&
+        (this.resourceId === 'addRecord' || this.resourceId === 'addResource')
+      ) {
+        if (this.genericGridsterPolicy['header'][gheader]['1240']) {
+          this.genericGridsterPolicy['header'][gheader][
+            '1240'
+          ].visible.isVisible = false;
+          this.genericGridsterPolicy['header'][gheader]['1240'].isVisible =
+            false;
+        }
+        if (this.genericGridsterPolicy['header'][gheader]) {
+          this.genericGridsterPolicy['header'][gheader].visible.isVisible =
+            false;
+          this.genericGridsterPolicy['header'][gheader].isVisible = false;
+        }
+      }
+    });
+    // }
+
+    console.log('Detail component.ts nameField ', this.nameField);
+    if (this.nameField != null) {
+      this.setBreadCrumb(
+        { name: this.nameField.fValue },
+        this.route.url.slice(
+          this.route.url.indexOf('/') + 1,
+          this.route.url.indexOf('?'),
+        ),
+        this.activatedRoute.snapshot.queryParams,
+      );
     }
 
     this.genericGridsterPolicy['body'] = structuredClone(
@@ -1673,29 +1691,41 @@ export class DetailViewComponent implements OnInit, OnDestroy {
           this.isBodyLoading = true;
           this.backendService.write(updateData).subscribe(
             (result: any) => {
-              let error = false;
-              this.isBodyLoading = false;
-              result.data.forEach((d: any) => {
-                if (d.status === UNAUTHORIZED) {
-                  error = true;
-                  this.snackBar.openFromComponent(
-                    ToasterComponent,
-                    showAPIStatus([], d.message, 'write'),
-                  );
-                }
-              });
-
-              if (!error) {
-                this.commonService.resetGlobalFormValue();
-                const qParams = this.activatedRoute.snapshot.queryParams;
-                this.route.navigate(['/list'], {
-                  queryParams: {
-                    collection: qParams['collection'],
-                    collectionId: qParams['collectionId'],
-                    tabId: qParams['tabId'],
-                    // key: qParams['key'],
-                  },
+              let apiResponse = returnAPIStatus(result.data);
+              if (apiResponse.success) {
+                let error = false;
+                this.isBodyLoading = false;
+                result.data.forEach((d: any) => {
+                  if (!API_SUCCESS.includes(d.status)) {
+                    error = true;
+                    this.snackBar.openFromComponent(
+                      ToasterComponent,
+                      showAPIStatus([], d.message, 'write'),
+                    );
+                  }
                 });
+                if (!error) {
+                  this.commonService.resetGlobalFormValue();
+                  const qParams = this.activatedRoute.snapshot.queryParams;
+                  this.route.navigate(['/list'], {
+                    queryParams: {
+                      collection: qParams['collection'],
+                      collectionId: qParams['collectionId'],
+                      tabId: qParams['tabId'],
+                      // key: qParams['key'],
+                    },
+                  });
+                }
+              } else {
+                this.isBodyLoading = false;
+                this.snackBar.openFromComponent(
+                  ToasterComponent,
+                  showAPIStatus(
+                    [],
+                    result.data[apiResponse.failedIndex || 0].message,
+                    'write',
+                  ),
+                );
               }
             },
             (error) => {
@@ -1780,26 +1810,55 @@ export class DetailViewComponent implements OnInit, OnDestroy {
           this.isBodyLoading = true;
           this.backendService.write(updateData).subscribe(
             (result: any) => {
-              let error = false;
-              this.isBodyLoading = false;
-              result.data.forEach((d: any) => {
-                if (!API_SUCCESS.includes(d.status)) {
-                  error = true;
+              let apiResponse = returnAPIStatus(result.data);
+              if (apiResponse.success) {
+                let error = false;
+                this.isBodyLoading = false;
+                result.data.forEach((d: any) => {
+                  if (!API_SUCCESS.includes(d.status)) {
+                    error = true;
+                    this.snackBar.openFromComponent(
+                      ToasterComponent,
+                      showAPIStatus([], d.message, 'write'),
+                    );
+                  }
+                });
+                if (!error) {
+                  const qParams = this.activatedRoute.snapshot.queryParams;
+                  this.route.navigate(['/list'], {
+                    queryParams: {
+                      collection: qParams['collection'],
+                      collectionId: qParams['collectionId'],
+                      tabId: qParams['tabId'],
+                    },
+                  });
+                  if (!error) {
+                    const qParams = this.activatedRoute.snapshot.queryParams;
+                    this.route.navigate(['/list'], {
+                      queryParams: {
+                        collection: qParams['collection'],
+                        collectionId: qParams['collectionId'],
+                        tabId: qParams['tabId'],
+                      },
+                    });
+                  }
+                } else {
+                  this.isBodyLoading = false;
                   this.snackBar.openFromComponent(
                     ToasterComponent,
-                    showAPIStatus([], d.message, 'write'),
+                    showAPIStatus([], result.data[0].message, 'write'),
                   );
                 }
-              });
-              if (!error) {
-                const qParams = this.activatedRoute.snapshot.queryParams;
-                this.route.navigate(['/list'], {
-                  queryParams: {
-                    collection: qParams['collection'],
-                    collectionId: qParams['collectionId'],
-                    tabId: qParams['tabId'],
-                  },
-                });
+              } else {
+                this.isBodyLoading = false;
+                this.snackBar.openFromComponent(
+                  ToasterComponent,
+                  showAPIStatus(
+                    [],
+                    result.data[apiResponse.failedIndex || 0].message,
+                    'write',
+                  ),
+                );
               }
             },
             (error) => {
@@ -2006,20 +2065,31 @@ export class DetailViewComponent implements OnInit, OnDestroy {
       this.isBodyLoading = true;
       this.backendService.updateAPI(updateData).subscribe(
         (result: any) => {
-          // console.log('UPDATE API RESULTS ', result);
-          const updatedData = flattenObj(result.data[0].data);
-          this.data = { ...this.data, ...updatedData };
-          this.genericdata = { ...this.genericdata, ...updatedData };
-          if (this.viewMap) {
-            this.makePolicy(); //!Need to check
+          let apiResponse = returnAPIStatus(result.data);
+          if (apiResponse.success) {
+            // console.log('UPDATE API RESULTS ', result);
+            const updatedData = flattenObj(result.data[0].data);
+            this.data = { ...this.data, ...updatedData };
+            this.genericdata = { ...this.genericdata, ...updatedData };
+            if (this.viewMap) {
+              this.makePolicy(); //!Need to check
+            }
+            this.makeGenericPolicy();
+            this.commonService.resetGlobalFormValue();
+            this.isBodyLoading = false;
+            this.snackBar.openFromComponent(
+              ToasterComponent,
+              showAPIStatus(result.data, result.message),
+            );
+          } else {
+            this.snackBar.openFromComponent(
+              ToasterComponent,
+              showAPIStatus(
+                [],
+                result.data[apiResponse.failedIndex || 0].message,
+              ),
+            );
           }
-          this.makeGenericPolicy();
-          this.commonService.resetGlobalFormValue();
-          this.isBodyLoading = false;
-          this.snackBar.openFromComponent(
-            ToasterComponent,
-            showAPIStatus(result.data, result.message),
-          );
         },
         (error) => {
           console.log('!! error from updateAPI');
@@ -2165,12 +2235,23 @@ export class DetailViewComponent implements OnInit, OnDestroy {
         // update viewMap
         this.backendService.updateAPI(viewMapToBeUpdated).subscribe(
           (result) => {
-            this.updateResource(
-              policy,
-              updatedViewMap,
-              presentInCommon,
-              presentInType,
-            );
+            let apiResponse = returnAPIStatus(result.data);
+            if (apiResponse.success) {
+              this.updateResource(
+                policy,
+                updatedViewMap,
+                presentInCommon,
+                presentInType,
+              );
+            } else {
+              this.snackBar.openFromComponent(
+                ToasterComponent,
+                showAPIStatus(
+                  [],
+                  result.data[apiResponse.failedIndex || 0].message,
+                ),
+              );
+            }
           },
           (error: any) => {},
         );
@@ -2223,8 +2304,19 @@ export class DetailViewComponent implements OnInit, OnDestroy {
     }
     this.backendService.updateAPI(updateData).subscribe(
       (result) => {
+        let apiResponse = returnAPIStatus(result.data);
+        if (apiResponse.success) {
+          this.isBodyLoading = false;
+        } else {
+          this.snackBar.openFromComponent(
+            ToasterComponent,
+            showAPIStatus(
+              [],
+              result.data[apiResponse.failedIndex || 0].message,
+            ),
+          );
+        }
         // this.mockGetViewMap();
-        this.isBodyLoading = false;
       },
       (error) => {},
     );
@@ -2460,5 +2552,63 @@ export class DetailViewComponent implements OnInit, OnDestroy {
     let length = childKeys.length;
 
     return length > 0;
+  }
+
+  setBreadCrumb(
+    element: any,
+    url: any,
+    queryParams: any,
+    popped?: BreadcrumbInterface[],
+  ) {
+    const crumb = { name: element.name, url: url, params: queryParams };
+
+    this.breadcrumb = this.commonService.breadcrumb;
+    console.log(
+      'Main component.ts common setBreadCrumb ',
+      this.breadcrumb,
+      ' crumb ',
+      crumb,
+    );
+    if (
+      compareUrlAndObject(
+        this.route.url,
+        this.breadcrumb[this.breadcrumb.length - 2],
+      )
+    ) {
+      console.log('Detail component common if condition');
+      popped = JSON.parse(sessionStorage.getItem('poppedItem') as string) || [];
+      popped?.push(this.breadcrumb[this.breadcrumb.length - 1]);
+      this.breadcrumb = this.breadcrumb.splice(0, this.breadcrumb.length - 1);
+    } else {
+      const lastCrumb = this.breadcrumb[this.breadcrumb.length - 1];
+      const secondLastCrumb = this.breadcrumb[this.breadcrumb.length - 2];
+      // let poppedItems : BreadcrumbInterface [] = []
+      console.log('Detail component else common is here', lastCrumb);
+      // crumb.url != lastCrumb.url ||
+      if (
+        !this.breadcrumb.length ||
+        (lastCrumb &&
+          crumb &&
+          lastCrumb.params.collectionId != crumb.params.collectionId) ||
+        lastCrumb.params.tabId != crumb.params.tabId ||
+        (secondLastCrumb &&
+          secondLastCrumb.url == 'graphical' &&
+          crumb.url == lastCrumb.url)
+      ) {
+        console.log('Detail component.ts common else inside if stasified');
+        if (
+          (secondLastCrumb &&
+            secondLastCrumb.url == 'graphical' &&
+            crumb.url == lastCrumb.url) ||
+          (lastCrumb.params.collectionId != crumb.params.collectionId &&
+            lastCrumb.params.tabId != crumb.params.tabId)
+        ) {
+          this.breadcrumb.pop();
+        }
+        console.log('Detail component.ts common breadcrumb ', this.breadcrumb);
+        this.breadcrumb.push(crumb);
+      }
+    }
+    this.commonService.setBreadcrumb(this.breadcrumb, popped);
   }
 }

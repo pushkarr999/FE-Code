@@ -28,52 +28,52 @@ export class RegisterComponent {
       pattern: EMAIL_PATTERN,
       error: 'Invalid Email Format',
       status: '',
+      autoComplete: false,
     },
     {
       name: 'User Name',
       placeholder: 'Enter User Name',
       fValue: '',
-
       key: 'name',
-
       canEdit: true,
       pattern: NAME_PATTERN,
       error: 'Invalid User Name',
       status: '',
+      autoComplete: false,
     },
     {
       name: 'Company Name',
       placeholder: 'Enter Company Name',
       fValue: '',
       key: 'orgName',
-
       canEdit: true,
       pattern: ORG_PATTERN,
       error: 'Invalid Company Name',
       status: '',
+      autoComplete: false,
     },
     {
-      name: 'Phone Number:',
+      name: 'Phone Number',
       placeholder: 'Enter Phone number',
       fValue: '',
       key: 'mobNum',
-
       canEdit: true,
       pattern: MOBILE_NUM_PATTERN,
       error: 'Invalid Phone Number',
       status: '',
+      autoComplete: false,
     },
     {
-      name: 'Password:',
+      name: 'Password',
       placeholder: 'Enter Password',
       fValue: '',
       key: 'password',
-
       canEdit: true,
       pattern: PASSWORD_PATTERN,
       type: 'password',
       error: 'Invalid Password',
       status: '',
+      autoComplete: false,
     },
   ];
   authData!: any;

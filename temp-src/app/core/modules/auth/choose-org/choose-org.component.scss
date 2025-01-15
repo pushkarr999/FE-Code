@@ -1,0 +1,23 @@
+.chooseOrgContainer {
+  display: flex;
+  align-items: center;
+  // justify-content: center;
+  padding: 1%;
+  padding-top: 4rem;
+  flex-direction: column;
+  .title {
+    font-family: Poppins;
+    font-size: 24px;
+    font-weight: 600;
+    line-height: 36px;
+    text-align: left;
+
+    margin-bottom: 3.5rem;
+  }
+  .searchField {
+    width: 100%;
+  }
+  .orgCards {
+    width: 100%;
+  }
+}

@@ -51,7 +51,7 @@
       >:</span
     ></label
   >
-  <mat-form-field class="textBox small" appearance="outline">
+  <mat-form-field class="textBox small" appearance="outline" autocomplete="off">
     <input
       (change)="valueChanges($event)"
       matInput
@@ -59,6 +59,12 @@
       [type]="hide ? 'password' : 'text'"
       [placeholder]="element.placeholder || 'placeholder'"
       [(ngModel)]="element.fValue"
+      [attr.autocomplete]="
+        (element?.autoComplete != null || element?.autoComplete != undefined) &&
+        element.autoComplete == false
+          ? 'new-password'
+          : null
+      "
     />
     <mat-icon
       class="passwordVisibility"

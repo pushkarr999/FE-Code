@@ -1,0 +1,38 @@
+<div class="graphicalViewComponent">
+  <div class="headerListView" *ngIf="!isHeaderLoading && !isMagicModeEnabled">
+    <app-breadcrumb style="display: block"></app-breadcrumb>
+    <!-- <app-loader style="margin: 50%" *ngIf="isLoading"></app-loader> -->
+    <app-ui-builder
+      style="height: 97px; display: block"
+      class="header"
+      [bgColor]="'#fff'"
+      *ngIf="dashBoardViewMap && dashBoardViewMap.view"
+      [gridsterPolicy]="dashBoardViewMap.view['header']"
+      [unitOptions]="gridOptions"
+      [gridKey]="'canvasHeader'"
+      [totalColumns]="12"
+    ></app-ui-builder>
+  </div>
+
+  <div
+    class="bodyListView"
+    *ngIf="widgetCardFields?.length != 0 && !isBodyLoading"
+  >
+    <app-ui-builder
+      [bgColor]="'#fff'"
+      *ngIf="dashBoardViewMap && dashBoardViewMap.view"
+      [gridsterPolicy]="dashBoardViewMap.view['body']"
+      [unitOptions]="gridOptions"
+      [gridKey]="'canvasBody'"
+      [totalColumns]="1"
+    ></app-ui-builder>
+  </div>
+  <mat-icon
+    *ngIf="(widgetCardFields?.length == 0 && !isBodyLoading) || isEmpty"
+    [svgIcon]="'noData'"
+    class="emptyPage"
+  ></mat-icon>
+  <div *ngIf="isHeaderLoading || isBodyLoading" class="overlayContainer">
+    <div class="overlayLoader"></div>
+  </div>
+</div>

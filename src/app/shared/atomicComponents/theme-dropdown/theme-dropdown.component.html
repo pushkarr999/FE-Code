@@ -49,6 +49,7 @@
         padding-right: 4px;
         font-family: inherit;
         color: inherit;
+        cursor: default;
         font-size: inherit;
       "
     >
@@ -88,6 +89,7 @@
     "
     appearance="outline"
     class="dropDownInputField themeDropdown"
+    [ngStyle]="{ cursor: element.canEdit ? 'pointer' : 'not-allowed' }"
     [ngClass]="{
       maxWidth:
         element &&

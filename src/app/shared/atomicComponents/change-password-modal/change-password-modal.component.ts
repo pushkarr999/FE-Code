@@ -6,6 +6,10 @@ import { ToasterComponent } from '../toaster/toaster.component';
 import { showAPIStatus } from 'src/app/utilities/helpers';
 import { Router } from '@angular/router';
 import { MatSnackBar } from '@angular/material/snack-bar';
+import {
+  BAD_REQUEST,
+  UNAUTHORIZED,
+} from 'src/app/utilities/constants/statusCode';
 
 @Component({
   selector: 'app-change-password-modal',
@@ -28,37 +32,102 @@ export class ChangePasswordModalComponent {
       isNewPassProper,
     );
     if (!isNewPassProper) {
+      this.snackBar.openFromComponent(ToasterComponent, {
+        duration: 5000,
+        horizontalPosition: 'start',
+        verticalPosition: 'bottom',
+        data: {
+          isError: true,
+          title: `Password doesn't satisfy these conditions`,
+          message: `• Minimum 6 and Maximum 12 Characters \n
+             • Contains 1 uppercase and 1 lowercase letter\n
+             • Contains 1 number \n
+             • Contains 1 special character`,
+          textElipsis: false,
+          element: {
+            theme: {
+              'white-space': 'pre-line',
+              width: '20rem !important',
+              'line-height': '8px',
+              'padding-top': '0.5rem',
+            },
+          },
+        },
+      });
+      return;
+    } else if (
+      isNewPassProper &&
+      this.currentPasswordElement.fValue == this.newPasswordElement.fValue
+    ) {
       this.snackBar.openFromComponent(
         ToasterComponent,
         showAPIStatus(
           [],
-          `Password should be at least 8 characters long \nContain at least one uppercase letter \nOne lowercase letter \nOne number \nOne special character.`,
-          'error',
+          'Please enter password that is not matching with the current password',
         ),
       );
       return;
     } else if (isNewPassProper && this.currentPasswordElement.fValue != '') {
+      const userCredentials = this.commonService.getUserCredentials();
+
       const data = {
-        email: this.commonService.getUserCredentials().emailId,
-        currentPassword: this.currentPasswordElement.fValue,
-        newPassword: this.newPasswordElement.fValue,
+        orgs_id: userCredentials.orgId,
+        users_id: userCredentials.userId,
+        roles_id: userCredentials.roleId,
+        oldPass: this.currentPasswordElement.fValue,
+        newPass: this.newPasswordElement.fValue,
       };
       //Waiting for API payload and endpoint
-      this.snackBar.openFromComponent(
-        ToasterComponent,
-        showAPIStatus(
-          [
-            {
-              isSuccess: true,
-            },
-          ],
-          'Waiting for API payload and endpoint',
-        ),
+
+      console.log('api input', data);
+
+      // this.isLoading = true;
+      this.backendService.changePassword(data).subscribe(
+        (result) => {
+          console.log('resultsuccess', result);
+          // this.isLoading = false;
+          // this.commonService.resetAuthDetail();
+          this.snackBar.openFromComponent(
+            ToasterComponent,
+            showAPIStatus(
+              result.data || [{ isSuccess: true }],
+              result.body.message,
+              'changePassword',
+            ),
+          );
+          this.dialogRef.close();
+          localStorage.clear();
+          sessionStorage.clear();
+          this.router.navigate(['/login']);
+        },
+        (error) => {
+          console.log('error', error);
+          // this.isLoading = false;
+          // if (
+          //   error.status == UNAUTHORIZED &&
+          //   error.statusText == 'Unauthorized'
+          // ) {
+          //   // this.setError.next(error);
+          //   // this.commonService.setPassError(error);
+          // }
+          this.snackBar.openFromComponent(
+            ToasterComponent,
+            showAPIStatus([], error.error.message, 'changePassword'),
+          );
+        },
       );
-      this.dialogRef.close();
-      localStorage.clear();
-      sessionStorage.clear();
-      this.router.navigate(['/login']);
+
+      // this.snackBar.openFromComponent(
+      //   ToasterComponent,
+      //   showAPIStatus(
+      //     [
+      //       {
+      //         isSuccess: true,
+      //       },
+      //     ],
+      //     'Waiting for API payload and endpoint',
+      //   ),
+      // );
     } else if (this.currentPasswordElement.fValue == '') {
       this.snackBar.openFromComponent(
         ToasterComponent,

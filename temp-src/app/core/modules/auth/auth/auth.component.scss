@@ -1,0 +1,99 @@
+.authContainer {
+  // width: 100vw;
+  height: 100vh;
+  display: flex;
+
+  background: linear-gradient(144deg, #326ee9 10.57%, #30d5c8 83.95%);
+  .bannerContainer {
+    // width: 75%;
+    .bannerImg {
+      width: 100%;
+      aspect-ratio: 16/9;
+      height: 99dvh;
+    }
+  }
+  .authCard {
+    // min-width: 500px;
+    background-color: white;
+    position: relative;
+
+    border-radius: 16px 0px 0px 16px;
+
+    .authBackArrow {
+      cursor: pointer;
+      margin: 1.5rem 0rem 1.5rem 1.5rem;
+    }
+
+    .backSpace {
+      height: 4.5rem;
+    }
+    .EazyIoTLogo {
+      display: flex;
+      justify-content: center;
+      width: 100%;
+      // padding-top: 10%;
+      margin-bottom: 2.5rem;
+    }
+  }
+}
+
+@media screen and (max-width: 600px) {
+  .authContainer {
+    .bannerContainer {
+      display: none;
+      width: 0% !important;
+      .bannerImg {
+        display: none;
+        width: 0% !important;
+      }
+    }
+    .authCard {
+      border-radius: 0;
+      width: 100% !important;
+    }
+  }
+}
+@media screen and (min-width: 601px) and (max-width: 900px) {
+  .authContainer {
+    .bannerContainer {
+      // display: none;
+      width: 40%;
+    }
+    .authCard {
+      width: 60%;
+    }
+  }
+}
+@media screen and (min-width: 901px) and (max-width: 1240px) {
+  .authContainer {
+    .bannerContainer {
+      // display: none;
+      width: 60%;
+    }
+    .authCard {
+      width: 40%;
+    }
+  }
+}
+@media screen and (min-width: 1241px) and (max-width: 1440px) {
+  .authContainer {
+    .bannerContainer {
+      // display: none;
+      width: 75%;
+    }
+    .authCard {
+      width: 25%;
+    }
+  }
+}
+@media screen and (min-width: 1440px) {
+  .authContainer {
+    .bannerContainer {
+      // display: none;
+      width: 75%;
+    }
+    .authCard {
+      width: 25%;
+    }
+  }
+}

@@ -1,0 +1,74 @@
+.cursorClass {
+  cursor: pointer;
+}
+
+.heightClass {
+  height: 200px;
+  display: block;
+}
+
+.hoverIcon {
+  // background: red;
+  position: relative;
+  height: 24px;
+  width: 24px;
+  z-index: 1;
+  :hover {
+    background-color: rgba(0, 0, 0, 0.12);
+    border-radius: 6px;
+  }
+  :active {
+    background-color: rgba(0, 0, 0, 0.24);
+    border-radius: 6px;
+  }
+}
+.hoverIcon::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: -1; /* Place it behind the content */
+}
+
+.hoverIcon:hover::before {
+  // background-color: #f8f9fa;
+  border-radius: 4px;
+  transform: translate(0px, 8px);
+}
+.hoverIcon:active:before {
+  // background-color: #e9ecef;
+  border-radius: 4px;
+  transform: translate(0px, 8px);
+}
+
+//this is for mat menu
+::ng-deep .mat-mdc-menu-content {
+  padding: 0 !important;
+  box-shadow: none;
+}
+
+::ng-deep .mat-elevation-z8,
+.mat-mdc-elevation-specific.mat-elevation-z8 {
+  box-shadow: 0px 0px 4px 0px #00000040 !important;
+}
+
+.strokeColor {
+  ::ng-deep svg {
+    path {
+      color: #326ee9 !important;
+      stroke: #326ee9 !important;
+      transform-origin: center;
+      transform: rotate(180deg);
+    }
+  }
+}
+
+.margin-left-12px {
+  margin-left: 12px !important;
+}
+
+.margin-left-32px {
+  margin-left: 32px !important;
+}

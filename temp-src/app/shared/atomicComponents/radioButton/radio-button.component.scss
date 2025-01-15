@@ -1,0 +1,230 @@
+.disabledRadio {
+  cursor: not-allowed;
+}
+.radioContainer {
+  display: flex;
+  min-width: 26.5ch;
+  // max-width: 26.5ch;
+  // justify-content: space-between;
+  align-items: start;
+  font-family: Poppins;
+  color: #6c757d;
+  font-size: 0.75rem;
+
+  .Label {
+    // position: fixed;
+    font-size: inherit;
+    color: inherit;
+    font-family: inherit;
+    margin-right: 4px;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    overflow: hidden;
+    max-width: 158px;
+    font-family: inherit;
+    color: inherit;
+    font-size: inherit;
+  }
+
+  .optionInput {
+    margin: 0px;
+    height: 1.25rem;
+    width: 1.25rem;
+  }
+  .optionLabel {
+    padding-inline: 1.25rem;
+  }
+
+  .options {
+    display: flex;
+    flex-direction: column;
+    ::ng-deep .mdc-form-field > label {
+      cursor: pointer;
+      color: #6c757d;
+      font-weight: 400;
+      font-family: poppins;
+      font-size: 12px !important;
+      height: 38px;
+      padding-top: 2px;
+      max-width: 23ch;
+      white-space: nowrap;
+      text-overflow: ellipsis;
+      overflow: hidden;
+    }
+  }
+
+  // default
+  ::ng-deep .mdc-form-field .mdc-radio__outer-circle {
+    border-color: #adb5bd !important;
+  }
+
+  // hover
+  ::ng-deep .mdc-form-field:hover:not(.disabled) .mdc-radio__background {
+    background-color: #f8f9fa !important;
+    border-radius: 50%;
+  }
+  ::ng-deep .mdc-form-field:hover:not(.disabled) .mdc-radio__outer-circle {
+    border-color: #adb5bd !important;
+  }
+
+  //disabled removing hover
+  ::ng-deep .disable-hover .mdc-form-field:hover .mdc-radio__background {
+    background-color: initial !important;
+  }
+  ::ng-deep .disable-hover .mdc-form-field:hover .mdc-radio__outer-circle {
+    border-color: initial;
+  }
+  ::ng-deep
+    .disable-hover
+    .mdc-form-field:active:not(.disabled)
+    .mdc-radio__background {
+    background-color: transparent !important;
+    border-radius: 50%;
+  }
+
+  // click
+  ::ng-deep .mdc-form-field:active:not(.disabled) .mdc-radio__background {
+    background-color: #e9ecef !important;
+    border-radius: 50%;
+  }
+
+  // default-disabled
+  ::ng-deep
+    .mat-mdc-radio-button
+    .mdc-radio
+    .mdc-radio__native-control:disabled:not(:checked)
+    + .mdc-radio__background
+    .mdc-radio__outer-circle {
+    border-color: #dee2e6 !important;
+    opacity: 100%;
+  }
+
+  ::ng-deep
+    .mat-mdc-radio-button
+    .mdc-radio
+    .mdc-radio__native-control:disabled:not(:checked)
+    + .mdc-radio__background
+    .mdc-radio__inner-circle {
+    border-color: #ffffff !important;
+    opacity: 100%;
+  }
+
+  // selected-disabled
+  ::ng-deep
+    .mat-mdc-radio-button
+    .mdc-radio
+    .mdc-radio__native-control:disabled:checked
+    + .mdc-radio__background
+    .mdc-radio__outer-circle {
+    border-color: #86a5e5 !important;
+    opacity: 100%;
+  }
+
+  ::ng-deep
+    .mat-mdc-radio-button
+    .mdc-radio
+    .mdc-radio__native-control:disabled:checked
+    + .mdc-radio__background
+    .mdc-radio__inner-circle {
+    border-color: #86a5e5 !important;
+    opacity: 100%;
+  }
+
+  // selected
+  ::ng-deep
+    .mat-mdc-radio-button
+    .mdc-radio
+    .mdc-radio__native-control:enabled:checked
+    + .mdc-radio__background
+    .mdc-radio__outer-circle {
+    border-color: #326ee9 !important;
+  }
+
+  ::ng-deep
+    .mat-mdc-radio-button
+    .mdc-radio
+    .mdc-radio__native-control:enabled:checked
+    + .mdc-radio__background
+    .mdc-radio__inner-circle {
+    border-color: #326ee9 !important;
+  }
+
+  ::ng-deep .mat-mdc-radio-button.mat-accent {
+    --mat-radio-checked-ripple-color: transparent !important;
+    --mat-radio-ripple-color: transparent;
+  }
+
+  //>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
+}
+.labelAndIcon {
+  display: flex;
+  min-width: 185px;
+  font-family: inherit;
+  color: inherit;
+  font-size: inherit;
+}
+.unitOption {
+  ::ng-deep .mdc-form-field > label {
+    // padding-bottom: 20px !important;
+    padding-left: 0px !important;
+  }
+  ::ng-deep .mdc-radio {
+    padding: 4px 10px 16px 16px !important;
+  }
+  ::ng-deep .mat-mdc-radio-touch-target {
+    position: absolute !important;
+    top: 16px !important;
+    height: 16px !important;
+    left: 50% !important;
+    width: 16px !important;
+    transform: translate(-50%, -50%);
+  }
+  ::ng-deep .mat-mdc-radio-button .mdc-radio .mdc-radio__native-control {
+    top: 50% !important;
+    right: 0px;
+    left: 50%;
+    width: 16px;
+    height: 16px;
+  }
+  ::ng-deep .mdc-radio__background {
+    display: inline-block;
+    position: relative;
+    box-sizing: border-box;
+    width: 16px;
+    height: 16px;
+  }
+  ::ng-deep .mat-mdc-radio-button {
+    display: flex;
+    align-items: center;
+    justify-content: center; /* Center the radio button within its container */
+  }
+  ::ng-deep .mdc-radio__inner-circle {
+    border-width: 8px;
+  }
+  // ::ng-deep .mdc-radio__inner-circle {
+  //   position: relative !important;
+  // }
+}
+
+.radioIconLabel {
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+  font-size: 0.75rem;
+  color: #6c757d;
+  // margin-right: 4px;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  overflow: hidden;
+}
+
+.iconClass {
+  width: 1rem;
+  height: 1rem;
+}
+
+::ng-deep .unitOption .mdc-radio .mdc-radio__native-control {
+  width: 100% !important;
+}

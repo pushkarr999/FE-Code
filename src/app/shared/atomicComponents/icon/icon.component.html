@@ -4,7 +4,18 @@
     (element.fValue !== undefined || element.fIcon !== undefined)
   "
 >
-  <div class="hoverIcon" *ngIf="element.childs">
+  <div
+    class="hoverIcon"
+    *ngIf="element.childs"
+    [ngClass]="{
+      'kebab-menu-position':
+        isWidgetRenderer &&
+        parentPolicy &&
+        parentPolicy['1240'] &&
+        parentPolicy['1240'].layout &&
+        parentPolicy['1240'].layout.cols >= 4,
+    }"
+  >
     <mat-icon
       *ngIf="element.childs && !magicModeEnabled"
       [svgIcon]="element.fValue || element.fIcon"
@@ -33,7 +44,12 @@
     ]"
   ></mat-icon>
 </div>
-<mat-menu #menuIcon="matMenu" style="height: 200px" (close)="closeMenu()">
+<mat-menu
+  #menuIcon="matMenu"
+  style="height: 200px"
+  (close)="closeMenu()"
+  [xPosition]="isWidgetRenderer ? 'before' : 'after'"
+>
   <!-- changes have occurred -->
   <app-ui-builder
     [bgColor]="'white'"

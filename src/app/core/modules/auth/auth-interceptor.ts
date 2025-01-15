@@ -7,7 +7,7 @@ import {
   HttpErrorResponse,
   HttpHeaders,
 } from '@angular/common/http';
-import { Observable, throwError } from 'rxjs';
+import { Observable, throwError, of } from 'rxjs';
 import { catchError, switchMap } from 'rxjs/operators';
 import { BackendService } from '../../commonServices/backend.service';
 import { CommonService } from '../../commonServices/common.service';
@@ -27,6 +27,12 @@ export class AuthInterceptorService implements HttpInterceptor {
     req: HttpRequest<any>,
     next: HttpHandler,
   ): Observable<HttpEvent<any>> {
+    let shouldProceed: boolean = this.commonService.checkUserSession();
+    if (!shouldProceed && req.url.includes('/api/')) {
+      console.log('$api failed ', req);
+      this.commonService.setInvalidSessionSubscription(false);
+      return of();
+    }
     return next.handle(req).pipe(
       catchError((error: HttpErrorResponse) => {
         if (error.status === UNAUTHORIZED) {
@@ -34,7 +40,7 @@ export class AuthInterceptorService implements HttpInterceptor {
           // const refreshToken = localStorage.getItem('refreshToken') as string;
           const tokens = this.commonService.getToken();
           const refreshToken = tokens.refreshToken;
-          const orgId = localStorage.getItem('orgId') as string;
+          const orgId = this.commonService.getUserCredentials().orgId;
           const tokenData = {
             token: refreshToken,
             type: 'refreshToken',
@@ -55,21 +61,19 @@ export class AuthInterceptorService implements HttpInterceptor {
                 //   'refresh-token'
                 // ) as string;
                 // let rememberMe=this.commonService.getRememberMe()
-                let rememberMe = localStorage.getItem('rememberMe') as any;
-                console.log('$rememberMe', rememberMe);
-                if (rememberMe === undefined) {
-                  rememberMe = true;
-                }
-                this.commonService.setToken(accessToken, null, rememberMe);
+
+                this.commonService.setToken(accessToken, null);
                 // Retry the original request with the new token
                 return next.handle(clonedReq);
               }),
               catchError((err) => {
                 // If refreshing the token fails, handle the error (e.g., redirect to login)
                 // this.authService.logout();
+                // if (err.status === UNAUTHORIZED) {
                 localStorage.clear();
                 sessionStorage.clear();
                 this.router.navigate(['/login']);
+                // }
                 return throwError(err);
               }),
             );

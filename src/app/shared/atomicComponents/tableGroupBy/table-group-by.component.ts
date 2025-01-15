@@ -848,8 +848,8 @@ export class TableGroupByComponent {
             } else {
               tableData[element.key as string] =
                 tableData[element.key as string] != undefined &&
-                tableData[element.key as string].label != undefined //!REVERETED AGAIN TO LABEL because for now backend sends label
-                  ? tableData[element.key as string].label
+                tableData[element.key as string].name != undefined //!REVERETED AGAIN TO LABEL because for now backend sends label
+                  ? tableData[element.key as string].name
                   : tableData
                     ? '--'
                     : null;

@@ -7,12 +7,20 @@ import {
   Output,
   SimpleChanges,
 } from '@angular/core';
-import { MatSelectChange } from '@angular/material/select';
+import { MatSelect, MatSelectChange } from '@angular/material/select';
 import FieldInterface from 'src/app/utilities/interfaces/field.interface';
 import { BackendService } from 'src/app/core/commonServices/backend.service';
 import { CommonService } from 'src/app/core/commonServices/common.service';
 import { ActivatedRoute, NavigationEnd, Router } from '@angular/router';
-import { Subscription } from 'rxjs';
+import { skip, Subscription } from 'rxjs';
+import { MatDialog } from '@angular/material/dialog';
+import { MagicSeeMoreComponent } from 'src/app/core/modules/magic/magic-see-more/magic-see-more.component';
+import {
+  KEYS_WITH_BINDING_ON_KEY,
+  REV_TYPE_ENUM,
+  TYPE_ENUM_ICON,
+} from 'src/app/utilities/constants/constants';
+import { SeeMoreModalComponent } from 'src/app/shared/atomicComponents/seeMoreModal/seeMoreModal.component';
 
 @Component({
   selector: 'app-magic-dropdown',
@@ -26,17 +34,27 @@ export class MagicDropdownComponent implements OnChanges {
     private activatedRoute: ActivatedRoute,
     private backendService: BackendService,
     private router: Router,
+    private dialog: MatDialog,
   ) {}
 
   queryParamsSubscription!: Subscription;
 
   @Input() element!: FieldInterface;
   @Output() selectEmitter: EventEmitter<any> = new EventEmitter();
+  @Output() changeValueOptions: EventEmitter<any> = new EventEmitter();
   collection!: string;
   isLoading: boolean = false;
   isEmpty: boolean = false;
+  idOrKey = '_id';
+  updatedValueOptions: Array<any> = [];
+  currentCount: number = 0;
+  elementFValue: any;
 
   ngOnInit() {
+    console.log(
+      'Element in magic dropdown is here ',
+      structuredClone(this.element),
+    );
     if (
       this.element.key == 'saveSearch' &&
       this.element.valueOptions?.length == 0
@@ -52,16 +70,36 @@ export class MagicDropdownComponent implements OnChanges {
       },
     );
 
+    if (
+      this.element.key === 'viewMaps' &&
+      typeof this.element.fValue === 'object'
+    ) {
+      this.element.fValue = this.element.fValue._id;
+      this.elementFValue = this.element.fValue._id;
+    } else {
+      this.elementFValue = this.element.fValue;
+    }
+
+    if (this.element.valueOptions) {
+      this.currentCount = this.element.valueOptions.length;
+    }
+    this.isDropdownMultiSelect();
+
+    this.updatedValueOption();
+
     // !TEMPORARILY DISABLING DEFAULTVIEW DROPDOWN
     if (this.element.key?.includes('defaultView')) {
       this.element.canEdit = false;
     }
 
-    if (this.element.elementType == 8) {
-      this.element['isMultiSelect'] = true;
-    } else {
-      this.element['isMultiSelect'] = false;
-    }
+    // if((KEYS_WITH_BINDING_ON_KEY.fields.includes(this.element.key as string) && (this.element.fType == REV_TYPE_ENUM["MANY2MANY"] || this.element.fType == REV_TYPE_ENUM["MANY2ONE"])) || this.element.fType == REV_TYPE_ENUM["SELECTION"] || this.element.fType == REV_TYPE_ENUM["MULTI_SELECTION"] || this.element.fType == REV_TYPE_ENUM['INTEGER'] || this.element.fType == undefined) {
+    this.idOrKey = 'key';
+    // }
+    // else{
+    //   this.idOrKey = '_id'
+    // }
+    console.log('Element in magic dropdown is here idOrKey ', this.idOrKey);
+
     if (this.element.fValue) {
       // ! need for this is in expression builder
       // this.selectEmitter.emit({
@@ -70,26 +108,114 @@ export class MagicDropdownComponent implements OnChanges {
       // this.element.fValue='1'
     }
   }
+
+  isDropdownMultiSelect() {
+    if (
+      this.element.elementType == 8 ||
+      (this.element.key !== 'exprvalue' &&
+        this.element.key !== 'exproperator' &&
+        (this.element.fType == REV_TYPE_ENUM['MANY2MANY'] ||
+          this.element.fType == REV_TYPE_ENUM['MULTI_SELECTION'])) ||
+      (this.element.key === 'exprvalue' &&
+        (this.element as any).expr_operator != undefined &&
+        ['in', 'nin'].includes((this.element as any).expr_operator))
+    ) {
+      this.element['isMultiSelect'] = true;
+      if (
+        !Array.isArray(this.elementFValue) &&
+        typeof this.elementFValue !== 'object'
+      ) {
+        this.elementFValue = [this.elementFValue];
+      }
+    } else {
+      this.element['isMultiSelect'] = false;
+      if (Array.isArray(this.elementFValue)) {
+        this.elementFValue = this.elementFValue[0];
+      }
+    }
+  }
+
   ngOnChanges(changes: SimpleChanges) {
+    console.log('Magic dropdown element ngOnChanges is triggered ', changes);
     if (changes['element']) {
+      // this.updatedValueOption()
+      this.isDropdownMultiSelect();
       this.cdr.detectChanges(); // Ensure changes are reflected
     }
+  }
+
+  ngAfterViewInit() {
+    console.log(
+      'Element in magic dropdown ngAfterViewInit ',
+      structuredClone(this.element),
+      ' element ',
+      this.element,
+    );
   }
 
   changeViewType() {
     console.log('viewType changed..');
   }
   selectionChange(event: MatSelectChange) {
-    this.selectEmitter.emit(event);
+    if (event.value) {
+      console.log('Selected option in magic dropdown ', event);
+      this.element.fValue = event.value;
+      this.elementFValue = event.value;
+      const valueChangeOption = this.updatedValueOptions.find(
+        (uValOp) => uValOp.key === event.value,
+      );
+      if (valueChangeOption != undefined) {
+        this.element.valueOptions?.push(valueChangeOption);
+      }
+      console.log(
+        'Element valueOptions before updating in selection change $$$$$$ ',
+        structuredClone(this.element.valueOptions),
+        ' valueChangeOption ',
+        valueChangeOption,
+      );
+      this.updatedValueOption();
+      this.selectEmitter.emit(event);
+      this.changeValueOptions.emit(this.updatedValueOptions);
+    }
   }
 
   callApi() {
     console.log('saveSearchout', this.element);
+    // this.element.valueOptions?.length == 0 &&
     if (
       this.element.key == 'saveSearch' &&
-      this.element.valueOptions?.length == 0 &&
+      this.element.fType == REV_TYPE_ENUM['MANY2ONE'] &&
       this.isEmpty != true
     ) {
+      this.getDefaultSearch();
+    } else if (
+      this.element.fType === REV_TYPE_ENUM['MANY2MANY'] &&
+      ['access.view', 'access.control'].includes(this.element.key as string)
+    ) {
+      this.getRoles();
+    } else if (
+      this.element.key === 'viewMaps' &&
+      this.element.fType === REV_TYPE_ENUM['MANY2ONE']
+    ) {
+      this.getViewMapList();
+    } else if (this.element.key === 'exprfields') {
+      this.getFields();
+    } else if (
+      this.element.key === 'exprvalue' &&
+      [
+        REV_TYPE_ENUM['MANY2MANY'],
+        REV_TYPE_ENUM['MANY2ONE'],
+        REV_TYPE_ENUM['ONE2MANY'],
+      ].includes(this.element.fType as number)
+    ) {
+      this.getExpressionValue();
+    } else {
+    }
+  }
+
+  getDefaultSearch() {
+    this.currentCount = 0;
+    if (this.currentCount == 0) {
       const userCredentials = this.commonService.getUserCredentials();
       const apitInput = {
         orgs_id: userCredentials.orgId,
@@ -100,9 +226,15 @@ export class MagicDropdownComponent implements OnChanges {
             _id: 1,
             name: 1,
             sort: '_id sort 1',
+            limit: 'listTable limit 6',
+            skip: 'listTable skip 0',
             // query: "state eq 0 and _id ne '00000000'",
             query: `dbConfig.source eq '${this.collection}' and state eq 0 and fType eq 13`,
             // query: ``,
+          },
+          paginator: {
+            _id: 1,
+            query: `dbConfig.source eq '${this.collection}' and state eq 0 and fType eq 13`,
           },
           query: '',
         },
@@ -128,6 +260,8 @@ export class MagicDropdownComponent implements OnChanges {
           }
           console.log('property property ', options);
           this.element.valueOptions = options;
+          this.currentCount = result.result.data.paginator;
+          this.updatedValueOption();
           this.isLoading = false;
         },
         (err: any) => {
@@ -135,5 +269,642 @@ export class MagicDropdownComponent implements OnChanges {
         },
       );
     }
+  }
+
+  getRoles() {
+    // if(this.currentCount == 0 || (this.element.valueOptions && this.element.valueOptions.length < 6 && this.currentCount != 0)){
+    this.currentCount = 0;
+    this.isLoading = true;
+    const userCredentials = this.commonService.getUserCredentials();
+    let limit = 6;
+    let query = 'state eq 0';
+    // if(this.element.fValue && Array.isArray(this.element.fValue)){
+    //   query += ` and _id nin [${this.element.fValue.map(fv => `'${fv}'`).join(", ")}]`
+    // }
+    const data = {
+      orgs_id: userCredentials.orgId,
+      // departments_id: '00000001',
+      users_id: userCredentials.userId,
+      roles_id: userCredentials.roleId,
+      fields: {
+        // projection: {
+        listTable: {
+          // label: 1,
+          _id: 1,
+          name: 1,
+          query: query,
+          limit: `listTable limit ${limit}`,
+          skip: 'listTable skip 0',
+          // type: 1,
+          // valueOptions: 1,
+          // 'dbConfig.source': 1,
+        },
+        paginator: { _id: 1, query: 'state eq 0' },
+        // },
+      },
+      // query: '',
+      // [
+      //   ['roleListTable', 'skip', 0], // 338 for valOption Field
+      //   // ['fieldListTable', 'limit', 5], // 5 for valOption Field
+      //   // ["name","groupList",""]
+      //   // ['dbConfig.source', 'eq', 'roles'], //!CHECK
+      // ],
+      fieldViews: [
+        // '00002105',
+        // '00002106',
+        // '00002107',
+        // '00000125',
+        // '00000124',
+        // '00000123',
+        // '00000130',
+        // '00000211',
+        // '00001726',
+        // '00001730',
+      ],
+      // },
+      collection: 'roles',
+    };
+    // this.existingFieldList = [];
+    this.backendService.readv4(data).subscribe(
+      (result: any) => {
+        // this.roleList = result.result.data.listTable;
+        console.log('Element in getRoles api ', this.element);
+        // if(this.element.valueOptions && this.element.valueOptions.length > 0){
+        //   this.element.valueOptions = [...this.element.valueOptions, ...result.result.data.listTable.map((lT: any) => ({...lT, key: lT._id, label: lT.name}))]
+        // }else{
+        //   this.element.valueOptions = result.result.data.listTable.map((lT: any) => ({...lT, key: lT._id, label: lT.name}))
+        // }
+        if (result.result.data.listTable) {
+          if (
+            this.element.valueOptions &&
+            this.element.valueOptions?.length > 0
+          ) {
+            result.result.data.listTable.forEach((lT: any) => {
+              const getIndex = this.element.valueOptions?.findIndex(
+                (valOp) => valOp.key === lT.key,
+              );
+              if (getIndex == -1) {
+                this.element.valueOptions?.push({ ...lT, label: lT.name });
+              }
+            });
+            if (this.element.valueOptions.length > 6) {
+              this.element.valueOptions.splice(
+                this.element.valueOptions.length,
+                1,
+              );
+            }
+          } else {
+            this.element.valueOptions = result.result.data.listTable.map(
+              (data: any) => {
+                return {
+                  key: data._id,
+                  label: data.name,
+                  ...data,
+                };
+              },
+            );
+          }
+          this.currentCount =
+            result.result.data.paginator + this.element.valueOptions?.length;
+        }
+        // for(let i = 0; i < 30; i++){
+        //   if(i % 2 == 0){
+        //     this.element.valueOptions?.push({...this.element.valueOptions[0], key: i, label: `${this.element.valueOptions[0].label}${i}`})
+        //   }else{
+        //     this.element.valueOptions?.push({...this.element.valueOptions[1], key: i, label: `${this.element.valueOptions[1].label}${i}`})
+        //   }
+        // }
+        this.updatedValueOption();
+        this.isLoading = false;
+        this.isEmpty = false;
+      },
+      (err: any) => {
+        this.isEmpty = true;
+        this.isLoading = false;
+      },
+    );
+    // }else{
+    //   this.updatedValueOption()
+    // }
+  }
+
+  getViewMapList() {
+    this.currentCount = 0;
+    this.isLoading = true;
+    const userCredentials = this.commonService.getUserCredentials();
+    let query = 'viewType ne 4';
+    if (
+      !Array.isArray(this.element.fValue) &&
+      typeof this.element.fValue !== 'object'
+    ) {
+      query += ` and _id nin ['${this.element.fValue}']`;
+    }
+    const data = {
+      orgs_id: userCredentials.orgId,
+      users_id: userCredentials.userId,
+      roles_id: userCredentials.roleId,
+      fields: {
+        _id: 1,
+        key: 1,
+        name: 1,
+        listTable: {
+          // check: 1,
+          _id: 1,
+          name: 1,
+          // state: 1,
+          limit: 'listTable limit 6',
+          skip: 'listTable skip 0',
+          query: query, // and _id eq '00000058'
+          vType: 1,
+          source: 1,
+          viewType: 1,
+          tabId: 1,
+        },
+        paginator: { _id: 1 },
+      },
+      // fieldViews: fieldviews_id,
+      collection: 'viewmaps',
+      // showHidden: this.showHiddenElement,
+    };
+
+    console.log('input in read...', structuredClone(data));
+    this.backendService.readv4(data).subscribe(
+      (result: any) => {
+        console.log('!! response from read', result);
+        if (
+          this.element.valueOptions &&
+          this.element.valueOptions?.length > 0
+        ) {
+          result.result.data.listTable.forEach((lT: any) => {
+            this.element.valueOptions?.push({
+              ...lT,
+              key: lT._id,
+              label: lT.name,
+            });
+          });
+          if (this.element.valueOptions.length > 6) {
+            this.element.valueOptions.splice(
+              this.element.valueOptions.length,
+              1,
+            );
+          }
+        } else {
+          this.element.valueOptions = result.result.data.listTable.map(
+            (data: any) => {
+              return {
+                key: data._id,
+                label: data.name,
+                ...data,
+              };
+            },
+          );
+        }
+        this.currentCount =
+          result.result.data.paginator + this.element.valueOptions?.length;
+        this.updatedValueOption();
+        this.isLoading = false;
+        this.isEmpty = false;
+        // const viewMapId=this.commonService.getViewDetails().viewMapId
+        // this.viewMapList.fValue=structuredClone(viewMapId)
+      },
+      (error: any) => {
+        this.isLoading = false;
+        this.isEmpty = true;
+        console.log('!! error from read', error);
+      },
+    );
+  }
+
+  openSeeMore(event: MouseEvent, select: MatSelect) {
+    select.close();
+    event.stopPropagation();
+    let selectedElement;
+    if (typeof this.element.fValue == 'string') {
+      selectedElement = this.element.valueOptions?.filter(
+        (valOp) =>
+          valOp[this.idOrKey as keyof typeof valOp] == this.element.fValue,
+      );
+      console.log('Selected element see more magic dropdown ', selectedElement);
+    } else if (
+      Array.isArray(this.element.fValue) &&
+      typeof this.element.fType === 'object'
+    ) {
+    }
+
+    const data = {
+      name: this.element.name,
+      valueOptions: this.element.valueOptions?.filter(
+        (valOp) => valOp.key != 'see_more',
+      ),
+      fValue: this.element.fValue,
+      element: this.element,
+    };
+
+    const seeMore = this.dialog.open(MagicSeeMoreComponent, {
+      // height: '75vh',
+      // width: '60vw',
+      height: '80%', // 55rem
+      width: '79%', // 35rem
+      panelClass: 'custom-panel-class',
+      data: data,
+    });
+
+    seeMore.afterClosed().subscribe((result) => {
+      if (result) {
+        console.log('Magic dropdown see more close event ', result);
+        this.element.fValue = result.returnData;
+        this.elementFValue = result.returnData;
+        if (
+          (this.element.key === 'viewMaps' ||
+            this.element.key === 'exprfields' ||
+            this.element.key === 'exprvalue' ||
+            this.element.key === 'saveSearch') &&
+          result.valueoptions.length != 0
+        ) {
+          this.element.valueOptions?.unshift(result.valueoptions[0]);
+        } else if (
+          this.element.isMultiSelect &&
+          this.element.valueOptions &&
+          result.valueoptions.length != 0
+        ) {
+          this.element.valueOptions = [
+            ...result.valueoptions,
+            ...this.element.valueOptions,
+          ];
+        }
+        // else if(this.element.key === 'exprfields' && result.valueoptions.length != 0){
+        //   this.element.fValue = { ...result.valueoptions[0], field: result.returnData }
+        // }
+        this.updatedValueOption();
+        this.selectEmitter.emit({ value: this.element.fValue });
+        this.changeValueOptions.emit(this.updatedValueOptions);
+        if (
+          this.element.key === 'viewMaps' &&
+          typeof this.element.fValue === 'object'
+        ) {
+          this.element.fValue = this.element.fValue._id;
+          this.elementFValue = this.element.fValue._id;
+        }
+      }
+    });
+  }
+
+  dataMapping(data: any) {
+    return data[this.idOrKey];
+  }
+
+  updatedValueOption() {
+    // if(templateIP == null){
+    if (this.element && this.element.valueOptions) {
+      const fValue = this.element.fValue;
+      let maxItem = 6;
+      console.log(
+        'Magic dropdown updatedValueOptions currentcount ',
+        this.currentCount,
+        ' maxItem ',
+        maxItem,
+        ' element ValueOptions ',
+        this.element.valueOptions.length,
+      );
+      if (
+        this.element.valueOptions?.length > maxItem ||
+        this.currentCount > maxItem
+      ) {
+        let newValOptions: Array<any> = [];
+        let tempValueOptions: Array<any> = this.element.valueOptions;
+        this.updatedValueOptions.forEach((uValOp) => {
+          const dupIndex = this.element.valueOptions?.findIndex(
+            (valOp) => valOp.key === uValOp.key,
+          );
+          if (dupIndex === -1) tempValueOptions.push(uValOp);
+        });
+        if (
+          fValue != undefined &&
+          !Array.isArray(fValue) &&
+          typeof fValue !== 'object'
+        ) {
+          const fValueIndex = this.element.valueOptions.findIndex(
+            (valOp) => valOp.key === fValue,
+          );
+          if (fValueIndex != -1) {
+            const fValueItem = this.element.valueOptions[fValueIndex];
+            // tempValueOptions = [...this.element.valueOptions.slice(0, fValueIndex), ...this.element.valueOptions.slice(fValueIndex+1)]
+            newValOptions.push(fValueItem);
+          }
+        } else if (Array.isArray(fValue)) {
+          for (let fV of fValue) {
+            const fValueIndex = this.element.valueOptions.findIndex(
+              (valOp) => valOp.key === fV,
+            );
+            if (fValueIndex != -1) {
+              const fValueItem = this.element.valueOptions[fValueIndex];
+              // console.log("Element valueOptions before updating slice element start ", this.element.valueOptions.slice(0, fValueIndex), " slice element end ", this.element.valueOptions.slice(fValueIndex + 1), " fValueIndex ", fValueIndex)
+              // tempValueOptions = [...this.element.valueOptions.slice(0, fValueIndex), ...this.element.valueOptions.slice(fValueIndex+1)]
+              newValOptions.push(fValueItem);
+            }
+          }
+        }
+        // if(newValOptions.length != 0) maxItem = maxItem - newValOptions.length < 0 ? 0 : maxItem - newValOptions.length
+        tempValueOptions.forEach((valOp, index) => {
+          if (newValOptions.length < maxItem) {
+            const dupIndex = newValOptions.findIndex(
+              (newValOp) => newValOp.key === valOp.key,
+            );
+            if (dupIndex === -1) {
+              newValOptions.push(valOp);
+            }
+          }
+        });
+        if (this.currentCount >= maxItem) {
+          console.log(
+            'Magic dropdown updatedValueOptions currentcount add see more',
+          );
+          newValOptions.push({
+            label: 'See More',
+            key: 'see_more',
+            field_id: 'see_more',
+          });
+        }
+        console.log(
+          'Magic dropdown updatedValueOptions currentcount newValOptions ',
+          newValOptions,
+        );
+        this.updatedValueOptions = structuredClone(newValOptions);
+      } else {
+        let newValOptions: Array<any> = [];
+        let tempValueOptions: Array<any> = this.element.valueOptions;
+        // if(fValue != undefined && !Array.isArray(fValue) && typeof fValue !== 'object'){
+        //   const spliceIndex = this.element.valueOptions.findIndex(valOp => valOp.key === fValue)
+        //   if(spliceIndex != -1){
+        //     const fVlaueItem = this.element.valueOptions[spliceIndex]
+        //     tempValOptions = [...this.element.valueOptions.slice(0, spliceIndex), ...this.element.valueOptions.slice(spliceIndex + 1)]
+        //     newValOptions.unshift(fVlaueItem)
+        //   }
+        // }else if(Array.isArray(fValue)){
+        //   for(let fV of fValue){
+        //     const spliceIndex = this.element.valueOptions.findIndex(valOp => valOp.key === fV)
+        //     if(spliceIndex != -1){
+        //       const fVlaueItem = this.element.valueOptions[spliceIndex]
+        //       // tempValOptions.splice(spliceIndex, 1)
+        //       tempValOptions = [...this.element.valueOptions.slice(0, spliceIndex), ...this.element.valueOptions.slice(spliceIndex + 1)]
+        //       newValOptions.unshift(fVlaueItem)
+        //     }
+        //   }
+        // }
+        // newValOptions = [...newValOptions, ...tempValOptions]
+        this.updatedValueOptions.forEach((uValOp) => {
+          const dupIndex = this.element.valueOptions?.findIndex(
+            (valOp) => valOp.key === uValOp.key,
+          );
+          if (dupIndex === -1) tempValueOptions.push(uValOp);
+        });
+        if (
+          fValue != undefined &&
+          !Array.isArray(fValue) &&
+          typeof fValue !== 'object'
+        ) {
+          const fValueIndex = this.element.valueOptions.findIndex(
+            (valOp) => valOp.key === fValue,
+          );
+          if (fValueIndex != -1) {
+            const fValueItem = this.element.valueOptions[fValueIndex];
+            // tempValueOptions = [...this.element.valueOptions.slice(0, fValueIndex), ...this.element.valueOptions.slice(fValueIndex+1)]
+            newValOptions.push(fValueItem);
+          }
+        } else if (Array.isArray(fValue)) {
+          for (let fV of fValue) {
+            const fValueIndex = this.element.valueOptions.findIndex(
+              (valOp) => valOp.key === fV,
+            );
+            if (fValueIndex != -1) {
+              const fValueItem = this.element.valueOptions[fValueIndex];
+              // console.log("Element valueOptions before updating slice element start ", this.element.valueOptions.slice(0, fValueIndex), " slice element end ", this.element.valueOptions.slice(fValueIndex + 1), " fValueIndex ", fValueIndex)
+              // tempValueOptions = [...this.element.valueOptions.slice(0, fValueIndex), ...this.element.valueOptions.slice(fValueIndex+1)]
+              newValOptions.push(fValueItem);
+            }
+          }
+        }
+        // if(newValOptions.length != 0) maxItem = maxItem - newValOptions.length < 0 ? 0 : maxItem - newValOptions.length
+        tempValueOptions.forEach((valOp, index) => {
+          if (newValOptions.length < maxItem) {
+            const dupIndex = newValOptions.findIndex(
+              (newValOp) => newValOp.key === valOp.key,
+            );
+            if (dupIndex === -1) {
+              newValOptions.push(valOp);
+            }
+          }
+        });
+        console.log(
+          'Magic dropdown newValOptions ',
+          newValOptions,
+          ' element ',
+          this.element,
+        );
+        // if(newValOptions.length === 1 && Object.keys(newValOptions[0]).length === 0){
+        //   newValOptions = []
+        // }
+        this.updatedValueOptions = structuredClone(newValOptions);
+      }
+      this.isLoading = false;
+    }
+  }
+
+  onOpenChange(dropdown: MatSelect) {
+    console.log(
+      'Elemen in magic dropdown onOpenChange ',
+      structuredClone(this.element),
+      ' element ',
+      this.element,
+    );
+    dropdown.toggle;
+    if (this.element.key === 'sortBy') {
+      this.currentCount = this.element.valueOptions?.length as number;
+    }
+    this.updatedValueOption();
+  }
+
+  onSelectClick(isOpen: boolean, event: Event) {
+    if (!isOpen) this.isLoading = true;
+  }
+
+  getFields() {
+    this.currentCount = 0;
+    this.isLoading = true;
+    const userCredentials = this.commonService.getUserCredentials();
+    const data = {
+      orgs_id: userCredentials.orgId,
+      // departments_id: '00000001',
+      users_id: userCredentials.userId,
+      roles_id: userCredentials.roleId,
+      fields: {
+        listTable: {
+          name: 1,
+          key: 1,
+          fType: 1,
+          valueType: 1,
+          valueOptions: 1,
+          'dbConfig.source': 1,
+          'relation.source': 1,
+          'relation.queryKey': 1,
+          query: `dbConfig.source eq ${
+            `'` + this.collection + `'`
+          } and state eq 0 and fType in [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]`,
+          limit: `listTable limit 6`,
+          skip: 'listTable skip 0',
+
+          // query: `dbConfig.source eq ${this.collection}`,
+        },
+        paginator: { _id: 1 },
+      },
+      fieldViews: [
+        // '00000125',
+        // '00000124',
+        // '00000123',
+        // '00000130',
+        // '00000211',
+        // '00000212',
+      ],
+      // },
+      collection: 'fields',
+    };
+    this.isLoading = true;
+    this.backendService.readv4(data).subscribe(
+      (result: any) => {
+        if (
+          this.element.valueOptions &&
+          this.element.valueOptions?.length > 0
+        ) {
+          result.result.data.listTable.forEach((lT: any) => {
+            const getIndex = this.element.valueOptions?.findIndex(
+              (valOp) => valOp.key === lT.key,
+            );
+            if (getIndex == -1) {
+              this.element.valueOptions?.push({ ...lT, label: lT.name });
+            }
+          });
+          if (this.element.valueOptions.length > 6) {
+            this.element.valueOptions.splice(
+              this.element.valueOptions.length,
+              1,
+            );
+          }
+        } else {
+          this.element.valueOptions = result.result.data.listTable.map(
+            (data: any) => {
+              return {
+                key: data._id,
+                label: data.name,
+                ...data,
+              };
+            },
+          );
+        }
+        this.currentCount =
+          result.result.data.paginator + this.element.valueOptions?.length;
+        this.updatedValueOption();
+        this.isLoading = false;
+        this.isEmpty = false;
+        // this.expression = this.expression.replaceAll(/\s/g, '');
+        // this.expression = this.isMagicMode
+        //   ? this.elementData.element['expr.user']
+        //   : this.elementData.element.fValue;
+        // if (this.expression != null) {
+        //   this.expressionBuilderArray = parseInfixToJSON(this.expression);
+        // } else {
+        //   this.addNewRule();
+        // }
+        // console.log("Expression magic expression expressionBuilderArray ", this.expressionBuilderArray)
+      },
+      (err: any) => {
+        this.isLoading = false;
+        this.isEmpty = true;
+        console.log('getExistingFields error: ', err);
+      },
+    );
+  }
+
+  getExpressionValue() {
+    this.currentCount = 0;
+    this.isLoading = true;
+    const userInfo = this.commonService.userCredentials;
+    const apiInput: any = {
+      orgs_id: userInfo.orgId,
+      users_id: userInfo.userId,
+      roles_id: userInfo.roleId,
+      fields: {
+        listTable: {
+          name: 1,
+          limit: 'listTable limit 6',
+          skip: 'listTable skip 0',
+          [(this.element as any)['relation.queryKey']._id]: 1,
+        },
+        paginator: { _id: 1 },
+      },
+      collection: (this.element as any)['relation.source']._id,
+    };
+    let query = `state eq 0`;
+    apiInput.fields.listTable['query'] = query;
+
+    this.backendService.readv4(apiInput).subscribe(
+      (result) => {
+        if (
+          this.element.valueOptions &&
+          this.element.valueOptions?.length > 0
+        ) {
+          if (Object.keys(this.element.valueOptions[0]).length == 0) {
+            this.element.valueOptions.shift();
+          }
+          result.result.data.listTable.forEach((lT: any) => {
+            let valOps = { ...lT, label: lT.name };
+            if ((this.element as any)['relation.queryKey']._id == '_id') {
+              valOps = { ...valOps, key: lT._id };
+            }
+            const getIndex = this.element.valueOptions?.findIndex(
+              (valOp) => valOp.key === valOps.key,
+            );
+            console.log(
+              'Element valueOptions before updating getIndex ',
+              getIndex,
+              ' ListTable ',
+              lT,
+            );
+            if (getIndex == -1) {
+              this.element.valueOptions?.push(valOps);
+            }
+          });
+          if (this.element.valueOptions.length > 6) {
+            this.element.valueOptions.splice(
+              this.element.valueOptions.length,
+              1,
+            );
+          }
+        } else {
+          this.element.valueOptions = result.result.data.listTable.map(
+            (data: any) => {
+              let valOps = { ...data, label: data.name };
+              if ((this.element as any)['relation.queryKey']._id === '_id') {
+                valOps = { ...valOps, key: data._id };
+              }
+              return valOps;
+            },
+          );
+        }
+        console.log(
+          'Element valueOptions before updating ',
+          structuredClone(this.element.valueOptions),
+        );
+        this.currentCount =
+          result.result.data.paginator + this.element.valueOptions?.length;
+        this.updatedValueOption();
+        this.isLoading = false;
+        this.isEmpty = false;
+      },
+      (error) => {
+        this.isEmpty = true;
+        this.isLoading = false;
+        console.log('Get expression value failed ', error);
+      },
+    );
   }
 }

@@ -355,7 +355,13 @@ export class AddRecourceModalComponent {
         this.isLoading = false;
       },
       (error: any) => {
-        console.log('!! error from read');
+        //!commenting this as even if search fails it was closing the dialog
+        console.log('!! error from read ', error);
+        // this.dialogRef.close();
+
+        this.dataSource = [];
+
+        this.isLoading = false;
       },
     );
   }
@@ -445,8 +451,12 @@ export class AddRecourceModalComponent {
 
         if (this.searchBar && this.searchBar.cleanUpSubscription)
           this.searchBar.cleanUpSubscription(); // Unsubscribing all events in searchbar before calling
-
-        this.commonService.callCta(addBtn);
+        if (addBtn.cta['click'].detail?.data?.params?.collection)
+          (addBtn.cta['click'].detail.data.params.collection = {
+            _id: qParams['collectionId'],
+            key: qParams['collection'],
+          }),
+            this.commonService.callCta(addBtn);
 
         this.dialogRef.close();
       } else {

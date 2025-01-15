@@ -1,0 +1,93 @@
+.magicLabelButtonContainer {
+  display: flex;
+  min-width: 25ch;
+  max-width: 25ch;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.75rem;
+  color: #6c757d;
+  font-family: Poppins;
+
+  // min-width: 100%;
+  // max-width: 100%;
+  // justify-content: space-between;
+}
+.labelAndIcon {
+  display: flex;
+  // width: 19ch;
+  // max-width: 23ch;
+  min-width: 190px;
+  font-family: inherit;
+  color: inherit;
+  font-size: inherit;
+}
+.iconAndText {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  cursor: pointer;
+}
+.iconAndText:hover {
+  background-color: red;
+  height: 10px;
+}
+.magicLabelButtonContainer {
+  /* Chrome, Safari, Edge, Opera */
+  input::-webkit-outer-spin-button,
+  input::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+    background-color: white;
+  }
+  /* Firefox */
+
+  .magicLabel {
+    // position: fixed;
+    font-size: inherit;
+    font-family: inherit;
+    color: inherit;
+    margin-right: 4px;
+    white-space: nowrap;
+    align-self: center;
+    // width: 22ch;
+    max-width: 162px;
+    // min-width: 22ch;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    overflow: hidden;
+    //   color: var(--magic-toolbar-title-color);
+  }
+
+  .maxWidth {
+    max-width: 12.5rem;
+  }
+  .disabled {
+    cursor: not-allowed;
+  }
+  .disabled {
+    ::ng-deep .mat-mdc-text-field-wrapper {
+      background-color: var(
+        --magic-auth-textbox-disable-background-color,
+        #3c3c3e
+      ) !important;
+    }
+  }
+  .buttonIcon {
+    width: 16px;
+    height: 16px;
+
+    fill: #326ee9;
+    margin-right: 8px;
+  }
+  .text {
+    font-size: 12px;
+    color: #326ee9;
+    margin-top: 16px;
+  }
+}
+.colon {
+  font-size: 0.75rem;
+  color: #6c757d;
+  margin-right: 4px;
+  white-space: nowrap;
+}

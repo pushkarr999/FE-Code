@@ -13,6 +13,16 @@
       [attr.gs-id]="item.fieldviews_id"
       [id]="item._id"
       *ngIf="item && item['1240']"
+      [ngStyle]="{
+        left:
+          item.key &&
+          item['1240'].valRepresentation &&
+          item.isVisible &&
+          VAL_REPRESENTATION[item['1240'].valRepresentation] == 'TIME_MENU' &&
+          item['1240'].layout.cols == 6
+            ? '36.333% !important'
+            : '',
+      }"
     >
       <div
         class="grid-stack-content"
@@ -43,6 +53,8 @@
           [resourceId]="widgetId"
           [canvasId]="canvasId"
           [element]="item['1240']"
+          [parentPolicy]="policy"
+          [isWidgetRenderer]="true"
         ></app-icon>
 
         <app-toggle
@@ -81,6 +93,8 @@
           [element]="item"
           [parent]="'widgetRenderer'"
           [resourceId]="widgetId"
+          [isWidgetRenderer]="true"
+          [parentPolicy]="policy"
           *ngIf="
             item.key &&
             item['1240'].valRepresentation &&

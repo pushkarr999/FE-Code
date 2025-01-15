@@ -19,7 +19,10 @@ import FieldInterface from 'src/app/utilities/interfaces/field.interface';
 import { distinctUntilChanged, every, filter, map, Subscription } from 'rxjs';
 import { CommonService } from 'src/app/core/commonServices/common.service';
 import BreadcrumbInterface from 'src/app/utilities/interfaces/breadcrumb.interface';
-import { areObjectsEqual } from 'src/app/utilities/helpers';
+import {
+  areObjectsEqual,
+  compareUrlAndObject,
+} from 'src/app/utilities/helpers';
 
 export interface BreadCrumb {
   name?: string;
@@ -45,6 +48,7 @@ export class BreadcrumbComponent implements OnInit, OnChanges {
   breadcrumb!: BreadcrumbInterface[];
   visibleCrumbs!: BreadcrumbInterface[];
   hiddenCrumbs!: BreadcrumbInterface[];
+  wholeBreadcrumb!: BreadcrumbInterface[];
   lastCrumb!: BreadcrumbInterface;
   margin: number = 0;
   dummy: any;
@@ -71,9 +75,15 @@ export class BreadcrumbComponent implements OnInit, OnChanges {
     // });
 
     if (this.breadcrumb && this.breadcrumb.length == 0) {
-      const str = localStorage.getItem('lastBreadcrumb');
+      let str = sessionStorage.getItem('lastBreadcrumb');
+      // if(str == undefined || str.length == 0){
+      //   str = localStorage.getItem('lastBreadcrumb')
+      // }
       if (this.poppedItems && this.poppedItems.length == 0) {
-        const popped = localStorage.getItem('poppedItem');
+        let popped = sessionStorage.getItem('poppedItem');
+        // if(popped == undefined || popped.length == 0){
+        //   popped = localStorage.getItem('poppedItem')
+        // }
         if (popped != null) {
           let poppedObj = JSON.parse(popped);
           this.poppedItems = poppedObj;
@@ -106,6 +116,7 @@ export class BreadcrumbComponent implements OnInit, OnChanges {
         this.hiddenCrumbs = this.commonService.hiddenCrumb;
         this.poppedItems = this.commonService.poppedItem;
         this.lastCrumb = this.breadcrumb[this.breadcrumb.length - 1];
+        this.wholeBreadcrumb = this.commonService.wholeBreadcrumb;
       });
 
     this.breadCrumbMarginSubscription = this.commonService
@@ -117,7 +128,7 @@ export class BreadcrumbComponent implements OnInit, OnChanges {
       });
 
     if (
-      this.compareUrlAndObject(
+      compareUrlAndObject(
         this.currentUrl,
         this.breadcrumb[this.breadcrumb.length - 2],
       ) &&
@@ -131,28 +142,52 @@ export class BreadcrumbComponent implements OnInit, OnChanges {
       //   crumb.params.key != this.poppedItems[0].params.key &&
       //   crumb.params?.resourceId != this.poppedItems[0].params?.resourceId
       //  )
-
       this.poppedItems.push(this.breadcrumb[this.breadcrumb.length - 1]);
       this.breadcrumb = this.breadcrumb.slice(0, this.breadcrumb.length - 1);
+      console.log(
+        'Breadcrumb component.ts back button ',
+        this.breadcrumb,
+        ' popped items ',
+        this.poppedItems,
+      );
       this.commonService.setBreadcrumb(this.breadcrumb, this.poppedItems);
     }
 
     if (this.poppedItems && this.poppedItems.length > 0) {
       if (
-        this.compareUrlAndObject(
+        compareUrlAndObject(
           this.currentUrl,
           this.poppedItems[this.poppedItems.length - 1],
         )
       ) {
-        let itemToAdd = this.poppedItems[this.poppedItems.length - 1];
+        // let itemToAdd = this.poppedItems[this.poppedItems.length - 1];
         this.poppedItems = this.poppedItems.slice(
           0,
           this.poppedItems.length - 1,
         );
-        this.breadcrumb.push(itemToAdd);
+        // this.breadcrumb.push(itemToAdd);
         this.commonService.setBreadcrumb(this.breadcrumb, this.poppedItems);
       }
     }
+
+    if (this.breadcrumb.length == 2) {
+      const firstBreadcrumb = this.breadcrumb[0];
+      const secondBreadcrumb = this.breadcrumb[1];
+
+      if (!!firstBreadcrumb && !!secondBreadcrumb) {
+        if (firstBreadcrumb.params.tabId !== secondBreadcrumb.params.tabId) {
+          this.breadcrumb = this.breadcrumb.slice(1);
+          this.commonService.setBreadcrumb(this.breadcrumb, this.poppedItems);
+        }
+      }
+    }
+  }
+
+  ngAfterViewInit() {
+    console.log(
+      'Breadcrumb component common ngAfterViewInit ',
+      this.breadcrumb,
+    );
   }
 
   ngOnChanges(changes: SimpleChanges): void {}
@@ -210,49 +245,5 @@ export class BreadcrumbComponent implements OnInit, OnChanges {
       // this.breadcrumb.push(item); //! Need to check why are we pushing into breadcrumb again after slicing
       this.commonService.setBreadcrumb(this.breadcrumb);
     }
-  }
-
-  compareUrlAndObject(urlString: string, obj: any): boolean {
-    if (obj != undefined) {
-      // Parse the URL and extract the parameters
-      const urlParams = this.extractParams(urlString);
-
-      // Check if the parameters match the object's params
-      return (
-        urlParams.url === obj.url &&
-        urlParams.key === obj.params.key &&
-        urlParams.resourceId === obj.params.resourceId &&
-        urlParams.collection === obj.params.collection
-      );
-    } else {
-      return false;
-    }
-  }
-
-  // Helper function to extract parameters from the string
-  private extractParams(urlString: string): {
-    url: string;
-    resourceId?: string;
-    key: string;
-    collection: string;
-  } {
-    const urlParts = urlString.split('?');
-    const baseUrl = urlParts[0].slice(1); // Extract base URL
-    const queryParams = urlParts[1] ? urlParts[1].split('&') : [];
-
-    const params: { [key: string]: string } = {};
-    queryParams.forEach((param) => {
-      const [key, value] = param.split('=');
-      if (key) {
-        params[key] = decodeURIComponent(value || '');
-      }
-    });
-
-    return {
-      url: baseUrl,
-      resourceId: params['resourceId'],
-      key: params['key'] || '',
-      collection: params['collection'] || '',
-    };
   }
 }

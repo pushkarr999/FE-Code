@@ -6,6 +6,7 @@ import {
   insertIntoViewMap,
   isNotPresent,
   removeFromViewMap,
+  returnAPIStatus,
   showAPIStatus,
   unflattenObject,
 } from '../../../utilities/helpers';
@@ -442,24 +443,35 @@ export class ContainerComponent {
                   // update viewMap
                   this.backendService.updateAPI(viewMapToBeUpdated).subscribe(
                     (result) => {
-                      console.log('!! response from updateAPI', result);
-                      // this.containerFieldChanged(this.changedItems);
-                      this.dialogFieldDropped = false;
-                      this.grid.removeWidget(widget, true, true);
-                      this.commonService.setCompleteViewMap(
-                        result.data[0].data,
-                      );
-                      //delete space from container
-                      this.onDeleteContainerItems(element._id);
-                      this.commonService.changePage(0);
-                      // this.notifyMain();
-                      this.snackBar.openFromComponent(
-                        ToasterComponent,
-                        showAPIStatus(
-                          result.data || [{ isSuccess: true }],
-                          result.message,
-                        ),
-                      );
+                      let apiResponse = returnAPIStatus(result.data);
+                      if (apiResponse.success) {
+                        console.log('!! response from updateAPI', result);
+                        // this.containerFieldChanged(this.changedItems);
+                        this.dialogFieldDropped = false;
+                        this.grid.removeWidget(widget, true, true);
+                        this.commonService.setCompleteViewMap(
+                          result.data[0].data,
+                        );
+                        //delete space from container
+                        this.onDeleteContainerItems(element._id);
+                        this.commonService.changePage(0);
+                        // this.notifyMain();
+                        this.snackBar.openFromComponent(
+                          ToasterComponent,
+                          showAPIStatus(
+                            result.data || [{ isSuccess: true }],
+                            result.message,
+                          ),
+                        );
+                      } else {
+                        this.snackBar.openFromComponent(
+                          ToasterComponent,
+                          showAPIStatus(
+                            [],
+                            result.data[apiResponse.failedIndex || 0].message,
+                          ),
+                        );
+                      }
                     },
                     (error: any) => {
                       console.log('!! error from updateAPI');
@@ -780,6 +792,8 @@ export class ContainerComponent {
           previousWidget: GridStackNode,
           newWidget: GridStackNode,
         ) => {
+          console.log('Dropped a widget');
+
           let elementN: any = document.getElementById(this.element.key || '');
           if (elementN) {
             this.onMouseOverToggle = false;
@@ -815,7 +829,7 @@ export class ContainerComponent {
               data[0].dbConfig.source = this.collection;
 
               if (this.viewMapType !== undefined) {
-                data[0]['typeId'] = [this.viewMapType, '00000000'];
+                data[0]['typeId'] = [this.viewMapType];
               } else {
                 data[0]['typeId'] = ['00000000'];
               }
@@ -824,7 +838,7 @@ export class ContainerComponent {
               data[0].dbConfig.source = this.collection;
             }
             if (this.viewMapType !== undefined) {
-              data[0]['typeId'] = [this.viewMapType, '00000000'];
+              data[0]['typeId'] = [this.viewMapType];
             } else {
               data[0]['typeId'] = ['00000000'];
             }
@@ -1281,8 +1295,8 @@ export class ContainerComponent {
               );
               //!do we need to insert typeId for o2m field
               if (this.viewMapType !== undefined) {
-                fieldData[0]['typeId'] = [this.viewMapType, '00000000'];
-                fieldData[1]['typeId'] = [this.viewMapType, '00000000'];
+                fieldData[0]['typeId'] = [this.viewMapType];
+                fieldData[1]['typeId'] = [this.viewMapType];
               } else {
                 fieldData[0]['typeId'] = ['00000000'];
                 fieldData[1]['typeId'] = ['00000000'];
@@ -1380,22 +1394,28 @@ export class ContainerComponent {
     this.backendService.write(apiData).subscribe(
       (result: any) => {
         console.log('Field data created', result);
-        if (result.data != undefined) {
-          this.snackBar.openFromComponent(
-            ToasterComponent,
-            showAPIStatus(
-              result.data || [{ isSuccess: true }],
-              result.message,
-              'Create',
-            ),
-          );
-          this.createFieldViewsForAOO(result.data, droppedWidget);
-        } else if ('error' in result) {
-          this.commonService.setMagicModeLoaderListener(false);
-          this.snackBar.openFromComponent(
-            ToasterComponent,
-            showAPIStatus([], 'Some error occured while creating field'),
-          );
+        let apiResponse = returnAPIStatus(result.data);
+        if (apiResponse.success) {
+          if (result.data != undefined) {
+            this.snackBar.openFromComponent(
+              ToasterComponent,
+              showAPIStatus(
+                result.data || [{ isSuccess: true }],
+                result.message,
+                'Create',
+              ),
+            );
+            this.createFieldViewsForAOO(result.data, droppedWidget);
+          } else if ('error' in result) {
+            this.commonService.setMagicModeLoaderListener(false);
+            this.snackBar.openFromComponent(
+              ToasterComponent,
+              showAPIStatus(
+                [],
+                result.data[apiResponse.failedIndex || 0].message,
+              ),
+            );
+          }
         }
       },
       (err) => {
@@ -1409,22 +1429,28 @@ export class ContainerComponent {
     this.backendService.write(apiData).subscribe(
       (result: any) => {
         console.log('Field data created');
-        if (result.data != undefined) {
-          this.snackBar.openFromComponent(
-            ToasterComponent,
-            showAPIStatus(
-              result.data || [{ isSuccess: true }],
-              result.message,
-              'Create',
-            ),
-          );
-          this.createFieldViewsForTable(result.data, droppedWidget);
-        } else if ('error' in result) {
-          this.commonService.setMagicModeLoaderListener(false);
-          this.snackBar.openFromComponent(
-            ToasterComponent,
-            showAPIStatus([], 'Some error occured while creating field'),
-          );
+        let apiResponse = returnAPIStatus(result.data);
+        if (apiResponse.success) {
+          if (result.data != undefined) {
+            this.snackBar.openFromComponent(
+              ToasterComponent,
+              showAPIStatus(
+                result.data || [{ isSuccess: true }],
+                result.message,
+                'Create',
+              ),
+            );
+            this.createFieldViewsForTable(result.data, droppedWidget);
+          } else if ('error' in result) {
+            this.commonService.setMagicModeLoaderListener(false);
+            this.snackBar.openFromComponent(
+              ToasterComponent,
+              showAPIStatus(
+                [],
+                result.data[apiResponse.failedIndex || 0].message,
+              ),
+            );
+          }
         }
       },
       (err) => {
@@ -1505,24 +1531,36 @@ export class ContainerComponent {
         this.backendService.write(fieldViewApiData).subscribe(
           (result) => {
             console.log('Table fieldView added ', result);
-            let tableFieldView = {};
-            let tableCardFieldView = {};
+            let apiResponse = returnAPIStatus(result.data);
+            if (apiResponse.success) {
+              let tableFieldView = {};
+              let tableCardFieldView = {};
 
-            result.data.forEach((data: any) => {
-              if (data.data) {
-                //this is a table
-                if (data.data.view['1240'].valRepresentation == 4) {
-                  tableFieldView = data.data;
-                } else if (data.data.view['1240'].valRepresentation == 44) {
-                  tableCardFieldView = data.data;
+              result.data.forEach((data: any) => {
+                if (data.data) {
+                  //this is a table
+                  if (data.data.view['1240'].valRepresentation == 4) {
+                    tableFieldView = data.data;
+                  } else if (data.data.view['1240'].valRepresentation == 44) {
+                    tableCardFieldView = data.data;
+                  }
                 }
-              }
-            });
+              });
 
-            //store field and fieldView of table and table card
-            let tableData = [tableField, tableFieldView];
-            let tableCardData = [tableCardField, tableCardFieldView];
-            this.createListViewMap(tableData, tableCardData);
+              //store field and fieldView of table and table card
+              let tableData = [tableField, tableFieldView];
+              let tableCardData = [tableCardField, tableCardFieldView];
+              this.createListViewMap(tableData, tableCardData);
+            } else {
+              this.commonService.setMagicModeLoaderListener(false);
+              this.snackBar.openFromComponent(
+                ToasterComponent,
+                showAPIStatus(
+                  [],
+                  result.data[apiResponse.failedIndex || 0].message,
+                ),
+              );
+            }
           },
           (error) => {
             this.commonService.setMagicModeLoaderListener(false);
@@ -1603,24 +1641,36 @@ export class ContainerComponent {
 
         this.backendService.write(fieldViewApiData).subscribe(
           (result) => {
-            let tableFieldView = {};
-            let tableCardFieldView = {};
+            let apiResponse = returnAPIStatus(result.data);
+            if (apiResponse.success) {
+              let tableFieldView = {};
+              let tableCardFieldView = {};
 
-            result.data.forEach((data: any) => {
-              if (data.data) {
-                //this is a table
-                if (data.data.view['1240'].valRepresentation == 4) {
-                  tableFieldView = data.data;
-                } else if (data.data.view['1240'].valRepresentation == 44) {
-                  tableCardFieldView = data.data;
+              result.data.forEach((data: any) => {
+                if (data.data) {
+                  //this is a table
+                  if (data.data.view['1240'].valRepresentation == 4) {
+                    tableFieldView = data.data;
+                  } else if (data.data.view['1240'].valRepresentation == 44) {
+                    tableCardFieldView = data.data;
+                  }
                 }
-              }
-            });
+              });
 
-            //store field and fieldView of table and table card
-            let tableData = [tableField, tableFieldView];
-            let tableCardData = [tableCardField, tableCardFieldView];
-            this.createListViewMap(tableData, tableCardData);
+              //store field and fieldView of table and table card
+              let tableData = [tableField, tableFieldView];
+              let tableCardData = [tableCardField, tableCardFieldView];
+              this.createListViewMap(tableData, tableCardData);
+            } else {
+              this.commonService.setMagicModeLoaderListener(false);
+              this.snackBar.openFromComponent(
+                ToasterComponent,
+                showAPIStatus(
+                  [],
+                  result.data[apiResponse.failedIndex || 0].message,
+                ),
+              );
+            }
           },
           (error) => {
             this.commonService.setMagicModeLoaderListener(false);
@@ -1671,12 +1721,24 @@ export class ContainerComponent {
 
       this.backendService.write(fieldViewApiData).subscribe(
         (result) => {
-          let viewObject = {
-            key: tableCardData[0].key,
-            fieldviews_id: tableCardData[1]._id,
-            viewMapId: result.data[0].data._id,
-          };
-          this.insertTableIntoViewMap(tableCardData[0]._id, viewObject);
+          let apiResponse = returnAPIStatus(result.data);
+          if (apiResponse.success) {
+            let viewObject = {
+              key: tableCardData[0].key,
+              fieldviews_id: tableCardData[1]._id,
+              viewMapId: result.data[0].data._id,
+            };
+            this.insertTableIntoViewMap(tableCardData[0]._id, viewObject);
+          } else {
+            this.commonService.setMagicModeLoaderListener(false);
+            this.snackBar.openFromComponent(
+              ToasterComponent,
+              showAPIStatus(
+                [],
+                result.data[apiResponse.failedIndex || 0].message,
+              ),
+            );
+          }
         },
         (error) => {
           this.commonService.setMagicModeLoaderListener(false);
@@ -1710,17 +1772,29 @@ export class ContainerComponent {
       };
       this.backendService.updateAPI(data).subscribe(
         (result: any) => {
-          this.containerFieldChanged(this.changedItems);
-          // this.commonService.changePage(0);
-          this.commonService.setMagicModeLoaderListener(false);
-          this.snackBar.openFromComponent(
-            ToasterComponent,
-            showAPIStatus(
-              result.data || [{ isSuccess: true }],
-              result.message,
-              'Update',
-            ),
-          );
+          let apiResponse = returnAPIStatus(result.data);
+          if (apiResponse.success) {
+            this.containerFieldChanged(this.changedItems);
+            // this.commonService.changePage(0);
+            this.commonService.setMagicModeLoaderListener(false);
+            this.snackBar.openFromComponent(
+              ToasterComponent,
+              showAPIStatus(
+                result.data || [{ isSuccess: true }],
+                result.message,
+                'Update',
+              ),
+            );
+          } else {
+            this.commonService.setMagicModeLoaderListener(false);
+            this.snackBar.openFromComponent(
+              ToasterComponent,
+              showAPIStatus(
+                [],
+                result.data[apiResponse.failedIndex || 0].message,
+              ),
+            );
+          }
         },
         (err) => {
           this.commonService.setMagicModeLoaderListener(false);
@@ -1789,15 +1863,27 @@ export class ContainerComponent {
     this.commonService.setMagicModeLoaderListener(true);
     this.backendService.write(data).subscribe(
       (result: any) => {
-        this.createFieldViews(fieldViews, result.data[0].data); //! ONLY HANDLING FOR SINGLE CREATE
-        this.snackBar.openFromComponent(
-          ToasterComponent,
-          showAPIStatus(
-            result.data || [{ isSuccess: true }],
-            result.message,
-            'Create',
-          ),
-        );
+        let apiResponse = returnAPIStatus(result.data);
+        if (apiResponse.success) {
+          this.createFieldViews(fieldViews, result.data[0].data); //! ONLY HANDLING FOR SINGLE CREATE
+          this.snackBar.openFromComponent(
+            ToasterComponent,
+            showAPIStatus(
+              result.data || [{ isSuccess: true }],
+              result.message,
+              'Create',
+            ),
+          );
+        } else {
+          this.commonService.setMagicModeLoaderListener(false);
+          this.snackBar.openFromComponent(
+            ToasterComponent,
+            showAPIStatus(
+              [],
+              result.data[apiResponse.failedIndex || 0].message,
+            ),
+          );
+        }
       },
       (error) => {
         this.commonService.setMagicModeLoaderListener(false);
@@ -1846,25 +1932,36 @@ export class ContainerComponent {
 
     this.backendService.write(data).subscribe(
       (result: any) => {
-        let fieldviews_id = result.savedData._id;
-        let viewMapObj: any = {
-          key: fieldKey,
-          fieldviews_id: result.savedData._id,
-        };
+        let apiResponse = returnAPIStatus(result.data);
+        if (apiResponse.success) {
+          let fieldviews_id = result.savedData._id;
+          let viewMapObj: any = {
+            key: fieldKey,
+            fieldviews_id: result.savedData._id,
+          };
 
-        let fieldObj = {
-          _id: fieldId,
-        };
+          let fieldObj = {
+            _id: fieldId,
+          };
 
-        this.insertInViewMap(viewMapObj, fieldObj, result.savedData);
-        this.snackBar.openFromComponent(
-          ToasterComponent,
-          showAPIStatus(
-            result.data || [{ isSuccess: true }],
-            result.message,
-            'Create',
-          ),
-        );
+          this.insertInViewMap(viewMapObj, fieldObj, result.savedData);
+          this.snackBar.openFromComponent(
+            ToasterComponent,
+            showAPIStatus(
+              result.data || [{ isSuccess: true }],
+              result.message,
+              'Create',
+            ),
+          );
+        } else {
+          this.snackBar.openFromComponent(
+            ToasterComponent,
+            showAPIStatus(
+              [],
+              result.data[apiResponse.failedIndex || 0].message,
+            ),
+          );
+        }
       },
       (error) => {
         this.snackBar.openFromComponent(
@@ -1899,23 +1996,35 @@ export class ContainerComponent {
 
     this.backendService.write(data).subscribe(
       (result: any) => {
-        let viewMapObj: any = {
-          key: fieldKey,
-          fieldviews_id: result.data[0].data._id,
-        };
-        if (result.data[0].data.view['1240'].valRepresentation == 33) {
-          // viewMapObj['elementType'] = 3;
-        }
+        let apiResponse = returnAPIStatus(result.data);
+        if (apiResponse.success) {
+          let viewMapObj: any = {
+            key: fieldKey,
+            fieldviews_id: result.data[0].data._id,
+          };
+          if (result.data[0].data.view['1240'].valRepresentation == 33) {
+            // viewMapObj['elementType'] = 3;
+          }
 
-        this.insertInViewMap(viewMapObj, field, result.data[0].data);
-        this.snackBar.openFromComponent(
-          ToasterComponent,
-          showAPIStatus(
-            result.data || [{ isSuccess: true }],
-            result.message,
-            'Create',
-          ),
-        );
+          this.insertInViewMap(viewMapObj, field, result.data[0].data);
+          this.snackBar.openFromComponent(
+            ToasterComponent,
+            showAPIStatus(
+              result.data || [{ isSuccess: true }],
+              result.message,
+              'Create',
+            ),
+          );
+        } else {
+          this.commonService.setMagicModeLoaderListener(false);
+          this.snackBar.openFromComponent(
+            ToasterComponent,
+            showAPIStatus(
+              [],
+              result.data[apiResponse.failedIndex || 0].message,
+            ),
+          );
+        }
       },
       (error) => {
         this.commonService.setMagicModeLoaderListener(false);
@@ -1966,34 +2075,46 @@ export class ContainerComponent {
     };
     this.backendService.updateAPI(data).subscribe(
       (result: any) => {
-        this.containerFieldChanged(this.changedItems);
+        let apiResponse = returnAPIStatus(result.data);
+        if (apiResponse.success) {
+          this.containerFieldChanged(this.changedItems);
 
-        console.log('!! response from updateAPI', result);
-        this.commonService.setCompleteViewMap(result.data[0].data);
-        this.commonService.setViewDetails(result.data.view, result.data._id);
-        this.child[id] = newField;
-        this.child = structuredClone(this.child);
-        let floatingWindow = structuredClone(newField);
-        floatingWindow['fieldviews_id'] = fieldView._id;
-        this.commonService.handleSelect({
-          field: floatingWindow,
-          action: 'create',
-        });
-        // this.commonService.setHandleContainerDrop(this.element._id || '');
+          console.log('!! response from updateAPI', result);
+          this.commonService.setCompleteViewMap(result.data[0].data);
+          this.commonService.setViewDetails(result.data.view, result.data._id);
+          this.child[id] = newField;
+          this.child = structuredClone(this.child);
+          let floatingWindow = structuredClone(newField);
+          floatingWindow['fieldviews_id'] = fieldView._id;
+          this.commonService.handleSelect({
+            field: floatingWindow,
+            action: 'create',
+          });
+          // this.commonService.setHandleContainerDrop(this.element._id || '');
 
-        this.onAddContainerItems(id);
+          this.onAddContainerItems(id);
 
-        //--------seemed unnecessary as of now
+          //--------seemed unnecessary as of now
 
-        // window.dispatchEvent(new Event('resize'));
-        this.snackBar.openFromComponent(
-          ToasterComponent,
-          showAPIStatus(
-            result.data || [{ isSuccess: true }],
-            result.message,
-            'Update',
-          ),
-        );
+          // window.dispatchEvent(new Event('resize'));
+          this.snackBar.openFromComponent(
+            ToasterComponent,
+            showAPIStatus(
+              result.data || [{ isSuccess: true }],
+              result.message,
+              'Update',
+            ),
+          );
+        } else {
+          this.commonService.setMagicModeLoaderListener(false);
+          this.snackBar.openFromComponent(
+            ToasterComponent,
+            showAPIStatus(
+              [],
+              result.data[apiResponse.failedIndex || 0].message,
+            ),
+          );
+        }
       },
       (error) => {
         console.log('!! error from updateAPI');
@@ -2142,15 +2263,27 @@ export class ContainerComponent {
     };
     this.backendService.updateAPI(fieldViewData).subscribe(
       (fieldViewResult: any) => {
-        this.snackBar.openFromComponent(
-          ToasterComponent,
-          showAPIStatus(
-            fieldViewResult.data || [{ isSuccess: true }],
-            fieldViewResult.message,
-            'Update',
-          ),
-        );
-        this.commonService.changePage(0);
+        let apiResponse = returnAPIStatus(fieldViewResult.data);
+        if (apiResponse.success) {
+          this.snackBar.openFromComponent(
+            ToasterComponent,
+            showAPIStatus(
+              fieldViewResult.data || [{ isSuccess: true }],
+              fieldViewResult.message,
+              'Update',
+            ),
+          );
+          this.commonService.changePage(0);
+        } else {
+          this.snackBar.openFromComponent(
+            ToasterComponent,
+            showAPIStatus(
+              [],
+              fieldViewResult.data[apiResponse.failedIndex || 0].message,
+              'Update',
+            ),
+          );
+        }
       },
       (error: any) => {
         this.commonService.setMagicModeLoaderListener(false);
@@ -2197,15 +2330,27 @@ export class ContainerComponent {
 
     this.backendService.updateAPI(fieldViewData).subscribe(
       (fieldViewResult: any) => {
-        // this.snackBar.openFromComponent(
-        //   ToasterComponent,
-        //   showAPIStatus(
-        //     fieldViewResult.data || [{ isSuccess: true }],
-        //     fieldViewResult.message,
-        //     'Update',
-        //   ),
-        // );
-        this.commonService.changePage(0);
+        let apiResponse = returnAPIStatus(fieldViewResult.data);
+        if (apiResponse.success) {
+          // this.snackBar.openFromComponent(
+          //   ToasterComponent,
+          //   showAPIStatus(
+          //     fieldViewResult.data || [{ isSuccess: true }],
+          //     fieldViewResult.message,
+          //     'Update',
+          //   ),
+          // );
+          this.commonService.changePage(0);
+        } else {
+          this.snackBar.openFromComponent(
+            ToasterComponent,
+            showAPIStatus(
+              [],
+              fieldViewResult.data[apiResponse.failedIndex || 0].message,
+              'Update',
+            ),
+          );
+        }
       },
       (error: any) => {
         this.commonService.setMagicModeLoaderListener(false);
@@ -2246,15 +2391,27 @@ export class ContainerComponent {
 
     this.backendService.updateAPI(fieldViewData).subscribe(
       (fieldViewResult: any) => {
-        this.snackBar.openFromComponent(
-          ToasterComponent,
-          showAPIStatus(
-            fieldViewResult.data || [{ isSuccess: true }],
-            fieldViewResult.message,
-            'Update',
-          ),
-        );
-        this.commonService.changePage(0);
+        let apiResponse = returnAPIStatus(fieldViewResult.data);
+        if (apiResponse.success) {
+          this.snackBar.openFromComponent(
+            ToasterComponent,
+            showAPIStatus(
+              fieldViewResult.data || [{ isSuccess: true }],
+              fieldViewResult.message,
+              'Update',
+            ),
+          );
+          this.commonService.changePage(0);
+        } else {
+          this.snackBar.openFromComponent(
+            ToasterComponent,
+            showAPIStatus(
+              [],
+              fieldViewResult.data[apiResponse.failedIndex || 0].message,
+              'Update',
+            ),
+          );
+        }
       },
       (error: any) => {
         this.snackBar.openFromComponent(

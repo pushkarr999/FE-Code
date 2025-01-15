@@ -1,0 +1,48 @@
+import { Component } from '@angular/core';
+import { MatDialogRef } from '@angular/material/dialog';
+
+@Component({
+  selector: 'app-save-filter-modal',
+  templateUrl: './save-filter-modal.component.html',
+  styleUrls: ['./save-filter-modal.component.scss'],
+})
+export class SaveFilterModalComponent {
+  constructor(public dialogRef: MatDialogRef<SaveFilterModalComponent>) {}
+
+  element = {
+    name: 'Save as',
+    visibility: 2,
+    valRepresentation: 11,
+    canEdit: true,
+    placeholder: 'Enter name',
+    fValue: '',
+    1240: {
+      visibility: 2,
+    },
+  };
+
+  btnElement = {
+    name: 'Save',
+    key: 'saveCurrentFilter',
+    disabled: false,
+    theme: {
+      'font-family': 'poppins',
+      '--btn-hover-color': '#F8F9FA',
+      '--btn-click-color': '#E9ECEF',
+      '--button-disabled-color': 'yellow  ',
+    },
+    fIcon: 'save',
+    valRepresentation: 2,
+  };
+  modalClose() {
+    this.dialogRef.close();
+  }
+  SaveClicked() {
+    console.log('Save clicked...', structuredClone(this.element));
+    let obj = {
+      action: 'save',
+      name: this.element.fValue,
+    };
+    this.dialogRef.close(obj);
+  }
+}

@@ -1,0 +1,120 @@
+<div class="toggleContainer" [customStyle]="element">
+  <div
+    class="labelAndIcon"
+    *ngIf="
+      element &&
+      ((element[1240] &&
+        element[1240].visibility !== undefined &&
+        element[1240].visibility !== VISIBILITY_ENUM['VALUE'] &&
+        element[1240].visibility !== VISIBILITY_ENUM['VALUE_WITH_CAPTION']) ||
+        (element.visibility !== undefined &&
+          element.visibility !== VISIBILITY_ENUM['VALUE'] &&
+          element.visibility !== VISIBILITY_ENUM['VALUE_WITH_CAPTION']))
+    "
+    [ngClass]="hideLabel ? '' : 'minWidthLabelAndIcon'"
+  >
+    <label
+      class="toggleLabel"
+      for="element.name"
+      [ngClass]="{ 'disabled-label': !element.canEdit }"
+      for="element.name"
+      *ngIf="
+        element &&
+        element[1240] &&
+        element[1240].visibility !== undefined &&
+        (element[1240].visibility ==
+          VISIBILITY_ENUM['LABEL_WITH_COLON_AND_VALUE'] ||
+          element[1240].visibility == VISIBILITY_ENUM['LABEL'] ||
+          element[1240].visibility ==
+            VISIBILITY_ENUM['LABEL_WITH_VALUE_AND_CAPTION'])
+      "
+      #labelContent
+      [customToolTip]="tooltipText != undefined ? tooltipText : ''"
+      >{{ element.name }}
+    </label>
+    <span
+      class="colonSpace"
+      *ngIf="
+        element.name &&
+        element.name.length > 0 &&
+        element &&
+        element[1240] &&
+        element[1240].visibility !== undefined &&
+        (element[1240].visibility ==
+          VISIBILITY_ENUM['LABEL_WITH_COLON_AND_VALUE'] ||
+          element[1240].visibility ==
+            VISIBILITY_ENUM['LABEL_WITH_VALUE_AND_CAPTION'])
+      "
+      style="
+        font-size: 12px;
+        display: flex;
+        align-items: center;
+        padding-right: 4px;
+        font-family: inherit;
+        color: inherit;
+        font-size: inherit;
+      "
+    >
+      :
+    </span>
+    <mat-icon
+      *ngIf="
+        element.name &&
+        element.help &&
+        element.name.length > 0 &&
+        element &&
+        element[1240] &&
+        element[1240].visibility !== undefined &&
+        (element[1240].visibility ==
+          VISIBILITY_ENUM['LABEL_WITH_COLON_AND_VALUE'] ||
+          element[1240].visibility == VISIBILITY_ENUM['LABEL'] ||
+          element[1240].visibility ==
+            VISIBILITY_ENUM['LABEL_WITH_VALUE_AND_CAPTION'])
+      "
+      [svgIcon]="'tooltip'"
+      style="width: 12px; height: 18px; display: flex; align-items: center"
+      [customToolTip]="element.help"
+    ></mat-icon>
+  </div>
+  <label
+    class="switch"
+    *ngIf="
+      element &&
+      ((element[1240] &&
+        element[1240].visibility !== undefined &&
+        element[1240].visibility !== VISIBILITY_ENUM['LABEL']) ||
+        (element.visibility !== undefined &&
+          element.visibility !== VISIBILITY_ENUM['LABEL']))
+    "
+    matTooltipClass="custom-tooltip"
+  >
+    <input
+      type="checkbox"
+      [(ngModel)]="element.fValue"
+      (ngModelChange)="valueChanged($event)"
+      [disabled]="!element.canEdit || (magicModeEnabled && !inMagicModal)"
+      [ngClass]="{ disabledToggle: !element.canEdit }"
+    />
+    <span
+      class="slider"
+      [ngClass]="element.fValue ? 'checked' : 'unchecked'"
+      [ngClass]="{ disabledToggle: !element.canEdit }"
+    ></span>
+  </label>
+
+  <!-- this is for the caption -->
+  <div class="captions">
+    <label
+      class="toggleLabel"
+      *ngIf="
+        element &&
+        element[1240] &&
+        element[1240].visibility !== undefined &&
+        (element[1240].visibility ==
+          VISIBILITY_ENUM['LABEL_WITH_VALUE_AND_CAPTION'] ||
+          element[1240].visibility == VISIBILITY_ENUM['VALUE_WITH_CAPTION'])
+      "
+      >{{ captionLabel }}</label
+    >
+  </div>
+</div>

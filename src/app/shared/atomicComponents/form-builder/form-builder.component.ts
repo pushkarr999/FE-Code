@@ -57,6 +57,7 @@ import {
   parseTypeSelectionAndM2MField,
   removeFromViewMap,
   showAPIStatus,
+  returnAPIStatus,
   unflattenObject,
   parseInfluxData,
 } from 'src/app/utilities/helpers';
@@ -712,25 +713,38 @@ export class FormBuilderComponent implements OnInit, OnChanges {
                     // update viewMap
                     this.backendService.updateAPI(viewMapToBeUpdated).subscribe(
                       (result) => {
-                        this.commonService.setCompleteViewMap(
-                          result.data[0].data,
-                        );
-                        this.grid.removeWidget(widget, false, true);
-                        if (element._id == objectKeys[objectKeys.length - 1]) {
-                          if (this.element._id)
-                            this.commonService.setHandleFormDelete(
-                              this.element._id,
-                            );
+                        let apiResponse = returnAPIStatus(result.data);
+                        if (apiResponse.success) {
+                          this.commonService.setCompleteViewMap(
+                            result.data[0].data,
+                          );
+                          this.grid.removeWidget(widget, false, true);
+                          if (
+                            element._id == objectKeys[objectKeys.length - 1]
+                          ) {
+                            if (this.element._id)
+                              this.commonService.setHandleFormDelete(
+                                this.element._id,
+                              );
+                          }
+                          // this.notifyMain();
+                          this.snackBar.openFromComponent(
+                            ToasterComponent,
+                            showAPIStatus(
+                              result.data || [{ isSuccess: true }],
+                              result.message,
+                              'Update',
+                            ),
+                          );
+                        } else {
+                          this.snackBar.openFromComponent(
+                            ToasterComponent,
+                            showAPIStatus(
+                              [],
+                              result.data[apiResponse.failedIndex || 0].message,
+                            ),
+                          );
                         }
-                        // this.notifyMain();
-                        this.snackBar.openFromComponent(
-                          ToasterComponent,
-                          showAPIStatus(
-                            result.data || [{ isSuccess: true }],
-                            result.message,
-                            'Update',
-                          ),
-                        );
                       },
                       (error: any) => {
                         //console.log('!! error from updateAPI', error);
@@ -992,6 +1006,7 @@ export class FormBuilderComponent implements OnInit, OnChanges {
           newWidget: GridStackNode,
         ) => {
           //delete dropped widget
+          console.log('Dropped a widget');
 
           let elementN: any = document.getElementById(this.element.key || '');
           //console.log('Cleared event handlers', this.eventHandlers, elementN);
@@ -1032,7 +1047,7 @@ export class FormBuilderComponent implements OnInit, OnChanges {
               data = NEW_COMPONENT_DATA[id];
               data[0].dbConfig.source = this.collection;
               if (this.viewMapType !== undefined) {
-                data[0]['typeId'] = [this.viewMapType, '00000000'];
+                data[0]['typeId'] = [this.viewMapType];
               } else {
                 data[0]['typeId'] = ['00000000'];
               }
@@ -1045,7 +1060,7 @@ export class FormBuilderComponent implements OnInit, OnChanges {
                 data = NEW_FIELDS_DATA[id];
                 data[0].dbConfig.source = this.collection;
                 if (this.viewMapType !== undefined) {
-                  data[0]['typeId'] = [this.viewMapType, '00000000'];
+                  data[0]['typeId'] = [this.viewMapType];
                 } else {
                   data[0]['typeId'] = ['00000000'];
                 }
@@ -1170,15 +1185,11 @@ export class FormBuilderComponent implements OnInit, OnChanges {
   updateField(typeId: any, id: string, remove: boolean) {
     let typeArray = [];
 
-    if (typeof typeId == 'string') {
-      const validJsonStr = typeId.replace(/'/g, '"');
-      // Parse the modified string using JSON.parse
-      typeArray = JSON.parse(validJsonStr);
-    }
-
     let includesType = true;
-    if (typeArray == undefined) {
+    if (typeId == undefined || typeId == null) {
       typeArray = [];
+    } else {
+      typeArray = typeId;
     }
     if (this.viewMapType !== undefined) {
       if (!typeId.includes(this.viewMapType) && !remove) {
@@ -1213,15 +1224,23 @@ export class FormBuilderComponent implements OnInit, OnChanges {
       this.backendService.updateAPI(data).subscribe(
         (result: any) => {
           //console.log('!! response from updateAPI', result);
-
-          this.snackBar.openFromComponent(
-            ToasterComponent,
-            showAPIStatus(
-              result.data || [{ isSuccess: true }],
-              result.message,
-              'Update',
-            ),
-          );
+          let apiResponse = returnAPIStatus(result.data);
+          if (apiResponse.success) {
+            this.snackBar.openFromComponent(
+              ToasterComponent,
+              showAPIStatus(
+                result.data || [{ isSuccess: true }],
+                result.message,
+                'Update',
+              ),
+            );
+          } else {
+            this.commonService.setMagicModeLoaderListener(false);
+            this.snackBar.openFromComponent(
+              ToasterComponent,
+              showAPIStatus([], result.data[apiResponse.failedIndex || 0]),
+            );
+          }
         },
         (error) => {
           //console.log('!! error from updateAPI', error);
@@ -1516,30 +1535,42 @@ export class FormBuilderComponent implements OnInit, OnChanges {
         this.backendService.updateAPI(fieldViewData).subscribe(
           (fieldViewResult: any) => {
             //console.log('!! response from updateAPI', fieldViewResult);
-
-            if (!this.dialogFieldDropped) {
-              // this.snackBar.openFromComponent(
-              //   ToasterComponent,
-              //   showAPIStatus(
-              //     fieldViewResult.data || [{ isSuccess: true }],
-              //     fieldViewResult.message,
-              //     'update',
-              //   ),
-              // );
-            }
-
-            if (
-              !this.formFieldChangeDueToDelete &&
-              !this.formFieldChangeDueToDrop
-            ) {
-              this.commonService.setMagicModeLoaderListener(false);
-            }
-            if (this.formFieldChangeDueToDelete) {
-              this.formFieldChangeDueToDelete = false;
-              if (this.element._id) {
-                this.commonService.setHandleFormDelete(this.element._id);
-                //console.log('Change form now');
+            let apiResponse = returnAPIStatus(fieldViewResult.data);
+            if (apiResponse.success) {
+              if (!this.dialogFieldDropped) {
+                // this.snackBar.openFromComponent(
+                //   ToasterComponent,
+                //   showAPIStatus(
+                //     fieldViewResult.data || [{ isSuccess: true }],
+                //     fieldViewResult.message,
+                //     'update',
+                //   ),
+                // );
               }
+
+              if (
+                !this.formFieldChangeDueToDelete &&
+                !this.formFieldChangeDueToDrop
+              ) {
+                this.commonService.setMagicModeLoaderListener(false);
+              }
+              if (this.formFieldChangeDueToDelete) {
+                this.formFieldChangeDueToDelete = false;
+                if (this.element._id) {
+                  this.commonService.setHandleFormDelete(this.element._id);
+                  //console.log('Change form now');
+                }
+              }
+            } else {
+              this.commonService.setMagicModeLoaderListener(false);
+              this.snackBar.openFromComponent(
+                ToasterComponent,
+                showAPIStatus(
+                  [],
+                  fieldViewData.data[apiResponse.failedIndex || 0].message,
+                  'Update',
+                ),
+              );
             }
           },
           (error: any) => {
@@ -1804,14 +1835,27 @@ export class FormBuilderComponent implements OnInit, OnChanges {
     this.backendService.write(data).subscribe(
       (result: any) => {
         //console.log('!! response from write', result);
-        this.createFieldViews(fieldViews, result.data[0].data);
+        let apiResponse = returnAPIStatus(result.data);
+        if (apiResponse.success) {
+          this.createFieldViews(fieldViews, result.data[0].data);
+        } else {
+          this.commonService.setMagicModeLoaderListener(false);
+          this.snackBar.openFromComponent(
+            ToasterComponent,
+            showAPIStatus(
+              [],
+              result.data[apiResponse.failedIndex || 0].message,
+              'Create',
+            ),
+          );
+        }
         // this.snackBar.openFromComponent(
         //   ToasterComponent,
         //   showAPIStatus(result.data, result.message, 'Create'),
         // );
       },
       (error) => {
-        //console.log('!! error from write', error);
+        console.log('!! error from write', error);
         this.commonService.setMagicModeLoaderListener(false);
         this.snackBar.openFromComponent(
           ToasterComponent,
@@ -1862,27 +1906,39 @@ export class FormBuilderComponent implements OnInit, OnChanges {
     this.backendService.write(data).subscribe(
       (result: any) => {
         //console.log('!! response from write', result, item);
-        let fieldviews_id = result.data[0].data._id;
-        let viewMapObj: any = {
-          key: item.key,
-          fieldviews_id: result.data[0].data._id,
-        };
+        let apiResponse = returnAPIStatus(result.data);
+        if (apiResponse.success) {
+          let fieldviews_id = result.data[0].data._id;
+          let viewMapObj: any = {
+            key: item.key,
+            fieldviews_id: result.data[0].data._id,
+          };
 
-        let fieldObj = {
-          _id: item.field_id,
-          field_id: item.field_id,
-        };
+          let fieldObj = {
+            _id: item.field_id,
+            field_id: item.field_id,
+          };
 
-        this.insertInViewMap(
-          viewMapObj,
-          fieldObj,
-          result.data[0].data,
-          'existingField',
-        );
-        // this.snackBar.openFromComponent(
-        //   ToasterComponent,
-        //   showAPIStatus(result.data, result.message, 'Create'),
-        // );
+          this.insertInViewMap(
+            viewMapObj,
+            fieldObj,
+            result.data[0].data,
+            'existingField',
+          );
+          // this.snackBar.openFromComponent(
+          //   ToasterComponent,
+          //   showAPIStatus(result.data, result.message, 'Create'),
+          // );
+        } else {
+          this.snackBar.openFromComponent(
+            ToasterComponent,
+            showAPIStatus(
+              [],
+              result.data[apiResponse.failedIndex || 0].message,
+              'Create',
+            ),
+          );
+        }
       },
       (error) => {
         //console.log('!! error from write', error);
@@ -1918,21 +1974,34 @@ export class FormBuilderComponent implements OnInit, OnChanges {
 
     this.backendService.write(data).subscribe(
       (result: any) => {
-        //console.log('!! response from write', result);
-        let viewMapObj: any = {
-          key: fieldKey,
-          fieldviews_id: result.data[0].data._id,
-        };
+        let apiResponse = returnAPIStatus(result.data);
+        if (apiResponse.success) {
+          //console.log('!! response from write', result);
+          let viewMapObj: any = {
+            key: fieldKey,
+            fieldviews_id: result.data[0].data._id,
+          };
 
-        this.insertInViewMap(viewMapObj, field, result.data[0].data);
-        // this.snackBar.openFromComponent(
-        //   ToasterComponent,
-        //   showAPIStatus(
-        //     result.data || [{ isSuccess: true }],
-        //     result.message,
-        //     'create',
-        //   ),
-        // );
+          this.insertInViewMap(viewMapObj, field, result.data[0].data);
+          // this.snackBar.openFromComponent(
+          //   ToasterComponent,
+          //   showAPIStatus(
+          //     result.data || [{ isSuccess: true }],
+          //     result.message,
+          //     'create',
+          //   ),
+          // );
+        } else {
+          this.commonService.setMagicModeLoaderListener(false);
+          this.snackBar.openFromComponent(
+            ToasterComponent,
+            showAPIStatus(
+              [],
+              result.data[apiResponse.failedIndex || 0].message,
+              'Create',
+            ),
+          );
+        }
       },
       (error) => {
         //console.log('!! error from write', error);
@@ -2000,47 +2069,60 @@ export class FormBuilderComponent implements OnInit, OnChanges {
     }
     this.backendService.updateAPI(data).subscribe(
       (result: any) => {
-        this.formFieldChanged(this.changedItems, this.droppedFieldView);
+        let apiResponse = returnAPIStatus(result.data);
+        if (apiResponse.success) {
+          this.formFieldChanged(this.changedItems, this.droppedFieldView);
 
-        //console.log('!! response from updateAPI', result);
-        // this.commonService.setCompleteViewMap(result.data);
-        this.commonService.setCommonViewMap(result.data);
-        this.commonService.setViewDetails(result.data.view, result.data._id);
-        if (this.gridsterPolicy !== undefined) {
-          this.gridsterPolicy[id] = newField;
-          this.gridsterPolicy = structuredClone(this.gridsterPolicy);
-          this.addControls();
+          //console.log('!! response from updateAPI', result);
+          // this.commonService.setCompleteViewMap(result.data);
+          this.commonService.setCommonViewMap(result.data);
+          this.commonService.setViewDetails(result.data.view, result.data._id);
+          if (this.gridsterPolicy !== undefined) {
+            this.gridsterPolicy[id] = newField;
+            this.gridsterPolicy = structuredClone(this.gridsterPolicy);
+            this.addControls();
+          } else {
+            this.gridsterPolicy = {};
+            this.gridsterPolicy[id] = newField;
+            this.gridsterPolicy = structuredClone(this.gridsterPolicy);
+            this.addControls();
+          }
+          //console.log('Gridster Policy after update ', this.gridsterPolicy);
+          //console.log('Element after update ', this.element);
+          this.tempGridsterPolicy = structuredClone(this.gridsterPolicy);
+          let floatingWindow = structuredClone(newField);
+          floatingWindow['fieldviews_id'] = fieldView._id;
+          // window.dispatchEvent(new Event('resize'));
+
+          this.commonService.handleSelect({
+            field: floatingWindow,
+            action: action, // can be existingField
+          });
+
+          this.formFieldChangeDueToDrop = false;
+          this.commonService.setHandleFormDrop(this.element._id || '');
+          // this.commonService.changePage(0);
+          // this.selectItem(id);
+          this.setGridStackOptions();
+          this.snackBar.openFromComponent(
+            ToasterComponent,
+            showAPIStatus(
+              result.data || [{ isSuccess: true }],
+              result.message,
+              'Update',
+            ),
+          );
         } else {
-          this.gridsterPolicy = {};
-          this.gridsterPolicy[id] = newField;
-          this.gridsterPolicy = structuredClone(this.gridsterPolicy);
-          this.addControls();
+          this.commonService.setMagicModeLoaderListener(false);
+          this.snackBar.openFromComponent(
+            ToasterComponent,
+            showAPIStatus(
+              [],
+              result.data[apiResponse.failedIndex || 0].message,
+              'Update',
+            ),
+          );
         }
-        //console.log('Gridster Policy after update ', this.gridsterPolicy);
-        //console.log('Element after update ', this.element);
-        this.tempGridsterPolicy = structuredClone(this.gridsterPolicy);
-        let floatingWindow = structuredClone(newField);
-        floatingWindow['fieldviews_id'] = fieldView._id;
-        // window.dispatchEvent(new Event('resize'));
-
-        this.commonService.handleSelect({
-          field: floatingWindow,
-          action: action, // can be existingField
-        });
-
-        this.formFieldChangeDueToDrop = false;
-        this.commonService.setHandleFormDrop(this.element._id || '');
-        // this.commonService.changePage(0);
-        // this.selectItem(id);
-        this.setGridStackOptions();
-        this.snackBar.openFromComponent(
-          ToasterComponent,
-          showAPIStatus(
-            result.data || [{ isSuccess: true }],
-            result.message,
-            'Update',
-          ),
-        );
       },
       (error) => {
         //console.log('!! error from updateAPI', error);
@@ -2841,36 +2923,49 @@ export class FormBuilderComponent implements OnInit, OnChanges {
     this.isLoading = true;
     this.backendService.updateAPI(updateData).subscribe(
       (result: any) => {
-        // const updatedData = flattenObj(result.data);
-        // this.oldValue = structuredClone(newValue);
-        let resultData = result.data[0].data;
-        let resultKeys = Object.keys(result.data[0].data);
+        let apiResponse = returnAPIStatus(result.data);
+        if (apiResponse.success) {
+          // const updatedData = flattenObj(result.data);
+          // this.oldValue = structuredClone(newValue);
+          let resultData = result.data[0].data;
+          let resultKeys = Object.keys(result.data[0].data);
 
-        for (let resultKey of resultKeys) {
-          if (this.oldValue[resultKey] != undefined) {
-            this.oldValue[resultKey] = structuredClone(resultData[resultKey]);
+          for (let resultKey of resultKeys) {
+            if (this.oldValue[resultKey] != undefined) {
+              this.oldValue[resultKey] = structuredClone(resultData[resultKey]);
+            }
           }
+
+          this.isLoading = false;
+
+          const oldValueObject = mergeArrayOfObjects(this.oldValue);
+          this.commonService.setGlobalFormOldValue(
+            this.element.key + '',
+            structuredClone(oldValueObject),
+          );
+          this.commonService.setGlobalFormNewValue(this.element.key + '', {});
+
+          // this.data = { ...this.data, ...updatedData };
+          // this.makePolicy();
+          this.snackBar.openFromComponent(
+            ToasterComponent,
+            showAPIStatus(
+              result.data || [{ isSuccess: true }],
+              result.message,
+              'Update',
+            ),
+          );
+        } else {
+          this.isLoading = false;
+          this.snackBar.openFromComponent(
+            ToasterComponent,
+            showAPIStatus(
+              [],
+              result.data[apiResponse.failedIndex || 0].message,
+              'Update',
+            ),
+          );
         }
-
-        this.isLoading = false;
-
-        const oldValueObject = mergeArrayOfObjects(this.oldValue);
-        this.commonService.setGlobalFormOldValue(
-          this.element.key + '',
-          structuredClone(oldValueObject),
-        );
-        this.commonService.setGlobalFormNewValue(this.element.key + '', {});
-
-        // this.data = { ...this.data, ...updatedData };
-        // this.makePolicy();
-        this.snackBar.openFromComponent(
-          ToasterComponent,
-          showAPIStatus(
-            result.data || [{ isSuccess: true }],
-            result.message,
-            'Update',
-          ),
-        );
       },
       (error) => {
         this.isLoading = false;

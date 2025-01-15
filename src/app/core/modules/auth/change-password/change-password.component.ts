@@ -108,7 +108,7 @@ export class ChangePasswordComponent implements OnInit {
       }
 
       this.isLoading = true;
-      this.backendService.changePassword(data).subscribe(
+      this.backendService.resetPassword(data).subscribe(
         (result) => {
           this.isLoading = false;
           this.commonService.resetAuthDetail();

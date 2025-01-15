@@ -1,0 +1,77 @@
+<!-- <div class="verifyContainer" *ngIf="verifyType!='invitation'"> -->
+<!-- <div class="verifying" *ngIf="!hasVerificationFailed">
+    <div class="header">{{ title }}</div>
+    <div class="subtitle">
+      We have sent a link in your mail. Open it so we can verify you.
+    </div>
+    <div class="expiry" *ngIf="!linkExpired">
+      Link will expire after <span class="expiryTime"> 15 mins </span>
+    </div>
+    <div class="expired" *ngIf="linkExpired">Link has expired</div>
+    <div class="resend" [ngClass]="resendTime == 0 ? 'hide' : 'show'">
+      Resend link in <span class="resendTime">00:{{ resendTimeInString }}</span>
+    </div>
+    <app-auth-button
+      [element]="resendButton"
+      (click)="resendMail()"
+    ></app-auth-button>
+  </div>
+
+  <div *ngIf="hasVerificationFailed" class="verifcationFailed">
+    VERIFICATION FAILED
+    <mat-icon
+      style="width: 5rem; height: 5rem"
+      [svgIcon]="'authCross'"
+    ></mat-icon>
+    <div class="couldntVerify">Couldn’t verify Email</div>
+    <div class="errorMessage">
+      There was an error verifying your email on our end. Please try again or
+      contact support for help.
+    </div>
+    <div class="goBack" (click)="navigate('/login')">Go to login</div>
+  </div> -->
+<!-- </div> -->
+<div class="verifyContainer">
+  <div class="verifyingInvitation">
+    <div class="navbarLoader" *ngIf="isLoading && !isVerifyMail"></div>
+  </div>
+  <!-- *ngIf="verifyType=='invitation'" -->
+  <div
+    class="verifyingInvitation"
+    *ngIf="!hasVerificationFailed && !isLoading && verifyType == 'invitation'"
+  >
+    <mat-icon style="width: 3rem; height: 3rem" [svgIcon]="'tick'"></mat-icon>
+    <div class="header">{{ invitationTitle }}</div>
+    <div class="subtitle">You will be navigated to Sign In</div>
+  </div>
+  <div class="verifying" *ngIf="!hasVerificationFailed && isVerifyMail">
+    <div class="header">{{ title }}</div>
+    <div class="subtitle">
+      We have sent a link in your mail. Open it so we can verify you.
+    </div>
+    <div class="expiry" *ngIf="!linkExpired">
+      Link will expire after <span class="expiryTime"> 15 mins </span>
+    </div>
+    <div class="expired" *ngIf="linkExpired">Link has expired</div>
+    <div class="resend" [ngClass]="resendTime == 0 ? 'hide' : 'show'">
+      Resend link in <span class="resendTime">00:{{ resendTimeInString }}</span>
+    </div>
+    <app-auth-button
+      [element]="resendButton"
+      (click)="resendButton.canEdit ? resendMail() : {}"
+    ></app-auth-button>
+  </div>
+  <div *ngIf="hasVerificationFailed" class="verifcationFailed">
+    <!-- VERIFICATION FAILED -->
+    <mat-icon
+      style="width: 3rem; height: 3rem"
+      [svgIcon]="'authCross'"
+    ></mat-icon>
+    <div class="couldntVerify">Couldn’t verify Email</div>
+    <div class="errorMessage">
+      There was an error verifying your email on our end. Please try again or
+      contact support for help.
+    </div>
+    <div class="goBack" (click)="navigate('/login')">Go to login</div>
+  </div>
+</div>

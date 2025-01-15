@@ -1,0 +1,52 @@
+<div class="magicNavigationContainer">
+  <app-magic-dropdown
+    *ngIf="!viewMapRecord"
+    class="naviagtionType"
+    [element]="navigationType"
+    (selectEmitter)="collectionChanged($event)"
+  ></app-magic-dropdown>
+  <app-magic-dropdown
+    *ngIf="viewMapRecord"
+    class="viewMapList"
+    [element]="viewMapList"
+    (selectEmitter)="viewMapSelected($event, false)"
+  ></app-magic-dropdown>
+
+  <app-magic-dropdown
+    *ngIf="
+      !viewMapRecord &&
+      selectedCollection == 'workflows' &&
+      (activeViewIndex == 1 || activeViewIndex == 3)
+    "
+    class="flowType"
+    [element]="flowType"
+    (selectEmitter)="flowChanged($event)"
+  ></app-magic-dropdown>
+
+  <div class="viewSwitcher" *ngIf="!viewMapRecord">
+    <div
+      *ngFor="let item of views; let index = index"
+      [ngStyle]="{
+        'margin-left': index == views.length - 1 ? 'auto' : 'none',
+      }"
+    >
+      <span
+        class="view"
+        [ngStyle]="{
+          visibility:
+            selectedCollection != 'workflows' && index == 3
+              ? 'hidden'
+              : 'visible',
+        }"
+        [ngClass]="index == activeViewIndex ? 'active' : ''"
+        (click)="selectView(index, item.url)"
+      >
+        <mat-icon
+          class="icon"
+          [customToolTip]="item.name"
+          [svgIcon]="item.icon"
+        ></mat-icon>
+      </span>
+    </div>
+  </div>
+</div>

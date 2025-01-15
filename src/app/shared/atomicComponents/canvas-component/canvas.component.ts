@@ -23,6 +23,7 @@ import {
 import {
   flattenObj,
   getBifurcatedDataFromField,
+  returnAPIStatus,
   showAPIStatus,
   unflattenObject,
 } from 'src/app/utilities/helpers';
@@ -165,7 +166,7 @@ export class CanvasComponent implements OnInit, OnDestroy, AfterViewInit {
     console.log('initializeGridStack ');
     if (this.element.key !== undefined) {
       let element = document.getElementById(this.element.key);
-
+      console.log(' initializeGridStack element ', element);
       if (element) {
         if (this.grid) {
           this.grid.destroy(false); // Destroy the existing GridStack instance to reinitialize
@@ -283,18 +284,31 @@ export class CanvasComponent implements OnInit, OnDestroy, AfterViewInit {
       this.commonService.setGraphicData({ isLoading: true, data: null });
       this.backendService.updateAPI(fieldViewData).subscribe(
         (fieldViewResult: any) => {
-          this.snackBar.openFromComponent(
-            ToasterComponent,
-            showAPIStatus(
-              fieldViewResult.data || [{ isSuccess: true }],
-              'Widget updated successfully',
-              'Update',
-            ),
-          );
+          let apiResponse = returnAPIStatus(fieldViewResult.data);
+          if (apiResponse.success) {
+            this.snackBar.openFromComponent(
+              ToasterComponent,
+              showAPIStatus(
+                fieldViewResult.data || [{ isSuccess: true }],
+                'Widget updated successfully',
+                'Update',
+              ),
+            );
 
-          this.commonService.setGraphicData({ isLoading: false, data: null });
+            this.commonService.setGraphicData({ isLoading: false, data: null });
 
-          // this.onAddContainerItems(mainChangedItem)
+            // this.onAddContainerItems(mainChangedItem)
+          } else {
+            this.commonService.setMagicModeLoaderListener(false);
+            this.snackBar.openFromComponent(
+              ToasterComponent,
+              showAPIStatus(
+                [],
+                fieldViewResult.data[apiResponse.failedIndex || 0].message,
+                'Update',
+              ),
+            );
+          }
         },
         (error: any) => {
           this.commonService.setMagicModeLoaderListener(false);

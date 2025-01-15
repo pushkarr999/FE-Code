@@ -28,6 +28,7 @@ export class LabelTextComponent implements OnInit {
   @Input() isMagicModeEnabled!: boolean;
   @Input() showToolTip: boolean = false;
   @Input() tableInput: any;
+  @Input() fromTable = false;
 
   @ViewChild('labelContents') labelContent!: ElementRef;
   tooltipText: any = '';
@@ -93,6 +94,8 @@ export class LabelTextComponent implements OnInit {
           } else {
             this.item.fValue = text.substring(0, text.length - 1);
           }
+        } else {
+          this.item.fValue = '--';
         }
       } else if (this.item.fType == REV_TYPE_ENUM['MANY2ONE']) {
         if (this.tableInput.name) {
@@ -122,8 +125,8 @@ export class LabelTextComponent implements OnInit {
       }
     }
 
-    if (this.tableInput == null) {
-      // this.item.fValue = '--'
+    if (this.tableInput == null && this.fromTable) {
+      this.item.fValue = '--';
     }
   }
 

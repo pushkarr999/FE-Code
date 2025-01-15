@@ -144,6 +144,13 @@ textarea {
   cursor: pointer;
   top: 2.813rem;
 }
+.textAreaIconDisabled {
+  position: relative;
+  left: -6%;
+  width: 16px;
+  cursor: not-allowed;
+  top: 2.813rem;
+}
 // .textAreaIcon.expression {
 //   left: 78%;
 // }

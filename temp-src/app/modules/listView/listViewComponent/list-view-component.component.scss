@@ -1,0 +1,97 @@
+.listView {
+  overflow-x: hidden;
+  overflow-y: scroll;
+}
+
+.listViewComponent {
+  height: 100%;
+  display: block;
+
+  .headerListView {
+    height: 129.5px;
+    display: block;
+    overflow-x: hidden;
+    overflow-y: hidden;
+    box-shadow: 0px 2px 4px 0px #0000001f;
+    position: relative;
+    z-index: 1;
+  }
+
+  .bodyListView {
+    height: calc(100% - 129.5px);
+    display: block;
+    overflow-x: hidden;
+    overflow-y: scroll;
+  }
+}
+.listViewFail {
+  height: 100%;
+  width: 100%;
+
+  top: 25%;
+  left: 30%;
+  position: relative;
+  height: 40%;
+  width: 40%;
+}
+
+.overlayLoader {
+  width: 50px;
+  aspect-ratio: 1;
+  top: 40%;
+  left: 49%;
+  border-radius: 50%;
+  border: 8px solid #0000;
+  border-right-color: #326ee9;
+  position: relative;
+  animation: l24 1s infinite linear;
+}
+.overlayLoader:before,
+.overlayLoader:after {
+  content: "";
+  position: absolute;
+  inset: -8px;
+  border-radius: 50%;
+  border: inherit;
+  animation: inherit;
+  animation-duration: 2s;
+}
+.overlayLoader:after {
+  animation-duration: 4s;
+}
+@keyframes l24 {
+  100% {
+    transform: rotate(1turn);
+  }
+}
+
+.emptyPage {
+  height: 100%;
+  width: 100%;
+
+  top: 20%;
+  left: 25%;
+  position: relative;
+  height: 40%;
+  width: 40%;
+}
+
+.iconStyle {
+  justify-content: center;
+  align-content: center;
+  flex-wrap: wrap;
+  display: flex;
+  width: 2rem;
+  height: 2rem;
+}
+
+.loaderContainer {
+  display: flex;
+  height: 90%;
+  justify-content: center;
+  align-items: center;
+}
+
+.height-unset {
+  height: unset !important;
+}

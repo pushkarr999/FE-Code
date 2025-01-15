@@ -1,18 +1,15 @@
 {
-  "cSpell.words": [
-    "childs",
-    "Datetime",
-    "deeppurple",
-    "devkit",
-    "dont",
-    "Eazy",
-    "FIELDVIEW",
-    "fieldviews",
-    "Fvalue",
-    "gridstack",
-    "gridster",
-    "Textbox",
-    "unflatten",
-    "viewmaps"
-  ]
+  "[python]": {
+    "editor.formatOnType": true
+  },
+  "explorer.confirmDragAndDrop": false,
+  "workbench.editor.enablePreview": false,
+  "workbench.colorTheme": "Monokai",
+  "files.autoSaveDelay": 100,
+  "vim.useCtrlKeys": false,
+  "diffEditor.ignoreTrimWhitespace": false,
+  "javascript.updateImportsOnFileMove.enabled": "always",
+  "typescript.updateImportsOnFileMove.enabled": "always",
+  "editor.cursorSmoothCaretAnimation": "on",
+  "liveshare.connectionmode": "relay"
 }

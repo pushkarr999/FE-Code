@@ -1,0 +1,52 @@
+<div class="toggleContainer">
+  <label
+    class="toggleLabel"
+    [ngStyle]="{ width: removeLabelMinWith ? 'auto' : '23ch' }"
+    [ngClass]="{ 'disabled-label': !element.canEdit }"
+    for="element.name"
+    *ngIf="
+      element &&
+      ((element[1240] &&
+        element[1240].visibility !== undefined &&
+        element[1240].visibility !== VISIBILITY_ENUM['VALUE']) ||
+        (element.visibility !== undefined &&
+          element.visibility !== VISIBILITY_ENUM['VALUE']))
+    "
+    >{{ element.name
+    }}<span
+      *ngIf="
+        element.name &&
+        element.name.length > 0 &&
+        element &&
+        ((element[1240] &&
+          element[1240].visibility !== undefined &&
+          element[1240].visibility ==
+            VISIBILITY_ENUM['LABEL_WITH_COLON_AND_VALUE']) ||
+          (element.visibility !== undefined &&
+            element.visibility ==
+              VISIBILITY_ENUM['LABEL_WITH_COLON_AND_VALUE']))
+      "
+      >:</span
+    ></label
+  >
+  <label class="switch" matTooltipClass="custom-tooltip">
+    <input
+      *ngIf="
+        element &&
+        ((element[1240] &&
+          element[1240].visibility !== undefined &&
+          element[1240].visibility != VISIBILITY_ENUM['LABEL']) ||
+          (element.visibility == undefined &&
+            element.visibility != VISIBILITY_ENUM['LABEL']))
+      "
+      type="checkbox"
+      [(ngModel)]="element.fValue"
+    />
+    <span
+      class="slider"
+      (click)="toggle()"
+      [ngClass]="element.fValue ? 'checked' : 'unchecked'"
+      [ngStyle]="{ cursor: !element.canEdit ? 'not-allowed' : 'pointer' }"
+    ></span>
+  </label>
+</div>

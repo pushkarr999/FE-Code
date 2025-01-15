@@ -333,30 +333,51 @@ export class FilterComponent {
   event!: string;
   showDropdown = false; // Controls visibility of the dropdown
   dropdownPosition = {}; // Dropdown position dynamically
-  options: { name: string; key: string }[] = []; // Options for the dropdown
+  options: { name: string; key: string; check: boolean }[] = []; // Options for the dropdown
   firstElement!: any;
   resizeTimeout!: ReturnType<typeof setTimeout>;
   viewMapFetched!: boolean;
+  noData = false;
+  isLoading = false;
+  selectedOptions!: Record<string, any> | undefined;
 
   enterPressedInFocus(event: any[], trigger: any) {
-    console.log('Enter pressed in focus', event, this.filterInput);
+    // this.tempChips = event;
+    this.onMenuClosed(event);
     trigger.closeMenu();
-    this.chips = event;
     if (this.filterInput) {
       this.filterInput.nativeElement.focus();
     }
-    this.search(this.element);
+    // this.search(this.element);
   }
   onMenuOpened() {
     this.isMenuOpen = true;
   }
-  onMenuClosed() {
+
+  onMenuClosed(enterChips: any = null) {
     this.isMenuOpen = false;
-    this.tempChips = this.commonService.getChipsForFilter();
-    if (this.tempChips && this.tempChips.length > 0) {
-      this.chips = this.tempChips;
+    this.tempChips = enterChips
+      ? enterChips
+      : this.commonService.getChipsForFilter();
+    const filterData = this.commonService.getFilter();
+    let change = false;
+    if (this.tempChips.length !== this.chips.length) {
+      change = true;
+    } else {
+      for (let tCh = 0; tCh < this.tempChips.length; tCh++) {
+        if (
+          this.tempChips[tCh].key !== this.chips[tCh].key ||
+          this.tempChips[tCh].editableValue != this.chips[tCh].editableValue
+        ) {
+          change = true;
+          break;
+        }
+      }
     }
-    this.search(this.element);
+    if (change) {
+      this.chips = this.tempChips;
+      this.search(this.element);
+    }
     console.log('$menuClosed', this.isMenuOpen);
   }
 
@@ -449,7 +470,11 @@ export class FilterComponent {
   seeMoreClicked(event: Event) {
     console.log('event before see more called', this.event);
     // const eventType= this.event
-    this.apiData = { ...this.apiData, eventType: this.event };
+    this.apiData = {
+      ...this.apiData,
+      eventType: this.event,
+      selectedOption: this.selectedOptions,
+    };
     const openDialog = this.dialog.open(SearchSeeMoreComponent, {
       height: '75vh',
       width: '60vw',
@@ -461,6 +486,7 @@ export class FilterComponent {
   }
   callReadForDropdown() {
     this.apiCalled = true;
+    this.isLoading = true;
     const userCredentials = this.commonService.getUserCredentials();
     const data = {
       orgs_id: userCredentials.orgId,
@@ -483,34 +509,49 @@ export class FilterComponent {
         },
       },
     };
-    this.backendService.readv4(data).subscribe((result) => {
-      this.firstElement = result.result.data.listTable[0];
-      console.log(
-        'Logging result for deropdown read',
-        result,
-        result.result.data.paginator,
-        this.firstElement,
-      );
-      this.apiData = result;
-      if (result.result.data.paginator > 6) {
-        this.showSeeMore = true;
-        this.options = result.result.data.listTable
-          .slice(0, 6)
-          .map((item: any) => ({
-            name: item.name,
-            key: item.key,
-          }));
-        console.log('options in listTable', this.options);
-      } else {
-        this.showSeeMore = false;
-        this.options = result.result.data.listTable
-          .slice(0, 6)
-          .map((item: any) => ({
-            name: item.name,
-            key: item.key,
-          }));
-      }
-    });
+    this.backendService.readv4(data).subscribe(
+      (result) => {
+        const getNameField = result.result.data.listTable.find(
+          (lT: any) => lT.key === 'name',
+        );
+        if (getNameField != undefined) {
+          this.firstElement = getNameField;
+        } else {
+          this.firstElement = result.result.data.listTable[0];
+        }
+        console.log(
+          'Logging result for deropdown read',
+          result,
+          result.result.data.paginator,
+          this.firstElement,
+        );
+        this.apiData = result;
+        if (result.result.data.paginator > 6) {
+          this.showSeeMore = true;
+          this.options = result.result.data.listTable
+            .slice(0, 6)
+            .map((item: any) => ({
+              name: item.name,
+              key: item.key,
+            }));
+          console.log('options in listTable', this.options);
+        } else {
+          this.showSeeMore = false;
+          this.options = result.result.data.listTable
+            .slice(0, 6)
+            .map((item: any) => ({
+              name: item.name,
+              key: item.key,
+            }));
+        }
+        this.isLoading = false;
+        this.noData = false;
+      },
+      (error) => {
+        this.isLoading = false;
+        this.noData = true;
+      },
+    );
   }
   optionButtonClicked(options: any) {
     console.log('Option button clicked', options, this.event);
@@ -1158,5 +1199,21 @@ export class FilterComponent {
       this.filter['filterAndGroupBy'] &&
       this.filter['filterAndGroupBy'].length != 0
     );
+  }
+
+  onShowChipHighlightHandle($event: Record<string, any>) {
+    if ($event != undefined) {
+      this.selectedOptions = $event;
+      this.options.forEach((op) => {
+        if (op.key === $event['key']) {
+          op.check = true;
+        } else {
+          op.check = false;
+        }
+      });
+    } else {
+      this.options = this.options.map((op) => ({ ...op, check: false }));
+      this.selectedOptions = undefined;
+    }
   }
 }

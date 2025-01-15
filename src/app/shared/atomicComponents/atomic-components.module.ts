@@ -212,6 +212,7 @@ import { OrgCardsComponent } from './org-cards/org-cards.component';
     //RelatedModalComponent,
     TableGroupByComponent,
     CanvasComponent,
+    PaginatorComponent,
   ],
 })
 export class AtomicComponentsModule {}

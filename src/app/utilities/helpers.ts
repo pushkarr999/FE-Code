@@ -1678,21 +1678,34 @@ function parseExpression(tokens: string[]): Expression {
   let currentExpr: Expression = { operator: 'and', expression: [] };
 
   for (let i = 0; i < tokens.length; i++) {
+    console.log(
+      'Convert operator in helper token in parseExpression ',
+      tokens[i],
+    );
     const token = tokens[i];
-
     if (token === '(') {
       stack.push(currentExpr);
       currentExpr = { operator: 'and', expression: [] };
     } else if (token === ')') {
       const expr = currentExpr;
       currentExpr = stack.pop()!;
+      console.log('Parse expression after stack pop currentExpr ', currentExpr);
       currentExpr.expression!.push(expr);
     } else if (token === 'and' || token === 'or') {
       currentExpr.operator = token;
     } else {
       const comparison = parseComparison(tokens.slice(i));
-      // console.log('current expression ', comparison, currentExpr);
-      i += 2; // Skip the operator and value tokens
+      console.log(
+        'Convert operator in helper tokens current expression ',
+        structuredClone(comparison),
+        currentExpr,
+      );
+      if (comparison.operator === 'in' || comparison.operator === 'nin') {
+        i += comparison.value.length; // skip value till length of array
+      } else {
+        i += 1; // Skip value if not array
+      }
+      i += 1; // Skip the operator and value tokens
       currentExpr.expression!.push(comparison);
     }
   }
@@ -1701,16 +1714,23 @@ function parseExpression(tokens: string[]): Expression {
 }
 
 function parseComparison(tokens: string[]): Expression {
-  const [field, op, value] = tokens;
-  // console.log('tokens:', tokens, field, op, value);
+  let [field, op, value] = tokens;
+  const operator = convertOperator(op);
+  const booleanOperator = tokens.findIndex((t) => t === 'and' || t === 'or');
+  if (operator === 'in' || operator === 'nin') {
+    value =
+      '[' + tokens.slice(tokens.indexOf(operator) + 1, booleanOperator) + ']';
+  }
+  console.log('Convert operator in helper tokens:', tokens, field, op, value);
   return {
     field,
-    operator: convertOperator(op),
+    operator: operator,
     value: convertValue(value),
   };
 }
 
 function convertOperator(op: string): Comparison {
+  console.log('Convert operator in helper ', op);
   switch (op) {
     case 'eq':
       return 'eq';
@@ -1734,7 +1754,7 @@ function convertOperator(op: string): Comparison {
 }
 
 function convertValue(value: any): any {
-  // console.log('Value of convertValue', value);
+  console.log('Convert operator in helper Value of convertValue', value);
 
   if (value === "''" || value === '""') return '';
   if (value === 'true') return true;
@@ -1745,7 +1765,10 @@ function convertValue(value: any): any {
   ) {
     return value.slice(1, -1);
   }
-  // if (!isNaN(Number(value))) return Number(value);
+
+  if (value.startsWith('[') && value.endsWith(']')) {
+    return JSON.parse(value.replace(/'/g, '"'));
+  }
 
   return value;
 }
@@ -1763,8 +1786,13 @@ function simplifyExpression(expr: Expression): Expression {
   return expr;
 }
 export function jsonToInfix(json: any) {
+  function convertToEpoch(value: string) {
+    const [day, month, year] = value.split('/').map(Number);
+    const newDate = new Date(year, month - 1, day);
+    return Math.floor(newDate.getTime() / 1000);
+  }
   function buildInfix(expression: any) {
-    // console.log('buildInfix', expression);
+    console.log('helper jsontoInfix buildInfix', expression);
 
     if (expression.hasOwnProperty('field')) {
       // console.log('buildInfix inside', expression, typeof expression.type);
@@ -1784,8 +1812,16 @@ export function jsonToInfix(json: any) {
       // Base case: single condition
       return `${expression.field} ${expression.operator} ${
         typeof expression.value === 'string'
-          ? `'${expression.value}'`
-          : expression.value
+          ? [
+              REV_TYPE_ENUM['DATETIME'],
+              REV_TYPE_ENUM['DATE'],
+              REV_TYPE_ENUM['TIME'],
+            ].includes(expression.fType)
+            ? convertToEpoch(expression.value)
+            : `'${expression.value}'`
+          : Array.isArray(expression.value)
+            ? `[${expression.value.map((v: any) => `'${v}'`).join(', ')}]`
+            : expression.value
       }`;
     } else if (expression.operator) {
       // Recursive case: handle nested expressions
@@ -1955,6 +1991,49 @@ export function showAPIStatus(data: any, result: string, api?: string): any {
   }
 
   return msg;
+}
+
+// export function returnAPIStatus(data:any){
+//   let failedCount = 0;
+//   let successCount = 0;
+//   let dataLength = data.length;
+//   data.forEach((item: any) => {
+//     if (!API_SUCCESS.includes(item.status)) {
+//       failedCount++;
+//     }
+//     if (API_SUCCESS.includes(item.status)) {
+//       successCount++;
+//     }
+//   });
+
+//   if (failedCount > 0) {
+//     console.log("One of the api's failed")
+//     return false;
+//   } else {
+//     return true;
+//   }
+// }
+export function returnAPIStatus(data: any) {
+  let failedCount = 0;
+  let successCount = 0;
+  let failedIndex: number | null = null; // Store the index of the first failure
+
+  data.forEach((item: any, index: number) => {
+    if (!API_SUCCESS.includes(item.status) && failedIndex === null) {
+      failedIndex = index; // Capture the index of the first failure
+      failedCount++;
+    } else if (API_SUCCESS.includes(item.status)) {
+      successCount++;
+    }
+  });
+
+  if (failedCount > 0) {
+    // console.log(`One of the API's failed at index: ${failedIndex}`);
+    return { success: false, failedIndex };
+  } else {
+    // console.log(`One of the API's failed at index: ${failedIndex}`);
+    return { success: true, failedIndex: 0 };
+  }
 }
 
 export function deepMerge(obj1: any, obj2: any): any {
@@ -3522,7 +3601,7 @@ export function applyAffectedv2(
             let [dependentFieldData, dependentField] =
               getDependentFieldDataByFieldView(policy, dependentFields);
             const userCredentials = commonservice?.getUserCredentials();
-            // console.log("Logging the visibility data",typeof dependentFieldData)
+            console.log('Logging the visibility data', dependentFieldData);
             if (dependentFieldData) {
               dependentFieldData = {
                 ...dependentFieldData,
@@ -3553,6 +3632,7 @@ export function applyAffectedv2(
               const unflattenExprR = unflattenExprReturn(exprReturn);
               const updatedField = updateJSON(fieldDef, unflattenExprR);
               fieldDef = structuredClone(updatedField);
+              applyEditableAndVisibleToChild(fieldDef);
               if (resize && reCalculate) {
                 commonService?.setReCalculateContainer(resize);
               }
@@ -3563,6 +3643,40 @@ export function applyAffectedv2(
     }
     // for (let aff of affectee) {
     // }
+  }
+}
+
+function applyEditableAndVisibleToChild(field: FieldInterface) {
+  if (field.childs) {
+    for (let ch in field.childs) {
+      console.log(
+        'Helper function applyEditableAndVisibleToChild ',
+        ch,
+        ' field',
+        field,
+        ' editt ',
+        field.edit,
+        ' visible ',
+        field.visible,
+      );
+      if (field.childs[ch].edit) {
+        field.childs[ch].edit!.isEditable = field.edit!.isEditable;
+        field.childs[ch].canEdit = field.edit!.isEditable;
+        if (field.childs[ch]['1240']) {
+          field.childs[ch]['1240'].canEdit = field.edit!.isEditable;
+        }
+      }
+      if (field.childs[ch].visible) {
+        field.childs[ch].visible.isVisible = field.visible.isVisible;
+      }
+      if (!!field.childs[ch].childs) {
+        console.log(
+          'Helper function applyEditableAndVisibleToChild have childs ',
+          field.childs[ch],
+        );
+        applyEditableAndVisibleToChild(field.childs[ch] as FieldInterface);
+      }
+    }
   }
 }
 
@@ -3630,4 +3744,47 @@ export function getCSSRuleValue(
     }
   }
   return null; // Return null if the rule or property is not found
+}
+
+export function compareUrlAndObject(urlString: string, obj: any): boolean {
+  if (obj != undefined) {
+    // Parse the URL and extract the parameters
+    const urlParams = extractParams(urlString);
+
+    // Check if the parameters match the object's params
+    return (
+      urlParams.url === obj.url &&
+      urlParams.collection === obj.params.collection &&
+      urlParams.resourceId === obj.params.resourceId &&
+      urlParams.collection === obj.params.collection
+    );
+  } else {
+    return false;
+  }
+}
+
+export function extractParams(urlString: string): {
+  url: string;
+  resourceId?: string;
+  key: string;
+  collection: string;
+} {
+  const urlParts = urlString.split('?');
+  const baseUrl = urlParts[0].slice(1); // Extract base URL
+  const queryParams = urlParts[1] ? urlParts[1].split('&') : [];
+
+  const params: { [key: string]: string } = {};
+  queryParams.forEach((param) => {
+    const [key, value] = param.split('=');
+    if (key) {
+      params[key] = decodeURIComponent(value || '');
+    }
+  });
+
+  return {
+    url: baseUrl,
+    resourceId: params['resourceId'],
+    key: params['key'] || '',
+    collection: params['collection'] || '',
+  };
 }

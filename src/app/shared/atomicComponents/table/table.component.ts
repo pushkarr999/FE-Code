@@ -6,6 +6,7 @@ import {
   getCSSRuleValue,
   parseTypeSelectionAndM2MField,
   removeFromViewMap,
+  returnAPIStatus,
   showAPIStatus,
   unflattenObject,
 } from './../../../utilities/helpers';
@@ -48,7 +49,7 @@ import {
   GridHTMLElement,
   GridItemHTMLElement,
 } from 'gridstack';
-import { KeyValue } from '@angular/common';
+import { KeyValue, Location } from '@angular/common';
 import { ActivatedRoute, Router } from '@angular/router';
 import { AddRecourceModalComponent } from '../addResourceModal/add-resource-modal.component';
 import { MatDialog } from '@angular/material/dialog';
@@ -370,7 +371,7 @@ export class TableComponent implements OnChanges, AfterViewInit {
               )
               .forEach((visibleC, index: number) => {
                 const getGridItems = document.getElementById(
-                  `${visibleCol[visibleC].fieldviews_id}${visibleCol[visibleC]._id}`,
+                  `${visibleCol[visibleC].fieldviews_id}${visibleC}`,
                 );
 
                 if (
@@ -415,10 +416,14 @@ export class TableComponent implements OnChanges, AfterViewInit {
                       if (index === visibleColKeys.length - 1) {
                         //Set width to grid-stack container
                         if (updatedWidth > 0) {
+                          let styleUpdatedWidth = `${updatedWidth}%`;
+                          if (this.magicModeEnabled) {
+                            styleUpdatedWidth = `calc(${updatedWidth}% - 6px)`;
+                          }
                           this.renderer.setStyle(
                             element,
                             'width',
-                            `calc(${updatedWidth}% - 6px)`,
+                            styleUpdatedWidth,
                           );
                         }
                       }
@@ -680,23 +685,35 @@ export class TableComponent implements OnChanges, AfterViewInit {
 
       this.backendService.updateAPI(fieldViewData).subscribe(
         (fieldViewResult: any) => {
-          console.log('!! response from updateAPI');
-          this.snackBar.openFromComponent(
-            ToasterComponent,
-            showAPIStatus(
-              fieldViewResult.data || [{ isSuccess: true }],
-              fieldViewResult.message,
-              'Update',
-            ),
-          );
+          let apiResponse = returnAPIStatus(fieldViewResult.data);
+          if (apiResponse.success === true) {
+            console.log('!! response from updateAPI');
+            this.snackBar.openFromComponent(
+              ToasterComponent,
+              showAPIStatus(
+                fieldViewResult.data || [{ isSuccess: true }],
+                fieldViewResult.message,
+                'Update',
+              ),
+            );
 
-          //re-render when all api calls are completed
+            //re-render when all api calls are completed
 
-          this.commonService.changePage(0);
-          this.commonService.handleSelect({
-            field: {},
-            action: 'deselect',
-          });
+            this.commonService.changePage(0);
+            this.commonService.handleSelect({
+              field: {},
+              action: 'deselect',
+            });
+          } else {
+            this.commonService.setMagicModeLoaderListener(false);
+            this.snackBar.openFromComponent(
+              ToasterComponent,
+              showAPIStatus(
+                [],
+                fieldViewResult.data[apiResponse.failedIndex || 0].message,
+              ),
+            );
+          }
         },
         (error: any) => {
           this.commonService.setMagicModeLoaderListener(false);
@@ -945,6 +962,7 @@ export class TableComponent implements OnChanges, AfterViewInit {
   };
 
   ngOnInit() {
+    const navigateData = this.router.getCurrentNavigation()
     this.isListView = this.router.url.includes('list');
     this.selectIcon = {
       key: 'selectIcon' + this.element.key,
@@ -1838,6 +1856,14 @@ export class TableComponent implements OnChanges, AfterViewInit {
   }
 
   callCta(column: FieldInterface, row: any, index: number, event?: Event) {
+    console.log(
+      'Call CTA in table component.ts column ',
+      column,
+      ' row ',
+      row,
+      ' index ',
+      index,
+    );
     if (event != undefined) event.stopPropagation();
     if (!column.access_control) return;
     const magicModeEnabled = this.commonService.getMagicMode();
@@ -1854,90 +1880,95 @@ export class TableComponent implements OnChanges, AfterViewInit {
         this.clickedCheckBoxes.length == 0 &&
         !this.isM2oCTA(column.cta)
       ) {
+        console.log('CTA in list view is triggered ', column, ' row ', row);
         cta['click'].detail.url = row['_id'];
         cta['click'].detail.data.params.resourceId = row['_id'];
         column.name = row['name'] != undefined ? row['name'] : row['label'];
         this.commonService.callCta(column);
       } else if (column.key === 'check') {
-        if (index == -1) {
-          this.selectAllCheckBox = !this.selectAllCheckBox;
-          if (this.sfgData.sfg_type === 'group') {
-            this.selectAllToGroupby = structuredClone({
-              value: this.selectAllCheckBox,
-            });
+        console.log('Check clicked ', column);
+        if (column?.canEdit) {
+          if (index == -1) {
+            this.selectAllCheckBox = !this.selectAllCheckBox;
+            if (this.sfgData.sfg_type === 'group') {
+              this.selectAllToGroupby = structuredClone({
+                value: this.selectAllCheckBox,
+              });
+            } else {
+              this.element.fValue.forEach((value: any, index: number) => {
+                this.element.fValue[index]['check'] = this.selectAllCheckBox;
+                if (this.selectAllCheckBox) {
+                  this.clickedCheckBoxes.push(index);
+                } else {
+                  this.clickedCheckBoxes = this.clickedCheckBoxes.filter(
+                    (v) => v !== index,
+                  );
+                }
+              });
+            }
           } else {
-            this.element.fValue.forEach((value: any, index: number) => {
-              this.element.fValue[index]['check'] = this.selectAllCheckBox;
-              if (this.selectAllCheckBox) {
-                this.clickedCheckBoxes.push(index);
-              } else {
-                this.clickedCheckBoxes = this.clickedCheckBoxes.filter(
-                  (v) => v !== index,
-                );
+            this.element.fValue[index]['check'] =
+              !this.element.fValue[index]['check'];
+
+            //this is to get the active state
+            if (this.element.fValue[index]['check'] == true) {
+              this.clickedCheckBoxes.push(index);
+            } else {
+              this.clickedCheckBoxes = this.clickedCheckBoxes.filter(
+                (v) => v !== index,
+              );
+            }
+
+            if (
+              this.selectAllCheckBox &&
+              this.element.fValue[index]['check'] == false
+            ) {
+              this.selectAllCheckBox = false;
+            }
+            // check if all true
+            let allTrue = true;
+            this.element.fValue.forEach((value: any, ind: number) => {
+              if (!this.element.fValue[ind]['check']) {
+                allTrue = false;
               }
             });
+            if (allTrue) {
+              this.selectAllCheckBox = true;
+            }
           }
-        } else {
-          this.element.fValue[index]['check'] =
-            !this.element.fValue[index]['check'];
-
-          //this is to get the active state
-          if (this.element.fValue[index]['check'] == true) {
-            this.clickedCheckBoxes.push(index);
-          } else {
-            this.clickedCheckBoxes = this.clickedCheckBoxes.filter(
-              (v) => v !== index,
+          this.dataSource = new MatTableDataSource<any>(this.element.fValue);
+          const filteredIds = this.clickedCheckBoxes.map(
+            (index) => this.element.fValue[index]._id,
+          );
+          if (column.visible_edit_affectee) {
+            applyAffectee(
+              column.visible_edit_affectee as Array<string>,
+              this.commonService,
             );
           }
-
-          if (
-            this.selectAllCheckBox &&
-            this.element.fValue[index]['check'] == false
-          ) {
-            this.selectAllCheckBox = false;
-          }
-          // check if all true
-          let allTrue = true;
-          this.element.fValue.forEach((value: any, ind: number) => {
-            if (!this.element.fValue[ind]['check']) {
-              allTrue = false;
-            }
-          });
-          if (allTrue) {
-            this.selectAllCheckBox = true;
-          }
-        }
-        this.dataSource = new MatTableDataSource<any>(this.element.fValue);
-        const filteredIds = this.clickedCheckBoxes.map(
-          (index) => this.element.fValue[index]._id,
-        );
-        if (column.visible_edit_affectee) {
-          applyAffectee(
-            column.visible_edit_affectee as Array<string>,
-            this.commonService,
-          );
-        }
-        if (column.affectee) {
-          // applyAffectee(column.affectee as Array<string>, this.commonService);
-          for (let aff of column.affectee) {
-            if (
-              !!aff &&
-              !!aff.action &&
-              aff.action.includes(AFFECTED_ACTION['onClick'])
-            ) {
-              this.commonService.setApplyAffectee(aff);
+          if (column.affectee) {
+            // applyAffectee(column.affectee as Array<string>, this.commonService);
+            for (let aff of column.affectee) {
+              if (
+                !!aff &&
+                !!aff.action &&
+                aff.action.includes(AFFECTED_ACTION['onClick'])
+              ) {
+                this.commonService.setApplyAffectee(aff);
+              }
             }
           }
+          setTimeout(() => {
+            this.initializeGridStack();
+          }, 100);
+          this.commonService.setDeleteTableItems(filteredIds);
         }
-        setTimeout(() => {
-          this.initializeGridStack();
-        }, 100);
-        this.commonService.setDeleteTableItems(filteredIds);
       } else if (
         column.key !== 'kebabMenu' &&
         this.clickedCheckBoxes.length == 0
       ) {
         let idCTAPolicy = structuredClone(this.idColumnPolicyForCTA);
+        console.log('CTA in list view is triggered idCTAPolicy ', idCTAPolicy);
         if (idCTAPolicy) {
           let idColumn = idCTAPolicy['1240'];
           let idCTA = idColumn.cta;
@@ -2043,18 +2074,31 @@ export class TableComponent implements OnChanges, AfterViewInit {
           // update viewMap
           this.backendService.updateAPI(viewMapToBeUpdated).subscribe(
             (result) => {
-              console.log('!! response from updateAPI');
-              this.commonService.setCompleteViewMap(result.data[0].data);
-              this.grid.removeWidget(widget);
-              // this.grid.compact();
-              // this.commonService.changePage(0);
-              // this.notifyMain();
-              this.updateCorrespondingFieldViewAfterDelete(fieldViewId);
+              let apiResponse = returnAPIStatus(result.data);
+              if (apiResponse.success) {
+                console.log('!! response from updateAPI');
+                this.commonService.setCompleteViewMap(result.data[0].data);
+                this.grid.removeWidget(widget);
+                // this.grid.compact();
+                // this.commonService.changePage(0);
+                // this.notifyMain();
+                this.updateCorrespondingFieldViewAfterDelete(fieldViewId);
 
-              this.snackBar.openFromComponent(
-                ToasterComponent,
-                showAPIStatus(result.data, result.message),
-              );
+                this.snackBar.openFromComponent(
+                  ToasterComponent,
+                  showAPIStatus(result.data, result.message),
+                );
+              } else {
+                this.commonService.setMagicModeLoaderListener(false);
+                this.snackBar.openFromComponent(
+                  ToasterComponent,
+                  showAPIStatus(
+                    [],
+                    result.data[apiResponse.failedIndex || 0].message,
+                    'Update',
+                  ),
+                );
+              }
             },
             (error: any) => {
               this.commonService.setMagicModeLoaderListener(false);
@@ -2106,8 +2150,21 @@ export class TableComponent implements OnChanges, AfterViewInit {
     };
     this.backendService.updateAPI(data).subscribe(
       (result: any) => {
-        this.commonService.changePage(0);
-        // this.tableFieldChanged(this.changedItems);
+        let apiResponse = returnAPIStatus(result.data);
+        if (apiResponse.success) {
+          this.commonService.changePage(0);
+          // this.tableFieldChanged(this.changedItems);
+        } else {
+          this.commonService.setMagicModeLoaderListener(false);
+          this.snackBar.openFromComponent(
+            ToasterComponent,
+            showAPIStatus(
+              [],
+              result.data[apiResponse.failedIndex || 0].message,
+              'Update',
+            ),
+          );
+        }
       },
       (err) => {
         this.commonService.setMagicModeLoaderListener(false);
@@ -2338,27 +2395,39 @@ export class TableComponent implements OnChanges, AfterViewInit {
 
     this.backendService.write(data).subscribe(
       (result: any) => {
-        let fieldviews_id = result.data[0].data._id;
-        let viewMapObj: any = {
-          key: fieldKey,
-          fieldviews_id: result.data[0].data._id,
-        };
-        let floatingWindow = { ...result.data[0].data.view };
-        floatingWindow['field_id'] = fieldId;
-        floatingWindow['_id'] = fieldId;
-        floatingWindow['fieldviews_id'] = result.data[0].data._id;
-        this.commonService.handleSelect({
-          field: floatingWindow,
-          action: action, // can be existingField
-        });
+        let apiResponse = returnAPIStatus(result.data);
+        if (apiResponse.success) {
+          let fieldviews_id = result.data[0].data._id;
+          let viewMapObj: any = {
+            key: fieldKey,
+            fieldviews_id: result.data[0].data._id,
+          };
+          let floatingWindow = { ...result.data[0].data.view };
+          floatingWindow['field_id'] = fieldId;
+          floatingWindow['_id'] = fieldId;
+          floatingWindow['fieldviews_id'] = result.data[0].data._id;
+          this.commonService.handleSelect({
+            field: floatingWindow,
+            action: action, // can be existingField
+          });
 
-        this.updateViewMap(
-          fieldId,
-          fieldKey,
-          fieldviews_id,
-          fieldViews,
-          action,
-        );
+          this.updateViewMap(
+            fieldId,
+            fieldKey,
+            fieldviews_id,
+            fieldViews,
+            action,
+          );
+        } else {
+          this.commonService.setMagicModeLoaderListener(false);
+          this.snackBar.openFromComponent(
+            ToasterComponent,
+            showAPIStatus(
+              [],
+              result.data[apiResponse.failedIndex || 0].message,
+            ),
+          );
+        }
       },
       (err) => {
         this.commonService.setMagicModeLoaderListener(false);
@@ -2407,26 +2476,38 @@ export class TableComponent implements OnChanges, AfterViewInit {
     };
     this.backendService.updateAPI(data).subscribe(
       (result: any) => {
-        this.commonService.setCompleteViewMap(result.data[0].data);
-        let projection = this.commonService.getFieldProjection();
-        let fieldView = this.commonService.getFieldViewsId();
+        let apiResponse = returnAPIStatus(result.data);
+        if (apiResponse.success) {
+          this.commonService.setCompleteViewMap(result.data[0].data);
+          let projection = this.commonService.getFieldProjection();
+          let fieldView = this.commonService.getFieldViewsId();
 
-        if (this.element.key)
-          projection[this.element.key][this.droppedFieldKey] = 1;
-        fieldView.push(this.droppedFieldViewId);
-        this.commonService.setFieldProjection(projection);
-        this.commonService.setFieldViewsId(fieldView);
-        console.log(
-          'changed items',
-          this.changedItems,
-          this.totalUpdateCallsAfterDrop,
-        );
-        this.updateCorrespondingFieldView(
-          fieldId,
-          fieldViews,
-          fieldviews_id,
-          action,
-        );
+          if (this.element.key)
+            projection[this.element.key][this.droppedFieldKey] = 1;
+          fieldView.push(this.droppedFieldViewId);
+          this.commonService.setFieldProjection(projection);
+          this.commonService.setFieldViewsId(fieldView);
+          console.log(
+            'changed items',
+            this.changedItems,
+            this.totalUpdateCallsAfterDrop,
+          );
+          this.updateCorrespondingFieldView(
+            fieldId,
+            fieldViews,
+            fieldviews_id,
+            action,
+          );
+        } else {
+          this.commonService.setMagicModeLoaderListener(false);
+          this.snackBar.openFromComponent(
+            ToasterComponent,
+            showAPIStatus(
+              [],
+              result.data[apiResponse.failedIndex || 0].message,
+            ),
+          );
+        }
         // this.tableFieldChanged(this.changedItems);
       },
       (err) => {
@@ -2518,15 +2599,28 @@ export class TableComponent implements OnChanges, AfterViewInit {
 
             this.backendService.updateAPI(fieldViewData).subscribe(
               (fieldViewResult: any) => {
-                this.snackBar.openFromComponent(
-                  ToasterComponent,
-                  showAPIStatus(
-                    fieldViewResult.data || [{ isSuccess: true }],
-                    fieldViewResult.message,
-                    'Update',
-                  ),
-                );
-                this.commonService.changePage(0);
+                let apiResponse = returnAPIStatus(fieldViewResult.data);
+                if (apiResponse.success) {
+                  this.snackBar.openFromComponent(
+                    ToasterComponent,
+                    showAPIStatus(
+                      fieldViewResult.data || [{ isSuccess: true }],
+                      fieldViewResult.message,
+                      'Update',
+                    ),
+                  );
+                  this.commonService.changePage(0);
+                } else {
+                  this.commonService.setMagicModeLoaderListener(false);
+                  this.snackBar.openFromComponent(
+                    ToasterComponent,
+                    showAPIStatus(
+                      [],
+                      fieldViewResult.data[apiResponse.failedIndex || 0]
+                        .message,
+                    ),
+                  );
+                }
               },
               (error: any) => {
                 this.commonService.setMagicModeLoaderListener(false);
@@ -2603,17 +2697,29 @@ export class TableComponent implements OnChanges, AfterViewInit {
 
         this.backendService.updateAPI(fieldViewData).subscribe(
           (fieldViewResult: any) => {
-            this.snackBar.openFromComponent(
-              ToasterComponent,
-              showAPIStatus(
-                fieldViewResult.data || [{ isSuccess: true }],
-                fieldViewResult.message,
-                'Update',
-              ),
-            );
+            let apiResponse = returnAPIStatus(fieldViewResult.data);
+            if (apiResponse.success) {
+              this.snackBar.openFromComponent(
+                ToasterComponent,
+                showAPIStatus(
+                  fieldViewResult.data || [{ isSuccess: true }],
+                  fieldViewResult.message,
+                  'Update',
+                ),
+              );
 
-            this.commonService.changePage(0);
-            totalUpdateCalls = 0;
+              this.commonService.changePage(0);
+              totalUpdateCalls = 0;
+            } else {
+              this.commonService.setMagicModeLoaderListener(false);
+              this.snackBar.openFromComponent(
+                ToasterComponent,
+                showAPIStatus(
+                  [],
+                  fieldViewResult.data[apiResponse.failedIndex || 0].message,
+                ),
+              );
+            }
           },
           (error: any) => {
             this.commonService.setMagicModeLoaderListener(false);
@@ -2707,24 +2813,36 @@ export class TableComponent implements OnChanges, AfterViewInit {
 
         this.backendService.updateAPI(fieldViewData).subscribe(
           (fieldViewResult: any) => {
-            this.snackBar.openFromComponent(
-              ToasterComponent,
-              showAPIStatus(
-                fieldViewResult.data || [{ isSuccess: true }],
-                fieldViewResult.message,
-                'Update',
-              ),
-            );
+            let apiResponse = returnAPIStatus(fieldViewResult.data);
+            if (apiResponse.success) {
+              this.snackBar.openFromComponent(
+                ToasterComponent,
+                showAPIStatus(
+                  fieldViewResult.data || [{ isSuccess: true }],
+                  fieldViewResult.message,
+                  'Update',
+                ),
+              );
 
-            totalUpdateCalls == 0;
+              totalUpdateCalls == 0;
 
-            if (this.element.fType == 19 && action == 'existingField') {
-              this.updateTableField(fieldId);
+              if (this.element.fType == 19 && action == 'existingField') {
+                this.updateTableField(fieldId);
+              } else {
+                this.commonService.changePage(0);
+              }
+
+              console.log('field updated', fieldViewResult);
             } else {
-              this.commonService.changePage(0);
+              this.commonService.setMagicModeLoaderListener(false);
+              this.snackBar.openFromComponent(
+                ToasterComponent,
+                showAPIStatus(
+                  [],
+                  fieldViewResult.data[apiResponse.failedIndex || 0].message,
+                ),
+              );
             }
-
-            console.log('field updated', fieldViewResult);
           },
           (error: any) => {
             this.commonService.setMagicModeLoaderListener(false);
@@ -2753,8 +2871,20 @@ export class TableComponent implements OnChanges, AfterViewInit {
 
     this.backendService.write(data).subscribe(
       (result: any) => {
-        this.droppedFieldKey = result.data[0].data._id;
-        this.createNewFieldViews(fieldViews, result.data[0].data);
+        let apiResponse = returnAPIStatus(result.data);
+        if (apiResponse.success) {
+          this.droppedFieldKey = result.data[0].data._id;
+          this.createNewFieldViews(fieldViews, result.data[0].data);
+        } else {
+          this.commonService.setMagicModeLoaderListener(false);
+          this.snackBar.openFromComponent(
+            ToasterComponent,
+            showAPIStatus(
+              [],
+              result.data[apiResponse.failedIndex || 0].message,
+            ),
+          );
+        }
       },
       (err) => {
         this.commonService.setMagicModeLoaderListener(false);
@@ -2785,27 +2915,39 @@ export class TableComponent implements OnChanges, AfterViewInit {
     };
     this.backendService.write(data).subscribe(
       (result: any) => {
-        let viewMapObj: any = {
-          key: fieldKey,
-          fieldviews_id: result.data[0].data._id,
-        };
-        this.droppedFieldViewId = result.data[0].data._id;
-        let floatingWindow = { ...field, ...result.data[0].data };
-        floatingWindow['_id'] = fieldId;
-        floatingWindow['field_id'] = fieldId;
-        floatingWindow['fieldviews_id'] = result.data[0].data._id;
-        this.commonService.handleSelect({
-          field: floatingWindow,
-          action: 'create', // can be existingField
-        });
-        this.updateViewMap(
-          fieldId,
-          fieldKey,
-          result.data[0].data._id,
-          fieldViews,
-          'create',
-        );
-        // this.insertInViewMap(viewMapObj, field, result.savedData);
+        let apiResponse = returnAPIStatus(result.data);
+        if (apiResponse.success) {
+          let viewMapObj: any = {
+            key: fieldKey,
+            fieldviews_id: result.data[0].data._id,
+          };
+          this.droppedFieldViewId = result.data[0].data._id;
+          let floatingWindow = { ...field, ...result.data[0].data };
+          floatingWindow['_id'] = fieldId;
+          floatingWindow['field_id'] = fieldId;
+          floatingWindow['fieldviews_id'] = result.data[0].data._id;
+          this.commonService.handleSelect({
+            field: floatingWindow,
+            action: 'create', // can be existingField
+          });
+          this.updateViewMap(
+            fieldId,
+            fieldKey,
+            result.data[0].data._id,
+            fieldViews,
+            'create',
+          );
+          // this.insertInViewMap(viewMapObj, field, result.savedData);
+        } else {
+          this.commonService.setMagicModeLoaderListener(false);
+          this.snackBar.openFromComponent(
+            ToasterComponent,
+            showAPIStatus(
+              [],
+              result.data[apiResponse.failedIndex || 0].message,
+            ),
+          );
+        }
       },
       (err) => {
         this.commonService.setMagicModeLoaderListener(false);
@@ -3025,17 +3167,28 @@ export class TableComponent implements OnChanges, AfterViewInit {
 
         this.backendService.updateAPI(fieldViewData).subscribe(
           (fieldViewResult: any) => {
-            // this.commonService.setMagicModeLoaderListener(false);
-            this.commonService.changePage(0);
+            let apiResponse = returnAPIStatus(fieldViewResult.data);
+            if (apiResponse.success) {
+              // this.commonService.setMagicModeLoaderListener(false);
+              this.commonService.changePage(0);
 
-            this.snackBar.openFromComponent(
-              ToasterComponent,
-              showAPIStatus(
-                fieldViewResult.data || [{ isSuccess: true }],
-                fieldViewResult.message,
-                'Update',
-              ),
-            );
+              this.snackBar.openFromComponent(
+                ToasterComponent,
+                showAPIStatus(
+                  fieldViewResult.data || [{ isSuccess: true }],
+                  fieldViewResult.message,
+                  'Update',
+                ),
+              );
+            } else {
+              this.snackBar.openFromComponent(
+                ToasterComponent,
+                showAPIStatus(
+                  [],
+                  fieldViewResult.data[apiResponse.failedIndex || 0].message,
+                ),
+              );
+            }
           },
           (error: any) => {
             this.snackBar.openFromComponent(

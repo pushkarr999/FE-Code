@@ -1,0 +1,133 @@
+<div class="chipsContainer" [customStyle]="element">
+  <div
+    class="labelAndIcon"
+    *ngIf="
+      element &&
+      ((element[1240] &&
+        element[1240].visibility !== undefined &&
+        element[1240].visibility !== VISIBILITY_ENUM['VALUE']) ||
+        (element.visibility !== undefined &&
+          element.visibility !== VISIBILITY_ENUM['VALUE']))
+    "
+  >
+    <label
+      class="chipsLabel"
+      *ngIf="
+        element &&
+        ((element[1240] &&
+          element[1240].visibility !== undefined &&
+          element[1240].visibility !== VISIBILITY_ENUM['VALUE']) ||
+          (element.visibility !== undefined &&
+            element.visibility !== VISIBILITY_ENUM['VALUE']))
+      "
+      [ngClass]="{ 'disabled-label': !element.canEdit }"
+      #labelContent
+      [customToolTip]="tooltipText != undefined ? tooltipText : ''"
+      >{{ element.name }}
+    </label>
+    <!-- <span style="width: 1rem; align-items: end; position: relative"> </span> -->
+    <span
+      *ngIf="
+        element.name &&
+        element.name.length > 0 &&
+        element &&
+        ((element[1240] &&
+          element[1240].visibility !== undefined &&
+          element[1240].visibility ==
+            VISIBILITY_ENUM['LABEL_WITH_COLON_AND_VALUE']) ||
+          (element.visibility !== undefined &&
+            element.visibility ==
+              VISIBILITY_ENUM['LABEL_WITH_COLON_AND_VALUE']))
+      "
+      style="
+        font-size: 12px;
+        display: flex;
+        align-items: center;
+        padding-right: 4px;
+        font-family: inherit;
+        color: inherit;
+        font-size: inherit;
+      "
+    >
+      :
+    </span>
+    <mat-icon
+      *ngIf="
+        element &&
+        ((element[1240] &&
+          element[1240].visibility !== undefined &&
+          element[1240].visibility ==
+            VISIBILITY_ENUM['LABEL_WITH_COLON_AND_VALUE']) ||
+          element[1240].visibility == VISIBILITY_ENUM['LABEL'] ||
+          (element.visibility !== undefined &&
+            element.visibility ==
+              VISIBILITY_ENUM['LABEL_WITH_COLON_AND_VALUE']) ||
+          element.visibility == VISIBILITY_ENUM['LABEL']) &&
+        element.help
+      "
+      [svgIcon]="'tooltip'"
+      style="height: 18px; width: 12px; align-items: center; display: flex"
+      [customToolTip]="element.help"
+    ></mat-icon>
+  </div>
+
+  <div
+    *ngIf="
+      (element['1240']?.valRepresentation == 37 ||
+        element['1240']?.valRepresentation == 8 ||
+        element.valRepresentation == 37 ||
+        element.valRepresentation == 8) &&
+      chips != undefined &&
+      chips.length > 0 &&
+      element &&
+      ((element[1240] &&
+        element[1240].visibility !== undefined &&
+        element[1240].visibility != VISIBILITY_ENUM['LABEL']) ||
+        (element.visibility !== undefined &&
+          element.visibility != VISIBILITY_ENUM['LABEL']))
+    "
+    style="color: inherit; font-family: inherit"
+  >
+    <div
+      *ngFor="let chip of chips"
+      class="custom-chips"
+      [ngClass]="{
+        stateDisabled: element['1240']?.valRepresentation == 8,
+      }"
+    >
+      <mat-icon
+        class="iconStyle onlineIcon"
+        mat-icon-button
+        [svgIcon]="element.fIcon"
+        *ngIf="
+          element &&
+          ((element['1240'] &&
+            element['1240'].valRepresentation &&
+            element['1240'].valRepresentation == 8) ||
+            (element &&
+              element.valRepresentation &&
+              element.valRepresentation == 8)) &&
+          element.fIcon
+        "
+        [ngClass]="
+          chip && chip == 'Online'
+            ? 'green'
+            : chip && chip == 'Offline'
+              ? 'red'
+              : 'red'
+        "
+      >
+      </mat-icon>
+      <p class="chipLabel">{{ chip }}</p>
+      <mat-icon
+        class="iconStyle"
+        mat-icon-button
+        [svgIcon]="element.fIcon"
+        *ngIf="element.fIcon && element['1240'].valRepresentation == 37"
+        (click)="removeChip(chip)"
+      >
+      </mat-icon>
+    </div>
+  </div>
+</div>
+<!-- 'margin-left':element['1240'].valRepresentation==8?'0px':'2px', 'fill': chip && chip=='Online'? '#36A84F !important':'', 'fill': chip && chip=='Offline'?'#ea3939 !important':''} -->

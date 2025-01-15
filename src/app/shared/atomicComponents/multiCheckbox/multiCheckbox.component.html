@@ -44,6 +44,7 @@
         padding-right: 4px;
         font-family: inherit;
         color: inherit;
+        cursor: default;
         font-size: inherit;
       "
     >
@@ -103,10 +104,11 @@
             [ngClass]="!element.canEdit || magicModeEnabled ? 'disabled' : ''"
           ></label>
         </div>
+
         <label
           [for]="child.key"
           class="checkboxLabel"
-          [ngClass]="!child.canEdit || magicModeEnabled ? 'disabled' : ''"
+          [ngClass]="!element.canEdit || magicModeEnabled ? 'disabled' : ''"
           [customToolTip]="child.label!.length >= 25 ? child.label + '' : ''"
         >
           {{ child.label }}

@@ -1,0 +1,136 @@
+<div class="multiCheckboxWIthLabel" [customStyle]="element">
+  <div
+    class="labelAndIcon"
+    *ngIf="
+      element &&
+      ((element[1240] &&
+        element[1240].visibility !== undefined &&
+        element[1240].visibility !== VISIBILITY_ENUM['VALUE']) ||
+        (element.visibility !== undefined &&
+          element.visibility !== VISIBILITY_ENUM['VALUE']))
+    "
+  >
+    <label
+      class="Label"
+      *ngIf="
+        element &&
+        ((element[1240] &&
+          element[1240].visibility !== undefined &&
+          element[1240].visibility !== VISIBILITY_ENUM['VALUE']) ||
+          (element.visibility !== undefined &&
+            element.visibility !== VISIBILITY_ENUM['VALUE']))
+      "
+      [ngClass]="{ 'disabled-label': !element.canEdit }"
+      #labelContent
+      [customToolTip]="tooltipText != undefined ? tooltipText : ''"
+      >{{ element.name }}
+    </label>
+    <span
+      *ngIf="
+        element.name &&
+        element.name.length > 0 &&
+        element &&
+        ((element[1240] &&
+          element[1240].visibility !== undefined &&
+          element[1240].visibility ==
+            VISIBILITY_ENUM['LABEL_WITH_COLON_AND_VALUE']) ||
+          (element.visibility !== undefined &&
+            element.visibility ==
+              VISIBILITY_ENUM['LABEL_WITH_COLON_AND_VALUE']))
+      "
+      style="
+        font-size: 12px;
+        display: flex;
+        padding-right: 4px;
+        font-family: inherit;
+        color: inherit;
+        font-size: inherit;
+      "
+    >
+      :
+    </span>
+    <mat-icon
+      *ngIf="
+        element.name &&
+        element.name.length > 0 &&
+        element.help &&
+        element &&
+        ((element[1240] &&
+          element[1240].visibility !== undefined &&
+          element[1240].visibility ==
+            VISIBILITY_ENUM['LABEL_WITH_COLON_AND_VALUE']) ||
+          element[1240].visibility == VISIBILITY_ENUM['LABEL'] ||
+          (element.visibility !== undefined &&
+            element.visibility ==
+              VISIBILITY_ENUM['LABEL_WITH_COLON_AND_VALUE']))
+      "
+      [svgIcon]="'tooltip'"
+      style="height: 18px; width: 12px; align-items: center; display: flex"
+      [customToolTip]="element.help"
+    ></mat-icon>
+  </div>
+  <div
+    class="checkboxContainer"
+    *ngIf="
+      element &&
+      ((element[1240] &&
+        element[1240].visibility !== undefined &&
+        element[1240].visibility != VISIBILITY_ENUM['LABEL']) ||
+        (element.visibility !== undefined &&
+          element.visibility != VISIBILITY_ENUM['LABEL']))
+    "
+  >
+    <ng-container
+      *ngIf="element.fType == REV_TYPE_ENUM['SELECTION'] || element.fType == 16"
+    >
+      <div
+        *ngFor="let child of element.valueOptions; let i = index"
+        class="unitCheckboxLabel"
+      >
+        <div class="checkbox-container">
+          <input
+            [disabled]="!element.canEdit || magicModeEnabled"
+            class="checkboxInput"
+            type="checkbox"
+            [id]="child.key"
+            (click)="toggleCheckbox(child.key)"
+            [(ngModel)]="checkboxStatus[i]"
+            [ngClass]="!element.canEdit || magicModeEnabled ? 'disabled' : ''"
+          />
+          <label
+            [for]="child.key"
+            class="checkbox"
+            [ngClass]="!element.canEdit || magicModeEnabled ? 'disabled' : ''"
+          ></label>
+        </div>
+        <label
+          [for]="child.key"
+          class="checkboxLabel"
+          [ngClass]="!child.canEdit || magicModeEnabled ? 'disabled' : ''"
+          [customToolTip]="child.label!.length >= 25 ? child.label + '' : ''"
+        >
+          {{ child.label }}
+        </label>
+      </div>
+    </ng-container>
+
+    <ng-container *ngIf="element.fType == REV_TYPE_ENUM['BOOLEAN']">
+      <div class="checkbox-container">
+        <input
+          [disabled]="!element.canEdit || magicModeEnabled"
+          class="checkboxInput"
+          type="checkbox"
+          [id]="element.key"
+          (click)="toggleCheckbox(element.key + '')"
+          [(ngModel)]="element.fValue"
+          [ngClass]="!element.canEdit || magicModeEnabled ? 'disabled' : ''"
+        />
+        <label
+          [for]="element.key"
+          class="checkbox"
+          [ngClass]="!element.canEdit || magicModeEnabled ? 'disabled' : ''"
+        ></label>
+      </div>
+    </ng-container>
+  </div>
+</div>

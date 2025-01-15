@@ -275,3 +275,21 @@ input:disabled {
 .disable-icon {
   cursor: not-allowed;
 }
+
+.inputBoxDateExpr {
+  @extend .inputBoxDate;
+  background-color: var(--magic-textbox-background-color);
+  ::ng-deep .mat-mdc-text-field-wrapper:hover {
+    background-color: var(--magic-textbox-background-color);
+  }
+}
+
+.inputBoxValueExpr {
+  @extend .inputBoxValue;
+  color: #e3e6e8 !important;
+}
+
+.iconStyleExpr {
+  @extend .iconStyle;
+  stroke: #e3e6e8 !important;
+}

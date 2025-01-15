@@ -1,0 +1,113 @@
+<!-- <mat-chip  t-chip class="chipStyle" (click)="callCta(element)" [customStyle]="element">
+    <div class="operator">
+        <p>{{element.fValue}}</p>
+    </div>
+</mat-chip> -->
+
+<div
+  *ngIf="element.fType != 0"
+  class="custom-chip"
+  (click)="callCta(element)"
+  [customStyle]="element"
+>
+  <div class="operator">
+    <p>{{ element.fValue }}</p>
+  </div>
+</div>
+
+<div class="container" [customStyle]="element">
+  <div
+    class="labelAndIcon"
+    *ngIf="
+      element &&
+      ((element[1240] &&
+        element[1240].visibility !== undefined &&
+        element[1240].visibility !== VISIBILITY_ENUM['VALUE']) ||
+        (element.visibility !== undefined &&
+          element.visibility !== VISIBILITY_ENUM['VALUE']))
+    "
+  >
+    <label
+      class="Label"
+      *ngIf="
+        element &&
+        element[1240] &&
+        element[1240].visibility !== undefined &&
+        (element[1240].visibility ==
+          VISIBILITY_ENUM['LABEL_WITH_COLON_AND_VALUE'] ||
+          element[1240].visibility == VISIBILITY_ENUM['LABEL'] ||
+          element[1240].visibility ==
+            VISIBILITY_ENUM['LABEL_WITH_VALUE_AND_CAPTION'])
+      "
+      #labelContent
+      [customToolTip]="tooltipText != undefined ? tooltipText : ''"
+      >{{ element.name }}
+    </label>
+    <span
+      class="Label"
+      *ngIf="
+        element.name &&
+        element.name.length > 0 &&
+        element &&
+        element[1240] &&
+        element[1240].visibility !== undefined &&
+        (element[1240].visibility ==
+          VISIBILITY_ENUM['LABEL_WITH_COLON_AND_VALUE'] ||
+          element[1240].visibility ==
+            VISIBILITY_ENUM['LABEL_WITH_VALUE_AND_CAPTION'])
+      "
+      style="
+        font-size: 12px;
+        display: flex;
+        align-items: center;
+        padding-right: 4px;
+        font-family: inherit;
+        color: inherit;
+        font-size: inherit;
+      "
+    >
+      :
+    </span>
+    <mat-icon
+      *ngIf="
+        element.name &&
+        element.name.length > 0 &&
+        element.help &&
+        element &&
+        element[1240] &&
+        element[1240].visibility !== undefined &&
+        (element[1240].visibility ==
+          VISIBILITY_ENUM['LABEL_WITH_COLON_AND_VALUE'] ||
+          element[1240].visibility == VISIBILITY_ENUM['LABEL'] ||
+          element[1240].visibility ==
+            VISIBILITY_ENUM['LABEL_WITH_VALUE_AND_CAPTION'])
+      "
+      [svgIcon]="'tooltip'"
+      style="height: 18px; width: 12px; align-items: center; display: flex"
+      [customToolTip]="element.help"
+    ></mat-icon>
+  </div>
+  <div
+    *ngIf="
+      element &&
+      ((element[1240] &&
+        element[1240].visibility !== undefined &&
+        element[1240].visibility !== VISIBILITY_ENUM['LABEL']) ||
+        (element.visibility !== undefined &&
+          element.visibility !== VISIBILITY_ENUM['LABEL']))
+    "
+  >
+    <div
+      *ngIf="element.fType == 0"
+      class="custom-boolean-chip"
+      [ngClass]="{ disabled: magicModeEnabled || !element.canEdit }"
+      False
+      (click)="toggleChip(element)"
+    >
+      <!-- [customStyle]="element" -->
+      <div class="operator">
+        <p>{{ captionLabel }}</p>
+      </div>
+    </div>
+  </div>
+</div>

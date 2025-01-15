@@ -1,0 +1,22 @@
+<div class="authContainer">
+  <div class="bannerContainer">
+    <!-- <img class="bannerImg" src="assets/images/authBanner.png"> -->
+  </div>
+  <div class="authCard">
+    <!-- <div *ngIf="enableBack == true" (click)="goBack()">BACK</div> -->
+    <div class="backSpace">
+      <mat-icon
+        *ngIf="enableBack == true"
+        class="authBackArrow"
+        (click)="goBack()"
+        [svgIcon]="'authBackArrow'"
+      ></mat-icon>
+    </div>
+    <!-- <app-auth-textbox></app-auth-textbox> -->
+    <div class="EazyIoTLogo">
+      <img src="assets/images/EazyIotLogoColor.svg" />
+    </div>
+
+    <router-outlet></router-outlet>
+  </div>
+</div>

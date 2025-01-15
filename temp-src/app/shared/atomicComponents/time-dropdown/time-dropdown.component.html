@@ -1,0 +1,232 @@
+<!-- <button mat-button [matMenuTriggerFor]="menu" (click)="opened()">Open Menu</button> -->
+<div class="timeDropdownContainer" [customStyle]="element">
+  <div
+    class="labelAndIcon"
+    *ngIf="
+      element &&
+      ((element[1240] &&
+        element[1240].visibility !== undefined &&
+        element[1240].visibility !== VISIBILITY_ENUM['VALUE']) ||
+        (element.visibility !== undefined &&
+          element.visibility !== VISIBILITY_ENUM['VALUE']))
+    "
+  >
+    <label
+      class="timeDropdownLabel"
+      *ngIf="
+        element &&
+        ((element[1240] &&
+          element[1240].visibility !== undefined &&
+          element[1240].visibility !== VISIBILITY_ENUM['VALUE']) ||
+          (element.visibility !== undefined &&
+            element.visibility !== VISIBILITY_ENUM['VALUE']))
+      "
+      [ngClass]="{ 'disabled-label': !element.canEdit }"
+      #labelContent
+      [customToolTip]="tooltipText != undefined ? tooltipText : ''"
+      >{{ element.name }}
+    </label>
+    <span
+      *ngIf="
+        element.name &&
+        element.name.length > 0 &&
+        element &&
+        ((element[1240] &&
+          element[1240].visibility !== undefined &&
+          element[1240].visibility ==
+            VISIBILITY_ENUM['LABEL_WITH_COLON_AND_VALUE']) ||
+          (element.visibility !== undefined &&
+            element.visibility ==
+              VISIBILITY_ENUM['LABEL_WITH_COLON_AND_VALUE']))
+      "
+      style="
+        font-size: 12px;
+        display: flex;
+        padding-right: 4px;
+        font-family: inherit;
+        color: inherit;
+        font-size: inherit;
+      "
+    >
+      :
+    </span>
+    <mat-icon
+      *ngIf="
+        element.help &&
+        element.name &&
+        element &&
+        ((element[1240] &&
+          element[1240].visibility !== undefined &&
+          element[1240].visibility ==
+            VISIBILITY_ENUM['LABEL_WITH_COLON_AND_VALUE']) ||
+          element[1240].visibility == VISIBILITY_ENUM['LABEL'] ||
+          (element.visibility !== undefined &&
+            element.visibility ==
+              VISIBILITY_ENUM['LABEL_WITH_COLON_AND_VALUE']) ||
+          element.visibility == VISIBILITY_ENUM['LABEL']) &&
+        element.name.length > 0
+      "
+      [svgIcon]="'tooltip'"
+      style="height: 18px; width: 12px; align-items: center; display: flex"
+      [customToolTip]="element.help"
+    ></mat-icon>
+  </div>
+  <!-- class="outerFormField" -->
+  <mat-form-field
+    appearance="outline"
+    [ngClass]="parent == 'formBuilder' ? 'outerFormFieldFb' : 'outerFormField'"
+    *ngIf="
+      element &&
+      ((element[1240] &&
+        element[1240].visibility !== undefined &&
+        element[1240].visibility !== VISIBILITY_ENUM['LABEL']) ||
+        (element.visibility !== undefined &&
+          element.visibility !== VISIBILITY_ENUM['LABEL']))
+    "
+  >
+    <div class="labelDiv">
+      {{ fValueCalculated }}
+    </div>
+    <div class="iconInputContainer">
+      <input
+        #matMenuTrigger
+        matInput
+        [matMenuTriggerFor]="menu"
+        (click)="opened()"
+        readonly
+        class="inputButton"
+      />
+      <mat-icon [svgIcon]="'calender'" class="icon">
+        <!-- Empty, acts as a container -->
+      </mat-icon>
+      <!-- <input
+    #matMenuTrigger
+    matInput
+      [matMenuTriggerFor]="menu"
+      (click)="opened()"
+      readonly
+      class="inputButton"
+    /> -->
+    </div>
+    <!-- [(ngModel)]="element.fValue" -->
+  </mat-form-field>
+</div>
+<mat-menu
+  #menu="matMenu"
+  class="custom-menu"
+  (opened)="opened()"
+  (closed)="closed()"
+  [overlapTrigger]="false"
+  panelClass="custom-panel-class"
+>
+  <div class="menu-container" (click)="$event.stopPropagation()">
+    <mat-tab-group
+      class="tabGroup"
+      [(selectedIndex)]="activeTabIndex"
+      (selectedTabChange)="updateTabStyles()"
+    >
+      <mat-tab label="Relative">
+        <div *ngIf="activeTabIndex === 0">
+          <div
+            class="valButtons"
+            *ngIf="this.element && this.element.valueOptions"
+          >
+            <div
+              class="looperDiv"
+              *ngFor="let option of this.element.valueOptions; let i = index"
+            >
+              <button
+                mat-button
+                class="looperButtons"
+                [ngClass]="{
+                  'active-button': isEqual(option.key, element.fValue),
+                }"
+                (click)="selectValue(option.key)"
+              >
+                {{ option.label }}
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- <div class="valButtons" *ngIf="element && element.valueOptions">
+    <div *ngFor="let option of element.valueOptions" class="matOptionCustom" >
+      <mat-option (click)="selectValue(option.key)">
+        {{ option.label }}
+      </mat-option>
+    </div>
+  </div> -->
+      </mat-tab>
+
+      <!-- [(ngModel)]="selected" -->
+      <!-- (datesUpdated)="datesUpdated($event)" -->
+      <mat-tab class="matHeader" label="Custom">
+        <div *ngIf="activeTabIndex === 1">
+          <!-- <div class="tab-content"> -->
+          <ngx-daterangepicker-material
+            class="datePickerClass"
+            [startDate]="selected.startDate"
+            ngDefaultControl
+            [(ngModel)]="selected"
+            (startDateChanged)="logSelectedDates($event)"
+            (endDateChanged)="logSelectedDates($event)"
+            [endDate]="selected.endDate"
+            [timePicker]="false"
+            [closeOnAutoApply]="true"
+            [linkedCalendars]="true"
+            (ngModelChange)="logSelectedDates($event)"
+            (datesUpdated)="logSelectedDates($event)"
+            [autoApply]="true"
+            style="display: block"
+          ></ngx-daterangepicker-material>
+          <div class="timepickerDiv">
+            <div class="timepickerWrapper">
+              <p class="paragraph">Start Time</p>
+              <app-timepicker
+                class="timePicker"
+                #timepicker1
+                [element]="timeElement1"
+              ></app-timepicker>
+            </div>
+            <div class="timepickerWrapper">
+              <p class="paragraph">End Time</p>
+              <app-timepicker
+                class="timePicker"
+                #timepicker2
+                [element]="timeElement2"
+              ></app-timepicker>
+            </div>
+          </div>
+          <!-- <div class="alignerDiv">
+            <div class="firstCal">
+            <owl-date-time-inline
+            class="owlClass"
+            [pickerType]="'calendar'"
+            #dt1
+          ></owl-date-time-inline> <app-timepicker
+          class="timePicker"
+          [element]="timeElement"
+        ></app-timepicker></div>
+          <div class="secondCal">
+          <owl-date-time-inline
+            class="owlClass"
+            [pickerType]="'calendar'"
+            #dt1
+          ></owl-date-time-inline> <app-timepicker
+          class="timePicker"
+          [element]="timeElement"
+        ></app-timepicker></div>
+        </div> -->
+          <!-- </div> -->
+        </div>
+      </mat-tab>
+    </mat-tab-group>
+    <div class="footer">
+      <app-button
+        class="buttonClass"
+        [element]="closeButtonPolicy"
+        (click)="setButtonClicked()"
+      ></app-button>
+    </div>
+  </div>
+</mat-menu>

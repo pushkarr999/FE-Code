@@ -1,0 +1,401 @@
+<div class="magicToolbar">
+  <div class="magicTabs">
+    <div
+      class="tab"
+      [ngClass]="[
+        tab.active ? 'activeTab' : '',
+        tab.disabled ? 'disabled' : '',
+      ]"
+      *ngFor="let tab of tabs; let index = index"
+      (click)="selectTab(index, tab.disabled)"
+    >
+      <mat-icon
+        class="tabIcon"
+        *ngIf="tab.icon != undefined"
+        [svgIcon]="tab.icon"
+      ></mat-icon>
+    </div>
+    <div></div>
+  </div>
+  <div
+    [ngStyle]="{ display: magicNavLoader ? 'none' : 'block' }"
+    class="magicToolbarContent"
+  >
+    <div
+      style="height: 95%"
+      *ngIf="
+        componentList.length == 0 &&
+        newFieldList.length == 0 &&
+        existingFieldList.length == 0
+      "
+    >
+      <p class="textMagicNavbar">Can't Add Field</p>
+    </div>
+    <div [ngStyle]="{ display: activeTabIndex != 0 ? 'none' : null }">
+      <div
+        [ngStyle]="{
+          display: componentList.length > 0 ? 'block' : 'none',
+        }"
+        class="title"
+      >
+        Component
+      </div>
+      <div
+        [ngStyle]="{
+          display: componentList.length > 0 ? 'block' : 'none',
+        }"
+        class="grid-stack editable componentArea"
+        #componentTab
+        id="gridComponents"
+      >
+        <div
+          id="components"
+          *ngFor="let item of allComponentList; index as i"
+          class="grid-stack-item componentsCards"
+          [attr.gs-x]="(i % 4) * 3"
+          [attr.gs-y]="((i - (i % 4)) / 4) * 2"
+          [attr.gs-w]="1"
+          [attr.gs-h]="1"
+          [attr.data-target]="'components_' + i"
+        >
+          <div class="grid-stack-content fillParent" [id]="item.id">
+            <app-magic-cards [element]="item"></app-magic-cards>
+          </div>
+        </div>
+      </div>
+
+      <div
+        [ngStyle]="{
+          display: newFieldList.length > 0 ? 'block' : 'none',
+        }"
+        class="title"
+      >
+        New Field
+      </div>
+
+      <div
+        [ngStyle]="{
+          height:
+            newFieldListLength == 1
+              ? '70px'
+              : newFieldListLength == 0
+                ? '0px'
+                : newFieldListLength * 56 + 64 + 'px',
+        }"
+      >
+        <div
+          [ngStyle]="{
+            display: newFieldList.length > 0 ? 'block' : 'none',
+          }"
+          class="grid-stack editable fieldArea"
+          id="gridNewFields"
+          #fieldsTab
+        >
+          <div
+            id="newFields"
+            *ngFor="let item of allNewFields; index as i"
+            class="grid-stack-item componentsCards"
+            [attr.gs-x]="(i % 4) * 3"
+            [attr.gs-y]="((i - (i % 4)) / 4) * 2"
+            [attr.gs-w]="1"
+            [attr.gs-h]="1"
+            [attr.data-target]="'newFields_' + i"
+          >
+            <div class="grid-stack-content fillParent" [id]="item.id">
+              <app-magic-cards [element]="item"></app-magic-cards>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="existingfieldArea">
+        <!-- <div class="title">Existing Fields</div> -->
+        <!-- <app-magic-accordions
+          [label]="'Existing Fields'"
+          *ngIf="!isLoading && existingFieldList.length > 0"
+          [existingFieldList]="existingFieldList"
+        ></app-magic-accordions> -->
+      </div>
+    </div>
+
+    <div *ngIf="activeTabIndex == 1" class="viewMapTabArea">
+      <ng-container *ngFor="let item of viewMapTabProperties">
+        <app-magic-checkbox
+          (emitClick)="showHiddenElements($event, item.key)"
+          *ngIf="item.valRepresentation == 6 && item.isVisible"
+          [element]="item"
+        ></app-magic-checkbox>
+        <app-magic-textbox
+          *ngIf="item.valRepresentation == 11 && item.isVisible"
+          [element]="item"
+          (input)="viewNameChange($event)"
+        ></app-magic-textbox>
+
+        <app-magic-dropdown
+          *ngIf="item.valRepresentation == 20 && item.isVisible"
+          (selectEmitter)="changeType($event, item.key + '')"
+          [element]="item"
+        ></app-magic-dropdown>
+      </ng-container>
+      <div class="advProperties">
+        <!-- <p class="advProperties">Advanced Properties</p> -->
+        <app-magic-button
+          (click)="openAdvanceViewMapProperties(MAGIC_TAB['VIEWMAPS'])"
+          [element]="{
+            name: 'Advance Properties',
+            canEdit: true,
+            theme: {
+              color: '#30d5c8',
+              'margin-left': 0,
+            },
+          }"
+        ></app-magic-button>
+      </div>
+      <div class="buttonContainer">
+        <div class="buttonDivSave">
+          <app-magic-button
+            (click)="saveViewMap()"
+            [element]="{
+              name: 'Save',
+              fIcon: 'magicSave',
+              canEdit: true,
+              theme: { border: '1px solid #30D5C8', color: '#30D5C8' },
+            }"
+          ></app-magic-button>
+        </div>
+      </div>
+    </div>
+
+    <div
+      *ngIf="
+        activeTabIndex == 2 &&
+        (SELECTED_ELEMENT_TYPE_ENUM[selectedElementType] ==
+          'DONT_SHOW_FIELDS_AND_FIELDVIEWS' ||
+          SELECTED_ELEMENT_TYPE_ENUM[selectedElementType] ==
+            'DONT_SHOW_FIELDVIEWS')
+      "
+      class="emptyStateDiv"
+    >
+      {{ selectedElement.action }}
+      <img src="assets/images/emptyFieldState.svg" />
+      <div class="emptyStateTitle">Can’t Edit FieldView</div>
+    </div>
+    <div
+      *ngIf="
+        activeTabIndex == 2 &&
+        (SELECTED_ELEMENT_TYPE_ENUM[selectedElementType] ==
+          'DONT_SHOW_FIELDS' ||
+          SELECTED_ELEMENT_TYPE_ENUM[selectedElementType] ==
+            'SHOW_BOTH_FIELDS_AND_FIELDVIEWS')
+      "
+      class="fieldviewsTab"
+    >
+      <ng-container *ngFor="let item of fieldsViewProperties">
+        <app-magic-textbox
+          [element]="item"
+          *ngIf="item.valRepresentation == 11 && !item.hidden"
+          style="display: flex; padding: 0 0 0 16px"
+        ></app-magic-textbox>
+        <app-magic-toggle
+          style="margin-right: 1.75rem; padding-left: 1rem"
+          [element]="item"
+          *ngIf="item.valRepresentation == 19 && !item.hidden"
+        ></app-magic-toggle>
+        <!-- <app-magic-textbox [element]="item" *ngIf="item.valRepresentation==11"></app-magic-textbox>
+        <app-magic-toggle style="margin-right:1.75rem" [element]="item"
+          *ngIf="item.valRepresentation==19"></app-magic-toggle> -->
+        <app-magic-textarea
+          *ngIf="item.valRepresentation == 12 && !item.hidden"
+          [activeTab]="activeTabIndex"
+          [selectedElement]="selectedElement"
+          [element]="item"
+        ></app-magic-textarea>
+        <app-magic-dropdown
+          style="display: flex; padding: 0 0 0 16px"
+          *ngIf="item.valRepresentation == 20 && !item.hidden"
+          [element]="item"
+          (selectEmitter)="setSelectedElementProperty($event, item.key + '')"
+        ></app-magic-dropdown>
+        <app-magic-checkbox
+          *ngIf="item.valRepresentation == 6 && !item.hidden"
+          [element]="item"
+          style="padding-left: 1rem"
+          (emitClick)="setSelectedElementProperty($event, item.key)"
+        ></app-magic-checkbox>
+      </ng-container>
+      <app-magic-accordions
+        [selectedViews]="selectedElement['allowedView']"
+        [label]="'TVs'"
+        *ngIf="!isLoading"
+        style="border-bottom: 1px solid #4f5358"
+        [element]="selectedElement"
+        [isColumn]="isColumn"
+      ></app-magic-accordions>
+      <div class="advProperties">
+        <!-- <p class="advProperties">Advanced Properties</p> -->
+        <app-magic-button
+          (click)="openAdvanceProperties(MAGIC_TAB['FIELDVIEWS'])"
+          [element]="{
+            name: 'Advance Properties',
+            canEdit: true,
+            theme: {
+              color: '#30d5c8',
+              'margin-left': 0,
+            },
+          }"
+        ></app-magic-button>
+      </div>
+      <div class="buttonContainer">
+        <div class="buttonDiv">
+          <app-magic-button
+            (click)="!disableDelete ? deleteFieldView() : ''"
+            [element]="{
+              name: 'Remove',
+              fIcon: 'magicDelete',
+              disabled: disableDelete,
+              canEdit: true,
+              theme: { border: '1px solid #F36565', color: '#F36565' },
+            }"
+          ></app-magic-button>
+          <app-magic-button
+            (click)="saveFieldView()"
+            [element]="{
+              name: 'Save',
+              fIcon: 'magicSave',
+              canEdit: true,
+              theme: { border: '1px solid #30D5C8', color: '#30D5C8' },
+            }"
+          ></app-magic-button>
+        </div>
+      </div>
+    </div>
+    <div
+      *ngIf="
+        activeTabIndex == 3 &&
+        (SELECTED_ELEMENT_TYPE_ENUM[selectedElementType] ==
+          'DONT_SHOW_FIELDS_AND_FIELDVIEWS' ||
+          SELECTED_ELEMENT_TYPE_ENUM[selectedElementType] == 'DONT_SHOW_FIELDS')
+      "
+      class="emptyStateDiv"
+    >
+      <img src="assets/images/emptyFieldState.svg" />
+      <div class="emptyStateTitle">Can’t Edit Field</div>
+    </div>
+    <div
+      *ngIf="
+        activeTabIndex == 3 &&
+        (SELECTED_ELEMENT_TYPE_ENUM[selectedElementType] ==
+          'DONT_SHOW_FIELDVIEWS' ||
+          SELECTED_ELEMENT_TYPE_ENUM[selectedElementType] ==
+            'SHOW_BOTH_FIELDS_AND_FIELDVIEWS')
+      "
+      class="fieldsTab"
+    >
+      <ng-container *ngFor="let item of fieldsTabProperties">
+        <app-magic-textbox
+          [element]="item"
+          *ngIf="item.valRepresentation == 11 && !item.hidden"
+        ></app-magic-textbox>
+        <app-magic-toggle
+          [element]="item"
+          *ngIf="item.valRepresentation == 19 && !item.hidden"
+        ></app-magic-toggle>
+        <!-- <app-magic-textbox [element]="item" *ngIf="item.valRepresentation==11&& !item.hidden"></app-magic-textbox>
+        <app-magic-toggle style="margin-right:1.75rem" [element]="item"
+          *ngIf="item.valRepresentation==19"></app-magic-toggle> -->
+        <app-magic-label-button
+          *ngIf="item.valRepresentation == 32 && !item.hidden"
+          [element]="item"
+          [selectedElement]="selectedElement"
+        ></app-magic-label-button>
+        <app-magic-textarea
+          *ngIf="item.valRepresentation == 12 && !item.hidden"
+          style="height: 3.75rem"
+          [activeTab]="activeTabIndex"
+          [selectedElement]="selectedElement"
+          [element]="item"
+        ></app-magic-textarea>
+        <app-magic-dropdown
+          *ngIf="item.valRepresentation == 20 && !item.hidden"
+          [element]="item"
+        ></app-magic-dropdown>
+      </ng-container>
+      <div class="advProperties">
+        <!-- <p class="advProperties">Advanced Properties</p> -->
+        <app-magic-button
+          (click)="openAdvanceProperties(MAGIC_TAB['FIELDS'])"
+          [element]="{
+            name: 'Advance Properties',
+            canEdit: true,
+            theme: {
+              color: '#30d5c8',
+              'margin-left': 0,
+            },
+          }"
+        ></app-magic-button>
+      </div>
+      <div class="buttonContainer">
+        <div class="buttonDiv">
+          <app-magic-button
+            (click)="
+              !disableDelete && !disableFieldDeleteBtn ? deleteField() : ''
+            "
+            [element]="{
+              name: 'Delete',
+              fIcon: 'magicDelete',
+              disabled: disableDelete || disableFieldDeleteBtn,
+              canEdit: true,
+              theme: { border: '1px solid #F36565', color: '#F36565' },
+            }"
+          ></app-magic-button>
+          <app-magic-button
+            (click)="saveField()"
+            [element]="{
+              name: 'Save',
+              fIcon: 'magicSave',
+              canEdit: true,
+              theme: { border: '1px solid #30D5C8', color: '#30D5C8' },
+            }"
+          ></app-magic-button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div
+    [ngStyle]="{ display: magicNavLoader ? 'block' : 'none' }"
+    class="loaderArea"
+  >
+    <div class="loader"></div>
+  </div>
+
+  <div class="magicToolbarFooter">
+    <!-- <div class="exitButton" (click)="closeMagicMode()">
+      <mat-icon class="exitIcon" svgIcon="exit"></mat-icon> Exit
+    </div> -->
+    <app-magic-button
+      (click)="navigateBack()"
+      [element]="{
+        name: 'Back',
+        fIcon: 'magicNavBack',
+        disabled: disableBack,
+        canEdit: !disableBack,
+        theme: {
+          fill: disableBack ? '#343A40' : '#DEE2E6',
+          color: disableBack ? '#343A40' : '#DEE2E6',
+          'background-color': 'transparent',
+          'disabled-color': '',
+          'margin-top': '4px',
+          'border-radius': '4px !important',
+          'padding-inline': '8px',
+          'margin-right': '-8px',
+          'margin-left': '6px',
+        },
+      }"
+    ></app-magic-button>
+    <app-button
+      (click)="closeMagicMode()"
+      [element]="footerPolicy"
+    ></app-button>
+  </div>
+</div>

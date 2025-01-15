@@ -1,0 +1,118 @@
+.breadcrumb {
+  display: flex;
+  background-color: white;
+  padding-left: 24px;
+}
+
+.breadcrumbIcon {
+  width: 14px;
+  padding-bottom: 1px;
+  padding-right: 4px;
+}
+
+.crumbText {
+  display: flex;
+  align-items: center;
+  height: 2rem;
+}
+
+.leadingCrumb {
+  color: var(--primary-color);
+  font-weight: 500;
+  font-size: 0.75rem;
+  line-height: 0.975rem;
+  cursor: default;
+}
+
+.trailingCrumb {
+  color: var(--text-body-5-color);
+  font-weight: 400;
+  font-size: 0.75rem;
+  line-height: 0.975rem;
+}
+.accordionCrumb {
+  color: var(--text-body-5-color);
+  font-weight: 400;
+  font-size: 0.75rem;
+  line-height: 0.975rem;
+  cursor: default;
+}
+
+.leadingCrumbicon {
+  fill: var(--primary-color);
+}
+.trailingCrumbicon {
+  fill: var(--text-body-5-color);
+}
+
+.trailingCrumb:hover {
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.frontArrowActive {
+  stroke: var(--primary-color) !important;
+}
+.frontArrow {
+  stroke: #adb5bd;
+  height: 12px;
+  padding-bottom: 12px;
+}
+
+.hiddenCrumbs {
+  // margin-left: 0.5rem;
+  // margin-bottom: 0.25rem;
+  display: block;
+  color: var(--text-body-6-color);
+  font-weight: 400;
+  font-size: 0.75rem;
+  line-height: 0.975rem;
+}
+
+// .hiddenCrumbs:hover {
+//     text-decoration: underline;
+//     cursor: pointer;
+// }
+
+.matMenu {
+  // mat-mdc-menu-content
+  max-height: 14rem !important;
+  width: 15rem;
+  overflow: scroll;
+  border-radius: 0.25rem;
+  box-shadow: 0 0 4px 0 rgba(0, 0, 0, 0.25);
+}
+
+.menuItem {
+  height: 2rem;
+  padding-left: 0.5rem;
+  display: flex;
+  align-items: center;
+}
+
+.menuItem:hover {
+  background-color: var(--table-row-hover);
+  cursor: pointer;
+}
+
+.menuItem:active {
+  background-color: var(--table-row-active);
+}
+
+::-webkit-scrollbar {
+  width: 4px;
+  flex-shrink: 0;
+}
+/* Track */
+::-webkit-scrollbar-track {
+  background: white;
+  width: 0.5rem;
+  border-radius: 8px;
+}
+/* Handle */
+::-webkit-scrollbar-thumb {
+  border-right: 4px white transparent;
+  background-clip: padding-box;
+  background: var(--text-body-5-color);
+  border-radius: 12px;
+}

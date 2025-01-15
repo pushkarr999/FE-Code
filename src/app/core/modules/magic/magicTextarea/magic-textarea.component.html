@@ -17,6 +17,7 @@
     <textarea
       [disabled]="!element.canEdit"
       [rows]="2"
+      [ngStyle]="{ cursor: element.canEdit ? 'pointer' : 'not-allowed' }"
       matInput
       class="textArea"
       [placeholder]="element.placeholder || ''"

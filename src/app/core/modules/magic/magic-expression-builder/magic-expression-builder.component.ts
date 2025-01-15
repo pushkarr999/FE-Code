@@ -4,7 +4,10 @@ import { ActivatedRoute } from '@angular/router';
 import { Subscription } from 'rxjs';
 import { BackendService } from 'src/app/core/commonServices/backend.service';
 import { CommonService } from 'src/app/core/commonServices/common.service';
-import { TYPE_ENUM_ICON } from 'src/app/utilities/constants/constants';
+import {
+  REV_TYPE_ENUM,
+  TYPE_ENUM_ICON,
+} from 'src/app/utilities/constants/constants';
 import {
   parseInfixToJSON,
   jsonToInfix,
@@ -22,6 +25,10 @@ export class MagicExpressionBuilderComponent implements OnInit {
   existingFieldList: any[] = [];
   collection!: string;
   toggledExpressionBuilderOperatorSubscription!: Subscription;
+  extractedFields: Array<string> = [];
+  relationalFields: Array<any> = [];
+  fieldAndValue: Array<any> = [];
+  expressionRelationalValue: Array<any> = [];
   // expression: any = ['deviceListTable', 'limit', 1];
   // expression: any = [
   //   'and',
@@ -200,6 +207,7 @@ export class MagicExpressionBuilderComponent implements OnInit {
 
       if (params['magic'] != undefined) this.isMagicMode = true;
     });
+    this.extractFieldsFromExpression();
     this.getExistingFields();
     this.commonService
       .getToggledExpressionBuilderOperatorSubscription()
@@ -327,6 +335,102 @@ export class MagicExpressionBuilderComponent implements OnInit {
     this.expressionBuilderArray = structuredClone(this.expressionBuilderArray); //this is to trigger ngOnCHanges in expression component
     // this.expressionBuilderArray
   }
+
+  extractFieldsFromExpression(
+    field?: FieldInterface,
+    valueOptions?: Array<any>,
+  ) {
+    this.expression = this.isMagicMode
+      ? this.elementData.element['expr.user']
+      : this.elementData.element.fValue;
+    if (this.expression != null) {
+      this.expressionBuilderArray = parseInfixToJSON(this.expression);
+      console.log(
+        'Magic expression component.ts expression ',
+        this.expression,
+        ' expressionBuilderArray ',
+        structuredClone(this.expressionBuilderArray),
+      );
+    } else {
+      this.addNewRule();
+    }
+    let fields: Array<string> = [];
+    let fieldsAndValue: Array<string> = [];
+
+    const getFieldsFromExpression = (expression: any) => {
+      if (
+        expression.expression != undefined &&
+        Array.isArray(expression.expression)
+      ) {
+        for (let expr of expression.expression) {
+          if (valueOptions != undefined && field && expr.field === field.key) {
+            if (
+              Array.isArray(expr.value) &&
+              valueOptions
+                .map((v: any) => v.key)
+                .every((v: any) => expr.value.find((ep: any) => ep === v))
+            ) {
+              expr.valueOptions = valueOptions;
+              this.expressionRelationalValue.push({
+                ...field,
+                apiValue: valueOptions,
+              });
+            } else if (expr.value === valueOptions[0].key) {
+              expr.valueOptions = valueOptions;
+              this.expressionRelationalValue.push({
+                ...field,
+                apiValue: valueOptions,
+              });
+            }
+          }
+          if (!!expr.expression) {
+            getFieldsFromExpression(expr);
+          } else {
+            fields.push(expr.field);
+            fieldsAndValue.push(expr);
+          }
+        }
+      } else {
+        if (
+          valueOptions != undefined &&
+          field &&
+          expression.field === field.key
+        ) {
+          if (
+            Array.isArray(expression.value) &&
+            valueOptions
+              .map((v: any) => v.key)
+              .every((v: any) => expression.value.find((ep: any) => ep === v))
+          ) {
+            expression.valueOptions = valueOptions;
+            this.expressionRelationalValue.push({
+              ...field,
+              apiValue: valueOptions,
+            });
+          } else if (expression.value === valueOptions[0].key) {
+            expression.valueOptions = valueOptions;
+            this.expressionRelationalValue.push({
+              ...field,
+              apiValue: valueOptions,
+            });
+          }
+        }
+        fields.push(expression.field);
+        fieldsAndValue.push(expression);
+      }
+    };
+
+    getFieldsFromExpression(this.expressionBuilderArray);
+    this.extractedFields = fields;
+    this.fieldAndValue = fieldsAndValue;
+    console.log(
+      'Extracted fields in array magic-expression ',
+      fields,
+      ' fieldsAndValue ',
+      fieldsAndValue,
+    );
+  }
+
   getExistingFields() {
     // const data = {
     //   orgs_id: '00000002',
@@ -371,13 +475,16 @@ export class MagicExpressionBuilderComponent implements OnInit {
         listTable: {
           name: 1,
           key: 1,
+          _id: 1,
           fType: 1,
           valueType: 1,
           valueOptions: 1,
           'dbConfig.source': 1,
+          'relation.source': 1,
+          'relation.queryKey': 1,
           query: `dbConfig.source eq ${
             `'` + this.collection + `'`
-          } and state eq 0 and fType in [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]`,
+          } and state eq 0 and fType in [0, 1, 2, 3, 4, 5, 6, 7, 8, 9] and key in [${this.extractedFields.map((ef) => `'${ef}'`).join(', ')}]`,
 
           // query: `dbConfig.source eq ${this.collection}`,
         },
@@ -407,24 +514,98 @@ export class MagicExpressionBuilderComponent implements OnInit {
             // key: field['_id'],
             // help: VALUE_TYPE_ENUM[field.valueType as number],
           };
-
+          // if(existingField.valueOptions && Array.isArray(existingField.valueOptions)){
+          //   if(existingField.valueOptions.length === 1 && Object.keys(existingField.valueOptions[0]).length === 0) delete existingField.valueOptions
+          // }
+          if (
+            [
+              REV_TYPE_ENUM['MANY2MANY'],
+              REV_TYPE_ENUM['ONE2MANY'],
+              REV_TYPE_ENUM['MANY2ONE'],
+            ].includes(field.fType as number)
+          ) {
+            this.relationalFields.push(existingField);
+          }
           this.existingFieldList.push(existingField);
         });
+        console.log(
+          'Relational Field in getExistingFields ',
+          this.relationalFields,
+        );
+        if (this.relationalFields.length != 0) {
+          //Get Relational Fields data
+          this.relationalFields.forEach((relFields) => {
+            this.getRelationalFieldData(relFields);
+          });
+        }
         this.isLoading = false;
         // this.expression = this.expression.replaceAll(/\s/g, '');
-        this.expression = this.isMagicMode
-          ? this.elementData.element['expr.user']
-          : this.elementData.element.fValue;
-        if (this.expression != null) {
-          this.expressionBuilderArray = parseInfixToJSON(this.expression);
-        } else {
-          this.addNewRule();
-        }
+        // this.expression = this.isMagicMode
+        //   ? this.elementData.element['expr.user']
+        //   : this.elementData.element.fValue;
+        // if (this.expression != null) {
+        //   this.expressionBuilderArray = parseInfixToJSON(this.expression);
+        // } else {
+        //   this.addNewRule();
+        // }
+        // console.log("Expression magic expression expressionBuilderArray ", this.expressionBuilderArray)
       },
       (err: any) => {
         this.isLoading = false;
         console.log('getExistingFields error: ', err);
       },
     );
+  }
+
+  getRelationalFieldData(fields: FieldInterface) {
+    const userInfo = this.commonService.userCredentials;
+    const apiInput: any = {
+      orgs_id: userInfo.orgId,
+      users_id: userInfo.userId,
+      roles_id: userInfo.roleId,
+      fields: {
+        listTable: {
+          _id: 1,
+          key: 1,
+          name: 1,
+        },
+      },
+      collection: (fields as any)['relation.source']._id,
+    };
+    // let similarFields = []
+    for (let fieldVal of this.fieldAndValue) {
+      if (fieldVal.field === fields.key) {
+        let query = `state eq 0`;
+        const getFieldValue = fieldVal;
+        if (getFieldValue && getFieldValue.value != undefined) {
+          if (Array.isArray(getFieldValue.value)) {
+            query += ` and ${(fields as any)['relation.queryKey']._id} in [${getFieldValue.value.map((v: any) => `'${v}'`).join(', ')}]`;
+          } else if (typeof getFieldValue.value !== 'object') {
+            query += ` and ${(fields as any)['relation.queryKey']._id} eq '${getFieldValue.value}'`;
+          }
+        }
+        apiInput.fields.listTable.query = query;
+        this.backendService.readv4(apiInput).subscribe(
+          (result) => {
+            console.log('Get relational field result ', result);
+            if (result.result.data.listTable) {
+              const apiValueOptions = result.result.data.listTable.map(
+                (lT: any) => {
+                  if ((fields as any)['relation.queryKey']._id === '_id') {
+                    lT = { ...lT, label: lT.name, key: lT._id };
+                  }
+                  return lT;
+                },
+              );
+              this.extractFieldsFromExpression(fields, apiValueOptions);
+            }
+          },
+          (error) => {
+            this.isLoading = false;
+            console.log('Get relation field error ', error);
+          },
+        );
+      }
+    }
   }
 }

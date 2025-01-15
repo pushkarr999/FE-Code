@@ -25,6 +25,7 @@ import { ValOptionsComponent } from 'src/app/shared/atomicComponents/valOptions/
 import { NavBarModalComponent } from 'src/app/shared/atomicComponents/navBarModal/navBarModal.component';
 import { MagicModalComponent } from './magic-modal/magic-modal.component';
 import { NewFieldModalComponent } from 'src/app/shared/atomicComponents/new-field-modal/new-field-modal.component';
+import { MagicSeeMoreComponent } from 'src/app/core/modules/magic/magic-see-more/magic-see-more.component';
 
 @NgModule({
   declarations: [
@@ -46,6 +47,7 @@ import { NewFieldModalComponent } from 'src/app/shared/atomicComponents/new-fiel
     NewFieldModalComponent,
     ValOptionsComponent,
     MagicModalComponent,
+    MagicSeeMoreComponent,
   ],
   // imports: [CommonModule, MaterialModule, DirectivesModule, FormsModule],
   // exports: [

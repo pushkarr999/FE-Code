@@ -1,0 +1,43 @@
+<div #popupContainer class="popupContainer">
+  <div
+    [ngClass]="
+      magicModeEnabled && !inMagicModal ? 'popupHeader' : 'popupHeaderUC'
+    "
+  >
+    <div class="headerContainer">
+      <app-label-text
+        [item]="
+          magicModeEnabled && !inMagicModal ? headerPolicy : headerPolicyUC
+        "
+      ></app-label-text>
+      <app-button
+        (click)="close()"
+        [element]="
+          magicModeEnabled && !inMagicModal ? closePolicy : closePolicyUC
+        "
+      ></app-button>
+    </div>
+  </div>
+
+  <div class="popupBody">
+    <app-ui-builder
+      #popupBody
+      [bgColor]="magicModeEnabled && !inMagicModal ? '#484C50' : '#FFFFFF'"
+      [gridsterOptions]="bodyGridsterOptions"
+      [gridsterPolicy]="bodyPolicy"
+      [inputValue]="inputValue"
+      [unitOptions]="rowOptions"
+      [inMagicModal]="inMagicModal"
+    ></app-ui-builder>
+  </div>
+
+  <div
+    [ngClass]="
+      magicModeEnabled && !inMagicModal ? 'popupFooter' : 'popupFooterUC'
+    "
+  >
+    <div class="footerContainer">
+      <app-button (click)="action()" [element]="footerPolicy"></app-button>
+    </div>
+  </div>
+</div>

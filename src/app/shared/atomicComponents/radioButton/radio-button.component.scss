@@ -1,5 +1,5 @@
 .disabledRadio {
-  cursor: not-allowed;
+  cursor: not-allowed !important;
 }
 .radioContainer {
   display: flex;
@@ -41,6 +41,23 @@
     flex-direction: column;
     ::ng-deep .mdc-form-field > label {
       cursor: pointer;
+      color: #6c757d;
+      font-weight: 400;
+      font-family: poppins;
+      font-size: 12px !important;
+      height: 38px;
+      padding-top: 2px;
+      max-width: 23ch;
+      white-space: nowrap;
+      text-overflow: ellipsis;
+      overflow: hidden;
+    }
+  }
+  .disabledOptions {
+    display: flex;
+    flex-direction: column;
+    ::ng-deep .mdc-form-field > label {
+      cursor: not-allowed;
       color: #6c757d;
       font-weight: 400;
       font-family: poppins;

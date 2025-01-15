@@ -168,16 +168,7 @@ export class SeeMoreModalComponent {
     _id: '00000000',
     fieldviews_id: '00000000',
   };
-  dataSource: any = [
-    // {
-    //   name: 'ILM 2',
-    //   check: false,
-    // },
-    // {
-    //   name: 'ILM 3',
-    //   check: false,
-    // },
-  ];
+  dataSource: any = [];
 
   ngOnInit() {
     this.fValueCount = this.data.fValueCount;
@@ -197,10 +188,16 @@ export class SeeMoreModalComponent {
     // }
 
     if (
-      this.data.fType == 7 ||
-      this.data.fType == 8 ||
+      (this.data.fType == 7 || this.data.fType == 8) &&
+      this.data.queryKey == 'key'
+    ) {
+      this.displayedColumns.push('name');
+      this.displayedColumns.push('key');
+    } else if (
       this.data.fType == 4 ||
-      this.data.fType == 16
+      this.data.fType == 16 ||
+      ((this.data.fType == 7 || this.data.fType == 8) &&
+        this.data.queryKey == '_id')
     ) {
       this.displayedColumns.push('name');
       this.displayedColumns.push('_id');
@@ -401,6 +398,13 @@ export class SeeMoreModalComponent {
       if (this.data.fType == 7) {
         // if(Array.isArray(this.data.fValue))
         // this.dataSource.push({_id:this.data.fValue.key, name:this.data.fValue.label, check:true});
+        let keyToMap = '_id';
+        const keyArray: any = KEYS_WITH_BINDING_ON_KEY;
+
+        //for keys like dbConfig.source map with key
+        if (keyArray['fields'].includes(this.data.key)) {
+          keyToMap = 'key';
+        }
         if (typeof this.data.fValue == 'object' && this.data.fValue != null) {
           this.dataSource = Object.entries(this.data.fValueMap)
             .filter(([key, value]) => key == this.data.fValue.key)

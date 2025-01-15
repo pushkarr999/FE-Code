@@ -39,6 +39,13 @@ export class TimeDropdownComponent
     private commonService: CommonService,
     private cdr: ChangeDetectorRef,
   ) {
+    const devicePixelRatio = window.devicePixelRatio;
+    if (devicePixelRatio >= 1.5) {
+      document.documentElement.style.setProperty(
+        '--device-pixel-right',
+        '-3px',
+      );
+    }
     this.selected = {
       startDate: dayjs(),
       endDate: dayjs(),
@@ -48,6 +55,8 @@ export class TimeDropdownComponent
   @Input() element!: any;
   @Input() menuTrigger!: MatMenuTrigger;
   @Input() resourceId!: string;
+  @Input() isWidgetRenderer = false;
+  @Input() parentPolicy: any;
   @ViewChild(MatMenuTrigger) matMenuTrigger!: MatMenuTrigger;
   @ViewChild(DaterangepickerDirective, { static: false })
   pickerDirective!: DaterangepickerDirective;

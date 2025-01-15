@@ -1,0 +1,58 @@
+<!-- <p>widget-builder works!</p> -->
+<div
+  *ngIf="widgetTypeId !== '' && widgetTypeId !== '00000003'"
+  [id]="'widget' + widgetCardId"
+  style="height: 100%; width: 100%"
+  [ngClass]="isError ? 'shiftUp' : ''"
+></div>
+<!-- <div
+  class="cardData"
+  *ngIf="
+    widgetTypeId == '00000003' &&
+    widgetOptions?.series &&
+    widgetOptions?.series?.data
+  "
+>
+  <div
+    *ngFor="let data of widgetOptions.series.data; let index = index"
+    class="disable-select value"
+    [ngStyle]="{
+      color: widgetOptions.series.data[index].color
+        ? widgetOptions.series.data[index].color
+        : '',
+    }"
+    [customStyle]="widgetData"
+  >
+    {{ data.value }}
+    <div
+      *ngIf="
+        widgetOptions.series.data.length > 1 &&
+        index + 1 != widgetOptions.series.data.length
+      "
+      [ngStyle]="{
+        color: widgetOptions.theme.textColor
+          ? widgetOptions.theme.textColor
+          : '',
+      }"
+    >
+      {{ widgetOptions.seperator }}
+    </div>
+  </div>
+</div> -->
+<!-- <ng-template #elseBlock>
+  <div>
+    NA
+  </div>
+</ng-template> -->
+<div
+  class="noDataFound"
+  [ngStyle]="{ top: dataFetched ? '-100%' : '0' }"
+  *ngIf="isError || widgetOptions?.series?.data?.length == 0"
+>
+  No Data Found
+</div>
+<div *ngIf="isLoading" class="overlayContainer">
+  <div class="overlayLoader"></div>
+</div>
+
+<!-- {{ widgetOptions?.series?.data?.length == 0 }} -->

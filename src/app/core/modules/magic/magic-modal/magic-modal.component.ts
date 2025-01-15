@@ -24,6 +24,7 @@ import {
   isNotPresent,
   makeGridsterPolicy,
   newGETFormat,
+  returnAPIStatus,
   showAPIStatus,
 } from 'src/app/utilities/helpers';
 import FieldInterface from 'src/app/utilities/interfaces/field.interface';
@@ -334,23 +335,33 @@ export class MagicModalComponent {
       this.isBodyLoading = true;
       this.backendService.updateAPI(updateData).subscribe(
         (result: any) => {
-          console.log('UPDATE API RESULTS ', result);
-          // console.log('UPDATE API RESULTS ', result);
-          const updatedData = flattenObj(result.data[0].data);
-          this.data = { ...this.data, ...updatedData };
-          this.genericdata = { ...this.genericdata, ...updatedData };
-          console.log('$updated data ', this.data, updatedData);
+          let apiResponse = returnAPIStatus(result.data);
+          if (apiResponse.success) {
+            console.log('UPDATE API RESULTS ', result);
+            // console.log('UPDATE API RESULTS ', result);
+            const updatedData = flattenObj(result.data[0].data);
+            this.data = { ...this.data, ...updatedData };
+            this.genericdata = { ...this.genericdata, ...updatedData };
+            console.log('$updated data ', this.data, updatedData);
 
-          this.makeGenericPolicy();
-          this.commonService.resetGlobalFormValue();
-          this.isBodyLoading = false;
-          this.snackbar.openFromComponent(
-            ToasterComponent,
-            showAPIStatus(result.data, result.message),
-          );
-          // this.commonService.changePage(0);
+            this.makeGenericPolicy();
+            this.commonService.resetGlobalFormValue();
+            this.isBodyLoading = false;
+            this.snackbar.openFromComponent(
+              ToasterComponent,
+              showAPIStatus(result.data, result.message),
+            );
+            // this.commonService.changePage(0);
 
-          this.dialogRef.close();
+            this.dialogRef.close();
+          } else {
+            console.log('!! error from updateAPI', result);
+            this.isBodyLoading = false;
+            this.snackbar.openFromComponent(
+              ToasterComponent,
+              showAPIStatus([], result[apiResponse.failedIndex || 0].message),
+            );
+          }
         },
         (error) => {
           console.log('!! error from updateAPI', error);

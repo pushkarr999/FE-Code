@@ -19,6 +19,8 @@ import {
   newGETFormat,
   applyAffectedv2,
   isNotPresent,
+  returnAPIStatus,
+  compareUrlAndObject,
 } from 'src/app/utilities/helpers';
 import ViewMapInterface from 'src/app/utilities/interfaces/viewMap.interface';
 import { MatSnackBar } from '@angular/material/snack-bar';
@@ -37,6 +39,7 @@ import {
   IFilter,
   IToaster,
 } from 'src/app/utilities/interfaces/common.interface';
+import { Location } from '@angular/common';
 
 @Component({
   selector: 'app-list-view-component',
@@ -102,6 +105,7 @@ export class ListViewComponent implements OnInit {
   applyAffecteeSubscription!: Subscription;
   selectedNavbarField: any;
   navbarPolicy!: { [key: string]: { [key: string]: FieldInterface } };
+  isNavigateData = false;
 
   constructor(
     private commonService: CommonService,
@@ -110,6 +114,7 @@ export class ListViewComponent implements OnInit {
     private activatedRoute: ActivatedRoute,
     private route: Router,
     private dialog: MatDialog,
+    private location: Location,
   ) {
     this.applyAffecteeSubscription = this.commonService
       .getApplyAffectee()
@@ -118,6 +123,42 @@ export class ListViewComponent implements OnInit {
           applyAffectedv2(data, this.gridsterPolicy);
         }
       });
+
+    const navigatedData = this.route.getCurrentNavigation();
+    if (
+      navigatedData != null &&
+      navigatedData.extras != null &&
+      navigatedData.extras.state != null
+    ) {
+      this.isNavigateData = true;
+      const params = navigatedData?.extras?.state;
+      console.log(
+        'List view navigated data is here constructor',
+        navigatedData,
+        ' params ',
+        params,
+      );
+      if (params) {
+        if (params['collection'] != undefined) {
+          this.collection = params['collection'];
+          this.tabId = params['tabId'];
+          this.commonService.setNavigationKey(this.tabId);
+        }
+        if (params['collectionId'] != undefined) {
+          this.collectionId = params['collectionId'];
+        }
+        if (params['tabId'] == undefined) {
+          this.route.navigateByUrl('noPageFound');
+        }
+
+        //re-init flag when route params are changed
+        if (params['magic'] != undefined) {
+          this.isMagicModeEnabled = params['magic'];
+        }
+      }
+    } else {
+      this.isNavigateData = false;
+    }
   }
   collection!: string;
   viewMapKey!: string;
@@ -149,10 +190,16 @@ export class ListViewComponent implements OnInit {
   groupId = 1;
   element = this.gridsterPolicy['body']['childs'];
   navigation!: any;
+  breadcrumb!: BreadcrumbInterface[];
+  selectedElement: FieldInterface | null = null;
 
   ngOnInit() {
     //set the magic mode flag
-    if (this.route.url.includes('magic=true')) {
+    console.log(
+      'List view navigated data is here url magic mode ',
+      this.location.path(),
+    );
+    if (this.location.path().includes('magic=true')) {
       this.isMagicModeEnabled = true;
     } else {
       this.isMagicModeEnabled = false;
@@ -173,21 +220,32 @@ export class ListViewComponent implements OnInit {
 
     this.activatedRouteSubscription = this.activatedRoute.queryParams.subscribe(
       (params) => {
-        if (params['collection'] != undefined) {
-          this.collection = params['collection'];
-          this.tabId = params['tabId'];
-          this.commonService.setNavigationKey(this.tabId);
-        }
-        if (params['collectionId'] != undefined) {
-          this.collectionId = params['collectionId'];
-        }
-        if (params['tabId'] == undefined) {
-          this.route.navigateByUrl('noPageFound');
-        }
+        const navigatedData = this.route.getCurrentNavigation();
+        console.log(
+          'List view navigated data is here activated route ',
+          navigatedData,
+          ' isNavigatedData ',
+          this.isNavigateData,
+        );
+        if (!this.isNavigateData) {
+          if (params['collection'] != undefined) {
+            this.collection = params['collection'];
+            this.tabId = params['tabId'];
+            this.commonService.setNavigationKey(this.tabId);
+          }
+          if (params['collectionId'] != undefined) {
+            this.collectionId = params['collectionId'];
+          }
+          if (params['tabId'] == undefined) {
+            this.route.navigateByUrl('noPageFound');
+          }
 
-        //re-init flag when route params are changed
-        if (params['magic'] != undefined) {
-          this.isMagicModeEnabled = params['magic'];
+          //re-init flag when route params are changed
+          if (params['magic'] != undefined) {
+            this.isMagicModeEnabled = params['magic'];
+          }
+          this.isListViewLoading = true;
+          this.getViewMap();
         }
       },
     );
@@ -229,6 +287,10 @@ export class ListViewComponent implements OnInit {
     this.magicModeToggleSubscription = this.commonService
       .getMagicModeToggle()
       .subscribe((element: { [key: string]: string | boolean }) => {
+        console.log(
+          'List view navigated data is here magicmode enabled ',
+          element,
+        );
         if (typeof element['isMagicEnabled'] == 'boolean')
           this.isMagicModeEnabled = element['isMagicEnabled'];
         //If groupby is applied and user navigates to magic mode then open normal list view
@@ -775,6 +837,22 @@ export class ListViewComponent implements OnInit {
         this.isListViewLoading = false;
         this.isGroupPage = false;
         this.activeGroupbyPage = 1;
+        //Breadcrumb logic for setting on list view
+        const navbarData = this.commonService.getNavbarPolicy();
+        if (navbarData && !!navbarData['body']) {
+          this.setSelectedModel(
+            navbarData['body'],
+            this.tabId,
+            this.collectionId,
+          );
+          if (this.selectedElement != null) {
+            this.setBreadCrumb(this.selectedElement, 'list', {
+              tabId: this.tabId,
+              collection: this.collection,
+              collectionId: this.collectionId,
+            });
+          }
+        }
         // this.commonService.changePage(this.activePage);
       },
       (error: any) => {
@@ -1088,38 +1166,60 @@ export class ListViewComponent implements OnInit {
 
             this.backendService.updateAPI(tableItemstobeArchived).subscribe(
               (archiveResult: any) => {
-                let errorCount = 0;
-                let toasterData: IToaster = {
-                  duration: 5000,
-                  horizontalPosition: 'start',
-                  verticalPosition: 'bottom',
-                  data: {},
-                };
-                archiveResult.data.forEach((d: any) => {
-                  if (!API_SUCCESS.includes(d)) {
-                    errorCount++;
-                  }
-                });
-                if (errorCount > 0) {
-                  toasterData.data['isError'] = true;
-                  if (errorCount === resourceIds.length) {
-                    toasterData.data['title'] = `Failed to update records`;
+                let apiResponse = returnAPIStatus(archiveResult.data);
+                if (apiResponse.success) {
+                  let errorCount = 0;
+                  let toasterData: IToaster = {
+                    duration: 5000,
+                    horizontalPosition: 'start',
+                    verticalPosition: 'bottom',
+                    data: {},
+                  };
+                  archiveResult.data.forEach((d: any) => {
+                    if (!API_SUCCESS.includes(d)) {
+                      errorCount++;
+                    }
+                  });
+                  if (errorCount > 0) {
+                    toasterData.data['isError'] = true;
+                    if (errorCount === resourceIds.length) {
+                      toasterData.data['title'] = `Failed to update records`;
+                    } else {
+                      toasterData.data['title'] = `${
+                        resourceIds.length - errorCount
+                      } out of the ${
+                        resourceIds.length
+                      } records updated successfully`;
+                      this.applyFilter(this.filterObject);
+                    }
                   } else {
-                    toasterData.data['title'] = `${
-                      resourceIds.length - errorCount
-                    } out of the ${
-                      resourceIds.length
-                    } records updated successfully`;
+                    toasterData.data['isSuccess'] = true;
+                    toasterData.data['title'] = `Record${
+                      errorCount > 1 ? 's' : ''
+                    } updated successfully`;
                     this.applyFilter(this.filterObject);
                   }
+                  this.snackBar.openFromComponent(
+                    ToasterComponent,
+                    toasterData,
+                  );
                 } else {
-                  toasterData.data['isSuccess'] = true;
-                  toasterData.data['title'] = `Record${
-                    errorCount > 1 ? 's' : ''
-                  } updated successfully`;
-                  this.applyFilter(this.filterObject);
+                  let toasterData: IToaster = {
+                    duration: 5000,
+                    horizontalPosition: 'start',
+                    verticalPosition: 'bottom',
+                    data: {},
+                  };
+                  this.snackBar.openFromComponent(ToasterComponent, {
+                    ...toasterData,
+                    data: {
+                      ...toasterData.data,
+                      isError: true,
+                      title:
+                        'Failed to archive records. Please check the status of the records.',
+                    },
+                  });
                 }
-                this.snackBar.openFromComponent(ToasterComponent, toasterData);
               },
               (error) => {
                 console.log('Error while updating');
@@ -1221,5 +1321,77 @@ export class ListViewComponent implements OnInit {
     }
 
     this.getViewData(query, projection, fieldviews_id, skip, limit, sort);
+  }
+
+  setSelectedModel(
+    navbarBody: { [key: string]: FieldInterface },
+    key?: string,
+    collectionId?: string,
+  ) {
+    for (let bodyKey in navbarBody) {
+      if (
+        navbarBody[bodyKey].fType === 12 ||
+        navbarBody[bodyKey].fType === 21
+      ) {
+        if (key === navbarBody[bodyKey]._id) {
+          this.selectedElement = navbarBody[bodyKey];
+        }
+      } else {
+        if (!!navbarBody[bodyKey].childs) {
+          this.setSelectedModel(
+            navbarBody[bodyKey].childs as { [key: string]: FieldInterface },
+            key,
+            collectionId,
+          );
+        }
+      }
+    }
+    return navbarBody;
+  }
+
+  setBreadCrumb(
+    element: any,
+    url: any,
+    queryParams: any,
+    popped?: BreadcrumbInterface[],
+  ) {
+    const crumb = { name: element.name, url: url, params: queryParams };
+
+    this.breadcrumb = this.commonService.breadcrumb;
+    if (
+      compareUrlAndObject(
+        this.route.url,
+        this.breadcrumb[this.breadcrumb.length - 2],
+      )
+    ) {
+      popped = JSON.parse(sessionStorage.getItem('poppedItem') as string) || [];
+      popped?.push(this.breadcrumb[this.breadcrumb.length - 1]);
+      this.breadcrumb = this.breadcrumb.splice(0, this.breadcrumb.length - 1);
+    } else {
+      const lastCrumb = this.breadcrumb[this.breadcrumb.length - 1];
+      const secondLastCrumb = this.breadcrumb[this.breadcrumb.length - 2];
+      // let poppedItems : BreadcrumbInterface [] = []
+
+      // crumb.url != lastCrumb.url ||  ||
+      // (secondLastCrumb &&
+      //   secondLastCrumb.url == 'graphical' &&
+      //   crumb.url == lastCrumb.url)
+      if (
+        !this.breadcrumb.length ||
+        (lastCrumb && crumb && lastCrumb.params.tabId != crumb.params.tabId)
+      ) {
+        if (
+          (secondLastCrumb &&
+            secondLastCrumb.url == 'graphical' &&
+            crumb.url == lastCrumb.url) ||
+          (lastCrumb.params.collectionId != crumb.params.collectionId &&
+            lastCrumb.params.tabId != crumb.params.tabId)
+        ) {
+          this.breadcrumb.pop();
+        }
+        this.breadcrumb.push(crumb);
+      }
+    }
+    this.commonService.setBreadcrumb(this.breadcrumb, popped);
   }
 }

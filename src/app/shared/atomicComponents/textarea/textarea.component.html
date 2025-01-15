@@ -50,6 +50,7 @@
         padding-right: 4px;
         font-family: inherit;
         color: inherit;
+        cursor: default;
         font-size: inherit;
       "
     >
@@ -77,6 +78,15 @@
   </div>
   <mat-form-field
     class="textAreaFormField"
+    [ngStyle]="{
+      cursor:
+        element.canEdit ||
+        element['1240'].canEdit ||
+        !isEditable() ||
+        element.edit?.isEditable
+          ? 'text'
+          : 'not-allowed',
+    }"
     [ngClass]="
       element['1240'].valRepresentation == 28 &&
       (!magicModeEnabled || element.canEdit)
@@ -125,7 +135,10 @@
       (click)="openModal()"
       (input)="inputChanges($event)"
       [placeholder]="element.placeHolder + ''"
-      style="overflow: hidden !important"
+      [ngStyle]="{
+        overflow: 'hidden !important',
+        cursor: !element.canEdit || magicModeEnabled ? 'not-allowed' : 'text',
+      }"
       [(ngModel)]="getModel"
       ngDefaultControl
     ></textarea>
@@ -143,7 +156,7 @@
     >
   </mat-form-field>
   <mat-icon
-    class="textAreaIcon"
+    [ngClass]="element.canEdit ? 'textAreaIcon' : 'textAreaIconDisabled'"
     *ngIf="
       element['1240'].valRepresentation == 28 &&
       element &&
@@ -160,7 +173,7 @@
           ? '#D9D9D9'
           : '#adb5bd',
     }"
-    (click)="element.canEdit ? openModal() : {}"
+    (click)="openModal()"
   ></mat-icon>
   <!-- [svgIcon]="element.fIcon" -->
 </div>

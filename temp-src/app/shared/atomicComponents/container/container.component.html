@@ -1,0 +1,149 @@
+<div
+  #gridsterContainer
+  class="grid-stack formContainer"
+  [id]="element.key"
+  [ngStyle]="{ visibility: gridInitialized ? 'visible' : 'hidden' }"
+  [customStyle]="element"
+>
+  <!-- uncomment this later -->
+  <div
+    class="emptyState"
+    *ngIf="numberOfChilds == 0 && magicModeEnabled && !onMouseOverToggle"
+  >
+    + Drag & Drop a field here
+  </div>
+  <div
+    class="noDeviceContainer"
+    *ngIf="!magicModeEnabled && numberOfChilds == 0"
+  >
+    <mat-icon
+      *ngIf="!magicModeEnabled && numberOfChilds == 0"
+      class="noDeviceAdded"
+      [svgIcon]="'noDeviceAdded'"
+    ></mat-icon>
+    No Data
+  </div>
+  <ng-container *ngFor="let column of child | keyvalue">
+    <div
+      class="grid-stack-item"
+      [attr.gs-x]="column.value['1240'].layout.x"
+      [attr.gs-y]="column.value['1240'].layout.y"
+      [attr.gs-w]="column.value['1240'].layout.cols"
+      [attr.gs-h]="column.value['1240'].layout.rows"
+      [attr.gs-id]="column.value.fieldviews_id"
+      [id]="column.key"
+      *ngIf="
+        column.value &&
+        column.value['1240'].visible !== undefined &&
+        ((magicModeEnabled && !column.value['1240'].visible.isVisible) ||
+          column.value['1240'].visible.isVisible) &&
+        ((magicModeEnabled && !column.value.isVisible) ||
+          column.value.isVisible)
+      "
+    >
+      <ng-container *ngIf="column.value">
+        <div
+          [id]="column.key + gridKey + 'container'"
+          class="grid-stack-content fillElement"
+          (click)="selectItem(column.key, $event)"
+          *ngIf="
+            column.value['1240'].layout !== undefined &&
+            column.value['1240'].valRepresentation !== undefined &&
+            column.value['1240'].visible !== undefined &&
+            ((magicModeEnabled && !column.value['1240'].visible.isVisible) ||
+              column.value['1240'].visible.isVisible) &&
+            ((magicModeEnabled && !column.value.isVisible) ||
+              column.value.isVisible) &&
+            VAL_REPRESENTATION[column.value['1240'].valRepresentation] ===
+              'FORM_BUILDER'
+          "
+        >
+          <!-- <ng-container *ngFor="let ch of column.value.childs | keyvalue">
+            <app-ui-builder *ngIf="VAL_REPRESENTATION[ch.value['1240'].valRepresentation] === 'CONTAINER'"
+              [gridsterPolicy]="ch.value.childs || {}" [viewMapId]="viewMapId" [viewMap]="viewMap" [gridKey]="ch.key"
+              [element]="ch.value" [autoHeight]="true"></app-ui-builder>
+          </ng-container> -->
+          <app-form-builder
+            [id]="column.key"
+            [element]="column.value"
+            [gridKey]="column.key"
+            [viewMapType]="viewMapType"
+            [gridFieldKey]="column.value.key || ''"
+            [viewMap]="viewMap"
+            [viewMapId]="viewMapId + 'container'"
+            [gridsterPolicy]="column.value.childs ? column.value.childs : {}"
+            [inMagicModal]="inMagicModal"
+          ></app-form-builder>
+        </div>
+
+        <div
+          [id]="column.key + gridKey + 'container'"
+          class="grid-stack-content fillElement"
+          (click)="selectItem(column.key, $event)"
+          *ngIf="
+            column.value['1240'].layout !== undefined &&
+            column.value['1240'].valRepresentation !== undefined &&
+            column.value['1240'].visible !== undefined &&
+            ((magicModeEnabled && !column.value['1240'].visible.isVisible) ||
+              column.value['1240'].visible.isVisible) &&
+            ((magicModeEnabled && !column.value.isVisible) ||
+              column.value.isVisible) &&
+            VAL_REPRESENTATION[column.value['1240'].valRepresentation] ===
+              'TABLE_CARD'
+          "
+        >
+          <app-table-card
+            [element]="column.value"
+            [parentViewMapId]="viewMapId.substring(0, 8)"
+          ></app-table-card>
+        </div>
+
+        <div
+          [id]="column.key + gridKey + 'container'"
+          class="grid-stack-content fillElement"
+          (click)="selectItem(column.key, $event)"
+          *ngIf="
+            column.value['1240'].layout !== undefined &&
+            column.value['1240'].valRepresentation !== undefined &&
+            column.value['1240'].visible !== undefined &&
+            ((magicModeEnabled && !column.value['1240'].visible.isVisible) ||
+              column.value['1240'].visible.isVisible) &&
+            ((magicModeEnabled && !column.value.isVisible) ||
+              column.value.isVisible) &&
+            VAL_REPRESENTATION[column.value['1240'].valRepresentation] ===
+              'CANVAS'
+          "
+        >
+          <app-canvas [element]="column.value"></app-canvas>
+        </div>
+
+        <div
+          [id]="column.key + gridKey + 'table'"
+          class="grid-stack-content fillElement"
+          (click)="selectItem(column.key, $event)"
+          *ngIf="
+            column.value['1240'].layout !== undefined &&
+            column.value['1240'].valRepresentation !== undefined &&
+            column.value['1240'].visible !== undefined &&
+            ((magicModeEnabled && !column.value['1240'].visible.isVisible) ||
+              column.value['1240'].visible.isVisible) &&
+            ((magicModeEnabled && !column.value.isVisible) ||
+              column.value.isVisible) &&
+            VAL_REPRESENTATION[column.value['1240'].valRepresentation] ===
+              'TABLE'
+          "
+        >
+          <app-table
+            [element]="column.value['1240']"
+            [columnData]="tableData"
+            [columns]="column.value['1240'].childs"
+            [printHeader]="true"
+            [viewMap]="viewMap"
+            [gridKey]="column.key"
+            [viewMapId]="viewMapId"
+          ></app-table>
+        </div>
+      </ng-container>
+    </div>
+  </ng-container>
+</div>

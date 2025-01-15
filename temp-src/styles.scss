@@ -1,0 +1,34 @@
+/* You can add global styles to this file, and also import other style files */
+@import "~@angular/material/prebuilt-themes/deeppurple-amber.css";
+
+@import url("../src/app/shared/common.scss");
+@import url("../src/app/core/modules/material/material.scss");
+@import url("app/utilities/constants/constants.scss");
+
+@import "@danielmoncada/angular-datetime-picker/assets/style/picker.min.css";
+@import "../src/assets/styles/gridstack.scss";
+@import "../src/assets/styles/gridstack-extra.scss";
+// @import "../node_modules/gridstack/dist/gridstack.css";
+// @import "../node_modules/gridstack/dist/gridstack-extra.css";
+
+.mat-mdc-standard-chip .mdc-evolution-chip__action--primary {
+  padding: 0 !important;
+}
+
+body {
+  margin: 0;
+}
+
+@font-face {
+  font-family: "Volkorn";
+  src: url("./assets/images/Vollkorn/Vollkorn-VariableFont_wght.ttf");
+}
+
+.cdk-overlay-container {
+  z-index: 998 !important;
+}
+
+.custom-panel-class {
+  margin-left: 12.5%;
+  margin-top: 6%;
+}

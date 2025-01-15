@@ -1,4 +1,8 @@
-<form class="formBuilder" [id]="element.key + 'form'" [customStyle]="element">
+<form
+  class="formBuilder border-radius-6px"
+  [id]="element.key + 'form'"
+  [customStyle]="element"
+>
   <div *ngIf="element !== undefined" class="formHeaderHC">
     <p class="formTitleNew">{{ element.name }}</p>
 
