@@ -42,7 +42,7 @@ export class VerifyComponent implements OnInit {
     private commonService: CommonService,
     private backendService: BackendService,
     private snackBar: MatSnackBar,
-    private router: Router
+    private router: Router,
   ) {}
 
   @HostListener('window:beforeunload', ['$event'])
@@ -72,7 +72,7 @@ export class VerifyComponent implements OnInit {
         if (this.verifyToken != undefined && this.verifyType != undefined) {
           this.callVerifyToken(this.verifyToken, this.verifyType);
         }
-      }
+      },
     );
     this.startResendTimer();
     this.startExpiryTimer();
@@ -196,7 +196,7 @@ export class VerifyComponent implements OnInit {
             } else if (result.body.result.state == 1) {
               this.commonService.setVerifyData(
                 result,
-                this.paramsForOnboarding
+                this.paramsForOnboarding,
               );
               this.router.navigateByUrl('onboarding'); //!UNCOMMENT ONCE VERIFYPAGE IS DONE
             }
@@ -206,12 +206,12 @@ export class VerifyComponent implements OnInit {
                 result.headers.get('linkLogin'),
                 'linkLogin',
                 orgs[0].orgs_id,
-                orgs[0].departments_id
+                orgs[0].departments_id,
               );
             } else {
               this.commonService.setLoginToken(
                 result.headers.get('linkLogin'),
-                'linkLogin'
+                'linkLogin',
               );
               this.commonService.setOrgList(orgs);
               this.router.navigateByUrl('chooseOrg');
@@ -236,7 +236,7 @@ export class VerifyComponent implements OnInit {
         } else {
           this.router.navigate(['login']);
         }
-      }
+      },
     );
   }
   resendMail() {
@@ -262,8 +262,8 @@ export class VerifyComponent implements OnInit {
             showAPIStatus(
               result.data || [{ isSuccess: true }],
               result.body.message,
-              'sendMail'
-            )
+              'sendMail',
+            ),
           );
           this.router.navigateByUrl('/verifyMail');
         },
@@ -272,9 +272,9 @@ export class VerifyComponent implements OnInit {
           console.log('!! error from sendLink', error);
           this.snackBar.openFromComponent(
             ToasterComponent,
-            showAPIStatus([], error.error.message, 'sendMail')
+            showAPIStatus([], error.error.message, 'sendMail'),
           );
-        }
+        },
       );
     }
   }
@@ -286,7 +286,7 @@ export class VerifyComponent implements OnInit {
     token: string,
     type: string,
     orgs_id: string,
-    departments_id: string
+    departments_id: string,
   ) {
     const tokenData = {
       token: token,
@@ -336,9 +336,9 @@ export class VerifyComponent implements OnInit {
       (error: any) => {
         this.snackBar.openFromComponent(
           ToasterComponent,
-          showAPIStatus([], error.error.message, 'chooseOrg')
+          showAPIStatus([], error.error.message, 'chooseOrg'),
         );
-      }
+      },
     );
   }
   navigate(url: string) {

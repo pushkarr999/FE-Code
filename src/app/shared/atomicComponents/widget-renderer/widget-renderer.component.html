@@ -229,6 +229,11 @@
       </ng-container>
     </ng-container>
     <ng-container
+      *ngIf="(widgetData?.series?.data?.length == 0 || isError) && isCard"
+    >
+      <div class="noDataFound">No Data Found</div>
+    </ng-container>
+    <ng-container
       *ngIf="isCard && widgetData?.series && widgetData?.series?.data"
     >
       <ng-container
@@ -293,7 +298,7 @@
           [element]="cardElement['1240']"
         ></app-icon>
       </ng-container>
-      <ng-container *ngIf="widgetData?.series?.data?.length == 0">
+      <ng-container *ngIf="widgetData?.series?.data?.length == 0 || isError">
         <div class="noDataFound">No Data Found</div>
       </ng-container>
     </ng-container>

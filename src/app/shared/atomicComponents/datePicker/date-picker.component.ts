@@ -329,15 +329,17 @@ export class DatePickerComponent implements ControlValueAccessor {
   }
 
   ngAfterViewInit() {
-    if (
-      this.labelContent?.nativeElement?.scrollWidth >
-        this.labelContent?.nativeElement?.clientWidth ||
-      this.labelContent?.nativeElement?.scrollWidth >
-        this.labelContent?.nativeElement?.offsetWidth
-    ) {
-      this.tooltipText = this.element.name;
-    } else {
-      this.tooltipText = undefined;
-    }
+    setTimeout(() => {
+      if (
+        this.labelContent?.nativeElement?.scrollWidth >
+          this.labelContent?.nativeElement?.clientWidth ||
+        this.labelContent?.nativeElement?.scrollWidth >
+          this.labelContent?.nativeElement?.offsetWidth
+      ) {
+        this.tooltipText = this.element.name;
+      } else {
+        this.tooltipText = undefined;
+      }
+    }, 1000);
   }
 }

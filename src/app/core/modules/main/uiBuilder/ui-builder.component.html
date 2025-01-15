@@ -16,7 +16,7 @@
       : '',
     isInsideTableCard && viewMapId.indexOf('tableCardBody') != -1
       ? 'border-bottom-left-radius-6px border-bottom-right-radius-6px'
-      : ''
+      : '',
   ]"
   *ngIf="gridsterPolicy"
   [id]="element && element.key ? element.key : viewMapId"
@@ -56,10 +56,10 @@
       id == "filters"
         ? " Filters"
         : id == "groupBy"
-        ? " Groups"
-        : id == "saved"
-        ? " Saved Searches"
-        : " Data"
+          ? " Groups"
+          : id == "saved"
+            ? " Saved Searches"
+            : " Data"
     }}
   </div>
 
@@ -158,7 +158,7 @@
             !item.value['1240'].visible.isVisible &&
             showHiddenElements
               ? 'hiddenElement'
-              : ''
+              : '',
           ]"
           *ngIf="
             item.value['1240'].layout !== undefined &&
@@ -173,7 +173,10 @@
           "
           (click)="selectItem(item.key, '', $event)"
         >
-          <app-label-text [item]="item.value['1240']"></app-label-text>
+          <app-label-text
+            [showToolTip]="true"
+            [item]="item.value['1240']"
+          ></app-label-text>
         </div>
 
         <div
@@ -630,6 +633,7 @@
           <app-toggle
             [element]="item.value"
             [hideLabel]="true"
+            [inDashboard]="inDashboard"
             [magicModeEnabled]="magicModeEnabled"
           ></app-toggle>
         </div>

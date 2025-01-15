@@ -25,7 +25,7 @@ export class MagicDropdownComponent implements OnChanges {
     private commonService: CommonService,
     private activatedRoute: ActivatedRoute,
     private backendService: BackendService,
-    private router: Router
+    private router: Router,
   ) {}
 
   queryParamsSubscription!: Subscription;
@@ -49,7 +49,7 @@ export class MagicDropdownComponent implements OnChanges {
         if (params['collection'] != undefined) {
           this.collection = params['collection'];
         }
-      }
+      },
     );
 
     // !TEMPORARILY DISABLING DEFAULTVIEW DROPDOWN
@@ -136,7 +136,7 @@ export class MagicDropdownComponent implements OnChanges {
         },
         (err: any) => {
           console.error('Error in GetSavedSearch ', err);
-        }
+        },
       );
     }
   }

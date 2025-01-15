@@ -27,7 +27,7 @@ export class SearchSeeMoreComponent {
 
     private route: Router,
 
-    @Inject(MAT_DIALOG_DATA) public data: any
+    @Inject(MAT_DIALOG_DATA) public data: any,
   ) {}
 
   displayedColumns: string[] = ['check'];
@@ -177,7 +177,7 @@ export class SearchSeeMoreComponent {
         if (params['tabId'] == undefined) {
           this.route.navigateByUrl('noPageFound');
         }
-      }
+      },
     );
     if (
       (this.data && !this.data['isFieldList']) ||
@@ -227,7 +227,7 @@ export class SearchSeeMoreComponent {
     if (this.collectionTitle.endsWith('s')) {
       this.collectionTitle = this.collectionTitle.slice(
         0,
-        this.collectionTitle.length - 1
+        this.collectionTitle.length - 1,
       );
     }
     this.filterElement.placeHolder = this.collectionTitle;

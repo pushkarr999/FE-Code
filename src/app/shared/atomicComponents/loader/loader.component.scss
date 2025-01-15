@@ -111,13 +111,15 @@
 
 .outer {
   stroke-width: 2;
-  animation: drawHexagon 3s cubic-bezier(0.42, 0, 0.58, 1) infinite,
+  animation:
+    drawHexagon 3s cubic-bezier(0.42, 0, 0.58, 1) infinite,
     pulse 6s infinite alternate;
 }
 
 .inner {
   stroke-width: 2;
-  animation: drawInnerPaths 3s cubic-bezier(0.42, 0, 0.58, 1) infinite,
+  animation:
+    drawInnerPaths 3s cubic-bezier(0.42, 0, 0.58, 1) infinite,
     pulse 6s infinite alternate;
 }
 

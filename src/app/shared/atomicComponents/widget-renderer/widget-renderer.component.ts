@@ -376,6 +376,14 @@ export class WidgetRendererComponent implements AfterViewInit, OnDestroy {
       readData.fields['query'] +=
         ` and mathOperation eq '${matchingWidget?.mathOperation}'`;
     }
+    if (
+      !isNotPresent(matchingWidget?.interval) &&
+      !isNotPresent(matchingWidget?.mathOperation) &&
+      matchingWidget?.mathOperation != ''
+    ) {
+      readData.fields['query'] +=
+        ` and interval eq '${matchingWidget?.interval}'`;
+    }
     const currentDate = new Date();
     const timeZoneOffset = currentDate.getTimezoneOffset();
     readData.fields['query'] += ` and timeZone eq ${timeZoneOffset}`;

@@ -19,7 +19,7 @@ export class SearchViewComponent {
     private backendService: BackendService,
     private snackBar: MatSnackBar,
     private activatedRoute: ActivatedRoute,
-    private route: Router
+    private route: Router,
   ) {}
   isMagicModeEnabled: boolean = false;
   viewMap!: ViewMapInterface;

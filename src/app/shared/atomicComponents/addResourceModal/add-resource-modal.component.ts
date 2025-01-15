@@ -337,7 +337,11 @@ export class AddRecourceModalComponent {
         } else {
           let tableData = result.result.data.listTable;
           tableData.forEach((element: any) => {
-            element['check'] = false;
+            if (element._id == this.singleSelectedID) {
+              element['check'] = true;
+            } else {
+              element['check'] = false;
+            }
           });
           // this.dataSource = [];
           this.dataSource = tableData;

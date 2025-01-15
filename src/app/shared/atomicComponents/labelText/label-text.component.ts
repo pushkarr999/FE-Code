@@ -21,6 +21,7 @@ import {
   styleUrls: ['./label-text.component.scss'],
 })
 export class LabelTextComponent implements OnInit {
+  headerTooltipText: string | undefined;
   constructor(private snackBar: MatSnackBar) {}
   @Input() item!: FieldInterface;
   @Input() element!: FieldInterface;
@@ -137,10 +138,16 @@ export class LabelTextComponent implements OnInit {
         this.truncated
       ) {
         this.tooltipText = this.beforeTruncated;
+        this.headerTooltipText = this.item.fValue
+          ? this.item.fValue
+          : this.item.name
+            ? this.item.name
+            : '';
       } else {
         this.tooltipText = undefined;
+        this.headerTooltipText = undefined;
       }
-    }, 100);
+    }, 1000);
   }
 
   copyClicked(label: any) {

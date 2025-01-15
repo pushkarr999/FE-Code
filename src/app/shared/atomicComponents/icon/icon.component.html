@@ -65,7 +65,6 @@
     [canvasId]="canvasId"
     *ngIf="element !== undefined && element.childs != undefined && isMenuOpen"
     class="heightClass"
-    (eventEmitter)="closeMenu()"
     [gridsterPolicy]="element.childs"
     [ngStyle]="{ height: menuRowHeight * 16 + 'px' }"
   ></app-ui-builder>

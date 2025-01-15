@@ -58,7 +58,7 @@ export class RelatedModalComponent implements OnInit, AfterViewInit {
     public dialogRef: MatDialogRef<RelatedModalComponent>,
     private commonService: CommonService,
     private backendService: BackendService,
-    private activatedRoute: ActivatedRoute
+    private activatedRoute: ActivatedRoute,
   ) {}
 
   // isBodyLoading: boolean = false
@@ -115,7 +115,7 @@ export class RelatedModalComponent implements OnInit, AfterViewInit {
         if (params['collection'] != undefined) {
           this.collection = params['collection'];
         }
-      }
+      },
     );
     let id = this.elementData.buttonId;
     this.butId = id;
@@ -125,12 +125,12 @@ export class RelatedModalComponent implements OnInit, AfterViewInit {
       this.butId == '6'
         ? 'One to Many'
         : this.butId == '7'
-        ? 'Many to one'
-        : this.butId == '8'
-        ? 'Many to Many'
-        : this.butId == '9'
-        ? 'Related Field'
-        : 'Related Field';
+          ? 'Many to one'
+          : this.butId == '8'
+            ? 'Many to Many'
+            : this.butId == '9'
+              ? 'Related Field'
+              : 'Related Field';
 
     if (id == '6') {
       this.query = `relation.source eq '${this.collection}' and fType eq 7`;
@@ -219,7 +219,7 @@ export class RelatedModalComponent implements OnInit, AfterViewInit {
       },
       (err) => {
         this.isLoading = false;
-      }
+      },
     );
   }
 
@@ -227,7 +227,7 @@ export class RelatedModalComponent implements OnInit, AfterViewInit {
     filterValue = filterValue.trim(); // Remove whitespace
     filterValue = filterValue.toLowerCase(); // Convert to lowercase
     this.filteredLabels = this.labels.filter((item) =>
-      item.name.toLowerCase().includes(filterValue)
+      item.name.toLowerCase().includes(filterValue),
     );
   }
   selectModel(id: number) {
@@ -255,7 +255,7 @@ export class RelatedModalComponent implements OnInit, AfterViewInit {
     key: string,
     relation: { _id: string; name: string },
     dbConfig: { _id: string; name: string },
-    oneLabel: any
+    oneLabel: any,
   ) {
     console.log('$showSubModel ', relation);
     this.currentTitle = label;
@@ -280,7 +280,7 @@ export class RelatedModalComponent implements OnInit, AfterViewInit {
     if (this.breadcrumb.length >= 2) {
       let updatedArray = this.entityArrays.find(
         (models) =>
-          models.key == this.breadcrumb[this.breadcrumb.length - 1].key
+          models.key == this.breadcrumb[this.breadcrumb.length - 1].key,
       );
       if (updatedArray) {
         this.filteredLabels = [...updatedArray.model];
@@ -301,7 +301,7 @@ export class RelatedModalComponent implements OnInit, AfterViewInit {
 
   breadcrumbNavigation(breadcrumbKey: string) {
     let updatedArray = this.entityArrays.find(
-      (models) => models.key == breadcrumbKey
+      (models) => models.key == breadcrumbKey,
     );
     if (updatedArray) {
       this.filteredLabels = [...updatedArray.model];

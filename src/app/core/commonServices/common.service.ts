@@ -294,7 +294,7 @@ export class CommonService {
     fields: FieldInterface[],
     fieldView: FieldInterface[],
     data: any,
-    isGeneric: boolean
+    isGeneric: boolean,
   ) {
     if (isGeneric) {
       this.genericViewInformation = {
@@ -467,7 +467,7 @@ export class CommonService {
     name: string;
   }[];
   private tableColumnsListener = new BehaviorSubject<typeof this.tableColumns>(
-    this.tableColumns
+    this.tableColumns,
   );
 
   private setDatainMagicNavbarlistener = new BehaviorSubject<any>({});
@@ -768,7 +768,7 @@ export class CommonService {
   }
   setToken(
     accessToken: string,
-    refreshToken: string | null
+    refreshToken: string | null,
     // rememberMe: boolean | string,
   ) {
     let rememberMe = this.getRememberMe();
@@ -1003,7 +1003,7 @@ export class CommonService {
 
   setBreadcrumb(
     breadcrumb: BreadcrumbInterface[],
-    poppedItemArr?: BreadcrumbInterface[]
+    poppedItemArr?: BreadcrumbInterface[],
   ) {
     // if(breadcrumb.length > 1 && breadcrumb[0].name === 'toBeRemoved'){
     //     this.breadcrumb = breadcrumb.slice(1);
@@ -1021,7 +1021,7 @@ export class CommonService {
       if (this.breadcrumb.length > 0) {
         sessionStorage.setItem(
           'lastBreadcrumb',
-          JSON.stringify(this.breadcrumb)
+          JSON.stringify(this.breadcrumb),
         );
       }
       // if (this.poppedItem.length > 0) { //wrong logic
@@ -1220,7 +1220,7 @@ export class CommonService {
   }
 
   setselectElementForAddResource(
-    element: { key: string; name: string } | null
+    element: { key: string; name: string } | null,
   ) {
     this.selectElementForAddResource = element;
   }

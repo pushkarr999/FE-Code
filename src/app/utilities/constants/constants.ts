@@ -5,7 +5,7 @@ export const PROD = true;
 export const HOVER_DEBOUNCE_TIME_IN_MS = 100;
 export const ONE_SECS_IN_MS = 1000;
 export const LINK_EXPIRY_TIME = 900000;
-export const LOADER_FALLBACK_TIMEOUT = 10000;
+export const LOADER_FALLBACK_TIMEOUT = 20000;
 export const EMAIL_PATTERN =
   '^[a-zA-Z]{1,}[.+_-]{0,1}[a-zA-Z0-9]{1,}@[a-zA-Z]{1,}[.+_-]{1}[a-zA-Z]{2,}[.+_-]{0,1}[a-zA-Z]{0,3}$';
 export const NAME_PATTERN = '^[a-zA-z]{1}[a-zA-z ]{2,24}$';
@@ -99,6 +99,9 @@ export const VAL_REPRESENTATION: EnumInterface = {
   44: 'TABLE_CARD',
   45: 'FORM_HEADER',
   46: 'RELATED_TEXT',
+  47: 'EXPRESSION_BUILDER',
+  48: 'CSS_EDITOR',
+  49: 'JSON_EDITOR',
 };
 export const VALREP_FOR_TYPE: any = {
   0: 19,
@@ -159,6 +162,9 @@ export const REV_VAL_REPRESENTATION = {
   TABLE_CARD: 44,
   FORM_HEADER: 45,
   RELATED_TEXT: 46,
+  EXPRESSION_BUILDER: 47,
+  CSS_EDITOR: 48,
+  JSON_EDITOR: 49,
 };
 
 export const VALUE_TYPE_ENUM: EnumInterface = {
@@ -1681,6 +1687,9 @@ export const rowsBasedOnValRepresentation: any = {
   38: { useValOptions: true, rows: 1 },
   41: { useValOptions: true, rows: 1 },
   44: { useValOptions: false, rows: 20, useChilds: false, ignoreElement: true },
+  47: { useValOptions: false, rows: 2 },
+  48: { useValOptions: false, rows: 2 },
+  49: { useValOptions: false, rows: 2 },
 };
 
 export const FAILURE = -1;

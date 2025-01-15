@@ -8,6 +8,7 @@ export default interface FieldInterface {
   action?: string;
   stroke?: boolean;
   clickable?: boolean;
+  editMode?: boolean;
   fieldviews_id?: string;
   _id?: string;
   field_id?: string;
