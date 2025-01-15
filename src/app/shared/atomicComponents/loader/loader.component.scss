@@ -63,3 +63,148 @@
     transform: rotate(1turn);
   }
 }
+
+.animated-loader {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background: rgba(0, 0, 0, 0.7); /* Dark background with transparency */
+  display: flex;
+  justify-content: center;
+  flex-direction: column;
+  align-items: center;
+  animation: fadeIn 0.5s ease-out forwards;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.loader-svg {
+  width: 100px; /* Adjust the size as needed */
+  height: 100px;
+  display: block;
+  margin: 20px;
+}
+
+.path {
+  fill: none; /* Remove the fill color */
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 0; /* Initially no dash */
+  stroke-dashoffset: 0; /* Initially no offset */
+  animation-timing-function: cubic-bezier(
+    0.42,
+    0,
+    0.58,
+    1
+  ); /* Smoother acceleration and deceleration */
+  animation: pulse 6s infinite alternate; /* Apply pulsating to all paths */
+}
+
+.outer {
+  stroke-width: 2;
+  animation:
+    drawHexagon 3s cubic-bezier(0.42, 0, 0.58, 1) infinite,
+    pulse 6s infinite alternate;
+}
+
+.inner {
+  stroke-width: 2;
+  animation:
+    drawInnerPaths 3s cubic-bezier(0.42, 0, 0.58, 1) infinite,
+    pulse 6s infinite alternate;
+}
+
+@keyframes drawHexagon {
+  0%,
+  100% {
+    stroke-dasharray: 0, 1000; /* Begin and end with hexagon undrawn */
+  }
+  50% {
+    stroke-dasharray: 1000, 0; /* Fully drawn mid-animation */
+  }
+}
+
+@keyframes drawInnerPaths {
+  0%,
+  100% {
+    stroke-dasharray: 0, 1000;
+  }
+  50% {
+    stroke-dasharray: 1000, 0; /* Fully drawn mid-animation */
+  }
+}
+
+@keyframes pulse {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.02); /* Pulsating effect for visual interest */
+  }
+}
+
+.path:nth-child(1) {
+  animation-delay: 0s; /* Hexagon starts immediately */
+}
+
+.path:nth-child(2),
+.path:nth-child(3),
+.path:nth-child(4) {
+  animation-delay: 1s; /* Inner paths start later */
+}
+
+.loading {
+  font-size: 24px;
+  margin-left: 12px;
+  font-family: "Poppins";
+  font-weight: 400;
+  text-align: center;
+  span {
+    display: inline-block;
+    margin: 0 -0.05em;
+  }
+}
+.loading07 {
+  span {
+    position: relative;
+    color: rgba(#000, 0.2);
+    &::after {
+      position: absolute;
+      top: 0;
+      left: 0;
+      content: attr(data-text);
+      color: #fff;
+      opacity: 0;
+      transform: scale(1.5);
+      animation: loading07 3s infinite;
+    }
+    @for $i from 1 through 6 {
+      &:nth-child(#{$i + 1})::after {
+        animation-delay: #{$i * 0.1}s;
+      }
+    }
+  }
+}
+@keyframes loading07 {
+  0%,
+  75%,
+  100% {
+    transform: scale(1.5);
+    opacity: 0;
+  }
+  25%,
+  50% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}

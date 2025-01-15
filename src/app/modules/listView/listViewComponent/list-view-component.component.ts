@@ -34,6 +34,7 @@ import {
   API_SUCCESS,
   LOADER_FALLBACK_TIMEOUT,
   REV_TYPE_ENUM,
+  REV_VAL_REPRESENTATION,
 } from 'src/app/utilities/constants/constants';
 import {
   IFilter,
@@ -58,7 +59,9 @@ export class ListViewComponent implements OnInit {
   isListViewLoading: boolean = true;
   isGroupPage: boolean = false;
   viewApiSuccess: boolean = true;
-
+  fieldData: any;
+  fieldViewData: any;
+  apiData: any;
   showHiddenElement: boolean = false;
   tableKeys: { key: string; elementType: number }[] = [];
   fieldViewIds: string[] = [];
@@ -72,6 +75,7 @@ export class ListViewComponent implements OnInit {
   paginatorSubscription!: Subscription;
   ctaSubscription!: Subscription;
   applyFilterSubscription!: Subscription;
+  updateDataInPolicySubscription!: Subscription;
   groupByExpansionSubscription!: Subscription;
   groupByPaginationSubscription!: Subscription;
   gridInitSubscription!: Subscription;
@@ -245,6 +249,168 @@ export class ListViewComponent implements OnInit {
         this.applyFilter(obj);
       });
 
+    //when we update field, fieldview update it in policy
+    this.updateDataInPolicySubscription = this.commonService
+      .getUpdateDataInPolicyListener()
+      .subscribe((element: any) => {
+        console.log('This is the updated data', element);
+        if (
+          element.type == 'field' ||
+          element.type == 'form_global_fields' ||
+          element.type == 'form_fields'
+        ) {
+          for (let field of this.fieldData) {
+            if (field._id == element.data._id) {
+              let dataKeys = Object.keys(element.data);
+              for (let dataKey of dataKeys) {
+                field[dataKey] = element.data[dataKey];
+              }
+            }
+          }
+
+          makeGridsterPolicy(
+            this.gridsterPolicy['body'],
+            this.fieldData,
+            this.fieldViewData,
+            this.apiData,
+            this.resourceCount, //pass deviceCount here
+            this.resourcePerPage, //pass items per page hardcode 50
+            this.activePage, //always first page is 1 while init
+            this.commonService,
+            this.sfgData.sfg_type,
+            this.filterObj,
+          );
+        }
+
+        if (
+          element.type == 'fieldView' ||
+          element.type == 'form_global_fieldviews' ||
+          element.type == 'form_fieldviews'
+        ) {
+          if (this.fieldViewData) {
+            for (let fieldView of this.fieldViewData) {
+              if (fieldView._id == element.data._id) {
+                if (fieldView.view) fieldView.view = element.data.view;
+              }
+            }
+          }
+
+          makeGridsterPolicy(
+            this.gridsterPolicy['body'],
+            this.fieldData,
+            this.fieldViewData,
+            this.apiData,
+            this.resourceCount, //pass deviceCount here
+            this.resourcePerPage, //pass items per page hardcode 50
+            this.activePage, //always first page is 1 while init
+            this.commonService,
+            this.sfgData.sfg_type,
+            this.filterObj,
+          );
+        }
+
+        if (element.type == 'delete') {
+          let viewMap = element.data.viewMap;
+          this.gridsterPolicy['body'] = structuredClone(viewMap.view.body);
+          if (this.fieldViewData) {
+            for (let fieldView of this.fieldViewData) {
+              for (let fieldViewUpdated of element.data.fieldViews) {
+                if (fieldView._id == fieldViewUpdated.data._id) {
+                  if (fieldView.view) {
+                    fieldView.view = fieldViewUpdated.data.view;
+                  }
+                }
+              }
+            }
+          }
+
+          makeGridsterPolicy(
+            this.gridsterPolicy['body'],
+            this.fieldData,
+            this.fieldViewData,
+            this.apiData,
+            this.resourceCount, //pass deviceCount here
+            this.resourcePerPage, //pass items per page hardcode 50
+            this.activePage, //always first page is 1 while init
+            this.commonService,
+            this.sfgData.sfg_type,
+            this.filterObj,
+          );
+        }
+
+        if (element.type == 'reorder') {
+          if (this.fieldViewData) {
+            for (let fieldView of this.fieldViewData) {
+              for (let fieldViewUpdated of element.data.update) {
+                if (fieldView._id == fieldViewUpdated.data._id) {
+                  if (fieldView.view) {
+                    fieldView.view = fieldViewUpdated.data.view;
+                  }
+                }
+              }
+            }
+          }
+
+          makeGridsterPolicy(
+            this.gridsterPolicy['body'],
+            this.fieldData,
+            this.fieldViewData,
+            this.apiData,
+            this.resourceCount, //pass deviceCount here
+            this.resourcePerPage, //pass items per page hardcode 50
+            this.activePage, //always first page is 1 while init
+            this.commonService,
+            this.sfgData.sfg_type,
+            this.filterObj,
+          );
+        }
+
+        if (element.type == 'create') {
+          let viewMap = element.data.viewMap;
+          this.gridsterPolicy['body'] = structuredClone(viewMap.view.body);
+
+          //push field and fieldViews
+          if (this.fieldData) {
+            let createdFields = element.data.field;
+            for (let fields of createdFields) {
+              this.fieldData.push(fields.data);
+            }
+          }
+
+          if (this.fieldViewData) {
+            let createdFieldViews = element.data.fieldViews;
+            for (let fieldViews of createdFieldViews) {
+              this.fieldViewData.push(fieldViews.data);
+            }
+          }
+
+          if (this.fieldViewData) {
+            for (let fieldView of this.fieldViewData) {
+              for (let fieldViewUpdated of element.data.update) {
+                if (fieldView._id == fieldViewUpdated.data._id) {
+                  if (fieldView.view) {
+                    fieldView.view = fieldViewUpdated.data.view;
+                  }
+                }
+              }
+            }
+          }
+
+          makeGridsterPolicy(
+            this.gridsterPolicy['body'],
+            this.fieldData,
+            this.fieldViewData,
+            this.apiData,
+            this.resourceCount, //pass deviceCount here
+            this.resourcePerPage, //pass items per page hardcode 50
+            this.activePage, //always first page is 1 while init
+            this.commonService,
+            this.sfgData.sfg_type,
+            this.filterObj,
+          );
+        }
+      });
+
     this.magicModeToggleSubscription = this.commonService
       .getMagicModeToggle()
       .subscribe((element: { [key: string]: string | boolean }) => {
@@ -342,9 +508,9 @@ export class ListViewComponent implements OnInit {
           this.gridsterPolicy['body'],
         );
         this.filterObj = value.groupby;
-        const groupp = value.groupby.groupBy.split(' ');
-        if (groupp.length != 0) this.currGrp = groupp[0];
-        this.grpArr = groupp.slice(1);
+        const group = value.groupby.groupBy.split(' ');
+        if (group.length != 0) this.currGrp = group[0];
+        this.grpArr = group.slice(1);
         // if (this.grpArr.length != 0) this.currGrp = this.grpArr[0];
         // this.currGrp = this.grpArr.shift();
         this.resourcePerPage = value.paginator.itemPerPage;
@@ -362,6 +528,8 @@ export class ListViewComponent implements OnInit {
 
   ngOnDestroy() {
     console.log('$list view Destroyed');
+    this.updateDataInPolicySubscription &&
+      this.updateDataInPolicySubscription.unsubscribe();
     this.commonService.setChipsForFilter([]);
     this.activatedRouteSubscription &&
       this.activatedRouteSubscription.unsubscribe();
@@ -676,6 +844,23 @@ export class ListViewComponent implements OnInit {
           // }
           // this.resourcePerPage=
         }
+
+        this.fieldData = result.result.fields;
+        this.fieldViewData = result.result.fieldView;
+
+        //failsafe condition if table has incorrect layout
+        for (let data of this.fieldViewData) {
+          if (
+            data?.view['1240']?.valRepresentation ==
+            REV_VAL_REPRESENTATION['TABLE']
+          ) {
+            data.view['1240'].layout.x = 0;
+            data.view['1240'].layout.y = 0;
+          }
+        }
+
+        this.apiData = result.result.data;
+
         if (!this.isPageChange && !this.isGroupPage) {
           this.gridsterPolicy['header'] = structuredClone(
             this.viewMap.header,
@@ -953,58 +1138,6 @@ export class ListViewComponent implements OnInit {
       // });
     }
   }
-
-  // openRemoveModal() {
-  //   this.dialog.open(PopupComponent, {
-  //     height: '12rem', // 55rem
-  //     width: '35rem', // 35rem
-  //     data: {
-  //       key: 'Delete Record',
-  //       theme: {
-  //         color: 'red',
-  //         height: '2rem',
-  //       },
-  //       elementType: 7,
-  //       buttonLabel: 'delete',
-  //       buttonStyle: {
-  //         'background-color': '#282B2E !important',
-  //         width: '5rem !important',
-  //         height: '2rem !important',
-  //         color: '#F36565',
-
-  //         position: 'absolute',
-  //         right: '0.75rem',
-  //       },
-  //       modalPolicy: {},
-  //     },
-  //   });
-  // }
-
-  // openArchiveModal() {
-  //   this.dialog.open(PopupComponent, {
-  //     height: '12rem', // 55rem
-  //     width: '35rem', // 35rem
-  //     data: {
-  //       key: 'Archive Record',
-  //       theme: {
-  //         color: 'red',
-  //         height: '2rem',
-  //       },
-  //       elementType: 7,
-  //       buttonLabel: 'delete',
-  //       buttonStyle: {
-  //         'background-color': '#282B2E !important',
-  //         width: '5rem !important',
-  //         height: '2rem !important',
-  //         color: '#F36565',
-
-  //         position: 'absolute',
-  //         right: '0.75rem',
-  //       },
-  //       modalPolicy: {}
-  //     },
-  //   });
-  // }
 
   actionClicked(element: FieldInterface) {
     if (!this.isMagicModeEnabled) {

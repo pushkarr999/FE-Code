@@ -70,6 +70,10 @@ export class MagicDropdownComponent implements OnChanges {
       // this.element.fValue='1'
     }
   }
+
+  ngOnDestroy() {
+    this.queryParamsSubscription?.unsubscribe();
+  }
   ngOnChanges(changes: SimpleChanges) {
     if (changes['element']) {
       this.cdr.detectChanges(); // Ensure changes are reflected

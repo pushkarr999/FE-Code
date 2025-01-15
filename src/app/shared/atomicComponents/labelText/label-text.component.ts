@@ -130,8 +130,6 @@ export class LabelTextComponent implements OnInit {
 
   ngAfterViewInit() {
     setTimeout(() => {
-      // console.log("Logging labelcontent for label text",this.item.fValue, this.labelContent, this.labelContent.nativeElement.scrollWidth, this.labelContent.nativeElement.clientWidth, this.beforeTruncated);
-      
       if (
         this.labelContent?.nativeElement?.scrollWidth >
           this.labelContent?.nativeElement?.clientWidth ||
@@ -140,10 +138,14 @@ export class LabelTextComponent implements OnInit {
         this.truncated
       ) {
         this.tooltipText = this.beforeTruncated;
-        this.headerTooltipText=this.item.fValue? this.item.fValue:this.item.name?this.item.name:''
+        this.headerTooltipText = this.item.fValue
+          ? this.item.fValue
+          : this.item.name
+            ? this.item.name
+            : '';
       } else {
         this.tooltipText = undefined;
-        this.headerTooltipText=undefined
+        this.headerTooltipText = undefined;
       }
     }, 1000);
   }

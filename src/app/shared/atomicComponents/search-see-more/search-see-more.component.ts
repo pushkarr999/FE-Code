@@ -438,7 +438,8 @@ export class SearchSeeMoreComponent {
   ngOnDestroy() {
     this.groupByPaginationSubscription &&
       this.groupByPaginationSubscription.unsubscribe();
-
+    if (this.activatedRouteSubscription)
+      this.activatedRouteSubscription.unsubscribe();
     this.getSearchTextSubscription &&
       this.getSearchTextSubscription.unsubscribe();
   }

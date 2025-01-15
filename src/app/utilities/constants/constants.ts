@@ -5,7 +5,7 @@ export const PROD = true;
 export const HOVER_DEBOUNCE_TIME_IN_MS = 100;
 export const ONE_SECS_IN_MS = 1000;
 export const LINK_EXPIRY_TIME = 900000;
-export const LOADER_FALLBACK_TIMEOUT = 30000;
+export const LOADER_FALLBACK_TIMEOUT = 20000;
 export const EMAIL_PATTERN =
   '^[a-zA-Z]{1,}[.+_-]{0,1}[a-zA-Z0-9]{1,}@[a-zA-Z]{1,}[.+_-]{1}[a-zA-Z]{2,}[.+_-]{0,1}[a-zA-Z]{0,3}$';
 export const NAME_PATTERN = '^[a-zA-z]{1}[a-zA-z ]{2,24}$';
@@ -686,7 +686,7 @@ export const NEW_FIELDS_DATA: DataInterface = {
     {
       isVisible: true,
       '1240': {
-        valRepresentation:  20,
+        valRepresentation: 20,
 
         layout: {
           rows: 5,

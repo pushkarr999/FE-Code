@@ -769,7 +769,6 @@ export function evaluateFunction(func: any, data: any, fields: any) {
     const newData = new Function(`return ${func}`)()(data, fields);
     return newData;
   } catch (error) {
-
     return false;
   }
 }
@@ -3571,11 +3570,7 @@ export function applyAffectedv2(
             let [dependentFieldData, dependentField] =
               getDependentFieldDataByFieldView(policy, dependentFields);
             const userCredentials = commonservice?.getUserCredentials();
-            console.log(
-              'Logging the visibility data',
-              dependentFieldData,
-              fieldDef.fieldviews_id,
-            );
+            console.log('Logging the visibility data', dependentFieldData);
             if (dependentFieldData) {
               dependentFieldData = {
                 ...dependentFieldData,
@@ -3587,8 +3582,6 @@ export function applyAffectedv2(
               dependentFieldData,
               dependentField,
             );
-       
-            console.log('$exprReturn',dependentFieldData, exprReturn, fieldDef);
             for (let expr in exprReturn) {
               if (!fieldDef.access_view) {
                 if (expr === 'edit.isEditable') delete exprReturn[expr];
@@ -3599,8 +3592,7 @@ export function applyAffectedv2(
               }
               if (expr === 'visible.isVisible') reCalculate = true;
             }
-            console.log('fieldDef',structuredClone(fieldDef), exprReturn);
-
+            console.log('fieldDef', structuredClone(fieldDef), exprReturn);
 
             if (
               Object.keys(exprReturn || {}).length != 0 &&
@@ -3631,9 +3623,6 @@ export function findMatchingFields(
   for (const fieldid in policy) {
     const currentField = policy[fieldid];
     let keyIndex;
-    // Check if the key matches
-    console.log('currentfield', currentField, fieldid);
-
     if (currentField.key) {
       keyIndex = keys.indexOf(currentField.key);
       if (keyIndex !== -1) {

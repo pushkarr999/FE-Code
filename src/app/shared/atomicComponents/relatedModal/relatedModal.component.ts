@@ -149,6 +149,11 @@ export class RelatedModalComponent implements OnInit, AfterViewInit {
     console.log('related modal opened, button id:', id, 'qurey', this.query);
     this.getExistingFields();
   }
+
+  ngOnDestroy() {
+    if (this.activatedRouteSubscription)
+      this.activatedRouteSubscription.unsubscribe();
+  }
   ngAfterViewInit(): void {}
 
   getExistingFields(source: string = 'devices') {

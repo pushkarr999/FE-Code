@@ -125,11 +125,11 @@ export class TextareaComponent implements ControlValueAccessor {
             position: 'absolute',
             right: '1.5rem',
             width: 'fit-content !important',
-      border: '1px solid  #326EE9 !important',
-      'border-radius': '4px !important',
-      color: '#326EE9',
-      fill: '#326EE9',
-      stroke: '#326EE9', 
+            border: '1px solid  #326EE9 !important',
+            'border-radius': '4px !important',
+            color: '#326EE9',
+            fill: '#326EE9',
+            stroke: '#326EE9',
           },
           modalPolicy: this.codeModalPolicy,
           inMagicModal: this.inMagicModal,
@@ -159,12 +159,12 @@ export class TextareaComponent implements ControlValueAccessor {
             right: '1.5rem',
             '--body-regular': '#326EE9',
             'margin-right': '1rem',
-      width: 'fit-content !important',
-      border: '1px solid  #326EE9 !important',
-      'border-radius': '4px !important',
-      color: '#326EE9',
-      fill: '#326EE9',
-      stroke: '#326EE9',  
+            width: 'fit-content !important',
+            border: '1px solid  #326EE9 !important',
+            'border-radius': '4px !important',
+            color: '#326EE9',
+            fill: '#326EE9',
+            stroke: '#326EE9',
           },
           modalPolicy: this.codeModalPolicy,
           inMagicModal: this.inMagicModal,
@@ -196,11 +196,11 @@ export class TextareaComponent implements ControlValueAccessor {
           right: '1.5rem',
           '--body-regular': '#326EE9',
           width: 'fit-content !important',
-      border: '1px solid  #326EE9 !important',
-      'border-radius': '4px !important',
-      color: '#326EE9',
-      fill: '#326EE9',
-      stroke: '#326EE9', 
+          border: '1px solid  #326EE9 !important',
+          'border-radius': '4px !important',
+          color: '#326EE9',
+          fill: '#326EE9',
+          stroke: '#326EE9',
         },
         modalPolicy: this.codeModalPolicy,
         inMagicModal: this.inMagicModal,
@@ -222,15 +222,16 @@ export class TextareaComponent implements ControlValueAccessor {
     if (this.router.url.includes('magic=true')) {
       this.magicModeEnabled = true;
     }
+
     if (this.element.valueType == REV_VALUETYPE_ENUM['ARRAY_OF_OBJECT']) {
       this.isObject = true;
     }
+
     if (this.element.fValue) {
       if (typeof this.element.fValue == 'string') {
         this.getModel = this.element.fValue;
       } else if (typeof this.element.fValue == 'object') {
         this.getModel = JSON.stringify(this.element.fValue, null, 2);
-        console.log("Logging fvalue of textarea for checking modals ",structuredClone(this.element.fValue), typeof this.element.fValue,structuredClone(this.getModel), typeof this.getModel)
       }
     } else if (!this.element.fValue) {
       // this.getModel = this.element.placeHolder + '';
@@ -240,22 +241,29 @@ export class TextareaComponent implements ControlValueAccessor {
     }
     if (this.selectedElement.key !== undefined) {
       const expr = 'expr';
-      console.log('$selectedELelement ', this.selectedElement['1240'].valRepresentation);
+      console.log('$selectedELelement ', this.selectedElement.key);
       const regexForExpr = new RegExp(`^${expr}.*(default|user)$`);
-      if ((/^expr\.(user|default)$/.test(this.selectedElement.key))||this.selectedElement['1240'].valRepresentation==47) {
+      if (
+        /^expr\.(user|default)$/.test(this.selectedElement.key) ||
+        this.selectedElement['1240'].valRepresentation == 47
+      ) {
         this.isExpression = true;
         this.isCode = false;
         this.isCss = false;
         this.isObject = false;
-      } else if ((this.selectedElement.key == '1240.theme')||this.selectedElement['1240'].valRepresentation==48) {
+      } else if (
+        this.selectedElement.key == '1240.theme' ||
+        this.selectedElement['1240'].valRepresentation == 48
+      ) {
         this.isCode = false;
         this.isCss = true;
         this.isExpression = false;
         this.isObject = false;
-      } else if ((
+      } else if (
         /parsing\.[^.]+\.parsing$|[^.]+\.condition\.expr$/.test(
           this.selectedElement.key,
-        )||this.selectedElement['1240'].valRepresentation==28)
+        ) ||
+        this.selectedElement['1240'].valRepresentation == 28
       ) {
         this.isCode = true;
         this.isCss = false;
@@ -263,10 +271,10 @@ export class TextareaComponent implements ControlValueAccessor {
         this.isObject = false;
       }
       //!THIS IS VERY WRONG
-      else if ((
-        /^(view|access|magicModalview)$/.test(this.selectedElement.key)
-      )||this.selectedElement['1240'].valRepresentation==49) {
-        console.log("Logging the else condition");
+      else if (
+        /^(view|access|magicModalview)$/.test(this.selectedElement.key) ||
+        this.selectedElement['1240'].valRepresentation == 49
+      ) {
         this.isObject = true;
         this.isCss = false;
         this.isExpression = false;
@@ -434,12 +442,10 @@ export class TextareaComponent implements ControlValueAccessor {
   };
 
   openModal() {
-    
     if (!this.magicModeEnabled || this.inMagicModal) {
-      console.log('Modal opened');
       this.newDataSubscription = this.commonService
-      .getCodeUpdate()
-      .subscribe((newCode: any) => {
+        .getCodeUpdate()
+        .subscribe((newCode: any) => {
           // this.selectedElement['1240.theme'] = JSON.parse(newCode);
           // this.selectedElement['1240.theme'] = newCode.replaceAll(/[\s\r\n]+/g, '');
           // if (this.isExpression) {
@@ -508,7 +514,7 @@ export class TextareaComponent implements ControlValueAccessor {
         if (this.element.fValue == undefined) {
           this.element.fValue = '{}';
         }
-        
+
         let theme = structuredClone(this.element.fValue);
         if (!(typeof theme == 'string')) {
           // theme = JSON.stringify(theme);
@@ -644,9 +650,15 @@ export class TextareaComponent implements ControlValueAccessor {
     this.element.fValue = input;
     if (input != null) {
       if (
-        typeof this.element.fValue == 'object' && (
-        this.element['1240'].valRepresentation ===
-          REV_VAL_REPRESENTATION['CODE_EDITOR']|| this.element['1240'].valRepresentation ==REV_VAL_REPRESENTATION['EXPRESSION_BUILDER']|| this.element['1240'].valRepresentation ==REV_VAL_REPRESENTATION['CSS_EDITOR']|| this.element['1240'].valRepresentation ==REV_VAL_REPRESENTATION['JSON_EDITOR'])
+        typeof this.element.fValue == 'object' &&
+        (this.element['1240'].valRepresentation ===
+          REV_VAL_REPRESENTATION['CODE_EDITOR'] ||
+          this.element['1240'].valRepresentation ==
+            REV_VAL_REPRESENTATION['EXPRESSION_BUILDER'] ||
+          this.element['1240'].valRepresentation ==
+            REV_VAL_REPRESENTATION['CSS_EDITOR'] ||
+          this.element['1240'].valRepresentation ==
+            REV_VAL_REPRESENTATION['JSON_EDITOR'])
       ) {
         this.getModel = JSON.stringify(this.element.fValue, null, 2);
       } else {

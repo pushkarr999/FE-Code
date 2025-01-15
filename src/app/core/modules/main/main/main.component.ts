@@ -143,12 +143,10 @@ export class MainComponent {
     // this.commonService.setBreadcrumb(this.breadcrumb);
 
     if (this.router.url.includes('magic=true')) {
-      setTimeout(() => {
-        this.commonService.setMagicModeToggle({
-          isMagicEnabled: true,
-        });
-        this.magicModeEnabled = true;
-      }, 100);
+      this.commonService.setMagicModeToggle({
+        isMagicEnabled: true,
+      });
+      this.magicModeEnabled = true;
     } else {
       this.commonService.setMagicModeToggle({
         isMagicEnabled: false,
@@ -1413,7 +1411,6 @@ export class MainComponent {
     if (this.magicModeEnabled) {
       // Parse the current URL into an UrlTree object
       let urlTree = this.router.parseUrl(this.router.url);
-
       // Check if 'navbar' is in the URL segments and replace it with 'list'
       if (
         urlTree.root.children['primary'].segments.some(
@@ -1464,7 +1461,9 @@ export class MainComponent {
         isMagicEnabled: false,
       };
       this.commonService.setMagicModeToggle(passObject);
-      this.getViewMap('');
+
+      //commenting this because we already have viewMap
+      // this.getViewMap('');
     }
   }
 

@@ -96,6 +96,7 @@ export class GraphicalViewComponent implements OnInit, OnDestroy {
   @ViewChild('bodyGraphicalView') bodyContainer!: ElementRef;
   viewMapListener: Subject<any> = new Subject<any>();
   graphicDataListener!: any;
+  activatedRouteSubscription!: Subscription;
   allFields: any;
   allFieldViews: any;
   graphicData: any;
@@ -189,20 +190,22 @@ export class GraphicalViewComponent implements OnInit, OnDestroy {
           }
         }
       });
-    this.activatedRoute.queryParams.subscribe((params) => {
-      if (params['collection'] != undefined) {
-        this.collection = params['collection'];
-        this.resourceId = params['resourceId'];
-      }
-      if (params['collectionId'] != undefined) {
-        this.collectionId = params['collectionId'];
-      }
+    this.activatedRouteSubscription = this.activatedRoute.queryParams.subscribe(
+      (params) => {
+        if (params['collection'] != undefined) {
+          this.collection = params['collection'];
+          this.resourceId = params['resourceId'];
+        }
+        if (params['collectionId'] != undefined) {
+          this.collectionId = params['collectionId'];
+        }
 
-      //re-init flag when route params are changed
-      if (params['magic'] != undefined) {
-        this.isMagicModeEnabled = params['magic'];
-      }
-    });
+        //re-init flag when route params are changed
+        if (params['magic'] != undefined) {
+          this.isMagicModeEnabled = params['magic'];
+        }
+      },
+    );
     this.mockGetViewMap();
   }
   ngOnDestroy(): void {
@@ -215,6 +218,7 @@ export class GraphicalViewComponent implements OnInit, OnDestroy {
     this.commonService?.resetCanvasState();
     this.ctaListener?.unsubscribe();
     this.widgetDeleteSubscription?.unsubscribe();
+    this.activatedRouteSubscription?.unsubscribe();
     this.graphicDataListener?.unsubscribe();
     this.gridInitSubscription?.unsubscribe();
     this.commonService.resetWidgetData();

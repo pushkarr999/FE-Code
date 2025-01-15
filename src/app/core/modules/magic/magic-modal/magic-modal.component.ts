@@ -3,6 +3,7 @@ import { MAT_DIALOG_DATA, MatDialogRef } from '@angular/material/dialog';
 import { MatSnackBar } from '@angular/material/snack-bar';
 import { ActivatedRoute } from '@angular/router';
 import { GridStackOptions } from 'gridstack';
+import { Subscription } from 'rxjs';
 import { BackendService } from 'src/app/core/commonServices/backend.service';
 import { CommonService } from 'src/app/core/commonServices/common.service';
 import { ToasterComponent } from 'src/app/shared/atomicComponents/toaster/toaster.component';
@@ -57,6 +58,7 @@ export class MagicModalComponent {
   genericFields!: any[];
   genericFieldViews!: FieldInterface[];
   genericdata: any;
+  activatedRouteSubscription!: Subscription;
 
   genericContainerHeight: number = 0;
 
@@ -193,43 +195,51 @@ export class MagicModalComponent {
         );
       }
     });
-    this.activatedRoute.queryParams.subscribe((params) => {
-      this.commonService.resetGlobalFormValue();
-      // if (params['resourceType'] != undefined) {
-      //   this.resourceType = params['resourceType'];
-      // }
-      // if (params['resourceId'] != undefined) {
-      //   console.log(' $this.resourceId ', this.resourceId);
-      //   this.resourceId = params['resourceId'];
+    this.activatedRouteSubscription = this.activatedRoute.queryParams.subscribe(
+      (params) => {
+        this.commonService.resetGlobalFormValue();
+        // if (params['resourceType'] != undefined) {
+        //   this.resourceType = params['resourceType'];
+        // }
+        // if (params['resourceId'] != undefined) {
+        //   console.log(' $this.resourceId ', this.resourceId);
+        //   this.resourceId = params['resourceId'];
 
-      //   this.commonService.setResourceID(this.resourceId);
-      // }
+        //   this.commonService.setResourceID(this.resourceId);
+        // }
 
-      if (params['collection'] != undefined) {
-        this.collection = params['collection'];
-      }
-      if (params['collectionId'] != undefined) {
-        this.collectionId = params['collectionId'];
-      }
-    });
+        if (params['collection'] != undefined) {
+          this.collection = params['collection'];
+        }
+        if (params['collectionId'] != undefined) {
+          this.collectionId = params['collectionId'];
+        }
+      },
+    );
 
     this.dialogRef.afterOpened().subscribe(() => {
       this.getViewMap();
     });
-    this.dialogRef.beforeClosed().subscribe(() => {
-      this.commonService.setMagicModeLoaderListener(true);
 
-      const formValue = this.commonService.getGlobalFormValue();
-      // this.getValueFromForm(formValue.oldValue)
-      const differingValue = this.getValueFromForm(formValue.oldValue);
-      const differingKeys = Object.keys(differingValue || {});
-      if (differingKeys.length > 0) {
-        const collection = this.commonService.getMagicModalData().collection;
-        this.commonService.setmagicNavbarData(differingValue, collection);
-      }
+    // this.dialogRef.beforeClosed().subscribe(() => {
+    //   const formValue = this.commonService.getGlobalFormValue();
 
-      this.commonService.changePage(0);
-    });
+    //   const differingValue = this.getValueFromForm(formValue.oldValue);
+    //   console.log('This is the form Value on close', formValue.newValue);
+    //   const differingKeys = Object.keys(differingValue || {});
+    //   if (differingKeys.length > 0) {
+    //     const collection = this.commonService.getMagicModalData().collection;
+    //     this.commonService.setmagicNavbarData(differingValue, collection);
+    //   }
+
+    //   //removed change page from here
+    //   // this.commonService.setMagicModeLoaderListener(true);
+    //   // this.commonService.changePage(0);
+    // });
+  }
+
+  ngOnDestroy() {
+    this.activatedRouteSubscription?.unsubscribe();
   }
   getValueFromForm(data: any) {
     let values: any = {};
@@ -344,8 +354,12 @@ export class MagicModalComponent {
             this.genericdata = { ...this.genericdata, ...updatedData };
             console.log('$updated data ', this.data, updatedData);
 
+            this.commonService.setUpdateDataInPolicyListener({
+              type: 'form_global_' + magicModalData.collection,
+              data: valueWithoutMagicModal,
+            });
             this.makeGenericPolicy();
-            this.commonService.resetGlobalFormValue();
+            // this.commonService.resetGlobalFormValue();
             this.isBodyLoading = false;
             this.snackbar.openFromComponent(
               ToasterComponent,

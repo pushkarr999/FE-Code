@@ -134,16 +134,19 @@ export class FilterContentComponent implements OnChanges {
 
   saved_key!: string | undefined;
   saveKeyInViewMap!: string;
+  activatedRouteSubscription!: Subscription;
   // completeViewMap!: any;
   // viewMap!: ViewMapInterface;
 
   ngOnInit() {
     console.log('Filter content is getting init');
-    this.activatedRoute.queryParams.subscribe((params) => {
-      if (params['collection'] != undefined) {
-        this.collection = params['collection'];
-      }
-    });
+    this.activatedRouteSubscription = this.activatedRoute.queryParams.subscribe(
+      (params) => {
+        if (params['collection'] != undefined) {
+          this.collection = params['collection'];
+        }
+      },
+    );
 
     this.deleteFilterSubscription = this.commonService
       .getDeleteFilterListener()
@@ -264,7 +267,8 @@ export class FilterContentComponent implements OnChanges {
     this.deleteFilterSubscription &&
       this.deleteFilterSubscription.unsubscribe();
     console.log('FILTER IS DESTROYED');
-
+    if (this.activatedRouteSubscription)
+      this.activatedRouteSubscription.unsubscribe();
     this.commonService.setGridInitialized('searchDestroyed');
   }
 

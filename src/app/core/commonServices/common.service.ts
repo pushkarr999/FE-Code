@@ -103,6 +103,7 @@ export class CommonService {
   private widgetDataSubscriptionListener = new Subject<any>();
   private applyFilterListener = new Subject<any>();
   private deleteFilterListener = new Subject<any>();
+  private updateDataInPolicy = new Subject<any>();
   private checkBoxListener = new Subject<any>();
   private ctaListener = new Subject<FieldInterface>();
   private gridsterListener = new Subject<{ [key: string]: FieldInterface }>();
@@ -373,7 +374,6 @@ export class CommonService {
   }
 
   setGlobalFormOldValue(formKey: string, value: any) {
-    console.log('setting global form value ', formKey, value);
     this.globalFormValue.oldValue[formKey] = structuredClone(value);
   }
 
@@ -572,6 +572,15 @@ export class CommonService {
   getCheckBoxListener() {
     return this.checkBoxListener.asObservable();
   }
+
+  setUpdateDataInPolicyListener(data: any) {
+    this.updateDataInPolicy.next(data);
+  }
+
+  getUpdateDataInPolicyListener() {
+    return this.updateDataInPolicy.asObservable();
+  }
+
   updateDeleteFilterListener(data: any) {
     this.deleteFilterListener.next(data);
   }

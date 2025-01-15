@@ -549,12 +549,6 @@
     ></mat-icon>
   </div>
   <div class="tableSelect" *ngIf="magicModeEnabled && !isInsideTableCard">
-    <!-- <mat-icon
-  class="listViewSelect"
-  (click)="openTableProperties(element)"
-  (click)="selectItemTable(element._id, $event)"
-  [svgIcon]="'select'"
-></mat-icon> -->
     <mat-icon
       [svgIcon]="hamburger.fValue"
       class="listViewSelect buttonState"
@@ -572,6 +566,7 @@
     ></mat-icon>
   </div>
 </div>
+
 <mat-menu class="hamburgerMenu" #hamburgerMenu="matMenu" (closed)="close()">
   <div
     class="hamburgerOptions grid-stack editable"

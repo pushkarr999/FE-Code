@@ -376,8 +376,13 @@ export class WidgetRendererComponent implements AfterViewInit, OnDestroy {
       readData.fields['query'] +=
         ` and mathOperation eq '${matchingWidget?.mathOperation}'`;
     }
-    if(!isNotPresent(matchingWidget?.interval)&&!isNotPresent(matchingWidget?.mathOperation)&&matchingWidget?.mathOperation != ''){
-      readData.fields['query'] += ` and interval eq '${matchingWidget?.interval}'`;
+    if (
+      !isNotPresent(matchingWidget?.interval) &&
+      !isNotPresent(matchingWidget?.mathOperation) &&
+      matchingWidget?.mathOperation != ''
+    ) {
+      readData.fields['query'] +=
+        ` and interval eq '${matchingWidget?.interval}'`;
     }
     const currentDate = new Date();
     const timeZoneOffset = currentDate.getTimezoneOffset();
@@ -617,7 +622,6 @@ export class WidgetRendererComponent implements AfterViewInit, OnDestroy {
               if (isNotPresent(options)) {
                 // this.isLoading=true
                 // this.isError = true;
-                console.log("Widget information for readwidget",this.widgetInformation)
                 this.callReadWidget(this.widgetInformation);
                 // this.periodicReadWidget(this.widgetInformation)
               } else if (Object.keys(options || {}).length == 0) {
