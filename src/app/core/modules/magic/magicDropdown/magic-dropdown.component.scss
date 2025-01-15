@@ -124,6 +124,13 @@
 
 .matOption {
   color: #30d5c8 !important;
+  // background-color: rgba(0, 0, 0, 0.04) !important;
+}
+
+.mat-mdc-option.mdc-list-item--selected:not(.mdc-list-item--disabled):not(
+    .mat-mdc-option-multiple
+  ) {
+  background-color: rgba(0, 0, 0, 0.04) !important;
 }
 
 .optionDiv {
@@ -317,4 +324,26 @@
   display: flex;
   height: 1rem;
   width: 1rem;
+}
+
+.see-more-color {
+  ::ng-deep .mat-mdc-option .mdc-list-item__primary-text {
+    color: #30d5c8 !important;
+  }
+}
+
+.see-more-container {
+  display: flex;
+  align-items: center;
+  height: 32px !important;
+  padding-left: 16px;
+  padding-right: 16px;
+  font-size: 0.75rem;
+  cursor: pointer;
+}
+
+.hide-checkbox-loading {
+  ::ng-deep .mat-pseudo-checkbox {
+    display: none !important;
+  }
 }

@@ -80,7 +80,7 @@
         </ng-container>
 
         <!-- Name Column -->
-        <ng-container matColumnDef="name" *ngIf="!data['isFieldList']">
+        <ng-container matColumnDef="name" *ngIf="data && !data['isFieldList']">
           <th mat-header-cell *matHeaderCellDef class="name-column">
             {{ data.fType == 7 || data.fType == 8 ? "Name" : "Label" }}
           </th>
@@ -90,7 +90,10 @@
         </ng-container>
         <!-- id column -->
 
-        <ng-container matColumnDef="_id" *ngIf="!data['isFieldList']">
+        <ng-container
+          matColumnDef="_id"
+          *ngIf="data && !data['isFieldList'] && data.queryKey == '_id'"
+        >
           <th mat-header-cell *matHeaderCellDef class="name-column">
             {{ data.fType == 7 || data.fType == 8 ? "_id" : "key" }}
           </th>
@@ -102,7 +105,7 @@
         <!-- key column(for relational dropdowns mapped with key) -->
         <ng-container
           matColumnDef="key"
-          *ngIf="!data['isFieldList'] && data.queryKey == 'key'"
+          *ngIf="data && !data['isFieldList'] && data.queryKey == 'key'"
         >
           <th mat-header-cell *matHeaderCellDef class="name-column">
             <!-- {{ data.fType == 7 || data.fType == 8 ? "_id" : "key" }} -->

@@ -28,6 +28,7 @@ export class CommonService {
   visibleCrumb: BreadcrumbInterface[] = [];
   hiddenCrumb: BreadcrumbInterface[] = [];
   poppedItem: BreadcrumbInterface[] = [];
+  wholeBreadcrumb: BreadcrumbInterface[] = [];
   tabIndexes: { [key: string]: number } = {};
   deleteTableItems: string[] = [];
   fieldViewIds: string[] = [];
@@ -184,6 +185,7 @@ export class CommonService {
   private magicNavbarDataSubscription = new Subject<any>();
   private tableKeys: any;
   private limitAndSort!: { limit: number; sort: number };
+  private callViewMapList = new Subject<any>();
 
   otherViewMapsHashmap: any = {};
   magicModalData: any = '';
@@ -881,7 +883,6 @@ export class CommonService {
     this.completeViewMap.next(completeViewMap);
   }
   setDbConfig(dbConfig: any) {
-    console.log('setting db config ', dbConfig);
     this.dbConfig = dbConfig;
   }
   setClickedNavbarField(field: any) {
@@ -1015,6 +1016,28 @@ export class CommonService {
       const someArray = modifyBreadcrumb(this.breadcrumb);
       this.visibleCrumb = someArray[0];
       this.hiddenCrumb = someArray[1];
+    }
+    // this.wholeBreadcrumb = [...this.wholeBreadcrumb, ...this.breadcrumb, ...this.poppedItem]
+    for (let breadc of breadcrumb) {
+      const isExists = this.wholeBreadcrumb.find(
+        (wBreadC) =>
+          wBreadC.url === breadc.url &&
+          wBreadC.params.collectionId === breadc.params.collectionId,
+      );
+      if (!isExists) {
+        this.wholeBreadcrumb.push(breadc);
+      }
+    }
+
+    for (let poppedI of this.poppedItem) {
+      const isExists = this.wholeBreadcrumb.find(
+        (wBreadC) =>
+          wBreadC.url === poppedI.url &&
+          wBreadC.params.collectionId === poppedI.params.collectionId,
+      );
+      if (!isExists) {
+        this.wholeBreadcrumb.push(poppedI);
+      }
     }
 
     try {
@@ -1290,5 +1313,13 @@ export class CommonService {
   }
   getUrl() {
     return { view: this.currentView, queryParams: this.queryParams };
+  }
+
+  setCallViewMapList() {
+    this.callViewMapList.next('');
+  }
+
+  getCallViewMapList() {
+    this.callViewMapList.asObservable();
   }
 }

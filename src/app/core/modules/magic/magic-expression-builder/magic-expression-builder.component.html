@@ -51,6 +51,7 @@
       *ngIf="checkIfExpressionPresent() && !isLoading"
       [expression]="expressionBuilderArray"
       [existingFields]="existingFieldList"
+      [expressionRelationValue]="expressionRelationalValue"
       (expressionChanged)="expressionChange($event)"
     ></app-expression>
     <div

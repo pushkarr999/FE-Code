@@ -30,6 +30,7 @@ import {
   FIELDVIEW_PROPERTIES,
   NEW_COMPONENT_DATA,
   NEW_FIELD_LIST,
+  REV_TYPE_ENUM,
   SELECTED_ELEMENT_TYPE_ENUM,
   TYPE_ENUM_ICON,
   VALUE_TYPE_ENUM,
@@ -660,6 +661,7 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
       fValue: '',
       placeHolder: 'Select Search',
       name: 'Default Search',
+      fType: REV_TYPE_ENUM['MANY2ONE'],
       valRepresentation: 20,
       canEdit: true,
       isVisible: this.isListPage,
@@ -1217,7 +1219,7 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
         let sortBy = '';
         let sortOrder = '';
         let itemPerPage = 0;
-        let saveSearch = '';
+        let saveSearch: Array<any> = [];
         if (sort && sort != undefined && typeof sort == 'string') {
           let parts = sort.split(' ');
 
@@ -1284,8 +1286,18 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
           if (field.key == 'saveSearch') {
             console.log('saving searches', field);
             field.fValue = '';
-            field.valueOptions = [];
-            field.fValue = saveSearch;
+            field.valueOptions =
+              Array.isArray(saveSearch) && saveSearch.length != 0
+                ? saveSearch.map((ss) => ({
+                    ...ss,
+                    key: ss._id,
+                    label: ss.name,
+                  }))
+                : [];
+            field.fValue =
+              Array.isArray(saveSearch) && saveSearch.length != 0
+                ? saveSearch[0]._id
+                : saveSearch;
             // field.valueOptions = []
           }
 
@@ -2049,7 +2061,11 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
               );
               //updating viewmap with new data and calling setCompleteViewMap
               Object.keys(data).forEach((key) => {
-                this.completeViewMap[key] = data[key];
+                if (result.data[0].data.saveSearch) {
+                  this.completeViewMap[key] = [result.data[0].data.saveSearch];
+                } else {
+                  this.completeViewMap[key] = data[key];
+                }
               });
               this.commonService.setCompleteViewMap(this.completeViewMap);
 

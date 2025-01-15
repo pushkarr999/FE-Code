@@ -497,7 +497,6 @@ export class AddWidgetModalComponent {
       (result: any) => {
         let apiResponse = returnAPIStatus(result.data);
         if (apiResponse.success) {
-          console.log('fieldToViewMapMapping ', fieldToViewMapMapping);
           result.data.forEach((fieldView: any) => {
             this.dataToBeUpdated['fieldViews'].push(fieldView.data);
             if (viewMapObjects[fieldView.data.fields_id]) {
@@ -540,7 +539,6 @@ export class AddWidgetModalComponent {
       viewMapObjects,
     );
 
-    console.log('$viewMapUpdated ', viewMapObjects);
     const userCredentials = this.commonService.getUserCredentials();
     const viewMapData = {
       orgs_id: userCredentials.orgId,

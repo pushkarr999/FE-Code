@@ -136,7 +136,6 @@ export class SeeMoreModalComponent {
   dataSource: any = [];
 
   ngOnInit() {
-    console.log('data is seemore', this.data);
     this.fValueCount = this.data.fValueCount;
     if (this.data.fValue == null) this.fValueCount = 0;
     this.selectedCountAfterSearch = this.fValueCount;
@@ -152,13 +151,7 @@ export class SeeMoreModalComponent {
     // this.displayedColumns.push('name');
     //   this.displayedColumns.push('key');
     // }
-    console.log(
-      'checking for columns',
-      this.data.fType,
-      this.data.queryKey,
-      (this.data.ftype == 7 || this.data.ftype == 8) &&
-        this.data.queryKey == 'key',
-    );
+
     if (
       (this.data.fType == 7 || this.data.fType == 8) &&
       this.data.queryKey == 'key'
@@ -174,7 +167,6 @@ export class SeeMoreModalComponent {
       this.displayedColumns.push('name');
       this.displayedColumns.push('_id');
     }
-    console.log('displayed columns: ', this.displayedColumns);
     // if(this.data.ftype == 4 || this.data.ftype == 16){
     //   this.displayedColumns.push('label');
     //   this.displayedColumns.push('key');

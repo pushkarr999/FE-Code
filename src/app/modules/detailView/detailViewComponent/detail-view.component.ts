@@ -16,6 +16,8 @@ import { SocketService } from 'src/app/core/realTimeService/socketService';
 import { AddWidgetModalComponent } from 'src/app/shared/atomicComponents/addWidgetModal/add-widget-modal.component';
 import { ToasterComponent } from 'src/app/shared/atomicComponents/toaster/toaster.component';
 import {
+  REV_TYPE_ENUM,
+  VALUE_TYPE_ENUM,
   rowsBasedOnValRepresentation,
   SUCCESS,
   FAILURE,
@@ -25,21 +27,27 @@ import {
 } from 'src/app/utilities/constants/constants';
 import {
   addAffectee,
+  convertArrayToObject,
+  deepMerge,
   findAndInsertWidgetViewMaps,
+  findFieldInPolicy,
   findObjectByKey,
   findObjectWithValRepresentation,
   fixLayoutWithScreenSize,
   flattenObj,
+  getFieldViewsOfCanvas,
   getKeysFromViewMap,
   getNewValuesForDifferingKeys,
   insertOptionsAndDataIntoWidget,
   isNotPresent,
+  localToUtc,
   makeGridsterPolicy,
   mergeOldandNewValue,
   newGETFormat,
   removeFromViewMap,
   returnFieldPresentInViewMap,
   showAPIStatus,
+  unflattenObject,
   fieldValidationAccordingToValueType,
   mapViewMaps,
   applyAffectedv2,
@@ -206,6 +214,8 @@ export class DetailViewComponent implements OnInit, OnDestroy {
   developerModeSubscription!: Subscription;
   typeId: string = '';
   viewMapRecordSubscription!: Subscription;
+  nameField: FieldInterface | null = null;
+  breadcrumb!: BreadcrumbInterface[];
   gridInitSubscription!: Subscription;
   gridInits: number = 0;
   numberOfGridsForLoaderInit: number = 0;
@@ -224,7 +234,7 @@ export class DetailViewComponent implements OnInit, OnDestroy {
     setTimeout(() => {
       if (this.commonService.getDbConfig())
         this.collectionType = this.commonService.getDbConfig().collectionType;
-      console.log('$collectionType ', structuredClone(this.collectionType));
+
       if (this.collection == 'workflows' && this.resourceId != 'addRecord') {
         this.collectionType = true;
       }
@@ -398,27 +408,25 @@ export class DetailViewComponent implements OnInit, OnDestroy {
         if (params['collectionId'] != undefined) {
           this.collectionId = params['collectionId'];
         }
-        
 
-      if (params['typeId'] != undefined) {
-        this.typeId = params['typeId'];
-      }
-      if (this.route.url.includes('magic=true')) {
-        this.isMagicModeEnabled = true;
-      } else {
-        this.isMagicModeEnabled = false;
-      }
+        if (params['typeId'] != undefined) {
+          this.typeId = params['typeId'];
+        }
+        if (this.route.url.includes('magic=true')) {
+          this.isMagicModeEnabled = true;
+        } else {
+          this.isMagicModeEnabled = false;
+        }
 
-      if (!this.isMagicModeEnabled) {
-        this.socketConnected = this.socketService.connect(
-          this.commonService,
-          this.collection,
-          this.resourceId,
-        );
-       }
+        if (!this.isMagicModeEnabled) {
+          this.socketConnected = this.socketService.connect(
+            this.commonService,
+            this.collection,
+            this.resourceId,
+          );
+        }
 
-
-      // console.log("Params key in detail view while setting navigation key",params['key'])
+        // console.log("Params key in detail view while setting navigation key",params['key'])
         if (params['key'] !== undefined) {
           this.navigationKey = params['key'];
           this.commonService.setNavigationKey(params['key']);
@@ -2406,7 +2414,7 @@ export class DetailViewComponent implements OnInit, OnDestroy {
               `Add ${selectTypeElement?.name}`;
           }
         }
-        // this.nameField = this.genericGridsterPolicy['header'][gheader];
+        this.nameField = this.genericGridsterPolicy['header'][gheader];
       } else if (
         this.genericGridsterPolicy['header'][gheader] &&
         this.genericGridsterPolicy['header'][gheader].key === 'fetch' &&
@@ -2428,17 +2436,17 @@ export class DetailViewComponent implements OnInit, OnDestroy {
     });
     // }
 
-    // console.log('Detail component.ts nameField ', this.nameField);
-    // if (this.nameField != null) {
-    //   this.setBreadCrumb(
-    //     { name: this.nameField.fValue },
-    //     this.route.url.slice(
-    //       this.route.url.indexOf('/') + 1,
-    //       this.route.url.indexOf('?'),
-    //     ),
-    //     this.activatedRoute.snapshot.queryParams,
-    //   );
-    // }
+    console.log('Detail component.ts nameField ', this.nameField);
+    if (this.nameField != null) {
+      this.setBreadCrumb(
+        { name: this.nameField.fValue },
+        this.route.url.slice(
+          this.route.url.indexOf('/') + 1,
+          this.route.url.indexOf('?'),
+        ),
+        this.activatedRoute.snapshot.queryParams,
+      );
+    }
 
     this.genericGridsterPolicy['body'] = structuredClone(
       this.genericViewMap.body,
@@ -3420,51 +3428,6 @@ export class DetailViewComponent implements OnInit, OnDestroy {
     return length > 0;
   }
 
-  // setBreadCrumb(
-  //   element: any,
-  //   url: any,
-  //   queryParams: any,
-  //   popped?: BreadcrumbInterface[],
-  // ) {
-  //   const crumb = { name: element.name, url: url, params: queryParams };
-
-  //   this.breadcrumb = this.commonService.breadcrumb;
-  //   console.log('Main component.ts setBreadCrumb ', this.breadcrumb);
-  //   if (
-  //     compareUrlAndObject(
-  //       this.route.url,
-  //       this.breadcrumb[this.breadcrumb.length - 2],
-  //     )
-  //   ) {
-  //     popped = JSON.parse(sessionStorage.getItem('poppedItem') as string) || [];
-  //     popped?.push(this.breadcrumb[this.breadcrumb.length - 1]);
-  //     this.breadcrumb = this.breadcrumb.splice(0, this.breadcrumb.length - 1);
-  //   } else {
-  //     const lastCrumb = this.breadcrumb[this.breadcrumb.length - 1];
-  //     const secondLastCrumb = this.breadcrumb[this.breadcrumb.length - 2];
-  //     // let poppedItems : BreadcrumbInterface [] = []
-
-  //     if (
-  //       !this.breadcrumb.length ||
-  //       crumb.url != lastCrumb.url ||
-  //       (secondLastCrumb &&
-  //         secondLastCrumb.url == 'graphical' &&
-  //         crumb.url == lastCrumb.url)
-  //     ) {
-  //       if (
-  //         secondLastCrumb &&
-  //         secondLastCrumb.url == 'graphical' &&
-  //         crumb.url == lastCrumb.url
-  //       ) {
-  //         this.breadcrumb.pop();
-  //       }
-  //       console.log('Detail component.ts common breadcrumb ', this.breadcrumb);
-  //       this.breadcrumb.push(crumb);
-  //     }
-  //   }
-  //   this.commonService.setBreadcrumb(this.breadcrumb, popped);
-  // }
-
   loaderFallBackCondition() {
     //fallback condition if loading not stopped
     this.timeOutId = setTimeout(() => {
@@ -3496,5 +3459,63 @@ export class DetailViewComponent implements OnInit, OnDestroy {
         }
       }
     }, LOADER_FALLBACK_TIMEOUT);
+  }
+
+  setBreadCrumb(
+    element: any,
+    url: any,
+    queryParams: any,
+    popped?: BreadcrumbInterface[],
+  ) {
+    const crumb = { name: element.name, url: url, params: queryParams };
+
+    this.breadcrumb = this.commonService.breadcrumb;
+    console.log(
+      'Main component.ts common setBreadCrumb ',
+      this.breadcrumb,
+      ' crumb ',
+      crumb,
+    );
+    if (
+      compareUrlAndObject(
+        this.route.url,
+        this.breadcrumb[this.breadcrumb.length - 2],
+      )
+    ) {
+      console.log('Detail component common if condition');
+      popped = JSON.parse(sessionStorage.getItem('poppedItem') as string) || [];
+      popped?.push(this.breadcrumb[this.breadcrumb.length - 1]);
+      this.breadcrumb = this.breadcrumb.splice(0, this.breadcrumb.length - 1);
+    } else {
+      const lastCrumb = this.breadcrumb[this.breadcrumb.length - 1];
+      const secondLastCrumb = this.breadcrumb[this.breadcrumb.length - 2];
+      // let poppedItems : BreadcrumbInterface [] = []
+      console.log('Detail component else common is here', lastCrumb);
+      // crumb.url != lastCrumb.url ||
+      if (
+        !this.breadcrumb.length ||
+        (lastCrumb &&
+          crumb &&
+          lastCrumb.params.collectionId != crumb.params.collectionId) ||
+        lastCrumb.params.tabId != crumb.params.tabId ||
+        (secondLastCrumb &&
+          secondLastCrumb.url == 'graphical' &&
+          crumb.url == lastCrumb.url)
+      ) {
+        console.log('Detail component.ts common else inside if stasified');
+        if (
+          (secondLastCrumb &&
+            secondLastCrumb.url == 'graphical' &&
+            crumb.url == lastCrumb.url) ||
+          (lastCrumb.params.collectionId != crumb.params.collectionId &&
+            lastCrumb.params.tabId != crumb.params.tabId)
+        ) {
+          this.breadcrumb.pop();
+        }
+        console.log('Detail component.ts common breadcrumb ', this.breadcrumb);
+        this.breadcrumb.push(crumb);
+      }
+    }
+    this.commonService.setBreadcrumb(this.breadcrumb, popped);
   }
 }

@@ -48,6 +48,7 @@ export class BreadcrumbComponent implements OnInit, OnChanges {
   breadcrumb!: BreadcrumbInterface[];
   visibleCrumbs!: BreadcrumbInterface[];
   hiddenCrumbs!: BreadcrumbInterface[];
+  wholeBreadcrumb!: BreadcrumbInterface[];
   lastCrumb!: BreadcrumbInterface;
   margin: number = 0;
   dummy: any;
@@ -115,6 +116,7 @@ export class BreadcrumbComponent implements OnInit, OnChanges {
         this.hiddenCrumbs = this.commonService.hiddenCrumb;
         this.poppedItems = this.commonService.poppedItem;
         this.lastCrumb = this.breadcrumb[this.breadcrumb.length - 1];
+        this.wholeBreadcrumb = this.commonService.wholeBreadcrumb;
       });
 
     this.breadCrumbMarginSubscription = this.commonService
@@ -140,7 +142,6 @@ export class BreadcrumbComponent implements OnInit, OnChanges {
       //   crumb.params.key != this.poppedItems[0].params.key &&
       //   crumb.params?.resourceId != this.poppedItems[0].params?.resourceId
       //  )
-
       this.poppedItems.push(this.breadcrumb[this.breadcrumb.length - 1]);
       this.breadcrumb = this.breadcrumb.slice(0, this.breadcrumb.length - 1);
       this.commonService.setBreadcrumb(this.breadcrumb, this.poppedItems);
@@ -162,7 +163,21 @@ export class BreadcrumbComponent implements OnInit, OnChanges {
         this.commonService.setBreadcrumb(this.breadcrumb, this.poppedItems);
       }
     }
+
+    if (this.breadcrumb.length == 2) {
+      const firstBreadcrumb = this.breadcrumb[0];
+      const secondBreadcrumb = this.breadcrumb[1];
+
+      if (!!firstBreadcrumb && !!secondBreadcrumb) {
+        if (firstBreadcrumb.params.tabId !== secondBreadcrumb.params.tabId) {
+          this.breadcrumb = this.breadcrumb.slice(1);
+          this.commonService.setBreadcrumb(this.breadcrumb, this.poppedItems);
+        }
+      }
+    }
   }
+
+
 
   ngOnChanges(changes: SimpleChanges): void {}
 

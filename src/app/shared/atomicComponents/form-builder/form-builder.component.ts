@@ -325,11 +325,13 @@ export class FormBuilderComponent implements OnInit, OnChanges {
     } else {
       this.magicModeEnabled = false;
     }
-    this.activatedRouteSubscription = this.activatedRoute.queryParams.subscribe((params) => {
-      if (params['collection'] != undefined) {
-        this.collection = params['collection'];
-      }
-    });
+    this.activatedRouteSubscription = this.activatedRoute.queryParams.subscribe(
+      (params) => {
+        if (params['collection'] != undefined) {
+          this.collection = params['collection'];
+        }
+      },
+    );
     // this.gridsterPolicy=ele
     this.addControls();
     this.setGridStackOptions();

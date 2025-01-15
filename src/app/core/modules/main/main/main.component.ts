@@ -94,6 +94,10 @@ export class MainComponent {
       this.magicModeLoaderSubscription.unsubscribe();
     if (this.invalidSessionSubscription)
       this.invalidSessionSubscription?.unsubscribe();
+    if (this.activatedRouteSubscription)
+      this.activatedRouteSubscription.unsubscribe();
+
+    window.removeEventListener('popstate', this.disableNavigation);
   }
   viewMapEditToggled(event: boolean) {
     console.log('$toggle ', event, this.viewMapRecordField);
@@ -119,7 +123,8 @@ export class MainComponent {
     console.log('main component init', window.location.host);
 
     this.commonService.setUserVerified(false);
-
+    //! Navigation logic to disable forward and back button
+    // this.checkForwardBackward()
     this.invalidSessionSubscription = this.commonService
       .getInvalidSessionSubscription()
       .subscribe((data) => {
@@ -183,24 +188,31 @@ export class MainComponent {
             queryParams = { ...queryParams, magic: true };
           }
           if (url.includes('list')) {
-            queryParams = {
-              ...queryParams,
-              tabId: element._id,
-            };
             const navbarBody = this.navbarPolicy['body'];
             if (!!navbarBody) {
               this.navbarPolicy['body'] = this.setSelectedModel(
                 navbarBody,
                 element._id,
+                queryParams.collection['_id'],
               );
             }
+            queryParams = {
+              ...queryParams,
+              tabId: this.selectedElement
+                ? this.selectedElement._id
+                : this.firstElement?._id,
+            };
 
             this.commonService.setNavigationKey(element.key as string);
           } else {
             queryParams = {
               ...queryParams,
               // tabId: this.commonService.getNavigationKey(),
-              tabId: queryParams?.collectionId,
+              tabId: this.selectedElement
+                ? this.selectedElement._id
+                : this.firstElement
+                  ? this.firstElement._id
+                  : queryParams?.collectionId,
             };
           }
 
@@ -323,6 +335,19 @@ export class MainComponent {
         if (typeof element['source'] == 'string')
           this.sourceCollection = element['source'];
       });
+
+    this.activatedRouteSubscription = this.route.queryParams.subscribe(
+      (params) => {
+        if (
+          params &&
+          Object.keys(params).length != 0 &&
+          params['magic'] == undefined &&
+          this.magicModeEnabled
+        ) {
+          this.router.navigate([], { queryParams: { ...params, magic: true } });
+        }
+      },
+    );
 
     this.getViewMap('');
   }
@@ -689,6 +714,7 @@ export class MainComponent {
   setSelectedModel(
     navbarBody: { [key: string]: FieldInterface },
     key?: string,
+    collectionId?: string,
   ) {
     for (let bodyKey in navbarBody) {
       if (
@@ -699,7 +725,9 @@ export class MainComponent {
           navbarBody[bodyKey]['1240'].selected = true;
           navbarBody[bodyKey]['1240'].stroke = true;
           this.selectedElement = navbarBody[bodyKey];
-          this.commonService.setDbConfig(navbarBody[bodyKey].dbConfig);
+          if (collectionId === key) {
+            this.commonService.setDbConfig(navbarBody[bodyKey].dbConfig);
+          }
           this.commonService.setClickedNavbarField(navbarBody[bodyKey]);
         } else {
           if (
@@ -709,13 +737,18 @@ export class MainComponent {
             navbarBody[bodyKey]['1240'].selected
           ) {
             navbarBody[bodyKey]['1240'].selected = false;
+            navbarBody[bodyKey]['1240'].stroke = false;
           }
+        }
+        if (collectionId && collectionId === navbarBody[bodyKey]._id) {
+          this.commonService.setDbConfig(navbarBody[bodyKey].dbConfig);
         }
       } else {
         if (!!navbarBody[bodyKey].childs) {
           this.setSelectedModel(
             navbarBody[bodyKey].childs as { [key: string]: FieldInterface },
             key,
+            collectionId,
           );
           let childSelected = false;
           for (let nbodychilds in navbarBody[bodyKey].childs) {
@@ -955,6 +988,7 @@ export class MainComponent {
               this.navbarPolicy['body'] = this.setSelectedModel(
                 this.navbarPolicy['body'],
                 queryParam['tabId'] as string,
+                queryParam['collectionId'] as string,
               );
 
               if (
@@ -1015,49 +1049,7 @@ export class MainComponent {
               this.logout();
             }
           } else {
-            const id = this.route.snapshot.queryParams['tabId'];
-            this.navbarPolicy['body'] = this.setSelectedModel(
-              this.navbarPolicy['body'],
-              id,
-            );
-            if (this.selectedElement != null) {
-              const getLastBreadcrumb =
-                sessionStorage.getItem('lastBreadcrumb');
-              console.log(
-                'Breadcrumb component.ts getLastBreadcrumb ',
-                getLastBreadcrumb,
-              );
-              // if(){
-              let poppeditem: BreadcrumbInterface[] = [];
-              let parseGetBreadcrumb = JSON.parse(getLastBreadcrumb as string);
-              if (
-                parseGetBreadcrumb[0] &&
-                parseGetBreadcrumb[0].url == 'list'
-              ) {
-                parseGetBreadcrumb[0].name = this.selectedElement.name;
-              }
-              this.breadcrumb =
-                !parseGetBreadcrumb || parseGetBreadcrumb.length == 0
-                  ? []
-                  : parseGetBreadcrumb;
-              this.commonService.setBreadcrumb(this.breadcrumb, poppeditem);
-              console.log(
-                'Main component.ts router.url ',
-                this.router.url,
-                ' selectedElement ',
-                this.selectedElement,
-              );
-              this.setBreadCrumb(
-                this.selectedElement,
-                VIEW_URL_ENUM[this.selectedElement.defaultView || 1],
-                {
-                  collection: this.route.snapshot.queryParams['collection'],
-                  collectionId: this.route.snapshot.queryParams['collectionId'],
-                  tabId: this.route.snapshot.queryParams['tabId'],
-                },
-              );
-              // }
-            }
+            this.selectModelAndSetBreadCrumb();
             // for (let bodyKey in this.navbarPolicy['body']) {
             //   if (this.navbarPolicy['body'][bodyKey].fType === 12) {
             //     if (key === this.navbarPolicy['body'][bodyKey].key) {
@@ -1092,6 +1084,14 @@ export class MainComponent {
                   this.openMagicMode();
                 }, 200);
               }
+            }
+
+            if (params['collectionId'] && params['tabId']) {
+              this.setSelectedModel(
+                this.navbarPolicy['body'],
+                params['tabId'],
+                params['collectionId'],
+              );
             }
           });
         } else {
@@ -1411,6 +1411,10 @@ export class MainComponent {
     if (this.magicModeEnabled) {
       // Parse the current URL into an UrlTree object
       let urlTree = this.router.parseUrl(this.router.url);
+      // history.pushState(null, '', window.location.href)
+      // history.replaceState(null, '', window.location.href)
+      // window.addEventListener('popstate', this.disableNavigation)
+
       // Check if 'navbar' is in the URL segments and replace it with 'list'
       if (
         urlTree.root.children['primary'].segments.some(
@@ -1433,23 +1437,41 @@ export class MainComponent {
         }
 
         // Update the URL and reload the page
-        this.router.navigateByUrl(urlTree.toString(), {
-          skipLocationChange: false,
-        });
+        this.router
+          .navigateByUrl(urlTree.toString(), {
+            skipLocationChange: false,
+          })
+          .then(() => {
+            history.pushState(null, '', window.location.href);
+            history.pushState(null, '', window.location.href);
+
+            // Listen for 'popstate' events to prevent navigation
+            window.addEventListener('popstate', this.disableNavigation);
+            window.history.go(-1);
+          });
       } else {
         // If 'navbar' is not in the URL, proceed with the existing logic
-        this.router.navigate([], {
-          relativeTo: this.route,
-          queryParams: {
-            magic: null,
-            developer: null,
-            typeId: null,
-          },
-          queryParamsHandling: 'merge',
-          // preserve the existing query params in the route
-          skipLocationChange: false,
-          // do not trigger navigation
-        });
+        this.router
+          .navigate([], {
+            relativeTo: this.route,
+            queryParams: {
+              magic: null,
+              developer: null,
+              typeId: null,
+            },
+            queryParamsHandling: 'merge',
+            // preserve the existing query params in the route
+            skipLocationChange: false,
+            // do not trigger navigation
+          })
+          .then(() => {
+            history.pushState(null, '', window.location.href);
+            history.pushState(null, '', window.location.href);
+
+            // Listen for 'popstate' events to prevent navigation
+            window.addEventListener('popstate', this.disableNavigation);
+            window.history.go(-1);
+          });
       }
 
       // Dispatch a resize event
@@ -1505,5 +1527,102 @@ export class MainComponent {
 
   redirectToChooseOrg() {
     this.router.navigate(['/chooseOrg']);
+  }
+
+  selectModelAndSetBreadCrumb() {
+    const id = this.route.snapshot.queryParams['tabId'];
+    const collectionId = this.route.snapshot.queryParams['collectionId'];
+    this.navbarPolicy['body'] = this.setSelectedModel(
+      this.navbarPolicy['body'],
+      id,
+      collectionId,
+    );
+    if (this.selectedElement != null) {
+      const getLastBreadcrumb = sessionStorage.getItem('lastBreadcrumb');
+      console.log(
+        'Breadcrumb component.ts common getLastBreadcrumb ',
+        getLastBreadcrumb,
+      );
+      // if(){
+      let poppeditem: BreadcrumbInterface[] = [];
+      let parseGetBreadcrumb = JSON.parse(getLastBreadcrumb as string);
+      if (
+        parseGetBreadcrumb &&
+        parseGetBreadcrumb[0] &&
+        parseGetBreadcrumb[0].url == 'list'
+      ) {
+        parseGetBreadcrumb[0].name = this.selectedElement.name;
+      }
+      //  || view == 'list'
+      this.breadcrumb =
+        !parseGetBreadcrumb || parseGetBreadcrumb.length == 0
+          ? []
+          : parseGetBreadcrumb;
+      this.commonService.setBreadcrumb(this.breadcrumb, poppeditem);
+      console.log(
+        'Main component.ts router.url ',
+        this.router.url,
+        ' selectedElement ',
+        this.selectedElement,
+      );
+      this.setBreadCrumb(
+        this.selectedElement,
+        VIEW_URL_ENUM[this.selectedElement.defaultView || 1],
+        {
+          collection: this.route.snapshot.queryParams['collection'],
+          collectionId: this.route.snapshot.queryParams['collectionId'],
+          tabId: this.route.snapshot.queryParams['tabId'],
+        },
+      );
+      // }
+    }
+  }
+
+  disableNavigation() {
+    history.pushState(null, '', window.location.href);
+  }
+
+  //! Logic for disabling forward/backward button
+  // checkForwardBackward(){
+  //   history.pushState({direction: 'start'}, '', window.location.href)
+
+  //   window.addEventListener('popstate', this.handleNavigation.bind(this))
+  // }
+
+  // handleNavigation(event: PopStateEvent){
+  //   // const direction = this.getNavigationDirection();
+  //   // console.log("forward count clicks ", this.forwardClick, " backward count clicks ", this.backwardClick)
+  //   // if (direction === 'forward' && !this.isForwardClickDisable) {
+  //     this.forwardClick++;
+  //     // if(this.backwardClick > 0) this.backwardClick--;
+  //     if (this.forwardClick >= this.maxClick) {
+  //       this.isForwardClickDisable = true;
+  //       // alert('Forward navigation is now disabled!');
+  //     }
+  //   // }
+
+  //   // if (direction === 'backward' && !this.isBackwardClickDisable) {
+  //     this.backwardClick++;
+  //     // if(this.forwardClick > 0) this.forwardClick--;
+  //     if (this.backwardClick >= this.maxClick) {
+  //       this.isBackwardClickDisable = true;
+  //       // alert('Backward navigation is now disabled!');
+  //     }
+  //   // }
+
+  //   // Prevent further navigation by re-pushing state
+  //   if (this.isForwardClickDisable || this.isBackwardClickDisable) {
+  //     history.pushState(null, '', window.location.href);
+  //   }
+  // }
+
+  getNavigationDirection(): 'forward' | 'backward' {
+    const currentState = history.state;
+    const newState = {
+      direction:
+        currentState?.direction === 'backward' ? 'forward' : 'backward',
+    };
+    history.replaceState(newState, '', window.location.href);
+    return newState.direction as 'forward' | 'backward';
   }
 }

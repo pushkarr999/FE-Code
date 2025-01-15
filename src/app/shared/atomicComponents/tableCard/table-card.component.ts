@@ -29,6 +29,7 @@ import {
   REV_VAL_REPRESENTATION,
   VALUE_TYPE_ENUM,
 } from 'src/app/utilities/constants/constants';
+import { Location } from '@angular/common';
 
 @Component({
   selector: 'app-table-card',
@@ -92,6 +93,7 @@ export class TableCardComponent {
     public router: Router,
     private snackBar: MatSnackBar,
     private dialog: MatDialog,
+    private location: Location,
   ) {
     this.applyAffecteeSubscription = this.commonService
       .getApplyAffectee()
@@ -2869,6 +2871,14 @@ export class TableCardComponent {
         collectionId: this.viewMapSource,
         magic: true,
       },
+      state: {
+        collection:
+          this.element.relation?.source || this.element.dbConfig?.source,
+        tabId: this.element._id,
+        collectionId: this.viewMapSource,
+        magic: true,
+      },
+      skipLocationChange: true,
     });
   }
 

@@ -126,18 +126,30 @@
     <div class="checkboxAndCaption" *ngIf="element.fType == 0">
       <div class="checkbox-container">
         <input
-          [disabled]="!element.canEdit || (magicModeEnabled && !inMagicModal)"
+          [disabled]="
+            !element.canEdit ||
+            (element && element.edit && !element.edit.isEditable) ||
+            (magicModeEnabled && !inMagicModal)
+          "
           class="checkboxInput"
           type="checkbox"
           [id]="element.key"
           (click)="toggleCheckbox(element.key + '')"
           [(ngModel)]="element.fValue"
-          [ngClass]="!element.canEdit || magicModeEnabled ? 'disabled' : ''"
+          [ngClass]="
+            !element.canEdit ||
+            magicModeEnabled ||
+            (element && element.edit && !element.edit.isEditable)
+              ? 'disabled'
+              : ''
+          "
         />
         <label
           [for]="element.key"
           [ngClass]="
-            element.canEdit && (!magicModeEnabled || inMagicModal)
+            element.canEdit ||
+            magicModeEnabled ||
+            (element && element.edit && element.edit.isEditable)
               ? 'checkbox'
               : 'checkboxDisabled disabled'
           "
@@ -161,3 +173,4 @@
     </div>
   </div>
 </div>
+

@@ -49,7 +49,7 @@ import {
   GridHTMLElement,
   GridItemHTMLElement,
 } from 'gridstack';
-import { KeyValue } from '@angular/common';
+import { KeyValue, Location } from '@angular/common';
 import { ActivatedRoute, Router } from '@angular/router';
 import { AddRecourceModalComponent } from '../addResourceModal/add-resource-modal.component';
 import { MatDialog } from '@angular/material/dialog';
@@ -480,6 +480,7 @@ export class TableComponent implements OnChanges, AfterViewInit {
           }
         }
         this.gridInitialized = true;
+
         //Calculate the width for empty space
         if (this.magicModeEnabled && !this.isInsideTableCard) {
           setTimeout(() => {
@@ -970,6 +971,7 @@ export class TableComponent implements OnChanges, AfterViewInit {
   };
 
   ngOnInit() {
+    const navigateData = this.router.getCurrentNavigation();
     this.isListView = this.router.url.includes('list');
     this.selectIcon = {
       key: 'selectIcon' + this.element.key,
@@ -1857,8 +1859,7 @@ export class TableComponent implements OnChanges, AfterViewInit {
 
   callCta(column: FieldInterface, row: any, index: number, event?: Event) {
     if (event != undefined) event.stopPropagation();
-    // return
-    if (!column.access_control || this.element.editMode) return;
+    if (!column.access_control) return;
     const magicModeEnabled = this.commonService.getMagicMode();
 
     if (!magicModeEnabled) {

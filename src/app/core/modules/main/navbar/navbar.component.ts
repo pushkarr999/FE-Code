@@ -161,11 +161,6 @@ export class NavbarComponent {
       .subscribe((element: FieldInterface) => {
         if (element.cta && element?.cta['click']?.type === 1) {
           let currentNavKey = this.commonService.getNavigationKey();
-          console.log(
-            'setting db config ',
-            element.cta['click'].detail?.data?.params?.collection,
-            currentNavKey,
-          );
           let newCollection =
             element.cta['click'].detail?.data?.params?.collection['_id'];
           //this is to set the active collection to widget if we switch from graphical view to detail view from widget kebab
@@ -174,7 +169,6 @@ export class NavbarComponent {
             let objectKeys = Object.keys(policyBody);
             objectKeys.forEach((key: string) => {
               if (policyBody[key]._id == newCollection) {
-                console.log('setting db config ', policyBody[key]);
                 this.commonService.setDbConfig(policyBody[key].dbConfig);
                 this.commonService.setNavigationKey(newCollection);
                 policyBody[key]['1240'].stroke = true;
@@ -206,18 +200,19 @@ export class NavbarComponent {
           //   });
           for (let link in this.policy['body']) {
             let elementLink = this.policy['body'][link][1240];
+            if (elementLink) {
+              if (elementLink.key !== element.key) {
+                elementLink['stroke'] = false;
+              }
 
-            if (elementLink.key !== element.key) {
-              elementLink['stroke'] = false;
-            }
-
-            //if any of the accordion childs is selected
-            if (elementLink.hasOwnProperty('childs')) {
-              for (let child in elementLink['childs']) {
-                if (elementLink['childs'][child][1240].key === element.key) {
-                  elementLink['stroke'] = true;
-                } else {
-                  elementLink['childs'][child]['stroke'] = false;
+              //if any of the accordion childs is selected
+              if (elementLink.hasOwnProperty('childs')) {
+                for (let child in elementLink['childs']) {
+                  if (elementLink['childs'][child][1240].key === element.key) {
+                    elementLink['stroke'] = true;
+                  } else {
+                    elementLink['childs'][child]['stroke'] = false;
+                  }
                 }
               }
             }

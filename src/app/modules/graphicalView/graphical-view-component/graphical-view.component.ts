@@ -598,7 +598,6 @@ export class GraphicalViewComponent implements OnInit, OnDestroy {
       });
       //! ASSUMING WIDGET TYPE 109
       this.widgetFields = fields.filter((obj: any) => obj.fType == 109);
-      console.log('$graphicalRead');
 
       //!THIS SHOULD BE OPTIMIZED LATER
       let canvasChilds = this.getCanvasChilds(
@@ -618,8 +617,6 @@ export class GraphicalViewComponent implements OnInit, OnDestroy {
       if (canvasChildKeys.length == 0) {
         this.widgetCardFields = [];
       }
-      console.log('$graphicalRead');
-
       canvasChildKeys.forEach((widgetCardKey: string) => {
         let widgetViewMapIds = Object.keys(this.widgetsViewMap);
 
@@ -641,8 +638,6 @@ export class GraphicalViewComponent implements OnInit, OnDestroy {
           dashboardsFields.push(field);
         }
       });
-      console.log('$graphicalRead');
-
       makeGridsterPolicy(
         this.dashBoardViewMap.view.header,
         dashboardsFields,
@@ -689,7 +684,6 @@ export class GraphicalViewComponent implements OnInit, OnDestroy {
           widgetInsideFields.push(field);
         }
       });
-      console.log('$graphicalRead ', viewMapIds);
 
       //construct viewMap of widgets according to data
       viewMapIds.forEach((widgetCardId: any, index: number) => {
@@ -704,7 +698,6 @@ export class GraphicalViewComponent implements OnInit, OnDestroy {
         )[0];
 
         this.widgetDataPerId[widgetCardId] = widgetData;
-        console.log('$graphicalRead ', this.isBodyLoading);
 
         makeGridsterPolicy(
           widgetCardViewMap.view.header,

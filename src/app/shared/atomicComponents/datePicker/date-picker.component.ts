@@ -35,6 +35,7 @@ import FieldInterface from 'src/app/utilities/interfaces/field.interface';
 export class DatePickerComponent implements ControlValueAccessor {
   @Input() element!: FieldInterface;
   @Input() magicModeEnabled!: boolean;
+  @Input() expression = false;
   @ViewChild('labelContent') labelContent!: ElementRef;
   tooltipText: any = '';
   @Input() set fValue(value: number | string) {

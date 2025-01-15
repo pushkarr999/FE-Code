@@ -795,7 +795,6 @@ export class DropdownComponent
   writeValue(input: any) {
     this.element.fValue = input;
     this.fvalueCopy = structuredClone(input);
-    console.log('$writeValue ', input);
     //mapping id with name
     if (
       input &&

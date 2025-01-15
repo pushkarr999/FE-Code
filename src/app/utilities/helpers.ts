@@ -1692,8 +1692,12 @@ function parseExpression(tokens: string[]): Expression {
       currentExpr.operator = token;
     } else {
       const comparison = parseComparison(tokens.slice(i));
-      // console.log('current expression ', comparison, currentExpr);
-      i += 2; // Skip the operator and value tokens
+      if (comparison.operator === 'in' || comparison.operator === 'nin') {
+        i += comparison.value.length; // skip value till length of array
+      } else {
+        i += 1; // Skip value if not array
+      }
+      i += 1; // Skip the operator and value tokens
       currentExpr.expression!.push(comparison);
     }
   }
@@ -1702,11 +1706,17 @@ function parseExpression(tokens: string[]): Expression {
 }
 
 function parseComparison(tokens: string[]): Expression {
-  const [field, op, value] = tokens;
-  // console.log('tokens:', tokens, field, op, value);
+  let [field, op, value] = tokens;
+  const operator = convertOperator(op);
+  const booleanOperator = tokens.findIndex((t) => t === 'and' || t === 'or');
+  if (operator === 'in' || operator === 'nin') {
+    value =
+      '[' + tokens.slice(tokens.indexOf(operator) + 1, booleanOperator) + ']';
+  }
+  console.log('Convert operator in helper tokens:', tokens, field, op, value);
   return {
     field,
-    operator: convertOperator(op),
+    operator: operator,
     value: convertValue(value),
   };
 }
@@ -1746,7 +1756,10 @@ function convertValue(value: any): any {
   ) {
     return value.slice(1, -1);
   }
-  // if (!isNaN(Number(value))) return Number(value);
+
+  if (value.startsWith('[') && value.endsWith(']')) {
+    return JSON.parse(value.replace(/'/g, '"'));
+  }
 
   return value;
 }
@@ -1764,6 +1777,11 @@ function simplifyExpression(expr: Expression): Expression {
   return expr;
 }
 export function jsonToInfix(json: any) {
+  function convertToEpoch(value: string) {
+    const [day, month, year] = value.split('/').map(Number);
+    const newDate = new Date(year, month - 1, day);
+    return Math.floor(newDate.getTime() / 1000);
+  }
   function buildInfix(expression: any) {
     // console.log('buildInfix', expression);
 
@@ -1785,8 +1803,16 @@ export function jsonToInfix(json: any) {
       // Base case: single condition
       return `${expression.field} ${expression.operator} ${
         typeof expression.value === 'string'
-          ? `'${expression.value}'`
-          : expression.value
+          ? [
+              REV_TYPE_ENUM['DATETIME'],
+              REV_TYPE_ENUM['DATE'],
+              REV_TYPE_ENUM['TIME'],
+            ].includes(expression.fType)
+            ? convertToEpoch(expression.value)
+            : `'${expression.value}'`
+          : Array.isArray(expression.value)
+            ? `[${expression.value.map((v: any) => `'${v}'`).join(', ')}]`
+            : expression.value
       }`;
     } else if (expression.operator) {
       // Recursive case: handle nested expressions
@@ -3614,6 +3640,40 @@ export function applyAffectedv2(
   }
 }
 
+function applyEditableAndVisibleToChild(field: FieldInterface) {
+  if (field.childs) {
+    for (let ch in field.childs) {
+      console.log(
+        'Helper function applyEditableAndVisibleToChild ',
+        ch,
+        ' field',
+        field,
+        ' editt ',
+        field.edit,
+        ' visible ',
+        field.visible,
+      );
+      if (field.childs[ch].edit) {
+        field.childs[ch].edit!.isEditable = field.edit!.isEditable;
+        field.childs[ch].canEdit = field.edit!.isEditable;
+        if (field.childs[ch]['1240']) {
+          field.childs[ch]['1240'].canEdit = field.edit!.isEditable;
+        }
+      }
+      if (field.childs[ch].visible) {
+        field.childs[ch].visible.isVisible = field.visible.isVisible;
+      }
+      if (!!field.childs[ch].childs) {
+        console.log(
+          'Helper function applyEditableAndVisibleToChild have childs ',
+          field.childs[ch],
+        );
+        applyEditableAndVisibleToChild(field.childs[ch] as FieldInterface);
+      }
+    }
+  }
+}
+
 export function findMatchingFields(
   policy: { [key: string]: FieldInterface },
   keys: string[],
@@ -3719,13 +3779,3 @@ export function extractParams(urlString: string): {
     collection: params['collection'] || '',
   };
 }
-
-// export function applyEditableAndVisibleToChild(field: FieldInterface){
-//   if(field.childs){
-//     for(let ch in field.childs){
-//       if(field.childs[ch] && field.childs[ch].edit) {field.childs[ch].edit?.isEditable = field.edit?.isEditable}
-//       if(field.childs[ch].visible) field.childs[ch].visible.isVisible = field.visible.isVisible
-//       if(!!field.childs[ch].childs) applyEditableAndVisibleToChild(field.childs[ch].childs)
-//     }
-//   }
-// }
