@@ -1,4 +1,4 @@
-import FieldInterface from 'src/app/utilities/interfaces/field.interface';
+  import FieldInterface from 'src/app/utilities/interfaces/field.interface';
 import {
   AfterViewInit,
   Component,
