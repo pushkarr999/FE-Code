@@ -1329,7 +1329,8 @@ export class ContainerComponent {
       data: {
         id:
           (inputId == '5' && dropId! == 'compenents') ||
-          (inputId == '16' && dropId! == 'compenents')
+          (inputId == '16' && dropId! == 'compenents')||
+          inputId == '6' || inputId == '8' 
             ? inputId
             : null,
         item: item,

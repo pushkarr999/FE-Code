@@ -38,7 +38,8 @@ export class PopupComponent implements OnInit, AfterViewInit {
   inMagicModal: boolean = this.elementData.inMagicModal;
   inputValue = this.elementData.theme;
   currentInputValue = structuredClone(this.inputValue);
-  title = this.elementData.key;
+  // title = this.elementData?.selectedElement?.name && this.elementData.key=="Change theme"?this.elementData?.selectedElement?.name + ' Theme':this.elementData?.selectedElement?.name?this.elementData?.selectedElement?.name:this.elementData?.key
+  title:string=''
   buttonLabel = this.elementData.buttonLabel;
   buttonIcon = this.elementData.buttonIcon;
   @ViewChild('popupContainer') popupContainer!: ElementRef;
@@ -409,18 +410,22 @@ export class PopupComponent implements OnInit, AfterViewInit {
   ngOnInit(): void {
     this.magicModeEnabled = this.commonService.getMagicMode();
     console.log('$popupComponent ', this.elementData, this.inMagicModal);
+   
   }
   ngAfterViewInit(): void {
     setTimeout(() => {
+      console.log("title of elementdata",this.title,this.elementData,structuredClone(this.headerPolicy));
       const screenWidth = this.popupContainer?.nativeElement?.offsetWidth;
       const screenHeight =
-        this.popupContainer?.nativeElement?.offsetHeight - 80;
+      this.popupContainer?.nativeElement?.offsetHeight - 80;
       const columnWidth = screenWidth / this.noOfColumns;
       const noOfRows = screenHeight / this.fixedRowHeight;
-
+      
       this.setHeaderOptions(columnWidth);
       this.setBodyOptions(noOfRows, columnWidth);
       this.headerPolicy = structuredClone(this.headerPolicy);
+      this.headerPolicy['name']=this.elementData.title;
+      this.headerPolicyUC['name']=this.elementData.title;
       this.bodyPolicy = structuredClone(this.bodyPolicy);
       this.footerPolicy = structuredClone(this.footerPolicy);
     }, 20);

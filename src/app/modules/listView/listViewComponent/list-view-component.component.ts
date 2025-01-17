@@ -464,10 +464,10 @@ export class ListViewComponent implements OnInit {
         if (typeof element['isMagicEnabled'] == 'boolean')
           this.isMagicModeEnabled = element['isMagicEnabled'];
         //If groupby is applied and user navigates to magic mode then open normal list view
-        if (this.sfgData.sfg_type === 'group') {
+        // if (this.sfgData.sfg_type === 'group') {
           this.commonService.setTableDataLoader(true);
           this.getViewMap(true);
-        }
+        // }
       });
 
     // this.groupByPaginationSubscription = this.commonService

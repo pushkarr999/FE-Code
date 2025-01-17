@@ -2826,7 +2826,7 @@ export function fixLayoutWithScreenSize(
       maxHeight[element.layout.x] = maxHeight[element.layout.x] + totalRows;
 
       currentY[element.layout.x] = currentY[element.layout.x] + totalRows;
-    } else if (rowConfig.ignoreElement) {
+    } else if (rowConfig?.ignoreElement) {
       //if ignoreElement then directly use original layouts
       let childRows = element.layout.rows;
 

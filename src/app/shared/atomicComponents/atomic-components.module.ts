@@ -80,6 +80,7 @@ import { ChangeOrgModalComponent } from './change-org-modal/change-org-modal.com
 import { AuthModule } from 'src/app/core/modules/auth/auth.module';
 import { ChooseOrgUcComponent } from './choose-org-uc/choose-org-uc.component';
 import { OrgCardsComponent } from './org-cards/org-cards.component';
+import { RoleTableComponent } from './role-table/role-table.component';
 // import { ChooseOrgComponent } from 'src/app/core/modules/auth/choose-org/choose-org.component';
 // import { NewFieldModalComponent } from './new-field-modal/new-field-modal.component';
 // import { NgxDaterangepickerMd } from 'ngx-daterangepicker-material';
@@ -150,6 +151,7 @@ import { OrgCardsComponent } from './org-cards/org-cards.component';
     ChangeOrgModalComponent,
     ChooseOrgUcComponent,
     OrgCardsComponent,
+    RoleTableComponent,
     // NewFieldModalComponent,
     // ChooseOrgComponent
     // NewFieldModalComponent,

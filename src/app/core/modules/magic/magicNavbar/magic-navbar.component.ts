@@ -966,8 +966,9 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
         });
         const typeData = [result.result.data.listTable[0]];
 
-        if (this.resourceId == undefined) {
+        if (this.resourceId == undefined && this.router.url.includes('/detail?')) {
           typeData.unshift({ _id: '00000000' });
+          console.log("SETTING TRIGGER");
           this.commonService.setTriggerGetViewMap(typeData);
         }
       },
@@ -1074,6 +1075,7 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
           this.viewMapTabProperties.forEach((field) => {
             if (element['data'][field.key + ''])
               field.fValue = element['data'][field.key + ''];
+            
           });
         }
       });
@@ -1203,11 +1205,16 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
 
         //extra API call here
         else {
-          this.commonService.setTriggerGetViewMap([
-            {
-              _id: '00000000',
-            },
-          ]);
+          if(
+            !this.router.url.includes('navbar?') &&
+            !this.router.url.includes('list?')){
+
+              this.commonService.setTriggerGetViewMap([
+                {
+                  _id: '00000000',
+                },
+              ]);
+            }
         }
       });
 
@@ -1276,6 +1283,7 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
         this.viewMapTabProperties.forEach((field) => {
           if (field.key == 'name') {
             field.fValue = completeViewMap.name;
+            console.log("Logging the elements of viewmaptabproperties",field,completeViewMap.name)
           }
           // else if (field.key == 'type') {
           // // field.fValue = completeViewMap[field.key as string];
@@ -1399,7 +1407,8 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
 
     this.disbaleFieldsBasedonUrl(this.router.url);
 
-    this.getRoles();
+    //! Commenting it because we have hide access.view and access.control for now.
+    // this.getRoles();
 
     this.ctaListenerSubscription = this.commonService
       .getSelectListener()
@@ -2227,6 +2236,7 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
       width: '28rem', // 35rem
       data: {
         key: 'Delete Field View',
+        title:`Delete Fieldview`,
         theme: {
           color: 'red',
           height: '2rem',
@@ -2399,6 +2409,7 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
       width: '28rem', // 35rem
       data: {
         key: 'Delete Field',
+        title:`Delete Field`,
         theme: {
           color: 'red',
           height: '2rem',
@@ -2685,6 +2696,8 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
     return item.key;
   }
   openAdvanceProperties(activeTab: number) {
+    console.log("Data in advanced properties", this.selectedElement);
+    
     const openMagicModal = this.dialog.open(MagicModalComponent, {
       height: '75vh',
       width: '75vw',
@@ -2696,12 +2709,14 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
   }
   openAdvanceViewMapProperties(activeTab: number) {
     const viewMapId = this.commonService.getViewDetails().viewMapId;
+    console.log("Data in advance properties", viewMapId,this.completeViewMap.name)
     const openMagicModal = this.dialog.open(MagicModalComponent, {
       height: '75vh',
       width: '75vw',
       data: {
         currentTab: activeTab,
-        field: { _id: viewMapId },
+        field: { _id: viewMapId, name:this.completeViewMap.name },
+        
       },
     });
   }
@@ -2816,8 +2831,8 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
         field.canEdit = false;
       }
       if (
-        field.visibleType &&
-        !field.visibleType?.includes(this.selectedElement.fType as number)
+        (field.visibleType &&
+        !field.visibleType?.includes(this.selectedElement.fType as number)) || (field.key === 'visible.isVisible' && (this.selectedElement.key === '_id' || this.selectedElement.key === 'name')) || (field.key === 'access.view' || field.key === 'access.control')
       ) {
         field.hidden = true;
       } else {

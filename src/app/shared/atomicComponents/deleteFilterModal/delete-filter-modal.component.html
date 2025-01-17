@@ -4,8 +4,8 @@
       {{ data.key != "archiveAction" ? "Delete " : "Archive " }}
       {{
         data.key == "archiveAction" || data.key == "removeAction"
-          ? "Record"
-          : "Search"
+          ? collection
+          : "Save Search"
       }}
     </p>
     <p *ngIf="removeRelation">Remove Selected Relation?</p>

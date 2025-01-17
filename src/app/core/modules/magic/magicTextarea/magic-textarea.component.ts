@@ -45,10 +45,11 @@ export class MagicTextareaComponent implements OnInit, OnDestroy {
   }
   openValOptions(valOptions: any) {
     let action = 'edit';
+    
     this.dialog.open(ValOptionsComponent, {
       height: '41.32rem',
       width: '20rem',
-      data: { action, valOptions },
+      data: { action, valOptions, title: this.selectedElement.name},
     });
   }
   ngOnDestroy(): void {
@@ -69,6 +70,7 @@ export class MagicTextareaComponent implements OnInit, OnDestroy {
 
   ngOnInit(): void {
     this.selectedElement = structuredClone(this.selectedElement);
+    console.log("Selected element in magic textarea", this.selectedElement)
     // this.selectedValRepresentation = this.selectedElement[1240].valRepresentation ? this.selectedElement[1240].valRepresentation :
     if (
       this.selectedElement[1240]?.valRepresentation ||
@@ -381,6 +383,7 @@ export class MagicTextareaComponent implements OnInit, OnDestroy {
         width: '35rem', // 35rem
         data: {
           buttonLabel: 'Save',
+          title:`${this.selectedElement.name} Theme`,
           buttonIcon: 'magicSave',
           key: this.element.name,
           theme: theme,
@@ -400,6 +403,7 @@ export class MagicTextareaComponent implements OnInit, OnDestroy {
             right: '1.5rem',
           },
           modalPolicy: this.codeModalPolicy,
+          selectedElement:this.selectedElement
           // toBeUpdated: this.selectedElement['1240.theme'],
         },
       });

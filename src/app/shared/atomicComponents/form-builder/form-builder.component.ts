@@ -239,7 +239,7 @@ export class FormBuilderComponent implements OnInit, OnChanges {
 
   isNumeric(str: string) {
     // Regular expression to check if the string contains only digits
-    const regex = /^\d+$/;
+    const regex = /^[+-]?\d+$/;
     return regex.test(str);
   }
   isFloat(str: string) {
@@ -519,8 +519,12 @@ export class FormBuilderComponent implements OnInit, OnChanges {
         }),
       )
       .subscribe((elementKey: GridTypeInterface) => {
-        const preSelectedElement = this.commonService.getSelectedElementKey();
 
+        setTimeout(() => {
+          console.log("WAAKKKKKEEE UPPPP",this.commonService.getSelectedElementKey());
+        }, 2000);
+        
+        const preSelectedElement = this.commonService.getSelectedElementKey();
         if (
           this.magicModeEnabled &&
           elementKey.grid == GRID_TYPES[1] &&
@@ -1078,7 +1082,7 @@ export class FormBuilderComponent implements OnInit, OnChanges {
             if (dropId == 'components') {
               data = NEW_COMPONENT_DATA[id];
               data[0].dbConfig.source = this.collection;
-              if (this.viewMapType !== undefined) {
+              if (this.viewMapType !== undefined && this.viewMapType != '') {
                 data[0]['typeId'] = [this.viewMapType];
               } else {
                 data[0]['typeId'] = ['00000000'];
@@ -1091,7 +1095,7 @@ export class FormBuilderComponent implements OnInit, OnChanges {
               if (id != '15') {
                 data = NEW_FIELDS_DATA[id];
                 data[0].dbConfig.source = this.collection;
-                if (this.viewMapType !== undefined) {
+                if (this.viewMapType !== undefined && this.viewMapType != '') {
                   data[0]['typeId'] = [this.viewMapType];
                 } else {
                   data[0]['typeId'] = ['00000000'];
@@ -1671,11 +1675,11 @@ export class FormBuilderComponent implements OnInit, OnChanges {
     //removing turquoise borders
     let formElement = document.getElementById(this.element.key + 'form');
     this.renderer.removeStyle(formElement, 'border');
-
+    console.log("valoptions element",this.selectedElement, fields); 
     const dialogRef = this.dialog.open(ValOptionsComponent, {
       height: '41.34rem',
       width: '20rem',
-      data: { action, valueType: fields.valueType },
+      data: { action, valueType: fields.valueType, title:fields?.name },
     });
 
     dialogRef.afterClosed().subscribe((result) => {
@@ -2193,6 +2197,12 @@ export class FormBuilderComponent implements OnInit, OnChanges {
           let floatingWindow = structuredClone(newField);
           floatingWindow['fieldviews_id'] = fieldView._id;
           // window.dispatchEvent(new Event('resize'));
+
+          this.commonService.setSelectedElement({
+            key: id,
+            grid: GRID_TYPES[1],
+            gridKey: this.gridKey,
+          });
 
           this.commonService.handleSelect({
             field: floatingWindow,

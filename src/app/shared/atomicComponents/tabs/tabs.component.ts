@@ -142,6 +142,10 @@ export class TabsComponent implements AfterViewInit {
   }
 
   ngOnInit() {
+
+    if(this.element.childs == undefined || this.element.childs == null){
+      this.element.childs = {}
+    }
     //set Tab Index or get if re-init
     this.activatedRouteSubscription = this.activatedRoute.queryParams.subscribe(
       (params) => {
@@ -827,7 +831,7 @@ export class TabsComponent implements AfterViewInit {
   }
   lastTab() {
     console.log('Elements in last tab ', this.element);
-    const childObject = this.element['childs'];
+    const childObject = this.element['childs'] || {};
     const childObjArray = Object.keys(childObject).sort((a, b) => {
       const valueA = this.element.childs[a][1240].layout.x;
       const valueB = this.element.childs[b][1240].layout.x;
@@ -1122,8 +1126,8 @@ export class TabsComponent implements AfterViewInit {
     };
 
     if (this.viewMapType !== undefined) {
-      apiData.data[0]['typeId'] = [this.viewMapType, '00000000'];
-      apiData.data[1]['typeId'] = [this.viewMapType, '00000000'];
+      apiData.data[0]['typeId'] = [this.viewMapType];
+      apiData.data[1]['typeId'] = [this.viewMapType];
     } else {
       apiData.data[0]['typeId'] = ['00000000'];
       apiData.data[1]['typeId'] = ['00000000'];

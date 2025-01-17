@@ -144,7 +144,7 @@ th.mat-header-cell mat-checkbox {
 }
 
 .name-column {
-  width: 90%; /* Second column occupies the remaining 80% width */
+  width: 70%; /* Second column occupies the remaining 80% width */
   text-align: left; /* Align cell text to the left */
 }
 
@@ -213,8 +213,8 @@ th.mat-header-cell mat-checkbox {
   height: auto;
   aspect-ratio: 1;
   border-radius: 50%;
-  background:
-    radial-gradient(farthest-side, #326ee9 94%, #0000) top/4px 4px no-repeat,
+  background: radial-gradient(farthest-side, #326ee9 94%, #0000) top/4px 4px
+      no-repeat,
     conic-gradient(#0000 30%, #326ee9);
   -webkit-mask: radial-gradient(farthest-side, #0000 calc(100% - 4px), #000 0);
   animation: l13 1s infinite linear;
@@ -260,7 +260,7 @@ th.mat-header-cell mat-checkbox {
 }
 
 .installStatusChip {
-  width: 88px;
+  width: 100px;
   height: 20px;
   // padding: 3px 0px 3px 0px;
   gap: 10px;
@@ -283,4 +283,15 @@ th.mat-header-cell mat-checkbox {
     border-radius: 50%;
     background-color: red;
   }
+  .installStatusText {
+    line-height: 20px;
+    color: #6c757d;
+    white-space: nowrap;
+  }
+}
+.installStatusColumn {
+  display: flex;
+  align-items: center;
+  // justify-content: center;
+  height: 32px;
 }

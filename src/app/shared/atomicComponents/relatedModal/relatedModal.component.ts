@@ -123,11 +123,11 @@ export class RelatedModalComponent implements OnInit, AfterViewInit {
     //setting modal title
     this.currentTitle =
       this.butId == '6'
-        ? 'One to Many'
+        ? 'One to Many Field'
         : this.butId == '7'
-          ? 'Many to one'
+          ? 'Many to One Field'
           : this.butId == '8'
-            ? 'Many to Many'
+            ? 'Many to Many Field'
             : this.butId == '9'
               ? 'Related Field'
               : 'Related Field';

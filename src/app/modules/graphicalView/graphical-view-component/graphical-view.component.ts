@@ -82,7 +82,24 @@ export class GraphicalViewComponent implements OnInit, OnDestroy {
     float: true,
     minRow: 1,
     maxRow: 1000,
-    acceptWidgets: true,
+    acceptWidgets: false,
+    draggable: {
+      handle: '.drag',
+      scroll: true,
+    },
+  };
+  gridHeaderOptions = {
+    animate: true,
+    handle: '.drag',
+    disableDrag: true,
+    disableResize: true,
+    staicGrid: false,
+    cellHeight: 16,
+    margin: 0,
+    float: true,
+    minRow: 1,
+    maxRow: 1000,
+    acceptWidgets: false,
     draggable: {
       handle: '.drag',
       scroll: true,

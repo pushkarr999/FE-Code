@@ -377,6 +377,7 @@ export class DetailViewComponent implements OnInit, OnDestroy {
     // this.resourceId = this.route.url.split('/').at(-1) as string;
     this.activatedRouteSubscription = this.activatedRoute.queryParams.subscribe(
       (params) => {
+        
         this.commonService.resetGlobalFormValue();
         clearTimeout(this.timeOutId);
         if (params['resourceType'] != undefined) {
@@ -387,15 +388,18 @@ export class DetailViewComponent implements OnInit, OnDestroy {
             this.socketService.leaveRoom(
               this.collection + this.resourceId,
               this.socketConnected,
-            );
-          }
-          this.resourceId = params['resourceId'];
+              );
+            }
+            this.resourceId = params['resourceId'];
+            
+            this.commonService.setResourceID(this.resourceId);
+          } else if (params['magic'] != 'true') {
+            const url = this.route.url.replace('detail', 'list');
+            console.log("THESE ARE THE PARAMS",params, url);
 
-          this.commonService.setResourceID(this.resourceId);
-        } else if (params['magic'] != 'true') {
-          const url = this.route.url.replace('detail', 'list');
-          this.route.navigateByUrl(url);
-        }
+            this.route.navigateByUrl(url);
+            
+          }
 
         if (params['collection'] != undefined) {
           this.collection = params['collection'];

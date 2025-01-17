@@ -17,7 +17,7 @@ import { MAT_DIALOG_DATA, MatDialogRef } from '@angular/material/dialog';
 // } from 'angular-gridster2';
 // import { BackendService } from 'src/app/core/commonServices/backend.service';
 // import { CommonService } from 'src/app/core/commonServices/common.service';
-import { VAL_REPRESENTATION } from 'src/app/utilities/constants/constants';
+import { TYPE_ENUM_ICON, VAL_REPRESENTATION } from 'src/app/utilities/constants/constants';
 import { isNotPresent, showAPIStatus } from 'src/app/utilities/helpers';
 import FieldInterface from 'src/app/utilities/interfaces/field.interface';
 
@@ -47,6 +47,7 @@ import { ActivatedRoute } from '@angular/router';
 export class NewFieldModalComponent implements OnInit, AfterViewInit {
   elementData: any = {};
   isLoading: boolean = false;
+  title:string='Create New Field'
   constructor(
     // @Inject(MAT_DIALOG_DATA) public elementData: any,wwe
     public dialogRef: MatDialogRef<NewFieldModalComponent>,
@@ -147,16 +148,19 @@ export class NewFieldModalComponent implements OnInit, AfterViewInit {
       this.dataTypeField['valueOptions'] = this.selectValueOptions;
     } else if (this.buttonId == '16') {
       this.dataTypeField['valueOptions'] = this.multiSelectValueOptions;
-    }
-    console.log(
-      'elementData.buttonId',
-      this.elementData.buttonId,
-      this.buttonId,
-      this.data,
-      this.dataTypeField,
-    );
+    }setTimeout(()=>{
+   },0)
   }
-  ngAfterViewInit(): void {}
+  ngAfterViewInit(): void {
+    console.log(
+      'elementData.buttonId',this.data?.item?.data?.[0].fType,
+      structuredClone(this.data), 
+   
+    );
+    if(this.data && this.data.item && this.data.item.data && this.data.item.data[0]){
+      this.title=TYPE_ENUM_ICON[this.data.item.data[0].fType]
+    }
+  }
 
   @HostListener('window:keyup.Enter', ['$event'])
   onDialogClick(event: KeyboardEvent): void {

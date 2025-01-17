@@ -166,8 +166,10 @@ export class SocketService {
   }
   leaveRoom = (roomId: string, socket: Socket) => {
     // console.log('$socket, leave room', roomId, socket);
-    socket.emit('leaveRoom', roomId);
-    socket.off('commonServiceEmitter');
+    if(socket){
+      socket.emit('leaveRoom', roomId);
+      socket.off('commonServiceEmitter');
+    }
     // this.socket.disconnect()
   };
 

@@ -225,7 +225,6 @@ export class MainComponent {
 
           //resetting breadcrumb and also checking for accordion parent then adding
           if (element.fType == 12) {
-            console.log('setbready', url, this.commonService.poppedItem);
 
             if (
               (this.commonService.poppedItem.length != 0 &&
@@ -338,12 +337,15 @@ export class MainComponent {
 
     this.activatedRouteSubscription = this.route.queryParams.subscribe(
       (params) => {
+        console.log("THESE ARE THE PARAMS",params);
+        
         if (
           params &&
           Object.keys(params).length != 0 &&
           params['magic'] == undefined &&
           this.magicModeEnabled
         ) {
+          console.log("THESE ARE THE PARAMS",params);
           this.router.navigate([], { queryParams: { ...params, magic: true } });
         }
       },
@@ -1291,6 +1293,7 @@ export class MainComponent {
       width: '35rem', // 35rem
       data: {
         key: 'edit theme',
+        title:`${this.codeModalPolicy['00000123']['1240'].name}`,
         theme: {
           color: 'red',
           height: '2rem',
@@ -1325,6 +1328,7 @@ export class MainComponent {
       width: '35rem', // 35rem
       data: {
         key: 'edit theme',
+        title:`${this.alertModalPolicy['00000123']['1240'].name}`,
         theme: {
           color: 'red',
           height: '2rem',
@@ -1390,6 +1394,7 @@ export class MainComponent {
       };
 
       // this.location.go('magic' + this.router.url);
+      this.commonService.setMagicModeToggle(passObject);
 
       this.router.navigate([], {
         relativeTo: this.route,
@@ -1403,11 +1408,11 @@ export class MainComponent {
         // do not trigger navigation
       });
 
-      this.commonService.setMagicModeToggle(passObject);
     }
   }
 
   closeMagicMode() {
+    
     if (this.magicModeEnabled) {
       // Parse the current URL into an UrlTree object
       let urlTree = this.router.parseUrl(this.router.url);
@@ -1436,6 +1441,8 @@ export class MainComponent {
           delete urlTree.queryParams['magic'];
         }
 
+        console.log("urlTree.toString()",urlTree.toString());
+        
         // Update the URL and reload the page
         this.router
           .navigateByUrl(urlTree.toString(), {
@@ -1447,11 +1454,42 @@ export class MainComponent {
 
             // Listen for 'popstate' events to prevent navigation
             window.addEventListener('popstate', this.disableNavigation);
-            window.history.go(-1);
+            // window.history.go(-1);
+            
+            this.getViewMap('');
           });
       } else {
+        console.log("INSIDE ELSE");
+        
         // If 'navbar' is not in the URL, proceed with the existing logic
-        this.router
+        if(this.router.url.includes('/detail?') && !this.router.url.includes('resourceId')){
+          urlTree.root.children['primary'].segments.forEach((segment) => {
+            if (segment.path === 'detail') {
+              segment.path = 'list';
+            }
+          });
+  
+          // Remove the 'magic=true' query parameter
+          if (urlTree.queryParams['magic'] === 'true') {
+            delete urlTree.queryParams['magic'];
+          }
+  
+          // Update the URL and reload the page
+          this.router
+            .navigateByUrl(urlTree.toString(), {
+              skipLocationChange: false,
+            })
+            .then(() => {
+              history.pushState(null, '', window.location.href);
+              history.pushState(null, '', window.location.href);
+  
+              // Listen for 'popstate' events to prevent navigation
+              window.addEventListener('popstate', this.disableNavigation);
+              window.history.go(-1);
+            });
+        }
+        else{
+          this.router
           .navigate([], {
             relativeTo: this.route,
             queryParams: {
@@ -1472,6 +1510,8 @@ export class MainComponent {
             window.addEventListener('popstate', this.disableNavigation);
             window.history.go(-1);
           });
+        }        
+
       }
 
       // Dispatch a resize event

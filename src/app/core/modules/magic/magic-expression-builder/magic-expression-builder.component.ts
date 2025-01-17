@@ -198,7 +198,8 @@ export class MagicExpressionBuilderComponent implements OnInit {
   }
   ngOnInit(): void {
     // this.expressionBuilderArray = transformExpression(this.expression);
-
+    console.log("Expression builder element", this.elementData.element);
+    
     this.activatedRouteSubscription = this.activatedRoute.queryParams.subscribe(
       (params) => {
         if (params['collection'] != undefined) {

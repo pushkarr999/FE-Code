@@ -178,6 +178,10 @@ export class MagicModalComponent {
 
   ngOnInit() {
     if (this.data) {
+      console.log("data for advanced properties", this.data);
+      if(this.data && this.data.field && this.data.field.name){
+        this.modalTitle = this.data.field.name;
+      }
       // this.resourceId = this.data.field._id;
       this.resourceId =
         this.data.currentTab === this.MAGIC_TAB['FIELDVIEWS']
@@ -412,7 +416,10 @@ export class MagicModalComponent {
       3: 'Fieldview',
       4: 'Field',
     };
-    this.modalTitle = tabAndTitleMapping[this.data.currentTab];
+    if(!this.modalTitle){
+      // this.modalTitle = tabAndTitleMapping[this.data.currentTab];
+
+    }
     const modalFields = this.commonService.getNavbarFields();
 
     const collection = tabandModalMapping[this.data.currentTab];

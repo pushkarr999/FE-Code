@@ -161,6 +161,7 @@ export class UiBuilderComponent {
 
   //true if tab is dragged
   isTabDragged: boolean = false;
+  tabAlreadyExists: boolean = false;
   //element of ui-builder
   uiBuilderGrid: any;
 
@@ -353,7 +354,7 @@ export class UiBuilderComponent {
     this.widgetDragStopSubscription = this.commonService
       .getWidgetDragStop()
       .subscribe((obj: any) => {
-        console.log('DRAG START OF COLLECTION stopped drag');
+        console.log('DRAG START OF COLLECTION stopped drag',obj);
         // this.modelWidgetDropped = false;
         this.dialogFieldDropped = true;
         if (this.grid && this.grid.el)
@@ -366,6 +367,36 @@ export class UiBuilderComponent {
             this.dynamicallyAddedStyle = null; // Reset reference
           }
         let element: any;
+        let contentElement = obj.element?.querySelector(
+          '.grid-stack-content',
+        );
+        let id: string = contentElement ? contentElement.id : '';
+        let dropId = obj.element?.id || '';
+        
+        if (id == '1' && dropId == 'components' && (this.gridKey == 'body' || this.gridKey == 'genericBody')) {
+          console.log('Add This Tab');
+          if(this.uiBuilderGrid){
+            //check if the dragstop event was fired within current ui-builder
+            const rect = this.uiBuilderGrid.getBoundingClientRect();
+            // Get the event's screen position
+            const screenX = obj.event.screenX;
+            const screenY = obj.event.screenY;
+  
+            // Convert the screen coordinates to the coordinates relative to the document
+            const pageX = obj.event.pageX;
+            const pageY = obj.event.pageY;
+  
+            // Check if the event coordinates are within the bounds of the element
+            const isInside = pageX >= rect.left && pageX <= rect.right &&
+                            pageY >= rect.top && pageY <= rect.bottom;
+            
+            if(isInside){
+              this.renderer.removeStyle(this.uiBuilderGrid, 'border');              
+              this.addTab(id, dropId);
+            }
+          }
+
+        }
         if (
           this.id == 'filters' ||
           this.id == 'groupBy' ||
@@ -480,14 +511,23 @@ export class UiBuilderComponent {
 
             if (checkTabExists) {
               this.grid.opts.acceptWidgets = false;
-            } else {
               this.isTabDragged = true;
+              this.tabAlreadyExists = true;
               this.uiBuilderGrid = document.getElementById(
                 this.element && this.element.key
                   ? this.element.key
                   : this.viewMapId,
               );
-              newClassStyles = ALLOWED_PLACEHOLDER;
+            } else {
+              this.isTabDragged = true;
+              this.tabAlreadyExists = false;
+              this.grid.opts.acceptWidgets = false;
+              this.uiBuilderGrid = document.getElementById(
+                this.element && this.element.key
+                  ? this.element.key
+                  : this.viewMapId,
+              );
+              // newClassStyles = ALLOWED_PLACEHOLDER;
             }
           } else {
             newClassStyles = ALLOWED_PLACEHOLDER;
@@ -752,6 +792,7 @@ export class UiBuilderComponent {
           if (this.magicModeEnabled && !this.inMagicModal) {
             this.gridstackEventListeners();
           } else {
+            // this.initializeGridStack()
             this.gridstackBlockEventListeners();
           }
         }
@@ -1286,10 +1327,7 @@ export class UiBuilderComponent {
             view == 'detail'
           ) {
             //Add Widget
-            if (id == '1' && dropId == 'components') {
-              console.log('Add This Tab');
-              this.addTab(id, dropId);
-            } else if (id == '6' && dropId == 'newFields') {
+            if (id == '6' && dropId == 'newFields') {
               console.log('Add This Table');
               this.addTable(id, dropId, newWidget);
             }
@@ -1861,6 +1899,7 @@ export class UiBuilderComponent {
     let fieldViewData: any = [];
     //Only proceed if all 3 fields are created
     if (apiResult.length == 3) {
+      let layout = this.calculateLayoutForTab()
       apiResult.forEach((data: any) => {
         if (data.data) {
           //this is a tab
@@ -1868,12 +1907,7 @@ export class UiBuilderComponent {
             let viewObject = {
               '1240': {
                 elementType: 3,
-                layout: {
-                  x: 0,
-                  y: 0,
-                  rows: 20,
-                  cols: 12,
-                },
+                layout: layout,
                 theme: {
                   'font-weight': '400',
                   color: '#5B6885',
@@ -2622,12 +2656,16 @@ export class UiBuilderComponent {
   onMouseOver(event: MouseEvent, target: HTMLElement) {
     this.onMouseOverToggle = true;
     if (
-      this.isTabDragged &&
+      this.isTabDragged && !this.tabAlreadyExists && 
       this.uiBuilderGrid &&
       (this.gridKey == 'genericBody' || this.gridKey == 'body')
     ) {
       this.renderer.setStyle(this.uiBuilderGrid, 'border', '1px solid #30D5C8');
-    }
+    } else if(this.isTabDragged && this.tabAlreadyExists && 
+      this.uiBuilderGrid &&
+      (this.gridKey == 'genericBody' || this.gridKey == 'body')){
+        this.renderer.setStyle(this.uiBuilderGrid, 'border', '1px solid red');
+      }
   }
 
   onMouseLeave(event: MouseEvent, target: HTMLElement) {
@@ -3593,5 +3631,38 @@ export class UiBuilderComponent {
   //emit event
   onButtonClick(event: Event) {
     this.eventEmitter.emit(event);
+  }
+
+  //calculates layout for tab according to existing policy
+  calculateLayoutForTab(){
+    if(this.gridsterPolicy){
+      let keys = Object.keys(this.gridsterPolicy);
+      if(keys.length > 0){
+        let totalY = 0;
+        for(let key of keys){
+          totalY += this.gridsterPolicy[key]['1240']?.layout.y;
+        }
+        return {
+          x:0,
+          y:totalY + 1,
+          rows:20,
+          cols:12
+        }
+      }else{
+        return {
+          x:0,
+          y:0,
+          rows:20,
+          cols:12
+        }
+      }
+    }else{
+      return {
+        x:0,
+        y:0,
+        rows:20,
+        cols:12
+      }
+    }
   }
 }

@@ -104,13 +104,14 @@ export class TextareaComponent implements ControlValueAccessor {
     return (this.element.edit && !this.element.edit.isEditable) as boolean;
   }
   openCodeEditor() {
-    console.log('$openCodeEditor');
+    console.log('$openCodeEditor',this.element);
     if (this.magicModeEnabled && !this.inMagicModal) {
       this.dialogRef = this.dialog.open(PopupComponent, {
-        height: '55rem', // 55rem
-        width: '35rem', // 35rem
+        height: '75vh', // 55rem
+        width: '75vw', // 35rem
         data: {
           buttonLabel: 'Save',
+          title:`${this.element?.name} Code Editor`,
           buttonIcon: 'save',
           key: this.element.name,
           aceType: 'javascript',
@@ -143,6 +144,7 @@ export class TextareaComponent implements ControlValueAccessor {
         data: {
           buttonLabel: 'Save',
           buttonIcon: 'save',
+          title:`${this.element?.name} Code Editor`,
           key: this.element.name,
           aceType: 'javascript',
           // theme: '{xyz:abcd}',
@@ -181,6 +183,7 @@ export class TextareaComponent implements ControlValueAccessor {
         buttonLabel: 'Save',
         buttonIcon: 'save',
         key: this.element.name,
+        title:`${this.element?.name} JSON Editor`,
         aceType: 'json',
         // theme: '{xyz:abcd}',
         theme: this.element.fValue,
@@ -211,11 +214,12 @@ export class TextareaComponent implements ControlValueAccessor {
   }
   openValOptions(valOptions: any) {
     let action = 'edit';
-
+    console.log("Valoptions element", this.selectedElement);
+    
     this.dialog.open(ValOptionsComponent, {
       height: '41.32rem',
       width: '20rem',
-      data: { action, valOptions },
+      data: { action, valOptions, title: this.selectedElement?.name},
     });
   }
   ngOnInit() {
@@ -526,6 +530,7 @@ export class TextareaComponent implements ControlValueAccessor {
           data: {
             buttonLabel: 'Save',
             buttonIcon: 'save',
+            title:`${this.element?.name} Code Editor`,
             key: this.element.name,
             aceType: 'javascript',
             // theme: '{xyz:abcd}',
@@ -605,17 +610,18 @@ export class TextareaComponent implements ControlValueAccessor {
   }
   openCssEditor() {
     this.dialogRef = this.dialog.open(PopupComponent, {
-      height: '55rem', // 55rem
-      width: '35rem', // 35rem
+      height: '75vh', // 55rem
+      width: '75vw', // 35rem
       data: {
         buttonLabel: 'Save',
         buttonIcon: 'save',
         key: this.element.name,
+        title:`${this.element?.name} Code Editor`,
         aceType: 'scss',
         // theme: '{xyz:abcd}',
         theme: this.element.fValue,
         elementType: 6,
-        buttonStyle: {
+        buttonStyle:this.magicModeEnabled && !this.inMagicModal? {
           'background-color': '#282B2E !important',
           height: '2rem !important',
           width: '5rem !important',
@@ -623,7 +629,22 @@ export class TextareaComponent implements ControlValueAccessor {
 
           position: 'absolute',
           right: '1.5rem',
-        },
+        }:{ '--button-background-color': '#FFFFFF ',
+          '--button-hover-color': '#F8F9FA',
+          '--button-active-color': '#E9ECEF',
+          height: '2rem !important',
+          // width: '5rem !important',
+          // color: '#326EE9',
+          position: 'absolute',
+          right: '1.5rem',
+          '--body-regular': '#326EE9',
+          'margin-right': '1rem',
+          width: 'fit-content !important',
+          border: '1px solid  #326EE9 !important',
+          'border-radius': '4px !important',
+          color: '#326EE9',
+          fill: '#326EE9',
+          stroke: '#326EE9',},
         modalPolicy: this.codeModalPolicy,
         inMagicModal: this.inMagicModal,
         // toBeUpdated: this.selectedElement['1240.theme'],

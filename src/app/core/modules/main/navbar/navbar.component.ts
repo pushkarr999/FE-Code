@@ -91,7 +91,7 @@ export class NavbarComponent {
       scroll: true,
     },
   };
-
+  activatedRouteSubscription!:Subscription;
   // @Input() policy: any;
   @Input() navBarPolicy!: ViewMapInterface;
   @Input() viewMap!: ViewMapInterface;
@@ -110,6 +110,13 @@ export class NavbarComponent {
       }
     });
 
+    this.activatedRouteSubscription = this.activatedRoute.queryParams.subscribe(
+      (params) => {
+      if (params['magic'] != undefined && params['magic'] == true) this.magicMode = true;
+      else{
+        this.magicMode = false;
+      }
+    });
     if (this.router.url.includes('magic=true')) {
       this.magicMode = true;
     } else {
@@ -223,6 +230,8 @@ export class NavbarComponent {
     this.getMagicToggleSubscription = this.commonService
       .getMagicModeToggle()
       .subscribe((element: { [key: string]: string | boolean }) => {
+        console.log("THESE ARE THE PARAMS",element);
+        
         this.magicMode = element['magicMode'] as boolean;
         setTimeout(() => {
           // this.setHeaderOptions();
@@ -239,6 +248,8 @@ export class NavbarComponent {
   }
 
   ngOnDestroy() {
+    if (this.activatedRouteSubscription)
+      this.activatedRouteSubscription.unsubscribe();
     if (this.ctaSubscription) this.ctaSubscription.unsubscribe();
     if (this.getMagicToggleSubscription)
       this.getMagicToggleSubscription.unsubscribe();
