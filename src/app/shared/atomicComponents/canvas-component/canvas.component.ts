@@ -163,10 +163,10 @@ export class CanvasComponent implements OnInit, OnDestroy, AfterViewInit {
   }
 
   private initializeGridStack(): void {
-    console.log('initializeGridStack ');
+    console.log('initializeGridStack in canvas ');
     if (this.element.key !== undefined) {
       let element = document.getElementById(this.element.key);
-      console.log(' initializeGridStack element ', element);
+
       if (element) {
         if (this.grid) {
           this.grid.destroy(false); // Destroy the existing GridStack instance to reinitialize
@@ -210,6 +210,8 @@ export class CanvasComponent implements OnInit, OnDestroy, AfterViewInit {
         });
         this.gridstackEventListener();
         this.gridInitialized = true;
+
+        this.commonService.setGridInitialized(this.element.parentGridKey);
       }
     }
   }

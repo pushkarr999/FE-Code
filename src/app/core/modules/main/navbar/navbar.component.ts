@@ -161,7 +161,6 @@ export class NavbarComponent {
       .subscribe((element: FieldInterface) => {
         if (element.cta && element?.cta['click']?.type === 1) {
           let currentNavKey = this.commonService.getNavigationKey();
-
           let newCollection =
             element.cta['click'].detail?.data?.params?.collection['_id'];
           //this is to set the active collection to widget if we switch from graphical view to detail view from widget kebab
@@ -224,7 +223,7 @@ export class NavbarComponent {
     this.getMagicToggleSubscription = this.commonService
       .getMagicModeToggle()
       .subscribe((element: { [key: string]: string | boolean }) => {
-        this.magicMode = element['magicMode'] as boolean;
+        // this.magicMode = element['magicMode'] as boolean;
         setTimeout(() => {
           // this.setHeaderOptions();
           // this.setFooterOptions();

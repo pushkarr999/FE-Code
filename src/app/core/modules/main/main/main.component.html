@@ -4,7 +4,8 @@
   *ngIf="isLoading == true || magicModeLoader == true"
   [type]="isLoading ? 'user' : 'magic'"
   [ngStyle]="{
-    'background-color': isLoading ? 'white' : '#D6DBE1',
+    height: isLoading ? '100vh' : '',
+    width: isLoading ? '100vw' : '',
   }"
 ></app-loader>
 

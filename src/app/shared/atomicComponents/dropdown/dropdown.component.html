@@ -2,6 +2,7 @@
 <div class="dropdownContainer" [customStyle]="element" *ngIf="!isIcon">
   <div
     class="labelAndIcon"
+    [ngStyle]="{ cursor: magicModeEnabled ? 'pointer' : '' }"
     *ngIf="
       element &&
       ((element[1240] &&
@@ -12,6 +13,7 @@
     "
   >
     <label
+      [ngStyle]="{ cursor: magicModeEnabled ? 'pointer' : '' }"
       class="dropdownLabel"
       *ngIf="
         element &&
@@ -30,6 +32,7 @@
       >{{ element.name }}</label
     >
     <span
+      [ngStyle]="{ cursor: magicModeEnabled ? 'pointer' : 'default' }"
       class="colon"
       *ngIf="
         element.name &&
@@ -80,10 +83,19 @@
     appearance="outline"
     class="dropDownInputField"
     [ngStyle]="{
-      cursor: !element.canEdit || magicModeEnabled ? 'not-allowed' : 'pointer',
+      cursor:
+        !element.canEdit ||
+        !element.edit?.isEditable ||
+        (magicModeEnabled && !inMagicModal)
+          ? 'not-allowed'
+          : 'pointer',
     }"
     [ngClass]="{
-      disabled: !element.canEdit || (magicModeEnabled && !inMagicModal),
+      disabled:
+        !element.canEdit ||
+        !element.edit?.isEditable ||
+        magicModeEnabled ||
+        !inMagicModal,
       maxWidth:
         element &&
         ((element[1240] &&

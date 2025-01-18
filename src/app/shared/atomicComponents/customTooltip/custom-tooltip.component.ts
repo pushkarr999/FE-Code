@@ -16,7 +16,7 @@ export class CustomTooltipComponent implements OnInit {
 
   ngOnInit() {
     if (this.text?.length > 60) {
-      this.text = this.text.slice(0, 60) + '...';
+      // this.text = this.text.slice(0, 60) + '...';
     }
     if (this.title?.length > 60) {
       this.title = this.title.slice(0, 60) + '...';

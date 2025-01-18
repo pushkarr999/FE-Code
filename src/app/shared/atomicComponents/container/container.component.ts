@@ -19,6 +19,7 @@ import {
   NEW_COMPONENT_DATA,
   NEW_FIELDS_DATA,
   NOT_ALLOWED_PLACEHOLDER,
+  REV_VAL_REPRESENTATION,
   VAL_REPRESENTATION,
   VISIBILITY_ENUM,
   rowsBasedOnValRepresentation,
@@ -37,7 +38,7 @@ import {
   GridStackNode,
   GridStackOptions,
 } from 'gridstack';
-import { ActivatedRoute } from '@angular/router';
+import { ActivatedRoute, Router } from '@angular/router';
 import { RelatedModalComponent } from '../relatedModal/relatedModal.component';
 import { MatDialog } from '@angular/material/dialog';
 import { NewFieldModalComponent } from '../new-field-modal/new-field-modal.component';
@@ -62,9 +63,11 @@ export class ContainerComponent {
   gridInitialized: boolean = false;
   selectedSubscription!: Subscription;
   formDropSubscription!: Subscription;
+  activatedRouteSubscription!: Subscription;
   widgetDeleteSubscription!: Subscription;
   widgetDragStartSubscription!: Subscription;
   widgetDragStopSubscription!: Subscription;
+  gridInitSubscription!: Subscription;
   formDeleteSubscription!: Subscription;
   magicModeToggleSubscription!: Subscription;
   numberOfChilds!: number;
@@ -73,11 +76,15 @@ export class ContainerComponent {
   totalFormUpdatesAfterDelete = 0;
   containerGridster: any;
   listeningGridEvents: boolean = false;
+  numberOfFormsVisible: number = 0;
   // Store a reference to the dynamically created style element
   dynamicallyAddedStyle!: any;
   previousStateOfGrid: any;
   containerFieldChangeDueToIncorrectDrop: boolean = false;
+  containerFieldChangeDueToDrop: boolean = false;
   containerFieldChangeDueMagicModeToggle: boolean = false;
+  containerFieldChangeDueToDelete: boolean = false;
+  containerFieldChangeDueToReorder: boolean = false;
   grid!: GridStack;
   containerWidgets!: GridItemHTMLElement[];
   rowOptions: GridStackOptions = {
@@ -107,13 +114,17 @@ export class ContainerComponent {
   reCalculateContainerLayoutSubscription!: Subscription;
   developerMode: boolean = false;
   dialogFieldDropped!: boolean;
-
+  formsInit: number = 0;
+  updatedViewMap: any;
+  createdFieldView: any;
+  createdField: any;
   constructor(
     private commonService: CommonService,
     private backendService: BackendService,
     private snackBar: MatSnackBar,
     private renderer: Renderer2,
     private activatedRoute: ActivatedRoute,
+    private route: Router,
     private dialog: MatDialog,
   ) {}
 
@@ -175,7 +186,40 @@ export class ContainerComponent {
   }
 
   ngOnInit() {
+    //calculates number of forms for loader stopping
+    if (this.element.childs == undefined) {
+      this.element.childs = {};
+    }
+    let childValues = Object.values(this.element.childs);
+    childValues.forEach((child: any) => {
+      console.log('This is the childs', child);
+      let isValidForm = true;
+      if (child.access_view != undefined && child.access_view == false) {
+        isValidForm = false;
+      }
+
+      if (
+        child['1240'].visible?.isVisible != undefined &&
+        child['1240'].visible?.isVisible == false
+      ) {
+        isValidForm = false;
+      }
+
+      if (
+        child['1240'].valRepresentation !=
+          REV_VAL_REPRESENTATION['FORM_BUILDER'] &&
+        child['1240'].valRepresentation != REV_VAL_REPRESENTATION['TABLE_CARD']
+      ) {
+        isValidForm = false;
+      }
+
+      if (isValidForm) {
+        this.numberOfFormsVisible += 1;
+      }
+    });
+
     //calculate number of childs to build the no data state
+    this.commonService.setGridInitialized('containerInit');
     if (
       this.element['1240'].childs !== undefined &&
       this.element['1240'].childs !== null
@@ -185,15 +229,22 @@ export class ContainerComponent {
       this.numberOfChilds = 0;
     }
 
+    //if there are no forms already everything is init
+    if (this.numberOfChilds == 0) {
+      this.commonService.setGridInitialized('container');
+    }
+
     this.containerFieldChangeDueMagicModeToggle = false;
     // if (this.element.childs !== undefined)
     //   this.element = this.element.childs['1240'];
     // ! SOFT_CODE THIS LATER
-    this.activatedRoute.queryParams.subscribe((params) => {
-      if (params['collection'] != undefined) {
-        this.collection = params['collection'];
-      }
-    });
+    this.activatedRouteSubscription = this.activatedRoute.queryParams.subscribe(
+      (params) => {
+        if (params['collection'] != undefined) {
+          this.collection = params['collection'];
+        }
+      },
+    );
 
     this.child = this.element['1240'].childs || this.element.childs || {};
 
@@ -207,7 +258,12 @@ export class ContainerComponent {
       .subscribe((formKey: string) => {
         this.updateContainerOnFormDelete(formKey);
       });
-    this.magicModeEnabled = this.commonService.getMagicMode();
+    // this.magicModeEnabled = this.commonService.getMagicMode();
+    if (this.route.url.includes('magic=true')) {
+      this.magicModeEnabled = true;
+    } else {
+      this.magicModeEnabled = false;
+    }
     this.magicModeToggleSubscription = this.commonService
       .getMagicModeToggle()
       .subscribe((element: { [key: string]: string | boolean }) => {
@@ -234,7 +290,7 @@ export class ContainerComponent {
           }
         }
       });
-    this.magicModeEnabled = this.commonService.getMagicMode();
+    // this.magicModeEnabled = this.commonService.getMagicMode();
     // this.setGridsterOptions();
     //This listener is for editing field and fieldView of selected element
     this.selectedSubscription = this.commonService
@@ -270,7 +326,7 @@ export class ContainerComponent {
           const element = document.getElementById(
             elementKey.key + this.gridKey + 'container',
           );
-          this.commonService.setMagicModeLoaderListener(true);
+          // this.commonService.setMagicModeLoaderListener(true);
           if (element !== undefined)
             this.renderer.setStyle(element, 'border', '1px solid #30D5C8');
         }
@@ -355,11 +411,19 @@ export class ContainerComponent {
       )
       .subscribe((element: any) => {
         let widgets: GridItemHTMLElement[] = this.grid.getGridItems();
+
         widgets.forEach((widget: any) => {
           if (widget.gridstackNode.id == element.fieldviews_id) {
+            this.containerFieldChangeDueToDelete = true;
             const userCredentials = this.commonService.getUserCredentials();
             let fieldType = element['fieldType'];
             let data = {};
+
+            //handle case where change API is not called after delete
+            const isLastElementDeleted = this.isLastElementDeletedFunction(
+              element._id,
+            );
+
             if (fieldType == 'fieldview') {
               data = {
                 orgs_id: userCredentials.orgId,
@@ -448,13 +512,26 @@ export class ContainerComponent {
                         console.log('!! response from updateAPI', result);
                         // this.containerFieldChanged(this.changedItems);
                         this.dialogFieldDropped = false;
+                        this.updatedViewMap = result.data[0].data;
                         this.grid.removeWidget(widget, true, true);
                         this.commonService.setCompleteViewMap(
                           result.data[0].data,
                         );
+
+                        if (isLastElementDeleted) {
+                          this.containerFieldChangeDueToDelete = false;
+                          this.commonService.setMagicModeLoaderListener(false);
+                          this.commonService.setUpdateDataInPolicyListener({
+                            type: 'delete',
+                            data: {
+                              viewMap: this.updatedViewMap,
+                              fieldViews: [],
+                            },
+                          });
+                        }
                         //delete space from container
-                        this.onDeleteContainerItems(element._id);
-                        this.commonService.changePage(0);
+                        // this.onDeleteContainerItems(element._id);
+                        // this.commonService.changePage(0);
                         // this.notifyMain();
                         this.snackBar.openFromComponent(
                           ToasterComponent,
@@ -498,6 +575,7 @@ export class ContainerComponent {
     this.widgetDragStartSubscription = this.commonService
       .getWidgetDragStart()
       .subscribe((obj: any) => {
+        this.containerFieldChangeDueToDrop = false;
         this.dialogFieldDropped = true;
         let contentElement = obj.element.querySelector('.grid-stack-content');
         let id: string = contentElement
@@ -571,6 +649,18 @@ export class ContainerComponent {
           w: item.getAttribute('gs-w'),
           el: item,
         }));
+      });
+
+    this.gridInitSubscription = this.commonService
+      .getGridInitialized()
+      .subscribe((element: FieldInterface) => {
+        if (element == this.element._id) {
+          this.formsInit += 1;
+          //check all visible forms only
+          if (this.numberOfFormsVisible == this.formsInit) {
+            this.commonService.setGridInitialized('container');
+          }
+        }
       });
 
     this.widgetDragStopSubscription = this.commonService
@@ -654,8 +744,12 @@ export class ContainerComponent {
   }
 
   ngOnDestroy() {
-    if (this.selectedSubscription) this.selectedSubscription.unsubscribe();
+    //tell detail that container has destroyed
+    this.commonService.setGridInitialized('containerDestroy');
 
+    if (this.selectedSubscription) this.selectedSubscription.unsubscribe();
+    if (this.activatedRouteSubscription)
+      this.activatedRouteSubscription.unsubscribe();
     if (this.formDeleteSubscription) this.formDeleteSubscription.unsubscribe();
 
     if (this.widgetDeleteSubscription)
@@ -671,6 +765,8 @@ export class ContainerComponent {
 
     if (this.widgetDragStopSubscription)
       this.widgetDragStopSubscription.unsubscribe();
+
+    if (this.gridInitSubscription) this.gridInitSubscription.unsubscribe();
 
     this.reCalculateContainerLayoutSubscription &&
       this.reCalculateContainerLayoutSubscription.unsubscribe();
@@ -860,6 +956,7 @@ export class ContainerComponent {
               (dropId == 'components' && id == '5')
             ) {
               console.log('Add This Table');
+              this.containerFieldChangeDueToDrop = true;
               this.addTable(id, dropId, newWidget);
             } else {
               if (data.length > 0) {
@@ -906,7 +1003,7 @@ export class ContainerComponent {
         this.renderer.appendChild(this.grid.el, styleElement);
 
         this.dynamicallyAddedStyle = styleElement;
-
+        this.containerFieldChangeDueToReorder = true;
         this.changedItems = {};
         this.dialogFieldDropped = false;
         // this.commonService.setWidgetDragStart(event, el);
@@ -918,6 +1015,9 @@ export class ContainerComponent {
         ) {
           this.renderer.removeChild(this.grid.el, this.dynamicallyAddedStyle);
           this.dynamicallyAddedStyle = null; // Reset reference
+          setTimeout(() => {
+            this.containerFieldChangeDueToReorder = false;
+          }, 1000);
         }
       });
     }
@@ -1125,7 +1225,7 @@ export class ContainerComponent {
     this.updateContainerHeight(-3, changedData);
   }
 
-  containerFieldChanged(changedItem: any) {
+  containerFieldChanged(changedItem: any, type?: string) {
     let maxHeight: number;
     let maxHeight0: number = 0;
     let maxHeight1: number = 0;
@@ -1178,9 +1278,9 @@ export class ContainerComponent {
 
     if (changedData.length > 0) {
       this.commonService.setMagicModeLoaderListener(true);
-      this.onChangeContainerItems(maxHeight, changedData);
+      this.onChangeContainerItems(maxHeight, changedData, type);
     } else {
-      this.commonService.changePage(0);
+      // this.commonService.changePage(0);
     }
   }
 
@@ -1397,6 +1497,7 @@ export class ContainerComponent {
         let apiResponse = returnAPIStatus(result.data);
         if (apiResponse.success) {
           if (result.data != undefined) {
+            this.createdField = result.data;
             this.snackBar.openFromComponent(
               ToasterComponent,
               showAPIStatus(
@@ -1432,6 +1533,7 @@ export class ContainerComponent {
         let apiResponse = returnAPIStatus(result.data);
         if (apiResponse.success) {
           if (result.data != undefined) {
+            this.createdField = result.data;
             this.snackBar.openFromComponent(
               ToasterComponent,
               showAPIStatus(
@@ -1535,7 +1637,7 @@ export class ContainerComponent {
             if (apiResponse.success) {
               let tableFieldView = {};
               let tableCardFieldView = {};
-
+              this.createdFieldView = result.data;
               result.data.forEach((data: any) => {
                 if (data.data) {
                   //this is a table
@@ -1645,7 +1747,7 @@ export class ContainerComponent {
             if (apiResponse.success) {
               let tableFieldView = {};
               let tableCardFieldView = {};
-
+              this.createdFieldView = result.data;
               result.data.forEach((data: any) => {
                 if (data.data) {
                   //this is a table
@@ -1774,8 +1876,13 @@ export class ContainerComponent {
         (result: any) => {
           let apiResponse = returnAPIStatus(result.data);
           if (apiResponse.success) {
-            this.containerFieldChanged(this.changedItems);
-            // this.commonService.changePage(0);
+            this.updatedViewMap = result.data[0].data;
+
+            if (Object.keys(this.changedItems).length > 0) {
+              this.containerFieldChanged(this.changedItems, 'table');
+            } else {
+              this.commonService.changePage(0);
+            }
             this.commonService.setMagicModeLoaderListener(false);
             this.snackBar.openFromComponent(
               ToasterComponent,
@@ -1811,7 +1918,7 @@ export class ContainerComponent {
     const keysInPolicy = Object.keys(this.child);
     let action = item['action'];
     this.dialogFieldDropped = false;
-
+    this.containerFieldChangeDueToDrop = true;
     if (action === 'create' && item.data !== undefined) {
       // item = item['1240'];
       let fieldViews = item.data[1];
@@ -1865,6 +1972,7 @@ export class ContainerComponent {
       (result: any) => {
         let apiResponse = returnAPIStatus(result.data);
         if (apiResponse.success) {
+          this.createdField = result.data;
           this.createFieldViews(fieldViews, result.data[0].data); //! ONLY HANDLING FOR SINGLE CREATE
           this.snackBar.openFromComponent(
             ToasterComponent,
@@ -2005,7 +2113,7 @@ export class ContainerComponent {
           if (result.data[0].data.view['1240'].valRepresentation == 33) {
             // viewMapObj['elementType'] = 3;
           }
-
+          this.createdFieldView = result.data;
           this.insertInViewMap(viewMapObj, field, result.data[0].data);
           this.snackBar.openFromComponent(
             ToasterComponent,
@@ -2077,7 +2185,22 @@ export class ContainerComponent {
       (result: any) => {
         let apiResponse = returnAPIStatus(result.data);
         if (apiResponse.success) {
-          this.containerFieldChanged(this.changedItems);
+          this.updatedViewMap = result.data[0].data;
+          if (Object.keys(this.changedItems).length > 0) {
+            this.containerFieldChanged(this.changedItems);
+          } else {
+            this.containerFieldChangeDueToDrop = false;
+            this.commonService.setUpdateDataInPolicyListener({
+              type: 'create',
+              data: {
+                viewMap: this.updatedViewMap,
+                fieldViews: this.createdFieldView,
+                field: this.createdField,
+                update: [],
+              },
+            });
+            this.commonService.setMagicModeLoaderListener(false);
+          }
 
           console.log('!! response from updateAPI', result);
           this.commonService.setCompleteViewMap(result.data[0].data);
@@ -2092,7 +2215,7 @@ export class ContainerComponent {
           });
           // this.commonService.setHandleContainerDrop(this.element._id || '');
 
-          this.onAddContainerItems(id);
+          // this.onAddContainerItems(id);
 
           //--------seemed unnecessary as of now
 
@@ -2233,7 +2356,7 @@ export class ContainerComponent {
     }
   }
 
-  onChangeContainerItems(maxHeight: number, changedData: any) {
+  onChangeContainerItems(maxHeight: number, changedData: any, type?: string) {
     let fields: FieldInterface = {};
     let fieldViews: FieldInterface = {};
     let extra = {};
@@ -2273,7 +2396,47 @@ export class ContainerComponent {
               'Update',
             ),
           );
-          this.commonService.changePage(0);
+
+          console.log('ON CHANGE HAS BEEN CALLED');
+
+          this.commonService.setMagicModeLoaderListener(false);
+
+          if (this.containerFieldChangeDueToReorder) {
+            this.containerFieldChangeDueToReorder = false;
+            this.commonService.setUpdateDataInPolicyListener({
+              type: 'reorder',
+              data: {
+                update: fieldViewResult.data,
+              },
+            });
+            this.commonService.setMagicModeLoaderListener(false);
+          }
+
+          if (this.containerFieldChangeDueToDelete) {
+            this.containerFieldChangeDueToDelete = false;
+            this.commonService.setUpdateDataInPolicyListener({
+              type: 'delete',
+              data: {
+                viewMap: this.updatedViewMap,
+                fieldViews: fieldViewResult.data,
+              },
+            });
+          }
+
+          if (this.containerFieldChangeDueToDrop && type != 'table') {
+            this.containerFieldChangeDueToDrop = false;
+            this.commonService.setUpdateDataInPolicyListener({
+              type: 'create',
+              data: {
+                viewMap: this.updatedViewMap,
+                fieldViews: this.createdFieldView,
+                field: this.createdField,
+                update: fieldViewResult.data,
+              },
+            });
+          } else if (this.containerFieldChangeDueToDrop && type == 'table') {
+            this.commonService.changePage(0);
+          }
         } else {
           this.snackBar.openFromComponent(
             ToasterComponent,
@@ -2441,5 +2604,43 @@ export class ContainerComponent {
       ${column.value.fieldviews_id},
       ${this.viewMapId.substring(0, 8)}
     `;
+  }
+
+  isLastElementDeletedFunction(element: string) {
+    //sort according to y
+    let elementWithX0: any = {};
+    let elementWithX1: any = {};
+
+    let objectKeys = Object.keys(this.element.childs);
+    for (const elementKey of objectKeys) {
+      const element = this.element.childs[elementKey]['1240'];
+      if (element.layout.x == 0) {
+        elementWithX0[elementKey] = element;
+      } else if (element.layout.x == 1) {
+        elementWithX1[elementKey] = element;
+      }
+    }
+
+    let objectKeys0 = Object.keys(elementWithX0).sort((a, b) => {
+      const valueA = elementWithX0[a].layout.y;
+      const valueB = elementWithX0[b].layout.y;
+      return valueA - valueB;
+    });
+
+    let objectKeys1 = Object.keys(elementWithX1).sort((a, b) => {
+      const valueA = elementWithX1[a].layout.y;
+      const valueB = elementWithX1[b].layout.y;
+      return valueA - valueB;
+    });
+
+    let isLastInFirstColumn = false;
+    let isLastInSecondColumn = false;
+    if (objectKeys0.length > 0)
+      isLastInFirstColumn = objectKeys0[objectKeys0.length - 1] == element;
+
+    if (objectKeys1.length > 0)
+      isLastInSecondColumn = objectKeys1[objectKeys1.length - 1] == element;
+
+    return isLastInFirstColumn || isLastInSecondColumn;
   }
 }

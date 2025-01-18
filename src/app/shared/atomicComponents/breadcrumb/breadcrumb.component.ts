@@ -144,12 +144,6 @@ export class BreadcrumbComponent implements OnInit, OnChanges {
       //  )
       this.poppedItems.push(this.breadcrumb[this.breadcrumb.length - 1]);
       this.breadcrumb = this.breadcrumb.slice(0, this.breadcrumb.length - 1);
-      console.log(
-        'Breadcrumb component.ts back button ',
-        this.breadcrumb,
-        ' popped items ',
-        this.poppedItems,
-      );
       this.commonService.setBreadcrumb(this.breadcrumb, this.poppedItems);
     }
 
@@ -181,13 +175,6 @@ export class BreadcrumbComponent implements OnInit, OnChanges {
         }
       }
     }
-  }
-
-  ngAfterViewInit() {
-    console.log(
-      'Breadcrumb component common ngAfterViewInit ',
-      this.breadcrumb,
-    );
   }
 
   ngOnChanges(changes: SimpleChanges): void {}

@@ -7,6 +7,7 @@ import { CommonService } from 'src/app/core/commonServices/common.service';
 import {
   addAffectee,
   applyAffectedv2,
+  findObjectByKey,
   getKeysFromViewMap,
   localToUtc,
   makeGridsterPolicy,
@@ -72,6 +73,7 @@ export class TableCardComponent {
   applyAffecteeSubscription!: Subscription;
   pageListenerSubscription!: Subscription;
   subscription!: Subscription;
+  activatedRouteSubscription!: Subscription;
   //stores read result
   fields: FieldInterface[] | undefined;
   fieldView: any;
@@ -80,6 +82,9 @@ export class TableCardComponent {
   tablefValue: any;
   resourceType: string = '';
   collectionId: string = '';
+  m2mRows: any = [];
+  oldM2mRows: any = [];
+  m2mIds: string[] = [];
 
   constructor(
     private commonService: CommonService,
@@ -102,20 +107,23 @@ export class TableCardComponent {
   }
 
   ngOnInit() {
+    this.commonService.setGridInitialized(this.element.parentGridKey);
     //we need resource ID to fetch data of table
-    this.activatedRoute.queryParams.subscribe((params) => {
-      if (params['resourceId'] != undefined) {
-        this.resourceId = params['resourceId'];
-      }
+    this.activatedRouteSubscription = this.activatedRoute.queryParams.subscribe(
+      (params) => {
+        if (params['resourceId'] != undefined) {
+          this.resourceId = params['resourceId'];
+        }
 
-      if (params['collectionId'] != undefined) {
-        this.collectionId = params['collectionId'];
-      }
+        if (params['collectionId'] != undefined) {
+          this.collectionId = params['collectionId'];
+        }
 
-      if (this.router.url.includes('magic=true')) {
-        this.isMagicModeEnabled = true;
-      }
-    });
+        if (this.router.url.includes('magic=true')) {
+          this.isMagicModeEnabled = true;
+        }
+      },
+    );
 
     //this is a typical cta listener
     this.subscription = this.commonService
@@ -171,6 +179,8 @@ export class TableCardComponent {
   }
 
   ngOnDestroy() {
+    if (this.activatedRouteSubscription)
+      this.activatedRouteSubscription.unsubscribe();
     if (this.selectedSubscription) this.selectedSubscription.unsubscribe();
     if (this.applyAffecteeSubscription)
       this.applyAffecteeSubscription.unsubscribe();
@@ -398,6 +408,11 @@ export class TableCardComponent {
     this.tableCardLoading = true;
     this.backendService.readv4(data).subscribe(
       (result: any) => {
+        for (let field of result.result.fields) {
+          if (field.key.includes('textTitle')) {
+            field.name = this.element.name;
+          }
+        }
         //store data for pagination
         this.fields = structuredClone(result.result.fields);
         this.fieldView = structuredClone(result.result.fieldView);
@@ -409,32 +424,20 @@ export class TableCardComponent {
             this.tablefValue = structuredClone(this.data[this.element.key]);
           }
         }
-
+        console.log('this.data[this.element.key] ', this.data);
+        if (this.tableKeys?.length == 1 && this.data[this.tableKeys[0].key]) {
+          this.m2mRows = this.data[this.tableKeys[0].key];
+          this.m2mRows.forEach((row: any) => {
+            this.m2mIds.push(row._id);
+          });
+          // this.oldM2mRows = structuredClone(this.m2mRows);
+        }
         this.gridstackPolicy['header'] = structuredClone(
           this.viewMap.view.header,
         ) as any;
 
         //set paginator manually for aoo
         let fValueLength = 0;
-        // if (this.element.fType == 100) {
-        //   let paginatorKeys: any = [];
-
-        //   if (!!this.element.fValue) {
-        //     fValueLength = this.element.fValue.length;
-        //   }
-
-        //   result.result.fields.forEach((field: FieldInterface) => {
-        //     if (field.fType == 11) {
-        //       paginatorKeys.push(field.key);
-        //     }
-        //   });
-
-        //   for (let paginator of paginatorKeys) {
-        //     if (!!result.result.data[paginator]) {
-        //       result.result.data[paginator] = fValueLength;
-        //     }
-        //   }
-        // }
 
         makeGridsterPolicy(
           this.gridstackPolicy['header'],
@@ -472,6 +475,23 @@ export class TableCardComponent {
         addAffectee(this.commonService, this.gridstackPolicy);
 
         this.tableCardLoading = false;
+
+        //this logic sets readVisulization as default valRepresentation on load
+        let bodyKeys = Object.keys(this.gridstackPolicy['body']);
+        if (bodyKeys.length > 0) {
+          let bodyPolicy = this.gridstackPolicy['body'][bodyKeys[0]];
+          let columnKeys = Object.keys(bodyPolicy.childs);
+          columnKeys.forEach((columnKey: string) => {
+            let columnPolicy = bodyPolicy.childs[columnKey];
+            if (columnPolicy.edit.isEditable && columnPolicy.key != 'check') {
+              let readRepresentation =
+                columnPolicy['1240'].readRepresentation || 0;
+
+              columnPolicy['1240'].valRepresentation = readRepresentation;
+            }
+          });
+        }
+
         // console.log("to be added in groupby element", result);
 
         // this.tableKeys.forEach((tableKey) => {
@@ -529,6 +549,9 @@ export class TableCardComponent {
           case 'addRelationManyToMany':
             this.addRelationManyToMany(element);
             break;
+          case 'addRelationManyToManyDeviceTypes':
+            this.addRelationManyToManyDeviceTypes(element);
+            break;
           case 'saveArrayOfObjects':
             this.saveArrayOfObjects(element);
             break;
@@ -538,9 +561,40 @@ export class TableCardComponent {
           case 'deleteRowsArrayOfObjects':
             this.deleteRowsArrayOfObjects();
             break;
+          case 'saveM2M':
+            this.saveM2M(element);
+            break;
         }
       }
     }
+  }
+
+  updateResource() {
+    const userCredentials = this.commonService.getUserCredentials();
+
+    const resourceData = {
+      _id: this.resourceId,
+      [this.element.key + '']: this.m2mIds,
+    };
+    let updateData = {
+      orgs_id: userCredentials.orgId,
+      users_id: userCredentials.userId,
+      roles_id: userCredentials.roleId,
+      data: [resourceData],
+      collection: 'devicetypes',
+      viewMapId: [this.viewMapId.substring(0, 8), this.parentViewMapId],
+      action: 1,
+    };
+    this.backendService.updateAPI(updateData).subscribe((result) => {
+      this.snackBar.openFromComponent(
+        ToasterComponent,
+        showAPIStatus(
+          result.data || [{ isSuccess: true }],
+          result.message,
+          'Update',
+        ),
+      );
+    });
   }
 
   //this is used to add empty rows in array of objects
@@ -694,7 +748,792 @@ export class TableCardComponent {
       },
     );
   }
+
+  saveM2M(element: FieldInterface): void {
+    const newRows: any = [];
+    const oldRows: any = [];
+    let keys = Object.keys(this.gridstackPolicy['body']);
+    let policy = this.gridstackPolicy['body'][keys[0]].childs;
+    let errorMsg = '';
+
+    for (let row of this.m2mRows) {
+      // console.log('This is the row', row);
+
+      for (let item in row) {
+        // console.log('This is the currKey', item);
+
+        if (row[item] != undefined) {
+          for (const policyKey in policy) {
+            if (policy[policyKey].key === item) {
+              const policyItem = policy[policyKey];
+              if (policyItem.valueType != undefined) {
+                let inputValue = row[item];
+                if (
+                  (VALUE_TYPE_ENUM[policyItem.valueType] == 'integer' ||
+                    VALUE_TYPE_ENUM[policyItem.valueType] == 'float') &&
+                  inputValue.length == 0
+                ) {
+                  // console.log('Inside int null case');
+                  // item[currKey] = null;
+                  this.snackBar.openFromComponent(
+                    ToasterComponent,
+                    showAPIStatus(
+                      [],
+                      `${policyItem?.name} cannot be empty`,
+                      'Update',
+                    ),
+                  );
+                  return;
+                }
+                if (
+                  VALUE_TYPE_ENUM[policyItem.valueType] == 'integer' &&
+                  inputValue.length > 0
+                ) {
+                  if (
+                    policyItem.fType == REV_TYPE_ENUM['DATETIME'] ||
+                    policyItem.fType == REV_TYPE_ENUM['DATE'] ||
+                    policyItem.fType == REV_TYPE_ENUM['TIME']
+                  ) {
+                    //checking datetime format
+                    if (
+                      policyItem[1240].valRepresentation ==
+                      REV_VAL_REPRESENTATION['DATE_TIME_PICKER']
+                    ) {
+                      const dateTimeRegex =
+                        /^(0[1-9]|[12]\d|3[01])\/(0[1-9]|1[0-2])\/\d{4}, (0[1-9]|1[0-2]):[0-5]\d:[0-5]\d ([Aa][Mm]|[Pp][Mm])$/;
+
+                      // Validate the format first using regex
+                      //&& inputValue.length !== 23  //! condition not met yet so keeping
+                      if (!dateTimeRegex.test(inputValue)) {
+                        console.log('not passed regex');
+                        // console.error('Invalid format: should be DD/MM/YYYY, HH:MM:SS AM/PM');
+                        errorMsg = `${policyItem.name}: Invalid format`;
+                      } else {
+                        // Ensure the input has both date and time parts
+                        const [datePart, timePartWithPeriod] =
+                          inputValue.split(', '); // Split by comma and space
+                        if (!datePart || !timePartWithPeriod) {
+                          // console.error('Invalid input format: missing date or time part');
+                          errorMsg = `${policyItem.name}: Invalid format`;
+                        }
+
+                        const [day, month, year] = datePart.split('/'); // Keep these as strings for now
+                        const [timePart, period] =
+                          timePartWithPeriod.split(' '); // Split time and period (AM/PM)
+                        const [hours, minutes, seconds] = timePart.split(':'); // Keep these as strings for now
+
+                        // Ensure all parts are present
+                        if (
+                          !day ||
+                          !month ||
+                          !year ||
+                          !hours ||
+                          !minutes ||
+                          !seconds ||
+                          !period
+                        ) {
+                          // console.error('Incomplete date or time values');
+                          errorMsg = `${policyItem.name}: Incomplete/Invalid date or time values`;
+                        }
+
+                        // Convert day, month, year, hours, minutes, and seconds to numbers
+                        const dayNum = parseInt(day, 10);
+                        const monthNum = parseInt(month, 10);
+                        const yearNum = parseInt(year, 10);
+                        const hoursNum = parseInt(hours, 10);
+                        const minutesNum = parseInt(minutes, 10);
+                        const secondsNum = parseInt(seconds, 10);
+
+                        // Validate month range
+                        if (monthNum < 1 || monthNum > 12) {
+                          // console.error('Invalid month: must be between 1 and 12');
+                          errorMsg = `${policyItem.name}: Invalid Date and Time`;
+                        }
+
+                        // Validate day range (considering leap years)
+                        const isLeapYear = (year: number) =>
+                          (year % 4 === 0 && year % 100 !== 0) ||
+                          year % 400 === 0;
+                        const daysInMonth = [
+                          31,
+                          isLeapYear(yearNum) ? 29 : 28,
+                          31,
+                          30,
+                          31,
+                          30,
+                          31,
+                          31,
+                          30,
+                          31,
+                          30,
+                          31,
+                        ];
+
+                        if (dayNum < 1 || dayNum > daysInMonth[monthNum - 1]) {
+                          // console.error(
+                          //   `Day must be between 1 and ${
+                          //     daysInMonth[monthNum - 1]
+                          //   } for month ${monthNum}`
+                          // );
+                          errorMsg = `${policyItem.name}: Invalid Date and Time`;
+                        }
+
+                        // Validate year range (optional, modify as per your requirement)
+                        if (yearNum < 1000 || yearNum > 3500) {
+                          // console.error('Invalid year');
+                          errorMsg = `${policyItem.name}: Invalid Date`;
+                        }
+
+                        // Validate hours, minutes, and seconds range
+                        if (hoursNum < 1 || hoursNum > 12) {
+                          // console.error('Invalid hours: must be between 1 and 12');
+                          errorMsg = `${policyItem.name}: Invalid Time`;
+                        }
+                        if (minutesNum < 0 || minutesNum >= 60) {
+                          // console.error('Invalid minutes: must be between 0 and 59');
+                          errorMsg = `${policyItem.name}: Invalid Time`;
+                        }
+                        if (secondsNum < 0 || secondsNum >= 60) {
+                          // console.error('Invalid seconds: must be between 0 and 59');
+                          errorMsg = `${policyItem.name}: Invalid Time`;
+                        }
+
+                        // Validate AM/PM
+                        if (
+                          period.toLowerCase() !== 'am' &&
+                          period.toLowerCase() !== 'pm'
+                        ) {
+                          // console.error('Invalid period: must be AM or PM');
+                          errorMsg = `${policyItem.name}: Invalid Time`;
+                        }
+
+                        // Convert to 24-hour format based on AM/PM
+                        let hours24 = hoursNum;
+                        if (period.toLowerCase() === 'pm' && hoursNum < 12) {
+                          hours24 += 12;
+                        } else if (
+                          period.toLowerCase() === 'am' &&
+                          hoursNum === 12
+                        ) {
+                          hours24 = 0; // Midnight case
+                        }
+
+                        // If all validations pass, create the Date object
+                        let newDate = new Date(
+                          yearNum,
+                          monthNum - 1,
+                          dayNum,
+                          hours24,
+                          minutesNum,
+                          secondsNum,
+                        );
+
+                        // Convert the date to UTC or use as needed
+                        inputValue = localToUtc(newDate);
+                      }
+                      if (inputValue === undefined || inputValue === null)
+                        errorMsg = `${policyItem.name}: Invalid Date and Time`;
+                    } else if (
+                      policyItem[1240].valRepresentation ==
+                      REV_VAL_REPRESENTATION['DATE_PICKER']
+                    ) {
+                      // //console.log(
+                      //   'in validation of Date',
+                      //   policyItem[1240].valRepresentation,
+                      // );
+                      const dateRegex =
+                        /^(0[1-9]|[12]\d|3[01])\/(0[1-9]|1[0-2])\/\d{4}$/;
+                      // &&
+                      // inputValue.length !== 10  //! reverify
+                      if (!dateRegex.test(inputValue)) {
+                        errorMsg = `${policyItem.name}: Invalid format`;
+                      } else {
+                        // Split the date part
+                        const [day, month, year] = inputValue.split('/'); // Keep these as strings for now
+
+                        // Ensure all parts are present
+                        if (!day || !month || !year) {
+                          errorMsg = `${policyItem.name}: Incomplete/Invalid Date`;
+                        }
+
+                        // Convert day, month, and year to numbers
+                        const dayNum = parseInt(day, 10);
+                        const monthNum = parseInt(month, 10);
+                        const yearNum = parseInt(year, 10);
+
+                        // Validate month range
+                        if (monthNum < 1 || monthNum > 12) {
+                          errorMsg = `${policyItem.name}: Invalid Date`;
+                        }
+
+                        // Validate day range (considering leap years)
+                        const isLeapYear = (year: number) =>
+                          (year % 4 === 0 && year % 100 !== 0) ||
+                          year % 400 === 0;
+                        const daysInMonth = [
+                          31,
+                          isLeapYear(yearNum) ? 29 : 28,
+                          31,
+                          30,
+                          31,
+                          30,
+                          31,
+                          31,
+                          30,
+                          31,
+                          30,
+                          31,
+                        ];
+
+                        if (dayNum < 1 || dayNum > daysInMonth[monthNum - 1]) {
+                          errorMsg = `${policyItem.name}: Invalid Date`;
+                        }
+
+                        // Validate year range (optional, modify as per your requirement)
+                        // if (yearNum < 900 || yearNum > 2500) {
+                        //   errorMsg = `${policyItem.label}: Invalid year`;
+                        // }
+
+                        // If all validations pass, create the Date object
+                        let newDate = new Date(yearNum, monthNum - 1, dayNum);
+
+                        // Convert the date to UTC or use as needed
+                        inputValue = localToUtc(newDate);
+                      }
+                      if (inputValue === undefined || inputValue === null)
+                        errorMsg = `${policyItem.name}: Invalid Date`;
+                      // this.valueChanged(this.element.fValue);
+                      //console.log(inputValue, 'successfully changed and saved');
+                    } else if (
+                      policyItem[1240].valRepresentation ==
+                      REV_VAL_REPRESENTATION['TIME_PICKER']
+                    ) {
+                      const timeRegex =
+                        /^(0[0-9]|1[0-2]):([0-5][0-9]):([0-5][0-9]) ([Aa][Mm]|[Pp][Mm])$/;
+
+                      if (!timeRegex.test(inputValue)) {
+                        errorMsg = `${policyItem.name}: Invalid format`;
+                      }
+
+                      // Split the time into parts
+                      const [time, period] = inputValue.split(' ');
+                      const [hours, minutes, seconds] = time.split(':');
+
+                      // Ensure all parts are present
+                      if (!hours || !minutes || !seconds || !period) {
+                        errorMsg = `${policyItem.name}: Incomplete/Invalid Time`;
+                      }
+
+                      // Convert hours, minutes, and seconds to numbers
+                      const hoursNum = parseInt(hours, 10);
+                      const minutesNum = parseInt(minutes, 10);
+                      const secondsNum = parseInt(seconds, 10);
+
+                      // Validate hour range (01-12 for 12-hour format)
+                      if (hoursNum < 1 || hoursNum > 12) {
+                        errorMsg = `${policyItem.name}: Invalid Time`;
+                      }
+
+                      // Validate minute and second range (0-59)
+                      if (minutesNum < 0 || minutesNum > 59) {
+                        errorMsg = `${policyItem.name}: Invalid Time`;
+                      }
+
+                      if (secondsNum < 0 || secondsNum > 59) {
+                        errorMsg = `${policyItem.name}: Invalid Time`;
+                      }
+
+                      // Additional check for invalid characters like alphanumerics
+                      if (
+                        isNaN(hoursNum) ||
+                        isNaN(minutesNum) ||
+                        isNaN(secondsNum)
+                      ) {
+                        errorMsg = `${policyItem.name}: Invalid Time`;
+                      }
+
+                      // Apply AM/PM conversion to 24-hour format
+                      let adjustedHours = hoursNum;
+
+                      if (period.toUpperCase() === 'PM' && hoursNum !== 12) {
+                        adjustedHours = hoursNum + 12; // Convert PM hours to 24-hour format
+                      } else if (
+                        period.toUpperCase() == 'AM' &&
+                        hoursNum === 12
+                      ) {
+                        adjustedHours = 0; // Midnight case (12 AM)
+                      }
+
+                      // If all validations pass, convert the time into seconds
+                      if (!errorMsg) {
+                        inputValue =
+                          adjustedHours * 3600 + minutesNum * 60 + secondsNum;
+
+                        // Use the validated time as needed
+                      } else {
+                        console.error(errorMsg);
+                      }
+                    }
+                    if (
+                      policyItem[1240].valRepresentation ==
+                        REV_VAL_REPRESENTATION['DATE_TIME_PICKER'] ||
+                      policyItem[1240].valRepresentation ==
+                        REV_VAL_REPRESENTATION['DATE_PICKER']
+                    ) {
+                      inputValue = this.utcToEpoch(inputValue);
+                    }
+                    if (!(errorMsg.length > 0)) {
+                      row[item] = inputValue;
+                    }
+                  }
+                  if (!this.isNumeric(inputValue)) {
+                    if (!Number.isNaN(inputValue))
+                      if (policyItem.fType != 5)
+                        if (
+                          inputValue.includes('.') ||
+                          !this.isNumeric(inputValue)
+                        ) {
+                          if (errorMsg.length > 0) {
+                            errorMsg += `, ${policyItem.name} , should be an integer`;
+                          } else {
+                            errorMsg += `${policyItem.name} should be an integer`;
+                          }
+                        }
+                    // this.throwError(`not a number ${policyItem.label}`);
+                  } else {
+                    row[item] = parseInt(row[item]);
+                  }
+                } else if (
+                  VALUE_TYPE_ENUM[policyItem.valueType] == 'float' &&
+                  inputValue !== null &&
+                  inputValue?.length > 0
+                ) {
+                  console.log('Float value is detected');
+                  if (this.isNumeric(inputValue)) {
+                    row[item] = parseFloat(inputValue);
+                    // console.log('Now parsing to float');
+                  }
+                  if (Number.isInteger(parseFloat(inputValue))) {
+                    //this was commented for some reason
+                    row[item] = parseFloat(row[item]);
+                    // console.log('converting to float', typeof row[item]);
+                  } else if (
+                    typeof inputValue == 'boolean' ||
+                    typeof inputValue == 'string'
+                  ) {
+                    if (typeof inputValue == 'string') {
+                      if (!isNaN(+inputValue)) {
+                        row[item] = +inputValue;
+                      } else {
+                        if (!inputValue.includes('.')) {
+                          // console.log('invalidfloat');
+                        }
+                        if (errorMsg.length > 0) {
+                          errorMsg += `, ${policyItem.name} should be a float`;
+                        } else {
+                          errorMsg += `${policyItem.name} should be a float`;
+                        }
+                      }
+                    } else {
+                      if (errorMsg.length > 0) {
+                        errorMsg += `, ${policyItem.name} should be a float`;
+                      } else {
+                        errorMsg += `${policyItem.name} should be a float`;
+                      }
+                    }
+                  }
+                } else if (
+                  VALUE_TYPE_ENUM[policyItem.valueType] == 'boolean' &&
+                  inputValue !== null &&
+                  inputValue.length > 0
+                ) {
+                  //console.log('in validation of boolean', typeof inputValue);
+                  if (inputValue !== 'true' && inputValue !== 'false') {
+                    if (errorMsg.length > 0) {
+                      errorMsg += `, ${policyItem.name} should be a boolean`;
+                    } else {
+                      errorMsg += `${policyItem.name} should be a boolean`;
+                    }
+                  }
+                } else if (
+                  VALUE_TYPE_ENUM[policyItem.valueType] == 'string' &&
+                  inputValue?.length > 0
+                ) {
+                  // console.log('in validation of string');
+                  row[item] = inputValue;
+                }
+                // console.log('matching value type...', errorMsg);
+
+                if (errorMsg && errorMsg.length > 0) {
+                  this.throwError(errorMsg);
+                  return;
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+
+    this.m2mRows.forEach((row: any, index: number) => {
+      row.fType = row.valueType;
+      // this.oldM2mRows[index].fType = row.valueType;
+      if (row._id == null || row._id == undefined || row._id == '') {
+        row = structuredClone(row);
+        delete row._id;
+        newRows.push(row);
+      } else {
+        oldRows.push(row);
+      }
+    });
+    console.log('this.m2mRows ', this.m2mRows, newRows);
+    if (oldRows.length > 0) {
+      this.updateM2M(oldRows);
+    }
+    if (newRows.length == 0) return;
+
+    const userCredentials = this.commonService.getUserCredentials();
+    const data = {
+      orgs_id: userCredentials.orgId,
+      users_id: userCredentials.userId,
+      roles_id: userCredentials.roleId,
+      data: newRows,
+      // viewMapId: this.viewMapId.substring(0, 8),
+      collection: 'fields',
+      action: 1,
+    };
+    this.backendService.write(data).subscribe((result) => {
+      let apiResponse = returnAPIStatus(result.data);
+      if (apiResponse.success) {
+        console.log('m2m ids ', result.data);
+        result.data.forEach((eachField: any) => {
+          this.m2mIds.push(eachField.data._id);
+          const index = this.m2mRows.findIndex(
+            (r: any) => r.key === eachField.data.key,
+          );
+          if (index != -1) {
+            this.m2mRows[index]['_id'] = eachField.data._id;
+          }
+        });
+        if (this.element.key == 'configs') {
+          this.updateResource();
+        } else {
+          this.createRelationalFieldforM2M(result.data);
+        }
+        // this.createFieldViews(fieldViews, result.data[0].data);
+      } else {
+        this.commonService.setMagicModeLoaderListener(false);
+        this.snackBar.openFromComponent(
+          ToasterComponent,
+          showAPIStatus(
+            [],
+            result.data[apiResponse.failedIndex || 0].message,
+            'Create',
+          ),
+        );
+      }
+    });
+  }
+  updateM2M(rows: any) {
+    let differingObjects: any = [];
+
+    console.log(
+      'rows ',
+      structuredClone(rows),
+      structuredClone(this.oldM2mRows),
+    );
+    this.parseValuesAsPerType(rows);
+    this.parseValuesAsPerType(this.oldM2mRows);
+    for (let key in rows) {
+      // if (this.tablefValue.length >= key) {
+      if (this.oldM2mRows[key]) {
+        delete this.oldM2mRows[key]['check'];
+      }
+      delete rows[key]['check'];
+      let unequalObjects = this.areObjectsEqual(
+        rows[key],
+        this.oldM2mRows[key] || [],
+      );
+      console.log('These are unequal objects', unequalObjects);
+
+      if (Object.keys(unequalObjects).length > 0) {
+        differingObjects.push(unequalObjects);
+      }
+      // }
+    }
+    console.log('differingObjects ', differingObjects);
+  }
+  createRelationalFieldforM2M(fields: any) {
+    const userCredentials = this.commonService.getUserCredentials();
+    const relationalField: any = [];
+    fields.forEach((field: any) => {
+      const newField = {
+        name: field.data.name,
+        key: field.data.key + this.resourceId,
+        valueType: field.data.valueType,
+        realTimeUpdate: true,
+        'dbConfig.source': 'devices',
+        'dbConfig.primaryKey': '_id',
+        fType: 7,
+        typeId: [this.resourceId],
+        'dbConfig.dbType': 0,
+        // 'ParentId': 'abcd',
+        'edit.isEditable': false,
+        'create.canStore': true,
+        'relation.source': this.resourceId + '_pd',
+        'relation.queryKey': 'id',
+        'relation.localKey': '_id',
+        'relation.projectionKey': field.data.key,
+        'updt.sendToDevice': false,
+        'updt.updateSource': 1,
+        'read.getSource': 2,
+      };
+      relationalField.push(newField);
+    });
+    const data = {
+      orgs_id: userCredentials.orgId,
+      users_id: userCredentials.userId,
+      roles_id: userCredentials.roleId,
+      data: relationalField,
+      // viewMapId: this.viewMapId.substring(0, 8),
+      collection: 'fields',
+      action: 1,
+    };
+    this.backendService.write(data).subscribe((result) => {
+      this.updateResource();
+    });
+  }
   //this is used to add relations in many to many
+  addRelationManyToManyDeviceTypes(element: FieldInterface) {
+    console.log('This is the element in tablecard', element, this.viewMap.view);
+
+    // let data: any = {};
+    // data['collection'] = this.element.relation?.source;
+    // data['type'] = 'addRelation';
+    // data['isFieldList'] = false;
+    let keys = Object.keys(this.gridstackPolicy['body']);
+    let fValueIds = this.gridstackPolicy['body'][keys[0]].fValue;
+    // this.tableCardLoading = true;
+
+    // this.gridstackPolicy['body']['00026994']['fValue']=[{}]
+    let newRow: any = {
+      name: '',
+      key: '',
+      valueType: 2,
+      realTimeUpdate: false,
+      'dbConfig.source': this.resourceId + '_pd',
+      'dbConfig.primaryKey': 'id',
+      fType: 2,
+      typeId: [this.resourceId],
+      'dbConfig.dbType': 1,
+      // 'ParentId': 'abcd',
+      'edit.isEditable': true,
+      'create.canStore': true,
+    };
+    if (this.element.key == 'configs') {
+      newRow = {
+        name: '',
+        key: '',
+        valueType: 3,
+        realTimeUpdate: false,
+        'dbConfig.source': 'devices',
+        'dbConfig.primaryKey': '_id',
+        fType: 3,
+        typeId: [this.resourceId],
+        'dbConfig.dbType': 0,
+        // 'ParentId': 'abcd',
+        'edit.isEditable': true,
+        'create.canStore': true,
+        'read.getSource': 2,
+        'updt.sendToDevice': false,
+        'updt.updateSource': 0,
+      };
+    }
+    const tableField = findObjectByKey(
+      this.gridstackPolicy['body'],
+      this.tableKeys[0].key,
+    );
+    console.log('$tableField ', tableField);
+    this.gridstackPolicy['body'][tableField._id]['1240']['fValue'].push(newRow);
+    this.m2mRows.push(newRow);
+
+    setTimeout(() => {
+      this.tableCardLoading = false;
+    });
+    // data['selectedValues'] = fValueIds;
+
+    // const openDialog = this.dialog.open(AddRecourceModalComponent, {
+    //   height: '75vh',
+    //   width: '60vw',
+    //   data: data,
+    // });
+
+    // openDialog.afterClosed().subscribe((result: any) => {
+    //   console.log('This is the selected elements', result);
+    //   if (result && result.length > 0) {
+    //     let updateSource = this.element.dbConfig?.source;
+    //     let updateKey = this.element.key;
+    //     let fValueManyToMany = this.element.fValue;
+    //     let resultIds = [];
+    //     let newIds = structuredClone(result);
+    //     if (!fValueManyToMany) {
+    //       fValueManyToMany = [];
+    //     }
+
+    //     for (let value of fValueManyToMany) {
+    //       resultIds.push(value['_id']);
+    //     }
+
+    //     resultIds = resultIds.concat(result);
+    //     if (updateSource && updateKey && this.resourceId) {
+    //       let obj: any = {
+    //         _id: this.resourceId,
+    //       };
+    //       obj[updateKey] = resultIds;
+    //       let updateData = [obj];
+
+    //       //!CHANGE TO ALL TYPE 12 FIELDS
+    //       // let navBarPolicy = this.commonService.getNavbarPolicy();
+    //       let typeId = this.isCollectionOfType();
+    //       // if (navBarPolicy) {
+    //       //   let bodyKeys = Object.keys(navBarPolicy['body']);
+    //       //   for (let key of bodyKeys) {
+    //       //     if (navBarPolicy['body'][key]) {
+    //       //       let dbConfig = navBarPolicy['body'][key].dbConfig;
+    //       //       let collectionType = dbConfig?.collectionType;
+
+    //       //       if (this.collectionId && this.collectionId === key && collectionType) {
+    //       //         typeId = this.resourceId;
+    //       //       }
+    //       //     }
+    //       //   }
+    //       // }
+
+    //       const userCredentials = this.commonService.getUserCredentials();
+    //       const data: any = {
+    //         orgs_id: userCredentials.orgId,
+    //         viewMapId: this.parentViewMapId,
+    //         users_id: userCredentials.userId,
+    //         roles_id: userCredentials.roleId,
+    //         action: 1,
+    //         data: updateData,
+    //         collection: updateSource,
+    //       };
+    //       if (typeId.length > 0 && updateSource != 'workflows') {
+    //         data['typeId'] = typeId;
+    //       }
+
+    //       console.log('This is the payload', data);
+
+    //       this.backendService.updateAPI(data).subscribe(
+    //         (result: any) => {
+    //           let apiResponse = returnAPIStatus(result.data);
+    //           if (apiResponse.success) {
+    //             // this.commonService.changePage(0);
+
+    //             //give response to table again
+    //             let data: any = [];
+    //             let keys = Object.keys(this.gridstackPolicy['body']);
+    //             let response = result.data[0].data[this.element.key || ''];
+    //             let responseLength = response.length;
+    //             let oldData = this.gridstackPolicy['body'][keys[0]].fValue;
+
+    //             let newData = response.filter((item: any) =>
+    //               newIds.includes(item._id),
+    //             );
+
+    //             let finalData = newData.concat(oldData);
+
+    //             if (finalData.length > this.resourcePerPage) {
+    //               while (finalData.length > this.resourcePerPage) {
+    //                 finalData.pop();
+    //               }
+    //             }
+
+    //             data[this.gridstackPolicy['body'][keys[0]].key] = finalData;
+    //             console.log('This is the data now', data);
+
+    //             //add 1 to paginator
+    //             let headerKeys = Object.keys(this.gridstackPolicy['header']);
+    //             let paginatorValue;
+    //             headerKeys.forEach((headerKey: string) => {
+    //               //add one to paginator
+    //               if (this.gridstackPolicy['header'][headerKey].fType == 20) {
+    //                 if (
+    //                   this.gridstackPolicy['header'][headerKey].fValue !=
+    //                   undefined
+    //                 ) {
+    //                   paginatorValue = responseLength;
+    //                 } else {
+    //                   paginatorValue = responseLength;
+    //                 }
+    //                 data[this.gridstackPolicy['header'][headerKey].key] =
+    //                   paginatorValue;
+    //               }
+    //             });
+
+    //             console.log('This is the data now', data);
+    //             makeGridsterPolicy(
+    //               this.gridstackPolicy['header'],
+    //               this.fields,
+    //               this.fieldView,
+    //               data,
+    //               150, //pass deviceCount here
+    //               this.resourcePerPage, //pass items per page hardcode 50
+    //               this.activePage, //always first page is 1 while init
+    //               this.commonService,
+    //               'list',
+    //               {},
+    //             );
+    //             // this.element.fValue = result.data[0].data[this.element.key || ''];
+    //             makeGridsterPolicy(
+    //               this.gridstackPolicy['body'],
+    //               this.fields,
+    //               this.fieldView,
+    //               data,
+    //               150, //pass deviceCount here
+    //               this.resourcePerPage, //pass items per page hardcode 50
+    //               this.activePage, //always first page is 1 while init
+    //               this.commonService,
+    //               'list',
+    //               {},
+    //             );
+    //             addAffectee(this.commonService, this.gridstackPolicy);
+    //             // this.getViewData(this.readAPIData.query, this.readAPIData.projection,
+    //             //     this.readAPIData.fieldviews_id, this.readAPIData.skip, this.readAPIData.limit,
+    //             //     this.readAPIData.sort);
+
+    //             this.snackBar.openFromComponent(
+    //               ToasterComponent,
+    //               showAPIStatus(
+    //                 result.data || [{ isSuccess: true }],
+    //                 result.message,
+    //                 'Update',
+    //               ),
+    //             );
+    //           } else {
+    //             this.snackBar.openFromComponent(
+    //               ToasterComponent,
+    //               showAPIStatus(
+    //                 [],
+    //                 result.data[apiResponse.failedIndex || 0].message,
+    //                 'Error',
+    //               ),
+    //             );
+    //           }
+    //         },
+    //         (err) => {
+    //           this.snackBar.openFromComponent(
+    //             ToasterComponent,
+    //             showAPIStatus([], err.error.message),
+    //           );
+    //           console.log('search error: ', err);
+    //         },
+    //       );
+    //     }
+    //   }
+    // });
+  }
   addRelationManyToMany(element: FieldInterface) {
     console.log('This is the element in tablecard', element, this.viewMap.view);
 
@@ -883,11 +1722,13 @@ export class TableCardComponent {
 
   //this cta changes representation by edit mode toggle
   editModeToggle(element: FieldInterface) {
+    // this.tableCardBodyLoading = true;
     let bodyKeys = Object.keys(this.gridstackPolicy['body']);
     if (bodyKeys.length > 0) {
       let bodyPolicy = this.gridstackPolicy['body'][bodyKeys[0]];
       let columnKeys = Object.keys(bodyPolicy.childs);
-
+      bodyPolicy.editMode = element.fValue;
+      bodyPolicy['1240'].editMode = element.fValue;
       columnKeys.forEach((columnKey: string) => {
         let columnPolicy = bodyPolicy.childs[columnKey];
         if (columnPolicy.edit.isEditable && columnPolicy.key != 'check') {
@@ -1014,41 +1855,6 @@ export class TableCardComponent {
                   this.readAPIData.sort,
                 );
 
-                //give response to table again
-                // let data: any = [];
-                // let keys = Object.keys(this.gridstackPolicy['body']);
-                // let existingfValue = this.gridstackPolicy['body'][keys[0]].fValue;
-
-                // console.log('This is existing fValue', existingfValue);
-
-                // if (result.data && result.data.length > 0) {
-                //   for (let resultData of result.data) {
-                //     console.log('This is data', resultData);
-
-                //     const findIndex = existingfValue.findIndex(
-                //       (value: any) => value._id == resultData.data._id
-                //     );
-
-                //     findIndex !== -1 && existingfValue.splice(findIndex, 1);
-                //   }
-                // }
-                // data[this.gridstackPolicy['body'][keys[0]].key] = existingfValue;
-                // console.log('this is the data now', data);
-
-                // makeGridsterPolicy(
-                //   this.gridstackPolicy['body'],
-                //   this.fields,
-                //   this.fieldView,
-                //   data,
-                //   150, //pass deviceCount here
-                //   this.resourcePerPage, //pass items per page hardcode 50
-                //   this.activePage, //always first page is 1 while init
-                //   this.commonService,
-                //   'list',
-                //   {}
-                // );
-                // addAffectee(this.commonService, this.gridstackPolicy);
-
                 this.snackBar.openFromComponent(
                   ToasterComponent,
                   showAPIStatus(
@@ -1168,28 +1974,6 @@ export class TableCardComponent {
             (result: any) => {
               let apiResponse = returnAPIStatus(result.data);
               if (apiResponse.success) {
-                // this.commonService.changePage(0);
-
-                //give response to table again
-                // let data: any = [];
-                // let keys = Object.keys(this.gridstackPolicy['body']);
-                // data[this.gridstackPolicy['body'][keys[0]].key] =
-                //   result.data[0].data[this.element.key || ''];
-                // console.log('This is the data now', data);
-                // // this.element.fValue = result.data[0].data[this.element.key || ''];
-                // makeGridsterPolicy(
-                //   this.gridstackPolicy['body'],
-                //   this.fields,
-                //   this.fieldView,
-                //   data,
-                //   150, //pass deviceCount here
-                //   this.resourcePerPage, //pass items per page hardcode 50
-                //   this.activePage, //always first page is 1 while init
-                //   this.commonService,
-                //   'list',
-                //   {}
-                // );
-                // addAffectee(this.commonService, this.gridstackPolicy);
                 //call READ api again
                 this.element.fValue =
                   result.data[0].data[this.element.key || ''];
@@ -2081,11 +2865,11 @@ export class TableCardComponent {
 
     this.router.navigate(['list'], {
       queryParams: {
-      collection:
-        this.element.relation?.source || this.element.dbConfig?.source,
-      tabId: this.element._id,
-      collectionId: this.viewMapSource,
-      magic: true,
+        collection:
+          this.element.relation?.source || this.element.dbConfig?.source,
+        tabId: this.element._id,
+        collectionId: this.viewMapSource,
+        magic: true,
       },
       state: {
         collection:

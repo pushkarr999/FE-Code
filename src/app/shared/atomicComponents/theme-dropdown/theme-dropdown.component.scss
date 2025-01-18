@@ -13,6 +13,21 @@
     stroke: #adb5bd;
   }
 }
+.labelDiv {
+  font-size: 12px !important;
+  font-family: poppins;
+  color: #6c757d;
+  max-width: 37ch;
+  text-overflow: ellipsis !important;
+  display: flex;
+  overflow: hidden;
+  flex-wrap: nowrap;
+  white-space: nowrap;
+}
+.placeHolderDiv {
+  color: #adb5bd !important;
+  line-height: 20px;
+}
 .iconInDropdown {
   width: 1rem;
 }
@@ -165,7 +180,7 @@
   );
 }
 ::ng-deep .mat-mdc-option.mat-mdc-option-active.mdc-list-item {
-  background-color: transparent !important;
+  // background-color: transparent !important;
 }
 // }
 .iconStyle {

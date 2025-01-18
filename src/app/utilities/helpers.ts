@@ -80,6 +80,7 @@ export const makeGridsterPolicy = (
     const fieldViewIndex = fieldViews.findIndex((fieldView: FieldInterface) => {
       return fieldView._id == policy[element].fieldviews_id;
     });
+
     if (fieldViewIndex != -1 && fieldIndex != -1) {
       policy[element] = {
         ...policy[element],
@@ -1270,6 +1271,7 @@ export const getKeysFromViewMap = (
   }
   if (!isNotPresent(viewMap['body'])) {
     let body: { [key: string]: viewMapHelperInterface } = viewMap['body'];
+
     getKeysFromObject(
       body,
       keys,
@@ -1678,28 +1680,19 @@ function parseExpression(tokens: string[]): Expression {
   let currentExpr: Expression = { operator: 'and', expression: [] };
 
   for (let i = 0; i < tokens.length; i++) {
-    console.log(
-      'Convert operator in helper token in parseExpression ',
-      tokens[i],
-    );
     const token = tokens[i];
+    console.log("Convert operator in helper tokens parseExpression ", token)
     if (token === '(') {
       stack.push(currentExpr);
       currentExpr = { operator: 'and', expression: [] };
     } else if (token === ')') {
       const expr = currentExpr;
       currentExpr = stack.pop()!;
-      console.log('Parse expression after stack pop currentExpr ', currentExpr);
       currentExpr.expression!.push(expr);
     } else if (token === 'and' || token === 'or') {
       currentExpr.operator = token;
     } else {
       const comparison = parseComparison(tokens.slice(i));
-      console.log(
-        'Convert operator in helper tokens current expression ',
-        structuredClone(comparison),
-        currentExpr,
-      );
       if (comparison.operator === 'in' || comparison.operator === 'nin') {
         i += comparison.value.length; // skip value till length of array
       } else {
@@ -1717,9 +1710,15 @@ function parseComparison(tokens: string[]): Expression {
   let [field, op, value] = tokens;
   const operator = convertOperator(op);
   const booleanOperator = tokens.findIndex((t) => t === 'and' || t === 'or');
+  console.log("Convert operator in helper tokens booleanOperator ", booleanOperator)
   if (operator === 'in' || operator === 'nin') {
-    value =
-      '[' + tokens.slice(tokens.indexOf(operator) + 1, booleanOperator) + ']';
+    if(booleanOperator != -1){
+      value =
+        '[' + tokens.slice(tokens.indexOf(operator) + 1, booleanOperator) + ']';
+    }else{
+      value =
+      '[' + tokens.slice(tokens.indexOf(operator) + 1) + ']';
+    }
   }
   console.log('Convert operator in helper tokens:', tokens, field, op, value);
   return {
@@ -1730,7 +1729,6 @@ function parseComparison(tokens: string[]): Expression {
 }
 
 function convertOperator(op: string): Comparison {
-  console.log('Convert operator in helper ', op);
   switch (op) {
     case 'eq':
       return 'eq';
@@ -1754,7 +1752,6 @@ function convertOperator(op: string): Comparison {
 }
 
 function convertValue(value: any): any {
-  console.log('Convert operator in helper Value of convertValue', value);
 
   if (value === "''" || value === '""') return '';
   if (value === 'true') return true;
@@ -1792,7 +1789,7 @@ export function jsonToInfix(json: any) {
     return Math.floor(newDate.getTime() / 1000);
   }
   function buildInfix(expression: any) {
-    console.log('helper jsontoInfix buildInfix', expression);
+    // console.log('buildInfix', expression);
 
     if (expression.hasOwnProperty('field')) {
       // console.log('buildInfix inside', expression, typeof expression.type);
@@ -2556,7 +2553,12 @@ export function parseTypeSelectionAndM2MField(
     } else if (
       element[1240].valRepresentation === REV_VAL_REPRESENTATION['DROPDOWN']
     ) {
-      switch (element.type) {
+      console.log(
+        'Type selection returning: ',
+        element,
+        value[element.key as string]?.key,
+      );
+      switch (element.fType) {
         case REV_TYPE_ENUM['MANY2ONE']:
           return value[element.key as string] != undefined
             ? value[element.key as string].key
@@ -2791,7 +2793,7 @@ export function fixLayoutWithScreenSize(
       if (element[screenSize]?.valRepresentation == 44) {
         extraRowForMagicMode = 0;
       }
-      const totalRows = Math.ceil(childRows * 2 + 1.5) + extraRowForMagicMode;
+      const totalRows = Math.ceil(childRows) + extraRowForMagicMode;
       maxHeight[1] = maxHeight[1] + totalRows;
       currentY[1] = currentY[1] + totalRows;
     }
@@ -2842,8 +2844,7 @@ export function fixLayoutWithScreenSize(
       }
 
       //a buffer of 2 is added
-      const totalRows =
-        Math.ceil(childRows * 2 + 1.5) + extraRowForMagicMode + 2;
+      const totalRows = Math.ceil(childRows) + extraRowForMagicMode + 2;
 
       maxHeight[element.layout.x] = maxHeight[element.layout.x] + totalRows;
 
@@ -3608,7 +3609,7 @@ export function applyAffectedv2(
                 userCredentials: userCredentials,
               };
             }
-            const exprReturn = evaluateFunction(
+            let exprReturn = evaluateFunction(
               aff.expr,
               dependentFieldData,
               dependentField,
@@ -3623,7 +3624,7 @@ export function applyAffectedv2(
               }
               if (expr === 'visible.isVisible') reCalculate = true;
             }
-            console.log('fieldDef', fieldDef, exprReturn);
+            console.log('fieldDef', structuredClone(fieldDef), exprReturn);
 
             if (
               Object.keys(exprReturn || {}).length != 0 &&
@@ -3632,7 +3633,6 @@ export function applyAffectedv2(
               const unflattenExprR = unflattenExprReturn(exprReturn);
               const updatedField = updateJSON(fieldDef, unflattenExprR);
               fieldDef = structuredClone(updatedField);
-              applyEditableAndVisibleToChild(fieldDef);
               if (resize && reCalculate) {
                 commonService?.setReCalculateContainer(resize);
               }
@@ -3689,9 +3689,6 @@ export function findMatchingFields(
   for (const fieldid in policy) {
     const currentField = policy[fieldid];
     let keyIndex;
-    // Check if the key matches
-    console.log('currentfield', currentField, fieldid);
-
     if (currentField.key) {
       keyIndex = keys.indexOf(currentField.key);
       if (keyIndex !== -1) {

@@ -10,7 +10,7 @@ import {
 } from '@angular/core';
 import { MatSnackBar } from '@angular/material/snack-bar';
 import { GridStack, GridStackOptions } from 'gridstack';
-import { Observable, Subscription } from 'rxjs';
+import { Observable, Subscription, filter } from 'rxjs';
 import { BackendService } from 'src/app/core/commonServices/backend.service';
 import { CommonService } from 'src/app/core/commonServices/common.service';
 import {
@@ -134,16 +134,19 @@ export class FilterContentComponent implements OnChanges {
 
   saved_key!: string | undefined;
   saveKeyInViewMap!: string;
+  activatedRouteSubscription!: Subscription;
   // completeViewMap!: any;
   // viewMap!: ViewMapInterface;
 
   ngOnInit() {
     console.log('Filter content is getting init');
-    this.activatedRoute.queryParams.subscribe((params) => {
-      if (params['collection'] != undefined) {
-        this.collection = params['collection'];
-      }
-    });
+    this.activatedRouteSubscription = this.activatedRoute.queryParams.subscribe(
+      (params) => {
+        if (params['collection'] != undefined) {
+          this.collection = params['collection'];
+        }
+      },
+    );
 
     this.deleteFilterSubscription = this.commonService
       .getDeleteFilterListener()
@@ -263,6 +266,10 @@ export class FilterContentComponent implements OnChanges {
       this.checkboxListenerSubscription.unsubscribe();
     this.deleteFilterSubscription &&
       this.deleteFilterSubscription.unsubscribe();
+    console.log('FILTER IS DESTROYED');
+    if (this.activatedRouteSubscription)
+      this.activatedRouteSubscription.unsubscribe();
+    this.commonService.setGridInitialized('searchDestroyed');
   }
 
   ngOnChanges(changes: SimpleChanges) {

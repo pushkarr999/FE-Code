@@ -3,20 +3,13 @@ import {
   OnDestroy,
   OnInit,
   ElementRef,
-  ChangeDetectionStrategy,
-  ChangeDetectorRef,
+  ViewChild,
 } from '@angular/core';
-import { MatDialog, MAT_DIALOG_DATA } from '@angular/material/dialog';
+import { MatDialog } from '@angular/material/dialog';
 import { MatSnackBar } from '@angular/material/snack-bar';
-import { ActivatedRoute, NavigationEnd, Router } from '@angular/router';
-import {
-  CompactType,
-  DisplayGrid,
-  GridType,
-  GridsterConfig,
-} from 'angular-gridster2';
-import { GridItemHTMLElement, GridStack, GridStackOptions } from 'gridstack';
-import { Subscription, filter } from 'rxjs';
+import { ActivatedRoute, Router } from '@angular/router';
+import { GridStackOptions } from 'gridstack';
+import { Subscription, debounceTime, filter } from 'rxjs';
 import { BackendService } from 'src/app/core/commonServices/backend.service';
 import { CommonService } from 'src/app/core/commonServices/common.service';
 import { SocketService } from 'src/app/core/realTimeService/socketService';
@@ -24,12 +17,13 @@ import { AddWidgetModalComponent } from 'src/app/shared/atomicComponents/addWidg
 import { ToasterComponent } from 'src/app/shared/atomicComponents/toaster/toaster.component';
 import {
   REV_TYPE_ENUM,
-  REV_VAL_REPRESENTATION,
   VALUE_TYPE_ENUM,
   rowsBasedOnValRepresentation,
   SUCCESS,
   FAILURE,
   API_SUCCESS,
+  REV_VAL_REPRESENTATION,
+  LOADER_FALLBACK_TIMEOUT,
 } from 'src/app/utilities/constants/constants';
 import {
   addAffectee,
@@ -65,9 +59,6 @@ import FieldInterface from 'src/app/utilities/interfaces/field.interface';
 import ViewMapInterface, {
   viewMapHelperInterface,
 } from 'src/app/utilities/interfaces/viewMap.interface';
-
-import { Socket } from 'socket.io-client';
-import { UNAUTHORIZED } from 'src/app/utilities/constants/statusCode';
 import { ChangePasswordModalComponent } from 'src/app/shared/atomicComponents/change-password-modal/change-password-modal.component';
 import BreadcrumbInterface from 'src/app/utilities/interfaces/breadcrumb.interface';
 
@@ -100,8 +91,8 @@ export class DetailViewComponent implements OnInit, OnDestroy {
   isMagicModeEnabled: boolean = false;
   isBodyLoading: boolean = false;
   noViewMapFound: boolean = false;
-  fields!: FieldInterface[];
-  fieldViews!: FieldInterface[];
+  fields!: any;
+  fieldViews!: any;
   data: any;
   entireCommonViewMap: any;
   entireTypeViewMap: any;
@@ -139,8 +130,10 @@ export class DetailViewComponent implements OnInit, OnDestroy {
   };
   isLoading: Boolean = true;
   isWorkflow: boolean = false;
+  timeOutId!: ReturnType<typeof setTimeout>;
   subscription!: Subscription;
   pageListener!: Subscription;
+  updateDataInPolicySubscription!: Subscription;
   magicListener!: Subscription;
   canvasKeysInCommon: any;
   widgetViewMapsInCommon: any = [];
@@ -148,6 +141,7 @@ export class DetailViewComponent implements OnInit, OnDestroy {
   widgetDataPerCanvasKeyInType: any = {};
   getTriggerGetViewMapSubscription!: Subscription;
   commonViewMapSubscription!: Subscription;
+  activatedRouteSubscription!: Subscription;
   gridstackOptions: GridStackOptions = {
     staticGrid: false,
     animate: false,
@@ -222,7 +216,10 @@ export class DetailViewComponent implements OnInit, OnDestroy {
   viewMapRecordSubscription!: Subscription;
   nameField: FieldInterface | null = null;
   breadcrumb!: BreadcrumbInterface[];
-
+  gridInitSubscription!: Subscription;
+  gridInits: number = 0;
+  numberOfGridsForLoaderInit: number = 0;
+  @ViewChild('bodyContainer') bodyContainer!: ElementRef;
   sendMsg() {
     this.socketService.sendMessage(
       this.resourceId,
@@ -306,6 +303,34 @@ export class DetailViewComponent implements OnInit, OnDestroy {
         }
       });
 
+    this.gridInitSubscription = this.commonService
+      .getGridInitialized()
+      .pipe(
+        filter((element: string) => {
+          return element != undefined && element.includes('container');
+        }),
+      )
+      .subscribe((element: string) => {
+        if (element == 'containerInit') {
+          this.numberOfGridsForLoaderInit += 1;
+        } else if (element == 'containerDestroy') {
+          this.numberOfGridsForLoaderInit -= 1;
+        } else if (element == 'container') {
+          this.gridInits += 1;
+          this.isBodyLoading = true;
+          if (
+            this.bodyContainer &&
+            this.gridInits == this.numberOfGridsForLoaderInit
+          ) {
+            console.log('Stop the loader now', this.timeOutId);
+
+            this.bodyContainer.nativeElement.style.display = 'block';
+            this.isBodyLoading = false;
+            clearTimeout(this.timeOutId);
+          }
+        }
+      });
+
     this.subscription = this.commonService
       .getCtaListener()
       .subscribe((element: FieldInterface) => {
@@ -343,110 +368,121 @@ export class DetailViewComponent implements OnInit, OnDestroy {
             this.viewMapTypes.push([]);
           }
           this.viewMapTypes[1] = { _id: data.id };
-          this.getViewMap(data.id, false, true);
+
+          //giving error in case of magic mode change viewMap
+          if (this.collectionId) this.getViewMap(data.id, false, true);
         }
       });
 
     // this.resourceId = this.route.url.split('/').at(-1) as string;
-    this.activatedRoute.queryParams.subscribe((params) => {
-      this.commonService.resetGlobalFormValue();
-      if (params['resourceType'] != undefined) {
-        this.resourceType = params['resourceType'];
-      }
-      if (params['resourceId'] != undefined) {
-        if (this.resourceId) {
-          this.socketService.leaveRoom(
-            this.collection + this.resourceId,
-            this.socketConnected,
+    this.activatedRouteSubscription = this.activatedRoute.queryParams.subscribe(
+      (params) => {
+        this.commonService.resetGlobalFormValue();
+        clearTimeout(this.timeOutId);
+        if (params['resourceType'] != undefined) {
+          this.resourceType = params['resourceType'];
+        }
+        if (params['resourceId'] != undefined) {
+          if (this.resourceId) {
+            this.socketService.leaveRoom(
+              this.collection + this.resourceId,
+              this.socketConnected,
+            );
+          }
+          this.resourceId = params['resourceId'];
+
+          this.commonService.setResourceID(this.resourceId);
+        } else if (params['magic'] != 'true') {
+          const url = this.route.url.replace('detail', 'list');
+          this.route.navigateByUrl(url);
+        }
+
+        if (params['collection'] != undefined) {
+          this.collection = params['collection'];
+
+          //!HARDCODE FOR WORKFLOW DETAIL VIEW
+          if (this.collection == 'workflows') {
+            this.isWorkflow = true;
+          }
+        }
+        if (params['collectionId'] != undefined) {
+          this.collectionId = params['collectionId'];
+        }
+
+        if (params['typeId'] != undefined) {
+          this.typeId = params['typeId'];
+        }
+        if (this.route.url.includes('magic=true')) {
+          this.isMagicModeEnabled = true;
+        } else {
+          this.isMagicModeEnabled = false;
+        }
+
+        if (!this.isMagicModeEnabled) {
+          this.socketConnected = this.socketService.connect(
+            this.commonService,
+            this.collection,
+            this.resourceId,
           );
         }
-        this.resourceId = params['resourceId'];
 
-        this.commonService.setResourceID(this.resourceId);
-      } else if (params['magic'] != 'true') {
-        const url = this.route.url.replace('detail', 'list');
-        this.route.navigateByUrl(url);
-      }
-
-      if (params['collection'] != undefined) {
-        this.collection = params['collection'];
-
-        //!HARDCODE FOR WORKFLOW DETAIL VIEW
-        if (this.collection == 'workflows') {
-          this.isWorkflow = true;
+        // console.log("Params key in detail view while setting navigation key",params['key'])
+        if (params['key'] !== undefined) {
+          this.navigationKey = params['key'];
+          this.commonService.setNavigationKey(params['key']);
         }
-      }
-      if (params['collectionId'] != undefined) {
-        this.collectionId = params['collectionId'];
-      }
-      if (params['typeId'] != undefined) {
-        this.typeId = params['typeId'];
-      }
-      if (!this.isMagicModeEnabled) {
-        this.socketConnected = this.socketService.connect(
-          this.commonService,
-          this.collection,
-          this.resourceId,
-        );
-      }
 
-      //re-init flag when route params are changed
-      if (params['magic'] != undefined) {
-        this.isMagicModeEnabled = params['magic'];
-      }
-      // console.log("Params key in detail view while setting navigation key",params['key'])
-      if (params['key'] !== undefined) {
-        this.navigationKey = params['key'];
-        this.commonService.setNavigationKey(params['key']);
-      }
-      const viewMapModeEnabled = this.commonService.getViewMapMode();
-      if (!this.isMagicModeEnabled || this.resourceId != undefined) {
-        if (this.resourceId == 'addRecord') {
-          this.getViewMap('00000000', true, false);
-        } else if (this.resourceId == 'addResource') {
-          const selectedElementData =
-            this.commonService.getselectElementForAddResource();
-          if (selectedElementData != null) {
-            this.getViewMap('00000000', true, false, true);
-            this.getViewMap(this.resourceType, false, false, true);
-          } else {
-            const qParams = this.activatedRoute.snapshot.queryParams;
-
-            this.route.navigate(['list'], {
-              queryParams: {
-                key: this.navigationKey,
-                collection: qParams['collection'],
-
-                collectionId: qParams['collectionId'],
-                tabId: qParams['tabId'],
-              },
-            });
-          }
-        } else {
+        if (this.resourceId != undefined) {
+          //only call if viewMap was blank
           this.getViewMap();
         }
-      } else if (viewMapModeEnabled) {
-        console.log('$viewMapModeEnabled');
-        const isGeneric = this.typeId == '00000000';
-        this.getViewMap(this.typeId, false);
-      }
-      const navbarPolicy = this.commonService.getNavbarPolicy();
-      if (!!navbarPolicy && !!navbarPolicy['body']) {
-        const navbarPolicyBody = navbarPolicy['body'];
-        Object.keys(navbarPolicyBody).forEach((navPolicyBody) => {
-          if (navbarPolicyBody[navPolicyBody].key == this.navigationKey) {
-            this.collectionType = navbarPolicyBody[navPolicyBody].dbConfig
-              ?.collectionType as boolean;
-            if (
-              this.collection == 'workflows' &&
-              this.resourceId != 'addRecord'
-            ) {
-              this.collectionType = true;
+        const viewMapModeEnabled = this.commonService.getViewMapMode();
+        if (!this.isMagicModeEnabled || this.resourceId != undefined) {
+          if (this.resourceId == 'addRecord') {
+            this.getViewMap('00000000', true, false);
+          } else if (this.resourceId == 'addResource') {
+            const selectedElementData =
+              this.commonService.getselectElementForAddResource();
+            if (selectedElementData != null) {
+              this.getViewMap('00000000', true, false, true);
+              this.getViewMap(this.resourceType, false, false, true);
+            } else {
+              const qParams = this.activatedRoute.snapshot.queryParams;
+
+              this.route.navigate(['list'], {
+                queryParams: {
+                  key: this.navigationKey,
+                  collection: qParams['collection'],
+
+                  collectionId: qParams['collectionId'],
+                  tabId: qParams['tabId'],
+                },
+              });
             }
           }
-        });
-      }
-    });
+        } else if (viewMapModeEnabled) {
+          console.log('$viewMapModeEnabled');
+          const isGeneric = this.typeId == '00000000';
+          this.getViewMap(this.typeId, false);
+        }
+        const navbarPolicy = this.commonService.getNavbarPolicy();
+        if (!!navbarPolicy && !!navbarPolicy['body']) {
+          const navbarPolicyBody = navbarPolicy['body'];
+          Object.keys(navbarPolicyBody).forEach((navPolicyBody) => {
+            if (navbarPolicyBody[navPolicyBody].key == this.navigationKey) {
+              this.collectionType = navbarPolicyBody[navPolicyBody].dbConfig
+                ?.collectionType as boolean;
+              if (
+                this.collection == 'workflows' &&
+                this.resourceId != 'addRecord'
+              ) {
+                this.collectionType = true;
+              }
+            }
+          });
+        }
+      },
+    );
 
     this.getTriggerGetViewMapSubscription = this.commonService
       .getTriggerGetViewMap()
@@ -463,25 +499,786 @@ export class DetailViewComponent implements OnInit, OnDestroy {
             JSON.stringify(currentDataArray) !=
             JSON.stringify(this.viewMapDataArray)
           ) {
-            console.log('trigger getViewMap');
+            console.log('trigger getViewMap', data);
             this.viewMapDataArray = currentDataArray;
             const developerMode = this.commonService.getDeveloperMode();
             const viewMapModeEnabled = this.commonService.getViewMapMode();
-            console.log('$viewMapModeEnabled', viewMapModeEnabled);
             if (this.resourceId == undefined && !viewMapModeEnabled) {
               this.getViewMap(data[0]._id, true);
               if (data[1] !== undefined) {
                 this.getViewMap(data[1]._id, false);
               }
               if (data.length == 1 && this.collection != 'workflows') {
-                // !DOING THIS FOR TIMEBEING
-
+                // !DOING THIS FOR TIME BEING
                 this.noViewMapFound = true;
               }
             } else {
               this.getViewMap(this.typeId, false);
             }
           } else {
+          }
+        }
+      });
+
+    //when we update field, fieldview update it in policy
+    this.updateDataInPolicySubscription = this.commonService
+      .getUpdateDataInPolicyListener()
+      .subscribe((element: any) => {
+        console.log('This is the updated data', element);
+        if (
+          element.type == 'field' ||
+          element.type == 'form_global_fields' ||
+          element.type == 'form_fields'
+        ) {
+          let foundInGeneric = true;
+          for (let field of this.genericFields) {
+            if (field._id == element.data._id) {
+              foundInGeneric = true;
+              let dataKeys = Object.keys(element.data);
+              for (let dataKey of dataKeys) {
+                field[dataKey] = element.data[dataKey];
+              }
+            }
+          }
+
+          if (this.fields) {
+            for (let field of this.fields) {
+              if (field._id == element.data._id) {
+                foundInGeneric = false;
+                let dataKeys = Object.keys(element.data);
+                for (let dataKey of dataKeys) {
+                  field[dataKey] = element.data[dataKey];
+                }
+              }
+            }
+          }
+
+          if (foundInGeneric) {
+            makeGridsterPolicy(
+              this.genericGridsterPolicy['body'],
+              this.genericFields,
+              this.genericFieldViews,
+              this.genericdata,
+              0,
+              0,
+              0,
+              this.commonService,
+            );
+
+            const containerArray = findObjectWithValRepresentation(
+              this.genericGridsterPolicy['body'],
+              '1240',
+              26,
+              [],
+            );
+
+            const isMagicEnabled = this.commonService.getMagicMode();
+
+            containerArray.forEach((containerObject: any) => {
+              const output = fixLayoutWithScreenSize(
+                containerObject['1240'].childs,
+                rowsBasedOnValRepresentation,
+                '1240',
+                isMagicEnabled,
+              );
+              const maxHeight = Math.max(
+                output.maxHeight[0],
+                output.maxHeight[1],
+              );
+              containerObject['1240'].layout.rows =
+                Math.ceil(maxHeight * 1.5) + 3;
+
+              this.genericContainerHeight = maxHeight * 1.5 * 16 + 48;
+            });
+          } else {
+            makeGridsterPolicy(
+              this.gridsterPolicy['body'],
+              this.fields,
+              this.fieldViews,
+              this.data,
+              0,
+              0,
+              0,
+              this.commonService,
+            );
+
+            const containerArray = findObjectWithValRepresentation(
+              this.gridsterPolicy['body'],
+              '1240',
+              26,
+              [],
+            );
+
+            const isMagicEnabled = this.commonService.getMagicMode();
+
+            containerArray.forEach((containerObject: any) => {
+              const output = fixLayoutWithScreenSize(
+                containerObject['1240'].childs,
+                rowsBasedOnValRepresentation,
+                '1240',
+                isMagicEnabled,
+              );
+              const maxHeight = Math.max(
+                output.maxHeight[0],
+                output.maxHeight[1],
+              );
+              containerObject['1240'].layout.rows =
+                Math.ceil(maxHeight * 1.5) + 3;
+            });
+          }
+        }
+
+        if (
+          element.type == 'fieldView' ||
+          element.type == 'form_global_fieldviews' ||
+          element.type == 'form_fieldviews'
+        ) {
+          let foundInGeneric = true;
+          for (let fieldView of this.genericFieldViews) {
+            if (fieldView._id == element.data._id) {
+              foundInGeneric = true;
+              if (fieldView.view) fieldView.view = element.data.view;
+            }
+          }
+
+          if (this.fieldViews) {
+            for (let fieldView of this.fieldViews) {
+              if (fieldView._id == element.data._id) {
+                foundInGeneric = false;
+                if (fieldView.view) fieldView.view = element.data.view;
+              }
+            }
+          }
+
+          if (foundInGeneric) {
+            makeGridsterPolicy(
+              this.genericGridsterPolicy['body'],
+              this.genericFields,
+              this.genericFieldViews,
+              this.genericdata,
+              0,
+              0,
+              0,
+              this.commonService,
+            );
+
+            const containerArray = findObjectWithValRepresentation(
+              this.genericGridsterPolicy['body'],
+              '1240',
+              26,
+              [],
+            );
+
+            const isMagicEnabled = this.commonService.getMagicMode();
+
+            containerArray.forEach((containerObject: any) => {
+              const output = fixLayoutWithScreenSize(
+                containerObject['1240'].childs,
+                rowsBasedOnValRepresentation,
+                '1240',
+                isMagicEnabled,
+              );
+              const maxHeight = Math.max(
+                output.maxHeight[0],
+                output.maxHeight[1],
+              );
+              containerObject['1240'].layout.rows =
+                Math.ceil(maxHeight * 1.5) + 3;
+
+              this.genericContainerHeight = maxHeight * 1.5 * 16 + 48;
+            });
+          } else {
+            makeGridsterPolicy(
+              this.gridsterPolicy['body'],
+              this.fields,
+              this.fieldViews,
+              this.data,
+              0,
+              0,
+              0,
+              this.commonService,
+            );
+
+            const containerArray = findObjectWithValRepresentation(
+              this.gridsterPolicy['body'],
+              '1240',
+              26,
+              [],
+            );
+
+            const isMagicEnabled = this.commonService.getMagicMode();
+
+            containerArray.forEach((containerObject: any) => {
+              const output = fixLayoutWithScreenSize(
+                containerObject['1240'].childs,
+                rowsBasedOnValRepresentation,
+                '1240',
+                isMagicEnabled,
+              );
+              const maxHeight = Math.max(
+                output.maxHeight[0],
+                output.maxHeight[1],
+              );
+              containerObject['1240'].layout.rows =
+                Math.ceil(maxHeight * 1.5) + 3;
+            });
+          }
+        }
+
+        if (element.type == 'reorder') {
+          let foundInGeneric = undefined;
+          for (let fieldView of this.genericFieldViews) {
+            for (let fieldViewUpdated of element.data.update) {
+              if (fieldView._id == fieldViewUpdated.data._id) {
+                foundInGeneric = true;
+                if (fieldView.view) {
+                  fieldView.view = fieldViewUpdated.data.view;
+                }
+              }
+            }
+          }
+
+          if (this.fieldViews) {
+            for (let fieldView of this.fieldViews) {
+              for (let fieldViewUpdated of element.data.fieldViews) {
+                if (fieldView._id == fieldViewUpdated.data._id) {
+                  foundInGeneric = false;
+                  if (fieldView.view) {
+                    fieldView.view = fieldViewUpdated.data.view;
+                  }
+                }
+              }
+            }
+          }
+
+          if (foundInGeneric == true) {
+            makeGridsterPolicy(
+              this.genericGridsterPolicy['body'],
+              this.genericFields,
+              this.genericFieldViews,
+              this.genericdata,
+              0,
+              0,
+              0,
+              this.commonService,
+            );
+
+            const containerArray = findObjectWithValRepresentation(
+              this.genericGridsterPolicy['body'],
+              '1240',
+              26,
+              [],
+            );
+
+            const isMagicEnabled = this.commonService.getMagicMode();
+
+            containerArray.forEach((containerObject: any) => {
+              const output = fixLayoutWithScreenSize(
+                containerObject['1240'].childs,
+                rowsBasedOnValRepresentation,
+                '1240',
+                isMagicEnabled,
+              );
+              const maxHeight = Math.max(
+                output.maxHeight[0],
+                output.maxHeight[1],
+              );
+              containerObject['1240'].layout.rows =
+                Math.ceil(maxHeight * 1.5) + 3;
+
+              this.genericContainerHeight = maxHeight * 1.5 * 16 + 48;
+            });
+          } else if (foundInGeneric == false) {
+            makeGridsterPolicy(
+              this.gridsterPolicy['body'],
+              this.fields,
+              this.fieldViews,
+              this.data,
+              0,
+              0,
+              0,
+              this.commonService,
+            );
+
+            const containerArray = findObjectWithValRepresentation(
+              this.gridsterPolicy['body'],
+              '1240',
+              26,
+              [],
+            );
+
+            const isMagicEnabled = this.commonService.getMagicMode();
+
+            containerArray.forEach((containerObject: any) => {
+              const output = fixLayoutWithScreenSize(
+                containerObject['1240'].childs,
+                rowsBasedOnValRepresentation,
+                '1240',
+                isMagicEnabled,
+              );
+              const maxHeight = Math.max(
+                output.maxHeight[0],
+                output.maxHeight[1],
+              );
+              containerObject['1240'].layout.rows =
+                Math.ceil(maxHeight * 1.5) + 3;
+            });
+          } else {
+            makeGridsterPolicy(
+              this.genericGridsterPolicy['body'],
+              this.genericFields,
+              this.genericFieldViews,
+              this.genericdata,
+              0,
+              0,
+              0,
+              this.commonService,
+            );
+            const isMagicEnabled = this.commonService.getMagicMode();
+            const containerArrayGeneric = findObjectWithValRepresentation(
+              this.genericGridsterPolicy['body'],
+              '1240',
+              26,
+              [],
+            );
+
+            containerArrayGeneric.forEach((containerObject: any) => {
+              const output = fixLayoutWithScreenSize(
+                containerObject['1240'].childs,
+                rowsBasedOnValRepresentation,
+                '1240',
+                isMagicEnabled,
+              );
+              const maxHeight = Math.max(
+                output.maxHeight[0],
+                output.maxHeight[1],
+              );
+              containerObject['1240'].layout.rows =
+                Math.ceil(maxHeight * 1.5) + 3;
+
+              this.genericContainerHeight = maxHeight * 1.5 * 16 + 48;
+            });
+
+            makeGridsterPolicy(
+              this.gridsterPolicy['body'],
+              this.fields,
+              this.fieldViews,
+              this.data,
+              0,
+              0,
+              0,
+              this.commonService,
+            );
+
+            const containerArray = findObjectWithValRepresentation(
+              this.gridsterPolicy['body'],
+              '1240',
+              26,
+              [],
+            );
+
+            containerArray.forEach((containerObject: any) => {
+              const output = fixLayoutWithScreenSize(
+                containerObject['1240'].childs,
+                rowsBasedOnValRepresentation,
+                '1240',
+                isMagicEnabled,
+              );
+              const maxHeight = Math.max(
+                output.maxHeight[0],
+                output.maxHeight[1],
+              );
+              containerObject['1240'].layout.rows =
+                Math.ceil(maxHeight * 1.5) + 3;
+            });
+          }
+        }
+
+        if (element.type == 'create') {
+          let viewMap = element.data.viewMap;
+
+          if (viewMap._id == this.entireCommonViewMap._id) {
+            this.genericGridsterPolicy['body'] = structuredClone(
+              viewMap.view.body,
+            );
+            //push field and fieldViews
+            if (this.genericFields) {
+              let createdFields = element.data.field;
+              for (let fields of createdFields) {
+                this.genericFields.push(fields.data);
+              }
+            }
+
+            if (this.genericFieldViews) {
+              let createdFieldViews = element.data.fieldViews;
+              for (let fieldViews of createdFieldViews) {
+                this.genericFieldViews.push(fieldViews.data);
+              }
+            }
+          } else {
+            this.gridsterPolicy['body'] = structuredClone(viewMap.view.body);
+            //push field and fieldViews
+            if (this.fields) {
+              let createdFields = element.data.field;
+              for (let fields of createdFields) {
+                this.fields.push(fields.data);
+              }
+            }
+
+            if (this.fieldViews) {
+              let createdFieldViews = element.data.fieldViews;
+              for (let fieldViews of createdFieldViews) {
+                this.fieldViews.push(fieldViews.data);
+              }
+            }
+          }
+          let foundInGeneric = undefined;
+          for (let fieldView of this.genericFieldViews) {
+            for (let fieldViewUpdated of element.data.update) {
+              if (fieldView._id == fieldViewUpdated.data._id) {
+                foundInGeneric = true;
+                if (fieldView.view) {
+                  fieldView.view = fieldViewUpdated.data.view;
+                }
+              }
+            }
+          }
+
+          if (this.fieldViews) {
+            for (let fieldView of this.fieldViews) {
+              for (let fieldViewUpdated of element.data.update) {
+                if (fieldView._id == fieldViewUpdated.data._id) {
+                  foundInGeneric = false;
+                  if (fieldView.view) {
+                    fieldView.view = fieldViewUpdated.data.view;
+                  }
+                }
+              }
+            }
+          }
+
+          console.log('found in generic', foundInGeneric);
+
+          if (foundInGeneric == true) {
+            makeGridsterPolicy(
+              this.genericGridsterPolicy['body'],
+              this.genericFields,
+              this.genericFieldViews,
+              this.genericdata,
+              0,
+              0,
+              0,
+              this.commonService,
+            );
+
+            const containerArray = findObjectWithValRepresentation(
+              this.genericGridsterPolicy['body'],
+              '1240',
+              26,
+              [],
+            );
+
+            const isMagicEnabled = this.commonService.getMagicMode();
+
+            containerArray.forEach((containerObject: any) => {
+              const output = fixLayoutWithScreenSize(
+                containerObject['1240'].childs,
+                rowsBasedOnValRepresentation,
+                '1240',
+                isMagicEnabled,
+              );
+              const maxHeight = Math.max(
+                output.maxHeight[0],
+                output.maxHeight[1],
+              );
+              containerObject['1240'].layout.rows =
+                Math.ceil(maxHeight * 1.5) + 3;
+
+              this.genericContainerHeight = maxHeight * 1.5 * 16 + 48;
+            });
+          } else if (foundInGeneric == false) {
+            makeGridsterPolicy(
+              this.gridsterPolicy['body'],
+              this.fields,
+              this.fieldViews,
+              this.data,
+              0,
+              0,
+              0,
+              this.commonService,
+            );
+
+            const containerArray = findObjectWithValRepresentation(
+              this.gridsterPolicy['body'],
+              '1240',
+              26,
+              [],
+            );
+
+            const isMagicEnabled = this.commonService.getMagicMode();
+
+            containerArray.forEach((containerObject: any) => {
+              const output = fixLayoutWithScreenSize(
+                containerObject['1240'].childs,
+                rowsBasedOnValRepresentation,
+                '1240',
+                isMagicEnabled,
+              );
+              const maxHeight = Math.max(
+                output.maxHeight[0],
+                output.maxHeight[1],
+              );
+              containerObject['1240'].layout.rows =
+                Math.ceil(maxHeight * 1.5) + 3;
+            });
+          } else {
+            makeGridsterPolicy(
+              this.genericGridsterPolicy['body'],
+              this.genericFields,
+              this.genericFieldViews,
+              this.genericdata,
+              0,
+              0,
+              0,
+              this.commonService,
+            );
+            const isMagicEnabled = this.commonService.getMagicMode();
+            const containerArrayGeneric = findObjectWithValRepresentation(
+              this.genericGridsterPolicy['body'],
+              '1240',
+              26,
+              [],
+            );
+
+            containerArrayGeneric.forEach((containerObject: any) => {
+              const output = fixLayoutWithScreenSize(
+                containerObject['1240'].childs,
+                rowsBasedOnValRepresentation,
+                '1240',
+                isMagicEnabled,
+              );
+              const maxHeight = Math.max(
+                output.maxHeight[0],
+                output.maxHeight[1],
+              );
+              containerObject['1240'].layout.rows =
+                Math.ceil(maxHeight * 1.5) + 3;
+
+              this.genericContainerHeight = maxHeight * 1.5 * 16 + 48;
+            });
+
+            makeGridsterPolicy(
+              this.gridsterPolicy['body'],
+              this.fields,
+              this.fieldViews,
+              this.data,
+              0,
+              0,
+              0,
+              this.commonService,
+            );
+
+            const containerArray = findObjectWithValRepresentation(
+              this.gridsterPolicy['body'],
+              '1240',
+              26,
+              [],
+            );
+
+            containerArray.forEach((containerObject: any) => {
+              const output = fixLayoutWithScreenSize(
+                containerObject['1240'].childs,
+                rowsBasedOnValRepresentation,
+                '1240',
+                isMagicEnabled,
+              );
+              const maxHeight = Math.max(
+                output.maxHeight[0],
+                output.maxHeight[1],
+              );
+              containerObject['1240'].layout.rows =
+                Math.ceil(maxHeight * 1.5) + 3;
+            });
+          }
+        }
+
+        if (element.type == 'delete') {
+          let viewMap = element.data.viewMap;
+
+          if (viewMap._id == this.entireCommonViewMap._id) {
+            this.genericGridsterPolicy['body'] = structuredClone(
+              viewMap.view.body,
+            );
+          } else {
+            this.gridsterPolicy['body'] = structuredClone(viewMap.view.body);
+          }
+          let foundInGeneric = undefined;
+          for (let fieldView of this.genericFieldViews) {
+            for (let fieldViewUpdated of element.data.fieldViews) {
+              if (fieldView._id == fieldViewUpdated.data._id) {
+                foundInGeneric = true;
+                if (fieldView.view) {
+                  fieldView.view = fieldViewUpdated.data.view;
+                }
+              }
+            }
+          }
+
+          if (this.fieldViews) {
+            for (let fieldView of this.fieldViews) {
+              for (let fieldViewUpdated of element.data.fieldViews) {
+                if (fieldView._id == fieldViewUpdated.data._id) {
+                  foundInGeneric = false;
+                  if (fieldView.view) {
+                    fieldView.view = fieldViewUpdated.data.view;
+                  }
+                }
+              }
+            }
+          }
+
+          console.log('found in generic', foundInGeneric);
+
+          if (foundInGeneric == true) {
+            makeGridsterPolicy(
+              this.genericGridsterPolicy['body'],
+              this.genericFields,
+              this.genericFieldViews,
+              this.genericdata,
+              0,
+              0,
+              0,
+              this.commonService,
+            );
+
+            const containerArray = findObjectWithValRepresentation(
+              this.genericGridsterPolicy['body'],
+              '1240',
+              26,
+              [],
+            );
+
+            const isMagicEnabled = this.commonService.getMagicMode();
+
+            containerArray.forEach((containerObject: any) => {
+              const output = fixLayoutWithScreenSize(
+                containerObject['1240'].childs,
+                rowsBasedOnValRepresentation,
+                '1240',
+                isMagicEnabled,
+              );
+              const maxHeight = Math.max(
+                output.maxHeight[0],
+                output.maxHeight[1],
+              );
+              containerObject['1240'].layout.rows =
+                Math.ceil(maxHeight * 1.5) + 3;
+
+              this.genericContainerHeight = maxHeight * 1.5 * 16 + 48;
+            });
+          } else if (foundInGeneric == false) {
+            makeGridsterPolicy(
+              this.gridsterPolicy['body'],
+              this.fields,
+              this.fieldViews,
+              this.data,
+              0,
+              0,
+              0,
+              this.commonService,
+            );
+
+            const containerArray = findObjectWithValRepresentation(
+              this.gridsterPolicy['body'],
+              '1240',
+              26,
+              [],
+            );
+
+            const isMagicEnabled = this.commonService.getMagicMode();
+
+            containerArray.forEach((containerObject: any) => {
+              const output = fixLayoutWithScreenSize(
+                containerObject['1240'].childs,
+                rowsBasedOnValRepresentation,
+                '1240',
+                isMagicEnabled,
+              );
+              const maxHeight = Math.max(
+                output.maxHeight[0],
+                output.maxHeight[1],
+              );
+              containerObject['1240'].layout.rows =
+                Math.ceil(maxHeight * 1.5) + 3;
+            });
+          } else {
+            makeGridsterPolicy(
+              this.genericGridsterPolicy['body'],
+              this.genericFields,
+              this.genericFieldViews,
+              this.genericdata,
+              0,
+              0,
+              0,
+              this.commonService,
+            );
+            const isMagicEnabled = this.commonService.getMagicMode();
+            const containerArrayGeneric = findObjectWithValRepresentation(
+              this.genericGridsterPolicy['body'],
+              '1240',
+              26,
+              [],
+            );
+
+            containerArrayGeneric.forEach((containerObject: any) => {
+              const output = fixLayoutWithScreenSize(
+                containerObject['1240'].childs,
+                rowsBasedOnValRepresentation,
+                '1240',
+                isMagicEnabled,
+              );
+              const maxHeight = Math.max(
+                output.maxHeight[0],
+                output.maxHeight[1],
+              );
+              containerObject['1240'].layout.rows =
+                Math.ceil(maxHeight * 1.5) + 3;
+
+              this.genericContainerHeight = maxHeight * 1.5 * 16 + 48;
+            });
+
+            makeGridsterPolicy(
+              this.gridsterPolicy['body'],
+              this.fields,
+              this.fieldViews,
+              this.data,
+              0,
+              0,
+              0,
+              this.commonService,
+            );
+
+            const containerArray = findObjectWithValRepresentation(
+              this.gridsterPolicy['body'],
+              '1240',
+              26,
+              [],
+            );
+
+            containerArray.forEach((containerObject: any) => {
+              const output = fixLayoutWithScreenSize(
+                containerObject['1240'].childs,
+                rowsBasedOnValRepresentation,
+                '1240',
+                isMagicEnabled,
+              );
+              const maxHeight = Math.max(
+                output.maxHeight[0],
+                output.maxHeight[1],
+              );
+              containerObject['1240'].layout.rows =
+                Math.ceil(maxHeight * 1.5) + 3;
+            });
           }
         }
       });
@@ -508,18 +1305,21 @@ export class DetailViewComponent implements OnInit, OnDestroy {
         this.socketConnected,
       );
 
+    if (this.updateDataInPolicySubscription)
+      this.updateDataInPolicySubscription.unsubscribe();
     if (this.subscription) this.subscription.unsubscribe();
     if (this.widgetDeleteSubscription)
       this.widgetDeleteSubscription.unsubscribe();
 
     if (this.pageListener) this.pageListener.unsubscribe();
-
+    if (this.gridInitSubscription) this.gridInitSubscription.unsubscribe();
     if (this.magicListener) this.magicListener.unsubscribe();
     if (this.getTriggerGetViewMapSubscription) {
       this.getTriggerGetViewMapSubscription.unsubscribe();
       this.commonService.setTriggerGetViewMap([]);
     }
-
+    if (this.activatedRouteSubscription)
+      this.activatedRouteSubscription.unsubscribe();
     if (this.commonViewMapSubscription)
       this.commonViewMapSubscription.unsubscribe();
     this.commonService.resetGlobalFormValue();
@@ -529,6 +1329,7 @@ export class DetailViewComponent implements OnInit, OnDestroy {
     if (this.viewMapRecordSubscription) {
       this.viewMapRecordSubscription.unsubscribe();
     }
+    clearTimeout(this.timeOutId);
   }
 
   ctaFunctionCaller(element: FieldInterface) {
@@ -554,6 +1355,9 @@ export class DetailViewComponent implements OnInit, OnDestroy {
             break;
           case 'changePassword':
             this.changePassword(element);
+            break;
+          case 'navigateToDeviceDetailPage':
+            this.navigateToDeviceDetailPage(element);
             break;
         }
       }
@@ -587,6 +1391,20 @@ export class DetailViewComponent implements OnInit, OnDestroy {
             );
           }
         }
+      });
+  }
+
+  navigateToDeviceDetailPage(field: FieldInterface) {
+    // detail?collection=devices&magic=true&tabId=00013212&collectionId=00013212&developer=false
+    const modalFields = this.commonService.getNavbarFields();
+    const deviceFieldId = modalFields['devices'];
+    let url = `detail?collection=devices&magic=true&tabId=${deviceFieldId}&collectionId=${deviceFieldId}&developer=false&typeId=${this.resourceId}`;
+    this.commonService.setDbConfig({ collectionType: true });
+
+    this.route
+      .navigateByUrl('/loader', { skipLocationChange: false })
+      .then(() => {
+        this.route.navigateByUrl(url);
       });
   }
 
@@ -625,19 +1443,25 @@ export class DetailViewComponent implements OnInit, OnDestroy {
     if (!this.isMagicModeEnabled) {
       this.isLoading = true;
       this.isBodyLoading = true;
+      this.gridInits = 0;
+      if (this.bodyContainer) {
+        this.bodyContainer.nativeElement.style.display = 'none';
+      }
     }
+
+    if (this.timeOutId == undefined) this.loaderFallBackCondition();
     this.noViewMapFound = false;
 
     this.backendService.getViewMap(data).subscribe(
       (result: any) => {
         this.getViewMapResult = result;
-        this.isBodyLoading = false;
+
         this.processViewMapResponse(result, addResource, isGeneric);
         this.noViewMapFound = false;
       },
       (error) => {
         this.isLoading = false;
-        this.isBodyLoading = false;
+
         this.noViewMapFound = true;
       },
     );
@@ -937,14 +1761,44 @@ export class DetailViewComponent implements OnInit, OnDestroy {
         collection: this.collection,
       };
       //this loader should only come in user mode
-      if (!this.isMagicModeEnabled) {
-        this.isLoading = true;
-        this.isBodyLoading = true;
-      }
+      //-----------remove loader here
+      // if (!this.isMagicModeEnabled) {
+      //   this.isLoading = true;
+      //   this.isBodyLoading = true;
+      //   if (this.bodyContainer) {
+      //     this.bodyContainer.nativeElement.style.display = 'none';
+      //   }
+      // }
       this.backendService.readv4(data).subscribe(
         (result: any) => {
           this.isLoading = false;
-          this.isBodyLoading = false;
+
+          // //this is to count number of containers for loaders
+          // let fieldData = result.result.fields;
+          // result.result.fieldView.forEach((fieldViewObject: any) => {
+          //   if (
+          //     fieldViewObject.view['1240'].valRepresentation ==
+          //       REV_VAL_REPRESENTATION['TABS'] ||
+          //     fieldViewObject.view.valRepresentation ==
+          //       REV_VAL_REPRESENTATION['TABS']
+          //   ) {
+          //     let fieldViewId = fieldViewObject._id;
+          //     let fieldId = fieldViewObject.fields_id;
+          //     fieldData.forEach((field: any) => {
+          //       if (field._id == fieldId && field.fType == 101) {
+          //         console.log(
+          //           'This is the loader field',
+          //           field,
+          //           fieldViewObject
+          //         );
+          //         this.numberOfGridsForLoaderInit += 1;
+          //       }
+          //     });
+          //     //this add is for common container
+          //     if (!isGeneric) this.numberOfGridsForLoaderInit += 1;
+          //   }
+          // });
+
           if (this.resourceId === 'addResource') {
             const selectedElementData =
               this.commonService.getselectElementForAddResource();
@@ -957,7 +1811,7 @@ export class DetailViewComponent implements OnInit, OnDestroy {
                 selectedElementData;
             }
           }
-          // this.isBodyLoading = false;
+          //
           if (isGeneric) {
             this.genericFields = result.result.fields;
             this.genericFieldViews = result.result.fieldView;
@@ -1024,14 +1878,12 @@ export class DetailViewComponent implements OnInit, OnDestroy {
 
             if (!this.viewMapType) {
               this.commonService.emitGridster(this.genericGridsterPolicy);
-              this.isBodyLoading = false;
 
               this.commonService.setMagicModeLoaderListener(false);
             }
           } else {
             this.makePolicy();
             this.commonService.emitGridster(this.gridsterPolicy);
-            this.isBodyLoading = false;
 
             this.commonService.setMagicModeLoaderListener(false);
           }
@@ -1215,7 +2067,7 @@ export class DetailViewComponent implements OnInit, OnDestroy {
                 structuredClone(widgetData),
               );
             });
-            // this.isBodyLoading = false;
+            //
 
             this.commonService.setWidgetData(this.widgetDataPerIdInType);
             //You can now view at least the title and other things of widget card, everything apart from data(actual widget)
@@ -1232,12 +2084,11 @@ export class DetailViewComponent implements OnInit, OnDestroy {
         (error) => {
           console.log('!! error from read');
           this.commonService.setMagicModeLoaderListener(false);
-          this.isBodyLoading = false;
+
           this.isLoading = false;
         },
       );
     } else {
-      this.isBodyLoading = false;
       this.isLoading = false;
       if (isGeneric) {
         this.genericGridsterPolicy['header'] = {};
@@ -1373,7 +2224,7 @@ export class DetailViewComponent implements OnInit, OnDestroy {
               field.key,
               options,
             );
-            this.isBodyLoading = false;
+
             this.commonService.setWidgetDataListener(widgetCard._id);
           });
         }
@@ -1432,7 +2283,7 @@ export class DetailViewComponent implements OnInit, OnDestroy {
               field.key,
               options,
             );
-            this.isBodyLoading = false;
+
             this.commonService.setWidgetDataListener(widgetCard._id);
           });
         }
@@ -1501,7 +2352,7 @@ export class DetailViewComponent implements OnInit, OnDestroy {
       26,
       [],
     );
-    const isMagicEnabled = this.commonService.getMagicMode();
+    const isMagicEnabled = this.isMagicModeEnabled;
 
     // containerKeys.forEach((key) => {
     containerArray.forEach((containerObject: any) => {
@@ -1515,7 +2366,7 @@ export class DetailViewComponent implements OnInit, OnDestroy {
       containerObject['1240'].layout.rows = Math.ceil(maxHeight * 1.5) + 5;
     });
 
-    // this.isBodyLoading = false;
+    //
   }
 
   returnChilds(elemet: any) {
@@ -1617,7 +2468,8 @@ export class DetailViewComponent implements OnInit, OnDestroy {
       26,
       [],
     );
-    const isMagicEnabled = this.commonService.getMagicMode();
+
+    const isMagicEnabled = this.isMagicModeEnabled;
 
     containerArray.forEach((containerObject: any) => {
       const output = fixLayoutWithScreenSize(
@@ -1689,12 +2541,18 @@ export class DetailViewComponent implements OnInit, OnDestroy {
 
         if (Object.keys(differingValue).length > 0) {
           this.isBodyLoading = true;
+          if (this.bodyContainer) {
+            this.gridInits = 0;
+            this.bodyContainer.nativeElement.style.display = 'none';
+          }
+          if (this.timeOutId == undefined) this.loaderFallBackCondition();
+
           this.backendService.write(updateData).subscribe(
             (result: any) => {
               let apiResponse = returnAPIStatus(result.data);
               if (apiResponse.success) {
                 let error = false;
-                this.isBodyLoading = false;
+
                 result.data.forEach((d: any) => {
                   if (!API_SUCCESS.includes(d.status)) {
                     error = true;
@@ -1717,7 +2575,6 @@ export class DetailViewComponent implements OnInit, OnDestroy {
                   });
                 }
               } else {
-                this.isBodyLoading = false;
                 this.snackBar.openFromComponent(
                   ToasterComponent,
                   showAPIStatus(
@@ -1729,7 +2586,6 @@ export class DetailViewComponent implements OnInit, OnDestroy {
               }
             },
             (error) => {
-              this.isBodyLoading = false;
               this.snackBar.openFromComponent(
                 ToasterComponent,
                 showAPIStatus([], error.error.message),
@@ -1808,12 +2664,17 @@ export class DetailViewComponent implements OnInit, OnDestroy {
         if (Object.keys(differingValue).length > 0) {
           console.log('updated data in global save', updateData);
           this.isBodyLoading = true;
+          if (this.bodyContainer) {
+            this.gridInits = 0;
+            this.bodyContainer.nativeElement.style.display = 'none';
+          }
+          if (this.timeOutId == undefined) this.loaderFallBackCondition();
           this.backendService.write(updateData).subscribe(
             (result: any) => {
               let apiResponse = returnAPIStatus(result.data);
               if (apiResponse.success) {
                 let error = false;
-                this.isBodyLoading = false;
+
                 result.data.forEach((d: any) => {
                   if (!API_SUCCESS.includes(d.status)) {
                     error = true;
@@ -1824,6 +2685,10 @@ export class DetailViewComponent implements OnInit, OnDestroy {
                   }
                 });
                 if (!error) {
+                  this.snackBar.openFromComponent(
+                    ToasterComponent,
+                    showAPIStatus(result.data, result.message),
+                  );
                   const qParams = this.activatedRoute.snapshot.queryParams;
                   this.route.navigate(['/list'], {
                     queryParams: {
@@ -1843,14 +2708,12 @@ export class DetailViewComponent implements OnInit, OnDestroy {
                     });
                   }
                 } else {
-                  this.isBodyLoading = false;
                   this.snackBar.openFromComponent(
                     ToasterComponent,
                     showAPIStatus([], result.data[0].message, 'write'),
                   );
                 }
               } else {
-                this.isBodyLoading = false;
                 this.snackBar.openFromComponent(
                   ToasterComponent,
                   showAPIStatus(
@@ -1863,7 +2726,7 @@ export class DetailViewComponent implements OnInit, OnDestroy {
             },
             (error) => {
               console.log('!! error from updateAPI');
-              this.isBodyLoading = false;
+
               this.snackBar.openFromComponent(
                 ToasterComponent,
                 showAPIStatus([], error.error.message),
@@ -1974,6 +2837,11 @@ export class DetailViewComponent implements OnInit, OnDestroy {
   globalFetch(element: FieldInterface) {
     // this.getViewMap();
     this.isBodyLoading = true;
+    if (this.bodyContainer) {
+      this.gridInits = 0;
+      this.bodyContainer.nativeElement.style.display = 'none';
+    }
+    if (this.timeOutId == undefined) this.loaderFallBackCondition();
     this.processViewMapResponse(this.getViewMapResult, false, false, element);
   }
 
@@ -2063,6 +2931,11 @@ export class DetailViewComponent implements OnInit, OnDestroy {
 
       console.log('updated data in global save', updateData);
       this.isBodyLoading = true;
+      if (this.bodyContainer) {
+        this.gridInits = 0;
+        this.bodyContainer.nativeElement.style.display = 'none';
+      }
+      if (this.timeOutId == undefined) this.loaderFallBackCondition();
       this.backendService.updateAPI(updateData).subscribe(
         (result: any) => {
           let apiResponse = returnAPIStatus(result.data);
@@ -2076,7 +2949,7 @@ export class DetailViewComponent implements OnInit, OnDestroy {
             }
             this.makeGenericPolicy();
             this.commonService.resetGlobalFormValue();
-            this.isBodyLoading = false;
+
             this.snackBar.openFromComponent(
               ToasterComponent,
               showAPIStatus(result.data, result.message),
@@ -2093,7 +2966,7 @@ export class DetailViewComponent implements OnInit, OnDestroy {
         },
         (error) => {
           console.log('!! error from updateAPI');
-          this.isBodyLoading = false;
+
           this.snackBar.openFromComponent(
             ToasterComponent,
             showAPIStatus([], ''),
@@ -2156,6 +3029,11 @@ export class DetailViewComponent implements OnInit, OnDestroy {
       resourceIds: [policy._id],
     };
     this.isBodyLoading = true;
+    if (this.bodyContainer) {
+      this.gridInits = 0;
+      this.bodyContainer.nativeElement.style.display = 'none';
+    }
+    if (this.timeOutId == undefined) this.loaderFallBackCondition();
     this.backendService.delete(data).subscribe(
       (result) => {
         console.log('!! response from delete');
@@ -2306,7 +3184,6 @@ export class DetailViewComponent implements OnInit, OnDestroy {
       (result) => {
         let apiResponse = returnAPIStatus(result.data);
         if (apiResponse.success) {
-          this.isBodyLoading = false;
         } else {
           this.snackBar.openFromComponent(
             ToasterComponent,
@@ -2388,7 +3265,7 @@ export class DetailViewComponent implements OnInit, OnDestroy {
       // }
       this.backendService.readv4(data).subscribe(
         (result: any) => {
-          // this.isBodyLoading = false;
+          //
           if (isGeneric) {
             this.genericFields.concat(result.result.fields);
             this.genericFieldViews.concat(result.result.fieldView);
@@ -2450,14 +3327,13 @@ export class DetailViewComponent implements OnInit, OnDestroy {
               );
               containerObject['1240'].layout.rows =
                 Math.ceil(maxHeight * 1.5) + 5;
-              console.log('This is the container object', containerObject);
             });
             tabInfo['type'] = 'policy';
             this.commonService.setTabPolicy(tabInfo);
             this.commonService.emitGenericGridster(this.genericGridsterPolicy);
             if (!this.viewMapType) {
               this.commonService.emitGridster(this.genericGridsterPolicy);
-              // this.isBodyLoading = false;
+              //
               this.commonService.setMagicModeLoaderListener(false);
             }
           } else {
@@ -2500,12 +3376,11 @@ export class DetailViewComponent implements OnInit, OnDestroy {
               );
               containerObject['1240'].layout.rows =
                 Math.ceil(maxHeight * 1.5) + 5;
-              console.log('This is the container object', containerObject);
             });
             tabInfo['type'] = 'policy';
             this.commonService.setTabPolicy(tabInfo);
             this.commonService.emitGridster(this.gridsterPolicy);
-            // this.isBodyLoading = false;
+            //
             this.commonService.setMagicModeLoaderListener(false);
           }
           console.log('ADDINGAFECTE');
@@ -2514,12 +3389,11 @@ export class DetailViewComponent implements OnInit, OnDestroy {
         (error) => {
           console.log('!! error from read', error);
           this.commonService.setMagicModeLoaderListener(false);
-          this.isBodyLoading = false;
+
           this.isLoading = false;
         },
       );
     } else {
-      this.isBodyLoading = false;
       this.isLoading = false;
       if (isGeneric) {
         this.genericGridsterPolicy['header'] = {};
@@ -2552,6 +3426,39 @@ export class DetailViewComponent implements OnInit, OnDestroy {
     let length = childKeys.length;
 
     return length > 0;
+  }
+
+  loaderFallBackCondition() {
+    //fallback condition if loading not stopped
+    this.timeOutId = setTimeout(() => {
+      let style = this.bodyContainer.nativeElement.style.display;
+
+      if (this.isBodyLoading && style != 'block') {
+        this.snackBar.openFromComponent(ToasterComponent, {
+          duration: 5000,
+          horizontalPosition: 'start',
+          verticalPosition: 'bottom',
+          data: {
+            isError: true,
+            title: `Something went wrong!`,
+            message: `Please contact admin`,
+            textElipsis: false,
+            element: {
+              theme: {
+                'white-space': 'pre-line',
+                width: '20rem !important',
+                'line-height': '8px',
+                'padding-top': '0.5rem',
+              },
+            },
+          },
+        });
+        this.isBodyLoading = false;
+        if (this.bodyContainer) {
+          this.bodyContainer.nativeElement.style.display = 'block';
+        }
+      }
+    }, LOADER_FALLBACK_TIMEOUT);
   }
 
   setBreadCrumb(
@@ -2593,7 +3500,7 @@ export class DetailViewComponent implements OnInit, OnDestroy {
         lastCrumb.params.tabId != crumb.params.tabId ||
         (secondLastCrumb &&
           secondLastCrumb.url == 'graphical' &&
-          crumb.url == lastCrumb.url)
+          crumb.url == lastCrumb.url) || ( crumb.url != lastCrumb.url && crumb.params.collectionId == lastCrumb.params.collectionId )
       ) {
         console.log('Detail component.ts common else inside if stasified');
         if (

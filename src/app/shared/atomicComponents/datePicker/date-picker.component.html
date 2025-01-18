@@ -23,6 +23,7 @@
   >
     <label
       class="dateLabel"
+      [ngStyle]="{ cursor: magicModeEnabled ? 'pointer' : '' }"
       *ngIf="
         element &&
         ((element[1240] &&
@@ -37,6 +38,7 @@
       >{{ element.name }}
     </label>
     <span
+      [ngStyle]="{ cursor: magicModeEnabled ? 'pointer' : 'default' }"
       *ngIf="
         element.name &&
         element.name.length > 0 &&
@@ -91,7 +93,9 @@
     "
     ngModel
     ngDefaultControl
-    [ngStyle]="{ cursor: element.canEdit ? 'text' : 'not-allowed' }"
+    [ngStyle]="{
+      cursor: element.canEdit && !magicModeEnabled ? 'text' : 'not-allowed',
+    }"
     [ngClass]="{ inputBoxDateExpr: expression }"
     class="inputBoxDate small"
     appearance="outline"

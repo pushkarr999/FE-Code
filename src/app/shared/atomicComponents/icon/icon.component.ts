@@ -17,9 +17,11 @@ export class IconComponent {
   @Input() magicModeEnabled: boolean = false;
   @Input() parentPolicy!: any;
   @Input() isWidgetRenderer = false;
+
   @ViewChild('menuIcon') menuIcon!: MatMenu;
   isMenuOpen: boolean = false;
   menuRowHeight: number = 0;
+  @ViewChild(MatMenuTrigger) trigger!: MatMenuTrigger;
 
   constructor(private commonService: CommonService) {}
   ngOnInit() {
@@ -28,9 +30,7 @@ export class IconComponent {
         if (this.element['childs'][childs] !== undefined) {
           let childElement = this.element['childs'][childs];
           if (childElement['1240']?.layout !== undefined)
-            console.log('$element has childs', this.element);
-
-          this.menuRowHeight += childElement['1240'].layout?.rows;
+            this.menuRowHeight += childElement['1240'].layout?.rows;
         }
       }
     }

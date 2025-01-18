@@ -49,6 +49,7 @@ export class LoginComponent implements OnInit {
     private commonService: CommonService,
     private snackBar: MatSnackBar,
   ) {}
+
   ngOnInit(): void {
     // this.callLoginApi();
   }

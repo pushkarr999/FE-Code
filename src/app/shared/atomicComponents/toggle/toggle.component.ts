@@ -31,6 +31,7 @@ import FieldInterface from 'src/app/utilities/interfaces/field.interface';
 export class ToggleComponent implements ControlValueAccessor {
   @Input() element!: FieldInterface;
   @Input() magicModeEnabled!: boolean;
+  @Input() inDashboard!: boolean;
   @Input() hideLabel!: boolean;
   @Input() isInsideForm = false;
   @Input() tableInput!: any;
@@ -44,7 +45,6 @@ export class ToggleComponent implements ControlValueAccessor {
   constructor(private commonService: CommonService) {}
 
   ngOnInit(): void {
-    console.log('$toggleOnInit ', this.element);
     // this.commonService.setCanvasState(this.element.key as string,false)
     // if (!this.element.label?.endsWith(' ')) {
     //   this.element.label += ' ';
@@ -62,7 +62,12 @@ export class ToggleComponent implements ControlValueAccessor {
     let toggleValue = this.commonService.getCanvasState(
       this.element.key as string,
     );
-    if (!isNotPresent(toggleValue) && this.tableInput == undefined) {
+    console.log('$toggleOnInit ', this.element, toggleValue, this.inDashboard);
+    if (
+      !isNotPresent(toggleValue) &&
+      this.inDashboard &&
+      this.tableInput == undefined
+    ) {
       this.element.fValue = toggleValue;
     }
 
@@ -95,16 +100,18 @@ export class ToggleComponent implements ControlValueAccessor {
   }
 
   ngAfterViewInit() {
-    if (
-      this.labelContent?.nativeElement?.scrollWidth >
-        this.labelContent?.nativeElement?.clientWidth ||
-      this.labelContent?.nativeElement?.scrollWidth >
-        this.labelContent?.nativeElement?.offsetWidth
-    ) {
-      this.tooltipText = this.element.name;
-    } else {
-      this.tooltipText = undefined;
-    }
+    setTimeout(() => {
+      if (
+        this.labelContent?.nativeElement?.scrollWidth >
+          this.labelContent?.nativeElement?.clientWidth ||
+        this.labelContent?.nativeElement?.scrollWidth >
+          this.labelContent?.nativeElement?.offsetWidth
+      ) {
+        this.tooltipText = this.element.name;
+      } else {
+        this.tooltipText = undefined;
+      }
+    }, 1000);
   }
 
   ngOnChanges(changes: SimpleChanges) {

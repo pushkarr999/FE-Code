@@ -23,11 +23,15 @@ export class NavbarViewComponent {
   isLoading: boolean = false;
   viewMapId: string = '';
   pageListenerSubscription!: Subscription;
+  updateDataInPolicySubscription!: Subscription;
   constructor(
     private commonService: CommonService,
     private backendService: BackendService,
     private route: Router,
   ) {}
+
+  fieldData: any;
+  fieldViewData: any;
 
   navbarPolicy: any = {
     header: {},
@@ -38,6 +42,8 @@ export class NavbarViewComponent {
   viewMap!: ViewMapInterface;
 
   ngOnDestroy() {
+    if (this.updateDataInPolicySubscription)
+      this.updateDataInPolicySubscription.unsubscribe();
     if (this.pageListenerSubscription)
       this.pageListenerSubscription.unsubscribe();
   }
@@ -55,6 +61,138 @@ export class NavbarViewComponent {
     if (this.route.url.includes('magic=true')) this.magicModeEnabled = true;
     else this.magicModeEnabled = false;
     this.getViewMap();
+
+    //when we update field, fieldview update it in policy
+    this.updateDataInPolicySubscription = this.commonService
+      .getUpdateDataInPolicyListener()
+      .subscribe((element: any) => {
+        console.log('This is the updated data', element);
+        if (
+          element.type == 'field' ||
+          element.type == 'form_global_fields' ||
+          element.type == 'form_fields'
+        ) {
+          for (let field of this.fieldData) {
+            if (field._id == element.data._id) {
+              let dataKeys = Object.keys(element.data);
+              for (let dataKey of dataKeys) {
+                field[dataKey] = element.data[dataKey];
+              }
+            }
+          }
+
+          makeGridsterPolicy(
+            this.navbarPolicy['body'],
+            this.fieldData,
+            this.fieldViewData,
+            {},
+          );
+        }
+
+        if (
+          element.type == 'fieldView' ||
+          element.type == 'form_global_fieldviews' ||
+          element.type == 'form_fieldviews'
+        ) {
+          if (this.fieldViewData) {
+            for (let fieldView of this.fieldViewData) {
+              if (fieldView._id == element.data._id) {
+                if (fieldView.view) fieldView.view = element.data.view;
+              }
+            }
+          }
+
+          makeGridsterPolicy(
+            this.navbarPolicy['body'],
+            this.fieldData,
+            this.fieldViewData,
+            {},
+          );
+        }
+
+        if (element.type == 'delete') {
+          let viewMap = element.data.viewMap;
+          this.navbarPolicy['body'] = structuredClone(viewMap.view.body);
+          if (this.fieldViewData) {
+            for (let fieldView of this.fieldViewData) {
+              for (let fieldViewUpdated of element.data.fieldViews) {
+                if (fieldView._id == fieldViewUpdated.data._id) {
+                  if (fieldView.view) {
+                    fieldView.view = fieldViewUpdated.data.view;
+                  }
+                }
+              }
+            }
+          }
+
+          makeGridsterPolicy(
+            this.navbarPolicy['body'],
+            this.fieldData,
+            this.fieldViewData,
+            {},
+          );
+        }
+
+        if (element.type == 'reorder') {
+          if (this.fieldViewData) {
+            for (let fieldView of this.fieldViewData) {
+              for (let fieldViewUpdated of element.data.update) {
+                if (fieldView._id == fieldViewUpdated.data._id) {
+                  if (fieldView.view) {
+                    fieldView.view = fieldViewUpdated.data.view;
+                  }
+                }
+              }
+            }
+          }
+
+          makeGridsterPolicy(
+            this.navbarPolicy['body'],
+            this.fieldData,
+            this.fieldViewData,
+            {},
+          );
+        }
+
+        if (element.type == 'create') {
+          let viewMap = element.data.viewMap;
+          this.navbarPolicy['body'] = structuredClone(viewMap.view.body);
+
+          //push field and fieldViews
+          if (this.fieldData) {
+            let createdFields = element.data.field;
+            for (let fields of createdFields) {
+              this.fieldData.push(fields);
+            }
+          }
+
+          if (this.fieldViewData) {
+            let createdFieldViews = element.data.fieldViews;
+            for (let fieldViews of createdFieldViews) {
+              this.fieldViewData.push(fieldViews.data);
+            }
+          }
+
+          if (this.fieldViewData) {
+            for (let fieldView of this.fieldViewData) {
+              for (let fieldViewUpdated of element.data.update) {
+                if (fieldView._id == fieldViewUpdated.data._id) {
+                  if (fieldView.view) {
+                    fieldView.view = fieldViewUpdated.data.view;
+                  }
+                }
+              }
+            }
+          }
+
+          makeGridsterPolicy(
+            this.navbarPolicy['body'],
+            this.fieldData,
+            this.fieldViewData,
+            {},
+          );
+        }
+      });
     this.pageListenerSubscription = this.commonService
       .getPageListener()
       .subscribe((data) => {
@@ -186,6 +324,10 @@ export class NavbarViewComponent {
           result.result.fieldView,
           {},
         );
+
+        this.fieldData = result.result.fields;
+        this.fieldViewData = result.result.fieldView;
+
         this.navbarPolicy = structuredClone(this.navbarPolicy);
         this.commonService.setNavbarPolicy(this.navbarPolicy);
         this.commonService.setMagicModeLoaderListener(false);

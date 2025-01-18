@@ -5,6 +5,7 @@ export const PROD = true;
 export const HOVER_DEBOUNCE_TIME_IN_MS = 100;
 export const ONE_SECS_IN_MS = 1000;
 export const LINK_EXPIRY_TIME = 900000;
+export const LOADER_FALLBACK_TIMEOUT = 20000;
 export const EMAIL_PATTERN =
   '^[a-zA-Z]{1,}[.+_-]{0,1}[a-zA-Z0-9]{1,}@[a-zA-Z]{1,}[.+_-]{1}[a-zA-Z]{2,}[.+_-]{0,1}[a-zA-Z]{0,3}$';
 export const NAME_PATTERN = '^[a-zA-z]{1}[a-zA-z ]{2,24}$';
@@ -98,6 +99,9 @@ export const VAL_REPRESENTATION: EnumInterface = {
   44: 'TABLE_CARD',
   45: 'FORM_HEADER',
   46: 'RELATED_TEXT',
+  47: 'EXPRESSION_BUILDER',
+  48: 'CSS_EDITOR',
+  49: 'JSON_EDITOR',
 };
 export const VALREP_FOR_TYPE: any = {
   0: 19,
@@ -158,6 +162,9 @@ export const REV_VAL_REPRESENTATION = {
   TABLE_CARD: 44,
   FORM_HEADER: 45,
   RELATED_TEXT: 46,
+  EXPRESSION_BUILDER: 47,
+  CSS_EDITOR: 48,
+  JSON_EDITOR: 49,
 };
 
 export const VALUE_TYPE_ENUM: EnumInterface = {
@@ -476,6 +483,7 @@ export const FIELDVIEW_PROPERTIES = [
   'readSource',
   'partialEdit',
   'fIcon',
+  'fieldviews_id',
 ];
 export const ELEMENT_TYPES: EnumInterface = {
   0: 'TABLE',
@@ -1193,18 +1201,21 @@ export const GROUPBY_FIELDS: DataInterface = {
 
 //! GIVE THE ID IN THE ARRAY AND NOT THE TYPE
 export const ADD_SIDEBAR_PER_VIEW: DataInterface = {
+  // '15', '16', '17'
   list: [
     [],
-    ['0', '1', '2', '3', '4', '5', '7', '8', '15', '16', '17', '18'],
+    ['0', '1', '2', '3', '4', '5', '6', '7', '8', '9','10', '11', '12', '18'],
     [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 16, 17, 18],
   ],
+  // '15', '16', '17'
   detail: [
-    ['0', '1', '4', '5'],
-    ['0', '1', '2', '3', '4', '5', '6', '7', '8', '9', '15', '16', '17', '18'],
+    ['0', '1', '2', '5'],
+    ['0', '1', '2', '3', '4', '5', '6', '7', '8', '9', '10', '11', '12' , '18'],
     [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 16, 17, 18],
   ],
-  search: [[], ['14', '15'], [0, 7, 4]],
-  navbar: [[], ['12', '15'], [12, 21]], //add 3 for accordion
+  // '14', '15'
+  search: [[], ['17', '18'], [0, 7, 4]],
+  navbar: [[], ['15', '18'], [12, 21]], //add 3 for accordion
   flow: [[], []],
 };
 
@@ -1242,6 +1253,12 @@ export const COMPONENT_LIST: any = [
     ],
   },
   {
+    icon: 'table',
+    id: 5,
+    help: 'Table',
+    defaultDisabled: true,
+  },
+  {
     icon: 'tab',
     id: 1,
     help: 'Tab',
@@ -1264,13 +1281,7 @@ export const COMPONENT_LIST: any = [
     id: 4,
     help: 'Canvas',
     defaultDisabled: true,
-  },
-  {
-    icon: 'table',
-    id: 5,
-    help: 'Table',
-    defaultDisabled: true,
-  },
+  }
 ];
 
 //!THIS SHOULD COME FROM WIDGET DATA
@@ -1306,6 +1317,12 @@ export const DEFAULT_WIDGET_DIMENSIONS: any = {
 };
 
 export const NEW_FIELD_LIST: any = [
+  {
+    icon: 'boolean',
+    id: 3,
+    defaultDisabled: true,
+    help: 'Boolean',
+  },
   {
     icon: 'integer',
     help: 'Integer',
@@ -1373,7 +1390,7 @@ export const NEW_FIELD_LIST: any = [
     ],
   },
   {
-    icon: 'string',
+    icon: 'string_new',
     help: 'String',
     id: 2,
     data: [
@@ -1406,39 +1423,50 @@ export const NEW_FIELD_LIST: any = [
     ],
   },
   {
-    icon: 'boolean',
-    id: 3,
-    defaultDisabled: true,
-    help: 'Boolean',
-  },
-  {
-    icon: 'dateAndTime',
-    id: 4,
-    defaultDisabled: true,
-    help: 'Datetime',
-  },
-
-  {
     id: 5,
-    icon: 'selection',
+    icon: 'selection_new',
     defaultDisabled: true,
     help: 'Selection',
   },
   {
+    icon: 'multiselect_new',
+    help: 'Multiple Selection',
+    defaultDisabled: true,
+    id: 16,
+  },
+  {
+    icon: 'dateandtimenew',
+    id: 4,
+    defaultDisabled: true,
+    help: 'Datetime',
+  },
+  {
+    icon: 'datenew',
+    help: 'Date',
+    defaultDisabled: true,
+    id: 17,
+  },
+  {
+    icon: 'time_new',
+    help: 'Time',
+    defaultDisabled: true,
+    id: 18,
+  },
+  {
     id: 6,
-    icon: 'one2many',
+    icon: 'o2m_new',
     defaultDisabled: true,
     help: 'One-to-many',
   },
   {
     id: 7,
-    icon: 'many2one',
+    icon: 'm21_new',
     defaultDisabled: true,
     help: 'Many-to-one',
   },
   {
     id: 8,
-    icon: 'many2many',
+    icon: 'm2m_new',
     defaultDisabled: true,
     help: 'Many-to-many',
   },
@@ -1540,24 +1568,6 @@ export const NEW_FIELD_LIST: any = [
     help: 'Existing Fields',
     defaultDisabled: true,
     id: 15,
-  },
-  {
-    icon: 'multiSelection',
-    help: 'Multiple Selection',
-    defaultDisabled: true,
-    id: 16,
-  },
-  {
-    icon: 'datetime',
-    help: 'Date',
-    defaultDisabled: true,
-    id: 17,
-  },
-  {
-    icon: 'time',
-    help: 'Time',
-    defaultDisabled: true,
-    id: 18,
   },
 ];
 
@@ -1679,6 +1689,9 @@ export const rowsBasedOnValRepresentation: any = {
   38: { useValOptions: true, rows: 1 },
   41: { useValOptions: true, rows: 1 },
   44: { useValOptions: false, rows: 20, useChilds: false, ignoreElement: true },
+  47: { useValOptions: false, rows: 2 },
+  48: { useValOptions: false, rows: 2 },
+  49: { useValOptions: false, rows: 2 },
 };
 
 export const FAILURE = -1;
@@ -1735,7 +1748,7 @@ export const EMPTY_VALUES_PER_VALUETYPE: any = {
 export const DEFAULT_VALREPS_FOR_TABLE: any = {
   0: {
     edit: 19,
-    read: 19,
+    read: 0,
   },
   1: {
     edit: 11,

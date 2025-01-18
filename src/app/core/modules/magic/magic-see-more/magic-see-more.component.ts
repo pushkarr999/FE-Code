@@ -19,7 +19,7 @@ export class MagicSeeMoreComponent {
   displayedColumns = ['check'];
   activepage: number = 1;
   searchText: string = '';
-  itemsPerpage: number = 5;
+  itemsPerpage: number = 20;
   collectionTitle!: string;
   isLoading: boolean = false;
   singleSelected: boolean = false;
@@ -205,27 +205,33 @@ export class MagicSeeMoreComponent {
         this.filterElement['fValue'] = this.searchText;
         //resetting active page
         if (
-          this.data.element.key === 'exproperator' ||
-          this.data.element.key === 'sortBy' ||
-          this.data.element.key === 'fType'
+          ["exproperator", "sortBy", "fType", "vType", "1240.valRepresentation", "1240.readRepresentation", "1240.editRepresentation"].includes(this.data.element.key)
         ) {
-          this.dataSource = this.tempDataSource.slice(
-            this.itemsPerpage * (this.activepage - 1),
-            this.itemsPerpage * this.activepage,
-          );
+          console.log("Getting search on frontend")
+          // this.dataSource = this.tempDataSource.slice(
+          //   this.itemsPerpage * (this.activepage - 1),
+          //   this.itemsPerpage * this.activepage,
+          // );
+          this.dataSource = this.tempDataSource.filter((tempDS:any) =>
+            new RegExp(this.searchText, "i").test(tempDS.label)
+          )
           this.page_element = {
             ...this.page_element,
             pageNumber: this.activepage,
+            fValue: this.dataSource.length
           };
+          this.activepage = 1;
+
+          if(this.dataSource.length > this.itemsPerpage){
+            this.dataSource = this.dataSource.slice(this.itemsPerpage * (this.activepage - 1), this.itemsPerpage * this.activepage)
+          }
         } else {
           this.callFunctions();
+          this.activepage = 1;
+
         }
-        // this.dataSource = this.tempDataSource.filter((tempDS:any) =>
-        //   new RegExp(this.searchText, "i").test(tempDS.label)
-        // )
         // console.log("Data source on search ", this.dataSource)
         // this.dataSource = [];
-        this.activepage = 1;
         // this.getTableData();
       });
 
@@ -235,14 +241,23 @@ export class MagicSeeMoreComponent {
         // this.dataSource = [];
         this.activepage = pdata.page;
         if (
-          this.data.element.key === 'exproperator' ||
-          this.data.element.key === 'sortBy' ||
-          this.data.element.key === 'fType'
+          ["exproperator", "sortBy", "fType", "vType", "1240.valRepresentation", "1240.readRepresentation", "1240.editRepresentation"].includes(this.data.element.key)
         ) {
-          this.dataSource = this.tempDataSource.slice(
-            this.itemsPerpage * (this.activepage - 1),
-            this.itemsPerpage * this.activepage,
-          );
+          if(this.searchText){
+            
+            this.dataSource = this.tempDataSource.filter((tDs: any) => this.dataSource.find((ds: any) => ds.key !== tDs.key)).filter((tempDS:any) =>
+              new RegExp(this.searchText, "i").test(tempDS.label)
+            ).slice(
+              this.itemsPerpage * (this.activepage - 1),
+              this.itemsPerpage * this.activepage,
+            );
+            
+          }else{
+            this.dataSource = this.tempDataSource.slice(
+              this.itemsPerpage * (this.activepage - 1),
+              this.itemsPerpage * this.activepage,
+            );
+          }
           this.page_element = {
             ...this.page_element,
             pageNumber: this.activepage,

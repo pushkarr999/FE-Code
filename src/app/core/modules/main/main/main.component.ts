@@ -32,6 +32,7 @@ import {
 } from 'src/app/utilities/constants/constants';
 import { Subscription } from 'rxjs';
 import { ChangeOrgModalComponent } from 'src/app/shared/atomicComponents/change-org-modal/change-org-modal.component';
+import { Location } from '@angular/common';
 
 @Component({
   selector: 'app-main',
@@ -49,6 +50,7 @@ export class MainComponent {
     private route: ActivatedRoute,
     private dialog: MatDialog,
     private backendService: BackendService,
+    private location: Location
   ) {}
   breadcrumb!: BreadcrumbInterface[];
   magicModeEnabled: boolean = false;
@@ -69,12 +71,6 @@ export class MainComponent {
   firstElement: FieldInterface | null = null;
   firstAccordion: FieldInterface | null = null;
   selectedElement: FieldInterface | null = null;
-  //! Commenting it for now was trying to implement disable back and forward button on certain clicks
-  // forwardClick = 0;
-  // backwardClick = 0
-  // isForwardClickDisable = false
-  // isBackwardClickDisable = false
-  // maxClick = 1;
 
   navbarPolicy: any = {
     header: {},
@@ -154,12 +150,10 @@ export class MainComponent {
     // this.commonService.setBreadcrumb(this.breadcrumb);
 
     if (this.router.url.includes('magic=true')) {
-      setTimeout(() => {
-        this.commonService.setMagicModeToggle({
-          isMagicEnabled: true,
-        });
-        this.magicModeEnabled = true;
-      }, 100);
+      this.commonService.setMagicModeToggle({
+        isMagicEnabled: true,
+      });
+      this.magicModeEnabled = true;
     } else {
       this.commonService.setMagicModeToggle({
         isMagicEnabled: false,
@@ -171,7 +165,6 @@ export class MainComponent {
     this.getCtaSubscription = this.commonService
       .getCtaListener()
       .subscribe((element: FieldInterface) => {
-        console.log('Main component.ts getCtaListener is here ', element);
         if (
           element.cta &&
           CTA_TYPE_ENUM[element?.cta['click']?.type] === 'ROUTE' &&
@@ -382,7 +375,6 @@ export class MainComponent {
     const crumb = { name: element.name, url: url, params: queryParams };
 
     this.breadcrumb = this.commonService.breadcrumb;
-    console.log('Main component.ts setBreadCrumb ', this.breadcrumb);
 
     const lastCrumb = this.breadcrumb[this.breadcrumb.length - 1];
     // let poppedItems : BreadcrumbInterface [] = []
@@ -1452,15 +1444,34 @@ export class MainComponent {
             skipLocationChange: false,
           })
           .then(() => {
-            history.pushState(null, '', window.location.href);
-            history.pushState(null, '', window.location.href);
-
-            // Listen for 'popstate' events to prevent navigation
-            window.addEventListener('popstate', this.disableNavigation);
-            window.history.go(-1);
+            // history.pushState(null, '', window.location.href);
+            // history.pushState(null, '', window.location.href);
+            // // Listen for 'popstate' events to prevent navigation
+            // window.addEventListener('popstate', this.disableNavigation);
+            // window.history.go(-1);
           });
-      } else {
+      // Below logic is for when we go into list view from detail view and on exit of magic mode we want current detail view.
+      } else if( this.router.url.includes('list?') && this.location.path().includes('detail?')){
+        const navigateUrl = this.location.path()
+        const path = navigateUrl.slice(navigateUrl.indexOf("#/") + 2, navigateUrl.indexOf("?"))
+        const qParams = navigateUrl.slice(navigateUrl.indexOf('?') + 1).split("&")
+        const queryParam: any = {}
+        for(let qP of qParams){
+          const [key, value] = qP.split("=")
+          if(key !== 'magic' && key !== 'developer'){
+            queryParam[key] = value
+          }
+        }
+        console.log("Main component.ts when url are different ", queryParam, " path ", path)
+        this.router.navigate([path], {
+          queryParams: queryParam,
+          skipLocationChange: false
+        })
+        
+      } 
+      else {
         // If 'navbar' is not in the URL, proceed with the existing logic
+        console.log('Close magic mode inside else ....');
         this.router
           .navigate([], {
             relativeTo: this.route,
@@ -1475,12 +1486,11 @@ export class MainComponent {
             // do not trigger navigation
           })
           .then(() => {
-            history.pushState(null, '', window.location.href);
-            history.pushState(null, '', window.location.href);
-
-            // Listen for 'popstate' events to prevent navigation
-            window.addEventListener('popstate', this.disableNavigation);
-            window.history.go(-1);
+            // history.pushState(null, '', window.location.href);
+            // history.pushState(null, '', window.location.href);
+            // // Listen for 'popstate' events to prevent navigation
+            // window.addEventListener('popstate', this.disableNavigation);
+            // window.history.go(-1);
           });
       }
 
@@ -1493,7 +1503,9 @@ export class MainComponent {
         isMagicEnabled: false,
       };
       this.commonService.setMagicModeToggle(passObject);
-      this.getViewMap('');
+
+      //commenting this because we already have viewMap
+      // this.getViewMap('');
     }
   }
 

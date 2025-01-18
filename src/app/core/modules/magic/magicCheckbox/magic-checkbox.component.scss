@@ -1,10 +1,15 @@
 .checkbox-container {
   display: flex;
   flex-direction: row;
-  cursor: pointer;
+  // cursor: pointer;
   align-items: center;
 }
-
+.disabledCheck {
+  cursor: not-allowed;
+}
+// .disabledCheckBoxLabel{
+//   cursor: not-allowed;
+// }
 .checkbox-container {
   input[type="checkbox"] {
     appearance: none; /* Remove default checkbox styling */
@@ -14,7 +19,7 @@
     border: 2px solid #adb5bd;
     border-radius: 3px;
     position: relative;
-    cursor: pointer;
+    // cursor: pointer;
   }
 
   input[type="checkbox"]:checked {

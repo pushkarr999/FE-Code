@@ -1,6 +1,7 @@
 import { Component, HostListener, OnInit } from '@angular/core';
 import { MatSnackBar } from '@angular/material/snack-bar';
 import { ActivatedRoute, Router } from '@angular/router';
+import { Subscription } from 'rxjs';
 import { BackendService } from 'src/app/core/commonServices/backend.service';
 import { CommonService } from 'src/app/core/commonServices/common.service';
 import { ToasterComponent } from 'src/app/shared/atomicComponents/toaster/toaster.component';
@@ -25,6 +26,7 @@ export class VerifyComponent implements OnInit {
   hasVerificationFailed: boolean = false;
   title = 'Verifying email';
   invitationTitle = 'Email was verified';
+  activatedRouteSubscription!: Subscription;
   resendTimeInString: string = '15';
   resendTime: number = 15;
   isLoading: boolean = false;
@@ -56,19 +58,22 @@ export class VerifyComponent implements OnInit {
     } else {
       this.isVerifyMail = false;
     }
-    this.activatedRoute.queryParams.subscribe((params: any) => {
-      this.paramsForOnboarding = params;
-      this.verifyType = params.type;
-      this.verifyToken = params.token;
-      if (!this.isVerifyMail) {
-        this.isLoading = true;
-      } else if (this.isVerifyMail) {
-        this.isLoading = false;
-      }
-      if (this.verifyToken != undefined && this.verifyType != undefined) {
-        this.callVerifyToken(this.verifyToken, this.verifyType);
-      }
-    });
+
+    this.activatedRouteSubscription = this.activatedRoute.queryParams.subscribe(
+      (params: any) => {
+        this.paramsForOnboarding = params;
+        this.verifyType = params.type;
+        this.verifyToken = params.token;
+        if (!this.isVerifyMail) {
+          this.isLoading = true;
+        } else if (this.isVerifyMail) {
+          this.isLoading = false;
+        }
+        if (this.verifyToken != undefined && this.verifyType != undefined) {
+          this.callVerifyToken(this.verifyToken, this.verifyType);
+        }
+      },
+    );
     this.startResendTimer();
     this.startExpiryTimer();
     document.addEventListener('beforeunload', (event) => {
@@ -76,6 +81,11 @@ export class VerifyComponent implements OnInit {
       return (event.returnValue = false);
     });
   }
+
+  ngOnDestroy() {
+    this.activatedRouteSubscription?.unsubscribe();
+  }
+
   startResendTimer() {
     this.resendTime = 15;
     this.resendInterval = setInterval(() => {

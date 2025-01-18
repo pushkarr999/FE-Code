@@ -25,7 +25,7 @@ import {
 import ViewMapInterface from 'src/app/utilities/interfaces/viewMap.interface';
 import { MatSnackBar } from '@angular/material/snack-bar';
 import { ToasterComponent } from 'src/app/shared/atomicComponents/toaster/toaster.component';
-import { Subscription } from 'rxjs';
+import { Subscription, filter } from 'rxjs';
 import { MatTableDataSource } from '@angular/material/table';
 import { MatDialog } from '@angular/material/dialog';
 import { AddRecourceModalComponent } from 'src/app/shared/atomicComponents/addResourceModal/add-resource-modal.component';
@@ -33,7 +33,9 @@ import { InviteModalComponent } from 'src/app/shared/atomicComponents/invite-mod
 import { DeleteFilterModalComponent } from 'src/app/shared/atomicComponents/deleteFilterModal/delete-filter-modal.component';
 import {
   API_SUCCESS,
+  LOADER_FALLBACK_TIMEOUT,
   REV_TYPE_ENUM,
+  REV_VAL_REPRESENTATION,
 } from 'src/app/utilities/constants/constants';
 import {
   IFilter,
@@ -59,7 +61,9 @@ export class ListViewComponent implements OnInit {
   isListViewLoading: boolean = true;
   isGroupPage: boolean = false;
   viewApiSuccess: boolean = true;
-
+  fieldData: any;
+  fieldViewData: any;
+  apiData: any;
   showHiddenElement: boolean = false;
   tableKeys: { key: string; elementType: number }[] = [];
   fieldViewIds: string[] = [];
@@ -73,9 +77,11 @@ export class ListViewComponent implements OnInit {
   paginatorSubscription!: Subscription;
   ctaSubscription!: Subscription;
   applyFilterSubscription!: Subscription;
+  updateDataInPolicySubscription!: Subscription;
   groupByExpansionSubscription!: Subscription;
   groupByPaginationSubscription!: Subscription;
-
+  gridInitSubscription!: Subscription;
+  timeoutId!: ReturnType<typeof setTimeout>;
   listViewData: { [key: string]: any } = {
     type: 'list',
     data: [{ sId: '001', name: 'DEVICE 1' }],
@@ -218,15 +224,24 @@ export class ListViewComponent implements OnInit {
 
     this.commonService.setDeleteTableItems([]);
 
+    this.gridInitSubscription = this.commonService
+      .getGridInitialized()
+      .pipe(
+        filter((element: string) => {
+          return element == 'table';
+        }),
+      )
+      .subscribe((element: string) => {
+        console.log('This is the element table');
+
+        if (element == 'table') {
+          this.tableLoading = false;
+          clearTimeout(this.timeoutId);
+        }
+      });
+
     this.activatedRouteSubscription = this.activatedRoute.queryParams.subscribe(
       (params) => {
-        const navigatedData = this.route.getCurrentNavigation();
-        console.log(
-          'List view navigated data is here activated route ',
-          navigatedData,
-          ' isNavigatedData ',
-          this.isNavigateData,
-        );
         if (!this.isNavigateData) {
           if (params['collection'] != undefined) {
             this.collection = params['collection'];
@@ -239,13 +254,10 @@ export class ListViewComponent implements OnInit {
           if (params['tabId'] == undefined) {
             this.route.navigateByUrl('noPageFound');
           }
-
-          //re-init flag when route params are changed
-          if (params['magic'] != undefined) {
-            this.isMagicModeEnabled = params['magic'];
-          }
-          this.isListViewLoading = true;
-          this.getViewMap();
+        }
+        //re-init flag when route params are changed
+        if (params['magic'] != undefined) {
+          this.isMagicModeEnabled = params['magic'];
         }
       },
     );
@@ -284,13 +296,171 @@ export class ListViewComponent implements OnInit {
         this.applyFilter(obj);
       });
 
+    //when we update field, fieldview update it in policy
+    this.updateDataInPolicySubscription = this.commonService
+      .getUpdateDataInPolicyListener()
+      .subscribe((element: any) => {
+        console.log('This is the updated data', element);
+        if (
+          element.type == 'field' ||
+          element.type == 'form_global_fields' ||
+          element.type == 'form_fields'
+        ) {
+          for (let field of this.fieldData) {
+            if (field._id == element.data._id) {
+              let dataKeys = Object.keys(element.data);
+              for (let dataKey of dataKeys) {
+                field[dataKey] = element.data[dataKey];
+              }
+            }
+          }
+
+          makeGridsterPolicy(
+            this.gridsterPolicy['body'],
+            this.fieldData,
+            this.fieldViewData,
+            this.apiData,
+            this.resourceCount, //pass deviceCount here
+            this.resourcePerPage, //pass items per page hardcode 50
+            this.activePage, //always first page is 1 while init
+            this.commonService,
+            this.sfgData.sfg_type,
+            this.filterObj,
+          );
+        }
+
+        if (
+          element.type == 'fieldView' ||
+          element.type == 'form_global_fieldviews' ||
+          element.type == 'form_fieldviews'
+        ) {
+          if (this.fieldViewData) {
+            for (let fieldView of this.fieldViewData) {
+              if (fieldView._id == element.data._id) {
+                if (fieldView.view) fieldView.view = element.data.view;
+              }
+            }
+          }
+
+          makeGridsterPolicy(
+            this.gridsterPolicy['body'],
+            this.fieldData,
+            this.fieldViewData,
+            this.apiData,
+            this.resourceCount, //pass deviceCount here
+            this.resourcePerPage, //pass items per page hardcode 50
+            this.activePage, //always first page is 1 while init
+            this.commonService,
+            this.sfgData.sfg_type,
+            this.filterObj,
+          );
+        }
+
+        if (element.type == 'delete') {
+          let viewMap = element.data.viewMap;
+          this.gridsterPolicy['body'] = structuredClone(viewMap.view.body);
+          if (this.fieldViewData) {
+            for (let fieldView of this.fieldViewData) {
+              for (let fieldViewUpdated of element.data.fieldViews) {
+                if (fieldView._id == fieldViewUpdated.data._id) {
+                  if (fieldView.view) {
+                    fieldView.view = fieldViewUpdated.data.view;
+                  }
+                }
+              }
+            }
+          }
+
+          makeGridsterPolicy(
+            this.gridsterPolicy['body'],
+            this.fieldData,
+            this.fieldViewData,
+            this.apiData,
+            this.resourceCount, //pass deviceCount here
+            this.resourcePerPage, //pass items per page hardcode 50
+            this.activePage, //always first page is 1 while init
+            this.commonService,
+            this.sfgData.sfg_type,
+            this.filterObj,
+          );
+        }
+
+        if (element.type == 'reorder') {
+          if (this.fieldViewData) {
+            for (let fieldView of this.fieldViewData) {
+              for (let fieldViewUpdated of element.data.update) {
+                if (fieldView._id == fieldViewUpdated.data._id) {
+                  if (fieldView.view) {
+                    fieldView.view = fieldViewUpdated.data.view;
+                  }
+                }
+              }
+            }
+          }
+
+          makeGridsterPolicy(
+            this.gridsterPolicy['body'],
+            this.fieldData,
+            this.fieldViewData,
+            this.apiData,
+            this.resourceCount, //pass deviceCount here
+            this.resourcePerPage, //pass items per page hardcode 50
+            this.activePage, //always first page is 1 while init
+            this.commonService,
+            this.sfgData.sfg_type,
+            this.filterObj,
+          );
+        }
+
+        if (element.type == 'create') {
+          let viewMap = element.data.viewMap;
+          this.gridsterPolicy['body'] = structuredClone(viewMap.view.body);
+
+          //push field and fieldViews
+          if (this.fieldData) {
+            let createdFields = element.data.field;
+            for (let fields of createdFields) {
+              this.fieldData.push(fields.data);
+            }
+          }
+
+          if (this.fieldViewData) {
+            let createdFieldViews = element.data.fieldViews;
+            for (let fieldViews of createdFieldViews) {
+              this.fieldViewData.push(fieldViews.data);
+            }
+          }
+
+          if (this.fieldViewData) {
+            for (let fieldView of this.fieldViewData) {
+              for (let fieldViewUpdated of element.data.update) {
+                if (fieldView._id == fieldViewUpdated.data._id) {
+                  if (fieldView.view) {
+                    fieldView.view = fieldViewUpdated.data.view;
+                  }
+                }
+              }
+            }
+          }
+
+          makeGridsterPolicy(
+            this.gridsterPolicy['body'],
+            this.fieldData,
+            this.fieldViewData,
+            this.apiData,
+            this.resourceCount, //pass deviceCount here
+            this.resourcePerPage, //pass items per page hardcode 50
+            this.activePage, //always first page is 1 while init
+            this.commonService,
+            this.sfgData.sfg_type,
+            this.filterObj,
+          );
+        }
+      });
+
     this.magicModeToggleSubscription = this.commonService
       .getMagicModeToggle()
       .subscribe((element: { [key: string]: string | boolean }) => {
-        console.log(
-          'List view navigated data is here magicmode enabled ',
-          element,
-        );
         if (typeof element['isMagicEnabled'] == 'boolean')
           this.isMagicModeEnabled = element['isMagicEnabled'];
         //If groupby is applied and user navigates to magic mode then open normal list view
@@ -385,15 +555,16 @@ export class ListViewComponent implements OnInit {
           this.gridsterPolicy['body'],
         );
         this.filterObj = value.groupby;
-        const groupp = value.groupby.groupBy.split(' ');
-        if (groupp.length != 0) this.currGrp = groupp[0];
-        this.grpArr = groupp.slice(1);
+        const group = value.groupby.groupBy.split(' ');
+        if (group.length != 0) this.currGrp = group[0];
+        this.grpArr = group.slice(1);
         // if (this.grpArr.length != 0) this.currGrp = this.grpArr[0];
         // this.currGrp = this.grpArr.shift();
         this.resourcePerPage = value.paginator.itemPerPage;
         this.activePage = value.paginator.pageNumber;
         this.commonService.setSelectedGroupBy(value);
         this.tableLoading = true;
+        if (this.timeoutId == undefined) this.loaderFallBackCondition();
         this.groupByClicked(value);
       });
 
@@ -404,6 +575,8 @@ export class ListViewComponent implements OnInit {
 
   ngOnDestroy() {
     console.log('$list view Destroyed');
+    this.updateDataInPolicySubscription &&
+      this.updateDataInPolicySubscription.unsubscribe();
     this.commonService.setChipsForFilter([]);
     this.activatedRouteSubscription &&
       this.activatedRouteSubscription.unsubscribe();
@@ -421,12 +594,16 @@ export class ListViewComponent implements OnInit {
       this.applyAffecteeSubscription.unsubscribe();
     if (this.getCompleteViewMapSubscription)
       this.getCompleteViewMapSubscription.unsubscribe();
+    if (this.gridInitSubscription) this.gridInitSubscription.unsubscribe();
+    clearTimeout(this.timeoutId);
   }
 
   //This function is responsible to get the view_map onInit
   getViewMap(switchList = false) {
     console.log('....getViewMap called');
-
+    this.isListViewLoading = true;
+    this.tableLoading = true;
+    if (this.timeoutId == undefined) this.loaderFallBackCondition();
     const userCredentials = this.commonService.getUserCredentials();
     const data = {
       orgs_id: userCredentials.orgId,
@@ -588,6 +765,8 @@ export class ListViewComponent implements OnInit {
       (error) => {
         console.log('!! error from read');
         this.isListViewLoading = false;
+        this.tableLoading = false;
+        clearTimeout(this.timeoutId);
         this.viewApiSuccess = false;
       },
     );
@@ -602,7 +781,9 @@ export class ListViewComponent implements OnInit {
     sort: string,
   ) {
     let projectionTemp = structuredClone(projection);
-
+    this.isListViewLoading = true;
+    this.tableLoading = true;
+    if (this.timeoutId == undefined) this.loaderFallBackCondition();
     let newFieldFormat = newGETFormat(
       projectionTemp,
       query,
@@ -710,6 +891,23 @@ export class ListViewComponent implements OnInit {
           // }
           // this.resourcePerPage=
         }
+
+        this.fieldData = result.result.fields;
+        this.fieldViewData = result.result.fieldView;
+
+        //failsafe condition if table has incorrect layout
+        for (let data of this.fieldViewData) {
+          if (
+            data?.view['1240']?.valRepresentation ==
+            REV_VAL_REPRESENTATION['TABLE']
+          ) {
+            data.view['1240'].layout.x = 0;
+            data.view['1240'].layout.y = 0;
+          }
+        }
+
+        this.apiData = result.result.data;
+
         if (!this.isPageChange && !this.isGroupPage) {
           this.gridsterPolicy['header'] = structuredClone(
             this.viewMap.header,
@@ -833,7 +1031,7 @@ export class ListViewComponent implements OnInit {
 
         this.commonService.setMagicModeLoaderListener(false);
         this.commonService.setTableDataLoader(false);
-        this.tableLoading = false;
+        // this.tableLoading = false;
         this.isListViewLoading = false;
         this.isGroupPage = false;
         this.activeGroupbyPage = 1;
@@ -856,9 +1054,11 @@ export class ListViewComponent implements OnInit {
         // this.commonService.changePage(this.activePage);
       },
       (error: any) => {
-        this.tableLoading = false;
+        // this.tableLoading = false;
         this.commonService.setTableDataLoader(false);
         this.isListViewLoading = false;
+        this.tableLoading = false;
+        clearTimeout(this.timeoutId);
         let data: any = {};
 
         //make table blank after error in search
@@ -889,6 +1089,9 @@ export class ListViewComponent implements OnInit {
         switch (functionName) {
           case 'addResourceModal':
             this.addResourceModal(element);
+            break;
+          case 'importResourceModal':
+            this.importResourceModal(element);
             break;
           case 'inviteModal':
             this.inviteModal(element);
@@ -980,6 +1183,18 @@ export class ListViewComponent implements OnInit {
       });
     }
   }
+
+  importResourceModal(element: any) {
+    if (!this.isMagicModeEnabled) {
+      element['collection'] = this.collection;
+      element['useImport'] = true;
+      const openDialog = this.dialog.open(AddRecourceModalComponent, {
+        height: '75vh',
+        width: '60vw',
+        data: element,
+      });
+    }
+  }
   inviteModal(element: any) {
     if (!this.isMagicModeEnabled) {
       element['collection'] = this.collection;
@@ -1001,58 +1216,6 @@ export class ListViewComponent implements OnInit {
       // });
     }
   }
-
-  // openRemoveModal() {
-  //   this.dialog.open(PopupComponent, {
-  //     height: '12rem', // 55rem
-  //     width: '35rem', // 35rem
-  //     data: {
-  //       key: 'Delete Record',
-  //       theme: {
-  //         color: 'red',
-  //         height: '2rem',
-  //       },
-  //       elementType: 7,
-  //       buttonLabel: 'delete',
-  //       buttonStyle: {
-  //         'background-color': '#282B2E !important',
-  //         width: '5rem !important',
-  //         height: '2rem !important',
-  //         color: '#F36565',
-
-  //         position: 'absolute',
-  //         right: '0.75rem',
-  //       },
-  //       modalPolicy: {},
-  //     },
-  //   });
-  // }
-
-  // openArchiveModal() {
-  //   this.dialog.open(PopupComponent, {
-  //     height: '12rem', // 55rem
-  //     width: '35rem', // 35rem
-  //     data: {
-  //       key: 'Archive Record',
-  //       theme: {
-  //         color: 'red',
-  //         height: '2rem',
-  //       },
-  //       elementType: 7,
-  //       buttonLabel: 'delete',
-  //       buttonStyle: {
-  //         'background-color': '#282B2E !important',
-  //         width: '5rem !important',
-  //         height: '2rem !important',
-  //         color: '#F36565',
-
-  //         position: 'absolute',
-  //         right: '0.75rem',
-  //       },
-  //       modalPolicy: {}
-  //     },
-  //   });
-  // }
 
   actionClicked(element: FieldInterface) {
     if (!this.isMagicModeEnabled) {
@@ -1323,6 +1486,33 @@ export class ListViewComponent implements OnInit {
     this.getViewData(query, projection, fieldviews_id, skip, limit, sort);
   }
 
+  loaderFallBackCondition() {
+    //fallback condition if loading not stopped
+    this.timeoutId = setTimeout(() => {
+      if (this.tableLoading) {
+        this.snackBar.openFromComponent(ToasterComponent, {
+          duration: 5000,
+          horizontalPosition: 'start',
+          verticalPosition: 'bottom',
+          data: {
+            isError: true,
+            title: `Something went wrong!`,
+            message: `Please contact admin`,
+            textElipsis: false,
+            element: {
+              theme: {
+                'white-space': 'pre-line',
+                width: '20rem !important',
+                'line-height': '8px',
+                'padding-top': '0.5rem',
+              },
+            },
+          },
+        });
+        this.tableLoading = false;
+      }
+    }, LOADER_FALLBACK_TIMEOUT);
+  }
   setSelectedModel(
     navbarBody: { [key: string]: FieldInterface },
     key?: string,
@@ -1378,14 +1568,15 @@ export class ListViewComponent implements OnInit {
       //   crumb.url == lastCrumb.url)
       if (
         !this.breadcrumb.length ||
-        (lastCrumb && crumb && lastCrumb.params.tabId != crumb.params.tabId)
+        (lastCrumb && crumb && ((crumb.url != lastCrumb.url && lastCrumb.params.tabId == crumb.params.tabId ) || lastCrumb.params.tabId != crumb.params.tabId)) 
       ) {
         if (
           (secondLastCrumb &&
             secondLastCrumb.url == 'graphical' &&
             crumb.url == lastCrumb.url) ||
-          (lastCrumb.params.collectionId != crumb.params.collectionId &&
-            lastCrumb.params.tabId != crumb.params.tabId)
+          ((crumb.url != lastCrumb.url && lastCrumb.params.collectionId == crumb.params.collectionId &&
+            lastCrumb.params.tabId == crumb.params.tabId) || (lastCrumb.params.collectionId != crumb.params.collectionId &&
+            lastCrumb.params.tabId != crumb.params.tabId))
         ) {
           this.breadcrumb.pop();
         }

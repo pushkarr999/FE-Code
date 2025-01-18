@@ -77,7 +77,7 @@ import {
 import { ValOptionsComponent } from '../valOptions/valOptions.component';
 import { MatDialog } from '@angular/material/dialog';
 import { RelatedModalComponent } from '../relatedModal/relatedModal.component';
-import { ActivatedRoute } from '@angular/router';
+import { ActivatedRoute, Router } from '@angular/router';
 import { AddRecourceModalComponent } from '../addResourceModal/add-resource-modal.component';
 import { MatMenuTrigger } from '@angular/material/menu';
 import { NewFieldModalComponent } from '../new-field-modal/new-field-modal.component';
@@ -93,6 +93,7 @@ export class FormBuilderComponent implements OnInit, OnChanges {
   @Input() gridFieldKey!: string;
   @Input() element!: FieldInterface;
   @Input() viewMap!: ViewMapInterface;
+  updatedViewMap: any;
   @Input() viewMapId: string = '';
   @Input() viewMapType: string = '';
   @Input() dontHandleSelect: boolean = false;
@@ -106,6 +107,7 @@ export class FormBuilderComponent implements OnInit, OnChanges {
   listeningGridEvents: boolean = false;
   totalChangeEventsAfterFormFieldDelete: number = 0;
   formFieldChangeDueToDelete: boolean = false;
+  formFieldChangeDueToReorder: boolean = false;
   formFieldChangeDueToDrop: boolean = false;
   formFieldChangeDueToIncorrectDrop: boolean = false;
   numberOfChilds!: number;
@@ -156,7 +158,7 @@ export class FormBuilderComponent implements OnInit, OnChanges {
   changedItems: any = {};
 
   subscription!: Subscription;
-
+  activatedRouteSubscription!: Subscription;
   selectedSubscription!: Subscription;
   widgetDeleteSubscription!: Subscription;
   widgetDragStartSubscription!: Subscription;
@@ -232,6 +234,8 @@ export class FormBuilderComponent implements OnInit, OnChanges {
     // },
   };
   componentInit = true;
+  createdField: any;
+  createdFieldView: any;
 
   isNumeric(str: string) {
     // Regular expression to check if the string contains only digits
@@ -259,6 +263,7 @@ export class FormBuilderComponent implements OnInit, OnChanges {
     private renderer: Renderer2,
     private activatedRoute: ActivatedRoute,
     private socketService: SocketService,
+    private route: Router,
   ) {}
   private observer!: MutationObserver;
   private debounceTimeout: any;
@@ -314,13 +319,19 @@ export class FormBuilderComponent implements OnInit, OnChanges {
     } else {
       this.numberOfChilds = 0;
     }
-    this.magicModeEnabled = this.commonService.getMagicMode();
-
-    this.activatedRoute.queryParams.subscribe((params) => {
-      if (params['collection'] != undefined) {
-        this.collection = params['collection'];
-      }
-    });
+    // this.magicModeEnabled = this.commonService.getMagicMode();
+    if (this.route.url.includes('magic=true')) {
+      this.magicModeEnabled = true;
+    } else {
+      this.magicModeEnabled = false;
+    }
+    this.activatedRouteSubscription = this.activatedRoute.queryParams.subscribe(
+      (params) => {
+        if (params['collection'] != undefined) {
+          this.collection = params['collection'];
+        }
+      },
+    );
     // this.gridsterPolicy=ele
     this.addControls();
     this.setGridStackOptions();
@@ -528,7 +539,7 @@ export class FormBuilderComponent implements OnInit, OnChanges {
           const element = document.getElementById(
             elementKey.key + this.gridKey + 'form',
           );
-          this.commonService.setMagicModeLoaderListener(true);
+          // this.commonService.setMagicModeLoaderListener(true);
           if (element !== undefined)
             this.renderer.setStyle(element, 'border', '1px solid #30D5C8');
         }
@@ -718,15 +729,32 @@ export class FormBuilderComponent implements OnInit, OnChanges {
                           this.commonService.setCompleteViewMap(
                             result.data[0].data,
                           );
-                          this.grid.removeWidget(widget, false, true);
+                          this.updatedViewMap = result.data[0].data;
+
+                          //call update policy of last element is deleted
                           if (
-                            element._id == objectKeys[objectKeys.length - 1]
+                            objectKeys.length > 0 &&
+                            objectKeys[objectKeys.length - 1] == element._id
                           ) {
-                            if (this.element._id)
-                              this.commonService.setHandleFormDelete(
-                                this.element._id,
-                              );
+                            this.commonService.setUpdateDataInPolicyListener({
+                              type: 'delete',
+                              data: {
+                                viewMap: this.updatedViewMap,
+                                fieldViews: [],
+                              },
+                            });
                           }
+                          this.grid.removeWidget(widget, false, true);
+
+                          //removed update of containers
+                          // if (
+                          //   element._id == objectKeys[objectKeys.length - 1]
+                          // ) {
+                          //   if (this.element._id)
+                          //     // this.commonService.setHandleFormDelete(
+                          //     //   this.element._id
+                          //     // );
+                          // }
                           // this.notifyMain();
                           this.snackBar.openFromComponent(
                             ToasterComponent,
@@ -774,7 +802,8 @@ export class FormBuilderComponent implements OnInit, OnChanges {
   }
   ngOnDestroy() {
     if (this.subscription) this.subscription.unsubscribe();
-
+    if (this.activatedRouteSubscription)
+      this.activatedRouteSubscription.unsubscribe();
     if (this.socketDataSubscription) this.socketDataSubscription.unsubscribe();
 
     if (this.fieldViewValRepSubscription)
@@ -934,6 +963,9 @@ export class FormBuilderComponent implements OnInit, OnChanges {
         this.grid.column(1, 'none');
 
         this.gridInitialized = true;
+        this.commonService.setGridInitialized(this.element.parentGridKey);
+        console.log('Form Grid initialised now');
+
         this.renderer.setStyle(
           element,
           'background-size',
@@ -1162,7 +1194,7 @@ export class FormBuilderComponent implements OnInit, OnChanges {
         styleElement.innerHTML = `.formClass > .${newClassName} { ${newClassStyles} }`;
 
         //console.log('This is the grid', this.grid.el);
-
+        this.formFieldChangeDueToReorder = true;
         this.renderer.appendChild(this.grid.el, styleElement);
 
         this.dynamicallyAddedStyle = styleElement;
@@ -1176,6 +1208,9 @@ export class FormBuilderComponent implements OnInit, OnChanges {
         ) {
           this.renderer.removeChild(this.grid.el, this.dynamicallyAddedStyle);
           this.dynamicallyAddedStyle = null; // Reset reference
+          setTimeout(() => {
+            this.formFieldChangeDueToReorder = false;
+          }, 1000);
           //console.log('removed reorder placeholder');
         }
       });
@@ -1548,16 +1583,56 @@ export class FormBuilderComponent implements OnInit, OnChanges {
                 // );
               }
 
+              if (this.formFieldChangeDueToReorder) {
+                this.formFieldChangeDueToReorder = false;
+                this.commonService.setUpdateDataInPolicyListener({
+                  type: 'reorder',
+                  data: {
+                    update: fieldViewResult.data,
+                  },
+                });
+                this.commonService.setMagicModeLoaderListener(false);
+              }
+
+              if (this.formFieldChangeDueToDrop) {
+                this.formFieldChangeDueToDrop = false;
+                this.commonService.setUpdateDataInPolicyListener({
+                  type: 'create',
+                  data: {
+                    viewMap: this.updatedViewMap,
+                    fieldViews: this.createdFieldView,
+                    field: this.createdField,
+                    update: fieldViewResult.data,
+                  },
+                });
+                this.commonService.setMagicModeLoaderListener(false);
+              }
+
+              console.log(
+                'This is the updated data',
+                structuredClone(this.formFieldChangeDueToDelete),
+                structuredClone(this.formFieldChangeDueToDrop),
+              );
+
               if (
                 !this.formFieldChangeDueToDelete &&
                 !this.formFieldChangeDueToDrop
               ) {
                 this.commonService.setMagicModeLoaderListener(false);
               }
+
               if (this.formFieldChangeDueToDelete) {
                 this.formFieldChangeDueToDelete = false;
+                this.commonService.setMagicModeLoaderListener(false);
                 if (this.element._id) {
-                  this.commonService.setHandleFormDelete(this.element._id);
+                  this.commonService.setUpdateDataInPolicyListener({
+                    type: 'delete',
+                    data: {
+                      viewMap: this.updatedViewMap,
+                      fieldViews: fieldViewResult.data,
+                    },
+                  });
+                  // this.commonService.setHandleFormDelete(this.element._id);
                   //console.log('Change form now');
                 }
               }
@@ -1837,6 +1912,7 @@ export class FormBuilderComponent implements OnInit, OnChanges {
         //console.log('!! response from write', result);
         let apiResponse = returnAPIStatus(result.data);
         if (apiResponse.success) {
+          this.createdField = result.data;
           this.createFieldViews(fieldViews, result.data[0].data);
         } else {
           this.commonService.setMagicModeLoaderListener(false);
@@ -1870,12 +1946,18 @@ export class FormBuilderComponent implements OnInit, OnChanges {
     let fieldId: string = item.key;
     let fieldKey: string = item.field_key;
 
+    let valRepForInfluxRelatedField;
+    if (item.dbType == 1) {
+      //valRepForInfluxRelatedField = 11;
+    }
     //! CAN BE OPTIMIZED
     let fieldViews: FieldInterface = {
       name: item.name,
       '1240': {
         valRepresentation:
-          VALREP_FOR_TYPE[item.fType as keyof typeof VALREP_FOR_TYPE] || 11,
+          valRepForInfluxRelatedField ||
+          VALREP_FOR_TYPE[item.fType as keyof typeof VALREP_FOR_TYPE] ||
+          11,
         visibility: VISIBILITY_ENUM['LABEL_WITH_COLON_AND_VALUE'],
         layout: item.layout,
         theme: {
@@ -1919,6 +2001,7 @@ export class FormBuilderComponent implements OnInit, OnChanges {
             field_id: item.field_id,
           };
 
+          this.createdFieldView = result.data;
           this.insertInViewMap(
             viewMapObj,
             fieldObj,
@@ -1981,6 +2064,8 @@ export class FormBuilderComponent implements OnInit, OnChanges {
             key: fieldKey,
             fieldviews_id: result.data[0].data._id,
           };
+
+          this.createdFieldView = result.data;
 
           this.insertInViewMap(viewMapObj, field, result.data[0].data);
           // this.snackBar.openFromComponent(
@@ -2071,7 +2156,22 @@ export class FormBuilderComponent implements OnInit, OnChanges {
       (result: any) => {
         let apiResponse = returnAPIStatus(result.data);
         if (apiResponse.success) {
-          this.formFieldChanged(this.changedItems, this.droppedFieldView);
+          this.updatedViewMap = result.data[0].data;
+          if (Object.keys(this.changedItems).length > 0) {
+            this.formFieldChanged(this.changedItems, this.droppedFieldView);
+          } else {
+            this.formFieldChangeDueToDrop = false;
+            this.commonService.setUpdateDataInPolicyListener({
+              type: 'create',
+              data: {
+                viewMap: this.updatedViewMap,
+                fieldViews: this.createdFieldView,
+                field: this.createdField,
+                update: [],
+              },
+            });
+            this.commonService.setMagicModeLoaderListener(false);
+          }
 
           //console.log('!! response from updateAPI', result);
           // this.commonService.setCompleteViewMap(result.data);
@@ -2099,8 +2199,9 @@ export class FormBuilderComponent implements OnInit, OnChanges {
             action: action, // can be existingField
           });
 
-          this.formFieldChangeDueToDrop = false;
-          this.commonService.setHandleFormDrop(this.element._id || '');
+          // this.formFieldChangeDueToDrop = false;
+
+          // this.commonService.setHandleFormDrop(this.element._id || '');
           // this.commonService.changePage(0);
           // this.selectItem(id);
           this.setGridStackOptions();
@@ -2334,9 +2435,35 @@ export class FormBuilderComponent implements OnInit, OnChanges {
         _id: data._id,
         field_id: data._id,
       };
+      const userCredentials = this.commonService.getUserCredentials();
 
+      let readData = {
+        orgs_id: userCredentials.orgId,
+        users_id: userCredentials.userId,
+        roles_id: userCredentials.roleId,
+        fields: { [data.key as string]: 1 },
+        fieldViews: [],
+        collection: this.collection,
+      };
       this.formFieldChangeDueToDrop = true;
-      this.onEmptyCellForm(item, layout, data._id, data.fType || 0);
+      //read api to insert in policy
+      this.backendService.readv4(readData).subscribe(
+        (result: any) => {
+          this.createdField = [];
+          for (let field of result.result.fields) {
+            this.createdField.push({
+              data: field,
+            });
+          }
+          this.onEmptyCellForm(item, layout, data._id, data.fType || 0);
+        },
+        (error) => {
+          console.log('!! error from read');
+          this.commonService.setMagicModeLoaderListener(false);
+
+          this.isLoading = false;
+        },
+      );
       this.updateField(data.typeId, data._id || '', false);
     }
   }
@@ -2943,6 +3070,14 @@ export class FormBuilderComponent implements OnInit, OnChanges {
             this.element.key + '',
             structuredClone(oldValueObject),
           );
+
+          if (this.inMagicModal && this.isMagic) {
+            this.commonService.setUpdateDataInPolicyListener({
+              type: 'form_' + this.collection,
+              data: resultData,
+            });
+          }
+
           this.commonService.setGlobalFormNewValue(this.element.key + '', {});
 
           // this.data = { ...this.data, ...updatedData };

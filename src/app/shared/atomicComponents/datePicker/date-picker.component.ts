@@ -142,7 +142,6 @@ export class DatePickerComponent implements ControlValueAccessor {
       // this.dateTimeInput = structuredClone(this.dateTimePicker);
       this.showDatepicker = false;
       // this.element.fValue = localToUtc(structuredClone(this.dateTimeInput));
-      console.log('Inside date picker dateTimeInput ', this.dateTimeInput);
       this.formattedDateTime = this.formatDateTime(this.dateTimeInput);
       this.valueChanged(this.formattedDateTime);
     } else {
@@ -331,15 +330,17 @@ export class DatePickerComponent implements ControlValueAccessor {
   }
 
   ngAfterViewInit() {
-    if (
-      this.labelContent?.nativeElement?.scrollWidth >
-        this.labelContent?.nativeElement?.clientWidth ||
-      this.labelContent?.nativeElement?.scrollWidth >
-        this.labelContent?.nativeElement?.offsetWidth
-    ) {
-      this.tooltipText = this.element.name;
-    } else {
-      this.tooltipText = undefined;
-    }
+    setTimeout(() => {
+      if (
+        this.labelContent?.nativeElement?.scrollWidth >
+          this.labelContent?.nativeElement?.clientWidth ||
+        this.labelContent?.nativeElement?.scrollWidth >
+          this.labelContent?.nativeElement?.offsetWidth
+      ) {
+        this.tooltipText = this.element.name;
+      } else {
+        this.tooltipText = undefined;
+      }
+    }, 1000);
   }
 }

@@ -402,7 +402,6 @@ export class ExpressionComponent implements OnInit {
     if (fValueObj != undefined) {
       returnField = { ...returnField, fValueObj: fValueObj };
     }
-    console.log('Return field when fType is boolean ', returnField);
     return returnField;
   }
   dropdownStyle: any = {

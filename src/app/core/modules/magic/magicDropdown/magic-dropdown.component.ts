@@ -51,10 +51,6 @@ export class MagicDropdownComponent implements OnChanges {
   elementFValue: any;
 
   ngOnInit() {
-    console.log(
-      'Element in magic dropdown is here ',
-      structuredClone(this.element),
-    );
     if (
       this.element.key == 'saveSearch' &&
       this.element.valueOptions?.length == 0
@@ -86,6 +82,28 @@ export class MagicDropdownComponent implements OnChanges {
     this.isDropdownMultiSelect();
 
     this.updatedValueOption();
+    let timer: any
+    let count = 0
+    const updateValOptions = () => {
+      let empty = false
+      if(this.element && this.element.valueOptions){
+        for(let valOp = 0; valOp < this.element.valueOptions.length; valOp++){
+          if((valOp < 1 && Object.keys(this.element.valueOptions[valOp]).length === 0)){
+            empty = true
+          }
+        }
+        if(empty && count < 5){
+          timer = setTimeout(updateValOptions, 500)
+          count++
+        }else {
+          this.updatedValueOptions = this.element.valueOptions
+          if(timer) clearTimeout(timer)
+        }
+      }
+    }
+    
+    timer = setTimeout(updateValOptions, 500)
+    
 
     // !TEMPORARILY DISABLING DEFAULTVIEW DROPDOWN
     if (this.element.key?.includes('defaultView')) {
@@ -109,6 +127,9 @@ export class MagicDropdownComponent implements OnChanges {
     }
   }
 
+  ngOnDestroy() {
+    this.queryParamsSubscription?.unsubscribe();
+  }
   isDropdownMultiSelect() {
     if (
       this.element.elementType == 8 ||
@@ -136,21 +157,11 @@ export class MagicDropdownComponent implements OnChanges {
   }
 
   ngOnChanges(changes: SimpleChanges) {
-    console.log('Magic dropdown element ngOnChanges is triggered ', changes);
     if (changes['element']) {
       // this.updatedValueOption()
       this.isDropdownMultiSelect();
       this.cdr.detectChanges(); // Ensure changes are reflected
     }
-  }
-
-  ngAfterViewInit() {
-    console.log(
-      'Element in magic dropdown ngAfterViewInit ',
-      structuredClone(this.element),
-      ' element ',
-      this.element,
-    );
   }
 
   changeViewType() {
@@ -556,6 +567,12 @@ export class MagicDropdownComponent implements OnChanges {
   updatedValueOption() {
     // if(templateIP == null){
     if (this.element && this.element.valueOptions) {
+      let empty = false
+      for(let valOp = 0; valOp < this.element.valueOptions.length; valOp++){
+        if(valOp < 1 && Object.keys(this.element.valueOptions[valOp]).length === 0){
+          empty = true
+        }
+      }
       const fValue = this.element.fValue;
       let maxItem = 6;
       console.log(
@@ -630,9 +647,13 @@ export class MagicDropdownComponent implements OnChanges {
           newValOptions,
         );
         this.updatedValueOptions = structuredClone(newValOptions);
-      } else {
+      } else if(!empty){
         let newValOptions: Array<any> = [];
         let tempValueOptions: Array<any> = this.element.valueOptions;
+        console.log(
+          'Magic dropdown newValOptions tempValueOptions ',
+          tempValueOptions
+        );
         // if(fValue != undefined && !Array.isArray(fValue) && typeof fValue !== 'object'){
         //   const spliceIndex = this.element.valueOptions.findIndex(valOp => valOp.key === fValue)
         //   if(spliceIndex != -1){
@@ -686,14 +707,14 @@ export class MagicDropdownComponent implements OnChanges {
         }
         // if(newValOptions.length != 0) maxItem = maxItem - newValOptions.length < 0 ? 0 : maxItem - newValOptions.length
         tempValueOptions.forEach((valOp, index) => {
-          if (newValOptions.length < maxItem) {
+          // if (newValOptions.length < maxItem) {
             const dupIndex = newValOptions.findIndex(
               (newValOp) => newValOp.key === valOp.key,
             );
             if (dupIndex === -1) {
               newValOptions.push(valOp);
             }
-          }
+          // }
         });
         console.log(
           'Magic dropdown newValOptions ',

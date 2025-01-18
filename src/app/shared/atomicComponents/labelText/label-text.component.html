@@ -3,6 +3,7 @@ label: visibility != 0, -->
 <div class="labelContainer" [customStyle]="item">
   <div
     class="labelAndIcon"
+    [ngStyle]="{ cursor: isMagicModeEnabled ? 'pointer' : '' }"
     [ngClass]="{
       savedlabelIcon: item.key === 'saved',
       chipsWidthTo0:
@@ -27,10 +28,11 @@ label: visibility != 0, -->
   >
     <label
       class="label"
+      [ngStyle]="{ cursor: isMagicModeEnabled ? 'pointer !important' : '' }"
       [ngClass]="{
         label: visibility != 0,
         'disabled-label': !item.canEdit && item.fType && item.fType == 0,
-        cursor: item.canEdit && item.fType == 0,
+
         savelabel: visibility === 0 && item.key === 'saved',
         chipsLabel:
           item.key === 'filterChipsContainer' ||
@@ -105,6 +107,7 @@ label: visibility != 0, -->
     ></mat-icon>
   </div>
   <label
+    #labelContents
     class="label"
     *ngIf="
       item &&
@@ -114,9 +117,7 @@ label: visibility != 0, -->
         (item.visibility !== undefined &&
           item.visibility != VISIBILITY_ENUM['LABEL']))
     "
-    [customToolTip]="
-      showToolTip && item.name && item.name.length > 25 ? item.name : ''
-    "
+    [customToolTip]="headerTooltipText != undefined ? headerTooltipText : ''"
     [ngClass]="{
       labelWithIcon: visibility == 0,
       labelValue: visibility != 0,
@@ -124,6 +125,13 @@ label: visibility != 0, -->
     }"
     >{{ item.fValue }}</label
   >
+  <!-- [customToolTip]="
+  showToolTip && item.name && item.name.length > 25
+    ? item.name
+    : item.fValue && item.fValue.length > 25
+      ? item.fValue
+      : ''
+" -->
   <span class="copyContainer">
     <mat-icon
       (click)="copyClicked(item.name)"

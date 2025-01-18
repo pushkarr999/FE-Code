@@ -289,6 +289,8 @@ export class FilterComponent {
     },
   };
   VAL_REPRESENTATION: EnumInterface = VAL_REPRESENTATION;
+  fieldData: any;
+  fieldViewData: any;
 
   toggleElement = {
     key: 'toggleElement',
@@ -323,6 +325,8 @@ export class FilterComponent {
   currentUrlBeforeReinit: string = '';
   currentUrlAfterReinit: string = '';
   routerSubscription!: Subscription;
+  gridInitSubscription!: Subscription;
+  updateDataInPolicySubscription!: Subscription;
   filter!: IFilter;
   noDataFound = false;
   tempChips!: any;
@@ -339,6 +343,7 @@ export class FilterComponent {
   viewMapFetched!: boolean;
   noData = false;
   isLoading = false;
+  gridsInit: number = 0;
   selectedOptions!: Record<string, any> | undefined;
 
   enterPressedInFocus(event: any[], trigger: any) {
@@ -589,6 +594,166 @@ export class FilterComponent {
     //     }
     //   }
     // })
+
+    //when we update field, fieldview update it in policy
+    this.updateDataInPolicySubscription = this.commonService
+      .getUpdateDataInPolicyListener()
+      .subscribe((element: any) => {
+        console.log('This is the updated data', element);
+        if (
+          element.type == 'field' ||
+          element.type == 'form_global_fields' ||
+          element.type == 'form_fields'
+        ) {
+          if (this.fieldData) {
+            for (let field of this.fieldData) {
+              if (field._id == element.data._id) {
+                let dataKeys = Object.keys(element.data);
+                for (let dataKey of dataKeys) {
+                  field[dataKey] = element.data[dataKey];
+                }
+              }
+            }
+
+            makeGridsterPolicy(
+              this.filterPolicy['body'],
+              this.fieldData,
+              this.fieldViewData,
+              {},
+            );
+          }
+        }
+
+        if (
+          element.type == 'fieldView' ||
+          element.type == 'form_global_fieldviews' ||
+          element.type == 'form_fieldviews'
+        ) {
+          if (this.fieldViewData) {
+            for (let fieldView of this.fieldViewData) {
+              if (fieldView._id == element.data._id) {
+                if (fieldView.view) fieldView.view = element.data.view;
+              }
+            }
+          }
+
+          makeGridsterPolicy(
+            this.filterPolicy['body'],
+            this.fieldData,
+            this.fieldViewData,
+            {},
+          );
+        }
+
+        if (element.type == 'delete') {
+          let viewMap = element.data.viewMap;
+          this.filterPolicy['body'] = structuredClone(viewMap.view.body);
+          if (this.fieldViewData) {
+            for (let fieldView of this.fieldViewData) {
+              for (let fieldViewUpdated of element.data.fieldViews) {
+                if (fieldView._id == fieldViewUpdated.data._id) {
+                  if (fieldView.view) {
+                    fieldView.view = fieldViewUpdated.data.view;
+                  }
+                }
+              }
+            }
+          }
+
+          makeGridsterPolicy(
+            this.filterPolicy['body'],
+            this.fieldData,
+            this.fieldViewData,
+            {},
+          );
+        }
+
+        if (element.type == 'reorder') {
+          if (this.fieldViewData) {
+            for (let fieldView of this.fieldViewData) {
+              for (let fieldViewUpdated of element.data.update) {
+                if (fieldView._id == fieldViewUpdated.data._id) {
+                  if (fieldView.view) {
+                    fieldView.view = fieldViewUpdated.data.view;
+                  }
+                }
+              }
+            }
+          }
+
+          makeGridsterPolicy(
+            this.filterPolicy['body'],
+            this.fieldData,
+            this.fieldViewData,
+            {},
+          );
+        }
+
+        if (element.type == 'create') {
+          let viewMap = element.data.viewMap;
+          this.filterPolicy['body'] = structuredClone(viewMap.view.body);
+
+          //push field and fieldViews
+          if (this.fieldData) {
+            let createdFields = element.data.field;
+            for (let fields of createdFields) {
+              this.fieldData.push(fields.data);
+            }
+          }
+
+          if (this.fieldViewData) {
+            let createdFieldViews = element.data.fieldViews;
+            for (let fieldViews of createdFieldViews) {
+              this.fieldViewData.push(fieldViews.data);
+            }
+          }
+
+          if (this.fieldViewData) {
+            for (let fieldView of this.fieldViewData) {
+              for (let fieldViewUpdated of element.data.update) {
+                if (fieldView._id == fieldViewUpdated.data._id) {
+                  if (fieldView.view) {
+                    fieldView.view = fieldViewUpdated.data.view;
+                  }
+                }
+              }
+            }
+          }
+
+          makeGridsterPolicy(
+            this.filterPolicy['body'],
+            this.fieldData,
+            this.fieldViewData,
+            {},
+          );
+        }
+      });
+    this.gridInitSubscription = this.commonService
+      .getGridInitialized()
+      .pipe(
+        filter((element: string) => {
+          return element == 'search' || element == 'searchDestroyed';
+        }),
+      )
+      .subscribe((element: string) => {
+        if (element == 'search') {
+          this.gridsInit += 1;
+          if (this.gridsInit == 3) {
+            setTimeout(() => {
+              this.loading = false;
+            }, 100);
+            console.log('This is the search view init');
+          }
+        }
+        if (element == 'searchDestroyed') {
+          this.filterPolicy = {
+            header: {},
+            body: {},
+            footer: {},
+          };
+        }
+      });
+
     this.activatedRouteSubscription = this.activatedRoute.queryParams.subscribe(
       (params) => {
         console.log('params in filter', params);
@@ -642,7 +807,7 @@ export class FilterComponent {
       .subscribe((data: any) => {
         console.log('updateListener', structuredClone(data));
 
-        this.getViewMap(this.completeViewMap._id);
+        // this.getViewMap(this.completeViewMap._id);
       });
     this.filter = this.commonService.getFilter();
 
@@ -664,6 +829,9 @@ export class FilterComponent {
   }
 
   cleanUpSubscription() {
+    if (this.updateDataInPolicySubscription)
+      this.updateDataInPolicySubscription.unsubscribe();
+    if (this.gridInitSubscription) this.gridInitSubscription.unsubscribe();
     this.activatedRouteSubscription &&
       this.activatedRouteSubscription.unsubscribe();
     this.updateSubscription && this.updateSubscription.unsubscribe();
@@ -891,6 +1059,7 @@ export class FilterComponent {
       viewType: 3,
     };
     this.loading = true;
+    this.gridsInit = 0;
 
     // if (this.isMagicModeEnabled)
     //   this.commonService.setMagicModeLoaderListener(true);
@@ -946,19 +1115,6 @@ export class FilterComponent {
 
     let newFieldFormat = newGETFormat(projection, '', [], query, '', '', '');
 
-    // const data = {
-    //   orgs_id: '00000002',
-    //   departments_id: '00000001',
-    //   users_id: '00000001',
-    //   roles_id: '00000001',
-    //   fields: {
-    //     projection: projection,
-    //     query: query,
-    //     fieldViews: fieldviews_id,
-    //   },
-    //   collection: 'devices',
-    // };
-
     const userCredentials = this.commonService.getUserCredentials();
     const data = {
       orgs_id: userCredentials.orgId,
@@ -997,6 +1153,9 @@ export class FilterComponent {
           {},
         );
 
+        this.fieldData = result.result.fields;
+        this.fieldViewData = result.result.fieldView;
+
         this.filterPolicy['footer'] = structuredClone(
           this.viewMap.footer,
         ) as any;
@@ -1015,7 +1174,7 @@ export class FilterComponent {
         this.completeViewMap = { ...this.completeViewMap };
 
         setTimeout(() => {
-          this.loading = false;
+          // this.loading = false;
           this.commonService.setMagicModeLoaderListener(false);
         }, 200);
         // <<<<<<<<<<<<<<

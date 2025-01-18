@@ -359,8 +359,10 @@
                 ((magicModeEnabled && !item.isVisible) || item.isVisible) &&
                 VAL_REPRESENTATION[item['1240'].valRepresentation] == 'TEXT'
               "
+              [isMagicModeEnabled]="magicModeEnabled"
               [item]="item"
               [element]="item"
+              [showToolTip]="true"
               [inMagicModal]="inMagicModal"
             ></app-label-text>
 
@@ -424,8 +426,14 @@
                   !item.hidden ||
                   item.visible) &&
                 item['1240'].valRepresentation &&
-                VAL_REPRESENTATION[item['1240'].valRepresentation] ==
-                  'CODE_EDITOR'
+                (VAL_REPRESENTATION[item['1240'].valRepresentation] ==
+                  'CODE_EDITOR' ||
+                  VAL_REPRESENTATION[item['1240'].valRepresentation] ==
+                    'EXPRESSION_BUILDER' ||
+                  VAL_REPRESENTATION[item['1240'].valRepresentation] ==
+                    'CSS_EDITOR' ||
+                  VAL_REPRESENTATION[item['1240'].valRepresentation] ==
+                    'JSON_EDITOR')
               "
               style="height: 5rem"
               [element]="item"

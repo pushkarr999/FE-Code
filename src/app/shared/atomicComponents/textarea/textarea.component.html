@@ -2,11 +2,12 @@
   class="textareaContainer"
   [customStyle]="element"
   [ngClass]="{
-    invisibleField: magicModeEnabled && !inMagicModal && !element.isVisible,
+    invisibleFieldGradient: magicModeEnabled && !inMagicModal && !element.isVisible,
   }"
 >
   <div
     class="labelAndIcon"
+    [ngStyle]="{ cursor: magicModeEnabled ? 'pointer' : '' }"
     *ngIf="
       element &&
       ((element[1240] &&
@@ -18,6 +19,7 @@
   >
     <label
       class="textAreaLabel"
+      [ngStyle]="{ cursor: magicModeEnabled ? 'pointer' : '' }"
       *ngIf="
         element &&
         ((element[1240] &&
@@ -32,6 +34,7 @@
       >{{ element.name }}
     </label>
     <span
+      [ngStyle]="{ cursor: magicModeEnabled ? 'pointer' : 'default' }"
       *ngIf="
         element.name &&
         element.name.length > 0 &&
@@ -80,15 +83,18 @@
     class="textAreaFormField"
     [ngStyle]="{
       cursor:
-        element.canEdit ||
-        element['1240'].canEdit ||
-        !isEditable() ||
-        element.edit?.isEditable
+        (element.canEdit ||
+          element['1240'].canEdit ||
+          element.edit?.isEditable) &&
+        (!magicModeEnabled || inMagicModal)
           ? 'text'
           : 'not-allowed',
     }"
     [ngClass]="
-      element['1240'].valRepresentation == 28 &&
+      (element['1240'].valRepresentation == 28 ||
+        element['1240'].valRepresentation == 47 ||
+        element['1240'].valRepresentation == 48 ||
+        element['1240'].valRepresentation == 49) &&
       (!magicModeEnabled || element.canEdit)
         ? 'code'
         : ''
@@ -107,11 +113,22 @@
       rows="4"
       *ngIf="
         element['1240'].valRepresentation != 28 &&
+        element['1240'].valRepresentation != 47 &&
+        element['1240'].valRepresentation != 48 &&
+        element['1240'].valRepresentation != 49 &&
         element['1240'].valRepresentation != 37
       "
       matInput
       class="textArea"
       (input)="inputChanges($event)"
+      [ngStyle]="{
+        overflow: 'hidden !important',
+        cursor:
+          (element.canEdit && element.edit?.isEditable && !magicModeEnabled) ||
+          (inMagicModal && magicModeEnabled && element.canEdit)
+            ? 'text'
+            : 'not-allowed',
+      }"
       [disabled]="(magicModeEnabled && !inMagicModal) || !element.canEdit"
       [placeholder]="element.placeHolder || ''"
       [(ngModel)]="element.fValue"
@@ -121,7 +138,10 @@
     <!-- <div *ngIf="element['1240'].valRepresentation==28" class="textArea abc" (click)="openModal()"> -->
     <textarea
       *ngIf="
-        element['1240'].valRepresentation == 28 &&
+        (element['1240'].valRepresentation == 28 ||
+          element['1240'].valRepresentation == 47 ||
+          element['1240'].valRepresentation == 48 ||
+          element['1240'].valRepresentation == 49) &&
         element &&
         ((element[1240] &&
           element[1240].visibility !== undefined &&
@@ -137,7 +157,11 @@
       [placeholder]="element.placeHolder + ''"
       [ngStyle]="{
         overflow: 'hidden !important',
-        cursor: !element.canEdit || magicModeEnabled ? 'not-allowed' : 'text',
+        cursor:
+          (element.canEdit && element.edit?.isEditable && !magicModeEnabled) ||
+          (inMagicModal && magicModeEnabled && element.canEdit)
+            ? 'text'
+            : 'not-allowed',
       }"
       [(ngModel)]="getModel"
       ngDefaultControl
@@ -156,9 +180,17 @@
     >
   </mat-form-field>
   <mat-icon
-    [ngClass]="element.canEdit ? 'textAreaIcon' : 'textAreaIconDisabled'"
+    [ngClass]="
+      (element.canEdit && element.edit?.isEditable && !magicModeEnabled) ||
+      (inMagicModal && magicModeEnabled && element.canEdit)
+        ? 'textAreaIcon'
+        : 'textAreaIconDisabled'
+    "
     *ngIf="
-      element['1240'].valRepresentation == 28 &&
+      (element['1240'].valRepresentation == 28 ||
+        element['1240'].valRepresentation == 47 ||
+        element['1240'].valRepresentation == 48 ||
+        element['1240'].valRepresentation == 49) &&
       element &&
       ((element[1240] &&
         element[1240].visibility !== undefined &&

@@ -6,7 +6,13 @@ import {
 import viewMapInterface, {
   viewMapHelperInterface,
 } from './../../../utilities/interfaces/viewMap.interface';
-import { Component, OnDestroy, OnInit } from '@angular/core';
+import {
+  Component,
+  ElementRef,
+  OnDestroy,
+  OnInit,
+  ViewChild,
+} from '@angular/core';
 import { MatDialog } from '@angular/material/dialog';
 import { MatSnackBar } from '@angular/material/snack-bar';
 import { ActivatedRoute, Router } from '@angular/router';
@@ -17,7 +23,10 @@ import { BackendService } from 'src/app/core/commonServices/backend.service';
 import { CommonService } from 'src/app/core/commonServices/common.service';
 import { AddWidgetModalComponent } from 'src/app/shared/atomicComponents/addWidgetModal/add-widget-modal.component';
 import { ToasterComponent } from 'src/app/shared/atomicComponents/toaster/toaster.component';
-import { VIEW_URL_ENUM } from 'src/app/utilities/constants/constants';
+import {
+  LOADER_FALLBACK_TIMEOUT,
+  VIEW_URL_ENUM,
+} from 'src/app/utilities/constants/constants';
 import {
   getFieldViewsOfCanvas,
   getKeysFromViewMap,
@@ -37,6 +46,7 @@ import FieldInterface from 'src/app/utilities/interfaces/field.interface';
 })
 export class GraphicalViewComponent implements OnInit, OnDestroy {
   ctaListener!: Subscription;
+  gridInitSubscription!: Subscription;
   widgetDeleteSubscription!: Subscription;
   collection: string = '';
   collectionId: string = '';
@@ -82,9 +92,11 @@ export class GraphicalViewComponent implements OnInit, OnDestroy {
   allViewmaps: any[] = [];
   widgetDataFetched: string[] = [];
   widgetData: any = {};
-
+  timeOutId!: ReturnType<typeof setTimeout>;
+  @ViewChild('bodyGraphicalView') bodyContainer!: ElementRef;
   viewMapListener: Subject<any> = new Subject<any>();
   graphicDataListener!: any;
+  activatedRouteSubscription!: Subscription;
   allFields: any;
   allFieldViews: any;
   graphicData: any;
@@ -101,6 +113,36 @@ export class GraphicalViewComponent implements OnInit, OnDestroy {
     private router: Router,
   ) {}
   ngOnInit() {
+    this.gridInitSubscription = this.commonService
+      .getGridInitialized()
+      .pipe(
+        filter((element: string) => {
+          return element == 'canvas-ui';
+        }),
+      )
+      .subscribe((element: string) => {
+        if (element == 'canvas-ui') {
+          if (this.bodyContainer) {
+            console.log('Canvas initialized in view', element);
+            //had to put timeout to handle delete condition
+            setTimeout(() => {
+              this.bodyContainer.nativeElement.style.display = 'block';
+              this.isBodyLoading = false;
+              clearTimeout(this.timeOutId);
+            }, 150);
+          } else {
+            this.isBodyLoading = false;
+            clearTimeout(this.timeOutId);
+            setTimeout(() => {
+              let container = document.getElementById('bodyGraphicalView');
+              if (container) {
+                container.style.display = 'block';
+              }
+            }, 200);
+          }
+        }
+      });
+
     this.widgetDeleteSubscription = this.commonService
       .getWidgetDeleteListener()
       .subscribe((policy: any) => {
@@ -131,28 +173,39 @@ export class GraphicalViewComponent implements OnInit, OnDestroy {
           });
           this.allViewmaps.push(...data.data['widgetViewMaps']);
 
-          this.isHeaderLoading = true;
+          // this.isHeaderLoading = true;
           this.isBodyLoading = true;
-          this.processViewmaps(this.allViewmaps);
+          this.processViewmaps(this.allViewmaps, 'add');
           // this.mockFirstRead(readData);
         } else {
           this.isBodyLoading = data.isLoading;
+          if (this.bodyContainer) {
+            if (data.isLoading) {
+              this.bodyContainer.nativeElement.style.display = 'none';
+              if (this.timeOutId == undefined) this.loaderFallBackCondition();
+            } else {
+              clearTimeout(this.timeOutId);
+              this.bodyContainer.nativeElement.style.display = 'block';
+            }
+          }
         }
       });
-    this.activatedRoute.queryParams.subscribe((params) => {
-      if (params['collection'] != undefined) {
-        this.collection = params['collection'];
-        this.resourceId = params['resourceId'];
-      }
-      if (params['collectionId'] != undefined) {
-        this.collectionId = params['collectionId'];
-      }
+    this.activatedRouteSubscription = this.activatedRoute.queryParams.subscribe(
+      (params) => {
+        if (params['collection'] != undefined) {
+          this.collection = params['collection'];
+          this.resourceId = params['resourceId'];
+        }
+        if (params['collectionId'] != undefined) {
+          this.collectionId = params['collectionId'];
+        }
 
-      //re-init flag when route params are changed
-      if (params['magic'] != undefined) {
-        this.isMagicModeEnabled = params['magic'];
-      }
-    });
+        //re-init flag when route params are changed
+        if (params['magic'] != undefined) {
+          this.isMagicModeEnabled = params['magic'];
+        }
+      },
+    );
     this.mockGetViewMap();
   }
   ngOnDestroy(): void {
@@ -165,10 +218,13 @@ export class GraphicalViewComponent implements OnInit, OnDestroy {
     this.commonService?.resetCanvasState();
     this.ctaListener?.unsubscribe();
     this.widgetDeleteSubscription?.unsubscribe();
+    this.activatedRouteSubscription?.unsubscribe();
     this.graphicDataListener?.unsubscribe();
+    this.gridInitSubscription?.unsubscribe();
     this.commonService.resetWidgetData();
     this.commonService.setWidgetInformation([]);
     this.commonService.resetWidgetOptions();
+    clearTimeout(this.timeOutId);
   }
 
   ctaFunctionCaller(element: FieldInterface) {
@@ -203,7 +259,7 @@ export class GraphicalViewComponent implements OnInit, OnDestroy {
 
     this.isBodyLoading = true;
     this.widgetDataFetched = [];
-    this.mockFirstRead(readData);
+    this.mockFirstRead(readData, 'add');
   }
 
   deleteWidgetField(policy: FieldInterface) {
@@ -220,7 +276,10 @@ export class GraphicalViewComponent implements OnInit, OnDestroy {
       resourceIds: [policy._id],
     };
     this.isBodyLoading = true;
-
+    if (this.bodyContainer) {
+      this.bodyContainer.nativeElement.style.display = 'none';
+    }
+    if (this.timeOutId == undefined) this.loaderFallBackCondition();
     this._backendService.delete(data).subscribe(
       (result) => {
         this.deleteWidgetFieldView(policy);
@@ -346,6 +405,19 @@ export class GraphicalViewComponent implements OnInit, OnDestroy {
             dashboardsFields.push(field);
           }
         });
+
+        if (this.widgetCardFields.length == 0) {
+          if (this.bodyContainer) {
+            this.isBodyLoading = false;
+            clearTimeout(this.timeOutId);
+          }
+        }
+        console.log(
+          'Widget Card Fields',
+          this.widgetCardFields,
+          this.allFields,
+        );
+
         this.dashBoardViewMap = structuredClone(this.viewMap);
         makeGridsterPolicy(
           this.dashBoardViewMap.view.header,
@@ -358,8 +430,15 @@ export class GraphicalViewComponent implements OnInit, OnDestroy {
           dashboardsFields,
           this.allFieldViews,
           this.graphicData,
+          0,
+          0,
+          0,
+          undefined,
+          null,
+          null,
+          null,
+          'canvasBody',
         );
-        this.isBodyLoading = false;
         this.showToaster({ isSuccess: true }, 'Widget removed successfully.');
         //
       },
@@ -428,13 +507,16 @@ export class GraphicalViewComponent implements OnInit, OnDestroy {
     };
     this.isHeaderLoading = true;
     this.isBodyLoading = true;
-
+    if (this.bodyContainer) {
+      this.bodyContainer.nativeElement.style.display = 'none';
+    }
+    if (this.timeOutId == undefined) this.loaderFallBackCondition();
     this._backendService.getViewMap(data).subscribe((getView) => {
       this.allViewmaps = getView.result.viewmaps;
-      this.processViewmaps(getView.result.viewmaps);
+      this.processViewmaps(getView.result.viewmaps, 'load');
     });
   }
-  processViewmaps(viewMap: any) {
+  processViewmaps(viewMap: any, type: string) {
     let fieldViews: any = [];
     let projection = {};
     viewMap.forEach((viewMap: any) => {
@@ -468,7 +550,12 @@ export class GraphicalViewComponent implements OnInit, OnDestroy {
         fieldViews.push(...fieldViewIDs);
         console.log('These are the canvas keys', canvasKeys);
         if (this.widgetDataFetched.length == 0) {
-          this.dashBoardViewMap = structuredClone(viewMap);
+          if (type != 'add') this.dashBoardViewMap = structuredClone(viewMap);
+          else {
+            this.dashBoardViewMap.view.body = structuredClone(
+              viewMap.view.body,
+            );
+          }
         } else {
           this.dashBoardViewMap.view.body = structuredClone(viewMap.view.body);
         }
@@ -489,10 +576,11 @@ export class GraphicalViewComponent implements OnInit, OnDestroy {
     };
     this.firstReadFieldViews = fieldViews;
     this.firstReadProjection = projection;
-    this.mockFirstRead(readData);
+    this.mockFirstRead(readData, type);
   }
-  mockFirstRead(apiData: any) {
+  mockFirstRead(apiData: any, type: string) {
     this._backendService.readv3(apiData).subscribe((read) => {
+      console.log('$graphicalRead');
       this.allFields = read.result.fields;
       this.allFieldViews = read.result.fieldView;
       this.graphicData = read.result.data;
@@ -528,7 +616,6 @@ export class GraphicalViewComponent implements OnInit, OnDestroy {
       this.isEmpty = false;
       if (canvasChildKeys.length == 0) {
         this.widgetCardFields = [];
-        this.isBodyLoading = false;
       }
       canvasChildKeys.forEach((widgetCardKey: string) => {
         let widgetViewMapIds = Object.keys(this.widgetsViewMap);
@@ -580,6 +667,14 @@ export class GraphicalViewComponent implements OnInit, OnDestroy {
         dashboardsFields,
         fieldViews,
         data,
+        0,
+        0,
+        0,
+        undefined,
+        null,
+        null,
+        null,
+        'canvasBody',
       );
       this.isHeaderLoading = false;
       let viewMapIds = Object.keys(this.widgetsViewMapPerCard);
@@ -621,7 +716,12 @@ export class GraphicalViewComponent implements OnInit, OnDestroy {
 
       // this.commonService.setWidgetData(this.widgetDataPerId);
       //You can now view at least the title and other things of widget card, everything apart from data(actual widget)
-
+      if (this.widgetCardFields.length == 0) {
+        if (this.bodyContainer) {
+          this.isBodyLoading = false;
+          clearTimeout(this.timeOutId);
+        }
+      }
       this.commonService.setWidgetPolicies(this.widgetsViewMapPerCard);
       this.mockSecondRead(data);
     });
@@ -656,131 +756,8 @@ export class GraphicalViewComponent implements OnInit, OnDestroy {
               );
             });
             let matchingWidget = matchingWidgetInData[0];
-            setTimeout(() => {
-              this.isBodyLoading = false;
-            }, 5000);
 
             return;
-            // const userCredentials = this.commonService.getUserCredentials();
-
-            // const readData: any = {
-            //   orgs_id: userCredentials.orgId,
-            //   users_id: userCredentials.userId,
-            //   roles_id: userCredentials.roleId,
-            //   resourceId: matchingWidget?._id,
-            //   fields: {},
-            // };
-
-            // readData.fields[field.key] = 1;
-
-            // let parameter = `[${matchingWidget?.parameters
-            //   ?.map((item: any) => `'${item}'`)
-            //   .join(',')}]`;
-            // let resourceId = `[${matchingWidget?.resourceId
-            //   ?.map((item: any) => `'${item}'`)
-            //   .join(',')}]`;
-            // //!THESE KEYS ARE SUPPOSEDLY HARDCODED IN BACKEND AS WELL THAT IS WHY HARDCODING ON FRONTEND TOO
-            // readData.fields['query'] =
-            //   `parameters in ${parameter} and resourceId in ${resourceId} and source eq '${matchingWidget?.source}' `;
-            // if (!isNotPresent(matchingWidget.timeRange)) {
-            //   readData.fields['query'] +=
-            //     ` and timeRange eq ${matchingWidget?.timeRange}`;
-            // }
-            // if (!isNotPresent(matchingWidget?.mathOperation)) {
-            //   readData.fields['query'] +=
-            //     ` and mathOperation eq '${matchingWidget?.mathOperation}'`;
-            // }
-            // const currentDate = new Date();
-            // const timeZoneOffset = currentDate.getTimezoneOffset();
-            // // readData.fields['query'] += `and timeZoneOffset eq ${timeZoneOffset}`
-            // console.log('Second Read Mock Payload', readData, matchingWidget);
-
-            // this._backendService.readWidget(readData).subscribe(
-            //   (read) => {
-            //     this.readWidgetCount+=1
-            //     // read=structuredClone(read);
-            //     this.widgetDataFetched.push(widgetCard._id);
-            //     let options = read.body.result.data[field.key];
-            //     if (isNotPresent(options.series)) {
-            //       options = { ...options, series: { data: {} } };
-            //     }
-            //     console.log(
-            //       '$$ output of second read',
-            //       matchingWidget.options,
-            //       read,
-            //       field,
-            //       this.readWidgetCount
-            //     );
-            //     // options.series.data = read.body.result.data[field.key];
-            //     this.widgetData[widgetCard._id] = options;
-            //     console.log('WidgetCard id in graphical view', widgetCard._id);
-            //     insertOptionsAndDataIntoWidget(
-            //       widgetCardViewMap.view.body,
-            //       field.key,
-            //       options,
-            //     );
-            //     this.isHeaderLoading = false;
-            //     // if(this.readWidgetCount==this.canvasChildsCount){
-            //       this.isBodyLoading = false;
-            //     // }
-            //     this.commonService.setWidgetCardId(widgetCard._id)
-            //     // this.widgetDataPerId.forEach((widget:any)=>{
-            //       // if
-            //       this.widgetDataPerId[widgetCard._id] = {
-            //         ...this.widgetDataPerId[widgetCard._id],
-            //        ...this.widgetData[widgetCard._id]
-            //       }
-            //       console.log("Read widget count and canvas childs count",this.readWidgetCount,this.canvasChildsCount)
-            //       // });
-            //       // if(this.readWidgetCount==this.canvasChildsCount&&this.readWidgetCount!=0 && this.canvasChildsCount!=0){
-            //         let count=0
-            //         Object.entries(this.widgetDataPerId).forEach(([key, value]) => {
-            //           let widget=Object.values(this.widgetDataPerId)[count]
-            //           const item = Object.values(this.widgetDataPerId)[count];
-            //           const hasOptionsAndSeries =
-            //             item &&
-            //             typeof item === 'object' &&
-            //             item !== null &&
-            //             'options' in item &&
-            //             typeof (item as any).options === 'object' &&
-            //             (item as any).options !== null &&
-            //             'series' in (item as any).options ;
-
-            //           if(hasOptionsAndSeries&&
-            //             (item as any).widgettypes_id != '00000003'){
-            //               console.log("setting widgetData in widgetDataSubscription")
-            //               this.commonService.setWidgetDataSubscription(this.widgetDataPerId)
-
-            //             }else if(
-
-            //               (item as any).widgettypes_id == '00000003'){console.log("setting widgetData in widgetDataSubscription")
-            //                 this.commonService.setWidgetDataSubscription(this.widgetDataPerId)
-            //               }
-            //           count++
-            //         });
-            //         // }
-            //         this.commonService.setWidgetData(this.widgetDataPerId)
-            //         console.log('widget$DATA ',widgetCard, this.widgetDataPerId);
-
-            //     console.log(
-            //       'This is output of mock second read',
-            //       read,
-            //       options,
-            //     );
-            //   },
-            //   (err) => {
-            //     this.widgetDataFetched.push(widgetCard._id);
-            //     console.log("Error in mock second read", widgetCard._id)
-            //     let errorWidgetData={
-            //       '_id':widgetCard._id
-            //     }
-            //     this.commonService.setWidgetCardId(widgetCard._id)
-
-            //     this.isHeaderLoading = false;
-
-            //     this.isBodyLoading = false;
-            //   },
-            // );
           } else if (this.widgetData[widgetCard._id]) {
             insertOptionsAndDataIntoWidget(
               widgetCardViewMap.view.body,
@@ -849,5 +826,36 @@ export class GraphicalViewComponent implements OnInit, OnDestroy {
       }
     }
     this.commonService.setBreadcrumb(this.breadcrumb, popped);
+  }
+
+  loaderFallBackCondition() {
+    //fallback condition if loading not stopped
+    this.timeOutId = setTimeout(() => {
+      if (this.isBodyLoading) {
+        this.snackBar.openFromComponent(ToasterComponent, {
+          duration: 5000,
+          horizontalPosition: 'start',
+          verticalPosition: 'bottom',
+          data: {
+            isError: true,
+            title: `Something went wrong!`,
+            message: `Please contact admin`,
+            textElipsis: false,
+            element: {
+              theme: {
+                'white-space': 'pre-line',
+                width: '20rem !important',
+                'line-height': '8px',
+                'padding-top': '0.5rem',
+              },
+            },
+          },
+        });
+        this.isBodyLoading = false;
+        if (this.bodyContainer) {
+          this.bodyContainer.nativeElement.style.display = 'block';
+        }
+      }
+    }, LOADER_FALLBACK_TIMEOUT);
   }
 }

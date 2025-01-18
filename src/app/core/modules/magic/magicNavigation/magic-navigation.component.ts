@@ -108,7 +108,7 @@ export class MagicNavigationComponent implements OnInit, OnDestroy {
     private commonService: CommonService,
     private activeRoute: ActivatedRoute,
     private backendService: BackendService,
-    private location: Location
+    private location: Location,
   ) {
     const navigationData = this.router.getCurrentNavigation();
     console.log(
@@ -176,10 +176,6 @@ export class MagicNavigationComponent implements OnInit, OnDestroy {
       });
     this.activeRoute.queryParams.subscribe((params) => {
       const navigationData = this.router.getCurrentNavigation();
-      console.log(
-        'List view navigated data is here activated route magic-navigation component.ts ',
-        navigationData,
-      );
       if (
         navigationData != null &&
         navigationData.extras != null &&
@@ -212,7 +208,8 @@ export class MagicNavigationComponent implements OnInit, OnDestroy {
     });
     //this.router;
     console.log('route selected ', this.router.url);
-    if (this.location.path().includes('list?')) { //this.router.url.includes('list?') || 
+    if (this.location.path().includes('list?')) {
+      //this.router.url.includes('list?') ||
       this.flowType.canEdit = false;
       this.activeViewIndex = 0;
     } else if (this.location.path().includes('detail?')) {
@@ -231,7 +228,6 @@ export class MagicNavigationComponent implements OnInit, OnDestroy {
 
     this.router.events.subscribe((val: any) => {
       // see also
-      console.log('route selected router events ', this.router.url);
       if (val instanceof NavigationEnd) {
         if (this.location.path().includes('list?')) {
           this.flowType.canEdit = false;

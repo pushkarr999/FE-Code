@@ -1,3 +1,4 @@
+import { Location } from '@angular/common';
 import {
   Component,
   Input,
@@ -54,7 +55,7 @@ export class MagicAccordionsComponent implements OnInit, OnChanges {
       label: 'Text',
       valRepresentation: 0,
       canEdit: true,
-      visibleTypes: [1, 2, 3, 9],
+      visibleTypes: [1, 2, 3, 7, 9],
     },
     {
       key: 6,
@@ -141,6 +142,27 @@ export class MagicAccordionsComponent implements OnInit, OnChanges {
       visibleTypes: [3, 9],
     },
     {
+      key: 47,
+      label: 'Expression Builder',
+      valRepresentation: 47,
+      canEdit: true,
+      visibleTypes: [3, 9],
+    },
+    {
+      key: 48,
+      label: 'Css Editor',
+      valRepresentation: 48,
+      canEdit: true,
+      visibleTypes: [3, 9],
+    },
+    {
+      key: 49,
+      label: 'JSON Editor',
+      valRepresentation: 49,
+      canEdit: true,
+      visibleTypes: [3, 9],
+    },
+    {
       key: 29,
       label: 'Password Text Box',
       valRepresentation: 29,
@@ -167,6 +189,13 @@ export class MagicAccordionsComponent implements OnInit, OnChanges {
       valRepresentation: 39,
       canEdit: true,
       visibleTypes: [8, 16],
+    },
+    {
+      key: 46,
+      label: 'Related Text',
+      valRepresentation: 46,
+      canEdit: true,
+      visibleTypes: [6, 7, 8, 16],
     },
   ];
 
@@ -309,6 +338,24 @@ export class MagicAccordionsComponent implements OnInit, OnChanges {
         key: 28,
         label: 'Code Editor',
         valRepresentation: 28,
+        canEdit: true,
+      },
+      {
+        key: 47,
+        label: 'Expression Builder',
+        valRepresentation: 47,
+        canEdit: true,
+      },
+      {
+        key: 48,
+        label: 'Css Editor',
+        valRepresentation: 48,
+        canEdit: true,
+      },
+      {
+        key: 49,
+        label: 'JSON Editor',
+        valRepresentation: 49,
         canEdit: true,
       },
       {
@@ -1338,6 +1385,18 @@ export class MagicAccordionsComponent implements OnInit, OnChanges {
         valRepresentation: 20,
         canEdit: true,
       },
+      {
+        key: 0,
+        label: 'TEXT',
+        valRepresentation: 0,
+        canEdit: true,
+      },
+      {
+        key: 11,
+        label: 'Text Box',
+        valRepresentation: 11,
+        canEdit: true,
+      },
     ],
     canEdit: true,
     disabled: false,
@@ -1690,11 +1749,16 @@ export class MagicAccordionsComponent implements OnInit, OnChanges {
       scroll: true,
     },
   };
+  isSubView = false
 
   constructor(
     private commonService: CommonService,
-    private router: Router,
-  ) {}
+    public router: Router,
+    public location: Location
+  ) {
+    
+    this.isSubView = this.router.url.includes('list?') && this.location.path().includes('detail?')
+  }
 
   ngOnInit(): void {
     if (this.element) {
@@ -1702,7 +1766,24 @@ export class MagicAccordionsComponent implements OnInit, OnChanges {
       let valueoptions = this.allValReps.filter((item) =>
         item.visibleTypes.includes(this.element.fType),
       );
-      this.readVisualizationDropdown.valueOptions = valueoptions;
+      const readValReps = structuredClone(valueoptions);
+      readValReps.push(
+        {
+          key: 0,
+          label: 'Text',
+          valRepresentation: 0,
+          canEdit: true,
+          visibleTypes: [1, 2, 3, 9],
+        },
+        {
+          key: 46,
+          label: 'Related Text',
+          valRepresentation: 46,
+          canEdit: true,
+          visibleTypes: [6, 7, 8, 16],
+        },
+      );
+      this.readVisualizationDropdown.valueOptions = readValReps;
       this.editVisualizationDropdown.valueOptions = valueoptions;
 
       //setting fvalue for visibility
@@ -1988,7 +2069,7 @@ export class MagicAccordionsComponent implements OnInit, OnChanges {
         (this.dateTimeDropdown1240.fValue =
           this.element['1240.valRepresentation'] + ''),
         (this.manyToOneDropdown1240.fValue =
-          this.element['1240.valRepresentation'] + ''),
+          this.element['1240.valRepresentation']),
         (this.manyToManyDropdown1240.fValue =
           this.element['1240.valRepresentation'] + ''),
         (this.relatedDropdown1240.fValue =

@@ -77,13 +77,6 @@ export class SeeMoreModalComponent {
     },
   };
 
-  //   ffilterElement: FieldInterface & { page_type: string } = {
-  //     canEdit: true,
-  //     fIcon: 'search',
-  //     placeholder: 'Search',
-  //     page_type: 'modal',
-  //   };
-
   closeButtonPolicy: { [key: string]: any } = {
     theme: {
       color: '#6C757D',
@@ -105,34 +98,6 @@ export class SeeMoreModalComponent {
     white: true,
     elementType: 11,
   };
-
-  //   sample = {
-  //     defaultView: 1,
-  //     visible: {
-  //       isVisible: true,
-  //       condition: {
-  //         dependentField: [],
-  //         expr: '',
-  //       },
-  //     },
-  //     valRepresentation: 24,
-  //     visibility: 1,
-  //     layout: {
-  //       x: 10,
-  //       y: 3,
-  //       rows: 2,
-  //       cols: 2,
-  //     },
-  //     name: 'Devices',
-  //     itemCount: 150,
-  //     itemPerPage: 20,
-  //     pageNumber: 1,
-  //     fValue: 39,
-  //     canEdit: false,
-  //     key: 'paginator',
-  //     _id: '00002106',
-  //     fieldviews_id: '00002230',
-  //   };
 
   addBtn = {
     valRepresentation: 2,
@@ -407,9 +372,13 @@ export class SeeMoreModalComponent {
         }
         if (typeof this.data.fValue == 'object' && this.data.fValue != null) {
           this.dataSource = Object.entries(this.data.fValueMap)
-            .filter(([key, value]) => key == this.data.fValue.key)
+            .filter(([key, value]) =>
+              this.data.fValue.key
+                ? key == this.data.fValue.key
+                : key == this.data.fValue._id,
+            ) // checking for both key or _id
             .map(([key, value]) => ({
-              _id: key,
+              [this.data?.queryKey == 'key' ? 'key' : '_id']: key,
               name: value,
               check: true,
             }));
@@ -422,13 +391,13 @@ export class SeeMoreModalComponent {
               this.data.apiInput.fields.listTable.query.slice(0, index).trim(); // Trim to remove extra spaces if needed
           }
           //add new query for changed fvalue
-          this.data.apiInput.fields.listTable.query += ` and _id nin ['${this.data.fValue?.key}'] `;
+          this.data.apiInput.fields.listTable.query += ` and ${this.data?.queryKey == 'key' ? 'key' : '_id'} nin ['${this.data.fValue?.key}'] `;
         } else if (
           typeof this.data.fValue == 'string' &&
           this.data.fValue != null
         ) {
-          this.dataSource.push({
-            _id: this.data.fValue,
+          let key = this.dataSource.push({
+            [this.data?.queryKey == 'key' ? 'key' : '_id']: this.data.fValue,
             name: this.data.fValueMap[this.data.fValue],
             check: true,
           });
@@ -441,7 +410,7 @@ export class SeeMoreModalComponent {
               this.data.apiInput.fields.listTable.query.slice(0, index).trim(); // Trim to remove extra spaces if needed
           }
           //add new query for changed fvalue
-          this.data.apiInput.fields.listTable.query += ` and _id nin ['${this.data?.fValue}'] `;
+          this.data.apiInput.fields.listTable.query += ` and ${this.data?.queryKey == 'key' ? 'key' : '_id'} nin ['${this.data?.fValue}'] `;
         }
         //setting selected data & pushing to selected items
         if (

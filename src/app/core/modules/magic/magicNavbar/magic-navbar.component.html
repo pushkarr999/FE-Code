@@ -56,9 +56,9 @@
           [attr.gs-y]="((i - (i % 4)) / 4) * 2"
           [attr.gs-w]="1"
           [attr.gs-h]="1"
-          [attr.data-target]="'components_' + i"
+          [attr.data-target]="'components_' + item.id"
         >
-          <div class="grid-stack-content fillParent" [id]="item.id">
+          <div class="grid-stack-content fillParent" [id]="item.id" [attr.data-idx]="i">
             <app-magic-cards [element]="item"></app-magic-cards>
           </div>
         </div>
@@ -99,9 +99,9 @@
             [attr.gs-y]="((i - (i % 4)) / 4) * 2"
             [attr.gs-w]="1"
             [attr.gs-h]="1"
-            [attr.data-target]="'newFields_' + i"
+            [attr.data-target]="'newFields_' + item.id"
           >
-            <div class="grid-stack-content fillParent" [id]="item.id">
+            <div class="grid-stack-content fillParent" [id]="item.id" [attr.data-idx]="i">
               <app-magic-cards [element]="item"></app-magic-cards>
             </div>
           </div>
@@ -142,7 +142,7 @@
         <app-magic-button
           (click)="openAdvanceViewMapProperties(MAGIC_TAB['VIEWMAPS'])"
           [element]="{
-            name: 'Advance Properties',
+            name: 'Advanced Properties',
             canEdit: true,
             theme: {
               color: '#30d5c8',
@@ -236,7 +236,7 @@
         <app-magic-button
           (click)="openAdvanceProperties(MAGIC_TAB['FIELDVIEWS'])"
           [element]="{
-            name: 'Advance Properties',
+            name: 'Advanced Properties',
             canEdit: true,
             theme: {
               color: '#30d5c8',
@@ -303,11 +303,17 @@
         <!-- <app-magic-textbox [element]="item" *ngIf="item.valRepresentation==11&& !item.hidden"></app-magic-textbox>
         <app-magic-toggle style="margin-right:1.75rem" [element]="item"
           *ngIf="item.valRepresentation==19"></app-magic-toggle> -->
-        <app-magic-label-button
+        <!-- <app-magic-label-button
           *ngIf="item.valRepresentation == 32 && !item.hidden"
           [element]="item"
           [selectedElement]="selectedElement"
-        ></app-magic-label-button>
+        ></app-magic-label-button> -->
+        <app-magic-textarea
+          *ngIf="item.valRepresentation == 32 && !item.hidden"
+          [element]="item"
+          [activeTab]="activeTabIndex"
+          [selectedElement]="selectedElement"
+        ></app-magic-textarea>
         <app-magic-textarea
           *ngIf="item.valRepresentation == 12 && !item.hidden"
           style="height: 3.75rem"
@@ -325,7 +331,7 @@
         <app-magic-button
           (click)="openAdvanceProperties(MAGIC_TAB['FIELDS'])"
           [element]="{
-            name: 'Advance Properties',
+            name: 'Advanced Properties',
             canEdit: true,
             theme: {
               color: '#30d5c8',

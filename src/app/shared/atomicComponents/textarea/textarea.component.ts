@@ -120,10 +120,16 @@ export class TextareaComponent implements ControlValueAccessor {
           buttonStyle: {
             'background-color': '#282B2E !important',
             height: '2rem !important',
-            width: '5rem !important',
-            color: '#30D5C8',
+            // width: '5rem !important',
+            // color: '#30D5C8',
             position: 'absolute',
             right: '1.5rem',
+            width: 'fit-content !important',
+            border: '1px solid  #326EE9 !important',
+            'border-radius': '4px !important',
+            color: '#326EE9',
+            fill: '#326EE9',
+            stroke: '#326EE9',
           },
           modalPolicy: this.codeModalPolicy,
           inMagicModal: this.inMagicModal,
@@ -147,11 +153,18 @@ export class TextareaComponent implements ControlValueAccessor {
             '--button-hover-color': '#F8F9FA',
             '--button-active-color': '#E9ECEF',
             height: '2rem !important',
-            width: '5rem !important',
-            color: '#326EE9',
+            // width: '5rem !important',
+            // color: '#326EE9',
             position: 'absolute',
             right: '1.5rem',
             '--body-regular': '#326EE9',
+            'margin-right': '1rem',
+            width: 'fit-content !important',
+            border: '1px solid  #326EE9 !important',
+            'border-radius': '4px !important',
+            color: '#326EE9',
+            fill: '#326EE9',
+            stroke: '#326EE9',
           },
           modalPolicy: this.codeModalPolicy,
           inMagicModal: this.inMagicModal,
@@ -162,8 +175,8 @@ export class TextareaComponent implements ControlValueAccessor {
   }
   openJsonEditor() {
     this.dialogRef = this.dialog.open(PopupComponent, {
-      height: '44.18rem', // 55rem
-      width: '49rem', // 35rem
+      height: '75vh', // 55rem
+      width: '75vw', // 35rem
       data: {
         buttonLabel: 'Save',
         buttonIcon: 'save',
@@ -177,11 +190,17 @@ export class TextareaComponent implements ControlValueAccessor {
           '--button-hover-color': '#F8F9FA',
           '--button-active-color': '#E9ECEF',
           height: '2rem !important',
-          width: '5rem !important',
-          color: '#326EE9',
+          // width: '5rem !important',
+          // color: '#326EE9',
           position: 'absolute',
           right: '1.5rem',
           '--body-regular': '#326EE9',
+          width: 'fit-content !important',
+          border: '1px solid  #326EE9 !important',
+          'border-radius': '4px !important',
+          color: '#326EE9',
+          fill: '#326EE9',
+          stroke: '#326EE9',
         },
         modalPolicy: this.codeModalPolicy,
         inMagicModal: this.inMagicModal,
@@ -224,12 +243,18 @@ export class TextareaComponent implements ControlValueAccessor {
       const expr = 'expr';
       console.log('$selectedELelement ', this.selectedElement.key);
       const regexForExpr = new RegExp(`^${expr}.*(default|user)$`);
-      if (/^expr\.(user|default)$/.test(this.selectedElement.key)) {
+      if (
+        /^expr\.(user|default)$/.test(this.selectedElement.key) ||
+        this.selectedElement['1240'].valRepresentation == 47
+      ) {
         this.isExpression = true;
         this.isCode = false;
         this.isCss = false;
         this.isObject = false;
-      } else if (this.selectedElement.key == '1240.theme') {
+      } else if (
+        this.selectedElement.key == '1240.theme' ||
+        this.selectedElement['1240'].valRepresentation == 48
+      ) {
         this.isCode = false;
         this.isCss = true;
         this.isExpression = false;
@@ -237,7 +262,8 @@ export class TextareaComponent implements ControlValueAccessor {
       } else if (
         /parsing\.[^.]+\.parsing$|[^.]+\.condition\.expr$/.test(
           this.selectedElement.key,
-        )
+        ) ||
+        this.selectedElement['1240'].valRepresentation == 28
       ) {
         this.isCode = true;
         this.isCss = false;
@@ -246,7 +272,8 @@ export class TextareaComponent implements ControlValueAccessor {
       }
       //!THIS IS VERY WRONG
       else if (
-        /^(view|access|magicModalview)$/.test(this.selectedElement.key)
+        /^(view|access|magicModalview)$/.test(this.selectedElement.key) ||
+        this.selectedElement['1240'].valRepresentation == 49
       ) {
         this.isObject = true;
         this.isCss = false;
@@ -415,8 +442,6 @@ export class TextareaComponent implements ControlValueAccessor {
   };
 
   openModal() {
-    console.log('Modal opened');
-
     if (!this.magicModeEnabled || this.inMagicModal) {
       this.newDataSubscription = this.commonService
         .getCodeUpdate()
@@ -474,16 +499,16 @@ export class TextareaComponent implements ControlValueAccessor {
           // );
           // }
         });
-      if (this.isExpression) {
+      if (this.selectedElement['1240'].valRepresentation == 47) {
         this.openExpressionBuilder();
-      } else if (this.isCode) {
+      } else if (this.selectedElement['1240'].valRepresentation == 28) {
         if (!this.element.fValue) {
           this.element.fValue = '';
         }
         this.openCodeEditor();
-      } else if (this.isCss) {
+      } else if (this.selectedElement['1240'].valRepresentation == 48) {
         this.openCssEditor();
-      } else if (this.isObject) {
+      } else if (this.selectedElement['1240'].valRepresentation == 49) {
         this.openJsonEditor();
       } else {
         if (this.element.fValue == undefined) {
@@ -626,8 +651,14 @@ export class TextareaComponent implements ControlValueAccessor {
     if (input != null) {
       if (
         typeof this.element.fValue == 'object' &&
-        this.element['1240'].valRepresentation ===
-          REV_VAL_REPRESENTATION['CODE_EDITOR']
+        (this.element['1240'].valRepresentation ===
+          REV_VAL_REPRESENTATION['CODE_EDITOR'] ||
+          this.element['1240'].valRepresentation ==
+            REV_VAL_REPRESENTATION['EXPRESSION_BUILDER'] ||
+          this.element['1240'].valRepresentation ==
+            REV_VAL_REPRESENTATION['CSS_EDITOR'] ||
+          this.element['1240'].valRepresentation ==
+            REV_VAL_REPRESENTATION['JSON_EDITOR'])
       ) {
         this.getModel = JSON.stringify(this.element.fValue, null, 2);
       } else {
@@ -676,15 +707,17 @@ export class TextareaComponent implements ControlValueAccessor {
   registerOnTouched(onTouched: any) {}
 
   ngAfterViewInit() {
-    if (
-      this.labelContent?.nativeElement?.scrollWidth >
-        this.labelContent?.nativeElement?.clientWidth ||
-      this.labelContent?.nativeElement?.scrollWidth >
-        this.labelContent?.nativeElement?.offsetWidth
-    ) {
-      this.tooltipText = this.element.name;
-    } else {
-      this.tooltipText = undefined;
-    }
+    setTimeout(() => {
+      if (
+        this.labelContent?.nativeElement?.scrollWidth >
+          this.labelContent?.nativeElement?.clientWidth ||
+        this.labelContent?.nativeElement?.scrollWidth >
+          this.labelContent?.nativeElement?.offsetWidth
+      ) {
+        this.tooltipText = this.element.name;
+      } else {
+        this.tooltipText = undefined;
+      }
+    }, 1000);
   }
 }

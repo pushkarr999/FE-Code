@@ -106,18 +106,19 @@ export class TimeDropdownComponent
     if (activeTab) {
       (activeTab as HTMLElement).style.backgroundColor = 'white';
     }
-
-    //for tooltip
-    if (
-      this.labelContent?.nativeElement?.scrollWidth >
-        this.labelContent?.nativeElement?.clientWidth ||
-      this.labelContent?.nativeElement?.scrollWidth >
-        this.labelContent?.nativeElement?.offsetWidth
-    ) {
-      this.tooltipText = this.element.name;
-    } else {
-      this.tooltipText = undefined;
-    }
+    setTimeout(() => {
+      //for tooltip
+      if (
+        this.labelContent?.nativeElement?.scrollWidth >
+          this.labelContent?.nativeElement?.clientWidth ||
+        this.labelContent?.nativeElement?.scrollWidth >
+          this.labelContent?.nativeElement?.offsetWidth
+      ) {
+        this.tooltipText = this.element.name;
+      } else {
+        this.tooltipText = undefined;
+      }
+    }, 1000);
   }
   updateTabStyles() {
     // Get all tab elements
@@ -145,6 +146,7 @@ export class TimeDropdownComponent
   timeElement1: any = {
     '1240': {
       valRepresentation: 18,
+      visibility: 3,
     },
     canEdit: true,
     name: 'Start Time',
@@ -153,6 +155,7 @@ export class TimeDropdownComponent
   timeElement2: any = {
     '1240': {
       valRepresentation: 18,
+      visibility: 3,
     },
     canEdit: true,
     fValue: 0,

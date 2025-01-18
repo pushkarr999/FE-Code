@@ -138,6 +138,7 @@
                 <div class="custom-chip" *ngIf="i % 2 == 0">
                   <!-- <p class="chipLabel">{{filter.label}}</p> -->
                   <app-label-text
+                    [showToolTip]="true"
                     [item]="{
                       valRepresentation: 0,
                       name: filter.name,
@@ -172,6 +173,7 @@
                 <div class="custom-chip">
                   <!-- <p class="chipLabel">{{group.label}}</p> -->
                   <app-label-text
+                    [showToolTip]="true"
                     [item]="{
                       valRepresentation: 0,
                       name: group.name,

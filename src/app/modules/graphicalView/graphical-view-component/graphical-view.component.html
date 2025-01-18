@@ -5,6 +5,7 @@
     <app-ui-builder
       style="height: 97px; display: block"
       class="header"
+      [inDashboard]="true"
       [bgColor]="'#fff'"
       *ngIf="dashBoardViewMap && dashBoardViewMap.view"
       [gridsterPolicy]="dashBoardViewMap.view['header']"
@@ -16,7 +17,9 @@
 
   <div
     class="bodyListView"
-    *ngIf="widgetCardFields?.length != 0 && !isBodyLoading"
+    *ngIf="widgetCardFields?.length != 0"
+    #bodyGraphicalView
+    id="bodyGraphicalView"
   >
     <app-ui-builder
       [bgColor]="'#fff'"

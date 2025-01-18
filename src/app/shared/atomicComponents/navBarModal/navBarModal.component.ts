@@ -170,6 +170,11 @@ export class NavBarModalComponent implements OnInit, AfterViewInit {
       this.getExistingFields();
     }
   }
+
+  ngOnDestroy() {
+    if (this.activatedRouteSubscription)
+      this.activatedRouteSubscription.unsubscribe();
+  }
   next() {
     this.currentMode = 2;
   }

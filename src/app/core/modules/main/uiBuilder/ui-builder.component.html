@@ -4,6 +4,11 @@
   class="grid-stack editable overlayHidden"
   [ngClass]="[
     autoHeight ? 'noScroll' : 'fullHeight',
+
+    numberOfChilds == 0 ||
+    (numberOfChilds > 0 && giveFullHeight && gridKey) == 'body'
+      ? 'fullHeight'
+      : '',
     isGroupBy ? 'group' : isFilter ? 'filter' : isSaved ? 'saved' : 'uiBuilder',
     inlinePadding > 0 ? 'scroll' : '',
     isGroupBy || isFilter || isSaved ? 'overflow-y__auto' : '',
@@ -97,6 +102,11 @@
           ? true
           : false
       "
+      [attr.gs-min-h]="
+        VAL_REPRESENTATION[item.value['1240'].valRepresentation] === 'TABS'
+          ? '15'
+          : ''
+      "
       [attr.gs-no-move]="
         VAL_REPRESENTATION[item.value['1240'].valRepresentation] ===
           'CONTAINER' || isInsideTableCard
@@ -164,7 +174,10 @@
           "
           (click)="selectItem(item.key, '', $event)"
         >
-          <app-label-text [item]="item.value['1240']"></app-label-text>
+          <app-label-text
+            [showToolTip]="true"
+            [item]="item.value['1240']"
+          ></app-label-text>
         </div>
 
         <div
@@ -186,6 +199,7 @@
         >
           <!-- {{ item.value["1240"].layout.y }} -->
           <app-button
+            (clickEmitter)="onButtonClick($event)"
             [element]="item.value['1240']"
             [resourceId]="resourceId"
             [canvasId]="canvasId"
@@ -579,7 +593,7 @@
         <div
           [id]="item.key + gridKey + 'ui'"
           gs-autoPosition="false"
-          class="grid-stack-content width-200"
+          class="grid-stack-content"
           *ngIf="
             item.value['1240'].layout !== undefined &&
             item.value['1240'].valRepresentation !== undefined &&
@@ -620,6 +634,7 @@
           <app-toggle
             [element]="item.value"
             [hideLabel]="true"
+            [inDashboard]="inDashboard"
             [magicModeEnabled]="magicModeEnabled"
           ></app-toggle>
         </div>

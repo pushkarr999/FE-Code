@@ -176,6 +176,7 @@
       height: 2.5rem;
       border: none;
       border: none;
+      cursor: pointer;
       display: flex;
       align-items: center;
       width: 100%;
@@ -289,6 +290,7 @@
   text-align: center;
   // flex-grow: 1;
   width: auto;
+  cursor: default;
 }
 
 .save {

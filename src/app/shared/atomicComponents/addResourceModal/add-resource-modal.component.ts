@@ -7,6 +7,9 @@ import { CommonService } from 'src/app/core/commonServices/common.service';
 import { ADD_SIDEBAR_PER_VIEW } from 'src/app/utilities/constants/constants';
 import FieldInterface from 'src/app/utilities/interfaces/field.interface';
 import { FilterComponent } from '../filter/filter.component';
+import { returnAPIStatus, showAPIStatus } from 'src/app/utilities/helpers';
+import { MatSnackBar } from '@angular/material/snack-bar';
+import { ToasterComponent } from '../toaster/toaster.component';
 
 @Component({
   selector: 'app-add-resource-modal',
@@ -24,6 +27,7 @@ export class AddRecourceModalComponent {
     private commonService: CommonService,
     public dialogRef: MatDialogRef<AddRecourceModalComponent>,
     private activatedRoute: ActivatedRoute,
+    private snackBar: MatSnackBar,
     @Inject(MAT_DIALOG_DATA) public data: any,
   ) {}
 
@@ -34,6 +38,7 @@ export class AddRecourceModalComponent {
   itemsPerpage: number = 20;
 
   isLoading: boolean = true;
+  isApiCalled: boolean = false;
   singleSelected: boolean = false;
   singleSelectedElement: any;
   singleSelectedID: any = '';
@@ -212,6 +217,9 @@ export class AddRecourceModalComponent {
       this.typeCollection = collection;
     }
 
+    if (this.data['useImport']) {
+      this.displayedColumns.push('installStatus');
+    }
     const userCredentials = this.commonService.getUserCredentials();
     let listPayload: any = {
       orgs_id: userCredentials.orgId,
@@ -223,6 +231,7 @@ export class AddRecourceModalComponent {
           check: 1,
           childOf: 1,
           sort: '',
+          uniqueCode: 1,
           limit: `listTable limit ${this.itemsPerpage}`,
           skip: `listTable skip ${
             (this.activepage > 0 ? this.activepage - 1 : this.activepage) *
@@ -256,18 +265,16 @@ export class AddRecourceModalComponent {
         this.data['selectedValues'] &&
         this.data['selectedValues'].length > 0
       ) {
-        listPayload.fields.listTable['query'] =
-          `orgs_id in ['${userCredentials.orgId}'] and _id nin [${this.data[
-            'selectedValues'
-          ].map((item: any) => {
-            return `'${item._id}'`;
-          })}] and state eq 0`;
-        listPayload.fields.paginator['query'] =
-          `orgs_id in ['${userCredentials.orgId}'] and _id nin [${this.data[
-            'selectedValues'
-          ].map((item: any) => {
-            return `'${item._id}'`;
-          })}] and state eq 0`;
+        listPayload.fields.listTable['query'] = `orgs_id in ['${
+          userCredentials.orgId
+        }'] and _id nin [${this.data['selectedValues'].map((item: any) => {
+          return `'${item._id}'`;
+        })}] and state eq 0`;
+        listPayload.fields.paginator['query'] = `orgs_id in ['${
+          userCredentials.orgId
+        }'] and _id nin [${this.data['selectedValues'].map((item: any) => {
+          return `'${item._id}'`;
+        })}] and state eq 0`;
       } else {
         listPayload.fields.listTable['query'] =
           `orgs_id in ['${userCredentials.orgId}'] and state eq 0`;
@@ -300,16 +307,19 @@ export class AddRecourceModalComponent {
         listPayload.fields.listTable['fType'] = 1;
         listPayload.fields.listTable['typeId'] = 1;
         listPayload.fields.listTable['relation.source'] = 1;
+        listPayload.fields.listTable['relation.dbType'] = 1;
         listPayload.collection = 'fields';
         listPayload.fields.listTable['query'] =
           `dbConfig.source eq '${this.data['collection']}' and fType in [${magicNavExistingFieldsQuery}] and state eq 0 and key ne 'navbars'`;
         listPayload.fields.paginator['query'] =
           `dbConfig.source eq '${this.data['collection']}' and fType in [${magicNavExistingFieldsQuery}] and state eq 0 and key ne 'navbars'`;
         if (idsForQuery.length > 0) {
-          listPayload.fields.listTable['query'] +=
-            `and _id nin [${idsForQuery.map((id) => `'${id}'`).join(', ')}] `;
-          listPayload.fields.paginator['query'] +=
-            `and _id nin [${idsForQuery.map((id) => `'${id}'`).join(', ')}] `;
+          listPayload.fields.listTable['query'] += `and _id nin [${idsForQuery
+            .map((id) => `'${id}'`)
+            .join(', ')}] `;
+          listPayload.fields.paginator['query'] += `and _id nin [${idsForQuery
+            .map((id) => `'${id}'`)
+            .join(', ')}] `;
         }
       }
       // `dbConfig.source eq '${this.collection}' and type in [${this.magicNavExistingFieldsQuery}]`
@@ -325,43 +335,128 @@ export class AddRecourceModalComponent {
       }
       listPayload.fields.paginator.search = listPayload.fields.listTable.search;
     }
+    // listPayload.fields.paginator = 1;
     this.isLoading = true;
-    this.backendService.readv4(listPayload).subscribe(
-      (result: any) => {
-        console.log('!! response from read');
-        if (
-          result.result.data.listTable == null ||
-          result.result.data.listTable == undefined
-        ) {
+
+    if (this.data['useImport']) {
+      this.backendService.readResourceType(listPayload).subscribe(
+        (result: any) => {
+          console.log('!! response from read');
+          if (
+            result.result.data.listTable == null ||
+            result.result.data.listTable == undefined
+          ) {
+            this.dataSource = [];
+          } else {
+            let tableData = result.result.data.listTable;
+            tableData.forEach((element: any) => {
+              if (element._id == this.singleSelectedID) {
+                element['check'] = true;
+              } else {
+                element['check'] = false;
+              }
+            });
+            // this.dataSource = [];
+            this.dataSource = tableData;
+          }
+          // this.filterElement.fValue = 'sad';
+
+          this.page_element = {
+            fValue: result.result.data.paginator,
+            itemPerPage: this.itemsPerpage,
+            pageNumber: this.activepage,
+            page_type: 'modal',
+          };
+          // this.element.fValue = result.result.data.listTable.length;
+
+          this.isLoading = false;
+        },
+        (error: any) => {
+          //!commenting this as even if search fails it was closing the dialog
+          console.log('!! error from read ', error);
+          // this.dialogRef.close();
+
           this.dataSource = [];
-        } else {
-          let tableData = result.result.data.listTable;
-          tableData.forEach((element: any) => {
-            element['check'] = false;
-          });
-          // this.dataSource = [];
-          this.dataSource = tableData;
-        }
-        // this.filterElement.fValue = 'sad';
 
-        this.page_element = {
-          fValue: result.result.data.paginator,
-          itemPerPage: this.itemsPerpage,
-          pageNumber: this.activepage,
-          page_type: 'modal',
-        };
-        // this.element.fValue = result.result.data.listTable.length;
+          this.isLoading = false;
+        },
+      );
+    } else {
+      this.backendService.readv4(listPayload).subscribe(
+        (result: any) => {
+          console.log('!! response from read');
+          if (
+            result.result.data.listTable == null ||
+            result.result.data.listTable == undefined
+          ) {
+            this.dataSource = [];
+          } else {
+            let tableData = result.result.data.listTable;
+            tableData.forEach((element: any) => {
+              if (element._id == this.singleSelectedID) {
+                element['check'] = true;
+              } else {
+                element['check'] = false;
+              }
+            });
+            // this.dataSource = [];
+            this.dataSource = tableData;
+          }
+          // this.filterElement.fValue = 'sad';
 
-        this.isLoading = false;
+          this.page_element = {
+            fValue: result.result.data.paginator,
+            itemPerPage: this.itemsPerpage,
+            pageNumber: this.activepage,
+            page_type: 'modal',
+          };
+          // this.element.fValue = result.result.data.listTable.length;
+
+          this.isLoading = false;
+        },
+        (error: any) => {
+          //!commenting this as even if search fails it was closing the dialog
+          console.log('!! error from read ', error);
+          // this.dialogRef.close();
+
+          this.dataSource = [];
+
+          this.isLoading = false;
+        },
+      );
+    }
+  }
+
+  importResourceType(uniqueCode: string, addBtn: any) {
+    const userCredentials = this.commonService.getUserCredentials();
+    const importApiPayload = {
+      orgs_id: userCredentials.orgId,
+      users_id: userCredentials.userId,
+      roles_id: userCredentials.roleId,
+      source: this.typeCollection,
+      unique_id: uniqueCode,
+    };
+    this.isApiCalled = true;
+    this.backendService.importResourceType(importApiPayload).subscribe(
+      (result) => {
+        // let apiResponse = returnAPIStatus(result.data);
+        // if (apiResponse.success) {
+        this.snackBar.openFromComponent(
+          ToasterComponent,
+          showAPIStatus([{ isSuccess: true }], result.message, 'Import'),
+        );
+        // } else {
+        this.isApiCalled = false;
+        this.singleSelectedID = result.data[0]._id;
+        this.actionAfterAddBtnClicked(addBtn);
+        // }
       },
-      (error: any) => {
-        //!commenting this as even if search fails it was closing the dialog
-        console.log('!! error from read ', error);
-        // this.dialogRef.close();
-
-        this.dataSource = [];
-
-        this.isLoading = false;
+      (err) => {
+        this.isApiCalled = false;
+        this.snackBar.openFromComponent(
+          ToasterComponent,
+          showAPIStatus([], err.error.message, 'Import'),
+        );
       },
     );
   }
@@ -409,8 +504,16 @@ export class AddRecourceModalComponent {
   }
 
   addBtnClicked(addBtn: any) {
-    const qParams = this.activatedRoute.snapshot.queryParams;
+    console.log('addBtnClicked', addBtn);
+    if (this.singleSelectedElement?.installStatus == 0) {
+      this.importResourceType(this.singleSelectedElement.uniqueCode, addBtn);
 
+      return;
+    }
+    this.actionAfterAddBtnClicked(addBtn);
+  }
+  actionAfterAddBtnClicked(addBtn: any) {
+    const qParams = this.activatedRoute.snapshot.queryParams;
     if (this.singleSelectedID.length > 0) {
       if (!this.isRelationalModal) {
         if (!this.data['isFieldList'] && this.data['type'] != 'addRelation') {
@@ -451,12 +554,14 @@ export class AddRecourceModalComponent {
 
         if (this.searchBar && this.searchBar.cleanUpSubscription)
           this.searchBar.cleanUpSubscription(); // Unsubscribing all events in searchbar before calling
-        if (addBtn.cta['click'].detail?.data?.params?.collection)
-          (addBtn.cta['click'].detail.data.params.collection = {
+        if (addBtn.cta['click'].detail?.data?.params?.collection) {
+          addBtn.cta['click'].detail.data.params.collection = {
             _id: qParams['collectionId'],
             key: qParams['collection'],
-          }),
-            this.commonService.callCta(addBtn);
+          };
+        }
+
+        this.commonService.callCta(addBtn);
 
         this.dialogRef.close();
       } else {

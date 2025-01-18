@@ -376,6 +376,14 @@ export class WidgetRendererComponent implements AfterViewInit, OnDestroy {
       readData.fields['query'] +=
         ` and mathOperation eq '${matchingWidget?.mathOperation}'`;
     }
+    if (
+      !isNotPresent(matchingWidget?.interval) &&
+      !isNotPresent(matchingWidget?.mathOperation) &&
+      matchingWidget?.mathOperation != ''
+    ) {
+      readData.fields['query'] +=
+        ` and interval eq '${matchingWidget?.interval}'`;
+    }
     const currentDate = new Date();
     const timeZoneOffset = currentDate.getTimezoneOffset();
     readData.fields['query'] += ` and timeZone eq ${timeZoneOffset}`;
@@ -607,8 +615,7 @@ export class WidgetRendererComponent implements AfterViewInit, OnDestroy {
               );
               if (this.widgetInformation.builderType === 2) {
                 this.isCard = true;
-              }
-              if (this.widgetInformation.builderType === 3) {
+              } else if (this.widgetInformation.builderType === 3) {
                 this.isUiBuilder = true;
               }
               if (isNotPresent(options)) {
