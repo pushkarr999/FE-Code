@@ -213,8 +213,9 @@ export class TableCardComponent {
           return tablekey.elementType == 0;
         });
 
-        skip = `${tablekey.key} skip ${(this.activePage - 1) * this.limitFromViewMap
-          }`;
+        skip = `${tablekey.key} skip ${
+          (this.activePage - 1) * this.limitFromViewMap
+        }`;
 
         //> update here to get skip, limit and sort from result of getView
         if (this.limitFromViewMap != undefined) {
@@ -285,20 +286,23 @@ export class TableCardComponent {
         }
 
         if (newFieldFormat[tableKey.key]['query'] == '') {
-          newFieldFormat[tableKey.key]['query'] = `${this.element.relation?.localKey
-            } in [${this.element.fValue.map((item: any) => {
-              return `'${item._id}'`;
-            })}]`;
+          newFieldFormat[tableKey.key]['query'] = `${
+            this.element.relation?.localKey
+          } in [${this.element.fValue.map((item: any) => {
+            return `'${item._id}'`;
+          })}]`;
         } else if (newFieldFormat[tableKey.key]['query'] == undefined) {
-          newFieldFormat[tableKey.key]['query'] = `${this.element.relation?.localKey
-            } in [${this.element.fValue.map((item: any) => {
-              return `'${item._id}'`;
-            })}]`;
+          newFieldFormat[tableKey.key]['query'] = `${
+            this.element.relation?.localKey
+          } in [${this.element.fValue.map((item: any) => {
+            return `'${item._id}'`;
+          })}]`;
         } else {
-          newFieldFormat[tableKey.key]['query'] = ` and ${this.element.relation?.localKey
-            } in [${this.element.fValue.map((item: any) => {
-              return `'${item._id}'`;
-            })}]`;
+          newFieldFormat[tableKey.key]['query'] = ` and ${
+            this.element.relation?.localKey
+          } in [${this.element.fValue.map((item: any) => {
+            return `'${item._id}'`;
+          })}]`;
         }
       }
       //for many to many
@@ -308,20 +312,23 @@ export class TableCardComponent {
         }
 
         if (newFieldFormat[tableKey.key]['query'] == '') {
-          newFieldFormat[tableKey.key]['query'] = `${this.element.relation?.queryKey
-            } in [${this.element.fValue.map((item: any) => {
-              return `'${item._id}'`;
-            })}]`;
+          newFieldFormat[tableKey.key]['query'] = `${
+            this.element.relation?.queryKey
+          } in [${this.element.fValue.map((item: any) => {
+            return `'${item._id}'`;
+          })}]`;
         } else if (newFieldFormat[tableKey.key]['query'] == undefined) {
-          newFieldFormat[tableKey.key]['query'] = `${this.element.relation?.queryKey
-            } in [${this.element.fValue.map((item: any) => {
-              return `'${item._id}'`;
-            })}]`;
+          newFieldFormat[tableKey.key]['query'] = `${
+            this.element.relation?.queryKey
+          } in [${this.element.fValue.map((item: any) => {
+            return `'${item._id}'`;
+          })}]`;
         } else {
-          newFieldFormat[tableKey.key]['query'] = ` and ${this.element.relation?.queryKey
-            } [${this.element.fValue.map((item: any) => {
-              return `'${item._id}'`;
-            })}]`;
+          newFieldFormat[tableKey.key]['query'] = ` and ${
+            this.element.relation?.queryKey
+          } [${this.element.fValue.map((item: any) => {
+            return `'${item._id}'`;
+          })}]`;
         }
       }
       //for aoo
@@ -331,26 +338,29 @@ export class TableCardComponent {
         }
 
         if (newFieldFormat[tableKey.key]['query'] == '') {
-          newFieldFormat[tableKey.key]['query'] = `_id eq '${this.resourceId
-            }' and ${this.element.key}.idx in [${this.element.fValue.map(
-              (item: any) => {
-                return `${item.idx}`;
-              }
-            )}]`;
+          newFieldFormat[tableKey.key]['query'] = `_id eq '${
+            this.resourceId
+          }' and ${this.element.key}.idx in [${this.element.fValue.map(
+            (item: any) => {
+              return `${item.idx}`;
+            }
+          )}]`;
         } else if (newFieldFormat[tableKey.key]['query'] == undefined) {
-          newFieldFormat[tableKey.key]['query'] = `_id eq '${this.resourceId
-            }' and ${this.element.key}.idx in [${this.element.fValue.map(
-              (item: any) => {
-                return `${item.idx}`;
-              }
-            )}]`;
+          newFieldFormat[tableKey.key]['query'] = `_id eq '${
+            this.resourceId
+          }' and ${this.element.key}.idx in [${this.element.fValue.map(
+            (item: any) => {
+              return `${item.idx}`;
+            }
+          )}]`;
         } else {
-          newFieldFormat[tableKey.key]['query'] = ` and _id eq '${this.resourceId
-            }' and ${this.element.key}.idx in [${this.element.fValue.map(
-              (item: any) => {
-                return `${item.idx}`;
-              }
-            )}]`;
+          newFieldFormat[tableKey.key]['query'] = ` and _id eq '${
+            this.resourceId
+          }' and ${this.element.key}.idx in [${this.element.fValue.map(
+            (item: any) => {
+              return `${item.idx}`;
+            }
+          )}]`;
         }
       }
     });
@@ -747,7 +757,6 @@ export class TableCardComponent {
   }
 
   saveM2M(element: FieldInterface): void {
-
     const tableField = findObjectByKey(
       this.gridstackPolicy['body'],
       this.tableKeys[0].key
@@ -1081,9 +1090,9 @@ export class TableCardComponent {
                     }
                     if (
                       policyItem[1240].valRepresentation ==
-                      REV_VAL_REPRESENTATION['DATE_TIME_PICKER'] ||
+                        REV_VAL_REPRESENTATION['DATE_TIME_PICKER'] ||
                       policyItem[1240].valRepresentation ==
-                      REV_VAL_REPRESENTATION['DATE_PICKER']
+                        REV_VAL_REPRESENTATION['DATE_PICKER']
                     ) {
                       inputValue = this.utcToEpoch(inputValue);
                     }
@@ -1184,7 +1193,10 @@ export class TableCardComponent {
       row.fType = row.valueType;
       // this.oldM2mRows[index].fType = row.valueType;
       console.log('$row ', row, row.key != '');
-      if ((row._id == null || row._id == undefined || row._id == '') && (row.key != '')) {
+      if (
+        (row._id == null || row._id == undefined || row._id == '') &&
+        row.key != ''
+      ) {
         row = structuredClone(row);
         delete row._id;
         newRows.push(row);
@@ -1285,7 +1297,7 @@ export class TableCardComponent {
     }
     console.log('differingObjects ', differingObjects);
     if (differingObjects.length == 0) {
-      return
+      return;
     }
     const userCredentials = this.commonService.getUserCredentials();
     const data = {
@@ -1296,44 +1308,50 @@ export class TableCardComponent {
       // viewMapId: this.viewMapId.substring(0, 8),
       collection: 'fields',
       action: 1,
-    } ;this.tableCardLoading = true;
-    this.backendService.updateAPI(data).subscribe((result) => {
-      this.tableCardLoading = false;
-      let apiResponse = returnAPIStatus(result.data);
-      if (!apiResponse.success) {
-        // } else {
+    };
+    this.tableCardLoading = true;
+    this.backendService.updateAPI(data).subscribe(
+      (result) => {
+        this.tableCardLoading = false;
+        let apiResponse = returnAPIStatus(result.data);
+
+        if (!apiResponse.success) {
+          // } else {
+          this.snackBar.openFromComponent(
+            ToasterComponent,
+            showAPIStatus(
+              [],
+              result.data[apiResponse.failedIndex || 0].message,
+              'Create'
+            )
+          );
+        } else {
+          this.snackBar.openFromComponent(
+            ToasterComponent,
+            showAPIStatus(
+              [{ isSuccess: true }],
+              result.data[apiResponse.failedIndex || 0].message,
+              'Create'
+            )
+          );
+        }
+        const tableField = findObjectByKey(
+          this.gridstackPolicy['body'],
+          this.tableKeys[0].key
+        );
+        console.log('$tableField ', tableField);
+        this.oldM2mRows = structuredClone(
+          this.gridstackPolicy['body'][tableField._id]['1240']
+        );
+      },
+      (err) => {
+        this.tableCardLoading = false;
         this.snackBar.openFromComponent(
           ToasterComponent,
-          showAPIStatus(
-            [],
-            result.data[apiResponse.failedIndex || 0].message,
-            'Create'
-          )
+          showAPIStatus([], err.error.message, 'Create')
         );
       }
-      else {
-        this.snackBar.openFromComponent(
-          ToasterComponent,
-          showAPIStatus(
-            [{ isSuccess: true }],
-            result.data[apiResponse.failedIndex || 0].message,
-            'Create'
-          )
-        );
-      }
-
-
-    }, (err) => {
-      this.tableCardLoading = false;
-      this.snackBar.openFromComponent(
-        ToasterComponent,
-        showAPIStatus(
-          [],
-          err.error.message,
-          'Create'
-        )
-      );
-    })
+    );
   }
   createRelationalFieldforM2M(fields: any) {
     const userCredentials = this.commonService.getUserCredentials();
@@ -2515,9 +2533,9 @@ export class TableCardComponent {
                     }
                     if (
                       policyItem[1240].valRepresentation ==
-                      REV_VAL_REPRESENTATION['DATE_TIME_PICKER'] ||
+                        REV_VAL_REPRESENTATION['DATE_TIME_PICKER'] ||
                       policyItem[1240].valRepresentation ==
-                      REV_VAL_REPRESENTATION['DATE_PICKER']
+                        REV_VAL_REPRESENTATION['DATE_PICKER']
                     ) {
                       inputValue = this.utcToEpoch(inputValue);
                     }

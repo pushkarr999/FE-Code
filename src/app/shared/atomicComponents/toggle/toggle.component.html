@@ -101,8 +101,11 @@
     />
     <span
       class="slider"
-      [ngClass]="element.fValue ? 'checked' : 'unchecked'"
-      [ngClass]="{ disabledToggle: !element.canEdit }"
+      [ngClass]="{
+        disabledToggle: !element.canEdit,
+        checked: element.fValue,
+        unchecked: !element.fValue
+      }"
       [ngStyle]="{
         cursor:
           element.canEdit && (!magicModeEnabled || inMagicModal)
