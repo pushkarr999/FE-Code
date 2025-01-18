@@ -197,6 +197,14 @@ export class UiBuilderComponent {
 
   ngOnInit(): void {
     console.log('gridster policy in uibuilder init', this.gridsterPolicy);
+
+    if (
+      this.gridKey == 'body' &&
+      Object.keys(this.gridsterPolicy).length == 0
+    ) {
+      this.autoHeight = false;
+    }
+
     if (this.router.url.includes('magic=true')) {
       this.isMagic = true;
     }
@@ -2752,6 +2760,17 @@ export class UiBuilderComponent {
     }
 
     if (changes['gridsterPolicy'] && this.gridsterPolicy) {
+      if (
+        this.gridKey == 'body' &&
+        Object.keys(this.gridsterPolicy).length == 0
+      ) {
+        this.autoHeight = false;
+      } else if (
+        this.gridKey == 'body' &&
+        Object.keys(this.gridsterPolicy).length > 0
+      ) {
+        this.autoHeight = true;
+      }
       setTimeout(() => {
         this.initializeGridStack();
       }, 100);

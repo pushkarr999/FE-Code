@@ -311,6 +311,13 @@ export class DetailViewComponent implements OnInit, OnDestroy {
         })
       )
       .subscribe((element: string) => {
+        console.log(
+          'GRID INITIALIZED FUNC',
+          element,
+          this.gridInits,
+          this.numberOfGridsForLoaderInit
+        );
+
         if (element == 'containerInit') {
           this.numberOfGridsForLoaderInit += 1;
         } else if (element == 'containerDestroy') {
@@ -1452,7 +1459,7 @@ export class DetailViewComponent implements OnInit, OnDestroy {
     }
 
     //this loader should only be there in user mode
-    if (!this.isMagicModeEnabled) {
+    if (isGeneric != false && getViewMapFromToggle != true) {
       this.isLoading = true;
       this.isBodyLoading = true;
       this.gridInits = 0;
