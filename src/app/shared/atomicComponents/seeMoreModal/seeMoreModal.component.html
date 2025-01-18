@@ -92,7 +92,7 @@
 
         <ng-container
           matColumnDef="_id"
-          *ngIf="data && !data['isFieldList'] && data.queryKey == '_id'"
+          *ngIf="data && !data['isFieldList']"
         >
           <th mat-header-cell *matHeaderCellDef class="name-column">
             {{ data.fType == 7 || data.fType == 8 ? "_id" : "key" }}

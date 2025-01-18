@@ -937,7 +937,7 @@ export class DropdownComponent
     //recalculating fvalueCount
     if (this.element.fValue) this.fValueCount = this.element.fValue.length;
     if (
-      (typeof this.element.fValue == 'string' ||
+      (typeof this.element.fValue == 'string' || typeof this.element.fValue == 'number'|| 
         typeof this.element.fValue == 'object') &&
       (this.element.fType == 7 || this.element.fType == 4) &&
       this.element.fValue != null

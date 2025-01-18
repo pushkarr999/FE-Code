@@ -3432,31 +3432,32 @@ export class DetailViewComponent implements OnInit, OnDestroy {
     return length > 0;
   }
 
+  //!DISABLED BY SHUBHAM UNTIL THE LONG LOADER ISSUE IS SOLVED
   loaderFallBackCondition() {
     //fallback condition if loading not stopped
     this.timeOutId = setTimeout(() => {
       let style = this.bodyContainer.nativeElement.style.display;
 
       if (this.isBodyLoading && style != 'block') {
-        this.snackBar.openFromComponent(ToasterComponent, {
-          duration: 5000,
-          horizontalPosition: 'start',
-          verticalPosition: 'bottom',
-          data: {
-            isError: true,
-            title: `Something went wrong!`,
-            message: `Please contact admin`,
-            textElipsis: false,
-            element: {
-              theme: {
-                'white-space': 'pre-line',
-                width: '20rem !important',
-                'line-height': '8px',
-                'padding-top': '0.5rem',
-              },
-            },
-          },
-        });
+        // this.snackBar.openFromComponent(ToasterComponent, {
+        //   duration: 5000,
+        //   horizontalPosition: 'start',
+        //   verticalPosition: 'bottom',
+        //   data: {
+        //     isError: true,
+        //     title: `Something went wrong!`,
+        //     message: `Please contact admin`,
+        //     textElipsis: false,
+        //     element: {
+        //       theme: {
+        //         'white-space': 'pre-line',
+        //         width: '20rem !important',
+        //         'line-height': '8px',
+        //         'padding-top': '0.5rem',
+        //       },
+        //     },
+        //   },
+        // });
         this.isBodyLoading = false;
         if (this.bodyContainer) {
           this.bodyContainer.nativeElement.style.display = 'block';
