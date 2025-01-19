@@ -311,13 +311,6 @@ export class DetailViewComponent implements OnInit, OnDestroy {
         })
       )
       .subscribe((element: string) => {
-        console.log(
-          'GRID INITIALIZED FUNC',
-          element,
-          this.gridInits,
-          this.numberOfGridsForLoaderInit
-        );
-
         if (element == 'containerInit') {
           this.numberOfGridsForLoaderInit += 1;
         } else if (element == 'containerDestroy') {
