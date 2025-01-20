@@ -1,5 +1,5 @@
 import { UnaryOperator } from '@angular/compiler';
-import { Component, OnInit } from '@angular/core';
+import { Component, Input, OnInit } from '@angular/core';
 import { MatSnackBar } from '@angular/material/snack-bar';
 import { ActivatedRoute } from '@angular/router';
 import { BackendService } from 'src/app/core/commonServices/backend.service';
@@ -8,6 +8,7 @@ import { ToasterComponent } from '../toaster/toaster.component';
 import { showAPIStatus } from 'src/app/utilities/helpers';
 import FieldInterface from 'src/app/utilities/interfaces/field.interface';
 import { Subscription } from 'rxjs';
+import GridTypeInterface from 'src/app/utilities/interfaces/gridType.interface';
 
 @Component({
   selector: 'app-role-table',
@@ -17,14 +18,18 @@ import { Subscription } from 'rxjs';
 export class RoleTableComponent implements OnInit {
   isButtonLoading: boolean = false;
   groupByPaginationSubscription!: Subscription;
+  @Input() element!: FieldInterface
+  @Input() magicModeEnabled: boolean = false;
   isTableLoading: boolean = false;
+  isElementSelectedInMagicMode: boolean=false;
+  selectedSubscription!: Subscription;
   constructor(
     private commonService: CommonService,
     private backendService: BackendService,
     private snackbar: MatSnackBar,
     private activatedRoute: ActivatedRoute
   ) {}
-  displayedColumns: string[] = ['model', 'view', 'control', 'create', 'delete'];
+  displayedColumns: string[] = ['model', 'view', 'updt', 'crt', 'dlt'];
   itemsPerpage: number = 10;
   activepage: number = 1;
   skip: number = 0;
@@ -38,9 +43,9 @@ export class RoleTableComponent implements OnInit {
   dataSource: {
     model: string;
     view: boolean;
-    control: boolean;
-    create: boolean;
-    delete: boolean;
+    updt: boolean;
+    crt: boolean;
+    dlt: boolean;
     id: any;
   }[] = [];
   arrayOfModel: {}[] = [];
@@ -62,31 +67,44 @@ export class RoleTableComponent implements OnInit {
     // No match found, return -1 and false
     return { index: -1, exists: false };
   }
-  updateAccessFromArrays(updatedArray: any[], dataSource: any[], resourceId: string) {
-    return dataSource.map(dataSourceItem => {
-        // Find matching item in updatedArray using id and _id
-        const updatedItem = updatedArray.find(
-            updated => updated._id === dataSourceItem.id
-        );
+  updateAccessFromArrays(
+    updatedArray: any[],
+    dataSource: any[],
+    resourceId: string
+  ) {
+    return dataSource.map((dataSourceItem) => {
+      // Find matching item in updatedArray using id and _id
+      const updatedItem = updatedArray.find(
+        (updated) => updated._id === dataSourceItem.id
+      );
 
-        if (updatedItem) {
-            // Update 'view' if resourceId is in access.view
-            if (updatedItem["access.view"]?.includes(resourceId)) {
-                dataSourceItem.view = true;
-            }
-
-            // Update 'control' if resourceId is in access.control
-            if (updatedItem["access.control"]?.includes(resourceId)) {
-                dataSourceItem.control = true;
-            }
+      if (updatedItem) {
+        // Update 'view' if resourceId is in access.view
+        if (updatedItem['access.view']?.includes(resourceId)) {
+          dataSourceItem.view = true;
         }
 
-        // Return the (possibly modified) dataSource item
-        
-        
-        return dataSourceItem;
+        // Update 'control' if resourceId is in access.control
+        if (updatedItem['access.updt']?.includes(resourceId)) {
+          dataSourceItem.updt = true;
+        }
+
+        // Update 'Create' if resourceId is in access.control
+        if (updatedItem['access.crt']?.includes(resourceId)) {
+          dataSourceItem.crt = true;
+        }
+
+        // Update 'delete' if resourceId is in access.control
+        if (updatedItem['access.dlt']?.includes(resourceId)) {
+          dataSourceItem.dlt = true;
+        }
+      }
+
+      // Return the (possibly modified) dataSource item
+
+      return dataSourceItem;
     });
-}
+  }
   updateCalled() {
     this.isButtonLoading = true;
     let userCredentials = this.commonService.getUserCredentials();
@@ -98,17 +116,21 @@ export class RoleTableComponent implements OnInit {
       action: 1,
       data: this.updatedArray,
     };
-    // console.log('update called for role table', this.updatedArray, data,this.dataSource);
-    this.updatedArray.forEach((obj:any) => {
+    console.log('update called for role table', this.updatedArray, data,this.dataSource);
+    this.updatedArray.forEach((obj: any) => {
       Object.keys(obj).forEach((key) => {
-          if (key.startsWith('access.') && obj[key] === null) {
-              obj[key] = [];
-          }
+        if (key.startsWith('access.') && obj[key] === null) {
+          obj[key] = [];
+        }
       });
-  });
-    this.dataSource=this.updateAccessFromArrays(this.updatedArray,this.dataSource, this.resourceId)
+    });
+    this.dataSource = this.updateAccessFromArrays(
+      this.updatedArray,
+      this.dataSource,
+      this.resourceId
+    );
     // console.log("Returning datasource",this.dataSource);
-    
+
     if (this.updatedArray.length > 0) {
       this.backendService.updateAPI(data).subscribe(
         (result: any) => {
@@ -185,12 +207,14 @@ export class RoleTableComponent implements OnInit {
         listTable: {
           name: 1,
           'access.view': 1,
-          'access.control': 1,
+          'access.updt': 1,
+          'access.crt': 1,
+          'access.dlt': 1,
           accessControl: 1,
           query: 'fType eq 12 and state eq 0',
           _id: 1,
           skip: `listTable skip ${this.skip}`,
-          limit: `listTable limit ${ this.itemsPerpage}`,
+          limit: `listTable limit ${this.itemsPerpage}`,
         },
         paginator: 1,
       },
@@ -207,11 +231,16 @@ export class RoleTableComponent implements OnInit {
         };
         // this.dataSource=result.data
         this.dataSource = this.createDataSource(result.result.data.listTable);
-        this.dataSource=this.updateAccessFromArrays(this.updatedArray,this.dataSource, this.resourceId)
-        this.isTableLoading=false;
+        console.log('Logging datasource', this.dataSource, this.updatedArray);
+        this.dataSource = this.updateAccessFromArrays(
+          this.updatedArray,
+          this.dataSource,
+          this.resourceId
+        );
+        this.isTableLoading = false;
       },
       (error: any) => {
-        this.isTableLoading=false;
+        this.isTableLoading = false;
         this.snackbar.openFromComponent(
           ToasterComponent,
           showAPIStatus([], error.error.message, 'Fetch')
@@ -221,6 +250,7 @@ export class RoleTableComponent implements OnInit {
   }
 
   onChecked(element: any, action: string) {
+    if(this.magicModeEnabled){
     let matchedObject = this.findObjectById(this.arrayOfModel, element.id);
     matchedObject = this.extractIdsFromObject(matchedObject);
     this.parsedArrayOfModel = this.transformObjectValuesToArray(
@@ -232,7 +262,7 @@ export class RoleTableComponent implements OnInit {
     //   this.dataSource,
     //   element,
     //   this.arrayOfModel,
-    
+
     // );
 
     let objectAlreadyExist = this.findMatchingObjectById(
@@ -294,7 +324,8 @@ export class RoleTableComponent implements OnInit {
       this.parsedArrayOfModel,
       this.updatedArray
     );
-    // console.log('Checked', this.updatedArray);
+    console.log('Checked', this.updatedArray);
+  }
   }
   filterAndToggleChildArray(parentArray: any[], childArray: any[]): any[] {
     for (let i = childArray.length - 1; i >= 0; i--) {
@@ -304,15 +335,21 @@ export class RoleTableComponent implements OnInit {
       if (
         (Array.isArray(childItem['access.view']) &&
           childItem['access.view'].length > 0) ||
-        (Array.isArray(childItem['access.control']) &&
-          childItem['access.control'].length > 0)
+        (Array.isArray(childItem['access.updt']) &&
+          childItem['access.updt'].length > 0) ||
+        (Array.isArray(childItem['access.crt']) &&
+          childItem['access.crt'].length > 0) ||
+        (Array.isArray(childItem['access.dlt']) &&
+          childItem['access.dlt'].length > 0)
       ) {
         if (childItem['accessControl'] === false) {
           childItem['accessControl'] = true; // Toggle accessControl to true
         }
       } else if (
         childItem['access.view'] == null &&
-        childItem['access.control'] == null
+        childItem['access.updt'] == null &&
+        childItem['access.crt'] == null &&
+        childItem['access.dlt'] == null
       ) {
         if (childItem['accessControl'] === true) {
           childItem['accessControl'] = false; // Toggle accessControl to false
@@ -368,12 +405,18 @@ export class RoleTableComponent implements OnInit {
         item['access.view']?.some(
           (viewItem: any) => viewItem._id == this.resourceId
         ) || false, // Check for resourceId in access.view
-      control:
-        item['access.control']?.some(
+      updt:
+        item['access.updt']?.some(
           (controlItem: any) => controlItem._id == this.resourceId
         ) || false, // Check for resourceId in access.control
-      create: false, // Default value
-      delete: false,
+      crt:
+        item['access.crt']?.some(
+          (createItem: any) => createItem._id == this.resourceId
+        ) || false, // Check for resourceId in access.control
+      dlt:
+        item['access.dlt']?.some(
+          (deleteItem: any) => deleteItem._id == this.resourceId
+        ) || false, // Check for resourceId in access.control
       id: item._id, // Default value
     }));
   }
@@ -384,6 +427,18 @@ export class RoleTableComponent implements OnInit {
         this.resourceId = params['resourceId'];
       }
     });
+    this.selectedSubscription = this.commonService
+      .getSelectedElement()
+      .subscribe((elementKey: GridTypeInterface) => {
+        console.log('This is a table card', elementKey);
+
+        if (elementKey.key == this.element._id) {
+          this.isElementSelectedInMagicMode =
+            !this.isElementSelectedInMagicMode;
+        } else if (elementKey.key != 'addTab') {
+          this.isElementSelectedInMagicMode = false;
+        }
+      });
     this.groupByPaginationSubscription = this.commonService
       .getGroupbyPagination()
       .subscribe((pdata: { page: number; group: any }) => {
@@ -393,7 +448,6 @@ export class RoleTableComponent implements OnInit {
         this.getTableData();
         // this.dataSource=this.updateAccessFromArrays(this.updatedArray,this.dataSource, this.resourceId)
       });
-      this.getTableData();
-      
+    this.getTableData();
   }
 }
