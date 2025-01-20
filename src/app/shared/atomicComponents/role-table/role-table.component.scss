@@ -8,7 +8,10 @@
     --mat-table-footer-container-height: 32px;
     --mat-table-row-item-container-height: 32px;
     --mat-table-row-item-label-text-size:12px;
-
+  .tableDetailNotLoading{
+    height: 100%;
+    width: 100%;
+  }
   .tableDetailView {
     height: 100%;
     width: 100%;
@@ -127,4 +130,33 @@ border-color: #E7E7E7;
   display: flex;
   height: 1rem;
   width: 1rem;
+}
+.overlayLoader {
+  width: 50px;
+  aspect-ratio: 1;
+  top: 40%;
+  left: 49%;
+  border-radius: 50%;
+  border: 8px solid #0000;
+  border-right-color: #326ee9;
+  position: relative;
+  animation: l24 1s infinite linear;
+}
+.overlayLoader:before,
+.overlayLoader:after {
+  content: "";
+  position: absolute;
+  inset: -8px;
+  border-radius: 50%;
+  border: inherit;
+  animation: inherit;
+  animation-duration: 2s;
+}
+.overlayLoader:after {
+  animation-duration: 4s;
+}
+@keyframes l24 {
+  100% {
+    transform: rotate(1turn);
+  }
 }
