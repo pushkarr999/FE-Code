@@ -976,7 +976,13 @@ export class ContainerComponent {
             } else {
               if (data.length > 0) {
                 //calling newfieldModal to get name and key and continuing rest of the flow
-                this.openNewFieldDialog(item, itemComponent);
+                this.openNewFieldDialog(
+                  item,
+                  itemComponent,
+                  id,
+                  0,
+                  'components'
+                );
                 // this.onEmptyCellContainer(item, itemComponent);
               }
             }
@@ -1303,13 +1309,20 @@ export class ContainerComponent {
     item: any,
     itemComponent: any,
     id?: string,
-    type?: number
+    type?: number,
+    componentType?: string
   ): void {
+    let height = '248px';
+    //extra height for forms
+    if (id == '0' && componentType == 'components') {
+      height = '466px';
+    }
     const openDialog = this.dialog.open(NewFieldModalComponent, {
-      height: id == '5' || id == '16' ? '323px' : '248px', //greater height for valuetype and form header(form header configs not implemented yet)
+      height: height, //greater height for valuetype and form header(form header configs not implemented yet)
       width: '320px',
       data: {
         id: id,
+        componentType: componentType,
         item: item,
       },
     });

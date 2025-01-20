@@ -391,6 +391,60 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
       canEdit: true,
       visibleType: [12, 105],
     },
+    {
+      key: 'readSource',
+      valRepresentation: 20,
+      visibleType: [103],
+      name: 'Source For Fetch',
+      canEdit: true,
+      valueOptions: [
+        {
+          key: 0,
+          label: 'Software',
+        },
+        {
+          key: 1,
+          label: 'Hardware',
+        },
+      ],
+      fValue: undefined,
+      placeHolder: 'Choose fetch source',
+    },
+    {
+      key: 'formType',
+      valRepresentation: 20,
+      fType: 16,
+      visibleType: [103],
+      name: 'Header Content',
+      canEdit: true,
+      fValue: [],
+      valueOptions: [
+        {
+          key: 0,
+          label: 'Label',
+        },
+        {
+          key: 1,
+          label: 'Save Button',
+        },
+        {
+          key: 2,
+          label: 'Fetch Button',
+        },
+      ],
+      isMultiSelect: true,
+      placeHolder: 'Choose form header',
+    },
+    {
+      key: 'partialEdit',
+      valRepresentation: 6,
+      visibleType: [103],
+      name: 'Partial Edit',
+      canEdit: true,
+      fValue: false,
+      visibility: 2,
+      placeHolder: '',
+    },
     // !TEMPORARILY DISABLING EDITING OF CHECKBOX
     {
       key: 'allowedView',

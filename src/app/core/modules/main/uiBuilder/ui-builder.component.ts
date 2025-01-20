@@ -1000,7 +1000,11 @@ export class UiBuilderComponent {
           selectedElement.key + this.gridKey + 'ui'
         );
         // this.commonService.setMagicModeLoaderListener(true);
-        if (element !== undefined && element !== null) {
+        if (
+          element !== undefined &&
+          element !== null &&
+          this.magicModeEnabled
+        ) {
           this.renderer.setStyle(element, 'outline', '1px solid #30D5C8');
 
           if (

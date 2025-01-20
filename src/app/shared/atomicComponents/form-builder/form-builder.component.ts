@@ -236,7 +236,7 @@ export class FormBuilderComponent implements OnInit, OnChanges {
   componentInit = true;
   createdField: any;
   createdFieldView: any;
-
+  formType: any;
   isNumeric(str: string) {
     // Regular expression to check if the string contains only digits
     const regex = /^[+-]?\d+$/;
@@ -269,6 +269,7 @@ export class FormBuilderComponent implements OnInit, OnChanges {
   private debounceTimeout: any;
 
   ngOnInit(): void {
+    this.formType = this.element.formType;
     this.resourceId = this.commonService.getResourceID();
     this.disabled = this.resourceId == 'addRecord' ? true : false;
 

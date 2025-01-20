@@ -2,7 +2,7 @@
 <app-loader
   class="loader"
   *ngIf="isLoading == true || magicModeLoader == true"
-  [type]="isLoading ? 'user' : 'magic'"
+  [type]="isLoading ? 'user' + selectedView : 'magic'"
   [ngStyle]="{
     height: isLoading ? '100vh' : '',
     width: isLoading ? '100vw' : '',

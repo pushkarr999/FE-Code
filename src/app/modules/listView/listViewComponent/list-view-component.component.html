@@ -37,7 +37,15 @@
     [svgIcon]="'buttonLoader'"
   ></mat-icon>
 </div>
-<div *ngIf="isListViewLoading && tableLoading" class="overlayLoader"></div>
+
+<app-loader
+  [type]="'listView'"
+  *ngIf="isListViewLoading && tableLoading"
+  [ngStyle]="{
+    height: '100vh',
+    display: 'block'
+  }"
+></app-loader>
 <mat-icon
   *ngIf="!isListViewLoading && !viewApiSuccess"
   [svgIcon]="'listViewFail'"

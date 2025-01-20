@@ -1,4 +1,147 @@
-<div class="overlayLoader" *ngIf="type == 'user'"></div>
+<div
+  class="userLoader"
+  *ngIf="type == 'user' || type == 'userdetail' || type == 'userlist'"
+>
+  <div class="userNavbar">
+    <div class="userNavbarContainer">
+      <div class="userNavbarHeader"></div>
+      <div class="userNavbarBody">
+        <div *ngFor="let item of navbarBodyLoader" class="userNavbarBodyModel">
+          <div></div>
+        </div>
+      </div>
+      <div class="userNavbarFooter"></div>
+    </div>
+  </div>
+
+  <div class="userPage">
+    <div class="userPageContainer">
+      <div class="userPageHeader">
+        <div class="userPageHeaderBreadCrumb">
+          <div class="breadCrumbLabel"></div>
+          <div class="breadCrumbIcon"></div>
+          <div class="breadCrumbLabel"></div>
+          <div class="breadCrumbIcon"></div>
+          <div class="breadCrumbLabel"></div>
+        </div>
+        <div class="userPageHeaderTitles">
+          <div class="titleText"></div>
+          <div class="titleSearchbox"></div>
+        </div>
+        <div class="userPageHeaderButtons">
+          <div class="buttonsBtn1"></div>
+          <div class="buttonsBtn1"></div>
+          <div class="buttonsBtn3"></div>
+        </div>
+      </div>
+
+      <div class="userPageBody">
+        <div class="bodyCheckBox"></div>
+        <div *ngFor="let item of navbarBodyColumns" class="bodyColumns">
+          <div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="listViewLoader" *ngIf="type == 'listView'">
+  <div class="userPage">
+    <div class="userPageContainer">
+      <div class="userPageHeader">
+        <div class="userPageHeaderBreadCrumb">
+          <div class="breadCrumbLabel"></div>
+          <div class="breadCrumbIcon"></div>
+          <div class="breadCrumbLabel"></div>
+          <div class="breadCrumbIcon"></div>
+          <div class="breadCrumbLabel"></div>
+        </div>
+        <div class="userPageHeaderTitles">
+          <div class="titleText"></div>
+          <div class="titleSearchbox"></div>
+        </div>
+        <div class="userPageHeaderButtons">
+          <div class="buttonsBtn1"></div>
+          <div class="buttonsBtn1"></div>
+          <div class="buttonsBtn2"></div>
+        </div>
+      </div>
+
+      <div class="userPageBody">
+        <div class="bodyCheckBox"></div>
+        <div *ngFor="let item of navbarBodyColumns" class="bodyColumns">
+          <div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="detailViewLoader" *ngIf="type == 'detailView'">
+  <div class="userPage">
+    <div class="userPageContainer">
+      <div class="userPageHeader">
+        <div class="userPageHeaderBreadCrumb">
+          <div class="breadCrumbLabel"></div>
+          <div class="breadCrumbIcon"></div>
+          <div class="breadCrumbLabel"></div>
+          <div class="breadCrumbIcon"></div>
+          <div class="breadCrumbLabel"></div>
+        </div>
+        <div class="userPageHeaderTitles">
+          <div class="titleText"></div>
+        </div>
+        <div class="userPageHeaderButtons">
+          <div class="buttonsBtn"></div>
+          <div class="buttonsBtn"></div>
+        </div>
+      </div>
+
+      <div class="userPageBody">
+        <div class="grid-container">
+          <div class="grid-item"></div>
+          <div class="grid-item"></div>
+          <div class="grid-item"></div>
+          <div class="grid-item"></div>
+          <div class="grid-item"></div>
+          <div class="grid-item"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="searchViewLoader" *ngIf="type == 'searchView'">
+  <div class="searchViewHeader">
+    <div class="searchViewHeaderContainer">
+      <div class="searchViewHeaderItem"></div>
+      <div class="searchViewHeaderItem"></div>
+      <div class="searchViewHeaderItem"></div>
+    </div>
+  </div>
+
+  <div class="searchViewBody">
+    <div class="searchViewBodyContainer">
+      <div
+        *ngFor="let item of searchViewBody"
+        class="searchViewBodyItemContainer"
+      >
+        <div class="searchViewBodyItem"></div>
+        <div class="searchViewBodyItem"></div>
+        <div class="searchViewBodyItem"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="searchViewFooter">
+    <div class="searchViewFooterContainer">
+      <div class="searchViewFooterBig"></div>
+      <div class="searchViewFooterBig"></div>
+      <div class="searchViewFooterSmall"></div>
+    </div>
+  </div>
+</div>
+
 <!-- <div class="loader" *ngIf="type == 'magic'"></div> -->
 <div class="animated-loader" *ngIf="type == 'magic'">
   <svg

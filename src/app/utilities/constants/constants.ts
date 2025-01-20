@@ -102,7 +102,7 @@ export const VAL_REPRESENTATION: EnumInterface = {
   47: 'EXPRESSION_BUILDER',
   48: 'CSS_EDITOR',
   49: 'JSON_EDITOR',
-  50: 'ROLE_TABLE'
+  50: 'ROLE_TABLE',
 };
 export const VALREP_FOR_TYPE: any = {
   0: 19,
@@ -208,40 +208,40 @@ export const EXPRESSION_VALUE_TYPE_VAL_REPRESENTATION: EnumInterface = {
 };
 
 export const TYPE_ENUM_ICON: EnumInterface = {
-  0 : 'boolean' ,
-1 : 'Integer',
-2 : 'float',
-3 : 'string',
-4 : 'selection',
-5 : 'Date and time',
-6 : 'one2many',
-7 : 'many2one',
-8 : 'many2many',
-9 : 'related field',
-10 : 'self field',
-11 : 'count',
-12 : 'model',
-13 : 'searchField', // saved QUERY
-14 : 'filter',
-15 : 'widgetCard',
-16 : 'Multiple Selection',
-17 : 'Date',
-18 : 'Time',
-19 : 'Array of Objects',
-20 : 'Paginator',
-21 : 'SUB Model Field',
-22 : 'Parameter Type Field',
-100:'LIST ',
-101:'TABS ',
-102:'SINGLE TAB ',
-103:'FORM ',
-104:'CONTAINER ',
-105:'ACCORDION ',
-106:'BUTTON ',
-107:'DUMMY ',
-108:'CANVAS COMPONENT ',
-109:'WIDGET ',
-110:'TABLE_CARD '
+  0: 'boolean',
+  1: 'Integer',
+  2: 'float',
+  3: 'string',
+  4: 'selection',
+  5: 'Date and time',
+  6: 'one2many',
+  7: 'many2one',
+  8: 'many2many',
+  9: 'related field',
+  10: 'self field',
+  11: 'count',
+  12: 'model',
+  13: 'searchField', // saved QUERY
+  14: 'filter',
+  15: 'widgetCard',
+  16: 'Multiple Selection',
+  17: 'Date',
+  18: 'Time',
+  19: 'Array of Objects',
+  20: 'Paginator',
+  21: 'SUB Model Field',
+  22: 'Parameter Type Field',
+  100: 'LIST ',
+  101: 'TABS ',
+  102: 'SINGLE TAB ',
+  103: 'FORM ',
+  104: 'CONTAINER ',
+  105: 'ACCORDION ',
+  106: 'BUTTON ',
+  107: 'DUMMY ',
+  108: 'CANVAS COMPONENT ',
+  109: 'WIDGET ',
+  110: 'TABLE_CARD ',
 };
 
 // 0 - boolean
@@ -380,6 +380,7 @@ export const keysToInsertInsideScreen: string[] = [
   'disabled',
   'parentGridKey',
   'readSource',
+  'formType',
   'partialEdit',
   'tempfValue',
   'affected',
@@ -457,7 +458,7 @@ export const FIELDVIEW_PROPERTIES = [
   '900.defaultView',
   '600.defaultView',
   '500.defaultView',
-
+  'formType',
   '900.visible',
   '1240.visible',
   '1440.visible',
@@ -1057,8 +1058,6 @@ export const NEW_COMPONENT_DATA: DataInterface = {
           cols: 1,
         },
       },
-      partialEdit: true,
-      readSource: 0,
     },
   ],
   1: [
@@ -1174,7 +1173,7 @@ export const NAVBAR_FIELDS: DataInterface = {
 
 export const UI_BUILDER_FIELDS: DataInterface = {
   newFields: ['6'],
-  components: ['1','5'],
+  components: ['1', '5'],
   existingField: false,
 };
 
@@ -1713,7 +1712,7 @@ export const rowsBasedOnValRepresentation: any = {
   47: { useValOptions: false, rows: 2 },
   48: { useValOptions: false, rows: 2 },
   49: { useValOptions: false, rows: 2 },
-  50: { useValOptions: false, rows: 20, useChilds:false,ignoreElement:true}
+  50: { useValOptions: false, rows: 20, useChilds: false, ignoreElement: true },
 };
 
 export const FAILURE = -1;

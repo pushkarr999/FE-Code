@@ -55,4 +55,12 @@
     ></app-ui-builder>
   </div>
 </div>
-<div *ngIf="isBodyLoading" class="overlayDetailLoader"></div>
+
+<app-loader
+  *ngIf="isBodyLoading"
+  [type]="'detailView'"
+  [ngStyle]="{
+    height: '100vh',
+    display: 'block'
+  }"
+></app-loader>
