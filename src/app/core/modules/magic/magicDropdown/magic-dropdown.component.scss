@@ -88,10 +88,20 @@
 
   ::ng-deep .mdc-text-field--outlined {
     --mdc-outlined-text-field-focus-outline-color: #30d5c8;
+  //   --mdc-outlined-text-field-focus-outline-color: var(
+  //   --textbox-border-active-color
+  // );
     --mdc-outlined-text-field-outline-color: #63666a;
+    // --mdc-outlined-text-field-outline-color: var(--textbox-border-color);
     --mdc-outlined-text-field-hover-outline-color: #30d5c8;
+  //   --mdc-outlined-text-field-hover-outline-color: var(
+  //   --textbox-border-hover-color
+  // );
     --mdc-outlined-text-field-disabled-outline-color: #63666a;
-    background-color: var(--magic-textbox-background-color);
+  //   --mdc-outlined-text-field-disabled-outline-color: var(
+  //   --textbox-border-disabled-color
+  // );
+    // background-color: var(--magic-textbox-background-color);
   }
 
   ::ng-deep
@@ -112,6 +122,37 @@
   //   }
 }
 
+ 
+.dropDownInputFieldExpr {
+  ::ng-deep .mat-mdc-select-min-line,
+  .mat-mdc-select-placeholder,
+  .mat-mdc-select-value {
+    color: inherit !important;
+  }
+  
+  ::ng-deep .mdc-text-field--focused {
+    background-color: transparent !important;
+  }
+
+  ::ng-deep .mdc-text-field--outlined {
+    // --mdc-outlined-text-field-focus-outline-color: #30d5c8;
+    --mdc-outlined-text-field-focus-outline-color: var(
+    --textbox-border-active-color
+  );
+    // --mdc-outlined-text-field-outline-color: #63666a;
+    --mdc-outlined-text-field-outline-color: var(--textbox-border-color);
+    // --mdc-outlined-text-field-hover-outline-color: #30d5c8;
+    --mdc-outlined-text-field-hover-outline-color: var(
+    --textbox-border-hover-color
+  );
+    // --mdc-outlined-text-field-disabled-outline-color: #63666a;
+    --mdc-outlined-text-field-disabled-outline-color: var(
+    --textbox-border-disabled-color
+  );
+    // background-color: var(--magic-textbox-background-color);
+  }
+}
+
 // .dropdown {
 //   #mat-select-0-panel {
 //     background-color: #535456 !important;
@@ -127,13 +168,35 @@
   // background-color: rgba(0, 0, 0, 0.04) !important;
 }
 
+.matOptionExpr {
+  color: #326ee9 !important;
+  ::ng-deep .mat-pseudo-checkbox-checked {
+    background: #326ee9;
+  }
+
+  ::ng-deep .mat-pseudo-checkbox-full {
+    color: #adb5bd;
+    border: 1px solid;
+  }
+
+  ::ng-deep .mat-pseudo-checkbox-full:hover {
+    color: #326ee9;
+  }
+
+  ::ng-deep .mat-pseudo-checkbox {
+    width: 1rem !important;
+    height: 1rem !important;
+  }
+  // background-color: rgba(0, 0, 0, 0.04) !important;
+}
+
 .mat-mdc-option.mdc-list-item--selected:not(.mdc-list-item--disabled):not(
     .mat-mdc-option-multiple
   ) {
   background-color: rgba(0, 0, 0, 0.04) !important;
 }
 
-.optionDiv {
+.optionDiv, .optionDivExpr {
   ::ng-deep .mat-mdc-option .mdc-list-item__primary-text {
     text-wrap: nowrap !important;
     text-overflow: ellipsis !important;
@@ -174,6 +237,10 @@
   width: 0.5rem;
 }
 
+.dropdownIconExpr {
+  stroke: #6c757d !important;
+}
+
 ::ng-deep .mat-mdc-select-panel:has(.optionDiv) {
   max-height: 300px;
   /* Set the maximum height to enable scrolling */
@@ -197,6 +264,28 @@
   }
 }
 
+::ng-deep .mat-mdc-select-panel:has(.optionDivExpr) {
+  max-height: 300px;
+  /* Set the maximum height to enable scrolling */
+  width: 200px !important;
+  overflow-y: auto;
+  /* Enable vertical scrolling */
+
+  /* Custom scrollbar styles */
+  &::-webkit-scrollbar {
+    width: 6px;
+    flex-shrink: 0;
+  }
+
+  &::-webkit-scrollbar-track {
+    background: #373a3d;
+  }
+
+  &::-webkit-scrollbar-thumb {
+    background: #4c4d50;
+    border-radius: 12px;
+  }
+}
 .magicDropdownContainer {
   display: flex;
   flex-direction: column;
@@ -293,6 +382,71 @@
   }
 }
 
+::ng-deep .cdk-overlay-pane div.mat-mdc-select-panel:has(.optionDivExpr) {
+  background-color: none !important;
+
+  // .mat-mdc-option.mat-mdc-option-active.mdc-list-item {
+  //   background-color: #4c4d50 !important;
+  // }
+  .mat-mdc-option.mat-mdc-option-active.mdc-list-item:hover {
+    background-color: none !important;
+  }
+
+  //! color of the selected option
+  .mat-mdc-option.mat-mdc-option-active.mdc-list-item {
+    background-color: none !important;
+  }
+
+  //! changes text color to turquoise when selected
+  // .mat-mdc-option-active.mdc-list-item .mdc-list-item__primary-text{
+  //   color: #30d5c8!important;
+  // }
+
+  ::ng-deep .mat-mdc-option:hover {
+    background-color: none !important;
+  }
+
+  .mat-mdc-option:hover(.mdc-list-item--disabled) {
+    background-color: none !important;
+  }
+
+  .mat-mdc-option .mdc-list-item__primary-text {
+    // color: #e3e6e8 !important;
+    font-family: poppins;
+  }
+
+  .mat-primary .mat-pseudo-checkbox-checked.mat-pseudo-checkbox-full,
+  .mat-primary .mat-pseudo-checkbox-indeterminate.mat-pseudo-checkbox-full {
+    background-color: #535456 !important;
+  }
+
+  .mat-primary .mat-pseudo-checkbox-checked.mat-pseudo-checkbox-full {
+    background-color: #326ee9 !important;
+  }
+
+  .mat-primary .mat-pseudo-checkbox-full,
+  .mat-primary .mat-pseudo-checkbox-indeterminate.mat-pseudo-checkbox-full {
+    border-color: #adb5bd !important;
+    border-radius: 1px !important;
+  }
+
+  .mat-primary .mat-pseudo-checkbox-full,
+  .mat-primary
+    .mat-primary
+    .mat-pseudo-checkbox-checked
+    .mat-pseudo-checkbox-indeterminate.mat-pseudo-checkbox-full {
+    border-color: red !important;
+    border-radius: 1px !important;
+  }
+
+  .mat-pseudo-checkbox-checked::after {
+    left: 1px;
+    transform: rotate(-45deg);
+    opacity: 1;
+    box-sizing: inherit;
+  }
+}
+
 .loader {
   --loader-size: 32px;
   width: var(--loader-size);
@@ -309,6 +463,12 @@
   -webkit-mask: radial-gradient(farthest-side, #0000 calc(100% - 8px), #000 0);
   mask: radial-gradient(farthest-side, #0000 calc(100% - 8px), #000 0);
   animation: l13 1s infinite linear;
+}
+
+.loaderExpr {
+  background:
+    radial-gradient(farthest-side, #326ee9 94%, #0000) top/8px 8px no-repeat,
+    conic-gradient(#0000 30%, #326ee9) !important;
 }
 
 @keyframes l13 {
@@ -346,4 +506,8 @@
   ::ng-deep .mat-pseudo-checkbox {
     display: none !important;
   }
+}
+
+.expression-title-color {
+  color: #6c757d;
 }

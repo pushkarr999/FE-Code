@@ -142,7 +142,7 @@ export class MagicExpressionBuilderComponent implements OnInit {
       cols: 1,
     },
     theme: {
-      '--button-click-color': '#181A1C',
+      '--button-click-color': '#CED4DA',
       '--button-disabled-color': '#636363',
       '--button-background-color': '#FFFFFF ',
       '--button-hover-color': '#F8F9FA',
@@ -346,14 +346,15 @@ export class MagicExpressionBuilderComponent implements OnInit {
     this.expression = this.isMagicMode
       ? this.elementData.element['expr.user']
       : this.elementData.element.fValue;
-    if (this.expression != null) {
-      this.expressionBuilderArray = parseInfixToJSON(this.expression);
       console.log(
         'Magic expression component.ts expression ',
-        this.expression,
-        ' expressionBuilderArray ',
-        structuredClone(this.expressionBuilderArray),
+        this.expression
       );
+    if (this.expression) {
+      console.log(
+        ' expressionBuilderArray ',
+        structuredClone(this.expressionBuilderArray))
+      this.expressionBuilderArray = parseInfixToJSON(this.expression);
     } else {
       this.addNewRule();
     }
@@ -468,6 +469,7 @@ export class MagicExpressionBuilderComponent implements OnInit {
     //   },
     //   collection: 'fields',
     // };
+    const dbConfigExpr = this.elementData.element.relation && this.elementData.element.relation.expr ? this.elementData.element.relation.expr : `dbConfig.source eq '${this.collection}'`
     const userCredentials = this.commonService.getUserCredentials();
     const data = {
       orgs_id: userCredentials.orgId,
@@ -485,9 +487,7 @@ export class MagicExpressionBuilderComponent implements OnInit {
           'dbConfig.source': 1,
           'relation.source': 1,
           'relation.queryKey': 1,
-          query: `dbConfig.source eq ${
-            `'` + this.collection + `'`
-          } and state eq 0 and fType in [0, 1, 2, 3, 4, 5, 6, 7, 8, 9] and key in [${this.extractedFields.map((ef) => `'${ef}'`).join(', ')}]`,
+          query: `${dbConfigExpr} and state eq 0 and fType in [0, 1, 2, 3, 4, 5, 6, 7, 8, 9] and key in [${this.extractedFields.map((ef) => `'${ef}'`).join(', ')}]`,
 
           // query: `dbConfig.source eq ${this.collection}`,
         },
@@ -507,39 +507,41 @@ export class MagicExpressionBuilderComponent implements OnInit {
     this.existingFieldList = [];
     this.backendService.readv4(data).subscribe(
       (result: any) => {
-        result.result.data.listTable.forEach((field: FieldInterface) => {
-          const existingField = {
-            ...field,
-            icon: TYPE_ENUM_ICON[field.fType as number] || 'string',
-            action: 'existingField',
-            field_id: field['_id'],
-            label: field['name'],
-            // key: field['_id'],
-            // help: VALUE_TYPE_ENUM[field.valueType as number],
-          };
-          // if(existingField.valueOptions && Array.isArray(existingField.valueOptions)){
-          //   if(existingField.valueOptions.length === 1 && Object.keys(existingField.valueOptions[0]).length === 0) delete existingField.valueOptions
-          // }
-          if (
-            [
-              REV_TYPE_ENUM['MANY2MANY'],
-              REV_TYPE_ENUM['ONE2MANY'],
-              REV_TYPE_ENUM['MANY2ONE'],
-            ].includes(field.fType as number)
-          ) {
-            this.relationalFields.push(existingField);
-          }
-          this.existingFieldList.push(existingField);
-        });
-        console.log(
-          'Relational Field in getExistingFields ',
-          this.relationalFields,
-        );
-        if (this.relationalFields.length != 0) {
-          //Get Relational Fields data
-          this.relationalFields.forEach((relFields) => {
-            this.getRelationalFieldData(relFields);
+        if(result.result.data.listTable){
+          result.result.data.listTable.forEach((field: FieldInterface) => {
+            const existingField = {
+              ...field,
+              icon: TYPE_ENUM_ICON[field.fType as number] || 'string',
+              action: 'existingField',
+              field_id: field['_id'],
+              label: field['name'],
+              // key: field['_id'],
+              // help: VALUE_TYPE_ENUM[field.valueType as number],
+            };
+            // if(existingField.valueOptions && Array.isArray(existingField.valueOptions)){
+            //   if(existingField.valueOptions.length === 1 && Object.keys(existingField.valueOptions[0]).length === 0) delete existingField.valueOptions
+            // }
+            if (
+              [
+                REV_TYPE_ENUM['MANY2MANY'],
+                REV_TYPE_ENUM['ONE2MANY'],
+                REV_TYPE_ENUM['MANY2ONE'],
+              ].includes(field.fType as number)
+            ) {
+              this.relationalFields.push(existingField);
+            }
+            this.existingFieldList.push(existingField);
           });
+          console.log(
+            'Relational Field in getExistingFields ',
+            this.relationalFields,
+          );
+          if (this.relationalFields.length != 0) {
+            //Get Relational Fields data
+            this.relationalFields.forEach((relFields) => {
+              this.getRelationalFieldData(relFields);
+            });
+          }
         }
         this.isLoading = false;
         // this.expression = this.expression.replaceAll(/\s/g, '');
@@ -573,7 +575,7 @@ export class MagicExpressionBuilderComponent implements OnInit {
           name: 1,
         },
       },
-      collection: (fields as any)['relation.source']._id,
+      collection: (fields as any)['relation.source'].key,
     };
     // let similarFields = []
     for (let fieldVal of this.fieldAndValue) {
@@ -582,9 +584,9 @@ export class MagicExpressionBuilderComponent implements OnInit {
         const getFieldValue = fieldVal;
         if (getFieldValue && getFieldValue.value != undefined) {
           if (Array.isArray(getFieldValue.value)) {
-            query += ` and ${(fields as any)['relation.queryKey']._id} in [${getFieldValue.value.map((v: any) => `'${v}'`).join(', ')}]`;
+            query += ` and ${(fields as any)['relation.queryKey'].key} in [${getFieldValue.value.map((v: any) => `'${v}'`).join(', ')}]`;
           } else if (typeof getFieldValue.value !== 'object') {
-            query += ` and ${(fields as any)['relation.queryKey']._id} eq '${getFieldValue.value}'`;
+            query += ` and ${(fields as any)['relation.queryKey'].key} eq '${getFieldValue.value}'`;
           }
         }
         apiInput.fields.listTable.query = query;
@@ -594,7 +596,7 @@ export class MagicExpressionBuilderComponent implements OnInit {
             if (result.result.data.listTable) {
               const apiValueOptions = result.result.data.listTable.map(
                 (lT: any) => {
-                  if ((fields as any)['relation.queryKey']._id === '_id') {
+                  if ((fields as any)['relation.queryKey'].key === '_id') {
                     lT = { ...lT, label: lT.name, key: lT._id };
                   }
                   return lT;

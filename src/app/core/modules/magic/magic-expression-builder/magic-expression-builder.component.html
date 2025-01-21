@@ -1,14 +1,16 @@
+<!-- isMagicMode ? 'expressionBuilderContainer' :  -->
 <div
   [ngClass]="
-    isMagicMode ? 'expressionBuilderContainer' : 'expressionBuilderContainerUC'
+    'expressionBuilderContainerUC'
   "
 >
-  <div [ngClass]="isMagicMode ? 'header' : 'headerUC'">
+<!-- isMagicMode ? 'header' :  -->
+  <div [ngClass]="'headerUC'">
     <div class="title">Expression Builder</div>
     <!-- <div class="closeModal" (click)="closeModal()">
       <mat-icon class="modalcross" svgIcon="modalcross"></mat-icon>
     </div> -->
-    <app-magic-button
+    <!-- <app-magic-button
       *ngIf="isMagicMode"
       (click)="closeModal()"
       [element]="{
@@ -24,9 +26,9 @@
           '--magic-button-disabled-color': '#636363',
         },
       }"
-    ></app-magic-button>
+    ></app-magic-button> -->
+    <!-- *ngIf="!isMagicMode" -->
     <app-button
-      *ngIf="!isMagicMode"
       (click)="closeModal()"
       [element]="{
         theme: {
@@ -52,16 +54,19 @@
       [expression]="expressionBuilderArray"
       [existingFields]="existingFieldList"
       [expressionRelationValue]="expressionRelationalValue"
+      [fieldSource]="elementData && elementData.element && elementData.element.relation && elementData.element.relation.expr ? elementData.element.relation.expr: ''"
       (expressionChanged)="expressionChange($event)"
     ></app-expression>
+    <!-- isMagicMode ? 'addNew' :  -->
     <div
-      [ngClass]="isMagicMode ? 'addNew' : 'addNewUC'"
+      [ngClass]="'addNewUC'"
       style="cursor: pointer"
       *ngIf="!isLoading"
       (click)="addNewRule()"
     >
+    <!-- isMagicMode ? 'selectedMagicAdd' : -->
       <mat-icon
-        [svgIcon]="isMagicMode ? 'selectedMagicAdd' : 'ucSelectedAdd'"
+        [svgIcon]=" 'ucSelectedAdd'"
       ></mat-icon>
       Add new rule
     </div>
@@ -71,14 +76,14 @@
     <!-- <div class="matIcon" (click)="saveExpression()" class="saveExpression">
       <mat-icon [svgIcon]="'magicSave'" style="width: 1rem"></mat-icon> Save
     </div> -->
-    <app-button
+    <!-- <app-button
       *ngIf="isMagicMode"
       class="saveExpression"
       (click)="saveExpression()"
       [element]="footerPolicy"
-    ></app-button>
+    ></app-button> -->
+    <!-- *ngIf="!isMagicMode" -->
     <app-button
-      *ngIf="!isMagicMode"
       class="saveExpression"
       (click)="saveExpression()"
       [element]="footerPolicyUC"

@@ -2,7 +2,7 @@
   <label
     class="magicDropdownLabel"
     *ngIf="element.name && element.name.length > 0"
-    [ngClass]="{ 'disabled-label': !element.canEdit }"
+    [ngClass]="{ 'disabled-label': !element.canEdit, 'expression-title-color': element.key === 'exprfields' || element.key === 'exproperator' || element.key === 'exprvalue'}"
     >{{ element.name
     }}<span
       class="magicDropdownLabel"
@@ -16,6 +16,7 @@
     [ngClass]="{
       disabled: !element.canEdit,
       maxWidth: element.visibility != 3,
+      'dropDownInputFieldExpr': element.key === 'exprvalue' || element.key === 'exproperator' || element.key === 'exprfields'
     }"
   >
     <div class="dropdown">
@@ -59,20 +60,21 @@
 
           <ng-container *ngIf="!element.isLoading && !isLoading">
             <div
-              class="optionDiv"
+              [ngClass]="{'optionDiv': !isExpr, 'optionDivExpr': isExpr}"
               *ngFor="
                 let data of updatedValueOptions
               "
             >
               <mat-option
-                class="matOption"
                 [value]="dataMapping(data)"
+                [ngClass]="[element.key === 'exprvalue' || element.key === 'exproperator' || element.key === 'exprfields' ? 'matOptionExpr': 'matOption']"
                 *ngIf="data && data.label != '' && data.key != 'see_more'"
                 >{{ data.label }}</mat-option
               >
               <div
-                class="matOption see-more-container"
+                class="see-more-container"
                 (click)="openSeeMore($event, select)"
+                [ngClass]="[element.key === 'exprvalue' || element.key === 'exproperator' || element.key === 'exprfields' ? 'matOptionExpr': 'matOption']"
                 *ngIf="data && data.label != '' && data.key == 'see_more'"
               >
                 {{ data.label + "..." }}
@@ -80,23 +82,25 @@
             </div>
           </ng-container>
           <!-- loader -->
-          <div class="optionDiv" *ngIf="element.isLoading || isLoading">
+          <div [ngClass]="{'optionDiv': !isExpr, 'optionDivExpr': isExpr}" *ngIf="element.isLoading || isLoading">
             <!-- [value]="null" -->
             <mat-option
               class="matOption"
               [ngClass]="{
                 'hide-checkbox-loading': isLoading || element.isLoading,
+                'matOptionExpr': element.key === 'exprvalue' || element.key === 'exproperator' || element.key === 'exprfields',
+                'matOption': element.key !== 'exprvalue' && element.key !== 'exproperator' && element.key !== 'exprfields'
               }"
               style="height: 224px !important"
               disabled
             >
-              <div class="loader"></div>
+              <div class="loader" [ngClass]="{'loaderExpr': element.key === 'exprvalue' || element.key === 'exproperator' || element.key === 'exprfields'}"></div>
             </mat-option>
           </div>
 
           <!-- empty state-->
-          <div class="optionDiv" *ngIf="isEmpty">
-            <mat-option class="matOption" [value]="null" disabled>
+          <div [ngClass]="{'optionDiv': !isExpr, 'optionDivExpr': isExpr}" *ngIf="isEmpty">
+            <mat-option [ngClass]="[element.key === 'exprvalue' || element.key === 'exproperator' || element.key === 'exprfields' ? 'matOptionExpr': 'matOption']" [value]="null" disabled>
               <!-- <div class="loader"></div> -->
               No Data
             </mat-option>
@@ -108,6 +112,7 @@
           [ngClass]="{
             dropDownOpen: !dropdown.panelOpen,
             dropDownClose: dropdown.panelOpen,
+            'dropdownIconExpr': element.key === 'exprfields' || element.key === 'exproperator' || element.key === 'exprvalue'
           }"
           [svgIcon]="'down'"
         ></mat-icon>
@@ -154,19 +159,20 @@
 
           <ng-container *ngIf="!element.isLoading && !isLoading">
             <div
-              class="optionDiv"
+            [ngClass]="{'optionDiv': !isExpr, 'optionDivExpr': isExpr}"
               *ngFor="
                 let data of updatedValueOptions
               "
             >
               <mat-option
-                class="matOption"
                 [value]="dataMapping(data)"
+                [ngClass]="[element.key === 'exprvalue' || element.key === 'exproperator' || element.key === 'exprfields' ? 'matOptionExpr': 'matOption']"
                 *ngIf="data && data.label != '' && data.key != 'see_more'"
                 >{{ data.label }}</mat-option
               >
               <div
-                class="matOption see-more-container"
+                class="see-more-container"
+                [ngClass]="[element.key === 'exprvalue' || element.key === 'exproperator' || element.key === 'exprfields' ? 'matOptionExpr': 'matOption']"
                 (click)="openSeeMore($event, select)"
                 *ngIf="data && data.label != '' && data.key == 'see_more'"
               >
@@ -175,23 +181,25 @@
             </div>
           </ng-container>
           <!-- loader -->
-          <div class="optionDiv" *ngIf="element.isLoading || isLoading">
+          <div [ngClass]="{'optionDiv': !isExpr, 'optionDivExpr': isExpr}" *ngIf="element.isLoading || isLoading">
             <!-- [value]="null" -->
             <mat-option
               class="matOption"
               [ngClass]="{
                 'hide-checkbox-loading': isLoading || element.isLoading,
+                'matOptionExpr': element.key === 'exprvalue' || element.key === 'exproperator' || element.key === 'exprfields',
+                'matOption': element.key !== 'exprvalue' && element.key !== 'exproperator' && element.key !== 'exprfields'
               }"
               style="height: 224px !important"
               disabled
             >
-              <div class="loader"></div>
+              <div class="loader" [ngClass]="{'loaderExpr': element.key === 'exprvalue' || element.key === 'exproperator' || element.key === 'exprfields'}"></div>
             </mat-option>
           </div>
 
           <!-- empty state-->
-          <div class="optionDiv" *ngIf="isEmpty">
-            <mat-option class="matOption" [value]="null" disabled>
+          <div [ngClass]="{'optionDiv': !isExpr, 'optionDivExpr': isExpr}" *ngIf="isEmpty">
+            <mat-option [ngClass]="[element.key === 'exprvalue' || element.key === 'exproperator' || element.key === 'exprfields' ? 'matOptionExpr': 'matOption']" [value]="null" disabled>
               <!-- <div class="loader"></div> -->
               No Data
             </mat-option>
@@ -203,6 +211,7 @@
           [ngClass]="{
             dropDownOpen: !dropdown.panelOpen,
             dropDownClose: dropdown.panelOpen,
+            'dropdownIconExpr': element.key === 'exprfields' || element.key === 'exproperator' || element.key === 'exprvalue'
           }"
           [svgIcon]="'down'"
         ></mat-icon>

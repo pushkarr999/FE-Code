@@ -92,6 +92,24 @@
       // align-items: center;
     }
   }
+  
+  .textBoxExpr {
+    @extend .textBox;
+    ::ng-deep .mdc-text-field--outlined {
+      --mdc-outlined-text-field-focus-outline-color:var(
+        --textbox-border-active-color
+      );;
+      --mdc-outlined-text-field-outline-color: var(--textbox-border-color);;
+      --mdc-outlined-text-field-hover-outline-color: var(
+        --textbox-border-hover-color
+      );
+      --mdc-outlined-text-field-disabled-outline-color: var(
+        --textbox-border-disabled-color
+      );
+      background-color: transparent !important;
+    }
+  }
+  
   ::ng-deep .mdc-text-field--outlined .mdc-text-field__input {
     color: #e3e6e8 !important;
     line-height: 130%;
@@ -123,6 +141,11 @@
       height: 10px !important;
     }
   }
+  .exprColor {
+    ::ng-deep .mdc-text-field--outlined .mdc-text-field__input {
+      color: unset !important;
+    }
+  }
   .error {
     ::ng-deep .mdc-text-field--outlined {
       --mdc-outlined-text-field-focus-outline-color: #f36565 !important;
@@ -132,4 +155,8 @@
       // background-color: var(--magic-textbox-background-color);
     }
   }
+}
+
+.magicTexboxLabelExpr {
+  color: #6c757d !important
 }

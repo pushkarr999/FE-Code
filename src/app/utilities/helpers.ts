@@ -12,6 +12,7 @@ import {
   SUCCESS,
   AFFECTED_ACTION,
   AFFECTED_FIELD_CHANGES,
+  KEYS_WITH_BINDING_ON_KEY,
 } from './constants/constants';
 import { FIELDVIEW_PROPERTIES, FIELD_PROPERTIES } from './constants/constants';
 import BreadcrumbInterface from './interfaces/breadcrumb.interface';
@@ -1784,10 +1785,16 @@ function simplifyExpression(expr: Expression): Expression {
 }
 export function jsonToInfix(json: any) {
   function convertToEpoch(value: string) {
-    const [day, month, year] = value.split('/').map(Number);
-    const newDate = new Date(year, month - 1, day);
-    return Math.floor(newDate.getTime() / 1000);
-  }
+      const [day, month, year] = value.split('/').map(Number);
+      console.log("Day ", day, " month ", month, " year ", year)
+      if(day && month && year){
+        const newDate = new Date(year, month - 1, day);
+        console.log("Convert to epoch jsonToInfix", Math.floor(newDate.getTime() / 1000))
+        return Math.floor(newDate.getTime() / 1000);
+      }else {
+        return value
+      }
+   }
   function buildInfix(expression: any) {
     // console.log('buildInfix', expression);
 
@@ -1796,7 +1803,7 @@ export function jsonToInfix(json: any) {
       if (
         expression.value === '' ||
         (isNaN(expression.value) &&
-          (expression.type == 1 || expression.type == 2))
+          (expression.fType == 1 || expression.fType == 2))
       ) {
         //   if (expression.type === 1 || expression.type === 2) {
         //     expression.value = 0;
@@ -1805,7 +1812,7 @@ export function jsonToInfix(json: any) {
         //   }
         expression.value = DEFAULT_VALUE_OF_TYPES[expression.type]; //Only added for int,float and string as of now, add more later
       }
-
+      console.log("Convert to epoch jsonToInfix expression ", expression)
       // Base case: single condition
       return `${expression.field} ${expression.operator} ${
         typeof expression.value === 'string'
@@ -2560,8 +2567,12 @@ export function parseTypeSelectionAndM2MField(
       );
       switch (element.fType) {
         case REV_TYPE_ENUM['MANY2ONE']:
+          let keyOrId = 'key'
+          if(element && element.key && KEYS_WITH_BINDING_ON_KEY.fields.includes(element.key)){
+            keyOrId = '_id'
+          }
           return value[element.key as string] != undefined
-            ? value[element.key as string].key
+            ? value[element.key as string][keyOrId]
             : null;
         case REV_TYPE_ENUM['MANY2MANY']:
           // return ['00001392', '00001393'];

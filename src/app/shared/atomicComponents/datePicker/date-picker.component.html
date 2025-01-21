@@ -9,9 +9,9 @@
 <!-- <button (click)="closeMenu()">Click Me</button> -->
 
 <div class="dateContainer" [customStyle]="element">
+  <!-- [ngStyle]="{ color: expression ? 'var(--magic-toolbar-title-color)' : '' }" -->
   <div
     class="labelAndIcon"
-    [ngStyle]="{ color: expression ? 'var(--magic-toolbar-title-color)' : '' }"
     *ngIf="
       element &&
       ((element[1240] &&
@@ -82,6 +82,7 @@
     ></mat-icon>
   </div>
 
+  <!-- [ngClass]="{ inputBoxDateExpr: expression }" -->
   <mat-form-field
     *ngIf="
       element &&
@@ -96,7 +97,6 @@
     [ngStyle]="{
       cursor: element.canEdit && !magicModeEnabled ? 'text' : 'not-allowed',
     }"
-    [ngClass]="{ inputBoxDateExpr: expression }"
     class="inputBoxDate small"
     appearance="outline"
     style="--textbox-placeholder-font-color: red !important"
@@ -114,8 +114,8 @@
         '--textbox-placeholder-font-color': 'red !important',
         cursor: magicModeEnabled || !element.canEdit ? 'not-allowed' : '',
       }"
-      [ngClass]="{ inputBoxValueExpr: expression }"
     />
+    <!-- [ngClass]="{ inputBoxValueExpr: expression }" -->
     <mat-icon
       matSuffix
       class="iconStyle"
@@ -126,10 +126,10 @@
       [ngClass]="{
         disabled: magicModeEnabled || !element.canEdit,
         'disable-icon': !validatedDate,
-        iconStyleExpr: expression,
       }"
       [matMenuTriggerFor]="validatedDate ? dateDialog : null"
-    ></mat-icon>
+      ></mat-icon>
+      <!-- iconStyleExpr: expression, -->
   </mat-form-field>
 
   <mat-menu
