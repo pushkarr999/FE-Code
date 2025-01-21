@@ -43,3 +43,8 @@ Thumbs.db
 #Dist
 # dist/frontend/*
 # dist/*
+/test-results/
+/playwright-report/
+/blob-report/
+/playwright/.cache/
+.vscode/settings.json

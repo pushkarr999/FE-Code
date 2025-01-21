@@ -236,7 +236,7 @@ export class SeeMoreModalComponent {
           const item = {
             _id: key,
             name: value,
-            check: this.data.fValue?.includes(key),
+            check: this.data.fValue?.toString().includes(key.toString()), // Convert both to strings to asdascheck int and float valutypes
           };
           if (item.check) {
             trueItems.push(item);

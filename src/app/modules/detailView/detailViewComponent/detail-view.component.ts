@@ -73,6 +73,9 @@ export class DetailViewComponent implements OnInit, OnDestroy {
     sfg_type: 'list', // 'list' 'group'
   };
 
+
+  reportHtml!:string;
+
   viewMap!: ViewMapInterface;
   viewMapId: string = '';
   genericViewMap!: ViewMapInterface;
@@ -1358,6 +1361,12 @@ export class DetailViewComponent implements OnInit, OnDestroy {
             break;
           case 'navigateToDeviceDetailPage':
             this.navigateToDeviceDetailPage(element);
+            break;
+          case 'runTest':
+            this.runTest(element);
+            break;
+          case 'showReport':
+            this.showReport(element);
             break;
         }
       }
@@ -3518,4 +3527,102 @@ export class DetailViewComponent implements OnInit, OnDestroy {
     }
     this.commonService.setBreadcrumb(this.breadcrumb, popped);
   }
+
+
+  
+
+
+
+
+
+    runTest = async (element: FieldInterface) => {    
+      let result:any;
+      // element.name = 'Loading...'
+      // const testName = 'MMListDragDrop';
+      // const subTestName = 'type 1 Integer field at random column';
+
+
+      const formValue = this.commonService.getGlobalFormValue()
+  
+      const testName = formValue.oldValue.commonForm1.name
+      const subTestName = formValue.newValue.commonForm1.subtestnametwo ? formValue.newValue.commonForm1.subtestnametwo : formValue.oldValue.commonForm1.subtestnametwo;
+  
+      console.log('runTest for:',testName,subTestName,formValue);
+
+      this.snackBar.openFromComponent(ToasterComponent, {
+        duration: 30000,
+        horizontalPosition: 'start',
+        verticalPosition: 'bottom',
+        data: {
+          isSuccess: true,
+          title: `Loading...`,
+          message:`${testName}: ${subTestName}`
+        },
+      });
+  
+      try {
+          const response = await fetch('http://192.168.0.55:3001/api/runPlaywrightTests', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({ testName, subTestName }),
+          });
+  
+          if (response.ok) {
+
+            // Parse the JSON response
+            const responseData = await response.json();
+            this.reportHtml  = responseData.report
+            result = responseData.result
+            console.log('Test started successfully',response,this.reportHtml);
+            
+            this.snackBar.openFromComponent(ToasterComponent, {
+              duration: 5000,
+              horizontalPosition: 'start',
+              verticalPosition: 'bottom',
+              data: {
+                isSuccess: result.includes('passed'),
+                isError:result.includes('failed'),
+                title: `${result}`,
+                message:(subTestName && subTestName.length > 0 && subTestName != 'none') ?`${testName}: ${subTestName}`:`${testName}`
+              },
+            });
+
+          } else {
+              const error = await response.json();
+              console.error('Error:', error);
+              alert('Test failed: ' + error.details || 'Unknown error');
+          }
+      } catch (err) {
+          console.error('Request failed:', err);
+      }
+      // element.name = result
+  };
+
+
+
+
+  showReport(element: FieldInterface){
+    if(this.reportHtml){
+      // Create a Blob URL for the HTML content
+      const blob = new Blob([this.reportHtml], { type: 'text/html' });
+      const url = URL.createObjectURL(blob);
+  
+      // Open the report in a new tab
+      window.open(url, '_blank');
+    }
+    else{
+      // alert('No report available, Run a test first.');
+      this.snackBar.openFromComponent(ToasterComponent, {
+        duration: 5000,
+        horizontalPosition: 'start',
+        verticalPosition: 'bottom',
+        data: {
+          isError:true,
+          title: `No report available`,
+          message:`Run a test first.`
+        },
+      });
+    }
+  }
+
 }

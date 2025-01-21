@@ -10,6 +10,7 @@ import {
 } from '@angular/core';
 import FieldInterface from 'src/app/utilities/interfaces/field.interface';
 import { VISIBILITY_ENUM } from 'src/app/utilities/constants/constants';
+import { CommonService } from 'src/app/core/commonServices/common.service';
 
 @Component({
   selector: 'app-chips',
@@ -30,9 +31,15 @@ export class ChipsComponent implements OnChanges {
 
   iconElement!: FieldInterface;
   VISIBILITY_ENUM = VISIBILITY_ENUM;
+  showLink!: boolean;
+  reportHtml!: string;
   removeChip(chip: string) {
     this.chipRemoved.emit(chip); // Remove chip
   }
+
+    constructor(
+      private commonService: CommonService,
+    ) {}
   ngOnInit() {
     // this.iconElement = {
     //   key: this.element.key + 'icon' || '',
@@ -77,4 +84,74 @@ export class ChipsComponent implements OnChanges {
       }
     }, 1000);
   }
+
+
+
+
+
+
+
+
+
+
+//   //experimental code
+
+//   runTest = async () => {    
+//     const formValue = this.commonService.getGlobalFormValue()
+//     // const testName = 'MMListDragDrop';
+//     // const subTestName = 'type 1 Integer field at random column';
+
+//     const testName = formValue.oldValue.commonForm1.name
+//     const subTestName = formValue.oldValue.commonForm1.subtestnametwo;
+
+//     console.log('runTest for:',testName,subTestName);
+
+//     // const subTestName = 'none';
+
+//     this.showLink = false;
+
+//     try {
+//         const response = await fetch('http://192.168.0.133:3001/api/runPlaywrightTests', {
+//             method: 'POST',
+//             headers: { 'Content-Type': 'application/json' },
+//             body: JSON.stringify({ testName, subTestName }),
+//         });
+
+//         if (response.ok) {
+//           this.showLink = true
+//           const htmlContent = await response.text();
+//           console.log('Test started successfully',htmlContent);
+//           this.reportHtml = htmlContent
+//             // Display the report
+//             // const iframe = document.createElement('iframe');
+//             // iframe.style.width = '100%';
+//             // iframe.style.height = '100vh';
+//             // iframe.srcdoc = htmlContent;
+//             // document.body.appendChild(iframe);
+//         } else {
+//             const error = await response.json();
+//             console.error('Error:', error);
+//             alert('Test failed: ' + error.details || 'Unknown error');
+//         }
+//     } catch (err) {
+//         console.error('Request failed:', err);
+//     }
+// };
+
+
+
+
+// openReport(){
+//       // Create a Blob URL for the HTML content
+//       const blob = new Blob([this.reportHtml], { type: 'text/html' });
+//       const url = URL.createObjectURL(blob);
+  
+//       // Open the report in a new tab
+//       window.open(url, '_blank');
+// }
+
+
+
+
+
 }

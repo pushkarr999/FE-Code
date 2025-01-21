@@ -14,5 +14,25 @@
     "Textbox",
     "unflatten",
     "viewmaps"
-  ]
+  ],
+  "workbench.colorCustomizations": {
+    "activityBar.activeBackground": "#545b5d",
+    "activityBar.background": "#545b5d",
+    "activityBar.foreground": "#e7e7e7",
+    "activityBar.inactiveForeground": "#e7e7e799",
+    "activityBarBadge.background": "#48183d",
+    "activityBarBadge.foreground": "#e7e7e7",
+    "commandCenter.border": "#e7e7e799",
+    "sash.hoverBorder": "#545b5d",
+    "statusBar.background": "#3c4142",
+    "statusBar.foreground": "#e7e7e7",
+    "statusBarItem.hoverBackground": "#545b5d",
+    "statusBarItem.remoteBackground": "#3c4142",
+    "statusBarItem.remoteForeground": "#e7e7e7",
+    "titleBar.activeBackground": "#3c4142",
+    "titleBar.activeForeground": "#e7e7e7",
+    "titleBar.inactiveBackground": "#3c414299",
+    "titleBar.inactiveForeground": "#e7e7e799"
+  },
+  "peacock.color": "#3C4142"
 }
