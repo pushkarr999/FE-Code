@@ -1747,6 +1747,7 @@ export const AFFECTED_FIELD_CHANGES = [
   'edit.isEditable',
   'visible.isVisible',
   'relation.expr',
+  'relation.source',
   '1240.theme',
   '1240.valRepresentation',
   'visibility',

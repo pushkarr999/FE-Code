@@ -1109,9 +1109,67 @@ export class ListViewComponent implements OnInit {
           case 'getData':
             this.getData(element);
             break;
+          case 'exportList':
+            this.exportData(element);
         }
       }
     }
+  }
+
+  exportData(data: any): void {
+    console.log(
+      '$exportData',
+      structuredClone(data),
+      data.cta.click.detail.data.params,
+    );
+    return;
+    const userCredentials = this.commonService.getUserCredentials();
+    const reportData = {
+      reportsId: data.cta.click.detail.data.params.resourceId,
+      orgs_id: userCredentials.orgId,
+      users_id: userCredentials.userId,
+      roles_id: userCredentials.roleId,
+    };
+    console.log('reportData', reportData);
+    this.backendService.export({}).subscribe(
+      (result) => {
+        console.log('success', result);
+        const contentDisposition = result.headers.get('Content-Disposition');
+        let fileName = 'default_name.xlsx'; // Fallback if header is missing
+
+        if (contentDisposition) {
+          // const match = contentDisposition.match(/filename="(.+?)"/);
+
+          const match = contentDisposition.match(/filename="?([^"]+)"?/);
+          console.log('$contentDisposition ', contentDisposition, match);
+          if (match && match[1]) {
+            fileName = match[1];
+          }
+        }
+        const url = window.URL.createObjectURL(result.body as Blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = fileName; // Change file name if needed
+        a.click();
+        window.URL.revokeObjectURL(url);
+        // Create a Blob from the response data
+        // const blob = new Blob([result.data], {
+        //   type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
+        // });
+
+        // // Create a link element to download the file
+        // const link = document.createElement('a');
+        // link.href = window.URL.createObjectURL(blob);
+        // link.download = 'dynamic_data.xlsx';
+        // link.click();
+
+        // // Clean up the URL object after downloading
+        // window.URL.revokeObjectURL(link.href);
+      },
+      (err) => {
+        console.log('error', err);
+      },
+    );
   }
 
   createSfgData(gridsterPolicy: any) {

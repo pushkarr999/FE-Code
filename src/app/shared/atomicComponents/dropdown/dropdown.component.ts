@@ -207,7 +207,11 @@ export class DropdownComponent
       if (this.element.valueOptions && Array.isArray(this.element.valueOptions))
         this.element.valueOptions = this.element.valueOptions?.map(
           (valueOption: any) => {
-            return { _id: valueOption.key, ...valueOption };
+            return {
+              _id: valueOption.key,
+              ...valueOption,
+              oldKey: valueOption['key'],
+            };
           },
         );
     }
@@ -604,6 +608,7 @@ export class DropdownComponent
 
       if (element.relation?.queryKey) {
         this.apiInput.fields['listTable'][element.relation.queryKey] = 1;
+        this.apiInput.fields['listTable']['key'] = 1;
       }
       this.apiInput.fields['listTable']['_id'] = 1;
       this.isError = false;
@@ -629,6 +634,8 @@ export class DropdownComponent
 
                   return {
                     key: item[this.keyToMap],
+                    // key:item['key'],
+                    oldKey: item['key'],
                     _id: item[this.keyToMap],
                     label: labelValue, // Use the dynamically found key's value as `label`
                   };

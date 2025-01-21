@@ -3197,7 +3197,7 @@ export class FormBuilderComponent implements OnInit, OnChanges {
           let parsedValues: any = structuredClone(
             parseTypeSelectionAndM2MField(
               this.gridsterPolicy[gridKey],
-              result.result.data,
+              result.result.data || {},
             ),
           );
           this.gridsterPolicy[gridKey].fValue = parsedValues;
@@ -3216,7 +3216,7 @@ export class FormBuilderComponent implements OnInit, OnChanges {
 
           // result.result.data[this.gridsterPolicy[gridKey].key + ''];
         });
-        Object.keys(result.result.data).forEach((dkey) => {
+        Object.keys(result.result.data || {}).forEach((dkey) => {
           this.dropDownSelectionChanged(
             { value: result.result.data[dkey] },
             dkey,

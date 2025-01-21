@@ -21,10 +21,7 @@ const backendUrl = environment.backendUrl;
   providedIn: 'root',
 })
 export class BackendService {
-  constructor(
-    private http: HttpClient,
-    private commonService: CommonService,
-  ) {}
+  constructor(private http: HttpClient, private commonService: CommonService) {}
   periodicSignals: any = [];
 
   readResourceType(data: any): Observable<any> {
@@ -50,6 +47,21 @@ export class BackendService {
     return this.http.post<{
       message: string;
     }>(backendUrl + 'import', data, { headers });
+  }
+
+  export(data: any): Observable<any> {
+    // console.log('readv4', data);
+    // const accessToken = localStorage.getItem('accessToken') as string;
+    const accessToken = this.commonService.getToken().accessToken as string;
+
+    let headers: HttpHeaders = new HttpHeaders();
+    headers = headers.append('Content-Type', 'application/json');
+    headers = headers.append('token', accessToken);
+    return this.http.post('http://localhost:3000/d', data, {
+      headers,
+      responseType: 'blob',
+      observe: 'response',
+    });
   }
 
   readv4(data: any): Observable<any> {
@@ -96,7 +108,7 @@ export class BackendService {
       {
         headers,
         observe: 'response',
-      },
+      }
     );
   }
 
@@ -204,7 +216,7 @@ export class BackendService {
       {
         headers,
         observe: 'response',
-      },
+      }
     );
   }
 
@@ -225,7 +237,7 @@ export class BackendService {
       {
         headers,
         observe: 'response',
-      },
+      }
     );
   }
 
@@ -307,7 +319,7 @@ export class BackendService {
     const stopSignal$ = new Subject<void>();
     let matchingIndex = -1;
     matchingIndex = this.periodicSignals.findIndex(
-      (item: any) => item.id === data.resourceId,
+      (item: any) => item.id === data.resourceId
     );
     if (matchingIndex != -1) {
       // this.stopPeriodicWidgetDataCall(data.wId);
@@ -339,10 +351,10 @@ export class BackendService {
             console.error('API call failed:', error);
             // Handle error and continue with the next interval
             return of(null); // Fallback value
-          }),
-        ),
+          })
+        )
       ),
-      takeUntil(stopSignal$), // Stop periodic calls when stopSignal$ emits
+      takeUntil(stopSignal$) // Stop periodic calls when stopSignal$ emits
     );
     // return this.readWidget(data).pipe(
     //   catchError((error) => {

@@ -1,7 +1,7 @@
 import { test, expect, type Page, Locator } from '@playwright/test';
 
 test.use({
-  headless: false, // This ensures the browser opens with the test
+  headless: true, // This ensures the browser opens with the test
 });
 
 // const testURL = 'http://localhost:4200/#/login'
@@ -105,7 +105,7 @@ test('New type 12 Model field', async ({ page }) => {
         apiCallCount,
         successfulStatuses,
         responseData,
-        fieldviewDroppedinTable,
+        fieldviewDroppedinTable
       );
     } else if (url.endsWith('/createModel')) {
       const responseBody = await response.body();
@@ -132,7 +132,7 @@ test('New type 12 Model field', async ({ page }) => {
         apiCallCount,
         successfulStatuses,
         responseData,
-        fieldviewDroppedinTable,
+        fieldviewDroppedinTable
       );
     }
   });
@@ -144,7 +144,7 @@ test('New type 12 Model field', async ({ page }) => {
   const hasErrorClass = await toasterDiv.evaluate(
     (element) =>
       element.classList.contains('errorMessage') ||
-      element.classList.contains('errorsMessage'),
+      element.classList.contains('errorsMessage')
   );
 
   expect(hasErrorClass).toBe(false);
@@ -210,7 +210,7 @@ test('New type 21 Sub Model Field', async ({ page }) => {
   await subModelItems.last().waitFor({ state: 'visible' });
 
   const randomItem = await subModelItems.nth(
-    Math.floor(Math.random() * (await subModelItems.count())),
+    Math.floor(Math.random() * (await subModelItems.count()))
   );
 
   const labelText = await randomItem.locator('.labelText').textContent();
@@ -218,7 +218,7 @@ test('New type 21 Sub Model Field', async ({ page }) => {
     'labeltext:',
     labelText,
     'count:',
-    Math.floor(Math.random() * (await subModelItems.count())),
+    Math.floor(Math.random() * (await subModelItems.count()))
   );
 
   await randomItem.click();
@@ -280,7 +280,7 @@ test('New type 21 Sub Model Field', async ({ page }) => {
         apiCallCount,
         successfulStatuses,
         responseData,
-        fieldviewDroppedinTable,
+        fieldviewDroppedinTable
       );
     } else if (url.endsWith('/createModel')) {
       const responseBody = await response.body();
@@ -307,7 +307,7 @@ test('New type 21 Sub Model Field', async ({ page }) => {
         apiCallCount,
         successfulStatuses,
         responseData,
-        fieldviewDroppedinTable,
+        fieldviewDroppedinTable
       );
     }
   });
@@ -319,7 +319,7 @@ test('New type 21 Sub Model Field', async ({ page }) => {
   const hasErrorClass = await toasterDiv.evaluate(
     (element) =>
       element.classList.contains('errorMessage') ||
-      element.classList.contains('errorsMessage'),
+      element.classList.contains('errorsMessage')
   );
 
   expect(hasErrorClass).toBe(false);
@@ -437,7 +437,7 @@ test('Existing Model Field', async ({ page }) => {
         apiCallCount,
         successfulStatuses,
         responseData,
-        fieldviewDroppedinTable,
+        fieldviewDroppedinTable
       );
     } else if (url.endsWith('/createModel')) {
       const responseBody = await response.body();
@@ -464,7 +464,7 @@ test('Existing Model Field', async ({ page }) => {
         apiCallCount,
         successfulStatuses,
         responseData,
-        fieldviewDroppedinTable,
+        fieldviewDroppedinTable
       );
     }
   });
@@ -476,7 +476,7 @@ test('Existing Model Field', async ({ page }) => {
   const hasErrorClass = await toasterDiv.evaluate(
     (element) =>
       element.classList.contains('errorMessage') ||
-      element.classList.contains('errorsMessage'),
+      element.classList.contains('errorsMessage')
   );
 
   expect(hasErrorClass).toBe(false);
@@ -516,7 +516,7 @@ async function dragAndDropAtCenter(
   typeOfFeildItem: Locator,
   destination: Locator,
   offsetHeight: number,
-  offsetWidth: number,
+  offsetWidth: number
 ): Promise<void> {
   // Get the bounding box of the randomForm (destination)
   const destinationArea = await destination.boundingBox();
@@ -541,7 +541,7 @@ async function dragAndDropAtCenter(
         updatedDestinationArea.y +
           updatedDestinationArea.height / 2 +
           offsetHeight,
-        { steps: 60 }, // Adding steps for smooth drag
+        { steps: 60 } // Adding steps for smooth drag
       );
 
     // Release the mouse to drop the item
@@ -558,7 +558,7 @@ async function dragAndDropOnTop(
   typeOfFeildItem: Locator,
   destination: Locator,
   offsetHeight: number,
-  offsetWidth: number,
+  offsetWidth: number
 ): Promise<void> {
   // Get the bounding box of the randomForm (destination)
   const destinationArea = await destination.boundingBox();
@@ -579,7 +579,7 @@ async function dragAndDropOnTop(
       await page.mouse.move(
         updatedDestinationArea.x + offsetWidth,
         updatedDestinationArea.y + offsetHeight,
-        { steps: 60 }, // Adding steps for smooth drag
+        { steps: 60 } // Adding steps for smooth drag
       );
 
     // Release the mouse to drop the item
@@ -614,6 +614,6 @@ function generateRandomLowercaseString(length: number = 5): string {
   const characters = 'abcdefghijklmnopqrstuvwxyz';
   return Array.from(
     { length },
-    () => characters[Math.floor(Math.random() * characters.length)],
+    () => characters[Math.floor(Math.random() * characters.length)]
   ).join('');
 }

@@ -1376,6 +1376,7 @@ export class MainComponent {
       }
     }
   }
+
   changeOrgModal() {
     console.log('Change Org initialized');
     this.dialog.open(ChangeOrgModalComponent, {
@@ -1512,9 +1513,8 @@ export class MainComponent {
               skipLocationChange: false,
             })
             .then(() => {
-             // history.pushState(null, '', window.location.href);
+              // history.pushState(null, '', window.location.href);
               //history.pushState(null, '', window.location.href);
-
               // Listen for 'popstate' events to prevent navigation
               //window.addEventListener('popstate', this.disableNavigation);
               //window.history.go(-1);
@@ -1536,7 +1536,6 @@ export class MainComponent {
             .then(() => {
               //history.pushState(null, '', window.location.href);
               //history.pushState(null, '', window.location.href);
-
               // Listen for 'popstate' events to prevent navigation
               //window.addEventListener('popstate', this.disableNavigation);
               //window.history.go(-1);

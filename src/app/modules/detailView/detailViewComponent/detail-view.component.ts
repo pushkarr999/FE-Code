@@ -3433,7 +3433,6 @@ export class DetailViewComponent implements OnInit, OnDestroy {
     return length > 0;
   }
 
-  //!DISABLED BY SHUBHAM UNTIL THE LONG LOADER ISSUE IS SOLVED
   loaderFallBackCondition() {
     //fallback condition if loading not stopped
     this.timeOutId = setTimeout(() => {

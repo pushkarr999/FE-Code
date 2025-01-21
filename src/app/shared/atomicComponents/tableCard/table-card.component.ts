@@ -1327,6 +1327,7 @@ export class TableCardComponent {
       (result) => {
         this.tableCardLoading = false;
         let apiResponse = returnAPIStatus(result.data);
+
         if (!apiResponse.success) {
           // } else {
           this.snackBar.openFromComponent(
@@ -1347,6 +1348,14 @@ export class TableCardComponent {
             ),
           );
         }
+        const tableField = findObjectByKey(
+          this.gridstackPolicy['body'],
+          this.tableKeys[0].key,
+        );
+        console.log('$tableField ', tableField);
+        this.oldM2mRows = structuredClone(
+          this.gridstackPolicy['body'][tableField._id]['1240'],
+        );
       },
       (err) => {
         this.tableCardLoading = false;
@@ -1420,7 +1429,7 @@ export class TableCardComponent {
     // data['isFieldList'] = false;
     let keys = Object.keys(this.gridstackPolicy['body']);
     let fValueIds = this.gridstackPolicy['body'][keys[0]].fValue;
-    // this.tableCardLoading = true;
+    this.tableCardLoading = true;
 
     // this.gridstackPolicy['body']['00026994']['fValue']=[{}]
     let newRow: any = {
@@ -1461,12 +1470,50 @@ export class TableCardComponent {
       this.tableKeys[0].key,
     );
     console.log('$tableField ', tableField);
-    this.gridstackPolicy['body'][tableField._id]['1240']['fValue'].push(newRow);
-    // this.m2mRows.push(newRo  w);
+    // this.gridstackPolicy['body'][tableField._id]['1240']['fValue'].push(newRow);
+    this.gridstackPolicy['body'][tableField._id]['1240']['fValue'].splice(
+      0,
+      0,
+      newRow,
+    );
+    let data: any = [];
+    let headerKeys = Object.keys(this.gridstackPolicy['header']);
+    let paginatorValue;
+    headerKeys.forEach((headerKey: string) => {
+      //add one to paginator
+      if (this.gridstackPolicy['header'][headerKey].fType == 20) {
+        if (this.gridstackPolicy['header'][headerKey].fValue != undefined) {
+          this.gridstackPolicy['header'][headerKey].fValue += 1;
+          paginatorValue = this.gridstackPolicy['header'][headerKey].fValue;
+        } else {
+          this.gridstackPolicy['header'][headerKey].fValue = 1;
+          paginatorValue = 1;
+        }
+        data[this.gridstackPolicy['header'][headerKey].key] = paginatorValue;
+      }
+    });
+    this.gridstackPolicy['body'][tableField._id]['1240']['fValue'] =
+      this.gridstackPolicy['body'][tableField._id]['1240']['fValue'].splice(
+        0,
+        this.resourcePerPage,
+      );
+    makeGridsterPolicy(
+      this.gridstackPolicy['header'],
+      this.fields,
+      this.fieldView,
+      data,
+      150, //pass deviceCount here
+      this.resourcePerPage, //pass items per page hardcode 50
+      this.activePage, //always first page is 1 while init
+      this.commonService,
+      'list',
+      {},
+    );
+    // this .m2mRows.push(newRo  w);
 
-    // setTimeout(() => {
-    //   this.tableCardLoading = false;
-    // });
+    setTimeout(() => {
+      this.tableCardLoading = false;
+    });
   }
   addRelationManyToMany(element: FieldInterface) {
     console.log('This is the element in tablecard', element, this.viewMap.view);
