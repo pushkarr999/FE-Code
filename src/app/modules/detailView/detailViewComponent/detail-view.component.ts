@@ -396,8 +396,6 @@ export class DetailViewComponent implements OnInit, OnDestroy {
           this.commonService.setResourceID(this.resourceId);
         } else if (params['magic'] != 'true') {
           const url = this.route.url.replace('detail', 'list');
-          console.log('THESE ARE THE PARAMS', params, url);
-
           this.route.navigateByUrl(url);
         }
 
@@ -3508,7 +3506,9 @@ export class DetailViewComponent implements OnInit, OnDestroy {
         lastCrumb.params.tabId != crumb.params.tabId ||
         (secondLastCrumb &&
           secondLastCrumb.url == 'graphical' &&
-          crumb.url == lastCrumb.url)
+          crumb.url == lastCrumb.url) ||
+        (crumb.url != lastCrumb.url &&
+          crumb.params.collectionId == lastCrumb.params.collectionId)
       ) {
         console.log('Detail component.ts common else inside if stasified');
         if (

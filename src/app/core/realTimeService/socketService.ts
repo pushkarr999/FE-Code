@@ -35,8 +35,11 @@ export class SocketService {
     if (this.nameSpaceConnected != nameSpace) {
       if (this.socket) this.socket.disconnect();
 
-      const socketUrl =
+      let socketUrl =
         window.location.protocol + '//' + window.location.hostname;
+      if (window.location.hostname == 'localhost') {
+        socketUrl = 'https://uatworkflow.eazyiot.in';
+      }
       this.socket = io(socketUrl, {
         transports: ['websocket'], // Only allow WebSocket transport
         upgrade: false, // Disable upgrading from polling to WebSocket

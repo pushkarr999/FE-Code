@@ -1884,7 +1884,7 @@ export class TableComponent implements OnChanges, AfterViewInit {
 
   callCta(column: FieldInterface, row: any, index: number, event?: Event) {
     if (event != undefined) event.stopPropagation();
-    if (!column.access_control || this.element.editMode) return;
+    if (!column.access_control) return;
     const magicModeEnabled = this.commonService.getMagicMode();
 
     if (!magicModeEnabled) {
@@ -2341,7 +2341,6 @@ export class TableComponent implements OnChanges, AfterViewInit {
     fieldViews: FieldInterface,
     action: string,
   ): void {
-    console.log('valOptions element', fields);
     const dialogRef = this.dialog.open(ValOptionsComponent, {
       height: '41.34rem',
       width: '20rem',

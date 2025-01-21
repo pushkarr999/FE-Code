@@ -1574,12 +1574,19 @@ export class ListViewComponent implements OnInit {
       //   crumb.url == lastCrumb.url)
       if (
         !this.breadcrumb.length ||
-        (lastCrumb && crumb && lastCrumb.params.tabId != crumb.params.tabId)
+        (lastCrumb &&
+          crumb &&
+          ((crumb.url != lastCrumb.url &&
+            lastCrumb.params.tabId == crumb.params.tabId) ||
+            lastCrumb.params.tabId != crumb.params.tabId))
       ) {
         if (
           (secondLastCrumb &&
             secondLastCrumb.url == 'graphical' &&
             crumb.url == lastCrumb.url) ||
+          (crumb.url != lastCrumb.url &&
+            lastCrumb.params.collectionId == crumb.params.collectionId &&
+            lastCrumb.params.tabId == crumb.params.tabId) ||
           (lastCrumb.params.collectionId != crumb.params.collectionId &&
             lastCrumb.params.tabId != crumb.params.tabId)
         ) {

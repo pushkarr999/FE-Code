@@ -2,7 +2,8 @@
   class="textareaContainer"
   [customStyle]="element"
   [ngClass]="{
-    invisibleField: magicModeEnabled && !inMagicModal && !element.isVisible,
+    invisibleFieldGradient:
+      magicModeEnabled && !inMagicModal && !element.isVisible,
   }"
 >
   <div
@@ -299,7 +300,7 @@
       top: parentComponent == 'table' ? '0px' : '2.813rem',
       'padding-top': parentComponent == 'table' ? '1px' : '0px',
     }"
-    (click)="element.canEdit ? openModal() : {}"
+    (click)="openModal()"
   ></mat-icon>
   <!-- [svgIcon]="element.fIcon" -->
 </div>

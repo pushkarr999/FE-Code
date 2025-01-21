@@ -12,6 +12,7 @@ import {
   SUCCESS,
   AFFECTED_ACTION,
   AFFECTED_FIELD_CHANGES,
+  KEYS_WITH_BINDING_ON_KEY,
 } from './constants/constants';
 import { FIELDVIEW_PROPERTIES, FIELD_PROPERTIES } from './constants/constants';
 import BreadcrumbInterface from './interfaces/breadcrumb.interface';
@@ -1271,6 +1272,7 @@ export const getKeysFromViewMap = (
   }
   if (!isNotPresent(viewMap['body'])) {
     let body: { [key: string]: viewMapHelperInterface } = viewMap['body'];
+
     getKeysFromObject(
       body,
       keys,
@@ -1710,8 +1712,12 @@ function parseComparison(tokens: string[]): Expression {
   const operator = convertOperator(op);
   const booleanOperator = tokens.findIndex((t) => t === 'and' || t === 'or');
   if (operator === 'in' || operator === 'nin') {
-    value =
-      '[' + tokens.slice(tokens.indexOf(operator) + 1, booleanOperator) + ']';
+    if (booleanOperator != -1) {
+      value =
+        '[' + tokens.slice(tokens.indexOf(operator) + 1, booleanOperator) + ']';
+    } else {
+      value = '[' + tokens.slice(tokens.indexOf(operator) + 1) + ']';
+    }
   }
   console.log('Convert operator in helper tokens:', tokens, field, op, value);
   return {
@@ -1745,8 +1751,6 @@ function convertOperator(op: string): Comparison {
 }
 
 function convertValue(value: any): any {
-  // console.log('Value of convertValue', value);
-
   if (value === "''" || value === '""') return '';
   if (value === 'true') return true;
   if (value === 'false') return false;
@@ -1779,8 +1783,17 @@ function simplifyExpression(expr: Expression): Expression {
 export function jsonToInfix(json: any) {
   function convertToEpoch(value: string) {
     const [day, month, year] = value.split('/').map(Number);
-    const newDate = new Date(year, month - 1, day);
-    return Math.floor(newDate.getTime() / 1000);
+    console.log('Day ', day, ' month ', month, ' year ', year);
+    if (day && month && year) {
+      const newDate = new Date(year, month - 1, day);
+      console.log(
+        'Convert to epoch jsonToInfix',
+        Math.floor(newDate.getTime() / 1000),
+      );
+      return Math.floor(newDate.getTime() / 1000);
+    } else {
+      return value;
+    }
   }
   function buildInfix(expression: any) {
     // console.log('buildInfix', expression);
@@ -1790,7 +1803,7 @@ export function jsonToInfix(json: any) {
       if (
         expression.value === '' ||
         (isNaN(expression.value) &&
-          (expression.type == 1 || expression.type == 2))
+          (expression.fType == 1 || expression.fType == 2))
       ) {
         //   if (expression.type === 1 || expression.type === 2) {
         //     expression.value = 0;
@@ -2554,8 +2567,16 @@ export function parseTypeSelectionAndM2MField(
       );
       switch (element.fType) {
         case REV_TYPE_ENUM['MANY2ONE']:
+          let keyOrId = 'key';
+          if (
+            element &&
+            element.key &&
+            KEYS_WITH_BINDING_ON_KEY.fields.includes(element.key)
+          ) {
+            keyOrId = '_id';
+          }
           return value[element.key as string] != undefined
-            ? value[element.key as string].key
+            ? value[element.key as string][keyOrId]
             : null;
         case REV_TYPE_ENUM['MANY2MANY']:
           // return ['00001392', '00001393'];

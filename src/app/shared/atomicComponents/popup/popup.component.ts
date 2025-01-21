@@ -413,12 +413,6 @@ export class PopupComponent implements OnInit, AfterViewInit {
   }
   ngAfterViewInit(): void {
     setTimeout(() => {
-      console.log(
-        'title of elementdata',
-        this.title,
-        this.elementData,
-        structuredClone(this.headerPolicy),
-      );
       const screenWidth = this.popupContainer?.nativeElement?.offsetWidth;
       const screenHeight =
         this.popupContainer?.nativeElement?.offsetHeight - 80;

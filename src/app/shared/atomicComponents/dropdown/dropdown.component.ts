@@ -395,6 +395,9 @@ export class DropdownComponent
           });
         }
       }
+      if (this.tableInput == undefined) {
+        this.element.fValue = this.tableInput;
+      }
     }
 
     if (changes['element']) {
@@ -557,9 +560,17 @@ export class DropdownComponent
           //   `and _id ne '${this.element.fValue['key']}'`;
 
           if (this.keyToMap == '_id')
-            this.apiInput.fields.listTable.query += ` and _id nin ['${this.element.fValue['_id'] ? this.element.fValue['_id'] : this.element.fValue['key']}'] `;
+            this.apiInput.fields.listTable.query += ` and _id nin ['${
+              this.element.fValue['_id']
+                ? this.element.fValue['_id']
+                : this.element.fValue['key']
+            }'] `;
           else if (this.keyToMap == 'key')
-            this.apiInput.fields.listTable.query += ` and key nin ['${this.element.fValue['_id'] ? this.element.fValue['_id'] : this.element.fValue['key']}'] `;
+            this.apiInput.fields.listTable.query += ` and key nin ['${
+              this.element.fValue['_id']
+                ? this.element.fValue['_id']
+                : this.element.fValue['key']
+            }'] `;
           // this.apiInput.fields.listTable.query += ` and _id nin ['${this.element.fValue['key']}'] `;
         } else if (
           Array.isArray(this.element.fValue) &&

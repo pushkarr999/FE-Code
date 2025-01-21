@@ -155,75 +155,75 @@
         (selectEmitter)="setProperty($event.value, defaultViewDropdown1240.key)"
       ></app-magic-dropdown>
       <app-magic-dropdown
-        *ngIf="element.fType == 3"
+        *ngIf="element.fType == 3 && !isSubView"
         [element]="stringDropdown1240"
         (selectEmitter)="setProperty($event.value, stringDropdown1240.key)"
       ></app-magic-dropdown>
       <app-magic-dropdown
-        *ngIf="element.fType == 4"
+        *ngIf="element.fType == 4 && !isSubView"
         [element]="selectionDropdown1240"
         (selectEmitter)="setProperty($event.value, selectionDropdown1240.key)"
       ></app-magic-dropdown>
       <app-magic-dropdown
-        *ngIf="element.fType == 1 || element.fType == 2"
+        *ngIf="(element.fType == 1 || element.fType == 2) && !isSubView"
         [element]="intFloatDropdown1240"
         (selectEmitter)="setProperty($event.value, intFloatDropdown1240.key)"
       ></app-magic-dropdown>
       <app-magic-dropdown
-        *ngIf="element.fType == 0"
+        *ngIf="element.fType == 0 && !isSubView"
         [element]="booleanDropdown1240"
         (selectEmitter)="setProperty($event.value, booleanDropdown1240.key)"
       ></app-magic-dropdown>
       <app-magic-dropdown
         *ngIf="element.fType == 5"
-        [element]="dateTimeDropdown1240"
+        [element]="dateTimeDropdown1240 && !isSubView"
         (selectEmitter)="setProperty($event.value, dateTimeDropdown1240.key)"
       ></app-magic-dropdown>
       <app-magic-dropdown
-        *ngIf="element.fType == 7"
+        *ngIf="element.fType == 7 && !isSubView"
         [element]="manyToOneDropdown1240"
         (selectEmitter)="setProperty($event.value, manyToOneDropdown1240.key)"
       ></app-magic-dropdown>
       <app-magic-dropdown
-        *ngIf="element.fType == 6 || element.fType == 8"
+        *ngIf="(element.fType == 6 || element.fType == 8) && !isSubView"
         [element]="manyToManyDropdown1240"
         (selectEmitter)="setProperty($event.value, manyToManyDropdown1240.key)"
       ></app-magic-dropdown>
       <app-magic-dropdown
-        *ngIf="element.fType == 9"
+        *ngIf="element.fType == 9 && !isSubView"
         [element]="relatedDropdown1240"
         (selectEmitter)="setProperty($event.value, relatedDropdown1240.key)"
       ></app-magic-dropdown>
       <app-magic-dropdown
-        *ngIf="element.fType == 16"
+        *ngIf="element.fType == 16 && !isSubView"
         [element]="multiSelectionDropdown1240"
         (selectEmitter)="
           setProperty($event.value, multiSelectionDropdown1240.key)
         "
       ></app-magic-dropdown>
       <app-magic-dropdown
-        *ngIf="element.fType == 17"
+        *ngIf="element.fType == 17 && !isSubView"
         [element]="multiSelectionDropdown1240"
         (selectEmitter)="
           setProperty($event.value, multiSelectionDropdown1240.key)
         "
       ></app-magic-dropdown>
       <app-magic-dropdown
-        *ngIf="element.fType == 18"
+        *ngIf="element.fType == 18 && !isSubView"
         [element]="multiSelectionDropdown1240"
         (selectEmitter)="
           setProperty($event.value, multiSelectionDropdown1240.key)
         "
       ></app-magic-dropdown>
       <app-magic-dropdown
-        *ngIf="isColumn && isColumn != undefined"
+        *ngIf="isColumn && isColumn != undefined && isSubView"
         [element]="editVisualizationDropdown"
         (selectEmitter)="
           setProperty($event.value, editVisualizationDropdown.key)
         "
       ></app-magic-dropdown>
       <app-magic-dropdown
-        *ngIf="isColumn && isColumn != undefined"
+        *ngIf="isColumn && isColumn != undefined && isSubView"
         [element]="readVisualizationDropdown"
         (selectEmitter)="
           setProperty($event.value, readVisualizationDropdown.key)

@@ -160,10 +160,15 @@ export class RoleTableComponent implements OnInit {
         },
       );
     } else if (this.updatedArray.length == 0) {
-      this.snackbar.openFromComponent(
-        ToasterComponent,
-        showAPIStatus([], 'No changes to update'),
-      );
+      this.snackbar.openFromComponent(ToasterComponent, {
+        duration: 2000,
+        horizontalPosition: 'start',
+        verticalPosition: 'bottom',
+        data: {
+          isInfo: true,
+          title: 'No changes to save',
+        },
+      });
       this.isButtonLoading = false;
     }
   }

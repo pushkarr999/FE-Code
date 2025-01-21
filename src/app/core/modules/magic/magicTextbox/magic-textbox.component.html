@@ -2,11 +2,15 @@
   <label
     class="magicTexboxLabel"
     *ngIf="element.name && element.name.length > 0 && element.visibility != 3"
-    [ngClass]="{ 'disabled-label': !element.canEdit }"
+    [ngClass]="{
+      'disabled-label': !element.canEdit,
+      magicTexboxLabelExpr: isExpr,
+    }"
     >{{ element.name
     }}<span
       *ngIf="element.name && element.name.length > 0"
       class="magicTexboxLabel"
+      [ngClass]="{ magicTexboxLabelExpr: isExpr }"
       >:</span
     ></label
   >
@@ -16,8 +20,11 @@
       disabled: !element.canEdit,
       shortHeight: smallTextbox,
       error: error,
+      textBoxExpr: isExpr,
+      textBox: !isExpr,
+      exprColor: isExpr,
     }"
-    class="textBox small"
+    class="small"
     appearance="outline"
   >
     <mat-icon

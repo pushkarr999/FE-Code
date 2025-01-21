@@ -1,3 +1,4 @@
+import { Location } from '@angular/common';
 import {
   Component,
   Input,
@@ -1748,11 +1749,17 @@ export class MagicAccordionsComponent implements OnInit, OnChanges {
       scroll: true,
     },
   };
+  isSubView = false;
 
   constructor(
     private commonService: CommonService,
-    private router: Router,
-  ) {}
+    public router: Router,
+    public location: Location,
+  ) {
+    this.isSubView =
+      this.router.url.includes('list?') &&
+      this.location.path().includes('detail?');
+  }
 
   ngOnInit(): void {
     if (this.element) {

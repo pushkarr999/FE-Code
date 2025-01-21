@@ -19,7 +19,7 @@ export class MagicSeeMoreComponent {
   displayedColumns = ['check'];
   activepage: number = 1;
   searchText: string = '';
-  itemsPerpage: number = 5;
+  itemsPerpage: number = 20;
   collectionTitle!: string;
   isLoading: boolean = false;
   singleSelected: boolean = false;
@@ -205,27 +205,44 @@ export class MagicSeeMoreComponent {
         this.filterElement['fValue'] = this.searchText;
         //resetting active page
         if (
-          this.data.element.key === 'exproperator' ||
-          this.data.element.key === 'sortBy' ||
-          this.data.element.key === 'fType'
+          [
+            'exproperator',
+            'sortBy',
+            'fType',
+            'vType',
+            '1240.valRepresentation',
+            '1240.readRepresentation',
+            '1240.editRepresentation',
+            'flow',
+          ].includes(this.data.element.key)
         ) {
-          this.dataSource = this.tempDataSource.slice(
-            this.itemsPerpage * (this.activepage - 1),
-            this.itemsPerpage * this.activepage,
+          console.log('Getting search on frontend');
+          // this.dataSource = this.tempDataSource.slice(
+          //   this.itemsPerpage * (this.activepage - 1),
+          //   this.itemsPerpage * this.activepage,
+          // );
+          this.dataSource = this.tempDataSource.filter((tempDS: any) =>
+            new RegExp(this.searchText, 'i').test(tempDS.label),
           );
           this.page_element = {
             ...this.page_element,
             pageNumber: this.activepage,
+            fValue: this.dataSource.length,
           };
+          this.activepage = 1;
+
+          if (this.dataSource.length > this.itemsPerpage) {
+            this.dataSource = this.dataSource.slice(
+              this.itemsPerpage * (this.activepage - 1),
+              this.itemsPerpage * this.activepage,
+            );
+          }
         } else {
           this.callFunctions();
+          this.activepage = 1;
         }
-        // this.dataSource = this.tempDataSource.filter((tempDS:any) =>
-        //   new RegExp(this.searchText, "i").test(tempDS.label)
-        // )
         // console.log("Data source on search ", this.dataSource)
         // this.dataSource = [];
-        this.activepage = 1;
         // this.getTableData();
       });
 
@@ -235,14 +252,35 @@ export class MagicSeeMoreComponent {
         // this.dataSource = [];
         this.activepage = pdata.page;
         if (
-          this.data.element.key === 'exproperator' ||
-          this.data.element.key === 'sortBy' ||
-          this.data.element.key === 'fType'
+          [
+            'exproperator',
+            'sortBy',
+            'fType',
+            'vType',
+            '1240.valRepresentation',
+            '1240.readRepresentation',
+            '1240.editRepresentation',
+            'flow',
+          ].includes(this.data.element.key)
         ) {
-          this.dataSource = this.tempDataSource.slice(
-            this.itemsPerpage * (this.activepage - 1),
-            this.itemsPerpage * this.activepage,
-          );
+          if (this.searchText) {
+            this.dataSource = this.tempDataSource
+              .filter((tDs: any) =>
+                this.dataSource.find((ds: any) => ds.key !== tDs.key),
+              )
+              .filter((tempDS: any) =>
+                new RegExp(this.searchText, 'i').test(tempDS.label),
+              )
+              .slice(
+                this.itemsPerpage * (this.activepage - 1),
+                this.itemsPerpage * this.activepage,
+              );
+          } else {
+            this.dataSource = this.tempDataSource.slice(
+              this.itemsPerpage * (this.activepage - 1),
+              this.itemsPerpage * this.activepage,
+            );
+          }
           this.page_element = {
             ...this.page_element,
             pageNumber: this.activepage,
@@ -349,39 +387,49 @@ export class MagicSeeMoreComponent {
         // let mergeValOptions = result.result.data.listTable.map((lT: any) => ({...lT, key: lT._id, label: lT.name}))
         // // let valOptionsSet = new Set(mergeValOptions.map((s) => s.key))
         // this.dataSource = mergeValOptions.filter((mergeValOp: any, index: any, self: any) => index === self.findIndex((s: any) => s.key === mergeValOp.key))
-        let mergeValOptions = [
-          ...this.data.valueOptions,
-          ...result.result.data.listTable.map((lT: any) => ({
-            ...lT,
-            key: lT._id,
-            label: lT.name,
-          })),
-        ];
+        if (result.result.data.listTable) {
+          let mergeValOptions = [
+            ...this.data.valueOptions,
+            ...result.result.data.listTable.map((lT: any) => ({
+              ...lT,
+              key: lT._id,
+              label: lT.name,
+            })),
+          ];
 
-        for (let valOp of this.data.valueOptions) {
-          const getIndex = mergeValOptions.findIndex(
-            (mvalOp) => mvalOp.key === valOp.key,
-          );
-          if (getIndex != -1) {
-            mergeValOptions.splice(getIndex, 1);
+          for (let valOp of this.data.valueOptions) {
+            const getIndex = mergeValOptions.findIndex(
+              (mvalOp) => mvalOp.key === valOp.key,
+            );
+            if (getIndex != -1) {
+              mergeValOptions.splice(getIndex, 1);
+            }
           }
+
+          // for(let sI of this.selectedItems){
+          //   const getSelectedItem = mergeValOptions.findIndex((mergeValOp) => mergeValOp.key === sI.key)
+          //   if(getSelectedItem === -1){
+          //     mergeValOptions.push(sI)
+          //   }
+
+          // }
+
+          this.dataSource = mergeValOptions.map(this.checkElement.bind(this));
+          this.page_element = {
+            fValue: result.result.data.paginator,
+            itemPerPage: this.itemsPerpage,
+            pageNumber: this.activepage,
+            page_type: 'modal',
+          };
+        } else {
+          this.dataSource = [];
+          this.page_element = {
+            fValue: 0,
+            itemPerPage: this.itemsPerpage,
+            pageNumber: this.activepage,
+            page_type: 'modal',
+          };
         }
-
-        // for(let sI of this.selectedItems){
-        //   const getSelectedItem = mergeValOptions.findIndex((mergeValOp) => mergeValOp.key === sI.key)
-        //   if(getSelectedItem === -1){
-        //     mergeValOptions.push(sI)
-        //   }
-
-        // }
-
-        this.dataSource = mergeValOptions.map(this.checkElement.bind(this));
-        this.page_element = {
-          fValue: result.result.data.paginator,
-          itemPerPage: this.itemsPerpage,
-          pageNumber: this.activepage,
-          page_type: 'modal',
-        };
         // this.element.valueOptions = result.result.data.listTable.map((lT: any) => ({...lT, key: lT._id, label: lT.name}))
         // for(let i = 0; i < 30; i++){
         //   if(i % 2 == 0){
@@ -445,7 +493,9 @@ export class MagicSeeMoreComponent {
         }
         this.dataSource = options.map(this.checkElement.bind(this));
         this.page_element = {
-          fValue: result.result.data.paginator,
+          fValue: result.result.data.paginator
+            ? result.result.data.paginator
+            : 0,
           itemPerPage: this.itemsPerpage,
           pageNumber: this.activepage,
           page_type: 'modal',
@@ -499,33 +549,42 @@ export class MagicSeeMoreComponent {
     this.backendService.readv4(data).subscribe(
       (result: any) => {
         console.log('!! response from read', result);
+        if (result.result.data.listTable) {
+          let mergeValOptions = [
+            ...this.data.valueOptions,
+            ...result.result.data.listTable.map((lT: any) => ({
+              ...lT,
+              key: lT._id,
+              label: lT.name,
+            })),
+          ];
 
-        let mergeValOptions = [
-          ...this.data.valueOptions,
-          ...result.result.data.listTable.map((lT: any) => ({
-            ...lT,
-            key: lT._id,
-            label: lT.name,
-          })),
-        ];
-
-        for (let valOp of this.data.valueOptions) {
-          const getIndex = mergeValOptions.findIndex(
-            (mvalOp) => mvalOp.key === valOp.key,
-          );
-          if (getIndex != -1) {
-            mergeValOptions.splice(getIndex, 1);
+          for (let valOp of this.data.valueOptions) {
+            const getIndex = mergeValOptions.findIndex(
+              (mvalOp) => mvalOp.key === valOp.key,
+            );
+            if (getIndex != -1) {
+              mergeValOptions.splice(getIndex, 1);
+            }
           }
+
+          this.dataSource = mergeValOptions.map(this.checkElement.bind(this));
+
+          this.page_element = {
+            fValue: result.result.data.paginator,
+            itemPerPage: this.itemsPerpage,
+            pageNumber: this.activepage,
+            page_type: 'modal',
+          };
+        } else {
+          this.dataSource = [];
+          this.page_element = {
+            fValue: 0,
+            itemPerPage: this.itemsPerpage,
+            pageNumber: this.activepage,
+            page_type: 'modal',
+          };
         }
-
-        this.dataSource = mergeValOptions.map(this.checkElement.bind(this));
-
-        this.page_element = {
-          fValue: result.result.data.paginator,
-          itemPerPage: this.itemsPerpage,
-          pageNumber: this.activepage,
-          page_type: 'modal',
-        };
 
         this.isLoading = false;
         // const viewMapId=this.commonService.getViewDetails().viewMapId
@@ -710,6 +769,10 @@ export class MagicSeeMoreComponent {
   getFields() {
     this.isLoading = true;
     const userCredentials = this.commonService.getUserCredentials();
+    const dbConfigExpr =
+      this.data && this.data.element && this.data.element['relation.expr']
+        ? this.data.element['relation.expr']
+        : `dbConfig.source eq '${this.collection}'`;
     const data: any = {
       orgs_id: userCredentials.orgId,
       // departments_id: '00000001',
@@ -725,9 +788,7 @@ export class MagicSeeMoreComponent {
           'dbConfig.source': 1,
           'relation.source': 1,
           'relation.queryKey': 1,
-          query: `dbConfig.source eq ${
-            `'` + this.collection + `'`
-          } and state eq 0 and fType in [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]`,
+          query: `${dbConfigExpr} and state eq 0 and fType in [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]`,
           limit: `listTable limit ${this.itemsPerpage}`,
           skip: `listTable skip ${(this.activepage - 1) * this.itemsPerpage}`,
 
@@ -753,30 +814,40 @@ export class MagicSeeMoreComponent {
     this.isLoading = true;
     this.backendService.readv4(data).subscribe(
       (result: any) => {
-        let mergeValOptions = [
-          ...this.data.valueOptions,
-          ...result.result.data.listTable.map((lT: any) => ({
-            ...lT,
-            label: lT.name,
-          })),
-        ];
+        if (result.result.data.listTable) {
+          let mergeValOptions = [
+            ...this.data.valueOptions,
+            ...result.result.data.listTable.map((lT: any) => ({
+              ...lT,
+              label: lT.name,
+            })),
+          ];
 
-        for (let valOp of this.data.valueOptions) {
-          const getIndex = mergeValOptions.findIndex(
-            (mvalOp) => mvalOp.key === valOp.key,
-          );
-          if (getIndex != -1) {
-            mergeValOptions.splice(getIndex, 1);
+          for (let valOp of this.data.valueOptions) {
+            const getIndex = mergeValOptions.findIndex(
+              (mvalOp) => mvalOp.key === valOp.key,
+            );
+            if (getIndex != -1) {
+              mergeValOptions.splice(getIndex, 1);
+            }
           }
-        }
 
-        this.dataSource = mergeValOptions.map(this.checkElement.bind(this));
-        this.page_element = {
-          fValue: result.result.data.paginator,
-          itemPerPage: this.itemsPerpage,
-          pageNumber: this.activepage,
-          page_type: 'modal',
-        };
+          this.dataSource = mergeValOptions.map(this.checkElement.bind(this));
+          this.page_element = {
+            fValue: result.result.data.paginator,
+            itemPerPage: this.itemsPerpage,
+            pageNumber: this.activepage,
+            page_type: 'modal',
+          };
+        } else {
+          this.dataSource = [];
+          this.page_element = {
+            fValue: 0,
+            itemPerPage: this.itemsPerpage,
+            pageNumber: this.activepage,
+            page_type: 'modal',
+          };
+        }
         this.isLoading = false;
         // this.expression = this.expression.replaceAll(/\s/g, '');
         // this.expression = this.isMagicMode
@@ -808,11 +879,11 @@ export class MagicSeeMoreComponent {
           name: 1,
           limit: `listTable limit ${this.itemsPerpage}`,
           skip: `listTable skip ${(this.activepage - 1) * this.itemsPerpage}`,
-          [(this.data.element as any)['relation.queryKey']._id]: 1,
+          [(this.data.element as any)['relation.queryKey'].key]: 1,
         },
         paginator: { _id: 1 },
       },
-      collection: (this.data.element as any)['relation.source']._id,
+      collection: (this.data.element as any)['relation.source'].key,
     };
     let query = `state eq 0`;
     apiInput.fields.listTable['query'] = query;
@@ -829,7 +900,7 @@ export class MagicSeeMoreComponent {
           const listTableUpdated = result.result.data.listTable.map(
             (lT: any) => {
               if (
-                (this.data.element as any)['relation.queryKey']._id == '_id'
+                (this.data.element as any)['relation.queryKey'].key == '_id'
               ) {
                 lT = { ...lT, key: lT._id };
               }
@@ -853,6 +924,14 @@ export class MagicSeeMoreComponent {
           this.dataSource = mergeValOptions.map(this.checkElement.bind(this));
           this.page_element = {
             fValue: result.result.data.paginator,
+            itemPerPage: this.itemsPerpage,
+            pageNumber: this.activepage,
+            page_type: 'modal',
+          };
+        } else {
+          this.dataSource = [];
+          this.page_element = {
+            fValue: 0,
             itemPerPage: this.itemsPerpage,
             pageNumber: this.activepage,
             page_type: 'modal',
