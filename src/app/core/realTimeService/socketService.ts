@@ -34,7 +34,10 @@ export class SocketService {
     // console.log('$Socket CONNECTING  ', nameSpace, roomId);
     if (this.nameSpaceConnected != nameSpace) {
       if (this.socket) this.socket.disconnect();
-      this.socket = io(CONFIG.SOCKET_URL, {
+      
+      const socketUrl =
+        window.location.protocol + '//' + window.location.hostname;
+      this.socket = io(socketUrl, {
         transports: ['websocket'], // Only allow WebSocket transport
         upgrade: false, // Disable upgrading from polling to WebSocket
       });
