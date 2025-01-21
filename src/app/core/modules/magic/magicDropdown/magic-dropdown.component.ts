@@ -127,7 +127,8 @@ export class MagicDropdownComponent implements OnChanges {
         this.elementFValue = [this.elementFValue];
       }
     } else {
-      this.element['isMultiSelect'] = false;
+      if (this.element['isMultiSelect'] == undefined)
+        this.element['isMultiSelect'] = false;
       if (Array.isArray(this.elementFValue)) {
         this.elementFValue = this.elementFValue[0];
       }
@@ -156,12 +157,6 @@ export class MagicDropdownComponent implements OnChanges {
       if (valueChangeOption != undefined) {
         this.element.valueOptions?.push(valueChangeOption);
       }
-      console.log(
-        'Element valueOptions before updating in selection change $$$$$$ ',
-        structuredClone(this.element.valueOptions),
-        ' valueChangeOption ',
-        valueChangeOption,
-      );
       this.updatedValueOption();
       this.selectEmitter.emit(event);
       this.changeValueOptions.emit(this.updatedValueOptions);
@@ -547,14 +542,6 @@ export class MagicDropdownComponent implements OnChanges {
     if (this.element && this.element.valueOptions) {
       const fValue = this.element.fValue;
       let maxItem = 6;
-      console.log(
-        'Magic dropdown updatedValueOptions currentcount ',
-        this.currentCount,
-        ' maxItem ',
-        maxItem,
-        ' element ValueOptions ',
-        this.element.valueOptions.length,
-      );
       if (
         this.element.valueOptions?.length > maxItem ||
         this.currentCount > maxItem
@@ -684,12 +671,6 @@ export class MagicDropdownComponent implements OnChanges {
             }
           }
         });
-        console.log(
-          'Magic dropdown newValOptions ',
-          newValOptions,
-          ' element ',
-          this.element,
-        );
         // if(newValOptions.length === 1 && Object.keys(newValOptions[0]).length === 0){
         //   newValOptions = []
         // }

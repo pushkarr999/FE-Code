@@ -34,7 +34,7 @@ export class SocketService {
     // console.log('$Socket CONNECTING  ', nameSpace, roomId);
     if (this.nameSpaceConnected != nameSpace) {
       if (this.socket) this.socket.disconnect();
-      
+
       const socketUrl =
         window.location.protocol + '//' + window.location.hostname;
       this.socket = io(socketUrl, {
@@ -169,7 +169,7 @@ export class SocketService {
   }
   leaveRoom = (roomId: string, socket: Socket) => {
     // console.log('$socket, leave room', roomId, socket);
-    if(socket){
+    if (socket) {
       socket.emit('leaveRoom', roomId);
       socket.off('commonServiceEmitter');
     }

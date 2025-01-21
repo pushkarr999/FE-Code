@@ -73,6 +73,9 @@ export class DetailViewComponent implements OnInit, OnDestroy {
     sfg_type: 'list', // 'list' 'group'
   };
 
+
+  reportHtml!:string;
+
   viewMap!: ViewMapInterface;
   viewMapId: string = '';
   genericViewMap!: ViewMapInterface;
@@ -287,7 +290,7 @@ export class DetailViewComponent implements OnInit, OnDestroy {
             }
             let tabChilds = viewMap.view.body[data.tabContainerId].childs;
             if (tabChilds) {
-              let tabViewMap = tabChilds[data.tabKey].childs;
+              let tabViewMap = tabChilds[data.tabKey]?.childs;
 
               //canvas wont work directly, table also might not
               if (tabViewMap) {
@@ -377,7 +380,6 @@ export class DetailViewComponent implements OnInit, OnDestroy {
     // this.resourceId = this.route.url.split('/').at(-1) as string;
     this.activatedRouteSubscription = this.activatedRoute.queryParams.subscribe(
       (params) => {
-        
         this.commonService.resetGlobalFormValue();
         clearTimeout(this.timeOutId);
         if (params['resourceType'] != undefined) {
@@ -388,18 +390,17 @@ export class DetailViewComponent implements OnInit, OnDestroy {
             this.socketService.leaveRoom(
               this.collection + this.resourceId,
               this.socketConnected,
-              );
-            }
-            this.resourceId = params['resourceId'];
-            
-            this.commonService.setResourceID(this.resourceId);
-          } else if (params['magic'] != 'true') {
-            const url = this.route.url.replace('detail', 'list');
-            console.log("THESE ARE THE PARAMS",params, url);
-
-            this.route.navigateByUrl(url);
-            
+            );
           }
+          this.resourceId = params['resourceId'];
+
+          this.commonService.setResourceID(this.resourceId);
+        } else if (params['magic'] != 'true') {
+          const url = this.route.url.replace('detail', 'list');
+          console.log('THESE ARE THE PARAMS', params, url);
+
+          this.route.navigateByUrl(url);
+        }
 
         if (params['collection'] != undefined) {
           this.collection = params['collection'];
@@ -436,7 +437,11 @@ export class DetailViewComponent implements OnInit, OnDestroy {
           this.commonService.setNavigationKey(params['key']);
         }
 
-        if (this.resourceId != undefined) {
+        if (
+          this.resourceId != undefined &&
+          this.resourceId != 'addResource' &&
+          this.resourceId != 'addRecord'
+        ) {
           //only call if viewMap was blank
           this.getViewMap();
         }
@@ -1333,6 +1338,12 @@ export class DetailViewComponent implements OnInit, OnDestroy {
     if (this.viewMapRecordSubscription) {
       this.viewMapRecordSubscription.unsubscribe();
     }
+
+    this.commonService.setSelectedElementKey({
+      key: '',
+      grid: '',
+      gridKey: '',
+    });
     clearTimeout(this.timeOutId);
   }
 
@@ -1362,6 +1373,12 @@ export class DetailViewComponent implements OnInit, OnDestroy {
             break;
           case 'navigateToDeviceDetailPage':
             this.navigateToDeviceDetailPage(element);
+            break;
+          case 'runTest':
+            this.runTest(element);
+            break;
+          case 'showReport':
+            this.showReport(element);
             break;
         }
       }
@@ -1444,7 +1461,7 @@ export class DetailViewComponent implements OnInit, OnDestroy {
     }
 
     //this loader should only be there in user mode
-    if (!this.isMagicModeEnabled) {
+    if (isGeneric != false && getViewMapFromToggle != true) {
       this.isLoading = true;
       this.isBodyLoading = true;
       this.gridInits = 0;
@@ -1782,24 +1799,11 @@ export class DetailViewComponent implements OnInit, OnDestroy {
           // result.result.fieldView.forEach((fieldViewObject: any) => {
           //   if (
           //     fieldViewObject.view['1240'].valRepresentation ==
-          //       REV_VAL_REPRESENTATION['TABS'] ||
-          //     fieldViewObject.view.valRepresentation ==
-          //       REV_VAL_REPRESENTATION['TABS']
+          //     REV_VAL_REPRESENTATION['CONTAINER']
           //   ) {
-          //     let fieldViewId = fieldViewObject._id;
-          //     let fieldId = fieldViewObject.fields_id;
-          //     fieldData.forEach((field: any) => {
-          //       if (field._id == fieldId && field.fType == 101) {
-          //         console.log(
-          //           'This is the loader field',
-          //           field,
-          //           fieldViewObject
-          //         );
-          //         this.numberOfGridsForLoaderInit += 1;
-          //       }
-          //     });
           //     //this add is for common container
-          //     if (!isGeneric) this.numberOfGridsForLoaderInit += 1;
+          //     this.numberOfGridsForLoaderInit += 1;
+          //     console.log('THIS IS THE FIELDVIEW bla bla', fieldViewObject);
           //   }
           // });
 
@@ -3522,4 +3526,102 @@ export class DetailViewComponent implements OnInit, OnDestroy {
     }
     this.commonService.setBreadcrumb(this.breadcrumb, popped);
   }
+
+
+  
+
+
+
+
+
+    runTest = async (element: FieldInterface) => {    
+      let result:any;
+      // element.name = 'Loading...'
+      // const testName = 'MMListDragDrop';
+      // const subTestName = 'type 1 Integer field at random column';
+
+
+      const formValue = this.commonService.getGlobalFormValue()
+  
+      const testName = formValue.oldValue.commonForm1.name
+      const subTestName = formValue.newValue.commonForm1.subtestnametwo ? formValue.newValue.commonForm1.subtestnametwo : formValue.oldValue.commonForm1.subtestnametwo;
+  
+      console.log('runTest for:',testName,subTestName,formValue);
+
+      this.snackBar.openFromComponent(ToasterComponent, {
+        duration: 30000,
+        horizontalPosition: 'start',
+        verticalPosition: 'bottom',
+        data: {
+          isSuccess: true,
+          title: `Loading...`,
+          message:`${testName}: ${subTestName}`
+        },
+      });
+  
+      try {
+          const response = await fetch('http://192.168.0.55:3001/api/runPlaywrightTests', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({ testName, subTestName }),
+          });
+  
+          if (response.ok) {
+
+            // Parse the JSON response
+            const responseData = await response.json();
+            this.reportHtml  = responseData.report
+            result = responseData.result
+            console.log('Test started successfully',response,this.reportHtml);
+            
+            this.snackBar.openFromComponent(ToasterComponent, {
+              duration: 5000,
+              horizontalPosition: 'start',
+              verticalPosition: 'bottom',
+              data: {
+                isSuccess: result.includes('passed'),
+                isError:result.includes('failed'),
+                title: `${result}`,
+                message:(subTestName && subTestName.length > 0 && subTestName != 'none') ?`${testName}: ${subTestName}`:`${testName}`
+              },
+            });
+
+          } else {
+              const error = await response.json();
+              console.error('Error:', error);
+              alert('Test failed: ' + error.details || 'Unknown error');
+          }
+      } catch (err) {
+          console.error('Request failed:', err);
+      }
+      // element.name = result
+  };
+
+
+
+
+  showReport(element: FieldInterface){
+    if(this.reportHtml){
+      // Create a Blob URL for the HTML content
+      const blob = new Blob([this.reportHtml], { type: 'text/html' });
+      const url = URL.createObjectURL(blob);
+  
+      // Open the report in a new tab
+      window.open(url, '_blank');
+    }
+    else{
+      // alert('No report available, Run a test first.');
+      this.snackBar.openFromComponent(ToasterComponent, {
+        duration: 5000,
+        horizontalPosition: 'start',
+        verticalPosition: 'bottom',
+        data: {
+          isError:true,
+          title: `No report available`,
+          message:`Run a test first.`
+        },
+      });
+    }
+  }
+
 }

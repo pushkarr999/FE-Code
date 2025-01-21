@@ -236,7 +236,7 @@ export class FormBuilderComponent implements OnInit, OnChanges {
   componentInit = true;
   createdField: any;
   createdFieldView: any;
-
+  formType: any;
   isNumeric(str: string) {
     // Regular expression to check if the string contains only digits
     const regex = /^[+-]?\d+$/;
@@ -269,6 +269,7 @@ export class FormBuilderComponent implements OnInit, OnChanges {
   private debounceTimeout: any;
 
   ngOnInit(): void {
+    this.formType = this.element.formType;
     this.resourceId = this.commonService.getResourceID();
     this.disabled = this.resourceId == 'addRecord' ? true : false;
 
@@ -519,11 +520,6 @@ export class FormBuilderComponent implements OnInit, OnChanges {
         }),
       )
       .subscribe((elementKey: GridTypeInterface) => {
-
-        setTimeout(() => {
-          console.log("WAAKKKKKEEE UPPPP",this.commonService.getSelectedElementKey());
-        }, 2000);
-        
         const preSelectedElement = this.commonService.getSelectedElementKey();
         if (
           this.magicModeEnabled &&
@@ -919,6 +915,24 @@ export class FormBuilderComponent implements OnInit, OnChanges {
 
   private initializeGridStack(): void {
     if (this.element.key !== undefined) {
+      //if an element is already selected then draw a border around it
+      const selectedElement = this.commonService.getSelectedElementKey();
+      if (this.gridKey == selectedElement.gridKey) {
+        this.commonService.handleSelect({
+          field: this.gridsterPolicy[selectedElement.key],
+          action: 'edit',
+        });
+
+        this.commonService.setSelectedElementKey(selectedElement);
+
+        const element = document.getElementById(
+          selectedElement.key + this.gridKey + 'form',
+        );
+        // this.commonService.setMagicModeLoaderListener(true);
+        if (element !== undefined)
+          this.renderer.setStyle(element, 'border', '1px solid #30D5C8');
+      }
+
       let element = document.getElementById(this.element.key);
       let totalHeight = 0;
 
@@ -1675,11 +1689,11 @@ export class FormBuilderComponent implements OnInit, OnChanges {
     //removing turquoise borders
     let formElement = document.getElementById(this.element.key + 'form');
     this.renderer.removeStyle(formElement, 'border');
-    console.log("valoptions element",this.selectedElement, fields); 
+    console.log('valoptions element', this.selectedElement, fields);
     const dialogRef = this.dialog.open(ValOptionsComponent, {
       height: '41.34rem',
       width: '20rem',
-      data: { action, valueType: fields.valueType, title:fields?.name },
+      data: { action, valueType: fields.valueType, title: fields?.name },
     });
 
     dialogRef.afterClosed().subscribe((result) => {
@@ -2198,7 +2212,7 @@ export class FormBuilderComponent implements OnInit, OnChanges {
           floatingWindow['fieldviews_id'] = fieldView._id;
           // window.dispatchEvent(new Event('resize'));
 
-          this.commonService.setSelectedElement({
+          this.commonService.setSelectedElementKey({
             key: id,
             grid: GRID_TYPES[1],
             gridKey: this.gridKey,

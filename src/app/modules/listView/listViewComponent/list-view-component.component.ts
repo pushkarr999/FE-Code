@@ -259,7 +259,7 @@ export class ListViewComponent implements OnInit {
         if (params['magic'] != undefined) {
           this.isMagicModeEnabled = params['magic'];
         }
-      }
+      },
     );
     // this.resourceId = this.route.url.split('/').at(-1) as string;
 
@@ -465,8 +465,8 @@ export class ListViewComponent implements OnInit {
           this.isMagicModeEnabled = element['isMagicEnabled'];
         //If groupby is applied and user navigates to magic mode then open normal list view
         // if (this.sfgData.sfg_type === 'group') {
-          this.commonService.setTableDataLoader(true);
-          this.getViewMap(true);
+        this.commonService.setTableDataLoader(true);
+        this.getViewMap(true);
         // }
       });
 
@@ -575,6 +575,12 @@ export class ListViewComponent implements OnInit {
 
   ngOnDestroy() {
     console.log('$list view Destroyed');
+    this.commonService.setSelectedElementKey({
+      key: '',
+      grid: '',
+      gridKey: '',
+    });
+
     this.updateDataInPolicySubscription &&
       this.updateDataInPolicySubscription.unsubscribe();
     this.commonService.setChipsForFilter([]);

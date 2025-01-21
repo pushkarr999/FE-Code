@@ -239,6 +239,31 @@ export class TableComponent implements OnChanges, AfterViewInit {
     );
     let emptySpace = document.getElementById('emptyTableSpace');
 
+    //if an element is already selected then draw a border around it
+    const selectedElement = this.commonService.getSelectedElementKey();
+    console.log('THIS IS THE SELECTED ELEMENT', selectedElement);
+
+    if (this.gridKey == selectedElement.gridKey) {
+      this.commonService.handleSelect({
+        field: this.columns[selectedElement.key],
+        action: 'edit',
+        gridType: selectedElement.grid,
+      });
+
+      // this.commonService.setMagicModeLoaderListener(true);
+      this.itemSelected = true;
+
+      this.commonService.setSelectedElementKey(selectedElement);
+
+      const element = document.getElementById(
+        selectedElement.key + this.gridKey + 'column',
+      );
+
+      if (element !== undefined) {
+        this.renderer.setStyle(element, 'border', '1px solid #30D5C8');
+      }
+    }
+
     if (element) {
       if (this.grid) {
         this.grid.destroy(false); // Destroy the existing GridStack instance to reinitialize
@@ -1859,7 +1884,7 @@ export class TableComponent implements OnChanges, AfterViewInit {
 
   callCta(column: FieldInterface, row: any, index: number, event?: Event) {
     if (event != undefined) event.stopPropagation();
-    if (!column.access_control  || this.element.editMode) return;
+    if (!column.access_control || this.element.editMode) return;
     const magicModeEnabled = this.commonService.getMagicMode();
 
     if (!magicModeEnabled) {
@@ -2316,11 +2341,11 @@ export class TableComponent implements OnChanges, AfterViewInit {
     fieldViews: FieldInterface,
     action: string,
   ): void {
-    console.log("valOptions element",fields)
+    console.log('valOptions element', fields);
     const dialogRef = this.dialog.open(ValOptionsComponent, {
       height: '41.34rem',
       width: '20rem',
-      data: { action, valueType: fields.valueType, title:fields.name },
+      data: { action, valueType: fields.valueType, title: fields.name },
     });
 
     dialogRef.afterClosed().subscribe((result) => {
@@ -2483,6 +2508,12 @@ export class TableComponent implements OnChanges, AfterViewInit {
           fieldView.push(this.droppedFieldViewId);
           this.commonService.setFieldProjection(projection);
           this.commonService.setFieldViewsId(fieldView);
+
+          this.commonService.setSelectedElementKey({
+            key: fieldId,
+            grid: GRID_TYPES[6],
+            gridKey: this.gridKey,
+          });
 
           this.updateCorrespondingFieldView(
             fieldId,

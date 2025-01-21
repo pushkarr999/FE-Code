@@ -180,7 +180,7 @@ export class MagicExpressionBuilderComponent implements OnInit {
     stroke: false,
   };
   isMagicMode = false;
-  activatedRouteSubscription!:Subscription;
+  activatedRouteSubscription!: Subscription;
   // expression: any = ['or', ['activity', 'eq', 1], ['location', 'eq', 'mumbai']];
 
   constructor(
@@ -198,8 +198,8 @@ export class MagicExpressionBuilderComponent implements OnInit {
   }
   ngOnInit(): void {
     // this.expressionBuilderArray = transformExpression(this.expression);
-    console.log("Expression builder element", this.elementData.element);
-    
+    console.log('Expression builder element', this.elementData.element);
+
     this.activatedRouteSubscription = this.activatedRoute.queryParams.subscribe(
       (params) => {
         if (params['collection'] != undefined) {
@@ -208,8 +208,9 @@ export class MagicExpressionBuilderComponent implements OnInit {
           this.commonService.setNavigationKey(params['key']);
         }
 
-      if (params['magic'] != undefined) this.isMagicMode = true;
-    });
+        if (params['magic'] != undefined) this.isMagicMode = true;
+      },
+    );
     this.extractFieldsFromExpression();
     this.getExistingFields();
     this.commonService

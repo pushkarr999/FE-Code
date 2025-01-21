@@ -177,8 +177,6 @@ export class BreadcrumbComponent implements OnInit, OnChanges {
     }
   }
 
-
-
   ngOnChanges(changes: SimpleChanges): void {}
 
   getIcon(item: any, i: number) {

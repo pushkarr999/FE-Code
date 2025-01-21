@@ -100,7 +100,6 @@ export class BackendService {
     );
   }
 
-
   getViewMap(data: any): Observable<any> {
     // const accessToken = localStorage.getItem('accessToken') as string;
     const accessToken = this.commonService.getToken().accessToken as string;

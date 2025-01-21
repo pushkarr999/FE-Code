@@ -391,6 +391,60 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
       canEdit: true,
       visibleType: [12, 105],
     },
+    {
+      key: 'readSource',
+      valRepresentation: 20,
+      visibleType: [103],
+      name: 'Source For Fetch',
+      canEdit: true,
+      valueOptions: [
+        {
+          key: 0,
+          label: 'Software',
+        },
+        {
+          key: 1,
+          label: 'Hardware',
+        },
+      ],
+      fValue: undefined,
+      placeHolder: 'Choose fetch source',
+    },
+    {
+      key: 'formType',
+      valRepresentation: 20,
+      fType: 16,
+      visibleType: [103],
+      name: 'Header Content',
+      canEdit: true,
+      fValue: [],
+      valueOptions: [
+        {
+          key: 0,
+          label: 'Label',
+        },
+        {
+          key: 1,
+          label: 'Save Button',
+        },
+        {
+          key: 2,
+          label: 'Fetch Button',
+        },
+      ],
+      isMultiSelect: true,
+      placeHolder: 'Choose form header',
+    },
+    {
+      key: 'partialEdit',
+      valRepresentation: 6,
+      visibleType: [103],
+      name: 'Partial Edit',
+      canEdit: true,
+      fValue: false,
+      visibility: 2,
+      placeHolder: '',
+    },
     // !TEMPORARILY DISABLING EDITING OF CHECKBOX
     {
       key: 'allowedView',
@@ -918,8 +972,10 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
   getTypes() {
     // const typeKey=this.collection - 's'+'types_id';
     const typeKey = this.collection.slice(0, -1);
-    const key = `${typeKey}types_id`;
-    const typecollection = `${typeKey}types`;
+    let typecollection = `${typeKey}types`;
+    if (this.collection == 'workflows') {
+      typecollection = 'workflows';
+    }
     const userCredentials = this.commonService.getUserCredentials();
     const apitInput = {
       orgs_id: userCredentials.orgId,
@@ -966,9 +1022,12 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
         });
         const typeData = [result.result.data.listTable[0]];
 
-        if (this.resourceId == undefined && this.router.url.includes('/detail?')) {
+        if (
+          this.resourceId == undefined &&
+          this.router.url.includes('/detail?')
+        ) {
           typeData.unshift({ _id: '00000000' });
-          console.log("SETTING TRIGGER");
+          console.log('SETTING TRIGGER');
           this.commonService.setTriggerGetViewMap(typeData);
         }
       },
@@ -1075,7 +1134,6 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
           this.viewMapTabProperties.forEach((field) => {
             if (element['data'][field.key + ''])
               field.fValue = element['data'][field.key + ''];
-            
           });
         }
       });
@@ -1194,7 +1252,7 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
       .subscribe((navbar) => {
         this.navBarBodyPolicy = navbar['body'];
         if (
-          this.checkTypeExist() &&
+          (this.checkTypeExist() || this.collection == 'workflows') &&
           !this.isNavBarPage &&
           Object.keys(navbar).length != 0 &&
           !this.router.url.includes('navbar?') &&
@@ -1205,16 +1263,16 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
 
         //extra API call here
         else {
-          if(
+          if (
             !this.router.url.includes('navbar?') &&
-            !this.router.url.includes('list?')){
-
-              this.commonService.setTriggerGetViewMap([
-                {
-                  _id: '00000000',
-                },
-              ]);
-            }
+            !this.router.url.includes('list?')
+          ) {
+            this.commonService.setTriggerGetViewMap([
+              {
+                _id: '00000000',
+              },
+            ]);
+          }
         }
       });
 
@@ -1283,7 +1341,11 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
         this.viewMapTabProperties.forEach((field) => {
           if (field.key == 'name') {
             field.fValue = completeViewMap.name;
-            console.log("Logging the elements of viewmaptabproperties",field,completeViewMap.name)
+            console.log(
+              'Logging the elements of viewmaptabproperties',
+              field,
+              completeViewMap.name,
+            );
           }
           // else if (field.key == 'type') {
           // // field.fValue = completeViewMap[field.key as string];
@@ -2236,7 +2298,7 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
       width: '28rem', // 35rem
       data: {
         key: 'Delete Field View',
-        title:`Delete Fieldview`,
+        title: `Delete Fieldview`,
         theme: {
           color: 'red',
           height: '2rem',
@@ -2409,7 +2471,7 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
       width: '28rem', // 35rem
       data: {
         key: 'Delete Field',
-        title:`Delete Field`,
+        title: `Delete Field`,
         theme: {
           color: 'red',
           height: '2rem',
@@ -2696,8 +2758,8 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
     return item.key;
   }
   openAdvanceProperties(activeTab: number) {
-    console.log("Data in advanced properties", this.selectedElement);
-    
+    console.log('Data in advanced properties', this.selectedElement);
+
     const openMagicModal = this.dialog.open(MagicModalComponent, {
       height: '75vh',
       width: '75vw',
@@ -2709,14 +2771,17 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
   }
   openAdvanceViewMapProperties(activeTab: number) {
     const viewMapId = this.commonService.getViewDetails().viewMapId;
-    console.log("Data in advance properties", viewMapId,this.completeViewMap.name)
+    console.log(
+      'Data in advance properties',
+      viewMapId,
+      this.completeViewMap.name,
+    );
     const openMagicModal = this.dialog.open(MagicModalComponent, {
       height: '75vh',
       width: '75vw',
       data: {
         currentTab: activeTab,
-        field: { _id: viewMapId, name:this.completeViewMap.name },
-        
+        field: { _id: viewMapId, name: this.completeViewMap.name },
       },
     });
   }
@@ -2832,7 +2897,12 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
       }
       if (
         (field.visibleType &&
-        !field.visibleType?.includes(this.selectedElement.fType as number)) || (field.key === 'visible.isVisible' && (this.selectedElement.key === '_id' || this.selectedElement.key === 'name')) || (field.key === 'access.view' || field.key === 'access.control')
+          !field.visibleType?.includes(this.selectedElement.fType as number)) ||
+        (field.key === 'visible.isVisible' &&
+          (this.selectedElement.key === '_id' ||
+            this.selectedElement.key === 'name')) ||
+        field.key === 'access.view' ||
+        field.key === 'access.control'
       ) {
         field.hidden = true;
       } else {

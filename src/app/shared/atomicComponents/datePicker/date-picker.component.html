@@ -93,11 +93,12 @@
     "
     ngModel
     ngDefaultControl
-    [ngStyle]="{ cursor: element.canEdit && !magicModeEnabled ? 'text' : 'not-allowed' }"
+    [ngStyle]="{
+      cursor: element.canEdit && !magicModeEnabled ? 'text' : 'not-allowed',
+    }"
     [ngClass]="{ inputBoxDateExpr: expression }"
     class="inputBoxDate small"
     appearance="outline"
- 
     style="--textbox-placeholder-font-color: red !important"
   >
     <!-- [(ngModel)]="formattedDateTime" //commenting because not defined in ts -->
@@ -149,4 +150,3 @@
   </mat-menu>
 </div>
 <!-- <owl-date-time-inline [(ngModel)]="dateTime1" [pickerType]="'calendar'" #dt2></owl-date-time-inline> -->
-

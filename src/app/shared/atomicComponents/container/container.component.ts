@@ -136,8 +136,23 @@ export class ContainerComponent {
   private initializeGridStack(): void {
     let element = document.getElementById(this.element.key);
 
-    console.log('This is the gridstack');
+    const selectedElement = this.commonService.getSelectedElementKey();
+    console.log('This is the gridstack', selectedElement);
+    if (this.gridKey == selectedElement.gridKey) {
+      this.commonService.handleSelect({
+        field: this.child[selectedElement.key],
+        action: 'edit',
+      });
 
+      this.commonService.setSelectedElementKey(selectedElement);
+
+      const element = document.getElementById(
+        selectedElement.key + this.gridKey + 'container',
+      );
+      // this.commonService.setMagicModeLoaderListener(true);
+      if (element !== undefined)
+        this.renderer.setStyle(element, 'border', '1px solid #30D5C8');
+    }
     if (element) {
       if (this.grid) {
         this.grid.destroy(false); // Destroy the existing GridStack instance to reinitialize
@@ -961,7 +976,13 @@ export class ContainerComponent {
             } else {
               if (data.length > 0) {
                 //calling newfieldModal to get name and key and continuing rest of the flow
-                this.openNewFieldDialog(item, itemComponent);
+                this.openNewFieldDialog(
+                  item,
+                  itemComponent,
+                  id,
+                  0,
+                  'components',
+                );
                 // this.onEmptyCellContainer(item, itemComponent);
               }
             }
@@ -1289,12 +1310,19 @@ export class ContainerComponent {
     itemComponent: any,
     id?: string,
     type?: number,
+    componentType?: string,
   ): void {
+    let height = '248px';
+    //extra height for forms
+    if (id == '0' && componentType == 'components') {
+      height = '466px';
+    }
     const openDialog = this.dialog.open(NewFieldModalComponent, {
-      height: id == '5' || id == '16' ? '323px' : '248px', //greater height for valuetype and form header(form header configs not implemented yet)
+      height: height, //greater height for valuetype and form header(form header configs not implemented yet)
       width: '320px',
       data: {
         id: id,
+        componentType: componentType,
         item: item,
       },
     });
@@ -1329,8 +1357,9 @@ export class ContainerComponent {
       data: {
         id:
           (inputId == '5' && dropId! == 'compenents') ||
-          (inputId == '16' && dropId! == 'compenents')||
-          inputId == '6' || inputId == '8' 
+          (inputId == '16' && dropId! == 'compenents') ||
+          inputId == '6' ||
+          inputId == '8'
             ? inputId
             : null,
         item: item,
@@ -1879,6 +1908,12 @@ export class ContainerComponent {
           if (apiResponse.success) {
             this.updatedViewMap = result.data[0].data;
 
+            this.commonService.setSelectedElement({
+              key: fieldId,
+              grid: GRID_TYPES[1],
+              gridKey: this.gridKey,
+            });
+
             if (Object.keys(this.changedItems).length > 0) {
               this.containerFieldChanged(this.changedItems, 'table');
             } else {
@@ -2210,6 +2245,11 @@ export class ContainerComponent {
           this.child = structuredClone(this.child);
           let floatingWindow = structuredClone(newField);
           floatingWindow['fieldviews_id'] = fieldView._id;
+          this.commonService.setSelectedElementKey({
+            key: id,
+            grid: GRID_TYPES[4],
+            gridKey: this.gridKey,
+          });
           this.commonService.handleSelect({
             field: floatingWindow,
             action: 'create',

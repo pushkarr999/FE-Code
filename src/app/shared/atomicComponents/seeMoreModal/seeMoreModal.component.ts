@@ -218,9 +218,13 @@ export class SeeMoreModalComponent {
   ngOnChanges(changes: SimpleChanges) {}
 
   getTableData() {
-    console.log("logging data for getTableData", this.data);
-    
-    this.collectionTitle = this.data?.apiInput?.['collection']?this.data?.apiInput?.['collection']:this.data?.['collection']?this.data?.apiInput?.['collection']:'Options';
+    console.log('logging data for getTableData', this.data);
+
+    this.collectionTitle = this.data?.apiInput?.['collection']
+      ? this.data?.apiInput?.['collection']
+      : this.data?.['collection']
+        ? this.data?.apiInput?.['collection']
+        : 'Options';
 
     let dataa: any = [];
 

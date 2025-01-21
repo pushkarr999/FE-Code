@@ -5,6 +5,10 @@
   align-items: center;
 }
 .disabledCheck {
+  cursor: not-allowed !important;
+  background-color: #495057;
+}
+.disabled {
   cursor: not-allowed;
 }
 // .disabledCheckBoxLabel{
@@ -15,16 +19,21 @@
     appearance: none; /* Remove default checkbox styling */
     width: 1rem;
     height: 16px;
-    background-color: white;
     border: 2px solid #adb5bd;
     border-radius: 3px;
     position: relative;
-    // cursor: pointer;
+    cursor: pointer;
   }
 
   input[type="checkbox"]:checked {
     background-color: #30d5c8;
     border: 1px solid #63666a;
+  }
+
+  input[type="checkbox"][disabled]:checked {
+    background-color: #30d5c8;
+    border: 1px solid #63666a;
+    opacity: 50%;
   }
 
   input[type="checkbox"]:checked::before {

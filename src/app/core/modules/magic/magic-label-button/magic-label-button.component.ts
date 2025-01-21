@@ -55,13 +55,17 @@ export class MagicLabelButtonComponent implements OnInit, OnDestroy {
         { key: false, label: 'False' },
       ];
     }
-    
-    
+
     this.dialog.open(ValOptionsComponent, {
       height: '41.3rem',
       width: '20rem',
-      
-      data: { action, valOptions, valueType: this.selectedElement.valueType,title:this.selectedElement.name },
+
+      data: {
+        action,
+        valOptions,
+        valueType: this.selectedElement.valueType,
+        title: this.selectedElement.name,
+      },
     });
   }
   onClickAction() {
