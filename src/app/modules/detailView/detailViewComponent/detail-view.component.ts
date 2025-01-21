@@ -438,7 +438,11 @@ export class DetailViewComponent implements OnInit, OnDestroy {
           this.commonService.setNavigationKey(params['key']);
         }
 
-        if (this.resourceId != undefined) {
+        if (
+          this.resourceId != undefined &&
+          this.resourceId != 'addResource' &&
+          this.resourceId != 'addRecord'
+        ) {
           //only call if viewMap was blank
           this.getViewMap();
         }
