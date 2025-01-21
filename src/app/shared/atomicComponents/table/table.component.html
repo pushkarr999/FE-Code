@@ -291,6 +291,24 @@
                             [magicModeEnabled]="magicModeEnabled"
                           ></app-textbox>
                         </div>
+                        <div
+                          *ngIf="
+                            column.value['1240'].valRepresentation &&
+                            column.value['1240'].valRepresentation !==
+                              undefined &&
+                            VAL_REPRESENTATION[
+                              column.value['1240'].valRepresentation
+                            ] === 'EXPRESSION_BUILDER'
+                          "
+                        >
+                          <app-textarea
+                            (valueChange)="setProperty($event, j)"
+                            [parentComponent]="'table'"
+                            [element]="column.value"
+                            [tableInput]="row[column?.value?.key || '_id']"
+                            [magicModeEnabled]="magicModeEnabled"
+                          ></app-textarea>
+                        </div>
 
                         <div
                           *ngIf="

@@ -1,14 +1,112 @@
 <div class="tableContainer">
-  <!-- <div class="overlayDiv">
-      abc
-    </div> -->
+  <div class="tableDetailView">
+    <div class="overlayDiv" *ngIf="isElementSelectedInMagicMode"></div>
+    <div *ngIf="isTableLoading" class="overlayLoader"></div>
+    <div class="tableDetailNotLoading" *ngIf="!isTableLoading">
+      <div class="roleTableHeader">
+        <div class="titleContainer">
+          <div class="tableTitle">Role</div>
+        </div>
+        <div class="paginatorAndSaveCOntainer">
+          <div class="paginator">
+            <app-paginator [element]="page_element"></app-paginator>
+          </div>
+        </div>
+        <div class="iconWrapper">
+          <mat-icon
+            *ngIf="isButtonLoading"
+            class="iconStyle buttonLoader"
+            [svgIcon]="'buttonLoader'"
+          ></mat-icon>
+          <mat-icon
+            class="saveIconClass"
+            *ngIf="!isButtonLoading"
+            [svgIcon]="'save'"
+            (click)="updateCalled()"
+          ></mat-icon>
+        </div>
+      </div>
+      <div class="roleTableBody">
+        <table mat-table [dataSource]="dataSource" class="custom-table" matSort>
+          <!-- Model Column -->
+          <ng-container matColumnDef="model">
+            <th mat-header-cell *matHeaderCellDef>Models</th>
+            <td mat-cell *matCellDef="let element">{{ element.model }}</td>
+          </ng-container>
 
-  <div class="tableDetailView border-radius-6px">
-    <!-- <div class="tableHeaderHC" *ngIf="!tableCardLoading"> -->
-    <!-- <p class="tableTitleNew">{{ element.name }}</p> -->
-    <div class="roleTableHeader"></div>
-    asdasd
-    <!-- </div> -->
-    <!-- <div *ngIf="tableCardLoading" class="overlayLoader"></div> -->
+          <!-- View Column -->
+          <ng-container matColumnDef="view">
+            <th mat-header-cell *matHeaderCellDef>View</th>
+            <td mat-cell *matCellDef="let element">
+              <!-- <mat-checkbox [(ngModel)]="element.view"></mat-checkbox> -->
+              <input
+                type="checkbox"
+                [disabled]="magicModeEnabled"
+                [ngStyle]="{
+                  cursor: magicModeEnabled ? 'not-allowed' : 'pointer',
+                }"
+                [(ngModel)]="element.view"
+                (ngModelChange)="onChecked(element, 'access.view')"
+              />
+            </td>
+          </ng-container>
+
+          <!-- Control Column -->
+          <ng-container matColumnDef="updt">
+            <th mat-header-cell *matHeaderCellDef>Control</th>
+            <td mat-cell *matCellDef="let element">
+              <!-- <mat-checkbox [(ngModel)]="element.control"></mat-checkbox> -->
+              <input
+                type="checkbox"
+                [disabled]="magicModeEnabled"
+                [ngStyle]="{
+                  cursor: magicModeEnabled ? 'not-allowed' : 'pointer',
+                }"
+                [(ngModel)]="element.updt"
+                (ngModelChange)="onChecked(element, 'access.updt')"
+              />
+            </td>
+          </ng-container>
+
+          <!-- Create Column -->
+          <ng-container matColumnDef="crt">
+            <th mat-header-cell *matHeaderCellDef>Create</th>
+            <td mat-cell *matCellDef="let element">
+              <!-- <mat-checkbox [(ngModel)]="element.create"></mat-checkbox> -->
+              <input
+                type="checkbox"
+                [disabled]="magicModeEnabled"
+                [ngStyle]="{
+                  cursor: magicModeEnabled ? 'not-allowed' : 'pointer',
+                }"
+                [(ngModel)]="element.crt"
+                (ngModelChange)="onChecked(element, 'access.crt')"
+              />
+            </td>
+          </ng-container>
+
+          <!-- Delete Column -->
+          <ng-container matColumnDef="dlt">
+            <th mat-header-cell *matHeaderCellDef>Delete</th>
+            <td mat-cell *matCellDef="let element">
+              <!-- <mat-checkbox [(ngModel)]="element.delete"></mat-checkbox> -->
+              <input
+                [ngStyle]="{
+                  cursor: magicModeEnabled ? 'not-allowed' : 'pointer',
+                }"
+                type="checkbox"
+                [disabled]="magicModeEnabled"
+                [(ngModel)]="element.dlt"
+                (ngModelChange)="onChecked(element, 'access.dlt')"
+              />
+            </td>
+          </ng-container>
+
+          <!-- Table Header and Rows -->
+          <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+          <tr mat-row *matRowDef="let row; columns: displayedColumns"></tr>
+        </table>
+      </div>
+    </div>
   </div>
 </div>

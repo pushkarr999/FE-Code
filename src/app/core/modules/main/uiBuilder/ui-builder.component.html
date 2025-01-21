@@ -416,8 +416,10 @@
               item.value['1240'].visible.isVisible) &&
             ((magicModeEnabled && !item.value.isVisible) ||
               item.value.isVisible) &&
-            VAL_REPRESENTATION[item.value['1240'].valRepresentation] ===
-              'TEXTAREA'
+            (VAL_REPRESENTATION[item.value['1240'].valRepresentation] ===
+              'TEXTAREA' ||
+              VAL_REPRESENTATION[item.value['1240'].valRepresentation] ===
+                'EXPRESSION_BUILDER')
           "
         >
           <!-- {{ item.value["1240"].layout.y }} -->

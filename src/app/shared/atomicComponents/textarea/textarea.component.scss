@@ -9,6 +9,28 @@ textarea {
   font-weight: var(--textarea-font-weight) !important;
   height: 90% !important;
 }
+.textBoxOutlineClass {
+  height: 24px;
+  cursor: text;
+  max-width: 60%;
+  border: 1px solid #6c757d;
+  border: 1px solid var(--Colors-Components-component-outline, #adb5bd);
+  border-radius: 4px;
+}
+.textBox {
+  cursor: text;
+  max-width: 80%;
+  /* border: 1px solid #6c757d; */
+  border: none;
+  height: 0.9rem;
+  padding: 0px 0px 2px 8px;
+  padding-left: 8px;
+  margin-top: 5px;
+  color: #6c757d;
+  font-weight: 400;
+  font-size: 12px;
+  background-color: transparent;
+}
 .labelAndIcon {
   display: flex;
   // max-width: 23ch;

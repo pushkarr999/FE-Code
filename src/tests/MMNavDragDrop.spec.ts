@@ -1,570 +1,595 @@
 import { test, expect, type Page, Locator } from '@playwright/test';
 
 test.use({
-    headless: false,  // This ensures the browser opens with the test
+  headless: false, // This ensures the browser opens with the test
 });
 
 // const testURL = 'http://localhost:4200/#/login'
-const testURL = 'https://uatworkflow.eazyiot.in/#/login'
-
+const testURL = 'https://uatworkflow.eazyiot.in/#/login';
 
 test.beforeEach(async ({ page }) => {
-    await page.goto(testURL);
-    await page.getByPlaceholder('user@domain.com').click();
-    await page.getByPlaceholder('user@domain.com').fill('mitesh@yopmail.com');
-    await page.getByPlaceholder('user@domain.com').press('Tab');
-    await page.getByPlaceholder('*****').fill('Pass@1234');
-    await page.getByPlaceholder('*****').press('Enter');
-    await page.getByText('Choose this Org').click();
-    await page.locator('#mat-snack-bar-container-live-0 svg').nth(1).click()
-    await page.getByRole('button', { name: /^Playwright Testing$/ }).click();
-    await page.locator('[id="\\30 0000884navBarFooterui"] svg').click();
-    await page.getByRole('button', { name: 'Magic Mode' }).click();
-    await page.locator('div:nth-child(5) > .view').click();
+  await page.goto(testURL);
+  await page.getByPlaceholder('user@domain.com').click();
+  await page.getByPlaceholder('user@domain.com').fill('mitesh@yopmail.com');
+  await page.getByPlaceholder('user@domain.com').press('Tab');
+  await page.getByPlaceholder('*****').fill('Pass@1234');
+  await page.getByPlaceholder('*****').press('Enter');
+  await page.getByText('Choose this Org').click();
+  await page.locator('#mat-snack-bar-container-live-0 svg').nth(1).click();
+  await page.getByRole('button', { name: /^Playwright Testing$/ }).click();
+  await page.locator('[id="\\30 0000884navBarFooterui"] svg').click();
+  await page.getByRole('button', { name: 'Magic Mode' }).click();
+  await page.locator('div:nth-child(5) > .view').click();
 
-    apiCallCount = 0
-    successfulStatuses = [];
+  apiCallCount = 0;
+  successfulStatuses = [];
 });
-
 
 let apiCallCount = 0;
 let successfulStatuses: any = [];
 
+test('New type 12 Model field', async ({ page }) => {
+  await page.waitForTimeout(1000);
 
+  const typeOfFeildItem = await page
+    .locator('app-magic-cards')
+    .filter({ hasText: 'Model' })
+    .first()
+    .locator('div');
+  // await typeOfFeildItem.click();
 
-  test('New type 12 Model field', async ({ page }) =>{
+  // Locate the navbar body by its class
+  const navbarBody = page.locator('.navbarBody');
+  await navbarBody.waitFor({ state: 'visible' });
+  await navbarBody.highlight();
 
-    await page.waitForTimeout(1000);
+  // Locate the grid stack items within the navbar body
+  const navBarItems = navbarBody.locator('.grid-stack-item');
+  console.log('Count of items:', await navBarItems.count());
 
-    const typeOfFeildItem = await page.locator('app-magic-cards').filter({ hasText: 'Model' }).first().locator('div');
-    // await typeOfFeildItem.click();
+  dragAndDropOnTop(page, typeOfFeildItem, navbarBody, 30, 30);
 
+  await expect(page.locator('//app-nav-bar-modal')).toBeVisible(); //
 
+  await page.getByRole('button', { name: 'New Model' }).click();
 
-    // Locate the navbar body by its class
-    const navbarBody = page.locator('.navbarBody');
-    await navbarBody.waitFor({ state: 'visible' });
-    await navbarBody.highlight();
+  //filling name, key, data Type
+  const randomString = generateRandomLowercaseString();
+  await page
+    .locator('div')
+    .filter({ hasText: /^Name:$/ })
+    .nth(1)
+    .locator('input')
+    .fill('Model field' + ' ' + randomString.slice(0, 3));
+  await page
+    .locator('div')
+    .filter({ hasText: /^Key:$/ })
+    .nth(1)
+    .locator('input')
+    .fill('testmdl' + randomString);
 
+  //clicking save button
+  await page.getByRole('button', { name: 'Save' }).click();
 
-    // Locate the grid stack items within the navbar body
-    const navBarItems = navbarBody.locator('.grid-stack-item');
-    console.log('Count of items:',await navBarItems.count())
+  //Common codefilterColumn
+  let fieldviewDroppedinTable: any;
 
+  // Reading API responses
+  page.on('response', async (response) => {
+    const url = response.url();
+    console.log('api', url);
 
-    dragAndDropOnTop(page, typeOfFeildItem, navbarBody, 30, 30)
+    if (url.endsWith('/create') || url.includes('/api/v4/update')) {
+      //url.includes('/api/v2/createModel') ||
+      const responseBody = await response.body();
+      const jsonResponse = JSON.parse(responseBody.toString());
 
+      const responseData = jsonResponse.data[0].data;
+      const statusCode = jsonResponse.data[0].status;
+      //Verify that api sends the correct success status code
+      expect(statusCode === 201 || statusCode === 202).toBe(true);
 
-    await expect(page.locator('//app-nav-bar-modal')).toBeVisible();//
-
-
-    await page.getByRole('button', { name: 'New Model' }).click();
-
-
-    //filling name, key, data Type
-    const randomString = generateRandomLowercaseString()
-    await page.locator('div').filter({ hasText: /^Name:$/ }).nth(1).locator('input').fill('Model field' + ' ' + randomString.slice(0,3))
-    await page.locator('div').filter({ hasText: /^Key:$/ }).nth(1).locator('input').fill('testmdl'+ randomString)
-    
-    //clicking save button
-    await page.getByRole('button', { name: 'Save' }).click();
-
-    //Common codefilterColumn
-    let fieldviewDroppedinTable: any;
-
-    // Reading API responses
-    page.on('response', async (response) => {
-      const url = response.url();
-      console.log('api', url);
-
-      if ( (url.endsWith('/create')) ||url.includes('/api/v4/update')) { //url.includes('/api/v2/createModel') ||
-        const responseBody = await response.body();
-        const jsonResponse = JSON.parse(responseBody.toString());
-
-        const responseData = jsonResponse.data[0].data;
-        const statusCode = jsonResponse.data[0].status
-        //Verify that api sends the correct success status code
-        expect(statusCode === 201 || statusCode=== 202).toBe(true);
-
-        if (Object.keys(responseData).includes('view') && url.includes('/api/v2/create')) {
-          fieldviewDroppedinTable = responseData._id;
-          console.log('fieldview key', fieldviewDroppedinTable);
-        }
-
-        apiCallCount++;
-        successfulStatuses.push(statusCode);
-
-        console.log(
-          'create/update api called',
-          apiCallCount,
-          successfulStatuses,
-          responseData,
-          fieldviewDroppedinTable
-        );
+      if (
+        Object.keys(responseData).includes('view') &&
+        url.includes('/api/v2/create')
+      ) {
+        fieldviewDroppedinTable = responseData._id;
+        console.log('fieldview key', fieldviewDroppedinTable);
       }
-      else if(url.endsWith('/createModel')){
-        const responseBody = await response.body();
-        const jsonResponse = JSON.parse(responseBody.toString());
-        
-        const responseData = jsonResponse.result.modal[0];
-        const statusCode = jsonResponse.status
-        //Verify that api sends the correct success status code
-        expect(statusCode == 'success').toBe(true);
 
-        if (Object.keys(responseData).includes('view') && url.includes('/api/v2/create')) {
-          fieldviewDroppedinTable = responseData._id;
-          console.log('fieldview key', fieldviewDroppedinTable);
-        }
+      apiCallCount++;
+      successfulStatuses.push(statusCode);
 
-        apiCallCount++;
-        successfulStatuses.push(statusCode);
+      console.log(
+        'create/update api called',
+        apiCallCount,
+        successfulStatuses,
+        responseData,
+        fieldviewDroppedinTable,
+      );
+    } else if (url.endsWith('/createModel')) {
+      const responseBody = await response.body();
+      const jsonResponse = JSON.parse(responseBody.toString());
 
-        console.log(
-          'create/update api called',
-          apiCallCount,
-          successfulStatuses,
-          responseData,
-          fieldviewDroppedinTable
-        );
+      const responseData = jsonResponse.result.modal[0];
+      const statusCode = jsonResponse.status;
+      //Verify that api sends the correct success status code
+      expect(statusCode == 'success').toBe(true);
+
+      if (
+        Object.keys(responseData).includes('view') &&
+        url.includes('/api/v2/create')
+      ) {
+        fieldviewDroppedinTable = responseData._id;
+        console.log('fieldview key', fieldviewDroppedinTable);
       }
-    });
 
-    // Toaster validation
-    const toasterDiv = await page.locator('.toasterDiv');
-    await toasterDiv.waitFor({ state: 'visible' });
+      apiCallCount++;
+      successfulStatuses.push(statusCode);
 
-    const hasErrorClass = await toasterDiv.evaluate(
-      (element) =>
-        element.classList.contains('errorMessage') || element.classList.contains('errorsMessage')
-    );
-
-    expect(hasErrorClass).toBe(false);
-
-    const toasterTitle = await toasterDiv.locator('.title').textContent();
-    const toasterMessage = await toasterDiv.locator('.message').textContent();
-
-    console.log('Toaster title:', toasterTitle);
-    console.log('Toaster message:', toasterMessage);
-    
-
-    // Verify visibility
-    const columnItems = await page.locator('.grid-stack-item');
-    let element: any;
-
-    await page.locator('app-loader').waitFor({ state: 'detached', timeout: 15000 });
-
-    if (fieldviewDroppedinTable) {
-      element = await page.locator(`//*[@gs-id="${fieldviewDroppedinTable}"]`);
+      console.log(
+        'create/update api called',
+        apiCallCount,
+        successfulStatuses,
+        responseData,
+        fieldviewDroppedinTable,
+      );
     }
-
-    await element.waitFor({ state: 'visible' });
-
-    console.log('column Item Count:', await columnItems.count());
-    element.highlight();
-    element.click();
-    await page.waitForTimeout(1000);
-
-    //delete dropped item for clean up purposes
-    await deleteItemAfterDrop(page,element);
-
   });
 
-  
-  
+  // Toaster validation
+  const toasterDiv = await page.locator('.toasterDiv');
+  await toasterDiv.waitFor({ state: 'visible' });
 
+  const hasErrorClass = await toasterDiv.evaluate(
+    (element) =>
+      element.classList.contains('errorMessage') ||
+      element.classList.contains('errorsMessage'),
+  );
 
+  expect(hasErrorClass).toBe(false);
 
+  const toasterTitle = await toasterDiv.locator('.title').textContent();
+  const toasterMessage = await toasterDiv.locator('.message').textContent();
 
+  console.log('Toaster title:', toasterTitle);
+  console.log('Toaster message:', toasterMessage);
 
+  // Verify visibility
+  const columnItems = await page.locator('.grid-stack-item');
+  let element: any;
 
+  await page
+    .locator('app-loader')
+    .waitFor({ state: 'detached', timeout: 15000 });
 
-  test('New type 21 Sub Model Field', async ({ page }) =>{
+  if (fieldviewDroppedinTable) {
+    element = await page.locator(`//*[@gs-id="${fieldviewDroppedinTable}"]`);
+  }
 
-    await page.waitForTimeout(1000);
+  await element.waitFor({ state: 'visible' });
 
-    const typeOfFeildItem = await page.locator('app-magic-cards').filter({ hasText: 'Model' }).first().locator('div');
-    // await typeOfFeildItem.click();
+  console.log('column Item Count:', await columnItems.count());
+  element.highlight();
+  element.click();
+  await page.waitForTimeout(1000);
 
-    // Locate the navbar body by its class
-    const navbarBody = page.locator('.navbarBody');
-    await navbarBody.waitFor({ state: 'visible' });
-    await navbarBody.highlight();
+  //delete dropped item for clean up purposes
+  await deleteItemAfterDrop(page, element);
+});
 
+test('New type 21 Sub Model Field', async ({ page }) => {
+  await page.waitForTimeout(1000);
 
-    // Locate the grid stack items within the navbar body
-    const navBarItems = navbarBody.locator('.grid-stack-item');
-    console.log('Count of items:',await navBarItems.count())
+  const typeOfFeildItem = await page
+    .locator('app-magic-cards')
+    .filter({ hasText: 'Model' })
+    .first()
+    .locator('div');
+  // await typeOfFeildItem.click();
 
+  // Locate the navbar body by its class
+  const navbarBody = page.locator('.navbarBody');
+  await navbarBody.waitFor({ state: 'visible' });
+  await navbarBody.highlight();
 
-    dragAndDropOnTop(page, typeOfFeildItem, navbarBody, 30, 30)
+  // Locate the grid stack items within the navbar body
+  const navBarItems = navbarBody.locator('.grid-stack-item');
+  console.log('Count of items:', await navBarItems.count());
 
+  dragAndDropOnTop(page, typeOfFeildItem, navbarBody, 30, 30);
 
-    await expect(page.locator('//app-nav-bar-modal')).toBeVisible();//
+  await expect(page.locator('//app-nav-bar-modal')).toBeVisible(); //
 
+  await page.getByRole('button', { name: 'Existing Model' }).click();
 
-    await page.getByRole('button', { name: 'Existing Model' }).click();
+  const subModelItems = await page
+    .locator('.displayModel')
+    .locator('.popupLabels');
 
-    const subModelItems = await page.locator('.displayModel').locator('.popupLabels')
+  await subModelItems.last().waitFor({ state: 'visible' });
 
-    await subModelItems.last().waitFor({ state: 'visible'})
+  const randomItem = await subModelItems.nth(
+    Math.floor(Math.random() * (await subModelItems.count())),
+  );
 
-    const randomItem = await subModelItems.nth(Math.floor(Math.random() * await subModelItems.count()))  
+  const labelText = await randomItem.locator('.labelText').textContent();
+  console.log(
+    'labeltext:',
+    labelText,
+    'count:',
+    Math.floor(Math.random() * (await subModelItems.count())),
+  );
 
-    const labelText = await randomItem.locator('.labelText').textContent();
-    console.log('labeltext:',labelText,'count:',Math.floor(Math.random() * await subModelItems.count()))
+  await randomItem.click();
 
-    await randomItem.click();
+  //clicking next button
+  await page.getByRole('button', { name: 'Next' }).click();
 
-    //clicking next button
-    await page.getByRole('button', { name: 'Next' }).click();
+  //filling name, key, data Type
+  const randomString = generateRandomLowercaseString();
+  await page
+    .locator('div')
+    .filter({ hasText: /^Name:$/ })
+    .nth(1)
+    .locator('input')
+    .fill(labelText + ' ' + 'Sub Model');
+  await page
+    .locator('div')
+    .filter({ hasText: /^Key:$/ })
+    .nth(1)
+    .locator('input')
+    .fill('testsmdl' + randomString);
 
-    //filling name, key, data Type
-    const randomString = generateRandomLowercaseString()
-    await page.locator('div').filter({ hasText: /^Name:$/ }).nth(1).locator('input').fill( labelText + ' ' + 'Sub Model')
-    await page.locator('div').filter({ hasText: /^Key:$/ }).nth(1).locator('input').fill('testsmdl'+ randomString)
-    
-    // await page.pause()
+  // await page.pause()
 
-    //clicking save button
-    await page.getByRole('button', { name: 'Save' }).click();
+  //clicking save button
+  await page.getByRole('button', { name: 'Save' }).click();
 
-    //Common codefilterColumn
-    let fieldviewDroppedinTable: any;
+  //Common codefilterColumn
+  let fieldviewDroppedinTable: any;
 
-    // Reading API responses
-    page.on('response', async (response) => {
-      const url = response.url();
-      console.log('api', url);
+  // Reading API responses
+  page.on('response', async (response) => {
+    const url = response.url();
+    console.log('api', url);
 
-      if ( (url.endsWith('/create')) ||url.includes('/api/v4/update')) { //url.includes('/api/v2/createModel') ||
-        const responseBody = await response.body();
-        const jsonResponse = JSON.parse(responseBody.toString());
+    if (url.endsWith('/create') || url.includes('/api/v4/update')) {
+      //url.includes('/api/v2/createModel') ||
+      const responseBody = await response.body();
+      const jsonResponse = JSON.parse(responseBody.toString());
 
-        const responseData = jsonResponse.data[0].data;
-        const statusCode = jsonResponse.data[0].status
-        //Verify that api sends the correct success status code
-        expect(statusCode === 201 || statusCode=== 202).toBe(true);
+      const responseData = jsonResponse.data[0].data;
+      const statusCode = jsonResponse.data[0].status;
+      //Verify that api sends the correct success status code
+      expect(statusCode === 201 || statusCode === 202).toBe(true);
 
-        if (Object.keys(responseData).includes('view') && url.includes('/api/v2/create')) {
-          fieldviewDroppedinTable = responseData._id;
-          console.log('fieldview key', fieldviewDroppedinTable);
-        }
-
-        apiCallCount++;
-        successfulStatuses.push(statusCode);
-
-        console.log(
-          'create/update api called',
-          apiCallCount,
-          successfulStatuses,
-          responseData,
-          fieldviewDroppedinTable
-        );
+      if (
+        Object.keys(responseData).includes('view') &&
+        url.includes('/api/v2/create')
+      ) {
+        fieldviewDroppedinTable = responseData._id;
+        console.log('fieldview key', fieldviewDroppedinTable);
       }
-      else if(url.endsWith('/createModel')){
-        const responseBody = await response.body();
-        const jsonResponse = JSON.parse(responseBody.toString());
-        
-        const responseData = jsonResponse.result.modal[0];
-        const statusCode = jsonResponse.status
-        //Verify that api sends the correct success status code
-        expect(statusCode == 'success').toBe(true);
 
-        if (Object.keys(responseData).includes('view') && url.includes('/api/v2/create')) {
-          fieldviewDroppedinTable = responseData._id;
-          console.log('fieldview key', fieldviewDroppedinTable);
-        }
+      apiCallCount++;
+      successfulStatuses.push(statusCode);
 
-        apiCallCount++;
-        successfulStatuses.push(statusCode);
+      console.log(
+        'create/update api called',
+        apiCallCount,
+        successfulStatuses,
+        responseData,
+        fieldviewDroppedinTable,
+      );
+    } else if (url.endsWith('/createModel')) {
+      const responseBody = await response.body();
+      const jsonResponse = JSON.parse(responseBody.toString());
 
-        console.log(
-          'create/update api called',
-          apiCallCount,
-          successfulStatuses,
-          responseData,
-          fieldviewDroppedinTable
-        );
+      const responseData = jsonResponse.result.modal[0];
+      const statusCode = jsonResponse.status;
+      //Verify that api sends the correct success status code
+      expect(statusCode == 'success').toBe(true);
+
+      if (
+        Object.keys(responseData).includes('view') &&
+        url.includes('/api/v2/create')
+      ) {
+        fieldviewDroppedinTable = responseData._id;
+        console.log('fieldview key', fieldviewDroppedinTable);
       }
-    });
 
-    // Toaster validation
-    const toasterDiv = await page.locator('.toasterDiv');
-    await toasterDiv.waitFor({ state: 'visible' });
+      apiCallCount++;
+      successfulStatuses.push(statusCode);
 
-    const hasErrorClass = await toasterDiv.evaluate(
-      (element) =>
-        element.classList.contains('errorMessage') || element.classList.contains('errorsMessage')
-    );
-
-    expect(hasErrorClass).toBe(false);
-
-    const toasterTitle = await toasterDiv.locator('.title').textContent();
-    const toasterMessage = await toasterDiv.locator('.message').textContent();
-
-    console.log('Toaster title:', toasterTitle);
-    console.log('Toaster message:', toasterMessage);
-    
-
-    // Verify visibility
-    const columnItems = await page.locator('.grid-stack-item');
-    let element: any;
-
-    await page.locator('app-loader').waitFor({ state: 'detached', timeout: 15000 });
-
-    if (fieldviewDroppedinTable) {
-      element = await page.locator(`//*[@gs-id="${fieldviewDroppedinTable}"]`);
+      console.log(
+        'create/update api called',
+        apiCallCount,
+        successfulStatuses,
+        responseData,
+        fieldviewDroppedinTable,
+      );
     }
-
-    await element.waitFor({ state: 'visible' });
-
-    console.log('column Item Count:', await columnItems.count());
-    element.highlight();
-    element.click();
-    await page.waitForTimeout(1000);
-
-    //delete dropped item for clean up purposes
-    await deleteItemAfterDrop(page,element);
-
-
   });
 
+  // Toaster validation
+  const toasterDiv = await page.locator('.toasterDiv');
+  await toasterDiv.waitFor({ state: 'visible' });
 
-  test('Existing Model Field', async ({ page }) =>{
+  const hasErrorClass = await toasterDiv.evaluate(
+    (element) =>
+      element.classList.contains('errorMessage') ||
+      element.classList.contains('errorsMessage'),
+  );
 
-    await page.waitForTimeout(1000);
+  expect(hasErrorClass).toBe(false);
 
-    const typeOfFeildItem = await page.locator('app-magic-cards').filter({ hasText: 'Existing Field' }).first().locator('div');
-    // await typeOfFeildItem.click();
+  const toasterTitle = await toasterDiv.locator('.title').textContent();
+  const toasterMessage = await toasterDiv.locator('.message').textContent();
 
-    // Locate the navbar body by its class
-    const navbarBody = page.locator('.navbarBody');
-    await navbarBody.waitFor({ state: 'visible' });
-    await navbarBody.highlight();
+  console.log('Toaster title:', toasterTitle);
+  console.log('Toaster message:', toasterMessage);
 
+  // Verify visibility
+  const columnItems = await page.locator('.grid-stack-item');
+  let element: any;
 
-    // Locate the grid stack items within the navbar body
-    const navBarItems = navbarBody.locator('.grid-stack-item');
-    console.log('Count of items:',await navBarItems.count())
+  await page
+    .locator('app-loader')
+    .waitFor({ state: 'detached', timeout: 15000 });
 
+  if (fieldviewDroppedinTable) {
+    element = await page.locator(`//*[@gs-id="${fieldviewDroppedinTable}"]`);
+  }
 
-    dragAndDropOnTop(page, typeOfFeildItem, navbarBody, 30, 30)
+  await element.waitFor({ state: 'visible' });
 
+  console.log('column Item Count:', await columnItems.count());
+  element.highlight();
+  element.click();
+  await page.waitForTimeout(1000);
 
-    await expect(page.locator('//app-add-resource-modal')).toBeVisible();//
+  //delete dropped item for clean up purposes
+  await deleteItemAfterDrop(page, element);
+});
 
+test('Existing Model Field', async ({ page }) => {
+  await page.waitForTimeout(1000);
 
-    // await page.getByRole('button', { name: 'New Model' }).click();
+  const typeOfFeildItem = await page
+    .locator('app-magic-cards')
+    .filter({ hasText: 'Existing Field' })
+    .first()
+    .locator('div');
+  // await typeOfFeildItem.click();
 
-    //select a particular item and press save in add resource modal
-    await page.waitForTimeout(1000)
+  // Locate the navbar body by its class
+  const navbarBody = page.locator('.navbarBody');
+  await navbarBody.waitFor({ state: 'visible' });
+  await navbarBody.highlight();
 
-    const tableContent = page.locator('.mdc-data-table__content')
+  // Locate the grid stack items within the navbar body
+  const navBarItems = navbarBody.locator('.grid-stack-item');
+  console.log('Count of items:', await navBarItems.count());
 
-    const checkboxes = tableContent.locator('input[type="checkbox"]');
+  dragAndDropOnTop(page, typeOfFeildItem, navbarBody, 30, 30);
 
-    // await checkboxes.highlight()
+  await expect(page.locator('//app-add-resource-modal')).toBeVisible(); //
 
-    checkboxes.nth(16).check()
-    await page.waitForTimeout(500)
+  // await page.getByRole('button', { name: 'New Model' }).click();
 
-    // await page.pause();
+  //select a particular item and press save in add resource modal
+  await page.waitForTimeout(1000);
 
-    //clicking add button
-    await page.getByRole('button', { name: 'Add' }).click()
+  const tableContent = page.locator('.mdc-data-table__content');
 
+  const checkboxes = tableContent.locator('input[type="checkbox"]');
 
-    // //filling name, key, data Type
-    // const randomString = generateRandomLowercaseString()
-    // await page.locator('div').filter({ hasText: /^Name:$/ }).nth(1).locator('input').fill('Model field' + ' ' + randomString.slice(0,3))
-    // await page.locator('div').filter({ hasText: /^Key:$/ }).nth(1).locator('input').fill('testmdl'+ randomString)
-    
-    // //clicking save button
-    // await page.getByRole('button', { name: 'Save' }).click();
+  // await checkboxes.highlight()
 
-    //Common code
-    let fieldviewDroppedinTable: any;
+  checkboxes.nth(16).check();
+  await page.waitForTimeout(500);
 
-    // Reading API responses
-    page.on('response', async (response) => {
-      const url = response.url();
-      console.log('api', url);
+  // await page.pause();
 
-      if ( (url.endsWith('/create')) ||url.includes('/api/v4/update')) { //url.includes('/api/v2/createModel') ||
-        const responseBody = await response.body();
-        const jsonResponse = JSON.parse(responseBody.toString());
+  //clicking add button
+  await page.getByRole('button', { name: 'Add' }).click();
 
-        const responseData = jsonResponse.data[0].data;
-        const statusCode = jsonResponse.data[0].status
-        //Verify that api sends the correct success status code
-        expect(statusCode === 201 || statusCode=== 202).toBe(true);
+  // //filling name, key, data Type
+  // const randomString = generateRandomLowercaseString()
+  // await page.locator('div').filter({ hasText: /^Name:$/ }).nth(1).locator('input').fill('Model field' + ' ' + randomString.slice(0,3))
+  // await page.locator('div').filter({ hasText: /^Key:$/ }).nth(1).locator('input').fill('testmdl'+ randomString)
 
-        if (Object.keys(responseData).includes('view') && url.includes('/api/v2/create')) {
-          fieldviewDroppedinTable = responseData._id;
-          console.log('fieldview key', fieldviewDroppedinTable);
-        }
+  // //clicking save button
+  // await page.getByRole('button', { name: 'Save' }).click();
 
-        apiCallCount++;
-        successfulStatuses.push(statusCode);
+  //Common code
+  let fieldviewDroppedinTable: any;
 
-        console.log(
-          'create/update api called',
-          apiCallCount,
-          successfulStatuses,
-          responseData,
-          fieldviewDroppedinTable
-        );
+  // Reading API responses
+  page.on('response', async (response) => {
+    const url = response.url();
+    console.log('api', url);
+
+    if (url.endsWith('/create') || url.includes('/api/v4/update')) {
+      //url.includes('/api/v2/createModel') ||
+      const responseBody = await response.body();
+      const jsonResponse = JSON.parse(responseBody.toString());
+
+      const responseData = jsonResponse.data[0].data;
+      const statusCode = jsonResponse.data[0].status;
+      //Verify that api sends the correct success status code
+      expect(statusCode === 201 || statusCode === 202).toBe(true);
+
+      if (
+        Object.keys(responseData).includes('view') &&
+        url.includes('/api/v2/create')
+      ) {
+        fieldviewDroppedinTable = responseData._id;
+        console.log('fieldview key', fieldviewDroppedinTable);
       }
-      else if(url.endsWith('/createModel')){
-        const responseBody = await response.body();
-        const jsonResponse = JSON.parse(responseBody.toString());
-        
-        const responseData = jsonResponse.result.modal[0];
-        const statusCode = jsonResponse.status
-        //Verify that api sends the correct success status code
-        expect(statusCode == 'success').toBe(true);
 
-        if (Object.keys(responseData).includes('view') && url.includes('/api/v2/create')) {
-          fieldviewDroppedinTable = responseData._id;
-          console.log('fieldview key', fieldviewDroppedinTable);
-        }
+      apiCallCount++;
+      successfulStatuses.push(statusCode);
 
-        apiCallCount++;
-        successfulStatuses.push(statusCode);
+      console.log(
+        'create/update api called',
+        apiCallCount,
+        successfulStatuses,
+        responseData,
+        fieldviewDroppedinTable,
+      );
+    } else if (url.endsWith('/createModel')) {
+      const responseBody = await response.body();
+      const jsonResponse = JSON.parse(responseBody.toString());
 
-        console.log(
-          'create/update api called',
-          apiCallCount,
-          successfulStatuses,
-          responseData,
-          fieldviewDroppedinTable
-        );
+      const responseData = jsonResponse.result.modal[0];
+      const statusCode = jsonResponse.status;
+      //Verify that api sends the correct success status code
+      expect(statusCode == 'success').toBe(true);
+
+      if (
+        Object.keys(responseData).includes('view') &&
+        url.includes('/api/v2/create')
+      ) {
+        fieldviewDroppedinTable = responseData._id;
+        console.log('fieldview key', fieldviewDroppedinTable);
       }
-    });
 
-    // Toaster validation
-    const toasterDiv = await page.locator('.toasterDiv');
-    await toasterDiv.waitFor({ state: 'visible' });
+      apiCallCount++;
+      successfulStatuses.push(statusCode);
 
-    const hasErrorClass = await toasterDiv.evaluate(
-      (element) =>
-        element.classList.contains('errorMessage') || element.classList.contains('errorsMessage')
-    );
-
-    expect(hasErrorClass).toBe(false);
-
-    const toasterTitle = await toasterDiv.locator('.title').textContent();
-    const toasterMessage = await toasterDiv.locator('.message').textContent();
-
-    console.log('Toaster title:', toasterTitle);
-    console.log('Toaster message:', toasterMessage);
-    
-
-    // Verify visibility
-    const columnItems = await page.locator('.grid-stack-item');
-    let element: any;
-
-    await page.locator('app-loader').waitFor({ state: 'detached', timeout: 15000 });
-
-    if (fieldviewDroppedinTable) {
-      element = await page.locator(`//*[@gs-id="${fieldviewDroppedinTable}"]`);
+      console.log(
+        'create/update api called',
+        apiCallCount,
+        successfulStatuses,
+        responseData,
+        fieldviewDroppedinTable,
+      );
     }
-
-    // await element.waitFor({ state: 'visible' });
-    await expect(element).toBeVisible();
-    
-    console.log('column Item Count:', await columnItems.count());
-    element.highlight();
-    element.click();
-    await page.waitForTimeout(1000);
-
-    //delete dropped item for clean up purposes
-    await deleteItemAfterDrop(page,element);
-
   });
 
+  // Toaster validation
+  const toasterDiv = await page.locator('.toasterDiv');
+  await toasterDiv.waitFor({ state: 'visible' });
 
+  const hasErrorClass = await toasterDiv.evaluate(
+    (element) =>
+      element.classList.contains('errorMessage') ||
+      element.classList.contains('errorsMessage'),
+  );
 
+  expect(hasErrorClass).toBe(false);
+
+  const toasterTitle = await toasterDiv.locator('.title').textContent();
+  const toasterMessage = await toasterDiv.locator('.message').textContent();
+
+  console.log('Toaster title:', toasterTitle);
+  console.log('Toaster message:', toasterMessage);
+
+  // Verify visibility
+  const columnItems = await page.locator('.grid-stack-item');
+  let element: any;
+
+  await page
+    .locator('app-loader')
+    .waitFor({ state: 'detached', timeout: 15000 });
+
+  if (fieldviewDroppedinTable) {
+    element = await page.locator(`//*[@gs-id="${fieldviewDroppedinTable}"]`);
+  }
+
+  // await element.waitFor({ state: 'visible' });
+  await expect(element).toBeVisible();
+
+  console.log('column Item Count:', await columnItems.count());
+  element.highlight();
+  element.click();
+  await page.waitForTimeout(1000);
+
+  //delete dropped item for clean up purposes
+  await deleteItemAfterDrop(page, element);
+});
 
 async function dragAndDropAtCenter(
-    page: Page, 
-    typeOfFeildItem: Locator, 
-    destination: Locator, 
-    offsetHeight: number , 
-    offsetWidth: number
-    ): Promise<void> {
-    // Get the bounding box of the randomForm (destination)
-    const destinationArea = await destination.boundingBox();
-
-    if (destinationArea) {    
-        await destination.scrollIntoViewIfNeeded()
-
-      // Hover over the typeOfFeildItem (source)
-        await typeOfFeildItem.hover();
-      // Start mouse drag
-        await page.mouse.down();
-
-      // Get the updated bounding box after scrolling into view
-      const updatedDestinationArea = await destination.boundingBox();
-
-      if(updatedDestinationArea) 
-      // Move the mouse to the center of the randomForm area with offsets to simulate drag
-        await page.mouse.move(
-        (updatedDestinationArea.x + updatedDestinationArea.width / 2) + offsetWidth,
-        (updatedDestinationArea.y + updatedDestinationArea.height / 2) + offsetHeight,
-        { steps: 60 } // Adding steps for smooth drag
-        );
-
-      // Release the mouse to drop the item
-        await page.mouse.up();
-
-        await page.waitForTimeout(500);
-    } else {
-        throw new Error('The item or target area is not visible or interactable');
-    }
-}
-
-
-
-async function dragAndDropOnTop(
-  page: Page, 
-  typeOfFeildItem: Locator, 
-  destination: Locator, 
-  offsetHeight: number , 
-  offsetWidth: number
-  ): Promise<void> {
+  page: Page,
+  typeOfFeildItem: Locator,
+  destination: Locator,
+  offsetHeight: number,
+  offsetWidth: number,
+): Promise<void> {
   // Get the bounding box of the randomForm (destination)
   const destinationArea = await destination.boundingBox();
 
-  if (destinationArea) {    
-      await destination.scrollIntoViewIfNeeded()
+  if (destinationArea) {
+    await destination.scrollIntoViewIfNeeded();
 
     // Hover over the typeOfFeildItem (source)
-      await typeOfFeildItem.hover();
+    await typeOfFeildItem.hover();
     // Start mouse drag
-      await page.mouse.down();
+    await page.mouse.down();
 
     // Get the updated bounding box after scrolling into view
     const updatedDestinationArea = await destination.boundingBox();
 
-    if(updatedDestinationArea) 
-    // Move the mouse to the center of the randomForm area with offsets to simulate drag
+    if (updatedDestinationArea)
+      // Move the mouse to the center of the randomForm area with offsets to simulate drag
       await page.mouse.move(
-      (updatedDestinationArea.x) + offsetWidth,
-      (updatedDestinationArea.y) + offsetHeight,
-      { steps: 60 } // Adding steps for smooth drag
+        updatedDestinationArea.x +
+          updatedDestinationArea.width / 2 +
+          offsetWidth,
+        updatedDestinationArea.y +
+          updatedDestinationArea.height / 2 +
+          offsetHeight,
+        { steps: 60 }, // Adding steps for smooth drag
       );
 
     // Release the mouse to drop the item
-      await page.mouse.up();
+    await page.mouse.up();
+
+    await page.waitForTimeout(500);
   } else {
-      throw new Error('The item or target area is not visible or interactable');
+    throw new Error('The item or target area is not visible or interactable');
   }
 }
 
+async function dragAndDropOnTop(
+  page: Page,
+  typeOfFeildItem: Locator,
+  destination: Locator,
+  offsetHeight: number,
+  offsetWidth: number,
+): Promise<void> {
+  // Get the bounding box of the randomForm (destination)
+  const destinationArea = await destination.boundingBox();
 
+  if (destinationArea) {
+    await destination.scrollIntoViewIfNeeded();
 
-async function deleteItemAfterDrop(page: Page,element:Locator){
+    // Hover over the typeOfFeildItem (source)
+    await typeOfFeildItem.hover();
+    // Start mouse drag
+    await page.mouse.down();
+
+    // Get the updated bounding box after scrolling into view
+    const updatedDestinationArea = await destination.boundingBox();
+
+    if (updatedDestinationArea)
+      // Move the mouse to the center of the randomForm area with offsets to simulate drag
+      await page.mouse.move(
+        updatedDestinationArea.x + offsetWidth,
+        updatedDestinationArea.y + offsetHeight,
+        { steps: 60 }, // Adding steps for smooth drag
+      );
+
+    // Release the mouse to drop the item
+    await page.mouse.up();
+  } else {
+    throw new Error('The item or target area is not visible or interactable');
+  }
+}
+
+async function deleteItemAfterDrop(page: Page, element: Locator) {
   //delete created item
   // await page.locator('#mat-snack-bar-container-live-1 svg').nth(1).click();
   const toasterDiv = await page.locator('.toasterDiv');
@@ -575,18 +600,20 @@ async function deleteItemAfterDrop(page: Page,element:Locator){
   const removeButton = page.getByRole('button', { name: 'Remove' });
   await removeButton.waitFor({ state: 'visible' });
   await removeButton.click();
-  await page.locator('app-button').filter({ hasText: 'Delete' }).locator('label').locator('svg').click();
+  await page
+    .locator('app-button')
+    .filter({ hasText: 'Delete' })
+    .locator('label')
+    .locator('svg')
+    .click();
   await page.waitForTimeout(1000);
   await element.waitFor({ state: 'detached' });
 }
 
-
-
-
 function generateRandomLowercaseString(length: number = 5): string {
-    const characters = 'abcdefghijklmnopqrstuvwxyz';
-    return Array.from({ length }, () => characters[Math.floor(Math.random() * characters.length)]).join('');
-  }
-
-
-
+  const characters = 'abcdefghijklmnopqrstuvwxyz';
+  return Array.from(
+    { length },
+    () => characters[Math.floor(Math.random() * characters.length)],
+  ).join('');
+}
