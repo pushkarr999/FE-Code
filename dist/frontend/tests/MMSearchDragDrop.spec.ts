@@ -101,7 +101,7 @@ test('Filter Field at Random Column', async ({ page }) => {
         apiCallCount,
         successfulStatuses,
         responseData,
-        fieldviewDroppedinTable
+        fieldviewDroppedinTable,
       );
     }
   });
@@ -113,7 +113,7 @@ test('Filter Field at Random Column', async ({ page }) => {
   const hasErrorClass = await toasterDiv.evaluate(
     (element) =>
       element.classList.contains('errorMessage') ||
-      element.classList.contains('errorsMessage')
+      element.classList.contains('errorsMessage'),
   );
 
   expect(hasErrorClass).toBe(false);
@@ -164,7 +164,7 @@ test('GroupBy Existing Field', async ({ page }) => {
     .highlight();
 
   const groupByColumn = await page.locator(
-    '#bodyGridMM > div:nth-child(2) > .grid-stack-content'
+    '#bodyGridMM > div:nth-child(2) > .grid-stack-content',
   );
   await groupByColumn.waitFor({ state: 'visible' });
   await groupByColumn.highlight();
@@ -224,7 +224,7 @@ test('GroupBy Existing Field', async ({ page }) => {
         apiCallCount,
         successfulStatuses,
         responseData,
-        fieldviewDroppedinTable
+        fieldviewDroppedinTable,
       );
     }
   });
@@ -236,7 +236,7 @@ test('GroupBy Existing Field', async ({ page }) => {
   const hasErrorClass = await toasterDiv.evaluate(
     (element) =>
       element.classList.contains('errorMessage') ||
-      element.classList.contains('errorsMessage')
+      element.classList.contains('errorsMessage'),
   );
 
   expect(hasErrorClass).toBe(false);
@@ -275,7 +275,7 @@ async function dragAndDropAtCenter(
   typeOfFeildItem: Locator,
   destination: Locator,
   offsetHeight: number,
-  offsetWidth: number
+  offsetWidth: number,
 ): Promise<void> {
   // Get the bounding box of the randomForm (destination)
   const destinationArea = await destination.boundingBox();
@@ -300,7 +300,7 @@ async function dragAndDropAtCenter(
         updatedDestinationArea.y +
           updatedDestinationArea.height / 2 +
           offsetHeight,
-        { steps: 60 } // Adding steps for smooth drag
+        { steps: 60 }, // Adding steps for smooth drag
       );
 
     // Release the mouse to drop the item
@@ -317,7 +317,7 @@ async function dragAndDropOnTop(
   typeOfFeildItem: Locator,
   destination: Locator,
   offsetHeight: number,
-  offsetWidth: number
+  offsetWidth: number,
 ): Promise<void> {
   // Get the bounding box of the randomForm (destination)
   const destinationArea = await destination.boundingBox();
@@ -338,7 +338,7 @@ async function dragAndDropOnTop(
       await page.mouse.move(
         updatedDestinationArea.x + offsetWidth,
         updatedDestinationArea.y + offsetHeight,
-        { steps: 60 } // Adding steps for smooth drag
+        { steps: 60 }, // Adding steps for smooth drag
       );
 
     // Release the mouse to drop the item
@@ -372,6 +372,6 @@ function generateRandomLowercaseString(length: number = 5): string {
   const characters = 'abcdefghijklmnopqrstuvwxyz';
   return Array.from(
     { length },
-    () => characters[Math.floor(Math.random() * characters.length)]
+    () => characters[Math.floor(Math.random() * characters.length)],
   ).join('');
 }

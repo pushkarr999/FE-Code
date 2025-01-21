@@ -1120,18 +1120,19 @@ export class ListViewComponent implements OnInit {
     console.log(
       '$exportData',
       structuredClone(data),
-      data.cta.click.detail.data.params,
+      data,
+      // data.cta.click.detail.data.params
     );
-    return;
+    // return;
     const userCredentials = this.commonService.getUserCredentials();
     const reportData = {
-      reportsId: data.cta.click.detail.data.params.resourceId,
+      reportId: data.cta.click.detail.data.params.resourceId,
       orgs_id: userCredentials.orgId,
       users_id: userCredentials.userId,
       roles_id: userCredentials.roleId,
     };
     console.log('reportData', reportData);
-    this.backendService.export({}).subscribe(
+    this.backendService.export(reportData).subscribe(
       (result) => {
         console.log('success', result);
         const contentDisposition = result.headers.get('Content-Disposition');
