@@ -1310,6 +1310,7 @@ export class FormBuilderComponent implements OnInit, OnChanges {
       // }
       //console.log('fieldsFormArray after pushing', this.fieldsFormArray);
     });
+    console.log('$oldvalue ', this.element.key, this.fieldsFormArray.value);
     this.commonService.setGlobalFormOldValue(
       this.element.key + '',
       mergeArrayOfObjects(structuredClone(this.fieldsFormArray.value))

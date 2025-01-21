@@ -49,7 +49,7 @@ export class ButtonComponent {
     private commonService: CommonService,
     private router: Router,
     private overlayContainer: OverlayContainer,
-    private renderer: Renderer2,
+    private renderer: Renderer2
   ) {}
 
   ngOnInit() {
@@ -70,7 +70,7 @@ export class ButtonComponent {
       if (type === 'menu') {
         this.commonService.setMenuOpen(true, this.menuTrigger);
         const overlayPane = document.querySelector(
-          '.cdk-overlay-pane .mat-mdc-menu-panel',
+          '.cdk-overlay-pane .mat-mdc-menu-panel'
         );
         if (overlayPane) {
           (overlayPane as HTMLElement).style.marginTop = '8px';
@@ -81,6 +81,16 @@ export class ButtonComponent {
           menuOpen.matMenuTrigger.closeMenu();
           this.commonService.setMenuOpen(false, null);
         }
+      }
+      console.log('$calling cta ', this.resourceId, item);
+      if (
+        item.edit &&
+        item.edit?.isEditable &&
+        item.cta !== undefined &&
+        item.cta['click'] != undefined &&
+        item.cta['click']?.detail?.data?.params != undefined
+      ) {
+        item.cta['click'].detail.data.params.resourceId = this.resourceId;
       }
 
       if (

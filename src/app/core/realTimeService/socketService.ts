@@ -35,8 +35,11 @@ export class SocketService {
     if (this.nameSpaceConnected != nameSpace) {
       if (this.socket) this.socket.disconnect();
 
-      const socketUrl =
+      let socketUrl =
         window.location.protocol + '//' + window.location.hostname;
+      if (socketUrl.includes('localhost')) {
+        socketUrl = 'https://uatworkflow.eazyiot.in';
+      }
       console.log('$socketUrl: ' + socketUrl);
       this.socket = io(socketUrl, {
         transports: ['websocket'], // Only allow WebSocket transport
