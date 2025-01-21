@@ -46,7 +46,10 @@ export class TextareaComponent implements ControlValueAccessor {
   @Input() element!: FieldInterface;
   @Input() selectedElement!: any;
   @Input() inMagicModal: boolean = false;
+  @Output() valueChange = new EventEmitter<any>();
+  @Input() tableInput!: any;
   @ViewChild('labelContent') labelContent!: ElementRef;
+  @Input() parentComponent!:string
   tooltipText: any = '';
 
   chips: string[] = [];
@@ -226,7 +229,9 @@ export class TextareaComponent implements ControlValueAccessor {
     if (this.router.url.includes('magic=true')) {
       this.magicModeEnabled = true;
     }
-
+    if (this.tableInput != undefined) {
+      this.element = structuredClone(this.element);
+    }
     if (this.element.valueType == REV_VALUETYPE_ENUM['ARRAY_OF_OBJECT']) {
       this.isObject = true;
     }
@@ -450,6 +455,8 @@ export class TextareaComponent implements ControlValueAccessor {
       this.newDataSubscription = this.commonService
         .getCodeUpdate()
         .subscribe((newCode: any) => {
+          console.log("Received code update", newCode);
+          
           // this.selectedElement['1240.theme'] = JSON.parse(newCode);
           // this.selectedElement['1240.theme'] = newCode.replaceAll(/[\s\r\n]+/g, '');
           // if (this.isExpression) {
@@ -504,6 +511,7 @@ export class TextareaComponent implements ControlValueAccessor {
           // }
         });
       if (this.selectedElement['1240'].valRepresentation == 47) {
+        // console.log("opening expression mode")
         this.openExpressionBuilder();
       } else if (this.selectedElement['1240'].valRepresentation == 28) {
         if (!this.element.fValue) {
@@ -654,11 +662,24 @@ export class TextareaComponent implements ControlValueAccessor {
   }
 
   inputChanges(event: any) {
+    console.log("inputChanges log in text area",event)
+    this.valueChange.emit({ value: event.target.value, key: this.element.key });
     this.valueChanged(event.target?.value);
+  }
+  ngOnChanges(change: SimpleChanges) {
+    if (change['tableInput'] != undefined) {
+      if (this.tableInput == '--') {
+        this.element.fValue = null;
+      } else {
+        this.element.fValue = structuredClone(this.tableInput);
+      }
+    }
   }
 
   valueChanged(value: any) {
+    console.log("Value changed", value);
     this.onChange(value);
+    this.valueChange.emit({value:value,key:this.element.key})
     this.element.fValue = value;
     if (typeof this.element.fValue == 'object') {
       this.getModel = JSON.stringify(this.element.fValue, null, 2);

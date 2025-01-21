@@ -67,6 +67,10 @@ export class RoleTableComponent implements OnInit {
     // No match found, return -1 and false
     return { index: -1, exists: false };
   }
+  ngOnDestroy(){
+    this.selectedSubscription?.unsubscribe();
+    this.groupByPaginationSubscription?.unsubscribe();
+  }
   updateAccessFromArrays(
     updatedArray: any[],
     dataSource: any[],
@@ -250,7 +254,7 @@ export class RoleTableComponent implements OnInit {
   }
 
   onChecked(element: any, action: string) {
-    if(this.magicModeEnabled){
+    if(!this.magicModeEnabled){
     let matchedObject = this.findObjectById(this.arrayOfModel, element.id);
     matchedObject = this.extractIdsFromObject(matchedObject);
     this.parsedArrayOfModel = this.transformObjectValuesToArray(

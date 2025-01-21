@@ -1032,6 +1032,9 @@ export class TableComponent implements OnChanges, AfterViewInit {
     //     this.showHiddenElements = hidden;
     //   });
     this.commonService.setTableColums(tableCol);
+    console.log("Logging the check condition", this.element.fValue == undefined ||
+      this.element.childs == undefined ||
+      (this.element.fValue != undefined && this.element.fValue.length == 0) )
     if (
       this.element.fValue == undefined ||
       this.element.childs == undefined ||
@@ -3329,6 +3332,7 @@ export class TableComponent implements OnChanges, AfterViewInit {
 
   //listens to changes in table and sets to fValue
   setProperty(event: any, index: number) {
+    console.log("setProperty log", event)
     let fValue = this.element.fValue;
     let value = event.value;
     let key = event.key;

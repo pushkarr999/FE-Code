@@ -1647,6 +1647,7 @@ export class TableCardComponent {
           let readRepresentation = columnPolicy['1240'].readRepresentation || 0;
           let editRepresentation = columnPolicy['1240'].editRepresentation || 0;
           if (element.fValue) {
+            // console.log("Logging edit mode log", editRepresentation)
             columnPolicy['1240'].valRepresentation = editRepresentation;
           } else {
             columnPolicy['1240'].valRepresentation = readRepresentation;
