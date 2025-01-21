@@ -3046,7 +3046,7 @@ export class UiBuilderComponent {
         id = navbarFields[obj];
       }
     }
-    console.log('logging navbarfields', item, id, navbarFields);
+    console.log('logging navbarfields',itemComponent, item, id, navbarFields);
 
     //! CAN BE OPTIMIZED
     let fieldViews: FieldInterface = {
@@ -3582,7 +3582,8 @@ export class UiBuilderComponent {
         key: data.key,
         _id: data._id,
         field_id: data._id,
-        'relation.source': data?.['relation.source']?.['_id'],
+        'relation.source': data?.['relation.source']?.key, //!WHY WAS RELATION.SOURCE SET AS ID?
+        
       };
       console.log('data in relation source', data);
 

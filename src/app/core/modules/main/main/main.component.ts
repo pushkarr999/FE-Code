@@ -899,7 +899,7 @@ export class MainComponent {
         const navbarFields = result.result.fields;
         const modalFields: any = {};
         navbarFields.forEach((field: FieldInterface) => {
-          if (field.fType == 12) {
+          if (field.fType == 12||field.fType==21) {
             modalFields[field.key + ''] = field._id;
           }
         });
