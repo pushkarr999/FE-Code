@@ -43,7 +43,7 @@ export class IconComponent {
   closeMenuTrigger(trigger: any) {}
 
   callCta(element: FieldInterface) {
-    if (!this.magicModeEnabled) {
+    if (!this.magicModeEnabled && this.element.canEdit) {
       this.isMenuOpen = !this.isMenuOpen;
       console.log('In callCta of icon component', this.isMenuOpen);
       this.commonService.callCta(element);

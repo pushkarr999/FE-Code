@@ -104,8 +104,12 @@
 
 <!-- Filter Icon Menu -->
 <mat-menu class="customMenu" #menu="matMenu" xPosition="before">
-  <app-loader *ngIf="loading" class="loaderContainer" type="searchView">
-  </app-loader>
+  <div class="loaderContainer" *ngIf="loading">
+    <mat-icon
+      class="iconStyle buttonLoader"
+      [svgIcon]="'buttonLoader'"
+    ></mat-icon>
+  </div>
   <app-filter-content
     *ngIf="testFlag && !noDataFound"
     [trigger]="filterIcon"

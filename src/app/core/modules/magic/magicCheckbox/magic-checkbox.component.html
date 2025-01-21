@@ -80,6 +80,7 @@
     class="checkboxInput"
     [(ngModel)]="element.fValue"
     type="checkbox"
+    [ngClass]="element.canEdit == false ? 'disabledCheck' : ''"
     [id]="element.key"
     (change)="toggleCheckbox($event, element.key)"
   />

@@ -22,7 +22,7 @@
       <span
         *ngIf="valueType != 0"
         [ngClass]="magicModeEnabled ? 'popup-title' : 'uc-popup-title'"
-        >{{elementData.title?elementData.title:'ValOptions'}}</span
+        >{{ elementData.title ? elementData.title : "ValOptions" }}</span
       >
       <span
         *ngIf="valueType == 0"
