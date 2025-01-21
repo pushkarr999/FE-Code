@@ -1365,44 +1365,11 @@ export class MainComponent {
           case 'changeOrgModal':
             this.changeOrgModal();
             break;
-          case 'exportData':
-            this.exportData(element);
-            break;
         }
       }
     }
   }
 
-  exportData(data: any): void {
-    this.backendService.export({}).subscribe(
-      (result: Blob) => {
-        console.log('success', result);
-
-        const url = window.URL.createObjectURL(result);
-        const a = document.createElement('a');
-        a.href = url;
-        a.download = 'dynamic_data.xlsx'; // Change file name if needed
-        a.click();
-        window.URL.revokeObjectURL(url);
-        // Create a Blob from the response data
-        // const blob = new Blob([result.data], {
-        //   type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
-        // });
-
-        // // Create a link element to download the file
-        // const link = document.createElement('a');
-        // link.href = window.URL.createObjectURL(blob);
-        // link.download = 'dynamic_data.xlsx';
-        // link.click();
-
-        // // Clean up the URL object after downloading
-        // window.URL.revokeObjectURL(link.href);
-      },
-      (err) => {
-        console.log('error', err);
-      }
-    );
-  }
   changeOrgModal() {
     console.log('Change Org initialized');
     this.dialog.open(ChangeOrgModalComponent, {

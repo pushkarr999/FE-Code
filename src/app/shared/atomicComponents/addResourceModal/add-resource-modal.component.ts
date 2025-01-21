@@ -35,7 +35,7 @@ export class AddRecourceModalComponent {
 
   activepage: number = 1;
   searchText: string = '';
-  itemsPerpage: number = 20  ;
+  itemsPerpage: number = 5;
 
   isLoading: boolean = true;
   isApiCalled: boolean = false;
@@ -162,7 +162,7 @@ export class AddRecourceModalComponent {
       this.displayedColumns.push('name');
       this.displayedColumns.push('key');
     }
-    if (this.data['useImport']) {      
+    if (this.data['useImport']) {
       this.displayedColumns.push('installStatus');
     }
     if (this.data['type'] == 'addRelation') {
@@ -218,10 +218,14 @@ export class AddRecourceModalComponent {
     } else {
       this.typeCollection = collection;
     }
-    console.log('Collection for add-resource',this.typeCollection,this.collectionTitle,this.data['collection']);
-    this.collectionTitle = this.typeCollection
-    
-  
+    console.log(
+      'Collection for add-resource',
+      this.typeCollection,
+      this.collectionTitle,
+      this.data['collection']
+    );
+    this.collectionTitle = this.typeCollection;
+
     const userCredentials = this.commonService.getUserCredentials();
     let listPayload: any = {
       orgs_id: userCredentials.orgId,
@@ -349,7 +353,7 @@ export class AddRecourceModalComponent {
       listPayload.fields.paginator.search = listPayload.fields.listTable.search;
     }
     this.isLoading = true;
-    
+
     if (this.data['useImport']) {
       listPayload.fields.paginator = 1;
       this.backendService.readResourceType(listPayload).subscribe(

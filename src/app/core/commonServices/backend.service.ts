@@ -60,6 +60,7 @@ export class BackendService {
     return this.http.post('http://localhost:3000/d', data, {
       headers,
       responseType: 'blob',
+      observe: 'response',
     });
   }
 

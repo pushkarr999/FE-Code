@@ -29,12 +29,16 @@ export class SocketService {
     roomId: string,
     tableData: any = {},
     fValue: any = {},
-    columnData: any = {},
+    columnData: any = {}
   ): any {
     // console.log('$Socket CONNECTING  ', nameSpace, roomId);
     if (this.nameSpaceConnected != nameSpace) {
       if (this.socket) this.socket.disconnect();
-      this.socket = io(CONFIG.SOCKET_URL, {
+
+      const socketUrl =
+        window.location.protocol + '//' + window.location.hostname;
+      console.log('$socketUrl: ' + socketUrl);
+      this.socket = io(socketUrl, {
         transports: ['websocket'], // Only allow WebSocket transport
         upgrade: false, // Disable upgrading from polling to WebSocket
       });
@@ -70,7 +74,7 @@ export class SocketService {
             const valueReturn: any = parseTypeSelectionAndM2MField(
               col,
               tableData,
-              true,
+              true
             );
             // console.log('UPDATING TABLE DATA: ', col.key,valueReturn);
             fValue[col.key as string] = valueReturn;
@@ -93,19 +97,19 @@ export class SocketService {
               changeDataInPolicy(
                 genericPolicy['header'],
                 message.data,
-                commonService,
+                commonService
               );
             if (genericPolicy['body'])
               changeDataInPolicy(
                 genericPolicy['body'],
                 message.data,
-                commonService,
+                commonService
               );
             if (genericPolicy['footer'])
               changeDataInPolicy(
                 genericPolicy['footer'],
                 message.data,
-                commonService,
+                commonService
               );
           }
           if (typeSpecificPolicy) {
@@ -113,20 +117,20 @@ export class SocketService {
               changeDataInPolicy(
                 typeSpecificPolicy['header'],
                 message.data,
-                commonService,
+                commonService
               );
             if (typeSpecificPolicy['body'])
               changeDataInPolicy(
                 typeSpecificPolicy['body'],
                 message.data,
-                commonService,
+                commonService
               );
 
             if (typeSpecificPolicy['footer'])
               changeDataInPolicy(
                 typeSpecificPolicy['footer'],
                 message.data,
-                commonService,
+                commonService
               );
 
             // makeGridsterPolicy(
@@ -166,7 +170,7 @@ export class SocketService {
   }
   leaveRoom = (roomId: string, socket: Socket) => {
     // console.log('$socket, leave room', roomId, socket);
-    if(socket){
+    if (socket) {
       socket.emit('leaveRoom', roomId);
       socket.off('commonServiceEmitter');
     }
