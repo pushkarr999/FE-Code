@@ -2576,6 +2576,15 @@ export function parseTypeSelectionAndM2MField(
           ) {
             keyOrId = '_id';
           }
+
+          if (
+            element &&
+            element.relation &&
+            element.relation.queryKey != null
+          ) {
+            keyOrId = element.relation.queryKey;
+          }
+
           return value[element.key as string] != undefined
             ? value[element.key as string][keyOrId]
             : null;
