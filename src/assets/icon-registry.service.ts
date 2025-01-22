@@ -1060,5 +1060,65 @@ export class IconRegistryService {
         '../assets/images/smallLoader.svg', //svg resource
       ),
     );
+    this.iconRegistry.addSvgIcon(
+      'datenew',
+      this.sanitizer.bypassSecurityTrustResourceUrl(
+        '../assets/images/Date_new.svg', //svg resource
+      ),
+    );
+    this.iconRegistry.addSvgIcon(
+      'dateandtimenew',
+      this.sanitizer.bypassSecurityTrustResourceUrl(
+        '../assets/images/Dateandtime_new.svg', //svg resource
+      ),
+    );
+    this.iconRegistry.addSvgIcon(
+      'm2m_new',
+      this.sanitizer.bypassSecurityTrustResourceUrl(
+        '../assets/images/m2m_new.svg', //svg resource
+      ),
+    );
+    this.iconRegistry.addSvgIcon(
+      'm21_new',
+      this.sanitizer.bypassSecurityTrustResourceUrl(
+        '../assets/images/m21_new.svg', //svg resource
+      ),
+    );
+    this.iconRegistry.addSvgIcon(
+      'multiselect_new',
+      this.sanitizer.bypassSecurityTrustResourceUrl(
+        '../assets/images/Multi_Select_new.svg', //svg resource
+      ),
+    );
+    this.iconRegistry.addSvgIcon(
+      'o2m_new',
+      this.sanitizer.bypassSecurityTrustResourceUrl(
+        '../assets/images/O2M_new.svg', //svg resource
+      ),
+    );
+    this.iconRegistry.addSvgIcon(
+      'related_new',
+      this.sanitizer.bypassSecurityTrustResourceUrl(
+        '../assets/images/Related_new.svg', //svg resource
+      ),
+    );
+    this.iconRegistry.addSvgIcon(
+      'selection_new',
+      this.sanitizer.bypassSecurityTrustResourceUrl(
+        '../assets/images/Selection_new.svg', //svg resource
+      ),
+    );
+    this.iconRegistry.addSvgIcon(
+      'string_new',
+      this.sanitizer.bypassSecurityTrustResourceUrl(
+        '../assets/images/String_new.svg', //svg resource
+      ),
+    );
+    this.iconRegistry.addSvgIcon(
+      'time_new',
+      this.sanitizer.bypassSecurityTrustResourceUrl(
+        '../assets/images/Time_new.svg', //svg resource
+      ),
+    );
   }
 }

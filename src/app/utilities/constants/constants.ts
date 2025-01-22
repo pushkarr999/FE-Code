@@ -166,6 +166,7 @@ export const REV_VAL_REPRESENTATION = {
   EXPRESSION_BUILDER: 47,
   CSS_EDITOR: 48,
   JSON_EDITOR: 49,
+  ROLE_TABLE: 50,
 };
 
 export const VALUE_TYPE_ENUM: EnumInterface = {
@@ -1223,18 +1224,21 @@ export const GROUPBY_FIELDS: DataInterface = {
 
 //! GIVE THE ID IN THE ARRAY AND NOT THE TYPE
 export const ADD_SIDEBAR_PER_VIEW: DataInterface = {
+  // '15', '16', '17'
   list: [
     [],
-    ['0', '1', '2', '3', '4', '5', '7', '8', '15', '16', '17', '18'],
+    ['0', '1', '2', '3', '4', '5', '6', '7', '8', '9', '10', '11', '12', '18'],
     [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 16, 17, 18],
   ],
+  // '15', '16', '17'
   detail: [
-    ['0', '1', '4', '5'],
-    ['0', '1', '2', '3', '4', '5', '6', '7', '8', '9', '15', '16', '17', '18'],
+    ['0', '1', '2', '5'],
+    ['0', '1', '2', '3', '4', '5', '6', '7', '8', '9', '10', '11', '12', '18'],
     [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 16, 17, 18],
   ],
-  search: [[], ['14', '15'], [0, 7, 4]],
-  navbar: [[], ['12', '15'], [12, 21]], //add 3 for accordion
+  // '14', '15'
+  search: [[], ['17', '18'], [0, 7, 4]],
+  navbar: [[], ['15', '18'], [12, 21]], //add 3 for accordion
   flow: [[], []],
 };
 
@@ -1272,6 +1276,12 @@ export const COMPONENT_LIST: any = [
     ],
   },
   {
+    icon: 'table',
+    id: 5,
+    help: 'Table',
+    defaultDisabled: true,
+  },
+  {
     icon: 'tab',
     id: 1,
     help: 'Tab',
@@ -1293,12 +1303,6 @@ export const COMPONENT_LIST: any = [
     icon: 'graph',
     id: 4,
     help: 'Canvas',
-    defaultDisabled: true,
-  },
-  {
-    icon: 'table',
-    id: 5,
-    help: 'Table',
     defaultDisabled: true,
   },
 ];
@@ -1336,6 +1340,12 @@ export const DEFAULT_WIDGET_DIMENSIONS: any = {
 };
 
 export const NEW_FIELD_LIST: any = [
+  {
+    icon: 'boolean',
+    id: 3,
+    defaultDisabled: true,
+    help: 'Boolean',
+  },
   {
     icon: 'integer',
     help: 'Integer',
@@ -1403,7 +1413,7 @@ export const NEW_FIELD_LIST: any = [
     ],
   },
   {
-    icon: 'string',
+    icon: 'string_new',
     help: 'String',
     id: 2,
     data: [
@@ -1436,39 +1446,50 @@ export const NEW_FIELD_LIST: any = [
     ],
   },
   {
-    icon: 'boolean',
-    id: 3,
-    defaultDisabled: true,
-    help: 'Boolean',
-  },
-  {
-    icon: 'dateAndTime',
-    id: 4,
-    defaultDisabled: true,
-    help: 'Datetime',
-  },
-
-  {
     id: 5,
-    icon: 'selection',
+    icon: 'selection_new',
     defaultDisabled: true,
     help: 'Selection',
   },
   {
+    icon: 'multiselect_new',
+    help: 'Multiple Selection',
+    defaultDisabled: true,
+    id: 16,
+  },
+  {
+    icon: 'dateandtimenew',
+    id: 4,
+    defaultDisabled: true,
+    help: 'Datetime',
+  },
+  {
+    icon: 'datenew',
+    help: 'Date',
+    defaultDisabled: true,
+    id: 17,
+  },
+  {
+    icon: 'time_new',
+    help: 'Time',
+    defaultDisabled: true,
+    id: 18,
+  },
+  {
     id: 6,
-    icon: 'one2many',
+    icon: 'o2m_new',
     defaultDisabled: true,
     help: 'One-to-many',
   },
   {
     id: 7,
-    icon: 'many2one',
+    icon: 'm21_new',
     defaultDisabled: true,
     help: 'Many-to-one',
   },
   {
     id: 8,
-    icon: 'many2many',
+    icon: 'm2m_new',
     defaultDisabled: true,
     help: 'Many-to-many',
   },
@@ -1570,24 +1591,6 @@ export const NEW_FIELD_LIST: any = [
     help: 'Existing Fields',
     defaultDisabled: true,
     id: 15,
-  },
-  {
-    icon: 'multiSelection',
-    help: 'Multiple Selection',
-    defaultDisabled: true,
-    id: 16,
-  },
-  {
-    icon: 'datetime',
-    help: 'Date',
-    defaultDisabled: true,
-    id: 17,
-  },
-  {
-    icon: 'time',
-    help: 'Time',
-    defaultDisabled: true,
-    id: 18,
   },
 ];
 
@@ -1745,6 +1748,7 @@ export const AFFECTED_FIELD_CHANGES = [
   'edit.isEditable',
   'visible.isVisible',
   'relation.expr',
+  'relation.source',
   '1240.theme',
   '1240.valRepresentation',
   'visibility',

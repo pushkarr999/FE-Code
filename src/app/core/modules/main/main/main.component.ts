@@ -32,6 +32,7 @@ import {
 } from 'src/app/utilities/constants/constants';
 import { Subscription } from 'rxjs';
 import { ChangeOrgModalComponent } from 'src/app/shared/atomicComponents/change-org-modal/change-org-modal.component';
+import { Location } from '@angular/common';
 
 @Component({
   selector: 'app-main',
@@ -49,6 +50,7 @@ export class MainComponent {
     private route: ActivatedRoute,
     private dialog: MatDialog,
     private backendService: BackendService,
+    private location: Location,
   ) {}
   breadcrumb!: BreadcrumbInterface[];
   magicModeEnabled: boolean = false;
@@ -344,15 +346,12 @@ export class MainComponent {
 
     this.activatedRouteSubscription = this.route.queryParams.subscribe(
       (params) => {
-        console.log('THESE ARE THE PARAMS', params);
-
         if (
           params &&
           Object.keys(params).length != 0 &&
           params['magic'] == undefined &&
           this.magicModeEnabled
         ) {
-          console.log('THESE ARE THE PARAMS', params);
           this.router.navigate([], { queryParams: { ...params, magic: true } });
         }
       },
@@ -906,7 +905,7 @@ export class MainComponent {
         const navbarFields = result.result.fields;
         const modalFields: any = {};
         navbarFields.forEach((field: FieldInterface) => {
-          if (field.fType == 12) {
+          if (field.fType == 12 || field.fType == 21) {
             modalFields[field.key + ''] = field._id;
           }
         });
@@ -1377,6 +1376,7 @@ export class MainComponent {
       }
     }
   }
+
   changeOrgModal() {
     console.log('Change Org initialized');
     this.dialog.open(ChangeOrgModalComponent, {
@@ -1446,26 +1446,51 @@ export class MainComponent {
           delete urlTree.queryParams['magic'];
         }
 
-        console.log('urlTree.toString()', urlTree.toString());
-
         // Update the URL and reload the page
         this.router
           .navigateByUrl(urlTree.toString(), {
             skipLocationChange: false,
           })
           .then(() => {
-            history.pushState(null, '', window.location.href);
-            history.pushState(null, '', window.location.href);
-
-            // Listen for 'popstate' events to prevent navigation
-            window.addEventListener('popstate', this.disableNavigation);
+            // history.pushState(null, '', window.location.href);
+            // history.pushState(null, '', window.location.href);
+            // // Listen for 'popstate' events to prevent navigation
+            // window.addEventListener('popstate', this.disableNavigation);
             // window.history.go(-1);
 
             this.getViewMap('');
           });
+        // Below logic is for when we go into list view from detail view and on exit of magic mode we want current detail view.
+      } else if (
+        this.router.url.includes('list?') &&
+        this.location.path().includes('detail?')
+      ) {
+        const navigateUrl = this.location.path();
+        const path = navigateUrl.slice(
+          navigateUrl.indexOf('#/') + 2,
+          navigateUrl.indexOf('?'),
+        );
+        const qParams = navigateUrl
+          .slice(navigateUrl.indexOf('?') + 1)
+          .split('&');
+        const queryParam: any = {};
+        for (let qP of qParams) {
+          const [key, value] = qP.split('=');
+          if (key !== 'magic' && key !== 'developer') {
+            queryParam[key] = value;
+          }
+        }
+        console.log(
+          'Main component.ts when url are different ',
+          queryParam,
+          ' path ',
+          path,
+        );
+        this.router.navigate([path], {
+          queryParams: queryParam,
+          skipLocationChange: false,
+        });
       } else {
-        console.log('INSIDE ELSE');
-
         // If 'navbar' is not in the URL, proceed with the existing logic
         if (
           this.router.url.includes('/detail?') &&
@@ -1488,12 +1513,11 @@ export class MainComponent {
               skipLocationChange: false,
             })
             .then(() => {
-              history.pushState(null, '', window.location.href);
-              history.pushState(null, '', window.location.href);
-
+              // history.pushState(null, '', window.location.href);
+              //history.pushState(null, '', window.location.href);
               // Listen for 'popstate' events to prevent navigation
-              window.addEventListener('popstate', this.disableNavigation);
-              window.history.go(-1);
+              //window.addEventListener('popstate', this.disableNavigation);
+              //window.history.go(-1);
             });
         } else {
           this.router
@@ -1510,12 +1534,11 @@ export class MainComponent {
               // do not trigger navigation
             })
             .then(() => {
-              history.pushState(null, '', window.location.href);
-              history.pushState(null, '', window.location.href);
-
+              //history.pushState(null, '', window.location.href);
+              //history.pushState(null, '', window.location.href);
               // Listen for 'popstate' events to prevent navigation
-              window.addEventListener('popstate', this.disableNavigation);
-              window.history.go(-1);
+              //window.addEventListener('popstate', this.disableNavigation);
+              //window.history.go(-1);
             });
         }
       }

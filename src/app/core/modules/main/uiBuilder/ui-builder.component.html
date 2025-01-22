@@ -416,8 +416,10 @@
               item.value['1240'].visible.isVisible) &&
             ((magicModeEnabled && !item.value.isVisible) ||
               item.value.isVisible) &&
-            VAL_REPRESENTATION[item.value['1240'].valRepresentation] ===
-              'TEXTAREA'
+            (VAL_REPRESENTATION[item.value['1240'].valRepresentation] ===
+              'TEXTAREA' ||
+              VAL_REPRESENTATION[item.value['1240'].valRepresentation] ===
+                'EXPRESSION_BUILDER')
           "
         >
           <!-- {{ item.value["1240"].layout.y }} -->
@@ -588,7 +590,7 @@
         <div
           [id]="item.key + gridKey + 'ui'"
           gs-autoPosition="false"
-          class="grid-stack-content width-200"
+          class="grid-stack-content"
           *ngIf="
             item.value['1240'].layout !== undefined &&
             item.value['1240'].valRepresentation !== undefined &&

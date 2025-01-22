@@ -242,7 +242,8 @@ export class SeeMoreModalComponent {
           const item = {
             _id: key,
             name: value,
-            check: this.data.fValue?.includes(key),
+
+            check: this.data.fValue.toString()?.includes(key.toString()),
           };
           if (item.check) {
             trueItems.push(item);
@@ -610,6 +611,7 @@ export class SeeMoreModalComponent {
               this.valueopt.push({
                 key: element[keyToMap],
                 _id: element[keyToMap],
+                oldKey: element['key'],
                 label: element.name,
               });
             });

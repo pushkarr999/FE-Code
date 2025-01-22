@@ -87,6 +87,9 @@
 
     ::ng-deep .mat-mdc-text-field-wrapper {
       height: inherit;
+      --mdc-outlined-text-field-focus-outline-color: #30d5c8;
+      --mdc-outlined-text-field-outline-color: #63666a;
+      --mdc-outlined-text-field-hover-outline-color: #30d5c8;
     }
 
     ::ng-deep .mat-mdc-text-field-wrapper:hover {
@@ -99,7 +102,7 @@
   }
 
   .textAreaFormField:hover:not(.disabled) {
-    border: 1px solid var(--Brand-brand-turquoise, #30d5c8);
+    // border: 1px solid var(--Brand-brand-turquoise, #30d5c8);
   }
 
   ::ng-deep
@@ -152,7 +155,7 @@
     overflow: hidden;
   }
   .textAreaFormField:hover:not(.disabled) {
-    border: 1px solid var(--Brand-brand-turquoise, #30d5c8);
+    // border: 1px solid var(--Brand-brand-turquoise, #30d5c8);
   }
   ::ng-deep
     .mdc-text-field--no-label:not(.mdc-text-field--textarea)

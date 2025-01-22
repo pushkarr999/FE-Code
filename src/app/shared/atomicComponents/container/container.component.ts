@@ -223,7 +223,9 @@ export class ContainerComponent {
       if (
         child['1240'].valRepresentation !=
           REV_VAL_REPRESENTATION['FORM_BUILDER'] &&
-        child['1240'].valRepresentation != REV_VAL_REPRESENTATION['TABLE_CARD']
+        child['1240'].valRepresentation !=
+          REV_VAL_REPRESENTATION['TABLE_CARD'] &&
+        child['1240'].valRepresentation != REV_VAL_REPRESENTATION['ROLE_TABLE']
       ) {
         isValidForm = false;
       }

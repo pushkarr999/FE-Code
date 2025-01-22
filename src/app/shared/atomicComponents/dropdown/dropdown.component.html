@@ -53,14 +53,17 @@
       *ngIf="
         element &&
         ((element[1240] &&
-          element[1240].visibility !== undefined &&
+          element[1240].visibility != undefined &&
           element[1240].visibility ==
             VISIBILITY_ENUM['LABEL_WITH_COLON_AND_VALUE']) ||
-          element[1240].visibility == VISIBILITY_ENUM['LABEL'] ||
+          (element[1240] &&
+            element[1240].visibility != undefined &&
+            element[1240].visibility == VISIBILITY_ENUM['LABEL']) ||
           (element.visibility !== undefined &&
             element.visibility ==
               VISIBILITY_ENUM['LABEL_WITH_COLON_AND_VALUE']) ||
-          element.visibility == VISIBILITY_ENUM['LABEL']) &&
+          (element.visibility !== undefined &&
+            element.visibility == VISIBILITY_ENUM['LABEL'])) &&
         element.help &&
         element.name &&
         element.name.length > 0
@@ -130,13 +133,20 @@
         [multiple]="
           element.fType == 6 ||
           element.fType == 8 ||
-          element['1240'].valRepresentation == 39
+          (element &&
+            element['1240'] &&
+            element['1240'].valRepresentation == 39)
         "
         disableRipple
       >
         <!-- Customize the display of the selected option -->
         <mat-select-trigger
-          *ngIf="dropdownValue && element['1240'].valRepresentation == 42"
+          *ngIf="
+            dropdownValue &&
+            element &&
+            element['1240'] &&
+            element['1240'].valRepresentation == 42
+          "
           class="matSelectTrigger"
         >
           <!-- Conditionally display the icon if available -->
@@ -157,7 +167,11 @@
         <!-- searchbar -->
         <div class="searchBox" (click)="inputClicked($event)">
           <div
-            *ngIf="element['1240'].valRepresentation == 42"
+            *ngIf="
+              element &&
+              element['1240'] &&
+              element['1240'].valRepresentation == 42
+            "
             class="searchOption"
             (click)="inputClicked($event)"
             disableRipple
@@ -198,7 +212,10 @@
         </mat-option>
         <div
           *ngIf="
-            element.valueOptions && element['1240'].valRepresentation != 42
+            element.valueOptions &&
+            element &&
+            element['1240'] &&
+            element['1240'].valRepresentation != 42
           "
           [ngClass]="!isDropdownLoaded ? 'hideOption' : ''"
         >
@@ -256,7 +273,10 @@
 
         <div
           *ngIf="
-            element.valueOptions && element['1240'].valRepresentation == 42
+            element.valueOptions &&
+            element &&
+            element['1240'] &&
+            element['1240'].valRepresentation == 42
           "
           class="dropDownIconContainer"
         >

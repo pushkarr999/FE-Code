@@ -3642,7 +3642,7 @@ export class UiBuilderComponent {
         key: data.key,
         _id: data._id,
         field_id: data._id,
-        'relation.source': data?.['relation.source']?.['_id'],
+        'relation.source': data?.['relation.source']?.['key'],
       };
       console.log('data in relation source', data);
 
