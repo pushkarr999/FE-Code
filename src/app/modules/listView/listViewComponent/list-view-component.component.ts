@@ -259,7 +259,7 @@ export class ListViewComponent implements OnInit {
         if (params['magic'] != undefined) {
           this.isMagicModeEnabled = params['magic'];
         }
-      }
+      },
     );
     // this.resourceId = this.route.url.split('/').at(-1) as string;
 
@@ -465,8 +465,8 @@ export class ListViewComponent implements OnInit {
           this.isMagicModeEnabled = element['isMagicEnabled'];
         //If groupby is applied and user navigates to magic mode then open normal list view
         // if (this.sfgData.sfg_type === 'group') {
-          this.commonService.setTableDataLoader(true);
-          this.getViewMap(true);
+        this.commonService.setTableDataLoader(true);
+        this.getViewMap(true);
         // }
       });
 
@@ -575,6 +575,12 @@ export class ListViewComponent implements OnInit {
 
   ngOnDestroy() {
     console.log('$list view Destroyed');
+    this.commonService.setSelectedElementKey({
+      key: '',
+      grid: '',
+      gridKey: '',
+    });
+
     this.updateDataInPolicySubscription &&
       this.updateDataInPolicySubscription.unsubscribe();
     this.commonService.setChipsForFilter([]);
@@ -1103,9 +1109,68 @@ export class ListViewComponent implements OnInit {
           case 'getData':
             this.getData(element);
             break;
+          case 'exportList':
+            this.exportData(element);
         }
       }
     }
+  }
+
+  exportData(data: any): void {
+    console.log(
+      '$exportData',
+      structuredClone(data),
+      data,
+      // data.cta.click.detail.data.params
+    );
+    // return;
+    const userCredentials = this.commonService.getUserCredentials();
+    const reportData = {
+      reportId: data.cta.click.detail.data.params.resourceId,
+      orgs_id: userCredentials.orgId,
+      users_id: userCredentials.userId,
+      roles_id: userCredentials.roleId,
+    };
+    console.log('reportData', reportData);
+    this.backendService.export(reportData).subscribe(
+      (result) => {
+        console.log('success', result);
+        const contentDisposition = result.headers.get('Content-Disposition');
+        let fileName = 'default_name.xlsx'; // Fallback if header is missing
+
+        if (contentDisposition) {
+          // const match = contentDisposition.match(/filename="(.+?)"/);
+
+          const match = contentDisposition.match(/filename="?([^"]+)"?/);
+          console.log('$contentDisposition ', contentDisposition, match);
+          if (match && match[1]) {
+            fileName = match[1];
+          }
+        }
+        const url = window.URL.createObjectURL(result.body as Blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = fileName; // Change file name if needed
+        a.click();
+        window.URL.revokeObjectURL(url);
+        // Create a Blob from the response data
+        // const blob = new Blob([result.data], {
+        //   type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
+        // });
+
+        // // Create a link element to download the file
+        // const link = document.createElement('a');
+        // link.href = window.URL.createObjectURL(blob);
+        // link.download = 'dynamic_data.xlsx';
+        // link.click();
+
+        // // Clean up the URL object after downloading
+        // window.URL.revokeObjectURL(link.href);
+      },
+      (err) => {
+        console.log('error', err);
+      },
+    );
   }
 
   createSfgData(gridsterPolicy: any) {
@@ -1568,12 +1633,19 @@ export class ListViewComponent implements OnInit {
       //   crumb.url == lastCrumb.url)
       if (
         !this.breadcrumb.length ||
-        (lastCrumb && crumb && lastCrumb.params.tabId != crumb.params.tabId)
+        (lastCrumb &&
+          crumb &&
+          ((crumb.url != lastCrumb.url &&
+            lastCrumb.params.tabId == crumb.params.tabId) ||
+            lastCrumb.params.tabId != crumb.params.tabId))
       ) {
         if (
           (secondLastCrumb &&
             secondLastCrumb.url == 'graphical' &&
             crumb.url == lastCrumb.url) ||
+          (crumb.url != lastCrumb.url &&
+            lastCrumb.params.collectionId == crumb.params.collectionId &&
+            lastCrumb.params.tabId == crumb.params.tabId) ||
           (lastCrumb.params.collectionId != crumb.params.collectionId &&
             lastCrumb.params.tabId != crumb.params.tabId)
         ) {

@@ -260,13 +260,13 @@ export class ChooseOrgComponent implements OnInit {
           const userId = getTokenResult.body.result._id;
           const roleId = getTokenResult.body.result.orgs[0].roles_id;
           const emailId = getTokenResult.body.result.email;
-          const orgName=getTokenResult.body.result.orgs[0].orgs_name
+          const orgName = getTokenResult.body.result.orgs[0].orgs_name;
           const data = {
             orgId: orgId,
             userId: userId,
             roleId: roleId,
             emailId: emailId,
-            orgName:orgName
+            orgName: orgName,
           };
           this.commonService.setUserCredentials(data);
         }

@@ -5,10 +5,10 @@
   justify-content: center;
   position: relative;
   --mat-table-header-container-height: 32px;
-    --mat-table-footer-container-height: 32px;
-    --mat-table-row-item-container-height: 32px;
-    --mat-table-row-item-label-text-size:12px;
-  .tableDetailNotLoading{
+  --mat-table-footer-container-height: 32px;
+  --mat-table-row-item-container-height: 32px;
+  --mat-table-row-item-label-text-size: 12px;
+  .tableDetailNotLoading {
     height: 100%;
     width: 100%;
   }
@@ -25,21 +25,20 @@
       display: flex;
       flex-direction: column;
     }
-    .roleTableHeader{
+    .roleTableHeader {
       height: 40px;
-    display: flex
-;
-    justify-content: space-between;
-    padding: 4px 16px;
-    text-align: center;
-    align-items: center;
+      display: flex;
+      justify-content: space-between;
+      padding: 4px 16px;
+      text-align: center;
+      align-items: center;
     }
-    .titleContainer{
+    .titleContainer {
       width: 50%;
       display: flex;
-      justify-content: start
+      justify-content: start;
     }
-    .paginatorAndSaveCOntainer{
+    .paginatorAndSaveCOntainer {
       width: 50%;
       display: flex;
       justify-content: end;
@@ -60,14 +59,13 @@
       border: 1px solid #e7e7e7; /* Optional: Add cell borders */
       border-width: 0px 1px 1px 0px;
 
-border-style: solid;
+      border-style: solid;
 
-border-color: #E7E7E7;
-
+      border-color: #e7e7e7;
 
       overflow: hidden; /* Prevent content from overflowing */
       white-space: nowrap; /* Keep text in a single line */
-      color:#6C757D;
+      color: #6c757d;
       font-size: 12px;
       font-weight: 500;
     }
@@ -86,24 +84,24 @@ border-color: #E7E7E7;
     }
   }
 }
-.tableTitle{
+.tableTitle {
   font-size: 14px;
   color: #212529;
   font-weight: 600;
 }
-.saveIconClass{
+.saveIconClass {
   scale: 1;
-    width: 24px;
-    cursor: pointer;
-    stroke: #326EE9;
+  width: 24px;
+  cursor: pointer;
+  stroke: #326ee9;
 }
-.iconWrapper{
+.iconWrapper {
   display: flex;
   justify-content: end;
   width: 48px;
   align-items: center;
 }
-.paginator{
+.paginator {
   padding-bottom: 16px;
 }
 .buttonLoader {

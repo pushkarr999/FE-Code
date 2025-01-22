@@ -33,6 +33,7 @@ export class ExpressionComponent implements OnInit {
   @Output() expressionChanged: EventEmitter<any> = new EventEmitter<any>();
   @Input() isParent: boolean = true;
   @Input() expressionRelationValue: Array<any> = [];
+  @Input() fieldSource!: string;
   collection!: string;
   activatedRouteSubscription!: Subscription;
   isMagicMode: boolean = false;
@@ -49,6 +50,10 @@ export class ExpressionComponent implements OnInit {
     name: 'Field',
     canEdit: true,
     key: 'exprfields',
+    fType: 7,
+    '1240': {
+      visibility: 1,
+    },
     valueOptions: [
       {
         key: 'activity',
@@ -68,6 +73,10 @@ export class ExpressionComponent implements OnInit {
     name: 'Operator',
     key: 'exproperator',
     canEdit: true,
+    fType: 4,
+    '1240': {
+      visibility: 1,
+    },
     valueOptions: [
       {
         key: 'eq',
@@ -115,17 +124,26 @@ export class ExpressionComponent implements OnInit {
     name: 'Value',
     canEdit: true,
     key: 'exprvalue',
+    '1240': {
+      visibility: 1,
+    },
   };
   relationalValueElement = {
     name: 'Value',
     canEdit: true,
     key: 'exprvalue',
     valueOptions: [],
+    '1240': {
+      visibility: 1,
+    },
   };
   booleanElement: any = {
     name: 'Value',
     canEdit: true,
     key: 'exprvalue',
+    '1240': {
+      visibility: 1,
+    },
     valueOptions: [
       {
         key: true,
@@ -251,7 +269,12 @@ export class ExpressionComponent implements OnInit {
     if (valueOptions) {
       valueOption = valueOption;
     }
+    if (!fType && field.fType) {
+      fType = field.fType;
+    }
     if ((field as any).expr_operator) delete (field as any).expr_operator;
+    if (field.key === 'exprfields' && this.fieldSource)
+      (field as any)['relation.expr'] = this.fieldSource;
     if (fType !== undefined && field.valueOptions) {
       if (field.name == 'Operator') {
         valueOption = field.valueOptions?.filter(
@@ -290,13 +313,8 @@ export class ExpressionComponent implements OnInit {
           ) as string;
           item.value = fValue;
         } else if (
-          (fType == REV_TYPE_ENUM['SELECTION'] &&
-            item.valueType == REV_TYPE_ENUM['INTEGER']) ||
-          [
-            REV_TYPE_ENUM['DATETIME'],
-            REV_TYPE_ENUM['DATE'],
-            REV_TYPE_ENUM['TIME'],
-          ].includes(fType)
+          fType == REV_TYPE_ENUM['SELECTION'] &&
+          item.valueType == REV_TYPE_ENUM['INTEGER']
         ) {
           item.value = parseInt(fValue as string);
         } else if (
@@ -419,6 +437,7 @@ export class ExpressionComponent implements OnInit {
     //     return fvalue;
     //   }
     // }
+    // console.log("find matching key in expression.ts ", array, " fValue ", fvalue, " isRelation ", isRelation)
     if (!isRelation) {
       const index = array.findIndex(
         (obj: { key: string }) => obj.key === fvalue,

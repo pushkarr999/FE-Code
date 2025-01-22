@@ -142,9 +142,8 @@ export class TabsComponent implements AfterViewInit {
   }
 
   ngOnInit() {
-
-    if(this.element.childs == undefined || this.element.childs == null){
-      this.element.childs = {}
+    if (this.element.childs == undefined || this.element.childs == null) {
+      this.element.childs = {};
     }
     //set Tab Index or get if re-init
     this.activatedRouteSubscription = this.activatedRoute.queryParams.subscribe(
@@ -173,6 +172,7 @@ export class TabsComponent implements AfterViewInit {
       this.commonService.setTabIndexes(this.element.key, this.lastTabIndex);
     }
     console.log('TAB INIT CALLED', tabIndexes);
+
     if (isNotPresent(tabIndexes[this.element.key])) {
       console.log('TAB INIT CALLED', tabIndexes);
       this.activeTabKey = Object.keys(this.element.childs).sort((a, b) => {
@@ -356,7 +356,7 @@ export class TabsComponent implements AfterViewInit {
           });
           // this.commonService.setMagicModeLoaderListener(true);
           const element = document.getElementById(elementKey.key + 'tab');
-          if (element !== undefined) {
+          if (element !== undefined && element !== null) {
             this.renderer.setStyle(element, 'outline', '1px solid #30D5C8');
             this.renderer.setStyle(element, 'outline-offset', '-3px');
           }
@@ -880,6 +880,27 @@ export class TabsComponent implements AfterViewInit {
         this.noOfTabs += 1;
       }
       this.checkPagination();
+
+      const selectedElement = this.commonService.getSelectedElementKey();
+
+      if (
+        this.magicModeEnabled &&
+        selectedElement.grid == GRID_TYPES[3] &&
+        this.tabs[selectedElement.key] !== undefined
+      ) {
+        this.commonService.handleSelect({
+          field: this.tabs[selectedElement.key],
+          action: 'edit',
+        });
+        // this.commonService.setMagicModeLoaderListener(true);
+        const element = document.getElementById(selectedElement.key + 'tab');
+        if (element !== undefined) {
+          this.renderer.setStyle(element, 'outline', '1px solid #30D5C8');
+          this.renderer.setStyle(element, 'outline-offset', '-3px');
+        }
+
+        this.commonService.setSelectedElementKey(selectedElement);
+      }
     }, 20);
   }
 
@@ -1043,6 +1064,16 @@ export class TabsComponent implements AfterViewInit {
     });
     let key = objectKeys[this.activeTabIndex];
     this.gridsterPolicy = this.element.childs[key].childs || {};
+
+    //set height of tab according to container
+    let policyKeys = Object.keys(this.gridsterPolicy);
+    if (policyKeys.length > 0) {
+      let containerPolicy = this.gridsterPolicy[policyKeys[0]];
+      let layout = containerPolicy['1240'].layout;
+
+      this.element.layout.rows = layout.rows + 4;
+    }
+
     this.isTabLoading = false;
   }
 
@@ -1349,6 +1380,13 @@ export class TabsComponent implements AfterViewInit {
           // this.commonService.changePage(0);
           floatingWindow['fieldviews_id'] = this.fieldViewData[0]._id;
           console.log('Sending data to floating window ', floatingWindow);
+
+          this.commonService.setSelectedElement({
+            key: id,
+            grid: GRID_TYPES[3],
+            gridKey: this.gridKey,
+          });
+
           this.commonService.handleSelect({
             field: floatingWindow as any,
             action: 'create',

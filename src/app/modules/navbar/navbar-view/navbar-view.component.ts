@@ -42,6 +42,11 @@ export class NavbarViewComponent {
   viewMap!: ViewMapInterface;
 
   ngOnDestroy() {
+    this.commonService.setSelectedElementKey({
+      key: '',
+      grid: '',
+      gridKey: '',
+    });
     if (this.updateDataInPolicySubscription)
       this.updateDataInPolicySubscription.unsubscribe();
     if (this.pageListenerSubscription)

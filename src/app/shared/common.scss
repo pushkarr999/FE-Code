@@ -108,3 +108,15 @@
 .border-top-right-radius-6px {
   border-top-right-radius: 6px;
 }
+
+.invisibleFieldGradient {
+  background: repeating-linear-gradient(
+    135deg,
+    rgba(0, 0, 0, 0.05),
+    rgba(0, 0, 0, 0.05) 10px,
+    transparent 10px,
+    transparent 20px
+  );
+  border-radius: 8px;
+  padding: 10px;
+}

@@ -4,11 +4,30 @@
   [customStyle]="element"
 >
   <div *ngIf="element !== undefined" class="formHeaderHC">
-    <p class="formTitleNew">{{ element.name }}</p>
+    <p
+      class="formTitleNew"
+      *ngIf="
+        formType == undefined || (formType != undefined && formType.includes(0))
+      "
+    >
+      {{ element.name }}
+    </p>
+
+    <p
+      class="formTitleNew"
+      *ngIf="
+        formType == undefined ||
+        (formType != undefined && !formType.includes(0))
+      "
+    ></p>
 
     <div class="formIcons">
       <mat-icon
-        *ngIf="!isLoading"
+        *ngIf="
+          !isLoading &&
+          (formType == undefined ||
+            (formType != undefined && formType.includes(1)))
+        "
         [ngStyle]="{
           cursor:
             (magicModeEnabled ||
@@ -55,6 +74,10 @@
         [svgIcon]="'refresh'"
         [customStyle]="formTheme"
         (click)="onRefresh()"
+        *ngIf="
+          formType == undefined ||
+          (formType != undefined && formType.includes(2))
+        "
         class="buttonState"
       ></mat-icon>
     </div>

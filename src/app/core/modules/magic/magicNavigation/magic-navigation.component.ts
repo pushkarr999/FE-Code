@@ -100,6 +100,7 @@ export class MagicNavigationComponent implements OnInit, OnDestroy {
   isWorkFlow: boolean = false;
   workflowListFetched: boolean = false;
   viewMapRecordSubscription!: Subscription;
+  activatedRouteSubscription!: Subscription;
   completeViewMapSubscription!: Subscription;
   developerMode: boolean = false;
   isNavigatedData = false;
@@ -174,38 +175,44 @@ export class MagicNavigationComponent implements OnInit, OnDestroy {
           this.getViewMapList();
         }
       });
-    this.activeRoute.queryParams.subscribe((params) => {
-      const navigationData = this.router.getCurrentNavigation();
-      if (
-        navigationData != null &&
-        navigationData.extras != null &&
-        navigationData.extras.state != null
-      ) {
-        this.isNavigatedData = true;
-      } else {
-        this.isNavigatedData = false;
-      }
-      if (params && Object.keys(params).length != 0 && !this.isNavigatedData) {
-        this.selectedCollection = params['collection'];
-        this.collectionId = params['collectionId'];
-        this.tabId = params['tabId'];
+    this.activatedRouteSubscription = this.activeRoute.queryParams.subscribe(
+      (params) => {
+        const navigationData = this.router.getCurrentNavigation();
         if (
-          this.selectedCollection == 'workflows' &&
-          (this.router.url.includes('detail?') ||
-            this.router.url.includes('flow?')) &&
-          !this.workflowListFetched
+          navigationData != null &&
+          navigationData.extras != null &&
+          navigationData.extras.state != null
         ) {
-          this.getWorkflowList();
+          this.isNavigatedData = true;
         } else {
-          this.workflowListFetched = false;
+          this.isNavigatedData = false;
         }
-        console.log(
-          'Navigation Type in magic-navigation activated route ',
-          params,
-        );
-        this.navigationType.fValue = params['tabId'];
-      }
-    });
+        if (
+          params &&
+          Object.keys(params).length != 0 &&
+          !this.isNavigatedData
+        ) {
+          this.selectedCollection = params['collection'];
+          this.collectionId = params['collectionId'];
+          this.tabId = params['tabId'];
+          if (
+            this.selectedCollection == 'workflows' &&
+            (this.router.url.includes('detail?') ||
+              this.router.url.includes('flow?')) &&
+            !this.workflowListFetched
+          ) {
+            this.getWorkflowList();
+          } else {
+            this.workflowListFetched = false;
+          }
+          console.log(
+            'Navigation Type in magic-navigation activated route ',
+            params,
+          );
+          this.navigationType.fValue = params['tabId'];
+        }
+      },
+    );
     //this.router;
     console.log('route selected ', this.router.url);
     if (this.location.path().includes('list?')) {
@@ -289,6 +296,7 @@ export class MagicNavigationComponent implements OnInit, OnDestroy {
   }
   ngOnDestroy(): void {
     this.viewMapRecordSubscription?.unsubscribe();
+    this.activatedRouteSubscription?.unsubscribe();
   }
   selectView(index: number, url: string) {
     if (index === this.activeViewIndex && !this.collectionChangedFlag) return;

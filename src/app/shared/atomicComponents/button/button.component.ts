@@ -82,6 +82,19 @@ export class ButtonComponent {
           this.commonService.setMenuOpen(false, null);
         }
       }
+      console.log('$calling cta ', this.resourceId, item);
+      if (
+        item.edit &&
+        item.edit?.isEditable &&
+        item.cta !== undefined &&
+        item.cta['click'] != undefined &&
+        item.cta['click']?.detail?.data?.params != undefined
+      ) {
+        if(this.resourceId){
+
+          item.cta['click'].detail.data.params.resourceId = this.resourceId;
+        }
+      }
 
       if (
         item.edit &&

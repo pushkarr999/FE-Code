@@ -1,4 +1,4 @@
-<div class="toggleContainer" [customStyle]="element">
+<div class="toggleContainer" [customStyle]="element" (click)="stopPropogation($event)">
   <div
     class="labelAndIcon"
     [ngStyle]="{ cursor: magicModeEnabled ? 'pointer' : '' }"
@@ -95,14 +95,19 @@
     <input
       type="checkbox"
       [(ngModel)]="element.fValue"
+      
       (ngModelChange)="valueChanged($event)"
       [disabled]="!element.canEdit || (magicModeEnabled && !inMagicModal)"
       [ngClass]="{ disabledToggle: !element.canEdit }"
     />
     <span
       class="slider"
-      [ngClass]="element.fValue ? 'checked' : 'unchecked'"
-      [ngClass]="{ disabledToggle: !element.canEdit }"
+      (click)="stopPropogation($event)"
+      [ngClass]="{
+        disabledToggle: !element.canEdit,
+        checked: element.fValue,
+        unchecked: !element.fValue,
+      }"
       [ngStyle]="{
         cursor:
           element.canEdit && (!magicModeEnabled || inMagicModal)

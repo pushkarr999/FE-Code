@@ -17,7 +17,10 @@ import { MAT_DIALOG_DATA, MatDialogRef } from '@angular/material/dialog';
 // } from 'angular-gridster2';
 // import { BackendService } from 'src/app/core/commonServices/backend.service';
 // import { CommonService } from 'src/app/core/commonServices/common.service';
-import { TYPE_ENUM_ICON, VAL_REPRESENTATION } from 'src/app/utilities/constants/constants';
+import {
+  TYPE_ENUM_ICON,
+  VAL_REPRESENTATION,
+} from 'src/app/utilities/constants/constants';
 import { isNotPresent, showAPIStatus } from 'src/app/utilities/helpers';
 import FieldInterface from 'src/app/utilities/interfaces/field.interface';
 
@@ -47,7 +50,7 @@ import { ActivatedRoute } from '@angular/router';
 export class NewFieldModalComponent implements OnInit, AfterViewInit {
   elementData: any = {};
   isLoading: boolean = false;
-  title:string='Create New Field'
+  title: string = 'Create New Field';
   constructor(
     // @Inject(MAT_DIALOG_DATA) public elementData: any,wwe
     public dialogRef: MatDialogRef<NewFieldModalComponent>,
@@ -69,6 +72,50 @@ export class NewFieldModalComponent implements OnInit, AfterViewInit {
     canEdit: true,
     fValue: '',
     placeholder: 'Enter key',
+  };
+  formHeaderContentField: FieldInterface = {
+    name: 'Header Content',
+    canEdit: true,
+    fValue: '',
+    valueOptions: [
+      {
+        key: 0,
+        label: 'Label',
+      },
+      {
+        key: 1,
+        label: 'Save Button',
+      },
+      {
+        key: 2,
+        label: 'Fetch Button',
+      },
+    ],
+    isMultiSelect: true,
+    placeHolder: 'Choose form header',
+  };
+  formFetchSource: FieldInterface = {
+    name: 'Source For Fetch',
+    canEdit: false,
+    valueOptions: [
+      {
+        key: 0,
+        label: 'Software',
+      },
+      {
+        key: 1,
+        label: 'Hardware',
+      },
+    ],
+    fValue: undefined,
+    placeHolder: 'Choose fetch source',
+  };
+  formPartialEdit: FieldInterface = {
+    name: 'Partial Edit',
+    canEdit: false,
+    fValue: false,
+    visibility: 2,
+    placeHolder: '',
   };
   dataTypeField: FieldInterface = {
     name: 'Data Type',
@@ -126,12 +173,14 @@ export class NewFieldModalComponent implements OnInit, AfterViewInit {
   };
 
   buttonId: string = '';
+  componentType: string = '';
   saveOrNext: boolean = false;
   keyFieldChanged: boolean = false;
   transformedKey: string = '';
 
   ngOnInit(): void {
     this.buttonId = this.data?.id;
+    this.componentType = this.data?.componentType;
 
     if (
       this.buttonId == '5' ||
@@ -144,21 +193,26 @@ export class NewFieldModalComponent implements OnInit, AfterViewInit {
       this.saveOrNext = true;
     }
 
-    if (this.buttonId === '5') {
+    if (this.buttonId === '5' && this.componentType != 'components') {
       this.dataTypeField['valueOptions'] = this.selectValueOptions;
-    } else if (this.buttonId == '16') {
+    } else if (this.buttonId == '16' && this.componentType != 'components') {
       this.dataTypeField['valueOptions'] = this.multiSelectValueOptions;
-    }setTimeout(()=>{
-   },0)
+    }
+    setTimeout(() => {}, 0);
   }
   ngAfterViewInit(): void {
     console.log(
-      'elementData.buttonId',this.data?.item?.data?.[0].fType,
-      structuredClone(this.data), 
-   
+      'elementData.buttonId',
+      this.data?.item?.data?.[0].fType,
+      structuredClone(this.data),
     );
-    if(this.data && this.data.item && this.data.item.data && this.data.item.data[0]){
-      this.title=TYPE_ENUM_ICON[this.data.item.data[0].fType]
+    if (
+      this.data &&
+      this.data.item &&
+      this.data.item.data &&
+      this.data.item.data[0]
+    ) {
+      this.title = TYPE_ENUM_ICON[this.data.item.data[0].fType];
     }
   }
 
@@ -186,6 +240,19 @@ export class NewFieldModalComponent implements OnInit, AfterViewInit {
 
   onOptionSelected(event: any, dropdown: string) {
     const value = event.value;
+    if (dropdown == 'formHeader') {
+      if (event.value && event.value.includes(2)) {
+        this.formFetchSource.canEdit = true;
+      } else {
+        this.formFetchSource.canEdit = false;
+      }
+
+      if (event.value && event.value.includes(1)) {
+        this.formPartialEdit.canEdit = true;
+      } else {
+        this.formPartialEdit.canEdit = false;
+      }
+    }
   }
 
   onNoClick(): void {
@@ -204,7 +271,10 @@ export class NewFieldModalComponent implements OnInit, AfterViewInit {
       this.data.item.data[0]['name'] = this.labelField.fValue;
       this.data.item.data[0]['key'] = this.keyField.fValue.replace(/\s/g, '');
 
-      if (this.buttonId === '5' || this.buttonId === '16') {
+      if (
+        (this.buttonId === '5' || this.buttonId === '16') &&
+        this.componentType != 'components'
+      ) {
         if (
           this.dataTypeField?.fValue != null &&
           this.dataTypeField.fValue !== ''
@@ -213,21 +283,10 @@ export class NewFieldModalComponent implements OnInit, AfterViewInit {
             this.dataTypeField.fValue,
             10,
           );
-          console.log(
-            'no error new-field-modal',
-            this.labelField,
-            this.keyField,
-            this.dataTypeField,
-          );
+
           this.dialogRef.close(this.data);
           return;
         } else {
-          console.log(
-            'error new-field-modal invalid value type',
-            this.labelField,
-            this.keyField,
-            this.dataTypeField,
-          );
           this.snackBar.openFromComponent(
             ToasterComponent,
             showAPIStatus([], 'Invalid Data Type', 'mail'),
@@ -236,20 +295,40 @@ export class NewFieldModalComponent implements OnInit, AfterViewInit {
         }
       }
 
+      if (this.buttonId === '0' && this.componentType == 'components') {
+        if (
+          this.formHeaderContentField.fValue == '' ||
+          this.formHeaderContentField.fValue == undefined
+        ) {
+          let fValue = this.formHeaderContentField.fValue;
+          if (Object.keys(fValue).length == 0) {
+            this.snackBar.openFromComponent(
+              ToasterComponent,
+              showAPIStatus([], 'Please select header content', 'mail'),
+            );
+            return;
+          }
+        } else {
+          //if fetch is selected ensure fetch source is selected
+          let fValue = this.formHeaderContentField.fValue;
+          this.data.item.data[1]['formType'] = fValue;
+          this.data.item.data[1]['partialEdit'] = this.formPartialEdit.fValue;
+          if (fValue.includes(2)) {
+            if (this.formFetchSource.fValue == undefined) {
+              this.snackBar.openFromComponent(
+                ToasterComponent,
+                showAPIStatus([], 'Please select fetch source', 'mail'),
+              );
+              return;
+            } else {
+              this.data.item.data[1]['readSource'] =
+                this.formFetchSource.fValue;
+            }
+          }
+        }
+      }
       this.dialogRef.close(this.data);
-      console.log(
-        'no error new-field-modal',
-        this.labelField,
-        this.keyField,
-        this.dataTypeField,
-      );
     } else {
-      console.log(
-        'error new-field-modal invalid label and key',
-        this.labelField,
-        this.keyField,
-        this.dataTypeField,
-      );
       this.snackBar.openFromComponent(
         ToasterComponent,
         showAPIStatus([], 'Invalid Label or Key', 'mail'),

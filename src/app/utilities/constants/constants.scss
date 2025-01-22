@@ -1,6 +1,6 @@
 * {
-  --h1-medium-color: #212529 --h1-semibold-color: #212529 --h1-medium-weight:
-    500 --h1-semibold-weight: 600 --white-color: #ffffff;
+  --h1-medium-color: #212529 --h1-semibold-color: #212529
+    --h1-medium-weight: 500 --h1-semibold-weight: 600 --white-color: #ffffff;
   --primary-color: #326ee9;
   --text-body-1-color: #354669;
   --text-body-2-color: #5b6885;
@@ -31,6 +31,10 @@
   --table-border-color: #eaf1f8;
   --table-header-text-color: #354669;
   --table-body-text-color: #5b6885;
+
+  --icon-hover: #f8f9fa;
+  --icon-active: #e9ecef;
+  --icon-disabled-stroke: #dee2e6;
 
   --sideNav-background-color: #f3f6fa;
 

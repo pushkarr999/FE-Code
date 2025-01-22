@@ -4,7 +4,7 @@ import { Component } from '@angular/core';
 import { CommonService } from './core/commonServices/common.service';
 import { Subscription } from 'rxjs';
 import { CONFIG } from './utilities/constants/constants';
-
+import { Title } from '@angular/platform-browser';
 @Component({
   selector: 'app-root',
   templateUrl: './app.component.html',
@@ -30,7 +30,10 @@ export class AppComponent {
     private iconRegistryService: IconRegistryService,
     private commonService: CommonService,
     private router: Router,
+    private titleService: Title,
   ) {
+    if (window.origin.includes('admin.eazyiot.in'))
+      this.titleService.setTitle('Admin - EazyIoT (Beta)');
     // localStorage.setItem('breadcrumb', '');
     // this.subscription =router.events.subscribe((event)=>{
     //   if(event instanceof NavigationStart){

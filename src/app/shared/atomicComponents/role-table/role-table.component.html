@@ -42,7 +42,9 @@
               <input
                 type="checkbox"
                 [disabled]="magicModeEnabled"
-                [ngStyle]="{cursor:magicModeEnabled?'not-allowed':'pointer'}"
+                [ngStyle]="{
+                  cursor: magicModeEnabled ? 'not-allowed' : 'pointer',
+                }"
                 [(ngModel)]="element.view"
                 (ngModelChange)="onChecked(element, 'access.view')"
               />
@@ -57,7 +59,9 @@
               <input
                 type="checkbox"
                 [disabled]="magicModeEnabled"
-                [ngStyle]="{cursor:magicModeEnabled?'not-allowed':'pointer'}"
+                [ngStyle]="{
+                  cursor: magicModeEnabled ? 'not-allowed' : 'pointer',
+                }"
                 [(ngModel)]="element.updt"
                 (ngModelChange)="onChecked(element, 'access.updt')"
               />
@@ -72,7 +76,9 @@
               <input
                 type="checkbox"
                 [disabled]="magicModeEnabled"
-                [ngStyle]="{cursor:magicModeEnabled?'not-allowed':'pointer'}"
+                [ngStyle]="{
+                  cursor: magicModeEnabled ? 'not-allowed' : 'pointer',
+                }"
                 [(ngModel)]="element.crt"
                 (ngModelChange)="onChecked(element, 'access.crt')"
               />
@@ -85,7 +91,9 @@
             <td mat-cell *matCellDef="let element">
               <!-- <mat-checkbox [(ngModel)]="element.delete"></mat-checkbox> -->
               <input
-                [ngStyle]="{cursor:magicModeEnabled?'not-allowed':'pointer'}"
+                [ngStyle]="{
+                  cursor: magicModeEnabled ? 'not-allowed' : 'pointer',
+                }"
                 type="checkbox"
                 [disabled]="magicModeEnabled"
                 [(ngModel)]="element.dlt"

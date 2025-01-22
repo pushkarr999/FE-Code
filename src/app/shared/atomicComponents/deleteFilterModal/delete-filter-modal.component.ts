@@ -10,14 +10,16 @@ import { Subscription } from 'rxjs';
 })
 export class DeleteFilterModalComponent {
   constructor(
-    public dialogRef: MatDialogRef<DeleteFilterModalComponent>,private router: Router,
-    @Inject(MAT_DIALOG_DATA) public data: any,private activatedRoute: ActivatedRoute,
+    public dialogRef: MatDialogRef<DeleteFilterModalComponent>,
+    private router: Router,
+    @Inject(MAT_DIALOG_DATA) public data: any,
+    private activatedRoute: ActivatedRoute,
   ) {}
   // @Input() element!:any;
   modalType!: string;
   removeRelation: boolean = false;
-  activatedRouteSubscription!:Subscription;
-  collection!:any
+  activatedRouteSubscription!: Subscription;
+  collection!: any;
   btnElement = {
     name: 'Delete',
     key: 'deleteCurrentFilter',
@@ -43,9 +45,9 @@ export class DeleteFilterModalComponent {
         if (params['collection'] != undefined) {
           this.collection = params['collection'];
           // this.viewMapKey =
-         
         }
-    });
+      },
+    );
   }
 
   modalClose() {

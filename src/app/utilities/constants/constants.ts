@@ -5,7 +5,7 @@ export const PROD = true;
 export const HOVER_DEBOUNCE_TIME_IN_MS = 100;
 export const ONE_SECS_IN_MS = 1000;
 export const LINK_EXPIRY_TIME = 900000;
-export const LOADER_FALLBACK_TIMEOUT = 200; //!CHANGE BACK TO 20s once the long loader issue has been resolved
+export const LOADER_FALLBACK_TIMEOUT = 20000;
 export const EMAIL_PATTERN =
   '^[a-zA-Z]{1,}[.+_-]{0,1}[a-zA-Z0-9]{1,}@[a-zA-Z]{1,}[.+_-]{1}[a-zA-Z]{2,}[.+_-]{0,1}[a-zA-Z]{0,3}$';
 export const NAME_PATTERN = '^[a-zA-z]{1}[a-zA-z ]{2,24}$';
@@ -102,7 +102,8 @@ export const VAL_REPRESENTATION: EnumInterface = {
   47: 'EXPRESSION_BUILDER',
   48: 'CSS_EDITOR',
   49: 'JSON_EDITOR',
-  50: 'ROLE_TABLE'
+  50: 'ROLE_TABLE',
+  51:'PROFILE_ICON'
 };
 export const VALREP_FOR_TYPE: any = {
   0: 19,
@@ -166,6 +167,7 @@ export const REV_VAL_REPRESENTATION = {
   EXPRESSION_BUILDER: 47,
   CSS_EDITOR: 48,
   JSON_EDITOR: 49,
+  ROLE_TABLE: 50,
 };
 
 export const VALUE_TYPE_ENUM: EnumInterface = {
@@ -208,40 +210,40 @@ export const EXPRESSION_VALUE_TYPE_VAL_REPRESENTATION: EnumInterface = {
 };
 
 export const TYPE_ENUM_ICON: EnumInterface = {
-  0 : 'boolean' ,
-1 : 'Integer',
-2 : 'float',
-3 : 'string',
-4 : 'selection',
-5 : 'Date and time',
-6 : 'one2many',
-7 : 'many2one',
-8 : 'many2many',
-9 : 'related field',
-10 : 'self field',
-11 : 'count',
-12 : 'model',
-13 : 'searchField', // saved QUERY
-14 : 'filter',
-15 : 'widgetCard',
-16 : 'Multiple Selection',
-17 : 'Date',
-18 : 'Time',
-19 : 'Array of Objects',
-20 : 'Paginator',
-21 : 'SUB Model Field',
-22 : 'Parameter Type Field',
-100:'LIST ',
-101:'TABS ',
-102:'SINGLE TAB ',
-103:'FORM ',
-104:'CONTAINER ',
-105:'ACCORDION ',
-106:'BUTTON ',
-107:'DUMMY ',
-108:'CANVAS COMPONENT ',
-109:'WIDGET ',
-110:'TABLE_CARD '
+  0: 'boolean',
+  1: 'Integer',
+  2: 'float',
+  3: 'string',
+  4: 'selection',
+  5: 'Date and time',
+  6: 'one2many',
+  7: 'many2one',
+  8: 'many2many',
+  9: 'related field',
+  10: 'self field',
+  11: 'count',
+  12: 'model',
+  13: 'searchField', // saved QUERY
+  14: 'filter',
+  15: 'widgetCard',
+  16: 'Multiple Selection',
+  17: 'Date',
+  18: 'Time',
+  19: 'Array of Objects',
+  20: 'Paginator',
+  21: 'SUB Model Field',
+  22: 'Parameter Type Field',
+  100: 'LIST ',
+  101: 'TABS ',
+  102: 'SINGLE TAB ',
+  103: 'FORM ',
+  104: 'CONTAINER ',
+  105: 'ACCORDION ',
+  106: 'BUTTON ',
+  107: 'DUMMY ',
+  108: 'CANVAS COMPONENT ',
+  109: 'WIDGET ',
+  110: 'TABLE_CARD ',
 };
 
 // 0 - boolean
@@ -380,6 +382,7 @@ export const keysToInsertInsideScreen: string[] = [
   'disabled',
   'parentGridKey',
   'readSource',
+  'formType',
   'partialEdit',
   'tempfValue',
   'affected',
@@ -457,7 +460,7 @@ export const FIELDVIEW_PROPERTIES = [
   '900.defaultView',
   '600.defaultView',
   '500.defaultView',
-
+  'formType',
   '900.visible',
   '1240.visible',
   '1440.visible',
@@ -1057,8 +1060,6 @@ export const NEW_COMPONENT_DATA: DataInterface = {
           cols: 1,
         },
       },
-      partialEdit: true,
-      readSource: 0,
     },
   ],
   1: [
@@ -1174,7 +1175,7 @@ export const NAVBAR_FIELDS: DataInterface = {
 
 export const UI_BUILDER_FIELDS: DataInterface = {
   newFields: ['6'],
-  components: ['1','5'],
+  components: ['1', '5'],
   existingField: false,
 };
 
@@ -1224,18 +1225,21 @@ export const GROUPBY_FIELDS: DataInterface = {
 
 //! GIVE THE ID IN THE ARRAY AND NOT THE TYPE
 export const ADD_SIDEBAR_PER_VIEW: DataInterface = {
+  // '15', '16', '17'
   list: [
     [],
-    ['0', '1', '2', '3', '4', '5', '7', '8', '15', '16', '17', '18'],
+    ['0', '1', '2', '3', '4', '5', '6', '7', '8', '9', '10', '11', '12', '18'],
     [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 16, 17, 18],
   ],
+  // '15', '16', '17'
   detail: [
-    ['0', '1', '4', '5'],
-    ['0', '1', '2', '3', '4', '5', '6', '7', '8', '9', '15', '16', '17', '18'],
+    ['0', '1', '2', '5'],
+    ['0', '1', '2', '3', '4', '5', '6', '7', '8', '9', '10', '11', '12', '18'],
     [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 16, 17, 18],
   ],
-  search: [[], ['14', '15'], [0, 7, 4]],
-  navbar: [[], ['12', '15'], [12, 21]], //add 3 for accordion
+  // '14', '15'
+  search: [[], ['17', '18'], [0, 7, 4]],
+  navbar: [[], ['15', '18'], [12, 21]], //add 3 for accordion
   flow: [[], []],
 };
 
@@ -1273,6 +1277,12 @@ export const COMPONENT_LIST: any = [
     ],
   },
   {
+    icon: 'table',
+    id: 5,
+    help: 'Table',
+    defaultDisabled: true,
+  },
+  {
     icon: 'tab',
     id: 1,
     help: 'Tab',
@@ -1294,12 +1304,6 @@ export const COMPONENT_LIST: any = [
     icon: 'graph',
     id: 4,
     help: 'Canvas',
-    defaultDisabled: true,
-  },
-  {
-    icon: 'table',
-    id: 5,
-    help: 'Table',
     defaultDisabled: true,
   },
 ];
@@ -1337,6 +1341,12 @@ export const DEFAULT_WIDGET_DIMENSIONS: any = {
 };
 
 export const NEW_FIELD_LIST: any = [
+  {
+    icon: 'boolean',
+    id: 3,
+    defaultDisabled: true,
+    help: 'Boolean',
+  },
   {
     icon: 'integer',
     help: 'Integer',
@@ -1404,7 +1414,7 @@ export const NEW_FIELD_LIST: any = [
     ],
   },
   {
-    icon: 'string',
+    icon: 'string_new',
     help: 'String',
     id: 2,
     data: [
@@ -1437,39 +1447,50 @@ export const NEW_FIELD_LIST: any = [
     ],
   },
   {
-    icon: 'boolean',
-    id: 3,
-    defaultDisabled: true,
-    help: 'Boolean',
-  },
-  {
-    icon: 'dateAndTime',
-    id: 4,
-    defaultDisabled: true,
-    help: 'Datetime',
-  },
-
-  {
     id: 5,
-    icon: 'selection',
+    icon: 'selection_new',
     defaultDisabled: true,
     help: 'Selection',
   },
   {
+    icon: 'multiselect_new',
+    help: 'Multiple Selection',
+    defaultDisabled: true,
+    id: 16,
+  },
+  {
+    icon: 'dateandtimenew',
+    id: 4,
+    defaultDisabled: true,
+    help: 'Datetime',
+  },
+  {
+    icon: 'datenew',
+    help: 'Date',
+    defaultDisabled: true,
+    id: 17,
+  },
+  {
+    icon: 'time_new',
+    help: 'Time',
+    defaultDisabled: true,
+    id: 18,
+  },
+  {
     id: 6,
-    icon: 'one2many',
+    icon: 'o2m_new',
     defaultDisabled: true,
     help: 'One-to-many',
   },
   {
     id: 7,
-    icon: 'many2one',
+    icon: 'm21_new',
     defaultDisabled: true,
     help: 'Many-to-one',
   },
   {
     id: 8,
-    icon: 'many2many',
+    icon: 'm2m_new',
     defaultDisabled: true,
     help: 'Many-to-many',
   },
@@ -1571,24 +1592,6 @@ export const NEW_FIELD_LIST: any = [
     help: 'Existing Fields',
     defaultDisabled: true,
     id: 15,
-  },
-  {
-    icon: 'multiSelection',
-    help: 'Multiple Selection',
-    defaultDisabled: true,
-    id: 16,
-  },
-  {
-    icon: 'datetime',
-    help: 'Date',
-    defaultDisabled: true,
-    id: 17,
-  },
-  {
-    icon: 'time',
-    help: 'Time',
-    defaultDisabled: true,
-    id: 18,
   },
 ];
 
@@ -1713,7 +1716,7 @@ export const rowsBasedOnValRepresentation: any = {
   47: { useValOptions: false, rows: 2 },
   48: { useValOptions: false, rows: 2 },
   49: { useValOptions: false, rows: 2 },
-  50: { useValOptions: false, rows: 20, useChilds:false,ignoreElement:true}
+  50: { useValOptions: false, rows: 20, useChilds: false, ignoreElement: true },
 };
 
 export const FAILURE = -1;
@@ -1721,7 +1724,7 @@ export const SUCCESS = 1;
 
 export const CTA_TYPE_ENUM: EnumInterface = {
   1: 'ROUTE',
-  2: 'FUNCTION',
+  0: 'FUNCTION',
 };
 
 export const ALLOWED_PLACEHOLDER = `
@@ -1746,6 +1749,7 @@ export const AFFECTED_FIELD_CHANGES = [
   'edit.isEditable',
   'visible.isVisible',
   'relation.expr',
+  'relation.source',
   '1240.theme',
   '1240.valRepresentation',
   'visibility',

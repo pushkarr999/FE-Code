@@ -218,9 +218,13 @@ export class SeeMoreModalComponent {
   ngOnChanges(changes: SimpleChanges) {}
 
   getTableData() {
-    console.log("logging data for getTableData", this.data);
-    
-    this.collectionTitle = this.data?.apiInput?.['collection']?this.data?.apiInput?.['collection']:this.data?.['collection']?this.data?.apiInput?.['collection']:'Options';
+    console.log('logging data for getTableData', this.data);
+
+    this.collectionTitle = this.data?.apiInput?.['collection']
+      ? this.data?.apiInput?.['collection']
+      : this.data?.['collection']
+        ? this.data?.apiInput?.['collection']
+        : 'Options';
 
     let dataa: any = [];
 
@@ -238,7 +242,8 @@ export class SeeMoreModalComponent {
           const item = {
             _id: key,
             name: value,
-            check: this.data.fValue?.includes(key),
+
+            check: this.data.fValue.toString()?.includes(key.toString()),
           };
           if (item.check) {
             trueItems.push(item);
@@ -606,6 +611,7 @@ export class SeeMoreModalComponent {
               this.valueopt.push({
                 key: element[keyToMap],
                 _id: element[keyToMap],
+                oldKey: element['key'],
                 label: element.name,
               });
             });

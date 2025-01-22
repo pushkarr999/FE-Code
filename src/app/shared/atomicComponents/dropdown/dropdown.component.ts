@@ -207,7 +207,11 @@ export class DropdownComponent
       if (this.element.valueOptions && Array.isArray(this.element.valueOptions))
         this.element.valueOptions = this.element.valueOptions?.map(
           (valueOption: any) => {
-            return { _id: valueOption.key, ...valueOption };
+            return {
+              _id: valueOption.key,
+              ...valueOption,
+              oldKey: valueOption['key'],
+            };
           },
         );
     }
@@ -395,6 +399,9 @@ export class DropdownComponent
           });
         }
       }
+      if (this.tableInput == undefined) {
+        this.element.fValue = this.tableInput;
+      }
     }
 
     if (changes['element']) {
@@ -557,9 +564,17 @@ export class DropdownComponent
           //   `and _id ne '${this.element.fValue['key']}'`;
 
           if (this.keyToMap == '_id')
-            this.apiInput.fields.listTable.query += ` and _id nin ['${this.element.fValue['_id'] ? this.element.fValue['_id'] : this.element.fValue['key']}'] `;
+            this.apiInput.fields.listTable.query += ` and _id nin ['${
+              this.element.fValue['_id']
+                ? this.element.fValue['_id']
+                : this.element.fValue['key']
+            }'] `;
           else if (this.keyToMap == 'key')
-            this.apiInput.fields.listTable.query += ` and key nin ['${this.element.fValue['_id'] ? this.element.fValue['_id'] : this.element.fValue['key']}'] `;
+            this.apiInput.fields.listTable.query += ` and key nin ['${
+              this.element.fValue['_id']
+                ? this.element.fValue['_id']
+                : this.element.fValue['key']
+            }'] `;
           // this.apiInput.fields.listTable.query += ` and _id nin ['${this.element.fValue['key']}'] `;
         } else if (
           Array.isArray(this.element.fValue) &&
@@ -593,6 +608,7 @@ export class DropdownComponent
 
       if (element.relation?.queryKey) {
         this.apiInput.fields['listTable'][element.relation.queryKey] = 1;
+        this.apiInput.fields['listTable']['key'] = 1;
       }
       this.apiInput.fields['listTable']['_id'] = 1;
       this.isError = false;
@@ -618,6 +634,8 @@ export class DropdownComponent
 
                   return {
                     key: item[this.keyToMap],
+                    // key:item['key'],
+                    oldKey: item['key'],
                     _id: item[this.keyToMap],
                     label: labelValue, // Use the dynamically found key's value as `label`
                   };
@@ -937,7 +955,8 @@ export class DropdownComponent
     //recalculating fvalueCount
     if (this.element.fValue) this.fValueCount = this.element.fValue.length;
     if (
-      (typeof this.element.fValue == 'string' || typeof this.element.fValue == 'number'|| 
+      (typeof this.element.fValue == 'string' ||
+        typeof this.element.fValue == 'number' ||
         typeof this.element.fValue == 'object') &&
       (this.element.fType == 7 || this.element.fType == 4) &&
       this.element.fValue != null

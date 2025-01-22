@@ -98,27 +98,28 @@
           ></app-table-card>
         </div>
         <div
-        [id]="column.key + gridKey + 'container'"
-        class="grid-stack-content fillElement"
-        (click)="selectItem(column.key, $event)"
-        *ngIf="
-          column.value['1240'].layout !== undefined &&
-          column.value['1240'].valRepresentation !== undefined &&
-          column.value['1240'].visible !== undefined &&
-          ((magicModeEnabled && !column.value['1240'].visible.isVisible) ||
-            column.value['1240'].visible.isVisible) &&
-          ((magicModeEnabled && !column.value.isVisible) ||
-            column.value.isVisible) &&
-          VAL_REPRESENTATION[column.value['1240'].valRepresentation] ===
-            'ROLE_TABLE'
-        "
-      >
-      <!-- [element]="column.value"
+          [id]="column.key + gridKey + 'container'"
+          class="grid-stack-content fillElement"
+          (click)="selectItem(column.key, $event)"
+          *ngIf="
+            column.value['1240'].layout !== undefined &&
+            column.value['1240'].valRepresentation !== undefined &&
+            column.value['1240'].visible !== undefined &&
+            ((magicModeEnabled && !column.value['1240'].visible.isVisible) ||
+              column.value['1240'].visible.isVisible) &&
+            ((magicModeEnabled && !column.value.isVisible) ||
+              column.value.isVisible) &&
+            VAL_REPRESENTATION[column.value['1240'].valRepresentation] ===
+              'ROLE_TABLE'
+          "
+        >
+          <!-- [element]="column.value"
       [parentViewMapId]="viewMapId.substring(0, 8)" -->
-        <app-role-table
-        [element]="column.value" [magicModeEnabled]="magicModeEnabled"
-        ></app-role-table>
-      </div>
+          <app-role-table
+            [element]="column.value"
+            [magicModeEnabled]="magicModeEnabled"
+          ></app-role-table>
+        </div>
 
         <div
           [id]="column.key + gridKey + 'container'"

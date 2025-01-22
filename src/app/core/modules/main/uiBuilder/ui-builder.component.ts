@@ -197,6 +197,14 @@ export class UiBuilderComponent {
 
   ngOnInit(): void {
     console.log('gridster policy in uibuilder init', this.gridsterPolicy);
+
+    if (
+      this.gridKey == 'body' &&
+      Object.keys(this.gridsterPolicy).length == 0
+    ) {
+      this.autoHeight = false;
+    }
+
     if (this.router.url.includes('magic=true')) {
       this.isMagic = true;
     }
@@ -354,7 +362,7 @@ export class UiBuilderComponent {
     this.widgetDragStopSubscription = this.commonService
       .getWidgetDragStop()
       .subscribe((obj: any) => {
-        console.log('DRAG START OF COLLECTION stopped drag',obj);
+        console.log('DRAG START OF COLLECTION stopped drag', obj);
         // this.modelWidgetDropped = false;
         this.dialogFieldDropped = true;
         if (this.grid && this.grid.el)
@@ -367,35 +375,39 @@ export class UiBuilderComponent {
             this.dynamicallyAddedStyle = null; // Reset reference
           }
         let element: any;
-        let contentElement = obj.element?.querySelector(
-          '.grid-stack-content',
-        );
+        let contentElement = obj.element?.querySelector('.grid-stack-content');
         let id: string = contentElement ? contentElement.id : '';
         let dropId = obj.element?.id || '';
-        
-        if (id == '1' && dropId == 'components' && (this.gridKey == 'body' || this.gridKey == 'genericBody')) {
+
+        if (
+          id == '1' &&
+          dropId == 'components' &&
+          (this.gridKey == 'body' || this.gridKey == 'genericBody')
+        ) {
           console.log('Add This Tab');
-          if(this.uiBuilderGrid){
+          if (this.uiBuilderGrid) {
             //check if the dragstop event was fired within current ui-builder
             const rect = this.uiBuilderGrid.getBoundingClientRect();
             // Get the event's screen position
             const screenX = obj.event.screenX;
             const screenY = obj.event.screenY;
-  
+
             // Convert the screen coordinates to the coordinates relative to the document
             const pageX = obj.event.pageX;
             const pageY = obj.event.pageY;
-  
+
             // Check if the event coordinates are within the bounds of the element
-            const isInside = pageX >= rect.left && pageX <= rect.right &&
-                            pageY >= rect.top && pageY <= rect.bottom;
-            
-            if(isInside){
-              this.renderer.removeStyle(this.uiBuilderGrid, 'border');              
+            const isInside =
+              pageX >= rect.left &&
+              pageX <= rect.right &&
+              pageY >= rect.top &&
+              pageY <= rect.bottom;
+
+            if (isInside) {
+              this.renderer.removeStyle(this.uiBuilderGrid, 'border');
               this.addTab(id, dropId);
             }
           }
-
         }
         if (
           this.id == 'filters' ||
@@ -974,6 +986,35 @@ export class UiBuilderComponent {
     );
 
     if (element) {
+      const selectedElement = this.commonService.getSelectedElementKey();
+      console.log('This is the gridstack', selectedElement);
+      if (this.gridKey == selectedElement.gridKey) {
+        this.commonService.handleSelect({
+          field: this.gridsterPolicy[selectedElement.key],
+          action: 'edit',
+          type: this.isGroupBy ? 1 : 3, //? 1 because we have to hide fields tab
+        }); // > SELECTED_ELEMENT_TYPE_ENUM for reference
+        this.commonService.setSelectedElementKey(selectedElement);
+
+        const element = document.getElementById(
+          selectedElement.key + this.gridKey + 'ui',
+        );
+        // this.commonService.setMagicModeLoaderListener(true);
+        if (
+          element !== undefined &&
+          element !== null &&
+          this.magicModeEnabled
+        ) {
+          this.renderer.setStyle(element, 'outline', '1px solid #30D5C8');
+
+          if (
+            this.gridsterPolicy[selectedElement.key][1240].valRepresentation !=
+            14
+          )
+            this.renderer.setStyle(element, 'outline-offset', '-1px');
+        }
+      }
+
       if (this.grid) {
         this.grid.destroy(false); // Destroy the existing GridStack instance to reinitialize
       }
@@ -1899,7 +1940,7 @@ export class UiBuilderComponent {
     let fieldViewData: any = [];
     //Only proceed if all 3 fields are created
     if (apiResult.length == 3) {
-      let layout = this.calculateLayoutForTab()
+      let layout = this.calculateLayoutForTab();
       apiResult.forEach((data: any) => {
         if (data.data) {
           //this is a tab
@@ -2656,16 +2697,20 @@ export class UiBuilderComponent {
   onMouseOver(event: MouseEvent, target: HTMLElement) {
     this.onMouseOverToggle = true;
     if (
-      this.isTabDragged && !this.tabAlreadyExists && 
+      this.isTabDragged &&
+      !this.tabAlreadyExists &&
       this.uiBuilderGrid &&
       (this.gridKey == 'genericBody' || this.gridKey == 'body')
     ) {
       this.renderer.setStyle(this.uiBuilderGrid, 'border', '1px solid #30D5C8');
-    } else if(this.isTabDragged && this.tabAlreadyExists && 
+    } else if (
+      this.isTabDragged &&
+      this.tabAlreadyExists &&
       this.uiBuilderGrid &&
-      (this.gridKey == 'genericBody' || this.gridKey == 'body')){
-        this.renderer.setStyle(this.uiBuilderGrid, 'border', '1px solid red');
-      }
+      (this.gridKey == 'genericBody' || this.gridKey == 'body')
+    ) {
+      this.renderer.setStyle(this.uiBuilderGrid, 'border', '1px solid red');
+    }
   }
 
   onMouseLeave(event: MouseEvent, target: HTMLElement) {
@@ -2728,6 +2773,17 @@ export class UiBuilderComponent {
     }
 
     if (changes['gridsterPolicy'] && this.gridsterPolicy) {
+      if (
+        this.gridKey == 'body' &&
+        Object.keys(this.gridsterPolicy).length == 0
+      ) {
+        this.autoHeight = false;
+      } else if (
+        this.gridKey == 'body' &&
+        Object.keys(this.gridsterPolicy).length > 0
+      ) {
+        this.autoHeight = true;
+      }
       setTimeout(() => {
         this.initializeGridStack();
       }, 100);
@@ -3046,7 +3102,7 @@ export class UiBuilderComponent {
         id = navbarFields[obj];
       }
     }
-    console.log('logging navbarfields',itemComponent, item, id, navbarFields);
+    console.log('logging navbarfields', item, id, navbarFields);
 
     //! CAN BE OPTIMIZED
     let fieldViews: FieldInterface = {
@@ -3336,7 +3392,11 @@ export class UiBuilderComponent {
           this.updatedViewMap = result.data[0].data;
 
           console.log('THESE ARE THE CHANGED ITEMS', this.changedItems);
-
+          this.commonService.setSelectedElementKey({
+            key: id,
+            grid: GRID_TYPES[0],
+            gridKey: this.gridKey,
+          });
           if (Object.keys(this.changedItems).length > 0) {
             this.uiChanged(this.changedItems);
           } else {
@@ -3582,8 +3642,7 @@ export class UiBuilderComponent {
         key: data.key,
         _id: data._id,
         field_id: data._id,
-        'relation.source': data?.['relation.source']?.key, //!WHY WAS RELATION.SOURCE SET AS ID?
-        
+        'relation.source': data?.['relation.source']?.['key'],
       };
       console.log('data in relation source', data);
 
@@ -3635,35 +3694,35 @@ export class UiBuilderComponent {
   }
 
   //calculates layout for tab according to existing policy
-  calculateLayoutForTab(){
-    if(this.gridsterPolicy){
+  calculateLayoutForTab() {
+    if (this.gridsterPolicy) {
       let keys = Object.keys(this.gridsterPolicy);
-      if(keys.length > 0){
+      if (keys.length > 0) {
         let totalY = 0;
-        for(let key of keys){
+        for (let key of keys) {
           totalY += this.gridsterPolicy[key]['1240']?.layout.y;
         }
         return {
-          x:0,
-          y:totalY + 1,
-          rows:20,
-          cols:12
-        }
-      }else{
+          x: 0,
+          y: totalY + 1,
+          rows: 20,
+          cols: 12,
+        };
+      } else {
         return {
-          x:0,
-          y:0,
-          rows:20,
-          cols:12
-        }
+          x: 0,
+          y: 0,
+          rows: 20,
+          cols: 12,
+        };
       }
-    }else{
+    } else {
       return {
-        x:0,
-        y:0,
-        rows:20,
-        cols:12
-      }
+        x: 0,
+        y: 0,
+        rows: 20,
+        cols: 12,
+      };
     }
   }
 }

@@ -83,7 +83,6 @@ export class TextboxComponent implements ControlValueAccessor {
   }
 
   inputChanges(event: any) {
-    console.log("inputChanges log in text area",event)
     this.valueChange.emit({ value: event.target.value, key: this.element.key });
     this.valueChanged(event?.target?.value);
     this.input.emit(event);

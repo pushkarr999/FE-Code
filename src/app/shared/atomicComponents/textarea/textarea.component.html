@@ -2,7 +2,8 @@
   class="textareaContainer"
   [customStyle]="element"
   [ngClass]="{
-    invisibleField: magicModeEnabled && !inMagicModal && !element.isVisible,
+    invisibleFieldGradient:
+      magicModeEnabled && !inMagicModal && !element.isVisible,
   }"
 >
   <div
@@ -79,19 +80,8 @@
       [customToolTip]="element.help"
     ></mat-icon>
   </div>
-  <div class="textBoxOutlineClass" *ngIf="
-  (element['1240'].valRepresentation == 28 ||
-    element['1240'].valRepresentation == 47 ||
-    element['1240'].valRepresentation == 48 ||
-    element['1240'].valRepresentation == 49) &&
-  element &&
-  parentComponent == 'table' &&
-  ((element[1240] &&
-    element[1240].visibility !== undefined &&
-    element[1240].visibility != VISIBILITY_ENUM['LABEL']) ||
-    (element.visibility !== undefined &&
-      element.visibility != VISIBILITY_ENUM['LABEL']))
-"><input
+  <div
+    class="textBoxOutlineClass"
     *ngIf="
       (element['1240'].valRepresentation == 28 ||
         element['1240'].valRepresentation == 47 ||
@@ -105,23 +95,39 @@
         (element.visibility !== undefined &&
           element.visibility != VISIBILITY_ENUM['LABEL']))
     "
-    matInput
-    class="textBox"
-    [disabled]="(magicModeEnabled && !inMagicModal) || !element.canEdit"
-    (click)="openModal()"
-    (input)="inputChanges($event)"
-    [placeholder]="element.placeHolder + ''"
-    [ngStyle]="{
-      overflow: 'hidden !important',
-      cursor:
-        (element.canEdit && element.edit?.isEditable && !magicModeEnabled) ||
-        (inMagicModal && magicModeEnabled && element.canEdit)
-          ? 'text'
-          : 'not-allowed'
-    }"
-    [(ngModel)]="getModel"
-    ngDefaultControl
-  /></div>
+  >
+    <input
+      *ngIf="
+        (element['1240'].valRepresentation == 28 ||
+          element['1240'].valRepresentation == 47 ||
+          element['1240'].valRepresentation == 48 ||
+          element['1240'].valRepresentation == 49) &&
+        element &&
+        parentComponent == 'table' &&
+        ((element[1240] &&
+          element[1240].visibility !== undefined &&
+          element[1240].visibility != VISIBILITY_ENUM['LABEL']) ||
+          (element.visibility !== undefined &&
+            element.visibility != VISIBILITY_ENUM['LABEL']))
+      "
+      matInput
+      class="textBox"
+      [disabled]="true"
+      (click)="openModal()"
+      (input)="inputChanges($event)"
+      [placeholder]="element.placeHolder + ''"
+      [ngStyle]="{
+        overflow: 'hidden !important',
+        cursor:
+          (element.canEdit && element.edit?.isEditable && !magicModeEnabled) ||
+          (inMagicModal && magicModeEnabled && element.canEdit)
+            ? 'text'
+            : 'not-allowed',
+      }"
+      [(ngModel)]="getModel"
+      ngDefaultControl
+    />
+  </div>
   <!-- <app-textbox (input)="inputChanges($event)" [disabled]="true" class="textbox" *ngIf="
   element &&  parentComponent=='table' &&
   ((element[1240] &&
@@ -145,14 +151,16 @@
       (element['1240'].valRepresentation == 28 ||
         element['1240'].valRepresentation == 47 ||
         element['1240'].valRepresentation == 48 ||
-        element['1240'].valRepresentation == 49) && parentComponent!='table'&&
+        element['1240'].valRepresentation == 49) &&
+      parentComponent != 'table' &&
       (!magicModeEnabled || element.canEdit)
         ? 'code'
         : ''
     "
     appearance="outline"
     *ngIf="
-      element &&  parentComponent!='table' &&
+      element &&
+      parentComponent != 'table' &&
       ((element[1240] &&
         element[1240].visibility !== undefined &&
         element[1240].visibility != VISIBILITY_ENUM['LABEL']) ||
@@ -288,11 +296,11 @@
         (magicModeEnabled && !inMagicModal) || !element.canEdit
           ? '#D9D9D9'
           : '#adb5bd',
-          left:parentComponent=='table'? '-41%':'-6%',
-          top:parentComponent=='table'? '0px':'2.813rem',
-          'padding-top':parentComponent=='table'? '1px':'0px'
+      left: parentComponent == 'table' ? '-41%' : '-6%',
+      top: parentComponent == 'table' ? '0px' : '2.813rem',
+      'padding-top': parentComponent == 'table' ? '1px' : '0px',
     }"
-    (click)="element.canEdit ? openModal() : {}"
+    (click)="openModal()"
   ></mat-icon>
   <!-- [svgIcon]="element.fIcon" -->
 </div>

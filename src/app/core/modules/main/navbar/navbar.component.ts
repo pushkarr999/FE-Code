@@ -1,4 +1,4 @@
-  import FieldInterface from 'src/app/utilities/interfaces/field.interface';
+import FieldInterface from 'src/app/utilities/interfaces/field.interface';
 import {
   AfterViewInit,
   Component,
@@ -91,7 +91,7 @@ export class NavbarComponent {
       scroll: true,
     },
   };
-  activatedRouteSubscription!:Subscription;
+  activatedRouteSubscription!: Subscription;
   // @Input() policy: any;
   @Input() navBarPolicy!: ViewMapInterface;
   @Input() viewMap!: ViewMapInterface;
@@ -112,11 +112,13 @@ export class NavbarComponent {
 
     this.activatedRouteSubscription = this.activatedRoute.queryParams.subscribe(
       (params) => {
-      if (params['magic'] != undefined && params['magic'] == true) this.magicMode = true;
-      else{
-        this.magicMode = false;
-      }
-    });
+        if (params['magic'] != undefined && params['magic'] == true)
+          this.magicMode = true;
+        else {
+          this.magicMode = false;
+        }
+      },
+    );
     if (this.router.url.includes('magic=true')) {
       this.magicMode = true;
     } else {
@@ -230,8 +232,8 @@ export class NavbarComponent {
     this.getMagicToggleSubscription = this.commonService
       .getMagicModeToggle()
       .subscribe((element: { [key: string]: string | boolean }) => {
-        console.log("THESE ARE THE PARAMS",element);
-        
+        console.log('THESE ARE THE PARAMS', element);
+
         this.magicMode = element['magicMode'] as boolean;
         setTimeout(() => {
           // this.setHeaderOptions();

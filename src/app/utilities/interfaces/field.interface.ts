@@ -1,4 +1,5 @@
 export default interface FieldInterface {
+  formType?: any;
   parentGridKey?: string;
   parent?: string;
   gridKey?: string;
