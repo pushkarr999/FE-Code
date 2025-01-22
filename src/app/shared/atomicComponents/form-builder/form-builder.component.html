@@ -119,6 +119,9 @@
           "
           (click)="selectItem(item._id, $event)"
           [id]="item._id + gridKey + 'form'"
+          [ngClass]="{
+            invisibleFieldGradient: magicModeEnabled && !inMagicModal && !item.isVisible,
+          }"
         >
           <!-- [ngStyle]="{
           width:

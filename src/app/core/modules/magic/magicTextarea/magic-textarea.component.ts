@@ -35,6 +35,8 @@ export class MagicTextareaComponent implements OnInit, OnDestroy {
   @Input() activeTab!: number;
   newDataSubscription!: Subscription;
   valOptions: any[] = [];
+  valueOptionsFValue: Array<string> = []
+  REV_VAL_REPRESENTATION = REV_VAL_REPRESENTATION
 
   openExpressionBuilder() {
     this.dialog.open(MagicExpressionBuilderComponent, {
@@ -59,12 +61,12 @@ export class MagicTextareaComponent implements OnInit, OnDestroy {
   }
 
   ngOnChanges(changes: SimpleChanges) {
-    if (!this.isExpression) {
+    if (!this.isExpression && this.element.valRepresentation !== REV_VAL_REPRESENTATION["VALUE_OPTION"]) {
       this.element.fValue = JSON.stringify(this.element.fValue);
     }
     
     if(this.element.valRepresentation === REV_VAL_REPRESENTATION["VALUE_OPTION"]){
-      this.element.fValue = this.element.fValue.map((fV: {key: string | number | boolean, label: string}, index: number) => index != 0 ? ' ' + fV.label: fV.label)
+      this.valueOptionsFValue = this.element.fValue.map((fV: {key: string | number | boolean, label: string}, index: number) => index != 0 ? ' ' + fV.label: fV.label)
     }
 
     if (changes['selectedElement']) {
@@ -325,14 +327,22 @@ export class MagicTextareaComponent implements OnInit, OnDestroy {
     this.newDataSubscription = this.commonService
       .getCodeUpdate()
       .subscribe((newCode: any) => {
+        console.log("New code for valueOptions ", newCode)
         // this.selectedElement['1240.theme'] = JSON.parse(newCode);
         // this.selectedElement['1240.theme'] = newCode.replaceAll(/[\s\r\n]+/g, '');
         if (this.isExpression) {
           this.selectedElement['expr.user'] = newCode;
           this.element.fValue = newCode;
         } else if (this.isSelection && this.activeTab == 3) {
-          this.selectedElement.valueOptions = newCode;
-          this.element.fValue = newCode;
+          if(this.element.valRepresentation === REV_VAL_REPRESENTATION["VALUE_OPTION"]){
+            this.selectedElement.valueOptions = newCode;
+            this.element.fValue = newCode
+            this.valueOptionsFValue = newCode.map((fV: {key: string | number | boolean, label: string}, index: number) => index != 0 ? ' ' + fV.label: fV.label);
+          }else{
+            this.selectedElement.valueOptions = newCode;
+            this.element.fValue = newCode;
+            
+          }
         } else {
           // if (
           //   newCode != undefined && (newCode.includes('\n') ||

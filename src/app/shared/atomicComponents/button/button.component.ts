@@ -57,6 +57,8 @@ export class ButtonComponent {
 
     if (this.router.url.includes('magic=true')) {
       this.isMagicMode = true;
+    }else{
+      this.isMagicMode = false
     }
     if (this.element) {
     }

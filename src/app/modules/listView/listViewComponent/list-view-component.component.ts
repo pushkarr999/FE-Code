@@ -21,6 +21,7 @@ import {
   isNotPresent,
   returnAPIStatus,
   compareUrlAndObject,
+  unflattenObject,
 } from 'src/app/utilities/helpers';
 import ViewMapInterface from 'src/app/utilities/interfaces/viewMap.interface';
 import { MatSnackBar } from '@angular/material/snack-bar';
@@ -306,11 +307,20 @@ export class ListViewComponent implements OnInit {
           element.type == 'form_global_fields' ||
           element.type == 'form_fields'
         ) {
+          const unflattenData: any = unflattenObject(element.data)
+          console.log("This is the updated data unflattenData ", unflattenData)
           for (let field of this.fieldData) {
             if (field._id == element.data._id) {
-              let dataKeys = Object.keys(element.data);
+              let dataKeys = Object.keys(unflattenData);
               for (let dataKey of dataKeys) {
-                field[dataKey] = element.data[dataKey];
+                if(typeof unflattenData[dataKey] === 'object' && !Array.isArray(unflattenData[dataKey])){
+                  for(let subDataKeys of Object.keys(unflattenData[dataKey])){
+                    console.log("This is updated data field ", field)
+                    field[dataKey][subDataKeys] = unflattenData[dataKey][subDataKeys]
+                  }
+                }else{
+                  field[dataKey] = unflattenData[dataKey];
+                }
               }
             }
           }

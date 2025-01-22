@@ -531,12 +531,19 @@ export class DetailViewComponent implements OnInit, OnDestroy {
           element.type == 'form_fields'
         ) {
           let foundInGeneric = true;
+          const unflattenData: any = unflattenObject(element.data)
           for (let field of this.genericFields) {
             if (field._id == element.data._id) {
               foundInGeneric = true;
-              let dataKeys = Object.keys(element.data);
+              let dataKeys = Object.keys(unflattenData);
               for (let dataKey of dataKeys) {
-                field[dataKey] = element.data[dataKey];
+                if(typeof unflattenData[dataKey] === 'object' && !Array.isArray(unflattenData[dataKey])){
+                  for(let objDataKey of Object.keys(unflattenData[dataKey])){
+                    field[dataKey][objDataKey] = unflattenData[dataKey][objDataKey]
+                  }
+                }else{
+                  field[dataKey] = unflattenData[dataKey];
+                }
               }
             }
           }
@@ -545,9 +552,15 @@ export class DetailViewComponent implements OnInit, OnDestroy {
             for (let field of this.fields) {
               if (field._id == element.data._id) {
                 foundInGeneric = false;
-                let dataKeys = Object.keys(element.data);
+                let dataKeys = Object.keys(unflattenData);
                 for (let dataKey of dataKeys) {
-                  field[dataKey] = element.data[dataKey];
+                  if(typeof unflattenData[dataKey] === 'object' && !Array.isArray(unflattenData[dataKey])){
+                    for(let objDataKey of Object.keys(unflattenData[dataKey])){
+                      field[dataKey][objDataKey] = unflattenData[dataKey][objDataKey]
+                    }
+                  }else{
+                    field[dataKey] = unflattenData[dataKey];
+                  }
                 }
               }
             }

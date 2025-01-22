@@ -57,6 +57,9 @@
             VAL_REPRESENTATION[column.value['1240'].valRepresentation] ===
               'FORM_BUILDER'
           "
+          [ngClass]="{
+            invisibleFieldGradient: magicModeEnabled && !inMagicModal && !column.value['1240'].visible.isVisible,
+          }"
         >
           <!-- <ng-container *ngFor="let ch of column.value.childs | keyvalue">
             <app-ui-builder *ngIf="VAL_REPRESENTATION[ch.value['1240'].valRepresentation] === 'CONTAINER'"
@@ -91,6 +94,9 @@
             VAL_REPRESENTATION[column.value['1240'].valRepresentation] ===
               'TABLE_CARD'
           "
+          [ngClass]="{
+            invisibleFieldGradient: magicModeEnabled && !inMagicModal && !column.value['1240'].visible.isVisible,
+          }"
         >
           <app-table-card
             [element]="column.value"
@@ -113,6 +119,9 @@
             VAL_REPRESENTATION[column.value['1240'].valRepresentation] ===
               'CANVAS'
           "
+          [ngClass]="{
+            invisibleFieldGradient: magicModeEnabled && !inMagicModal && !column.value['1240'].visible.isVisible,
+          }"
         >
           <app-canvas [element]="column.value"></app-canvas>
         </div>
@@ -132,6 +141,9 @@
             VAL_REPRESENTATION[column.value['1240'].valRepresentation] ===
               'TABLE'
           "
+          [ngClass]="{
+            invisibleFieldGradient: magicModeEnabled && !inMagicModal && !column.value['1240'].visible.isVisible,
+          }"
         >
           <app-table
             [element]="column.value['1240']"

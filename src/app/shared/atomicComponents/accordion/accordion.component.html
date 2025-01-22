@@ -78,6 +78,9 @@
                       'MODAL_BUTTON')
                 "
                 (click)="selectItem(i.key, $event)"
+                [ngClass]="{
+                  invisibleFieldGradient: magicModeEnabled && !i.value['1240'].visible.isVisible
+                }"
               >
                 <app-button
                   [element]="i.value['1240']"

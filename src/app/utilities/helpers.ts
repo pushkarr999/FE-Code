@@ -100,12 +100,13 @@ export const makeGridsterPolicy = (
           const isVisible = fields[fieldIndex].access?.view?.includes(roleId);
           const canEdit = fields[fieldIndex].access?.control?.includes(roleId);
 
-          fields[fieldIndex].isVisible = isVisible;
-          fields[fieldIndex].canEdit = canEdit;
+          //!Don't know why it was added but overriding actual isVisible and isEditable value
+          // fields[fieldIndex].isVisible = isVisible;
+          // fields[fieldIndex].canEdit = canEdit;
           fields[fieldIndex].access_view = isVisible;
           fields[fieldIndex].access_control = canEdit;
-          fields[fieldIndex].edit!.isEditable = canEdit;
-          fields[fieldIndex].visible.isVisible = isVisible;
+          // fields[fieldIndex].edit!.isEditable = canEdit;
+          // fields[fieldIndex].visible.isVisible = isVisible;
         }
       } else {
         // fields[fieldIndex].canEdit = fields[fieldIndex].edit?.isEditable;
