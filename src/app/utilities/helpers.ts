@@ -72,7 +72,7 @@ export const makeGridsterPolicy = (
   type: string | null = null,
   currentGroup: any = null,
   parent: any = null,
-  parentGridKey?: string,
+  parentGridKey?: string
 ) => {
   for (let element in policy) {
     const fieldIndex = fields.findIndex((field: FieldInterface) => {
@@ -159,7 +159,7 @@ export const makeGridsterPolicy = (
           element,
           commonService,
           data,
-          policy[element].fValue,
+          policy[element].fValue
         );
         // const selectedGroupIndex = policy[element].fValue.findIndex(
         //   (fV: IGroupBy) =>
@@ -201,25 +201,25 @@ export const makeGridsterPolicy = (
               data[policy[element].key || ''] !== null
             ) {
               policy[element].tempfValue = structuredClone(
-                data[policy[element].key + ''],
+                data[policy[element].key + '']
               );
               policy[element].fValue = parseTypeSelectionAndM2MField(
                 policy[element],
                 data,
-                type == 'group',
+                type == 'group'
               );
               // policy[element].fValue = data[data[policy[element].key || '']];
               policy[element].valueOptions = [data[policy[element].key || '']];
             }
           } else if (policy[element].key !== undefined)
             policy[element].tempfValue = structuredClone(
-              data[policy[element].key + ''],
+              data[policy[element].key + '']
             );
 
           policy[element].fValue = parseTypeSelectionAndM2MField(
             policy[element],
             data,
-            type == 'group',
+            type == 'group'
           );
         }
       }
@@ -235,7 +235,7 @@ export const makeGridsterPolicy = (
     }
     //Setting the structuredClone of this function so that app-icon is set properly while setting icon in widget
     policy[element] = structuredClone(
-      insertFieldViewsIntoScreenSize(policy[element]),
+      insertFieldViewsIntoScreenSize(policy[element])
     );
     if (policy[element].childs) {
       let parent = policy[element].name;
@@ -251,7 +251,7 @@ export const makeGridsterPolicy = (
         type,
         currentGroup,
         parent,
-        policy[element]._id,
+        policy[element]._id
       );
     }
     // if (fields[fieldIndex] !== undefined && fields[fieldIndex].fType == 7) {
@@ -274,12 +274,12 @@ export const addChildsForGroupBy = (
   element: string,
   commonService: CommonService,
   data: any,
-  policyfValue: any,
+  policyfValue: any
 ) => {
   const selectedGroupby = commonService.getSelectedGroupBy();
   if (!!selectedGroupby) {
     const selectedGroupIndex = policyfValue.findIndex(
-      (fV: IGroupBy) => fV.value === selectedGroupby.value,
+      (fV: IGroupBy) => fV.value === selectedGroupby.value
     );
     if (selectedGroupIndex != -1) {
       policy[element].groupChild = {
@@ -312,7 +312,7 @@ export const addChildsForGroupBy = (
             element,
             commonService,
             data,
-            policyData.childs.data,
+            policyData.childs.data
           );
         }
       }
@@ -328,7 +328,7 @@ export const addDataToFvalue = (
   type: string | null = null,
   filter: any = null,
   activePage: number,
-  pageSize: number,
+  pageSize: number
 ) => {
   for (let fV of fValue) {
     const selectedGroup = commonService.getSelectedGroupBy();
@@ -338,7 +338,7 @@ export const addDataToFvalue = (
       selectedGroup?.groupId !== undefined ? selectedGroup?.groupId + 1 : 1;
     if (!!selectedGroup) {
       const selectedGroupByIndex = fValue.findIndex(
-        (fV: any) => fV.value === selectedGroup.value,
+        (fV: any) => fV.value === selectedGroup.value
       );
       if (
         selectedGroupByIndex != -1 &&
@@ -378,7 +378,7 @@ export const addDataToFvalue = (
             type,
             filter,
             activePage,
-            pageSize,
+            pageSize
           );
         }
       }
@@ -389,7 +389,7 @@ export const addDataToFvalue = (
 
 export const addAffectee = (
   commonService: CommonService,
-  componentPolicy: any = null,
+  componentPolicy: any = null
 ) => {
   let policy: any = commonService.getGridsterPolicy();
   let genericPolicy: any = commonService.getGenericGridsterPolicy();
@@ -412,10 +412,10 @@ export const addAffectee = (
               addAffecteeToMatchingFields(
                 genericPolicy,
                 dependentKey,
-                field._id,
+                field._id
               );
             }
-          },
+          }
         );
       }
 
@@ -450,13 +450,13 @@ export const addAffectee = (
                     policy.header,
                     dependentField,
                     field,
-                    affect.action,
+                    affect.action
                   );
                   matchFieldViews(
                     policy.body,
                     dependentField,
                     field,
-                    affect.action,
+                    affect.action
                   );
                 }
                 if (!!genericPolicy) {
@@ -464,13 +464,13 @@ export const addAffectee = (
                     genericPolicy.header,
                     dependentField,
                     field,
-                    affect.action,
+                    affect.action
                   );
                   matchFieldViews(
                     genericPolicy.body,
                     dependentField,
                     field,
-                    affect.action,
+                    affect.action
                   );
                 }
               }
@@ -490,7 +490,7 @@ export const addAffectee = (
     policy1: any,
     dependentField: string,
     referenceField: FieldInterface,
-    action: string,
+    action: string
   ) {
     for (let pol in policy1) {
       const perPol = policy1[pol];
@@ -529,7 +529,7 @@ export const addAffectee = (
         if (genericPolicy) {
           const headerPathGeneric = getFullPath(
             genericPolicy.header,
-            referenceField,
+            referenceField
           );
           if (headerPathGeneric && perPol.affectee instanceof Set) {
             perPol.affectee.add({
@@ -545,7 +545,7 @@ export const addAffectee = (
           }
           const bodyPathGeneric = getFullPath(
             genericPolicy.body,
-            referenceField,
+            referenceField
           );
           if (bodyPathGeneric && perPol.affectee instanceof Set) {
             perPol.affectee.add({
@@ -588,7 +588,7 @@ export const addAffectee = (
           policy1[pol].childs,
           dependentField,
           referenceField,
-          action,
+          action
         );
       }
     }
@@ -597,7 +597,7 @@ export const addAffectee = (
   function getFullPath(
     policy: { [key: string]: FieldInterface },
     referenceField: FieldInterface,
-    path = '',
+    path = ''
   ): any {
     for (let pol in policy) {
       const perPol = policy[pol];
@@ -610,7 +610,7 @@ export const addAffectee = (
         const tempPath = getFullPath(
           perPol.childs,
           referenceField,
-          currentPath,
+          currentPath
         );
         if (tempPath) return tempPath;
       }
@@ -621,12 +621,12 @@ export const addAffectee = (
   function addAffecteeToMatchingFields(
     policy: any,
     dependentKey: string,
-    affecteeKey: string,
+    affecteeKey: string
   ) {
     function searchAndAddAffectee(
       obj: any,
       isAccess: boolean,
-      access_control: boolean,
+      access_control: boolean
     ) {
       Object.keys(obj).forEach((fieldId) => {
         const field = obj[fieldId];
@@ -677,7 +677,7 @@ export const addAffectee = (
           searchAndAddAffectee(
             field.childs,
             field.accessControl,
-            field.access_control,
+            field.access_control
           );
           // }
         }
@@ -705,12 +705,12 @@ export const evaluateEditCondtions = (field: FieldInterface, data: any) => {
     const newData = getFilteredData(
       data,
       field.edit.condition.dependentField as string[],
-      field.key as string,
+      field.key as string
     );
     const functionExpression = evaluateFunction(
       field.edit.condition.expr,
       newData,
-      {},
+      {}
     );
 
     field.canEdit = field?.edit?.isEditable && functionExpression;
@@ -721,7 +721,7 @@ export const evaluateEditCondtions = (field: FieldInterface, data: any) => {
 export const getFilteredData = (
   data: any,
   fields: string[],
-  fieldKey: string,
+  fieldKey: string
 ) => {
   data = structuredClone(data);
   const newData: any = {};
@@ -736,17 +736,17 @@ export const getFilteredData = (
 export const evaluateVisibleCondtions = (
   field: FieldInterface,
   data: any,
-  policy: { [key: string]: FieldInterface },
+  policy: { [key: string]: FieldInterface }
 ) => {
   if (field.visible !== undefined && field.visible.condition !== undefined) {
     const newData = getDependentFieldData(
       policy,
-      field.visible.condition.dependentField as string[],
+      field.visible.condition.dependentField as string[]
     );
     const functionExpression = evaluateFunction(
       field.visible.condition.expr,
       newData,
-      {},
+      {}
     );
     // field?.edit?.isEditable &&
     // field.visible.isVisible = functionExpression //temporarily commented
@@ -1039,7 +1039,7 @@ export const getRecursiveFvalue = (
   policy: any,
   fields: any,
   fieldViews: any,
-  extra: any,
+  extra: any
 ) => {
   for (let field in policy) {
     if (
@@ -1071,7 +1071,7 @@ export const getBifurcatedDataFromField = (
   mergedField: any,
   fields: any,
   fieldViews: any,
-  extra: any,
+  extra: any
 ) => {
   for (let field in mergedField) {
     if (FIELD_PROPERTIES.includes(field)) {
@@ -1092,7 +1092,7 @@ export const getKeysFromObject = (
   tableKeys?: { key: string; elementType: number }[] | undefined,
   tableViewIds?: string[],
   canvasKeys?: any,
-  tabKeys?: any,
+  tabKeys?: any
 ) => {
   if (mapObject !== undefined) {
     for (let obj in mapObject) {
@@ -1135,7 +1135,7 @@ export const getKeysFromObject = (
               mapObject[obj].key,
               tableKeys,
               tableViewIds,
-              canvasKeys,
+              canvasKeys
             );
           } else if (mapObject[obj].elementType == 3) {
             if (
@@ -1155,7 +1155,7 @@ export const getKeysFromObject = (
               '',
               tableKeys,
               tableViewIds,
-              canvasKeys,
+              canvasKeys
             );
           }
           // this else if is for tabs
@@ -1192,7 +1192,7 @@ export const getKeysFromObject = (
               '',
               tableKeys,
               tableViewIds,
-              canvasKeys,
+              canvasKeys
             );
           }
         } else {
@@ -1203,7 +1203,7 @@ export const getKeysFromObject = (
             '',
             tableKeys,
             tableViewIds,
-            canvasKeys,
+            canvasKeys
           );
         }
       } else {
@@ -1225,7 +1225,7 @@ export const getKeysFromObject = (
 export const getFieldViewsOfCanvas = (
   viewMap: any,
   canvasKey: string,
-  fieldViewsId: any,
+  fieldViewsId: any
 ) => {
   if (viewMap !== undefined) {
     for (let obj in viewMap) {
@@ -1257,7 +1257,7 @@ export const getKeysFromViewMap = (
   tableViewIds?: string[],
   tableProjection?: any,
   canvasKeys?: any,
-  tabKeys?: any,
+  tabKeys?: any
 ) => {
   if (!isNotPresent(viewMap['header'])) {
     let header: { [key: string]: viewMapHelperInterface } = viewMap['header'];
@@ -1268,7 +1268,7 @@ export const getKeysFromViewMap = (
       '',
       tableKeys,
       tableViewIds,
-      canvasKeys,
+      canvasKeys
     );
   }
   if (!isNotPresent(viewMap['body'])) {
@@ -1282,7 +1282,7 @@ export const getKeysFromViewMap = (
       tableKeys,
       tableViewIds,
       canvasKeys,
-      tabKeys,
+      tabKeys
     );
   }
   if (!isNotPresent(viewMap['footer'])) {
@@ -1294,7 +1294,7 @@ export const getKeysFromViewMap = (
       '',
       tableKeys,
       tableViewIds,
-      canvasKeys,
+      canvasKeys
     );
   }
   return [keys, fieldviews, tableKeys, tableViewIds, canvasKeys, tabKeys];
@@ -1356,7 +1356,7 @@ export const insertIntoViewMap = (
   viewMap: { [key: string]: viewMapHelperInterface } | undefined,
   gridKey: string | number,
   obj: any,
-  id: string,
+  id: string
 ) => {
   if (viewMap !== undefined) {
     let keys = Object.keys(viewMap);
@@ -1381,7 +1381,7 @@ export const insertIntoViewMap = (
 export const insertOptionsAndDataIntoWidget = (
   policy: any,
   widgetKey: string,
-  options: any,
+  options: any
 ) => {
   if (policy !== undefined) {
     let keys = Object.keys(policy);
@@ -1422,7 +1422,7 @@ export const insertOptionsAndDataIntoWidget = (
 
 export const removeFromViewMap = (
   viewMap: { [key: string]: any } | undefined,
-  fieldViewId: string | undefined,
+  fieldViewId: string | undefined
 ): boolean => {
   let removedFieldViewId = false;
 
@@ -1448,7 +1448,7 @@ export function getPartialEditValue(
   formFields: any,
   validationValue: any,
   update = true,
-  returnValue: any = {},
+  returnValue: any = {}
 ) {
   if (update) {
     for (let key in formFields) {
@@ -1473,7 +1473,7 @@ export function getPartialEditValue(
           if (
             objectsAreDifferentRecursively(
               formFields[key] || {},
-              validationValue[key],
+              validationValue[key]
             )
           ) {
             returnValue[key] = formFields[key];
@@ -1499,7 +1499,7 @@ export function getPartialEditValue(
 
 export function arraysAreDifferent(
   arr1: Array<any>,
-  arr2: Array<any>,
+  arr2: Array<any>
 ): boolean {
   // If the arrays are not the same length, they are different
   if (arr1?.length !== arr2?.length) return true;
@@ -1601,7 +1601,7 @@ export function updateKeyInViewMap(
   viewMap: any,
   fieldId: any,
   fieldViewId: any,
-  newKey: any,
+  newKey: any
 ): boolean {
   let shouldStop = false;
   for (const key in viewMap) {
@@ -1614,7 +1614,7 @@ export function updateKeyInViewMap(
         viewMap[key].childs,
         fieldId,
         fieldViewId,
-        newKey,
+        newKey
       );
     }
   }
@@ -1628,7 +1628,7 @@ export function newGETFormat(
   query: any,
   tableSkip: string,
   tableLimit: string,
-  tableSort: string,
+  tableSort: string
 ): any {
   let projectionKeys = Object.keys(projection);
   projectionKeys.forEach((key: string) => {
@@ -1672,7 +1672,7 @@ export function parseInfixToJSON(infix: string): Expression {
 function tokenize(infix: string): string[] {
   return (
     infix.match(
-      /\(|\)|[\w.]+|==|!=|>|<|>=|<=|and|or|'[^']*'|"[^"]*"|True|False|\d+/g,
+      /\(|\)|[\w.]+|==|!=|>|<|>=|<=|and|or|'[^']*'|"[^"]*"|True|False|\d+/g
     ) || []
   );
 }
@@ -1789,7 +1789,7 @@ export function jsonToInfix(json: any) {
       const newDate = new Date(year, month - 1, day);
       console.log(
         'Convert to epoch jsonToInfix',
-        Math.floor(newDate.getTime() / 1000),
+        Math.floor(newDate.getTime() / 1000)
       );
       return Math.floor(newDate.getTime() / 1000);
     } else {
@@ -1825,8 +1825,8 @@ export function jsonToInfix(json: any) {
             ? convertToEpoch(expression.value)
             : `'${expression.value}'`
           : Array.isArray(expression.value)
-            ? `[${expression.value.map((v: any) => `'${v}'`).join(', ')}]`
-            : expression.value
+          ? `[${expression.value.map((v: any) => `'${v}'`).join(', ')}]`
+          : expression.value
       }`;
     } else if (expression.operator) {
       // Recursive case: handle nested expressions
@@ -1860,7 +1860,7 @@ export function flattenExpression(expr: Expression): Expression {
       // If the sub-expression has the same operator as the parent,
       // add its expressions to the parent's level
       flattenedExpressions = flattenedExpressions.concat(
-        flattenedSubExpr.expression || [flattenedSubExpr],
+        flattenedSubExpr.expression || [flattenedSubExpr]
       );
     } else {
       // Otherwise, add the sub-expression as is
@@ -1903,7 +1903,7 @@ export function findObjectByKey(data: any, searchKey: string) {
     if (data[key].childs) {
       const result: FieldInterface = findObjectByKey(
         data[key].childs,
-        searchKey,
+        searchKey
       );
       if (result) {
         return result;
@@ -2076,7 +2076,7 @@ function canFit(
   cols: number,
   rows: number,
   parentWidth: number,
-  parentHeight: number,
+  parentHeight: number
 ): boolean {
   // Check if the rectangle goes out of bounds
   if (x + cols > parentWidth || y + rows > parentHeight) return false;
@@ -2099,7 +2099,7 @@ function markOccupied(
   x: number,
   y: number,
   cols: number,
-  rows: number,
+  rows: number
 ) {
   for (let i = y; i < y + rows; i++) {
     for (let j = x; j < x + cols; j++) {
@@ -2119,11 +2119,11 @@ export function insertRectangles(
     maxCols: number;
     minRows: number;
     maxRows: number;
-  }[],
+  }[]
 ): (widgetLayout | null)[] {
   // Initialize a grid to keep track of occupied cells
   const grid: boolean[][] = Array.from({ length: parentHeight }, () =>
-    Array(parentWidth).fill(false),
+    Array(parentWidth).fill(false)
   );
   // Mark existing children rectangles as occupied in the grid
   for (const child of children) {
@@ -2161,7 +2161,7 @@ export function insertRectangles(
             newWidth,
             newHeight,
             parentWidth,
-            parentHeight,
+            parentHeight
           )
         ) {
           foundPosition = {
@@ -2199,7 +2199,7 @@ export function insertRectangles(
 export function findAndInsertWidgetViewMaps(
   widgetViewMaps: any,
   completeViewMap: any,
-  result: any,
+  result: any
 ) {
   for (let key in completeViewMap) {
     if (completeViewMap.hasOwnProperty(key)) {
@@ -2213,7 +2213,7 @@ export function findAndInsertWidgetViewMaps(
         findAndInsertWidgetViewMaps(
           widgetViewMaps,
           completeViewMap[key].childs,
-          result,
+          result
         );
       }
     }
@@ -2245,7 +2245,7 @@ export function returnFieldPresentInViewMap(fieldId: string, policy: any): any {
 export function getNewValuesForDifferingKeys(
   oldValue: any,
   newValue: any,
-  update = true,
+  update = true
 ) {
   let differingKeys: any = {};
 
@@ -2270,7 +2270,7 @@ export function getNewValuesForDifferingKeys(
             newObj[key],
             oldObj[key],
             update,
-            {},
+            {}
           );
           differingKeys = { ...differingKeys, ...returnValue };
         } else if (oldObj[key] !== newObj[key]) {
@@ -2298,7 +2298,7 @@ export function getNewValuesForDifferingKeys(
 
 export function applyAffectee(
   affectee: Array<string>,
-  commonService: CommonService,
+  commonService: CommonService
 ) {
   const gridsterPolicy = commonService.getGridsterPolicy() as any;
   const genericGridtserPolicy = commonService.getGenericGridsterPolicy() as any;
@@ -2309,21 +2309,21 @@ export function applyAffectee(
         gridsterPolicy,
         gridsterPolicy['header'],
         aff,
-        commonService,
+        commonService
       );
     if (!!gridsterPolicy['body'])
       expressionEvalution(
         gridsterPolicy,
         gridsterPolicy['body'],
         aff,
-        commonService,
+        commonService
       );
     if (!!gridsterPolicy['footer'])
       expressionEvalution(
         gridsterPolicy,
         gridsterPolicy['footer'],
         aff,
-        commonService,
+        commonService
       );
 
     if (genericGridtserPolicy) {
@@ -2332,21 +2332,21 @@ export function applyAffectee(
           genericGridtserPolicy,
           genericGridtserPolicy['header'],
           aff,
-          commonService,
+          commonService
         );
       if (!!genericGridtserPolicy['body'])
         expressionEvalution(
           genericGridtserPolicy,
           genericGridtserPolicy['body'],
           aff,
-          commonService,
+          commonService
         );
       if (!!genericGridtserPolicy['footer'])
         expressionEvalution(
           genericGridtserPolicy,
           genericGridtserPolicy['footer'],
           aff,
-          commonService,
+          commonService
         );
     }
   }
@@ -2356,7 +2356,7 @@ export function expressionEvalution(
   gridsterPolicy: { [key: string]: FieldInterface },
   contentGridsterPolicy: { [key: string]: FieldInterface },
   affectee: string,
-  commonService: CommonService,
+  commonService: CommonService
 ) {
   for (let gridPolicy in contentGridsterPolicy) {
     if (affectee === contentGridsterPolicy[gridPolicy]._id) {
@@ -2373,13 +2373,13 @@ export function expressionEvalution(
       ) {
         const editDependentData = getDependentFieldData(
           gridsterPolicy,
-          matchedPolicy.edit?.condition?.dependentField as Array<string>,
+          matchedPolicy.edit?.condition?.dependentField as Array<string>
         );
 
         const resultEdit = evaluateFunction(
           matchedPolicy.edit.condition.expr,
           editDependentData,
-          {},
+          {}
         );
         // console.log('Expression evaluation editResult ', resultEdit);
         matchedPolicy.canEdit = resultEdit;
@@ -2397,13 +2397,13 @@ export function expressionEvalution(
       ) {
         const visibleDependentData = getDependentFieldData(
           gridsterPolicy,
-          matchedPolicy.visible?.condition?.dependentField as Array<string>,
+          matchedPolicy.visible?.condition?.dependentField as Array<string>
         );
 
         const resultVisible = evaluateFunction(
           matchedPolicy.visible.condition.expr,
           visibleDependentData,
-          {},
+          {}
         );
         matchedPolicy['1240'].visible.isVisible = resultVisible;
         matchedPolicy.isVisible = resultVisible;
@@ -2419,7 +2419,7 @@ export function expressionEvalution(
             [key: string]: FieldInterface;
           },
           affectee,
-          commonService,
+          commonService
         );
       }
     }
@@ -2428,7 +2428,7 @@ export function expressionEvalution(
 
 export function getDependentFieldData(
   gridsterPolicy: any,
-  dependentFields: Array<string>,
+  dependentFields: Array<string>
 ) {
   let result: any = {};
 
@@ -2456,7 +2456,7 @@ export function getDependentFieldData(
 
 export function getDependentFieldDataByFieldView(
   gridsterPolicy: any,
-  dependentFields: Array<string>,
+  dependentFields: Array<string>
 ) {
   let result: any = {};
   let policy: any = {};
@@ -2486,7 +2486,7 @@ export function getDependentFieldDataByFieldView(
 export function parseTypeSelectionAndM2MField(
   element: FieldInterface,
   value: any | null = null,
-  table: boolean = false,
+  table: boolean = false
 ) {
   if (
     element[1240] != undefined &&
@@ -2501,7 +2501,7 @@ export function parseTypeSelectionAndM2MField(
         case REV_TYPE_ENUM['SELECTION']:
           const keyValue = value[element.key as string];
           const valOpValue = element.valueOptions?.find(
-            (vop) => vop.key === keyValue,
+            (vop) => vop.key === keyValue
           )?.label;
           return valOpValue != undefined ? valOpValue : table ? '--' : null;
         case REV_TYPE_ENUM['MANY2ONE']: //Implement for many2many and one2many but for many2many it is getting multi fields because relation is with key
@@ -2515,14 +2515,14 @@ export function parseTypeSelectionAndM2MField(
             let ampm = hours >= 12 ? 'PM' : 'AM';
             const ist_time = `${String($time.getDate()).padStart(
               2,
-              '0',
+              '0'
             )}/${String($time.getMonth() + 1).padStart(2, '0')}/${String(
-              $time.getFullYear(),
+              $time.getFullYear()
             ).padStart(2, '0')}, ${String(
-              hours % 12 ? hours % 12 : 12,
+              hours % 12 ? hours % 12 : 12
             ).padStart(2, '0')}:${String($time.getMinutes()).padStart(
               2,
-              '0',
+              '0'
             )} ${ampm}`;
             return ` ${value[element.key as string].value} \n \n ${ist_time} `;
           } else {
@@ -2530,8 +2530,8 @@ export function parseTypeSelectionAndM2MField(
               value[element.key as string].name != undefined //!REVERETED AGAIN TO LABEL because for now backend sends label
               ? value[element.key as string].name
               : table
-                ? '--'
-                : null;
+              ? '--'
+              : null;
           }
 
         case REV_TYPE_ENUM['MANY2MANY']:
@@ -2555,8 +2555,8 @@ export function parseTypeSelectionAndM2MField(
           return value[element.key as string] != undefined
             ? value[element.key as string]
             : table
-              ? '--'
-              : null;
+            ? '--'
+            : null;
       }
     } else if (
       element[1240].valRepresentation === REV_VAL_REPRESENTATION['DROPDOWN']
@@ -2564,7 +2564,7 @@ export function parseTypeSelectionAndM2MField(
       console.log(
         'Type selection returning: ',
         element,
-        value[element.key as string]?.key,
+        value[element.key as string]?.key
       );
       switch (element.fType) {
         case REV_TYPE_ENUM['MANY2ONE']:
@@ -2664,7 +2664,7 @@ export function fixLayoutWithScreenSize(
   layoutData: any, // Accept layout data with elements and their layouts for different screen sizes
   rowsBasedOnValRepresentation: { [key: number]: any },
   screenSize: string, // Accept screen size as input
-  isMagicEnabled: boolean, //Is Magic Mode enabled
+  isMagicEnabled: boolean //Is Magic Mode enabled
 ): {
   updatedLayout: any;
   changedElements: any[];
@@ -2791,7 +2791,7 @@ export function fixLayoutWithScreenSize(
     if (element && element.layout && element.layout.cols != 2) {
       layoutData[elementKey].childs = sortChildsBasedOnY(
         layoutData[elementKey],
-        screenSize,
+        screenSize
       );
       const childRows = processElement(layoutData[elementKey]); // Process each parent element
       // const childKeys = Object.keys(element.childs);
@@ -2836,7 +2836,7 @@ export function fixLayoutWithScreenSize(
     if (element && element.layout && !rowConfig.ignoreElement) {
       layoutData[elementKey].childs = sortChildsBasedOnY(
         layoutData[elementKey],
-        screenSize,
+        screenSize
       );
       const childRows = processElement(layoutData[elementKey]); // Process each parent element
 
@@ -2884,7 +2884,7 @@ export function findObjectWithValRepresentation(
   inputObject: any, // The input object
   screenSize: string, // The specific screen size to look inside
   valRepresentation: number,
-  containers: any[],
+  containers: any[]
 ): any | null {
   const inputObjectKeys = Object.keys(inputObject);
   if (inputObjectKeys.includes('key')) {
@@ -2910,7 +2910,7 @@ export function findObjectWithValRepresentation(
           child,
           screenSize,
           valRepresentation,
-          containers,
+          containers
         );
         // if (result) {
         //   return result; // Return if found in the child
@@ -2941,7 +2941,7 @@ export function findObjectWithValRepresentation(
             child,
             screenSize,
             valRepresentation,
-            containers,
+            containers
           );
           // if (result) {
           //   return result; // Return if found in the child
@@ -2982,7 +2982,7 @@ export function mergeOldandNewValue(oldValue: any, newValue: any) {
 export function changeDataInPolicy(
   obj: any,
   data: any,
-  commonService: CommonService,
+  commonService: CommonService
 ) {
   const policyKeys = Object.keys(obj);
   const dataKeys = Object.keys(data);
@@ -3015,8 +3015,8 @@ export function sortChildsBasedOnY(element: any, screenSize: any) {
       Object.entries(element.childs).sort(
         ([, objA], [, objB]) =>
           (objA as any)[screenSize].layout.y -
-          (objB as any)[screenSize].layout.y,
-      ),
+          (objB as any)[screenSize].layout.y
+      )
     );
   }
 
@@ -3028,9 +3028,9 @@ export function parseInfluxData(input: { [key: string]: any }) {
   let hours = $time.getHours();
   let ampm = hours >= 12 ? 'PM' : 'AM';
   const ist_time = `${String($time.getDate()).padStart(2, '0')}/${String(
-    $time.getMonth() + 1,
+    $time.getMonth() + 1
   ).padStart(2, '0')}/${String($time.getFullYear()).padStart(2, '0')}, ${String(
-    hours % 12 ? hours % 12 : 12,
+    hours % 12 ? hours % 12 : 12
   ).padStart(2, '0')}:${String($time.getMinutes()).padStart(2, '0')} ${ampm}`;
   return ` ${input['value']} \n \n ${ist_time} `;
 }
@@ -3039,7 +3039,7 @@ export function fieldValidationAccordingToValueType(
   policyItem: FieldInterface,
   differingValue: { [key: string]: any },
   key: string,
-  snackBar: MatSnackBar,
+  snackBar: MatSnackBar
 ) {
   let errorMsg = '';
   const throwError = (message: string) => {
@@ -3201,7 +3201,7 @@ export function fieldValidationAccordingToValueType(
               dayNum,
               hours24,
               minutesNum,
-              secondsNum,
+              secondsNum
             );
 
             // Convert the date to UTC or use as needed
@@ -3500,7 +3500,7 @@ export function mapViewMaps(innerObj: any, viewMapArray: any, result: any) {
       // Check if viewMapId exists in the current object
       if (item.viewMapId) {
         const match = viewMapArray.find(
-          (viewMap: any) => viewMap._id === item.viewMapId,
+          (viewMap: any) => viewMap._id === item.viewMapId
         );
 
         if (match) {
@@ -3517,7 +3517,7 @@ export function mapViewMaps(innerObj: any, viewMapArray: any, result: any) {
 }
 export function findFieldByKeyInPolicy(
   key: { ref_id: string; action: string },
-  policy: any,
+  policy: any
 ) {
   let keySplit = key.ref_id.split('.').splice(1);
   let current = policy;
@@ -3561,7 +3561,7 @@ export function unflattenExprReturn(data: { [key: string]: any }) {
 
 export function updateJSON(
   target: { [key: string]: any },
-  source: { [key: string]: any },
+  source: { [key: string]: any }
 ) {
   for (const key in source) {
     if (source.hasOwnProperty(key)) {
@@ -3602,7 +3602,7 @@ export function applyAffectedv2(
   data: { field: any },
   policy: any,
   resize = false,
-  commonService?: CommonService,
+  commonService?: CommonService
 ) {
   const aff = data.field;
   const commonservice = new CommonService();
@@ -3637,7 +3637,7 @@ export function applyAffectedv2(
             let exprReturn = evaluateFunction(
               aff.expr,
               dependentFieldData,
-              dependentField,
+              dependentField
             );
             for (let expr in exprReturn) {
               if (!fieldDef.access_view) {
@@ -3682,7 +3682,7 @@ function applyEditableAndVisibleToChild(field: FieldInterface) {
         ' editt ',
         field.edit,
         ' visible ',
-        field.visible,
+        field.visible
       );
       if (field.childs[ch].edit) {
         field.childs[ch].edit!.isEditable = field.edit!.isEditable;
@@ -3697,7 +3697,7 @@ function applyEditableAndVisibleToChild(field: FieldInterface) {
       if (!!field.childs[ch].childs) {
         console.log(
           'Helper function applyEditableAndVisibleToChild have childs ',
-          field.childs[ch],
+          field.childs[ch]
         );
         applyEditableAndVisibleToChild(field.childs[ch] as FieldInterface);
       }
@@ -3707,7 +3707,7 @@ function applyEditableAndVisibleToChild(field: FieldInterface) {
 
 export function findMatchingFields(
   policy: { [key: string]: FieldInterface },
-  keys: string[],
+  keys: string[]
 ): { [key: string]: FieldInterface }[] {
   let result: { [key: string]: FieldInterface }[] = []; // Result is now an array of objects
 
@@ -3743,7 +3743,7 @@ export function findMatchingFields(
 
 export function getCSSRuleValue(
   selector: string,
-  property: string,
+  property: string
 ): string | null {
   // Loop through all stylesheets in the document
   for (const stylesheet of Array.from(document.styleSheets)) {
@@ -3809,4 +3809,28 @@ export function extractParams(urlString: string): {
     key: params['key'] || '',
     collection: params['collection'] || '',
   };
+}
+export function changeValueAccordingToValueType(policy: any, values: any) {
+  const valueKeys = Object.keys(values || {});
+  console.log('valueKeys ', valueKeys);
+  valueKeys.forEach((value) => {
+    const field = findObjectByKey(policy, value);
+    if (field) {
+      console.log(
+        'field ',
+        field?.valueType,
+        field.fType,
+        field.key,
+        values[value]
+      );
+      if (field.fType == 8) {
+        const newValue = values[value].map((val: any) => {
+          return val?._id;
+        });
+        console.log('newValue ', newValue);
+        values[value] = newValue;
+      }
+    }
+  });
+  return values;
 }
