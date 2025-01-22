@@ -166,6 +166,7 @@ export const REV_VAL_REPRESENTATION = {
   EXPRESSION_BUILDER: 47,
   CSS_EDITOR: 48,
   JSON_EDITOR: 49,
+  ROLE_TABLE: 50,
 };
 
 export const VALUE_TYPE_ENUM: EnumInterface = {
