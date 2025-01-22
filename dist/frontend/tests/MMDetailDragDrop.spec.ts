@@ -2,11 +2,15 @@ import { test, expect, type Page, Locator } from '@playwright/test';
 import exp from 'constants';
 
 test.use({
-    headless: false,  // This ensures the browser opens with the test
+    headless: true,  // This ensures the browser opens with the test
 });
 
 // const testURL = 'http://localhost:4200/#/login'
 const testURL = 'https://uatworkflow.eazyiot.in/#/login'
+
+
+
+
 
 test.beforeEach(async ({ page }) => {
   
@@ -119,9 +123,11 @@ test.describe('New Field Drop', () => {
       await element.waitFor({ state: 'visible' });
 
       console.log('form Item Count:', await formItems.count());
+      await page.waitForTimeout(1500);
       element.highlight();
       element.click();
       await page.waitForTimeout(500);
+      element.click();
 
       // //delete created item
       // await page.locator('#mat-snack-bar-container-live-1 svg').nth(1).click();
@@ -1712,7 +1718,7 @@ test.describe('New Component Drop', () => {
 });
 
 
-test.describe('Dropping Exisiting Field',() =>{
+test.describe('Dropping Existing Field',() =>{
 
 test('Existing Field on Random form', async({page})=>{
 

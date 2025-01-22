@@ -2,11 +2,15 @@ import { test, expect, type Page, Locator } from '@playwright/test';
 import exp from 'constants';
 
 test.use({
-    headless: false,  // This ensures the browser opens with the test
+    headless: true,  // This ensures the browser opens with the test
 });
 
 // const testURL = 'http://localhost:4200/#/login'
 const testURL = 'https://uatworkflow.eazyiot.in/#/login'
+
+
+
+
 
 test.beforeEach(async ({ page }) => {
   
