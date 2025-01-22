@@ -489,16 +489,19 @@ export class CommonService {
     const userId = userCredentials.userId;
     const roleId = userCredentials.roleId;
     const emailId = userCredentials.emailId;
+    const orgName = userCredentials.orgName;
     if (rememberMe) {
       localStorage.setItem('userId', userId as string);
       localStorage.setItem('orgId', orgId as string);
       localStorage.setItem('roleId', roleId as string);
       localStorage.setItem('emailId', emailId as string);
+      localStorage.setItem('orgName', orgName as string);
     } else {
       sessionStorage.setItem('userId', userId as string);
       sessionStorage.setItem('orgId', orgId as string);
       sessionStorage.setItem('roleId', roleId as string);
       sessionStorage.setItem('emailId', emailId as string);
+      sessionStorage.setItem('orgName', orgName as string);
     }
   }
   getUserCredentials() {

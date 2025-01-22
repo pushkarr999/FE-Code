@@ -3,4 +3,5 @@ export default interface UserCredentials {
   userId?: string;
   roleId?: string;
   emailId?: string;
+  orgName?: string;
 }
