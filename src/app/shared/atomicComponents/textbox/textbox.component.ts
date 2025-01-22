@@ -54,7 +54,7 @@ export class TextboxComponent implements ControlValueAccessor {
     private snackBar: MatSnackBar,
   ) {}
   ngOnInit() {
-    console.log('element in textbox', this.element, this.element.help);
+    // console.log('element in textbox', this.element, this.element.help);
     //if this is a table textbox then deep copy the reference of row
     if (this.tableInput != undefined) {
       this.element = structuredClone(this.element);

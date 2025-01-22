@@ -57,6 +57,8 @@ export class ButtonComponent {
 
     if (this.router.url.includes('magic=true')) {
       this.isMagicMode = true;
+    } else {
+      this.isMagicMode = false;
     }
     if (this.element) {
     }
@@ -90,7 +92,8 @@ export class ButtonComponent {
         item.cta['click'] != undefined &&
         item.cta['click']?.detail?.data?.params != undefined
       ) {
-        item.cta['click'].detail.data.params.resourceId = this.resourceId;
+        if (this.resourceId)
+          item.cta['click'].detail.data.params.resourceId = this.resourceId;
       }
 
       if (

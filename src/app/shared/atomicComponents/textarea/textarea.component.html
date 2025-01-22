@@ -1,11 +1,7 @@
-<div
-  class="textareaContainer"
-  [customStyle]="element"
-  [ngClass]="{
-    invisibleFieldGradient:
-      magicModeEnabled && !inMagicModal && !element.isVisible,
-  }"
->
+<!-- [ngClass]="{
+    invisibleFieldGradient: magicModeEnabled && !inMagicModal && !element.isVisible,
+  }" -->
+<div class="textareaContainer" [customStyle]="element">
   <div
     class="labelAndIcon"
     [ngStyle]="{ cursor: magicModeEnabled ? 'pointer' : '' }"

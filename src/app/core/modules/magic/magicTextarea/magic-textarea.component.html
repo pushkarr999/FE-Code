@@ -21,7 +21,11 @@
       matInput
       class="textArea"
       [placeholder]="element.placeholder || ''"
-      >{{ element.fValue }}</textarea
+      >{{
+        element.valRepresentation === REV_VAL_REPRESENTATION["VALUE_OPTION"]
+          ? valueOptionsFValue
+          : element.fValue
+      }}</textarea
     >
   </mat-form-field>
   <mat-icon

@@ -96,6 +96,7 @@ export class FormBuilderComponent implements OnInit, OnChanges {
   updatedViewMap: any;
   @Input() viewMapId: string = '';
   @Input() viewMapType: string = '';
+  @Input() typeId: string = '';
   @Input() dontHandleSelect: boolean = false;
   @ViewChild(MatMenuTrigger) menuTrigger!: MatMenuTrigger;
   @Input() inMagicModal: boolean = false;
@@ -3064,7 +3065,15 @@ export class FormBuilderComponent implements OnInit, OnChanges {
       selectedElementDbConfig.collectionType != undefined
     ) {
       if (selectedElementDbConfig.collectionType == true) {
-        if (!this.inMagicModal) updateData.typeId = this.viewMapType;
+        if (!this.inMagicModal) {
+          updateData.typeId = this.viewMapType;
+          if (
+            (this.viewMapType == undefined || this.viewMapType == '') &&
+            this.typeId != undefined
+          ) {
+            updateData.typeId = this.typeId;
+          }
+        }
         updateData.viewMapId = this.viewMapId.substring(0, 8);
       } else if (selectedElementDbConfig.collectionType == false) {
         updateData.viewMapId = this.viewMapId.substring(0, 8);

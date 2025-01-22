@@ -111,7 +111,8 @@ export class MagicDropdownComponent implements OnChanges {
           timer = setTimeout(updateValOptions, 500);
           count++;
         } else {
-          this.updatedValueOptions = this.element.valueOptions;
+          // this.updatedValueOptions = this.element.valueOptions
+          this.updatedValueOption();
           if (timer) clearTimeout(timer);
         }
       }

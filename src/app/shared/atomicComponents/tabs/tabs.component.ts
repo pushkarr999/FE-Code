@@ -67,6 +67,7 @@ export class TabsComponent implements AfterViewInit {
   @Input() viewMap!: ViewMapInterface;
   @Input() viewMapId!: string;
   @Input() viewMapType!: string;
+  @Input() typeId!: string;
   activeTab!: FieldInterface;
   @Input() isMagic: boolean = false;
   @Input() gridKey!: string;

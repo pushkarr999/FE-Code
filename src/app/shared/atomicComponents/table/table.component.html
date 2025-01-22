@@ -113,6 +113,11 @@
               "
               class="grid-stack-content"
               [ngClass]="magicModeEnabled ? 'disable-select' : ''"
+              [ngClass]="{
+                invisibleFieldGradient:
+                  magicModeEnabled && !column.value['1240'].visible.isVisible,
+                'disable-select': magicModeEnabled,
+              }"
             >
               <!-- Make column headers -->
               <div
@@ -173,6 +178,9 @@
                       (clickedRowIndex === j ||
                         clickedCheckBoxes.includes(j)) &&
                       !magicModeEnabled,
+                    'background-color-unset':
+                      magicModeEnabled &&
+                      !column.value['1240'].visible.isVisible,
                   }"
                   [ngStyle]="{
                     cursor: magicModeEnabled ? 'default' : 'pointer',

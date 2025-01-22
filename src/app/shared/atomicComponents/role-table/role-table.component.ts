@@ -27,7 +27,7 @@ export class RoleTableComponent implements OnInit {
     private commonService: CommonService,
     private backendService: BackendService,
     private snackbar: MatSnackBar,
-    private activatedRoute: ActivatedRoute
+    private activatedRoute: ActivatedRoute,
   ) {}
   displayedColumns: string[] = ['model', 'view', 'updt', 'crt', 'dlt'];
   itemsPerpage: number = 10;
@@ -54,7 +54,7 @@ export class RoleTableComponent implements OnInit {
   updatedArray: {}[] = [];
   findMatchingObjectById(
     array: any[],
-    newObject: any
+    newObject: any,
   ): { index: number; exists: boolean } {
     // Iterate over the array and check for a matching _id
     const index = array.findIndex((item) => item._id === newObject.id);
@@ -74,12 +74,12 @@ export class RoleTableComponent implements OnInit {
   updateAccessFromArrays(
     updatedArray: any[],
     dataSource: any[],
-    resourceId: string
+    resourceId: string,
   ) {
     return dataSource.map((dataSourceItem) => {
       // Find matching item in updatedArray using id and _id
       const updatedItem = updatedArray.find(
-        (updated) => updated._id === dataSourceItem.id
+        (updated) => updated._id === dataSourceItem.id,
       );
 
       if (updatedItem) {
@@ -124,7 +124,7 @@ export class RoleTableComponent implements OnInit {
       'update called for role table',
       this.updatedArray,
       data,
-      this.dataSource
+      this.dataSource,
     );
     this.updatedArray.forEach((obj: any) => {
       Object.keys(obj).forEach((key) => {
@@ -136,7 +136,7 @@ export class RoleTableComponent implements OnInit {
     this.dataSource = this.updateAccessFromArrays(
       this.updatedArray,
       this.dataSource,
-      this.resourceId
+      this.resourceId,
     );
     // console.log("Returning datasource",this.dataSource);
 
@@ -148,16 +148,16 @@ export class RoleTableComponent implements OnInit {
           this.getTableData();
           this.snackbar.openFromComponent(
             ToasterComponent,
-            showAPIStatus(result.data, result.message, 'Update')
+            showAPIStatus(result.data, result.message, 'Update'),
           );
         },
         (err: any) => {
           this.isButtonLoading = false;
           this.snackbar.openFromComponent(
             ToasterComponent,
-            showAPIStatus([], err.error.message)
+            showAPIStatus([], err.error.message),
           );
-        }
+        },
       );
     } else if (this.updatedArray.length == 0) {
       this.snackbar.openFromComponent(ToasterComponent, {
@@ -192,12 +192,12 @@ export class RoleTableComponent implements OnInit {
         ) {
           if (
             transformedItem[key].every(
-              (obj: any) => obj && typeof obj === 'object' && '_id' in obj
+              (obj: any) => obj && typeof obj === 'object' && '_id' in obj,
             )
           ) {
             // Convert the array of objects to an array of their `_id` values
             transformedItem[key] = transformedItem[key].map(
-              (obj: any) => obj._id
+              (obj: any) => obj._id,
             );
           }
         }
@@ -249,7 +249,7 @@ export class RoleTableComponent implements OnInit {
         this.dataSource = this.updateAccessFromArrays(
           this.updatedArray,
           this.dataSource,
-          this.resourceId
+          this.resourceId,
         );
         this.isTableLoading = false;
       },
@@ -257,9 +257,9 @@ export class RoleTableComponent implements OnInit {
         this.isTableLoading = false;
         this.snackbar.openFromComponent(
           ToasterComponent,
-          showAPIStatus([], error.error.message, 'Fetch')
+          showAPIStatus([], error.error.message, 'Fetch'),
         );
-      }
+      },
     );
   }
 
@@ -268,7 +268,7 @@ export class RoleTableComponent implements OnInit {
       let matchedObject = this.findObjectById(this.arrayOfModel, element.id);
       matchedObject = this.extractIdsFromObject(matchedObject);
       this.parsedArrayOfModel = this.transformObjectValuesToArray(
-        this.arrayOfModel
+        this.arrayOfModel,
       );
       let parsedAction = action.replace('access.', '');
       // console.log(
@@ -281,7 +281,7 @@ export class RoleTableComponent implements OnInit {
 
       let objectAlreadyExist = this.findMatchingObjectById(
         this.updatedArray,
-        element
+        element,
       );
 
       if (element[parsedAction] == true) {
@@ -304,7 +304,7 @@ export class RoleTableComponent implements OnInit {
           this.updatedArray[objectAlreadyExist.index] = this.updateActionValue(
             this.updatedArray[objectAlreadyExist.index],
             matchedObject,
-            action
+            action,
           );
         }
       } else if (element[parsedAction] == false) {
@@ -330,13 +330,13 @@ export class RoleTableComponent implements OnInit {
           this.updatedArray[objectAlreadyExist.index] = this.updateActionValue(
             this.updatedArray[objectAlreadyExist.index],
             matchedObject,
-            action
+            action,
           );
         }
       }
       this.updatedArray = this.filterAndToggleChildArray(
         this.parsedArrayOfModel,
-        this.updatedArray
+        this.updatedArray,
       );
       console.log('Checked', this.updatedArray);
     }
@@ -371,14 +371,14 @@ export class RoleTableComponent implements OnInit {
       }
       // Find the matching item in the parent array by _id
       const parentItem = parentArray.find(
-        (parent) => parent._id === childItem._id
+        (parent) => parent._id === childItem._id,
       );
 
       if (parentItem) {
         // Compare all keys in the child item with the corresponding parent item
         const isSame = Object.keys(childItem).every(
           (key) =>
-            JSON.stringify(childItem[key]) === JSON.stringify(parentItem[key])
+            JSON.stringify(childItem[key]) === JSON.stringify(parentItem[key]),
         );
 
         // If all keys match, remove the item from the child array
@@ -417,19 +417,19 @@ export class RoleTableComponent implements OnInit {
       model: item.name || '', // Set the name as `model`
       view:
         item['access.view']?.some(
-          (viewItem: any) => viewItem._id == this.resourceId
+          (viewItem: any) => viewItem._id == this.resourceId,
         ) || false, // Check for resourceId in access.view
       updt:
         item['access.updt']?.some(
-          (controlItem: any) => controlItem._id == this.resourceId
+          (controlItem: any) => controlItem._id == this.resourceId,
         ) || false, // Check for resourceId in access.control
       crt:
         item['access.crt']?.some(
-          (createItem: any) => createItem._id == this.resourceId
+          (createItem: any) => createItem._id == this.resourceId,
         ) || false, // Check for resourceId in access.control
       dlt:
         item['access.dlt']?.some(
-          (deleteItem: any) => deleteItem._id == this.resourceId
+          (deleteItem: any) => deleteItem._id == this.resourceId,
         ) || false, // Check for resourceId in access.control
       id: item._id, // Default value
     }));

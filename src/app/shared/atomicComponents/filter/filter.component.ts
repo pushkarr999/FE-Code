@@ -28,6 +28,7 @@ import {
   getKeysFromViewMap,
   makeGridsterPolicy,
   newGETFormat,
+  unflattenObject,
 } from 'src/app/utilities/helpers';
 import {
   EnumInterface,
@@ -606,11 +607,24 @@ export class FilterComponent {
           element.type == 'form_fields'
         ) {
           if (this.fieldData) {
+            const unflattenData: any = unflattenObject(element.data);
             for (let field of this.fieldData) {
               if (field._id == element.data._id) {
-                let dataKeys = Object.keys(element.data);
+                let dataKeys = Object.keys(unflattenData);
                 for (let dataKey of dataKeys) {
-                  field[dataKey] = element.data[dataKey];
+                  if (
+                    typeof unflattenData[dataKey] === 'object' &&
+                    !Array.isArray(unflattenData[dataKey])
+                  ) {
+                    for (let subDataKeys of Object.keys(
+                      unflattenData[dataKey],
+                    )) {
+                      field[dataKey][subDataKeys] =
+                        unflattenData[dataKey][subDataKeys];
+                    }
+                  } else {
+                    field[dataKey] = unflattenData[dataKey];
+                  }
                 }
               }
             }

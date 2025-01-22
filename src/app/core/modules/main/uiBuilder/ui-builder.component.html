@@ -4,6 +4,7 @@
   class="grid-stack editable overlayHidden"
   [ngClass]="[
     autoHeight ? 'noScroll' : 'fullHeight',
+    isListView ? 'fullHeight' : '',
     isGroupBy ? 'group' : isFilter ? 'filter' : isSaved ? 'saved' : 'uiBuilder',
     inlinePadding > 0 ? 'scroll' : '',
     isGroupBy || isFilter || isSaved ? 'overflow-y__auto' : '',
@@ -168,6 +169,12 @@
             VAL_REPRESENTATION[item.value['1240'].valRepresentation] === 'TEXT'
           "
           (click)="selectItem(item.key, '', $event)"
+          [ngClass]="{
+            invisibleFieldGradient:
+              magicModeEnabled &&
+              !inMagicModal &&
+              !item.value['1240'].visible.isVisible,
+          }"
         >
           <app-label-text
             [showToolTip]="true"
@@ -191,6 +198,12 @@
                 'MODAL_BUTTON')
           "
           (click)="selectItem(item.key, '', $event)"
+          [ngClass]="{
+            invisibleFieldGradient:
+              magicModeEnabled &&
+              !inMagicModal &&
+              !item.value['1240'].visible.isVisible,
+          }"
         >
           <!-- {{ item.value["1240"].layout.y }} -->
           <app-button
@@ -214,6 +227,12 @@
               'CANVAS'
           "
           (click)="selectItem(item.key, '', $event)"
+          [ngClass]="{
+            invisibleFieldGradient:
+              magicModeEnabled &&
+              !inMagicModal &&
+              !item.value['1240'].visible.isVisible,
+          }"
         >
           <app-canvas [element]="item.value"></app-canvas>
         </div>
@@ -230,6 +249,12 @@
             VAL_REPRESENTATION[item.value['1240'].valRepresentation] ===
               'DIVIDER'
           "
+          [ngClass]="{
+            invisibleFieldGradient:
+              magicModeEnabled &&
+              !inMagicModal &&
+              !item.value['1240'].visible.isVisible,
+          }"
         >
           <!-- {{ item.value["1240"].layout.y }} -->
           <app-divider
@@ -255,6 +280,12 @@
               item.value.isVisible) &&
             VAL_REPRESENTATION[item.value['1240'].valRepresentation] === 'TABLE'
           "
+          [ngClass]="{
+            invisibleFieldGradient:
+              magicModeEnabled &&
+              !inMagicModal &&
+              !item.value['1240'].visible.isVisible,
+          }"
         >
           <!-- {{ item.value["1240"].layout.y }} -->
           <!-- list table looks different in list view and detail view -->
@@ -288,6 +319,12 @@
               item.value.isVisible) &&
             VAL_REPRESENTATION[item.value['1240'].valRepresentation] === 'CHIP'
           "
+          [ngClass]="{
+            invisibleFieldGradient:
+              magicModeEnabled &&
+              !inMagicModal &&
+              !item.value['1240'].visible.isVisible,
+          }"
         >
           <!-- {{ item.value["1240"].layout.y }} -->
           <app-chips class="chips" [element]="item.value['1240']"></app-chips>
@@ -307,6 +344,12 @@
               item.value.isVisible) &&
             VAL_REPRESENTATION[item.value['1240'].valRepresentation] === 'ICON'
           "
+          [ngClass]="{
+            invisibleFieldGradient:
+              magicModeEnabled &&
+              !inMagicModal &&
+              !item.value['1240'].visible.isVisible,
+          }"
         >
           <!-- {{ item.value["1240"].layout.y }} -->
           <app-icon
@@ -329,6 +372,12 @@
               item.value.isVisible) &&
             VAL_REPRESENTATION[item.value['1240'].valRepresentation] === 'IMAGE'
           "
+          [ngClass]="{
+            invisibleFieldGradient:
+              magicModeEnabled &&
+              !inMagicModal &&
+              !item.value['1240'].visible.isVisible,
+          }"
         >
           <app-image
             class="fillContent"
@@ -351,6 +400,12 @@
             VAL_REPRESENTATION[item.value['1240'].valRepresentation] ===
               'TOGGLE_CHIP'
           "
+          [ngClass]="{
+            invisibleFieldGradient:
+              magicModeEnabled &&
+              !inMagicModal &&
+              !item.value['1240'].visible.isVisible,
+          }"
         >
           <app-toggle-chip
             class="chips"
@@ -373,6 +428,12 @@
             VAL_REPRESENTATION[item.value['1240'].valRepresentation] ===
               'FILTER'
           "
+          [ngClass]="{
+            invisibleFieldGradient:
+              magicModeEnabled &&
+              !inMagicModal &&
+              !item.value['1240'].visible.isVisible,
+          }"
         >
           <app-filter
             class="filterHeight"
@@ -399,6 +460,12 @@
           "
           (click)="callCta(item.value['1240'])"
           (click)="selectItem(item.key, '', $event)"
+          [ngClass]="{
+            invisibleFieldGradient:
+              magicModeEnabled &&
+              !inMagicModal &&
+              !item.value['1240'].visible.isVisible,
+          }"
         >
           <!-- {{ item.value["1240"].layout.y }} -->
           <app-textbox [element]="item.value['1240']"></app-textbox>
@@ -421,6 +488,12 @@
               VAL_REPRESENTATION[item.value['1240'].valRepresentation] ===
                 'EXPRESSION_BUILDER')
           "
+          [ngClass]="{
+            invisibleFieldGradient:
+              magicModeEnabled &&
+              !inMagicModal &&
+              !item.value['1240'].visible.isVisible,
+          }"
         >
           <!-- {{ item.value["1240"].layout.y }} -->
           <app-textarea [element]="item.value['1240']"></app-textarea>
@@ -442,6 +515,12 @@
               'ACCORDION'
           "
           (click)="selectItem(item.key, '', $event)"
+          [ngClass]="{
+            invisibleFieldGradient:
+              magicModeEnabled &&
+              !inMagicModal &&
+              !item.value['1240'].visible.isVisible,
+          }"
         >
           <app-accordion
             [element]="item.value['1240']"
@@ -468,6 +547,12 @@
               item.value.isVisible) &&
             VAL_REPRESENTATION[item.value['1240'].valRepresentation] === 'TABS'
           "
+          [ngClass]="{
+            invisibleFieldGradient:
+              magicModeEnabled &&
+              !inMagicModal &&
+              !item.value['1240'].visible.isVisible,
+          }"
         >
           <app-tabs
             [bgColor]="bgColor"
@@ -475,6 +560,7 @@
             [magicModeEnabled]="magicModeEnabled"
             [viewMap]="viewMap"
             [viewMapType]="viewMapType"
+            [typeId]="typeId"
             [viewMapId]="viewMapId"
             [gridKey]="item.key"
             [gridFieldKey]="item.value.key || ''"
@@ -496,6 +582,12 @@
             VAL_REPRESENTATION[item.value['1240'].valRepresentation] ===
               'DATE_PICKER'
           "
+          [ngClass]="{
+            invisibleFieldGradient:
+              magicModeEnabled &&
+              !inMagicModal &&
+              !item.value['1240'].visible.isVisible,
+          }"
         >
           <!-- {{ item.value["1240"].layout.y }} -->
           <app-date-picker [element]="item.value['1240']"></app-date-picker>
@@ -516,6 +608,12 @@
             VAL_REPRESENTATION[item.value['1240'].valRepresentation] ===
               'TIME_PICKER'
           "
+          [ngClass]="{
+            invisibleFieldGradient:
+              magicModeEnabled &&
+              !inMagicModal &&
+              !item.value['1240'].visible.isVisible,
+          }"
         >
           <!-- {{ item.value["1240"].layout.y }} -->
           <app-timepicker [element]="item.value['1240']"></app-timepicker>
@@ -536,6 +634,12 @@
             VAL_REPRESENTATION[item.value['1240'].valRepresentation] ===
               'DATE_TIME_PICKER'
           "
+          [ngClass]="{
+            invisibleFieldGradient:
+              magicModeEnabled &&
+              !inMagicModal &&
+              !item.value['1240'].visible.isVisible,
+          }"
         >
           <!-- {{ item.value["1240"].layout.y }} -->
           <app-date-time-picker
@@ -558,6 +662,12 @@
             VAL_REPRESENTATION[item.value['1240'].valRepresentation] ===
               'CHECKBOX'
           "
+          [ngClass]="{
+            invisibleFieldGradient:
+              magicModeEnabled &&
+              !inMagicModal &&
+              !item.value['1240'].visible.isVisible,
+          }"
         >
           <app-checkbox
             [element]="item.value['1240']"
@@ -580,6 +690,12 @@
             VAL_REPRESENTATION[item.value['1240'].valRepresentation] ===
               'LABEL_WITH_MULTI_CHECKBOX'
           "
+          [ngClass]="{
+            invisibleFieldGradient:
+              magicModeEnabled &&
+              !inMagicModal &&
+              !item.value['1240'].visible.isVisible,
+          }"
         >
           <app-multiCheckbox
             [element]="item.value['1240']"
@@ -603,6 +719,12 @@
               'CUSTOM_CHECKBOX'
           "
           (click)="selectItem(item.key, id, $event)"
+          [ngClass]="{
+            invisibleFieldGradient:
+              magicModeEnabled &&
+              !inMagicModal &&
+              !item.value['1240'].visible.isVisible,
+          }"
         >
           <app-custom-check-box
             [section]="element"
@@ -627,6 +749,12 @@
             VAL_REPRESENTATION[item.value['1240'].valRepresentation] ===
               'TOGGLE'
           "
+          [ngClass]="{
+            invisibleFieldGradient:
+              magicModeEnabled &&
+              !inMagicModal &&
+              !item.value['1240'].visible.isVisible,
+          }"
         >
           <app-toggle
             [element]="item.value"
@@ -651,6 +779,12 @@
             VAL_REPRESENTATION[item.value['1240'].valRepresentation] ===
               'DROPDOWN'
           "
+          [ngClass]="{
+            invisibleFieldGradient:
+              magicModeEnabled &&
+              !inMagicModal &&
+              !item.value['1240'].visible.isVisible,
+          }"
         >
           <app-dropdown [element]="item.value['1240']"></app-dropdown>
         </div>
@@ -670,6 +804,12 @@
             VAL_REPRESENTATION[item.value['1240'].valRepresentation] ===
               'COLOR_PICKER'
           "
+          [ngClass]="{
+            invisibleFieldGradient:
+              magicModeEnabled &&
+              !inMagicModal &&
+              !item.value['1240'].visible.isVisible,
+          }"
         >
           <app-color-picker [element]="item.value['1240']"></app-color-picker>
           <!-- </gridster-item> -->
@@ -693,6 +833,12 @@
             VAL_REPRESENTATION[item.value['1240'].valRepresentation] ===
               'PAGINATOR'
           "
+          [ngClass]="{
+            invisibleFieldGradient:
+              magicModeEnabled &&
+              !inMagicModal &&
+              !item.value['1240'].visible.isVisible,
+          }"
         >
           <app-paginator [element]="item.value['1240']"></app-paginator>
         </div>
@@ -713,6 +859,12 @@
               'CARD' &&
             magicModeEnabled
           "
+          [ngClass]="{
+            invisibleFieldGradient:
+              magicModeEnabled &&
+              !inMagicModal &&
+              !item.value['1240'].visible.isVisible,
+          }"
         >
           <app-card
             [element]="item.value['1240']"
@@ -736,12 +888,19 @@
             VAL_REPRESENTATION[item.value['1240'].valRepresentation] ===
               'CONTAINER'
           "
+          [ngClass]="{
+            invisibleFieldGradient:
+              magicModeEnabled &&
+              !inMagicModal &&
+              !item.value['1240'].visible.isVisible,
+          }"
         >
           <app-container
             [element]="item.value"
             [viewMap]="viewMap"
             [viewMapId]="viewMapId"
             [viewMapType]="viewMapType"
+            [typeId]="typeId"
             [gridKey]="item.value._id || ''"
             [gridFieldKey]="item.value.key || ''"
             [inMagicModal]="inMagicModal"
@@ -761,6 +920,12 @@
             VAL_REPRESENTATION[item.value['1240'].valRepresentation] ===
               'CODE_EDITOR'
           "
+          [ngClass]="{
+            invisibleFieldGradient:
+              magicModeEnabled &&
+              !inMagicModal &&
+              !item.value['1240'].visible.isVisible,
+          }"
         >
           <app-code-editor
             [element]="item.value"

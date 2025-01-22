@@ -171,6 +171,10 @@
   width: 0.75rem;
 }
 
+.background-color-unset {
+  background-color: unset !important;
+}
+
 // ::ng-deep .matmenuContent .mat-mdc-menu-panel {
 //   margin-top: 5px !important;
 // }apply proper margin later

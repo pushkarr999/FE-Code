@@ -74,6 +74,7 @@ export class UiBuilderComponent {
    * This component provides a rule engine that takes merged policy as an input and outputs the UI.
    */
   @Input() autoHeight: boolean = false;
+  @Input() isListView: boolean = false;
   @Input() id!: string;
   @Input() inDashboard!: boolean;
   @Input() gridsterPolicy: { [key: string]: FieldInterface } = {};
@@ -97,6 +98,7 @@ export class UiBuilderComponent {
   @Input() viewMap!: ViewMapInterface;
   @Input() viewMapId!: string;
   @Input() viewMapType!: string;
+  @Input() typeId!: string;
   @Input() tableData!: { [key: string]: any };
   @Input() magicModeEnabled: boolean = false;
   @Input() inputValue!: any;
