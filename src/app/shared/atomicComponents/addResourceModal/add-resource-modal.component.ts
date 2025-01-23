@@ -28,14 +28,14 @@ export class AddRecourceModalComponent {
     public dialogRef: MatDialogRef<AddRecourceModalComponent>,
     private activatedRoute: ActivatedRoute,
     private snackBar: MatSnackBar,
-    @Inject(MAT_DIALOG_DATA) public data: any
+    @Inject(MAT_DIALOG_DATA) public data: any,
   ) {}
 
   displayedColumns: string[] = ['check'];
 
   activepage: number = 1;
   searchText: string = '';
-  itemsPerpage: number = 5;
+  itemsPerpage: number = 20;
 
   isLoading: boolean = true;
   isApiCalled: boolean = false;
@@ -205,7 +205,7 @@ export class AddRecourceModalComponent {
       if (this.collectionTitle.endsWith('s')) {
         this.collectionTitle = this.collectionTitle.slice(
           0,
-          this.collectionTitle.length - 1
+          this.collectionTitle.length - 1,
         );
       }
     }
@@ -222,7 +222,7 @@ export class AddRecourceModalComponent {
       'Collection for add-resource',
       this.typeCollection,
       this.collectionTitle,
-      this.data['collection']
+      this.data['collection'],
     );
     this.collectionTitle = this.typeCollection;
 
@@ -259,12 +259,10 @@ export class AddRecourceModalComponent {
 
     if (!this.data['isFieldList'] && this.data['type'] != 'addRelation') {
       listPayload.fields.listTable['name'] = 1;
-      listPayload.fields.listTable[
-        'query'
-      ] = `orgs_id in ['${userCredentials.orgId}'] and _id ne '00000000' and state eq 0`;
-      listPayload.fields.paginator[
-        'query'
-      ] = `orgs_id in ['${userCredentials.orgId}'] and _id ne '00000000' and state eq 0`;
+      listPayload.fields.listTable['query'] =
+        `orgs_id in ['${userCredentials.orgId}'] and _id ne '00000000' and state eq 0`;
+      listPayload.fields.paginator['query'] =
+        `orgs_id in ['${userCredentials.orgId}'] and _id ne '00000000' and state eq 0`;
     } else if (
       !this.data['isFieldList'] &&
       this.data['type'] == 'addRelation'
@@ -287,12 +285,10 @@ export class AddRecourceModalComponent {
           return `'${item._id}'`;
         })}] and state eq 0`;
       } else {
-        listPayload.fields.listTable[
-          'query'
-        ] = `orgs_id in ['${userCredentials.orgId}'] and state eq 0`;
-        listPayload.fields.paginator[
-          'query'
-        ] = `orgs_id in ['${userCredentials.orgId}'] and state eq 0`;
+        listPayload.fields.listTable['query'] =
+          `orgs_id in ['${userCredentials.orgId}'] and state eq 0`;
+        listPayload.fields.paginator['query'] =
+          `orgs_id in ['${userCredentials.orgId}'] and state eq 0`;
       }
     } else {
       let idsForQuery: any[] = [];
@@ -301,7 +297,7 @@ export class AddRecourceModalComponent {
       console.log(
         'existing ids to be pushed in navbar array',
         existingIds,
-        existingNavbarFields
+        existingNavbarFields,
       );
       // for (let ids in existingIds) {
       //   idsForQuery.push(existingIds[ids]);
@@ -322,12 +318,10 @@ export class AddRecourceModalComponent {
         listPayload.fields.listTable['relation.source'] = 1;
         listPayload.fields.listTable['relation.dbType'] = 1;
         listPayload.collection = 'fields';
-        listPayload.fields.listTable[
-          'query'
-        ] = `dbConfig.source eq '${this.data['collection']}' and fType in [${magicNavExistingFieldsQuery}] and state eq 0 and key ne 'navbars'`;
-        listPayload.fields.paginator[
-          'query'
-        ] = `dbConfig.source eq '${this.data['collection']}' and fType in [${magicNavExistingFieldsQuery}] and state eq 0 and key ne 'navbars'`;
+        listPayload.fields.listTable['query'] =
+          `dbConfig.source eq '${this.data['collection']}' and fType in [${magicNavExistingFieldsQuery}] and state eq 0 and key ne 'navbars'`;
+        listPayload.fields.paginator['query'] =
+          `dbConfig.source eq '${this.data['collection']}' and fType in [${magicNavExistingFieldsQuery}] and state eq 0 and key ne 'navbars'`;
         if (idsForQuery.length > 0) {
           listPayload.fields.listTable['query'] += `and _id nin [${idsForQuery
             .map((id) => `'${id}'`)
@@ -342,13 +336,11 @@ export class AddRecourceModalComponent {
 
     if (this.searchText && this.searchText.length > 0) {
       if (!this.data['isFieldList']) {
-        listPayload.fields.listTable[
-          'search'
-        ] = `name regex '${this.searchText}'`;
+        listPayload.fields.listTable['search'] =
+          `name regex '${this.searchText}'`;
       } else {
-        listPayload.fields.listTable[
-          'search'
-        ] = `name regex '${this.searchText}'`;
+        listPayload.fields.listTable['search'] =
+          `name regex '${this.searchText}'`;
       }
       listPayload.fields.paginator.search = listPayload.fields.listTable.search;
     }
@@ -396,7 +388,7 @@ export class AddRecourceModalComponent {
           this.dataSource = [];
 
           this.isLoading = false;
-        }
+        },
       );
     } else {
       this.backendService.readv4(listPayload).subscribe(
@@ -439,7 +431,7 @@ export class AddRecourceModalComponent {
           this.dataSource = [];
 
           this.isLoading = false;
-        }
+        },
       );
     }
   }
@@ -463,7 +455,7 @@ export class AddRecourceModalComponent {
         // if (apiResponse.success) {
         this.snackBar.openFromComponent(
           ToasterComponent,
-          showAPIStatus([{ isSuccess: true }], result.message, 'Import')
+          showAPIStatus([{ isSuccess: true }], result.message, 'Import'),
         );
         // } else {
         this.isApiCalled = false;
@@ -500,9 +492,9 @@ export class AddRecourceModalComponent {
         this.isApiCalled = false;
         this.snackBar.openFromComponent(
           ToasterComponent,
-          showAPIStatus([], err.error.message, 'Import')
+          showAPIStatus([], err.error.message, 'Import'),
         );
-      }
+      },
     );
   }
 
@@ -526,7 +518,7 @@ export class AddRecourceModalComponent {
               key: this.singleSelectedElement._id,
               name: this.singleSelectedElement.name,
             }
-          : null
+          : null,
       );
     } else {
       console.log('This is single selected', this.singleSelectedID);

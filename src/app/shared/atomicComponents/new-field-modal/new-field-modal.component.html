@@ -1,7 +1,7 @@
 <div #popupContainer class="popupContainer">
   <div class="popupHeader">
     <div class="headerContainer">
-      <span class="popup-title">Create {{title}} Field</span>
+      <span class="popup-title">Create {{ title }} Field</span>
       <mat-icon
         class="headerCross"
         svgIcon="modalcross"
@@ -37,7 +37,32 @@
           [element]="dataTypeField"
         ></app-magic-dropdown>
       </div>
+
+      <div
+        class="inputItem"
+        *ngIf="buttonId == '0' && componentType == 'components'"
+      >
+        <app-magic-dropdown
+          (selectEmitter)="onOptionSelected($event, 'formHeader')"
+          [element]="formHeaderContentField"
+        ></app-magic-dropdown>
+      </div>
+
+      <div
+        class="inputItem"
+        *ngIf="buttonId == '0' && componentType == 'components'"
+      >
+        <app-magic-dropdown [element]="formFetchSource"></app-magic-dropdown>
+      </div>
+
+      <div
+        class="inputItem"
+        *ngIf="buttonId == '0' && componentType == 'components'"
+      >
+        <app-magic-checkbox [element]="formPartialEdit"></app-magic-checkbox>
+      </div>
     </div>
+
     <!-- display -->
   </div>
 

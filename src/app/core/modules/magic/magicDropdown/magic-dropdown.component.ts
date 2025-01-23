@@ -49,8 +49,20 @@ export class MagicDropdownComponent implements OnChanges {
   updatedValueOptions: Array<any> = [];
   currentCount: number = 0;
   elementFValue: any;
+  isExpr = false;
 
   ngOnInit() {
+    if (
+      this.element &&
+      this.element.key &&
+      ['exprvalue', 'exprfields', 'exproperator'].includes(
+        this.element.key as string,
+      )
+    ) {
+      this.isExpr = true;
+    } else {
+      this.isExpr = false;
+    }
     if (
       this.element.key == 'saveSearch' &&
       this.element.valueOptions?.length == 0
@@ -82,6 +94,30 @@ export class MagicDropdownComponent implements OnChanges {
     this.isDropdownMultiSelect();
 
     this.updatedValueOption();
+    let timer: any;
+    let count = 0;
+    const updateValOptions = () => {
+      let empty = false;
+      if (this.element && this.element.valueOptions) {
+        for (let valOp = 0; valOp < this.element.valueOptions.length; valOp++) {
+          if (
+            valOp < 1 &&
+            Object.keys(this.element.valueOptions[valOp]).length === 0
+          ) {
+            empty = true;
+          }
+        }
+        if (empty && count < 5) {
+          timer = setTimeout(updateValOptions, 500);
+          count++;
+        } else {
+          this.updatedValueOptions = this.element.valueOptions;
+          if (timer) clearTimeout(timer);
+        }
+      }
+    };
+
+    timer = setTimeout(updateValOptions, 500);
 
     // !TEMPORARILY DISABLING DEFAULTVIEW DROPDOWN
     if (this.element.key?.includes('defaultView')) {
@@ -127,7 +163,8 @@ export class MagicDropdownComponent implements OnChanges {
         this.elementFValue = [this.elementFValue];
       }
     } else {
-      this.element['isMultiSelect'] = false;
+      if (this.element['isMultiSelect'] == undefined)
+        this.element['isMultiSelect'] = false;
       if (Array.isArray(this.elementFValue)) {
         this.elementFValue = this.elementFValue[0];
       }
@@ -156,12 +193,6 @@ export class MagicDropdownComponent implements OnChanges {
       if (valueChangeOption != undefined) {
         this.element.valueOptions?.push(valueChangeOption);
       }
-      console.log(
-        'Element valueOptions before updating in selection change $$$$$$ ',
-        structuredClone(this.element.valueOptions),
-        ' valueChangeOption ',
-        valueChangeOption,
-      );
       this.updatedValueOption();
       this.selectEmitter.emit(event);
       this.changeValueOptions.emit(this.updatedValueOptions);
@@ -545,16 +576,20 @@ export class MagicDropdownComponent implements OnChanges {
   updatedValueOption() {
     // if(templateIP == null){
     if (this.element && this.element.valueOptions) {
+      if (this.element.valueOptions.length > this.currentCount) {
+        this.currentCount = this.element.valueOptions.length;
+      }
+      let empty = false;
+      for (let valOp = 0; valOp < this.element.valueOptions.length; valOp++) {
+        if (
+          valOp < 1 &&
+          Object.keys(this.element.valueOptions[valOp]).length === 0
+        ) {
+          empty = true;
+        }
+      }
       const fValue = this.element.fValue;
       let maxItem = 6;
-      console.log(
-        'Magic dropdown updatedValueOptions currentcount ',
-        this.currentCount,
-        ' maxItem ',
-        maxItem,
-        ' element ValueOptions ',
-        this.element.valueOptions.length,
-      );
       if (
         this.element.valueOptions?.length > maxItem ||
         this.currentCount > maxItem
@@ -604,7 +639,10 @@ export class MagicDropdownComponent implements OnChanges {
             }
           }
         });
-        if (this.currentCount >= maxItem) {
+        if (
+          this.currentCount >= maxItem &&
+          !newValOptions.find((valOp) => valOp.key === 'see_more')
+        ) {
           console.log(
             'Magic dropdown updatedValueOptions currentcount add see more',
           );
@@ -619,7 +657,7 @@ export class MagicDropdownComponent implements OnChanges {
           newValOptions,
         );
         this.updatedValueOptions = structuredClone(newValOptions);
-      } else {
+      } else if (!empty) {
         let newValOptions: Array<any> = [];
         let tempValueOptions: Array<any> = this.element.valueOptions;
         // if(fValue != undefined && !Array.isArray(fValue) && typeof fValue !== 'object'){
@@ -675,21 +713,15 @@ export class MagicDropdownComponent implements OnChanges {
         }
         // if(newValOptions.length != 0) maxItem = maxItem - newValOptions.length < 0 ? 0 : maxItem - newValOptions.length
         tempValueOptions.forEach((valOp, index) => {
-          if (newValOptions.length < maxItem) {
-            const dupIndex = newValOptions.findIndex(
-              (newValOp) => newValOp.key === valOp.key,
-            );
-            if (dupIndex === -1) {
-              newValOptions.push(valOp);
-            }
+          // if (newValOptions.length < maxItem) {
+          const dupIndex = newValOptions.findIndex(
+            (newValOp) => newValOp.key === valOp.key,
+          );
+          if (dupIndex === -1) {
+            newValOptions.push(valOp);
           }
+          // }
         });
-        console.log(
-          'Magic dropdown newValOptions ',
-          newValOptions,
-          ' element ',
-          this.element,
-        );
         // if(newValOptions.length === 1 && Object.keys(newValOptions[0]).length === 0){
         //   newValOptions = []
         // }
@@ -720,6 +752,10 @@ export class MagicDropdownComponent implements OnChanges {
   getFields() {
     this.currentCount = 0;
     this.isLoading = true;
+    const dbConfigExpr =
+      this.element && (this.element as any)['relation.expr']
+        ? (this.element as any)['relation.expr']
+        : `dbConfig.source eq '${this.collection}'`;
     const userCredentials = this.commonService.getUserCredentials();
     const data = {
       orgs_id: userCredentials.orgId,
@@ -736,9 +772,7 @@ export class MagicDropdownComponent implements OnChanges {
           'dbConfig.source': 1,
           'relation.source': 1,
           'relation.queryKey': 1,
-          query: `dbConfig.source eq ${
-            `'` + this.collection + `'`
-          } and state eq 0 and fType in [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]`,
+          query: `${dbConfigExpr} and state eq 0 and fType in [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]`,
           limit: `listTable limit 6`,
           skip: 'listTable skip 0',
 
@@ -792,7 +826,7 @@ export class MagicDropdownComponent implements OnChanges {
         this.currentCount =
           result.result.data.paginator + this.element.valueOptions?.length;
         this.updatedValueOption();
-        this.isLoading = false;
+        // this.isLoading = false;
         this.isEmpty = false;
         // this.expression = this.expression.replaceAll(/\s/g, '');
         // this.expression = this.isMagicMode
@@ -826,11 +860,11 @@ export class MagicDropdownComponent implements OnChanges {
           name: 1,
           limit: 'listTable limit 6',
           skip: 'listTable skip 0',
-          [(this.element as any)['relation.queryKey']._id]: 1,
+          [(this.element as any)['relation.queryKey'].key]: 1,
         },
         paginator: { _id: 1 },
       },
-      collection: (this.element as any)['relation.source']._id,
+      collection: (this.element as any)['relation.source'].key,
     };
     let query = `state eq 0`;
     apiInput.fields.listTable['query'] = query;
@@ -846,7 +880,7 @@ export class MagicDropdownComponent implements OnChanges {
           }
           result.result.data.listTable.forEach((lT: any) => {
             let valOps = { ...lT, label: lT.name };
-            if ((this.element as any)['relation.queryKey']._id == '_id') {
+            if ((this.element as any)['relation.queryKey'].key == '_id') {
               valOps = { ...valOps, key: lT._id };
             }
             const getIndex = this.element.valueOptions?.findIndex(
@@ -872,7 +906,7 @@ export class MagicDropdownComponent implements OnChanges {
           this.element.valueOptions = result.result.data.listTable.map(
             (data: any) => {
               let valOps = { ...data, label: data.name };
-              if ((this.element as any)['relation.queryKey']._id === '_id') {
+              if ((this.element as any)['relation.queryKey'].key === '_id') {
                 valOps = { ...valOps, key: data._id };
               }
               return valOps;

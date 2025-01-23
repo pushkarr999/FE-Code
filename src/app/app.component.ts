@@ -30,7 +30,7 @@ export class AppComponent {
     private iconRegistryService: IconRegistryService,
     private commonService: CommonService,
     private router: Router,
-    private titleService: Title
+    private titleService: Title,
   ) {
     if (window.origin.includes('admin.eazyiot.in'))
       this.titleService.setTitle('Admin - EazyIoT (Beta)');

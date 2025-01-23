@@ -40,6 +40,11 @@ export class SearchViewComponent {
   }
 
   ngOnDestroy() {
+    this.commonService.setSelectedElementKey({
+      key: '',
+      grid: '',
+      gridKey: '',
+    });
     if (this.magicModeToggleSubscription)
       this.magicModeToggleSubscription.unsubscribe();
   }

@@ -88,7 +88,8 @@ export class ButtonComponent {
         item.edit?.isEditable &&
         item.cta !== undefined &&
         item.cta['click'] != undefined &&
-        item.cta['click']?.detail?.data?.params != undefined
+        item.cta['click']?.detail?.data?.params != undefined &&
+        this.resourceId
       ) {
         item.cta['click'].detail.data.params.resourceId = this.resourceId;
       }

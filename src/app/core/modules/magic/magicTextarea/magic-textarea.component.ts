@@ -14,6 +14,7 @@ import { CommonService } from 'src/app/core/commonServices/common.service';
 import { MagicExpressionBuilderComponent } from '../magic-expression-builder/magic-expression-builder.component';
 import { Subscription } from 'rxjs';
 import { ValOptionsComponent } from 'src/app/shared/atomicComponents/valOptions/valOptions.component';
+import { REV_VAL_REPRESENTATION } from 'src/app/utilities/constants/constants';
 
 @Component({
   selector: 'app-magic-textarea',
@@ -45,11 +46,11 @@ export class MagicTextareaComponent implements OnInit, OnDestroy {
   }
   openValOptions(valOptions: any) {
     let action = 'edit';
-    
+
     this.dialog.open(ValOptionsComponent, {
       height: '41.32rem',
       width: '20rem',
-      data: { action, valOptions, title: this.selectedElement.name},
+      data: { action, valOptions, title: this.selectedElement.name },
     });
   }
   ngOnDestroy(): void {
@@ -60,7 +61,18 @@ export class MagicTextareaComponent implements OnInit, OnDestroy {
 
   ngOnChanges(changes: SimpleChanges) {
     if (!this.isExpression) {
-      this.element.fValue = this.element.fValue;
+      this.element.fValue = JSON.stringify(this.element.fValue);
+    }
+
+    if (
+      this.element.valRepresentation === REV_VAL_REPRESENTATION['VALUE_OPTION']
+    ) {
+      this.element.fValue = this.element.fValue.map(
+        (
+          fV: { key: string | number | boolean; label: string },
+          index: number,
+        ) => (index != 0 ? ' ' + fV.label : fV.label),
+      );
     }
 
     if (changes['selectedElement']) {
@@ -70,8 +82,10 @@ export class MagicTextareaComponent implements OnInit, OnDestroy {
 
   ngOnInit(): void {
     this.selectedElement = structuredClone(this.selectedElement);
-    console.log("Selected element in magic textarea", this.selectedElement)
     // this.selectedValRepresentation = this.selectedElement[1240].valRepresentation ? this.selectedElement[1240].valRepresentation :
+    // if(this.element.valRepresentation === REV_VAL_REPRESENTATION["VALUE_OPTION"]){
+    //   this.element.fValue = this.element.fValue.map((fV: {key: string | number | boolean, label: string}, index: number) => index != 0 ? ' ' + fV.label: fV.label)
+    // }
     if (
       this.selectedElement[1240]?.valRepresentation ||
       this.selectedElement?.['1240.valRepresentation']
@@ -84,7 +98,11 @@ export class MagicTextareaComponent implements OnInit, OnDestroy {
       if (this.element.key === 'expr.user') {
         this.isExpression = true;
         this.isSelection = false;
-      } else if (this.element.key?.includes('.theme')) {
+      } else if (
+        this.element.key?.includes('.theme') ||
+        this.element.valRepresentation ===
+          REV_VAL_REPRESENTATION['VALUE_OPTION']
+      ) {
         this.isSelection = true;
         this.isExpression = false;
         this.valOptions = this.selectedElement.valueOptions;
@@ -383,7 +401,7 @@ export class MagicTextareaComponent implements OnInit, OnDestroy {
         width: '35rem', // 35rem
         data: {
           buttonLabel: 'Save',
-          title:`${this.selectedElement.name} Theme`,
+          title: `${this.selectedElement.name} Theme`,
           buttonIcon: 'magicSave',
           key: this.element.name,
           theme: theme,
@@ -403,7 +421,7 @@ export class MagicTextareaComponent implements OnInit, OnDestroy {
             right: '1.5rem',
           },
           modalPolicy: this.codeModalPolicy,
-          selectedElement:this.selectedElement
+          selectedElement: this.selectedElement,
           // toBeUpdated: this.selectedElement['1240.theme'],
         },
       });

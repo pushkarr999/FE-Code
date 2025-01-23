@@ -46,7 +46,10 @@ export class TextareaComponent implements ControlValueAccessor {
   @Input() element!: FieldInterface;
   @Input() selectedElement!: any;
   @Input() inMagicModal: boolean = false;
+  @Output() valueChange = new EventEmitter<any>();
+  @Input() tableInput!: any;
   @ViewChild('labelContent') labelContent!: ElementRef;
+  @Input() parentComponent!: string;
   tooltipText: any = '';
 
   chips: string[] = [];
@@ -104,14 +107,14 @@ export class TextareaComponent implements ControlValueAccessor {
     return (this.element.edit && !this.element.edit.isEditable) as boolean;
   }
   openCodeEditor() {
-    console.log('$openCodeEditor',this.element);
+    console.log('$openCodeEditor', this.element);
     if (this.magicModeEnabled && !this.inMagicModal) {
       this.dialogRef = this.dialog.open(PopupComponent, {
         height: '75vh', // 55rem
         width: '75vw', // 35rem
         data: {
           buttonLabel: 'Save',
-          title:`${this.element?.name} Code Editor`,
+          title: `${this.element?.name} Code Editor`,
           buttonIcon: 'save',
           key: this.element.name,
           aceType: 'javascript',
@@ -144,7 +147,7 @@ export class TextareaComponent implements ControlValueAccessor {
         data: {
           buttonLabel: 'Save',
           buttonIcon: 'save',
-          title:`${this.element?.name} Code Editor`,
+          title: `${this.element?.name} Code Editor`,
           key: this.element.name,
           aceType: 'javascript',
           // theme: '{xyz:abcd}',
@@ -183,7 +186,7 @@ export class TextareaComponent implements ControlValueAccessor {
         buttonLabel: 'Save',
         buttonIcon: 'save',
         key: this.element.name,
-        title:`${this.element?.name} JSON Editor`,
+        title: `${this.element?.name} JSON Editor`,
         aceType: 'json',
         // theme: '{xyz:abcd}',
         theme: this.element.fValue,
@@ -214,19 +217,21 @@ export class TextareaComponent implements ControlValueAccessor {
   }
   openValOptions(valOptions: any) {
     let action = 'edit';
-    console.log("Valoptions element", this.selectedElement);
-    
+    console.log('Valoptions element', this.selectedElement);
+
     this.dialog.open(ValOptionsComponent, {
       height: '41.32rem',
       width: '20rem',
-      data: { action, valOptions, title: this.selectedElement?.name},
+      data: { action, valOptions, title: this.selectedElement?.name },
     });
   }
   ngOnInit() {
     if (this.router.url.includes('magic=true')) {
       this.magicModeEnabled = true;
     }
-
+    if (this.tableInput != undefined) {
+      this.element = structuredClone(this.element);
+    }
     if (this.element.valueType == REV_VALUETYPE_ENUM['ARRAY_OF_OBJECT']) {
       this.isObject = true;
     }
@@ -530,7 +535,7 @@ export class TextareaComponent implements ControlValueAccessor {
           data: {
             buttonLabel: 'Save',
             buttonIcon: 'save',
-            title:`${this.element?.name} Code Editor`,
+            title: `${this.element?.name} Code Editor`,
             key: this.element.name,
             aceType: 'javascript',
             // theme: '{xyz:abcd}',
@@ -616,35 +621,40 @@ export class TextareaComponent implements ControlValueAccessor {
         buttonLabel: 'Save',
         buttonIcon: 'save',
         key: this.element.name,
-        title:`${this.element?.name} Code Editor`,
+        title: `${this.element?.name} Code Editor`,
         aceType: 'scss',
         // theme: '{xyz:abcd}',
         theme: this.element.fValue,
         elementType: 6,
-        buttonStyle:this.magicModeEnabled && !this.inMagicModal? {
-          'background-color': '#282B2E !important',
-          height: '2rem !important',
-          width: '5rem !important',
-          color: '#30D5C8',
+        buttonStyle:
+          this.magicModeEnabled && !this.inMagicModal
+            ? {
+                'background-color': '#282B2E !important',
+                height: '2rem !important',
+                width: '5rem !important',
+                color: '#30D5C8',
 
-          position: 'absolute',
-          right: '1.5rem',
-        }:{ '--button-background-color': '#FFFFFF ',
-          '--button-hover-color': '#F8F9FA',
-          '--button-active-color': '#E9ECEF',
-          height: '2rem !important',
-          // width: '5rem !important',
-          // color: '#326EE9',
-          position: 'absolute',
-          right: '1.5rem',
-          '--body-regular': '#326EE9',
-          'margin-right': '1rem',
-          width: 'fit-content !important',
-          border: '1px solid  #326EE9 !important',
-          'border-radius': '4px !important',
-          color: '#326EE9',
-          fill: '#326EE9',
-          stroke: '#326EE9',},
+                position: 'absolute',
+                right: '1.5rem',
+              }
+            : {
+                '--button-background-color': '#FFFFFF ',
+                '--button-hover-color': '#F8F9FA',
+                '--button-active-color': '#E9ECEF',
+                height: '2rem !important',
+                // width: '5rem !important',
+                // color: '#326EE9',
+                position: 'absolute',
+                right: '1.5rem',
+                '--body-regular': '#326EE9',
+                'margin-right': '1rem',
+                width: 'fit-content !important',
+                border: '1px solid  #326EE9 !important',
+                'border-radius': '4px !important',
+                color: '#326EE9',
+                fill: '#326EE9',
+                stroke: '#326EE9',
+              },
         modalPolicy: this.codeModalPolicy,
         inMagicModal: this.inMagicModal,
         // toBeUpdated: this.selectedElement['1240.theme'],
@@ -654,11 +664,23 @@ export class TextareaComponent implements ControlValueAccessor {
   }
 
   inputChanges(event: any) {
+    console.log('inputChanges log in text area', event);
+    this.valueChange.emit({ value: event.target.value, key: this.element.key });
     this.valueChanged(event.target?.value);
+  }
+  ngOnChanges(change: SimpleChanges) {
+    if (change['tableInput'] != undefined) {
+      if (this.tableInput == '--') {
+        this.element.fValue = null;
+      } else {
+        this.element.fValue = structuredClone(this.tableInput);
+      }
+    }
   }
 
   valueChanged(value: any) {
     this.onChange(value);
+    this.valueChange.emit({ value: value, key: this.element.key });
     this.element.fValue = value;
     if (typeof this.element.fValue == 'object') {
       this.getModel = JSON.stringify(this.element.fValue, null, 2);

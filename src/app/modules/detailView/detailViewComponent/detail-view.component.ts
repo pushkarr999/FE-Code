@@ -54,6 +54,7 @@ import {
   getKeysFromObject,
   returnAPIStatus,
   compareUrlAndObject,
+  changeValueAccordingToValueType,
 } from 'src/app/utilities/helpers';
 import FieldInterface from 'src/app/utilities/interfaces/field.interface';
 import ViewMapInterface, {
@@ -72,6 +73,8 @@ export class DetailViewComponent implements OnInit, OnDestroy {
   sfgData: any = {
     sfg_type: 'list', // 'list' 'group'
   };
+
+  reportHtml!: string;
 
   viewMap!: ViewMapInterface;
   viewMapId: string = '';
@@ -287,7 +290,7 @@ export class DetailViewComponent implements OnInit, OnDestroy {
             }
             let tabChilds = viewMap.view.body[data.tabContainerId].childs;
             if (tabChilds) {
-              let tabViewMap = tabChilds[data.tabKey].childs;
+              let tabViewMap = tabChilds[data.tabKey]?.childs;
 
               //canvas wont work directly, table also might not
               if (tabViewMap) {
@@ -394,8 +397,6 @@ export class DetailViewComponent implements OnInit, OnDestroy {
           this.commonService.setResourceID(this.resourceId);
         } else if (params['magic'] != 'true') {
           const url = this.route.url.replace('detail', 'list');
-          console.log('THESE ARE THE PARAMS', params, url);
-
           this.route.navigateByUrl(url);
         }
 
@@ -434,7 +435,11 @@ export class DetailViewComponent implements OnInit, OnDestroy {
           this.commonService.setNavigationKey(params['key']);
         }
 
-        if (this.resourceId != undefined) {
+        if (
+          this.resourceId != undefined &&
+          this.resourceId != 'addResource' &&
+          this.resourceId != 'addRecord'
+        ) {
           //only call if viewMap was blank
           this.getViewMap();
         }
@@ -1331,6 +1336,12 @@ export class DetailViewComponent implements OnInit, OnDestroy {
     if (this.viewMapRecordSubscription) {
       this.viewMapRecordSubscription.unsubscribe();
     }
+
+    this.commonService.setSelectedElementKey({
+      key: '',
+      grid: '',
+      gridKey: '',
+    });
     clearTimeout(this.timeOutId);
   }
 
@@ -1353,14 +1364,20 @@ export class DetailViewComponent implements OnInit, OnDestroy {
             this.globalSubmit(element);
             break;
           case 'globalFetch':
-            this.globalFetch(element);
-            // this.exportData(element);
+            // this.globalFetch(element);
+            this.exportData(element);
             break;
           case 'changePassword':
             this.changePassword(element);
             break;
           case 'navigateToDeviceDetailPage':
             this.navigateToDeviceDetailPage(element);
+            break;
+          case 'runTest':
+            this.runTest(element);
+            break;
+          case 'showReport':
+            this.showReport(element);
             break;
           case 'exportDetail':
             this.exportData(element);
@@ -1414,42 +1431,10 @@ export class DetailViewComponent implements OnInit, OnDestroy {
 
     let value = {};
     value = mergeOldandNewValue(formValue.oldValue, formValue.newValue);
-
-    let keysArray = Object.keys(value);
-    //make an array of objects that will store the object matchedof matching keys
-    //traverse through generic gridster policy first and then type specific policy if keysArray is empty
-    //pop the item in keys array if matched and store in saveObjects
-    //now we have a savObjects array that contains the key as well as the valueType
-    //do validations and only then update
-    // let matchingFields = this.findMatchingFields(
-    //   this.genericGridsterPolicy['body'],
-    //   keysArray
-    // );
-    // if (keysArray.length > 0) {
-    //   matchingFields = matchingFields.concat(
-    //     this.findMatchingFields(this.gridsterPolicy['body'], keysArray)
-    //   );
-    // }
-
-    // let errorMsg = SUCCESS;
-    // if (!this.isMagicModeEnabled) {
-    //   // item = structuredClone(item);
-
-    //   const diffKeys = Object.keys(value);
-    //   for (let key of diffKeys) {
-    //     const foundField = matchingFields.find((item: any) => item[key]);
-    //     if (foundField) {
-    //       let policyItem = foundField[key];
-    //       errorMsg = fieldValidationAccordingToValueType(
-    //         policyItem,
-    //         value,
-    //         key,
-    //         this.snackBar
-    //       );
-    //       if (errorMsg === FAILURE) return;
-    //     }
-    //   }
-    // }
+    //
+    // let keysArray = Object.keys(value);
+    changeValueAccordingToValueType(this.genericGridsterPolicy['body'], value);
+    changeValueAccordingToValueType(this.gridsterPolicy['body'], value);
     const userCredentials = this.commonService.getUserCredentials();
 
     let updateData: any = {
@@ -1462,8 +1447,9 @@ export class DetailViewComponent implements OnInit, OnDestroy {
       // action: 1,
       // query: [['_id', 'in', [this.resourceId]]],
     };
-    console.log('$reportData ', updateData, differingvalue);
+    console.log('$reportData ', updateData, value, this.genericGridsterPolicy);
     // }
+    // return;
     this.backendService.export(updateData).subscribe(
       (result) => {
         console.log('success', result);
@@ -1550,7 +1536,7 @@ export class DetailViewComponent implements OnInit, OnDestroy {
     }
 
     //this loader should only be there in user mode
-    if (!this.isMagicModeEnabled) {
+    if (isGeneric != false && getViewMapFromToggle != true) {
       this.isLoading = true;
       this.isBodyLoading = true;
       this.gridInits = 0;
@@ -1888,24 +1874,11 @@ export class DetailViewComponent implements OnInit, OnDestroy {
           // result.result.fieldView.forEach((fieldViewObject: any) => {
           //   if (
           //     fieldViewObject.view['1240'].valRepresentation ==
-          //       REV_VAL_REPRESENTATION['TABS'] ||
-          //     fieldViewObject.view.valRepresentation ==
-          //       REV_VAL_REPRESENTATION['TABS']
+          //     REV_VAL_REPRESENTATION['CONTAINER']
           //   ) {
-          //     let fieldViewId = fieldViewObject._id;
-          //     let fieldId = fieldViewObject.fields_id;
-          //     fieldData.forEach((field: any) => {
-          //       if (field._id == fieldId && field.fType == 101) {
-          //         console.log(
-          //           'This is the loader field',
-          //           field,
-          //           fieldViewObject
-          //         );
-          //         this.numberOfGridsForLoaderInit += 1;
-          //       }
-          //     });
           //     //this add is for common container
-          //     if (!isGeneric) this.numberOfGridsForLoaderInit += 1;
+          //     this.numberOfGridsForLoaderInit += 1;
+          //     console.log('THIS IS THE FIELDVIEW bla bla', fieldViewObject);
           //   }
           // });
 
@@ -2965,7 +2938,7 @@ export class DetailViewComponent implements OnInit, OnDestroy {
       formValue.oldValue,
       formValue.newValue
     );
-    console.log('Global Submit has been called ', structuredClone(formValue));
+    console.log('Global Submit has been called');
 
     //make array of keys to match
     let keysArray = Object.keys(differingValue);
@@ -3611,7 +3584,9 @@ export class DetailViewComponent implements OnInit, OnDestroy {
         lastCrumb.params.tabId != crumb.params.tabId ||
         (secondLastCrumb &&
           secondLastCrumb.url == 'graphical' &&
-          crumb.url == lastCrumb.url)
+          crumb.url == lastCrumb.url) ||
+        (crumb.url != lastCrumb.url &&
+          crumb.params.collectionId == lastCrumb.params.collectionId)
       ) {
         console.log('Detail component.ts common else inside if stasified');
         if (
@@ -3628,5 +3603,99 @@ export class DetailViewComponent implements OnInit, OnDestroy {
       }
     }
     this.commonService.setBreadcrumb(this.breadcrumb, popped);
+  }
+
+  runTest = async (element: FieldInterface) => {
+    let result: any;
+    // element.name = 'Loading...'
+    // const testName = 'MMListDragDrop';
+    // const subTestName = 'type 1 Integer field at random column';
+
+    const formValue = this.commonService.getGlobalFormValue();
+
+    const testName = formValue.oldValue.commonForm1.name;
+    const subTestName = formValue.newValue.commonForm1.subtestnametwo
+      ? formValue.newValue.commonForm1.subtestnametwo
+      : formValue.oldValue.commonForm1.subtestnametwo;
+
+    console.log('runTest for:', testName, subTestName, formValue);
+
+    this.snackBar.openFromComponent(ToasterComponent, {
+      duration: 30000,
+      horizontalPosition: 'start',
+      verticalPosition: 'bottom',
+      data: {
+        isSuccess: true,
+        title: `Loading...`,
+        message: `${testName}: ${subTestName}`,
+      },
+    });
+
+    try {
+      const response = await fetch(
+        window.location.protocol +
+          '//' +
+          window.location.hostname +
+          '/api/runPlaywrightTests',
+        {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ testName, subTestName }),
+        }
+      );
+
+      if (response.ok) {
+        // Parse the JSON response
+        const responseData = await response.json();
+        this.reportHtml = responseData.report;
+        result = responseData.result;
+        console.log('Test started successfully', response, this.reportHtml);
+
+        this.snackBar.openFromComponent(ToasterComponent, {
+          duration: 5000,
+          horizontalPosition: 'start',
+          verticalPosition: 'bottom',
+          data: {
+            isSuccess: result.includes('passed'),
+            isError: result.includes('failed'),
+            title: `${result}`,
+            message:
+              subTestName && subTestName.length > 0 && subTestName != 'none'
+                ? `${testName}: ${subTestName}`
+                : `${testName}`,
+          },
+        });
+      } else {
+        const error = await response.json();
+        console.error('Error:', error);
+        alert('Test failed: ' + error.details || 'Unknown error');
+      }
+    } catch (err) {
+      console.error('Request failed:', err);
+    }
+    // element.name = result
+  };
+
+  showReport(element: FieldInterface) {
+    if (this.reportHtml) {
+      // Create a Blob URL for the HTML content
+      const blob = new Blob([this.reportHtml], { type: 'text/html' });
+      const url = URL.createObjectURL(blob);
+
+      // Open the report in a new tab
+      window.open(url, '_blank');
+    } else {
+      // alert('No report available, Run a test first.');
+      this.snackBar.openFromComponent(ToasterComponent, {
+        duration: 5000,
+        horizontalPosition: 'start',
+        verticalPosition: 'bottom',
+        data: {
+          isError: true,
+          title: `No report available`,
+          message: `Run a test first.`,
+        },
+      });
+    }
   }
 }

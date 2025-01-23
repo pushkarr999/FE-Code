@@ -93,7 +93,9 @@ export class DropdownComponent
   @ViewChild('dropdown') dropdown!: MatSelect;
   ngOnInit(): void {
     this.isDropdownValueArray = this.checkDropdownValueisArray();
-
+    if (this.element.relation?.queryKey) {
+      this.keyToMap = this.element.relation?.queryKey || (this.keyToMap as any);
+    }
     //setting fvalue count, isMultiple and dropdownApiLimit depeding on ftype
     if (
       (Array.isArray(this.element.fValue) || this.element.fValue == null) &&
@@ -399,6 +401,9 @@ export class DropdownComponent
           });
         }
       }
+      if (this.tableInput == undefined) {
+        this.element.fValue = this.tableInput;
+      }
     }
 
     if (changes['element']) {
@@ -419,10 +424,6 @@ export class DropdownComponent
           !Array.isArray(this.element.fValue) &&
           this.element.fType == 7
         ) {
-          console.log(
-            '$dropdown value: ',
-            structuredClone(this.element.fValue)
-          );
           if (this.element.fValue._id) {
             this.dropdownValue = this.element.fValue._id;
           }

@@ -70,7 +70,10 @@ export class DatePickerComponent implements ControlValueAccessor {
       // this.dateTimeInput = new Date();
     } else {
       // this.element.fValue = epochToUtc(this.element.fValue);
-      if (typeof this.element.fValue === 'string') {
+      if (
+        typeof this.element.fValue === 'string' &&
+        isNaN(parseInt(this.element.fValue))
+      ) {
         this.dateTimeInput = formatStrDateandTime(this.element.fValue);
       } else {
         this.dateTimeInput = utcToLocal(epochToUtc(this.element.fValue));

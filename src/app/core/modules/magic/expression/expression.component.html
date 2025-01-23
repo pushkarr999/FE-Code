@@ -1,5 +1,6 @@
+<!-- isMagicMode ? 'expressionContainer' :  -->
 <div
-  [ngClass]="isMagicMode ? 'expressionContainer' : 'expressionContainerUC'"
+  [ngClass]="'expressionContainerUC'"
   (click)="$event.stopPropagation(); print()"
 >
   <div
@@ -24,39 +25,38 @@
     >
       <app-magic-dropdown
         (selectEmitter)="changeValue($event, item, 'field')"
-        *ngIf="item.expression == undefined && isMagicMode"
+        *ngIf="item.expression == undefined"
         [element]="returnField(fieldELement, item.field)"
       ></app-magic-dropdown>
 
-      <app-dropdown
+      <!-- <app-dropdown
         (selectEmitter)="changeValue($event, item, 'field')"
         *ngIf="item.expression == undefined && !isMagicMode"
         [element]="returnField(fieldELement, item.field)"
-      ></app-dropdown>
+      ></app-dropdown> -->
       <app-magic-dropdown
         (selectEmitter)="changeValue($event, item, 'operator')"
-        *ngIf="item.expression == undefined && isMagicMode"
+        *ngIf="item.expression == undefined"
         [element]="
           returnField(operatorElement, item.operator, [], item.fType, item)
         "
       ></app-magic-dropdown>
-      <app-dropdown
+      <!-- <app-dropdown
         (selectEmitter)="changeValue($event, item, 'operator')"
         *ngIf="item.expression == undefined && !isMagicMode"
         [element]="
           returnField(operatorElement, item.operator, [], item.fType, item)
         "
-      ></app-dropdown>
+      ></app-dropdown> -->
       <app-magic-textbox
         *ngIf="
           item.expression == undefined &&
-          item.valRepresentation == REV_VAL_REPRESENTATION['TEXTBOX'] &&
-          isMagicMode
+          item.valRepresentation == REV_VAL_REPRESENTATION['TEXTBOX']
         "
         (input)="changeValue($event, item, 'value')"
         [element]="returnField(valueElement, item.value, [], item.fType)"
       ></app-magic-textbox>
-      <app-textbox
+      <!-- <app-textbox
         *ngIf="
           item.expression == undefined &&
           item.valRepresentation == REV_VAL_REPRESENTATION['TEXTBOX'] &&
@@ -64,12 +64,11 @@
         "
         (input)="changeValue($event, item, 'value')"
         [element]="returnField(valueElement, item.value, [], item.fType)"
-      ></app-textbox>
+      ></app-textbox> -->
       <app-magic-dropdown
         (selectEmitter)="changeValue($event, item, 'value')"
         *ngIf="
           item.expression == undefined &&
-          isMagicMode &&
           item.valRepresentation == REV_VAL_REPRESENTATION['DROPDOWN'] &&
           (item.fType == REV_TYPE_ENUM['BOOLEAN'] ||
             item.fType == REV_TYPE_ENUM['SELECTION'] ||
@@ -85,7 +84,7 @@
           )
         "
       ></app-magic-dropdown>
-      <app-dropdown
+      <!-- <app-dropdown
         (selectEmitter)="changeValue($event, item, 'value')"
         *ngIf="
           item.expression == undefined &&
@@ -104,13 +103,12 @@
             item
           )
         "
-      ></app-dropdown>
+      ></app-dropdown> -->
       <app-magic-dropdown
         (selectEmitter)="changeValue($event, item, 'value')"
         *ngIf="
           item.expression == undefined &&
           item.valRepresentation == REV_VAL_REPRESENTATION['DROPDOWN'] &&
-          isMagicMode &&
           (item.fType == REV_TYPE_ENUM['ONE2MANY'] ||
             item.fType == REV_TYPE_ENUM['MANY2ONE'] ||
             item.fType == REV_TYPE_ENUM['MANY2MANY'])
@@ -127,7 +125,7 @@
           )
         "
       ></app-magic-dropdown>
-      <app-dropdown
+      <!-- <app-dropdown
         (selectEmitter)="changeValue($event, item, 'value')"
         *ngIf="
           item.expression == undefined &&
@@ -148,7 +146,7 @@
             item.operator
           )
         "
-      ></app-dropdown>
+      ></app-dropdown> -->
       <app-date-picker
         [element]="
           returnField(
@@ -166,22 +164,22 @@
           item.valRepresentation == REV_VAL_REPRESENTATION['DATE_TIME_PICKER']
         "
       ></app-date-picker>
-
-      <div
-        [ngClass]="isMagicMode ? 'expressionIcon' : 'expressionIconUC'"
-        *ngIf="item.expression == undefined"
-      >
+      <!-- isMagicMode ? 'expressionIcon' :  -->
+      <div [ngClass]="'expressionIconUC'" *ngIf="item.expression == undefined">
+        <!-- isMagicMode ? 'expressionAdd' :  -->
         <mat-icon
           *ngIf="item.expression == undefined"
           class="matIcon"
-          [svgIcon]="isMagicMode ? 'expressionAdd' : 'ucExprAdd'"
+          [svgIcon]="'ucExprAdd'"
           (click)="addExpression(index, item)"
         ></mat-icon>
+        <!-- isMagicMode ? 'childExpressionAdd' : 
+isMagicMode ? 'childExpressionAdd' :  -->
         <mat-icon
           *ngIf="item.expression == undefined"
           class="matIcon"
-          [ngClass]="isMagicMode ? 'childExpressionAdd' : 'childExpressionUC'"
-          [svgIcon]="isMagicMode ? 'childExpressionAdd' : 'childExpressionUC'"
+          [ngClass]="'childExpressionUC'"
+          [svgIcon]="'childExpressionUC'"
           (click)="addChildExpression(index, item)"
         ></mat-icon>
         <mat-icon
@@ -197,6 +195,7 @@
           [expression]="item"
           [isParent]="false"
           [existingFields]="existingFields"
+          [fieldSource]="fieldSource"
         ></app-expression>
       </div>
     </div>
@@ -207,21 +206,21 @@
     >
       <app-magic-dropdown
         (selectEmitter)="changeValue($event, expression, 'field')"
-        *ngIf="expression.expression == undefined && isMagicMode"
+        *ngIf="expression.expression == undefined"
         [element]="
           returnField(fieldELement, expression.field, [], expression.fType)
         "
       ></app-magic-dropdown>
       <!-- <p *ngIf="expression.expression == undefined && !isMagicMode">{{expression|json}}</p> -->
-      <app-dropdown
+      <!-- <app-dropdown
         [customStyle]="{ 'flex-direction': 'column !important', gap: '0.5rem' }"
         (selectEmitter)="changeValue($event, expression, 'field')"
         *ngIf="expression.expression == undefined && !isMagicMode"
         [element]="returnField(fieldELement, expression.field)"
-      ></app-dropdown>
+      ></app-dropdown> -->
       <app-magic-dropdown
         (selectEmitter)="changeValue($event, expression, 'operator')"
-        *ngIf="expression.expression == undefined && isMagicMode"
+        *ngIf="expression.expression == undefined"
         [element]="
           returnField(
             operatorElement,
@@ -232,7 +231,7 @@
           )
         "
       ></app-magic-dropdown>
-      <app-dropdown
+      <!-- <app-dropdown
         (selectEmitter)="changeValue($event, expression, 'operator')"
         *ngIf="expression.expression == undefined && !isMagicMode"
         [element]="
@@ -244,21 +243,20 @@
             expression
           )
         "
-      ></app-dropdown>
+      ></app-dropdown> -->
       <!-- <app-magic-textbox *ngIf="expression.expression==undefined" (input)="changeValue($event,expression,'value')"
         [element]="returnField(valueElement,expression.value)"></app-magic-textbox> -->
 
       <app-magic-textbox
         *ngIf="
-          expression.valRepresentation == REV_VAL_REPRESENTATION['TEXTBOX'] &&
-          isMagicMode
+          expression.valRepresentation == REV_VAL_REPRESENTATION['TEXTBOX']
         "
         (input)="changeValue($event, expression, 'value')"
         [element]="
           returnField(valueElement, expression.value, [], expression.fType)
         "
       ></app-magic-textbox>
-      <app-textbox
+      <!-- <app-textbox
         *ngIf="
           expression.valRepresentation == REV_VAL_REPRESENTATION['TEXTBOX'] &&
           !isMagicMode
@@ -267,11 +265,10 @@
         [element]="
           returnField(valueElement, expression.value, [], expression.fType)
         "
-      ></app-textbox>
+      ></app-textbox> -->
       <app-magic-dropdown
         (selectEmitter)="changeValue($event, expression, 'value')"
         *ngIf="
-          isMagicMode &&
           expression.valRepresentation == REV_VAL_REPRESENTATION['DROPDOWN'] &&
           (expression.fType == REV_TYPE_ENUM['BOOLEAN'] ||
             expression.fType == REV_TYPE_ENUM['SELECTION'] ||
@@ -287,7 +284,7 @@
           )
         "
       ></app-magic-dropdown>
-      <app-dropdown
+      <!-- <app-dropdown
         (selectEmitter)="changeValue($event, expression, 'value')"
         *ngIf="
           !isMagicMode &&
@@ -305,12 +302,11 @@
             expression
           )
         "
-      ></app-dropdown>
+      ></app-dropdown> -->
       <!-- (click)="getValueOptionsFromApi(expression)" -->
       <app-magic-dropdown
         (selectEmitter)="changeValue($event, expression, 'value')"
         *ngIf="
-          isMagicMode &&
           expression.valRepresentation == REV_VAL_REPRESENTATION['DROPDOWN'] &&
           (expression.fType == REV_TYPE_ENUM['ONE2MANY'] ||
             expression.fType == REV_TYPE_ENUM['MANY2ONE'] ||
@@ -329,7 +325,7 @@
         "
         (changeValueOptions)="updateValueOptions($event, expression)"
       ></app-magic-dropdown>
-      <app-dropdown
+      <!-- <app-dropdown
         (selectEmitter)="changeValue($event, expression, 'value')"
         *ngIf="
           !isMagicMode &&
@@ -350,7 +346,7 @@
             expression.operator
           )
         "
-      ></app-dropdown>
+      ></app-dropdown> -->
       <app-date-picker
         [element]="
           returnField(
@@ -368,17 +364,20 @@
           REV_VAL_REPRESENTATION['DATE_TIME_PICKER']
         "
       ></app-date-picker>
-
-      <div [ngClass]="isMagicMode ? 'expressionIcon' : 'expressionIconUC'">
+      <!-- isMagicMode ? 'expressionIcon' :  -->
+      <div [ngClass]="'expressionIconUC'">
+        <!-- isMagicMode ? 'expressionAdd' :  -->
         <mat-icon
           class="matIcon"
-          [svgIcon]="isMagicMode ? 'expressionAdd' : 'ucExprAdd'"
+          [svgIcon]="'ucExprAdd'"
           (click)="addExpression(-1, expression)"
         ></mat-icon>
+        <!-- isMagicMode ? 'childExpressionAdd' : 
+isMagicMode ? 'childExpressionAdd' :  -->
         <mat-icon
           class="matIcon"
-          [ngClass]="isMagicMode ? 'childExpressionAdd' : 'childExpressionUC'"
-          [svgIcon]="isMagicMode ? 'childExpressionAdd' : 'childExpressionUC'"
+          [ngClass]="'childExpressionUC'"
+          [svgIcon]="'childExpressionUC'"
           (click)="addChildExpression(-1, expression)"
         ></mat-icon>
         <mat-icon

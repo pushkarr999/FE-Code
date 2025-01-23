@@ -29,6 +29,7 @@ import {
   REV_VAL_REPRESENTATION,
   VALUE_TYPE_ENUM,
 } from 'src/app/utilities/constants/constants';
+import { Location } from '@angular/common';
 
 @Component({
   selector: 'app-table-card',
@@ -40,7 +41,6 @@ export class TableCardComponent {
   @Input() parentViewMapId!: string;
   isElementSelectedInMagicMode: boolean = false;
   tableCardLoading: boolean = false;
-  // tableCardBodyLoading: boolean = false;
   isMagicModeEnabled: boolean = false;
   viewMap!: any;
   viewMapId: string = '';
@@ -73,6 +73,7 @@ export class TableCardComponent {
   applyAffecteeSubscription!: Subscription;
   pageListenerSubscription!: Subscription;
   subscription!: Subscription;
+  activatedRouteSubscription!: Subscription;
   //stores read result
   fields: FieldInterface[] | undefined;
   fieldView: any;
@@ -91,7 +92,8 @@ export class TableCardComponent {
     private activatedRoute: ActivatedRoute,
     public router: Router,
     private snackBar: MatSnackBar,
-    private dialog: MatDialog
+    private dialog: MatDialog,
+    private location: Location
   ) {
     this.applyAffecteeSubscription = this.commonService
       .getApplyAffectee()
@@ -107,19 +109,21 @@ export class TableCardComponent {
   ngOnInit() {
     this.commonService.setGridInitialized(this.element.parentGridKey);
     //we need resource ID to fetch data of table
-    this.activatedRoute.queryParams.subscribe((params) => {
-      if (params['resourceId'] != undefined) {
-        this.resourceId = params['resourceId'];
-      }
+    this.activatedRouteSubscription = this.activatedRoute.queryParams.subscribe(
+      (params) => {
+        if (params['resourceId'] != undefined) {
+          this.resourceId = params['resourceId'];
+        }
 
-      if (params['collectionId'] != undefined) {
-        this.collectionId = params['collectionId'];
-      }
+        if (params['collectionId'] != undefined) {
+          this.collectionId = params['collectionId'];
+        }
 
-      if (this.router.url.includes('magic=true')) {
-        this.isMagicModeEnabled = true;
+        if (this.router.url.includes('magic=true')) {
+          this.isMagicModeEnabled = true;
+        }
       }
-    });
+    );
 
     //this is a typical cta listener
     this.subscription = this.commonService
@@ -175,6 +179,8 @@ export class TableCardComponent {
   }
 
   ngOnDestroy() {
+    if (this.activatedRouteSubscription)
+      this.activatedRouteSubscription.unsubscribe();
     if (this.selectedSubscription) this.selectedSubscription.unsubscribe();
     if (this.applyAffecteeSubscription)
       this.applyAffecteeSubscription.unsubscribe();
@@ -386,7 +392,7 @@ export class TableCardComponent {
       }
     }
 
-    const data = {
+    let data = {
       orgs_id: userCredentials.orgId,
       users_id: userCredentials.userId,
       roles_id: userCredentials.roleId,
@@ -396,6 +402,31 @@ export class TableCardComponent {
         this.element.relation?.source || this.element.dbConfig?.source,
       showHidden: false,
     };
+    if (this.element.fType == 23) {
+      console.log('$influxTable');
+      data = {
+        orgs_id: '00000001',
+        users_id: '00000000',
+        roles_id: '00000001',
+        fields: {
+          listTable: {
+            check: 1,
+            id: 1,
+            temp1: 1,
+            hum1: 1,
+            time: 1,
+            sort: 'time sort -1',
+            limit: 'listTable limit 10',
+            skip: 'listTable skip 0',
+            query: 'id eq 00000020',
+          },
+          query: '',
+        },
+        fieldViews: [],
+        collection: 'energyparameters',
+        showHidden: false,
+      };
+    }
 
     console.log('This is the data API CALL', data);
 
@@ -419,7 +450,11 @@ export class TableCardComponent {
           }
         }
         console.log('this.data[this.element.key] ', this.data);
-        if (this.tableKeys?.length == 1 && this.data[this.tableKeys[0].key]) {
+        if (
+          this.tableKeys?.length == 1 &&
+          this.data &&
+          this.data[this.tableKeys[0].key]
+        ) {
           this.m2mRows = this.data[this.tableKeys[0].key];
           this.m2mRows.forEach((row: any) => {
             this.m2mIds.push(row._id);
@@ -2839,6 +2874,14 @@ export class TableCardComponent {
         collectionId: this.viewMapSource,
         magic: true,
       },
+      state: {
+        collection:
+          this.element.relation?.source || this.element.dbConfig?.source,
+        tabId: this.element._id,
+        collectionId: this.viewMapSource,
+        magic: true,
+      },
+      skipLocationChange: true,
     });
   }
 
