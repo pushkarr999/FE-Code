@@ -125,7 +125,7 @@ export class MainComponent {
     });
   }
   ngOnInit() {
-    console.log('main component init', window.location.host);
+    console.log('main component init',this.developerModeEnabled, window.location.host);
 
     this.commonService.setUserVerified(false);
     //! Navigation logic to disable forward and back button
@@ -358,7 +358,8 @@ export class MainComponent {
         }
       },
     );
-
+    console.log("dev mode enabled?",this.developerModeEnabled)
+  
     this.getViewMap('');
   }
 
@@ -949,7 +950,8 @@ export class MainComponent {
           null,
           'navBarBody',
         );
-
+        const orgName=userCredentials.orgName
+        console.log("Logging orgname for navbar footer",userCredentials.orgName,userCredentials)
         this.navbarPolicy['footer'] = structuredClone(
           this.viewMap.footer,
         ) as any;
@@ -957,7 +959,7 @@ export class MainComponent {
           this.navbarPolicy['footer'],
           result.result.fields,
           result.result.fieldView,
-          {},
+          {footerText:orgName},
           0,
           0,
           0,
@@ -1077,16 +1079,19 @@ export class MainComponent {
 
             if (params['developer'] == 'true') {
               this.developerModeEnabled = true;
+              
               const viewMapMode = localStorage.getItem('viewMapMode') == 'true';
               console.log('$checking developer mode  ');
               if (this.viewMapRecordField.fValue != viewMapMode) {
                 this.commonService.setViewmapModeSubscription(viewMapMode);
               }
+              
               this.viewMapRecordField.fValue = viewMapMode;
               this.commonService.setDeveloperModeSubscription(
                 this.developerModeEnabled,
               );
             }
+            this.commonService.setCanvasState('developerToggle',this.developerModeEnabled)
             if (params['magic'] != undefined) {
               this.magicModeEnabled = params['magic'];
               if (this.magicModeEnabled) {
@@ -1410,11 +1415,11 @@ export class MainComponent {
   }
   openMagicMode() {
     if (!this.magicModeEnabled) {
-      this.developerModeEnabled = false;
+      // this.developerModeEnabled = false;
       this.viewMapRecordField.fValue = false;
-      console.log('Setting into magic mode');
+      console.log('Setting into magic mode',this.developerModeEnabled);
       localStorage.setItem('viewMapMode', 'false');
-      this.commonService.setDeveloperModeSubscription(false);
+      this.developerModeEnabled? this.commonService.setDeveloperModeSubscription(this.developerModeEnabled):this.commonService.setDeveloperModeSubscription(false)
       this.commonService.setViewmapModeSubscription(false);
 
       this.isLoading = true;
@@ -1431,7 +1436,7 @@ export class MainComponent {
         relativeTo: this.route,
         queryParams: {
           magic: true,
-          developer: false,
+          developer: this.developerModeEnabled,
         },
         queryParamsHandling: 'merge',
         // preserve the existing query params in the route
@@ -1448,13 +1453,14 @@ export class MainComponent {
       // history.pushState(null, '', window.location.href)
       // history.replaceState(null, '', window.location.href)
       // window.addEventListener('popstate', this.disableNavigation)
-
+      
       // Check if 'navbar' is in the URL segments and replace it with 'list'
       if (
         urlTree.root.children['primary'].segments.some(
           (segment) => segment.path === 'navbar' || segment.path === 'flow',
         )
       ) {
+        console.log("Logging the url tree while exiting mm", this.router.url,this.developerModeEnabled)
         urlTree.root.children['primary'].segments.forEach((segment) => {
           if (segment.path === 'navbar') {
             segment.path = 'list';
@@ -1469,7 +1475,8 @@ export class MainComponent {
         if (urlTree.queryParams['magic'] === 'true') {
           delete urlTree.queryParams['magic'];
         }
-
+        //  urlTree.queryParams['developer'] = this.developerModeEnabled ? 'true' : 'false';
+        
         // Update the URL and reload the page
         this.router
           .navigateByUrl(urlTree.toString(), {
@@ -1530,7 +1537,8 @@ export class MainComponent {
           if (urlTree.queryParams['magic'] === 'true') {
             delete urlTree.queryParams['magic'];
           }
-
+          
+          
           // Update the URL and reload the page
           this.router
             .navigateByUrl(urlTree.toString(), {
@@ -1544,12 +1552,14 @@ export class MainComponent {
               //window.history.go(-1);
             });
         } else {
+          
+          this.commonService.setCanvasState('developerToggle',this.developerModeEnabled)
           this.router
             .navigate([], {
               relativeTo: this.route,
               queryParams: {
                 magic: null,
-                developer: null,
+                developer: this.developerModeEnabled,
                 typeId: null,
               },
               queryParamsHandling: 'merge',
