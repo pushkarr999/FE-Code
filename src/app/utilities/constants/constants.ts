@@ -206,6 +206,8 @@ export const EXPRESSION_VALUE_TYPE_VAL_REPRESENTATION: EnumInterface = {
   9: '20',
   // 10: 'self field',
   11: '11',
+  17: '16',
+  18: '17',
 };
 
 export const TYPE_ENUM_ICON: EnumInterface = {

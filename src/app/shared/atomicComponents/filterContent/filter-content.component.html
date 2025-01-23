@@ -1,6 +1,8 @@
 <div
-  class="filterContainerInMagicMode"
-  [ngClass]="{ filterContainerBackground: isMagicModeEnabled }"
+  [ngClass]="{
+    filterContainerBackground: isMagicModeEnabled,
+    filterContainerInMagicMode: isMagicModeEnabled
+  }"
   [ngStyle]="{
     height: !isMagicModeEnabled ? '524px !important' : null,
     visibility:
@@ -52,7 +54,7 @@
     <div
       class="grid-stack-item sections"
       *ngFor="
-        let section of filterPolicy['body'] | keyvalue: compareFn;
+        let section of filterPolicy['body'] | keyvalue : compareFn;
         let i = index
       "
       [attr.gs-x]="section.value['1240'].layout.x"

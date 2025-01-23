@@ -188,7 +188,7 @@ export class MagicExpressionBuilderComponent implements OnInit {
     private backendService: BackendService,
     public dialogRef: MatDialogRef<MagicExpressionBuilderComponent>,
     @Inject(MAT_DIALOG_DATA) public elementData: any,
-    private activatedRoute: ActivatedRoute,
+    private activatedRoute: ActivatedRoute
   ) {}
 
   ngOnDestroy() {
@@ -208,7 +208,7 @@ export class MagicExpressionBuilderComponent implements OnInit {
         }
 
         if (params['magic'] != undefined) this.isMagicMode = true;
-      },
+      }
     );
     this.extractFieldsFromExpression();
     this.getExistingFields();
@@ -225,10 +225,10 @@ export class MagicExpressionBuilderComponent implements OnInit {
           this.expressionBuilderArray = parseInfixToJSON(tempExpression);
 
           this.expressionBuilderArray = flattenExpression(
-            this.expressionBuilderArray,
+            this.expressionBuilderArray
           );
           const tempExpressionBuilder = structuredClone(
-            this.expressionBuilderArray,
+            this.expressionBuilderArray
           );
           this.expressionBuilderArray = [];
 
@@ -307,7 +307,7 @@ export class MagicExpressionBuilderComponent implements OnInit {
       this.expressionBuilderArray.expression.push({
         field: '_id',
         operator: 'gte',
-        value: '0000001',
+        value: '',
         valRepresentation: 11,
       });
     } else if (
@@ -321,7 +321,7 @@ export class MagicExpressionBuilderComponent implements OnInit {
           {
             field: '_id',
             operator: 'eq',
-            value: '0000001',
+            value: '',
             valRepresentation: 11,
           },
         ],
@@ -331,7 +331,7 @@ export class MagicExpressionBuilderComponent implements OnInit {
       this.expressionBuilderArray = {
         field: '_id',
         operator: 'eq',
-        value: '0000001',
+        value: '',
         valRepresentation: 11,
       };
     }
@@ -341,7 +341,7 @@ export class MagicExpressionBuilderComponent implements OnInit {
 
   extractFieldsFromExpression(
     field?: FieldInterface,
-    valueOptions?: Array<any>,
+    valueOptions?: Array<any>
   ) {
     this.expression = this.isMagicMode
       ? this.elementData.element['expr.user']
@@ -350,7 +350,7 @@ export class MagicExpressionBuilderComponent implements OnInit {
     if (this.expression) {
       console.log(
         ' expressionBuilderArray ',
-        structuredClone(this.expressionBuilderArray),
+        structuredClone(this.expressionBuilderArray)
       );
       this.expressionBuilderArray = parseInfixToJSON(this.expression);
     } else {
@@ -429,7 +429,7 @@ export class MagicExpressionBuilderComponent implements OnInit {
       'Extracted fields in array magic-expression ',
       fields,
       ' fieldsAndValue ',
-      fieldsAndValue,
+      fieldsAndValue
     );
   }
 
@@ -489,7 +489,9 @@ export class MagicExpressionBuilderComponent implements OnInit {
           'dbConfig.source': 1,
           'relation.source': 1,
           'relation.queryKey': 1,
-          query: `${dbConfigExpr} and state eq 0 and fType in [0, 1, 2, 3, 4, 5, 6, 7, 8, 9] and key in [${this.extractedFields.map((ef) => `'${ef}'`).join(', ')}]`,
+          query: `${dbConfigExpr} and state eq 0 and fType in [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 17, 18] and key in [${this.extractedFields
+            .map((ef) => `'${ef}'`)
+            .join(', ')}]`,
 
           // query: `dbConfig.source eq ${this.collection}`,
         },
@@ -536,7 +538,7 @@ export class MagicExpressionBuilderComponent implements OnInit {
           });
           console.log(
             'Relational Field in getExistingFields ',
-            this.relationalFields,
+            this.relationalFields
           );
           if (this.relationalFields.length != 0) {
             //Get Relational Fields data
@@ -560,7 +562,7 @@ export class MagicExpressionBuilderComponent implements OnInit {
       (err: any) => {
         this.isLoading = false;
         console.log('getExistingFields error: ', err);
-      },
+      }
     );
   }
 
@@ -586,9 +588,13 @@ export class MagicExpressionBuilderComponent implements OnInit {
         const getFieldValue = fieldVal;
         if (getFieldValue && getFieldValue.value != undefined) {
           if (Array.isArray(getFieldValue.value)) {
-            query += ` and ${(fields as any)['relation.queryKey'].key} in [${getFieldValue.value.map((v: any) => `'${v}'`).join(', ')}]`;
+            query += ` and ${
+              (fields as any)['relation.queryKey'].key
+            } in [${getFieldValue.value.map((v: any) => `'${v}'`).join(', ')}]`;
           } else if (typeof getFieldValue.value !== 'object') {
-            query += ` and ${(fields as any)['relation.queryKey'].key} eq '${getFieldValue.value}'`;
+            query += ` and ${(fields as any)['relation.queryKey'].key} eq '${
+              getFieldValue.value
+            }'`;
           }
         }
         apiInput.fields.listTable.query = query;
@@ -602,7 +608,7 @@ export class MagicExpressionBuilderComponent implements OnInit {
                     lT = { ...lT, label: lT.name, key: lT._id };
                   }
                   return lT;
-                },
+                }
               );
               this.extractFieldsFromExpression(fields, apiValueOptions);
             }
@@ -610,7 +616,7 @@ export class MagicExpressionBuilderComponent implements OnInit {
           (error) => {
             this.isLoading = false;
             console.log('Get relation field error ', error);
-          },
+          }
         );
       }
     }

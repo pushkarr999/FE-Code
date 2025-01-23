@@ -71,8 +71,9 @@ export class DatePickerComponent implements ControlValueAccessor {
     } else {
       // this.element.fValue = epochToUtc(this.element.fValue);
       if (
-        typeof this.element.fValue === 'string' &&
-        isNaN(parseInt(this.element.fValue))
+        (typeof this.element.fValue === 'string' &&
+          isNaN(parseInt(this.element.fValue))) ||
+        this.element.fValue.includes('/')
       ) {
         this.dateTimeInput = formatStrDateandTime(this.element.fValue);
       } else {
@@ -134,7 +135,7 @@ export class DatePickerComponent implements ControlValueAccessor {
         this.dateTimeInput.setFullYear(
           this.dateTimePicker.getFullYear(),
           this.dateTimePicker.getMonth(),
-          this.dateTimePicker.getDate(),
+          this.dateTimePicker.getDate()
         );
 
         this.dateTimePicker = this.dateTimeInput;
@@ -169,7 +170,7 @@ export class DatePickerComponent implements ControlValueAccessor {
         this.dateTimeInput = new Date(epochToUtc(this.element.fValue));
       }
       this.formattedDateTime = structuredClone(
-        this.formatDateTime(this.dateTimeInput),
+        this.formatDateTime(this.dateTimeInput)
       );
     } else {
       this.formattedDateTime = '';
@@ -235,7 +236,7 @@ export class DatePickerComponent implements ControlValueAccessor {
     };
 
     let formattedDate = new Intl.DateTimeFormat('en-GB', options).format(
-      validDate,
+      validDate
     );
 
     // Replace comma with hyphen (leave AM/PM as uppercase)
@@ -293,7 +294,7 @@ export class DatePickerComponent implements ControlValueAccessor {
         +day,
         hours24,
         +minutes,
-        +seconds,
+        +seconds
       );
       this.formattedDateTime = this.formatDateTime(this.dateTimeInput);
     } else {

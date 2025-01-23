@@ -215,6 +215,8 @@ import { RoleTableComponent } from './role-table/role-table.component';
     TableGroupByComponent,
     CanvasComponent,
     PaginatorComponent,
+    TimepickerComponent,
+    DateTimePickerComponent,
   ],
 })
 export class AtomicComponentsModule {}

@@ -1425,17 +1425,17 @@ export class DetailViewComponent implements OnInit, OnDestroy {
           applyAffectedv2(
             data,
             this.genericGridsterPolicy,
-            true,
-            this.commonService
+            this.commonService,
+            true
           );
-          if (Object.keys(this.gridsterPolicy).length != 0) {
-            applyAffectedv2(
-              data,
-              this.gridsterPolicy,
-              true,
-              this.commonService
-            );
-          }
+          // if (Object.keys(this.gridsterPolicy).length != 0) {
+          //   applyAffectedv2(
+          //     data,
+          //     this.gridsterPolicy,
+          //     true,
+          //     this.commonService
+          //   );
+          // }
         }
       });
   }

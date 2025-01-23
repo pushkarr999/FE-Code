@@ -25,7 +25,7 @@
   >
     <mat-icon
       class="hoverStates"
-      *ngIf="element.childs && !magicModeEnabled"
+      *ngIf="element.childs && !magicModeEnabled && element.canEdit"
       [svgIcon]="element.fValue || element.fIcon"
       [customStyle]="element"
       [matMenuTriggerFor]="menuIcon"
@@ -33,7 +33,19 @@
       (click)="callCta(element)"
       [ngClass]="[
         element.childs !== undefined ? 'cursorClass' : '',
-        !element.canEdit ? 'disabled' : '',
+        !element.canEdit ? 'disabled' : ''
+      ]"
+    ></mat-icon>
+
+    <mat-icon
+      class="hoverStates"
+      *ngIf="element.childs && !magicModeEnabled && !element.canEdit"
+      [svgIcon]="element.fValue || element.fIcon"
+      [customStyle]="element"
+      (click)="callCta(element)"
+      [ngClass]="[
+        element.childs !== undefined ? 'cursorClass' : '',
+        !element.canEdit ? 'disabled' : ''
       ]"
     ></mat-icon>
 
@@ -52,7 +64,7 @@
     [ngClass]="[
       element.childs !== undefined ? 'cursorClass' : '',
       selected ? 'strokeColor' : '',
-      !element.canEdit ? 'disabled' : '',
+      !element.canEdit ? 'disabled' : ''
     ]"
     class="hoverStates"
   ></mat-icon>

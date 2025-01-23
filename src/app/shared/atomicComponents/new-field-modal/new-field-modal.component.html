@@ -2,11 +2,8 @@
   <div class="popupHeader">
     <div class="headerContainer">
       <span class="popup-title">Create {{ title }} Field</span>
-      <mat-icon
-        class="headerCross"
-        svgIcon="modalcross"
-        (click)="close()"
-      ></mat-icon>
+
+      <app-button (click)="close()" [element]="closePolicyUC"></app-button>
     </div>
   </div>
 
@@ -19,6 +16,7 @@
 
         <app-magic-textbox
           (disabled)="(true)"
+          [isInsideModal]="true"
           (input)="valueChanged($event, 'label')"
           [element]="labelField"
         ></app-magic-textbox>
@@ -26,6 +24,7 @@
       <div class="inputItem" style="pointer-events: auto">
         <app-magic-textbox
           (input)="valueChanged($event, 'key')"
+          [isInsideModal]="true"
           [element]="keyField"
         ></app-magic-textbox>
         <!-- <label class="modelLabel">Key:</label>
@@ -35,6 +34,7 @@
         <app-magic-dropdown
           (selectEmitter)="onOptionSelected($event, 'type')"
           [element]="dataTypeField"
+          [isInsideModal]="true"
         ></app-magic-dropdown>
       </div>
 
@@ -79,11 +79,11 @@
             canEdit: true,
             disabled: false,
             theme: {
-              color: '#30D5C8',
+              color: '#326ee9',
               'background-color': 'transparent',
-              '--magic-button-hover-color': '#3D3D3D',
-              '--magic-button-click-color': '#181A1C',
-              '--magic-button-disabled-color': '#636363',
+              '--magic-button-hover-color': '#F8F9FA',
+              '--magic-button-click-color': '#E9ECEF',
+              '--magic-button-disabled-color': '#E9ECEF',
             },
           }"
         ></app-magic-button>

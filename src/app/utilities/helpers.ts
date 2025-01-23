@@ -574,10 +574,10 @@ export const addAffectee = (
               aff.action.includes(AFFECTED_ACTION['onLoad'])
             ) {
               // commonService.setApplyAffectee(aff);
-              applyAffectedv2({ field: aff }, policy);
-              if (!!genericPolicy) {
-                applyAffectedv2({ field: aff }, genericPolicy);
-              }
+              applyAffectedv2({ field: aff }, policy, commonService);
+              // if (!!genericPolicy) {
+              //   applyAffectedv2({ field: aff }, genericPolicy);
+              // }
             }
           }
         }
@@ -1782,16 +1782,50 @@ function simplifyExpression(expr: Expression): Expression {
   return expr;
 }
 export function jsonToInfix(json: any) {
-  function convertToEpoch(value: string) {
-    const [day, month, year] = value.split('/').map(Number);
-    console.log('Day ', day, ' month ', month, ' year ', year);
-    if (day && month && year) {
-      const newDate = new Date(year, month - 1, day);
-      console.log(
-        'Convert to epoch jsonToInfix',
-        Math.floor(newDate.getTime() / 1000)
-      );
-      return Math.floor(newDate.getTime() / 1000);
+  function convertToEpoch(value: string, expression: any) {
+    if (
+      expression.valRepresentation == REV_VAL_REPRESENTATION['DATE_TIME_PICKER']
+    ) {
+      const [date, time] = value.split(', ');
+      if (date != undefined && time != undefined) {
+        const [day, month, year] = date.split('/').map(Number);
+        const [times, period] = time.trim().split(' ');
+        let [hr, min, sec] = times.split(':').map(Number);
+        if (period === 'PM' && hr !== 12) {
+          hr += 12;
+        } else if (period === 'AM' && hr === 0) {
+          hr = 0;
+        }
+        return Math.floor(
+          new Date(year, month - 1, day, hr, min, sec).getTime() / 1000
+        );
+      } else {
+        return value;
+      }
+    } else if (
+      expression.valRepresentation == REV_VAL_REPRESENTATION['DATE_PICKER']
+    ) {
+      const [day, month, year] = value.split('/').map(Number);
+      if (day != undefined && month != undefined && year != undefined) {
+        return Math.floor(new Date(year, month - 1, day).getTime() / 1000);
+      } else {
+        return value;
+      }
+    } else if (
+      expression.valRepresentation == REV_VAL_REPRESENTATION['TIME_PICKER']
+    ) {
+      const [time, period] = value.trim().split(' ');
+      if (time != undefined && period != undefined) {
+        let [hr, min, sec] = time.split(':').map(Number);
+        if (period === 'PM' && hr != 12) {
+          hr += 12;
+        } else if (period === 'AM' && hr == 12) {
+          hr = 0;
+        }
+        return hr * 3600 + min * 60 + sec;
+      } else {
+        return value;
+      }
     } else {
       return value;
     }
@@ -1822,7 +1856,7 @@ export function jsonToInfix(json: any) {
               REV_TYPE_ENUM['DATE'],
               REV_TYPE_ENUM['TIME'],
             ].includes(expression.fType)
-            ? convertToEpoch(expression.value)
+            ? convertToEpoch(expression.value, expression)
             : `'${expression.value}'`
           : Array.isArray(expression.value)
           ? `[${expression.value.map((v: any) => `'${v}'`).join(', ')}]`
@@ -3601,11 +3635,13 @@ function checkReturnKeyAreValid(exprReturn: Record<string, any>) {
 export function applyAffectedv2(
   data: { field: any },
   policy: any,
-  resize = false,
-  commonService?: CommonService
+  commonService?: CommonService,
+  resize = false
 ) {
   const aff = data.field;
   const commonservice = new CommonService();
+  const genericPolicy = commonService?.getGenericGridsterPolicy();
+  const gridsterPolicy = commonService?.getGridsterPolicy();
   if (!!aff && !!aff.ref_id && !!aff.action) {
     // const affectee = field.affectee as Array<{
     //   ref_id: string;
@@ -3614,10 +3650,35 @@ export function applyAffectedv2(
     if (aff) {
       let fieldDef;
       if (aff.ref_id.indexOf('header') != -1) {
-        fieldDef = findFieldByKeyInPolicy(aff, policy['header']);
+        if (
+          genericPolicy != undefined &&
+          genericPolicy['header'] != undefined
+        ) {
+          fieldDef = findFieldByKeyInPolicy(aff, genericPolicy!['header']);
+        }
+        if (
+          fieldDef == undefined &&
+          gridsterPolicy &&
+          gridsterPolicy['header'] != undefined
+        ) {
+          fieldDef = findFieldByKeyInPolicy(aff, gridsterPolicy['header']);
+        }
       }
       if (!fieldDef && aff.ref_id.indexOf('body') != -1) {
-        fieldDef = findFieldByKeyInPolicy(aff, policy['body']);
+        if (
+          fieldDef == undefined &&
+          genericPolicy != undefined &&
+          genericPolicy['body'] != undefined
+        ) {
+          fieldDef = findFieldByKeyInPolicy(aff, genericPolicy['body']);
+        }
+        if (
+          fieldDef == undefined &&
+          gridsterPolicy != undefined &&
+          gridsterPolicy['body'] != undefined
+        ) {
+          fieldDef = findFieldByKeyInPolicy(aff, gridsterPolicy['body']);
+        }
       }
       if (!!fieldDef && !!fieldDef['1240'] && fieldDef['1240'].affected) {
         for (let aff of fieldDef['1240'].affected) {

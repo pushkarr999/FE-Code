@@ -161,9 +161,41 @@
         [expression]="true"
         *ngIf="
           item.expression == undefined &&
-          item.valRepresentation == REV_VAL_REPRESENTATION['DATE_TIME_PICKER']
+          item.valRepresentation == REV_VAL_REPRESENTATION['DATE_PICKER']
         "
       ></app-date-picker>
+      <app-timepicker
+        [element]="
+          returnField(
+            valueElement,
+            item.value,
+            item.valueOptions,
+            item.fType,
+            item
+          )
+        "
+        (valueChange)="changeValue($event, item, 'value')"
+        *ngIf="
+          item.expression == undefined &&
+          item.valRepresentation == REV_VAL_REPRESENTATION['TIME_PICKER']
+        "
+      ></app-timepicker>
+      <app-date-time-picker
+        [element]="
+          returnField(
+            valueElement,
+            item.value,
+            item.valueOptions,
+            item.fType,
+            item
+          )
+        "
+        (valueChange)="changeValue($event, item, 'value')"
+        *ngIf="
+          item.expression == undefined &&
+          item.valRepresentation == REV_VAL_REPRESENTATION['DATE_TIME_PICKER']
+        "
+      ></app-date-time-picker>
       <!-- isMagicMode ? 'expressionIcon' :  -->
       <div [ngClass]="'expressionIconUC'" *ngIf="item.expression == undefined">
         <!-- isMagicMode ? 'expressionAdd' :  -->
@@ -360,10 +392,40 @@ isMagicMode ? 'childExpressionAdd' :  -->
         (valueChange)="changeValue($event, expression, 'value')"
         [expression]="true"
         *ngIf="
+          expression.valRepresentation == REV_VAL_REPRESENTATION['DATE_PICKER']
+        "
+      ></app-date-picker>
+      <app-timepicker
+        [element]="
+          returnField(
+            valueElement,
+            expression.value,
+            expression.valueOptions,
+            expression.fType,
+            expression
+          )
+        "
+        (valueChange)="changeValue($event, expression, 'value')"
+        *ngIf="
+          expression.valRepresentation == REV_VAL_REPRESENTATION['TIME_PICKER']
+        "
+      ></app-timepicker>
+      <app-date-time-picker
+        [element]="
+          returnField(
+            valueElement,
+            expression.value,
+            expression.valueOptions,
+            expression.fType,
+            expression
+          )
+        "
+        (valueChange)="changeValue($event, expression, 'value')"
+        *ngIf="
           expression.valRepresentation ==
           REV_VAL_REPRESENTATION['DATE_TIME_PICKER']
         "
-      ></app-date-picker>
+      ></app-date-time-picker>
       <!-- isMagicMode ? 'expressionIcon' :  -->
       <div [ngClass]="'expressionIconUC'">
         <!-- isMagicMode ? 'expressionAdd' :  -->

@@ -69,7 +69,10 @@
 
           <ng-container *ngIf="!element.isLoading && !isLoading">
             <div
-              [ngClass]="{ optionDiv: !isExpr, optionDivExpr: isExpr }"
+              [ngClass]="{
+                optionDiv: !isExpr && !isInsideModal,
+                optionDivExpr: isExpr || isInsideModal
+              }"
               *ngFor="let data of updatedValueOptions"
             >
               <mat-option
@@ -79,7 +82,7 @@
                   element.key === 'exproperator' ||
                   element.key === 'exprfields'
                     ? 'matOptionExpr'
-                    : 'matOption',
+                    : 'matOption'
                 ]"
                 *ngIf="data && data.label != '' && data.key != 'see_more'"
                 >{{ data.label }}</mat-option
@@ -92,7 +95,7 @@
                   element.key === 'exproperator' ||
                   element.key === 'exprfields'
                     ? 'matOptionExpr'
-                    : 'matOption',
+                    : 'matOption'
                 ]"
                 *ngIf="data && data.label != '' && data.key == 'see_more'"
               >
@@ -102,7 +105,10 @@
           </ng-container>
           <!-- loader -->
           <div
-            [ngClass]="{ optionDiv: !isExpr, optionDivExpr: isExpr }"
+            [ngClass]="{
+              optionDiv: !isExpr && !isInsideModal,
+              optionDivExpr: isExpr || isInsideModal
+            }"
             *ngIf="element.isLoading || isLoading"
           >
             <!-- [value]="null" -->
@@ -136,7 +142,10 @@
 
           <!-- empty state-->
           <div
-            [ngClass]="{ optionDiv: !isExpr, optionDivExpr: isExpr }"
+            [ngClass]="{
+              optionDiv: !isExpr && !isInsideModal,
+              optionDivExpr: isExpr || isInsideModal
+            }"
             *ngIf="isEmpty"
           >
             <mat-option
@@ -145,7 +154,7 @@
                 element.key === 'exproperator' ||
                 element.key === 'exprfields'
                   ? 'matOptionExpr'
-                  : 'matOption',
+                  : 'matOption'
               ]"
               [value]="null"
               disabled
@@ -211,7 +220,10 @@
 
           <ng-container *ngIf="!element.isLoading && !isLoading">
             <div
-              [ngClass]="{ optionDiv: !isExpr, optionDivExpr: isExpr }"
+              [ngClass]="{
+                optionDiv: !isExpr && !isInsideModal,
+                optionDivExpr: isExpr || isInsideModal
+              }"
               *ngFor="let data of updatedValueOptions"
             >
               <mat-option
@@ -221,7 +233,7 @@
                   element.key === 'exproperator' ||
                   element.key === 'exprfields'
                     ? 'matOptionExpr'
-                    : 'matOption',
+                    : 'matOption'
                 ]"
                 *ngIf="data && data.label != '' && data.key != 'see_more'"
                 >{{ data.label }}</mat-option
@@ -233,7 +245,7 @@
                   element.key === 'exproperator' ||
                   element.key === 'exprfields'
                     ? 'matOptionExpr'
-                    : 'matOption',
+                    : 'matOption'
                 ]"
                 (click)="openSeeMore($event, select)"
                 *ngIf="data && data.label != '' && data.key == 'see_more'"
@@ -244,7 +256,10 @@
           </ng-container>
           <!-- loader -->
           <div
-            [ngClass]="{ optionDiv: !isExpr, optionDivExpr: isExpr }"
+            [ngClass]="{
+              optionDiv: !isExpr && !isInsideModal,
+              optionDivExpr: isExpr || isInsideModal
+            }"
             *ngIf="element.isLoading || isLoading"
           >
             <!-- [value]="null" -->
@@ -278,7 +293,10 @@
 
           <!-- empty state-->
           <div
-            [ngClass]="{ optionDiv: !isExpr, optionDivExpr: isExpr }"
+            [ngClass]="{
+              optionDiv: !isExpr && !isInsideModal,
+              optionDivExpr: isExpr || isInsideModal
+            }"
             *ngIf="isEmpty"
           >
             <mat-option
@@ -287,7 +305,7 @@
                 element.key === 'exproperator' ||
                 element.key === 'exprfields'
                   ? 'matOptionExpr'
-                  : 'matOption',
+                  : 'matOption'
               ]"
               [value]="null"
               disabled

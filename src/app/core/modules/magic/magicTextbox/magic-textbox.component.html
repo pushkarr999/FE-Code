@@ -4,13 +4,13 @@
     *ngIf="element.name && element.name.length > 0 && element.visibility != 3"
     [ngClass]="{
       'disabled-label': !element.canEdit,
-      magicTexboxLabelExpr: isExpr,
+      magicTexboxLabelExpr: isExpr || isInsideModal,
     }"
     >{{ element.name
     }}<span
       *ngIf="element.name && element.name.length > 0"
       class="magicTexboxLabel"
-      [ngClass]="{ magicTexboxLabelExpr: isExpr }"
+      [ngClass]="{ magicTexboxLabelExpr: isExpr || isInsideModal }"
       >:</span
     ></label
   >
@@ -20,9 +20,9 @@
       disabled: !element.canEdit,
       shortHeight: smallTextbox,
       error: error,
-      textBoxExpr: isExpr,
-      textBox: !isExpr,
-      exprColor: isExpr,
+      textBoxExpr: isExpr || isInsideModal,
+      textBox: !isExpr && !isInsideModal,
+      exprColor: isExpr  || isInsideModal,
     }"
     class="small"
     appearance="outline"

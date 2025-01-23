@@ -96,10 +96,18 @@ export class DateTimePickerComponent implements ControlValueAccessor {
       //valrep switch from time to date
       dateIntermediate = new Date().setHours(0, 0, 0, 0);
     } else {
-      if (typeof this.element.fValue === 'string') {
+      if (
+        (typeof this.element.fValue === 'string' &&
+          isNaN(parseInt(this.element.fValue))) ||
+        (this.element.fValue.includes('/') && this.element.fValue.includes(':'))
+      ) {
         this.dateTimeInput = formatStrDateandTime(this.element.fValue);
       } else {
         dateIntermediate = this.epochToUtc(this.element.fValue);
+        console.log(
+          'Calling ngOnInit when date is not string ',
+          dateIntermediate
+        );
         this.dateTimeInput = this.utcToLocal(structuredClone(dateIntermediate));
       }
 
@@ -229,7 +237,7 @@ export class DateTimePickerComponent implements ControlValueAccessor {
       }
 
       this.formattedDateTime = structuredClone(
-        this.formatDateTime(this.dateTimeInput),
+        this.formatDateTime(this.dateTimeInput)
       );
     } else {
       this.formattedDateTime = '';
@@ -324,7 +332,7 @@ export class DateTimePickerComponent implements ControlValueAccessor {
     };
 
     let formattedDate = new Intl.DateTimeFormat('en-GB', options).format(
-      validDate,
+      validDate
     );
 
     // Replace comma with hyphen (leave AM/PM as uppercase)
@@ -341,7 +349,7 @@ export class DateTimePickerComponent implements ControlValueAccessor {
       minutes: string;
       seconds: string;
       meridian: string;
-    },
+    }
   ): Date | null {
     if (!dateObj) {
       console.log('Invalid date object');
@@ -370,7 +378,7 @@ export class DateTimePickerComponent implements ControlValueAccessor {
       day,
       hours24,
       parseInt(minutes, 10),
-      parseInt(seconds, 10),
+      parseInt(seconds, 10)
     );
 
     return updatedDate;
