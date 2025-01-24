@@ -43,6 +43,7 @@
         *ngIf="buttonId == '0' && componentType == 'components'"
       >
         <app-magic-dropdown
+          [isInsideModal]="true"
           (selectEmitter)="onOptionSelected($event, 'formHeader')"
           [element]="formHeaderContentField"
         ></app-magic-dropdown>
@@ -52,14 +53,20 @@
         class="inputItem"
         *ngIf="buttonId == '0' && componentType == 'components'"
       >
-        <app-magic-dropdown [element]="formFetchSource"></app-magic-dropdown>
+        <app-magic-dropdown
+          [isInsideModal]="true"
+          [element]="formFetchSource"
+        ></app-magic-dropdown>
       </div>
 
       <div
         class="inputItem"
         *ngIf="buttonId == '0' && componentType == 'components'"
       >
-        <app-magic-checkbox [element]="formPartialEdit"></app-magic-checkbox>
+        <app-magic-checkbox
+          [isInsideModal]="true"
+          [element]="formPartialEdit"
+        ></app-magic-checkbox>
       </div>
     </div>
 

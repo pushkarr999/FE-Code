@@ -305,7 +305,7 @@ export class MagicExpressionBuilderComponent implements OnInit {
       this.expressionBuilderArray.expression.length > 0
     ) {
       this.expressionBuilderArray.expression.push({
-        field: '_id',
+        field: '',
         operator: 'gte',
         value: '',
         valRepresentation: 11,
@@ -319,8 +319,8 @@ export class MagicExpressionBuilderComponent implements OnInit {
         expression: [
           this.expressionBuilderArray,
           {
-            field: '_id',
-            operator: 'eq',
+            field: '',
+            operator: '',
             value: '',
             valRepresentation: 11,
           },
@@ -329,8 +329,8 @@ export class MagicExpressionBuilderComponent implements OnInit {
       this.expressionBuilderArray = expression;
     } else {
       this.expressionBuilderArray = {
-        field: '_id',
-        operator: 'eq',
+        field: '',
+        operator: '',
         value: '',
         valRepresentation: 11,
       };

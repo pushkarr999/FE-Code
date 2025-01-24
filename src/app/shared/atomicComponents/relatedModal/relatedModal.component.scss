@@ -8,8 +8,10 @@
     width: 100%;
     max-width: 20rem;
     // justify-content: space-between;
-    background-color: #282b2e;
+    background-color: #eaf1f8;
     height: 2.5rem;
+    box-shadow: 0px 0px 4px 0px rgba(0, 0, 0, 0.2509803922);
+    z-index: 1;
     // border-bottom: 1px solid var(--Colors-Outlines-divider, #eaf1f8);
   }
 
@@ -28,7 +30,6 @@
     background-color: #00000040;
   }
   .popupBody {
-    //select
     .displayModel {
       margin-top: 3.75rem;
     }
@@ -38,7 +39,7 @@
       display: flex;
       flex-direction: column;
       align-items: center;
-      background: #535456;
+      background: #ffffff;
       margin-top: 10rem;
       // margin-left: 50px;
       flex-direction: column;
@@ -47,10 +48,10 @@
       width: 13.75rem;
       height: 2rem;
       margin-bottom: 1.5rem;
-      color: #ffffff;
-      background-color: #4c4d50;
+      color: var(--primary-color);
+      background-color: #ffffff;
       border-radius: 0.25rem;
-      border: 1px solid #63666a;
+      border: 1px solid var(--primary-color);
       font-family: Poppins;
       font-size: 0.75rem;
       font-weight: 400;
@@ -61,6 +62,9 @@
       width: 12.5rem;
       height: 1.5rem;
       margin: 1.5rem 0 0 1.5rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
     }
     .inputItem {
       display: flex;
@@ -79,16 +83,15 @@
     }
     input[type="text"],
     select {
-      color: #ffffff;
+      color: var(--text-body-2-color);
       width: 100%; /* Full width of container */
-      border: 1px solid #63666a;
       border-radius: 0.25rem;
       margin-bottom: 1.5rem;
       // height: 1.5rem
       font-size: 12;
       padding-top: 0.125rem;
       padding-bottom: 0.125rem;
-      background-color: var(--Neutral-3, #4c4d50);
+      background-color: #ffffff;
       width: 12.5rem;
       height: 1.5rem;
     }
@@ -103,7 +106,7 @@
     overflow-y: overlay;
     display: flex;
     flex-direction: column;
-    background: #373a3d;
+    background: #ffffff;
     width: 20rem;
     height: 28.75rem;
 
@@ -115,24 +118,21 @@
       display: flex !important;
       width: 19.25rem !important;
       height: 2.5rem !important;
-      border-bottom: 1px solid #6b7076;
+      border-bottom: 1px solid var(--textbox-background-hover-color);
     }
-    // .popupLabels.editing {
-    //   background-color:#39393B;
-    // }
 
     .popupLabels {
-      // background-color: #535456;
-      background: none;
+      background-color: transparent;
       display: flex;
       width: 16rem !important;
       height: 2.5rem;
       border: none;
       border: none;
+      cursor: pointer;
       display: flex;
       align-items: center;
       width: 100%;
-      border-bottom: 1px solid #6b7076;
+      border-bottom: 1px solid var(--textbox-background-hover-color);
       cursor: pointer;
     }
 
@@ -172,24 +172,27 @@
   }
 
   .footerContainer {
-    background: #282b2e;
+    background: #ffffff;
+    padding-top: 0.25rem;
     padding: 0.75rem;
     display: flex;
     align-items: center;
     height: 1rem;
     justify-content: flex-end;
     font-family: poppins;
+    box-shadow: 0px 0px 4px 0px rgba(0, 0, 0, 0.2509803922);
   }
 }
 
 .labelText {
   width: 19.25rem;
   padding-left: 1rem;
-  color: #e3e6e8;
+  color: var(--text-body-2-color);
   font-size: 0.75rem;
   font-family: Poppins;
   font-weight: 400;
   line-height: 130%;
+  cursor: pointer;
 }
 
 .headerCross {
@@ -199,7 +202,11 @@
   margin-right: 0.25rem;
   cursor: pointer;
   justify-content: flex-end;
-  stroke: #e3e6e8;
+  stroke: #354669;
+}
+
+.inputContainer:active {
+  border: 2px solid var(--textbox-border-active-color); /* Solid border */
 }
 
 .inputContainer {
@@ -209,9 +216,9 @@
   padding-left: 0.5rem;
   display: flex;
   align-items: center;
-  border: 1px solid var(--Neutral-4, #63666a); /* Solid border */
+  border: 1px solid var(--textbox-border-color); /* Solid border */
   border-radius: 0.25rem;
-  background-color: var(--Neutral-3, #4c4d50);
+  background-color: #ffffff;
 }
 
 .searchBorder {
@@ -219,8 +226,8 @@
   position: fixed;
   width: 19.25rem;
   height: 3.75rem;
-  border-bottom: 1px solid #6b7076;
-  background: #373a3d;
+  border-bottom: 1px solid var(--textbox-background-hover-color);
+  background: #ffffff;
 }
 
 .searchIcon {
@@ -248,14 +255,16 @@
 }
 
 .popup-title {
+  font-family: "Poppins";
   font-size: 0.75rem;
-  color: #e3e6e8;
+  font-weight: 600;
+  color: #354669;
   text-align: center;
-  font-family: Poppins;
-  font-weight: 500;
   line-height: 130%;
   overflow: hidden;
   // flex-grow: 1;
+  width: auto;
+  cursor: default;
 }
 
 .save {
@@ -344,7 +353,11 @@
 }
 
 .labelContainer:hover {
-  background-color: #434345;
+  background-color: var(--textbox-background-hover-color);
+}
+
+.labelContainer:active {
+  background-color: var(--button-click-color);
 }
 
 .emptyState {
@@ -365,9 +378,9 @@
     top: 50%;
     right: 44.5%;
     border-radius: 50%;
-    background:
-      radial-gradient(farthest-side, #30d5c8 94%, #0000) top/8px 8px no-repeat,
-      conic-gradient(#0000 30%, #30d5c8);
+    background: radial-gradient(farthest-side, var(--primary-color) 94%, #0000)
+        top/8px 8px no-repeat,
+      conic-gradient(#0000 30%, var(--primary-color));
     -webkit-mask: radial-gradient(
       farthest-side,
       #0000 calc(100% - 5px),

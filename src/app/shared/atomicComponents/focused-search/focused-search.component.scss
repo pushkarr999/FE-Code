@@ -38,7 +38,7 @@
 }
 
 .filterIcon {
-  height: 16px;
+  height: 18px;
   width: 16px;
   margin-left: 10px;
   margin-top: 12px;
@@ -241,4 +241,8 @@
   background-color: white !important;
   border: 1px solid #adb5bd;
   border-radius: 25px;
+}
+
+.filterIconDisable {
+  cursor: not-allowed !important;
 }

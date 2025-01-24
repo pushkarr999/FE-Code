@@ -25,7 +25,7 @@ export class MagicTextareaComponent implements OnInit, OnDestroy {
   constructor(
     public dialogRef: MatDialogRef<PopupComponent>,
     private dialog: MatDialog,
-    private commonService: CommonService,
+    private commonService: CommonService
   ) {}
   @Input() element!: FieldInterface;
   @Input() selectedElement!: any;
@@ -49,10 +49,24 @@ export class MagicTextareaComponent implements OnInit, OnDestroy {
   openValOptions(valOptions: any) {
     let action = 'edit';
 
+    //if it is a boolean type and valOptions are empty then insert manually
+    if (this.selectedElement.valueType == 0 && valOptions.length == 0) {
+      valOptions = [
+        { key: true, label: 'True' },
+        { key: false, label: 'False' },
+      ];
+    }
+
     this.dialog.open(ValOptionsComponent, {
-      height: '41.32rem',
+      height: '41.3rem',
       width: '20rem',
-      data: { action, valOptions, title: this.selectedElement.name },
+
+      data: {
+        action,
+        valOptions,
+        valueType: this.selectedElement.valueType,
+        title: this.selectedElement.name,
+      },
     });
   }
   ngOnDestroy(): void {
@@ -75,14 +89,15 @@ export class MagicTextareaComponent implements OnInit, OnDestroy {
       this.valueOptionsFValue = this.element.fValue.map(
         (
           fV: { key: string | number | boolean; label: string },
-          index: number,
-        ) => (index != 0 ? ' ' + fV.label : fV.label),
+          index: number
+        ) => (index != 0 ? ' ' + fV.label : fV.label)
       );
     }
 
     if (changes['selectedElement']) {
       this.clonedSelectedElement = structuredClone(this.selectedElement);
     }
+    this.valOptions = structuredClone(this.selectedElement.valueOptions || []);
   }
 
   ngOnInit(): void {
@@ -296,7 +311,7 @@ export class MagicTextareaComponent implements OnInit, OnDestroy {
           return match.trim();
         }
         return insideQuotes ? match : '';
-      },
+      }
     );
     return result;
   }
@@ -352,13 +367,23 @@ export class MagicTextareaComponent implements OnInit, OnDestroy {
             this.element.valRepresentation ===
             REV_VAL_REPRESENTATION['VALUE_OPTION']
           ) {
-            this.selectedElement.valueOptions = newCode;
-            this.element.fValue = newCode;
+            const updatedArray = newCode.map(
+              (item: { label: any; key: any }) => {
+                return {
+                  label: item.label,
+                  key: item.key,
+                };
+              }
+            );
+
+            // this.selectedElement.valueOptions = newCode;
+            this.element.fValue = updatedArray;
+            this.valOptions = updatedArray;
             this.valueOptionsFValue = newCode.map(
               (
                 fV: { key: string | number | boolean; label: string },
-                index: number,
-              ) => (index != 0 ? ' ' + fV.label : fV.label),
+                index: number
+              ) => (index != 0 ? ' ' + fV.label : fV.label)
             );
           } else {
             this.selectedElement.valueOptions = newCode;
@@ -382,14 +407,14 @@ export class MagicTextareaComponent implements OnInit, OnDestroy {
               [`${this.element.key}`]: {},
             };
             this.selectedElement[`${this.element.key}`] = JSON.stringify(
-              structuredClone(newCode),
+              structuredClone(newCode)
             );
             // newCode=JSON.parse(newCode);
 
             //  newCode = JSON.parse(newCode);
             this.commonService.setDatainMagicNavbar(
               `${this.element.key}`,
-              newCode,
+              newCode
             );
             this.newDataSubscription && this.newDataSubscription.unsubscribe();
             // console.log(

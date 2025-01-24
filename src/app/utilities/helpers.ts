@@ -83,6 +83,9 @@ export const makeGridsterPolicy = (
     });
 
     if (fieldViewIndex != -1 && fieldIndex != -1) {
+      if (fieldViews[fieldViewIndex].view?.['fieldviews_id']) {
+        delete fieldViews[fieldViewIndex].view?.['fieldviews_id'];
+      }
       policy[element] = {
         ...policy[element],
         ...fieldViews[fieldViewIndex].view,
@@ -1822,6 +1825,7 @@ export function jsonToInfix(json: any) {
         } else if (period === 'AM' && hr == 12) {
           hr = 0;
         }
+        console.log('Time to sec hr', hr, ' min ', min, ' sec ', sec);
         return hr * 3600 + min * 60 + sec;
       } else {
         return value;

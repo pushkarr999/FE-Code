@@ -7,9 +7,9 @@
     top: 50%;
     right: 44.5%;
     border-radius: 50%;
-    background:
-      radial-gradient(farthest-side, #30d5c8 94%, #0000) top/8px 8px no-repeat,
-      conic-gradient(#0000 30%, #30d5c8);
+    background: radial-gradient(farthest-side, var(--primary-color) 94%, #0000)
+        top/8px 8px no-repeat,
+      conic-gradient(#0000 30%, var(--primary-color));
     -webkit-mask: radial-gradient(
       farthest-side,
       #0000 calc(100% - 5px),
@@ -42,8 +42,10 @@
     width: 100%;
     max-width: 20rem;
     // justify-content: space-between;
-    background-color: #282b2e;
+    background-color: #eaf1f8;
     height: 2.5rem;
+    box-shadow: 0px 0px 4px 0px rgba(0, 0, 0, 0.2509803922);
+    z-index: 1;
     // border-bottom: 1px solid var(--Colors-Outlines-divider, #eaf1f8);
   }
 
@@ -72,7 +74,7 @@
       display: flex;
       flex-direction: column;
       align-items: center;
-      background: var(--magic-toolbar-background-color);
+      background: #ffffff;
       margin-top: 10rem;
       flex-direction: column;
     }
@@ -80,10 +82,10 @@
       width: 13.75rem;
       height: 2rem;
       margin-bottom: 1.5rem;
-      color: #ffffff;
-      background-color: #4c4d50;
+      color: var(--primary-color);
+      background-color: #ffffff;
       border-radius: 0.25rem;
-      border: 1px solid #63666a;
+      border: 1px solid var(--primary-color);
       font-family: Poppins;
       font-size: 0.75rem;
       font-weight: 400;
@@ -91,21 +93,21 @@
       cursor: pointer;
     }
     .modelButton:hover {
-      // background-color: red;
-      border: 1px solid var(--magic-selected-color, #30d5c8);
+      background-color: var(--button-hover-color);
     }
     .modelButton:focus-visible {
       // background-color: red;
       outline: none;
     }
     .modelButton:disabled {
-      background-color: #303133;
-      color: #7d8082;
+      background-color: #ffffff;
+      color: var(--primary-color);
+      opacity: 50%;
       cursor: not-allowed;
       border: none;
     }
     .modelButton:active:not(:disabled) {
-      background-color: #181a1c;
+      background-color: var(--button-click-color);
     }
     //add
     .addModel {
@@ -133,16 +135,15 @@
     }
     input[type="text"],
     select {
-      color: #ffffff;
+      color: var(--text-body-2-color);
       width: 100%; /* Full width of container */
-      border: 1px solid #63666a;
       border-radius: 0.25rem;
       margin-bottom: 1.5rem;
       // height: 1.5rem
       font-size: 12;
       padding-top: 0.125rem;
       padding-bottom: 0.125rem;
-      background-color: var(--Neutral-3, #4c4d50);
+      background-color: #ffffff;
       width: 12.5rem;
       height: 1.5rem;
     }
@@ -158,16 +159,16 @@
     overflow-y: overlay;
     display: flex;
     flex-direction: column;
-    background: #373a3d;
+    background: #ffffff;
     width: 20rem;
     height: 36.25rem;
     // padding-bottom: 1.25rem;
 
     .popupLabels.editing {
-      background-color: #27292b !important;
+      background-color: #e9ecef !important;
     }
     .popupLabels:hover {
-      background: #2f3134;
+      background: var(--textbox-background-hover-color);
     }
     .popupLabels {
       background-color: transparent;
@@ -180,7 +181,7 @@
       display: flex;
       align-items: center;
       width: 100%;
-      border-bottom: 1px solid #6b7076;
+      border-bottom: 1px solid var(--textbox-background-hover-color);
     }
   }
 
@@ -209,7 +210,7 @@
   }
 
   .footerContainer {
-    background: #282b2e;
+    background: #ffffff;
     padding-top: 0.25rem;
     padding: 0.75rem;
     display: flex;
@@ -217,18 +218,19 @@
     height: 1rem;
     justify-content: flex-end;
     font-family: poppins;
+    box-shadow: 0px 0px 4px 0px rgba(0, 0, 0, 0.2509803922);
   }
 }
 
 .labelText {
   width: 19.25rem;
   padding-left: 1rem;
-  color: #e3e6e8;
+  color: var(--text-body-2-color);
   font-size: 0.75rem;
   font-family: Poppins;
   font-weight: 400;
   line-height: 130%;
-  cursor: default;
+  cursor: pointer;
 }
 
 .headerCross {
@@ -236,7 +238,11 @@
   height: 1.25rem;
   margin-right: 0.25rem;
   cursor: pointer;
-  stroke: #e3e6e8;
+  stroke: #354669;
+}
+
+.inputContainer:active {
+  border: 2px solid var(--textbox-border-active-color); /* Solid border */
 }
 
 .inputContainer {
@@ -246,9 +252,9 @@
   padding-left: 0.5rem;
   display: flex;
   align-items: center;
-  border: 1px solid var(--Neutral-4, #63666a); /* Solid border */
+  border: 1px solid var(--textbox-border-color); /* Solid border */
   border-radius: 0.25rem;
-  background-color: var(--Neutral-3, #4c4d50);
+  background-color: #ffffff;
 }
 
 .searchBorder {
@@ -256,8 +262,8 @@
   position: fixed;
   width: 19.25rem;
   height: 3.75rem;
-  border-bottom: 1px solid #6b7076;
-  background: #373a3d;
+  border-bottom: 1px solid var(--textbox-background-hover-color);
+  background: #ffffff;
 }
 
 .searchIcon {
@@ -285,8 +291,10 @@
 }
 
 .popup-title {
+  font-family: "Poppins";
   font-size: 0.75rem;
-  color: #e3e6e8;
+  font-weight: 600;
+  color: #354669;
   text-align: center;
   // flex-grow: 1;
   width: auto;

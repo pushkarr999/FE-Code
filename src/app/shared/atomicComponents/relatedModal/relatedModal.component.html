@@ -71,7 +71,7 @@
           }"
           [ngStyle]="
             oneLabel._id == currentSelectedElement
-              ? { 'background-color': '#434345' }
+              ? { 'background-color': 'var(--button-click-color)' }
               : {}
           "
         >
@@ -173,11 +173,11 @@
           fIcon: 'magicSave',
           canEdit: true,
           theme: {
-            color: '#30D5C8',
-            'background-color': 'transparent',
-            '--magic-button-hover-color': '#3D3D3D',
-            '--magic-button-click-color': '#181A1C',
-            '--magic-button-disabled-color': '#636363',
+            color: '#326ee9',
+              'background-color': 'transparent',
+              '--magic-button-hover-color': '#F8F9FA',
+              '--magic-button-click-color': '#E9ECEF',
+              '--magic-button-disabled-color': '#E9ECEF',
           },
         }"
       ></app-magic-button>

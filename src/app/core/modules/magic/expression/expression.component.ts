@@ -69,6 +69,7 @@ export class ExpressionComponent implements OnInit {
         label: 'State',
       },
     ],
+    placeHolder: 'Select Field',
   };
   operatorElement: any = {
     name: 'Operator',
@@ -120,6 +121,7 @@ export class ExpressionComponent implements OnInit {
         types: [6, 7, 8],
       },
     ],
+    placeHolder: 'Select Operator',
   };
   valueElement: any = {
     name: 'Value',
@@ -128,6 +130,7 @@ export class ExpressionComponent implements OnInit {
     '1240': {
       visibility: 1,
     },
+    placeholder: 'Enter Value',
   };
   relationalValueElement = {
     name: 'Value',
@@ -137,6 +140,7 @@ export class ExpressionComponent implements OnInit {
     '1240': {
       visibility: 1,
     },
+    placeHolder: 'Select Value',
   };
   booleanElement: any = {
     name: 'Value',
@@ -155,6 +159,7 @@ export class ExpressionComponent implements OnInit {
         label: 'No',
       },
     ],
+    placeHolder: 'Select Value',
   };
   REV_TYPE_ENUM = REV_TYPE_ENUM;
   REV_VAL_REPRESENTATION = REV_VAL_REPRESENTATION;
@@ -274,6 +279,11 @@ export class ExpressionComponent implements OnInit {
       fType = field.fType;
     }
     if ((field as any).expr_operator) delete (field as any).expr_operator;
+    if (item && item.valRepresentation != undefined) {
+      field.valRepresentation = item.valRepresentation;
+      field['1240'] = {};
+      field['1240'].valRepresentation = item.valRepresentation;
+    }
     if (field.key === 'exprfields' && this.fieldSource)
       (field as any)['relation.expr'] = this.fieldSource;
     if (fType !== undefined && field.valueOptions) {
@@ -372,10 +382,10 @@ export class ExpressionComponent implements OnInit {
                       .map((v: any) => v.key)
                       .every((v: any) => item.value.find((ep: any) => ep === v))
                   ) {
-                    if ((field as any)['relation.queryKey']._id === '_id') {
+                    if ((field as any)['relation.queryKey'].key === '_id') {
                       valueOption = getValueOptions.apiValue.map((aV: any) => ({
                         ...aV,
-                        key: aV._id,
+                        key: aV.key,
                         label: aV.name,
                       }));
                     } else {
@@ -385,10 +395,10 @@ export class ExpressionComponent implements OnInit {
                       }));
                     }
                   } else if (item.value === getValueOptions.apiValue[0].key) {
-                    if ((field as any)['relation.queryKey']._id === '_id') {
+                    if ((field as any)['relation.queryKey'].key === '_id') {
                       valueOption = getValueOptions.apiValue.map((aV: any) => ({
                         ...aV,
-                        key: aV._id,
+                        key: aV.key,
                         label: aV.name,
                       }));
                     } else {
@@ -585,8 +595,8 @@ export class ExpressionComponent implements OnInit {
     item = structuredClone(item);
     // if(item.expr_operator != undefined) delete item.expr_operator
     let init_item = {
-      field: '_id',
-      operator: 'eq',
+      field: '',
+      operator: '',
       value: '',
       valRepresentation: 11,
     };
@@ -655,8 +665,8 @@ export class ExpressionComponent implements OnInit {
   addChildExpression(index: number, item: any) {
     let operator = 'or';
     let init_item = {
-      field: '_id',
-      operator: 'eq',
+      field: '',
+      operator: '',
       value: '',
       valRepresentation: 11,
     };

@@ -126,3 +126,22 @@
   font-family: inherit;
   color: inherit;
 }
+
+.height-unset {
+  height: unset !important;
+}
+
+.label-color-expr {
+  color: #6c757d !important;
+  font-weight: 500;
+}
+
+.form-field-height-unset {
+  ::ng-deep .mat-mdc-text-field-wrapper {
+    .mat-mdc-form-field-flex {
+      .mat-mdc-form-field-infix {
+        @extend .height-unset;
+      }
+    }
+  }
+}

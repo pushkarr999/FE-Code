@@ -1,4 +1,7 @@
-<div class="timeContainer" [customStyle]="element">
+<div
+  class="timeContainer {{ expression ? 'height-unset' : '' }}"
+  [customStyle]="element"
+>
   <div
     class="labelAndIcon"
     [ngStyle]="{ cursor: magicModeEnabled ? 'pointer' : '' }"
@@ -14,7 +17,7 @@
   >
     <label
       [ngStyle]="{ cursor: magicModeEnabled ? 'pointer' : '' }"
-      class="timeLabel"
+      class="timeLabel {{ expression ? 'label-color-expr' : '' }}"
       *ngIf="
         element[1240].valRepresentation == 17 &&
         ((element[1240] &&
@@ -84,7 +87,7 @@
     "
     [(ngModel)]="element.fValue"
     ngDefaultControl
-    class="timePicker"
+    class="timePicker {{ expression ? 'form-field-height-unset' : '' }}"
     appearance="outline"
     [disabled]="magicModeEnabled || !element.canEdit"
     [ngClass]="{ component: element[1240].valRepresentation == 17 }"

@@ -37,6 +37,7 @@ export class TimepickerComponent implements ControlValueAccessor {
     // this.calcTime();
     this.ngOnInit();
   }
+  @Input() expression = false;
   @ViewChild('labelContent') labelContent!: ElementRef;
   tooltipText: any = '';
 
@@ -113,17 +114,25 @@ export class TimepickerComponent implements ControlValueAccessor {
         this.element.fValue.getMinutes() * 60 +
         this.element.fValue.getSeconds();
     } else if (typeof this.element.fValue === 'string') {
-      this.element.fValue = formatStrDateandTime(this.element.fValue);
-      this.element.fValue =
-        this.element.fValue.getHours() * 3600 +
-        this.element.fValue.getMinutes() * 60 +
-        this.element.fValue.getSeconds();
+      if (
+        !isNaN(parseInt(this.element.fValue)) &&
+        !this.element.fValue.includes(':')
+      ) {
+        console.log('Value is string but need int');
+        this.element.fValue = parseInt(this.element.fValue);
+        this.timeInput = this.element.fValue;
+      } else {
+        this.element.fValue = formatStrDateandTime(this.element.fValue);
+        this.element.fValue =
+          this.element.fValue.getHours() * 3600 +
+          this.element.fValue.getMinutes() * 60 +
+          this.element.fValue.getSeconds();
+      }
     }
 
     //! CHECK
     if (this.element[1240].valRepresentation == 17)
       this.timeInput = this.element.fValue;
-
     this.calcTime();
 
     //CHECK
@@ -137,13 +146,11 @@ export class TimepickerComponent implements ControlValueAccessor {
   }
 
   ngOnChanges(changes: SimpleChanges) {
-    console.log('Input element changed');
-
     if (!!changes['tableInput']) {
       this.element.fValue = structuredClone(this.tableInput);
     }
 
-    if (changes['element']) {
+    if (changes['element'] && !this.expression) {
       // Handle the change as needed
       if (
         this.element.fValue instanceof Date &&
@@ -265,6 +272,16 @@ export class TimepickerComponent implements ControlValueAccessor {
           break;
       }
     }
+    console.log(
+      'Time picker component.ts hours ',
+      this.hours,
+      ' minutes ',
+      this.minutes,
+      ' sec ',
+      this.secs,
+      ' meridian ',
+      this.meridian
+    );
     let timeinSeconds =
       parseInt(this.hours) * 3600 +
       parseInt(this.minutes) * 60 +

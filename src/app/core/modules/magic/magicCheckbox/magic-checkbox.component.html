@@ -40,7 +40,11 @@
       *ngFor="let child of element.valueOptions; let index = index"
       style="display: flex"
     >
-      <div class="checkbox-container">
+      <div
+        [ngClass]="
+          isInsideModal ? 'checkbox-containerExpr' : 'checkbox-container'
+        "
+      >
         <input
           [disabled]="!child.canEdit"
           [ngStyle]="{ cursor: child.canEdit ? 'pointer' : 'not-allowed' }"
@@ -66,7 +70,10 @@
           cursor: child.canEdit ? 'pointer' : 'not-allowed !important',
         }"
         class="checkboxLabel"
-        [ngClass]="child.canEdit == false ? 'disabledCheck' : ''"
+        [ngClass]="{
+          disabledCheck: child.canEdit == false && !isInsideModal,
+          disabledCheckExpr: child.canEdit == false && isInsideModal
+        }"
       >
         {{ child.label }}
       </label>
@@ -74,20 +81,28 @@
   </div>
 </div>
 
-<div class="checkbox-container" *ngIf="element.valueOptions == undefined">
+<div
+  [ngClass]="isInsideModal ? 'checkbox-containerExpr' : 'checkbox-container'"
+  *ngIf="element.valueOptions == undefined"
+>
   <input
     [disabled]="!element.canEdit"
     class="checkboxInput"
     [(ngModel)]="element.fValue"
     type="checkbox"
-    [ngClass]="element.canEdit == false ? 'disabledCheck' : ''"
+    [ngClass]="{
+      disabledCheck: element.canEdit == false && !isInsideModal,
+      disabledCheckExpr: element.canEdit == false && isInsideModal
+    }"
     [id]="element.key"
     (change)="toggleCheckbox($event, element.key)"
   />
   <label
     [for]="element.key"
-    class="checkboxLabel"
-    [ngClass]="!element.canEdit ? 'disabled' : ''"
+    [ngClass]="[
+      !element.canEdit ? 'disabled' : '',
+      isInsideModal ? 'checkboxLabelExpr' : 'checkboxLabel'
+    ]"
     >{{ element.name }}</label
   >
 </div>

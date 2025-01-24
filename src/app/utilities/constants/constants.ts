@@ -510,7 +510,6 @@ export const FIELDVIEW_PROPERTIES = [
   'readSource',
   'partialEdit',
   'fIcon',
-  'fieldviews_id',
 ];
 export const ELEMENT_TYPES: EnumInterface = {
   0: 'TABLE',

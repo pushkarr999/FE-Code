@@ -285,6 +285,24 @@
         padding-left: 0.75rem;
         padding-right: 0px;
       }
+
+      input[type="text"]:disabled {
+        border: 1px solid var(--textbox-border-disabled-color);
+        color: #6c757d;
+        background-color: #ffffff;
+      }
+
+      input[type="text"]:hover {
+        border: 1px solid var(--textbox-border-hover-color);
+        color: #6c757d;
+        background-color: var(--textbox-background-hover-color);
+      }
+
+      input[type="text"]:active {
+        border: 1px solid var(--textbox-border-active-color);
+        color: #6c757d;
+        background-color: var(--textbox-background-hover-color);
+      }
     }
 
     // display: flex;
@@ -328,6 +346,9 @@
     background-color: #eaf1f8 !important;
     justify-content: space-between;
     font-family: poppins;
+    box-shadow: 0px 0px 4px 0px rgba(0, 0, 0, 0.2509803922);
+    z-index: 1;
+    position: relative;
   }
   .footerContainer {
     background: #282b2e;
@@ -348,7 +369,7 @@
     height: 1rem;
     justify-content: flex-end;
     font-family: poppins;
-    border-top: 1px solid #eaf1f8;
+    box-shadow: 0px 0px 4px 0px rgba(0, 0, 0, 0.2509803922);
   }
 }
 
@@ -369,7 +390,7 @@
 .ucLabelText {
   width: 19.25rem;
   padding-left: 0.75rem;
-  color: #6c757d;
+  color: var(--text-body-2-color);
   font-size: 0.75rem;
   font-family: Poppins;
   font-weight: 400;
@@ -438,8 +459,9 @@
 }
 .uc-popup-title {
   font-size: 0.75rem;
-  color: #6c757d;
+  color: var(--text-body-1-color);
   text-align: start;
+  font-weight: 600;
   flex-grow: 1;
   padding-left: 8px;
   cursor: default;
@@ -473,10 +495,8 @@
   height: 2.5rem;
   justify-items: center;
   align-items: center;
-  box-shadow:
-    0 5px 5px -3px rgba(0, 0, 0, 0.2),
-    0 8px 10px 1px rgba(0, 0, 0, 0.14),
-    0 3px 14px 2px rgba(0, 0, 0, 0.12);
+  box-shadow: 0 5px 5px -3px rgba(0, 0, 0, 0.2),
+    0 8px 10px 1px rgba(0, 0, 0, 0.14), 0 3px 14px 2px rgba(0, 0, 0, 0.12);
 }
 
 .cdk-drag-animating {
@@ -516,10 +536,8 @@
   height: 2.5rem;
   justify-items: center;
   align-items: center;
-  box-shadow:
-    0 5px 5px -3px rgba(0, 0, 0, 0.2),
-    0 8px 10px 1px rgba(0, 0, 0, 0.14),
-    0 3px 14px 2px rgba(0, 0, 0, 0.12);
+  box-shadow: 0 5px 5px -3px rgba(0, 0, 0, 0.2),
+    0 8px 10px 1px rgba(0, 0, 0, 0.14), 0 3px 14px 2px rgba(0, 0, 0, 0.12);
 }
 
 /* Normal Mode Drag Preview */
@@ -532,10 +550,8 @@
   height: 2.5rem;
   justify-items: center;
   align-items: center;
-  box-shadow:
-    0 5px 5px -3px rgba(0, 0, 0, 0.2),
-    0 8px 10px 1px rgba(0, 0, 0, 0.14),
-    0 3px 14px 2px rgba(0, 0, 0, 0.12);
+  box-shadow: 0 5px 5px -3px rgba(0, 0, 0, 0.2),
+    0 8px 10px 1px rgba(0, 0, 0, 0.14), 0 3px 14px 2px rgba(0, 0, 0, 0.12);
 }
 
 .dragPreviewLabel {
@@ -560,10 +576,6 @@
 
 .disabled {
   cursor: not-allowed;
-  background-color: var(
-    --magic-auth-textbox-disable-background-color,
-    #3c3c3e
-  ) !important;
 }
 
 .labelKeyContainer {

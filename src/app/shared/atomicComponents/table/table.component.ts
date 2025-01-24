@@ -674,6 +674,8 @@ export class TableComponent implements OnChanges, AfterViewInit {
       }
     });
 
+    console.log('THIS IS THE CHANGED DATA', changedData);
+
     if (changedData.length > 0) {
       const userCredentials = this.commonService.getUserCredentials();
       const fieldViewData = {
@@ -1274,6 +1276,8 @@ export class TableComponent implements OnChanges, AfterViewInit {
       .getWidgetDeleted()
       .subscribe((element: any) => {
         let widgets: GridItemHTMLElement[] = this.grid.getGridItems();
+
+        console.log('THIS IS THE DELETED WIDGET', element);
 
         widgets.forEach((widget: any) => {
           if (widget.gridstackNode.id == element.fieldviews_id) {
@@ -2029,6 +2033,8 @@ export class TableComponent implements OnChanges, AfterViewInit {
       };
     }
     this.commonService.setMagicModeLoaderListener(true);
+    console.log('DELETE THIS DATA', data);
+
     this.backendService.delete(data).subscribe(
       (result) => {
         let removedFieldViewId = false;

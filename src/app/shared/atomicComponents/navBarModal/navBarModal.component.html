@@ -42,6 +42,7 @@
         <input type="text" [(ngModel)]="inputLabel" (ngModelChange)="transformLabel()" placeholder="Enter Label" /> -->
 
         <app-magic-textbox
+          [isInsideModal]="true"
           (disabled)="(true)"
           (input)="valueChanged($event, 'label')"
           [element]="labelField"
@@ -49,6 +50,7 @@
       </div>
       <div class="inputItem" style="pointer-events: auto">
         <app-magic-textbox
+          [isInsideModal]="true"
           (input)="valueChanged($event, 'key')"
           [element]="keyField"
         ></app-magic-textbox>
@@ -63,6 +65,7 @@
         </select>
       -->
         <app-magic-dropdown
+          [isInsideModal]="true"
           (selectEmitter)="onOptionSelected($event, 'type')"
           [element]="collectionTypeField"
         ></app-magic-dropdown>
@@ -78,6 +81,7 @@
           <option class="modelLabel" value="timeSeries">Time Series</option>
         </select> -->
         <app-magic-dropdown
+          [isInsideModal]="true"
           [element]="dataBaseField"
           (selectEmitter)="onOptionSelected($event, 'database')"
         ></app-magic-dropdown>
@@ -90,6 +94,7 @@
           </select> -->
 
         <app-magic-dropdown
+          [isInsideModal]="true"
           [element]="foreignKeyField"
           (selectEmitter)="onOptionSelected($event, 'foreignKey')"
         ></app-magic-dropdown>
@@ -135,11 +140,11 @@
             canEdit: true,
             disabled: false,
             theme: {
-              color: '#30D5C8',
+              color: '#326ee9',
               'background-color': 'transparent',
-              '--magic-button-hover-color': '#3D3D3D',
-              '--magic-button-click-color': '#181A1C',
-              '--magic-button-disabled-color': '#636363',
+              '--magic-button-hover-color': '#F8F9FA',
+              '--magic-button-click-color': '#E9ECEF',
+              '--magic-button-disabled-color': '#E9ECEF',
             },
           }"
         ></app-magic-button>
@@ -152,11 +157,11 @@
             canEdit: true,
             disabled: false,
             theme: {
-              color: '#30D5C8',
+              color: '#326ee9',
               'background-color': 'transparent',
-              '--magic-button-hover-color': '#3D3D3D',
-              '--magic-button-click-color': '#181A1C',
-              '--magic-button-disabled-color': '#636363',
+              '--magic-button-hover-color': '#F8F9FA',
+              '--magic-button-click-color': '#E9ECEF',
+              '--magic-button-disabled-color': '#E9ECEF',
             },
           }"
         ></app-magic-button>

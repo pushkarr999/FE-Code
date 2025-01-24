@@ -440,6 +440,7 @@ export class DetailViewComponent implements OnInit, OnDestroy {
           this.resourceId != 'addResource' &&
           this.resourceId != 'addRecord'
         ) {
+          // !this.collection.includes('workflows')
           //only call if viewMap was blank
           this.getViewMap();
         }
@@ -494,6 +495,7 @@ export class DetailViewComponent implements OnInit, OnDestroy {
     this.getTriggerGetViewMapSubscription = this.commonService
       .getTriggerGetViewMap()
       .subscribe((data: any) => {
+        console.log('Data in getTriggerGetViewMap ', data);
         if (data.length > 0) {
           this.viewMapTypes = data;
           let currentDataArray: any = [];
@@ -511,7 +513,8 @@ export class DetailViewComponent implements OnInit, OnDestroy {
             const developerMode = this.commonService.getDeveloperMode();
             const viewMapModeEnabled = this.commonService.getViewMapMode();
             if (this.resourceId == undefined && !viewMapModeEnabled) {
-              this.getViewMap(data[0]._id, true);
+              if (!this.collection.includes('workflows'))
+                this.getViewMap(data[0]._id, true);
               if (data[1] !== undefined) {
                 this.getViewMap(data[1]._id, false);
               }
@@ -1543,12 +1546,23 @@ export class DetailViewComponent implements OnInit, OnDestroy {
       source: this.collectionId,
       viewType: 2,
     };
-
+    console.log(
+      'Data for getViewMaps resourceId ',
+      this.resourceId,
+      ' type ',
+      type
+    );
     if (
       getViewMapFromToggle == undefined ||
       (this.collection == 'workflows' && this.resourceId != 'addRecord')
-    )
-      data['resourceId'] = this.resourceId;
+    ) {
+      if (this.collection == 'workflows' && this.resourceId != 'addRecord') {
+        data['resourceId'] =
+          this.resourceId != undefined ? this.resourceId : type;
+      } else {
+        data['resourceId'] = this.resourceId;
+      }
+    }
 
     if (
       type != undefined &&

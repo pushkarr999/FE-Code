@@ -1,4 +1,18 @@
-<div class="magicDropdownContainer">
+<div
+  [ngClass]="{
+  'magicDropdownContainer':
+    element.key != 'exprfields' &&
+    element.key != 'exproperator' &&
+    element.key !== 'exprvalue' && !isInsideModal,
+    
+      'magicDropdownContainerExpr':
+        element.key === 'exprfields' ||
+        element.key === 'exproperator' ||
+        element.key === 'exprvalue' || isInsideModal,
+    
+    
+}"
+>
   <label
     class="magicDropdownLabel"
     *ngIf="element.name && element.name.length > 0"
@@ -7,12 +21,19 @@
       'expression-title-color':
         element.key === 'exprfields' ||
         element.key === 'exproperator' ||
-        element.key === 'exprvalue',
+        element.key === 'exprvalue' || isInsideModal,
     }"
     >{{ element.name
     }}<span
       class="magicDropdownLabel"
       *ngIf="element.name && element.name.length > 0"
+      [ngClass]="{
+        'disabled-label': !element.canEdit,
+        'expression-title-color':
+          element.key === 'exprfields' ||
+          element.key === 'exproperator' ||
+          element.key === 'exprvalue' || isInsideModal,
+      }"
       >:</span
     ></label
   >
@@ -25,7 +46,7 @@
       dropDownInputFieldExpr:
         element.key === 'exprvalue' ||
         element.key === 'exproperator' ||
-        element.key === 'exprfields',
+        element.key === 'exprfields' || isInsideModal,
     }"
   >
     <div class="dropdown">
@@ -80,7 +101,8 @@
                 [ngClass]="[
                   element.key === 'exprvalue' ||
                   element.key === 'exproperator' ||
-                  element.key === 'exprfields'
+                  element.key === 'exprfields' ||
+                  isInsideModal
                     ? 'matOptionExpr'
                     : 'matOption'
                 ]"
@@ -93,7 +115,8 @@
                 [ngClass]="[
                   element.key === 'exprvalue' ||
                   element.key === 'exproperator' ||
-                  element.key === 'exprfields'
+                  element.key === 'exprfields' ||
+                  isInsideModal
                     ? 'matOptionExpr'
                     : 'matOption'
                 ]"
@@ -119,11 +142,11 @@
                 matOptionExpr:
                   element.key === 'exprvalue' ||
                   element.key === 'exproperator' ||
-                  element.key === 'exprfields',
+                  element.key === 'exprfields' || isInsideModal,
                 matOption:
                   element.key !== 'exprvalue' &&
                   element.key !== 'exproperator' &&
-                  element.key !== 'exprfields',
+                  element.key !== 'exprfields' && !isInsideModal,
               }"
               style="height: 224px !important"
               disabled
@@ -134,7 +157,7 @@
                   loaderExpr:
                     element.key === 'exprvalue' ||
                     element.key === 'exproperator' ||
-                    element.key === 'exprfields',
+                    element.key === 'exprfields' || isInsideModal,
                 }"
               ></div>
             </mat-option>
@@ -152,7 +175,8 @@
               [ngClass]="[
                 element.key === 'exprvalue' ||
                 element.key === 'exproperator' ||
-                element.key === 'exprfields'
+                element.key === 'exprfields' ||
+                isInsideModal
                   ? 'matOptionExpr'
                   : 'matOption'
               ]"
@@ -173,7 +197,7 @@
             dropdownIconExpr:
               element.key === 'exprfields' ||
               element.key === 'exproperator' ||
-              element.key === 'exprvalue',
+              element.key === 'exprvalue' || isInsideModal,
           }"
           [svgIcon]="'down'"
         ></mat-icon>
@@ -231,7 +255,8 @@
                 [ngClass]="[
                   element.key === 'exprvalue' ||
                   element.key === 'exproperator' ||
-                  element.key === 'exprfields'
+                  element.key === 'exprfields' ||
+                  isInsideModal
                     ? 'matOptionExpr'
                     : 'matOption'
                 ]"
@@ -243,7 +268,8 @@
                 [ngClass]="[
                   element.key === 'exprvalue' ||
                   element.key === 'exproperator' ||
-                  element.key === 'exprfields'
+                  element.key === 'exprfields' ||
+                  isInsideModal
                     ? 'matOptionExpr'
                     : 'matOption'
                 ]"
@@ -270,11 +296,11 @@
                 matOptionExpr:
                   element.key === 'exprvalue' ||
                   element.key === 'exproperator' ||
-                  element.key === 'exprfields',
+                  element.key === 'exprfields' || isInsideModal,
                 matOption:
                   element.key !== 'exprvalue' &&
                   element.key !== 'exproperator' &&
-                  element.key !== 'exprfields',
+                  element.key !== 'exprfields' && !isInsideModal,
               }"
               style="height: 224px !important"
               disabled
@@ -285,7 +311,7 @@
                   loaderExpr:
                     element.key === 'exprvalue' ||
                     element.key === 'exproperator' ||
-                    element.key === 'exprfields',
+                    element.key === 'exprfields' || isInsideModal,
                 }"
               ></div>
             </mat-option>
@@ -303,7 +329,8 @@
               [ngClass]="[
                 element.key === 'exprvalue' ||
                 element.key === 'exproperator' ||
-                element.key === 'exprfields'
+                element.key === 'exprfields' ||
+                isInsideModal
                   ? 'matOptionExpr'
                   : 'matOption'
               ]"
@@ -324,7 +351,7 @@
             dropdownIconExpr:
               element.key === 'exprfields' ||
               element.key === 'exproperator' ||
-              element.key === 'exprvalue',
+              element.key === 'exprvalue' || isInsideModal,
           }"
           [svgIcon]="'down'"
         ></mat-icon>

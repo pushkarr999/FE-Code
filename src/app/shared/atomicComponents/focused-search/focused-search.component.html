@@ -116,8 +116,14 @@
 
   <div class="filterButtonDiv">
     <mat-icon
-      [svgIcon]="'removeUC'"
-      class="filterIcon"
+      [svgIcon]="
+        fValue || chips.length != 0
+          ? 'focus_search_cross'
+          : 'focus_search_disable_cross'
+      "
+      class="filterIcon {{
+        !fValue && chips.length === 0 ? 'filterIconDisable' : ''
+      }}"
       (click)="clearChips($event)"
     ></mat-icon>
   </div>

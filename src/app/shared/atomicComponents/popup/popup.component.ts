@@ -29,7 +29,7 @@ export class PopupComponent implements OnInit, AfterViewInit {
     @Inject(MAT_DIALOG_DATA) public elementData: any,
     public dialogRef: MatDialogRef<PopupComponent>,
     private commonService: CommonService,
-    private backendService: BackendService,
+    private backendService: BackendService
   ) {}
   noOfColumns: number = 30;
   fixedRowHeight: number = 16;
@@ -128,7 +128,7 @@ export class PopupComponent implements OnInit, AfterViewInit {
       cols: 20,
     },
     theme: {
-      color: '#6c757d !important',
+      color: '#354669 !important',
       'font-weight': '600',
       cursor: 'default',
     },

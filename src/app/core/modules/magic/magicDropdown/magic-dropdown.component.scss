@@ -101,7 +101,7 @@
     //   --mdc-outlined-text-field-disabled-outline-color: var(
     //   --textbox-border-disabled-color
     // );
-    // background-color: var(--magic-textbox-background-color);
+    background-color: var(--magic-textbox-background-color);
   }
 
   ::ng-deep
@@ -126,7 +126,41 @@
   ::ng-deep .mat-mdc-select-min-line,
   .mat-mdc-select-placeholder,
   .mat-mdc-select-value {
-    color: inherit !important;
+    font-family: Poppins;
+    font-size: 12px;
+    font-weight: 400;
+    line-height: 130%;
+    color: var(--text-body-2-color) !important;
+    top: -2px;
+    position: relative;
+  }
+
+  .disabled {
+    ::ng-deep .mat-mdc-select-min-line,
+    .mat-mdc-select-placeholder,
+    .mat-mdc-select-value {
+      font-family: Poppins;
+      font-size: 12px;
+      font-weight: 400;
+      line-height: 130%;
+      color: #adb5bd !important;
+      top: -2px;
+      position: relative;
+    }
+  }
+
+  ::ng-deep .mdc-text-field--focused {
+    background-color: transparent !important;
+  }
+
+  ::ng-deep .mat-mdc-select-placeholder {
+    font-family: Poppins;
+    font-size: 12px;
+    font-weight: 400;
+    line-height: 130%;
+    color: #adb5bd !important;
+    top: -2px;
+    position: relative;
   }
 
   ::ng-deep .mdc-text-field--focused {
@@ -148,7 +182,17 @@
     --mdc-outlined-text-field-disabled-outline-color: var(
       --textbox-border-disabled-color
     );
+    background-color: transparent;
     // background-color: var(--magic-textbox-background-color);
+  }
+  ::ng-deep
+    .mat-mdc-text-field-wrapper.mdc-text-field--outlined
+    .mat-mdc-form-field-infix {
+    padding: 0 !important;
+  }
+
+  ::ng-deep .mdc-notched-outline {
+    height: 100% !important;
   }
 }
 
@@ -286,6 +330,38 @@
     border-radius: 12px;
   }
 }
+
+.magicDropdownContainerExpr {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+
+  ::ng-deep
+    .mat-mdc-text-field-wrapper:not(.mdc-text-field--outlined)
+    .mat-mdc-form-field-infix {
+    padding-top: 0 !important;
+    padding-bottom: 0 !important;
+  }
+
+  ::ng-deep .mat-mdc-form-field-infix {
+    min-height: 1rem;
+  }
+
+  ::ng-deep .mat-mdc-form-field-subscript-wrapper {
+    display: none;
+  }
+
+  .disabled {
+    cursor: not-allowed;
+  }
+
+  .disabled {
+    ::ng-deep .mat-mdc-text-field-wrapper {
+      background-color: transparent !important;
+    }
+  }
+}
+
 .magicDropdownContainer {
   display: flex;
   flex-direction: column;
@@ -457,8 +533,8 @@
   left: calc(58% - var(--loader-size));
 
   border-radius: 50%;
-  background:
-    radial-gradient(farthest-side, #30d5c8 94%, #0000) top/8px 8px no-repeat,
+  background: radial-gradient(farthest-side, #30d5c8 94%, #0000) top/8px 8px
+      no-repeat,
     conic-gradient(#0000 30%, #30d5c8);
   -webkit-mask: radial-gradient(farthest-side, #0000 calc(100% - 8px), #000 0);
   mask: radial-gradient(farthest-side, #0000 calc(100% - 8px), #000 0);
@@ -466,8 +542,8 @@
 }
 
 .loaderExpr {
-  background:
-    radial-gradient(farthest-side, #326ee9 94%, #0000) top/8px 8px no-repeat,
+  background: radial-gradient(farthest-side, #326ee9 94%, #0000) top/8px 8px
+      no-repeat,
     conic-gradient(#0000 30%, #326ee9) !important;
 }
 

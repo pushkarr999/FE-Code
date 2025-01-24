@@ -175,6 +175,7 @@
           )
         "
         (valueChange)="changeValue($event, item, 'value')"
+        [expression]="true"
         *ngIf="
           item.expression == undefined &&
           item.valRepresentation == REV_VAL_REPRESENTATION['TIME_PICKER']
@@ -405,6 +406,7 @@ isMagicMode ? 'childExpressionAdd' :  -->
             expression
           )
         "
+        [expression]="true"
         (valueChange)="changeValue($event, expression, 'value')"
         *ngIf="
           expression.valRepresentation == REV_VAL_REPRESENTATION['TIME_PICKER']

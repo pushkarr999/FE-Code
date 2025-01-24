@@ -10,6 +10,7 @@ import FieldInterface from 'src/app/utilities/interfaces/field.interface';
 export class MagicCheckboxComponent implements OnInit {
   @Input() element!: FieldInterface;
   @Input() selectedElement!: FieldInterface;
+  @Input() isInsideModal: boolean = false;
   @Output() emitClick: EventEmitter<boolean> = new EventEmitter<boolean>();
   VISIBILITY_ENUM = VISIBILITY_ENUM;
   toggleCheckbox(event: any, key: string | undefined): void {
