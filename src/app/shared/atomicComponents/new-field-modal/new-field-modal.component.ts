@@ -57,7 +57,7 @@ export class NewFieldModalComponent implements OnInit, AfterViewInit {
     // private commonService: CommonService,
     private snackBar: MatSnackBar,
     // private backendService: BackendService,
-    @Inject(MAT_DIALOG_DATA) public data: any,
+    @Inject(MAT_DIALOG_DATA) public data: any
   ) {
     // private activatedRoute: ActivatedRoute,
   }
@@ -123,6 +123,22 @@ export class NewFieldModalComponent implements OnInit, AfterViewInit {
     fValue: '',
     placeHolder: 'Choose a Data Type',
   };
+  askTypeField: FieldInterface = {
+    name: 'Table Type',
+    canEdit: true,
+    fValue: '',
+    placeHolder: 'Choose Table Type',
+    valueOptions: [
+      {
+        key: 8,
+        label: 'M2M Table',
+      },
+      {
+        key: 23,
+        label: 'Data Table',
+      },
+    ],
+  };
   selectValueOptions: any = [
     {
       key: '0',
@@ -173,6 +189,7 @@ export class NewFieldModalComponent implements OnInit, AfterViewInit {
   };
 
   buttonId: string = '';
+  askType: boolean = false;
   componentType: string = '';
   saveOrNext: boolean = false;
   keyFieldChanged: boolean = false;
@@ -180,6 +197,7 @@ export class NewFieldModalComponent implements OnInit, AfterViewInit {
 
   ngOnInit(): void {
     this.buttonId = this.data?.id;
+    this.askType = this.data.askType;
     this.componentType = this.data?.componentType;
 
     if (
@@ -204,7 +222,7 @@ export class NewFieldModalComponent implements OnInit, AfterViewInit {
     console.log(
       'elementData.buttonId',
       this.data?.item?.data?.[0].fType,
-      structuredClone(this.data),
+      structuredClone(this.data)
     );
     if (
       this.data &&
@@ -270,7 +288,11 @@ export class NewFieldModalComponent implements OnInit, AfterViewInit {
     ) {
       this.data.item.data[0]['name'] = this.labelField.fValue;
       this.data.item.data[0]['key'] = this.keyField.fValue.replace(/\s/g, '');
-
+      if (this.askType) {
+        console.log('askType ', this.askTypeField);
+        this.data.item.data[0]['fType'] = this.askTypeField.fValue;
+      }
+      console.log('$data ', this.data);
       if (
         (this.buttonId === '5' || this.buttonId === '16') &&
         this.componentType != 'components'
@@ -281,7 +303,7 @@ export class NewFieldModalComponent implements OnInit, AfterViewInit {
         ) {
           this.data.item.data[0]['valueType'] = parseInt(
             this.dataTypeField.fValue,
-            10,
+            10
           );
 
           this.dialogRef.close(this.data);
@@ -289,7 +311,7 @@ export class NewFieldModalComponent implements OnInit, AfterViewInit {
         } else {
           this.snackBar.openFromComponent(
             ToasterComponent,
-            showAPIStatus([], 'Invalid Data Type', 'mail'),
+            showAPIStatus([], 'Invalid Data Type', 'mail')
           );
           return;
         }
@@ -304,7 +326,7 @@ export class NewFieldModalComponent implements OnInit, AfterViewInit {
           if (Object.keys(fValue).length == 0) {
             this.snackBar.openFromComponent(
               ToasterComponent,
-              showAPIStatus([], 'Please select header content', 'mail'),
+              showAPIStatus([], 'Please select header content', 'mail')
             );
             return;
           }
@@ -317,7 +339,7 @@ export class NewFieldModalComponent implements OnInit, AfterViewInit {
             if (this.formFetchSource.fValue == undefined) {
               this.snackBar.openFromComponent(
                 ToasterComponent,
-                showAPIStatus([], 'Please select fetch source', 'mail'),
+                showAPIStatus([], 'Please select fetch source', 'mail')
               );
               return;
             } else {
@@ -331,7 +353,7 @@ export class NewFieldModalComponent implements OnInit, AfterViewInit {
     } else {
       this.snackBar.openFromComponent(
         ToasterComponent,
-        showAPIStatus([], 'Invalid Label or Key', 'mail'),
+        showAPIStatus([], 'Invalid Label or Key', 'mail')
       );
     }
   }
@@ -344,7 +366,7 @@ export class NewFieldModalComponent implements OnInit, AfterViewInit {
   throwError(message: string) {
     this.snackBar.openFromComponent(
       ToasterComponent,
-      showAPIStatus([], message),
+      showAPIStatus([], message)
     );
   }
 

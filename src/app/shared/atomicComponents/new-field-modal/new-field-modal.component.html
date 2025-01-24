@@ -37,6 +37,12 @@
           [element]="dataTypeField"
         ></app-magic-dropdown>
       </div>
+      <div class="inputItem" *ngIf="askType">
+        <app-magic-dropdown
+          (selectEmitter)="onOptionSelected($event, 'type')"
+          [element]="askTypeField"
+        ></app-magic-dropdown>
+      </div>
 
       <div
         class="inputItem"

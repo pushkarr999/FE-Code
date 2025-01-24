@@ -2718,6 +2718,7 @@ export class DetailViewComponent implements OnInit, OnDestroy {
         // let unflattenObj = unflattenObject(formValues[key]);
         // updateFields = deepMerge(unflattenObj, updateFields);
         // console.log('Add resource has been called', unflattenObj);
+
         const foundField = matchingFields.find((item: any) => item[key]);
         if (foundField) {
           let policyItem = foundField[key];
@@ -2960,6 +2961,7 @@ export class DetailViewComponent implements OnInit, OnDestroy {
     let errorMsg = SUCCESS;
     if (!this.isMagicModeEnabled) {
       // item = structuredClone(item);
+      console.log('differingValue ', structuredClone(differingValue));
 
       const diffKeys = Object.keys(differingValue);
       for (let key of diffKeys) {

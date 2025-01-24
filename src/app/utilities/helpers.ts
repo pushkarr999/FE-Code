@@ -3068,7 +3068,7 @@ export function fieldValidationAccordingToValueType(
   };
   const isNumeric = (str: string) => {
     // Regular expression to check if the string contains only digits
-    const regex = /^\d+$/;
+    const regex = /^-?\d+$/;
     return regex.test(str);
   };
 
@@ -3089,7 +3089,7 @@ export function fieldValidationAccordingToValueType(
       inputValue != null &&
       inputValue.length > 0
     ) {
-      console.log('in validation of integer', inputValue.includes('.'));
+      console.log('in validation of integer', inputValue);
       if (
         policyItem.fType == REV_TYPE_ENUM['DATETIME'] ||
         policyItem.fType == REV_TYPE_ENUM['DATE'] ||

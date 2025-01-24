@@ -404,28 +404,13 @@ export class TableCardComponent {
     };
     if (this.element.fType == 23) {
       console.log('$influxTable');
-      data = {
-        orgs_id: '00000001',
-        users_id: '00000000',
-        roles_id: '00000001',
-        fields: {
-          listTable: {
-            check: 1,
-            id: 1,
-            temp1: 1,
-            hum1: 1,
-            time: 1,
-            sort: 'time sort -1',
-            limit: 'listTable limit 10',
-            skip: 'listTable skip 0',
-            query: 'id eq 00000020',
-          },
-          query: '',
-        },
-        fieldViews: [],
-        collection: 'energyparameters',
-        showHidden: false,
-      };
+      const tableKey = this.tableKeys[0].key;
+      if (newFieldFormat[tableKey].query)
+        newFieldFormat[tableKey].query += ' and id eq ' + this.resourceId;
+      else newFieldFormat[tableKey].query = 'id eq ' + this.resourceId;
+      newFieldFormat[tableKey].limit = `${tableKey} limit ${
+        (this.element as any)['1240'].limit
+      }`;
     }
 
     console.log('This is the data API CALL', data);
@@ -598,6 +583,9 @@ export class TableCardComponent {
             break;
           case 'saveM2M':
             this.saveM2M(element);
+            break;
+          case 'refreshDataTable':
+            this.callReadApi();
             break;
         }
       }
