@@ -2551,6 +2551,7 @@ export function parseTypeSelectionAndM2MField(
             return data;
           }
         default:
+          console.log("In the default case",  element,value[element.key as string] != undefined, table)
           return value[element.key as string] != undefined
             ? value[element.key as string]
             : table
