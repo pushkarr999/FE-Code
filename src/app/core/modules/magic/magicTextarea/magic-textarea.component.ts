@@ -25,7 +25,7 @@ export class MagicTextareaComponent implements OnInit, OnDestroy {
   constructor(
     public dialogRef: MatDialogRef<PopupComponent>,
     private dialog: MatDialog,
-    private commonService: CommonService
+    private commonService: CommonService,
   ) {}
   @Input() element!: FieldInterface;
   @Input() selectedElement!: any;
@@ -60,7 +60,6 @@ export class MagicTextareaComponent implements OnInit, OnDestroy {
     this.dialog.open(ValOptionsComponent, {
       height: '41.3rem',
       width: '20rem',
-
       data: {
         action,
         valOptions,
@@ -89,8 +88,8 @@ export class MagicTextareaComponent implements OnInit, OnDestroy {
       this.valueOptionsFValue = this.element.fValue.map(
         (
           fV: { key: string | number | boolean; label: string },
-          index: number
-        ) => (index != 0 ? ' ' + fV.label : fV.label)
+          index: number,
+        ) => (index != 0 ? ' ' + fV.label : fV.label),
       );
     }
 
@@ -185,7 +184,7 @@ export class MagicTextareaComponent implements OnInit, OnDestroy {
             expr: '',
           },
         },
-        valRepresentation: 28,
+        valRepresentation: REV_VAL_REPRESENTATION["CODE_EDITOR"],
         fIcon: 'devices',
         name: 'Devices',
         cta: {
@@ -311,7 +310,7 @@ export class MagicTextareaComponent implements OnInit, OnDestroy {
           return match.trim();
         }
         return insideQuotes ? match : '';
-      }
+      },
     );
     return result;
   }
@@ -373,7 +372,7 @@ export class MagicTextareaComponent implements OnInit, OnDestroy {
                   label: item.label,
                   key: item.key,
                 };
-              }
+              },
             );
 
             // this.selectedElement.valueOptions = newCode;
@@ -382,14 +381,15 @@ export class MagicTextareaComponent implements OnInit, OnDestroy {
             this.valueOptionsFValue = newCode.map(
               (
                 fV: { key: string | number | boolean; label: string },
-                index: number
-              ) => (index != 0 ? ' ' + fV.label : fV.label)
+                index: number,
+              ) => (index != 0 ? ' ' + fV.label : fV.label),
             );
-          } else {
+          }else {
             this.selectedElement.valueOptions = newCode;
             this.element.fValue = newCode;
           }
         } else {
+          console.log("In else of newDataSubscriptions ", structuredClone(newCode), " typeof ", typeof newCode)
           // if (
           //   newCode != undefined && (newCode.includes('\n') ||
           //   newCode.includes(' '))
@@ -399,6 +399,7 @@ export class MagicTextareaComponent implements OnInit, OnDestroy {
           //   newCode = this.removeSpacesOutsideQuotes(newCode);
           // }
           if (newCode != undefined) {
+            
             this.element.fValue = JSON.stringify(structuredClone(newCode));
             // newCode=this.cssStringToJson(newCode)
 
@@ -407,14 +408,14 @@ export class MagicTextareaComponent implements OnInit, OnDestroy {
               [`${this.element.key}`]: {},
             };
             this.selectedElement[`${this.element.key}`] = JSON.stringify(
-              structuredClone(newCode)
+              structuredClone(newCode),
             );
             // newCode=JSON.parse(newCode);
 
             //  newCode = JSON.parse(newCode);
             this.commonService.setDatainMagicNavbar(
               `${this.element.key}`,
-              newCode
+              newCode,
             );
             this.newDataSubscription && this.newDataSubscription.unsubscribe();
             // console.log(
@@ -431,44 +432,90 @@ export class MagicTextareaComponent implements OnInit, OnDestroy {
     } else if (this.isSelection && this.activeTab == 3) {
       this.openValOptions(this.valOptions);
     } else {
-      if (this.element.fValue == undefined) {
-        this.element.fValue = '{}';
-      }
-
-      let theme = structuredClone(this.element.fValue);
-      if (!(typeof theme == 'string')) {
-        // theme = JSON.stringify(theme);
-      }
-
-      this.dialog.open(PopupComponent, {
-        height: '55rem', // 55rem
-        width: '35rem', // 35rem
-        data: {
-          buttonLabel: 'Save',
-          title: `${this.selectedElement.name} Theme`,
-          buttonIcon: 'magicSave',
-          key: this.element.name,
-          theme: theme,
-          aceType: 'scss',
-          // theme: this.element.fValue,
-          elementType: 6,
-          buttonStyle: {
-            '--button-background-color': '#282B2E',
-            '--button-hover-color': '#3D3D3D',
-            '--button-click-color': '#181A1C',
-            '--button-disabled-color': '#636363',
-            'border-radius': '4px !important',
-            height: '2rem !important',
-            width: '5rem !important',
-            color: '#30D5C8',
-            position: 'absolute',
-            right: '1.5rem',
+      // if(this.element && this.element.key && /(500|900|1240).theme/.test(this.element.key)){
+        if (this.element.fValue == undefined) {
+          this.element.fValue = '{}';
+        }
+  
+        let theme = structuredClone(this.element.fValue);
+        if (!(typeof theme == 'string')) {
+          // theme = JSON.stringify(theme);
+        }
+  
+        if(this.element && this.element.key) this.codeModalPolicy['00000123'].key = this.element.key
+        
+        this.dialog.open(PopupComponent, {
+          height: '55rem', // 55rem
+          width: '35rem', // 35rem
+          data: {
+            buttonLabel: 'Save',
+            title: `${this.selectedElement.name} Theme`,
+            buttonIcon: 'primarySave',
+            key: this.element.name,
+            theme: theme,
+            aceType: 'scss',
+            valRepresentation: REV_VAL_REPRESENTATION["CSS_EDITOR"],
+            // theme: this.element.fValue,
+            elementType: 6,
+            buttonStyle: {
+              color: 'var(--primary-color)',
+        '--button-background-color': '#ffffff',
+        '--button-hover-color': '#DEE2E6',
+        '--button-click-color': '#CED4DA',
+        '--button-disabled-color': '#636363',
+              'border-radius': '4px !important',
+              height: '2rem !important',
+              width: '5rem !important',
+  
+              position: 'absolute',
+              right: '1.5rem',
+            },
+            modalPolicy: this.codeModalPolicy,
+            selectedElement: this.selectedElement,
+            // toBeUpdated: this.selectedElement['1240.theme'],
           },
-          modalPolicy: this.codeModalPolicy,
-          selectedElement: this.selectedElement,
-          // toBeUpdated: this.selectedElement['1240.theme'],
-        },
-      });
+        });        
+      // }else{
+      //   if (this.element.fValue == undefined) {
+      //     this.element.fValue = '{}';
+      //   }
+  
+      //   let theme = structuredClone(this.element.fValue);
+      //   if (!(typeof theme == 'string')) {
+      //     // theme = JSON.stringify(theme);
+      //   }
+  
+      //   this.dialog.open(PopupComponent, {
+      //     height: '55rem', // 55rem
+      //     width: '35rem', // 35rem
+      //     data: {
+      //       buttonLabel: 'Save',
+      //       title: `${this.selectedElement.name} Theme`,
+      //       buttonIcon: 'primarySave',
+      //       key: this.element.name,
+      //       theme: theme,
+      //       aceType: 'scss',
+      //       // theme: this.element.fValue,
+      //       elementType: 6,
+      //       buttonStyle: {
+      //         color: 'var(--primary-color)',
+      //   '--button-background-color': '#ffffff',
+      //   '--button-hover-color': '#DEE2E6',
+      //   '--button-click-color': '#CED4DA',
+      //   '--button-disabled-color': '#636363',
+      //         'border-radius': '4px !important',
+      //         height: '2rem !important',
+      //         width: '5rem !important',
+  
+      //         position: 'absolute',
+      //         right: '1.5rem',
+      //       },
+      //       modalPolicy: this.codeModalPolicy,
+      //       selectedElement: this.selectedElement,
+      //       // toBeUpdated: this.selectedElement['1240.theme'],
+      //     },
+      //   });
+      // }
     }
   }
 }

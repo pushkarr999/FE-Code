@@ -1,0 +1,32 @@
+<div
+  class="outerClass"
+  [matMenuTriggerFor]="menuIcon"
+  (click)="callCta(element)"
+  #menuIconTrigger="matMenuTrigger"
+>
+  <span class="innerText">{{ userName }}</span>
+</div>
+<mat-menu
+  #menuIcon="matMenu"
+  (close)="closeMenu()"
+  style="height: 200px"
+  [xPosition]="'after'"
+>
+  <!-- changes have occurred -->
+
+  <!-- (eventEmitter)="closeMenu()" -->
+  <!-- <div>abc</div>
+<div>gef</div> -->
+  <!-- {{element !== undefined && element.childs != undefined && isMenuOpen}} -->
+
+  <app-ui-builder
+    [bgColor]="'white'"
+    [resourceId]="resourceId"
+    [canvasId]="canvasId"
+    *ngIf="element !== undefined && element.childs != undefined && isMenuOpen"
+    class="heightClass"
+    (click)="closeMenu()"
+    [gridsterPolicy]="element.childs"
+    [ngStyle]="{ height: menuRowHeight * 16 + 'px' }"
+  ></app-ui-builder>
+</mat-menu>

@@ -36,12 +36,12 @@
           <div class="magicHeader">
             <div class="magicHeaderDiv">
               <mat-icon class="iconHeader" [svgIcon]="'magicHeader'"></mat-icon>
-              <mat-icon
+              <!-- <mat-icon
                 class="developerModeToggle"
                 (click)="toggleDeveloperMode()"
                 [ngClass]="developerModeEnabled ? 'developerModeEnabled' : ''"
                 [svgIcon]="'devloperMode'"
-              ></mat-icon>
+              ></mat-icon> -->
             </div>
             <app-magic-toggle
               *ngIf="developerModeEnabled"

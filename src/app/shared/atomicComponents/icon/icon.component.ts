@@ -17,6 +17,7 @@ export class IconComponent {
   @Input() magicModeEnabled: boolean = false;
   @Input() parentPolicy!: any;
   @Input() isWidgetRenderer = false;
+  @Input() gridKey:string = '';
 
   @ViewChild('menuIcon') menuIcon!: MatMenu;
   isMenuOpen: boolean = false;

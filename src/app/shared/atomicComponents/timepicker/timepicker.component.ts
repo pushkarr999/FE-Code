@@ -272,16 +272,6 @@ export class TimepickerComponent implements ControlValueAccessor {
           break;
       }
     }
-    console.log(
-      'Time picker component.ts hours ',
-      this.hours,
-      ' minutes ',
-      this.minutes,
-      ' sec ',
-      this.secs,
-      ' meridian ',
-      this.meridian
-    );
     let timeinSeconds =
       parseInt(this.hours) * 3600 +
       parseInt(this.minutes) * 60 +

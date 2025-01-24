@@ -214,6 +214,7 @@
                 <app-magic-textbox
                   (input)="labelInputChanged($event, i, oneLabel.id)"
                   [error]="oneLabel.isLabelError"
+                  [isInsideModal]="true"
                   [element]="{
                     key: 'label',
                     name: 'Label',
@@ -239,6 +240,7 @@
                 <app-magic-textbox
                   (input)="keyInputChanged($event, i, oneLabel.id)"
                   [error]="oneLabel.isKeyError"
+                  [isInsideModal]="true"
                   [element]="{
                     key: 'key',
                     name: 'Key',
@@ -267,7 +269,7 @@
                     '--magic-button-hover-color': '#0000001F',
                     '--magic-button-click-color': '#0000003D',
                     '--magic-button-disabled-color': '#636363',
-                    stroke: '#E3E6E8',
+                    stroke: '#354669',
                   },
                 }"
               ></app-magic-button>
@@ -338,7 +340,7 @@
                 '--magic-button-hover-color': '#D5DAE3',
                 '--magic-button-click-color': '#C4CAD6',
                 '--magic-button-disabled-color': '#636363',
-                stroke: '#6C757D',
+                stroke: '#354669',
               },
             }"
           ></app-magic-button>
@@ -380,6 +382,7 @@
                 [element]="labelTextboxElement"
                 [error]="invalidDevLabel"
                 (input)="autoGenerateKeys($event)"
+                [isInsideModal]="true"
                 (enterPress)="enterPressed($event)"
               ></app-magic-textbox>
             </div>
@@ -397,6 +400,7 @@
               <app-magic-textbox
                 [element]="keyTextboxElement"
                 [error]="invalidDevKey"
+                [isInsideModal]="true"
                 [smallTextbox]="true"
                 (enterPress)="enterPressed($event)"
               >
@@ -418,7 +422,7 @@
                   '--magic-button-hover-color': '#0000001F',
                   '--magic-button-click-color': '#0000003D',
                   '--magic-button-disabled-color': '#636363',
-                  stroke: '#E3E6E8',
+                  stroke: '#354669',
                 },
               }"
             ></app-magic-button>

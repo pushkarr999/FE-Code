@@ -670,7 +670,7 @@ export class GraphicalViewComponent implements OnInit, OnDestroy {
         );
         if (this.dashBoardViewMap.view.header[headerKey].key === 'name') {
           this.nameField = this.dashBoardViewMap.view.header[headerKey];
-          if (this.nameField != null) {
+          if (this.nameField != null && !this.isMagicModeEnabled) {
             this.setBreadCrumb(
               { name: this.nameField.fValue },
               'graphical',

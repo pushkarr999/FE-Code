@@ -21,7 +21,10 @@ const backendUrl = environment.backendUrl;
   providedIn: 'root',
 })
 export class BackendService {
-  constructor(private http: HttpClient, private commonService: CommonService) {}
+  constructor(
+    private http: HttpClient,
+    private commonService: CommonService,
+  ) {}
   periodicSignals: any = [];
 
   readResourceType(data: any): Observable<any> {
@@ -108,7 +111,7 @@ export class BackendService {
       {
         headers,
         observe: 'response',
-      }
+      },
     );
   }
 
@@ -216,7 +219,7 @@ export class BackendService {
       {
         headers,
         observe: 'response',
-      }
+      },
     );
   }
 
@@ -237,7 +240,7 @@ export class BackendService {
       {
         headers,
         observe: 'response',
-      }
+      },
     );
   }
 
@@ -319,7 +322,7 @@ export class BackendService {
     const stopSignal$ = new Subject<void>();
     let matchingIndex = -1;
     matchingIndex = this.periodicSignals.findIndex(
-      (item: any) => item.id === data.resourceId
+      (item: any) => item.id === data.resourceId,
     );
     if (matchingIndex != -1) {
       // this.stopPeriodicWidgetDataCall(data.wId);
@@ -351,10 +354,10 @@ export class BackendService {
             console.error('API call failed:', error);
             // Handle error and continue with the next interval
             return of(null); // Fallback value
-          })
-        )
+          }),
+        ),
       ),
-      takeUntil(stopSignal$) // Stop periodic calls when stopSignal$ emits
+      takeUntil(stopSignal$), // Stop periodic calls when stopSignal$ emits
     );
     // return this.readWidget(data).pipe(
     //   catchError((error) => {

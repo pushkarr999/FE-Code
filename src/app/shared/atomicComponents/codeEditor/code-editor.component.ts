@@ -74,11 +74,7 @@ export class CodeEditorComponent implements AfterViewInit {
     this.aceEditor.session.setValue(`${this.inputValue}`); //  '{height:"2rem", width: "2rem",}'
     this.aceEditor.setOptions({ fontFamily: 'monospace' });
     this.aceEditor.setOption('printMargin', false);
-    if (this.magicModeEnabled && !this.inMagicModal) {
-      this.aceEditor.setTheme('ace/theme/twilight');
-    } else if (!this.magicModeEnabled || this.inMagicModal) {
-      this.aceEditor.setTheme('ace/theme/chrome');
-    }
+    this.aceEditor.setTheme('ace/theme/chrome');
 
     this.aceEditor.session.setMode('ace/mode/' + this.type);
 

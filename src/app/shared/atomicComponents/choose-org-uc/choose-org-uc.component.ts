@@ -298,11 +298,15 @@ export class ChooseOrgUcComponent implements OnInit, OnChanges {
           const userId = getTokenResult.body.result._id;
           const roleId = getTokenResult.body.result.orgs[0].roles_id;
           const emailId = getTokenResult.body.result.email;
+          const orgName = getTokenResult.body.result.orgs[0].orgs_name;
+          const userName = getTokenResult.body.result.orgs.name;
           const data = {
             orgId: orgId,
             userId: userId,
             roleId: roleId,
             emailId: emailId,
+            orgName: orgName,
+            userName: userName,
           };
           this.commonService.setUserCredentials(data);
         }

@@ -118,7 +118,7 @@
       display: flex !important;
       width: 19.25rem !important;
       height: 2.5rem !important;
-      border-bottom: 1px solid var(--textbox-background-hover-color);
+      border-bottom: 1px solid #eaf1f8;
     }
 
     .popupLabels {
@@ -132,7 +132,7 @@
       display: flex;
       align-items: center;
       width: 100%;
-      border-bottom: 1px solid var(--textbox-background-hover-color);
+      border-bottom: 1px solid #eaf1f8;
       cursor: pointer;
     }
 
@@ -140,7 +140,7 @@
       display: flex;
       width: 4rem;
       height: 2.5rem;
-      border-left: 1px solid #6b7076;
+      border-left: 1px solid #eaf1f8;
       justify-content: center;
       align-items: center;
       cursor: pointer;
@@ -226,7 +226,7 @@
   position: fixed;
   width: 19.25rem;
   height: 3.75rem;
-  border-bottom: 1px solid var(--textbox-background-hover-color);
+  border-bottom: 1px solid #eaf1f8;
   background: #ffffff;
 }
 
@@ -315,7 +315,7 @@
   width: 12.5rem;
   max-height: 14rem; /* Adjust as needed */
   overflow-y: auto;
-  background-color: #535456;
+  background-color: #ffffff;
   padding: 0.5rem 0.25rem 0.5rem 0.25rem;
   // padding: 0.5rem 1rem 0.5rem 0.25rem;
   z-index: 1000;
@@ -324,22 +324,22 @@
 }
 
 .item:hover {
-  background: #4c4c4c;
+  background: var(--textbox-background-hover-color);
   // color: #30d5c8;
 }
 .item.editing {
-  background: #3d3d3d;
-  color: #30d5c8;
+  background: var(--button-click-color);
+  color: var(--primary-color);
 }
 .item {
   /* background: #3D3D3D; */
-  background-color: #535456;
+  background-color: #ffffff;
   padding: 0.5rem;
   font-size: 0.75rem;
   font-weight: 400;
   line-height: 130%;
   text-align: left;
-  color: #fff;
+  color: var(--text-body-2-color);
   cursor: pointer;
   border-radius: 2px;
 }
@@ -378,8 +378,9 @@
     top: 50%;
     right: 44.5%;
     border-radius: 50%;
-    background: radial-gradient(farthest-side, var(--primary-color) 94%, #0000)
-        top/8px 8px no-repeat,
+    background:
+      radial-gradient(farthest-side, var(--primary-color) 94%, #0000) top/8px
+        8px no-repeat,
       conic-gradient(#0000 30%, var(--primary-color));
     -webkit-mask: radial-gradient(
       farthest-side,

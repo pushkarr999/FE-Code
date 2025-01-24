@@ -119,7 +119,7 @@ export class MagicExpressionBuilderComponent implements OnInit {
       },
     },
     valRepresentation: 2,
-    fIcon: 'magicSave',
+    fIcon: 'primarySave',
     name: 'Save',
     cta: {
       click: {
@@ -188,7 +188,7 @@ export class MagicExpressionBuilderComponent implements OnInit {
     private backendService: BackendService,
     public dialogRef: MatDialogRef<MagicExpressionBuilderComponent>,
     @Inject(MAT_DIALOG_DATA) public elementData: any,
-    private activatedRoute: ActivatedRoute
+    private activatedRoute: ActivatedRoute,
   ) {}
 
   ngOnDestroy() {
@@ -208,7 +208,7 @@ export class MagicExpressionBuilderComponent implements OnInit {
         }
 
         if (params['magic'] != undefined) this.isMagicMode = true;
-      }
+      },
     );
     this.extractFieldsFromExpression();
     this.getExistingFields();
@@ -225,10 +225,10 @@ export class MagicExpressionBuilderComponent implements OnInit {
           this.expressionBuilderArray = parseInfixToJSON(tempExpression);
 
           this.expressionBuilderArray = flattenExpression(
-            this.expressionBuilderArray
+            this.expressionBuilderArray,
           );
           const tempExpressionBuilder = structuredClone(
-            this.expressionBuilderArray
+            this.expressionBuilderArray,
           );
           this.expressionBuilderArray = [];
 
@@ -341,7 +341,7 @@ export class MagicExpressionBuilderComponent implements OnInit {
 
   extractFieldsFromExpression(
     field?: FieldInterface,
-    valueOptions?: Array<any>
+    valueOptions?: Array<any>,
   ) {
     this.expression = this.isMagicMode
       ? this.elementData.element['expr.user']
@@ -350,7 +350,7 @@ export class MagicExpressionBuilderComponent implements OnInit {
     if (this.expression) {
       console.log(
         ' expressionBuilderArray ',
-        structuredClone(this.expressionBuilderArray)
+        structuredClone(this.expressionBuilderArray),
       );
       this.expressionBuilderArray = parseInfixToJSON(this.expression);
     } else {
@@ -429,7 +429,7 @@ export class MagicExpressionBuilderComponent implements OnInit {
       'Extracted fields in array magic-expression ',
       fields,
       ' fieldsAndValue ',
-      fieldsAndValue
+      fieldsAndValue,
     );
   }
 
@@ -538,7 +538,7 @@ export class MagicExpressionBuilderComponent implements OnInit {
           });
           console.log(
             'Relational Field in getExistingFields ',
-            this.relationalFields
+            this.relationalFields,
           );
           if (this.relationalFields.length != 0) {
             //Get Relational Fields data
@@ -562,7 +562,7 @@ export class MagicExpressionBuilderComponent implements OnInit {
       (err: any) => {
         this.isLoading = false;
         console.log('getExistingFields error: ', err);
-      }
+      },
     );
   }
 
@@ -608,7 +608,7 @@ export class MagicExpressionBuilderComponent implements OnInit {
                     lT = { ...lT, label: lT.name, key: lT._id };
                   }
                   return lT;
-                }
+                },
               );
               this.extractFieldsFromExpression(fields, apiValueOptions);
             }
@@ -616,7 +616,7 @@ export class MagicExpressionBuilderComponent implements OnInit {
           (error) => {
             this.isLoading = false;
             console.log('Get relation field error ', error);
-          }
+          },
         );
       }
     }

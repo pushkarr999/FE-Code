@@ -54,7 +54,7 @@
     font-weight: 400;
     line-height: 130%;
     color: #e3e6e8 !important;
-    top: -2px;
+    // top: -2px;
     position: relative;
   }
 
@@ -143,7 +143,7 @@
       font-size: 12px;
       font-weight: 400;
       line-height: 130%;
-      color: #adb5bd !important;
+      color: #63666a !important;
       top: -2px;
       position: relative;
     }
@@ -533,8 +533,8 @@
   left: calc(58% - var(--loader-size));
 
   border-radius: 50%;
-  background: radial-gradient(farthest-side, #30d5c8 94%, #0000) top/8px 8px
-      no-repeat,
+  background:
+    radial-gradient(farthest-side, #30d5c8 94%, #0000) top/8px 8px no-repeat,
     conic-gradient(#0000 30%, #30d5c8);
   -webkit-mask: radial-gradient(farthest-side, #0000 calc(100% - 8px), #000 0);
   mask: radial-gradient(farthest-side, #0000 calc(100% - 8px), #000 0);
@@ -542,8 +542,8 @@
 }
 
 .loaderExpr {
-  background: radial-gradient(farthest-side, #326ee9 94%, #0000) top/8px 8px
-      no-repeat,
+  background:
+    radial-gradient(farthest-side, #326ee9 94%, #0000) top/8px 8px no-repeat,
     conic-gradient(#0000 30%, #326ee9) !important;
 }
 

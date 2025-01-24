@@ -37,6 +37,13 @@
           [isInsideModal]="true"
         ></app-magic-dropdown>
       </div>
+      <div class="inputItem" *ngIf="askType">
+        <app-magic-dropdown
+          (selectEmitter)="onOptionSelected($event, 'type')"
+          [element]="askTypeField"
+          [isInsideModal]="true"
+        ></app-magic-dropdown>
+      </div>
 
       <div
         class="inputItem"
@@ -82,7 +89,7 @@
           (submitEmitter)="action()"
           [element]="{
             name: saveOrNext ? 'Next' : 'Save',
-            fIcon: saveOrNext ? 'next_button' : 'magicSave',
+            fIcon: saveOrNext ? 'next_button' : 'primarySave',
             canEdit: true,
             disabled: false,
             theme: {

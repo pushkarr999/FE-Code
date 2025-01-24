@@ -15,7 +15,7 @@ import {
 } from 'angular-gridster2';
 import { BackendService } from 'src/app/core/commonServices/backend.service';
 import { CommonService } from 'src/app/core/commonServices/common.service';
-import { VAL_REPRESENTATION } from 'src/app/utilities/constants/constants';
+import { VAL_REPRESENTATION, REV_VAL_REPRESENTATION } from 'src/app/utilities/constants/constants';
 import { isNotPresent } from 'src/app/utilities/helpers';
 import FieldInterface from 'src/app/utilities/interfaces/field.interface';
 
@@ -29,7 +29,7 @@ export class PopupComponent implements OnInit, AfterViewInit {
     @Inject(MAT_DIALOG_DATA) public elementData: any,
     public dialogRef: MatDialogRef<PopupComponent>,
     private commonService: CommonService,
-    private backendService: BackendService
+    private backendService: BackendService,
   ) {}
   noOfColumns: number = 30;
   fixedRowHeight: number = 16;
@@ -199,10 +199,10 @@ export class PopupComponent implements OnInit, AfterViewInit {
 
   closePolicy: { [key: string]: any } = {
     theme: {
-      color: '#30D5C8',
-      '--button-background-color': '#282B2E',
-      '--button-hover-color': '#3D3D3D',
-      '--button-click-color': '#181A1C',
+      color: '#6C757D',
+      '--button-background-color': '#EAF1F8',
+      '--button-hover-color': '#DEE2E6',
+      '--button-click-color': '#CED4DA',
       '--button-disabled-color': '#636363',
     },
     // theme: {
@@ -586,9 +586,11 @@ export class PopupComponent implements OnInit, AfterViewInit {
       // save
 
       let newCode = this.bodyPolicy['00000123'].fValue;
-      // newCode = this.cssStringToJson(newCode);
-
-      // newCode = JSON.parse(newCode);
+      if(this.elementData.valRepresentation === REV_VAL_REPRESENTATION["CSS_EDITOR"]){
+        newCode = this.cssStringToJson(newCode);
+  
+        newCode = JSON.parse(newCode);
+      }
 
       this.dialogRef.close();
       // this.commonService.setCodeUpdate(JSON.stringify(newCode));

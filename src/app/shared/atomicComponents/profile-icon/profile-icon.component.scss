@@ -1,0 +1,23 @@
+.outerClass {
+  cursor: pointer;
+  background: #30d5c8 !important;
+  display: flex;
+  border: 1px solid #30d5c8;
+  height: 32px;
+  width: 32px;
+  border-radius: 50%;
+  justify-content: center;
+  align-items: center;
+  .innerText {
+    color: #ffffff;
+    height: 16px;
+    // width: 16px;
+    font-size: 12px;
+    font-weight: 400;
+  }
+}
+.heightClass {
+  height: 200px;
+  display: block;
+  width: 135px;
+}

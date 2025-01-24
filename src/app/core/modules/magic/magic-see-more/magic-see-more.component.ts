@@ -116,7 +116,7 @@ export class MagicSeeMoreComponent {
     private dialogRef: MatDialogRef<MagicSeeMoreComponent>,
     private commonService: CommonService,
     private backendService: BackendService,
-    @Inject(MAT_DIALOG_DATA) public data: any
+    @Inject(MAT_DIALOG_DATA) public data: any,
   ) {}
 
   checkElement(valOp: any) {
@@ -133,7 +133,7 @@ export class MagicSeeMoreComponent {
               this.singleSelectedID = valOp._id;
               this.singleSelectedElement = valOp;
               const isExist = this.selectedItems.findIndex(
-                (sI) => sI.key === valOp.key
+                (sI) => sI.key === valOp.key,
               );
               if (isExist === -1) {
                 this.selectedItems.push(valOp);
@@ -141,7 +141,7 @@ export class MagicSeeMoreComponent {
             } else valOp = { ...valOp, check: false };
           } else {
             const getSelectedItem = this.selectedItems.find(
-              (sI) => sI.key === valOp.key
+              (sI) => sI.key === valOp.key,
             );
             if (getSelectedItem) {
               valOp = { ...valOp, check: true };
@@ -153,7 +153,7 @@ export class MagicSeeMoreComponent {
           if (this.data.fValue.includes(valOp.key)) {
             valOp = { ...valOp, check: true };
             const isExist = this.selectedItems.findIndex(
-              (sI) => sI.key === valOp.key
+              (sI) => sI.key === valOp.key,
             );
             if (isExist === -1) {
               this.selectedItems.push(valOp);
@@ -184,7 +184,7 @@ export class MagicSeeMoreComponent {
 
     this.dataSource = this.tempDataSource.slice(
       0,
-      this.itemsPerpage * this.activepage
+      this.itemsPerpage * this.activepage,
     );
 
     if (this.data.element != undefined)
@@ -195,7 +195,7 @@ export class MagicSeeMoreComponent {
         if (params['collection'] != undefined) {
           this.collection = params['collection'];
         }
-      }
+      },
     );
 
     this.getSearchTextSubscription = this.commonService
@@ -222,7 +222,7 @@ export class MagicSeeMoreComponent {
           //   this.itemsPerpage * this.activepage,
           // );
           this.dataSource = this.tempDataSource.filter((tempDS: any) =>
-            new RegExp(this.searchText, 'i').test(tempDS.label)
+            new RegExp(this.searchText, 'i').test(tempDS.label),
           );
           this.page_element = {
             ...this.page_element,
@@ -234,7 +234,7 @@ export class MagicSeeMoreComponent {
           if (this.dataSource.length > this.itemsPerpage) {
             this.dataSource = this.dataSource.slice(
               this.itemsPerpage * (this.activepage - 1),
-              this.itemsPerpage * this.activepage
+              this.itemsPerpage * this.activepage,
             );
           }
         } else {
@@ -266,19 +266,19 @@ export class MagicSeeMoreComponent {
           if (this.searchText) {
             this.dataSource = this.tempDataSource
               .filter((tDs: any) =>
-                this.dataSource.find((ds: any) => ds.key !== tDs.key)
+                this.dataSource.find((ds: any) => ds.key !== tDs.key),
               )
               .filter((tempDS: any) =>
-                new RegExp(this.searchText, 'i').test(tempDS.label)
+                new RegExp(this.searchText, 'i').test(tempDS.label),
               )
               .slice(
                 this.itemsPerpage * (this.activepage - 1),
-                this.itemsPerpage * this.activepage
+                this.itemsPerpage * this.activepage,
               );
           } else {
             this.dataSource = this.tempDataSource.slice(
               this.itemsPerpage * (this.activepage - 1),
-              this.itemsPerpage * this.activepage
+              this.itemsPerpage * this.activepage,
             );
           }
           this.page_element = {
@@ -399,7 +399,7 @@ export class MagicSeeMoreComponent {
 
           for (let valOp of this.data.valueOptions) {
             const getIndex = mergeValOptions.findIndex(
-              (mvalOp) => mvalOp.key === valOp.key
+              (mvalOp) => mvalOp.key === valOp.key,
             );
             if (getIndex != -1) {
               mergeValOptions.splice(getIndex, 1);
@@ -442,7 +442,7 @@ export class MagicSeeMoreComponent {
       },
       (err: any) => {
         this.isLoading = false;
-      }
+      },
     );
   }
 
@@ -474,9 +474,8 @@ export class MagicSeeMoreComponent {
     };
     if (this.searchText) {
       apiInput.fields.listTable['search'] = `name regex '${this.searchText}'`;
-      apiInput.fields['paginator'][
-        'search'
-      ] = `name regex '${this.searchText}'`;
+      apiInput.fields['paginator']['search'] =
+        `name regex '${this.searchText}'`;
     }
     this.backendService.readv4(apiInput).subscribe(
       (result: any) => {
@@ -506,7 +505,7 @@ export class MagicSeeMoreComponent {
       (err: any) => {
         this.isLoading = false;
         console.error('Error in GetSavedSearch ', err);
-      }
+      },
     );
   }
 
@@ -562,7 +561,7 @@ export class MagicSeeMoreComponent {
 
           for (let valOp of this.data.valueOptions) {
             const getIndex = mergeValOptions.findIndex(
-              (mvalOp) => mvalOp.key === valOp.key
+              (mvalOp) => mvalOp.key === valOp.key,
             );
             if (getIndex != -1) {
               mergeValOptions.splice(getIndex, 1);
@@ -594,7 +593,7 @@ export class MagicSeeMoreComponent {
       (error: any) => {
         this.isLoading = false;
         console.log('!! error from read', error);
-      }
+      },
     );
   }
 
@@ -636,7 +635,7 @@ export class MagicSeeMoreComponent {
     else if (this.isMultiple) {
       if (element['check']) {
         const index = this.selectedItems.findIndex(
-          (option) => option._id === element._id
+          (option) => option._id === element._id,
         );
         if (index !== -1) {
           // Remove the element at that index
@@ -674,7 +673,7 @@ export class MagicSeeMoreComponent {
     }
 
     valueoptions = this.data.valueOptions.filter((valOp: any) =>
-      this.selectedItems.find((selectedI) => selectedI.key == valOp.key)
+      this.selectedItems.find((selectedI) => selectedI.key == valOp.key),
     );
     if (
       valueoptions == undefined ||
@@ -682,7 +681,7 @@ export class MagicSeeMoreComponent {
       valueoptions.length !== this.selectedItems.length
     ) {
       valueoptions = this.dataSource.filter((valOp: any) =>
-        this.selectedItems.find((selectedI) => selectedI.key === valOp.key)
+        this.selectedItems.find((selectedI) => selectedI.key === valOp.key),
       );
     }
     //for keys like dbConfig.source map with key
@@ -754,7 +753,7 @@ export class MagicSeeMoreComponent {
   calculateCheckboxValue() {
     // itemB._id ? itemB._id :
     const selectedIds = new Set(
-      this.selectedItems.map((itemB: any) => itemB.key)
+      this.selectedItems.map((itemB: any) => itemB.key),
     );
     console.log('Element in magic see more selectedIds ', selectedIds);
     this.dataSource = this.dataSource.map((itemA: any) => {
@@ -826,7 +825,7 @@ export class MagicSeeMoreComponent {
 
           for (let valOp of this.data.valueOptions) {
             const getIndex = mergeValOptions.findIndex(
-              (mvalOp) => mvalOp.key === valOp.key
+              (mvalOp) => mvalOp.key === valOp.key,
             );
             if (getIndex != -1) {
               mergeValOptions.splice(getIndex, 1);
@@ -864,7 +863,7 @@ export class MagicSeeMoreComponent {
       (err: any) => {
         this.isLoading = false;
         console.log('getExistingFields error: ', err);
-      }
+      },
     );
   }
 
@@ -891,9 +890,8 @@ export class MagicSeeMoreComponent {
     apiInput.fields.paginator['query'] = query;
     if (this.searchText) {
       apiInput.fields.listTable['search'] = `name regex '${this.searchText}'`;
-      apiInput.fields['paginator'][
-        'search'
-      ] = `name regex '${this.searchText}'`;
+      apiInput.fields['paginator']['search'] =
+        `name regex '${this.searchText}'`;
     }
 
     this.backendService.readv4(apiInput).subscribe(
@@ -907,7 +905,7 @@ export class MagicSeeMoreComponent {
                 lT = { ...lT, key: lT._id };
               }
               return { ...lT, label: lT.name };
-            }
+            },
           );
           let mergeValOptions = [
             ...this.data.valueOptions,
@@ -916,7 +914,7 @@ export class MagicSeeMoreComponent {
 
           for (let valOp of this.data.valueOptions) {
             const getIndex = mergeValOptions.findIndex(
-              (mvalOp) => mvalOp.key === valOp.key
+              (mvalOp) => mvalOp.key === valOp.key,
             );
             if (getIndex != -1) {
               mergeValOptions.splice(getIndex, 1);
@@ -944,7 +942,7 @@ export class MagicSeeMoreComponent {
       (error) => {
         this.isLoading = false;
         console.log('Get expression value failed ', error);
-      }
+      },
     );
   }
 }

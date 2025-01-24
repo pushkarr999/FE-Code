@@ -489,16 +489,22 @@ export class CommonService {
     const userId = userCredentials.userId;
     const roleId = userCredentials.roleId;
     const emailId = userCredentials.emailId;
+    const orgName = userCredentials.orgName;
+    const userName = userCredentials.userName;
     if (rememberMe) {
       localStorage.setItem('userId', userId as string);
       localStorage.setItem('orgId', orgId as string);
       localStorage.setItem('roleId', roleId as string);
       localStorage.setItem('emailId', emailId as string);
+      localStorage.setItem('orgName', orgName as string);
+      localStorage.setItem('userName', userName as string);
     } else {
       sessionStorage.setItem('userId', userId as string);
       sessionStorage.setItem('orgId', orgId as string);
       sessionStorage.setItem('roleId', roleId as string);
       sessionStorage.setItem('emailId', emailId as string);
+      sessionStorage.setItem('orgName', orgName as string);
+      sessionStorage.setItem('userName', userName as string);
     }
   }
   getUserCredentials() {
@@ -507,16 +513,22 @@ export class CommonService {
     let userId;
     let roleId;
     let emailId;
+    let orgName;
+    let userName;
     if (rememberMe) {
       orgId = localStorage.getItem('orgId') as string;
       userId = localStorage.getItem('userId') as string;
       roleId = localStorage.getItem('roleId') as string;
       emailId = localStorage.getItem('emailId') as string;
+      orgName = localStorage.getItem('orgName') as string;
+      userName = localStorage.getItem('userName') as string;
     } else {
       orgId = sessionStorage.getItem('orgId') as string;
       userId = sessionStorage.getItem('userId') as string;
       roleId = sessionStorage.getItem('roleId') as string;
       emailId = sessionStorage.getItem('emailId') as string;
+      orgName = sessionStorage.getItem('orgName') as string;
+      userName = sessionStorage.getItem('userName') as string;
     }
 
     this.userCredentials = {
@@ -524,6 +536,8 @@ export class CommonService {
       userId,
       roleId,
       emailId,
+      orgName,
+      userName,
     };
     return this.userCredentials;
   }

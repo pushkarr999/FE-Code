@@ -7,8 +7,9 @@
     top: 50%;
     right: 44.5%;
     border-radius: 50%;
-    background: radial-gradient(farthest-side, var(--primary-color) 94%, #0000)
-        top/8px 8px no-repeat,
+    background:
+      radial-gradient(farthest-side, var(--primary-color) 94%, #0000) top/8px
+        8px no-repeat,
       conic-gradient(#0000 30%, var(--primary-color));
     -webkit-mask: radial-gradient(
       farthest-side,
@@ -181,7 +182,7 @@
       display: flex;
       align-items: center;
       width: 100%;
-      border-bottom: 1px solid var(--textbox-background-hover-color);
+      border-bottom: 1px solid #eaf1f8;
     }
   }
 
@@ -262,7 +263,7 @@
   position: fixed;
   width: 19.25rem;
   height: 3.75rem;
-  border-bottom: 1px solid var(--textbox-background-hover-color);
+  border-bottom: 1px solid #eaf1f8;
   background: #ffffff;
 }
 

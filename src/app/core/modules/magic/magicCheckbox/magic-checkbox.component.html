@@ -72,7 +72,7 @@
         class="checkboxLabel"
         [ngClass]="{
           disabledCheck: child.canEdit == false && !isInsideModal,
-          disabledCheckExpr: child.canEdit == false && isInsideModal
+          disabledCheckExpr: child.canEdit == false && isInsideModal,
         }"
       >
         {{ child.label }}
@@ -92,7 +92,7 @@
     type="checkbox"
     [ngClass]="{
       disabledCheck: element.canEdit == false && !isInsideModal,
-      disabledCheckExpr: element.canEdit == false && isInsideModal
+      disabledCheckExpr: element.canEdit == false && isInsideModal,
     }"
     [id]="element.key"
     (change)="toggleCheckbox($event, element.key)"
@@ -101,7 +101,7 @@
     [for]="element.key"
     [ngClass]="[
       !element.canEdit ? 'disabled' : '',
-      isInsideModal ? 'checkboxLabelExpr' : 'checkboxLabel'
+      isInsideModal ? 'checkboxLabelExpr' : 'checkboxLabel',
     ]"
     >{{ element.name }}</label
   >

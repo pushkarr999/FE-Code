@@ -1,4 +1,8 @@
-<div class="toggleContainer" [customStyle]="element">
+<div
+  class="toggleContainer"
+  [customStyle]="element"
+  (click)="stopPropogation($event)"
+>
   <div
     class="labelAndIcon"
     [ngStyle]="{ cursor: magicModeEnabled ? 'pointer' : '' }"
@@ -101,6 +105,7 @@
     />
     <span
       class="slider"
+      (click)="stopPropogation($event)"
       [ngClass]="{
         disabledToggle: !element.canEdit,
         checked: element.fValue,

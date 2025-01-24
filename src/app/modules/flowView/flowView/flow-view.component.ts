@@ -30,7 +30,7 @@ export class FlowViewComponent implements OnInit, OnDestroy {
   ngOnInit() {
     // Subscribe to the trigger flow changes
     const workflowToken = this.commonService.getWorkflowToken();
-    this.baseUrl = `${window.location.protocol}//${window.location.hostname}:1880?access_token=${workflowToken}&expires_in=604800&token_type=Bearer/#flow/`;
+    this.baseUrl = `${window.location.protocol == 'http:'? 'https:' : window.location.protocol}//${window.location.hostname == 'localhost' ? 'uatworkflow.eazyiot.in': window.location.hostname}:1880?access_token=${workflowToken}&expires_in=604800&token_type=Bearer/#flow/`;
     this.triggerFlowChanged = this.commonService
       .getTriggerFlowChange()
       .subscribe((data: any) => {

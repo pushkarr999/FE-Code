@@ -103,6 +103,7 @@ export const VAL_REPRESENTATION: EnumInterface = {
   48: 'CSS_EDITOR',
   49: 'JSON_EDITOR',
   50: 'ROLE_TABLE',
+  51: 'PROFILE_ICON',
 };
 export const VALREP_FOR_TYPE: any = {
   0: 19,
@@ -1724,7 +1725,7 @@ export const SUCCESS = 1;
 
 export const CTA_TYPE_ENUM: EnumInterface = {
   1: 'ROUTE',
-  2: 'FUNCTION',
+  0: 'FUNCTION',
 };
 
 export const ALLOWED_PLACEHOLDER = `

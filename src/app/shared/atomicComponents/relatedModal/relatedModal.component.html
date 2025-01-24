@@ -149,7 +149,7 @@
             <mat-icon
               class="modalCross"
               style="width: 1rem; height: 1rem"
-              svgIcon="rightArrow"
+              svgIcon="rightArrowRelated"
             ></mat-icon>
           </div>
         </div>
@@ -170,14 +170,14 @@
         (click)="action()"
         [element]="{
           name: 'Save',
-          fIcon: 'magicSave',
+          fIcon: 'primarySave',
           canEdit: true,
           theme: {
             color: '#326ee9',
-              'background-color': 'transparent',
-              '--magic-button-hover-color': '#F8F9FA',
-              '--magic-button-click-color': '#E9ECEF',
-              '--magic-button-disabled-color': '#E9ECEF',
+            'background-color': 'transparent',
+            '--magic-button-hover-color': '#F8F9FA',
+            '--magic-button-click-color': '#E9ECEF',
+            '--magic-button-disabled-color': '#E9ECEF',
           },
         }"
       ></app-magic-button>

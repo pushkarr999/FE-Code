@@ -121,7 +121,10 @@ export class ToggleComponent implements ControlValueAccessor {
       this.element.fValue = this.element.fValue;
     }
   }
-
+  stopPropogation(event: any) {
+    console.log('Clicked the toggle', event);
+    event.stopPropagation();
+  }
   valueChanged(value: boolean) {
     this.element.fValue = value;
     this.valueChange.emit({ value: value, key: this.element.key });
