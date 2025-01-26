@@ -13,6 +13,36 @@ export class IconRegistryService {
   ) {}
   registerIconsFromSVG() {
     this.iconRegistry.addSvgIcon(
+      'reportSvg',
+      this.sanitizer.bypassSecurityTrustResourceUrl(
+        '../assets/images/Reports.svg', //svg resource
+      ),
+    );
+    this.iconRegistry.addSvgIcon(
+      'ruleSvg',
+      this.sanitizer.bypassSecurityTrustResourceUrl(
+        '../assets/images/Rule.svg', //svg resource
+      ),
+    );
+    this.iconRegistry.addSvgIcon(
+      'action',
+      this.sanitizer.bypassSecurityTrustResourceUrl(
+        '../assets/images/Action.svg', //svg resource
+      ),
+    );
+    this.iconRegistry.addSvgIcon(
+      'reportType',
+      this.sanitizer.bypassSecurityTrustResourceUrl(
+        '../assets/images/Report Type.svg', //svg resource
+      ),
+    );
+    this.iconRegistry.addSvgIcon(
+      'notification',
+      this.sanitizer.bypassSecurityTrustResourceUrl(
+        '../assets/images/Notification.svg', //svg resource
+      ),
+    );
+    this.iconRegistry.addSvgIcon(
       'magicNavBack',
       this.sanitizer.bypassSecurityTrustResourceUrl(
         '../assets/images/backButton.svg', //svg resource
@@ -292,6 +322,13 @@ export class IconRegistryService {
       'rightArrow',
       this.sanitizer.bypassSecurityTrustResourceUrl(
         '../assets/images/rightArrow.svg', //svg resource
+      ),
+    );
+
+    this.iconRegistry.addSvgIcon(
+      'rightArrowRelated',
+      this.sanitizer.bypassSecurityTrustResourceUrl(
+        '../assets/images/rightArrowRelated.svg', //svg resource
       ),
     );
 
@@ -953,9 +990,9 @@ export class IconRegistryService {
       ),
     );
     this.iconRegistry.addSvgIcon(
-      'magicSave',
+      'primarySave',
       this.sanitizer.bypassSecurityTrustResourceUrl(
-        '../assets/images/magicSave.svg', //svg resource
+        '../assets/images/primarySave.svg', //svg resource
       ),
     );
     this.iconRegistry.addSvgIcon(
@@ -1118,6 +1155,18 @@ export class IconRegistryService {
       'time_new',
       this.sanitizer.bypassSecurityTrustResourceUrl(
         '../assets/images/Time_new.svg', //svg resource
+      ),
+    );
+    this.iconRegistry.addSvgIcon(
+      'focus_search_cross',
+      this.sanitizer.bypassSecurityTrustResourceUrl(
+        '../assets/images/focus_search.svg', //svg resource
+      ),
+    );
+    this.iconRegistry.addSvgIcon(
+      'focus_search_disable_cross',
+      this.sanitizer.bypassSecurityTrustResourceUrl(
+        '../assets/images/focus_search_disable.svg', //svg resource
       ),
     );
   }
