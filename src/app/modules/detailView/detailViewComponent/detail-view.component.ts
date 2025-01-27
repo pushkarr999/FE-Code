@@ -380,6 +380,7 @@ export class DetailViewComponent implements OnInit, OnDestroy {
     // this.resourceId = this.route.url.split('/').at(-1) as string;
     this.activatedRouteSubscription = this.activatedRoute.queryParams.subscribe(
       (params) => {
+        console.log("Activated trigger in params ", params)
         this.commonService.resetGlobalFormValue();
         clearTimeout(this.timeOutId);
         if (params['resourceType'] != undefined) {

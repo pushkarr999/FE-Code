@@ -180,11 +180,13 @@ export class LoginComponent implements OnInit {
           const userId = getTokenResult.body.result._id;
           const roleId = getTokenResult.body.result.orgs[0].roles_id;
           const emailId = getTokenResult.body.result.email;
+          const userName = getTokenResult.body.result.orgs[0].orgs_id;
           const data = {
             orgId: orgId,
             userId: userId,
             roleId: roleId,
             emailId: emailId,
+            userName: userName
           };
           this.commonService.setUserCredentials(data);
         }

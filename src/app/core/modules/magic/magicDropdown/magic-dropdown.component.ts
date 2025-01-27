@@ -186,7 +186,7 @@ export class MagicDropdownComponent implements OnChanges {
     console.log('viewType changed..');
   }
   selectionChange(event: MatSelectChange) {
-    if (event.value) {
+    if (event.value != undefined) {
       console.log('Selected option in magic dropdown ', event);
       this.element.fValue = event.value;
       this.elementFValue = event.value;

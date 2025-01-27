@@ -363,6 +363,8 @@ export class MagicNavigationComponent implements OnInit, OnDestroy {
           ['list', 'search', 'navbar', 'flow'].includes(url) ||
           (queryParams.collection !== 'workflows' && url === 'detail')
         ) {
+          console.log("Activated trigger");
+          
           this.router.navigate([url], { queryParams });
         } else {
           const navigateUrl = `${url}?collection=${queryParams.collection}&collectionId=${queryParams.collectionId}&magic=true&tabId=${queryParams.tabId}&developer=${queryParams.developer}`;

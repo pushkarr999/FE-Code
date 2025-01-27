@@ -1848,7 +1848,7 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
       console.log(this.activatedRoute.snapshot.queryParams['developer'], " developer")
       if (
         this.router.url.includes('detail?') &&
-        !this.collection.includes('workflows') && !this.activatedRoute.snapshot.queryParams['developer']
+        !this.collection.includes('workflows')
       ) {
         console.log('Data for changeNavGrid triggered');
         this.commonService.setTriggerGetViewMap([{ _id: '00000000' }]);

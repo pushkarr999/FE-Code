@@ -1417,7 +1417,7 @@ export class MainComponent {
       .navigateByUrl('/loader', { skipLocationChange: true })
       .then(() => {
         this.router.navigateByUrl(
-          `/detail?resourceId=${userCredentials.orgId}&collection=users&collectionId=${id}&tabId=${id}`,
+          `/detail?resourceId=${userCredentials.userId}&collection=users&collectionId=${id}&tabId=${id}`,
         );
       });
   }
