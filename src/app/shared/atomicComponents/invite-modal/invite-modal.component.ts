@@ -212,71 +212,113 @@ export class InviteModalComponent {
         roles_id: this.selectedRole,
       })),
     };
-    this.backendService.sendLink(apiInput).subscribe((data: any) => {
-      for (let key in data.body.data) {
-        const statuses = data.body.data.map((item: any) => item.status);
-        const allSuccess = statuses.every(
-          (status: any) => status === SUCCESSFUL || status === CREATED,
-        );
-        const allFailure = statuses.every(
-          (status: any) =>
-            status === BAD_REQUEST ||
-            status === UNAUTHORIZED ||
-            status === FORBIDDEN ||
-            status === NOT_FOUND ||
-            status === INTERNAL_SERVER_ERROR,
-        );
-        const failedCount = statuses.filter(
-          (status: any) => status !== SUCCESSFUL && status !== CREATED,
-        ).length;
-        const totalCount = data.body.data.length;
 
-        if (allSuccess) {
-          //logic for all success: Success Toaster and Close the Modal
-          this.snackbar.openFromComponent(ToasterComponent, {
-            duration: 5000,
-            horizontalPosition: 'start',
-            verticalPosition: 'bottom',
-            data: {
-              isSuccess: true,
-              message: 'E-Mails Sent Successfully',
-              title: 'Success!',
-            },
-          });
-          this.close();
-          return;
-        } else if (allFailure) {
-          //logic for all fail: Error Toaster and Keep the Modal Opened
-          this.snackbar.openFromComponent(ToasterComponent, {
-            duration: 5000,
-            horizontalPosition: 'start',
-            verticalPosition: 'bottom',
-            data: {
-              isError: true,
-              message: 'Failed to send emails',
-              title: 'Error!',
-            },
-          });
-          return;
-        } else {
-          //logic for partial success: Error Toaster and Close the Modal
-          this.snackbar.openFromComponent(ToasterComponent, {
-            duration: 500000,
-            horizontalPosition: 'start',
-            verticalPosition: 'bottom',
-            data: {
-              isSuccess: true,
-              title: 'Success',
-              message: `${
-                totalCount - failedCount
-              } out of the ${totalCount} emails were sent successfully`,
-            },
-          });
-          this.close();
-          return;
-        }
+    if(Object.keys(apiInput.invites).length == 0 || this.selectedRole == ""){
+      if(this.selectedRole == "" && Object.keys(apiInput.invites).length > 0){
+        this.snackbar.openFromComponent(ToasterComponent, {
+          duration: 5000,
+          horizontalPosition: 'start',
+          verticalPosition: 'bottom',
+          data: {
+            isError: true,
+            message: 'Please select role',
+            title: 'Error',
+          },
+        }); 
       }
-    });
+      else if(this.selectedRole != "" && Object.keys(apiInput.invites).length == 0){
+        this.snackbar.openFromComponent(ToasterComponent, {
+          duration: 5000,
+          horizontalPosition: 'start',
+          verticalPosition: 'bottom',
+          data: {
+            isError: true,
+            message: 'Please enter mails',
+            title: 'Error',
+          },
+        }); 
+      }
+      else{
+
+        this.snackbar.openFromComponent(ToasterComponent, {
+          duration: 5000,
+          horizontalPosition: 'start',
+          verticalPosition: 'bottom',
+          data: {
+            isError: true,
+            message: 'Please enter all information',
+            title: 'Error',
+          },
+        }); 
+      }
+    }
+    else{
+      this.backendService.sendLink(apiInput).subscribe((data: any) => {
+        for (let key in data.body.data) {
+          const statuses = data.body.data.map((item: any) => item.status);
+          const allSuccess = statuses.every(
+            (status: any) => status === SUCCESSFUL || status === CREATED,
+          );
+          const allFailure = statuses.every(
+            (status: any) =>
+              status === BAD_REQUEST ||
+              status === UNAUTHORIZED ||
+              status === FORBIDDEN ||
+              status === NOT_FOUND ||
+              status === INTERNAL_SERVER_ERROR,
+          );
+          const failedCount = statuses.filter(
+            (status: any) => status !== SUCCESSFUL && status !== CREATED,
+          ).length;
+          const totalCount = data.body.data.length;
+  
+          if (allSuccess) {
+            //logic for all success: Success Toaster and Close the Modal
+            this.snackbar.openFromComponent(ToasterComponent, {
+              duration: 5000,
+              horizontalPosition: 'start',
+              verticalPosition: 'bottom',
+              data: {
+                isSuccess: true,
+                message: 'E-Mails Sent Successfully',
+                title: 'Success!',
+              },
+            });
+            this.close();
+            return;
+          } else if (allFailure) {
+            //logic for all fail: Error Toaster and Keep the Modal Opened
+            this.snackbar.openFromComponent(ToasterComponent, {
+              duration: 5000,
+              horizontalPosition: 'start',
+              verticalPosition: 'bottom',
+              data: {
+                isError: true,
+                message: 'Failed to send emails',
+                title: 'Error!',
+              },
+            });
+            return;
+          } else {
+            //logic for partial success: Error Toaster and Close the Modal
+            this.snackbar.openFromComponent(ToasterComponent, {
+              duration: 500000,
+              horizontalPosition: 'start',
+              verticalPosition: 'bottom',
+              data: {
+                isSuccess: true,
+                title: 'Success',
+                message: `${
+                  totalCount - failedCount
+                } out of the ${totalCount} emails were sent successfully`,
+              },
+            });
+            this.close();
+            return;
+          }
+        }
+      });
+    }
   }
   close() {
     this.dialogRef.close();

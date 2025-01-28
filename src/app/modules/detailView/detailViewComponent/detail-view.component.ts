@@ -223,6 +223,7 @@ export class DetailViewComponent implements OnInit, OnDestroy {
   gridInits: number = 0;
   numberOfGridsForLoaderInit: number = 0;
   @ViewChild('bodyContainer') bodyContainer!: ElementRef;
+  foundValueTypeField: any;
   sendMsg() {
     this.socketService.sendMessage(
       this.resourceId,
@@ -398,6 +399,7 @@ export class DetailViewComponent implements OnInit, OnDestroy {
           this.commonService.setResourceID(this.resourceId);
         } else if (params['magic'] != 'true') {
           const url = this.route.url.replace('detail', 'list');
+          console.log("Reeplacing url here!!!!")
           this.route.navigateByUrl(url);
         }
 
@@ -622,6 +624,23 @@ export class DetailViewComponent implements OnInit, OnDestroy {
 
               this.genericContainerHeight = maxHeight * 1.5 * 16 + 48;
             });
+
+            //extra conditions to avoid tab overlap
+            let policyKeys = Object.keys(this.genericGridsterPolicy['body']);
+            let currentY = 0;
+            for(let key of policyKeys){
+              if(this.genericGridsterPolicy['body'][key].fType == 104){
+                let layout = this.genericGridsterPolicy['body'][key]?.[1240]?.layout?.rows;
+                currentY += layout
+              }
+            }
+            for(let key of policyKeys){
+              if(this.genericGridsterPolicy['body'][key].fType == 101){
+                let tab = this.genericGridsterPolicy['body'][key];
+                tab['1240'].layout.y = currentY;        
+  
+              }
+            }
           } else {
             makeGridsterPolicy(
               this.gridsterPolicy['body'],
@@ -719,6 +738,22 @@ export class DetailViewComponent implements OnInit, OnDestroy {
 
               this.genericContainerHeight = maxHeight * 1.5 * 16 + 48;
             });
+            //extra conditions to avoid tab overlap
+            let policyKeys = Object.keys(this.genericGridsterPolicy['body']);
+            let currentY = 0;
+            for(let key of policyKeys){
+              if(this.genericGridsterPolicy['body'][key].fType == 104){
+                let layout = this.genericGridsterPolicy['body'][key]?.[1240]?.layout?.rows;
+                currentY += layout
+              }
+            }
+            for(let key of policyKeys){
+              if(this.genericGridsterPolicy['body'][key].fType == 101){
+                let tab = this.genericGridsterPolicy['body'][key];
+                tab['1240'].layout.y = currentY;        
+  
+              }
+            }
           } else {
             makeGridsterPolicy(
               this.gridsterPolicy['body'],
@@ -820,6 +855,23 @@ export class DetailViewComponent implements OnInit, OnDestroy {
 
               this.genericContainerHeight = maxHeight * 1.5 * 16 + 48;
             });
+
+            //extra conditions to avoid tab overlap
+            let policyKeys = Object.keys(this.genericGridsterPolicy['body']);
+            let currentY = 0;
+            for(let key of policyKeys){
+              if(this.genericGridsterPolicy['body'][key].fType == 104){
+                let layout = this.genericGridsterPolicy['body'][key]?.[1240]?.layout?.rows;
+                currentY += layout
+              }
+            }
+            for(let key of policyKeys){
+              if(this.genericGridsterPolicy['body'][key].fType == 101){
+                let tab = this.genericGridsterPolicy['body'][key];
+                tab['1240'].layout.y = currentY;        
+  
+              }
+            }
           } else if (foundInGeneric == false) {
             makeGridsterPolicy(
               this.gridsterPolicy['body'],
@@ -2191,6 +2243,12 @@ export class DetailViewComponent implements OnInit, OnDestroy {
           if (tabKeys && Object.keys(tabKeys).length > 0) {
             this.fetchTabData(tabKeys, result.result.fieldView);
           }
+          if(this.genericGridsterPolicy)
+            {
+              this.foundValueTypeField = findObjectByKey(this.genericGridsterPolicy['body'], 'valueType');
+              this.commonService.setLabelButtonValueType(this.foundValueTypeField.fValue)
+              console.log('foundValues',this.genericGridsterPolicy['body'],this.foundValueTypeField);
+            }
         },
         (error) => {
           console.log('!! error from read');

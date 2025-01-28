@@ -206,7 +206,7 @@ export class RelatedModalComponent implements OnInit, AfterViewInit {
             // existingField['relation.source'] = field.relation?.source;
             existingField = field;
             existingField['dbConfig.source'] = {
-              key: field['dbConfig.source']._id,
+              key: field['dbConfig.source'].key,
               label: field['dbConfig.source'].name,
             };
             let updatedExistingField = { ...existingField, selected: false };
@@ -253,7 +253,7 @@ export class RelatedModalComponent implements OnInit, AfterViewInit {
   showSubModel(
     label: string,
     key: string,
-    relation: { _id: string; name: string },
+    relation: { _id: string; name: string , key: string},
     dbConfig: { _id: string; name: string },
     oneLabel: any,
   ) {
@@ -268,9 +268,9 @@ export class RelatedModalComponent implements OnInit, AfterViewInit {
     if (this.butId == '9') {
       this.query = [];
       // this.query.push(['fieldListTable', 'skip', 0]);
-      this.query = `dbConfig.source eq '${relation._id}'`;
+      this.query = `dbConfig.source eq '${relation.key}'`;
     }
-    this.getExistingFields(relation._id);
+    this.getExistingFields(relation.key);
   }
 
   goBack() {

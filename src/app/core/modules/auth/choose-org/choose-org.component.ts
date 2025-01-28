@@ -262,7 +262,7 @@ export class ChooseOrgComponent implements OnInit {
           const roleId = getTokenResult.body.result.orgs[0].roles_id;
           const emailId = getTokenResult.body.result.email;
           const orgName = getTokenResult.body.result.orgs[0].orgs_name;
-          const userName = getTokenResult.body.result.orgs.name;
+          const userName = getTokenResult.body.result.name;
           const data = {
             orgId: orgId,
             userId: userId,

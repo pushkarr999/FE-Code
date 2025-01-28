@@ -762,6 +762,7 @@ export class GraphicalViewComponent implements OnInit, OnDestroy {
             let matchingWidgetInData: any = [];
             this.canvasKeys.forEach((key: string) => {
               data[key].forEach((widget: any) => {
+                console.log('$canvasjet ',widget._id,widgetValueInField);
                 if (widget._id == widgetValueInField) {
                   widget['widgetCardId'] = widgetCard._id;
                   widget['widgetField'] = field;

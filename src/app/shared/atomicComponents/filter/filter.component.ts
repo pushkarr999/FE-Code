@@ -741,6 +741,57 @@ export class FilterComponent {
             {},
           );
         }
+
+        if (element.type == 'userModeFilterCreate') {
+          let viewMap = element.data.viewMap;
+          this.filterPolicy['body'] = structuredClone(viewMap.view.body);
+
+          //push field and fieldViews
+          if (this.fieldData) {
+            let createdFields = element.data.field;
+            for (let fields of createdFields) {
+              this.fieldData.push(fields.data);
+            }
+          }
+
+          if (this.fieldViewData) {
+            let createdFieldViews = element.data.fieldViews;
+            for (let fieldViews of createdFieldViews) {
+              this.fieldViewData.push(fieldViews.data);
+            }
+          }
+
+          makeGridsterPolicy(
+            this.filterPolicy['body'],
+            this.fieldData,
+            this.fieldViewData,
+            {},
+          );
+        }
+
+        if (element.type == 'userModeFilterDelete') {
+          let viewMap = element.data.viewMap;
+          this.filterPolicy['body'] = structuredClone(viewMap.view.body);
+
+          if (this.fieldViewData) {
+            for (let fieldView of this.fieldViewData) {
+              for (let fieldViewUpdated of element.data.update) {
+                if (fieldView._id == fieldViewUpdated.data._id) {
+                  if (fieldView.view) {
+                    fieldView.view = fieldViewUpdated.data.view;
+                  }
+                }
+              }
+            }
+          }
+
+          makeGridsterPolicy(
+            this.filterPolicy['body'],
+            this.fieldData,
+            this.fieldViewData,
+            {},
+          );
+        }
       });
     this.gridInitSubscription = this.commonService
       .getGridInitialized()

@@ -75,6 +75,8 @@
   </div>
 
   <mat-form-field
+  [attr.autocomplete]="'new-password'"
+  autocomplete="false"
     [ngClass]="{
       maxWidth:
         element &&
@@ -127,6 +129,7 @@
       "
       (input)="inputChanges($event)"
       [(ngModel)]="element.fValue"
+      [attr.autocomplete]="'new-password'"
       matInput
       [ngStyle]="{
         cursor:

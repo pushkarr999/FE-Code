@@ -1037,6 +1037,10 @@ export class TableComponent implements OnChanges, AfterViewInit {
           this.collection = params['collection'];
         }
 
+        if(params['magic'] != undefined){
+          this.magicModeEnabled = params['magic']
+        }
+
         if (this.router.url.includes('list?')) {
           this.currentView = 'list';
         } else if (this.router.url.includes('detail?')) {
@@ -1069,6 +1073,8 @@ export class TableComponent implements OnChanges, AfterViewInit {
       this.emptyTable = false;
     }
 
+    console.log("THIS IS THE VALUE NOW", structuredClone(this.magicModeEnabled));
+    
     if (this.emptyTable && this.magicModeEnabled) {
       // let fValue = [];
       // for (let i = 0; i < 3; i++) {
@@ -1079,17 +1085,17 @@ export class TableComponent implements OnChanges, AfterViewInit {
         {
           ' _id': '--',
           check: false,
-          name: '',
+          name: '--',
         },
         {
           ' _id': '--',
           check: false,
-          name: '',
+          name: '--',
         },
         {
           ' _id': '--',
           check: false,
-          name: '',
+          name: '--',
         },
       ];
     }

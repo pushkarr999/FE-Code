@@ -73,6 +73,8 @@ export class CommonService {
   };
   modalFields: { [key: string]: string } = {};
 
+  labelButtonValueType:any;
+
   canvasStates: { [key: string]: boolean } = {};
 
   genericViewInformation: any = {
@@ -186,6 +188,8 @@ export class CommonService {
   private tableKeys: any;
   private limitAndSort!: { limit: number; sort: number };
   private callViewMapList = new Subject<any>();
+
+
 
   otherViewMapsHashmap: any = {};
   magicModalData: any = '';
@@ -1335,5 +1339,12 @@ export class CommonService {
 
   getCallViewMapList() {
     this.callViewMapList.asObservable();
+  }
+
+  setLabelButtonValueType(valueType: any) {
+    this.labelButtonValueType = valueType
+  }
+  getLabelButtonValueType() {
+    return this.labelButtonValueType
   }
 }

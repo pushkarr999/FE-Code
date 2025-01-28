@@ -755,9 +755,9 @@ export class MagicSeeMoreComponent {
     const selectedIds = new Set(
       this.selectedItems.map((itemB: any) => itemB.key),
     );
-    console.log('Element in magic see more selectedIds ', selectedIds);
+    // console.log('Element in magic see more selectedIds ', selectedIds);
     this.dataSource = this.dataSource.map((itemA: any) => {
-      console.log('Element in magic see more map ', itemA);
+      // console.log('Element in magic see more map ', itemA);
       // itemA._id ? itemA._id :
       return {
         ...itemA,

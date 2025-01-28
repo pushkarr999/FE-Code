@@ -78,6 +78,8 @@ export class LabelButtonComponent implements ControlValueAccessor {
   openValOptions(valOptions: any, placeHolder: string) {
     let action = 'edit';
 
+    let valueType = this.commonService.getLabelButtonValueType();
+
     this.dialog.open(ValOptionsComponent, {
       height: '41.3rem',
       width: '20rem',
@@ -85,6 +87,7 @@ export class LabelButtonComponent implements ControlValueAccessor {
         action,
         valOptions,
         placeHolder,
+        valueType: valueType,
         title: this.selectedElement?.name,
       },
     });
@@ -97,9 +100,9 @@ export class LabelButtonComponent implements ControlValueAccessor {
         if (newCode != undefined) {
           //formatting
 
-          const updatedArray = newCode.map((item: { name: any; key: any }) => {
+          const updatedArray = newCode.map((item: { label: any; key: any }) => {
             return {
-              name: item.name,
+              label: item.label,
               key: item.key,
             };
           });

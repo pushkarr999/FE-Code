@@ -132,6 +132,7 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
       'padding-inline': '8px',
       'margin-right': '-8px',
       'margin-left': '6px',
+      'width': '60px'
     },
     // theme: {
     //   'background-color': '#282B2E',
@@ -995,40 +996,43 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
     this.backendService.readv4(apitInput).subscribe(
       (result: any) => {
         const urlTypeId = this.activatedRoute.snapshot.queryParams['typeId'];
-        this.viewMapTabProperties.forEach((property) => {
-          if (property.key == 'vType') {
-            const options: any[] = [
-              //   { key: '00000000', label: 'Generic View Map' },
-            ];
-            result.result.data.listTable.forEach((value: any) => {
-              options.push({
-                key: value._id,
-                label: value.name,
+        const typeData = []
+        if(result.result.data && result.result.data.listTable){
+          this.viewMapTabProperties.forEach((property) => {
+            if (property.key == 'vType') {
+              const options: any[] = [
+                //   { key: '00000000', label: 'Generic View Map' },
+              ];
+              result.result.data.listTable.forEach((value: any) => {
+                options.push({
+                  key: value._id,
+                  label: value.name,
+                });
               });
-            });
-            property.valueOptions = options;
-            if (
-              options.length == 0 ||
-              !this.isDetailPage ||
-              this.viewMapModeEnabled
-            ) {
-              property.isVisible = false;
-            } else {
-              property.isVisible = true;
+              property.valueOptions = options;
+              if (
+                options.length == 0 ||
+                !this.isDetailPage ||
+                this.viewMapModeEnabled
+              ) {
+                property.isVisible = false;
+              } else {
+                property.isVisible = true;
+              }
+  
+              // property.fValue = '00000000';
+              if (options.length > 0)
+                property.fValue = options.find((op) => op.key === urlTypeId)
+                  ? options.find((op) => op.key === urlTypeId).key
+                  : options[0].key;
             }
-
-            // property.fValue = '00000000';
-            if (options.length > 0)
-              property.fValue = options.find((op) => op.key === urlTypeId)
-                ? options.find((op) => op.key === urlTypeId).key
-                : options[0].key;
-          }
-        });
-        const typeData = [
-          urlTypeId != undefined
-            ? { _id: urlTypeId }
-            : result.result.data.listTable[0],
-        ];
+          });
+          typeData.push(
+            urlTypeId != undefined
+              ? { _id: urlTypeId }
+              : result.result.data.listTable[0],
+          );
+        }
 
         if (
           this.resourceId == undefined &&
@@ -1507,8 +1511,9 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
           else this.selectedElementType = 3;
           if (element.action == 'deselect') {
             this.selectTab(0, false);
-          } else {
+          } else if( !isNotPresent(element.field)) {
             this.selectedElement = element.field;
+            console.log('selectedElement ',structuredClone(this.selectedElement),element);
             let parentGridKey = this.selectedElement['parentGridKey'] || '';
             if (this.selectedElement && this.selectedElement['field_id']) {
               this.selectedElement._id = this.selectedElement['field_id'];

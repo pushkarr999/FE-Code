@@ -405,9 +405,11 @@ export class UiBuilderComponent {
               pageY >= rect.top &&
               pageY <= rect.bottom;
 
-            if (isInside) {
+            if (isInside && !this.tabAlreadyExists) {
               this.renderer.removeStyle(this.uiBuilderGrid, 'border');
               this.addTab(id, dropId);
+            }else if (isInside && this.tabAlreadyExists){
+              this.renderer.removeStyle(this.uiBuilderGrid, 'border'); 
             }
           }
         }

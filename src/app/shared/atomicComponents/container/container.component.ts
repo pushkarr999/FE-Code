@@ -1538,9 +1538,9 @@ export class ContainerComponent {
   createFieldsForAOO(apiData: any, component: string, droppedWidget: any) {
     this.backendService.write(apiData).subscribe(
       (result: any) => {
-        console.log('Field data created', result);
         let apiResponse = returnAPIStatus(result.data);
         if (apiResponse.success) {
+          console.log('Field data created', result);
           if (result.data != undefined) {
             this.createdField = result.data;
             this.snackBar.openFromComponent(
@@ -1562,6 +1562,16 @@ export class ContainerComponent {
               ),
             );
           }
+        }else {
+          this.commonService.setMagicModeLoaderListener(false);
+          this.snackBar.openFromComponent(
+            ToasterComponent,
+            showAPIStatus(
+              [],
+              result.data[apiResponse.failedIndex || 0].message,
+              'write',
+            ),
+          );
         }
       },
       (err) => {

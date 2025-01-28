@@ -209,6 +209,7 @@ export class DropdownComponent
             return {
               _id: valueOption.key,
               ...valueOption,
+              label: valueOption.name,
               oldKey: valueOption['key'],
             };
           },
@@ -474,64 +475,74 @@ export class DropdownComponent
   }
 
   //this calls read API for type o2m,m2o,m2m,related
-  callAPI(element: FieldInterface) {
-    if (element.affectee) {
-      for (let aff of element.affectee) {
-        if (!!aff.action && aff.action.includes(AFFECTED_ACTION['onClick'])) {
-          this.commonService.setApplyAffectee(aff);
+  callAPI(element: FieldInterface, isDropdownOpen: boolean) {
+    if(isDropdownOpen){
+      if (element.affectee) {
+        for (let aff of element.affectee) {
+          if (!!aff.action && aff.action.includes(AFFECTED_ACTION['onClick'])) {
+            this.commonService.setApplyAffectee(aff);
+          }
         }
       }
-    }
-    //if condition to check if dropdown is not already loaded or there was an error before
-    //and there are relation types
-    if (
-      (this.isError || !this.isDropdownLoaded) &&
-      (element.fType == 6 ||
-        element.fType == 7 ||
-        element.fType == 8 ||
-        element.fType == 9)
-    ) {
-      //start loader
-      this.isDropdownLoaded = false;
-
-      const userCredentials = this.commonService.getUserCredentials();
-      this.apiInput = {
-        orgs_id: userCredentials.orgId,
-        users_id: userCredentials.userId,
-        roles_id: userCredentials.roleId,
-        fields: {},
-        collection: element.relation?.source,
-        showHidden: false,
-      };
-
-      this.apiInput.fields['listTable'] = {};
-
-      if (element.relation?.projectionKey) {
-        this.apiInput.fields['listTable'][element.relation.projectionKey] = 1;
-      }
-
-      //make query from expr in relation
-      if (element.relation?.expr) {
-        if (element.dbConfig?.source) {
-          this.apiInput.fields['listTable']['query'] =
-            element.relation.expr.replace(
-              '${dbConfig.source}',
-              `'${element.dbConfig.source}'`,
-            );
-        } else {
-          this.apiInput.fields['listTable']['query'] = element.relation.expr;
+      //if condition to check if dropdown is not already loaded or there was an error before
+      //and there are relation types
+      if (
+        (this.isError || !this.isDropdownLoaded) &&
+        (element.fType == 6 ||
+          element.fType == 7 ||
+          element.fType == 8 ||
+          element.fType == 9)
+      ) {
+        //start loader
+        this.isDropdownLoaded = false;
+  
+        const userCredentials = this.commonService.getUserCredentials();
+        this.apiInput = {
+          orgs_id: userCredentials.orgId,
+          users_id: userCredentials.userId,
+          roles_id: userCredentials.roleId,
+          fields: {},
+          collection: element.relation?.source,
+          showHidden: false,
+        };
+  
+        this.apiInput.fields['listTable'] = {};
+  
+        if (element.relation?.projectionKey) {
+          this.apiInput.fields['listTable'][element.relation.projectionKey] = 1;
         }
-      }
-
-      //!ADDING EXTRA ORGS CONDITION
-      if (this.apiInput.fields['listTable']['query']) {
-        if (this.apiInput.fields['listTable']['query'] != '') {
-          if (element.relation?.source == 'users') {
-            this.apiInput.fields['listTable']['query'] +=
-              ` and orgs.orgs_id eq '${userCredentials.orgId}'`;
+  
+        //make query from expr in relation
+        if (element.relation?.expr) {
+          if (element.dbConfig?.source) {
+            this.apiInput.fields['listTable']['query'] =
+              element.relation.expr.replace(
+                '${dbConfig.source}',
+                `'${element.dbConfig.source}'`,
+              );
           } else {
-            this.apiInput.fields['listTable']['query'] +=
-              ` and orgs_id eq '${userCredentials.orgId}'`;
+            this.apiInput.fields['listTable']['query'] = element.relation.expr;
+          }
+        }
+  
+        //!ADDING EXTRA ORGS CONDITION
+        if (this.apiInput.fields['listTable']['query']) {
+          if (this.apiInput.fields['listTable']['query'] != '') {
+            if (element.relation?.source == 'users') {
+              this.apiInput.fields['listTable']['query'] +=
+                ` and orgs.orgs_id eq '${userCredentials.orgId}'`;
+            } else {
+              this.apiInput.fields['listTable']['query'] +=
+                ` and orgs_id eq '${userCredentials.orgId}'`;
+            }
+          } else {
+            if (element.relation?.source == 'users') {
+              this.apiInput.fields['listTable']['query'] =
+                `orgs.orgs_id eq '${userCredentials.orgId}'`;
+            } else {
+              this.apiInput.fields['listTable']['query'] =
+                `orgs_id eq '${userCredentials.orgId}'`;
+            }
           }
         } else {
           if (element.relation?.source == 'users') {
@@ -542,167 +553,159 @@ export class DropdownComponent
               `orgs_id eq '${userCredentials.orgId}'`;
           }
         }
-      } else {
-        if (element.relation?.source == 'users') {
-          this.apiInput.fields['listTable']['query'] =
-            `orgs.orgs_id eq '${userCredentials.orgId}'`;
-        } else {
-          this.apiInput.fields['listTable']['query'] =
-            `orgs_id eq '${userCredentials.orgId}'`;
-        }
-      }
-
-      //setting limit
-      if (this.dropDownApiLimit > 0)
-        this.apiInput.fields['listTable']['limit'] =
-          `listTable limit ${this.dropDownApiLimit}`;
-      // apiInput.fields['listTable']['limit'] = `listTable limit 6`;
-      //asking for paginator data
-      this.apiInput.fields['paginator'] = {
-        _id: 1,
-      };
-
-      //setting query to not include already chosen data present in fvalue
-      if (element.fValue) {
-        if (
-          typeof this.element.fValue == 'object' &&
-          (this.element.fType == 6 || this.element.fType == 7)
-        ) {
-          // this.apiInput.fields['listTable']['query'] +=
-          //   `and _id ne '${this.element.fValue['key']}'`;
-
-          if (this.keyToMap == '_id')
-            this.apiInput.fields.listTable.query += ` and _id nin ['${this.element.fValue['_id']
-              ? this.element.fValue['_id']
-              : this.element.fValue['key']
-              }'] `;
-          else if (this.keyToMap == 'key')
-            this.apiInput.fields.listTable.query += ` and key nin ['${this.element.fValue['_id']
-              ? this.element.fValue['_id']
-              : this.element.fValue['key']
-              }'] `;
-          // this.apiInput.fields.listTable.query += ` and _id nin ['${this.element.fValue['key']}'] `;
-        } else if (
-          typeof this.element.fValue == 'string' &&
-          (this.element.fType == 7)
-        ) {
-          // this.apiInput.fields['listTable']['query'] +=
-          //   `and _id ne '${this.element.fValue['key']}'`;
-
-          if (this.keyToMap == '_id')
-            this.apiInput.fields.listTable.query += ` and _id nin ['${this.element.fValue}'] `;
-          else if (this.keyToMap == 'key')
-            this.apiInput.fields.listTable.query += ` and key nin ['${this.element.fValue}'] `;
-          // this.apiInput.fields.listTable.query += ` and _id nin ['${this.element.fValue['key']}'] `;
-        } else if (
-          Array.isArray(this.element.fValue) &&
-          (this.element.fType == 8 ||
-            this.element.fType == 9 ||
-            this.element.fType == 16)
-        ) {
-          // this.element.fValue.forEach((item) => {
-          //   this.apiInput.fields['listTable']['query'] +=
-          //     ` and _id ne '${item._id}'`;
-          // });
-
-          if (this.keyToMap == '_id') {
-            this.apiInput.fields.listTable.query += ` and _id nin [${this.element.fValue.map(
-              (item: any) => {
-                return `'${item?._id || item?.key || item}'`;
-              },
-            )}] `;
-          } else if (this.keyToMap == 'key') {
-            this.apiInput.fields.listTable.query += ` and key nin [${this.element.fValue.map(
-              (item: any) => {
-                return `'${item._id}'`;
-              },
-            )}] `;
+  
+        //setting limit
+        if (this.dropDownApiLimit > 0)
+          this.apiInput.fields['listTable']['limit'] =
+            `listTable limit ${this.dropDownApiLimit}`;
+        // apiInput.fields['listTable']['limit'] = `listTable limit 6`;
+        //asking for paginator data
+        this.apiInput.fields['paginator'] = {
+          _id: 1,
+        };
+  
+        //setting query to not include already chosen data present in fvalue
+        if (element.fValue) {
+          if (
+            typeof this.element.fValue == 'object' &&
+            (this.element.fType == 6 || this.element.fType == 7)
+          ) {
+            // this.apiInput.fields['listTable']['query'] +=
+            //   `and _id ne '${this.element.fValue['key']}'`;
+  
+            if (this.keyToMap == '_id')
+              this.apiInput.fields.listTable.query += ` and _id nin ['${this.element.fValue['_id']
+                ? this.element.fValue['_id']
+                : this.element.fValue['key']
+                }'] `;
+            else if (this.keyToMap == 'key')
+              this.apiInput.fields.listTable.query += ` and key nin ['${this.element.fValue['_id']
+                ? this.element.fValue['_id']
+                : this.element.fValue['key']
+                }'] `;
+            // this.apiInput.fields.listTable.query += ` and _id nin ['${this.element.fValue['key']}'] `;
+          } else if (
+            typeof this.element.fValue == 'string' &&
+            (this.element.fType == 7)
+          ) {
+            // this.apiInput.fields['listTable']['query'] +=
+            //   `and _id ne '${this.element.fValue['key']}'`;
+  
+            if (this.keyToMap == '_id')
+              this.apiInput.fields.listTable.query += ` and _id nin ['${this.element.fValue}'] `;
+            else if (this.keyToMap == 'key')
+              this.apiInput.fields.listTable.query += ` and key nin ['${this.element.fValue}'] `;
+            // this.apiInput.fields.listTable.query += ` and _id nin ['${this.element.fValue['key']}'] `;
+          } else if (
+            Array.isArray(this.element.fValue) &&
+            (this.element.fType == 8 ||
+              this.element.fType == 9 ||
+              this.element.fType == 16)
+          ) {
+            // this.element.fValue.forEach((item) => {
+            //   this.apiInput.fields['listTable']['query'] +=
+            //     ` and _id ne '${item._id}'`;
+            // });
+  
+            if (this.keyToMap == '_id') {
+              this.apiInput.fields.listTable.query += ` and _id nin [${this.element.fValue.map(
+                (item: any) => {
+                  return `'${item?._id || item?.key || item}'`;
+                },
+              )}] `;
+            } else if (this.keyToMap == 'key') {
+              this.apiInput.fields.listTable.query += ` and key nin [${this.element.fValue.map(
+                (item: any) => {
+                  return `'${item._id}'`;
+                },
+              )}] `;
+            }
           }
         }
-      }
-      // else if(typeof this.element.fValue == 'string' && (this.element.fType == 4)){
-      //   apiInput.fields['listTable']['query'] += `and  `
-      // }
-
-      if (element.relation?.queryKey) {
-        this.apiInput.fields['listTable'][element.relation.queryKey] = 1;
-        this.apiInput.fields['listTable']['key'] = 1;
-      }
-      this.apiInput.fields['listTable']['_id'] = 1;
-      this.isError = false;
-      this.isLoading = true;
-      this.backendService.readv4(this.apiInput).subscribe(
-        (result: any) => {
-          //storing total count of items from read result
-          this.totalCount = result?.result?.data?.paginator;
-          if (this.totalCount) this.showSeeMore = this.totalCount > 6;
-
-          //check if we got the list data
-          //Here listTable has the data that is shown inside valueOptions
-          if (result.result.data && result?.result?.data?.listTable != null) {
-            //map valueOptions from the response
-            result.result.data.listTable = result?.result?.data?.listTable.map(
-              (item: { _id: any;[key: string]: any }) => {
-                if (item._id) {
-                  // Find the key that is not `_id`
-                  const otherKey = Object.keys(item).find(
-                    (key) => key !== '_id',
-                  );
-                  const labelValue = otherKey ? item[otherKey] : 'name';
-
-                  return {
-                    key: item[this.keyToMap],
-                    // key:item['key'],
-                    oldKey: item['key'],
-                    _id: item[this.keyToMap],
-                    label: labelValue, // Use the dynamically found key's value as `label`
-                  };
-                } else {
-                  // If `_id` is missing, return item as-is or handle it differently
-                  return item;
-                }
-              },
-            );
-
-            //assign valueOptions
-            let results: any = result.result.data.listTable;
-
-            //concat existing and result
-            let existingValOptions = structuredClone(element.valueOptions);
-
-            if (existingValOptions && existingValOptions.length > 0) {
-              for (let option of existingValOptions) {
-                if (option.key != undefined) {
-                  results.push(option);
+        // else if(typeof this.element.fValue == 'string' && (this.element.fType == 4)){
+        //   apiInput.fields['listTable']['query'] += `and  `
+        // }
+  
+        if (element.relation?.queryKey) {
+          this.apiInput.fields['listTable'][element.relation.queryKey] = 1;
+          this.apiInput.fields['listTable']['key'] = 1;
+        }
+        this.apiInput.fields['listTable']['_id'] = 1;
+        // this.isError = false;
+        this.isLoading = true;
+        this.backendService.readv4(this.apiInput).subscribe(
+          (result: any) => {
+            //storing total count of items from read result
+            this.totalCount = result?.result?.data?.paginator;
+            if (this.totalCount) this.showSeeMore = this.totalCount > 6;
+  
+            //check if we got the list data
+            //Here listTable has the data that is shown inside valueOptions
+            if (result.result.data && result?.result?.data?.listTable != null) {
+              //map valueOptions from the response
+              result.result.data.listTable = result?.result?.data?.listTable.map(
+                (item: { _id: any;[key: string]: any }) => {
+                  if (item._id) {
+                    // Find the key that is not `_id`
+                    const otherKey = Object.keys(item).find(
+                      (key) => key !== '_id',
+                    );
+                    const labelValue = otherKey ? item[otherKey] : 'name';
+  
+                    return {
+                      key: item[this.keyToMap],
+                      // key:item['key'],
+                      oldKey: item['key'],
+                      _id: item[this.keyToMap],
+                      label: labelValue, // Use the dynamically found key's value as `label`
+                    };
+                  } else {
+                    // If `_id` is missing, return item as-is or handle it differently
+                    return item;
+                  }
+                },
+              );
+  
+              //assign valueOptions
+              let results: any = result.result.data.listTable;
+  
+              //concat existing and result
+              let existingValOptions = structuredClone(element.valueOptions);
+  
+              if (existingValOptions && existingValOptions.length > 0) {
+                for (let option of existingValOptions) {
+                  if (option.key != undefined) {
+                    results.push(option);
+                  }
                 }
               }
+              // element.valueOptions = result.result.data.listTable; concatinating below instead of just assigning
+              element.valueOptions = results;
+  
+              //stores the _id or key, the ids that are stored in db
+              this.ids = result.result.data.listTable.map((item: any) => {
+                return item[this.keyToMap];
+              });
+            } else {
+              // element.valueOptions = []; //not empyting valueoptions here because selected data might be already present
+              this.isLoading = false;
+              this.isDropdownLoaded = true;
+              this.isError = true;
             }
-            // element.valueOptions = result.result.data.listTable; concatinating below instead of just assigning
-            element.valueOptions = results;
-
-            //stores the _id or key, the ids that are stored in db
-            this.ids = result.result.data.listTable.map((item: any) => {
-              return item[this.keyToMap];
-            });
-          } else {
-            // element.valueOptions = []; //not empyting valueoptions here because selected data might be already present
+            //filtering unselected options
+            this.unselectedOptions = this.getUnselectedOptions();
+  
+            this.isLoading = false;
+            this.isDropdownLoaded = true;
+          },
+          (err) => {
             this.isLoading = false;
             this.isDropdownLoaded = true;
             this.isError = true;
-          }
-          //filtering unselected options
-          this.unselectedOptions = this.getUnselectedOptions();
-
-          this.isLoading = false;
-          this.isDropdownLoaded = true;
-        },
-        (err) => {
-          this.isLoading = false;
-          this.isDropdownLoaded = true;
-          this.isError = true;
-          this.element.valueOptions = [];
-        },
-      );
+            this.element.valueOptions = [];
+          },
+        );
+      }
     }
   }
 
@@ -890,14 +893,15 @@ export class DropdownComponent
       }
 
       if (this.element.fType != 8 && this.element.fType != 16) {
-        // this.dropdownValue = input[this.keyToMap];
-        this.dropdownValue = input['key'] ? input['key'] : input['_id'];
+        this.dropdownValue = input[this.keyToMap];
+        // this.dropdownValue = input['key'] ? input['key'] : input['_id'];
       } else if (
         this.element.fType != 8 &&
         this.element.fType != 16 &&
         this.element.fType == 7
       ) {
-        this.dropdownValue = input['key'] ? input['key'] : input['_id'];
+        // this.dropdownValue = input['key'] ? input['key'] : input['_id'];
+        this.dropdownValue = input[this.keyToMap];
         // console.log('calculatedVlueaa',structuredClone(this.dropdownValue),structuredClone(input))
       } else if (this.element.fType == 16) {
         this.dropdownValue = input;

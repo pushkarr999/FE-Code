@@ -1112,13 +1112,13 @@ export class IconRegistryService {
     this.iconRegistry.addSvgIcon(
       'm2m_new',
       this.sanitizer.bypassSecurityTrustResourceUrl(
-        '../assets/images/m2m_new.svg', //svg resource
+        '../assets/images/m2m.svg', //svg resource
       ),
     );
     this.iconRegistry.addSvgIcon(
       'm21_new',
       this.sanitizer.bypassSecurityTrustResourceUrl(
-        '../assets/images/m21_new.svg', //svg resource
+        '../assets/images/m2O.svg', //svg resource
       ),
     );
     this.iconRegistry.addSvgIcon(
@@ -1130,7 +1130,7 @@ export class IconRegistryService {
     this.iconRegistry.addSvgIcon(
       'o2m_new',
       this.sanitizer.bypassSecurityTrustResourceUrl(
-        '../assets/images/O2M_new.svg', //svg resource
+        '../assets/images/O2m.svg', //svg resource
       ),
     );
     this.iconRegistry.addSvgIcon(

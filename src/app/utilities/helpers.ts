@@ -1719,6 +1719,7 @@ function parseExpression(tokens: string[]): Expression {
 
 function parseComparison(tokens: string[]): Expression {
   let [field, op, value] = tokens;
+  console.log("ParseComparsion token ", field, ' op ', op, ' value ', value)
   const operator = convertOperator(op);
   const booleanOperator = tokens.findIndex((t) => t === 'and' || t === 'or');
   if (operator === 'in' || operator === 'nin') {
@@ -3728,6 +3729,7 @@ export function applyAffectedv2(
               const unflattenExprR = unflattenExprReturn(exprReturn);
               const updatedField = updateJSON(fieldDef, unflattenExprR);
               fieldDef = structuredClone(updatedField);
+              console.log('fieldDef update', structuredClone(fieldDef), exprReturn);
               if (resize && reCalculate) {
                 commonService?.setReCalculateContainer(resize);
               }

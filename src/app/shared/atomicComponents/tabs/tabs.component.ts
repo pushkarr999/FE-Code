@@ -210,14 +210,14 @@ export class TabsComponent implements AfterViewInit {
     this.moveIcon = {
       key: 'moveIcon' + this.element.key,
       fValue: 'move',
-      theme: {
-        height: '16px',
+      theme: {height: '16px',
       },
     };
 
     this.addIcon = {
       key: 'addIcon' + this.element.key,
       fValue: 'addIcon',
+      canEdit:true,
       theme: {
         scale: '0.7',
       },
@@ -372,21 +372,21 @@ export class TabsComponent implements AfterViewInit {
           preSelectedElement.key != elementKey.key &&
           this.tabs[elementKey.key] !== undefined
         ) {
-          console.log('Inside second if in tabs in single tab');
           const element = document.getElementById(
             preSelectedElement.key + 'tab',
           );
-          if (element !== undefined) {
-            this.renderer.removeStyle(element, 'outline');
-            this.renderer.removeStyle(element, 'outline-offset');
+          if (element !== undefined && element!==null) {
+            console.log('Inside second if in tabs in single tab ',element);
+              this.renderer.removeStyle(element, 'outline');
+              this.renderer.removeStyle(element, 'outline-offset');
           }
 
           const elementSelected = document.getElementById(
             elementKey.key + 'tab',
           );
-          if (elementSelected !== undefined) {
+          if (elementSelected !== undefined && elementSelected !== null) {
             this.commonService.handleSelect({
-              field: this.tabs[elementKey.key],
+              field: this.tabs[elementKey.key], 
               action: 'edit',
             });
             this.commonService.setSelectedElementKey(elementKey);
@@ -411,7 +411,7 @@ export class TabsComponent implements AfterViewInit {
           const element = document.getElementById(
             preSelectedElement.key + 'tab',
           );
-          if (element !== undefined) {
+          if (element !== undefined&&element !== null) {
             this.renderer.removeStyle(element, 'outline');
             this.renderer.removeStyle(element, 'outline-offset');
           }

@@ -221,7 +221,7 @@ export class CanvasComponent implements OnInit, OnDestroy, AfterViewInit {
       console.log('These are change event');
       // window.dispatchEvent(new Event('resize'));
       let changedItems: any = {};
-      items.forEach((item: any) => {
+      items?.forEach((item: any) => {
         let node: GridStackNode = item.el?.gridstackNode || {}; // {x, y, width, height, id, ....}
         let contentElement = item.el?.querySelector('.grid-stack-content');
         let id: string = contentElement

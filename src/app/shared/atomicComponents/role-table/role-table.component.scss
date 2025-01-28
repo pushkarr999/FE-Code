@@ -44,7 +44,7 @@
       justify-content: end;
     }
     .custom-table {
-      height: 100%; /* Adjust table height to fit container */
+      height: auto; /* Adjust table height to fit container */
       width: 100%; /* Full width */
       table-layout: fixed; /* Prevent column resizing */
       border-spacing: 0;
@@ -75,8 +75,11 @@
       font-weight: 600;
       color: #212529 !important;
       font-size: 14px;
+      height:40px !important
     }
-
+    .custom-table tr {
+      height: 37.5px !important;
+    }
     mat-checkbox {
       display: flex;
       justify-content: center;

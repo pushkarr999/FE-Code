@@ -124,7 +124,7 @@
           isEditable()
         "
         [(ngModel)]="dropdownValue"
-        (opened)="callAPI(element)"
+        (opened)="callAPI(element, true)"
         (closed)="onClose()"
         (selectionChange)="selectionChange($event, element)"
         [placeholder]="
@@ -193,10 +193,11 @@
           </div>
         </div>
 
+        <!-- *ngIf="element?.valueOptions?.length == 0 && !isLoading && isError" -->
         <mat-option
-          *ngIf="element?.valueOptions?.length == 0 && !isLoading && isError"
+          *ngIf="!isLoading"
           value="null"
-          class="matOptions"
+          class="matOptions {{!isLoading && element.valueOptions?.length != 0 ? 'display-none': 'display-flex'}}"
           disabled
         >
           <mat-icon

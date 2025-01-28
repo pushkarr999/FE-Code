@@ -134,6 +134,9 @@ export class FilterContentComponent implements OnChanges {
 
   saved_key!: string | undefined;
   saveKeyInViewMap!: string;
+  updatedViewMap:any;
+  fieldViews:any;
+  fields:any;
   activatedRouteSubscription!: Subscription;
   // completeViewMap!: any;
   // viewMap!: ViewMapInterface;
@@ -215,7 +218,7 @@ export class FilterContentComponent implements OnChanges {
                     // this.savedFilter.filterAndGroupBy = '';
                     this.savedFilter.saved_section = undefined;
                   }
-
+                  this.updatedViewMap = result.data[0].data;
                   let y = filter['1240'].layout.y;
                   this.updatePosition(y);
 
@@ -870,7 +873,7 @@ export class FilterContentComponent implements OnChanges {
     if (menuBody && sections) {
       let changedData: any = [];
       sections.forEach((section: any) => {
-        if (menuBody[section].key == 'saved') {
+        if (menuBody[section] != undefined && menuBody[section].key == 'saved' && menuBody[section].childs != undefined) {
           let childIds = Object.keys(menuBody[section].childs);
           childIds.forEach((childId: any) => {
             let child = menuBody[section].childs[childId];
@@ -917,6 +920,13 @@ export class FilterContentComponent implements OnChanges {
 
               // this.autoResizeTable(this.selectedElement.fieldviews_id || '');
               // // this.notifyMain();
+              this.commonService.setUpdateDataInPolicyListener({
+                type: 'userModeFilterDelete',
+                data: {
+                  viewMap: this.updatedViewMap,
+                  update: fieldResult.data
+                },
+              })
               this.snackBar.openFromComponent(
                 ToasterComponent,
                 showAPIStatus(
@@ -943,6 +953,14 @@ export class FilterContentComponent implements OnChanges {
             console.log('!! error from updateAPI');
           },
         );
+      }else{
+        this.commonService.setUpdateDataInPolicyListener({
+          type: 'userModeFilterDelete',
+          data: {
+            viewMap: this.updatedViewMap,
+            update: []
+          },
+        })
       }
     }
   }
@@ -975,7 +993,7 @@ export class FilterContentComponent implements OnChanges {
 
     if (menuBody && sections) {
       sections.forEach((section: any) => {
-        if (menuBody[section].key == 'saved') {
+        if (menuBody[section].key == 'saved' && !!menuBody[section].childs) {
           let childIds = Object.keys(menuBody[section].childs);
           childIds.forEach((childId: any) => {
             let child = menuBody[section].childs[childId];
@@ -997,7 +1015,7 @@ export class FilterContentComponent implements OnChanges {
 
     if (menuBody && sections) {
       sections.forEach((section: any) => {
-        if (menuBody[section].key != 'saved') {
+        if (menuBody[section].key != 'saved' && menuBody[section].childs) {
           let childIds = Object.keys(menuBody[section].childs);
           childIds.forEach((childId: any) => {
             let child = menuBody[section].childs[childId];
@@ -1433,6 +1451,7 @@ export class FilterContentComponent implements OnChanges {
         let apiResponse = returnAPIStatus(result.data);
         if (apiResponse.success) {
           if (result.data[0].status === CREATED) {
+            this.fields = result.data
             this.createFieldViews(fieldViews, result.data[0].data);
           }
           this.snackBar.openFromComponent(
@@ -1579,7 +1598,7 @@ export class FilterContentComponent implements OnChanges {
             key: fieldKey,
             fieldviews_id: result.data[0].data._id,
           };
-
+          this.fieldViews = result.data;
           this.insertInViewMap(viewMapObj, field, result.data[0].data);
           this.snackBar.openFromComponent(
             ToasterComponent,
@@ -1664,6 +1683,17 @@ export class FilterContentComponent implements OnChanges {
               this.savedFilter.saved_section = undefined;
             }
             this.commonService.setUpdate(this.viewMap);
+            this.updatedViewMap = result.data[0].data;
+
+            this.commonService.setUpdateDataInPolicyListener({
+              type: 'userModeFilterCreate',
+              data: {
+                viewMap: this.updatedViewMap,
+                field: this.fields,
+                fieldViews: this.fieldViews
+              },
+            })
+
             this.snackBar.openFromComponent(
               ToasterComponent,
               showAPIStatus(

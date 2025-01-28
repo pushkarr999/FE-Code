@@ -249,6 +249,7 @@ export class MagicNavigationComponent implements OnInit, OnDestroy {
     this.router.events.subscribe((val: any) => {
       // see also
       if (val instanceof NavigationEnd) {
+        console.log("Router events NavigationEnd")
         if (this.location.path().includes('list?')) {
           this.flowType.canEdit = false;
           this.activeViewIndex = 0;
@@ -362,9 +363,8 @@ export class MagicNavigationComponent implements OnInit, OnDestroy {
         if (
           ['list', 'search', 'navbar', 'flow'].includes(url) ||
           (queryParams.collection !== 'workflows' && url === 'detail')
-        ) {
-          console.log("Activated trigger");
-          
+        ) {          
+          console.log("Router navigated is called!!")
           this.router.navigate([url], { queryParams });
         } else {
           const navigateUrl = `${url}?collection=${queryParams.collection}&collectionId=${queryParams.collectionId}&magic=true&tabId=${queryParams.tabId}&developer=${queryParams.developer}`;
@@ -511,6 +511,7 @@ export class MagicNavigationComponent implements OnInit, OnDestroy {
       }
     });
     // this.selectedCollection = (event as any).value; //could cause problems
+    console.log("Collection changes is triggered ", event)
     this.collectionChangedFlag = true;
     let url =
       this.activeViewIndex == 0

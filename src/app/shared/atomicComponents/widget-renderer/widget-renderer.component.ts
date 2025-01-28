@@ -266,7 +266,7 @@ export class WidgetRendererComponent implements AfterViewInit, OnDestroy {
     const allWidgetData = structuredClone(
       this.commonService.getWidgetInformation(),
     );
-
+console.log('allWidgetData', allWidgetData,this.policy._id);
     this.widgetInformation = allWidgetData.find((widget: any) => {
       // console.log('$widgetInfo ', widget.widgetCardId, this.policy._id);
       return widget.widgetCardId == this.policy._id;
@@ -530,7 +530,9 @@ export class WidgetRendererComponent implements AfterViewInit, OnDestroy {
 
     const commands: any[] = [];
     let value = element.fValue;
+    console.log('widgetData ',this.widgetData);
     if (
+      this.widgetData.parameterFields &&
       this.widgetData.parameterFields[0].valueType != 0 &&
       this.widgetData.parameterFields[0].valueOptions
     ) {
@@ -850,7 +852,7 @@ export class WidgetRendererComponent implements AfterViewInit, OnDestroy {
 
       this.gridBody.on('change', (event: Event, items: GridStackNode[]) => {
         let changedItems: any = {};
-        items.forEach((item: GridStackNode) => {
+        items?.forEach((item: GridStackNode) => {
           let node: GridStackNode = item.el?.gridstackNode || {}; // {x, y, width, height, id, ....}
           let contentElement = item.el?.querySelector('.grid-stack-content');
           let id: string = contentElement

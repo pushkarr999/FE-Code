@@ -573,8 +573,8 @@ export const NEW_FIELDS_DATA: DataInterface = {
         visibility: 1,
         valRepresentation: 11,
 
-        theme:
-          '{\ncolor: var(--body-regular);\ndisplay: flex !important;\nalign-items: center !important;\njustify-content: flex-start !important;\n}',
+        theme:'',
+          // '{\ncolor: var(--body-regular);\ndisplay: flex !important;\nalign-items: center !important;\njustify-content: flex-start !important;\n}',
         layout: {
           rows: 1,
           cols: 1,
@@ -842,8 +842,8 @@ export const NEW_FIELDS_DATA: DataInterface = {
           cols: 1,
         },
         fIcon: 'devices',
-        theme:
-          '{\ncolor: var(--body-regular);\ndisplay: flex !important;\nalign-items: center !important;\njustify-content: flex-start !important;\npadding-left: 0.5rem;\ngap: 0.5rem\nmargin:0px;\n}',
+        theme:'',
+          // '{\ncolor: var(--body-regular);\ndisplay: flex !important;\nalign-items: center !important;\njustify-content: flex-start !important;\npadding-left: 0.5rem;\ngap: 0.5rem\nmargin:0px;\n}',
       },
       '900': {
         defaultView: 1,
@@ -925,8 +925,8 @@ export const NEW_FIELDS_DATA: DataInterface = {
 
         valRepresentation: 31,
 
-        theme:
-          '{\ncolor: var(--body-regular);\ndisplay: flex !important;\nalign-items: center !important;\njustify-content: flex-start !important;\npadding-left: 0.5rem;\ngap: 0.5rem\n}',
+        theme:'',
+          // '{\ncolor: var(--body-regular);\ndisplay: flex !important;\nalign-items: center !important;\njustify-content: flex-start !important;\npadding-left: 0.5rem;\ngap: 0.5rem\n}',
         layout: {
           rows: 1,
           cols: 1,
@@ -1234,7 +1234,7 @@ export const ADD_SIDEBAR_PER_VIEW: DataInterface = {
   ],
   // '15', '16', '17'
   detail: [
-    ['0', '1', '2', '5'],
+    ['0', '1', '2'],
     ['0', '1', '2', '3', '4', '5', '6', '7', '8', '9', '10', '11', '12', '18'],
     [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 16, 17, 18],
   ],
