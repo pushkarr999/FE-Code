@@ -38,6 +38,7 @@ export class LabelTextComponent implements OnInit {
 
   VISIBILITY_ENUM = VISIBILITY_ENUM;
   ngOnInit(): void {
+    console.log("Initializing label text", this.element, this.item)
     if (this.tableInput !== undefined) {
       this.item = structuredClone(this.item);
     }

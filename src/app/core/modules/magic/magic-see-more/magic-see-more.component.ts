@@ -127,6 +127,7 @@ export class MagicSeeMoreComponent {
           typeof this.data.fValue !== 'object'
         ) {
           if (this.data.fValue) {
+            console.log("ValOp in checkElement ", valOp)
             if (valOp.key === this.data.fValue) {
               valOp = { ...valOp, check: true };
               this.singleSelected = true;

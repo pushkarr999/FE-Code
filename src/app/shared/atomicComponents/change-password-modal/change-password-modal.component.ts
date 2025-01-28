@@ -39,7 +39,7 @@ export class ChangePasswordModalComponent {
         data: {
           isError: true,
           title: `Password doesn't satisfy these conditions`,
-          message: `• Minimum 6 and Maximum 12 Characters \n
+          message: `• Minimum 8 and Maximum 12 Characters \n
              • Contains 1 uppercase and 1 lowercase letter\n
              • Contains 1 number \n
              • Contains 1 special character`,
@@ -198,7 +198,7 @@ export class ChangePasswordModalComponent {
         'min-width': '92% !important',
         // "max-width": '50% !important'
         'justify-content': 'start !important',
-        color: '#212529 !important',
+        // color: '#212529 !important',
       },
       canEdit: true,
       visibility: 2,
@@ -225,7 +225,7 @@ export class ChangePasswordModalComponent {
         'min-width': '92% !important',
         // "max-width": '50% !important'
         'justify-content': 'start !important',
-        color: '#212529 !important',
+        // color: '#212529 !important',
       },
       canEdit: true,
       visibility: 2,
@@ -233,7 +233,7 @@ export class ChangePasswordModalComponent {
     },
     key: 'trpkqhocfr',
     name: 'New Password',
-    help: `• Minimum 6 and Maximum 12 Characters 
+    help: `• Minimum 8 and Maximum 12 Characters 
              • Contains 1 uppercase and 1 lowercase letter
              • Contains 1 number 
              • Contains 1 special character`,

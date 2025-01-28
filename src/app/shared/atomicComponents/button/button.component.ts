@@ -9,8 +9,9 @@ import {
   ElementRef,
 } from '@angular/core';
 import { MatMenuTrigger } from '@angular/material/menu';
-import { Router } from '@angular/router';
+import { ActivatedRoute, Router } from '@angular/router';
 import { CompactType, DisplayGrid, GridType } from 'angular-gridster2';
+import { Subscription } from 'rxjs';
 import { CommonService } from 'src/app/core/commonServices/common.service';
 import {
   AFFECTED_ACTION,
@@ -44,27 +45,39 @@ export class ButtonComponent {
   isLoading: boolean = false;
   VAL_REPRESENTATION: EnumInterface = VAL_REPRESENTATION;
   ELEMENT_TYPES: EnumInterface = ELEMENT_TYPES;
+  activatedRouteSubscription!:Subscription;
   elementType: number = -1;
   constructor(
     private commonService: CommonService,
     private router: Router,
     private overlayContainer: OverlayContainer,
     private renderer: Renderer2,
+    private activatedRoute: ActivatedRoute
   ) {}
 
   ngOnInit() {
     this.elementType = this.element.elementType || -1;
 
-    if (this.router.url.includes('magic=true')) {
-      this.isMagicMode = true;
-    } else {
-      this.isMagicMode = false;
-    }
-    if (this.element) {
-    }
+
+
+    this.activatedRouteSubscription = this.activatedRoute.queryParams.subscribe(
+      (params) => {
+        if (params['magic'] != undefined) this.isMagicMode = params['magic'];
+        else{
+          this.isMagicMode = false;
+        }
+      },
+    );
+
+  }
+
+  ngOnDestroy() {
+    this.activatedRouteSubscription?.unsubscribe();
   }
 
   callCta(item: FieldInterface, event: Event, type: string) {
+    console.log("caaliing cta");
+    
     if (!this.isLoading) {
       this.isMenuOpen = !this.isMenuOpen;
 

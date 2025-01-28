@@ -166,6 +166,7 @@ export class MagicDropdownComponent implements OnChanges {
         this.elementFValue = [this.elementFValue];
       }
     } else {
+      console.log('elementFValue',this.element)
       if (this.element['isMultiSelect'] == undefined)
         this.element['isMultiSelect'] = false;
       if (Array.isArray(this.elementFValue)) {
@@ -193,8 +194,10 @@ export class MagicDropdownComponent implements OnChanges {
       const valueChangeOption = this.updatedValueOptions.find(
         (uValOp) => uValOp.key === event.value,
       );
+      console.log('Selected option in magic dropdown valueChangeOption ', valueChangeOption)
       if (valueChangeOption != undefined) {
-        this.element.valueOptions?.push(valueChangeOption);
+        //! Commenting it for now can't recollect why we are pushing
+        // this.element.valueOptions?.push(valueChangeOption);
       }
       this.updatedValueOption();
       this.selectEmitter.emit(event);

@@ -100,7 +100,7 @@
       formbuilderFloatingWindow: dontHandleSelect,
       emptyForm: numberOfChilds == 0 && magicModeEnabled && !onMouseOverToggle,
     }"
-    [id]="element.key"
+    [id]="element.key + (element._id || '')"
     class="grid-stack formClass"
     [ngStyle]="{
       'background-color': bgColor,

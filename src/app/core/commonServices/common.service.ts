@@ -179,7 +179,7 @@ export class CommonService {
   private menuOpen = false;
   private matMenuTrigger: MatMenuTrigger | null = null;
   private changeTabHeight = new Subject<FieldInterface>();
-  private selectElementForAddResource: { key: string; name: string } | null =
+  private selectElementForAddResource: { key?: string; name: string, _id: string } | null =
     null;
   private userVerified = false;
   private applyAffected = new Subject<{ field: FieldInterface }>();
@@ -1261,7 +1261,7 @@ export class CommonService {
   }
 
   setselectElementForAddResource(
-    element: { key: string; name: string } | null,
+    element: { key?: string; name: string, _id: string } | null,
   ) {
     this.selectElementForAddResource = element;
   }

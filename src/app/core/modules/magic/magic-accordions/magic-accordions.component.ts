@@ -1685,6 +1685,36 @@ export class MagicAccordionsComponent implements OnInit, OnChanges {
   };
 
   //DATE
+  dateDropdown1240: any = {
+    name: 'Visualization types',
+    placeHolder: 'Visualization',
+    key: '1240.valRepresentation',
+    valueOptions: [
+      {
+        key: 16,
+        label: 'Date picker',
+        canEdit: true,
+      },
+    ],
+    canEdit: true,
+    disabled: false,
+  }
+
+  //TIME
+  timeDropdown1240: any = {
+    name: 'Visualization types',
+    placeHolder: 'Visualization',
+    key: '1240.valRepresentation',
+    valueOptions: [
+      {
+        key: 17,
+        label: 'Time picker',
+        canEdit: true,
+      },
+    ],
+    canEdit: true,
+    disabled: false,
+  }
 
   //DEFAULT VIEW
   defaultViewDropdown1440: any = {
@@ -1958,6 +1988,15 @@ export class MagicAccordionsComponent implements OnInit, OnChanges {
 
         this.relatedDropdown500.fValue = this.element['500.valRepresentation'];
       }
+      if(this.element.fType == REV_TYPE_ENUM['TIME']){
+        this.timeDropdown1240.fValue =
+        this.element['1240.valRepresentation'];
+      }
+      if(this.element.fType == REV_TYPE_ENUM['DATE']){
+        this.dateDropdown1240.fValue =
+          this.element['1240.valRepresentation'];
+      }
+
     }
     this.filteredList = structuredClone(this.existingFieldList);
 

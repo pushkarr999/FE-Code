@@ -202,19 +202,19 @@ export class DropdownComponent
     }
 
     //insert _id in valueOptions
-    if (this.element.fType == 7) {
+    // if (this.element.fType == 7) {
       if (this.element.valueOptions && Array.isArray(this.element.valueOptions))
         this.element.valueOptions = this.element.valueOptions?.map(
           (valueOption: any) => {
             return {
               _id: valueOption.key,
               ...valueOption,
-              label: valueOption.name,
+              label: valueOption.name || valueOption.label,
               oldKey: valueOption['key'],
             };
           },
         );
-    }
+    // }
 
     //if for types m2o,m2m,o2m
     if (
@@ -486,8 +486,9 @@ export class DropdownComponent
       }
       //if condition to check if dropdown is not already loaded or there was an error before
       //and there are relation types
+      //! commenting below condition to call everytime on open of dropdown
+      // (this.isError || !this.isDropdownLoaded) &&
       if (
-        (this.isError || !this.isDropdownLoaded) &&
         (element.fType == 6 ||
           element.fType == 7 ||
           element.fType == 8 ||
@@ -675,6 +676,7 @@ export class DropdownComponent
               if (existingValOptions && existingValOptions.length > 0) {
                 for (let option of existingValOptions) {
                   if (option.key != undefined) {
+                    // option = { ...option, oldKey: option.key}
                     results.push(option);
                   }
                 }
@@ -878,15 +880,16 @@ export class DropdownComponent
         if (this.element.fType != 8 && this.element.fType == 7) {
           // this.element.valueOptions = [{ ...input, _id: input.key }];
           this.element.valueOptions = [
-            { ...input, _id: input._id, key: input._id, label: input.name },
+            { ...input, _id: input._id, oldKey: input.key, key: input._id, label: input.name || input.label },
           ];
         } else {
           //fill valueOptions for type 8
           this.element.valueOptions = input?.map((valueOption: any) => {
             return {
               _id: valueOption['_id'],
+              oldKey: valueOption['key'],
               key: valueOption[this.keyToMap],
-              label: valueOption['name'],
+              label: valueOption['name'] || valueOption['label'],
             };
           });
         }
@@ -935,7 +938,7 @@ export class DropdownComponent
     ) {
       this.idNameMap = {};
       this.element.valueOptions?.forEach((item: any) => {
-        this.idNameMap[item[this.keyToMap]] = item.label;
+        this.idNameMap[item[this.keyToMap]] = item.name || item.label;
       });
     } else if (this.element.fType == 4 || this.element.fType == 16) {
       this.idNameMap = {};
@@ -1034,7 +1037,7 @@ export class DropdownComponent
           ) {
             this.idNameMap = {};
             this.element.valueOptions?.forEach((item: any) => {
-              this.idNameMap[item[this.keyToMap]] = item.label;
+              this.idNameMap[item[this.keyToMap]] = item.name || item.label;
             });
           } else if (this.element.fType == 4 || this.element.fType == 16) {
             this.idNameMap = {};

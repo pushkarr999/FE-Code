@@ -175,8 +175,8 @@
         (selectEmitter)="setProperty($event.value, booleanDropdown1240.key)"
       ></app-magic-dropdown>
       <app-magic-dropdown
-        *ngIf="element.fType == 5"
-        [element]="dateTimeDropdown1240 && !isSubView"
+        *ngIf="element.fType == 5 && !isSubView"
+        [element]="dateTimeDropdown1240 "
         (selectEmitter)="setProperty($event.value, dateTimeDropdown1240.key)"
       ></app-magic-dropdown>
       <app-magic-dropdown
@@ -203,16 +203,16 @@
       ></app-magic-dropdown>
       <app-magic-dropdown
         *ngIf="element.fType == 17 && !isSubView"
-        [element]="multiSelectionDropdown1240"
+        [element]="dateDropdown1240"
         (selectEmitter)="
-          setProperty($event.value, multiSelectionDropdown1240.key)
+          setProperty($event.value, dateDropdown1240.key)
         "
       ></app-magic-dropdown>
       <app-magic-dropdown
         *ngIf="element.fType == 18 && !isSubView"
-        [element]="multiSelectionDropdown1240"
+        [element]="timeDropdown1240"
         (selectEmitter)="
-          setProperty($event.value, multiSelectionDropdown1240.key)
+          setProperty($event.value, timeDropdown1240.key)
         "
       ></app-magic-dropdown>
       <app-magic-dropdown
@@ -231,6 +231,7 @@
       ></app-magic-dropdown>
       <app-magic-dropdown
         [element]="visibilityDropdown"
+        *ngIf="element['1240.valRepresentation'] != 44"
         (selectEmitter)="setProperty($event.value, visibilityDropdown.key)"
       ></app-magic-dropdown>
       <!-- <app-magic-textarea [element]="{

@@ -1,6 +1,6 @@
 <div Class="listViewListNormal">
   <div class="header">
-    <span class="headingText"> Select {{ collectionTitle }}</span>
+    <span class="headingText"> Select Field</span>
     <div class="cross"></div>
     <app-button
       (click)="close()"
@@ -14,7 +14,7 @@
         *ngIf="isLoading"
         class="iconStyle buttonLoader"
         [svgIcon]="'buttonLoader'"
-      ></mat-icon>
+      ></mat-icon> 
     </div>
     <div class="pageSearchDiv">
       <app-filter

@@ -1080,6 +1080,23 @@ export class DetailViewComponent implements OnInit, OnDestroy {
 
               this.genericContainerHeight = maxHeight * 1.5 * 16 + 48;
             });
+
+            //extra conditions to avoid tab overlap
+            let policyKeys = Object.keys(this.genericGridsterPolicy['body']);
+            let currentY = 0;
+            for(let key of policyKeys){
+              if(this.genericGridsterPolicy['body'][key].fType == 104){
+                let layout = this.genericGridsterPolicy['body'][key]?.[1240]?.layout?.rows;
+                currentY += layout
+              }
+            }
+            for(let key of policyKeys){
+              if(this.genericGridsterPolicy['body'][key].fType == 101){
+                let tab = this.genericGridsterPolicy['body'][key];
+                tab['1240'].layout.y = currentY;        
+  
+              }
+            }
           } else if (foundInGeneric == false) {
             makeGridsterPolicy(
               this.gridsterPolicy['body'],
@@ -1150,6 +1167,23 @@ export class DetailViewComponent implements OnInit, OnDestroy {
 
               this.genericContainerHeight = maxHeight * 1.5 * 16 + 48;
             });
+
+            //extra conditions to avoid tab overlap
+            let policyKeys = Object.keys(this.genericGridsterPolicy['body']);
+            let currentY = 0;
+            for(let key of policyKeys){
+              if(this.genericGridsterPolicy['body'][key].fType == 104){
+                let layout = this.genericGridsterPolicy['body'][key]?.[1240]?.layout?.rows;
+                currentY += layout
+              }
+            }
+            for(let key of policyKeys){
+              if(this.genericGridsterPolicy['body'][key].fType == 101){
+                let tab = this.genericGridsterPolicy['body'][key];
+                tab['1240'].layout.y = currentY;        
+  
+              }
+            }
 
             makeGridsterPolicy(
               this.gridsterPolicy['body'],
@@ -1260,6 +1294,22 @@ export class DetailViewComponent implements OnInit, OnDestroy {
 
               this.genericContainerHeight = maxHeight * 1.5 * 16 + 48;
             });
+            //extra conditions to avoid tab overlap
+            let policyKeys = Object.keys(this.genericGridsterPolicy['body']);
+            let currentY = 0;
+            for(let key of policyKeys){
+              if(this.genericGridsterPolicy['body'][key].fType == 104){
+                let layout = this.genericGridsterPolicy['body'][key]?.[1240]?.layout?.rows;
+                currentY += layout
+              }
+            }
+            for(let key of policyKeys){
+              if(this.genericGridsterPolicy['body'][key].fType == 101){
+                let tab = this.genericGridsterPolicy['body'][key];
+                tab['1240'].layout.y = currentY;        
+  
+              }
+            }
           } else if (foundInGeneric == false) {
             makeGridsterPolicy(
               this.gridsterPolicy['body'],
@@ -1331,6 +1381,22 @@ export class DetailViewComponent implements OnInit, OnDestroy {
               this.genericContainerHeight = maxHeight * 1.5 * 16 + 48;
             });
 
+            //extra conditions to avoid tab overlap
+            let policyKeys = Object.keys(this.genericGridsterPolicy['body']);
+            let currentY = 0;
+            for(let key of policyKeys){
+              if(this.genericGridsterPolicy['body'][key].fType == 104){
+                let layout = this.genericGridsterPolicy['body'][key]?.[1240]?.layout?.rows;
+                currentY += layout
+              }
+            }
+            for(let key of policyKeys){
+              if(this.genericGridsterPolicy['body'][key].fType == 101){
+                let tab = this.genericGridsterPolicy['body'][key];
+                tab['1240'].layout.y = currentY;        
+  
+              }
+            }
             makeGridsterPolicy(
               this.gridsterPolicy['body'],
               this.fields,
@@ -2149,7 +2215,7 @@ export class DetailViewComponent implements OnInit, OnDestroy {
             );
 
             //!THIS SHOULD BE OPTIMIZED LATER
-
+            console.log("Canvas Keys in type ", this.canvasKeysInType)
             if (this.canvasKeysInType && this.canvasKeysInType.length > 0) {
               let canvasChilds: any = {};
               for (let key of this.canvasKeysInType) {
@@ -2246,7 +2312,7 @@ export class DetailViewComponent implements OnInit, OnDestroy {
           if(this.genericGridsterPolicy)
             {
               this.foundValueTypeField = findObjectByKey(this.genericGridsterPolicy['body'], 'valueType');
-              this.commonService.setLabelButtonValueType(this.foundValueTypeField.fValue)
+              this.commonService.setLabelButtonValueType(this.foundValueTypeField?.fValue)
               console.log('foundValues',this.genericGridsterPolicy['body'],this.foundValueTypeField);
             }
         },
@@ -3095,7 +3161,7 @@ export class DetailViewComponent implements OnInit, OnDestroy {
         // query: [['_id', 'in', [this.resourceId]]],
       };
 
-      if (this.collection == 'workflows') delete updateData['typeId'];
+      // if (this.collection == 'workflows') delete updateData['typeId'];
       if (this.viewMapId) updateData.viewMapId.push(this.viewMapId);
 
       console.log('updated data in global save', updateData);
@@ -3135,7 +3201,10 @@ export class DetailViewComponent implements OnInit, OnDestroy {
         },
         (error) => {
           console.log('!! error from updateAPI');
-
+          this.isBodyLoading = false;
+          if (this.bodyContainer) {
+            this.bodyContainer.nativeElement.style.display = 'block';
+          }
           this.snackBar.openFromComponent(
             ToasterComponent,
             showAPIStatus([], ''),

@@ -825,7 +825,7 @@ export class FormBuilderComponent implements OnInit, OnChanges {
       this.magicModeToggleSubscription.unsubscribe();
 
     if (this.grid) {
-      this.grid.destroy(false);
+      this.grid.destroy(true);
     }
     // if (this.element !== undefined && this.element.key !== undefined)
     // this.commonService.deleteGlobalSave(this.element.key);
@@ -934,7 +934,7 @@ export class FormBuilderComponent implements OnInit, OnChanges {
           this.renderer.setStyle(element, 'border', '1px solid #30D5C8');
       }
 
-      let element = document.getElementById(this.element.key);
+      let element = document.getElementById(this.element.key + (this.element._id || ''));
       let totalHeight = 0;
 
       //console.log('This is the gridstack', element, this.gridsterPolicy);
@@ -1400,8 +1400,12 @@ export class FormBuilderComponent implements OnInit, OnChanges {
   onDataEmitted(newData: any) {
     this.fieldsFormArray.controls.forEach((control, index) => {
       if (control instanceof FormGroup) {
+        
         const formGroup = control as FormGroup;
-        const valueOptionsControl = formGroup.get('valueOptions');
+        let valueOptionsControl = formGroup.get('valueOptions');
+        if(this.inMagicModal){
+          valueOptionsControl = formGroup.get('magicModalvalueOptions');
+        }
 
         if (valueOptionsControl) {
           const valueOptionsArray = valueOptionsControl as FormArray;
@@ -1409,6 +1413,7 @@ export class FormBuilderComponent implements OnInit, OnChanges {
         }
       }
     });
+    console.log('data emitted',newData,this.fieldsFormArray)
   }
 
   childArray: any; //! mostly deprecated
@@ -2171,6 +2176,8 @@ export class FormBuilderComponent implements OnInit, OnChanges {
         isVisible: true,
       };
     }
+
+    
     this.backendService.updateAPI(data).subscribe(
       (result: any) => {
         let apiResponse = returnAPIStatus(result.data);
@@ -2326,7 +2333,7 @@ export class FormBuilderComponent implements OnInit, OnChanges {
         if (item && item.fValue && Number.isInteger(item.fValue)) {
           returnGroup = this.formBuilder.group({
             [item.key]: new FormControl(
-              { value: item.fValue.toFixed(1), disabled: !item?.canEdit },
+              { value: /^-?\d+\.\d+$/.test(item.fValue) ? item.value.toFixed(1) : item.fValue, disabled: !item?.canEdit },
               [this.floatValidator],
             ),
           });
@@ -3080,6 +3087,11 @@ export class FormBuilderComponent implements OnInit, OnChanges {
       }
     }
 
+    //!TEMPORARY HARDCODE FOR WORKFLOWS
+    if(this.collection == 'workflows' && this.resourceId != undefined){
+      updateData['typeId'] = this.resourceId
+    }
+
     this.isLoading = true;
     this.backendService.updateAPI(updateData).subscribe(
       (result: any) => {
@@ -3095,6 +3107,11 @@ export class FormBuilderComponent implements OnInit, OnChanges {
               const valueKey = Object.keys(value)[0];
               if (valueKey == resultKey) {
                 value[valueKey] = resultData[resultKey];
+              }
+               if(this.inMagicModal){
+                if (valueKey == ('magicModal'+resultKey)) {
+                  value[valueKey] = resultData[resultKey];
+                }
               }
             });
             // if (this.oldValue[resultKey] != undefined) {

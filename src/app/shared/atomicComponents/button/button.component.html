@@ -132,6 +132,7 @@
     [svgIcon]="'buttonLoader'"
   ></mat-icon>
 </label>
+
 <button
   *ngIf="element.childs != undefined"
   [matMenuTriggerFor]="menu"
@@ -170,6 +171,7 @@
     *ngIf="element.fIcon"
   ></mat-icon>
 </button>
+
 <div class="matmenuContent">
   <mat-menu #menu="matMenu" (close)="closeMenu()">
     <!-- changes have occurred -->

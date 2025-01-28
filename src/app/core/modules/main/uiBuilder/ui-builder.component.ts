@@ -1226,8 +1226,8 @@ export class UiBuilderComponent {
             changedItems[id] = node;
           });
           this.changedItems = { ...this.changedItems, ...changedItems };
-          console.log('Change has triggered');
-          if (
+          console.log('Change has triggered ',items,this.grid.opts);
+              if (
             !this.uiFieldChangeDueToIncorrectDrop &&
             !this.dialogFieldDropped &&
             this.isChangeEvent &&
@@ -2751,7 +2751,7 @@ export class UiBuilderComponent {
       this.changeTabHeightSubscription.unsubscribe();
     if (this.subscription) this.subscription.unsubscribe();
     if (this.grid) {
-      this.grid.destroy(false);
+      this.grid.destroy(true);
     }
   }
 

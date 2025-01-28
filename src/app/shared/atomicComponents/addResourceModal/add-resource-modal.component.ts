@@ -515,7 +515,8 @@ export class AddRecourceModalComponent {
       this.commonService.setselectElementForAddResource(
         this.singleSelectedElement != null
           ? {
-              key: this.singleSelectedElement._id,
+              // key: this.singleSelectedElement.key,
+              _id: this.singleSelectedElement._id,
               name: this.singleSelectedElement.name,
             }
           : null,

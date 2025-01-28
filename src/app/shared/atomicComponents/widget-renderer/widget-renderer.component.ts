@@ -530,7 +530,7 @@ console.log('allWidgetData', allWidgetData,this.policy._id);
 
     const commands: any[] = [];
     let value = element.fValue;
-    console.log('widgetData ',this.widgetData);
+    console.log('widgetData ',structuredClone (this.widgetData),structuredClone(this.widgetInformation));
     if (
       this.widgetData.parameterFields &&
       this.widgetData.parameterFields[0].valueType != 0 &&
@@ -543,10 +543,13 @@ console.log('allWidgetData', allWidgetData,this.policy._id);
       }
     }
     this.widgetInformation?.resourceId?.forEach((resourceId: string) => {
-      commands.push({
-        _id: resourceId,
-        [this.widgetData.parameterFields[0].key]: value,
-      });
+      if(this.widgetData.parameterFields){
+
+        commands.push({
+          _id: resourceId,
+          [this.widgetData.parameterFields[0].key]: value,
+        });
+      }
     });
 
     // const dataKeys = Object.keys(data);

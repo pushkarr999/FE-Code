@@ -758,6 +758,10 @@ export class ListViewComponent implements OnInit {
           let tablekey = tableKeys.find((tablekey: any) => {
             return tablekey.elementType == 0;
           });
+
+          if(this.activePage < 1){
+            this.activePage = 1;
+          }
           skip = `${tablekey.key} skip ${
             (this.activePage - 1) * this.limitFromViewMap
           }`;
@@ -1515,6 +1519,12 @@ export class ListViewComponent implements OnInit {
 
     limit = `${tablekey.key} limit ${this.resourcePerPage}`;
 
+    if(this.activePage < 1){
+      this.activePage = 1;
+    }
+    if(this.activeGroupbyPage < 1){
+      this.activeGroupbyPage = 1;
+    }
     skip = `${tablekey.key} skip ${
       this.isGroupPage
         ? (this.activeGroupbyPage > 0
@@ -1651,19 +1661,19 @@ export class ListViewComponent implements OnInit {
         !this.breadcrumb.length ||
         (lastCrumb &&
           crumb &&
-          ((crumb.url != lastCrumb.url &&
+          ((crumb?.url != lastCrumb?.url &&
             lastCrumb.params.tabId == crumb.params.tabId) ||
             lastCrumb.params.tabId != crumb.params.tabId))
       ) {
         if (
           (secondLastCrumb &&
-            secondLastCrumb.url == 'graphical' &&
-            crumb.url == lastCrumb.url) ||
-          (crumb.url != lastCrumb.url &&
-            lastCrumb.params.collectionId == crumb.params.collectionId &&
-            lastCrumb.params.tabId == crumb.params.tabId) ||
-          (lastCrumb.params.collectionId != crumb.params.collectionId &&
-            lastCrumb.params.tabId != crumb.params.tabId)
+            secondLastCrumb?.url == 'graphical' &&
+            crumb?.url == lastCrumb?.url) ||
+          (crumb?.url != lastCrumb?.url &&
+            lastCrumb?.params.collectionId == crumb?.params.collectionId &&
+            lastCrumb?.params.tabId == crumb?.params.tabId) ||
+          (lastCrumb?.params.collectionId != crumb?.params.collectionId &&
+            lastCrumb?.params.tabId != crumb?.params.tabId)
         ) {
           this.breadcrumb.pop();
         }

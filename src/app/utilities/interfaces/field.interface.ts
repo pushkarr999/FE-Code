@@ -58,6 +58,7 @@ export default interface FieldInterface {
     label?: string;
     fValue?: any;
     canEdit?: boolean;
+    oldKey?: string
   }>;
   label?: string;
   placeholder?: string;

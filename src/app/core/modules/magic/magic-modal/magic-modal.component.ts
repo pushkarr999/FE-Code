@@ -807,7 +807,7 @@ export class MagicModalComponent {
         if(this.genericGridsterPolicy)
         {
           this.foundValueTypeField = findObjectByKey(this.genericGridsterPolicy['body'], 'magicModalvalueType');
-          this.commonService.setLabelButtonValueType(this.foundValueTypeField.fValue)
+          this.commonService.setLabelButtonValueType(this.foundValueTypeField?.fValue)
           console.log('foundValues',this.genericGridsterPolicy['body'],this.foundValueTypeField);
         }
 

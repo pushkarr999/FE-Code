@@ -122,7 +122,7 @@ export class ToggleComponent implements ControlValueAccessor {
     }
   }
   stopPropogation(event: any) {
-    console.log('Clicked the toggle', event);
+    console.log('Clicked the toggle', event,this.element.key );
 
     //!HARDCODE FOR NOW
     if(this.element.key == "developerToggle"){
@@ -130,6 +130,7 @@ export class ToggleComponent implements ControlValueAccessor {
     }
   }
   valueChanged(value: boolean) {
+    console.log('$toggle change ');
     this.element.fValue = value;
     this.valueChange.emit({ value: value, key: this.element.key });
     //This is for caption label
@@ -198,6 +199,7 @@ export class ToggleComponent implements ControlValueAccessor {
         }
       }
     }
+    console.log('$toggle cta ',this.element);
     setTimeout(() => {
       this.commonService.callCta(this.element);
     }, 500);

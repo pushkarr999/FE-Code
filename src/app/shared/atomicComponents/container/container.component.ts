@@ -797,7 +797,7 @@ export class ContainerComponent {
       this.reCalculateContainerLayoutSubscription.unsubscribe();
 
     if (this.grid) {
-      this.grid.destroy(false);
+      this.grid.destroy(true);
     }
   }
 

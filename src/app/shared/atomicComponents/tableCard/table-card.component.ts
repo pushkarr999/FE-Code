@@ -168,6 +168,8 @@ export class TableCardComponent {
     //this function calls read API
     if (this.element._id) {
       //fetch saved viewMap
+      console.log("THIS IS THE OTHER VIEWMAP",this.commonService.getOtherViewMaps(),this.element);
+      
       this.viewMap = this.commonService.getOtherViewMaps()[this.element._id];
       this.viewMapId =
         this.commonService.getOtherViewMaps()[this.element._id]._id;

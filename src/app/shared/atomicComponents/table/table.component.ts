@@ -1119,58 +1119,60 @@ export class TableComponent implements OnChanges, AfterViewInit {
         }
       });
 
-    this.widgetDragStartSubscription = this.commonService
-      .getWidgetDragStart()
-      .subscribe((obj: any) => {
-        console.log('This is widget drag start');
-        this.grid.batchUpdate(true);
-        let element = document.getElementById(
-          this.element._id + this.gridKey + 'table',
-        );
-
-        if (element) {
-          const column = element.querySelectorAll('.grid-stack-item');
-
-          column.forEach((userItem: any) => {
-            const columnKey = userItem.id.substring(8, 16);
-
-            const mouseOverHandler = (event: MouseEvent) =>
-              this.onMouseOver(event, userItem);
-            const mouseLeaveHandler = (event: MouseEvent) =>
-              this.onMouseLeave(event, userItem);
-
-            userItem.addEventListener('mouseover', mouseOverHandler);
-            userItem.addEventListener('mouseleave', mouseLeaveHandler);
-
-            // Store the handlers to remove them later
-            this.eventHandlers.set(userItem, {
-              mouseover: mouseOverHandler,
-              mouseleave: mouseLeaveHandler,
+    if(!this.isInsideTableCard){
+      this.widgetDragStartSubscription = this.commonService
+        .getWidgetDragStart()
+        .subscribe((obj: any) => {
+          console.log('This is widget drag start');
+          this.grid.batchUpdate(true);
+          let element = document.getElementById(
+            this.element._id + this.gridKey + 'table',
+          );
+  
+          if (element) {
+            const column = element.querySelectorAll('.grid-stack-item');
+  
+            column.forEach((userItem: any) => {
+              const columnKey = userItem.id.substring(8, 16);
+  
+              const mouseOverHandler = (event: MouseEvent) =>
+                this.onMouseOver(event, userItem);
+              const mouseLeaveHandler = (event: MouseEvent) =>
+                this.onMouseLeave(event, userItem);
+  
+              userItem.addEventListener('mouseover', mouseOverHandler);
+              userItem.addEventListener('mouseleave', mouseLeaveHandler);
+  
+              // Store the handlers to remove them later
+              this.eventHandlers.set(userItem, {
+                mouseover: mouseOverHandler,
+                mouseleave: mouseLeaveHandler,
+              });
+            });
+          }
+  
+          let gridItems: any = this.grid.getGridItems();
+          gridItems.forEach((item: GridItemHTMLElement) => {
+            this.grid.update(item, {
+              noMove: true,
+              locked: true,
             });
           });
-        }
-
-        let gridItems: any = this.grid.getGridItems();
-        gridItems.forEach((item: GridItemHTMLElement) => {
-          this.grid.update(item, {
-            noMove: true,
-            locked: true,
-          });
+          this.grid.batchUpdate(false);
+          let contentElement = obj.element.querySelector('.grid-stack-content');
+          let id: string = contentElement
+            ? contentElement.id.substring(0, 8)
+            : '';
+          const newClassName = 'grid-stack-placeholder';
+          let newClassStyles = ALLOWED_PLACEHOLDER;
+  
+          const styleElement = this.renderer.createElement('style');
+          styleElement.innerHTML = `.tableClass > .${newClassName} { ${newClassStyles} }`;
+          this.renderer.appendChild(this.grid.el, styleElement);
+  
+          this.dynamicallyAddedStyle = styleElement;
         });
-        this.grid.batchUpdate(false);
-        let contentElement = obj.element.querySelector('.grid-stack-content');
-        let id: string = contentElement
-          ? contentElement.id.substring(0, 8)
-          : '';
-        const newClassName = 'grid-stack-placeholder';
-        let newClassStyles = ALLOWED_PLACEHOLDER;
-
-        const styleElement = this.renderer.createElement('style');
-        styleElement.innerHTML = `.tableClass > .${newClassName} { ${newClassStyles} }`;
-        this.renderer.appendChild(this.grid.el, styleElement);
-
-        this.dynamicallyAddedStyle = styleElement;
-      });
+    }
 
     this.magicModeToggleSubscription = this.commonService
       .getMagicModeToggle()

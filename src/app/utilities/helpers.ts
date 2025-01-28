@@ -567,7 +567,7 @@ export const addAffectee = (
             }
           }
         }
-
+        console.log("Per pol defination is here ", perPol)
         if (
           (!!perPol.affectee && perPol.affectee.length != 0) ||
           (!!perPol['1240'] &&
@@ -575,6 +575,7 @@ export const addAffectee = (
             perPol['1240'].affectee.length != 0)
         ) {
           const affectee = perPol.affectee;
+          console.log("Per pol affectee is here ", affectee)
           for (let aff of affectee) {
             if (
               !!aff.action &&
@@ -2500,12 +2501,13 @@ export function getDependentFieldData(
 }
 
 export function getDependentFieldDataByFieldView(
-  gridsterPolicy: any,
+  commonService: CommonService,
   dependentFields: Array<string>,
 ) {
   let result: any = {};
   let policy: any = {};
-
+  let gridsterPolicy = commonService.getGridsterPolicy()
+  let genericPolicy = commonService.getGenericGridsterPolicy()
   function traverseFields(fields: { [_id: string]: FieldInterface }) {
     for (const fieldId in fields) {
       const field = fields[fieldId];
@@ -2520,10 +2522,18 @@ export function getDependentFieldDataByFieldView(
       }
     }
   }
-
-  if (gridsterPolicy['header']) traverseFields(gridsterPolicy['header']);
-  if (gridsterPolicy['body']) traverseFields(gridsterPolicy['body']);
-  if (gridsterPolicy['footer']) traverseFields(gridsterPolicy['header']);
+  
+  if(genericPolicy){
+    if (genericPolicy['header']) traverseFields(genericPolicy['header'] as {[_id: string]: FieldInterface});
+    if (genericPolicy['body']) traverseFields(genericPolicy['body'] as {[_id: string]: FieldInterface});
+    if (genericPolicy['footer']) traverseFields(genericPolicy['footer']  as {[_id: string]: FieldInterface});
+  }
+  
+  if(gridsterPolicy){
+    if (gridsterPolicy['header']) traverseFields(gridsterPolicy['header'] as {[_id: string]: FieldInterface});
+    if (gridsterPolicy['body']) traverseFields(gridsterPolicy['body'] as {[_id: string]: FieldInterface});
+    if (gridsterPolicy['footer']) traverseFields(gridsterPolicy['footer'] as {[_id: string]: FieldInterface});
+  }
 
   return [result, policy];
 }
@@ -3690,13 +3700,14 @@ export function applyAffectedv2(
           fieldDef = findFieldByKeyInPolicy(aff, gridsterPolicy['body']);
         }
       }
+      console.log("Per pol fieldDef is here ", structuredClone(fieldDef))
       if (!!fieldDef && !!fieldDef['1240'] && fieldDef['1240'].affected) {
         for (let aff of fieldDef['1240'].affected) {
           let reCalculate = false;
           const dependentFields = aff.dependentFields;
           if (dependentFields.length != 0) {
             let [dependentFieldData, dependentField] =
-              getDependentFieldDataByFieldView(policy, dependentFields);
+              getDependentFieldDataByFieldView(commonService as CommonService, dependentFields);
             const userCredentials = commonservice?.getUserCredentials();
             console.log('Logging the visibility data', dependentFieldData);
             if (dependentFieldData) {

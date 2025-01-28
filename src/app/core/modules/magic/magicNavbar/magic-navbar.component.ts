@@ -2850,6 +2850,17 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
       ) {
         field.fValue = (this.selectedElement as any)[field.key];
       }
+
+      console.log("THIS IS THE FIELD",field);
+      
+      if((field.key == 'readSource' || field.key == 'partialEdit') &&
+        !selectedKeys.includes(field.key as string)){
+          field.fValue = undefined;
+      }
+      if((field.key == 'formType') &&
+        !selectedKeys.includes(field.key as string)){
+          field.fValue = [];
+      }
       if (
         field.visibleType &&
         !field.visibleType?.includes(this.selectedElement.fType)
@@ -2858,7 +2869,9 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
       } else {
         field.hidden = false;
       }
+
     });
+
 
     this.fieldsTabProperties.forEach((field: FieldInterface) => {
       // field.fValuex` = '';

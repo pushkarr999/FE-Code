@@ -2,8 +2,9 @@
   <div class="popupHeader">
     <div [ngClass]="'ucHeaderContainer'">
       <!-- <app-label-text [item]="headerPolicy"></app-label-text> -->
+      <!-- magicModeEnabled && -->
       <app-magic-button
-        *ngIf="magicModeEnabled && isDeveloperMode"
+        *ngIf=" isDeveloperMode"
         (click)="toggleDevMode()"
         [element]="{
           elementType: 9,
