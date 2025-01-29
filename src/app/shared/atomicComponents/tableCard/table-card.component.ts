@@ -302,19 +302,19 @@ export class TableCardComponent {
           newFieldFormat[tableKey.key]['query'] = `${
             this.element.relation?.localKey
           } in [${this.element.fValue.map((item: any) => {
-            return `'${item._id}'`;
+            return `'${item?._id}'`;
           })}]`;
         } else if (newFieldFormat[tableKey.key]['query'] == undefined) {
           newFieldFormat[tableKey.key]['query'] = `${
             this.element.relation?.localKey
           } in [${this.element.fValue.map((item: any) => {
-            return `'${item._id}'`;
+            return `'${item?._id}'`;
           })}]`;
         } else {
           newFieldFormat[tableKey.key]['query'] = ` and ${
             this.element.relation?.localKey
           } in [${this.element.fValue.map((item: any) => {
-            return `'${item._id}'`;
+            return `'${item?._id}'`;
           })}]`;
         }
       }
@@ -328,19 +328,19 @@ export class TableCardComponent {
           newFieldFormat[tableKey.key]['query'] = `${
             this.element.relation?.queryKey
           } in [${this.element.fValue.map((item: any) => {
-            return `'${item._id}'`;
+            return `'${item?._id}'`;
           })}]`;
         } else if (newFieldFormat[tableKey.key]['query'] == undefined) {
           newFieldFormat[tableKey.key]['query'] = `${
             this.element.relation?.queryKey
           } in [${this.element.fValue.map((item: any) => {
-            return `'${item._id}'`;
+            return `'${item?._id}'`;
           })}]`;
         } else {
           newFieldFormat[tableKey.key]['query'] = ` and ${
             this.element.relation?.queryKey
           } [${this.element.fValue.map((item: any) => {
-            return `'${item._id}'`;
+            return `'${item?._id}'`;
           })}]`;
         }
       }
@@ -434,7 +434,24 @@ export class TableCardComponent {
         this.fields = structuredClone(result.result.fields);
         this.fieldView = structuredClone(result.result.fieldView);
         this.data = structuredClone(result.result.data);
-
+        let editModeToggle = {}
+        let headerKeys = Object.keys(this.gridstackPolicy['header']);
+          let paginatorValue;
+          headerKeys.forEach((headerKey: string) => {
+            //add one to paginator
+            console.log("THIS IS THE KEYS",structuredClone(this.gridstackPolicy['header'][headerKey]['1240']?.valRepresentation));
+            
+            if((this.gridstackPolicy['header'][headerKey].key.includes('toggle') || this.gridstackPolicy['header'][headerKey]['1240']?.valRepresentation == 19)){
+              let fValue = structuredClone(this.gridstackPolicy['header'][headerKey]?.fValue)
+              console.log("THIS IS THE KEYS IF",structuredClone(this.gridstackPolicy['header'][headerKey]));
+              if(fValue == undefined || fValue == null){
+                fValue = false;
+              }
+              editModeToggle = this.gridstackPolicy['header'][headerKey];
+              this.data[this.gridstackPolicy['header'][headerKey].key] = fValue;
+            }
+            
+          });
         //append data to table if aoo is present
         if (this.element.fType == 19) {
           if (this.element.key && this.tableKeys.length == 1 && this.data) {
@@ -464,7 +481,7 @@ export class TableCardComponent {
           this.gridstackPolicy['header'],
           result.result.fields,
           result.result.fieldView,
-          result.result.data,
+          this.data,
           fValueLength, //pass deviceCount here
           this.resourcePerPage, //pass items per page hardcode 50
           this.activePage, //always first page is 1 while init
@@ -519,6 +536,9 @@ export class TableCardComponent {
         this.oldM2mRows = structuredClone(
           this.gridstackPolicy['body'][tableField._id]['1240']['fValue'],
         );
+
+        if(Object.keys(editModeToggle).length > 0)
+        this.editModeToggle(editModeToggle);
         // console.log("to be added in groupby element", result);
 
         // this.tableKeys.forEach((tableKey) => {
@@ -714,6 +734,7 @@ export class TableCardComponent {
           //add 1 to paginator
           let headerKeys = Object.keys(this.gridstackPolicy['header']);
           let paginatorValue;
+          let editModeToggleObject = {}
           headerKeys.forEach((headerKey: string) => {
             //add one to paginator
             if (this.gridstackPolicy['header'][headerKey].fType == 20) {
@@ -730,6 +751,13 @@ export class TableCardComponent {
               data[this.gridstackPolicy['header'][headerKey].key] =
                 paginatorValue;
             }
+
+            if((this.gridstackPolicy['header'][headerKey].key.includes('toggle') || this.gridstackPolicy['header'][headerKey]['1240']?.valRepresentation == 19)){
+              const fValue = structuredClone(this.gridstackPolicy['header'][headerKey].fValue)
+              data[this.gridstackPolicy['header'][headerKey].key] = fValue;
+              editModeToggleObject = this.gridstackPolicy['header'][headerKey];
+            }
+            
           });
 
           data[this.gridstackPolicy['body'][keys[0]].key] = tableData;
@@ -762,6 +790,9 @@ export class TableCardComponent {
           );
           addAffectee(this.commonService, this.gridstackPolicy);
 
+          if(Object.keys(editModeToggleObject).length > 0){
+            this.editModeToggle(editModeToggleObject);
+          }
           this.snackBar.openFromComponent(
             ToasterComponent,
             showAPIStatus(
@@ -1227,7 +1258,7 @@ export class TableCardComponent {
       // this.oldM2mRows[index].fType = row.valueType;
       console.log('$row ', row, row.key != '');
       if (
-        (row._id == null || row._id == undefined || row._id == '') &&
+        (row._id == null || row._id == undefined || row._id == '' ||row._id == '--') &&
         row.key != ''
       ) {
         row = structuredClone(row);
@@ -1511,12 +1542,23 @@ export class TableCardComponent {
         }
         data[this.gridstackPolicy['header'][headerKey].key] = paginatorValue;
       }
+
+      if((this.gridstackPolicy['header'][headerKey].key.includes('toggle') || this.gridstackPolicy['header'][headerKey]['1240']?.valRepresentation == 19)){
+        const fValue = structuredClone(this.gridstackPolicy['header'][headerKey].fValue)
+        data[this.gridstackPolicy['header'][headerKey].key] = fValue;
+      }
     });
     this.gridstackPolicy['body'][tableField._id]['1240']['fValue'] =
       this.gridstackPolicy['body'][tableField._id]['1240']['fValue'].splice(
         0,
         this.resourcePerPage,
       );
+
+      // this.gridstackPolicy['body'][tableField._id]['fValue'] =
+      // this.gridstackPolicy['body'][tableField._id]['fValue']?.splice(
+      //   0,
+      //   this.resourcePerPage,
+      // );
     makeGridsterPolicy(
       this.gridstackPolicy['header'],
       this.fields,
@@ -1560,13 +1602,14 @@ export class TableCardComponent {
         let updateSource = this.element.dbConfig?.source;
         let updateKey = this.element.key;
         let fValueManyToMany = this.element.fValue;
-        let resultIds = [];
+        let resultIds:any = [];
         let newIds = structuredClone(result);
         if (!fValueManyToMany) {
           fValueManyToMany = [];
         }
 
         for (let value of fValueManyToMany) {
+          if(value)
           resultIds.push(value['_id']);
         }
 
@@ -1622,13 +1665,18 @@ export class TableCardComponent {
                 let keys = Object.keys(this.gridstackPolicy['body']);
                 let response = result.data[0].data[this.element.key || ''];
                 let responseLength = response.length;
-                let oldData = this.gridstackPolicy['body'][keys[0]].fValue;
+                let oldData = this.gridstackPolicy['body'][keys[0]]['1240']?.fValue;
+                let elementData = this.element.fValue;
 
                 let newData = response.filter((item: any) =>
                   newIds.includes(item._id),
                 );
 
                 let finalData = newData.concat(oldData);
+
+                // console.log("THIS IS THE DATA",oldData, newData, finalData);
+                
+                this.element.fValue = finalData;
 
                 if (finalData.length > this.resourcePerPage) {
                   while (finalData.length > this.resourcePerPage) {
@@ -1656,38 +1704,45 @@ export class TableCardComponent {
                     data[this.gridstackPolicy['header'][headerKey].key] =
                       paginatorValue;
                   }
+
+                  if((this.gridstackPolicy['header'][headerKey].key.includes('toggle') || this.gridstackPolicy['header'][headerKey]['1240']?.valRepresentation == 19)){
+  
+                    const fValue = structuredClone(this.gridstackPolicy['header'][headerKey].fValue)
+                    data[this.gridstackPolicy['header'][headerKey].key] = fValue;
+                  }
                 });
 
                 console.log('This is the data now', data);
-                makeGridsterPolicy(
-                  this.gridstackPolicy['header'],
-                  this.fields,
-                  this.fieldView,
-                  data,
-                  150, //pass deviceCount here
-                  this.resourcePerPage, //pass items per page hardcode 50
-                  this.activePage, //always first page is 1 while init
-                  this.commonService,
-                  'list',
-                  {},
-                );
-                // this.element.fValue = result.data[0].data[this.element.key || ''];
-                makeGridsterPolicy(
-                  this.gridstackPolicy['body'],
-                  this.fields,
-                  this.fieldView,
-                  data,
-                  150, //pass deviceCount here
-                  this.resourcePerPage, //pass items per page hardcode 50
-                  this.activePage, //always first page is 1 while init
-                  this.commonService,
-                  'list',
-                  {},
-                );
-                addAffectee(this.commonService, this.gridstackPolicy);
-                // this.getViewData(this.readAPIData.query, this.readAPIData.projection,
-                //     this.readAPIData.fieldviews_id, this.readAPIData.skip, this.readAPIData.limit,
-                //     this.readAPIData.sort);
+                // makeGridsterPolicy(
+                //   this.gridstackPolicy['header'],
+                //   this.fields,
+                //   this.fieldView,
+                //   data,
+                //   150, //pass deviceCount here
+                //   this.resourcePerPage, //pass items per page hardcode 50
+                //   this.activePage, //always first page is 1 while init
+                //   this.commonService,
+                //   'list',
+                //   {},
+                // );
+                // // this.element.fValue = result.data[0].data[this.element.key || ''];
+                // makeGridsterPolicy(
+                //   this.gridstackPolicy['body'],
+                //   this.fields,
+                //   this.fieldView,
+                //   data,
+                //   150, //pass deviceCount here
+                //   this.resourcePerPage, //pass items per page hardcode 50
+                //   this.activePage, //always first page is 1 while init
+                //   this.commonService,
+                //   'list',
+                //   {},
+                // );
+                // addAffectee(this.commonService, this.gridstackPolicy);
+           
+                this.getViewData(this.readAPIData.query, this.readAPIData.projection,
+                    this.readAPIData.fieldviews_id, this.readAPIData.skip, this.readAPIData.limit,
+                    this.readAPIData.sort);
 
                 this.snackBar.openFromComponent(
                   ToasterComponent,
@@ -1725,6 +1780,8 @@ export class TableCardComponent {
   editModeToggle(element: FieldInterface) {
     // this.tableCardBodyLoading = true;
     let bodyKeys = Object.keys(this.gridstackPolicy['body']);
+    console.log("EDIT MODE TOGGLE CALLED",structuredClone(element));
+    
     if (bodyKeys.length > 0) {
       let bodyPolicy = this.gridstackPolicy['body'][bodyKeys[0]];
       let columnKeys = Object.keys(bodyPolicy.childs);

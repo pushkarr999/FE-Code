@@ -94,12 +94,12 @@ export class TextareaComponent implements ControlValueAccessor {
         panelClass: 'custom-panel-class',
         data: { element: this.selectedElement },
       }) as any;
-    } else if (!this.magicModeEnabled || this.inMagicModal) {
+    } else if (!this.magicModeEnabled || this.inMagicModal ) {
       this.dialogRef = this.dialog.open(MagicExpressionBuilderComponent, {
         height: '79.53%', // 55rem
         width: '79.1%', // 35rem
         panelClass: '',
-        data: { element: this.selectedElement },
+        data: { element: this.element },
       }) as any;
     }
   }

@@ -546,7 +546,7 @@ export class PopupComponent implements OnInit, AfterViewInit {
   }
   cssStringToJson(styleString: string): string {
     // Remove the surrounding curly braces and trim any leading/trailing whitespace
-    styleString = styleString.replace(/^\{|\}$/g, '').trim();
+    styleString = styleString?.replace(/^\{|\}$/g, '').trim();
 
     // Split the input string by semicolons to get individual style properties
     const styleArray = styleString.split(';');

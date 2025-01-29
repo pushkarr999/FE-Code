@@ -34,7 +34,7 @@
       (click)="callCta(element)"
       [ngClass]="[
         element.childs !== undefined ? 'cursorClass' : '',
-        !element.canEdit&&!element.edit?.isEditable ? 'disabled' : '',
+        !element.canEdit || !element.edit?.isEditable ? 'disabled' : '',
       ]"
     ></mat-icon>
 
@@ -46,7 +46,7 @@
       (click)="callCta(element)"
       [ngClass]="[
         element.childs !== undefined ? 'cursorClass' : '',
-        !element.canEdit ? 'disabled' : '',
+        !element.canEdit || !element.edit?.isEditable ? 'disabled' : '',
       ]"
     ></mat-icon>
 
@@ -65,7 +65,7 @@
     [ngClass]="[
       element.childs !== undefined ? 'cursorClass' : '',
       selected ? 'strokeColor' : '',
-      !element.canEdit ? 'disabled' : '',
+      !element.canEdit || !element.edit?.isEditable ? 'disabled' : '',
     ]"
     class="hoverStates"
   ></mat-icon>

@@ -169,6 +169,9 @@ export class NavbarViewComponent {
             this.fieldViewData,
             {},
           );
+
+          this.navbarPolicy['body'] = structuredClone(this.navbarPolicy['body'])
+
         }
 
         if (element.type == 'create') {

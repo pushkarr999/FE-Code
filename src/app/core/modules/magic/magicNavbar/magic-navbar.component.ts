@@ -518,8 +518,8 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
       // elementType: 8,
       placeholder: 'Select type',
       valueOptions: [
-        { key: 0, label: 'MongoDB' },
-        { key: 1, label: 'InfluxDB' },
+        { key: 0, label: 'Application' },
+        { key: 1, label: 'Time Series' },
       ],
     },
     {

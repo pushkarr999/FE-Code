@@ -131,6 +131,7 @@ export default interface FieldInterface {
   visibleType?: number[];
   dbConfig?: {
     source: string;
+    dbType:number;
     collectionType: boolean;
   };
   relation?: {

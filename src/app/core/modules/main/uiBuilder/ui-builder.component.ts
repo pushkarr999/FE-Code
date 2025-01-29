@@ -1070,6 +1070,8 @@ export class UiBuilderComponent {
               // },
             };
 
+      // console.log("THIS IS THE OPTIONS",structuredClone(this.unitOptions),structuredClone(this.rowOptions));
+      
       this.grid = GridStack.init(this.rowOptions, element);
 
       this.grid.column(this.totalColumns, 'none');
@@ -2777,6 +2779,8 @@ export class UiBuilderComponent {
     }
 
     if (changes['gridsterPolicy'] && this.gridsterPolicy) {
+      // console.log("THERE ARE CHANGES IN POLICY");
+      
       if (
         this.gridKey == 'body' &&
         Object.keys(this.gridsterPolicy).length == 0

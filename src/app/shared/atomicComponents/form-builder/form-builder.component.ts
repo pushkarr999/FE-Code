@@ -400,10 +400,11 @@ export class FormBuilderComponent implements OnInit, OnChanges {
       .subscribe((obj: any) => {
         let contentElement = obj.element.querySelector('.grid-stack-content');
         let id: string = contentElement
-          ? contentElement.id.substring(0, 8)
-          : '';
-
-        let element: any = document.getElementById(this.element.key || '');
+        ? contentElement.id.substring(0, 8)
+        : '';
+        
+        // let element: any = document.getElementById(this.element.key || '');
+        let element: any = document.getElementById(this.element.key + (this.element._id || ''));
         const newClassName = 'grid-stack-placeholder';
         let newClassStyles = '';
 
@@ -479,7 +480,7 @@ export class FormBuilderComponent implements OnInit, OnChanges {
       .subscribe((obj: any) => {
         this.dialogFieldDropped = true;
         //console.log('Cleared event handlers get drag stop', this.eventHandlers);
-        let element: any = document.getElementById(this.element.key || '');
+        let element: any = document.getElementById(this.element.key + (this.element._id || ''));
         if (element) {
           // Remove all event listeners
           this.eventHandlers.forEach((handlers, element) => {
@@ -1059,7 +1060,7 @@ export class FormBuilderComponent implements OnInit, OnChanges {
           //delete dropped widget
           console.log('Dropped a widget');
 
-          let elementN: any = document.getElementById(this.element.key || '');
+          let elementN: any = document.getElementById(this.element.key + (this.element._id || ''));
           //console.log('Cleared event handlers', this.eventHandlers, elementN);
           if (elementN) {
             this.onMouseOverToggle = false;
@@ -1836,6 +1837,9 @@ export class FormBuilderComponent implements OnInit, OnChanges {
   }
 
   openNewFieldDialog(item: any, layout: any, id: string, type: number): void {
+    //removing turquoise borders
+    let formElement = document.getElementById(this.element.key + 'form');
+    this.renderer.removeStyle(formElement, 'border');
     const openDialog = this.dialog.open(NewFieldModalComponent, {
       height: id == '5' || id == '16' ? '323px' : '248px',
       width: '320px',

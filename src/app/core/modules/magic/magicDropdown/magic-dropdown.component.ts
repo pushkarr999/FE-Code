@@ -801,39 +801,41 @@ export class MagicDropdownComponent implements OnChanges {
     this.isLoading = true;
     this.backendService.readv4(data).subscribe(
       (result: any) => {
-        if (
-          this.element.valueOptions &&
-          this.element.valueOptions?.length > 0
-        ) {
-          result.result.data.listTable.forEach((lT: any) => {
-            const getIndex = this.element.valueOptions?.findIndex(
-              (valOp) => valOp.key === lT.key,
-            );
-            if (getIndex == -1) {
-              this.element.valueOptions?.push({ ...lT, label: lT.name });
+        if(result.result.data.listTable){
+          if (
+            this.element.valueOptions &&
+            this.element.valueOptions?.length > 0
+          ) {
+            result.result.data.listTable.forEach((lT: any) => {
+              const getIndex = this.element.valueOptions?.findIndex(
+                (valOp) => valOp.key === lT.key,
+              );
+              if (getIndex == -1) {
+                this.element.valueOptions?.push({ ...lT, label: lT.name });
+              }
+            });
+            if (this.element.valueOptions.length > 6) {
+              this.element.valueOptions.splice(
+                this.element.valueOptions.length,
+                1,
+              );
             }
-          });
-          if (this.element.valueOptions.length > 6) {
-            this.element.valueOptions.splice(
-              this.element.valueOptions.length,
-              1,
+          } else {
+            this.element.valueOptions = result.result.data.listTable.map(
+              (data: any) => {
+                return {
+                  key: data._id,
+                  label: data.name,
+                  ...data,
+                };
+              },
             );
           }
-        } else {
-          this.element.valueOptions = result.result.data.listTable.map(
-            (data: any) => {
-              return {
-                key: data._id,
-                label: data.name,
-                ...data,
-              };
-            },
-          );
         }
         this.currentCount =
           result.result.data.paginator + this.element.valueOptions?.length;
         this.updatedValueOption();
-        // this.isLoading = false;
+        this.isLoading = false;
         this.isEmpty = false;
         // this.expression = this.expression.replaceAll(/\s/g, '');
         // this.expression = this.isMagicMode

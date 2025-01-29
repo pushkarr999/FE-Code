@@ -2829,6 +2829,7 @@ export class DetailViewComponent implements OnInit, OnDestroy {
                 if (!error) {
                   this.commonService.resetGlobalFormValue();
                   const qParams = this.activatedRoute.snapshot.queryParams;
+                  this.snackBar.openFromComponent(ToasterComponent,showAPIStatus(result.data,result.message))
                   this.route.navigate(['/list'], {
                     queryParams: {
                       collection: qParams['collection'],

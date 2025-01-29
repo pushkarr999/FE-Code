@@ -92,7 +92,7 @@ export class DropdownComponent
   @ViewChild('dropdown') dropdown!: MatSelect;
   ngOnInit(): void {
     this.isDropdownValueArray = this.checkDropdownValueisArray();
-    console.log('$dropdownAPiLIMIT ', structuredClone(this.dropDownApiLimit), structuredClone(this.fValueCount), this.element.name, this.element.fValue);
+    // console.log('$dropdownAPiLIMIT ', structuredClone(this.dropDownApiLimit), structuredClone(this.fValueCount), this.element.name, this.element.fValue);
     //setting fvalue count, isMultiple and dropdownApiLimit depeding on ftype
     if (
       (Array.isArray(this.element.fValue) || this.element.fValue == null) &&
@@ -204,17 +204,20 @@ export class DropdownComponent
     //insert _id in valueOptions
     // if (this.element.fType == 7) {
       if (this.element.valueOptions && Array.isArray(this.element.valueOptions))
+        console.log('valueOps before',this.element.key,structuredClone(this.element.valueOptions),this.element)
         this.element.valueOptions = this.element.valueOptions?.map(
           (valueOption: any) => {
             return {
-              _id: valueOption.key,
+              _id: valueOption._id,
               ...valueOption,
               label: valueOption.name || valueOption.label,
               oldKey: valueOption['key'],
+              key: valueOption[this.keyToMap],
             };
           },
         );
     // }
+    console.log('valueOps after',structuredClone(this.element.valueOptions))
 
     //if for types m2o,m2m,o2m
     if (
@@ -310,6 +313,18 @@ export class DropdownComponent
 
       if (this.element.valueOptions && Array.isArray(this.element.valueOptions))
         this.element.valueOptions?.forEach((item: any) => {
+
+
+
+              if (
+      this.element.relation?.queryKey != null &&
+      this.element.relation?.queryKey != undefined &&
+      this.element.relation?.queryKey
+    ) {
+      this.keyToMap = this.element.relation?.queryKey || (this.keyToMap as any);
+    }
+
+
 
           this.idNameMap[item[this.keyToMap]] = item.label
             ? item.label
@@ -669,18 +684,23 @@ export class DropdownComponent
   
               //assign valueOptions
               let results: any = result.result.data.listTable;
+              console.log('finalresultsbefore',element.valueOptions,result.result.data.listTable);
   
               //concat existing and result
+              let valueOptionKeys= []
               let existingValOptions = structuredClone(element.valueOptions);
-  
+              if(existingValOptions && existingValOptions.length > 0){
+                valueOptionKeys = results?.map((item:any)=> item?.key) 
+              }
               if (existingValOptions && existingValOptions.length > 0) {
                 for (let option of existingValOptions) {
-                  if (option.key != undefined) {
+                  if (option.key != undefined && !valueOptionKeys.includes(option.key)) {
                     // option = { ...option, oldKey: option.key}
                     results.push(option);
                   }
                 }
               }
+              console.log('finalresults',results);
               // element.valueOptions = result.result.data.listTable; concatinating below instead of just assigning
               element.valueOptions = results;
   
@@ -766,11 +786,12 @@ export class DropdownComponent
 
     //set the idFvalue to the select dropdown state
     this.idFvalue = event.value;
-
+    console.log('recalc',this.idFvalue);
     //handles condition and inserts correct value in idFvalue array
     if (Array.isArray(this.idFvalue)) {
       this.idFvalue = this.idFvalue.map((key: any) => {
         const value: any = this.getObjectById(key);
+        console.log('recalc value',value,key);
         return value[this.keyToMap];
       });
     }
@@ -821,6 +842,7 @@ export class DropdownComponent
   }
 
   getObjectById(id: string) {
+  console.log('recalcobj',id,this.element.valueOptions)
     let value = this.element.valueOptions?.find(
       (option: IValueOptions) => option['key'] == id,
     );

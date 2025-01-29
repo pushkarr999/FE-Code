@@ -3692,7 +3692,7 @@ export function applyAffectedv2(
   const commonservice = new CommonService();
   const genericPolicy = commonService?.getGenericGridsterPolicy();
   const gridsterPolicy = commonService?.getGridsterPolicy();
-  console.log("Policy is given ", policy, " checkPolicy ", checkPolicy)
+  // console.log("Policy is given ", policy, " checkPolicy ", checkPolicy)
   if (!!aff && !!aff.ref_id && !!aff.action) {
     // const affectee = field.affectee as Array<{
     //   ref_id: string;
@@ -3739,7 +3739,7 @@ export function applyAffectedv2(
           fieldDef = findFieldByKeyInPolicy(aff, policy['body'])
         }
       }
-      console.log("Per pol fieldDef is here ", structuredClone(fieldDef))
+      // console.log("Per pol fieldDef is here ", structuredClone(fieldDef))
       if (!!fieldDef && !!fieldDef['1240'] && fieldDef['1240'].affected) {
         for (let aff of fieldDef['1240'].affected) {
           let reCalculate = false;
@@ -3770,7 +3770,7 @@ export function applyAffectedv2(
               }
               if (expr === 'visible.isVisible') reCalculate = true;
             }
-            console.log('fieldDef', structuredClone(fieldDef), exprReturn);
+            // console.log('fieldDef', structuredClone(fieldDef), exprReturn);
 
             if (
               Object.keys(exprReturn || {}).length != 0 &&
@@ -3779,7 +3779,7 @@ export function applyAffectedv2(
               const unflattenExprR = unflattenExprReturn(exprReturn);
               const updatedField = updateJSON(fieldDef, unflattenExprR);
               fieldDef = structuredClone(updatedField);
-              console.log('fieldDef update', structuredClone(fieldDef), exprReturn);
+              // console.log('fieldDef update', structuredClone(fieldDef), exprReturn);
               if (resize && reCalculate) {
                 commonService?.setReCalculateContainer(resize);
               }

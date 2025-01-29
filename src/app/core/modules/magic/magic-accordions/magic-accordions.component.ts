@@ -1207,12 +1207,12 @@ export class MagicAccordionsComponent implements OnInit, OnChanges {
         valRepresentation: 18,
         canEdit: true,
       },
-      {
-        key: 0,
-        label: 'Text',
-        valRepresentation: 0,
-        canEdit: true,
-      },
+      // {
+      //   key: 0,
+      //   label: 'Text',
+      //   valRepresentation: 0,
+      //   canEdit: true,
+      // },
     ],
     canEdit: true,
     disabled: false,

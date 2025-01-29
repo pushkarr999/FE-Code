@@ -13,12 +13,14 @@ import { BackendService } from '../../commonServices/backend.service';
 import { CommonService } from '../../commonServices/common.service';
 import { Router } from '@angular/router';
 import { UNAUTHORIZED } from 'src/app/utilities/constants/statusCode';
+import { OverlayContainer } from '@angular/cdk/overlay';
 // import { AuthService } from './auth.service'; // Make sure you have a service to handle authentication logic
 
 @Injectable()
 export class AuthInterceptorService implements HttpInterceptor {
   constructor(
     private authService: BackendService,
+    private overlayContainer: OverlayContainer,
     private commonService: CommonService,
     private router: Router,
   ) {}
@@ -70,9 +72,22 @@ export class AuthInterceptorService implements HttpInterceptor {
                 // If refreshing the token fails, handle the error (e.g., redirect to login)
                 // this.authService.logout();
                 // if (err.status === UNAUTHORIZED) {
+                  // this.snackbar.openFromComponent(ToasterComponent,showAPIStatus([],'Access Revoked'))
                 localStorage.clear();
                 sessionStorage.clear();
                 this.router.navigate(['/login']);
+                const overlayElement = this.overlayContainer.getContainerElement();
+
+                // Close and remove all overlay elements
+                overlayElement.querySelectorAll('.cdk-overlay-pane').forEach((overlay) => {
+                  (overlay as HTMLElement).remove();
+                });
+              
+                // Remove the backdrop manually (if any)
+                overlayElement.querySelectorAll('.cdk-overlay-backdrop').forEach((backdrop) => {
+                  (backdrop as HTMLElement).remove();
+                });
+                
                 // }
                 return throwError(err);
               }),

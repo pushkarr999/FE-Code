@@ -89,12 +89,11 @@
     class="textBox small"
     [ngStyle]="{
       cursor:
-        (element.canEdit ||
-          element['1240'].canEdit ||
-          element.edit?.isEditable) &&
-        (!magicModeEnabled || inMagicModal)
-          ? 'text'
-          : 'not-allowed',
+        !element.canEdit ||
+        !element.edit?.isEditable ||
+        (magicModeEnabled && !inMagicModal)
+          ? 'not-allowed'
+          : 'pointer'
     }"
     appearance="outline"
     *ngIf="
@@ -106,6 +105,13 @@
           element.visibility != VISIBILITY_ENUM['LABEL']))
     "
   >
+  <!-- (element.canEdit ||
+          element['1240'].canEdit ||
+          element.edit?.isEditable) &&
+        (!magicModeEnabled || inMagicModal)
+          ? 'text'
+          : 'not-allowed', -->
+          
     <div *ngIf="element && element.prefixIcon" class="prefixIconClass">
       <mat-icon
         [svgIcon]="element.prefixIcon"

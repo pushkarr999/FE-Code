@@ -138,7 +138,7 @@ export class InviteModalComponent {
   }
   element = {
     '1240': {
-      valRepresentation: 20,
+      valRepresentation: 37,
       layout: {
         x: 0,
         y: 0,
@@ -159,6 +159,10 @@ export class InviteModalComponent {
       projectionKey: 'name',
       queryKey: '_id',
     },
+    edit:{
+      isEditable: true,
+    },
+    'edit.isEditable': true,
     fType: 7,
     placeHolder: 'Select a role',
     valueOptions: [],
