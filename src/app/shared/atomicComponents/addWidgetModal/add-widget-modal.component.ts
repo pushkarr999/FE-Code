@@ -288,7 +288,10 @@ export class AddWidgetModalComponent {
             );
           }
         },
-        (error) => {
+        (error) => {          
+          if(error.status == 401){
+            this.dialogRef.close();
+          }
           this.showToaster(
             { isError: true },
             'Failed to add widget. Please try again.',

@@ -829,9 +829,9 @@ export class MagicAccordionsComponent implements OnInit, OnChanges {
         canEdit: true,
       },
       {
-        key: 30,
-        label: 'Text Box with Copy',
-        valRepresentation: 30,
+        key: 18,
+        label: 'Date and Time',
+        valRepresentation: 18,
         canEdit: true,
       },
     ],
@@ -1282,6 +1282,83 @@ export class MagicAccordionsComponent implements OnInit, OnChanges {
   };
 
   //ONE TO MANY MANY TO MANY
+
+  oneToManyDropdown1440: any = {
+    name: 'Visualization types',
+    key: '1440.valRepresentation',
+    valueOptions: [
+      {
+        key: 49,
+        label: 'JSON Viewer',
+        valRepresentation: 49,
+        canEdit: true,
+      },
+    ],
+    canEdit: true,
+    disabled: false,
+  };
+
+  oneToManyDropdown1240: any = {
+    name: 'Visualization types',
+    placeHolder: 'Visualization',
+    key: '1240.valRepresentation',
+    valueOptions: [
+      {
+        key: 49,
+        label: 'JSON Viewer',
+        valRepresentation: 49,
+        canEdit: true,
+      },
+    ],
+    canEdit: true,
+    disabled: false,
+  };
+
+  oneToManyDropdown900: any = {
+    name: 'Visualization types',
+    key: '900.valRepresentation',
+    valueOptions: [
+      {
+        key: 49,
+        label: 'JSON Viewer',
+        valRepresentation: 49,
+        canEdit: true,
+      },
+    ],
+    canEdit: true,
+    disabled: false,
+  };
+
+  oneToManyDropdown600: any = {
+    name: 'Visualization types',
+    key: '600.valRepresentation',
+    valueOptions: [
+      {
+        key: 49,
+        label: 'JSON Viewer',
+        valRepresentation: 49,
+        canEdit: true,
+      },
+    ],
+    canEdit: true,
+    disabled: false,
+  };
+
+  oneToManyDropdown500: any = {
+    name: 'Visualization types',
+    key: '500.valRepresentation',
+    valueOptions: [
+      {
+        key: 49,
+        label: 'JSON Viewer',
+        valRepresentation: 49,
+        canEdit: true,
+      },
+    ],
+    canEdit: true,
+    disabled: false,
+  };
+
   manyToManyDropdown1440: any = {
     name: 'Visualization types',
     key: '1440.valRepresentation',
@@ -1953,8 +2030,7 @@ export class MagicAccordionsComponent implements OnInit, OnChanges {
       }
 
       if (
-        (this.element.fType == REV_TYPE_ENUM['MANY2MANY'] ||
-          this.element.fType == REV_TYPE_ENUM['ONE2MANY']) &&
+        (this.element.fType == REV_TYPE_ENUM['MANY2MANY']) &&
         this.element.valueType == REV_VALUETYPE_ENUM['ARRAY_OF_OBJECT']
       ) {
         console.log('[FOUND] found a many to many field');
@@ -1972,6 +2048,29 @@ export class MagicAccordionsComponent implements OnInit, OnChanges {
           this.element['600.valRepresentation'];
 
         this.manyToManyDropdown500.fValue =
+          this.element['500.valRepresentation'];
+      }
+
+      if (
+        (
+          this.element.fType == REV_TYPE_ENUM['ONE2MANY']) &&
+        this.element.valueType == REV_VALUETYPE_ENUM['ARRAY_OF_OBJECT']
+      ) {
+        console.log('[FOUND] found a many to many field');
+
+        this.oneToManyDropdown1440.fValue =
+          this.element['1440.valRepresentation'];
+
+        this.oneToManyDropdown1240.fValue =
+          this.element['1240.valRepresentation'];
+
+        this.oneToManyDropdown900.fValue =
+          this.element['900.valRepresentation'];
+
+        this.oneToManyDropdown600.fValue =
+          this.element['600.valRepresentation'];
+
+        this.oneToManyDropdown500.fValue =
           this.element['500.valRepresentation'];
       }
 
@@ -2098,6 +2197,7 @@ export class MagicAccordionsComponent implements OnInit, OnChanges {
       this.defaultViewDropdown900.valueOptions = defaultViewOption;
       this.defaultViewDropdown600.valueOptions = defaultViewOption;
       this.defaultViewDropdown500.valueOptions = defaultViewOption;
+      //why are we converting to string
       (this.stringDropdown1240.fValue =
         this.element['1240.valRepresentation'] + ''),
         (this.booleanDropdown1240.fValue =
@@ -2112,6 +2212,8 @@ export class MagicAccordionsComponent implements OnInit, OnChanges {
           this.element['1240.valRepresentation']),
         (this.manyToManyDropdown1240.fValue =
           this.element['1240.valRepresentation'] + ''),
+          (this.oneToManyDropdown1240.fValue =
+            this.element['1240.valRepresentation']),
         (this.relatedDropdown1240.fValue =
           this.element['1240.valRepresentation'] + '');
     }

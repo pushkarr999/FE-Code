@@ -1,4 +1,4 @@
-import { Component, Input, ViewChild } from '@angular/core';
+import { Component, Input, SimpleChanges, ViewChild } from '@angular/core';
 import { MatMenu, MatMenuTrigger } from '@angular/material/menu';
 import { CompactType, DisplayGrid, GridType } from 'angular-gridster2';
 import { CommonService } from 'src/app/core/commonServices/common.service';
@@ -35,6 +35,10 @@ export class IconComponent {
         }
       }
     }
+  }
+
+  ngOnChanges(changes: SimpleChanges) {
+    console.log("Changes detected in icon")
   }
 
   closeMenu() {

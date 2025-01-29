@@ -7,6 +7,7 @@
   padding-right: 4px;
   flex-direction: column;
   height: calc(99% - 1rem);
+
   .title {
     font-family: Poppins;
     font-size: 24px;
@@ -16,13 +17,16 @@
 
     margin-bottom: 3.5rem;
   }
+
   .searchField {
     width: 100%;
     height: 40px;
+
     .internalSearch {
       width: 250px;
     }
   }
+
   .orgCards {
     width: 100%;
     height: 100%;
@@ -30,6 +34,7 @@
     padding-top: 8px;
   }
 }
+
 .loaderClass {
   display: flex;
   // height: 25rem;
@@ -37,6 +42,7 @@
   align-items: center;
   height: 99%;
 }
+
 .iconStyle {
   justify-content: center;
   align-content: center;
@@ -45,6 +51,7 @@
   height: 1rem;
   width: 1rem;
 }
+
 .buttonLoader {
   width: 24px;
   height: auto;
@@ -56,8 +63,16 @@
   -webkit-mask: radial-gradient(farthest-side, #0000 calc(100% - 4px), #000 0);
   animation: l13 1s infinite linear;
 }
+
 @keyframes l13 {
   100% {
     transform: rotate(1turn);
   }
+}
+
+.noOrgUc {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
 }

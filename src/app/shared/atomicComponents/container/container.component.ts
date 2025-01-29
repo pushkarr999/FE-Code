@@ -728,7 +728,6 @@ export class ContainerComponent {
       .subscribe((data) => {
         const isMagicEnabled = this.commonService.getMagicMode();
         const containerArray = [this.element];
-        // containerKeys.forEach((key) => {
 
         containerArray.forEach((containerObject: any) => {
           const output = fixLayoutWithScreenSize(

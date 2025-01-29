@@ -138,7 +138,7 @@ export class InviteModalComponent {
   }
   element = {
     '1240': {
-      valRepresentation: 37,
+      valRepresentation: 20,
       layout: {
         x: 0,
         y: 0,
@@ -151,6 +151,7 @@ export class InviteModalComponent {
     },
     visibility: 3,
     canEdit: true,
+    valueType:  3,
     fValue: '',
     fIcon: 'removeUC',
     relation: {

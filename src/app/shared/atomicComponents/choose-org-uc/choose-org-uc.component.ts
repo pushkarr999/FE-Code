@@ -23,112 +23,7 @@ export class ChooseOrgUcComponent implements OnInit, OnChanges {
   @Input() isChangeOrgModal: boolean = false;
   @Output() orgSelected: EventEmitter<any> = new EventEmitter<any>();
   // @Output() loader: EventEmitter<boolean> = new EventEmitter<boolean>();
-  orgList: Array<any> = [
-    {
-      title: 'Org 1',
-      icon: 'delete',
-    },
-    {
-      title: 'Org 2',
-      icon: 'magicAdd',
-    },
-    {
-      title: 'Org 1',
-      icon: 'delete',
-    },
-    {
-      title: 'Org 2',
-      icon: 'magicAdd',
-    },
-    {
-      title: 'Org 1',
-      icon: 'delete',
-    },
-    {
-      title: 'Org 2',
-      icon: 'magicAdd',
-    },
-    {
-      title: 'Org 1',
-      icon: 'delete',
-    },
-    {
-      title: 'Org 2',
-      icon: 'magicAdd',
-    },
-    {
-      title: 'Org 1',
-      icon: 'delete',
-    },
-    {
-      title: 'Org 2',
-      icon: 'magicAdd',
-    },
-    {
-      title: 'Org 1',
-      icon: 'delete',
-    },
-    {
-      title: 'Org 2',
-      icon: 'magicAdd',
-    },
-    {
-      title: 'Org 1',
-      icon: 'delete',
-    },
-    {
-      title: 'Org 2',
-      icon: 'magicAdd',
-    },
-    {
-      title: 'Org 1',
-      icon: 'delete',
-    },
-    {
-      title: 'Org 2',
-      icon: 'magicAdd',
-    },
-    {
-      title: 'Org 1',
-      icon: 'delete',
-    },
-    {
-      title: 'Org 2',
-      icon: 'magicAdd',
-    },
-    {
-      title: 'Org 1',
-      icon: 'delete',
-    },
-    {
-      title: 'Org 2',
-      icon: 'magicAdd',
-    },
-    {
-      title: 'Org 1',
-      icon: 'delete',
-    },
-    {
-      title: 'Org 2',
-      icon: 'magicAdd',
-    },
-    {
-      title: 'Org 1',
-      icon: 'delete',
-    },
-    {
-      title: 'Org 2',
-      icon: 'magicAdd',
-    },
-    {
-      title: 'Org 1',
-      icon: 'delete',
-    },
-    {
-      title: 'Org 2',
-      icon: 'magicAdd',
-    },
-  ];
+  orgList: Array<any> = [];
   filteredOrgList: Array<any> = [];
   searchOrgElement = {
     placeHolder: 'Search',
@@ -145,7 +40,7 @@ export class ChooseOrgUcComponent implements OnInit, OnChanges {
     private backendService: BackendService,
     private snackBar: MatSnackBar,
     private router: Router,
-  ) {}
+  ) { }
   isLoading: boolean = false;
   searchOrg() {
     const filtered = this.orgList.filter((org) => {
@@ -168,47 +63,48 @@ export class ChooseOrgUcComponent implements OnInit, OnChanges {
         orgs_id: userCredentials.orgId,
         collection: 'users',
         fields: {
-          nameOfOrgs: 1,
-          orgs: 1,
-          query: `_id eq '${userCredentials.userId}'`,
+          // nameOfOrgs: 1,
+          orgs: {
+            idx: 1,
+            orgs_id: 1,
+            query: `_id eq '${userCredentials.userId}' and orgs.users_state eq true `,
+
+          },
+          // query: `_id eq '${userCredentials.userId}'`,
         },
       };
       this.isLoading = true;
       this.backendService.readv4(data).subscribe((result: any) => {
         console.log('orgs list read result', result.result.data);
-        if (result.result.data.nameOfOrgs) {
+        if (result.result.data.orgs) {
           // orgs = result.result.data.nameOfOrgs.map((org: any) => ({
           //   title: name,
           //   orgs_id: org._id,
           //   orgs_name: org.name,
           // }));
-          const orgs = result.result.data.nameOfOrgs
-            .filter((org: any) =>
-              result.result.data.orgs.some(
-                (user: any) => user.orgs_id === org._id && user.users_state,
-              ),
-            )
-            .map((org: any) => ({
-              title: org.name,
-              orgs_id: org._id,
-              orgs_name: org.name,
-            }));
-
-          orgs?.forEach(
-            (org: { orgs_id: any; orgs_name: any; departments_id: any }) => {
-              const indexOf = this.orgList.findIndex(
-                (savedOrg) => savedOrg.orgs_id == org.orgs_id,
-              );
-              if (indexOf == -1) {
-                this.orgList.push({
-                  title: org.orgs_name,
-                  orgs_id: org.orgs_id,
-                  departments_id: org.departments_id,
-                  icon: 'magicAdd',
-                });
-              }
-            },
-          );
+          const orgs = result.result.data.orgs.map((org: any) => ({
+            title: org.orgs_id.name,
+            orgs_id: org.orgs_id._id,
+            orgs_name: org.orgs_id.name,
+            icon: 'magicAdd',
+          }));
+          this.orgList = orgs
+          console.log('$orgList ', this.orgList,userCredentials.orgId);
+          // orgs?.forEach(
+          //   (org: { orgs_id: any; orgs_name: any; }) => {
+          //     const indexOf = this.orgList.findIndex(
+          //       (savedOrg) => savedOrg.orgs_id == org.orgs_id,
+          //     );
+          //     if (indexOf == -1) {
+          //       this.orgList.push({
+          //         title: org.orgs_id.orgs_name,
+          //         orgs_id: org.orgs_id._id,
+          //         icon: 'magicAdd',
+          //       });
+          //     }
+          //   },
+          // );
+          this.filteredOrgList = this.orgList|| [];
         }
         this.isLoading = false;
       });

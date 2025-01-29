@@ -5,9 +5,9 @@
   [ngStyle]="{
     visibility: gridInitialized ? 'visible' : 'hidden',
     height:
-      (emptyTable && !magicModeEnabled) || isLoading
+      ((emptyTable && !magicModeEnabled) || isLoading) && !isInsideTableCard
         ? '320px'
-        : sfgData.sfg_type == 'group'
+        : ((emptyTable && !magicModeEnabled) || isLoading) && isInsideTableCard? '100%': sfgData.sfg_type == 'group'
           ? 'stretch'
           : currentView == 'list'
             ? (dataSource.data.length + 1) * 32 + 8 + 'px'

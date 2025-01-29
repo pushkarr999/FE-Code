@@ -111,7 +111,9 @@ export class MainComponent {
   toggleDeveloperMode() {
     this.developerModeEnabled = !this.developerModeEnabled;
 
-    const newQuery = { developer: this.developerModeEnabled };
+    const newQuery = { 
+      developer: this.developerModeEnabled 
+    };
     this.viewMapRecordField.fValue = false;
     localStorage.setItem('viewMapMode', false + '');
     this.commonService.setViewmapModeSubscription(false);
@@ -1494,7 +1496,7 @@ export class MainComponent {
           relativeTo: this.route,
           queryParams: {
             magic: true,
-            developer: this.developerModeEnabled,
+            developer: this.developerModeEnabled, // Comment later
           },
           queryParamsHandling: 'merge',
           // preserve the existing query params in the route
@@ -1617,8 +1619,8 @@ export class MainComponent {
               relativeTo: this.route,
               queryParams: {
                 magic: null,
-                developer: this.developerModeEnabled,
                 typeId: null,
+                developer: this.developerModeEnabled,
               },
               queryParamsHandling: 'merge',
               // preserve the existing query params in the route

@@ -128,11 +128,12 @@ export const makeGridsterPolicy = (
           fields[fieldIndex].edit?.condition?.expr != undefined &&
           (fields[fieldIndex].edit?.condition?.expr as string).length > 0
         ) {
-          evaluateEditCondtions(fields[fieldIndex], data);
+          evaluateEditCondtions(fields[fieldIndex], data, fields);
         } else {
           fields[fieldIndex].canEdit =
-            fields[fieldIndex].edit?.isEditable &&
-            fields[fieldIndex].access_control;
+          fields[fieldIndex].edit?.isEditable &&
+          fields[fieldIndex].access_control;
+          console.log("Field in makeGridsterPolicy ", structuredClone(fields[fieldIndex]))
         }
       }
       if (fields[fieldIndex].access_view) {
@@ -581,8 +582,14 @@ export const addAffectee = (
               !!aff.action &&
               aff.action.includes(AFFECTED_ACTION['onLoad'])
             ) {
+              console.log("Logging the state of componentPolicy",componentPolicy)
               // commonService.setApplyAffectee(aff);
-              applyAffectedv2({ field: aff }, policy, commonService);
+              if(componentPolicy!=null){
+                applyAffectedv2({ field: aff }, policy, commonService,false,true);  
+              }else{
+
+                applyAffectedv2({ field: aff }, policy, commonService);
+              }
               // if (!!genericPolicy) {
               //   applyAffectedv2({ field: aff }, genericPolicy);
               // }
@@ -708,21 +715,21 @@ export const addAffectee = (
   }
 };
 
-export const evaluateEditCondtions = (field: FieldInterface, data: any) => {
+export const evaluateEditCondtions = (field: FieldInterface, data: any, fields: Array<FieldInterface>) => {
   if (field.edit !== undefined && field.edit.condition !== undefined) {
     const newData = getFilteredData(
       data,
       field.edit.condition.dependentField as string[],
       field.key as string,
+      fields
     );
     const functionExpression = evaluateFunction(
       field.edit.condition.expr,
       newData,
       {},
     );
-
     field.canEdit =
-      field?.edit?.isEditable && functionExpression && field.access_control;
+    field?.edit?.isEditable && functionExpression && field.access_control;
     field.disabled = !field.canEdit; // temporarily commenting this
   }
   return field;
@@ -731,12 +738,18 @@ export const getFilteredData = (
   data: any,
   fields: string[],
   fieldKey: string,
+  fieldsArr: Array<FieldInterface>
 ) => {
   data = structuredClone(data);
   const newData: any = {};
   for (let key in data) {
-    if (fields.includes(key) || key == fieldKey) {
+    if (fields.includes(key)) {
       newData[key] = data[key];
+    }else {
+      const fieldById = fieldsArr.find((fArr) => fields.includes(fArr._id as string))
+      if(fieldById && fieldById.key === key){
+        newData[key] = data[key]
+      }
     }
   }
   return newData;
@@ -2503,6 +2516,8 @@ export function getDependentFieldData(
 export function getDependentFieldDataByFieldView(
   commonService: CommonService,
   dependentFields: Array<string>,
+  gridPolicy: any,
+  checkPolicy?: boolean
 ) {
   let result: any = {};
   let policy: any = {};
@@ -2533,6 +2548,12 @@ export function getDependentFieldDataByFieldView(
     if (gridsterPolicy['header']) traverseFields(gridsterPolicy['header'] as {[_id: string]: FieldInterface});
     if (gridsterPolicy['body']) traverseFields(gridsterPolicy['body'] as {[_id: string]: FieldInterface});
     if (gridsterPolicy['footer']) traverseFields(gridsterPolicy['footer'] as {[_id: string]: FieldInterface});
+  }
+
+  if(checkPolicy){
+    if (gridPolicy['header']) traverseFields(gridPolicy['header'] as {[_id: string]: FieldInterface});
+    if (gridPolicy['body']) traverseFields(gridPolicy['body'] as {[_id: string]: FieldInterface});
+    if (gridPolicy['footer']) traverseFields(gridPolicy['footer'] as {[_id: string]: FieldInterface});
   }
 
   return [result, policy];
@@ -2605,6 +2626,14 @@ export function parseTypeSelectionAndM2MField(
             return fValue;
           } else {
             return data;
+          }
+        case REV_TYPE_ENUM["BOOLEAN"]:
+          if(element.valueOptions && element.valueOptions.length != 0){
+            const keyValue = value[element.key as string]
+            const valOpValue = element.valueOptions.find((valOp) => valOp.key === keyValue)
+            return valOpValue != undefined ? valOpValue.label : table ? '--' : null
+          }else{
+            return value[element.key as string]
           }
         default:
           return value[element.key as string] != undefined
@@ -3657,11 +3686,13 @@ export function applyAffectedv2(
   policy: any,
   commonService?: CommonService,
   resize = false,
+  checkPolicy?:boolean,
 ) {
   const aff = data.field;
   const commonservice = new CommonService();
   const genericPolicy = commonService?.getGenericGridsterPolicy();
   const gridsterPolicy = commonService?.getGridsterPolicy();
+  console.log("Policy is given ", policy, " checkPolicy ", checkPolicy)
   if (!!aff && !!aff.ref_id && !!aff.action) {
     // const affectee = field.affectee as Array<{
     //   ref_id: string;
@@ -3700,6 +3731,14 @@ export function applyAffectedv2(
           fieldDef = findFieldByKeyInPolicy(aff, gridsterPolicy['body']);
         }
       }
+      if(checkPolicy){
+        if(!fieldDef && policy['header']){
+          fieldDef = findFieldByKeyInPolicy(aff, policy['header'])
+        }
+        if(!fieldDef && policy['body']){
+          fieldDef = findFieldByKeyInPolicy(aff, policy['body'])
+        }
+      }
       console.log("Per pol fieldDef is here ", structuredClone(fieldDef))
       if (!!fieldDef && !!fieldDef['1240'] && fieldDef['1240'].affected) {
         for (let aff of fieldDef['1240'].affected) {
@@ -3707,7 +3746,7 @@ export function applyAffectedv2(
           const dependentFields = aff.dependentFields;
           if (dependentFields.length != 0) {
             let [dependentFieldData, dependentField] =
-              getDependentFieldDataByFieldView(commonService as CommonService, dependentFields);
+              getDependentFieldDataByFieldView(commonService as CommonService, dependentFields, policy, checkPolicy);
             const userCredentials = commonservice?.getUserCredentials();
             console.log('Logging the visibility data', dependentFieldData);
             if (dependentFieldData) {
@@ -3917,3 +3956,4 @@ export function changeValueAccordingToValueType(policy: any, values: any) {
   });
   return values;
 }
+

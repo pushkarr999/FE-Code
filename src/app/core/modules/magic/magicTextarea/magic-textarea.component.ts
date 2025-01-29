@@ -79,7 +79,7 @@ export class MagicTextareaComponent implements OnInit, OnDestroy {
       !this.isExpression &&
       this.element.valRepresentation !== REV_VAL_REPRESENTATION['VALUE_OPTION']
     ) {
-      this.element.fValue = JSON.stringify(this.element.fValue);
+      this.element.fValue = this.element.fValue ? JSON.stringify(this.element.fValue) : null;
     }
 
     if (
@@ -96,6 +96,25 @@ export class MagicTextareaComponent implements OnInit, OnDestroy {
     if (changes['selectedElement']) {
       this.clonedSelectedElement = structuredClone(this.selectedElement);
     }
+
+    if (changes['element']) {
+      if (this.element.key === 'expr.user') {
+        this.isExpression = true;
+        this.isSelection = false;
+      } else if (
+        this.element.key?.includes('.theme') ||
+        this.element.valRepresentation ===
+          REV_VAL_REPRESENTATION['VALUE_OPTION']
+      ) {
+        this.isSelection = true;
+        this.isExpression = false;
+        this.valOptions = this.selectedElement.valueOptions;
+      } else {
+        this.isExpression = false;
+        this.isSelection = false;
+      }
+    }
+
     this.valOptions = structuredClone(this.selectedElement.valueOptions || []);
   }
 
@@ -429,7 +448,7 @@ export class MagicTextareaComponent implements OnInit, OnDestroy {
     if (this.isExpression && this.activeTab == 3) {
       this.openExpressionBuilder();
       return;
-    } else if (this.isSelection && this.activeTab == 3) {
+    } else if ((this.isSelection && this.activeTab == 3)) {
       this.openValOptions(this.valOptions);
     } else {
       // if(this.element && this.element.key && /(500|900|1240).theme/.test(this.element.key)){

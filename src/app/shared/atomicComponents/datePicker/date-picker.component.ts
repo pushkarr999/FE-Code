@@ -39,7 +39,7 @@ export class DatePickerComponent implements ControlValueAccessor {
   @ViewChild('labelContent') labelContent!: ElementRef;
   tooltipText: any = '';
   @Input() set fValue(value: number | string) {
-    this.ngOnInit();
+    // this.ngOnInit();
   }
   @Output() emitOutput: EventEmitter<any> = new EventEmitter();
 
@@ -73,7 +73,8 @@ export class DatePickerComponent implements ControlValueAccessor {
       if (
         (typeof this.element.fValue === 'string' &&
           isNaN(parseInt(this.element.fValue))) ||
-        this.element.fValue.includes('/')
+          (typeof this.element.fValue === 'string' &&
+        this.element.fValue.includes('/'))
       ) {
         this.dateTimeInput = formatStrDateandTime(this.element.fValue);
       } else {

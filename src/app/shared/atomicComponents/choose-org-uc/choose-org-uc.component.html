@@ -14,7 +14,7 @@
       ></app-textbox>
     </div>
   </div>
-  <div class="orgCards" *ngIf="!isLoading">
+  <div class="orgCards" *ngIf="!isLoading && filteredOrgList.length > 0">
     <app-org-cards
       (emitClick)="chooseOrg($event)"
       (isLoading)="(isLoading)"
@@ -22,5 +22,5 @@
       [elementList]="filteredOrgList"
     ></app-org-cards>
   </div>
-  <div *ngIf="filteredOrgList.length == 0 && !isLoading">No orgs found</div>
+  <div class="noOrgUc" *ngIf="filteredOrgList.length == 0 && !isLoading">No orgs found</div>
 </div>

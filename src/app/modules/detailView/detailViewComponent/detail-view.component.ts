@@ -628,17 +628,17 @@ export class DetailViewComponent implements OnInit, OnDestroy {
             //extra conditions to avoid tab overlap
             let policyKeys = Object.keys(this.genericGridsterPolicy['body']);
             let currentY = 0;
-            for(let key of policyKeys){
-              if(this.genericGridsterPolicy['body'][key].fType == 104){
+            for (let key of policyKeys) {
+              if (this.genericGridsterPolicy['body'][key].fType == 104) {
                 let layout = this.genericGridsterPolicy['body'][key]?.[1240]?.layout?.rows;
                 currentY += layout
               }
             }
-            for(let key of policyKeys){
-              if(this.genericGridsterPolicy['body'][key].fType == 101){
+            for (let key of policyKeys) {
+              if (this.genericGridsterPolicy['body'][key].fType == 101) {
                 let tab = this.genericGridsterPolicy['body'][key];
-                tab['1240'].layout.y = currentY;        
-  
+                tab['1240'].layout.y = currentY;
+
               }
             }
           } else {
@@ -741,17 +741,17 @@ export class DetailViewComponent implements OnInit, OnDestroy {
             //extra conditions to avoid tab overlap
             let policyKeys = Object.keys(this.genericGridsterPolicy['body']);
             let currentY = 0;
-            for(let key of policyKeys){
-              if(this.genericGridsterPolicy['body'][key].fType == 104){
+            for (let key of policyKeys) {
+              if (this.genericGridsterPolicy['body'][key].fType == 104) {
                 let layout = this.genericGridsterPolicy['body'][key]?.[1240]?.layout?.rows;
                 currentY += layout
               }
             }
-            for(let key of policyKeys){
-              if(this.genericGridsterPolicy['body'][key].fType == 101){
+            for (let key of policyKeys) {
+              if (this.genericGridsterPolicy['body'][key].fType == 101) {
                 let tab = this.genericGridsterPolicy['body'][key];
-                tab['1240'].layout.y = currentY;        
-  
+                tab['1240'].layout.y = currentY;
+
               }
             }
           } else {
@@ -859,17 +859,17 @@ export class DetailViewComponent implements OnInit, OnDestroy {
             //extra conditions to avoid tab overlap
             let policyKeys = Object.keys(this.genericGridsterPolicy['body']);
             let currentY = 0;
-            for(let key of policyKeys){
-              if(this.genericGridsterPolicy['body'][key].fType == 104){
+            for (let key of policyKeys) {
+              if (this.genericGridsterPolicy['body'][key].fType == 104) {
                 let layout = this.genericGridsterPolicy['body'][key]?.[1240]?.layout?.rows;
                 currentY += layout
               }
             }
-            for(let key of policyKeys){
-              if(this.genericGridsterPolicy['body'][key].fType == 101){
+            for (let key of policyKeys) {
+              if (this.genericGridsterPolicy['body'][key].fType == 101) {
                 let tab = this.genericGridsterPolicy['body'][key];
-                tab['1240'].layout.y = currentY;        
-  
+                tab['1240'].layout.y = currentY;
+
               }
             }
           } else if (foundInGeneric == false) {
@@ -1084,17 +1084,17 @@ export class DetailViewComponent implements OnInit, OnDestroy {
             //extra conditions to avoid tab overlap
             let policyKeys = Object.keys(this.genericGridsterPolicy['body']);
             let currentY = 0;
-            for(let key of policyKeys){
-              if(this.genericGridsterPolicy['body'][key].fType == 104){
+            for (let key of policyKeys) {
+              if (this.genericGridsterPolicy['body'][key].fType == 104) {
                 let layout = this.genericGridsterPolicy['body'][key]?.[1240]?.layout?.rows;
                 currentY += layout
               }
             }
-            for(let key of policyKeys){
-              if(this.genericGridsterPolicy['body'][key].fType == 101){
+            for (let key of policyKeys) {
+              if (this.genericGridsterPolicy['body'][key].fType == 101) {
                 let tab = this.genericGridsterPolicy['body'][key];
-                tab['1240'].layout.y = currentY;        
-  
+                tab['1240'].layout.y = currentY;
+
               }
             }
           } else if (foundInGeneric == false) {
@@ -1171,17 +1171,17 @@ export class DetailViewComponent implements OnInit, OnDestroy {
             //extra conditions to avoid tab overlap
             let policyKeys = Object.keys(this.genericGridsterPolicy['body']);
             let currentY = 0;
-            for(let key of policyKeys){
-              if(this.genericGridsterPolicy['body'][key].fType == 104){
+            for (let key of policyKeys) {
+              if (this.genericGridsterPolicy['body'][key].fType == 104) {
                 let layout = this.genericGridsterPolicy['body'][key]?.[1240]?.layout?.rows;
                 currentY += layout
               }
             }
-            for(let key of policyKeys){
-              if(this.genericGridsterPolicy['body'][key].fType == 101){
+            for (let key of policyKeys) {
+              if (this.genericGridsterPolicy['body'][key].fType == 101) {
                 let tab = this.genericGridsterPolicy['body'][key];
-                tab['1240'].layout.y = currentY;        
-  
+                tab['1240'].layout.y = currentY;
+
               }
             }
 
@@ -1297,17 +1297,17 @@ export class DetailViewComponent implements OnInit, OnDestroy {
             //extra conditions to avoid tab overlap
             let policyKeys = Object.keys(this.genericGridsterPolicy['body']);
             let currentY = 0;
-            for(let key of policyKeys){
-              if(this.genericGridsterPolicy['body'][key].fType == 104){
+            for (let key of policyKeys) {
+              if (this.genericGridsterPolicy['body'][key].fType == 104) {
                 let layout = this.genericGridsterPolicy['body'][key]?.[1240]?.layout?.rows;
                 currentY += layout
               }
             }
-            for(let key of policyKeys){
-              if(this.genericGridsterPolicy['body'][key].fType == 101){
+            for (let key of policyKeys) {
+              if (this.genericGridsterPolicy['body'][key].fType == 101) {
                 let tab = this.genericGridsterPolicy['body'][key];
-                tab['1240'].layout.y = currentY;        
-  
+                tab['1240'].layout.y = currentY;
+
               }
             }
           } else if (foundInGeneric == false) {
@@ -1384,17 +1384,17 @@ export class DetailViewComponent implements OnInit, OnDestroy {
             //extra conditions to avoid tab overlap
             let policyKeys = Object.keys(this.genericGridsterPolicy['body']);
             let currentY = 0;
-            for(let key of policyKeys){
-              if(this.genericGridsterPolicy['body'][key].fType == 104){
+            for (let key of policyKeys) {
+              if (this.genericGridsterPolicy['body'][key].fType == 104) {
                 let layout = this.genericGridsterPolicy['body'][key]?.[1240]?.layout?.rows;
                 currentY += layout
               }
             }
-            for(let key of policyKeys){
-              if(this.genericGridsterPolicy['body'][key].fType == 101){
+            for (let key of policyKeys) {
+              if (this.genericGridsterPolicy['body'][key].fType == 101) {
                 let tab = this.genericGridsterPolicy['body'][key];
-                tab['1240'].layout.y = currentY;        
-  
+                tab['1240'].layout.y = currentY;
+
               }
             }
             makeGridsterPolicy(
@@ -1541,6 +1541,8 @@ export class DetailViewComponent implements OnInit, OnDestroy {
       .getApplyAffectee()
       .subscribe((data) => {
         if (data && data.field && !this.isMagicModeEnabled) {
+          console.log("THIS IS THE DATA", data);
+
           applyAffectedv2(
             data,
             this.genericGridsterPolicy,
@@ -1612,24 +1614,47 @@ export class DetailViewComponent implements OnInit, OnDestroy {
         a.download = fileName; // Change file name if needed
         a.click();
         window.URL.revokeObjectURL(url);
-        // Create a Blob from the response data
-        // const blob = new Blob([result.data], {
-        //   type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
-        // });
-
-        // // Create a link element to download the file
-        // const link = document.createElement('a');
-        // link.href = window.URL.createObjectURL(blob);
-        // link.download = 'dynamic_data.xlsx';
-        // link.click();
-
-        // // Clean up the URL object after downloading
-        // window.URL.revokeObjectURL(link.href);
+        this.snackBar.openFromComponent(ToasterComponent, {
+          duration: 5000,
+          horizontalPosition: 'start',
+          verticalPosition: 'bottom',
+          data: {
+            isSuccess: true,
+            title: `Data Exported Successfully`,
+            // message: 'Org created successfully',
+          },
+        });
       },
       (err) => {
-        console.log('error', err);
+        console.log('error', err); this.extractErrorMessage(err.error)
       },
     );
+  }
+  extractErrorMessage(blobError: Blob): void | string {
+    const reader = new FileReader();
+    reader.onload = () => {
+      try {
+        const errorJson = JSON.parse(reader.result as string);
+        console.error('Error message:', errorJson.message);
+        // return errorJson.message
+        this.snackBar.openFromComponent(ToasterComponent, {
+          duration: 5000,
+          horizontalPosition: 'start',
+          verticalPosition: 'bottom',
+          data: {
+            isError: true,
+            title: `Something went wrong`,
+            message: errorJson.message || 'Error',
+          },
+        });
+      } catch (e) {
+        console.error('Error parsing the error response:', e);
+      }
+    };
+    reader.onerror = () => {
+      console.error('Error reading the Blob error response');
+    };
+    reader.readAsText(blobError);
   }
   navigateToDeviceDetailPage(field: FieldInterface) {
     // detail?collection=devices&magic=true&tabId=00013212&collectionId=00013212&developer=false
@@ -1992,6 +2017,11 @@ export class DetailViewComponent implements OnInit, OnDestroy {
           ...newFieldFormat,
           query: `_id eq '${this.resourceId}' `,
         };
+      } else {
+        newFieldFormat = {
+          ...newFieldFormat,
+          query: `_id eq 'readResource' `,
+        };
       }
       const data = {
         orgs_id: userCredentials.orgId,
@@ -2034,7 +2064,7 @@ export class DetailViewComponent implements OnInit, OnDestroy {
             if (
               selectedElementData != null &&
               result.result.data[`${this.collection.slice(0, -1)}types_id`] ==
-                null
+              null
             ) {
               result.result.data[`${this.collection.slice(0, -1)}types_id`] =
                 selectedElementData;
@@ -2309,12 +2339,11 @@ export class DetailViewComponent implements OnInit, OnDestroy {
           if (tabKeys && Object.keys(tabKeys).length > 0) {
             this.fetchTabData(tabKeys, result.result.fieldView);
           }
-          if(this.genericGridsterPolicy)
-            {
-              this.foundValueTypeField = findObjectByKey(this.genericGridsterPolicy['body'], 'valueType');
-              this.commonService.setLabelButtonValueType(this.foundValueTypeField?.fValue)
-              console.log('foundValues',this.genericGridsterPolicy['body'],this.foundValueTypeField);
-            }
+          if (this.genericGridsterPolicy) {
+            this.foundValueTypeField = findObjectByKey(this.genericGridsterPolicy['body'], 'valueType');
+            this.commonService.setLabelButtonValueType(this.foundValueTypeField?.fValue)
+            console.log('foundValues', this.genericGridsterPolicy['body'], this.foundValueTypeField);
+          }
         },
         (error) => {
           console.log('!! error from read');
@@ -3301,7 +3330,7 @@ export class DetailViewComponent implements OnInit, OnDestroy {
       (result) => {
         this.removeWidgetFromViewMap(policy);
       },
-      (error: any) => {},
+      (error: any) => { },
     );
   }
 
@@ -3369,7 +3398,7 @@ export class DetailViewComponent implements OnInit, OnDestroy {
               );
             }
           },
-          (error: any) => {},
+          (error: any) => { },
         );
       }
     }
@@ -3433,7 +3462,7 @@ export class DetailViewComponent implements OnInit, OnDestroy {
         }
         // this.mockGetViewMap();
       },
-      (error) => {},
+      (error) => { },
     );
   }
 
@@ -3788,9 +3817,9 @@ export class DetailViewComponent implements OnInit, OnDestroy {
     try {
       const response = await fetch(
         window.location.protocol +
-          '//' +
-          window.location.hostname +
-          '/api/runPlaywrightTests',
+        '//' +
+        window.location.hostname +
+        '/api/runPlaywrightTests',
         {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },

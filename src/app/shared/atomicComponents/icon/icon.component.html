@@ -23,6 +23,7 @@
         parentPolicy['1240'].layout.cols >= 6,
     }"
   >
+  
     <mat-icon
       class="hoverStates"
       *ngIf="element.childs && !magicModeEnabled && element.canEdit"
@@ -33,7 +34,7 @@
       (click)="callCta(element)"
       [ngClass]="[
         element.childs !== undefined ? 'cursorClass' : '',
-        !element.canEdit ? 'disabled' : '',
+        !element.canEdit&&!element.edit?.isEditable ? 'disabled' : '',
       ]"
     ></mat-icon>
 

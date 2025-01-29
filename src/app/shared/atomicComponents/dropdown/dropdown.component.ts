@@ -1194,13 +1194,16 @@ export class DropdownComponent
         return [];
       }
     } else {
+      // console.log("At this point in dropdown")
       let options: any = [];
       if (
         this.element.valueOptions &&
         Array.isArray(this.element.valueOptions)
       ) {
+        
         options = this.element.valueOptions;
       }
+      
       return options.filter(
         (opt: any) => !selectedKeys.includes(opt['_id'] || opt['key']),
       );

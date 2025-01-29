@@ -138,6 +138,17 @@ export class RegisterComponent {
         registerData[element.key] = element.fValue;
         if (element.invalid && isValid) {
           isValid = false;
+          console.log('$invalid', element);
+          this._snackbar.openFromComponent(ToasterComponent, {
+            duration: 5000,
+            horizontalPosition: 'start',
+            verticalPosition: 'bottom',
+            data: {
+              isError: true,
+              title: `Invalid ${element.name}`,
+              // message: 'Org created successfully',
+            },
+          });
         }
       }
     });

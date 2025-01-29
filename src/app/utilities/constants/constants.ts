@@ -691,7 +691,7 @@ export const NEW_FIELDS_DATA: DataInterface = {
     {
       isVisible: true,
       '1240': {
-        valRepresentation: 28,
+        valRepresentation: 49,
 
         layout: {
           rows: 5,

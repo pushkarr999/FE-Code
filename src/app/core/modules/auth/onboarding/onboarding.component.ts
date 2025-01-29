@@ -43,7 +43,7 @@ export class OnboardingComponent {
     fValue: '',
     canEdit: true,
     pattern: NAME_PATTERN,
-    error: 'Name Should be within 25 Characters',
+    error: 'Invalid User Name',
     status: '',
   };
   cnameElement: any = {
@@ -61,7 +61,7 @@ export class OnboardingComponent {
     fValue: '',
     canEdit: true,
     pattern: MOBILE_NUM_PATTERN,
-    error: 'Invalid Phone Number Format',
+    error: 'Invalid Phone Number ',
     status: '',
   };
   createPassElement: any = {
@@ -71,8 +71,9 @@ export class OnboardingComponent {
     canEdit: true,
     type: 'password',
     // pattern: '^$',
-    error: 'Password can’t be empty',
+    error: 'Invalid Password',
     status: '',
+    autoComplete: false,
   };
 
   isEmailInvalid: boolean = false;

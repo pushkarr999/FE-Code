@@ -102,10 +102,15 @@
         (selectEmitter)="setProperty($event.value, manyToOneDropdown1440.key)"
       ></app-magic-dropdown>
       <app-magic-dropdown
-        *ngIf="element.fType == 6 || element.fType == 8"
+        *ngIf=" element.fType == 8"
         [element]="manyToManyDropdown1440"
         (selectEmitter)="setProperty($event.value, manyToManyDropdown1440.key)"
       ></app-magic-dropdown>
+      <app-magic-dropdown
+      *ngIf="element.fType == 6"
+      [element]="oneToManyDropdown1440"
+      (selectEmitter)="setProperty($event.value, oneToManyDropdown1440.key)"
+    ></app-magic-dropdown>
       <app-magic-dropdown
         *ngIf="element.fType == 9"
         [element]="relatedDropdown1440"
@@ -185,9 +190,14 @@
         (selectEmitter)="setProperty($event.value, manyToOneDropdown1240.key)"
       ></app-magic-dropdown>
       <app-magic-dropdown
-        *ngIf="(element.fType == 6 || element.fType == 8) && !isSubView"
+        *ngIf="(element.fType == 8) && !isSubView"
         [element]="manyToManyDropdown1240"
         (selectEmitter)="setProperty($event.value, manyToManyDropdown1240.key)"
+      ></app-magic-dropdown>
+      <app-magic-dropdown
+        *ngIf="(element.fType == 6) && !isSubView"
+        [element]="oneToManyDropdown1240"
+        (selectEmitter)="setProperty($event.value, oneToManyDropdown1240.key)"
       ></app-magic-dropdown>
       <app-magic-dropdown
         *ngIf="element.fType == 9 && !isSubView"

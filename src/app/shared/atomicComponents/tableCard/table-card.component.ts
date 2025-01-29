@@ -98,10 +98,11 @@ export class TableCardComponent {
     this.applyAffecteeSubscription = this.commonService
       .getApplyAffectee()
       .subscribe((data) => {
-        console.log('Data is here of affectee', data);
-
+        
         if (data && data.field && !this.isMagicModeEnabled) {
-          applyAffectedv2(data, this.gridstackPolicy, commonService);
+          console.log('Data is here of affectee', data);
+
+          applyAffectedv2(data, this.gridstackPolicy, commonService, false, true);
         }
       });
   }
@@ -2873,6 +2874,7 @@ export class TableCardComponent {
         tabId: this.element._id,
         collectionId: this.viewMapSource,
         magic: true,
+        developer: this.commonService.getDeveloperMode()
       },
       state: {
         collection:
@@ -2880,6 +2882,7 @@ export class TableCardComponent {
         tabId: this.element._id,
         collectionId: this.viewMapSource,
         magic: true,
+        developer: this.commonService.getDeveloperMode()
       },
       skipLocationChange: true,
     });

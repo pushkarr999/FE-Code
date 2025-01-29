@@ -1283,8 +1283,9 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
           if (
             !this.router.url.includes('navbar?') &&
             !this.router.url.includes('list?') &&
-            !this.collection.includes('workflows') && !this.activatedRoute.snapshot.params['developer']
+            !this.collection.includes('workflows') 
           ) {
+            // && !this.activatedRoute.snapshot.params['developer']
             this.commonService.setTriggerGetViewMap([
               {
                 _id: '00000000',
@@ -2318,6 +2319,7 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
   deleteViewMap() {}
 
   deleteFieldView() {
+    this.alertModalPolicy["00000123"]['1240']['name'] = 'Are you sure you want to delete this fieldview?'
     const deleteFieldViewAlert = this.dialog.open(PopupComponent, {
       height: '15rem', // 55rem
       width: '28rem', // 35rem
@@ -2487,6 +2489,7 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
   }
 
   deleteField() {
+        this.alertModalPolicy["00000123"]['1240']['name'] = 'Are you sure you want to delete this field?'
     const deleteFieldAlert = this.dialog.open(PopupComponent, {
       height: '15rem', // 55rem
       width: '28rem', // 35rem
