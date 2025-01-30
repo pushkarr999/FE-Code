@@ -3947,7 +3947,7 @@ export function changeValueAccordingToValueType(policy: any, values: any) {
       );
       if (field.fType == 8) {
         const newValue = values[value].map((val: any) => {
-          return val?._id;
+          return val?._id || val;
         });
         console.log('newValue ', newValue);
         values[value] = newValue;

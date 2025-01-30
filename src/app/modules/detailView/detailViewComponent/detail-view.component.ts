@@ -1593,6 +1593,8 @@ export class DetailViewComponent implements OnInit, OnDestroy {
     };
     console.log('$reportData ', updateData, value, this.genericGridsterPolicy);
     // }
+
+    //add toaster later for showing data is being eported
     this.backendService.export(updateData).subscribe(
       (result) => {
         console.log('success', result);
