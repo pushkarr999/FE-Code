@@ -1,6 +1,6 @@
 export const environment = {
   production: false,
-  // backendUrl: 'http://192.168.1.34:3001/api/',
+  // backendUrl: 'http://192.168.1.213:3009/api/',
   // backendUrl: 'https://app.eazyiot.in/api/',
   // backendUrl: 'http://192.168.1.51:3009/api/',
   backendUrl: 'https://app.eazyiot.in/api/',

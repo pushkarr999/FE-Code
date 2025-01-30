@@ -786,6 +786,7 @@ export class MagicSeeMoreComponent {
           fType: 1,
           valueType: 1,
           valueOptions: 1,
+          'dbConfig.dbType':1,
           'dbConfig.source': 1,
           'relation.source': 1,
           'relation.queryKey': 1,

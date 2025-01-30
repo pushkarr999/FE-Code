@@ -25,7 +25,7 @@ import IValueOptions from 'src/app/utilities/interfaces/common.interface';
 import FieldInterface from 'src/app/utilities/interfaces/field.interface';
 import { SeeMoreModalComponent } from '../seeMoreModal/seeMoreModal.component';
 import { MatDialog } from '@angular/material/dialog';
-import { arraysAreDifferent } from 'src/app/utilities/helpers';
+import { arraysAreDifferent, isNotPresent } from 'src/app/utilities/helpers';
 import { Subscription } from 'rxjs';
 
 @Component({
@@ -316,13 +316,16 @@ export class DropdownComponent
 
 
 
-              if (
-      this.element.relation?.queryKey != null &&
-      this.element.relation?.queryKey != undefined &&
-      this.element.relation?.queryKey
-    ) {
-      this.keyToMap = this.element.relation?.queryKey || (this.keyToMap as any);
-    }
+          if (
+        this.element.relation?.queryKey != null &&
+        this.element.relation?.queryKey != undefined &&
+        this.element.relation?.queryKey
+      ) {       
+        this.keyToMap = this.element.relation?.queryKey || (this.keyToMap as any);
+        if(this.keyToMap=='key'){
+          this.keyToMap = 'oldKey' as any
+        }
+       }
 
 
 
@@ -883,9 +886,14 @@ export class DropdownComponent
         });
       }
     } else if (input && typeof input == 'object' && this.element.fType == 7) {
+      let tempKeytomap = structuredClone(this.keyToMap)
+      if(isNotPresent(input[this.keyToMap]))
+      {
+        tempKeytomap = 'key' as any
+      }
       this.idNameMap = {};
       // this.idNameMap[input[this.keyToMap]] = input.name;
-      this.idNameMap[input[this.keyToMap]] = input.name
+      this.idNameMap[input[tempKeytomap]] = input.name
         ? input['name']
         : input['label'];
     }
@@ -918,15 +926,27 @@ export class DropdownComponent
       }
 
       if (this.element.fType != 8 && this.element.fType != 16) {
-        this.dropdownValue = input[this.keyToMap];
+        // this.dropdownValue = input[this.keyToMap];
+        let tempKeytomap = structuredClone(this.keyToMap)
+        if(isNotPresent(input[this.keyToMap]))
+        {
+          tempKeytomap = 'key' as any
+        }
+        this.dropdownValue = input[tempKeytomap];
         // this.dropdownValue = input['key'] ? input['key'] : input['_id'];
       } else if (
         this.element.fType != 8 &&
         this.element.fType != 16 &&
         this.element.fType == 7
       ) {
+        console.log('writevaluessssin dropdo')
+        let tempKeytomap = structuredClone(this.keyToMap)
+        if(isNotPresent(input[this.keyToMap]))
+        {
+          tempKeytomap = 'key' as any
+        }
         // this.dropdownValue = input['key'] ? input['key'] : input['_id'];
-        this.dropdownValue = input[this.keyToMap];
+        this.dropdownValue = input[tempKeytomap];
         // console.log('calculatedVlueaa',structuredClone(this.dropdownValue),structuredClone(input))
       } else if (this.element.fType == 16) {
         this.dropdownValue = input;
@@ -1035,6 +1055,20 @@ export class DropdownComponent
       openDialog.afterClosed().subscribe((result) => {
         if (result != null) {
           console.log('final data in dropdown', result);
+
+          //change the value type
+          if (this.element.valueType == REV_VALUETYPE_ENUM['ARRAY_OF_INTEGER']) {
+            if (Array.isArray(result.returnData)) {
+              result.returnData = result.returnData.map((str:any) => parseInt(str, 10));
+            }
+          } else if (this.element.valueType == REV_VALUETYPE_ENUM['ARRAY_OF_FLOAT']) {
+            if (Array.isArray(result.returnData)) {
+              result.returnData = result.returnData.map((str:any) => parseFloat(str));
+          }
+          }
+          console.log('final data in dropdown after', result);
+
+
           this.element.fValue = result.returnData;
           this.fvalueCopy = result.returnData;
 
