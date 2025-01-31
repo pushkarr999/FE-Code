@@ -37,9 +37,9 @@ export class SocketService {
 
       let socketUrl =
         window.location.protocol + '//' + window.location.hostname;
-      // if (window.location.hostname == 'localhost') {
+      if (window.location.hostname == 'localhost') {
         socketUrl = 'https://uatworkflow.eazyiot.in';
-      // }
+      }
       this.socket = io(socketUrl, {
         transports: ['websocket'], // Only allow WebSocket transport
         upgrade: false, // Disable upgrading from polling to WebSocket
