@@ -1,5 +1,5 @@
 <!-- <div #widgetElement> -->
-<div [id]="policy._id + 'header'" class="grid-stack widgetRendererHeader">
+<div  [id]="policy._id + 'header'" class="grid-stack widgetRendererHeader">
   <ng-container *ngFor="let item of getObjectValues(element.header); let i = index">
     <div class="grid-stack-item" [ngClass]="editMode ? 'disable-select' : ''" [attr.gs-x]="item['1240'].layout.x"
       [attr.gs-y]="item['1240'].layout.y" [attr.gs-w]="item['1240'].layout.cols" [attr.gs-h]="item['1240'].layout.rows"
@@ -90,8 +90,8 @@
     </div>
   </ng-container>
 </div>
-
-<div #rendererBody class="rendererBody" [id]="policy._id + 'rendererBody'">
+<img src="src/assets/images/digitalTwin.svg"/>bc
+<div #rendererBody class="rendererBody" *ngIf="false" [id]="policy._id + 'rendererBody'">
   <div [id]="policy._id + 'body'" class="grid-stack" [ngStyle]="{
       visibility: gridInitialized ? 'visible' : 'hidden',
       overflow: isCard ? 'hidden' : '',
@@ -177,6 +177,12 @@
             cardElement.isVisible &&
             VAL_REPRESENTATION[cardElement['1240'].valRepresentation] == 'ICON'
           " [resourceId]="widgetId" [canvasId]="canvasId" [element]="cardElement['1240']"></app-icon>
+          <!-- <app-font-awesome-icon *ngIf=" widgetData?.theme?.showIcon &&
+          cardElement.key != undefined &&
+          cardElement['1240'].valRepresentation != undefined &&
+          cardElement.isVisible &&
+          VAL_REPRESENTATION[cardElement['1240'].valRepresentation] == 'FONT_AWESOME_ICON'
+        "></app-font-awesome-icon> -->
       </ng-container>
       <ng-container *ngIf="(widgetData?.series?.data?.length == 0 || isError)&&!isCard">
         <div class="noDataFound">No Data Found</div>

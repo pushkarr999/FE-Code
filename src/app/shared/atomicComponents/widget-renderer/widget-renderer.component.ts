@@ -266,7 +266,7 @@ export class WidgetRendererComponent implements AfterViewInit, OnDestroy {
     const allWidgetData = structuredClone(
       this.commonService.getWidgetInformation(),
     );
-console.log('allWidgetData', allWidgetData,this.policy._id);
+console.log('allWidgetData', allWidgetData,this.policy._id,this.cardElement);
     this.widgetInformation = allWidgetData.find((widget: any) => {
       // console.log('$widgetInfo ', widget.widgetCardId, this.policy._id);
       return widget.widgetCardId == this.policy._id;
