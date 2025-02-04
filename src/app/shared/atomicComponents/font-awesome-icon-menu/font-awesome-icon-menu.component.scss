@@ -1,0 +1,100 @@
+.parentDiv{
+    display: flex;
+  width: 100%;
+  height: 1.5rem;
+  max-width: 100%;
+  min-width: 100%;
+  justify-content: space-between;
+  font-size: 0.75rem;
+  color: #6c757d;
+  font-family: Poppins;
+.labelAndIcon {
+    display: flex;
+    min-width: 190px;
+    // max-width: 23ch;
+    font-family: inherit;
+    color: inherit;
+    font-size: inherit;
+  }
+  .dropdownLabel {
+    // position: fixed;
+    margin-right: 4px;
+    white-space: nowrap;
+    max-width: 21ch;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    overflow: hidden;
+    font-family: inherit;
+    color: inherit;
+    font-size: inherit;
+  }
+  .colon {
+    font-size: 0.75rem;
+    color: #6c757d;
+    margin-right: 4px;
+    white-space: nowrap;
+    font-family: inherit;
+    color: inherit;
+    cursor: default;
+    font-size: inherit;
+  }
+  
+  
+//   button {
+//     width: 40px;
+//     height: 40px;
+//     display: flex;
+//     align-items: center;
+//     justify-content: center;
+//     border: none;
+//     background: none;
+//     cursor: pointer;
+//   }
+  
+//   button fa-icon {
+//     font-size: 24px;
+//   }
+  
+}
+.selected-icon-container{
+    display: flex;
+    align-items: center;
+    height: 1.5rem;
+}
+.icon-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr); // 5 icons per row
+    gap: 8px;
+    padding: 10px;
+    height: 150px;
+    width: 150px;
+  }
+  .iconClass{
+    font-size: 20px;
+  }
+  .buttonClass{
+    background: none;
+    border: none;
+    display: flex;
+    cursor: pointer;
+    align-items: center;
+    justify-content: center;
+  }
+  .dropDownInputField {
+    ::ng-deep
+      .mat-mdc-text-field-wrapper.mdc-text-field--outlined
+      .mat-mdc-form-field-infix {
+      padding-top: 0 !important;
+      height: 1.5rem !important;
+    }
+  }
+  .dropDownInputField {
+    ::ng-deep .mat-mdc-text-field-wrapper {
+        height: 1.5rem !important;
+    }
+    ::ng-deep .mat-mdc-text-field-wrapper:hover {
+      // background-color: black !important;;
+      background-color: #f8f9fa !important;
+      border-radius: 4px;
+    }
+  }

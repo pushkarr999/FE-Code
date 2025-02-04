@@ -45,30 +45,27 @@ export class ButtonComponent {
   isLoading: boolean = false;
   VAL_REPRESENTATION: EnumInterface = VAL_REPRESENTATION;
   ELEMENT_TYPES: EnumInterface = ELEMENT_TYPES;
-  activatedRouteSubscription!:Subscription;
+  activatedRouteSubscription!: Subscription;
   elementType: number = -1;
   constructor(
     private commonService: CommonService,
     private router: Router,
     private overlayContainer: OverlayContainer,
     private renderer: Renderer2,
-    private activatedRoute: ActivatedRoute
+    private activatedRoute: ActivatedRoute,
   ) {}
 
   ngOnInit() {
     this.elementType = this.element.elementType || -1;
 
-
-
     this.activatedRouteSubscription = this.activatedRoute.queryParams.subscribe(
       (params) => {
         if (params['magic'] != undefined) this.isMagicMode = params['magic'];
-        else{
+        else {
           this.isMagicMode = false;
         }
       },
     );
-
   }
 
   ngOnDestroy() {
@@ -76,8 +73,8 @@ export class ButtonComponent {
   }
 
   callCta(item: FieldInterface, event: Event, type: string) {
-    console.log("caaliing cta");
-    
+    console.log('caaliing cta');
+
     if (!this.isLoading) {
       this.isMenuOpen = !this.isMenuOpen;
 

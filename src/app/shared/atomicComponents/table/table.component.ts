@@ -1037,8 +1037,8 @@ export class TableComponent implements OnChanges, AfterViewInit {
           this.collection = params['collection'];
         }
 
-        if(params['magic'] != undefined){
-          this.magicModeEnabled = params['magic']
+        if (params['magic'] != undefined) {
+          this.magicModeEnabled = params['magic'];
         }
 
         if (this.router.url.includes('list?')) {
@@ -1073,8 +1073,11 @@ export class TableComponent implements OnChanges, AfterViewInit {
       this.emptyTable = false;
     }
 
-    console.log("THIS IS THE VALUE NOW", structuredClone(this.magicModeEnabled));
-    
+    console.log(
+      'THIS IS THE VALUE NOW',
+      structuredClone(this.magicModeEnabled),
+    );
+
     if (this.emptyTable && this.magicModeEnabled) {
       // let fValue = [];
       // for (let i = 0; i < 3; i++) {
@@ -1119,7 +1122,7 @@ export class TableComponent implements OnChanges, AfterViewInit {
         }
       });
 
-    if(!this.isInsideTableCard){
+    if (!this.isInsideTableCard) {
       this.widgetDragStartSubscription = this.commonService
         .getWidgetDragStart()
         .subscribe((obj: any) => {
@@ -1128,21 +1131,21 @@ export class TableComponent implements OnChanges, AfterViewInit {
           let element = document.getElementById(
             this.element._id + this.gridKey + 'table',
           );
-  
+
           if (element) {
             const column = element.querySelectorAll('.grid-stack-item');
-  
+
             column.forEach((userItem: any) => {
               const columnKey = userItem.id.substring(8, 16);
-  
+
               const mouseOverHandler = (event: MouseEvent) =>
                 this.onMouseOver(event, userItem);
               const mouseLeaveHandler = (event: MouseEvent) =>
                 this.onMouseLeave(event, userItem);
-  
+
               userItem.addEventListener('mouseover', mouseOverHandler);
               userItem.addEventListener('mouseleave', mouseLeaveHandler);
-  
+
               // Store the handlers to remove them later
               this.eventHandlers.set(userItem, {
                 mouseover: mouseOverHandler,
@@ -1150,7 +1153,7 @@ export class TableComponent implements OnChanges, AfterViewInit {
               });
             });
           }
-  
+
           let gridItems: any = this.grid.getGridItems();
           gridItems.forEach((item: GridItemHTMLElement) => {
             this.grid.update(item, {
@@ -1165,11 +1168,11 @@ export class TableComponent implements OnChanges, AfterViewInit {
             : '';
           const newClassName = 'grid-stack-placeholder';
           let newClassStyles = ALLOWED_PLACEHOLDER;
-  
+
           const styleElement = this.renderer.createElement('style');
           styleElement.innerHTML = `.tableClass > .${newClassName} { ${newClassStyles} }`;
           this.renderer.appendChild(this.grid.el, styleElement);
-  
+
           this.dynamicallyAddedStyle = styleElement;
         });
     }

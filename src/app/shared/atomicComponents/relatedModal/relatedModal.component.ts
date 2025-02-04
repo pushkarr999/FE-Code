@@ -253,7 +253,7 @@ export class RelatedModalComponent implements OnInit, AfterViewInit {
   showSubModel(
     label: string,
     key: string,
-    relation: { _id: string; name: string , key: string},
+    relation: { _id: string; name: string; key: string },
     dbConfig: { _id: string; name: string },
     oneLabel: any,
   ) {

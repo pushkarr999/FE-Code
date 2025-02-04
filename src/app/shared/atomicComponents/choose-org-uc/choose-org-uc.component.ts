@@ -40,7 +40,7 @@ export class ChooseOrgUcComponent implements OnInit, OnChanges {
     private backendService: BackendService,
     private snackBar: MatSnackBar,
     private router: Router,
-  ) { }
+  ) {}
   isLoading: boolean = false;
   searchOrg() {
     const filtered = this.orgList.filter((org) => {
@@ -68,7 +68,6 @@ export class ChooseOrgUcComponent implements OnInit, OnChanges {
             idx: 1,
             orgs_id: 1,
             query: `_id eq '${userCredentials.userId}' and orgs.users_state eq true `,
-
           },
           // query: `_id eq '${userCredentials.userId}'`,
         },
@@ -88,8 +87,8 @@ export class ChooseOrgUcComponent implements OnInit, OnChanges {
             orgs_name: org.orgs_id.name,
             icon: 'magicAdd',
           }));
-          this.orgList = orgs
-          console.log('$orgList ', this.orgList,userCredentials.orgId);
+          this.orgList = orgs;
+          console.log('$orgList ', this.orgList, userCredentials.orgId);
           // orgs?.forEach(
           //   (org: { orgs_id: any; orgs_name: any; }) => {
           //     const indexOf = this.orgList.findIndex(
@@ -104,7 +103,7 @@ export class ChooseOrgUcComponent implements OnInit, OnChanges {
           //     }
           //   },
           // );
-          this.filteredOrgList = this.orgList|| [];
+          this.filteredOrgList = this.orgList || [];
         }
         this.isLoading = false;
       });

@@ -260,13 +260,18 @@ export class WidgetRendererComponent implements AfterViewInit, OnDestroy {
     this.cardElement = findObjectWithValRepresentation(
       this.element.body,
       '1240',
-      7,
+      52,
       [],
     )[0];
     const allWidgetData = structuredClone(
       this.commonService.getWidgetInformation(),
     );
-console.log('allWidgetData', allWidgetData,this.policy._id,this.cardElement);
+    console.log(
+      'allWidgetData',
+      allWidgetData,
+      this.policy._id,
+      this.cardElement,
+    );
     this.widgetInformation = allWidgetData.find((widget: any) => {
       // console.log('$widgetInfo ', widget.widgetCardId, this.policy._id);
       return widget.widgetCardId == this.policy._id;
@@ -530,7 +535,11 @@ console.log('allWidgetData', allWidgetData,this.policy._id,this.cardElement);
 
     const commands: any[] = [];
     let value = element.fValue;
-    console.log('widgetData ',structuredClone (this.widgetData),structuredClone(this.widgetInformation));
+    console.log(
+      'widgetData ',
+      structuredClone(this.widgetData),
+      structuredClone(this.widgetInformation),
+    );
     if (
       this.widgetData.parameterFields &&
       this.widgetData.parameterFields[0].valueType != 0 &&
@@ -543,8 +552,7 @@ console.log('allWidgetData', allWidgetData,this.policy._id,this.cardElement);
       }
     }
     this.widgetInformation?.resourceId?.forEach((resourceId: string) => {
-      if(this.widgetData.parameterFields){
-
+      if (this.widgetData.parameterFields) {
         commands.push({
           _id: resourceId,
           [this.widgetData.parameterFields[0].key]: value,

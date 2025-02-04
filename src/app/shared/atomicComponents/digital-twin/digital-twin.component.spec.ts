@@ -8,7 +8,7 @@ describe('DigitalTwinComponent', () => {
 
   beforeEach(() => {
     TestBed.configureTestingModule({
-      declarations: [DigitalTwinComponent]
+      declarations: [DigitalTwinComponent],
     });
     fixture = TestBed.createComponent(DigitalTwinComponent);
     component = fixture.componentInstance;

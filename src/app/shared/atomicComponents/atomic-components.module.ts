@@ -84,6 +84,7 @@ import { RoleTableComponent } from './role-table/role-table.component';
 import { ProfileIconComponent } from './profile-icon/profile-icon.component';
 import { FontAwesomeIconComponent } from './font-awesome-icon/font-awesome-icon.component';
 import { DigitalTwinComponent } from './digital-twin/digital-twin.component';
+import { FontAwesomeIconMenuComponent } from './font-awesome-icon-menu/font-awesome-icon-menu.component';
 // import { ChooseOrgComponent } from 'src/app/core/modules/auth/choose-org/choose-org.component';
 // import { NewFieldModalComponent } from './new-field-modal/new-field-modal.component';
 // import { NgxDaterangepickerMd } from 'ngx-daterangepicker-material';
@@ -158,6 +159,7 @@ import { DigitalTwinComponent } from './digital-twin/digital-twin.component';
     ProfileIconComponent,
     FontAwesomeIconComponent,
     DigitalTwinComponent,
+    FontAwesomeIconMenuComponent,
     // NewFieldModalComponent,
     // ChooseOrgComponent
     // NewFieldModalComponent,

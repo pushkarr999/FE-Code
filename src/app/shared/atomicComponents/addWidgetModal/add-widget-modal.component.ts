@@ -288,8 +288,8 @@ export class AddWidgetModalComponent {
             );
           }
         },
-        (error) => {          
-          if(error.status == 401){
+        (error) => {
+          if (error.status == 401) {
             this.dialogRef.close();
           }
           this.showToaster(

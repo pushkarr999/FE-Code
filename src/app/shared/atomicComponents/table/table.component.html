@@ -7,11 +7,13 @@
     height:
       ((emptyTable && !magicModeEnabled) || isLoading) && !isInsideTableCard
         ? '320px'
-        : ((emptyTable && !magicModeEnabled) || isLoading) && isInsideTableCard? '100%': sfgData.sfg_type == 'group'
-          ? 'stretch'
-          : currentView == 'list'
-            ? (dataSource.data.length + 1) * 32 + 8 + 'px'
-            : '',
+        : ((emptyTable && !magicModeEnabled) || isLoading) && isInsideTableCard
+          ? '100%'
+          : sfgData.sfg_type == 'group'
+            ? 'stretch'
+            : currentView == 'list'
+              ? (dataSource.data.length + 1) * 32 + 8 + 'px'
+              : '',
   }"
   [ngClass]="{
     'max-height-87vh':
@@ -266,6 +268,19 @@
                             [element]="column.value['1240']"
                             [resourceId]="row['_id']"
                           ></app-icon>
+                        </div>
+                        <div
+                          *ngIf="
+                            column.value['1240'].valRepresentation !==
+                              undefined &&
+                            VAL_REPRESENTATION[
+                              column.value['1240'].valRepresentation
+                            ] === 'FONT_AWESOME_ICON'
+                          "
+                        >
+                          <app-font-awesome-icon
+                            [element]="column.value"
+                          ></app-font-awesome-icon>
                         </div>
                         <div
                           *ngIf="
