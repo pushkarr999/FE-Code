@@ -108,7 +108,7 @@ maxWidth:
     <!-- <input matInput [value]="selectedIcon ? selectedIcon : ''" [placeholder]="element.placeHolder||''" [matMenuTriggerFor]="iconMenu" readonly> -->
     <div [matMenuTriggerFor]="iconMenu" class="selected-icon-container">
         <i *ngIf="selectedIcon" [ngClass]="'fa-' + selectedIcon" class="iconClass fa-solid"></i>
-        
+        <span class="iconLabel">{{selectedIcon}}</span>
          <!-- <app-font-awesome-icon class="iconClass" *ngIf="selectedIcon" [element]="{'1240':{fValue:selectedIcon}}"></app-font-awesome-icon> -->
         <input matInput [value]="selectedIcon || ''" [placeholder]="element.placeHolder || 'Select an Icon'" readonly style="color:transparent; font-size: 12px;" [ngStyle]="{
             cursor:
@@ -117,6 +117,7 @@ maxWidth:
               (magicModeEnabled && !inMagicModal)
                 ? 'not-allowed'
                 : 'pointer',
+            width: selectedIcon? 0:''
             }">
       </div>
     <!-- <mat-select [value]="selectedIcon" disableOptionCentering [matMenuTriggerFor]="iconMenu">
@@ -130,12 +131,12 @@ maxWidth:
   </mat-form-field>
 
   <!-- Custom Menu -->
-  <mat-menu #iconMenu="matMenu">
-    <div class="icon-grid">
-      <button class="buttonClass" mat-button *ngFor="let icon of icons" (click)="selectIcon(icon)">
+  <mat-menu #iconMenu="matMenu" yPosition="below">
+    <div class="icon-grid" *ngIf="element && element.valueOptions && element.valueOptions.length>0">
+      <button class="buttonClass" [ngClass]="icon['key']==selectedIcon?'selected':''" mat-button *ngFor="let icon of element.valueOptions" (click)="selectIcon(icon['key'])">
         <!-- <fa-icon [icon]="icon"></fa-icon> -->
          <!-- <i [ngClass]="'fa-'+icon" class="iconClass fa-solid"></i> -->
-          <app-font-awesome-icon [element]="{'1240':{fValue:icon}}"  ></app-font-awesome-icon>
+          <app-font-awesome-icon [element]="{'1240':{fValue:icon['key']}}"  ></app-font-awesome-icon>
       </button>
     </div>
   </mat-menu>

@@ -104,6 +104,8 @@ export const VAL_REPRESENTATION: EnumInterface = {
   49: 'JSON_EDITOR',
   50: 'ROLE_TABLE',
   51: 'PROFILE_ICON',
+  52: 'FONT_AWESOME_ICON',
+  53: 'FONT_AWESOME_ICON_MENU'
 };
 export const VALREP_FOR_TYPE: any = {
   0: 19,
@@ -1758,6 +1760,19 @@ export const AFFECTED_FIELD_CHANGES = [
   'name',
   'value',
 ];
+
+//!add all the keys below which are shown and can be changed from magic navbar, to store a copy of the original data
+export const keysToStoreOriginal : string[] =[
+  'valueOptions',
+  'edit.isEditable',
+  'visible.isVisible',
+  '1240.theme',
+  '1240.valRepresentation',
+  'visibility',
+  'help',
+  'name',
+]
+
 
 export const EMPTY_VALUES_PER_VALUETYPE: any = {
   0: false,

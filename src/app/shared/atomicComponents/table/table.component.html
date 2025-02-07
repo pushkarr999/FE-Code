@@ -135,11 +135,11 @@
                   class="tableHeaderText"
                   [customToolTip]="
                     isTextEllipsis(tableHeaderText)
-                      ? column.value['1240']?.name + ''
+                      ? (column.value.defaultName ? column.value.defaultName : column.value['1240'].name) + ''
                       : ''
                   "
                 >
-                  {{ column.value["1240"].name }}
+                  {{ column.value.defaultName || column.value['1240'].name }}
                 </div>
               </div>
 

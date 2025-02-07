@@ -30,7 +30,7 @@ export class FontAwesomeIconMenuComponent implements OnInit, AfterViewInit,Contr
     'search', 'eye', 'edit', 'save', 'globe', 'phone', 'calendar', 'map-marker', 'chart-bar', 'shopping-cart',
     'folder', 'file', 'plus', 'minus', 'check'];
   ngOnInit(){
-
+    console.log("Logging the valoptions", this.element.valueOptions)
   }
   ngAfterViewInit() {
     setTimeout(() => {
@@ -46,7 +46,7 @@ export class FontAwesomeIconMenuComponent implements OnInit, AfterViewInit,Contr
       }
     }, 1000);
   }
-  selectIcon(icon: string) {
+  selectIcon(icon: any) {
     console.log("Selecting an icon",icon)
     this.selectedIcon = icon;
     this.element['1240'].fValue=icon

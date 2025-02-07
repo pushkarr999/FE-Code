@@ -2890,6 +2890,16 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
             field.fValue = '';
           } else {
             field.fValue = (this.selectedElement as any)[field.key];
+
+          // assigning orignal value eg. originalTheme, originalName if present
+          let key = field.key.charAt(0).toUpperCase() + field.key.slice(1);
+          if(this.selectedElement[`original${key}` as keyof FieldInterface] != undefined ){
+            field.fValue = this.selectedElement[`original${key}` as keyof FieldInterface];
+            console.log('copy of original for affecteds', this.selectedElement, key, field.key);
+          }
+
+          
+
           }
           // this.cdr.detectChanges();
         } else if (
@@ -2897,6 +2907,16 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
           field.key == 'valueOptions'
         ) {
           field.fValue = (this.selectedElement as any)[field.key];
+          
+          // assigning orignal value if present
+          let key = field.key.charAt(0).toUpperCase() + field.key.slice(1);
+          if(this.selectedElement[`original${key}` as keyof FieldInterface] != undefined){
+            field.fValue = this.selectedElement[`original${key}` as keyof FieldInterface];
+            console.log('copy of original for affected', this.selectedElement, key, field.key);
+          }
+            
+
+
         } else if (Array.isArray((this.selectedElement as any)[field.key])) {
           //Commenting below code for assigning fvalue for multiselect Dropdown
           // field.fValue = (this.selectedElement as any)[field.key]

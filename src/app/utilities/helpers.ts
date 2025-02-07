@@ -13,6 +13,7 @@ import {
   AFFECTED_ACTION,
   AFFECTED_FIELD_CHANGES,
   KEYS_WITH_BINDING_ON_KEY,
+  keysToStoreOriginal,
 } from './constants/constants';
 import { FIELDVIEW_PROPERTIES, FIELD_PROPERTIES } from './constants/constants';
 import BreadcrumbInterface from './interfaces/breadcrumb.interface';
@@ -133,7 +134,7 @@ export const makeGridsterPolicy = (
           fields[fieldIndex].canEdit =
           fields[fieldIndex].edit?.isEditable &&
           fields[fieldIndex].access_control;
-          console.log("Field in makeGridsterPolicy ", structuredClone(fields[fieldIndex]))
+          // console.log("Field in makeGridsterPolicy ", structuredClone(fields[fieldIndex]))
         }
       }
       if (fields[fieldIndex].access_view) {
@@ -151,6 +152,43 @@ export const makeGridsterPolicy = (
             fields[fieldIndex].access_view;
         }
       }
+
+
+      //make copy of properties and insert into policy (for showing og data in magic navbar)
+      let originalDataCopy: any={}
+      keysToStoreOriginal.forEach((prop:any) => {
+        if((fields[fieldIndex]as any)[prop] != undefined)
+        originalDataCopy[`original${prop[0].toUpperCase() + prop.slice(1)}`] = (fields[fieldIndex]as any)[prop]
+      })
+      fields[fieldIndex] = {...fields[fieldIndex] as any , ...originalDataCopy }
+
+
+
+      //setting dynamic property override
+      if(typeof(fields[fieldIndex].name) == 'object' ){
+        let resourceId = commonService?.getResourceID();
+
+        //store default name as a property
+        fields[fieldIndex].defaultName = (fields[fieldIndex].name as any)['default']
+        
+        //store original name as a property
+        // fields[fieldIndex].originalName = (fields[fieldIndex].name as any)['$original'] commeneted as backend pending
+        
+        console.log('dynamicname',fields[fieldIndex].name,resourceId,(fields[fieldIndex].name as any)['default'],fields[fieldIndex])
+        if(resourceId && (fields[fieldIndex].name as any)[resourceId]!= undefined ){
+          fields[fieldIndex].name = (fields[fieldIndex].name as any)[resourceId]
+        }
+        else{
+          fields[fieldIndex].name = (fields[fieldIndex].name as any)['default'] 
+        }
+      }
+
+
+
+
+
+
+
       policy[element] = {
         ...policy[element],
         ...fields[fieldIndex],

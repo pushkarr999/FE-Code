@@ -1443,6 +1443,12 @@ export class DetailViewComponent implements OnInit, OnDestroy {
   }
 
   ngOnDestroy() {
+
+    //resetting resource id after destroying detailview
+    this.commonService.setResourceID('');
+
+    
+
     this.commonService.setOtherViewMaps({});
 
     for (let obj in this.widgetsViewMapPerCardInCommon) {

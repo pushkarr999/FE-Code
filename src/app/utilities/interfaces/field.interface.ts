@@ -37,6 +37,8 @@ export default interface FieldInterface {
   fPos?: number;
   desc?: string;
   name?: string;
+  defaultName?: string;
+  originalName?: string;
   itemPerPage?: number;
   status?: string;
   itemCount?: number;
