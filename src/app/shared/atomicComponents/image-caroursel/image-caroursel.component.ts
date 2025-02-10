@@ -1,4 +1,4 @@
-import { Component, CUSTOM_ELEMENTS_SCHEMA, Input } from '@angular/core';
+import { Component, CUSTOM_ELEMENTS_SCHEMA, Input, ViewChild, ElementRef } from '@angular/core';
 import FieldInterface from 'src/app/utilities/interfaces/field.interface';
 import { CommonModule } from '@angular/common';
 
@@ -12,4 +12,5 @@ import { CommonModule } from '@angular/common';
 })
 export class ImageCarourselComponent {
   @Input() element: any;
+
 }

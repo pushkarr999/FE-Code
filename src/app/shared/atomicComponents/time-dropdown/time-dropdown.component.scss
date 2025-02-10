@@ -273,6 +273,7 @@ button {
 .outerFormField {
   width: 100%;
   max-width: 310px;
+  background-color: white; //!Need to check if need this as transparent somewhere else
   // min-width: 200px;
   margin-bottom: 0 !important;
   ::ng-deep

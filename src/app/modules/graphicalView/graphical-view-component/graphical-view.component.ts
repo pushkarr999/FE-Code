@@ -710,7 +710,7 @@ export class GraphicalViewComponent implements OnInit, OnDestroy {
         let widgetCardField = this.widgetCardFields.filter(
           (obj: any) => obj._id == widgetCardId,
         )[0];
-
+          console.log("Logging widgetcardfield",widgetCardField)
         let widgetCardWidgetId = widgetCardField.value;
         let widgetCardViewMap = this.widgetsViewMapPerCard[widgetCardId];
         let widgetData = data[this.canvasKeys[0]].filter(
@@ -768,7 +768,7 @@ export class GraphicalViewComponent implements OnInit, OnDestroy {
                 console.log(
                   'Projection for $canvasjet ',
                   widget._id,
-                  widgetValueInField,
+                  widgetValueInField,field
                 );
                 if (widget._id == widgetValueInField) {
                   widget['widgetCardId'] = widgetCard._id;

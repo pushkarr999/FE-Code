@@ -2,10 +2,12 @@
   display: flex;
   justify-content: center;
   align-items: center;
-  // width: 100% !important;
+  width: 100% !important;
+  max-width: 30% !important;
   height: auto;
   aspect-ratio: 16/9;
   overflow: hidden;
+  margin: 0 0.5rem;
   // min-height: 200px; /* Set height as needed */
   // max-height: 15vh;
 }

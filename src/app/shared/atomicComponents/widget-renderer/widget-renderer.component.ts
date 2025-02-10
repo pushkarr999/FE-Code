@@ -48,7 +48,6 @@ export class WidgetRendererComponent implements AfterViewInit, OnDestroy {
   isError: boolean = true;
   editMode!: boolean;
   readWidgetCalled: boolean = false;
-  isUiBuilder: boolean = false;
   isImageWidget = false;
   ctaListener!: Subscription;
 
@@ -69,6 +68,8 @@ export class WidgetRendererComponent implements AfterViewInit, OnDestroy {
   listeningGridEvents!: boolean;
   showIcon: boolean = true;
   isCard: boolean = false;
+  isUiBuilder: boolean = false;
+
   cardElement!: FieldInterface;
   cardsLayout!: any;
   socketDataListener!: Subscription;
@@ -547,7 +548,7 @@ export class WidgetRendererComponent implements AfterViewInit, OnDestroy {
       !isNotPresent(matchingWidget.imagesortby) &&
       !isNotPresent(matchingWidget['widgetPaginatorField'])
     ) {
-      readData.fields['sort'] = `${matchingWidget.imagesortby} sort 1`;
+      readData.fields['sort'] = `${matchingWidget.imagesortby} sort -1`;
     }
 
     const currentDate = new Date();

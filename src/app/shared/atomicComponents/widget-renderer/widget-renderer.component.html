@@ -38,6 +38,13 @@
           "
           [item]="item['1240']"
         ></app-label-text>
+        <app-paginator  *ngIf="
+        item.key != undefined &&
+        item['1240'].valRepresentation != undefined &&
+        item.isVisible &&
+        VAL_REPRESENTATION[item['1240'].valRepresentation] == 'PAGINATOR'
+      " [element]="item['1240']"></app-paginator>
+
         <app-icon
           *ngIf="
             item.key != undefined &&
@@ -226,6 +233,7 @@
             "
           >
             <app-widget-builder
+            *ngIf="!isLoading"
               class="widgetBuilder"
               [resourceId]="widgetId"
               [widgetData]="item"
@@ -294,7 +302,7 @@
               color: widgetData.series.data[index].labelColor
                 ? widgetData.series.data[index].labelColor
                 : '',
-              'font-size': '16px',
+              'font-size': widgetData.labelFontSize+'px',
             }"
           >
             {{ item.name }}
@@ -315,7 +323,7 @@
               color: widgetData.series.data[index].timeColor
                 ? widgetData.series.data[index].timeColor
                 : '',
-              'font-size': '16px',
+              'font-size': widgetData.timeFontSize+'px',
             }"
           >
             {{ item.time }}
@@ -339,7 +347,7 @@
             VAL_REPRESENTATION[cardElement['1240'].valRepresentation] ==
               'FONT_AWESOME_ICON'
           "
-          style="font-size: 40px"
+          [ngStyle]="{'font-size':widgetData.iconSize +'px', 'color':widgetData.iconColor}"
           [element]="cardElement"
         ></app-font-awesome-icon>
       </ng-container>
@@ -349,7 +357,7 @@
         <div class="noDataFound">No Data Found</div>
       </ng-container>
     </ng-container>
-    <ng-container *ngIf="isUiBuilder">
+    <ng-container *ngIf="isUiBuilder && !isError && widgetData?.series?.data?.length !== 0">
       <ng-container
         *ngFor="let item of getObjectValues(element.body); let i = index"
       >
@@ -441,6 +449,9 @@
         </div>
       </ng-container>
       <!-- <app-ui-builder [gridsterPolicy]="element.body" style="position: relative;" ></app-ui-builder> -->
+    </ng-container>
+    <ng-container *ngIf="isUiBuilder && (isError || widgetData?.series?.data?.length === 0)">
+      <div class="noDataFound">No Data Found</div>
     </ng-container>
   </div>
 </div>

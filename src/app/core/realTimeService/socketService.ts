@@ -37,7 +37,7 @@ export class SocketService {
 
       let socketUrl =
         window.location.protocol + '//' + window.location.hostname;
-      if (window.location.hostname == 'localhost') {
+      if (window.location.hostname == 'localhost' || window.location.hostname.includes('192.168.1.29')) {
         socketUrl = 'https://app.eazyiot.in/';
       }
       this.socket = io(socketUrl, {
