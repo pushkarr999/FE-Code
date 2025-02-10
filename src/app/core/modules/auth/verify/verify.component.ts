@@ -326,7 +326,7 @@ export class VerifyComponent implements OnInit {
             roleId: roleId,
             emailId: email,
             userName: userName,
-            orgName:orgName
+            orgName: orgName,
           };
           this.commonService.setUserCredentials(data);
         }

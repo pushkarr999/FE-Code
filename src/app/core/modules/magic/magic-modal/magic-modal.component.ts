@@ -166,7 +166,7 @@ export class MagicModalComponent {
     FIELDVIEWS: 3,
     FIELDS: 4,
   };
-    foundValueTypeField: any;
+  foundValueTypeField: any;
 
   constructor(
     private backendService: BackendService,
@@ -242,9 +242,6 @@ export class MagicModalComponent {
     //   // this.commonService.setMagicModeLoaderListener(true);
     //   // this.commonService.changePage(0);
     // });
-
-
-
   }
 
   ngOnDestroy() {
@@ -692,7 +689,6 @@ export class MagicModalComponent {
           );
         }
 
-
         // else {
         //   this.fields = result.result.fields;
         //   this.fieldViews = result.result.fieldView;
@@ -804,11 +800,19 @@ export class MagicModalComponent {
         addAffectee(this.commonService);
 
         //storing valuetype info from read
-        if(this.genericGridsterPolicy)
-        {
-          this.foundValueTypeField = findObjectByKey(this.genericGridsterPolicy['body'], 'magicModalvalueType');
-          this.commonService.setLabelButtonValueType(this.foundValueTypeField?.fValue)
-          console.log('foundValues',this.genericGridsterPolicy['body'],this.foundValueTypeField);
+        if (this.genericGridsterPolicy) {
+          this.foundValueTypeField = findObjectByKey(
+            this.genericGridsterPolicy['body'],
+            'magicModalvalueType',
+          );
+          this.commonService.setLabelButtonValueType(
+            this.foundValueTypeField?.fValue,
+          );
+          console.log(
+            'foundValues',
+            this.genericGridsterPolicy['body'],
+            this.foundValueTypeField,
+          );
         }
 
         // console.log(

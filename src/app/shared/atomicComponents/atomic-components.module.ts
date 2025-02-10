@@ -84,6 +84,10 @@ import { RoleTableComponent } from './role-table/role-table.component';
 import { ProfileIconComponent } from './profile-icon/profile-icon.component';
 import { FontAwesomeIconComponent } from './font-awesome-icon/font-awesome-icon.component';
 import { DigitalTwinComponent } from './digital-twin/digital-twin.component';
+import { FontAwesomeIconMenuComponent } from './font-awesome-icon-menu/font-awesome-icon-menu.component';
+import { ImageCarourselComponent } from './image-caroursel/image-caroursel.component';
+import { CameraStreamComponent } from './camera-stream/camera-stream.component';
+import { TableWidgetComponent } from './table-widget/table-widget.component';
 // import { ChooseOrgComponent } from 'src/app/core/modules/auth/choose-org/choose-org.component';
 // import { NewFieldModalComponent } from './new-field-modal/new-field-modal.component';
 // import { NgxDaterangepickerMd } from 'ngx-daterangepicker-material';
@@ -158,6 +162,9 @@ import { DigitalTwinComponent } from './digital-twin/digital-twin.component';
     ProfileIconComponent,
     FontAwesomeIconComponent,
     DigitalTwinComponent,
+    FontAwesomeIconMenuComponent,
+    CameraStreamComponent,
+    TableWidgetComponent,
     // NewFieldModalComponent,
     // ChooseOrgComponent
     // NewFieldModalComponent,
@@ -177,6 +184,7 @@ import { DigitalTwinComponent } from './digital-twin/digital-twin.component';
     ColorPickerModule,
     ClipboardModule,
     NgxDaterangepickerMd.forRoot(),
+    ImageCarourselComponent,
     // AuthModule, //! Need to find a solution, this brings the auth page in nav view and search-view
   ],
   schemas: [CUSTOM_ELEMENTS_SCHEMA],

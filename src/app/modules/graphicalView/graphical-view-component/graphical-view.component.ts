@@ -26,6 +26,7 @@ import { ToasterComponent } from 'src/app/shared/atomicComponents/toaster/toaste
 import {
   LOADER_FALLBACK_TIMEOUT,
   VIEW_URL_ENUM,
+  REV_TYPE_ENUM,
 } from 'src/app/utilities/constants/constants';
 import {
   getFieldViewsOfCanvas,
@@ -614,7 +615,9 @@ export class GraphicalViewComponent implements OnInit, OnDestroy {
           this.getWidgetDimensions.push(fieldView?.view['1240']?.layout);
       });
       //! ASSUMING WIDGET TYPE 109
-      this.widgetFields = fields.filter((obj: any) => obj.fType == 109);
+      this.widgetFields = fields.filter(
+        (obj: any) => obj.fType == 109 || obj.fType == REV_TYPE_ENUM['COUNT'],
+      );
 
       //!THIS SHOULD BE OPTIMIZED LATER
       let canvasChilds = this.getCanvasChilds(
@@ -762,10 +765,18 @@ export class GraphicalViewComponent implements OnInit, OnDestroy {
             let matchingWidgetInData: any = [];
             this.canvasKeys.forEach((key: string) => {
               data[key].forEach((widget: any) => {
-                console.log('$canvasjet ',widget._id,widgetValueInField);
+                console.log(
+                  'Projection for $canvasjet ',
+                  widget._id,
+                  widgetValueInField,
+                );
                 if (widget._id == widgetValueInField) {
                   widget['widgetCardId'] = widgetCard._id;
-                  widget['widgetField'] = field;
+                  if (field.fType == 109) {
+                    widget['widgetField'] = field;
+                  } else if (field.fType == REV_TYPE_ENUM['COUNT']) {
+                    widget['widgetPaginatorField'] = field;
+                  }
                 }
               });
               this.commonService.setWidgetInformation(data[key]);

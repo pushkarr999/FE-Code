@@ -151,7 +151,7 @@ export class InviteModalComponent {
     },
     visibility: 3,
     canEdit: true,
-    valueType:  3,
+    valueType: 3,
     fValue: '',
     fIcon: 'removeUC',
     relation: {
@@ -159,7 +159,7 @@ export class InviteModalComponent {
       projectionKey: 'name',
       queryKey: '_id',
     },
-    edit:{
+    edit: {
       isEditable: true,
     },
     'edit.isEditable': true,
@@ -183,6 +183,30 @@ export class InviteModalComponent {
     valRepresentation: 2,
   };
   inviteClicked() {
+    //adding chip if invite clicked but not converted to chip
+
+    if (this.inputValue != '') {
+      const emailPattern = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
+      // const inputElement = keyboardEvent.target as HTMLInputElement;
+      const textValue = this.inputValue.trim();
+
+      // Check if input matches email format
+      if (emailPattern.test(textValue)) {
+        this.chips.push(textValue);
+        this.inputValue = ''; // Clear input after adding valid email
+        this.emailValid = true; // Email is valid
+        const textareaElement = document.querySelector(
+          '.textArea',
+        ) as HTMLTextAreaElement;
+        if (textareaElement) {
+          textareaElement.scrollTop = textareaElement.scrollHeight;
+        }
+      } else {
+        // Handle invalid email
+        this.emailValid = false; // Flag for error style in template
+      }
+    }
+
     this.selectedRole = this.element.fValue;
     //   {
     //     "orgs_id": "00000001",
@@ -218,8 +242,8 @@ export class InviteModalComponent {
       })),
     };
 
-    if(Object.keys(apiInput.invites).length == 0 || this.selectedRole == ""){
-      if(this.selectedRole == "" && Object.keys(apiInput.invites).length > 0){
+    if (Object.keys(apiInput.invites).length == 0 || this.selectedRole == '') {
+      if (this.selectedRole == '' && Object.keys(apiInput.invites).length > 0) {
         this.snackbar.openFromComponent(ToasterComponent, {
           duration: 5000,
           horizontalPosition: 'start',
@@ -229,9 +253,11 @@ export class InviteModalComponent {
             message: 'Please select role',
             title: 'Error',
           },
-        }); 
-      }
-      else if(this.selectedRole != "" && Object.keys(apiInput.invites).length == 0){
+        });
+      } else if (
+        this.selectedRole != '' &&
+        Object.keys(apiInput.invites).length == 0
+      ) {
         this.snackbar.openFromComponent(ToasterComponent, {
           duration: 5000,
           horizontalPosition: 'start',
@@ -241,10 +267,8 @@ export class InviteModalComponent {
             message: 'Please enter mails',
             title: 'Error',
           },
-        }); 
-      }
-      else{
-
+        });
+      } else {
         this.snackbar.openFromComponent(ToasterComponent, {
           duration: 5000,
           horizontalPosition: 'start',
@@ -254,10 +278,9 @@ export class InviteModalComponent {
             message: 'Please enter all information',
             title: 'Error',
           },
-        }); 
+        });
       }
-    }
-    else{
+    } else {
       this.backendService.sendLink(apiInput).subscribe((data: any) => {
         for (let key in data.body.data) {
           const statuses = data.body.data.map((item: any) => item.status);
@@ -276,7 +299,7 @@ export class InviteModalComponent {
             (status: any) => status !== SUCCESSFUL && status !== CREATED,
           ).length;
           const totalCount = data.body.data.length;
-  
+
           if (allSuccess) {
             //logic for all success: Success Toaster and Close the Modal
             this.snackbar.openFromComponent(ToasterComponent, {

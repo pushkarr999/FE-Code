@@ -13,11 +13,12 @@ import {
   GridStackNode,
   GridStackOptions,
 } from 'gridstack';
-import { Subscription } from 'rxjs';
+import { Subscription, filter } from 'rxjs';
 import { CommonService } from 'src/app/core/commonServices/common.service';
 import {
   ALLOWED_PLACEHOLDER,
   VAL_REPRESENTATION,
+  REV_VAL_REPRESENTATION,
 } from 'src/app/utilities/constants/constants';
 import FieldInterface from 'src/app/utilities/interfaces/field.interface';
 import { BackendService } from 'src/app/core/commonServices/backend.service';
@@ -29,6 +30,7 @@ import {
 } from 'src/app/utilities/helpers';
 import { MatSnackBar } from '@angular/material/snack-bar';
 import { ToasterComponent } from '../toaster/toaster.component';
+import { SocketService } from 'src/app/core/realTimeService/socketService';
 
 @Component({
   selector: 'app-widget-renderer',
@@ -47,9 +49,11 @@ export class WidgetRendererComponent implements AfterViewInit, OnDestroy {
   editMode!: boolean;
   readWidgetCalled: boolean = false;
   isUiBuilder: boolean = false;
+  isImageWidget = false;
   ctaListener!: Subscription;
 
   VAL_REPRESENTATION = VAL_REPRESENTATION;
+  REV_VAL_REPRESENTATION = REV_VAL_REPRESENTATION;
   gridHeader!: GridStack;
   widgetData!: any;
   gridBody!: GridStack;
@@ -67,6 +71,10 @@ export class WidgetRendererComponent implements AfterViewInit, OnDestroy {
   isCard: boolean = false;
   cardElement!: FieldInterface;
   cardsLayout!: any;
+  socketDataListener!: Subscription;
+  roomId!: string;
+  socketConnected: any;
+  parameterFields: any;
   // dynamicLayout: any[] = [
   //   [
   //     {
@@ -103,6 +111,7 @@ export class WidgetRendererComponent implements AfterViewInit, OnDestroy {
     private renderer: Renderer2,
     private _backendService: BackendService,
     private snackBar: MatSnackBar,
+    private socketService: SocketService,
   ) {}
   getObjectValues(obj: any): any[] {
     // return policy as array
@@ -260,13 +269,18 @@ export class WidgetRendererComponent implements AfterViewInit, OnDestroy {
     this.cardElement = findObjectWithValRepresentation(
       this.element.body,
       '1240',
-      7,
+    7,
       [],
     )[0];
     const allWidgetData = structuredClone(
       this.commonService.getWidgetInformation(),
     );
-console.log('allWidgetData', allWidgetData,this.policy._id,this.cardElement);
+    console.log(
+      'allWidgetData',
+      allWidgetData,
+      this.policy._id,
+      this.cardElement,
+    );
     this.widgetInformation = allWidgetData.find((widget: any) => {
       // console.log('$widgetInfo ', widget.widgetCardId, this.policy._id);
       return widget.widgetCardId == this.policy._id;
@@ -330,10 +344,115 @@ console.log('allWidgetData', allWidgetData,this.policy._id,this.cardElement);
     this.editMode = this.commonService.getCanvasState(
       this.policy.key as string,
     );
+
+    this.socketDataListener = this.socketService
+      .getEmitDataListener()
+      .pipe(
+        filter((data) => {
+          return this.widgetInformation.realtimeupdate
+            ? this.widgetInformation.mathOperation === 'last' ||
+                (this.widgetInformation.timeRange &&
+                  this.widgetInformation.timeRange[1] === 'C_1_D_X')
+            : false;
+        }),
+      )
+      .subscribe((data) => {
+        console.log(
+          'Socket data listener is here ',
+          data,
+          ' element ',
+          this.element,
+          ' widgetData ',
+          this.widgetData,
+          ' parameterFields ',
+          this.parameterFields,
+        );
+        // if(this.parameterFields){
+        // let parameterExists: any = {}
+        // for(let parameterField of this.parameterFields){
+        //   if(data[parameterField['key']]){
+        //     parameterExists[parameterField['key']] = data[parameterField['key']]
+        //   }
+        // }
+        if (
+          this.widgetInformation.key === 'card' ||
+          this.widgetInformation.key === 'digitaltwin'
+        ) {
+          if (this.widgetInformation.resourceId.includes(data._id)) {
+            const dataKey = Object.keys(data);
+            const exisitingData = this.widgetData.series.data;
+            for (let dK of dataKey) {
+              const keyIndex = exisitingData.findIndex(
+                (existData: any) => dK === existData.key,
+              );
+              console.log(
+                'Socket data listener is here keyIndex ',
+                keyIndex,
+                ' widgetData on index ',
+                this.widgetData.series.data[keyIndex],
+              );
+              function formatDateFromEpoch(epoch: number): string {
+                const date = new Date(epoch * 1000); // Convert seconds to milliseconds
+
+                const day = date.getDate();
+                const month = date.toLocaleString('en-GB', { month: 'long' }); // Full month name
+                const year = date.getFullYear();
+
+                let hours = date.getHours();
+                const minutes = date.getMinutes().toString().padStart(2, '0');
+                const ampm = hours >= 12 ? 'PM' : 'AM';
+
+                hours = hours % 12 || 12; // Convert 24-hour format to 12-hour format
+
+                return `${day} ${month} ${year} ${hours}:${minutes} ${ampm}`;
+              }
+              if (keyIndex != -1) {
+                if (data[this.widgetData.series.data[keyIndex].key] != null) {
+                  this.widgetData.series.data[keyIndex].value =
+                    data[this.widgetData.series.data[keyIndex].key];
+                  if (data._time) {
+                    const formatedDate = formatDateFromEpoch(data._time);
+                    this.widgetData.series.data[keyIndex].time = formatedDate;
+                  }
+                }
+              }
+            }
+          }
+        } else if (this.widgetInformation.key === 'image') {
+          const dataKey = Object.keys(data);
+          const parameterIndex = this.parameterFields.findIndex(
+            (parameterField: any) => dataKey.includes(parameterField.key),
+          );
+          if (parameterIndex != -1) {
+            this.widgetData.series.data.push({
+              ...data,
+              createdAt: data._time,
+            });
+            this.widgetData.series.data.sort(
+              (a: any, b: any) => b.createdAt - a.createdAt,
+            );
+          }
+        }
+        // console.log("Parameter exists ", parameterExists)
+
+        // for(let body in this.element.body){
+        //   if(Array.isArray(this.element.body[body]['fValue'])){
+        //     this.element.body[body]['fValue'].push(parameterExists)
+        //   }else{
+
+        //   }
+        // }
+        // }
+        // this.element.fValue.push(data)
+      });
   }
   ngOnDestroy(): void {
     if (this.ctaListener) this.ctaListener?.unsubscribe();
     if (this.widgetDataSubscription) this.widgetDataSubscription.unsubscribe();
+    if (this.socketDataListener) this.socketDataListener.unsubscribe();
+    this.socketService.leaveRoom(this.roomId, this.socketConnected);
+    this.socketConnected = undefined;
+    this.commonService.setSocketConnected(this.socketConnected);
     this.observer.disconnect();
   }
 
@@ -351,7 +470,9 @@ console.log('allWidgetData', allWidgetData,this.policy._id,this.cardElement);
     };
 
     readData.fields[matchingWidget['widgetField']['key']] = 1;
-
+    if (matchingWidget['widgetPaginatorField']?.fType == 11) {
+      readData.fields[matchingWidget['widgetPaginatorField']['key']] = 1;
+    }
     let parameter = `[${matchingWidget?.parameters
       ?.map((item: any) => `'${item}'`)
       .join(',')}]`;
@@ -359,8 +480,14 @@ console.log('allWidgetData', allWidgetData,this.policy._id,this.cardElement);
       ?.map((item: any) => `'${item}'`)
       .join(',')}]`;
     //!THESE KEYS ARE SUPPOSEDLY HARDCODED IN BACKEND AS WELL THAT IS WHY HARDCODING ON FRONTEND TOO
-    readData.fields['query'] =
-      `parameters in ${parameter} and resourceId in ${resourceId} and source eq '${matchingWidget?.source}' `;
+    if (!isNotPresent(matchingWidget.source)) {
+      readData.fields['query'] = `source eq '${matchingWidget?.source}' `;
+    }
+
+    if (!isNotPresent(matchingWidget.resourceId)) {
+      readData.fields['query'] += `and resourceId in ${resourceId} `;
+    }
+
     if (!isNotPresent(matchingWidget.timeRange)) {
       if (matchingWidget.timeRange[0] == 0) {
         readData.fields['query'] +=
@@ -372,6 +499,11 @@ console.log('allWidgetData', allWidgetData,this.policy._id,this.cardElement);
       // readData.fields['query'] +=
       //   ` and timeRange in [1, P_1_D_X, null]`;
     }
+
+    if (!isNotPresent(matchingWidget.parameters)) {
+      readData.fields['query'] += ` and parameters in ${parameter}`;
+    }
+
     if (!isNotPresent(matchingWidget?.mathOperation)) {
       readData.fields['query'] +=
         ` and mathOperation eq '${matchingWidget?.mathOperation}'`;
@@ -384,9 +516,37 @@ console.log('allWidgetData', allWidgetData,this.policy._id,this.cardElement);
       readData.fields['query'] +=
         ` and interval eq '${matchingWidget?.interval}'`;
     }
+
+    if (!isNotPresent(matchingWidget.filterexpr)) {
+      readData.fields['query'] += ` and ${matchingWidget.filterexpr}`;
+    }
+
+    if (
+      !isNotPresent(matchingWidget.image_limit) &&
+      !isNotPresent(matchingWidget['widgetPaginatorField'])
+    ) {
+      readData.fields['limit'] =
+        `${matchingWidget['widgetField']['key']} limit ${matchingWidget.image_limit}`;
+    }
+    if (
+      !isNotPresent(matchingWidget.dataLimit) &&
+      !isNotPresent(matchingWidget['widgetPaginatorField'])
+    ) {
+      readData.fields['limit'] =
+        `${matchingWidget['widgetField']['key']} limit ${matchingWidget.dataLimit}`;
+    }
+    if (
+      !isNotPresent(matchingWidget.imagesortby) &&
+      !isNotPresent(matchingWidget['widgetPaginatorField'])
+    ) {
+      readData.fields['sort'] = `${matchingWidget.imagesortby} sort 1`;
+    }
+
     const currentDate = new Date();
     const timeZoneOffset = currentDate.getTimezoneOffset();
-    readData.fields['query'] += ` and timeZone eq ${timeZoneOffset}`;
+    // if(!isNotPresent(matchingWidget.timeZone))
+    readData.fields['query'] +=
+      ` and timeZone eq ${timeZoneOffset} and orgs_id eq '$orgs_id'`;
     // console.log('Second Read Mock Payload', readData, matchingWidget);
     this.isError = false;
 
@@ -400,6 +560,10 @@ console.log('allWidgetData', allWidgetData,this.policy._id,this.cardElement);
       this._backendService.readWidget(readData).subscribe(
         (read) => {
           this.processReadWidget(read, matchingWidget);
+          //Connect Socket
+          // setTimeout(() => {
+          this.connectWidgetSocket(matchingWidget);
+          // }, 500)e
         },
         (err) => {
           this.isLoading = false;
@@ -464,14 +628,17 @@ console.log('allWidgetData', allWidgetData,this.policy._id,this.cardElement);
     ) {
       this.showIcon = false;
     }
+    if (this.widgetData.parameterFields) {
+      this.parameterFields = this.widgetData.parameterFields;
+    }
     if (this.isUiBuilder) {
       // console.log('$UIBUILder ', this.element.body, this.widgetData);
       const bodyIds = Object.keys(this.element.body);
       bodyIds.forEach((id: string) => {
         // console.log('$setFVUALE ', this.element.body[id]);
         if (this.element.body[id].key == matchingWidget['widgetField']['key']) {
-          this.element.body[id].fValue = this.widgetData.series.data;
-          this.element.body[id]['1240'].fValue = this.widgetData.series.data;
+          this.element.body[id].fValue = this.widgetData?.series?.data;
+          this.element.body[id]['1240'].fValue = this.widgetData?.series?.data;
         }
       });
     }
@@ -530,7 +697,11 @@ console.log('allWidgetData', allWidgetData,this.policy._id,this.cardElement);
 
     const commands: any[] = [];
     let value = element.fValue;
-    console.log('widgetData ',structuredClone (this.widgetData),structuredClone(this.widgetInformation));
+    console.log(
+      'widgetData ',
+      structuredClone(this.widgetData),
+      structuredClone(this.widgetInformation),
+    );
     if (
       this.widgetData.parameterFields &&
       this.widgetData.parameterFields[0].valueType != 0 &&
@@ -543,8 +714,7 @@ console.log('allWidgetData', allWidgetData,this.policy._id,this.cardElement);
       }
     }
     this.widgetInformation?.resourceId?.forEach((resourceId: string) => {
-      if(this.widgetData.parameterFields){
-
+      if (this.widgetData.parameterFields) {
         commands.push({
           _id: resourceId,
           [this.widgetData.parameterFields[0].key]: value,
@@ -618,10 +788,16 @@ console.log('allWidgetData', allWidgetData,this.policy._id,this.cardElement);
               const options = this.commonService.getWidgetOptions(
                 this.widgetId,
               );
-              if (this.widgetInformation.builderType === 2) {
+              console.log(
+                'Widget information is here ',
+                this.widgetInformation,
+              );
+              if (this.widgetInformation.buildertype === 2 || this.widgetInformation.builderType === 2) {
                 this.isCard = true;
-              } else if (this.widgetInformation.builderType === 3) {
+              } else if (this.widgetInformation.buildertype === 3 || this.widgetInformation.builderType === 3) {
                 this.isUiBuilder = true;
+              } else if (this.widgetInformation.buildertype === 4||this.widgetInformation.builderType === 4) {
+                this.isImageWidget = true;
               }
               if (isNotPresent(options)) {
                 // this.isLoading=true
@@ -946,5 +1122,45 @@ console.log('allWidgetData', allWidgetData,this.policy._id,this.cardElement);
   trackByFieldView(index: number, item: any): any {
     // Assuming each item has a unique fieldviews_id or key
     return item.fieldviews_id;
+  }
+
+  connectWidgetSocket(widgetDetails: any) {
+    if (widgetDetails.realtimeupdate) {
+      if (
+        widgetDetails.mathOperation === 'last' ||
+        (widgetDetails.timeRange && widgetDetails.timeRange[1] === 'C_1_D_X')
+      ) {
+        const navbarPolicy = this.commonService.getNavbarPolicy();
+        let source!: string;
+        if (navbarPolicy['body']) {
+          for (let id in navbarPolicy['body']) {
+            if (id == widgetDetails.source) {
+              source = navbarPolicy['body'][id]['key'] as string;
+            }
+          }
+        }
+        if (source) {
+          this.roomId = source;
+          this.socketConnected = this.commonService.getSocketConnected();
+          if (!this.socketConnected) {
+            this.socketConnected = this.socketService.connect(
+              this.commonService,
+              source,
+            );
+            this.commonService.setSocketConnected(this.socketConnected);
+          } else {
+            this.socketService.joinRoom(source, this.socketConnected);
+          }
+        }
+        console.log(
+          'Widget details in connectWidgetSocket ',
+          widgetDetails,
+          ' navbar policy ',
+          navbarPolicy,
+          ' source ',
+          source,
+        );
+      }
+    }
   }
 }

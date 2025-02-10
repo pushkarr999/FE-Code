@@ -73,7 +73,7 @@ export class CommonService {
   };
   modalFields: { [key: string]: string } = {};
 
-  labelButtonValueType:any;
+  labelButtonValueType: any;
 
   canvasStates: { [key: string]: boolean } = {};
 
@@ -179,8 +179,12 @@ export class CommonService {
   private menuOpen = false;
   private matMenuTrigger: MatMenuTrigger | null = null;
   private changeTabHeight = new Subject<FieldInterface>();
-  private selectElementForAddResource: { key?: string; name: string, _id: string } | null =
-    null;
+  private selectElementForAddResource: {
+    key?: string;
+    name: string;
+    _id: string;
+    uniquecode: string;
+  } | null = null;
   private userVerified = false;
   private applyAffected = new Subject<{ field: FieldInterface }>();
   private reCalulateContainer = new Subject();
@@ -189,14 +193,13 @@ export class CommonService {
   private limitAndSort!: { limit: number; sort: number };
   private callViewMapList = new Subject<any>();
 
-
-
   otherViewMapsHashmap: any = {};
   magicModalData: any = '';
   resourceType: string = '';
   queryParams!: any;
   url!: any;
   currentView!: any;
+  socketConnected: any;
 
   setmagicNavbarData(data: any, collection: string) {
     const subscriptionData = {
@@ -1261,7 +1264,12 @@ export class CommonService {
   }
 
   setselectElementForAddResource(
-    element: { key?: string; name: string, _id: string } | null,
+    element: {
+      key?: string;
+      name: string;
+      _id: string;
+      uniquecode: string;
+    } | null,
   ) {
     this.selectElementForAddResource = element;
   }
@@ -1342,9 +1350,17 @@ export class CommonService {
   }
 
   setLabelButtonValueType(valueType: any) {
-    this.labelButtonValueType = valueType
+    this.labelButtonValueType = valueType;
   }
   getLabelButtonValueType() {
-    return this.labelButtonValueType
+    return this.labelButtonValueType;
+  }
+
+  setSocketConnected(socket: any) {
+    this.socketConnected = socket;
+  }
+
+  getSocketConnected() {
+    return this.socketConnected;
   }
 }

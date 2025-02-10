@@ -72,7 +72,7 @@ export class TimepickerComponent implements ControlValueAccessor {
   blankfValue: boolean = false;
 
   ngOnInit() {
-    console.log('timepicker',this.element.fValue)
+    console.log('timepicker', this.element.fValue);
     if (!!this.tableInput) {
       this.element = structuredClone(this.element);
       this.element.fValue = structuredClone(this.tableInput);
@@ -147,7 +147,7 @@ export class TimepickerComponent implements ControlValueAccessor {
   }
 
   ngOnChanges(changes: SimpleChanges) {
-    console.log('changes: ' + this.element.fValue)
+    console.log('changes: ' + this.element.fValue);
     if (!!changes['tableInput']) {
       this.element.fValue = structuredClone(this.tableInput);
     }

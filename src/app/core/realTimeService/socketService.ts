@@ -26,7 +26,7 @@ export class SocketService {
   connect(
     commonService: CommonService,
     nameSpace: string,
-    roomId: string,
+    roomId: string = '',
     tableData: any = {},
     fValue: any = {},
     columnData: any = {},
@@ -38,7 +38,7 @@ export class SocketService {
       let socketUrl =
         window.location.protocol + '//' + window.location.hostname;
       if (window.location.hostname == 'localhost') {
-        socketUrl = 'https://uatworkflow.eazyiot.in';
+        socketUrl = 'https://app.eazyiot.in/';
       }
       this.socket = io(socketUrl, {
         transports: ['websocket'], // Only allow WebSocket transport
@@ -47,7 +47,7 @@ export class SocketService {
       this.nameSpaceConnected = nameSpace;
     }
     const connectedRoom = roomId;
-    this.joinRoom(nameSpace + roomId, this.socket);
+    this.joinRoom(roomId ? nameSpace + '_' + roomId : nameSpace, this.socket);
     this.socket.on('connect_error', (err) => {
       console.error('$Socket Connection Error:', err);
     });
@@ -88,8 +88,8 @@ export class SocketService {
       });
     } else {
       this.socket.on('commonServiceEmitter', (message) => {
-        // console.log('RECIVED SOCKET:', message);
-        if (isNotPresent(message.data) || message.data._id !== connectedRoom) {
+        console.log('RECIVED SOCKET:', message);
+        if (isNotPresent(message.data)) {
           return;
         } else {
           const typeSpecificPolicy: any = commonService.getGridsterPolicy();

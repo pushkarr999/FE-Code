@@ -400,11 +400,13 @@ export class FormBuilderComponent implements OnInit, OnChanges {
       .subscribe((obj: any) => {
         let contentElement = obj.element.querySelector('.grid-stack-content');
         let id: string = contentElement
-        ? contentElement.id.substring(0, 8)
-        : '';
-        
+          ? contentElement.id.substring(0, 8)
+          : '';
+
         // let element: any = document.getElementById(this.element.key || '');
-        let element: any = document.getElementById(this.element.key + (this.element._id || ''));
+        let element: any = document.getElementById(
+          this.element.key + (this.element._id || ''),
+        );
         const newClassName = 'grid-stack-placeholder';
         let newClassStyles = '';
 
@@ -480,7 +482,9 @@ export class FormBuilderComponent implements OnInit, OnChanges {
       .subscribe((obj: any) => {
         this.dialogFieldDropped = true;
         //console.log('Cleared event handlers get drag stop', this.eventHandlers);
-        let element: any = document.getElementById(this.element.key + (this.element._id || ''));
+        let element: any = document.getElementById(
+          this.element.key + (this.element._id || ''),
+        );
         if (element) {
           // Remove all event listeners
           this.eventHandlers.forEach((handlers, element) => {
@@ -935,7 +939,9 @@ export class FormBuilderComponent implements OnInit, OnChanges {
           this.renderer.setStyle(element, 'border', '1px solid #30D5C8');
       }
 
-      let element = document.getElementById(this.element.key + (this.element._id || ''));
+      let element = document.getElementById(
+        this.element.key + (this.element._id || ''),
+      );
       let totalHeight = 0;
 
       //console.log('This is the gridstack', element, this.gridsterPolicy);
@@ -1045,7 +1051,11 @@ export class FormBuilderComponent implements OnInit, OnChanges {
           !this.dialogFieldDropped &&
           Object.keys(changedItems).length > 0
         ) {
-          console.log('Form Field Has changed once', changedItems, this.dialogFieldDropped);
+          console.log(
+            'Form Field Has changed once',
+            changedItems,
+            this.dialogFieldDropped,
+          );
           this.formFieldChanged(changedItems, {});
         }
       });
@@ -1060,7 +1070,9 @@ export class FormBuilderComponent implements OnInit, OnChanges {
           //delete dropped widget
           console.log('Dropped a widget');
 
-          let elementN: any = document.getElementById(this.element.key + (this.element._id || ''));
+          let elementN: any = document.getElementById(
+            this.element.key + (this.element._id || ''),
+          );
           //console.log('Cleared event handlers', this.eventHandlers, elementN);
           if (elementN) {
             this.onMouseOverToggle = false;
@@ -1401,10 +1413,9 @@ export class FormBuilderComponent implements OnInit, OnChanges {
   onDataEmitted(newData: any) {
     this.fieldsFormArray.controls.forEach((control, index) => {
       if (control instanceof FormGroup) {
-        
         const formGroup = control as FormGroup;
         let valueOptionsControl = formGroup.get('valueOptions');
-        if(this.inMagicModal){
+        if (this.inMagicModal) {
           valueOptionsControl = formGroup.get('magicModalvalueOptions');
         }
 
@@ -1414,7 +1425,7 @@ export class FormBuilderComponent implements OnInit, OnChanges {
         }
       }
     });
-    console.log('data emitted',newData,this.fieldsFormArray)
+    console.log('data emitted', newData, this.fieldsFormArray);
   }
 
   childArray: any; //! mostly deprecated
@@ -2181,7 +2192,6 @@ export class FormBuilderComponent implements OnInit, OnChanges {
       };
     }
 
-    
     this.backendService.updateAPI(data).subscribe(
       (result: any) => {
         let apiResponse = returnAPIStatus(result.data);
@@ -2337,7 +2347,12 @@ export class FormBuilderComponent implements OnInit, OnChanges {
         if (item && item.fValue && Number.isInteger(item.fValue)) {
           returnGroup = this.formBuilder.group({
             [item.key]: new FormControl(
-              { value: /^-?\d+\.\d+$/.test(item.fValue) ? item.value.toFixed(1) : item.fValue, disabled: !item?.canEdit },
+              {
+                value: /^-?\d+\.\d+$/.test(item.fValue)
+                  ? item.value.toFixed(1)
+                  : item.fValue,
+                disabled: !item?.canEdit,
+              },
               [this.floatValidator],
             ),
           });
@@ -2551,10 +2566,7 @@ export class FormBuilderComponent implements OnInit, OnChanges {
                   VALUE_TYPE_ENUM[policyItem.valueType] == 'integer' &&
                   inputValue.length > 0
                 ) {
-                  console.log(
-                    'in validation of integer',
-                    inputValue,
-                  );
+                  console.log('in validation of integer', inputValue);
                   if (
                     policyItem.fType == REV_TYPE_ENUM['DATETIME'] ||
                     policyItem.fType == REV_TYPE_ENUM['DATE'] ||
@@ -3092,8 +3104,8 @@ export class FormBuilderComponent implements OnInit, OnChanges {
     }
 
     //!TEMPORARY HARDCODE FOR WORKFLOWS
-    if(this.collection == 'workflows' && this.resourceId != undefined){
-      updateData['typeId'] = this.resourceId
+    if (this.collection == 'workflows' && this.resourceId != undefined) {
+      updateData['typeId'] = this.resourceId;
     }
 
     this.isLoading = true;
@@ -3112,8 +3124,8 @@ export class FormBuilderComponent implements OnInit, OnChanges {
               if (valueKey == resultKey) {
                 value[valueKey] = resultData[resultKey];
               }
-               if(this.inMagicModal){
-                if (valueKey == ('magicModal'+resultKey)) {
+              if (this.inMagicModal) {
+                if (valueKey == 'magicModal' + resultKey) {
                   value[valueKey] = resultData[resultKey];
                 }
               }
@@ -3260,8 +3272,8 @@ export class FormBuilderComponent implements OnInit, OnChanges {
         });
         // this.addControls();
         this.isBodyLoading = false;
-        const resultData=result.result.data
-        const resultKeys=Object.keys(resultData||{})
+        const resultData = result.result.data;
+        const resultKeys = Object.keys(resultData || {});
         for (let resultKey of resultKeys) {
           this.oldValue.forEach((value: any) => {
             const valueKey = Object.keys(value)[0];

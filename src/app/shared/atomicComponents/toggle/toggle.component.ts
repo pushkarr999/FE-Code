@@ -122,10 +122,10 @@ export class ToggleComponent implements ControlValueAccessor {
     }
   }
   stopPropogation(event: any) {
-    console.log('Clicked the toggle', event,this.element.key );
+    console.log('Clicked the toggle', event, this.element.key);
 
     //!HARDCODE FOR NOW
-    if(this.element.key == "developerToggle"){
+    if (this.element.key == 'developerToggle') {
       event.stopPropagation();
     }
   }
@@ -199,7 +199,7 @@ export class ToggleComponent implements ControlValueAccessor {
         }
       }
     }
-    console.log('$toggle cta ',this.element);
+    console.log('$toggle cta ', this.element);
     setTimeout(() => {
       this.commonService.callCta(this.element);
     }, 500);

@@ -1775,7 +1775,7 @@ export class MagicAccordionsComponent implements OnInit, OnChanges {
     ],
     canEdit: true,
     disabled: false,
-  }
+  };
 
   //TIME
   timeDropdown1240: any = {
@@ -1791,7 +1791,7 @@ export class MagicAccordionsComponent implements OnInit, OnChanges {
     ],
     canEdit: true,
     disabled: false,
-  }
+  };
 
   //DEFAULT VIEW
   defaultViewDropdown1440: any = {
@@ -2030,7 +2030,7 @@ export class MagicAccordionsComponent implements OnInit, OnChanges {
       }
 
       if (
-        (this.element.fType == REV_TYPE_ENUM['MANY2MANY']) &&
+        this.element.fType == REV_TYPE_ENUM['MANY2MANY'] &&
         this.element.valueType == REV_VALUETYPE_ENUM['ARRAY_OF_OBJECT']
       ) {
         console.log('[FOUND] found a many to many field');
@@ -2052,8 +2052,7 @@ export class MagicAccordionsComponent implements OnInit, OnChanges {
       }
 
       if (
-        (
-          this.element.fType == REV_TYPE_ENUM['ONE2MANY']) &&
+        this.element.fType == REV_TYPE_ENUM['ONE2MANY'] &&
         this.element.valueType == REV_VALUETYPE_ENUM['ARRAY_OF_OBJECT']
       ) {
         console.log('[FOUND] found a many to many field');
@@ -2087,15 +2086,12 @@ export class MagicAccordionsComponent implements OnInit, OnChanges {
 
         this.relatedDropdown500.fValue = this.element['500.valRepresentation'];
       }
-      if(this.element.fType == REV_TYPE_ENUM['TIME']){
-        this.timeDropdown1240.fValue =
-        this.element['1240.valRepresentation'];
+      if (this.element.fType == REV_TYPE_ENUM['TIME']) {
+        this.timeDropdown1240.fValue = this.element['1240.valRepresentation'];
       }
-      if(this.element.fType == REV_TYPE_ENUM['DATE']){
-        this.dateDropdown1240.fValue =
-          this.element['1240.valRepresentation'];
+      if (this.element.fType == REV_TYPE_ENUM['DATE']) {
+        this.dateDropdown1240.fValue = this.element['1240.valRepresentation'];
       }
-
     }
     this.filteredList = structuredClone(this.existingFieldList);
 
@@ -2212,8 +2208,8 @@ export class MagicAccordionsComponent implements OnInit, OnChanges {
           this.element['1240.valRepresentation']),
         (this.manyToManyDropdown1240.fValue =
           this.element['1240.valRepresentation'] + ''),
-          (this.oneToManyDropdown1240.fValue =
-            this.element['1240.valRepresentation']),
+        (this.oneToManyDropdown1240.fValue =
+          this.element['1240.valRepresentation']),
         (this.relatedDropdown1240.fValue =
           this.element['1240.valRepresentation'] + '');
     }

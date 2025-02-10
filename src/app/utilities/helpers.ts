@@ -13,6 +13,7 @@ import {
   AFFECTED_ACTION,
   AFFECTED_FIELD_CHANGES,
   KEYS_WITH_BINDING_ON_KEY,
+  keysToStoreOriginal,
 } from './constants/constants';
 import { FIELDVIEW_PROPERTIES, FIELD_PROPERTIES } from './constants/constants';
 import BreadcrumbInterface from './interfaces/breadcrumb.interface';
@@ -97,9 +98,38 @@ export const makeGridsterPolicy = (
       } // adding parent label if available
 
       fields[fieldIndex].parentGridKey = parentGridKey;
-      if (fields[fieldIndex].accessControl) {
-        const roleId = commonService?.getUserCredentials().roleId;
+      const roleId = commonService?.getUserCredentials().roleId;
+
+      //to filter out type 21 fields with type 12 fields having view/control false
+
+      if (
+        fields[fieldIndex].accessControl ||
+        (fields[fieldIndex].accessControl == false &&
+          fields[fieldIndex].fType == 21)
+      ) {
         if (roleId != undefined) {
+          if (
+            fields[fieldIndex].fType == 21 &&
+            fields[fieldIndex]?.relation?.source != null
+          ) {
+            let relationKey = fields[fieldIndex].relation?.source;
+            let modelField;
+            if (relationKey) {
+              modelField = findObjectByKey(policy, relationKey);
+              if (roleId != undefined && modelField != null) {
+                const isVisible = modelField.access?.view?.includes(roleId);
+                const canEdit = modelField.access?.control?.includes(roleId);
+                console.log(
+                  `Roless`,
+                  fields[fieldIndex],
+                  modelField,
+                  isVisible,
+                  canEdit,
+                );
+              }
+            }
+          }
+
           const isVisible = fields[fieldIndex].access?.view?.includes(roleId);
           const canEdit = fields[fieldIndex].access?.control?.includes(roleId);
 
@@ -131,12 +161,29 @@ export const makeGridsterPolicy = (
           evaluateEditCondtions(fields[fieldIndex], data, fields);
         } else {
           fields[fieldIndex].canEdit =
-          fields[fieldIndex].edit?.isEditable &&
-          fields[fieldIndex].access_control;
-          console.log("Field in makeGridsterPolicy ", structuredClone(fields[fieldIndex]))
+            fields[fieldIndex].edit?.isEditable &&
+            fields[fieldIndex].access_control;
+          console.log(
+            'Field in makeGridsterPolicy ',
+            structuredClone(fields[fieldIndex]),
+          );
         }
       }
+      console.log(
+        'roless isvisible?-1',
+        structuredClone(fields[fieldIndex]),
+        fields[fieldIndex].access_view,
+      );
       if (fields[fieldIndex].access_view) {
+        console.log(
+          'roless isvisible?0',
+          structuredClone(fields[fieldIndex]),
+          fields[fieldIndex].visible?.isVisible &&
+            fields[fieldIndex].visible != undefined &&
+            fields[fieldIndex].visible?.condition != undefined &&
+            fields[fieldIndex].visible?.condition?.expr != undefined &&
+            (fields[fieldIndex].visible?.condition?.expr as string).length > 0,
+        );
         if (
           fields[fieldIndex].visible?.isVisible &&
           fields[fieldIndex].visible != undefined &&
@@ -146,11 +193,59 @@ export const makeGridsterPolicy = (
         ) {
           evaluateVisibleCondtions(fields[fieldIndex], data, policy);
         } else {
+          console.log(
+            'roless isvisible?f',
+            structuredClone(fields[fieldIndex]),
+          );
           fields[fieldIndex].isVisible =
             fields[fieldIndex].visible?.isVisible &&
             fields[fieldIndex].access_view;
         }
       }
+
+      //make copy of properties and insert into policy (for showing og data in magic navbar)
+      let originalDataCopy: any = {};
+      keysToStoreOriginal.forEach((prop: any) => {
+        if ((fields[fieldIndex] as any)[prop] != undefined)
+          originalDataCopy[`original${prop[0].toUpperCase() + prop.slice(1)}`] =
+            (fields[fieldIndex] as any)[prop];
+      });
+      fields[fieldIndex] = {
+        ...(fields[fieldIndex] as any),
+        ...originalDataCopy,
+      };
+
+      //setting dynamic property override
+      if (typeof fields[fieldIndex].name == 'object') {
+        let resourceId = commonService?.getResourceID();
+
+        //store default name as a property
+        fields[fieldIndex].defaultName = (fields[fieldIndex].name as any)[
+          'default'
+        ];
+
+        //store original name as a property
+        // fields[fieldIndex].originalName = (fields[fieldIndex].name as any)['$original'] commeneted as backend pending
+
+        console.log(
+          'dynamicname',
+          fields[fieldIndex].name,
+          resourceId,
+          (fields[fieldIndex].name as any)['default'],
+          fields[fieldIndex],
+        );
+        if (
+          resourceId &&
+          (fields[fieldIndex].name as any)[resourceId] != undefined
+        ) {
+          fields[fieldIndex].name = (fields[fieldIndex].name as any)[
+            resourceId
+          ];
+        } else {
+          fields[fieldIndex].name = (fields[fieldIndex].name as any)['default'];
+        }
+      }
+
       policy[element] = {
         ...policy[element],
         ...fields[fieldIndex],
@@ -568,7 +663,7 @@ export const addAffectee = (
             }
           }
         }
-        console.log("Per pol defination is here ", perPol)
+        console.log('Per pol defination is here ', perPol);
         if (
           (!!perPol.affectee && perPol.affectee.length != 0) ||
           (!!perPol['1240'] &&
@@ -576,18 +671,26 @@ export const addAffectee = (
             perPol['1240'].affectee.length != 0)
         ) {
           const affectee = perPol.affectee;
-          console.log("Per pol affectee is here ", affectee)
+          console.log('Per pol affectee is here ', affectee);
           for (let aff of affectee) {
             if (
               !!aff.action &&
               aff.action.includes(AFFECTED_ACTION['onLoad'])
             ) {
-              console.log("Logging the state of componentPolicy",componentPolicy)
+              console.log(
+                'Logging the state of componentPolicy',
+                componentPolicy,
+              );
               // commonService.setApplyAffectee(aff);
-              if(componentPolicy!=null){
-                applyAffectedv2({ field: aff }, policy, commonService,false,true);  
-              }else{
-
+              if (componentPolicy != null) {
+                applyAffectedv2(
+                  { field: aff },
+                  policy,
+                  commonService,
+                  false,
+                  true,
+                );
+              } else {
                 applyAffectedv2({ field: aff }, policy, commonService);
               }
               // if (!!genericPolicy) {
@@ -715,13 +818,17 @@ export const addAffectee = (
   }
 };
 
-export const evaluateEditCondtions = (field: FieldInterface, data: any, fields: Array<FieldInterface>) => {
+export const evaluateEditCondtions = (
+  field: FieldInterface,
+  data: any,
+  fields: Array<FieldInterface>,
+) => {
   if (field.edit !== undefined && field.edit.condition !== undefined) {
     const newData = getFilteredData(
       data,
       field.edit.condition.dependentField as string[],
       field.key as string,
-      fields
+      fields,
     );
     const functionExpression = evaluateFunction(
       field.edit.condition.expr,
@@ -729,7 +836,7 @@ export const evaluateEditCondtions = (field: FieldInterface, data: any, fields: 
       {},
     );
     field.canEdit =
-    field?.edit?.isEditable && functionExpression && field.access_control;
+      field?.edit?.isEditable && functionExpression && field.access_control;
     field.disabled = !field.canEdit; // temporarily commenting this
   }
   return field;
@@ -738,17 +845,19 @@ export const getFilteredData = (
   data: any,
   fields: string[],
   fieldKey: string,
-  fieldsArr: Array<FieldInterface>
+  fieldsArr: Array<FieldInterface>,
 ) => {
   data = structuredClone(data);
   const newData: any = {};
   for (let key in data) {
     if (fields.includes(key)) {
       newData[key] = data[key];
-    }else {
-      const fieldById = fieldsArr.find((fArr) => fields.includes(fArr._id as string))
-      if(fieldById && fieldById.key === key){
-        newData[key] = data[key]
+    } else {
+      const fieldById = fieldsArr.find((fArr) =>
+        fields.includes(fArr._id as string),
+      );
+      if (fieldById && fieldById.key === key) {
+        newData[key] = data[key];
       }
     }
   }
@@ -761,10 +870,11 @@ export const evaluateVisibleCondtions = (
   policy: { [key: string]: FieldInterface },
 ) => {
   if (field.visible !== undefined && field.visible.condition !== undefined) {
-    const newData = getDependentFieldData(
+    let newData = getDependentFieldData(
       policy,
       field.visible.condition.dependentField as string[],
     );
+    newData = { ...newData, [field.key as string]: data[field.key as string] };
     const functionExpression = evaluateFunction(
       field.visible.condition.expr,
       newData,
@@ -794,6 +904,7 @@ export function evaluateFunction(func: any, data: any, fields: any) {
     const newData = new Function(`return ${func}`)()(data, fields);
     return newData;
   } catch (error) {
+    console.log('Error in evaluation function ', error);
     return false;
   }
 }
@@ -1733,7 +1844,7 @@ function parseExpression(tokens: string[]): Expression {
 
 function parseComparison(tokens: string[]): Expression {
   let [field, op, value] = tokens;
-  console.log("ParseComparsion token ", field, ' op ', op, ' value ', value)
+  console.log('ParseComparsion token ', field, ' op ', op, ' value ', value);
   const operator = convertOperator(op);
   const booleanOperator = tokens.findIndex((t) => t === 'and' || t === 'or');
   if (operator === 'in' || operator === 'nin') {
@@ -2517,12 +2628,12 @@ export function getDependentFieldDataByFieldView(
   commonService: CommonService,
   dependentFields: Array<string>,
   gridPolicy: any,
-  checkPolicy?: boolean
+  checkPolicy?: boolean,
 ) {
   let result: any = {};
   let policy: any = {};
-  let gridsterPolicy = commonService.getGridsterPolicy()
-  let genericPolicy = commonService.getGenericGridsterPolicy()
+  let gridsterPolicy = commonService.getGridsterPolicy();
+  let genericPolicy = commonService.getGenericGridsterPolicy();
   function traverseFields(fields: { [_id: string]: FieldInterface }) {
     for (const fieldId in fields) {
       const field = fields[fieldId];
@@ -2537,23 +2648,44 @@ export function getDependentFieldDataByFieldView(
       }
     }
   }
-  
-  if(genericPolicy){
-    if (genericPolicy['header']) traverseFields(genericPolicy['header'] as {[_id: string]: FieldInterface});
-    if (genericPolicy['body']) traverseFields(genericPolicy['body'] as {[_id: string]: FieldInterface});
-    if (genericPolicy['footer']) traverseFields(genericPolicy['footer']  as {[_id: string]: FieldInterface});
-  }
-  
-  if(gridsterPolicy){
-    if (gridsterPolicy['header']) traverseFields(gridsterPolicy['header'] as {[_id: string]: FieldInterface});
-    if (gridsterPolicy['body']) traverseFields(gridsterPolicy['body'] as {[_id: string]: FieldInterface});
-    if (gridsterPolicy['footer']) traverseFields(gridsterPolicy['footer'] as {[_id: string]: FieldInterface});
+
+  if (genericPolicy) {
+    if (genericPolicy['header'])
+      traverseFields(
+        genericPolicy['header'] as { [_id: string]: FieldInterface },
+      );
+    if (genericPolicy['body'])
+      traverseFields(
+        genericPolicy['body'] as { [_id: string]: FieldInterface },
+      );
+    if (genericPolicy['footer'])
+      traverseFields(
+        genericPolicy['footer'] as { [_id: string]: FieldInterface },
+      );
   }
 
-  if(checkPolicy){
-    if (gridPolicy['header']) traverseFields(gridPolicy['header'] as {[_id: string]: FieldInterface});
-    if (gridPolicy['body']) traverseFields(gridPolicy['body'] as {[_id: string]: FieldInterface});
-    if (gridPolicy['footer']) traverseFields(gridPolicy['footer'] as {[_id: string]: FieldInterface});
+  if (gridsterPolicy) {
+    if (gridsterPolicy['header'])
+      traverseFields(
+        gridsterPolicy['header'] as { [_id: string]: FieldInterface },
+      );
+    if (gridsterPolicy['body'])
+      traverseFields(
+        gridsterPolicy['body'] as { [_id: string]: FieldInterface },
+      );
+    if (gridsterPolicy['footer'])
+      traverseFields(
+        gridsterPolicy['footer'] as { [_id: string]: FieldInterface },
+      );
+  }
+
+  if (checkPolicy) {
+    if (gridPolicy['header'])
+      traverseFields(gridPolicy['header'] as { [_id: string]: FieldInterface });
+    if (gridPolicy['body'])
+      traverseFields(gridPolicy['body'] as { [_id: string]: FieldInterface });
+    if (gridPolicy['footer'])
+      traverseFields(gridPolicy['footer'] as { [_id: string]: FieldInterface });
   }
 
   return [result, policy];
@@ -2627,13 +2759,19 @@ export function parseTypeSelectionAndM2MField(
           } else {
             return data;
           }
-        case REV_TYPE_ENUM["BOOLEAN"]:
-          if(element.valueOptions && element.valueOptions.length != 0){
-            const keyValue = value[element.key as string]
-            const valOpValue = element.valueOptions.find((valOp) => valOp.key === keyValue)
-            return valOpValue != undefined ? valOpValue.label : table ? '--' : null
-          }else{
-            return value[element.key as string]
+        case REV_TYPE_ENUM['BOOLEAN']:
+          if (element.valueOptions && element.valueOptions.length != 0) {
+            const keyValue = value[element.key as string];
+            const valOpValue = element.valueOptions.find(
+              (valOp) => valOp.key === keyValue,
+            );
+            return valOpValue != undefined
+              ? valOpValue.label
+              : table
+                ? '--'
+                : null;
+          } else {
+            return value[element.key as string];
           }
         default:
           return value[element.key as string] != undefined
@@ -3686,7 +3824,7 @@ export function applyAffectedv2(
   policy: any,
   commonService?: CommonService,
   resize = false,
-  checkPolicy?:boolean,
+  checkPolicy?: boolean,
 ) {
   const aff = data.field;
   const commonservice = new CommonService();
@@ -3731,12 +3869,12 @@ export function applyAffectedv2(
           fieldDef = findFieldByKeyInPolicy(aff, gridsterPolicy['body']);
         }
       }
-      if(checkPolicy){
-        if(!fieldDef && policy['header']){
-          fieldDef = findFieldByKeyInPolicy(aff, policy['header'])
+      if (checkPolicy) {
+        if (!fieldDef && policy['header']) {
+          fieldDef = findFieldByKeyInPolicy(aff, policy['header']);
         }
-        if(!fieldDef && policy['body']){
-          fieldDef = findFieldByKeyInPolicy(aff, policy['body'])
+        if (!fieldDef && policy['body']) {
+          fieldDef = findFieldByKeyInPolicy(aff, policy['body']);
         }
       }
       // console.log("Per pol fieldDef is here ", structuredClone(fieldDef))
@@ -3746,7 +3884,12 @@ export function applyAffectedv2(
           const dependentFields = aff.dependentFields;
           if (dependentFields.length != 0) {
             let [dependentFieldData, dependentField] =
-              getDependentFieldDataByFieldView(commonService as CommonService, dependentFields, policy, checkPolicy);
+              getDependentFieldDataByFieldView(
+                commonService as CommonService,
+                dependentFields,
+                policy,
+                checkPolicy,
+              );
             const userCredentials = commonservice?.getUserCredentials();
             console.log('Logging the visibility data', dependentFieldData);
             if (dependentFieldData) {
@@ -3956,4 +4099,3 @@ export function changeValueAccordingToValueType(policy: any, values: any) {
   });
   return values;
 }
-

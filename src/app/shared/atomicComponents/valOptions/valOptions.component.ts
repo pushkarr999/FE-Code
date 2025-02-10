@@ -311,12 +311,15 @@ export class ValOptionsComponent implements OnInit, AfterViewInit {
         console.log(
           'changes present without pressing the tickmark button, editing',
         );
-        // this.addLabel(this.currentEditLabel)
+
+        this.addLabel(this.currentEditLabel);
       }
 
-      this.currentEditLabel.edit = false;
-      this.editMode = false;
-      this.editCount = 0;
+      if (!this.invalidEditKey && !this.invalidEditLabel) {
+        this.currentEditLabel.edit = false;
+        this.editMode = false;
+        this.editCount = 0;
+      }
 
       //saving if already typed in input box and pressed save button
       let duplicateFlag = this.checkDuplicates(this.label);
@@ -620,10 +623,11 @@ export class ValOptionsComponent implements OnInit, AfterViewInit {
     //After all processing, saving changes,setting and updating labels
     if (this.labels.length > 0) {
       this.commonService.setCodeUpdate(this.labels);
-      this.dialogRef.close({
-        labels: this.labels,
-        action: this.elementData.action,
-      });
+      if (!this.invalidEditKey && !this.invalidEditLabel)
+        this.dialogRef.close({
+          labels: this.labels,
+          action: this.elementData.action,
+        });
     } else {
       this.isInvalidInput = this.label.trim() === '' && this.labels.length == 0;
       console.log('Modal cant be empty!!');

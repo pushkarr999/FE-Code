@@ -170,8 +170,9 @@ export class NavbarViewComponent {
             {},
           );
 
-          this.navbarPolicy['body'] = structuredClone(this.navbarPolicy['body'])
-
+          this.navbarPolicy['body'] = structuredClone(
+            this.navbarPolicy['body'],
+          );
         }
 
         if (element.type == 'create') {
@@ -333,6 +334,14 @@ export class NavbarViewComponent {
           result.result.fields,
           result.result.fieldView,
           {},
+          0,
+          0,
+          0,
+          this.commonService,
+          null,
+          null,
+          null,
+          'navBarBody',
         );
 
         this.navbarPolicy['footer'] = structuredClone(

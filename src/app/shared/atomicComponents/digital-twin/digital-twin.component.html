@@ -1,1 +1,32 @@
-<img width="100%" height="100%" src="assets/images/EazyIotLogoColor.svg" />
+<!-- <img width="100%" height="100%" src="assets/images/digitalTwin.svg" /> -->
+<div
+  *ngIf="element"
+  [id]="element._id"
+  class="grid-stack digitalTwinParent"
+  [ngStyle]="{
+    'background-image': 'url(assets/images/' + element.imageUrl + ')',
+    'background-repeat': 'no-repeat',
+    'background-size': 'cover',
+  }"
+>
+  <ng-container *ngFor="let item of element.series.data; let index = index">
+    <div
+      class="grid-stack-item widget"
+      [attr.gs-x]="item.layout.x"
+      [attr.gs-y]="item.layout.y"
+      [attr.gs-w]="item.layout.cols"
+      [attr.gs-h]="item.layout.rows"
+      [attr.gs-id]="index"
+      [id]="'0000012'"
+      [attr.gs-locked]="true"
+      [attr.gs-no-resize]="true"
+    >
+      <div
+        class="grid-stack-content digitalTwinData"
+        [customToolTip]="item.label"
+      >
+        {{ item.value || "NA" }}
+      </div>
+    </div>
+  </ng-container>
+</div>

@@ -1,0 +1,15 @@
+<iframe
+  *ngIf="safeStreamUrl"
+  style="height: 99%; width: 99%"
+  [src]="safeStreamUrl"
+  title="Camera Stream"
+></iframe>
+
+<div
+  *ngIf="
+    element?.widgetData == undefined ||
+    element?.widgetData?.streamurl == undefined
+  "
+>
+  No stream found
+</div>

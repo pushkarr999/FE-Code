@@ -384,7 +384,7 @@ export class AddRecourceModalComponent {
           //!commenting this as even if search fails it was closing the dialog
           console.log('!! error from read ', error);
           // this.dialogRef.close();
-          if(error.status == 401){
+          if (error.status == 401) {
             this.dialogRef.close();
           }
           this.dataSource = [];
@@ -520,6 +520,7 @@ export class AddRecourceModalComponent {
               // key: this.singleSelectedElement.key,
               _id: this.singleSelectedElement._id,
               name: this.singleSelectedElement.name,
+              uniquecode: this.singleSelectedElement.uniqueCode,
             }
           : null,
       );

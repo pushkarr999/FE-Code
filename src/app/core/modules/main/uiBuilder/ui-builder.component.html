@@ -372,6 +372,31 @@
             ((magicModeEnabled && !item.value.isVisible) ||
               item.value.isVisible) &&
             VAL_REPRESENTATION[item.value['1240'].valRepresentation] ===
+              'FONT_AWESOME_ICON'
+          "
+          [ngClass]="{
+            invisibleFieldGradient:
+              magicModeEnabled &&
+              !inMagicModal &&
+              !item.value['1240'].visible.isVisible,
+          }"
+        >
+          <!-- {{ item.value["1240"].layout.y }} -->
+          <app-font-awesome-icon [element]="item.value"></app-font-awesome-icon>
+        </div>
+        <div
+          [id]="item.key + gridKey + 'ui'"
+          gs-autoPosition="false"
+          class="grid-stack-content"
+          *ngIf="
+            item.value['1240'].layout !== undefined &&
+            item.value['1240'].valRepresentation !== undefined &&
+            item.value['1240'].visible !== undefined &&
+            ((magicModeEnabled && !item.value['1240'].visible.isVisible) ||
+              item.value['1240'].visible.isVisible) &&
+            ((magicModeEnabled && !item.value.isVisible) ||
+              item.value.isVisible) &&
+            VAL_REPRESENTATION[item.value['1240'].valRepresentation] ===
               'PROFILE_ICON'
           "
         >

@@ -98,11 +98,16 @@ export class TableCardComponent {
     this.applyAffecteeSubscription = this.commonService
       .getApplyAffectee()
       .subscribe((data) => {
-        
         if (data && data.field && !this.isMagicModeEnabled) {
           console.log('Data is here of affectee', data);
 
-          applyAffectedv2(data, this.gridstackPolicy, commonService, false, true);
+          applyAffectedv2(
+            data,
+            this.gridstackPolicy,
+            commonService,
+            false,
+            true,
+          );
         }
       });
   }
@@ -169,8 +174,12 @@ export class TableCardComponent {
     //this function calls read API
     if (this.element._id) {
       //fetch saved viewMap
-      console.log("THIS IS THE OTHER VIEWMAP",this.commonService.getOtherViewMaps(),this.element);
-      
+      console.log(
+        'THIS IS THE OTHER VIEWMAP',
+        this.commonService.getOtherViewMaps(),
+        this.element,
+      );
+
       this.viewMap = this.commonService.getOtherViewMaps()[this.element._id];
       this.viewMapId =
         this.commonService.getOtherViewMaps()[this.element._id]._id;
@@ -223,12 +232,10 @@ export class TableCardComponent {
         });
 
         let skipNum = (this.activePage - 1) * this.limitFromViewMap;
-        if(skipNum < 0){
-          skipNum = 0
+        if (skipNum < 0) {
+          skipNum = 0;
         }
-        skip = `${tablekey.key} skip ${
-          skipNum
-        }`;
+        skip = `${tablekey.key} skip ${skipNum}`;
 
         //> update here to get skip, limit and sort from result of getView
         if (this.limitFromViewMap != undefined) {
@@ -416,7 +423,7 @@ export class TableCardComponent {
         newFieldFormat[tableKey].query += ' and id eq ' + this.resourceId;
       else newFieldFormat[tableKey].query = 'id eq ' + this.resourceId;
       newFieldFormat[tableKey].limit = `${tableKey} limit ${
-        (this.element as any)['1240'].limit
+        (this.element as any)['1240'].limit || 10
       }`;
     }
 
@@ -434,24 +441,38 @@ export class TableCardComponent {
         this.fields = structuredClone(result.result.fields);
         this.fieldView = structuredClone(result.result.fieldView);
         this.data = structuredClone(result.result.data);
-        let editModeToggle = {}
+        let editModeToggle = {};
         let headerKeys = Object.keys(this.gridstackPolicy['header']);
-          let paginatorValue;
-          headerKeys.forEach((headerKey: string) => {
-            //add one to paginator
-            console.log("THIS IS THE KEYS",structuredClone(this.gridstackPolicy['header'][headerKey]['1240']?.valRepresentation));
-            
-            if((this.gridstackPolicy['header'][headerKey].key.includes('toggle') || this.gridstackPolicy['header'][headerKey]['1240']?.valRepresentation == 19)){
-              let fValue = structuredClone(this.gridstackPolicy['header'][headerKey]?.fValue)
-              console.log("THIS IS THE KEYS IF",structuredClone(this.gridstackPolicy['header'][headerKey]));
-              if(fValue == undefined || fValue == null){
-                fValue = false;
-              }
-              editModeToggle = this.gridstackPolicy['header'][headerKey];
-              this.data[this.gridstackPolicy['header'][headerKey].key] = fValue;
+        let paginatorValue;
+        headerKeys.forEach((headerKey: string) => {
+          //add one to paginator
+          console.log(
+            'THIS IS THE KEYS',
+            structuredClone(
+              this.gridstackPolicy['header'][headerKey]['1240']
+                ?.valRepresentation,
+            ),
+          );
+
+          if (
+            this.gridstackPolicy['header'][headerKey].key.includes('toggle') ||
+            this.gridstackPolicy['header'][headerKey]['1240']
+              ?.valRepresentation == 19
+          ) {
+            let fValue = structuredClone(
+              this.gridstackPolicy['header'][headerKey]?.fValue,
+            );
+            console.log(
+              'THIS IS THE KEYS IF',
+              structuredClone(this.gridstackPolicy['header'][headerKey]),
+            );
+            if (fValue == undefined || fValue == null) {
+              fValue = false;
             }
-            
-          });
+            editModeToggle = this.gridstackPolicy['header'][headerKey];
+            this.data[this.gridstackPolicy['header'][headerKey].key] = fValue;
+          }
+        });
         //append data to table if aoo is present
         if (this.element.fType == 19) {
           if (this.element.key && this.tableKeys.length == 1 && this.data) {
@@ -537,8 +558,8 @@ export class TableCardComponent {
           this.gridstackPolicy['body'][tableField._id]['1240']['fValue'],
         );
 
-        if(Object.keys(editModeToggle).length > 0)
-        this.editModeToggle(editModeToggle);
+        if (Object.keys(editModeToggle).length > 0)
+          this.editModeToggle(editModeToggle);
         // console.log("to be added in groupby element", result);
 
         // this.tableKeys.forEach((tableKey) => {
@@ -734,7 +755,7 @@ export class TableCardComponent {
           //add 1 to paginator
           let headerKeys = Object.keys(this.gridstackPolicy['header']);
           let paginatorValue;
-          let editModeToggleObject = {}
+          let editModeToggleObject = {};
           headerKeys.forEach((headerKey: string) => {
             //add one to paginator
             if (this.gridstackPolicy['header'][headerKey].fType == 20) {
@@ -752,12 +773,19 @@ export class TableCardComponent {
                 paginatorValue;
             }
 
-            if((this.gridstackPolicy['header'][headerKey].key.includes('toggle') || this.gridstackPolicy['header'][headerKey]['1240']?.valRepresentation == 19)){
-              const fValue = structuredClone(this.gridstackPolicy['header'][headerKey].fValue)
+            if (
+              this.gridstackPolicy['header'][headerKey].key.includes(
+                'toggle',
+              ) ||
+              this.gridstackPolicy['header'][headerKey]['1240']
+                ?.valRepresentation == 19
+            ) {
+              const fValue = structuredClone(
+                this.gridstackPolicy['header'][headerKey].fValue,
+              );
               data[this.gridstackPolicy['header'][headerKey].key] = fValue;
               editModeToggleObject = this.gridstackPolicy['header'][headerKey];
             }
-            
           });
 
           data[this.gridstackPolicy['body'][keys[0]].key] = tableData;
@@ -790,7 +818,7 @@ export class TableCardComponent {
           );
           addAffectee(this.commonService, this.gridstackPolicy);
 
-          if(Object.keys(editModeToggleObject).length > 0){
+          if (Object.keys(editModeToggleObject).length > 0) {
             this.editModeToggle(editModeToggleObject);
           }
           this.snackBar.openFromComponent(
@@ -1258,7 +1286,10 @@ export class TableCardComponent {
       // this.oldM2mRows[index].fType = row.valueType;
       console.log('$row ', row, row.key != '');
       if (
-        (row._id == null || row._id == undefined || row._id == '' ||row._id == '--') &&
+        (row._id == null ||
+          row._id == undefined ||
+          row._id == '' ||
+          row._id == '--') &&
         row.key != ''
       ) {
         row = structuredClone(row);
@@ -1543,8 +1574,14 @@ export class TableCardComponent {
         data[this.gridstackPolicy['header'][headerKey].key] = paginatorValue;
       }
 
-      if((this.gridstackPolicy['header'][headerKey].key.includes('toggle') || this.gridstackPolicy['header'][headerKey]['1240']?.valRepresentation == 19)){
-        const fValue = structuredClone(this.gridstackPolicy['header'][headerKey].fValue)
+      if (
+        this.gridstackPolicy['header'][headerKey].key.includes('toggle') ||
+        this.gridstackPolicy['header'][headerKey]['1240']?.valRepresentation ==
+          19
+      ) {
+        const fValue = structuredClone(
+          this.gridstackPolicy['header'][headerKey].fValue,
+        );
         data[this.gridstackPolicy['header'][headerKey].key] = fValue;
       }
     });
@@ -1554,11 +1591,11 @@ export class TableCardComponent {
         this.resourcePerPage,
       );
 
-      // this.gridstackPolicy['body'][tableField._id]['fValue'] =
-      // this.gridstackPolicy['body'][tableField._id]['fValue']?.splice(
-      //   0,
-      //   this.resourcePerPage,
-      // );
+    // this.gridstackPolicy['body'][tableField._id]['fValue'] =
+    // this.gridstackPolicy['body'][tableField._id]['fValue']?.splice(
+    //   0,
+    //   this.resourcePerPage,
+    // );
     makeGridsterPolicy(
       this.gridstackPolicy['header'],
       this.fields,
@@ -1602,15 +1639,14 @@ export class TableCardComponent {
         let updateSource = this.element.dbConfig?.source;
         let updateKey = this.element.key;
         let fValueManyToMany = this.element.fValue;
-        let resultIds:any = [];
+        let resultIds: any = [];
         let newIds = structuredClone(result);
         if (!fValueManyToMany) {
           fValueManyToMany = [];
         }
 
         for (let value of fValueManyToMany) {
-          if(value)
-          resultIds.push(value['_id']);
+          if (value) resultIds.push(value['_id']);
         }
 
         resultIds = resultIds.concat(result);
@@ -1665,7 +1701,8 @@ export class TableCardComponent {
                 let keys = Object.keys(this.gridstackPolicy['body']);
                 let response = result.data[0].data[this.element.key || ''];
                 let responseLength = response.length;
-                let oldData = this.gridstackPolicy['body'][keys[0]]['1240']?.fValue;
+                let oldData =
+                  this.gridstackPolicy['body'][keys[0]]['1240']?.fValue;
                 let elementData = this.element.fValue;
 
                 let newData = response.filter((item: any) =>
@@ -1675,7 +1712,7 @@ export class TableCardComponent {
                 let finalData = newData.concat(oldData);
 
                 // console.log("THIS IS THE DATA",oldData, newData, finalData);
-                
+
                 this.element.fValue = finalData;
 
                 if (finalData.length > this.resourcePerPage) {
@@ -1705,10 +1742,18 @@ export class TableCardComponent {
                       paginatorValue;
                   }
 
-                  if((this.gridstackPolicy['header'][headerKey].key.includes('toggle') || this.gridstackPolicy['header'][headerKey]['1240']?.valRepresentation == 19)){
-  
-                    const fValue = structuredClone(this.gridstackPolicy['header'][headerKey].fValue)
-                    data[this.gridstackPolicy['header'][headerKey].key] = fValue;
+                  if (
+                    this.gridstackPolicy['header'][headerKey].key.includes(
+                      'toggle',
+                    ) ||
+                    this.gridstackPolicy['header'][headerKey]['1240']
+                      ?.valRepresentation == 19
+                  ) {
+                    const fValue = structuredClone(
+                      this.gridstackPolicy['header'][headerKey].fValue,
+                    );
+                    data[this.gridstackPolicy['header'][headerKey].key] =
+                      fValue;
                   }
                 });
 
@@ -1739,10 +1784,15 @@ export class TableCardComponent {
                 //   {},
                 // );
                 // addAffectee(this.commonService, this.gridstackPolicy);
-           
-                this.getViewData(this.readAPIData.query, this.readAPIData.projection,
-                    this.readAPIData.fieldviews_id, this.readAPIData.skip, this.readAPIData.limit,
-                    this.readAPIData.sort);
+
+                this.getViewData(
+                  this.readAPIData.query,
+                  this.readAPIData.projection,
+                  this.readAPIData.fieldviews_id,
+                  this.readAPIData.skip,
+                  this.readAPIData.limit,
+                  this.readAPIData.sort,
+                );
 
                 this.snackBar.openFromComponent(
                   ToasterComponent,
@@ -1780,8 +1830,8 @@ export class TableCardComponent {
   editModeToggle(element: FieldInterface) {
     // this.tableCardBodyLoading = true;
     let bodyKeys = Object.keys(this.gridstackPolicy['body']);
-    console.log("EDIT MODE TOGGLE CALLED",structuredClone(element));
-    
+    console.log('EDIT MODE TOGGLE CALLED', structuredClone(element));
+
     if (bodyKeys.length > 0) {
       let bodyPolicy = this.gridstackPolicy['body'][bodyKeys[0]];
       let columnKeys = Object.keys(bodyPolicy.childs);
@@ -2110,16 +2160,25 @@ export class TableCardComponent {
       ) {
         let id1 = '';
         let id2 = '';
-        if (obj1[key] && obj1[key]._id) {
-          id1 = obj1[key]._id;
+        if (obj1[key]) {
+          id1 = obj1[key];
         }
-        if (obj2[key] && obj2[key]._id) {
-          id2 = obj2[key]._id;
+        if (obj2[key]) {
+          id2 = obj2[key];
         }
-
-        if (id1 != id2) {
-          differences[key] = obj1[key]; // Value is different, add to differences
+        if (this.areObjectsEqual(id1, id2)) {
+          differences[key] = obj1[key];
         }
+        console.log(
+          '$OBJECTDIFF ',
+          id1,
+          id2,
+          key,
+          this.areObjectsEqual(id1, id2),
+        );
+        // if (id1 != id2) {
+        //   differences[key] = obj1[key]; // Value is different, add to differences
+        // }
       } else if (Array.isArray(obj1[key])) {
         if (obj2[key] == null) {
           obj2[key] = [];
@@ -2931,7 +2990,7 @@ export class TableCardComponent {
         tabId: this.element._id,
         collectionId: this.viewMapSource,
         magic: true,
-        developer: this.commonService.getDeveloperMode()
+        developer: this.commonService.getDeveloperMode(),
       },
       state: {
         collection:
@@ -2939,7 +2998,7 @@ export class TableCardComponent {
         tabId: this.element._id,
         collectionId: this.viewMapSource,
         magic: true,
-        developer: this.commonService.getDeveloperMode()
+        developer: this.commonService.getDeveloperMode(),
       },
       skipLocationChange: true,
     });

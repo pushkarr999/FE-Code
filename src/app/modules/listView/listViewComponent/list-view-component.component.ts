@@ -759,7 +759,7 @@ export class ListViewComponent implements OnInit {
             return tablekey.elementType == 0;
           });
 
-          if(this.activePage < 1){
+          if (this.activePage < 1) {
             this.activePage = 1;
           }
           skip = `${tablekey.key} skip ${
@@ -1060,7 +1060,7 @@ export class ListViewComponent implements OnInit {
         this.isGroupPage = false;
         this.activeGroupbyPage = 1;
         //Breadcrumb logic for setting on list view
-        if(!this.isMagicModeEnabled){
+        if (!this.isMagicModeEnabled) {
           const navbarData = this.commonService.getNavbarPolicy();
           if (navbarData && !!navbarData['body']) {
             this.setSelectedModel(
@@ -1156,7 +1156,6 @@ export class ListViewComponent implements OnInit {
       (result) => {
         console.log('success', result);
 
-
         const contentDisposition = result.headers.get('Content-Disposition');
         let fileName = 'default_name.xlsx'; // Fallback if header is missing
 
@@ -1175,7 +1174,7 @@ export class ListViewComponent implements OnInit {
         a.download = fileName; // Change file name if needed
         a.click();
         window.URL.revokeObjectURL(url);
-       this.snackBar.openFromComponent(ToasterComponent, {
+        this.snackBar.openFromComponent(ToasterComponent, {
           duration: 5000,
           horizontalPosition: 'start',
           verticalPosition: 'bottom',
@@ -1184,16 +1183,15 @@ export class ListViewComponent implements OnInit {
             title: `Data Exported Successfully`,
             // message: 'Org created successfully',
           },
-        }); 
+        });
       },
       (err) => {
         console.log('error', err);
-        this.extractErrorMessage(err.error)
-        
+        this.extractErrorMessage(err.error);
       },
     );
   }
-  extractErrorMessage(blobError: Blob): void |string {
+  extractErrorMessage(blobError: Blob): void | string {
     const reader = new FileReader();
     reader.onload = () => {
       try {
@@ -1207,9 +1205,9 @@ export class ListViewComponent implements OnInit {
           data: {
             isError: true,
             title: `Something went wrong`,
-            message: errorJson.message||'Error',
+            message: errorJson.message || 'Error',
           },
-        }); 
+        });
       } catch (e) {
         console.error('Error parsing the error response:', e);
       }
@@ -1217,9 +1215,9 @@ export class ListViewComponent implements OnInit {
     reader.onerror = () => {
       console.error('Error reading the Blob error response');
     };
-    reader.readAsText(blobError); 
+    reader.readAsText(blobError);
   }
- 
+
   createSfgData(gridsterPolicy: any) {
     for (let element in gridsterPolicy) {
     }
@@ -1546,10 +1544,10 @@ export class ListViewComponent implements OnInit {
 
     limit = `${tablekey.key} limit ${this.resourcePerPage}`;
 
-    if(this.activePage < 1){
+    if (this.activePage < 1) {
       this.activePage = 1;
     }
-    if(this.activeGroupbyPage < 1){
+    if (this.activeGroupbyPage < 1) {
       this.activeGroupbyPage = 1;
     }
     skip = `${tablekey.key} skip ${

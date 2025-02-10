@@ -104,6 +104,12 @@ export const VAL_REPRESENTATION: EnumInterface = {
   49: 'JSON_EDITOR',
   50: 'ROLE_TABLE',
   51: 'PROFILE_ICON',
+  52: 'FONT_AWESOME_ICON',
+  53: 'FONT_AWESOME_ICON_MENU',
+  54: 'IMAGE_CAROUSEL',
+  55: 'DIGITAL_TWIN',
+  56: 'TABLE_WIDGET',
+  57: 'LIVE_STREAM',
 };
 export const VALREP_FOR_TYPE: any = {
   0: 19,
@@ -168,6 +174,11 @@ export const REV_VAL_REPRESENTATION = {
   CSS_EDITOR: 48,
   JSON_EDITOR: 49,
   ROLE_TABLE: 50,
+  PROFILE_ICON: 51,
+  FONT_AWESOME_ICON: 52,
+  FONT_AWESOME_ICON_MENU: 53,
+  IMAGE_CAROUSEL: 54,
+  DIGITAL_TWIN: 55,
 };
 
 export const VALUE_TYPE_ENUM: EnumInterface = {
@@ -573,8 +584,8 @@ export const NEW_FIELDS_DATA: DataInterface = {
         visibility: 1,
         valRepresentation: 11,
 
-        theme:'',
-          // '{\ncolor: var(--body-regular);\ndisplay: flex !important;\nalign-items: center !important;\njustify-content: flex-start !important;\n}',
+        theme: '',
+        // '{\ncolor: var(--body-regular);\ndisplay: flex !important;\nalign-items: center !important;\njustify-content: flex-start !important;\n}',
         layout: {
           rows: 1,
           cols: 1,
@@ -842,8 +853,8 @@ export const NEW_FIELDS_DATA: DataInterface = {
           cols: 1,
         },
         fIcon: 'devices',
-        theme:'',
-          // '{\ncolor: var(--body-regular);\ndisplay: flex !important;\nalign-items: center !important;\njustify-content: flex-start !important;\npadding-left: 0.5rem;\ngap: 0.5rem\nmargin:0px;\n}',
+        theme: '',
+        // '{\ncolor: var(--body-regular);\ndisplay: flex !important;\nalign-items: center !important;\njustify-content: flex-start !important;\npadding-left: 0.5rem;\ngap: 0.5rem\nmargin:0px;\n}',
       },
       '900': {
         defaultView: 1,
@@ -925,8 +936,8 @@ export const NEW_FIELDS_DATA: DataInterface = {
 
         valRepresentation: 31,
 
-        theme:'',
-          // '{\ncolor: var(--body-regular);\ndisplay: flex !important;\nalign-items: center !important;\njustify-content: flex-start !important;\npadding-left: 0.5rem;\ngap: 0.5rem\n}',
+        theme: '',
+        // '{\ncolor: var(--body-regular);\ndisplay: flex !important;\nalign-items: center !important;\njustify-content: flex-start !important;\npadding-left: 0.5rem;\ngap: 0.5rem\n}',
         layout: {
           rows: 1,
           cols: 1,
@@ -1646,6 +1657,7 @@ export const REV_TYPE_ENUM = {
   MANY2ONE: 7,
   MANY2MANY: 8,
   LINK: 9,
+  COUNT: 11,
   SAVE_FILTER: 13,
   FILTER: 14,
   MULTI_SELECTION: 16,
@@ -1757,6 +1769,18 @@ export const AFFECTED_FIELD_CHANGES = [
   'help',
   'name',
   'value',
+];
+
+//!add all the keys below which are shown and can be changed from magic navbar, to store a copy of the original data
+export const keysToStoreOriginal: string[] = [
+  'valueOptions',
+  'edit.isEditable',
+  'visible.isVisible',
+  '1240.theme',
+  '1240.valRepresentation',
+  'visibility',
+  'help',
+  'name',
 ];
 
 export const EMPTY_VALUES_PER_VALUETYPE: any = {

@@ -194,6 +194,22 @@
               [magicModeEnabled]="magicModeEnabled"
               [formControlName]="item.key"
             ></app-theme-dropdown>
+            <app-font-awesome-icon-menu
+              *ngIf="
+                item['1240'].key &&
+                item['1240'].valRepresentation &&
+                ((magicModeEnabled && !item.isVisible) || item.isVisible) &&
+                VAL_REPRESENTATION[item['1240'].valRepresentation] ==
+                  'FONT_AWESOME_ICON_MENU'
+              "
+              [element]="item"
+              [magicModeEnabled]="magicModeEnabled"
+              [formControlName]="item.key"
+              [inMagicModal]="inMagicModal"
+            ></app-font-awesome-icon-menu>
+            <!-- [element]="item"
+            [magicModeEnabled]="magicModeEnabled"
+            [formControlName]="item.key" -->
             <app-chips
               *ngIf="
                 item['1240'].key &&
@@ -403,6 +419,17 @@
               [element]="item['1240']"
               [inMagicModal]="inMagicModal"
             ></app-icon>
+            <app-font-awesome-icon
+              *ngIf="
+                item.key != undefined &&
+                item['1240'].valRepresentation != undefined &&
+                ((magicModeEnabled && !item.isVisible) || item.isVisible) &&
+                VAL_REPRESENTATION[item['1240'].valRepresentation] ==
+                  'FONT_AWESOME_ICON'
+              "
+              [element]="item"
+              [inMagicModal]="inMagicModal"
+            ></app-font-awesome-icon>
 
             <app-button
               [element]="item"

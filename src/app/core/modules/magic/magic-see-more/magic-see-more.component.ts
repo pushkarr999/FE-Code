@@ -127,7 +127,7 @@ export class MagicSeeMoreComponent {
           typeof this.data.fValue !== 'object'
         ) {
           if (this.data.fValue) {
-            console.log("ValOp in checkElement ", valOp)
+            console.log('ValOp in checkElement ', valOp);
             if (valOp.key === this.data.fValue) {
               valOp = { ...valOp, check: true };
               this.singleSelected = true;
@@ -786,7 +786,7 @@ export class MagicSeeMoreComponent {
           fType: 1,
           valueType: 1,
           valueOptions: 1,
-          'dbConfig.dbType':1,
+          'dbConfig.dbType': 1,
           'dbConfig.source': 1,
           'relation.source': 1,
           'relation.queryKey': 1,

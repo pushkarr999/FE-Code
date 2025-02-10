@@ -388,7 +388,7 @@ export class MagicExpressionBuilderComponent implements OnInit {
           if (!!expr.expression) {
             getFieldsFromExpression(expr);
           } else {
-            if(expr.field){
+            if (expr.field) {
               fields.push(expr.field);
             }
             fieldsAndValue.push(expr);
@@ -419,7 +419,7 @@ export class MagicExpressionBuilderComponent implements OnInit {
             });
           }
         }
-        if(expression.field){
+        if (expression.field) {
           fields.push(expression.field);
         }
         fieldsAndValue.push(expression);
@@ -490,7 +490,7 @@ export class MagicExpressionBuilderComponent implements OnInit {
           fType: 1,
           valueType: 1,
           valueOptions: 1,
-          'dbConfig.dbType':1,
+          'dbConfig.dbType': 1,
           'dbConfig.source': 1,
           'relation.source': 1,
           'relation.queryKey': 1,
@@ -510,17 +510,19 @@ export class MagicExpressionBuilderComponent implements OnInit {
       // },
       collection: 'fields',
     };
-    console.log("Extracted fields ", this.extractedFields)
-   if (this.extractedFields.length !== 0) {
-  const filteredFields = this.extractedFields.filter((ef) => ef.trim() !== '');
-  
-  if (filteredFields.length > 0) {
-    console.log('$filteredFields ',filteredFields);
-    data['fields']['listTable']['query'] += ` and key in [${filteredFields
-      .map((ef) => `'${ef}'`)
-      .join(', ')}]`;
-  }
-}
+    console.log('Extracted fields ', this.extractedFields);
+    if (this.extractedFields.length !== 0) {
+      const filteredFields = this.extractedFields.filter(
+        (ef) => ef.trim() !== '',
+      );
+
+      if (filteredFields.length > 0) {
+        console.log('$filteredFields ', filteredFields);
+        data['fields']['listTable']['query'] += ` and key in [${filteredFields
+          .map((ef) => `'${ef}'`)
+          .join(', ')}]`;
+      }
+    }
     this.isLoading = true;
     this.existingFieldList = [];
     this.backendService.readv4(data).subscribe(
@@ -539,14 +541,14 @@ export class MagicExpressionBuilderComponent implements OnInit {
             // if(existingField.valueOptions && Array.isArray(existingField.valueOptions)){
             //   if(existingField.valueOptions.length === 1 && Object.keys(existingField.valueOptions[0]).length === 0) delete existingField.valueOptions
             // }
-          
-            
+
             if (
               [
                 REV_TYPE_ENUM['MANY2MANY'],
                 REV_TYPE_ENUM['ONE2MANY'],
                 REV_TYPE_ENUM['MANY2ONE'],
-              ].includes(field.fType as number) && field['dbConfig.dbType'] != 0
+              ].includes(field.fType as number) &&
+              field['dbConfig.dbType'] != 0
             ) {
               this.relationalFields.push(existingField);
             }
@@ -584,30 +586,29 @@ export class MagicExpressionBuilderComponent implements OnInit {
 
   getRelationalFieldData(fields: FieldInterface) {
     const userInfo = this.commonService.userCredentials;
-      console.log("THIS IS THE SOURCE",fields);
-      
-      const apiInput: any = {
-        orgs_id: userInfo.orgId,
-        users_id: userInfo.userId,
-        roles_id: userInfo.roleId,
-        fields: {
-          listTable: {
-            _id: 1,
-            key: 1,
-            name: 1,
-          },
-        },
-        collection: (fields as any)['relation.source']?.key,
-      };
-      // let similarFields = []
-      for (let fieldVal of this.fieldAndValue) {
-        if (fieldVal.field === fields.key) {
-          let query = `state eq 0`;
-          const getFieldValue = fieldVal;
-          if (getFieldValue && getFieldValue.value != undefined) {
-            if( (fields as any)['relation.queryKey'] != null){
-            if (Array.isArray(getFieldValue.value)) {
+    console.log('THIS IS THE SOURCE', fields);
 
+    const apiInput: any = {
+      orgs_id: userInfo.orgId,
+      users_id: userInfo.userId,
+      roles_id: userInfo.roleId,
+      fields: {
+        listTable: {
+          _id: 1,
+          key: 1,
+          name: 1,
+        },
+      },
+      collection: (fields as any)['relation.source']?.key,
+    };
+    // let similarFields = []
+    for (let fieldVal of this.fieldAndValue) {
+      if (fieldVal.field === fields.key) {
+        let query = `state eq 0`;
+        const getFieldValue = fieldVal;
+        if (getFieldValue && getFieldValue.value != undefined) {
+          if ((fields as any)['relation.queryKey'] != null) {
+            if (Array.isArray(getFieldValue.value)) {
               query += ` and ${
                 (fields as any)['relation.queryKey'].key
               } in [${getFieldValue.value.map((v: any) => `'${v}'`).join(', ')}]`;
@@ -617,30 +618,29 @@ export class MagicExpressionBuilderComponent implements OnInit {
               }'`;
             }
           }
-          }
-          apiInput.fields.listTable.query = query;
-          this.backendService.readv4(apiInput).subscribe(
-            (result) => {
-              console.log('Get relational field result ', result);
-              if (result.result.data.listTable) {
-                const apiValueOptions = result.result.data.listTable.map(
-                  (lT: any) => {
-                    if ((fields as any)['relation.queryKey'].key === '_id') {
-                      lT = { ...lT, label: lT.name, key: lT._id };
-                    }
-                    return lT;
-                  },
-                );
-                this.extractFieldsFromExpression(fields, apiValueOptions);
-              }
-            },
-            (error) => {
-              this.isLoading = false;
-              console.log('Get relation field error ', error);
-            },
-          );
         }
+        apiInput.fields.listTable.query = query;
+        this.backendService.readv4(apiInput).subscribe(
+          (result) => {
+            console.log('Get relational field result ', result);
+            if (result.result.data.listTable) {
+              const apiValueOptions = result.result.data.listTable.map(
+                (lT: any) => {
+                  if ((fields as any)['relation.queryKey'].key === '_id') {
+                    lT = { ...lT, label: lT.name, key: lT._id };
+                  }
+                  return lT;
+                },
+              );
+              this.extractFieldsFromExpression(fields, apiValueOptions);
+            }
+          },
+          (error) => {
+            this.isLoading = false;
+            console.log('Get relation field error ', error);
+          },
+        );
       }
-    
+    }
   }
 }

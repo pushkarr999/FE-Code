@@ -225,7 +225,7 @@ export class RoleTableComponent implements OnInit {
           'access.crt': 1,
           'access.dlt': 1,
           accessControl: 1,
-          query: 'fType eq 12 and state eq 0',
+          query: 'fType in [12,21] and state eq 0',
           _id: 1,
           skip: `listTable skip ${this.skip}`,
           limit: `listTable limit ${this.itemsPerpage}`,
@@ -233,6 +233,10 @@ export class RoleTableComponent implements OnInit {
         paginator: 1,
       },
     };
+
+    if (this.element?.relation?.expr)
+      data.fields.listTable.query += ' and ' + this.element.relation?.expr;
+
     this.backendService.readv4(data).subscribe(
       (result: any) => {
         // console.log('fields', result.result.data.paginator);

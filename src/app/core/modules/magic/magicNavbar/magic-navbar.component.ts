@@ -132,7 +132,7 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
       'padding-inline': '8px',
       'margin-right': '-8px',
       'margin-left': '6px',
-      'width': '60px'
+      width: '60px',
     },
     // theme: {
     //   'background-color': '#282B2E',
@@ -263,7 +263,6 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
     //     },
     //     {
     //       // !SCREEN SIZE HARDCODED
-
     //       isVisible: true,
     //       '1240': {
     //         valRepresentation: 11,
@@ -996,8 +995,8 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
     this.backendService.readv4(apitInput).subscribe(
       (result: any) => {
         const urlTypeId = this.activatedRoute.snapshot.queryParams['typeId'];
-        const typeData = []
-        if(result.result.data && result.result.data.listTable){
+        const typeData = [];
+        if (result.result.data && result.result.data.listTable) {
           this.viewMapTabProperties.forEach((property) => {
             if (property.key == 'vType') {
               const options: any[] = [
@@ -1019,7 +1018,7 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
               } else {
                 property.isVisible = true;
               }
-  
+
               // property.fValue = '00000000';
               if (options.length > 0)
                 property.fValue = options.find((op) => op.key === urlTypeId)
@@ -1283,7 +1282,7 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
           if (
             !this.router.url.includes('navbar?') &&
             !this.router.url.includes('list?') &&
-            !this.collection.includes('workflows') 
+            !this.collection.includes('workflows')
           ) {
             // && !this.activatedRoute.snapshot.params['developer']
             this.commonService.setTriggerGetViewMap([
@@ -1512,9 +1511,13 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
           else this.selectedElementType = 3;
           if (element.action == 'deselect') {
             this.selectTab(0, false);
-          } else if( !isNotPresent(element.field)) {
+          } else if (!isNotPresent(element.field)) {
             this.selectedElement = element.field;
-            console.log('selectedElement ',structuredClone(this.selectedElement),element);
+            console.log(
+              'selectedElement ',
+              structuredClone(this.selectedElement),
+              element,
+            );
             let parentGridKey = this.selectedElement['parentGridKey'] || '';
             if (this.selectedElement && this.selectedElement['field_id']) {
               this.selectedElement._id = this.selectedElement['field_id'];
@@ -1851,7 +1854,10 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
     )
       this.getTypes();
     else {
-      console.log(this.activatedRoute.snapshot.queryParams['developer'], " developer")
+      console.log(
+        this.activatedRoute.snapshot.queryParams['developer'],
+        ' developer',
+      );
       if (
         this.router.url.includes('detail?') &&
         !this.collection.includes('workflows')
@@ -2319,7 +2325,8 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
   deleteViewMap() {}
 
   deleteFieldView() {
-    this.alertModalPolicy["00000123"]['1240']['name'] = 'Are you sure you want to delete this fieldview?'
+    this.alertModalPolicy['00000123']['1240']['name'] =
+      'Are you sure you want to delete this fieldview?';
     const deleteFieldViewAlert = this.dialog.open(PopupComponent, {
       height: '15rem', // 55rem
       width: '28rem', // 35rem
@@ -2489,7 +2496,8 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
   }
 
   deleteField() {
-        this.alertModalPolicy["00000123"]['1240']['name'] = 'Are you sure you want to delete this field?'
+    this.alertModalPolicy['00000123']['1240']['name'] =
+      'Are you sure you want to delete this field?';
     const deleteFieldAlert = this.dialog.open(PopupComponent, {
       height: '15rem', // 55rem
       width: '28rem', // 35rem
@@ -2854,15 +2862,19 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
         field.fValue = (this.selectedElement as any)[field.key];
       }
 
-      console.log("THIS IS THE FIELD",field);
-      
-      if((field.key == 'readSource' || field.key == 'partialEdit') &&
-        !selectedKeys.includes(field.key as string)){
-          field.fValue = undefined;
+      console.log('THIS IS THE FIELD', field);
+
+      if (
+        (field.key == 'readSource' || field.key == 'partialEdit') &&
+        !selectedKeys.includes(field.key as string)
+      ) {
+        field.fValue = undefined;
       }
-      if((field.key == 'formType') &&
-        !selectedKeys.includes(field.key as string)){
-          field.fValue = [];
+      if (
+        field.key == 'formType' &&
+        !selectedKeys.includes(field.key as string)
+      ) {
+        field.fValue = [];
       }
       if (
         field.visibleType &&
@@ -2872,9 +2884,7 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
       } else {
         field.hidden = false;
       }
-
     });
-
 
     this.fieldsTabProperties.forEach((field: FieldInterface) => {
       // field.fValuex` = '';
@@ -2890,6 +2900,22 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
             field.fValue = '';
           } else {
             field.fValue = (this.selectedElement as any)[field.key];
+
+            // assigning orignal value eg. originalTheme, originalName if present
+            let key = field.key.charAt(0).toUpperCase() + field.key.slice(1);
+            if (
+              this.selectedElement[`original${key}` as keyof FieldInterface] !=
+              undefined
+            ) {
+              field.fValue =
+                this.selectedElement[`original${key}` as keyof FieldInterface];
+              console.log(
+                'copy of original for affecteds',
+                this.selectedElement,
+                key,
+                field.key,
+              );
+            }
           }
           // this.cdr.detectChanges();
         } else if (
@@ -2897,6 +2923,22 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
           field.key == 'valueOptions'
         ) {
           field.fValue = (this.selectedElement as any)[field.key];
+
+          // assigning orignal value if present
+          let key = field.key.charAt(0).toUpperCase() + field.key.slice(1);
+          if (
+            this.selectedElement[`original${key}` as keyof FieldInterface] !=
+            undefined
+          ) {
+            field.fValue =
+              this.selectedElement[`original${key}` as keyof FieldInterface];
+            console.log(
+              'copy of original for affected',
+              this.selectedElement,
+              key,
+              field.key,
+            );
+          }
         } else if (Array.isArray((this.selectedElement as any)[field.key])) {
           //Commenting below code for assigning fvalue for multiselect Dropdown
           // field.fValue = (this.selectedElement as any)[field.key]

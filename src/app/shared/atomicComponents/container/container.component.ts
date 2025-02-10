@@ -1561,7 +1561,7 @@ export class ContainerComponent {
               ),
             );
           }
-        }else {
+        } else {
           this.commonService.setMagicModeLoaderListener(false);
           this.snackBar.openFromComponent(
             ToasterComponent,

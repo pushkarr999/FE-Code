@@ -245,11 +245,11 @@ export class ChooseOrgComponent implements OnInit {
     this.backendService.getToken(tokenData).subscribe(
       (getTokenResult: any) => {
         this.commonService.setOrgList([]);
-        console.log("Token getTokenResult is here ", getTokenResult.headers)
+        console.log('Token getTokenResult is here ', getTokenResult.headers);
         const accessToken = getTokenResult.headers.get('access-token');
         const refreshToken = getTokenResult.headers.get('refresh-token');
         const workflowToken = getTokenResult.headers.get('workflow-token');
-        console.log("Workflow token here ", workflowToken)
+        console.log('Workflow token here ', workflowToken);
         this.commonService.setToken(accessToken, refreshToken);
         this.commonService.setWorkflowToken(workflowToken);
 

@@ -73,8 +73,8 @@ export class DatePickerComponent implements ControlValueAccessor {
       if (
         (typeof this.element.fValue === 'string' &&
           isNaN(parseInt(this.element.fValue))) ||
-          (typeof this.element.fValue === 'string' &&
-        this.element.fValue.includes('/'))
+        (typeof this.element.fValue === 'string' &&
+          this.element.fValue.includes('/'))
       ) {
         this.dateTimeInput = formatStrDateandTime(this.element.fValue);
       } else {

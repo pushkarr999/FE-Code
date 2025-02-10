@@ -37,6 +37,8 @@ export default interface FieldInterface {
   fPos?: number;
   desc?: string;
   name?: string;
+  defaultName?: string;
+  originalName?: string;
   itemPerPage?: number;
   status?: string;
   itemCount?: number;
@@ -58,7 +60,7 @@ export default interface FieldInterface {
     label?: string;
     fValue?: any;
     canEdit?: boolean;
-    oldKey?: string
+    oldKey?: string;
   }>;
   label?: string;
   placeholder?: string;
@@ -131,7 +133,7 @@ export default interface FieldInterface {
   visibleType?: number[];
   dbConfig?: {
     source: string;
-    dbType:number;
+    dbType: number;
     collectionType: boolean;
   };
   relation?: {

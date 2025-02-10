@@ -150,7 +150,6 @@ export class WidgetBuilderComponent
     // }
 
     return;
-  
   }
   ngOnDestroy(): void {
     this.widgetResizeListener?.unsubscribe();

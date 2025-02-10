@@ -408,8 +408,8 @@ export class UiBuilderComponent {
             if (isInside && !this.tabAlreadyExists) {
               this.renderer.removeStyle(this.uiBuilderGrid, 'border');
               this.addTab(id, dropId);
-            }else if (isInside && this.tabAlreadyExists){
-              this.renderer.removeStyle(this.uiBuilderGrid, 'border'); 
+            } else if (isInside && this.tabAlreadyExists) {
+              this.renderer.removeStyle(this.uiBuilderGrid, 'border');
             }
           }
         }
@@ -1071,7 +1071,7 @@ export class UiBuilderComponent {
             };
 
       // console.log("THIS IS THE OPTIONS",structuredClone(this.unitOptions),structuredClone(this.rowOptions));
-      
+
       this.grid = GridStack.init(this.rowOptions, element);
 
       this.grid.column(this.totalColumns, 'none');
@@ -1228,8 +1228,8 @@ export class UiBuilderComponent {
             changedItems[id] = node;
           });
           this.changedItems = { ...this.changedItems, ...changedItems };
-          console.log('Change has triggered ',items,this.grid.opts);
-              if (
+          console.log('Change has triggered ', items, this.grid.opts);
+          if (
             !this.uiFieldChangeDueToIncorrectDrop &&
             !this.dialogFieldDropped &&
             this.isChangeEvent &&
@@ -2780,7 +2780,7 @@ export class UiBuilderComponent {
 
     if (changes['gridsterPolicy'] && this.gridsterPolicy) {
       // console.log("THERE ARE CHANGES IN POLICY");
-      
+
       if (
         this.gridKey == 'body' &&
         Object.keys(this.gridsterPolicy).length == 0

@@ -188,7 +188,7 @@ export class LoginComponent implements OnInit {
             roleId: roleId,
             emailId: emailId,
             userName: userName,
-            orgName:orgName
+            orgName: orgName,
           };
           this.commonService.setUserCredentials(data);
         }

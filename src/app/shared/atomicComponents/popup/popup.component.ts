@@ -15,7 +15,10 @@ import {
 } from 'angular-gridster2';
 import { BackendService } from 'src/app/core/commonServices/backend.service';
 import { CommonService } from 'src/app/core/commonServices/common.service';
-import { VAL_REPRESENTATION, REV_VAL_REPRESENTATION } from 'src/app/utilities/constants/constants';
+import {
+  VAL_REPRESENTATION,
+  REV_VAL_REPRESENTATION,
+} from 'src/app/utilities/constants/constants';
 import { isNotPresent } from 'src/app/utilities/helpers';
 import FieldInterface from 'src/app/utilities/interfaces/field.interface';
 
@@ -586,9 +589,12 @@ export class PopupComponent implements OnInit, AfterViewInit {
       // save
 
       let newCode = this.bodyPolicy['00000123'].fValue;
-      if(this.elementData.valRepresentation === REV_VAL_REPRESENTATION["CSS_EDITOR"]){
+      if (
+        this.elementData.valRepresentation ===
+        REV_VAL_REPRESENTATION['CSS_EDITOR']
+      ) {
         newCode = this.cssStringToJson(newCode);
-  
+
         newCode = JSON.parse(newCode);
       }
 

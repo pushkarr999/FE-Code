@@ -111,8 +111,8 @@ export class MainComponent {
   toggleDeveloperMode() {
     this.developerModeEnabled = !this.developerModeEnabled;
 
-    const newQuery = { 
-      developer: this.developerModeEnabled 
+    const newQuery = {
+      developer: this.developerModeEnabled,
     };
     this.viewMapRecordField.fValue = false;
     localStorage.setItem('viewMapMode', false + '');
@@ -235,9 +235,9 @@ export class MainComponent {
             });
           // this.router.navigateByUrl(url);
 
-          //resetting breadcrumb and also checking for accordion parent then adding
-          if(!this.magicModeEnabled){
-            if (element.fType == 12) {
+          //resetting breadcrumb on model and submodel fields and also checking for accordion parent then adding
+          if (!this.magicModeEnabled) {
+            if (element.fType == 12 || element.fType == 21) {
               if (
                 (this.commonService.poppedItem.length != 0 &&
                   queryParams.collection ==
@@ -253,14 +253,17 @@ export class MainComponent {
                 let poppeditems: BreadcrumbInterface[] = this.breadcrumb;
                 this.commonService.poppedItem = poppeditems;
               }
-  
+
               this.breadcrumb = [];
               this.commonService.breadcrumb = this.breadcrumb;
-              if (element.parent && element.fType == 12) {
+              if (
+                element.parent &&
+                (element.fType == 12 || element.fType == 21)
+              ) {
                 let accordionElement = { name: element.parent };
                 this.setBreadCrumb(accordionElement, '', {});
               }
-  
+
               this.setBreadCrumb(element, url, queryParams);
               element['stroke'] = true;
             } else if (element.cta['click'].detail.url == 'addRecord') {
@@ -359,13 +362,15 @@ export class MainComponent {
           params &&
           Object.keys(params).length != 0 &&
           params['magic'] == undefined &&
-          this.magicModeEnabled && !this.router.url.includes('/graphical?')
+          this.magicModeEnabled &&
+          !this.router.url.includes('/graphical?')
         ) {
           this.router.navigate([], { queryParams: { ...params, magic: true } });
         }
       },
     );
 
+    // if(!this.router.url.includes('/navbar?'))(was calling read two times for magic mode navbar, one already called in navbar-view.ts)
     this.getViewMap('');
   }
 
@@ -1045,11 +1050,11 @@ export class MainComponent {
 
               let poppeditem: BreadcrumbInterface[] = [];
               this.breadcrumb = [];
-              if(!this.magicModeEnabled){
+              if (!this.magicModeEnabled) {
                 this.commonService.setBreadcrumb(this.breadcrumb, poppeditem);
                 if (this.firstElement._id) {
                   let elementKey = this.firstElement._id;
-  
+
                   if (
                     this.firstAccordion?.childs &&
                     Object.keys(this.firstAccordion.childs).includes(elementKey)
@@ -1058,7 +1063,6 @@ export class MainComponent {
                   }
                 }
                 this.setBreadCrumb(this.firstElement, urlView, queryParam);
-                
               }
               this.router
                 .navigateByUrl('/loader', { skipLocationChange: true })
@@ -1073,7 +1077,7 @@ export class MainComponent {
               this.logout();
             }
           } else {
-            if(!this.magicModeEnabled){
+            if (!this.magicModeEnabled) {
               this.selectModelAndSetBreadCrumb();
             }
             // for (let bodyKey in this.navbarPolicy['body']) {
@@ -1089,7 +1093,7 @@ export class MainComponent {
           }
 
           this.route.queryParams.subscribe((params) => {
-            console.log('$routeParams ', params,params['magic']);
+            console.log('$routeParams ', params, params['magic']);
 
             if (params['developer'] == 'true') {
               this.developerModeEnabled = true;
@@ -1110,7 +1114,7 @@ export class MainComponent {
             if (params['magic'] != undefined) {
               this.magicModeEnabled = params['magic'];
               if (this.magicModeEnabled) {
-                console.log("enabling mm")
+                console.log('enabling mm');
                 setTimeout(() => {
                   this.openMagicMode();
                 }, 200);
@@ -1431,7 +1435,7 @@ export class MainComponent {
     });
   }
   openMagicMode() {
-    console.log("magic mode enabled??",this.magicModeEnabled)
+    console.log('magic mode enabled??', this.magicModeEnabled);
     if (!this.magicModeEnabled) {
       // this.developerModeEnabled = false;
       this.viewMapRecordField.fValue = false;
@@ -1454,18 +1458,17 @@ export class MainComponent {
       // this.location.go('magic' + this.router.url);
       this.commonService.setMagicModeToggle(passObject);
 
-      
-      if(this.router.url.includes('graphical?')){
+      if (this.router.url.includes('graphical?')) {
         let url = this.router.url;
-        url = url.replaceAll('/graphical?','/detail?');
+        url = url.replaceAll('/graphical?', '/detail?');
         // console.log("THIS IS THE ROUTE",this.route, this.router.url, url);
-        
+
         this.router
           .navigateByUrl('/loader', { skipLocationChange: true })
-          .then(() => {         
-            this.router.navigateByUrl(url)
+          .then(() => {
+            this.router.navigateByUrl(url);
           });
-      }else{
+      } else {
         this.router.navigate([], {
           relativeTo: this.route,
           queryParams: {
@@ -1478,20 +1481,18 @@ export class MainComponent {
           // do not trigger navigation
         });
       }
-    }
-    else{
-    if(this.router.url.includes('graphical?')){
+    } else {
+      if (this.router.url.includes('graphical?')) {
         let url = this.router.url;
-        url = url.replaceAll('/graphical?','/detail?');
+        url = url.replaceAll('/graphical?', '/detail?');
         // console.log("THIS IS THE ROUTE",this.route, this.router.url, url);
-        
+
         this.router
           .navigateByUrl('/loader', { skipLocationChange: true })
-          .then(() => {         
-            this.router.navigateByUrl(url)
+          .then(() => {
+            this.router.navigateByUrl(url);
           });
-      }
-      else{
+      } else {
         this.router.navigate([], {
           relativeTo: this.route,
           queryParams: {

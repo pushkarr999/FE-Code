@@ -93,8 +93,13 @@ export class MagicDropdownComponent implements OnChanges {
       this.currentCount = this.element.valueOptions.length;
     }
     this.isDropdownMultiSelect();
-    console.log("Value options in dropdown magic ", structuredClone(this.element.valueOptions))
-    this.element.valueOptions = this.element.valueOptions?.filter((valOp) => valOp.key != undefined)
+    console.log(
+      'Value options in dropdown magic ',
+      structuredClone(this.element.valueOptions),
+    );
+    this.element.valueOptions = this.element.valueOptions?.filter(
+      (valOp) => valOp.key != undefined,
+    );
     this.updatedValueOption();
     let timer: any;
     let count = 0;
@@ -102,9 +107,10 @@ export class MagicDropdownComponent implements OnChanges {
       let empty = false;
       if (this.element && this.element.valueOptions) {
         for (let valOp = 0; valOp < this.element.valueOptions.length; valOp++) {
-          if ((
-            valOp < 1 &&
-            Object.keys(this.element.valueOptions[valOp]).length === 0) || this.element.valueOptions.length === 0
+          if (
+            (valOp < 1 &&
+              Object.keys(this.element.valueOptions[valOp]).length === 0) ||
+            this.element.valueOptions.length === 0
           ) {
             empty = true;
           }
@@ -166,7 +172,7 @@ export class MagicDropdownComponent implements OnChanges {
         this.elementFValue = [this.elementFValue];
       }
     } else {
-      console.log('elementFValue',this.element)
+      console.log('elementFValue', this.element);
       if (this.element['isMultiSelect'] == undefined)
         this.element['isMultiSelect'] = false;
       if (Array.isArray(this.elementFValue)) {
@@ -194,7 +200,10 @@ export class MagicDropdownComponent implements OnChanges {
       const valueChangeOption = this.updatedValueOptions.find(
         (uValOp) => uValOp.key === event.value,
       );
-      console.log('Selected option in magic dropdown valueChangeOption ', valueChangeOption)
+      console.log(
+        'Selected option in magic dropdown valueChangeOption ',
+        valueChangeOption,
+      );
       if (valueChangeOption != undefined) {
         //! Commenting it for now can't recollect why we are pushing
         // this.element.valueOptions?.push(valueChangeOption);
@@ -582,7 +591,10 @@ export class MagicDropdownComponent implements OnChanges {
   updatedValueOption() {
     // if(templateIP == null){
     if (this.element && this.element.valueOptions) {
-      console.log("Value options in dropdown magic updatedValueOptions ", this.element.valueOptions)
+      console.log(
+        'Value options in dropdown magic updatedValueOptions ',
+        this.element.valueOptions,
+      );
       if (this.element.valueOptions.length > this.currentCount) {
         this.currentCount = this.element.valueOptions.length;
       }
@@ -663,7 +675,9 @@ export class MagicDropdownComponent implements OnChanges {
           'Magic dropdown updatedValueOptions currentcount newValOptions ',
           newValOptions,
         );
-        this.updatedValueOptions = newValOptions.filter((newValOp) => newValOp.key != undefined);
+        this.updatedValueOptions = newValOptions.filter(
+          (newValOp) => newValOp.key != undefined,
+        );
       } else if (!empty) {
         let newValOptions: Array<any> = [];
         let tempValueOptions: Array<any> = this.element.valueOptions;
@@ -732,7 +746,9 @@ export class MagicDropdownComponent implements OnChanges {
         // if(newValOptions.length === 1 && Object.keys(newValOptions[0]).length === 0){
         //   newValOptions = []
         // }
-        this.updatedValueOptions = newValOptions.filter((newValOp) => newValOp.key != undefined);
+        this.updatedValueOptions = newValOptions.filter(
+          (newValOp) => newValOp.key != undefined,
+        );
       }
       this.isLoading = false;
     }
@@ -776,7 +792,7 @@ export class MagicDropdownComponent implements OnChanges {
           fType: 1,
           valueType: 1,
           valueOptions: 1,
-          'dbConfig.dbType':1,
+          'dbConfig.dbType': 1,
           'dbConfig.source': 1,
           'relation.source': 1,
           'relation.queryKey': 1,
@@ -802,7 +818,7 @@ export class MagicDropdownComponent implements OnChanges {
     this.isLoading = true;
     this.backendService.readv4(data).subscribe(
       (result: any) => {
-        if(result.result.data.listTable){
+        if (result.result.data.listTable) {
           if (
             this.element.valueOptions &&
             this.element.valueOptions?.length > 0

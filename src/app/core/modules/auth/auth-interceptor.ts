@@ -72,22 +72,27 @@ export class AuthInterceptorService implements HttpInterceptor {
                 // If refreshing the token fails, handle the error (e.g., redirect to login)
                 // this.authService.logout();
                 // if (err.status === UNAUTHORIZED) {
-                  // this.snackbar.openFromComponent(ToasterComponent,showAPIStatus([],'Access Revoked'))
+                // this.snackbar.openFromComponent(ToasterComponent,showAPIStatus([],'Access Revoked'))
                 localStorage.clear();
                 sessionStorage.clear();
                 this.router.navigate(['/login']);
-                const overlayElement = this.overlayContainer.getContainerElement();
+                const overlayElement =
+                  this.overlayContainer.getContainerElement();
 
                 // Close and remove all overlay elements
-                overlayElement.querySelectorAll('.cdk-overlay-pane').forEach((overlay) => {
-                  (overlay as HTMLElement).remove();
-                });
-              
+                overlayElement
+                  .querySelectorAll('.cdk-overlay-pane')
+                  .forEach((overlay) => {
+                    (overlay as HTMLElement).remove();
+                  });
+
                 // Remove the backdrop manually (if any)
-                overlayElement.querySelectorAll('.cdk-overlay-backdrop').forEach((backdrop) => {
-                  (backdrop as HTMLElement).remove();
-                });
-                
+                overlayElement
+                  .querySelectorAll('.cdk-overlay-backdrop')
+                  .forEach((backdrop) => {
+                    (backdrop as HTMLElement).remove();
+                  });
+
                 // }
                 return throwError(err);
               }),

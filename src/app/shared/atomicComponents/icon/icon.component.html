@@ -23,7 +23,6 @@
         parentPolicy['1240'].layout.cols >= 6,
     }"
   >
-  
     <mat-icon
       class="hoverStates"
       *ngIf="element.childs && !magicModeEnabled && element.canEdit"
@@ -85,7 +84,9 @@
     [inDashboard]="true"
     [canvasId]="canvasId"
     *ngIf="element !== undefined && element.childs != undefined && isMenuOpen"
-    [ngClass]="[gridKey == 'navBarFooter'? 'heightClassFooter' : 'heightClass']"
+    [ngClass]="[
+      gridKey == 'navBarFooter' ? 'heightClassFooter' : 'heightClass',
+    ]"
     [gridsterPolicy]="element.childs"
     [ngStyle]="{ height: menuRowHeight * 16 + 'px' }"
   ></app-ui-builder>

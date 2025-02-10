@@ -381,7 +381,7 @@ export class DetailViewComponent implements OnInit, OnDestroy {
     // this.resourceId = this.route.url.split('/').at(-1) as string;
     this.activatedRouteSubscription = this.activatedRoute.queryParams.subscribe(
       (params) => {
-        console.log("Activated trigger in params ", params)
+        console.log('Activated trigger in params ', params);
         this.commonService.resetGlobalFormValue();
         clearTimeout(this.timeOutId);
         if (params['resourceType'] != undefined) {
@@ -399,7 +399,7 @@ export class DetailViewComponent implements OnInit, OnDestroy {
           this.commonService.setResourceID(this.resourceId);
         } else if (params['magic'] != 'true') {
           const url = this.route.url.replace('detail', 'list');
-          console.log("Reeplacing url here!!!!")
+          console.log('Reeplacing url here!!!!');
           this.route.navigateByUrl(url);
         }
 
@@ -630,15 +630,15 @@ export class DetailViewComponent implements OnInit, OnDestroy {
             let currentY = 0;
             for (let key of policyKeys) {
               if (this.genericGridsterPolicy['body'][key].fType == 104) {
-                let layout = this.genericGridsterPolicy['body'][key]?.[1240]?.layout?.rows;
-                currentY += layout
+                let layout =
+                  this.genericGridsterPolicy['body'][key]?.[1240]?.layout?.rows;
+                currentY += layout;
               }
             }
             for (let key of policyKeys) {
               if (this.genericGridsterPolicy['body'][key].fType == 101) {
                 let tab = this.genericGridsterPolicy['body'][key];
                 tab['1240'].layout.y = currentY;
-
               }
             }
           } else {
@@ -743,15 +743,15 @@ export class DetailViewComponent implements OnInit, OnDestroy {
             let currentY = 0;
             for (let key of policyKeys) {
               if (this.genericGridsterPolicy['body'][key].fType == 104) {
-                let layout = this.genericGridsterPolicy['body'][key]?.[1240]?.layout?.rows;
-                currentY += layout
+                let layout =
+                  this.genericGridsterPolicy['body'][key]?.[1240]?.layout?.rows;
+                currentY += layout;
               }
             }
             for (let key of policyKeys) {
               if (this.genericGridsterPolicy['body'][key].fType == 101) {
                 let tab = this.genericGridsterPolicy['body'][key];
                 tab['1240'].layout.y = currentY;
-
               }
             }
           } else {
@@ -861,15 +861,15 @@ export class DetailViewComponent implements OnInit, OnDestroy {
             let currentY = 0;
             for (let key of policyKeys) {
               if (this.genericGridsterPolicy['body'][key].fType == 104) {
-                let layout = this.genericGridsterPolicy['body'][key]?.[1240]?.layout?.rows;
-                currentY += layout
+                let layout =
+                  this.genericGridsterPolicy['body'][key]?.[1240]?.layout?.rows;
+                currentY += layout;
               }
             }
             for (let key of policyKeys) {
               if (this.genericGridsterPolicy['body'][key].fType == 101) {
                 let tab = this.genericGridsterPolicy['body'][key];
                 tab['1240'].layout.y = currentY;
-
               }
             }
           } else if (foundInGeneric == false) {
@@ -1086,15 +1086,15 @@ export class DetailViewComponent implements OnInit, OnDestroy {
             let currentY = 0;
             for (let key of policyKeys) {
               if (this.genericGridsterPolicy['body'][key].fType == 104) {
-                let layout = this.genericGridsterPolicy['body'][key]?.[1240]?.layout?.rows;
-                currentY += layout
+                let layout =
+                  this.genericGridsterPolicy['body'][key]?.[1240]?.layout?.rows;
+                currentY += layout;
               }
             }
             for (let key of policyKeys) {
               if (this.genericGridsterPolicy['body'][key].fType == 101) {
                 let tab = this.genericGridsterPolicy['body'][key];
                 tab['1240'].layout.y = currentY;
-
               }
             }
           } else if (foundInGeneric == false) {
@@ -1173,15 +1173,15 @@ export class DetailViewComponent implements OnInit, OnDestroy {
             let currentY = 0;
             for (let key of policyKeys) {
               if (this.genericGridsterPolicy['body'][key].fType == 104) {
-                let layout = this.genericGridsterPolicy['body'][key]?.[1240]?.layout?.rows;
-                currentY += layout
+                let layout =
+                  this.genericGridsterPolicy['body'][key]?.[1240]?.layout?.rows;
+                currentY += layout;
               }
             }
             for (let key of policyKeys) {
               if (this.genericGridsterPolicy['body'][key].fType == 101) {
                 let tab = this.genericGridsterPolicy['body'][key];
                 tab['1240'].layout.y = currentY;
-
               }
             }
 
@@ -1299,15 +1299,15 @@ export class DetailViewComponent implements OnInit, OnDestroy {
             let currentY = 0;
             for (let key of policyKeys) {
               if (this.genericGridsterPolicy['body'][key].fType == 104) {
-                let layout = this.genericGridsterPolicy['body'][key]?.[1240]?.layout?.rows;
-                currentY += layout
+                let layout =
+                  this.genericGridsterPolicy['body'][key]?.[1240]?.layout?.rows;
+                currentY += layout;
               }
             }
             for (let key of policyKeys) {
               if (this.genericGridsterPolicy['body'][key].fType == 101) {
                 let tab = this.genericGridsterPolicy['body'][key];
                 tab['1240'].layout.y = currentY;
-
               }
             }
           } else if (foundInGeneric == false) {
@@ -1386,15 +1386,15 @@ export class DetailViewComponent implements OnInit, OnDestroy {
             let currentY = 0;
             for (let key of policyKeys) {
               if (this.genericGridsterPolicy['body'][key].fType == 104) {
-                let layout = this.genericGridsterPolicy['body'][key]?.[1240]?.layout?.rows;
-                currentY += layout
+                let layout =
+                  this.genericGridsterPolicy['body'][key]?.[1240]?.layout?.rows;
+                currentY += layout;
               }
             }
             for (let key of policyKeys) {
               if (this.genericGridsterPolicy['body'][key].fType == 101) {
                 let tab = this.genericGridsterPolicy['body'][key];
                 tab['1240'].layout.y = currentY;
-
               }
             }
             makeGridsterPolicy(
@@ -1443,6 +1443,9 @@ export class DetailViewComponent implements OnInit, OnDestroy {
   }
 
   ngOnDestroy() {
+    //resetting resource id after destroying detailview
+    this.commonService.setResourceID('');
+
     this.commonService.setOtherViewMaps({});
 
     for (let obj in this.widgetsViewMapPerCardInCommon) {
@@ -1541,7 +1544,7 @@ export class DetailViewComponent implements OnInit, OnDestroy {
       .getApplyAffectee()
       .subscribe((data) => {
         if (data && data.field && !this.isMagicModeEnabled) {
-          console.log("THIS IS THE DATA", data);
+          console.log('THIS IS THE DATA', data);
 
           applyAffectedv2(
             data,
@@ -1628,7 +1631,8 @@ export class DetailViewComponent implements OnInit, OnDestroy {
         });
       },
       (err) => {
-        console.log('error', err); this.extractErrorMessage(err.error)
+        console.log('error', err);
+        this.extractErrorMessage(err.error);
       },
     );
   }
@@ -2066,10 +2070,16 @@ export class DetailViewComponent implements OnInit, OnDestroy {
             if (
               selectedElementData != null &&
               result.result.data[`${this.collection.slice(0, -1)}types_id`] ==
-              null
+                null
             ) {
               result.result.data[`${this.collection.slice(0, -1)}types_id`] =
                 selectedElementData;
+            }
+            if (
+              selectedElementData != null &&
+              result.result.data['uniquecode'] == null
+            ) {
+              result.result.data['uniquecode'] = selectedElementData.uniquecode;
             }
           }
           //
@@ -2247,7 +2257,7 @@ export class DetailViewComponent implements OnInit, OnDestroy {
             );
 
             //!THIS SHOULD BE OPTIMIZED LATER
-            console.log("Canvas Keys in type ", this.canvasKeysInType)
+            console.log('Canvas Keys in type ', this.canvasKeysInType);
             if (this.canvasKeysInType && this.canvasKeysInType.length > 0) {
               let canvasChilds: any = {};
               for (let key of this.canvasKeysInType) {
@@ -2342,9 +2352,18 @@ export class DetailViewComponent implements OnInit, OnDestroy {
             this.fetchTabData(tabKeys, result.result.fieldView);
           }
           if (this.genericGridsterPolicy) {
-            this.foundValueTypeField = findObjectByKey(this.genericGridsterPolicy['body'], 'valueType');
-            this.commonService.setLabelButtonValueType(this.foundValueTypeField?.fValue)
-            console.log('foundValues', this.genericGridsterPolicy['body'], this.foundValueTypeField);
+            this.foundValueTypeField = findObjectByKey(
+              this.genericGridsterPolicy['body'],
+              'valueType',
+            );
+            this.commonService.setLabelButtonValueType(
+              this.foundValueTypeField?.fValue,
+            );
+            console.log(
+              'foundValues',
+              this.genericGridsterPolicy['body'],
+              this.foundValueTypeField,
+            );
           }
         },
         (error) => {
@@ -2831,7 +2850,10 @@ export class DetailViewComponent implements OnInit, OnDestroy {
                 if (!error) {
                   this.commonService.resetGlobalFormValue();
                   const qParams = this.activatedRoute.snapshot.queryParams;
-                  this.snackBar.openFromComponent(ToasterComponent,showAPIStatus(result.data,result.message))
+                  this.snackBar.openFromComponent(
+                    ToasterComponent,
+                    showAPIStatus(result.data, result.message),
+                  );
                   this.route.navigate(['/list'], {
                     queryParams: {
                       collection: qParams['collection'],
@@ -3333,7 +3355,7 @@ export class DetailViewComponent implements OnInit, OnDestroy {
       (result) => {
         this.removeWidgetFromViewMap(policy);
       },
-      (error: any) => { },
+      (error: any) => {},
     );
   }
 
@@ -3401,7 +3423,7 @@ export class DetailViewComponent implements OnInit, OnDestroy {
               );
             }
           },
-          (error: any) => { },
+          (error: any) => {},
         );
       }
     }
@@ -3465,7 +3487,7 @@ export class DetailViewComponent implements OnInit, OnDestroy {
         }
         // this.mockGetViewMap();
       },
-      (error) => { },
+      (error) => {},
     );
   }
 
@@ -3820,9 +3842,9 @@ export class DetailViewComponent implements OnInit, OnDestroy {
     try {
       const response = await fetch(
         window.location.protocol +
-        '//' +
-        window.location.hostname +
-        '/api/runPlaywrightTests',
+          '//' +
+          window.location.hostname +
+          '/api/runPlaywrightTests',
         {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },

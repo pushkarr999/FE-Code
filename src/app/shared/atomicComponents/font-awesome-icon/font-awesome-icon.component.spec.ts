@@ -8,7 +8,7 @@ describe('FontAwesomeIconComponent', () => {
 
   beforeEach(() => {
     TestBed.configureTestingModule({
-      declarations: [FontAwesomeIconComponent]
+      declarations: [FontAwesomeIconComponent],
     });
     fixture = TestBed.createComponent(FontAwesomeIconComponent);
     component = fixture.componentInstance;
