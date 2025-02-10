@@ -272,6 +272,14 @@ export class WidgetRendererComponent implements AfterViewInit, OnDestroy {
     7,
       [],
     )[0];
+    if(isNotPresent(this.cardElement)){
+      this.cardElement = findObjectWithValRepresentation(
+        this.element.body,
+        '1240',
+    52,
+        [],
+      )[0];
+    }
     const allWidgetData = structuredClone(
       this.commonService.getWidgetInformation(),
     );

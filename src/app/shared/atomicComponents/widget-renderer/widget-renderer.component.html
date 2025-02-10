@@ -322,13 +322,13 @@
           </div>
         </div>
 
-        <!-- <app-icon [ngStyle]="{ 'grid-area': 'icon' }" *ngIf="
+        <app-icon [ngStyle]="{ 'grid-area': 'icon' }" *ngIf="
               widgetData?.theme?.showIcon &&
               cardElement.key != undefined &&
               cardElement['1240'].valRepresentation != undefined &&
               cardElement.isVisible &&
               VAL_REPRESENTATION[cardElement['1240'].valRepresentation] == 'ICON'
-            " [resourceId]="widgetId" [canvasId]="canvasId" [element]="cardElement['1240']"></app-icon> -->
+            " [resourceId]="widgetId" [canvasId]="canvasId" [element]="cardElement['1240']"></app-icon>
         <!-- {{cardElement['1240'].valRepresentation}} -->
         <app-font-awesome-icon
           *ngIf="
