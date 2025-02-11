@@ -88,6 +88,7 @@ import { FontAwesomeIconMenuComponent } from './font-awesome-icon-menu/font-awes
 import { ImageCarourselComponent } from './image-caroursel/image-caroursel.component';
 import { CameraStreamComponent } from './camera-stream/camera-stream.component';
 import { TableWidgetComponent } from './table-widget/table-widget.component';
+import { FullScreenComponent } from './full-screen/full-screen.component';
 // import { ChooseOrgComponent } from 'src/app/core/modules/auth/choose-org/choose-org.component';
 // import { NewFieldModalComponent } from './new-field-modal/new-field-modal.component';
 // import { NgxDaterangepickerMd } from 'ngx-daterangepicker-material';
@@ -165,6 +166,7 @@ import { TableWidgetComponent } from './table-widget/table-widget.component';
     FontAwesomeIconMenuComponent,
     CameraStreamComponent,
     TableWidgetComponent,
+    FullScreenComponent,
     // NewFieldModalComponent,
     // ChooseOrgComponent
     // NewFieldModalComponent,

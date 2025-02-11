@@ -124,6 +124,18 @@ export class LabelTextComponent implements OnInit {
         } else {
           // this.item.fValue = '--'
         }
+      } else if (this.item.fType == REV_TYPE_ENUM['DATETIME']){
+        console.log("Date time is here ", this.tableInput)
+        const date = new Date(this.tableInput * 1000)
+        const day = date.getDate();
+        const month = date.toLocaleString('default', { month: 'long' });
+        const year = date.getFullYear();
+        let hours = date.getHours();
+        const minutes = date.getMinutes().toString().padStart(2, '0');
+        const seconds = date.getSeconds();
+        const amPm = hours >= 12 ? 'PM' : 'AM';
+        hours = hours % 12 || 12;
+        this.item.fValue = `${day} ${month} ${year} ${hours}:${minutes}:${seconds} ${amPm}`;
       }
     }
 

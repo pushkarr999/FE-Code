@@ -1,0 +1,28 @@
+<div class="graphicalViewComponent">
+  
+    <div
+      class="bodyListView"
+      *ngIf="widgetCardFields?.length != 0"
+      #bodyGraphicalView
+      id="bodyGraphicalView"
+    >
+      <app-ui-builder
+        [bgColor]="'#fff'"
+        *ngIf="dashBoardViewMap && dashBoardViewMap.view"
+        [gridsterPolicy]="dashBoardViewMap.view['body']"
+        [unitOptions]="gridOptions"
+        [gridKey]="'canvasBodyFullScreen'"
+        [totalColumns]="1"
+        [viewMapId]="viewMap._id + 'fullScreen'"
+      ></app-ui-builder>
+    </div>
+    <mat-icon
+      *ngIf="(widgetCardFields?.length == 0) || isEmpty"
+      [svgIcon]="'noData'"
+      class="emptyPage"
+    ></mat-icon>
+    <!-- <div *ngIf="isHeaderLoading || isBodyLoading" class="overlayContainer">
+      <div class="overlayLoader"></div>
+    </div> -->
+  </div>
+  

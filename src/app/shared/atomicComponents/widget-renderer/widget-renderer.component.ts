@@ -19,6 +19,7 @@ import {
   ALLOWED_PLACEHOLDER,
   VAL_REPRESENTATION,
   REV_VAL_REPRESENTATION,
+  REV_TYPE_ENUM
 } from 'src/app/utilities/constants/constants';
 import FieldInterface from 'src/app/utilities/interfaces/field.interface';
 import { BackendService } from 'src/app/core/commonServices/backend.service';
@@ -31,6 +32,7 @@ import {
 import { MatSnackBar } from '@angular/material/snack-bar';
 import { ToasterComponent } from '../toaster/toaster.component';
 import { SocketService } from 'src/app/core/realTimeService/socketService';
+import { saveAs } from 'file-saver';
 
 @Component({
   selector: 'app-widget-renderer',
@@ -76,6 +78,8 @@ export class WidgetRendererComponent implements AfterViewInit, OnDestroy {
   roomId!: string;
   socketConnected: any;
   parameterFields: any;
+  activePageNumber = 1
+  pageListenerSubscription!: Subscription
   // dynamicLayout: any[] = [
   //   [
   //     {
@@ -454,11 +458,19 @@ export class WidgetRendererComponent implements AfterViewInit, OnDestroy {
         // }
         // this.element.fValue.push(data)
       });
+    
+    this.pageListenerSubscription = this.commonService.getGroupbyPagination().subscribe((page_data) => {
+      if(page_data.group.widget_id === this.widgetInformation['widgetField']['_id']){
+        this.activePageNumber = page_data.page
+        this.callReadWidget(this.widgetInformation)
+      }
+    })
   }
   ngOnDestroy(): void {
     if (this.ctaListener) this.ctaListener?.unsubscribe();
     if (this.widgetDataSubscription) this.widgetDataSubscription.unsubscribe();
     if (this.socketDataListener) this.socketDataListener.unsubscribe();
+    if(this.pageListenerSubscription) this.pageListenerSubscription.unsubscribe()
     this.socketService.leaveRoom(this.roomId, this.socketConnected);
     this.socketConnected = undefined;
     this.commonService.setSocketConnected(this.socketConnected);
@@ -543,12 +555,13 @@ export class WidgetRendererComponent implements AfterViewInit, OnDestroy {
     ) {
       readData.fields['limit'] =
         `${matchingWidget['widgetField']['key']} limit ${matchingWidget.dataLimit}`;
+      readData.fields['skip'] = `${matchingWidget['widgetField']['key']} skip ${(this.activePageNumber - 1) * matchingWidget.dataLimit}`
     }
     if (
-      !isNotPresent(matchingWidget.imagesortby) &&
+      !isNotPresent(matchingWidget.dataSortBy) &&
       !isNotPresent(matchingWidget['widgetPaginatorField'])
     ) {
-      readData.fields['sort'] = `${matchingWidget.imagesortby} sort -1`;
+      readData.fields['sort'] = `${matchingWidget.dataSortBy} sort -1`;
     }
 
     const currentDate = new Date();
@@ -642,12 +655,28 @@ export class WidgetRendererComponent implements AfterViewInit, OnDestroy {
     }
     if (this.isUiBuilder) {
       // console.log('$UIBUILder ', this.element.body, this.widgetData);
+      const headerIds = Object.keys(this.element.header)
+      headerIds.forEach((id:string) => {
+        if(this.element.header[id].key === 'tablePaginator' && this.element.header[id].fType === REV_TYPE_ENUM['COUNT']){
+          console.log("Header paginator key ", this.element.header[id])
+          this.element.header[id].fValue = this.widgetData.series.paginator
+          this.element.header[id].itemPerPage = 10
+          this.element.header[id].pageNumber = this.activePageNumber
+          this.element.header[id]['1240'].fValue = this.widgetData.series.paginator
+          this.element.header[id]['1240'].itemPerPage = 10
+          this.element.header[id]['1240'].pageNumber = this.activePageNumber
+          this.element.header[id]['1240'].widget_id = matchingWidget['widgetField']['_id']
+          this.element.header[id]['1240'].page_type = "group"
+          this.element.header = structuredClone(this.element.header)
+        }
+      })
       const bodyIds = Object.keys(this.element.body);
       bodyIds.forEach((id: string) => {
         // console.log('$setFVUALE ', this.element.body[id]);
         if (this.element.body[id].key == matchingWidget['widgetField']['key']) {
-          this.element.body[id].fValue = this.widgetData?.series?.data;
-          this.element.body[id]['1240'].fValue = this.widgetData?.series?.data;
+          this.element.body[id].widget_id = matchingWidget['_id']
+          this.element.body[id].fValue = structuredClone(this.widgetData?.series?.data);
+          this.element.body[id]['1240'].fValue = structuredClone(this.widgetData?.series?.data);
         }
       });
     }
@@ -695,6 +724,9 @@ export class WidgetRendererComponent implements AfterViewInit, OnDestroy {
             break;
           case 'callUpdateApi':
             this.updateApi(element);
+            break;
+          case 'download':
+            this.downloadFile(element)
             break;
         }
       }
@@ -1169,6 +1201,22 @@ export class WidgetRendererComponent implements AfterViewInit, OnDestroy {
           ' source ',
           source,
         );
+      }
+    }
+  }
+  
+  downloadFile(element: FieldInterface){
+    const resourceId = element.resourceId
+    const recordByResourceId = this.widgetData.series.data.find((d: any) => d._id === resourceId)
+    console.log("Download File is here ", resourceId, " recordByResourceId ", recordByResourceId)
+    if(recordByResourceId){
+      const url = recordByResourceId.faultimageurl != undefined ? recordByResourceId.faultimageurl : recordByResourceId.videourl != undefined ? recordByResourceId.videourl : null
+      if(url){
+        this._backendService.downloadFile(url).subscribe((blob) => {
+          saveAs(blob, `${recordByResourceId.name}${url.slice(url.lastIndexOf("."))}`)
+        })
+      }else{
+        console.log("URL not present")
       }
     }
   }

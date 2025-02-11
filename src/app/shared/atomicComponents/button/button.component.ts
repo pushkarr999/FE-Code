@@ -153,7 +153,17 @@ export class ButtonComponent {
       ) {
         item['resourceId'] = this.resourceId;
         this.commonService.callCta(item);
-      } else {
+      } else if(
+        item.edit &&
+        item.edit?.isEditable &&
+        item.cta !== undefined &&
+        item.cta['click'] != undefined &&
+        item.cta['click'].detail.url == 'download'
+      ) {
+        item['resourceId'] = this.resourceId
+        this.commonService.callCta(item)
+      }
+      else {
         if (!isNotPresent(item.cta)) {
           this.commonService.callCta(item);
         }

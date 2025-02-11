@@ -55,6 +55,7 @@ export class IconComponent {
     ) {
       this.isMenuOpen = !this.isMenuOpen;
       console.log('In callCta of icon component', this.isMenuOpen);
+      if(this.resourceId) element.resourceId = this.resourceId
       this.commonService.callCta(element);
     }
   }

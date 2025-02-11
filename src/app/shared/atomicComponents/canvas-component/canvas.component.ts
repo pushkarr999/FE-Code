@@ -146,6 +146,7 @@ export class CanvasComponent implements OnInit, OnDestroy, AfterViewInit {
   ngOnDestroy(): void {
     this.addWidgetListener?.unsubscribe();
     this.ctaSubscription?.unsubscribe();
+    if(this.grid) this.grid.destroy()
     // this.commonService.setCanvasState(
     //   this.element.key as string,
     //   false,
