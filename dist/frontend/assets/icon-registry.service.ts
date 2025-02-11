@@ -1175,5 +1175,11 @@ export class IconRegistryService {
         '../assets/images/focus_search_disable.svg', //svg resource
       ),
     );
+    this.iconRegistry.addSvgIcon(
+      'download',
+      this.sanitizer.bypassSecurityTrustResourceUrl(
+        '../assets/images/download_button.svg', //svg resource
+      ),
+    );
   }
 }

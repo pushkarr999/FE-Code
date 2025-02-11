@@ -40,6 +40,7 @@ import {
 } from 'src/app/utilities/helpers';
 import BreadcrumbInterface from 'src/app/utilities/interfaces/breadcrumb.interface';
 import FieldInterface from 'src/app/utilities/interfaces/field.interface';
+import { FullScreenComponent } from 'src/app/shared/atomicComponents/full-screen/full-screen.component';
 @Component({
   selector: 'app-graphical-view-component',
   templateUrl: './graphical-view.component.html',
@@ -255,6 +256,9 @@ export class GraphicalViewComponent implements OnInit, OnDestroy {
             break;
           case 'fetchWidgets':
             this.fetchWidget();
+            break;
+          case 'fullScreen':
+            this.openFullScreenModal();
             break;
         }
       }
@@ -886,5 +890,26 @@ export class GraphicalViewComponent implements OnInit, OnDestroy {
         }
       }
     }, LOADER_FALLBACK_TIMEOUT);
+  }
+  
+  openFullScreenModal(){
+    console.log("Opening full screen modal ", this.widgetsViewMap)
+    if(!this.isMagicModeEnabled){
+      const data = {
+        dashboardViewMap: this.dashBoardViewMap,
+        widgetCardFields: this.widgetCardFields,
+        isEmpty: this.isEmpty,
+        gridOptions: this.gridOptions,
+        viewMap: this.viewMap
+      }
+      
+      const fullScreenModal = this.dialog.open(FullScreenComponent, {
+        width: "100vw",
+        height: '100vh',
+        maxWidth: '100vw',
+        disableClose: true,
+        data: data
+      })
+    }
   }
 }
