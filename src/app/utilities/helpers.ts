@@ -2703,7 +2703,8 @@ export function parseTypeSelectionAndM2MField(
     if (
       element[1240].valRepresentation === REV_VAL_REPRESENTATION['TEXT'] ||
       element[1240].valRepresentation === REV_VAL_REPRESENTATION['TEXTBOX'] ||
-      element[1240].valRepresentation === REV_VAL_REPRESENTATION['TEXTAREA']
+      element[1240].valRepresentation === REV_VAL_REPRESENTATION['TEXTAREA'] ||
+      element[1240].valRepresentation === REV_VAL_REPRESENTATION['CHIP']
     ) {
       switch (element.fType) {
         case REV_TYPE_ENUM['SELECTION']:
