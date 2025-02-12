@@ -868,7 +868,7 @@ export class WidgetRendererComponent implements AfterViewInit, OnDestroy {
       },
       {
         root: null, // Observe within the viewport
-        threshold: 0.5, // Trigger if 10% of the element is visible
+        threshold: 0.1, // Trigger if 10% of the element is visible
       },
     );
 

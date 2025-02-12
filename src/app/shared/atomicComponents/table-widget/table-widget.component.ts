@@ -106,6 +106,8 @@ export class TableWidgetComponent implements OnInit {
         }else if(field.key === 'ts'){
           field['1240']['valRepresentation'] = REV_VAL_REPRESENTATION['RELATED_TEXT']
           field.visibility = 3
+        }else if(field.key === 'name'){
+          maxLength = 25
         }
 
         field['1240']['layout']['cols'] = structuredClone(maxLength);
