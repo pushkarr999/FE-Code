@@ -225,7 +225,7 @@ export const makeGridsterPolicy = (
         ];
 
         //store original name as a property
-        // fields[fieldIndex].originalName = (fields[fieldIndex].name as any)['$original'] commeneted as backend pending
+        fields[fieldIndex].originalName = (fields[fieldIndex].name as any)['$original'] //commeneted as backend pending
 
         console.log(
           'dynamicname',

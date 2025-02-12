@@ -127,6 +127,7 @@
                 *ngIf="
                   printHeader && column.value['1240'].valRepresentation !== 6
                 "
+                [ngClass]="{ 'fullScreenBackground': gridKey === 'fullScreen' || gridKey === 'widget'}"
               >
                 <!-- [ngClass]="{'position-fixed__groupby': sfgData.sfg_type === 'group' && !magicModeEnabled}" -->
                 <div
@@ -150,6 +151,7 @@
                 *ngIf="
                   printHeader && column.value['1240'].valRepresentation === 6
                 "
+                [ngClass]="{ 'fullScreenBackground': gridKey === 'fullScreen' || gridKey === 'widget'}"
               >
                 <!-- [ngClass]="{'position-fixed__groupby': sfgData.sfg_type === 'group' && !magicModeEnabled}" -->
                 <div
