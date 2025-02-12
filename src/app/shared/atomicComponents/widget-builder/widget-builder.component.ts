@@ -41,6 +41,7 @@ export class WidgetBuilderComponent
   @Input() widgetTypeId: string = '';
   @Input() widgetInformation!: any;
   @Input() isError: boolean = false;
+  @Input() isMagicModal = false
 
   dataFetched: boolean = false;
   apiSuccessCount: number = 0;
@@ -173,7 +174,7 @@ export class WidgetBuilderComponent
 
   ngAfterViewInit(): void {
     this.widgetHTMLElement = document.getElementById(
-      'widget' + this.widgetCardId,
+      'widget' + (this.isMagicModal ? 'fullScreen': '') + this.widgetCardId,
     ) as HTMLElement;
 
     setTimeout(() => {
@@ -248,6 +249,7 @@ export class WidgetBuilderComponent
         if (key === 'formatter' && typeof obj[key] === 'string') {
           try {
             // Unstringify the formatter function using eval
+            console.log("Evaluating function ", obj[key])
             obj[key] = eval(`(${obj[key]})`);
           } catch (error) {
             console.error('Error unstringifying formatter:', error);

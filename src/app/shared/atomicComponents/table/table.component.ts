@@ -386,7 +386,7 @@ export class TableComponent implements OnChanges, AfterViewInit {
             handles: 'e',
           },
         };
-
+        console.log("Gridstack element ", element)
         this.grid = GridStack.init(this.rowOptions, element);
         if (!this.magicModeEnabled) {
           if (visibleColKeys.length > 0) {
@@ -399,7 +399,7 @@ export class TableComponent implements OnChanges, AfterViewInit {
               )
               .forEach((visibleC, index: number) => {
                 const getGridItems = document.getElementById(
-                  `${visibleCol[visibleC].fieldviews_id}${visibleC}`,
+                  `${visibleCol[visibleC].fieldviews_id}${this.gridKey}${visibleC}`,
                 );
 
                 if (

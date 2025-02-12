@@ -92,7 +92,7 @@
               column.value['1240'].visible.isVisible)
           "
           (click)="selectItem(column.key, $event)"
-          [id]="column.value.fieldviews_id + column.key"
+          [id]="column.value.fieldviews_id + gridKey +column.key"
           [attr.gs-x]="column.value['1240'].layout.x"
           [attr.gs-y]="column.value['1240'].layout.y"
           [attr.gs-w]="column.value['1240'].layout.cols"

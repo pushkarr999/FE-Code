@@ -103,6 +103,7 @@
             [canvasId]="element.key"
             [element]="widgetPolicies[item._id].view"
             [viewMapId]="item.viewMapId"
+            [isMagicModal]="isMagicModal"
             *ngIf="
               widgetPolicies &&
               widgetPolicies[item._id] &&

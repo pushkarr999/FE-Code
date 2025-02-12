@@ -13,7 +13,7 @@ import {
   GridStackNode,
   GridStackOptions,
 } from 'gridstack';
-import { Subscription, filter } from 'rxjs';
+import { Subscription, filter, debounceTime } from 'rxjs';
 import { CommonService } from 'src/app/core/commonServices/common.service';
 import {
   ALLOWED_PLACEHOLDER,
@@ -44,6 +44,7 @@ export class WidgetRendererComponent implements AfterViewInit, OnDestroy {
   @Input() viewMapId: string = '';
   @Input() policy: any;
   @Input() canvasId: any;
+  @Input() isMagicModal = false
   @ViewChild('rendererBody', { static: true }) widgetElement!: ElementRef;
   private observer!: IntersectionObserver;
   isLoading: boolean = true;
@@ -258,7 +259,7 @@ export class WidgetRendererComponent implements AfterViewInit, OnDestroy {
   }
   setBodyHeight() {
     const bodyElement = document.getElementById(
-      this.policy._id + 'rendererBody',
+      this.policy._id + (this.isMagicModal ? 'fullScreen' : '') + 'rendererBody',
     ) as HTMLElement;
 
     const bodyHeight = bodyElement.clientHeight;
@@ -459,8 +460,9 @@ export class WidgetRendererComponent implements AfterViewInit, OnDestroy {
         // this.element.fValue.push(data)
       });
     
-    this.pageListenerSubscription = this.commonService.getGroupbyPagination().subscribe((page_data) => {
-      if(page_data.group.widget_id === this.widgetInformation['widgetField']['_id']){
+    this.pageListenerSubscription = this.commonService.getGroupbyPagination().pipe(debounceTime(300)).subscribe((page_data) => {
+      console.log("Page Listener Subscription ", page_data)
+      if(page_data.group.widget_id === this.widgetInformation['_id']){
         this.activePageNumber = page_data.page
         this.callReadWidget(this.widgetInformation)
       }
@@ -663,9 +665,9 @@ export class WidgetRendererComponent implements AfterViewInit, OnDestroy {
           this.element.header[id].itemPerPage = 10
           this.element.header[id].pageNumber = this.activePageNumber
           this.element.header[id]['1240'].fValue = this.widgetData.series.paginator
-          this.element.header[id]['1240'].itemPerPage = 10
+          this.element.header[id]['1240'].itemPerPage = matchingWidget.dataLimit
           this.element.header[id]['1240'].pageNumber = this.activePageNumber
-          this.element.header[id]['1240'].widget_id = matchingWidget['widgetField']['_id']
+          this.element.header[id]['1240'].widget_id = matchingWidget['_id']
           this.element.header[id]['1240'].page_type = "group"
           this.element.header = structuredClone(this.element.header)
         }
@@ -682,9 +684,9 @@ export class WidgetRendererComponent implements AfterViewInit, OnDestroy {
     }
   }
   renderOptions() {
-    const headerElement = document.getElementById(this.policy._id + 'header');
+    const headerElement = document.getElementById(this.policy._id + (this.isMagicModal ? 'fullScreen': '') + 'header');
     const bodyElement = document.getElementById(
-      this.policy._id + 'rendererBody',
+      this.policy._id + (this.isMagicModal ? 'fullScreen' : '') + 'rendererBody',
     );
     if (this.widgetData?.theme?.cardBodyColor) {
       this.renderer.setStyle(
@@ -889,7 +891,7 @@ export class WidgetRendererComponent implements AfterViewInit, OnDestroy {
   private initializeGridStack(): void {
     console.log('initializeGridStack ', this.element);
 
-    let headerElement = document.getElementById(this.policy._id + 'header');
+    let headerElement = document.getElementById(this.policy._id + (this.isMagicModal ? 'fullScreen': '') + 'header');
 
     if (headerElement) {
       if (this.gridHeader) {
@@ -942,7 +944,7 @@ export class WidgetRendererComponent implements AfterViewInit, OnDestroy {
       // // this.applyCustomColumnStyles(60);
     }
 
-    let bodyELement = document.getElementById(this.policy._id + 'body');
+    let bodyELement = document.getElementById(this.policy._id + (this.isMagicModal ? 'fullScreen': '') + 'body');
     if (bodyELement) {
       if (this.gridBody) {
         this.gridBody.destroy(false); // Destroy the existing GridStack instance to reinitialize
@@ -1138,7 +1140,7 @@ export class WidgetRendererComponent implements AfterViewInit, OnDestroy {
   calculateHeight(heightPercentage: number, id: string): number {
     // Get the body element which has the chart/widget
     const bodyElement = document.getElementById(
-      this.policy._id + 'rendererBody',
+      this.policy._id + (this.isMagicModal ? 'fullScreen': '') + 'rendererBody',
     );
     // const headerElement =document.getElementById(this.policy._id + 'header')
     // Get the widget element whose height has to be fixed.
@@ -1206,18 +1208,20 @@ export class WidgetRendererComponent implements AfterViewInit, OnDestroy {
   }
   
   downloadFile(element: FieldInterface){
-    const resourceId = element.resourceId
-    const recordByResourceId = this.widgetData.series.data.find((d: any) => d._id === resourceId)
-    console.log("Download File is here ", resourceId, " recordByResourceId ", recordByResourceId)
-    if(recordByResourceId){
-      const url = recordByResourceId.faultimageurl != undefined ? recordByResourceId.faultimageurl : recordByResourceId.videourl != undefined ? recordByResourceId.videourl : null
-      if(url){
-        this._backendService.downloadFile(url).subscribe((blob) => {
-          saveAs(blob, `${recordByResourceId.name}${url.slice(url.lastIndexOf("."))}`)
-        })
-      }else{
-        console.log("URL not present")
-      }
+    if(this.widgetInformation['_id'] === (element as any).widget_id){
+      const resourceId = element.resourceId
+      console.log("Download File is here ", resourceId, " recordByResourceId ", this.widgetInformation, " element ", element)
+      const recordByResourceId = this.widgetData.series.data.find((d: any) => d._id === resourceId)
+      // if(recordByResourceId){
+        const url = recordByResourceId.faultimageurl != undefined ? recordByResourceId.faultimageurl : recordByResourceId.videourl != undefined ? recordByResourceId.videourl : null
+        if(url){
+          this._backendService.downloadFile(url).subscribe((blob) => {
+            saveAs(blob, `${recordByResourceId.name}${recordByResourceId.ts}${url.slice(url.lastIndexOf("."))}`)
+          })
+        }else{
+          console.log("URL not present")
+        }
+      // }
     }
   }
 }

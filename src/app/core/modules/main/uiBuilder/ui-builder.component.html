@@ -22,7 +22,7 @@
     'background-color': bgColor,
     visibility: gridInitialized ? 'visible' : 'hidden',
     overflow:
-      gridKey == 'canvasBody'
+      gridKey == 'canvasBody' || gridKey == 'canvasBodyFullScreen'
         ? 'auto'
         : gridKey == 'navBarBody' && !magicModeEnabled
           ? 'visible'
@@ -110,6 +110,7 @@
           : false
       "
       [attr.fieldKey]="item.value.key"
+      [ngClass]="{'height-16px': gridKey == 'canvasBodyFullScreen' || gridKey == 'canvasBody'}"
       [ngStyle]="{
         width:
           inlinePadding == 0
@@ -127,9 +128,10 @@
                   'ACCORDION' ||
                 VAL_REPRESENTATION[item.value['1240'].valRepresentation] ===
                   'CONTAINER'
-              ? ''
+              ? gridKey == 'canvasBodyFullScreen' || gridKey == 'canvasBody' ? '16px !important' : ''
               : '',
       }"
+      [style]="{height: gridKey == 'canvasBodyFullScreen' || gridKey == 'canvasBody' ? '16px !important': ''}"
     >
       <!-- Was 'auto' in above height need for now removed it, need to check for it-->
       <!-- VAL_REPRESENTATION[item.value['1240'].valRepresentation] === 'MODAL_BUTTON'? '':'auto' ||
@@ -234,7 +236,7 @@
               !item.value['1240'].visible.isVisible,
           }"
         >
-          <app-canvas [element]="item.value"></app-canvas>
+          <app-canvas [element]="item.value" [isMagicModal]="inMagicModal"></app-canvas>
         </div>
         <div
           [id]="item.key + gridKey + 'ui'"

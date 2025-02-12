@@ -21,16 +21,21 @@ export class FullScreenComponent {
   
   ngOnInit(){
     console.log("Getting dialogData ", this.dialogData)
-    Object.keys(this.dialogData.dashboardViewMap.view.body).forEach((bodyId) => {
-      if(this.dialogData.dashboardViewMap.view.body[bodyId].key === 'canvas'){
-        this.dialogData.dashboardViewMap.view.body[bodyId].key = `${this.dialogData.dashboardViewMap.view.body[bodyId].key}fullScreen`
-      }
-    })
     this.widgetCardFields = this.dialogData.widgetCardFields
-    this.dashBoardViewMap = this.dialogData.dashboardViewMap
+    this.dashBoardViewMap = structuredClone(this.dialogData.dashboardViewMap)
     this.viewMap = this.dialogData.viewMap
     this.gridOptions = this.dialogData.gridOptions
     this.isEmpty = this.dialogData.isEmpty
+    Object.keys(this.dashBoardViewMap.view.body).forEach((bodyId) => {
+      if(this.dashBoardViewMap.view.body[bodyId].key === 'canvas'){
+        this.dashBoardViewMap.view.body[bodyId].key = `${this.dashBoardViewMap.view.body[bodyId].key}fullScreen`
+        if(this.dashBoardViewMap.view.body[bodyId].childs){
+          Object.keys(this.dashBoardViewMap.view.body[bodyId].childs).forEach((bodyChildId) => {
+            this.dashBoardViewMap.view.body[bodyId]['childs'][bodyChildId].key = `${this.dashBoardViewMap.view.body[bodyId]['childs'][bodyChildId].key}fullScreen`
+          })
+        }
+      }
+    })
   }
   
   ngOnDestory(){

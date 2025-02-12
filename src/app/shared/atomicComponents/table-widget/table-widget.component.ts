@@ -16,6 +16,7 @@ export class TableWidgetComponent implements OnInit {
   ];
   
   @Input('element') tableElement!: any;
+  @Input() isMagicModal = false
 
   // element:any={}
   element: any = {
@@ -53,6 +54,13 @@ export class TableWidgetComponent implements OnInit {
       this.fields.push(downloadField)
       
     }
+    
+    for(let body in this.tableElement.body){
+      if(this.tableElement.body[body]['1240'].valRepresentation === 56){
+        this.element._id = this.tableElement.body[body].widget_id
+      }
+    }
+    
     this.fields.forEach((field: FieldInterface) => {
       console.log('$FIELD ', field);
       const id = field?._id;
@@ -87,8 +95,10 @@ export class TableWidgetComponent implements OnInit {
           }
           field['1240']['edit']['isEditable'] = true
           field.edit!.isEditable = true
-          field['1240']['canEdit'] = true
-          field.canEdit = true
+          field['1240']['canEdit'] = true;
+          field.canEdit = true;
+          (field as any).widget_id = this.element._id;
+          field['1240'].widget_id = this.element._id;
           maxLength = 5
         }else if(field.key?.includes('url')){
           field['1240']['visible']['isVisible'] = false
@@ -103,12 +113,6 @@ export class TableWidgetComponent implements OnInit {
       }
       this.element.childs[id as string] = field;
     });
-    
-    for(let body in this.tableElement.body){
-      if(this.tableElement.body[body]['1240'].valRepresentation === 56){
-        this.element._id = this.tableElement.body[body].widget_id
-      }
-    }
     
     this.isTableLoaded = true;
   }

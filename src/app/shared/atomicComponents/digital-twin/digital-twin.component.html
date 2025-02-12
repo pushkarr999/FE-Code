@@ -1,12 +1,13 @@
 <!-- <img width="100%" height="100%" src="assets/images/digitalTwin.svg" /> -->
 <div
   *ngIf="element"
-  [id]="element._id"
+  [id]="element._id + (isMagicModal ? 'fullScreen': '')"
   class="grid-stack digitalTwinParent"
   [ngStyle]="{
     'background-image': 'url(assets/images/' + element.imageUrl + ')',
     'background-repeat': 'no-repeat',
     'background-size': 'cover',
+    'width': isMagicModal ? '70%' : ''
   }"
 >
   <ng-container *ngFor="let item of element.series.data; let index = index">

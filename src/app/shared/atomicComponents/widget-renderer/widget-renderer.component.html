@@ -1,5 +1,5 @@
 <!-- <div #widgetElement> -->
-<div [id]="policy._id + 'header'" class="grid-stack widgetRendererHeader">
+<div [id]="policy._id + (isMagicModal ? 'fullScreen': '') + 'header'" class="grid-stack widgetRendererHeader">
   <ng-container
     *ngFor="let item of getObjectValues(element.header); let i = index"
   >
@@ -183,9 +183,9 @@
   </ng-container>
 </div>
 
-<div #rendererBody class="rendererBody" [id]="policy._id + 'rendererBody'">
+<div #rendererBody class="rendererBody" [id]="policy._id + (isMagicModal ? 'fullScreen' : '') +  'rendererBody'">
   <div
-    [id]="policy._id + 'body'"
+    [id]="policy._id + (isMagicModal ? 'fullScreen': '') + 'body'"
     class="grid-stack"
     [ngStyle]="{
       visibility: gridInitialized ? 'visible' : 'hidden',
@@ -221,6 +221,7 @@
             item['1240'].visible &&
             item['1240'].visible.isVisible
           "
+          [ngStyle]="{height: isMagicModal ? 'inherit': ''}"
         >
           <div
             class="grid-stack-content widgetBuilder"
@@ -243,6 +244,7 @@
               [widgetTypeId]="widgetInformation.widgettypes_id"
               [widgetInformation]="widgetInformation"
               [isError]="isError"
+              [isMagicModal]="isMagicModal"
             ></app-widget-builder>
           </div>
 
@@ -374,6 +376,7 @@
           [attr.gs-id]="item.fieldviews_id"
           [id]="item._id"
           *ngIf="item && item['1240']"
+          [ngStyle]="{height: isMagicModal ? 'inherit' : ''}"
         >
           <app-toggle
             *ngIf="
@@ -389,6 +392,7 @@
           ></app-toggle>
           <app-digital-twin
             [element]="widgetData"
+            [isMagicModal]="isMagicModal"
             *ngIf="
               widgetData &&
               item.key &&
@@ -417,6 +421,7 @@
             [element]="element"
             [fields]="widgetData.series.fields"
             [data]="widgetData.series.data"
+            [isMagicModal]="isMagicModal"
             *ngIf="
               widgetData &&
               widgetData.series &&

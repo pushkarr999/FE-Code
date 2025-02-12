@@ -896,11 +896,11 @@ export class GraphicalViewComponent implements OnInit, OnDestroy {
     console.log("Opening full screen modal ", this.widgetsViewMap)
     if(!this.isMagicModeEnabled){
       const data = {
-        dashboardViewMap: this.dashBoardViewMap,
-        widgetCardFields: this.widgetCardFields,
+        dashboardViewMap: structuredClone(this.dashBoardViewMap),
+        widgetCardFields: structuredClone(this.widgetCardFields),
         isEmpty: this.isEmpty,
-        gridOptions: this.gridOptions,
-        viewMap: this.viewMap
+        gridOptions: structuredClone(this.gridOptions),
+        viewMap: structuredClone(this.viewMap)
       }
       
       const fullScreenModal = this.dialog.open(FullScreenComponent, {
