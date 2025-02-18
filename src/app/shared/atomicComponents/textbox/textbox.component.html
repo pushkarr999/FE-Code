@@ -5,10 +5,10 @@
     *ngIf="
       element &&
       ((element[1240] &&
-        element[1240].visibility !== undefined &&
-        element[1240].visibility !== VISIBILITY_ENUM['VALUE']) ||
-        (element.visibility !== undefined &&
-          element.visibility !== VISIBILITY_ENUM['VALUE']))
+        element[1240]?.visibility !== undefined &&
+        element[1240]?.visibility !== VISIBILITY_ENUM['VALUE']) ||
+        (element?.visibility !== undefined &&
+          element?.visibility !== VISIBILITY_ENUM['VALUE']))
     "
   >
     <label
@@ -17,10 +17,10 @@
       *ngIf="
         element &&
         ((element[1240] &&
-          element[1240].visibility !== undefined &&
-          element[1240].visibility !== VISIBILITY_ENUM['VALUE']) ||
-          (element.visibility !== undefined &&
-            element.visibility !== VISIBILITY_ENUM['VALUE']))
+          element[1240]?.visibility !== undefined &&
+          element[1240]?.visibility !== VISIBILITY_ENUM['VALUE']) ||
+          (element?.visibility !== undefined &&
+            element?.visibility !== VISIBILITY_ENUM['VALUE']))
       "
       [ngClass]="{ 'disabled-label': !element.canEdit }"
       #labelContent
@@ -35,11 +35,11 @@
         element.name.length > 0 &&
         element &&
         ((element[1240] &&
-          element[1240].visibility !== undefined &&
-          element[1240].visibility ==
+          element[1240]?.visibility !== undefined &&
+          element[1240]?.visibility ==
             VISIBILITY_ENUM['LABEL_WITH_COLON_AND_VALUE']) ||
-          (element.visibility !== undefined &&
-            element.visibility ==
+          (element?.visibility !== undefined &&
+            element?.visibility ==
               VISIBILITY_ENUM['LABEL_WITH_COLON_AND_VALUE']))
       "
       style="
@@ -58,14 +58,14 @@
       *ngIf="
         element &&
         ((element[1240] &&
-          element[1240].visibility !== undefined &&
-          element[1240].visibility ==
+          element[1240]?.visibility !== undefined &&
+          element[1240]?.visibility ==
             VISIBILITY_ENUM['LABEL_WITH_COLON_AND_VALUE']) ||
-          element[1240].visibility == VISIBILITY_ENUM['LABEL'] ||
-          (element.visibility !== undefined &&
-            element.visibility ==
+          element[1240]?.visibility == VISIBILITY_ENUM['LABEL'] ||
+          (element?.visibility !== undefined &&
+            element?.visibility ==
               VISIBILITY_ENUM['LABEL_WITH_COLON_AND_VALUE']) ||
-          element.visibility == VISIBILITY_ENUM['LABEL']) &&
+          element?.visibility == VISIBILITY_ENUM['LABEL']) &&
         element.help
       "
       [svgIcon]="'tooltip'"
@@ -81,10 +81,10 @@
       maxWidth:
         element &&
         ((element[1240] &&
-          element[1240].visibility !== undefined &&
-          element[1240].visibility !== VISIBILITY_ENUM['VALUE']) ||
-          (element.visibility !== undefined &&
-            element.visibility !== VISIBILITY_ENUM['VALUE'])),
+          element[1240]?.visibility !== undefined &&
+          element[1240]?.visibility !== VISIBILITY_ENUM['VALUE']) ||
+          (element?.visibility !== undefined &&
+            element?.visibility !== VISIBILITY_ENUM['VALUE'])),
     }"
     class="textBox small"
     [ngStyle]="{
@@ -99,10 +99,10 @@
     *ngIf="
       element &&
       ((element[1240] &&
-        element[1240].visibility !== undefined &&
-        element[1240].visibility != VISIBILITY_ENUM['LABEL']) ||
-        (element.visibility !== undefined &&
-          element.visibility != VISIBILITY_ENUM['LABEL']))
+        element[1240]?.visibility !== undefined &&
+        element[1240]?.visibility != VISIBILITY_ENUM['LABEL']) ||
+        (element?.visibility !== undefined &&
+          element?.visibility != VISIBILITY_ENUM['LABEL']))
     "
   >
     <!-- (element.canEdit ||

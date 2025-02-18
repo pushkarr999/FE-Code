@@ -184,6 +184,7 @@
 </div>
 
 <div #rendererBody class="rendererBody" [id]="policy._id + (isMagicModal ? 'fullScreen' : '') +  'rendererBody'">
+ 
   <div
     [id]="policy._id + (isMagicModal ? 'fullScreen': '') + 'body'"
     class="grid-stack"
@@ -276,8 +277,9 @@
         </div>
       </ng-container>
     </ng-container>
+    <!-- {{widgetData?.series?.data|json}} -->
     <ng-container
-      *ngIf="(widgetData?.series?.data?.length == 0 || isError) && isCard"
+      *ngIf="(widgetData?.series?.data?.length == 0 || ((widgetData==null||widgetData.length==0) && isError)) && isCard"
     >
       <div class="noDataFound">No Data Found</div>
     </ng-container>
@@ -353,6 +355,7 @@
           [element]="cardElement"
         ></app-font-awesome-icon>
       </ng-container>
+      
       <ng-container
         *ngIf="(widgetData?.series?.data?.length == 0 || isError) && !isCard"
       >

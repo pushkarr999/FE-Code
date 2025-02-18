@@ -1359,8 +1359,8 @@ export class ContainerComponent {
     const openDialog = this.dialog.open(NewFieldModalComponent, {
       height:
         (inputId == '5' && dropId! == 'compenents') ||
-        (inputId == '16' && dropId! == 'compenents') ||
-        (inputId == '8' && dropId == 'newFields')
+        (inputId == '16' && dropId! == 'compenents') 
+       
           ? '323px'
           : '248px', //greater height for valuetype and form header(form header configs not implemented yet)
       width: '320px',
@@ -1373,7 +1373,6 @@ export class ContainerComponent {
             ? inputId
             : null,
         item: item,
-        askType: inputId == '8' && dropId == 'newFields' ? true : false,
       },
     });
 

@@ -37,13 +37,7 @@
           [isInsideModal]="true"
         ></app-magic-dropdown>
       </div>
-      <div class="inputItem" *ngIf="askType">
-        <app-magic-dropdown
-          (selectEmitter)="onOptionSelected($event, 'type')"
-          [element]="askTypeField"
-          [isInsideModal]="true"
-        ></app-magic-dropdown>
-      </div>
+   
 
       <div
         class="inputItem"

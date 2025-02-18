@@ -7,6 +7,7 @@ import {
   Renderer2,
   ViewChild,
   ElementRef,
+  SimpleChanges,
 } from '@angular/core';
 import { MatMenuTrigger } from '@angular/material/menu';
 import { ActivatedRoute, Router } from '@angular/router';
@@ -66,6 +67,11 @@ export class ButtonComponent {
         }
       },
     );
+  }
+
+  ngOnChanges(changes: SimpleChanges) {
+    
+    console.log('buttonchanges', changes,this.element.key);
   }
 
   ngOnDestroy() {

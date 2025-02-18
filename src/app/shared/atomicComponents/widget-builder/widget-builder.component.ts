@@ -66,7 +66,9 @@ export class WidgetBuilderComponent
     private snackBar: MatSnackBar,
   ) {}
   ngOnChanges(changes: SimpleChanges): void {
-    this.loadData();
+    console.log("This might be causing the load data to be called")
+    setTimeout(() => {this.loadData()},500)
+    
   }
   ngOnInit(): void {
     this.ctaListener = this.commonService
@@ -138,6 +140,7 @@ export class WidgetBuilderComponent
         }
       } catch (error) {
         this.isError = true;
+        console.log("Catching some error in widget builder",error)
         // this.isLoading=false
 
         // this.isLoading=false

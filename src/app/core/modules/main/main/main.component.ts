@@ -22,6 +22,7 @@ import {
   makeGridsterPolicy,
   newGETFormat,
   showAPIStatus,
+  addAffectee
 } from 'src/app/utilities/helpers';
 
 import { MagicExpressionBuilderComponent } from '../../magic/magic-expression-builder/magic-expression-builder.component';
@@ -918,12 +919,14 @@ export class MainComponent {
 
         const navbarFields = result.result.fields;
         const modalFields: any = {};
+        const modalFieldData:any=[]
         navbarFields.forEach((field: FieldInterface) => {
           if (field.fType == 12 || field.fType == 21) {
             modalFields[field.key + ''] = field._id;
+            modalFieldData.push(field);
           }
         });
-
+        this.commonService.setNavbarFieldsData(modalFieldData)
         this.commonService.setNavbarFields(modalFields);
 
         // ! softCode this later

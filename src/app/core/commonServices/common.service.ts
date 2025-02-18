@@ -72,6 +72,7 @@ export class CommonService {
     fieldViews: {},
   };
   modalFields: { [key: string]: string } = {};
+  modalFieldsData: FieldInterface[] = [];
 
   labelButtonValueType: any;
 
@@ -188,6 +189,7 @@ export class CommonService {
   private userVerified = false;
   private applyAffected = new Subject<{ field: FieldInterface }>();
   private reCalulateContainer = new Subject();
+  private reCalculateNavbar = new Subject();
   private magicNavbarDataSubscription = new Subject<any>();
   private tableKeys: any;
   private limitAndSort!: { limit: number; sort: number };
@@ -216,6 +218,12 @@ export class CommonService {
   }
   getNavbarFields() {
     return this.modalFields;
+  }
+  setNavbarFieldsData(fields: any) {
+    this.modalFieldsData = fields;
+  }
+  getNavbarFieldsData() {
+    return this.modalFieldsData;
   }
 
   setMagicModalData(collection: any) {
@@ -1300,6 +1308,14 @@ export class CommonService {
 
   getReCalculateContainer() {
     return this.reCalulateContainer.asObservable();
+  }
+
+  setReCalculateNavbar(trigger: boolean){
+    this.reCalculateNavbar.next(trigger);
+  }
+
+  getReCalculateNavbar() {
+    return this.reCalculateNavbar.asObservable();
   }
 
   setTableKeys(tableKeys: any) {

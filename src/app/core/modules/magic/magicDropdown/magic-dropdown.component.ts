@@ -148,6 +148,10 @@ export class MagicDropdownComponent implements OnChanges {
       // });
       // this.element.fValue='1'
     }
+    //condition for empty valueOptions
+    if(this.element.valueOptions && (this.element.valueOptions.length==0 || (this.element.valueOptions.length == 1 && Object.keys(this.element.valueOptions).length === 0))){
+      this.isEmpty = true;
+    }
   }
 
   ngOnDestroy() {
@@ -401,6 +405,9 @@ export class MagicDropdownComponent implements OnChanges {
           }
           this.currentCount =
             result.result.data.paginator + this.element.valueOptions?.length;
+            this.isEmpty = false
+        }else{
+          this.isEmpty = true
         }
         // for(let i = 0; i < 30; i++){
         //   if(i % 2 == 0){
@@ -411,7 +418,6 @@ export class MagicDropdownComponent implements OnChanges {
         // }
         this.updatedValueOption();
         this.isLoading = false;
-        this.isEmpty = false;
       },
       (err: any) => {
         this.isEmpty = true;
@@ -466,39 +472,44 @@ export class MagicDropdownComponent implements OnChanges {
     this.backendService.readv4(data).subscribe(
       (result: any) => {
         console.log('!! response from read', result);
-        if (
-          this.element.valueOptions &&
-          this.element.valueOptions?.length > 0
-        ) {
-          result.result.data.listTable.forEach((lT: any) => {
-            this.element.valueOptions?.push({
-              ...lT,
-              key: lT._id,
-              label: lT.name,
+        if(result.result.data.listTable){
+          if (
+            this.element.valueOptions &&
+            this.element.valueOptions?.length > 0
+          ) {
+            result.result.data.listTable.forEach((lT: any) => {
+              this.element.valueOptions?.push({
+                ...lT,
+                key: lT._id,
+                label: lT.name,
+              });
             });
-          });
-          if (this.element.valueOptions.length > 6) {
-            this.element.valueOptions.splice(
-              this.element.valueOptions.length,
-              1,
+            if (this.element.valueOptions.length > 6) {
+              this.element.valueOptions.splice(
+                this.element.valueOptions.length,
+                1,
+              );
+            }
+          } else {
+            this.element.valueOptions = result.result.data.listTable.map(
+              (data: any) => {
+                return {
+                  key: data._id,
+                  label: data.name,
+                  ...data,
+                };
+              },
             );
           }
-        } else {
-          this.element.valueOptions = result.result.data.listTable.map(
-            (data: any) => {
-              return {
-                key: data._id,
-                label: data.name,
-                ...data,
-              };
-            },
-          );
+          this.currentCount =
+            result.result.data.paginator + this.element.valueOptions?.length;
+          this.isEmpty = false
+        }else{
+          this.isEmpty = true
         }
-        this.currentCount =
-          result.result.data.paginator + this.element.valueOptions?.length;
         this.updatedValueOption();
         this.isLoading = false;
-        this.isEmpty = false;
+        // this.isEmpty = false;
         // const viewMapId=this.commonService.getViewDetails().viewMapId
         // this.viewMapList.fValue=structuredClone(viewMapId)
       },
@@ -848,12 +859,15 @@ export class MagicDropdownComponent implements OnChanges {
               },
             );
           }
+          this.isEmpty = false
+        }else{
+          this.isEmpty = true
         }
         this.currentCount =
           result.result.data.paginator + this.element.valueOptions?.length;
         this.updatedValueOption();
         this.isLoading = false;
-        this.isEmpty = false;
+        // this.isEmpty = false;
         // this.expression = this.expression.replaceAll(/\s/g, '');
         // this.expression = this.isMagicMode
         //   ? this.elementData.element['expr.user']
@@ -897,57 +911,62 @@ export class MagicDropdownComponent implements OnChanges {
 
     this.backendService.readv4(apiInput).subscribe(
       (result) => {
-        if (
-          this.element.valueOptions &&
-          this.element.valueOptions?.length > 0
-        ) {
-          if (Object.keys(this.element.valueOptions[0]).length == 0) {
-            this.element.valueOptions.shift();
-          }
-          result.result.data.listTable.forEach((lT: any) => {
-            let valOps = { ...lT, label: lT.name };
-            if ((this.element as any)['relation.queryKey'].key == '_id') {
-              valOps = { ...valOps, key: lT._id };
+        if(result.result.data.listTable){
+          if (
+            this.element.valueOptions &&
+            this.element.valueOptions?.length > 0
+          ) {
+            if (Object.keys(this.element.valueOptions[0]).length == 0) {
+              this.element.valueOptions.shift();
             }
-            const getIndex = this.element.valueOptions?.findIndex(
-              (valOp) => valOp.key === valOps.key,
-            );
-            console.log(
-              'Element valueOptions before updating getIndex ',
-              getIndex,
-              ' ListTable ',
-              lT,
-            );
-            if (getIndex == -1) {
-              this.element.valueOptions?.push(valOps);
-            }
-          });
-          if (this.element.valueOptions.length > 6) {
-            this.element.valueOptions.splice(
-              this.element.valueOptions.length,
-              1,
-            );
-          }
-        } else {
-          this.element.valueOptions = result.result.data.listTable.map(
-            (data: any) => {
-              let valOps = { ...data, label: data.name };
-              if ((this.element as any)['relation.queryKey'].key === '_id') {
-                valOps = { ...valOps, key: data._id };
+            result.result.data.listTable.forEach((lT: any) => {
+              let valOps = { ...lT, label: lT.name };
+              if ((this.element as any)['relation.queryKey'].key == '_id') {
+                valOps = { ...valOps, key: lT._id };
               }
-              return valOps;
-            },
+              const getIndex = this.element.valueOptions?.findIndex(
+                (valOp) => valOp.key === valOps.key,
+              );
+              console.log(
+                'Element valueOptions before updating getIndex ',
+                getIndex,
+                ' ListTable ',
+                lT,
+              );
+              if (getIndex == -1) {
+                this.element.valueOptions?.push(valOps);
+              }
+            });
+            if (this.element.valueOptions.length > 6) {
+              this.element.valueOptions.splice(
+                this.element.valueOptions.length,
+                1,
+              );
+            }
+          } else {
+            this.element.valueOptions = result.result.data.listTable.map(
+              (data: any) => {
+                let valOps = { ...data, label: data.name };
+                if ((this.element as any)['relation.queryKey'].key === '_id') {
+                  valOps = { ...valOps, key: data._id };
+                }
+                return valOps;
+              },
+            );
+          }
+          console.log(
+            'Element valueOptions before updating ',
+            structuredClone(this.element.valueOptions),
           );
+          this.isEmpty = false
+        }else{
+          this.isEmpty = true
         }
-        console.log(
-          'Element valueOptions before updating ',
-          structuredClone(this.element.valueOptions),
-        );
         this.currentCount =
           result.result.data.paginator + this.element.valueOptions?.length;
         this.updatedValueOption();
         this.isLoading = false;
-        this.isEmpty = false;
+        // this.isEmpty = false;
       },
       (error) => {
         this.isEmpty = true;

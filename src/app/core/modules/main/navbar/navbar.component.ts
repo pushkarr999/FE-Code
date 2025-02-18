@@ -18,7 +18,7 @@ import { CommonService } from 'src/app/core/commonServices/common.service';
 import { ActivatedRoute, Router } from '@angular/router';
 import ViewMapInterface from 'src/app/utilities/interfaces/viewMap.interface';
 import { GridStackOptions } from 'gridstack';
-import { Subscription } from 'rxjs';
+import { Subscription, debounceTime } from 'rxjs';
 
 @Component({
   selector: 'app-navbar',
@@ -27,6 +27,7 @@ import { Subscription } from 'rxjs';
 })
 export class NavbarComponent {
   getMagicToggleSubscription!: Subscription;
+  getReCalculateNavbarSubscription!: Subscription;
   ctaSubscription!: Subscription;
   constructor(
     private commonService: CommonService,
@@ -240,6 +241,22 @@ export class NavbarComponent {
           // this.setFooterOptions();
         }, 500);
       });
+
+
+      this.getReCalculateNavbarSubscription = this.commonService
+      .getReCalculateContainer()
+      .pipe(debounceTime(300))
+      .subscribe((data) => {
+
+        console.log('RESIZE NAVBAR',this.navBarPolicy,this.policy)
+        let navPolicyBody = this.policy['body'];
+
+        this.fixNavbarLayout(navPolicyBody);
+
+
+
+
+      })
   }
   serialize(obj: any): string {
     return Object.keys(obj)
@@ -255,6 +272,8 @@ export class NavbarComponent {
     if (this.ctaSubscription) this.ctaSubscription.unsubscribe();
     if (this.getMagicToggleSubscription)
       this.getMagicToggleSubscription.unsubscribe();
+    if (this.getReCalculateNavbarSubscription)
+      this.getReCalculateNavbarSubscription.unsubscribe();
   }
 
   resizeTimeout!: ReturnType<typeof setTimeout>;
@@ -276,4 +295,42 @@ export class NavbarComponent {
       this.sideNavHover = value;
     }, HOVER_DEBOUNCE_TIME_IN_MS);
   }
+
+  fixNavbarLayout(policy:any){
+
+    for(const key of Object.keys(policy)){
+      if(policy[key].layout && policy[key].layout.y!== undefined){
+        console.log('sorr',policy[key]['1240'].layout.y,policy[key]['1240']?.name)
+      }
+    }
+    
+    let sortedKeys = Object.keys(policy).sort((a, b) => {
+      const valueA = policy[a].layout?.y;
+      const valueB = policy[b].layout?.y;
+      return valueA - valueB;
+    });
+
+    
+    let totalY = 0
+    
+    for(const elementKey of sortedKeys){
+      
+      
+      const element = policy[elementKey]['1240']; // Access the layout for the specific screen size
+      
+      console.log('finalsorted', element)
+      if(element?.layout && 
+        element.layout?.y!== undefined && 
+        element.layout?.rows!== undefined
+      ){
+        element.layout.y = totalY;
+        totalY += element?.layout.rows;
+      }
+
+    }
+
+    console.log('finalsorted Policy',policy)
+
+  }
+
 }

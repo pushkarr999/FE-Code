@@ -85,6 +85,7 @@ export class TableCardComponent {
   m2mRows: any = [];
   oldM2mRows: any = [];
   m2mIds: string[] = [];
+  originalFValue: Array<any> = []
 
   constructor(
     private commonService: CommonService,
@@ -186,6 +187,7 @@ export class TableCardComponent {
       this.viewMapSource =
         this.commonService.getOtherViewMaps()[this.element._id].source;
       this.gridstackPolicy = structuredClone(this.viewMap.view);
+      this.originalFValue = structuredClone(this.element.fValue)
       this.callReadApi();
     }
   }
@@ -416,15 +418,18 @@ export class TableCardComponent {
         this.element.relation?.source || this.element.dbConfig?.source,
       showHidden: false,
     };
-    if (this.element.fType == 23) {
+    if (this.element.fType == 8) {
+    const modalFieldData=this.commonService.getNavbarFieldsData()
+    const relatedModal=modalFieldData.find((field:FieldInterface)=>{
+      return field.key==field.relation?.source
+    })
+    if(relatedModal && relatedModal.recordType==1){
       console.log('$influxTable');
       const tableKey = this.tableKeys[0].key;
       if (newFieldFormat[tableKey].query)
         newFieldFormat[tableKey].query += ' and id eq ' + this.resourceId;
-      else newFieldFormat[tableKey].query = 'id eq ' + this.resourceId;
-      newFieldFormat[tableKey].limit = `${tableKey} limit ${
-        (this.element as any)['1240'].limit || 10
-      }`;
+        else newFieldFormat[tableKey].query = 'id eq ' + this.resourceId;  
+    }
     }
 
     console.log('This is the data API CALL', data);
@@ -532,6 +537,8 @@ export class TableCardComponent {
         );
 
         addAffectee(this.commonService, this.gridstackPolicy);
+
+        
 
         this.tableCardLoading = false;
 
@@ -1626,7 +1633,7 @@ export class TableCardComponent {
 
     console.log('This is the add relation many to many');
 
-    data['selectedValues'] = fValueIds;
+    data['selectedValues'] = this.originalFValue;
     const openDialog = this.dialog.open(AddRecourceModalComponent, {
       height: '75vh',
       width: '60vw',
@@ -1638,7 +1645,7 @@ export class TableCardComponent {
       if (result && result.length > 0) {
         let updateSource = this.element.dbConfig?.source;
         let updateKey = this.element.key;
-        let fValueManyToMany = this.element.fValue;
+        let fValueManyToMany = this.originalFValue || this.element.fValue;
         let resultIds: any = [];
         let newIds = structuredClone(result);
         if (!fValueManyToMany) {
@@ -1646,10 +1653,12 @@ export class TableCardComponent {
         }
 
         for (let value of fValueManyToMany) {
+          console.log("FValue M2m value ", value)
           if (value) resultIds.push(value['_id']);
         }
 
         resultIds = resultIds.concat(result);
+        console.log('This is the selected elements resultIds ', resultIds);
         if (updateSource && updateKey && this.resourceId) {
           let obj: any = {
             _id: this.resourceId,
@@ -1700,20 +1709,20 @@ export class TableCardComponent {
                 let data: any = [];
                 let keys = Object.keys(this.gridstackPolicy['body']);
                 let response = result.data[0].data[this.element.key || ''];
-                let responseLength = response.length;
-                let oldData =
-                  this.gridstackPolicy['body'][keys[0]]['1240']?.fValue;
+                let responseLength = structuredClone(response.length);
+                let oldData = this.originalFValue
+                  // this.gridstackPolicy['body'][keys[0]]['1240']?.fValue;
                 let elementData = this.element.fValue;
-
+                this.originalFValue = structuredClone(response)
                 let newData = response.filter((item: any) =>
                   newIds.includes(item._id),
                 );
 
                 let finalData = newData.concat(oldData);
 
-                // console.log("THIS IS THE DATA",oldData, newData, finalData);
+                console.log("THIS IS THE DATA",oldData, newData, structuredClone(finalData));
 
-                this.element.fValue = finalData;
+                this.element.fValue = structuredClone(finalData);
 
                 if (finalData.length > this.resourcePerPage) {
                   while (finalData.length > this.resourcePerPage) {
@@ -2014,7 +2023,7 @@ export class TableCardComponent {
       if (!!result) {
         let updateSource = this.element.dbConfig?.source;
         let updateKey = this.element.key;
-        let fValueManyToMany = this.element.fValue;
+        let fValueManyToMany = this.originalFValue || this.element.fValue;
         let resultIds = [];
         let removedIds = [];
         if (!fValueManyToMany) {
@@ -2088,6 +2097,7 @@ export class TableCardComponent {
                 //call READ api again
                 this.element.fValue =
                   result.data[0].data[this.element.key || ''];
+                this.originalFValue = structuredClone(this.element.fValue)
                 this.getViewData(
                   this.readAPIData.query,
                   this.readAPIData.projection,

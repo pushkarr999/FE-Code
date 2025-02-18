@@ -373,9 +373,14 @@ export class DropdownComponent
           if (this.element.fType == 8) {
             this.valueOptions.forEach((input: any) => {
               let obj = {
-                key: input._id,
+                [this.keyToMap]: this.keyToMap === '_id' ? input._id : input.key,
                 label: input.name,
               };
+              if(this.keyToMap === '_id'){
+                obj['key'] = input.key
+              }else{
+                obj['_id'] = input._id
+              }
               valOptions.push(obj);
             });
             this.element.valueOptions = valOptions;
@@ -384,10 +389,15 @@ export class DropdownComponent
           if (this.element.fType == 7) {
             if (this.valueOptions._id && this.valueOptions.name) {
               let obj = {
-                key: this.valueOptions._id,
+                [this.keyToMap]: this.keyToMap === '_id' ? this.valueOptions._id : this.valueOptions.key,
                 label: this.valueOptions.name,
               };
-              this.element.valueOptions = [structuredClone(obj)];
+              if(this.keyToMap === '_id'){
+                obj['key'] = this.valueOptions.key
+              }else{
+                obj['_id'] = this.valueOptions._id
+              }
+              this.element.valueOptions = [JSON.parse(JSON.stringify(obj))];
             }
           }
         }

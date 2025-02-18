@@ -72,6 +72,15 @@
     class="emptyPage"
   ></mat-icon>
   <!-- trackBy: trackByFieldViewId -->
+  <!-- item &&
+  item.value &&
+  item.value['1240'] &&
+  ((item.value['1240']?.visible !== undefined &&
+    ((magicModeEnabled && !item.value['1240'].visible.isVisible) ||
+      item.value['1240'].visible.isVisible)) ||
+    showHiddenElements) ||( item.value?.visible !== undefined &&
+  ((magicModeEnabled && !item.value.visible.isVisible) || item.value.visible.isVisible)) --> 
+  <!-- removed hidden element check above, as it was overriding the isVisible property -->
   <ng-container *ngFor="let item of gridsterPolicy | keyvalue">
     <div
       class="grid-stack-item"
@@ -79,11 +88,10 @@
         item &&
         item.value &&
         item.value['1240'] &&
-        ((item.value['1240'].visible !== undefined &&
+        ((item.value['1240']?.visible !== undefined &&
           ((magicModeEnabled && !item.value['1240'].visible.isVisible) ||
-            item.value['1240'].visible.isVisible)) ||
-          showHiddenElements) &&
-        ((magicModeEnabled && !item.value.isVisible) || item.value.isVisible)
+            item.value['1240'].visible.isVisible))) ||( item.value?.visible !== undefined &&
+        ((magicModeEnabled && !item.value.visible.isVisible) || item.value.visible.isVisible))
       "
       [attr.gs-x]="item.value['1240'].layout.x"
       [attr.gs-y]="item.value['1240'].layout.y"
@@ -144,8 +152,8 @@
           ((item.value['1240'].visible !== undefined &&
             ((magicModeEnabled && !item.value['1240'].visible.isVisible) ||
               item.value['1240'].visible.isVisible)) ||
-            showHiddenElements) &&
-          ((magicModeEnabled && !item.value.isVisible) || item.value.isVisible)
+            showHiddenElements) ||( item.value?.visible !== undefined &&
+            ((magicModeEnabled && !item.value.visible.isVisible) || item.value.visible.isVisible))
         "
       >
         <div

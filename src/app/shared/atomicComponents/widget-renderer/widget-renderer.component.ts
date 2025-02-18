@@ -623,8 +623,8 @@ export class WidgetRendererComponent implements AfterViewInit, OnDestroy {
   }
   processReadWidget(read: any, matchingWidget: any) {
     // read=structuredClone(read);
-    this.isLoading = false;
-    console.log('$processReadWidget ');
+    
+   
     let options = read.body.result.data[this.policy.key];
     if (isNotPresent(options?.series)) {
       options = { ...options, series: { data: {} } };
@@ -682,6 +682,8 @@ export class WidgetRendererComponent implements AfterViewInit, OnDestroy {
         }
       });
     }
+    this.isLoading = false;
+    console.log('$processReadWidget ',this.isLoading);
   }
   renderOptions() {
     const headerElement = document.getElementById(this.policy._id + (this.isMagicModal ? 'fullScreen': '') + 'header');

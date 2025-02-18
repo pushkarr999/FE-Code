@@ -52,13 +52,14 @@ export class ToggleComponent implements ControlValueAccessor {
     // }
 
     //if this is a table textbox then deep copy the reference of row
-    if (this.tableInput != undefined) {
+    if (this.tableInput != undefined) { 
       this.element = structuredClone(this.element);
 
       this.element.fValue = structuredClone(this.tableInput);
     }
 
     //!WHAT WAS THIS USED FOR
+    //! used for dashboard canvas
     let toggleValue = this.commonService.getCanvasState(
       this.element.key as string,
     );
@@ -68,7 +69,9 @@ export class ToggleComponent implements ControlValueAccessor {
       this.inDashboard &&
       this.tableInput == undefined
     ) {
-      this.element.fValue = toggleValue;
+    console.log('$toggleOnInit yes', this.element, toggleValue, this.inDashboard);
+
+      // this.element.fValue = toggleValue;
     }
 
     //Set the value of caption label
@@ -200,6 +203,20 @@ export class ToggleComponent implements ControlValueAccessor {
       }
     }
     console.log('$toggle cta ', this.element);
+    if(this.element['1240'].cta.click.detail.url=='developerToggle'){
+      if (this.element.affectee) {
+        for (let aff of this.element.affectee) {
+          if (
+            !!aff &&
+            !!aff.action &&
+            aff.action.includes(AFFECTED_ACTION['onChange'])
+          ) {
+            console.log('$toggle cta devmode', this.element);
+            this.commonService.setApplyAffectee(aff);
+          }
+        }
+      }
+    }
     setTimeout(() => {
       this.commonService.callCta(this.element);
     }, 500);

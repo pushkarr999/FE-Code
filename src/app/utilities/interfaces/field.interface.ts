@@ -11,6 +11,7 @@ export default interface FieldInterface {
   clickable?: boolean;
   editMode?: boolean;
   fieldviews_id?: string;
+  recordType?:number;
   _id?: string;
   field_id?: string;
   info?: string;
