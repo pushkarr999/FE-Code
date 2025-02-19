@@ -37,6 +37,10 @@ export class ToggleComponent implements ControlValueAccessor,OnInit,OnChanges {
   @Input() isInsideForm = false;
   @Input() tableInput!: any;
   @Input() inMagicModal: boolean = false;
+  @Input() set fValue(value:boolean){
+    // console.log("Checking fValue and value before setting it to onchange", this.element.fValue, value)
+    this.onChange(value)
+  }
   @Output() valueChange = new EventEmitter<any>();
   @ViewChild('labelContent') labelContent!: ElementRef;
   tooltipText: any = '';
@@ -67,13 +71,13 @@ export class ToggleComponent implements ControlValueAccessor,OnInit,OnChanges {
     let toggleValue = this.commonService.getCanvasState(
       this.element.key as string,
     );
-    console.log('$toggleOnInit ', this.element, toggleValue, this.inDashboard);
+    // console.log('$toggleOnInit ', this.element, toggleValue, this.inDashboard);
     if (
       !isNotPresent(toggleValue) &&
       this.inDashboard &&
       this.tableInput == undefined
     ) {
-    console.log('$toggleOnInit yes', this.element, toggleValue, this.inDashboard);
+    // console.log('$toggleOnInit yes', this.element, toggleValue, this.inDashboard);
 
       this.element.fValue = toggleValue;
     }
@@ -131,7 +135,7 @@ export class ToggleComponent implements ControlValueAccessor,OnInit,OnChanges {
     
   }
   stopPropogation(event: any) {
-    console.log('Clicked the toggle', event, this.element.key);
+    // console.log('Clicked the toggle', event, this.element.key);
 
     //!HARDCODE FOR NOW
     if (this.element.key == 'developerToggle') {
@@ -139,7 +143,7 @@ export class ToggleComponent implements ControlValueAccessor,OnInit,OnChanges {
     }
   }
   valueChanged(value: boolean) {
-    console.log('$toggle change ');
+    // console.log('$toggle change ');
     this.element.fValue = value;
     this.valueChange.emit({ value: value, key: this.element.key });
     //This is for caption label
@@ -195,7 +199,7 @@ export class ToggleComponent implements ControlValueAccessor,OnInit,OnChanges {
     }
   }
   onChange = (input: any) => {
-    console.log("On change triggered ")
+    // console.log("On change triggered ")
     if (!this.isInsideForm) {
       if (this.element.affectee) {
         for (let aff of this.element.affectee) {
@@ -219,7 +223,7 @@ export class ToggleComponent implements ControlValueAccessor,OnInit,OnChanges {
             !!aff.action &&
             aff.action.includes(AFFECTED_ACTION['onChange'])
           ) {
-            console.log('$toggle cta devmode', this.element);
+            // console.log('$toggle cta devmode', this.element);
             setTimeout(()=>{
               this.commonService.setApplyAffectee(aff);
               
@@ -230,7 +234,7 @@ export class ToggleComponent implements ControlValueAccessor,OnInit,OnChanges {
     }
     // setTimeout(() => { //why timeout
     this.commonService.callCta(this.element);
-      console.log('$toggle cta ', this.element);
+      // console.log('$toggle cta ', this.element);
     // }, 500);
   };
 

@@ -299,8 +299,8 @@ export class DetailViewComponent implements OnInit, OnDestroy {
                 let fieldViewsIds: any = [];
                 getKeysFromObject(tabViewMap, keys, fieldViewsIds, '', [], []);
 
-                this.getTabData('', keys, fieldViewsIds, data, isGeneric);
                 console.log('These are the keys', keys, fieldViewsIds);
+                this.getTabData('', keys, fieldViewsIds, data, isGeneric);
               }
             }
           }

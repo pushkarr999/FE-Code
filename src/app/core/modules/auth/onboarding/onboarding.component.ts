@@ -57,7 +57,7 @@ export class OnboardingComponent {
   };
   pnumElement: any = {
     name: 'Phone Number',
-    placeholder: '+91 0123456789',
+    placeholder: '0123456789',
     fValue: '',
     canEdit: true,
     pattern: MOBILE_NUM_PATTERN,

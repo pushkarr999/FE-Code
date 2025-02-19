@@ -59,6 +59,7 @@ export class MainComponent {
   developerModeEnabled: boolean = false;
   sourceCollection: string = '';
 
+  shouldRerender: boolean = false;
   isLoading: Boolean = false;
   magicModeLoader: boolean = false;
   magicModeToggleSubscription!: Subscription;
@@ -124,6 +125,16 @@ export class MainComponent {
       queryParams: newQuery,
       queryParamsHandling: 'merge', // remove to replace all query params by provided
     });
+
+
+    //to trigger re-rendering (unstable)
+    this.shouldRerender = true;
+    setTimeout(() => {
+      this.shouldRerender = false;
+    }, 2000);
+
+
+    
   }
   ngOnInit() {
     console.log('main component init', window.location.host);
@@ -368,6 +379,14 @@ export class MainComponent {
         ) {
           this.router.navigate([], { queryParams: { ...params, magic: true } });
         }
+
+        if (params['developer'] == 'true') {
+          this.developerModeEnabled = true;
+          this.commonService.setDeveloperModeSubscription(
+            this.developerModeEnabled,
+          );
+        }
+
       },
     );
 

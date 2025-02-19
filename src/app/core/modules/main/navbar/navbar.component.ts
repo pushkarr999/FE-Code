@@ -332,15 +332,18 @@ export class NavbarComponent {
       return valueA - valueB;
     });
 
+    for (const elementKey of sortedKeys) 
+      console.log('finalsorted Policy before', policy[elementKey]['1240']?.layout?.y, policy[elementKey]?.name);
+
     let totalY = 0;
 
     for (const elementKey of sortedKeys) {
       const element = policy[elementKey]['1240']; // Access the layout for the specific screen size
-      if (isNotPresent(element?.oldLayout)) {
+      if (element &&isNotPresent(element?.oldLayout)) {
         element.oldLayout = structuredClone(element?.layout);
       }
 
-      console.log('finalsorted', element.layout.y, element.name);
+      // console.log('finalsorted', element.layout.y, element.name);
       if (
         element?.layout &&
         element.layout?.y !== undefined &&
@@ -358,6 +361,8 @@ export class NavbarComponent {
       }
     }
 
-    console.log('finalsorted Policy', policy);
+    for (const elementKey of sortedKeys) 
+      if(policy[elementKey]['1240']?.layout?.visible?.isVisible == true)
+    console.log('finalsorted Policy after', policy[elementKey]['1240']?.layout?.y, policy[elementKey]?.name);
   }
 }

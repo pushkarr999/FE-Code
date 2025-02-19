@@ -570,6 +570,13 @@ export const addAffectee = (
                     field,
                     affect.action,
                   );
+                  if(policy?.footer !== undefined)
+                    matchFieldViews(
+                      policy?.footer,
+                      dependentField,
+                      field,
+                      affect.action,
+                    );
                 }
                 if (!!genericPolicy) {
                   matchFieldViews(
@@ -651,10 +658,26 @@ export const addAffectee = (
           }
           const bodyPath = getFullPath(policy.body, referenceField);
           if (bodyPath && perPol.affectee instanceof Set) {
-            perPol.affectee.add({ ref_id: `body.${bodyPath}`, action: action });
+            perPol.affectee.add({ 
+              ref_id: `body.${bodyPath}`, 
+              action: action 
+            });
             if (!!perPol['1240'] && perPol['1240'].affectee instanceof Set) {
               perPol['1240'].affectee.add({
                 ref_id: `body.${bodyPath}`,
+                action: action,
+              });
+            }
+          }
+          const footerPath = getFullPath(policy.footer, referenceField);
+          if (footerPath && perPol.affectee instanceof Set) {
+            perPol.affectee.add({
+              ref_id: `footer.${footerPath}`,
+              action: action
+            });
+            if (!!perPol['1240'] && perPol['1240'].affectee instanceof Set) {
+              perPol['1240'].affectee.add({
+                ref_id: `footer.${footerPath}`,
                 action: action,
               });
             }
@@ -880,12 +903,18 @@ export const addAffectee = (
     // Start searching for the matching key in policy.body and policy.header
     searchAndAddAffectee(policy.body, true, true);
     searchAndAddAffectee(policy.header, true, true);
+    if(policy?.footer !== undefined){
+      searchAndAddAffectee(policy.footer, true, true);
+    }
   }
 
   // Start the traversal for body and header
   if (policy) {
     traverseFields(policy?.body);
     traverseFields(policy?.header);
+    if(policy?.footer !== undefined){
+      traverseFields(policy?.footer);
+    }
   }
   if (genericPolicy) {
     traverseFields(genericPolicy.header);
@@ -4041,6 +4070,9 @@ export function applyAffectedv2(
         }
         if (!fieldDef && policy['body']) {
           fieldDef = findFieldByKeyInPolicy(aff, policy['body']);
+        }
+        if (!fieldDef && policy?.['footer'] !== undefined) {
+          fieldDef = findFieldByKeyInPolicy(aff, policy['footer']);
         }
       }
       // console.log("Per pol fieldDef is here ", structuredClone(fieldDef))
