@@ -110,6 +110,7 @@ export const VAL_REPRESENTATION: EnumInterface = {
   55: 'DIGITAL_TWIN',
   56: 'TABLE_WIDGET',
   57: 'LIVE_STREAM',
+  58: 'READABLE_DATE_TIME',
 };
 export const VALREP_FOR_TYPE: any = {
   0: 19,
@@ -218,7 +219,7 @@ export const FTYPE_ENUM: EnumInterface = {
   21: 'SUB Model Field',
   22: 'Parameter Type Field',
   23: 'Data Table',
-}
+};
 
 export const GRID_TYPES: EnumInterface = {
   0: 'ui',
@@ -1751,7 +1752,13 @@ export const rowsBasedOnValRepresentation: any = {
   37: { useValOptions: false, rows: 2 },
   38: { useValOptions: true, rows: 1 },
   41: { useValOptions: true, rows: 1 },
-  44: { useValOptions: false, rows: 20, useChilds: false, useViewMapLimit: true },
+  44: {
+    useValOptions: false,
+    rows: 20,
+    useChilds: false,
+    useViewMapLimit: true,
+    // ignoreElement: true,
+  },
   47: { useValOptions: false, rows: 2 },
   48: { useValOptions: false, rows: 2 },
   49: { useValOptions: false, rows: 2 },

@@ -41,7 +41,7 @@
 
       <app-ui-builder
         *ngIf="gridstackPolicy && gridstackPolicy['body']"
-        style="height: calc(100% - 32px); width: 100%"
+        style="height: calc(100% - 48px); width: 100%"
         [bgColor]="'white'"
         [gridsterPolicy]="gridstackPolicy['body']"
         [viewMap]="viewMap"
@@ -49,7 +49,7 @@
         [viewMapId]="viewMapId + 'tableCardBody'"
         [totalColumns]="12"
         [tableData]="tableData"
-        [autoHeight]="true"
+        [autoHeight]="false"
         [sfgData]="sfgData"
         [isInsideTableCard]="true"
       ></app-ui-builder>

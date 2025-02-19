@@ -459,7 +459,7 @@ export class WidgetRendererComponent implements AfterViewInit, OnDestroy {
         // }
         // this.element.fValue.push(data)
       });
-    
+
     this.pageListenerSubscription = this.commonService.getGroupbyPagination().pipe(debounceTime(300)).subscribe((page_data) => {
       console.log("Page Listener Subscription ", page_data)
       if(page_data.group.widget_id === this.widgetInformation['_id']){
@@ -623,8 +623,8 @@ export class WidgetRendererComponent implements AfterViewInit, OnDestroy {
   }
   processReadWidget(read: any, matchingWidget: any) {
     // read=structuredClone(read);
-    
-   
+
+
     let options = read.body.result.data[this.policy.key];
     if (isNotPresent(options?.series)) {
       options = { ...options, series: { data: {} } };
@@ -1208,7 +1208,7 @@ export class WidgetRendererComponent implements AfterViewInit, OnDestroy {
       }
     }
   }
-  
+
   downloadFile(element: FieldInterface){
     if(this.widgetInformation['_id'] === (element as any).widget_id){
       const resourceId = element.resourceId

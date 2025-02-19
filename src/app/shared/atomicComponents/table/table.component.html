@@ -9,7 +9,7 @@
          ? 'stretch'
          : currentView == 'list'
            ? (dataSource.data.length + 1) * 32 + 8 + 'px'
-           : '' --> 
+           : '' -->
            <!-- this was height for tableCard  -->
 <div
   class="listView"
@@ -25,7 +25,7 @@
             : (dataSource.data.length + 1) * 32 + 8 + 'px'
               ,
   }"
- 
+
   [ngClass]="{
     'max-height-87vh':
       sfgData.sfg_type != 'group' &&
@@ -46,10 +46,10 @@
 >
   <div
     [id]="element._id + gridKey + 'tableBorder'"
-    [ngClass]="
+    [ngClass]="[
       magicModeEnabled && !isInsideTableCard
         ? 'listViewListMagic'
-        : 'listViewListNormal'
+        : 'listViewListNormal',isInsideTableCard ?'':'boxShadow']
     "
     [ngStyle]="{
       'overflow-y':
