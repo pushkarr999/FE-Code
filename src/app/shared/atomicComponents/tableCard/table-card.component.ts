@@ -268,6 +268,136 @@ export class TableCardComponent {
     }
   }
 
+  callFetchApi() {
+    if (this.viewMap) {
+      this.limitFromViewMap = this.viewMap.lmt || 15;
+      this.resourcePerPage = this.limitFromViewMap;
+      let sortFromViewMap = this.viewMap.srt;
+      this.sortInViewMap = sortFromViewMap;
+      const [
+        fieldKeys,
+        fieldViewIDs,
+        tableKeys,
+        tableViewIDs,
+        tableProjection,
+      ] = getKeysFromViewMap(this.viewMap.view, {}, [], [], [], {});
+
+      let query: any = [];
+      let projection = fieldKeys;
+      let fieldviews_id: string[] = fieldViewIDs || [];
+
+      this.tableKeys = tableKeys || [];
+      this.fieldViewIds = fieldViewIDs || [];
+      this.fieldProjection = projection;
+      let limit = '',
+        skip = '',
+        sort = '';
+
+      if (tableKeys !== undefined && tableKeys.length > 0) {
+        let tablekey = tableKeys.find((tablekey: any) => {
+          return tablekey.elementType == 0;
+        });
+
+        let skipNum = (this.activePage - 1) * this.limitFromViewMap;
+        if (skipNum < 0) {
+          skipNum = 0;
+        }
+        skip = `${tablekey.key} skip ${skipNum}`;
+
+        //> update here to get skip, limit and sort from result of getView
+        if (this.limitFromViewMap != undefined) {
+          limit = `${tablekey.key} limit ${this.limitFromViewMap}`;
+        } else {
+          limit = '';
+        }
+
+        //skip = `${tableKeys[0]} skip 0`;
+        if (sortFromViewMap != undefined) {
+          sort = sortFromViewMap;
+        } else {
+          sort = '';
+        }
+
+        console.log('This is the newFieldFormat', structuredClone(projection));
+
+        this.readAPIData = {
+          query,
+          projection,
+          fieldviews_id,
+          skip,
+          limit,
+          sort,
+        };
+        this.getViewData(query, projection, fieldviews_id, skip, limit, sort, true);
+      }
+    }
+  }
+
+  fetchData() {
+    if (this.viewMap) {
+      this.limitFromViewMap = this.viewMap.lmt || 15;
+      this.resourcePerPage = this.limitFromViewMap;
+      let sortFromViewMap = this.viewMap.srt;
+      this.sortInViewMap = sortFromViewMap;
+      const [
+        fieldKeys,
+        fieldViewIDs,
+        tableKeys,
+        tableViewIDs,
+        tableProjection,
+      ] = getKeysFromViewMap(this.viewMap.view, {}, [], [], [], {});
+
+      let query: any = [];
+      let projection = fieldKeys;
+      let fieldviews_id: string[] = fieldViewIDs || [];
+
+      this.tableKeys = tableKeys || [];
+      this.fieldViewIds = fieldViewIDs || [];
+      this.fieldProjection = projection;
+      let limit = '',
+        skip = '',
+        sort = '';
+
+      if (tableKeys !== undefined && tableKeys.length > 0) {
+        let tablekey = tableKeys.find((tablekey: any) => {
+          return tablekey.elementType == 0;
+        });
+
+        let skipNum = (this.activePage - 1) * this.limitFromViewMap;
+        if (skipNum < 0) {
+          skipNum = 0;
+        }
+        skip = `${tablekey.key} skip ${skipNum}`;
+
+        //> update here to get skip, limit and sort from result of getView
+        if (this.limitFromViewMap != undefined) {
+          limit = `${tablekey.key} limit ${this.limitFromViewMap}`;
+        } else {
+          limit = '';
+        }
+
+        //skip = `${tableKeys[0]} skip 0`;
+        if (sortFromViewMap != undefined) {
+          sort = sortFromViewMap;
+        } else {
+          sort = '';
+        }
+
+        console.log('This is the newFieldFormat', structuredClone(projection));
+
+        this.readAPIData = {
+          query,
+          projection,
+          fieldviews_id,
+          skip,
+          limit,
+          sort,
+        };
+        this.getViewData(query, projection, fieldviews_id, skip, limit, sort);
+      }
+    }
+  }
+
   //calls the actual read API
   getViewData(
     query: any,
@@ -276,6 +406,7 @@ export class TableCardComponent {
     skip: string,
     limit: string,
     sort: string,
+    conditionSource?:boolean
   ) {
     let projectionTemp = projection;
 
@@ -408,7 +539,7 @@ export class TableCardComponent {
       }
     }
 
-    let data = {
+    let data:any = {
       orgs_id: userCredentials.orgId,
       users_id: userCredentials.userId,
       roles_id: userCredentials.roleId,
@@ -418,6 +549,10 @@ export class TableCardComponent {
         this.element.relation?.source || this.element.dbConfig?.source,
       showHidden: false,
     };
+
+    if(conditionSource == true){
+      data['conditionSource'] = "getSource eq 1"
+    }
     if (this.element.fType == 8) {
     const modalFieldData=this.commonService.getNavbarFieldsData()
     const relatedModal=modalFieldData.find((field:FieldInterface)=>{
@@ -638,6 +773,9 @@ export class TableCardComponent {
             break;
           case 'saveM2M':
             this.saveM2M(element);
+            break;
+          case 'fetchData':
+            this.callFetchApi();
             break;
           case 'refreshDataTable':
             this.callReadApi();

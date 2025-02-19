@@ -4056,10 +4056,12 @@ export function applyAffectedv2(
                 checkPolicy,
               );
             const userCredentials = commonservice?.getUserCredentials();
-            console.log('Logging the visibility data', dependentFieldData);
+            const developerMode = commonService?.getDeveloperMode()
+            console.log('Logging the visibility data', dependentFieldData,developerMode);
             if (dependentFieldData) {
               dependentFieldData = {
                 ...dependentFieldData,
+                developer:developerMode,
                 userCredentials: userCredentials,
               };
             }
@@ -4094,10 +4096,12 @@ export function applyAffectedv2(
 
                 commonService?.setReCalculateContainer(resize);
 
-                commonService?.setReCalculateNavbar(resize);
-
-
+                
+                
               }
+              console.log('fieldDef supdatere', structuredClone(fieldDef),unflattenExprR,resize);
+
+              commonService?.setReCalculateNavbar(true);
             }
           }
         }

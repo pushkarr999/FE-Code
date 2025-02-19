@@ -294,6 +294,7 @@
         [attr.gs-w]="dynamicLayout[dynamicLayoutIndex][index].w" [attr.gs-h]="dynamicLayout[dynamicLayoutIndex][index].h" [attr.widgetId]="item._id + policy._id" [attr.gs-id]="item.fieldviews_id" [id]="item._id" -->
 
         <!-- grid-stack-item field  -->
+        
         <div
           class="cardValues"
           [ngClass]="getClasses('param' + index)"
@@ -343,6 +344,7 @@
             " [resourceId]="widgetId" [canvasId]="canvasId" [element]="cardElement['1240']"></app-icon>
         <!-- {{cardElement['1240'].valRepresentation}} -->
         <app-font-awesome-icon
+        
           *ngIf="
             widgetData?.theme?.showIcon &&
             cardElement.key != undefined &&
@@ -351,7 +353,7 @@
             VAL_REPRESENTATION[cardElement['1240'].valRepresentation] ==
               'FONT_AWESOME_ICON'
           "
-          [ngStyle]="{'font-size':widgetData.iconSize +'px', 'color':widgetData.iconColor}"
+          [ngStyle]="{'font-size':widgetData.iconSize +'px', 'color':widgetData.iconColor, 'grid-area': 'icon' }"
           [element]="cardElement"
         ></app-font-awesome-icon>
       </ng-container>

@@ -129,36 +129,86 @@ export class WidgetRendererComponent implements AfterViewInit, OnDestroy {
     }
   }
 
+  // adjustCardLayout(layout: string, noOfParams: number): any {
+  //   // console.log('$adjustCardLayout ', layout);
+  //   if (layout != undefined) {
+  //     let layoutArray = this.parseInputString(layout);
+
+  //     layoutArray.forEach((layoutRow: any, layoutRowIndex: any) => {
+  //       let newLayoutRow: any = [];
+
+  //       layoutRow.forEach((layoutCell: any, layoutCellIndex: number) => {
+  //         if (this.hasNumberGreaterThan(layoutCell, noOfParams)) {
+  //           layoutCell = '.';
+  //         } else if (
+  //           layoutCell.includes('icon') &&
+  //           this.widgetData?.theme?.showIcon != true
+  //         ) {
+  //           layoutCell = '.';
+  //         }
+  //         newLayoutRow.push(layoutCell);
+  //       });
+
+  //       layoutArray[layoutRowIndex] = newLayoutRow;
+  //       console.log("$LOGGING LAYOUTARRAY FOR CHECKING CARD LAYOUT", layoutArray);
+  //     });
+  //     layoutArray = this.removeExcessDots(layoutArray);
+  //     const newArea = this.reverseParseInputString(layoutArray);
+  //     // console.log('$newLayoutRow ', layoutArray, newArea);
+  //     return newArea;
+  //   } else {
+  //     return null;
+  //   }
+  // }
+
   adjustCardLayout(layout: string, noOfParams: number): any {
-    // console.log('$adjustCardLayout ', layout);
     if (layout != undefined) {
-      let layoutArray = this.parseInputString(layout);
+        let layoutArray = this.parseInputString(layout);
 
-      layoutArray.forEach((layoutRow: any, layoutRowIndex: any) => {
-        let newLayoutRow: any = [];
+        layoutArray.forEach((layoutRow: any, layoutRowIndex: any) => {
+            let newLayoutRow: any = [];
 
-        layoutRow.forEach((layoutCell: any, layoutCellIndex: number) => {
-          if (this.hasNumberGreaterThan(layoutCell, noOfParams)) {
-            layoutCell = '.';
-          } else if (
-            layoutCell.includes('icon') &&
-            this.widgetData?.theme?.showIcon != true
-          ) {
-            layoutCell = '.';
-          }
-          newLayoutRow.push(layoutCell);
+            layoutRow.forEach((layoutCell: any, layoutCellIndex: number) => {
+                if (this.hasNumberGreaterThan(layoutCell, noOfParams)) {
+                    layoutCell = '.';
+                } else if (
+                    layoutCell.includes('icon') &&
+                    this.widgetData?.theme?.showIcon != true
+                ) {
+                    layoutCell = '.';
+                }
+                newLayoutRow.push(layoutCell);
+            });
+
+            layoutArray[layoutRowIndex] = newLayoutRow;
         });
 
-        layoutArray[layoutRowIndex] = newLayoutRow;
-      });
-      layoutArray = this.removeExcessDots(layoutArray);
-      const newArea = this.reverseParseInputString(layoutArray);
-      // console.log('$newLayoutRow ', layoutArray, newArea);
-      return newArea;
+        layoutArray = this.removeExcessDots(layoutArray);
+
+        // Remove consecutive dots at the end
+        layoutArray = this.removeTrailingDots(layoutArray);
+
+        const newArea = this.reverseParseInputString(layoutArray);
+        console.log('$newLayoutRow ', layoutArray, newArea);
+        return newArea;
     } else {
-      return null;
+        return null;
     }
+}
+removeTrailingDots(layoutArray: any[]): any[] {
+  for (let i = layoutArray.length - 1; i >= 0; i--) {
+      // Check if all elements in the row are dots
+      const allDots = layoutArray[i].every((cell: any) => cell === '.');
+      if (allDots) {
+          layoutArray.pop(); // Remove the last row
+      } else {
+          break; // Stop when a row with non-dot elements is found
+      }
   }
+  return layoutArray;
+}
+
+
 
   removeExcessDots(input: string[][]): string[][] {
     // First, we need to identify which columns have non-dot elements

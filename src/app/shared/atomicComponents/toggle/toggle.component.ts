@@ -45,6 +45,9 @@ export class ToggleComponent implements ControlValueAccessor {
   constructor(private commonService: CommonService) {}
 
   ngOnInit(): void {
+    if(this.element){
+      // this.element.canEdit=this.element.edit.is
+    }
     // this.commonService.setCanvasState(this.element.key as string,false)
     // if (!this.element.label?.endsWith(' ')) {
     //   this.element.label += ' ';
@@ -71,7 +74,7 @@ export class ToggleComponent implements ControlValueAccessor {
     ) {
     console.log('$toggleOnInit yes', this.element, toggleValue, this.inDashboard);
 
-      // this.element.fValue = toggleValue;
+      this.element.fValue = toggleValue;
     }
 
     //Set the value of caption label
@@ -202,7 +205,8 @@ export class ToggleComponent implements ControlValueAccessor {
         }
       }
     }
-    console.log('$toggle cta ', this.element);
+    
+    
     if(this.element['1240'].cta.click.detail.url=='developerToggle'){
       if (this.element.affectee) {
         for (let aff of this.element.affectee) {
@@ -212,14 +216,18 @@ export class ToggleComponent implements ControlValueAccessor {
             aff.action.includes(AFFECTED_ACTION['onChange'])
           ) {
             console.log('$toggle cta devmode', this.element);
-            this.commonService.setApplyAffectee(aff);
+            setTimeout(()=>{
+              this.commonService.setApplyAffectee(aff);
+              
+            },500)
           }
         }
       }
     }
-    setTimeout(() => {
-      this.commonService.callCta(this.element);
-    }, 500);
+    // setTimeout(() => { //why timeout
+    this.commonService.callCta(this.element);
+      console.log('$toggle cta ', this.element);
+    // }, 500);
   };
 
   registerOnChange(onChange: any) {
