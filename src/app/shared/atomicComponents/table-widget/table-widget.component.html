@@ -1,9 +1,9 @@
 <app-table
   [element]="element"
   [columns]="element.childs"
-  [columnData]="{data: data}"
+  [columnData]="{ data: data }"
   [sfgData]="[]"
   [printHeader]="true"
-  [gridKey]="isMagicModal ? 'fullScreen': 'widget'"
+  [gridKey]="isMagicModal ? 'fullScreen' : 'widget'"
   *ngIf="isTableLoaded"
 ></app-table>

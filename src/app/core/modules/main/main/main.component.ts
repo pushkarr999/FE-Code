@@ -22,7 +22,7 @@ import {
   makeGridsterPolicy,
   newGETFormat,
   showAPIStatus,
-  addAffectee
+  addAffectee,
 } from 'src/app/utilities/helpers';
 
 import { MagicExpressionBuilderComponent } from '../../magic/magic-expression-builder/magic-expression-builder.component';
@@ -919,14 +919,14 @@ export class MainComponent {
 
         const navbarFields = result.result.fields;
         const modalFields: any = {};
-        const modalFieldData:any=[]
+        const modalFieldData: any = [];
         navbarFields.forEach((field: FieldInterface) => {
           if (field.fType == 12 || field.fType == 21) {
             modalFields[field.key + ''] = field._id;
             modalFieldData.push(field);
           }
         });
-        this.commonService.setNavbarFieldsData(modalFieldData)
+        this.commonService.setNavbarFieldsData(modalFieldData);
         this.commonService.setNavbarFields(modalFields);
 
         // ! softCode this later
@@ -989,6 +989,8 @@ export class MainComponent {
         );
         this.commonService.setNavbarPolicy(this.navbarPolicy);
         let firstObj = Object.values(this.navbarPolicy.body)[0];
+
+        addAffectee(this.commonService, this.navbarPolicy);
 
         const modelExists = this.checkModelExist(this.navbarPolicy['body']);
         if (modelExists) {

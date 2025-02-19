@@ -89,6 +89,7 @@ import { ImageCarourselComponent } from './image-caroursel/image-caroursel.compo
 import { CameraStreamComponent } from './camera-stream/camera-stream.component';
 import { TableWidgetComponent } from './table-widget/table-widget.component';
 import { FullScreenComponent } from './full-screen/full-screen.component';
+import { ReadableDateTimeComponent } from './readable-date-time/readable-date-time.component';
 // import { ChooseOrgComponent } from 'src/app/core/modules/auth/choose-org/choose-org.component';
 // import { NewFieldModalComponent } from './new-field-modal/new-field-modal.component';
 // import { NgxDaterangepickerMd } from 'ngx-daterangepicker-material';
@@ -167,6 +168,7 @@ import { FullScreenComponent } from './full-screen/full-screen.component';
     CameraStreamComponent,
     TableWidgetComponent,
     FullScreenComponent,
+    ReadableDateTimeComponent,
     // NewFieldModalComponent,
     // ChooseOrgComponent
     // NewFieldModalComponent,

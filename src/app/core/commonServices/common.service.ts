@@ -1310,7 +1310,7 @@ export class CommonService {
     return this.reCalulateContainer.asObservable();
   }
 
-  setReCalculateNavbar(trigger: boolean){
+  setReCalculateNavbar(trigger: boolean) {
     this.reCalculateNavbar.next(trigger);
   }
 

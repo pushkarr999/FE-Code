@@ -396,8 +396,8 @@ export class BackendService {
     this.periodicSignals.forEach((signal: any) => signal.subscription.next());
     this.periodicSignals = [];
   }
-  
-  downloadFile(url: string){
-    return this.http.get(url, {responseType: 'blob'})
+
+  downloadFile(url: string) {
+    return this.http.get(url, { responseType: 'blob' });
   }
 }

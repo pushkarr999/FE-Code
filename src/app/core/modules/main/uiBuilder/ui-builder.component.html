@@ -79,19 +79,21 @@
     ((magicModeEnabled && !item.value['1240'].visible.isVisible) ||
       item.value['1240'].visible.isVisible)) ||
     showHiddenElements) ||( item.value?.visible !== undefined &&
-  ((magicModeEnabled && !item.value.visible.isVisible) || item.value.visible.isVisible)) --> 
+  ((magicModeEnabled && !item.value.visible.isVisible) || item.value.visible.isVisible)) -->
   <!-- removed hidden element check above, as it was overriding the isVisible property -->
   <ng-container *ngFor="let item of gridsterPolicy | keyvalue">
     <div
       class="grid-stack-item"
       *ngIf="
-        item &&
-        item.value &&
-        item.value['1240'] &&
-        ((item.value['1240']?.visible !== undefined &&
-          ((magicModeEnabled && !item.value['1240'].visible.isVisible) ||
-            item.value['1240'].visible.isVisible))) ||( item.value?.visible !== undefined &&
-        ((magicModeEnabled && !item.value.visible.isVisible) || item.value.visible.isVisible))
+        (item &&
+          item.value &&
+          item.value['1240'] &&
+          item.value['1240']?.visible !== undefined &&
+            ((magicModeEnabled && !item.value['1240'].visible.isVisible) ||
+              item.value['1240'].visible.isVisible)) ||
+        (item.value?.visible !== undefined &&
+          ((magicModeEnabled && !item.value.visible.isVisible) ||
+            item.value.visible.isVisible))
       "
       [attr.gs-x]="item.value['1240'].layout.x"
       [attr.gs-y]="item.value['1240'].layout.y"
@@ -118,7 +120,10 @@
           : false
       "
       [attr.fieldKey]="item.value.key"
-      [ngClass]="{'height-16px': gridKey == 'canvasBodyFullScreen' || gridKey == 'canvasBody'}"
+      [ngClass]="{
+        'height-16px':
+          gridKey == 'canvasBodyFullScreen' || gridKey == 'canvasBody',
+      }"
       [ngStyle]="{
         width:
           inlinePadding == 0
@@ -136,10 +141,17 @@
                   'ACCORDION' ||
                 VAL_REPRESENTATION[item.value['1240'].valRepresentation] ===
                   'CONTAINER'
-              ? gridKey == 'canvasBodyFullScreen' || gridKey == 'canvasBody' ? '16px !important' : ''
+              ? gridKey == 'canvasBodyFullScreen' || gridKey == 'canvasBody'
+                ? '16px !important'
+                : ''
               : '',
       }"
-      [style]="{height: gridKey == 'canvasBodyFullScreen' || gridKey == 'canvasBody' ? '16px !important': ''}"
+      [style]="{
+        height:
+          gridKey == 'canvasBodyFullScreen' || gridKey == 'canvasBody'
+            ? '16px !important'
+            : '',
+      }"
     >
       <!-- Was 'auto' in above height need for now removed it, need to check for it-->
       <!-- VAL_REPRESENTATION[item.value['1240'].valRepresentation] === 'MODAL_BUTTON'? '':'auto' ||
@@ -147,13 +159,15 @@
 
       <ng-container
         *ngIf="
-          item.value &&
-          item.value['1240'] &&
-          ((item.value['1240'].visible !== undefined &&
-            ((magicModeEnabled && !item.value['1240'].visible.isVisible) ||
-              item.value['1240'].visible.isVisible)) ||
-            showHiddenElements) ||( item.value?.visible !== undefined &&
-            ((magicModeEnabled && !item.value.visible.isVisible) || item.value.visible.isVisible))
+          (item.value &&
+            item.value['1240'] &&
+            ((item.value['1240'].visible !== undefined &&
+              ((magicModeEnabled && !item.value['1240'].visible.isVisible) ||
+                item.value['1240'].visible.isVisible)) ||
+              showHiddenElements)) ||
+          (item.value?.visible !== undefined &&
+            ((magicModeEnabled && !item.value.visible.isVisible) ||
+              item.value.visible.isVisible))
         "
       >
         <div
@@ -244,7 +258,10 @@
               !item.value['1240'].visible.isVisible,
           }"
         >
-          <app-canvas [element]="item.value" [isMagicModal]="inMagicModal"></app-canvas>
+          <app-canvas
+            [element]="item.value"
+            [isMagicModal]="inMagicModal"
+          ></app-canvas>
         </div>
         <div
           [id]="item.key + gridKey + 'ui'"

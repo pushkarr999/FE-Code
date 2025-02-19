@@ -172,6 +172,7 @@
               [element]="item"
               [isInsideForm]="true"
             ></app-toggle>
+            <!-- [element.fValue]="item.fValue" -->
             <app-divider
               class="centerVertically"
               *ngIf="
@@ -408,6 +409,16 @@
               [showToolTip]="true"
               [inMagicModal]="inMagicModal"
             ></app-label-text>
+            <app-readable-date-time
+              *ngIf="
+                item.key != undefined &&
+                item['1240'].valRepresentation != undefined &&
+                ((magicModeEnabled && !item.isVisible) || item.isVisible) &&
+                VAL_REPRESENTATION[item['1240'].valRepresentation] ==
+                  'READABLE_DATE_TIME'
+              "
+              [item]="item"
+            ></app-readable-date-time>
 
             <app-icon
               *ngIf="

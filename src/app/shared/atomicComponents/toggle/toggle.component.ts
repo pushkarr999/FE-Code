@@ -15,7 +15,7 @@ import {
 } from 'src/app/utilities/constants/constants';
 import { isNotPresent } from 'src/app/utilities/helpers';
 import FieldInterface from 'src/app/utilities/interfaces/field.interface';
-
+import {  OnInit, OnChanges } from '@angular/core';
 @Component({
   selector: 'app-toggle',
   templateUrl: './toggle.component.html',
@@ -28,8 +28,9 @@ import FieldInterface from 'src/app/utilities/interfaces/field.interface';
     },
   ],
 })
-export class ToggleComponent implements ControlValueAccessor {
+export class ToggleComponent implements ControlValueAccessor,OnInit,OnChanges {
   @Input() element!: FieldInterface;
+  // @Input() element.fValue!: FieldInterface;  
   @Input() magicModeEnabled!: boolean;
   @Input() inDashboard!: boolean;
   @Input() hideLabel!: boolean;
@@ -126,6 +127,8 @@ export class ToggleComponent implements ControlValueAccessor {
     } else {
       this.element.fValue = this.element.fValue;
     }
+
+    
   }
   stopPropogation(event: any) {
     console.log('Clicked the toggle', event, this.element.key);
@@ -192,6 +195,7 @@ export class ToggleComponent implements ControlValueAccessor {
     }
   }
   onChange = (input: any) => {
+    console.log("On change triggered ")
     if (!this.isInsideForm) {
       if (this.element.affectee) {
         for (let aff of this.element.affectee) {

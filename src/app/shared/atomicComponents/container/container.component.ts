@@ -726,8 +726,7 @@ export class ContainerComponent {
       .getReCalculateContainer()
       .pipe(debounceTime(300))
       .subscribe((data) => {
-
-        console.log('Resize')
+        console.log('Resize');
 
         const isMagicEnabled = this.commonService.getMagicMode();
         const containerArray = [this.element];
@@ -1362,8 +1361,7 @@ export class ContainerComponent {
     const openDialog = this.dialog.open(NewFieldModalComponent, {
       height:
         (inputId == '5' && dropId! == 'compenents') ||
-        (inputId == '16' && dropId! == 'compenents') 
-       
+        (inputId == '16' && dropId! == 'compenents')
           ? '323px'
           : '248px', //greater height for valuetype and form header(form header configs not implemented yet)
       width: '320px',

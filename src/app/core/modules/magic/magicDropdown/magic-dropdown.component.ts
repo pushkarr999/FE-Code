@@ -149,7 +149,12 @@ export class MagicDropdownComponent implements OnChanges {
       // this.element.fValue='1'
     }
     //condition for empty valueOptions
-    if(this.element.valueOptions && (this.element.valueOptions.length==0 || (this.element.valueOptions.length == 1 && Object.keys(this.element.valueOptions).length === 0))){
+    if (
+      this.element.valueOptions &&
+      (this.element.valueOptions.length == 0 ||
+        (this.element.valueOptions.length == 1 &&
+          Object.keys(this.element.valueOptions).length === 0))
+    ) {
       this.isEmpty = true;
     }
   }
@@ -405,9 +410,9 @@ export class MagicDropdownComponent implements OnChanges {
           }
           this.currentCount =
             result.result.data.paginator + this.element.valueOptions?.length;
-            this.isEmpty = false
-        }else{
-          this.isEmpty = true
+          this.isEmpty = false;
+        } else {
+          this.isEmpty = true;
         }
         // for(let i = 0; i < 30; i++){
         //   if(i % 2 == 0){
@@ -472,7 +477,7 @@ export class MagicDropdownComponent implements OnChanges {
     this.backendService.readv4(data).subscribe(
       (result: any) => {
         console.log('!! response from read', result);
-        if(result.result.data.listTable){
+        if (result.result.data.listTable) {
           if (
             this.element.valueOptions &&
             this.element.valueOptions?.length > 0
@@ -503,9 +508,9 @@ export class MagicDropdownComponent implements OnChanges {
           }
           this.currentCount =
             result.result.data.paginator + this.element.valueOptions?.length;
-          this.isEmpty = false
-        }else{
-          this.isEmpty = true
+          this.isEmpty = false;
+        } else {
+          this.isEmpty = true;
         }
         this.updatedValueOption();
         this.isLoading = false;
@@ -859,9 +864,9 @@ export class MagicDropdownComponent implements OnChanges {
               },
             );
           }
-          this.isEmpty = false
-        }else{
-          this.isEmpty = true
+          this.isEmpty = false;
+        } else {
+          this.isEmpty = true;
         }
         this.currentCount =
           result.result.data.paginator + this.element.valueOptions?.length;
@@ -911,7 +916,7 @@ export class MagicDropdownComponent implements OnChanges {
 
     this.backendService.readv4(apiInput).subscribe(
       (result) => {
-        if(result.result.data.listTable){
+        if (result.result.data.listTable) {
           if (
             this.element.valueOptions &&
             this.element.valueOptions?.length > 0
@@ -958,9 +963,9 @@ export class MagicDropdownComponent implements OnChanges {
             'Element valueOptions before updating ',
             structuredClone(this.element.valueOptions),
           );
-          this.isEmpty = false
-        }else{
-          this.isEmpty = true
+          this.isEmpty = false;
+        } else {
+          this.isEmpty = true;
         }
         this.currentCount =
           result.result.data.paginator + this.element.valueOptions?.length;

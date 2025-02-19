@@ -514,7 +514,7 @@ export class ExpressionComponent implements OnInit {
 
       if (field['dbConfig.dbType'] == 1 && field['valueOptions'] == null) {
         // console.log("Item in expression fieldChanged after find");
-        item.valRepresentation = "11"
+        item.valRepresentation = '11';
       }
       item.fType = field?.fType;
       item.valueType = field.valueType;

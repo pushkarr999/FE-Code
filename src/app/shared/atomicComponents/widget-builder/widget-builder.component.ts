@@ -41,7 +41,7 @@ export class WidgetBuilderComponent
   @Input() widgetTypeId: string = '';
   @Input() widgetInformation!: any;
   @Input() isError: boolean = false;
-  @Input() isMagicModal = false
+  @Input() isMagicModal = false;
 
   dataFetched: boolean = false;
   apiSuccessCount: number = 0;
@@ -66,9 +66,10 @@ export class WidgetBuilderComponent
     private snackBar: MatSnackBar,
   ) {}
   ngOnChanges(changes: SimpleChanges): void {
-    console.log("This might be causing the load data to be called")
-    setTimeout(() => {this.loadData()},500)
-    
+    console.log('This might be causing the load data to be called');
+    setTimeout(() => {
+      this.loadData();
+    }, 500);
   }
   ngOnInit(): void {
     this.ctaListener = this.commonService
@@ -140,7 +141,7 @@ export class WidgetBuilderComponent
         }
       } catch (error) {
         this.isError = true;
-        console.log("Catching some error in widget builder",error)
+        console.log('Catching some error in widget builder', error);
         // this.isLoading=false
 
         // this.isLoading=false
@@ -177,7 +178,7 @@ export class WidgetBuilderComponent
 
   ngAfterViewInit(): void {
     this.widgetHTMLElement = document.getElementById(
-      'widget' + (this.isMagicModal ? 'fullScreen': '') + this.widgetCardId,
+      'widget' + (this.isMagicModal ? 'fullScreen' : '') + this.widgetCardId,
     ) as HTMLElement;
 
     setTimeout(() => {
@@ -252,7 +253,7 @@ export class WidgetBuilderComponent
         if (key === 'formatter' && typeof obj[key] === 'string') {
           try {
             // Unstringify the formatter function using eval
-            console.log("Evaluating function ", obj[key])
+            console.log('Evaluating function ', obj[key]);
             obj[key] = eval(`(${obj[key]})`);
           } catch (error) {
             console.error('Error unstringifying formatter:', error);

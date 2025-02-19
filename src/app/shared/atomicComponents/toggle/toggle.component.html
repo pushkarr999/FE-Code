@@ -100,8 +100,14 @@
       type="checkbox"
       [(ngModel)]="element.fValue"
       (ngModelChange)="valueChanged($event)"
-      [disabled]="(!element.canEdit||!element.edit?.isEditable) || (magicModeEnabled && !inMagicModal)"
-      [ngClass]="{ disabledToggle: !element.canEdit||!element.edit?.isEditable }"
+      [disabled]="
+        !element.canEdit ||
+        !element.edit?.isEditable ||
+        (magicModeEnabled && !inMagicModal)
+      "
+      [ngClass]="{
+        disabledToggle: !element.canEdit || !element.edit?.isEditable,
+      }"
     />
     <span
       class="slider"

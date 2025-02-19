@@ -179,10 +179,10 @@ export const makeGridsterPolicy = (
           'roless isvisible?0',
           structuredClone(fields[fieldIndex]),
           fields[fieldIndex].visible?.isVisible &&
-          fields[fieldIndex].visible != undefined &&
-          fields[fieldIndex].visible?.condition != undefined &&
-          fields[fieldIndex].visible?.condition?.expr != undefined &&
-          (fields[fieldIndex].visible?.condition?.expr as string).length > 0,
+            fields[fieldIndex].visible != undefined &&
+            fields[fieldIndex].visible?.condition != undefined &&
+            fields[fieldIndex].visible?.condition?.expr != undefined &&
+            (fields[fieldIndex].visible?.condition?.expr as string).length > 0,
         );
         if (
           fields[fieldIndex].visible?.isVisible &&
@@ -225,7 +225,9 @@ export const makeGridsterPolicy = (
         ];
 
         //store original name as a property
-        fields[fieldIndex].originalName = (fields[fieldIndex].name as any)['$original'] //commeneted as backend pending
+        fields[fieldIndex].originalName = (fields[fieldIndex].name as any)[
+          '$original'
+        ]; //commeneted as backend pending
 
         console.log(
           'dynamicname',
@@ -494,7 +496,7 @@ export const addAffectee = (
   commonService: CommonService,
   componentPolicy: any = null,
 ) => {
-  let navbarPolicy: any = commonService.getNavbarPolicy();
+  // let navbarPolicy: any = commonService.getNavbarPolicy();
   let policy: any = commonService.getGridsterPolicy();
   let genericPolicy: any = commonService.getGenericGridsterPolicy();
   if (componentPolicy != null) {
@@ -513,11 +515,15 @@ export const addAffectee = (
             // Find the matching key in the whole policy
             addAffecteeToMatchingFields(policy, dependentKey, field._id);
             if (genericPolicy) {
-              addAffecteeToMatchingFields(genericPolicy, dependentKey, field._id,);
+              addAffecteeToMatchingFields(
+                genericPolicy,
+                dependentKey,
+                field._id,
+              );
             }
 
             //for navbar policy
-            addAffecteeToMatchingFields(navbarPolicy, dependentKey, field._id)
+            // addAffecteeToMatchingFields(navbarPolicy, dependentKey, field._id)
           },
         );
       }
@@ -532,7 +538,7 @@ export const addAffectee = (
           }
 
           //for navbar policy
-          addAffecteeToMatchingFields(navbarPolicy, dependentKey, field._id)
+          // addAffecteeToMatchingFields(navbarPolicy, dependentKey, field._id)
         });
       }
 
@@ -580,27 +586,27 @@ export const addAffectee = (
                   );
                 }
                 //for navbar policy
-                if (!!navbarPolicy) {
-                  console.log('navabar policy', navbarPolicy);
-                  matchFieldViews(
-                    navbarPolicy.header,
-                    dependentField,
-                    field,
-                    affect.action,
-                  )
-                  matchFieldViews(
-                    navbarPolicy.body,
-                    dependentField,
-                    field,
-                    affect.action,
-                  )
-                  matchFieldViews(
-                    navbarPolicy.footer,
-                    dependentField,
-                    field,
-                    affect.action,
-                  )
-                }
+                // if (!!navbarPolicy) {
+                //   console.log('navabar policy', navbarPolicy);
+                //   matchFieldViews(
+                //     navbarPolicy.header,
+                //     dependentField,
+                //     field,
+                //     affect.action,
+                //   )
+                //   matchFieldViews(
+                //     navbarPolicy.body,
+                //     dependentField,
+                //     field,
+                //     affect.action,
+                //   )
+                //   matchFieldViews(
+                //     navbarPolicy.footer,
+                //     dependentField,
+                //     field,
+                //     affect.action,
+                //   )
+                // }
               }
             }
           }
@@ -690,48 +696,47 @@ export const addAffectee = (
         }
 
         //for navbar policy path
-        if (!!navbarPolicy) {
-          const headerPath = getFullPath(navbarPolicy.header, referenceField);
-          if (headerPath && perPol.affectee instanceof Set) {
-            perPol.affectee.add({
-              ref_id: `header.${headerPath}`,
-              action: action,
-            });
-            if (!!perPol['1240'] && perPol['1240'].affectee instanceof Set) {
-              perPol['1240'].affectee.add({
-                ref_id: `header.${headerPath}`,
-                action: action,
-              });
-            }
-          }
-          const bodyPath = getFullPath(navbarPolicy.body, referenceField);
-          if (bodyPath && perPol.affectee instanceof Set) {
-            perPol.affectee.add({
-              ref_id: `body.${bodyPath}`,
-              action: action
-            });
-            if (!!perPol['1240'] && perPol['1240'].affectee instanceof Set) {
-              perPol['1240'].affectee.add({
-                ref_id: `body.${bodyPath}`,
-                action: action,
-              });
-            }
-          }
-          const footerPath = getFullPath(navbarPolicy.footer, referenceField);
-          if (footerPath && perPol.affectee instanceof Set) {
-            perPol.affectee.add({
-              ref_id: `footer.${footerPath}`,
-              action: action
-            });
-            if (!!perPol['1240'] && perPol['1240'].affectee instanceof Set) {
-              perPol['1240'].affectee.add({
-                ref_id: `footer.${footerPath}`,
-                action: action,
-              });
-            }
-          }
-        }
-
+        // if (!!navbarPolicy) {
+        //   const headerPath = getFullPath(navbarPolicy.header, referenceField);
+        //   if (headerPath && perPol.affectee instanceof Set) {
+        //     perPol.affectee.add({
+        //       ref_id: `header.${headerPath}`,
+        //       action: action,
+        //     });
+        //     if (!!perPol['1240'] && perPol['1240'].affectee instanceof Set) {
+        //       perPol['1240'].affectee.add({
+        //         ref_id: `header.${headerPath}`,
+        //         action: action,
+        //       });
+        //     }
+        //   }
+        //   const bodyPath = getFullPath(navbarPolicy.body, referenceField);
+        //   if (bodyPath && perPol.affectee instanceof Set) {
+        //     perPol.affectee.add({
+        //       ref_id: `body.${bodyPath}`,
+        //       action: action
+        //     });
+        //     if (!!perPol['1240'] && perPol['1240'].affectee instanceof Set) {
+        //       perPol['1240'].affectee.add({
+        //         ref_id: `body.${bodyPath}`,
+        //         action: action,
+        //       });
+        //     }
+        //   }
+        //   const footerPath = getFullPath(navbarPolicy.footer, referenceField);
+        //   if (footerPath && perPol.affectee instanceof Set) {
+        //     perPol.affectee.add({
+        //       ref_id: `footer.${footerPath}`,
+        //       action: action
+        //     });
+        //     if (!!perPol['1240'] && perPol['1240'].affectee instanceof Set) {
+        //       perPol['1240'].affectee.add({
+        //         ref_id: `footer.${footerPath}`,
+        //         action: action,
+        //       });
+        //     }
+        //   }
+        // }
 
         console.log('Per pol defination is here ', perPol);
         if (
@@ -886,12 +891,12 @@ export const addAffectee = (
     traverseFields(genericPolicy.header);
     traverseFields(genericPolicy.body);
   }
-  //for navbar policy
-  if (navbarPolicy) {
-    traverseFields(navbarPolicy.body);
-    traverseFields(navbarPolicy.header);
-    traverseFields(navbarPolicy.footer);
-  }
+  // //for navbar policy
+  // if (navbarPolicy) {
+  //   traverseFields(navbarPolicy.body);
+  //   traverseFields(navbarPolicy.header);
+  //   traverseFields(navbarPolicy.footer);
+  // }
 };
 
 export const evaluateEditCondtions = (
@@ -2061,18 +2066,19 @@ export function jsonToInfix(json: any) {
       }
 
       // Base case: single condition
-      return `${expression.field} ${expression.operator} ${typeof expression.value === 'string'
-        ? [
-          REV_TYPE_ENUM['DATETIME'],
-          REV_TYPE_ENUM['DATE'],
-          REV_TYPE_ENUM['TIME'],
-        ].includes(expression.fType)
-          ? convertToEpoch(expression.value, expression)
-          : `'${expression.value}'`
-        : Array.isArray(expression.value)
-          ? `[${expression.value.map((v: any) => `'${v}'`).join(', ')}]`
-          : expression.value
-        }`;
+      return `${expression.field} ${expression.operator} ${
+        typeof expression.value === 'string'
+          ? [
+              REV_TYPE_ENUM['DATETIME'],
+              REV_TYPE_ENUM['DATE'],
+              REV_TYPE_ENUM['TIME'],
+            ].includes(expression.fType)
+            ? convertToEpoch(expression.value, expression)
+            : `'${expression.value}'`
+          : Array.isArray(expression.value)
+            ? `[${expression.value.map((v: any) => `'${v}'`).join(', ')}]`
+            : expression.value
+      }`;
     } else if (expression.operator) {
       // Recursive case: handle nested expressions
       const subExpressions = expression.expression.map(buildInfix);
@@ -2198,8 +2204,9 @@ export function showAPIStatus(data: any, result: string, api?: string): any {
       } else if (api == 'mail') {
         msg.data.message = `${successCount} out of ${dataLength} emails sent successfully`;
       } else {
-        msg.data.message = `${successCount} out of ${dataLength} ${api + 'd'
-          } successfully`;
+        msg.data.message = `${successCount} out of ${dataLength} ${
+          api + 'd'
+        } successfully`;
       }
     } else {
       msg.data['isSuccess'] = true;
@@ -2707,7 +2714,7 @@ export function getDependentFieldDataByFieldView(
   let result: any = {};
   let policy: any = {};
 
-  let navbarPolicyD = commonService.getNavbarPolicy();
+  // let navbarPolicyD = commonService.getNavbarPolicy();
 
   let gridsterPolicy = commonService.getGridsterPolicy();
   let genericPolicy = commonService.getGenericGridsterPolicy();
@@ -2727,20 +2734,20 @@ export function getDependentFieldDataByFieldView(
   }
 
   //for navbar policy
-  if (navbarPolicyD) {
-    if (navbarPolicyD['header'])
-      traverseFields(
-        navbarPolicyD['header'] as { [_id: string]: FieldInterface },
-      );
-    if (navbarPolicyD['body'])
-      traverseFields(
-        navbarPolicyD['body'] as { [_id: string]: FieldInterface },
-      );
-    if (navbarPolicyD['footer'])
-      traverseFields(
-        navbarPolicyD['footer'] as { [_id: string]: FieldInterface },
-      );
-  }
+  // if (navbarPolicyD) {
+  //   if (navbarPolicyD['header'])
+  //     traverseFields(
+  //       navbarPolicyD['header'] as { [_id: string]: FieldInterface },
+  //     );
+  //   if (navbarPolicyD['body'])
+  //     traverseFields(
+  //       navbarPolicyD['body'] as { [_id: string]: FieldInterface },
+  //     );
+  //   if (navbarPolicyD['footer'])
+  //     traverseFields(
+  //       navbarPolicyD['footer'] as { [_id: string]: FieldInterface },
+  //     );
+  // }
 
   if (genericPolicy) {
     if (genericPolicy['header'])
@@ -3006,11 +3013,10 @@ export function fixLayoutWithScreenSize(
     // Fetch rowConfig based on valRepresentation
     const rowConfig =
       rowsBasedOnValRepresentation[
-      element[screenSize]?.valRepresentation || element.valRepresentation
+        element[screenSize]?.valRepresentation || element.valRepresentation
       ];
     if (element.key == 'datatabletesting') {
       console.log('TABLE CARD LAYOUT ', element);
-
     }
     // If `useChilds` is true, calculate rows based on children
     if (rowConfig?.useChilds && element.childs) {
@@ -3033,24 +3039,22 @@ export function fixLayoutWithScreenSize(
       }
 
       totalRows = childRows; // Set parent's totalRows to the sum of its children's rows
-    }
-    else if (
-      rowConfig?.useViewMapLimit && commonService
-    ) {
+    } else if (rowConfig?.useViewMapLimit && commonService) {
       console.log('TABLE CARD LAYOUT ', element);
-      const otherViewMaps = commonService.getOtherViewMaps()
+      const otherViewMaps = commonService.getOtherViewMaps();
       // for(let view)
-      const specificViewMap = otherViewMaps[element._id]
-      const dataLimit =Math.ceil( ((specificViewMap.lmt||15) *1.25 )+ 1.25 +2+1) 
+      const specificViewMap = otherViewMaps[element._id];
+      const dataLimit = Math.ceil(
+        (specificViewMap.lmt || 15) * 1.25 + 1.25 + 2 + 1,
+      );
       // * 1.5 because each row of table(24px) is 1.5 times of container(16px)
-      // +2 because table card header occupies 32 px which is 2 rows for container  
+      // +2 because table card header occupies 32 px which is 2 rows for container
 
-      console.log('TABLE CARD LAYOUT',specificViewMap.lmt, dataLimit);
+      console.log('TABLE CARD LAYOUT', specificViewMap.lmt, dataLimit);
       element[screenSize].layout.rows = dataLimit;
       changedElements.push(element);
-      totalRows += dataLimit
-    }
-    else {
+      totalRows += dataLimit;
+    } else {
       // Adjust rows based on valRepresentation or valueOptions if `useChilds` is false
       let newRowValue = element[screenSize]?.layout.rows;
 
@@ -3168,15 +3172,13 @@ export function fixLayoutWithScreenSize(
 
     const rowConfig =
       rowsBasedOnValRepresentation[
-      element[screenSize]?.valRepresentation || element.valRepresentation
+        element[screenSize]?.valRepresentation || element.valRepresentation
       ];
     if (element && element.layout && !rowConfig.ignoreElement) {
       layoutData[elementKey].childs = sortChildsBasedOnY(
         layoutData[elementKey],
         screenSize,
       );
-
-
 
       const childRows = processElement(layoutData[elementKey]); // Process each parent element
 
@@ -3189,7 +3191,6 @@ export function fixLayoutWithScreenSize(
         console.log('TABLE CARD LAYOUT ', element);
         totalRows = element.layout.rows;
         changedElements.push(element);
-
       }
       // Update parent's rows based on children or valRepresentation
       if (element.layout.rows != totalRows) {
@@ -3694,9 +3695,9 @@ export function fieldValidationAccordingToValueType(
         }
         if (
           policyItem[1240].valRepresentation ==
-          REV_VAL_REPRESENTATION['DATE_PICKER'] ||
+            REV_VAL_REPRESENTATION['DATE_PICKER'] ||
           policyItem[1240].valRepresentation ==
-          REV_VAL_REPRESENTATION['DATE_TIME_PICKER']
+            REV_VAL_REPRESENTATION['DATE_TIME_PICKER']
         ) {
           inputValue = utcToEpoch(inputValue);
         }
@@ -3952,7 +3953,7 @@ export function applyAffectedv2(
   const aff = data.field;
   const commonservice = new CommonService();
 
-  const navbarPolicy = commonService?.getNavbarPolicy();
+  // const navbarPolicy = commonService?.getNavbarPolicy();
 
   const genericPolicy = commonService?.getGenericGridsterPolicy();
   const gridsterPolicy = commonService?.getGridsterPolicy();
@@ -3979,13 +3980,13 @@ export function applyAffectedv2(
           fieldDef = findFieldByKeyInPolicy(aff, gridsterPolicy['header']);
         }
 
-        if (
-          fieldDef == undefined &&
-          navbarPolicy != undefined &&
-          navbarPolicy['header'] != undefined
-        ) {
-          fieldDef = findFieldByKeyInPolicy(aff, navbarPolicy['header']);
-        }
+        // if (
+        //   fieldDef == undefined &&
+        //   navbarPolicy != undefined &&
+        //   navbarPolicy['header'] != undefined
+        // ) {
+        //   fieldDef = findFieldByKeyInPolicy(aff, navbarPolicy['header']);
+        // }
       }
       if (!fieldDef && aff.ref_id.indexOf('body') != -1) {
         if (
@@ -4002,13 +4003,13 @@ export function applyAffectedv2(
         ) {
           fieldDef = findFieldByKeyInPolicy(aff, gridsterPolicy['body']);
         }
-        if (
-          fieldDef == undefined &&
-          navbarPolicy != undefined &&
-          navbarPolicy['body'] != undefined
-        ) {
-          fieldDef = findFieldByKeyInPolicy(aff, navbarPolicy['body']);
-        }
+        // if (
+        //   fieldDef == undefined &&
+        //   navbarPolicy != undefined &&
+        //   navbarPolicy['body'] != undefined
+        // ) {
+        //   fieldDef = findFieldByKeyInPolicy(aff, navbarPolicy['body']);
+        // }
       }
       if (!fieldDef && aff.ref_id.indexOf('footer') != -1) {
         // if (
@@ -4025,13 +4026,13 @@ export function applyAffectedv2(
         // ) {
         //   fieldDef = findFieldByKeyInPolicy(aff, gridsterPolicy['footer']);
         // }
-        if (
-          fieldDef == undefined &&
-          navbarPolicy != undefined &&
-          navbarPolicy['footer'] != undefined
-        ) {
-          fieldDef = findFieldByKeyInPolicy(aff, navbarPolicy['footer']);
-        }
+        // if (
+        //   fieldDef == undefined &&
+        //   navbarPolicy != undefined &&
+        //   navbarPolicy['footer'] != undefined
+        // ) {
+        //   fieldDef = findFieldByKeyInPolicy(aff, navbarPolicy['footer']);
+        // }
       }
 
       if (checkPolicy) {
@@ -4056,12 +4057,16 @@ export function applyAffectedv2(
                 checkPolicy,
               );
             const userCredentials = commonservice?.getUserCredentials();
-            const developerMode = commonService?.getDeveloperMode()
-            console.log('Logging the visibility data', dependentFieldData,developerMode);
+            const developerMode = commonService?.getDeveloperMode();
+            console.log(
+              'Logging the visibility data',
+              dependentFieldData,
+              developerMode,
+            );
             if (dependentFieldData) {
               dependentFieldData = {
                 ...dependentFieldData,
-                developer:developerMode,
+                developer: developerMode,
                 userCredentials: userCredentials,
               };
             }
@@ -4088,18 +4093,28 @@ export function applyAffectedv2(
             ) {
               const unflattenExprR = unflattenExprReturn(exprReturn);
               const updatedField = updateJSON(fieldDef, unflattenExprR);
-              fieldDef = structuredClone(insertFieldViewsIntoScreenSize(updatedField));
-              console.log('fieldDef supdate', structuredClone(fieldDef),unflattenExprR,resize);
-              if ((resize && reCalculate)  ) { //fieldDef.dbConfig.source == 'navbars'
-              //   resize = fieldDef.dbConfig.source == 'navbars'? true:false
-              // console.log('fieldDef supdate yess', structuredClone(fieldDef),unflattenExprR,resize);
+              fieldDef = structuredClone(
+                insertFieldViewsIntoScreenSize(updatedField),
+              );
+              console.log(
+                'fieldDef supdate',
+                structuredClone(fieldDef),
+                unflattenExprR,
+                resize,
+              );
+              if (resize && reCalculate) {
+                //fieldDef.dbConfig.source == 'navbars'
+                //   resize = fieldDef.dbConfig.source == 'navbars'? true:false
+                // console.log('fieldDef supdate yess', structuredClone(fieldDef),unflattenExprR,resize);
 
                 commonService?.setReCalculateContainer(resize);
-
-                
-                
               }
-              console.log('fieldDef supdatere', structuredClone(fieldDef),unflattenExprR,resize);
+              console.log(
+                'fieldDef supdatere',
+                structuredClone(fieldDef),
+                unflattenExprR,
+                resize,
+              );
 
               commonService?.setReCalculateNavbar(true);
             }

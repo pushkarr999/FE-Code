@@ -1,0 +1,144 @@
+<!-- labelWithIcon: visibility == 0,
+label: visibility != 0, -->
+<div class="readableDateTimeContainer" [customStyle]="item">
+  <div
+    class="labelAndIcon"
+    [ngStyle]="{ cursor: isMagicModeEnabled ? 'pointer' : '' }"
+    [ngClass]="{
+      savedlabelIcon: item.key === 'saved',
+      chipsWidthTo0:
+        item.key === 'filterChipsContainer' ||
+        item.key === 'groupByChipsContainer',
+    }"
+    *ngIf="
+      (item &&
+        ((item[1240] &&
+          item[1240].visibility !== undefined &&
+          item[1240].visibility == VISIBILITY_ENUM['LABEL']) ||
+          (item.visibility !== undefined &&
+            item.visibility == VISIBILITY_ENUM['LABEL']))) ||
+      (item &&
+        ((item[1240] &&
+          item[1240].visibility !== undefined &&
+          item[1240].visibility ==
+            VISIBILITY_ENUM['LABEL_WITH_COLON_AND_VALUE']) ||
+          (item.visibility !== undefined &&
+            item.visibility == VISIBILITY_ENUM['LABEL_WITH_COLON_AND_VALUE'])))
+    "
+  >
+    <label
+      class="label"
+      [ngStyle]="{ cursor: isMagicModeEnabled ? 'pointer !important' : '' }"
+      [ngClass]="{
+        label: visibility != 0,
+        'disabled-label': !item.canEdit && item.fType && item.fType == 0,
+
+        savelabel: visibility === 0 && item.key === 'saved',
+        chipsLabel:
+          item.key === 'filterChipsContainer' ||
+          item.key === 'groupByChipsContainer',
+      }"
+      [ngStyle]="{ overflow: item.skipValidation ? 'visible' : 'hidden' }"
+      *ngIf="
+        item &&
+        ((item[1240] &&
+          item[1240].visibility !== undefined &&
+          item[1240].visibility !== VISIBILITY_ENUM['VALUE']) ||
+          (item.visibility !== undefined &&
+            item.visibility !== VISIBILITY_ENUM['VALUE']))
+      "
+      #labelContents
+      [customToolTip]="tooltipText != undefined ? tooltipText : ''"
+      >{{ item.name }}
+      <!-- [customToolTip]="
+      showToolTip &&
+      item.name &&
+      (item.name.length > 25 ||
+        (item.key === 'saved' && item.name.length > 20))
+        ? item.name
+        : ''
+    " -->
+    </label>
+    <span
+      *ngIf="
+        item.name &&
+        item.name.length > 0 &&
+        item &&
+        ((item[1240] &&
+          item[1240].visibility !== undefined &&
+          item[1240].visibility ==
+            VISIBILITY_ENUM['LABEL_WITH_COLON_AND_VALUE']) ||
+          (item.visibility !== undefined &&
+            item.visibility == VISIBILITY_ENUM['LABEL_WITH_COLON_AND_VALUE']))
+      "
+      style="
+        font-size: 12px;
+        display: flex;
+        align-items: center;
+        padding-right: 4px;
+        font-family: inherit;
+        color: inherit;
+        cursor: default;
+        font-size: inherit;
+      "
+    >
+      :
+    </span>
+    <mat-icon
+      *ngIf="
+        item &&
+        item.name &&
+        item.name.length > 0 &&
+        item.help &&
+        item &&
+        ((item[1240] &&
+          item[1240].visibility !== undefined &&
+          item[1240].visibility ==
+            VISIBILITY_ENUM['LABEL_WITH_COLON_AND_VALUE']) ||
+          item[1240].visibility == VISIBILITY_ENUM['LABEL'] ||
+          (item.visibility !== undefined &&
+            item.visibility == VISIBILITY_ENUM['LABEL_WITH_COLON_AND_VALUE']) ||
+          item.visibility == VISIBILITY_ENUM['LABEL'])
+      "
+      [svgIcon]="'tooltip'"
+      style="height: 18px; width: 12px; align-items: center; display: flex"
+      [customToolTip]="item.help"
+    ></mat-icon>
+  </div>
+  <label
+    #labelContents
+    class="label"
+    *ngIf="
+      item &&
+      ((item[1240] &&
+        item[1240].visibility !== undefined &&
+        item[1240].visibility != VISIBILITY_ENUM['LABEL']) ||
+        (item.visibility !== undefined &&
+          item.visibility != VISIBILITY_ENUM['LABEL']))
+    "
+    [customToolTip]="headerTooltipText != undefined ? headerTooltipText : ''"
+    [ngClass]="{
+      labelWithIcon: visibility == 0,
+      labelValue: visibility != 0,
+      'disabled-label': !item.canEdit && item.fType && item.fType == 0,
+    }"
+  >
+    {{ item.fValue }}
+  </label>
+  <!-- [customToolTip]="
+  showToolTip && item.name && item.name.length > 25
+    ? item.name
+    : item.fValue && item.fValue.length > 25
+      ? item.fValue
+      : ''
+" -->
+  <span class="copyContainer">
+    <mat-icon
+      (click)="copyClicked(item.name)"
+      *ngIf="item.canBeCopied"
+      class="copyIcon buttonState"
+      [cdkCopyToClipboard]="item.fValue"
+      [svgIcon]="'copy'"
+    ></mat-icon>
+  </span>
+</div>

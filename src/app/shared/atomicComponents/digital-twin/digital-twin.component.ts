@@ -16,7 +16,7 @@ export class DigitalTwinComponent implements AfterViewInit {
   grid!: GridStack;
   rowOptions!: GridStackOptions;
   @Input() element: any = {};
-  @Input() isMagicModal = false
+  @Input() isMagicModal = false;
   ngAfterViewInit() {
     this.initializeGridStack();
   }
@@ -27,7 +27,9 @@ export class DigitalTwinComponent implements AfterViewInit {
   private initializeGridStack(): void {
     console.log('initializeGridStack in canvas ');
     // if (this.element.key !== undefined) {
-    let gridELement = document.getElementById(this.element._id + (this.isMagicModal ? 'fullScreen': ''));
+    let gridELement = document.getElementById(
+      this.element._id + (this.isMagicModal ? 'fullScreen' : ''),
+    );
 
     if (gridELement) {
       if (this.grid) {

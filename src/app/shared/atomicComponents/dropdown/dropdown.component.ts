@@ -373,13 +373,14 @@ export class DropdownComponent
           if (this.element.fType == 8) {
             this.valueOptions.forEach((input: any) => {
               let obj = {
-                [this.keyToMap]: this.keyToMap === '_id' ? input._id : input.key,
+                [this.keyToMap]:
+                  this.keyToMap === '_id' ? input._id : input.key,
                 label: input.name,
               };
-              if(this.keyToMap === '_id'){
-                obj['key'] = input.key
-              }else{
-                obj['_id'] = input._id
+              if (this.keyToMap === '_id') {
+                obj['key'] = input.key;
+              } else {
+                obj['_id'] = input._id;
               }
               valOptions.push(obj);
             });
@@ -389,13 +390,16 @@ export class DropdownComponent
           if (this.element.fType == 7) {
             if (this.valueOptions._id && this.valueOptions.name) {
               let obj = {
-                [this.keyToMap]: this.keyToMap === '_id' ? this.valueOptions._id : this.valueOptions.key,
+                [this.keyToMap]:
+                  this.keyToMap === '_id'
+                    ? this.valueOptions._id
+                    : this.valueOptions.key,
                 label: this.valueOptions.name,
               };
-              if(this.keyToMap === '_id'){
-                obj['key'] = this.valueOptions.key
-              }else{
-                obj['_id'] = this.valueOptions._id
+              if (this.keyToMap === '_id') {
+                obj['key'] = this.valueOptions.key;
+              } else {
+                obj['_id'] = this.valueOptions._id;
               }
               this.element.valueOptions = [JSON.parse(JSON.stringify(obj))];
             }

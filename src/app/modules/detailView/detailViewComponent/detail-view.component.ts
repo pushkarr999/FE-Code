@@ -614,7 +614,7 @@ export class DetailViewComponent implements OnInit, OnDestroy {
                 rowsBasedOnValRepresentation,
                 '1240',
                 isMagicEnabled,
-                this.commonService
+                this.commonService,
               );
               const maxHeight = Math.max(
                 output.maxHeight[0],
@@ -668,7 +668,8 @@ export class DetailViewComponent implements OnInit, OnDestroy {
                 containerObject['1240'].childs,
                 rowsBasedOnValRepresentation,
                 '1240',
-                isMagicEnabled,this.commonService
+                isMagicEnabled,
+                this.commonService,
               );
               const maxHeight = Math.max(
                 output.maxHeight[0],
@@ -728,7 +729,8 @@ export class DetailViewComponent implements OnInit, OnDestroy {
                 containerObject['1240'].childs,
                 rowsBasedOnValRepresentation,
                 '1240',
-                isMagicEnabled,this.commonService
+                isMagicEnabled,
+                this.commonService,
               );
               const maxHeight = Math.max(
                 output.maxHeight[0],
@@ -781,7 +783,8 @@ export class DetailViewComponent implements OnInit, OnDestroy {
                 containerObject['1240'].childs,
                 rowsBasedOnValRepresentation,
                 '1240',
-                isMagicEnabled,this.commonService
+                isMagicEnabled,
+                this.commonService,
               );
               const maxHeight = Math.max(
                 output.maxHeight[0],
@@ -845,7 +848,8 @@ export class DetailViewComponent implements OnInit, OnDestroy {
                 containerObject['1240'].childs,
                 rowsBasedOnValRepresentation,
                 '1240',
-                isMagicEnabled,this.commonService
+                isMagicEnabled,
+                this.commonService,
               );
               const maxHeight = Math.max(
                 output.maxHeight[0],
@@ -899,7 +903,8 @@ export class DetailViewComponent implements OnInit, OnDestroy {
                 containerObject['1240'].childs,
                 rowsBasedOnValRepresentation,
                 '1240',
-                isMagicEnabled,this.commonService
+                isMagicEnabled,
+                this.commonService,
               );
               const maxHeight = Math.max(
                 output.maxHeight[0],
@@ -932,7 +937,8 @@ export class DetailViewComponent implements OnInit, OnDestroy {
                 containerObject['1240'].childs,
                 rowsBasedOnValRepresentation,
                 '1240',
-                isMagicEnabled,this.commonService
+                isMagicEnabled,
+                this.commonService,
               );
               const maxHeight = Math.max(
                 output.maxHeight[0],
@@ -967,7 +973,8 @@ export class DetailViewComponent implements OnInit, OnDestroy {
                 containerObject['1240'].childs,
                 rowsBasedOnValRepresentation,
                 '1240',
-                isMagicEnabled,this.commonService
+                isMagicEnabled,
+                this.commonService,
               );
               const maxHeight = Math.max(
                 output.maxHeight[0],
@@ -1070,7 +1077,8 @@ export class DetailViewComponent implements OnInit, OnDestroy {
                 containerObject['1240'].childs,
                 rowsBasedOnValRepresentation,
                 '1240',
-                isMagicEnabled,this.commonService
+                isMagicEnabled,
+                this.commonService,
               );
               const maxHeight = Math.max(
                 output.maxHeight[0],
@@ -1124,7 +1132,8 @@ export class DetailViewComponent implements OnInit, OnDestroy {
                 containerObject['1240'].childs,
                 rowsBasedOnValRepresentation,
                 '1240',
-                isMagicEnabled,this.commonService
+                isMagicEnabled,
+                this.commonService,
               );
               const maxHeight = Math.max(
                 output.maxHeight[0],
@@ -1157,7 +1166,8 @@ export class DetailViewComponent implements OnInit, OnDestroy {
                 containerObject['1240'].childs,
                 rowsBasedOnValRepresentation,
                 '1240',
-                isMagicEnabled,this.commonService
+                isMagicEnabled,
+                this.commonService,
               );
               const maxHeight = Math.max(
                 output.maxHeight[0],
@@ -1209,7 +1219,8 @@ export class DetailViewComponent implements OnInit, OnDestroy {
                 containerObject['1240'].childs,
                 rowsBasedOnValRepresentation,
                 '1240',
-                isMagicEnabled,this.commonService
+                isMagicEnabled,
+                this.commonService,
               );
               const maxHeight = Math.max(
                 output.maxHeight[0],
@@ -1284,7 +1295,8 @@ export class DetailViewComponent implements OnInit, OnDestroy {
                 containerObject['1240'].childs,
                 rowsBasedOnValRepresentation,
                 '1240',
-                isMagicEnabled,this.commonService
+                isMagicEnabled,
+                this.commonService,
               );
               const maxHeight = Math.max(
                 output.maxHeight[0],
@@ -1337,7 +1349,8 @@ export class DetailViewComponent implements OnInit, OnDestroy {
                 containerObject['1240'].childs,
                 rowsBasedOnValRepresentation,
                 '1240',
-                isMagicEnabled,this.commonService
+                isMagicEnabled,
+                this.commonService,
               );
               const maxHeight = Math.max(
                 output.maxHeight[0],
@@ -1370,7 +1383,8 @@ export class DetailViewComponent implements OnInit, OnDestroy {
                 containerObject['1240'].childs,
                 rowsBasedOnValRepresentation,
                 '1240',
-                isMagicEnabled,this.commonService
+                isMagicEnabled,
+                this.commonService,
               );
               const maxHeight = Math.max(
                 output.maxHeight[0],
@@ -1421,7 +1435,8 @@ export class DetailViewComponent implements OnInit, OnDestroy {
                 containerObject['1240'].childs,
                 rowsBasedOnValRepresentation,
                 '1240',
-                isMagicEnabled,this.commonService
+                isMagicEnabled,
+                this.commonService,
               );
               const maxHeight = Math.max(
                 output.maxHeight[0],
@@ -2646,7 +2661,8 @@ export class DetailViewComponent implements OnInit, OnDestroy {
         containerObject['1240'].childs,
         rowsBasedOnValRepresentation,
         '1240',
-        isMagicEnabled,this.commonService
+        isMagicEnabled,
+        this.commonService,
       );
       const maxHeight = Math.max(output.maxHeight[0], output.maxHeight[1]);
       containerObject['1240'].layout.rows = Math.ceil(maxHeight * 1.5) + 5;
@@ -2762,7 +2778,8 @@ export class DetailViewComponent implements OnInit, OnDestroy {
         containerObject['1240'].childs,
         rowsBasedOnValRepresentation,
         '1240',
-        isMagicEnabled,this.commonService
+        isMagicEnabled,
+        this.commonService,
       );
       const maxHeight = Math.max(output.maxHeight[0], output.maxHeight[1]);
       containerObject['1240'].layout.rows = Math.ceil(maxHeight * 1.5) + 3;
@@ -3612,7 +3629,8 @@ export class DetailViewComponent implements OnInit, OnDestroy {
                 containerObject['1240'].childs,
                 rowsBasedOnValRepresentation,
                 '1240',
-                isMagicEnabled,this.commonService
+                isMagicEnabled,
+                this.commonService,
               );
               const maxHeight = Math.max(
                 output.maxHeight[0],
@@ -3661,7 +3679,8 @@ export class DetailViewComponent implements OnInit, OnDestroy {
                 containerObject['1240'].childs,
                 rowsBasedOnValRepresentation,
                 '1240',
-                isMagicEnabled,this.commonService
+                isMagicEnabled,
+                this.commonService,
               );
               const maxHeight = Math.max(
                 output.maxHeight[0],

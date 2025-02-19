@@ -237,7 +237,7 @@ export class TableComponent implements OnChanges, AfterViewInit {
     let element = document.getElementById(
       this.element._id + this.gridKey + 'table',
     );
-    console.log('$TABLE HEIGHt ',element,element?.clientHeight);
+    console.log('$TABLE HEIGHt ', element, element?.clientHeight);
 
     let emptySpace = document.getElementById('emptyTableSpace');
 
@@ -271,8 +271,12 @@ export class TableComponent implements OnChanges, AfterViewInit {
         this.grid.destroy(false); // Destroy the existing GridStack instance to reinitialize
       }
       // console.log('Initialising gridstack', this.dataSource.data.length);
+
       let height = this.dataSource.data.length * 32 + 32;
 
+      if(this.isInsideTableCard){
+        height += 32;
+      }
       //Minus 6 because the vertical scroll is of that width
       let width = element.offsetWidth - 6;
 
@@ -388,7 +392,7 @@ export class TableComponent implements OnChanges, AfterViewInit {
             handles: 'e',
           },
         };
-        console.log("Gridstack element ", element)
+        console.log('Gridstack element ', element);
         this.grid = GridStack.init(this.rowOptions, element);
         if (!this.magicModeEnabled) {
           if (visibleColKeys.length > 0) {
@@ -2619,8 +2623,12 @@ export class TableComponent implements OnChanges, AfterViewInit {
           );
           fieldViews = unflattenObject(fieldViews);
 
-          console.log("checking fieldviewId",fieldViewId,fieldViews,field_id);
-
+          console.log(
+            'checking fieldviewId',
+            fieldViewId,
+            fieldViews,
+            field_id,
+          );
 
           fieldViews['1240'].layout.cols += emptyColumnsInTableAfterDelete;
 
@@ -2722,7 +2730,12 @@ export class TableComponent implements OnChanges, AfterViewInit {
             );
             fieldViews = unflattenObject(fieldViews);
 
-            console.log('fieldviewId check',fieldViews,fieldview_id,fieldViewId)
+            console.log(
+              'fieldviewId check',
+              fieldViews,
+              fieldview_id,
+              fieldViewId,
+            );
 
             if (fieldViews['1240'].layout !== undefined) {
               fieldViews['1240'].layout.x =
@@ -2736,7 +2749,11 @@ export class TableComponent implements OnChanges, AfterViewInit {
               fieldViews['1240'].layout.cols += emptyColumnsInTableAfterDelete;
             }
 
-            if (this.columns[field_id].fieldviews_id != undefined && fieldview_id != fieldViewId) { //dont update deleted fieldview
+            if (
+              this.columns[field_id].fieldviews_id != undefined &&
+              fieldview_id != fieldViewId
+            ) {
+              //dont update deleted fieldview
               changedData.push({
                 view: { ...fieldViews },
                 _id: this.columns[field_id].fieldviews_id,
@@ -2802,11 +2819,10 @@ export class TableComponent implements OnChanges, AfterViewInit {
             );
           },
         );
-      }
-      else{
+      } else {
         //if no change and api not called, set loader to false
         this.commonService.setMagicModeLoaderListener(false);
-                this.commonService.setUpdateDataInPolicyListener({
+        this.commonService.setUpdateDataInPolicyListener({
           type: 'delete',
           data: {
             viewMap: viewMap,
