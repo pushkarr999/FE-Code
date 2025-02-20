@@ -129,6 +129,7 @@ export class UiBuilderComponent {
   subscription!: Subscription;
   changeTabHeightSubscription!: Subscription;
   activatedRouteSubscription!: Subscription;
+  tabChangeSubscription!: Subscription;
   numberOfCols: number = 60;
   uiFieldDragStop: boolean = false;
   uiFieldResizeStop: boolean = false;
@@ -226,13 +227,12 @@ export class UiBuilderComponent {
         }
       }
     );
-    // tabChangeSubscription=
-    this.commonService
+    this.tabChangeSubscription = this.commonService
       .getTabChangeSubscription()
       .pipe(
-        filter((element: any) => element === this.gridKey) // Filter based on the instance ID
+        filter((element: string) => element === this.gridKey) // Filter based on the instance ID
       )
-      .subscribe((element) => {
+      .subscribe((element: string) => {
         // this.initializeGridStack();
         let gridElement = document.getElementById(
           this.element && this.element.key
@@ -2769,6 +2769,9 @@ export class UiBuilderComponent {
     if (this.subscription) this.subscription.unsubscribe();
     if (this.grid) {
       this.grid.destroy(true);
+    }
+    if (this.tabChangeSubscription) {
+      this.tabChangeSubscription.unsubscribe();
     }
   }
 
