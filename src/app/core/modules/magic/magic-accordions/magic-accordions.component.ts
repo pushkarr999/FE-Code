@@ -59,7 +59,7 @@ export class MagicAccordionsComponent implements OnInit, OnChanges {
     },
     {
       key: 6,
-      label: 'Check Box Single Select',
+      label: 'Check Box ',
       valRepresentation: 6,
       canEdit: true,
       visibleTypes: [0],
@@ -73,7 +73,7 @@ export class MagicAccordionsComponent implements OnInit, OnChanges {
     },
     {
       key: 9,
-      label: 'Clickable Chip',
+      label: 'Switchable Chip',
       valRepresentation: 9,
       canEdit: true,
       visibleTypes: [0],
@@ -115,7 +115,7 @@ export class MagicAccordionsComponent implements OnInit, OnChanges {
     },
     {
       key: 18,
-      label: 'Date and Time',
+      label: 'Date and Time Picker',
       valRepresentation: 18,
       canEdit: true,
       visibleTypes: [5],
@@ -150,7 +150,7 @@ export class MagicAccordionsComponent implements OnInit, OnChanges {
     },
     {
       key: 48,
-      label: 'Css Editor',
+      label: 'Style Editor',
       valRepresentation: 48,
       canEdit: true,
       visibleTypes: [3, 9],
@@ -178,14 +178,14 @@ export class MagicAccordionsComponent implements OnInit, OnChanges {
     },
     {
       key: 38,
-      label: 'Multi Checkbox',
+      label: 'Check Box',
       valRepresentation: 38,
       canEdit: true,
       visibleTypes: [8, 16],
     },
     {
       key: 39,
-      label: 'Multi Select Dropdown',
+      label: 'Dropdown',
       valRepresentation: 39,
       canEdit: true,
       visibleTypes: [8, 16],
@@ -348,7 +348,7 @@ export class MagicAccordionsComponent implements OnInit, OnChanges {
       },
       {
         key: 48,
-        label: 'Css Editor',
+        label: 'Style Editor',
         valRepresentation: 48,
         canEdit: true,
       },
@@ -538,13 +538,13 @@ export class MagicAccordionsComponent implements OnInit, OnChanges {
     valueOptions: [
       {
         key: 39,
-        label: 'Multi Select Dropdown',
+        label: 'Dropdown',
         valRepresentation: 39,
         canEdit: true,
       },
       {
         key: 38,
-        label: 'Checkbox',
+        label: 'Check Box',
         valRepresentation: 38,
         canEdit: true,
       },
@@ -560,13 +560,13 @@ export class MagicAccordionsComponent implements OnInit, OnChanges {
     valueOptions: [
       {
         key: 39,
-        label: 'Multi Select Dropdown',
+        label: 'Dropdown',
         valRepresentation: 39,
         canEdit: true,
       },
       {
         key: 38,
-        label: 'Checkbox',
+        label: 'Check Box',
         valRepresentation: 38,
         canEdit: true,
       },
@@ -581,13 +581,13 @@ export class MagicAccordionsComponent implements OnInit, OnChanges {
     valueOptions: [
       {
         key: 39,
-        label: 'Multi Select Dropdown',
+        label: 'Dropdown',
         valRepresentation: 39,
         canEdit: true,
       },
       {
         key: 38,
-        label: 'Checkbox',
+        label: 'Check Box',
         valRepresentation: 38,
         canEdit: true,
       },
@@ -602,13 +602,13 @@ export class MagicAccordionsComponent implements OnInit, OnChanges {
     valueOptions: [
       {
         key: 39,
-        label: 'Multi Select Dropdown',
+        label: 'Dropdown',
         valRepresentation: 39,
         canEdit: true,
       },
       {
         key: 38,
-        label: 'Checkbox',
+        label: 'Check Box',
         valRepresentation: 38,
         canEdit: true,
       },
@@ -623,13 +623,13 @@ export class MagicAccordionsComponent implements OnInit, OnChanges {
     valueOptions: [
       {
         key: 39,
-        label: 'Multi Select Dropdown',
+        label: 'Dropdown',
         valRepresentation: 39,
         canEdit: true,
       },
       {
         key: 38,
-        label: 'Checkbox',
+        label: 'Check Box',
         valRepresentation: 38,
         canEdit: true,
       },
@@ -830,7 +830,7 @@ export class MagicAccordionsComponent implements OnInit, OnChanges {
       },
       {
         key: 18,
-        label: 'Date and Time',
+        label: 'Date and Time Picker',
         valRepresentation: 18,
         canEdit: true,
       },
@@ -984,7 +984,7 @@ export class MagicAccordionsComponent implements OnInit, OnChanges {
     valueOptions: [
       {
         key: 6,
-        label: 'Check Box Single Select',
+        label: 'Check Box',
         valRepresentation: 6,
         canEdit: true,
       },
@@ -1008,7 +1008,7 @@ export class MagicAccordionsComponent implements OnInit, OnChanges {
       },
       {
         key: 9,
-        label: 'Clickable Chip',
+        label: 'Switchable Chip',
         valRepresentation: 9,
         canEdit: true,
       },
@@ -1024,7 +1024,7 @@ export class MagicAccordionsComponent implements OnInit, OnChanges {
     valueOptions: [
       {
         key: 6,
-        label: 'Check Box Single Select',
+        label: 'Check Box',
         valRepresentation: 6,
         canEdit: true,
       },
@@ -1048,7 +1048,7 @@ export class MagicAccordionsComponent implements OnInit, OnChanges {
       },
       {
         key: 9,
-        label: 'Clickable Chip',
+        label: 'Switchable Chip',
         valRepresentation: 9,
         canEdit: true,
       },
@@ -1063,7 +1063,7 @@ export class MagicAccordionsComponent implements OnInit, OnChanges {
     valueOptions: [
       {
         key: 6,
-        label: 'Check Box Single Select',
+        label: 'Check Box',
         valRepresentation: 6,
         canEdit: true,
       },
@@ -1087,7 +1087,7 @@ export class MagicAccordionsComponent implements OnInit, OnChanges {
       },
       {
         key: 9,
-        label: 'Clickable Chip',
+        label: 'Switchable Chip',
         valRepresentation: 9,
         canEdit: true,
       },
@@ -1102,7 +1102,7 @@ export class MagicAccordionsComponent implements OnInit, OnChanges {
     valueOptions: [
       {
         key: 6,
-        label: 'Check Box Single Select',
+        label: 'Check Box',
         valRepresentation: 6,
         canEdit: true,
       },
@@ -1126,7 +1126,7 @@ export class MagicAccordionsComponent implements OnInit, OnChanges {
       },
       {
         key: 9,
-        label: 'Clickable Chip',
+        label: 'Switchable Chip',
         valRepresentation: 9,
         canEdit: true,
       },
@@ -1141,7 +1141,7 @@ export class MagicAccordionsComponent implements OnInit, OnChanges {
     valueOptions: [
       {
         key: 6,
-        label: 'Check Box Single Select',
+        label: 'Check Box',
         valRepresentation: 6,
         canEdit: true,
       },
@@ -1165,7 +1165,7 @@ export class MagicAccordionsComponent implements OnInit, OnChanges {
       },
       {
         key: 9,
-        label: 'Clickable Chip',
+        label: 'Switchable Chip',
         valRepresentation: 9,
         canEdit: true,
       },
@@ -1181,7 +1181,7 @@ export class MagicAccordionsComponent implements OnInit, OnChanges {
     valueOptions: [
       {
         key: 18,
-        label: 'Date and Time',
+        label: 'Date and Time Picker',
         valRepresentation: 18,
         canEdit: true,
       },
@@ -1203,16 +1203,15 @@ export class MagicAccordionsComponent implements OnInit, OnChanges {
     valueOptions: [
       {
         key: 18,
-        label: 'Date and Time',
+        label: 'Date and Time Picker',
         valRepresentation: 18,
         canEdit: true,
       },
-      // {
-      //   key: 0,
-      //   label: 'Text',
-      //   valRepresentation: 0,
-      //   canEdit: true,
-      // },
+      {
+        key: 58,
+        label: 'Text(Date Time)',
+        canEdit: true,
+      },
     ],
     canEdit: true,
     disabled: false,
@@ -1224,7 +1223,7 @@ export class MagicAccordionsComponent implements OnInit, OnChanges {
     valueOptions: [
       {
         key: 18,
-        label: 'Date and Time',
+        label: 'Date and Time Picker',
         valRepresentation: 18,
         canEdit: true,
       },
@@ -1245,7 +1244,7 @@ export class MagicAccordionsComponent implements OnInit, OnChanges {
     valueOptions: [
       {
         key: 18,
-        label: 'Date and Time',
+        label: 'Date and Time Picker',
         valRepresentation: 18,
         canEdit: true,
       },
@@ -1266,7 +1265,7 @@ export class MagicAccordionsComponent implements OnInit, OnChanges {
     valueOptions: [
       {
         key: 18,
-        label: 'Date and Time',
+        label: 'Date and Time Picker',
         valRepresentation: 18,
         canEdit: true,
       },
@@ -1365,7 +1364,7 @@ export class MagicAccordionsComponent implements OnInit, OnChanges {
     valueOptions: [
       {
         key: 39,
-        label: 'Multi Select Dropdown',
+        label: 'Dropdown',
         valRepresentation: 39,
         canEdit: true,
       },
@@ -1381,7 +1380,7 @@ export class MagicAccordionsComponent implements OnInit, OnChanges {
     valueOptions: [
       {
         key: 39,
-        label: 'Multi Select Dropdown',
+        label: 'Dropdown',
         valRepresentation: 39,
         canEdit: true,
       },
@@ -1396,7 +1395,7 @@ export class MagicAccordionsComponent implements OnInit, OnChanges {
     valueOptions: [
       {
         key: 39,
-        label: 'Multi Select Dropdown',
+        label: 'Dropdown',
         valRepresentation: 39,
         canEdit: true,
       },
@@ -1411,7 +1410,7 @@ export class MagicAccordionsComponent implements OnInit, OnChanges {
     valueOptions: [
       {
         key: 39,
-        label: 'Multi Select Dropdown',
+        label: 'Dropdown',
         valRepresentation: 39,
         canEdit: true,
       },
@@ -1426,7 +1425,7 @@ export class MagicAccordionsComponent implements OnInit, OnChanges {
     valueOptions: [
       {
         key: 39,
-        label: 'Multi Select Dropdown',
+        label: 'Dropdown',
         valRepresentation: 39,
         canEdit: true,
       },
@@ -1464,7 +1463,7 @@ export class MagicAccordionsComponent implements OnInit, OnChanges {
       },
       {
         key: 0,
-        label: 'TEXT',
+        label: 'Text',
         valRepresentation: 0,
         canEdit: true,
       },
@@ -1546,7 +1545,7 @@ export class MagicAccordionsComponent implements OnInit, OnChanges {
       },
       {
         key: 18,
-        label: 'Datetime picker',
+        label: 'Date and Time Picker',
         canEdit: true,
       },
       {
@@ -1591,7 +1590,7 @@ export class MagicAccordionsComponent implements OnInit, OnChanges {
       },
       {
         key: 18,
-        label: 'Datetime picker',
+        label: 'Date and Time Picker',
         canEdit: true,
       },
       {
@@ -1635,7 +1634,7 @@ export class MagicAccordionsComponent implements OnInit, OnChanges {
       },
       {
         key: 18,
-        label: 'Datetime picker',
+        label: 'Date and Time Picker',
         canEdit: true,
       },
       {
@@ -1679,7 +1678,7 @@ export class MagicAccordionsComponent implements OnInit, OnChanges {
       },
       {
         key: 18,
-        label: 'Datetime picker',
+        label: 'Date and Time Picker',
         canEdit: true,
       },
       {
@@ -1723,7 +1722,7 @@ export class MagicAccordionsComponent implements OnInit, OnChanges {
       },
       {
         key: 18,
-        label: 'Datetime picker',
+        label: 'Date and Time Picker',
         canEdit: true,
       },
       {
@@ -1769,7 +1768,12 @@ export class MagicAccordionsComponent implements OnInit, OnChanges {
     valueOptions: [
       {
         key: 16,
-        label: 'Date picker',
+        label: 'Date Picker',
+        canEdit: true,
+      },
+      {
+        key: 58,
+        label: 'Text(Date Time)',
         canEdit: true,
       },
     ],
@@ -1785,7 +1789,12 @@ export class MagicAccordionsComponent implements OnInit, OnChanges {
     valueOptions: [
       {
         key: 17,
-        label: 'Time picker',
+        label: 'Time Picker',
+        canEdit: true,
+      },
+      {
+        key: 58,
+        label: 'Text(Date Time)',
         canEdit: true,
       },
     ],
@@ -1799,6 +1808,52 @@ export class MagicAccordionsComponent implements OnInit, OnChanges {
     key: '1440.defaultView',
     valueOptions: [],
     placeholder: 'Choose a default view ',
+    canEdit: true,
+    disabled: false,
+  };
+  unixFormat: any = {
+    name: 'Format',
+    key: '1240.unixFormat',
+    valueOptions: [
+      { key: 'MM/DD/YYYY', label: '2/19/2025' },
+      { key: 'MM/DD/YYYY', label: '02/19/2025' },
+      { key: 'DD-MMM-YYYY', label: '19-Feb-2025' },
+      { key: 'DDD, DD MMM, YYYY', label: 'Wed, 19 Feb, 2025' },
+      { key: 'DDDD, DD MMMM , YYYY', label: 'Wednesday, 19 February, 2025' },
+      { key: 'YYYY-MM-DD', label: '2025-02-19' },
+      { key: 'DD/MM/YYYY', label: '19/02/2025' },
+      { key: 'MM-DD-YYYY', label: '02-19-2025' },
+      { key: 'hh:mm ', label: '02:30 PM' },
+      { key: 'hh:mm:SS A', label: '02:30:45 PM' },
+      { key: 'HH:mm', label: '14:30' },
+      { key: 'HH:mm', label: '14:30' },
+      { key: 'HH:mm:SS', label: '14:30:45' },
+      { key: 'HH:mm:SS', label: '14:30:45' },
+      { key: 'MM/DD/YYYY hh:mm A', label: '2/19/2025 2:30 PM' },
+      { key: 'MM/DD/YYYY hh:mm A', label: '02/19/2025 02:30 PM' },
+      { key: 'YYYY-MM-DD HH:mm:SS', label: '2025-02-19 14:30:45' },
+      { key: 'DD-MMM-YYYY hh:mm A', label: '19-Feb-2025 2:30 PM' },
+      { key: 'DD MMM HH:mm:SS a', label: '19 Feb 03:14:19 pm' },
+      { key: 'DDD,DD MMM, YYYY h:mm A', label: 'Wed, 19 Feb, 2025 2:30 PM' },
+      { key: 'hh A', label: '02 PM' },
+      { key: 'HH:mm', label: '14:30' },
+      { key: 'hh:mm A', label: '2:30 PM' },
+      { key: 'HH:mm:SS', label: '14:30:45' },
+      { key: 'hh:mm:SS A', label: '2:30:45 PM' },
+      { key: 'YYYY-WW', label: '2025-08' },
+      { key: 'YYYY-WW-DD', label: '2025-08-03' },
+      { key: 'DD', label: '19' },
+      { key: 'DDD', label: 'Wed' },
+      { key: 'DDDD', label: 'Wednesday' },
+      { key: 'M', label: '2' },
+      { key: 'MM', label: '02' },
+      { key: 'MMM', label: 'Feb' },
+      { key: 'MMMM', label: 'February' },
+      { key: 'YY', label: '25' },
+      { key: 'YYYY', label: '2025' },
+      { key: 'hh', label: '02' },
+    ],
+    placeholder: 'Choose a format',
     canEdit: true,
     disabled: false,
   };
@@ -2178,6 +2233,9 @@ export class MagicAccordionsComponent implements OnInit, OnChanges {
           : this.element['1440.defaultView']),
         (this.defaultViewDropdown1240.fValue = this.element['1240.defaultView']
           ? this.element['1240.defaultView']
+          : ''),
+        (this.unixFormat.fValue = this.element['1240.unixFormat']
+          ? this.element['1240.unixFormat']
           : ''),
         (this.defaultViewDropdown900.fValue = this.element['900.defaultView']
           ? this.element['900.defaultView']

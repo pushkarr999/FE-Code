@@ -129,6 +129,7 @@ export class UiBuilderComponent {
   subscription!: Subscription;
   changeTabHeightSubscription!: Subscription;
   activatedRouteSubscription!: Subscription;
+  tabChangeSubscription!: Subscription;
   numberOfCols: number = 60;
   uiFieldDragStop: boolean = false;
   uiFieldResizeStop: boolean = false;
@@ -226,6 +227,29 @@ export class UiBuilderComponent {
         }
       },
     );
+    this.tabChangeSubscription = this.commonService
+      .getTabChangeSubscription()
+      .pipe(
+        filter((element: string) => element === this.gridKey), // Filter based on the instance ID
+      )
+      .subscribe((element: string) => {
+        // this.initializeGridStack();
+        let gridElement = document.getElementById(
+          this.element && this.element.key
+            ? (this.element.key as string)
+            : this.viewMapId,
+        );
+
+        const childKeys = Object.keys(this.gridsterPolicy);
+        let totalRows = 0;
+        childKeys.forEach((key) => {
+          const childRows = this.gridsterPolicy[key]['1240'].layout.rows;
+          totalRows += childRows;
+        });
+
+        this.renderer.setStyle(gridElement, 'height', `${totalRows * 16}px`);
+        console.log('$reinit for tabchange ', this.gridsterPolicy);
+      });
 
     this.subscription = this.commonService
       .getCtaListener()
@@ -991,7 +1015,7 @@ export class UiBuilderComponent {
 
     if (element) {
       const selectedElement = this.commonService.getSelectedElementKey();
-      console.log('This is the gridstack', selectedElement);
+      console.log('This is the gridstack', selectedElement, element);
       if (this.gridKey == selectedElement.gridKey) {
         this.commonService.handleSelect({
           field: this.gridsterPolicy[selectedElement.key],
@@ -1073,7 +1097,7 @@ export class UiBuilderComponent {
       // console.log("THIS IS THE OPTIONS",structuredClone(this.unitOptions),structuredClone(this.rowOptions));
 
       this.grid = GridStack.init(this.rowOptions, element);
-
+      // this.grid.
       this.grid.column(this.totalColumns, 'none');
 
       this.gridInitialized = true;
@@ -2754,6 +2778,9 @@ export class UiBuilderComponent {
     if (this.subscription) this.subscription.unsubscribe();
     if (this.grid) {
       this.grid.destroy(true);
+    }
+    if (this.tabChangeSubscription) {
+      this.tabChangeSubscription.unsubscribe();
     }
   }
 

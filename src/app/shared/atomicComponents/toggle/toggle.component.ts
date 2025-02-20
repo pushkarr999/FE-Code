@@ -15,7 +15,7 @@ import {
 } from 'src/app/utilities/constants/constants';
 import { isNotPresent } from 'src/app/utilities/helpers';
 import FieldInterface from 'src/app/utilities/interfaces/field.interface';
-import {  OnInit, OnChanges } from '@angular/core';
+import { OnInit, OnChanges } from '@angular/core';
 @Component({
   selector: 'app-toggle',
   templateUrl: './toggle.component.html',
@@ -28,18 +28,20 @@ import {  OnInit, OnChanges } from '@angular/core';
     },
   ],
 })
-export class ToggleComponent implements ControlValueAccessor,OnInit,OnChanges {
+export class ToggleComponent
+  implements ControlValueAccessor, OnInit, OnChanges
+{
   @Input() element!: FieldInterface;
-  // @Input() element.fValue!: FieldInterface;  
+  // @Input() element.fValue!: FieldInterface;
   @Input() magicModeEnabled!: boolean;
   @Input() inDashboard!: boolean;
   @Input() hideLabel!: boolean;
   @Input() isInsideForm = false;
   @Input() tableInput!: any;
   @Input() inMagicModal: boolean = false;
-  @Input() set fValue(value:boolean){
+  @Input() set fValue(value: boolean) {
     // console.log("Checking fValue and value before setting it to onchange", this.element.fValue, value)
-    this.onChange(value)
+    this.onChange(value);
   }
   @Output() valueChange = new EventEmitter<any>();
   @ViewChild('labelContent') labelContent!: ElementRef;
@@ -50,7 +52,7 @@ export class ToggleComponent implements ControlValueAccessor,OnInit,OnChanges {
   constructor(private commonService: CommonService) {}
 
   ngOnInit(): void {
-    if(this.element){
+    if (this.element) {
       // this.element.canEdit=this.element.edit.is
     }
     // this.commonService.setCanvasState(this.element.key as string,false)
@@ -60,7 +62,7 @@ export class ToggleComponent implements ControlValueAccessor,OnInit,OnChanges {
     // }
 
     //if this is a table textbox then deep copy the reference of row
-    if (this.tableInput != undefined) { 
+    if (this.tableInput != undefined) {
       this.element = structuredClone(this.element);
 
       this.element.fValue = structuredClone(this.tableInput);
@@ -77,7 +79,7 @@ export class ToggleComponent implements ControlValueAccessor,OnInit,OnChanges {
       this.inDashboard &&
       this.tableInput == undefined
     ) {
-    // console.log('$toggleOnInit yes', this.element, toggleValue, this.inDashboard);
+      // console.log('$toggleOnInit yes', this.element, toggleValue, this.inDashboard);
 
       this.element.fValue = toggleValue;
     }
@@ -131,8 +133,6 @@ export class ToggleComponent implements ControlValueAccessor,OnInit,OnChanges {
     } else {
       this.element.fValue = this.element.fValue;
     }
-
-    
   }
   stopPropogation(event: any) {
     // console.log('Clicked the toggle', event, this.element.key);
@@ -213,9 +213,8 @@ export class ToggleComponent implements ControlValueAccessor,OnInit,OnChanges {
         }
       }
     }
-    
-    
-    if(this.element['1240'].cta.click.detail.url=='developerToggle'){
+
+    if (this.element['1240']?.cta?.click?.detail?.url == 'developerToggle') {
       if (this.element.affectee) {
         for (let aff of this.element.affectee) {
           if (
@@ -224,17 +223,16 @@ export class ToggleComponent implements ControlValueAccessor,OnInit,OnChanges {
             aff.action.includes(AFFECTED_ACTION['onChange'])
           ) {
             // console.log('$toggle cta devmode', this.element);
-            setTimeout(()=>{
+            setTimeout(() => {
               this.commonService.setApplyAffectee(aff);
-              
-            },500)
+            }, 500);
           }
         }
       }
     }
     // setTimeout(() => { //why timeout
     this.commonService.callCta(this.element);
-      // console.log('$toggle cta ', this.element);
+    // console.log('$toggle cta ', this.element);
     // }, 500);
   };
 

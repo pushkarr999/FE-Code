@@ -94,7 +94,7 @@ export class CommonService {
   // userId!: string;
   // roleId!: string;
   userCredentials!: UserCredentials;
-  developerModeEnabled: boolean = false;
+  developerModeEnabled!: boolean;
   viewMapModeEnabled: boolean = false;
   private filterAndGroupByGridKey!: string;
 
@@ -124,6 +124,7 @@ export class CommonService {
   private groupbyPaginationListener = new Subject<any>();
   private resourceModalSearchListener = new Subject<any>();
   private sessionInvalidSubscription = new Subject<any>();
+  private tabChangeSubscription = new Subject<any>();
 
   private breadcrumbListener = new Subject<BreadcrumbInterface[]>();
   private selectListener = new Subject<any | any>();
@@ -254,6 +255,12 @@ export class CommonService {
     console.log('$settings.developerModeSubscription');
     this.developerModeEnabled = event;
     this.developerModeSubscription.next(event);
+  }
+  getTabChangeSubscription() {
+    return this.tabChangeSubscription;
+  }
+  setTabChangeSubscription(parentKey: string) {
+    this.tabChangeSubscription.next(parentKey);
   }
 
   getInvalidSessionSubscription() {

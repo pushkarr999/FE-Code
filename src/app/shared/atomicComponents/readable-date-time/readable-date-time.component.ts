@@ -1,92 +1,91 @@
 import {
+  AfterViewInit,
   Component,
+  ElementRef,
   Input,
   OnChanges,
   OnInit,
   SimpleChanges,
+  ViewChild,
 } from '@angular/core';
 import { MatSnackBar } from '@angular/material/snack-bar';
 import FieldInterface from 'src/app/utilities/interfaces/field.interface';
 import { ToasterComponent } from '../toaster/toaster.component';
 import { EnumInterface } from 'src/app/utilities/interfaces/common.interface';
 import { VISIBILITY_ENUM } from 'src/app/utilities/constants/constants';
+import { formatUnixTimestamp, isNotPresent } from 'src/app/utilities/helpers';
 
 @Component({
   selector: 'app-readable-date-time',
   templateUrl: './readable-date-time.component.html',
   styleUrls: ['./readable-date-time.component.scss'],
 })
-export class ReadableDateTimeComponent implements OnInit, OnChanges {
+export class ReadableDateTimeComponent implements OnInit, AfterViewInit {
   @Input() item!: FieldInterface;
   @Input() visibility!: any;
   @Input() isMagicModeEnabled!: boolean;
-
+  @Input() format: string = 'DD-MM-YY HH:mm:SS a';
+  @Input() tableInput!: any;
   VISIBILITY_ENUM = VISIBILITY_ENUM;
   headerTooltipText: string | undefined;
   tooltipText: any = '';
+
+  truncated: boolean = false;
+  beforeTruncated: any = '';
+  @ViewChild('labelContents') labelContent!: ElementRef;
+
   ngOnInit(): void {
-    console.log('$readableDATETIME FORMAT ', structuredClone(this.item.fValue));
-    this.item.fValue = this.formatUnixTimestamp(
-      this.item.fValue,
-      'DD-MMM-YY HH:mm:SS A',
+    console.log('$readableDATETIME FORMAT ', structuredClone(this.item));
+    if (isNotPresent(this.format)) {
+      this.format = 'DD-MM-YY HH:mm:SS a';
+    }
+    this.item.fValue = formatUnixTimestamp(
+      this.tableInput || this.item.fValue,
+      this.format,
     );
+
+    this.beforeTruncated = structuredClone(this.item.name);
+    if (
+      this.item.name &&
+      this.item.name.length > 25 &&
+      !this.item.skipValidation &&
+      this.item.elementType == 7
+    ) {
+      this.item.name = this.item.name.substring(0, 157) + '...';
+      this.truncated = true;
+    } else if (
+      this.item.name &&
+      this.item.name.length > 25 &&
+      !this.item.skipValidation
+    ) {
+      this.item.name = this.item.name.substring(0, 22) + '...';
+      this.truncated = true;
+    }
   }
-  ngOnChanges(changes: SimpleChanges): void {
-    // if (typeof this.item.fValue == 'number')
-    // this.item.fValue = this.formatUnixTimestamp(
-    //   this.item.fValue,
-    //   'DD-MMM-YYYY HH :MM :SS'
-    // );
+  ngAfterViewInit() {
+    setTimeout(() => {
+      if (
+        this.labelContent?.nativeElement?.scrollWidth >
+          this.labelContent?.nativeElement?.clientWidth ||
+        this.labelContent?.nativeElement?.scrollWidth >
+          this.labelContent?.nativeElement?.offsetWidth ||
+        this.truncated
+      ) {
+        this.tooltipText = this.beforeTruncated;
+        this.headerTooltipText = this.item.fValue
+          ? this.item.fValue
+          : this.item.name
+            ? this.item.name
+            : '';
+      } else {
+        this.tooltipText = undefined;
+        this.headerTooltipText = undefined;
+      }
+    }, 1000);
   }
+
   constructor(private snackBar: MatSnackBar) {}
-  formatUnixTimestamp(timestamp: number, format: string) {
-    // Check if timestamp is in milliseconds or seconds
-    if (timestamp.toString().length === 10) {
-      timestamp *= 1000; // Convert seconds to milliseconds
-    }
 
-    const date = new Date(timestamp);
-
-    // Get the browser's timezone offset in minutes
-    // const timeZoneOffset = date.getTimezoneOffset(); // Offset in minutes from UTC
-
-    // Adjust the timestamp by the timezone offset
-    // date.setMinutes(date.getMinutes() - timeZoneOffset);
-
-    const hours24 = date.getHours(); // 24-hour format
-    const hours12 = hours24 % 12 || 12; // Convert to 12-hour format
-    const ampm = hours24 >= 12 ? 'PM' : 'AM';
-
-    const formatMap: any = {
-      YYYY: date.getFullYear(),
-      YY: date.getFullYear().toString().substr(-2),
-      MM: String(date.getMonth() + 1).padStart(2, '0'),
-      DD: String(date.getDate()).padStart(2, '0'),
-      HH: String(hours24).padStart(2, '0'),
-      hh: String(hours12).padStart(2, '0'),
-      mm: String(date.getMinutes()).padStart(2, '0'),
-      SS: String(date.getSeconds()).padStart(2, '0'),
-      A: ampm,
-      a: ampm.toLowerCase(),
-      MMM: date.toLocaleString('en-US', { month: 'short' }).replace('.', ''),
-      MMMM: date.toLocaleString('en-US', { month: 'long' }),
-      DDD: date.toLocaleString('en-US', { weekday: 'short' }),
-      DDDD: date.toLocaleString('en-US', { weekday: 'long' }),
-    };
-
-    // Check if the format contains "A" or "a"
-    if (format.includes('A') || format.includes('a')) {
-      // Replace hours with 12-hour format and add AM/PM
-      formatMap['HH'] = String(hours12).padStart(2, '0');
-    } else {
-      formatMap['hh'] = String(hours24).padStart(2, '0');
-    }
-
-    return format.replace(
-      /YYYY|YY|MMMM|MMM|DDDD|DDD|MM|DD|HH|mm|SS|a|A/g,
-      (match) => formatMap[match],
-    );
-  }
   copyClicked(label: any) {
     this.snackBar.openFromComponent(ToasterComponent, {
       duration: 5000,

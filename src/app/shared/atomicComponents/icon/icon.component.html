@@ -26,7 +26,7 @@
     <mat-icon
       class="hoverStates"
       *ngIf="element.childs && !magicModeEnabled && element.canEdit"
-      [svgIcon]="element.fValue || element.fIcon"
+      [svgIcon]="element.fIcon || element.fValue"
       [customStyle]="element"
       [matMenuTriggerFor]="menuIcon"
       #menuIconTrigger="matMenuTrigger"
@@ -40,7 +40,7 @@
     <mat-icon
       class="hoverStates"
       *ngIf="element.childs && !magicModeEnabled && !element.canEdit"
-      [svgIcon]="element.fValue || element.fIcon"
+      [svgIcon]="element.fIcon || element.fValue"
       [customStyle]="element"
       (click)="callCta(element)"
       [ngClass]="[
@@ -51,14 +51,14 @@
 
     <mat-icon
       *ngIf="element.childs && magicModeEnabled"
-      [svgIcon]="element.fValue || element.fIcon"
+      [svgIcon]="element.fIcon || element.fValue"
       [customStyle]="element"
       [ngClass]="element.childs !== undefined ? 'cursorClass' : ''"
     ></mat-icon>
   </div>
   <mat-icon
     *ngIf="!element.childs"
-    [svgIcon]="element.fValue || element.fIcon"
+    [svgIcon]="element.fIcon || element.fValue"
     [customStyle]="element"
     (click)="callCta(element)"
     [ngClass]="[

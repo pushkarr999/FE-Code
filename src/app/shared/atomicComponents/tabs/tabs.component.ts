@@ -1073,7 +1073,7 @@ export class TabsComponent implements AfterViewInit {
 
       this.element.layout.rows = layout.rows + 4;
     }
-
+    this.commonService.setTabChangeSubscription(this.element['parentGridKey']);
     this.isTabLoading = false;
   }
 

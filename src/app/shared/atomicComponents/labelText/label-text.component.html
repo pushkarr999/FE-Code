@@ -124,12 +124,8 @@ label: visibility != 0, -->
       'disabled-label': !item.canEdit && item.fType && item.fType == 0,
     }"
   >
-    <ng-container *ngIf="item.fType != 5">
-      {{ item.fValue }}
-    </ng-container>
-
-    {{ dateFvalue }}</label
-  >
+    {{ item.fValue }}
+  </label>
   <!-- [customToolTip]="
   showToolTip && item.name && item.name.length > 25
     ? item.name

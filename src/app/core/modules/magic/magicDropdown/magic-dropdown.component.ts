@@ -21,6 +21,7 @@ import {
   TYPE_ENUM_ICON,
 } from 'src/app/utilities/constants/constants';
 import { SeeMoreModalComponent } from 'src/app/shared/atomicComponents/seeMoreModal/seeMoreModal.component';
+import { formatUnixTimestamp } from 'src/app/utilities/helpers';
 
 @Component({
   selector: 'app-magic-dropdown',
@@ -43,6 +44,8 @@ export class MagicDropdownComponent implements OnChanges {
   @Output() selectEmitter: EventEmitter<any> = new EventEmitter();
   @Output() changeValueOptions: EventEmitter<any> = new EventEmitter();
   @Input() isInsideModal = false;
+  @Input() isTimeDropdown: boolean = false;
+
   collection!: string;
   isLoading: boolean = false;
   isEmpty: boolean = false;
@@ -53,6 +56,12 @@ export class MagicDropdownComponent implements OnChanges {
   isExpr = false;
 
   ngOnInit() {
+    if (this.isTimeDropdown) {
+      const date = Date.now();
+      this.element.valueOptions?.forEach((value: any) => {
+        value.label = formatUnixTimestamp(date, value.key);
+      });
+    }
     if (
       this.element &&
       this.element.key &&

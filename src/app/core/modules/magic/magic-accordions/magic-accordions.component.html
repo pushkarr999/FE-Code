@@ -71,6 +71,7 @@
         [element]="defaultViewDropdown1440"
         (selectEmitter)="setProperty($event.value, defaultViewDropdown1440.key)"
       ></app-magic-dropdown>
+
       <app-magic-dropdown
         *ngIf="element.fType == 3"
         [element]="stringDropdown1440"
@@ -234,6 +235,13 @@
         (selectEmitter)="
           setProperty($event.value, readVisualizationDropdown.key)
         "
+      ></app-magic-dropdown>
+
+      <app-magic-dropdown
+        *ngIf="element['1240.valRepresentation'] == 58"
+        [element]="unixFormat"
+        (selectEmitter)="setProperty($event.value, unixFormat.key)"
+        [isTimeDropdown]="true"
       ></app-magic-dropdown>
       <app-magic-dropdown
         [element]="visibilityDropdown"

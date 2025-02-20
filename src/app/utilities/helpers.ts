@@ -169,11 +169,6 @@ export const makeGridsterPolicy = (
           );
         }
       }
-      console.log(
-        'roless isvisible?-1',
-        structuredClone(fields[fieldIndex]),
-        fields[fieldIndex].access_view,
-      );
       if (fields[fieldIndex].access_view) {
         console.log(
           'roless isvisible?0',
@@ -193,14 +188,16 @@ export const makeGridsterPolicy = (
         ) {
           evaluateVisibleCondtions(fields[fieldIndex], data, policy);
         } else {
-          console.log(
-            'roless isvisible?f',
-            structuredClone(fields[fieldIndex]),
-          );
           fields[fieldIndex].isVisible =
             fields[fieldIndex].visible?.isVisible &&
             fields[fieldIndex].access_view;
         }
+      } else {
+        console.log(
+          'roless is visible?false',
+          structuredClone(fields[fieldIndex]),
+        );
+        fields[fieldIndex].visible.isVisible = fields[fieldIndex].access_view;
       }
 
       //make copy of properties and insert into policy (for showing og data in magic navbar)
@@ -570,7 +567,7 @@ export const addAffectee = (
                     field,
                     affect.action,
                   );
-                  if(policy?.footer !== undefined)
+                  if (policy?.footer !== undefined)
                     matchFieldViews(
                       policy?.footer,
                       dependentField,
@@ -658,9 +655,9 @@ export const addAffectee = (
           }
           const bodyPath = getFullPath(policy.body, referenceField);
           if (bodyPath && perPol.affectee instanceof Set) {
-            perPol.affectee.add({ 
-              ref_id: `body.${bodyPath}`, 
-              action: action 
+            perPol.affectee.add({
+              ref_id: `body.${bodyPath}`,
+              action: action,
             });
             if (!!perPol['1240'] && perPol['1240'].affectee instanceof Set) {
               perPol['1240'].affectee.add({
@@ -673,7 +670,7 @@ export const addAffectee = (
           if (footerPath && perPol.affectee instanceof Set) {
             perPol.affectee.add({
               ref_id: `footer.${footerPath}`,
-              action: action
+              action: action,
             });
             if (!!perPol['1240'] && perPol['1240'].affectee instanceof Set) {
               perPol['1240'].affectee.add({
@@ -903,7 +900,7 @@ export const addAffectee = (
     // Start searching for the matching key in policy.body and policy.header
     searchAndAddAffectee(policy.body, true, true);
     searchAndAddAffectee(policy.header, true, true);
-    if(policy?.footer !== undefined){
+    if (policy?.footer !== undefined) {
       searchAndAddAffectee(policy.footer, true, true);
     }
   }
@@ -912,7 +909,7 @@ export const addAffectee = (
   if (policy) {
     traverseFields(policy?.body);
     traverseFields(policy?.header);
-    if(policy?.footer !== undefined){
+    if (policy?.footer !== undefined) {
       traverseFields(policy?.footer);
     }
   }
@@ -3073,8 +3070,9 @@ export function fixLayoutWithScreenSize(
       const otherViewMaps = commonService.getOtherViewMaps();
       // for(let view)
       const specificViewMap = otherViewMaps[element._id];
-      const dataLimit = Math.ceil(
-        (specificViewMap.lmt || 15) * 1.25 + 1.25 + 2 + 1,
+      const dataLimit = Math.min(
+        Math.ceil((specificViewMap.lmt || 15) * 1.25 + 2.5 + 2 + 1),
+        30,
       );
       // * 1.5 because each row of table(24px) is 1.5 times of container(16px)
       // +2 because table card header occupies 32 px which is 2 rows for container
@@ -3330,6 +3328,57 @@ export function findObjectWithValRepresentation(
   return containers;
 }
 
+export function formatUnixTimestamp(timestamp: number, format: string) {
+  // Check if timestamp is in milliseconds or seconds
+  if (timestamp.toString().length === 10) {
+    timestamp *= 1000; // Convert seconds to milliseconds
+  }
+
+  const date = new Date(timestamp);
+
+  const getWeekNumber = (d: Date) => {
+    const startDate = new Date(d.getFullYear(), 0, 1);
+    const diff = d.getTime() - startDate.getTime();
+    return (
+      'Week ' +
+      Math.ceil((diff / (1000 * 60 * 60 * 24) + startDate.getDay() + 1) / 7)
+    );
+  };
+  const hours24 = date.getHours(); // 24-hour format
+  const hours12 = hours24 % 12 || 12; // Convert to 12-hour format
+  const ampm = hours24 >= 12 ? 'PM' : 'AM';
+
+  const formatMap: any = {
+    YY: date.getFullYear().toString().substr(-2),
+    YYYY: date.getFullYear(),
+    MM: String(date.getMonth() + 1).padStart(2, '0'),
+    MMM: date.toLocaleString('en-US', { month: 'short' }).replace('.', ''),
+    MMMM: date.toLocaleString('en-US', { month: 'long' }),
+    WW: String(getWeekNumber(date)).padStart(2, '0'), // Week number
+    DD: String(date.getDate()).padStart(2, '0'),
+    DDD: date.toLocaleString('en-US', { weekday: 'short' }),
+    DDDD: date.toLocaleString('en-US', { weekday: 'long' }),
+    HH: String(hours24).padStart(2, '0'),
+    hh: String(hours12).padStart(2, '0'),
+    mm: String(date.getMinutes()).padStart(2, '0'),
+    SS: String(date.getSeconds()).padStart(2, '0'),
+    A: ampm,
+    a: ampm.toLowerCase(),
+  };
+
+  // Check if the format contains "A" or "a"
+  if (format.includes('A') || format.includes('a')) {
+    // Replace hours with 12-hour format and add AM/PM
+    formatMap['HH'] = String(hours12).padStart(2, '0');
+  } else {
+    formatMap['hh'] = String(hours24).padStart(2, '0');
+  }
+
+  return format.replace(
+    /YYYY|YY|MMMM|MMM|MM|WW|DDDD|DDD|DD|HH|hh|mm|SS|a|A/g,
+    (match) => formatMap[match],
+  );
+}
 export function mergeOldandNewValue(oldValue: any, newValue: any) {
   const newObject: any = {};
   const oldValueKeys = Object.keys(oldValue);

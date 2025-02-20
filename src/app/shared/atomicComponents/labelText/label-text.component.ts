@@ -30,7 +30,6 @@ export class LabelTextComponent implements OnInit {
   @Input() showToolTip: boolean = false;
   @Input() tableInput: any;
   @Input() fromTable = false;
-  dateFvalue: any;
   @ViewChild('labelContents') labelContent!: ElementRef;
   tooltipText: any = '';
   truncated: boolean = false;
@@ -42,13 +41,7 @@ export class LabelTextComponent implements OnInit {
     if (this.tableInput !== undefined) {
       this.item = structuredClone(this.item);
     }
-    if (
-      this.item.fType == 5 ||
-      this.item.fType == 17 ||
-      this.item.fType == 18
-    ) {
-      this.dateFvalue = this.formatUnixTimestamp(this.item.fValue);
-    }
+
     this.beforeTruncated = structuredClone(this.item.name);
     if (
       this.item.name &&
@@ -67,34 +60,7 @@ export class LabelTextComponent implements OnInit {
       this.truncated = true;
     }
   }
-  formatUnixTimestamp(unixTimestamp: number) {
-    const date = new Date(unixTimestamp * 1000); // Convert to milliseconds
-    const day = String(date.getDate()).padStart(2, '0');
-    const month = String(date.getMonth() + 1).padStart(2, '0'); // Months are 0-based
-    const year = date.getFullYear();
 
-    let hours = date.getHours();
-    const minutes = String(date.getMinutes()).padStart(2, '0');
-    const seconds = String(date.getSeconds()).padStart(2, '0');
-    const ampm = hours >= 12 ? 'PM' : 'AM';
-    // [0,c1dx,]
-    // 10 jan 2025 // {day} {monthInALphabet} {fullyear}
-    // 10/01/2025
-    // 10/01/25
-    let patterns = 'DD/MM/YYYY '; //${day}/${month}/${fullyear}
-
-    patterns = 'DD/MM/YYYY hh:mm:ss ampm '; //${day}/${month}/${fullyear} ${hours}:${minutes}:${seconds} ${ampm}
-    // let
-
-    hours = hours % 12 || 12; // Convert 0 to 12 for AM/PM format
-    let returnValue = `${day}/${month}/${year}  ${hours}:${minutes}:${seconds} ${ampm}`;
-    if (this.item.fType == 17) {
-      returnValue = `${day}/${month}/${year}`;
-    } else if (this.item.fType == 18) {
-      returnValue = `${hours}:${minutes}:${seconds} ${ampm}`;
-    }
-    return returnValue;
-  }
   ngOnChanges(changes: SimpleChanges) {
     //this is for related text
     if (this.tableInput != undefined && changes['tableInput']) {

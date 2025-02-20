@@ -311,16 +311,16 @@ export class NavbarComponent {
 
   fixNavbarLayout(policy: any) {
     let keys = Object.keys(policy);
-    console.log('sorr', policy, keys.length);
+    // console.log('sorr', policy, keys.length);
 
-    for (const key of keys) {
-      if (
-        policy[key]['1240']?.layout &&
-        policy[key]['1240'].layout.y !== undefined
-      ) {
-        console.log('sorr', policy[key]['1240'].layout.y, policy[key].name);
-      }
-    }
+    // for (const key of keys) {
+    //   if (
+    //     policy[key]['1240']?.layout &&
+    //     policy[key]['1240'].layout.y !== undefined
+    //   ) {
+    //     console.log('sorr', policy[key]['1240'].layout.y, policy[key].name);
+    //   }
+    // }
 
     let sortedKeys = Object.keys(policy).sort((a, b) => {
       const valueA =
@@ -332,14 +332,14 @@ export class NavbarComponent {
       return valueA - valueB;
     });
 
-    for (const elementKey of sortedKeys) 
-      console.log('finalsorted Policy before', policy[elementKey]['1240']?.layout?.y, policy[elementKey]?.name);
+    // for (const elementKey of sortedKeys)
+    //   console.log('finalsorted Policy before', policy[elementKey]['1240']?.layout?.y, policy[elementKey]?.name);
 
     let totalY = 0;
 
     for (const elementKey of sortedKeys) {
       const element = policy[elementKey]['1240']; // Access the layout for the specific screen size
-      if (element &&isNotPresent(element?.oldLayout)) {
+      if (element && isNotPresent(element?.oldLayout)) {
         element.oldLayout = structuredClone(element?.layout);
       }
 
@@ -352,17 +352,17 @@ export class NavbarComponent {
       ) {
         element.layout.y = totalY;
         totalY += element?.layout.rows;
-        console.log(
-          'Dorr',
-          structuredClone(element.layout.y),
-          structuredClone(totalY),
-          element.name,
-        );
+        // console.log(
+        //   'Dorr',
+        //   structuredClone(element.layout.y),
+        //   structuredClone(totalY),
+        //   element.name,
+        // );
       }
     }
 
-    for (const elementKey of sortedKeys) 
-      if(policy[elementKey]['1240']?.layout?.visible?.isVisible == true)
-    console.log('finalsorted Policy after', policy[elementKey]['1240']?.layout?.y, policy[elementKey]?.name);
+    // for (const elementKey of sortedKeys)
+    //   if(policy[elementKey]['1240']?.layout?.visible?.isVisible == true)
+    // console.log('finalsorted Policy after', policy[elementKey]['1240']?.layout?.y, policy[elementKey]?.name);
   }
 }

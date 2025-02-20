@@ -176,6 +176,9 @@ export class MagicSeeMoreComponent {
 
     this.displayedColumns.push('name');
 
+    if (this.data.element.key == '1240.unixFormat') {
+      this.displayedColumns.push('key');
+    }
     this.dataSource = this.data.valueOptions.map(this.checkElement.bind(this));
 
     this.chipElement.fValue = `${this.selectedItems.length} Selected `;
@@ -215,6 +218,7 @@ export class MagicSeeMoreComponent {
             '1240.readRepresentation',
             '1240.editRepresentation',
             'flow',
+            '1240.unixFormat',
           ].includes(this.data.element.key)
         ) {
           console.log('Getting search on frontend');
@@ -262,6 +266,7 @@ export class MagicSeeMoreComponent {
             '1240.readRepresentation',
             '1240.editRepresentation',
             'flow',
+            '1240.unixFormat',
           ].includes(this.data.element.key)
         ) {
           if (this.searchText) {

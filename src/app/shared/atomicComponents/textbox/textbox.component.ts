@@ -116,7 +116,6 @@ export class TextboxComponent implements ControlValueAccessor {
   // }
 
   valueChanged(value: any): void {
-    console.log("Triggering the value change function of textbox",value)
     this.onChange(value);
     this.element.fValue = value;
   }

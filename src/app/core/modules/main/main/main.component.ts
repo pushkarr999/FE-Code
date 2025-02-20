@@ -123,15 +123,27 @@ export class MainComponent {
     this.router.navigate([], {
       relativeTo: this.route,
       queryParams: newQuery,
-      queryParamsHandling: 'merge', // remove to replace all query params by provided
+      queryParamsHandling: 'merge', // Keeps existing query params
+    })
+    .then(() => {
+      setTimeout(() => {
+        window.location.reload();
+      }, 100); // Small delay to ensure navigation completes before reload
     });
 
 
     //to trigger re-rendering (unstable)
-    this.shouldRerender = true;
-    setTimeout(() => {
-      this.shouldRerender = false;
-    }, 2000);
+    // this.shouldRerender = true;
+    // setTimeout(() => {
+    //   this.shouldRerender = false;
+    // }, 2000);
+
+    // this.router.navigate(['/main']);
+
+    // this.router.navigateByUrl('/', { skipLocationChange: true }).then(() => {
+    //   this.router.navigate([this.route.snapshot.url.join('/')]);
+    // });
+
 
 
     
@@ -1015,7 +1027,7 @@ export class MainComponent {
         if (modelExists) {
           if (this.router.url.includes('main')) {
             let lowestYChild: any | null = null;
-
+            
             this.getFirstModel(this.navbarPolicy['body']);
             if (this.firstElement != null) {
               let urlView: string =
@@ -1212,6 +1224,8 @@ export class MainComponent {
               ).y &&
             currentChild.valRepresentation != 14) // CHECK IF ACCORDION && currentChild.valRepresentation != 14
         ) {
+          //for filtering access/view 
+          if(currentChild?.visible && currentChild.visible?.isVisible == true)
           this.firstElement = currentChild;
         } else if (
           currentChild.valRepresentation === 14 &&
@@ -1720,11 +1734,77 @@ export class MainComponent {
   selectModelAndSetBreadCrumb() {
     const id = this.route.snapshot.queryParams['tabId'];
     const collectionId = this.route.snapshot.queryParams['collectionId'];
-    this.navbarPolicy['body'] = this.setSelectedModel(
-      this.navbarPolicy['body'],
-      id,
-      collectionId,
-    );
+
+    //Check if id is visible then assign
+
+    if(this.navbarPolicy['body']?.[id]?.visible && this.navbarPolicy['body']?.[id]?.visible.isVisible == false){
+      console.log('curretchild, Alert',this.navbarPolicy['body'][id],)
+    }
+    else{
+      console.log('curretchild, No Alert',this.navbarPolicy['body']?.[id],id,this.navbarPolicy)
+    }
+
+
+
+
+
+    let navBarBody = this.navbarPolicy['body']
+    let firstItem:any;
+    for (let nbody in navBarBody) {
+      if (
+        navBarBody[nbody] &&
+        navBarBody[nbody]['1240'] &&
+        navBarBody[nbody]['1240'].layout
+      ) {
+        let currentChild = structuredClone(navBarBody[nbody]['1240']);
+        if (
+          (this.firstElement === null &&
+            currentChild.valRepresentation != 14) ||
+          (this.firstElement != null &&
+            currentChild.layout.y <
+              (
+                this.firstElement?.layout as {
+                  x: number;
+                  y: number;
+                  rows: number;
+                  cols: number;
+                }
+              ).y &&
+            currentChild.valRepresentation != 14) // CHECK IF ACCORDION && currentChild.valRepresentation != 14
+        ) {
+          //for filtering access/view 
+          if(currentChild?.visible && currentChild.visible?.isVisible == true)
+          firstItem = currentChild;
+          console.log(currentChild,'curretchild')
+        }
+      }
+    }
+
+    console.log(this.route.snapshot,'curretchild')
+
+    // const collectionId = this.route.snapshot.queryParams['collectionId'];
+
+    if(!!this.route.snapshot?.queryParams?.['developer']){
+    console.log(this.route.snapshot,'curretchild yes',firstItem)
+
+      this.navbarPolicy['body'] = this.setSelectedModel(
+        this.navbarPolicy['body'],
+        firstItem.key,
+        firstItem._id,
+      );
+    }
+    else{
+      this.navbarPolicy['body'] = this.setSelectedModel(
+        this.navbarPolicy['body'],
+        id,
+        collectionId,
+      );
+    }
+
+
+
+
+
     if (this.selectedElement != null) {
       const getLastBreadcrumb = sessionStorage.getItem('lastBreadcrumb');
       console.log(

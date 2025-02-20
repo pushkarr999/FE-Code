@@ -2762,6 +2762,10 @@ export class DetailViewComponent implements OnInit, OnDestroy {
       0,
       0,
       this.commonService,
+      null,
+      null,
+      null,
+      'genericBody',
     );
 
     const containerArray = findObjectWithValRepresentation(

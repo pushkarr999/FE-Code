@@ -65,9 +65,7 @@ export class TableCardComponent {
   selectedSubscription: any;
 
   gridstackBodyOptions: GridStackOptions = {
-
     cellHeight: 24,
-  
   };
 
   gridstackHeaderOptions: GridStackOptions = {
@@ -2295,10 +2293,18 @@ export class TableCardComponent {
   }
 
   areObjectsEqual(obj1: any, obj2: any) {
-    const keys1 = Object.keys(obj1);
+    let keys1 = Object.keys(obj1);
     const keys2 = Object.keys(obj2);
 
     console.log('These are received objs', obj1, obj2);
+    //remove undefined and empty values from obj1
+    for (const key of keys1) {
+      if (obj1[key] == '--' || obj1[key] == undefined || obj1[key] == null) {
+        delete obj1[key];
+      }
+    }
+
+    keys1 = Object.keys(obj1);
 
     let differences: any = {};
     // Check if the keys are the same
@@ -2317,6 +2323,7 @@ export class TableCardComponent {
         obj1[key] !== obj2[key] &&
         obj1[key] != '--'
       ) {
+        // console.log("THIS IS OBJ1 KEY string", obj1[key]);
         differences[key] = obj1[key]; // Value is different, add to differences
       } else if (
         !Array.isArray(obj1[key]) &&
@@ -2325,6 +2332,7 @@ export class TableCardComponent {
       ) {
         let id1 = '';
         let id2 = '';
+        // console.log("THIS IS OBJ1 KEY object", obj1[key]);
         if (obj1[key]) {
           id1 = obj1[key];
         }
@@ -2334,17 +2342,11 @@ export class TableCardComponent {
         if (this.areObjectsEqual(id1, id2)) {
           differences[key] = obj1[key];
         }
-        console.log(
-          '$OBJECTDIFF ',
-          id1,
-          id2,
-          key,
-          this.areObjectsEqual(id1, id2),
-        );
         // if (id1 != id2) {
         //   differences[key] = obj1[key]; // Value is different, add to differences
         // }
       } else if (Array.isArray(obj1[key])) {
+        // console.log("THIS IS OBJ1 KEY array", obj1[key]);
         if (obj2[key] == null) {
           obj2[key] = [];
         }
@@ -2363,6 +2365,7 @@ export class TableCardComponent {
     if (Object.keys(differences).length > 0) {
       differences['idx'] = obj1['idx'];
     }
+    // console.log("THIS IS OBJ1 KEY differences",differences);
 
     return differences;
   }
@@ -2382,21 +2385,45 @@ export class TableCardComponent {
     this.parseValuesAsPerType(this.tablefValue);
 
     console.log('This is the tableFValue', fValue, this.tablefValue);
-    for (let key in fValue) {
-      if (this.tablefValue.length >= key) {
-        if (this.tablefValue[key]) {
-          delete this.tablefValue[key]['check'];
-        }
-        delete fValue[key]['check'];
-        let unequalObjects = this.areObjectsEqual(
-          fValue[key],
-          this.tablefValue[key] || [],
-        );
-        console.log('These are unequal objects', unequalObjects);
+    let partialEdit = this.element.partialEdit;
+    if (partialEdit) {
+      for (let key in fValue) {
+        if (this.tablefValue.length >= key) {
+          if (this.tablefValue[key]) {
+            delete this.tablefValue[key]['check'];
+          }
+          delete fValue[key]['check'];
+          let unequalObjects = this.areObjectsEqual(
+            fValue[key],
+            this.tablefValue[key] || [],
+          );
+          console.log(
+            'These are unequal objects',
+            unequalObjects,
+            fValue[key],
+            this.tablefValue[key],
+          );
 
-        if (Object.keys(unequalObjects).length > 0) {
-          differingObjects.push(unequalObjects);
+          if (Object.keys(unequalObjects).length > 0) {
+            differingObjects.push(unequalObjects);
+          }
         }
+      }
+    } else {
+      for (let value of fValue) {
+        let valueObj = Object.keys(value);
+        let insertObj: any = {};
+        for (let key of valueObj) {
+          if (
+            value[key] != '--' &&
+            value[key] != undefined &&
+            value[key] != null &&
+            key != 'check'
+          ) {
+            insertObj[key] = value[key];
+          }
+        }
+        differingObjects.push(insertObj);
       }
     }
     // let differingObject = this.findDifferingObjectsByValues(this.tablefValue,fValue)

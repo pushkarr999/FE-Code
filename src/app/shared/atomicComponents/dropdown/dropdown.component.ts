@@ -54,6 +54,7 @@ export class DropdownComponent
   @Input() magicModeEnabled!: boolean;
   @Input() inMagicModal: boolean = false;
   @Input() isLoading: boolean = false;
+  @Input() isTimeDropDown: boolean = false;
   VISIBILITY_ENUM = VISIBILITY_ENUM;
   @Input() isIcon: boolean = false;
   @Input() resourceId: string = '';

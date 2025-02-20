@@ -274,8 +274,8 @@ export class TableComponent implements OnChanges, AfterViewInit {
 
       let height = this.dataSource.data.length * 32 + 32;
 
-      if(this.isInsideTableCard){
-        height += 32;
+      if (this.isInsideTableCard) {
+        // height += 32;
       }
       //Minus 6 because the vertical scroll is of that width
       let width = element.offsetWidth - 6;

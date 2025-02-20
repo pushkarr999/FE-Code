@@ -70,7 +70,7 @@ export class ButtonComponent {
   }
 
   ngOnChanges(changes: SimpleChanges) {
-    console.log('buttonchanges', changes, this.element.key);
+    // console.log('buttonchanges', changes, this.element.key);
   }
 
   ngOnDestroy() {

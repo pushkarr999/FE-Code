@@ -285,6 +285,33 @@
                             ></app-label-text>
                           </div>
                         </ng-container>
+                        <ng-container
+                          *ngIf="
+                            column.value.key !== undefined &&
+                            column.value['1240'].valRepresentation !==
+                              undefined &&
+                            VAL_REPRESENTATION[
+                              column.value['1240'].valRepresentation
+                            ] === 'READABLE_DATE_TIME'
+                          "
+                        >
+                          <div
+                            style="padding-left: 10px !important; padding: 5px"
+                            [customStyle]="column.value['1240']"
+                            class="ellipsisClass"
+                            [customToolTip]="
+                              element.name!.length >= 25
+                                ? element.name + ''
+                                : ''
+                            "
+                          >
+                            <app-readable-date-time
+                              [item]="column.value"
+                              [format]="column.value['1240'].unixFormat"
+                              [tableInput]="row[column?.value?.key || '_id']"
+                            ></app-readable-date-time>
+                          </div>
+                        </ng-container>
 
                         <div
                           *ngIf="

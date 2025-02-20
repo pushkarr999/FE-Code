@@ -726,8 +726,6 @@ export class ContainerComponent {
       .getReCalculateContainer()
       .pipe(debounceTime(300))
       .subscribe((data) => {
-        console.log('Resize');
-
         const isMagicEnabled = this.commonService.getMagicMode();
         const containerArray = [this.element];
 
