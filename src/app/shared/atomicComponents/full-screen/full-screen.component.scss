@@ -1,11 +1,11 @@
 .graphicalViewComponent {
-    height: 100%;
-    display: block;
-    position: relative;
-  
-    .bodyListView {
-      height: calc(100%);
-      overflow-x: hidden;
-      overflow-y: scroll;
-    }
+  height: 100%;
+  display: block;
+  position: relative;
+
+  .bodyListView {
+    height: calc(100%);
+    overflow-x: hidden;
+    overflow-y: scroll;
   }
+}

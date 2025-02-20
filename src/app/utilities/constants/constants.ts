@@ -111,6 +111,7 @@ export const VAL_REPRESENTATION: EnumInterface = {
   56: 'TABLE_WIDGET',
   57: 'LIVE_STREAM',
   58: 'READABLE_DATE_TIME',
+  59: 'READABLE_DATE_TIME_DROPDOWN',
 };
 export const VALREP_FOR_TYPE: any = {
   0: 19,
@@ -538,6 +539,8 @@ export const FIELDVIEW_PROPERTIES = [
   '900.visibility',
   '1240.visibility',
   '1440.visibility',
+
+  '1240.unixFormat',
 
   '1240',
   'cta',
@@ -1272,7 +1275,7 @@ export const ADD_SIDEBAR_PER_VIEW: DataInterface = {
   ],
   // '15', '16', '17'
   detail: [
-    ['0', '1', '2'],
+    ['0', '1', '2'], //'5'
     ['0', '1', '2', '3', '4', '5', '6', '7', '8', '9', '10', '11', '12', '18'],
     [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 16, 17, 18],
   ],

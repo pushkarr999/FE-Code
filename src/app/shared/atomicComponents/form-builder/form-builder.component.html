@@ -170,8 +170,10 @@
               "
               [magicModeEnabled]="magicModeEnabled"
               [element]="item"
+              [fValue]="item.fValue"
               [isInsideForm]="true"
             ></app-toggle>
+            <!-- [element.fValue]="item.fValue" -->
             <app-divider
               class="centerVertically"
               *ngIf="
@@ -306,6 +308,22 @@
                 item.fType != 9
               "
             ></app-dropdown>
+
+            <app-dropdown
+              [formControlName]="item.key"
+              [element]="item"
+              [magicModeEnabled]="magicModeEnabled"
+              [inMagicModal]="inMagicModal"
+              [isTimeDropdown]="true"
+              (selectEmitter)="dropDownSelectionChanged($event, item.key)"
+              *ngIf="
+                item.key &&
+                item['1240'].valRepresentation &&
+                ((magicModeEnabled && !item.isVisible) || item.isVisible) &&
+                VAL_REPRESENTATION[item['1240'].valRepresentation] ==
+                  'READABLE_DATE_TIME_DROPDOWN'
+              "
+            ></app-dropdown>
             <app-dropdown
               [formControlName]="item.key"
               [element]="item"
@@ -409,14 +427,17 @@
               [inMagicModal]="inMagicModal"
             ></app-label-text>
             <app-readable-date-time
-            *ngIf="
-              item.key != undefined &&
-              item['1240'].valRepresentation != undefined &&
-              ((magicModeEnabled && !item.isVisible) || item.isVisible) &&
-              VAL_REPRESENTATION[item['1240'].valRepresentation] == 'READABLE_DATE_TIME'
-            "
-            [item]="item"
-          ></app-readable-date-time>
+              *ngIf="
+                !isBodyLoading &&
+                item.key != undefined &&
+                item['1240'].valRepresentation != undefined &&
+                ((magicModeEnabled && !item.isVisible) || item.isVisible) &&
+                VAL_REPRESENTATION[item['1240'].valRepresentation] ==
+                  'READABLE_DATE_TIME'
+              "
+              [item]="item"
+              [format]="item['1240'].unixFormat"
+            ></app-readable-date-time>
 
             <app-icon
               *ngIf="

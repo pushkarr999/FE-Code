@@ -21,6 +21,7 @@ import {
   TYPE_ENUM_ICON,
 } from 'src/app/utilities/constants/constants';
 import { SeeMoreModalComponent } from 'src/app/shared/atomicComponents/seeMoreModal/seeMoreModal.component';
+import { formatUnixTimestamp } from 'src/app/utilities/helpers';
 
 @Component({
   selector: 'app-magic-dropdown',
@@ -43,6 +44,8 @@ export class MagicDropdownComponent implements OnChanges {
   @Output() selectEmitter: EventEmitter<any> = new EventEmitter();
   @Output() changeValueOptions: EventEmitter<any> = new EventEmitter();
   @Input() isInsideModal = false;
+  @Input() isTimeDropdown: boolean = false;
+
   collection!: string;
   isLoading: boolean = false;
   isEmpty: boolean = false;
@@ -53,6 +56,12 @@ export class MagicDropdownComponent implements OnChanges {
   isExpr = false;
 
   ngOnInit() {
+    if (this.isTimeDropdown) {
+      const date = Date.now();
+      this.element.valueOptions?.forEach((value: any) => {
+        value.label = formatUnixTimestamp(date, value.key);
+      });
+    }
     if (
       this.element &&
       this.element.key &&
@@ -149,7 +158,12 @@ export class MagicDropdownComponent implements OnChanges {
       // this.element.fValue='1'
     }
     //condition for empty valueOptions
-    if(this.element.valueOptions && (this.element.valueOptions.length==0 || (this.element.valueOptions.length == 1 && Object.keys(this.element.valueOptions).length === 0))){
+    if (
+      this.element.valueOptions &&
+      (this.element.valueOptions.length == 0 ||
+        (this.element.valueOptions.length == 1 &&
+          Object.keys(this.element.valueOptions).length === 0))
+    ) {
       this.isEmpty = true;
     }
   }
@@ -405,9 +419,9 @@ export class MagicDropdownComponent implements OnChanges {
           }
           this.currentCount =
             result.result.data.paginator + this.element.valueOptions?.length;
-            this.isEmpty = false
-        }else{
-          this.isEmpty = true
+          this.isEmpty = false;
+        } else {
+          this.isEmpty = true;
         }
         // for(let i = 0; i < 30; i++){
         //   if(i % 2 == 0){
@@ -472,7 +486,7 @@ export class MagicDropdownComponent implements OnChanges {
     this.backendService.readv4(data).subscribe(
       (result: any) => {
         console.log('!! response from read', result);
-        if(result.result.data.listTable){
+        if (result.result.data.listTable) {
           if (
             this.element.valueOptions &&
             this.element.valueOptions?.length > 0
@@ -503,9 +517,9 @@ export class MagicDropdownComponent implements OnChanges {
           }
           this.currentCount =
             result.result.data.paginator + this.element.valueOptions?.length;
-          this.isEmpty = false
-        }else{
-          this.isEmpty = true
+          this.isEmpty = false;
+        } else {
+          this.isEmpty = true;
         }
         this.updatedValueOption();
         this.isLoading = false;
@@ -859,9 +873,9 @@ export class MagicDropdownComponent implements OnChanges {
               },
             );
           }
-          this.isEmpty = false
-        }else{
-          this.isEmpty = true
+          this.isEmpty = false;
+        } else {
+          this.isEmpty = true;
         }
         this.currentCount =
           result.result.data.paginator + this.element.valueOptions?.length;
@@ -911,7 +925,7 @@ export class MagicDropdownComponent implements OnChanges {
 
     this.backendService.readv4(apiInput).subscribe(
       (result) => {
-        if(result.result.data.listTable){
+        if (result.result.data.listTable) {
           if (
             this.element.valueOptions &&
             this.element.valueOptions?.length > 0
@@ -958,9 +972,9 @@ export class MagicDropdownComponent implements OnChanges {
             'Element valueOptions before updating ',
             structuredClone(this.element.valueOptions),
           );
-          this.isEmpty = false
-        }else{
-          this.isEmpty = true
+          this.isEmpty = false;
+        } else {
+          this.isEmpty = true;
         }
         this.currentCount =
           result.result.data.paginator + this.element.valueOptions?.length;

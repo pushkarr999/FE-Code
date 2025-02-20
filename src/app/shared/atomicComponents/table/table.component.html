@@ -1,6 +1,6 @@
 <!-- ! i have removed *ngIf="columnData['type'] === 'list'" to only show list view now -->
 <!-- 'max-height': sfgData.type != 'group' ? magicModeEnabled ? '87vh' : '85vh' : 'unset', -->
-   <!-- height:
+<!-- height:
    ((emptyTable && !magicModeEnabled) || isLoading) && !isInsideTableCard
      ? '320px'
      : ((emptyTable && !magicModeEnabled) || isLoading) && isInsideTableCard
@@ -10,7 +10,7 @@
          : currentView == 'list'
            ? (dataSource.data.length + 1) * 32 + 8 + 'px'
            : '' -->
-           <!-- this was height for tableCard  -->
+<!-- this was height for tableCard  -->
 <div
   class="listView"
   [ngStyle]="{
@@ -22,10 +22,8 @@
           ? '100%'
           : sfgData.sfg_type == 'group'
             ? 'stretch'
-            : (dataSource.data.length + 1) * 32 + 8 + 'px'
-              ,
+            : (dataSource.data.length + 1) * 32 + 8 + 'px',
   }"
-
   [ngClass]="{
     'max-height-87vh':
       sfgData.sfg_type != 'group' &&
@@ -49,8 +47,9 @@
     [ngClass]="[
       magicModeEnabled && !isInsideTableCard
         ? 'listViewListMagic'
-        : 'listViewListNormal',isInsideTableCard ?'':'boxShadow']
-    "
+        : 'listViewListNormal',
+      isInsideTableCard ? '' : 'boxShadow',
+    ]"
     [ngStyle]="{
       'overflow-y':
         emptyTable || isLoading
@@ -103,7 +102,7 @@
               column.value['1240'].visible.isVisible)
           "
           (click)="selectItem(column.key, $event)"
-          [id]="column.value.fieldviews_id + gridKey +column.key"
+          [id]="column.value.fieldviews_id + gridKey + column.key"
           [attr.gs-x]="column.value['1240'].layout.x"
           [attr.gs-y]="column.value['1240'].layout.y"
           [attr.gs-w]="column.value['1240'].layout.cols"
@@ -138,7 +137,10 @@
                 *ngIf="
                   printHeader && column.value['1240'].valRepresentation !== 6
                 "
-                [ngClass]="{ 'fullScreenBackground': gridKey === 'fullScreen' || gridKey === 'widget'}"
+                [ngClass]="{
+                  fullScreenBackground:
+                    gridKey === 'fullScreen' || gridKey === 'widget',
+                }"
               >
                 <!-- [ngClass]="{'position-fixed__groupby': sfgData.sfg_type === 'group' && !magicModeEnabled}" -->
                 <div
@@ -162,7 +164,10 @@
                 *ngIf="
                   printHeader && column.value['1240'].valRepresentation === 6
                 "
-                [ngClass]="{ 'fullScreenBackground': gridKey === 'fullScreen' || gridKey === 'widget'}"
+                [ngClass]="{
+                  fullScreenBackground:
+                    gridKey === 'fullScreen' || gridKey === 'widget',
+                }"
               >
                 <!-- [ngClass]="{'position-fixed__groupby': sfgData.sfg_type === 'group' && !magicModeEnabled}" -->
                 <div
@@ -278,6 +283,33 @@
                               [tableInput]="row[column?.value?.key || '_id']"
                               [fromTable]="true"
                             ></app-label-text>
+                          </div>
+                        </ng-container>
+                        <ng-container
+                          *ngIf="
+                            column.value.key !== undefined &&
+                            column.value['1240'].valRepresentation !==
+                              undefined &&
+                            VAL_REPRESENTATION[
+                              column.value['1240'].valRepresentation
+                            ] === 'READABLE_DATE_TIME'
+                          "
+                        >
+                          <div
+                            style="padding-left: 10px !important; padding: 5px"
+                            [customStyle]="column.value['1240']"
+                            class="ellipsisClass"
+                            [customToolTip]="
+                              element.name!.length >= 25
+                                ? element.name + ''
+                                : ''
+                            "
+                          >
+                            <app-readable-date-time
+                              [item]="column.value"
+                              [format]="column.value['1240'].unixFormat"
+                              [tableInput]="row[column?.value?.key || '_id']"
+                            ></app-readable-date-time>
                           </div>
                         </ng-container>
 

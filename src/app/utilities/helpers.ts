@@ -496,7 +496,7 @@ export const addAffectee = (
   commonService: CommonService,
   componentPolicy: any = null
 ) => {
-  let navbarPolicy: any = commonService.getNavbarPolicy();
+  // let navbarPolicy: any = commonService.getNavbarPolicy();
   let policy: any = commonService.getGridsterPolicy();
   let genericPolicy: any = commonService.getGenericGridsterPolicy();
   if (componentPolicy != null) {
@@ -523,7 +523,7 @@ export const addAffectee = (
             }
 
             //for navbar policy
-            addAffecteeToMatchingFields(navbarPolicy, dependentKey, field._id);
+            // addAffecteeToMatchingFields(navbarPolicy, dependentKey, field._id)
           }
         );
       }
@@ -538,7 +538,7 @@ export const addAffectee = (
           }
 
           //for navbar policy
-          addAffecteeToMatchingFields(navbarPolicy, dependentKey, field._id);
+          // addAffecteeToMatchingFields(navbarPolicy, dependentKey, field._id)
         });
       }
 
@@ -570,6 +570,13 @@ export const addAffectee = (
                     field,
                     affect.action
                   );
+                  if (policy?.footer !== undefined)
+                    matchFieldViews(
+                      policy?.footer,
+                      dependentField,
+                      field,
+                      affect.action
+                    );
                 }
                 if (!!genericPolicy) {
                   matchFieldViews(
@@ -586,27 +593,27 @@ export const addAffectee = (
                   );
                 }
                 //for navbar policy
-                if (!!navbarPolicy) {
-                  console.log('navabar policy', navbarPolicy);
-                  matchFieldViews(
-                    navbarPolicy.header,
-                    dependentField,
-                    field,
-                    affect.action
-                  );
-                  matchFieldViews(
-                    navbarPolicy.body,
-                    dependentField,
-                    field,
-                    affect.action
-                  );
-                  matchFieldViews(
-                    navbarPolicy.footer,
-                    dependentField,
-                    field,
-                    affect.action
-                  );
-                }
+                // if (!!navbarPolicy) {
+                //   console.log('navabar policy', navbarPolicy);
+                //   matchFieldViews(
+                //     navbarPolicy.header,
+                //     dependentField,
+                //     field,
+                //     affect.action,
+                //   )
+                //   matchFieldViews(
+                //     navbarPolicy.body,
+                //     dependentField,
+                //     field,
+                //     affect.action,
+                //   )
+                //   matchFieldViews(
+                //     navbarPolicy.footer,
+                //     dependentField,
+                //     field,
+                //     affect.action,
+                //   )
+                // }
               }
             }
           }
@@ -651,10 +658,26 @@ export const addAffectee = (
           }
           const bodyPath = getFullPath(policy.body, referenceField);
           if (bodyPath && perPol.affectee instanceof Set) {
-            perPol.affectee.add({ ref_id: `body.${bodyPath}`, action: action });
+            perPol.affectee.add({
+              ref_id: `body.${bodyPath}`,
+              action: action,
+            });
             if (!!perPol['1240'] && perPol['1240'].affectee instanceof Set) {
               perPol['1240'].affectee.add({
                 ref_id: `body.${bodyPath}`,
+                action: action,
+              });
+            }
+          }
+          const footerPath = getFullPath(policy.footer, referenceField);
+          if (footerPath && perPol.affectee instanceof Set) {
+            perPol.affectee.add({
+              ref_id: `footer.${footerPath}`,
+              action: action,
+            });
+            if (!!perPol['1240'] && perPol['1240'].affectee instanceof Set) {
+              perPol['1240'].affectee.add({
+                ref_id: `footer.${footerPath}`,
                 action: action,
               });
             }
@@ -696,47 +719,47 @@ export const addAffectee = (
         }
 
         //for navbar policy path
-        if (!!navbarPolicy) {
-          const headerPath = getFullPath(navbarPolicy.header, referenceField);
-          if (headerPath && perPol.affectee instanceof Set) {
-            perPol.affectee.add({
-              ref_id: `header.${headerPath}`,
-              action: action,
-            });
-            if (!!perPol['1240'] && perPol['1240'].affectee instanceof Set) {
-              perPol['1240'].affectee.add({
-                ref_id: `header.${headerPath}`,
-                action: action,
-              });
-            }
-          }
-          const bodyPath = getFullPath(navbarPolicy.body, referenceField);
-          if (bodyPath && perPol.affectee instanceof Set) {
-            perPol.affectee.add({
-              ref_id: `body.${bodyPath}`,
-              action: action,
-            });
-            if (!!perPol['1240'] && perPol['1240'].affectee instanceof Set) {
-              perPol['1240'].affectee.add({
-                ref_id: `body.${bodyPath}`,
-                action: action,
-              });
-            }
-          }
-          const footerPath = getFullPath(navbarPolicy.footer, referenceField);
-          if (footerPath && perPol.affectee instanceof Set) {
-            perPol.affectee.add({
-              ref_id: `footer.${footerPath}`,
-              action: action,
-            });
-            if (!!perPol['1240'] && perPol['1240'].affectee instanceof Set) {
-              perPol['1240'].affectee.add({
-                ref_id: `footer.${footerPath}`,
-                action: action,
-              });
-            }
-          }
-        }
+        // if (!!navbarPolicy) {
+        //   const headerPath = getFullPath(navbarPolicy.header, referenceField);
+        //   if (headerPath && perPol.affectee instanceof Set) {
+        //     perPol.affectee.add({
+        //       ref_id: `header.${headerPath}`,
+        //       action: action,
+        //     });
+        //     if (!!perPol['1240'] && perPol['1240'].affectee instanceof Set) {
+        //       perPol['1240'].affectee.add({
+        //         ref_id: `header.${headerPath}`,
+        //         action: action,
+        //       });
+        //     }
+        //   }
+        //   const bodyPath = getFullPath(navbarPolicy.body, referenceField);
+        //   if (bodyPath && perPol.affectee instanceof Set) {
+        //     perPol.affectee.add({
+        //       ref_id: `body.${bodyPath}`,
+        //       action: action
+        //     });
+        //     if (!!perPol['1240'] && perPol['1240'].affectee instanceof Set) {
+        //       perPol['1240'].affectee.add({
+        //         ref_id: `body.${bodyPath}`,
+        //         action: action,
+        //       });
+        //     }
+        //   }
+        //   const footerPath = getFullPath(navbarPolicy.footer, referenceField);
+        //   if (footerPath && perPol.affectee instanceof Set) {
+        //     perPol.affectee.add({
+        //       ref_id: `footer.${footerPath}`,
+        //       action: action
+        //     });
+        //     if (!!perPol['1240'] && perPol['1240'].affectee instanceof Set) {
+        //       perPol['1240'].affectee.add({
+        //         ref_id: `footer.${footerPath}`,
+        //         action: action,
+        //       });
+        //     }
+        //   }
+        // }
 
         console.log('Per pol defination is here ', perPol);
         if (
@@ -880,23 +903,29 @@ export const addAffectee = (
     // Start searching for the matching key in policy.body and policy.header
     searchAndAddAffectee(policy.body, true, true);
     searchAndAddAffectee(policy.header, true, true);
+    if (policy?.footer !== undefined) {
+      searchAndAddAffectee(policy.footer, true, true);
+    }
   }
 
   // Start the traversal for body and header
   if (policy) {
     traverseFields(policy?.body);
     traverseFields(policy?.header);
+    if (policy?.footer !== undefined) {
+      traverseFields(policy?.footer);
+    }
   }
   if (genericPolicy) {
     traverseFields(genericPolicy.header);
     traverseFields(genericPolicy.body);
   }
-  //for navbar policy
-  if (navbarPolicy) {
-    traverseFields(navbarPolicy.body);
-    traverseFields(navbarPolicy.header);
-    traverseFields(navbarPolicy.footer);
-  }
+  // //for navbar policy
+  // if (navbarPolicy) {
+  //   traverseFields(navbarPolicy.body);
+  //   traverseFields(navbarPolicy.header);
+  //   traverseFields(navbarPolicy.footer);
+  // }
 };
 
 export const evaluateEditCondtions = (
@@ -2714,7 +2743,7 @@ export function getDependentFieldDataByFieldView(
   let result: any = {};
   let policy: any = {};
 
-  let navbarPolicyD = commonService.getNavbarPolicy();
+  // let navbarPolicyD = commonService.getNavbarPolicy();
 
   let gridsterPolicy = commonService.getGridsterPolicy();
   let genericPolicy = commonService.getGenericGridsterPolicy();
@@ -2734,20 +2763,20 @@ export function getDependentFieldDataByFieldView(
   }
 
   //for navbar policy
-  if (navbarPolicyD) {
-    if (navbarPolicyD['header'])
-      traverseFields(
-        navbarPolicyD['header'] as { [_id: string]: FieldInterface }
-      );
-    if (navbarPolicyD['body'])
-      traverseFields(
-        navbarPolicyD['body'] as { [_id: string]: FieldInterface }
-      );
-    if (navbarPolicyD['footer'])
-      traverseFields(
-        navbarPolicyD['footer'] as { [_id: string]: FieldInterface }
-      );
-  }
+  // if (navbarPolicyD) {
+  //   if (navbarPolicyD['header'])
+  //     traverseFields(
+  //       navbarPolicyD['header'] as { [_id: string]: FieldInterface },
+  //     );
+  //   if (navbarPolicyD['body'])
+  //     traverseFields(
+  //       navbarPolicyD['body'] as { [_id: string]: FieldInterface },
+  //     );
+  //   if (navbarPolicyD['footer'])
+  //     traverseFields(
+  //       navbarPolicyD['footer'] as { [_id: string]: FieldInterface },
+  //     );
+  // }
 
   if (genericPolicy) {
     if (genericPolicy['header'])
@@ -3015,7 +3044,9 @@ export function fixLayoutWithScreenSize(
       rowsBasedOnValRepresentation[
         element[screenSize]?.valRepresentation || element.valRepresentation
       ];
-
+    if (element.key == 'datatabletesting') {
+      console.log('TABLE CARD LAYOUT ', element);
+    }
     // If `useChilds` is true, calculate rows based on children
     if (rowConfig?.useChilds && element.childs) {
       let childRows = 0;
@@ -3043,7 +3074,7 @@ export function fixLayoutWithScreenSize(
       // for(let view)
       const specificViewMap = otherViewMaps[element._id];
       const dataLimit = Math.min(
-        Math.ceil((specificViewMap.lmt || 15) * 1.25 + 1.25 + 2 + 1),
+        Math.ceil((specificViewMap.lmt || 15) * 1.25 + 2.5 + 2 + 1),
         30
       );
       // * 1.5 because each row of table(24px) is 1.5 times of container(16px)
@@ -3305,6 +3336,57 @@ export function findObjectWithValRepresentation(
   return containers;
 }
 
+export function formatUnixTimestamp(timestamp: number, format: string) {
+  // Check if timestamp is in milliseconds or seconds
+  if (timestamp.toString().length === 10) {
+    timestamp *= 1000; // Convert seconds to milliseconds
+  }
+
+  const date = new Date(timestamp);
+
+  const getWeekNumber = (d: Date) => {
+    const startDate = new Date(d.getFullYear(), 0, 1);
+    const diff = d.getTime() - startDate.getTime();
+    return (
+      'Week ' +
+      Math.ceil((diff / (1000 * 60 * 60 * 24) + startDate.getDay() + 1) / 7)
+    );
+  };
+  const hours24 = date.getHours(); // 24-hour format
+  const hours12 = hours24 % 12 || 12; // Convert to 12-hour format
+  const ampm = hours24 >= 12 ? 'PM' : 'AM';
+
+  const formatMap: any = {
+    YY: date.getFullYear().toString().substr(-2),
+    YYYY: date.getFullYear(),
+    MM: String(date.getMonth() + 1).padStart(2, '0'),
+    MMM: date.toLocaleString('en-US', { month: 'short' }).replace('.', ''),
+    MMMM: date.toLocaleString('en-US', { month: 'long' }),
+    WW: String(getWeekNumber(date)).padStart(2, '0'), // Week number
+    DD: String(date.getDate()).padStart(2, '0'),
+    DDD: date.toLocaleString('en-US', { weekday: 'short' }),
+    DDDD: date.toLocaleString('en-US', { weekday: 'long' }),
+    HH: String(hours24).padStart(2, '0'),
+    hh: String(hours12).padStart(2, '0'),
+    mm: String(date.getMinutes()).padStart(2, '0'),
+    SS: String(date.getSeconds()).padStart(2, '0'),
+    A: ampm,
+    a: ampm.toLowerCase(),
+  };
+
+  // Check if the format contains "A" or "a"
+  if (format.includes('A') || format.includes('a')) {
+    // Replace hours with 12-hour format and add AM/PM
+    formatMap['HH'] = String(hours12).padStart(2, '0');
+  } else {
+    formatMap['hh'] = String(hours24).padStart(2, '0');
+  }
+
+  return format.replace(
+    /YYYY|YY|MMMM|MMM|MM|WW|DDDD|DDD|DD|HH|hh|mm|SS|a|A/g,
+    (match) => formatMap[match]
+  );
+}
 export function mergeOldandNewValue(oldValue: any, newValue: any) {
   const newObject: any = {};
   const oldValueKeys = Object.keys(oldValue);
@@ -3957,7 +4039,7 @@ export function applyAffectedv2(
   const aff = data.field;
   const commonservice = new CommonService();
 
-  const navbarPolicy = commonService?.getNavbarPolicy();
+  // const navbarPolicy = commonService?.getNavbarPolicy();
 
   const genericPolicy = commonService?.getGenericGridsterPolicy();
   const gridsterPolicy = commonService?.getGridsterPolicy();
@@ -3984,13 +4066,13 @@ export function applyAffectedv2(
           fieldDef = findFieldByKeyInPolicy(aff, gridsterPolicy['header']);
         }
 
-        if (
-          fieldDef == undefined &&
-          navbarPolicy != undefined &&
-          navbarPolicy['header'] != undefined
-        ) {
-          fieldDef = findFieldByKeyInPolicy(aff, navbarPolicy['header']);
-        }
+        // if (
+        //   fieldDef == undefined &&
+        //   navbarPolicy != undefined &&
+        //   navbarPolicy['header'] != undefined
+        // ) {
+        //   fieldDef = findFieldByKeyInPolicy(aff, navbarPolicy['header']);
+        // }
       }
       if (!fieldDef && aff.ref_id.indexOf('body') != -1) {
         if (
@@ -4007,13 +4089,13 @@ export function applyAffectedv2(
         ) {
           fieldDef = findFieldByKeyInPolicy(aff, gridsterPolicy['body']);
         }
-        if (
-          fieldDef == undefined &&
-          navbarPolicy != undefined &&
-          navbarPolicy['body'] != undefined
-        ) {
-          fieldDef = findFieldByKeyInPolicy(aff, navbarPolicy['body']);
-        }
+        // if (
+        //   fieldDef == undefined &&
+        //   navbarPolicy != undefined &&
+        //   navbarPolicy['body'] != undefined
+        // ) {
+        //   fieldDef = findFieldByKeyInPolicy(aff, navbarPolicy['body']);
+        // }
       }
       if (!fieldDef && aff.ref_id.indexOf('footer') != -1) {
         // if (
@@ -4030,13 +4112,13 @@ export function applyAffectedv2(
         // ) {
         //   fieldDef = findFieldByKeyInPolicy(aff, gridsterPolicy['footer']);
         // }
-        if (
-          fieldDef == undefined &&
-          navbarPolicy != undefined &&
-          navbarPolicy['footer'] != undefined
-        ) {
-          fieldDef = findFieldByKeyInPolicy(aff, navbarPolicy['footer']);
-        }
+        // if (
+        //   fieldDef == undefined &&
+        //   navbarPolicy != undefined &&
+        //   navbarPolicy['footer'] != undefined
+        // ) {
+        //   fieldDef = findFieldByKeyInPolicy(aff, navbarPolicy['footer']);
+        // }
       }
 
       if (checkPolicy) {
@@ -4045,6 +4127,9 @@ export function applyAffectedv2(
         }
         if (!fieldDef && policy['body']) {
           fieldDef = findFieldByKeyInPolicy(aff, policy['body']);
+        }
+        if (!fieldDef && policy?.['footer'] !== undefined) {
+          fieldDef = findFieldByKeyInPolicy(aff, policy['footer']);
         }
       }
       // console.log("Per pol fieldDef is here ", structuredClone(fieldDef))
@@ -4061,10 +4146,16 @@ export function applyAffectedv2(
                 checkPolicy
               );
             const userCredentials = commonservice?.getUserCredentials();
-            console.log('Logging the visibility data', dependentFieldData);
+            const developerMode = commonService?.getDeveloperMode();
+            console.log(
+              'Logging the visibility data',
+              dependentFieldData,
+              developerMode
+            );
             if (dependentFieldData) {
               dependentFieldData = {
                 ...dependentFieldData,
+                developer: developerMode,
                 userCredentials: userCredentials,
               };
             }
@@ -4106,9 +4197,15 @@ export function applyAffectedv2(
                 // console.log('fieldDef supdate yess', structuredClone(fieldDef),unflattenExprR,resize);
 
                 commonService?.setReCalculateContainer(resize);
-
-                commonService?.setReCalculateNavbar(resize);
               }
+              console.log(
+                'fieldDef supdatere',
+                structuredClone(fieldDef),
+                unflattenExprR,
+                resize
+              );
+
+              commonService?.setReCalculateNavbar(true);
             }
           }
         }

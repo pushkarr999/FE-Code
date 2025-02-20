@@ -1,6 +1,6 @@
 <div
   *ngIf="widgetTypeId !== ''"
-  [id]="'widget' + ( isMagicModal ? 'fullScreen': '' ) + widgetCardId"
+  [id]="'widget' + (isMagicModal ? 'fullScreen' : '') + widgetCardId"
   style="height: 100%; width: 100%"
   [ngClass]="isError ? 'shiftUp' : ''"
 ></div>
@@ -10,7 +10,7 @@
   [ngStyle]="{ top: dataFetched ? '-100%' : '0' }"
   *ngIf="isError || widgetOptions?.series?.data?.length == 0"
 >
-<!-- {{isError}} -->
+  <!-- {{isError}} -->
   No Data Found
 </div>
 <div *ngIf="isLoading" class="overlayContainer">

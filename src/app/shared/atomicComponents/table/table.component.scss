@@ -25,7 +25,7 @@ td {
 }
 
 ::-webkit-scrollbar {
-  width: 6px;
+  width: 4px;
   flex-shrink: 0;
 }
 /* Track */
@@ -233,9 +233,8 @@ input[type="checkbox"]:disabled {
   overflow: auto;
   height: 100%;
 }
-.boxShadow{
+.boxShadow {
   box-shadow: 0px 0px 4px 0px #00000040;
-
 }
 .listViewListMagic {
   display: block;
@@ -456,6 +455,6 @@ input[type="checkbox"]:disabled {
   background-color: unset !important;
 }
 
-.fullScreenBackground{
-  background-color: #F5F3EF !important;
+.fullScreenBackground {
+  background-color: #f5f3ef !important;
 }

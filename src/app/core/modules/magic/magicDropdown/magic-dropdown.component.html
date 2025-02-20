@@ -110,6 +110,7 @@
                     : 'matOption',
                 ]"
                 *ngIf="data && data.label != '' && data.key != 'see_more'"
+                [customToolTip]="isTimeDropdown ? data.key : ''"
                 >{{ data.label }}</mat-option
               >
               <div

@@ -39,7 +39,7 @@ export class CanvasComponent implements OnInit, OnDestroy, AfterViewInit {
   @Input() element: FieldInterface = {
     name: 'Graphical Component',
   };
-  @Input() isMagicModal = false
+  @Input() isMagicModal = false;
   isLoading: boolean = false;
   DEFAULT_WIDGET_DIMENSIONS_RESTRICTIONS =
     DEFAULT_WIDGET_DIMENSIONS_RESTRICTIONS;
@@ -147,7 +147,7 @@ export class CanvasComponent implements OnInit, OnDestroy, AfterViewInit {
   ngOnDestroy(): void {
     this.addWidgetListener?.unsubscribe();
     this.ctaSubscription?.unsubscribe();
-    if(this.grid) this.grid.destroy()
+    if (this.grid) this.grid.destroy();
     // this.commonService.setCanvasState(
     //   this.element.key as string,
     //   false,

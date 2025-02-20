@@ -1,8 +1,6 @@
 import { Component, Input, OnInit, SimpleChanges } from '@angular/core';
 import FieldInterface from 'src/app/utilities/interfaces/field.interface';
-import {
-  REV_VAL_REPRESENTATION
-} from 'src/app/utilities/constants/constants';
+import { REV_VAL_REPRESENTATION } from 'src/app/utilities/constants/constants';
 
 @Component({
   selector: 'app-table-widget',
@@ -10,13 +8,11 @@ import {
   styleUrls: ['./table-widget.component.scss'],
 })
 export class TableWidgetComponent implements OnInit {
-  @Input() data: any = [
-  ];
-  @Input() fields: any = [
-  ];
-  
+  @Input() data: any = [];
+  @Input() fields: any = [];
+
   @Input('element') tableElement!: any;
-  @Input() isMagicModal = false
+  @Input() isMagicModal = false;
 
   // element:any={}
   element: any = {
@@ -47,20 +43,21 @@ export class TableWidgetComponent implements OnInit {
   isTableLoaded: boolean = false;
   ngOnInit(): void {
     this.element.fValue = this.data;
-    const downloadFieldIdx = this.fields.findIndex((field: FieldInterface) => field.key === 'download')
-    if(downloadFieldIdx != -1){
-      const downloadField = this.fields[downloadFieldIdx]
-      this.fields.splice(downloadFieldIdx, 1)
-      this.fields.push(downloadField)
-      
+    const downloadFieldIdx = this.fields.findIndex(
+      (field: FieldInterface) => field.key === 'download',
+    );
+    if (downloadFieldIdx != -1) {
+      const downloadField = this.fields[downloadFieldIdx];
+      this.fields.splice(downloadFieldIdx, 1);
+      this.fields.push(downloadField);
     }
-    
-    for(let body in this.tableElement.body){
-      if(this.tableElement.body[body]['1240'].valRepresentation === 56){
-        this.element._id = this.tableElement.body[body].widget_id
+
+    for (let body in this.tableElement.body) {
+      if (this.tableElement.body[body]['1240'].valRepresentation === 56) {
+        this.element._id = this.tableElement.body[body].widget_id;
       }
     }
-    
+
     this.fields.forEach((field: FieldInterface) => {
       console.log('$FIELD ', field);
       const id = field?._id;
@@ -73,41 +70,42 @@ export class TableWidgetComponent implements OnInit {
 
         field = structuredClone({
           ...field,
-          1240: { ...this.fieldview['view']['1240'], name:  field.name },
+          1240: { ...this.fieldview['view']['1240'], name: field.name },
         });
-        
-        if(field.key === 'download'){
-          field['1240']['valRepresentation'] = REV_VAL_REPRESENTATION['ICON']
-          field['1240']['fIcon'] = 'download'
+
+        if (field.key === 'download') {
+          field['1240']['valRepresentation'] = REV_VAL_REPRESENTATION['ICON'];
+          field['1240']['fIcon'] = 'download';
           field['1240']['edit'] = {
-            'isEditable': true
-          }
+            isEditable: true,
+          };
           field['1240']['cta'] = {
-            'click': {
+            click: {
               type: 0,
               detail: {
-                url: 'download'
-              }
-            }
-          }
+                url: 'download',
+              },
+            },
+          };
           field['1240']['theme'] = {
-            'justify-content': 'unset !important'
-          }
-          field['1240']['edit']['isEditable'] = true
-          field.edit!.isEditable = true
+            'justify-content': 'unset !important',
+          };
+          field['1240']['edit']['isEditable'] = true;
+          field.edit!.isEditable = true;
           field['1240']['canEdit'] = true;
           field.canEdit = true;
           (field as any).widget_id = this.element._id;
           field['1240'].widget_id = this.element._id;
-          maxLength = 5
-        }else if(field.key?.includes('url')){
-          field['1240']['visible']['isVisible'] = false
-          field['visible']['isVisible'] = false
-        }else if(field.key === 'ts'){
-          field['1240']['valRepresentation'] = REV_VAL_REPRESENTATION['RELATED_TEXT']
-          field.visibility = 3
-        }else if(field.key === 'name'){
-          maxLength = 25
+          maxLength = 5;
+        } else if (field.key?.includes('url')) {
+          field['1240']['visible']['isVisible'] = false;
+          field['visible']['isVisible'] = false;
+        } else if (field.key === 'ts') {
+          field['1240']['valRepresentation'] =
+            REV_VAL_REPRESENTATION['RELATED_TEXT'];
+          field.visibility = 3;
+        } else if (field.key === 'name') {
+          maxLength = 25;
         }
 
         field['1240']['layout']['cols'] = structuredClone(maxLength);
@@ -115,14 +113,14 @@ export class TableWidgetComponent implements OnInit {
       }
       this.element.childs[id as string] = field;
     });
-    
+
     this.isTableLoaded = true;
   }
-  
-  ngOnChanges(changes: SimpleChanges){
-    console.log("Changes in ngOnChanges in table Widget ", changes)
-    if(changes['data']){
-      this.element.fValue = this.data
+
+  ngOnChanges(changes: SimpleChanges) {
+    console.log('Changes in ngOnChanges in table Widget ', changes);
+    if (changes['data']) {
+      this.element.fValue = this.data;
     }
   }
   clampNumber(num: number, min: number, max: number) {

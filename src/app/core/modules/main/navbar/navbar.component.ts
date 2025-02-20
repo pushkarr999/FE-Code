@@ -19,6 +19,7 @@ import { ActivatedRoute, Router } from '@angular/router';
 import ViewMapInterface from 'src/app/utilities/interfaces/viewMap.interface';
 import { GridStackOptions } from 'gridstack';
 import { Subscription, debounceTime } from 'rxjs';
+import { applyAffectedv2, isNotPresent } from 'src/app/utilities/helpers';
 
 @Component({
   selector: 'app-navbar',
@@ -28,12 +29,24 @@ import { Subscription, debounceTime } from 'rxjs';
 export class NavbarComponent {
   getMagicToggleSubscription!: Subscription;
   getReCalculateNavbarSubscription!: Subscription;
+  applyAffecteeSubscription!: Subscription;
   ctaSubscription!: Subscription;
+  isMagicModeEnabled: boolean = false;
   constructor(
     private commonService: CommonService,
     private router: Router,
     private activatedRoute: ActivatedRoute,
-  ) {}
+  ) {
+    this.applyAffecteeSubscription = this.commonService
+      .getApplyAffectee()
+      .subscribe((data) => {
+        if (data && data.field && !this.isMagicModeEnabled) {
+          console.log('THIS IS THE DATA', data, this.navBarPolicy, this.policy);
+
+          applyAffectedv2(data, this.policy, this.commonService, true, true);
+        }
+      });
+  }
 
   hideSideNav: boolean = false;
   sideNavHover: boolean = false;
@@ -100,6 +113,12 @@ export class NavbarComponent {
   @Input() policy: { [key: string]: { [key: string]: FieldInterface } } = {};
   @Input() magicMode: boolean = false;
   ngOnInit() {
+    console.log('RESIZE NAVBARinit', this.navBarPolicy, this.policy);
+
+    if (this.router.url.includes('magic=true')) {
+      this.isMagicModeEnabled = true;
+    }
+
     //set the current dbConfig on init
     const currentKey = this.activatedRoute.snapshot.paramMap.get('key');
     let policyBody = this.policy['body'];
@@ -242,21 +261,15 @@ export class NavbarComponent {
         }, 500);
       });
 
-
-      this.getReCalculateNavbarSubscription = this.commonService
-      .getReCalculateContainer()
+    this.getReCalculateNavbarSubscription = this.commonService
+      .getReCalculateNavbar()
       .pipe(debounceTime(300))
       .subscribe((data) => {
-
-        console.log('RESIZE NAVBAR',this.navBarPolicy,this.policy)
+        console.log('RESIZE NAVBAR', this.navBarPolicy, this.policy);
         let navPolicyBody = this.policy['body'];
 
         this.fixNavbarLayout(navPolicyBody);
-
-
-
-
-      })
+      });
   }
   serialize(obj: any): string {
     return Object.keys(obj)
@@ -296,41 +309,68 @@ export class NavbarComponent {
     }, HOVER_DEBOUNCE_TIME_IN_MS);
   }
 
-  fixNavbarLayout(policy:any){
+  fixNavbarLayout(policy: any) {
+    let keys = Object.keys(policy);
+    console.log('sorr', policy, keys.length);
 
-    for(const key of Object.keys(policy)){
-      if(policy[key].layout && policy[key].layout.y!== undefined){
-        console.log('sorr',policy[key]['1240'].layout.y,policy[key]['1240']?.name)
+    for (const key of keys) {
+      if (
+        policy[key]['1240']?.layout &&
+        policy[key]['1240'].layout.y !== undefined
+      ) {
+        console.log('sorr', policy[key]['1240'].layout.y, policy[key].name);
       }
     }
-    
+
     let sortedKeys = Object.keys(policy).sort((a, b) => {
-      const valueA = policy[a].layout?.y;
-      const valueB = policy[b].layout?.y;
+      const valueA =
+        (policy[a]['1240']?.oldLayout?.y || policy[a]['1240']?.layout?.y) ??
+        Infinity; // Use Infinity if undefined
+      const valueB =
+        (policy[b]['1240']?.oldLayout?.y || policy[b]['1240']?.layout?.y) ??
+        Infinity; // Use Infinity if undefined
       return valueA - valueB;
     });
 
-    
-    let totalY = 0
-    
-    for(const elementKey of sortedKeys){
-      
-      
+    for (const elementKey of sortedKeys)
+      console.log(
+        'finalsorted Policy before',
+        policy[elementKey]['1240']?.layout?.y,
+        policy[elementKey]?.name,
+      );
+
+    let totalY = 0;
+
+    for (const elementKey of sortedKeys) {
       const element = policy[elementKey]['1240']; // Access the layout for the specific screen size
-      
-      console.log('finalsorted', element)
-      if(element?.layout && 
-        element.layout?.y!== undefined && 
-        element.layout?.rows!== undefined
-      ){
-        element.layout.y = totalY;
-        totalY += element?.layout.rows;
+      if (element && isNotPresent(element?.oldLayout)) {
+        element.oldLayout = structuredClone(element?.layout);
       }
 
+      // console.log('finalsorted', element.layout.y, element.name);
+      if (
+        element?.layout &&
+        element.layout?.y !== undefined &&
+        element.layout?.rows !== undefined &&
+        element?.visible?.isVisible !== false
+      ) {
+        element.layout.y = totalY;
+        totalY += element?.layout.rows;
+        console.log(
+          'Dorr',
+          structuredClone(element.layout.y),
+          structuredClone(totalY),
+          element.name,
+        );
+      }
     }
 
-    console.log('finalsorted Policy',policy)
-
+    for (const elementKey of sortedKeys)
+      if (policy[elementKey]['1240']?.layout?.visible?.isVisible == true)
+        console.log(
+          'finalsorted Policy after',
+          policy[elementKey]['1240']?.layout?.y,
+          policy[elementKey]?.name,
+        );
   }
-
 }

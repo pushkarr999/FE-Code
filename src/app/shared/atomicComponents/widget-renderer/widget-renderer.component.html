@@ -1,192 +1,201 @@
 <!-- <div #widgetElement> -->
-<div [id]="policy._id + (isMagicModal ? 'fullScreen': '') + 'header'" class="grid-stack widgetRendererHeader">
-    <ng-container
-      *ngFor="let item of getObjectValues(element.header); let i = index"
+<div
+  [id]="policy._id + (isMagicModal ? 'fullScreen' : '') + 'header'"
+  class="grid-stack widgetRendererHeader"
+>
+  <ng-container
+    *ngFor="let item of getObjectValues(element.header); let i = index"
+  >
+    <div
+      class="grid-stack-item"
+      [ngClass]="editMode ? 'disable-select' : ''"
+      [attr.gs-x]="item['1240'].layout.x"
+      [attr.gs-y]="item['1240'].layout.y"
+      [attr.gs-w]="item['1240'].layout.cols"
+      [attr.gs-h]="item['1240'].layout.rows"
+      [attr.gs-id]="item.fieldviews_id"
+      [id]="item._id"
+      *ngIf="
+        item &&
+        item['1240'] &&
+        item['1240'].visible &&
+        item['1240'].visible.isVisible
+      "
     >
       <div
-        class="grid-stack-item"
-        [ngClass]="editMode ? 'disable-select' : ''"
-        [attr.gs-x]="item['1240'].layout.x"
-        [attr.gs-y]="item['1240'].layout.y"
-        [attr.gs-w]="item['1240'].layout.cols"
-        [attr.gs-h]="item['1240'].layout.rows"
-        [attr.gs-id]="item.fieldviews_id"
-        [id]="item._id"
+        class="grid-stack-content"
+        style="width: 100%; margin-bottom: 6px"
         *ngIf="
-          item &&
-          item['1240'] &&
-          item['1240'].visible &&
-          item['1240'].visible.isVisible
+          item != undefined &&
+          item['1240'] != undefined &&
+          item.isVisible &&
+          item['1240'].layout != undefined
         "
       >
-        <div
-          class="grid-stack-content"
-          style="width: 100%; margin-bottom: 6px;"
+        <app-label-text
           *ngIf="
-            item != undefined &&
-            item['1240'] != undefined &&
+            item.key != undefined &&
+            item['1240'].valRepresentation != undefined &&
             item.isVisible &&
-            item['1240'].layout != undefined
+            VAL_REPRESENTATION[item['1240'].valRepresentation] == 'TEXT'
           "
-        >
-          <app-label-text
-            *ngIf="
-              item.key != undefined &&
-              item['1240'].valRepresentation != undefined &&
-              item.isVisible &&
-              VAL_REPRESENTATION[item['1240'].valRepresentation] == 'TEXT'
-            "
-            [item]="item['1240']"
-          ></app-label-text>
-          <app-paginator  *ngIf="
-          item.key != undefined &&
-          item['1240'].valRepresentation != undefined &&
-          item.isVisible &&
-          VAL_REPRESENTATION[item['1240'].valRepresentation] == 'PAGINATOR'
-        " [element]="item['1240']"></app-paginator>
-  
-          <app-icon
-            *ngIf="
-              item.key != undefined &&
-              item['1240'].valRepresentation != undefined &&
-              item.isVisible &&
-              VAL_REPRESENTATION[item['1240'].valRepresentation] == 'ICON'
-            "
-            [resourceId]="widgetId"
-            [canvasId]="canvasId"
-            [element]="item['1240']"
-            [parentPolicy]="policy"
-            [isWidgetRenderer]="true"
-          ></app-icon>
-          <app-font-awesome-icon
-            *ngIf="
-              item.key != undefined &&
-              item['1240'].valRepresentation != undefined &&
-              item.isVisible &&
-              VAL_REPRESENTATION[item['1240'].valRepresentation] ==
-                'FONT_AWESOME_ICON'
-            "
-            [resourceId]="widgetId"
-            [canvasId]="canvasId"
-            [element]="item"
-            [parentPolicy]="policy"
-            [isWidgetRenderer]="true"
-          ></app-font-awesome-icon>
-  
-          <app-toggle
-            [formControlName]="item.key"
-            *ngIf="
-              item.key &&
-              item['1240'].valRepresentation &&
-              item.isVisible &&
-              VAL_REPRESENTATION[item['1240'].valRepresentation] == 'TOGGLE'
-            "
-            [magicModeEnabled]="magicModeEnabled"
-            [element]="item"
-          ></app-toggle>
-          <app-divider
-            class="centerVertically"
-            *ngIf="
-              item['1240'].key &&
-              item['1240'].valRepresentation &&
-              item.isVisible &&
-              VAL_REPRESENTATION[item['1240'].valRepresentation] == 'DIVIDER'
-            "
-            [element]="item"
-          ></app-divider>
-          <app-textarea
-            [formControlName]="item['1240'].key"
-            *ngIf="
-              item['1240'].key !== undefined &&
-              item['1240'].valRepresentation !== undefined &&
-              item.isVisible &&
-              VAL_REPRESENTATION[item['1240'].valRepresentation] === 'TEXTAREA'
-            "
-            [element]="item['1240']"
-          ></app-textarea>
-          <app-time-dropdown
-            [formControlName]="item['1240'].key"
-            [element]="item"
-            [parent]="'widgetRenderer'"
-            [resourceId]="widgetId"
-            [isWidgetRenderer]="true"
-            [parentPolicy]="policy"
-            *ngIf="
-              item.key &&
-              item['1240'].valRepresentation &&
-              item.isVisible &&
-              VAL_REPRESENTATION[item['1240'].valRepresentation] == 'TIME_MENU'
-            "
-          ></app-time-dropdown>
-          <!-- ! ICON DROPDOWN  -->
-  
-          <app-dropdown
-            [element]="item"
-            [resourceId]="widgetId"
-            [magicModeEnabled]="magicModeEnabled"
-            [isIcon]="true"
-            *ngIf="
-              item.key &&
-              item['1240'].valRepresentation &&
-              item.isVisible &&
-              VAL_REPRESENTATION[item['1240'].valRepresentation] ==
-                'ICON_DROPDOWN'
-            "
-          ></app-dropdown>
-          <app-checkbox
-            [formControlName]="item.key"
-            *ngIf="
-              item.key &&
-              item['1240'].valRepresentation &&
-              item.isVisible &&
-              VAL_REPRESENTATION[item['1240'].valRepresentation] == 'CHECKBOX'
-            "
-          ></app-checkbox>
-          <app-textbox
-            [element]="item"
-            [magicModeEnabled]="magicModeEnabled"
-            [formControlName]="item.key"
-            *ngIf="
-              item.key &&
-              item.isVisible &&
-              item['1240'].valRepresentation &&
-              VAL_REPRESENTATION[item['1240'].valRepresentation] == 'TEXTBOX'
-            "
-          ></app-textbox>
-  
-          <app-button
-            [element]="item"
-            [resourceId]="widgetId"
-            [canvasId]="canvasId"
-            [formControlName]="item.key"
-            *ngIf="
-              item.key &&
-              item['1240'].valRepresentation &&
-              item.isVisible &&
-              VAL_REPRESENTATION[item['1240'].valRepresentation] == 'BUTTON'
-            "
-          ></app-button>
-  
-          <app-date-time-picker
-            [element]="item"
-            [magicModeEnabled]="magicModeEnabled"
-            *ngIf="
-              item.key &&
-              item['1240'].valRepresentation &&
-              item.isVisible &&
-              VAL_REPRESENTATION[item['1240'].valRepresentation] ==
-                'DATE_TIME_PICKER'
-            "
-          ></app-date-time-picker>
-        </div>
+          [item]="item['1240']"
+        ></app-label-text>
+        <app-paginator
+          *ngIf="
+            item.key != undefined &&
+            item['1240'].valRepresentation != undefined &&
+            item.isVisible &&
+            VAL_REPRESENTATION[item['1240'].valRepresentation] == 'PAGINATOR'
+          "
+          [element]="item['1240']"
+        ></app-paginator>
+
+        <app-icon
+          *ngIf="
+            item.key != undefined &&
+            item['1240'].valRepresentation != undefined &&
+            item.isVisible &&
+            VAL_REPRESENTATION[item['1240'].valRepresentation] == 'ICON'
+          "
+          [resourceId]="widgetId"
+          [canvasId]="canvasId"
+          [element]="item['1240']"
+          [parentPolicy]="policy"
+          [isWidgetRenderer]="true"
+        ></app-icon>
+        <app-font-awesome-icon
+          *ngIf="
+            item.key != undefined &&
+            item['1240'].valRepresentation != undefined &&
+            item.isVisible &&
+            VAL_REPRESENTATION[item['1240'].valRepresentation] ==
+              'FONT_AWESOME_ICON'
+          "
+          [resourceId]="widgetId"
+          [canvasId]="canvasId"
+          [element]="item"
+          [parentPolicy]="policy"
+          [isWidgetRenderer]="true"
+        ></app-font-awesome-icon>
+
+        <app-toggle
+          [formControlName]="item.key"
+          *ngIf="
+            item.key &&
+            item['1240'].valRepresentation &&
+            item.isVisible &&
+            VAL_REPRESENTATION[item['1240'].valRepresentation] == 'TOGGLE'
+          "
+          [magicModeEnabled]="magicModeEnabled"
+          [element]="item"
+        ></app-toggle>
+        <app-divider
+          class="centerVertically"
+          *ngIf="
+            item['1240'].key &&
+            item['1240'].valRepresentation &&
+            item.isVisible &&
+            VAL_REPRESENTATION[item['1240'].valRepresentation] == 'DIVIDER'
+          "
+          [element]="item"
+        ></app-divider>
+        <app-textarea
+          [formControlName]="item['1240'].key"
+          *ngIf="
+            item['1240'].key !== undefined &&
+            item['1240'].valRepresentation !== undefined &&
+            item.isVisible &&
+            VAL_REPRESENTATION[item['1240'].valRepresentation] === 'TEXTAREA'
+          "
+          [element]="item['1240']"
+        ></app-textarea>
+        <app-time-dropdown
+          [formControlName]="item['1240'].key"
+          [element]="item"
+          [parent]="'widgetRenderer'"
+          [resourceId]="widgetId"
+          [isWidgetRenderer]="true"
+          [parentPolicy]="policy"
+          *ngIf="
+            item.key &&
+            item['1240'].valRepresentation &&
+            item.isVisible &&
+            VAL_REPRESENTATION[item['1240'].valRepresentation] == 'TIME_MENU'
+          "
+        ></app-time-dropdown>
+        <!-- ! ICON DROPDOWN  -->
+
+        <app-dropdown
+          [element]="item"
+          [resourceId]="widgetId"
+          [magicModeEnabled]="magicModeEnabled"
+          [isIcon]="true"
+          *ngIf="
+            item.key &&
+            item['1240'].valRepresentation &&
+            item.isVisible &&
+            VAL_REPRESENTATION[item['1240'].valRepresentation] ==
+              'ICON_DROPDOWN'
+          "
+        ></app-dropdown>
+        <app-checkbox
+          [formControlName]="item.key"
+          *ngIf="
+            item.key &&
+            item['1240'].valRepresentation &&
+            item.isVisible &&
+            VAL_REPRESENTATION[item['1240'].valRepresentation] == 'CHECKBOX'
+          "
+        ></app-checkbox>
+        <app-textbox
+          [element]="item"
+          [magicModeEnabled]="magicModeEnabled"
+          [formControlName]="item.key"
+          *ngIf="
+            item.key &&
+            item.isVisible &&
+            item['1240'].valRepresentation &&
+            VAL_REPRESENTATION[item['1240'].valRepresentation] == 'TEXTBOX'
+          "
+        ></app-textbox>
+
+        <app-button
+          [element]="item"
+          [resourceId]="widgetId"
+          [canvasId]="canvasId"
+          [formControlName]="item.key"
+          *ngIf="
+            item.key &&
+            item['1240'].valRepresentation &&
+            item.isVisible &&
+            VAL_REPRESENTATION[item['1240'].valRepresentation] == 'BUTTON'
+          "
+        ></app-button>
+
+        <app-date-time-picker
+          [element]="item"
+          [magicModeEnabled]="magicModeEnabled"
+          *ngIf="
+            item.key &&
+            item['1240'].valRepresentation &&
+            item.isVisible &&
+            VAL_REPRESENTATION[item['1240'].valRepresentation] ==
+              'DATE_TIME_PICKER'
+          "
+        ></app-date-time-picker>
       </div>
-    </ng-container>
+    </div>
+  </ng-container>
 </div>
 
-<div #rendererBody class="rendererBody" [id]="policy._id + (isMagicModal ? 'fullScreen' : '') +  'rendererBody'">
- 
+<div
+  #rendererBody
+  class="rendererBody"
+  [id]="policy._id + (isMagicModal ? 'fullScreen' : '') + 'rendererBody'"
+>
   <div
-    [id]="policy._id + (isMagicModal ? 'fullScreen': '') + 'body'"
+    [id]="policy._id + (isMagicModal ? 'fullScreen' : '') + 'body'"
     class="grid-stack"
     [ngStyle]="{
       visibility: gridInitialized ? 'visible' : 'hidden',
@@ -222,7 +231,7 @@
             item['1240'].visible &&
             item['1240'].visible.isVisible
           "
-          [ngStyle]="{height: isMagicModal ? 'inherit': ''}"
+          [ngStyle]="{ height: isMagicModal ? 'inherit' : '' }"
         >
           <div
             class="grid-stack-content widgetBuilder"
@@ -235,7 +244,7 @@
             "
           >
             <app-widget-builder
-            *ngIf="!isLoading"
+              *ngIf="!isLoading"
               class="widgetBuilder"
               [resourceId]="widgetId"
               [widgetData]="item"
@@ -279,7 +288,11 @@
     </ng-container>
     <!-- {{widgetData?.series?.data|json}} -->
     <ng-container
-      *ngIf="(widgetData?.series?.data?.length == 0 || ((widgetData==null||widgetData.length==0) && isError)) && isCard"
+      *ngIf="
+        (widgetData?.series?.data?.length == 0 ||
+          ((widgetData == null || widgetData.length == 0) && isError)) &&
+        isCard
+      "
     >
       <div class="noDataFound">No Data Found</div>
     </ng-container>
@@ -294,6 +307,7 @@
         [attr.gs-w]="dynamicLayout[dynamicLayoutIndex][index].w" [attr.gs-h]="dynamicLayout[dynamicLayoutIndex][index].h" [attr.widgetId]="item._id + policy._id" [attr.gs-id]="item.fieldviews_id" [id]="item._id" -->
 
         <!-- grid-stack-item field  -->
+
         <div
           class="cardValues"
           [ngClass]="getClasses('param' + index)"
@@ -306,7 +320,7 @@
               color: widgetData.series.data[index].labelColor
                 ? widgetData.series.data[index].labelColor
                 : '',
-              'font-size': widgetData.labelFontSize+'px',
+              'font-size': widgetData.labelFontSize + 'px',
             }"
           >
             {{ item.name }}
@@ -327,20 +341,26 @@
               color: widgetData.series.data[index].timeColor
                 ? widgetData.series.data[index].timeColor
                 : '',
-              'font-size': widgetData.timeFontSize+'px',
+              'font-size': widgetData.timeFontSize + 'px',
             }"
           >
             {{ item.time }}
           </div>
         </div>
 
-        <app-icon [ngStyle]="{ 'grid-area': 'icon' }" *ngIf="
-              widgetData?.theme?.showIcon &&
-              cardElement.key != undefined &&
-              cardElement['1240'].valRepresentation != undefined &&
-              cardElement.isVisible &&
-              VAL_REPRESENTATION[cardElement['1240'].valRepresentation] == 'ICON'
-            " [resourceId]="widgetId" [canvasId]="canvasId" [element]="cardElement['1240']"></app-icon>
+        <app-icon
+          [ngStyle]="{ 'grid-area': 'icon' }"
+          *ngIf="
+            widgetData?.theme?.showIcon &&
+            cardElement.key != undefined &&
+            cardElement['1240'].valRepresentation != undefined &&
+            cardElement.isVisible &&
+            VAL_REPRESENTATION[cardElement['1240'].valRepresentation] == 'ICON'
+          "
+          [resourceId]="widgetId"
+          [canvasId]="canvasId"
+          [element]="cardElement['1240']"
+        ></app-icon>
         <!-- {{cardElement['1240'].valRepresentation}} -->
         <app-font-awesome-icon
           *ngIf="
@@ -351,18 +371,24 @@
             VAL_REPRESENTATION[cardElement['1240'].valRepresentation] ==
               'FONT_AWESOME_ICON'
           "
-          [ngStyle]="{'font-size':widgetData.iconSize +'px', 'color':widgetData.iconColor}"
+          [ngStyle]="{
+            'font-size': widgetData.iconSize + 'px',
+            color: widgetData.iconColor,
+            'grid-area': 'icon',
+          }"
           [element]="cardElement"
         ></app-font-awesome-icon>
       </ng-container>
-      
+
       <ng-container
         *ngIf="(widgetData?.series?.data?.length == 0 || isError) && !isCard"
       >
         <div class="noDataFound">No Data Found</div>
       </ng-container>
     </ng-container>
-    <ng-container *ngIf="isUiBuilder && !isError && widgetData?.series?.data?.length !== 0">
+    <ng-container
+      *ngIf="isUiBuilder && !isError && widgetData?.series?.data?.length !== 0"
+    >
       <ng-container
         *ngFor="let item of getObjectValues(element.body); let i = index"
       >
@@ -379,7 +405,7 @@
           [attr.gs-id]="item.fieldviews_id"
           [id]="item._id"
           *ngIf="item && item['1240']"
-          [ngStyle]="{height: isMagicModal ? 'inherit' : ''}"
+          [ngStyle]="{ height: isMagicModal ? 'inherit' : '' }"
         >
           <app-toggle
             *ngIf="
@@ -458,7 +484,9 @@
       </ng-container>
       <!-- <app-ui-builder [gridsterPolicy]="element.body" style="position: relative;" ></app-ui-builder> -->
     </ng-container>
-    <ng-container *ngIf="isUiBuilder && (isError || widgetData?.series?.data?.length === 0)">
+    <ng-container
+      *ngIf="isUiBuilder && (isError || widgetData?.series?.data?.length === 0)"
+    >
       <div class="noDataFound">No Data Found</div>
     </ng-container>
   </div>

@@ -22,7 +22,7 @@ import {
   makeGridsterPolicy,
   newGETFormat,
   showAPIStatus,
-  addAffectee
+  addAffectee,
 } from 'src/app/utilities/helpers';
 
 import { MagicExpressionBuilderComponent } from '../../magic/magic-expression-builder/magic-expression-builder.component';
@@ -59,6 +59,7 @@ export class MainComponent {
   developerModeEnabled: boolean = false;
   sourceCollection: string = '';
 
+  shouldRerender: boolean = false;
   isLoading: Boolean = false;
   magicModeLoader: boolean = false;
   magicModeToggleSubscription!: Subscription;
@@ -124,6 +125,12 @@ export class MainComponent {
       queryParams: newQuery,
       queryParamsHandling: 'merge', // remove to replace all query params by provided
     });
+
+    //to trigger re-rendering (unstable)
+    this.shouldRerender = true;
+    setTimeout(() => {
+      this.shouldRerender = false;
+    }, 2000);
   }
   ngOnInit() {
     console.log('main component init', window.location.host);
@@ -367,6 +374,13 @@ export class MainComponent {
           !this.router.url.includes('/graphical?')
         ) {
           this.router.navigate([], { queryParams: { ...params, magic: true } });
+        }
+
+        if (params['developer'] == 'true') {
+          this.developerModeEnabled = true;
+          this.commonService.setDeveloperModeSubscription(
+            this.developerModeEnabled,
+          );
         }
       },
     );
@@ -919,14 +933,14 @@ export class MainComponent {
 
         const navbarFields = result.result.fields;
         const modalFields: any = {};
-        const modalFieldData:any=[]
+        const modalFieldData: any = [];
         navbarFields.forEach((field: FieldInterface) => {
           if (field.fType == 12 || field.fType == 21) {
             modalFields[field.key + ''] = field._id;
             modalFieldData.push(field);
           }
         });
-        this.commonService.setNavbarFieldsData(modalFieldData)
+        this.commonService.setNavbarFieldsData(modalFieldData);
         this.commonService.setNavbarFields(modalFields);
 
         // ! softCode this later
@@ -989,6 +1003,8 @@ export class MainComponent {
         );
         this.commonService.setNavbarPolicy(this.navbarPolicy);
         let firstObj = Object.values(this.navbarPolicy.body)[0];
+
+        addAffectee(this.commonService, this.navbarPolicy);
 
         const modelExists = this.checkModelExist(this.navbarPolicy['body']);
         if (modelExists) {

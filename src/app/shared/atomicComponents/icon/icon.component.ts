@@ -26,7 +26,7 @@ export class IconComponent {
 
   constructor(private commonService: CommonService) {}
   ngOnInit() {
-    console.log('checkboxsss,',this.element)
+    console.log('checkboxsss,', this.element);
     if (this.element && this.element.hasOwnProperty('childs')) {
       for (let childs in this.element['childs']) {
         if (this.element['childs'][childs] !== undefined) {
@@ -56,7 +56,7 @@ export class IconComponent {
     ) {
       this.isMenuOpen = !this.isMenuOpen;
       console.log('In callCta of icon component', this.isMenuOpen);
-      if(this.resourceId) element.resourceId = this.resourceId
+      if (this.resourceId) element.resourceId = this.resourceId;
       this.commonService.callCta(element);
     }
   }

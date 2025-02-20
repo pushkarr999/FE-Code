@@ -19,7 +19,7 @@ import {
   ALLOWED_PLACEHOLDER,
   VAL_REPRESENTATION,
   REV_VAL_REPRESENTATION,
-  REV_TYPE_ENUM
+  REV_TYPE_ENUM,
 } from 'src/app/utilities/constants/constants';
 import FieldInterface from 'src/app/utilities/interfaces/field.interface';
 import { BackendService } from 'src/app/core/commonServices/backend.service';
@@ -44,7 +44,7 @@ export class WidgetRendererComponent implements AfterViewInit, OnDestroy {
   @Input() viewMapId: string = '';
   @Input() policy: any;
   @Input() canvasId: any;
-  @Input() isMagicModal = false
+  @Input() isMagicModal = false;
   @ViewChild('rendererBody', { static: true }) widgetElement!: ElementRef;
   private observer!: IntersectionObserver;
   isLoading: boolean = true;
@@ -79,8 +79,8 @@ export class WidgetRendererComponent implements AfterViewInit, OnDestroy {
   roomId!: string;
   socketConnected: any;
   parameterFields: any;
-  activePageNumber = 1
-  pageListenerSubscription!: Subscription
+  activePageNumber = 1;
+  pageListenerSubscription!: Subscription;
   // dynamicLayout: any[] = [
   //   [
   //     {
@@ -129,8 +129,39 @@ export class WidgetRendererComponent implements AfterViewInit, OnDestroy {
     }
   }
 
+  // adjustCardLayout(layout: string, noOfParams: number): any {
+  //   // console.log('$adjustCardLayout ', layout);
+  //   if (layout != undefined) {
+  //     let layoutArray = this.parseInputString(layout);
+
+  //     layoutArray.forEach((layoutRow: any, layoutRowIndex: any) => {
+  //       let newLayoutRow: any = [];
+
+  //       layoutRow.forEach((layoutCell: any, layoutCellIndex: number) => {
+  //         if (this.hasNumberGreaterThan(layoutCell, noOfParams)) {
+  //           layoutCell = '.';
+  //         } else if (
+  //           layoutCell.includes('icon') &&
+  //           this.widgetData?.theme?.showIcon != true
+  //         ) {
+  //           layoutCell = '.';
+  //         }
+  //         newLayoutRow.push(layoutCell);
+  //       });
+
+  //       layoutArray[layoutRowIndex] = newLayoutRow;
+  //       console.log("$LOGGING LAYOUTARRAY FOR CHECKING CARD LAYOUT", layoutArray);
+  //     });
+  //     layoutArray = this.removeExcessDots(layoutArray);
+  //     const newArea = this.reverseParseInputString(layoutArray);
+  //     // console.log('$newLayoutRow ', layoutArray, newArea);
+  //     return newArea;
+  //   } else {
+  //     return null;
+  //   }
+  // }
+
   adjustCardLayout(layout: string, noOfParams: number): any {
-    // console.log('$adjustCardLayout ', layout);
     if (layout != undefined) {
       let layoutArray = this.parseInputString(layout);
 
@@ -151,13 +182,30 @@ export class WidgetRendererComponent implements AfterViewInit, OnDestroy {
 
         layoutArray[layoutRowIndex] = newLayoutRow;
       });
+
       layoutArray = this.removeExcessDots(layoutArray);
+
+      // Remove consecutive dots at the end
+      layoutArray = this.removeTrailingDots(layoutArray);
+
       const newArea = this.reverseParseInputString(layoutArray);
-      // console.log('$newLayoutRow ', layoutArray, newArea);
+      console.log('$newLayoutRow ', layoutArray, newArea);
       return newArea;
     } else {
       return null;
     }
+  }
+  removeTrailingDots(layoutArray: any[]): any[] {
+    for (let i = layoutArray.length - 1; i >= 0; i--) {
+      // Check if all elements in the row are dots
+      const allDots = layoutArray[i].every((cell: any) => cell === '.');
+      if (allDots) {
+        layoutArray.pop(); // Remove the last row
+      } else {
+        break; // Stop when a row with non-dot elements is found
+      }
+    }
+    return layoutArray;
   }
 
   removeExcessDots(input: string[][]): string[][] {
@@ -259,7 +307,9 @@ export class WidgetRendererComponent implements AfterViewInit, OnDestroy {
   }
   setBodyHeight() {
     const bodyElement = document.getElementById(
-      this.policy._id + (this.isMagicModal ? 'fullScreen' : '') + 'rendererBody',
+      this.policy._id +
+        (this.isMagicModal ? 'fullScreen' : '') +
+        'rendererBody',
     ) as HTMLElement;
 
     const bodyHeight = bodyElement.clientHeight;
@@ -275,14 +325,14 @@ export class WidgetRendererComponent implements AfterViewInit, OnDestroy {
     this.cardElement = findObjectWithValRepresentation(
       this.element.body,
       '1240',
-    7,
+      7,
       [],
     )[0];
-    if(isNotPresent(this.cardElement)){
+    if (isNotPresent(this.cardElement)) {
       this.cardElement = findObjectWithValRepresentation(
         this.element.body,
         '1240',
-    52,
+        52,
         [],
       )[0];
     }
@@ -460,19 +510,23 @@ export class WidgetRendererComponent implements AfterViewInit, OnDestroy {
         // this.element.fValue.push(data)
       });
 
-    this.pageListenerSubscription = this.commonService.getGroupbyPagination().pipe(debounceTime(300)).subscribe((page_data) => {
-      console.log("Page Listener Subscription ", page_data)
-      if(page_data.group.widget_id === this.widgetInformation['_id']){
-        this.activePageNumber = page_data.page
-        this.callReadWidget(this.widgetInformation)
-      }
-    })
+    this.pageListenerSubscription = this.commonService
+      .getGroupbyPagination()
+      .pipe(debounceTime(300))
+      .subscribe((page_data) => {
+        console.log('Page Listener Subscription ', page_data);
+        if (page_data.group.widget_id === this.widgetInformation['_id']) {
+          this.activePageNumber = page_data.page;
+          this.callReadWidget(this.widgetInformation);
+        }
+      });
   }
   ngOnDestroy(): void {
     if (this.ctaListener) this.ctaListener?.unsubscribe();
     if (this.widgetDataSubscription) this.widgetDataSubscription.unsubscribe();
     if (this.socketDataListener) this.socketDataListener.unsubscribe();
-    if(this.pageListenerSubscription) this.pageListenerSubscription.unsubscribe()
+    if (this.pageListenerSubscription)
+      this.pageListenerSubscription.unsubscribe();
     this.socketService.leaveRoom(this.roomId, this.socketConnected);
     this.socketConnected = undefined;
     this.commonService.setSocketConnected(this.socketConnected);
@@ -557,7 +611,8 @@ export class WidgetRendererComponent implements AfterViewInit, OnDestroy {
     ) {
       readData.fields['limit'] =
         `${matchingWidget['widgetField']['key']} limit ${matchingWidget.dataLimit}`;
-      readData.fields['skip'] = `${matchingWidget['widgetField']['key']} skip ${(this.activePageNumber - 1) * matchingWidget.dataLimit}`
+      readData.fields['skip'] =
+        `${matchingWidget['widgetField']['key']} skip ${(this.activePageNumber - 1) * matchingWidget.dataLimit}`;
     }
     if (
       !isNotPresent(matchingWidget.dataSortBy) &&
@@ -624,7 +679,6 @@ export class WidgetRendererComponent implements AfterViewInit, OnDestroy {
   processReadWidget(read: any, matchingWidget: any) {
     // read=structuredClone(read);
 
-
     let options = read.body.result.data[this.policy.key];
     if (isNotPresent(options?.series)) {
       options = { ...options, series: { data: {} } };
@@ -657,38 +711,51 @@ export class WidgetRendererComponent implements AfterViewInit, OnDestroy {
     }
     if (this.isUiBuilder) {
       // console.log('$UIBUILder ', this.element.body, this.widgetData);
-      const headerIds = Object.keys(this.element.header)
-      headerIds.forEach((id:string) => {
-        if(this.element.header[id].key === 'tablePaginator' && this.element.header[id].fType === REV_TYPE_ENUM['COUNT']){
-          console.log("Header paginator key ", this.element.header[id])
-          this.element.header[id].fValue = this.widgetData.series.paginator
-          this.element.header[id].itemPerPage = 10
-          this.element.header[id].pageNumber = this.activePageNumber
-          this.element.header[id]['1240'].fValue = this.widgetData.series.paginator
-          this.element.header[id]['1240'].itemPerPage = matchingWidget.dataLimit
-          this.element.header[id]['1240'].pageNumber = this.activePageNumber
-          this.element.header[id]['1240'].widget_id = matchingWidget['_id']
-          this.element.header[id]['1240'].page_type = "group"
-          this.element.header = structuredClone(this.element.header)
+      const headerIds = Object.keys(this.element.header);
+      headerIds.forEach((id: string) => {
+        if (
+          this.element.header[id].key === 'tablePaginator' &&
+          this.element.header[id].fType === REV_TYPE_ENUM['COUNT']
+        ) {
+          console.log('Header paginator key ', this.element.header[id]);
+          this.element.header[id].fValue = this.widgetData.series.paginator;
+          this.element.header[id].itemPerPage = 10;
+          this.element.header[id].pageNumber = this.activePageNumber;
+          this.element.header[id]['1240'].fValue =
+            this.widgetData.series.paginator;
+          this.element.header[id]['1240'].itemPerPage =
+            matchingWidget.dataLimit;
+          this.element.header[id]['1240'].pageNumber = this.activePageNumber;
+          this.element.header[id]['1240'].widget_id = matchingWidget['_id'];
+          this.element.header[id]['1240'].page_type = 'group';
+          this.element.header = structuredClone(this.element.header);
         }
-      })
+      });
       const bodyIds = Object.keys(this.element.body);
       bodyIds.forEach((id: string) => {
         // console.log('$setFVUALE ', this.element.body[id]);
         if (this.element.body[id].key == matchingWidget['widgetField']['key']) {
-          this.element.body[id].widget_id = matchingWidget['_id']
-          this.element.body[id].fValue = structuredClone(this.widgetData?.series?.data);
-          this.element.body[id]['1240'].fValue = structuredClone(this.widgetData?.series?.data);
+          this.element.body[id].widget_id = matchingWidget['_id'];
+          this.element.body[id].fValue = structuredClone(
+            this.widgetData?.series?.data,
+          );
+          this.element.body[id]['1240'].fValue = structuredClone(
+            this.widgetData?.series?.data,
+          );
         }
       });
     }
     this.isLoading = false;
-    console.log('$processReadWidget ',this.isLoading);
+    console.log('$processReadWidget ', this.isLoading);
   }
   renderOptions() {
-    const headerElement = document.getElementById(this.policy._id + (this.isMagicModal ? 'fullScreen': '') + 'header');
+    const headerElement = document.getElementById(
+      this.policy._id + (this.isMagicModal ? 'fullScreen' : '') + 'header',
+    );
     const bodyElement = document.getElementById(
-      this.policy._id + (this.isMagicModal ? 'fullScreen' : '') + 'rendererBody',
+      this.policy._id +
+        (this.isMagicModal ? 'fullScreen' : '') +
+        'rendererBody',
     );
     if (this.widgetData?.theme?.cardBodyColor) {
       this.renderer.setStyle(
@@ -730,7 +797,7 @@ export class WidgetRendererComponent implements AfterViewInit, OnDestroy {
             this.updateApi(element);
             break;
           case 'download':
-            this.downloadFile(element)
+            this.downloadFile(element);
             break;
         }
       }
@@ -837,11 +904,20 @@ export class WidgetRendererComponent implements AfterViewInit, OnDestroy {
                 'Widget information is here ',
                 this.widgetInformation,
               );
-              if (this.widgetInformation.buildertype === 2 || this.widgetInformation.builderType === 2) {
+              if (
+                this.widgetInformation.buildertype === 2 ||
+                this.widgetInformation.builderType === 2
+              ) {
                 this.isCard = true;
-              } else if (this.widgetInformation.buildertype === 3 || this.widgetInformation.builderType === 3) {
+              } else if (
+                this.widgetInformation.buildertype === 3 ||
+                this.widgetInformation.builderType === 3
+              ) {
                 this.isUiBuilder = true;
-              } else if (this.widgetInformation.buildertype === 4||this.widgetInformation.builderType === 4) {
+              } else if (
+                this.widgetInformation.buildertype === 4 ||
+                this.widgetInformation.builderType === 4
+              ) {
                 this.isImageWidget = true;
               }
               if (isNotPresent(options)) {
@@ -893,7 +969,9 @@ export class WidgetRendererComponent implements AfterViewInit, OnDestroy {
   private initializeGridStack(): void {
     console.log('initializeGridStack ', this.element);
 
-    let headerElement = document.getElementById(this.policy._id + (this.isMagicModal ? 'fullScreen': '') + 'header');
+    let headerElement = document.getElementById(
+      this.policy._id + (this.isMagicModal ? 'fullScreen' : '') + 'header',
+    );
 
     if (headerElement) {
       if (this.gridHeader) {
@@ -946,7 +1024,9 @@ export class WidgetRendererComponent implements AfterViewInit, OnDestroy {
       // // this.applyCustomColumnStyles(60);
     }
 
-    let bodyELement = document.getElementById(this.policy._id + (this.isMagicModal ? 'fullScreen': '') + 'body');
+    let bodyELement = document.getElementById(
+      this.policy._id + (this.isMagicModal ? 'fullScreen' : '') + 'body',
+    );
     if (bodyELement) {
       if (this.gridBody) {
         this.gridBody.destroy(false); // Destroy the existing GridStack instance to reinitialize
@@ -1142,7 +1222,9 @@ export class WidgetRendererComponent implements AfterViewInit, OnDestroy {
   calculateHeight(heightPercentage: number, id: string): number {
     // Get the body element which has the chart/widget
     const bodyElement = document.getElementById(
-      this.policy._id + (this.isMagicModal ? 'fullScreen': '') + 'rendererBody',
+      this.policy._id +
+        (this.isMagicModal ? 'fullScreen' : '') +
+        'rendererBody',
     );
     // const headerElement =document.getElementById(this.policy._id + 'header')
     // Get the widget element whose height has to be fixed.
@@ -1209,20 +1291,37 @@ export class WidgetRendererComponent implements AfterViewInit, OnDestroy {
     }
   }
 
-  downloadFile(element: FieldInterface){
-    if(this.widgetInformation['_id'] === (element as any).widget_id){
-      const resourceId = element.resourceId
-      console.log("Download File is here ", resourceId, " recordByResourceId ", this.widgetInformation, " element ", element)
-      const recordByResourceId = this.widgetData.series.data.find((d: any) => d._id === resourceId)
+  downloadFile(element: FieldInterface) {
+    if (this.widgetInformation['_id'] === (element as any).widget_id) {
+      const resourceId = element.resourceId;
+      console.log(
+        'Download File is here ',
+        resourceId,
+        ' recordByResourceId ',
+        this.widgetInformation,
+        ' element ',
+        element,
+      );
+      const recordByResourceId = this.widgetData.series.data.find(
+        (d: any) => d._id === resourceId,
+      );
       // if(recordByResourceId){
-        const url = recordByResourceId.faultimageurl != undefined ? recordByResourceId.faultimageurl : recordByResourceId.videourl != undefined ? recordByResourceId.videourl : null
-        if(url){
-          this._backendService.downloadFile(url).subscribe((blob) => {
-            saveAs(blob, `${recordByResourceId.name}${recordByResourceId.ts}${url.slice(url.lastIndexOf("."))}`)
-          })
-        }else{
-          console.log("URL not present")
-        }
+      const url =
+        recordByResourceId.faultimageurl != undefined
+          ? recordByResourceId.faultimageurl
+          : recordByResourceId.videourl != undefined
+            ? recordByResourceId.videourl
+            : null;
+      if (url) {
+        this._backendService.downloadFile(url).subscribe((blob) => {
+          saveAs(
+            blob,
+            `${recordByResourceId.name}${recordByResourceId.ts}${url.slice(url.lastIndexOf('.'))}`,
+          );
+        });
+      } else {
+        console.log('URL not present');
+      }
       // }
     }
   }

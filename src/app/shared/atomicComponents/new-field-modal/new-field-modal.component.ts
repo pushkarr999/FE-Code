@@ -144,7 +144,7 @@ export class NewFieldModalComponent implements OnInit, AfterViewInit {
     fValue: '',
     placeHolder: 'Choose a Data Type',
   };
-  
+
   selectValueOptions: any = [
     {
       key: '0',
@@ -292,7 +292,7 @@ export class NewFieldModalComponent implements OnInit, AfterViewInit {
     ) {
       this.data.item.data[0]['name'] = this.labelField.fValue;
       this.data.item.data[0]['key'] = this.keyField.fValue.replace(/\s/g, '');
-      
+
       console.log('$data ', this.data);
       if (
         (this.buttonId === '5' || this.buttonId === '16') &&

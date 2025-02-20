@@ -714,7 +714,7 @@ export class GraphicalViewComponent implements OnInit, OnDestroy {
         let widgetCardField = this.widgetCardFields.filter(
           (obj: any) => obj._id == widgetCardId,
         )[0];
-          console.log("Logging widgetcardfield",widgetCardField)
+        console.log('Logging widgetcardfield', widgetCardField);
         let widgetCardWidgetId = widgetCardField.value;
         let widgetCardViewMap = this.widgetsViewMapPerCard[widgetCardId];
         let widgetData = data[this.canvasKeys[0]].filter(
@@ -772,7 +772,8 @@ export class GraphicalViewComponent implements OnInit, OnDestroy {
                 console.log(
                   'Projection for $canvasjet ',
                   widget._id,
-                  widgetValueInField,field
+                  widgetValueInField,
+                  field,
                 );
                 if (widget._id == widgetValueInField) {
                   widget['widgetCardId'] = widgetCard._id;
@@ -891,25 +892,25 @@ export class GraphicalViewComponent implements OnInit, OnDestroy {
       }
     }, LOADER_FALLBACK_TIMEOUT);
   }
-  
-  openFullScreenModal(){
-    console.log("Opening full screen modal ", this.widgetsViewMap)
-    if(!this.isMagicModeEnabled){
+
+  openFullScreenModal() {
+    console.log('Opening full screen modal ', this.widgetsViewMap);
+    if (!this.isMagicModeEnabled) {
       const data = {
         dashboardViewMap: structuredClone(this.dashBoardViewMap),
         widgetCardFields: structuredClone(this.widgetCardFields),
         isEmpty: this.isEmpty,
         gridOptions: structuredClone(this.gridOptions),
-        viewMap: structuredClone(this.viewMap)
-      }
-      
+        viewMap: structuredClone(this.viewMap),
+      };
+
       const fullScreenModal = this.dialog.open(FullScreenComponent, {
-        width: "100vw",
+        width: '100vw',
         height: '100vh',
         maxWidth: '100vw',
         disableClose: true,
-        data: data
-      })
+        data: data,
+      });
     }
   }
 }

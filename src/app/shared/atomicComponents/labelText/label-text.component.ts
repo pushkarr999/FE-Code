@@ -123,9 +123,9 @@ export class LabelTextComponent implements OnInit {
         } else {
           // this.item.fValue = '--'
         }
-      } else if (this.item.fType == REV_TYPE_ENUM['DATETIME']){
-        console.log("Date time is here ", this.tableInput)
-        const date = new Date(this.tableInput * 1000)
+      } else if (this.item.fType == REV_TYPE_ENUM['DATETIME']) {
+        console.log('Date time is here ', this.tableInput);
+        const date = new Date(this.tableInput * 1000);
         const day = date.getDate();
         const month = date.toLocaleString('default', { month: 'long' });
         const year = date.getFullYear();
