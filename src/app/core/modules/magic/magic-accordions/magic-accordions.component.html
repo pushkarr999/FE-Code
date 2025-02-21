@@ -238,7 +238,10 @@
       ></app-magic-dropdown>
 
       <app-magic-dropdown
-        *ngIf="element['1240.valRepresentation'] == 58"
+        *ngIf="
+          element['1240.valRepresentation'] == 58 ||
+          element['1240.readRepresentation'] == 58
+        "
         [element]="unixFormat"
         (selectEmitter)="setProperty($event.value, unixFormat.key)"
         [isTimeDropdown]="true"

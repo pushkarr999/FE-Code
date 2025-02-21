@@ -3387,6 +3387,28 @@ export function formatUnixTimestamp(timestamp: number, format: string) {
     (match) => formatMap[match]
   );
 }
+export function formatTimeInDay(seconds: number, format: string): string {
+  if (seconds < 0 || seconds >= 86400) {
+    throw new Error('Seconds must be between 0 and 86399');
+  }
+
+  const hours24 = Math.floor(seconds / 3600); // Get total hours (24-hour format)
+  const hours12 = hours24 % 12 || 12; // Convert to 12-hour format
+  const minutes = Math.floor((seconds % 3600) / 60); // Get minutes
+  const sec = seconds % 60; // Get seconds
+  const ampm = hours24 >= 12 ? 'PM' : 'AM'; // Determine AM/PM
+
+  const formatMap: Record<string, string> = {
+    HH: String(hours24).padStart(2, '0'),
+    hh: String(hours12).padStart(2, '0'),
+    mm: String(minutes).padStart(2, '0'),
+    SS: String(sec).padStart(2, '0'),
+    A: ampm,
+    a: ampm.toLowerCase(),
+  };
+
+  return format.replace(/HH|hh|mm|SS|A|a/g, (match) => formatMap[match]);
+}
 export function mergeOldandNewValue(oldValue: any, newValue: any) {
   const newObject: any = {};
   const oldValueKeys = Object.keys(oldValue);
