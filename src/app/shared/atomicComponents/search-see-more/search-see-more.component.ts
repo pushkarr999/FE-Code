@@ -201,7 +201,7 @@ export class SearchSeeMoreComponent {
         this.filterElement['fValue'] = this.searchText;
         this.getTableData();
       });
-
+    this.data.data.selectedOption.check = true
     this.getTableData();
 
     this.groupByPaginationSubscription = this.commonService
@@ -288,11 +288,13 @@ export class SearchSeeMoreComponent {
         const selectedOption = this.data.data.selectedOption;
         tableData.forEach((element: any) => {
           if (selectedOption != undefined) {
-            this.singleSelected = true;
-            if (selectedOption.key === element.key) {
-              this.singleSelectedID = element._id;
-              element['check'] = true;
-              this.singleSelectedElement = element;
+            if (selectedOption.check) {
+              this.singleSelected = true;
+              if(selectedOption.key === element.key){
+                this.singleSelectedID = element._id;
+                element['check'] = true;
+                this.singleSelectedElement = element;
+              }
             }
           } else {
             element['check'] = false;
@@ -336,12 +338,15 @@ export class SearchSeeMoreComponent {
       this.singleSelectedID = '';
       element['check'] = false;
       this.singleSelectedElement = null;
+      this.data.data.selectedOption.check = false
     } else {
       this.singleSelected = true;
       console.log('Not relational modal');
       this.singleSelectedID = element._id;
       element['check'] = true;
       this.singleSelectedElement = element;
+      this.data.data.selectedOption = element
+      this.data.data.selectedOption.check = true
     }
     // this.commonService.setselectElementForAddResource(
     //   this.singleSelectedElement != null
