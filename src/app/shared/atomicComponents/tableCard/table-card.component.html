@@ -37,6 +37,7 @@
         [totalColumns]="60"
         [autoHeight]="true"
         [isInsideTableCard]="true"
+        [sourceFieldView]="element.fieldviews_id"
       ></app-ui-builder>
 
       <app-ui-builder
@@ -53,6 +54,7 @@
         [autoHeight]="false"
         [sfgData]="sfgData"
         [isInsideTableCard]="true"
+        [sourceFieldView]="element.fieldviews_id"
       ></app-ui-builder>
     </div>
     <div *ngIf="tableCardLoading" class="overlayLoader"></div>

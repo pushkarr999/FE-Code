@@ -62,7 +62,7 @@ export class CanvasComponent implements OnInit, OnDestroy, AfterViewInit {
         1240: {
           name: 'Add',
           valRepresentation: 2,
-          visible: { isVisible: true },
+          isVisible: true,
           cta: {
             click: {
               type: 0,
@@ -84,7 +84,7 @@ export class CanvasComponent implements OnInit, OnDestroy, AfterViewInit {
         isVisible: true,
         name: 'Edit',
         1240: {
-          visible: { isVisible: true },
+          isVisible: true,
           valRepresentation: 2,
           name: 'Edit',
 

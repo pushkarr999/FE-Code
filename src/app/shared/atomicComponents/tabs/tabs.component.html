@@ -17,9 +17,8 @@
           (click)="selectItem(tab.key, $event)"
           *ngIf="
             tab.value['1240'] != undefined &&
-            tab.value['1240'].visible != undefined &&
-            ((magicModeEnabled && !tab.value['1240'].visible.isVisible) ||
-              tab.value['1240'].visible.isVisible)
+            ((magicModeEnabled && !tab.value['1240'].isVisible) ||
+              tab.value['1240'].isVisible)
           "
         >
           {{ tab.value.name }}
@@ -105,9 +104,8 @@
           [id]="tab.key"
           *ngIf="
             tab.value['1240'] != undefined &&
-            tab.value['1240'].visible != undefined &&
-            ((magicModeEnabled && !tab.value['1240'].visible.isVisible) ||
-              tab.value['1240'].visible.isVisible)
+            ((magicModeEnabled && !tab.value['1240'].isVisible) ||
+              tab.value['1240'].isVisible)
           "
         >
           <div

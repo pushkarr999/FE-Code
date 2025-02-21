@@ -1442,10 +1442,8 @@ export class TabsComponent implements AfterViewInit {
     let newField = { ...this.fieldData[0], ...this.fieldViewData[0].view };
     newField = insertFieldViewsIntoScreenSize(newField);
     // ! SEVERE SCREEN SIZE HARDCODE
-    if (isNotPresent(newField['1240'].visible)) {
-      newField['1240'].visible = {
-        isVisible: true,
-      };
+    if (isNotPresent(newField['1240'].isVisible)) {
+      newField['1240'].isVisible = true;
     }
     // ! ---------------------------
   }
@@ -1542,7 +1540,7 @@ export class TabsComponent implements AfterViewInit {
           !this.magicModeEnabled &&
           tempElement.childs[tempEl] &&
           tempElement.childs[tempEl]['1240'] &&
-          !tempElement.childs[tempEl]['1240'].visible.isVisible
+          !tempElement.childs[tempEl]['1240'].isVisible
         ) {
           delete tempElement.childs[tempEl];
         }

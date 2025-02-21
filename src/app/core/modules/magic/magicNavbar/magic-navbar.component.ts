@@ -139,13 +139,7 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
     //   color: 'red',
     //   'margin-right': '1rem',
     // },
-    visible: {
-      isVisible: true,
-      condition: {
-        dependentField: [],
-        expr: '',
-      },
-    },
+    isVisible: true,
     valRepresentation: 2,
     fIcon: 'exit',
     name: 'Exit',
@@ -620,7 +614,7 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
       valRepresentation: 19,
       canEdit: true,
       visibility: 2,
-      visibleType: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 16, 17, 18],
+      visibleType: [], //0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 16, 17, 18
     },
   ];
 
@@ -769,13 +763,7 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
           // display: 'flex !important',
         },
         elementType: 7,
-        visible: {
-          isVisible: true,
-          condition: {
-            dependentField: [],
-            expr: '',
-          },
-        },
+        isVisible: true,
         valRepresentation: 0,
         fIcon: 'devices',
         name: 'Are you sure you want to delete this field?',

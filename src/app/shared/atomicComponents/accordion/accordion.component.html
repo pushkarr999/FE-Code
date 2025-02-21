@@ -69,9 +69,7 @@
                 *ngIf="
                   i.value['1240'].layout !== undefined &&
                   i.value['1240'].valRepresentation !== undefined &&
-                  i.value['1240'].visible !== undefined &&
-                  i.value['1240'].visible.isVisible &&
-                  i.value.isVisible &&
+                  i.value['1240'].isVisible &&
                   (VAL_REPRESENTATION[i.value['1240'].valRepresentation] ===
                     'BUTTON' ||
                     VAL_REPRESENTATION[i.value['1240'].valRepresentation] ===
@@ -80,7 +78,7 @@
                 (click)="selectItem(i.key, $event)"
                 [ngClass]="{
                   invisibleFieldGradient:
-                    magicModeEnabled && !i.value['1240'].visible.isVisible,
+                    magicModeEnabled && !i.value['1240'].isVisible,
                 }"
               >
                 <app-button
@@ -96,9 +94,7 @@
                 *ngIf="
                   i.value['1240'].layout !== undefined &&
                   i.value['1240'].valRepresentation !== undefined &&
-                  i.value['1240'].visible !== undefined &&
-                  i.value['1240'].visible.isVisible &&
-                  i.value.isVisible &&
+                  i.value['1240'].isVisible &&
                   VAL_REPRESENTATION[i.value['1240'].valRepresentation] ===
                     'TEXTBOX'
                 "

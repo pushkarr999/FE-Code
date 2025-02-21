@@ -26,14 +26,16 @@ export interface IGroupBy {
 }
 
 export interface IFilter {
-  filterAndGroupBy: string;
-  completeQuery: string;
-  saved_section: string;
-  searchText: string;
-  query: string;
-  groupBy: string;
-  search?: string;
-  parameters?: Array<Record<string, any>>;
+  [key: string]: {
+    filterAndGroupBy: string;
+    completeQuery: string;
+    saved_section: string;
+    searchText: string;
+    query: string;
+    groupBy: string;
+    search?: string;
+    parameters?: Array<Record<string, any>>;
+  };
 }
 
 export interface IToaster {

@@ -121,10 +121,8 @@
         *ngIf="
           item &&
           item['1240'] &&
-          item?.visible &&
-          ((magicModeEnabled && !item?.isVisible) || item?.isVisible) &&
-          ((magicModeEnabled && !item?.visible?.isVisible) ||
-            item?.visible?.isVisible)
+          ((magicModeEnabled && !item['1240'].isVisible) ||
+            item['1240'].isVisible)
         "
         [customToolTip]="developerMode ? getTooltipContent(item) : ''"
         [useMousePosition]="true"
@@ -137,14 +135,15 @@
           *ngIf="
             item != undefined &&
             item['1240'] != undefined &&
-            ((magicModeEnabled && !item.isVisible) || item.isVisible) &&
+            ((magicModeEnabled && !item['1240'].isVisible) ||
+              item['1240'].isVisible) &&
             item['1240'].layout != undefined
           "
           (click)="selectItem(item._id, $event)"
           [id]="item._id + gridKey + 'form'"
           [ngClass]="{
             invisibleFieldGradient:
-              magicModeEnabled && !inMagicModal && !item.isVisible,
+              magicModeEnabled && !inMagicModal && !item['1240'].isVisible,
           }"
         >
           <!-- [ngStyle]="{
@@ -165,7 +164,8 @@
               *ngIf="
                 item.key &&
                 item['1240'].valRepresentation &&
-                ((magicModeEnabled && !item.isVisible) || item.isVisible) &&
+                ((magicModeEnabled && !item['1240'].isVisible) ||
+                  item['1240'].isVisible) &&
                 VAL_REPRESENTATION[item['1240'].valRepresentation] == 'TOGGLE'
               "
               [magicModeEnabled]="magicModeEnabled"
@@ -173,13 +173,13 @@
               [fValue]="item.fValue"
               [isInsideForm]="true"
             ></app-toggle>
-            <!-- [element.fValue]="item.fValue" -->
             <app-divider
               class="centerVertically"
               *ngIf="
                 item['1240'].key &&
                 item['1240'].valRepresentation &&
-                ((magicModeEnabled && !item.isVisible) || item.isVisible) &&
+                ((magicModeEnabled && !item['1240'].isVisible) ||
+                  item['1240'].isVisible) &&
                 VAL_REPRESENTATION[item['1240'].valRepresentation] == 'DIVIDER'
               "
               [element]="item"
@@ -188,7 +188,8 @@
               *ngIf="
                 item['1240'].key &&
                 item['1240'].valRepresentation &&
-                ((magicModeEnabled && !item.isVisible) || item.isVisible) &&
+                ((magicModeEnabled && !item['1240'].isVisible) ||
+                  item['1240'].isVisible) &&
                 VAL_REPRESENTATION[item['1240'].valRepresentation] ==
                   'THEME_DROPDOWN'
               "
@@ -200,7 +201,8 @@
               *ngIf="
                 item['1240'].key &&
                 item['1240'].valRepresentation &&
-                ((magicModeEnabled && !item.isVisible) || item.isVisible) &&
+                ((magicModeEnabled && !item['1240'].isVisible) ||
+                  item['1240'].isVisible) &&
                 VAL_REPRESENTATION[item['1240'].valRepresentation] ==
                   'FONT_AWESOME_ICON_MENU'
               "
@@ -216,7 +218,8 @@
               *ngIf="
                 item['1240'].key &&
                 item['1240'].valRepresentation &&
-                ((magicModeEnabled && !item.isVisible) || item.isVisible) &&
+                ((magicModeEnabled && !item['1240'].isVisible) ||
+                  item['1240'].isVisible) &&
                 VAL_REPRESENTATION[item['1240'].valRepresentation] == 'CHIP'
               "
               [element]="item"
@@ -229,7 +232,8 @@
               [inMagicModal]="inMagicModal"
               *ngIf="
                 item.key &&
-                ((magicModeEnabled && !item.isVisible) || item.isVisible) &&
+                ((magicModeEnabled && !item['1240'].isVisible) ||
+                  item['1240'].isVisible) &&
                 item['1240'].valRepresentation &&
                 VAL_REPRESENTATION[item['1240'].valRepresentation] == 'TEXTBOX'
               "
@@ -242,7 +246,8 @@
               [inMagicModal]="inMagicModal"
               *ngIf="
                 item.key &&
-                ((magicModeEnabled && !item.isVisible) || item.isVisible) &&
+                ((magicModeEnabled && !item['1240'].isVisible) ||
+                  item['1240'].isVisible) &&
                 item['1240'].valRepresentation &&
                 VAL_REPRESENTATION[item['1240'].valRepresentation] ==
                   'PASSWORD_TEXTBOX'
@@ -256,7 +261,8 @@
               [inMagicModal]="inMagicModal"
               *ngIf="
                 item.key &&
-                ((magicModeEnabled && !item.isVisible) || item.isVisible) &&
+                ((magicModeEnabled && !item['1240'].isVisible) ||
+                  item['1240'].isVisible) &&
                 item['1240'].valRepresentation &&
                 VAL_REPRESENTATION[item['1240'].valRepresentation] ==
                   'COPY_TEXTBOX'
@@ -270,7 +276,8 @@
               *ngIf="
                 item['1240'].key !== undefined &&
                 item['1240'].valRepresentation !== undefined &&
-                ((magicModeEnabled && !item.isVisible) || item.isVisible) &&
+                ((magicModeEnabled && !item['1240'].isVisible) ||
+                  item['1240'].isVisible) &&
                 VAL_REPRESENTATION[item['1240'].valRepresentation] ===
                   'TEXTAREA'
               "
@@ -284,7 +291,8 @@
               *ngIf="
                 item.key &&
                 item['1240'].valRepresentation &&
-                ((magicModeEnabled && !item.isVisible) || item.isVisible) &&
+                ((magicModeEnabled && !item['1240'].isVisible) ||
+                  item['1240'].isVisible) &&
                 VAL_REPRESENTATION[item['1240'].valRepresentation] ==
                   'DROPDOWN_WITH_ICON'
               "
@@ -299,7 +307,8 @@
               *ngIf="
                 item.key &&
                 item['1240'].valRepresentation &&
-                ((magicModeEnabled && !item.isVisible) || item.isVisible) &&
+                ((magicModeEnabled && !item['1240'].isVisible) ||
+                  item['1240'].isVisible) &&
                 VAL_REPRESENTATION[item['1240'].valRepresentation] ==
                   'DROPDOWN' &&
                 item.fType != 6 &&
@@ -319,7 +328,7 @@
               *ngIf="
                 item.key &&
                 item['1240'].valRepresentation &&
-                ((magicModeEnabled && !item.isVisible) || item.isVisible) &&
+                ((magicModeEnabled && !item['1240'].isVisible) || item['1240'].isVisible) &&
                 VAL_REPRESENTATION[item['1240'].valRepresentation] ==
                   'READABLE_DATE_TIME_DROPDOWN'
               "
@@ -333,7 +342,8 @@
               *ngIf="
                 (item.key &&
                   item['1240'].valRepresentation &&
-                  ((magicModeEnabled && !item.isVisible) || item.isVisible) &&
+                  ((magicModeEnabled && !item['1240'].isVisible) ||
+                    item['1240'].isVisible) &&
                   VAL_REPRESENTATION[item['1240'].valRepresentation] ==
                     'MULTI_DROPDOWN') ||
                 (VAL_REPRESENTATION[item['1240'].valRepresentation] ==
@@ -353,7 +363,8 @@
               *ngIf="
                 item.key &&
                 item['1240'].valRepresentation &&
-                ((magicModeEnabled && !item.isVisible) || item.isVisible) &&
+                ((magicModeEnabled && !item['1240'].isVisible) ||
+                  item['1240'].isVisible) &&
                 VAL_REPRESENTATION[item['1240'].valRepresentation] == 'CHECKBOX'
               "
             ></app-checkbox>
@@ -366,7 +377,8 @@
               *ngIf="
                 item.key &&
                 item['1240'].valRepresentation &&
-                ((magicModeEnabled && !item.isVisible) || item.isVisible) &&
+                ((magicModeEnabled && !item['1240'].isVisible) ||
+                  item['1240'].isVisible) &&
                 VAL_REPRESENTATION[item['1240'].valRepresentation] ==
                   'LABEL_WITH_MULTI_CHECKBOX'
               "
@@ -375,7 +387,8 @@
               *ngIf="
                 item.key &&
                 item['1240'].valRepresentation &&
-                ((magicModeEnabled && !item.isVisible) || item.isVisible) &&
+                ((magicModeEnabled && !item['1240'].isVisible) ||
+                  item['1240'].isVisible) &&
                 VAL_REPRESENTATION[item['1240'].valRepresentation] ==
                   'TIME_MENU'
               "
@@ -394,7 +407,8 @@
               *ngIf="
                 item.key &&
                 item['1240'].valRepresentation &&
-                ((magicModeEnabled && !item.isVisible) || item.isVisible) &&
+                ((magicModeEnabled && !item['1240'].isVisible) ||
+                  item['1240'].isVisible) &&
                 VAL_REPRESENTATION[item['1240'].valRepresentation] == 'RADIO'
               "
             ></app-radio-button>
@@ -407,7 +421,8 @@
               *ngIf="
                 item.key &&
                 item['1240'].valRepresentation &&
-                ((magicModeEnabled && !item.isVisible) || item.isVisible) &&
+                ((magicModeEnabled && !item['1240'].isVisible) ||
+                  item['1240'].isVisible) &&
                 VAL_REPRESENTATION[item['1240'].valRepresentation] ==
                   'RADIO_BUTTON_WITH_ICON'
               "
@@ -417,7 +432,8 @@
               *ngIf="
                 item.key != undefined &&
                 item['1240'].valRepresentation != undefined &&
-                ((magicModeEnabled && !item.isVisible) || item.isVisible) &&
+                ((magicModeEnabled && !item['1240'].isVisible) ||
+                  item['1240'].isVisible) &&
                 VAL_REPRESENTATION[item['1240'].valRepresentation] == 'TEXT'
               "
               [isMagicModeEnabled]="magicModeEnabled"
@@ -431,7 +447,7 @@
                 !isBodyLoading &&
                 item.key != undefined &&
                 item['1240'].valRepresentation != undefined &&
-                ((magicModeEnabled && !item.isVisible) || item.isVisible) &&
+                ((magicModeEnabled && !item['1240'].isVisible) || item['1240'].isVisible) &&
                 VAL_REPRESENTATION[item['1240'].valRepresentation] ==
                   'READABLE_DATE_TIME'
               "
@@ -443,7 +459,8 @@
               *ngIf="
                 item.key != undefined &&
                 item['1240'].valRepresentation != undefined &&
-                ((magicModeEnabled && !item.isVisible) || item.isVisible) &&
+                ((magicModeEnabled && !item['1240'].isVisible) ||
+                  item['1240'].isVisible) &&
                 VAL_REPRESENTATION[item['1240'].valRepresentation] == 'ICON'
               "
               [element]="item['1240']"
@@ -453,7 +470,8 @@
               *ngIf="
                 item.key != undefined &&
                 item['1240'].valRepresentation != undefined &&
-                ((magicModeEnabled && !item.isVisible) || item.isVisible) &&
+                ((magicModeEnabled && !item['1240'].isVisible) ||
+                  item['1240'].isVisible) &&
                 VAL_REPRESENTATION[item['1240'].valRepresentation] ==
                   'FONT_AWESOME_ICON'
               "
@@ -469,7 +487,8 @@
               *ngIf="
                 item.key &&
                 item['1240'].valRepresentation &&
-                ((magicModeEnabled && !item.isVisible) || item.isVisible) &&
+                ((magicModeEnabled && !item['1240'].isVisible) ||
+                  item['1240'].isVisible) &&
                 VAL_REPRESENTATION[item['1240'].valRepresentation] == 'BUTTON'
               "
             ></app-button>
@@ -483,7 +502,8 @@
               *ngIf="
                 item.key &&
                 item['1240'].valRepresentation &&
-                ((magicModeEnabled && !item.isVisible) || item.isVisible) &&
+                ((magicModeEnabled && !item['1240'].isVisible) ||
+                  item['1240'].isVisible) &&
                 VAL_REPRESENTATION[item['1240'].valRepresentation] ==
                   'DATE_TIME_PICKER'
               "
@@ -497,7 +517,8 @@
               *ngIf="
                 item.key &&
                 item['1240'].valRepresentation &&
-                ((magicModeEnabled && !item.isVisible) || item.isVisible) &&
+                ((magicModeEnabled && !item['1240'].isVisible) ||
+                  item['1240'].isVisible) &&
                 VAL_REPRESENTATION[item['1240'].valRepresentation] ==
                   'DATE_PICKER'
               "
@@ -506,9 +527,8 @@
               [formControlName]="item.key"
               [inMagicModal]="inMagicModal"
               *ngIf="
-                ((magicModeEnabled && !item.isVisible) ||
-                  !item.hidden ||
-                  item.visible) &&
+                ((magicModeEnabled && !item['1240'].isVisible) ||
+                  !item.hidden) &&
                 item['1240'].valRepresentation &&
                 (VAL_REPRESENTATION[item['1240'].valRepresentation] ==
                   'CODE_EDITOR' ||
@@ -533,7 +553,8 @@
               *ngIf="
                 item.key &&
                 item['1240'].valRepresentation &&
-                ((magicModeEnabled && !item.isVisible) || item.isVisible) &&
+                ((magicModeEnabled && !item['1240'].isVisible) ||
+                  item['1240'].isVisible) &&
                 VAL_REPRESENTATION[item['1240'].valRepresentation] ==
                   'TIME_PICKER'
               "
@@ -547,7 +568,8 @@
               *ngIf="
                 item.key &&
                 item['1240'].valRepresentation &&
-                ((magicModeEnabled && !item.isVisible) || item.isVisible) &&
+                ((magicModeEnabled && !item['1240'].isVisible) ||
+                  item['1240'].isVisible) &&
                 VAL_REPRESENTATION[item['1240'].valRepresentation] ==
                   'TOGGLE_CHIP'
               "
@@ -572,7 +594,8 @@
               *ngIf="
                 item.key &&
                 item['1240'].valRepresentation &&
-                ((magicModeEnabled && !item.isVisible) || item.isVisible) &&
+                ((magicModeEnabled && !item['1240'].isVisible) ||
+                  item['1240'].isVisible) &&
                 VAL_REPRESENTATION[item['1240'].valRepresentation] ==
                   'CONTAINER'
               "
@@ -587,7 +610,8 @@
               *ngIf="
                 item.key &&
                 item['1240'].valRepresentation &&
-                ((magicModeEnabled && !item.isVisible) || item.isVisible) &&
+                ((magicModeEnabled && !item['1240'].isVisible) ||
+                  item['1240'].isVisible) &&
                 VAL_REPRESENTATION[item['1240'].valRepresentation] ==
                   'VALUE_OPTION'
               "

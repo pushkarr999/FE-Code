@@ -33,7 +33,7 @@
 }
 .matSelectTrigger {
   display: flex;
-  // gap: 1rem;
+  gap: 1rem;
   align-items: center;
   padding-top: 1px;
   font-size: 0.75rem;
@@ -414,13 +414,4 @@
 .hide {
   min-height: 0px !important;
   height: 0px !important;
-}
-
-.containerIcon {
-  height: 16px;
-  width: 20px;
-  padding-right: 12px;
-  display: flex;
-  justify-content: center;
-  align-items: center;
 }

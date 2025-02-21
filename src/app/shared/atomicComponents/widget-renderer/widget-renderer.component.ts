@@ -162,6 +162,7 @@ export class WidgetRendererComponent implements AfterViewInit, OnDestroy {
   // }
 
   adjustCardLayout(layout: string, noOfParams: number): any {
+    // console.log('$adjustCardLayout ', layout);
     if (layout != undefined) {
       let layoutArray = this.parseInputString(layout);
 
@@ -189,7 +190,7 @@ export class WidgetRendererComponent implements AfterViewInit, OnDestroy {
       layoutArray = this.removeTrailingDots(layoutArray);
 
       const newArea = this.reverseParseInputString(layoutArray);
-      console.log('$newLayoutRow ', layoutArray, newArea);
+      // console.log('$newLayoutRow ', layoutArray, newArea);
       return newArea;
     } else {
       return null;

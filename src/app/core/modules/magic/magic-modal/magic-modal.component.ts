@@ -113,13 +113,7 @@ export class MagicModalComponent {
       fill: '#326EE9',
       stroke: '#326EE9',
     },
-    visible: {
-      isVisible: true,
-      condition: {
-        dependentField: [],
-        expr: '',
-      },
-    },
+    isVisible: true,
     valRepresentation: 2,
     fIcon: 'saveBlue',
     name: 'Save',

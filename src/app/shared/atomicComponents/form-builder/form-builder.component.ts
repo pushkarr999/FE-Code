@@ -990,7 +990,7 @@ export class FormBuilderComponent implements OnInit, OnChanges {
 
         this.gridInitialized = true;
         this.commonService.setGridInitialized(this.element.parentGridKey);
-        console.log('Form Grid initialised now', this.element.parentGridKey);
+        console.log('Form Grid initialised now');
 
         this.renderer.setStyle(
           element,
@@ -1888,7 +1888,7 @@ export class FormBuilderComponent implements OnInit, OnChanges {
       fieldViews['1240']['layout'].y = itemComponent.y;
       fieldViews['1240']['layout'].cols = itemComponent.cols;
       fieldViews['1240']['layout'].rows = itemComponent.rows;
-      fieldViews['1240']['canEdit'] = true;
+      fieldViews['1240']['isVisible'] = true;
       fieldViews['1240']['visibility'] =
         VISIBILITY_ENUM['LABEL_WITH_COLON_AND_VALUE'];
       //console.log(item, 'thisisitemman', id, fields, fieldViews, item.action);
@@ -2003,7 +2003,7 @@ export class FormBuilderComponent implements OnInit, OnChanges {
           // 'font-size': '12px !important',
           'font-weight': '400',
         },
-        canEdit: true,
+        isVisible: true,
       },
     };
 
@@ -2186,10 +2186,8 @@ export class FormBuilderComponent implements OnInit, OnChanges {
     let newField = { ...field, ...fieldView.view };
     newField = insertFieldViewsIntoScreenSize(newField);
     // ! SEVERE SCREEN SIZE HARDCODE
-    if (isNotPresent(newField['1240'].visible)) {
-      newField['1240'].visible = {
-        isVisible: true,
-      };
+    if (isNotPresent(newField['1240'].isVisible)) {
+      newField['1240'].isVisible = true;
     }
 
     this.backendService.updateAPI(data).subscribe(

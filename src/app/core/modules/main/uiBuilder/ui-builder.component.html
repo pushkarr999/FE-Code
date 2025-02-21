@@ -85,15 +85,11 @@
     <div
       class="grid-stack-item"
       *ngIf="
-        (item &&
-          item.value &&
-          item.value['1240'] &&
-          item.value['1240']?.visible !== undefined &&
-          ((magicModeEnabled && !item.value['1240'].visible.isVisible) ||
-            item.value['1240'].visible.isVisible)) ||
-        (item.value?.visible !== undefined &&
-          ((magicModeEnabled && !item.value.visible.isVisible) ||
-            item.value.visible.isVisible))
+        item &&
+        item.value &&
+        item.value['1240'] &&
+        ((magicModeEnabled && !item.value['1240'].isVisible) ||
+          item.value['1240'].isVisible)
       "
       [attr.gs-x]="item.value['1240'].layout.x"
       [attr.gs-y]="item.value['1240'].layout.y"
@@ -159,15 +155,12 @@
 
       <ng-container
         *ngIf="
-          (item.value &&
-            item.value['1240'] &&
-            ((item.value['1240'].visible !== undefined &&
-              ((magicModeEnabled && !item.value['1240'].visible.isVisible) ||
-                item.value['1240'].visible.isVisible)) ||
-              showHiddenElements)) ||
-          (item.value?.visible !== undefined &&
-            ((magicModeEnabled && !item.value.visible.isVisible) ||
-              item.value.visible.isVisible))
+          item.value &&
+          item.value['1240'] &&
+          ((item.value['1240'] !== undefined &&
+            ((magicModeEnabled && !item.value['1240'].isVisible) ||
+              item.value['1240'].isVisible)) ||
+            showHiddenElements)
         "
       >
         <div
@@ -175,21 +168,16 @@
           gs-autoPosition="false"
           class="grid-stack-content"
           [ngClass]="[
-            !item.value['1240'].visible !== undefined &&
-            !item.value['1240'].visible.isVisible &&
-            showHiddenElements
+            !item.value['1240'].isVisible && showHiddenElements
               ? 'hiddenElement'
               : '',
           ]"
           *ngIf="
             item.value['1240'].layout !== undefined &&
             item.value['1240'].valRepresentation !== undefined &&
-            ((item.value['1240'].visible !== undefined &&
-              ((magicModeEnabled && !item.value['1240'].visible.isVisible) ||
-                item.value['1240'].visible.isVisible)) ||
+            ((magicModeEnabled && !item.value['1240'].isVisible) ||
+              item.value['1240'].isVisible ||
               showHiddenElements) &&
-            ((magicModeEnabled && !item.value.isVisible) ||
-              item.value.isVisible) &&
             VAL_REPRESENTATION[item.value['1240'].valRepresentation] === 'TEXT'
           "
           (click)="selectItem(item.key, '', $event)"
@@ -197,7 +185,7 @@
             invisibleFieldGradient:
               magicModeEnabled &&
               !inMagicModal &&
-              !item.value['1240'].visible.isVisible,
+              !item.value['1240'].isVisible,
           }"
         >
           <app-label-text
@@ -213,9 +201,8 @@
           *ngIf="
             item.value['1240'].layout !== undefined &&
             item.value['1240'].valRepresentation !== undefined &&
-            item.value['1240'].visible !== undefined &&
-            ((magicModeEnabled && !item.value['1240'].visible.isVisible) ||
-              item.value['1240'].visible.isVisible) &&
+            ((magicModeEnabled && !item.value['1240'].isVisible) ||
+              item.value['1240'].isVisible) &&
             (VAL_REPRESENTATION[item.value['1240'].valRepresentation] ===
               'BUTTON' ||
               VAL_REPRESENTATION[item.value['1240'].valRepresentation] ===
@@ -226,7 +213,7 @@
             invisibleFieldGradient:
               magicModeEnabled &&
               !inMagicModal &&
-              !item.value['1240'].visible.isVisible,
+              !item.value['1240'].isVisible,
           }"
         >
           <!-- {{ item.value["1240"].layout.y }} -->
@@ -244,9 +231,8 @@
           *ngIf="
             item.value['1240'].layout !== undefined &&
             item.value['1240'].valRepresentation !== undefined &&
-            item.value['1240'].visible !== undefined &&
-            ((magicModeEnabled && !item.value['1240'].visible.isVisible) ||
-              item.value['1240'].visible.isVisible) &&
+            ((magicModeEnabled && !item.value['1240'].isVisible) ||
+              item.value['1240'].isVisible) &&
             VAL_REPRESENTATION[item.value['1240'].valRepresentation] ===
               'CANVAS'
           "
@@ -255,7 +241,7 @@
             invisibleFieldGradient:
               magicModeEnabled &&
               !inMagicModal &&
-              !item.value['1240'].visible.isVisible,
+              !item.value['1240'].isVisible,
           }"
         >
           <app-canvas
@@ -270,9 +256,8 @@
           *ngIf="
             item.value['1240'].layout !== undefined &&
             item.value['1240'].valRepresentation !== undefined &&
-            item.value['1240'].visible !== undefined &&
-            ((magicModeEnabled && !item.value['1240'].visible.isVisible) ||
-              item.value['1240'].visible.isVisible) &&
+            ((magicModeEnabled && !item.value['1240'].isVisible) ||
+              item.value['1240'].isVisible) &&
             VAL_REPRESENTATION[item.value['1240'].valRepresentation] ===
               'DIVIDER'
           "
@@ -280,7 +265,7 @@
             invisibleFieldGradient:
               magicModeEnabled &&
               !inMagicModal &&
-              !item.value['1240'].visible.isVisible,
+              !item.value['1240'].isVisible,
           }"
         >
           <!-- {{ item.value["1240"].layout.y }} -->
@@ -300,18 +285,15 @@
           *ngIf="
             item.value['1240'].layout !== undefined &&
             item.value['1240'].valRepresentation !== undefined &&
-            item.value['1240'].visible !== undefined &&
-            ((magicModeEnabled && !item.value['1240'].visible.isVisible) ||
-              item.value['1240'].visible.isVisible) &&
-            ((magicModeEnabled && !item.value.isVisible) ||
-              item.value.isVisible) &&
+            ((magicModeEnabled && !item.value['1240'].isVisible) ||
+              item.value['1240'].isVisible) &&
             VAL_REPRESENTATION[item.value['1240'].valRepresentation] === 'TABLE'
           "
           [ngClass]="{
             invisibleFieldGradient:
               magicModeEnabled &&
               !inMagicModal &&
-              !item.value['1240'].visible.isVisible,
+              !item.value['1240'].isVisible,
           }"
         >
           <!-- {{ item.value["1240"].layout.y }} -->
@@ -329,6 +311,7 @@
             [sfgData]="sfgData"
             [fullData]="item.value.fValue"
             [appliedGroup]="sfgData.sfg_type === 'group'"
+            [sourceFieldView]="sourceFieldView"
           ></app-table>
         </div>
 
@@ -339,18 +322,15 @@
           *ngIf="
             item.value['1240'].layout !== undefined &&
             item.value['1240'].valRepresentation !== undefined &&
-            item.value['1240'].visible !== undefined &&
-            ((magicModeEnabled && !item.value['1240'].visible.isVisible) ||
-              item.value['1240'].visible.isVisible) &&
-            ((magicModeEnabled && !item.value.isVisible) ||
-              item.value.isVisible) &&
+            ((magicModeEnabled && !item.value['1240'].isVisible) ||
+              item.value['1240'].isVisible) &&
             VAL_REPRESENTATION[item.value['1240'].valRepresentation] === 'CHIP'
           "
           [ngClass]="{
             invisibleFieldGradient:
               magicModeEnabled &&
               !inMagicModal &&
-              !item.value['1240'].visible.isVisible,
+              !item.value['1240'].isVisible,
           }"
         >
           <!-- {{ item.value["1240"].layout.y }} -->
@@ -364,18 +344,15 @@
           *ngIf="
             item.value['1240'].layout !== undefined &&
             item.value['1240'].valRepresentation !== undefined &&
-            item.value['1240'].visible !== undefined &&
-            ((magicModeEnabled && !item.value['1240'].visible.isVisible) ||
-              item.value['1240'].visible.isVisible) &&
-            ((magicModeEnabled && !item.value.isVisible) ||
-              item.value.isVisible) &&
+            ((magicModeEnabled && !item.value['1240'].isVisible) ||
+              item.value['1240'].isVisible) &&
             VAL_REPRESENTATION[item.value['1240'].valRepresentation] === 'ICON'
           "
           [ngClass]="{
             invisibleFieldGradient:
               magicModeEnabled &&
               !inMagicModal &&
-              !item.value['1240'].visible.isVisible,
+              !item.value['1240'].isVisible,
           }"
         >
           <!-- {{ item.value["1240"].layout.y }} -->
@@ -393,11 +370,8 @@
           *ngIf="
             item.value['1240'].layout !== undefined &&
             item.value['1240'].valRepresentation !== undefined &&
-            item.value['1240'].visible !== undefined &&
-            ((magicModeEnabled && !item.value['1240'].visible.isVisible) ||
-              item.value['1240'].visible.isVisible) &&
-            ((magicModeEnabled && !item.value.isVisible) ||
-              item.value.isVisible) &&
+            ((magicModeEnabled && !item.value['1240'].isVisible) ||
+              item.value['1240'].isVisible) &&
             VAL_REPRESENTATION[item.value['1240'].valRepresentation] ===
               'FONT_AWESOME_ICON'
           "
@@ -405,7 +379,7 @@
             invisibleFieldGradient:
               magicModeEnabled &&
               !inMagicModal &&
-              !item.value['1240'].visible.isVisible,
+              !item.value['1240'].isVisible,
           }"
         >
           <!-- {{ item.value["1240"].layout.y }} -->
@@ -418,11 +392,8 @@
           *ngIf="
             item.value['1240'].layout !== undefined &&
             item.value['1240'].valRepresentation !== undefined &&
-            item.value['1240'].visible !== undefined &&
-            ((magicModeEnabled && !item.value['1240'].visible.isVisible) ||
-              item.value['1240'].visible.isVisible) &&
-            ((magicModeEnabled && !item.value.isVisible) ||
-              item.value.isVisible) &&
+            ((magicModeEnabled && !item.value['1240'].isVisible) ||
+              item.value['1240'].isVisible) &&
             VAL_REPRESENTATION[item.value['1240'].valRepresentation] ===
               'PROFILE_ICON'
           "
@@ -441,18 +412,15 @@
           *ngIf="
             item.value['1240'].layout !== undefined &&
             item.value['1240'].valRepresentation !== undefined &&
-            item.value['1240'].visible !== undefined &&
-            ((magicModeEnabled && !item.value['1240'].visible.isVisible) ||
-              item.value['1240'].visible.isVisible) &&
-            ((magicModeEnabled && !item.value.isVisible) ||
-              item.value.isVisible) &&
+            ((magicModeEnabled && !item.value['1240'].isVisible) ||
+              item.value['1240'].isVisible) &&
             VAL_REPRESENTATION[item.value['1240'].valRepresentation] === 'IMAGE'
           "
           [ngClass]="{
             invisibleFieldGradient:
               magicModeEnabled &&
               !inMagicModal &&
-              !item.value['1240'].visible.isVisible,
+              !item.value['1240'].isVisible,
           }"
         >
           <app-image
@@ -468,11 +436,8 @@
           *ngIf="
             item.value['1240'].layout !== undefined &&
             item.value['1240'].valRepresentation !== undefined &&
-            item.value['1240'].visible !== undefined &&
-            ((magicModeEnabled && !item.value['1240'].visible.isVisible) ||
-              item.value['1240'].visible.isVisible) &&
-            ((magicModeEnabled && !item.value.isVisible) ||
-              item.value.isVisible) &&
+            ((magicModeEnabled && !item.value['1240'].isVisible) ||
+              item.value['1240'].isVisible) &&
             VAL_REPRESENTATION[item.value['1240'].valRepresentation] ===
               'TOGGLE_CHIP'
           "
@@ -480,7 +445,7 @@
             invisibleFieldGradient:
               magicModeEnabled &&
               !inMagicModal &&
-              !item.value['1240'].visible.isVisible,
+              !item.value['1240'].isVisible,
           }"
         >
           <app-toggle-chip
@@ -496,11 +461,8 @@
           *ngIf="
             item.value['1240'].layout !== undefined &&
             item.value['1240'].valRepresentation !== undefined &&
-            item.value['1240'].visible !== undefined &&
-            ((magicModeEnabled && !item.value['1240'].visible.isVisible) ||
-              item.value['1240'].visible.isVisible) &&
-            ((magicModeEnabled && !item.value.isVisible) ||
-              item.value.isVisible) &&
+            ((magicModeEnabled && !item.value['1240'].isVisible) ||
+              item.value['1240'].isVisible) &&
             VAL_REPRESENTATION[item.value['1240'].valRepresentation] ===
               'FILTER'
           "
@@ -508,7 +470,7 @@
             invisibleFieldGradient:
               magicModeEnabled &&
               !inMagicModal &&
-              !item.value['1240'].visible.isVisible,
+              !item.value['1240'].isVisible,
           }"
         >
           <app-filter
@@ -516,6 +478,7 @@
             [element]="item.value['1240']"
             [savedFilter]="keysWithOperators"
             [isInsideTableCard]="isInsideTableCard"
+            [sourceFieldView]="sourceFieldView"
           ></app-filter>
         </div>
 
@@ -526,11 +489,8 @@
           *ngIf="
             item.value['1240'].layout !== undefined &&
             item.value['1240'].valRepresentation !== undefined &&
-            item.value['1240'].visible !== undefined &&
-            ((magicModeEnabled && !item.value['1240'].visible.isVisible) ||
-              item.value['1240'].visible.isVisible) &&
-            ((magicModeEnabled && !item.value.isVisible) ||
-              item.value.isVisible) &&
+            ((magicModeEnabled && !item.value['1240'].isVisible) ||
+              item.value['1240'].isVisible) &&
             VAL_REPRESENTATION[item.value['1240'].valRepresentation] ===
               'TEXTBOX'
           "
@@ -540,7 +500,7 @@
             invisibleFieldGradient:
               magicModeEnabled &&
               !inMagicModal &&
-              !item.value['1240'].visible.isVisible,
+              !item.value['1240'].isVisible,
           }"
         >
           <!-- {{ item.value["1240"].layout.y }} -->
@@ -554,11 +514,8 @@
           *ngIf="
             item.value['1240'].layout !== undefined &&
             item.value['1240'].valRepresentation !== undefined &&
-            item.value['1240'].visible !== undefined &&
-            ((magicModeEnabled && !item.value['1240'].visible.isVisible) ||
-              item.value['1240'].visible.isVisible) &&
-            ((magicModeEnabled && !item.value.isVisible) ||
-              item.value.isVisible) &&
+            ((magicModeEnabled && !item.value['1240'].isVisible) ||
+              item.value['1240'].isVisible) &&
             (VAL_REPRESENTATION[item.value['1240'].valRepresentation] ===
               'TEXTAREA' ||
               VAL_REPRESENTATION[item.value['1240'].valRepresentation] ===
@@ -568,7 +525,7 @@
             invisibleFieldGradient:
               magicModeEnabled &&
               !inMagicModal &&
-              !item.value['1240'].visible.isVisible,
+              !item.value['1240'].isVisible,
           }"
         >
           <!-- {{ item.value["1240"].layout.y }} -->
@@ -582,11 +539,8 @@
           *ngIf="
             item.value['1240'].layout !== undefined &&
             item.value['1240'].valRepresentation !== undefined &&
-            item.value['1240'].visible !== undefined &&
-            ((magicModeEnabled && !item.value['1240'].visible.isVisible) ||
-              item.value['1240'].visible.isVisible) &&
-            ((magicModeEnabled && !item.value.isVisible) ||
-              item.value.isVisible) &&
+            ((magicModeEnabled && !item.value['1240'].isVisible) ||
+              item.value['1240'].isVisible) &&
             VAL_REPRESENTATION[item.value['1240'].valRepresentation] ===
               'ACCORDION'
           "
@@ -595,7 +549,7 @@
             invisibleFieldGradient:
               magicModeEnabled &&
               !inMagicModal &&
-              !item.value['1240'].visible.isVisible,
+              !item.value['1240'].isVisible,
           }"
         >
           <app-accordion
@@ -616,18 +570,15 @@
           *ngIf="
             item.value['1240'].layout !== undefined &&
             item.value['1240'].valRepresentation !== undefined &&
-            item.value['1240'].visible !== undefined &&
-            ((magicModeEnabled && !item.value['1240'].visible.isVisible) ||
-              item.value['1240'].visible.isVisible) &&
-            ((magicModeEnabled && !item.value.isVisible) ||
-              item.value.isVisible) &&
+            ((magicModeEnabled && !item.value['1240'].isVisible) ||
+              item.value['1240'].isVisible) &&
             VAL_REPRESENTATION[item.value['1240'].valRepresentation] === 'TABS'
           "
           [ngClass]="{
             invisibleFieldGradient:
               magicModeEnabled &&
               !inMagicModal &&
-              !item.value['1240'].visible.isVisible,
+              !item.value['1240'].isVisible,
           }"
         >
           <app-tabs
@@ -650,11 +601,8 @@
           *ngIf="
             item.value['1240'].layout !== undefined &&
             item.value['1240'].valRepresentation !== undefined &&
-            item.value['1240'].visible !== undefined &&
-            ((magicModeEnabled && !item.value['1240'].visible.isVisible) ||
-              item.value['1240'].visible.isVisible) &&
-            ((magicModeEnabled && !item.value.isVisible) ||
-              item.value.isVisible) &&
+            ((magicModeEnabled && !item.value['1240'].isVisible) ||
+              item.value['1240'].isVisible) &&
             VAL_REPRESENTATION[item.value['1240'].valRepresentation] ===
               'DATE_PICKER'
           "
@@ -662,7 +610,7 @@
             invisibleFieldGradient:
               magicModeEnabled &&
               !inMagicModal &&
-              !item.value['1240'].visible.isVisible,
+              !item.value['1240'].isVisible,
           }"
         >
           <!-- {{ item.value["1240"].layout.y }} -->
@@ -676,11 +624,8 @@
           *ngIf="
             item.value['1240'].layout !== undefined &&
             item.value['1240'].valRepresentation !== undefined &&
-            item.value['1240'].visible !== undefined &&
-            ((magicModeEnabled && !item.value['1240'].visible.isVisible) ||
-              item.value['1240'].visible.isVisible) &&
-            ((magicModeEnabled && !item.value.isVisible) ||
-              item.value.isVisible) &&
+            ((magicModeEnabled && !item.value['1240'].isVisible) ||
+              item.value['1240'].isVisible) &&
             VAL_REPRESENTATION[item.value['1240'].valRepresentation] ===
               'TIME_PICKER'
           "
@@ -688,7 +633,7 @@
             invisibleFieldGradient:
               magicModeEnabled &&
               !inMagicModal &&
-              !item.value['1240'].visible.isVisible,
+              !item.value['1240'].isVisible,
           }"
         >
           <!-- {{ item.value["1240"].layout.y }} -->
@@ -702,11 +647,8 @@
           *ngIf="
             item.value['1240'].layout !== undefined &&
             item.value['1240'].valRepresentation !== undefined &&
-            item.value['1240'].visible !== undefined &&
-            ((magicModeEnabled && !item.value['1240'].visible.isVisible) ||
-              item.value['1240'].visible.isVisible) &&
-            ((magicModeEnabled && !item.value.isVisible) ||
-              item.value.isVisible) &&
+            ((magicModeEnabled && !item.value['1240'].isVisible) ||
+              item.value['1240'].isVisible) &&
             VAL_REPRESENTATION[item.value['1240'].valRepresentation] ===
               'DATE_TIME_PICKER'
           "
@@ -714,7 +656,7 @@
             invisibleFieldGradient:
               magicModeEnabled &&
               !inMagicModal &&
-              !item.value['1240'].visible.isVisible,
+              !item.value['1240'].isVisible,
           }"
         >
           <!-- {{ item.value["1240"].layout.y }} -->
@@ -730,11 +672,8 @@
           *ngIf="
             item.value['1240'].layout !== undefined &&
             item.value['1240'].valRepresentation !== undefined &&
-            item.value['1240'].visible !== undefined &&
-            ((magicModeEnabled && !item.value['1240'].visible.isVisible) ||
-              item.value['1240'].visible.isVisible) &&
-            ((magicModeEnabled && !item.value.isVisible) ||
-              item.value.isVisible) &&
+            ((magicModeEnabled && !item.value['1240'].isVisible) ||
+              item.value['1240'].isVisible) &&
             VAL_REPRESENTATION[item.value['1240'].valRepresentation] ===
               'CHECKBOX'
           "
@@ -742,7 +681,7 @@
             invisibleFieldGradient:
               magicModeEnabled &&
               !inMagicModal &&
-              !item.value['1240'].visible.isVisible,
+              !item.value['1240'].isVisible,
           }"
         >
           <app-checkbox
@@ -758,11 +697,8 @@
           *ngIf="
             item.value['1240'].layout !== undefined &&
             item.value['1240'].valRepresentation !== undefined &&
-            item.value['1240'].visible !== undefined &&
-            ((magicModeEnabled && !item.value['1240'].visible.isVisible) ||
-              item.value['1240'].visible.isVisible) &&
-            ((magicModeEnabled && !item.value.isVisible) ||
-              item.value.isVisible) &&
+            ((magicModeEnabled && !item.value['1240'].isVisible) ||
+              item.value['1240'].isVisible) &&
             VAL_REPRESENTATION[item.value['1240'].valRepresentation] ===
               'LABEL_WITH_MULTI_CHECKBOX'
           "
@@ -770,7 +706,7 @@
             invisibleFieldGradient:
               magicModeEnabled &&
               !inMagicModal &&
-              !item.value['1240'].visible.isVisible,
+              !item.value['1240'].isVisible,
           }"
         >
           <app-multiCheckbox
@@ -786,11 +722,8 @@
           *ngIf="
             item.value['1240'].layout !== undefined &&
             item.value['1240'].valRepresentation !== undefined &&
-            item.value['1240'].visible !== undefined &&
-            ((magicModeEnabled && !item.value['1240'].visible.isVisible) ||
-              item.value['1240'].visible.isVisible) &&
-            ((magicModeEnabled && !item.value.isVisible) ||
-              item.value.isVisible) &&
+            ((magicModeEnabled && !item.value['1240'].isVisible) ||
+              item.value['1240'].isVisible) &&
             VAL_REPRESENTATION[item.value['1240'].valRepresentation] ===
               'CUSTOM_CHECKBOX'
           "
@@ -799,7 +732,7 @@
             invisibleFieldGradient:
               magicModeEnabled &&
               !inMagicModal &&
-              !item.value['1240'].visible.isVisible,
+              !item.value['1240'].isVisible,
           }"
         >
           <app-custom-check-box
@@ -817,11 +750,8 @@
           *ngIf="
             item.value['1240'].layout !== undefined &&
             item.value['1240'].valRepresentation !== undefined &&
-            item.value['1240'].visible !== undefined &&
-            ((magicModeEnabled && !item.value['1240'].visible.isVisible) ||
-              item.value['1240'].visible.isVisible) &&
-            ((magicModeEnabled && !item.value.isVisible) ||
-              item.value.isVisible) &&
+            ((magicModeEnabled && !item.value['1240'].isVisible) ||
+              item.value['1240'].isVisible) &&
             VAL_REPRESENTATION[item.value['1240'].valRepresentation] ===
               'TOGGLE'
           "
@@ -829,7 +759,7 @@
             invisibleFieldGradient:
               magicModeEnabled &&
               !inMagicModal &&
-              !item.value['1240'].visible.isVisible,
+              !item.value['1240'].isVisible,
           }"
         >
           <app-toggle
@@ -847,11 +777,8 @@
           *ngIf="
             item.value['1240'].layout !== undefined &&
             item.value['1240'].valRepresentation !== undefined &&
-            item.value['1240'].visible !== undefined &&
-            ((magicModeEnabled && !item.value['1240'].visible.isVisible) ||
-              item.value['1240'].visible.isVisible) &&
-            ((magicModeEnabled && !item.value.isVisible) ||
-              item.value.isVisible) &&
+            ((magicModeEnabled && !item.value['1240'].isVisible) ||
+              item.value['1240'].isVisible) &&
             VAL_REPRESENTATION[item.value['1240'].valRepresentation] ===
               'DROPDOWN'
           "
@@ -859,7 +786,7 @@
             invisibleFieldGradient:
               magicModeEnabled &&
               !inMagicModal &&
-              !item.value['1240'].visible.isVisible,
+              !item.value['1240'].isVisible,
           }"
         >
           <app-dropdown [element]="item.value['1240']"></app-dropdown>
@@ -872,11 +799,9 @@
           *ngIf="
             item.value['1240'].layout !== undefined &&
             item.value['1240'].valRepresentation !== undefined &&
-            item.value['1240'].visible !== undefined &&
-            ((magicModeEnabled && !item.value['1240'].visible.isVisible) ||
-              item.value['1240'].visible.isVisible) &&
-            ((magicModeEnabled && !item.value.isVisible) ||
-              item.value.isVisible) &&
+            item.value['1240'] !== undefined &&
+            ((magicModeEnabled && !item.value['1240'].isVisible) ||
+              item.value['1240'].isVisible) &&
             VAL_REPRESENTATION[item.value['1240'].valRepresentation] ===
               'COLOR_PICKER'
           "
@@ -884,7 +809,7 @@
             invisibleFieldGradient:
               magicModeEnabled &&
               !inMagicModal &&
-              !item.value['1240'].visible.isVisible,
+              !item.value['1240'].isVisible,
           }"
         >
           <app-color-picker [element]="item.value['1240']"></app-color-picker>
@@ -901,11 +826,8 @@
           *ngIf="
             item.value['1240'].layout !== undefined &&
             item.value['1240'].valRepresentation !== undefined &&
-            item.value['1240'].visible !== undefined &&
-            ((magicModeEnabled && !item.value['1240'].visible.isVisible) ||
-              item.value['1240'].visible.isVisible) &&
-            ((magicModeEnabled && !item.value.isVisible) ||
-              item.value.isVisible) &&
+            ((magicModeEnabled && !item.value['1240'].isVisible) ||
+              item.value['1240'].isVisible) &&
             VAL_REPRESENTATION[item.value['1240'].valRepresentation] ===
               'PAGINATOR'
           "
@@ -913,7 +835,7 @@
             invisibleFieldGradient:
               magicModeEnabled &&
               !inMagicModal &&
-              !item.value['1240'].visible.isVisible,
+              !item.value['1240'].isVisible,
           }"
         >
           <app-paginator [element]="item.value['1240']"></app-paginator>
@@ -926,11 +848,8 @@
           *ngIf="
             item.value['1240'].layout !== undefined &&
             item.value['1240'].valRepresentation !== undefined &&
-            item.value['1240'].visible !== undefined &&
-            ((magicModeEnabled && !item.value['1240'].visible.isVisible) ||
-              item.value['1240'].visible.isVisible) &&
-            ((magicModeEnabled && !item.value.isVisible) ||
-              item.value.isVisible) &&
+            ((magicModeEnabled && !item.value['1240'].isVisible) ||
+              item.value['1240'].isVisible) &&
             VAL_REPRESENTATION[item.value['1240'].valRepresentation] ===
               'CARD' &&
             magicModeEnabled
@@ -939,7 +858,7 @@
             invisibleFieldGradient:
               magicModeEnabled &&
               !inMagicModal &&
-              !item.value['1240'].visible.isVisible,
+              !item.value['1240'].isVisible,
           }"
         >
           <app-card
@@ -958,9 +877,8 @@
           *ngIf="
             item.value['1240'].layout !== undefined &&
             item.value['1240'].valRepresentation !== undefined &&
-            item.value['1240'].visible !== undefined &&
-            ((magicModeEnabled && !item.value['1240'].visible.isVisible) ||
-              item.value['1240'].visible.isVisible) &&
+            ((magicModeEnabled && !item.value['1240'].isVisible) ||
+              item.value['1240'].isVisible) &&
             VAL_REPRESENTATION[item.value['1240'].valRepresentation] ===
               'CONTAINER'
           "
@@ -968,7 +886,7 @@
             invisibleFieldGradient:
               magicModeEnabled &&
               !inMagicModal &&
-              !item.value['1240'].visible.isVisible,
+              !item.value['1240'].isVisible,
           }"
         >
           <app-container
@@ -990,9 +908,8 @@
           *ngIf="
             item.value['1240'].layout !== undefined &&
             item.value['1240'].valRepresentation !== undefined &&
-            item.value['1240'].visible !== undefined &&
-            ((magicModeEnabled && !item.value['1240'].visible.isVisible) ||
-              item.value['1240'].visible.isVisible) &&
+            ((magicModeEnabled && !item.value['1240'].isVisible) ||
+              item.value['1240'].isVisible) &&
             VAL_REPRESENTATION[item.value['1240'].valRepresentation] ===
               'CODE_EDITOR'
           "
@@ -1000,7 +917,7 @@
             invisibleFieldGradient:
               magicModeEnabled &&
               !inMagicModal &&
-              !item.value['1240'].visible.isVisible,
+              !item.value['1240'].isVisible,
           }"
         >
           <app-code-editor

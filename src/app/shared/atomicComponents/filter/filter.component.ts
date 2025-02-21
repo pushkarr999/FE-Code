@@ -264,6 +264,7 @@ export class FilterComponent {
   };
   @Input() isMagicModeEnabled: boolean = false;
   @Input() isInsideTableCard: boolean = false;
+  @Input() sourceFieldView?: string = '';
   @Input() savedFilter!: {
     filterAndGroupBy: string;
     completeQuery: string;
@@ -328,7 +329,7 @@ export class FilterComponent {
   routerSubscription!: Subscription;
   gridInitSubscription!: Subscription;
   updateDataInPolicySubscription!: Subscription;
-  filter!: IFilter;
+  filter: any;
   noDataFound = false;
   tempChips!: any;
   opened = false;
@@ -874,7 +875,8 @@ export class FilterComponent {
 
         // this.getViewMap(this.completeViewMap._id);
       });
-    this.filter = this.commonService.getFilter();
+    this.filter =
+      this.commonService.getFilter()[this.sourceFieldView as string];
 
     if (
       this.element.page_type != 'modal' &&
@@ -1082,19 +1084,21 @@ export class FilterComponent {
       //! Commenting menu close because already it is triggered on enter
       // this.onMenuClosed();
       this.commonService.updateApplyFilterListener({
-        // filterAndGroupBy: this.savedFilter?.filterAndGroupBy || [],
-        // completeQuery: this.savedFilter?.completeQuery || '',
-        // saved_section: this.savedFilter?.saved_section || '',
-        // searchText: this.searchText,
-        // query: this.savedFilter?.query || '',
-        // groupBy: this.savedFilter?.groupBy || '',
-        filterAndGroupBy: this.savedFilter?.filterAndGroupBy || '',
-        completeQuery: this.savedFilter?.completeQuery || '',
-        saved_section: this.savedFilter?.saved_section || '',
-        searchText: this.searchText,
-        query: this.savedFilter?.query || '',
-        groupBy: this.savedFilter?.groupBy || '',
-        parameters: this.chips || [],
+        [this.sourceFieldView as string]: {
+          // filterAndGroupBy: this.savedFilter?.filterAndGroupBy || [],
+          // completeQuery: this.savedFilter?.completeQuery || '',
+          // saved_section: this.savedFilter?.saved_section || '',
+          // searchText: this.searchText,
+          // query: this.savedFilter?.query || '',
+          // groupBy: this.savedFilter?.groupBy || '',
+          filterAndGroupBy: this.savedFilter?.filterAndGroupBy || '',
+          completeQuery: this.savedFilter?.completeQuery || '',
+          saved_section: this.savedFilter?.saved_section || '',
+          searchText: this.searchText,
+          query: this.savedFilter?.query || '',
+          groupBy: this.savedFilter?.groupBy || '',
+          parameters: this.chips || [],
+        },
       });
       this.commonService.setChipsForFilter(this.chips);
     }

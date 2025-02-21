@@ -71,14 +71,13 @@ export class ReadableDateTimeComponent
         this.item.fType,
       );
     }
-    if(this.tableInput || this.item.tempfValue){        
+    if (this.tableInput || this.item.tempfValue) {
       if (this.item.fType == 18) {
         this.item.fValue = formatTimeInDay(
           this.tableInput || this.item.tempfValue,
           this.format,
         );
       } else {
-        
         this.item.fValue = formatUnixTimestamp(
           this.tableInput || this.item.tempfValue,
           this.format,

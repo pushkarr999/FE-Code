@@ -459,13 +459,7 @@ export class MainComponent {
         },
         theme: {},
         elementType: 6,
-        visible: {
-          isVisible: true,
-          condition: {
-            dependentField: [],
-            expr: '',
-          },
-        },
+        isVisible: true,
         valRepresentation: 28,
         fIcon: 'devices',
         name: 'Devices',
@@ -620,13 +614,7 @@ export class MainComponent {
           'line-height': '0.975rem',
         },
         elementType: 7,
-        visible: {
-          isVisible: true,
-          condition: {
-            dependentField: [],
-            expr: '',
-          },
-        },
+        isVisible: true,
         valRepresentation: 0,
         fIcon: 'devices',
         name: 'Devices',

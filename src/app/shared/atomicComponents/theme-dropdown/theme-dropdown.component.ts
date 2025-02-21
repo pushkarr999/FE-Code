@@ -39,7 +39,7 @@ export class ThemeDropdownComponent implements OnChanges, ControlValueAccessor {
   ngOnInit() {
     // this.findMatchingLabel(this.element.fValue)
 
-    // this.dropdownValue = 2;
+    this.dropdownValue = 2;
     this.filteredOptions = this.element.valueOptions;
     this.filteredOptions.forEach((obj: any) => (obj.hidden = false));
     if (
@@ -194,11 +194,6 @@ export class ThemeDropdownComponent implements OnChanges, ControlValueAccessor {
         hidden: false,
       };
     });
-    console.log(
-      'Select dropdown closed',
-      this.searchQuery,
-      this.filteredOptions,
-    );
   }
   onSelectToggle(opened: boolean) {
     if (!opened) {

@@ -15,12 +15,7 @@
       [attr.gs-h]="item['1240'].layout.rows"
       [attr.gs-id]="item.fieldviews_id"
       [id]="item._id"
-      *ngIf="
-        item &&
-        item['1240'] &&
-        item['1240'].visible &&
-        item['1240'].visible.isVisible
-      "
+      *ngIf="item && item['1240'] && item['1240'] && item['1240'].isVisible"
     >
       <div
         class="grid-stack-content"
@@ -28,7 +23,7 @@
         *ngIf="
           item != undefined &&
           item['1240'] != undefined &&
-          item.isVisible &&
+          item['1240'].isVisible &&
           item['1240'].layout != undefined
         "
       >
@@ -225,12 +220,7 @@
           [attr.widgetId]="item._id + policy._id"
           [attr.gs-id]="item.fieldviews_id"
           [id]="item._id"
-          *ngIf="
-            item &&
-            item['1240'] &&
-            item['1240'].visible &&
-            item['1240'].visible.isVisible
-          "
+          *ngIf="item && item['1240'] && item['1240'].isVisible"
           [ngStyle]="{ height: isMagicModal ? 'inherit' : '' }"
         >
           <div
@@ -307,7 +297,6 @@
         [attr.gs-w]="dynamicLayout[dynamicLayoutIndex][index].w" [attr.gs-h]="dynamicLayout[dynamicLayoutIndex][index].h" [attr.widgetId]="item._id + policy._id" [attr.gs-id]="item.fieldviews_id" [id]="item._id" -->
 
         <!-- grid-stack-item field  -->
-
         <div
           class="cardValues"
           [ngClass]="getClasses('param' + index)"

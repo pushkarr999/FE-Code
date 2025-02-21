@@ -118,6 +118,7 @@ export class TableComponent implements OnChanges, AfterViewInit {
   @Input() appliedGroup = false;
   @Input() calledFromTableGroupby = false;
   @Input() isInsideTableCard = false;
+  @Input() sourceFieldView?: string = '';
 
   showHiddenElements: boolean = false;
   childOfArray = [];
@@ -271,12 +272,8 @@ export class TableComponent implements OnChanges, AfterViewInit {
         this.grid.destroy(false); // Destroy the existing GridStack instance to reinitialize
       }
       // console.log('Initialising gridstack', this.dataSource.data.length);
-
       let height = this.dataSource.data.length * 32 + 32;
 
-      if (this.isInsideTableCard) {
-        // height += 32;
-      }
       //Minus 6 because the vertical scroll is of that width
       let width = element.offsetWidth - 6;
 
@@ -297,7 +294,7 @@ export class TableComponent implements OnChanges, AfterViewInit {
               if (
                 (column.key === '_id' ||
                   column.key === 'name' ||
-                  column.visible.isVisible) &&
+                  column['1240'].isVisible) &&
                 !this.magicModeEnabled
               ) {
                 this.totalColumnsInTable += column['1240']?.layout.cols || 5;
@@ -316,7 +313,7 @@ export class TableComponent implements OnChanges, AfterViewInit {
               if (
                 column.key === '_id' ||
                 column.key === 'name' ||
-                column.visible.isVisible
+                column['1240'].isVisible
               ) {
                 visibleCol[key] = structuredClone(column);
               }
@@ -2235,6 +2232,7 @@ export class TableComponent implements OnChanges, AfterViewInit {
       fieldViews['1240']['layout'].rows = 1;
       fieldViews['1240']['layout'].cols = 5;
       fieldViews['1240'].visibility = 3;
+      fieldViews['1240']['isVisible'] = true;
       fields['typeId'] = ['00000000'];
       let fType = fields['fType'];
       fieldViews['1240'].valRepresentation =
@@ -2411,6 +2409,7 @@ export class TableComponent implements OnChanges, AfterViewInit {
       '1240': {
         layout: item.layout,
         visibility: 3,
+        isVisible: true,
         valRepresentation: DEFAULT_VALREPS_FOR_TABLE[fType].read,
         readRepresentation: DEFAULT_VALREPS_FOR_TABLE[fType].read,
         editRepresentation: DEFAULT_VALREPS_FOR_TABLE[fType].edit,

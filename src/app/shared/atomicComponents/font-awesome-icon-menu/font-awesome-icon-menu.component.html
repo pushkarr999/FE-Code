@@ -116,7 +116,7 @@
         <mat-select-trigger
           *ngIf="
             element['1240'].valRepresentation ==
-            REV_VAL_REPRESENTATION['DROPDOWN_WITH_ICON']
+            REV_VAL_REPRESENTATION['FONT_AWESOME_ICON_MENU']
           "
           class="matSelectTrigger"
           style="padding-top: 2px; height: 24px"
@@ -159,17 +159,14 @@
         </mat-option>
         <div
           *ngIf="
-            (element?.valueOptions &&
-              element['1240'].valRepresentation == 40) ||
-            element['1240'].valRepresentation == 42
+            element?.valueOptions &&
+            element['1240'].valRepresentation ==
+              REV_VAL_REPRESENTATION['FONT_AWESOME_ICON_MENU']
           "
         >
           <!-- searchbar -->
           <div
-            *ngIf="
-              element['1240'].valRepresentation == 40 ||
-              element['1240'].valRepresentation == 42
-            "
+            *ngIf="element['1240'].valRepresentation == 53"
             class="searchOption"
             (click)="inputClicked($event)"
             disableRipple
@@ -188,31 +185,12 @@
               (click)="inputClicked($event)"
             />
           </div>
-          <div *ngIf="element['1240'].valRepresentation == 40">
-            <div *ngFor="let data of filteredOptions; let i = index">
-              <!-- {{data[keyToMap]}} -->
-              <mat-option
-                [value]="i"
-                [ngClass]="data.hidden ? 'hide' : ''"
-                class="optionClass"
-              >
-                <mat-radio-button
-                  [checked]="i == dropdownValue ? true : false"
-                  class="radioClass"
-                  ><div>
-                    <div class="label">{{ data.label }}</div>
-                    <div
-                      class="gradient"
-                      [style.background]="getGradientColor(data.key)"
-                    ></div>
-                  </div>
-                </mat-radio-button>
-                <!-- {{ data.label || data.name }} -->
-              </mat-option>
-            </div>
-          </div>
+
           <div
-            *ngIf="element['1240'].valRepresentation == 42"
+            *ngIf="
+              element['1240'].valRepresentation ==
+              REV_VAL_REPRESENTATION['FONT_AWESOME_ICON_MENU']
+            "
             class="dropDownIconContainer"
           >
             <div *ngFor="let data of filteredOptions; let i = index">

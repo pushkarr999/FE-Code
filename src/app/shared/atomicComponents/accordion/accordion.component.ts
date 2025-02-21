@@ -1586,7 +1586,7 @@ export class AccordionComponent implements AfterViewInit {
       fieldViews['1240']['layout'].y = itemComponent.y;
       fieldViews['1240']['layout'].cols = itemComponent.cols;
       fieldViews['1240']['layout'].rows = itemComponent.rows;
-      fieldViews['1240']['canEdit'] = true;
+      fieldViews['1240']['isVisible'] = true;
       fieldViews['1240']['visibility'] =
         VISIBILITY_ENUM['LABEL_WITH_COLON_AND_VALUE'];
       console.log(item, 'thisisitemman');
@@ -1637,7 +1637,7 @@ export class AccordionComponent implements AfterViewInit {
           // 'font-size': '12px !important',
           'font-weight': '400',
         },
-        canEdit: true,
+        isVisible: true,
       },
     };
 
