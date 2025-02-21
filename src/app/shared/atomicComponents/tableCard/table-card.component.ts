@@ -563,7 +563,12 @@ export class TableCardComponent {
     };
 
     if (conditionSource == true) {
-      data['conditionSource'] = 'getSource eq 1';
+      let readSource = this.element.readSource
+      if(readSource == 0){
+        data['conditionSource'] = 'getSource eq 0';
+      }else{
+        data['conditionSource'] = 'getSource eq 1';
+      }
     }
     if (this.element.fType == 8) {
       const modalFieldData = this.commonService.getNavbarFieldsData();

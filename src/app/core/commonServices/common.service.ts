@@ -94,7 +94,7 @@ export class CommonService {
   // userId!: string;
   // roleId!: string;
   userCredentials!: UserCredentials;
-  developerModeEnabled!: boolean;
+  developerModeEnabled: boolean = false;
   viewMapModeEnabled: boolean = false;
   private filterAndGroupByGridKey!: string;
 

@@ -33,7 +33,7 @@
 }
 .matSelectTrigger {
   display: flex;
-  gap: 1rem;
+  // gap: 1rem;
   align-items: center;
   padding-top: 1px;
   font-size: 0.75rem;
@@ -43,9 +43,12 @@
   white-space: nowrap;
   max-width: 165px !important;
   height: 26px;
+  font-family: Poppins;
 }
 .dropDownIconWithLabel {
   display: flex;
+  align-items: center;
+  color: #6c757d;
   // margin-left: -8px;
 }
 .labelAndIcon {
@@ -411,4 +414,13 @@
 .hide {
   min-height: 0px !important;
   height: 0px !important;
+}
+
+.containerIcon{
+  height: 16px;
+  width: 20px; 
+  padding-right: 12px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
 }

@@ -20,7 +20,7 @@ import { formatUnixTimestamp, isNotPresent } from 'src/app/utilities/helpers';
   templateUrl: './readable-date-time.component.html',
   styleUrls: ['./readable-date-time.component.scss'],
 })
-export class ReadableDateTimeComponent implements OnInit, AfterViewInit {
+export class ReadableDateTimeComponent implements OnInit, AfterViewInit, OnChanges {
   @Input() item!: FieldInterface;
   @Input() visibility!: any;
   @Input() isMagicModeEnabled!: boolean;
@@ -33,7 +33,31 @@ export class ReadableDateTimeComponent implements OnInit, AfterViewInit {
   truncated: boolean = false;
   beforeTruncated: any = '';
   @ViewChild('labelContents') labelContent!: ElementRef;
-
+  ngOnChanges(changes: SimpleChanges){
+    if(typeof this.item.fValue === 'number'){
+      this.item.fValue = formatUnixTimestamp(
+        this.tableInput || this.item.fValue,
+        this.format,
+      );
+      this.beforeTruncated = structuredClone(this.item.name);
+      if (
+        this.item.name &&
+        this.item.name.length > 25 &&
+       !this.item.skipValidation &&
+        this.item.elementType == 7
+      ) {
+        this.item.name = this.item.name.substring(0, 157) + '...';
+        this.truncated = true;
+      } else if (
+        this.item.name &&
+        this.item.name.length > 25 &&
+       !this.item.skipValidation
+      ) {
+        this.item.name = this.item.name.substring(0, 22) + '...';
+        this.truncated = true;
+      }
+    }
+  }
   ngOnInit(): void {
     console.log('$readableDATETIME FORMAT ', structuredClone(this.item));
     if (isNotPresent(this.format)) {

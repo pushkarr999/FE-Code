@@ -435,15 +435,15 @@ input[type="checkbox"]:disabled {
 }
 
 .max-height-87vh {
-  max-height: 87vh !important;
+  max-height: calc(100% - 16px) !important;
 }
 
 .max-height-85vh {
-  max-height: 85vh !important;
+  max-height: calc(100% - 16px) !important;
 }
 
 .max-height-81vh {
-  max-height: 81vh !important;
+  max-height: calc(100% - 16px) !important;
 }
 
 .position-fixed__groupby {

@@ -80,8 +80,12 @@ export class ToggleComponent
       this.tableInput == undefined
     ) {
       // console.log('$toggleOnInit yes', this.element, toggleValue, this.inDashboard);
-
       this.element.fValue = toggleValue;
+    }
+    
+    let developer = this.commonService.getDeveloperMode()
+    if (developer && this.element.key == 'developerToggle' && this.element['dbConfig']?.source == 'navbars') {
+      this.element.fValue = developer;
     }
 
     //Set the value of caption label

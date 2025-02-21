@@ -265,10 +265,10 @@ export class TabsComponent implements AfterViewInit {
     this.tabListenerSubscription = this.commonService
       .getTabPolicy()
       .pipe(
-        filter((element: any) => element.tabContainerId === this.element._id), // Filter based on the instance ID
+        filter((element: any) => element.tabContainerId == this.element._id), // Filter based on the instance ID
       )
       .subscribe((data: any) => {
-        console.log('TAB POLICY GET');
+        console.log('SETTING TAB POLICY');
 
         //data sends whether the tab should make loader or policy
         // if(data.type == 'policy'){
@@ -301,7 +301,8 @@ export class TabsComponent implements AfterViewInit {
         // }
       });
 
-    this.magicToggleSubscription = this.commonService
+    
+      this.magicToggleSubscription = this.commonService
       .getMagicModeToggle()
       .subscribe((element: { [key: string]: string | boolean }) => {
         if (typeof element['isMagicEnabled'] == 'boolean')
@@ -1069,9 +1070,17 @@ export class TabsComponent implements AfterViewInit {
     let policyKeys = Object.keys(this.gridsterPolicy);
     if (policyKeys.length > 0) {
       let containerPolicy = this.gridsterPolicy[policyKeys[0]];
-      let layout = containerPolicy['1240'].layout;
+      if(containerPolicy['1240']){
+        let layout = containerPolicy['1240'].layout
+        this.element.layout.rows = layout.rows + 4;
+      }else{
+        this.commonService.changePage({
+          tabKey: this.activeTabKey,
+          viewMapId: this.viewMapId.substring(0, 8),
+          tabContainerId: this.element._id,
+        });
+      }
 
-      this.element.layout.rows = layout.rows + 4;
     }
     this.commonService.setTabChangeSubscription(this.element['parentGridKey']);
     this.isTabLoading = false;

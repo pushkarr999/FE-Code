@@ -120,16 +120,16 @@ export class MainComponent {
     localStorage.setItem('viewMapMode', false + '');
     this.commonService.setViewmapModeSubscription(false);
     this.commonService.setDeveloperModeSubscription(this.developerModeEnabled);
-    this.router.navigate([], {
-      relativeTo: this.route,
-      queryParams: newQuery,
-      queryParamsHandling: 'merge', // Keeps existing query params
-    })
-    .then(() => {
-      setTimeout(() => {
-        window.location.reload();
-      }, 100); // Small delay to ensure navigation completes before reload
-    });
+    // this.router.navigate([], {
+    //   relativeTo: this.route,
+    //   queryParams: newQuery,
+    //   queryParamsHandling: 'merge', // Keeps existing query params
+    // })
+    // .then(() => {
+    //   setTimeout(() => {
+    //     window.location.reload();
+    //   }, 100); // Small delay to ensure navigation completes before reload
+    // });
 
 
     //to trigger re-rendering (unstable)
@@ -138,7 +138,7 @@ export class MainComponent {
     //   this.shouldRerender = false;
     // }, 2000);
 
-    // this.router.navigate(['/main']);
+    this.router.navigate(['/main']);
 
     // this.router.navigateByUrl('/', { skipLocationChange: true }).then(() => {
     //   this.router.navigate([this.route.snapshot.url.join('/')]);
@@ -251,6 +251,9 @@ export class MainComponent {
                   : queryParams?.collectionId,
             };
           }
+
+          let developerMode = this.commonService.getDeveloperMode()
+          queryParams = {...queryParams, developer: developerMode}
 
           this.router
             .navigateByUrl('/loader', { skipLocationChange: true })
@@ -389,7 +392,8 @@ export class MainComponent {
           this.magicModeEnabled &&
           !this.router.url.includes('/graphical?')
         ) {
-          this.router.navigate([], { queryParams: { ...params, magic: true } });
+          let developerMode = this.commonService.getDeveloperMode()
+          this.router.navigate([], { queryParams: { ...params, magic: true, developer: developerMode } });
         }
 
         if (params['developer'] == 'true') {
@@ -1103,6 +1107,8 @@ export class MainComponent {
               this.router
                 .navigateByUrl('/loader', { skipLocationChange: true })
                 .then(() => {
+                  let developerMode = this.commonService.getDeveloperMode()
+                  queryParam ={...queryParam, developer:developerMode}
                   this.router.navigate([urlView], { queryParams: queryParam });
                 });
             } else {
@@ -1130,7 +1136,6 @@ export class MainComponent {
 
           this.route.queryParams.subscribe((params) => {
             console.log('$routeParams ', params, params['magic']);
-
             if (params['developer'] == 'true') {
               this.developerModeEnabled = true;
               const viewMapMode = localStorage.getItem('viewMapMode') == 'true';
@@ -1455,13 +1460,14 @@ export class MainComponent {
         id = navbarfields[obj];
       }
     }
+    let developerMode = this.commonService.getDeveloperMode()
     console.log('Routing to user account page...', id);
     // this.router.navigate([`/detail?resourceId=${userCredentials.orgId}&collection=users&collectionId=${id}&tabId=${id}`])
     this.router
       .navigateByUrl('/loader', { skipLocationChange: true })
       .then(() => {
         this.router.navigateByUrl(
-          `/detail?resourceId=${userCredentials.userId}&collection=users&collectionId=${id}&tabId=${id}`,
+          `/detail?resourceId=${userCredentials.userId}&collection=users&collectionId=${id}&tabId=${id}&developer=${developerMode} `,
         );
       });
   }
@@ -1605,7 +1611,7 @@ export class MainComponent {
         const queryParam: any = {};
         for (let qP of qParams) {
           const [key, value] = qP.split('=');
-          if (key !== 'magic' && key !== 'developer') {
+          if (key !== 'magic') {  // && key !== 'developer'
             queryParam[key] = value;
           }
         }
@@ -1716,6 +1722,8 @@ export class MainComponent {
     // sessionStorage.removeItem('refreshToken');
     localStorage.clear();
     sessionStorage.clear();
+    //resetting developer mode
+    this.commonService.setDeveloperModeSubscription(false)
     this.router.navigate(['/login']);
   }
 
@@ -1748,58 +1756,58 @@ export class MainComponent {
 
 
 
-    let navBarBody = this.navbarPolicy['body']
-    let firstItem:any;
-    for (let nbody in navBarBody) {
-      if (
-        navBarBody[nbody] &&
-        navBarBody[nbody]['1240'] &&
-        navBarBody[nbody]['1240'].layout
-      ) {
-        let currentChild = structuredClone(navBarBody[nbody]['1240']);
-        if (
-          (this.firstElement === null &&
-            currentChild.valRepresentation != 14) ||
-          (this.firstElement != null &&
-            currentChild.layout.y <
-              (
-                this.firstElement?.layout as {
-                  x: number;
-                  y: number;
-                  rows: number;
-                  cols: number;
-                }
-              ).y &&
-            currentChild.valRepresentation != 14) // CHECK IF ACCORDION && currentChild.valRepresentation != 14
-        ) {
-          //for filtering access/view 
-          if(currentChild?.visible && currentChild.visible?.isVisible == true)
-          firstItem = currentChild;
-          console.log(currentChild,'curretchild')
-        }
-      }
-    }
+    // let navBarBody = this.navbarPolicy['body']
+    // let firstItem:any;
+    // for (let nbody in navBarBody) {
+    //   if (
+    //     navBarBody[nbody] &&
+    //     navBarBody[nbody]['1240'] &&
+    //     navBarBody[nbody]['1240'].layout
+    //   ) {
+    //     let currentChild = structuredClone(navBarBody[nbody]['1240']);
+    //     if (
+    //       (this.firstElement === null &&
+    //         currentChild.valRepresentation != 14) ||
+    //       (this.firstElement != null &&
+    //         currentChild.layout.y <
+    //           (
+    //             this.firstElement?.layout as {
+    //               x: number;
+    //               y: number;
+    //               rows: number;
+    //               cols: number;
+    //             }
+    //           ).y &&
+    //         currentChild.valRepresentation != 14) // CHECK IF ACCORDION && currentChild.valRepresentation != 14
+    //     ) {
+    //       //for filtering access/view 
+    //       if(currentChild?.visible && currentChild.visible?.isVisible == true)
+    //       firstItem = currentChild;
+    //       console.log(currentChild,'curretchild')
+    //     }
+    //   }
+    // }
 
-    console.log(this.route.snapshot,'curretchild')
+    // console.log(this.route.snapshot,'curretchild')
 
-    // const collectionId = this.route.snapshot.queryParams['collectionId'];
+    // // const collectionId = this.route.snapshot.queryParams['collectionId'];
 
-    if(!!this.route.snapshot?.queryParams?.['developer']){
-    console.log(this.route.snapshot,'curretchild yes',firstItem)
-
-      this.navbarPolicy['body'] = this.setSelectedModel(
-        this.navbarPolicy['body'],
-        firstItem.key,
-        firstItem._id,
-      );
-    }
-    else{
+    // if(!!this.route.snapshot?.queryParams?.['developer']){
+    // console.log(this.route.snapshot,'curretchild yes',firstItem)
+    //   //unstable code
+    //   this.navbarPolicy['body'] = this.setSelectedModel(
+    //     this.navbarPolicy['body'],
+    //     firstItem.key,
+    //     firstItem._id,
+    //   );
+    // }
+    // else{
       this.navbarPolicy['body'] = this.setSelectedModel(
         this.navbarPolicy['body'],
         id,
         collectionId,
       );
-    }
+    // }
 
 
 

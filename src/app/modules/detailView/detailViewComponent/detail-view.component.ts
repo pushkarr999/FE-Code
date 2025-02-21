@@ -458,12 +458,12 @@ export class DetailViewComponent implements OnInit, OnDestroy {
               this.getViewMap(this.resourceType, false, false, true);
             } else {
               const qParams = this.activatedRoute.snapshot.queryParams;
-
+              let developerMode = this.commonService.getDeveloperMode()
               this.route.navigate(['list'], {
                 queryParams: {
                   key: this.navigationKey,
                   collection: qParams['collection'],
-
+                  developer:developerMode,
                   collectionId: qParams['collectionId'],
                   tabId: qParams['tabId'],
                 },
@@ -1679,10 +1679,11 @@ export class DetailViewComponent implements OnInit, OnDestroy {
     reader.readAsText(blobError);
   }
   navigateToDeviceDetailPage(field: FieldInterface) {
+    let developerMode = this.commonService.getDeveloperMode()
     // detail?collection=devices&magic=true&tabId=00013212&collectionId=00013212&developer=false
     const modalFields = this.commonService.getNavbarFields();
     const deviceFieldId = modalFields['devices'];
-    let url = `detail?collection=devices&magic=true&tabId=${deviceFieldId}&collectionId=${deviceFieldId}&developer=false&typeId=${this.resourceId}`;
+    let url = `detail?collection=devices&magic=true&tabId=${deviceFieldId}&collectionId=${deviceFieldId}&developer=${developerMode}&typeId=${this.resourceId}`;
     this.commonService.setDbConfig({ collectionType: true });
 
     this.route
@@ -2872,6 +2873,7 @@ export class DetailViewComponent implements OnInit, OnDestroy {
                 if (!error) {
                   this.commonService.resetGlobalFormValue();
                   const qParams = this.activatedRoute.snapshot.queryParams;
+                  let developerMode = this.commonService.getDeveloperMode()
                   this.snackBar.openFromComponent(
                     ToasterComponent,
                     showAPIStatus(result.data, result.message),
@@ -2881,6 +2883,7 @@ export class DetailViewComponent implements OnInit, OnDestroy {
                       collection: qParams['collection'],
                       collectionId: qParams['collectionId'],
                       tabId: qParams['tabId'],
+                      developer:developerMode
                       // key: qParams['key'],
                     },
                   });
@@ -2986,6 +2989,9 @@ export class DetailViewComponent implements OnInit, OnDestroy {
               if (apiResponse.success) {
                 let error = false;
 
+                let developerMode = this.commonService.getDeveloperMode()
+
+
                 result.data.forEach((d: any) => {
                   if (!API_SUCCESS.includes(d.status)) {
                     error = true;
@@ -3006,6 +3012,7 @@ export class DetailViewComponent implements OnInit, OnDestroy {
                       collection: qParams['collection'],
                       collectionId: qParams['collectionId'],
                       tabId: qParams['tabId'],
+                      developer: developerMode
                     },
                   });
                   if (!error) {
@@ -3015,6 +3022,7 @@ export class DetailViewComponent implements OnInit, OnDestroy {
                         collection: qParams['collection'],
                         collectionId: qParams['collectionId'],
                         tabId: qParams['tabId'],
+                        developer:developerMode
                       },
                     });
                   }
@@ -3694,7 +3702,9 @@ export class DetailViewComponent implements OnInit, OnDestroy {
                 Math.ceil(maxHeight * 1.5) + 5;
             });
             tabInfo['type'] = 'policy';
+            console.log("SETTING TAB POLICY", tabInfo);
             this.commonService.setTabPolicy(tabInfo);
+            
             this.commonService.emitGridster(this.gridsterPolicy);
             //
             this.commonService.setMagicModeLoaderListener(false);

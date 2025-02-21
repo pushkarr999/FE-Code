@@ -97,6 +97,7 @@ export const makeGridsterPolicy = (
         fields[fieldIndex].parent = parent;
       } // adding parent label if available
 
+
       fields[fieldIndex].parentGridKey = parentGridKey;
       const roleId = commonService?.getUserCredentials().roleId;
 
@@ -119,13 +120,6 @@ export const makeGridsterPolicy = (
               if (roleId != undefined && modelField != null) {
                 const isVisible = modelField.access?.view?.includes(roleId);
                 const canEdit = modelField.access?.control?.includes(roleId);
-                console.log(
-                  `Roless`,
-                  fields[fieldIndex],
-                  modelField,
-                  isVisible,
-                  canEdit,
-                );
               }
             }
           }
@@ -170,15 +164,6 @@ export const makeGridsterPolicy = (
         }
       }
       if (fields[fieldIndex].access_view) {
-        console.log(
-          'roless isvisible?0',
-          structuredClone(fields[fieldIndex]),
-          fields[fieldIndex].visible?.isVisible &&
-            fields[fieldIndex].visible != undefined &&
-            fields[fieldIndex].visible?.condition != undefined &&
-            fields[fieldIndex].visible?.condition?.expr != undefined &&
-            (fields[fieldIndex].visible?.condition?.expr as string).length > 0,
-        );
         if (
           fields[fieldIndex].visible?.isVisible &&
           fields[fieldIndex].visible != undefined &&
@@ -193,10 +178,6 @@ export const makeGridsterPolicy = (
             fields[fieldIndex].access_view;
         }
       } else {
-        console.log(
-          'roless is visible?false',
-          structuredClone(fields[fieldIndex]),
-        );
         fields[fieldIndex].visible.isVisible = fields[fieldIndex].access_view;
       }
 
@@ -226,13 +207,13 @@ export const makeGridsterPolicy = (
           '$original'
         ]; //commeneted as backend pending
 
-        console.log(
-          'dynamicname',
-          fields[fieldIndex].name,
-          resourceId,
-          (fields[fieldIndex].name as any)['default'],
-          fields[fieldIndex],
-        );
+        // console.log(
+        //   'dynamicname',
+        //   fields[fieldIndex].name,
+        //   resourceId,
+        //   (fields[fieldIndex].name as any)['default'],
+        //   fields[fieldIndex],
+        // );
         if (
           resourceId &&
           (fields[fieldIndex].name as any)[resourceId] != undefined
@@ -323,6 +304,11 @@ export const makeGridsterPolicy = (
             data,
             type == 'group',
           );
+          // if(policy[element]?.key !== undefined && policy[element]?.key == 'developerToggle' && policy[element]?.['dbConfig']?.source == 'navbars') {
+          //   let developer = commonService?.getDeveloperMode()
+          //     fields[fieldIndex].fValue= developer
+          // }
+    
         }
       }
     }

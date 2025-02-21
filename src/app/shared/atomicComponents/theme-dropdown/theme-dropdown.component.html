@@ -100,9 +100,7 @@
             element.visibility != VISIBILITY_ENUM['VALUE'])),
     }"
   >
-    <!-- <div *ngFor="let data of element.valueOptions"> -->
 
-    <!-- value:{{data[keyToMap]}}</div> -->
     <div class="dropdown">
       <mat-select
         class="userConsoleDropdown"
@@ -112,20 +110,32 @@
         [disabled]="!element.canEdit || magicModeEnabled"
         ngDefaultControl
         (selectionChange)="callDropDownCta($event, element)"
+        (openedChange)="onSelectToggle($event)"
         [placeholder]="element.placeHolder ? element.placeHolder + '' : ''"
         disableRipple
       >
         <mat-select-trigger
-          *ngIf="element['1240'].valRepresentation == 42"
-          class="matSelectTrigger"
+          *ngIf="element['1240'].valRepresentation == REV_VAL_REPRESENTATION['DROPDOWN_WITH_ICON']"
+          class="matSelectTrigger" style="padding-top: 2px; height: 24px;"
         >
-          <!-- Conditionally display the icon if available -->
-          <mat-icon
+          <!-- <mat-icon
             *ngIf="fValueToShow && fValueToShow.length > 0 && filteredFIcon"
             [svgIcon]="filteredFIcon"
             style="width: 1rem; height: 1rem; min-width: 1rem !important"
           >
-          </mat-icon>
+          </mat-icon> -->
+
+          <!-- Conditionally display the icon if available -->
+          
+          <div class="containerIcon">
+          <i
+          class="fa-solid iconClass"
+          style="color: #6c757d; font-size:14px"
+          [ngClass]="element.fValue ? 'fa-' + element.fValue : 'question'"
+          ></i>
+          </div>
+
+
           <span
             class="labelDiv"
             [ngClass]="
@@ -149,14 +159,14 @@
           *ngIf="
             (element?.valueOptions &&
               element['1240'].valRepresentation == 40) ||
-            element['1240'].valRepresentation == 42
+            element['1240'].valRepresentation == REV_VAL_REPRESENTATION['DROPDOWN_WITH_ICON']
           "
         >
           <!-- searchbar -->
           <div
             *ngIf="
               element['1240'].valRepresentation == 40 ||
-              element['1240'].valRepresentation == 42
+              element['1240'].valRepresentation == REV_VAL_REPRESENTATION['DROPDOWN_WITH_ICON']
             "
             class="searchOption"
             (click)="inputClicked($event)"
@@ -176,7 +186,7 @@
               (click)="inputClicked($event)"
             />
           </div>
-          <div *ngIf="element['1240'].valRepresentation == 40">
+          <div *ngIf="element['1240'].valRepresentation == REV_VAL_REPRESENTATION['THEME_DROPDOWN']">
             <div *ngFor="let data of filteredOptions; let i = index">
               <!-- {{data[keyToMap]}} -->
               <mat-option
@@ -200,16 +210,28 @@
             </div>
           </div>
           <div
-            *ngIf="element['1240'].valRepresentation == 42"
+            *ngIf="element['1240'].valRepresentation == REV_VAL_REPRESENTATION['DROPDOWN_WITH_ICON']"
             class="dropDownIconContainer"
           >
             <div *ngFor="let data of filteredOptions; let i = index">
               <mat-option [value]="i" [ngClass]="data.hidden ? 'hide' : ''">
-                <div class="dropDownIconWithLabel">
-                  <mat-icon
+                <div class="dropDownIconWithLabel"      
+                [ngStyle]="{'color': data.key == element.fValue ? '#326EE9' : '' }">
+                
+                <!-- [ngStyle]="{ 'color': data.key == element.fValue ?  'blue !important':'red !important' }" -->
+                  
+                  <!-- <mat-icon
                     class="iconInDropdown"
                     [svgIcon]="data.fIcon ? data.fIcon : data.key"
-                  ></mat-icon>
+                  ></mat-icon> -->
+                  <div class="containerIcon">
+                    <app-font-awesome-icon 
+                    style="font-size: 14px;"
+                    [element]="{ '1240': { fValue: data.fIcon ? data.fIcon : data.key } }"
+                    [ngStyle]="{'color': data.key == element.fValue ? '#326EE9' : '#6c757d' }"
+                  ></app-font-awesome-icon>
+                  </div>
+
                   {{ data.label }}
                 </div>
               </mat-option>

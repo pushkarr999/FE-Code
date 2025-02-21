@@ -990,7 +990,7 @@ export class FormBuilderComponent implements OnInit, OnChanges {
 
         this.gridInitialized = true;
         this.commonService.setGridInitialized(this.element.parentGridKey);
-        console.log('Form Grid initialised now');
+        console.log('Form Grid initialised now',this.element.parentGridKey);
 
         this.renderer.setStyle(
           element,
