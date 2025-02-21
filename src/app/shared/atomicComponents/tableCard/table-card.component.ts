@@ -1,7 +1,7 @@
 import { Component, Input } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { GridStackOptions } from 'gridstack';
-import { Subscription } from 'rxjs';
+import { Subscription, filter } from 'rxjs';
 import { BackendService } from 'src/app/core/commonServices/backend.service';
 import { CommonService } from 'src/app/core/commonServices/common.service';
 import {
@@ -155,7 +155,10 @@ export class TableCardComponent {
     //this is responsible for change page in table_card
     this.pageListenerSubscription = this.commonService
       .getPageListener()
-      .subscribe((page: number) => {
+      .pipe(
+        filter((page: any) => typeof page !== 'object'), // Filter only if detail page change is called
+      )
+      .subscribe((page: any) => {
         this.activePage = page;
         this.callReadApi();
       });
@@ -563,10 +566,10 @@ export class TableCardComponent {
     };
 
     if (conditionSource == true) {
-      let readSource = this.element.readSource
-      if(readSource == 0){
+      let readSource = this.element.readSource;
+      if (readSource == 0) {
         data['conditionSource'] = 'getSource eq 0';
-      }else{
+      } else {
         data['conditionSource'] = 'getSource eq 1';
       }
     }
@@ -711,9 +714,11 @@ export class TableCardComponent {
           this.gridstackPolicy['body'],
           this.tableKeys[0].key,
         );
-        this.oldM2mRows = structuredClone(
-          this.gridstackPolicy['body'][tableField._id]['1240']['fValue'],
-        );
+
+        if (this.gridstackPolicy['body'][tableField._id])
+          this.oldM2mRows = structuredClone(
+            this.gridstackPolicy['body'][tableField._id]['1240']['fValue'],
+          );
 
         if (Object.keys(editModeToggle).length > 0)
           this.editModeToggle(editModeToggle);
@@ -2328,7 +2333,6 @@ export class TableCardComponent {
         obj1[key] !== obj2[key] &&
         obj1[key] != '--'
       ) {
-        // console.log("THIS IS OBJ1 KEY string", obj1[key]);
         differences[key] = obj1[key]; // Value is different, add to differences
       } else if (
         !Array.isArray(obj1[key]) &&
@@ -2337,7 +2341,6 @@ export class TableCardComponent {
       ) {
         let id1 = '';
         let id2 = '';
-        // console.log("THIS IS OBJ1 KEY object", obj1[key]);
         if (obj1[key]) {
           id1 = obj1[key];
         }
@@ -2351,7 +2354,6 @@ export class TableCardComponent {
         //   differences[key] = obj1[key]; // Value is different, add to differences
         // }
       } else if (Array.isArray(obj1[key])) {
-        // console.log("THIS IS OBJ1 KEY array", obj1[key]);
         if (obj2[key] == null) {
           obj2[key] = [];
         }
@@ -2370,7 +2372,6 @@ export class TableCardComponent {
     if (Object.keys(differences).length > 0) {
       differences['idx'] = obj1['idx'];
     }
-    // console.log("THIS IS OBJ1 KEY differences",differences);
 
     return differences;
   }

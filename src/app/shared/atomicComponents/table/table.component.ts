@@ -1905,11 +1905,14 @@ export class TableComponent implements OnChanges, AfterViewInit {
 
   callCta(column: FieldInterface, row: any, index: number, event?: Event) {
     if (event != undefined) event.stopPropagation();
-    if (!column.access_control || (this.element.editMode && column.key !== 'check') || row['_id'] == '--')
+    if (
+      !column.access_control ||
+      (this.element.editMode && column.key !== 'check') ||
+      row['_id'] == '--'
+    )
       return;
     const magicModeEnabled = this.commonService.getMagicMode();
 
-    console.log('Table Clicked', structuredClone(column), row);
     if (!magicModeEnabled) {
       let cta = column.cta;
 

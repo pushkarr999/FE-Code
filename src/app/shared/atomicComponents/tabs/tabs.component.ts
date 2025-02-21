@@ -301,8 +301,7 @@ export class TabsComponent implements AfterViewInit {
         // }
       });
 
-    
-      this.magicToggleSubscription = this.commonService
+    this.magicToggleSubscription = this.commonService
       .getMagicModeToggle()
       .subscribe((element: { [key: string]: string | boolean }) => {
         if (typeof element['isMagicEnabled'] == 'boolean')
@@ -1070,17 +1069,18 @@ export class TabsComponent implements AfterViewInit {
     let policyKeys = Object.keys(this.gridsterPolicy);
     if (policyKeys.length > 0) {
       let containerPolicy = this.gridsterPolicy[policyKeys[0]];
-      if(containerPolicy['1240']){
-        let layout = containerPolicy['1240'].layout
+      if (containerPolicy['1240']) {
+        let layout = containerPolicy['1240'].layout;
         this.element.layout.rows = layout.rows + 4;
-      }else{
+      } else {
+        this.commonService.setTabIndexes(this.element.key, this.activeTabIndex);
+        this.gridsterPolicy = {};
         this.commonService.changePage({
           tabKey: this.activeTabKey,
           viewMapId: this.viewMapId.substring(0, 8),
           tabContainerId: this.element._id,
         });
       }
-
     }
     this.commonService.setTabChangeSubscription(this.element['parentGridKey']);
     this.isTabLoading = false;

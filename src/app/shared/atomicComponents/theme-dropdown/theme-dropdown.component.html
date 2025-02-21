@@ -100,7 +100,6 @@
             element.visibility != VISIBILITY_ENUM['VALUE'])),
     }"
   >
-
     <div class="dropdown">
       <mat-select
         class="userConsoleDropdown"
@@ -115,8 +114,12 @@
         disableRipple
       >
         <mat-select-trigger
-          *ngIf="element['1240'].valRepresentation == REV_VAL_REPRESENTATION['DROPDOWN_WITH_ICON']"
-          class="matSelectTrigger" style="padding-top: 2px; height: 24px;"
+          *ngIf="
+            element['1240'].valRepresentation ==
+            REV_VAL_REPRESENTATION['DROPDOWN_WITH_ICON']
+          "
+          class="matSelectTrigger"
+          style="padding-top: 2px; height: 24px"
         >
           <!-- <mat-icon
             *ngIf="fValueToShow && fValueToShow.length > 0 && filteredFIcon"
@@ -126,15 +129,14 @@
           </mat-icon> -->
 
           <!-- Conditionally display the icon if available -->
-          
-          <div class="containerIcon">
-          <i
-          class="fa-solid iconClass"
-          style="color: #6c757d; font-size:14px"
-          [ngClass]="element.fValue ? 'fa-' + element.fValue : 'question'"
-          ></i>
-          </div>
 
+          <div class="containerIcon">
+            <i
+              class="fa-solid iconClass"
+              style="color: #6c757d; font-size: 14px"
+              [ngClass]="element.fValue ? 'fa-' + element.fValue : 'question'"
+            ></i>
+          </div>
 
           <span
             class="labelDiv"
@@ -159,14 +161,14 @@
           *ngIf="
             (element?.valueOptions &&
               element['1240'].valRepresentation == 40) ||
-            element['1240'].valRepresentation == REV_VAL_REPRESENTATION['DROPDOWN_WITH_ICON']
+            element['1240'].valRepresentation == 42
           "
         >
           <!-- searchbar -->
           <div
             *ngIf="
               element['1240'].valRepresentation == 40 ||
-              element['1240'].valRepresentation == REV_VAL_REPRESENTATION['DROPDOWN_WITH_ICON']
+              element['1240'].valRepresentation == 42
             "
             class="searchOption"
             (click)="inputClicked($event)"
@@ -186,7 +188,7 @@
               (click)="inputClicked($event)"
             />
           </div>
-          <div *ngIf="element['1240'].valRepresentation == REV_VAL_REPRESENTATION['THEME_DROPDOWN']">
+          <div *ngIf="element['1240'].valRepresentation == 40">
             <div *ngFor="let data of filteredOptions; let i = index">
               <!-- {{data[keyToMap]}} -->
               <mat-option
@@ -210,26 +212,34 @@
             </div>
           </div>
           <div
-            *ngIf="element['1240'].valRepresentation == REV_VAL_REPRESENTATION['DROPDOWN_WITH_ICON']"
+            *ngIf="element['1240'].valRepresentation == 42"
             class="dropDownIconContainer"
           >
             <div *ngFor="let data of filteredOptions; let i = index">
               <mat-option [value]="i" [ngClass]="data.hidden ? 'hide' : ''">
-                <div class="dropDownIconWithLabel"      
-                [ngStyle]="{'color': data.key == element.fValue ? '#326EE9' : '' }">
-                
-                <!-- [ngStyle]="{ 'color': data.key == element.fValue ?  'blue !important':'red !important' }" -->
-                  
+                <div
+                  class="dropDownIconWithLabel"
+                  [ngStyle]="{
+                    color: data.key == element.fValue ? '#326EE9' : '',
+                  }"
+                >
+                  <!-- [ngStyle]="{ 'color': data.key == element.fValue ?  'blue !important':'red !important' }" -->
+
                   <!-- <mat-icon
                     class="iconInDropdown"
                     [svgIcon]="data.fIcon ? data.fIcon : data.key"
                   ></mat-icon> -->
                   <div class="containerIcon">
-                    <app-font-awesome-icon 
-                    style="font-size: 14px;"
-                    [element]="{ '1240': { fValue: data.fIcon ? data.fIcon : data.key } }"
-                    [ngStyle]="{'color': data.key == element.fValue ? '#326EE9' : '#6c757d' }"
-                  ></app-font-awesome-icon>
+                    <app-font-awesome-icon
+                      style="font-size: 14px"
+                      [element]="{
+                        '1240': { fValue: data.fIcon ? data.fIcon : data.key },
+                      }"
+                      [ngStyle]="{
+                        color:
+                          data.key == element.fValue ? '#326EE9' : '#6c757d',
+                      }"
+                    ></app-font-awesome-icon>
                   </div>
 
                   {{ data.label }}

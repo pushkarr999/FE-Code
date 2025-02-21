@@ -86,6 +86,13 @@ export class MagicAccordionsComponent implements OnInit, OnChanges {
       visibleTypes: [1, 2, 3, 9],
     },
     {
+      key: 58,
+      label: 'Text(Date Time)',
+      valRepresentation: 58,
+      canEdit: true,
+      visibleTypes: [5, 17, 18],
+    },
+    {
       key: 12,
       label: 'Text Area',
       valRepresentation: 12,
@@ -828,7 +835,12 @@ export class MagicAccordionsComponent implements OnInit, OnChanges {
         valRepresentation: 29,
         canEdit: true,
       },
-      
+      {
+        key: 18,
+        label: 'Date and Time',
+        valRepresentation: 18,
+        canEdit: true,
+      },
     ],
     canEdit: true,
     disabled: false,
@@ -1456,7 +1468,6 @@ export class MagicAccordionsComponent implements OnInit, OnChanges {
         valRepresentation: 20,
         canEdit: true,
       },
-     
     ],
     canEdit: true,
     disabled: false,
@@ -1798,49 +1809,81 @@ export class MagicAccordionsComponent implements OnInit, OnChanges {
   unixFormat: any = {
     name: 'Format',
     key: '1240.unixFormat',
-    valueOptions: [
-      { key: 'MM/DD/YYYY', label: '2/19/2025' },
-      { key: 'MM/DD/YYYY', label: '02/19/2025' },
-      { key: 'DD-MMM-YYYY', label: '19-Feb-2025' },
-      { key: 'DDD, DD MMM, YYYY', label: 'Wed, 19 Feb, 2025' },
-      { key: 'DDDD, DD MMMM , YYYY', label: 'Wednesday, 19 February, 2025' },
-      { key: 'YYYY-MM-DD', label: '2025-02-19' },
-      { key: 'DD/MM/YYYY', label: '19/02/2025' },
-      { key: 'MM-DD-YYYY', label: '02-19-2025' },
-      { key: 'hh:mm ', label: '02:30 PM' },
-      { key: 'hh:mm:SS A', label: '02:30:45 PM' },
-      { key: 'HH:mm', label: '14:30' },
-      { key: 'HH:mm', label: '14:30' },
-      { key: 'HH:mm:SS', label: '14:30:45' },
-      { key: 'HH:mm:SS', label: '14:30:45' },
-      { key: 'MM/DD/YYYY hh:mm A', label: '2/19/2025 2:30 PM' },
-      { key: 'MM/DD/YYYY hh:mm A', label: '02/19/2025 02:30 PM' },
-      { key: 'YYYY-MM-DD HH:mm:SS', label: '2025-02-19 14:30:45' },
-      { key: 'DD-MMM-YYYY hh:mm A', label: '19-Feb-2025 2:30 PM' },
-      { key: 'DD MMM HH:mm:SS a', label: '19 Feb 03:14:19 pm' },
-      { key: 'DDD,DD MMM, YYYY h:mm A', label: 'Wed, 19 Feb, 2025 2:30 PM' },
-      { key: 'hh A', label: '02 PM' },
-      { key: 'HH:mm', label: '14:30' },
-      { key: 'hh:mm A', label: '2:30 PM' },
-      { key: 'HH:mm:SS', label: '14:30:45' },
-      { key: 'hh:mm:SS A', label: '2:30:45 PM' },
-      { key: 'YYYY-WW', label: '2025-08' },
-      { key: 'YYYY-WW-DD', label: '2025-08-03' },
-      { key: 'DD', label: '19' },
-      { key: 'DDD', label: 'Wed' },
-      { key: 'DDDD', label: 'Wednesday' },
-      { key: 'M', label: '2' },
-      { key: 'MM', label: '02' },
-      { key: 'MMM', label: 'Feb' },
-      { key: 'MMMM', label: 'February' },
-      { key: 'YY', label: '25' },
-      { key: 'YYYY', label: '2025' },
-      { key: 'hh', label: '02' },
-    ],
+    valueOptions: [],
     placeholder: 'Choose a format',
     canEdit: true,
     disabled: false,
   };
+  unixFormatValOptions = [
+    { key: 'MM/DD/YYYY', label: '02/19/2025', visibleTypes: [5, 17] },
+    { key: 'DD-MMM-YYYY', label: '19-Feb-2025', visibleTypes: [5, 17] },
+    {
+      key: 'DDD, DD MMM, YYYY',
+      label: 'Wed, 19 Feb, 2025',
+      visibleTypes: [5, 17],
+    },
+    {
+      key: 'DDDD, DD MMMM , YYYY',
+      label: 'Wednesday, 19 February, 2025',
+      visibleTypes: [5, 17],
+    },
+    { key: 'YYYY-MM-DD', label: '2025-02-19', visibleTypes: [5, 17] },
+    { key: 'DD/MM/YYYY', label: '19/02/2025', visibleTypes: [5, 17] },
+    { key: 'MM-DD-YYYY', label: '02-19-2025', visibleTypes: [5, 17] },
+    { key: 'hh:mm ', label: '02:30 PM', visibleTypes: [5, 17, 18] },
+    { key: 'hh:mm:SS A', label: '02:30:45 PM', visibleTypes: [5, 17, 18] },
+    { key: 'HH:mm', label: '14:30', visibleTypes: [5, 17, 18] },
+    { key: 'HH:mm', label: '14:30', visibleTypes: [5, 17, 18] },
+    { key: 'HH:mm:SS', label: '14:30:45', visibleTypes: [5, 17, 18] },
+    { key: 'HH:mm:SS', label: '14:30:45', visibleTypes: [5, 17, 18] },
+    {
+      key: 'MM/DD/YYYY hh:mm A',
+      label: '2/19/2025 2:30 PM',
+      visibleTypes: [5],
+    },
+    {
+      key: 'MM/DD/YYYY hh:mm A',
+      label: '02/19/2025 02:30 PM',
+      visibleTypes: [5],
+    },
+    {
+      key: 'YYYY-MM-DD HH:mm:SS',
+      label: '2025-02-19 14:30:45',
+      visibleTypes: [5],
+    },
+    {
+      key: 'DD-MMM-YYYY hh:mm A',
+      label: '19-Feb-2025 2:30 PM',
+      visibleTypes: [5],
+    },
+    {
+      key: 'DD MMM HH:mm:SS a',
+      label: '19 Feb 03:14:19 pm',
+      visibleTypes: [5],
+    },
+    {
+      key: 'DDD,DD MMM, YYYY h:mm A',
+      label: 'Wed, 19 Feb, 2025 2:30 PM',
+      visibleTypes: [5],
+    },
+    { key: 'hh A', label: '02 PM', visibleTypes: [5, 17, 18] },
+    { key: 'HH:mm', label: '14:30', visibleTypes: [5, 17, 18] },
+    { key: 'hh:mm A', label: '2:30 PM', visibleTypes: [5, 17, 18] },
+    { key: 'HH:mm:SS', label: '14:30:45', visibleTypes: [5, 17, 18] },
+    { key: 'hh:mm:SS A', label: '2:30:45 PM', visibleTypes: [5, 17, 18] },
+    { key: 'YYYY-WW', label: '2025-08', visibleTypes: [5, 17] },
+    { key: 'YYYY-WW-DD', label: '2025-08-03', visibleTypes: [5, 17] },
+    { key: 'DD', label: '19', visibleTypes: [5, 17] },
+    { key: 'DDD', label: 'Wed', visibleTypes: [5, 17] },
+    { key: 'DDDD', label: 'Wednesday', visibleTypes: [5, 17] },
+    { key: 'M', label: '2', visibleTypes: [5, 17] },
+    { key: 'MM', label: '02', visibleTypes: [5, 17] },
+    { key: 'MMM', label: 'Feb', visibleTypes: [5, 17] },
+    { key: 'MMMM', label: 'February', visibleTypes: [5, 17] },
+    { key: 'YY', label: '25', visibleTypes: [5, 17] },
+    { key: 'YYYY', label: '2025', visibleTypes: [5, 17] },
+    { key: 'hh', label: '02', visibleTypes: [5, 17, 18] },
+  ];
 
   defaultViewDropdown1240: any = {
     name: 'Default View',
@@ -1932,7 +1975,10 @@ export class MagicAccordionsComponent implements OnInit, OnChanges {
       );
       this.readVisualizationDropdown.valueOptions = readValReps;
       this.editVisualizationDropdown.valueOptions = valueoptions;
-
+      let unixValueOptions = this.unixFormatValOptions.filter((item) =>
+        item.visibleTypes.includes(this.element.fType),
+      );
+      this.unixFormat.valueOptions = unixValueOptions;
       //setting fvalue for visibility
       this.visibilityDropdown.fValue = this.element['1240.visibility'];
       //setting fvalue for read and edit Visualization

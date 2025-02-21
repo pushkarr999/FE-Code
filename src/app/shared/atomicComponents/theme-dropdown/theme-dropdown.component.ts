@@ -1,5 +1,8 @@
 import { Component, Input, SimpleChanges } from '@angular/core';
-import { REV_VAL_REPRESENTATION, VISIBILITY_ENUM } from 'src/app/utilities/constants/constants';
+import {
+  REV_VAL_REPRESENTATION,
+  VISIBILITY_ENUM,
+} from 'src/app/utilities/constants/constants';
 import { MatSelect, MatSelectChange } from '@angular/material/select';
 import FieldInterface from 'src/app/utilities/interfaces/field.interface';
 import IValueOptions from 'src/app/utilities/interfaces/common.interface';
@@ -23,7 +26,7 @@ export class ThemeDropdownComponent implements OnChanges, ControlValueAccessor {
   @Input() element!: any;
   @Input() magicModeEnabled!: any;
 
-  REV_VAL_REPRESENTATION = REV_VAL_REPRESENTATION
+  REV_VAL_REPRESENTATION = REV_VAL_REPRESENTATION;
   VISIBILITY_ENUM = VISIBILITY_ENUM;
   dropdownValue!: any;
   valueIndex!: number;
@@ -191,15 +194,18 @@ export class ThemeDropdownComponent implements OnChanges, ControlValueAccessor {
         hidden: false,
       };
     });
-    console.log('Select dropdown closed',this.searchQuery,this.filteredOptions);
-
+    console.log(
+      'Select dropdown closed',
+      this.searchQuery,
+      this.filteredOptions,
+    );
   }
   onSelectToggle(opened: boolean) {
     if (!opened) {
       console.log('Select dropdown closed');
       // You can perform any action when the dropdown closes here
-      if(this.element['1240'].valRepresentation == 42){
-        this.onClose()
+      if (this.element['1240'].valRepresentation == 42) {
+        this.onClose();
       }
     }
   }
