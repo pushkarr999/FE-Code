@@ -34,11 +34,9 @@
       [id]="column.key"
       *ngIf="
         column.value &&
-        column.value['1240'].visible !== undefined &&
-        ((magicModeEnabled && !column.value['1240'].visible.isVisible) ||
-          column.value['1240'].visible.isVisible) &&
-        ((magicModeEnabled && !column.value.isVisible) ||
-          column.value.isVisible)
+        column.value['1240'] !== undefined &&
+        ((magicModeEnabled && !column.value['1240'].isVisible) ||
+          column.value['1240'].isVisible)
       "
     >
       <ng-container *ngIf="column.value">
@@ -49,11 +47,8 @@
           *ngIf="
             column.value['1240'].layout !== undefined &&
             column.value['1240'].valRepresentation !== undefined &&
-            column.value['1240'].visible !== undefined &&
-            ((magicModeEnabled && !column.value['1240'].visible.isVisible) ||
-              column.value['1240'].visible.isVisible) &&
-            ((magicModeEnabled && !column.value.isVisible) ||
-              column.value.isVisible) &&
+            ((magicModeEnabled && !column.value['1240'].isVisible) ||
+              column.value['1240'].isVisible) &&
             VAL_REPRESENTATION[column.value['1240'].valRepresentation] ===
               'FORM_BUILDER'
           "
@@ -61,7 +56,7 @@
             invisibleFieldGradient:
               magicModeEnabled &&
               !inMagicModal &&
-              !column.value['1240'].visible.isVisible,
+              !column.value['1240'].isVisible,
           }"
         >
           <!-- <ng-container *ngFor="let ch of column.value.childs | keyvalue">
@@ -90,11 +85,9 @@
           *ngIf="
             column.value['1240'].layout !== undefined &&
             column.value['1240'].valRepresentation !== undefined &&
-            column.value['1240'].visible !== undefined &&
-            ((magicModeEnabled && !column.value['1240'].visible.isVisible) ||
-              column.value['1240'].visible.isVisible) &&
-            ((magicModeEnabled && !column.value.isVisible) ||
-              column.value.isVisible) &&
+            column.value['1240'] !== undefined &&
+            ((magicModeEnabled && !column.value['1240'].isVisible) ||
+              column.value['1240'].isVisible) &&
             VAL_REPRESENTATION[column.value['1240'].valRepresentation] ===
               'TABLE_CARD'
           "
@@ -102,7 +95,7 @@
             invisibleFieldGradient:
               magicModeEnabled &&
               !inMagicModal &&
-              !column.value['1240'].visible.isVisible,
+              !column.value['1240'].isVisible,
           }"
         >
           <app-table-card
@@ -117,11 +110,9 @@
           *ngIf="
             column.value['1240'].layout !== undefined &&
             column.value['1240'].valRepresentation !== undefined &&
-            column.value['1240'].visible !== undefined &&
-            ((magicModeEnabled && !column.value['1240'].visible.isVisible) ||
-              column.value['1240'].visible.isVisible) &&
-            ((magicModeEnabled && !column.value.isVisible) ||
-              column.value.isVisible) &&
+            column.value['1240'] !== undefined &&
+            ((magicModeEnabled && !column.value['1240'].isVisible) ||
+              column.value['1240'].isVisible) &&
             VAL_REPRESENTATION[column.value['1240'].valRepresentation] ===
               'ROLE_TABLE'
           "
@@ -141,11 +132,9 @@
           *ngIf="
             column.value['1240'].layout !== undefined &&
             column.value['1240'].valRepresentation !== undefined &&
-            column.value['1240'].visible !== undefined &&
-            ((magicModeEnabled && !column.value['1240'].visible.isVisible) ||
-              column.value['1240'].visible.isVisible) &&
-            ((magicModeEnabled && !column.value.isVisible) ||
-              column.value.isVisible) &&
+            column.value['1240'] !== undefined &&
+            ((magicModeEnabled && !column.value['1240'].isVisible) ||
+              column.value['1240'].isVisible) &&
             VAL_REPRESENTATION[column.value['1240'].valRepresentation] ===
               'CANVAS'
           "
@@ -153,7 +142,7 @@
             invisibleFieldGradient:
               magicModeEnabled &&
               !inMagicModal &&
-              !column.value['1240'].visible.isVisible,
+              !column.value['1240'].isVisible,
           }"
         >
           <app-canvas [element]="column.value"></app-canvas>
@@ -166,11 +155,9 @@
           *ngIf="
             column.value['1240'].layout !== undefined &&
             column.value['1240'].valRepresentation !== undefined &&
-            column.value['1240'].visible !== undefined &&
-            ((magicModeEnabled && !column.value['1240'].visible.isVisible) ||
-              column.value['1240'].visible.isVisible) &&
-            ((magicModeEnabled && !column.value.isVisible) ||
-              column.value.isVisible) &&
+            column.value['1240'] !== undefined &&
+            ((magicModeEnabled && !column.value['1240'].isVisible) ||
+              column.value['1240'].isVisible) &&
             VAL_REPRESENTATION[column.value['1240'].valRepresentation] ===
               'TABLE'
           "
@@ -178,7 +165,7 @@
             invisibleFieldGradient:
               magicModeEnabled &&
               !inMagicModal &&
-              !column.value['1240'].visible.isVisible,
+              !column.value['1240'].isVisible,
           }"
         >
           <app-table

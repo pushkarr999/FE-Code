@@ -198,13 +198,7 @@ export class MagicTextareaComponent implements OnInit, OnDestroy {
         },
         theme: {},
         elementType: 6,
-        visible: {
-          isVisible: true,
-          condition: {
-            dependentField: [],
-            expr: '',
-          },
-        },
+        isVisible: true,
         valRepresentation: REV_VAL_REPRESENTATION['CODE_EDITOR'],
         fIcon: 'devices',
         name: 'Devices',

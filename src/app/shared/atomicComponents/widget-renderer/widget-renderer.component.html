@@ -15,8 +15,8 @@
         *ngIf="
           item &&
           item['1240'] &&
-          item['1240'].visible &&
-          item['1240'].visible.isVisible
+          item['1240'] &&
+          item['1240'].isVisible
         "
       >
         <div
@@ -25,7 +25,7 @@
           *ngIf="
             item != undefined &&
             item['1240'] != undefined &&
-            item.isVisible &&
+            item['1240'].isVisible &&
             item['1240'].layout != undefined
           "
         >
@@ -219,8 +219,7 @@
           *ngIf="
             item &&
             item['1240'] &&
-            item['1240'].visible &&
-            item['1240'].visible.isVisible
+            item['1240'].isVisible
           "
           [ngStyle]="{height: isMagicModal ? 'inherit': ''}"
         >

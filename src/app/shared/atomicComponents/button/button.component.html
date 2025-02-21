@@ -32,7 +32,7 @@
       ? 'modalButton'
       : '',
     isEditable() || element.disabled ? 'disabledButton' : '',
-    isMagicMode && element.visible && !element.visible.isVisible
+    isMagicMode && element && !element.isVisible
       ? 'background-color-unset'
       : '',
   ]"
@@ -98,7 +98,7 @@
     modalButton:
       VAL_REPRESENTATION[element.valRepresentation] == 'MODAL_BUTTON',
     'background-color-unset':
-      isMagicMode && element.visible && !element.visible.isVisible,
+      isMagicMode && element && !element.isVisible,
   }"
 >
   <!-- noStroke: !element.stroke, -->
@@ -145,7 +145,7 @@
   #menuTrigger="matMenuTrigger"
   [ngClass]="{
     'background-color-unset':
-      isMagicMode && element.visible && !element.visible.isVisible,
+      isMagicMode && element && !element.isVisible,
   }"
 >
   <mat-icon

@@ -429,6 +429,7 @@ export const keysToInsertInsideScreen: string[] = [
   'access_view',
   'access_control',
   'accessControl',
+  'isVisible'
 ];
 
 export const screenSizes: string[] = ['1240'];
@@ -577,7 +578,6 @@ export const NEW_FIELDS_DATA: DataInterface = {
       },
     },
     {
-      isVisible: true,
       '1240': {
         valRepresentation: 11,
 
@@ -604,7 +604,7 @@ export const NEW_FIELDS_DATA: DataInterface = {
       // },
     },
     {
-      isVisible: true,
+      
 
       '1240': {
         visibility: 1,
@@ -633,7 +633,7 @@ export const NEW_FIELDS_DATA: DataInterface = {
       // visibility: 0,
     },
     {
-      isVisible: true,
+      
       '1240': {
         valRepresentation: 11,
 
@@ -660,7 +660,7 @@ export const NEW_FIELDS_DATA: DataInterface = {
       },
     },
     {
-      isVisible: true,
+      
       '1240': {
         valRepresentation: 19,
 
@@ -682,7 +682,7 @@ export const NEW_FIELDS_DATA: DataInterface = {
       },
     },
     {
-      isVisible: true,
+      
       '1240': {
         valRepresentation: 18,
 
@@ -704,7 +704,7 @@ export const NEW_FIELDS_DATA: DataInterface = {
       },
     },
     {
-      isVisible: true,
+      
       '1240': {
         valRepresentation: 20,
 
@@ -719,6 +719,12 @@ export const NEW_FIELDS_DATA: DataInterface = {
     {
       fType: 6,
       valueType: 8,
+      create: {
+        canStore: false
+      },
+      edit: {
+        isEditable: false
+      },
       dbConfig: {
         source: 'devices',
         idex: false,
@@ -726,7 +732,7 @@ export const NEW_FIELDS_DATA: DataInterface = {
       },
     },
     {
-      isVisible: true,
+      
       '1240': {
         valRepresentation: 49,
 
@@ -748,7 +754,7 @@ export const NEW_FIELDS_DATA: DataInterface = {
       },
     },
     {
-      isVisible: true,
+      
       '1240': {
         valRepresentation: 20,
 
@@ -770,7 +776,7 @@ export const NEW_FIELDS_DATA: DataInterface = {
       },
     },
     {
-      isVisible: true,
+      
       '1240': {
         valRepresentation: 39,
 
@@ -791,7 +797,7 @@ export const NEW_FIELDS_DATA: DataInterface = {
       },
     },
     {
-      isVisible: true,
+      
       '1240': {
         valRepresentation: 20, // not sure change later(jacob)
 
@@ -812,7 +818,7 @@ export const NEW_FIELDS_DATA: DataInterface = {
       },
     },
     {
-      isVisible: true,
+      
       '1240': {
         valRepresentation: 20, // not sure change later(jacob)
 
@@ -834,7 +840,7 @@ export const NEW_FIELDS_DATA: DataInterface = {
       },
     },
     {
-      isVisible: true,
+      
       '1240': {
         valRepresentation: 0, // not sure change later(jacob)
 
@@ -857,7 +863,7 @@ export const NEW_FIELDS_DATA: DataInterface = {
       },
     },
     {
-      isVisible: true,
+      
       allowedView: [1, 2, 3],
       '1440': {
         defaultView: 1,
@@ -929,7 +935,7 @@ export const NEW_FIELDS_DATA: DataInterface = {
       },
     },
     {
-      isVisible: true,
+      
       '1240': {
         visibility: 0,
         valRepresentation: 31,
@@ -956,7 +962,7 @@ export const NEW_FIELDS_DATA: DataInterface = {
       },
     },
     {
-      isVisible: true,
+      
       '1240': {
         visibility: 1,
 
@@ -987,7 +993,7 @@ export const NEW_FIELDS_DATA: DataInterface = {
       },
     },
     {
-      isVisible: true,
+      
       '1240': {
         visibility: 1,
 
@@ -1015,7 +1021,7 @@ export const NEW_FIELDS_DATA: DataInterface = {
       },
     },
     {
-      isVisible: true,
+      
       '1240': {
         visibility: 1,
 
@@ -1043,7 +1049,7 @@ export const NEW_FIELDS_DATA: DataInterface = {
       },
     },
     {
-      isVisible: true,
+      
       '1240': {
         visibility: 1,
 
@@ -1059,7 +1065,7 @@ export const NEW_FIELDS_DATA: DataInterface = {
   //this is for existing fields
   15: [
     {
-      isVisible: true,
+      
       '1240': {
         visibility: 1,
 
@@ -1079,6 +1085,12 @@ export const NEW_COMPONENT_DATA: DataInterface = {
     {
       fType: 103,
       // key: 'FORM1' + Math.random() * 10000000, //! REMOVE THIS LINE WHEN BACKEND IS FIXED
+      create: {
+        canStore: false
+      },
+      edit: {
+        isEditable: false
+      },
       dbConfig: {
         source: 'devices',
         idex: false,
@@ -1087,12 +1099,9 @@ export const NEW_COMPONENT_DATA: DataInterface = {
       },
     },
     {
-      isVisible: true,
+      
       '1240': {
         valRepresentation: 27,
-        visible: {
-          isVisible: true,
-        },
         layout: {
           rows: 5,
           cols: 1,
@@ -1104,6 +1113,12 @@ export const NEW_COMPONENT_DATA: DataInterface = {
     {
       fType: 101,
       // key: 'FORM1' + Math.random() * 10000000,
+      create: {
+        canStore: false
+      },
+      edit: {
+        isEditable: false
+      },
       dbConfig: {
         source: 'navbars',
         idex: false,
@@ -1112,12 +1127,9 @@ export const NEW_COMPONENT_DATA: DataInterface = {
       },
     },
     {
-      isVisible: true,
+      
       '1240': {
         valRepresentation: 15,
-        visible: {
-          isVisible: true,
-        },
         layout: {
           rows: 20,
           cols: 12,
@@ -1129,6 +1141,12 @@ export const NEW_COMPONENT_DATA: DataInterface = {
     {
       fType: 105,
       // key: 'FORM1' + Math.random() * 10000000,
+      create: {
+        canStore: false
+      },
+      edit: {
+        isEditable: false
+      },
       dbConfig: {
         source: 'navbars',
         idex: false,
@@ -1137,12 +1155,9 @@ export const NEW_COMPONENT_DATA: DataInterface = {
       },
     },
     {
-      isVisible: true,
+      
       '1240': {
         valRepresentation: 14,
-        visible: {
-          isVisible: true,
-        },
         layout: {
           rows: 5,
           cols: 1,
@@ -1155,6 +1170,12 @@ export const NEW_COMPONENT_DATA: DataInterface = {
       fType: 8,
       valueType: 4,
       // key: 'FORM1' + Math.random() * 10000000,
+      create: {
+        canStore: false
+      },
+      edit: {
+        isEditable: false
+      },
       dbConfig: {
         source: 'navbars',
         idex: false,
@@ -1163,13 +1184,10 @@ export const NEW_COMPONENT_DATA: DataInterface = {
       },
     },
     {
-      isVisible: true,
+      
       '1240': {
         valRepresentation: 33,
         visibility: 2,
-        visible: {
-          isVisible: true,
-        },
         layout: {
           rows: 17,
           cols: 2,
@@ -1182,6 +1200,12 @@ export const NEW_COMPONENT_DATA: DataInterface = {
       fType: 100,
       valueType: 3,
       // key: 'FORM1' + Math.random() * 10000000,
+      create: {
+        canStore: false
+      },
+      edit: {
+        isEditable: false
+      },
       dbConfig: {
         source: 'navbars',
         idex: false,
@@ -1190,12 +1214,9 @@ export const NEW_COMPONENT_DATA: DataInterface = {
       },
     },
     {
-      isVisible: true,
+      
       '1240': {
         valRepresentation: 4,
-        visible: {
-          isVisible: true,
-        },
         layout: {
           rows: 17,
           cols: 2,
@@ -1244,9 +1265,9 @@ export const FORM_FIELDS: DataInterface = {
 };
 
 export const CONTAINER_FIELDS: DataInterface = {
-  newFields: ['6', '8'],
+  newFields: ['6', '8', '15'],
   components: ['0', '4', '5'],
-  existingField: false,
+  existingField: true,
 };
 
 export const FILTER_FIELDS: DataInterface = {
@@ -1786,12 +1807,12 @@ export const AFFECTED_FIELD_CHANGES = [
   'fValue',
   'valueOptions',
   'edit.isEditable',
-  'visible.isVisible',
   'relation.expr',
   'relation.source',
   '1240.theme',
   '1240.valRepresentation',
   '1240.name',
+  '1240.isVisible',
   'visibility',
   'help',
   'name',

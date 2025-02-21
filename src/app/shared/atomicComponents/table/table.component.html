@@ -98,9 +98,8 @@
             column &&
             column.value &&
             column.value['1240'] &&
-            column.value['1240'].visible != undefined &&
-            ((magicModeEnabled && !column.value['1240'].visible.isVisible) ||
-              column.value['1240'].visible.isVisible)
+            ((magicModeEnabled && !column.value['1240'].isVisible) ||
+              column.value['1240'].isVisible)
           "
           (click)="selectItem(column.key, $event)"
           [id]="column.value.fieldviews_id + gridKey +column.key"
@@ -118,17 +117,17 @@
               [id]="column.key + gridKey + 'column'"
               *ngIf="
                 column.value['1240'].layout !== undefined &&
-                column.value['1240'].visible &&
+                column.value['1240'] &&
                 ((magicModeEnabled &&
-                  !column.value['1240'].visible.isVisible) ||
-                  column.value['1240'].visible.isVisible) &&
+                  !column.value['1240'].isVisible) ||
+                  column.value['1240'].isVisible) &&
                 column.value['1240'].valRepresentation !== undefined
               "
               class="grid-stack-content"
               [ngClass]="magicModeEnabled ? 'disable-select' : ''"
               [ngClass]="{
                 invisibleFieldGradient:
-                  magicModeEnabled && !column.value['1240'].visible.isVisible,
+                  magicModeEnabled && !column.value['1240'].isVisible,
                 'disable-select': magicModeEnabled,
               }"
             >
@@ -197,7 +196,7 @@
                       !magicModeEnabled,
                     'background-color-unset':
                       magicModeEnabled &&
-                      !column.value['1240'].visible.isVisible,
+                      !column.value['1240'].isVisible,
                   }"
                   [ngStyle]="{
                     cursor: magicModeEnabled ? 'default' : 'pointer',
@@ -613,6 +612,7 @@
           [totalColumns]="totalColumnsInTable"
           [selectAllFromTable]="selectAllToGroupby"
           (listCheckboxEvent)="handleAllSelectFromGroup($any($event))"
+          [sourceFieldView]="sourceFieldView"
         ></app-table-group-by>
       </div>
     </div>

@@ -418,6 +418,11 @@ export class DetailViewComponent implements OnInit, OnDestroy {
         if (params['typeId'] != undefined) {
           this.typeId = params['typeId'];
         }
+        
+        if(params['tabId'] != undefined){
+          this.commonService.setPreviousUrl(params['tabId'])
+        }
+        
         if (this.route.url.includes('magic=true')) {
           this.isMagicModeEnabled = true;
         } else {
@@ -2707,17 +2712,17 @@ export class DetailViewComponent implements OnInit, OnDestroy {
         (this.resourceId === 'addRecord' || this.resourceId === 'addResource')
       ) {
         if (this.genericGridsterPolicy['header'][gheader]['1240']) {
-          this.genericGridsterPolicy['header'][gheader][
-            '1240'
-          ].visible.isVisible = false;
+          // this.genericGridsterPolicy['header'][gheader][
+          //   '1240'
+          // ].visible.isVisible = false;
           this.genericGridsterPolicy['header'][gheader]['1240'].isVisible =
             false;
         }
-        if (this.genericGridsterPolicy['header'][gheader]) {
-          this.genericGridsterPolicy['header'][gheader].visible.isVisible =
-            false;
-          this.genericGridsterPolicy['header'][gheader].isVisible = false;
-        }
+        // if (this.genericGridsterPolicy['header'][gheader]) {
+        //   this.genericGridsterPolicy['header'][gheader].visible.isVisible =
+        //     false;
+        //   this.genericGridsterPolicy['header'][gheader].isVisible = false;
+        // }
       }
     });
     // }

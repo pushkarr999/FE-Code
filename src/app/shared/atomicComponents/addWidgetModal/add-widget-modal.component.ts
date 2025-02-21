@@ -448,6 +448,7 @@ export class AddWidgetModalComponent {
             x: 0,
             y: 0,
           },
+          isVisible: true
         },
       },
     };

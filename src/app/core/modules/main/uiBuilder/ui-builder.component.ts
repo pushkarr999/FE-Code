@@ -110,6 +110,7 @@ export class UiBuilderComponent {
   @Input() isSaved: boolean = false;
   @Input() isMagic: boolean = false;
   @Input() magicModal: string = '';
+  @Input() sourceFieldView?: string = ''
   child: { [key: string]: FieldInterface } = {};
   @ViewChild('gridster') gridsterComponent!: GridsterComponent;
   columnWidth!: number;
@@ -157,7 +158,7 @@ export class UiBuilderComponent {
   numberOfChilds!: number;
   //remove this logic when you calculate height of tab based on container
   giveFullHeight: boolean = false;
-  keysWithOperators!: IFilter;
+  keysWithOperators!: any;
   onMouseOverToggle: boolean = false;
   droppedElement: any;
 
@@ -241,14 +242,16 @@ export class UiBuilderComponent {
       .getApplyFilterListener()
       .subscribe(
         (keysWithOperators: {
-          filterAndGroupBy: string;
-          completeQuery: string;
-          saved_section: string;
-          searchText: string;
-          query: string;
-          groupBy: string;
+          [key: string] : {
+            filterAndGroupBy: string;
+            completeQuery: string;
+            saved_section: string;
+            searchText: string;
+            query: string;
+            groupBy: string;
+          }
         }) => {
-          this.keysWithOperators = keysWithOperators;
+          this.keysWithOperators = keysWithOperators[this.sourceFieldView as string];
         },
       );
 
@@ -1558,6 +1561,7 @@ export class UiBuilderComponent {
           visible: {
             isVisible: true,
           },
+          isVisible: true,
           layout: {
             rows: 1,
             cols: 1,
@@ -1868,6 +1872,7 @@ export class UiBuilderComponent {
                   color: '#6C757D',
                 },
                 valRepresentation: 4,
+                isVisible: true
               },
             };
             fieldViewData.push({
@@ -1961,6 +1966,7 @@ export class UiBuilderComponent {
                   height: '80vh !important',
                 },
                 valRepresentation: 15,
+                isVisible: true
               },
             };
             fieldViewData.push({
@@ -2127,11 +2133,9 @@ export class UiBuilderComponent {
                 // ! SEVERE SCREEN SIZE HARDCODE
                 if (
                   newField['1240'] &&
-                  isNotPresent(newField['1240'].visible)
+                  isNotPresent(newField['1240'].isVisible)
                 ) {
-                  newField['1240'].visible = {
-                    isVisible: true,
-                  };
+                  newField['1240'].isVisible = true
                 }
                 this.gridsterPolicy[tableField[0].data._id] = newField;
                 this.gridsterPolicy = structuredClone(this.gridsterPolicy);
@@ -2267,11 +2271,9 @@ export class UiBuilderComponent {
                 // ! SEVERE SCREEN SIZE HARDCODE
                 if (
                   newField['1240'] &&
-                  isNotPresent(newField['1240'].visible)
+                  isNotPresent(newField['1240'].isVisible)
                 ) {
-                  newField['1240'].visible = {
-                    isVisible: true,
-                  };
+                  newField['1240'].isVisible = true
                 }
                 this.gridsterPolicy[tabField[0].data._id] = newField;
                 this.gridsterPolicy = structuredClone(this.gridsterPolicy);
@@ -2875,6 +2877,7 @@ export class UiBuilderComponent {
       fieldViews['1240']['layout'].y = itemComponent.y;
       fieldViews['1240']['layout'].rows = itemComponent.rows;
       fieldViews['1240']['layout'].cols = itemComponent.cols;
+      fieldViews['1240']['isVisible'] = true
       fieldViews['1240']['visibility'] =
         VISIBILITY_ENUM['LABEL_WITH_COLON_AND_VALUE'];
       if (id == '3' && dropId == 'components') {
@@ -2901,6 +2904,7 @@ export class UiBuilderComponent {
       droppedElement['1240']['layout'].y = itemComponent.y;
       droppedElement['1240']['layout'].rows = itemComponent.rows || 1;
       droppedElement['1240']['layout'].cols = itemComponent.cols || 1;
+      droppedElement['1240'].isVisible = true
       droppedElement['1240']['visibility'] =
         VISIBILITY_ENUM['LABEL_WITH_COLON_AND_VALUE'];
       this.commonService.setMagicModeLoaderListener(true);
@@ -3125,6 +3129,7 @@ export class UiBuilderComponent {
           // 'font-size': '12px !important',
           'font-weight': '400',
         },
+        isVisible: true
       },
       cta: {
         click: {
@@ -3468,10 +3473,8 @@ export class UiBuilderComponent {
     };
     newField = insertFieldViewsIntoScreenSize(newField);
     // ! SEVERE SCREEN SIZE HARDCODE
-    if (newField['1240'] && isNotPresent(newField['1240'].visible)) {
-      newField['1240'].visible = {
-        isVisible: true,
-      };
+    if (newField['1240'] && isNotPresent(newField['1240'].isVisible)) {
+      newField['1240'].isVisible = true
     }
     // ! ---------------------------
 

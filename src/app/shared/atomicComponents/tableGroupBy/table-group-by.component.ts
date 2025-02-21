@@ -54,6 +54,7 @@ export class TableGroupByComponent {
       this.dataSource,
     );
   }
+  @Input() sourceFieldView?: string = ''
 
   @Output() panelOpenedEvent = new EventEmitter<any>();
   @Output() panelClosedEvent = new EventEmitter<any>();
@@ -215,12 +216,12 @@ export class TableGroupByComponent {
     );
 
     const userCredentials = this.commonService.getUserCredentials();
-    const filterObj = this.commonService.getFilter();
+    const filterObj = this.commonService.getFilter()[this.sourceFieldView as string];
     let grpArr: Array<any> = [];
     let currGrp!: string;
     tableKeys.forEach((tableKey: any) => {
       if (filterObj.parameters != undefined && filterObj.parameters) {
-        filterObj.parameters.forEach((fObj: any) => {
+        (filterObj as any).parameters.forEach((fObj: any) => {
           if (fObj.type == 'value') {
             newFieldFormat[tableKey.key]['search'] =
               newFieldFormat[tableKey.key]['search'] != undefined
@@ -241,7 +242,7 @@ export class TableGroupByComponent {
       ) {
         newFieldFormat[tableKey.key]['search'] =
           `name regex '${filterObj.searchText}'`;
-      } else if (filterObj.search != undefined && filterObj.search.length > 0) {
+      } else if (filterObj.search != undefined && (filterObj as any).search.length > 0) {
         newFieldFormat[tableKey.key]['search'] = filterObj.search;
       }
     });
@@ -409,8 +410,8 @@ export class TableGroupByComponent {
                       this.childs[ch]['1240'] &&
                       (this.childs[ch].key === '_id' ||
                         this.childs[ch].key === 'name' ||
-                        (this.childs[ch]['1240'].visible &&
-                          this.childs[ch]['1240'].visible.isVisible))
+                        (this.childs[ch]['1240'] &&
+                          this.childs[ch]['1240'].isVisible))
                     ) {
                       group.childs.data.forEach((d: any) => {
                         this.parseTableData(this.childs[ch], d);

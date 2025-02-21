@@ -326,13 +326,7 @@ export class TextareaComponent implements ControlValueAccessor {
         },
         theme: {},
         elementType: 6,
-        visible: {
-          isVisible: true,
-          condition: {
-            dependentField: [],
-            expr: '',
-          },
-        },
+        isVisible: true,
         valRepresentation: 28,
         fIcon: 'devices',
         name: 'Devices',
@@ -391,13 +385,6 @@ export class TextareaComponent implements ControlValueAccessor {
           expr: '',
         },
         isEditable: true,
-      },
-      visible: {
-        isVisible: true,
-        condition: {
-          dependentField: [],
-          expr: '',
-        },
       },
       updt: {
         updateSource: 0,

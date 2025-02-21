@@ -111,13 +111,6 @@ export class MagicExpressionBuilderComponent implements OnInit {
     //   color: 'red',
     //   'margin-right': '1rem',
     // },
-    visible: {
-      isVisible: true,
-      condition: {
-        dependentField: [],
-        expr: '',
-      },
-    },
     valRepresentation: 2,
     fIcon: 'primarySave',
     name: 'Save',
@@ -133,6 +126,7 @@ export class MagicExpressionBuilderComponent implements OnInit {
     visibility: 1,
     canEdit: false,
     stroke: false,
+    isVisible: true
   };
   footerPolicyUC: { [key: string]: any } = {
     layout: {
@@ -156,13 +150,7 @@ export class MagicExpressionBuilderComponent implements OnInit {
     //   color: 'red',
     //   'margin-right': '1rem',
     // },
-    visible: {
-      isVisible: true,
-      condition: {
-        dependentField: [],
-        expr: '',
-      },
-    },
+    isVisible: true,
     valRepresentation: 2,
     fIcon: 'saveBlue',
     name: 'Save',

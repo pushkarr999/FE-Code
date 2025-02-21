@@ -199,6 +199,7 @@ export class ListViewComponent implements OnInit {
   navigation!: any;
   breadcrumb!: BreadcrumbInterface[];
   selectedElement: FieldInterface | null = null;
+  sourceFieldView = ''
 
   ngOnInit() {
     //set the magic mode flag
@@ -211,17 +212,6 @@ export class ListViewComponent implements OnInit {
     } else {
       this.isMagicModeEnabled = false;
     }
-
-    //!THIS MIGHT BE TROUBLESOME LATER------------------------
-    this.commonService.setFilter({
-      filterAndGroupBy: '',
-      completeQuery: '',
-      saved_section: '',
-      searchText: '',
-      query: '',
-      groupBy: '',
-    });
-    //--------------------------------------------------------
 
     this.commonService.setDeleteTableItems([]);
 
@@ -255,11 +245,30 @@ export class ListViewComponent implements OnInit {
           if (params['tabId'] == undefined) {
             this.route.navigateByUrl('noPageFound');
           }
+          const navbarPolicy = this.commonService.getNavbarPolicy()
+          if(navbarPolicy && navbarPolicy['body']){
+            if(navbarPolicy['body'][this.tabId]){
+              this.sourceFieldView = navbarPolicy['body'][this.tabId].fieldviews_id as string
+            }
+          }
         }
         //re-init flag when route params are changed
-        if (params['magic'] != undefined) {
+        const previousTabId = this.commonService.getPreviousUrl()
+        if (params['magic'] != undefined || this.tabId !== previousTabId) {
           this.isMagicModeEnabled = params['magic'];
+          if(this.sourceFieldView){
+            this.commonService.setFilter({[this.sourceFieldView as string]:{
+              filterAndGroupBy: '',
+              completeQuery: '',
+              saved_section: '',
+              searchText: '',
+              query: '',
+              groupBy: '',
+            }});
+            this.commonService.setChipsForFilter([]);
+          }
         }
+        this.commonService.setPreviousUrl(this.tabId)
       },
     );
     // this.resourceId = this.route.url.split('/').at(-1) as string;
@@ -284,17 +293,21 @@ export class ListViewComponent implements OnInit {
 
     this.applyFilterSubscription = this.commonService
       .getApplyFilterListener()
-      .subscribe((obj) => {
-        obj.groupBy.length > 0
-          ? (this.sfgData.sfg_type = 'group')
-          : (this.sfgData.sfg_type = 'list');
-        // this.isListViewLoading = true;
-        this.commonService.setFilter({ ...this.filterObj, ...obj });
-        this.filterObject = obj;
-        this.activePage = 1;
-        this.resourcePerPage = this.limitFromViewMap;
-        this.isFilterApply = true;
-        this.applyFilter(obj);
+      .subscribe((obj1) => {
+        console.log("Obj of applyFilterSubscription ", obj1)
+        if(obj1[this.sourceFieldView]){
+          const obj = obj1[this.sourceFieldView]
+          obj.groupBy.length > 0
+            ? (this.sfgData.sfg_type = 'group')
+            : (this.sfgData.sfg_type = 'list');
+          // this.isListViewLoading = true;
+          this.commonService.setFilter({[this.sourceFieldView as string]: { ...this.filterObj, ...obj }});
+          this.filterObject = obj;
+          this.activePage = 1;
+          this.resourcePerPage = this.limitFromViewMap;
+          this.isFilterApply = true;
+          this.applyFilter(obj);
+        }
       });
 
     //when we update field, fieldview update it in policy
@@ -597,7 +610,6 @@ export class ListViewComponent implements OnInit {
 
     this.updateDataInPolicySubscription &&
       this.updateDataInPolicySubscription.unsubscribe();
-    this.commonService.setChipsForFilter([]);
     this.activatedRouteSubscription &&
       this.activatedRouteSubscription.unsubscribe();
     this.magicModeToggleSubscription &&
@@ -706,9 +718,9 @@ export class ListViewComponent implements OnInit {
             }
             if (Object.keys(filterbySaveSearch).length !== 0) {
               this.filterObj = { ...this.filterObj, ...filterbySaveSearch };
-              this.commonService.setFilter(
-                this.filterObj as unknown as IFilter,
-              );
+              this.commonService.setFilter({
+                [this.sourceFieldView]: this.filterObj as any,
+              });
             }
             console.log(
               'List view getViewMap filterbySaveSearch ',
@@ -784,7 +796,34 @@ export class ListViewComponent implements OnInit {
           sortFromViewMap,
         );
         if (switchList) this.sfgData.sfg_type = 'list';
-        this.getViewData(query, projection, fieldviews_id, skip, limit, sort); //! PLEASE ADD QUERY OBJECT AGAIn
+        let isFilter = false
+        const getFilter = this.commonService.getFilter()
+        console.log("Get filter value is here ", getFilter)
+        if(getFilter && getFilter[this.sourceFieldView]){
+          for(let filt in getFilter[this.sourceFieldView]){
+            if((getFilter[this.sourceFieldView] as any)[filt]){
+              isFilter = true
+              if(filt === 'groupBy'){
+                getFilter[this.sourceFieldView][filt].length > 0
+                ? (this.sfgData.sfg_type = 'group')
+                : (this.sfgData.sfg_type = 'list');
+                
+              }
+            }
+          }
+          console.log("Get filter value is here isFilter flag ", isFilter)
+          if(isFilter){
+            this.filterObject = getFilter[this.sourceFieldView];
+            this.activePage = 1;
+            this.resourcePerPage = this.limitFromViewMap;
+            this.isFilterApply = true;
+            this.applyFilter(getFilter[this.sourceFieldView])
+          }else{
+            this.getViewData(query, projection, fieldviews_id, skip, limit, sort); //! PLEASE ADD QUERY OBJECT AGAIn  
+          }
+        }else{
+          this.getViewData(query, projection, fieldviews_id, skip, limit, sort); //! PLEASE ADD QUERY OBJECT AGAIn
+        }
       },
       (error) => {
         console.log('!! error from read');
@@ -867,8 +906,8 @@ export class ListViewComponent implements OnInit {
             if (newFieldFormat[tableKey].groupBy)
               // newFieldFormat.paginator.query = newFieldFormat[tableKey].query;
               // newFieldFormat.paginator.search = newFieldFormat[tableKey].search;
-              newFieldFormat.paginator.groupBy =
-                newFieldFormat[tableKey].groupBy;
+              // newFieldFormat.paginator.groupBy =
+              //   newFieldFormat[tableKey].groupBy;
         if (this.selectedNavbarField?.expr?.user) {
           if (
             newFieldFormat[tableKey].query &&

@@ -134,16 +134,17 @@
     </mat-expansion-panel-header>
 
     <div class="fieldViewsTab">
-      <!-- <app-magic-checkbox
-        [selectedElement]="element"
-        (emitClick)="setProperty($event, '1240.isVisible')"
+      <!-- [selectedElement]="element" -->
+      <app-magic-toggle
+        (emitToggle)="setProperty($event, '1240.isVisible')"
         [element]="{
-          name: 'Hide',
+          name: 'Visible',
           canEdit: true,
           key: '1240.isVisible',
+          visibility: 2,
           fValue: element['1240.isVisible'],
         }"
-      ></app-magic-checkbox> -->
+      ></app-magic-toggle>
       <app-magic-textarea
         [selectedElement]="element"
         [element]="{

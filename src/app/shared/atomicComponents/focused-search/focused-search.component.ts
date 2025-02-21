@@ -39,6 +39,7 @@ export class FocusedSearchComponent
   @Output() enterPressedEmit = new EventEmitter<any[]>();
   @Output() showChipHighlighted = new EventEmitter<Record<string, any>>();
   @Input() isMenuOpen: boolean = false;
+  @Input() sourceFieldView: string = ''
   getChipDataSubscription!: Subscription;
   separatorKeysCodes: number[] = [13, 188];
   addOnBlur = true;
@@ -248,7 +249,7 @@ export class FocusedSearchComponent
     if (event) {
       event.stopPropagation();
     }
-    const filterData = this.commonService.getFilter();
+    const filterData = this.commonService.getFilter()[this.sourceFieldView];
     console.log('Filter Data in focused search ', filterData);
     if (this.chips && this.chips.length > 0) {
       this.chips = [];

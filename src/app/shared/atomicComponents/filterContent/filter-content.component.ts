@@ -61,6 +61,7 @@ export class FilterContentComponent implements OnChanges {
   @Input() trigger!: MatMenuTrigger;
   @Input() filterPolicy!: { [key: string]: { [key: string]: FieldInterface } };
   @Input() completeViewMap!: any;
+  @Input() sourceFieldView?: string = ''
   collection!: string;
   bodyGridInitialized: boolean = false;
   headerGridInitialized: boolean = false;
@@ -1183,7 +1184,10 @@ export class FilterContentComponent implements OnChanges {
   }
 
   buttonClicked(element: any, event: any) {
-    let appliedFilter = this.commonService.getFilter();
+    let appliedFilter: any
+    if(this.commonService.getFilter()){
+      appliedFilter = this.commonService.getFilter()[this.sourceFieldView as string];
+    }
     if (this.filterChips.length > 0 || this.groupByChips.length > 0) {
       const mapping: any = {
         '&': 'and',
@@ -1256,15 +1260,17 @@ export class FilterContentComponent implements OnChanges {
           }
         });
         this.commonService.updateApplyFilterListener({
-          filterAndGroupBy: saveOutput,
-          completeQuery: applyOutput,
-          saved_section: this.saved_key || '',
-          searchText:
-            !!appliedFilter && !!appliedFilter['searchText']
-              ? appliedFilter['searchText']
-              : '',
-          query: filterOutput,
-          groupBy: groupByOutput,
+          [this.sourceFieldView as string]: {
+            filterAndGroupBy: saveOutput,
+            completeQuery: applyOutput,
+            saved_section: this.saved_key || '',
+            searchText:
+              !!appliedFilter && typeof appliedFilter['searchText'] === 'string'
+                ? appliedFilter['searchText']
+                : '',
+            query: filterOutput,
+            groupBy: groupByOutput,  
+          }
         });
       } else if (element.key == 'saveCurrentFilter') {
         event.stopPropagation();
@@ -1332,6 +1338,7 @@ export class FilterContentComponent implements OnChanges {
             fieldViews['1240'].layout['x'] = 0;
             fieldViews['1240'].layout['y'] = y;
             fieldViews['1240'].visibility = 0;
+            fieldViews['1240']['isVisible'] = true
 
             this.createFields(field, fieldViews);
           }
@@ -1342,33 +1349,33 @@ export class FilterContentComponent implements OnChanges {
         this.groupByChips = [];
         this.trigger.closeMenu();
         setTimeout(() => {
-          this.commonService.updateApplyFilterListener({
+          this.commonService.updateApplyFilterListener({[this.sourceFieldView as string]: {
             filterAndGroupBy: '',
             completeQuery: '',
             saved_section: '',
             searchText:
-              appliedFilter && appliedFilter['searchText']
+              !!appliedFilter && typeof appliedFilter['searchText'] === 'string'
                 ? appliedFilter['searchText']
                 : '',
             query: '',
             groupBy: '',
-          });
+          }});
         }, 200);
       }
     } else {
       if (element.key == 'applyFilter') {
         // this.throwError('Empty query, please select some fields!');
-        this.commonService.updateApplyFilterListener({
+        this.commonService.updateApplyFilterListener({[this.sourceFieldView as string]:{
           filterAndGroupBy: '',
           completeQuery: '',
           saved_section: '',
           searchText:
-            appliedFilter && appliedFilter['searchText']
-              ? appliedFilter['searchText']
-              : '',
+              !!appliedFilter && typeof appliedFilter['searchText'] === 'string'
+                ? appliedFilter['searchText']
+                : '',
           query: '',
           groupBy: '',
-        });
+        }});
       } else if (element.key == 'saveCurrentFilter') {
         event.stopPropagation();
         this.throwError('No changes to save !!');
@@ -1408,7 +1415,7 @@ export class FilterContentComponent implements OnChanges {
       fieldViews['1240']['layout'].y = itemComponent.y;
       fieldViews['1240']['layout'].cols = itemComponent.cols;
       fieldViews['1240']['layout'].rows = itemComponent.rows;
-      fieldViews['1240']['canEdit'] = true;
+      fieldViews['1240']['isVisible'] = true;
       fieldViews['1240']['visibility'] =
         VISIBILITY_ENUM['LABEL_WITH_COLON_AND_VALUE'];
 
@@ -1502,7 +1509,7 @@ export class FilterContentComponent implements OnChanges {
           'font-size': '12px !important',
           'font-weight': '400',
         },
-        canEdit: true,
+        isVisible: true,
       },
     };
 

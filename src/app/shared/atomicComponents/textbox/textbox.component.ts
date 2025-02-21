@@ -8,7 +8,7 @@ import {
   ViewChild,
   ElementRef,
 } from '@angular/core';
-import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
+import { ControlValueAccessor, NG_VALUE_ACCESSOR, NgModel } from '@angular/forms';
 import { MatSnackBar } from '@angular/material/snack-bar';
 import { CommonService } from 'src/app/core/commonServices/common.service';
 import FieldInterface from 'src/app/utilities/interfaces/field.interface';
@@ -39,6 +39,9 @@ export class TextboxComponent implements ControlValueAccessor {
   @Output() valueChange = new EventEmitter<any>();
   @Input() isChangePassModal: boolean = false;
   @Output() input = new EventEmitter<any>();
+  @Input() set fValue (value: string){
+    this.onChange(value)
+  }
 
   @ViewChild('labelContent') labelContent!: ElementRef;
   tooltipText: any = '';
@@ -116,6 +119,7 @@ export class TextboxComponent implements ControlValueAccessor {
   // }
 
   valueChanged(value: any): void {
+    console.log("Value changed is triggerd in textbox")
     this.onChange(value);
     this.element.fValue = value;
   }
@@ -136,6 +140,7 @@ export class TextboxComponent implements ControlValueAccessor {
   }
 
   ngAfterViewInit() {
+    console.log("Ng after view init is triggered in textbox")
     setTimeout(() => {
       if (
         this.labelContent?.nativeElement?.scrollWidth >

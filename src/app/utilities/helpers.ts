@@ -174,34 +174,25 @@ export const makeGridsterPolicy = (
         structuredClone(fields[fieldIndex]),
         fields[fieldIndex].access_view,
       );
-      if (fields[fieldIndex].access_view) {
-        console.log(
-          'roless isvisible?0',
-          structuredClone(fields[fieldIndex]),
-          fields[fieldIndex].visible?.isVisible &&
-          fields[fieldIndex].visible != undefined &&
-          fields[fieldIndex].visible?.condition != undefined &&
-          fields[fieldIndex].visible?.condition?.expr != undefined &&
-          (fields[fieldIndex].visible?.condition?.expr as string).length > 0,
-        );
-        if (
-          fields[fieldIndex].visible?.isVisible &&
-          fields[fieldIndex].visible != undefined &&
-          fields[fieldIndex].visible?.condition != undefined &&
-          fields[fieldIndex].visible?.condition?.expr != undefined &&
-          (fields[fieldIndex].visible?.condition?.expr as string).length > 0
-        ) {
-          evaluateVisibleCondtions(fields[fieldIndex], data, policy);
-        } else {
-          console.log(
-            'roless isvisible?f',
-            structuredClone(fields[fieldIndex]),
-          );
-          fields[fieldIndex].isVisible =
-            fields[fieldIndex].visible?.isVisible &&
-            fields[fieldIndex].access_view;
-        }
-      }
+      // if (fields[fieldIndex].access_view) {
+      //   if (
+      //     fields[fieldIndex].visible?.isVisible &&
+      //     fields[fieldIndex].visible != undefined &&
+      //     fields[fieldIndex].visible?.condition != undefined &&
+      //     fields[fieldIndex].visible?.condition?.expr != undefined &&
+      //     (fields[fieldIndex].visible?.condition?.expr as string).length > 0
+      //   ) {
+      //     evaluateVisibleCondtions(fields[fieldIndex], data, policy);
+      //   } else {
+      //     console.log(
+      //       'roless isvisible?f',
+      //       structuredClone(fields[fieldIndex]),
+      //     );
+      //     fields[fieldIndex].visible.isVisible =
+      //       fields[fieldIndex].visible?.isVisible &&
+      //       fields[fieldIndex].access_view;
+      //   }
+      // }
 
       //make copy of properties and insert into policy (for showing og data in magic navbar)
       let originalDataCopy: any = {};
@@ -958,9 +949,9 @@ export const evaluateVisibleCondtions = (
     );
     // field?.edit?.isEditable &&
     // field.visible.isVisible = functionExpression //temporarily commented
-    field.isVisible =
+    const isVisible =
       field?.visible.isVisible && functionExpression && field.access_view;
-    field.visible.isVisible = field.isVisible;
+    field.visible.isVisible = isVisible;
     // if (field['1240']) field['1240'].visible.isVisible = functionExpression;
   }
   return field;
@@ -2812,22 +2803,28 @@ export function parseTypeSelectionAndM2MField(
             value[element.key as string].value != undefined &&
             value[element.key as string].time != undefined
           ) {
-            const $time = new Date(value[element.key as string].time);
-            let hours = $time.getHours();
-            let ampm = hours >= 12 ? 'PM' : 'AM';
-            const ist_time = `${String($time.getDate()).padStart(
-              2,
-              '0',
-            )}/${String($time.getMonth() + 1).padStart(2, '0')}/${String(
-              $time.getFullYear(),
-            ).padStart(2, '0')}, ${String(
-              hours % 12 ? hours % 12 : 12,
-            ).padStart(2, '0')}:${String($time.getMinutes()).padStart(
-              2,
-              '0',
-            )} ${ampm}`;
-            return ` ${value[element.key as string].value} \n \n ${ist_time} `;
+            if(value[element.key as string].time){
+              const $time = new Date(value[element.key as string].time);
+              let hours = $time.getHours();
+              let ampm = hours >= 12 ? 'PM' : 'AM';
+              const ist_time = `${String($time.getDate()).padStart(
+                2,
+                '0',
+              )}/${String($time.getMonth() + 1).padStart(2, '0')}/${String(
+                $time.getFullYear(),
+              ).padStart(2, '0')}, ${String(
+                hours % 12 ? hours % 12 : 12,
+              ).padStart(2, '0')}:${String($time.getMinutes()).padStart(
+                2,
+                '0',
+              )} ${ampm}`;
+              return ` ${value[element.key as string].value} \n \n ${ist_time} `;
+            }
+            return ` ${value[element.key as string].value}`
           } else {
+            if(value[element.key as string] && value[element.key as string].value){
+              return ` ${value[element.key as string].value}`
+            }
             return value[element.key as string] != undefined &&
               value[element.key as string].name != undefined //!REVERETED AGAIN TO LABEL because for now backend sends label
               ? value[element.key as string].name
@@ -2999,7 +2996,7 @@ export function fixLayoutWithScreenSize(
     console.log('Container Array in processElement ', element);
 
     // Check visibility of the current element
-    if (element.visible && !element.visible.isVisible && !isMagicEnabled) {
+    if (element['1240'] && !element['1240'].isVisible && !isMagicEnabled) {
       return totalRows; // Skip hidden elements
     }
 
@@ -4071,12 +4068,12 @@ export function applyAffectedv2(
             for (let expr in exprReturn) {
               if (!fieldDef.access_view) {
                 if (expr === 'edit.isEditable') delete exprReturn[expr];
-                if (expr === 'visible.isVisible') delete exprReturn[expr];
+                if (expr === '1240.isVisible') delete exprReturn[expr];
               }
               if (!fieldDef.access_control) {
                 if (expr === 'edit.isEditable') delete exprReturn[expr];
               }
-              if (expr === 'visible.isVisible') reCalculate = true;
+              if (expr === '1240.isVisible') reCalculate = true;
             }
             // console.log('fieldDef before', structuredClone(fieldDef), exprReturn);
 
