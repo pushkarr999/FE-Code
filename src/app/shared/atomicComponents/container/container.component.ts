@@ -777,7 +777,12 @@ export class ContainerComponent {
       .pipe(
         filter(
           (element) =>
-            (element.cta as any).click.detail.gridKey === this.gridKey,
+          {
+            if(element && element.cta && (element.cta as any).click && (element.cta as any).click.detail && (element.cta as any).click.detail.gridKey){
+              return (element.cta as any).click.detail.gridKey === this.gridKey
+            }
+            return false
+          }
         ),
       )
       .subscribe((element: FieldInterface) => {
