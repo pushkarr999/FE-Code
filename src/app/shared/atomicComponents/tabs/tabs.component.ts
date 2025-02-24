@@ -216,7 +216,6 @@ export class TabsComponent implements AfterViewInit {
     this.addIcon = {
       key: 'addIcon' + this.element.key,
       fValue: 'addIcon',
-      canEdit: true,
       theme: {
         scale: '0.7',
       },
@@ -1256,6 +1255,7 @@ export class TabsComponent implements AfterViewInit {
                 y: 0,
                 rows: 1,
                 cols: 1,
+                isVisible:true
               },
               theme: this.lastTabValue['1240'].theme,
               valRepresentation: 15,
@@ -1274,6 +1274,7 @@ export class TabsComponent implements AfterViewInit {
                 rows: 200,
                 cols: 60,
               },
+              isVisible:true,
               valRepresentation: 26,
             },
           },

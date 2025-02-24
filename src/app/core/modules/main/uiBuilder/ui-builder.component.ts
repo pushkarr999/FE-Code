@@ -1914,6 +1914,7 @@ export class UiBuilderComponent {
                   rows: 1,
                   cols: 3,
                 },
+                isVisible: true,
                 valRepresentation: 6,
               },
             };
@@ -2009,6 +2010,7 @@ export class UiBuilderComponent {
                   cols: 1,
                 },
                 valRepresentation: 15,
+                isVisible: true,
               },
             };
             fieldViewData.push({
@@ -2026,6 +2028,7 @@ export class UiBuilderComponent {
                   cols: 60,
                 },
                 valRepresentation: 26,
+                isVisible: true,
               },
             };
             fieldViewData.push({

@@ -38,12 +38,13 @@
         [ngStyle]="{ 'background-color': tabElementSelected ? '#e9ecef' : '' }"
         [customStyle]="selectIcon"
       ></mat-icon>
-      <app-icon
+      <mat-icon
         *ngIf="magicModeEnabled"
         class="iconStyle buttonState"
+        [svgIcon]="'addIcon'"
         (click)="addNewTab()"
-        [element]="addIcon"
-      ></app-icon>
+        [customStyle]="addIcon"
+      ></mat-icon>
       <mat-icon
         *ngIf="hamburger"
         [svgIcon]="hamburger.fValue"
