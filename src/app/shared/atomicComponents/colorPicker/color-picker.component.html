@@ -1,4 +1,178 @@
-<mat-form-field appearance="outline" class="matFormField">
+
+
+<!-- <div>
+    <p>Hello</p>
+</div> -->
+<!-- <mat-form-field></mat-form-field> -->
+<div class="dropdownContainer themeDropdown" [customStyle]="element">
+  <div
+    class="labelAndIcon"
+    *ngIf="
+      element &&
+      ((element[1240] &&
+        element[1240].visibility !== undefined &&
+        element[1240].visibility !== VISIBILITY_ENUM['VALUE']) ||
+        (element.visibility !== undefined &&
+          element.visibility !== VISIBILITY_ENUM['VALUE']))
+    "
+  >
+    <label
+      class="dropdownLabel"
+      *ngIf="
+        element &&
+        ((element[1240] &&
+          element[1240].visibility !== undefined &&
+          element[1240].visibility !== VISIBILITY_ENUM['VALUE']) ||
+          (element.visibility !== undefined &&
+            element.visibility !== VISIBILITY_ENUM['VALUE']))
+      "
+      [customToolTip]="
+        element.name && element.name.length > 25 ? element.name + '' : ''
+      "
+      >{{ element.name }}</label
+    >
+    <span
+      class="colon"
+      *ngIf="
+        element.name &&
+        element.name.length > 0 &&
+        element &&
+        ((element[1240] &&
+          element[1240].visibility !== undefined &&
+          element[1240].visibility ==
+            VISIBILITY_ENUM['LABEL_WITH_COLON_AND_VALUE']) ||
+          (element.visibility !== undefined &&
+            element.visibility ==
+              VISIBILITY_ENUM['LABEL_WITH_COLON_AND_VALUE']))
+      "
+      style="
+        font-size: 12px;
+        display: flex;
+        padding-right: 4px;
+        font-family: inherit;
+        color: inherit;
+        cursor: default;
+        font-size: inherit;
+      "
+    >
+      :
+    </span>
+    <mat-icon
+      *ngIf="
+        element &&
+        ((element[1240] &&
+          element[1240].visibility !== undefined &&
+          element[1240].visibility ==
+            VISIBILITY_ENUM['LABEL_WITH_COLON_AND_VALUE']) ||
+          element[1240].visibility == VISIBILITY_ENUM['LABEL'] ||
+          (element.visibility !== undefined &&
+            element.visibility ==
+              VISIBILITY_ENUM['LABEL_WITH_COLON_AND_VALUE']) ||
+          element.visibility == VISIBILITY_ENUM['LABEL']) &&
+        element.help &&
+        element.name &&
+        element.name.length > 0
+      "
+      [svgIcon]="'tooltip'"
+      style="height: 18px; width: 12px; align-items: center; display: flex"
+      [customToolTip]="element.help"
+    ></mat-icon>
+  </div>
+
+  <!-- [customStyle]="element['1240']" -->
+  <mat-form-field
+    [matMenuTriggerFor]="colorMenu"
+    *ngIf="
+      element &&
+      ((element[1240] &&
+        element[1240].visibility !== undefined &&
+        element[1240].visibility != VISIBILITY_ENUM['LABEL']) ||
+        (element.visibility !== undefined &&
+          element.visibility != VISIBILITY_ENUM['LABEL']))
+    "
+    appearance="outline"
+    class="inputBoxDate"
+    [ngStyle]="{ cursor: element.canEdit ? 'pointer' : 'not-allowed' }"
+    [ngClass]="{
+      maxWidth:
+        element &&
+        ((element[1240] &&
+          element[1240].visibility !== undefined &&
+          element[1240].visibility != VISIBILITY_ENUM['VALUE']) ||
+          (element.visibility !== undefined &&
+            element.visibility != VISIBILITY_ENUM['VALUE'])),
+    }"
+  >
+    <!-- <div class="dropdown"> -->
+
+      <input
+      readonly
+      class="userConsoleDropdown"
+      [(ngModel)]="element.fValue"
+      (ngModelChange)="{}"
+      matInput
+      (input)="{}"
+      [placeholder]="element.placeHolder || 'Pick a Color'"
+      [disabled]="magicModeEnabled || element.canEdit == false"
+    />
+      <mat-icon
+        class="dropdownIcon"
+        [ngClass]="{
+          dropDownOpen: !colorMenu,
+          dropDownClose: colorMenu,
+        }"
+        [svgIcon]="'down'"
+        ></mat-icon>
+  </mat-form-field>
+
+  <mat-menu
+  #colorMenu="matMenu"
+  xPosition="before"
+  (close)="{}">
+
+  <!-- <button mat-menu-item >Red</button> -->
+
+  
+  <div class="colorDialog" >
+    <div class="color-swatches" #colorPickerContainer id="colorPicker">
+    </div>
+    <input class="currentColor" [value]="colorPicker?.color?.hexString" type="text" [(ngModel)]="selectedColor" (input)="updateColor()">
+  </div>
+</mat-menu>
+
+</div>
+
+
+
+
+
+<div style="display: none;">
+
+  <svg>
+    <defs>
+      <g id="handle">
+      <path d="M13.75 7C13.75 10.7277 10.7277 13.75 7 13.75C3.27235 13.75 0.25 10.7277 0.25 7C0.25 3.27235 3.27235 0.25 7 0.25C10.7277 0.25 13.75 3.27235 13.75 7ZM7 11.9167C9.71522 11.9167 11.9167 9.71522 11.9167 7C11.9167 4.28478 9.71522 2.08333 7 2.08333C4.28478 2.08333 2.08333 4.28478 2.08333 7C2.08333 9.71522 4.28478 11.9167 7 11.9167Z" fill="#F1F6FC" stroke="black" stroke-width="0.5"/>
+      </g>
+    </defs>
+  </svg>
+</div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<!-- <mat-form-field appearance="outline" class="matFormField">
   <div style="display: flex; align-items: center; height: 1.5rem; width: 100%">
     <input
       matInput
@@ -16,11 +190,11 @@
   <mat-hint class="mat-error" *ngIf="hasError"
     >Please provide hex code</mat-hint
   >
-</mat-form-field>
+</mat-form-field> -->
 <!-- <input /> -->
-<mat-menu #menu="matMenu" [id]="'matMenu'">
+<!-- <mat-menu #menu="matMenu" [id]="'matMenu'"> -->
   <!-- {{colorPickerColor}} -->
-  <div class="colorPickerMenu">
+  <!-- <div class="colorPickerMenu">
     <div
       [style.background]="colorPickerColor"
       [(colorPicker)]="colorPickerColor"
@@ -35,4 +209,16 @@
       [cpOKButtonText]="'Set'"
     ></div>
   </div>
-</mat-menu>
+</mat-menu> -->
+
+
+
+
+
+
+
+
+
+
+
+

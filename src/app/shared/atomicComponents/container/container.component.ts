@@ -1339,7 +1339,7 @@ export class ContainerComponent {
           fieldViews['1240'].layout.x = changedItem[key].x;
           fieldViews['1240'].layout.y = changedItem[key].y;
           //-2 is for magic mode
-          fieldViews['1240'].layout.rows = changedItem[key].h - 2;
+          fieldViews['1240'].layout.rows = changedItem[key].h;
           fieldViews['1240'].layout.cols = changedItem[key].w;
         }
 
@@ -1352,8 +1352,10 @@ export class ContainerComponent {
             rowsBasedOnValRepresentation[44].rows - 1;
         }
         if (this.child[key].fieldviews_id != undefined) {
+          let clonedFieldViews = structuredClone(fieldViews)
+          clonedFieldViews['1240'].layout.rows = clonedFieldViews['1240'].layout.rows - 2;
           changedData.push({
-            view: { ...fieldViews },
+            view: { ...clonedFieldViews },
             _id: this.child[key].fieldviews_id,
           });
         }

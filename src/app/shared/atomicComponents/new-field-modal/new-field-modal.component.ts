@@ -97,7 +97,7 @@ export class NewFieldModalComponent implements OnInit, AfterViewInit {
   formHeaderContentField: FieldInterface = {
     name: 'Header Content',
     canEdit: true,
-    fValue: '',
+    fValue: [0],
     valueOptions: [
       {
         key: 0,

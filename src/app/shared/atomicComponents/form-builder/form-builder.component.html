@@ -211,6 +211,20 @@
               [formControlName]="item.key"
               [inMagicModal]="inMagicModal"
             ></app-font-awesome-icon-menu>
+            <app-color-picker
+              *ngIf="
+                item['1240'].key &&
+                item['1240'].valRepresentation &&
+                ((magicModeEnabled && !item['1240'].isVisible) ||
+                  item['1240'].isVisible) &&
+                VAL_REPRESENTATION[item['1240'].valRepresentation] ==
+                  'COLOR_PICKER'
+              "
+              [element]="item"
+              [magicModeEnabled]="magicModeEnabled"
+              [formControlName]="item.key"
+              [inMagicModal]="inMagicModal"
+            ></app-color-picker>
             <!-- [element]="item"
             [magicModeEnabled]="magicModeEnabled"
             [formControlName]="item.key" -->
