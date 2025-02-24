@@ -1255,8 +1255,8 @@ export class TabsComponent implements AfterViewInit {
                 y: 0,
                 rows: 1,
                 cols: 1,
-                isVisible:true
               },
+              isVisible:true,
               theme: this.lastTabValue['1240'].theme,
               valRepresentation: 15,
             },
