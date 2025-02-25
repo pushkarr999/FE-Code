@@ -5,8 +5,9 @@
   transform: rotate(0deg);
 }
 .dropdownIcon {
-  stroke: #495057;
-  width: 0.75rem;
+  // stroke: #6C757D;
+  fill:#6C757D;
+  width: 1rem;
 }
 .disabled {
   .dropdownIcon {
@@ -191,10 +192,6 @@
     background-color: var(--textbox-background-hover-color);
   }
 
-  // ::ng-deep .mat-mdc-text-field-wrapper .mat-icon.disabled:hover {
-  //   background-color: transparent !important; /* No hover effect on disabled icon */
-  //   cursor: not-allowed; /* Optional: change cursor style when disabled */
-  // }
 
   ::ng-deep .mdc-notched-outline {
     height: 100% !important;
@@ -222,6 +219,7 @@
 
 
 .tabs{
+  width: 220px;
   max-width: 220px;
 }
 
@@ -249,12 +247,6 @@
 
 
 .colorDialog{
-  // height: 296px;
-  // width: 220px;
-  // justify-content: center;
-  // display: grid;
-  // align-items: flex-end;
-  // margin-bottom: 20px;
   width: 220px;
   justify-content: flex-end;
   display: flex;
@@ -311,31 +303,63 @@
 }
 
 
+.colorItem{
+  display: flex;
+  flex-direction: row;
+  padding: 4px 16px;
+  align-items: center;
+  justify-content: space-between;
+}
+
+
+
+
 ::ng-deep .IroSlider {
-  // height: 12px !important;
   border-radius: 4px !important;
   margin-top: 16px !important;
 
-  // background: red !important; /* Example */
 }
 
 ::ng-deep .IroBox {
   border-radius: 4px !important;
-  // border: 1px solid  #ADB5BD !important;
 
 }
-
 
 ::ng-deep .IroSliderGradient{
-  // height: 12px !important;
   border-radius: 4px !important;
-  // border: 1px solid #ADB5BD !important;
 }
 
 
-::ng-deep .IroHandle--isActive{
-  // top:-14px !important;
-}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 

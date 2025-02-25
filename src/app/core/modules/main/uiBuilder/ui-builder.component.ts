@@ -2738,14 +2738,14 @@ export class UiBuilderComponent {
       this.uiBuilderGrid &&
       (this.gridKey == 'genericBody' || this.gridKey == 'body')
     ) {
-      this.renderer.setStyle(this.uiBuilderGrid, 'border', '1px solid #30D5C8');
+      this.renderer.setStyle(this.uiBuilderGrid, 'border', '3px solid #30D5C8');
     } else if (
       this.isTabDragged &&
       this.tabAlreadyExists &&
       this.uiBuilderGrid &&
       (this.gridKey == 'genericBody' || this.gridKey == 'body')
     ) {
-      this.renderer.setStyle(this.uiBuilderGrid, 'border', '1px solid red');
+      this.renderer.setStyle(this.uiBuilderGrid, 'border', '3px solid red');
     }
   }
 
@@ -3617,12 +3617,12 @@ export class UiBuilderComponent {
         if (!!telement.childs) {
           const childKey = Object.keys(telement.childs);
           if (childKey.length == 1) {
-            let containerRow = telement.childs[childKey[0]][1240].layout.rows;
+            let containerRow = telement.childs[childKey[0]][1240].layout.rows + 5;
 
             if (containerRow < 6) {
               containerRow = 10;
             }
-            const tabHeight = containerRow * 16; //16 is cell height of gridstack
+            const tabHeight = containerRow * 16 + 5; //16 is cell height of gridstack
             this.renderer.setStyle(
               docEl,
               'height',
@@ -3638,7 +3638,7 @@ export class UiBuilderComponent {
         if (!!telement.childs) {
           const childKey = Object.keys(telement.childs);
           if (childKey.length == 1) {
-            let containerRow = telement.childs[childKey[0]][1240]?.layout?.rows;
+            let containerRow = telement.childs[childKey[0]][1240]?.layout?.rows + 5;
 
             if (containerRow < 6) {
               containerRow = 10;

@@ -3250,6 +3250,8 @@ export function fixLayoutWithScreenSize(
     }
   }
 
+  console.log("THESE ARE THE LAYOUTS",layoutData,changedElements, maxHeight);
+  
   return { updatedLayout: layoutData, changedElements, maxHeight };
 }
 

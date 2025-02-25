@@ -5,7 +5,6 @@
   "
 >
   <div
-    class="hoverIcon"
     *ngIf="element.childs"
     [ngClass]="{
       'margin-left-12px':
@@ -21,10 +20,11 @@
         parentPolicy['1240'] &&
         parentPolicy['1240'].layout &&
         parentPolicy['1240'].layout.cols >= 6,
+      'hoverIcon': !magicModeEnabled
     }"
+
   >
     <mat-icon
-      class="hoverStates"
       *ngIf="element.childs && !magicModeEnabled && element.canEdit"
       [svgIcon]="element.fIcon || element.fValue"
       [customStyle]="element"
@@ -32,19 +32,20 @@
       #menuIconTrigger="matMenuTrigger"
       (click)="callCta(element)"
       [ngClass]="[
-        element.childs !== undefined ? 'cursorClass' : '',
-        !element.canEdit || !element.edit?.isEditable ? 'disabled' : '',
+        !magicModeEnabled ? 'hoverStates':'',
+        (element.childs !== undefined && !magicModeEnabled) ? 'cursorClass' : '',
+        (!element.canEdit || !element.edit?.isEditable) ? 'disabled' : '',
       ]"
     ></mat-icon>
 
     <mat-icon
-      class="hoverStates"
-      *ngIf="element.childs && !magicModeEnabled && !element.canEdit"
+      *ngIf="(element.childs && !magicModeEnabled && !element.canEdit)"
       [svgIcon]="element.fIcon || element.fValue"
       [customStyle]="element"
       (click)="callCta(element)"
       [ngClass]="[
-        element.childs !== undefined ? 'cursorClass' : '',
+        !magicModeEnabled ? 'hoverStates':'',
+        (element.childs !== undefined && !magicModeEnabled) ? 'cursorClass' : '',
         !element.canEdit || !element.edit?.isEditable ? 'disabled' : '',
       ]"
     ></mat-icon>
@@ -53,7 +54,7 @@
       *ngIf="element.childs && magicModeEnabled"
       [svgIcon]="element.fIcon || element.fValue"
       [customStyle]="element"
-      [ngClass]="element.childs !== undefined ? 'cursorClass' : ''"
+      [ngClass]="(element.childs !== undefined && !magicModeEnabled) ? 'cursorClass' : ''"
     ></mat-icon>
   </div>
   <mat-icon

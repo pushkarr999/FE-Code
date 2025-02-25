@@ -132,30 +132,80 @@
         disablePagination="true"
       >
 
-      <mat-tab label="Custom">
+      <mat-tab label="Custom" class="customTab">
 
         <div class="colorDialog" >
-          <div class="iconGrid" style="padding: 8px 0; display: flex; width: 100%;">
-            <div class= 'modeIcons'>
+          <div class="iconGrid" style="padding: 8px 0; display: flex; width: calc(100% - 16px);">
+            <div class= 'modeIcons' (click)="showSolidColorMenu()">
               <mat-icon
                 class="dropdownIcon"
                 [svgIcon]="'solidColor'"
+                [ngStyle]="{ 'fill': !isGradient?'#326EE9':'' }"
               ></mat-icon>
             </div>
-            <div class= 'modeIcons'>
+            <div class= 'modeIcons' (click)="showGradientMenu()">
               <mat-icon
                 class="dropdownIcon"
                 [svgIcon]="'gradient'"
+                [ngStyle]="{ 'fill': isGradient?'#326EE9':'' }"
               ></mat-icon>
             </div>
           </div>
 
-          <div class="color-swatches" #colorPickerContainer id="colorPicker"></div>
-    
-          <div style="display: flex; flex-direction: column;"> 
-            <label class="hexLabel"> Hex:</label>
-            <input class="currentColor" [value]="colorPicker?.color?.hexString" type="text" [(ngModel)]="selectedColor" (input)="updateColor()">
+          <ng-container *ngIf="!isGradient"> 
+            <div class="color-swatches" #colorPickerContainer id="colorPicker"></div>
+      
+            <div style="display: flex; flex-direction: column;"> 
+              <label class="hexLabel"> Hex:</label>
+              <input class="currentColor" [value]="colorPicker?.color?.hexString" type="text">
+            </div>
+         </ng-container>
+         <ng-container *ngIf="isGradient"> 
+          <!-- hello -->
+
+          <div class="gradientBar" style="height: 12px;width: 200px;"></div>
+
+
+
+          <div class="gradient-container">
+            <!-- Gradient Preview -->
+            <div class="gradient-preview" [style.background]="element.fValue" style="height: 12px;">
+              <div 
+                class="gradient-stop" 
+                *ngFor="let stop of gradientStops; let i = index"
+                [style.left]="stop.position + '%'"
+                [style.background]="stop.color"
+                (mousedown)="startDrag($event, i)">
+              </div>
+            </div>
+          
+            <!-- Stops List -->
+            <div class="stops-list">
+              <div class="stop-item" *ngFor="let stop of gradientStops; let i = index">
+                <input type="number" [(ngModel)]="stop.position" min="0" max="100" (change)="updateGradient()" />
+                <input type="color" [(ngModel)]="stop.color" (change)="updateGradient()" />
+                <input type="number" [(ngModel)]="stop.opacity" min="0" max="100" (change)="updateGradient()" />
+                <button (click)="removeStop(i)">-</button>
+              </div>
+            </div>
+          
+            <!-- Add Stop Button -->
+            <button (click)="addStop()" [disabled]="gradientStops.length >= 8">+</button>
+          
+            <!-- Save Button -->
+            <button (click)="{}">Save</button>
           </div>
+
+
+
+          <!-- <div class="stops">
+            <div class="stopsHeader"></div>
+            <div class="stopsBody"></div>
+          </div> -->
+
+            <!-- <div class="gradientPicker" #gradientPickerContainer id="gradientPicker"></div> -->
+         </ng-container>
+
         </div>
 
         <div class="footer">
@@ -169,6 +219,22 @@
 
 
       <mat-tab label="Library">
+        <div class="libraryColors" style="height: 320px;" >
+
+          <div *ngFor="let color of element.valueOptions" class="colorItem" (click)="{}">
+            <div class="boxAndLabel" style="display: flex; gap:1rem; align-items: center;">
+              <div class="colorBox" [style]="{ backgroundColor: color.key }" style="height: 16px;width: 16px; border-radius: 2px;"></div>
+              <div class="colorName">{{ color.label }}</div>
+            </div>
+            <mat-icon
+              class="dropdownIcon"
+              [svgIcon]="'delete'"
+              (click)="{}"
+            ></mat-icon>
+          </div>
+
+
+        </div>
       </mat-tab>
 
     </mat-tab-group>

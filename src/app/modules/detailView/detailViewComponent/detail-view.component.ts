@@ -680,7 +680,7 @@ export class DetailViewComponent implements OnInit, OnDestroy {
                 output.maxHeight[1],
               );
               containerObject['1240'].layout.rows =
-                Math.ceil(maxHeight * 1.5) + 3;
+                Math.ceil(maxHeight * 1.5) + 5;
             });
           }
         }
@@ -795,7 +795,7 @@ export class DetailViewComponent implements OnInit, OnDestroy {
                 output.maxHeight[1],
               );
               containerObject['1240'].layout.rows =
-                Math.ceil(maxHeight * 1.5) + 3;
+                Math.ceil(maxHeight * 1.5) + 5;
             });
           }
         }
@@ -915,7 +915,7 @@ export class DetailViewComponent implements OnInit, OnDestroy {
                 output.maxHeight[1],
               );
               containerObject['1240'].layout.rows =
-                Math.ceil(maxHeight * 1.5) + 3;
+                Math.ceil(maxHeight * 1.5) + 5;
             });
           } else {
             makeGridsterPolicy(
@@ -985,7 +985,7 @@ export class DetailViewComponent implements OnInit, OnDestroy {
                 output.maxHeight[1],
               );
               containerObject['1240'].layout.rows =
-                Math.ceil(maxHeight * 1.5) + 3;
+                Math.ceil(maxHeight * 1.5) + 5;
             });
           }
         }
@@ -1231,7 +1231,7 @@ export class DetailViewComponent implements OnInit, OnDestroy {
                 output.maxHeight[1],
               );
               containerObject['1240'].layout.rows =
-                Math.ceil(maxHeight * 1.5) + 3;
+                Math.ceil(maxHeight * 1.5) + 5;
             });
           }
         }
@@ -1361,7 +1361,7 @@ export class DetailViewComponent implements OnInit, OnDestroy {
                 output.maxHeight[1],
               );
               containerObject['1240'].layout.rows =
-                Math.ceil(maxHeight * 1.5) + 3;
+                Math.ceil(maxHeight * 1.5) + 5;
             });
           } else {
             makeGridsterPolicy(
@@ -1447,7 +1447,7 @@ export class DetailViewComponent implements OnInit, OnDestroy {
                 output.maxHeight[1],
               );
               containerObject['1240'].layout.rows =
-                Math.ceil(maxHeight * 1.5) + 3;
+                Math.ceil(maxHeight * 1.5) + 5;
             });
           }
         }

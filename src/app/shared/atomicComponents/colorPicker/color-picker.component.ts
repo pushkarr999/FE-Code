@@ -28,6 +28,7 @@ import iro from '@jaames/iro';
 export class ColorPickerComponent implements ControlValueAccessor {
   @Input() element!: any;
   @Input() magicModeEnabled!: any;
+  @Input() isGradient: boolean = false;
 
   @ViewChild('colorPickerContainer', { static: false }) colorPickerContainer!: ElementRef;
   colorPicker!: any;
@@ -38,6 +39,10 @@ export class ColorPickerComponent implements ControlValueAccessor {
   dropdownValue!: any;
   activeTabIndex!: number;
 
+  gradientStops = [
+    { position: 0, color: '#ff0000', opacity: 100 },
+    { position: 100, color: '#0000ff', opacity: 100 }
+  ];
 
 
   closeButtonPolicy: { [key: string]: any } = {
@@ -59,6 +64,7 @@ export class ColorPickerComponent implements ControlValueAccessor {
     canEdit: false,
     stroke: false,
   };
+    initializationCheckInterval: any;
 
 
 
@@ -66,16 +72,77 @@ export class ColorPickerComponent implements ControlValueAccessor {
   }
 
 
-  updateColor(){
-    this.colorPicker.color.hexString = this.selectedColor;
-  }
+  // updateColor(){
+  //   console.log('updateColor', this.selectedColor);
+  //   this.colorPicker.color.hexString = this.selectedColor;
+  // }
 
 
   ngAfterViewInit() {
+      if (this.colorPickerContainer) {
+        this.initializeIro();
+      }
+  }
+
+
+
+
+  writeValue(input: any) {
+    this.element.fValue = input;
+    if (input != null) {
+      console.log('$settingDropdown writeValue ', input);
+      // this.findMatchingLabel(input);
+    }
+  }
+
+  ngOnChanges(changes: SimpleChanges): void {
+
+  }
+
+  onChange = (input: any) => {
+    console.log('$dropdownd VALUE onchange', input);
+  };
+
+  registerOnChange(onChange: any) {
+    this.onChange = onChange;
+  }
+
+  registerOnTouched(onTouched: any) {}
+
+
+  inputClicked(event: MouseEvent) {
+    console.log('inputClicked');
+    event.preventDefault();
+    event.stopPropagation();
+  }
+
+
+  stopPropagation(event: any) {
+    event.stopPropagation();
+  }
+
+
+  showSolidColorMenu(){
+    this.isGradient = false;
+
+    setTimeout(() => {
+      if (this.colorPickerContainer) {
+        this.initializeIro();
+        // this.updateColor()
+
+      }
+    }, 20);
+  }
+
+  showGradientMenu() {
+    this.isGradient = true;
+  }
+
+
+  initializeIro(){
     this.colorPicker = iro.ColorPicker(this.colorPickerContainer.nativeElement, {
       width: 200,
       handleSvg: '#handle',
-      color: "rgb(255, 0, 0)",
       borderWidth: 1,
       borderColor: "#ADB5BD",
       layout: [
@@ -112,59 +179,59 @@ export class ColorPickerComponent implements ControlValueAccessor {
     // Listen for color changes
     this.colorPicker.on('color:change', (color: any) => {
       // console.log("Selected color:", color.hexString);
+      // this.updateColor()
     });
+    console.log('iro initialization complete');
   }
 
 
 
-  onOptionSelect(selectedKey: any) {
-    this.dropdownValue = selectedKey;
-    this.onChange(selectedKey); // Notify the change if using ControlValueAccessor
+
+
+
+
+
+
+
+
+
+
+  updateGradient() {
+    this.element.fValue = `linear-gradient(to right, ${this.gradientStops
+      .map(stop => `${this.hexToRgba(stop.color, stop.opacity)} ${stop.position}%`)
+      .join(', ')})`;
   }
-  getGradientColor(color: any): string {
-    if (!Array.isArray(color) || color.length === 0) {
-      return 'transparent'; // Fallback for empty or invalid input
+
+  hexToRgba(hex: string, opacity: number) {
+    const r = parseInt(hex.substring(1, 3), 16);
+    const g = parseInt(hex.substring(3, 5), 16);
+    const b = parseInt(hex.substring(5, 7), 16);
+    return `rgba(${r},${g},${b},${opacity / 100})`;
+  }
+
+  addStop() {
+    if (this.gradientStops.length < 8) {
+      this.gradientStops.push({ position: 50, color: '#ffffff', opacity: 100 });
+      this.updateGradient();
     }
-
-    const gradientColors = color.length === 1 ? [color[0], color[0]] : color;
-
-    return `linear-gradient(to right, ${gradientColors.join(', ')})`;
   }
 
-
-  writeValue(input: any) {
-    this.element.fValue = input;
-    if (input != null) {
-      console.log('$settingDropdown writeValue ', input);
-      // this.findMatchingLabel(input);
+  removeStop(index: number) {
+    if (this.gradientStops.length > 2) {
+      this.gradientStops.splice(index, 1);
+      this.updateGradient();
     }
   }
-  ngOnChanges(changes: SimpleChanges): void {
-    console.log('On changes in dropdown ', changes);
-    if (changes['element']) {
-      if (this.element.key == 'parameters')
-        console.log('$settingDropdown ngonchanges');
-    }
-  }
-  onChange = (input: any) => {
-    console.log('$dropdownd VALUE onchange', input);
-  };
-  registerOnChange(onChange: any) {
-    this.onChange = onChange;
-  }
-  registerOnTouched(onTouched: any) {}
 
-
-  inputClicked(event: MouseEvent) {
-    console.log('inputClicked');
+  startDrag(event: MouseEvent, index: number) {
     event.preventDefault();
-    event.stopPropagation();
+    const onMouseMove = (e: MouseEvent) => {
+      const newPosition = Math.max(0, Math.min(100, ((e.clientX - 50) / 300) * 100));
+      this.gradientStops[index].position = newPosition;
+      this.updateGradient();
+    };
+    const onMouseUp = () => document.removeEventListener('mousemove', onMouseMove);
+    document.addEventListener('mousemove', onMouseMove);
+    document.addEventListener('mouseup', onMouseUp, { once: true });
   }
-
-
-  stopPropagation(event: any) {
-    event.stopPropagation();
-  }
-
-
 }
