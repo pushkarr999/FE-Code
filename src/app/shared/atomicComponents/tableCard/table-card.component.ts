@@ -575,14 +575,16 @@ export class TableCardComponent {
     }
     if (this.element.fType == 8) {
       const modalFieldData = this.commonService.getNavbarFieldsData();
+      //ASK SARVESH ABOUT THIS
       const relatedModal = modalFieldData.find((field: FieldInterface) => {
-        return field.key == field.relation?.source;
+        return field.key == this.element.relation?.source;
       });
+      console.log('$influxTable', relatedModal, modalFieldData);
       if (relatedModal && relatedModal.recordType == 1) {
-        console.log('$influxTable');
         const tableKey = this.tableKeys[0].key;
-        if (newFieldFormat[tableKey].query)
-          newFieldFormat[tableKey].query += ' and id eq ' + this.resourceId;
+        if (newFieldFormat[tableKey].query){
+          newFieldFormat[tableKey].query = 'id eq ' + this.resourceId;
+        }
         else newFieldFormat[tableKey].query = 'id eq ' + this.resourceId;
       }
     }

@@ -1,9 +1,4 @@
 
-
-<!-- <div>
-    <p>Hello</p>
-</div> -->
-<!-- <mat-form-field></mat-form-field> -->
 <div class="dropdownContainer themeDropdown" [customStyle]="element">
   <div
     class="labelAndIcon"
@@ -79,7 +74,6 @@
     ></mat-icon>
   </div>
 
-  <!-- [customStyle]="element['1240']" -->
   <mat-form-field
     [matMenuTriggerFor]="colorMenu"
     *ngIf="
@@ -127,16 +121,58 @@
 
   <mat-menu
   #colorMenu="matMenu"
-  xPosition="before"
+  xPosition="after"
   (close)="{}">
 
-  <!-- <button mat-menu-item >Red</button> -->
+  <div class="tabs" (click)="stopPropagation($event)">
+    <mat-tab-group
+        class="tabGroup"
+        [(selectedIndex)]="activeTabIndex"
+        (selectedTabChange)="{}"
+        disablePagination="true"
+      >
 
-  
-  <div class="colorDialog" >
-    <div class="color-swatches" #colorPickerContainer id="colorPicker">
-    </div>
-    <input class="currentColor" [value]="colorPicker?.color?.hexString" type="text" [(ngModel)]="selectedColor" (input)="updateColor()">
+      <mat-tab label="Custom">
+
+        <div class="colorDialog" >
+          <div class="iconGrid" style="padding: 8px 0; display: flex; width: 100%;">
+            <div class= 'modeIcons'>
+              <mat-icon
+                class="dropdownIcon"
+                [svgIcon]="'solidColor'"
+              ></mat-icon>
+            </div>
+            <div class= 'modeIcons'>
+              <mat-icon
+                class="dropdownIcon"
+                [svgIcon]="'gradient'"
+              ></mat-icon>
+            </div>
+          </div>
+
+          <div class="color-swatches" #colorPickerContainer id="colorPicker"></div>
+    
+          <div style="display: flex; flex-direction: column;"> 
+            <label class="hexLabel"> Hex:</label>
+            <input class="currentColor" [value]="colorPicker?.color?.hexString" type="text" [(ngModel)]="selectedColor" (input)="updateColor()">
+          </div>
+        </div>
+
+        <div class="footer">
+          <app-button
+          (click)="{}"
+          [element]="closeButtonPolicy"
+          ></app-button>
+        </div>
+
+      </mat-tab>
+
+
+      <mat-tab label="Library">
+      </mat-tab>
+
+    </mat-tab-group>
+    
   </div>
 </mat-menu>
 

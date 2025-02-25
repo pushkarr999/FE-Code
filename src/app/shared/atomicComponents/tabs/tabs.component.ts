@@ -1058,13 +1058,16 @@ export class TabsComponent implements AfterViewInit {
 
   changeTabPolicy() {
     //we sort so that keys are in the order in which tabs appear
-    let objectKeys = Object.keys(this.element.childs).sort((a, b) => {
-      const valueA = this.element.childs[a][1240].layout.x;
-      const valueB = this.element.childs[b][1240].layout.x;
+    if(this.element.childs == undefined){
+      this.element.childs = []
+    }
+    let objectKeys = Object.keys(this.element?.childs).sort((a, b) => {
+      const valueA = this.element?.childs[a][1240].layout.x;
+      const valueB = this.element?.childs[b][1240].layout.x;
       return valueA - valueB;
     });
     let key = objectKeys[this.activeTabIndex];
-    this.gridsterPolicy = this.element.childs[key].childs || {};
+    this.gridsterPolicy = this.element.childs[key]?.childs || {};
 
     //set height of tab according to container
     let policyKeys = Object.keys(this.gridsterPolicy);

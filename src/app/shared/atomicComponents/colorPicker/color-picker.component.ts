@@ -36,13 +36,32 @@ export class ColorPickerComponent implements ControlValueAccessor {
   REV_VAL_REPRESENTATION = REV_VAL_REPRESENTATION;
   VISIBILITY_ENUM = VISIBILITY_ENUM;
   dropdownValue!: any;
-  valueIndex!: number;
-  keyToMap: keyof IValueOptions = 'key';
-  isChecked: boolean = false;
-  searchQuery!: string;
-  filteredOptions: any;
-  filteredFIcon!: string;
-  fValueToShow!: string;
+  activeTabIndex!: number;
+
+
+
+  closeButtonPolicy: { [key: string]: any } = {
+    theme: {
+      '--button-click-color': '#CED4DA',
+      '--button-disabled-color': '#636363',
+      '--button-background-color': '#FFFFFF ',
+      '--button-hover-color': '#F8F9FA',
+      '--button-active-color': '#E9ECEF',
+      color: '#326EE9',
+      'border-radius': '4px !important',
+      'padding-inline': '8px',
+    },
+    isVisible: true,
+    valRepresentation: 2,
+    fIcon: 'saveBlue',
+    name: 'Save',
+    visibility: 1,
+    canEdit: false,
+    stroke: false,
+  };
+
+
+
   ngOnInit() {
   }
 
@@ -58,13 +77,13 @@ export class ColorPickerComponent implements ControlValueAccessor {
       handleSvg: '#handle',
       color: "rgb(255, 0, 0)",
       borderWidth: 1,
-      borderColor: "#fff",
+      borderColor: "#ADB5BD",
       layout: [
         {
           component: iro.ui.Box,
           options: {
             boxHeight: 100,
-            
+            padding:0,
           }
         },
         {
@@ -73,13 +92,18 @@ export class ColorPickerComponent implements ControlValueAccessor {
             id: 'hue-slider',
             sliderType: 'hue',
             handleRadius:7,
-            handleColor:'#fff'
+            handleColor:'#fff',
+            sliderSize:12,
           }
         },
         {
           component: iro.ui.Slider,
           options: {
+            id: 'opacity-slider',
             sliderType: 'alpha',
+            handleRadius:7,
+            handleColor:'#fff',
+            sliderSize:12,
           }
         },
       ]
@@ -87,7 +111,7 @@ export class ColorPickerComponent implements ControlValueAccessor {
 
     // Listen for color changes
     this.colorPicker.on('color:change', (color: any) => {
-      console.log("Selected color:", color.hexString);
+      // console.log("Selected color:", color.hexString);
     });
   }
 
@@ -134,6 +158,11 @@ export class ColorPickerComponent implements ControlValueAccessor {
   inputClicked(event: MouseEvent) {
     console.log('inputClicked');
     event.preventDefault();
+    event.stopPropagation();
+  }
+
+
+  stopPropagation(event: any) {
     event.stopPropagation();
   }
 
