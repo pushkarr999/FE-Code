@@ -354,6 +354,7 @@ export class TabsComponent implements AfterViewInit {
           this.commonService.handleSelect({
             field: this.tabs[elementKey.key],
             action: 'edit',
+            parentGrid:'tab'
           });
           // this.commonService.setMagicModeLoaderListener(true);
           const element = document.getElementById(elementKey.key + 'tab');
@@ -388,6 +389,7 @@ export class TabsComponent implements AfterViewInit {
             this.commonService.handleSelect({
               field: this.tabs[elementKey.key],
               action: 'edit',
+              parentGrid:'tab'
             });
             this.commonService.setSelectedElementKey(elementKey);
             // this.commonService.setMagicModeLoaderListener(true);
@@ -455,6 +457,7 @@ export class TabsComponent implements AfterViewInit {
           this.commonService.handleSelect({
             field: this.element,
             action: 'edit',
+            parentGrid:'tabs'
           });
           setTimeout(() => {
             this.commonService.setSelectedElementKey({
@@ -892,6 +895,7 @@ export class TabsComponent implements AfterViewInit {
         this.commonService.handleSelect({
           field: this.tabs[selectedElement.key],
           action: 'edit',
+          parentGrid:'tab'
         });
         // this.commonService.setMagicModeLoaderListener(true);
         const element = document.getElementById(selectedElement.key + 'tab');
@@ -1399,6 +1403,7 @@ export class TabsComponent implements AfterViewInit {
           this.commonService.handleSelect({
             field: floatingWindow as any,
             action: 'create',
+            parentGrid:'tab'
           });
 
           this.commonService.setUpdateDataInPolicyListener({
@@ -1498,6 +1503,7 @@ export class TabsComponent implements AfterViewInit {
       let newField = {
         field: this.element,
         action: 'edit',
+        parentGrid: 'tab'
       };
       const element = document.getElementById(this.element.key);
       this.renderer.setStyle(element, 'border', '1px solid #326EE9');

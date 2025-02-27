@@ -280,6 +280,8 @@ export class FormBuilderComponent implements OnInit, OnChanges {
       .getEmitDataListener()
       .subscribe((socketData: any) => {
         const socketDataKeys = Object.keys(socketData);
+        console.log("OLD VALUE NEW VALUE",socketData,this.oldValue);
+        
         this.oldValue.forEach((value: any) => {
           const key = Object.keys(value)[0];
           if (socketDataKeys.includes(key)) {
@@ -538,6 +540,7 @@ export class FormBuilderComponent implements OnInit, OnChanges {
           this.commonService.handleSelect({
             field: this.gridsterPolicy[elementKey.key],
             action: 'edit',
+            parentGrid:'form'
           });
           setTimeout(() => {
             this.commonService.setSelectedElementKey(elementKey);
@@ -591,6 +594,7 @@ export class FormBuilderComponent implements OnInit, OnChanges {
           this.commonService.handleSelect({
             field: this.gridsterPolicy[preSelectedElement.key],
             action: 'deselect',
+            parentGrid:'form'
           });
           setTimeout(() => {
             this.commonService.setSelectedElementKey({
@@ -927,6 +931,7 @@ export class FormBuilderComponent implements OnInit, OnChanges {
         this.commonService.handleSelect({
           field: this.gridsterPolicy[selectedElement.key],
           action: 'edit',
+          parentGrid:'form'
         });
 
         this.commonService.setSelectedElementKey(selectedElement);
@@ -1351,12 +1356,12 @@ export class FormBuilderComponent implements OnInit, OnChanges {
   formValueChanges() {
     this.fieldsFormArray.valueChanges.subscribe((value) => {
       if (this.element.key !== undefined) {
-        // console.log('FORM RAW VALUIE ', structuredClone(value));
+        // console.log('form RAW VALUIE ', structuredClone(value));
 
         const newValue = mergeArrayOfObjects(structuredClone(value));
         const oldValue = mergeArrayOfObjects(this.oldValue);
         const returnValue = getPartialEditValue(newValue, oldValue);
-        // console.log('FORM RAW VALUIE new', structuredClone(returnValue));
+        // console.log('form RAW VALUIE new', structuredClone(returnValue));
 
         this.updateFValueInElement(newValue);
         if (Object.keys(returnValue).length > 0) {
@@ -2242,6 +2247,7 @@ export class FormBuilderComponent implements OnInit, OnChanges {
 
           this.commonService.handleSelect({
             field: floatingWindow,
+            parentGrid:'form',
             action: action, // can be existingField
           });
 
@@ -3038,6 +3044,8 @@ export class FormBuilderComponent implements OnInit, OnChanges {
     const selectedElementDbConfig = this.commonService.getDbConfig();
 
     let data: any = {};
+    console.log("OLD VALUE NEW VALUE",structuredClone(oldValue),structuredClone(newValue));
+    
     if (isNotPresent(this.element.partialEdit) || this.element.partialEdit) {
       data = convertArrayToObject(item.fValue);
     } else {

@@ -39,6 +39,7 @@ export class MagicTextareaComponent implements OnInit, OnDestroy {
   REV_VAL_REPRESENTATION = REV_VAL_REPRESENTATION;
 
   openExpressionBuilder() {
+    // console.log("Opening expression builder",this.selectedElement)
     this.dialog.open(MagicExpressionBuilderComponent, {
       height: '80%', // 55rem
       width: '79%', // 35rem
@@ -56,13 +57,18 @@ export class MagicTextareaComponent implements OnInit, OnDestroy {
         { key: false, label: 'False' },
       ];
     }
-
+    
     this.dialog.open(ValOptionsComponent, {
       height: '41.3rem',
       width: '20rem',
       data: {
         action,
         valOptions,
+        apiData:{
+          _id:this.selectedElement._id,
+          fieldKey:'valueOptions',
+          collectionKey:'fields'
+        },
         valueType: this.selectedElement.valueType,
         title: this.selectedElement.name,
       },
@@ -441,6 +447,7 @@ export class MagicTextareaComponent implements OnInit, OnDestroy {
             this.commonService.setDatainMagicNavbar(
               `${this.element.key}`,
               newCode,
+              'save'
             );
             this.newDataSubscription && this.newDataSubscription.unsubscribe();
             // console.log(
@@ -470,6 +477,7 @@ export class MagicTextareaComponent implements OnInit, OnDestroy {
       if (this.element && this.element.key)
         this.codeModalPolicy['00000123'].key = this.element.key;
 
+      console.log("opening popup from magictextarea",this.element,this.selectedElement)
       this.dialog.open(PopupComponent, {
         height: '55rem', // 55rem
         width: '35rem', // 35rem
@@ -480,6 +488,10 @@ export class MagicTextareaComponent implements OnInit, OnDestroy {
           key: this.element.name,
           theme: theme,
           aceType: 'scss',
+          apiData:{
+            key:'1240.theme',
+            collection:'fieldviews'
+          },
           valRepresentation: REV_VAL_REPRESENTATION['CSS_EDITOR'],
           // theme: this.element.fValue,
           elementType: 6,

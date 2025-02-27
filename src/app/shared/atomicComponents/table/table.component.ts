@@ -249,6 +249,7 @@ export class TableComponent implements OnChanges, AfterViewInit {
       this.commonService.handleSelect({
         field: this.columns[selectedElement.key],
         action: 'edit',
+        parentGrid:'table',
         gridType: selectedElement.grid,
       });
 
@@ -745,6 +746,7 @@ export class TableComponent implements OnChanges, AfterViewInit {
             this.commonService.handleSelect({
               field: {},
               action: 'deselect',
+              parentGrid:'table',
             });
           } else {
             this.commonService.setMagicModeLoaderListener(false);
@@ -1535,6 +1537,7 @@ export class TableComponent implements OnChanges, AfterViewInit {
             this.commonService.handleSelect({
               field: this.element,
               action: 'edit',
+              parentGrid:'table',
             });
             setTimeout(() => {
               this.commonService.setSelectedElementKey(elementKey);
@@ -1561,6 +1564,7 @@ export class TableComponent implements OnChanges, AfterViewInit {
               field: this.columns[elementKey.key],
               action: 'edit',
               gridType: elementKey.grid,
+              parentGrid:'table',
             });
 
             // this.commonService.setMagicModeLoaderListener(true);
@@ -1624,6 +1628,7 @@ export class TableComponent implements OnChanges, AfterViewInit {
             this.commonService.handleSelect({
               field: this.columns[preSelectedElement.key],
               action: 'deselect',
+              parentGrid:'table',
             });
             this.itemSelected = false;
             setTimeout(() => {
@@ -1669,6 +1674,7 @@ export class TableComponent implements OnChanges, AfterViewInit {
             this.commonService.handleSelect({
               field: this.columns[elementKey.key],
               action: 'edit',
+              parentGrid:'table',
             });
             this.itemSelected = true;
             setTimeout(() => {
@@ -1723,6 +1729,7 @@ export class TableComponent implements OnChanges, AfterViewInit {
             this.commonService.handleSelect({
               field: this.element,
               action: 'deselect',
+              parentGrid:'table',
             });
             this.itemSelected = false;
             setTimeout(() => {
@@ -2452,6 +2459,7 @@ export class TableComponent implements OnChanges, AfterViewInit {
           this.commonService.handleSelect({
             field: floatingWindow,
             action: action, // can be existingField
+            parentGrid:'table',
           });
           this.createdFieldView = result.data;
           this.updateViewMap(
@@ -3052,6 +3060,7 @@ export class TableComponent implements OnChanges, AfterViewInit {
           this.commonService.handleSelect({
             field: floatingWindow,
             action: 'create', // can be existingField
+            parentGrid:'table',
           });
           this.updateViewMap(
             fieldId,
@@ -3083,14 +3092,14 @@ export class TableComponent implements OnChanges, AfterViewInit {
 
     if (this.magicModeEnabled) {
       element['isTable'] = 'true';
-      this.commonService.handleSelect({ field: element, action: 'edit' });
+      this.commonService.handleSelect({ field: element, action: 'edit',parentGrid:'table', });
     }
   }
 
   openTableProperties(element: FieldInterface) {
     if (this.magicModeEnabled) {
       element['isTable'] = 'true';
-      this.commonService.handleSelect({ field: element, action: 'edit' });
+      this.commonService.handleSelect({ field: element, action: 'edit',parentGrid:'table', });
     }
   }
 

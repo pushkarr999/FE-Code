@@ -867,6 +867,7 @@ export class UiBuilderComponent {
           ) {
             this.commonService.handleSelect({
               field: this.gridsterPolicy[elementKey.key],
+              parentGrid:'ui',
               action: 'edit',
               type: this.isGroupBy ? 1 : 3, //? 1 because we have to hide fields tab
             }); // > SELECTED_ELEMENT_TYPE_ENUM for reference
@@ -1015,11 +1016,12 @@ export class UiBuilderComponent {
 
     if (element) {
       const selectedElement = this.commonService.getSelectedElementKey();
-      console.log('This is the gridstack', selectedElement, element);
+      console.log('This is the gridstack', selectedElement, element,this.gridKey);
       if (this.gridKey == selectedElement.gridKey) {
         this.commonService.handleSelect({
           field: this.gridsterPolicy[selectedElement.key],
           action: 'edit',
+          parentGrid:selectedElement?.grid,
           type: this.isGroupBy ? 1 : 3, //? 1 because we have to hide fields tab
         }); // > SELECTED_ELEMENT_TYPE_ENUM for reference
         this.commonService.setSelectedElementKey(selectedElement);

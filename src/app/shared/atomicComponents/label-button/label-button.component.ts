@@ -79,7 +79,7 @@ export class LabelButtonComponent implements ControlValueAccessor {
     let action = 'edit';
 
     let valueType = this.commonService.getLabelButtonValueType();
-
+    // console.log("Value Options from label button",this.selectedElement)
     this.dialog.open(ValOptionsComponent, {
       height: '41.3rem',
       width: '20rem',
@@ -87,6 +87,11 @@ export class LabelButtonComponent implements ControlValueAccessor {
         action,
         valOptions,
         placeHolder,
+        apiData:{
+          _id:this.selectedElement._id,
+          fieldKey:this.selectedElement.key,
+          collectionKey:this.selectedElement.dbConfig?.source
+        },
         valueType: valueType,
         title: this.selectedElement?.name,
       },

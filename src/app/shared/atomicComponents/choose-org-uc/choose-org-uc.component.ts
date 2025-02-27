@@ -82,9 +82,9 @@ export class ChooseOrgUcComponent implements OnInit, OnChanges {
           //   orgs_name: org.name,
           // }));
           const orgs = result.result.data.orgs.map((org: any) => ({
-            title: org.orgs_id.name,
-            orgs_id: org.orgs_id._id,
-            orgs_name: org.orgs_id.name,
+            title: org?.orgs_id?.name,
+            orgs_id: org?.orgs_id?._id,
+            orgs_name: org?.orgs_id?.name,
             icon: 'magicAdd',
           }));
           this.orgList = orgs;

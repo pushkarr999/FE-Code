@@ -143,6 +143,7 @@ export class ContainerComponent {
       this.commonService.handleSelect({
         field: this.child[selectedElement.key],
         action: 'edit',
+        parentGrid:'container',
       });
 
       this.commonService.setSelectedElementKey(selectedElement);
@@ -337,6 +338,7 @@ export class ContainerComponent {
           this.commonService.handleSelect({
             field: this.child[elementKey.key],
             action: 'edit',
+            parentGrid:'container',
           });
           setTimeout(() => {
             this.commonService.setSelectedElementKey(elementKey);
@@ -388,6 +390,7 @@ export class ContainerComponent {
           this.commonService.handleSelect({
             field: this.child[preSelectedElement.key],
             action: 'deselect',
+            parentGrid:'container'
           });
           setTimeout(() => {
             this.commonService.setSelectedElementKey({
@@ -2275,6 +2278,7 @@ export class ContainerComponent {
           this.commonService.handleSelect({
             field: floatingWindow,
             action: 'create',
+            parentGrid:'container'
           });
           // this.commonService.setHandleContainerDrop(this.element._id || '');
 
