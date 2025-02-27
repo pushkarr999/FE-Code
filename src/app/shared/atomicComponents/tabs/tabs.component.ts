@@ -216,7 +216,7 @@ export class TabsComponent implements AfterViewInit {
     this.addIcon = {
       key: 'addIcon' + this.element.key,
       fValue: 'addIcon',
-      canEdit: true,
+      edit: {isEditable: true},
       theme: {
         scale: '0.7',
       },

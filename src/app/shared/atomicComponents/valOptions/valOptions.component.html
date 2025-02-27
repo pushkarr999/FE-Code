@@ -10,7 +10,7 @@
           elementType: 9,
           name: '',
           fIcon: devMode ? 'devValOptions' : 'userValOptions',
-          canEdit: true,
+          edit: {isEditable: true},
           theme: {
             color: '#30D5C8',
             'background-color': 'transparent',
@@ -55,7 +55,7 @@
           fIcon: 'modalcross',
           name: '',
           visibility: 1,
-          canEdit: false,
+          edit: {isEditable: false},
           stroke: false,
           elementType: 11,
         }"
@@ -123,7 +123,7 @@
                 elementType: 9,
                 name: '',
                 fIcon: 'editWhite',
-                canEdit: true,
+                edit: {isEditable: true},
                 theme: {
                   color: '#30D5C8',
                   'background-color': 'transparent',
@@ -140,7 +140,7 @@
                 elementType: 9,
                 name: '',
                 fIcon: 'valOptionDeleteUC',
-                canEdit: true,
+                edit: {isEditable: true},
                 theme: {
                   color: '#30D5C8',
                   'background-color': 'transparent',
@@ -164,7 +164,7 @@
                 elementType: 9,
                 name: '',
                 fIcon: 'tickMark',
-                canEdit: true,
+                edit: {isEditable: true},
                 theme: {
                   color: '#30D5C8',
                   'background-color': 'transparent',
@@ -190,7 +190,7 @@
                 elementType: 9,
                 name: '',
                 fIcon: 'removeUC',
-                canEdit: true,
+                edit: {isEditable: true},
                 theme: {
                   color: '#30D5C8',
                   'background-color': 'transparent',
@@ -222,7 +222,7 @@
                     valRepresentation: 11,
                     placeholder: 'Enter Label',
                     fValue: oneLabel.label,
-                    canEdit: true,
+                    edit: {isEditable: true},
                     visibility: 3,
                   }"
                 ></app-magic-textbox>
@@ -248,7 +248,7 @@
                     valRepresentation: 11,
                     placeholder: 'Enter Key',
                     fValue: oneLabel.key,
-                    canEdit: valueType == 0 ? false : true,
+                    edit: {isEditable: valueType == 0 ? false : true},
                     visibility: 3,
                   }"
                   [smallTextbox]="true"
@@ -263,7 +263,7 @@
                   elementType: 9,
                   name: '',
                   fIcon: 'tickMark',
-                  canEdit: true,
+                  edit: {isEditable: true},
                   theme: {
                     color: '#30D5C8',
                     'background-color': 'transparent',
@@ -281,7 +281,7 @@
                   elementType: 9,
                   name: '',
                   fIcon: 'valOptionDelete',
-                  canEdit: valueType == 0 ? false : true,
+                  edit: {isEditable: valueType == 0 ? false : true},
                   theme: {
                     color: '#30D5C8',
                     'background-color': 'transparent',
@@ -334,7 +334,7 @@
               elementType: 9,
               name: '',
               fIcon: 'tickMark',
-              canEdit: true,
+              edit: {isEditable: true},
               theme: {
                 color: '#30D5C8',
                 'background-color': 'transparent',
@@ -357,7 +357,7 @@
               elementType: 9,
               name: '',
               fIcon: 'removeUC',
-              canEdit: true,
+              edit: {isEditable: true},
               theme: {
                 color: '#30D5C8',
                 'background-color': 'transparent',
@@ -416,7 +416,7 @@
                 elementType: 9,
                 name: '',
                 fIcon: 'tickMark',
-                canEdit: true,
+                edit: {isEditable: true},
                 theme: {
                   color: '#30D5C8',
                   'background-color': 'transparent',
@@ -434,7 +434,7 @@
                 elementType: 9,
                 name: '',
                 fIcon: 'removeWhite',
-                canEdit: true,
+                edit: {isEditable: true},
                 theme: {
                   color: '#30D5C8',
                   'background-color': 'transparent',
@@ -496,7 +496,7 @@
         [element]="{
           name: 'Save',
           fIcon: 'save',
-          canEdit: true,
+          edit: {isEditable: true},
           theme: {
             color: '#326EE9',
             'background-color': 'transparent',

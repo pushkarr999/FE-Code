@@ -777,7 +777,12 @@ export class ContainerComponent {
       .pipe(
         filter(
           (element) =>
-            (element.cta as any).click.detail.gridKey === this.gridKey,
+          {
+            if(element && element.cta && (element.cta as any).click && (element.cta as any).click.detail && (element.cta as any).click.detail.gridKey){
+              return (element.cta as any).click.detail.gridKey === this.gridKey
+            }
+            return false
+          }
         ),
       )
       .subscribe((element: FieldInterface) => {
@@ -2977,6 +2982,7 @@ export class ContainerComponent {
         }
       },
     );
+    this.updateField(ctaData.typeId, ctaData._id || '', false)
   }
 
   getViewData(
@@ -3097,5 +3103,77 @@ export class ContainerComponent {
       }
     }
     return present;
+  }
+  
+  updateField(typeId: any, id: string, remove: boolean) {
+    let typeArray = [];
+
+    let includesType = true;
+    if (typeId == undefined || typeId == null) {
+      typeArray = [];
+    } else {
+      typeArray = typeId;
+    }
+    if (this.viewMapType !== undefined) {
+      if ((!typeId || (typeId && !typeId.includes(this.viewMapType))) && !remove) {
+        typeArray.push(this.viewMapType);
+        includesType = false;
+      }
+    } else {
+      if ((!typeId || (typeId && !typeId.includes('00000000'))) && !remove) {
+        typeArray.push('00000000');
+        includesType = false;
+      }
+    }
+    if (id && !includesType) {
+      const userCredentials = this.commonService.getUserCredentials();
+      const data = {
+        orgs_id: userCredentials.orgId,
+        // departments_id: '00000001',
+        users_id: userCredentials.userId,
+        roles_id: userCredentials.roleId,
+        action: 1,
+        data: [
+          {
+            typeId: typeArray,
+            _id: id,
+          },
+        ],
+        collection: 'fields',
+        // "viewMapId": "00000001",
+        // query: [['_id', 'in', [this.viewMapId.substring(0, 8)]]],
+      };
+
+      this.backendService.updateAPI(data).subscribe(
+        (result: any) => {
+          //console.log('!! response from updateAPI', result);
+          let apiResponse = returnAPIStatus(result.data);
+          if (apiResponse.success) {
+            this.snackBar.openFromComponent(
+              ToasterComponent,
+              showAPIStatus(
+                result.data || [{ isSuccess: true }],
+                result.message,
+                'Update',
+              ),
+            );
+          } else {
+            this.commonService.setMagicModeLoaderListener(false);
+            this.snackBar.openFromComponent(
+              ToasterComponent,
+              showAPIStatus([], result.data[apiResponse.failedIndex || 0]),
+            );
+          }
+        },
+        (error) => {
+          //console.log('!! error from updateAPI', error);
+          this.commonService.setMagicModeLoaderListener(false);
+          this.snackBar.openFromComponent(
+            ToasterComponent,
+            showAPIStatus([], error.error.message),
+          );
+        },
+      );
+    }
   }
 }

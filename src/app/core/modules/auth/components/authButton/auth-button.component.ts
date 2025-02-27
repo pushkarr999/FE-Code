@@ -9,7 +9,9 @@ import FieldInterface from 'src/app/utilities/interfaces/field.interface';
 export class AuthButtonComponent {
   @Input() element: any = {
     name: 'Submit',
-    canEdit: true,
+    edit: {
+      isEditable: true,
+    }
   };
 
   @Input() isLoading: boolean = false;

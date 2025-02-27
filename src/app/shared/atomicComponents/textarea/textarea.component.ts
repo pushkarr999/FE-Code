@@ -345,7 +345,7 @@ export class TextareaComponent implements ControlValueAccessor {
           },
         },
         visibility: 1,
-        canEdit: false,
+        edit: {isEditable: false},
         key: 'fields',
         _id: '00000002',
         fieldviews_id: '00011959',
@@ -432,7 +432,6 @@ export class TextareaComponent implements ControlValueAccessor {
         control: ['00000001'],
       },
       visibility: 1,
-      canEdit: false,
       isVisible: true,
     },
   };

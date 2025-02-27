@@ -182,7 +182,7 @@ export class ChangePasswordModalComponent {
       'font-family': 'poppins',
       'font-weight': '400',
     },
-    canEdit: true,
+    edit: {isEditable: true},
     valRepresentation: 2,
   };
   currentPasswordElement = {
@@ -200,14 +200,14 @@ export class ChangePasswordModalComponent {
         'justify-content': 'start !important',
         // color: '#212529 !important',
       },
-      canEdit: true,
+      edit: {isEditable: true},
       visibility: 2,
       name: 'Current Password',
     },
     key: 'trpkqhocfr',
     name: 'Current Password',
     help: '',
-    canEdit: true,
+    edit: {isEditable: true},
     isVisible: true,
     tempfValue: '',
     fValue: '',
@@ -227,7 +227,7 @@ export class ChangePasswordModalComponent {
         'justify-content': 'start !important',
         // color: '#212529 !important',
       },
-      canEdit: true,
+      edit: {isEditable: true},
       visibility: 2,
       name: 'New Password',
     },
@@ -237,7 +237,7 @@ export class ChangePasswordModalComponent {
              • Contains 1 uppercase and 1 lowercase letter
              • Contains 1 number 
              • Contains 1 special character`,
-    canEdit: true,
+    edit: {isEditable: true},
     isVisible: true,
     tempfValue: '',
     fValue: '',
@@ -255,7 +255,7 @@ export class ChangePasswordModalComponent {
       'font-family': 'poppins',
       'font-weight': '400',
     },
-    canEdit: true,
+    edit: {isEditable: true},
     valRepresentation: 2,
   };
   close() {

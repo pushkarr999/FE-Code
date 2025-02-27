@@ -81,7 +81,7 @@ export class FilterComponent {
     name: 'Filter',
     key: 'FILTER123',
     fIcon: 'filter',
-    canEdit: true,
+    edit: {isEditable: true},
     fValue: [
       {
         key: 'Filter',
@@ -273,6 +273,7 @@ export class FilterComponent {
     query: string;
     groupBy: string;
   };
+  @Input() policy!: FieldInterface
   searchText!: string;
   testFlag: boolean = false;
 
@@ -482,6 +483,9 @@ export class FilterComponent {
       eventType: this.event,
       selectedOption: this.selectedOptions,
     };
+    if(this.policy && this.policy.expr && this.policy.expr.user){
+      this.apiData['expr_user'] = this.policy.expr.user
+    }
     const openDialog = this.dialog.open(SearchSeeMoreComponent, {
       height: '75vh',
       width: '60vw',
@@ -516,6 +520,9 @@ export class FilterComponent {
         },
       },
     };
+    if(this.policy && this.policy.expr && this.policy.expr.user){
+      data['fields']['listTable']['query'] += ` and ${this.policy.expr.user}`
+    }
     this.backendService.readv4(data).subscribe(
       (result) => {
         const getNameField = result.result.data.listTable.find(

@@ -27,7 +27,7 @@
       [customToolTip]="tooltipText != undefined ? tooltipText : ''"
       [ngClass]="{
         'disabled-label':
-          !element.canEdit || (magicModeEnabled && !inMagicModal),
+          (element.edit && !element.edit.isEditable) || (magicModeEnabled && !inMagicModal),
       }"
       >{{ element.name }}</label
     >
@@ -87,16 +87,16 @@
     class="dropDownInputField"
     [ngStyle]="{
       cursor:
-        !element.canEdit ||
-        !element.edit?.isEditable ||
+        (element.edit &&
+        !element.edit?.isEditable) ||
         (magicModeEnabled && !inMagicModal)
           ? 'not-allowed'
           : 'pointer',
     }"
     [ngClass]="{
       disabled:
-        !element.canEdit ||
-        !element.edit?.isEditable ||
+        (element.edit &&
+        !element.edit?.isEditable) ||
         magicModeEnabled ||
         !inMagicModal,
       maxWidth:
@@ -119,7 +119,7 @@
         #dropdown
         ngDefaultControl
         [disabled]="
-          !element.canEdit ||
+          (element.edit && !element.edit?.isEditable) ||
           (magicModeEnabled && !inMagicModal) ||
           isEditable()
         "

@@ -13,7 +13,7 @@ export class SaveFilterModalComponent {
     name: 'Save as',
     visibility: 2,
     valRepresentation: 11,
-    canEdit: true,
+    edit: {isEditable: true},
     placeholder: 'Enter name',
     fValue: '',
     1240: {

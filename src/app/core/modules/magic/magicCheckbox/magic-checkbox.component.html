@@ -9,7 +9,7 @@
         (element.visibility !== undefined &&
           element.visibility !== VISIBILITY_ENUM['VALUE']))
     "
-    [ngClass]="{ 'disabled-label': !element.canEdit }"
+    [ngClass]="{ 'disabled-label': element.edit && !element.edit.isEditable }"
     >{{ element.name
     }}<span
       *ngIf="
@@ -86,13 +86,13 @@
   *ngIf="element.valueOptions == undefined"
 >
   <input
-    [disabled]="!element.canEdit"
+    [disabled]="element.edit && $any(!element.edit.isEditable)"
     class="checkboxInput"
     [(ngModel)]="element.fValue"
     type="checkbox"
     [ngClass]="{
-      disabledCheck: element.canEdit == false && !isInsideModal,
-      disabledCheckExpr: element.canEdit == false && isInsideModal,
+      disabledCheck: element.edit && element.edit.isEditable == false && !isInsideModal,
+      disabledCheckExpr: element.edit && element.edit.isEditable == false && isInsideModal,
     }"
     [id]="element.key"
     (change)="toggleCheckbox($event, element.key)"
@@ -100,7 +100,7 @@
   <label
     [for]="element.key"
     [ngClass]="[
-      !element.canEdit ? 'disabled' : '',
+      element.edit && !element.edit.isEditable ? 'disabled' : '',
       isInsideModal ? 'checkboxLabelExpr' : 'checkboxLabel',
     ]"
     >{{ element.name }}</label

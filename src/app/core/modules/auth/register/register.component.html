@@ -15,7 +15,7 @@
   <app-auth-button
     *ngIf="!isLoading"
     [isLoading]="isLoading"
-    [element]="{ name: 'Continue', canEdit: true }"
+    [element]="{ name: 'Continue', edit: {isEditable: true }}"
     (click)="registerUser()"
   ></app-auth-button>
 </div>

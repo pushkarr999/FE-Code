@@ -57,7 +57,7 @@ export class MagicNavigationComponent implements OnInit, OnDestroy {
     fType: 7,
     // name: 'Types',
     // valRepresentation: 20,
-    canEdit: true,
+    edit: {isEditable: true},
     valueOptions: [
       {
         key: 'type1',
@@ -77,7 +77,7 @@ export class MagicNavigationComponent implements OnInit, OnDestroy {
     fType: REV_TYPE_ENUM['MANY2ONE'],
     // name: 'Types',
     // valRepresentation: 20,
-    canEdit: true,
+    edit: {isEditable: true},
     valueOptions: [],
   };
 
@@ -86,7 +86,7 @@ export class MagicNavigationComponent implements OnInit, OnDestroy {
     // label: 'Types',
     // valRepresentation: 20,
     fValue: '00000000',
-    canEdit: false,
+    edit: {isEditable: false},
     valueOptions: [
       {
         key: '00000000',
@@ -227,21 +227,21 @@ export class MagicNavigationComponent implements OnInit, OnDestroy {
     console.log('route selected ', this.router.url);
     if (this.location.path().includes('list?')) {
       //this.router.url.includes('list?') ||
-      this.flowType.canEdit = false;
+      this.flowType.edit!.isEditable = false;
       this.activeViewIndex = 0;
       this.workflowListFetched = false;
     } else if (this.location.path().includes('detail?')) {
-      this.flowType.canEdit = true;
+      this.flowType.edit!.isEditable = true;
       this.activeViewIndex = 1;
     } else if (this.location.path().includes('search?')) {
-      this.flowType.canEdit = false;
+      this.flowType.edit!.isEditable = false;
       this.activeViewIndex = 2;
       this.workflowListFetched = false;
     } else if (this.location.path().includes('flow?')) {
-      this.flowType.canEdit = true;
+      this.flowType.edit!.isEditable = true;
       this.activeViewIndex = 3;
     } else {
-      this.flowType.canEdit = false;
+      this.flowType.edit!.isEditable = false;
       this.activeViewIndex = 4;
       this.workflowListFetched = false;
     }
@@ -251,19 +251,19 @@ export class MagicNavigationComponent implements OnInit, OnDestroy {
       if (val instanceof NavigationEnd) {
         console.log('Router events NavigationEnd');
         if (this.location.path().includes('list?')) {
-          this.flowType.canEdit = false;
+          this.flowType.edit!.isEditable = false;
           this.activeViewIndex = 0;
         } else if (this.location.path().includes('detail?')) {
-          this.flowType.canEdit = true;
+          this.flowType.edit!.isEditable = true;
           this.activeViewIndex = 1;
         } else if (this.location.path().includes('search?')) {
-          this.flowType.canEdit = false;
+          this.flowType.edit!.isEditable = false;
           this.activeViewIndex = 2;
         } else if (this.location.path().includes('flow?')) {
-          this.flowType.canEdit = true;
+          this.flowType.edit!.isEditable = true;
           this.activeViewIndex = 3;
         } else {
-          this.flowType.canEdit = false;
+          this.flowType.edit!.isEditable = false;
           this.activeViewIndex = 4;
         }
       }

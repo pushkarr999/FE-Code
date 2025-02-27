@@ -22,7 +22,7 @@
           (element?.visibility !== undefined &&
             element?.visibility !== VISIBILITY_ENUM['VALUE']))
       "
-      [ngClass]="{ 'disabled-label': !element.canEdit }"
+      [ngClass]="{ 'disabled-label': (element.edit && !element.edit.isEditable)}"
       #labelContent
       [customToolTip]="tooltipText != undefined ? tooltipText : ''"
       >{{ element.name }}
@@ -89,8 +89,8 @@
     class="textBox small"
     [ngStyle]="{
       cursor:
-        !element.canEdit ||
-        !element.edit?.isEditable ||
+        (element.edit &&
+        !element.edit?.isEditable) ||
         (magicModeEnabled && !inMagicModal)
           ? 'not-allowed'
           : 'pointer',
@@ -139,12 +139,12 @@
       matInput
       [ngStyle]="{
         cursor:
-          element.canEdit && (!magicModeEnabled || inMagicModal)
+          element.edit && element.edit.isEditable && (!magicModeEnabled || inMagicModal)
             ? 'text'
             : 'not-allowed',
       }"
       [disabled]="
-        !element.canEdit || (magicModeEnabled && !inMagicModal) || isEditable()
+        (magicModeEnabled && !inMagicModal) || isEditable()
       "
       [placeholder]="
         element &&

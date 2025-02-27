@@ -1,6 +1,6 @@
 <div class="auth-checkbox-container">
   <input
-    [disabled]="!element.canEdit"
+    [disabled]="element.edit && $any(!element.edit.isEditable)"
     class="checkboxInput"
     [(ngModel)]="element.fValue"
     type="checkbox"
@@ -10,7 +10,7 @@
   <label
     [for]="element.key"
     class="checkboxLabel"
-    [ngClass]="!element.canEdit ? 'disabled' : ''"
+    [ngClass]="element.edit && !element.edit.isEditable ? 'disabled' : ''"
     >{{ element.name }}</label
   >
 </div>

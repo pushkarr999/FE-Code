@@ -51,7 +51,9 @@
         (emitClick)="setProperty($event, '1440.isVisible')"
         [element]="{
           name: 'Hide',
-          canEdit: true,
+          edit: {
+            isEditable: true,
+          },
           key: '1440.isVisible',
           fValue: element['1440.isVisible'],
         }"
@@ -140,7 +142,9 @@
         (emitToggle)="setProperty($event, '1240.isVisible')"
         [element]="{
           name: 'Visible',
-          canEdit: true,
+          edit: {
+              isEditable: true,
+                },
           key: '1240.isVisible',
           visibility: 2,
           fValue: element['1240.isVisible'],
@@ -153,7 +157,9 @@
           fIcon: 'fullscreen',
           key: '1240.theme',
           fValue: element['1240.theme'],
-          canEdit: true,
+          edit: {
+              isEditable: true,
+                },
         }"
       ></app-magic-textarea>
       <app-magic-dropdown
@@ -273,7 +279,9 @@
         (emitClick)="setProperty($event, '900.isVisible')"
         [element]="{
           name: 'Hide',
-          canEdit: true,
+          edit: {
+            isEditable: true,
+          },
           key: '900.isVisible',
           fValue: element['900.isVisible'],
         }"
@@ -360,7 +368,9 @@
         (emitClick)="setProperty($event, '600.isVisible')"
         [element]="{
           name: 'Hide',
-          canEdit: true,
+          edit: {
+            isEditable: true,
+          },
           key: '600.isVisible',
           fValue: element['600.isVisible'],
         }"
@@ -447,7 +457,9 @@
         (emitClick)="setProperty($event, '500.isVisible')"
         [element]="{
           name: 'Hide',
-          canEdit: true,
+          edit: {
+            isEditable: true,
+          },
           key: '500.isVisible',
           fValue: element['500.isVisible'],
         }"

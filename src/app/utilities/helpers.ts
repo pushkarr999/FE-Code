@@ -153,7 +153,7 @@ export const makeGridsterPolicy = (
         ) {
           evaluateEditCondtions(fields[fieldIndex], data, fields);
         } else {
-          fields[fieldIndex].canEdit =
+          fields[fieldIndex].edit!.isEditable =
             fields[fieldIndex].edit?.isEditable &&
             fields[fieldIndex].access_control;
           console.log(
@@ -852,8 +852,8 @@ export const addAffectee = (
           field.accessControl = isAccess;
           field.access_control = access_control;
           field.edit.isEditable = access_control;
-          field.canEdit = access_control;
-          if (!!field['1240']) field['1240'].canEdit = access_control;
+          // field.canEdit = access_control;
+          // if (!!field['1240']) field['1240'].canEdit = access_control;
         }
 
         // if (field.accessControl && field.access_control === false) {
@@ -933,9 +933,9 @@ export const evaluateEditCondtions = (
       newData,
       {},
     );
-    field.canEdit =
+    field.edit.isEditable =
       field?.edit?.isEditable && functionExpression && field.access_control;
-    field.disabled = !field.canEdit; // temporarily commenting this
+    field.disabled = !field.edit.isEditable; // temporarily commenting this
   }
   return field;
 };
@@ -2650,9 +2650,9 @@ export function expressionEvalution(
           {},
         );
         // console.log('Expression evaluation editResult ', resultEdit);
-        matchedPolicy.canEdit = resultEdit;
+        matchedPolicy.edit.isEditable = resultEdit;
         matchedPolicy.disabled = !resultEdit;
-        matchedPolicy['1240'].canEdit = resultEdit;
+        matchedPolicy['1240'].edit.isEditable = resultEdit;
         matchedPolicy['1240'].disabled = !resultEdit;
       }
 
@@ -4245,10 +4245,10 @@ function applyEditableAndVisibleToChild(field: FieldInterface) {
       );
       if (field.childs[ch].edit) {
         field.childs[ch].edit!.isEditable = field.edit!.isEditable;
-        field.childs[ch].canEdit = field.edit!.isEditable;
-        if (field.childs[ch]['1240']) {
-          field.childs[ch]['1240'].canEdit = field.edit!.isEditable;
-        }
+        // field.childs[ch].canEdit = field.edit!.isEditable;
+        // if (field.childs[ch]['1240']) {
+        //   field.childs[ch]['1240'].canEdit = field.edit!.isEditable;
+        // }
       }
       if (field.childs[ch].visible) {
         field.childs[ch].visible.isVisible = field.visible.isVisible;

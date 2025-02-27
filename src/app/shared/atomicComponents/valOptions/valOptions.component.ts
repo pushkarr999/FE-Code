@@ -104,7 +104,7 @@ export class ValOptionsComponent implements OnInit, AfterViewInit {
     valRepresentation: 11,
     placeholder: 'Enter Label',
     fValue: '',
-    canEdit: true,
+    edit: {isEditable: true},
     visibility: 3,
   };
   keyTextboxElement = {
@@ -113,7 +113,7 @@ export class ValOptionsComponent implements OnInit, AfterViewInit {
     valRepresentation: 11,
     placeholder: 'Enter Key',
     fValue: '' as any,
-    canEdit: true,
+    edit: {isEditable: true},
     visibility: 3,
     small: true,
   };
@@ -155,7 +155,7 @@ export class ValOptionsComponent implements OnInit, AfterViewInit {
       },
     },
     visibility: 1,
-    canEdit: false,
+    edit: {isEditable: false},
     key: 'devices',
     _id: '00000303',
     fieldviews_id: '00001303',
@@ -194,7 +194,7 @@ export class ValOptionsComponent implements OnInit, AfterViewInit {
       },
     },
     visibility: 1,
-    canEdit: false,
+    edit: {isEditable: false},
     key: 'reportsSidebarLink',
     _id: '00000302',
     fieldviews_id: '00001302',

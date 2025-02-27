@@ -1259,12 +1259,12 @@ export class FormBuilderComponent implements OnInit, OnChanges {
       typeArray = typeId;
     }
     if (this.viewMapType !== undefined) {
-      if (!typeId.includes(this.viewMapType) && !remove) {
+      if ((!typeId || (typeId && !typeId.includes(this.viewMapType))) && !remove) {
         typeArray.push(this.viewMapType);
         includesType = false;
       }
     } else {
-      if (!typeId.includes('00000000') && !remove) {
+      if ((!typeId || (typeId && !typeId.includes('00000000'))) && !remove) {
         typeArray.push('00000000');
         includesType = false;
       }
@@ -1351,12 +1351,12 @@ export class FormBuilderComponent implements OnInit, OnChanges {
   formValueChanges() {
     this.fieldsFormArray.valueChanges.subscribe((value) => {
       if (this.element.key !== undefined) {
-        // console.log('FORM RAW VALUIE ', structuredClone(value));
+        console.log('FORM RAW VALUIE ', structuredClone(value), this.fieldsFormArray);
 
         const newValue = mergeArrayOfObjects(structuredClone(value));
         const oldValue = mergeArrayOfObjects(this.oldValue);
         const returnValue = getPartialEditValue(newValue, oldValue);
-        // console.log('FORM RAW VALUIE new', structuredClone(returnValue));
+        console.log('FORM RAW VALUIE new', structuredClone(returnValue));
 
         this.updateFValueInElement(newValue);
         if (Object.keys(returnValue).length > 0) {
@@ -2327,7 +2327,7 @@ export class FormBuilderComponent implements OnInit, OnChanges {
       case 0:
         returnGroup = this.formBuilder.group({
           [item.key]: new FormControl(
-            { value: item.fValue, disabled: !item?.canEdit },
+            { value: item.fValue, disabled: item.edit && !item?.edit.isEditable },
             [this.booleanValidator],
           ),
         });
@@ -2335,7 +2335,7 @@ export class FormBuilderComponent implements OnInit, OnChanges {
       case 1:
         returnGroup = this.formBuilder.group({
           [item.key]: new FormControl(
-            { value: item.fValue, disabled: !item?.canEdit },
+            { value: item.fValue, disabled: item.edit && !item?.edit.isEditable },
             [this.integerValidator],
           ),
         });
@@ -2349,7 +2349,7 @@ export class FormBuilderComponent implements OnInit, OnChanges {
                 value: /^-?\d+\.\d+$/.test(item.fValue)
                   ? item.value.toFixed(1)
                   : item.fValue,
-                disabled: !item?.canEdit,
+                disabled: item.edit && !item?.edit.isEditable,
               },
               [this.floatValidator],
             ),
@@ -2358,7 +2358,7 @@ export class FormBuilderComponent implements OnInit, OnChanges {
         } else {
           returnGroup = this.formBuilder.group({
             [item.key]: new FormControl(
-              { value: item.fValue, disabled: !item?.canEdit },
+              { value: item.fValue, disabled: item.edit && !item?.edit.isEditable },
               [this.floatValidator],
             ),
           });
@@ -2367,7 +2367,7 @@ export class FormBuilderComponent implements OnInit, OnChanges {
       case 3:
         returnGroup = this.formBuilder.group({
           [item.key]: new FormControl(
-            { value: item.fValue, disabled: !item?.canEdit },
+            { value: item.fValue, disabled: item.edit && !item?.edit.isEditable },
             [this.shortTextValidator],
           ),
         });
@@ -2387,7 +2387,7 @@ export class FormBuilderComponent implements OnInit, OnChanges {
                 value: Array.isArray(item.fValue)
                   ? item.fValue.map((val: any) => val._id)
                   : [],
-                disabled: !item?.canEdit,
+                disabled: item.edit && !item?.edit.isEditable,
               },
               [],
             ),
@@ -2397,7 +2397,7 @@ export class FormBuilderComponent implements OnInit, OnChanges {
             [item.key]: new FormControl(
               {
                 value: item.fValue,
-                disabled: !item?.canEdit,
+                disabled: item.edit && !item?.edit.isEditable,
               },
               [],
             ),

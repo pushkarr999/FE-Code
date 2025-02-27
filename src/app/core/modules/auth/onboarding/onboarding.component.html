@@ -49,7 +49,7 @@
 
     <app-auth-button
       [isLoading]="isLoading"
-      [element]="{ name: 'Submit', canEdit: true }"
+      [element]="{ name: 'Submit', edit: {isEditable: true} }"
       (click)="continueApi(emailElement, isEmailInvalid)"
     ></app-auth-button>
   </div>

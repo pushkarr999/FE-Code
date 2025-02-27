@@ -388,7 +388,7 @@
                         "
                       >
                         <input
-                          [disabled]="!column.value.canEdit"
+                          [disabled]="(column.value.edit && $any(!column.value.edit.isEditable))"
                           class="checkBoxInput"
                           type="checkbox"
                           [(ngModel)]="row[column.value.key]"

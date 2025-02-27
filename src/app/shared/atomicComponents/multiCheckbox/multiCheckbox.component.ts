@@ -54,7 +54,7 @@ export class MultiCheckboxComponent implements ControlValueAccessor, OnInit {
   toggleCheckbox(key: string): void {
     // Check element type before proceeding
     if (this.element['1240'].elementType != 10) {
-      if (this.element.canEdit) {
+      if (this.element.edit && this.element.edit.isEditable) {
         // Initialize fValue properly as an array or boolean
         if (Array.isArray(this.element.fValue)) {
           const index = this.element.fValue.indexOf(key);

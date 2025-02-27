@@ -174,7 +174,7 @@
                   (click)="callCta(column.value['1240'], [], -1)"
                 >
                   <input
-                    [disabled]="!column.value.canEdit || magicModeEnabled"
+                    [disabled]="(column.value.edit && !column.value.edit.isEditable) || magicModeEnabled"
                     class="checkBoxInput"
                     type="checkbox"
                     [(ngModel)]="selectAllCheckBox"
@@ -602,15 +602,15 @@
                         >
                           <input
                             [disabled]="
-                              !column.value.canEdit || magicModeEnabled
+                              (column.value.edit && !column.value.edit.isEditable) || magicModeEnabled
                             "
                             [ngStyle]="{
-                              cursor: column.value.canEdit
+                              cursor: (column.value.edit && column.value.edit.isEditable)
                                 ? 'pointer'
                                 : 'not-allowed !important',
                             }"
                             [ngClass]="
-                              column.value.canEdit
+                              (column.value.edit && column.value.edit.isEditable)
                                 ? 'checkBoxInput'
                                 : 'checkBoxInputDisabled'
                             "

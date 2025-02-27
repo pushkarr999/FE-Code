@@ -3,7 +3,7 @@
     class="magicTexboxLabel"
     *ngIf="element.name && element.name.length > 0 && element.visibility != 3"
     [ngClass]="{
-      'disabled-label': !element.canEdit,
+      'disabled-label': element.edit &&!element.edit.isEditable,
       magicTexboxLabelExpr: isExpr || isInsideModal,
     }"
     >{{ element.name
@@ -17,7 +17,7 @@
   <mat-form-field
     [ngClass]="{
       maxWidth: element.visibility != 3,
-      disabled: !element.canEdit,
+      disabled: element.edit &&!element.edit.isEditable,
       shortHeight: smallTextbox,
       error: error,
       textBoxExpr: isExpr || isInsideModal,
@@ -36,11 +36,11 @@
     <input
       [type]="element.fType === 1 || element.fType === 2 ? 'number' : 'text'"
       (keydown)="onKeyDown($event)"
-      [ngClass]="{ disabled: !element.canEdit }"
+      [ngClass]="{ disabled: element.edit &&!element.edit.isEditable }"
       (input)="inputChanges($event)"
       [(ngModel)]="element.fValue"
       matInput
-      [disabled]="!element.canEdit"
+      [disabled]="element.edit && $any(!element.edit.isEditable)"
       [placeholder]="element.placeholder || ''"
     />
   </mat-form-field>

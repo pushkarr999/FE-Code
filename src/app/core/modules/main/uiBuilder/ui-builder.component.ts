@@ -3148,7 +3148,7 @@ export class UiBuilderComponent {
     let fieldViews: FieldInterface = {
       valRepresentation: this.gridKey == 'navBarBody' ? 3 : 31,
       name: item['1240'].name,
-      canEdit: item['1240'].canEdit,
+      // canEdit: item['1240'].canEdit,
       '1240': {
         fIcon: this.gridKey == 'navBarBody' ? 'devices' : '',
         visibility: VISIBILITY_ENUM['LABEL_WITH_COLON_AND_VALUE'],

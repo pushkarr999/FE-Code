@@ -25,7 +25,7 @@
           (element.visibility !== undefined &&
             element.visibility !== VISIBILITY_ENUM['VALUE']))
       "
-      [ngClass]="{ 'disabled-label': !element.canEdit }"
+      [ngClass]="{ 'disabled-label': (element.edit && !element.edit.isEditable) }"
       #labelContent
       [customToolTip]="tooltipText != undefined ? tooltipText : ''"
       >{{ element.name }}
@@ -108,15 +108,15 @@
       "
       matInput
       class="textBox"
-      [disabled]="(magicModeEnabled && !inMagicModal) || !element.canEdit"
+      [disabled]="(magicModeEnabled && !inMagicModal) || (element.edit && $any(!element.edit.isEditable))"
       (click)="openModal()"
       (input)="inputChanges($event)"
       [placeholder]="element.placeHolder + ''"
       [ngStyle]="{
         overflow: 'hidden !important',
         cursor:
-          (element.canEdit && element.edit?.isEditable && !magicModeEnabled) ||
-          (inMagicModal && magicModeEnabled && element.canEdit)
+          (element.edit && element.edit?.isEditable && !magicModeEnabled) ||
+          (inMagicModal && magicModeEnabled && element.edit?.isEditable)
             ? 'text'
             : 'not-allowed',
       }"
@@ -136,8 +136,7 @@
     class="textAreaFormField"
     [ngStyle]="{
       cursor:
-        (element.canEdit ||
-          element['1240'].canEdit ||
+        (element.edit &&
           element.edit?.isEditable) &&
         (!magicModeEnabled || inMagicModal)
           ? 'text'
@@ -149,7 +148,7 @@
         element['1240'].valRepresentation == 48 ||
         element['1240'].valRepresentation == 49) &&
       parentComponent != 'table' &&
-      (!magicModeEnabled || element.canEdit)
+      (!magicModeEnabled || (element.edit && element.edit.isEditable))
         ? 'code'
         : ''
     "
@@ -179,12 +178,12 @@
       [ngStyle]="{
         overflow: 'hidden !important',
         cursor:
-          (element.canEdit && element.edit?.isEditable && !magicModeEnabled) ||
-          (inMagicModal && magicModeEnabled && element.canEdit)
+          (element.edit && element.edit?.isEditable && !magicModeEnabled) ||
+          (inMagicModal && magicModeEnabled && (element.edit && element.edit.isEditable))
             ? 'text'
             : 'not-allowed',
       }"
-      [disabled]="(magicModeEnabled && !inMagicModal) || !element.canEdit"
+      [disabled]="(magicModeEnabled && !inMagicModal) || (element.edit && $any(!element.edit.isEditable))"
       [placeholder]="element.placeHolder || ''"
       [(ngModel)]="element.fValue"
       ngDefaultControl
@@ -239,15 +238,15 @@
       "
       matInput
       class="textArea"
-      [disabled]="(magicModeEnabled && !inMagicModal) || !element.canEdit"
+      [disabled]="(magicModeEnabled && !inMagicModal) || (element.edit && $any(!element.edit.isEditable))"
       (click)="openModal()"
       (input)="inputChanges($event)"
       [placeholder]="element.placeHolder + ''"
       [ngStyle]="{
         overflow: 'hidden !important',
         cursor:
-          (element.canEdit && element.edit?.isEditable && !magicModeEnabled) ||
-          (inMagicModal && magicModeEnabled && element.canEdit)
+          (element.edit && element.edit?.isEditable && !magicModeEnabled) ||
+          (inMagicModal && magicModeEnabled && (element.edit && element.edit.isEditable))
             ? 'text'
             : 'not-allowed',
       }"
@@ -263,14 +262,14 @@
       (keydown.enter)="convertToChip($event)"
       [placeholder]="element.placeHolder || ''"
       class="textArea"
-      [disabled]="(magicModeEnabled && !inMagicModal) || !element.canEdit"
+      [disabled]="(magicModeEnabled && !inMagicModal) || (element.edit && !element.edit.isEditable)"
       >{{ element.fValue }}</textarea
     >
   </mat-form-field>
   <mat-icon
     [ngClass]="
-      (element.canEdit && element.edit?.isEditable && !magicModeEnabled) ||
-      (inMagicModal && magicModeEnabled && element.canEdit)
+      (element.edit && element.edit?.isEditable && !magicModeEnabled) ||
+      (inMagicModal && magicModeEnabled && (element.edit && element.edit.isEditable))
         ? 'textAreaIcon'
         : 'textAreaIconDisabled'
     "
@@ -289,7 +288,7 @@
     [svgIcon]="'fullscreen'"
     [ngStyle]="{
       fill:
-        (magicModeEnabled && !inMagicModal) || !element.canEdit
+        (magicModeEnabled && !inMagicModal) || (element.edit && !element.edit.isEditable)
           ? '#D9D9D9'
           : '#adb5bd',
       left: parentComponent == 'table' ? '-22px' : '-6%',

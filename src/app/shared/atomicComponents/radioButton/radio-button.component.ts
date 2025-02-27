@@ -20,7 +20,7 @@ export class RadioButtonComponent implements ControlValueAccessor {
   @Input() magicModeEnabled!: boolean;
   @Input() element: FieldInterface = {
     name: 'mainLabel',
-    canEdit: true,
+    edit: {isEditable: true},
     fValue: '',
     valueOptions: [
       { key: 'Label1', canEdit: true, label: 'Label 1' },

@@ -124,7 +124,7 @@ export class MagicExpressionBuilderComponent implements OnInit {
       },
     },
     visibility: 1,
-    canEdit: false,
+    edit: {isEditable: false},
     stroke: false,
     isVisible: true,
   };
@@ -164,7 +164,7 @@ export class MagicExpressionBuilderComponent implements OnInit {
       },
     },
     visibility: 1,
-    canEdit: false,
+    edit: {isEditable: false},
     stroke: false,
   };
   isMagicMode = false;

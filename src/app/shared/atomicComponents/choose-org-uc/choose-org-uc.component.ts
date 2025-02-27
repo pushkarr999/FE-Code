@@ -28,7 +28,7 @@ export class ChooseOrgUcComponent implements OnInit, OnChanges {
   searchOrgElement = {
     placeHolder: 'Search',
     fValue: '',
-    canEdit: true,
+    edit: {isEditable: true},
     prefixIcon: 'search',
     visibility: 3,
     '1240': {

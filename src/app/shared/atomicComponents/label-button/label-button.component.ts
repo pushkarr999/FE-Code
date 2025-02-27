@@ -46,7 +46,7 @@ export class LabelButtonComponent implements ControlValueAccessor {
       disabled: !this.element.edit?.isEditable,
       name: this.element.value[0],
       key: 'edit',
-      canEdit: this.element.canEdit,
+      edit: {isEditable: this.element.canEdit},
       theme: {
         stroke: 'none !important',
         color: '#326ee9',

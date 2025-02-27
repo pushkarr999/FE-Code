@@ -62,7 +62,7 @@ export class CustomCheckBoxComponent implements OnInit, OnDestroy {
   selectedElement(event: any) {
     if (
       this.isMagicModeEnabled ||
-      (!this.isMagicModeEnabled && !this.completeElement.canEdit)
+      (!this.isMagicModeEnabled && this.completeElement.edit && !this.completeElement.edit?.isEditable)
     ) {
       return true;
     }

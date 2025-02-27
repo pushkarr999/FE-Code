@@ -124,7 +124,9 @@ export class ChooseOrgComponent implements OnInit {
   searchOrgElement = {
     placeholder: 'Search',
     fValue: '',
-    canEdit: true,
+    edit: {
+      isEditable: true,
+    },
     prefixIcon: 'search',
   };
   constructor(

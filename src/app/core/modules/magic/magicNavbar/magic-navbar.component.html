@@ -151,7 +151,7 @@
           (click)="openAdvanceViewMapProperties(MAGIC_TAB['VIEWMAPS'])"
           [element]="{
             name: 'Advanced Properties',
-            canEdit: true,
+            edit: {isEditable: true},
             theme: {
               color: '#30d5c8',
               'margin-left': 0,
@@ -166,7 +166,7 @@
             [element]="{
               name: 'Save',
               fIcon: 'magicSave',
-              canEdit: true,
+              edit: {isEditable: true},
               theme: { border: '1px solid #30D5C8', color: '#30D5C8' },
             }"
           ></app-magic-button>
@@ -245,7 +245,7 @@
           (click)="openAdvanceProperties(MAGIC_TAB['FIELDVIEWS'])"
           [element]="{
             name: 'Advanced Properties',
-            canEdit: true,
+            edit: {isEditable: true},
             theme: {
               color: '#30d5c8',
               'margin-left': 0,
@@ -261,7 +261,7 @@
               name: 'Remove',
               fIcon: 'magicDelete',
               disabled: disableDelete,
-              canEdit: true,
+              edit: {isEditable: true},
               theme: { border: '1px solid #F36565', color: '#F36565' },
             }"
           ></app-magic-button>
@@ -270,7 +270,7 @@
             [element]="{
               name: 'Save',
               fIcon: 'magicSave',
-              canEdit: true,
+              edit: {isEditable: true},
               theme: { border: '1px solid #30D5C8', color: '#30D5C8' },
             }"
           ></app-magic-button>
@@ -340,7 +340,7 @@
           (click)="openAdvanceProperties(MAGIC_TAB['FIELDS'])"
           [element]="{
             name: 'Advanced Properties',
-            canEdit: true,
+            edit: {isEditable: true},
             theme: {
               color: '#30d5c8',
               'margin-left': 0,
@@ -358,7 +358,7 @@
               name: 'Delete',
               fIcon: 'magicDelete',
               disabled: disableDelete || disableFieldDeleteBtn,
-              canEdit: true,
+              edit: {isEditable: true},
               theme: { border: '1px solid #F36565', color: '#F36565' },
             }"
           ></app-magic-button>
@@ -367,7 +367,7 @@
             [element]="{
               name: 'Save',
               fIcon: 'magicSave',
-              canEdit: true,
+              edit: {isEditable: true},
               theme: { border: '1px solid #30D5C8', color: '#30D5C8' },
             }"
           ></app-magic-button>
@@ -393,7 +393,7 @@
         name: 'Back',
         fIcon: 'magicNavBack',
         disabled: disableBack,
-        canEdit: !disableBack,
+        edit: {isEditable: !disableBack},
         theme: {
           fill: disableBack ? '#343A40' : '#DEE2E6',
           color: disableBack ? '#343A40' : '#DEE2E6',

@@ -51,8 +51,8 @@ export class IconComponent {
   callCta(element: FieldInterface) {
     if (
       !this.magicModeEnabled &&
-      this.element.canEdit &&
-      this.element.edit?.isEditable
+      (this.element.edit &&
+      this.element.edit?.isEditable)
     ) {
       this.isMenuOpen = !this.isMenuOpen;
       console.log('In callCta of icon component', this.isMenuOpen);

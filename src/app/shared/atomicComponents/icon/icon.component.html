@@ -25,7 +25,7 @@
   >
     <mat-icon
       class="hoverStates"
-      *ngIf="element.childs && !magicModeEnabled && element.canEdit"
+      *ngIf="element.childs && !magicModeEnabled && (element.edit && element.edit.isEditable)"
       [svgIcon]="element.fIcon || element.fValue"
       [customStyle]="element"
       [matMenuTriggerFor]="menuIcon"
@@ -33,19 +33,19 @@
       (click)="callCta(element)"
       [ngClass]="[
         element.childs !== undefined ? 'cursorClass' : '',
-        !element.canEdit || !element.edit?.isEditable ? 'disabled' : '',
+        (element.edit && !element.edit?.isEditable) ? 'disabled' : '',
       ]"
     ></mat-icon>
 
     <mat-icon
       class="hoverStates"
-      *ngIf="element.childs && !magicModeEnabled && !element.canEdit"
+      *ngIf="element.childs && !magicModeEnabled && (element.edit && !element.edit.isEditable)"
       [svgIcon]="element.fIcon || element.fValue"
       [customStyle]="element"
       (click)="callCta(element)"
       [ngClass]="[
         element.childs !== undefined ? 'cursorClass' : '',
-        !element.canEdit || !element.edit?.isEditable ? 'disabled' : '',
+        (element.edit && !element.edit?.isEditable) ? 'disabled' : '',
       ]"
     ></mat-icon>
 
@@ -64,7 +64,7 @@
     [ngClass]="[
       element.childs !== undefined ? 'cursorClass' : '',
       selected ? 'strokeColor' : '',
-      !element.canEdit || !element.edit?.isEditable ? 'disabled' : '',
+      (element.edit && !element.edit?.isEditable) ? 'disabled' : '',
     ]"
     class="hoverStates"
   ></mat-icon>

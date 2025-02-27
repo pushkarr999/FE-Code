@@ -420,7 +420,7 @@ export const keysToInsertInsideScreen: string[] = [
   'pageNumber',
   'childs',
   'fValue',
-  'canEdit',
+  // 'canEdit',
   'fType',
   'key',
   '_id',
@@ -539,7 +539,7 @@ export const FIELDVIEW_PROPERTIES = [
   '1240.fIcon',
   '1440.fIcon',
   '2000.fIcon',
-  '1240.canEdit',
+  // '1240.canEdit',
 
   '500.visibility',
   '600.visibility',

@@ -269,6 +269,7 @@
   cursor: pointer;
 }
 ::ng-deep .inputMenuDropdown.mat-mdc-menu-panel {
+  display: contents;
   height: auto !important;
   min-height: 224px !important;
   width: 254px !important;

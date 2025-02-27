@@ -17,7 +17,7 @@
     class="magicDropdownLabel"
     *ngIf="element.name && element.name.length > 0"
     [ngClass]="{
-      'disabled-label': !element.canEdit,
+      'disabled-label': element.edit && !element.edit?.isEditable,
       'expression-title-color':
         element.key === 'exprfields' ||
         element.key === 'exproperator' ||
@@ -29,7 +29,7 @@
       class="magicDropdownLabel"
       *ngIf="element.name && element.name.length > 0"
       [ngClass]="{
-        'disabled-label': !element.canEdit,
+        'disabled-label': element.edit && !element.edit?.isEditable,
         'expression-title-color':
           element.key === 'exprfields' ||
           element.key === 'exproperator' ||
@@ -43,7 +43,7 @@
     appearance="outline"
     class="dropDownInputField"
     [ngClass]="{
-      disabled: !element.canEdit,
+      disabled: element.edit && !element.edit?.isEditable,
       maxWidth: element.visibility != 3,
       dropDownInputFieldExpr:
         element.key === 'exprvalue' ||
@@ -58,7 +58,7 @@
           class="matSelect"
           #select="matSelect"
           #dropdown
-          [disabled]="!element.canEdit"
+          [disabled]="element.edit && $any(!element.edit?.isEditable)"
           (click)="onSelectClick(select.panelOpen, $event)"
           [(ngModel)]="element.fValue"
           (selectionChange)="selectionChange($event)"
@@ -217,7 +217,7 @@
           #select="matSelect"
           #dropdown
           [multiple]="element.elementType == 8 || element.isMultiSelect"
-          [disabled]="!element.canEdit"
+          [disabled]="element.edit && $any(!element.edit?.isEditable)"
           (click)="onSelectClick(select.panelOpen, $event)"
           [(ngModel)]="elementFValue"
           (selectionChange)="selectionChange($event)"

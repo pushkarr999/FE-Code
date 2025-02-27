@@ -2,7 +2,7 @@
   <label
     class="toggleLabel"
     [ngStyle]="{ width: removeLabelMinWith ? 'auto' : '23ch' }"
-    [ngClass]="{ 'disabled-label': !element.canEdit }"
+    [ngClass]="{ 'disabled-label':element.edit && !element.edit?.isEditable}"
     for="element.name"
     *ngIf="
       element &&
@@ -46,7 +46,7 @@
       class="slider"
       (click)="toggle()"
       [ngClass]="element.fValue ? 'checked' : 'unchecked'"
-      [ngStyle]="{ cursor: !element.canEdit ? 'not-allowed' : 'pointer' }"
+      [ngStyle]="{ cursor:element.edit && !element.edit?.isEditable? 'not-allowed' : 'pointer' }"
     ></span>
   </label>
 </div>
