@@ -156,6 +156,9 @@ export class AddRecourceModalComponent {
   ];
 
   ngOnInit() {
+
+    console.log("THIS IS THE RECEIVED DATA",this.data);
+    
     if (!this.data['isFieldList'] || this.data['type'] == 'addRelation') {
       this.displayedColumns.push('name');
     } else {
@@ -322,10 +325,24 @@ export class AddRecourceModalComponent {
         listPayload.fields.listTable['relation.source'] = 1;
         listPayload.fields.listTable['relation.dbType'] = 1;
         listPayload.collection = 'fields';
+
         listPayload.fields.listTable['query'] =
           `dbConfig.source eq '${this.data['collection']}' and fType in [${this.data.queryfType ? this.data.queryfType : magicNavExistingFieldsQuery}] and state eq 0 and key ne 'navbars'`;
         listPayload.fields.paginator['query'] =
           `dbConfig.source eq '${this.data['collection']}' and fType in [${this.data.queryfType ? this.data.queryfType : magicNavExistingFieldsQuery},19] and state eq 0 and key ne 'navbars'`;
+        
+        //send typeId query
+        if(this.data['queryTypeId'] != undefined){
+          if(this.data['queryTypeId'] != '00000000'){
+            listPayload.fields.listTable['query'] += ` and typeId in ['${this.data['queryTypeId']}','00000000'] `
+            listPayload.fields.paginator['query'] += ` and typeId in ['${this.data['queryTypeId']}', '00000000'] `
+          }
+          else{
+            listPayload.fields.listTable['query'] += ` and typeId in ['00000000'] `
+            listPayload.fields.paginator['query'] += ` and typeId in ['00000000'] `
+          }
+        }
+
         if (idsForQuery.length > 0) {
           listPayload.fields.listTable['query'] += `and _id nin [${idsForQuery
             .map((id) => `'${id}'`)

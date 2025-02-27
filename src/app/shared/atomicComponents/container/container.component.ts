@@ -1036,6 +1036,18 @@ export class ContainerComponent {
                   data['layout'] = itemComponent;
                   data['typeId'] = this.viewMapType;
                   data['queryfType'] = [6, 8, 19];
+
+                  //send typeId in type-specific collections for filtering existing fields
+                  let resourceType = this.commonService.getResourceType();
+                  if(resourceType && resourceType.length > 0){
+                    if(this.viewMapType == undefined || this.viewMapType == ''){
+                      data['queryTypeId'] = '00000000';
+                    }
+                    else{
+                      data['queryTypeId'] = resourceType;
+                    }
+                  }
+
                   this.containerFieldChangeDueToDrop = true;
                   const openDialog = this.dialog.open(
                     AddRecourceModalComponent,

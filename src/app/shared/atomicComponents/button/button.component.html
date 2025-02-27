@@ -1,5 +1,6 @@
 <button
   *ngIf="
+    !isMagicMode &&
     element.childs == undefined &&
     (element.valRepresentation || element['1240'].valRepresentation)
   "

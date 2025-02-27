@@ -76,6 +76,7 @@
   <mat-form-field
     [matMenuTriggerFor]="colorMenu"
     #menuTrigger="matMenuTrigger"
+    
     *ngIf="
       element &&
       ((element[1240] &&
@@ -165,7 +166,8 @@
                 <label class="hexLabel"> Hex :</label>
                 <input
                   class="currentColor"
-                  [value]="colorPicker?.color?.hexString"
+                  [(ngModel)]="colorPickerColor"
+                  (input)="onColorInputChange($event)"
                   type="text"
                 />
 
@@ -173,8 +175,8 @@
                   type="number"
                   min="0"
                   max="100"
-                  [value]="getAlphaPercentage()"
-                  (change)="({})"
+                  [(ngModel)]="colorPickerOpacity"
+                  (input)="onColorInputChange($event)"
                   class="no-spinner"
                   style="
                     border: none;
@@ -211,7 +213,7 @@
                 <!-- Gradient Preview -->
                 <div
                   class="gradient-preview"
-                  [style.background]="element.fValue"
+                  [style.background]="gradientColor"
                   id="gradientBar"
                 >
                   <div
@@ -328,7 +330,7 @@
               <mat-icon
                 class="dropdownIcon"
                 [svgIcon]="'delete'"
-                (click)="({})"
+                (click)="deleteFromLibrary(color.key)"
               ></mat-icon>
             </div>
           </div>

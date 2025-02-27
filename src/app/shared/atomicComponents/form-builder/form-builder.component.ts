@@ -1145,7 +1145,17 @@ export class FormBuilderComponent implements OnInit, OnChanges {
                   cols: newWidget.w,
                   rows: newWidget.h,
                 };
-                data['typeId'] = this.viewMapType;
+
+                //send typeId in type-specific collections for filtering existing fields
+                let resourceType = this.commonService.getResourceType();
+                if(resourceType && resourceType.length > 0){
+                  if(this.viewMapType == undefined || this.viewMapType == ''){
+                    data['queryTypeId'] = '00000000';
+                  }
+                  else{
+                    data['queryTypeId'] = resourceType;
+                  }
+                }
 
                 //removing turquoise borders
                 let formElement = document.getElementById(
