@@ -217,7 +217,7 @@ export class MagicTextareaComponent implements OnInit, OnDestroy {
           },
         },
         visibility: 1,
-        canEdit: false,
+        edit: { isEditable: false },
         key: 'devices',
         _id: '00000303',
         fieldviews_id: '00001303',
@@ -311,7 +311,6 @@ export class MagicTextareaComponent implements OnInit, OnDestroy {
         control: ['00000001'],
       },
       visibility: 1,
-      canEdit: false,
       isVisible: true,
     },
   };

@@ -39,6 +39,7 @@ import { Location } from '@angular/common';
 export class TableCardComponent {
   @Input() element!: FieldInterface;
   @Input() parentViewMapId!: string;
+  @Input() viewMapType!: string;
   isElementSelectedInMagicMode: boolean = false;
   tableCardLoading: boolean = false;
   isMagicModeEnabled: boolean = false;
@@ -575,17 +576,14 @@ export class TableCardComponent {
     }
     if (this.element.fType == 8) {
       const modalFieldData = this.commonService.getNavbarFieldsData();
-      //ASK SARVESH ABOUT THIS
       const relatedModal = modalFieldData.find((field: FieldInterface) => {
         return field.key == this.element.relation?.source;
       });
-      console.log('$influxTable', relatedModal, modalFieldData);
       if (relatedModal && relatedModal.recordType == 1) {
         const tableKey = this.tableKeys[0].key;
-        if (newFieldFormat[tableKey].query){
+        if (newFieldFormat[tableKey].query) {
           newFieldFormat[tableKey].query = 'id eq ' + this.resourceId;
-        }
-        else newFieldFormat[tableKey].query = 'id eq ' + this.resourceId;
+        } else newFieldFormat[tableKey].query = 'id eq ' + this.resourceId;
       }
     }
 
@@ -812,7 +810,9 @@ export class TableCardComponent {
 
     const resourceData = {
       _id: this.resourceId,
-      [this.element.key + '']: this.m2mIds,
+      [this.element.key + '']: this.originalFValue.map(
+        (orgFValue) => orgFValue._id,
+      ),
     };
     let updateData = {
       orgs_id: userCredentials.orgId,
@@ -826,6 +826,15 @@ export class TableCardComponent {
     this.backendService.updateAPI(updateData).subscribe(
       (result) => {
         this.tableCardLoading = false;
+        console.log('Update resource result ', result);
+        if (result.data) {
+          for (let d of result.data) {
+            if (d && d['data'] && d['data']['dataPoints']) {
+              this.originalFValue = d['data']['dataPoints'] as Array<any>;
+              this.element.fValue = this.originalFValue;
+            }
+          }
+        }
         this.snackBar.openFromComponent(
           ToasterComponent,
           showAPIStatus(
@@ -1502,6 +1511,7 @@ export class TableCardComponent {
         console.log('m2m ids ', result.data);
         result.data.forEach((eachField: any) => {
           this.m2mIds.push(eachField.data._id);
+          this.originalFValue.push(eachField.data);
           const index = this.m2mRows.findIndex(
             (r: any) => r.key === eachField.data.key,
           );
@@ -1788,6 +1798,7 @@ export class TableCardComponent {
     data['collection'] = this.element.relation?.source;
     data['type'] = 'addRelation';
     data['isFieldList'] = false;
+    data['resourceId'] = this.resourceId;
     let keys = Object.keys(this.gridstackPolicy['body']);
     let fValueIds = this.gridstackPolicy['body'][keys[0]].fValue;
 
@@ -1854,7 +1865,10 @@ export class TableCardComponent {
             collection: updateSource,
           };
           if (typeId.length > 0 && updateSource != 'workflows') {
-            data['typeId'] = typeId;
+            let resourceType = this.commonService.getResourceType();
+            if (resourceType && resourceType.length > 0) {
+              data['typeId'] = resourceType;
+            }
           }
 
           console.log('This is the payload', data);
@@ -2250,7 +2264,10 @@ export class TableCardComponent {
             collection: updateSource,
           };
           if (typeId.length > 0 && updateSource != 'workflows') {
-            data['typeId'] = typeId;
+            let resourceType = this.commonService.getResourceType();
+            if (resourceType && resourceType.length > 0) {
+              data['typeId'] = resourceType;
+            }
           }
 
           console.log('This is the payload', data);
@@ -2263,14 +2280,16 @@ export class TableCardComponent {
                 this.element.fValue =
                   result.data[0].data[this.element.key || ''];
                 this.originalFValue = structuredClone(this.element.fValue);
-                this.getViewData(
-                  this.readAPIData.query,
-                  this.readAPIData.projection,
-                  this.readAPIData.fieldviews_id,
-                  this.readAPIData.skip,
-                  this.readAPIData.limit,
-                  this.readAPIData.sort,
-                );
+                this.activePage = 1;
+                this.callReadApi();
+                // this.getViewData(
+                //   this.readAPIData.query,
+                //   this.readAPIData.projection,
+                //   this.readAPIData.fieldviews_id,
+                //   this.readAPIData.skip,
+                //   this.readAPIData.limit,
+                //   this.readAPIData.sort,
+                // );
                 this.snackBar.openFromComponent(
                   ToasterComponent,
                   showAPIStatus(

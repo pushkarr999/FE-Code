@@ -31,7 +31,8 @@ label: visibility != 0, -->
       [ngStyle]="{ cursor: isMagicModeEnabled ? 'pointer !important' : '' }"
       [ngClass]="{
         label: visibility != 0,
-        'disabled-label': !item.canEdit && item.fType && item.fType == 0,
+        'disabled-label':
+          item.edit && !item.edit.isEditable && item.fType && item.fType == 0,
 
         savelabel: visibility === 0 && item.key === 'saved',
         chipsLabel:
@@ -121,7 +122,8 @@ label: visibility != 0, -->
     [ngClass]="{
       labelWithIcon: visibility == 0,
       labelValue: visibility != 0,
-      'disabled-label': !item.canEdit && item.fType && item.fType == 0,
+      'disabled-label':
+        item.edit && !item.edit.isEditable && item.fType && item.fType == 0,
     }"
   >
     {{ item.fValue }}

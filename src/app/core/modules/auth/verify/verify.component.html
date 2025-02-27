@@ -59,8 +59,15 @@
 
     <app-auth-button
       [element]="resendButton"
-      [ngStyle]="{ cursor: resendButton.canEdit ? 'pointer' : 'not-allowed' }"
-      (click)="resendButton.canEdit ? resendMail() : {}"
+      [ngStyle]="{
+        cursor:
+          resendButton.edit && resendButton.edit.isEditable
+            ? 'pointer'
+            : 'not-allowed',
+      }"
+      (click)="
+        resendButton.edit && resendButton.edit.isEditable ? resendMail() : {}
+      "
     ></app-auth-button>
   </div>
   <div *ngIf="hasVerificationFailed" class="verifcationFailed">

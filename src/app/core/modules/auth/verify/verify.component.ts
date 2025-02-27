@@ -34,7 +34,9 @@ export class VerifyComponent implements OnInit {
   LinkExpiryTimeout!: ReturnType<typeof setTimeout>;
   resendButton: FieldInterface = {
     name: 'Resend mail',
-    canEdit: false,
+    edit: {
+      isEditable: false,
+    },
   };
 
   constructor(
@@ -97,7 +99,6 @@ export class VerifyComponent implements OnInit {
     clearTimeout(this.LinkExpiryTimeout);
     this.LinkExpiryTimeout = setTimeout(() => {
       this.linkExpired = true;
-      // this.resendButton.canEdit = false;
       this.router.navigateByUrl('login');
     }, LINK_EXPIRY_TIME);
   }
@@ -108,7 +109,7 @@ export class VerifyComponent implements OnInit {
       this.resendTime > 9 ? '' + this.resendTime : '0' + this.resendTime;
     if (this.resendTime === 0) {
       this.resendTime = 0;
-      this.resendButton.canEdit = true;
+      this.resendButton.edit!.isEditable = true;
       if (this.resendInterval != undefined) clearInterval(this.resendInterval);
     }
     // this.resendTime = this.resendTime > 0 ? this.resendTime : 0;
@@ -254,7 +255,7 @@ export class VerifyComponent implements OnInit {
           this.isLoading = false;
           this.isLoading = false;
           console.log('!! response from sendLink', result);
-          this.resendButton.canEdit = false;
+          this.resendButton.edit!.isEditable = false;
           this.startResendTimer();
           this.startExpiryTimer();
           this.snackBar.openFromComponent(
@@ -307,6 +308,7 @@ export class VerifyComponent implements OnInit {
         if (rememberMe == undefined) {
           rememberMe = true;
         }
+        this.commonService.setRememberMe(false);
         this.commonService.setToken(accessToken, refreshToken);
         this.commonService.setWorkflowToken(workflowToken);
 

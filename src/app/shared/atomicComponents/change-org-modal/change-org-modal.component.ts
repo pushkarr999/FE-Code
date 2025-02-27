@@ -44,7 +44,7 @@ export class ChangeOrgModalComponent {
     fIcon: 'modalcross',
     name: '',
     visibility: 1,
-    canEdit: false,
+    edit: { isEditable: false },
     stroke: false,
     white: true,
     elementType: 11,

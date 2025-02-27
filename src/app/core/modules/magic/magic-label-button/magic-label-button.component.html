@@ -2,7 +2,7 @@
   <label
     class="magicLabel"
     *ngIf="element.name && element.name.length > 0"
-    [ngClass]="{ 'disabled-label': !element.canEdit }"
+    [ngClass]="{ 'disabled-label': element.edit && !element.edit.isEditable }"
     >{{ element.name
     }}<span
       *ngIf="element.name && element.name.length > 0"

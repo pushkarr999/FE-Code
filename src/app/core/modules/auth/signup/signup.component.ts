@@ -25,58 +25,13 @@ export class SignupComponent {
     key: 'email',
     placeholder: 'Enter Email-ID',
     fValue: '',
-    canEdit: true,
+    edit: {
+      isEditable: true,
+    },
     pattern: EMAIL_PATTERN,
     error: 'Invalid Email Format',
     status: '',
   };
-  // ,
-  //   {
-  //     name: 'User Name',
-  //     placeholder: 'Enter User Name',
-  //     fValue: '',
-  //     key: 'name',
-
-  //     canEdit: true,
-  //     // pattern: EMAIL_PATTERN,
-  //     error: 'Invalid User Name',
-  //     status: '',
-  //   },
-  //   {
-  //     name: 'Company Name',
-  //     placeholder: 'Enter Company Name',
-  //     fValue: '',
-  //     key: 'orgName',
-
-  //     canEdit: true,
-  //     // pattern: EMAIL_PATTERN,
-  //     error: 'Invalid Company Name',
-  //     status: '',
-  //   },
-  //   {
-  //     name: 'Phone Number:',
-  //     placeholder: 'Enter Phone number',
-  //     fValue: '',
-  //     key: 'mobNum',
-
-  //     canEdit: true,
-  //     pattern: MOBILE_NUM_PATTERN,
-  //     error: 'Invalid Phone Number',
-  //     status: '',
-  //   },
-  //   {
-  //     name: 'Password:',
-  //     placeholder: 'Enter Password',
-  //     fValue: '',
-  //     key: 'password',
-
-  //     canEdit: true,
-  //     pattern: PASSWORD_PATTERN,
-  //     type: 'password',
-  //     error: 'Invalid Password',
-  //     status: '',
-  //   },
-  // ];
 
   @HostListener('window:keydown.enter', ['$event'])
   onEnter() {

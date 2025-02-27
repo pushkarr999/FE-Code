@@ -124,7 +124,7 @@ export class MagicExpressionBuilderComponent implements OnInit {
       },
     },
     visibility: 1,
-    canEdit: false,
+    edit: { isEditable: false },
     stroke: false,
     isVisible: true,
   };
@@ -144,6 +144,7 @@ export class MagicExpressionBuilderComponent implements OnInit {
       color: '#326EE9',
       'border-radius': '4px !important',
       'padding-inline': '8px',
+      border: '1px solid #326ee9 !important',
     },
     // theme: {
     //   'background-color': '#282B2E',
@@ -164,7 +165,7 @@ export class MagicExpressionBuilderComponent implements OnInit {
       },
     },
     visibility: 1,
-    canEdit: false,
+    edit: { isEditable: false },
     stroke: false,
   };
   isMagicMode = false;

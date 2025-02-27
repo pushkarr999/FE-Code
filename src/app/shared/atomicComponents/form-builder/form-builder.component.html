@@ -342,7 +342,8 @@
               *ngIf="
                 item.key &&
                 item['1240'].valRepresentation &&
-                ((magicModeEnabled && !item['1240'].isVisible) || item['1240'].isVisible) &&
+                ((magicModeEnabled && !item['1240'].isVisible) ||
+                  item['1240'].isVisible) &&
                 VAL_REPRESENTATION[item['1240'].valRepresentation] ==
                   'READABLE_DATE_TIME_DROPDOWN'
               "
@@ -461,7 +462,8 @@
                 !isBodyLoading &&
                 item.key != undefined &&
                 item['1240'].valRepresentation != undefined &&
-                ((magicModeEnabled && !item['1240'].isVisible) || item['1240'].isVisible) &&
+                ((magicModeEnabled && !item['1240'].isVisible) ||
+                  item['1240'].isVisible) &&
                 VAL_REPRESENTATION[item['1240'].valRepresentation] ==
                   'READABLE_DATE_TIME'
               "

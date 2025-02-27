@@ -1927,7 +1927,7 @@ export class TableComponent implements OnChanges, AfterViewInit {
         this.commonService.callCta(column);
       } else if (column.key === 'check') {
         console.log('Check clicked ', column);
-        if (column?.canEdit) {
+        if (column?.edit?.isEditable) {
           if (index == -1) {
             this.selectAllCheckBox = !this.selectAllCheckBox;
             if (this.sfgData.sfg_type === 'group') {

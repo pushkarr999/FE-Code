@@ -26,7 +26,9 @@ export class ChangePasswordComponent implements OnInit {
     name: 'New password',
     placeholder: '*****',
     fValue: '',
-    canEdit: true,
+    edit: {
+      isEditable: true,
+    },
     type: 'password',
     error: 'Password can’t be empty',
   };
@@ -35,7 +37,9 @@ export class ChangePasswordComponent implements OnInit {
     name: 'Confirm new password',
     placeholder: '*****',
     fValue: '',
-    canEdit: true,
+    edit: {
+      isEditable: true,
+    },
     type: 'password',
     error: 'Password can’t be empty',
     passType: 'change',

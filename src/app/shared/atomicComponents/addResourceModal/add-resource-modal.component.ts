@@ -54,7 +54,7 @@ export class AddRecourceModalComponent {
     fValue: '',
   };
   ffilterElement: FieldInterface & { page_type: string } = {
-    canEdit: true,
+    edit: { isEditable: true },
     fIcon: 'search',
     placeholder: 'Search',
     page_type: 'modal',
@@ -76,7 +76,7 @@ export class AddRecourceModalComponent {
     fIcon: 'modalcross',
     name: '',
     visibility: 1,
-    canEdit: false,
+    edit: { isEditable: false },
     stroke: false,
     white: true,
     elementType: 11,
@@ -104,7 +104,7 @@ export class AddRecourceModalComponent {
     itemPerPage: 20,
     pageNumber: 1,
     fValue: 39,
-    canEdit: false,
+    edit: { isEditable: false },
     key: 'paginator',
     _id: '00002106',
     fieldviews_id: '00002230',
@@ -139,7 +139,7 @@ export class AddRecourceModalComponent {
         },
       },
     },
-    canEdit: true,
+    edit: { isEditable: true },
     key: 'fields.addResource',
     _id: '00000000',
     fieldviews_id: '00000000',
@@ -289,6 +289,10 @@ export class AddRecourceModalComponent {
           `orgs_id in ['${userCredentials.orgId}'] and state eq 0`;
         listPayload.fields.paginator['query'] =
           `orgs_id in ['${userCredentials.orgId}'] and state eq 0`;
+      }
+      if (this.data['resourceId']) {
+        //   listPayload.fields.listTable['query'] += ` and typeId in ['${this.data['resourceId']}'] and dbConfig.dbType eq 1`
+        // listPayload.fields.paginator['query'] += ` and typeId in ['${this.data['resourceId']}']  and dbConfig.dbType eq 1`
       }
     } else {
       let idsForQuery: any[] = [];
@@ -608,6 +612,17 @@ export class AddRecourceModalComponent {
       } else {
         this.dialogRef.close(this.singleSelectedID);
       }
+    } else {
+      this.snackBar.openFromComponent(ToasterComponent, {
+        duration: 5000,
+        horizontalPosition: 'start',
+        verticalPosition: 'bottom',
+        data: {
+          isError: true,
+          title: 'Error',
+          message: 'Please select one resource',
+        },
+      });
     }
   }
 

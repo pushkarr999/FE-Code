@@ -7,6 +7,8 @@ import { CommonService } from 'src/app/core/commonServices/common.service';
 import { ADD_SIDEBAR_PER_VIEW } from 'src/app/utilities/constants/constants';
 import FieldInterface from 'src/app/utilities/interfaces/field.interface';
 import { FilterComponent } from '../filter/filter.component';
+import { MatSnackBar } from '@angular/material/snack-bar';
+import { ToasterComponent } from '../toaster/toaster.component';
 
 @Component({
   selector: 'app-search-see-more',
@@ -24,7 +26,7 @@ export class SearchSeeMoreComponent {
     private commonService: CommonService,
     public dialogRef: MatDialogRef<SearchSeeMoreComponent>,
     private activatedRoute: ActivatedRoute,
-
+    private snackBar: MatSnackBar,
     private route: Router,
 
     @Inject(MAT_DIALOG_DATA) public data: any,
@@ -55,7 +57,7 @@ export class SearchSeeMoreComponent {
     fValue: '',
   };
   ffilterElement: FieldInterface & { page_type: string } = {
-    canEdit: true,
+    edit: { isEditable: true },
     fIcon: 'search',
     placeholder: 'Search',
     page_type: 'modal',
@@ -77,7 +79,7 @@ export class SearchSeeMoreComponent {
     fIcon: 'modalcross',
     name: '',
     visibility: 1,
-    canEdit: false,
+    edit: { isEditable: false },
     stroke: false,
     white: true,
     elementType: 11,
@@ -105,7 +107,7 @@ export class SearchSeeMoreComponent {
     itemPerPage: 20,
     pageNumber: 1,
     fValue: 39,
-    canEdit: false,
+    edit: { isEditable: false },
     key: 'paginator',
     _id: '00002106',
     fieldviews_id: '00002230',
@@ -140,7 +142,7 @@ export class SearchSeeMoreComponent {
         },
       },
     },
-    canEdit: true,
+    edit: { isEditable: true },
     key: 'fields.addResource',
     _id: '00000000',
     fieldviews_id: '00000000',
@@ -201,7 +203,9 @@ export class SearchSeeMoreComponent {
         this.filterElement['fValue'] = this.searchText;
         this.getTableData();
       });
-    this.data.data.selectedOption.check = true
+    if (this.data && this.data.data && this.data.data.selectedOption) {
+      this.data.data.selectedOption.check = true;
+    }
     this.getTableData();
 
     this.groupByPaginationSubscription = this.commonService
@@ -261,6 +265,12 @@ export class SearchSeeMoreComponent {
         },
       },
     };
+    if (this.data && this.data.data && this.data.data['expr_user']) {
+      data['fields']['listTable']['query'] +=
+        ` and ${this.data.data['expr_user']}`;
+      data['fields']['paginator']['query'] +=
+        ` and ${this.data.data['expr_user']}`;
+    }
     if (this.searchText && this.searchText.length > 0) {
       if (!this.data['isFieldList']) {
         data.fields.listTable['search'] = `name regex '${this.searchText}'`;
@@ -290,7 +300,7 @@ export class SearchSeeMoreComponent {
           if (selectedOption != undefined) {
             if (selectedOption.check) {
               this.singleSelected = true;
-              if(selectedOption.key === element.key){
+              if (selectedOption.key === element.key) {
                 this.singleSelectedID = element._id;
                 element['check'] = true;
                 this.singleSelectedElement = element;
@@ -338,15 +348,17 @@ export class SearchSeeMoreComponent {
       this.singleSelectedID = '';
       element['check'] = false;
       this.singleSelectedElement = null;
-      this.data.data.selectedOption.check = false
+      if (this.data && this.data.data && this.data.data.selectedOption)
+        this.data.data.selectedOption.check = false;
     } else {
       this.singleSelected = true;
       console.log('Not relational modal');
       this.singleSelectedID = element._id;
       element['check'] = true;
       this.singleSelectedElement = element;
-      this.data.data.selectedOption = element
-      this.data.data.selectedOption.check = true
+      this.data.data.selectedOption = element;
+      if (this.data && this.data.data && this.data.data.selectedOption)
+        this.data.data.selectedOption.check = true;
     }
     // this.commonService.setselectElementForAddResource(
     //   this.singleSelectedElement != null
@@ -433,6 +445,17 @@ export class SearchSeeMoreComponent {
       //   else{
       //     this.dialogRef.close(this.singleSelectedID);
       //   }
+    } else {
+      this.snackBar.openFromComponent(ToasterComponent, {
+        duration: 5000,
+        horizontalPosition: 'start',
+        verticalPosition: 'bottom',
+        data: {
+          isError: true,
+          title: 'Error',
+          message: 'Please select one field',
+        },
+      });
     }
   }
 

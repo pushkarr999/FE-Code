@@ -10,6 +10,8 @@ import {
 } from 'src/app/utilities/constants/constants';
 import FieldInterface from 'src/app/utilities/interfaces/field.interface';
 import { FilterComponent } from '../filter/filter.component';
+import { MatSnackBar } from '@angular/material/snack-bar';
+import { ToasterComponent } from '../toaster/toaster.component';
 
 @Component({
   selector: 'app-see-more-modal',
@@ -29,6 +31,7 @@ export class SeeMoreModalComponent {
     public dialogRef: MatDialogRef<SeeMoreModalComponent>,
     private activatedRoute: ActivatedRoute,
     @Inject(MAT_DIALOG_DATA) public data: any,
+    private snackBar: MatSnackBar,
   ) {}
 
   displayedColumns: string[] = ['check'];
@@ -93,7 +96,7 @@ export class SeeMoreModalComponent {
     fIcon: 'modalcross',
     name: '',
     visibility: 1,
-    canEdit: false,
+    edit: { isEditable: false },
     stroke: false,
     white: true,
     elementType: 11,
@@ -128,7 +131,7 @@ export class SeeMoreModalComponent {
     //     },
     //   },
     // },
-    canEdit: true,
+    edit: { isEditable: true },
     key: 'fields.addResource',
     _id: '00000000',
     fieldviews_id: '00000000',
@@ -716,66 +719,78 @@ export class SeeMoreModalComponent {
     if (keyArray['fields'].includes(this.data.key)) {
       keyToMap = 'key';
     }
-    // if(this.selectedItems && this.selectedItems.length>0)
-    if (this.data.fType == 7) {
-      returnData = this.selectedItems[0][keyToMap];
-    } else if (this.data.fType == 8) {
-      returnData = this.selectedItems.map((item) => item[keyToMap]);
-    } else if (this.data.fType == 4) {
-      returnData = this.selectedItems[0][keyToMap];
-    } else if (this.data.fType == 16) {
-      returnData = this.selectedItems.map((item) => {
-        return item[keyToMap];
+    if (this.selectedItems && this.selectedItems.length > 0) {
+      if (this.data.fType == 7) {
+        returnData = this.selectedItems[0][keyToMap];
+      } else if (this.data.fType == 8) {
+        returnData = this.selectedItems.map((item) => item[keyToMap]);
+      } else if (this.data.fType == 4) {
+        returnData = this.selectedItems[0][keyToMap];
+      } else if (this.data.fType == 16) {
+        returnData = this.selectedItems.map((item) => {
+          return item[keyToMap];
+        });
+      }
+      let finalData: any = {
+        returnData: returnData,
+        valueOptions: this.valueopt,
+      };
+      this.dialogRef.close(finalData);
+
+      // console.log('This is the button ', this.data, addBtn);
+      // const qParams = this.activatedRoute.snapshot.queryParams;
+
+      // if (this.singleSelectedID.length > 0) {
+      //   if (!this.data['isFieldList']) {
+      //     addBtn['cta'] = {
+      //       click: {
+      //         type: 1,
+      //         detail: {
+      //           url: 'addResource',
+      //           view: 'detail',
+      //           data: {
+      //             params: {
+      //               resourceType: this.singleSelectedID,
+      //               resourceId: 'addResource',
+      //               collection: qParams['collection'],
+      //               collectionId: qParams['collectionId'],
+      //               tabId: qParams['tabId'],
+      //             },
+      //           },
+      //         },
+      //       },
+      //     };
+      //   } else {
+      //     console.log('Enetered in Else');
+
+      //     addBtn['cta'] = {
+      //       click: {
+      //         type: 0,
+      //         detail: {
+      //           url: 'addExistingField',
+      //           data: this.singleSelectedElement,
+      //           gridKey: this.data['gridKey'],
+      //           layout: this.data['layout'],
+      //         },
+      //       },
+      //     };
+      //   }
+      if (this.searchBar && this.searchBar.cleanUpSubscription)
+        this.searchBar.cleanUpSubscription(); // Unsubscribing all events in searchbar before calling
+      //   this.commonService.callCta(addBtn);
+      // }
+    } else {
+      this.snackBar.openFromComponent(ToasterComponent, {
+        duration: 5000,
+        horizontalPosition: 'start',
+        verticalPosition: 'bottom',
+        data: {
+          isError: true,
+          title: 'Error',
+          message: 'Please select one option',
+        },
       });
     }
-    let finalData: any = {
-      returnData: returnData,
-      valueOptions: this.valueopt,
-    };
-    this.dialogRef.close(finalData);
-
-    // console.log('This is the button ', this.data, addBtn);
-    // const qParams = this.activatedRoute.snapshot.queryParams;
-
-    // if (this.singleSelectedID.length > 0) {
-    //   if (!this.data['isFieldList']) {
-    //     addBtn['cta'] = {
-    //       click: {
-    //         type: 1,
-    //         detail: {
-    //           url: 'addResource',
-    //           view: 'detail',
-    //           data: {
-    //             params: {
-    //               resourceType: this.singleSelectedID,
-    //               resourceId: 'addResource',
-    //               collection: qParams['collection'],
-    //               collectionId: qParams['collectionId'],
-    //               tabId: qParams['tabId'],
-    //             },
-    //           },
-    //         },
-    //       },
-    //     };
-    //   } else {
-    //     console.log('Enetered in Else');
-
-    //     addBtn['cta'] = {
-    //       click: {
-    //         type: 0,
-    //         detail: {
-    //           url: 'addExistingField',
-    //           data: this.singleSelectedElement,
-    //           gridKey: this.data['gridKey'],
-    //           layout: this.data['layout'],
-    //         },
-    //       },
-    //     };
-    //   }
-    if (this.searchBar && this.searchBar.cleanUpSubscription)
-      this.searchBar.cleanUpSubscription(); // Unsubscribing all events in searchbar before calling
-    //   this.commonService.callCta(addBtn);
-    // }
   }
 
   calculateCheckboxValue() {

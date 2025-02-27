@@ -49,7 +49,9 @@ export class ExpressionComponent implements OnInit {
 
   fieldELement: any = {
     name: 'Field',
-    canEdit: true,
+    edit: {
+      isEditable: true,
+    },
     key: 'exprfields',
     fType: 7,
     '1240': {
@@ -74,7 +76,9 @@ export class ExpressionComponent implements OnInit {
   operatorElement: any = {
     name: 'Operator',
     key: 'exproperator',
-    canEdit: true,
+    edit: {
+      isEditable: true,
+    },
     fType: 4,
     '1240': {
       visibility: 1,
@@ -125,7 +129,9 @@ export class ExpressionComponent implements OnInit {
   };
   valueElement: any = {
     name: 'Value',
-    canEdit: true,
+    edit: {
+      isEditable: true,
+    },
     key: 'exprvalue',
     '1240': {
       visibility: 1,
@@ -134,7 +140,9 @@ export class ExpressionComponent implements OnInit {
   };
   relationalValueElement = {
     name: 'Value',
-    canEdit: true,
+    edit: {
+      isEditable: true,
+    },
     key: 'exprvalue',
     valueOptions: [],
     '1240': {
@@ -144,7 +152,9 @@ export class ExpressionComponent implements OnInit {
   };
   booleanElement: any = {
     name: 'Value',
-    canEdit: true,
+    edit: {
+      isEditable: true,
+    },
     key: 'exprvalue',
     '1240': {
       visibility: 1,

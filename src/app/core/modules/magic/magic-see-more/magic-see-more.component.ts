@@ -1,9 +1,11 @@
 import { Component, Inject } from '@angular/core';
 import { MAT_DIALOG_DATA, MatDialogRef } from '@angular/material/dialog';
+import { MatSnackBar } from '@angular/material/snack-bar';
 import { ActivatedRoute } from '@angular/router';
 import { Subscription } from 'rxjs';
 import { BackendService } from 'src/app/core/commonServices/backend.service';
 import { CommonService } from 'src/app/core/commonServices/common.service';
+import { ToasterComponent } from 'src/app/shared/atomicComponents/toaster/toaster.component';
 import {
   KEYS_WITH_BINDING_ON_KEY,
   REV_TYPE_ENUM,
@@ -43,7 +45,9 @@ export class MagicSeeMoreComponent {
     fIcon: 'modalcross',
     name: '',
     visibility: 1,
-    canEdit: false,
+    edit: {
+      isEditable: false,
+    },
     stroke: false,
     white: true,
     elementType: 11,
@@ -106,7 +110,9 @@ export class MagicSeeMoreComponent {
     //     },
     //   },
     // },
-    canEdit: true,
+    edit: {
+      isEditable: true,
+    },
     key: 'fields.addResource',
     _id: '00000000',
     fieldviews_id: '00000000',
@@ -117,6 +123,7 @@ export class MagicSeeMoreComponent {
     private commonService: CommonService,
     private backendService: BackendService,
     @Inject(MAT_DIALOG_DATA) public data: any,
+    private snackBar: MatSnackBar,
   ) {}
 
   checkElement(valOp: any) {
@@ -665,52 +672,65 @@ export class MagicSeeMoreComponent {
     let valueoptions: any[];
     let keyToMap = '_id';
     const keyArray: any = KEYS_WITH_BINDING_ON_KEY;
-    if (this.isMultiple) {
-      returnData = this.selectedItems.map((sI) => sI.key);
-    } else {
-      if (
-        this.data.element.fType === REV_TYPE_ENUM['MANY2ONE'] &&
-        this.data.element.key === 'viewMaps'
-      ) {
-        returnData = this.selectedItems[0];
+    if (this.selectedItems && this.selectedItems.length > 0) {
+      if (this.isMultiple) {
+        returnData = this.selectedItems.map((sI) => sI.key);
       } else {
-        returnData = this.selectedItems[0]['key'];
+        if (
+          this.data.element.fType === REV_TYPE_ENUM['MANY2ONE'] &&
+          this.data.element.key === 'viewMaps'
+        ) {
+          returnData = this.selectedItems[0];
+        } else {
+          returnData = this.selectedItems[0]['key'];
+        }
       }
-    }
 
-    valueoptions = this.data.valueOptions.filter((valOp: any) =>
-      this.selectedItems.find((selectedI) => selectedI.key == valOp.key),
-    );
-    if (
-      valueoptions == undefined ||
-      valueoptions.length === 0 ||
-      valueoptions.length !== this.selectedItems.length
-    ) {
-      valueoptions = this.dataSource.filter((valOp: any) =>
-        this.selectedItems.find((selectedI) => selectedI.key === valOp.key),
+      valueoptions = this.data.valueOptions.filter((valOp: any) =>
+        this.selectedItems.find((selectedI) => selectedI.key == valOp.key),
       );
+      if (
+        valueoptions == undefined ||
+        valueoptions.length === 0 ||
+        valueoptions.length !== this.selectedItems.length
+      ) {
+        valueoptions = this.dataSource.filter((valOp: any) =>
+          this.selectedItems.find((selectedI) => selectedI.key === valOp.key),
+        );
+      }
+      //for keys like dbConfig.source map with key
+      // if (keyArray['fields'].includes(this.data.key)) {
+      //   keyToMap = 'key';
+      // }
+      // // if(this.selectedItems && this.selectedItems.length>0)
+      // if (this.data.fType == 7) {
+      //   returnData = this.selectedItems[0][keyToMap];
+      // } else if (this.data.fType == 8) {
+      //   returnData = this.selectedItems.map((item) => item[keyToMap]);
+      // } else if (this.data.fType == 4) {
+      //   returnData = this.selectedItems[0][keyToMap];
+      // } else if (this.data.fType == 16) {
+      //   returnData = this.selectedItems.map((item) => {
+      //     return item[keyToMap];
+      //   });
+      // }
+      let finalData: any = {
+        returnData: returnData,
+        valueoptions: valueoptions,
+      };
+      this.dialogRef.close(finalData);
+    } else {
+      this.snackBar.openFromComponent(ToasterComponent, {
+        duration: 5000,
+        horizontalPosition: 'start',
+        verticalPosition: 'bottom',
+        data: {
+          isError: true,
+          title: 'Error',
+          message: 'Please select one option',
+        },
+      });
     }
-    //for keys like dbConfig.source map with key
-    // if (keyArray['fields'].includes(this.data.key)) {
-    //   keyToMap = 'key';
-    // }
-    // // if(this.selectedItems && this.selectedItems.length>0)
-    // if (this.data.fType == 7) {
-    //   returnData = this.selectedItems[0][keyToMap];
-    // } else if (this.data.fType == 8) {
-    //   returnData = this.selectedItems.map((item) => item[keyToMap]);
-    // } else if (this.data.fType == 4) {
-    //   returnData = this.selectedItems[0][keyToMap];
-    // } else if (this.data.fType == 16) {
-    //   returnData = this.selectedItems.map((item) => {
-    //     return item[keyToMap];
-    //   });
-    // }
-    let finalData: any = {
-      returnData: returnData,
-      valueoptions: valueoptions,
-    };
-    this.dialogRef.close(finalData);
 
     // // console.log('This is the button ', this.data, addBtn);
     // // const qParams = this.activatedRoute.snapshot.queryParams;

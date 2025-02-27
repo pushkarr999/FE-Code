@@ -20,7 +20,9 @@
           (element.visibility !== undefined &&
             element.visibility !== VISIBILITY_ENUM['VALUE']))
       "
-      [ngClass]="{ 'disabled-label': !element.canEdit }"
+      [ngClass]="{
+        'disabled-label': element.edit && !element.edit?.isEditable,
+      }"
       #labelContent
       [customToolTip]="tooltipText != undefined ? tooltipText : ''"
       >{{ element.name }}

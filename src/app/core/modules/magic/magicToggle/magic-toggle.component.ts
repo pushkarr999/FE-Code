@@ -20,7 +20,7 @@ export class MagicToggleComponent {
   }
 
   toggle() {
-    if (this.element.canEdit) {
+    if (this.element.edit?.isEditable) {
       this.element.fValue = !this.element.fValue;
       this.emitToggle?.emit(this.element.fValue);
     }

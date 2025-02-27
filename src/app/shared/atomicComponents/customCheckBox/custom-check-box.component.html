@@ -3,10 +3,14 @@
   [ngClass]="{
     disabled:
       (isMagicModeEnabled && section?.key === 'saved') ||
-      (!isMagicModeEnabled && !completeElement.canEdit),
+      (!isMagicModeEnabled &&
+        completeElement.edit &&
+        !completeElement.edit.isEditable),
     checkbox:
       (isMagicModeEnabled && section?.key !== 'saved') ||
-      (!isMagicModeEnabled && completeElement.canEdit),
+      (!isMagicModeEnabled &&
+        completeElement.edit &&
+        completeElement.edit.isEditable),
   }"
 >
   <div class="checkBoxAndLabel">
@@ -24,10 +28,14 @@
       [ngClass]="{
         disabled:
           (isMagicModeEnabled && section?.key === 'saved') ||
-          (!isMagicModeEnabled && !completeElement.canEdit),
+          (!isMagicModeEnabled &&
+            completeElement.edit &&
+            !completeElement.edit.isEditable),
         checkbox:
           (isMagicModeEnabled && section?.key !== 'saved') ||
-          (!isMagicModeEnabled && completeElement.canEdit),
+          (!isMagicModeEnabled &&
+            completeElement.edit &&
+            completeElement.edit.isEditable),
       }"
       type="checkbox"
       [id]="completeElement.key"
@@ -36,7 +44,10 @@
       "
       [name]="completeElement.name"
       [disabled]="
-        isMagicModeEnabled || (!isMagicModeEnabled && !completeElement.canEdit)
+        isMagicModeEnabled ||
+        (!isMagicModeEnabled &&
+          completeElement.edit &&
+          !completeElement.edit.isEditable)
       "
       class="checkboxInput"
       (change)="selectedElement($event)"
@@ -53,18 +64,26 @@
         fType: 0,
         key: section.key,
         skipValidation: false,
-        canEdit:
-          (isMagicModeEnabled && section?.key !== 'saved') ||
-          (!isMagicModeEnabled && completeElement.canEdit),
+        edit: {
+          isEditable:
+            (isMagicModeEnabled && section?.key !== 'saved') ||
+            (!isMagicModeEnabled &&
+              completeElement.edit &&
+              completeElement.edit.isEditable),
+        },
       }"
       [isMagicModeEnabled]="isMagicModeEnabled"
       [ngClass]="{
         disabled:
           (isMagicModeEnabled && section?.key === 'saved') ||
-          (!isMagicModeEnabled && !completeElement.canEdit),
+          (!isMagicModeEnabled &&
+            completeElement.edit &&
+            !completeElement.edit.isEditable),
         checkbox:
           (isMagicModeEnabled && section?.key !== 'saved') ||
-          (!isMagicModeEnabled && completeElement.canEdit),
+          (!isMagicModeEnabled &&
+            completeElement.edit &&
+            completeElement.edit.isEditable),
       }"
       (click)="!isMagicModeEnabled ? selectedElement($event) : ''"
       type="checkbox"

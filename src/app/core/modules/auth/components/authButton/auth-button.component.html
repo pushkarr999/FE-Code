@@ -2,17 +2,20 @@
   <button
     [ngClass]="[
       element.type == 'flat'
-        ? element.canEdit
+        ? element.edit && element.edit.isEditable
           ? 'whiteButtonStyle'
           : ' whiteButtonStyle disabled'
-        : element.canEdit
+        : element.edit && element.edit.isEditable
           ? 'blueButtonStyle'
           : ' blueButtonStyle disabled',
     ]"
-    [ngStyle]="{ cursor: element.canEdit ? 'pointer' : 'not-allowed' }"
+    [ngStyle]="{
+      cursor:
+        element.edit && element.edit.isEditable ? 'pointer' : 'not-allowed',
+    }"
     mat-flat-button
     (click)="btnClicked(element)"
-    [disabled]="!element.canEdit"
+    [disabled]="element.edit && !element.edit.isEditable"
     color="primary"
   >
     <!-- <mat-icon class="iconStyle" mat-icon-button [svgIcon]="element.fIcon" *ngIf="element.fIcon"></mat-icon> -->

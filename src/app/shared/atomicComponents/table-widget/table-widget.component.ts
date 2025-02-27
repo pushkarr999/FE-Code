@@ -92,8 +92,8 @@ export class TableWidgetComponent implements OnInit {
           };
           field['1240']['edit']['isEditable'] = true;
           field.edit!.isEditable = true;
-          field['1240']['canEdit'] = true;
-          field.canEdit = true;
+          // field['1240']['canEdit'] = true;
+          // field.canEdit = true;
           (field as any).widget_id = this.element._id;
           field['1240'].widget_id = this.element._id;
           maxLength = 5;

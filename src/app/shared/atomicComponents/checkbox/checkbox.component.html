@@ -1,8 +1,4 @@
-<div
-  class="checkboxWIthLabel"
-  [ngClass]="{ invisibleFieldGradient: magicModeEnabled && !element.isVisible }"
-  [customStyle]="element"
->
+<div class="checkboxWIthLabel" [customStyle]="element">
   <div
     class="labelAndIcon"
     [ngStyle]="{ cursor: magicModeEnabled ? 'pointer' : '' }"
@@ -30,7 +26,9 @@
           element[1240]?.visibility ==
             VISIBILITY_ENUM['LABEL_WITH_VALUE_AND_CAPTION'])
       "
-      [ngClass]="{ 'disabled-label': !element.canEdit }"
+      [ngClass]="{
+        'disabled-label': element.edit && !element.edit?.isEditable,
+      }"
       #labelContent
       [customToolTip]="tooltipText != undefined ? tooltipText : ''"
       >{{ element.name }}
@@ -105,14 +103,18 @@
             [id]="child.key"
             (click)="toggleCheckbox(child.key)"
             [(ngModel)]="selectedCheckBoxes[child.key]"
-            [ngClass]="!element.canEdit || magicModeEnabled ? 'disabled' : ''"
+            [ngClass]="
+              (element.edit && !element.edit?.isEditable) || magicModeEnabled
+                ? 'disabled'
+                : ''
+            "
           />
 
           <label
             [for]="child.key"
             [ngClass]="
-              (element.canEdit && !magicModeEnabled) ||
-              (element.canEdit && inMagicModal)
+              (element.edit && element.edit?.isEditable && !magicModeEnabled) ||
+              (element.edit && element.edit?.isEditable && inMagicModal)
                 ? 'checkbox'
                 : 'checkboxDisabled'
             "
@@ -127,7 +129,7 @@
       <div class="checkbox-container">
         <input
           [disabled]="
-            !element.canEdit ||
+            (element.edit && !element.edit?.isEditable) ||
             (element && element.edit && !element.edit.isEditable) ||
             (magicModeEnabled && !inMagicModal)
           "
@@ -137,7 +139,7 @@
           (click)="toggleCheckbox(element.key + '')"
           [(ngModel)]="element.fValue"
           [ngClass]="
-            !element.canEdit ||
+            (element.edit && !element.edit?.isEditable) ||
             magicModeEnabled ||
             (element && element.edit && !element.edit.isEditable)
               ? 'disabled'
@@ -147,7 +149,7 @@
         <label
           [for]="element.key"
           [ngClass]="
-            element.canEdit ||
+            (element.edit && element.edit?.isEditable) ||
             magicModeEnabled ||
             (element && element.edit && element.edit.isEditable)
               ? 'checkbox'

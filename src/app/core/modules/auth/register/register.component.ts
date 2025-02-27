@@ -24,7 +24,9 @@ export class RegisterComponent {
       key: 'email',
       placeholder: 'Enter Email-ID',
       fValue: '',
-      canEdit: false,
+      edit: {
+        isEditable: false,
+      },
       pattern: EMAIL_PATTERN,
       error: 'Invalid Email Format',
       status: '',
@@ -35,7 +37,9 @@ export class RegisterComponent {
       placeholder: 'Enter User Name',
       fValue: '',
       key: 'name',
-      canEdit: true,
+      edit: {
+        isEditable: true,
+      },
       pattern: NAME_PATTERN,
       error: 'Invalid User Name',
       status: '',
@@ -46,7 +50,9 @@ export class RegisterComponent {
       placeholder: 'Enter Company Name',
       fValue: '',
       key: 'orgName',
-      canEdit: true,
+      edit: {
+        isEditable: true,
+      },
       pattern: ORG_PATTERN,
       error: 'Invalid Company Name',
       status: '',
@@ -57,7 +63,9 @@ export class RegisterComponent {
       placeholder: 'Enter Phone number',
       fValue: '',
       key: 'mobNum',
-      canEdit: true,
+      edit: {
+        isEditable: true,
+      },
       pattern: MOBILE_NUM_PATTERN,
       error: 'Invalid Phone Number',
       status: '',
@@ -68,7 +76,9 @@ export class RegisterComponent {
       placeholder: 'Enter Password',
       fValue: '',
       key: 'password',
-      canEdit: true,
+      edit: {
+        isEditable: true,
+      },
       pattern: PASSWORD_PATTERN,
       type: 'password',
       error: 'Invalid Password',
@@ -97,7 +107,7 @@ export class RegisterComponent {
         } else {
           element.fValue = this.authData[element.key];
         }
-        element.canEdit = false;
+        element.edit.isEditable = false;
       }
     });
     this._commonService.resetAuthDetail();
@@ -134,7 +144,7 @@ export class RegisterComponent {
     };
     let isValid: boolean = true;
     this.registerElements.forEach((element) => {
-      if (element.canEdit) {
+      if (element.edit && element.edit.isEditable) {
         registerData[element.key] = element.fValue;
         if (element.invalid && isValid) {
           isValid = false;

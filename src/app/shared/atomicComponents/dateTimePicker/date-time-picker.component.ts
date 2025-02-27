@@ -58,7 +58,7 @@ export class DateTimePickerComponent implements ControlValueAccessor {
       valRepresentation: 18,
       visibility: 3,
     },
-    canEdit: true,
+    edit: { isEditable: true },
     fValue: '',
   };
   public dateTimeInput!: Date | null;

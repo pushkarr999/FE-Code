@@ -150,7 +150,6 @@ export class InviteModalComponent {
       },
     },
     visibility: 3,
-    canEdit: true,
     valueType: 3,
     fValue: '',
     fIcon: 'removeUC',
@@ -179,7 +178,7 @@ export class InviteModalComponent {
       'font-family': 'poppins',
       'font-weight': '400',
     },
-    canEdit: true,
+    edit: { isEditable: true },
     valRepresentation: 2,
   };
   inviteClicked() {

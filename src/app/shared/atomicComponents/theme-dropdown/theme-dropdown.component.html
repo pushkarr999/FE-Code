@@ -89,7 +89,10 @@
     "
     appearance="outline"
     class="dropDownInputField themeDropdown"
-    [ngStyle]="{ cursor: element.canEdit ? 'pointer' : 'not-allowed' }"
+    [ngStyle]="{
+      cursor:
+        element.edit && element.edit.isEditable ? 'pointer' : 'not-allowed',
+    }"
     [ngClass]="{
       maxWidth:
         element &&
@@ -106,7 +109,9 @@
         panelClass="userConsoleDropdown"
         #dropdown
         [(ngModel)]="dropdownValue"
-        [disabled]="!element.canEdit || magicModeEnabled"
+        [disabled]="
+          (element.edit && !element.edit.isEditable) || magicModeEnabled
+        "
         ngDefaultControl
         (selectionChange)="callDropDownCta($event, element)"
         (openedChange)="onSelectToggle($event)"

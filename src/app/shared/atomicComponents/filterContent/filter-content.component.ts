@@ -1064,7 +1064,7 @@ export class FilterContentComponent implements OnChanges {
           childIds.forEach((childId: any) => {
             let child = menuBody[section].childs[childId];
             if (child.fValue !== true) {
-              child.canEdit = false;
+              child.edit.isEditable = false;
             }
           });
         }
@@ -1086,7 +1086,7 @@ export class FilterContentComponent implements OnChanges {
           childIds.forEach((childId: any) => {
             let child = menuBody[section].childs[childId];
             if (child.fValue !== true) {
-              child.canEdit = false;
+              child.edit.isEditable = false;
             }
           });
         }
@@ -1128,8 +1128,8 @@ export class FilterContentComponent implements OnChanges {
             let childIds = Object.keys(menuBody[section].childs);
             childIds.forEach((childId: any) => {
               let child = menuBody[section].childs[childId];
-              if (child.canEdit !== true) {
-                child.canEdit = true;
+              if (child.edit.isEditable !== true) {
+                child.edit.isEditable = true;
               }
             });
           }
@@ -1152,8 +1152,8 @@ export class FilterContentComponent implements OnChanges {
             let childIds = Object.keys(menuBody[section].childs);
             childIds.forEach((childId: any) => {
               let child = menuBody[section].childs[childId];
-              if (child.canEdit !== true) {
-                child.canEdit = true;
+              if (child.edit.isEditable !== true) {
+                child.edit.isEditable = true;
               }
             });
           }

@@ -104,7 +104,9 @@
       <mat-radio-group
         class="options"
         [(ngModel)]="element.fValue"
-        [disabled]="magicModeEnabled || !element.canEdit"
+        [disabled]="
+          magicModeEnabled || (element.edit && $any(!element.edit.isEditable))
+        "
         ngDefaultControl
         (change)="valueChanged(element.fValue)"
       >
@@ -112,16 +114,22 @@
         <div
           *ngIf="element[1240].valRepresentation !== 41"
           [ngClass]="
-            element.canEdit && !magicModeEnabled ? 'options' : 'disabledOptions'
+            element.edit && element.edit.isEditable && !magicModeEnabled
+              ? 'options'
+              : 'disabledOptions'
           "
         >
           <mat-radio-button
             class="unitOption"
             [value]="option.key"
-            [disabled]="magicModeEnabled || !element.canEdit"
+            [disabled]="
+              magicModeEnabled || (element.edit && !element.edit.isEditable)
+            "
             [ngClass]="{
-              'disable-hover': magicModeEnabled || !element.canEdit,
-              disabledRadio: !element.canEdit || magicModeEnabled,
+              'disable-hover':
+                magicModeEnabled || (element.edit && !element.edit.isEditable),
+              disabledRadio:
+                (element.edit && !element.edit.isEditable) || magicModeEnabled,
             }"
             *ngFor="let option of element.valueOptions"
             [customToolTip]="
@@ -141,7 +149,9 @@
             'mar-left': element[1240].valRepresentation == 41 ? '0px' : '',
           }"
           [value]="option.key"
-          [disabled]="magicModeEnabled || !element.canEdit"
+          [disabled]="
+            magicModeEnabled || (element.edit && !element.edit.isEditable)
+          "
           *ngFor="let option of element.valueOptions"
         >
           <div class="radioIconLabel">

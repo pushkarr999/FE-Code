@@ -25,13 +25,16 @@ export class IconComponent {
   menuRowHeight: number = 0;
   @ViewChild(MatMenuTrigger) trigger!: MatMenuTrigger;
 
-  constructor(private commonService: CommonService, private router: Router) {}
+  constructor(
+    private commonService: CommonService,
+    private router: Router,
+  ) {}
   ngOnInit() {
     console.log('checkboxsss,', this.element);
 
     if (this.router.url.includes('magic=true')) {
       this.magicModeEnabled = true;
-    }else{
+    } else {
       this.magicModeEnabled = false;
     }
 
@@ -59,7 +62,7 @@ export class IconComponent {
   callCta(element: FieldInterface) {
     if (
       !this.magicModeEnabled &&
-      this.element.canEdit &&
+      this.element.edit &&
       this.element.edit?.isEditable
     ) {
       this.isMenuOpen = !this.isMenuOpen;

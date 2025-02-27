@@ -4,7 +4,9 @@
       [ngStyle]="element.theme"
       class="buttonStyle"
       mat-flat-button
-      [disabled]="element.disabled || !element.canEdit"
+      [disabled]="
+        element.disabled || (element.edit && !element.edit.isEditable)
+      "
       color="primary"
       (click)="openEditMode($event)"
     >

@@ -124,8 +124,8 @@
   // max-width: 640px !important;
   display: flex;
   flex-direction: column;
-  left: 33%;
-  top: 33%;
+  left: 36vw;
+  top: 37vh;
   position: fixed;
 }
 
@@ -384,7 +384,8 @@
 
 .filterContainerBackground {
   background: #ffffff !important;
-  width: 700px !important;
+  width: 640px !important;
+  height: 327px !important;
 }
 
 .sectionContainerContent {

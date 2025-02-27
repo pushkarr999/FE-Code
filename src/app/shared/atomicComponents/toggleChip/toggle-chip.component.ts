@@ -65,7 +65,7 @@ export class ToggleChipComponent implements ControlValueAccessor {
   }
 
   toggleChip(element: FieldInterface) {
-    if (!this.magicModeEnabled && element.canEdit) {
+    if (!this.magicModeEnabled && element.edit && element.edit.isEditable) {
       if (this.element && this.element.fType == 0) {
         this.element.fValue = !this.element.fValue;
         this.valueChange.emit({

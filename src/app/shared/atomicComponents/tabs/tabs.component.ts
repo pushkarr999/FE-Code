@@ -198,7 +198,7 @@ export class TabsComponent implements AfterViewInit {
     //checks if ui-builder has a tab and sets the rows of the height properly
     //we can check by gridKey as tabs are only allowed on the top level of viewMaps
     //screen size might come here later
-    if(this.element.childs[this.activeTabKey]){
+    if (this.element.childs[this.activeTabKey]) {
       let containerKey = Object.keys(
         this.element.childs[this.activeTabKey]['1240'].childs,
       );
@@ -218,6 +218,7 @@ export class TabsComponent implements AfterViewInit {
     this.addIcon = {
       key: 'addIcon' + this.element.key,
       fValue: 'addIcon',
+      edit: { isEditable: true },
       theme: {
         scale: '0.7',
       },
@@ -1058,8 +1059,8 @@ export class TabsComponent implements AfterViewInit {
 
   changeTabPolicy() {
     //we sort so that keys are in the order in which tabs appear
-    if(this.element.childs == undefined){
-      this.element.childs = []
+    if (this.element.childs == undefined) {
+      this.element.childs = [];
     }
     let objectKeys = Object.keys(this.element?.childs).sort((a, b) => {
       const valueA = this.element?.childs[a][1240].layout.x;
@@ -1261,7 +1262,7 @@ export class TabsComponent implements AfterViewInit {
                 rows: 1,
                 cols: 1,
               },
-              isVisible:true,
+              isVisible: true,
               theme: this.lastTabValue['1240'].theme,
               valRepresentation: 15,
             },
@@ -1279,7 +1280,7 @@ export class TabsComponent implements AfterViewInit {
                 rows: 200,
                 cols: 60,
               },
-              isVisible:true,
+              isVisible: true,
               valRepresentation: 26,
             },
           },

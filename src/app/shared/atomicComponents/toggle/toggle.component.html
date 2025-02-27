@@ -22,7 +22,7 @@
       [ngStyle]="{ cursor: magicModeEnabled ? 'pointer' : '' }"
       class="toggleLabel"
       for="element.name"
-      [ngClass]="{ 'disabled-label': !element.canEdit }"
+      [ngClass]="{ 'disabled-label': element.edit && !element.edit.isEditable }"
       for="element.name"
       *ngIf="
         element &&
@@ -101,25 +101,26 @@
       [(ngModel)]="element.fValue"
       (ngModelChange)="valueChanged($event)"
       [disabled]="
-        !element.canEdit ||
-        !element.edit?.isEditable ||
+        (element.edit && !element.edit?.isEditable) ||
         (magicModeEnabled && !inMagicModal)
       "
       [ngClass]="{
-        disabledToggle: !element.canEdit || !element.edit?.isEditable,
+        disabledToggle: element.edit && !element.edit?.isEditable,
       }"
     />
     <span
       class="slider"
       (click)="stopPropogation($event)"
       [ngClass]="{
-        disabledToggle: !element.canEdit,
+        disabledToggle: element.edit && !element.edit.isEditable,
         checked: element.fValue,
         unchecked: !element.fValue,
       }"
       [ngStyle]="{
         cursor:
-          element.canEdit && (!magicModeEnabled || inMagicModal)
+          element.edit &&
+          element.edit.isEditable &&
+          (!magicModeEnabled || inMagicModal)
             ? 'pointer'
             : 'not-allowed',
       }"

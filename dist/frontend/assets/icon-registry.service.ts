@@ -13,6 +13,24 @@ export class IconRegistryService {
   ) {}
   registerIconsFromSVG() {
     this.iconRegistry.addSvgIcon(
+      'select-outlined',
+      this.sanitizer.bypassSecurityTrustResourceUrl(
+        '../assets/images/select-outlined.svg', //svg resource
+      ),
+    );
+    this.iconRegistry.addSvgIcon(
+      'solidColor',
+      this.sanitizer.bypassSecurityTrustResourceUrl(
+        '../assets/images/solidColor.svg', //svg resource
+      ),
+    );
+    this.iconRegistry.addSvgIcon(
+      'gradient',
+      this.sanitizer.bypassSecurityTrustResourceUrl(
+        '../assets/images/gradient.svg', //svg resource
+      ),
+    );
+    this.iconRegistry.addSvgIcon(
       'export',
       this.sanitizer.bypassSecurityTrustResourceUrl(
         '../assets/images/export.svg', //svg resource

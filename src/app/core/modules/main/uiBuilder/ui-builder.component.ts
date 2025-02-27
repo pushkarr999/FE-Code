@@ -3151,7 +3151,7 @@ export class UiBuilderComponent {
     let fieldViews: FieldInterface = {
       valRepresentation: this.gridKey == 'navBarBody' ? 3 : 31,
       name: item['1240'].name,
-      canEdit: item['1240'].canEdit,
+      // canEdit: item['1240'].canEdit,
       '1240': {
         fIcon: this.gridKey == 'navBarBody' ? 'devices' : '',
         visibility: VISIBILITY_ENUM['LABEL_WITH_COLON_AND_VALUE'],
@@ -3617,7 +3617,8 @@ export class UiBuilderComponent {
         if (!!telement.childs) {
           const childKey = Object.keys(telement.childs);
           if (childKey.length == 1) {
-            let containerRow = telement.childs[childKey[0]][1240].layout.rows + 5;
+            let containerRow =
+              telement.childs[childKey[0]][1240].layout.rows + 5;
 
             if (containerRow < 6) {
               containerRow = 10;
@@ -3638,7 +3639,8 @@ export class UiBuilderComponent {
         if (!!telement.childs) {
           const childKey = Object.keys(telement.childs);
           if (childKey.length == 1) {
-            let containerRow = telement.childs[childKey[0]][1240]?.layout?.rows + 5;
+            let containerRow =
+              telement.childs[childKey[0]][1240]?.layout?.rows + 5;
 
             if (containerRow < 6) {
               containerRow = 10;

@@ -87,7 +87,7 @@ export class MainComponent {
     name: 'Viewmap Mode',
     valRepresentation: 19,
     visibility: 2,
-    canEdit: true,
+    edit: { isEditable: true },
   };
 
   ngOnDestroy() {
@@ -478,7 +478,7 @@ export class MainComponent {
           },
         },
         visibility: 1,
-        canEdit: false,
+        edit: { isEditable: false },
         key: 'devices',
         _id: '00000303',
         fieldviews_id: '00001303',
@@ -592,7 +592,6 @@ export class MainComponent {
       dependent: [],
       parentId: [],
       visibility: 1,
-      canEdit: false,
       isVisible: true,
     },
   };
@@ -633,7 +632,7 @@ export class MainComponent {
           },
         },
         visibility: 1,
-        canEdit: false,
+        edit: { isEditable: false },
         key: 'devices',
         _id: '00000303',
         fieldviews_id: '00001303',
@@ -747,7 +746,6 @@ export class MainComponent {
       dependent: [],
       parentId: [],
       visibility: 1,
-      canEdit: false,
       isVisible: true,
     },
   };
