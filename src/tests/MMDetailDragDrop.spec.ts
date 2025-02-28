@@ -2,7 +2,7 @@ import { test, expect, type Page, Locator } from '@playwright/test';
 import exp from 'constants';
 
 test.use({
-    headless: true,  // This ensures the browser opens with the test
+    headless: false,  // This ensures the browser opens with the test
 });
 
 // const testURL = 'http://localhost:4200/#/login'
