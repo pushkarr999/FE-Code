@@ -595,6 +595,9 @@ export class PopupComponent implements OnInit, AfterViewInit {
 
       let newCode = this.bodyPolicy['00000123'].fValue;
       let id = this.commonService.getResourceID();
+      if(this.elementData.apiData.key.includes('magicModal')){
+        id = this.commonService.getMagicModalData().resourceId
+      }
       // if (
       //   this.elementData.valRepresentation ===
       //   REV_VAL_REPRESENTATION['CSS_EDITOR']
@@ -660,7 +663,7 @@ export class PopupComponent implements OnInit, AfterViewInit {
 
           fieldData = [
             {
-              [this.elementData.apiData.key]: value,
+              [this.elementData.apiData.key.includes("magicModal") ? this.elementData.apiData.key.replace('magicModal','') : this.elementData.apiData.key]: value,
               _id: id,
             },
           ];
