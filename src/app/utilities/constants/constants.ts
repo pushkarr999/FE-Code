@@ -112,6 +112,7 @@ export const VAL_REPRESENTATION: EnumInterface = {
   57: 'LIVE_STREAM',
   58: 'READABLE_DATE_TIME',
   59: 'READABLE_DATE_TIME_DROPDOWN',
+  60: 'OBJECT_TO_TEXT',
 };
 export const VALREP_FOR_TYPE: any = {
   0: 19,
@@ -1863,6 +1864,16 @@ export const ALL_VALREPS_FOR_MAGIC_ACCORDION: any[] = [
     canEdit: true,
     visibleTypes: [1, 2, 3],
     visibleParentGrids: [1, 4, 2],
+  },
+
+  {
+    key: 2,
+    label: 'Button',
+    valRepresentation: 2,
+
+    canEdit: true,
+    visibleTypes: [1, 2, 3],
+    visibleParentGrids: [1],
   },
   {
     key: 6,

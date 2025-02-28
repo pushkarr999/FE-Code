@@ -703,10 +703,9 @@ export class PopupComponent implements OnInit, AfterViewInit {
           typeof this.inputValue,
         );
         if (
-          ((this.inputValue == undefined ||
+          (this.inputValue == undefined ||
             Object.entries(this.inputValue).length == 0) &&
-            newCode == undefined) ||
-          newCode == ''
+          (newCode == undefined || newCode == '')
         ) {
           console.log(
             'NEW CODE AND OLD CODE',
@@ -734,7 +733,7 @@ export class PopupComponent implements OnInit, AfterViewInit {
               Object.keys(this.inputValue).length > 0)) &&
           typeof newCode === 'string' // Not an empty object
         ) {
-          if (newCode === undefined || newCode === null || newCode === '') {
+          if (newCode === undefined || newCode === null) {
             this.dialogRef.close();
           } else if (typeof newCode === 'string') {
             let isDifferent = false;
@@ -813,6 +812,29 @@ export class PopupComponent implements OnInit, AfterViewInit {
               this.commonService.setCodeUpdate(newCode);
             }
           }
+        } else if (
+          ((typeof this.inputValue === 'string' &&
+            this.inputValue.trim() == '') || // Not an empty string
+            (typeof this.inputValue === 'object' &&
+              this.inputValue == null &&
+              Object.keys(this.inputValue).length == 0)) &&
+          (newCode != undefined || newCode != '')
+        ) {
+          this.backendService.updateAPI(data).subscribe((result: any) => {
+            this.snackBar.openFromComponent(
+              ToasterComponent,
+              showAPIStatus(result.data, result.message, 'Update'),
+            );
+            this.dialogRef.close();
+            console.log('For css editor', newCode, typeof newCode);
+            this.commonService.setCodeUpdate(newCode);
+          }),
+            (error: any) => {
+              this.snackBar.openFromComponent(
+                ToasterComponent,
+                showAPIStatus([], error.error.message, 'Update'),
+              );
+            };
         } else if (typeof newCode === 'object') {
           let isDifferent = false;
           console.log(
@@ -902,6 +924,88 @@ export class PopupComponent implements OnInit, AfterViewInit {
           }
         } else if (newCode === undefined) {
           this.dialogRef.close();
+        } else if (
+          (this.inputValue != undefined ||
+            Object.entries(this.inputValue).length != 0) &&
+          (newCode == undefined || newCode == '')
+        ) {
+          if (typeof newCode === 'string') {
+            let isDifferent = false;
+
+            try {
+              // Attempt to parse inputValue and newCode if they are valid JSON
+              const parsedInputValue = JSON.parse(
+                JSON.stringify(this.inputValue),
+              );
+              const parsedNewCode = JSON.parse(newCode);
+              console.log(
+                'NEW CODE AND OLD CODE',
+                typeof newCode,
+                newCode,
+                typeof this.inputValue,
+                this.inputValue,
+                isDifferent,
+              );
+
+              // Compare the parsed objects
+              isDifferent =
+                JSON.stringify(parsedInputValue) !==
+                JSON.stringify(parsedNewCode);
+            } catch (e) {
+              // Fallback to string/object comparison if parsing fails (e.g., functions present)
+              if (
+                typeof newCode === 'string' &&
+                typeof this.inputValue === 'string'
+              ) {
+                isDifferent = newCode !== this.inputValue;
+              } else if (
+                typeof newCode === 'object' &&
+                typeof this.inputValue === 'object'
+              ) {
+                isDifferent =
+                  JSON.stringify(newCode) !== JSON.stringify(this.inputValue);
+              } else if (
+                typeof newCode === 'string' &&
+                typeof this.inputValue === 'object'
+              ) {
+                isDifferent = newCode !== JSON.stringify(this.inputValue);
+              } else if (
+                typeof newCode == 'object' &&
+                typeof this.inputValue == 'string'
+              ) {
+                isDifferent = JSON.stringify(newCode) !== this.inputValue;
+              }
+            }
+
+            if (isDifferent) {
+              this.backendService.updateAPI(data).subscribe(
+                (result: any) => {
+                  this.snackBar.openFromComponent(
+                    ToasterComponent,
+                    showAPIStatus(result.data, result.message, 'Update'),
+                  );
+                  this.dialogRef.close();
+                  this.commonService.setCodeUpdate(newCode);
+
+                  this.socketService.emitData(
+                    (fieldData = {
+                      [this.elementData.apiData.key]: newCode,
+                      _id: id,
+                    }),
+                  );
+                },
+                (error: any) => {
+                  this.snackBar.openFromComponent(
+                    ToasterComponent,
+                    showAPIStatus([], error.error.message, 'Update'),
+                  );
+                },
+              );
+            } else {
+              this.dialogRef.close();
+              this.commonService.setCodeUpdate(newCode);
+            }
+          }
         }
       } else {
         console.log('In Else of popup');

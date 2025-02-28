@@ -54,162 +54,7 @@ export class MagicAccordionsComponent implements OnInit, OnChanges {
 
   //array of all possible valreps
 
-  allValReps: any[] = [
-    {
-      key: 0,
-      label: 'Text',
-      valRepresentation: 0,
-      edit: { isEditable: true },
-      visibleTypes: [1, 2, 3, 7, 9],
-    },
-    {
-      key: 6,
-      label: 'Check Box ',
-      valRepresentation: 6,
-      edit: { isEditable: true },
-      visibleTypes: [0],
-    },
-    {
-      key: 8,
-      label: 'Chip',
-      valRepresentation: 8,
-      edit: { isEditable: true },
-      visibleTypes: [1, 2, 3, 9],
-    },
-    {
-      key: 9,
-      label: 'Switchable Chip',
-      valRepresentation: 9,
-      edit: { isEditable: true },
-      visibleTypes: [0],
-    },
-    {
-      key: 11,
-      label: 'Text Box',
-      valRepresentation: 11,
-      edit: { isEditable: true },
-      visibleTypes: [1, 2, 3, 9],
-    },
-    {
-      key: 58,
-      label: 'Text(Date Time)',
-      valRepresentation: 58,
-      edit: { isEditable: true },
-      visibleTypes: [5, 17, 18],
-    },
-    {
-      key: 12,
-      label: 'Text Area',
-      valRepresentation: 12,
-      edit: { isEditable: true },
-      visibleTypes: [1, 2, 3, 9],
-    },
-    {
-      key: 13,
-      label: 'Radio Button',
-      valRepresentation: 13,
-      edit: { isEditable: true },
-      visibleTypes: [0, 4],
-    },
-    {
-      key: 16,
-      label: 'Date Picker',
-      valRepresentation: 16,
-      edit: { isEditable: true },
-      visibleTypes: [17],
-    },
-    {
-      key: 17,
-      label: 'Time Picker',
-      valRepresentation: 17,
-      edit: { isEditable: true },
-      visibleTypes: [18],
-    },
-    {
-      key: 18,
-      label: 'Date and Time Picker',
-      valRepresentation: 18,
-      edit: { isEditable: true },
-      visibleTypes: [5],
-    },
-    {
-      key: 19,
-      label: 'Toggle Button',
-      valRepresentation: 19,
-      edit: { isEditable: true },
-      visibleTypes: [0],
-    },
-    {
-      key: 20,
-      label: 'Dropdown',
-      valRepresentation: 20,
-      edit: { isEditable: true },
-      visibleTypes: [0, 4, 7],
-    },
-    {
-      key: 28,
-      label: 'Code Editor',
-      valRepresentation: 28,
-      edit: { isEditable: true },
-      visibleTypes: [3, 9],
-    },
-    {
-      key: 47,
-      label: 'Expression Builder',
-      valRepresentation: 47,
-      edit: { isEditable: true },
-      visibleTypes: [3, 9],
-    },
-    {
-      key: 48,
-      label: 'Style Editor',
-      valRepresentation: 48,
-      edit: { isEditable: true },
-      visibleTypes: [3, 9],
-    },
-    {
-      key: 49,
-      label: 'JSON Editor',
-      valRepresentation: 49,
-      edit: { isEditable: true },
-      visibleTypes: [3, 9],
-    },
-    {
-      key: 29,
-      label: 'Password Text Box',
-      valRepresentation: 29,
-      edit: { isEditable: true },
-      visibleTypes: [1, 2, 3],
-    },
-    {
-      key: 30,
-      label: 'Text Box with Copy',
-      valRepresentation: 30,
-      edit: { isEditable: true },
-      visibleTypes: [1, 2, 3],
-    },
-    {
-      key: 38,
-      label: 'Check Box',
-      valRepresentation: 38,
-      edit: { isEditable: true },
-      visibleTypes: [8, 16],
-    },
-    {
-      key: 39,
-      label: 'Dropdown',
-      valRepresentation: 39,
-      edit: { isEditable: true },
-      visibleTypes: [8, 16],
-    },
-    {
-      key: 46,
-      label: 'Related Text',
-      valRepresentation: 46,
-      edit: { isEditable: true },
-      visibleTypes: [6, 7, 8, 16],
-    },
-  ];
+  allValReps: any[] = [];
 
   //magic dropdown Element for Edit Visualization type
   editVisualizationDropdown: any = {
@@ -282,7 +127,6 @@ export class MagicAccordionsComponent implements OnInit, OnChanges {
         valRepresentation: 11,
         edit: { isEditable: true },
       },
-
       {
         key: 0,
         label: 'Text',
@@ -305,77 +149,6 @@ export class MagicAccordionsComponent implements OnInit, OnChanges {
         key: 28,
         label: 'Code Editor',
         valRepresentation: 28,
-        edit: { isEditable: true },
-      },
-      {
-        key: 29,
-        label: 'Password Text Box ',
-        valRepresentation: 29,
-        edit: { isEditable: true },
-      },
-      {
-        key: 30,
-        label: 'Text Box with Copy',
-        valRepresentation: 30,
-        edit: { isEditable: true },
-      },
-    ],
-    edit: { isEditable: true },
-    disabled: false,
-  };
-
-  stringDropdown1240: any = {
-    name: 'Visualization types',
-    placeHolder: 'Visualization',
-    key: '1240.valRepresentation',
-    valueOptions: [
-      {
-        key: 11,
-        label: 'Text Box',
-        valRepresentation: 11,
-        edit: { isEditable: true },
-      },
-
-      {
-        key: 0,
-        label: 'Text',
-        valRepresentation: 0,
-        edit: { isEditable: true },
-      },
-      {
-        key: 8,
-        label: 'Chip',
-        valRepresentation: 8,
-        edit: { isEditable: true },
-      },
-      {
-        key: 12,
-        label: 'Text Area',
-        valRepresentation: 12,
-        edit: { isEditable: true },
-      },
-      {
-        key: 28,
-        label: 'Code Editor',
-        valRepresentation: 28,
-        edit: { isEditable: true },
-      },
-      {
-        key: 47,
-        label: 'Expression Builder',
-        valRepresentation: 47,
-        edit: { isEditable: true },
-      },
-      {
-        key: 48,
-        label: 'Style Editor',
-        valRepresentation: 48,
-        edit: { isEditable: true },
-      },
-      {
-        key: 49,
-        label: 'JSON Editor',
-        valRepresentation: 49,
         edit: { isEditable: true },
       },
       {
@@ -573,28 +346,6 @@ export class MagicAccordionsComponent implements OnInit, OnChanges {
     disabled: false,
   };
 
-  multiSelectionDropdown1240: any = {
-    name: 'Visualization types',
-    placeHolder: 'Visualization',
-    key: '1240.valRepresentation',
-    valueOptions: [
-      {
-        key: 39,
-        label: 'Dropdown',
-        valRepresentation: 39,
-        edit: { isEditable: true },
-      },
-      {
-        key: 38,
-        label: 'Check Box',
-        valRepresentation: 38,
-        edit: { isEditable: true },
-      },
-    ],
-    edit: { isEditable: true },
-    disabled: false,
-  };
-
   multiSelectionDropdown900: any = {
     name: 'Visualization types',
     key: '900.valRepresentation',
@@ -662,28 +413,6 @@ export class MagicAccordionsComponent implements OnInit, OnChanges {
   selectionDropdown1440: any = {
     name: 'Visualization types',
     key: '1440.valRepresentation',
-    valueOptions: [
-      {
-        key: 20,
-        label: 'Dropdown',
-        valRepresentation: 20,
-        edit: { isEditable: true },
-      },
-      {
-        key: 13,
-        label: 'Radio Button',
-        valRepresentation: 13,
-        edit: { isEditable: true },
-      },
-    ],
-    edit: { isEditable: true },
-    disabled: false,
-  };
-
-  selectionDropdown1240: any = {
-    name: 'Visualization types',
-    placeHolder: 'Visualization',
-    key: '1240.valRepresentation',
     valueOptions: [
       {
         key: 20,
@@ -805,53 +534,6 @@ export class MagicAccordionsComponent implements OnInit, OnChanges {
         key: 30,
         label: 'Text Box with Copy',
         valRepresentation: 30,
-        edit: { isEditable: true },
-      },
-    ],
-    edit: { isEditable: true },
-    disabled: false,
-  };
-
-  intFloatDropdown1240: any = {
-    name: 'Visualization types',
-    placeHolder: 'Visualization',
-    key: '1240.valRepresentation',
-    valueOptions: [
-      {
-        key: 11,
-        label: 'Text Box',
-        valRepresentation: 11,
-        edit: { isEditable: true },
-      },
-
-      {
-        key: 0,
-        label: 'Text',
-        valRepresentation: 0,
-        edit: { isEditable: true },
-      },
-      {
-        key: 8,
-        label: 'Chip',
-        valRepresentation: 8,
-        edit: { isEditable: true },
-      },
-      {
-        key: 12,
-        label: 'Text Area',
-        valRepresentation: 12,
-        edit: { isEditable: true },
-      },
-      {
-        key: 29,
-        label: 'Password Text Box ',
-        valRepresentation: 29,
-        edit: { isEditable: true },
-      },
-      {
-        key: 18,
-        label: 'Date and Time',
-        valRepresentation: 18,
         edit: { isEditable: true },
       },
     ],
@@ -1037,46 +719,6 @@ export class MagicAccordionsComponent implements OnInit, OnChanges {
     disabled: false,
   };
 
-  booleanDropdown1240: any = {
-    name: 'Visualization types',
-    placeHolder: 'Visualization',
-    key: '1240.valRepresentation',
-    valueOptions: [
-      {
-        key: 6,
-        label: 'Check Box',
-        valRepresentation: 6,
-        edit: { isEditable: true },
-      },
-      {
-        key: 19,
-        label: 'Toggle Button',
-        valRepresentation: 19,
-        edit: { isEditable: true },
-      },
-      {
-        key: 13,
-        label: 'Radio Button',
-        valRepresentation: 13,
-        edit: { isEditable: true },
-      },
-      {
-        key: 20,
-        label: 'Dropdown',
-        valRepresentation: 20,
-        edit: { isEditable: true },
-      },
-      {
-        key: 9,
-        label: 'Switchable Chip',
-        valRepresentation: 9,
-        edit: { isEditable: true },
-      },
-    ],
-    edit: { isEditable: true },
-    disabled: false,
-  };
-
   booleanDropdown900: any = {
     name: 'Visualization types',
     key: '900.valRepresentation',
@@ -1216,27 +858,6 @@ export class MagicAccordionsComponent implements OnInit, OnChanges {
     disabled: false,
   };
 
-  dateTimeDropdown1240: any = {
-    name: 'Visualization types',
-    placeHolder: 'Visualization',
-    key: '1240.valRepresentation',
-    valueOptions: [
-      {
-        key: 18,
-        label: 'Date and Time Picker',
-        valRepresentation: 18,
-        edit: { isEditable: true },
-      },
-      {
-        key: 58,
-        label: 'Text (Date Time)',
-        edit: { isEditable: true },
-      },
-    ],
-    edit: { isEditable: true },
-    disabled: false,
-  };
-
   dateTimeDropdown900: any = {
     name: 'Visualization types',
     key: '900.valRepresentation',
@@ -1317,22 +938,6 @@ export class MagicAccordionsComponent implements OnInit, OnChanges {
     disabled: false,
   };
 
-  oneToManyDropdown1240: any = {
-    name: 'Visualization types',
-    placeHolder: 'Visualization',
-    key: '1240.valRepresentation',
-    valueOptions: [
-      {
-        key: 49,
-        label: 'JSON Viewer',
-        valRepresentation: 49,
-        edit: { isEditable: true },
-      },
-    ],
-    edit: { isEditable: true },
-    disabled: false,
-  };
-
   oneToManyDropdown900: any = {
     name: 'Visualization types',
     key: '900.valRepresentation',
@@ -1381,22 +986,6 @@ export class MagicAccordionsComponent implements OnInit, OnChanges {
   manyToManyDropdown1440: any = {
     name: 'Visualization types',
     key: '1440.valRepresentation',
-    valueOptions: [
-      {
-        key: 39,
-        label: 'Dropdown',
-        valRepresentation: 39,
-        edit: { isEditable: true },
-      },
-    ],
-    edit: { isEditable: true },
-    disabled: false,
-  };
-
-  manyToManyDropdown1240: any = {
-    name: 'Visualization types',
-    placeHolder: 'Visualization',
-    key: '1240.valRepresentation',
     valueOptions: [
       {
         key: 39,
@@ -1470,22 +1059,6 @@ export class MagicAccordionsComponent implements OnInit, OnChanges {
     disabled: false,
   };
 
-  manyToOneDropdown1240: any = {
-    name: 'Visualization types',
-    placeHolder: 'Visualization',
-    key: '1240.valRepresentation',
-    valueOptions: [
-      {
-        key: 20,
-        label: 'Dropdown',
-        valRepresentation: 20,
-        edit: { isEditable: true },
-      },
-    ],
-    edit: { isEditable: true },
-    disabled: false,
-  };
-
   manyToOneDropdown900: any = {
     name: 'Visualization types',
     key: '900.valRepresentation',
@@ -1535,51 +1108,6 @@ export class MagicAccordionsComponent implements OnInit, OnChanges {
   relatedDropdown1440: any = {
     name: 'Visualization types',
     key: '1440.valRepresentation',
-    valueOptions: [
-      {
-        key: 0,
-        label: 'Text',
-        edit: { isEditable: true },
-      },
-      {
-        key: 11,
-        label: 'Textbox',
-        edit: { isEditable: true },
-      },
-      {
-        key: 12,
-        label: 'Textarea',
-        edit: { isEditable: true },
-      },
-      {
-        key: 18,
-        label: 'Date and Time Picker',
-        edit: { isEditable: true },
-      },
-      {
-        key: 19,
-        label: 'Toggle',
-        edit: { isEditable: true },
-      },
-      {
-        key: 20,
-        label: 'Dropdown',
-        edit: { isEditable: true },
-      },
-      {
-        key: 39,
-        label: 'Multiselect Dropdown',
-        edit: { isEditable: true },
-      },
-    ],
-    edit: { isEditable: true },
-    disabled: false,
-  };
-
-  relatedDropdown1240: any = {
-    name: 'Visualization types',
-    placeHolder: 'Visualization',
-    key: '1240.valRepresentation',
     valueOptions: [
       {
         key: 0,
@@ -2030,7 +1558,7 @@ export class MagicAccordionsComponent implements OnInit, OnChanges {
           this.element['1240.valRepresentation'];
         this.stringDropdown1440.fValue = this.element['1440.valRepresentation'];
 
-        this.stringDropdown1240.fValue = this.element['1240.valRepresentation'];
+        // this.stringDropdown1240.fValue = this.element['1240.valRepresentation'];
 
         this.stringDropdown900.fValue = this.element['900.valRepresentation'];
 
@@ -2046,8 +1574,8 @@ export class MagicAccordionsComponent implements OnInit, OnChanges {
         this.booleanDropdown1440.fValue =
           this.element['1440.valRepresentation'];
 
-        this.booleanDropdown1240.fValue =
-          this.element['1240.valRepresentation'];
+        // this.booleanDropdown1240.fValue =
+        //   this.element['1240.valRepresentation'];
 
         this.booleanDropdown900.fValue = this.element['900.valRepresentation'];
 
@@ -2060,8 +1588,8 @@ export class MagicAccordionsComponent implements OnInit, OnChanges {
         this.multiSelectionDropdown1440.fValue =
           this.element['1440.valRepresentation'];
 
-        this.multiSelectionDropdown1240.fValue =
-          this.element['1240.valRepresentation'];
+        // this.multiSelectionDropdown1240.fValue =
+        //   this.element['1240.valRepresentation'];
 
         this.multiSelectionDropdown900.fValue =
           this.element['900.valRepresentation'];
@@ -2077,8 +1605,8 @@ export class MagicAccordionsComponent implements OnInit, OnChanges {
         this.selectionDropdown1440.fValue =
           this.element['1440.valRepresentation'];
 
-        this.selectionDropdown1240.fValue =
-          this.element['1240.valRepresentation'];
+        // this.selectionDropdown1240.fValue =
+        //   this.element['1240.valRepresentation'];
 
         this.selectionDropdown900.fValue =
           this.element['900.valRepresentation'];
@@ -2098,8 +1626,8 @@ export class MagicAccordionsComponent implements OnInit, OnChanges {
         this.intFloatDropdown1440.fValue =
           this.element['1440.valRepresentation'];
 
-        this.intFloatDropdown1240.fValue =
-          this.element['1240.valRepresentation'];
+        // this.intFloatDropdown1240.fValue =
+        //   this.element['1240.valRepresentation'];
 
         this.intFloatDropdown900.fValue = this.element['900.valRepresentation'];
 
@@ -2115,8 +1643,8 @@ export class MagicAccordionsComponent implements OnInit, OnChanges {
         this.dateTimeDropdown1440.fValue =
           this.element['1440.valRepresentation'];
 
-        this.dateTimeDropdown1240.fValue =
-          this.element['1240.valRepresentation'];
+        // this.dateTimeDropdown1240.fValue =
+        //   this.element['1240.valRepresentation'];
 
         this.dateTimeDropdown900.fValue = this.element['900.valRepresentation'];
 
@@ -2134,8 +1662,8 @@ export class MagicAccordionsComponent implements OnInit, OnChanges {
         this.manyToOneDropdown1440.fValue =
           this.element['1440.valRepresentation'];
 
-        this.manyToOneDropdown1240.fValue =
-          this.element['1240.valRepresentation'];
+        // this.manyToOneDropdown1240.fValue =
+        //   this.element['1240.valRepresentation'];
 
         this.manyToOneDropdown900.fValue =
           this.element['900.valRepresentation'];
@@ -2156,8 +1684,8 @@ export class MagicAccordionsComponent implements OnInit, OnChanges {
         this.manyToManyDropdown1440.fValue =
           this.element['1440.valRepresentation'];
 
-        this.manyToManyDropdown1240.fValue =
-          this.element['1240.valRepresentation'];
+        // this.manyToManyDropdown1240.fValue =
+        //   this.element['1240.valRepresentation'];
 
         this.manyToManyDropdown900.fValue =
           this.element['900.valRepresentation'];
@@ -2178,8 +1706,8 @@ export class MagicAccordionsComponent implements OnInit, OnChanges {
         this.oneToManyDropdown1440.fValue =
           this.element['1440.valRepresentation'];
 
-        this.oneToManyDropdown1240.fValue =
-          this.element['1240.valRepresentation'];
+        // this.oneToManyDropdown1240.fValue =
+        //   this.element['1240.valRepresentation'];
 
         this.oneToManyDropdown900.fValue =
           this.element['900.valRepresentation'];
@@ -2195,8 +1723,8 @@ export class MagicAccordionsComponent implements OnInit, OnChanges {
         this.relatedDropdown1440.fValue =
           this.element['1440.valRepresentation'];
 
-        this.relatedDropdown1240.fValue =
-          this.element['1240.valRepresentation'];
+        // this.relatedDropdown1240.fValue =
+        //   this.element['1240.valRepresentation'];
 
         this.relatedDropdown900.fValue = this.element['900.valRepresentation'];
 
@@ -2315,24 +1843,24 @@ export class MagicAccordionsComponent implements OnInit, OnChanges {
       this.defaultViewDropdown600.valueOptions = defaultViewOption;
       this.defaultViewDropdown500.valueOptions = defaultViewOption;
       //why are we converting to string
-      (this.stringDropdown1240.fValue =
-        this.element['1240.valRepresentation'] + ''),
-        (this.booleanDropdown1240.fValue =
-          this.element['1240.valRepresentation'] + ''),
-        (this.selectionDropdown1240.fValue =
-          this.element['1240.valRepresentation'] + ''),
-        (this.intFloatDropdown1240.fValue =
-          this.element['1240.valRepresentation'] + ''),
-        (this.dateTimeDropdown1240.fValue =
-          this.element['1240.valRepresentation'] + ''),
-        (this.manyToOneDropdown1240.fValue =
-          this.element['1240.valRepresentation']),
-        (this.manyToManyDropdown1240.fValue =
-          this.element['1240.valRepresentation'] + ''),
-        (this.oneToManyDropdown1240.fValue =
-          this.element['1240.valRepresentation']),
-        (this.relatedDropdown1240.fValue =
-          this.element['1240.valRepresentation'] + '');
+      // (this.stringDropdown1240.fValue =
+      //   this.element['1240.valRepresentation'] + ''),
+      //   (this.booleanDropdown1240.fValue =
+      //     this.element['1240.valRepresentation'] + ''),
+      //   (this.selectionDropdown1240.fValue =
+      //     this.element['1240.valRepresentation'] + ''),
+      //   (this.intFloatDropdown1240.fValue =
+      //     this.element['1240.valRepresentation'] + ''),
+      //   (this.dateTimeDropdown1240.fValue =
+      //     this.element['1240.valRepresentation'] + ''),
+      //   (this.manyToOneDropdown1240.fValue =
+      //     this.element['1240.valRepresentation']),
+      //   (this.manyToManyDropdown1240.fValue =
+      //     this.element['1240.valRepresentation'] + ''),
+      //   (this.oneToManyDropdown1240.fValue =
+      //     this.element['1240.valRepresentation']),
+      //   (this.relatedDropdown1240.fValue =
+      //     this.element['1240.valRepresentation'] + '');
     }
     this.filteredList = structuredClone(this.existingFieldList);
   }

@@ -1475,6 +1475,7 @@ export class TableCardComponent {
         oldRows.push(row);
       }
     });
+
     console.log('this.m2mRows ', this.m2mRows, newRows, oldRows);
     if (oldRows.length > 0) {
       // this.oldM2mRows = oldRows;
@@ -1639,6 +1640,9 @@ export class TableCardComponent {
           'dbConfig.primaryKey': '_id',
           fType: 7,
           typeId: [this.resourceId],
+          expr: {
+            user: `${field.data.key + this.resourceId} last ''`,
+          },
           'dbConfig.dbType': 0,
           // 'ParentId': 'abcd',
           'edit.isEditable': false,
