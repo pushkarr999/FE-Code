@@ -96,7 +96,7 @@ export class AddWidgetModalComponent {
     fIcon: 'modalcross',
     name: '',
     visibility: 1,
-    edit: { isEditable: false },
+    edit: { isEditable: true },
     stroke: false,
     white: true,
     elementType: 11,

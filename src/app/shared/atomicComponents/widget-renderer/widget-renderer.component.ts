@@ -162,6 +162,7 @@ export class WidgetRendererComponent implements AfterViewInit, OnDestroy {
   // }
 
   adjustCardLayout(layout: string, noOfParams: number): any {
+    // console.log('$adjustCardLayout ', layout);
     if (layout != undefined) {
       let layoutArray = this.parseInputString(layout);
 

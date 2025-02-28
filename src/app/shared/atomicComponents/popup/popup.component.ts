@@ -89,7 +89,7 @@ export class PopupComponent implements OnInit, AfterViewInit {
       },
     },
     visibility: 1,
-    edit: { isEditable: true },
+    edit: { isEditable: false },
     key: 'devices',
     _id: '00000303',
     fieldviews_id: '00001303',

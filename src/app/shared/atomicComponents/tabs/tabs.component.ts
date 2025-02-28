@@ -885,6 +885,14 @@ export class TabsComponent implements AfterViewInit {
         this.noOfTabs += 1;
       }
       this.checkPagination();
+      const activeTabElement = document.getElementsByClassName('activeTabUC');
+      if (activeTabElement && activeTabElement.length != 0) {
+        const tabId = activeTabElement[0].getAttribute('id');
+        const id = tabId?.slice(0, tabId.indexOf('tab'));
+        if (id) {
+          this.changeTab({ key: id }, this.activeTabIndex);
+        }
+      }
 
       const selectedElement = this.commonService.getSelectedElementKey();
 
@@ -907,7 +915,7 @@ export class TabsComponent implements AfterViewInit {
 
         this.commonService.setSelectedElementKey(selectedElement);
       }
-    }, 20);
+    }, 200);
   }
 
   checkPagination() {
@@ -975,11 +983,19 @@ export class TabsComponent implements AfterViewInit {
   changeTab(tab: any, index: number, cta = true) {
     //Setting timeout so that the close operation is done first
     setTimeout(() => {
-      console.log('Change tab triggereddd', tab, ' index ', index);
       const containerElement = this.scrollableTabHeader.nativeElement;
 
       // Scroll to the right if the tab is beyond the visible range
       if (index > this.visibleTabEnd) {
+        const differences = Math.abs(
+          this.visibleTabEnd - containerElement.scrollLeft,
+        );
+        console.log(
+          'Change tab triggereddd visibleEnd ',
+          (index - this.visibleTabEnd) * this.tabWidth,
+          ' difference ',
+          differences,
+        );
         containerElement.scrollBy({
           left: (index - this.visibleTabEnd) * this.tabWidth,
           behavior: 'smooth',
@@ -991,6 +1007,15 @@ export class TabsComponent implements AfterViewInit {
 
       // Scroll to the left if the tab is before the visible range
       if (index < this.visibleTabStart) {
+        const differences = Math.abs(
+          this.visibleTabStart - containerElement.scrollLeft,
+        );
+        console.log(
+          'Change tab triggereddd visibleStart ',
+          -(this.visibleTabStart - index) * this.tabWidth,
+          ' difference ',
+          differences,
+        );
         containerElement.scrollBy({
           left: -(this.visibleTabStart - index) * this.tabWidth,
           behavior: 'smooth',

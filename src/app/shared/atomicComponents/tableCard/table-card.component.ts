@@ -1799,6 +1799,7 @@ export class TableCardComponent {
     data['type'] = 'addRelation';
     data['isFieldList'] = false;
     data['resourceId'] = this.resourceId;
+    data['element'] = element;
     let keys = Object.keys(this.gridstackPolicy['body']);
     let fValueIds = this.gridstackPolicy['body'][keys[0]].fValue;
 

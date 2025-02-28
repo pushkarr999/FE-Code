@@ -76,7 +76,7 @@ export class AddRecourceModalComponent {
     fIcon: 'modalcross',
     name: '',
     visibility: 1,
-    edit: { isEditable: false },
+    edit: { isEditable: true },
     stroke: false,
     white: true,
     elementType: 11,
@@ -290,9 +290,16 @@ export class AddRecourceModalComponent {
         listPayload.fields.paginator['query'] =
           `orgs_id in ['${userCredentials.orgId}'] and state eq 0`;
       }
-      if (this.data['resourceId']) {
-        //   listPayload.fields.listTable['query'] += ` and typeId in ['${this.data['resourceId']}'] and dbConfig.dbType eq 1`
-        // listPayload.fields.paginator['query'] += ` and typeId in ['${this.data['resourceId']}']  and dbConfig.dbType eq 1`
+      if (
+        this.data.element &&
+        this.data.element.relation &&
+        this.data.element.relation.expr &&
+        this.data.resourceId
+      ) {
+        listPayload.fields.listTable['query'] +=
+          ` and ${this.data.element.relation.expr.replace('$resourceId', `['${this.data.resourceId}']`)}`;
+        listPayload.fields.paginator['query'] +=
+          ` and ${this.data.element.relation.expr.replace('$resourceId', `['${this.data.resourceId}']`)}`;
       }
     } else {
       let idsForQuery: any[] = [];

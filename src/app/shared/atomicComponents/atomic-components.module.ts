@@ -197,7 +197,7 @@ import { ReadableDateTimeComponent } from './readable-date-time/readable-date-ti
   exports: [
     ColorPickerComponent,
     ColorPickerMenuComponent,
-    
+
     UiBuilderComponent,
     DividerComponent,
     ButtonComponent,

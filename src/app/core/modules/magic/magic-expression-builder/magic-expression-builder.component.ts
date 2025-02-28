@@ -115,13 +115,6 @@ export class MagicExpressionBuilderComponent implements OnInit {
     //   color: 'red',
     //   'margin-right': '1rem',
     // },
-    visible: {
-      isVisible: true,
-      condition: {
-        dependentField: [],
-        expr: '',
-      },
-    },
     valRepresentation: 2,
     fIcon: 'primarySave',
     name: 'Save',

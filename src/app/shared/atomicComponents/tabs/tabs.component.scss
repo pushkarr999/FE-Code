@@ -51,7 +51,7 @@
         background-color: var(--tabs-header-click-color);
       }
 
-      .activeTab {
+      .activeTabUC {
         border-top: 4px solid var(--primary-color);
         border-radius: 4.66px;
         color: var(--primary-color);
@@ -259,7 +259,7 @@
       background-color: var(--tabs-header-click-color);
     }
 
-    .activeTab {
+    .activeTabUC {
       border-bottom: 4px solid var(--primary-color);
       border-radius: 4.66px;
       color: var(--primary-color);

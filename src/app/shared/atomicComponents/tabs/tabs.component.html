@@ -12,7 +12,7 @@
         <div
           class="tab"
           [id]="tab.key + 'tab'"
-          [ngClass]="i == activeTabIndex ? 'activeTab' : ''"
+          [ngClass]="i == activeTabIndex ? 'activeTabUC' : ''"
           (click)="changeTab(tab, i)"
           (click)="selectItem(tab.key, $event)"
           *ngIf="
