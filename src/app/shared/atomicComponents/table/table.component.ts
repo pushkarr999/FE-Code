@@ -293,12 +293,9 @@ export class TableComponent implements OnChanges, AfterViewInit {
           .forEach((key: string, index: number) => {
             if (this.columns !== undefined) {
               let column = this.columns[key];
-              if (
-                (column.key === '_id' ||
-                  column.key === 'name' ||
-                  column['1240'].isVisible) &&
-                !this.magicModeEnabled
-              ) {
+              // (column.key === '_id' ||
+              //   column.key === 'name' ||
+              if (column['1240'].isVisible && !this.magicModeEnabled) {
                 this.totalColumnsInTable += column['1240']?.layout.cols || 5;
               } else if (this.magicModeEnabled) {
                 //In magic mode setting width of old column if column width are changed in magic mode
@@ -312,11 +309,9 @@ export class TableComponent implements OnChanges, AfterViewInit {
                   : column['1240'].layout.cols;
               }
               //Maintaining visible column object
-              if (
-                column.key === '_id' ||
-                column.key === 'name' ||
-                column['1240'].isVisible
-              ) {
+              // column.key === '_id' ||
+              // column.key === 'name' ||
+              if (column['1240'].isVisible) {
                 visibleCol[key] = structuredClone(column);
               }
             }
@@ -407,6 +402,9 @@ export class TableComponent implements OnChanges, AfterViewInit {
                   `${visibleCol[visibleC].fieldviews_id}${this.gridKey}${visibleC}`,
                 );
 
+                if (index === 0 && visibleCol[visibleC]['1240'].layout.x != 0) {
+                  visibleCol[visibleC]['1240'].layout.x = 0;
+                }
                 if (
                   visibleCol[visibleColKeys[index - 1]] &&
                   visibleCol[visibleColKeys[index - 1]]['1240'].layout.x !=

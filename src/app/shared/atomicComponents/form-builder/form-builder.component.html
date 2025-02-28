@@ -225,6 +225,20 @@
               [formControlName]="item.key"
               [inMagicModal]="inMagicModal"
             ></app-color-picker>
+            <app-object-to-text
+              *ngIf="
+                item['1240'].key &&
+                item['1240'].valRepresentation &&
+                ((magicModeEnabled && !item['1240'].isVisible) ||
+                  item['1240'].isVisible) &&
+                VAL_REPRESENTATION[item['1240'].valRepresentation] ==
+                  'OBJECT_TO_TEXT'
+              "
+              [element]="item"
+              [magicModeEnabled]="magicModeEnabled"
+              [formControlName]="item.key"
+              [inMagicModal]="inMagicModal"
+            ></app-object-to-text>
             <!-- [element]="item"
             [magicModeEnabled]="magicModeEnabled"
             [formControlName]="item.key" -->
@@ -500,6 +514,7 @@
               [formControlName]="item.key"
               (submitEmitter)="onSubmit(item)"
               [inMagicModal]="inMagicModal"
+              [insideForm]="true"
               *ngIf="
                 item.key &&
                 item['1240'].valRepresentation &&

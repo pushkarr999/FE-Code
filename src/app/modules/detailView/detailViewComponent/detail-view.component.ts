@@ -1547,6 +1547,9 @@ export class DetailViewComponent implements OnInit, OnDestroy {
           case 'exportDetail':
             this.exportData(element);
             break;
+          case 'sendCommand':
+            this.sendCommand(element);
+            break;
         }
       }
     }
@@ -1583,7 +1586,48 @@ export class DetailViewComponent implements OnInit, OnDestroy {
         }
       });
   }
-
+  sendCommand(element: FieldInterface) {
+    // return
+    const value: any = { _id: this.resourceId };
+    value[element.key + ''] = 1;
+    if (element.fType == REV_TYPE_ENUM['STRING']) {
+      value[element.key + ''] = '1';
+    }
+    const userCredentials = this.commonService.getUserCredentials();
+    let updateData: any = {
+      orgs_id: userCredentials.orgId,
+      users_id: userCredentials.userId,
+      roles_id: userCredentials.roleId,
+      data: [value],
+      collection: this.collection,
+      typeId: this.viewMapType,
+      viewMapId: [this.genericViewMapId, this.viewMapId],
+      action: 1,
+      // query: [['_id', 'in', [this.resourceId]]],
+    };
+    this.backendService.updateAPI(updateData).subscribe(
+      (result) => {
+        let apiResponse = returnAPIStatus(result.data);
+        this.snackBar.openFromComponent(ToasterComponent, {
+          duration: 5000,
+          horizontalPosition: 'start',
+          verticalPosition: 'bottom',
+          data: {
+            isSuccess: true,
+            title: `Command Sent Successfully`,
+            // message: 'Org created successfully',
+          },
+        });
+      },
+      (error: any) => {
+        //console.log('!! error from updateAPI', error);
+        this.snackBar.openFromComponent(
+          ToasterComponent,
+          showAPIStatus([], error.error.message),
+        );
+      },
+    );
+  }
   exportData(element: any): void {
     const formValue = this.commonService.getGlobalFormValue();
 
