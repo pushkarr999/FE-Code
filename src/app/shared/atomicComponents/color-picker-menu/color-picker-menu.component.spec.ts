@@ -8,7 +8,7 @@ describe('ColorPickerMenuComponent', () => {
 
   beforeEach(() => {
     TestBed.configureTestingModule({
-      declarations: [ColorPickerMenuComponent]
+      declarations: [ColorPickerMenuComponent],
     });
     fixture = TestBed.createComponent(ColorPickerMenuComponent);
     component = fixture.componentInstance;

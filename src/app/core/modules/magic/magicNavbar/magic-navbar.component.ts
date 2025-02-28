@@ -734,6 +734,7 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
   fieldsOldCopy: any = {};
   viewMapTabCopy: any = {};
   isError: boolean = false;
+  completeElement: any;
   showHiddenElements(event: any, key: string | undefined) {
     if (key == 'showHiddenElements') {
       this.commonService.setHiddenElements(event);
@@ -1100,6 +1101,9 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
           // }else{
           (this.selectedElement as any)[magicData.key] = magicData.value;
           // }
+        }
+        if (magicData.type === 'update') {
+          this.saveFieldView();
         }
       });
     this.commonService.getPageListener().subscribe((data) => {});
@@ -1487,6 +1491,7 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
             | any,
         ) => {
           this.previousFieldView = element.field;
+          this.completeElement = element;
 
           //to conditionally show edit visualization and read visualization dropdown for table columns only
           if (element?.gridType == 'column') {

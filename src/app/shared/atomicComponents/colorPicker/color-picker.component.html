@@ -129,8 +129,11 @@
     <!-- (close)="{}" -->
 
     <div class="tabs" (click)="stopPropagation($event)">
-      <mat-tab-group class="tabGroup" disablePagination="true" [(selectedIndex)]="activeTabIndex">
-        
+      <mat-tab-group
+        class="tabGroup"
+        disablePagination="true"
+        [(selectedIndex)]="activeTabIndex"
+      >
         <!-- (selectedTabChange)="{}" -->
 
         <mat-tab label="Custom" class="customTab">
@@ -246,7 +249,7 @@
                       min="0"
                       max="100"
                       (change)="updateGradient()"
-                      (input)="stopChanged(stop.position,i,$event)"
+                      (input)="stopChanged(stop.position, i, $event)"
                       class="no-spinner"
                     />
 
@@ -256,11 +259,18 @@
                         [(ngModel)]="stop.color"
                         (change)="updateGradient()"
                       /> -->
-                      <div class="colorPickerBox"
-                      [matMenuTriggerFor]="childColorMenu" 
-                      [style]="{ background: '#000' }"
-                      style="height: 16px; width: 16px; border-radius: 2px; border: 1px solid #ADB5BD" >  </div>
-                      
+                      <div
+                        class="colorPickerBox"
+                        [matMenuTriggerFor]="childColorMenu"
+                        [style]="{ background: '#000' }"
+                        style="
+                          height: 16px;
+                          width: 16px;
+                          border-radius: 2px;
+                          border: 1px solid #adb5bd;
+                        "
+                      ></div>
+
                       <input
                         type="text"
                         style="
@@ -329,7 +339,12 @@
                 <div
                   class="colorBox"
                   [style]="{ background: color.key }"
-                  style="height: 16px; width: 16px; border-radius: 2px; border: 1px solid #ADB5BD"
+                  style="
+                    height: 16px;
+                    width: 16px;
+                    border-radius: 2px;
+                    border: 1px solid #adb5bd;
+                  "
                 ></div>
                 <div class="colorName">{{ color.label }}</div>
               </div>
@@ -345,17 +360,18 @@
     </div>
   </mat-menu>
 
-
-
   <!-- child color picker -->
   <mat-menu
-  class="colorMatMenu"
-  #childColorMenu="matMenu"
-  xPosition="before"
-  style="height: 356px; width: 220px"
+    class="colorMatMenu"
+    #childColorMenu="matMenu"
+    xPosition="before"
+    style="height: 356px; width: 220px"
   >
-  <app-color-picker-menu [element]="childElement" [isGradient]="false"></app-color-picker-menu>
-</mat-menu>
+    <app-color-picker-menu
+      [element]="childElement"
+      [isGradient]="false"
+    ></app-color-picker-menu>
+  </mat-menu>
 
   <!-- 
 <mat-menu> 

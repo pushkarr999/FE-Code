@@ -14,7 +14,11 @@ import {
   REV_VALUETYPE_ENUM,
   VAL_REPRESENTATION,
 } from 'src/app/utilities/constants/constants';
-import { isNotPresent } from 'src/app/utilities/helpers';
+import {
+  arraysAreDifferent,
+  isNotPresent,
+  showAPIStatus,
+} from 'src/app/utilities/helpers';
 import FieldInterface from 'src/app/utilities/interfaces/field.interface';
 import { MatSnackBar } from '@angular/material/snack-bar';
 
@@ -22,6 +26,8 @@ import { CdkDragDrop, moveItemInArray } from '@angular/cdk/drag-drop';
 import { ToasterComponent } from '../toaster/toaster.component';
 import { Router } from '@angular/router';
 import { Subscription } from 'rxjs';
+import { BackendService } from 'src/app/core/commonServices/backend.service';
+import { SocketService } from 'src/app/core/realTimeService/socketService';
 
 @Component({
   selector: 'app-valOptions',
@@ -32,6 +38,8 @@ export class ValOptionsComponent implements OnInit, AfterViewInit {
   constructor(
     private snackBar: MatSnackBar,
     private router: Router,
+    private socketService: SocketService,
+    private backendService: BackendService,
     @Inject(MAT_DIALOG_DATA) public elementData: any,
     public dialogRef: MatDialogRef<ValOptionsComponent>,
     private commonService: CommonService,
@@ -622,12 +630,85 @@ export class ValOptionsComponent implements OnInit, AfterViewInit {
 
     //After all processing, saving changes,setting and updating labels
     if (this.labels.length > 0) {
-      this.commonService.setCodeUpdate(this.labels);
+      // this.commonService.setCodeUpdate(this.labels);
+
       if (!this.invalidEditKey && !this.invalidEditLabel)
-        this.dialogRef.close({
-          labels: this.labels,
-          action: this.elementData.action,
-        });
+        if (this.elementData.apiData && this.elementData.apiData != undefined) {
+          const userCredentials = this.commonService.getUserCredentials();
+          let newValOpts = this.transformData(this.labels);
+          let newData: any = [
+            {
+              [this.elementData.apiData.fieldKey]: newValOpts,
+              _id: this.elementData.apiData._id,
+            },
+          ];
+          let data = {
+            orgs_id: userCredentials.orgId,
+            // departments_id: '00000001',
+            users_id: userCredentials.userId,
+            roles_id: userCredentials.roleId,
+            data: newData,
+            collection: this.elementData.apiData.collectionKey,
+            action: 1,
+          };
+          let valOpts;
+          if (this.magicModeEnabled) {
+            valOpts = this.extractKeyValue(this.elementData.valOptions);
+          } else {
+            valOpts = this.elementData.valOptions;
+          }
+          let arraysDIff = arraysAreDifferent(newValOpts, valOpts);
+          console.log(
+            'Logging the labels for valoptions',
+            this.labels,
+            this.elementData,
+            data,
+            newValOpts,
+            arraysDIff,
+            valOpts,
+          );
+          if (arraysDIff) {
+            this.backendService.updateAPI(data).subscribe(
+              (response: any) => {
+                this.commonService.setCodeUpdate(this.labels);
+                this.socketService.emitData(
+                  (newData = {
+                    [this.elementData.apiData.fieldKey]: newValOpts,
+                    _id: this.elementData.apiData._id,
+                  }),
+                );
+                this.snackBar.openFromComponent(
+                  ToasterComponent,
+                  showAPIStatus(response.data, response.message, 'update'),
+                );
+                this.dialogRef.close({
+                  labels: this.labels,
+                  action: this.elementData.action,
+                });
+              },
+              (error: any) => {
+                this.isLoading = false;
+
+                this.snackBar.openFromComponent(
+                  ToasterComponent,
+                  showAPIStatus([], error.error.message, 'Update'),
+                );
+              },
+            );
+          } else {
+            this.dialogRef.close({
+              labels: this.labels,
+              action: this.elementData.action,
+            });
+          }
+        } else {
+          //Handling for create field logic
+          this.commonService.setCodeUpdate(this.labels);
+          this.dialogRef.close({
+            labels: this.labels,
+            action: this.elementData.action,
+          });
+        }
     } else {
       this.isInvalidInput = this.label.trim() === '' && this.labels.length == 0;
       console.log('Modal cant be empty!!');
@@ -638,7 +719,14 @@ export class ValOptionsComponent implements OnInit, AfterViewInit {
     }
     console.log('>>>>>>>>', this.bodyPolicy);
   }
-
+  extractKeyValue(
+    data: { label: string; key: string; oldKey: string }[],
+  ): { label: string; key: string }[] {
+    return data.map(({ label, key }) => ({ label, key }));
+  }
+  transformData(inputArray: any[]): { label: string; key: string }[] {
+    return inputArray.map(({ label, key }) => ({ label, key }));
+  }
   addLabel(label: any) {
     if (label != null) {
       const newLabel = {

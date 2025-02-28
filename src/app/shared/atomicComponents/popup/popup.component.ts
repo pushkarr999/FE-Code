@@ -19,8 +19,11 @@ import {
   VAL_REPRESENTATION,
   REV_VAL_REPRESENTATION,
 } from 'src/app/utilities/constants/constants';
-import { isNotPresent } from 'src/app/utilities/helpers';
+import { isNotPresent, showAPIStatus } from 'src/app/utilities/helpers';
 import FieldInterface from 'src/app/utilities/interfaces/field.interface';
+import { ToasterComponent } from '../toaster/toaster.component';
+import { MatSnackBar } from '@angular/material/snack-bar';
+import { SocketService } from 'src/app/core/realTimeService/socketService';
 
 @Component({
   selector: 'app-popup',
@@ -31,8 +34,10 @@ export class PopupComponent implements OnInit, AfterViewInit {
   constructor(
     @Inject(MAT_DIALOG_DATA) public elementData: any,
     public dialogRef: MatDialogRef<PopupComponent>,
+    private snackBar: MatSnackBar,
     private commonService: CommonService,
     private backendService: BackendService,
+    private socketService: SocketService,
   ) {}
   noOfColumns: number = 30;
   fixedRowHeight: number = 16;
@@ -589,22 +594,332 @@ export class PopupComponent implements OnInit, AfterViewInit {
       // save
 
       let newCode = this.bodyPolicy['00000123'].fValue;
-      if (
-        this.elementData.valRepresentation ===
-        REV_VAL_REPRESENTATION['CSS_EDITOR']
-      ) {
-        newCode = this.cssStringToJson(newCode);
+      let id = this.commonService.getResourceID();
+      // if (
+      //   this.elementData.valRepresentation ===
+      //   REV_VAL_REPRESENTATION['CSS_EDITOR']
+      // ) {
+      //   newCode = this.cssStringToJson(newCode);
 
-        newCode = JSON.parse(newCode);
+      //   newCode = JSON.parse(newCode);
+      // }
+      if (this.elementData?.apiData && this.elementData.apiData != undefined) {
+        const userCredentials = this.commonService.getUserCredentials();
+        let fieldData: any = [];
+        if (
+          this.magicModeEnabled &&
+          this.elementData.valRepresentation ==
+            REV_VAL_REPRESENTATION['CSS_EDITOR'] &&
+          this.elementData.apiData.key == '1240.theme'
+        ) {
+          newCode = this.cssStringToJson(newCode);
+
+          newCode = JSON.parse(newCode);
+
+          console.log('DATA FOR NAVBAR CSS EDITOR', typeof newCode);
+          this.commonService.setCodeUpdate(newCode);
+
+          this.commonService.setDatainMagicNavbar(
+            this.elementData.key,
+            newCode,
+            'update',
+          );
+          this.dialogRef.close();
+          return;
+        } else {
+          console.log(
+            'NEW CODE BEFORE PARSE',
+            structuredClone(newCode),
+            typeof structuredClone(newCode),
+          );
+
+          let value;
+
+          if (
+            this.elementData.valRepresentation ===
+            REV_VAL_REPRESENTATION['CODE_EDITOR']
+          ) {
+            if (typeof newCode != 'string') value = JSON.stringify(newCode);
+            else {
+              value = newCode;
+            }
+          } else if (
+            this.elementData.valRepresentation ===
+            REV_VAL_REPRESENTATION['CSS_EDITOR']
+          ) {
+            if (typeof newCode != 'string') value = JSON.stringify(newCode);
+            else {
+              value = newCode;
+            }
+            console.log('Value for newCOde', value);
+          } else if (typeof newCode === 'string') {
+            value = JSON.parse(newCode);
+          } else {
+            value = newCode;
+          }
+
+          fieldData = [
+            {
+              [this.elementData.apiData.key]: value,
+              _id: id,
+            },
+          ];
+
+          console.log(
+            'NEW CODE BEFORE PARSE',
+            structuredClone(newCode),
+            typeof structuredClone(newCode),
+          );
+        }
+        let data: any = {
+          orgs_id: userCredentials.orgId,
+          // departments_id: '00000001',
+          users_id: userCredentials.userId,
+          roles_id: userCredentials.roleId,
+          data: fieldData,
+          collection: this.elementData.apiData.collection,
+          action: 1,
+        };
+        if (this.elementData.viewmapId != null) {
+          data = {
+            ...data,
+            viewMapId: parseInt(
+              this.elementData?.viewmapId ? this.elementData?.viewmapId : '',
+            )
+              .toString()
+              .padStart(8, '0'),
+          };
+        }
+        console.log(
+          'On save of popup',
+          this.elementData,
+          data,
+          typeof structuredClone(newCode),
+          structuredClone(newCode),
+          this.inputValue,
+          typeof this.inputValue,
+        );
+        if (
+          ((this.inputValue == undefined ||
+            Object.entries(this.inputValue).length == 0) &&
+            newCode == undefined) ||
+          newCode == ''
+        ) {
+          console.log(
+            'NEW CODE AND OLD CODE',
+            typeof newCode,
+            newCode,
+            typeof this.inputValue,
+            this.inputValue,
+          );
+          this.dialogRef.close();
+          this.commonService.setCodeUpdate(newCode);
+        }
+        // else if (
+        //   (typeof this.inputValue === 'string' && this.inputValue.trim() !== '') || // Not an empty string
+        //   (typeof this.inputValue === 'object' && this.inputValue !== null && Object.keys(this.inputValue).length > 0)
+        // ) {
+        //   if (newCode === undefined || newCode === null || newCode === '') {
+        //     this.dialogRef.close();
+        //   }
+        // }
+        else if (
+          ((typeof this.inputValue === 'string' &&
+            this.inputValue.trim() !== '') || // Not an empty string
+            (typeof this.inputValue === 'object' &&
+              this.inputValue !== null &&
+              Object.keys(this.inputValue).length > 0)) &&
+          typeof newCode === 'string' // Not an empty object
+        ) {
+          if (newCode === undefined || newCode === null || newCode === '') {
+            this.dialogRef.close();
+          } else if (typeof newCode === 'string') {
+            let isDifferent = false;
+
+            try {
+              // Attempt to parse inputValue and newCode if they are valid JSON
+              const parsedInputValue = JSON.parse(
+                JSON.stringify(this.inputValue),
+              );
+              const parsedNewCode = JSON.parse(newCode);
+              console.log(
+                'NEW CODE AND OLD CODE',
+                typeof newCode,
+                newCode,
+                typeof this.inputValue,
+                this.inputValue,
+                isDifferent,
+              );
+
+              // Compare the parsed objects
+              isDifferent =
+                JSON.stringify(parsedInputValue) !==
+                JSON.stringify(parsedNewCode);
+            } catch (e) {
+              // Fallback to string/object comparison if parsing fails (e.g., functions present)
+              if (
+                typeof newCode === 'string' &&
+                typeof this.inputValue === 'string'
+              ) {
+                isDifferent = newCode !== this.inputValue;
+              } else if (
+                typeof newCode === 'object' &&
+                typeof this.inputValue === 'object'
+              ) {
+                isDifferent =
+                  JSON.stringify(newCode) !== JSON.stringify(this.inputValue);
+              } else if (
+                typeof newCode === 'string' &&
+                typeof this.inputValue === 'object'
+              ) {
+                isDifferent = newCode !== JSON.stringify(this.inputValue);
+              } else if (
+                typeof newCode == 'object' &&
+                typeof this.inputValue == 'string'
+              ) {
+                isDifferent = JSON.stringify(newCode) !== this.inputValue;
+              }
+            }
+
+            if (isDifferent) {
+              this.backendService.updateAPI(data).subscribe(
+                (result: any) => {
+                  this.snackBar.openFromComponent(
+                    ToasterComponent,
+                    showAPIStatus(result.data, result.message, 'Update'),
+                  );
+                  this.dialogRef.close();
+                  this.commonService.setCodeUpdate(newCode);
+
+                  this.socketService.emitData(
+                    (fieldData = {
+                      [this.elementData.apiData.key]: newCode,
+                      _id: id,
+                    }),
+                  );
+                },
+                (error: any) => {
+                  this.snackBar.openFromComponent(
+                    ToasterComponent,
+                    showAPIStatus([], error.error.message, 'Update'),
+                  );
+                },
+              );
+            } else {
+              this.dialogRef.close();
+              this.commonService.setCodeUpdate(newCode);
+            }
+          }
+        } else if (typeof newCode === 'object') {
+          let isDifferent = false;
+          console.log(
+            'NEW CODE AND OLD CODE',
+            typeof newCode,
+            newCode,
+            typeof this.inputValue,
+            this.inputValue,
+            isDifferent,
+          );
+
+          try {
+            // Attempt to parse inputValue and newCode if they are valid JSON
+            const parsedInputValue = JSON.parse(
+              JSON.stringify(this.inputValue),
+            );
+            const parsedNewCode = JSON.parse(newCode);
+
+            // Compare the parsed objects
+            isDifferent =
+              JSON.stringify(parsedInputValue) !==
+              JSON.stringify(parsedNewCode);
+          } catch (e) {
+            // Fallback to string/object comparison if parsing fails (e.g., functions present)
+            if (
+              typeof newCode === 'string' &&
+              typeof this.inputValue === 'string'
+            ) {
+              isDifferent = newCode !== this.inputValue;
+            } else if (
+              typeof newCode === 'object' &&
+              typeof this.inputValue === 'object'
+            ) {
+              isDifferent =
+                JSON.stringify(newCode) !== JSON.stringify(this.inputValue);
+            } else if (
+              typeof newCode === 'string' &&
+              typeof this.inputValue === 'object'
+            ) {
+              isDifferent = newCode !== JSON.stringify(this.inputValue);
+            } else if (
+              typeof newCode == 'object' &&
+              typeof this.inputValue == 'string'
+            ) {
+              isDifferent = JSON.stringify(newCode) !== this.inputValue;
+            }
+          }
+
+          if (isDifferent) {
+            // this.dialogRef.close();
+            //   this.commonService.setCodeUpdate(newCode);//!remove these two lines
+            console.log('Checking for if condition', structuredClone(newCode));
+            if (
+              this.magicModeEnabled &&
+              this.elementData.valRepresentation ==
+                REV_VAL_REPRESENTATION['CSS_EDITOR'] &&
+              this.elementData.apiData.key == '1240.theme'
+            ) {
+              this.commonService.setCodeUpdate(newCode);
+
+              this.commonService.setDatainMagicNavbar(
+                this.elementData.key,
+                newCode,
+                'update',
+              );
+              this.dialogRef.close();
+            } else {
+              this.backendService.updateAPI(data).subscribe((result: any) => {
+                this.snackBar.openFromComponent(
+                  ToasterComponent,
+                  showAPIStatus(result.data, result.message, 'Update'),
+                );
+                this.dialogRef.close();
+                console.log('For css editor', newCode, typeof newCode);
+                this.commonService.setCodeUpdate(newCode);
+              }),
+                (error: any) => {
+                  this.snackBar.openFromComponent(
+                    ToasterComponent,
+                    showAPIStatus([], error.error.message, 'Update'),
+                  );
+                };
+            }
+          } else {
+            this.dialogRef.close();
+            this.commonService.setCodeUpdate(newCode);
+          }
+        } else if (newCode === undefined) {
+          this.dialogRef.close();
+        }
+      } else {
+        console.log('In Else of popup');
+        this.dialogRef.close();
+        this.commonService.setCodeUpdate(newCode);
       }
 
-      this.dialogRef.close();
       // this.commonService.setCodeUpdate(JSON.stringify(newCode));
-      this.commonService.setCodeUpdate(newCode);
     } else if (this.elementData.elementType == 7) {
       // delete
       this.dialogRef.close(this.elementData.fType);
     }
+  }
+  convertObjectToFormattedString(styleObject: Record<string, any>): string {
+    // Convert object entries to formatted CSS properties
+    const formattedStyles = Object.entries(styleObject)
+      .map(([key, value]) => `    ${key}:${value};`) // Indentation and semicolon
+      .join('\n');
+
+    // Wrap with curly braces and return as a formatted string
+    return `"{\n${formattedStyles}\n}"`;
   }
 
   close() {

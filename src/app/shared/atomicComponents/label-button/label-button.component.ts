@@ -87,6 +87,11 @@ export class LabelButtonComponent implements ControlValueAccessor {
         action,
         valOptions,
         placeHolder,
+        apiData: {
+          _id: this.selectedElement._id,
+          fieldKey: this.selectedElement.key,
+          collectionKey: this.selectedElement.dbConfig?.source,
+        },
         valueType: valueType,
         title: this.selectedElement?.name,
       },

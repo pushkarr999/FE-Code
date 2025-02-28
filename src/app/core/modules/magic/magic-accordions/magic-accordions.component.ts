@@ -16,6 +16,10 @@ import {
 import { Subscribable, Subscription } from 'rxjs';
 import { CommonService } from 'src/app/core/commonServices/common.service';
 import {
+  ALL_VALREPS_FOR_MAGIC_ACCORDION,
+  GRID_TYPES,
+  PARENT_GRID_TYPES,
+  REV_GRID_TYPES,
   REV_TYPE_ENUM,
   REV_VALUETYPE_ENUM,
   VIEW_MAP_TYPE,
@@ -31,6 +35,7 @@ export class MagicAccordionsComponent implements OnInit, OnChanges {
   @Input() label!: string;
   @Input() existingFieldList!: any[];
   @Input() element!: any;
+  @Input() gridElement!: any;
   isLoading: boolean = false;
   widgetDroppedSubscription!: Subscription;
   widgetDeletedSubscription!: Subscription;
@@ -216,6 +221,14 @@ export class MagicAccordionsComponent implements OnInit, OnChanges {
     valueOptions: [],
   };
 
+  commonVisualisationDropdown: any = {
+    name: 'Visualization types',
+    placeHolder: 'Visualization',
+    key: '1240.valRepresentation',
+    valueOptions: [],
+    canEdit: true,
+    disabled: false,
+  };
   //magic dropdown Element for Read Visualization type
   readVisualizationDropdown: any = {
     name: 'Read Visualization',
@@ -1951,12 +1964,26 @@ export class MagicAccordionsComponent implements OnInit, OnChanges {
   }
 
   ngOnInit(): void {
+    this.allValReps = ALL_VALREPS_FOR_MAGIC_ACCORDION;
     if (this.element) {
       //setting valueoptions for visualisation types dropdown based on fType
-      let valueoptions = this.allValReps.filter((item) =>
-        item.visibleTypes.includes(this.element.fType),
+      let valueoptions = this.allValReps.filter(
+        (item) =>
+          item.visibleTypes.includes(this.element.fType) &&
+          item.visibleParentGrids.includes(
+            REV_GRID_TYPES[this.gridElement?.parentGrid],
+          ),
       );
+      const filteredValReps = structuredClone(valueoptions);
       const readValReps = structuredClone(valueoptions);
+      this.commonVisualisationDropdown.valueOptions = filteredValReps;
+      console.log(
+        'ValueOptions after filtering',
+        this.element,
+        this.gridElement,
+        valueoptions,
+        this.commonVisualisationDropdown,
+      );
       readValReps.push(
         {
           key: 0,
@@ -1990,11 +2017,17 @@ export class MagicAccordionsComponent implements OnInit, OnChanges {
         this.visibilityDropdown.valueOptions =
           this.visibilityDropdown.valueOptions.slice(0, 3);
       }
+      if (!this.isSubView) {
+        this.commonVisualisationDropdown.fValue =
+          this.element['1240.valRepresentation'];
+      }
 
       if (
         this.element.fType == REV_TYPE_ENUM['STRING'] &&
         this.element.valueType == REV_VALUETYPE_ENUM['STRING']
       ) {
+        this.commonVisualisationDropdown.fValue =
+          this.element['1240.valRepresentation'];
         this.stringDropdown1440.fValue = this.element['1440.valRepresentation'];
 
         this.stringDropdown1240.fValue = this.element['1240.valRepresentation'];

@@ -12,6 +12,13 @@ export class IconRegistryService {
     private sanitizer: DomSanitizer,
   ) {}
   registerIconsFromSVG() {
+
+this.iconRegistry.addSvgIcon(
+      'selectSvg',
+      this.sanitizer.bypassSecurityTrustResourceUrl(
+        '../assets/images/Select icon.svg', //svg resource
+      ),
+    );
     this.iconRegistry.addSvgIcon(
       'select-outlined',
       this.sanitizer.bypassSecurityTrustResourceUrl(

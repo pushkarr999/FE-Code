@@ -99,83 +99,82 @@ export class ColorPickerComponent implements ControlValueAccessor {
   };
   initializationCheckInterval: any;
 
-  childElement: FieldInterface =  {
-    "fValue":"#d3d3d3",
-    "key": "colorpicker",
-    "fieldviews_id": "00056369",
-    "isVisible": true,
-    "_id": "00057601",
-    "name": "ColorPicker",
-    "valueType": 6,
-    "valueOptions": [
-        {
-            "label": "red",
-            "key": "red"
-        },
-        {
-            "label": "blue",
-            "key": "blue"
-        },
-        {
-            "label": "orange",
-            "key": "orange"
-        },
-        {
-            "label": "yellow",
-            "key": "yellow"
-        },
-        {
-            "label": "pink",
-            "key": "pink"
-        },
-        {
-            "label": "black",
-            "key": "black"
-        },
-        {
-            "label": "cyan",
-            "key": "cyan"
-        },
-        {
-            "label": "magenta",
-            "key": "magenta"
-        },
-        {
-            "label": "brown",
-            "key": "brown"
-        },
-        {
-            "label": "grey",
-            "key": "grey"
-        },
-        {
-            "label": "white",
-            "key": "white"
-        },
-        {
-            "label": "purple",
-            "key": "purple"
-        },
-        {
-            "label": "Marine Blue",
-            "key": "#0D4A8C"
-        },
-        {
-            "label": "Random",
-            "key": "#F0F0F0"
-        },
-        {
-            "label": "Gradient",
-            "key": "linear-gradient(to right,      #FF7F50FF 0%,      #FF6347FF 20%,     #FF4500FF 40%,      #FFD700FF 60%,      #32CD32FF 80%,      #00BFFFFF 100%  )"
-        }
+  childElement: FieldInterface = {
+    fValue: '#d3d3d3',
+    key: 'colorpicker',
+    fieldviews_id: '00056369',
+    isVisible: true,
+    _id: '00057601',
+    name: 'ColorPicker',
+    valueType: 6,
+    valueOptions: [
+      {
+        label: 'red',
+        key: 'red',
+      },
+      {
+        label: 'blue',
+        key: 'blue',
+      },
+      {
+        label: 'orange',
+        key: 'orange',
+      },
+      {
+        label: 'yellow',
+        key: 'yellow',
+      },
+      {
+        label: 'pink',
+        key: 'pink',
+      },
+      {
+        label: 'black',
+        key: 'black',
+      },
+      {
+        label: 'cyan',
+        key: 'cyan',
+      },
+      {
+        label: 'magenta',
+        key: 'magenta',
+      },
+      {
+        label: 'brown',
+        key: 'brown',
+      },
+      {
+        label: 'grey',
+        key: 'grey',
+      },
+      {
+        label: 'white',
+        key: 'white',
+      },
+      {
+        label: 'purple',
+        key: 'purple',
+      },
+      {
+        label: 'Marine Blue',
+        key: '#0D4A8C',
+      },
+      {
+        label: 'Random',
+        key: '#F0F0F0',
+      },
+      {
+        label: 'Gradient',
+        key: 'linear-gradient(to right,      #FF7F50FF 0%,      #FF6347FF 20%,     #FF4500FF 40%,      #FFD700FF 60%,      #32CD32FF 80%,      #00BFFFFF 100%  )',
+      },
     ],
-    
-}
+  };
 
   ngOnInit() {
-    console.log('Initializations',this.element)
+    console.log('Initializations', this.element);
     this.colorPickerColor = '#000000';
-    this.colorPickerOpacity = '100'
+    this.colorPickerOpacity = '100';
   }
 
   // updateColor(){
@@ -196,7 +195,7 @@ export class ColorPickerComponent implements ControlValueAccessor {
     if (activeTabContent) {
       const contentElement = activeTabContent as HTMLElement;
       contentElement.style.visibility = 'visible'; // Explicitly set visibility
-      contentElement.style.background = 'white'
+      contentElement.style.background = 'white';
     }
   }
 
@@ -245,38 +244,40 @@ export class ColorPickerComponent implements ControlValueAccessor {
     this.isGradient = true;
     this.gradientStops = [];
     let result;
-    if(this.element.fValue === null)
-      result = this.convertInputToGradientStops('#000000ff')
-    else
-      result = this.convertInputToGradientStops(this.element.fValue);
-    
+    if (this.element.fValue === null)
+      result = this.convertInputToGradientStops('#000000ff');
+    else result = this.convertInputToGradientStops(this.element.fValue);
+
     this.gradientStops = result;
-    this.updateGradient()
+    this.updateGradient();
     // this.gradientStops.push({ position: 0, color: '#ff0000', opacity: 100 });
   }
 
-  setViewMode(){
-    if(this.element.fValue!= null && this.element.fValue.startsWith("linear-gradient")){
+  setViewMode() {
+    if (
+      this.element.fValue != null &&
+      this.element.fValue.startsWith('linear-gradient')
+    ) {
       this.isGradient = true;
-      this.gradientStops = []
-      this.gradientStops = this.convertInputToGradientStops(this.element.fValue)
-      this.updateGradient()
-    }
-    else{
-      this.isGradient = false
+      this.gradientStops = [];
+      this.gradientStops = this.convertInputToGradientStops(
+        this.element.fValue,
+      );
+      this.updateGradient();
+    } else {
+      this.isGradient = false;
     }
   }
 
   initializeIro() {
-    
     // Destroy the existing color picker instance if it exists
     if (this.colorPicker) {
       // this.colorPicker.destroy();
       this.colorPicker = null; // Optionally set it to null to clear the reference
     }
 
-    console.log('initializeIroAA',this.element.fValue,this.colorPicker);
-    
+    console.log('initializeIroAA', this.element.fValue, this.colorPicker);
+
     this.colorPicker = iro.ColorPicker(
       this.colorPickerContainer.nativeElement,
       {
@@ -319,18 +320,16 @@ export class ColorPickerComponent implements ControlValueAccessor {
 
     // Listen for color changes
     this.colorPicker.on('color:change', (color: any) => {
-      this.colorPickerColor = color.hexString
+      this.colorPickerColor = color.hexString;
       // console.log("Selected color:", color.hexString);
       // this.updateColor()
     });
-
 
     console.log('iro initialization complete', this.element.fValue);
   }
 
   updateGradient() {
     if (this.gradientStops.length > 1) {
-
       this.gradientColor = `linear-gradient(to right, ${this.gradientStops
         .map(
           (stop) =>
@@ -354,27 +353,29 @@ export class ColorPickerComponent implements ControlValueAccessor {
 
   addStop() {
     if (this.gradientStops.length < 8) {
-
-      if(this.gradientStops.length == 1){
+      if (this.gradientStops.length == 1) {
         this.gradientStops.push({
           position: 0,
           color: '#ffffff',
           opacity: 100,
         });
-      }
-      else{
+      } else {
         const lastStop = this.gradientStops[this.gradientStops.length - 1];
-        const secondLastStop = this.gradientStops[this.gradientStops.length - 2]
+        const secondLastStop =
+          this.gradientStops[this.gradientStops.length - 2];
         // const newPosition = lastStop ? Math.min(lastStop.position + 10, 100) : 50;
-        const newPosition = (lastStop.position + secondLastStop.position)/2 
-        let newColorObj = this.getGradientColor(this.gradientStops, newPosition)
+        const newPosition = (lastStop.position + secondLastStop.position) / 2;
+        let newColorObj = this.getGradientColor(
+          this.gradientStops,
+          newPosition,
+        );
         this.gradientStops.push({
           position: newPosition,
           color: newColorObj.color,
           opacity: 100,
         });
       }
-      this.gradientStops = this.sortGradientByPosition(this.gradientStops)
+      this.gradientStops = this.sortGradientByPosition(this.gradientStops);
       this.updateGradient();
     }
   }
@@ -392,8 +393,8 @@ export class ColorPickerComponent implements ControlValueAccessor {
     let stopsArray = this.gradientStops.map((stop) => {
       return stop.position;
     });
-    let currentPostiton = this.gradientStops[index].position 
-    console.log(this.gradientStops[index].position,'newPositiona',stopsArray)
+    let currentPostiton = this.gradientStops[index].position;
+    console.log(this.gradientStops[index].position, 'newPositiona', stopsArray);
 
     const gradientBar = document.getElementById('gradientBar');
     if (!gradientBar) return;
@@ -410,14 +411,24 @@ export class ColorPickerComponent implements ControlValueAccessor {
       this.gradientStops[index].position = newPosition;
 
       //sorting if stops intersect
-      console.log(this.gradientStops[index].position,'newPosition')
-      if(currentPostiton < stopsArray[index-1] || currentPostiton > stopsArray[index+1]){
-      console.log(this.gradientStops[index].position,'newPositionyessss')
+      console.log(this.gradientStops[index].position, 'newPosition');
+      if (
+        currentPostiton < stopsArray[index - 1] ||
+        currentPostiton > stopsArray[index + 1]
+      ) {
+        console.log(this.gradientStops[index].position, 'newPositionyessss');
 
         // this.gradientStops= this.sortGradientByPosition(this.gradientStops)
-        this.gradientStops.sort((a, b) => Number(a.position) - Number(b.position));
-      console.log(this.gradientStops.sort((a, b) => Number(a.position) - Number(b.position)),structuredClone(this.gradientStops),'newPositionyessssfinal')
-
+        this.gradientStops.sort(
+          (a, b) => Number(a.position) - Number(b.position),
+        );
+        console.log(
+          this.gradientStops.sort(
+            (a, b) => Number(a.position) - Number(b.position),
+          ),
+          structuredClone(this.gradientStops),
+          'newPositionyessssfinal',
+        );
       }
       this.updateGradient();
     };
@@ -445,7 +456,7 @@ export class ColorPickerComponent implements ControlValueAccessor {
     this.element.fValue = color;
 
     setTimeout(() => {
-      this.activeTabIndex = 0
+      this.activeTabIndex = 0;
     }, 100);
 
     this.menuTrigger.closeMenu();
@@ -459,7 +470,9 @@ export class ColorPickerComponent implements ControlValueAccessor {
     let result = this.convertHexOpacity(hexString, opacity);
   }
   deleteFromLibrary(key: string): void {
-    this.element.valueOptions = this.element.valueOptions.filter((value:any) => value.key != key)
+    this.element.valueOptions = this.element.valueOptions.filter(
+      (value: any) => value.key != key,
+    );
   }
   selectColor() {
     // Get the hex and alpha from iro.js
@@ -475,8 +488,7 @@ export class ColorPickerComponent implements ControlValueAccessor {
     if (!this.isGradient)
       this.element.fValue = this.convertHexOpacity(hexString, opacity);
 
-    if(this.isGradient)
-      this.element.fValue = this.gradientColor
+    if (this.isGradient) this.element.fValue = this.gradientColor;
 
     this.menuTrigger.closeMenu();
   }
@@ -604,14 +616,19 @@ export class ColorPickerComponent implements ControlValueAccessor {
     return `#${((1 << 24) | (r << 16) | (g << 8) | b).toString(16).slice(1).toUpperCase()}`;
   }
 
-  onColorInputChange(event:any):void {
-
+  onColorInputChange(event: any): void {
     const input = event.target as HTMLInputElement;
     if (!input) return; // Ensure input exists
 
     let opacity: number = +this.colorPickerOpacity; // Convert to number
 
-    console.log('onColorInputChange', event, this.colorPickerColor, this.colorPickerOpacity, opacity);
+    console.log(
+      'onColorInputChange',
+      event,
+      this.colorPickerColor,
+      this.colorPickerOpacity,
+      opacity,
+    );
 
     // Ensure opacity is a valid number and within the range [0, 100]
     if (isNaN(opacity) || opacity < 0) {
@@ -622,59 +639,71 @@ export class ColorPickerComponent implements ControlValueAccessor {
       this.colorPickerOpacity = opacity.toString(); // Set within range, keeping as string
     }
 
-    console.log('onColorInputChange after', event, this.colorPickerColor, this.colorPickerOpacity);
+    console.log(
+      'onColorInputChange after',
+      event,
+      this.colorPickerColor,
+      this.colorPickerOpacity,
+    );
 
     //updating ui
-    input.value = this.colorPickerOpacity.toString(); 
+    input.value = this.colorPickerOpacity.toString();
 
-    if(this.colorPickerColor.length > 6)
-    this.colorPicker.color.hexString = this.colorPickerColor
-    this.colorPicker.color.alpha = +this.colorPickerOpacity/100
+    if (this.colorPickerColor.length > 6)
+      this.colorPicker.color.hexString = this.colorPickerColor;
+    this.colorPicker.color.alpha = +this.colorPickerOpacity / 100;
   }
 
-
-  stopChanged(positionVal: any, index: number, event: Event){
+  stopChanged(positionVal: any, index: number, event: Event) {
     const input = event.target as HTMLInputElement; // Explicitly cast
     if (!input) return; // Ensure input is not null
     let numValue = Number(positionVal);
     numValue = Math.min(100, Math.max(0, numValue)); // Clamp the value
-    this.gradientStops[index].position = numValue
+    this.gradientStops[index].position = numValue;
     input.value = numValue.toString();
   }
-  
 
-  sortGradientByPosition(arr:any) {
-    console.log('sortGradientByPosition', arr,arr.sort((a:any, b:any) => a.position - b.position));
-    return arr.sort((a:any, b:any) => a.position - b.position)
-}
+  sortGradientByPosition(arr: any) {
+    console.log(
+      'sortGradientByPosition',
+      arr,
+      arr.sort((a: any, b: any) => a.position - b.position),
+    );
+    return arr.sort((a: any, b: any) => a.position - b.position);
+  }
 
-// type GradientStop = { position: number; color: string; opacity: number };
+  // type GradientStop = { position: number; color: string; opacity: number };
 
-hexToRgbColor = (hex: string): number[] => hex.match(/\w\w/g)!.map(h => parseInt(h, 16));
-rgbToHexColor = (rgb: number[]): string => `#${rgb.map(c => c.toString(16).padStart(2, '0')).join('')}`;
-lerp = (a: number, b: number, t: number): number => Math.round(a + (b - a) * t);
+  hexToRgbColor = (hex: string): number[] =>
+    hex.match(/\w\w/g)!.map((h) => parseInt(h, 16));
+  rgbToHexColor = (rgb: number[]): string =>
+    `#${rgb.map((c) => c.toString(16).padStart(2, '0')).join('')}`;
+  lerp = (a: number, b: number, t: number): number =>
+    Math.round(a + (b - a) * t);
 
-getGradientColor = (gradient:any, position: number): any => {
+  getGradientColor = (gradient: any, position: number): any => {
     console.log('getGradientColor', gradient, position);
 
-    gradient.sort((a:any, b:any) => a.position - b.position);
+    gradient.sort((a: any, b: any) => a.position - b.position);
     let [start, end] = [gradient[0], gradient.at(-1)!];
 
     if (position <= start.position) return start;
     if (position >= end.position) return end;
 
     [start, end] = [
-        ...gradient.filter((g:any) => g.position <= position).slice(-1),
-        gradient.find((g:any) => g.position > position) || end // Ensure `end` is never undefined
+      ...gradient.filter((g: any) => g.position <= position).slice(-1),
+      gradient.find((g: any) => g.position > position) || end, // Ensure `end` is never undefined
     ];
 
     let t = (position - start.position) / (end.position - start.position);
     return {
-        position,
-        color: this.rgbToHexColor(this.hexToRgbColor(start.color).map((c, i) => this.lerp(c, this.hexToRgbColor(end.color)[i], t))),
-        opacity: this.lerp(start.opacity, end.opacity, t)
+      position,
+      color: this.rgbToHexColor(
+        this.hexToRgbColor(start.color).map((c, i) =>
+          this.lerp(c, this.hexToRgbColor(end.color)[i], t),
+        ),
+      ),
+      opacity: this.lerp(start.opacity, end.opacity, t),
     };
-};
-
-
+  };
 }

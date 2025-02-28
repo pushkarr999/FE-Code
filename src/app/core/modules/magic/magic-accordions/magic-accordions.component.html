@@ -162,17 +162,24 @@
           },
         }"
       ></app-magic-textarea>
-      <app-magic-dropdown
+      <!-- <app-magic-dropdown
         [element]="defaultViewDropdown1240"
         *ngIf="element.fType == 12"
         (selectEmitter)="setProperty($event.value, defaultViewDropdown1240.key)"
-      ></app-magic-dropdown>
-      <app-magic-dropdown
+      ></app-magic-dropdown> -->
+      <!-- <app-magic-dropdown
         *ngIf="element.fType == 3 && !isSubView"
         [element]="stringDropdown1240"
         (selectEmitter)="setProperty($event.value, stringDropdown1240.key)"
-      ></app-magic-dropdown>
+      ></app-magic-dropdown> -->
       <app-magic-dropdown
+        *ngIf="!isSubView"
+        [element]="commonVisualisationDropdown"
+        (selectEmitter)="
+          setProperty($event.value, commonVisualisationDropdown.key)
+        "
+      ></app-magic-dropdown>
+      <!-- <app-magic-dropdown
         *ngIf="element.fType == 4 && !isSubView"
         [element]="selectionDropdown1240"
         (selectEmitter)="setProperty($event.value, selectionDropdown1240.key)"
@@ -228,7 +235,7 @@
         *ngIf="element.fType == 18 && !isSubView"
         [element]="timeDropdown1240"
         (selectEmitter)="setProperty($event.value, timeDropdown1240.key)"
-      ></app-magic-dropdown>
+      ></app-magic-dropdown> -->
       <app-magic-dropdown
         *ngIf="isColumn && isColumn != undefined && isSubView"
         [element]="editVisualizationDropdown"

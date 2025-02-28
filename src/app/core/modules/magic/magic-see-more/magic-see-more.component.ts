@@ -83,18 +83,18 @@ export class MagicSeeMoreComponent {
 
   addBtn = {
     valRepresentation: 2,
-    fIcon: 'saveBlue',
+    fIcon: 'selectSvg',
     theme: {
       border: '#326EE9 1px solid !important',
       'margin-left': '24px',
-      width: '68px !important',
+      width: '76px !important',
       height: '32px !important',
       'border-radius': '4px !important',
       color: '#326EE9',
       'font-family': 'Poppins',
-      stroke: '#326EE9 !important',
+      // stroke: '#326EE9 !important',
     },
-    name: 'Save',
+    name: 'Select',
     // cta: {
     //   click: {
     //     type: 1,

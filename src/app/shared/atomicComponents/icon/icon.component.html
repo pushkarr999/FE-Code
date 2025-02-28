@@ -27,7 +27,8 @@
       *ngIf="
         element.childs &&
         !magicModeEnabled &&
-        element.edit && element.edit.isEditable
+        element.edit &&
+        element.edit.isEditable
       "
       [svgIcon]="element.fIcon || element.fValue"
       [customStyle]="element"
@@ -45,7 +46,8 @@
       *ngIf="
         element.childs &&
         !magicModeEnabled &&
-        element.edit && !element.edit.isEditable
+        element.edit &&
+        !element.edit.isEditable
       "
       [svgIcon]="element.fIcon || element.fValue"
       [customStyle]="element"

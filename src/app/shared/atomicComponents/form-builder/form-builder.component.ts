@@ -538,6 +538,7 @@ export class FormBuilderComponent implements OnInit, OnChanges {
           this.commonService.handleSelect({
             field: this.gridsterPolicy[elementKey.key],
             action: 'edit',
+            parentGrid: 'form',
           });
           setTimeout(() => {
             this.commonService.setSelectedElementKey(elementKey);
@@ -591,6 +592,7 @@ export class FormBuilderComponent implements OnInit, OnChanges {
           this.commonService.handleSelect({
             field: this.gridsterPolicy[preSelectedElement.key],
             action: 'deselect',
+            parentGrid: 'form',
           });
           setTimeout(() => {
             this.commonService.setSelectedElementKey({
@@ -927,6 +929,7 @@ export class FormBuilderComponent implements OnInit, OnChanges {
         this.commonService.handleSelect({
           field: this.gridsterPolicy[selectedElement.key],
           action: 'edit',
+          parentGrid: 'form',
         });
 
         this.commonService.setSelectedElementKey(selectedElement);
@@ -1148,11 +1151,10 @@ export class FormBuilderComponent implements OnInit, OnChanges {
 
                 //send typeId in type-specific collections for filtering existing fields
                 let resourceType = this.commonService.getResourceType();
-                if(resourceType && resourceType.length > 0){
-                  if(this.viewMapType == undefined || this.viewMapType == ''){
+                if (resourceType && resourceType.length > 0) {
+                  if (this.viewMapType == undefined || this.viewMapType == '') {
                     data['queryTypeId'] = '00000000';
-                  }
-                  else{
+                  } else {
                     data['queryTypeId'] = resourceType;
                   }
                 }
@@ -2254,6 +2256,7 @@ export class FormBuilderComponent implements OnInit, OnChanges {
 
           this.commonService.handleSelect({
             field: floatingWindow,
+            parentGrid: 'form',
             action: action, // can be existingField
           });
 

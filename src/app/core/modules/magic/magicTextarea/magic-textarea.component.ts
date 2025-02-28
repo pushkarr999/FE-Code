@@ -63,6 +63,11 @@ export class MagicTextareaComponent implements OnInit, OnDestroy {
       data: {
         action,
         valOptions,
+        apiData: {
+          _id: this.selectedElement._id,
+          fieldKey: 'valueOptions',
+          collectionKey: 'fields',
+        },
         valueType: this.selectedElement.valueType,
         title: this.selectedElement.name,
       },
@@ -434,6 +439,7 @@ export class MagicTextareaComponent implements OnInit, OnDestroy {
             this.commonService.setDatainMagicNavbar(
               `${this.element.key}`,
               newCode,
+              'save',
             );
             this.newDataSubscription && this.newDataSubscription.unsubscribe();
             // console.log(
@@ -473,6 +479,10 @@ export class MagicTextareaComponent implements OnInit, OnDestroy {
           key: this.element.name,
           theme: theme,
           aceType: 'scss',
+          apiData: {
+            key: '1240.theme',
+            collection: 'fieldviews',
+          },
           valRepresentation: REV_VAL_REPRESENTATION['CSS_EDITOR'],
           // theme: this.element.fValue,
           elementType: 6,

@@ -50,7 +50,7 @@ export class SocketService {
       this.nameSpaceConnected = nameSpace;
     }
     const connectedRoom = roomId;
-    this.joinRoom(roomId ? nameSpace + roomId : nameSpace, this.socket);
+    this.joinRoom(roomId ? nameSpace + '_' + roomId : nameSpace, this.socket);
     this.socket.on('connect_error', (err) => {
       console.error('$Socket Connection Error:', err);
     });

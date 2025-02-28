@@ -497,8 +497,9 @@ export class CommonService {
 
   private setDatainMagicNavbarlistener = new BehaviorSubject<any>({});
 
-  setDatainMagicNavbar(key: string, value: string): void {
-    this.setDatainMagicNavbarlistener.next({ key, value });
+  setDatainMagicNavbar(key: string, value: string, type?: string): void {
+    //Adding type for distinguishing betweem manual save in magic navbar and css editor save
+    this.setDatainMagicNavbarlistener.next({ key, value, type });
   }
   getDatainMagicNavbar() {
     return this.setDatainMagicNavbarlistener;
