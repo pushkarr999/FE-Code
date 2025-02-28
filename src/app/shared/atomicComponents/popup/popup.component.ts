@@ -694,7 +694,7 @@ export class PopupComponent implements OnInit, AfterViewInit {
           data,
           typeof structuredClone(newCode),
           structuredClone(newCode),
-          this.inputValue
+          this.inputValue, typeof this.inputValue
         );
         if (
           ((this.inputValue == undefined ||
@@ -894,7 +894,9 @@ export class PopupComponent implements OnInit, AfterViewInit {
             this.dialogRef.close();
             this.commonService.setCodeUpdate(newCode);
           }
-        } 
+        } else if(newCode===undefined){
+          this.dialogRef.close();
+        }
       } else {
         console.log('In Else of popup');
         this.dialogRef.close();
