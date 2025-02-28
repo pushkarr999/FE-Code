@@ -14,4 +14,5 @@ export class ObjectToTextComponent {
 VISIBILITY_ENUM=VISIBILITY_ENUM;
 visibility: any;
 tooltipText: any;
+headerTooltipText: any;
 }
