@@ -15,12 +15,7 @@
       [attr.gs-h]="item['1240'].layout.rows"
       [attr.gs-id]="item.fieldviews_id"
       [id]="item._id"
-      *ngIf="
-        item &&
-        item['1240'] &&
-        item['1240'].visible &&
-        item['1240'].visible.isVisible
-      "
+      *ngIf="item && item['1240'] && item['1240'] && item['1240'].isVisible"
     >
       <div
         class="grid-stack-content"
@@ -28,7 +23,7 @@
         *ngIf="
           item != undefined &&
           item['1240'] != undefined &&
-          item.isVisible &&
+          item['1240'].isVisible &&
           item['1240'].layout != undefined
         "
       >
@@ -36,7 +31,7 @@
           *ngIf="
             item.key != undefined &&
             item['1240'].valRepresentation != undefined &&
-            item.isVisible &&
+            item['1240'].isVisible &&
             VAL_REPRESENTATION[item['1240'].valRepresentation] == 'TEXT'
           "
           [item]="item['1240']"
@@ -45,7 +40,7 @@
           *ngIf="
             item.key != undefined &&
             item['1240'].valRepresentation != undefined &&
-            item.isVisible &&
+            item['1240'].isVisible &&
             VAL_REPRESENTATION[item['1240'].valRepresentation] == 'PAGINATOR'
           "
           [element]="item['1240']"
@@ -55,7 +50,7 @@
           *ngIf="
             item.key != undefined &&
             item['1240'].valRepresentation != undefined &&
-            item.isVisible &&
+            item['1240'].isVisible &&
             VAL_REPRESENTATION[item['1240'].valRepresentation] == 'ICON'
           "
           [resourceId]="widgetId"
@@ -68,7 +63,7 @@
           *ngIf="
             item.key != undefined &&
             item['1240'].valRepresentation != undefined &&
-            item.isVisible &&
+            item['1240'].isVisible &&
             VAL_REPRESENTATION[item['1240'].valRepresentation] ==
               'FONT_AWESOME_ICON'
           "
@@ -84,7 +79,7 @@
           *ngIf="
             item.key &&
             item['1240'].valRepresentation &&
-            item.isVisible &&
+            item['1240'].isVisible &&
             VAL_REPRESENTATION[item['1240'].valRepresentation] == 'TOGGLE'
           "
           [magicModeEnabled]="magicModeEnabled"
@@ -95,7 +90,7 @@
           *ngIf="
             item['1240'].key &&
             item['1240'].valRepresentation &&
-            item.isVisible &&
+            item['1240'].isVisible &&
             VAL_REPRESENTATION[item['1240'].valRepresentation] == 'DIVIDER'
           "
           [element]="item"
@@ -105,7 +100,7 @@
           *ngIf="
             item['1240'].key !== undefined &&
             item['1240'].valRepresentation !== undefined &&
-            item.isVisible &&
+            item['1240'].isVisible &&
             VAL_REPRESENTATION[item['1240'].valRepresentation] === 'TEXTAREA'
           "
           [element]="item['1240']"
@@ -120,7 +115,7 @@
           *ngIf="
             item.key &&
             item['1240'].valRepresentation &&
-            item.isVisible &&
+            item['1240'].isVisible &&
             VAL_REPRESENTATION[item['1240'].valRepresentation] == 'TIME_MENU'
           "
         ></app-time-dropdown>
@@ -134,7 +129,7 @@
           *ngIf="
             item.key &&
             item['1240'].valRepresentation &&
-            item.isVisible &&
+            item['1240'].isVisible &&
             VAL_REPRESENTATION[item['1240'].valRepresentation] ==
               'ICON_DROPDOWN'
           "
@@ -144,7 +139,7 @@
           *ngIf="
             item.key &&
             item['1240'].valRepresentation &&
-            item.isVisible &&
+            item['1240'].isVisible &&
             VAL_REPRESENTATION[item['1240'].valRepresentation] == 'CHECKBOX'
           "
         ></app-checkbox>
@@ -154,7 +149,7 @@
           [formControlName]="item.key"
           *ngIf="
             item.key &&
-            item.isVisible &&
+            item['1240'].isVisible &&
             item['1240'].valRepresentation &&
             VAL_REPRESENTATION[item['1240'].valRepresentation] == 'TEXTBOX'
           "
@@ -168,7 +163,7 @@
           *ngIf="
             item.key &&
             item['1240'].valRepresentation &&
-            item.isVisible &&
+            item['1240'].isVisible &&
             VAL_REPRESENTATION[item['1240'].valRepresentation] == 'BUTTON'
           "
         ></app-button>
@@ -179,7 +174,7 @@
           *ngIf="
             item.key &&
             item['1240'].valRepresentation &&
-            item.isVisible &&
+            item['1240'].isVisible &&
             VAL_REPRESENTATION[item['1240'].valRepresentation] ==
               'DATE_TIME_PICKER'
           "
@@ -225,12 +220,7 @@
           [attr.widgetId]="item._id + policy._id"
           [attr.gs-id]="item.fieldviews_id"
           [id]="item._id"
-          *ngIf="
-            item &&
-            item['1240'] &&
-            item['1240'].visible &&
-            item['1240'].visible.isVisible
-          "
+          *ngIf="item && item['1240'] && item['1240'].isVisible"
           [ngStyle]="{ height: isMagicModal ? 'inherit' : '' }"
         >
           <div
@@ -238,7 +228,7 @@
             *ngIf="
               item != undefined &&
               item['1240'] != undefined &&
-              item.isVisible &&
+              item['1240'].isVisible &&
               item['1240'].layout != undefined &&
               VAL_REPRESENTATION[item['1240'].valRepresentation] == 'WIDGETS'
             "
@@ -262,7 +252,7 @@
             *ngIf="
               item.key != undefined &&
               item['1240'].valRepresentation != undefined &&
-              item.isVisible &&
+              item['1240'].isVisible &&
               VAL_REPRESENTATION[item['1240'].valRepresentation] == 'ICON'
             "
             [resourceId]="widgetId"
@@ -273,7 +263,7 @@
             *ngIf="
               item.key != undefined &&
               item['1240'].valRepresentation != undefined &&
-              item.isVisible &&
+              item['1240'].isVisible &&
               VAL_REPRESENTATION[item['1240'].valRepresentation] ==
                 'FONT_AWESOME_ICON'
             "
@@ -307,7 +297,6 @@
         [attr.gs-w]="dynamicLayout[dynamicLayoutIndex][index].w" [attr.gs-h]="dynamicLayout[dynamicLayoutIndex][index].h" [attr.widgetId]="item._id + policy._id" [attr.gs-id]="item.fieldviews_id" [id]="item._id" -->
 
         <!-- grid-stack-item field  -->
-
         <div
           class="cardValues"
           [ngClass]="getClasses('param' + index)"
@@ -354,7 +343,7 @@
             widgetData?.theme?.showIcon &&
             cardElement.key != undefined &&
             cardElement['1240'].valRepresentation != undefined &&
-            cardElement.isVisible &&
+            cardElement['1240'].isVisible &&
             VAL_REPRESENTATION[cardElement['1240'].valRepresentation] == 'ICON'
           "
           [resourceId]="widgetId"
@@ -367,7 +356,7 @@
             widgetData?.theme?.showIcon &&
             cardElement.key != undefined &&
             cardElement['1240'].valRepresentation != undefined &&
-            cardElement.isVisible &&
+            cardElement['1240'].isVisible &&
             VAL_REPRESENTATION[cardElement['1240'].valRepresentation] ==
               'FONT_AWESOME_ICON'
           "
@@ -411,7 +400,7 @@
             *ngIf="
               item.key &&
               item['1240'].valRepresentation &&
-              item.isVisible &&
+              item['1240'].isVisible &&
               VAL_REPRESENTATION[item['1240'].valRepresentation] == 'TOGGLE'
             "
             [formControlName]="item.key"
@@ -426,7 +415,7 @@
               widgetData &&
               item.key &&
               item['1240'].valRepresentation &&
-              item.isVisible &&
+              item['1240'].isVisible &&
               VAL_REPRESENTATION[item['1240'].valRepresentation] ==
                 'DIGITAL_TWIN'
             "
@@ -439,7 +428,7 @@
               widgetData &&
               item.key &&
               item['1240'].valRepresentation &&
-              item.isVisible &&
+              item['1240'].isVisible &&
               VAL_REPRESENTATION[item['1240'].valRepresentation] ==
                 'LIVE_STREAM'
             "
@@ -456,7 +445,7 @@
               widgetData.series &&
               item.key &&
               item['1240'].valRepresentation &&
-              item.isVisible &&
+              item['1240'].isVisible &&
               VAL_REPRESENTATION[item['1240'].valRepresentation] ==
                 'TABLE_WIDGET'
             "
@@ -466,7 +455,7 @@
             [element]="widgetData"
             *ngIf="
               item.key &&
-              item.isVisible &&
+              item['1240'].isVisible &&
               item['1240'].valRepresentation &&
               item['1240'].valRepresentation ===
                 REV_VAL_REPRESENTATION['IMAGE_CAROUSEL']

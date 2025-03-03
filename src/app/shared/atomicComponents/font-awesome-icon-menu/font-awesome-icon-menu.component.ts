@@ -1,15 +1,14 @@
+import { Component, Input, SimpleChanges } from '@angular/core';
 import {
-  AfterViewInit,
-  Component,
-  ElementRef,
-  Input,
-  OnInit,
-  ViewChild,
-} from '@angular/core';
-import { VISIBILITY_ENUM } from 'src/app/utilities/constants/constants';
+  REV_VAL_REPRESENTATION,
+  VISIBILITY_ENUM,
+} from 'src/app/utilities/constants/constants';
+import { MatSelect, MatSelectChange } from '@angular/material/select';
 import FieldInterface from 'src/app/utilities/interfaces/field.interface';
-import { ChangeDetectorRef } from '@angular/core';
+import IValueOptions from 'src/app/utilities/interfaces/common.interface';
+import { OnChanges } from '@angular/core';
 import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
+import { arraysAreDifferent } from 'src/app/utilities/helpers';
 
 @Component({
   selector: 'app-font-awesome-icon-menu',
@@ -23,90 +22,191 @@ import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
     },
   ],
 })
-export class FontAwesomeIconMenuComponent
-  implements OnInit, AfterViewInit, ControlValueAccessor
-{
-  constructor(private cdr: ChangeDetectorRef) {}
-  @Input() element: FieldInterface = {};
-  @Input() magicModeEnabled!: boolean;
-  @Input() inMagicModal: boolean = false;
+export class FontAwesomeIconMenuComponent implements ControlValueAccessor {
+  @Input() element!: any;
+  @Input() magicModeEnabled!: any;
+
+  REV_VAL_REPRESENTATION = REV_VAL_REPRESENTATION;
   VISIBILITY_ENUM = VISIBILITY_ENUM;
-  selectedIcon: string | null = null;
-  @ViewChild('labelContent') labelContent!: ElementRef;
-  @ViewChild('dateDialog') menu: any;
-  tooltipText: string | undefined;
-  icons: string[] = [
-    'user',
-    'home',
-    'cog',
-    'bell',
-    'envelope',
-    'lock',
-    'camera',
-    'download',
-    'upload',
-    'trash',
-    'search',
-    'eye',
-    'edit',
-    'save',
-    'globe',
-    'phone',
-    'calendar',
-    'map-marker',
-    'chart-bar',
-    'shopping-cart',
-    'folder',
-    'file',
-    'plus',
-    'minus',
-    'check',
-  ];
+  dropdownValue!: any;
+  valueIndex!: number;
+  keyToMap: keyof IValueOptions = 'key';
+  isChecked: boolean = false;
+  searchQuery!: string;
+  filteredOptions: any;
+  filteredFIcon!: string;
+  fValueToShow!: string;
   ngOnInit() {
-    console.log('Logging the valoptions', this.element.valueOptions);
+    // this.findMatchingLabel(this.element.fValue)
+
+    // this.dropdownValue = 2;
+    this.filteredOptions = this.element.valueOptions;
+    this.filteredOptions.forEach((obj: any) => (obj.hidden = false));
+    if (
+      this.element.valueOptions &&
+      this.element.valueOptions.some(
+        (option: { key: any }) =>
+          option.key === this.element.fValue && 'fIcon' in option,
+      )
+    ) {
+      this.filteredFIcon = this.findFIcon(
+        this.element.valueOptions,
+        this.element.fValue,
+      );
+    } else {
+      this.filteredFIcon = this.element.fValue;
+    }
+
+    this.fValueToShow = this.findLabel(
+      this.element.valueOptions,
+      this.element.fValue,
+    );
   }
-  ngAfterViewInit() {
-    setTimeout(() => {
-      if (
-        this.labelContent?.nativeElement?.scrollWidth >
-          this.labelContent?.nativeElement?.clientWidth ||
-        this.labelContent?.nativeElement?.scrollWidth >
-          this.labelContent?.nativeElement?.offsetWidth
-      ) {
-        this.tooltipText = this.element.name;
-      } else {
-        this.tooltipText = undefined;
+  onOptionSelect(selectedKey: any) {
+    this.dropdownValue = selectedKey;
+    this.onChange(selectedKey); // Notify the change if using ControlValueAccessor
+  }
+  findFIcon(array: any, key: any) {
+    for (const obj of array) {
+      if (obj.key === key) {
+        return obj.fIcon;
       }
-    }, 1000);
+    }
+    return null; // Return null if no matching key is found
   }
-  selectIcon(icon: any) {
-    console.log('Selecting an icon', icon);
-    this.selectedIcon = icon;
-    this.element['1240'].fValue = icon;
-    this.element.fValue = icon;
-    this.onChange(this.element.fValue);
-    this.cdr.detectChanges();
+  findLabel(array: any, key: any) {
+    for (const obj of array) {
+      if (obj.key === key) {
+        return obj.label;
+      }
+    }
+    return null; // Return null if no matching key is found
+  }
+  getObjectById(id: string) {
+    return this.element.valueOptions?.find(
+      (option: IValueOptions) => option[this.keyToMap] === id,
+    );
   }
 
-  openMenu() {
-    // document.getElementById('icon-menu')?.click();
+  getGradientColor(color: any): string {
+    if (!Array.isArray(color) || color.length === 0) {
+      return 'transparent'; // Fallback for empty or invalid input
+    }
+
+    const gradientColors = color.length === 1 ? [color[0], color[0]] : color;
+
+    return `linear-gradient(to right, ${gradientColors.join(', ')})`;
   }
-  valueChanged(event: any): void {
-    this.onChange(event);
+
+  callDropDownCta(event: MatSelectChange, dropdown: FieldInterface) {
+    console.log('Dropdown cta called', event);
+
+    // this.element.fValue = this.getKeyByLabel(event.value)
+    this.element.fValue = this.element.valueOptions[event.value].key;
+    this.filteredFIcon = this.findFIcon(
+      this.element.valueOptions,
+      this.element.fValue,
+    );
+    this.fValueToShow = this.findLabel(
+      this.element.valueOptions,
+      this.element.fValue,
+    );
+    // this.element.fValue = event.value;
+    // this.findMatchingLabel(this.element.fValue)
+
+    this.onChange(this.element.fValue);
+  }
+  getKeyByLabel(label: string): string | undefined {
+    const matchedOption = this.element.valueOptions?.find(
+      (option: IValueOptions) => option.label === label,
+    );
+    return matchedOption ? matchedOption.key : undefined;
+  }
+
+  findMatchingLabel(input: any) {
+    console.log('$Dropdown  ', input);
+    const index = this.element.valueOptions.findIndex((option: any) => {
+      return !arraysAreDifferent(option.key, input);
+    });
+    if (index != undefined) {
+      this.dropdownValue = index;
+      this.onChange(this.element.fValue);
+    }
   }
   writeValue(input: any) {
-    if (input && input != null) this.element.fValue = input;
-    this.selectedIcon = this.element.fValue
-      ? this.element.fValue
-      : this.element['1240'].fValue;
-    // this.commonService.callCta(this.element['1240']);
+    this.element.fValue = input;
+    if (input != null) {
+      console.log('$settingDropdown writeValue ', input);
+      this.findMatchingLabel(input);
+    }
   }
-
-  onChange = (input: any) => {};
-
+  ngOnChanges(changes: SimpleChanges): void {
+    console.log('On changes in dropdown ', changes);
+    if (changes['element']) {
+      if (this.element.key == 'parameters')
+        console.log('$settingDropdown ngonchanges');
+    }
+  }
+  onChange = (input: any) => {
+    console.log('$dropdownd VALUE onchange', input);
+  };
   registerOnChange(onChange: any) {
     this.onChange = onChange;
   }
-
   registerOnTouched(onTouched: any) {}
+  filterOptions(event: MouseEvent): any {
+    const query = this.searchQuery.toLowerCase();
+
+    // Ensure that valueOptions exists before trying to filter
+    if (this.element.valueOptions && this.searchQuery != '') {
+      // Filter options based on the search query
+      this.filteredOptions = this.element.valueOptions.map((option: any) => {
+        const matches = option.label.toLowerCase().includes(query);
+
+        // Set the 'hidden' property to true for non-matching options
+        return {
+          ...option,
+          hidden: !matches,
+        };
+      });
+    } else if (this.searchQuery == '') {
+      this.filteredOptions = this.filteredOptions.map((option: any) => {
+        return {
+          ...option,
+          hidden: false,
+        };
+      });
+    }
+  }
+
+  inputClicked(event: MouseEvent) {
+    console.log('inputClicked');
+    event.preventDefault();
+    event.stopPropagation();
+  }
+
+  onClose() {
+    this.searchQuery = '';
+    //clearing filters on options
+    this.filteredOptions = this.filteredOptions.map((option: any) => {
+      return {
+        ...option,
+        hidden: false,
+      };
+    });
+    console.log(
+      'Select dropdown closed',
+      this.searchQuery,
+      this.filteredOptions,
+    );
+  }
+  onSelectToggle(opened: boolean) {
+    if (!opened) {
+      console.log('Select dropdown closed');
+      // You can perform any action when the dropdown closes here
+      if (this.element['1240'].valRepresentation == 42) {
+        this.onClose();
+      }
+    }
+  }
 }

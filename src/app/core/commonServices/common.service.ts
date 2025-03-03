@@ -195,6 +195,7 @@ export class CommonService {
   private tableKeys: any;
   private limitAndSort!: { limit: number; sort: number };
   private callViewMapList = new Subject<any>();
+  private previousUrl!: string;
 
   otherViewMapsHashmap: any = {};
   magicModalData: any = '';
@@ -496,9 +497,9 @@ export class CommonService {
 
   private setDatainMagicNavbarlistener = new BehaviorSubject<any>({});
 
-  setDatainMagicNavbar(key: string, value: string,type?:string): void {
+  setDatainMagicNavbar(key: string, value: string, type?: string): void {
     //Adding type for distinguishing betweem manual save in magic navbar and css editor save
-    this.setDatainMagicNavbarlistener.next({ key, value,type });
+    this.setDatainMagicNavbarlistener.next({ key, value, type });
   }
   getDatainMagicNavbar() {
     return this.setDatainMagicNavbarlistener;
@@ -638,13 +639,15 @@ export class CommonService {
   }
 
   updateApplyFilterListener(value: {
-    filterAndGroupBy: string;
-    completeQuery: string;
-    saved_section: string;
-    searchText: string;
-    query: string;
-    groupBy: string;
-    parameters?: any[];
+    [key: string]: {
+      filterAndGroupBy: string;
+      completeQuery: string;
+      saved_section: string;
+      searchText: string;
+      query: string;
+      groupBy: string;
+      parameters?: any[];
+    };
   }) {
     this.applyFilterListener.next(value);
   }
@@ -1386,5 +1389,13 @@ export class CommonService {
 
   getSocketConnected() {
     return this.socketConnected;
+  }
+
+  setPreviousUrl(url: string) {
+    this.previousUrl = url;
+  }
+
+  getPreviousUrl() {
+    return this.previousUrl;
   }
 }

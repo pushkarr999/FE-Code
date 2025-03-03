@@ -87,7 +87,7 @@ export class MainComponent {
     name: 'Viewmap Mode',
     valRepresentation: 19,
     visibility: 2,
-    canEdit: true,
+    edit: { isEditable: true },
   };
 
   ngOnDestroy() {
@@ -131,7 +131,6 @@ export class MainComponent {
     //   }, 100); // Small delay to ensure navigation completes before reload
     // });
 
-
     //to trigger re-rendering (unstable)
     // this.shouldRerender = true;
     // setTimeout(() => {
@@ -143,10 +142,6 @@ export class MainComponent {
     // this.router.navigateByUrl('/', { skipLocationChange: true }).then(() => {
     //   this.router.navigate([this.route.snapshot.url.join('/')]);
     // });
-
-
-
-    
   }
   ngOnInit() {
     console.log('main component init', window.location.host);
@@ -252,8 +247,8 @@ export class MainComponent {
             };
           }
 
-          let developerMode = this.commonService.getDeveloperMode()
-          queryParams = {...queryParams, developer: developerMode}
+          let developerMode = this.commonService.getDeveloperMode();
+          queryParams = { ...queryParams, developer: developerMode };
 
           this.router
             .navigateByUrl('/loader', { skipLocationChange: true })
@@ -392,8 +387,10 @@ export class MainComponent {
           this.magicModeEnabled &&
           !this.router.url.includes('/graphical?')
         ) {
-          let developerMode = this.commonService.getDeveloperMode()
-          this.router.navigate([], { queryParams: { ...params, magic: true, developer: developerMode } });
+          let developerMode = this.commonService.getDeveloperMode();
+          this.router.navigate([], {
+            queryParams: { ...params, magic: true, developer: developerMode },
+          });
         }
 
         if (params['developer'] == 'true') {
@@ -402,7 +399,6 @@ export class MainComponent {
             this.developerModeEnabled,
           );
         }
-
       },
     );
 
@@ -463,13 +459,7 @@ export class MainComponent {
         },
         theme: {},
         elementType: 6,
-        visible: {
-          isVisible: true,
-          condition: {
-            dependentField: [],
-            expr: '',
-          },
-        },
+        isVisible: true,
         valRepresentation: 28,
         fIcon: 'devices',
         name: 'Devices',
@@ -488,7 +478,7 @@ export class MainComponent {
           },
         },
         visibility: 1,
-        canEdit: false,
+        edit: { isEditable: false },
         key: 'devices',
         _id: '00000303',
         fieldviews_id: '00001303',
@@ -602,7 +592,6 @@ export class MainComponent {
       dependent: [],
       parentId: [],
       visibility: 1,
-      canEdit: false,
       isVisible: true,
     },
   };
@@ -624,13 +613,7 @@ export class MainComponent {
           'line-height': '0.975rem',
         },
         elementType: 7,
-        visible: {
-          isVisible: true,
-          condition: {
-            dependentField: [],
-            expr: '',
-          },
-        },
+        isVisible: true,
         valRepresentation: 0,
         fIcon: 'devices',
         name: 'Devices',
@@ -649,7 +632,7 @@ export class MainComponent {
           },
         },
         visibility: 1,
-        canEdit: false,
+        edit: { isEditable: false },
         key: 'devices',
         _id: '00000303',
         fieldviews_id: '00001303',
@@ -763,7 +746,6 @@ export class MainComponent {
       dependent: [],
       parentId: [],
       visibility: 1,
-      canEdit: false,
       isVisible: true,
     },
   };
@@ -1031,7 +1013,7 @@ export class MainComponent {
         if (modelExists) {
           if (this.router.url.includes('main')) {
             let lowestYChild: any | null = null;
-            
+
             this.getFirstModel(this.navbarPolicy['body']);
             if (this.firstElement != null) {
               let urlView: string =
@@ -1107,8 +1089,8 @@ export class MainComponent {
               this.router
                 .navigateByUrl('/loader', { skipLocationChange: true })
                 .then(() => {
-                  let developerMode = this.commonService.getDeveloperMode()
-                  queryParam ={...queryParam, developer:developerMode}
+                  let developerMode = this.commonService.getDeveloperMode();
+                  queryParam = { ...queryParam, developer: developerMode };
                   this.router.navigate([urlView], { queryParams: queryParam });
                 });
             } else {
@@ -1229,9 +1211,9 @@ export class MainComponent {
               ).y &&
             currentChild.valRepresentation != 14) // CHECK IF ACCORDION && currentChild.valRepresentation != 14
         ) {
-          //for filtering access/view 
-          if(currentChild?.visible && currentChild.visible?.isVisible == true)
-          this.firstElement = currentChild;
+          //for filtering access/view
+          if (currentChild?.visible && currentChild.visible?.isVisible == true)
+            this.firstElement = currentChild;
         } else if (
           currentChild.valRepresentation === 14 &&
           currentChild['childs'] &&
@@ -1460,7 +1442,7 @@ export class MainComponent {
         id = navbarfields[obj];
       }
     }
-    let developerMode = this.commonService.getDeveloperMode()
+    let developerMode = this.commonService.getDeveloperMode();
     console.log('Routing to user account page...', id);
     // this.router.navigate([`/detail?resourceId=${userCredentials.orgId}&collection=users&collectionId=${id}&tabId=${id}`])
     this.router
@@ -1611,7 +1593,8 @@ export class MainComponent {
         const queryParam: any = {};
         for (let qP of qParams) {
           const [key, value] = qP.split('=');
-          if (key !== 'magic') {  // && key !== 'developer'
+          if (key !== 'magic') {
+            // && key !== 'developer'
             queryParam[key] = value;
           }
         }
@@ -1723,7 +1706,7 @@ export class MainComponent {
     localStorage.clear();
     sessionStorage.clear();
     //resetting developer mode
-    this.commonService.setDeveloperModeSubscription(false)
+    this.commonService.setDeveloperModeSubscription(false);
     this.router.navigate(['/login']);
   }
 
@@ -1745,16 +1728,19 @@ export class MainComponent {
 
     //Check if id is visible then assign
 
-    if(this.navbarPolicy['body']?.[id]?.visible && this.navbarPolicy['body']?.[id]?.visible.isVisible == false){
-      console.log('curretchild, Alert',this.navbarPolicy['body'][id],)
+    if (
+      this.navbarPolicy['body']?.[id]?.visible &&
+      this.navbarPolicy['body']?.[id]?.visible.isVisible == false
+    ) {
+      console.log('curretchild, Alert', this.navbarPolicy['body'][id]);
+    } else {
+      console.log(
+        'curretchild, No Alert',
+        this.navbarPolicy['body']?.[id],
+        id,
+        this.navbarPolicy,
+      );
     }
-    else{
-      console.log('curretchild, No Alert',this.navbarPolicy['body']?.[id],id,this.navbarPolicy)
-    }
-
-
-
-
 
     // let navBarBody = this.navbarPolicy['body']
     // let firstItem:any;
@@ -1780,7 +1766,7 @@ export class MainComponent {
     //           ).y &&
     //         currentChild.valRepresentation != 14) // CHECK IF ACCORDION && currentChild.valRepresentation != 14
     //     ) {
-    //       //for filtering access/view 
+    //       //for filtering access/view
     //       if(currentChild?.visible && currentChild.visible?.isVisible == true)
     //       firstItem = currentChild;
     //       console.log(currentChild,'curretchild')
@@ -1802,16 +1788,12 @@ export class MainComponent {
     //   );
     // }
     // else{
-      this.navbarPolicy['body'] = this.setSelectedModel(
-        this.navbarPolicy['body'],
-        id,
-        collectionId,
-      );
+    this.navbarPolicy['body'] = this.setSelectedModel(
+      this.navbarPolicy['body'],
+      id,
+      collectionId,
+    );
     // }
-
-
-
-
 
     if (this.selectedElement != null) {
       const getLastBreadcrumb = sessionStorage.getItem('lastBreadcrumb');

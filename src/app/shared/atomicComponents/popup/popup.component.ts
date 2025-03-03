@@ -37,7 +37,7 @@ export class PopupComponent implements OnInit, AfterViewInit {
     private snackBar: MatSnackBar,
     private commonService: CommonService,
     private backendService: BackendService,
-    private socketService: SocketService
+    private socketService: SocketService,
   ) {}
   noOfColumns: number = 30;
   fixedRowHeight: number = 16;
@@ -89,7 +89,7 @@ export class PopupComponent implements OnInit, AfterViewInit {
       },
     },
     visibility: 1,
-    canEdit: false,
+    edit: { isEditable: false },
     key: 'devices',
     _id: '00000303',
     fieldviews_id: '00001303',
@@ -165,7 +165,7 @@ export class PopupComponent implements OnInit, AfterViewInit {
       },
     },
     visibility: 1,
-    canEdit: false,
+    edit: { isEditable: true },
     key: 'devices',
     _id: '00000303',
     fieldviews_id: '00001303',
@@ -222,7 +222,7 @@ export class PopupComponent implements OnInit, AfterViewInit {
     fIcon: 'modalcross',
     name: '',
     visibility: 1,
-    canEdit: false,
+    edit: { isEditable: true },
     stroke: false,
     elementType: 11,
   };
@@ -243,7 +243,7 @@ export class PopupComponent implements OnInit, AfterViewInit {
     fIcon: 'modalcross',
     name: '',
     visibility: 1,
-    canEdit: false,
+    edit: { isEditable: true },
     stroke: false,
     elementType: 11,
   };
@@ -281,7 +281,7 @@ export class PopupComponent implements OnInit, AfterViewInit {
       },
     },
     visibility: 1,
-    canEdit: false,
+    edit: { isEditable: true },
     key: 'reportsSidebarLink',
     _id: '00000302',
     fieldviews_id: '00001302',
@@ -594,6 +594,9 @@ export class PopupComponent implements OnInit, AfterViewInit {
       // save
       let newCode = this.bodyPolicy['00000123'].fValue;
       let id = this.commonService.getResourceID();
+      if(this.elementData.apiData.key.includes('magicModal')){
+        id = this.commonService.getMagicModalData().resourceId
+      }
       // if (
       //   this.elementData.valRepresentation ===
       //   REV_VAL_REPRESENTATION['CSS_EDITOR']
@@ -611,26 +614,25 @@ export class PopupComponent implements OnInit, AfterViewInit {
             REV_VAL_REPRESENTATION['CSS_EDITOR'] &&
           this.elementData.apiData.key == '1240.theme'
         ) {
-          
-              newCode = this.cssStringToJson(newCode);
+          newCode = this.cssStringToJson(newCode);
 
-              newCode = JSON.parse(newCode);
-            
-          console.log("DATA FOR NAVBAR CSS EDITOR",typeof newCode)
+          newCode = JSON.parse(newCode);
+
+          console.log('DATA FOR NAVBAR CSS EDITOR', typeof newCode);
           this.commonService.setCodeUpdate(newCode);
 
           this.commonService.setDatainMagicNavbar(
             this.elementData.key,
             newCode,
-            'update'
+            'update',
           );
           this.dialogRef.close();
-          return
-        }  else {
+          return;
+        } else {
           console.log(
             'NEW CODE BEFORE PARSE',
             structuredClone(newCode),
-            typeof structuredClone(newCode)
+            typeof structuredClone(newCode),
           );
 
           let value;
@@ -643,13 +645,15 @@ export class PopupComponent implements OnInit, AfterViewInit {
             else {
               value = newCode;
             }
-          }
-          else if(this.elementData.valRepresentation===REV_VAL_REPRESENTATION['CSS_EDITOR']){
+          } else if (
+            this.elementData.valRepresentation ===
+            REV_VAL_REPRESENTATION['CSS_EDITOR']
+          ) {
             if (typeof newCode != 'string') value = JSON.stringify(newCode);
             else {
               value = newCode;
             }
-            console.log("Value for newCOde",value)
+            console.log('Value for newCOde', value);
           } else if (typeof newCode === 'string') {
             value = JSON.parse(newCode);
           } else {
@@ -658,7 +662,7 @@ export class PopupComponent implements OnInit, AfterViewInit {
 
           fieldData = [
             {
-              [this.elementData.apiData.key]: value,
+              [this.elementData.apiData.key.includes("magicModal") ? this.elementData.apiData.key.replace('magicModal','') : this.elementData.apiData.key]: value,
               _id: id,
             },
           ];
@@ -666,7 +670,7 @@ export class PopupComponent implements OnInit, AfterViewInit {
           console.log(
             'NEW CODE BEFORE PARSE',
             structuredClone(newCode),
-            typeof structuredClone(newCode)
+            typeof structuredClone(newCode),
           );
         }
         let data: any = {
@@ -682,7 +686,7 @@ export class PopupComponent implements OnInit, AfterViewInit {
           data = {
             ...data,
             viewMapId: parseInt(
-              this.elementData?.viewmapId ? this.elementData?.viewmapId : ''
+              this.elementData?.viewmapId ? this.elementData?.viewmapId : '',
             )
               .toString()
               .padStart(8, '0'),
@@ -694,20 +698,20 @@ export class PopupComponent implements OnInit, AfterViewInit {
           data,
           typeof structuredClone(newCode),
           structuredClone(newCode),
-          this.inputValue, typeof this.inputValue
+          this.inputValue,
+          typeof this.inputValue,
         );
         if (
-          ((this.inputValue == undefined ||
+          (this.inputValue == undefined ||
             Object.entries(this.inputValue).length == 0) &&
-            (newCode == undefined) ||
-          newCode == '')
+          (newCode == undefined || newCode == '')
         ) {
           console.log(
             'NEW CODE AND OLD CODE',
             typeof newCode,
             newCode,
             typeof this.inputValue,
-            this.inputValue
+            this.inputValue,
           );
           this.dialogRef.close();
           this.commonService.setCodeUpdate(newCode);
@@ -720,15 +724,15 @@ export class PopupComponent implements OnInit, AfterViewInit {
         //     this.dialogRef.close();
         //   }
         // }
-        else if ((
-          (typeof this.inputValue === 'string' &&
+        else if (
+          ((typeof this.inputValue === 'string' &&
             this.inputValue.trim() !== '') || // Not an empty string
-          (typeof this.inputValue === 'object' &&
-            this.inputValue !== null &&
-            Object.keys(this.inputValue).length > 0 ))&&
-            (typeof newCode === 'string')// Not an empty object
+            (typeof this.inputValue === 'object' &&
+              this.inputValue !== null &&
+              Object.keys(this.inputValue).length > 0)) &&
+          typeof newCode === 'string' // Not an empty object
         ) {
-          if (newCode === undefined || newCode === null || newCode === '') {
+          if (newCode === undefined || newCode === null) {
             this.dialogRef.close();
           } else if (typeof newCode === 'string') {
             let isDifferent = false;
@@ -736,7 +740,7 @@ export class PopupComponent implements OnInit, AfterViewInit {
             try {
               // Attempt to parse inputValue and newCode if they are valid JSON
               const parsedInputValue = JSON.parse(
-                JSON.stringify(this.inputValue)
+                JSON.stringify(this.inputValue),
               );
               const parsedNewCode = JSON.parse(newCode);
               console.log(
@@ -745,7 +749,7 @@ export class PopupComponent implements OnInit, AfterViewInit {
                 newCode,
                 typeof this.inputValue,
                 this.inputValue,
-                isDifferent
+                isDifferent,
               );
 
               // Compare the parsed objects
@@ -783,7 +787,7 @@ export class PopupComponent implements OnInit, AfterViewInit {
                 (result: any) => {
                   this.snackBar.openFromComponent(
                     ToasterComponent,
-                    showAPIStatus(result.data, result.message, 'Update')
+                    showAPIStatus(result.data, result.message, 'Update'),
                   );
                   this.dialogRef.close();
                   this.commonService.setCodeUpdate(newCode);
@@ -792,21 +796,44 @@ export class PopupComponent implements OnInit, AfterViewInit {
                     (fieldData = {
                       [this.elementData.apiData.key]: newCode,
                       _id: id,
-                    })
+                    }),
                   );
                 },
                 (error: any) => {
                   this.snackBar.openFromComponent(
                     ToasterComponent,
-                    showAPIStatus([], error.error.message, 'Update')
+                    showAPIStatus([], error.error.message, 'Update'),
                   );
-                }
+                },
               );
             } else {
               this.dialogRef.close();
               this.commonService.setCodeUpdate(newCode);
             }
           }
+        } else if (
+          ((typeof this.inputValue === 'string' &&
+            this.inputValue.trim() == '') || // Not an empty string
+            (typeof this.inputValue === 'object' &&
+              this.inputValue == null &&
+              Object.keys(this.inputValue).length == 0)) &&
+          (newCode != undefined || newCode != '')
+        ) {
+          this.backendService.updateAPI(data).subscribe((result: any) => {
+            this.snackBar.openFromComponent(
+              ToasterComponent,
+              showAPIStatus(result.data, result.message, 'Update'),
+            );
+            this.dialogRef.close();
+            console.log('For css editor', newCode, typeof newCode);
+            this.commonService.setCodeUpdate(newCode);
+          }),
+            (error: any) => {
+              this.snackBar.openFromComponent(
+                ToasterComponent,
+                showAPIStatus([], error.error.message, 'Update'),
+              );
+            };
         } else if (typeof newCode === 'object') {
           let isDifferent = false;
           console.log(
@@ -815,13 +842,13 @@ export class PopupComponent implements OnInit, AfterViewInit {
             newCode,
             typeof this.inputValue,
             this.inputValue,
-            isDifferent
+            isDifferent,
           );
 
           try {
             // Attempt to parse inputValue and newCode if they are valid JSON
             const parsedInputValue = JSON.parse(
-              JSON.stringify(this.inputValue)
+              JSON.stringify(this.inputValue),
             );
             const parsedNewCode = JSON.parse(newCode);
 
@@ -870,23 +897,23 @@ export class PopupComponent implements OnInit, AfterViewInit {
               this.commonService.setDatainMagicNavbar(
                 this.elementData.key,
                 newCode,
-                'update'
+                'update',
               );
               this.dialogRef.close();
             } else {
               this.backendService.updateAPI(data).subscribe((result: any) => {
                 this.snackBar.openFromComponent(
                   ToasterComponent,
-                  showAPIStatus(result.data, result.message, 'Update')
+                  showAPIStatus(result.data, result.message, 'Update'),
                 );
                 this.dialogRef.close();
-                console.log("For css editor",newCode,typeof newCode)
+                console.log('For css editor', newCode, typeof newCode);
                 this.commonService.setCodeUpdate(newCode);
               }),
                 (error: any) => {
                   this.snackBar.openFromComponent(
                     ToasterComponent,
-                    showAPIStatus([], error.error.message, 'Update')
+                    showAPIStatus([], error.error.message, 'Update'),
                   );
                 };
             }
@@ -894,8 +921,90 @@ export class PopupComponent implements OnInit, AfterViewInit {
             this.dialogRef.close();
             this.commonService.setCodeUpdate(newCode);
           }
-        } else if(newCode===undefined){
+        } else if (newCode === undefined) {
           this.dialogRef.close();
+        } else if (
+          (this.inputValue != undefined ||
+            Object.entries(this.inputValue).length != 0) &&
+          (newCode == undefined || newCode == '')
+        ) {
+          if (typeof newCode === 'string') {
+            let isDifferent = false;
+
+            try {
+              // Attempt to parse inputValue and newCode if they are valid JSON
+              const parsedInputValue = JSON.parse(
+                JSON.stringify(this.inputValue),
+              );
+              const parsedNewCode = JSON.parse(newCode);
+              console.log(
+                'NEW CODE AND OLD CODE',
+                typeof newCode,
+                newCode,
+                typeof this.inputValue,
+                this.inputValue,
+                isDifferent,
+              );
+
+              // Compare the parsed objects
+              isDifferent =
+                JSON.stringify(parsedInputValue) !==
+                JSON.stringify(parsedNewCode);
+            } catch (e) {
+              // Fallback to string/object comparison if parsing fails (e.g., functions present)
+              if (
+                typeof newCode === 'string' &&
+                typeof this.inputValue === 'string'
+              ) {
+                isDifferent = newCode !== this.inputValue;
+              } else if (
+                typeof newCode === 'object' &&
+                typeof this.inputValue === 'object'
+              ) {
+                isDifferent =
+                  JSON.stringify(newCode) !== JSON.stringify(this.inputValue);
+              } else if (
+                typeof newCode === 'string' &&
+                typeof this.inputValue === 'object'
+              ) {
+                isDifferent = newCode !== JSON.stringify(this.inputValue);
+              } else if (
+                typeof newCode == 'object' &&
+                typeof this.inputValue == 'string'
+              ) {
+                isDifferent = JSON.stringify(newCode) !== this.inputValue;
+              }
+            }
+
+            if (isDifferent) {
+              this.backendService.updateAPI(data).subscribe(
+                (result: any) => {
+                  this.snackBar.openFromComponent(
+                    ToasterComponent,
+                    showAPIStatus(result.data, result.message, 'Update'),
+                  );
+                  this.dialogRef.close();
+                  this.commonService.setCodeUpdate(newCode);
+
+                  this.socketService.emitData(
+                    (fieldData = {
+                      [this.elementData.apiData.key]: newCode,
+                      _id: id,
+                    }),
+                  );
+                },
+                (error: any) => {
+                  this.snackBar.openFromComponent(
+                    ToasterComponent,
+                    showAPIStatus([], error.error.message, 'Update'),
+                  );
+                },
+              );
+            } else {
+              this.dialogRef.close();
+              this.commonService.setCodeUpdate(newCode);
+            }
+          }
         }
       } else {
         console.log('In Else of popup');

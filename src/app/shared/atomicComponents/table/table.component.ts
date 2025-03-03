@@ -118,6 +118,7 @@ export class TableComponent implements OnChanges, AfterViewInit {
   @Input() appliedGroup = false;
   @Input() calledFromTableGroupby = false;
   @Input() isInsideTableCard = false;
+  @Input() sourceFieldView?: string = '';
 
   showHiddenElements: boolean = false;
   childOfArray = [];
@@ -249,7 +250,7 @@ export class TableComponent implements OnChanges, AfterViewInit {
       this.commonService.handleSelect({
         field: this.columns[selectedElement.key],
         action: 'edit',
-        parentGrid:'table',
+        parentGrid: 'table',
         gridType: selectedElement.grid,
       });
 
@@ -275,9 +276,6 @@ export class TableComponent implements OnChanges, AfterViewInit {
 
       let height = this.dataSource.data.length * 32 + 32;
 
-      if (this.isInsideTableCard) {
-        // height += 32;
-      }
       //Minus 6 because the vertical scroll is of that width
       let width = element.offsetWidth - 6;
 
@@ -295,10 +293,10 @@ export class TableComponent implements OnChanges, AfterViewInit {
           .forEach((key: string, index: number) => {
             if (this.columns !== undefined) {
               let column = this.columns[key];
-              if (
-                (column.key === '_id' ||
-                  column.key === 'name' ||
-                  column.visible.isVisible) &&
+              // (column.key === '_id' ||
+              //   column.key === 'name' ||
+              if ((
+                  column['1240'].isVisible) &&
                 !this.magicModeEnabled
               ) {
                 this.totalColumnsInTable += column['1240']?.layout.cols || 5;
@@ -314,10 +312,10 @@ export class TableComponent implements OnChanges, AfterViewInit {
                   : column['1240'].layout.cols;
               }
               //Maintaining visible column object
+              // column.key === '_id' ||
+              // column.key === 'name' ||
               if (
-                column.key === '_id' ||
-                column.key === 'name' ||
-                column.visible.isVisible
+                column['1240'].isVisible
               ) {
                 visibleCol[key] = structuredClone(column);
               }
@@ -409,6 +407,9 @@ export class TableComponent implements OnChanges, AfterViewInit {
                   `${visibleCol[visibleC].fieldviews_id}${this.gridKey}${visibleC}`,
                 );
 
+                if(index === 0 && visibleCol[visibleC]['1240'].layout.x != 0){
+                  visibleCol[visibleC]['1240'].layout.x = 0
+                }
                 if (
                   visibleCol[visibleColKeys[index - 1]] &&
                   visibleCol[visibleColKeys[index - 1]]['1240'].layout.x !=
@@ -746,7 +747,7 @@ export class TableComponent implements OnChanges, AfterViewInit {
             this.commonService.handleSelect({
               field: {},
               action: 'deselect',
-              parentGrid:'table',
+              parentGrid: 'table',
             });
           } else {
             this.commonService.setMagicModeLoaderListener(false);
@@ -1537,7 +1538,7 @@ export class TableComponent implements OnChanges, AfterViewInit {
             this.commonService.handleSelect({
               field: this.element,
               action: 'edit',
-              parentGrid:'table',
+              parentGrid: 'table',
             });
             setTimeout(() => {
               this.commonService.setSelectedElementKey(elementKey);
@@ -1564,7 +1565,7 @@ export class TableComponent implements OnChanges, AfterViewInit {
               field: this.columns[elementKey.key],
               action: 'edit',
               gridType: elementKey.grid,
-              parentGrid:'table',
+              parentGrid: 'table',
             });
 
             // this.commonService.setMagicModeLoaderListener(true);
@@ -1628,7 +1629,7 @@ export class TableComponent implements OnChanges, AfterViewInit {
             this.commonService.handleSelect({
               field: this.columns[preSelectedElement.key],
               action: 'deselect',
-              parentGrid:'table',
+              parentGrid: 'table',
             });
             this.itemSelected = false;
             setTimeout(() => {
@@ -1674,7 +1675,7 @@ export class TableComponent implements OnChanges, AfterViewInit {
             this.commonService.handleSelect({
               field: this.columns[elementKey.key],
               action: 'edit',
-              parentGrid:'table',
+              parentGrid: 'table',
             });
             this.itemSelected = true;
             setTimeout(() => {
@@ -1729,7 +1730,7 @@ export class TableComponent implements OnChanges, AfterViewInit {
             this.commonService.handleSelect({
               field: this.element,
               action: 'deselect',
-              parentGrid:'table',
+              parentGrid: 'table',
             });
             this.itemSelected = false;
             setTimeout(() => {
@@ -1912,11 +1913,14 @@ export class TableComponent implements OnChanges, AfterViewInit {
 
   callCta(column: FieldInterface, row: any, index: number, event?: Event) {
     if (event != undefined) event.stopPropagation();
-    if (!column.access_control || (this.element.editMode && column.key !== 'check') || row['_id'] == '--')
+    if (
+      !column.access_control ||
+      (this.element.editMode && column.key !== 'check') ||
+      row['_id'] == '--'
+    )
       return;
     const magicModeEnabled = this.commonService.getMagicMode();
 
-    console.log('Table Clicked', structuredClone(column), row);
     if (!magicModeEnabled) {
       let cta = column.cta;
 
@@ -1934,7 +1938,7 @@ export class TableComponent implements OnChanges, AfterViewInit {
         this.commonService.callCta(column);
       } else if (column.key === 'check') {
         console.log('Check clicked ', column);
-        if (column?.canEdit) {
+        if (column?.edit?.isEditable) {
           if (index == -1) {
             this.selectAllCheckBox = !this.selectAllCheckBox;
             if (this.sfgData.sfg_type === 'group') {
@@ -2239,6 +2243,7 @@ export class TableComponent implements OnChanges, AfterViewInit {
       fieldViews['1240']['layout'].rows = 1;
       fieldViews['1240']['layout'].cols = 5;
       fieldViews['1240'].visibility = 3;
+      fieldViews['1240']['isVisible'] = true;
       fields['typeId'] = ['00000000'];
       let fType = fields['fType'];
       fieldViews['1240'].valRepresentation =
@@ -2415,6 +2420,7 @@ export class TableComponent implements OnChanges, AfterViewInit {
       '1240': {
         layout: item.layout,
         visibility: 3,
+        isVisible: true,
         valRepresentation: DEFAULT_VALREPS_FOR_TABLE[fType].read,
         readRepresentation: DEFAULT_VALREPS_FOR_TABLE[fType].read,
         editRepresentation: DEFAULT_VALREPS_FOR_TABLE[fType].edit,
@@ -2459,7 +2465,7 @@ export class TableComponent implements OnChanges, AfterViewInit {
           this.commonService.handleSelect({
             field: floatingWindow,
             action: action, // can be existingField
-            parentGrid:'table',
+            parentGrid: 'table',
           });
           this.createdFieldView = result.data;
           this.updateViewMap(
@@ -3060,7 +3066,7 @@ export class TableComponent implements OnChanges, AfterViewInit {
           this.commonService.handleSelect({
             field: floatingWindow,
             action: 'create', // can be existingField
-            parentGrid:'table',
+            parentGrid: 'table',
           });
           this.updateViewMap(
             fieldId,
@@ -3092,14 +3098,22 @@ export class TableComponent implements OnChanges, AfterViewInit {
 
     if (this.magicModeEnabled) {
       element['isTable'] = 'true';
-      this.commonService.handleSelect({ field: element, action: 'edit',parentGrid:'table', });
+      this.commonService.handleSelect({
+        field: element,
+        action: 'edit',
+        parentGrid: 'table',
+      });
     }
   }
 
   openTableProperties(element: FieldInterface) {
     if (this.magicModeEnabled) {
       element['isTable'] = 'true';
-      this.commonService.handleSelect({ field: element, action: 'edit',parentGrid:'table', });
+      this.commonService.handleSelect({
+        field: element,
+        action: 'edit',
+        parentGrid: 'table',
+      });
     }
   }
 

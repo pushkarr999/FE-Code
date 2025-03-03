@@ -352,12 +352,6 @@ export class NavbarComponent {
       ) {
         element.layout.y = totalY;
         totalY += element?.layout.rows;
-        // console.log(
-        //   'Dorr',
-        //   structuredClone(element.layout.y),
-        //   structuredClone(totalY),
-        //   element.name,
-        // );
       }
     }
 

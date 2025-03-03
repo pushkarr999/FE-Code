@@ -4,7 +4,9 @@
       [ngStyle]="element.theme"
       class="buttonStyle"
       mat-flat-button
-      [disabled]="element.disabled || !element.canEdit"
+      [disabled]="
+        element.disabled || (element.edit && !element.edit.isEditable)
+      "
       color="primary"
       (click)="openEditMode($event)"
     >
@@ -37,6 +39,7 @@
         [totalColumns]="60"
         [autoHeight]="true"
         [isInsideTableCard]="true"
+        [sourceFieldView]="element.fieldviews_id"
       ></app-ui-builder>
 
       <app-ui-builder
@@ -53,6 +56,7 @@
         [autoHeight]="false"
         [sfgData]="sfgData"
         [isInsideTableCard]="true"
+        [sourceFieldView]="element.fieldviews_id"
       ></app-ui-builder>
     </div>
     <div *ngIf="tableCardLoading" class="overlayLoader"></div>

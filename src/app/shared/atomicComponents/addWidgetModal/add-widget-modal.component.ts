@@ -74,7 +74,7 @@ export class AddWidgetModalComponent {
         },
       },
     },
-    canEdit: true,
+    edit: { isEditable: true },
     key: 'fields.addResource',
     _id: '00000000',
     fieldviews_id: '00000000',
@@ -96,7 +96,7 @@ export class AddWidgetModalComponent {
     fIcon: 'modalcross',
     name: '',
     visibility: 1,
-    canEdit: false,
+    edit: { isEditable: true },
     stroke: false,
     white: true,
     elementType: 11,
@@ -298,6 +298,17 @@ export class AddWidgetModalComponent {
           );
         },
       );
+    } else {
+      this.snackBar.openFromComponent(ToasterComponent, {
+        duration: 5000,
+        horizontalPosition: 'start',
+        verticalPosition: 'bottom',
+        data: {
+          isError: true,
+          title: 'Error',
+          message: 'Please select one widget',
+        },
+      });
     }
   }
 
@@ -448,6 +459,7 @@ export class AddWidgetModalComponent {
             x: 0,
             y: 0,
           },
+          isVisible: true,
         },
       },
     };

@@ -22,7 +22,7 @@
           (element?.visibility !== undefined &&
             element?.visibility !== VISIBILITY_ENUM['VALUE']))
       "
-      [ngClass]="{ 'disabled-label': !element.canEdit }"
+      [ngClass]="{ 'disabled-label': element.edit && !element.edit.isEditable }"
       #labelContent
       [customToolTip]="tooltipText != undefined ? tooltipText : ''"
       >{{ element.name }}
@@ -73,7 +73,13 @@
       [customToolTip]="element.help"
     ></mat-icon>
   </div>
-
+  <!-- [ngStyle]="{
+    cursor:
+      (element.edit && !element.edit?.isEditable) ||
+      (magicModeEnabled && !inMagicModal)
+        ? 'not-allowed'
+        : 'pointer',
+  }" -->
   <mat-form-field
     [attr.autocomplete]="'new-password'"
     autocomplete="off"
@@ -87,14 +93,7 @@
             element?.visibility !== VISIBILITY_ENUM['VALUE'])),
     }"
     class="textBox small"
-    [ngStyle]="{
-      cursor:
-        !element.canEdit ||
-        !element.edit?.isEditable ||
-        (magicModeEnabled && !inMagicModal)
-          ? 'not-allowed'
-          : 'pointer',
-    }"
+    
     appearance="outline"
     *ngIf="
       element &&
@@ -139,20 +138,20 @@
       matInput
       [ngStyle]="{
         cursor:
-          element.canEdit && (!magicModeEnabled || inMagicModal)
+          element.edit &&
+          element.edit.isEditable &&
+          (!magicModeEnabled || inMagicModal)
             ? 'text'
             : 'not-allowed',
       }"
-      [disabled]="
-        !element.canEdit || (magicModeEnabled && !inMagicModal) || isEditable()
-      "
+      [readonly]="(magicModeEnabled && !inMagicModal) || isEditable()"
       [placeholder]="
         element &&
         ((element[1240] &&
-          element[1240].valRepresentation !== undefined &&
-          element[1240].valRepresentation ==
-            REV_VAL_REPRESENTATION['PASSWORD_TEXTBOX']) ||
-          (element.valRepresentation !== undefined &&
+        element[1240].valRepresentation !== undefined &&
+        element[1240].valRepresentation ==
+        REV_VAL_REPRESENTATION['PASSWORD_TEXTBOX']) ||
+        (element.valRepresentation !== undefined &&
             element.valRepresentation ==
               REV_VAL_REPRESENTATION['PASSWORD_TEXTBOX']))
           ? '*****'
@@ -160,6 +159,7 @@
       "
       (change)="valueChanged(element.fValue)"
     />
+    <!-- [disabled]="(magicModeEnabled && !inMagicModal) || isEditable()" -->
     <!-- <mat-icon
       *ngIf="element['1240'].valRepresentation == 11 && element.fIcon"
       [svgIcon]="element.fIcon"

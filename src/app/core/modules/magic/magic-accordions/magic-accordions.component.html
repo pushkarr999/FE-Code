@@ -51,7 +51,9 @@
         (emitClick)="setProperty($event, '1440.isVisible')"
         [element]="{
           name: 'Hide',
-          canEdit: true,
+          edit: {
+            isEditable: true,
+          },
           key: '1440.isVisible',
           fValue: element['1440.isVisible'],
         }"
@@ -135,16 +137,19 @@
     </mat-expansion-panel-header>
 
     <div class="fieldViewsTab">
-      <!-- <app-magic-checkbox
-        [selectedElement]="element"
-        (emitClick)="setProperty($event, '1240.isVisible')"
+      <!-- [selectedElement]="element" -->
+      <app-magic-toggle
+        (emitToggle)="setProperty($event, '1240.isVisible')"
         [element]="{
-          name: 'Hide',
-          canEdit: true,
+          name: 'Visible',
+          edit: {
+            isEditable: true,
+          },
           key: '1240.isVisible',
+          visibility: 2,
           fValue: element['1240.isVisible'],
         }"
-      ></app-magic-checkbox> -->
+      ></app-magic-toggle>
       <app-magic-textarea
         [selectedElement]="element"
         [element]="{
@@ -152,81 +157,20 @@
           fIcon: 'fullscreen',
           key: '1240.theme',
           fValue: element['1240.theme'],
-          canEdit: true,
+          edit: {
+            isEditable: true,
+          },
         }"
       ></app-magic-textarea>
-      <!-- <app-magic-dropdown
-        [element]="defaultViewDropdown1240"
-        *ngIf="element.fType == 12"
-        (selectEmitter)="setProperty($event.value, defaultViewDropdown1240.key)"
-      ></app-magic-dropdown> -->
-      <!-- <app-magic-dropdown
-        *ngIf="element.fType == 3 && !isSubView"
-        [element]="stringDropdown1240"
-        (selectEmitter)="setProperty($event.value, stringDropdown1240.key)"
-      ></app-magic-dropdown> -->
+
       <app-magic-dropdown
         *ngIf="!isSubView"
         [element]="commonVisualisationDropdown"
-        (selectEmitter)="setProperty($event.value, commonVisualisationDropdown.key)"
-      ></app-magic-dropdown>
-      <!-- <app-magic-dropdown
-        *ngIf="element.fType == 4 && !isSubView"
-        [element]="selectionDropdown1240"
-        (selectEmitter)="setProperty($event.value, selectionDropdown1240.key)"
-      ></app-magic-dropdown>
-      <app-magic-dropdown
-        *ngIf="(element.fType == 1 || element.fType == 2) && !isSubView"
-        [element]="intFloatDropdown1240"
-        (selectEmitter)="setProperty($event.value, intFloatDropdown1240.key)"
-      ></app-magic-dropdown>
-      <app-magic-dropdown
-        *ngIf="element.fType == 0 && !isSubView"
-        [element]="booleanDropdown1240"
-        (selectEmitter)="setProperty($event.value, booleanDropdown1240.key)"
-      ></app-magic-dropdown>
-      <app-magic-dropdown
-        *ngIf="element.fType == 5 && !isSubView"
-        [element]="dateTimeDropdown1240"
-        (selectEmitter)="setProperty($event.value, dateTimeDropdown1240.key)"
-      ></app-magic-dropdown>
-      <app-magic-dropdown
-        *ngIf="element.fType == 7 && !isSubView"
-        [element]="manyToOneDropdown1240"
-        (selectEmitter)="setProperty($event.value, manyToOneDropdown1240.key)"
-      ></app-magic-dropdown>
-      <app-magic-dropdown
-        *ngIf="element.fType == 8 && !isSubView"
-        [element]="manyToManyDropdown1240"
-        (selectEmitter)="setProperty($event.value, manyToManyDropdown1240.key)"
-      ></app-magic-dropdown>
-      <app-magic-dropdown
-        *ngIf="element.fType == 6 && !isSubView"
-        [element]="oneToManyDropdown1240"
-        (selectEmitter)="setProperty($event.value, oneToManyDropdown1240.key)"
-      ></app-magic-dropdown>
-      <app-magic-dropdown
-        *ngIf="element.fType == 9 && !isSubView"
-        [element]="relatedDropdown1240"
-        (selectEmitter)="setProperty($event.value, relatedDropdown1240.key)"
-      ></app-magic-dropdown>
-      <app-magic-dropdown
-        *ngIf="element.fType == 16 && !isSubView"
-        [element]="multiSelectionDropdown1240"
         (selectEmitter)="
-          setProperty($event.value, multiSelectionDropdown1240.key)
+          setProperty($event.value, commonVisualisationDropdown.key)
         "
       ></app-magic-dropdown>
-      <app-magic-dropdown
-        *ngIf="element.fType == 17 && !isSubView"
-        [element]="dateDropdown1240"
-        (selectEmitter)="setProperty($event.value, dateDropdown1240.key)"
-      ></app-magic-dropdown>
-      <app-magic-dropdown
-        *ngIf="element.fType == 18 && !isSubView"
-        [element]="timeDropdown1240"
-        (selectEmitter)="setProperty($event.value, timeDropdown1240.key)"
-      ></app-magic-dropdown> -->
+
       <app-magic-dropdown
         *ngIf="isColumn && isColumn != undefined && isSubView"
         [element]="editVisualizationDropdown"
@@ -243,7 +187,11 @@
       ></app-magic-dropdown>
 
       <app-magic-dropdown
-        *ngIf="element['1240.valRepresentation'] == 58"
+        *ngIf="
+          element['1240.valRepresentation'] == 58 ||
+          element['1240.readRepresentation'] == 58 ||
+          element['1240.editRepresentation'] == 58
+        "
         [element]="unixFormat"
         (selectEmitter)="setProperty($event.value, unixFormat.key)"
         [isTimeDropdown]="true"
@@ -253,12 +201,6 @@
         *ngIf="element['1240.valRepresentation'] != 44"
         (selectEmitter)="setProperty($event.value, visibilityDropdown.key)"
       ></app-magic-dropdown>
-      <!-- <app-magic-textarea [element]="{
-          name: 'Change theme',
-          fIcon: 'fullscreen',
-          fValue: element['1240.theme']
-        }" [selectedElement]="element"></app-magic-textarea> -->
-      <!-- [element]="{name:'Change theme',fIcon:'fullscreen',fValue: { display:'block',border:'1px solid red'}}" -->
     </div>
   </mat-expansion-panel>
 
@@ -268,16 +210,6 @@
     </mat-expansion-panel-header>
 
     <div class="fieldViewsTab">
-      <!-- <app-magic-checkbox
-        [selectedElement]="element"
-        (emitClick)="setProperty($event, '900.isVisible')"
-        [element]="{
-          name: 'Hide',
-          canEdit: true,
-          key: '900.isVisible',
-          fValue: element['900.isVisible'],
-        }"
-      ></app-magic-checkbox> -->
       <app-magic-textarea
         [selectedElement]="element"
         [element]="{
@@ -339,13 +271,6 @@
           setProperty($event.value, multiSelectionDropdown900.key)
         "
       ></app-magic-dropdown>
-
-      <!-- <app-magic-textarea [element]="{
-          name: 'Change theme',
-          fIcon: 'fullscreen',
-          fValue: element['900.theme']
-        }" [selectedElement]="element"></app-magic-textarea> -->
-      <!-- [element]="{name:'Change theme',fIcon:'fullscreen',fValue: { display:'block',border:'1px solid red'}}" -->
     </div>
   </mat-expansion-panel>
 
@@ -355,16 +280,6 @@
     </mat-expansion-panel-header>
 
     <div class="fieldViewsTab">
-      <!-- <app-magic-checkbox
-        [selectedElement]="element"
-        (emitClick)="setProperty($event, '600.isVisible')"
-        [element]="{
-          name: 'Hide',
-          canEdit: true,
-          key: '600.isVisible',
-          fValue: element['600.isVisible'],
-        }"
-      ></app-magic-checkbox> -->
       <app-magic-textarea
         [selectedElement]="element"
         [element]="{
@@ -426,13 +341,6 @@
           setProperty($event.value, multiSelectionDropdown600.key)
         "
       ></app-magic-dropdown>
-
-      <!-- <app-magic-textarea [element]="{
-          name: 'Change theme',
-          fIcon: 'fullscreen',
-          fValue: element['600.theme']
-        }" [selectedElement]="element"></app-magic-textarea> -->
-      <!-- [element]="{name:'Change theme',fIcon:'fullscreen',fValue: { display:'block',border:'1px solid red'}}" -->
     </div>
   </mat-expansion-panel>
 
@@ -442,16 +350,6 @@
     </mat-expansion-panel-header>
 
     <div class="fieldViewsTab">
-      <!-- <app-magic-checkbox
-        [selectedElement]="element"
-        (emitClick)="setProperty($event, '500.isVisible')"
-        [element]="{
-          name: 'Hide',
-          canEdit: true,
-          key: '500.isVisible',
-          fValue: element['500.isVisible'],
-        }"
-      ></app-magic-checkbox> -->
       <app-magic-textarea
         [selectedElement]="element"
         [element]="{
@@ -518,13 +416,6 @@
           setProperty($event.value, multiSelectionDropdown500.key)
         "
       ></app-magic-dropdown>
-
-      <!-- <app-magic-textarea [element]="{
-          name: 'Change theme',
-          fIcon: 'fullscreen',
-          fValue: element['500.theme']
-        }" [selectedElement]="element"></app-magic-textarea> -->
-      <!-- [element]="{name:'Change theme',fIcon:'fullscreen',fValue: { display:'block',border:'1px solid red'}}" -->
     </div>
   </mat-expansion-panel>
 </mat-accordion>

@@ -93,7 +93,7 @@ export class TextareaComponent implements ControlValueAccessor {
         height: '75vh', // '80%', // 55rem
         width: '75vw', //'79%', // 35rem
         panelClass: 'custom-panel-class',
-        data: { element: this.selectedElement,viewmapId:this.viewMapId },
+        data: { element: this.selectedElement, viewmapId: this.viewMapId },
       }) as any;
     } else if (!this.magicModeEnabled || this.inMagicModal) {
       console.log("Calling expression builder from textarea",this.element,this.selectedElement,this.viewMapId)
@@ -101,7 +101,7 @@ export class TextareaComponent implements ControlValueAccessor {
         height: '79.53%', // 55rem
         width: '79.1%', // 35rem
         panelClass: '',
-        data: { element: this.element,viewmapId:this.viewMapId },
+        data: { element: this.element, viewmapId: this.viewMapId },
       }) as any;
     }
   }
@@ -119,10 +119,10 @@ export class TextareaComponent implements ControlValueAccessor {
           buttonLabel: 'Save',
           title: `${this.element?.name} Code Editor`,
           buttonIcon: 'save',
-          valRepresentation:28,
-          apiData:{
-            key:this.element.key,
-            collection:this.element.dbConfig?.source
+          valRepresentation: 28,
+          apiData: {
+            key: this.element.key,
+            collection: this.element.dbConfig?.source,
           },
           key: this.element.name,
           aceType: 'javascript',
@@ -135,7 +135,7 @@ export class TextareaComponent implements ControlValueAccessor {
             // width: '5rem !important',
             // color: '#30D5C8',
             position: 'absolute',
-            right: '1.5rem',
+            // right: '1.5rem',
             width: 'fit-content !important',
             border: '1px solid  #326EE9 !important',
             'border-radius': '4px !important',
@@ -143,7 +143,7 @@ export class TextareaComponent implements ControlValueAccessor {
             fill: '#326EE9',
             stroke: '#326EE9',
           },
-          viewmapId:this.viewMapId ,
+          viewmapId: this.viewMapId,
           modalPolicy: this.codeModalPolicy,
           inMagicModal: this.inMagicModal,
           // toBeUpdated: this.selectedElement['1240.theme'],
@@ -159,10 +159,10 @@ export class TextareaComponent implements ControlValueAccessor {
           title: `${this.element?.name} Code Editor`,
           key: this.element.name,
           aceType: 'javascript',
-          valRepresentation:28,
-          apiData:{
-            key:this.element.key,
-            collection:this.element.dbConfig?.source
+          valRepresentation: 28,
+          apiData: {
+            key: this.element.key,
+            collection: this.element.dbConfig?.source,
           },
           // theme: '{xyz:abcd}',
           theme: this.element.fValue,
@@ -177,7 +177,7 @@ export class TextareaComponent implements ControlValueAccessor {
             position: 'absolute',
             right: '1.5rem',
             '--body-regular': '#326EE9',
-            'margin-right': '1rem',
+            // 'margin-right': '1rem',
             width: 'fit-content !important',
             border: '1px solid  #326EE9 !important',
             'border-radius': '4px !important',
@@ -186,7 +186,7 @@ export class TextareaComponent implements ControlValueAccessor {
             stroke: '#326EE9',
           },
           modalPolicy: this.codeModalPolicy,
-          viewmapId:this.viewMapId ,
+          viewmapId: this.viewMapId,
           inMagicModal: this.inMagicModal,
           // toBeUpdated: this.selectedElement['1240.theme'],
         },
@@ -201,15 +201,15 @@ export class TextareaComponent implements ControlValueAccessor {
         buttonLabel: 'Save',
         buttonIcon: 'save',
         key: this.element.name,
-        valRepresentation:REV_VAL_REPRESENTATION['JSON_EDITOR'],
+        valRepresentation: REV_VAL_REPRESENTATION['JSON_EDITOR'],
         title: `${this.element?.name} JSON Editor`,
         aceType: 'json',
         // theme: '{xyz:abcd}',
         theme: this.element.fValue,
         elementType: 6,
-        apiData:{
-          key:this.element.key,
-          collection:this.element.dbConfig?.source
+        apiData: {
+          key: this.element.key,
+          collection: this.element.dbConfig?.source,
         },
         buttonStyle: {
           '--button-background-color': '#FFFFFF ',
@@ -230,7 +230,7 @@ export class TextareaComponent implements ControlValueAccessor {
         },
         modalPolicy: this.codeModalPolicy,
         inMagicModal: this.inMagicModal,
-        viewmapId:this.viewMapId ,
+        viewmapId: this.viewMapId,
         // toBeUpdated: this.selectedElement['1240.theme'],
       },
     });
@@ -242,11 +242,16 @@ export class TextareaComponent implements ControlValueAccessor {
     this.dialog.open(ValOptionsComponent, {
       height: '41.32rem',
       width: '20rem',
-      data: { action, valOptions, title: this.selectedElement?.name, apiData:{
-        _id:this.selectedElement._id,
-        fieldKey:'valueOptions',
-        collectionKey:'fields'
-      }, },
+      data: {
+        action,
+        valOptions,
+        title: this.selectedElement?.name,
+        apiData: {
+          _id: this.selectedElement._id,
+          fieldKey: 'valueOptions',
+          collectionKey: 'fields',
+        },
+      },
     });
   }
   ngOnInit() {
@@ -350,13 +355,7 @@ export class TextareaComponent implements ControlValueAccessor {
         },
         theme: {},
         elementType: 6,
-        visible: {
-          isVisible: true,
-          condition: {
-            dependentField: [],
-            expr: '',
-          },
-        },
+        isVisible: true,
         valRepresentation: 28,
         fIcon: 'devices',
         name: 'Devices',
@@ -375,7 +374,7 @@ export class TextareaComponent implements ControlValueAccessor {
           },
         },
         visibility: 1,
-        canEdit: false,
+        edit: { isEditable: false },
         key: 'fields',
         _id: '00000002',
         fieldviews_id: '00011959',
@@ -415,13 +414,6 @@ export class TextareaComponent implements ControlValueAccessor {
           expr: '',
         },
         isEditable: true,
-      },
-      visible: {
-        isVisible: true,
-        condition: {
-          dependentField: [],
-          expr: '',
-        },
       },
       updt: {
         updateSource: 0,
@@ -469,7 +461,6 @@ export class TextareaComponent implements ControlValueAccessor {
         control: ['00000001'],
       },
       visibility: 1,
-      canEdit: false,
       isVisible: true,
     },
   };
@@ -557,15 +548,15 @@ export class TextareaComponent implements ControlValueAccessor {
           height: '75vh', //'44.18rem', // 55rem
           width: '75vw', //49rem', // 35rem
           data: {
-            viewmapId:this.viewMapId ,
+            viewmapId: this.viewMapId,
             buttonLabel: 'Save',
             buttonIcon: 'save',
             title: `${this.element?.name} Code Editor`,
             key: this.element.name,
             aceType: 'javascript',
-            apiData:{
-              key:this.element.key,
-              collection:this.element.dbConfig?.source
+            apiData: {
+              key: this.element.key,
+              collection: this.element.dbConfig?.source,
             },
             // theme: '{xyz:abcd}',
             theme: this.element.fValue,
@@ -646,18 +637,18 @@ export class TextareaComponent implements ControlValueAccessor {
     this.dialogRef = this.dialog.open(PopupComponent, {
       height: '75vh', // 55rem
       width: '75vw', // 35rem
-      
+
       data: {
-        viewmapId:this.viewMapId ,
+        viewmapId: this.viewMapId,
         buttonLabel: 'Save',
         buttonIcon: 'save',
         key: this.element.name,
         title: `${this.element?.name} Code Editor`,
         aceType: 'scss',
-        valRepresentation:REV_VAL_REPRESENTATION['CSS_EDITOR'],
-        apiData:{
-          key:this.element.key,
-          collection:this.element.dbConfig?.source
+        valRepresentation: REV_VAL_REPRESENTATION['CSS_EDITOR'],
+        apiData: {
+          key: this.element.key,
+          collection: this.element.dbConfig?.source,
         },
         // theme: '{xyz:abcd}',
         theme: this.element.fValue,
@@ -683,7 +674,7 @@ export class TextareaComponent implements ControlValueAccessor {
                 position: 'absolute',
                 right: '1.5rem',
                 '--body-regular': '#326EE9',
-                'margin-right': '1rem',
+                // 'margin-right': '1rem',
                 width: 'fit-content !important',
                 border: '1px solid  #326EE9 !important',
                 'border-radius': '4px !important',

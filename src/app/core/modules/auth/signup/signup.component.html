@@ -12,7 +12,7 @@
 
   <app-auth-button
     [isLoading]="false"
-    [element]="{ name: 'Continue', canEdit: true }"
+    [element]="{ name: 'Continue', edit: { isEditable: true } }"
     (click)="sendSignupLink()"
   ></app-auth-button>
 

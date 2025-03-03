@@ -86,7 +86,7 @@ export class TimeDropdownComponent
       'font-family': 'poppins',
       'font-weight': '400',
     },
-    canEdit: true,
+    edit: { isEditable: true },
     valRepresentation: 2,
     '1240': {
       cta: {
@@ -148,7 +148,7 @@ export class TimeDropdownComponent
       valRepresentation: 18,
       visibility: 3,
     },
-    canEdit: true,
+    edit: { isEditable: true },
     name: 'Start Time',
     fValue: 0,
   };
@@ -157,7 +157,7 @@ export class TimeDropdownComponent
       valRepresentation: 18,
       visibility: 3,
     },
-    canEdit: true,
+    edit: { isEditable: true },
     fValue: 0,
   };
   // Handles changes to the duration input

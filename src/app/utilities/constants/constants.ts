@@ -112,6 +112,7 @@ export const VAL_REPRESENTATION: EnumInterface = {
   57: 'LIVE_STREAM',
   58: 'READABLE_DATE_TIME',
   59: 'READABLE_DATE_TIME_DROPDOWN',
+  60: 'OBJECT_TO_TEXT',
 };
 export const VALREP_FOR_TYPE: any = {
   0: 19,
@@ -240,16 +241,15 @@ export const GRID_TYPES: EnumInterface = {
 };
 
 export const REV_GRID_TYPES: any = {
-  'ui': 0,
-  'form': 1,
-  'table': 2,
-  'tab': 3,
-  'container': 4,
-  'tabs': 5,
-  'column': 6,
-  'accordion': 7
-}
-;
+  ui: 0,
+  form: 1,
+  table: 2,
+  tab: 3,
+  container: 4,
+  tabs: 5,
+  column: 6,
+  accordion: 7,
+};
 
 export const EXPRESSION_VALUE_TYPE_VAL_REPRESENTATION: EnumInterface = {
   0: '20',
@@ -432,7 +432,7 @@ export const keysToInsertInsideScreen: string[] = [
   'pageNumber',
   'childs',
   'fValue',
-  'canEdit',
+  // 'canEdit',
   'fType',
   'key',
   '_id',
@@ -449,6 +449,8 @@ export const keysToInsertInsideScreen: string[] = [
   'access_view',
   'access_control',
   'accessControl',
+  'isVisible',
+  'relation',
 ];
 
 export const screenSizes: string[] = ['1240'];
@@ -550,7 +552,7 @@ export const FIELDVIEW_PROPERTIES = [
   '1240.fIcon',
   '1440.fIcon',
   '2000.fIcon',
-  '1240.canEdit',
+  // '1240.canEdit',
 
   '500.visibility',
   '600.visibility',
@@ -599,7 +601,6 @@ export const NEW_FIELDS_DATA: DataInterface = {
       },
     },
     {
-      isVisible: true,
       '1240': {
         valRepresentation: 11,
 
@@ -626,8 +627,6 @@ export const NEW_FIELDS_DATA: DataInterface = {
       // },
     },
     {
-      isVisible: true,
-
       '1240': {
         visibility: 1,
         valRepresentation: 11,
@@ -655,7 +654,6 @@ export const NEW_FIELDS_DATA: DataInterface = {
       // visibility: 0,
     },
     {
-      isVisible: true,
       '1240': {
         valRepresentation: 11,
 
@@ -682,7 +680,6 @@ export const NEW_FIELDS_DATA: DataInterface = {
       },
     },
     {
-      isVisible: true,
       '1240': {
         valRepresentation: 19,
 
@@ -704,7 +701,6 @@ export const NEW_FIELDS_DATA: DataInterface = {
       },
     },
     {
-      isVisible: true,
       '1240': {
         valRepresentation: 18,
 
@@ -726,7 +722,6 @@ export const NEW_FIELDS_DATA: DataInterface = {
       },
     },
     {
-      isVisible: true,
       '1240': {
         valRepresentation: 20,
 
@@ -741,6 +736,12 @@ export const NEW_FIELDS_DATA: DataInterface = {
     {
       fType: 6,
       valueType: 8,
+      create: {
+        canStore: false,
+      },
+      edit: {
+        isEditable: false,
+      },
       dbConfig: {
         source: 'devices',
         idex: false,
@@ -748,7 +749,6 @@ export const NEW_FIELDS_DATA: DataInterface = {
       },
     },
     {
-      isVisible: true,
       '1240': {
         valRepresentation: 49,
 
@@ -770,7 +770,6 @@ export const NEW_FIELDS_DATA: DataInterface = {
       },
     },
     {
-      isVisible: true,
       '1240': {
         valRepresentation: 20,
 
@@ -792,7 +791,6 @@ export const NEW_FIELDS_DATA: DataInterface = {
       },
     },
     {
-      isVisible: true,
       '1240': {
         valRepresentation: 39,
 
@@ -813,7 +811,6 @@ export const NEW_FIELDS_DATA: DataInterface = {
       },
     },
     {
-      isVisible: true,
       '1240': {
         valRepresentation: 20, // not sure change later(jacob)
 
@@ -834,7 +831,6 @@ export const NEW_FIELDS_DATA: DataInterface = {
       },
     },
     {
-      isVisible: true,
       '1240': {
         valRepresentation: 20, // not sure change later(jacob)
 
@@ -856,7 +852,6 @@ export const NEW_FIELDS_DATA: DataInterface = {
       },
     },
     {
-      isVisible: true,
       '1240': {
         valRepresentation: 0, // not sure change later(jacob)
 
@@ -879,7 +874,6 @@ export const NEW_FIELDS_DATA: DataInterface = {
       },
     },
     {
-      isVisible: true,
       allowedView: [1, 2, 3],
       '1440': {
         defaultView: 1,
@@ -951,7 +945,6 @@ export const NEW_FIELDS_DATA: DataInterface = {
       },
     },
     {
-      isVisible: true,
       '1240': {
         visibility: 0,
         valRepresentation: 31,
@@ -978,7 +971,6 @@ export const NEW_FIELDS_DATA: DataInterface = {
       },
     },
     {
-      isVisible: true,
       '1240': {
         visibility: 1,
 
@@ -1009,7 +1001,6 @@ export const NEW_FIELDS_DATA: DataInterface = {
       },
     },
     {
-      isVisible: true,
       '1240': {
         visibility: 1,
 
@@ -1037,7 +1028,6 @@ export const NEW_FIELDS_DATA: DataInterface = {
       },
     },
     {
-      isVisible: true,
       '1240': {
         visibility: 1,
 
@@ -1065,7 +1055,6 @@ export const NEW_FIELDS_DATA: DataInterface = {
       },
     },
     {
-      isVisible: true,
       '1240': {
         visibility: 1,
 
@@ -1081,7 +1070,6 @@ export const NEW_FIELDS_DATA: DataInterface = {
   //this is for existing fields
   15: [
     {
-      isVisible: true,
       '1240': {
         visibility: 1,
 
@@ -1101,6 +1089,12 @@ export const NEW_COMPONENT_DATA: DataInterface = {
     {
       fType: 103,
       // key: 'FORM1' + Math.random() * 10000000, //! REMOVE THIS LINE WHEN BACKEND IS FIXED
+      create: {
+        canStore: false,
+      },
+      edit: {
+        isEditable: false,
+      },
       dbConfig: {
         source: 'devices',
         idex: false,
@@ -1109,12 +1103,8 @@ export const NEW_COMPONENT_DATA: DataInterface = {
       },
     },
     {
-      isVisible: true,
       '1240': {
         valRepresentation: 27,
-        visible: {
-          isVisible: true,
-        },
         layout: {
           rows: 5,
           cols: 1,
@@ -1126,6 +1116,12 @@ export const NEW_COMPONENT_DATA: DataInterface = {
     {
       fType: 101,
       // key: 'FORM1' + Math.random() * 10000000,
+      create: {
+        canStore: false,
+      },
+      edit: {
+        isEditable: false,
+      },
       dbConfig: {
         source: 'navbars',
         idex: false,
@@ -1134,12 +1130,8 @@ export const NEW_COMPONENT_DATA: DataInterface = {
       },
     },
     {
-      isVisible: true,
       '1240': {
         valRepresentation: 15,
-        visible: {
-          isVisible: true,
-        },
         layout: {
           rows: 20,
           cols: 12,
@@ -1151,6 +1143,12 @@ export const NEW_COMPONENT_DATA: DataInterface = {
     {
       fType: 105,
       // key: 'FORM1' + Math.random() * 10000000,
+      create: {
+        canStore: false,
+      },
+      edit: {
+        isEditable: false,
+      },
       dbConfig: {
         source: 'navbars',
         idex: false,
@@ -1159,12 +1157,8 @@ export const NEW_COMPONENT_DATA: DataInterface = {
       },
     },
     {
-      isVisible: true,
       '1240': {
         valRepresentation: 14,
-        visible: {
-          isVisible: true,
-        },
         layout: {
           rows: 5,
           cols: 1,
@@ -1177,6 +1171,12 @@ export const NEW_COMPONENT_DATA: DataInterface = {
       fType: 8,
       valueType: 4,
       // key: 'FORM1' + Math.random() * 10000000,
+      create: {
+        canStore: false,
+      },
+      edit: {
+        isEditable: false,
+      },
       dbConfig: {
         source: 'navbars',
         idex: false,
@@ -1185,13 +1185,9 @@ export const NEW_COMPONENT_DATA: DataInterface = {
       },
     },
     {
-      isVisible: true,
       '1240': {
         valRepresentation: 33,
         visibility: 2,
-        visible: {
-          isVisible: true,
-        },
         layout: {
           rows: 17,
           cols: 2,
@@ -1204,6 +1200,12 @@ export const NEW_COMPONENT_DATA: DataInterface = {
       fType: 100,
       valueType: 3,
       // key: 'FORM1' + Math.random() * 10000000,
+      create: {
+        canStore: false,
+      },
+      edit: {
+        isEditable: false,
+      },
       dbConfig: {
         source: 'navbars',
         idex: false,
@@ -1212,12 +1214,8 @@ export const NEW_COMPONENT_DATA: DataInterface = {
       },
     },
     {
-      isVisible: true,
       '1240': {
         valRepresentation: 4,
-        visible: {
-          isVisible: true,
-        },
         layout: {
           rows: 17,
           cols: 2,
@@ -1266,9 +1264,9 @@ export const FORM_FIELDS: DataInterface = {
 };
 
 export const CONTAINER_FIELDS: DataInterface = {
-  newFields: ['6', '8'],
+  newFields: ['6', '8', '15'],
   components: ['0', '4', '5'],
-  existingField: false,
+  existingField: true,
 };
 
 export const FILTER_FIELDS: DataInterface = {
@@ -1293,7 +1291,7 @@ export const ADD_SIDEBAR_PER_VIEW: DataInterface = {
   ],
   // '15', '16', '17'
   detail: [
-    ['0', '1', '2'], //'5'
+    ['0', '1', '2'],
     ['0', '1', '2', '3', '4', '5', '6', '7', '8', '9', '10', '11', '12', '18'],
     [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 16, 17, 18],
   ],
@@ -1784,6 +1782,7 @@ export const rowsBasedOnValRepresentation: any = {
   48: { useValOptions: false, rows: 2 },
   49: { useValOptions: false, rows: 2 },
   50: { useValOptions: false, rows: 20, useChilds: false, ignoreElement: true },
+  60:{ useValOptions:false,rows:1}
 };
 
 export const FAILURE = -1;
@@ -1814,12 +1813,12 @@ export const AFFECTED_FIELD_CHANGES = [
   'fValue',
   'valueOptions',
   'edit.isEditable',
-  'visible.isVisible',
   'relation.expr',
   'relation.source',
   '1240.theme',
   '1240.valRepresentation',
   '1240.name',
+  '1240.isVisible',
   'visibility',
   'help',
   'name',
@@ -1866,227 +1865,234 @@ export const ALL_VALREPS_FOR_MAGIC_ACCORDION: any[] = [
     canEdit: true,
     visibleTypes: [1, 2, 3],
     visibleParentGrids: [1, 4, 2],
-},
-{
+  },
+
+  {
+    key: 2,
+    label: 'Button',
+    valRepresentation: 2,
+
+    canEdit: true,
+    visibleTypes: [1, 2, 3],
+    visibleParentGrids: [1],
+  },
+  {
     key: 6,
     label: 'Check Box',
     valRepresentation: 6,
     canEdit: true,
     visibleTypes: [0, 4],
     visibleParentGrids: [1],
-},
-{
+  },
+  {
     key: 8,
     label: 'Chip',
     valRepresentation: 8,
     canEdit: true,
     visibleTypes: [1, 2, 3],
     visibleParentGrids: [1, 4, 2],
-},
-{
+  },
+  {
     key: 9,
     label: 'Switchable Chip',
     valRepresentation: 9,
     canEdit: true,
     visibleTypes: [0],
     visibleParentGrids: [1, 4, 2],
-},
-{
+  },
+  {
     key: 11,
     label: 'Text Box',
     valRepresentation: 11,
     canEdit: true,
     visibleTypes: [1, 2, 3],
     visibleParentGrids: [1, 4],
-},
-{
+  },
+  {
     key: 12,
     label: 'Text Area',
     valRepresentation: 12,
     canEdit: true,
     visibleTypes: [1, 2, 3],
     visibleParentGrids: [1, 4],
-},
-{
+  },
+  {
     key: 13,
     label: 'Radio Button',
     valRepresentation: 13,
     canEdit: true,
     visibleTypes: [0, 4],
     visibleParentGrids: [1, 4],
-},
-{
+  },
+  {
     key: 16,
     label: 'Date Picker',
     valRepresentation: 16,
     canEdit: true,
     visibleTypes: [17],
     visibleParentGrids: [1, 4],
-},
-{
+  },
+  {
     key: 17,
     label: 'Time Picker',
     valRepresentation: 17,
     canEdit: true,
     visibleTypes: [18],
     visibleParentGrids: [1, 4],
-},
-{
+  },
+  {
     key: 18,
     label: 'Date and Time Picker',
     valRepresentation: 18,
     canEdit: true,
     visibleTypes: [5],
     visibleParentGrids: [1, 4],
-},
-{
+  },
+  {
     key: 19,
     label: 'Toggle Button',
     valRepresentation: 19,
     canEdit: true,
-    visibleTypes: [0,4],
+    visibleTypes: [0, 4],
     visibleParentGrids: [1, 4, 2],
-},
-{
+  },
+  {
     key: 20,
     label: 'Dropdown',
     valRepresentation: 20,
     canEdit: true,
     visibleTypes: [0, 4, 7],
     visibleParentGrids: [1, 4],
-},
-{
+  },
+  {
     key: 28,
     label: 'Code Editor',
     valRepresentation: 28,
     canEdit: true,
     visibleTypes: [3, 9],
     visibleParentGrids: [1, 4],
-},
-{
+  },
+  {
     key: 29,
     label: 'Password Text Box',
     valRepresentation: 29,
     canEdit: true,
     visibleTypes: [1, 2, 3],
     visibleParentGrids: [1, 4],
-},
-{
+  },
+  {
     key: 30,
     label: 'Text Box with Copy',
     valRepresentation: 30,
     canEdit: true,
     visibleTypes: [1, 2, 3],
     visibleParentGrids: [1, 4],
-},
-{
+  },
+  {
     key: 38,
     label: 'Multi Check Box',
     valRepresentation: 38,
     canEdit: true,
     visibleTypes: [8, 16],
     visibleParentGrids: [1],
-},
-{
+  },
+  {
     key: 39,
     label: 'Dropdown (Multi Select)',
     valRepresentation: 39,
     canEdit: true,
     visibleTypes: [8, 16],
     visibleParentGrids: [1],
-},
-{
+  },
+  {
     key: 46,
     label: 'Related Text',
     valRepresentation: 46,
     canEdit: true,
     visibleTypes: [9],
     visibleParentGrids: [1, 4],
-},
-{
+  },
+  {
     key: 47,
     label: 'Expression Builder',
     valRepresentation: 47,
     canEdit: true,
     visibleTypes: [3],
     visibleParentGrids: [1, 4],
-},
-{
+  },
+  {
     key: 48,
     label: 'Style Editor',
     valRepresentation: 48,
     canEdit: true,
     visibleTypes: [3],
     visibleParentGrids: [1, 4],
-},
-{
+  },
+  {
     key: 49,
     label: 'JSON Editor',
     valRepresentation: 49,
     canEdit: true,
-    visibleTypes: [3,6, 9,19],
+    visibleTypes: [3, 6, 9, 19],
     visibleParentGrids: [1],
-},
-{
+  },
+  {
     key: 44,
     label: 'Table Card',
     valRepresentation: 44,
     canEdit: true,
-    visibleTypes: [6, 8,19],
+    visibleTypes: [6, 8, 19],
     visibleParentGrids: [2, 4],
-},
-{
-  key: 4,
-  label: 'Table',
-  valRepresentation: 4,
-  canEdit: true,
-  visibleTypes: [100],
-  visibleParentGrids: [2],
-},
-{
+  },
+  {
+    key: 4,
+    label: 'Table',
+    valRepresentation: 4,
+    canEdit: true,
+    visibleTypes: [100],
+    visibleParentGrids: [2],
+  },
+  {
     key: 58,
     label: 'Text (Date Time)',
     valRepresentation: 58,
     canEdit: true,
-    visibleTypes: [5,17,18,9],
-    visibleParentGrids: [1, 4,2],
-},
-{
+    visibleTypes: [5, 17, 18, 9],
+    visibleParentGrids: [1, 4, 2],
+  },
+  {
     key: 27,
     label: 'Form',
     valRepresentation: 27,
     canEdit: true,
     visibleTypes: [103],
-    visibleParentGrids: [ 4],
-},
-{
-  key: 15,
-  label: 'Tab',
-  valRepresentation: 15,
-  canEdit: true,
-  visibleTypes: [102,101,104],
-  visibleParentGrids: [ 3,5],
-},
-{
-  key: 31,
-  label: 'Custom CheckBox',
-  valRepresentation: 31,
-  canEdit: true,
-  visibleTypes: [14,4],
-  visibleParentGrids: [ 0],
-},
-{
-  key: 3,
-  label: 'Button',
-  valRepresentation: 3,
-  canEdit: true,
-  visibleTypes: [12],
-  visibleParentGrids: [ 0],
-},
-
-
+    visibleParentGrids: [4],
+  },
+  {
+    key: 15,
+    label: 'Tab',
+    valRepresentation: 15,
+    canEdit: true,
+    visibleTypes: [102, 101, 104],
+    visibleParentGrids: [3, 5],
+  },
+  {
+    key: 31,
+    label: 'Custom CheckBox',
+    valRepresentation: 31,
+    canEdit: true,
+    visibleTypes: [14, 4],
+    visibleParentGrids: [0],
+  },
+  {
+    key: 3,
+    label: 'Button',
+    valRepresentation: 3,
+    canEdit: true,
+    visibleTypes: [12],
+    visibleParentGrids: [0],
+  },
 ];
-
 
 export const PARENT_GRID_TYPES: any = {
   FORM: 0,

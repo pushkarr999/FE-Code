@@ -299,7 +299,6 @@ export class DetailViewComponent implements OnInit, OnDestroy {
                 let fieldViewsIds: any = [];
                 getKeysFromObject(tabViewMap, keys, fieldViewsIds, '', [], []);
 
-                console.log('These are the keys', keys, fieldViewsIds);
                 this.getTabData('', keys, fieldViewsIds, data, isGeneric);
               }
             }
@@ -418,6 +417,11 @@ export class DetailViewComponent implements OnInit, OnDestroy {
         if (params['typeId'] != undefined) {
           this.typeId = params['typeId'];
         }
+
+        if (params['tabId'] != undefined) {
+          this.commonService.setPreviousUrl(params['tabId']);
+        }
+
         if (this.route.url.includes('magic=true')) {
           this.isMagicModeEnabled = true;
         } else {
@@ -458,12 +462,12 @@ export class DetailViewComponent implements OnInit, OnDestroy {
               this.getViewMap(this.resourceType, false, false, true);
             } else {
               const qParams = this.activatedRoute.snapshot.queryParams;
-              let developerMode = this.commonService.getDeveloperMode()
+              let developerMode = this.commonService.getDeveloperMode();
               this.route.navigate(['list'], {
                 queryParams: {
                   key: this.navigationKey,
                   collection: qParams['collection'],
-                  developer:developerMode,
+                  developer: developerMode,
                   collectionId: qParams['collectionId'],
                   tabId: qParams['tabId'],
                 },
@@ -676,7 +680,7 @@ export class DetailViewComponent implements OnInit, OnDestroy {
                 output.maxHeight[1],
               );
               containerObject['1240'].layout.rows =
-                Math.ceil(maxHeight * 1.5) + 3;
+                Math.ceil(maxHeight * 1.5) + 5;
             });
           }
         }
@@ -791,7 +795,7 @@ export class DetailViewComponent implements OnInit, OnDestroy {
                 output.maxHeight[1],
               );
               containerObject['1240'].layout.rows =
-                Math.ceil(maxHeight * 1.5) + 3;
+                Math.ceil(maxHeight * 1.5) + 5;
             });
           }
         }
@@ -911,7 +915,7 @@ export class DetailViewComponent implements OnInit, OnDestroy {
                 output.maxHeight[1],
               );
               containerObject['1240'].layout.rows =
-                Math.ceil(maxHeight * 1.5) + 3;
+                Math.ceil(maxHeight * 1.5) + 5;
             });
           } else {
             makeGridsterPolicy(
@@ -981,7 +985,7 @@ export class DetailViewComponent implements OnInit, OnDestroy {
                 output.maxHeight[1],
               );
               containerObject['1240'].layout.rows =
-                Math.ceil(maxHeight * 1.5) + 3;
+                Math.ceil(maxHeight * 1.5) + 5;
             });
           }
         }
@@ -1227,7 +1231,7 @@ export class DetailViewComponent implements OnInit, OnDestroy {
                 output.maxHeight[1],
               );
               containerObject['1240'].layout.rows =
-                Math.ceil(maxHeight * 1.5) + 3;
+                Math.ceil(maxHeight * 1.5) + 5;
             });
           }
         }
@@ -1357,7 +1361,7 @@ export class DetailViewComponent implements OnInit, OnDestroy {
                 output.maxHeight[1],
               );
               containerObject['1240'].layout.rows =
-                Math.ceil(maxHeight * 1.5) + 3;
+                Math.ceil(maxHeight * 1.5) + 5;
             });
           } else {
             makeGridsterPolicy(
@@ -1443,7 +1447,7 @@ export class DetailViewComponent implements OnInit, OnDestroy {
                 output.maxHeight[1],
               );
               containerObject['1240'].layout.rows =
-                Math.ceil(maxHeight * 1.5) + 3;
+                Math.ceil(maxHeight * 1.5) + 5;
             });
           }
         }
@@ -1543,6 +1547,9 @@ export class DetailViewComponent implements OnInit, OnDestroy {
           case 'exportDetail':
             this.exportData(element);
             break;
+          case 'sendCommand':
+            this.sendCommand(element);
+            break;
         }
       }
     }
@@ -1579,7 +1586,48 @@ export class DetailViewComponent implements OnInit, OnDestroy {
         }
       });
   }
-
+  sendCommand(element: FieldInterface) {
+    // return
+    const value: any = { _id: this.resourceId };
+    value[element.key + ''] = 1;
+    if (element.fType == REV_TYPE_ENUM['STRING']) {
+      value[element.key + ''] = '1';
+    }
+    const userCredentials = this.commonService.getUserCredentials();
+    let updateData: any = {
+      orgs_id: userCredentials.orgId,
+      users_id: userCredentials.userId,
+      roles_id: userCredentials.roleId,
+      data: [value],
+      collection: this.collection,
+      typeId: this.viewMapType,
+      viewMapId: [this.genericViewMapId, this.viewMapId],
+      action: 1,
+      // query: [['_id', 'in', [this.resourceId]]],
+    };
+    this.backendService.updateAPI(updateData).subscribe(
+      (result) => {
+        let apiResponse = returnAPIStatus(result.data);
+        this.snackBar.openFromComponent(ToasterComponent, {
+          duration: 5000,
+          horizontalPosition: 'start',
+          verticalPosition: 'bottom',
+          data: {
+            isSuccess: true,
+            title: `Command Sent Successfully`,
+            // message: 'Org created successfully',
+          },
+        });
+      },
+      (error: any) => {
+        //console.log('!! error from updateAPI', error);
+        this.snackBar.openFromComponent(
+          ToasterComponent,
+          showAPIStatus([], error.error.message),
+        );
+      },
+    );
+  }
   exportData(element: any): void {
     const formValue = this.commonService.getGlobalFormValue();
 
@@ -1679,7 +1727,7 @@ export class DetailViewComponent implements OnInit, OnDestroy {
     reader.readAsText(blobError);
   }
   navigateToDeviceDetailPage(field: FieldInterface) {
-    let developerMode = this.commonService.getDeveloperMode()
+    let developerMode = this.commonService.getDeveloperMode();
     // detail?collection=devices&magic=true&tabId=00013212&collectionId=00013212&developer=false
     const modalFields = this.commonService.getNavbarFields();
     const deviceFieldId = modalFields['devices'];
@@ -2724,17 +2772,17 @@ export class DetailViewComponent implements OnInit, OnDestroy {
         (this.resourceId === 'addRecord' || this.resourceId === 'addResource')
       ) {
         if (this.genericGridsterPolicy['header'][gheader]['1240']) {
-          this.genericGridsterPolicy['header'][gheader][
-            '1240'
-          ].visible.isVisible = false;
+          // this.genericGridsterPolicy['header'][gheader][
+          //   '1240'
+          // ].visible.isVisible = false;
           this.genericGridsterPolicy['header'][gheader]['1240'].isVisible =
             false;
         }
-        if (this.genericGridsterPolicy['header'][gheader]) {
-          this.genericGridsterPolicy['header'][gheader].visible.isVisible =
-            false;
-          this.genericGridsterPolicy['header'][gheader].isVisible = false;
-        }
+        // if (this.genericGridsterPolicy['header'][gheader]) {
+        //   this.genericGridsterPolicy['header'][gheader].visible.isVisible =
+        //     false;
+        //   this.genericGridsterPolicy['header'][gheader].isVisible = false;
+        // }
       }
     });
     // }
@@ -2873,7 +2921,7 @@ export class DetailViewComponent implements OnInit, OnDestroy {
                 if (!error) {
                   this.commonService.resetGlobalFormValue();
                   const qParams = this.activatedRoute.snapshot.queryParams;
-                  let developerMode = this.commonService.getDeveloperMode()
+                  let developerMode = this.commonService.getDeveloperMode();
                   this.snackBar.openFromComponent(
                     ToasterComponent,
                     showAPIStatus(result.data, result.message),
@@ -2883,7 +2931,7 @@ export class DetailViewComponent implements OnInit, OnDestroy {
                       collection: qParams['collection'],
                       collectionId: qParams['collectionId'],
                       tabId: qParams['tabId'],
-                      developer:developerMode
+                      developer: developerMode,
                       // key: qParams['key'],
                     },
                   });
@@ -2989,8 +3037,7 @@ export class DetailViewComponent implements OnInit, OnDestroy {
               if (apiResponse.success) {
                 let error = false;
 
-                let developerMode = this.commonService.getDeveloperMode()
-
+                let developerMode = this.commonService.getDeveloperMode();
 
                 result.data.forEach((d: any) => {
                   if (!API_SUCCESS.includes(d.status)) {
@@ -3012,7 +3059,7 @@ export class DetailViewComponent implements OnInit, OnDestroy {
                       collection: qParams['collection'],
                       collectionId: qParams['collectionId'],
                       tabId: qParams['tabId'],
-                      developer: developerMode
+                      developer: developerMode,
                     },
                   });
                   if (!error) {
@@ -3022,7 +3069,7 @@ export class DetailViewComponent implements OnInit, OnDestroy {
                         collection: qParams['collection'],
                         collectionId: qParams['collectionId'],
                         tabId: qParams['tabId'],
-                        developer:developerMode
+                        developer: developerMode,
                       },
                     });
                   }
@@ -3702,9 +3749,9 @@ export class DetailViewComponent implements OnInit, OnDestroy {
                 Math.ceil(maxHeight * 1.5) + 5;
             });
             tabInfo['type'] = 'policy';
-            console.log("SETTING TAB POLICY", tabInfo);
+            console.log('SETTING TAB POLICY', tabInfo);
             this.commonService.setTabPolicy(tabInfo);
-            
+
             this.commonService.emitGridster(this.gridsterPolicy);
             //
             this.commonService.setMagicModeLoaderListener(false);

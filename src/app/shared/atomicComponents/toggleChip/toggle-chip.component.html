@@ -101,7 +101,10 @@
     <div
       *ngIf="element.fType == 0"
       class="custom-boolean-chip"
-      [ngClass]="{ disabled: magicModeEnabled || !element.canEdit }"
+      [ngClass]="{
+        disabled:
+          magicModeEnabled || (element.edit && !element.edit.isEditable),
+      }"
       False
       (click)="toggleChip(element)"
     >

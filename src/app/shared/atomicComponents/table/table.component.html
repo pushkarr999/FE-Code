@@ -83,11 +83,11 @@
       <ng-container
         *ngFor="let column of columns | keyvalue: compareFn; let i = index"
       >
+      <!-- column.value.key !== 'check' && -->
         <div
           class="grid-stack-item tableColumns"
           [ngClass]="
             magicModeEnabled &&
-            column.value.key !== 'check' &&
             !itemSelected &&
             !isInsideTableCard
               ? 'hoverClass'
@@ -97,9 +97,8 @@
             column &&
             column.value &&
             column.value['1240'] &&
-            column.value['1240'].visible != undefined &&
-            ((magicModeEnabled && !column.value['1240'].visible.isVisible) ||
-              column.value['1240'].visible.isVisible)
+            ((magicModeEnabled && !column.value['1240'].isVisible) ||
+              column.value['1240'].isVisible)
           "
           (click)="selectItem(column.key, $event)"
           [id]="column.value.fieldviews_id + gridKey + column.key"
@@ -117,17 +116,16 @@
               [id]="column.key + gridKey + 'column'"
               *ngIf="
                 column.value['1240'].layout !== undefined &&
-                column.value['1240'].visible &&
-                ((magicModeEnabled &&
-                  !column.value['1240'].visible.isVisible) ||
-                  column.value['1240'].visible.isVisible) &&
+                column.value['1240'] &&
+                ((magicModeEnabled && !column.value['1240'].isVisible) ||
+                  column.value['1240'].isVisible) &&
                 column.value['1240'].valRepresentation !== undefined
               "
               class="grid-stack-content"
               [ngClass]="magicModeEnabled ? 'disable-select' : ''"
               [ngClass]="{
                 invisibleFieldGradient:
-                  magicModeEnabled && !column.value['1240'].visible.isVisible,
+                  magicModeEnabled && !column.value['1240'].isVisible,
                 'disable-select': magicModeEnabled,
               }"
             >
@@ -176,7 +174,10 @@
                   (click)="callCta(column.value['1240'], [], -1)"
                 >
                   <input
-                    [disabled]="!column.value.canEdit || magicModeEnabled"
+                    [disabled]="
+                      (column.value.edit && !column.value.edit.isEditable) ||
+                      magicModeEnabled
+                    "
                     class="checkBoxInput"
                     type="checkbox"
                     [(ngModel)]="selectAllCheckBox"
@@ -201,8 +202,7 @@
                         clickedCheckBoxes.includes(j)) &&
                       !magicModeEnabled,
                     'background-color-unset':
-                      magicModeEnabled &&
-                      !column.value['1240'].visible.isVisible,
+                      magicModeEnabled && !column.value['1240'].isVisible,
                   }"
                   [ngStyle]="{
                     cursor: magicModeEnabled ? 'default' : 'pointer',
@@ -605,15 +605,19 @@
                         >
                           <input
                             [disabled]="
-                              !column.value.canEdit || magicModeEnabled
+                              (column.value.edit &&
+                                !column.value.edit.isEditable) ||
+                              magicModeEnabled
                             "
                             [ngStyle]="{
-                              cursor: column.value.canEdit
-                                ? 'pointer'
-                                : 'not-allowed !important',
+                              cursor:
+                                column.value.edit &&
+                                column.value.edit.isEditable
+                                  ? 'pointer'
+                                  : 'not-allowed !important',
                             }"
                             [ngClass]="
-                              column.value.canEdit
+                              column.value.edit && column.value.edit.isEditable
                                 ? 'checkBoxInput'
                                 : 'checkBoxInputDisabled'
                             "
@@ -645,6 +649,7 @@
           [totalColumns]="totalColumnsInTable"
           [selectAllFromTable]="selectAllToGroupby"
           (listCheckboxEvent)="handleAllSelectFromGroup($any($event))"
+          [sourceFieldView]="sourceFieldView"
         ></app-table-group-by>
       </div>
     </div>

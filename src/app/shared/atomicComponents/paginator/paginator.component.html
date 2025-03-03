@@ -3,7 +3,9 @@
   [ngClass]="{ 'margin-top-unset': element.page_type === 'group' }"
   [customStyle]="element"
 >
-  {{ startItemNo }}-{{ endItemNo }} / {{ itemCount }}
+  <div class="paginatorText">
+    {{ startItemNo }}-{{ endItemNo }} / {{ itemCount }}
+  </div>
   <mat-icon
     (click)="goPreviousPage($event, startItemNo == 1)"
     class="margin buttonState"

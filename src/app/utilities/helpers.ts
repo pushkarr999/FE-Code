@@ -97,7 +97,6 @@ export const makeGridsterPolicy = (
         fields[fieldIndex].parent = parent;
       } // adding parent label if available
 
-
       fields[fieldIndex].parentGridKey = parentGridKey;
       const roleId = commonService?.getUserCredentials().roleId;
 
@@ -154,7 +153,7 @@ export const makeGridsterPolicy = (
         ) {
           evaluateEditCondtions(fields[fieldIndex], data, fields);
         } else {
-          fields[fieldIndex].canEdit =
+          fields[fieldIndex].edit!.isEditable =
             fields[fieldIndex].edit?.isEditable &&
             fields[fieldIndex].access_control;
           console.log(
@@ -163,23 +162,30 @@ export const makeGridsterPolicy = (
           );
         }
       }
-      if (fields[fieldIndex].access_view) {
-        if (
-          fields[fieldIndex].visible?.isVisible &&
-          fields[fieldIndex].visible != undefined &&
-          fields[fieldIndex].visible?.condition != undefined &&
-          fields[fieldIndex].visible?.condition?.expr != undefined &&
-          (fields[fieldIndex].visible?.condition?.expr as string).length > 0
-        ) {
-          evaluateVisibleCondtions(fields[fieldIndex], data, policy);
-        } else {
-          fields[fieldIndex].isVisible =
-            fields[fieldIndex].visible?.isVisible &&
-            fields[fieldIndex].access_view;
-        }
-      } else {
-        fields[fieldIndex].visible.isVisible = fields[fieldIndex].access_view;
-      }
+      console.log(
+        'roless isvisible?-1',
+        structuredClone(fields[fieldIndex]),
+        fields[fieldIndex].access_view,
+      );
+      // if (fields[fieldIndex].access_view) {
+      //   if (
+      //     fields[fieldIndex].visible?.isVisible &&
+      //     fields[fieldIndex].visible != undefined &&
+      //     fields[fieldIndex].visible?.condition != undefined &&
+      //     fields[fieldIndex].visible?.condition?.expr != undefined &&
+      //     (fields[fieldIndex].visible?.condition?.expr as string).length > 0
+      //   ) {
+      //     evaluateVisibleCondtions(fields[fieldIndex], data, policy);
+      //   } else {
+      //     console.log(
+      //       'roless isvisible?f',
+      //       structuredClone(fields[fieldIndex]),
+      //     );
+      //     fields[fieldIndex].visible.isVisible =
+      //       fields[fieldIndex].visible?.isVisible &&
+      //       fields[fieldIndex].access_view;
+      //   }
+      // }
 
       //make copy of properties and insert into policy (for showing og data in magic navbar)
       let originalDataCopy: any = {};
@@ -308,7 +314,6 @@ export const makeGridsterPolicy = (
           //   let developer = commonService?.getDeveloperMode()
           //     fields[fieldIndex].fValue= developer
           // }
-    
         }
       }
     }
@@ -847,8 +852,8 @@ export const addAffectee = (
           field.accessControl = isAccess;
           field.access_control = access_control;
           field.edit.isEditable = access_control;
-          field.canEdit = access_control;
-          if (!!field['1240']) field['1240'].canEdit = access_control;
+          // field.canEdit = access_control;
+          // if (!!field['1240']) field['1240'].canEdit = access_control;
         }
 
         // if (field.accessControl && field.access_control === false) {
@@ -928,9 +933,9 @@ export const evaluateEditCondtions = (
       newData,
       {},
     );
-    field.canEdit =
+    field.edit.isEditable =
       field?.edit?.isEditable && functionExpression && field.access_control;
-    field.disabled = !field.canEdit; // temporarily commenting this
+    field.disabled = !field.edit.isEditable; // temporarily commenting this
   }
   return field;
 };
@@ -975,9 +980,9 @@ export const evaluateVisibleCondtions = (
     );
     // field?.edit?.isEditable &&
     // field.visible.isVisible = functionExpression //temporarily commented
-    field.isVisible =
+    const isVisible =
       field?.visible.isVisible && functionExpression && field.access_view;
-    field.visible.isVisible = field.isVisible;
+    field.visible.isVisible = isVisible;
     // if (field['1240']) field['1240'].visible.isVisible = functionExpression;
   }
   return field;
@@ -1682,7 +1687,6 @@ export function getPartialEditValue(
       // Check if the key exists in the second object
       if (validationValue.hasOwnProperty(key)) {
         // If the values for the matching key are different, store in the third object
-
         if (
           typeof validationValue[key] == 'object' &&
           Array.isArray(validationValue[key])
@@ -1710,7 +1714,7 @@ export function getPartialEditValue(
         }
       } else if (
         validationValue == undefined ||
-        Object.keys(validationValue).length == 0
+        Object.keys(validationValue).length == 0||!validationValue || !validationValue.hasOwnProperty(key) 
       ) {
         returnValue[key] = formFields[key];
       }
@@ -2645,9 +2649,9 @@ export function expressionEvalution(
           {},
         );
         // console.log('Expression evaluation editResult ', resultEdit);
-        matchedPolicy.canEdit = resultEdit;
+        matchedPolicy.edit.isEditable = resultEdit;
         matchedPolicy.disabled = !resultEdit;
-        matchedPolicy['1240'].canEdit = resultEdit;
+        matchedPolicy['1240'].edit.isEditable = resultEdit;
         matchedPolicy['1240'].disabled = !resultEdit;
       }
 
@@ -2831,22 +2835,31 @@ export function parseTypeSelectionAndM2MField(
             value[element.key as string].value != undefined &&
             value[element.key as string].time != undefined
           ) {
-            const $time = new Date(value[element.key as string].time);
-            let hours = $time.getHours();
-            let ampm = hours >= 12 ? 'PM' : 'AM';
-            const ist_time = `${String($time.getDate()).padStart(
-              2,
-              '0',
-            )}/${String($time.getMonth() + 1).padStart(2, '0')}/${String(
-              $time.getFullYear(),
-            ).padStart(2, '0')}, ${String(
-              hours % 12 ? hours % 12 : 12,
-            ).padStart(2, '0')}:${String($time.getMinutes()).padStart(
-              2,
-              '0',
-            )} ${ampm}`;
-            return ` ${value[element.key as string].value} \n \n ${ist_time} `;
+            if (value[element.key as string].time) {
+              const $time = new Date(value[element.key as string].time);
+              let hours = $time.getHours();
+              let ampm = hours >= 12 ? 'PM' : 'AM';
+              const ist_time = `${String($time.getDate()).padStart(
+                2,
+                '0',
+              )}/${String($time.getMonth() + 1).padStart(2, '0')}/${String(
+                $time.getFullYear(),
+              ).padStart(2, '0')}, ${String(
+                hours % 12 ? hours % 12 : 12,
+              ).padStart(2, '0')}:${String($time.getMinutes()).padStart(
+                2,
+                '0',
+              )} ${ampm}`;
+              return ` ${value[element.key as string].value} \n \n ${ist_time} `;
+            }
+            return ` ${value[element.key as string].value}`;
           } else {
+            if (
+              value[element.key as string] &&
+              value[element.key as string].value
+            ) {
+              return ` ${value[element.key as string].value}`;
+            }
             return value[element.key as string] != undefined &&
               value[element.key as string].name != undefined //!REVERETED AGAIN TO LABEL because for now backend sends label
               ? value[element.key as string].name
@@ -3018,7 +3031,7 @@ export function fixLayoutWithScreenSize(
     console.log('Container Array in processElement ', element);
 
     // Check visibility of the current element
-    if (element.visible && !element.visible.isVisible && !isMagicEnabled) {
+    if (element['1240'] && !element['1240'].isVisible && !isMagicEnabled) {
       return totalRows; // Skip hidden elements
     }
 
@@ -3364,6 +3377,28 @@ export function formatUnixTimestamp(timestamp: number, format: string) {
     /YYYY|YY|MMMM|MMM|MM|WW|DDDD|DDD|DD|HH|hh|mm|SS|a|A/g,
     (match) => formatMap[match],
   );
+}
+export function formatTimeInDay(seconds: number, format: string): string {
+  if (seconds < 0 || seconds >= 86400) {
+    throw new Error('Seconds must be between 0 and 86399');
+  }
+
+  const hours24 = Math.floor(seconds / 3600); // Get total hours (24-hour format)
+  const hours12 = hours24 % 12 || 12; // Convert to 12-hour format
+  const minutes = Math.floor((seconds % 3600) / 60); // Get minutes
+  const sec = seconds % 60; // Get seconds
+  const ampm = hours24 >= 12 ? 'PM' : 'AM'; // Determine AM/PM
+
+  const formatMap: Record<string, string> = {
+    HH: String(hours24).padStart(2, '0'),
+    hh: String(hours12).padStart(2, '0'),
+    mm: String(minutes).padStart(2, '0'),
+    SS: String(sec).padStart(2, '0'),
+    A: ampm,
+    a: ampm.toLowerCase(),
+  };
+
+  return format.replace(/HH|hh|mm|SS|A|a/g, (match) => formatMap[match]);
 }
 export function mergeOldandNewValue(oldValue: any, newValue: any) {
   const newObject: any = {};
@@ -4145,12 +4180,12 @@ export function applyAffectedv2(
             for (let expr in exprReturn) {
               if (!fieldDef.access_view) {
                 if (expr === 'edit.isEditable') delete exprReturn[expr];
-                if (expr === 'visible.isVisible') delete exprReturn[expr];
+                if (expr === '1240.isVisible') delete exprReturn[expr];
               }
               if (!fieldDef.access_control) {
                 if (expr === 'edit.isEditable') delete exprReturn[expr];
               }
-              if (expr === 'visible.isVisible') reCalculate = true;
+              if (expr === '1240.isVisible') reCalculate = true;
             }
             // console.log('fieldDef before', structuredClone(fieldDef), exprReturn);
 
@@ -4209,10 +4244,10 @@ function applyEditableAndVisibleToChild(field: FieldInterface) {
       );
       if (field.childs[ch].edit) {
         field.childs[ch].edit!.isEditable = field.edit!.isEditable;
-        field.childs[ch].canEdit = field.edit!.isEditable;
-        if (field.childs[ch]['1240']) {
-          field.childs[ch]['1240'].canEdit = field.edit!.isEditable;
-        }
+        // field.childs[ch].canEdit = field.edit!.isEditable;
+        // if (field.childs[ch]['1240']) {
+        //   field.childs[ch]['1240'].canEdit = field.edit!.isEditable;
+        // }
       }
       if (field.childs[ch].visible) {
         field.childs[ch].visible.isVisible = field.visible.isVisible;

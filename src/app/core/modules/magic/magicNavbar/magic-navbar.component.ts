@@ -31,6 +31,7 @@ import {
   NEW_COMPONENT_DATA,
   NEW_FIELD_LIST,
   REV_TYPE_ENUM,
+  REV_VAL_REPRESENTATION,
   SELECTED_ELEMENT_TYPE_ENUM,
   TYPE_ENUM_ICON,
   VALUE_TYPE_ENUM,
@@ -120,7 +121,7 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
       cols: 1,
     },
     disabled: !this.disableBack,
-    canEdit: this.disableBack,
+    edit: { isEditable: this.disableBack },
     theme: {
       '--button-background-color': '#282B2E',
       '--button-hover-color': '#3D3D3D',
@@ -139,13 +140,7 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
     //   color: 'red',
     //   'margin-right': '1rem',
     // },
-    visible: {
-      isVisible: true,
-      condition: {
-        dependentField: [],
-        expr: '',
-      },
-    },
+    isVisible: true,
     valRepresentation: 2,
     fIcon: 'exit',
     name: 'Exit',
@@ -166,7 +161,7 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
   };
   backButttonPolicy: { [key: string]: any } = {
     disabled: false,
-    canEdit: true,
+    edit: { isEditable: true },
     name: 'Back',
     key: 'back',
     theme: {
@@ -287,7 +282,7 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
     //   name: 'CTA',
     //   valRepresentation: 11,
     //   // fValue: 'xyz',
-    //   canEdit: true,
+    //   edit: {isEditable: true,}
     //   visibleType: [12],
     // },
     {
@@ -388,7 +383,7 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
         { key: 'move', label: 'move' },
       ],
       // fValue: 'xyz',
-      canEdit: true,
+      edit: { isEditable: true },
       visibleType: [12, 105],
     },
     {
@@ -396,7 +391,7 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
       valRepresentation: 20,
       visibleType: [103],
       name: 'Source For Fetch',
-      canEdit: true,
+      edit: { isEditable: true },
       valueOptions: [
         {
           key: 0,
@@ -416,7 +411,7 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
       fType: 16,
       visibleType: [103],
       name: 'Header Content',
-      canEdit: true,
+      edit: { isEditable: true },
       fValue: [],
       valueOptions: [
         {
@@ -440,7 +435,7 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
       valRepresentation: 6,
       visibleType: [103],
       name: 'Partial Edit',
-      canEdit: true,
+      edit: { isEditable: true },
       fValue: false,
       visibility: 2,
       placeHolder: '',
@@ -469,7 +464,7 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
           label: 'Search View',
         },
       ],
-      canEdit: true,
+      edit: { isEditable: true },
     },
   ];
   fieldsTabProperties: FieldInterface[] = [
@@ -478,7 +473,7 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
       name: 'Name',
       valRepresentation: 11,
       fValue: 'xyz',
-      canEdit: true,
+      edit: { isEditable: true },
     },
     {
       key: 'key',
@@ -486,7 +481,7 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
       name: 'Key',
       // visibleType: [12],
       valRepresentation: 11,
-      canEdit: false,
+      edit: { isEditable: false },
     },
     {
       key: 'valueOptions',
@@ -496,7 +491,7 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
       //valueOptions should be visible for boolean type and selection type
       visibleType: [0, 4, 16],
       valRepresentation: 32,
-      canEdit: true,
+      edit: { isEditable: true },
       fIcon: 'fullscreen',
     },
     {
@@ -505,7 +500,7 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
       name: 'Foreign Key',
       valRepresentation: 11,
       // fValue: 'xyz',
-      canEdit: false,
+      edit: { isEditable: false },
     },
     {
       key: 'dbConfig.dbType',
@@ -513,7 +508,7 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
       // fValue: 'access.view',
       name: 'Database Type',
       valRepresentation: 20,
-      canEdit: false,
+      edit: { isEditable: false },
       // elementType: 8,
       placeholder: 'Select type',
       valueOptions: [
@@ -527,7 +522,7 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
       fValue: false,
       name: 'Type',
       valRepresentation: 20,
-      canEdit: false,
+      edit: { isEditable: false },
       // elementType: 8,
       placeholder: 'Select type',
       valueOptions: [
@@ -541,7 +536,7 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
       placeholder: 'Enter Place Holder',
       valRepresentation: 11,
       fValue: '',
-      canEdit: true,
+      edit: { isEditable: true },
       visibleType: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 16, 17, 18],
     },
     {
@@ -550,7 +545,7 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
       name: 'Help text',
       placeholder: 'Enter Help Text',
       valRepresentation: 11,
-      canEdit: true,
+      edit: { isEditable: true },
       visibleType: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 16, 17, 18],
     },
     // {
@@ -558,7 +553,7 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
     //   fValue: true,
     //   name: 'System Field',
     //   valRepresentation: 19,
-    //   canEdit: false,
+    //   edit: {isEditable: false},
     //   visibility: 2,
     //   visibleType: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 16, 17, 18],
     // },
@@ -569,7 +564,7 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
       name: 'Expression',
       placeholder: 'Add Condition',
       valRepresentation: 12,
-      canEdit: true,
+      edit: { isEditable: true },
       fIcon: 'fullscreen',
       visibleType: [14, 12, 21],
     },
@@ -578,7 +573,7 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
       fValue: '',
       name: 'Roles with view access',
       valRepresentation: 20,
-      canEdit: true,
+      edit: { isEditable: true },
       fType: 8,
       elementType: 8,
       placeHolder: 'Select a Role',
@@ -589,7 +584,7 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
       fValue: 'access.control',
       name: 'Roles with control access',
       valRepresentation: 20,
-      canEdit: true,
+      edit: { isEditable: true },
       fType: 8,
       elementType: 8,
       placeHolder: 'Select a Role',
@@ -600,7 +595,7 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
       fValue: false,
       name: 'Required',
       valRepresentation: 19,
-      canEdit: true,
+      edit: { isEditable: true },
       visibility: 2,
       visibleType: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 16, 17, 18],
     },
@@ -609,7 +604,7 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
       fValue: false,
       name: 'Editable',
       valRepresentation: 19,
-      canEdit: true,
+      edit: { isEditable: true },
       visibility: 2,
       visibleType: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 16, 17, 18],
     },
@@ -618,9 +613,9 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
       fValue: false,
       name: 'Visible',
       valRepresentation: 19,
-      canEdit: true,
+      edit: { isEditable: true },
       visibility: 2,
-      visibleType: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 16, 17, 18],
+      visibleType: [], //0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 16, 17, 18
     },
   ];
 
@@ -630,7 +625,7 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
       // fValue: '00000000',
       name: 'Types',
       valRepresentation: 20,
-      canEdit: true,
+      edit: { isEditable: true },
       isVisible: this.isDetailPage,
       valueOptions: [],
     },
@@ -641,7 +636,7 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
       name: 'Name',
       valRepresentation: 11,
       isVisible: true,
-      canEdit: true,
+      edit: { isEditable: true },
     },
     {
       key: 'lmt',
@@ -653,31 +648,31 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
         {
           key: 15,
           label: '15',
-          canEdit: false,
+          // canEdit: false,
         },
         {
           key: 25,
           label: '25',
-          canEdit: false,
+          // canEdit: false,
         },
         {
           key: 50,
           label: '50',
-          canEdit: false,
+          // canEdit: false,
         },
         {
           key: 75,
           label: '75',
-          canEdit: false,
+          // canEdit: false,
         },
         {
           key: 100,
           label: '100',
-          canEdit: false,
+          // canEdit: false,
         },
       ],
       isVisible: this.isListPage,
-      canEdit: true,
+      edit: { isEditable: true },
     },
     {
       key: 'sortBy',
@@ -685,7 +680,7 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
       name: 'Sort by',
       placeHolder: 'Sort by',
       valRepresentation: 20,
-      canEdit: true,
+      edit: { isEditable: true },
       isVisible: this.isListPage,
       valueOptions: [],
     },
@@ -695,7 +690,7 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
       placeHolder: 'Sort Order',
       name: 'Sort Order',
       valRepresentation: 20,
-      canEdit: true,
+      edit: { isEditable: true },
       isVisible: this.isListPage,
       valueOptions: [
         {
@@ -717,7 +712,7 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
       name: 'Default Search',
       fType: REV_TYPE_ENUM['MANY2ONE'],
       valRepresentation: 20,
-      canEdit: true,
+      edit: { isEditable: true },
       isVisible: this.isListPage,
       valueOptions: [],
     },
@@ -770,13 +765,7 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
           // display: 'flex !important',
         },
         elementType: 7,
-        visible: {
-          isVisible: true,
-          condition: {
-            dependentField: [],
-            expr: '',
-          },
-        },
+        isVisible: true,
         valRepresentation: 0,
         fIcon: 'devices',
         name: 'Are you sure you want to delete this field?',
@@ -796,7 +785,7 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
           },
         },
         visibility: 1,
-        canEdit: false,
+        edit: { isEditable: false },
         key: 'devices',
         _id: '00000303',
         fieldviews_id: '00001303',
@@ -910,7 +899,6 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
       dependent: [],
       parentId: [],
       visibility: 1,
-      canEdit: false,
       isVisible: true,
     },
   };
@@ -1115,8 +1103,8 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
           (this.selectedElement as any)[magicData.key] = magicData.value;
           // }
         }
-        if(magicData.type==='update'){
-          this.saveFieldView()
+        if (magicData.type === 'update') {
+          this.saveFieldView();
         }
       });
     this.commonService.getPageListener().subscribe((data) => {});
@@ -1504,7 +1492,7 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
             | any,
         ) => {
           this.previousFieldView = element.field;
-          this.completeElement = element
+          this.completeElement = element;
 
           //to conditionally show edit visualization and read visualization dropdown for table columns only
           if (element?.gridType == 'column') {
@@ -1674,9 +1662,9 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
             //         // field.key == 'dbConfig.dbType')
             //         element.action == 'create'
             //       ) {
-            //         field.canEdit = true;
+            //         field.edit!.isEditable = true;
             //       } else if (field.key != undefined && field.key == 'key') {
-            //         field.canEdit = false;
+            //         field.edit!.isEditable = false;
             //       }
             //       if (
             //         field.visibleType &&
@@ -2074,7 +2062,7 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
 
   saveViewMap() {
     let viewMapTabNew: any = {};
-
+    // console.log("viewmap tab properties ", this.viewMapTabProperties,"viewmaptabnew " ,  viewMapTabNew,"viewmaptabcopy ", this.viewMapTabCopy)
     // making a new copy to compare with viewmaptabcopy
     this.viewMapTabProperties.forEach((property) => {
       if (
@@ -2254,6 +2242,11 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
       let newValue = fieldviews;
       // });
       this.commonService.setFieldViewValRep(oldValue, newValue);
+    }
+    if (
+      fieldviews['1240'].valRepresentation === REV_VAL_REPRESENTATION['CHIP']
+    ) {
+      fieldviews['1240'].visibility = 2; //Only value
     }
     const userCredentials = this.commonService.getUserCredentials();
     let data = {
@@ -2965,9 +2958,9 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
         // field.key == 'dbConfig.dbType')
         element.action == 'create'
       ) {
-        field.canEdit = true;
+        field.edit!.isEditable = true;
       } else if (field.key != undefined && field.key == 'key') {
-        field.canEdit = false;
+        field.edit!.isEditable = false;
       }
       if (
         (field.visibleType &&

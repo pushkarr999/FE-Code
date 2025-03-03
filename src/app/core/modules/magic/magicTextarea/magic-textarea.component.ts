@@ -64,10 +64,10 @@ export class MagicTextareaComponent implements OnInit, OnDestroy {
       data: {
         action,
         valOptions,
-        apiData:{
-          _id:this.selectedElement._id,
-          fieldKey:'valueOptions',
-          collectionKey:'fields'
+        apiData: {
+          _id: this.selectedElement._id,
+          fieldKey: 'valueOptions',
+          collectionKey: 'fields',
         },
         valueType: this.selectedElement.valueType,
         title: this.selectedElement.name,
@@ -204,13 +204,7 @@ export class MagicTextareaComponent implements OnInit, OnDestroy {
         },
         theme: {},
         elementType: 6,
-        visible: {
-          isVisible: true,
-          condition: {
-            dependentField: [],
-            expr: '',
-          },
-        },
+        isVisible: true,
         valRepresentation: REV_VAL_REPRESENTATION['CODE_EDITOR'],
         fIcon: 'devices',
         name: 'Devices',
@@ -229,7 +223,7 @@ export class MagicTextareaComponent implements OnInit, OnDestroy {
           },
         },
         visibility: 1,
-        canEdit: false,
+        edit: { isEditable: false },
         key: 'devices',
         _id: '00000303',
         fieldviews_id: '00001303',
@@ -323,7 +317,6 @@ export class MagicTextareaComponent implements OnInit, OnDestroy {
         control: ['00000001'],
       },
       visibility: 1,
-      canEdit: false,
       isVisible: true,
     },
   };
@@ -447,7 +440,7 @@ export class MagicTextareaComponent implements OnInit, OnDestroy {
             this.commonService.setDatainMagicNavbar(
               `${this.element.key}`,
               newCode,
-              'save'
+              'save',
             );
             this.newDataSubscription && this.newDataSubscription.unsubscribe();
             // console.log(
@@ -488,9 +481,9 @@ export class MagicTextareaComponent implements OnInit, OnDestroy {
           key: this.element.name,
           theme: theme,
           aceType: 'scss',
-          apiData:{
-            key:'1240.theme',
-            collection:'fieldviews'
+          apiData: {
+            key: '1240.theme',
+            collection: 'fieldviews',
           },
           valRepresentation: REV_VAL_REPRESENTATION['CSS_EDITOR'],
           // theme: this.element.fValue,

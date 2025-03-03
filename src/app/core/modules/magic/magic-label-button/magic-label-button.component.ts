@@ -63,10 +63,10 @@ export class MagicLabelButtonComponent implements OnInit, OnDestroy {
       data: {
         action,
         valOptions,
-        apiData:{
-          _id:this.selectedElement._id,
-          fieldKey:'valueOptions',
-          collectionKey:'fields'
+        apiData: {
+          _id: this.selectedElement._id,
+          fieldKey: 'valueOptions',
+          collectionKey: 'fields',
         },
         valueType: this.selectedElement.valueType,
         title: this.selectedElement.name,

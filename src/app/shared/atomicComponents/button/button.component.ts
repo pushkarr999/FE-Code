@@ -31,6 +31,7 @@ import FieldInterface from 'src/app/utilities/interfaces/field.interface';
 export class ButtonComponent {
   @Input() element!: FieldInterface;
   @Input() insideAccordion: boolean = false;
+  @Input() insideForm: boolean = false;
   @Input() resourceId: string = '';
   @Input() canvasId: string = '';
 
@@ -171,6 +172,7 @@ export class ButtonComponent {
         if (!isNotPresent(item.cta)) {
           this.commonService.callCta(item);
         }
+        if(!this.insideForm)
         this.submitEmitter.emit();
       }
 

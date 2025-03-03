@@ -115,13 +115,6 @@ export class MagicExpressionBuilderComponent implements OnInit {
     //   color: 'red',
     //   'margin-right': '1rem',
     // },
-    visible: {
-      isVisible: true,
-      condition: {
-        dependentField: [],
-        expr: '',
-      },
-    },
     valRepresentation: 2,
     fIcon: 'primarySave',
     name: 'Save',
@@ -135,8 +128,9 @@ export class MagicExpressionBuilderComponent implements OnInit {
       },
     },
     visibility: 1,
-    canEdit: false,
+    edit: { isEditable: false },
     stroke: false,
+    isVisible: true,
   };
   footerPolicyUC: { [key: string]: any } = {
     layout: {
@@ -154,19 +148,14 @@ export class MagicExpressionBuilderComponent implements OnInit {
       color: '#326EE9',
       'border-radius': '4px !important',
       'padding-inline': '8px',
+      border: '1px solid #326ee9 !important',
     },
     // theme: {
     //   'background-color': '#282B2E',
     //   color: 'red',
     //   'margin-right': '1rem',
     // },
-    visible: {
-      isVisible: true,
-      condition: {
-        dependentField: [],
-        expr: '',
-      },
-    },
+    isVisible: true,
     valRepresentation: 2,
     fIcon: 'saveBlue',
     name: 'Save',
@@ -180,7 +169,7 @@ export class MagicExpressionBuilderComponent implements OnInit {
       },
     },
     visibility: 1,
-    canEdit: false,
+    edit: { isEditable: false },
     stroke: false,
   };
   isMagicMode = false;
@@ -287,63 +276,81 @@ export class MagicExpressionBuilderComponent implements OnInit {
     //> this.expression=this.elementData['query.userQuery']
     this.expression = jsonToInfix(this.expressionBuilderArray);
     // console.log("Setting Expression using saveExpression",structuredClone(this.elementData.element.fValue)==this.expression)
-    let initialValue
-    if(this.isMagicMode){
-      initialValue=structuredClone(this.elementData.element['expr.user'])
-    }else{
-      initialValue=structuredClone(this.elementData.element.fValue)
+    let initialValue;
+    if (this.isMagicMode) {
+      initialValue = structuredClone(this.elementData.element['expr.user']);
+    } else {
+      initialValue = structuredClone(this.elementData.element.fValue);
     }
-    const userCredentials=this.commonService.getUserCredentials()
-    let id=this.commonService.getResourceID()
-    let newData:any=[]
+    const userCredentials = this.commonService.getUserCredentials();
+    let id = this.commonService.getResourceID();
+    let newData: any = [];
     if (this.isMagicMode) {
       this.elementData.element['expr.user'] = this.expression;
-      newData=[{
-        ['expr.user']:this.expression,
-        _id:id&&id!=undefined?id:this.elementData.element._id
-      }]
+      newData = [
+        {
+          ['expr.user']: this.expression,
+          _id: id && id != undefined ? id : this.elementData.element._id,
+        },
+      ];
     } else {
       this.elementData.element.fValue = this.expression;
-     newData=[{
-        [this.elementData.element.key]:this.expression,
-        _id:id&&id!=undefined?id:this.elementData.element._id
-      }]
+      newData = [
+        {
+          [this.elementData.element.key]: this.expression,
+          _id: id && id != undefined ? id : this.elementData.element._id,
+        },
+      ];
     }
-   
-    let data:any={
+
+    let data: any = {
       orgs_id: userCredentials.orgId,
       // departments_id: '00000001',
       users_id: userCredentials.userId,
       roles_id: userCredentials.roleId,
-      data:newData,
-      collection:this.elementData.element.dbConfig?.source?this.elementData.element.dbConfig?.source:this.elementData.element["dbConfig.source"],
-      action:1,
+      data: newData,
+      collection: this.elementData.element.dbConfig?.source
+        ? this.elementData.element.dbConfig?.source
+        : this.elementData.element['dbConfig.source'],
+      action: 1,
       // viewMapId: (parseInt(this.elementData?.viewmapId?this.elementData?.viewmapId:'')).toString().padStart(8, '0')
-      
+    };
+    if (this.elementData.viewmapId != null) {
+      data = {
+        ...data,
+        viewMapId: parseInt(
+          this.elementData?.viewmapId ? this.elementData?.viewmapId : '',
+        )
+          .toString()
+          .padStart(8, '0'),
+      };
     }
-    if(this.elementData.viewmapId != null){
-      data={...data,viewMapId: (parseInt(this.elementData?.viewmapId?this.elementData?.viewmapId:'')).toString().padStart(8, '0')}
-    }
-    console.log("EXPRESSION COMPARISON",initialValue,this.expression)
-    if(initialValue!=this.expression){
-    this.backendService.updateAPI(data).subscribe((data:any)=>{
-      this.snackBar.openFromComponent(ToasterComponent,showAPIStatus(data.data,data.message,'Update'))
-      this.commonService.setCodeUpdate(this.expression);
-      this.socketService.emitData( newData={
-        [this.elementData.element.key]:this.expression,
-        _id:id&&id!=undefined?id:this.elementData.element._id
-      }
-      )
+    console.log('EXPRESSION COMPARISON', initialValue, this.expression);
+    if (initialValue != this.expression) {
+      this.backendService.updateAPI(data).subscribe((data: any) => {
+        this.snackBar.openFromComponent(
+          ToasterComponent,
+          showAPIStatus(data.data, data.message, 'Update'),
+        );
+        this.commonService.setCodeUpdate(this.expression);
+        this.socketService.emitData(
+          (newData = {
+            [this.elementData.element.key]: this.expression,
+            _id: id && id != undefined ? id : this.elementData.element._id,
+          }),
+        );
+        this.dialogRef.close();
+      }),
+        (error: any) => {
+          this.snackBar.openFromComponent(
+            ToasterComponent,
+            showAPIStatus([], error.error.message, 'Update'),
+          );
+          // console.error('Error while saving expression',error)
+        };
+    } else {
       this.dialogRef.close();
-
-    }),((error:any)=>{
-      this.snackBar.openFromComponent(ToasterComponent,showAPIStatus([],error.error.message,'Update'))
-      // console.error('Error while saving expression',error)
-    })
-  }
-  else{
-    this.dialogRef.close()
-  }
+    }
     // console.log(
     //   '  transformBuilderToExpression(this.expressionBuilderArray) ',
     //   transformBuilderToExpression(this.expressionBuilderArray)

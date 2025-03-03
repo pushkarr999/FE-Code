@@ -1,0 +1,211 @@
+<div class="tabs" (click)="stopPropagation($event)">
+  <mat-tab-group
+    class="tabGroup"
+    disablePagination="true"
+    [(selectedIndex)]="activeTabIndex"
+  >
+    <!-- (selectedTabChange)="{}" -->
+
+    <mat-tab label="Custom" class="customTab">
+      <div class="colorDialog">
+        <div
+          class="iconGrid"
+          style="padding: 8px 0; display: flex; width: calc(100% - 16px)"
+        >
+          <div class="modeIcons" (click)="showSolidColorMenu()">
+            <mat-icon
+              class="dropdownIcon"
+              [svgIcon]="'solidColor'"
+              [ngStyle]="{ fill: !isGradient ? '#326EE9' : '' }"
+            ></mat-icon>
+          </div>
+          <div class="modeIcons" (click)="showGradientMenu()">
+            <mat-icon
+              class="dropdownIcon"
+              [svgIcon]="'gradient'"
+              [ngStyle]="{ fill: isGradient ? '#326EE9' : '' }"
+            ></mat-icon>
+          </div>
+        </div>
+
+        <ng-container *ngIf="!isGradient">
+          <div
+            class="color-swatches"
+            #colorPickerContainer
+            id="colorPicker"
+          ></div>
+
+          <div style="display: flex; flex-direction: column">
+            <label class="hexLabel"> Hex :</label>
+            <input
+              class="currentColor"
+              [(ngModel)]="colorPickerColor"
+              (input)="onColorInputChange($event)"
+              type="text"
+            />
+
+            <input
+              type="number"
+              min="0"
+              max="100"
+              [(ngModel)]="colorPickerOpacity"
+              (input)="onColorInputChange($event)"
+              class="no-spinner"
+              style="
+                border: none;
+                background: none;
+                width: 34px;
+                height: 22px;
+                padding-inline-start: 4px;
+                border-left: 1px solid #adb5bd;
+                border-bottom-left-radius: 0px;
+                border-top-left-radius: 0px;
+                top: -24px;
+                left: 168px;
+                position: relative;
+              "
+            />
+            <span
+              style="
+                width: 16px;
+                height: 24px;
+                top: -48px;
+                left: 192px;
+                position: relative;
+              "
+              >%</span
+            >
+          </div>
+        </ng-container>
+        <ng-container *ngIf="isGradient">
+          <!-- hello -->
+
+          <!-- <div class="gradientBar" style="height: 12px;width: 200px;"></div> -->
+
+          <div class="gradient-container">
+            <!-- Gradient Preview -->
+            <div
+              class="gradient-preview"
+              [style.background]="gradientColor"
+              id="gradientBar"
+            >
+              <div
+                class="gradient-stop"
+                *ngFor="let stop of gradientStops; let i = index"
+                [style.left]="stop.position + '%'"
+                [style.background]="hexToRgba(stop.color, stop.opacity)"
+                (mousedown)="startDrag($event, i)"
+              ></div>
+            </div>
+
+            <div class="stopsHeader">
+              <span> Stops </span>
+              <button
+                (click)="addStop()"
+                [disabled]="gradientStops.length >= 8"
+              >
+                +
+              </button>
+            </div>
+            <!-- Stops List -->
+            <div class="stops-list">
+              <div
+                class="stop-item"
+                *ngFor="let stop of gradientStops; let i = index"
+              >
+                <input
+                  type="number"
+                  [(ngModel)]="stop.position"
+                  min="0"
+                  max="100"
+                  (change)="updateGradient()"
+                  (input)="stopChanged(stop.position, i, $event)"
+                  class="no-spinner"
+                />
+
+                <div class="color-Opacity">
+                  <input
+                    type="color"
+                    [(ngModel)]="stop.color"
+                    (change)="updateGradient()"
+                  />
+                  <input
+                    type="text"
+                    style="
+                      background: none;
+                      width: 48px;
+                      font-size: 12px;
+                      border: none;
+                    "
+                    [(ngModel)]="stop.color"
+                  />
+
+                  <div>
+                    <input
+                      type="number"
+                      [(ngModel)]="stop.opacity"
+                      min="0"
+                      max="100"
+                      (change)="updateGradient()"
+                      class="no-spinner"
+                      style="
+                        border: none;
+                        background: none;
+                        width: 34px;
+                        padding-inline-start: 4px;
+                        border-left: 1px solid #adb5bd;
+                        border-bottom-left-radius: 0px;
+                        border-top-left-radius: 0px;
+                      "
+                    />
+                    <span style="margin-left: -16px; margin-right: 4px">%</span>
+                  </div>
+                </div>
+
+                <button (click)="removeStop(i)">-</button>
+              </div>
+            </div>
+          </div>
+        </ng-container>
+      </div>
+
+      <div class="footer">
+        <app-button
+          (click)="addToLibrary()"
+          [element]="addButtonPolicy"
+        ></app-button>
+        <app-button
+          (click)="selectColor()"
+          [element]="selectButtonPolicy"
+        ></app-button>
+      </div>
+    </mat-tab>
+
+    <mat-tab label="Library">
+      <div class="libraryColors" style="height: 320px">
+        <div
+          *ngFor="let color of element.valueOptions; let i = index"
+          class="colorItem"
+          (click)="assignColor(color.key)"
+        >
+          <div
+            class="boxAndLabel"
+            style="display: flex; gap: 1rem; align-items: center"
+          >
+            <div
+              class="colorBox"
+              [style]="{ background: color.key }"
+              style="height: 16px; width: 16px; border-radius: 2px"
+            ></div>
+            <div class="colorName">{{ color.label }}</div>
+          </div>
+          <mat-icon
+            class="dropdownIcon"
+            [svgIcon]="'delete'"
+            (click)="deleteFromLibrary(color.key)"
+          ></mat-icon>
+        </div>
+      </div>
+    </mat-tab>
+  </mat-tab-group>
+</div>

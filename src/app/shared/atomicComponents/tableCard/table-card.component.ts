@@ -1,7 +1,7 @@
 import { Component, Input } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { GridStackOptions } from 'gridstack';
-import { Subscription } from 'rxjs';
+import { Subscription, filter } from 'rxjs';
 import { BackendService } from 'src/app/core/commonServices/backend.service';
 import { CommonService } from 'src/app/core/commonServices/common.service';
 import {
@@ -39,6 +39,7 @@ import { Location } from '@angular/common';
 export class TableCardComponent {
   @Input() element!: FieldInterface;
   @Input() parentViewMapId!: string;
+  @Input() viewMapType!: string;
   isElementSelectedInMagicMode: boolean = false;
   tableCardLoading: boolean = false;
   isMagicModeEnabled: boolean = false;
@@ -155,7 +156,10 @@ export class TableCardComponent {
     //this is responsible for change page in table_card
     this.pageListenerSubscription = this.commonService
       .getPageListener()
-      .subscribe((page: number) => {
+      .pipe(
+        filter((page: any) => typeof page !== 'object'), // Filter only if detail page change is called
+      )
+      .subscribe((page: any) => {
         this.activePage = page;
         this.callReadApi();
       });
@@ -563,24 +567,23 @@ export class TableCardComponent {
     };
 
     if (conditionSource == true) {
-      let readSource = this.element.readSource
-      if(readSource == 0){
+      let readSource = this.element.readSource;
+      if (readSource == 0) {
         data['conditionSource'] = 'getSource eq 0';
-      }else{
+      } else {
         data['conditionSource'] = 'getSource eq 1';
       }
     }
     if (this.element.fType == 8) {
       const modalFieldData = this.commonService.getNavbarFieldsData();
       const relatedModal = modalFieldData.find((field: FieldInterface) => {
-        return field.key == field.relation?.source;
+        return field.key == this.element.relation?.source;
       });
       if (relatedModal && relatedModal.recordType == 1) {
-        console.log('$influxTable');
         const tableKey = this.tableKeys[0].key;
-        if (newFieldFormat[tableKey].query)
-          newFieldFormat[tableKey].query += ' and id eq ' + this.resourceId;
-        else newFieldFormat[tableKey].query = 'id eq ' + this.resourceId;
+        if (newFieldFormat[tableKey].query) {
+          newFieldFormat[tableKey].query = 'id eq ' + this.resourceId;
+        } else newFieldFormat[tableKey].query = 'id eq ' + this.resourceId;
       }
     }
 
@@ -711,9 +714,11 @@ export class TableCardComponent {
           this.gridstackPolicy['body'],
           this.tableKeys[0].key,
         );
-        this.oldM2mRows = structuredClone(
-          this.gridstackPolicy['body'][tableField._id]['1240']['fValue'],
-        );
+
+        if (this.gridstackPolicy['body'][tableField._id])
+          this.oldM2mRows = structuredClone(
+            this.gridstackPolicy['body'][tableField._id]['1240']['fValue'],
+          );
 
         if (Object.keys(editModeToggle).length > 0)
           this.editModeToggle(editModeToggle);
@@ -805,7 +810,9 @@ export class TableCardComponent {
 
     const resourceData = {
       _id: this.resourceId,
-      [this.element.key + '']: this.m2mIds,
+      [this.element.key + '']: this.originalFValue.map(
+        (orgFValue) => orgFValue._id,
+      ),
     };
     let updateData = {
       orgs_id: userCredentials.orgId,
@@ -819,6 +826,15 @@ export class TableCardComponent {
     this.backendService.updateAPI(updateData).subscribe(
       (result) => {
         this.tableCardLoading = false;
+        console.log('Update resource result ', result);
+        if (result.data) {
+          for (let d of result.data) {
+            if (d && d['data'] && d['data']['dataPoints']) {
+              this.originalFValue = d['data']['dataPoints'] as Array<any>;
+              this.element.fValue = this.originalFValue;
+            }
+          }
+        }
         this.snackBar.openFromComponent(
           ToasterComponent,
           showAPIStatus(
@@ -1459,6 +1475,7 @@ export class TableCardComponent {
         oldRows.push(row);
       }
     });
+
     console.log('this.m2mRows ', this.m2mRows, newRows, oldRows);
     if (oldRows.length > 0) {
       // this.oldM2mRows = oldRows;
@@ -1495,6 +1512,7 @@ export class TableCardComponent {
         console.log('m2m ids ', result.data);
         result.data.forEach((eachField: any) => {
           this.m2mIds.push(eachField.data._id);
+          this.originalFValue.push(eachField.data);
           const index = this.m2mRows.findIndex(
             (r: any) => r.key === eachField.data.key,
           );
@@ -1622,6 +1640,9 @@ export class TableCardComponent {
           'dbConfig.primaryKey': '_id',
           fType: 7,
           typeId: [this.resourceId],
+          expr: {
+            user: `${field.data.key + this.resourceId} last ''`,
+          },
           'dbConfig.dbType': 0,
           // 'ParentId': 'abcd',
           'edit.isEditable': false,
@@ -1781,6 +1802,8 @@ export class TableCardComponent {
     data['collection'] = this.element.relation?.source;
     data['type'] = 'addRelation';
     data['isFieldList'] = false;
+    data['resourceId'] = this.resourceId;
+    data['element'] = element;
     let keys = Object.keys(this.gridstackPolicy['body']);
     let fValueIds = this.gridstackPolicy['body'][keys[0]].fValue;
 
@@ -1847,7 +1870,10 @@ export class TableCardComponent {
             collection: updateSource,
           };
           if (typeId.length > 0 && updateSource != 'workflows') {
-            data['typeId'] = typeId;
+            let resourceType = this.commonService.getResourceType();
+            if (resourceType && resourceType.length > 0) {
+              data['typeId'] = resourceType;
+            }
           }
 
           console.log('This is the payload', data);
@@ -2243,7 +2269,10 @@ export class TableCardComponent {
             collection: updateSource,
           };
           if (typeId.length > 0 && updateSource != 'workflows') {
-            data['typeId'] = typeId;
+            let resourceType = this.commonService.getResourceType();
+            if (resourceType && resourceType.length > 0) {
+              data['typeId'] = resourceType;
+            }
           }
 
           console.log('This is the payload', data);
@@ -2256,14 +2285,16 @@ export class TableCardComponent {
                 this.element.fValue =
                   result.data[0].data[this.element.key || ''];
                 this.originalFValue = structuredClone(this.element.fValue);
-                this.getViewData(
-                  this.readAPIData.query,
-                  this.readAPIData.projection,
-                  this.readAPIData.fieldviews_id,
-                  this.readAPIData.skip,
-                  this.readAPIData.limit,
-                  this.readAPIData.sort,
-                );
+                this.activePage = 1;
+                this.callReadApi();
+                // this.getViewData(
+                //   this.readAPIData.query,
+                //   this.readAPIData.projection,
+                //   this.readAPIData.fieldviews_id,
+                //   this.readAPIData.skip,
+                //   this.readAPIData.limit,
+                //   this.readAPIData.sort,
+                // );
                 this.snackBar.openFromComponent(
                   ToasterComponent,
                   showAPIStatus(
@@ -2328,7 +2359,6 @@ export class TableCardComponent {
         obj1[key] !== obj2[key] &&
         obj1[key] != '--'
       ) {
-        // console.log("THIS IS OBJ1 KEY string", obj1[key]);
         differences[key] = obj1[key]; // Value is different, add to differences
       } else if (
         !Array.isArray(obj1[key]) &&
@@ -2337,7 +2367,6 @@ export class TableCardComponent {
       ) {
         let id1 = '';
         let id2 = '';
-        // console.log("THIS IS OBJ1 KEY object", obj1[key]);
         if (obj1[key]) {
           id1 = obj1[key];
         }
@@ -2351,7 +2380,6 @@ export class TableCardComponent {
         //   differences[key] = obj1[key]; // Value is different, add to differences
         // }
       } else if (Array.isArray(obj1[key])) {
-        // console.log("THIS IS OBJ1 KEY array", obj1[key]);
         if (obj2[key] == null) {
           obj2[key] = [];
         }
@@ -2370,7 +2398,6 @@ export class TableCardComponent {
     if (Object.keys(differences).length > 0) {
       differences['idx'] = obj1['idx'];
     }
-    // console.log("THIS IS OBJ1 KEY differences",differences);
 
     return differences;
   }

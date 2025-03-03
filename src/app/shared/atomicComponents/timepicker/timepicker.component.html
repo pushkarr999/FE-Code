@@ -26,7 +26,7 @@
           (element.visibility !== undefined &&
             element.visibility != VISIBILITY_ENUM['VALUE']))
       "
-      [ngClass]="{ 'disabled-label': !element.canEdit }"
+      [ngClass]="{ 'disabled-label': element.edit && !element.edit.isEditable }"
       #labelContent
       [customToolTip]="tooltipText != undefined ? tooltipText : ''"
       >{{ element.name }}
@@ -89,7 +89,9 @@
     ngDefaultControl
     class="timePicker {{ expression ? 'form-field-height-unset' : '' }}"
     appearance="outline"
-    [disabled]="magicModeEnabled || !element.canEdit"
+    [disabled]="
+      magicModeEnabled || (element.edit && $any(!element.edit.isEditable))
+    "
     [ngClass]="{ component: element[1240].valRepresentation == 17 }"
   >
     <!-- [customStyle]="element" -->
@@ -103,10 +105,15 @@
       placeholder="HH"
       (input)="validateInput('hours', $event)"
       (click)="focusInput($event)"
-      [disabled]="magicModeEnabled || !element.canEdit"
+      [disabled]="
+        magicModeEnabled || (element.edit && $any(!element.edit.isEditable))
+      "
       autocomplete="off"
       [ngStyle]="{
-        cursor: !element.canEdit || magicModeEnabled ? 'not-allowed' : 'text',
+        cursor:
+          (element.edit && !element.edit.isEditable) || magicModeEnabled
+            ? 'not-allowed'
+            : 'text',
       }"
     />
     <!-- [customStyle]="element" -->
@@ -122,9 +129,14 @@
       (input)="validateInput('minutes', $event)"
       (click)="focusInput($event)"
       (keydown)="backSpace('minutes', $event)"
-      [disabled]="magicModeEnabled || !element.canEdit"
+      [disabled]="
+        magicModeEnabled || (element.edit && $any(!element.edit.isEditable))
+      "
       [ngStyle]="{
-        cursor: !element.canEdit || magicModeEnabled ? 'not-allowed' : 'text',
+        cursor:
+          (element.edit && !element.edit.isEditable) || magicModeEnabled
+            ? 'not-allowed'
+            : 'text',
       }"
       autocomplete="off"
     />
@@ -140,9 +152,14 @@
       (input)="validateInput('secs', $event)"
       (click)="focusInput($event)"
       (keydown)="backSpace('secs', $event)"
-      [disabled]="magicModeEnabled || !element.canEdit"
+      [disabled]="
+        magicModeEnabled || (element.edit && $any(!element.edit.isEditable))
+      "
       [ngStyle]="{
-        cursor: !element.canEdit || magicModeEnabled ? 'not-allowed' : 'text',
+        cursor:
+          (element.edit && !element.edit.isEditable) || magicModeEnabled
+            ? 'not-allowed'
+            : 'text',
       }"
       autocomplete="off"
     />
@@ -157,9 +174,14 @@
       (input)="validateAM($event); validateInput('meridian', $event)"
       (click)="focusInput($event)"
       (keydown)="backSpace('meridian', $event)"
-      [disabled]="magicModeEnabled || !element.canEdit"
+      [disabled]="
+        magicModeEnabled || (element.edit && $any(!element.edit.isEditable))
+      "
       [ngStyle]="{
-        cursor: !element.canEdit || magicModeEnabled ? 'not-allowed' : 'text',
+        cursor:
+          (element.edit && !element.edit.isEditable) || magicModeEnabled
+            ? 'not-allowed'
+            : 'text',
       }"
       autocomplete="off"
     />

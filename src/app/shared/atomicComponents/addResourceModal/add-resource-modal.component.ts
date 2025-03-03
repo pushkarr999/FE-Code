@@ -54,7 +54,7 @@ export class AddRecourceModalComponent {
     fValue: '',
   };
   ffilterElement: FieldInterface & { page_type: string } = {
-    canEdit: true,
+    edit: { isEditable: true },
     fIcon: 'search',
     placeholder: 'Search',
     page_type: 'modal',
@@ -76,7 +76,7 @@ export class AddRecourceModalComponent {
     fIcon: 'modalcross',
     name: '',
     visibility: 1,
-    canEdit: false,
+    edit: { isEditable: true },
     stroke: false,
     white: true,
     elementType: 11,
@@ -104,7 +104,7 @@ export class AddRecourceModalComponent {
     itemPerPage: 20,
     pageNumber: 1,
     fValue: 39,
-    canEdit: false,
+    edit: { isEditable: false },
     key: 'paginator',
     _id: '00002106',
     fieldviews_id: '00002230',
@@ -139,7 +139,7 @@ export class AddRecourceModalComponent {
         },
       },
     },
-    canEdit: true,
+    edit: { isEditable: true },
     key: 'fields.addResource',
     _id: '00000000',
     fieldviews_id: '00000000',
@@ -290,6 +290,17 @@ export class AddRecourceModalComponent {
         listPayload.fields.paginator['query'] =
           `orgs_id in ['${userCredentials.orgId}'] and state eq 0`;
       }
+      if (
+        this.data.element &&
+        this.data.element.relation &&
+        this.data.element.relation.expr &&
+        this.data.resourceId
+      ) {
+        listPayload.fields.listTable['query'] +=
+          ` and ${this.data.element.relation.expr.replace('$resourceId', `['${this.data.resourceId}']`)}`;
+        listPayload.fields.paginator['query'] +=
+          ` and ${this.data.element.relation.expr.replace('$resourceId', `['${this.data.resourceId}']`)}`;
+      }
     } else {
       let idsForQuery: any[] = [];
       let existingIds = this.commonService.getNavbarFields();
@@ -318,10 +329,27 @@ export class AddRecourceModalComponent {
         listPayload.fields.listTable['relation.source'] = 1;
         listPayload.fields.listTable['relation.dbType'] = 1;
         listPayload.collection = 'fields';
+
         listPayload.fields.listTable['query'] =
-          `dbConfig.source eq '${this.data['collection']}' and fType in [${magicNavExistingFieldsQuery}] and state eq 0 and key ne 'navbars'`;
+          `dbConfig.source eq '${this.data['collection']}' and fType in [${this.data.queryfType ? this.data.queryfType : magicNavExistingFieldsQuery}] and state eq 0 and key ne 'navbars'`;
         listPayload.fields.paginator['query'] =
-          `dbConfig.source eq '${this.data['collection']}' and fType in [${magicNavExistingFieldsQuery}] and state eq 0 and key ne 'navbars'`;
+          `dbConfig.source eq '${this.data['collection']}' and fType in [${this.data.queryfType ? this.data.queryfType : magicNavExistingFieldsQuery},19] and state eq 0 and key ne 'navbars'`;
+
+        //send typeId query
+        if (this.data['queryTypeId'] != undefined) {
+          if (this.data['queryTypeId'] != '00000000') {
+            listPayload.fields.listTable['query'] +=
+              ` and typeId in ['${this.data['queryTypeId']}','00000000'] `;
+            listPayload.fields.paginator['query'] +=
+              ` and typeId in ['${this.data['queryTypeId']}', '00000000'] `;
+          } else {
+            listPayload.fields.listTable['query'] +=
+              ` and typeId in ['00000000'] `;
+            listPayload.fields.paginator['query'] +=
+              ` and typeId in ['00000000'] `;
+          }
+        }
+
         if (idsForQuery.length > 0) {
           listPayload.fields.listTable['query'] += `and _id nin [${idsForQuery
             .map((id) => `'${id}'`)
@@ -608,6 +636,17 @@ export class AddRecourceModalComponent {
       } else {
         this.dialogRef.close(this.singleSelectedID);
       }
+    } else {
+      this.snackBar.openFromComponent(ToasterComponent, {
+        duration: 5000,
+        horizontalPosition: 'start',
+        verticalPosition: 'bottom',
+        data: {
+          isError: true,
+          title: 'Error',
+          message: 'Please select one resource',
+        },
+      });
     }
   }
 

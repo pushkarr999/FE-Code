@@ -17,13 +17,6 @@ import FieldInterface from 'src/app/utilities/interfaces/field.interface';
   styleUrls: ['./auth-textbox.component.scss'],
 })
 export class AuthTextboxComponent {
-  // @Input() element: any = {
-  //   label: 'Label 1',
-  //   canEdit: true,
-  //   placeholder: 'Placeholder',
-  // };
-  // valueChanges(event: Event) {}
-
   constructor(
     private backendService: BackendService,
     private commonService: CommonService,
@@ -32,7 +25,9 @@ export class AuthTextboxComponent {
   @Input() element: any = {
     autoComplete: true,
     name: 'Label 1',
-    canEdit: true,
+    edit: {
+      isEditable: true,
+    },
     placeholder: 'Placeholder',
   };
   @Input() newPassword: string = '';
@@ -58,7 +53,10 @@ export class AuthTextboxComponent {
 
     if (this.element.error && this.element.passType == 'change') {
       this.textboxFormField = new FormControl(
-        { value: this.element.fValue, disabled: !this.element.canEdit },
+        {
+          value: this.element.fValue,
+          disabled: this.element.edit && !this.element.edit.isEditable,
+        },
         [Validators.required, this.equalValidator.bind(this)],
       );
       this.textboxFormField.statusChanges.subscribe((status: any) => {
@@ -66,7 +64,10 @@ export class AuthTextboxComponent {
       });
     } else if (this.element.error) {
       this.textboxFormField = new FormControl(
-        { value: this.element.fValue, disabled: !this.element.canEdit },
+        {
+          value: this.element.fValue,
+          disabled: this.element.edit && !this.element.edit.isEditable,
+        },
         [Validators.required, Validators.pattern(this.element.pattern)],
       );
       // this.textboxFormField.markAsTouched()
@@ -87,7 +88,7 @@ export class AuthTextboxComponent {
   // }
 
   changeVisibility() {
-    if (this.element.canEdit) {
+    if (this.element.edit && this.element.edit.isEditable) {
       this.hide = !this.hide;
     }
   }

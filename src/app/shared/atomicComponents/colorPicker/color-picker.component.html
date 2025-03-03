@@ -1,8 +1,404 @@
-<mat-form-field appearance="outline" class="matFormField">
+<div class="dropdownContainer themeDropdown" [customStyle]="element">
+  <div
+    class="labelAndIcon"
+    *ngIf="
+      element &&
+      ((element[1240] &&
+        element[1240].visibility !== undefined &&
+        element[1240].visibility !== VISIBILITY_ENUM['VALUE']) ||
+        (element.visibility !== undefined &&
+          element.visibility !== VISIBILITY_ENUM['VALUE']))
+    "
+  >
+    <label
+      class="dropdownLabel"
+      *ngIf="
+        element &&
+        ((element[1240] &&
+          element[1240].visibility !== undefined &&
+          element[1240].visibility !== VISIBILITY_ENUM['VALUE']) ||
+          (element.visibility !== undefined &&
+            element.visibility !== VISIBILITY_ENUM['VALUE']))
+      "
+      [customToolTip]="
+        element.name && element.name.length > 25 ? element.name + '' : ''
+      "
+      >{{ element.name }}</label
+    >
+    <span
+      class="colon"
+      *ngIf="
+        element.name &&
+        element.name.length > 0 &&
+        element &&
+        ((element[1240] &&
+          element[1240].visibility !== undefined &&
+          element[1240].visibility ==
+            VISIBILITY_ENUM['LABEL_WITH_COLON_AND_VALUE']) ||
+          (element.visibility !== undefined &&
+            element.visibility ==
+              VISIBILITY_ENUM['LABEL_WITH_COLON_AND_VALUE']))
+      "
+      style="
+        font-size: 12px;
+        display: flex;
+        padding-right: 4px;
+        font-family: inherit;
+        color: inherit;
+        cursor: default;
+        font-size: inherit;
+      "
+    >
+      :
+    </span>
+    <mat-icon
+      *ngIf="
+        element &&
+        ((element[1240] &&
+          element[1240].visibility !== undefined &&
+          element[1240].visibility ==
+            VISIBILITY_ENUM['LABEL_WITH_COLON_AND_VALUE']) ||
+          element[1240].visibility == VISIBILITY_ENUM['LABEL'] ||
+          (element.visibility !== undefined &&
+            element.visibility ==
+              VISIBILITY_ENUM['LABEL_WITH_COLON_AND_VALUE']) ||
+          element.visibility == VISIBILITY_ENUM['LABEL']) &&
+        element.help &&
+        element.name &&
+        element.name.length > 0
+      "
+      [svgIcon]="'tooltip'"
+      style="height: 18px; width: 12px; align-items: center; display: flex"
+      [customToolTip]="element.help"
+    ></mat-icon>
+  </div>
+
+  <mat-form-field
+    [matMenuTriggerFor]="colorMenu"
+    #menuTrigger="matMenuTrigger"
+    (click)="setViewMode()"
+    *ngIf="
+      element &&
+      ((element[1240] &&
+        element[1240].visibility !== undefined &&
+        element[1240].visibility != VISIBILITY_ENUM['LABEL']) ||
+        (element.visibility !== undefined &&
+          element.visibility != VISIBILITY_ENUM['LABEL']))
+    "
+    appearance="outline"
+    class="inputBoxDate"
+    [ngStyle]="{ cursor: element.canEdit ? 'pointer' : 'not-allowed' }"
+    [ngClass]="{
+      maxWidth:
+        element &&
+        ((element[1240] &&
+          element[1240].visibility !== undefined &&
+          element[1240].visibility != VISIBILITY_ENUM['VALUE']) ||
+          (element.visibility !== undefined &&
+            element.visibility != VISIBILITY_ENUM['VALUE'])),
+    }"
+  >
+    <!-- <div class="dropdown"> -->
+
+    <input
+      readonly
+      class="userConsoleDropdown"
+      [(ngModel)]="element.fValue"
+      matInput
+      [placeholder]="element.placeHolder || 'Pick a Color'"
+      [disabled]="magicModeEnabled || element.canEdit == false"
+    />
+    <!-- (ngModelChange)="{}" -->
+    <!-- (input)="{}" -->
+    <mat-icon
+      class="dropdownIcon"
+      [ngClass]="{
+        dropDownOpen: !colorMenu,
+        dropDownClose: colorMenu,
+      }"
+      [svgIcon]="'down'"
+    ></mat-icon>
+  </mat-form-field>
+
+  <mat-menu
+    class="colorMatMenu"
+    #colorMenu="matMenu"
+    xPosition="after"
+    style="height: 356px; width: 220px"
+  >
+    <!-- (close)="{}" -->
+
+    <div class="tabs" (click)="stopPropagation($event)">
+      <mat-tab-group
+        class="tabGroup"
+        disablePagination="true"
+        [(selectedIndex)]="activeTabIndex"
+      >
+        <!-- (selectedTabChange)="{}" -->
+
+        <mat-tab label="Custom" class="customTab">
+          <div class="colorDialog">
+            <div
+              class="iconGrid"
+              style="padding: 8px 0; display: flex; width: calc(100% - 16px)"
+            >
+              <div class="modeIcons" (click)="showSolidColorMenu()">
+                <mat-icon
+                  class="dropdownIcon"
+                  [svgIcon]="'solidColor'"
+                  [ngStyle]="{ fill: !isGradient ? '#326EE9' : '' }"
+                ></mat-icon>
+              </div>
+              <div class="modeIcons" (click)="showGradientMenu()">
+                <mat-icon
+                  class="dropdownIcon"
+                  [svgIcon]="'gradient'"
+                  [ngStyle]="{ fill: isGradient ? '#326EE9' : '' }"
+                ></mat-icon>
+              </div>
+            </div>
+
+            <ng-container *ngIf="!isGradient">
+              <div
+                class="color-swatches"
+                #colorPickerContainer
+                id="colorPicker"
+              ></div>
+
+              <div style="display: flex; flex-direction: column">
+                <label class="hexLabel"> Hex :</label>
+                <input
+                  class="currentColor"
+                  [(ngModel)]="colorPickerColor"
+                  (input)="onColorInputChange($event)"
+                  type="text"
+                />
+
+                <input
+                  type="number"
+                  min="0"
+                  max="100"
+                  [(ngModel)]="colorPickerOpacity"
+                  (input)="onColorInputChange($event)"
+                  class="no-spinner"
+                  style="
+                    border: none;
+                    background: none;
+                    width: 34px;
+                    height: 22px;
+                    padding-inline-start: 4px;
+                    border-left: 1px solid #adb5bd;
+                    border-bottom-left-radius: 0px;
+                    border-top-left-radius: 0px;
+                    top: -24px;
+                    left: 168px;
+                    position: relative;
+                  "
+                />
+                <span
+                  style="
+                    width: 16px;
+                    height: 24px;
+                    top: -48px;
+                    left: 192px;
+                    position: relative;
+                  "
+                  >%</span
+                >
+              </div>
+            </ng-container>
+            <ng-container *ngIf="isGradient">
+              <!-- hello -->
+
+              <!-- <div class="gradientBar" style="height: 12px;width: 200px;"></div> -->
+
+              <div class="gradient-container">
+                <!-- Gradient Preview -->
+                <div
+                  class="gradient-preview"
+                  [style.background]="gradientColor"
+                  id="gradientBar"
+                >
+                  <div
+                    class="gradient-stop"
+                    *ngFor="let stop of gradientStops; let i = index"
+                    [style.left]="stop.position + '%'"
+                    [style.background]="hexToRgba(stop.color, stop.opacity)"
+                    (mousedown)="startDrag($event, i)"
+                  ></div>
+                </div>
+
+                <div class="stopsHeader">
+                  <span> Stops </span>
+                  <button
+                    (click)="addStop()"
+                    [disabled]="gradientStops.length >= 8"
+                  >
+                    +
+                  </button>
+                </div>
+                <!-- Stops List -->
+                <div class="stops-list">
+                  <div
+                    class="stop-item"
+                    *ngFor="let stop of gradientStops; let i = index"
+                  >
+                    <input
+                      type="number"
+                      [(ngModel)]="stop.position"
+                      min="0"
+                      max="100"
+                      (change)="updateGradient()"
+                      (input)="stopChanged(stop.position, i, $event)"
+                      class="no-spinner"
+                    />
+
+                    <div class="color-Opacity">
+                      <!-- <input
+                        type="color"
+                        [(ngModel)]="stop.color"
+                        (change)="updateGradient()"
+                      /> -->
+                      <div
+                        class="colorPickerBox"
+                        [matMenuTriggerFor]="childColorMenu"
+                        [style]="{ background: '#000' }"
+                        style="
+                          height: 16px;
+                          width: 16px;
+                          border-radius: 2px;
+                          border: 1px solid #adb5bd;
+                        "
+                      ></div>
+
+                      <input
+                        type="text"
+                        style="
+                          background: none;
+                          width: 48px;
+                          font-size: 12px;
+                          border: none;
+                        "
+                        [(ngModel)]="stop.color"
+                      />
+
+                      <div>
+                        <input
+                          type="number"
+                          [(ngModel)]="stop.opacity"
+                          min="0"
+                          max="100"
+                          (change)="updateGradient()"
+                          class="no-spinner"
+                          style="
+                            border: none;
+                            background: none;
+                            width: 34px;
+                            padding-inline-start: 4px;
+                            border-left: 1px solid #adb5bd;
+                            border-bottom-left-radius: 0px;
+                            border-top-left-radius: 0px;
+                          "
+                        />
+                        <span style="margin-left: -16px; margin-right: 4px"
+                          >%</span
+                        >
+                      </div>
+                    </div>
+
+                    <button (click)="removeStop(i)">-</button>
+                  </div>
+                </div>
+              </div>
+            </ng-container>
+          </div>
+
+          <div class="footer">
+            <app-button
+              (click)="addToLibrary()"
+              [element]="addButtonPolicy"
+            ></app-button>
+            <app-button
+              (click)="selectColor()"
+              [element]="selectButtonPolicy"
+            ></app-button>
+          </div>
+        </mat-tab>
+
+        <mat-tab label="Library">
+          <div class="libraryColors" style="height: 320px">
+            <div
+              *ngFor="let color of element.valueOptions; let i = index"
+              class="colorItem"
+              (click)="assignColor(color.key)"
+            >
+              <div
+                class="boxAndLabel"
+                style="display: flex; gap: 1rem; align-items: center"
+              >
+                <div
+                  class="colorBox"
+                  [style]="{ background: color.key }"
+                  style="
+                    height: 16px;
+                    width: 16px;
+                    border-radius: 2px;
+                    border: 1px solid #adb5bd;
+                  "
+                ></div>
+                <div class="colorName">{{ color.label }}</div>
+              </div>
+              <mat-icon
+                class="dropdownIcon"
+                [svgIcon]="'delete'"
+                (click)="deleteFromLibrary(color.key)"
+              ></mat-icon>
+            </div>
+          </div>
+        </mat-tab>
+      </mat-tab-group>
+    </div>
+  </mat-menu>
+
+  <!-- child color picker -->
+  <mat-menu
+    class="colorMatMenu"
+    #childColorMenu="matMenu"
+    xPosition="before"
+    style="height: 356px; width: 220px"
+  >
+    <app-color-picker-menu
+      [element]="childElement"
+      [isGradient]="false"
+    ></app-color-picker-menu>
+  </mat-menu>
+
+  <!-- 
+<mat-menu> 
+  <app-color-picker> </app-color-picker
+</mat-menu> -->
+</div>
+
+<div style="display: none">
+  <svg>
+    <defs>
+      <g id="handle">
+        <path
+          d="M13.75 7C13.75 10.7277 10.7277 13.75 7 13.75C3.27235 13.75 0.25 10.7277 0.25 7C0.25 3.27235 3.27235 0.25 7 0.25C10.7277 0.25 13.75 3.27235 13.75 7ZM7 11.9167C9.71522 11.9167 11.9167 9.71522 11.9167 7C11.9167 4.28478 9.71522 2.08333 7 2.08333C4.28478 2.08333 2.08333 4.28478 2.08333 7C2.08333 9.71522 4.28478 11.9167 7 11.9167Z"
+          fill="#F1F6FC"
+          stroke="black"
+          stroke-width="0.5"
+        />
+      </g>
+    </defs>
+  </svg>
+</div>
+
+<!-- <mat-form-field appearance="outline" class="matFormField">
   <div style="display: flex; align-items: center; height: 1.5rem; width: 100%">
     <input
       matInput
-      [(ngModel)]="colorInput"
+      el)]="colorInput"
       (input)="changeColorInput(colorInput)"
       [placeholder]="element.placeholder || ''"
     />
@@ -16,11 +412,11 @@
   <mat-hint class="mat-error" *ngIf="hasError"
     >Please provide hex code</mat-hint
   >
-</mat-form-field>
+</mat-form-field> -->
 <!-- <input /> -->
-<mat-menu #menu="matMenu" [id]="'matMenu'">
-  <!-- {{colorPickerColor}} -->
-  <div class="colorPickerMenu">
+<!-- <mat-menu #menu="matMenu" [id]="'matMenu'"> -->
+<!-- {{colorPickerColor}} -->
+<!-- <div class="colorPickerMenu">
     <div
       [style.background]="colorPickerColor"
       [(colorPicker)]="colorPickerColor"
@@ -35,4 +431,4 @@
       [cpOKButtonText]="'Set'"
     ></div>
   </div>
-</mat-menu>
+</mat-menu> -->

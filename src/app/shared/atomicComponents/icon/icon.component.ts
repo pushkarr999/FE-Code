@@ -1,5 +1,6 @@
 import { Component, Input, SimpleChanges, ViewChild } from '@angular/core';
 import { MatMenu, MatMenuTrigger } from '@angular/material/menu';
+import { Router } from '@angular/router';
 import { CompactType, DisplayGrid, GridType } from 'angular-gridster2';
 import { CommonService } from 'src/app/core/commonServices/common.service';
 import FieldInterface from 'src/app/utilities/interfaces/field.interface';
@@ -24,9 +25,19 @@ export class IconComponent {
   menuRowHeight: number = 0;
   @ViewChild(MatMenuTrigger) trigger!: MatMenuTrigger;
 
-  constructor(private commonService: CommonService) {}
+  constructor(
+    private commonService: CommonService,
+    private router: Router,
+  ) {}
   ngOnInit() {
     console.log('checkboxsss,', this.element);
+
+    if (this.router.url.includes('magic=true')) {
+      this.magicModeEnabled = true;
+    } else {
+      this.magicModeEnabled = false;
+    }
+
     if (this.element && this.element.hasOwnProperty('childs')) {
       for (let childs in this.element['childs']) {
         if (this.element['childs'][childs] !== undefined) {
@@ -51,7 +62,7 @@ export class IconComponent {
   callCta(element: FieldInterface) {
     if (
       !this.magicModeEnabled &&
-      this.element.canEdit &&
+      this.element.edit &&
       this.element.edit?.isEditable
     ) {
       this.isMenuOpen = !this.isMenuOpen;

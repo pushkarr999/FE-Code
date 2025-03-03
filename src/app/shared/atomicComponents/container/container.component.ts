@@ -2,9 +2,11 @@ import {
   fixLayoutWithScreenSize,
   flattenObj,
   getBifurcatedDataFromField,
+  getKeysFromViewMap,
   insertFieldViewsIntoScreenSize,
   insertIntoViewMap,
   isNotPresent,
+  newGETFormat,
   removeFromViewMap,
   returnAPIStatus,
   showAPIStatus,
@@ -42,6 +44,7 @@ import { ActivatedRoute, Router } from '@angular/router';
 import { RelatedModalComponent } from '../relatedModal/relatedModal.component';
 import { MatDialog } from '@angular/material/dialog';
 import { NewFieldModalComponent } from '../new-field-modal/new-field-modal.component';
+import { AddRecourceModalComponent } from '../addResourceModal/add-resource-modal.component';
 
 @Component({
   selector: 'app-container',
@@ -71,6 +74,7 @@ export class ContainerComponent {
   gridInitSubscription!: Subscription;
   formDeleteSubscription!: Subscription;
   magicModeToggleSubscription!: Subscription;
+  ctaListener!: Subscription;
   numberOfChilds!: number;
   onMouseOverToggle: boolean = false;
   totalFormUpdates = 0;
@@ -119,6 +123,7 @@ export class ContainerComponent {
   updatedViewMap: any;
   createdFieldView: any;
   createdField: any;
+  tabId!: string;
   constructor(
     private commonService: CommonService,
     private backendService: BackendService,
@@ -143,7 +148,7 @@ export class ContainerComponent {
       this.commonService.handleSelect({
         field: this.child[selectedElement.key],
         action: 'edit',
-        parentGrid:'container',
+        parentGrid: 'container',
       });
 
       this.commonService.setSelectedElementKey(selectedElement);
@@ -216,8 +221,8 @@ export class ContainerComponent {
       }
 
       if (
-        child['1240'].visible?.isVisible != undefined &&
-        child['1240'].visible?.isVisible == false
+        child['1240']?.isVisible != undefined &&
+        child['1240']?.isVisible == false
       ) {
         isValidForm = false;
       }
@@ -261,6 +266,10 @@ export class ContainerComponent {
       (params) => {
         if (params['collection'] != undefined) {
           this.collection = params['collection'];
+        }
+
+        if (params['tabId'] != undefined) {
+          this.tabId = params['tabId'];
         }
       },
     );
@@ -338,7 +347,7 @@ export class ContainerComponent {
           this.commonService.handleSelect({
             field: this.child[elementKey.key],
             action: 'edit',
-            parentGrid:'container',
+            parentGrid: 'container',
           });
           setTimeout(() => {
             this.commonService.setSelectedElementKey(elementKey);
@@ -390,7 +399,7 @@ export class ContainerComponent {
           this.commonService.handleSelect({
             field: this.child[preSelectedElement.key],
             action: 'deselect',
-            parentGrid:'container'
+            parentGrid: 'container',
           });
           setTimeout(() => {
             this.commonService.setSelectedElementKey({
@@ -554,6 +563,7 @@ export class ContainerComponent {
                         // this.onDeleteContainerItems(element._id);
                         // this.commonService.changePage(0);
                         // this.notifyMain();
+                        this.commonService.setMagicModeLoaderListener(false);
                         this.snackBar.openFromComponent(
                           ToasterComponent,
                           showAPIStatus(
@@ -562,6 +572,7 @@ export class ContainerComponent {
                           ),
                         );
                       } else {
+                        this.commonService.setMagicModeLoaderListener(false);
                         this.snackBar.openFromComponent(
                           ToasterComponent,
                           showAPIStatus(
@@ -653,7 +664,8 @@ export class ContainerComponent {
 
         //remembers if table card was dragged
         if (
-          ((id == '6' || id == '8') && obj.element.id == 'newFields') ||
+          ((id == '6' || id == '8' || id == '15') &&
+            obj.element.id == 'newFields') ||
           (obj.element.id == 'components' && id == '5')
         ) {
           this.isTableCardDragged = true;
@@ -664,7 +676,8 @@ export class ContainerComponent {
         // //!THIS SETS THE NODE WIDTH IN CASE OF DETAIL VIEW(Tab drag drop functionality)
         if (
           (obj.element.id == 'components' && (id == '1' || id == '5')) ||
-          (obj.element.id == 'newFields' && (id == '6' || id == '8'))
+          (obj.element.id == 'newFields' &&
+            (id == '6' || id == '8' || id == '15'))
         ) {
           let node: GridStackNode = obj.element.gridstackNode || {};
           node.w = 12;
@@ -760,6 +773,34 @@ export class ContainerComponent {
           }
         }, 100);
       });
+
+    this.ctaListener = this.commonService
+      .getCtaListener()
+      .pipe(debounceTime(100))
+      .pipe(
+        filter((element) => {
+          if (
+            element &&
+            element.cta &&
+            (element.cta as any).click &&
+            (element.cta as any).click.detail &&
+            (element.cta as any).click.detail.gridKey
+          ) {
+            return (element.cta as any).click.detail.gridKey === this.gridKey;
+          }
+          return false;
+        }),
+      )
+      .subscribe((element: FieldInterface) => {
+        console.log('Get cta listener from add modal ', element);
+        if (element) {
+          switch ((element.cta as any)?.click?.detail?.url) {
+            case 'addExistingField':
+              this.addExistingFieldTable(element);
+              break;
+          }
+        }
+      });
   }
 
   ngOnChanges(changes: SimpleChanges) {
@@ -795,6 +836,7 @@ export class ContainerComponent {
 
     if (this.gridInitSubscription) this.gridInitSubscription.unsubscribe();
 
+    if (this.ctaListener) this.ctaListener.unsubscribe();
     this.reCalculateContainerLayoutSubscription &&
       this.reCalculateContainerLayoutSubscription.unsubscribe();
 
@@ -958,7 +1000,9 @@ export class ContainerComponent {
               }
             } else if (dropId == 'newFields') {
               data = NEW_FIELDS_DATA[id];
-              data[0].dbConfig.source = this.collection;
+              if (id != '15') {
+                data[0].dbConfig.source = this.collection;
+              }
             }
             if (this.viewMapType !== undefined) {
               data[0]['typeId'] = [this.viewMapType];
@@ -988,13 +1032,45 @@ export class ContainerComponent {
             } else {
               if (data.length > 0) {
                 //calling newfieldModal to get name and key and continuing rest of the flow
-                this.openNewFieldDialog(
-                  item,
-                  itemComponent,
-                  id,
-                  0,
-                  'components',
-                );
+                if (id == '15') {
+                  data['collection'] = this.collection;
+                  data['isFieldList'] = true;
+                  data['gridKey'] = this.gridKey;
+                  data['layout'] = itemComponent;
+                  data['typeId'] = this.viewMapType;
+                  data['queryfType'] = [6, 8, 19];
+
+                  //send typeId in type-specific collections for filtering existing fields
+                  let resourceType = this.commonService.getResourceType();
+                  if (resourceType && resourceType.length > 0) {
+                    if (
+                      this.viewMapType == undefined ||
+                      this.viewMapType == ''
+                    ) {
+                      data['queryTypeId'] = '00000000';
+                    } else {
+                      data['queryTypeId'] = resourceType;
+                    }
+                  }
+
+                  this.containerFieldChangeDueToDrop = true;
+                  const openDialog = this.dialog.open(
+                    AddRecourceModalComponent,
+                    {
+                      height: '75vh',
+                      width: '60vw',
+                      data: data,
+                    },
+                  );
+                } else {
+                  this.openNewFieldDialog(
+                    item,
+                    itemComponent,
+                    id,
+                    0,
+                    'components',
+                  );
+                }
                 // this.onEmptyCellContainer(item, itemComponent);
               }
             }
@@ -1283,7 +1359,7 @@ export class ContainerComponent {
           fieldViews['1240'].layout.x = changedItem[key].x;
           fieldViews['1240'].layout.y = changedItem[key].y;
           //-2 is for magic mode
-          fieldViews['1240'].layout.rows = changedItem[key].h - 2;
+          fieldViews['1240'].layout.rows = changedItem[key].h;
           fieldViews['1240'].layout.cols = changedItem[key].w;
         }
 
@@ -1296,8 +1372,11 @@ export class ContainerComponent {
             rowsBasedOnValRepresentation[44].rows - 1;
         }
         if (this.child[key].fieldviews_id != undefined) {
+          let clonedFieldViews = structuredClone(fieldViews);
+          clonedFieldViews['1240'].layout.rows =
+            clonedFieldViews['1240'].layout.rows - 2;
           changedData.push({
-            view: { ...fieldViews },
+            view: { ...clonedFieldViews },
             _id: this.child[key].fieldviews_id,
           });
         }
@@ -1581,13 +1660,22 @@ export class ContainerComponent {
     );
   }
 
-  createFieldsForTable(apiData: any, component: string, droppedWidget: any) {
+  createFieldsForTable(
+    apiData: any,
+    component: string,
+    droppedWidget: any,
+    tableCardData?: any,
+  ) {
     this.backendService.write(apiData).subscribe(
       (result: any) => {
-        console.log('Field data created');
         let apiResponse = returnAPIStatus(result.data);
         if (apiResponse.success) {
           if (result.data != undefined) {
+            if (tableCardData) {
+              result.data.push({
+                data: { _id: tableCardData._id, key: tableCardData.key },
+              });
+            }
             this.createdField = result.data;
             this.snackBar.openFromComponent(
               ToasterComponent,
@@ -1608,6 +1696,15 @@ export class ContainerComponent {
               ),
             );
           }
+        } else {
+          this.commonService.setMagicModeLoaderListener(false);
+          this.snackBar.openFromComponent(
+            ToasterComponent,
+            showAPIStatus(
+              [],
+              result.data[apiResponse.failedIndex || 0].message,
+            ),
+          );
         }
       },
       (err) => {
@@ -1643,6 +1740,7 @@ export class ContainerComponent {
                   color: '#6C757D',
                 },
                 valRepresentation: 4,
+                isVisible: true,
               },
             };
             fieldViewData.push({
@@ -1661,6 +1759,7 @@ export class ContainerComponent {
                   cols: 2,
                 },
                 valRepresentation: 44,
+                isVisible: true,
               },
             };
             fieldViewData.push({
@@ -1754,6 +1853,7 @@ export class ContainerComponent {
                   color: '#6C757D',
                 },
                 valRepresentation: 4,
+                isVisible: true,
               },
             };
             fieldViewData.push({
@@ -1772,6 +1872,7 @@ export class ContainerComponent {
                   cols: 2,
                 },
                 valRepresentation: 44,
+                isVisible: true,
               },
             };
             fieldViewData.push({
@@ -1835,6 +1936,98 @@ export class ContainerComponent {
         );
       }
     }
+  }
+
+  createFieldViewsForTableExisting(
+    data: any,
+    viewMapId: string,
+    createViewMap = false,
+    tableF?: any,
+    tablefV?: any,
+  ) {
+    let fieldViewData: any = [];
+    let tableField: any = {};
+    let tableCardField: any = {};
+    //Only proceed if all 3 fields are created
+    const fieldId = data.data._id;
+    tableCardField['_id'] = fieldId;
+    tableCardField['key'] = data.data.key;
+    const fieldView = {
+      '1240': {
+        layout: {
+          x: 0,
+          y: data.layout.y,
+          rows: 20,
+          cols: 2,
+        },
+        valRepresentation: 44,
+        isVisible: true,
+      },
+    };
+    fieldViewData.push({
+      fields_id: fieldId,
+      name: fieldId,
+      view: fieldView,
+    });
+    const userCredentials = this.commonService.getUserCredentials();
+
+    const fieldViewApiData = {
+      orgs_id: userCredentials.orgId,
+      users_id: userCredentials.userId,
+      roles_id: userCredentials.roleId,
+      action: 1,
+      data: fieldViewData,
+      collection: 'fieldviews',
+    };
+
+    this.backendService.write(fieldViewApiData).subscribe(
+      (result) => {
+        let apiResponse = returnAPIStatus(result.data);
+        if (apiResponse.success) {
+          let tableFieldView: any = {};
+          let tableCardFieldView: any = {};
+          this.createdFieldView = result.data;
+          result.data.forEach((data: any) => {
+            if (data.data) {
+              //this is a table
+              if (data.data.view['1240'].valRepresentation == 4) {
+                tableFieldView = data.data;
+              } else if (data.data.view['1240'].valRepresentation == 44) {
+                tableCardFieldView = data.data;
+              }
+            }
+          });
+
+          //store field and fieldView of table and table card
+          if (createViewMap && tableF && tablefV) {
+            tableField = tableF;
+            tableFieldView = tablefV;
+            let tableData = [tableField, tableFieldView];
+            let tableCardData = [tableCardField, tableCardFieldView];
+            this.createListViewMap(tableData, tableCardData);
+          } else {
+            let viewObject = {
+              key: data.data.key,
+              fieldviews_id: tableCardFieldView._id,
+              viewMapId: viewMapId,
+            };
+            this.insertTableIntoViewMap(fieldId, viewObject);
+          }
+        } else {
+          this.commonService.setMagicModeLoaderListener(false);
+          this.snackBar.openFromComponent(
+            ToasterComponent,
+            showAPIStatus(
+              [],
+              result.data[apiResponse.failedIndex || 0].message,
+            ),
+          );
+        }
+      },
+      (error) => {
+        this.commonService.setMagicModeLoaderListener(false);
+      },
+    );
   }
 
   //this function calls a write API to create a new list viewMap for o2m,m2m,aoo
@@ -1990,6 +2183,7 @@ export class ContainerComponent {
       fieldViews['1240']['layout'].y = itemComponent.y;
       fieldViews['1240']['layout'].cols = itemComponent.cols;
       fieldViews['1240']['layout'].rows = 4;
+      fieldViews['1240'].isVisible = true;
       fieldViews['1240']['visibility'] =
         VISIBILITY_ENUM['LABEL_WITH_COLON_AND_VALUE'];
       this.createFields(fields, fieldViews);
@@ -2079,6 +2273,7 @@ export class ContainerComponent {
           // 'font-size': '12px !important',
           'font-weight': '400',
         },
+        isVisible: true,
       },
     };
 
@@ -2278,7 +2473,7 @@ export class ContainerComponent {
           this.commonService.handleSelect({
             field: floatingWindow,
             action: 'create',
-            parentGrid:'container'
+            parentGrid: 'container',
           });
           // this.commonService.setHandleContainerDrop(this.element._id || '');
 
@@ -2319,10 +2514,8 @@ export class ContainerComponent {
     let newField = { ...field, ...fieldView.view };
     newField = insertFieldViewsIntoScreenSize(newField);
     // ! SEVERE SCREEN SIZE HARDCODE
-    if (isNotPresent(newField['1240'].visible)) {
-      newField['1240'].visible = {
-        isVisible: true,
-      };
+    if (isNotPresent(newField['1240'].isVisible)) {
+      newField['1240'].isVisible = true;
     }
     // ! ---------------------------
   }
@@ -2709,5 +2902,313 @@ export class ContainerComponent {
       isLastInSecondColumn = objectKeys1[objectKeys1.length - 1] == element;
 
     return isLastInFirstColumn || isLastInSecondColumn;
+  }
+
+  addExistingFieldTable(element: FieldInterface) {
+    const ctaData = (element.cta as any).click.detail.data;
+    const userCredentails = this.commonService.getUserCredentials();
+    const apiData = {
+      orgs_id: userCredentails.orgId,
+      users_id: userCredentails.userId,
+      roles_id: userCredentails.roleId,
+      source:
+        ctaData && ctaData['relation.source']
+          ? ctaData['relation.source']._id
+          : this.tabId,
+      viewType: 1,
+      tabId: ctaData._id,
+    };
+    //Set loader true here
+    this.commonService.setMagicModeLoaderListener(true);
+    this.backendService.getViewMap(apiData).subscribe(
+      (response) => {
+        console.log('Response of getViewMap in container ', response);
+        const viewmaps = response.result.viewmaps;
+        if (viewmaps && viewmaps.length != 0) {
+          viewmaps.forEach((viMap: any) => {
+            const [
+              fieldKeys,
+              fieldViewIDs,
+              tableKeys,
+              tableViewIDs,
+              canvasKeys,
+              tabKeys,
+            ] = getKeysFromViewMap(viMap.view, {}, [], [], [], {}, [], {});
+
+            let query = '';
+            console.log(
+              'Get read of relation fieldKeys ',
+              fieldKeys,
+              ' fieldviewIds ',
+              fieldViewIDs,
+            );
+            this.getViewData(
+              query,
+              fieldKeys,
+              fieldViewIDs,
+              element,
+              viMap.view,
+              viMap._id,
+            );
+          });
+        } else {
+          this.commonService.setMagicModeLoaderListener(false);
+        }
+      },
+      (error) => {
+        //Set loader false
+        console.log('Error while getting getViewMap ', error);
+        if (error.status !== 404) {
+          this.commonService.setMagicModeLoaderListener(false);
+          this.snackBar.openFromComponent(
+            ToasterComponent,
+            showAPIStatus([], error.error.message),
+          );
+        } else {
+          if (ctaData.fType == 19) {
+            console.log('Add fieldview for AoO ctaData ', ctaData);
+            const apiData: any = [
+              {
+                data: {
+                  fType: ctaData.fType,
+                  key: ctaData.key,
+                  _id: ctaData._id,
+                },
+              },
+            ];
+            this.createFieldViewsForAOO(apiData, {
+              ...(element.cta as any).click.detail.layout,
+            });
+          } else {
+            const fieldData = [
+              {
+                dbConfig: {
+                  source: ctaData['relation.source'].key,
+                  idex: false,
+                  dbType: 0,
+                },
+                fType: 100,
+                valueType: 3,
+                typeId: [
+                  this.viewMapType == null ? '00000000' : this.viewMapType,
+                ],
+              },
+            ];
+            const userCredentials = this.commonService.getUserCredentials();
+            const apiData: any = {
+              orgs_id: userCredentials.orgId,
+              action: 1,
+              users_id: userCredentials.userId,
+              roles_id: userCredentials.roleId,
+              data: fieldData,
+              viewMapId: this.viewMapId.substring(0, 8),
+              collection: 'fields',
+            };
+            this.createFieldsForTable(
+              apiData,
+              'table',
+              { ...(element.cta as any).click.detail.layout },
+              ctaData,
+            );
+          }
+        }
+      },
+    );
+    this.updateField(ctaData.typeId, ctaData._id || '', false);
+  }
+
+  getViewData(
+    query: any,
+    projection: any,
+    fieldViewId: string[],
+    element: FieldInterface,
+    view: any,
+    viewMapId: string,
+  ) {
+    let newFieldFormat = newGETFormat(projection, '', [], query, '', '', '');
+    const userCredentials = this.commonService.getUserCredentials();
+    const data = {
+      orgs_id: userCredentials.orgId,
+      users_id: userCredentials.userId,
+      roles_id: userCredentials.roleId,
+      fields: newFieldFormat,
+      fieldViews: fieldViewId.filter((fv_id) => fv_id != null),
+      collection:
+        (element.cta as any).click.detail.data &&
+        (element.cta as any).click.detail.data['relation.source']
+          ? (element.cta as any).click.detail.data['relation.source'].key
+          : this.collection,
+    };
+    this.commonService.setMagicModeLoaderListener(true);
+    this.backendService.readv4(data).subscribe(
+      (response) => {
+        console.log('Get read of relation field data ', response);
+        // Check for all the fields and fieldviews in viewmap
+        const fields = response.result.fields;
+        const fieldViews = response.result.fieldView;
+        let present = true;
+        // Check fields and fieldviews are present or not
+        present = this.checkFieldAndFieldViewsPresentInViewMap(
+          fields,
+          fieldViews,
+          view['header'],
+          present,
+        );
+        if (present) {
+          present = this.checkFieldAndFieldViewsPresentInViewMap(
+            fields,
+            fieldViews,
+            view['body'],
+            present,
+          );
+        }
+        let tableField: any;
+        let tableFieldView: any;
+        for (let bodyKey in view['body']) {
+          const field = fields.find((f: any) => f._id === bodyKey);
+          if (field && field.fType === 100) {
+            tableField = field;
+            const fieldView = fieldViews.find(
+              (fV: any) => fV.fields_id === field._id,
+            );
+            if (fieldView) {
+              tableFieldView = fieldView;
+            }
+          }
+        }
+        console.log('Present flag after read API ', present);
+        if (present) {
+          //create field view
+          this.createFieldViewsForTableExisting(
+            (element.cta as any).click.detail,
+            viewMapId,
+            false,
+          );
+        } else {
+          // create field view
+          this.createFieldViewsForTableExisting(
+            (element.cta as any).click.detail,
+            viewMapId,
+            true,
+            tableField,
+            tableFieldView,
+          );
+        }
+      },
+      (error) => {
+        // Set loader false
+        this.commonService.setMagicModeLoaderListener(false);
+        this.snackBar.openFromComponent(
+          ToasterComponent,
+          showAPIStatus([], error.error.message),
+        );
+      },
+    );
+  }
+
+  checkFieldAndFieldViewsPresentInViewMap(
+    fields: Array<FieldInterface>,
+    fieldViews: any,
+    view: { [key: string]: FieldInterface },
+    present: boolean,
+  ) {
+    for (let key in view) {
+      const fieldIndex = fields.findIndex((f) => f._id === key);
+      if (fieldIndex != -1) {
+        const fieldViewIndex = fieldViews.findIndex(
+          (fV: any) => fV._id === view[key].fieldviews_id,
+        );
+        if (fieldViewIndex != -1) {
+          if (view[key].childs) {
+            present = this.checkFieldAndFieldViewsPresentInViewMap(
+              fields,
+              fieldViews,
+              view[key].childs as { [key: string]: FieldInterface },
+              present,
+            );
+          }
+        } else {
+          present = false;
+        }
+      } else {
+        present = false;
+      }
+    }
+    return present;
+  }
+
+  updateField(typeId: any, id: string, remove: boolean) {
+    let typeArray = [];
+
+    let includesType = true;
+    if (typeId == undefined || typeId == null) {
+      typeArray = [];
+    } else {
+      typeArray = typeId;
+    }
+    if (this.viewMapType !== undefined) {
+      if (
+        (!typeId || (typeId && !typeId.includes(this.viewMapType))) &&
+        !remove
+      ) {
+        typeArray.push(this.viewMapType);
+        includesType = false;
+      }
+    } else {
+      if ((!typeId || (typeId && !typeId.includes('00000000'))) && !remove) {
+        typeArray.push('00000000');
+        includesType = false;
+      }
+    }
+    if (id && !includesType) {
+      const userCredentials = this.commonService.getUserCredentials();
+      const data = {
+        orgs_id: userCredentials.orgId,
+        // departments_id: '00000001',
+        users_id: userCredentials.userId,
+        roles_id: userCredentials.roleId,
+        action: 1,
+        data: [
+          {
+            typeId: typeArray,
+            _id: id,
+          },
+        ],
+        collection: 'fields',
+        // "viewMapId": "00000001",
+        // query: [['_id', 'in', [this.viewMapId.substring(0, 8)]]],
+      };
+
+      this.backendService.updateAPI(data).subscribe(
+        (result: any) => {
+          //console.log('!! response from updateAPI', result);
+          let apiResponse = returnAPIStatus(result.data);
+          if (apiResponse.success) {
+            this.snackBar.openFromComponent(
+              ToasterComponent,
+              showAPIStatus(
+                result.data || [{ isSuccess: true }],
+                result.message,
+                'Update',
+              ),
+            );
+          } else {
+            this.commonService.setMagicModeLoaderListener(false);
+            this.snackBar.openFromComponent(
+              ToasterComponent,
+              showAPIStatus([], result.data[apiResponse.failedIndex || 0]),
+            );
+          }
+        },
+        (error) => {
+          //console.log('!! error from updateAPI', error);
+          this.commonService.setMagicModeLoaderListener(false);
+          this.snackBar.openFromComponent(
+            ToasterComponent,
+            showAPIStatus([], error.error.message),
+          );
+        },
+      );
+    }
   }
 }

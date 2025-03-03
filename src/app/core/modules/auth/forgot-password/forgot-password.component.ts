@@ -25,7 +25,9 @@ export class ForgotPasswordComponent {
     name: 'E-mail',
     placeholder: 'user@domain.com',
     fValue: '',
-    canEdit: true,
+    edit: {
+      isEditable: true,
+    },
     pattern: EMAIL_PATTERN,
     error: 'Invalid Email Format',
     status: '',

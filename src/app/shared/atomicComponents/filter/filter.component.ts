@@ -81,7 +81,7 @@ export class FilterComponent {
     name: 'Filter',
     key: 'FILTER123',
     fIcon: 'filter',
-    canEdit: true,
+    edit: { isEditable: true },
     fValue: [
       {
         key: 'Filter',
@@ -264,6 +264,7 @@ export class FilterComponent {
   };
   @Input() isMagicModeEnabled: boolean = false;
   @Input() isInsideTableCard: boolean = false;
+  @Input() sourceFieldView?: string = '';
   @Input() savedFilter!: {
     filterAndGroupBy: string;
     completeQuery: string;
@@ -272,6 +273,7 @@ export class FilterComponent {
     query: string;
     groupBy: string;
   };
+  @Input() policy!: FieldInterface;
   searchText!: string;
   testFlag: boolean = false;
 
@@ -328,7 +330,7 @@ export class FilterComponent {
   routerSubscription!: Subscription;
   gridInitSubscription!: Subscription;
   updateDataInPolicySubscription!: Subscription;
-  filter!: IFilter;
+  filter: any;
   noDataFound = false;
   tempChips!: any;
   opened = false;
@@ -481,6 +483,9 @@ export class FilterComponent {
       eventType: this.event,
       selectedOption: this.selectedOptions,
     };
+    if (this.policy && this.policy.expr && this.policy.expr.user) {
+      this.apiData['expr_user'] = this.policy.expr.user;
+    }
     const openDialog = this.dialog.open(SearchSeeMoreComponent, {
       height: '75vh',
       width: '60vw',
@@ -515,6 +520,9 @@ export class FilterComponent {
         },
       },
     };
+    if (this.policy && this.policy.expr && this.policy.expr.user) {
+      data['fields']['listTable']['query'] += ` and ${this.policy.expr.user}`;
+    }
     this.backendService.readv4(data).subscribe(
       (result) => {
         const getNameField = result.result.data.listTable.find(
@@ -874,7 +882,8 @@ export class FilterComponent {
 
         // this.getViewMap(this.completeViewMap._id);
       });
-    this.filter = this.commonService.getFilter();
+    this.filter =
+      this.commonService.getFilter()[this.sourceFieldView as string];
 
     if (
       this.element.page_type != 'modal' &&
@@ -1082,19 +1091,21 @@ export class FilterComponent {
       //! Commenting menu close because already it is triggered on enter
       // this.onMenuClosed();
       this.commonService.updateApplyFilterListener({
-        // filterAndGroupBy: this.savedFilter?.filterAndGroupBy || [],
-        // completeQuery: this.savedFilter?.completeQuery || '',
-        // saved_section: this.savedFilter?.saved_section || '',
-        // searchText: this.searchText,
-        // query: this.savedFilter?.query || '',
-        // groupBy: this.savedFilter?.groupBy || '',
-        filterAndGroupBy: this.savedFilter?.filterAndGroupBy || '',
-        completeQuery: this.savedFilter?.completeQuery || '',
-        saved_section: this.savedFilter?.saved_section || '',
-        searchText: this.searchText,
-        query: this.savedFilter?.query || '',
-        groupBy: this.savedFilter?.groupBy || '',
-        parameters: this.chips || [],
+        [this.sourceFieldView as string]: {
+          // filterAndGroupBy: this.savedFilter?.filterAndGroupBy || [],
+          // completeQuery: this.savedFilter?.completeQuery || '',
+          // saved_section: this.savedFilter?.saved_section || '',
+          // searchText: this.searchText,
+          // query: this.savedFilter?.query || '',
+          // groupBy: this.savedFilter?.groupBy || '',
+          filterAndGroupBy: this.savedFilter?.filterAndGroupBy || '',
+          completeQuery: this.savedFilter?.completeQuery || '',
+          saved_section: this.savedFilter?.saved_section || '',
+          searchText: this.searchText,
+          query: this.savedFilter?.query || '',
+          groupBy: this.savedFilter?.groupBy || '',
+          parameters: this.chips || [],
+        },
       });
       this.commonService.setChipsForFilter(this.chips);
     }

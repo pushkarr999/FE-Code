@@ -19,7 +19,7 @@
 
     <app-auth-button
       [isLoading]="isLoading"
-      [element]="{ name: 'Send link', canEdit: true }"
+      [element]="{ name: 'Send link', edit: { isEditable: true } }"
       (click)="signInWithLink(emailElement, isEmailInvalid)"
     ></app-auth-button>
   </div>

@@ -20,7 +20,9 @@ export class LoginComponent implements OnInit {
     name: 'E-mail',
     placeholder: 'user@domain.com',
     fValue: '',
-    canEdit: true,
+    edit: {
+      isEditable: true,
+    },
     pattern: EMAIL_PATTERN,
     error: 'Invalid Email Format',
     status: '',
@@ -29,7 +31,9 @@ export class LoginComponent implements OnInit {
     name: 'Password',
     placeholder: '*****',
     fValue: '',
-    canEdit: true,
+    edit: {
+      isEditable: true,
+    },
     type: 'password',
     // pattern: '^$',
     error: 'Password can’t be empty',
@@ -37,7 +41,9 @@ export class LoginComponent implements OnInit {
   };
   rememberMeElement: any = {
     name: 'Remember me',
-    canEdit: true,
+    edit: {
+      isEditable: true,
+    },
     fValue: false,
   };
   isEmailInvalid: boolean = false;
@@ -170,6 +176,7 @@ export class LoginComponent implements OnInit {
         if (rememberMe == undefined) {
           rememberMe = true;
         }
+        this.commonService.setRememberMe(this.rememberMeElement.fValue);
         this.commonService.setToken(accessToken, refreshToken);
         this.commonService.setWorkflowToken(workflowToken);
         if (

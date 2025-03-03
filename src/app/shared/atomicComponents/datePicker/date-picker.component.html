@@ -32,7 +32,9 @@
           (element.visibility !== undefined &&
             element.visibility != VISIBILITY_ENUM['VALUE']))
       "
-      [ngClass]="{ 'disabled-label': !element.canEdit }"
+      [ngClass]="{
+        'disabled-label': element.edit && !element.edit?.isEditable,
+      }"
       #labelContent
       [customToolTip]="tooltipText != undefined ? tooltipText : ''"
       >{{ element.name }}
@@ -95,7 +97,10 @@
     ngModel
     ngDefaultControl
     [ngStyle]="{
-      cursor: element.canEdit && !magicModeEnabled ? 'text' : 'not-allowed',
+      cursor:
+        element.edit && element.edit?.isEditable && !magicModeEnabled
+          ? 'text'
+          : 'not-allowed',
     }"
     class="inputBoxDate small"
     appearance="outline"
@@ -106,13 +111,16 @@
       maxlength="25"
       class="inputBoxValue"
       [placeholder]="element.placeHolder || 'DD/MM/YYYY'"
-      [disabled]="magicModeEnabled || !element.canEdit"
+      [disabled]="magicModeEnabled || !element.edit?.isEditable"
       [(ngModel)]="formattedDateTime"
       matInput
       (input)="inputChanges($event)"
       [ngStyle]="{
         '--textbox-placeholder-font-color': 'red !important',
-        cursor: magicModeEnabled || !element.canEdit ? 'not-allowed' : '',
+        cursor:
+          magicModeEnabled || (element.edit && !element.edit?.isEditable)
+            ? 'not-allowed'
+            : '',
       }"
     />
     <!-- [ngClass]="{ inputBoxValueExpr: expression }" -->
@@ -124,7 +132,8 @@
       [customToolTip]="!validatedDate ? 'Invalid Date' : ''"
       (click)="openMatMenu()"
       [ngClass]="{
-        disabled: magicModeEnabled || !element.canEdit,
+        disabled:
+          magicModeEnabled || (element.edit && !element.edit?.isEditable),
         'disable-icon': !validatedDate,
       }"
       [matMenuTriggerFor]="validatedDate ? dateDialog : null"

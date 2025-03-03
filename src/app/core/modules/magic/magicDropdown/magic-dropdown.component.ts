@@ -139,7 +139,7 @@ export class MagicDropdownComponent implements OnChanges {
 
     // !TEMPORARILY DISABLING DEFAULTVIEW DROPDOWN
     if (this.element.key?.includes('defaultView')) {
-      this.element.canEdit = false;
+      this.element.edit!.isEditable = false;
     }
 
     // if((KEYS_WITH_BINDING_ON_KEY.fields.includes(this.element.key as string) && (this.element.fType == REV_TYPE_ENUM["MANY2MANY"] || this.element.fType == REV_TYPE_ENUM["MANY2ONE"])) || this.element.fType == REV_TYPE_ENUM["SELECTION"] || this.element.fType == REV_TYPE_ENUM["MULTI_SELECTION"] || this.element.fType == REV_TYPE_ENUM['INTEGER'] || this.element.fType == undefined) {

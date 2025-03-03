@@ -1,0 +1,132 @@
+<div class="labelContainer" [customStyle]="element">
+  <div
+    class="labelAndIcon"
+    [ngStyle]="{ cursor: magicModeEnabled ? 'pointer' : '' }"
+    [ngClass]="{
+      savedlabelIcon: element.key === 'saved',
+      chipsWidthTo0:
+        element.key === 'filterChipsContainer' ||
+        element.key === 'groupByChipsContainer',
+    }"
+    *ngIf="
+      (element &&
+        ((element[1240] &&
+          element[1240].visibility !== undefined &&
+          element[1240].visibility == VISIBILITY_ENUM['LABEL']) ||
+          (element.visibility !== undefined &&
+            element.visibility == VISIBILITY_ENUM['LABEL']))) ||
+      (element &&
+        ((element[1240] &&
+          element[1240].visibility !== undefined &&
+          element[1240].visibility ==
+            VISIBILITY_ENUM['LABEL_WITH_COLON_AND_VALUE']) ||
+          (element.visibility !== undefined &&
+            element.visibility ==
+              VISIBILITY_ENUM['LABEL_WITH_COLON_AND_VALUE'])))
+    "
+  >
+    <label
+      class="label"
+      [ngStyle]="{ cursor: magicModeEnabled ? 'pointer !important' : '' }"
+      [ngClass]="{
+        label: visibility != 0,
+        'disabled-label':
+          element.edit &&
+          !element.edit.isEditable &&
+          element.fType &&
+          element.fType == 0,
+
+        savelabel: visibility === 0 && element.key === 'saved',
+        chipsLabel:
+          element.key === 'filterChipsContainer' ||
+          element.key === 'groupByChipsContainer',
+      }"
+      [ngStyle]="{ overflow: element.skipValidation ? 'visible' : 'hidden' }"
+      *ngIf="
+        element &&
+        ((element[1240] &&
+          element[1240].visibility !== undefined &&
+          element[1240].visibility !== VISIBILITY_ENUM['VALUE']) ||
+          (element.visibility !== undefined &&
+            element.visibility !== VISIBILITY_ENUM['VALUE']))
+      "
+      #labelContents
+      [customToolTip]="tooltipText != undefined ? tooltipText : ''"
+      >{{ element.name }}
+      <!-- [customToolTip]="
+      showToolTip &&
+      element.name &&
+      (element.name.length > 25 ||
+        (element.key === 'saved' && element.name.length > 20))
+        ? element.name
+        : ''
+    " -->
+    </label>
+    <span
+      *ngIf="
+        element.name &&
+        element.name.length > 0 &&
+        element &&
+        ((element[1240] &&
+          element[1240].visibility !== undefined &&
+          element[1240].visibility ==
+            VISIBILITY_ENUM['LABEL_WITH_COLON_AND_VALUE']) ||
+          (element.visibility !== undefined &&
+            element.visibility ==
+              VISIBILITY_ENUM['LABEL_WITH_COLON_AND_VALUE']))
+      "
+      style="
+        font-size: 12px;
+        display: flex;
+        align-elements: center;
+        padding-right: 4px;
+        font-family: inherit;
+        color: inherit;
+        cursor: default;
+        font-size: inherit;
+      "
+    >
+      :
+    </span>
+    <mat-icon
+      *ngIf="
+        element &&
+        element.name &&
+        element.name.length > 0 &&
+        element.help &&
+        element &&
+        ((element[1240] &&
+          element[1240].visibility !== undefined &&
+          element[1240].visibility ==
+            VISIBILITY_ENUM['LABEL_WITH_COLON_AND_VALUE']) ||
+          element[1240].visibility == VISIBILITY_ENUM['LABEL'] ||
+          (element.visibility !== undefined &&
+            element.visibility ==
+              VISIBILITY_ENUM['LABEL_WITH_COLON_AND_VALUE']) ||
+          element.visibility == VISIBILITY_ENUM['LABEL'])
+      "
+      [svgIcon]="'tooltip'"
+      style="height: 18px; width: 12px; align-elements: center; display: flex"
+      [customToolTip]="element.help"
+    ></mat-icon>
+  </div>
+  
+    <label  #labelContents
+    class="label"
+    *ngIf="
+      element && element.fValue&& element.fValue.value &&
+      ((element[1240] &&
+        element[1240].visibility !== undefined &&
+        element[1240].visibility != VISIBILITY_ENUM['LABEL']) ||
+        (element.visibility !== undefined &&
+          element.visibility != VISIBILITY_ENUM['LABEL']))
+    "
+    [customToolTip]="headerTooltipText != undefined ? headerTooltipText : ''"
+    [ngClass]="{
+      labelWithIcon: visibility == 0,
+      labelValue: visibility != 0,
+      'disabled-label':
+        element.edit && !element.edit.isEditable && element.fType && element.fType == 0,
+    }" >{{element?.fValue?.value}}</label>
+
+</div>

@@ -22,7 +22,7 @@
           (element.visibility !== undefined &&
             element.visibility != VISIBILITY_ENUM['VALUE']))
       "
-      [ngClass]="{ 'disabled-label': !element.canEdit }"
+      [ngClass]="{ 'disabled-label': element.edit && !element.edit.isEditable }"
       #labelContent
       [customToolTip]="tooltipText != undefined ? tooltipText : ''"
       >{{ element.name }}
@@ -79,7 +79,10 @@
     ngModel
     ngDefaultControl
     [ngStyle]="{
-      cursor: !element.canEdit || magicModeEnabled ? 'not-allowed' : 'text',
+      cursor:
+        (element.edit && !element.edit.isEditable) || magicModeEnabled
+          ? 'not-allowed'
+          : 'text',
     }"
     class="inputBoxDate"
     appearance="outline"
@@ -99,7 +102,8 @@
           element[1240].visibility != VISIBILITY_ENUM['VALUE']) ||
           (element.visibility !== undefined &&
             element.visibility != VISIBILITY_ENUM['VALUE'])),
-      'disabled-input': element.canEdit == false || magicModeEnabled,
+      'disabled-input':
+        (element.edit && element.edit.isEditable == false) || magicModeEnabled,
     }"
   >
     <input
@@ -110,7 +114,9 @@
       matInput
       (input)="inputChanges($event)"
       [placeholder]="element.placeHolder || 'DD/MM/YYYY, HH:MM:SS AM'"
-      [disabled]="magicModeEnabled || element.canEdit == false"
+      [disabled]="
+        magicModeEnabled || (element.edit && $any(!element.edit.isEditable))
+      "
     />
     <mat-icon
       matSuffix
@@ -120,11 +126,17 @@
       (click)="openMatMenu()"
       [customToolTip]="!validatedDate ? 'Invalid Date/Time' : ''"
       [ngClass]="{
-        'disabled-input': element.canEdit == false || magicModeEnabled,
+        'disabled-input':
+          (element.edit && element.edit.isEditable == false) ||
+          magicModeEnabled,
         'disable-icon': !validatedDate,
       }"
       [matMenuTriggerFor]="validatedDate ? dateDialog : null"
-      [ngClass]="{ disabled: magicModeEnabled || element.canEdit == false }"
+      [ngClass]="{
+        disabled:
+          magicModeEnabled ||
+          (element.edit && element.edit.isEditable == false),
+      }"
     ></mat-icon>
   </mat-form-field>
 

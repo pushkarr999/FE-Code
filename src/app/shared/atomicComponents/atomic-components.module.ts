@@ -1,6 +1,7 @@
 import { CUSTOM_ELEMENTS_SCHEMA, NgModule } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { ColorPickerComponent } from './colorPicker/color-picker.component';
+import { ColorPickerMenuComponent } from './color-picker-menu/color-picker-menu.component';
 import { LabelTextComponent } from './labelText/label-text.component';
 import { MainModule } from 'src/app/core/modules/main/main.module';
 import { CustomStyleDirectives } from '../directives/custom-style.directive';
@@ -90,6 +91,7 @@ import { CameraStreamComponent } from './camera-stream/camera-stream.component';
 import { TableWidgetComponent } from './table-widget/table-widget.component';
 import { FullScreenComponent } from './full-screen/full-screen.component';
 import { ReadableDateTimeComponent } from './readable-date-time/readable-date-time.component';
+import { ObjectToTextComponent } from './object-to-text/object-to-text.component';
 // import { ChooseOrgComponent } from 'src/app/core/modules/auth/choose-org/choose-org.component';
 // import { NewFieldModalComponent } from './new-field-modal/new-field-modal.component';
 // import { NgxDaterangepickerMd } from 'ngx-daterangepicker-material';
@@ -97,6 +99,7 @@ import { ReadableDateTimeComponent } from './readable-date-time/readable-date-ti
 @NgModule({
   declarations: [
     ColorPickerComponent,
+    ColorPickerMenuComponent,
     DividerComponent,
     ButtonComponent,
 
@@ -169,6 +172,7 @@ import { ReadableDateTimeComponent } from './readable-date-time/readable-date-ti
     TableWidgetComponent,
     FullScreenComponent,
     ReadableDateTimeComponent,
+    ObjectToTextComponent,
     // NewFieldModalComponent,
     // ChooseOrgComponent
     // NewFieldModalComponent,
@@ -194,6 +198,8 @@ import { ReadableDateTimeComponent } from './readable-date-time/readable-date-ti
   schemas: [CUSTOM_ELEMENTS_SCHEMA],
   exports: [
     ColorPickerComponent,
+    ColorPickerMenuComponent,
+
     UiBuilderComponent,
     DividerComponent,
     ButtonComponent,

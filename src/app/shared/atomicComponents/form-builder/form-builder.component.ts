@@ -540,7 +540,7 @@ export class FormBuilderComponent implements OnInit, OnChanges {
           this.commonService.handleSelect({
             field: this.gridsterPolicy[elementKey.key],
             action: 'edit',
-            parentGrid:'form'
+            parentGrid: 'form',
           });
           setTimeout(() => {
             this.commonService.setSelectedElementKey(elementKey);
@@ -594,7 +594,7 @@ export class FormBuilderComponent implements OnInit, OnChanges {
           this.commonService.handleSelect({
             field: this.gridsterPolicy[preSelectedElement.key],
             action: 'deselect',
-            parentGrid:'form'
+            parentGrid: 'form',
           });
           setTimeout(() => {
             this.commonService.setSelectedElementKey({
@@ -931,7 +931,7 @@ export class FormBuilderComponent implements OnInit, OnChanges {
         this.commonService.handleSelect({
           field: this.gridsterPolicy[selectedElement.key],
           action: 'edit',
-          parentGrid:'form'
+          parentGrid: 'form',
         });
 
         this.commonService.setSelectedElementKey(selectedElement);
@@ -995,7 +995,7 @@ export class FormBuilderComponent implements OnInit, OnChanges {
 
         this.gridInitialized = true;
         this.commonService.setGridInitialized(this.element.parentGridKey);
-        console.log('Form Grid initialised now',this.element.parentGridKey);
+        console.log('Form Grid initialised now');
 
         this.renderer.setStyle(
           element,
@@ -1151,6 +1151,16 @@ export class FormBuilderComponent implements OnInit, OnChanges {
                   rows: newWidget.h,
                 };
 
+                //send typeId in type-specific collections for filtering existing fields
+                let resourceType = this.commonService.getResourceType();
+                if (resourceType && resourceType.length > 0) {
+                  if (this.viewMapType == undefined || this.viewMapType == '') {
+                    data['queryTypeId'] = '00000000';
+                  } else {
+                    data['queryTypeId'] = resourceType;
+                  }
+                }
+
                 //removing turquoise borders
                 let formElement = document.getElementById(
                   this.element.key + 'form',
@@ -1264,12 +1274,15 @@ export class FormBuilderComponent implements OnInit, OnChanges {
       typeArray = typeId;
     }
     if (this.viewMapType !== undefined) {
-      if (!typeId.includes(this.viewMapType) && !remove) {
+      if (
+        (!typeId || (typeId && !typeId.includes(this.viewMapType))) &&
+        !remove
+      ) {
         typeArray.push(this.viewMapType);
         includesType = false;
       }
     } else {
-      if (!typeId.includes('00000000') && !remove) {
+      if ((!typeId || (typeId && !typeId.includes('00000000'))) && !remove) {
         typeArray.push('00000000');
         includesType = false;
       }
@@ -1893,7 +1906,7 @@ export class FormBuilderComponent implements OnInit, OnChanges {
       fieldViews['1240']['layout'].y = itemComponent.y;
       fieldViews['1240']['layout'].cols = itemComponent.cols;
       fieldViews['1240']['layout'].rows = itemComponent.rows;
-      fieldViews['1240']['canEdit'] = true;
+      fieldViews['1240']['isVisible'] = true;
       fieldViews['1240']['visibility'] =
         VISIBILITY_ENUM['LABEL_WITH_COLON_AND_VALUE'];
       //console.log(item, 'thisisitemman', id, fields, fieldViews, item.action);
@@ -1989,10 +2002,10 @@ export class FormBuilderComponent implements OnInit, OnChanges {
   createExistingFieldViews(itemComponent: any, item: any) {
     let fieldId: string = item.key;
     let fieldKey: string = item.field_key;
-
+    console.log("Creating fieldview for existing field",item.dbType,item)
     let valRepForInfluxRelatedField;
     if (item.dbType == 1) {
-      //valRepForInfluxRelatedField = 11;
+      valRepForInfluxRelatedField = 60;
     }
     //! CAN BE OPTIMIZED
     let fieldViews: FieldInterface = {
@@ -2008,7 +2021,7 @@ export class FormBuilderComponent implements OnInit, OnChanges {
           // 'font-size': '12px !important',
           'font-weight': '400',
         },
-        canEdit: true,
+        isVisible: true,
       },
     };
 
@@ -2191,10 +2204,8 @@ export class FormBuilderComponent implements OnInit, OnChanges {
     let newField = { ...field, ...fieldView.view };
     newField = insertFieldViewsIntoScreenSize(newField);
     // ! SEVERE SCREEN SIZE HARDCODE
-    if (isNotPresent(newField['1240'].visible)) {
-      newField['1240'].visible = {
-        isVisible: true,
-      };
+    if (isNotPresent(newField['1240'].isVisible)) {
+      newField['1240'].isVisible = true;
     }
 
     this.backendService.updateAPI(data).subscribe(
@@ -2247,7 +2258,7 @@ export class FormBuilderComponent implements OnInit, OnChanges {
 
           this.commonService.handleSelect({
             field: floatingWindow,
-            parentGrid:'form',
+            parentGrid: 'form',
             action: action, // can be existingField
           });
 
@@ -2335,7 +2346,10 @@ export class FormBuilderComponent implements OnInit, OnChanges {
       case 0:
         returnGroup = this.formBuilder.group({
           [item.key]: new FormControl(
-            { value: item.fValue, disabled: !item?.canEdit },
+            {
+              value: item.fValue,
+              disabled: item.edit && !item?.edit.isEditable,
+            },
             [this.booleanValidator],
           ),
         });
@@ -2343,7 +2357,10 @@ export class FormBuilderComponent implements OnInit, OnChanges {
       case 1:
         returnGroup = this.formBuilder.group({
           [item.key]: new FormControl(
-            { value: item.fValue, disabled: !item?.canEdit },
+            {
+              value: item.fValue,
+              disabled: item.edit && !item?.edit.isEditable,
+            },
             [this.integerValidator],
           ),
         });
@@ -2357,7 +2374,7 @@ export class FormBuilderComponent implements OnInit, OnChanges {
                 value: /^-?\d+\.\d+$/.test(item.fValue)
                   ? item.value.toFixed(1)
                   : item.fValue,
-                disabled: !item?.canEdit,
+                disabled: item.edit && !item?.edit.isEditable,
               },
               [this.floatValidator],
             ),
@@ -2366,7 +2383,10 @@ export class FormBuilderComponent implements OnInit, OnChanges {
         } else {
           returnGroup = this.formBuilder.group({
             [item.key]: new FormControl(
-              { value: item.fValue, disabled: !item?.canEdit },
+              {
+                value: item.fValue,
+                disabled: item.edit && !item?.edit.isEditable,
+              },
               [this.floatValidator],
             ),
           });
@@ -2375,7 +2395,10 @@ export class FormBuilderComponent implements OnInit, OnChanges {
       case 3:
         returnGroup = this.formBuilder.group({
           [item.key]: new FormControl(
-            { value: item.fValue, disabled: !item?.canEdit },
+            {
+              value: item.fValue,
+              disabled: item.edit && !item?.edit.isEditable,
+            },
             [this.shortTextValidator],
           ),
         });
@@ -2395,7 +2418,7 @@ export class FormBuilderComponent implements OnInit, OnChanges {
                 value: Array.isArray(item.fValue)
                   ? item.fValue.map((val: any) => val._id)
                   : [],
-                disabled: !item?.canEdit,
+                disabled: item.edit && !item?.edit.isEditable,
               },
               [],
             ),
@@ -2405,7 +2428,7 @@ export class FormBuilderComponent implements OnInit, OnChanges {
             [item.key]: new FormControl(
               {
                 value: item.fValue,
-                disabled: !item?.canEdit,
+                disabled: item.edit && !item?.edit.isEditable,
               },
               [],
             ),

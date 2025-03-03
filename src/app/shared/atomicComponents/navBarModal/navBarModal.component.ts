@@ -59,19 +59,26 @@ export class NavBarModalComponent implements OnInit, AfterViewInit {
   ) {}
   labelField: FieldInterface = {
     name: 'Name',
-    canEdit: true,
+    edit: {
+      isEditable: true,
+    },
     fValue: '',
     placeholder: 'Enter Label',
   };
   keyField: FieldInterface = {
     name: 'Key',
-    canEdit: true,
+    edit: {
+      isEditable: true,
+    },
     fValue: '',
     placeholder: 'Enter key',
   };
   dataBaseField: FieldInterface = {
     name: 'Database Type',
-    canEdit: false,
+    edit: {
+      isEditable: false,
+    },
+
     fValue: 'application',
     valueOptions: [
       {
@@ -86,7 +93,9 @@ export class NavBarModalComponent implements OnInit, AfterViewInit {
   };
   collectionTypeField: FieldInterface = {
     name: 'Type',
-    canEdit: true,
+    edit: {
+      isEditable: true,
+    },
     fValue: 'no',
     valueOptions: [
       {
@@ -101,7 +110,10 @@ export class NavBarModalComponent implements OnInit, AfterViewInit {
   };
   foreignKeyField: FieldInterface = {
     name: 'Foreign Key',
-    canEdit: false,
+    edit: {
+      isEditable: false,
+    },
+
     fValue: '_id',
     valueOptions: [
       {
@@ -271,9 +283,9 @@ export class NavBarModalComponent implements OnInit, AfterViewInit {
         this.selectedForeignKey = '';
       } else if (this.currentMode == 3) {
         this.currentMode = 1;
-        this.dataBaseField.canEdit = true;
-        this.collectionTypeField.canEdit = true;
-        this.foreignKeyField.canEdit = true;
+        this.dataBaseField.edit!.isEditable = true;
+        this.collectionTypeField.edit!.isEditable = true;
+        this.foreignKeyField.edit!.isEditable = true;
         this.filteredLabels = [];
       }
     } else {
@@ -357,9 +369,9 @@ export class NavBarModalComponent implements OnInit, AfterViewInit {
         ? 'no'
         : 'yes';
     if (this.existingFieldClicked) {
-      this.dataBaseField.canEdit = false;
-      this.collectionTypeField.canEdit = false;
-      this.foreignKeyField.canEdit = false;
+      this.dataBaseField.edit!.isEditable = false;
+      this.collectionTypeField.edit!.isEditable = false;
+      this.foreignKeyField.edit!.isEditable = false;
     }
   }
 

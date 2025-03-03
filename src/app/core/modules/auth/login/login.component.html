@@ -26,13 +26,17 @@
     <app-auth-button
       (click)="callLoginApi()"
       [isLoading]="isLoading"
-      [element]="{ name: 'Sign in', canEdit: true }"
+      [element]="{ name: 'Sign in', edit: { isEditable: true } }"
     ></app-auth-button>
   </div>
   <app-auth-button
     class="signInWithLink"
     (click)="navigate('signInWithLink')"
-    [element]="{ name: 'Sign in with mail', canEdit: true, type: 'flat' }"
+    [element]="{
+      name: 'Sign in with mail',
+      edit: { isEditable: true },
+      type: 'flat',
+    }"
   ></app-auth-button>
   <div class="signUpLink" (click)="navigate('/signUp')">
     Don’t have an account? Sign Up

@@ -13,14 +13,20 @@ import FieldInterface from 'src/app/utilities/interfaces/field.interface';
 import { ToasterComponent } from '../toaster/toaster.component';
 import { EnumInterface } from 'src/app/utilities/interfaces/common.interface';
 import { VISIBILITY_ENUM } from 'src/app/utilities/constants/constants';
-import { formatUnixTimestamp, isNotPresent } from 'src/app/utilities/helpers';
+import {
+  formatTimeInDay,
+  formatUnixTimestamp,
+  isNotPresent,
+} from 'src/app/utilities/helpers';
 
 @Component({
   selector: 'app-readable-date-time',
   templateUrl: './readable-date-time.component.html',
   styleUrls: ['./readable-date-time.component.scss'],
 })
-export class ReadableDateTimeComponent implements OnInit, AfterViewInit, OnChanges {
+export class ReadableDateTimeComponent
+  implements OnInit, AfterViewInit, OnChanges
+{
   @Input() item!: FieldInterface;
   @Input() visibility!: any;
   @Input() isMagicModeEnabled!: boolean;
@@ -33,17 +39,14 @@ export class ReadableDateTimeComponent implements OnInit, AfterViewInit, OnChang
   truncated: boolean = false;
   beforeTruncated: any = '';
   @ViewChild('labelContents') labelContent!: ElementRef;
-  ngOnChanges(changes: SimpleChanges){
-    if(typeof this.item.fValue === 'number'){
-      this.item.fValue = formatUnixTimestamp(
-        this.tableInput || this.item.fValue,
-        this.format,
-      );
+  ngOnChanges(changes: SimpleChanges) {
+    if (typeof this.item.fValue === 'number') {
+      this.formatValue();
       this.beforeTruncated = structuredClone(this.item.name);
       if (
         this.item.name &&
         this.item.name.length > 25 &&
-       !this.item.skipValidation &&
+        !this.item.skipValidation &&
         this.item.elementType == 7
       ) {
         this.item.name = this.item.name.substring(0, 157) + '...';
@@ -51,10 +54,36 @@ export class ReadableDateTimeComponent implements OnInit, AfterViewInit, OnChang
       } else if (
         this.item.name &&
         this.item.name.length > 25 &&
-       !this.item.skipValidation
+        !this.item.skipValidation
       ) {
         this.item.name = this.item.name.substring(0, 22) + '...';
         this.truncated = true;
+      }
+    }
+  }
+  formatValue() {
+    if (this.item.fType == 17) {
+      this.format = this.format.replace(/\b(HH|hh|mm|SS|A|a)\b/g, '');
+      console.log(
+        '$readable DateTime Format: ',
+        this.format,
+        this.item.name,
+        this.item.fType,
+      );
+    }
+    if (this.tableInput || this.item.tempfValue) {
+      if (this.item.fType == 18) {
+        const formatedValue = formatTimeInDay(
+          this.tableInput || this.item.tempfValue,
+          this.format,
+        );
+        this.item = { ...this.item, fValue: formatedValue };
+      } else {
+        const formatedValue = formatUnixTimestamp(
+          this.tableInput || this.item.tempfValue,
+          this.format,
+        );
+        this.item = { ...this.item, fValue: formatedValue };
       }
     }
   }
@@ -63,10 +92,7 @@ export class ReadableDateTimeComponent implements OnInit, AfterViewInit, OnChang
     if (isNotPresent(this.format)) {
       this.format = 'DD-MM-YY HH:mm:SS a';
     }
-    this.item.fValue = formatUnixTimestamp(
-      this.tableInput || this.item.fValue,
-      this.format,
-    );
+    this.formatValue();
 
     this.beforeTruncated = structuredClone(this.item.name);
     if (

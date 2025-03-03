@@ -63,13 +63,13 @@ export class NewFieldModalComponent implements OnInit, AfterViewInit {
   }
   labelField: FieldInterface = {
     name: 'Name',
-    canEdit: true,
+    edit: { isEditable: true },
     fValue: '',
     placeholder: 'Enter Label',
   };
   keyField: FieldInterface = {
     name: 'Key',
-    canEdit: true,
+    edit: { isEditable: true },
     fValue: '',
     placeholder: 'Enter key',
   };
@@ -90,14 +90,14 @@ export class NewFieldModalComponent implements OnInit, AfterViewInit {
     fIcon: 'modalcross',
     name: '',
     visibility: 1,
-    canEdit: false,
+    edit: { isEditable: false },
     stroke: false,
     elementType: 11,
   };
   formHeaderContentField: FieldInterface = {
     name: 'Header Content',
-    canEdit: true,
-    fValue: '',
+    edit: { isEditable: true },
+    fValue: [0],
     valueOptions: [
       {
         key: 0,
@@ -117,7 +117,7 @@ export class NewFieldModalComponent implements OnInit, AfterViewInit {
   };
   formFetchSource: FieldInterface = {
     name: 'Source For Fetch',
-    canEdit: false,
+    edit: { isEditable: false },
     valueOptions: [
       {
         key: 0,
@@ -133,14 +133,14 @@ export class NewFieldModalComponent implements OnInit, AfterViewInit {
   };
   formPartialEdit: FieldInterface = {
     name: 'Partial Edit',
-    canEdit: false,
+    edit: { isEditable: false },
     fValue: false,
     visibility: 2,
     placeHolder: '',
   };
   dataTypeField: FieldInterface = {
     name: 'Data Type',
-    canEdit: true,
+    edit: { isEditable: true },
     fValue: '',
     placeHolder: 'Choose a Data Type',
   };
@@ -179,7 +179,7 @@ export class NewFieldModalComponent implements OnInit, AfterViewInit {
   ];
   headerContentField: FieldInterface = {
     name: 'Data Type',
-    canEdit: true,
+    edit: { isEditable: true },
     fValue: '',
     placeholder: 'Choose a Data Type',
     valueOptions: [
@@ -264,15 +264,15 @@ export class NewFieldModalComponent implements OnInit, AfterViewInit {
     const value = event.value;
     if (dropdown == 'formHeader') {
       if (event.value && event.value.includes(2)) {
-        this.formFetchSource.canEdit = true;
+        this.formFetchSource.edit!.isEditable = true;
       } else {
-        this.formFetchSource.canEdit = false;
+        this.formFetchSource.edit!.isEditable = false;
       }
 
       if (event.value && event.value.includes(1)) {
-        this.formPartialEdit.canEdit = true;
+        this.formPartialEdit.edit!.isEditable = true;
       } else {
-        this.formPartialEdit.canEdit = false;
+        this.formPartialEdit.edit!.isEditable = false;
       }
     }
   }
