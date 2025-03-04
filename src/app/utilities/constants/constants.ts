@@ -120,15 +120,17 @@ export const VALREP_FOR_TYPE: any = {
   2: 11,
   3: 11,
 
-  9: 20,
+  9: 20, //this should be as per the field rFtype
   // 10: 'self field',
   11: 11,
   4: 20,
-  6: 20,
+  6: 49,
   7: 20,
   8: 39,
   5: 18,
   16: 39,
+  17: 16,
+  18: 17,
 };
 
 export const REV_VAL_REPRESENTATION = {
