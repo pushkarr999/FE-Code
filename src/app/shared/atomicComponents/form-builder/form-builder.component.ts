@@ -1263,49 +1263,60 @@ export class FormBuilderComponent implements OnInit, OnChanges {
     }
   }
 
-  updateField(typeId: any, id: string, remove: boolean) {
+  updateField(data: any, remove: boolean) {
     let typeArray = [];
 
-    let includesType = true;
-    if (typeId == undefined || typeId == null) {
-      typeArray = [];
-    } else {
-      typeArray = typeId;
-    }
-    if (this.viewMapType !== undefined) {
-      if (
-        (!typeId || (typeId && !typeId.includes(this.viewMapType))) &&
-        !remove
-      ) {
-        typeArray.push(this.viewMapType);
-        includesType = false;
+    let fieldData = [];
+    for (let field of data) {
+      let includesType = true;
+      if (field.typeId == undefined || field.typeId == null) {
+        typeArray = [];
+      } else {
+        typeArray = structuredClone(field.typeId);
       }
-    } else {
-      if ((!typeId || (typeId && !typeId.includes('00000000'))) && !remove) {
-        typeArray.push('00000000');
-        includesType = false;
+      if (this.viewMapType !== undefined) {
+        if (
+          (!field.typeId ||
+            (field.typeId && !field.typeId.includes(this.viewMapType))) &&
+          !remove
+        ) {
+          typeArray.push(this.viewMapType);
+          includesType = false;
+        }
+      } else {
+        if (
+          (!field.typeId ||
+            (field.typeId && !field.typeId.includes('00000000'))) &&
+          !remove
+        ) {
+          typeArray.push('00000000');
+          includesType = false;
+        }
+      }
+
+      if (!includesType) {
+        fieldData.push({
+          _id: field._id,
+          typeId: typeArray,
+        });
       }
     }
-    if (id && !includesType) {
+
+    if (fieldData.length > 0) {
       const userCredentials = this.commonService.getUserCredentials();
-      const data = {
+      const apiData = {
         orgs_id: userCredentials.orgId,
         // departments_id: '00000001',
         users_id: userCredentials.userId,
         roles_id: userCredentials.roleId,
         action: 1,
-        data: [
-          {
-            typeId: typeArray,
-            _id: id,
-          },
-        ],
+        data: fieldData,
         collection: 'fields',
         // "viewMapId": "00000001",
         // query: [['_id', 'in', [this.viewMapId.substring(0, 8)]]],
       };
 
-      this.backendService.updateAPI(data).subscribe(
+      this.backendService.updateAPI(apiData).subscribe(
         (result: any) => {
           //console.log('!! response from updateAPI', result);
           let apiResponse = returnAPIStatus(result.data);
@@ -2626,7 +2637,7 @@ export class FormBuilderComponent implements OnInit, OnChanges {
             this.isLoading = false;
           }
         );
-        // this.updateField(data.typeId, data._id || '', false);
+        this.updateField(data, false);
       }
     }
   }

@@ -121,7 +121,7 @@ export class TableComponent implements OnChanges, AfterViewInit {
   @Input() sourceFieldView?: string = '';
 
   showHiddenElements: boolean = false;
-  childOfArray = [];
+  childOfArray: any = {};
   resizeClone!: FieldInterface;
   cloneColumns!: { [key: string]: FieldInterface } | undefined;
   checkKey: string = '00000122';
@@ -2164,15 +2164,24 @@ export class TableComponent implements OnChanges, AfterViewInit {
   updateTableField(fieldId: any) {
     console.log('Update Table Field Now', fieldId, this.childOfArray);
 
-    let childOf: any = [];
-    if (this.childOfArray == null || this.childOfArray == undefined) {
-      this.childOfArray = [];
-    }
-    this.childOfArray.forEach((child: any) => {
-      childOf.push(child._id);
-    });
+    let updateData: any = [];
 
-    childOf.push(this.element._id);
+    for (let field of fieldId) {
+      let childOf: any = [];
+      let childOfArray = this.childOfArray[field['_id']];
+      if (childOfArray == null || childOfArray == undefined) {
+        childOfArray = [];
+      }
+      childOfArray.forEach((child: any) => {
+        childOf.push(child._id);
+      });
+      childOf.push(this.element._id);
+      updateData.push({
+        childOf: childOf,
+        _id: field['_id'],
+      });
+    }
+
     // let droppedElement = item;
     const userCredentials = this.commonService.getUserCredentials();
     const data = {
@@ -2181,12 +2190,7 @@ export class TableComponent implements OnChanges, AfterViewInit {
       users_id: userCredentials.userId,
       action: 1,
       roles_id: userCredentials.roleId,
-      data: [
-        {
-          childOf: childOf,
-          _id: fieldId,
-        },
-      ],
+      data: updateData,
       collection: 'fields',
       // "viewMapId": "00000001",
     };
@@ -2257,14 +2261,7 @@ export class TableComponent implements OnChanges, AfterViewInit {
       action === 'existingFields' &&
       !keysInPolicy.includes(item._id)
     ) {
-      droppedElement['layout'] = {};
-      droppedElement['layout'].x = itemComponent.x;
-      droppedElement['layout'].y = itemComponent.y;
-      droppedElement['layout'].rows = 1;
-      droppedElement['layout'].cols = 5;
-      this.commonService.setMagicModeLoaderListener(true);
-
-      this.createFieldViews(itemComponent, droppedElement, 'existingField');
+      this.createFieldViews(itemComponent, item, 'existingField');
     } else {
       this.throwError('Cannot add same field twice');
     }
@@ -2400,69 +2397,149 @@ export class TableComponent implements OnChanges, AfterViewInit {
 
   //This is for existing fields
   createFieldViews(itemComponent: any, item: any, action: string) {
-    let fieldId: string = item._id;
-    let fieldKey: string = item.key;
-    let fType = item.fType || 0;
-    //! CAN BE OPTIMIZED
-    let fieldViews: FieldInterface = {
-      name: item.name,
-      '1240': {
-        layout: item.layout,
-        visibility: 3,
-        isVisible: true,
-        valRepresentation: DEFAULT_VALREPS_FOR_TABLE[fType].read,
-        readRepresentation: DEFAULT_VALREPS_FOR_TABLE[fType].read,
-        editRepresentation: DEFAULT_VALREPS_FOR_TABLE[fType].edit,
-        theme: {
-          // 'font-size': '12px !important',
-          'font-weight': '400',
-          color: '#5B6885',
-          cursor: 'pointer',
+    let fieldData: any = item.data;
+
+    if (fieldData && fieldData.length > 0) {
+      let fieldViewData: any = [];
+      let currentX = itemComponent.x;
+      for (let field of fieldData) {
+        let fieldViews: FieldInterface = {
+          name: field['name'],
+          '1240': {
+            layout: {
+              x: currentX,
+              y: 0,
+              rows: 1,
+              cols: 5,
+            },
+            visibility: 3,
+            isVisible: true,
+            valRepresentation: DEFAULT_VALREPS_FOR_TABLE[field['fType']].read,
+            readRepresentation: DEFAULT_VALREPS_FOR_TABLE[field['fType']].read,
+            editRepresentation: DEFAULT_VALREPS_FOR_TABLE[field['fType']].edit,
+            theme: {
+              // 'font-size': '12px !important',
+              'font-weight': '400',
+              color: '#5B6885',
+              cursor: 'pointer',
+            },
+          },
+        };
+
+        currentX += 5;
+
+        fieldViewData.push({
+          name: field['key'],
+          fields_id: field['_id'],
+          view: fieldViews,
+        });
+      }
+      const userCredentials = this.commonService.getUserCredentials();
+      const data = {
+        orgs_id: userCredentials.orgId,
+        // departments_id: '00000001',
+        users_id: userCredentials.userId,
+        roles_id: userCredentials.roleId,
+        data: fieldViewData,
+        action: 1,
+        collection: 'fieldviews',
+      };
+
+      this.backendService.write(data).subscribe(
+        (result: any) => {
+          let apiResponse = returnAPIStatus(result.data);
+          if (apiResponse.success) {
+            let viewMapObjs: any = [];
+            let fieldIds: any = [];
+            for (let fieldView of result.data) {
+              let viewMapObj: any = {
+                key: fieldView.data.name,
+                fieldviews_id: fieldView.data._id,
+              };
+
+              const fieldObj = fieldData.find(
+                (obj: any) => obj._id == fieldView.data.fields_id
+              );
+
+              viewMapObjs.push(viewMapObj);
+              fieldIds.push(fieldObj);
+            }
+            this.createdFieldView = result.data;
+            this.updateExistingFieldsViewMap(
+              viewMapObjs,
+              fieldIds,
+              result.data
+            );
+          } else {
+            this.commonService.setMagicModeLoaderListener(false);
+            this.snackBar.openFromComponent(
+              ToasterComponent,
+              showAPIStatus(
+                [],
+                result.data[apiResponse.failedIndex || 0].message
+              )
+            );
+          }
         },
-      },
-    };
+        (err) => {
+          this.commonService.setMagicModeLoaderListener(false);
+        }
+      );
+    }
+  }
+
+  updateExistingFieldsViewMap(viewMapObj: any, fields: any, fieldViews: any) {
+    //! DANGEROUS HARDCODED FOR LIST VIEW TABLE
+    let bodyKeys = Object.keys(this.viewMap.body);
+    // console.log('[UPDATE] object received', viewMapObj, fields);
+
+    if (this.viewMap.body[bodyKeys[0]].childs !== undefined) {
+      let child: any = this.viewMap.body[bodyKeys[0]].childs;
+      // child[fieldId] = insertObj;
+      for (let index in fields) {
+        child[fields[index]._id] = viewMapObj[index];
+      }
+    }
     const userCredentials = this.commonService.getUserCredentials();
     const data = {
       orgs_id: userCredentials.orgId,
       // departments_id: '00000001',
       users_id: userCredentials.userId,
+      action: 1,
       roles_id: userCredentials.roleId,
       data: [
         {
-          name: fieldId,
-          fields_id: fieldId,
-          view: fieldViews,
+          view: this.viewMap,
+          _id: this.viewMapId.substring(0, 8),
         },
       ],
-      action: 1,
-      collection: 'fieldviews',
+      collection: 'viewmaps',
+      // "viewMapId": "00000001",
+      // query: [['_id', 'in', [this.viewMapId.substring(0, 8)]]],
     };
+    // console.log('[UPDATE] these are viewMap ', this.viewMap);
 
-    this.backendService.write(data).subscribe(
+    this.backendService.updateAPI(data).subscribe(
       (result: any) => {
         let apiResponse = returnAPIStatus(result.data);
         if (apiResponse.success) {
-          let fieldviews_id = result.data[0].data._id;
-          let viewMapObj: any = {
-            key: fieldKey,
-            fieldviews_id: result.data[0].data._id,
-          };
-          let floatingWindow = { ...result.data[0].data.view };
-          floatingWindow['field_id'] = fieldId;
-          floatingWindow['_id'] = fieldId;
-          floatingWindow['fieldviews_id'] = result.data[0].data._id;
-          this.commonService.handleSelect({
-            field: floatingWindow,
-            action: action, // can be existingField
-            parentGrid: 'table',
-          });
-          this.createdFieldView = result.data;
-          this.updateViewMap(
-            fieldId,
-            fieldKey,
-            fieldviews_id,
-            fieldViews,
-            action
+          this.commonService.setCompleteViewMap(result.data[0].data);
+          let projection = this.commonService.getFieldProjection();
+          let fieldView = this.commonService.getFieldViewsId();
+
+          if (this.element.key)
+            projection[this.element.key][this.droppedFieldKey] = 1;
+          fieldView.push(this.droppedFieldViewId);
+          this.commonService.setFieldProjection(projection);
+          this.commonService.setFieldViewsId(fieldView);
+
+          //here the arguments are little irrelevant
+          this.updateCorrespondingFieldView(
+            fields,
+            fieldViews[0].data.view,
+            viewMapObj[0],
+            'existingField',
+            result.data[0].data
           );
         } else {
           this.commonService.setMagicModeLoaderListener(false);
@@ -2471,11 +2548,14 @@ export class TableComponent implements OnChanges, AfterViewInit {
             showAPIStatus([], result.data[apiResponse.failedIndex || 0].message)
           );
         }
+        // this.tableFieldChanged(this.changedItems);
       },
       (err) => {
         this.commonService.setMagicModeLoaderListener(false);
+        console.log('search error: ', err);
       }
     );
+    this.callResize = false;
   }
 
   updateViewMap(
@@ -2830,7 +2910,7 @@ export class TableComponent implements OnChanges, AfterViewInit {
   }
 
   updateCorrespondingFieldView(
-    fieldId: string,
+    fieldId: any,
     fieldViews: any,
     fieldviews_id: string,
     action: string,
@@ -2890,8 +2970,15 @@ export class TableComponent implements OnChanges, AfterViewInit {
             fieldViews = unflattenObject(fieldViews);
 
             if (fieldViews['1240'].layout !== undefined) {
-              fieldViews['1240'].layout.x =
-                fieldViews['1240'].layout.x + this.defaultCols;
+              //in case of existing field fieldId will be array
+              if (Array.isArray(fieldId)) {
+                fieldViews['1240'].layout.x =
+                  fieldViews['1240'].layout.x +
+                  fieldId.length * this.defaultCols;
+              } else {
+                fieldViews['1240'].layout.x =
+                  fieldViews['1240'].layout.x + this.defaultCols;
+              }
             }
 
             if (this.columns[field_id].fieldviews_id != undefined) {
@@ -3351,49 +3438,51 @@ export class TableComponent implements OnChanges, AfterViewInit {
     if (gridKey == this.gridKey) {
       let data = cta?.click?.detail?.data;
       let item: any = {
-        name: data.name,
         action: 'existingFields',
-        key: data.key,
-        _id: data._id,
-        field_id: data._id,
-        fType: data.fType,
+        data: data,
       };
-
-      if (this.element.fType == 19) {
-        this.childOfArray = data.childOf;
-      }
 
       const userCredentials = this.commonService.getUserCredentials();
+      let fields: any = {};
 
-      let readData = {
-        orgs_id: userCredentials.orgId,
-        users_id: userCredentials.userId,
-        roles_id: userCredentials.roleId,
-        fields: { [data.key as string]: 1 },
-        fieldViews: [],
-        collection: this.collection,
-      };
-
-      //read api to insert in policy
-      this.backendService.readv4(readData).subscribe(
-        (result: any) => {
-          this.createdField = [];
-          for (let field of result.result.fields) {
-            this.createdField.push({
-              data: field,
-            });
+      if (data && Array.isArray(data)) {
+        for (let field of data) {
+          fields[field.key] = 1;
+          if (this.element.fType == 19) {
+            this.childOfArray[field['_id']] = field['childOf'];
           }
-          this.onEmptyCellTable(item, layout, '');
-        },
-        (error) => {
-          console.log('!! error from read');
-          this.commonService.setMagicModeLoaderListener(false);
-
-          this.isLoading = false;
         }
-      );
 
-      this.fieldDropped = true;
+        let readData = {
+          orgs_id: userCredentials.orgId,
+          users_id: userCredentials.userId,
+          roles_id: userCredentials.roleId,
+          fields: fields,
+          fieldViews: [],
+          collection: this.collection,
+        };
+
+        //read api to insert in policy
+        this.backendService.readv4(readData).subscribe(
+          (result: any) => {
+            this.createdField = [];
+            for (let field of result.result.fields) {
+              this.createdField.push({
+                data: field,
+              });
+            }
+            this.onEmptyCellTable(item, layout, '');
+          },
+          (error) => {
+            console.log('!! error from read');
+            this.commonService.setMagicModeLoaderListener(false);
+
+            this.isLoading = false;
+          }
+        );
+
+        this.fieldDropped = true;
+      }
     }
   }
   //function to check if cta is for m2o field(to be ignored in listview)
