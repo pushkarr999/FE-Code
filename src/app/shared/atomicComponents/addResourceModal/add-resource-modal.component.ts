@@ -222,7 +222,7 @@ export class AddRecourceModalComponent {
       'Collection for add-resource',
       this.typeCollection,
       this.collectionTitle,
-      this.data['collection'],
+      this.data,
     );
     this.collectionTitle = this.typeCollection;
 
@@ -238,6 +238,7 @@ export class AddRecourceModalComponent {
           childOf: 1,
           sort: '',
           uniqueCode: 1,
+          'dbConfig.dbType':1,
           limit: `listTable limit ${this.itemsPerpage}`,
           skip: `listTable skip ${
             (this.activepage > 0 ? this.activepage - 1 : this.activepage) *
@@ -313,9 +314,12 @@ export class AddRecourceModalComponent {
       // for (let ids in existingIds) {
       //   idsForQuery.push(existingIds[ids]);
       // }
+      if(this.data && this.data.presentIds && this.data.presentIds.length>0){
+        idsForQuery = this.data.presentIds;
+      }else{
       for (let id in existingNavbarFields['body']) {
         idsForQuery.push(existingNavbarFields['body'][id]['_id']);
-      }
+      }}
       let url = this.router.url;
       const match = url.match(/\/([^\/?#]+)/);
       if (match && match[1]) {
@@ -573,7 +577,7 @@ export class AddRecourceModalComponent {
   }
 
   addBtnClicked(addBtn: any) {
-    console.log('addBtnClicked', addBtn);
+    console.log('addBtnClicked', addBtn,this.data);
     if (this.singleSelectedElement?.installStatus == 0) {
       this.importResourceType(this.singleSelectedElement.uniqueCode, addBtn);
 

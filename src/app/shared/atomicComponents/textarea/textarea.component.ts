@@ -245,6 +245,7 @@ export class TextareaComponent implements ControlValueAccessor {
       data: {
         action,
         valOptions,
+        viewmapId:this.viewMapId,
         title: this.selectedElement?.name,
         apiData: {
           _id: this.selectedElement._id,

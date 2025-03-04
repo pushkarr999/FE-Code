@@ -638,7 +638,7 @@ export class ValOptionsComponent implements OnInit, AfterViewInit {
               _id: this.elementData.apiData._id,
             },
           ];
-          let data = {
+          let data:any = {
             orgs_id: userCredentials.orgId,
             // departments_id: '00000001',
             users_id: userCredentials.userId,
@@ -663,6 +663,16 @@ export class ValOptionsComponent implements OnInit, AfterViewInit {
             arraysDIff,
             valOpts,
           );
+          if (this.elementData.viewmapId != null) {
+            data = {
+              ...data,
+              viewMapId: parseInt(
+                this.elementData?.viewmapId ? this.elementData?.viewmapId : '',
+              )
+                .toString()
+                .padStart(8, '0'),
+            };
+          }
           if (arraysDIff) {
             this.backendService.updateAPI(data).subscribe(
               (response: any) => {

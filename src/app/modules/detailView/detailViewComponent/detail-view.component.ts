@@ -2970,7 +2970,7 @@ export class DetailViewComponent implements OnInit, OnDestroy {
   addResource(element: FieldInterface) {
     if (this.resourceId == 'addResource') {
       let updateFields: any = {};
-
+      console.log("ADDEXISTING FIELD CTA CALLED")
       let formValues = this.commonService.getGlobalFormValue();
       const differingValue = getNewValuesForDifferingKeys(
         formValues.oldValue,

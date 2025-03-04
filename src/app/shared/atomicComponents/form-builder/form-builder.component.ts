@@ -1139,7 +1139,6 @@ export class FormBuilderComponent implements OnInit, OnChanges {
                   action: 'create',
                 };
               } else if (id == '15') {
-                console.log('existing field has been dropped');
                 data = NEW_FIELDS_DATA[id][0];
                 data['collection'] = this.collection;
                 data['isFieldList'] = true;
@@ -1150,7 +1149,7 @@ export class FormBuilderComponent implements OnInit, OnChanges {
                   cols: newWidget.w,
                   rows: newWidget.h,
                 };
-
+                
                 //send typeId in type-specific collections for filtering existing fields
                 let resourceType = this.commonService.getResourceType();
                 if (resourceType && resourceType.length > 0) {
@@ -1160,7 +1159,7 @@ export class FormBuilderComponent implements OnInit, OnChanges {
                     data['queryTypeId'] = resourceType;
                   }
                 }
-
+                
                 //removing turquoise borders
                 let formElement = document.getElementById(
                   this.element.key + 'form',
@@ -1169,7 +1168,7 @@ export class FormBuilderComponent implements OnInit, OnChanges {
                 const openDialog = this.dialog.open(AddRecourceModalComponent, {
                   height: '75vh',
                   width: '60vw',
-                  data: data,
+                  data: {...data, presentIds:this.getObjectKeys(this.gridsterPolicy)},
                 });
               }
             }
@@ -1263,7 +1262,9 @@ export class FormBuilderComponent implements OnInit, OnChanges {
       });
     }
   }
-
+   getObjectKeys(input: Record<string, any>): string[] {
+    return Object.keys(input);
+}
   updateField(typeId: any, id: string, remove: boolean) {
     let typeArray = [];
 
@@ -1895,7 +1896,7 @@ export class FormBuilderComponent implements OnInit, OnChanges {
 
     let action = item['action'];
 
-    //console.log('existing fieldview to be created ', itemComponent);
+    console.log('existing fieldview to be created ', itemComponent,item);
     if (action === 'create' && item.data !== undefined) {
       // droppedElement = droppedElement['1240'];
       let fieldViews = item.data[1];
@@ -1934,7 +1935,7 @@ export class FormBuilderComponent implements OnInit, OnChanges {
       item['fType'] = type;
       // item['type'] = id;
       item['visibility'] = VISIBILITY_ENUM['LABEL_WITH_COLON_AND_VALUE'];
-
+      console.log("DATA FOR EXISTING FIELDVIEW",itemComponent,item)
       this.createExistingFieldViews(itemComponent, item);
     } else {
       this.throwError('Cannot add same field twice');
@@ -2005,6 +2006,7 @@ export class FormBuilderComponent implements OnInit, OnChanges {
     console.log("Creating fieldview for existing field",item.dbType,item)
     let valRepForInfluxRelatedField;
     if (item.dbType == 1) {
+      console.log("Setting fieldview for influx field")
       valRepForInfluxRelatedField = 60;
     }
     //! CAN BE OPTIMIZED
@@ -2012,8 +2014,8 @@ export class FormBuilderComponent implements OnInit, OnChanges {
       name: item.name,
       '1240': {
         valRepresentation:
-          valRepForInfluxRelatedField ||
-          VALREP_FOR_TYPE[item.fType as keyof typeof VALREP_FOR_TYPE] ||
+          valRepForInfluxRelatedField!=undefined?valRepForInfluxRelatedField:
+          VALREP_FOR_TYPE[item.fType as keyof typeof VALREP_FOR_TYPE]!=undefined?VALREP_FOR_TYPE[item.fType as keyof typeof VALREP_FOR_TYPE]:
           11,
         visibility: VISIBILITY_ENUM['LABEL_WITH_COLON_AND_VALUE'],
         layout: item.layout,
@@ -2505,7 +2507,7 @@ export class FormBuilderComponent implements OnInit, OnChanges {
     let cta = element.cta;
     let gridKey = cta?.click?.detail?.gridKey;
     let layout = cta?.click?.detail?.layout;
-
+    console.log("ADDEXISTING FIELD CTA CALLED")
     if (gridKey == this.gridKey) {
       let data = cta?.click?.detail?.data;
       let item = {
