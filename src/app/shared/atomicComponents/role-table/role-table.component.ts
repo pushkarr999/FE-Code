@@ -234,6 +234,8 @@ export class RoleTableComponent implements OnInit {
       },
     };
 
+    if (this.element.expr?.user)
+      data.fields.listTable.query += ' and ' + this.element.expr?.user;
     if (this.element?.relation?.expr)
       data.fields.listTable.query += ' and ' + this.element.relation?.expr;
 
@@ -249,7 +251,7 @@ export class RoleTableComponent implements OnInit {
         };
         // this.dataSource=result.data
         this.dataSource = this.createDataSource(result.result.data.listTable);
-        console.log('Logging datasource', this.dataSource, this.updatedArray);
+        console.log('Logging datasource', this.dataSource, this.updatedArray,);
         this.dataSource = this.updateAccessFromArrays(
           this.updatedArray,
           this.dataSource,

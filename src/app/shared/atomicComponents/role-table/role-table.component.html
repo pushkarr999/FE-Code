@@ -58,7 +58,7 @@
               <!-- <mat-checkbox [(ngModel)]="element.control"></mat-checkbox> -->
               <input
                 type="checkbox"
-                [disabled]="magicModeEnabled"
+                [disabled]="magicModeEnabled || !element.view"
                 [ngStyle]="{
                   cursor: magicModeEnabled ? 'not-allowed' : 'pointer',
                 }"
@@ -75,7 +75,7 @@
               <!-- <mat-checkbox [(ngModel)]="element.create"></mat-checkbox> -->
               <input
                 type="checkbox"
-                [disabled]="magicModeEnabled"
+                [disabled]="magicModeEnabled || !element.view"
                 [ngStyle]="{
                   cursor: magicModeEnabled ? 'not-allowed' : 'pointer',
                 }"
@@ -95,7 +95,7 @@
                   cursor: magicModeEnabled ? 'not-allowed' : 'pointer',
                 }"
                 type="checkbox"
-                [disabled]="magicModeEnabled"
+                [disabled]="magicModeEnabled || !element.view"
                 [(ngModel)]="element.dlt"
                 (ngModelChange)="onChecked(element, 'access.dlt')"
               />

@@ -380,6 +380,23 @@ export class MainComponent {
 
     this.activatedRouteSubscription = this.route.queryParams.subscribe(
       (params) => {
+        let magicModeAccess = this.commonService.getMagicModeAccess()
+        
+        console.log('checking magic mode access',params)
+        if(params['magic']=='true'&& magicModeAccess == false){
+          const currentParams = { ...this.route.snapshot.queryParams }; // Get current query params
+          delete currentParams['magic']
+          this.magicModeEnabled =false
+          console.log('checking magic mode',params)
+      
+          // Update the URL with the modified query parameter
+          this.router.navigate([], {
+            relativeTo: this.route,
+            queryParams: currentParams,
+            queryParamsHandling: 'merge' // This keeps other query parameters intact
+          });
+        }
+
         if (
           params &&
           Object.keys(params).length != 0 &&
@@ -387,6 +404,8 @@ export class MainComponent {
           this.magicModeEnabled &&
           !this.router.url.includes('/graphical?')
         ) {
+          console.log('checking magic mode2',params)
+
           let developerMode = this.commonService.getDeveloperMode();
           this.router.navigate([], {
             queryParams: { ...params, magic: true, developer: developerMode },
@@ -408,7 +427,8 @@ export class MainComponent {
 
   @HostListener('window:keydown', ['$event'])
   handleKeyboardEvent(event: KeyboardEvent) {
-    if (event.ctrlKey && event.shiftKey && event.key.toLowerCase() === 'm') {
+    let magicModeAccess = this.commonService.getMagicModeAccess()
+    if (event.ctrlKey && event.shiftKey && event.key.toLowerCase() === 'm' && magicModeAccess === true) {
       event.preventDefault(); // Prevent default browser action
       if (this.magicModeEnabled) {
         this.closeMagicMode();
@@ -1117,6 +1137,26 @@ export class MainComponent {
           }
 
           this.route.queryParams.subscribe((params) => {
+
+
+            let magicModeAccess = this.commonService.getMagicModeAccess()
+        
+            // console.log('checking magic mode access',params)
+            // if(params['magic']=='true'&& magicModeAccess == false){
+            //   const currentParams = { ...this.route.snapshot.queryParams }; // Get current query params
+            //   delete currentParams['magic']
+            //   this.magicModeEnabled =false
+            //   console.log('checking magic mode',params)
+          
+            //   // Update the URL with the modified query parameter
+            //   this.router.navigate([], {
+            //     relativeTo: this.route,
+            //     queryParams: currentParams,
+            //     queryParamsHandling: 'merge' // This keeps other query parameters intact
+            //   });
+            // }
+
+
             console.log('$routeParams ', params, params['magic']);
             if (params['developer'] == 'true') {
               this.developerModeEnabled = true;
@@ -1134,7 +1174,7 @@ export class MainComponent {
               'developerToggle',
               this.developerModeEnabled,
             );
-            if (params['magic'] != undefined) {
+            if (params['magic'] != undefined && magicModeAccess == true) {
               this.magicModeEnabled = params['magic'];
               if (this.magicModeEnabled) {
                 console.log('enabling mm');

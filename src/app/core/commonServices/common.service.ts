@@ -49,6 +49,10 @@ export class CommonService {
     gridKey: '',
   };
 
+  developerAccess!: boolean;
+  magicModeAccess!: boolean;
+  workflowAccess!: boolean;
+
   dbConfigDetails!: any;
   dbConfig!: any;
   clickedNavbarFields!: any;
@@ -168,6 +172,8 @@ export class CommonService {
   }>({});
 
   private expansionOpenedGroupBy = new Subject<IGroupBy>();
+
+  private colorObjectChanged = new Subject<any>();
 
   private selectedGroupBy!: IGroupBy | null;
   private previousSelectedGroupBy!: IGroupBy | null;
@@ -838,6 +844,102 @@ export class CommonService {
     }
     // localStorage.setItem('rememberMe', rememberMe as any);
   }
+
+
+  setDeveloperAccess(developerAccess:boolean){
+    let rememberMe = this.getRememberMe();
+    if (developerAccess != undefined || developerAccess != null) {
+      this.developerAccess = developerAccess;
+    }
+    if (rememberMe) {
+      localStorage.setItem('developerAccess', JSON.stringify( developerAccess )); //as any
+    } else {
+      sessionStorage.setItem('developerAccess', JSON.stringify( developerAccess ));
+    }
+  }
+
+  getDeveloperAccess() {
+    const rememberMeData = this.getRememberMe();
+    const rememberMe = rememberMeData;
+    let developerAccess;
+  
+    if (rememberMe) {
+      // Retrieve from localStorage and parse the value
+      const storedValue = localStorage.getItem('developerAccess');
+      developerAccess = storedValue !== null ? JSON.parse(storedValue) : false; // default to false if null
+    } else {
+      // Retrieve from sessionStorage and parse the value
+      const storedValue = sessionStorage.getItem('developerAccess');
+      developerAccess = storedValue !== null ? JSON.parse(storedValue) : false; // default to false if null
+    }
+  
+    return developerAccess; // Returns a boolean value
+  }
+
+  setMagicModeAccess(magicModeAccess: boolean){
+    let rememberMe = this.getRememberMe();
+    if (magicModeAccess != undefined || magicModeAccess != null) {
+      this.magicModeAccess = magicModeAccess;
+    }
+    if (rememberMe) {
+      localStorage.setItem('magicModeAccess', JSON.stringify(magicModeAccess));
+    } else {
+      sessionStorage.setItem('magicModeAccess', JSON.stringify(magicModeAccess));
+    }
+  }
+
+  getMagicModeAccess() {
+    const rememberMeData = this.getRememberMe();
+    const rememberMe = rememberMeData;
+    let magicModeAccess;
+  
+    if (rememberMe) {
+      // Retrieve from localStorage and parse the value
+      const storedValue = localStorage.getItem('magicModeAccess');
+      magicModeAccess = storedValue !== null ? JSON.parse(storedValue) : false; // default to false if null
+    } else {
+      // Retrieve from sessionStorage and parse the value
+      const storedValue = sessionStorage.getItem('magicModeAccess');
+      magicModeAccess = storedValue !== null ? JSON.parse(storedValue) : false; // default to false if null
+    }
+  
+    return magicModeAccess; // Returns a boolean value
+  }
+  
+
+  setWorkflowAccess(workflowAccess: boolean){
+    let rememberMe = this.getRememberMe();
+    if (workflowAccess != undefined || workflowAccess != null) {
+      this.workflowAccess = workflowAccess;
+    }
+    if (rememberMe) {
+      localStorage.setItem('workflowAccess', JSON.stringify(workflowAccess));
+    } else {
+      sessionStorage.setItem('workflowAccess', JSON.stringify(workflowAccess));
+    }
+  }
+
+  getWorkflowAccess() {
+    const rememberMeData = this.getRememberMe();
+    const rememberMe = rememberMeData;
+    let workflowAccess;
+  
+    if (rememberMe) {
+      // Retrieve from localStorage and parse the value
+      const storedValue = localStorage.getItem('workflowAccess');
+      workflowAccess = storedValue !== null ? JSON.parse(storedValue) : false; // default to false if null
+    } else {
+      // Retrieve from sessionStorage and parse the value
+      const storedValue = sessionStorage.getItem('workflowAccess');
+      workflowAccess = storedValue !== null ? JSON.parse(storedValue) : false; // default to false if null
+    }
+  
+    return workflowAccess; // Returns a boolean value
+  }
+  
+
+
+
   checkUserSession() {
     let sessionValid = true;
     let rememberMeInSessionStorage = sessionStorage.getItem('rememberMe');
@@ -1397,4 +1499,16 @@ export class CommonService {
   getPreviousUrl() {
     return this.previousUrl;
   }
+
+
+  setColorObject(color: string,opacity: any){
+    const colorObject = { color: color, opacity: opacity}
+    this.colorObjectChanged.next(colorObject)
+  }
+
+  getColorObject(){
+    return this.colorObjectChanged.asObservable()
+  }
+
+
 }

@@ -222,7 +222,9 @@ export const makeGridsterPolicy = (
         // );
         if (
           resourceId &&
-          (fields[fieldIndex].name as any)[resourceId] != undefined
+          (fields[fieldIndex].name as any)[resourceId] !== undefined &&
+          (fields[fieldIndex].name as any)[resourceId] !== null &&
+          (fields[fieldIndex].name as any)[resourceId].length > 0 
         ) {
           fields[fieldIndex].name = (fields[fieldIndex].name as any)[
             resourceId
@@ -4161,6 +4163,11 @@ export function applyAffectedv2(
               );
             const userCredentials = commonservice?.getUserCredentials();
             const developerMode = commonService?.getDeveloperMode();
+
+            const developerAccess = commonService?.getDeveloperAccess()
+            const magicModeAccess = commonService?.getMagicModeAccess()
+            const workflowAccess = commonService?.getWorkflowAccess()
+            
             console.log(
               'Logging the visibility data',
               dependentFieldData,
@@ -4169,6 +4176,9 @@ export function applyAffectedv2(
             if (dependentFieldData) {
               dependentFieldData = {
                 ...dependentFieldData,
+                developerAccess: developerAccess,
+                magicModeAccess: magicModeAccess,
+                workflowAccess: workflowAccess,
                 developer: developerMode,
                 userCredentials: userCredentials,
               };
@@ -4202,6 +4212,7 @@ export function applyAffectedv2(
               console.log(
                 'fieldDef supdate',
                 structuredClone(fieldDef),
+                structuredClone(updatedField),
                 unflattenExprR,
                 resize,
               );
