@@ -8,7 +8,10 @@ import { MAT_DIALOG_DATA, MatDialogRef } from '@angular/material/dialog';
 })
 export class SaveFilterModalComponent {
   // constructor(public dialogRef: MatDialogRef<SaveFilterModalComponent>) {}
-  constructor(public dialogRef: MatDialogRef<SaveFilterModalComponent>, @Inject(MAT_DIALOG_DATA) public elementData: any,) {}
+  constructor(
+    public dialogRef: MatDialogRef<SaveFilterModalComponent>,
+    @Inject(MAT_DIALOG_DATA) public elementData: any,
+  ) {}
   element = {
     name: 'Save as',
     visibility: 2,

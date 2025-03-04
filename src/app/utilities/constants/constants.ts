@@ -1782,6 +1782,7 @@ export const rowsBasedOnValRepresentation: any = {
   48: { useValOptions: false, rows: 2 },
   49: { useValOptions: false, rows: 2 },
   50: { useValOptions: false, rows: 20, useChilds: false, ignoreElement: true },
+  60: { useValOptions: false, rows: 1 },
 };
 
 export const FAILURE = -1;
@@ -1873,7 +1874,7 @@ export const ALL_VALREPS_FOR_MAGIC_ACCORDION: any[] = [
 
     canEdit: true,
     visibleTypes: [1, 2, 3],
-    visibleParentGrids: [1,2],
+    visibleParentGrids: [1, 2],
   },
   {
     key: 6,

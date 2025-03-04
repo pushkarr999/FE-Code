@@ -1,6 +1,6 @@
 <div class="modalContainer">
   <div class="modalHeader">
-    <p>{{elementData?.header ? elementData?.header:'Save As'}}</p>
+    <p>{{ elementData?.header ? elementData?.header : "Save As" }}</p>
     <mat-icon
       class="authBackArrow close-icon"
       (click)="modalClose()"
@@ -9,13 +9,18 @@
   </div>
   <div class="modalBody">
     <div class="content">
-      <app-textbox [element]="element" *ngIf="!elementData.bodyText"></app-textbox>
-      <p class="modalBodyText" *ngIf="elementData.bodyText">{{elementData.bodyText}}</p>
+      <app-textbox
+        [element]="element"
+        *ngIf="!elementData.bodyText"
+      ></app-textbox>
+      <p class="modalBodyText" *ngIf="elementData.bodyText">
+        {{ elementData.bodyText }}
+      </p>
     </div>
   </div>
   <div class="modalFooter">
     <app-button
-      [element]="elementData.footerBtn?elementData.footerBtn: btnElement"
+      [element]="elementData.footerBtn ? elementData.footerBtn : btnElement"
       (submitEmitter)="SaveClicked()"
     ></app-button>
     <!-- <button (click)="SaveClicked()">Save</button> -->

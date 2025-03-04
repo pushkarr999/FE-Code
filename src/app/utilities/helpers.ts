@@ -484,6 +484,9 @@ export const addDataToFvalue = (
   return fValue;
 };
 
+export function getObjectKeys(input: Record<string, any>): string[] {
+  return Object.keys(input);
+}
 export const addAffectee = (
   commonService: CommonService,
   componentPolicy: any = null,
@@ -1680,59 +1683,6 @@ export const removeFromViewMap = (
   return removedFieldViewId;
 };
 
-//! OLD changed by shubham
-// export function getPartialEditValue(
-//   formFields: any,
-//   validationValue: any,
-//   update = true,
-//   returnValue: any = {},
-// ) {
-//   if (update) {
-//     for (let key in formFields) {
-//       // Check if the key exists in the second object
-//       if (validationValue.hasOwnProperty(key)) {
-//         // If the values for the matching key are different, store in the third object
-
-//         if (
-//           typeof validationValue[key] == 'object' &&
-//           Array.isArray(validationValue[key])
-//         ) {
-//           //check for array
-//           if (arraysAreDifferent(formFields[key], validationValue[key])) {
-//             returnValue[key] = formFields[key];
-//           }
-//         } else if (
-//           validationValue[key] &&
-//           typeof validationValue[key] == 'object' &&
-//           !Array.isArray(validationValue[key])
-//         ) {
-//           //check for object
-//           if (
-//             objectsAreDifferentRecursively(
-//               formFields[key] || {},
-//               validationValue[key],
-//             )
-//           ) {
-//             returnValue[key] = formFields[key];
-//           }
-//         } else if (formFields[key] != validationValue[key]) {
-//           returnValue[key] = formFields[key];
-//         }
-//       } else if (
-//         validationValue == undefined ||
-//         Object.keys(validationValue).length == 0
-//       ) {
-//         returnValue[key] = formFields[key];
-//       }
-//     }
-//   } else {
-//     Object.keys(validationValue).forEach((formF) => {
-//       if (validationValue[formF] == null) delete validationValue[formF];
-//     });
-//     returnValue = { ...validationValue, ...formFields };
-//   }
-//   return returnValue;
-// }
 export function getPartialEditValue(
   formFields: any,
   validationValue: any,
@@ -1771,7 +1721,9 @@ export function getPartialEditValue(
         }
       } else if (
         validationValue == undefined ||
-        Object.keys(validationValue).length == 0||!validationValue || !validationValue.hasOwnProperty(key) 
+        Object.keys(validationValue).length == 0 ||
+        !validationValue ||
+        !validationValue.hasOwnProperty(key)
       ) {
         returnValue[key] = formFields[key];
       }
@@ -1784,6 +1736,7 @@ export function getPartialEditValue(
   }
   return returnValue;
 }
+
 export function arraysAreDifferent(
   arr1: Array<any>,
   arr2: Array<any>,
@@ -2886,7 +2839,6 @@ export function parseTypeSelectionAndM2MField(
           )?.label;
           return valOpValue != undefined ? valOpValue : table ? '--' : null;
         case REV_TYPE_ENUM['MANY2ONE']: //Implement for many2many and one2many but for many2many it is getting multi fields because relation is with key
-        
           if (
             value[element.key as string] != undefined &&
             value[element.key as string].value != undefined &&

@@ -87,13 +87,7 @@
             element?.visibility !== VISIBILITY_ENUM['VALUE'])),
     }"
     class="textBox small"
-    [ngStyle]="{
-      cursor:
-        (element.edit && !element.edit?.isEditable) ||
-        (magicModeEnabled && !inMagicModal)
-          ? 'not-allowed'
-          : 'pointer',
-    }"
+    
     appearance="outline"
     *ngIf="
       element &&
@@ -144,14 +138,14 @@
             ? 'text'
             : 'not-allowed',
       }"
-      [disabled]="(magicModeEnabled && !inMagicModal) || isEditable()"
+      [readonly]="(magicModeEnabled && !inMagicModal) || isEditable()"
       [placeholder]="
         element &&
         ((element[1240] &&
-          element[1240].valRepresentation !== undefined &&
-          element[1240].valRepresentation ==
-            REV_VAL_REPRESENTATION['PASSWORD_TEXTBOX']) ||
-          (element.valRepresentation !== undefined &&
+        element[1240].valRepresentation !== undefined &&
+        element[1240].valRepresentation ==
+        REV_VAL_REPRESENTATION['PASSWORD_TEXTBOX']) ||
+        (element.valRepresentation !== undefined &&
             element.valRepresentation ==
               REV_VAL_REPRESENTATION['PASSWORD_TEXTBOX']))
           ? '*****'
@@ -159,6 +153,7 @@
       "
       (change)="valueChanged(element.fValue)"
     />
+    <!-- [disabled]="(magicModeEnabled && !inMagicModal) || isEditable()" -->
     <!-- <mat-icon
       *ngIf="element['1240'].valRepresentation == 11 && element.fIcon"
       [svgIcon]="element.fIcon"

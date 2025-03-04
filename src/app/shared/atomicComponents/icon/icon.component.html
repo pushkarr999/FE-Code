@@ -82,7 +82,6 @@
   ></mat-icon>
 </div>
 <mat-menu
-
   #menuIcon="matMenu"
   style="height: 200px"
   (close)="closeMenu()"
@@ -101,6 +100,9 @@
       gridKey == 'navBarFooter' ? 'heightClassFooter' : 'heightClass',
     ]"
     [gridsterPolicy]="element.childs"
-    [ngStyle]="{ height: menuRowHeight * 16 + 'px',width:element.theme['menu-width'] }"
+    [ngStyle]="{
+      height: menuRowHeight * 16 + 'px',
+      width: element.theme['menu-width'],
+    }"
   ></app-ui-builder>
 </mat-menu>

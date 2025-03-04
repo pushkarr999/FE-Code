@@ -294,13 +294,25 @@ export class FormBuilderComponent implements OnInit, OnChanges {
             // value[key] = socketData[key];
             // value.controls.setValue(socketData[key]);
             const dataOnkey = socketData[key];
-            if (dataOnkey&& dataOnkey.value != undefined && dataOnkey.time != undefined) {
+            if (
+              dataOnkey &&
+              dataOnkey.value != undefined &&
+              dataOnkey.time != undefined
+            ) {
               value.controls[key].setValue(parseInfluxData(dataOnkey));
-            } else if(dataOnkey &&dataOnkey.value != undefined && dataOnkey.time == undefined){
+            } else if (
+              dataOnkey &&
+              dataOnkey.value != undefined &&
+              dataOnkey.time == undefined
+            ) {
               value.controls[key].setValue(dataOnkey.value);
-            }else if(dataOnkey&&dataOnkey.value == undefined && dataOnkey.time != undefined){
+            } else if (
+              dataOnkey &&
+              dataOnkey.value == undefined &&
+              dataOnkey.time != undefined
+            ) {
               value.controls[key].setValue(dataOnkey.time);
-            }else{
+            } else {
               value.controls[key].setValue(dataOnkey);
             }
             // value[key].setValue(socketData[key]);
@@ -1141,7 +1153,6 @@ export class FormBuilderComponent implements OnInit, OnChanges {
                   action: 'create',
                 };
               } else if (id == '15') {
-                console.log('existing field has been dropped');
                 data = NEW_FIELDS_DATA[id][0];
                 data['collection'] = this.collection;
                 data['isFieldList'] = true;
@@ -1171,7 +1182,10 @@ export class FormBuilderComponent implements OnInit, OnChanges {
                 const openDialog = this.dialog.open(AddRecourceModalComponent, {
                   height: '75vh',
                   width: '60vw',
-                  data: data,
+                  data: {
+                    ...data,
+                    presentIds: this.getObjectKeys(this.gridsterPolicy),
+                  },
                 });
               }
             }
@@ -1265,7 +1279,9 @@ export class FormBuilderComponent implements OnInit, OnChanges {
       });
     }
   }
-
+  getObjectKeys(input: Record<string, any>): string[] {
+    return Object.keys(input);
+  }
   updateField(typeId: any, id: string, remove: boolean) {
     let typeArray = [];
 
@@ -1785,12 +1801,12 @@ export class FormBuilderComponent implements OnInit, OnChanges {
     });
 
     dialogRef.afterClosed().subscribe((result) => {
-      console.log(
-        'helo',
-        result,
-        'The RelatedModal dialog was closed breadcrumb:',
-        result.breadcrumb,
-      );
+      // //console.log(
+      //   'helo',
+      //   result,
+      //   'The RelatedModal dialog was closed breadcrumb:',
+      //   result.breadcrumb,
+      // );
       this.dialogFieldDropped = false;
       if (
         result?.buttonId &&
@@ -1836,8 +1852,7 @@ export class FormBuilderComponent implements OnInit, OnChanges {
             const relations = {
               source: result.object['relation.source'].key,
               projectionKey: 'name',
-              queryKey: '_id'
-
+              queryKey: '_id',
             };
             fields = {
               ...fields,
@@ -1852,7 +1867,7 @@ export class FormBuilderComponent implements OnInit, OnChanges {
               projectionKey: result.object.key,
               queryKey: '_id',
               localKey: result.breadcrumb[result.breadcrumb.length - 1].key,
-              rfType:result.object.fType
+              rfType: result.object.fType,
             };
             fields = {
               ...fields,
@@ -1861,6 +1876,7 @@ export class FormBuilderComponent implements OnInit, OnChanges {
             };
           }
         }
+
         // this.formFieldChanged(this.changedItems, fieldViews);
         this.createFields(fields, fieldViews);
       } else {
@@ -2008,16 +2024,20 @@ export class FormBuilderComponent implements OnInit, OnChanges {
 
     let valRepForInfluxRelatedField;
     if (item.dbType == 1) {
-      //valRepForInfluxRelatedField = 11;
+      console.log('Setting fieldview for influx field');
+      valRepForInfluxRelatedField = 60;
     }
     //! CAN BE OPTIMIZED
     let fieldViews: FieldInterface = {
       name: item.name,
       '1240': {
         valRepresentation:
-          valRepForInfluxRelatedField ||
-          VALREP_FOR_TYPE[item.fType as keyof typeof VALREP_FOR_TYPE] ||
-          11,
+          valRepForInfluxRelatedField != undefined
+            ? valRepForInfluxRelatedField
+            : VALREP_FOR_TYPE[item.fType as keyof typeof VALREP_FOR_TYPE] !=
+                undefined
+              ? VALREP_FOR_TYPE[item.fType as keyof typeof VALREP_FOR_TYPE]
+              : 11,
         visibility: VISIBILITY_ENUM['LABEL_WITH_COLON_AND_VALUE'],
         layout: item.layout,
         theme: {

@@ -562,7 +562,8 @@ export class ListViewComponent implements OnInit {
           this.navbarPolicy = this.commonService.getNavbarPolicy();
           if (this.navbarPolicy) {
             console.log(
-              'navbar policy in list view', element,
+              'navbar policy in list view',
+              element,
               this.navbarPolicy,
               this.selectedNavbarField.expr.user,
             );
@@ -604,7 +605,7 @@ export class ListViewComponent implements OnInit {
     this.getViewMap();
   }
 
-  ngOnChanges(changes: SimpleChange) { }
+  ngOnChanges(changes: SimpleChange) {}
 
   ngOnDestroy() {
     console.log('$list view Destroyed');
@@ -713,8 +714,9 @@ export class ListViewComponent implements OnInit {
             }
 
             filterbySaveSearch['filterAndGroupBy'] = saveSearchVal;
-            filterbySaveSearch['completeQuery'] = `${filterArr.length != 0 ? filterArr.join(' ') + ' ' : ''
-              }${groupArr.join(' ')}`;
+            filterbySaveSearch['completeQuery'] = `${
+              filterArr.length != 0 ? filterArr.join(' ') + ' ' : ''
+            }${groupArr.join(' ')}`;
             filterbySaveSearch['saved_section'] = getSaveSearchField.key;
             if (filterArr.length != 0)
               filterbySaveSearch['query'] = filterArr.join(' ');
@@ -780,8 +782,9 @@ export class ListViewComponent implements OnInit {
           if (this.activePage < 1) {
             this.activePage = 1;
           }
-          skip = `${tablekey.key} skip ${(this.activePage - 1) * this.limitFromViewMap
-            }`;
+          skip = `${tablekey.key} skip ${
+            (this.activePage - 1) * this.limitFromViewMap
+          }`;
 
           //> update here to get skip, limit and sort from result of getView
           if (this.limitFromViewMap != undefined) {
@@ -1024,11 +1027,11 @@ export class ListViewComponent implements OnInit {
 
         this.gridsterPolicy['body'] =
           !!this.gridsterPolicy['body'] &&
-            Object.keys(this.gridsterPolicy['body']).length != 0 &&
-            this.sfgData.sfg_type === 'group' &&
-            !this.isFilterApply &&
-            Array.isArray(result.result.data.listTable) &&
-            result.result.data.listTable.length > 0
+          Object.keys(this.gridsterPolicy['body']).length != 0 &&
+          this.sfgData.sfg_type === 'group' &&
+          !this.isFilterApply &&
+          Array.isArray(result.result.data.listTable) &&
+          result.result.data.listTable.length > 0
             ? this.gridsterPolicy['body']
             : (structuredClone(this.viewMap.body) as any);
         // if (this.sfgData.sfg_type === 'list') {
@@ -1172,7 +1175,7 @@ export class ListViewComponent implements OnInit {
           case 'inviteModal':
             this.inviteModal(element);
             break;
-          case "updateAsset":
+          case 'updateAsset':
             this.updateAsset(element);
             break;
           case 'remove':
@@ -1189,11 +1192,11 @@ export class ListViewComponent implements OnInit {
     }
   }
   updateAsset(field: FieldInterface) {
-    const value = field.row
-  if(isNotPresent(value)) {
-    return
-  }
-console.log('$updateAsset', value);
+    const value = field.row;
+    if (isNotPresent(value)) {
+      return;
+    }
+    console.log('$updateAsset', value);
     const userCredentials = this.commonService.getUserCredentials();
 
     let publishData: any = {
@@ -1201,47 +1204,45 @@ console.log('$updateAsset', value);
       // departments_id: '00000001',
       users_id: userCredentials.userId,
       roles_id: userCredentials.roleId,
-      "unique_id": value.uniqueCode,
-      "source": this.collection,
-      "version": value.version,
-    }
+      unique_id: value.uniqueCode,
+      source: this.collection,
+      version: value.version,
+    };
 
+    this.backendService.importResourceType(publishData).subscribe(
+      (result: any) => {
+        console.log('$Asset successfully Updated ', result);
+        this.snackBar.openFromComponent(ToasterComponent, {
+          duration: 5000,
+          horizontalPosition: 'start',
+          verticalPosition: 'bottom',
+          data: {
+            isSuccess: true,
+            title: `Asset Updated Successfully`,
+            // message: 'Org created successfully',
+          },
+        });
+        // const qParams = this.activatedRoute.snapshot.queryParams;
+        // let developerMode = this.commonService.getDeveloperMode();
 
-
-
-
-    this.backendService.importResourceType(publishData).subscribe((result: any) => {
-      console.log('$Asset successfully Updated ', result);
-      this.snackBar.openFromComponent(ToasterComponent, {
-        duration: 5000,
-        horizontalPosition: 'start',
-        verticalPosition: 'bottom',
-        data: {
-          isSuccess: true,
-          title: `Asset Updated Successfully`,
-          // message: 'Org created successfully',
-        },
-      });
-      // const qParams = this.activatedRoute.snapshot.queryParams;
-      // let developerMode = this.commonService.getDeveloperMode();
-
-      // this.route.navigate(['/list'], {
-      //   queryParams: {
-      //     collection: qParams['collection'],
-      //     collectionId: qParams['collectionId'],
-      //     tabId: qParams['tabId'],
-      //     developer: developerMode,
-      //     // key: qParams['key'],
-      //   },
-      // });
-    }, err => {
-      console.log('$Asset update error', err);
-      this.snackBar.openFromComponent(
-        ToasterComponent,
-        showAPIStatus([], err.error?.message || 'An Error occurred '),
-      );
-
-    });
+        // this.route.navigate(['/list'], {
+        //   queryParams: {
+        //     collection: qParams['collection'],
+        //     collectionId: qParams['collectionId'],
+        //     tabId: qParams['tabId'],
+        //     developer: developerMode,
+        //     // key: qParams['key'],
+        //   },
+        // });
+      },
+      (err) => {
+        console.log('$Asset update error', err);
+        this.snackBar.openFromComponent(
+          ToasterComponent,
+          showAPIStatus([], err.error?.message || 'An Error occurred '),
+        );
+      },
+    );
   }
 
   exportData(data: any): void {
@@ -1335,7 +1336,7 @@ console.log('$updateAsset', value);
     this.groupByClicked(group);
   }
 
-  onPanelClosed(group: any) { }
+  onPanelClosed(group: any) {}
   groupByClicked(gb: any = '') {
     // this.groupByApplied = !this.groupByApplied;
     // console.log(
@@ -1353,16 +1354,18 @@ console.log('$updateAsset', value);
         if (gb.value == 'Others') {
           queryToBeExtended = `(${queryToBeExtended}) and ${this.currGrp} exists false`;
         } else {
-          queryToBeExtended = `(${queryToBeExtended}) and ${this.currGrp} eq ${typeof gb.value == 'string' ? `'` + gb.value + `'` : gb.value
-            }`;
+          queryToBeExtended = `(${queryToBeExtended}) and ${this.currGrp} eq ${
+            typeof gb.value == 'string' ? `'` + gb.value + `'` : gb.value
+          }`;
         }
         // queryToBeExtended + ' and ' + this.currGrp + " eq " + Number(gb.value) + gb.value + "'";
       } else {
         if (gb.value == 'Others') {
           queryToBeExtended = `${this.currGrp} exists false`;
         } else {
-          queryToBeExtended = `${this.currGrp} eq ${typeof gb.value === 'string' ? `'` + gb.value + `'` : gb.value
-            }`;
+          queryToBeExtended = `${this.currGrp} eq ${
+            typeof gb.value === 'string' ? `'` + gb.value + `'` : gb.value
+          }`;
         }
         // this.currGrp + " eq '" + gb.value + "'";
       }
@@ -1473,15 +1476,18 @@ console.log('$updateAsset', value);
                     toasterData.data['title'] = `Failed to delete records`;
                   } else {
                     toasterData.data['isSuccess'] = true;
-                    toasterData.data['title'] = `${resourceIds.length - errorCount
-                      } out of the ${resourceIds.length
-                      } records deleted successfully`;
+                    toasterData.data['title'] = `${
+                      resourceIds.length - errorCount
+                    } out of the ${
+                      resourceIds.length
+                    } records deleted successfully`;
                     this.applyFilter(this.filterObject);
                   }
                 } else {
                   toasterData.data['isSuccess'] = true;
-                  toasterData.data['title'] = `Record${errorCount > 1 ? 's' : ''
-                    } deleted successfully`;
+                  toasterData.data['title'] = `Record${
+                    errorCount > 1 ? 's' : ''
+                  } deleted successfully`;
                   this.applyFilter(this.filterObject);
                 }
                 this.snackBar.openFromComponent(ToasterComponent, toasterData);
@@ -1560,15 +1566,18 @@ console.log('$updateAsset', value);
                     if (errorCount === resourceIds.length) {
                       toasterData.data['title'] = `Failed to update records`;
                     } else {
-                      toasterData.data['title'] = `${resourceIds.length - errorCount
-                        } out of the ${resourceIds.length
-                        } records updated successfully`;
+                      toasterData.data['title'] = `${
+                        resourceIds.length - errorCount
+                      } out of the ${
+                        resourceIds.length
+                      } records updated successfully`;
                       this.applyFilter(this.filterObject);
                     }
                   } else {
                     toasterData.data['isSuccess'] = true;
-                    toasterData.data['title'] = `Record${errorCount > 1 ? 's' : ''
-                      } updated successfully`;
+                    toasterData.data['title'] = `Record${
+                      errorCount > 1 ? 's' : ''
+                    } updated successfully`;
                     this.applyFilter(this.filterObject);
                   }
                   this.snackBar.openFromComponent(
@@ -1649,13 +1658,14 @@ console.log('$updateAsset', value);
     if (this.activeGroupbyPage < 1) {
       this.activeGroupbyPage = 1;
     }
-    skip = `${tablekey.key} skip ${this.isGroupPage
+    skip = `${tablekey.key} skip ${
+      this.isGroupPage
         ? (this.activeGroupbyPage > 0
-          ? this.activeGroupbyPage - 1
-          : this.activeGroupbyPage) * this.resourcePerPage
+            ? this.activeGroupbyPage - 1
+            : this.activeGroupbyPage) * this.resourcePerPage
         : (this.activePage > 0 ? this.activePage - 1 : this.activePage) *
-        this.resourcePerPage
-      }`;
+          this.resourcePerPage
+    }`;
 
     if (this.sortInViewMap != undefined) {
       sort = this.sortInViewMap;

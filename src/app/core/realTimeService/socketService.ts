@@ -81,8 +81,7 @@ export class SocketService {
               tableData,
               true,
             );
-            if(col.key == 'yV00000012')
-            // console.log('No time value found, just returning value', col.key,valueReturn);
+            // console.log('UPDATING TABLE DATA: ', col.key,valueReturn);
             fValue[col.key as string] = valueReturn;
           });
           // console.log(' RECEIVED TABLE DATA:', message.data, tableData);

@@ -240,7 +240,9 @@ export class AddRecourceModalComponent {
           childOf: 1,
           sort: '',
           uniqueCode: 1,
-          version:1,oemname:1,
+          version: 1,
+          oemname: 1,
+          'dbConfig.dbType': 1,
           limit: `listTable limit ${this.itemsPerpage}`,
           skip: `listTable skip ${
             (this.activepage > 0 ? this.activepage - 1 : this.activepage) *
@@ -316,8 +318,16 @@ export class AddRecourceModalComponent {
       // for (let ids in existingIds) {
       //   idsForQuery.push(existingIds[ids]);
       // }
-      for (let id in existingNavbarFields['body']) {
-        idsForQuery.push(existingNavbarFields['body'][id]['_id']);
+      if (
+        this.data &&
+        this.data.presentIds &&
+        this.data.presentIds.length > 0
+      ) {
+        idsForQuery = this.data.presentIds;
+      } else {
+        for (let id in existingNavbarFields['body']) {
+          idsForQuery.push(existingNavbarFields['body'][id]['_id']);
+        }
       }
       let url = this.router.url;
       const match = url.match(/\/([^\/?#]+)/);
@@ -469,7 +479,7 @@ export class AddRecourceModalComponent {
     }
   }
 
-  importResourceType(uniqueCode: string, addBtn: any,version:any) {
+  importResourceType(uniqueCode: string, addBtn: any, version: any) {
     const userCredentials = this.commonService.getUserCredentials();
     const importApiPayload = {
       orgs_id: userCredentials.orgId,
@@ -480,7 +490,7 @@ export class AddRecourceModalComponent {
           ? 'workflows'
           : this.typeCollection,
       unique_id: uniqueCode,
-      version:version
+      version: version,
     };
     this.isApiCalled = true;
     this.backendService.importResourceType(importApiPayload).subscribe(
@@ -579,7 +589,11 @@ export class AddRecourceModalComponent {
   addBtnClicked(addBtn: any) {
     console.log('addBtnClicked', addBtn);
     if (this.singleSelectedElement?.installStatus == 0) {
-      this.importResourceType(this.singleSelectedElement.uniqueCode, addBtn,this.singleSelectedElement?.version);
+      this.importResourceType(
+        this.singleSelectedElement.uniqueCode,
+        addBtn,
+        this.singleSelectedElement?.version,
+      );
 
       return;
     }

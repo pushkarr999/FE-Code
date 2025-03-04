@@ -105,7 +105,7 @@ export class MagicModalComponent {
     },
     // theme: this.elementData.buttonStyle,
     theme: {
-      'margin-right': '1rem',
+      'margin-right': '1.5rem',
       width: 'fit-content !important',
       border: '1px solid  #326EE9 !important',
       'border-radius': '4px !important',

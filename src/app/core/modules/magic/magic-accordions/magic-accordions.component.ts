@@ -1496,18 +1496,36 @@ export class MagicAccordionsComponent implements OnInit, OnChanges {
     this.allValReps = ALL_VALREPS_FOR_MAGIC_ACCORDION;
     if (this.element) {
       //setting valueoptions for visualisation types dropdown based on fType
-      let fType = this.element.fType
+      let fType = this.element.fType;
       if (fType === 9) {
-        fType = this.element['relation.rfType']
-        if (isNotPresent(fType)) { fType = this.element.fType }
+        fType = this.element['relation.rfType'];
+        if (isNotPresent(fType)) {
+          fType = this.element.fType;
+        }
       }
       let valueoptions = this.allValReps.filter(
         (item) =>
-          item.visibleTypes.includes(fType) &&
+          item.visibleTypes.includes(this.element.fType) &&
           item.visibleParentGrids.includes(
             REV_GRID_TYPES[this.gridElement?.parentGrid],
           ),
       );
+      //Handling exceptional case for m2o and dbType influx
+      if (
+        this.element.fType === 7 &&
+        this.element['dbConfig.dbType'] === 1 &&
+        this.gridElement?.parentGrid == 'form'
+      ) {
+        console.log('Valoptions for magic acc', valueoptions);
+        valueoptions.push({
+          key: 60,
+          label: 'Data Value with unit',
+          valRepresentation: 60,
+          canEdit: true,
+          visibleTypes: [7],
+          visibleParentGrids: [1],
+        });
+      }
       const filteredValReps = structuredClone(valueoptions);
       const readValReps = structuredClone(valueoptions);
       this.commonVisualisationDropdown.valueOptions = filteredValReps;

@@ -1,9 +1,10 @@
-  import {
+import {
   applyAffectee,
   flattenObj,
   flattenObject2,
   getBifurcatedDataFromField,
   getCSSRuleValue,
+  getObjectKeys,
   parseTypeSelectionAndM2MField,
   removeFromViewMap,
   returnAPIStatus,
@@ -295,10 +296,7 @@ export class TableComponent implements OnChanges, AfterViewInit {
               let column = this.columns[key];
               // (column.key === '_id' ||
               //   column.key === 'name' ||
-              if ((
-                  column['1240'].isVisible) &&
-                !this.magicModeEnabled
-              ) {
+              if (column['1240'].isVisible && !this.magicModeEnabled) {
                 this.totalColumnsInTable += column['1240']?.layout.cols || 5;
               } else if (this.magicModeEnabled) {
                 //In magic mode setting width of old column if column width are changed in magic mode
@@ -314,9 +312,7 @@ export class TableComponent implements OnChanges, AfterViewInit {
               //Maintaining visible column object
               // column.key === '_id' ||
               // column.key === 'name' ||
-              if (
-                column['1240'].isVisible
-              ) {
+              if (column['1240'].isVisible) {
                 visibleCol[key] = structuredClone(column);
               }
             }
@@ -407,8 +403,8 @@ export class TableComponent implements OnChanges, AfterViewInit {
                   `${visibleCol[visibleC].fieldviews_id}${this.gridKey}${visibleC}`,
                 );
 
-                if(index === 0 && visibleCol[visibleC]['1240'].layout.x != 0){
-                  visibleCol[visibleC]['1240'].layout.x = 0
+                if (index === 0 && visibleCol[visibleC]['1240'].layout.x != 0) {
+                  visibleCol[visibleC]['1240'].layout.x = 0;
                 }
                 if (
                   visibleCol[visibleColKeys[index - 1]] &&
@@ -1442,7 +1438,7 @@ export class TableComponent implements OnChanges, AfterViewInit {
                 const openDialog = this.dialog.open(AddRecourceModalComponent, {
                   height: '75vh',
                   width: '60vw',
-                  data: data,
+                  data: { ...data, presentIds: getObjectKeys(this.columns) },
                 });
               }
             }
@@ -1930,12 +1926,12 @@ export class TableComponent implements OnChanges, AfterViewInit {
         column.key !== 'check' &&
         column.key !== 'kebabMenu' &&
         this.clickedCheckBoxes.length == 0 &&
-        !this.isM2oCTA(column.cta)&&
-        cta['click'].type==1
+        !this.isM2oCTA(column.cta) &&
+        cta['click'].type == 1
       ) {
         cta['click'].detail.url = row['_id'];
         cta['click'].detail.data.params.resourceId = row['_id'];
-        column.name = row['name'] != undefined ? row['name'] : row['label'];//!
+        column.name = row['name'] != undefined ? row['name'] : row['label']; //!
         this.commonService.callCta(column);
       } else if (column.key === 'check') {
         console.log('Check clicked ', column);
@@ -2017,8 +2013,9 @@ export class TableComponent implements OnChanges, AfterViewInit {
         }
       } else if (
         column.key !== 'kebabMenu' &&
-        this.clickedCheckBoxes.length == 0&&cta !== undefined && 
-        cta['click'].type==1
+        this.clickedCheckBoxes.length == 0 &&
+        cta !== undefined &&
+        cta['click'].type == 1
       ) {
         let idCTAPolicy = structuredClone(this.idColumnPolicyForCTA);
         if (idCTAPolicy) {
@@ -2029,10 +2026,9 @@ export class TableComponent implements OnChanges, AfterViewInit {
           idColumn.name = row['name'] != undefined ? row['name'] : row['label'];
           this.commonService.callCta(idColumn);
         }
-      }
-      else if(cta !== undefined && cta['click'].type==0){
-        column.row=row
-this.commonService.callCta(column)
+      } else if (cta !== undefined && cta['click'].type == 0) {
+        column.row = row;
+        this.commonService.callCta(column);
       }
 
       //! dangerous hardcode for checkbox
