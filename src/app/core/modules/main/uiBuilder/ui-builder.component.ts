@@ -1531,7 +1531,7 @@ export class UiBuilderComponent {
           action: 'create',
         };
       } else {
-        data = NEW_FIELDS_DATA[inputId][0];
+        data = structuredClone(NEW_FIELDS_DATA[inputId][0]);
         data['collection'] = this.collection;
         data['isFieldList'] = true;
         data['layout'] = {

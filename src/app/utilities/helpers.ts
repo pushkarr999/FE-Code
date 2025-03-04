@@ -1595,7 +1595,7 @@ export const insertIntoViewMap = (
   viewMap: { [key: string]: viewMapHelperInterface } | undefined,
   gridKey: string | number,
   obj: any,
-  id: string,
+  id: any,
 ) => {
   if (viewMap !== undefined) {
     let keys = Object.keys(viewMap);
@@ -1603,11 +1603,24 @@ export const insertIntoViewMap = (
       if (viewMap[key].key == gridKey) {
         if (viewMap[key].childs !== undefined) {
           let childs: any = viewMap[key].childs;
-          childs[id] = obj;
+
+          if (Array.isArray(id)) {
+            for (let field_id in id) {
+              childs[id[field_id]._id] = obj[field_id];
+            }
+          } else {
+            childs[id] = obj;
+          }
         } else {
           viewMap[key]['childs'] = {};
           let childs: any = viewMap[key].childs;
-          childs[id] = obj;
+          if (Array.isArray(id)) {
+            for (let field_id in id) {
+              childs[id[field_id]._id] = obj[field_id];
+            }
+          } else {
+            childs[id] = obj;
+          }
         }
       }
       if (!isNotPresent(viewMap[key].childs)) {
@@ -1694,6 +1707,7 @@ export function getPartialEditValue(
       // Check if the key exists in the second object
       if (validationValue.hasOwnProperty(key)) {
         // If the values for the matching key are different, store in the third object
+
         if (
           typeof validationValue[key] == 'object' &&
           Array.isArray(validationValue[key])

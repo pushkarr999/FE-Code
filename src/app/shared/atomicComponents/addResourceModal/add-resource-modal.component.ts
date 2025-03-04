@@ -43,6 +43,8 @@ export class AddRecourceModalComponent {
   singleSelectedElement: any;
   singleSelectedID: any = '';
   isRelationalModal: boolean = false;
+  //is the modal existing modal
+  isAddExistingModal: boolean = false;
   typeCollection = '';
 
   page_element!: FieldInterface & { page_type: string };
@@ -169,6 +171,12 @@ export class AddRecourceModalComponent {
     }
     if (this.data['type'] == 'addRelation') {
       this.isRelationalModal = true;
+    }
+
+    if (this.data['type'] == 'addExistingField') {
+      this.isAddExistingModal = true;
+    } else {
+      this.isAddExistingModal = false;
     }
 
     this.getSearchTextSubscription = this.commonService
@@ -343,10 +351,20 @@ export class AddRecourceModalComponent {
         listPayload.fields.listTable['relation.dbType'] = 1;
         listPayload.collection = 'fields';
 
-        listPayload.fields.listTable['query'] =
-          `dbConfig.source eq '${this.data['collection']}' and fType in [${this.data.queryfType ? this.data.queryfType : magicNavExistingFieldsQuery}] and state eq 0 and key ne 'navbars'`;
-        listPayload.fields.paginator['query'] =
-          `dbConfig.source eq '${this.data['collection']}' and fType in [${this.data.queryfType ? this.data.queryfType : magicNavExistingFieldsQuery},19] and state eq 0 and key ne 'navbars'`;
+        listPayload.fields.listTable['query'] = `dbConfig.source eq '${
+          this.data['collection']
+        }' and fType in [${
+          this.data.queryfType
+            ? this.data.queryfType
+            : magicNavExistingFieldsQuery
+        }] and state eq 0 and key ne 'navbars'`;
+        listPayload.fields.paginator['query'] = `dbConfig.source eq '${
+          this.data['collection']
+        }' and fType in [${
+          this.data.queryfType
+            ? this.data.queryfType
+            : magicNavExistingFieldsQuery
+        },19] and state eq 0 and key ne 'navbars'`;
 
         //send typeId query
         if (this.data['queryTypeId'] != undefined) {
@@ -566,6 +584,31 @@ export class AddRecourceModalComponent {
             }
           : null,
       );
+    } else if (this.isAddExistingModal) {
+      console.log('SINGLE SELECTED ELEMENT', this.singleSelectedElement);
+      if (this.singleSelectedID == '') {
+        this.singleSelectedID = [];
+      }
+      if (this.singleSelectedElement == undefined) {
+        this.singleSelectedElement = [];
+      }
+      if (element['check']) {
+        const index = this.singleSelectedID.indexOf(element._id);
+        if (index > -1) {
+          // only splice array when item is found
+          this.singleSelectedID.splice(index, 1); // 2nd parameter means remove one item only
+        }
+        this.singleSelectedElement = this.singleSelectedElement.filter(
+          (obj: any) => obj._id !== element._id,
+        );
+        element['check'] = false;
+
+        // this.singleSelectedElement = null;
+      } else {
+        this.singleSelectedID.push(element._id);
+        element['check'] = true;
+        this.singleSelectedElement.push(element);
+      }
     } else {
       console.log('This is single selected', this.singleSelectedID);
 
