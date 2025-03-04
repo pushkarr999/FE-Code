@@ -101,11 +101,11 @@
       [(ngModel)]="element.fValue"
       (ngModelChange)="valueChanged($event)"
       [disabled]="
-        (element.edit && !element.edit?.isEditable) ||
+        (element.edit && !element.edit.isEditable) ||
         (magicModeEnabled && !inMagicModal)
       "
       [ngClass]="{
-        disabledToggle: element.edit && !element.edit?.isEditable,
+        disabledToggle: element.edit && !element.edit.isEditable,
       }"
     />
     <span

@@ -1,4 +1,4 @@
-import {
+  import {
   applyAffectee,
   flattenObj,
   flattenObject2,
@@ -1930,11 +1930,12 @@ export class TableComponent implements OnChanges, AfterViewInit {
         column.key !== 'check' &&
         column.key !== 'kebabMenu' &&
         this.clickedCheckBoxes.length == 0 &&
-        !this.isM2oCTA(column.cta)
+        !this.isM2oCTA(column.cta)&&
+        cta['click'].type==1
       ) {
         cta['click'].detail.url = row['_id'];
         cta['click'].detail.data.params.resourceId = row['_id'];
-        column.name = row['name'] != undefined ? row['name'] : row['label'];
+        column.name = row['name'] != undefined ? row['name'] : row['label'];//!
         this.commonService.callCta(column);
       } else if (column.key === 'check') {
         console.log('Check clicked ', column);
@@ -2016,7 +2017,8 @@ export class TableComponent implements OnChanges, AfterViewInit {
         }
       } else if (
         column.key !== 'kebabMenu' &&
-        this.clickedCheckBoxes.length == 0
+        this.clickedCheckBoxes.length == 0&&cta !== undefined && 
+        cta['click'].type==1
       ) {
         let idCTAPolicy = structuredClone(this.idColumnPolicyForCTA);
         if (idCTAPolicy) {
@@ -2027,6 +2029,10 @@ export class TableComponent implements OnChanges, AfterViewInit {
           idColumn.name = row['name'] != undefined ? row['name'] : row['label'];
           this.commonService.callCta(idColumn);
         }
+      }
+      else if(cta !== undefined && cta['click'].type==0){
+        column.row=row
+this.commonService.callCta(column)
       }
 
       //! dangerous hardcode for checkbox

@@ -41,7 +41,7 @@ export class SocketService {
         window.location.hostname == 'localhost' ||
         window.location.hostname.includes('192.168.1.29')
       ) {
-        socketUrl = 'https://uatworkflow.eazyiot.in/';
+        socketUrl = 'https://admin.eazyiot.com/'; //! Change back to uatworkflow
       }
       this.socket = io(socketUrl, {
         transports: ['websocket'], // Only allow WebSocket transport
@@ -81,7 +81,8 @@ export class SocketService {
               tableData,
               true,
             );
-            // console.log('UPDATING TABLE DATA: ', col.key,valueReturn);
+            if(col.key == 'yV00000012')
+            // console.log('No time value found, just returning value', col.key,valueReturn);
             fValue[col.key as string] = valueReturn;
           });
           // console.log(' RECEIVED TABLE DATA:', message.data, tableData);

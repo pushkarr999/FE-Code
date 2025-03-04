@@ -72,6 +72,9 @@
   padding: 0 !important;
   box-shadow: none;
 }
+::ng-deep .mat-mdc-menu-panel{
+  max-width: 534px !important;
+}
 
 ::ng-deep .mat-elevation-z8,
 .mat-mdc-elevation-specific.mat-elevation-z8 {

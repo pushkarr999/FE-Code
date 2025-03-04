@@ -294,9 +294,13 @@ export class FormBuilderComponent implements OnInit, OnChanges {
             // value[key] = socketData[key];
             // value.controls.setValue(socketData[key]);
             const dataOnkey = socketData[key];
-            if (dataOnkey.value != undefined && dataOnkey.time != undefined) {
+            if (dataOnkey&& dataOnkey.value != undefined && dataOnkey.time != undefined) {
               value.controls[key].setValue(parseInfluxData(dataOnkey));
-            } else {
+            } else if(dataOnkey &&dataOnkey.value != undefined && dataOnkey.time == undefined){
+              value.controls[key].setValue(dataOnkey.value);
+            }else if(dataOnkey&&dataOnkey.value == undefined && dataOnkey.time != undefined){
+              value.controls[key].setValue(dataOnkey.time);
+            }else{
               value.controls[key].setValue(dataOnkey);
             }
             // value[key].setValue(socketData[key]);
@@ -1781,12 +1785,12 @@ export class FormBuilderComponent implements OnInit, OnChanges {
     });
 
     dialogRef.afterClosed().subscribe((result) => {
-      // //console.log(
-      //   'helo',
-      //   result,
-      //   'The RelatedModal dialog was closed breadcrumb:',
-      //   result.breadcrumb,
-      // );
+      console.log(
+        'helo',
+        result,
+        'The RelatedModal dialog was closed breadcrumb:',
+        result.breadcrumb,
+      );
       this.dialogFieldDropped = false;
       if (
         result?.buttonId &&
@@ -1832,7 +1836,8 @@ export class FormBuilderComponent implements OnInit, OnChanges {
             const relations = {
               source: result.object['relation.source'].key,
               projectionKey: 'name',
-              queryKey: '_id',
+              queryKey: '_id'
+
             };
             fields = {
               ...fields,
@@ -1847,6 +1852,7 @@ export class FormBuilderComponent implements OnInit, OnChanges {
               projectionKey: result.object.key,
               queryKey: '_id',
               localKey: result.breadcrumb[result.breadcrumb.length - 1].key,
+              rfType:result.object.fType
             };
             fields = {
               ...fields,
@@ -1855,7 +1861,6 @@ export class FormBuilderComponent implements OnInit, OnChanges {
             };
           }
         }
-
         // this.formFieldChanged(this.changedItems, fieldViews);
         this.createFields(fields, fieldViews);
       } else {

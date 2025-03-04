@@ -114,7 +114,7 @@
     <label  #labelContents
     class="label"
     *ngIf="
-      element && element.fValue.value &&
+      element && element.fValue && element.fValue.value &&
       ((element[1240] &&
         element[1240].visibility !== undefined &&
         element[1240].visibility != VISIBILITY_ENUM['LABEL']) ||

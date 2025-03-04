@@ -49,7 +49,7 @@ export class BackendService {
     headers = headers.append('token', accessToken);
     return this.http.post<{
       message: string;
-    }>(backendUrl + 'import', data, { headers });
+    }>(backendUrl + 'v2/import', data, { headers });
   }
 
   export(data: any): Observable<any> {
@@ -66,6 +66,20 @@ export class BackendService {
       observe: 'response',
     });
   }
+  publishAsset(data: any): Observable<any> {
+      // console.log('readv4', data);
+      // const accessToken = localStorage.getItem('accessToken') as string;
+      const accessToken = this.commonService.getToken().accessToken as string;
+  
+      let headers: HttpHeaders = new HttpHeaders();
+      headers = headers.append('Content-Type', 'application/json');
+      headers = headers.append('token', accessToken);
+      return this.http.post(backendUrl + 'export', data, {
+        headers,
+        responseType: 'blob',
+        observe: 'response',
+      });
+    }
 
   readv4(data: any): Observable<any> {
     // console.log('readv4', data);

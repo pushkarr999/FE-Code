@@ -2202,6 +2202,8 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
         fieldsViewsOld[field.key] = field.fValue;
     });
     const selectedElementKeys = Object.keys(this.selectedElement);
+    console.log('$fieldVIWEvalue ',structuredClone(fieldviews));
+
     selectedElementKeys.forEach((key) => {
       if (FIELDVIEW_PROPERTIES.includes(key)) {
         fieldviews[key] = (this.selectedElement as any)[key];
@@ -2214,13 +2216,16 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
         // fieldviews[key] = JSON.parse((this.selectedElement as any)[key]);
       }
     });
+    console.log('$fieldVIWEvalue ',structuredClone(fieldviews));
     fieldviews = unflattenObject(fieldviews);
 
     // fieldviews['1240'].theme = JSON.parse(fieldviews['1240'].theme || {});
     this.fieldsViewProperties.forEach((fieldview) => {
-      fieldviews[fieldview.key as string] = fieldview.fValue;
+        fieldviews[fieldview.key as string] = fieldview.fValue;
     });
     fieldviews = unflattenObject(fieldviews);
+    console.log('$fieldVIWEvalue ',structuredClone(fieldviews));
+
     // return;
     // this.previousFieldView= unflattenObject(previousFieldView)
     if (
@@ -2242,10 +2247,23 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
       // });
       this.commonService.setFieldViewValRep(oldValue, newValue);
     }
+    console.log('$fieldVIWEvalue ',structuredClone(fieldviews));
+
     if (
       fieldviews['1240'].valRepresentation === REV_VAL_REPRESENTATION['CHIP']
     ) {
       fieldviews['1240'].visibility = 2; //Only value
+    }
+    console.log('$fieldVIWEvalue ',structuredClone(fieldviews));
+    if(fieldviews['_id']){
+
+      delete fieldviews['_id']
+    }
+    if(![12,21].includes(this.selectedElement.fType as number) && fieldviews['allowedView']){ //if field is type modal or submodal
+delete fieldviews['allowedView']
+    }
+    if(this.selectedElement.fType!=103 && fieldviews['formType']){
+      delete fieldviews['formType']
     }
     const userCredentials = this.commonService.getUserCredentials();
     let data = {

@@ -24,6 +24,7 @@ import {
   REV_VALUETYPE_ENUM,
   VIEW_MAP_TYPE,
 } from 'src/app/utilities/constants/constants';
+import { isNotPresent, isPresent } from 'src/app/utilities/helpers';
 import FieldInterface from 'src/app/utilities/interfaces/field.interface';
 
 @Component({
@@ -1495,9 +1496,14 @@ export class MagicAccordionsComponent implements OnInit, OnChanges {
     this.allValReps = ALL_VALREPS_FOR_MAGIC_ACCORDION;
     if (this.element) {
       //setting valueoptions for visualisation types dropdown based on fType
+      let fType = this.element.fType
+      if (fType === 9) {
+        fType = this.element['relation.rfType']
+        if (isNotPresent(fType)) { fType = this.element.fType }
+      }
       let valueoptions = this.allValReps.filter(
         (item) =>
-          item.visibleTypes.includes(this.element.fType) &&
+          item.visibleTypes.includes(fType) &&
           item.visibleParentGrids.includes(
             REV_GRID_TYPES[this.gridElement?.parentGrid],
           ),

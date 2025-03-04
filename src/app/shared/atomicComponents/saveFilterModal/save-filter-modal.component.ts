@@ -1,5 +1,5 @@
-import { Component } from '@angular/core';
-import { MatDialogRef } from '@angular/material/dialog';
+import { Component, Inject } from '@angular/core';
+import { MAT_DIALOG_DATA, MatDialogRef } from '@angular/material/dialog';
 
 @Component({
   selector: 'app-save-filter-modal',
@@ -7,8 +7,8 @@ import { MatDialogRef } from '@angular/material/dialog';
   styleUrls: ['./save-filter-modal.component.scss'],
 })
 export class SaveFilterModalComponent {
-  constructor(public dialogRef: MatDialogRef<SaveFilterModalComponent>) {}
-
+  // constructor(public dialogRef: MatDialogRef<SaveFilterModalComponent>) {}
+  constructor(public dialogRef: MatDialogRef<SaveFilterModalComponent>, @Inject(MAT_DIALOG_DATA) public elementData: any,) {}
   element = {
     name: 'Save as',
     visibility: 2,

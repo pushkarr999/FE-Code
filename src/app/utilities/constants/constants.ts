@@ -565,7 +565,7 @@ export const FIELDVIEW_PROPERTIES = [
   '1240',
   'cta',
   'affected',
-  'placeHolder',
+  // 'placeHolder',
   'elementType',
   '_id',
   'allowedView',
@@ -1873,7 +1873,7 @@ export const ALL_VALREPS_FOR_MAGIC_ACCORDION: any[] = [
 
     canEdit: true,
     visibleTypes: [1, 2, 3],
-    visibleParentGrids: [1],
+    visibleParentGrids: [1,2],
   },
   {
     key: 6,

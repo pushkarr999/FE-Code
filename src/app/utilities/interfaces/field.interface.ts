@@ -13,6 +13,7 @@ export default interface FieldInterface {
   fieldviews_id?: string;
   recordType?: number;
   _id?: string;
+  row?:any
   field_id?: string;
   info?: string;
   isEditor?: boolean;

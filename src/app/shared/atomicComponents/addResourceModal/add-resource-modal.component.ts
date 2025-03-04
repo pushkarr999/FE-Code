@@ -163,6 +163,8 @@ export class AddRecourceModalComponent {
       this.displayedColumns.push('key');
     }
     if (this.data['useImport']) {
+      this.displayedColumns.push('version');
+      this.displayedColumns.push('oemname');
       this.displayedColumns.push('installStatus');
     }
     if (this.data['type'] == 'addRelation') {
@@ -238,6 +240,7 @@ export class AddRecourceModalComponent {
           childOf: 1,
           sort: '',
           uniqueCode: 1,
+          version:1,oemname:1,
           limit: `listTable limit ${this.itemsPerpage}`,
           skip: `listTable skip ${
             (this.activepage > 0 ? this.activepage - 1 : this.activepage) *
@@ -466,7 +469,7 @@ export class AddRecourceModalComponent {
     }
   }
 
-  importResourceType(uniqueCode: string, addBtn: any) {
+  importResourceType(uniqueCode: string, addBtn: any,version:any) {
     const userCredentials = this.commonService.getUserCredentials();
     const importApiPayload = {
       orgs_id: userCredentials.orgId,
@@ -477,6 +480,7 @@ export class AddRecourceModalComponent {
           ? 'workflows'
           : this.typeCollection,
       unique_id: uniqueCode,
+      version:version
     };
     this.isApiCalled = true;
     this.backendService.importResourceType(importApiPayload).subscribe(
@@ -575,7 +579,7 @@ export class AddRecourceModalComponent {
   addBtnClicked(addBtn: any) {
     console.log('addBtnClicked', addBtn);
     if (this.singleSelectedElement?.installStatus == 0) {
-      this.importResourceType(this.singleSelectedElement.uniqueCode, addBtn);
+      this.importResourceType(this.singleSelectedElement.uniqueCode, addBtn,this.singleSelectedElement?.version);
 
       return;
     }
