@@ -480,6 +480,9 @@ export const addDataToFvalue = (
   return fValue;
 };
 
+export function getObjectKeys(input: Record<string, any>): string[] {
+  return Object.keys(input);
+}
 export const addAffectee = (
   commonService: CommonService,
   componentPolicy: any = null,
@@ -1453,6 +1456,7 @@ export const getKeysFromObject = (
     }
   }
 };
+
 
 export const getFieldViewsOfCanvas = (
   viewMap: any,

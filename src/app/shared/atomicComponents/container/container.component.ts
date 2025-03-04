@@ -3,6 +3,7 @@ import {
   flattenObj,
   getBifurcatedDataFromField,
   getKeysFromViewMap,
+  getObjectKeys,
   insertFieldViewsIntoScreenSize,
   insertIntoViewMap,
   isNotPresent,
@@ -1059,7 +1060,7 @@ export class ContainerComponent {
                     {
                       height: '75vh',
                       width: '60vw',
-                      data: data,
+                      data: {...data, presentIds:getObjectKeys(this.child)},
                     },
                   );
                 } else {

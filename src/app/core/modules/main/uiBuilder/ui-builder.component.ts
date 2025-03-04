@@ -9,6 +9,7 @@ import {
   showAPIStatus,
   returnAPIStatus,
   findObjectWithValRepresentation,
+  getObjectKeys,
 } from './../../../../utilities/helpers';
 import {
   Component,
@@ -1544,7 +1545,7 @@ export class UiBuilderComponent {
         const openDialog = this.dialog.open(AddRecourceModalComponent, {
           height: '75vh',
           width: '60vw',
-          data: data,
+          data: {...data, presentIds:getObjectKeys(this.gridsterPolicy)}
         });
       }
     }

@@ -1336,6 +1336,7 @@ export class ListViewComponent implements OnInit {
   addResourceModal(element: any) {
     if (!this.isMagicModeEnabled) {
       element['collection'] = this.collection;
+
       const openDialog = this.dialog.open(AddRecourceModalComponent, {
         height: '75vh',
         width: '60vw',

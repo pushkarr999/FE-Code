@@ -4,6 +4,7 @@ import {
   flattenObject2,
   getBifurcatedDataFromField,
   getCSSRuleValue,
+  getObjectKeys,
   parseTypeSelectionAndM2MField,
   removeFromViewMap,
   returnAPIStatus,
@@ -1439,10 +1440,11 @@ export class TableComponent implements OnChanges, AfterViewInit {
                   cols: 5,
                   rows: 1,
                 };
+                console.log("Calling addresourcemodal from list",this.columns)
                 const openDialog = this.dialog.open(AddRecourceModalComponent, {
                   height: '75vh',
                   width: '60vw',
-                  data: data,
+                  data: {...data, presentIds:getObjectKeys(this.columns)},
                 });
               }
             }
