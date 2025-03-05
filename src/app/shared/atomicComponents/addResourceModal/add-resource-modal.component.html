@@ -64,7 +64,6 @@
                     : 'pointer',
               }"
               [(ngModel)]="element.check"
-              (click)="onChecked(element)"
             />
           </td>
         </ng-container>
@@ -146,6 +145,18 @@
           mat-row
           *matRowDef="let row; columns: displayedColumns"
           class="custom-data-row"
+          (click)="!isRelationalModal &&
+          singleSelected &&
+          singleSelectedID != row._id
+            ? true
+            : false ? '': onChecked(row)"
+          [ngClass]="{ 'highlight-row': hoveredRow === row && !row.check, 'selected-row': row.check, 'disabled-row' : !isRelationalModal &&
+          singleSelected &&
+          singleSelectedID != row._id
+            ? true
+            : false}"
+          (mouseenter)="hoveredRow = row"
+          (mouseleave)="hoveredRow = null"
         ></tr>
       </table>
 

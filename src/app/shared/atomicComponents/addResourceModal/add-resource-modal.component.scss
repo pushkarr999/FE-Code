@@ -123,7 +123,24 @@
 /* Customize the data rows */
 .custom-data-row {
   height: 32px; /* Set the height of data rows */
+  cursor: pointer;
+
+  .disabled-row {
+    cursor: not-allowed;
+  }
 }
+
+
+
+.custom-data-row:hover,
+.highlight-row {
+  background-color: var(--table-row-hover) !important;
+}
+
+.selected-row {
+  background-color: var(--table-row-active) !important;
+}
+
 
 .custom-data-row .mat-cell {
   text-align: left; /* Align cell text to the left */

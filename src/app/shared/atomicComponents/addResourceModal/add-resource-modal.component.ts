@@ -36,7 +36,7 @@ export class AddRecourceModalComponent {
   activepage: number = 1;
   searchText: string = '';
   itemsPerpage: number = 20;
-
+  hoveredRow:any;
   isLoading: boolean = true;
   isApiCalled: boolean = false;
   singleSelected: boolean = false;
@@ -561,8 +561,8 @@ export class AddRecourceModalComponent {
   }
 
   onChecked(element: any) {
-    //different expected behaviours for relational modal and others
-    if (!this.isRelationalModal) {
+    //different expected behaviours for relational modal, existing modal and others
+    if (!this.isRelationalModal && !this.isAddExistingModal) {
       if (element['check']) {
         this.singleSelected = false;
         this.singleSelectedID = '';

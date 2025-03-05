@@ -768,6 +768,7 @@ export class FormBuilderComponent implements OnInit, OnChanges {
                               },
                             });
                           }
+                          this.dialogFieldDropped=false
                           this.grid.removeWidget(widget, false, true);
 
                           //removed update of containers
@@ -1065,6 +1066,9 @@ export class FormBuilderComponent implements OnInit, OnChanges {
         //     Object.keys(changedItems).length;
         // }
         this.changedItems = changedItems;
+        console.log('formfield has changed ',  !this.formFieldChangeDueToIncorrectDrop ,
+          !this.dialogFieldDropped ,
+          Object.keys(changedItems).length > 0)
         if (
           !this.formFieldChangeDueToIncorrectDrop &&
           !this.dialogFieldDropped &&
@@ -1087,7 +1091,7 @@ export class FormBuilderComponent implements OnInit, OnChanges {
           newWidget: GridStackNode,
         ) => {
           //delete dropped widget
-          console.log('Dropped a widget');
+          console.log('Dropped a widget',newWidget);
 
           let elementN: any = document.getElementById(
             this.element.key + (this.element._id || ''),
@@ -1212,7 +1216,7 @@ export class FormBuilderComponent implements OnInit, OnChanges {
               cols: newWidget.w,
               rows: newWidget.h,
             };
-
+            console.log("Data formed using constants",data) //Add rows from data[1]['1240'].layout.rows and properly set all the rows in constants NEW_FIELDS_DATA according to valrep (SHUBHAM)
             if (data.length > 0 || item.key != undefined) {
               this.formFieldChangeDueToDrop = true;
 
