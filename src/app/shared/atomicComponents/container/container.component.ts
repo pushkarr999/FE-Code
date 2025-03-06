@@ -1404,6 +1404,7 @@ export class ContainerComponent {
     type?: number,
     componentType?: string,
   ): void {
+   
     let height = '248px';
     //extra height for forms
     if (id == '0' && componentType == 'components') {
@@ -1434,6 +1435,7 @@ export class ContainerComponent {
   addTable(inputId: string, dropId: string, droppedWidget: any) {
     //call modal for getting key and name and continue rest of the flow in afterclosed of modal
     //making a dummy item for passing to modal
+    console.log("Opennewfielddialog called")
     let item = {
       action: 'create',
       data: [{}], // array with one empty object
@@ -1444,7 +1446,7 @@ export class ContainerComponent {
         (inputId == '5' && dropId! == 'compenents') ||
         (inputId == '16' && dropId! == 'compenents')
           ? '323px'
-          : '248px', //greater height for valuetype and form header(form header configs not implemented yet)
+          : (inputId=='8' && dropId!=='components')?'400px':'350px', //greater height for valuetype and form header(form header configs not implemented yet)
       width: '320px',
       data: {
         id:
@@ -1455,6 +1457,7 @@ export class ContainerComponent {
             ? inputId
             : null,
         item: item,
+        componentType:inputId=='6'||inputId=='8'?'o2mm2m':null
       },
     });
 
@@ -1573,8 +1576,9 @@ export class ContainerComponent {
                 collection: 'fields',
               };
 
-              this.commonService.setMagicModeLoaderListener(true);
-              this.createFieldsForTable(apiData, dropId, droppedWidget);
+              // this.commonService.setMagicModeLoaderListener(true);//!Commented for deriving logic for table softcode
+              console.log("Before calling create api for table", "apiData: ",apiData, "DropId: ",dropId, "Dropped Widget: ",droppedWidget,"result", result)
+              // this.createFieldsForTable(apiData, dropId, droppedWidget);//!Commented for deriving logic for table softcode
             }
           });
         } else if (dropId == 'components' && inputId == '5') {

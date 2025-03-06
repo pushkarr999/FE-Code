@@ -115,6 +115,62 @@ export class NewFieldModalComponent implements OnInit, AfterViewInit {
     isMultiSelect: true,
     placeHolder: 'Choose form header',
   };
+  o2mHeader: FieldInterface = {
+    name: 'Header Content',
+    edit: { isEditable: true },
+    fValue: [0],
+    valueOptions: [
+      {
+        key: 0,
+        label: 'Remove',
+      },
+      {
+        key: 1,
+        label: 'Export',
+      }
+    ],
+    isMultiSelect: true,
+    placeHolder: 'Choose form header',
+  };
+  m2mTypeHeader: FieldInterface = {
+    name: 'Choose a table type',
+    edit: { isEditable: true },
+    fValue: '',
+    valueOptions: [
+      {
+        key: 0,
+        label: 'Data Table',
+      },
+      {
+        key: 1,
+        label: 'Normal M2M',
+      },
+      
+    ],
+    isMultiSelect: false,
+    placeHolder: 'Choose Table Type',
+  };
+  m2mHeader: FieldInterface = {
+    name: 'Header Content',
+    edit: { isEditable: this.m2mTypeHeader.fValue!=''?this.m2mTypeHeader.fValue==1? true:false:false}, //!NOT WORKING, NEED TO FIND SOLUTION
+    fValue: [0],
+    valueOptions: [
+      {
+        key: 0,
+        label: 'Label',
+      },
+      {
+        key: 1,
+        label: 'Save Button',
+      },
+      {
+        key: 2,
+        label: 'Fetch Button',
+      },
+    ],
+    isMultiSelect: true,
+    placeHolder: 'Choose form header',
+  };
   formFetchSource: FieldInterface = {
     name: 'Source For Fetch',
     edit: { isEditable: false },
@@ -163,6 +219,7 @@ export class NewFieldModalComponent implements OnInit, AfterViewInit {
       label: 'String',
     },
   ];
+  
   multiSelectValueOptions: any = [
     {
       key: '4',
@@ -288,10 +345,11 @@ export class NewFieldModalComponent implements OnInit, AfterViewInit {
 
     if (
       this.labelField?.fValue?.length > 0 &&
-      this.keyField?.fValue?.length > 0
+      this.keyField?.fValue?.length > 0 
     ) {
       this.data.item.data[0]['name'] = this.labelField.fValue;
       this.data.item.data[0]['key'] = this.keyField.fValue.replace(/\s/g, '');
+      // this.data.item.data[0]['headerContent']=this.o2mHeader.fValue?this.o2mHeader.fValue:this.AoOHeader.fValue
 
       console.log('$data ', this.data);
       if (
@@ -349,6 +407,10 @@ export class NewFieldModalComponent implements OnInit, AfterViewInit {
             }
           }
         }
+      }
+      if((this.buttonId=='6'&&(this.o2mHeader.fValue!=null)||(this.buttonId=='8')))
+      if(this.buttonId=='6'||this.buttonId=='8'){
+
       }
       this.dialogRef.close(this.data);
     } else {
