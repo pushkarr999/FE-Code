@@ -9,6 +9,7 @@ import {
   showAPIStatus,
   returnAPIStatus,
   findObjectWithValRepresentation,
+  getObjectKeys,
 } from './../../../../utilities/helpers';
 import {
   Component,
@@ -1530,7 +1531,7 @@ export class UiBuilderComponent {
           action: 'create',
         };
       } else {
-        data = NEW_FIELDS_DATA[inputId][0];
+        data = structuredClone(NEW_FIELDS_DATA[inputId][0]);
         data['collection'] = this.collection;
         data['isFieldList'] = true;
         data['layout'] = {
@@ -1544,7 +1545,7 @@ export class UiBuilderComponent {
         const openDialog = this.dialog.open(AddRecourceModalComponent, {
           height: '75vh',
           width: '60vw',
-          data: data,
+          data: { ...data, presentIds: getObjectKeys(this.gridsterPolicy) },
         });
       }
     }

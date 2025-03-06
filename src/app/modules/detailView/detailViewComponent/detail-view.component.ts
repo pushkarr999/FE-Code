@@ -62,6 +62,7 @@ import ViewMapInterface, {
 } from 'src/app/utilities/interfaces/viewMap.interface';
 import { ChangePasswordModalComponent } from 'src/app/shared/atomicComponents/change-password-modal/change-password-modal.component';
 import BreadcrumbInterface from 'src/app/utilities/interfaces/breadcrumb.interface';
+import { SaveFilterModalComponent } from 'src/app/shared/atomicComponents/saveFilterModal/save-filter-modal.component';
 
 @Component({
   selector: 'app-detail-view',
@@ -224,6 +225,8 @@ export class DetailViewComponent implements OnInit, OnDestroy {
   numberOfGridsForLoaderInit: number = 0;
   @ViewChild('bodyContainer') bodyContainer!: ElementRef;
   foundValueTypeField: any;
+  commonReadSource!: number;
+  typeReadSource!: number;
   sendMsg() {
     this.socketService.sendMessage(
       this.resourceId,
@@ -1532,6 +1535,12 @@ export class DetailViewComponent implements OnInit, OnDestroy {
           case 'globalFetch':
             this.globalFetch(element);
             break;
+          case 'publishAsset':
+            this.publishAsset(element);
+            break;
+          case 'updatesset':
+            this.updateAsset(element);
+            break;
           case 'changePassword':
             this.changePassword(element);
             break;
@@ -1726,6 +1735,184 @@ export class DetailViewComponent implements OnInit, OnDestroy {
     };
     reader.readAsText(blobError);
   }
+  updateAsset(field: FieldInterface) {
+    const formValue = this.commonService.getGlobalFormValue();
+    const differingValue = getNewValuesForDifferingKeys(
+      formValue.oldValue,
+      formValue.newValue,
+    );
+    const differingValueKeys = Object.keys(differingValue);
+    const value = mergeOldandNewValue(formValue.oldValue, formValue.newValue);
+
+    const userCredentials = this.commonService.getUserCredentials();
+
+    let publishData: any = {
+      orgs_id: userCredentials.orgId,
+      // departments_id: '00000001',
+      users_id: userCredentials.userId,
+      roles_id: userCredentials.roleId,
+      unique_id: value.uniqueCode,
+      source: this.collection,
+      version: value.version,
+    };
+
+    this.backendService.importResourceType(publishData).subscribe(
+      (result: any) => {
+        console.log('$Asset successfully Updated ', result);
+        this.snackBar.openFromComponent(ToasterComponent, {
+          duration: 5000,
+          horizontalPosition: 'start',
+          verticalPosition: 'bottom',
+          data: {
+            isSuccess: true,
+            title: `Asset Updated Successfully`,
+            // message: 'Org created successfully',
+          },
+        });
+        // const qParams = this.activatedRoute.snapshot.queryParams;
+        // let developerMode = this.commonService.getDeveloperMode();
+
+        // this.route.navigate(['/list'], {
+        //   queryParams: {
+        //     collection: qParams['collection'],
+        //     collectionId: qParams['collectionId'],
+        //     tabId: qParams['tabId'],
+        //     developer: developerMode,
+        //     // key: qParams['key'],
+        //   },
+        // });
+      },
+      (err) => {
+        console.log('$Asset update error', err);
+        this.snackBar.openFromComponent(
+          ToasterComponent,
+          showAPIStatus([], err.error?.message || 'An Error occurred '),
+        );
+      },
+    );
+  }
+  publishAsset(field: FieldInterface) {
+    const formValue = this.commonService.getGlobalFormValue();
+    const differingValue = getNewValuesForDifferingKeys(
+      formValue.oldValue,
+      formValue.newValue,
+    );
+    const differingValueKeys = Object.keys(differingValue);
+    const value = mergeOldandNewValue(formValue.oldValue, formValue.newValue);
+
+    console.log('publishing asset ', differingValue, value, formValue);
+    if (differingValueKeys.length > 0) {
+      const unsavedDialog = this.dialog.open(SaveFilterModalComponent, {
+        height: '10rem',
+        width: '27rem',
+        data: {
+          header: 'Data is not saved',
+          bodyText:
+            'You are trying to publish asset without saving the changes, Kindly save before publishing',
+          footerBtn: {
+            name: 'Publish Anyway',
+            key: 'saveCurrentFilter',
+            disabled: false,
+            theme: {
+              'font-family': 'poppins',
+              '--btn-hover-color': '#F8F9FA',
+              '--btn-click-color': '#E9ECEF',
+              border: '1px solid #326EE9 !important',
+            },
+            // fIcon: 'publish',
+            valRepresentation: 2,
+          },
+        },
+      });
+      // return
+      unsavedDialog.afterClosed().subscribe((result) => {
+        if (isNotPresent(result)) {
+          return;
+        } else {
+          this.callExportApi(value);
+        }
+      });
+    } else {
+      const publishDialog = this.dialog.open(SaveFilterModalComponent, {
+        height: '10rem',
+        width: '27rem',
+        data: {
+          header: 'Publish Record',
+          bodyText:
+            'Are you sure you want to publish this asset? Once published, it will be accessible to users.',
+          footerBtn: {
+            name: 'Publish',
+            key: 'saveCurrentFilter',
+            disabled: false,
+            theme: {
+              'font-family': 'poppins',
+              '--btn-hover-color': '#F8F9FA',
+              '--btn-click-color': '#E9ECEF',
+              '--button-disabled-color': 'yellow  ',
+            },
+            fIcon: 'publish',
+            valRepresentation: 2,
+          },
+        },
+      });
+      publishDialog.afterClosed().subscribe((result) => {
+        if (isNotPresent(result)) {
+          return;
+        } else {
+          this.callExportApi(value);
+        }
+      });
+    }
+  }
+  callExportApi(value: any) {
+    console.log('$CALLEXPORT API ', value);
+    const userCredentials = this.commonService.getUserCredentials();
+
+    let publishData: any = {
+      orgs_id: userCredentials.orgId,
+      // departments_id: '00000001',
+      users_id: userCredentials.userId,
+      roles_id: userCredentials.roleId,
+      unique_id: value.uniqueCode,
+      source: this.collection,
+      version: value.version,
+    };
+
+    this.backendService.publishAsset(publishData).subscribe(
+      (result: any) => {
+        console.log('$Asset successfully published ', result);
+        this.snackBar.openFromComponent(ToasterComponent, {
+          duration: 5000,
+          horizontalPosition: 'start',
+          verticalPosition: 'bottom',
+          data: {
+            isSuccess: true,
+            title: `Asset Published Successfully`,
+            // message: 'Org created successfully',
+          },
+        });
+        const qParams = this.activatedRoute.snapshot.queryParams;
+        let developerMode = this.commonService.getDeveloperMode();
+
+        this.route.navigate(['/list'], {
+          queryParams: {
+            collection: qParams['collection'],
+            collectionId: qParams['collectionId'],
+            tabId: qParams['tabId'],
+            developer: developerMode,
+            // key: qParams['key'],
+          },
+        });
+      },
+      (err) => {
+        console.log('$Asset published error', err);
+        this.snackBar.openFromComponent(
+          ToasterComponent,
+          showAPIStatus([], err.error?.message || 'An Error occurred '),
+        );
+      },
+    );
+  }
   navigateToDeviceDetailPage(field: FieldInterface) {
     let developerMode = this.commonService.getDeveloperMode();
     // detail?collection=devices&magic=true&tabId=00013212&collectionId=00013212&developer=false
@@ -1854,6 +2041,7 @@ export class DetailViewComponent implements OnInit, OnDestroy {
         this.viewMapType = data.vType;
         this.entireTypeViewMap = structuredClone(data);
         this.commonService.setResourceType(data.vType);
+        this.typeReadSource = data.readSource;
         this.viewMapTypes[1] = { _id: data.vType };
       } else if (
         data.vType == '00000000' &&
@@ -1866,6 +2054,7 @@ export class DetailViewComponent implements OnInit, OnDestroy {
         this.viewMapTypes[0] = { _id: '00000000' };
         genericData = data;
         fetchGenericViewMap = true;
+        this.commonReadSource = data.readSource;
         this.entireCommonViewMap = structuredClone(data);
       } else if (data.viewType == 4) {
         this.widgetViewMaps.push(structuredClone(data));
@@ -2094,13 +2283,14 @@ export class DetailViewComponent implements OnInit, OnDestroy {
           query: `_id eq 'readResource' `,
         };
       }
+      // const getSource = 
       const data = {
         orgs_id: userCredentials.orgId,
         users_id: userCredentials.userId,
         roles_id: userCredentials.roleId,
         fields: newFieldFormat,
         fieldViews: fieldviews_id.filter((fv_id) => fv_id != null),
-        conditionSource: `getSource eq ${readSource}`,
+        conditionSource: `getSource eq ${isGeneric && this.commonReadSource != undefined ? this.commonReadSource : this.typeReadSource != undefined ? this.typeReadSource : readSource}`,
         collection: this.collection,
       };
       //this loader should only come in user mode
@@ -2926,6 +3116,7 @@ export class DetailViewComponent implements OnInit, OnDestroy {
                     ToasterComponent,
                     showAPIStatus(result.data, result.message),
                   );
+
                   this.route.navigate(['/list'], {
                     queryParams: {
                       collection: qParams['collection'],

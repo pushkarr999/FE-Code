@@ -144,7 +144,7 @@
             ? 'text'
             : 'not-allowed',
       }"
-      [disabled]="(magicModeEnabled && !inMagicModal) || isEditable()"
+      [readonly]="(magicModeEnabled && !inMagicModal) || isEditable()"
       [placeholder]="
         element &&
         ((element[1240] &&

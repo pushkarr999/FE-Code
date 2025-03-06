@@ -1,4 +1,4 @@
-import { NgModule } from '@angular/core';
+import { ErrorHandler, NgModule } from '@angular/core';
 import { BrowserModule } from '@angular/platform-browser';
 import { AppRoutingModule } from './app-routing.module';
 import { AppComponent } from './app.component';
@@ -10,6 +10,7 @@ import { AuthGuard } from './core/modules/auth/auth-guard';
 import { GridstackModule } from 'gridstack/dist/angular';
 import { AuthInterceptorService } from './core/modules/auth/auth-interceptor';
 import { MatMenuModule } from '@angular/material/menu';
+import { ChunkNotFound } from './core/commonServices/chunkNotFound.service';
 
 @NgModule({
   declarations: [AppComponent],
@@ -29,6 +30,10 @@ import { MatMenuModule } from '@angular/material/menu';
       provide: HTTP_INTERCEPTORS,
       useClass: AuthInterceptorService,
       multi: true,
+    },
+    {
+      provide: ErrorHandler,
+      useClass: ChunkNotFound,
     },
   ],
   bootstrap: [AppComponent],

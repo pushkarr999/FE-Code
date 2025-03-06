@@ -23,6 +23,57 @@
 
     <div class="formIcons">
       <mat-icon
+        [ngStyle]="{
+          cursor:
+            (magicModeEnabled ||
+              resourceId == 'addRecord' ||
+              resourceId == 'addResource' ||
+              (element.readSource === FORM_READ_SOURCE['HARDWARE'] &&
+                isHardwareFormDisable)) &&
+            !inMagicModal
+              ? 'not-allowed'
+              : 'pointer',
+          stroke:
+            (magicModeEnabled ||
+              resourceId == 'addRecord' ||
+              resourceId == 'addResource' ||
+              (element.readSource === FORM_READ_SOURCE['HARDWARE'] &&
+                isHardwareFormDisable)) &&
+            !inMagicModal
+              ? '#DEE2E6'
+              : '#6C757D',
+          fill:
+            element.readSource === FORM_READ_SOURCE['HARDWARE']
+              ? (magicModeEnabled ||
+                  resourceId == 'addRecord' ||
+                  resourceId == 'addResource' ||
+                  isHardwareFormDisable) &&
+                !inMagicModal
+                ? '#DEE2E6'
+                : '#6C757D'
+              : '',
+        }"
+        [svgIcon]="
+          element.readSource === FORM_READ_SOURCE['HARDWARE']
+            ? 'hw_fetch_updated'
+            : 'refresh'
+        "
+        [customStyle]="formTheme"
+        (click)="onRefresh()"
+        *ngIf="
+          !isBodyLoading &&
+          (formType == undefined ||
+            (formType != undefined && formType.includes(2)))
+        "
+        class="buttonState"
+        [customToolTip]="'Fetch'"
+      ></mat-icon>
+      <mat-icon
+        [svgIcon]="'smallLoader'"
+        class="saveLoader"
+        *ngIf="isBodyLoading"
+      ></mat-icon>
+      <mat-icon
         *ngIf="
           !isLoading &&
           (formType == undefined ||
@@ -32,53 +83,46 @@
           cursor:
             (magicModeEnabled ||
               resourceId == 'addRecord' ||
-              resourceId == 'addResource') &&
+              resourceId == 'addResource' ||
+              (element.readSource === FORM_READ_SOURCE['HARDWARE'] &&
+                isHardwareFormDisable)) &&
             !inMagicModal
               ? 'not-allowed'
               : 'pointer',
           stroke:
             (magicModeEnabled ||
               resourceId == 'addRecord' ||
-              resourceId == 'addResource') &&
+              resourceId == 'addResource' ||
+              (element.readSource === FORM_READ_SOURCE['HARDWARE'] &&
+                isHardwareFormDisable)) &&
             !inMagicModal
               ? '#DEE2E6'
               : '#6C757D',
+          fill:
+            element.readSource === FORM_READ_SOURCE['HARDWARE']
+              ? (magicModeEnabled ||
+                  resourceId == 'addRecord' ||
+                  resourceId == 'addResource' ||
+                  isHardwareFormDisable) &&
+                !inMagicModal
+                ? '#DEE2E6'
+                : '#6C757D'
+              : '',
         }"
-        [svgIcon]="'save'"
+        [svgIcon]="
+          element.readSource === FORM_READ_SOURCE['HARDWARE']
+            ? 'hw_save_updated'
+            : 'save'
+        "
         [customStyle]="formTheme"
         (click)="onSubmit(formSubmit)"
         class="buttonState"
+        [customToolTip]="'Save'"
       ></mat-icon>
       <mat-icon
         [svgIcon]="'smallLoader'"
         class="saveLoader"
         *ngIf="isLoading"
-      ></mat-icon>
-      <mat-icon
-        [ngStyle]="{
-          cursor:
-            (magicModeEnabled ||
-              resourceId == 'addRecord' ||
-              resourceId == 'addResource') &&
-            !inMagicModal
-              ? 'not-allowed'
-              : 'pointer',
-          stroke:
-            (magicModeEnabled ||
-              resourceId == 'addRecord' ||
-              resourceId == 'addResource') &&
-            !inMagicModal
-              ? '#DEE2E6'
-              : '#6C757D',
-        }"
-        [svgIcon]="'refresh'"
-        [customStyle]="formTheme"
-        (click)="onRefresh()"
-        *ngIf="
-          formType == undefined ||
-          (formType != undefined && formType.includes(2))
-        "
-        class="buttonState"
       ></mat-icon>
     </div>
   </div>
@@ -650,6 +694,7 @@
               [element]="item"
               [formControlName]="item.key"
               [selectedElement]="item"
+              [viewMapId]="viewMapId"
               [inMagicModal]="inMagicModal"
               (dataEmitted)="onDataEmitted($event)"
             ></app-label-button>
@@ -658,10 +703,10 @@
       </div>
     </ng-container>
   </div>
-  <div *ngIf="isBodyLoading" class="overlay">
-    <!-- <div class="overlayDetailLoader"></div> -->
-    <!-- <mat-icon class="overlayDetailLoader" [svgIcon]="'buttonLoader'"></mat-icon> -->
+  <!-- <div *ngIf="isBodyLoading" class="overlay"> -->
+  <!-- <div class="overlayDetailLoader"></div> -->
+  <!-- <mat-icon class="overlayDetailLoader" [svgIcon]="'buttonLoader'"></mat-icon> -->
 
-    <mat-icon [svgIcon]="'smallLoader'" class="fetchLoader"></mat-icon>
-  </div>
+  <!-- <mat-icon [svgIcon]="'smallLoader'" class="fetchLoader"></mat-icon>
+  </div> -->
 </form>

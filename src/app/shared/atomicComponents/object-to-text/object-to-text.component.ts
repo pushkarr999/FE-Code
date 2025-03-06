@@ -11,7 +11,8 @@ export class ObjectToTextComponent {
   @Input() element!: FieldInterface;
   @Input() magicModeEnabled!: boolean;
   @Input() inMagicModal!: boolean;
-VISIBILITY_ENUM=VISIBILITY_ENUM;
-visibility: any;
-tooltipText: any;
+  VISIBILITY_ENUM = VISIBILITY_ENUM;
+  visibility: any;
+  tooltipText: any;
+  headerTooltipText: any;
 }

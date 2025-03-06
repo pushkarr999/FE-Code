@@ -120,15 +120,17 @@ export const VALREP_FOR_TYPE: any = {
   2: 11,
   3: 11,
 
-  9: 20,
+  9: 20, //this should be as per the field rFtype
   // 10: 'self field',
   11: 11,
   4: 20,
-  6: 20,
+  6: 49,
   7: 20,
   8: 39,
   5: 18,
   16: 39,
+  17: 16,
+  18: 17,
 };
 
 export const REV_VAL_REPRESENTATION = {
@@ -565,7 +567,7 @@ export const FIELDVIEW_PROPERTIES = [
   '1240',
   'cta',
   'affected',
-  'placeHolder',
+  // 'placeHolder',
   'elementType',
   '_id',
   'allowedView',
@@ -1782,6 +1784,7 @@ export const rowsBasedOnValRepresentation: any = {
   48: { useValOptions: false, rows: 2 },
   49: { useValOptions: false, rows: 2 },
   50: { useValOptions: false, rows: 20, useChilds: false, ignoreElement: true },
+  60: { useValOptions: false, rows: 1 },
 };
 
 export const FAILURE = -1;
@@ -1873,7 +1876,7 @@ export const ALL_VALREPS_FOR_MAGIC_ACCORDION: any[] = [
 
     canEdit: true,
     visibleTypes: [1, 2, 3],
-    visibleParentGrids: [1],
+    visibleParentGrids: [1, 2],
   },
   {
     key: 6,
@@ -2147,4 +2150,9 @@ export const DEFAULT_VALREPS_FOR_TABLE: any = {
     edit: 17,
     read: 0,
   },
+};
+
+export const FORM_READ_SOURCE = {
+  SOFTWARE: 0,
+  HARDWARE: 1,
 };

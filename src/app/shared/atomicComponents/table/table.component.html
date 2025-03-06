@@ -83,13 +83,11 @@
       <ng-container
         *ngFor="let column of columns | keyvalue: compareFn; let i = index"
       >
-      <!-- column.value.key !== 'check' && -->
+        <!-- column.value.key !== 'check' && -->
         <div
           class="grid-stack-item tableColumns"
           [ngClass]="
-            magicModeEnabled &&
-            !itemSelected &&
-            !isInsideTableCard
+            magicModeEnabled && !itemSelected && !isInsideTableCard
               ? 'hoverClass'
               : ''
           "

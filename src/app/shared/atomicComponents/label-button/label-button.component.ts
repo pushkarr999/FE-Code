@@ -20,6 +20,7 @@ import { VISIBILITY_ENUM } from 'src/app/utilities/constants/constants';
 })
 export class LabelButtonComponent implements ControlValueAccessor {
   @Input() element!: FieldInterface;
+  @Input() viewMapId!: any;
   @Input() selectedElement!: FieldInterface;
   @Output() dataEmitted: EventEmitter<any> = new EventEmitter<any>();
   newDataSubscription!: Subscription;
@@ -87,6 +88,7 @@ export class LabelButtonComponent implements ControlValueAccessor {
         action,
         valOptions,
         placeHolder,
+        viewmapId: this.viewMapId,
         apiData: {
           _id: this.selectedElement._id,
           fieldKey: this.selectedElement.key,

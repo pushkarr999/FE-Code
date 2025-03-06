@@ -648,27 +648,27 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
         {
           key: 15,
           label: '15',
-          canEdit: false,
+          // canEdit: false,
         },
         {
           key: 25,
           label: '25',
-          canEdit: false,
+          // canEdit: false,
         },
         {
           key: 50,
           label: '50',
-          canEdit: false,
+          // canEdit: false,
         },
         {
           key: 75,
           label: '75',
-          canEdit: false,
+          // canEdit: false,
         },
         {
           key: 100,
           label: '100',
-          canEdit: false,
+          // canEdit: false,
         },
       ],
       isVisible: this.isListPage,
@@ -2246,6 +2246,20 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
       fieldviews['1240'].valRepresentation === REV_VAL_REPRESENTATION['CHIP']
     ) {
       fieldviews['1240'].visibility = 2; //Only value
+    }
+    console.log('$fieldVIWEvalue ', structuredClone(fieldviews));
+    if (fieldviews['_id']) {
+      delete fieldviews['_id'];
+    }
+    if (
+      ![12, 21].includes(this.selectedElement.fType as number) &&
+      fieldviews['allowedView']
+    ) {
+      //if field is type modal or submodal
+      delete fieldviews['allowedView'];
+    }
+    if (this.selectedElement.fType != 103 && fieldviews['formType']) {
+      delete fieldviews['formType'];
     }
     const userCredentials = this.commonService.getUserCredentials();
     let data = {

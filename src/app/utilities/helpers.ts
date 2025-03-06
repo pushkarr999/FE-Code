@@ -30,6 +30,10 @@ export const isNotPresent = (data: any) => {
   return data === null || data === undefined;
 };
 
+export const isPresent = (data: any) => {
+  return !(data === null || data === undefined);
+};
+
 export const modifyBreadcrumb = (breadcrumb: BreadcrumbInterface[]) => {
   const arr1 = [
     breadcrumb[0],
@@ -480,6 +484,9 @@ export const addDataToFvalue = (
   return fValue;
 };
 
+export function getObjectKeys(input: Record<string, any>): string[] {
+  return Object.keys(input);
+}
 export const addAffectee = (
   commonService: CommonService,
   componentPolicy: any = null,
@@ -1588,7 +1595,7 @@ export const insertIntoViewMap = (
   viewMap: { [key: string]: viewMapHelperInterface } | undefined,
   gridKey: string | number,
   obj: any,
-  id: string,
+  id: any,
 ) => {
   if (viewMap !== undefined) {
     let keys = Object.keys(viewMap);
@@ -1596,11 +1603,24 @@ export const insertIntoViewMap = (
       if (viewMap[key].key == gridKey) {
         if (viewMap[key].childs !== undefined) {
           let childs: any = viewMap[key].childs;
-          childs[id] = obj;
+
+          if (Array.isArray(id)) {
+            for (let field_id in id) {
+              childs[id[field_id]._id] = obj[field_id];
+            }
+          } else {
+            childs[id] = obj;
+          }
         } else {
           viewMap[key]['childs'] = {};
           let childs: any = viewMap[key].childs;
-          childs[id] = obj;
+          if (Array.isArray(id)) {
+            for (let field_id in id) {
+              childs[id[field_id]._id] = obj[field_id];
+            }
+          } else {
+            childs[id] = obj;
+          }
         }
       }
       if (!isNotPresent(viewMap[key].childs)) {
@@ -1715,7 +1735,9 @@ export function getPartialEditValue(
         }
       } else if (
         validationValue == undefined ||
-        Object.keys(validationValue).length == 0
+        Object.keys(validationValue).length == 0 ||
+        !validationValue ||
+        !validationValue.hasOwnProperty(key)
       ) {
         returnValue[key] = formFields[key];
       }

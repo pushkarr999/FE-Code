@@ -95,3 +95,9 @@
     overflow: hidden;
   }
 }
+.cursor {
+  cursor: pointer;
+}
+.disabled-label {
+  cursor: not-allowed;
+}

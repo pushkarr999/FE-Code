@@ -36,13 +36,15 @@ export class AddRecourceModalComponent {
   activepage: number = 1;
   searchText: string = '';
   itemsPerpage: number = 20;
-
+  hoveredRow: any;
   isLoading: boolean = true;
   isApiCalled: boolean = false;
   singleSelected: boolean = false;
   singleSelectedElement: any;
   singleSelectedID: any = '';
   isRelationalModal: boolean = false;
+  //is the modal existing modal
+  isAddExistingModal: boolean = false;
   typeCollection = '';
 
   page_element!: FieldInterface & { page_type: string };
@@ -163,10 +165,18 @@ export class AddRecourceModalComponent {
       this.displayedColumns.push('key');
     }
     if (this.data['useImport']) {
+      this.displayedColumns.push('version');
+      this.displayedColumns.push('oemname');
       this.displayedColumns.push('installStatus');
     }
     if (this.data['type'] == 'addRelation') {
       this.isRelationalModal = true;
+    }
+
+    if (this.data['type'] == 'addExistingField') {
+      this.isAddExistingModal = true;
+    } else {
+      this.isAddExistingModal = false;
     }
 
     this.getSearchTextSubscription = this.commonService
@@ -238,6 +248,9 @@ export class AddRecourceModalComponent {
           childOf: 1,
           sort: '',
           uniqueCode: 1,
+          version: 1,
+          oemname: 1,
+          'dbConfig.dbType': 1,
           limit: `listTable limit ${this.itemsPerpage}`,
           skip: `listTable skip ${
             (this.activepage > 0 ? this.activepage - 1 : this.activepage) *
@@ -313,8 +326,16 @@ export class AddRecourceModalComponent {
       // for (let ids in existingIds) {
       //   idsForQuery.push(existingIds[ids]);
       // }
-      for (let id in existingNavbarFields['body']) {
-        idsForQuery.push(existingNavbarFields['body'][id]['_id']);
+      if (
+        this.data &&
+        this.data.presentIds &&
+        this.data.presentIds.length > 0
+      ) {
+        idsForQuery = this.data.presentIds;
+      } else {
+        for (let id in existingNavbarFields['body']) {
+          idsForQuery.push(existingNavbarFields['body'][id]['_id']);
+        }
       }
       let url = this.router.url;
       const match = url.match(/\/([^\/?#]+)/);
@@ -330,10 +351,20 @@ export class AddRecourceModalComponent {
         listPayload.fields.listTable['relation.dbType'] = 1;
         listPayload.collection = 'fields';
 
-        listPayload.fields.listTable['query'] =
-          `dbConfig.source eq '${this.data['collection']}' and fType in [${this.data.queryfType ? this.data.queryfType : magicNavExistingFieldsQuery}] and state eq 0 and key ne 'navbars'`;
-        listPayload.fields.paginator['query'] =
-          `dbConfig.source eq '${this.data['collection']}' and fType in [${this.data.queryfType ? this.data.queryfType : magicNavExistingFieldsQuery},19] and state eq 0 and key ne 'navbars'`;
+        listPayload.fields.listTable['query'] = `dbConfig.source eq '${
+          this.data['collection']
+        }' and fType in [${
+          this.data.queryfType
+            ? this.data.queryfType
+            : magicNavExistingFieldsQuery
+        }] and state eq 0 and key ne 'navbars'`;
+        listPayload.fields.paginator['query'] = `dbConfig.source eq '${
+          this.data['collection']
+        }' and fType in [${
+          this.data.queryfType
+            ? this.data.queryfType
+            : magicNavExistingFieldsQuery
+        },19] and state eq 0 and key ne 'navbars'`;
 
         //send typeId query
         if (this.data['queryTypeId'] != undefined) {
@@ -360,6 +391,13 @@ export class AddRecourceModalComponent {
         }
       }
       // `dbConfig.source eq '${this.collection}' and type in [${this.magicNavExistingFieldsQuery}]`
+    }
+
+    if (this.data && this.data.readSource != undefined) {
+      listPayload.fields.listTable['query'] +=
+        ` and read.getSource in [${this.data.readSource},2]`;
+      listPayload.fields.paginator['query'] +=
+        ` and read.getSource in [${this.data.readSource},2]`;
     }
 
     if (this.searchText && this.searchText.length > 0) {
@@ -466,7 +504,7 @@ export class AddRecourceModalComponent {
     }
   }
 
-  importResourceType(uniqueCode: string, addBtn: any) {
+  importResourceType(uniqueCode: string, addBtn: any, version: any) {
     const userCredentials = this.commonService.getUserCredentials();
     const importApiPayload = {
       orgs_id: userCredentials.orgId,
@@ -477,6 +515,7 @@ export class AddRecourceModalComponent {
           ? 'workflows'
           : this.typeCollection,
       unique_id: uniqueCode,
+      version: version,
     };
     this.isApiCalled = true;
     this.backendService.importResourceType(importApiPayload).subscribe(
@@ -529,8 +568,8 @@ export class AddRecourceModalComponent {
   }
 
   onChecked(element: any) {
-    //different expected behaviours for relational modal and others
-    if (!this.isRelationalModal) {
+    //different expected behaviours for relational modal, existing modal and others
+    if (!this.isRelationalModal && !this.isAddExistingModal) {
       if (element['check']) {
         this.singleSelected = false;
         this.singleSelectedID = '';
@@ -552,6 +591,31 @@ export class AddRecourceModalComponent {
             }
           : null,
       );
+    } else if (this.isAddExistingModal) {
+      console.log('SINGLE SELECTED ELEMENT', this.singleSelectedElement);
+      if (this.singleSelectedID == '') {
+        this.singleSelectedID = [];
+      }
+      if (this.singleSelectedElement == undefined) {
+        this.singleSelectedElement = [];
+      }
+      if (element['check']) {
+        const index = this.singleSelectedID.indexOf(element._id);
+        if (index > -1) {
+          // only splice array when item is found
+          this.singleSelectedID.splice(index, 1); // 2nd parameter means remove one item only
+        }
+        this.singleSelectedElement = this.singleSelectedElement.filter(
+          (obj: any) => obj._id !== element._id,
+        );
+        element['check'] = false;
+
+        // this.singleSelectedElement = null;
+      } else {
+        this.singleSelectedID.push(element._id);
+        element['check'] = true;
+        this.singleSelectedElement.push(element);
+      }
     } else {
       console.log('This is single selected', this.singleSelectedID);
 
@@ -575,7 +639,11 @@ export class AddRecourceModalComponent {
   addBtnClicked(addBtn: any) {
     console.log('addBtnClicked', addBtn);
     if (this.singleSelectedElement?.installStatus == 0) {
-      this.importResourceType(this.singleSelectedElement.uniqueCode, addBtn);
+      this.importResourceType(
+        this.singleSelectedElement.uniqueCode,
+        addBtn,
+        this.singleSelectedElement?.version,
+      );
 
       return;
     }

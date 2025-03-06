@@ -13,7 +13,7 @@
           class="tab"
           [id]="tab.key + 'tab'"
           [ngClass]="i == activeTabIndex ? 'activeTabUC' : ''"
-          (click)="changeTab(tab, i)"
+          (click)="changeTab(tab, i, true, false)"
           (click)="selectItem(tab.key, $event)"
           *ngIf="
             tab.value['1240'] != undefined &&
@@ -114,7 +114,7 @@
             *ngIf="tab.key"
             id="tab-{{ tab.key }}"
             gs-autoPosition="false"
-            (click)="changeTab(tabs[tab.key], i)"
+            (click)="changeTab(tabs[tab.key], i, true, true)"
             [ngStyle]="{
               color: i == activeTabIndex ? '#326EE9' : '#6C757D',
             }"

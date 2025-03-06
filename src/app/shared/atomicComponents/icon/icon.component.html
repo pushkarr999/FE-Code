@@ -100,6 +100,9 @@
       gridKey == 'navBarFooter' ? 'heightClassFooter' : 'heightClass',
     ]"
     [gridsterPolicy]="element.childs"
-    [ngStyle]="{ height: menuRowHeight * 16 + 'px' }"
+    [ngStyle]="{
+      height: menuRowHeight * 16 + 'px',
+      width: element.theme['menu-width'],
+    }"
   ></app-ui-builder>
 </mat-menu>

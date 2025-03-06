@@ -39,9 +39,9 @@ export class SocketService {
         window.location.protocol + '//' + window.location.hostname;
       if (
         window.location.hostname == 'localhost' ||
-        window.location.hostname.includes('192.168.1.29')
+        window.location.hostname.includes('192.168.1.100')
       ) {
-        socketUrl = 'https://uatworkflow.eazyiot.in/';
+        socketUrl = 'https://admin.eazyiot.com/'; //! Change back to uatworkflow
       }
       this.socket = io(socketUrl, {
         transports: ['websocket'], // Only allow WebSocket transport
@@ -177,7 +177,7 @@ export class SocketService {
     // console.log('$socket, leave room', roomId, socket);
     if (socket) {
       socket.emit('leaveRoom', roomId);
-      socket.off('commonServiceEmitter');
+      // socket.off('commonServiceEmitter');
     }
     // this.socket.disconnect()
   };

@@ -1205,5 +1205,29 @@ export class IconRegistryService {
         '../assets/images/download_button.svg', //svg resource
       ),
     );
+    this.iconRegistry.addSvgIcon(
+      'hw_fetch',
+      this.sanitizer.bypassSecurityTrustResourceUrl(
+        '../assets/images/hw_fetch.svg', //svg resource
+      ),
+    );
+    this.iconRegistry.addSvgIcon(
+      'hw_save',
+      this.sanitizer.bypassSecurityTrustResourceUrl(
+        '../assets/images/hw_save.svg', //svg resource
+      ),
+    );
+    this.iconRegistry.addSvgIcon(
+      'hw_fetch_updated',
+      this.sanitizer.bypassSecurityTrustResourceUrl(
+        '../assets/images/hw_fetch_updated.svg', //svg resource
+      ),
+    );
+    this.iconRegistry.addSvgIcon(
+      'hw_save_updated',
+      this.sanitizer.bypassSecurityTrustResourceUrl(
+        '../assets/images/hw_save_updated.svg', //svg resource
+      ),
+    );
   }
 }

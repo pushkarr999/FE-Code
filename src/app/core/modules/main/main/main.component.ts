@@ -399,6 +399,8 @@ export class MainComponent {
             this.developerModeEnabled,
           );
         }
+        if (!this.router.url.includes('/loader'))
+          this.commonService.setWholeUrl(this.router.url);
       },
     );
 

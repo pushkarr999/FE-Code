@@ -196,6 +196,8 @@ export class CommonService {
   private limitAndSort!: { limit: number; sort: number };
   private callViewMapList = new Subject<any>();
   private previousUrl!: string;
+  private wholeUrl!: string;
+  private hardwareFormDisable = new Subject<boolean>();
 
   otherViewMapsHashmap: any = {};
   magicModalData: any = '';
@@ -1397,5 +1399,21 @@ export class CommonService {
 
   getPreviousUrl() {
     return this.previousUrl;
+  }
+  setWholeUrl(url: string) {
+    console.log('Set whole url ', url);
+    this.wholeUrl = url;
+  }
+
+  getWholeUrl() {
+    return this.wholeUrl;
+  }
+
+  setHardwareFormDisable(value: boolean) {
+    this.hardwareFormDisable.next(value);
+  }
+
+  getHardwareFormDisable() {
+    return this.hardwareFormDisable.asObservable();
   }
 }

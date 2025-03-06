@@ -22,6 +22,7 @@ import {
   returnAPIStatus,
   compareUrlAndObject,
   unflattenObject,
+  showAPIStatus,
 } from 'src/app/utilities/helpers';
 import ViewMapInterface from 'src/app/utilities/interfaces/viewMap.interface';
 import { MatSnackBar } from '@angular/material/snack-bar';
@@ -562,6 +563,7 @@ export class ListViewComponent implements OnInit {
           if (this.navbarPolicy) {
             console.log(
               'navbar policy in list view',
+              element,
               this.navbarPolicy,
               this.selectedNavbarField.expr.user,
             );
@@ -663,10 +665,11 @@ export class ListViewComponent implements OnInit {
         this.resourcePerPage = this.limitFromViewMap;
         let sortFromViewMap = result.result.viewmaps[0].srt;
         this.sortInViewMap = sortFromViewMap;
+        this.commonService.setCompleteViewMap(result.result.viewmaps[0]);
+
         const fields = result.result.fields;
         let saveSearch = result.result.viewmaps[0].saveSearch;
         this.commonService.setItemsPerPage(this.limitFromViewMap);
-        this.commonService.setCompleteViewMap(result.result.viewmaps[0]);
 
         this.commonService.setViewDetails(this.viewMap, this.viewMapId);
         //remember source of the viewMap
@@ -1172,6 +1175,9 @@ export class ListViewComponent implements OnInit {
           case 'inviteModal':
             this.inviteModal(element);
             break;
+          case 'updateAsset':
+            this.updateAsset(element);
+            break;
           case 'remove':
           case 'archive':
             this.actionClicked(element);
@@ -1184,6 +1190,59 @@ export class ListViewComponent implements OnInit {
         }
       }
     }
+  }
+  updateAsset(field: FieldInterface) {
+    const value = field.row;
+    if (isNotPresent(value)) {
+      return;
+    }
+    console.log('$updateAsset', value);
+    const userCredentials = this.commonService.getUserCredentials();
+
+    let publishData: any = {
+      orgs_id: userCredentials.orgId,
+      // departments_id: '00000001',
+      users_id: userCredentials.userId,
+      roles_id: userCredentials.roleId,
+      unique_id: value.uniqueCode,
+      source: this.collection,
+      version: value.version,
+    };
+
+    this.backendService.importResourceType(publishData).subscribe(
+      (result: any) => {
+        console.log('$Asset successfully Updated ', result);
+        this.snackBar.openFromComponent(ToasterComponent, {
+          duration: 5000,
+          horizontalPosition: 'start',
+          verticalPosition: 'bottom',
+          data: {
+            isSuccess: true,
+            title: `Asset Updated Successfully`,
+            // message: 'Org created successfully',
+          },
+        });
+        // const qParams = this.activatedRoute.snapshot.queryParams;
+        // let developerMode = this.commonService.getDeveloperMode();
+
+        // this.route.navigate(['/list'], {
+        //   queryParams: {
+        //     collection: qParams['collection'],
+        //     collectionId: qParams['collectionId'],
+        //     tabId: qParams['tabId'],
+        //     developer: developerMode,
+        //     // key: qParams['key'],
+        //   },
+        // });
+      },
+      (err) => {
+        console.log('$Asset update error', err);
+        this.snackBar.openFromComponent(
+          ToasterComponent,
+          showAPIStatus([], err.error?.message || 'An Error occurred '),
+        );
+      },
+    );
   }
 
   exportData(data: any): void {
@@ -1359,21 +1418,20 @@ export class ListViewComponent implements OnInit {
     if (!this.isMagicModeEnabled) {
       element['collection'] = this.collection;
 
-      const deleteDialog = this.dialog.open(InviteModalComponent, {
+      const inviteDialog = this.dialog.open(InviteModalComponent, {
         height: '265px',
         width: '250px',
         data: element,
       });
 
-      // deleteDialog.afterClosed().subscribe((result: any) => {
-      //   if (!!result && result.action === 'delete') {
-      //     console.log(
-      //       'query to be deleted...',
-      //       structuredClone(result.element)
-      //     );
-      //     this.commonService.updateDeleteFilterListener(result.element);
-      //   }
-      // });
+      inviteDialog.afterClosed().subscribe((result: any) => {
+        // this.getViewData()
+        // this.getViewMap()
+        this.activePage = 0;
+        this.isGroupPage = false;
+        this.isPageChange = true;
+        this.applyFilter(this.filterObject);
+      });
     }
   }
 
