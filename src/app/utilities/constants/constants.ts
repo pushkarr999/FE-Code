@@ -607,7 +607,7 @@ export const NEW_FIELDS_DATA: DataInterface = {
         valRepresentation: 11,
 
         layout: {
-          rows: 2,
+          rows: 1,
           cols: 5,
         },
       },
@@ -728,7 +728,7 @@ export const NEW_FIELDS_DATA: DataInterface = {
         valRepresentation: 20,
 
         layout: {
-          rows: 5,
+          rows: 1,
           cols: 1,
         },
       },
@@ -755,7 +755,7 @@ export const NEW_FIELDS_DATA: DataInterface = {
         valRepresentation: 49,
 
         layout: {
-          rows: 5,
+          rows: 2,
           cols: 1,
         },
       },
@@ -776,7 +776,7 @@ export const NEW_FIELDS_DATA: DataInterface = {
         valRepresentation: 20,
 
         layout: {
-          rows: 5,
+          rows: 1,
           cols: 1,
         },
       },
@@ -797,7 +797,7 @@ export const NEW_FIELDS_DATA: DataInterface = {
         valRepresentation: 39,
 
         layout: {
-          rows: 5,
+          rows: 1,
           cols: 1,
         },
       },
@@ -1728,6 +1728,9 @@ export const REV_VALUETYPE_ENUM = {
   ARRAY_OF_FLOAT: 8,
   ARRAY_OF_OBJECT: 9,
 };
+export const fValueTransformBasedOnValRepresentation:any={
+  60:{useUnits:true}
+}
 
 export const rowsBasedOnValRepresentation: any = {
   // 11: { useValOptions: false, rows: 3 }, // For valRepresentation 11, use rows=3
@@ -2062,6 +2065,7 @@ export const ALL_VALREPS_FOR_MAGIC_ACCORDION: any[] = [
     visibleTypes: [5, 17, 18, 9],
     visibleParentGrids: [1, 4, 2],
   },
+  
   {
     key: 27,
     label: 'Form',

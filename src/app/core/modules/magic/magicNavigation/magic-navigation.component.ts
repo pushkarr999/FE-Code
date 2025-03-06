@@ -249,7 +249,7 @@ export class MagicNavigationComponent implements OnInit, OnDestroy {
     this.router.events.subscribe((val: any) => {
       // see also
       if (val instanceof NavigationEnd) {
-        console.log('Router events NavigationEnd');
+        console.log('Router events NavigationEnd ',);
         if (this.location.path().includes('list?')) {
           this.flowType.edit!.isEditable = false;
           this.activeViewIndex = 0;

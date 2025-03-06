@@ -284,6 +284,10 @@ export class MagicExpressionBuilderComponent implements OnInit {
     }
     const userCredentials = this.commonService.getUserCredentials();
     let id = this.commonService.getResourceID();
+    console.log("elementData ",this.elementData,id, this.commonService.getMagicModalData().resourceId)
+    if (this.elementData.element.key.includes('magicModal')) {
+      id = this.commonService.getMagicModalData().resourceId;
+    }
     let newData: any = [];
     if (this.isMagicMode) {
       this.elementData.element['expr.user'] = this.expression;

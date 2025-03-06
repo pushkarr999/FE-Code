@@ -15,4 +15,15 @@ export class ObjectToTextComponent {
   visibility: any;
   tooltipText: any;
   headerTooltipText: any;
+  ngOnInit():void{
+console.log("OBJECTTOTEXT ",structuredClone(this.element))
+  }
+  ngOnChanges(){
+console.log("OBJECTTOTEXT changes ",structuredClone(this.element))
+
+  }
+  print(){
+console.log("OBJECTTOTEXT changes ",structuredClone(this.element.fValue))
+      
+  }
 }

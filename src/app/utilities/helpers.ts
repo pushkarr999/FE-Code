@@ -14,6 +14,7 @@ import {
   AFFECTED_FIELD_CHANGES,
   KEYS_WITH_BINDING_ON_KEY,
   keysToStoreOriginal,
+  fValueTransformBasedOnValRepresentation,
 } from './constants/constants';
 import { FIELDVIEW_PROPERTIES, FIELD_PROPERTIES } from './constants/constants';
 import BreadcrumbInterface from './interfaces/breadcrumb.interface';
@@ -171,25 +172,25 @@ export const makeGridsterPolicy = (
         structuredClone(fields[fieldIndex]),
         fields[fieldIndex].access_view,
       );
-      // if (fields[fieldIndex].access_view) {
-      //   if (
-      //     fields[fieldIndex].visible?.isVisible &&
-      //     fields[fieldIndex].visible != undefined &&
-      //     fields[fieldIndex].visible?.condition != undefined &&
-      //     fields[fieldIndex].visible?.condition?.expr != undefined &&
-      //     (fields[fieldIndex].visible?.condition?.expr as string).length > 0
-      //   ) {
-      //     evaluateVisibleCondtions(fields[fieldIndex], data, policy);
-      //   } else {
-      //     console.log(
-      //       'roless isvisible?f',
-      //       structuredClone(fields[fieldIndex]),
-      //     );
-      //     fields[fieldIndex].visible.isVisible =
-      //       fields[fieldIndex].visible?.isVisible &&
-      //       fields[fieldIndex].access_view;
-      //   }
-      // }
+      if (fields[fieldIndex].access_view) {
+        if (
+          fields[fieldIndex].visible?.isVisible &&
+          fields[fieldIndex].visible != undefined &&
+          fields[fieldIndex].visible?.condition != undefined &&
+          fields[fieldIndex].visible?.condition?.expr != undefined &&
+          (fields[fieldIndex].visible?.condition?.expr as string).length > 0
+        ) {
+          evaluateVisibleCondtions(fields[fieldIndex], data, policy);
+        } else {
+          console.log(
+            'roless isvisible?f',
+            structuredClone(fields[fieldIndex]),
+          );
+          fields[fieldIndex].visible.isVisible =
+            fields[fieldIndex].visible?.isVisible &&
+            fields[fieldIndex].access_view;
+        }
+      }
 
       //make copy of properties and insert into policy (for showing og data in magic navbar)
       let originalDataCopy: any = {};
@@ -217,16 +218,11 @@ export const makeGridsterPolicy = (
           '$original'
         ]; //commeneted as backend pending
 
-        // console.log(
-        //   'dynamicname',
-        //   fields[fieldIndex].name,
-        //   resourceId,
-        //   (fields[fieldIndex].name as any)['default'],
-        //   fields[fieldIndex],
-        // );
         if (
           resourceId &&
-          (fields[fieldIndex].name as any)[resourceId] != undefined
+          (fields[fieldIndex].name as any)[resourceId] !== undefined &&
+          (fields[fieldIndex].name as any)[resourceId] !== null &&
+          (fields[fieldIndex].name as any)[resourceId].length > 0
         ) {
           fields[fieldIndex].name = (fields[fieldIndex].name as any)[
             resourceId
@@ -334,6 +330,20 @@ export const makeGridsterPolicy = (
     policy[element] = structuredClone(
       insertFieldViewsIntoScreenSize(policy[element]),
     );
+    if (policy[element] && policy[element]['1240'] && isPresent(policy[element]['1240'].valRepresentation)
+      && isPresent(fValueTransformBasedOnValRepresentation[policy[element]['1240'].valRepresentation])
+    ) {
+      const transformObject = fValueTransformBasedOnValRepresentation[policy[element]['1240'].valRepresentation]
+      if(transformObject.useUnits && isPresent((policy[element] as any)?.unit?.condition.expr) && isPresent(policy[element].fValue )){
+        console.log('$USE UNIT', policy[element],(policy[element] as any)?.unit)
+        const data= policy[element].fValue.value
+        policy[element].fValue.value=evaluateFunction((policy[element] as any)?.unit?.condition.expr,data,[])
+      }
+      else if (transformObject.useUnits && isPresent((policy[element] as any)?.unit?.value) && isPresent(policy[element].fValue )) {
+        policy[element].fValue.value = policy[element].fValue.value + ' '+(policy[element] as any)?.unit?.value
+      }
+    }
+
     if (policy[element].childs) {
       let parent = policy[element].name;
       makeGridsterPolicy(
@@ -2105,19 +2115,18 @@ export function jsonToInfix(json: any) {
       }
 
       // Base case: single condition
-      return `${expression.field} ${expression.operator} ${
-        typeof expression.value === 'string'
-          ? [
-              REV_TYPE_ENUM['DATETIME'],
-              REV_TYPE_ENUM['DATE'],
-              REV_TYPE_ENUM['TIME'],
-            ].includes(expression.fType)
-            ? convertToEpoch(expression.value, expression)
-            : `'${expression.value}'`
-          : Array.isArray(expression.value)
-            ? `[${expression.value.map((v: any) => `'${v}'`).join(', ')}]`
-            : expression.value
-      }`;
+      return `${expression.field} ${expression.operator} ${typeof expression.value === 'string'
+        ? [
+          REV_TYPE_ENUM['DATETIME'],
+          REV_TYPE_ENUM['DATE'],
+          REV_TYPE_ENUM['TIME'],
+        ].includes(expression.fType)
+          ? convertToEpoch(expression.value, expression)
+          : `'${expression.value}'`
+        : Array.isArray(expression.value)
+          ? `[${expression.value.map((v: any) => `'${v}'`).join(', ')}]`
+          : expression.value
+        }`;
     } else if (expression.operator) {
       // Recursive case: handle nested expressions
       const subExpressions = expression.expression.map(buildInfix);
@@ -2243,9 +2252,8 @@ export function showAPIStatus(data: any, result: string, api?: string): any {
       } else if (api == 'mail') {
         msg.data.message = `${successCount} out of ${dataLength} emails sent successfully`;
       } else {
-        msg.data.message = `${successCount} out of ${dataLength} ${
-          api + 'd'
-        } successfully`;
+        msg.data.message = `${successCount} out of ${dataLength} ${api + 'd'
+          } successfully`;
       }
     } else {
       msg.data['isSuccess'] = true;
@@ -2876,6 +2884,7 @@ export function parseTypeSelectionAndM2MField(
               return ` ${value[element.key as string].value} \n \n ${ist_time} `;
             }
             return ` ${value[element.key as string].value}`;
+            return value
           } else {
             if (
               value[element.key as string] &&
@@ -3061,7 +3070,7 @@ export function fixLayoutWithScreenSize(
     // Fetch rowConfig based on valRepresentation
     const rowConfig =
       rowsBasedOnValRepresentation[
-        element[screenSize]?.valRepresentation || element.valRepresentation
+      element[screenSize]?.valRepresentation || element.valRepresentation
       ];
     if (element.key == 'datatabletesting') {
       console.log('TABLE CARD LAYOUT ', element);
@@ -3093,13 +3102,13 @@ export function fixLayoutWithScreenSize(
       // for(let view)
       const specificViewMap = otherViewMaps[element._id];
       const dataLimit = Math.min(
-        Math.ceil((specificViewMap.lmt || 15) * 1.25 + 2.5 + 2 + 1),
+        Math.ceil((specificViewMap?.lmt || 15) * 1.25 + 2.5 + 2 + 1),
         30,
       );
       // * 1.5 because each row of table(24px) is 1.5 times of container(16px)
       // +2 because table card header occupies 32 px which is 2 rows for container
 
-      console.log('TABLE CARD LAYOUT', specificViewMap.lmt, dataLimit);
+      console.log('TABLE CARD LAYOUT', specificViewMap?.lmt, dataLimit);
       element[screenSize].layout.rows = dataLimit;
       changedElements.push(element);
       totalRows += dataLimit;
@@ -3221,7 +3230,7 @@ export function fixLayoutWithScreenSize(
 
     const rowConfig =
       rowsBasedOnValRepresentation[
-        element[screenSize]?.valRepresentation || element.valRepresentation
+      element[screenSize]?.valRepresentation || element.valRepresentation
       ];
     if (element && element.layout && !rowConfig.ignoreElement) {
       layoutData[elementKey].childs = sortChildsBasedOnY(
@@ -3817,9 +3826,9 @@ export function fieldValidationAccordingToValueType(
         }
         if (
           policyItem[1240].valRepresentation ==
-            REV_VAL_REPRESENTATION['DATE_PICKER'] ||
+          REV_VAL_REPRESENTATION['DATE_PICKER'] ||
           policyItem[1240].valRepresentation ==
-            REV_VAL_REPRESENTATION['DATE_TIME_PICKER']
+          REV_VAL_REPRESENTATION['DATE_TIME_PICKER']
         ) {
           inputValue = utcToEpoch(inputValue);
         }

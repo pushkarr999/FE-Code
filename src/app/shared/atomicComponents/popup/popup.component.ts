@@ -654,7 +654,7 @@ export class PopupComponent implements OnInit, AfterViewInit {
             else {
               value = newCode;
             }
-            console.log('Value for newCOde', value);
+            console.log('Value for newCOde', value,);
           } else if (typeof newCode === 'string') {
             value = JSON.parse(newCode);
           } else {

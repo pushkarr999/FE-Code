@@ -76,13 +76,13 @@ export class SocketService {
           // console.log('UPDATING TABLE DATA: ', tableData);
 
           Object.values(columnData).forEach((col: any) => {
-            const valueReturn: any = parseTypeSelectionAndM2MField(
-              col,
-              tableData,
-              true,
-            );
-            // console.log('UPDATING TABLE DATA: ', col.key,valueReturn);
-            fValue[col.key as string] = valueReturn;
+            // const valueReturn: any = parseTypeSelectionAndM2MField(
+            //   col,
+            //   tableData,
+            //   true,
+            // );
+            // // console.log('UPDATING TABLE DATA: ', col.key,valueReturn);
+            // fValue[col.key as string] = valueReturn;
           });
           // console.log(' RECEIVED TABLE DATA:', message.data, tableData);
 

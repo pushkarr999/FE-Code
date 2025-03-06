@@ -1426,6 +1426,8 @@ export class TableComponent implements OnChanges, AfterViewInit {
                 data['isFieldList'] = true;
                 data['type'] = 'addExistingField';
                 data['gridKey'] = this.gridKey;
+                data['availableSpace'] = this.maxColumnsInTable - this.totalColumnsInTable;
+                data['gridType'] = 'table';
                 data['layout'] = {
                   x:
                     parseInt(droppedOver.x) +
@@ -1919,14 +1921,15 @@ export class TableComponent implements OnChanges, AfterViewInit {
 
     if (!magicModeEnabled) {
       let cta = column.cta;
-
+      console.log('calling cta ',cta,column)
       //this cta routes
       if (
         cta !== undefined &&
         column.key !== 'check' &&
         column.key !== 'kebabMenu' &&
         this.clickedCheckBoxes.length == 0 &&
-        !this.isM2oCTA(column.cta) &&
+        !this.isM2oCTA(column.cta)
+         &&
         cta['click'].type == 1
       ) {
         cta['click'].detail.url = row['_id'];
@@ -2011,11 +2014,15 @@ export class TableComponent implements OnChanges, AfterViewInit {
           }, 100);
           this.commonService.setDeleteTableItems(filteredIds);
         }
+      } else if (cta !== undefined && cta['click'].type == 0) {
+        column.row = row;
+        this.commonService.callCta(column);
       } else if (
         column.key !== 'kebabMenu' &&
-        this.clickedCheckBoxes.length == 0 &&
-        cta !== undefined &&
-        cta['click'].type == 1
+        this.clickedCheckBoxes.length == 0 
+        // &&
+        // cta !== undefined &&
+        // cta['click'].type == 1
       ) {
         let idCTAPolicy = structuredClone(this.idColumnPolicyForCTA);
         if (idCTAPolicy) {
@@ -2026,9 +2033,6 @@ export class TableComponent implements OnChanges, AfterViewInit {
           idColumn.name = row['name'] != undefined ? row['name'] : row['label'];
           this.commonService.callCta(idColumn);
         }
-      } else if (cta !== undefined && cta['click'].type == 0) {
-        column.row = row;
-        this.commonService.callCta(column);
       }
 
       //! dangerous hardcode for checkbox

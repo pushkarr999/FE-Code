@@ -55,6 +55,9 @@ export default interface FieldInterface {
   elementType?: number;
   isVisible?: any;
   isLoading?: boolean;
+  // unit?:{
+  //   value:string
+  // };
   valueOptions?: Array<{
     _id?: string;
     name?: string;

@@ -123,18 +123,17 @@
 /* Customize the data rows */
 .custom-data-row {
   height: 32px; /* Set the height of data rows */
-  cursor: pointer;
-
-  .disabled-row {
-    cursor: not-allowed;
-  }
 }
-
-
 
 .custom-data-row:hover,
 .highlight-row {
-  background-color: var(--table-row-hover) !important;
+  background-color: var(--table-row-hover);
+  cursor: pointer; 
+}
+
+.disabled-row,
+.disabled-row:hover {
+  cursor: not-allowed;
 }
 
 .selected-row {
@@ -313,4 +312,30 @@ th.mat-header-cell mat-checkbox {
   align-items: center;
   // justify-content: center;
   height: 32px;
+}
+
+.custom-chips {
+  display: inline-flex;
+  align-items: center;
+  cursor: default;
+  padding: 0px 5px;
+  background-color: #eff3f6;
+  border: 1px solid #adb5bd;
+  border-radius: 25px;
+  margin: 0px 2px;
+  height: 20px;
+  font-size: 12px;
+  padding-inline-start: 8px;
+  margin-top: 4px;
+  position: absolute;
+  left: 227px;
+}
+
+.chipLabel {
+  width: auto;
+  color: #6c757d;
+  max-width: 21ch;
+  overflow: hidden;
+  padding-right: 2px;
+  text-overflow: ellipsis;
 }

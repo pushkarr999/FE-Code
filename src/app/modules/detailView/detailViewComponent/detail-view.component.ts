@@ -1536,7 +1536,7 @@ export class DetailViewComponent implements OnInit, OnDestroy {
           case 'publishAsset':
             this.publishAsset(element);
             break;
-          case 'updatesset':
+          case 'updateAsset':
             this.updateAsset(element);
             break;
           case 'changePassword':

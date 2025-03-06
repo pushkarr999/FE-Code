@@ -117,7 +117,7 @@
     *ngIf="
       element &&
       element.fValue &&
-      element.fValue.value &&
+      (element.fValue.value || element.fValue.value==0) &&
       ((element[1240] &&
         element[1240].visibility !== undefined &&
         element[1240].visibility != VISIBILITY_ENUM['LABEL']) ||
@@ -134,6 +134,7 @@
         element.fType &&
         element.fType == 0,
     }"
+    (click)="print()"
     >{{ element?.fValue?.value }}</label
   >
 </div>

@@ -630,10 +630,19 @@ export class ValOptionsComponent implements OnInit, AfterViewInit {
         if (this.elementData.apiData && this.elementData.apiData != undefined) {
           const userCredentials = this.commonService.getUserCredentials();
           let newValOpts = this.transformData(this.labels);
+          let newKey = this.elementData.apiData.fieldKey
+          if (newKey.includes('magicModal')) {
+            newKey = newKey.slice(10);
+          }
+      let id = this.commonService.getResourceID();
+          console.log("elementData ",this.elementData,id)
+          if (this.elementData.apiData.fieldKey.includes('magicModal')) {
+            id = this.commonService.getMagicModalData().resourceId;
+          }
           let newData: any = [
             {
-              [this.elementData.apiData.fieldKey]: newValOpts,
-              _id: this.elementData.apiData._id,
+              [newKey]: newValOpts,
+              _id: id ||this.elementData.apiData._id,
             },
           ];
           let data: any = {

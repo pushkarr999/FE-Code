@@ -23,6 +23,16 @@
         #searchBar
       ></app-filter>
       <!-- adding #searchBar reference to get ngOnDestory method in ts -->
+      <!-- chip in case of add multiple exisitng modal -->
+      <div *ngIf="isAddExistingModal"
+        class="custom-chips"
+        [ngClass]="{
+          stateDisabled: chipElement['1240']?.valRepresentation == 8,
+        }"
+      >
+        <p class="chipLabel">{{ chipElement.fValue }} Selected</p>
+      </div>
+
       <app-paginator
         *ngIf="!isLoading"
         [element]="page_element"
@@ -49,9 +59,9 @@
             <input
               type="checkbox"
               [disabled]="
-                !isRelationalModal &&
+                (!isRelationalModal &&
                 singleSelected &&
-                singleSelectedID != element._id
+                singleSelectedID != element._id) || maxElementsSelected
                   ? true
                   : false
               "
@@ -147,14 +157,11 @@
           class="custom-data-row"
           (click)="!isRelationalModal &&
           singleSelected &&
-          singleSelectedID != row._id
-            ? true
-            : false ? '': onChecked(row)"
+          singleSelectedID != row._id ? '': onChecked(row)"
           [ngClass]="{ 'highlight-row': hoveredRow === row && !row.check, 'selected-row': row.check, 'disabled-row' : !isRelationalModal &&
           singleSelected &&
-          singleSelectedID != row._id
-            ? true
-            : false}"
+          singleSelectedID != row._id && singleSelectedID != ''
+            }"
           (mouseenter)="hoveredRow = row"
           (mouseleave)="hoveredRow = null"
         ></tr>

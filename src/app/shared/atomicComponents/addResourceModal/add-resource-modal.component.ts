@@ -41,6 +41,7 @@ export class AddRecourceModalComponent {
   isApiCalled: boolean = false;
   singleSelected: boolean = false;
   singleSelectedElement: any;
+  maxElementsSelected:boolean = false;
   singleSelectedID: any = '';
   isRelationalModal: boolean = false;
   //is the modal existing modal
@@ -54,6 +55,13 @@ export class AddRecourceModalComponent {
     placeHolder: 'Fields',
     page_type: 'modal',
     fValue: '',
+  };
+  chipElement: FieldInterface = {
+    fValue: 0,
+    valRepresentation: 8,
+    1240: {
+      visibility: 2,
+    },
   };
   ffilterElement: FieldInterface & { page_type: string } = {
     edit: { isEditable: true },
@@ -463,10 +471,20 @@ export class AddRecourceModalComponent {
           } else {
             let tableData = result.result.data.listTable;
             tableData.forEach((element: any) => {
-              if (element._id == this.singleSelectedID) {
-                element['check'] = true;
-              } else {
-                element['check'] = false;
+
+              if(!Array.isArray(this.singleSelectedID)){
+                if (element._id == this.singleSelectedID) {
+                  element['check'] = true;
+                } else {
+                  element['check'] = false;
+                }
+              }
+              else{
+                if (this.singleSelectedID.includes(element._id)) {
+                  element['check'] = true;
+                } else {
+                  element['check'] = false;
+                }
               }
             });
             // this.dataSource = [];
@@ -585,7 +603,7 @@ export class AddRecourceModalComponent {
           : null,
       );
     } else if (this.isAddExistingModal) {
-      console.log('SINGLE SELECTED ELEMENT', this.singleSelectedElement);
+      // console.log('SINGLE SELECTED ELEMENT', this.singleSelectedElement);
       if (this.singleSelectedID == '') {
         this.singleSelectedID = [];
       }
@@ -602,13 +620,69 @@ export class AddRecourceModalComponent {
           (obj: any) => obj._id !== element._id,
         );
         element['check'] = false;
-
+        //write a condition here
+        this.maxElementsSelected = false;
         // this.singleSelectedElement = null;
       } else {
-        this.singleSelectedID.push(element._id);
-        element['check'] = true;
-        this.singleSelectedElement.push(element);
+        //defaultCols in table is 5
+        if(this.data['availableSpace'] != undefined){
+          let maxSelectable = this.data['availableSpace'];
+          if(this.data['gridType'] == 'table'){
+            maxSelectable = Math.floor(this.data['availableSpace'] / 5);
+          }
+          let currentLength = this.singleSelectedElement.length + 1
+          console.log("THIS IS THE NOW", maxSelectable, currentLength, this.singleSelectedElement);
+                  
+          if(currentLength <= maxSelectable){
+            this.singleSelectedID.push(element._id);
+            element['check'] = true;
+            this.singleSelectedElement.push(element);
+            console.log("TABLE CHECKED"); 
+
+            if(currentLength == maxSelectable){
+              this.maxElementsSelected = true;
+
+              if(this.data['gridType'] == 'table'){
+                this.snackBar.openFromComponent(
+                  ToasterComponent,
+                  showAPIStatus([], 'Table is full'),
+                );
+              }else if(this.data['gridType'] == 'form'){
+                this.snackBar.openFromComponent(
+                  ToasterComponent,
+                  showAPIStatus([], 'Form Limit Reached'),
+                );
+              }
+            }
+          }
+          else{
+            // element['check'] = false;
+            this.maxElementsSelected = true;
+
+            if(this.data['gridType'] == 'table'){
+              this.snackBar.openFromComponent(
+                ToasterComponent,
+                showAPIStatus([], 'Table is full'),
+              );
+            }else if(this.data['gridType'] == 'form'){
+              this.snackBar.openFromComponent(
+                ToasterComponent,
+                showAPIStatus([], 'Form Limit Reached'),
+              );
+            }
+            console.log("TABLE FULL");      
+          }
+        }
+        else{
+          this.singleSelectedID.push(element._id);
+          element['check'] = true;
+          this.singleSelectedElement.push(element);
+        }
       }
+
+      this.chipElement.fValue = this.singleSelectedElement.length;
+      this.chipElement = {... this.chipElement}
+      
     } else {
       console.log('This is single selected', this.singleSelectedID);
 

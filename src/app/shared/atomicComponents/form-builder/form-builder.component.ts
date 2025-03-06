@@ -1163,6 +1163,8 @@ export class FormBuilderComponent implements OnInit, OnChanges {
                 data['isFieldList'] = true;
                 data['gridKey'] = this.gridKey;
                 data['type'] = 'addExistingField';
+                data['availableSpace'] = 6;
+                data['gridType'] = 'form';
                 data['layout'] = {
                   x: newWidget.x,
                   y: newWidget.y,
@@ -1214,9 +1216,9 @@ export class FormBuilderComponent implements OnInit, OnChanges {
               x: newWidget.x,
               y: newWidget.y,
               cols: newWidget.w,
-              rows: newWidget.h,
+              rows: data[1]['1240'].layout.rows, //! TEST THIS
             };
-            console.log("Data formed using constants",data) //Add rows from data[1]['1240'].layout.rows and properly set all the rows in constants NEW_FIELDS_DATA according to valrep (SHUBHAM)
+            // console.log("Data formed using constants",data) //Add rows from data[1]['1240'].layout.rows and properly set all the rows in constants NEW_FIELDS_DATA according to valrep (SHUBHAM)
             if (data.length > 0 || item.key != undefined) {
               this.formFieldChangeDueToDrop = true;
 
@@ -2068,10 +2070,24 @@ export class FormBuilderComponent implements OnInit, OnChanges {
         }
 
         currentY = layout['y'] + layout['rows'];
+        let influxvalRep;
+        if(field.fType==7){
+          const modelFields:any=this.commonService.getNavbarFieldsData()
+
+        console.log('modelFields ',modelFields,field)
+        const relatedModal=modelFields.find((relatedModalfield:any)=>{
+          if(relatedModalfield.key==field['relation.source'].key){
+            return field
+          }
+        })
+        if(relatedModal?.dbConfig?.dbType==1){
+          influxvalRep=60
+        }
+        }
         let fieldViews: FieldInterface = {
           name: field.name,
           '1240': {
-            valRepresentation:
+            valRepresentation: influxvalRep||  
               VALREP_FOR_TYPE[field.fType as keyof typeof VALREP_FOR_TYPE] ||
               11,
             visibility: VISIBILITY_ENUM['LABEL_WITH_COLON_AND_VALUE'],
