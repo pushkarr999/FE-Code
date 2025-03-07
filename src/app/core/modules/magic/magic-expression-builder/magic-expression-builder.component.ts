@@ -202,7 +202,15 @@ export class MagicExpressionBuilderComponent implements OnInit {
           this.commonService.setNavigationKey(params['key']);
         }
 
-        if (params['magic'] != undefined) this.isMagicMode = true;
+        if (
+          params['magic'] != undefined &&
+          params['magic'] == 'true' &&
+          this.commonService.getMagicModeAccess() == true
+        ) {
+          this.isMagicMode = true;
+        } else {
+          this.isMagicMode = false;
+        }
       },
     );
     this.extractFieldsFromExpression();
@@ -284,7 +292,6 @@ export class MagicExpressionBuilderComponent implements OnInit {
     }
     const userCredentials = this.commonService.getUserCredentials();
     let id = this.commonService.getResourceID();
-    console.log("elementData ",this.elementData,id, this.commonService.getMagicModalData().resourceId)
     if (this.elementData.element.key.includes('magicModal')) {
       id = this.commonService.getMagicModalData().resourceId;
     }

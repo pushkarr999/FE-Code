@@ -37,9 +37,7 @@
           [isInsideModal]="true"
         ></app-magic-dropdown>
       </div>
-      <div class="inputItem" *ngIf="buttonId=='6' || buttonId=='8'">
-        sdjkfsdkjfhsdjkfhsdjkfhfsd
-      </div>
+
       <div
         class="inputItem"
         *ngIf="buttonId == '0' && componentType == 'components'"
@@ -48,6 +46,14 @@
           [isInsideModal]="true"
           (selectEmitter)="onOptionSelected($event, 'formHeader')"
           [element]="formHeaderContentField"
+        ></app-magic-dropdown>
+      </div>
+
+      <div class="inputItem" *ngIf="componentType == 'newFields'">
+        <app-magic-dropdown
+          [isInsideModal]="true"
+          (selectEmitter)="onOptionSelected($event, 'fieldFetch')"
+          [element]="fieldFetchSource"
         ></app-magic-dropdown>
       </div>
 
@@ -68,6 +74,13 @@
         <app-magic-checkbox
           [isInsideModal]="true"
           [element]="formPartialEdit"
+        ></app-magic-checkbox>
+      </div>
+
+      <div class="inputItem" *ngIf="componentType == 'newFields'">
+        <app-magic-checkbox
+          [isInsideModal]="true"
+          [element]="sendToDevice"
         ></app-magic-checkbox>
       </div>
     </div>

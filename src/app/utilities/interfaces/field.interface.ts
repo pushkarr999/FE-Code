@@ -167,4 +167,7 @@ export default interface FieldInterface {
   access_crt?: boolean;
   access_dlt?: boolean;
   prefixIcon?: any;
+  read?: {
+    getSource?: number;
+  };
 }

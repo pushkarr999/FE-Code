@@ -220,8 +220,13 @@ export class GraphicalViewComponent implements OnInit, OnDestroy {
         }
 
         //re-init flag when route params are changed
-        if (params['magic'] != undefined) {
-          this.isMagicModeEnabled = params['magic'];
+        if (
+          params['magic'] == 'true' &&
+          this.commonService.getMagicModeAccess() == true
+        ) {
+          this.isMagicModeEnabled = true;
+        } else {
+          this.isMagicModeEnabled = false;
         }
       },
     );

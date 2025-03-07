@@ -69,7 +69,10 @@ export class AppComponent {
   ngOnInit() {
     this.iconRegistryService.registerIconsFromSVG();
 
-    if (this.router.url.includes('magic=true')) {
+    if (
+      this.router.url.includes('magic=true') &&
+      this.commonService.getMagicModeAccess() == true
+    ) {
       this.magicModeEnabled = true;
     }
     this.magicToggleSubscription = this.commonService

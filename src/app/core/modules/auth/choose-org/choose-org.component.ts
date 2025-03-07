@@ -265,6 +265,19 @@ export class ChooseOrgComponent implements OnInit {
           const emailId = getTokenResult.body.result.email;
           const orgName = getTokenResult.body.result.orgs[0].orgs_name;
           const userName = getTokenResult.body.result.name;
+
+
+          const hasDeveloperModeAccess =
+          getTokenResult.body.result.developermode;
+          const hasWorkflowAccess =
+          getTokenResult.body.result.hasWorkflowAccess;
+          const hasMagicModeAccess = getTokenResult.body.result.magicmode;
+
+          this.commonService.setDeveloperAccess(hasDeveloperModeAccess);
+          this.commonService.setWorkflowAccess(hasWorkflowAccess);
+          this.commonService.setMagicModeAccess(hasMagicModeAccess);
+
+
           const data = {
             orgId: orgId,
             userId: userId,

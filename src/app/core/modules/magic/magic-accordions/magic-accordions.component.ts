@@ -1511,22 +1511,20 @@ export class MagicAccordionsComponent implements OnInit, OnChanges {
           ),
       );
       //Handling exceptional case for m2o and dbType influx
-      console.log('Valoptions for magic acc', this.element,this.gridElement);
       if (
         this.element.fType === 7 &&
         // this.element['dbConfig.dbType'] === 1 &&
         this.gridElement?.parentGrid == 'form'
       ) {
-        const modelFields:any=this.commonService.getNavbarFieldsData()
+        const modelFields: any = this.commonService.getNavbarFieldsData();
 
-        console.log('modelFields ',modelFields)
-        const relatedModal=modelFields.find((field:any)=>{
-          if(field.key==this.element['relation.source']){
-            return field
+        console.log('modelFields ', modelFields);
+        const relatedModal = modelFields.find((field: any) => {
+          if (field.key == this.element['relation.source']) {
+            return field;
           }
-        })
-        if(relatedModal.dbConfig.dbType==1){
-
+        });
+        if (relatedModal.dbConfig.dbType == 1) {
           valueoptions.push({
             key: 60,
             label: 'Text (Timeseries)',

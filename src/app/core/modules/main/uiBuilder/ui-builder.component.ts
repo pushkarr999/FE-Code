@@ -210,7 +210,10 @@ export class UiBuilderComponent {
       this.autoHeight = false;
     }
 
-    if (this.router.url.includes('magic=true')) {
+    if (
+      this.router.url.includes('magic=true') &&
+      this.commonService.getMagicModeAccess() == true
+    ) {
       this.isMagic = true;
     }
     this.activatedRouteSubscription = this.activatedRoute.queryParams.subscribe(
@@ -371,7 +374,10 @@ export class UiBuilderComponent {
     }
     this.magicModeEnabled = this.commonService.getMagicMode();
 
-    if (this.router.url.includes('magic=true')) {
+    if (
+      this.router.url.includes('magic=true') &&
+      this.commonService.getMagicModeAccess() == true
+    ) {
       this.magicModeEnabled = true;
     }
 

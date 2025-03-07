@@ -1728,9 +1728,9 @@ export const REV_VALUETYPE_ENUM = {
   ARRAY_OF_FLOAT: 8,
   ARRAY_OF_OBJECT: 9,
 };
-export const fValueTransformBasedOnValRepresentation:any={
-  60:{useUnits:true}
-}
+export const fValueTransformBasedOnValRepresentation: any = {
+  60: { useUnits: true },
+};
 
 export const rowsBasedOnValRepresentation: any = {
   // 11: { useValOptions: false, rows: 3 }, // For valRepresentation 11, use rows=3
@@ -1894,7 +1894,7 @@ export const ALL_VALREPS_FOR_MAGIC_ACCORDION: any[] = [
     label: 'Chip',
     valRepresentation: 8,
     canEdit: true,
-    visibleTypes: [1, 2, 3],
+    visibleTypes: [1, 2, 3,4],
     visibleParentGrids: [1, 4, 2],
   },
   {
@@ -1959,7 +1959,7 @@ export const ALL_VALREPS_FOR_MAGIC_ACCORDION: any[] = [
     valRepresentation: 19,
     canEdit: true,
     visibleTypes: [0, 4],
-    visibleParentGrids: [1, 4, 2],
+    visibleParentGrids: [1, 4],
   },
   {
     key: 20,
@@ -2065,7 +2065,7 @@ export const ALL_VALREPS_FOR_MAGIC_ACCORDION: any[] = [
     visibleTypes: [5, 17, 18, 9],
     visibleParentGrids: [1, 4, 2],
   },
-  
+
   {
     key: 27,
     label: 'Form',
@@ -2154,4 +2154,9 @@ export const DEFAULT_VALREPS_FOR_TABLE: any = {
     edit: 17,
     read: 0,
   },
+};
+
+export const FORM_READ_SOURCE = {
+  SOFTWARE: 0,
+  HARDWARE: 1,
 };

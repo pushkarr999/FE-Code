@@ -156,7 +156,10 @@ export class TabsComponent implements AfterViewInit {
     );
 
     // this.magicModeEnabled = this.commonService.getMagicMode();
-    if (this.route.url.includes('magic=true')) {
+    if (
+      this.route.url.includes('magic=true') &&
+      this.commonService.getMagicModeAccess() == true
+    ) {
       this.magicModeEnabled = true;
     } else {
       this.magicModeEnabled = false;
@@ -890,7 +893,7 @@ export class TabsComponent implements AfterViewInit {
         const tabId = activeTabElement[0].getAttribute('id');
         const id = tabId?.slice(0, tabId.indexOf('tab'));
         if (id) {
-          this.changeTab({ key: id }, this.activeTabIndex);
+          this.changeTab({ key: id }, this.activeTabIndex, true, true);
         }
       }
 
@@ -980,26 +983,19 @@ export class TabsComponent implements AfterViewInit {
     this.changeTabPolicy();
   }
 
-  changeTab(tab: any, index: number, cta = true) {
+  changeTab(tab: any, index: number, cta = true, hamburger: boolean) {
     //Setting timeout so that the close operation is done first
     setTimeout(() => {
       const containerElement = this.scrollableTabHeader.nativeElement;
 
       // Scroll to the right if the tab is beyond the visible range
       if (index > this.visibleTabEnd) {
-        const differences = Math.abs(
-          this.visibleTabEnd - containerElement.scrollLeft,
-        );
-        console.log(
-          'Change tab triggereddd visibleEnd ',
-          (index - this.visibleTabEnd) * this.tabWidth,
-          ' difference ',
-          differences,
-        );
-        containerElement.scrollBy({
-          left: (index - this.visibleTabEnd) * this.tabWidth,
-          behavior: 'smooth',
-        });
+        if (hamburger) {
+          containerElement.scrollBy({
+            left: (index - this.visibleTabEnd) * this.tabWidth,
+            behavior: 'smooth',
+          });
+        }
         this.visibleTabStart = index - this.noOfTabs + 1;
         this.visibleTabEnd = this.visibleTabStart + this.noOfTabs - 1;
         this.checkPagination();
@@ -1007,19 +1003,12 @@ export class TabsComponent implements AfterViewInit {
 
       // Scroll to the left if the tab is before the visible range
       if (index < this.visibleTabStart) {
-        const differences = Math.abs(
-          this.visibleTabStart - containerElement.scrollLeft,
-        );
-        console.log(
-          'Change tab triggereddd visibleStart ',
-          -(this.visibleTabStart - index) * this.tabWidth,
-          ' difference ',
-          differences,
-        );
-        containerElement.scrollBy({
-          left: -(this.visibleTabStart - index) * this.tabWidth,
-          behavior: 'smooth',
-        });
+        if (hamburger) {
+          containerElement.scrollBy({
+            left: -(this.visibleTabStart - index) * this.tabWidth,
+            behavior: 'smooth',
+          });
+        }
         this.visibleTabStart = index;
         this.visibleTabEnd = this.visibleTabStart + this.noOfTabs - 1;
         this.checkPagination();
@@ -1036,6 +1025,14 @@ export class TabsComponent implements AfterViewInit {
         structuredClone(this.activeTabKey),
         tab,
       );
+      if (this.magicModeEnabled && hamburger) {
+        if (this.activeTabKey !== undefined)
+          this.commonService.setSelectedElement({
+            key: this.activeTabKey,
+            grid: GRID_TYPES[3],
+            gridKey: this.gridKey,
+          });
+      }
 
       let containerKey = Object.keys(
         this.element.childs[this.activeTabKey]['1240'].childs,
@@ -1421,12 +1418,19 @@ export class TabsComponent implements AfterViewInit {
           this.cloneTabs = structuredClone(this.element.childs);
           this.lastTab();
           this.tabIndex = 0;
-          this.changeTab(newField, this.lastTabIndex, false);
+          this.commonService.setTabIndexes(this.element.key, this.lastTabIndex);
+          this.changeTab(newField, this.lastTabIndex, false, true);
           // this.commonService.changePage(0);
           floatingWindow['fieldviews_id'] = this.fieldViewData[0]._id;
           console.log('Sending data to floating window ', floatingWindow);
 
           this.commonService.setSelectedElement({
+            key: id,
+            grid: GRID_TYPES[3],
+            gridKey: this.gridKey,
+          });
+
+          this.commonService.setSelectedElementKey({
             key: id,
             grid: GRID_TYPES[3],
             gridKey: this.gridKey,
@@ -1735,7 +1739,7 @@ export class TabsComponent implements AfterViewInit {
               if (apiResponse.success) {
                 console.log('!! response from updateAPI', fieldViewResult);
                 this.cloneTabs = structuredClone(this.element.childs);
-
+                this.tabs = this.element.childs;
                 let keys = Object.keys(this.cloneTabs).sort((a, b) => {
                   const valueA = this.cloneTabs[a][1240].layout.x;
                   const valueB = this.cloneTabs[b][1240].layout.x;

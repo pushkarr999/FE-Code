@@ -34,7 +34,10 @@
         class="view"
         [ngStyle]="{
           visibility:
-            selectedCollection != 'workflows' && index == 3
+            (selectedCollection != 'workflows' && index == 3) ||
+            (selectedCollection == 'workflows' &&
+              index == 3 &&
+              hasWorkflowAccess == false)
               ? 'hidden'
               : 'visible',
         }"

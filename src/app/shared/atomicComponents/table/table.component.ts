@@ -1042,8 +1042,14 @@ export class TableComponent implements OnChanges, AfterViewInit {
           this.collection = params['collection'];
         }
 
-        if (params['magic'] != undefined) {
-          this.magicModeEnabled = params['magic'];
+        if (
+          params['magic'] != undefined &&
+          params['magic'] == 'true' &&
+          this.commonService.getMagicModeAccess() == true
+        ) {
+          this.magicModeEnabled = true;
+        } else {
+          this.magicModeEnabled = false;
         }
 
         if (this.router.url.includes('list?')) {
@@ -1426,7 +1432,8 @@ export class TableComponent implements OnChanges, AfterViewInit {
                 data['isFieldList'] = true;
                 data['type'] = 'addExistingField';
                 data['gridKey'] = this.gridKey;
-                data['availableSpace'] = this.maxColumnsInTable - this.totalColumnsInTable;
+                data['availableSpace'] =
+                  this.maxColumnsInTable - this.totalColumnsInTable;
                 data['gridType'] = 'table';
                 data['layout'] = {
                   x:
@@ -1776,7 +1783,7 @@ export class TableComponent implements OnChanges, AfterViewInit {
     if (this.socketsConnected && this.socketsConnected.length > 0) {
       this.socketsConnected.forEach((socket) => {
         this.socketService.leaveRoom(
-          this.collection + socket._id,
+          this.collection + '_' + socket._id,
           socket.socket,
         );
       });
@@ -1921,15 +1928,14 @@ export class TableComponent implements OnChanges, AfterViewInit {
 
     if (!magicModeEnabled) {
       let cta = column.cta;
-      console.log('calling cta ',cta,column)
+
       //this cta routes
       if (
         cta !== undefined &&
         column.key !== 'check' &&
         column.key !== 'kebabMenu' &&
         this.clickedCheckBoxes.length == 0 &&
-        !this.isM2oCTA(column.cta)
-         &&
+        !this.isM2oCTA(column.cta) &&
         cta['click'].type == 1
       ) {
         cta['click'].detail.url = row['_id'];
@@ -2019,7 +2025,7 @@ export class TableComponent implements OnChanges, AfterViewInit {
         this.commonService.callCta(column);
       } else if (
         column.key !== 'kebabMenu' &&
-        this.clickedCheckBoxes.length == 0 
+        this.clickedCheckBoxes.length == 0
         // &&
         // cta !== undefined &&
         // cta['click'].type == 1

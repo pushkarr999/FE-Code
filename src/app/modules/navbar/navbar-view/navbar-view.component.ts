@@ -64,7 +64,11 @@ export class NavbarViewComponent {
 
     //   }
     // });
-    if (this.route.url.includes('magic=true')) this.magicModeEnabled = true;
+    if (
+      this.route.url.includes('magic=true') &&
+      this.commonService.getMagicModeAccess() == true
+    )
+      this.magicModeEnabled = true;
     else this.magicModeEnabled = false;
     this.getViewMap();
 

@@ -113,8 +113,11 @@ export const makeGridsterPolicy = (
           fields[fieldIndex].fType == 21)
       ) {
         if (roleId != undefined) {
+          let isVisible = fields[fieldIndex].access?.view?.includes(roleId);
+          let canEdit = fields[fieldIndex].access?.control?.includes(roleId);
           if (
             fields[fieldIndex].fType == 21 &&
+            isVisible &&
             fields[fieldIndex]?.relation?.source != null
           ) {
             let relationKey = fields[fieldIndex].relation?.source;
@@ -122,14 +125,11 @@ export const makeGridsterPolicy = (
             if (relationKey) {
               modelField = findObjectByKey(policy, relationKey);
               if (roleId != undefined && modelField != null) {
-                const isVisible = modelField.access?.view?.includes(roleId);
-                const canEdit = modelField.access?.control?.includes(roleId);
+                isVisible = modelField.access?.view?.includes(roleId);
+                canEdit = modelField.access?.control?.includes(roleId);
               }
             }
           }
-
-          const isVisible = fields[fieldIndex].access?.view?.includes(roleId);
-          const canEdit = fields[fieldIndex].access?.control?.includes(roleId);
 
           //!Don't know why it was added but overriding actual isVisible and isEditable value
           // fields[fieldIndex].isVisible = isVisible;
@@ -172,25 +172,26 @@ export const makeGridsterPolicy = (
         structuredClone(fields[fieldIndex]),
         fields[fieldIndex].access_view,
       );
-      if (fields[fieldIndex].access_view) {
-        if (
-          fields[fieldIndex].visible?.isVisible &&
-          fields[fieldIndex].visible != undefined &&
-          fields[fieldIndex].visible?.condition != undefined &&
-          fields[fieldIndex].visible?.condition?.expr != undefined &&
-          (fields[fieldIndex].visible?.condition?.expr as string).length > 0
-        ) {
-          evaluateVisibleCondtions(fields[fieldIndex], data, policy);
-        } else {
-          console.log(
-            'roless isvisible?f',
-            structuredClone(fields[fieldIndex]),
-          );
-          fields[fieldIndex].visible.isVisible =
-            fields[fieldIndex].visible?.isVisible &&
-            fields[fieldIndex].access_view;
-        }
-      }
+
+      // if (fields[fieldIndex].access_view) {
+      //   if (
+      //     fields[fieldIndex].visible?.isVisible &&
+      //     fields[fieldIndex].visible != undefined &&
+      //     fields[fieldIndex].visible?.condition != undefined &&
+      //     fields[fieldIndex].visible?.condition?.expr != undefined &&
+      //     (fields[fieldIndex].visible?.condition?.expr as string).length > 0
+      //   ) {
+      //     evaluateVisibleCondtions(fields[fieldIndex], data, policy);
+      //   } else {
+      //     console.log(
+      //       'roless isvisible?f',
+      //       structuredClone(fields[fieldIndex]),
+      //     );
+      //     fields[fieldIndex].visible.isVisible =
+      //       fields[fieldIndex].visible?.isVisible &&
+      //       fields[fieldIndex].access_view;
+      //   }
+      // }
 
       //make copy of properties and insert into policy (for showing og data in magic navbar)
       let originalDataCopy: any = {};
@@ -330,15 +331,29 @@ export const makeGridsterPolicy = (
     policy[element] = structuredClone(
       insertFieldViewsIntoScreenSize(policy[element]),
     );
-    if (policy[element] && policy[element]['1240'] && isPresent(policy[element]['1240'].valRepresentation)
-      && isPresent(fValueTransformBasedOnValRepresentation[policy[element]['1240'].valRepresentation])
+    if (
+      policy[element] &&
+      policy[element]['1240'] &&
+      isPresent(policy[element]['1240'].valRepresentation) &&
+      isPresent(
+        fValueTransformBasedOnValRepresentation[
+          policy[element]['1240'].valRepresentation
+        ],
+      )
     ) {
-      const transformObject = fValueTransformBasedOnValRepresentation[policy[element]['1240'].valRepresentation]
-      console.log('$USE UNIT', (policy[element] as any)?.unit)
-      if(transformObject.useUnits){
-        addUnits(policy[element])
+      const transformObject =
+        fValueTransformBasedOnValRepresentation[
+          policy[element]['1240'].valRepresentation
+        ];
+      console.log('$USE UNIT', (policy[element] as any)?.unit);
+      if (transformObject.useUnits) {
+        addUnits(policy[element]);
       }
+    }
 
+    if (policy[element] != undefined && policy[element]['1240'] !== undefined) {
+      policy[element]['1240'].isVisible =
+        policy[element]['1240']?.isVisible && policy[element].access_view;
     }
 
     if (policy[element].childs) {
@@ -372,25 +387,30 @@ export const makeGridsterPolicy = (
   }
   return policy;
 };
-export function addUnits(field:FieldInterface){
-  console.log('$USE UNIT', field.fValue,(field as any)?.unit)
-let value=structuredClone(field.fValue)
-  if ( isPresent((field as any)?.unit?.condition.expr) && isPresent(field.fValue) &&(field as any)?.unit?.autoScalling) {
+export function addUnits(field: FieldInterface) {
+  console.log('$USE UNIT', field.fValue, (field as any)?.unit);
+  let value = structuredClone(field.fValue);
+  if (
+    isPresent((field as any)?.unit?.condition.expr) &&
+    isPresent(field.fValue) &&
+    (field as any)?.unit?.autoScalling
+  ) {
     const data = field.fValue;
-    value= evaluateFunction((field as any)?.unit?.condition.expr, data, [])
-  }
-  else if ( isPresent((field as any)?.unit?.value) && isPresent(field.fValue)) {
-    value = value + ' ' + (field as any)?.unit?.value
+    value = evaluateFunction((field as any)?.unit?.condition.expr, data, []);
+  } else if (
+    isPresent((field as any)?.unit?.value) &&
+    isPresent(field.fValue)
+  ) {
+    value = value + ' ' + (field as any)?.unit?.value;
   }
 
-  if ( isPresent((field as any)?.unit?.resolution) && isPresent(field.fValue)) {
-    value = limitDecimalInString(value, (field as any)?.unit?.resolution)
+  if (isPresent((field as any)?.unit?.resolution) && isPresent(field.fValue)) {
+    value = limitDecimalInString(value, (field as any)?.unit?.resolution);
   }
-  if(isNotPresent(value)){
-    field.fValue=value
-  }
-  else{
-    field.fValue.value=value
+  if (isNotPresent(value)) {
+    field.fValue = value;
+  } else {
+    field.fValue.value = value;
   }
 }
 export function limitDecimalInString(input: string, decimalPlaces: number) {
@@ -2153,18 +2173,19 @@ export function jsonToInfix(json: any) {
       }
 
       // Base case: single condition
-      return `${expression.field} ${expression.operator} ${typeof expression.value === 'string'
-        ? [
-          REV_TYPE_ENUM['DATETIME'],
-          REV_TYPE_ENUM['DATE'],
-          REV_TYPE_ENUM['TIME'],
-        ].includes(expression.fType)
-          ? convertToEpoch(expression.value, expression)
-          : `'${expression.value}'`
-        : Array.isArray(expression.value)
-          ? `[${expression.value.map((v: any) => `'${v}'`).join(', ')}]`
-          : expression.value
-        }`;
+      return `${expression.field} ${expression.operator} ${
+        typeof expression.value === 'string'
+          ? [
+              REV_TYPE_ENUM['DATETIME'],
+              REV_TYPE_ENUM['DATE'],
+              REV_TYPE_ENUM['TIME'],
+            ].includes(expression.fType)
+            ? convertToEpoch(expression.value, expression)
+            : `'${expression.value}'`
+          : Array.isArray(expression.value)
+            ? `[${expression.value.map((v: any) => `'${v}'`).join(', ')}]`
+            : expression.value
+      }`;
     } else if (expression.operator) {
       // Recursive case: handle nested expressions
       const subExpressions = expression.expression.map(buildInfix);
@@ -2290,8 +2311,9 @@ export function showAPIStatus(data: any, result: string, api?: string): any {
       } else if (api == 'mail') {
         msg.data.message = `${successCount} out of ${dataLength} emails sent successfully`;
       } else {
-        msg.data.message = `${successCount} out of ${dataLength} ${api + 'd'
-          } successfully`;
+        msg.data.message = `${successCount} out of ${dataLength} ${
+          api + 'd'
+        } successfully`;
       }
     } else {
       msg.data['isSuccess'] = true;
@@ -2922,7 +2944,7 @@ export function parseTypeSelectionAndM2MField(
               return ` ${value[element.key as string].value} \n \n ${ist_time} `;
             }
             return ` ${value[element.key as string].value}`;
-            return value
+            return value;
           } else {
             if (
               value[element.key as string] &&
@@ -3108,7 +3130,7 @@ export function fixLayoutWithScreenSize(
     // Fetch rowConfig based on valRepresentation
     const rowConfig =
       rowsBasedOnValRepresentation[
-      element[screenSize]?.valRepresentation || element.valRepresentation
+        element[screenSize]?.valRepresentation || element.valRepresentation
       ];
     if (element.key == 'datatabletesting') {
       console.log('TABLE CARD LAYOUT ', element);
@@ -3268,7 +3290,7 @@ export function fixLayoutWithScreenSize(
 
     const rowConfig =
       rowsBasedOnValRepresentation[
-      element[screenSize]?.valRepresentation || element.valRepresentation
+        element[screenSize]?.valRepresentation || element.valRepresentation
       ];
     if (element && element.layout && !rowConfig.ignoreElement) {
       layoutData[elementKey].childs = sortChildsBasedOnY(
@@ -3511,15 +3533,24 @@ export function changeDataInPolicy(
       // addUnits(field)
       // data[field.key];
       field['1240'].fValue = parseTypeSelectionAndM2MField(field, data);
-      if ( field &&  field['1240'] && isPresent( field['1240'].valRepresentation)
-        && isPresent(fValueTransformBasedOnValRepresentation[ field['1240'].valRepresentation])
+      if (
+        field &&
+        field['1240'] &&
+        isPresent(field['1240'].valRepresentation) &&
+        isPresent(
+          fValueTransformBasedOnValRepresentation[
+            field['1240'].valRepresentation
+          ],
+        )
       ) {
-        const transformObject = fValueTransformBasedOnValRepresentation[ field['1240'].valRepresentation]
-        console.log('$USE UNIT', ( field as any)?.unit)
-        if(transformObject.useUnits){
-          addUnits( field)
+        const transformObject =
+          fValueTransformBasedOnValRepresentation[
+            field['1240'].valRepresentation
+          ];
+        console.log('$USE UNIT', (field as any)?.unit);
+        if (transformObject.useUnits) {
+          addUnits(field);
         }
-  
       }
 
       //  data[field.key];
@@ -3876,9 +3907,9 @@ export function fieldValidationAccordingToValueType(
         }
         if (
           policyItem[1240].valRepresentation ==
-          REV_VAL_REPRESENTATION['DATE_PICKER'] ||
+            REV_VAL_REPRESENTATION['DATE_PICKER'] ||
           policyItem[1240].valRepresentation ==
-          REV_VAL_REPRESENTATION['DATE_TIME_PICKER']
+            REV_VAL_REPRESENTATION['DATE_TIME_PICKER']
         ) {
           inputValue = utcToEpoch(inputValue);
         }
@@ -4241,7 +4272,18 @@ export function applyAffectedv2(
                 checkPolicy,
               );
             const userCredentials = commonservice?.getUserCredentials();
-            const developerMode = commonService?.getDeveloperMode();
+            let developerMode = commonService?.getDeveloperMode();
+            let developerAccess = commonService?.getDeveloperAccess();
+            if (developerMode == true && developerAccess == false) {
+              developerMode = false;
+              commonService?.setDeveloperModeSubscription(developerMode);
+            }
+
+            console.log('$settings.developerModeSubscriptions', developerMode);
+            // const developerAccess = commonService?.getDeveloperAccess()
+            const magicModeAccess = commonService?.getMagicModeAccess();
+            const workflowAccess = commonService?.getWorkflowAccess();
+
             console.log(
               'Logging the visibility data',
               dependentFieldData,
@@ -4250,6 +4292,9 @@ export function applyAffectedv2(
             if (dependentFieldData) {
               dependentFieldData = {
                 ...dependentFieldData,
+                developerAccess: developerAccess,
+                magicModeAccess: magicModeAccess,
+                workflowAccess: workflowAccess,
                 developer: developerMode,
                 userCredentials: userCredentials,
               };

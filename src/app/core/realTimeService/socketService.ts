@@ -41,7 +41,7 @@ export class SocketService {
         window.location.hostname == 'localhost' ||
         window.location.hostname.includes('192.168.1.29')
       ) {
-        socketUrl = 'http://localhost:3000'; //! Change back to uatworkflow
+        socketUrl = 'https://uatworkflow.eazyiot.in/';
       }
       this.socket = io(socketUrl, {
         transports: ['websocket'], // Only allow WebSocket transport
@@ -76,13 +76,13 @@ export class SocketService {
           // console.log('UPDATING TABLE DATA: ', tableData);
 
           Object.values(columnData).forEach((col: any) => {
-            // const valueReturn: any = parseTypeSelectionAndM2MField(
-            //   col,
-            //   tableData,
-            //   true,
-            // );
-            // // console.log('UPDATING TABLE DATA: ', col.key,valueReturn);
-            // fValue[col.key as string] = valueReturn;
+            const valueReturn: any = parseTypeSelectionAndM2MField(
+              col,
+              tableData,
+              true,
+            );
+            // console.log('UPDATING TABLE DATA: ', col.key,valueReturn);
+            fValue[col.key as string] = valueReturn;
           });
           // console.log(' RECEIVED TABLE DATA:', message.data, tableData);
 
@@ -177,7 +177,7 @@ export class SocketService {
     // console.log('$socket, leave room', roomId, socket);
     if (socket) {
       socket.emit('leaveRoom', roomId);
-      socket.off('commonServiceEmitter');
+      // socket.off('commonServiceEmitter');
     }
     // this.socket.disconnect()
   };

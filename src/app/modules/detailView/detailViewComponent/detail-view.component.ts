@@ -225,6 +225,8 @@ export class DetailViewComponent implements OnInit, OnDestroy {
   numberOfGridsForLoaderInit: number = 0;
   @ViewChild('bodyContainer') bodyContainer!: ElementRef;
   foundValueTypeField: any;
+  commonReadSource!: number;
+  typeReadSource!: number;
   sendMsg() {
     this.socketService.sendMessage(
       this.resourceId,
@@ -245,7 +247,10 @@ export class DetailViewComponent implements OnInit, OnDestroy {
       }
     }, 500);
 
-    if (this.route.url.includes('magic=true')) {
+    if (
+      this.route.url.includes('magic=true') &&
+      this.commonService.getMagicModeAccess() == true
+    ) {
       this.isMagicModeEnabled = true;
     }
 
@@ -423,7 +428,10 @@ export class DetailViewComponent implements OnInit, OnDestroy {
           this.commonService.setPreviousUrl(params['tabId']);
         }
 
-        if (this.route.url.includes('magic=true')) {
+        if (
+          this.route.url.includes('magic=true') &&
+          this.commonService.getMagicModeAccess() == true
+        ) {
           this.isMagicModeEnabled = true;
         } else {
           this.isMagicModeEnabled = false;
@@ -464,6 +472,11 @@ export class DetailViewComponent implements OnInit, OnDestroy {
             } else {
               const qParams = this.activatedRoute.snapshot.queryParams;
               let developerMode = this.commonService.getDeveloperMode();
+              let developerAccess = this.commonService.getDeveloperAccess();
+              if (developerMode == true && developerAccess == false) {
+                developerMode = false;
+                this.commonService.setDeveloperModeSubscription(developerMode);
+              }
               this.route.navigate(['list'], {
                 queryParams: {
                   key: this.navigationKey,
@@ -516,7 +529,12 @@ export class DetailViewComponent implements OnInit, OnDestroy {
           ) {
             console.log('trigger getViewMap', data);
             this.viewMapDataArray = currentDataArray;
-            const developerMode = this.commonService.getDeveloperMode();
+            let developerMode = this.commonService.getDeveloperMode();
+            let developerAccess = this.commonService.getDeveloperAccess();
+            if (developerMode == true && developerAccess == false) {
+              developerMode = false;
+              this.commonService.setDeveloperModeSubscription(developerMode);
+            }
             const viewMapModeEnabled = this.commonService.getViewMapMode();
             if (this.resourceId == undefined && !viewMapModeEnabled) {
               if (!this.collection.includes('workflows'))
@@ -1753,12 +1771,13 @@ export class DetailViewComponent implements OnInit, OnDestroy {
       source: this.collection,
       version: value.version,
     };
-    console.log('calling import Api')
-    this.isBodyLoading=false
+    console.log('calling import Api');
+    this.isBodyLoading = true;
+    this.bodyContainer.nativeElement.style.display = 'none';
     this.backendService.importResourceType(publishData).subscribe(
       (result: any) => {
-    this.isBodyLoading=false
-
+        this.isBodyLoading = false;
+        this.bodyContainer.nativeElement.style.display = 'block';
         console.log('$Asset successfully Updated ', result);
         this.snackBar.openFromComponent(ToasterComponent, {
           duration: 5000,
@@ -1784,8 +1803,8 @@ export class DetailViewComponent implements OnInit, OnDestroy {
         // });
       },
       (err) => {
-    this.isBodyLoading=false
-
+        this.isBodyLoading = false;
+        this.bodyContainer.nativeElement.style.display = 'block';
         console.log('$Asset update error', err);
         this.snackBar.openFromComponent(
           ToasterComponent,
@@ -1918,6 +1937,11 @@ export class DetailViewComponent implements OnInit, OnDestroy {
   }
   navigateToDeviceDetailPage(field: FieldInterface) {
     let developerMode = this.commonService.getDeveloperMode();
+    let developerAccess = this.commonService.getDeveloperAccess();
+    if (developerMode == true && developerAccess == false) {
+      developerMode = false;
+      this.commonService.setDeveloperModeSubscription(developerMode);
+    }
     // detail?collection=devices&magic=true&tabId=00013212&collectionId=00013212&developer=false
     const modalFields = this.commonService.getNavbarFields();
     const deviceFieldId = modalFields['devices'];
@@ -2044,6 +2068,7 @@ export class DetailViewComponent implements OnInit, OnDestroy {
         this.viewMapType = data.vType;
         this.entireTypeViewMap = structuredClone(data);
         this.commonService.setResourceType(data.vType);
+        this.typeReadSource = data.readSource;
         this.viewMapTypes[1] = { _id: data.vType };
       } else if (
         data.vType == '00000000' &&
@@ -2056,6 +2081,7 @@ export class DetailViewComponent implements OnInit, OnDestroy {
         this.viewMapTypes[0] = { _id: '00000000' };
         genericData = data;
         fetchGenericViewMap = true;
+        this.commonReadSource = data.readSource;
         this.entireCommonViewMap = structuredClone(data);
       } else if (data.viewType == 4) {
         this.widgetViewMaps.push(structuredClone(data));
@@ -2284,13 +2310,14 @@ export class DetailViewComponent implements OnInit, OnDestroy {
           query: `_id eq 'readResource' `,
         };
       }
+      // const getSource =
       const data = {
         orgs_id: userCredentials.orgId,
         users_id: userCredentials.userId,
         roles_id: userCredentials.roleId,
         fields: newFieldFormat,
         fieldViews: fieldviews_id.filter((fv_id) => fv_id != null),
-        conditionSource: `getSource eq ${readSource}`,
+        conditionSource: `getSource eq ${isGeneric && this.commonReadSource != undefined ? this.commonReadSource : this.typeReadSource != undefined ? this.typeReadSource : readSource}`,
         collection: this.collection,
       };
       //this loader should only come in user mode
@@ -3112,6 +3139,13 @@ export class DetailViewComponent implements OnInit, OnDestroy {
                   this.commonService.resetGlobalFormValue();
                   const qParams = this.activatedRoute.snapshot.queryParams;
                   let developerMode = this.commonService.getDeveloperMode();
+                  let developerAccess = this.commonService.getDeveloperAccess();
+                  if (developerMode == true && developerAccess == false) {
+                    developerMode = false;
+                    this.commonService.setDeveloperModeSubscription(
+                      developerMode,
+                    );
+                  }
                   this.snackBar.openFromComponent(
                     ToasterComponent,
                     showAPIStatus(result.data, result.message),
@@ -3229,6 +3263,13 @@ export class DetailViewComponent implements OnInit, OnDestroy {
                 let error = false;
 
                 let developerMode = this.commonService.getDeveloperMode();
+                let developerAccess = this.commonService.getDeveloperAccess();
+                if (developerMode == true && developerAccess == false) {
+                  developerMode = false;
+                  this.commonService.setDeveloperModeSubscription(
+                    developerMode,
+                  );
+                }
 
                 result.data.forEach((d: any) => {
                   if (!API_SUCCESS.includes(d.status)) {

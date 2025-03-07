@@ -89,7 +89,7 @@ export class PopupComponent implements OnInit, AfterViewInit {
       },
     },
     visibility: 1,
-    edit: { isEditable: false },
+    edit: { isEditable: true },
     key: 'devices',
     _id: '00000303',
     fieldviews_id: '00001303',
@@ -654,7 +654,7 @@ export class PopupComponent implements OnInit, AfterViewInit {
             else {
               value = newCode;
             }
-            console.log('Value for newCOde', value,);
+            console.log('Value for newCOde', value);
           } else if (typeof newCode === 'string') {
             value = JSON.parse(newCode);
           } else {

@@ -168,6 +168,7 @@
   }
   ::ng-deep .mat-mdc-form-field-flex {
     height: inherit !important;
+    min-height: unset !important;
   }
 
   ::ng-deep
@@ -263,10 +264,10 @@
 }
 
 .modeIcons:hover {
-  background-color: #e9ecef;
+  background-color: #dee2e6;
 }
 .modeIcons:active {
-  background-color: #e9ecef;
+  background-color: #ced4da;
 }
 
 .color-swatches {
@@ -278,7 +279,8 @@
 .currentColor {
   height: 21px;
   // padding: 0;
-  width: 200px;
+  width: 156px;
+  padding-left: 44px;
   border: 1px solid #adb5bd;
   border-radius: 4px;
   font-size: 0.75rem;
@@ -305,11 +307,25 @@
   display: flex;
   flex-direction: row;
   padding: 4px 16px;
+  max-height: 32px;
+  padding-right: 12px;
   align-items: center;
   justify-content: space-between;
+  cursor: pointer;
 }
 .colorItem:hover {
-  background-color: #f9f9f9;
+  background-color: #f8f9fa;
+}
+.colorItem:active {
+  background-color: #e9ecef;
+}
+
+.colorName {
+  color: #6c757d;
+  max-width: 126px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 ::ng-deep .IroSlider {
@@ -345,7 +361,7 @@
   height: 12px;
   width: 188px;
   margin-top: 0.5rem;
-  border: 1px solid rgb(173, 181, 189);
+  border: 1.2px solid rgb(173, 181, 189);
   background: linear-gradient(
     to right,
     rgba(255, 0, 0, 0.92) 0%,
@@ -353,26 +369,33 @@
     rgb(255, 255, 255) 50%
   );
   border-radius: 5px;
-  margin-bottom: 20px;
+  margin-bottom: 14px;
   position: relative;
 }
 
 .gradient-stop {
-  // position: absolute;
-  // width: 12px;
-  // height: 12px;
-  // border-radius: 50%;
-  // border: 1px solid #000;
-  // transform: translateX(-50%);
-  // cursor: pointer;
   position: absolute;
-  top: -12px;
+  cursor: pointer;
+  top: -13px;
   height: 8px;
   width: 8px;
   border-radius: 2px;
-  border: 1px solid rgb(52, 58, 64);
+  border: 1.6px solid rgb(52, 58, 64);
   left: 0%;
   background: rgb(255, 0, 0);
+  border-bottom-left-radius: 0px;
+}
+
+.triangleBorder {
+  position: relative;
+  top: 9px;
+  left: -0.8px;
+  width: 0;
+  height: 0;
+  border-right: 2.5px solid transparent;
+  border-top: 2px solid #333;
+  transform: scale(1.5);
+  transform-origin: center;
 }
 
 .stopsHeader {
@@ -388,6 +411,9 @@
   display: flex;
   flex-direction: column;
   gap: 5px;
+  height: 172px;
+  overflow: auto;
+  overflow-x: hidden;
 }
 
 .stop-item {
@@ -402,7 +428,7 @@
 }
 
 .stop-item input[type="number"] {
-  width: 24px;
+  width: 20px;
   height: 20px;
   border: 1px solid #adb5bd;
   // margin-right: 8px;
@@ -433,14 +459,63 @@ button {
   font-family: Poppins;
 }
 
+.addButton {
+  height: 20px;
+  width: 20px;
+  margin-right: 7px;
+  border-radius: 4px;
+  margin-top: 2px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.addButton:hover,
+.removeButton:hover {
+  background-color: #e9ecef;
+}
+
+.addButton:active,
+.removeButton:active {
+  background-color: #d9dde1;
+}
+
+.removeButton {
+  justify-content: center;
+  height: 20px;
+  width: 20px;
+  border-radius: 4px;
+  display: flex;
+  align-items: center;
+}
+
 .color-Opacity {
   border-radius: 4px;
   border: 1px solid #adb5bd;
   width: 130px;
-  height: 20px;
+  height: 22px;
   display: flex;
   align-items: center;
   justify-content: space-between;
+}
+
+.colorPickerBox {
+  height: 15px;
+  width: 15px;
+  border-radius: 2px;
+  margin-left: 8px;
+  border: 1px solid #adb5bd;
+  cursor: pointer;
+}
+
+.inputOpacity {
+  border: none;
+  background: none;
+  width: 34px;
+  padding-inline-start: 4px;
+  border-left: 1px solid #adb5bd;
+  border-bottom-left-radius: 0px;
+  border-top-left-radius: 0px;
 }
 
 span {
@@ -461,18 +536,22 @@ input:focus {
 /* For WebKit browsers like Chrome, Safari */
 .no-spinner::-webkit-outer-spin-button,
 .no-spinner::-webkit-inner-spin-button {
-  -webkit-appearance: none;
-  margin: 0;
+  -webkit-appearance: none !important;
+  -moz-appearance: textfield !important;
+  margin: 0 !important;
 }
 
 /* For Firefox */
 .no-spinner {
-  -moz-appearance: textfield;
+  // appearance: textfield !important;
+  -moz-appearance: textfield !important;
 }
 
 /* Optional: Style the input for better appearance */
 .no-spinner {
-  -webkit-appearance: none;
-  -moz-appearance: none;
-  appearance: none;
+  -moz-appearance: textfield !important;
+  -webkit-appearance: none !important;
+  // -moz-appearance: none!important;
+  -moz-appearance: textfield !important;
+  appearance: none !important;
 }

@@ -1221,7 +1221,9 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
       // see also
 
       if (val instanceof NavigationEnd) {
-        let editMode = this.router.url.includes('magic=true');
+        let editMode =
+          this.router.url.includes('magic=true') &&
+          this.commonService.getMagicModeAccess() == true;
         const match = val.url.match(/\/([^\/?#]+)/);
         if (editMode && match && match[1] && match[1] !== 'loader') {
           this.changeNavGrid(val.url);
@@ -2245,7 +2247,7 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
     if (
       fieldviews['1240'].valRepresentation === REV_VAL_REPRESENTATION['CHIP']
     ) {
-      fieldviews['1240'].visibility = 2; //Only value
+      fieldviews['1240'].visibility = 3; //Only value
     }
     console.log('$fieldVIWEvalue ', structuredClone(fieldviews));
     if (fieldviews['_id']) {

@@ -11,6 +11,7 @@
         <div
           class="iconGrid"
           style="padding: 8px 0; display: flex; width: calc(100% - 16px)"
+          *ngIf="isChild == false"
         >
           <div class="modeIcons" (click)="showSolidColorMenu()">
             <mat-icon
@@ -33,18 +34,37 @@
             class="color-swatches"
             #colorPickerContainer
             id="colorPicker"
+            [ngStyle]="{ marginTop: isChild ? '1rem' : '' }"
           ></div>
 
           <div style="display: flex; flex-direction: column">
             <label class="hexLabel"> Hex :</label>
+
+            <div
+              class="colorPickerBox"
+              *ngIf="!isGradient"
+              style="
+                margin-right: 4px;
+                top: 21px;
+                left: 4px;
+                position: relative;
+              "
+              [style.background]="
+                colorPickerColor.length > 6
+                  ? convertHexOpacity(colorPickerColor, +colorPickerOpacity)
+                  : ''
+              "
+            ></div>
+
             <input
               class="currentColor"
               [(ngModel)]="colorPickerColor"
-              (input)="onColorInputChange($event)"
+              (input)="onColorInputChange(null)"
               type="text"
             />
 
             <input
+              name="solidOpacity"
               type="number"
               min="0"
               max="100"
@@ -63,9 +83,11 @@
                 top: -24px;
                 left: 168px;
                 position: relative;
+                -moz-appearance: textfield !important;
               "
             />
             <span
+              class="percentLabel"
               style="
                 width: 16px;
                 height: 24px;
@@ -78,10 +100,6 @@
           </div>
         </ng-container>
         <ng-container *ngIf="isGradient">
-          <!-- hello -->
-
-          <!-- <div class="gradientBar" style="height: 12px;width: 200px;"></div> -->
-
           <div class="gradient-container">
             <!-- Gradient Preview -->
             <div
@@ -95,15 +113,15 @@
                 [style.left]="stop.position + '%'"
                 [style.background]="hexToRgba(stop.color, stop.opacity)"
                 (mousedown)="startDrag($event, i)"
-              ></div>
+              >
+                <div class="triangleBorder"></div>
+              </div>
             </div>
 
             <div class="stopsHeader">
               <span> Stops </span>
-              <button
-                (click)="addStop()"
-                [disabled]="gradientStops.length >= 8"
-              >
+              <button class="addButton" (click)="addStop()">
+                <!-- [disabled]="gradientStops.length >= 8" -->
                 +
               </button>
             </div>
@@ -114,6 +132,11 @@
                 *ngFor="let stop of gradientStops; let i = index"
               >
                 <input
+                  name="gradientOpacity"
+                  style="
+                    padding-left: 4px;
+                    -moz-appearance: textfield !important;
+                  "
                   type="number"
                   [(ngModel)]="stop.position"
                   min="0"
@@ -123,30 +146,38 @@
                   class="no-spinner"
                 />
 
-                <div class="color-Opacity">
+                <div class="color-Opacity" (click)="selectedStopIndex = i">
+                  <div
+                    class="colorPickerBox"
+                    [matMenuTriggerFor]="childColorMenu"
+                    #childMenuTrigger="matMenuTrigger"
+                    (click)="onChildMenuOpened(i)"
+                    [style]="{
+                      background: convertHexOpacity(stop.color, stop.opacity),
+                    }"
+                  ></div>
+
                   <input
-                    type="color"
-                    [(ngModel)]="stop.color"
-                    (change)="updateGradient()"
-                  />
-                  <input
+                    class="inputColor"
                     type="text"
                     style="
                       background: none;
-                      width: 48px;
+                      width: 60px;
                       font-size: 12px;
                       border: none;
                     "
+                    (input)="updateGradient()"
                     [(ngModel)]="stop.color"
                   />
 
                   <div>
                     <input
+                      class="inputOpacity"
                       type="number"
                       [(ngModel)]="stop.opacity"
                       min="0"
                       max="100"
-                      (change)="updateGradient()"
+                      (input)="updateGradient(); opacityChanged($event)"
                       class="no-spinner"
                       style="
                         border: none;
@@ -156,13 +187,18 @@
                         border-left: 1px solid #adb5bd;
                         border-bottom-left-radius: 0px;
                         border-top-left-radius: 0px;
+                        -moz-appearance: textfield !important;
                       "
                     />
-                    <span style="margin-left: -16px; margin-right: 4px">%</span>
+                    <span
+                      class="percentage"
+                      style="margin-left: -16px; margin-right: 4px"
+                      >%</span
+                    >
                   </div>
                 </div>
 
-                <button (click)="removeStop(i)">-</button>
+                <button (click)="removeStop(i)" class="removeButton">-</button>
               </div>
             </div>
           </div>
@@ -170,10 +206,13 @@
       </div>
 
       <div class="footer">
-        <app-button
-          (click)="addToLibrary()"
-          [element]="addButtonPolicy"
-        ></app-button>
+        <div>
+          <app-button
+            *ngIf="!isChild"
+            (click)="addToLibrary()"
+            [element]="addButtonPolicy"
+          ></app-button>
+        </div>
         <app-button
           (click)="selectColor()"
           [element]="selectButtonPolicy"
@@ -186,26 +225,84 @@
         <div
           *ngFor="let color of element.valueOptions; let i = index"
           class="colorItem"
-          (click)="assignColor(color.key)"
+          (click)="assignColorFromLibrary(color.key)"
+          [ngStyle]="{
+            padding:
+              !isChild || (isChild && !color.key.startsWith('linear-gradient'))
+                ? ''
+                : '0px',
+          }"
         >
-          <div
-            class="boxAndLabel"
-            style="display: flex; gap: 1rem; align-items: center"
+          <ng-container
+            *ngIf="
+              !isChild || (isChild && !color.key.startsWith('linear-gradient'))
+            "
           >
             <div
-              class="colorBox"
-              [style]="{ background: color.key }"
-              style="height: 16px; width: 16px; border-radius: 2px"
-            ></div>
-            <div class="colorName">{{ color.label }}</div>
-          </div>
-          <mat-icon
-            class="dropdownIcon"
-            [svgIcon]="'delete'"
-            (click)="deleteFromLibrary(color.key)"
-          ></mat-icon>
+              class="boxAndLabel"
+              style="display: flex; gap: 1rem; align-items: center"
+            >
+              <div
+                class="colorBox"
+                [style]="{ background: color.key }"
+                style="
+                  height: 16px;
+                  width: 16px;
+                  border-radius: 2px;
+                  border: 1px solid #adb5bd;
+                "
+              ></div>
+              <div class="colorName" style="color: #6c757d">
+                {{ color.label }}
+              </div>
+            </div>
+            <div
+              class="modeIcons"
+              *ngIf="!isChild"
+              (click)="deleteFromLibrary(color.key, $event)"
+            >
+              <mat-icon
+                class="dropdownIcon"
+                style="width: 14px"
+                [svgIcon]="'delete'"
+              ></mat-icon>
+            </div>
+          </ng-container>
         </div>
       </div>
     </mat-tab>
   </mat-tab-group>
+</div>
+
+<mat-menu
+  class="colorMatMenu"
+  #childColorMenu="matMenu"
+  [backdropClass]="'secondmenu'"
+  xPosition="before"
+  yPosition="below"
+  style="height: 356px; width: 220px"
+  (closed)="onMenuClosed()"
+>
+  <app-color-picker-menu
+    #childRef
+    [element]="childElement"
+    [isChild]="true"
+    (closeMenuOut)="closeChildMenu(childMenuTrigger)"
+    *ngIf="showChild"
+  ></app-color-picker-menu>
+</mat-menu>
+
+<div style="display: none">
+  <svg>
+    <defs>
+      <g id="handle">
+        <path
+          d="M13.75 7C13.75 10.7277 10.7277 13.75 7 13.75C3.27235 13.75 0.25 10.7277 0.25 7C0.25 3.27235 3.27235 0.25 7 0.25C10.7277 0.25 13.75 3.27235 13.75 7ZM7 11.9167C9.71522 11.9167 11.9167 9.71522 11.9167 7C11.9167 4.28478 9.71522 2.08333 7 2.08333C4.28478 2.08333 2.08333 4.28478 2.08333 7C2.08333 9.71522 4.28478 11.9167 7 11.9167Z"
+          fill="#F1F6FC"
+          stroke="black"
+          stroke-width="0.5"
+        />
+      </g>
+    </defs>
+  </svg>
 </div>

@@ -298,14 +298,16 @@ export class FilterContentComponent implements OnChanges {
             if (menuBody && sections) {
               sections.forEach((section: any) => {
                 if (menuBody[section].key !== 'saved') {
-                  for (let val of tempfilterAndGroupBy) {
-                    let childIds = Object.values(menuBody[section].childs);
-                    const child = childIds.find(
-                      (childId: any) => childId._id === val,
-                    ) as any;
-                    if (child) {
-                      child.fValue = true;
-                      this.checkBoxClicked(child, tempfilterAndGroupBy);
+                  if (menuBody[section].childs) {
+                    for (let val of tempfilterAndGroupBy) {
+                      let childIds = Object.values(menuBody[section].childs);
+                      const child = childIds.find(
+                        (childId: any) => childId._id === val,
+                      ) as any;
+                      if (child) {
+                        child.fValue = true;
+                        this.checkBoxClicked(child, tempfilterAndGroupBy);
+                      }
                     }
                   }
                 } else {
@@ -788,7 +790,7 @@ export class FilterContentComponent implements OnChanges {
       // click filters and groupBy fields, And add chips according to value array
       if (menuBody && sections) {
         sections.forEach((section: any) => {
-          if (menuBody[section].key !== 'saved') {
+          if (menuBody[section].key !== 'saved' && menuBody[section].childs) {
             for (let val of dataValueArr) {
               let childIds = Object.values(menuBody[section].childs);
               const child = childIds.find(

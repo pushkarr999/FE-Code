@@ -211,7 +211,10 @@ export class ValOptionsComponent implements OnInit, AfterViewInit {
 
   ngOnInit(): void {
     console.log('elementdata', this.elementData);
-    if (this.router.url.includes('magic=true')) {
+    if (
+      this.router.url.includes('magic=true') &&
+      this.commonService.getMagicModeAccess() == true
+    ) {
       this.magicModeEnabled = true;
     } else {
       this.magicModeEnabled = false;
@@ -296,7 +299,12 @@ export class ValOptionsComponent implements OnInit, AfterViewInit {
       this.labels,
     );
     //setting visibility for devMode button
-    this.isDeveloperMode = this.commonService.getDeveloperMode();
+    let developerMode = this.commonService.getDeveloperMode();
+    let developerAccess = this.commonService.getDeveloperAccess();
+    if (developerMode == true && developerAccess == false) {
+      developerMode = false;
+      this.commonService.setDeveloperModeSubscription(developerMode);
+    }
   }
   ngAfterViewInit(): void {
     setTimeout(() => {
@@ -630,19 +638,19 @@ export class ValOptionsComponent implements OnInit, AfterViewInit {
         if (this.elementData.apiData && this.elementData.apiData != undefined) {
           const userCredentials = this.commonService.getUserCredentials();
           let newValOpts = this.transformData(this.labels);
-          let newKey = this.elementData.apiData.fieldKey
+          let newKey = this.elementData.apiData.fieldKey;
           if (newKey.includes('magicModal')) {
             newKey = newKey.slice(10);
           }
-      let id = this.commonService.getResourceID();
-          console.log("elementData ",this.elementData,id)
+          let id = this.commonService.getResourceID();
+          console.log('elementData ', this.elementData, id);
           if (this.elementData.apiData.fieldKey.includes('magicModal')) {
             id = this.commonService.getMagicModalData().resourceId;
           }
           let newData: any = [
             {
               [newKey]: newValOpts,
-              _id: id ||this.elementData.apiData._id,
+              _id: id || this.elementData.apiData._id,
             },
           ];
           let data: any = {

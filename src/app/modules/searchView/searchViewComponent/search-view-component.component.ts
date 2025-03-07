@@ -27,8 +27,13 @@ export class SearchViewComponent {
 
   ngOnInit() {
     // this.collection = this.route;
-    if (this.route.url.includes('magic=true')) {
+    if (
+      this.route.url.includes('magic=true') &&
+      this.commonService.getMagicModeAccess() == true
+    ) {
       this.isMagicModeEnabled = true;
+    } else {
+      this.isMagicModeEnabled = false;
     }
 
     this.magicModeToggleSubscription = this.commonService

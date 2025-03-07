@@ -138,6 +138,32 @@ export class NewFieldModalComponent implements OnInit, AfterViewInit {
     visibility: 2,
     placeHolder: '',
   };
+
+  sendToDevice: FieldInterface = {
+    name: 'Send To Device',
+    edit: { isEditable: false },
+    fValue: false,
+    visibility: 2,
+    placeHolder: '',
+  };
+
+  fieldFetchSource: FieldInterface = {
+    name: 'Read Source',
+    edit: { isEditable: true },
+    valueOptions: [
+      {
+        key: 1,
+        label: 'Hardware',
+      },
+      {
+        key: 2,
+        label: 'Both',
+      },
+    ],
+    fValue: undefined,
+    placeHolder: 'Choose read source',
+  };
+
   dataTypeField: FieldInterface = {
     name: 'Data Type',
     edit: { isEditable: true },
@@ -199,11 +225,13 @@ export class NewFieldModalComponent implements OnInit, AfterViewInit {
   saveOrNext: boolean = false;
   keyFieldChanged: boolean = false;
   transformedKey: string = '';
+  isHardwareForm: boolean = false;
 
   ngOnInit(): void {
     this.buttonId = this.data?.id;
     this.componentType = this.data?.componentType;
-    console.log("On init of newfield modal",this.data)
+    this.isHardwareForm = this.data?.isHardwareForm;
+
     if (
       this.buttonId == '5' ||
       this.buttonId == '16' ||
@@ -219,6 +247,10 @@ export class NewFieldModalComponent implements OnInit, AfterViewInit {
       this.dataTypeField['valueOptions'] = this.selectValueOptions;
     } else if (this.buttonId == '16' && this.componentType != 'components') {
       this.dataTypeField['valueOptions'] = this.multiSelectValueOptions;
+    }
+
+    if (this.componentType === 'newFields' && !this.isHardwareForm) {
+      this.fieldFetchSource['valueOptions'] = [{ key: 0, label: 'Software' }];
     }
     setTimeout(() => {}, 0);
   }
@@ -275,6 +307,9 @@ export class NewFieldModalComponent implements OnInit, AfterViewInit {
         this.formPartialEdit.edit!.isEditable = false;
       }
     }
+    if (dropdown == 'fieldFetch') {
+      this.sendToDevice.edit!.isEditable = true;
+    }
   }
 
   onNoClick(): void {
@@ -306,6 +341,23 @@ export class NewFieldModalComponent implements OnInit, AfterViewInit {
             this.dataTypeField.fValue,
             10,
           );
+          if (this.componentType == 'newFields') {
+            if (this.fieldFetchSource.fValue == undefined) {
+              this.snackBar.openFromComponent(
+                ToasterComponent,
+                showAPIStatus([], 'Please select Read source', 'mail'),
+              );
+              return;
+            } else {
+              let fValue = this.fieldFetchSource.fValue;
+              this.data.item.data[0]['read'] = {
+                getSource: fValue,
+              };
+              this.data.item.data[0]['updt'] = {
+                sendToDevice: this.sendToDevice.fValue,
+              };
+            }
+          }
 
           this.dialogRef.close(this.data);
           return;
@@ -348,6 +400,24 @@ export class NewFieldModalComponent implements OnInit, AfterViewInit {
                 this.formFetchSource.fValue;
             }
           }
+        }
+      }
+
+      if (this.componentType == 'newFields') {
+        if (this.fieldFetchSource.fValue == undefined) {
+          this.snackBar.openFromComponent(
+            ToasterComponent,
+            showAPIStatus([], 'Please select Read source', 'mail'),
+          );
+          return;
+        } else {
+          let fValue = this.fieldFetchSource.fValue;
+          this.data.item.data[0]['read'] = {
+            getSource: fValue,
+          };
+          this.data.item.data[0]['updt'] = {
+            sendToDevice: this.sendToDevice.fValue,
+          };
         }
       }
       this.dialogRef.close(this.data);

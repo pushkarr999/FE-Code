@@ -36,12 +36,12 @@ export class AddRecourceModalComponent {
   activepage: number = 1;
   searchText: string = '';
   itemsPerpage: number = 20;
-  hoveredRow:any;
+  hoveredRow: any;
   isLoading: boolean = true;
   isApiCalled: boolean = false;
   singleSelected: boolean = false;
   singleSelectedElement: any;
-  maxElementsSelected:boolean = false;
+  maxElementsSelected: boolean = false;
   singleSelectedID: any = '';
   isRelationalModal: boolean = false;
   //is the modal existing modal
@@ -401,6 +401,13 @@ export class AddRecourceModalComponent {
       // `dbConfig.source eq '${this.collection}' and type in [${this.magicNavExistingFieldsQuery}]`
     }
 
+    if (this.data && this.data.readSource != undefined) {
+      listPayload.fields.listTable['query'] +=
+        ` and read.getSource in [${this.data.readSource},2]`;
+      listPayload.fields.paginator['query'] +=
+        ` and read.getSource in [${this.data.readSource},2]`;
+    }
+
     if (this.searchText && this.searchText.length > 0) {
       if (!this.data['isFieldList']) {
         listPayload.fields.listTable['search'] =
@@ -471,15 +478,13 @@ export class AddRecourceModalComponent {
           } else {
             let tableData = result.result.data.listTable;
             tableData.forEach((element: any) => {
-
-              if(!Array.isArray(this.singleSelectedID)){
+              if (!Array.isArray(this.singleSelectedID)) {
                 if (element._id == this.singleSelectedID) {
                   element['check'] = true;
                 } else {
                   element['check'] = false;
                 }
-              }
-              else{
+              } else {
                 if (this.singleSelectedID.includes(element._id)) {
                   element['check'] = true;
                 } else {
@@ -625,55 +630,58 @@ export class AddRecourceModalComponent {
         // this.singleSelectedElement = null;
       } else {
         //defaultCols in table is 5
-        if(this.data['availableSpace'] != undefined){
+        if (this.data['availableSpace'] != undefined) {
           let maxSelectable = this.data['availableSpace'];
-          if(this.data['gridType'] == 'table'){
+          if (this.data['gridType'] == 'table') {
             maxSelectable = Math.floor(this.data['availableSpace'] / 5);
           }
-          let currentLength = this.singleSelectedElement.length + 1
-          console.log("THIS IS THE NOW", maxSelectable, currentLength, this.singleSelectedElement);
-                  
-          if(currentLength <= maxSelectable){
+          let currentLength = this.singleSelectedElement.length + 1;
+          console.log(
+            'THIS IS THE NOW',
+            maxSelectable,
+            currentLength,
+            this.singleSelectedElement,
+          );
+
+          if (currentLength <= maxSelectable) {
             this.singleSelectedID.push(element._id);
             element['check'] = true;
             this.singleSelectedElement.push(element);
-            console.log("TABLE CHECKED"); 
+            console.log('TABLE CHECKED');
 
-            if(currentLength == maxSelectable){
+            if (currentLength == maxSelectable) {
               this.maxElementsSelected = true;
 
-              if(this.data['gridType'] == 'table'){
+              if (this.data['gridType'] == 'table') {
                 this.snackBar.openFromComponent(
                   ToasterComponent,
                   showAPIStatus([], 'Table is full'),
                 );
-              }else if(this.data['gridType'] == 'form'){
+              } else if (this.data['gridType'] == 'form') {
                 this.snackBar.openFromComponent(
                   ToasterComponent,
                   showAPIStatus([], 'Form Limit Reached'),
                 );
               }
             }
-          }
-          else{
+          } else {
             // element['check'] = false;
             this.maxElementsSelected = true;
 
-            if(this.data['gridType'] == 'table'){
+            if (this.data['gridType'] == 'table') {
               this.snackBar.openFromComponent(
                 ToasterComponent,
                 showAPIStatus([], 'Table is full'),
               );
-            }else if(this.data['gridType'] == 'form'){
+            } else if (this.data['gridType'] == 'form') {
               this.snackBar.openFromComponent(
                 ToasterComponent,
                 showAPIStatus([], 'Form Limit Reached'),
               );
             }
-            console.log("TABLE FULL");      
+            console.log('TABLE FULL');
           }
-        }
-        else{
+        } else {
           this.singleSelectedID.push(element._id);
           element['check'] = true;
           this.singleSelectedElement.push(element);
@@ -681,8 +689,7 @@ export class AddRecourceModalComponent {
       }
 
       this.chipElement.fValue = this.singleSelectedElement.length;
-      this.chipElement = {... this.chipElement}
-      
+      this.chipElement = { ...this.chipElement };
     } else {
       console.log('This is single selected', this.singleSelectedID);
 

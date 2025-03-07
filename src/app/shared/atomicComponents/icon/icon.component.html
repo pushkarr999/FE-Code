@@ -28,7 +28,8 @@
         element.childs &&
         !magicModeEnabled &&
         element.edit &&
-        element.edit.isEditable
+        element.edit.isEditable &&
+        areAnyChildrenVisible
       "
       [svgIcon]="element.fIcon || element.fValue"
       [customStyle]="element"
@@ -93,6 +94,7 @@
   <app-ui-builder
     [bgColor]="'white'"
     [resourceId]="resourceId"
+    [autoHeight]="false"
     [inDashboard]="true"
     [canvasId]="canvasId"
     *ngIf="element !== undefined && element.childs != undefined && isMenuOpen"
@@ -100,9 +102,6 @@
       gridKey == 'navBarFooter' ? 'heightClassFooter' : 'heightClass',
     ]"
     [gridsterPolicy]="element.childs"
-    [ngStyle]="{
-      height: menuRowHeight * 16 + 'px',
-      width: element.theme['menu-width'],
-    }"
+    [ngStyle]="{ height: menuRowHeight * 16 + 'px' }"
   ></app-ui-builder>
 </mat-menu>

@@ -254,8 +254,13 @@ export class TextareaComponent implements ControlValueAccessor {
     });
   }
   ngOnInit() {
-    if (this.router.url.includes('magic=true')) {
+    if (
+      this.router.url.includes('magic=true') &&
+      this.commonService.getMagicModeAccess() == true
+    ) {
       this.magicModeEnabled = true;
+    } else {
+      this.magicModeEnabled = false;
     }
     if (this.tableInput != undefined) {
       this.element = structuredClone(this.element);

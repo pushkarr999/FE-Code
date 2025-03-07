@@ -83,7 +83,6 @@
       <ng-container
         *ngFor="let column of columns | keyvalue: compareFn; let i = index"
       >
-        <!-- column.value.key !== 'check' && -->
         <div
           class="grid-stack-item tableColumns"
           [ngClass]="
@@ -208,8 +207,12 @@
                   }"
                   [ngStyle]="{
                     cursor: magicModeEnabled ? 'default' : 'pointer',
-                    'border-right': isInsideTableCard ? '1px solid #E9ECEF' : '',
-                    'border-bottom': isInsideTableCard ? '1px solid #E9ECEF' : '',
+                    'border-right': isInsideTableCard
+                      ? '1px solid #E9ECEF'
+                      : '',
+                    'border-bottom': isInsideTableCard
+                      ? '1px solid #E9ECEF'
+                      : '',
                   }"
                   (mouseover)="hoveredRowIndex = j"
                   (mouseout)="hoveredRowIndex = null"

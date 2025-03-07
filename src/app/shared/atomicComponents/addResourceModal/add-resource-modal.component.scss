@@ -128,7 +128,7 @@
 .custom-data-row:hover,
 .highlight-row {
   background-color: var(--table-row-hover);
-  cursor: pointer; 
+  cursor: pointer;
 }
 
 .disabled-row,
@@ -139,7 +139,6 @@
 .selected-row {
   background-color: var(--table-row-active) !important;
 }
-
 
 .custom-data-row .mat-cell {
   text-align: left; /* Align cell text to the left */

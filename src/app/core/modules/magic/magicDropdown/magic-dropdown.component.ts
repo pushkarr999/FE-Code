@@ -237,8 +237,7 @@ export class MagicDropdownComponent implements OnChanges {
     // this.element.valueOptions?.length == 0 &&
     if (
       this.element.key == 'saveSearch' &&
-      this.element.fType == REV_TYPE_ENUM['MANY2ONE'] &&
-      this.isEmpty != true
+      this.element.fType == REV_TYPE_ENUM['MANY2ONE']
     ) {
       this.getDefaultSearch();
     } else if (
@@ -293,7 +292,7 @@ export class MagicDropdownComponent implements OnChanges {
         },
         collection: 'fields',
       };
-
+      this.isLoading = true;
       this.backendService.readv4(apitInput).subscribe(
         (result: any) => {
           console.log('result of GetSavedSearch ');
@@ -310,6 +309,8 @@ export class MagicDropdownComponent implements OnChanges {
           }
           if (result?.result?.data?.listTable == null || options.length == 0) {
             this.isEmpty = true;
+          } else {
+            this.isEmpty = false;
           }
           console.log('property property ', options);
           this.element.valueOptions = options;
@@ -318,6 +319,8 @@ export class MagicDropdownComponent implements OnChanges {
           this.isLoading = false;
         },
         (err: any) => {
+          this.isLoading = false;
+          this.isEmpty = true;
           console.error('Error in GetSavedSearch ', err);
         },
       );

@@ -24,7 +24,8 @@
       ></app-filter>
       <!-- adding #searchBar reference to get ngOnDestory method in ts -->
       <!-- chip in case of add multiple exisitng modal -->
-      <div *ngIf="isAddExistingModal"
+      <div
+        *ngIf="isAddExistingModal"
         class="custom-chips"
         [ngClass]="{
           stateDisabled: chipElement['1240']?.valRepresentation == 8,
@@ -60,8 +61,9 @@
               type="checkbox"
               [disabled]="
                 (!isRelationalModal &&
-                singleSelected &&
-                singleSelectedID != element._id) || maxElementsSelected
+                  singleSelected &&
+                  singleSelectedID != element._id) ||
+                maxElementsSelected
                   ? true
                   : false
               "
@@ -155,13 +157,20 @@
           mat-row
           *matRowDef="let row; columns: displayedColumns"
           class="custom-data-row"
-          (click)="!isRelationalModal &&
-          singleSelected &&
-          singleSelectedID != row._id ? '': onChecked(row)"
-          [ngClass]="{ 'highlight-row': hoveredRow === row && !row.check, 'selected-row': row.check, 'disabled-row' : !isRelationalModal &&
-          singleSelected &&
-          singleSelectedID != row._id && singleSelectedID != ''
-            }"
+          (click)="
+            !isRelationalModal && singleSelected && singleSelectedID != row._id
+              ? ''
+              : onChecked(row)
+          "
+          [ngClass]="{
+            'highlight-row': hoveredRow === row && !row.check,
+            'selected-row': row.check,
+            'disabled-row':
+              !isRelationalModal &&
+              singleSelected &&
+              singleSelectedID != row._id &&
+              singleSelectedID != '',
+          }"
           (mouseenter)="hoveredRow = row"
           (mouseleave)="hoveredRow = null"
         ></tr>
