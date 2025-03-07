@@ -27,7 +27,8 @@
       *ngIf="
         element.childs &&
         !magicModeEnabled &&
-        element.edit && element.edit.isEditable
+        element.edit && element.edit.isEditable &&
+        areAnyChildrenVisible
       "
       [svgIcon]="element.fIcon || element.fValue"
       [customStyle]="element"

@@ -1217,7 +1217,7 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
       // see also
 
       if (val instanceof NavigationEnd) {
-        let editMode = this.router.url.includes('magic=true');
+        let editMode = (this.router.url.includes('magic=true')) && (this.commonService.getMagicModeAccess() == true);
         const match = val.url.match(/\/([^\/?#]+)/);
         if (editMode && match && match[1] && match[1] !== 'loader') {
           this.changeNavGrid(val.url);

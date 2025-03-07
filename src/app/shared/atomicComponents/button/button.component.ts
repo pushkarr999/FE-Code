@@ -61,7 +61,8 @@ export class ButtonComponent {
 
     this.activatedRouteSubscription = this.activatedRoute.queryParams.subscribe(
       (params) => {
-        if (params['magic'] != undefined) this.isMagicMode = params['magic'];
+        if (params['magic'] != 'undefined' && params['magic'] == 'true' && this.commonService.getMagicModeAccess() == true)
+          this.isMagicMode = true;
         else {
           this.isMagicMode = false;
         }

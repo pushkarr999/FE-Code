@@ -37,7 +37,7 @@ export class InviteModalComponent {
     private snackbar: MatSnackBar,
   ) {}
   ngOnInit(): void {
-    if (this.router.url.includes('magic')) {
+    if (this.router.url.includes('magic=true')&& this.commonService.getMagicModeAccess() == true) {
       this.magicModeEnabled = true;
     } else {
       this.magicModeEnabled = false;

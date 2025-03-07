@@ -131,8 +131,11 @@ export class TableCardComponent {
           this.collectionId = params['collectionId'];
         }
 
-        if (this.router.url.includes('magic=true')) {
+        if (this.router.url.includes('magic=true')&& this.commonService.getMagicModeAccess() == true) {
           this.isMagicModeEnabled = true;
+        }
+        else{
+          this.isMagicModeEnabled = false;
         }
       },
     );
@@ -3201,6 +3204,12 @@ export class TableCardComponent {
     );
     this.commonService.setUrl(this.router.url);
     console.log('setting urls2', this.commonService.getUrl());
+    let developerMode = this.commonService.getDeveloperMode()
+    let developerAccess = this.commonService.getDeveloperAccess()
+    if(developerMode == true && developerAccess == false){
+      developerMode = false
+      this.commonService.setDeveloperModeSubscription(developerMode)
+    }
 
     this.router.navigate(['list'], {
       queryParams: {
@@ -3209,7 +3218,7 @@ export class TableCardComponent {
         tabId: this.element._id,
         collectionId: this.viewMapSource,
         magic: true,
-        developer: this.commonService.getDeveloperMode(),
+        developer: developerMode,
       },
       state: {
         collection:
@@ -3217,7 +3226,7 @@ export class TableCardComponent {
         tabId: this.element._id,
         collectionId: this.viewMapSource,
         magic: true,
-        developer: this.commonService.getDeveloperMode(),
+        developer: developerMode,
       },
       skipLocationChange: true,
     });

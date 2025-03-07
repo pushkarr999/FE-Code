@@ -46,8 +46,11 @@ export class CustomCheckBoxComponent implements OnInit, OnDestroy {
     this.completeElement.fValue = false;
 
     this.route.queryParams.subscribe((params) => {
-      if (params['magic'] != undefined) {
-        this.isMagicModeEnabled = params['magic'];
+      if (params['magic'] != undefined && params['magic'] == 'true' && this.commonService.getMagicModeAccess() == true) {
+        this.isMagicModeEnabled = true
+      }
+      else{
+        this.isMagicModeEnabled = false
       }
     });
     this.magicModeToggleSubscription = this.commonService

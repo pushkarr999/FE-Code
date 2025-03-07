@@ -64,8 +64,10 @@ export class NavbarViewComponent {
 
     //   }
     // });
-    if (this.route.url.includes('magic=true')) this.magicModeEnabled = true;
-    else this.magicModeEnabled = false;
+    if (this.route.url.includes('magic=true') && this.commonService.getMagicModeAccess() == true)
+      this.magicModeEnabled = true;
+    else
+      this.magicModeEnabled = false;
     this.getViewMap();
 
     //when we update field, fieldview update it in policy

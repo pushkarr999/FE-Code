@@ -32,7 +32,7 @@ export class IconComponent {
   ngOnInit() {
     console.log('checkboxsss,', this.element);
 
-    if (this.router.url.includes('magic=true')) {
+    if (this.router.url.includes('magic=true')&& this.commonService.getMagicModeAccess() == true) {
       this.magicModeEnabled = true;
     } else {
       this.magicModeEnabled = false;
@@ -42,7 +42,7 @@ export class IconComponent {
       for (let childs in this.element['childs']) {
         if (this.element['childs'][childs] !== undefined) {
           let childElement = this.element['childs'][childs];
-          if (childElement['1240']?.layout !== undefined)
+          if (childElement['1240']?.layout !== undefined && childElement['1240'].isVisible == true)
             this.menuRowHeight += childElement['1240'].layout?.rows;
         }
       }
@@ -51,6 +51,11 @@ export class IconComponent {
 
   ngOnChanges(changes: SimpleChanges) {
     console.log('Changes detected in icon');
+  }
+
+  get areAnyChildrenVisible(): boolean {
+        return this.element.childs &&
+      Object.values(this.element.childs).some((child: any) => child['1240'].isVisible == true) as any;
   }
 
   closeMenu() {

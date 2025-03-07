@@ -159,8 +159,12 @@ export class ListViewComponent implements OnInit {
         }
 
         //re-init flag when route params are changed
-        if (params['magic'] != undefined) {
-          this.isMagicModeEnabled = params['magic'];
+        let magicModeAccess = commonService.getMagicModeAccess();
+        if (params['magic'] != undefined &&  params['magic'] == 'true' && magicModeAccess == true) {
+          this.isMagicModeEnabled = true;
+        }
+        else{
+          this.isMagicModeEnabled = false
         }
       }
     } else {
@@ -207,7 +211,7 @@ export class ListViewComponent implements OnInit {
       'List view navigated data is here url magic mode ',
       this.location.path(),
     );
-    if (this.location.path().includes('magic=true')) {
+    if (this.location.path().includes('magic=true') && this.commonService.getMagicModeAccess() == true) {
       this.isMagicModeEnabled = true;
     } else {
       this.isMagicModeEnabled = false;
@@ -256,7 +260,12 @@ export class ListViewComponent implements OnInit {
         //re-init flag when route params are changed
         const previousTabId = this.commonService.getPreviousUrl();
         if (params['magic'] != undefined || this.tabId !== previousTabId) {
-          this.isMagicModeEnabled = params['magic'];
+          if(params['magic'] == 'true' && this.commonService.getMagicModeAccess()==true){
+            this.isMagicModeEnabled = true;
+          }
+          else{
+            this.isMagicModeEnabled = false;
+          }
           if (this.sourceFieldView) {
             this.commonService.setFilter({
               [this.sourceFieldView as string]: {
@@ -502,41 +511,6 @@ export class ListViewComponent implements OnInit {
         // }
       });
 
-    // this.groupByPaginationSubscription = this.commonService
-    //   .getGroupbyPagination()
-    //   .subscribe((data: { page: number; group: any }) => {
-    //     if (data.group != null) {
-    //       console.log('asdasd', data);
-    //       this.groupResourceCount = data.group.fValue;
-    //       console.log('updated fvalue', this.groupResourceCount);
-
-    //       this.activeGroupbyPage = data.page;
-    //       this.isGroupPage = true;
-    //       let filteredObject: any = {
-    //         count: data.group.count,
-    //         value: data.group.value,
-    //         name: data.group.name,
-    //         groupby: data.group.groupby,
-    //         check: data.group.check,
-    //         paginator: data.group.paginator,
-    //       };
-    //       if (data.group.parent) {
-    //         filteredObject['parent'] = data.group.parent;
-    //       }
-
-    //       console.log(
-    //         this.activeGroupbyPage,
-    //         'fvalueee asdasd from getgroupby',
-    //         filteredObject
-    //       );
-    //       // if (groupp.length != 0) this.currGrp = groupp[0];
-    //       this.commonService.setSelectedGroupBy(filteredObject);
-    //       this.commonService.setExpansionOpenGroupBy(filteredObject);
-    //       // this.filterObj = filteredObject;
-    //       // this.applyFilter(this.filterObj)
-    //       console.log('applying filter ffilterobj', this.filterObject);
-    //     }
-    //   });
 
     //! WRITE LOGIC TO CHANGE PAGE
     this.paginatorSubscription = this.commonService

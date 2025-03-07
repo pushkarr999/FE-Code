@@ -259,7 +259,7 @@ export class CommonService {
     return this.developerModeSubscription;
   }
   setDeveloperModeSubscription(event: boolean) {
-    console.log('$settings.developerModeSubscription');
+    console.log('$settings.developerModeSubscription',event);
     this.developerModeEnabled = event;
     this.developerModeSubscription.next(event);
   }

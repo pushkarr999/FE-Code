@@ -286,7 +286,7 @@ export class ContainerComponent {
         this.updateContainerOnFormDelete(formKey);
       });
     // this.magicModeEnabled = this.commonService.getMagicMode();
-    if (this.route.url.includes('magic=true')) {
+    if (this.route.url.includes('magic=true') && this.commonService.getMagicModeAccess() == true) {
       this.magicModeEnabled = true;
     } else {
       this.magicModeEnabled = false;

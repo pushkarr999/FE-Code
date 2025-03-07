@@ -83,13 +83,19 @@ export class ToggleComponent
       this.element.fValue = toggleValue;
     }
 
-    let developer = this.commonService.getDeveloperMode();
+    
+    let developerMode = this.commonService.getDeveloperMode()
+    let developerAccess = this.commonService.getDeveloperAccess()
+    if(developerMode == true && developerAccess == false){
+      developerMode = false
+      this.commonService.setDeveloperModeSubscription(developerMode)
+    }
     if (
-      developer &&
+      developerMode &&
       this.element.key == 'developerToggle' &&
       this.element['dbConfig']?.source == 'navbars'
     ) {
-      this.element.fValue = developer;
+      this.element.fValue = developerMode;
     }
 
     //Set the value of caption label

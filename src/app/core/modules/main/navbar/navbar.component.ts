@@ -115,7 +115,7 @@ export class NavbarComponent {
   ngOnInit() {
     console.log('RESIZE NAVBARinit', this.navBarPolicy, this.policy);
 
-    if (this.router.url.includes('magic=true')) {
+    if (this.router.url.includes('magic=true') && this.commonService.getMagicModeAccess()==true) {
       this.isMagicModeEnabled = true;
     }
 
@@ -132,14 +132,15 @@ export class NavbarComponent {
 
     this.activatedRouteSubscription = this.activatedRoute.queryParams.subscribe(
       (params) => {
-        if (params['magic'] != undefined && params['magic'] == true)
-          this.magicMode = true;
-        else {
-          this.magicMode = false;
+        let magicModeAccess = this.commonService.getMagicModeAccess()
+        if(params['magic'] != undefined && params['magic'] == 'true' && magicModeAccess == false){
+          this.magicMode = false
         }
+
       },
     );
-    if (this.router.url.includes('magic=true')) {
+
+    if (this.router.url.includes('magic=true') && this.commonService.getMagicModeAccess() != false) {
       this.magicMode = true;
     } else {
       this.magicMode = false;

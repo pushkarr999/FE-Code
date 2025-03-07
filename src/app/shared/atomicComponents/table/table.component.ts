@@ -1040,8 +1040,11 @@ export class TableComponent implements OnChanges, AfterViewInit {
           this.collection = params['collection'];
         }
 
-        if (params['magic'] != undefined) {
-          this.magicModeEnabled = params['magic'];
+        if (params['magic'] != undefined && params['magic'] == 'true' && this.commonService.getMagicModeAccess() == true) {
+          this.magicModeEnabled = true;
+        }
+        else{
+          this.magicModeEnabled = false
         }
 
         if (this.router.url.includes('list?')) {

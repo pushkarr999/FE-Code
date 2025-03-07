@@ -244,7 +244,7 @@ export class DetailViewComponent implements OnInit, OnDestroy {
       }
     }, 500);
 
-    if (this.route.url.includes('magic=true')) {
+    if (this.route.url.includes('magic=true') && this.commonService.getMagicModeAccess() == true) {
       this.isMagicModeEnabled = true;
     }
 
@@ -422,7 +422,7 @@ export class DetailViewComponent implements OnInit, OnDestroy {
           this.commonService.setPreviousUrl(params['tabId']);
         }
 
-        if (this.route.url.includes('magic=true')) {
+        if (this.route.url.includes('magic=true') && this.commonService.getMagicModeAccess() == true) {
           this.isMagicModeEnabled = true;
         } else {
           this.isMagicModeEnabled = false;
@@ -462,7 +462,12 @@ export class DetailViewComponent implements OnInit, OnDestroy {
               this.getViewMap(this.resourceType, false, false, true);
             } else {
               const qParams = this.activatedRoute.snapshot.queryParams;
-              let developerMode = this.commonService.getDeveloperMode();
+              let developerMode = this.commonService.getDeveloperMode()
+              let developerAccess = this.commonService.getDeveloperAccess()
+              if(developerMode == true && developerAccess == false){
+                developerMode = false
+                this.commonService.setDeveloperModeSubscription(developerMode)
+              }
               this.route.navigate(['list'], {
                 queryParams: {
                   key: this.navigationKey,
@@ -515,7 +520,12 @@ export class DetailViewComponent implements OnInit, OnDestroy {
           ) {
             console.log('trigger getViewMap', data);
             this.viewMapDataArray = currentDataArray;
-            const developerMode = this.commonService.getDeveloperMode();
+            let developerMode = this.commonService.getDeveloperMode()
+            let developerAccess = this.commonService.getDeveloperAccess()
+            if(developerMode == true && developerAccess == false){
+              developerMode = false
+              this.commonService.setDeveloperModeSubscription(developerMode)
+            }
             const viewMapModeEnabled = this.commonService.getViewMapMode();
             if (this.resourceId == undefined && !viewMapModeEnabled) {
               if (!this.collection.includes('workflows'))
@@ -1683,7 +1693,12 @@ export class DetailViewComponent implements OnInit, OnDestroy {
     reader.readAsText(blobError);
   }
   navigateToDeviceDetailPage(field: FieldInterface) {
-    let developerMode = this.commonService.getDeveloperMode();
+    let developerMode = this.commonService.getDeveloperMode()
+    let developerAccess = this.commonService.getDeveloperAccess()
+    if(developerMode == true && developerAccess == false){
+      developerMode = false
+      this.commonService.setDeveloperModeSubscription(developerMode)
+    }
     // detail?collection=devices&magic=true&tabId=00013212&collectionId=00013212&developer=false
     const modalFields = this.commonService.getNavbarFields();
     const deviceFieldId = modalFields['devices'];
@@ -2877,7 +2892,12 @@ export class DetailViewComponent implements OnInit, OnDestroy {
                 if (!error) {
                   this.commonService.resetGlobalFormValue();
                   const qParams = this.activatedRoute.snapshot.queryParams;
-                  let developerMode = this.commonService.getDeveloperMode();
+                  let developerMode = this.commonService.getDeveloperMode()
+                  let developerAccess = this.commonService.getDeveloperAccess()
+                  if(developerMode == true && developerAccess == false){
+                  developerMode = false
+                  this.commonService.setDeveloperModeSubscription(developerMode)
+                  }
                   this.snackBar.openFromComponent(
                     ToasterComponent,
                     showAPIStatus(result.data, result.message),
@@ -2993,7 +3013,12 @@ export class DetailViewComponent implements OnInit, OnDestroy {
               if (apiResponse.success) {
                 let error = false;
 
-                let developerMode = this.commonService.getDeveloperMode();
+                let developerMode = this.commonService.getDeveloperMode()
+                let developerAccess = this.commonService.getDeveloperAccess()
+                if(developerMode == true && developerAccess == false){
+                  developerMode = false
+                  this.commonService.setDeveloperModeSubscription(developerMode)
+                }
 
                 result.data.forEach((d: any) => {
                   if (!API_SUCCESS.includes(d.status)) {

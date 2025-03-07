@@ -74,7 +74,7 @@
   </div>
 
   <mat-form-field
-    [matMenuTriggerFor]="colorMenu"
+    [matMenuTriggerFor]="!magicModeEnabled? colorMenu:null"
     #menuTrigger="matMenuTrigger"
     (click)="setViewMode()"
     *ngIf="
@@ -96,6 +96,7 @@
       (element.visibility !== undefined &&
       element.visibility != VISIBILITY_ENUM['VALUE'])),
     }"
+    [ngStyle]="{cursor:magicModeEnabled ? 'not-allowed':''}"
   >
   <!-- [ngStyle]="{ cursor: element.canEdit ? 'pointer' : 'not-allowed' }" -->
     <!-- <div class="dropdown"> -->

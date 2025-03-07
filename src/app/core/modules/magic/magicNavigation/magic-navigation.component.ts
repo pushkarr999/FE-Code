@@ -95,6 +95,7 @@ export class MagicNavigationComponent implements OnInit, OnDestroy {
     ],
   };
 
+  hasWorkflowAccess:boolean = false;
   isLoading: boolean = false;
   collectionChangedFlag: boolean = false;
   isWorkFlow: boolean = false;
@@ -129,6 +130,9 @@ export class MagicNavigationComponent implements OnInit, OnDestroy {
   }
 
   ngOnInit(): void {
+
+    this.hasWorkflowAccess = this.commonService.getWorkflowAccess()
+
     this.commonService.getNavbarPolicyListener().subscribe((nav) => {
       this.navbarPolicy = nav;
 
@@ -220,6 +224,29 @@ export class MagicNavigationComponent implements OnInit, OnDestroy {
           // if(params['developer'] == 'true' && localStorage.getItem('viewMapMode') == 'true'){
           //   this.getViewMapList()
           // }
+
+
+          // if (val instanceof NavigationEnd) {
+            console.log('Router events NavigationEnd',this.activeViewIndex,this.router.url); 
+            if (this.location.path().includes('list?')) {
+              this.flowType.edit!.isEditable = false;
+              this.activeViewIndex = 0;
+            } else if (this.location.path().includes('detail?')) {
+              this.flowType.edit!.isEditable = true;
+              this.activeViewIndex = 1;
+            } else if (this.location.path().includes('search?')) {
+              this.flowType.edit!.isEditable = false;
+              this.activeViewIndex = 2;
+            } else if (this.location.path().includes('flow?')) {
+              this.flowType.edit!.isEditable = true;
+              this.activeViewIndex = 3;
+            } else {
+              this.flowType.edit!.isEditable = false;
+              this.activeViewIndex = 4;
+            }
+          // }
+
+
         }
       },
     );
@@ -248,25 +275,28 @@ export class MagicNavigationComponent implements OnInit, OnDestroy {
 
     this.router.events.subscribe((val: any) => {
       // see also
-      if (val instanceof NavigationEnd) {
-        console.log('Router events NavigationEnd');
-        if (this.location.path().includes('list?')) {
-          this.flowType.edit!.isEditable = false;
-          this.activeViewIndex = 0;
-        } else if (this.location.path().includes('detail?')) {
-          this.flowType.edit!.isEditable = true;
-          this.activeViewIndex = 1;
-        } else if (this.location.path().includes('search?')) {
-          this.flowType.edit!.isEditable = false;
-          this.activeViewIndex = 2;
-        } else if (this.location.path().includes('flow?')) {
-          this.flowType.edit!.isEditable = true;
-          this.activeViewIndex = 3;
-        } else {
-          this.flowType.edit!.isEditable = false;
-          this.activeViewIndex = 4;
-        }
-      }
+      // if (val instanceof NavigationEnd) {
+      //   console.log('Router events NavigationEnd',this.activeViewIndex,this.location.path(),val,this.router.url);
+      //   setTimeout(() => {
+      //     console.log('Router events NavigationEnd AFTer', this.activeViewIndex, this.location.path(), val);
+      //   }, 500);
+      //   if (this.location.path().includes('list?')) {
+      //     this.flowType.edit!.isEditable = false;
+      //     this.activeViewIndex = 0;
+      //   } else if (this.location.path().includes('detail?')) {
+      //     this.flowType.edit!.isEditable = true;
+      //     this.activeViewIndex = 1;
+      //   } else if (this.location.path().includes('search?')) {
+      //     this.flowType.edit!.isEditable = false;
+      //     this.activeViewIndex = 2;
+      //   } else if (this.location.path().includes('flow?')) {
+      //     this.flowType.edit!.isEditable = true;
+      //     this.activeViewIndex = 3;
+      //   } else {
+      //     this.flowType.edit!.isEditable = false;
+      //     this.activeViewIndex = 4;
+      //   }
+      // }
     });
 
     function traverseNestedObject(data: any) {
@@ -313,6 +343,13 @@ export class MagicNavigationComponent implements OnInit, OnDestroy {
     this.activatedRouteSubscription?.unsubscribe();
   }
   selectView(index: number, url: string) {
+    let developerMode = this.commonService.getDeveloperMode()
+    let developerAccess = this.commonService.getDeveloperAccess()
+    if(developerMode == true && developerAccess == false){
+      developerMode = false
+      this.commonService.setDeveloperModeSubscription(developerMode)
+    }
+
     if (index === this.activeViewIndex && !this.collectionChangedFlag) return;
     console.log('navigationType ', this.navigationType, url);
     this.workflowListFetched = false;
@@ -322,7 +359,7 @@ export class MagicNavigationComponent implements OnInit, OnDestroy {
       magic: true,
       tabId: this.navigationType.fValue,
       collectionId: this.collectionId,
-      developer: this.commonService.getDeveloperMode(),
+      developer: developerMode,
     };
 
     //!RESET SELECTED FLOW TO DEFAULT

@@ -408,7 +408,7 @@ export class AccordionComponent implements AfterViewInit {
     console.log('Accordion element ', this.element);
     console.log('Accordion gridstack ', this.gridsterPolicy);
     setTimeout(() => {
-      if (this.router.url.includes('magic')) {
+      if (this.router.url.includes('magic=true') && this.commonService.getMagicModeAccess() == true) {
         this.magicModeEnabled = true;
       } else {
         this.magicModeEnabled = false;
@@ -595,8 +595,11 @@ export class AccordionComponent implements AfterViewInit {
     // this.element.fIcon = 'devices';
     // this.element.name = 'Default Label';
 
-    if (this.router.url.includes('magic=true')) {
+    if (this.router.url.includes('magic=true')&& this.commonService.getMagicModeAccess() == true) {
       this.magicModeEnabled = true;
+    }
+    else{
+      this.magicModeEnabled = false
     }
     this.appIcon = {
       fValue: this.element.fIcon,

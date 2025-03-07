@@ -196,7 +196,12 @@ export class MagicExpressionBuilderComponent implements OnInit {
           this.commonService.setNavigationKey(params['key']);
         }
 
-        if (params['magic'] != undefined) this.isMagicMode = true;
+        if (params['magic'] != undefined && params['magic'] == 'true' && this.commonService.getMagicModeAccess()==true){
+          this.isMagicMode = true;
+        } 
+        else{
+          this.isMagicMode = false;
+        }
       },
     );
     this.extractFieldsFromExpression();

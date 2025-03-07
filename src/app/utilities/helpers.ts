@@ -108,8 +108,11 @@ export const makeGridsterPolicy = (
           fields[fieldIndex].fType == 21)
       ) {
         if (roleId != undefined) {
+          let isVisible = fields[fieldIndex].access?.view?.includes(roleId);
+          let canEdit = fields[fieldIndex].access?.control?.includes(roleId);
           if (
             fields[fieldIndex].fType == 21 &&
+            isVisible &&
             fields[fieldIndex]?.relation?.source != null
           ) {
             let relationKey = fields[fieldIndex].relation?.source;
@@ -117,14 +120,12 @@ export const makeGridsterPolicy = (
             if (relationKey) {
               modelField = findObjectByKey(policy, relationKey);
               if (roleId != undefined && modelField != null) {
-                const isVisible = modelField.access?.view?.includes(roleId);
-                const canEdit = modelField.access?.control?.includes(roleId);
+                isVisible = modelField.access?.view?.includes(roleId);
+                canEdit = modelField.access?.control?.includes(roleId);
               }
             }
           }
 
-          const isVisible = fields[fieldIndex].access?.view?.includes(roleId);
-          const canEdit = fields[fieldIndex].access?.control?.includes(roleId);
 
           //!Don't know why it was added but overriding actual isVisible and isEditable value
           // fields[fieldIndex].isVisible = isVisible;
@@ -167,6 +168,7 @@ export const makeGridsterPolicy = (
         structuredClone(fields[fieldIndex]),
         fields[fieldIndex].access_view,
       );
+
       // if (fields[fieldIndex].access_view) {
       //   if (
       //     fields[fieldIndex].visible?.isVisible &&
@@ -213,13 +215,6 @@ export const makeGridsterPolicy = (
           '$original'
         ]; //commeneted as backend pending
 
-        // console.log(
-        //   'dynamicname',
-        //   fields[fieldIndex].name,
-        //   resourceId,
-        //   (fields[fieldIndex].name as any)['default'],
-        //   fields[fieldIndex],
-        // );
         if (
           resourceId &&
           (fields[fieldIndex].name as any)[resourceId] !== undefined &&
@@ -332,6 +327,18 @@ export const makeGridsterPolicy = (
     policy[element] = structuredClone(
       insertFieldViewsIntoScreenSize(policy[element]),
     );
+
+    if (
+      policy[element] != undefined &&
+      policy[element]['1240'] !== undefined 
+    ) {
+      policy[element]['1240'].isVisible =
+      policy[element]['1240']?.isVisible &&
+      policy[element].access_view;
+    }
+
+ 
+
     if (policy[element].childs) {
       let parent = policy[element].name;
       makeGridsterPolicy(
@@ -4162,9 +4169,15 @@ export function applyAffectedv2(
                 checkPolicy,
               );
             const userCredentials = commonservice?.getUserCredentials();
-            const developerMode = commonService?.getDeveloperMode();
+            let developerMode = commonService?.getDeveloperMode()
+            let developerAccess = commonService?.getDeveloperAccess()
+            if(developerMode == true && developerAccess == false){
+              developerMode = false
+              commonService?.setDeveloperModeSubscription(developerMode)
+            }
 
-            const developerAccess = commonService?.getDeveloperAccess()
+            console.log('$settings.developerModeSubscriptions',developerMode)
+            // const developerAccess = commonService?.getDeveloperAccess()
             const magicModeAccess = commonService?.getMagicModeAccess()
             const workflowAccess = commonService?.getWorkflowAccess()
             

@@ -334,7 +334,6 @@ export class ColorPickerMenuComponent {
     console.log('iro initialization complete', this.element.fValue,this.colorPicker.color);
   }
 
-  
   updateGradient() {
     if (this.gradientStops.length > 1) {
 
@@ -768,8 +767,19 @@ updateValueOptions(){
     this.gradientStops[index].position = numValue
     input.value = numValue.toString();
 
+    if(numValue < this.gradientStops[index-1]?.position-1 || numValue > this.gradientStops[index+1]?.position+1){
+
+      if(numValue < this.gradientStops[index-1]?.position-1) index -=1
+      if(numValue > this.gradientStops[index+1]?.position+1) index +=1
 
 
+      this.gradientStops= this.sortGradientByPosition(this.gradientStops)
+      setTimeout(() => {
+        input.focus()
+        input.setSelectionRange(0, 0);
+      }, 100);
+    }
+    this.updateGradient();
   }
 
   opacityChanged(event: Event){

@@ -203,7 +203,7 @@ export class ValOptionsComponent implements OnInit, AfterViewInit {
 
   ngOnInit(): void {
     console.log('elementdata', this.elementData);
-    if (this.router.url.includes('magic=true')) {
+    if (this.router.url.includes('magic=true') && this.commonService.getMagicModeAccess() == true) {
       this.magicModeEnabled = true;
     } else {
       this.magicModeEnabled = false;
@@ -288,7 +288,12 @@ export class ValOptionsComponent implements OnInit, AfterViewInit {
       this.labels,
     );
     //setting visibility for devMode button
-    this.isDeveloperMode = this.commonService.getDeveloperMode();
+    let developerMode = this.commonService.getDeveloperMode()
+    let developerAccess = this.commonService.getDeveloperAccess()
+    if(developerMode == true && developerAccess == false){
+      developerMode = false
+      this.commonService.setDeveloperModeSubscription(developerMode)
+    }
   }
   ngAfterViewInit(): void {
     setTimeout(() => {
