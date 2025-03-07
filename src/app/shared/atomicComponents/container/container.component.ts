@@ -978,10 +978,10 @@ export class ContainerComponent {
           let elementDelete: any = newWidget.el;
           this.grid.removeWidget(elementDelete, true, false);
 
-          console.log('Listening to events in container dropped');
           let contentElement = previousWidget.el?.querySelector(
             '.grid-stack-content',
           );
+          // console.log('Listening to events in container dropped',contentElement?.id);
           let id: string = contentElement ? contentElement.id : '';
           let dropId = previousWidget.el?.id || '';
           if (
@@ -1027,7 +1027,7 @@ export class ContainerComponent {
               ((id == '6' || id == '8') && dropId == 'newFields') ||
               (dropId == 'components' && id == '5')
             ) {
-              console.log('Add This Table');
+              console.log('Add This Table',id);
               this.containerFieldChangeDueToDrop = true;
               this.addTable(id, dropId, newWidget);
             } else {
@@ -1406,6 +1406,7 @@ export class ContainerComponent {
   ): void {
     let height = '248px';
     //extra height for forms
+    // console.log("Dropping something in form", id, componentType, item)
     if (id == '0' && componentType == 'components') {
       height = '466px';
     }
@@ -1438,6 +1439,7 @@ export class ContainerComponent {
       action: 'create',
       data: [{}], // array with one empty object
     };
+    console.log("Add table drop id",dropId)
     this.dialogFieldDropped = true;
     const openDialog = this.dialog.open(NewFieldModalComponent, {
       height:

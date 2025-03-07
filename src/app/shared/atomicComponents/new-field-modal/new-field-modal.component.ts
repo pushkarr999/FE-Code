@@ -203,7 +203,7 @@ export class NewFieldModalComponent implements OnInit, AfterViewInit {
   ngOnInit(): void {
     this.buttonId = this.data?.id;
     this.componentType = this.data?.componentType;
-
+    console.log("On init of newfield modal",this.data)
     if (
       this.buttonId == '5' ||
       this.buttonId == '16' ||

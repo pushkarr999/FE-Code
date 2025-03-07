@@ -1753,9 +1753,12 @@ export class DetailViewComponent implements OnInit, OnDestroy {
       source: this.collection,
       version: value.version,
     };
-
+    console.log('calling import Api')
+    this.isBodyLoading=false
     this.backendService.importResourceType(publishData).subscribe(
       (result: any) => {
+    this.isBodyLoading=false
+
         console.log('$Asset successfully Updated ', result);
         this.snackBar.openFromComponent(ToasterComponent, {
           duration: 5000,
@@ -1781,6 +1784,8 @@ export class DetailViewComponent implements OnInit, OnDestroy {
         // });
       },
       (err) => {
+    this.isBodyLoading=false
+
         console.log('$Asset update error', err);
         this.snackBar.openFromComponent(
           ToasterComponent,

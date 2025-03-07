@@ -334,14 +334,11 @@ export const makeGridsterPolicy = (
       && isPresent(fValueTransformBasedOnValRepresentation[policy[element]['1240'].valRepresentation])
     ) {
       const transformObject = fValueTransformBasedOnValRepresentation[policy[element]['1240'].valRepresentation]
-      if(transformObject.useUnits && isPresent((policy[element] as any)?.unit?.condition.expr) && isPresent(policy[element].fValue )){
-        console.log('$USE UNIT', policy[element],(policy[element] as any)?.unit)
-        const data= policy[element].fValue.value
-        policy[element].fValue.value=evaluateFunction((policy[element] as any)?.unit?.condition.expr,data,[])
+      console.log('$USE UNIT', (policy[element] as any)?.unit)
+      if(transformObject.useUnits){
+        addUnits(policy[element])
       }
-      else if (transformObject.useUnits && isPresent((policy[element] as any)?.unit?.value) && isPresent(policy[element].fValue )) {
-        policy[element].fValue.value = policy[element].fValue.value + ' '+(policy[element] as any)?.unit?.value
-      }
+
     }
 
     if (policy[element].childs) {
@@ -375,7 +372,48 @@ export const makeGridsterPolicy = (
   }
   return policy;
 };
+export function addUnits(field:FieldInterface){
+  console.log('$USE UNIT', field.fValue,(field as any)?.unit)
+let value=structuredClone(field.fValue)
+  if ( isPresent((field as any)?.unit?.condition.expr) && isPresent(field.fValue) &&(field as any)?.unit?.autoScalling) {
+    const data = field.fValue;
+    value= evaluateFunction((field as any)?.unit?.condition.expr, data, [])
+  }
+  else if ( isPresent((field as any)?.unit?.value) && isPresent(field.fValue)) {
+    value = value + ' ' + (field as any)?.unit?.value
+  }
 
+  if ( isPresent((field as any)?.unit?.resolution) && isPresent(field.fValue)) {
+    value = limitDecimalInString(value, (field as any)?.unit?.resolution)
+  }
+  if(isNotPresent(value)){
+    field.fValue=value
+  }
+  else{
+    field.fValue.value=value
+  }
+}
+export function limitDecimalInString(input: string, decimalPlaces: number) {
+  // Match the number part and the unit part from the input string
+  const match = input.match(/^(\d*\.?\d+)\s*(\D+)$/);
+
+  // If a match is found
+  if (match) {
+    let number: any = parseFloat(match[1]); // Extract the number
+    let unit = match[2].trim(); // Extract the unit (e.g., kV, mV)
+
+    // Limit the decimal places if there is a decimal part
+    if (number % 1 !== 0) {
+      number = number.toFixed(decimalPlaces); // Limit decimal places
+    }
+
+    // Return the formatted string with the number and the unit
+    return `${number} ${unit}`;
+  }
+
+  // Return input as it is if no match is found (invalid format)
+  return input;
+}
 export const addChildsForGroupBy = (
   policy: { [key: string]: FieldInterface },
   element: string,
@@ -3469,8 +3507,20 @@ export function changeDataInPolicy(
     if (dataKeys.includes(field.key)) {
       // obj[policyKey].fValue=data[obj[policyKey]key];
       field.fValue = parseTypeSelectionAndM2MField(field, data);
+      // field.fValue =data[obj[policyKey].key];
+      // addUnits(field)
       // data[field.key];
       field['1240'].fValue = parseTypeSelectionAndM2MField(field, data);
+      if ( field &&  field['1240'] && isPresent( field['1240'].valRepresentation)
+        && isPresent(fValueTransformBasedOnValRepresentation[ field['1240'].valRepresentation])
+      ) {
+        const transformObject = fValueTransformBasedOnValRepresentation[ field['1240'].valRepresentation]
+        console.log('$USE UNIT', ( field as any)?.unit)
+        if(transformObject.useUnits){
+          addUnits( field)
+        }
+  
+      }
 
       //  data[field.key];
       if (field.affectee) {

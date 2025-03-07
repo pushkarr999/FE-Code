@@ -41,7 +41,7 @@ export class SocketService {
         window.location.hostname == 'localhost' ||
         window.location.hostname.includes('192.168.1.29')
       ) {
-        socketUrl = 'https://admin.eazyiot.com/'; //! Change back to uatworkflow
+        socketUrl = 'http://localhost:3000'; //! Change back to uatworkflow
       }
       this.socket = io(socketUrl, {
         transports: ['websocket'], // Only allow WebSocket transport

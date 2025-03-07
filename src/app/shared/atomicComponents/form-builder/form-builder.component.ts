@@ -305,7 +305,7 @@ export class FormBuilderComponent implements OnInit, OnChanges {
               dataOnkey.value != undefined &&
               dataOnkey.time == undefined
             ) {
-              value.controls[key].setValue(dataOnkey.value);
+              value.controls[key].setValue(dataOnkey);
             } else if (
               dataOnkey &&
               dataOnkey.value == undefined &&
