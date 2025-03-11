@@ -48,7 +48,7 @@ export class RoleTableComponent implements OnInit {
     dlt: boolean;
     id: any;
   }[] = [];
-  arrayOfModel: {}[] = [];
+  arrayOfModel: any[] = [];
   parsedArrayOfModel: {}[] = [];
   resourceId: string = '';
   updatedArray: {}[] = [];
@@ -296,28 +296,20 @@ export class RoleTableComponent implements OnInit {
 
       // );
 
+
+      if(matchedObject?.['accessControl'] == false){
+        //updating access control from dataSource
+        let indexFromDataSource = this.getIndexOfArray(this.arrayOfModel, matchedObject._id)
+        console.log('accessControl is false', structuredClone(matchedObject),element,indexFromDataSource)
+        this.arrayOfModel[indexFromDataSource]['accessControl']  = true;
+        ['access.view','access.updt','access.crt','access.dlt'].forEach((item:any)=>(this.onChecked(element,item)))
+      }
+
+
       let objectAlreadyExist = this.findMatchingObjectById(
         this.updatedArray,
         element,
       );
-
-
-
-      if(matchedObject?.['accessControl'] == false){
-        let indexFromDataSource = this.getIndexOfArray(this.arrayOfModel, matchedObject._id)
-        console.log('accessControl is false', structuredClone(matchedObject),element,indexFromDataSource)
-        
-        // this.arrayOfModel[indexFromDataSource] = matchedObject
-        
-        // matchedObject['accessControl'] = true;
-        // element[]
-        // ['access.view','access.updt','access.crt','access.dlt'].forEach((item:any)=>(this.onChecked(element,item)))
-        // element.view==true? matchedObject['access.view'] = 
-        // let updatedElement:any;
-
-        // updatedElement = {...matchedObject };
-
-      }
 
 
 
@@ -335,7 +327,9 @@ export class RoleTableComponent implements OnInit {
           console.log('setting resource',matchedObject[action],matchedObject,);
         }
         if (!objectAlreadyExist.exists) {
+          
           this.updatedArray.push(matchedObject);
+          console.log('testing object already exists true',objectAlreadyExist,structuredClone(this.updatedArray,matchedObject));
         } else if (objectAlreadyExist.exists) {
           // console.log(
           //   'objectAlreadyExist',

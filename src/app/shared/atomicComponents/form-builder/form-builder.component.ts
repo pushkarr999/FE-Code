@@ -1492,6 +1492,7 @@ export class FormBuilderComponent implements OnInit, OnChanges {
                 aff.action.includes(AFFECTED_ACTION['onChange'])
               ) {
                 this.commonService.setApplyAffectee(aff);
+                this.addControls()
               }
             }
           }

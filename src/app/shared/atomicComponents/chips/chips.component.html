@@ -102,7 +102,7 @@
       <mat-icon
         class="iconStyle onlineIcon"
         mat-icon-button
-        [svgIcon]="element['1240'].fIcon"
+        [svgIcon]="element['1240'].fIcon || element.fIcon"
         *ngIf="
           element &&
           ((element['1240'] &&
