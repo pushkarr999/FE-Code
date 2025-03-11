@@ -1759,6 +1759,38 @@ export class DetailViewComponent implements OnInit, OnDestroy {
     );
     const differingValueKeys = Object.keys(differingValue);
     const value = mergeOldandNewValue(formValue.oldValue, formValue.newValue);
+    const navbarFieldsData=this.commonService.getNavbarFieldsData()
+    const collectionField=navbarFieldsData.find((field)=>{
+      return field.key==this.collection
+    })
+    const collectionName=collectionField?.name?.slice(0,-1)
+
+    const updateDialog = this.dialog.open(SaveFilterModalComponent, {
+      height: '10rem',
+      width: '27rem',
+      data: {
+        header: 'Update '+collectionName,
+        bodyText:
+          `Are you sure you want to update this ${collectionName}? This action is irreversible.`,
+        footerBtn: {
+          name: 'Update',
+          key: 'saveCurrentFilter',
+          disabled: false,
+          theme: {
+            'font-family': 'poppins',
+            '--btn-hover-color': '#F8F9FA',
+            '--btn-click-color': '#E9ECEF',
+            '--button-disabled-color': 'yellow  ',
+          },
+          fIcon: 'update',
+          valRepresentation: 2,
+        },
+      },
+    });
+    updateDialog.afterClosed().subscribe((result) => {
+      if (isNotPresent(result)) {
+        return;
+      } else {
 
     const userCredentials = this.commonService.getUserCredentials();
 
@@ -1776,31 +1808,35 @@ export class DetailViewComponent implements OnInit, OnDestroy {
     this.bodyContainer.nativeElement.style.display = 'none';
     this.backendService.importResourceType(publishData).subscribe(
       (result: any) => {
+        console.log('$Asset successfully Updated ', result);
         this.isBodyLoading = false;
         this.bodyContainer.nativeElement.style.display = 'block';
-        console.log('$Asset successfully Updated ', result);
+        if(result.status!=208){
+          
         this.snackBar.openFromComponent(ToasterComponent, {
           duration: 5000,
           horizontalPosition: 'start',
           verticalPosition: 'bottom',
           data: {
             isSuccess: true,
-            title: `Asset Updated Successfully`,
+            title: `${collectionName} Updated Successfully`,
             // message: 'Org created successfully',
           },
         });
-        // const qParams = this.activatedRoute.snapshot.queryParams;
-        // let developerMode = this.commonService.getDeveloperMode();
-
-        // this.route.navigate(['/list'], {
-        //   queryParams: {
-        //     collection: qParams['collection'],
-        //     collectionId: qParams['collectionId'],
-        //     tabId: qParams['tabId'],
-        //     developer: developerMode,
-        //     // key: qParams['key'],
-        //   },
-        // });
+        this.globalFetch({})  
+        }
+        else{
+          this.snackBar.openFromComponent(ToasterComponent, {
+            duration: 5000,
+            horizontalPosition: 'start',
+            verticalPosition: 'bottom',
+            data: {
+              isInfo: true,
+              title: `${collectionName} is up to date`,
+              // message: 'Org created successfully',
+            },
+          });
+        }
       },
       (err) => {
         this.isBodyLoading = false;
@@ -1812,6 +1848,9 @@ export class DetailViewComponent implements OnInit, OnDestroy {
         );
       },
     );
+      }
+    });
+
   }
   publishAsset(field: FieldInterface) {
     const formValue = this.commonService.getGlobalFormValue();
@@ -1822,6 +1861,11 @@ export class DetailViewComponent implements OnInit, OnDestroy {
     const differingValueKeys = Object.keys(differingValue);
     const value = mergeOldandNewValue(formValue.oldValue, formValue.newValue);
 
+    const navbarFieldsData=this.commonService.getNavbarFieldsData()
+    const collectionField=navbarFieldsData.find((field)=>{
+      return field.key==this.collection
+    })
+    const collectionName=collectionField?.name?.slice(0,-1)
     console.log('publishing asset ', differingValue, value, formValue);
     if (differingValueKeys.length > 0) {
       const unsavedDialog = this.dialog.open(SaveFilterModalComponent, {
@@ -1889,7 +1933,11 @@ export class DetailViewComponent implements OnInit, OnDestroy {
   callExportApi(value: any) {
     console.log('$CALLEXPORT API ', value);
     const userCredentials = this.commonService.getUserCredentials();
-
+    const navbarFieldsData=this.commonService.getNavbarFieldsData()
+    const collectionField=navbarFieldsData.find((field)=>{
+      return field.key==this.collection
+    })
+    const collectionName=collectionField?.name?.slice(0,-1)
     let publishData: any = {
       orgs_id: userCredentials.orgId,
       // departments_id: '00000001',
@@ -1899,17 +1947,20 @@ export class DetailViewComponent implements OnInit, OnDestroy {
       source: this.collection,
       version: value.version,
     };
-
+    this.bodyContainer.nativeElement.style.display = 'none';
+    this.isBodyLoading=true
     this.backendService.publishAsset(publishData).subscribe(
       (result: any) => {
         console.log('$Asset successfully published ', result);
+    this.bodyContainer.nativeElement.style.display = 'block';
+    this.isBodyLoading=false;
         this.snackBar.openFromComponent(ToasterComponent, {
           duration: 5000,
           horizontalPosition: 'start',
           verticalPosition: 'bottom',
           data: {
             isSuccess: true,
-            title: `Asset Published Successfully`,
+            title: `${ collectionName} Published Successfully`,
             // message: 'Org created successfully',
           },
         });
@@ -1928,6 +1979,9 @@ export class DetailViewComponent implements OnInit, OnDestroy {
       },
       (err) => {
         console.log('$Asset published error', err);
+
+    this.bodyContainer.nativeElement.style.display = 'block';
+    this.isBodyLoading=false;
         this.snackBar.openFromComponent(
           ToasterComponent,
           showAPIStatus([], err.error?.message || 'An Error occurred '),

@@ -51,6 +51,7 @@ export const modifyBreadcrumb = (breadcrumb: BreadcrumbInterface[]) => {
 };
 
 export const insertFieldViewsIntoScreenSize = (obj: any) => {
+  console.log('$FIELDVIEWinsertFieldViewsIntoScreenSize ',structuredClone(obj));
   let keys: string[] = keysToInsertInsideScreen;
   for (let key of keys) {
     if (!isNotPresent(obj['1240'])) {
@@ -63,6 +64,8 @@ export const insertFieldViewsIntoScreenSize = (obj: any) => {
       }
     }
   }
+  console.log('$FIELDVIEWinsertFieldViewsIntoScreenSize ',structuredClone(obj));
+
   return obj;
 };
 
@@ -337,13 +340,13 @@ export const makeGridsterPolicy = (
       isPresent(policy[element]['1240'].valRepresentation) &&
       isPresent(
         fValueTransformBasedOnValRepresentation[
-          policy[element]['1240'].valRepresentation
+        policy[element]['1240'].valRepresentation
         ],
       )
     ) {
       const transformObject =
         fValueTransformBasedOnValRepresentation[
-          policy[element]['1240'].valRepresentation
+        policy[element]['1240'].valRepresentation
         ];
       console.log('$USE UNIT', (policy[element] as any)?.unit);
       if (transformObject.useUnits) {
@@ -399,7 +402,7 @@ export function addUnits(field: FieldInterface) {
     value = evaluateFunction((field as any)?.unit?.condition.expr, data, []);
   } else if (
     isPresent((field as any)?.unit?.value) &&
-    isPresent(field.fValue)
+    isPresent(value)
   ) {
     value = value + ' ' + (field as any)?.unit?.value;
   }
@@ -407,11 +410,11 @@ export function addUnits(field: FieldInterface) {
   if (isPresent((field as any)?.unit?.resolution) && isPresent(field.fValue)) {
     value = limitDecimalInString(value, (field as any)?.unit?.resolution);
   }
-  if (isNotPresent(value)) {
+  // if (isPresent(field.fValue.value)) {
+  //   field.fValue.value = value;
+  // } else {
     field.fValue = value;
-  } else {
-    field.fValue.value = value;
-  }
+  // }
 }
 export function limitDecimalInString(input: string, decimalPlaces: number) {
   // Match the number part and the unit part from the input string
@@ -2173,19 +2176,18 @@ export function jsonToInfix(json: any) {
       }
 
       // Base case: single condition
-      return `${expression.field} ${expression.operator} ${
-        typeof expression.value === 'string'
+      return `${expression.field} ${expression.operator} ${typeof expression.value === 'string'
           ? [
-              REV_TYPE_ENUM['DATETIME'],
-              REV_TYPE_ENUM['DATE'],
-              REV_TYPE_ENUM['TIME'],
-            ].includes(expression.fType)
+            REV_TYPE_ENUM['DATETIME'],
+            REV_TYPE_ENUM['DATE'],
+            REV_TYPE_ENUM['TIME'],
+          ].includes(expression.fType)
             ? convertToEpoch(expression.value, expression)
             : `'${expression.value}'`
           : Array.isArray(expression.value)
             ? `[${expression.value.map((v: any) => `'${v}'`).join(', ')}]`
             : expression.value
-      }`;
+        }`;
     } else if (expression.operator) {
       // Recursive case: handle nested expressions
       const subExpressions = expression.expression.map(buildInfix);
@@ -2311,9 +2313,8 @@ export function showAPIStatus(data: any, result: string, api?: string): any {
       } else if (api == 'mail') {
         msg.data.message = `${successCount} out of ${dataLength} emails sent successfully`;
       } else {
-        msg.data.message = `${successCount} out of ${dataLength} ${
-          api + 'd'
-        } successfully`;
+        msg.data.message = `${successCount} out of ${dataLength} ${api + 'd'
+          } successfully`;
       }
     } else {
       msg.data['isSuccess'] = true;
@@ -3130,7 +3131,7 @@ export function fixLayoutWithScreenSize(
     // Fetch rowConfig based on valRepresentation
     const rowConfig =
       rowsBasedOnValRepresentation[
-        element[screenSize]?.valRepresentation || element.valRepresentation
+      element[screenSize]?.valRepresentation || element.valRepresentation
       ];
     if (element.key == 'datatabletesting') {
       console.log('TABLE CARD LAYOUT ', element);
@@ -3290,7 +3291,7 @@ export function fixLayoutWithScreenSize(
 
     const rowConfig =
       rowsBasedOnValRepresentation[
-        element[screenSize]?.valRepresentation || element.valRepresentation
+      element[screenSize]?.valRepresentation || element.valRepresentation
       ];
     if (element && element.layout && !rowConfig.ignoreElement) {
       layoutData[elementKey].childs = sortChildsBasedOnY(
@@ -3539,13 +3540,13 @@ export function changeDataInPolicy(
         isPresent(field['1240'].valRepresentation) &&
         isPresent(
           fValueTransformBasedOnValRepresentation[
-            field['1240'].valRepresentation
+          field['1240'].valRepresentation
           ],
         )
       ) {
         const transformObject =
           fValueTransformBasedOnValRepresentation[
-            field['1240'].valRepresentation
+          field['1240'].valRepresentation
           ];
         console.log('$USE UNIT', (field as any)?.unit);
         if (transformObject.useUnits) {
@@ -3907,9 +3908,9 @@ export function fieldValidationAccordingToValueType(
         }
         if (
           policyItem[1240].valRepresentation ==
-            REV_VAL_REPRESENTATION['DATE_PICKER'] ||
+          REV_VAL_REPRESENTATION['DATE_PICKER'] ||
           policyItem[1240].valRepresentation ==
-            REV_VAL_REPRESENTATION['DATE_TIME_PICKER']
+          REV_VAL_REPRESENTATION['DATE_TIME_PICKER']
         ) {
           inputValue = utcToEpoch(inputValue);
         }
@@ -4314,7 +4315,7 @@ export function applyAffectedv2(
               }
               if (expr === '1240.isVisible') reCalculate = true;
             }
-            // console.log('fieldDef before', structuredClone(fieldDef), exprReturn);
+            console.log('fieldDef before', structuredClone(fieldDef), structuredClone(exprReturn));
 
             if (
               Object.keys(exprReturn || {}).length != 0 &&
@@ -4322,9 +4323,17 @@ export function applyAffectedv2(
             ) {
               const unflattenExprR = unflattenExprReturn(exprReturn);
               const updatedField = updateJSON(fieldDef, unflattenExprR);
-              fieldDef = structuredClone(
-                insertFieldViewsIntoScreenSize(updatedField),
+              console.log(
+                'fieldDef supdate ',
+                structuredClone(updatedField),
+                unflattenExprR,
+                resize,
               );
+
+              //! Commented bacause isVisible was behaving weirdly.
+              // fieldDef = structuredClone(
+              //   insertFieldViewsIntoScreenSize(updatedField),
+              // );
               console.log(
                 'fieldDef supdate',
                 structuredClone(fieldDef),

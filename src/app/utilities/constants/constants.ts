@@ -451,7 +451,7 @@ export const keysToInsertInsideScreen: string[] = [
   'access_view',
   'access_control',
   'accessControl',
-  'isVisible',
+  // 'isVisible',
   'relation',
 ];
 

@@ -87,25 +87,37 @@ export class RoleTableComponent implements OnInit {
         if (updatedItem['access.view']?.includes(resourceId)) {
           dataSourceItem.view = true;
         }
+        else{
+          dataSourceItem.view = false;
+        }
 
         // Update 'control' if resourceId is in access.control
         if (updatedItem['access.updt']?.includes(resourceId)) {
           dataSourceItem.updt = true;
+        }
+        else{
+          dataSourceItem.updt = false;
         }
 
         // Update 'Create' if resourceId is in access.control
         if (updatedItem['access.crt']?.includes(resourceId)) {
           dataSourceItem.crt = true;
         }
+        else{
+          dataSourceItem.crt = false;
+        }
 
         // Update 'delete' if resourceId is in access.control
         if (updatedItem['access.dlt']?.includes(resourceId)) {
           dataSourceItem.dlt = true;
         }
+        else{
+          dataSourceItem.dlt = false;
+        }
       }
 
       // Return the (possibly modified) dataSource item
-
+      console.log(dataSourceItem,'dataaa',updatedItem,resourceId)
       return dataSourceItem;
     });
   }
@@ -249,7 +261,7 @@ export class RoleTableComponent implements OnInit {
         };
         // this.dataSource=result.data
         this.dataSource = this.createDataSource(result.result.data.listTable);
-        console.log('Logging datasource', this.dataSource, this.updatedArray);
+        console.log('Logging datasource', this.dataSource, this.updatedArray,this.resourceId);
         this.dataSource = this.updateAccessFromArrays(
           this.updatedArray,
           this.dataSource,
@@ -268,6 +280,7 @@ export class RoleTableComponent implements OnInit {
   }
 
   onChecked(element: any, action: string) {
+    console.log('aws',element,action);
     if (!this.magicModeEnabled) {
       let matchedObject = this.findObjectById(this.arrayOfModel, element.id);
       matchedObject = this.extractIdsFromObject(matchedObject);
@@ -288,20 +301,45 @@ export class RoleTableComponent implements OnInit {
         element,
       );
 
+
+
+      if(matchedObject?.['accessControl'] == false){
+        let indexFromDataSource = this.getIndexOfArray(this.arrayOfModel, matchedObject._id)
+        console.log('accessControl is false', structuredClone(matchedObject),element,indexFromDataSource)
+        
+        // this.arrayOfModel[indexFromDataSource] = matchedObject
+        
+        // matchedObject['accessControl'] = true;
+        // element[]
+        // ['access.view','access.updt','access.crt','access.dlt'].forEach((item:any)=>(this.onChecked(element,item)))
+        // element.view==true? matchedObject['access.view'] = 
+        // let updatedElement:any;
+
+        // updatedElement = {...matchedObject };
+
+      }
+
+
+
       if (element[parsedAction] == true) {
         // Handle true condition
         if (!Array.isArray(matchedObject[action])) {
           matchedObject[action] = [];
           matchedObject[action].push(this.resourceId);
+          console.log('setting resource not array',matchedObject[action],matchedObject,);
+
         } else {
-          matchedObject[action].push(this.resourceId);
+          //to not add duplicate
+          if(!matchedObject[action].includes(this.resourceId))
+            matchedObject[action].push(this.resourceId);
+          console.log('setting resource',matchedObject[action],matchedObject,);
         }
         if (!objectAlreadyExist.exists) {
           this.updatedArray.push(matchedObject);
         } else if (objectAlreadyExist.exists) {
           // console.log(
           //   'objectAlreadyExist',
-          //   this.updatedArray[objectAlreadyExist.index],
+          //   this.updatedArray[objectAlreadyExfilterAndToggleChildArrayist.index],
           //   matchedObject,
           //   action
           // );
@@ -338,11 +376,34 @@ export class RoleTableComponent implements OnInit {
           );
         }
       }
-      this.updatedArray = this.filterAndToggleChildArray(
-        this.parsedArrayOfModel,
-        this.updatedArray,
-      );
-      console.log('Checked', this.updatedArray);
+
+      if(action == 'access.view' && element[parsedAction]==false){
+        
+        element['updt'] = false;
+        element['dlt'] = false;
+        element['crt'] = false;
+
+        this.onChecked(element,'access.updt');
+        this.onChecked(element,'access.dlt');
+        this.onChecked(element,'access.crt');
+
+        console.log('settingaccess',this.updatedArray,element,this.dataSource);
+      }
+
+      if(action != 'access.view' && element[parsedAction]==true){
+        
+        element['view'] = true;
+
+        this.onChecked(element,'access.view')
+
+        console.log('settingother acess',this.updatedArray,element,this.dataSource);
+      }
+
+      // this.updatedArray = this.filterAndToggleChildArray(
+      //   this.parsedArrayOfModel,
+      //   this.updatedArray,
+      // );
+      console.log('Checked', this.updatedArray,objectAlreadyExist);
     }
   }
   filterAndToggleChildArray(parentArray: any[], childArray: any[]): any[] {
@@ -370,7 +431,7 @@ export class RoleTableComponent implements OnInit {
         childItem['access.dlt'] == null
       ) {
         if (childItem['accessControl'] === true) {
-          childItem['accessControl'] = false; // Toggle accessControl to false
+          // childItem['accessControl'] = false; // Toggle accessControl to false
         }
       }
       // Find the matching item in the parent array by _id
@@ -415,28 +476,51 @@ export class RoleTableComponent implements OnInit {
   findObjectById(apiResponse: any, id: any) {
     return apiResponse.find((item: any) => item._id === id);
   }
+
+  getIndexOfArray(data:any,id: any) {
+    //return the index of the array that matches the id
+    return data.findIndex((item: any) => item._id === id);
+  }
+
   createDataSource(apiData: any[]): any[] {
     // console.log('apiData for role table', apiData);
-    return apiData.map((item) => ({
-      model: item.name || '', // Set the name as `model`
-      view:
-        item['access.view']?.some(
-          (viewItem: any) => viewItem._id == this.resourceId,
-        ) || false, // Check for resourceId in access.view
-      updt:
-        item['access.updt']?.some(
-          (controlItem: any) => controlItem._id == this.resourceId,
-        ) || false, // Check for resourceId in access.control
-      crt:
-        item['access.crt']?.some(
-          (createItem: any) => createItem._id == this.resourceId,
-        ) || false, // Check for resourceId in access.control
-      dlt:
-        item['access.dlt']?.some(
-          (deleteItem: any) => deleteItem._id == this.resourceId,
-        ) || false, // Check for resourceId in access.control
-      id: item._id, // Default value
-    }));
+    return apiData.map((item) => {
+
+      if(item?.['accessControl'] == true){
+
+        return {
+        model: item.name || '', // Set the name as `model`
+        view:
+          item['access.view']?.some(
+            (viewItem: any) => viewItem._id == this.resourceId,
+          ) || false, // Check for resourceId in access.view
+        updt:
+          item['access.updt']?.some(
+            (controlItem: any) => controlItem._id == this.resourceId,
+          ) || false, // Check for resourceId in access.control
+        crt:
+          item['access.crt']?.some(
+            (createItem: any) => createItem._id == this.resourceId,
+          ) || false, // Check for resourceId in access.control
+        dlt:
+          item['access.dlt']?.some(
+            (deleteItem: any) => deleteItem._id == this.resourceId,
+          ) || false, // Check for resourceId in access.control
+        id: item._id, // Default value
+        }
+      }
+      else{
+        return {
+        model: item.name || '', // Set the name as `model`
+        view: true, // Set default value to true
+        updt: true, // Set default value to true
+        crt: true, // Set default value to true
+        dlt: true, // Set default value to true
+        id: item._id, // Default value
+        }
+      }
+
+    });
   }
   ngOnInit() {
     // console.log('Initializing role table');

@@ -1,4 +1,4 @@
-<div class="chipsContainer" [customStyle]="element">
+<div class="chipsContainer" >
   <div
     class="labelAndIcon"
     *ngIf="
@@ -93,6 +93,7 @@
   >
     <div
       *ngFor="let chip of chips"
+      [customStyle]="element"
       class="custom-chips"
       [ngClass]="{
         stateDisabled: element['1240']?.valRepresentation == 8,
@@ -101,7 +102,7 @@
       <mat-icon
         class="iconStyle onlineIcon"
         mat-icon-button
-        [svgIcon]="element.fIcon"
+        [svgIcon]="element['1240'].fIcon"
         *ngIf="
           element &&
           ((element['1240'] &&

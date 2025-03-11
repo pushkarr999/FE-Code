@@ -27,7 +27,7 @@ import {
 import ViewMapInterface from 'src/app/utilities/interfaces/viewMap.interface';
 import { MatSnackBar } from '@angular/material/snack-bar';
 import { ToasterComponent } from 'src/app/shared/atomicComponents/toaster/toaster.component';
-import { Subscription, filter } from 'rxjs';
+import { Subscription, debounceTime, filter } from 'rxjs';
 import { MatTableDataSource } from '@angular/material/table';
 import { MatDialog } from '@angular/material/dialog';
 import { AddRecourceModalComponent } from 'src/app/shared/atomicComponents/addResourceModal/add-resource-modal.component';
@@ -44,6 +44,7 @@ import {
   IToaster,
 } from 'src/app/utilities/interfaces/common.interface';
 import { Location } from '@angular/common';
+import { SaveFilterModalComponent } from 'src/app/shared/atomicComponents/saveFilterModal/save-filter-modal.component';
 
 @Component({
   selector: 'app-list-view-component',
@@ -533,8 +534,10 @@ export class ListViewComponent implements OnInit {
       });
 
     this.ctaSubscription = this.commonService
-      .getCtaListener()
+      .getCtaListener().pipe(debounceTime(300))
       .subscribe((element: FieldInterface) => {
+
+
         if (element.cta) {
           if (element.cta['click']?.type == 0) {
             this.ctaFunctionCaller(element);
@@ -585,7 +588,7 @@ export class ListViewComponent implements OnInit {
     this.getViewMap();
   }
 
-  ngOnChanges(changes: SimpleChange) {}
+  ngOnChanges(changes: SimpleChange) { }
 
   ngOnDestroy() {
     console.log('$list view Destroyed');
@@ -694,9 +697,8 @@ export class ListViewComponent implements OnInit {
             }
 
             filterbySaveSearch['filterAndGroupBy'] = saveSearchVal;
-            filterbySaveSearch['completeQuery'] = `${
-              filterArr.length != 0 ? filterArr.join(' ') + ' ' : ''
-            }${groupArr.join(' ')}`;
+            filterbySaveSearch['completeQuery'] = `${filterArr.length != 0 ? filterArr.join(' ') + ' ' : ''
+              }${groupArr.join(' ')}`;
             filterbySaveSearch['saved_section'] = getSaveSearchField.key;
             if (filterArr.length != 0)
               filterbySaveSearch['query'] = filterArr.join(' ');
@@ -762,9 +764,8 @@ export class ListViewComponent implements OnInit {
           if (this.activePage < 1) {
             this.activePage = 1;
           }
-          skip = `${tablekey.key} skip ${
-            (this.activePage - 1) * this.limitFromViewMap
-          }`;
+          skip = `${tablekey.key} skip ${(this.activePage - 1) * this.limitFromViewMap
+            }`;
 
           //> update here to get skip, limit and sort from result of getView
           if (this.limitFromViewMap != undefined) {
@@ -1007,11 +1008,11 @@ export class ListViewComponent implements OnInit {
 
         this.gridsterPolicy['body'] =
           !!this.gridsterPolicy['body'] &&
-          Object.keys(this.gridsterPolicy['body']).length != 0 &&
-          this.sfgData.sfg_type === 'group' &&
-          !this.isFilterApply &&
-          Array.isArray(result.result.data.listTable) &&
-          result.result.data.listTable.length > 0
+            Object.keys(this.gridsterPolicy['body']).length != 0 &&
+            this.sfgData.sfg_type === 'group' &&
+            !this.isFilterApply &&
+            Array.isArray(result.result.data.listTable) &&
+            result.result.data.listTable.length > 0
             ? this.gridsterPolicy['body']
             : (structuredClone(this.viewMap.body) as any);
         // if (this.sfgData.sfg_type === 'list') {
@@ -1177,52 +1178,104 @@ export class ListViewComponent implements OnInit {
       return;
     }
     console.log('$updateAsset', value);
+
+
+    const navbarFieldsData=this.commonService.getNavbarFieldsData()
+    const collectionField=navbarFieldsData.find((field)=>{
+      return field.key==this.collection
+    })
+    const collectionName=collectionField?.name?.slice(0,-1)
+
     const userCredentials = this.commonService.getUserCredentials();
-
-    let publishData: any = {
-      orgs_id: userCredentials.orgId,
-      // departments_id: '00000001',
-      users_id: userCredentials.userId,
-      roles_id: userCredentials.roleId,
-      unique_id: value.uniqueCode,
-      source: this.collection,
-      version: value.version,
-    };
-
-    this.backendService.importResourceType(publishData).subscribe(
-      (result: any) => {
-        console.log('$Asset successfully Updated ', result);
-        this.snackBar.openFromComponent(ToasterComponent, {
-          duration: 5000,
-          horizontalPosition: 'start',
-          verticalPosition: 'bottom',
-          data: {
-            isSuccess: true,
-            title: `Asset Updated Successfully`,
-            // message: 'Org created successfully',
+    const publishDialog = this.dialog.open(SaveFilterModalComponent, {
+      height: '10rem',
+      width: '27rem',
+      data: {
+        header: 'Retrieve',
+        bodyText:
+          `Are you sure you want to Retrieve ${collectionName}? Once retrieved, it will overwrite existing record`,
+        footerBtn: {
+          name: 'Retrieve',
+          key: 'saveCurrentFilter',
+          disabled: false,
+          theme: {
+            border: '1px solid #326EE9 !important',
+            'font-family': 'poppins',
+            '--btn-hover-color': '#F8F9FA',
+            '--btn-click-color': '#E9ECEF',
+            '--button-disabled-color': 'yellow  ',
           },
-        });
-        // const qParams = this.activatedRoute.snapshot.queryParams;
-        // let developerMode = this.commonService.getDeveloperMode();
+          // fIcon: 'publish',
+          valRepresentation: 2,
+        },
+      },
+    });
+    publishDialog.afterClosed().subscribe((result) => {
+      if (isNotPresent(result)) {
+        return;
+      } else {
+        let publishData: any = {
+          orgs_id: userCredentials.orgId,
+          // departments_id: '00000001',
+          users_id: userCredentials.userId,
+          roles_id: userCredentials.roleId,
+          unique_id: value.uniqueCode,
+          source: this.collection,
+          version: value.version,
+        };
+        this.isListViewLoading = true;
+        this.tableLoading = true;
+        this.backendService.importResourceType(publishData).subscribe(
+          (result: any) => {
+            console.log('$Asset successfully Updated ', result);
+            this.isListViewLoading = false;
+            this.tableLoading = false;
+            if (result.status == 204) {
+              this.snackBar.openFromComponent(ToasterComponent, {
+                duration: 5000,
+                horizontalPosition: 'start',
+                verticalPosition: 'bottom',
+                data: {
+                  isInfo: true,
+                  title: `${collectionName} is not published yet `,
+                  // message: 'Org created successfully',
+                },
+              });
+            }
+            else {
 
-        // this.route.navigate(['/list'], {
-        //   queryParams: {
-        //     collection: qParams['collection'],
-        //     collectionId: qParams['collectionId'],
-        //     tabId: qParams['tabId'],
-        //     developer: developerMode,
-        //     // key: qParams['key'],
-        //   },
-        // });
-      },
-      (err) => {
-        console.log('$Asset update error', err);
-        this.snackBar.openFromComponent(
-          ToasterComponent,
-          showAPIStatus([], err.error?.message || 'An Error occurred '),
+              this.snackBar.openFromComponent(ToasterComponent, {
+                duration: 5000,
+                horizontalPosition: 'start',
+                verticalPosition: 'bottom',
+                data: {
+                  isSuccess: true,
+                  title: `${collectionName} Updated Successfully`,
+                },
+              });
+
+              this.activePage = 0;
+              this.isGroupPage = false;
+              this.isPageChange = true;
+              this.applyFilter(this.filterObject);
+            }
+
+
+          },
+          (err) => {
+
+            this.isListViewLoading = false;
+            this.tableLoading = false;
+            console.log('$Asset update error', err);
+            this.snackBar.openFromComponent(
+              ToasterComponent,
+              showAPIStatus([], err.error?.message || 'An Error occurred '),
+            );
+          },
         );
-      },
-    );
+      }
+    });
+
   }
 
   exportData(data: any): void {
@@ -1316,7 +1369,7 @@ export class ListViewComponent implements OnInit {
     this.groupByClicked(group);
   }
 
-  onPanelClosed(group: any) {}
+  onPanelClosed(group: any) { }
   groupByClicked(gb: any = '') {
     // this.groupByApplied = !this.groupByApplied;
     // console.log(
@@ -1334,18 +1387,16 @@ export class ListViewComponent implements OnInit {
         if (gb.value == 'Others') {
           queryToBeExtended = `(${queryToBeExtended}) and ${this.currGrp} exists false`;
         } else {
-          queryToBeExtended = `(${queryToBeExtended}) and ${this.currGrp} eq ${
-            typeof gb.value == 'string' ? `'` + gb.value + `'` : gb.value
-          }`;
+          queryToBeExtended = `(${queryToBeExtended}) and ${this.currGrp} eq ${typeof gb.value == 'string' ? `'` + gb.value + `'` : gb.value
+            }`;
         }
         // queryToBeExtended + ' and ' + this.currGrp + " eq " + Number(gb.value) + gb.value + "'";
       } else {
         if (gb.value == 'Others') {
           queryToBeExtended = `${this.currGrp} exists false`;
         } else {
-          queryToBeExtended = `${this.currGrp} eq ${
-            typeof gb.value === 'string' ? `'` + gb.value + `'` : gb.value
-          }`;
+          queryToBeExtended = `${this.currGrp} eq ${typeof gb.value === 'string' ? `'` + gb.value + `'` : gb.value
+            }`;
         }
         // this.currGrp + " eq '" + gb.value + "'";
       }
@@ -1456,18 +1507,15 @@ export class ListViewComponent implements OnInit {
                     toasterData.data['title'] = `Failed to delete records`;
                   } else {
                     toasterData.data['isSuccess'] = true;
-                    toasterData.data['title'] = `${
-                      resourceIds.length - errorCount
-                    } out of the ${
-                      resourceIds.length
-                    } records deleted successfully`;
+                    toasterData.data['title'] = `${resourceIds.length - errorCount
+                      } out of the ${resourceIds.length
+                      } records deleted successfully`;
                     this.applyFilter(this.filterObject);
                   }
                 } else {
                   toasterData.data['isSuccess'] = true;
-                  toasterData.data['title'] = `Record${
-                    errorCount > 1 ? 's' : ''
-                  } deleted successfully`;
+                  toasterData.data['title'] = `Record${errorCount > 1 ? 's' : ''
+                    } deleted successfully`;
                   this.applyFilter(this.filterObject);
                 }
                 this.snackBar.openFromComponent(ToasterComponent, toasterData);
@@ -1546,18 +1594,15 @@ export class ListViewComponent implements OnInit {
                     if (errorCount === resourceIds.length) {
                       toasterData.data['title'] = `Failed to update records`;
                     } else {
-                      toasterData.data['title'] = `${
-                        resourceIds.length - errorCount
-                      } out of the ${
-                        resourceIds.length
-                      } records updated successfully`;
+                      toasterData.data['title'] = `${resourceIds.length - errorCount
+                        } out of the ${resourceIds.length
+                        } records updated successfully`;
                       this.applyFilter(this.filterObject);
                     }
                   } else {
                     toasterData.data['isSuccess'] = true;
-                    toasterData.data['title'] = `Record${
-                      errorCount > 1 ? 's' : ''
-                    } updated successfully`;
+                    toasterData.data['title'] = `Record${errorCount > 1 ? 's' : ''
+                      } updated successfully`;
                     this.applyFilter(this.filterObject);
                   }
                   this.snackBar.openFromComponent(
@@ -1638,14 +1683,13 @@ export class ListViewComponent implements OnInit {
     if (this.activeGroupbyPage < 1) {
       this.activeGroupbyPage = 1;
     }
-    skip = `${tablekey.key} skip ${
-      this.isGroupPage
+    skip = `${tablekey.key} skip ${this.isGroupPage
         ? (this.activeGroupbyPage > 0
-            ? this.activeGroupbyPage - 1
-            : this.activeGroupbyPage) * this.resourcePerPage
+          ? this.activeGroupbyPage - 1
+          : this.activeGroupbyPage) * this.resourcePerPage
         : (this.activePage > 0 ? this.activePage - 1 : this.activePage) *
-          this.resourcePerPage
-    }`;
+        this.resourcePerPage
+      }`;
 
     if (this.sortInViewMap != undefined) {
       sort = this.sortInViewMap;

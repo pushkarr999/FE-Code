@@ -49,7 +49,10 @@ export class BackendService {
     headers = headers.append('token', accessToken);
     return this.http.post<{
       message: string;
-    }>(backendUrl + 'v2/import', data, { headers });
+    }>(backendUrl + 'v2/import', data, { headers,
+
+      observe: 'response',
+     });
   }
 
   export(data: any): Observable<any> {

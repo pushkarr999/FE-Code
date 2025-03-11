@@ -174,7 +174,8 @@ export class AddRecourceModalComponent {
     }
     if (this.data['useImport']) {
       this.displayedColumns.push('version');
-      this.displayedColumns.push('oemname');
+      if(this.data['collection']=='devices')
+        this.displayedColumns.push('oemname');
       this.displayedColumns.push('installStatus');
     }
     if (this.data['type'] == 'addRelation') {
@@ -540,11 +541,11 @@ export class AddRecourceModalComponent {
         // if (apiResponse.success) {
         this.snackBar.openFromComponent(
           ToasterComponent,
-          showAPIStatus([{ isSuccess: true }], result.message, 'Import'),
+          showAPIStatus([{ isSuccess: true }], result.body.message, 'Import'),
         );
         // } else {
         this.isApiCalled = false;
-        this.singleSelectedID = result.data[0]._id;
+        this.singleSelectedID = result.body.data[0]._id;
         if (this.data['collection'] == 'workflows') {
           const qParams = this.activatedRoute.snapshot.queryParams;
           addBtn['cta'] = {
@@ -556,7 +557,7 @@ export class AddRecourceModalComponent {
                 data: {
                   params: {
                     // resourceType: this.singleSelectedID,
-                    resourceId: result.data[0]._id,
+                    resourceId: result.body.data[0]._id,
                     collection: qParams['collection'],
                     collectionId: qParams['collectionId'],
                     tabId: qParams['tabId'],
