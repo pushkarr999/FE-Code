@@ -1036,6 +1036,7 @@ export class CommonService {
 
   callCta(element: FieldInterface) {
     this.ctaListener.next(element);
+    console.log("CALLCTA LOG",element)
   }
 
   getBreadcrumbListener() {

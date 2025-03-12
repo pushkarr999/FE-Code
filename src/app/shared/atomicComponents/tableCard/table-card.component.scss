@@ -25,6 +25,20 @@
       justify-content: space-between;
       align-items: center;
       flex-wrap: wrap;
+      .external {
+        display: flex;
+        justify-content: space-between;
+        width: 100%;
+        .textTitleClass {
+          display: flex;
+          justify-content: start;
+        }
+        .headerElementsClass {
+          display: flex;
+          justify-content: flex-end;
+          margin-right: 12px;
+        }
+      }
     }
 
     .tableTitleNew {

@@ -125,6 +125,7 @@ export class ContainerComponent {
   createdFieldView: any;
   createdField: any;
   tabId!: string;
+  headerContents:any
   constructor(
     private commonService: CommonService,
     private backendService: BackendService,
@@ -345,6 +346,7 @@ export class ContainerComponent {
           elementKey.gridKey == this.gridKey &&
           this.child[elementKey.key] !== undefined
         ) {
+          console.log("Selecting an element on the container",this.child[elementKey.key])
           this.commonService.handleSelect({
             field: this.child[elementKey.key],
             action: 'edit',
@@ -802,6 +804,7 @@ export class ContainerComponent {
           }
         }
       });
+      console.log("container childs")
   }
 
   ngOnChanges(changes: SimpleChanges) {
@@ -1435,7 +1438,7 @@ export class ContainerComponent {
   addTable(inputId: string, dropId: string, droppedWidget: any) {
     //call modal for getting key and name and continue rest of the flow in afterclosed of modal
     //making a dummy item for passing to modal
-    console.log("Opennewfielddialog called")
+    console.log("Opennewfielddialog called",inputId,dropId,droppedWidget)
     let item = {
       action: 'create',
       data: [{}], // array with one empty object
@@ -1455,14 +1458,17 @@ export class ContainerComponent {
           inputId == '6' ||
           inputId == '8'
             ? inputId
-            : null,
+            : (inputId=='5'&&dropId=='components')?inputId:null,
         item: item,
-        componentType:inputId=='6'||inputId=='8'?'o2mm2m':null
+        componentType:inputId=='6'||inputId=='8'?'o2mm2m':inputId=='5'&&dropId=='components'?'components':null
       },
     });
 
     openDialog.afterClosed().subscribe((result) => {
       console.log('afterclose of newfieldmodal', result);
+      if(result && result.item &&result.item.data[0] && result.item.data[0]['headerContents']&&result.item.data[0]['headerContents'].length>0){
+        this.headerContents = result.item.data[0]['headerContents']
+      }
       if (result != null || result != undefined) {
         this.dialogFieldDropped = false;
         const fieldName = result.item.data[0].name;
@@ -1576,9 +1582,9 @@ export class ContainerComponent {
                 collection: 'fields',
               };
 
-              // this.commonService.setMagicModeLoaderListener(true);//!Commented for deriving logic for table softcode
-              console.log("Before calling create api for table", "apiData: ",apiData, "DropId: ",dropId, "Dropped Widget: ",droppedWidget,"result", result)
-              // this.createFieldsForTable(apiData, dropId, droppedWidget);//!Commented for deriving logic for table softcode
+              this.commonService.setMagicModeLoaderListener(true);//!Commented for deriving logic for table softcode
+              console.log("Before calling create api for table", "apiData: ",apiData, "DropId: ",dropId, "Dropped Widget: ",droppedWidget,"result", result," HeaderContents ",this.headerContents )
+              this.createFieldsForTable(apiData, dropId, droppedWidget);//!Commented for deriving logic for table softcode
             }
           });
         } else if (dropId == 'components' && inputId == '5') {
@@ -1730,7 +1736,7 @@ export class ContainerComponent {
           //this is a table
           if (data.data.fType == 19) {
             tableField = data.data;
-            let viewObject1 = {
+            let viewObject1:any = {
               '1240': {
                 elementType: 3,
                 layout: {
@@ -1748,6 +1754,8 @@ export class ContainerComponent {
                 isVisible: true,
               },
             };
+            viewObject1={...viewObject1,headerContents: this.headerContents}
+
             fieldViewData.push({
               fields_id: data.data._id,
               name: data.data._id,
@@ -1755,7 +1763,7 @@ export class ContainerComponent {
             });
 
             tableCardField = data.data;
-            let viewObject2 = {
+            let viewObject2:any = {
               '1240': {
                 layout: {
                   x: 0,
@@ -1767,6 +1775,8 @@ export class ContainerComponent {
                 isVisible: true,
               },
             };
+            viewObject2={...viewObject2,headerContents: this.headerContents}
+
             fieldViewData.push({
               fields_id: data.data._id,
               name: data.data._id,
@@ -1843,7 +1853,7 @@ export class ContainerComponent {
           //this is a table
           if (data.data.fType == 100) {
             tableField = data.data;
-            let viewObject = {
+            let viewObject:any = {
               '1240': {
                 elementType: 3,
                 layout: {
@@ -1861,6 +1871,9 @@ export class ContainerComponent {
                 isVisible: true,
               },
             };
+            if(this.headerContents && this.headerContents.length > 0) {
+              viewObject={...viewObject,headerContents: this.headerContents}
+            }
             fieldViewData.push({
               fields_id: data.data._id,
               name: data.data._id,
@@ -1868,7 +1881,7 @@ export class ContainerComponent {
             });
           } else if (data.data.fType != 100) {
             tableCardField = data.data;
-            let viewObject = {
+            let viewObject:any = {
               '1240': {
                 layout: {
                   x: 0,
@@ -1880,6 +1893,7 @@ export class ContainerComponent {
                 isVisible: true,
               },
             };
+            viewObject={...viewObject,headerContents: this.headerContents}
             fieldViewData.push({
               fields_id: data.data._id,
               name: data.data._id,

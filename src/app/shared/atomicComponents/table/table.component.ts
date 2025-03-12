@@ -57,6 +57,7 @@ import { MatDialog } from '@angular/material/dialog';
 import { ValOptionsComponent } from '../valOptions/valOptions.component';
 import { RelatedModalComponent } from '../relatedModal/relatedModal.component';
 import { NewFieldModalComponent } from '../new-field-modal/new-field-modal.component';
+// import { log } from 'console';
 
 @Component({
   selector: 'app-table',
@@ -1766,6 +1767,8 @@ export class TableComponent implements OnChanges, AfterViewInit {
           }
         });
     }
+    console.log("Table on init", this.element);
+    
     // this.commonService.getApplyFilterListener().subscribe((obj: any) => {
     //   this.setGridsterOptions();
     //   this.initializeGridStack();

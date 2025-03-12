@@ -121,11 +121,11 @@ export class NewFieldModalComponent implements OnInit, AfterViewInit {
     fValue: [0],
     valueOptions: [
       {
-        key: 0,
+        key: 5,
         label: 'Remove',
       },
       {
-        key: 1,
+        key: 6,
         label: 'Export',
       }
     ],
@@ -152,20 +152,54 @@ export class NewFieldModalComponent implements OnInit, AfterViewInit {
   };
   m2mHeader: FieldInterface = {
     name: 'Header Content',
-    edit: { isEditable: this.m2mTypeHeader.fValue!=''?this.m2mTypeHeader.fValue==1? true:false:false}, //!NOT WORKING, NEED TO FIND SOLUTION
+    edit: { isEditable: false}, 
     fValue: [0],
     valueOptions: [
       {
-        key: 0,
-        label: 'Label',
+        key: 4,
+        label: 'Add',
       },
       {
+        key: 5,
+        label: 'Remove',
+      },
+      {
+        key: 6,
+        label: 'Export',
+      },
+    ],
+    isMultiSelect: true,
+    placeHolder: 'Choose form header',
+  };
+  aooHeader: FieldInterface = {
+    name: 'Header Content',
+    edit: { isEditable: true}, 
+    fValue: [0],
+    valueOptions: [
+      {
+        key: 7,
+        label: 'Edit',
+      }, {
+        key: 8,
+        label: 'Save',
+      }, {
         key: 1,
-        label: 'Save Button',
+        label: 'Refresh',
+      },  {
+        key: 9,
+        label: 'Assign',
       },
       {
-        key: 2,
-        label: 'Fetch Button',
+        key: 4,
+        label: 'Add',
+      },
+      {
+        key: 5,
+        label: 'Remove',
+      },
+      {
+        key: 10,
+        label: 'Unassign',
       },
     ],
     isMultiSelect: true,
@@ -319,6 +353,7 @@ export class NewFieldModalComponent implements OnInit, AfterViewInit {
 
   onOptionSelected(event: any, dropdown: string) {
     const value = event.value;
+    console.log("table header on options selected", event)
     if (dropdown == 'formHeader') {
       if (event.value && event.value.includes(2)) {
         this.formFetchSource.edit!.isEditable = true;
@@ -331,6 +366,15 @@ export class NewFieldModalComponent implements OnInit, AfterViewInit {
       } else {
         this.formPartialEdit.edit!.isEditable = false;
       }
+    }
+    if (dropdown == 'tableHeader') {
+      if (event.value && event.value=='1') {
+        this.m2mHeader.edit!.isEditable = true;
+      } else {
+        this.m2mHeader.edit!.isEditable = false;
+      }
+
+      
     }
   }
 
@@ -408,10 +452,27 @@ export class NewFieldModalComponent implements OnInit, AfterViewInit {
           }
         }
       }
-      if((this.buttonId=='6'&&(this.o2mHeader.fValue!=null)||(this.buttonId=='8')))
-      if(this.buttonId=='6'||this.buttonId=='8'){
-
+      if(this.buttonId=='5'&&this.componentType=='components'){
+        this.data.item.data[0]['headerContents'] = this.aooHeader.fValue ;
+        this.data.item.data[0]['headerContents'].push(0,2)
+        console.log("Dropping aoo field",this.aooHeader.fValue)
       }
+      if((this.buttonId=='6'&&(this.o2mHeader.fValue!=null)||(this.buttonId=='8'&&(this.m2mHeader.fValue!=null))))
+      if(this.buttonId=='6' && this.componentType=='o2mm2m'){
+        console.log("Dropping o2m field")
+        this.data.item.data[0]['headerContents'] = this.o2mHeader.fValue ;
+        this.data.item.data[0]['headerContents'].push(0,2)//+ [0,2]
+      }else if(this.buttonId=='8' && this.componentType=='o2mm2m'){
+        this.data.item.data[0]['headerContents'] = this.m2mHeader.fValue ;
+        this.data.item.data[0]['headerContents'].push(0)//+ [0]
+        console.log("Dropping o2m field",this.m2mHeader.fValue,this.data, this.m2mTypeHeader.fValue)
+        if(this.m2mTypeHeader.fValue==1){
+          this.data.item.data[0]['headerContents'].push(2)
+        }else if(this.m2mTypeHeader.fValue==0){
+          this.data.item.data[0]['headerContents'].push(1)
+        }
+      }
+      
       this.dialogRef.close(this.data);
     } else {
       this.snackBar.openFromComponent(

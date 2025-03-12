@@ -30,7 +30,7 @@
         <!-- <label class="modelLabel">Key:</label>
           <input type="text" [(ngModel)]="transformedKey" [value]="transformedKey" placeholder="Key" /> -->
       </div>
-      <div class="inputItem" *ngIf="buttonId == '5' || buttonId == '16'">
+      <div class="inputItem" *ngIf="(buttonId == '5' || buttonId == '16')&&componentType!='components'">
         <app-magic-dropdown
           (selectEmitter)="onOptionSelected($event, 'type')"
           [element]="dataTypeField"
@@ -56,6 +56,13 @@
         [isInsideModal]="true"
         (selectEmitter)="onOptionSelected($event, 'tableHeader')"
         [element]="m2mHeader"
+      ></app-magic-dropdown>
+      </div>
+      <div class="inputItem" *ngIf="buttonId == '5'&& componentType=='components' ">
+        <app-magic-dropdown
+        [isInsideModal]="true"
+        (selectEmitter)="onOptionSelected($event, 'tableHeader')"
+        [element]="aooHeader"
       ></app-magic-dropdown>
       </div>
       <div

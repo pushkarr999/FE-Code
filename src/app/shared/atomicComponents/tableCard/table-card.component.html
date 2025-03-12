@@ -26,8 +26,48 @@
   <div class="tableDetailView border-radius-6px">
     <div class="tableHeaderHC" *ngIf="!tableCardLoading">
       <!-- <p class="tableTitleNew">{{ element.name }}</p> -->
+      <!-- <ng-container  *ngFor="let item of (gridstackPolicy['header'] | keyvalue)" class="newASD"> -->
+        <!-- </ng-container> -->
+      <div
+        *ngIf="
+          gridstackPolicy &&
+          gridstackPolicy['header'] 
+        "
+        class="external"
+      >
+        
+          <div class="textTitleClass">
+          <div *ngIf="element && element.headerContents && (element.headerContents.includes(0))">
+            <app-label-text
+            [showToolTip]="true"
+            [item]="textTitleElement['1240']"
+          ></app-label-text>
+          </div>
+        </div>
+        <div class="headerElementsClass">
+          
+          <div *ngIf="element && element.headerContents && (element.headerContents.includes(1))">
+            <app-icon [element]="fetchDataButton['1240']"></app-icon>
+          </div>
+          <div *ngIf="element && element.headerContents && (element.headerContents.includes(2))">
+            <app-paginator [element]="paginatorElement['1240']"></app-paginator>
+          </div>
+          <div *ngIf="element && element.headerContents && (element.headerContents.includes(7))">
+            <app-toggle
+            [element]="toggleButtonElement"
+            [hideLabel]="true"
+          ></app-toggle>
+          </div>
+          <div *ngIf="element && element.headerContents && (element.headerContents.includes(8))">
+            <app-icon [element]="saveButtonElement['1240']"></app-icon>
+          </div>
+          <div *ngIf="element && element.headerContents && (element.headerContents.includes(3)||element.headerContents.includes(4)||element.headerContents.includes(5)||element.headerContents.includes(6)||element.headerContents.includes(9)||element.headerContents.includes(10))">
+            <app-icon [element]="kebabMenuElement['1240']"></app-icon>
+          </div>
+        </div>
+      </div>
 
-      <app-ui-builder
+       <!-- <app-ui-builder
         *ngIf="gridstackPolicy && gridstackPolicy['header']"
         style="height: 48px; width: 100%"
         [bgColor]="'white'"
@@ -40,7 +80,7 @@
         [autoHeight]="true"
         [isInsideTableCard]="true"
         [sourceFieldView]="element.fieldviews_id"
-      ></app-ui-builder>
+      ></app-ui-builder>  -->
 
       <app-ui-builder
         *ngIf="gridstackPolicy && gridstackPolicy['body']"

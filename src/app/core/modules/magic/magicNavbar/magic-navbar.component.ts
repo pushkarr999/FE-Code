@@ -431,6 +431,30 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
       placeHolder: 'Choose form header',
     },
     {
+      key: 'headerContents',
+      valRepresentation: 20,
+      fType: 16,
+      visibleType: [19,],
+      name: 'Header Content',
+      edit: { isEditable: true },
+      fValue: [],
+      valueOptions: [
+        // { key: 0, label: 'Name' },
+        // { key: 1, label: 'Fetch button' },
+        // { key: 2, label: 'Paginator' },
+        // { key: 3, label: 'Kebab Menu' },
+        // { key: 4, label: 'Add' },
+        // { key: 5, label: 'Remove' },
+        // { key: 6, label: 'Export' },
+        // { key: 7, label: 'Edit toggle' },
+        // { key: 8, label: 'Save button' },
+        // { key: 9, label: 'Add Rows' },
+        // { key: 10, label: 'Delete Rows' }
+      ],
+      isMultiSelect: true,
+      placeHolder: 'Choose form header',
+    },
+    {
       key: 'partialEdit',
       valRepresentation: 6,
       visibleType: [103],
@@ -467,6 +491,17 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
       edit: { isEditable: true },
     },
   ];
+  headerContentsValueOptions:any=[ { key: 0, label: 'Name',visibleTypes:[] },
+     { key: 1, label: 'Fetch button',visibleTypes:[8] },
+     { key: 2, label: 'Paginator',visibleTypes:[6,8,19] },
+     { key: 3, label: 'Kebab Menu',visibleTypes:[6,8,19] },
+     { key: 4, label: 'Add',visibleTypes:[6,8,19] },
+     { key: 5, label: 'Remove',visibleTypes:[6,8,19] },
+     { key: 6, label: 'Export',visibleTypes:[6,8,19] },
+     { key: 7, label: 'Edit toggle',visibleTypes:[8,19] },
+     { key: 8, label: 'Save button',visibleTypes:[8,19] },
+     { key: 9, label: 'Add Rows',visibleTypes:[8,19] },
+     { key: 10, label: 'Delete Rows',visibleTypes:[8,19] }]
   fieldsTabProperties: FieldInterface[] = [
     {
       key: 'name',
@@ -735,6 +770,7 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
   viewMapTabCopy: any = {};
   isError: boolean = false;
   completeElement: any;
+  isDataTable: boolean=false;
   showHiddenElements(event: any, key: string | undefined) {
     if (key == 'showHiddenElements') {
       this.commonService.setHiddenElements(event);
@@ -1059,6 +1095,7 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
 
       let navbarComponents = ADD_SIDEBAR_PER_VIEW[view];
       this.magicNavExistingFieldsQuery = navbarComponents[2];
+     
 
       // Map indices to values in the original list
       this.componentList = navbarComponents[0].map(
@@ -1492,7 +1529,20 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
         ) => {
           this.previousFieldView = element.field;
           this.completeElement = element;
+          let headerOptions = this.headerContentsValueOptions.filter((item:any) =>
+            item.visibleTypes.includes(this.completeElement?.field?.fType),
+          );
+          let modelFields=this.commonService.getNavbarFieldsData()
+          const matchedField = modelFields.find(field => field.key === this.completeElement?.field?.relation?.source);
 
+          const recordType = matchedField ? matchedField.recordType : null; // Return recordType if found, otherwise null
+          if(recordType!=null&&recordType==1){
+            this.isDataTable = true;
+          }
+          console.log("PRINTING HEADEROPTIONS",headerOptions)
+          this.fieldsViewProperties = this.fieldsViewProperties.map(item => 
+            item.key === 'headerContents' ? { ...item, valueOptions: headerOptions } : item
+          );
           //to conditionally show edit visualization and read visualization dropdown for table columns only
           if (element?.gridType == 'column') {
             this.isColumn = true;
@@ -2260,6 +2310,9 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
     }
     if (this.selectedElement.fType != 103 && fieldviews['formType']) {
       delete fieldviews['formType'];
+    }
+    if (this.selectedElement.fType != 19 && fieldviews['headerContents']) {
+      delete fieldviews['headerContents'];
     }
     const userCredentials = this.commonService.getUserCredentials();
     let data = {

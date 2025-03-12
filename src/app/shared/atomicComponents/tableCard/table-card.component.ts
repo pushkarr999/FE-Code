@@ -27,9 +27,11 @@ import {
   EMPTY_VALUES_PER_VALUETYPE,
   REV_TYPE_ENUM,
   REV_VAL_REPRESENTATION,
+  VAL_REPRESENTATION,
   VALUE_TYPE_ENUM,
 } from 'src/app/utilities/constants/constants';
 import { Location } from '@angular/common';
+import { EnumInterface } from 'src/app/utilities/interfaces/common.interface';
 
 @Component({
   selector: 'app-table-card',
@@ -91,6 +93,3611 @@ export class TableCardComponent {
   oldM2mRows: any = [];
   m2mIds: string[] = [];
   originalFValue: Array<any> = [];
+  textTitleElement:any=  {
+    "500": {
+        "defaultView": 1,
+        "visible": false,
+        "valRepresentation": 0,
+        "visibility": 1,
+        "layout": {
+            "x": 1,
+            "y": 0,
+            "rows": 2,
+            "cols": 8
+        },
+        "theme": {
+            "font-size": "16px",
+            "font-weight": "500",
+            "line-height": "20.8px",
+            "color": "#212529"
+        }
+    },
+    "600": {
+        "defaultView": 1,
+        "visible": false,
+        "valRepresentation": 0,
+        "visibility": 1,
+        "layout": {
+            "x": 1,
+            "y": 0,
+            "rows": 2,
+            "cols": 8
+        },
+        "theme": {
+            "font-size": "16px",
+            "font-weight": "500",
+            "line-height": "20.8px",
+            "color": "#212529"
+        }
+    },
+    "900": {
+        "defaultView": 1,
+        "visible": false,
+        "valRepresentation": 0,
+        "visibility": 1,
+        "layout": {
+            "x": 1,
+            "y": 0,
+            "rows": 2,
+            "cols": 8
+        },
+        "theme": {
+            "font-size": "16px",
+            "font-weight": "500",
+            "line-height": "20.8px",
+            "color": "#212529"
+        }
+    },
+    "1240": {
+        "defaultView": 1,
+        "visible": {
+            "isVisible": true,
+            "condition": {
+                "dependentField": [],
+                "expr": ""
+            }
+        },
+        "valRepresentation": 0,
+        "visibility": 1,
+        "layout": {
+            "x": 0,
+            "y": 0,
+            "rows": 2,
+            "cols": 15
+        },
+        "theme": {
+            "font-weight": "500 !important",
+            "line-height": "20.8px !important",
+            "color": "#212529 !important",
+            "margin-right": "1.5rem !important",
+            "margin-left": "1.5rem !important",
+            "margin-top": "16px !important"
+        },
+        "isVisible": true,
+        "name": this.element?.name? this.element.name:"PLACEHOLDER NAME",
+        "placeHolder": "Text Title",
+        "fType": 3,
+        "key": "textTitleManyToMany00061643",
+        "_id": "00061644",
+        "fieldviews_id": "00061458",
+        "edit": {
+            "isEditable": false,
+            "condition": {
+                "dependentField": [],
+                "expr": ""
+            }
+        },
+        "access_view": true,
+        "access_control": true,
+        "accessControl": false,
+        "relation": {
+            "source": "",
+            "localKey": "",
+            "queryKey": "",
+            "projectionKey": "",
+            "expr": null,
+            "rfType": null
+        }
+    },
+    "1440": {
+        "defaultView": 1,
+        "visible": false,
+        "valRepresentation": 0,
+        "visibility": 1,
+        "layout": {
+            "x": 1,
+            "y": 0,
+            "rows": 2,
+            "cols": 8
+        },
+        "theme": {
+            "font-size": "16px",
+            "font-weight": "500",
+            "line-height": "20.8px",
+            "color": "#212529"
+        }
+    },
+    "key": "textTitleManyToMany00061643",
+    "fieldviews_id": "00061458",
+    "allowedView": [
+        0,
+        1,
+        2
+    ],
+    "_id": "00061644",
+    "name": this.element?.name? this.element.name:"PLACEHOLDER NAME",
+    "valueType": 3,
+    "valueOptions": [
+        {}
+    ],
+    "create": {
+        "canStore": false,
+        "condition": {
+            "dependentField": [],
+            "expr": ""
+        }
+    },
+    "edit": {
+        "isEditable": false,
+        "condition": {
+            "dependentField": [],
+            "expr": ""
+        }
+    },
+    "visible": {
+        "isVisible": true,
+        "condition": {
+            "dependentField": [],
+            "expr": ""
+        }
+    },
+    "updt": {
+        "updateSource": 1,
+        "sendToDevice": true,
+        "condition": {
+            "dependentField": [],
+            "expr": ""
+        },
+        "conditionalSend": []
+    },
+    "onDelete": {
+        "dType": 3,
+        "value": null,
+        "type": 0
+    },
+    "parsing": {
+        "ui2db": {
+            "dependentField": [],
+            "parsing": ""
+        },
+        "db2ui": {
+            "dependentField": [],
+            "parsing": ""
+        },
+        "device2db": {
+            "dependentField": [],
+            "parsing": ""
+        },
+        "db2device": {
+            "dependentField": [],
+            "parsing": ""
+        }
+    },
+    "expr": {
+        "user": "",
+        "sys": "",
+        "default": ""
+    },
+    "validation": [],
+    "realTimeUpdate": true,
+    "read": {
+        "getSource": 0,
+        "condition": {
+            "dependentField": [],
+            "expr": ""
+        }
+    },
+    "fType": 3,
+    "copyValue": true,
+    "help": "Text Title",
+    "typeId": [
+        "00000000"
+    ],
+    "relation": {
+        "source": "",
+        "localKey": "",
+        "queryKey": "",
+        "projectionKey": "",
+        "expr": null,
+        "rfType": null
+    },
+    "dbConfig": {
+        "collectionType": false,
+        "dbType": 0,
+        "source": "fields",
+        "idex": false,
+        "primaryKey": "_id"
+    },
+    "orgs_id": [
+        "00000039"
+    ],
+    "groups": [],
+    "groups_id": [],
+    "group": [],
+    "systemField": false,
+    "placeHolder": "Text Title",
+    "logChanges": true,
+    "createdAt": 1741352183,
+    "createdBy": "00000000",
+    "updatedAt": 1741352183,
+    "updatedBy": "00000000",
+    "state": 0,
+    "accessControl": false,
+    "access": {
+        "view": [],
+        "control": [],
+        "crt": [],
+        "updt": [],
+        "dlt": []
+    },
+    "parentId": [],
+    "value": null,
+    "isDefault": false,
+    "unit": {
+        "value": null,
+        "autoScalling": false,
+        "resolution": null,
+        "condition": {
+            "dependentField": [],
+            "expr": ""
+        }
+    },
+    "defv": {
+        "isDefault": false,
+        "value": 0,
+        "condition": {
+            "dependentField": [],
+            "expr": ""
+        }
+    },
+    "reqv": {
+        "isRequired": false,
+        "condition": {
+            "dependentField": [],
+            "expr": ""
+        }
+    },
+    "chkv": {
+        "isValueCheck": false,
+        "condition": {
+            "dependentField": [],
+            "expr": ""
+        }
+    },
+    "unqv": {
+        "isUnique": false,
+        "condition": {
+            "dependentField": [],
+            "expr": ""
+        }
+    },
+    "childOf": [],
+    "__v": 0,
+    "access_view": true,
+    "access_control": true,
+    "originalValueOptions": [
+        {}
+    ],
+    "originalHelp": "Text Title",
+    "originalName": "m2m droppeddd ",
+    "tempfValue": null,
+    "fValue": null
+};
+fetchDataButton:any={
+  "500": {
+      "defaultView": 1,
+      "visible": false,
+      "valRepresentation": 24,
+      "visibility": 1,
+      "layout": {
+          "x": 52,
+          "y": 2,
+          "rows": 2,
+          "cols": 7
+      }
+  },
+  "600": {
+      "defaultView": 1,
+      "visible": false,
+      "valRepresentation": 24,
+      "visibility": 1,
+      "layout": {
+          "x": 52,
+          "y": 2,
+          "rows": 2,
+          "cols": 7
+      }
+  },
+  "900": {
+      "defaultView": 1,
+      "visible": false,
+      "valRepresentation": 24,
+      "visibility": 1,
+      "layout": {
+          "x": 52,
+          "y": 2,
+          "rows": 2,
+          "cols": 7
+      }
+  },
+  "1240": {
+      "defaultView": 1,
+      "visible": {
+          "isVisible": true,
+          "condition": {
+              "dependentField": [],
+              "expr": ""
+          }
+      },
+      "valRepresentation": 7,
+      "fIcon": "fetch",
+      "visibility": 1,
+      "layout": {
+          "x": 57,
+          "y": 0,
+          "rows": 2,
+          "cols": 3
+      },
+      "theme": {
+          "width": "16px",
+          "height": "16px",
+          "stroke": "#6C757D",
+          "margin-top": "12px",
+          "cursor": "pointer",
+          "margin-left": "20%"
+      },
+      "isVisible": true,
+      "name": "fetch",
+      "cta": {
+          "click": {
+              "type": 0,
+              "detail": {
+                  "url": "fetchData"
+              }
+          }
+      },
+      "placeHolder": "Paginator",
+      "fType": 107,
+      "key": "fetchInfluxTable00026101",
+      "_id": "00026103",
+      "fieldviews_id": "00025080",
+      "edit": {
+          "isEditable": true,
+          "condition": {
+              "dependentField": [],
+              "expr": ""
+          }
+      },
+      "access_view": true,
+      "access_control": true,
+      "accessControl": false,
+      "relation": {
+          "expr": null,
+          "source": "",
+          "localKey": "",
+          "queryKey": "",
+          "projectionKey": ""
+      }
+  },
+  "1440": {
+      "defaultView": 1,
+      "visible": false,
+      "valRepresentation": 24,
+      "visibility": 1,
+      "layout": {
+          "x": 52,
+          "y": 2,
+          "rows": 2,
+          "cols": 7
+      }
+  },
+  "fieldviews_id": "00025080",
+  "key": "fetchInfluxTable00026101",
+  "cta": {
+      "click": {
+          "type": 0,
+          "detail": {
+              "url": "fetchData"
+          }
+      }
+  },
+  "allowedView": [
+      0,
+      1,
+      2
+  ],
+  "_id": "00026103",
+  "name": "fetch",
+  "valueType": 1,
+  "valueOptions": [
+      {}
+  ],
+  "create": {
+      "canStore": false,
+      "condition": {
+          "dependentField": [],
+          "expr": ""
+      }
+  },
+  "edit": {
+      "isEditable": true,
+      "condition": {
+          "dependentField": [],
+          "expr": ""
+      }
+  },
+  "visible": {
+      "isVisible": true,
+      "condition": {
+          "dependentField": [],
+          "expr": ""
+      }
+  },
+  "updt": {
+      "updateSource": 1,
+      "sendToDevice": true,
+      "conditionalSend": [],
+      "condition": {
+          "dependentField": [],
+          "expr": ""
+      }
+  },
+  "onDelete": {
+      "dType": 3,
+      "type": 0,
+      "value": null
+  },
+  "parsing": {
+      "ui2db": {
+          "dependentField": [],
+          "parsing": ""
+      },
+      "db2ui": {
+          "dependentField": [],
+          "parsing": ""
+      },
+      "device2db": {
+          "dependentField": [],
+          "parsing": ""
+      },
+      "db2device": {
+          "dependentField": [],
+          "parsing": ""
+      }
+  },
+  "expr": {
+      "user": "",
+      "sys": "",
+      "default": ""
+  },
+  "validation": [],
+  "realTimeUpdate": true,
+  "read": {
+      "getSource": 0,
+      "condition": {
+          "dependentField": [],
+          "expr": ""
+      }
+  },
+  "fType": 107,
+  "copyValue": true,
+  "help": "Paginator",
+  "typeId": [
+      "00000000"
+  ],
+  "relation": {
+      "expr": null,
+      "source": "",
+      "localKey": "",
+      "queryKey": "",
+      "projectionKey": ""
+  },
+  "dbConfig": {
+      "collectionType": false,
+      "dbType": 0,
+      "source": "00000019_pd",
+      "idex": false,
+      "primaryKey": "_id"
+  },
+  "orgs_id": [
+      "00000002"
+  ],
+  "groups": [],
+  "groups_id": [],
+  "group": [],
+  "systemField": false,
+  "placeHolder": "Paginator",
+  "logChanges": true,
+  "createdAt": 1740561178,
+  "createdBy": "00000056",
+  "updatedAt": 1740561178,
+  "updatedBy": "00000056",
+  "state": 0,
+  "accessControl": false,
+  "access": {
+      "view": [],
+      "control": [],
+      "crt": [],
+      "updt": [],
+      "dlt": []
+  },
+  "parentId": [],
+  "value": null,
+  "isDefault": false,
+  "defv": {
+      "isDefault": false,
+      "value": 0,
+      "condition": {
+          "dependentField": [],
+          "expr": ""
+      }
+  },
+  "reqv": {
+      "isRequired": false,
+      "condition": {
+          "dependentField": [],
+          "expr": ""
+      }
+  },
+  "chkv": {
+      "isValueCheck": false,
+      "condition": {
+          "dependentField": [],
+          "expr": ""
+      }
+  },
+  "unqv": {
+      "isUnique": false,
+      "condition": {
+          "dependentField": [],
+          "expr": ""
+      }
+  },
+  "childOf": [],
+  "__v": 0,
+  "access_view": true,
+  "access_control": true,
+  "originalValueOptions": [
+      {}
+  ],
+  "originalHelp": "Paginator",
+  "originalName": "fetch"
+}
+toggleButtonElement:any={
+  "1240": {
+      "valRepresentation": 19,
+      "layout": {
+          "rows": 2,
+          "cols": 5,
+          "x": 49,
+          "y": 0
+      },
+      "theme": {
+          "margin-top": "12px"
+      },
+      "visibility": 2,
+      "isVisible": true,
+      "name": "Edit",
+      "cta": {
+          "click": {
+              "type": 0,
+              "detail": {
+                  "url": "editModeToggle"
+              }
+          }
+      },
+      "visible": {
+          "isVisible": true,
+          "condition": {
+              "dependentField": [],
+              "expr": ""
+          }
+      },
+      "placeHolder": "Enter Value",
+      "fValue": false,
+      "fType": 106,
+      "key": "toggleArrayOfObject00024225",
+      "_id": "00024229",
+      "fieldviews_id": "00023082",
+      "tempfValue": false,
+      "edit": {
+          "isEditable": true,
+          "condition": {
+              "dependentField": [],
+              "expr": ""
+          }
+      },
+      "access_view": true,
+      "access_control": true,
+      "accessControl": false,
+      "relation": {
+          "expr": null,
+          "source": null,
+          "localKey": "",
+          "queryKey": null,
+          "projectionKey": null
+      }
+  },
+  "fieldviews_id": "00023082",
+  "key": "toggleArrayOfObject00024225",
+  "cta": {
+      "click": {
+          "type": 0,
+          "detail": {
+              "url": "editModeToggle"
+          }
+      }
+  },
+  "_id": "00024229",
+  "name": "Edit",
+  "valueType": 3,
+  "valueOptions": [
+      {}
+  ],
+  "create": {
+      "canStore": false,
+      "condition": {
+          "dependentField": [],
+          "expr": ""
+      }
+  },
+  "edit": {
+      "isEditable": true,
+      "condition": {
+          "dependentField": [],
+          "expr": ""
+      }
+  },
+  "visible": {
+      "isVisible": true,
+      "condition": {
+          "dependentField": [],
+          "expr": ""
+      }
+  },
+  "updt": {
+      "updateSource": 0,
+      "sendToDevice": false,
+      "condition": {
+          "dependentField": [],
+          "expr": ""
+      },
+      "conditionalSend": []
+  },
+  "onDelete": {
+      "dType": 3,
+      "value": null,
+      "type": 0
+  },
+  "parsing": {
+      "ui2db": {
+          "dependentField": [],
+          "parsing": ""
+      },
+      "db2ui": {
+          "dependentField": [],
+          "parsing": ""
+      },
+      "device2db": {
+          "dependentField": [],
+          "parsing": ""
+      },
+      "db2device": {
+          "dependentField": [],
+          "parsing": ""
+      }
+  },
+  "expr": {
+      "user": "",
+      "sys": "",
+      "default": ""
+  },
+  "validation": [],
+  "realTimeUpdate": false,
+  "read": {
+      "getSource": 0,
+      "condition": {
+          "dependentField": [],
+          "expr": ""
+      }
+  },
+  "fType": 106,
+  "copyValue": true,
+  "help": "",
+  "typeId": [],
+  "relation": {
+      "expr": null,
+      "source": null,
+      "localKey": "",
+      "queryKey": null,
+      "projectionKey": null
+  },
+  "dbConfig": {
+      "dbType": 0,
+      "source": "devices",
+      "idex": false,
+      "primaryKey": "_id",
+      "collectionType": false
+  },
+  "orgs_id": [
+      "00000002"
+  ],
+  "groups": [],
+  "group": [],
+  "systemField": false,
+  "placeHolder": "Enter Value",
+  "logChanges": false,
+  "createdAt": 1738841656,
+  "createdBy": "00000000",
+  "updatedAt": 1738841656,
+  "updatedBy": "00000000",
+  "state": 0,
+  "accessControl": false,
+  "access": {
+      "view": [],
+      "control": [],
+      "crt": [],
+      "updt": [],
+      "dlt": []
+  },
+  "parentId": [],
+  "value": null,
+  "isDefault": false,
+  "defv": {
+      "isDefault": false,
+      "value": 0,
+      "condition": {
+          "dependentField": [],
+          "expr": ""
+      }
+  },
+  "reqv": {
+      "isRequired": false,
+      "condition": {
+          "dependentField": [],
+          "expr": ""
+      }
+  },
+  "chkv": {
+      "isValueCheck": false,
+      "condition": {
+          "dependentField": [],
+          "expr": ""
+      }
+  },
+  "unqv": {
+      "isUnique": false,
+      "condition": {
+          "dependentField": [],
+          "expr": ""
+      }
+  },
+  "childOf": [],
+  "__v": 0,
+  "access_view": true,
+  "access_control": true,
+  "originalValueOptions": [
+      {}
+  ],
+  "originalHelp": "",
+  "originalName": "Edit",
+  "tempfValue": false,
+  "fValue": false
+}
+  paginatorElement:any={
+    "500": {
+        "defaultView": 1,
+        "visible": false,
+        "valRepresentation": 24,
+        "visibility": 1,
+        "layout": {
+            "x": 52,
+            "y": 2,
+            "rows": 2,
+            "cols": 7
+        }
+    },
+    "600": {
+        "defaultView": 1,
+        "visible": false,
+        "valRepresentation": 24,
+        "visibility": 1,
+        "layout": {
+            "x": 52,
+            "y": 2,
+            "rows": 2,
+            "cols": 7
+        }
+    },
+    "900": {
+        "defaultView": 1,
+        "visible": false,
+        "valRepresentation": 24,
+        "visibility": 1,
+        "layout": {
+            "x": 52,
+            "y": 2,
+            "rows": 2,
+            "cols": 7
+        }
+    },
+    "1240": {
+        "defaultView": 1,
+        "visible": {
+            "isVisible": true,
+            "condition": {
+                "dependentField": [],
+                "expr": ""
+            }
+        },
+        "valRepresentation": 24,
+        "visibility": 1,
+        "layout": {
+            "x": 50,
+            "y": 0,
+            "rows": 2,
+            "cols": 8
+        },
+        "theme": {
+            "margin": "1px"
+        },
+        "isVisible": true,
+        "name": "Paginator",
+        "itemCount": 1,
+        "placeHolder": "Paginator",
+        "itemPerPage": 15,
+        "pageNumber": 1,
+        "fType": 20,
+        "key": "paginator",
+        "_id": "00061645",
+        "fieldviews_id": "00061459",
+        "edit": {
+            "isEditable": false,
+            "condition": {
+                "dependentField": [],
+                "expr": ""
+            }
+        },
+        "access_view": true,
+        "access_control": true,
+        "accessControl": false,
+        "relation": {
+            "source": "",
+            "localKey": "",
+            "queryKey": "",
+            "projectionKey": "",
+            "expr": null,
+            "rfType": null
+        }
+    },
+    "1440": {
+        "defaultView": 1,
+        "visible": false,
+        "valRepresentation": 24,
+        "visibility": 1,
+        "layout": {
+            "x": 52,
+            "y": 2,
+            "rows": 2,
+            "cols": 7
+        }
+    },
+    "fieldviews_id": "00061459",
+    "key": "paginator",
+    "allowedView": [
+        0,
+        1,
+        2
+    ],
+    "_id": "00061645",
+    "name": "Paginator",
+    "valueType": 1,
+    "valueOptions": [
+        {}
+    ],
+    "create": {
+        "canStore": false,
+        "condition": {
+            "dependentField": [],
+            "expr": ""
+        }
+    },
+    "edit": {
+        "isEditable": false,
+        "condition": {
+            "dependentField": [],
+            "expr": ""
+        }
+    },
+    "visible": {
+        "isVisible": true,
+        "condition": {
+            "dependentField": [],
+            "expr": ""
+        }
+    },
+    "updt": {
+        "updateSource": 1,
+        "sendToDevice": true,
+        "condition": {
+            "dependentField": [],
+            "expr": ""
+        },
+        "conditionalSend": []
+    },
+    "onDelete": {
+        "dType": 3,
+        "value": null,
+        "type": 0
+    },
+    "parsing": {
+        "ui2db": {
+            "dependentField": [],
+            "parsing": ""
+        },
+        "db2ui": {
+            "dependentField": [],
+            "parsing": ""
+        },
+        "device2db": {
+            "dependentField": [],
+            "parsing": ""
+        },
+        "db2device": {
+            "dependentField": [],
+            "parsing": ""
+        }
+    },
+    "expr": {
+        "user": "",
+        "sys": "orgs_id eq '$orgs_id'",
+        "default": ""
+    },
+    "validation": [],
+    "realTimeUpdate": true,
+    "read": {
+        "getSource": 0,
+        "condition": {
+            "dependentField": [],
+            "expr": ""
+        }
+    },
+    "fType": 20,
+    "copyValue": true,
+    "help": "Paginator",
+    "typeId": [
+        "00000000"
+    ],
+    "relation": {
+        "source": "",
+        "localKey": "",
+        "queryKey": "",
+        "projectionKey": "",
+        "expr": null,
+        "rfType": null
+    },
+    "dbConfig": {
+        "collectionType": false,
+        "dbType": 0,
+        "source": "fields",
+        "idex": false,
+        "primaryKey": "_id"
+    },
+    "orgs_id": [
+        "00000039"
+    ],
+    "groups": [],
+    "groups_id": [],
+    "group": [],
+    "systemField": false,
+    "placeHolder": "Paginator",
+    "logChanges": true,
+    "createdAt": 1741352183,
+    "createdBy": "00000000",
+    "updatedAt": 1741352183,
+    "updatedBy": "00000000",
+    "state": 0,
+    "accessControl": false,
+    "access": {
+        "view": [],
+        "control": [],
+        "crt": [],
+        "updt": [],
+        "dlt": []
+    },
+    "parentId": [],
+    "value": null,
+    "isDefault": false,
+    "unit": {
+        "value": null,
+        "autoScalling": false,
+        "resolution": null,
+        "condition": {
+            "dependentField": [],
+            "expr": ""
+        }
+    },
+    "defv": {
+        "isDefault": false,
+        "value": 0,
+        "condition": {
+            "dependentField": [],
+            "expr": ""
+        }
+    },
+    "reqv": {
+        "isRequired": false,
+        "condition": {
+            "dependentField": [],
+            "expr": ""
+        }
+    },
+    "chkv": {
+        "isValueCheck": false,
+        "condition": {
+            "dependentField": [],
+            "expr": ""
+        }
+    },
+    "unqv": {
+        "isUnique": false,
+        "condition": {
+            "dependentField": [],
+            "expr": ""
+        }
+    },
+    "childOf": [],
+    "__v": 0,
+    "access_view": true,
+    "access_control": true,
+    "originalValueOptions": [
+        {}
+    ],
+    "originalHelp": "Paginator",
+    "originalName": "Paginator",
+    "tempfValue": null,
+    "fValue": null,
+    "itemCount": 1,
+    "itemPerPage": 15,
+    "pageNumber": 1
+};
+kebabMenuElement:any={
+  "1240": {
+      "layout": {
+          "x": 58,
+          "y": 0,
+          "rows": 2,
+          "cols": 1
+      },
+      "theme": {
+          "width": "24px",
+          "height": "24px",
+          "margin-top": "53%"
+      },
+      "valRepresentation": 7,
+      "fIcon": "kebab",
+      "visibility": 1,
+      "canEdit": false,
+      "isVisible": true,
+      "name": "Options",
+      "visible": {
+          "isVisible": true,
+          "condition": {
+              "dependentField": [],
+              "expr": ""
+          }
+      },
+      "placeHolder": "Enter Value",
+      "childs":{},
+      "fType": 106,
+      "key": "kebabMenuManyToMany00061643",
+      "_id": "00061646",
+      "fieldviews_id": "00061460",
+      "edit": {
+          "isEditable": true,
+          "condition": {
+              "dependentField": [],
+              "expr": ""
+          }
+      },
+      "access_view": true,
+      "access_control": true,
+      "accessControl": false,
+      "relation": {
+          "expr": null,
+          "source": null,
+          "localKey": "",
+          "queryKey": null,
+          "projectionKey": null,
+          "rfType": null
+      }
+  },
+  "fieldviews_id": "00061460",
+  "key": "kebabMenuManyToMany00061643",
+  "childs": {
+      "00061647": {
+          "1240": {
+              "theme": {
+                  "color": "var(--body-regular)",
+                  "display": "flex",
+                  "justify-items": "flex-start",
+                  "justify-content": "flex-start !important"
+              },
+              "layout": {
+                  "x": 0,
+                  "y": 0,
+                  "rows": 2,
+                  "cols": 1
+              },
+              "visible": {
+                  "isVisible": true,
+                  "condition": {
+                      "dependentField": [],
+                      "expr": ""
+                  }
+              },
+              "valRepresentation": 2,
+              "fIcon": "",
+              "isVisible": true,
+              "name": "Remove",
+              "cta": {
+                  "click": {
+                      "type": 0,
+                      "detail": {
+                          "url": "removeRelationManyToMany",
+                          "view": ""
+                      }
+                  }
+              },
+              "placeHolder": "",
+              "fType": 0,
+              "key": "removeRelationManyToMany00061643",
+              "_id": "00061647",
+              "fieldviews_id": "00061461",
+              "parent": "Options",
+              "parentGridKey": "00061646",
+              "affected": [
+                  {
+                      "action": [
+                          2,
+                          0
+                      ],
+                      "dependentFields": [
+                          "00061470",
+                          "00061456"
+                      ],
+                      "expr": "function showBtn(data){\n    let show = false;\n    if(data.txfnuqjlhq){\n        for(let lT of data.txfnuqjlhq){\n            if(lT.check) show = true;\n        }\n    }\n    return { 'edit.isEditable': show };\n}"
+                  }
+              ],
+              "edit": {
+                  "isEditable": true,
+                  "condition": {
+                      "dependentField": [],
+                      "expr": ""
+                  }
+              },
+              "access_view": true,
+              "access_control": true,
+              "accessControl": false,
+              "relation": {
+                  "expr": null,
+                  "source": null,
+                  "localKey": "",
+                  "queryKey": null,
+                  "projectionKey": null,
+                  "rfType": null
+              }
+          },
+          "fieldviews_id": "00061461",
+          "key": "removeRelationManyToMany00061643",
+          "affected": [
+              {
+                  "action": [
+                      2,
+                      0
+                  ],
+                  "dependentFields": [
+                      "00061470",
+                      "00061456"
+                  ],
+                  "expr": "function showBtn(data){\n    let show = false;\n    if(data.txfnuqjlhq){\n        for(let lT of data.txfnuqjlhq){\n            if(lT.check) show = true;\n        }\n    }\n    return { 'edit.isEditable': show };\n}"
+              }
+          ],
+          "cta": {
+              "click": {
+                  "type": 0,
+                  "detail": {
+                      "url": "removeRelationManyToMany",
+                      "view": ""
+                  }
+              }
+          },
+          "_id": "00061647",
+          "name": "Remove",
+          "valueType": 0,
+          "valueOptions": [
+              {}
+          ],
+          "create": {
+              "canStore": false,
+              "condition": {
+                  "dependentField": [],
+                  "expr": ""
+              }
+          },
+          "edit": {
+              "isEditable": true,
+              "condition": {
+                  "dependentField": [],
+                  "expr": ""
+              }
+          },
+          "visible": {
+              "isVisible": true,
+              "condition": {
+                  "dependentField": [],
+                  "expr": ""
+              }
+          },
+          "updt": {
+              "updateSource": 0,
+              "sendToDevice": false,
+              "condition": {
+                  "dependentField": [],
+                  "expr": ""
+              },
+              "conditionalSend": []
+          },
+          "onDelete": {
+              "dType": 3,
+              "value": null,
+              "type": 0
+          },
+          "parsing": {
+              "ui2db": {
+                  "dependentField": [],
+                  "parsing": ""
+              },
+              "db2ui": {
+                  "dependentField": [],
+                  "parsing": ""
+              },
+              "device2db": {
+                  "dependentField": [],
+                  "parsing": ""
+              },
+              "db2device": {
+                  "dependentField": [],
+                  "parsing": ""
+              }
+          },
+          "expr": {
+              "user": "",
+              "sys": "",
+              "default": ""
+          },
+          "validation": [],
+          "realTimeUpdate": false,
+          "read": {
+              "getSource": 0,
+              "condition": {
+                  "dependentField": [],
+                  "expr": ""
+              }
+          },
+          "fType": 0,
+          "copyValue": true,
+          "help": "",
+          "typeId": [],
+          "relation": {
+              "expr": null,
+              "source": null,
+              "localKey": "",
+              "queryKey": null,
+              "projectionKey": null,
+              "rfType": null
+          },
+          "dbConfig": {
+              "dbType": 0,
+              "source": "fields",
+              "idex": false,
+              "primaryKey": "_id",
+              "collectionType": false
+          },
+          "orgs_id": [
+              "00000039"
+          ],
+          "groups": [],
+          "groups_id": [],
+          "group": [],
+          "systemField": true,
+          "placeHolder": "",
+          "logChanges": false,
+          "createdAt": 1741352183,
+          "createdBy": "00000000",
+          "updatedAt": 1741352183,
+          "updatedBy": "00000000",
+          "state": 0,
+          "accessControl": false,
+          "access": {
+              "view": [
+                  "00000001"
+              ],
+              "control": [
+                  "00000001"
+              ],
+              "crt": [],
+              "updt": [],
+              "dlt": []
+          },
+          "parentId": [],
+          "value": null,
+          "isDefault": false,
+          "unit": {
+              "value": null,
+              "autoScalling": false,
+              "resolution": null,
+              "condition": {
+                  "dependentField": [],
+                  "expr": ""
+              }
+          },
+          "defv": {
+              "isDefault": false,
+              "value": 0,
+              "condition": {
+                  "dependentField": [],
+                  "expr": ""
+              }
+          },
+          "reqv": {
+              "isRequired": false,
+              "condition": {
+                  "dependentField": [],
+                  "expr": ""
+              }
+          },
+          "chkv": {
+              "isValueCheck": false,
+              "condition": {
+                  "dependentField": [],
+                  "expr": ""
+              }
+          },
+          "unqv": {
+              "isUnique": false,
+              "condition": {
+                  "dependentField": [],
+                  "expr": ""
+              }
+          },
+          "childOf": [],
+          "__v": 0,
+          "parent": "Options",
+          "parentGridKey": "00061646",
+          "access_view": true,
+          "access_control": true,
+          "originalValueOptions": [
+              {}
+          ],
+          "originalHelp": "",
+          "originalName": "Remove",
+          "tempfValue": null,
+          "fValue": null
+      },
+      "00061648": {
+          "1240": {
+              "theme": {
+                  "color": "var(--body-regular)",
+                  "display": "flex",
+                  "justify-items": "flex-start",
+                  "justify-content": "flex-start !important"
+              },
+              "layout": {
+                  "x": 0,
+                  "y": 4,
+                  "rows": 2,
+                  "cols": 1
+              },
+              "visible": {
+                  "isVisible": true,
+                  "condition": {
+                      "dependentField": [],
+                      "expr": ""
+                  }
+              },
+              "valRepresentation": 2,
+              "fIcon": "",
+              "isVisible": true,
+              "name": "Export",
+              "cta": {
+                  "click": {
+                      "type": 0,
+                      "detail": {
+                          "url": "export",
+                          "view": ""
+                      }
+                  }
+              },
+              "placeHolder": "",
+              "fType": 0,
+              "key": "exportManyToMany00061643",
+              "_id": "00061648",
+              "fieldviews_id": "00061462",
+              "parent": "Options",
+              "parentGridKey": "00061646",
+              "edit": {
+                  "isEditable": true,
+                  "condition": {
+                      "dependentField": [],
+                      "expr": ""
+                  }
+              },
+              "access_view": true,
+              "access_control": true,
+              "accessControl": false,
+              "relation": {
+                  "expr": null,
+                  "source": null,
+                  "localKey": "",
+                  "queryKey": null,
+                  "projectionKey": null,
+                  "rfType": null
+              }
+          },
+          "fieldviews_id": "00061462",
+          "key": "exportManyToMany00061643",
+          "cta": {
+              "click": {
+                  "type": 0,
+                  "detail": {
+                      "url": "export",
+                      "view": ""
+                  }
+              }
+          },
+          "_id": "00061648",
+          "name": "Export",
+          "valueType": 0,
+          "valueOptions": [
+              {}
+          ],
+          "create": {
+              "canStore": false,
+              "condition": {
+                  "dependentField": [],
+                  "expr": ""
+              }
+          },
+          "edit": {
+              "isEditable": true,
+              "condition": {
+                  "dependentField": [],
+                  "expr": ""
+              }
+          },
+          "visible": {
+              "isVisible": true,
+              "condition": {
+                  "dependentField": [],
+                  "expr": ""
+              }
+          },
+          "updt": {
+              "updateSource": 0,
+              "sendToDevice": false,
+              "condition": {
+                  "dependentField": [],
+                  "expr": ""
+              },
+              "conditionalSend": []
+          },
+          "onDelete": {
+              "dType": 3,
+              "value": null,
+              "type": 0
+          },
+          "parsing": {
+              "ui2db": {
+                  "dependentField": [],
+                  "parsing": ""
+              },
+              "db2ui": {
+                  "dependentField": [],
+                  "parsing": ""
+              },
+              "device2db": {
+                  "dependentField": [],
+                  "parsing": ""
+              },
+              "db2device": {
+                  "dependentField": [],
+                  "parsing": ""
+              }
+          },
+          "expr": {
+              "user": "",
+              "sys": "",
+              "default": ""
+          },
+          "validation": [],
+          "realTimeUpdate": false,
+          "read": {
+              "getSource": 0,
+              "condition": {
+                  "dependentField": [],
+                  "expr": ""
+              }
+          },
+          "fType": 0,
+          "copyValue": true,
+          "help": "",
+          "typeId": [],
+          "relation": {
+              "expr": null,
+              "source": null,
+              "localKey": "",
+              "queryKey": null,
+              "projectionKey": null,
+              "rfType": null
+          },
+          "dbConfig": {
+              "dbType": 0,
+              "source": "fields",
+              "idex": false,
+              "primaryKey": "_id",
+              "collectionType": false
+          },
+          "orgs_id": [
+              "00000039"
+          ],
+          "groups": [],
+          "groups_id": [],
+          "group": [],
+          "systemField": true,
+          "placeHolder": "",
+          "logChanges": false,
+          "createdAt": 1741352183,
+          "createdBy": "00000000",
+          "updatedAt": 1741352183,
+          "updatedBy": "00000000",
+          "state": 0,
+          "accessControl": false,
+          "access": {
+              "view": [
+                  "00000001"
+              ],
+              "control": [
+                  "00000001"
+              ],
+              "crt": [],
+              "updt": [],
+              "dlt": []
+          },
+          "parentId": [],
+          "value": null,
+          "isDefault": false,
+          "unit": {
+              "value": null,
+              "autoScalling": false,
+              "resolution": null,
+              "condition": {
+                  "dependentField": [],
+                  "expr": ""
+              }
+          },
+          "defv": {
+              "isDefault": false,
+              "value": 0,
+              "condition": {
+                  "dependentField": [],
+                  "expr": ""
+              }
+          },
+          "reqv": {
+              "isRequired": false,
+              "condition": {
+                  "dependentField": [],
+                  "expr": ""
+              }
+          },
+          "chkv": {
+              "isValueCheck": false,
+              "condition": {
+                  "dependentField": [],
+                  "expr": ""
+              }
+          },
+          "unqv": {
+              "isUnique": false,
+              "condition": {
+                  "dependentField": [],
+                  "expr": ""
+              }
+          },
+          "childOf": [],
+          "__v": 0,
+          "parent": "Options",
+          "parentGridKey": "00061646",
+          "access_view": true,
+          "access_control": true,
+          "originalValueOptions": [
+              {}
+          ],
+          "originalHelp": "",
+          "originalName": "Export",
+          "tempfValue": null,
+          "fValue": null
+      },
+      "00061649": {
+          "1240": {
+              "theme": {
+                  "color": "var(--body-regular)",
+                  "display": "flex",
+                  "justify-items": "flex-start",
+                  "justify-content": "flex-start !important"
+              },
+              "layout": {
+                  "x": 0,
+                  "y": 2,
+                  "rows": 2,
+                  "cols": 1
+              },
+              "visible": {
+                  "isVisible": true,
+                  "condition": {
+                      "dependentField": [],
+                      "expr": ""
+                  }
+              },
+              "valRepresentation": 2,
+              "fIcon": "",
+              "isVisible": true,
+              "name": "Add",
+              "cta": {
+                  "click": {
+                      "type": 0,
+                      "detail": {
+                          "url": "addRelationManyToMany",
+                          "view": ""
+                      }
+                  }
+              },
+              "placeHolder": "",
+              "fType": 0,
+              "key": "addManyToMany00061643",
+              "_id": "00061649",
+              "fieldviews_id": "00061463",
+              "parent": "Options",
+              "parentGridKey": "00061646",
+              "edit": {
+                  "isEditable": true,
+                  "condition": {
+                      "dependentField": [],
+                      "expr": ""
+                  }
+              },
+              "access_view": true,
+              "access_control": true,
+              "accessControl": false,
+              "relation": {
+                  "expr": null,
+                  "source": null,
+                  "localKey": "",
+                  "queryKey": null,
+                  "projectionKey": null,
+                  "rfType": null
+              }
+          },
+          "fieldviews_id": "00061463",
+          "key": "addManyToMany00061643",
+          "cta": {
+              "click": {
+                  "type": 0,
+                  "detail": {
+                      "url": "addRelationManyToMany",
+                      "view": ""
+                  }
+              }
+          },
+          "_id": "00061649",
+          "name": "Add",
+          "valueType": 0,
+          "valueOptions": [
+              {}
+          ],
+          "create": {
+              "canStore": false,
+              "condition": {
+                  "dependentField": [],
+                  "expr": ""
+              }
+          },
+          "edit": {
+              "isEditable": true,
+              "condition": {
+                  "dependentField": [],
+                  "expr": ""
+              }
+          },
+          "visible": {
+              "isVisible": true,
+              "condition": {
+                  "dependentField": [],
+                  "expr": ""
+              }
+          },
+          "updt": {
+              "updateSource": 0,
+              "sendToDevice": false,
+              "condition": {
+                  "dependentField": [],
+                  "expr": ""
+              },
+              "conditionalSend": []
+          },
+          "onDelete": {
+              "dType": 3,
+              "value": null,
+              "type": 0
+          },
+          "parsing": {
+              "ui2db": {
+                  "dependentField": [],
+                  "parsing": ""
+              },
+              "db2ui": {
+                  "dependentField": [],
+                  "parsing": ""
+              },
+              "device2db": {
+                  "dependentField": [],
+                  "parsing": ""
+              },
+              "db2device": {
+                  "dependentField": [],
+                  "parsing": ""
+              }
+          },
+          "expr": {
+              "user": "",
+              "sys": "",
+              "default": ""
+          },
+          "validation": [],
+          "realTimeUpdate": false,
+          "read": {
+              "getSource": 0,
+              "condition": {
+                  "dependentField": [],
+                  "expr": ""
+              }
+          },
+          "fType": 0,
+          "copyValue": true,
+          "help": "",
+          "typeId": [],
+          "relation": {
+              "expr": null,
+              "source": null,
+              "localKey": "",
+              "queryKey": null,
+              "projectionKey": null,
+              "rfType": null
+          },
+          "dbConfig": {
+              "dbType": 0,
+              "source": "fields",
+              "idex": false,
+              "primaryKey": "_id",
+              "collectionType": false
+          },
+          "orgs_id": [
+              "00000039"
+          ],
+          "groups": [],
+          "groups_id": [],
+          "group": [],
+          "systemField": true,
+          "placeHolder": "",
+          "logChanges": false,
+          "createdAt": 1741352183,
+          "createdBy": "00000000",
+          "updatedAt": 1741352183,
+          "updatedBy": "00000000",
+          "state": 0,
+          "accessControl": false,
+          "access": {
+              "view": [
+                  "00000001"
+              ],
+              "control": [
+                  "00000001"
+              ],
+              "crt": [],
+              "updt": [],
+              "dlt": []
+          },
+          "parentId": [],
+          "value": null,
+          "isDefault": false,
+          "unit": {
+              "value": null,
+              "autoScalling": false,
+              "resolution": null,
+              "condition": {
+                  "dependentField": [],
+                  "expr": ""
+              }
+          },
+          "defv": {
+              "isDefault": false,
+              "value": 0,
+              "condition": {
+                  "dependentField": [],
+                  "expr": ""
+              }
+          },
+          "reqv": {
+              "isRequired": false,
+              "condition": {
+                  "dependentField": [],
+                  "expr": ""
+              }
+          },
+          "chkv": {
+              "isValueCheck": false,
+              "condition": {
+                  "dependentField": [],
+                  "expr": ""
+              }
+          },
+          "unqv": {
+              "isUnique": false,
+              "condition": {
+                  "dependentField": [],
+                  "expr": ""
+              }
+          },
+          "childOf": [],
+          "__v": 0,
+          "parent": "Options",
+          "parentGridKey": "00061646",
+          "access_view": true,
+          "access_control": true,
+          "originalValueOptions": [
+              {}
+          ],
+          "originalHelp": "",
+          "originalName": "Add",
+          "tempfValue": null,
+          "fValue": null
+      }
+  },
+  "_id": "00061646",
+  "name": "Options",
+  "valueType": 3,
+  "valueOptions": [
+      {}
+  ],
+  "create": {
+      "canStore": false,
+      "condition": {
+          "dependentField": [],
+          "expr": ""
+      }
+  },
+  "edit": {
+      "isEditable": true,
+      "condition": {
+          "dependentField": [],
+          "expr": ""
+      }
+  },
+  "visible": {
+      "isVisible": true,
+      "condition": {
+          "dependentField": [],
+          "expr": ""
+      }
+  },
+  "updt": {
+      "updateSource": 0,
+      "sendToDevice": false,
+      "condition": {
+          "dependentField": [],
+          "expr": ""
+      },
+      "conditionalSend": []
+  },
+  "onDelete": {
+      "dType": 3,
+      "value": null,
+      "type": 0
+  },
+  "parsing": {
+      "ui2db": {
+          "dependentField": [],
+          "parsing": ""
+      },
+      "db2ui": {
+          "dependentField": [],
+          "parsing": ""
+      },
+      "device2db": {
+          "dependentField": [],
+          "parsing": ""
+      },
+      "db2device": {
+          "dependentField": [],
+          "parsing": ""
+      }
+  },
+  "expr": {
+      "user": "",
+      "sys": "",
+      "default": ""
+  },
+  "validation": [],
+  "realTimeUpdate": false,
+  "read": {
+      "getSource": 0,
+      "condition": {
+          "dependentField": [],
+          "expr": ""
+      }
+  },
+  "fType": 106,
+  "copyValue": true,
+  "help": "",
+  "typeId": [],
+  "relation": {
+      "expr": null,
+      "source": null,
+      "localKey": "",
+      "queryKey": null,
+      "projectionKey": null,
+      "rfType": null
+  },
+  "dbConfig": {
+      "dbType": 0,
+      "source": "fields",
+      "idex": false,
+      "primaryKey": "_id",
+      "collectionType": false
+  },
+  "orgs_id": [
+      "00000039"
+  ],
+  "groups": [],
+  "groups_id": [],
+  "group": [],
+  "systemField": false,
+  "placeHolder": "Enter Value",
+  "logChanges": false,
+  "createdAt": 1741352183,
+  "createdBy": "00000000",
+  "updatedAt": 1741352183,
+  "updatedBy": "00000000",
+  "state": 0,
+  "accessControl": false,
+  "access": {
+      "view": [],
+      "control": [],
+      "crt": [],
+      "updt": [],
+      "dlt": []
+  },
+  "parentId": [],
+  "value": null,
+  "isDefault": false,
+  "unit": {
+      "value": null,
+      "autoScalling": false,
+      "resolution": null,
+      "condition": {
+          "dependentField": [],
+          "expr": ""
+      }
+  },
+  "defv": {
+      "isDefault": false,
+      "value": 0,
+      "condition": {
+          "dependentField": [],
+          "expr": ""
+      }
+  },
+  "reqv": {
+      "isRequired": false,
+      "condition": {
+          "dependentField": [],
+          "expr": ""
+      }
+  },
+  "chkv": {
+      "isValueCheck": false,
+      "condition": {
+          "dependentField": [],
+          "expr": ""
+      }
+  },
+  "unqv": {
+      "isUnique": false,
+      "condition": {
+          "dependentField": [],
+          "expr": ""
+      }
+  },
+  "childOf": [],
+  "__v": 0,
+  "access_view": true,
+  "access_control": true,
+  "originalValueOptions": [
+      {}
+  ],
+  "originalHelp": "",
+  "originalName": "Options",
+  "tempfValue": null,
+  "fValue": null
+}
+removeElement:any={
+  "1240": {
+      "theme": {
+          "color": "var(--body-regular)",
+          "display": "flex",
+          "justify-items": "flex-start",
+          "justify-content": "flex-start !important"
+      },
+      "layout": {
+          "x": 0,
+          "y": 0,
+          "rows": 2,
+          "cols": 1
+      },
+      "visible": {
+          "isVisible": true,
+          "condition": {
+              "dependentField": [],
+              "expr": ""
+          }
+      },
+      "valRepresentation": 2,
+      "fIcon": "",
+      "isVisible": true,
+      "name": "Remove",
+      "cta": {
+          "click": {
+              "type": 0,
+              "detail": {
+                  "url": "removeRelationManyToMany",
+                  "view": ""
+              }
+          }
+      },
+      "placeHolder": "",
+      "fType": 0,
+      "key": "removeRelationManyToMany00061643",
+      "_id": "00061647",
+      "fieldviews_id": "00061461",
+      "parent": "Options",
+      "parentGridKey": "00061646",
+      "affected": [
+          {
+              "action": [
+                  2,
+                  0
+              ],
+              "dependentFields": [
+                  "00061470",
+                  "00061456"
+              ],
+              "expr": "function showBtn(data){\n    let show = false;\n    if(data.txfnuqjlhq){\n        for(let lT of data.txfnuqjlhq){\n            if(lT.check) show = true;\n        }\n    }\n    return { 'edit.isEditable': show };\n}"
+          }
+      ],
+      "edit": {
+          "isEditable": true,
+          "condition": {
+              "dependentField": [],
+              "expr": ""
+          }
+      },
+      "access_view": true,
+      "access_control": true,
+      "accessControl": false,
+      "relation": {
+          "expr": null,
+          "source": null,
+          "localKey": "",
+          "queryKey": null,
+          "projectionKey": null,
+          "rfType": null
+      }
+  },
+  "fieldviews_id": "00061461",
+  "key": "removeRelationManyToMany00061643",
+  "affected": [
+      {
+          "action": [
+              2,
+              0
+          ],
+          "dependentFields": [
+              "00061470",
+              "00061456"
+          ],
+          "expr": "function showBtn(data){\n    let show = false;\n    if(data.txfnuqjlhq){\n        for(let lT of data.txfnuqjlhq){\n            if(lT.check) show = true;\n        }\n    }\n    return { 'edit.isEditable': show };\n}"
+      }
+  ],
+  "cta": {
+      "click": {
+          "type": 0,
+          "detail": {
+              "url": "removeRelationManyToMany",
+              "view": ""
+          }
+      }
+  },
+  "_id": "00061647",
+  "name": "Remove",
+  "valueType": 0,
+  "valueOptions": [
+      {}
+  ],
+  "create": {
+      "canStore": false,
+      "condition": {
+          "dependentField": [],
+          "expr": ""
+      }
+  },
+  "edit": {
+      "isEditable": true,
+      "condition": {
+          "dependentField": [],
+          "expr": ""
+      }
+  },
+  "visible": {
+      "isVisible": true,
+      "condition": {
+          "dependentField": [],
+          "expr": ""
+      }
+  },
+  "updt": {
+      "updateSource": 0,
+      "sendToDevice": false,
+      "condition": {
+          "dependentField": [],
+          "expr": ""
+      },
+      "conditionalSend": []
+  },
+  "onDelete": {
+      "dType": 3,
+      "value": null,
+      "type": 0
+  },
+  "parsing": {
+      "ui2db": {
+          "dependentField": [],
+          "parsing": ""
+      },
+      "db2ui": {
+          "dependentField": [],
+          "parsing": ""
+      },
+      "device2db": {
+          "dependentField": [],
+          "parsing": ""
+      },
+      "db2device": {
+          "dependentField": [],
+          "parsing": ""
+      }
+  },
+  "expr": {
+      "user": "",
+      "sys": "",
+      "default": ""
+  },
+  "validation": [],
+  "realTimeUpdate": false,
+  "read": {
+      "getSource": 0,
+      "condition": {
+          "dependentField": [],
+          "expr": ""
+      }
+  },
+  "fType": 0,
+  "copyValue": true,
+  "help": "",
+  "typeId": [],
+  "relation": {
+      "expr": null,
+      "source": null,
+      "localKey": "",
+      "queryKey": null,
+      "projectionKey": null,
+      "rfType": null
+  },
+  "dbConfig": {
+      "dbType": 0,
+      "source": "fields",
+      "idex": false,
+      "primaryKey": "_id",
+      "collectionType": false
+  },
+  "orgs_id": [
+      "00000039"
+  ],
+  "groups": [],
+  "groups_id": [],
+  "group": [],
+  "systemField": true,
+  "placeHolder": "",
+  "logChanges": false,
+  "createdAt": 1741352183,
+  "createdBy": "00000000",
+  "updatedAt": 1741352183,
+  "updatedBy": "00000000",
+  "state": 0,
+  "accessControl": false,
+  "access": {
+      "view": [
+          "00000001"
+      ],
+      "control": [
+          "00000001"
+      ],
+      "crt": [],
+      "updt": [],
+      "dlt": []
+  },
+  "parentId": [],
+  "value": null,
+  "isDefault": false,
+  "unit": {
+      "value": null,
+      "autoScalling": false,
+      "resolution": null,
+      "condition": {
+          "dependentField": [],
+          "expr": ""
+      }
+  },
+  "defv": {
+      "isDefault": false,
+      "value": 0,
+      "condition": {
+          "dependentField": [],
+          "expr": ""
+      }
+  },
+  "reqv": {
+      "isRequired": false,
+      "condition": {
+          "dependentField": [],
+          "expr": ""
+      }
+  },
+  "chkv": {
+      "isValueCheck": false,
+      "condition": {
+          "dependentField": [],
+          "expr": ""
+      }
+  },
+  "unqv": {
+      "isUnique": false,
+      "condition": {
+          "dependentField": [],
+          "expr": ""
+      }
+  },
+  "childOf": [],
+  "__v": 0,
+  "parent": "Options",
+  "parentGridKey": "00061646",
+  "access_view": true,
+  "access_control": true,
+  "originalValueOptions": [
+      {}
+  ],
+  "originalHelp": "",
+  "originalName": "Remove",
+  "tempfValue": null,
+  "fValue": null
+};
+exportElement:any={
+  "1240": {
+      "theme": {
+          "color": "var(--body-regular)",
+          "display": "flex",
+          "justify-items": "flex-start",
+          "justify-content": "flex-start !important"
+      },
+      "layout": {
+          "x": 0,
+          "y": 4,
+          "rows": 2,
+          "cols": 1
+      },
+      "visible": {
+          "isVisible": true,
+          "condition": {
+              "dependentField": [],
+              "expr": ""
+          }
+      },
+      "valRepresentation": 2,
+      "fIcon": "",
+      "isVisible": true,
+      "name": "Export",
+      "cta": {
+          "click": {
+              "type": 0,
+              "detail": {
+                  "url": "export",
+                  "view": ""
+              }
+          }
+      },
+      "placeHolder": "",
+      "fType": 0,
+      "key": "exportManyToMany00061643",
+      "_id": "00061648",
+      "fieldviews_id": "00061462",
+      "parent": "Options",
+      "parentGridKey": "00061646",
+      "edit": {
+          "isEditable": true,
+          "condition": {
+              "dependentField": [],
+              "expr": ""
+          }
+      },
+      "access_view": true,
+      "access_control": true,
+      "accessControl": false,
+      "relation": {
+          "expr": null,
+          "source": null,
+          "localKey": "",
+          "queryKey": null,
+          "projectionKey": null,
+          "rfType": null
+      }
+  },
+  "fieldviews_id": "00061462",
+  "key": "exportManyToMany00061643",
+  "cta": {
+      "click": {
+          "type": 0,
+          "detail": {
+              "url": "export",
+              "view": ""
+          }
+      }
+  },
+  "_id": "00061648",
+  "name": "Export",
+  "valueType": 0,
+  "valueOptions": [
+      {}
+  ],
+  "create": {
+      "canStore": false,
+      "condition": {
+          "dependentField": [],
+          "expr": ""
+      }
+  },
+  "edit": {
+      "isEditable": true,
+      "condition": {
+          "dependentField": [],
+          "expr": ""
+      }
+  },
+  "visible": {
+      "isVisible": true,
+      "condition": {
+          "dependentField": [],
+          "expr": ""
+      }
+  },
+  "updt": {
+      "updateSource": 0,
+      "sendToDevice": false,
+      "condition": {
+          "dependentField": [],
+          "expr": ""
+      },
+      "conditionalSend": []
+  },
+  "onDelete": {
+      "dType": 3,
+      "value": null,
+      "type": 0
+  },
+  "parsing": {
+      "ui2db": {
+          "dependentField": [],
+          "parsing": ""
+      },
+      "db2ui": {
+          "dependentField": [],
+          "parsing": ""
+      },
+      "device2db": {
+          "dependentField": [],
+          "parsing": ""
+      },
+      "db2device": {
+          "dependentField": [],
+          "parsing": ""
+      }
+  },
+  "expr": {
+      "user": "",
+      "sys": "",
+      "default": ""
+  },
+  "validation": [],
+  "realTimeUpdate": false,
+  "read": {
+      "getSource": 0,
+      "condition": {
+          "dependentField": [],
+          "expr": ""
+      }
+  },
+  "fType": 0,
+  "copyValue": true,
+  "help": "",
+  "typeId": [],
+  "relation": {
+      "expr": null,
+      "source": null,
+      "localKey": "",
+      "queryKey": null,
+      "projectionKey": null,
+      "rfType": null
+  },
+  "dbConfig": {
+      "dbType": 0,
+      "source": "fields",
+      "idex": false,
+      "primaryKey": "_id",
+      "collectionType": false
+  },
+  "orgs_id": [
+      "00000039"
+  ],
+  "groups": [],
+  "groups_id": [],
+  "group": [],
+  "systemField": true,
+  "placeHolder": "",
+  "logChanges": false,
+  "createdAt": 1741352183,
+  "createdBy": "00000000",
+  "updatedAt": 1741352183,
+  "updatedBy": "00000000",
+  "state": 0,
+  "accessControl": false,
+  "access": {
+      "view": [
+          "00000001"
+      ],
+      "control": [
+          "00000001"
+      ],
+      "crt": [],
+      "updt": [],
+      "dlt": []
+  },
+  "parentId": [],
+  "value": null,
+  "isDefault": false,
+  "unit": {
+      "value": null,
+      "autoScalling": false,
+      "resolution": null,
+      "condition": {
+          "dependentField": [],
+          "expr": ""
+      }
+  },
+  "defv": {
+      "isDefault": false,
+      "value": 0,
+      "condition": {
+          "dependentField": [],
+          "expr": ""
+      }
+  },
+  "reqv": {
+      "isRequired": false,
+      "condition": {
+          "dependentField": [],
+          "expr": ""
+      }
+  },
+  "chkv": {
+      "isValueCheck": false,
+      "condition": {
+          "dependentField": [],
+          "expr": ""
+      }
+  },
+  "unqv": {
+      "isUnique": false,
+      "condition": {
+          "dependentField": [],
+          "expr": ""
+      }
+  },
+  "childOf": [],
+  "__v": 0,
+  "parent": "Options",
+  "parentGridKey": "00061646",
+  "access_view": true,
+  "access_control": true,
+  "originalValueOptions": [
+      {}
+  ],
+  "originalHelp": "",
+  "originalName": "Export",
+  "tempfValue": null,
+  "fValue": null
+};
+addElement:any={
+  "1240": {
+      "theme": {
+          "color": "var(--body-regular)",
+          "display": "flex",
+          "justify-items": "flex-start",
+          "justify-content": "flex-start !important"
+      },
+      "layout": {
+          "x": 0,
+          "y": 2,
+          "rows": 2,
+          "cols": 1
+      },
+      "visible": {
+          "isVisible": true,
+          "condition": {
+              "dependentField": [],
+              "expr": ""
+          }
+      },
+      "valRepresentation": 2,
+      "fIcon": "",
+      "isVisible": true,
+      "name": "Add",
+      "cta": {
+          "click": {
+              "type": 0,
+              "detail": {
+                  "url": "addRelationManyToMany",
+                  "view": ""
+              }
+          }
+      },
+      "placeHolder": "",
+      "fType": 0,
+      "key": "addManyToMany00061643",
+      "_id": "00061649",
+      "fieldviews_id": "00061463",
+      "parent": "Options",
+      "parentGridKey": "00061646",
+      "edit": {
+          "isEditable": true,
+          "condition": {
+              "dependentField": [],
+              "expr": ""
+          }
+      },
+      "access_view": true,
+      "access_control": true,
+      "accessControl": false,
+      "relation": {
+          "expr": null,
+          "source": null,
+          "localKey": "",
+          "queryKey": null,
+          "projectionKey": null,
+          "rfType": null
+      }
+  },
+  "fieldviews_id": "00061463",
+  "key": "addManyToMany00061643",
+  "cta": {
+      "click": {
+          "type": 0,
+          "detail": {
+              "url": "addRelationManyToMany",
+              "view": ""
+          }
+      }
+  },
+  "_id": "00061649",
+  "name": "Add",
+  "valueType": 0,
+  "valueOptions": [
+      {}
+  ],
+  "create": {
+      "canStore": false,
+      "condition": {
+          "dependentField": [],
+          "expr": ""
+      }
+  },
+  "edit": {
+      "isEditable": true,
+      "condition": {
+          "dependentField": [],
+          "expr": ""
+      }
+  },
+  "visible": {
+      "isVisible": true,
+      "condition": {
+          "dependentField": [],
+          "expr": ""
+      }
+  },
+  "updt": {
+      "updateSource": 0,
+      "sendToDevice": false,
+      "condition": {
+          "dependentField": [],
+          "expr": ""
+      },
+      "conditionalSend": []
+  },
+  "onDelete": {
+      "dType": 3,
+      "value": null,
+      "type": 0
+  },
+  "parsing": {
+      "ui2db": {
+          "dependentField": [],
+          "parsing": ""
+      },
+      "db2ui": {
+          "dependentField": [],
+          "parsing": ""
+      },
+      "device2db": {
+          "dependentField": [],
+          "parsing": ""
+      },
+      "db2device": {
+          "dependentField": [],
+          "parsing": ""
+      }
+  },
+  "expr": {
+      "user": "",
+      "sys": "",
+      "default": ""
+  },
+  "validation": [],
+  "realTimeUpdate": false,
+  "read": {
+      "getSource": 0,
+      "condition": {
+          "dependentField": [],
+          "expr": ""
+      }
+  },
+  "fType": 0,
+  "copyValue": true,
+  "help": "",
+  "typeId": [],
+  "relation": {
+      "expr": null,
+      "source": null,
+      "localKey": "",
+      "queryKey": null,
+      "projectionKey": null,
+      "rfType": null
+  },
+  "dbConfig": {
+      "dbType": 0,
+      "source": "fields",
+      "idex": false,
+      "primaryKey": "_id",
+      "collectionType": false
+  },
+  "orgs_id": [
+      "00000039"
+  ],
+  "groups": [],
+  "groups_id": [],
+  "group": [],
+  "systemField": true,
+  "placeHolder": "",
+  "logChanges": false,
+  "createdAt": 1741352183,
+  "createdBy": "00000000",
+  "updatedAt": 1741352183,
+  "updatedBy": "00000000",
+  "state": 0,
+  "accessControl": false,
+  "access": {
+      "view": [
+          "00000001"
+      ],
+      "control": [
+          "00000001"
+      ],
+      "crt": [],
+      "updt": [],
+      "dlt": []
+  },
+  "parentId": [],
+  "value": null,
+  "isDefault": false,
+  "unit": {
+      "value": null,
+      "autoScalling": false,
+      "resolution": null,
+      "condition": {
+          "dependentField": [],
+          "expr": ""
+      }
+  },
+  "defv": {
+      "isDefault": false,
+      "value": 0,
+      "condition": {
+          "dependentField": [],
+          "expr": ""
+      }
+  },
+  "reqv": {
+      "isRequired": false,
+      "condition": {
+          "dependentField": [],
+          "expr": ""
+      }
+  },
+  "chkv": {
+      "isValueCheck": false,
+      "condition": {
+          "dependentField": [],
+          "expr": ""
+      }
+  },
+  "unqv": {
+      "isUnique": false,
+      "condition": {
+          "dependentField": [],
+          "expr": ""
+      }
+  },
+  "childOf": [],
+  "__v": 0,
+  "parent": "Options",
+  "parentGridKey": "00061646",
+  "access_view": true,
+  "access_control": true,
+  "originalValueOptions": [
+      {}
+  ],
+  "originalHelp": "",
+  "originalName": "Add",
+  "tempfValue": null,
+  "fValue": null
+};
+addRowsElement:any={
+  "1240": {
+      "theme": {
+          "color": "var(--body-regular)",
+          "display": "flex",
+          "justify-items": "flex-start",
+          "justify-content": "flex-start !important"
+      },
+      "layout": {
+          "x": 0,
+          "y": 0,
+          "rows": 2,
+          "cols": 1
+      },
+      "visible": {
+          "isVisible": true,
+          "condition": {
+              "dependentField": [],
+              "expr": ""
+          }
+      },
+      "valRepresentation": 2,
+      "fIcon": "",
+      "isVisible": true,
+      "name": "Add",
+      "cta": {
+          "click": {
+              "type": 0,
+              "detail": {
+                  "url": "addRowsArrayOfObjects",
+                  "view": ""
+              }
+          }
+      },
+      "placeHolder": "",
+      "fType": 0,
+      "key": "addRows00061774",
+      "_id": "00061780",
+      "fieldviews_id": "00061701",
+      "parent": "Options",
+      "parentGridKey": "00061777",
+      "affected": [
+          {
+              "action": [
+                  2,
+                  0
+              ],
+              "dependentFields": [
+                  "00061699"
+              ],
+              "expr": "function showBtn(data){        \n    let show = false;       \n    if(data.toggleArrayOfObject00061774){ //key of edit mode toggle\n        show = true       \n        }   \n    return { 'edit.isEditable': show }\n}"
+          }
+      ],
+      "edit": {
+          "isEditable": true,
+          "condition": {
+              "dependentField": [],
+              "expr": ""
+          }
+      },
+      "access_view": true,
+      "access_control": true,
+      "accessControl": false,
+      "relation": {
+          "expr": null,
+          "source": null,
+          "localKey": "",
+          "queryKey": null,
+          "projectionKey": null,
+          "rfType": null
+      }
+  },
+  "fieldviews_id": "00061701",
+  "key": "addRows00061774",
+  "cta": {
+      "click": {
+          "type": 0,
+          "detail": {
+              "url": "addRowsArrayOfObjects",
+              "view": ""
+          }
+      }
+  },
+  "affected": [
+      {
+          "action": [
+              2,
+              0
+          ],
+          "dependentFields": [
+              "00061699"
+          ],
+          "expr": "function showBtn(data){        \n    let show = false;       \n    if(data.toggleArrayOfObject00061774){ //key of edit mode toggle\n        show = true       \n        }   \n    return { 'edit.isEditable': show }\n}"
+      }
+  ],
+  "_id": "00061780",
+  "name": "Add",
+  "valueType": 0,
+  "valueOptions": [
+      {}
+  ],
+  "create": {
+      "canStore": false,
+      "condition": {
+          "dependentField": [],
+          "expr": ""
+      }
+  },
+  "edit": {
+      "isEditable": true,
+      "condition": {
+          "dependentField": [],
+          "expr": ""
+      }
+  },
+  "visible": {
+      "isVisible": true,
+      "condition": {
+          "dependentField": [],
+          "expr": ""
+      }
+  },
+  "updt": {
+      "updateSource": 0,
+      "sendToDevice": false,
+      "condition": {
+          "dependentField": [],
+          "expr": ""
+      },
+      "conditionalSend": []
+  },
+  "onDelete": {
+      "dType": 3,
+      "value": null,
+      "type": 0
+  },
+  "parsing": {
+      "ui2db": {
+          "dependentField": [],
+          "parsing": ""
+      },
+      "db2ui": {
+          "dependentField": [],
+          "parsing": ""
+      },
+      "device2db": {
+          "dependentField": [],
+          "parsing": ""
+      },
+      "db2device": {
+          "dependentField": [],
+          "parsing": ""
+      }
+  },
+  "expr": {
+      "user": "",
+      "sys": "",
+      "default": ""
+  },
+  "validation": [],
+  "realTimeUpdate": false,
+  "read": {
+      "getSource": 0,
+      "condition": {
+          "dependentField": [],
+          "expr": ""
+      }
+  },
+  "fType": 0,
+  "copyValue": true,
+  "help": "",
+  "typeId": [],
+  "relation": {
+      "expr": null,
+      "source": null,
+      "localKey": "",
+      "queryKey": null,
+      "projectionKey": null,
+      "rfType": null
+  },
+  "dbConfig": {
+      "dbType": 0,
+      "source": "allvalrepresentationtests",
+      "idex": false,
+      "primaryKey": "_id",
+      "collectionType": false
+  },
+  "orgs_id": [
+      "00000039"
+  ],
+  "groups": [],
+  "groups_id": [],
+  "group": [],
+  "systemField": true,
+  "placeHolder": "",
+  "logChanges": false,
+  "createdAt": 1741685953,
+  "createdBy": "00000088",
+  "updatedAt": 1741685953,
+  "updatedBy": "00000088",
+  "state": 0,
+  "accessControl": false,
+  "access": {
+      "view": [
+          "00000001"
+      ],
+      "control": [
+          "00000001"
+      ],
+      "crt": [],
+      "updt": [],
+      "dlt": []
+  },
+  "parentId": [],
+  "value": null,
+  "isDefault": false,
+  "unit": {
+      "value": null,
+      "autoScalling": false,
+      "resolution": null,
+      "condition": {
+          "dependentField": [],
+          "expr": ""
+      }
+  },
+  "defv": {
+      "isDefault": false,
+      "value": 0,
+      "condition": {
+          "dependentField": [],
+          "expr": ""
+      }
+  },
+  "reqv": {
+      "isRequired": false,
+      "condition": {
+          "dependentField": [],
+          "expr": ""
+      }
+  },
+  "chkv": {
+      "isValueCheck": false,
+      "condition": {
+          "dependentField": [],
+          "expr": ""
+      }
+  },
+  "unqv": {
+      "isUnique": false,
+      "condition": {
+          "dependentField": [],
+          "expr": ""
+      }
+  },
+  "childOf": [],
+  "__v": 0,
+  "parent": "Options",
+  "parentGridKey": "00061777",
+  "access_view": true,
+  "access_control": true,
+  "originalValueOptions": [
+      {}
+  ],
+  "originalHelp": "",
+  "originalName": "Add",
+  "tempfValue": null,
+  "fValue": null
+}
+deleteRowsElement:any={
+  "1240": {
+      "theme": {
+          "color": "var(--body-regular)",
+          "display": "flex",
+          "justify-items": "flex-start",
+          "justify-content": "flex-start !important"
+      },
+      "layout": {
+          "x": 0,
+          "y": 2,
+          "rows": 2,
+          "cols": 1
+      },
+      "visible": {
+          "isVisible": true,
+          "condition": {
+              "dependentField": [],
+              "expr": ""
+          }
+      },
+      "valRepresentation": 2,
+      "fIcon": "",
+      "isVisible": true,
+      "name": "Delete",
+      "cta": {
+          "click": {
+              "type": 0,
+              "detail": {
+                  "url": "deleteRowsArrayOfObjects",
+                  "view": ""
+              }
+          }
+      },
+      "placeHolder": "",
+      "fType": 0,
+      "key": "deleteRows00061774",
+      "_id": "00061781",
+      "fieldviews_id": "00061702",
+      "parent": "Options",
+      "parentGridKey": "00061777",
+      "affected": [
+          {
+              "action": [
+                  2,
+                  0
+              ],
+              "dependentFields": [
+                  "00061699"
+              ],
+              "expr": "function showBtn(data){        \n    let show = false;       \n    if(data.toggleArrayOfObject00061774){ //key of edit mode toggle\n        show = true       \n        }   \n    return { 'edit.isEditable': show }\n}"
+          }
+      ],
+      "edit": {
+          "isEditable": true,
+          "condition": {
+              "dependentField": [],
+              "expr": ""
+          }
+      },
+      "access_view": true,
+      "access_control": true,
+      "accessControl": false,
+      "relation": {
+          "expr": null,
+          "source": null,
+          "localKey": "",
+          "queryKey": null,
+          "projectionKey": null,
+          "rfType": null
+      }
+  },
+  "fieldviews_id": "00061702",
+  "key": "deleteRows00061774",
+  "cta": {
+      "click": {
+          "type": 0,
+          "detail": {
+              "url": "deleteRowsArrayOfObjects",
+              "view": ""
+          }
+      }
+  },
+  "affected": [
+      {
+          "action": [
+              2,
+              0
+          ],
+          "dependentFields": [
+              "00061699"
+          ],
+          "expr": "function showBtn(data){        \n    let show = false;       \n    if(data.toggleArrayOfObject00061774){ //key of edit mode toggle\n        show = true       \n        }   \n    return { 'edit.isEditable': show }\n}"
+      }
+  ],
+  "_id": "00061781",
+  "name": "Delete",
+  "valueType": 0,
+  "valueOptions": [
+      {}
+  ],
+  "create": {
+      "canStore": false,
+      "condition": {
+          "dependentField": [],
+          "expr": ""
+      }
+  },
+  "edit": {
+      "isEditable": true,
+      "condition": {
+          "dependentField": [],
+          "expr": ""
+      }
+  },
+  "visible": {
+      "isVisible": true,
+      "condition": {
+          "dependentField": [],
+          "expr": ""
+      }
+  },
+  "updt": {
+      "updateSource": 0,
+      "sendToDevice": false,
+      "condition": {
+          "dependentField": [],
+          "expr": ""
+      },
+      "conditionalSend": []
+  },
+  "onDelete": {
+      "dType": 3,
+      "value": null,
+      "type": 0
+  },
+  "parsing": {
+      "ui2db": {
+          "dependentField": [],
+          "parsing": ""
+      },
+      "db2ui": {
+          "dependentField": [],
+          "parsing": ""
+      },
+      "device2db": {
+          "dependentField": [],
+          "parsing": ""
+      },
+      "db2device": {
+          "dependentField": [],
+          "parsing": ""
+      }
+  },
+  "expr": {
+      "user": "",
+      "sys": "",
+      "default": ""
+  },
+  "validation": [],
+  "realTimeUpdate": false,
+  "read": {
+      "getSource": 0,
+      "condition": {
+          "dependentField": [],
+          "expr": ""
+      }
+  },
+  "fType": 0,
+  "copyValue": true,
+  "help": "",
+  "typeId": [],
+  "relation": {
+      "expr": null,
+      "source": null,
+      "localKey": "",
+      "queryKey": null,
+      "projectionKey": null,
+      "rfType": null
+  },
+  "dbConfig": {
+      "dbType": 0,
+      "source": "allvalrepresentationtests",
+      "idex": false,
+      "primaryKey": "_id",
+      "collectionType": false
+  },
+  "orgs_id": [
+      "00000039"
+  ],
+  "groups": [],
+  "groups_id": [],
+  "group": [],
+  "systemField": true,
+  "placeHolder": "",
+  "logChanges": false,
+  "createdAt": 1741685953,
+  "createdBy": "00000088",
+  "updatedAt": 1741685953,
+  "updatedBy": "00000088",
+  "state": 0,
+  "accessControl": false,
+  "access": {
+      "view": [
+          "00000001"
+      ],
+      "control": [
+          "00000001"
+      ],
+      "crt": [],
+      "updt": [],
+      "dlt": []
+  },
+  "parentId": [],
+  "value": null,
+  "isDefault": false,
+  "unit": {
+      "value": null,
+      "autoScalling": false,
+      "resolution": null,
+      "condition": {
+          "dependentField": [],
+          "expr": ""
+      }
+  },
+  "defv": {
+      "isDefault": false,
+      "value": 0,
+      "condition": {
+          "dependentField": [],
+          "expr": ""
+      }
+  },
+  "reqv": {
+      "isRequired": false,
+      "condition": {
+          "dependentField": [],
+          "expr": ""
+      }
+  },
+  "chkv": {
+      "isValueCheck": false,
+      "condition": {
+          "dependentField": [],
+          "expr": ""
+      }
+  },
+  "unqv": {
+      "isUnique": false,
+      "condition": {
+          "dependentField": [],
+          "expr": ""
+      }
+  },
+  "childOf": [],
+  "__v": 0,
+  "parent": "Options",
+  "parentGridKey": "00061777",
+  "access_view": true,
+  "access_control": true,
+  "originalValueOptions": [
+      {}
+  ],
+  "originalHelp": "",
+  "originalName": "Delete",
+  "tempfValue": null,
+  "fValue": null
+}
+saveButtonElement:any={
+  "1240": {
+      "layout": {
+          "x": 56,
+          "y": 0,
+          "rows": 2,
+          "cols": 2
+      },
+      "theme": {
+          "width": "24px",
+          "height": "24px",
+          "stroke": "#6C757D",
+          "margin-top": "12px",
+          "cursor": "pointer",
+          "margin-left": "20%"
+      },
+      "valRepresentation": 7,
+      "fIcon": "save",
+      "visibility": 1,
+      "canEdit": false,
+      "isVisible": true,
+      "name": "Options",
+      "cta": {
+          "click": {
+              "type": 0,
+              "detail": {
+                  "url": "saveArrayOfObjects",
+                  "view": ""
+              }
+          }
+      },
+      "visible": {
+          "isVisible": true,
+          "condition": {
+              "dependentField": [],
+              "expr": ""
+          }
+      },
+      "placeHolder": "Enter Value",
+      "fType": 106,
+      "key": "saveArrayOfObject00024225",
+      "_id": "00024230",
+      "fieldviews_id": "00023083",
+      "affected": [
+          {
+              "action": [
+                  2,
+                  0
+              ],
+              "dependentFields": [
+                  "00023082"
+              ],
+              "expr": "function showBtn(data){        \n    let show = false;       \n    if(data.toggleArrayOfObject00024225){ //key of edit mode toggle\n        show = true       \n        }   \n    return { 'edit.isEditable': show }\n}"
+          }
+      ],
+      "edit": {
+          "isEditable": true,
+          "condition": {
+              "dependentField": [],
+              "expr": ""
+          }
+      },
+      "access_view": true,
+      "access_control": true,
+      "accessControl": false,
+      "relation": {
+          "expr": null,
+          "source": null,
+          "localKey": "",
+          "queryKey": null,
+          "projectionKey": null
+      }
+  },
+  "fieldviews_id": "00023083",
+  "key": "saveArrayOfObject00024225",
+  "cta": {
+      "click": {
+          "type": 0,
+          "detail": {
+              "url": "saveArrayOfObjects",
+              "view": ""
+          }
+      }
+  },
+  "affected": [
+      {
+          "action": [
+              2,
+              0
+          ],
+          "dependentFields": [
+              "00023082"
+          ],
+          "expr": "function showBtn(data){        \n    let show = false;       \n    if(data.toggleArrayOfObject00024225){ //key of edit mode toggle\n        show = true       \n        }   \n    return { 'edit.isEditable': show }\n}"
+      }
+  ],
+  "_id": "00024230",
+  "name": "Options",
+  "valueType": 3,
+  "valueOptions": [
+      {}
+  ],
+  "create": {
+      "canStore": false,
+      "condition": {
+          "dependentField": [],
+          "expr": ""
+      }
+  },
+  "edit": {
+      "isEditable": true,
+      "condition": {
+          "dependentField": [],
+          "expr": ""
+      }
+  },
+  "visible": {
+      "isVisible": true,
+      "condition": {
+          "dependentField": [],
+          "expr": ""
+      }
+  },
+  "updt": {
+      "updateSource": 0,
+      "sendToDevice": false,
+      "condition": {
+          "dependentField": [],
+          "expr": ""
+      },
+      "conditionalSend": []
+  },
+  "onDelete": {
+      "dType": 3,
+      "value": null,
+      "type": 0
+  },
+  "parsing": {
+      "ui2db": {
+          "dependentField": [],
+          "parsing": ""
+      },
+      "db2ui": {
+          "dependentField": [],
+          "parsing": ""
+      },
+      "device2db": {
+          "dependentField": [],
+          "parsing": ""
+      },
+      "db2device": {
+          "dependentField": [],
+          "parsing": ""
+      }
+  },
+  "expr": {
+      "user": "",
+      "sys": "",
+      "default": ""
+  },
+  "validation": [],
+  "realTimeUpdate": false,
+  "read": {
+      "getSource": 0,
+      "condition": {
+          "dependentField": [],
+          "expr": ""
+      }
+  },
+  "fType": 106,
+  "copyValue": true,
+  "help": "",
+  "typeId": [],
+  "relation": {
+      "expr": null,
+      "source": null,
+      "localKey": "",
+      "queryKey": null,
+      "projectionKey": null
+  },
+  "dbConfig": {
+      "dbType": 0,
+      "source": "devices",
+      "idex": false,
+      "primaryKey": "_id",
+      "collectionType": false
+  },
+  "orgs_id": [
+      "00000002"
+  ],
+  "groups": [],
+  "group": [],
+  "systemField": false,
+  "placeHolder": "Enter Value",
+  "logChanges": false,
+  "createdAt": 1738841656,
+  "createdBy": "00000000",
+  "updatedAt": 1738841656,
+  "updatedBy": "00000000",
+  "state": 0,
+  "accessControl": false,
+  "access": {
+      "view": [],
+      "control": [],
+      "crt": [],
+      "updt": [],
+      "dlt": []
+  },
+  "parentId": [],
+  "value": null,
+  "isDefault": false,
+  "defv": {
+      "isDefault": false,
+      "value": 0,
+      "condition": {
+          "dependentField": [],
+          "expr": ""
+      }
+  },
+  "reqv": {
+      "isRequired": false,
+      "condition": {
+          "dependentField": [],
+          "expr": ""
+      }
+  },
+  "chkv": {
+      "isValueCheck": false,
+      "condition": {
+          "dependentField": [],
+          "expr": ""
+      }
+  },
+  "unqv": {
+      "isUnique": false,
+      "condition": {
+          "dependentField": [],
+          "expr": ""
+      }
+  },
+  "childOf": [],
+  "__v": 0,
+  "access_view": true,
+  "access_control": true,
+  "originalValueOptions": [
+      {}
+  ],
+  "originalHelp": "",
+  "originalName": "Options",
+  "tempfValue": null,
+  "fValue": null
+}
+VAL_REPRESENTATION: EnumInterface = VAL_REPRESENTATION;
 
   constructor(
     private commonService: CommonService,
@@ -141,6 +3748,7 @@ export class TableCardComponent {
     this.subscription = this.commonService
       .getCtaListener()
       .subscribe((element: FieldInterface) => {
+        console.log("GETCTALISTENER IN TABLE CARD", element,this.viewMap)
         if (
           element.fieldviews_id &&
           this.isFieldviewsIdPresent(this.viewMap.view, element.fieldviews_id)
@@ -183,21 +3791,22 @@ export class TableCardComponent {
     //this function calls read API
     if (this.element._id) {
       //fetch saved viewMap
-      console.log(
-        'THIS IS THE OTHER VIEWMAP',
-        this.commonService.getOtherViewMaps(),
-        this.element,
-      );
-
+      
       this.viewMap = this.commonService.getOtherViewMaps()[this.element._id];
       this.viewMapId =
-        this.commonService.getOtherViewMaps()[this.element._id]._id;
+      this.commonService.getOtherViewMaps()[this.element._id]._id;
       this.viewMapSource =
-        this.commonService.getOtherViewMaps()[this.element._id].source;
+      this.commonService.getOtherViewMaps()[this.element._id].source;
       this.gridstackPolicy = structuredClone(this.viewMap.view);
       this.originalFValue = structuredClone(this.element.fValue);
       this.callReadApi();
     }
+    console.log(
+      'THIS IS THE OTHER VIEWMAP',
+      structuredClone(this.gridstackPolicy),
+      this.commonService.getOtherViewMaps(),
+      this.element,
+    );
   }
 
   ngOnDestroy() {
@@ -435,10 +4044,10 @@ export class TableCardComponent {
       limit,
       sort,
     );
-
+    newFieldFormat={...newFieldFormat,paginator:1}
     const userCredentials = this.commonService.getUserCredentials();
 
-    console.log('This is the newFieldFormat', structuredClone(newFieldFormat));
+    console.log('This is the newFieldFormat', structuredClone(newFieldFormat),projection);
 
     this.tableKeys.forEach((tableKey) => {
       if (
@@ -544,15 +4153,15 @@ export class TableCardComponent {
       //     newFieldFormat[tableKey] = 1;
       //   }
       // }
-      if (!!newFieldFormat.paginator && !!newFieldFormat[tableKey]) {
-        newFieldFormat.paginator = { _id: 1 };
-        if (newFieldFormat[tableKey].query)
-          newFieldFormat.paginator.query = newFieldFormat[tableKey].query;
-        if (newFieldFormat[tableKey].search)
-          newFieldFormat.paginator.search = newFieldFormat[tableKey].search;
-        if (newFieldFormat[tableKey].groupBy)
-          newFieldFormat.paginator.groupBy = newFieldFormat[tableKey].groupBy;
-      }
+      // if (!!newFieldFormat.paginator && !!newFieldFormat[tableKey]) {
+      //   newFieldFormat.paginator = { _id: 1 };
+      //   if (newFieldFormat[tableKey].query)
+      //     newFieldFormat.paginator.query = newFieldFormat[tableKey].query;
+      //   if (newFieldFormat[tableKey].search)
+      //     newFieldFormat.paginator.search = newFieldFormat[tableKey].search;
+      //   if (newFieldFormat[tableKey].groupBy)
+      //     newFieldFormat.paginator.groupBy = newFieldFormat[tableKey].groupBy;
+      // }
     }
 
     let data: any = {
@@ -594,6 +4203,7 @@ export class TableCardComponent {
       (result: any) => {
         for (let field of result.result.fields) {
           if (field.key.includes('textTitle')) {
+            //Setting the name of field
             field.name = this.element.name;
           }
         }
@@ -639,7 +4249,7 @@ export class TableCardComponent {
             this.tablefValue = structuredClone(this.data[this.element.key]);
           }
         }
-        console.log('this.data[this.element.key] ', this.data);
+        console.log('this.data[this.element.key] ', this.data,this.element);
         if (
           this.tableKeys?.length == 1 &&
           this.data &&
@@ -657,17 +4267,79 @@ export class TableCardComponent {
 
         //set paginator manually for aoo
         let fValueLength = 0;
+        if (this.element && this.element.headerContents && this.element.headerContents.length > 0) {
+          this.textTitleElement['1240'].name=this.element.name
+          this.paginatorElement['1240'].fValue=result?.result?.data?.paginator
+          this.kebabMenuElement._id=this.element.fieldviews_id
+          this.addRowsElement.parentGridKey=this.element.fieldviews_id
+          this.addRowsElement['1240'].parentGridKey= this.element.fieldviews_id
+          this.addElement.parentGridKey=this.element.fieldviews_id
+          this.addElement['1240'].parentGridKey= this.element.fieldviews_id
+          console.log("LOGGING ALL THE ELEMENTS",this.element,this.addElement)
+          const elementMap: Record<number, { key: string; value: any }> = {
+            0: { key: '00000000', value: this.textTitleElement },
+            1: { key: '00000001', value: this.fetchDataButton },
+            2: { key: '00000002', value: this.paginatorElement },
+            3: { key: '00000003', value: this.kebabMenuElement },
+            4: { key: '00000004', value: this.addElement  },
+            5: { key: '00000005', value: this.removeElement },
+            6: { key: '00000006', value: this.exportElement },
+            7: { key: '00000007', value: this.toggleButtonElement },
+            8: { key: '00000008', value: this.saveButtonElement },
+            9: { key: '00000009', value: this.addRowsElement },
+            10: { key: '00000010', value: this.deleteRowsElement },
+          };
+        
+          const kebabChildMap: Record<number, any> = {
+            4: this.addElement,
+            5: this.removeElement,
+            6: this.exportElement,
+            9: this.addRowsElement,
+            10: this.deleteRowsElement
+          };
+        
+          this.gridstackPolicy['header'] = {}; // Initialize header
+        
+          // Add elements from elementMap
+          this.element.headerContents.forEach((num: number) => {
+            if (elementMap[num]) {
+              this.gridstackPolicy['header'][elementMap[num].key] = elementMap[num].value;
+            }
+          });
+        
+          // Check if 4, 5, or 6 is present in headerContents to add kebabMenu
+          const kebabKeys = [4, 5, 6, 9, 10].filter((key) => this.element.headerContents.includes(key));
+        
+          if (kebabKeys.length > 0) {
+            this.gridstackPolicy['header']['00000003'] = {
+              ...this.kebabMenuElement,
+              childs: {} // Initialize childs
+            };
+        
+            kebabKeys.forEach((key) => {
+              this.gridstackPolicy['header']['00000003']['1240'].childs[key] = kebabChildMap[key];
+            });
+          }
+          if(this.viewMap?.view?.header){
+            this.viewMap.view.header=this.gridstackPolicy['header']
+          }
+        
+        }
+        
+        else{
+          makeGridsterPolicy(
+            this.gridstackPolicy['header'],
+            result.result.fields,
+            result.result.fieldView,
+            this.data,
+            fValueLength, //pass deviceCount here
+            this.resourcePerPage, //pass items per page hardcode 50
+            this.activePage, //always first page is 1 while init
+          );
 
-        makeGridsterPolicy(
-          this.gridstackPolicy['header'],
-          result.result.fields,
-          result.result.fieldView,
-          this.data,
-          fValueLength, //pass deviceCount here
-          this.resourcePerPage, //pass items per page hardcode 50
-          this.activePage, //always first page is 1 while init
-        );
-
+        }
+        
+        console.log("LOGGING THE GRIDSTACK POLICY HEADER", structuredClone(this.gridstackPolicy),this.viewMap,this.element)
         this.gridstackPolicy['body'] = structuredClone(
           this.viewMap.view.body,
         ) as any;
