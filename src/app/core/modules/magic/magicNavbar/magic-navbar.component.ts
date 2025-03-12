@@ -2244,10 +2244,12 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
       // });
       this.commonService.setFieldViewValRep(oldValue, newValue);
     }
+
+    //!WHY IS THIS
     if (
       fieldviews['1240'].valRepresentation === REV_VAL_REPRESENTATION['CHIP']
     ) {
-      fieldviews['1240'].visibility = 3; //Only value
+      // fieldviews['1240'].visibility = 3; //Only value
     }
     console.log('$fieldVIWEvalue ', structuredClone(fieldviews));
     if (fieldviews['_id']) {

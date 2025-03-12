@@ -129,12 +129,13 @@ export class ChooseOrgComponent implements OnInit {
     },
     prefixIcon: 'search',
   };
+  isLoading: boolean=false;
   constructor(
     private commonService: CommonService,
     private backendService: BackendService,
     private snackBar: MatSnackBar,
     private router: Router,
-  ) {}
+  ) { }
   searchOrg() {
     const filtered = this.orgList.filter((org) => {
       return org.title
@@ -244,8 +245,10 @@ export class ChooseOrgComponent implements OnInit {
       orgs_id: orgs_id,
       // departments_id: departments_id,
     };
+    this.isLoading = true
     this.backendService.getToken(tokenData).subscribe(
       (getTokenResult: any) => {
+        this.isLoading = false
         this.commonService.setOrgList([]);
         console.log('Token getTokenResult is here ', getTokenResult.headers);
         const accessToken = getTokenResult.headers.get('access-token');
@@ -268,9 +271,9 @@ export class ChooseOrgComponent implements OnInit {
 
 
           const hasDeveloperModeAccess =
-          getTokenResult.body.result.developermode;
+            getTokenResult.body.result.developermode;
           const hasWorkflowAccess =
-          getTokenResult.body.result.hasWorkflowAccess;
+            getTokenResult.body.result.hasWorkflowAccess;
           const hasMagicModeAccess = getTokenResult.body.result.magicmode;
 
           this.commonService.setDeveloperAccess(hasDeveloperModeAccess);
@@ -296,6 +299,8 @@ export class ChooseOrgComponent implements OnInit {
           });
       },
       (error: any) => {
+        this.isLoading = false
+
         this.snackBar.openFromComponent(
           ToasterComponent,
           showAPIStatus([], error.error.message, 'chooseOrg'),

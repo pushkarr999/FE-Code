@@ -135,6 +135,21 @@ export class LabelTextComponent implements OnInit {
         const amPm = hours >= 12 ? 'PM' : 'AM';
         hours = hours % 12 || 12;
         this.item.fValue = `${day} ${month} ${year} ${hours}:${minutes}:${seconds} ${amPm}`;
+      } else  if (this.item.fType == REV_TYPE_ENUM['BOOLEAN']) {
+        let value = this.tableInput;
+        if (this.item.valueOptions && this.item.valueOptions.length > 0) {
+          let valueFound = false;
+          for (let option of this.item.valueOptions) {
+            if (option.key == value) {
+              this.item.fValue = option.label;
+              valueFound = true;
+            }
+          }
+
+          if (!valueFound) {
+            // this.item.fValue = "--"
+          }
+        }
       }
     }
 

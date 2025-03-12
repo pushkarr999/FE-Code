@@ -18,7 +18,7 @@ export const CONFIG = {
 };
 
 export const PASSWORD_PATTERN =
-  '^(?=.*[a-z])(?=.*[A-Z])(?=.*\\d)(?=.*[@$!%*?&])[A-Za-z\\d@$!%*?&]{8,12}$';
+  '^(?=.*[a-z])(?=.*[A-Z])(?=.*\\d)(?=.*[@$!%*?&])[A-Za-z\\d@$!%*?&]{8,24}$';
 export const VIEW_MAP_TYPE: EnumInterface = {
   0: 'NAVBAR',
   1: 'LIST',

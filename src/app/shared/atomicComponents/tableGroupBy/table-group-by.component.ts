@@ -601,11 +601,13 @@ export class TableGroupByComponent {
     data: Array<Record<string, any>>,
     event?: Event,
   ) {
+    console.log('Table Clicked', structuredClone(column), row,event);
     if (event != undefined) event.stopPropagation();
-    if (!column.edit?.isEditable) return;
+
+    // COMMENTING BECAUSE ID COLUMN CTA IS NOT WORKING- SARVESH
+    // if (!column.edit?.isEditable) return;
     const magicModeEnabled = this.commonService.getMagicMode();
     if (!magicModeEnabled) {
-      console.log('Table Clicked', structuredClone(column), row);
       let cta = column.cta;
 
       //this cta routes

@@ -286,6 +286,8 @@ export class FormBuilderComponent implements OnInit, OnChanges {
     this.socketDataSubscription = this.socketService
       .getEmitDataListener()
       .subscribe((socketData: any) => {
+        // console.log("RECEIVED TO SOCKET NOW",socketData);
+        
         const socketDataKeys = Object.keys(socketData);
         this.oldValue.forEach((value: any) => {
           const key = Object.keys(value)[0];
@@ -332,20 +334,23 @@ export class FormBuilderComponent implements OnInit, OnChanges {
         });
         this.isBodyLoading = false;
         this.isLoading = false;
-        this.commonService.setHardwareFormDisable(false);
-        this.clearTimeout();
-        this.snackBar.openFromComponent(ToasterComponent, {
-          duration: 5000,
-          horizontalPosition: 'start',
-          verticalPosition: 'bottom',
-          data: {
-            isSuccess: true,
-            title: 'Success',
-            message: this.isSaveClicked
-              ? 'Configuration sync successfully'
-              : 'Data fetch successfully',
-          },
-        });
+        
+        if(this.hardwareTimeoutSubscription){
+          this.clearTimeout();
+          this.commonService.setHardwareFormDisable(false);
+          this.snackBar.openFromComponent(ToasterComponent, {
+            duration: 5000,
+            horizontalPosition: 'start',
+            verticalPosition: 'bottom',
+            data: {
+              isSuccess: true,
+              title: 'Success',
+              message: this.isSaveClicked
+                ? 'Configuration sync successfully'
+                : 'Data fetch successfully',
+            },
+          });
+        }
         if (isValueUpdated) {
           // this.fieldsFormArray.patchValue(newValue);
         }
@@ -1492,10 +1497,11 @@ export class FormBuilderComponent implements OnInit, OnChanges {
                 aff.action.includes(AFFECTED_ACTION['onChange'])
               ) {
                 this.commonService.setApplyAffectee(aff);
-                this.addControls()
               }
             }
           }
+          // this.addControls()
+
         });
       }
     });
@@ -2514,7 +2520,7 @@ export class FormBuilderComponent implements OnInit, OnChanges {
           [item.key]: new FormControl(
             {
               value: item.fValue,
-              disabled: item.edit && !item?.edit.isEditable,
+              disabled: false,
             },
             [this.booleanValidator],
           ),
@@ -2525,7 +2531,7 @@ export class FormBuilderComponent implements OnInit, OnChanges {
           [item.key]: new FormControl(
             {
               value: item.fValue,
-              disabled: item.edit && !item?.edit.isEditable,
+              disabled: false,
             },
             [this.integerValidator],
           ),
@@ -2540,7 +2546,7 @@ export class FormBuilderComponent implements OnInit, OnChanges {
                 value: /^-?\d+\.\d+$/.test(item.fValue)
                   ? item.value.toFixed(1)
                   : item.fValue,
-                disabled: item.edit && !item?.edit.isEditable,
+                disabled: false,
               },
               [this.floatValidator],
             ),
@@ -2551,7 +2557,7 @@ export class FormBuilderComponent implements OnInit, OnChanges {
             [item.key]: new FormControl(
               {
                 value: item.fValue,
-                disabled: item.edit && !item?.edit.isEditable,
+                disabled: false,
               },
               [this.floatValidator],
             ),
@@ -2563,7 +2569,7 @@ export class FormBuilderComponent implements OnInit, OnChanges {
           [item.key]: new FormControl(
             {
               value: item.fValue,
-              disabled: item.edit && !item?.edit.isEditable,
+              disabled: false,
             },
             [this.shortTextValidator],
           ),
@@ -2584,7 +2590,7 @@ export class FormBuilderComponent implements OnInit, OnChanges {
                 value: Array.isArray(item.fValue)
                   ? item.fValue.map((val: any) => val._id)
                   : [],
-                disabled: item.edit && !item?.edit.isEditable,
+                disabled: false,
               },
               [],
             ),
@@ -2594,7 +2600,7 @@ export class FormBuilderComponent implements OnInit, OnChanges {
             [item.key]: new FormControl(
               {
                 value: item.fValue,
-                disabled: item.edit && !item?.edit.isEditable,
+                disabled: false,
               },
               [],
             ),
@@ -3595,7 +3601,7 @@ export class FormBuilderComponent implements OnInit, OnChanges {
 
   startTimer(type: string) {
     this.clearTimeout();
-    this.hardwareTimeoutSubscription = timer(30000).subscribe(() => {
+    this.hardwareTimeoutSubscription = timer(10000).subscribe(() => {
       if (type === 'save') {
         this.isLoading = false;
       } else {

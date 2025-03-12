@@ -2344,7 +2344,7 @@ export function showAPIStatus(data: any, result: string, api?: string): any {
     } else if (api == 'passwordError') {
       msg.title = "Password doesn't satisfy conditions";
       msg.data.message =
-        '- Minimum 6 and Maximum 12 Characters \n- Contains 1 uppercase and 1 lowercase letter \n- Contains 1 number \n- Contains 1 special character';
+        '- Minimum 6 and Maximum 24 Characters \n- Contains 1 uppercase and 1 lowercase letter \n- Contains 1 number \n- Contains 1 special character';
     } else {
       if (api) {
         msg.data.title = `Failed to ${api} data`;

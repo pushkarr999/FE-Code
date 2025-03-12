@@ -114,7 +114,7 @@ export class LoginComponent implements OnInit {
           //     uniqueOrgList.push(org);
           //   }
           // });
-          console.log('org ', structuredClone(uniqueOrgList));
+          console.log('org ', structuredClone(uniqueOrgList),  response.headers.get('emailLogin'));
 
           if (uniqueOrgList.length == 1) {
             this.getToken(

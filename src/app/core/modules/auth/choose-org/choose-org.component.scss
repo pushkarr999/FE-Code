@@ -5,6 +5,7 @@
   padding: 1%;
   padding-top: 4rem;
   flex-direction: column;
+
   .title {
     font-family: Poppins;
     font-size: 24px;
@@ -14,10 +15,54 @@
 
     margin-bottom: 3.5rem;
   }
+
   .searchField {
     width: 100%;
   }
+
   .orgCards {
     width: 100%;
+  }
+}
+
+.chooseOrgLoaderContainer {
+  position: fixed;
+  height: 100vh;
+  top: 0;
+  width: 100vw;
+  background-color: rgba(0, 0, 0, 0.1);
+}
+
+.chooseOrgOverlayLoader {
+  width: 50px;
+  aspect-ratio: 1;
+  top: 40%;
+  left: 49%;
+  border-radius: 50%;
+  border: 8px solid #0000;
+  border-right-color: #326ee9;
+  position: absolute;
+  animation: l24 1s infinite linear;
+  z-index: 1000000000;
+}
+
+.chooseOrgOverlayLoader:before,
+.chooseOrgOverlayLoader:after {
+  content: "";
+  position: absolute;
+  inset: -8px;
+  border-radius: 50%;
+  border: inherit;
+  animation: inherit;
+  animation-duration: 2s;
+}
+
+.chooseOrgOverlayLoader:after {
+  animation-duration: 4s;
+}
+
+@keyframes l24 {
+  100% {
+    transform: rotate(1turn);
   }
 }

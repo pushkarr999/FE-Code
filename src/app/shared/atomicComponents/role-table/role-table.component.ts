@@ -47,6 +47,7 @@ export class RoleTableComponent implements OnInit {
     crt: boolean;
     dlt: boolean;
     id: any;
+    key:string;
   }[] = [];
   arrayOfModel: any[] = [];
   parsedArrayOfModel: {}[] = [];
@@ -237,6 +238,7 @@ export class RoleTableComponent implements OnInit {
           'access.crt': 1,
           'access.dlt': 1,
           accessControl: 1,
+          key:1,
           query: 'fType in [12,21] and state eq 0',
           _id: 1,
           skip: `listTable skip ${this.skip}`,
@@ -280,7 +282,7 @@ export class RoleTableComponent implements OnInit {
   }
 
   onChecked(element: any, action: string) {
-    console.log('aws',element,action);
+
     if (!this.magicModeEnabled) {
       let matchedObject = this.findObjectById(this.arrayOfModel, element.id);
       matchedObject = this.extractIdsFromObject(matchedObject);
@@ -305,13 +307,10 @@ export class RoleTableComponent implements OnInit {
         ['access.view','access.updt','access.crt','access.dlt'].forEach((item:any)=>(this.onChecked(element,item)))
       }
 
-
       let objectAlreadyExist = this.findMatchingObjectById(
         this.updatedArray,
         element,
       );
-
-
 
       if (element[parsedAction] == true) {
         // Handle true condition
@@ -371,8 +370,8 @@ export class RoleTableComponent implements OnInit {
         }
       }
 
+      //to set all false if view is turned off
       if(action == 'access.view' && element[parsedAction]==false){
-        
         element['updt'] = false;
         element['dlt'] = false;
         element['crt'] = false;
@@ -381,74 +380,158 @@ export class RoleTableComponent implements OnInit {
         this.onChecked(element,'access.dlt');
         this.onChecked(element,'access.crt');
 
-        console.log('settingaccess',this.updatedArray,element,this.dataSource);
       }
 
+      //to set view to true if any other type of access is enabled
       if(action != 'access.view' && element[parsedAction]==true){
-        
         element['view'] = true;
-
         this.onChecked(element,'access.view')
-
-        console.log('settingother acess',this.updatedArray,element,this.dataSource);
       }
 
-      // this.updatedArray = this.filterAndToggleChildArray(
-      //   this.parsedArrayOfModel,
-      //   this.updatedArray,
-      // );
+      if(action == 'access.view' && element[parsedAction]==true){
+        //to turn on view of modal dependent modal field
+        let navbarFields = this.commonService.getNavbarFieldsData()
+        let currentCollection = navbarFields.find(field => field._id == element.id);
+        let typeCollectionKey:any;
+        if(currentCollection?.dbConfig?.collectionType == true){
+          typeCollectionKey = currentCollection?.key
+          if (typeCollectionKey?.endsWith('s')) {
+            typeCollectionKey = typeCollectionKey.slice(0, -1) + 'types'; 
+          }
+          else{
+            typeCollectionKey = typeCollectionKey + 'types';
+          }
+        }
+  
+        let typeRoleData; //object to update type collection role if not present in role table
+  
+        let matchedTypeCollection = navbarFields.find(field=> field.key == typeCollectionKey)
+        let matchedTypeElement = this.dataSource.find(field => field.id == matchedTypeCollection?._id)
+  
+        if(matchedTypeCollection){
+          if(matchedTypeElement){
+            // matchedTypeObject.accessControl = true;
+            matchedTypeElement['view'] = true
+            this.onChecked(matchedTypeElement,'access.view')          
+          }
+          else{
+            typeRoleData = 
+            {
+              '_id':matchedTypeCollection?._id,
+              'name': matchedTypeCollection.name,
+              'accessControl': true,
+              // 'access.crt': matchedTypeCollection.access.crt,
+              // 'access.dlt': matchedTypeCollection.access.dlt,
+              // 'access.updt': matchedTypeCollection.access.updt,
+              'access.view': [...matchedTypeCollection.access.view,this.resourceId],
+            }
+            this.updatedArray.push(typeRoleData)
+          }
+          console.log('UpdatedData', typeRoleData,matchedTypeElement )
+        }
+
+        //hardcoding access view true for Functional Dependent Field (dashboard)
+        if(element.key == 'dashboards' && action == 'access.view' && element[parsedAction] == true){
+          let widgetDataItem = this.dataSource.find(data => data.key == 'widgets' )
+          let hardcodedData:any;
+
+          if(widgetDataItem){
+            widgetDataItem['view'] = true;
+            this.onChecked(widgetDataItem,'access.view')
+          }
+          else{
+            let widgetField = navbarFields.find(field=>field.key == 'widgets')
+            if(widgetField){
+              hardcodedData={
+               'name':widgetField?.name,
+               '_id':widgetField?._id,
+               'accessControl':true,
+               'access.view':[...widgetField.access.view,this.resourceId]
+              }
+            }
+            this.updatedArray.push(hardcodedData)
+          }
+          // if(this.dataSource.some(data=> data.key == 'widgets')){
+          //   this.dataSource.find
+          // }
+          // else{
+
+          // }
+        }
+
+        // let navbarFieldsMap = this.commonService.getNavbarFields()
+        // let dashboardId = navbarFieldsMap['dashboards']
+
+        // if(this.dataSource.some(data=> data.id == dashboardId)){
+        //  if(action == 'access.view' && element[parsedAction] == true) {
+
+        //  }
+        // }
+
+        // if(dashboardId){
+        //   // let dashboardField = navbarFields.find(field=> field._id == dashboardId)
+        // }
+        // if(navbar){
+
+        // }
+
+      }
+
       console.log('Checked', this.updatedArray,objectAlreadyExist);
     }
   }
-  filterAndToggleChildArray(parentArray: any[], childArray: any[]): any[] {
-    for (let i = childArray.length - 1; i >= 0; i--) {
-      const childItem = childArray[i];
 
-      // Check if either access.view or access.control contains a value
-      if (
-        (Array.isArray(childItem['access.view']) &&
-          childItem['access.view'].length > 0) ||
-        (Array.isArray(childItem['access.updt']) &&
-          childItem['access.updt'].length > 0) ||
-        (Array.isArray(childItem['access.crt']) &&
-          childItem['access.crt'].length > 0) ||
-        (Array.isArray(childItem['access.dlt']) &&
-          childItem['access.dlt'].length > 0)
-      ) {
-        if (childItem['accessControl'] === false) {
-          childItem['accessControl'] = true; // Toggle accessControl to true
-        }
-      } else if (
-        childItem['access.view'] == null &&
-        childItem['access.updt'] == null &&
-        childItem['access.crt'] == null &&
-        childItem['access.dlt'] == null
-      ) {
-        if (childItem['accessControl'] === true) {
-          // childItem['accessControl'] = false; // Toggle accessControl to false
-        }
-      }
-      // Find the matching item in the parent array by _id
-      const parentItem = parentArray.find(
-        (parent) => parent._id === childItem._id,
-      );
+  toggleHardcodedCollection(){}
 
-      if (parentItem) {
-        // Compare all keys in the child item with the corresponding parent item
-        const isSame = Object.keys(childItem).every(
-          (key) =>
-            JSON.stringify(childItem[key]) === JSON.stringify(parentItem[key]),
-        );
+  // filterAndToggleChildArray(parentArray: any[], childArray: any[]): any[] {
+  //   for (let i = childArray.length - 1; i >= 0; i--) {
+  //     const childItem = childArray[i];
 
-        // If all keys match, remove the item from the child array
-        if (isSame) {
-          childArray.splice(i, 1);
-        }
-      }
-    }
+  //     // Check if either access.view or access.control contains a value
+  //     if (
+  //       (Array.isArray(childItem['access.view']) &&
+  //         childItem['access.view'].length > 0) ||
+  //       (Array.isArray(childItem['access.updt']) &&
+  //         childItem['access.updt'].length > 0) ||
+  //       (Array.isArray(childItem['access.crt']) &&
+  //         childItem['access.crt'].length > 0) ||
+  //       (Array.isArray(childItem['access.dlt']) &&
+  //         childItem['access.dlt'].length > 0)
+  //     ) {
+  //       if (childItem['accessControl'] === false) {
+  //         childItem['accessControl'] = true; // Toggle accessControl to true
+  //       }
+  //     } else if (
+  //       childItem['access.view'] == null &&
+  //       childItem['access.updt'] == null &&
+  //       childItem['access.crt'] == null &&
+  //       childItem['access.dlt'] == null
+  //     ) {
+  //       if (childItem['accessControl'] === true) {
+  //         // childItem['accessControl'] = false; // Toggle accessControl to false
+  //       }
+  //     }
+  //     // Find the matching item in the parent array by _id
+  //     const parentItem = parentArray.find(
+  //       (parent) => parent._id === childItem._id,
+  //     );
 
-    return childArray; // Return the filtered and modified child array
-  }
+  //     if (parentItem) {
+  //       // Compare all keys in the child item with the corresponding parent item
+  //       const isSame = Object.keys(childItem).every(
+  //         (key) =>
+  //           JSON.stringify(childItem[key]) === JSON.stringify(parentItem[key]),
+  //       );
+
+  //       // If all keys match, remove the item from the child array
+  //       if (isSame) {
+  //         childArray.splice(i, 1);
+  //       }
+  //     }
+  //   }
+
+  //   return childArray; // Return the filtered and modified child array
+  // }
   extractIdsFromObject(data: any): any {
     // Create a deep copy to avoid mutating the original object
     const result = JSON.parse(JSON.stringify(data));
@@ -501,6 +584,7 @@ export class RoleTableComponent implements OnInit {
             (deleteItem: any) => deleteItem._id == this.resourceId,
           ) || false, // Check for resourceId in access.control
         id: item._id, // Default value
+        key: item.key
         }
       }
       else{
@@ -511,6 +595,7 @@ export class RoleTableComponent implements OnInit {
         crt: true, // Set default value to true
         dlt: true, // Set default value to true
         id: item._id, // Default value
+        key: item.key
         }
       }
 

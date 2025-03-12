@@ -587,8 +587,8 @@ export class TableCardComponent {
       if (relatedModal && relatedModal.recordType == 1) {
         const tableKey = this.tableKeys[0].key;
         if (newFieldFormat[tableKey].query) {
-          newFieldFormat[tableKey].query = 'id eq ' + this.resourceId;
-        } else newFieldFormat[tableKey].query = 'id eq ' + this.resourceId;
+          newFieldFormat[tableKey].query = "id eq '" + this.resourceId+"'";
+        } else newFieldFormat[tableKey].query = "id eq '"+ this.resourceId+"'";
       }
     }
 
@@ -1044,7 +1044,7 @@ export class TableCardComponent {
     let errorMsg = '';
 
     for (let row of this.m2mRows) {
-      // console.log('This is the row', row);
+      console.log('This is the row', row);
 
       for (let item in row) {
         // console.log('This is the currKey', item);

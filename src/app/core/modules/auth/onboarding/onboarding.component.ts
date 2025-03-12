@@ -191,7 +191,7 @@ export class OnboardingComponent {
           data: {
             isError: true,
             title: `Password doesn't satisfy these conditions`,
-            message: `• Minimum 6 and Maximum 12 Characters \n
+            message: `• Minimum 6 and Maximum 24 Characters \n
              • Contains 1 uppercase and 1 lowercase letter\n
              • Contains 1 number \n
              • Contains 1 special character`,

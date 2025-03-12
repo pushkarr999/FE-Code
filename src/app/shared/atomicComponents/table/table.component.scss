@@ -335,6 +335,25 @@ input[type="checkbox"]:disabled {
   }
 }
 
+::ng-deep.hamburgerMenu::-webkit-scrollbar {
+  width: 4px;
+  flex-shrink: 0;
+}
+/* Track */
+::ng-deep.hamburgerMenu::-webkit-scrollbar-track {
+  background: white;
+}
+/* Handle */
+::ng-deep.hamburgerMenu::-webkit-scrollbar-thumb {
+  background: #97a1b6;
+  border-radius: 12px;
+}
+
+::ng-deep.hamburgerMenu::-webkit-scrollbar:horizontal {
+  /* Set the height of the scrollbar thumb */
+  height: 6px; /* Adjust this value as needed */
+}
+
 .grid-content {
   width: calc(100% - 2rem);
   display: flex;
@@ -355,7 +374,7 @@ input[type="checkbox"]:disabled {
   padding-block: 0.1rem;
   overflow: auto;
   cursor: pointer;
-  max-height: 230px !important;
+  max-height: 300px !important;
 
   font-size: var(--tabs-header-font-size);
   font-weight: var(--tabs-header-font-weight);

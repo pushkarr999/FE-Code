@@ -893,7 +893,7 @@ export class TabsComponent implements AfterViewInit {
         const tabId = activeTabElement[0].getAttribute('id');
         const id = tabId?.slice(0, tabId.indexOf('tab'));
         if (id) {
-          this.changeTab({ key: id }, this.activeTabIndex, true, true);
+          this.changeTab({ key: id }, this.activeTabIndex, true, false);
         }
       }
 
@@ -990,12 +990,12 @@ export class TabsComponent implements AfterViewInit {
 
       // Scroll to the right if the tab is beyond the visible range
       if (index > this.visibleTabEnd) {
-        if (hamburger) {
+        // if (hamburger) {
           containerElement.scrollBy({
             left: (index - this.visibleTabEnd) * this.tabWidth,
             behavior: 'smooth',
           });
-        }
+        // }
         this.visibleTabStart = index - this.noOfTabs + 1;
         this.visibleTabEnd = this.visibleTabStart + this.noOfTabs - 1;
         this.checkPagination();
@@ -1003,12 +1003,12 @@ export class TabsComponent implements AfterViewInit {
 
       // Scroll to the left if the tab is before the visible range
       if (index < this.visibleTabStart) {
-        if (hamburger) {
+        // if (hamburger) {
           containerElement.scrollBy({
             left: -(this.visibleTabStart - index) * this.tabWidth,
             behavior: 'smooth',
           });
-        }
+        // }
         this.visibleTabStart = index;
         this.visibleTabEnd = this.visibleTabStart + this.noOfTabs - 1;
         this.checkPagination();
