@@ -63,6 +63,7 @@ export class LabelTextComponent implements OnInit {
 
   ngOnChanges(changes: SimpleChanges) {
     //this is for related text
+    
     if (this.tableInput != undefined && changes['tableInput']) {
       this.item = structuredClone(this.item);
       if (this.item.fType == REV_TYPE_ENUM['SELECTION']) {

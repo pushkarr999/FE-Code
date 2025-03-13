@@ -410,11 +410,14 @@ export function addUnits(field: FieldInterface) {
   if (isPresent((field as any)?.unit?.resolution) && isPresent(field.fValue)) {
     value = limitDecimalInString(value, (field as any)?.unit?.resolution);
   }
-  // if (isPresent(field.fValue.value)) {
-  //   field.fValue.value = value;
-  // } else {
+
+  
+  if (typeof field.fValue == 'object') {
+    field.fValue = {}
+    field.fValue['value'] = value;
+  } else {    
     field.fValue = value;
-  // }
+  }
 }
 export function limitDecimalInString(input: string, decimalPlaces: number) {
   // Match the number part and the unit part from the input string
@@ -3038,6 +3041,25 @@ export function parseTypeSelectionAndM2MField(
             ? value[element.key as string]
             : null;
       }
+    }else if (
+      element[1240].valRepresentation == REV_VAL_REPRESENTATION['READABLE_DATE_TIME']
+    ) {
+        // console.log("PARSING THIS NOW",element, value[element.key as string]);
+        
+        if (element.fType == 18) {
+          const formatedValue = formatTimeInDay(
+            value[element.key as string],
+            element['1240'].unixFormat || 'DD-MM-YY HH:mm:SS a',
+          );
+          value[element.key as string] = formatedValue;
+          return formatedValue
+        } else {
+          const formatedValue = formatUnixTimestamp(
+            value[element.key as string],
+            element['1240'].unixFormat || 'DD-MM-YY HH:mm:SS a',
+          );            
+          return formatedValue
+        } 
     } else {
       return value[element.key as string];
     }
@@ -3420,7 +3442,7 @@ export function findObjectWithValRepresentation(
   return containers;
 }
 
-export function formatUnixTimestamp(timestamp: number, format: string) {
+export function formatUnixTimestamp(timestamp: any, format: string) {
   // Check if timestamp is in milliseconds or seconds
   if (timestamp.toString().length === 10) {
     timestamp *= 1000; // Convert seconds to milliseconds
@@ -3534,6 +3556,18 @@ export function changeDataInPolicy(
       // addUnits(field)
       // data[field.key];
       field['1240'].fValue = parseTypeSelectionAndM2MField(field, data);
+
+      // if(field['1240'].valRepresentation == 58){
+      //   field.fValue = formatUnixTimestamp(
+      //     data[field.key as string],
+      //     field['1240'].unixFormat || 'DD-MM-YY HH:mm:SS a',
+      //   );
+      //   console.log("PARSING THIS NOW",field, structuredClone(data));
+      // }
+
+
+      // setTimeout(() => {        
+      // }, 5000);
       if (
         field &&
         field['1240'] &&

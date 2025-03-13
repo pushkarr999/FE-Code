@@ -233,7 +233,7 @@ export class ChangePasswordModalComponent {
     },
     key: 'trpkqhocfr',
     name: 'New Password',
-    help: `• Minimum 8 and Maximum 12 Characters 
+    help: `• Minimum 8 and Maximum 24 Characters 
              • Contains 1 uppercase and 1 lowercase letter
              • Contains 1 number 
              • Contains 1 special character`,

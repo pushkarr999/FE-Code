@@ -16,6 +16,7 @@ import {
   applyAffectee,
   getCSSRuleValue,
   newGETFormat,
+  parseTypeSelectionAndM2MField,
 } from 'src/app/utilities/helpers';
 import { BackendService } from 'src/app/core/commonServices/backend.service';
 import { Subscription } from 'rxjs';
@@ -140,6 +141,7 @@ export class TableGroupByComponent {
     this.magicModeEnabled = this.commonService.getMagicMode();
 
     // this.dynamicHeight = this.dataSource.data.length * 52;
+  
   }
 
   panelOpened($group: any) {
@@ -360,7 +362,7 @@ export class TableGroupByComponent {
         console.log('!! response from read', result);
         // makeGridsterPolicy()
 
-        // makeGridsterPolicy()
+          // makeGridsterPolicy()
         // ! softCode this later
         if (result.result.data) {
           let tempFilterObj: any = {};
@@ -376,6 +378,13 @@ export class TableGroupByComponent {
           });
 
           const listTable = result.result.data.listTable;
+          listTable.forEach((fV: any, index: number) => {
+            Object.values(this.childs).forEach((col) => {
+              const valueReturn = parseTypeSelectionAndM2MField(col, fV, true);
+              fV[col.key as string] = valueReturn;
+              });
+              console.log('$groupBy value ',listTable,fV,);
+          })
           if (!!listTable && Array.isArray(listTable)) {
             group.opened = true;
             if (!group.childs) group.childs = {};
@@ -424,7 +433,7 @@ export class TableGroupByComponent {
                           this.childs[ch]['1240'].isVisible))
                     ) {
                       group.childs.data.forEach((d: any) => {
-                        this.parseTableData(this.childs[ch], d);
+                        // this.parseTableData(this.childs[ch], d);
                       });
                       const id = `${this.childs[ch].fieldviews_id}${this.childs[ch]._id}${group.childs.parentValue}groupby`;
                       // console.log(
@@ -467,11 +476,13 @@ export class TableGroupByComponent {
             group.noData = true;
           }
           // if (this.activatePage == 1)
-          group.loading = false;
           // this.findGroupForLoding(this.dataSource, group, false);
+          
+        
+            group.loading = false;
           console.log(
             'Table groupby in getViewData updated group ',
-            structuredClone(group),
+            structuredClone(group),this.childs,
             ' display column ',
             this.displayColumns,
           );
@@ -835,6 +846,14 @@ export class TableGroupByComponent {
             tableData[element.key as string] =
               valOpValue != undefined ? valOpValue : table ? '--' : null;
             break;
+            case REV_TYPE_ENUM['BOOLEAN']:
+              const keyValueBOOLEAN = tableData[element.key as string];
+              const valOpValueBOOLEAN = element.valueOptions?.find(
+                (vop) => vop.key === keyValueBOOLEAN,
+              )?.label;
+              tableData[element.key as string] =
+                valOpValueBOOLEAN != undefined ? valOpValueBOOLEAN : table ? '--' : null;
+              break;
           case REV_TYPE_ENUM['MANY2ONE']: //Implement for many2many and one2many but for many2many it is getting multi fields because relation is with key
             if (
               tableData[element.key as string] != undefined &&

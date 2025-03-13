@@ -141,6 +141,7 @@ export class ToggleComponent
   }
 
   ngOnChanges(changes: SimpleChanges) {
+    // console.log("CHANGE HAS TRIGGERED");
     if (changes['tableInput'] != undefined) {
       this.element.fValue = changes['tableInput'].currentValue;
     } else {
@@ -148,7 +149,7 @@ export class ToggleComponent
     }
   }
   stopPropogation(event: any) {
-    // console.log('Clicked the toggle', event, this.element.key);
+    console.log('Clicked the toggle', event, this.element.key);
 
     //!HARDCODE FOR NOW
     if (this.element.key == 'developerToggle') {
@@ -184,6 +185,8 @@ export class ToggleComponent
   }
 
   writeValue(input: any) {
+    // console.log("CHANGE HAS TRIGGERED");
+    
     if (this.tableInput != undefined) {
       this.element.fValue = structuredClone(this.tableInput);
     } else {

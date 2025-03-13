@@ -84,6 +84,12 @@ export class RoleTableComponent implements OnInit {
       );
 
       if (updatedItem) {
+
+        if(updatedItem.accessControl == true){
+          const matchingModel = this.arrayOfModel.find((model)=> model._id == updatedItem._id)
+
+        }
+
         // Update 'view' if resourceId is in access.view
         if (updatedItem['access.view']?.includes(resourceId)) {
           dataSourceItem.view = true;
@@ -286,9 +292,9 @@ export class RoleTableComponent implements OnInit {
     if (!this.magicModeEnabled) {
       let matchedObject = this.findObjectById(this.arrayOfModel, element.id);
       matchedObject = this.extractIdsFromObject(matchedObject);
-      this.parsedArrayOfModel = this.transformObjectValuesToArray(
-        this.arrayOfModel,
-      );
+      // this.parsedArrayOfModel = this.transformObjectValuesToArray(
+      //   this.arrayOfModel,
+      // );
       let parsedAction = action.replace('access.', '');
       // console.log(
       //   'Element parsed action: ',
@@ -369,28 +375,35 @@ export class RoleTableComponent implements OnInit {
           );
         }
       }
+      
+      //to set view to true if any other type of access is enabled
+      if(action != 'access.view' && (element.crt == true || element.updt == true || element.dlt == true )  ){
+        element['view'] = true;
+        console.log('access.viewsss FIRS', element,action )
 
+        this.onChecked(element,'access.view')
+      }
+      
+      
       //to set all false if view is turned off
       if(action == 'access.view' && element[parsedAction]==false){
+        console.log('access.viewsss', element,action )
         element['updt'] = false;
         element['dlt'] = false;
         element['crt'] = false;
-
+        
         this.onChecked(element,'access.updt');
         this.onChecked(element,'access.dlt');
         this.onChecked(element,'access.crt');
-
+        
       }
+      
+      
 
-      //to set view to true if any other type of access is enabled
-      if(action != 'access.view' && element[parsedAction]==true){
-        element['view'] = true;
-        this.onChecked(element,'access.view')
-      }
-
-      if(action == 'access.view' && element[parsedAction]==true){
-        //to turn on view of modal dependent modal field
-        let navbarFields = this.commonService.getNavbarFieldsData()
+      let navbarFields = this.commonService.getNavbarFieldsData()
+      //if type true collection, give same acces to its types collection
+      if(1){
+        
         let currentCollection = navbarFields.find(field => field._id == element.id);
         let typeCollectionKey:any;
         if(currentCollection?.dbConfig?.collectionType == true){
@@ -401,85 +414,157 @@ export class RoleTableComponent implements OnInit {
           else{
             typeCollectionKey = typeCollectionKey + 'types';
           }
-        }
-  
-        let typeRoleData; //object to update type collection role if not present in role table
-  
-        let matchedTypeCollection = navbarFields.find(field=> field.key == typeCollectionKey)
-        let matchedTypeElement = this.dataSource.find(field => field.id == matchedTypeCollection?._id)
-  
-        if(matchedTypeCollection){
-          if(matchedTypeElement){
-            // matchedTypeObject.accessControl = true;
-            matchedTypeElement['view'] = true
-            this.onChecked(matchedTypeElement,'access.view')          
-          }
-          else{
-            typeRoleData = 
-            {
-              '_id':matchedTypeCollection?._id,
-              'name': matchedTypeCollection.name,
-              'accessControl': true,
-              // 'access.crt': matchedTypeCollection.access.crt,
-              // 'access.dlt': matchedTypeCollection.access.dlt,
-              // 'access.updt': matchedTypeCollection.access.updt,
-              'access.view': [...matchedTypeCollection.access.view,this.resourceId],
+        
+          let typeRoleData:any; //object to update type collection role if not present in role table
+    
+          let matchedTypeCollection :any = navbarFields.find(field=> field.key == typeCollectionKey)
+          let matchedTypeElement = this.dataSource.find(field => field.id == matchedTypeCollection?._id) 
+    
+          if(1){
+            if(matchedTypeElement){ //if already present in role table, update with same element
+              console.log('give same access',matchedTypeElement,element)
+
+              matchedTypeElement.view = element.view;
+              matchedTypeElement.updt = element.updt;
+              matchedTypeElement.crt = element.crt;
+              matchedTypeElement.dlt = element.dlt;
+
+              this.onChecked(matchedTypeElement,'access.view')          
+              this.onChecked(matchedTypeElement,'access.crt')          
+              this.onChecked(matchedTypeElement,'access.dlt')          
+              this.onChecked(matchedTypeElement,'access.updt')       
+              console.log('give same access',matchedTypeElement,element)
+
             }
-            this.updatedArray.push(typeRoleData)
-          }
-          console.log('UpdatedData', typeRoleData,matchedTypeElement )
-        }
+            else if(matchedTypeCollection){ //if not present, make data to update
+              // typeRoleData = 
+              // {
+              //   '_id':matchedTypeCollection?._id,
+              //   'name': matchedTypeCollection.name,
+              //   'accessControl': true,
+              // }
+              // // updating with same data as element
+              // const accessTypes = ['view', 'crt', 'updt', 'dlt'];
 
-        //hardcoding access view true for Functional Dependent Field (dashboard)
-        if(element.key == 'dashboards' && action == 'access.view' && element[parsedAction] == true){
-          let widgetDataItem = this.dataSource.find(data => data.key == 'widgets' )
-          let hardcodedData:any;
+              // accessTypes.forEach(type => {
+              //   const currentAccessArray = matchedTypeCollection.access[type] || [];
+              //   console.log('accessas',type,currentAccessArray,matchedTypeCollection,matchedTypeCollection.access[type])
 
-          if(widgetDataItem){
-            widgetDataItem['view'] = true;
-            this.onChecked(widgetDataItem,'access.view')
-          }
-          else{
-            let widgetField = navbarFields.find(field=>field.key == 'widgets')
-            if(widgetField){
-              hardcodedData={
-               'name':widgetField?.name,
-               '_id':widgetField?._id,
-               'accessControl':true,
-               'access.view':[...widgetField.access.view,this.resourceId]
-              }
+              //   if(element[type] == true){
+              //     if (!currentAccessArray.includes(this.resourceId)) 
+              //       typeRoleData[`access.${type}`] = [...currentAccessArray, this.resourceId];
+              //     else
+              //       typeRoleData[`access.${type}`] = [...currentAccessArray]
+              //   }
+              //   else{
+              //     if (currentAccessArray.includes(this.resourceId)) 
+              //       typeRoleData[`access.${type}`] = currentAccessArray.filter((access:any) => access != this.resourceId);
+              //     else
+              //       typeRoleData[`access.${type}`] = [...currentAccessArray]
+              //   }
+              // });
+
+              // // Check if typeRoleData._id exists in updatedArray
+              // const existingIndex = this.updatedArray.findIndex((item:any) => item._id == typeRoleData._id);
+
+              // if (existingIndex !== -1) {
+              //   // If it exists, update the item at that index
+              //   this.updatedArray[existingIndex] = { ...this.updatedArray[existingIndex], ...typeRoleData };
+              // } else {
+              //   // If it doesn't exist, push the new item
+              //   this.updatedArray.push(typeRoleData);
+              // }
+
+              this.updateSameAccessAsElement(element,matchedTypeCollection)
             }
-            this.updatedArray.push(hardcodedData)
+            console.log('UpdatedData', typeRoleData,matchedTypeElement,matchedTypeCollection )
           }
-          // if(this.dataSource.some(data=> data.key == 'widgets')){
-          //   this.dataSource.find
-          // }
-          // else{
-
-          // }
         }
-
-        // let navbarFieldsMap = this.commonService.getNavbarFields()
-        // let dashboardId = navbarFieldsMap['dashboards']
-
-        // if(this.dataSource.some(data=> data.id == dashboardId)){
-        //  if(action == 'access.view' && element[parsedAction] == true) {
-
-        //  }
-        // }
-
-        // if(dashboardId){
-        //   // let dashboardField = navbarFields.find(field=> field._id == dashboardId)
-        // }
-        // if(navbar){
-
-        // }
-
       }
 
-      console.log('Checked', this.updatedArray,objectAlreadyExist);
+      //hardcoding access view true for Functional Dependent Field (dashboard)
+      if(element.key == 'dashboards' ){ //&& action == 'access.view' && element[parsedAction] == true
+        let widgetDataItem = this.dataSource.find(data => data.key == 'widgets' )
+        let hardcodedData:any;
+
+        if(widgetDataItem){
+          widgetDataItem['view'] = element.view;
+          widgetDataItem['crt'] = element.crt;
+          widgetDataItem['dlt'] = element.dlt;
+          widgetDataItem['updt'] = element.updt;
+
+          this.onChecked(widgetDataItem,'access.view')
+          this.onChecked(widgetDataItem,'access.crt')
+          this.onChecked(widgetDataItem,'access.dlt')
+          this.onChecked(widgetDataItem,'access.updt')
+        }
+        else{
+          let widgetField = navbarFields.find(field=>field.key == 'widgets')
+          if(widgetField){
+            // hardcodedData={
+            //  'name':widgetField?.name,
+            //  '_id':widgetField?._id,
+            //  'accessControl':true,
+            //  'access.view':[...widgetField.access.view,this.resourceId]
+            // }
+
+            this.updateSameAccessAsElement(element, widgetField)
+          }
+
+          let widgetTypeField = navbarFields.find(field=>field.key == 'widgettypes')
+          if(widgetTypeField){
+            this.updateSameAccessAsElement(element, widgetTypeField)
+          }
+        }
+      }
+      console.log('Checked', this.updatedArray,element);
     }
   }
+
+
+  //function to push data in updatedArray to provide same access as the item which is clicked
+  updateSameAccessAsElement(element:any,matchedTypeCollection:any){
+    let roleData:any = 
+    {
+      '_id':matchedTypeCollection?._id,
+      'name': matchedTypeCollection.name,
+      'accessControl': true,
+    }
+    // updating with same data as element
+    const accessTypes = ['view', 'crt', 'updt', 'dlt'];
+
+    accessTypes.forEach(type => {
+      const currentAccessArray = matchedTypeCollection.access[type] || [];
+      // console.log('accessas',type,currentAccessArray,matchedTypeCollection,matchedTypeCollection.access[type])
+
+      if(element[type] == true){
+        if (!currentAccessArray.includes(this.resourceId)) 
+          roleData[`access.${type}`] = [...currentAccessArray, this.resourceId];
+        else
+          roleData[`access.${type}`] = [...currentAccessArray]
+      }
+      else{
+        if (currentAccessArray.includes(this.resourceId)) 
+          roleData[`access.${type}`] = currentAccessArray.filter((access:any) => access != this.resourceId);
+        else
+          roleData[`access.${type}`] = [...currentAccessArray]
+      }
+    });
+
+    // Check if roleData._id exists in updatedArray
+    const existingIndex = this.updatedArray.findIndex((item:any) => item._id == roleData._id);
+
+    if (existingIndex !== -1) {
+      // If it exists, update the item at that index
+      this.updatedArray[existingIndex] = { ...this.updatedArray[existingIndex], ...roleData };
+    } else {
+      // If it doesn't exist, push the new item
+      this.updatedArray.push(roleData);
+    }
+
+  }
+
+
 
   toggleHardcodedCollection(){}
 

@@ -286,8 +286,6 @@ export class FormBuilderComponent implements OnInit, OnChanges {
     this.socketDataSubscription = this.socketService
       .getEmitDataListener()
       .subscribe((socketData: any) => {
-        // console.log("RECEIVED TO SOCKET NOW",socketData);
-        
         const socketDataKeys = Object.keys(socketData);
         this.oldValue.forEach((value: any) => {
           const key = Object.keys(value)[0];
@@ -297,6 +295,7 @@ export class FormBuilderComponent implements OnInit, OnChanges {
         });
         const newValue: any[] = [];
         let isValueUpdated = false;
+        let policyArray = Object.values(this.gridsterPolicy);
         this.fieldsFormArray.controls.forEach((value: any, index: number) => {
           const key = Object.keys(value.controls)[0];
           if (socketDataKeys.includes(key)) {
@@ -308,7 +307,15 @@ export class FormBuilderComponent implements OnInit, OnChanges {
               dataOnkey.value != undefined &&
               dataOnkey.time != undefined
             ) {
-              value.controls[key].setValue(parseInfluxData(dataOnkey));
+              let policy:any = policyArray.find((obj:any) => obj.key === key)
+              // console.log("THIS IS THE VALUE NOW",structuredClone(policy));
+              
+              if(policy['1240'] && policy['1240'].valRepresentation != 60){
+                value.controls[key].setValue(parseInfluxData(dataOnkey));
+              }else{
+                value.controls[key].setValue(dataOnkey);
+              }
+              
             } else if (
               dataOnkey &&
               dataOnkey.value != undefined &&
@@ -322,7 +329,15 @@ export class FormBuilderComponent implements OnInit, OnChanges {
             ) {
               value.controls[key].setValue(dataOnkey.time);
             } else {
-              value.controls[key].setValue(dataOnkey);
+              let policy:any = policyArray.find((obj:any) => obj.key === key)
+              // console.log("THIS IS THE VALUE NOW",structuredClone(policy));
+              
+              if(policy['1240'] && policy['1240'].valRepresentation != 58){
+                value.controls[key].setValue(dataOnkey);
+              }else{
+                value.controls[key].setValue(policy.fValue);
+              }
+
             }
             // value[key].setValue(socketData[key]);
             // if (value.controls[key] != undefined) {

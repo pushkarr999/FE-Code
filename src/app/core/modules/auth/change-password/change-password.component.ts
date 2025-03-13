@@ -147,7 +147,7 @@ export class ChangePasswordComponent implements OnInit {
   validatePassword(inputStr: string): boolean {
     return (
       inputStr.length >= 6 &&
-      inputStr.length <= 12 &&
+      inputStr.length <= 24 &&
       /[A-Z]/.test(inputStr) &&
       /[a-z]/.test(inputStr) &&
       /[0-9]/.test(inputStr) &&

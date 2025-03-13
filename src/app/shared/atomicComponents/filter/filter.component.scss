@@ -594,7 +594,16 @@
   display: flex;
   justify-content: center;
   align-items: center;
-  height:224px;
+  height: 100%;
+  background-color: white;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2);
+}
+
+::ng-deep .loaderContainerNew {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 224px;
   background-color: white;
   box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2);
 }
