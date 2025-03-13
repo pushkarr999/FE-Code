@@ -3125,17 +3125,22 @@ export function fixLayoutWithScreenSize(
 
     // Check visibility of the current element
     if (element['1240'] && !element['1240'].isVisible && !isMagicEnabled) {
+      console.log("FORMMM 0 LAYOUTT hidden element found");
+      
       return totalRows; // Skip hidden elements
     }
 
     // Fetch rowConfig based on valRepresentation
     const rowConfig =
       rowsBasedOnValRepresentation[
-      element[screenSize]?.valRepresentation || element.valRepresentation
+      element['1240']?.valRepresentation
       ];
-    if (element.key == 'datatabletesting') {
-      console.log('TABLE CARD LAYOUT ', element);
+    if (element['1240'].valRepresentation == 60) {
+      console.log('FORMMM 0 LAYOUTT valrepis60 ', element,rowConfig);
     }
+
+    console.log("THIS IS THE ROWWCONFIG OF FIELDS",rowConfig,element);
+    
     // If `useChilds` is true, calculate rows based on children
     if (rowConfig?.useChilds && element.childs) {
       let childRows = 0;
@@ -3155,8 +3160,8 @@ export function fixLayoutWithScreenSize(
         currentY += childRowCount;
         childRows += childRowCount;
       }
-
       totalRows = childRows; // Set parent's totalRows to the sum of its children's rows
+      console.log('processelements childs ',childRows ,element.name,totalRows)
     } else if (rowConfig?.useViewMapLimit && commonService) {
       console.log('TABLE CARD LAYOUT ', element);
       const otherViewMaps = commonService.getOtherViewMaps();
@@ -3176,7 +3181,7 @@ export function fixLayoutWithScreenSize(
     } else {
       // Adjust rows based on valRepresentation or valueOptions if `useChilds` is false
       let newRowValue = element[screenSize]?.layout.rows;
-
+      console.log('FORMMM 0 LAYOUTT newValueRow ', newRowValue,rowConfig);
       if (rowConfig && !isNotPresent(newRowValue)) {
         if (
           rowConfig.useValOptions &&
@@ -3244,6 +3249,8 @@ export function fixLayoutWithScreenSize(
     return valueA - valueB;
   });
 
+  console.log("FORMMM 0 LAYOUTT CHILDROWS objectkeys", objectKeys0, objectKeys1);
+  
   // Process each element in the layout for the given screen size
   for (const elementKey of objectKeys1) {
     const element = layoutData[elementKey][screenSize]; // Access the layout for the specific screen size
@@ -3254,12 +3261,14 @@ export function fixLayoutWithScreenSize(
         layoutData[elementKey],
         screenSize,
       );
-      const childRows = processElement(layoutData[elementKey]); // Process each parent element
+      let childRows = processElement(layoutData[elementKey]); // Process each parent element
+      // childRows = 10
+      console.log('processelements',childRows)
       // const childKeys = Object.keys(element.childs);
       // const childKeyLength = childKeys?.length || 1;
       let extraRowForMagicMode = isMagicEnabled ? 2 : 0;
-      const totalRows = Math.ceil(childRows * 2 + 1.5) + extraRowForMagicMode;
-
+      let totalRows = Math.ceil(childRows * 2 + 1.5) + extraRowForMagicMode;
+      // totalRows = Object.keys(layoutData).length * 2 + 4
       // Update parent's rows based on children or valRepresentation
       if (element.layout.rows != totalRows) {
         changedElements.push(element);
@@ -3267,10 +3276,10 @@ export function fixLayoutWithScreenSize(
         element.layout.rows = totalRows;
       }
 
-      element.layout.y = currentY[element.layout.x];
+      element.layout.y = currentY[1];
 
-      maxHeight[element.layout.x] = maxHeight[element.layout.x] + totalRows;
-      currentY[element.layout.x] = currentY[element.layout.x] + totalRows;
+      maxHeight[1] = maxHeight[1] + totalRows;
+      currentY[1] = currentY[1] + totalRows;
     } else if (element.layout.cols == 2) {
       let childRows = element.layout.rows;
       let extraRowForMagicMode = isMagicEnabled ? 2 : 0;
@@ -3293,19 +3302,25 @@ export function fixLayoutWithScreenSize(
       rowsBasedOnValRepresentation[
       element[screenSize]?.valRepresentation || element.valRepresentation
       ];
+    
+      console.log("THIS IS MY ROWCONFIG",rowConfig,element);
+      
     if (element && element.layout && !rowConfig.ignoreElement) {
       layoutData[elementKey].childs = sortChildsBasedOnY(
         layoutData[elementKey],
         screenSize,
       );
 
-      const childRows = processElement(layoutData[elementKey]); // Process each parent element
-
+      let childRows = processElement(layoutData[elementKey]); // Process each parent element
+      
+      console.log("FORMMM 0 LAYOUTT CHILDROWS",childRows,layoutData);
+      
       // const childKeys = Object.keys(element.childs);
       // const childKeyLength = childKeys?.length || 1;
       let extraRowForMagicMode = isMagicEnabled ? 2 : 0;
 
       let totalRows = Math.ceil(childRows * 2 + 1.5) + extraRowForMagicMode;
+      // totalRows = Object.keys(layoutData).length * 2 + 4
       if (rowConfig.useViewMapLimit && commonService) {
         console.log('TABLE CARD LAYOUT ', element);
         totalRows = element.layout.rows;
@@ -3317,11 +3332,14 @@ export function fixLayoutWithScreenSize(
         element.layout.rows = totalRows;
       }
 
-      element.layout.y = currentY[element.layout.x];
+      element.layout.y = currentY[0];
 
-      maxHeight[element.layout.x] = maxHeight[element.layout.x] + totalRows;
+      maxHeight[0] = maxHeight[0] + totalRows;
 
-      currentY[element.layout.x] = currentY[element.layout.x] + totalRows;
+      currentY[0] = currentY[0] + totalRows;
+
+      console.log("FORMMM 0 LAYOUTT CHILDROWS currentY",structuredClone(currentY));
+      
     } else if (rowConfig?.ignoreElement) {
       //if ignoreElement then directly use original layouts
       let childRows = element.layout.rows;
@@ -3342,8 +3360,16 @@ export function fixLayoutWithScreenSize(
     }
   }
 
+console.log('resultoffix',structuredClone(layoutData),structuredClone(changedElements),structuredClone(maxHeight))
   return { updatedLayout: layoutData, changedElements, maxHeight };
 }
+
+
+
+
+
+
+
 
 export function findObjectWithValRepresentation(
   inputObject: any, // The input object

@@ -190,6 +190,7 @@ export const REV_VAL_REPRESENTATION = {
   FONT_AWESOME_ICON_MENU: 53,
   IMAGE_CAROUSEL: 54,
   DIGITAL_TWIN: 55,
+  OBJECT_TO_TEXT:60
 };
 
 export const VALUE_TYPE_ENUM: EnumInterface = {
@@ -1787,6 +1788,7 @@ export const rowsBasedOnValRepresentation: any = {
   48: { useValOptions: false, rows: 2 },
   49: { useValOptions: false, rows: 2 },
   50: { useValOptions: false, rows: 20, useChilds: false, ignoreElement: true },
+  58: { useValOptions: false, rows: 1 },
   60: { useValOptions: false, rows: 1 },
 };
 

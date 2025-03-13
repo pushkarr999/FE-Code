@@ -2419,6 +2419,7 @@ export class DetailViewComponent implements OnInit, OnDestroy {
             }
           }
           //
+  
           if (isGeneric) {
             this.genericFields = result.result.fields;
             this.genericFieldViews = result.result.fieldView;
@@ -2985,6 +2986,8 @@ export class DetailViewComponent implements OnInit, OnDestroy {
         this.commonService,
       );
       const maxHeight = Math.max(output.maxHeight[0], output.maxHeight[1]);
+      console.log("FORMM 0 LAYOUT MAX HEIGHT",maxHeight);
+      
       containerObject['1240'].layout.rows = Math.ceil(maxHeight * 1.5) + 5;
     });
 

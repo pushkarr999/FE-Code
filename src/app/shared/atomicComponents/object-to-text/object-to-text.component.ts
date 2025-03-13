@@ -15,4 +15,11 @@ export class ObjectToTextComponent {
   visibility: any;
   tooltipText: any;
   headerTooltipText: any;
+
+
+  constructor() {}
+
+  ngOnInit(): void {
+
+  }
 }

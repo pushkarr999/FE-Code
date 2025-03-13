@@ -209,6 +209,8 @@ export class ContainerComponent {
   }
 
   ngOnInit() {
+
+    console.log('awdawd',this.element)
     //calculates number of forms for loader stopping
     if (this.element.childs == undefined) {
       this.element.childs = {};
