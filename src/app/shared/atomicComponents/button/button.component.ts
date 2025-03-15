@@ -172,7 +172,7 @@ export class ButtonComponent {
         if (!isNotPresent(item.cta)) {
           this.commonService.callCta(item);
         }
-        // if (!this.insideForm) this.submitEmitter.emit();
+        if (!this.insideForm) this.submitEmitter.emit();
       }
 
       if (item.affectee) {

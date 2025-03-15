@@ -704,7 +704,7 @@ export class AddRecourceModalComponent {
   }
 
   addBtnClicked(addBtn: any) {
-    console.log('addBtnClicked', addBtn);
+    console.log('addBtnClicked', addBtn,this.data);
     if (this.singleSelectedElement?.installStatus == 0) {
       this.importResourceType(
         this.singleSelectedElement.uniqueCode,

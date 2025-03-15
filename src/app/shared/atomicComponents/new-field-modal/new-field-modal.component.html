@@ -65,6 +65,19 @@
         [element]="aooHeader"
       ></app-magic-dropdown>
       </div>
+      <div class="inputItem" *ngIf="buttonId == '5'&& componentType=='components' ">
+        <app-magic-dropdown
+        [isInsideModal]="true"
+        (selectEmitter)="onOptionSelected($event, 'tableHeader')"
+        [element]="tableFetchSource"
+      ></app-magic-dropdown>
+      </div>
+      <div class="inputItem" *ngIf="buttonId == '5'&& componentType=='components' ">
+        <app-magic-checkbox
+        [isInsideModal]="true"
+        [element]="tablePartialEdit"
+      ></app-magic-checkbox>
+      </div>
       <div
         class="inputItem"
         *ngIf="buttonId == '0' && componentType == 'components'"

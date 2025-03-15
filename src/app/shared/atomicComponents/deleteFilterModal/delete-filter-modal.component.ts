@@ -57,7 +57,7 @@ export class DeleteFilterModalComponent {
     this.activatedRouteSubscription.unsubscribe();
   }
   deleteClicked() {
-    console.log('Delete clicked...');
+    console.log('Delete clicked...',this.data);
 
     let obj = {
       action: 'delete',

@@ -183,23 +183,23 @@ export class NewFieldModalComponent implements OnInit, AfterViewInit {
         key: 8,
         label: 'Save',
       }, {
-        key: 1,
-        label: 'Refresh',
+        key: 11,
+        label: 'Fetch',
       },  {
         key: 9,
-        label: 'Assign',
-      },
-      {
-        key: 4,
         label: 'Add',
       },
-      {
-        key: 5,
-        label: 'Remove',
-      },
+      // {
+      //   key: 4,
+      //   label: 'Add',
+      // },
+      // {
+      //   key: 5,
+      //   label: 'Remove',
+      // },
       {
         key: 10,
-        label: 'Unassign',
+        label: 'Remove',
       },
     ],
     isMultiSelect: true,
@@ -220,6 +220,29 @@ export class NewFieldModalComponent implements OnInit, AfterViewInit {
     ],
     fValue: undefined,
     placeHolder: 'Choose fetch source',
+  };
+  tableFetchSource: FieldInterface = {
+    name: 'Source For Fetch',
+    edit: { isEditable: true },
+    valueOptions: [
+      {
+        key: 0,
+        label: 'Software',
+      },
+      {
+        key: 1,
+        label: 'Hardware',
+      },
+    ],
+    fValue: undefined,
+    placeHolder: 'Choose fetch source',
+  };
+  tablePartialEdit: FieldInterface = {
+    name: 'Partial Edit',
+    edit: { isEditable: true },
+    fValue: false,
+    visibility: 2,
+    placeHolder: '',
   };
   formPartialEdit: FieldInterface = {
     name: 'Partial Edit',
@@ -455,7 +478,18 @@ export class NewFieldModalComponent implements OnInit, AfterViewInit {
       if(this.buttonId=='5'&&this.componentType=='components'){
         this.data.item.data[0]['headerContents'] = this.aooHeader.fValue ;
         this.data.item.data[0]['headerContents'].push(0,2)
-        console.log("Dropping aoo field",this.aooHeader.fValue)
+        this.data.item.data[0]['partialEdit'] = this.tablePartialEdit.fValue;
+        if (this.tableFetchSource.fValue == undefined) {
+          this.snackBar.openFromComponent(
+            ToasterComponent,
+            showAPIStatus([], 'Please select fetch source', 'mail'),
+          );
+          return;
+        } else {
+          this.data.item.data[0]['readSource'] =
+            this.tableFetchSource.fValue;
+        }
+        console.log("Dropping aoo field",this.data)
       }
       if((this.buttonId=='6'&&(this.o2mHeader.fValue!=null)||(this.buttonId=='8'&&(this.m2mHeader.fValue!=null))))
       if(this.buttonId=='6' && this.componentType=='o2mm2m'){

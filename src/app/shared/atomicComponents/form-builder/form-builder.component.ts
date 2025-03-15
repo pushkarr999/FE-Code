@@ -2624,6 +2624,7 @@ export class FormBuilderComponent implements OnInit, OnChanges {
     let cta = element.cta;
     let gridKey = cta?.click?.detail?.gridKey;
     let layout = cta?.click?.detail?.layout;
+    console.log("Comparing the gridkeys ",gridKey, this.gridKey,element)
 
     if (gridKey == this.gridKey) {
       let data = cta?.click?.detail?.data;

@@ -126,6 +126,8 @@ export class ContainerComponent {
   createdField: any;
   tabId!: string;
   headerContents:any
+  partialEdit: any;
+  readSource: any;
   constructor(
     private commonService: CommonService,
     private backendService: BackendService,
@@ -1449,7 +1451,7 @@ export class ContainerComponent {
         (inputId == '5' && dropId! == 'compenents') ||
         (inputId == '16' && dropId! == 'compenents')
           ? '323px'
-          : (inputId=='8' && dropId!=='components')?'400px':'350px', //greater height for valuetype and form header(form header configs not implemented yet)
+          : (inputId=='8' && dropId!=='components')?'400px':(inputId == '5' && dropId == 'components')?'435px':'350px', //greater height for valuetype and form header(form header configs not implemented yet)
       width: '320px',
       data: {
         id:
@@ -1468,6 +1470,12 @@ export class ContainerComponent {
       console.log('afterclose of newfieldmodal', result);
       if(result && result.item &&result.item.data[0] && result.item.data[0]['headerContents']&&result.item.data[0]['headerContents'].length>0){
         this.headerContents = result.item.data[0]['headerContents']
+      }
+      if(result && result.item &&result.item.data[0] && result.item.data[0]['partialEdit']&&result.item.data[0]['partialEdit']!=undefined){
+        this.partialEdit = result.item.data[0]['partialEdit']
+      }
+      if(result && result.item &&result.item.data[0] && result.item.data[0]['readSource']!=undefined){
+        this.readSource = result.item.data[0]['readSource']
       }
       if (result != null || result != undefined) {
         this.dialogFieldDropped = false;
@@ -1754,7 +1762,7 @@ export class ContainerComponent {
                 isVisible: true,
               },
             };
-            viewObject1={...viewObject1,headerContents: this.headerContents}
+            viewObject1={...viewObject1,headerContents: this.headerContents, partialEdit: this.partialEdit, readSource:this.readSource}
 
             fieldViewData.push({
               fields_id: data.data._id,
@@ -1775,7 +1783,7 @@ export class ContainerComponent {
                 isVisible: true,
               },
             };
-            viewObject2={...viewObject2,headerContents: this.headerContents}
+            viewObject2={...viewObject2,headerContents: this.headerContents,partialEdit: this.partialEdit, readSource:this.readSource}
 
             fieldViewData.push({
               fields_id: data.data._id,
