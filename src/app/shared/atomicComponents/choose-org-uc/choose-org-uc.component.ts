@@ -127,7 +127,7 @@ export class ChooseOrgUcComponent implements OnInit, OnChanges {
     this.filteredOrgList = this.orgList || [];
   }
   chooseOrg(org: any) {
-    this.orgSelected.emit(org);
+
     const token = this.isChangeOrgModal
       ? this.getTokenForModal()
       : this.commonService.getLoginToken();
@@ -170,8 +170,11 @@ export class ChooseOrgUcComponent implements OnInit, OnChanges {
       orgs_id: orgs_id,
       // departments_id: departments_id,
     };
+    this.isLoading=true;
     this.backendService.getToken(tokenData).subscribe(
       (getTokenResult: any) => {
+    this.orgSelected.emit();
+
         this.commonService.setOrgList([]);
         const accessToken = getTokenResult.headers.get('access-token');
         const refreshToken = getTokenResult.headers.get('refresh-token');

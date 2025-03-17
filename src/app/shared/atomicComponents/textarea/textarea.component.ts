@@ -147,6 +147,13 @@ export class TextareaComponent implements ControlValueAccessor {
           // toBeUpdated: this.selectedElement['1240.theme'],
         },
       });
+      this.dialogRef.afterClosed().subscribe((result) => {
+        console.log("CLOSING CODE EDITOR",result)
+        if(result!=undefined){
+          // this.valueChanged(this.element.fValue)
+          // this.commonService.setUpdateModalData()
+          }
+      })
     } else if (!this.magicModeEnabled || this.inMagicModal) {
       this.dialogRef = this.dialog.open(PopupComponent, {
         height: '75vh', //'44.18rem', // 55rem
@@ -189,6 +196,12 @@ export class TextareaComponent implements ControlValueAccessor {
           // toBeUpdated: this.selectedElement['1240.theme'],
         },
       });
+      this.dialogRef.afterClosed().subscribe((result) => {
+        console.log("CLOSING CODE EDITOR",result)
+        if(result!=undefined){
+          // this.valueChanged(this.element.fValue)
+          }
+      })
     }
   }
   openJsonEditor() {
@@ -232,6 +245,12 @@ export class TextareaComponent implements ControlValueAccessor {
         // toBeUpdated: this.selectedElement['1240.theme'],
       },
     });
+    this.dialogRef.afterClosed().subscribe((result) => {
+      console.log("CLOSING CODE EDITOR",result)
+      if(result!=undefined){
+      // this.valueChanged(this.element.fValue)
+      }
+    })
   }
   openValOptions(valOptions: any) {
     let action = 'edit';

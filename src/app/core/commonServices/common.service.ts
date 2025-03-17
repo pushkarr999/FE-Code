@@ -212,6 +212,7 @@ export class CommonService {
   url!: any;
   currentView!: any;
   socketConnected: any;
+    modalUpdateData: any;
 
   setmagicNavbarData(data: any, collection: string) {
     const subscriptionData = {
@@ -222,6 +223,12 @@ export class CommonService {
   }
   getMagicNavbarDataSubscription() {
     return this.magicNavbarDataSubscription.asObservable();
+  }
+  setUpdateModalData(data:any){
+    this.modalUpdateData=data
+  }
+  getModalUpdateData() {
+    return this.modalUpdateData;
   }
   setNavbarFields(fields: any) {
     this.modalFields = fields;

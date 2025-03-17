@@ -23,6 +23,7 @@ export class RoleTableComponent implements OnInit {
   isTableLoading: boolean = false;
   isElementSelectedInMagicMode: boolean = false;
   selectedSubscription!: Subscription;
+  typeFieldKeys!: string[];
   constructor(
     private commonService: CommonService,
     private backendService: BackendService,
@@ -87,7 +88,7 @@ export class RoleTableComponent implements OnInit {
 
         if(updatedItem.accessControl == true){
           const matchingModel = this.arrayOfModel.find((model)=> model._id == updatedItem._id)
-
+          matchingModel.accessControl = true
         }
 
         // Update 'view' if resourceId is in access.view
@@ -249,6 +250,7 @@ export class RoleTableComponent implements OnInit {
           _id: 1,
           skip: `listTable skip ${this.skip}`,
           limit: `listTable limit ${this.itemsPerpage}`,
+          // search: `key regex '^((?!types).)*$'`
         },
         paginator: 1,
       },
@@ -256,6 +258,12 @@ export class RoleTableComponent implements OnInit {
 
     if (this.element?.relation?.expr)
       data.fields.listTable.query += ' and ' + this.element.relation?.expr;
+    
+    //to filter all types collection
+    if(this.typeFieldKeys)
+    data.fields.listTable.query += ` and key nin  [${this.typeFieldKeys.map(key =>{return `'${key}'`},)}]`;
+
+
 
     this.backendService.readv4(data).subscribe(
       (result: any) => {
@@ -687,6 +695,22 @@ export class RoleTableComponent implements OnInit {
     });
   }
   ngOnInit() {
+
+    //array of keys of types collection, to be used to filter in read api
+    this.typeFieldKeys = this.commonService.getNavbarFieldsData()
+    .filter(field => field?.dbConfig?.collectionType === true) 
+    .map(field => {
+      let typeCollectionKey = field.key;
+      if (typeCollectionKey?.endsWith('s')) {
+        typeCollectionKey = typeCollectionKey.slice(0, -1) + 'types';
+      } else {
+        typeCollectionKey = typeCollectionKey + 'types';
+      }
+      return typeCollectionKey;
+    });
+    // console.log(this.typeFieldKeys,'navbarFields')
+
+
     // console.log('Initializing role table');
     this.commonService.setGridInitialized(this.element.parentGridKey);
     this.activatedRoute.queryParams.subscribe((params) => {

@@ -61,6 +61,7 @@ import {
   returnAPIStatus,
   unflattenObject,
   parseInfluxData,
+  isPresent,
 } from 'src/app/utilities/helpers';
 import FieldInterface from 'src/app/utilities/interfaces/field.interface';
 import ViewMapInterface from 'src/app/utilities/interfaces/viewMap.interface';
@@ -1461,12 +1462,23 @@ export class FormBuilderComponent implements OnInit, OnChanges {
   formValueChanges() {
     this.fieldsFormArray.valueChanges.subscribe((value) => {
       if (this.element.key !== undefined) {
-        // console.log('FORM RAW VALUIE ', structuredClone(value));
+        // console.log('FORM RAW VALUIE ', structuredClone(value),this.oldValue);
 
         const newValue = mergeArrayOfObjects(structuredClone(value));
         const oldValue = mergeArrayOfObjects(this.oldValue);
         const returnValue = getPartialEditValue(newValue, oldValue);
-        // console.log('FORM RAW VALUIE new', structuredClone(returnValue));
+        console.log('FORM RAW VALUIE new', structuredClone(returnValue),this.oldValue);
+
+        //LOGIC FOR EXCLUDING ALREADY UPDATED DATA FROM MODALS
+        // let updatedModalData=this.commonService.getModalUpdateData()
+        // if(updatedModalData&&updatedModalData!=undefined){
+        //   const updatedKeys=Object.keys(updatedModalData)
+        //   updatedKeys.forEach(key=>{
+        //     if(returnValue[key]===undefined){
+        //       delete returnValue[key]
+        //     }
+        //   })
+        // }
 
         this.updateFValueInElement(newValue);
         if (Object.keys(returnValue).length > 0) {
@@ -2531,6 +2543,7 @@ export class FormBuilderComponent implements OnInit, OnChanges {
     // item = item['1240'];
     switch (item.valueType) {
       case 0:
+        // item.edit.isEditable || item.canEdit
         returnGroup = this.formBuilder.group({
           [item.key]: new FormControl(
             {
@@ -2561,18 +2574,44 @@ export class FormBuilderComponent implements OnInit, OnChanges {
                 value: /^-?\d+\.\d+$/.test(item.fValue)
                   ? item.value.toFixed(1)
                   : item.fValue,
-                disabled: false,
+                disabled: !item.edit.isEditable,
               },
               [this.floatValidator],
             ),
           });
           break;
-        } else {
+        } else if(item && item.fValue && item['1240'] && item['1240'].valRepresentation == 60) {
+          
+          if(item.fValue.hasOwnProperty('value')){            
+            returnGroup = this.formBuilder.group({
+              [item.key]: new FormControl(
+                {
+                  value: item.fValue.value,
+                  disabled: !item.edit.isEditable,
+                },
+                [this.floatValidator],
+              ),
+            });
+          }else{
+            returnGroup = this.formBuilder.group({
+              [item.key]: new FormControl(
+                {
+                  value: item.fValue,
+                  disabled: !item.edit.isEditable,
+                },
+                [this.floatValidator],
+              ),
+            });
+          }
+          break;
+        }
+        else  {
+          
           returnGroup = this.formBuilder.group({
             [item.key]: new FormControl(
               {
                 value: item.fValue,
-                disabled: false,
+                disabled: !item.edit.isEditable,
               },
               [this.floatValidator],
             ),

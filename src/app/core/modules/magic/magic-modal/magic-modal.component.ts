@@ -28,6 +28,7 @@ import {
   newGETFormat,
   returnAPIStatus,
   showAPIStatus,
+  areObjectsEqual,
 } from 'src/app/utilities/helpers';
 import FieldInterface from 'src/app/utilities/interfaces/field.interface';
 import ViewMapInterface from 'src/app/utilities/interfaces/viewMap.interface';
@@ -253,6 +254,16 @@ export class MagicModalComponent {
     });
     return values;
   }
+  areObjectsEqualIgnoringId(obj1: any, obj2: any): boolean {
+    // Remove _id from both objects
+    const cleanObj1 = { ...obj1 };
+    const cleanObj2 = { ...obj2 };
+    delete cleanObj1._id;
+    delete cleanObj2._id;
+  
+    // Convert to string and compare
+    return JSON.stringify(cleanObj1) === JSON.stringify(cleanObj2);
+  }
   onSave() {
     const formValue = this.commonService.getGlobalFormValue();
     const differingValue = getNewValuesForDifferingKeys(
@@ -317,17 +328,22 @@ export class MagicModalComponent {
           valueWithoutMagicModal[newKey] = differingValue[key + ''];
         }
       });
+      let updatedModalData=this.commonService.getModalUpdateData()
+      if(this.areObjectsEqualIgnoringId(updatedModalData,valueWithoutMagicModal)){
+        valueWithoutMagicModal={}
+        this.commonService.setUpdateModalData({})
+        
+      }
       console.log(
         '$global save Value ',
-        valueWithoutMagicModal,
-        differingValue,
-        differValueKeys,
+        structuredClone(valueWithoutMagicModal),
+         structuredClone(updatedModalData)
       );
       // return
       const userCredentials = this.commonService.getUserCredentials();
       const magicModalData = this.commonService.getMagicModalData();
       console.log('$magicModalData ', magicModalData);
-      valueWithoutMagicModal['_id'] = magicModalData['resourceId'];
+      if(valueWithoutMagicModal&&Object.keys(valueWithoutMagicModal).length!=0)      valueWithoutMagicModal['_id'] = magicModalData['resourceId'];
       let updateData = {
         orgs_id: userCredentials.orgId,
         users_id: userCredentials.userId,
@@ -342,7 +358,8 @@ export class MagicModalComponent {
       if (this.viewMapId) updateData.viewMapId.push(this.viewMapId);
 
       console.log('updated data in global save', updateData);
-      this.isBodyLoading = true;
+      if(valueWithoutMagicModal&&Object.keys(valueWithoutMagicModal).length!=0){
+        this.isBodyLoading = true;
       this.backendService.updateAPI(updateData).subscribe(
         (result: any) => {
           let apiResponse = returnAPIStatus(result.data);
@@ -386,6 +403,9 @@ export class MagicModalComponent {
           );
         },
       );
+    }else{
+      this.dialogRef.close();
+    }
     }
   }
 

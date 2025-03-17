@@ -3257,6 +3257,9 @@ export class DetailViewComponent implements OnInit, OnDestroy {
       let updateFields: any = {};
 
       let formValues = this.commonService.getGlobalFormValue();
+
+      console.log("Global Submit has been called", formValues);
+      
       const differingValue = getNewValuesForDifferingKeys(
         formValues.oldValue,
         formValues.newValue,
@@ -3509,7 +3512,7 @@ export class DetailViewComponent implements OnInit, OnDestroy {
       formValue.oldValue,
       formValue.newValue
     );
-    console.log('Global Submit has been called');
+    console.log('Global Submit has been called', formValue);
 
     //make array of keys to match
     let keysArray = Object.keys(differingValue);

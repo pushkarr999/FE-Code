@@ -346,13 +346,13 @@ export const makeGridsterPolicy = (
       isPresent(policy[element]['1240'].valRepresentation) &&
       isPresent(
         fValueTransformBasedOnValRepresentation[
-          policy[element]['1240'].valRepresentation
+        policy[element]['1240'].valRepresentation
         ]
       )
     ) {
       const transformObject =
         fValueTransformBasedOnValRepresentation[
-          policy[element]['1240'].valRepresentation
+        policy[element]['1240'].valRepresentation
         ];
       console.log('$USE UNIT', (policy[element] as any)?.unit);
       if (transformObject.useUnits) {
@@ -2207,19 +2207,18 @@ export function jsonToInfix(json: any) {
       }
 
       // Base case: single condition
-      return `${expression.field} ${expression.operator} ${
-        typeof expression.value === 'string'
+      return `${expression.field} ${expression.operator} ${typeof expression.value === 'string'
           ? [
-              REV_TYPE_ENUM['DATETIME'],
-              REV_TYPE_ENUM['DATE'],
-              REV_TYPE_ENUM['TIME'],
-            ].includes(expression.fType)
+            REV_TYPE_ENUM['DATETIME'],
+            REV_TYPE_ENUM['DATE'],
+            REV_TYPE_ENUM['TIME'],
+          ].includes(expression.fType)
             ? convertToEpoch(expression.value, expression)
             : `'${expression.value}'`
           : Array.isArray(expression.value)
-          ? `[${expression.value.map((v: any) => `'${v}'`).join(', ')}]`
-          : expression.value
-      }`;
+            ? `[${expression.value.map((v: any) => `'${v}'`).join(', ')}]`
+            : expression.value
+        }`;
     } else if (expression.operator) {
       // Recursive case: handle nested expressions
       const subExpressions = expression.expression.map(buildInfix);
@@ -2345,9 +2344,8 @@ export function showAPIStatus(data: any, result: string, api?: string): any {
       } else if (api == 'mail') {
         msg.data.message = `${successCount} out of ${dataLength} emails sent successfully`;
       } else {
-        msg.data.message = `${successCount} out of ${dataLength} ${
-          api + 'd'
-        } successfully`;
+        msg.data.message = `${successCount} out of ${dataLength} ${api + 'd'
+          } successfully`;
       }
     } else {
       msg.data['isSuccess'] = true;
@@ -2975,9 +2973,8 @@ export function parseTypeSelectionAndM2MField(
                 2,
                 '0'
               )} ${ampm}`;
-              return ` ${
-                value[element.key as string].value
-              } \n \n ${ist_time} `;
+              return ` ${value[element.key as string].value
+                } \n \n ${ist_time} `;
             }
             return ` ${value[element.key as string].value}`;
             return value;
@@ -2992,8 +2989,8 @@ export function parseTypeSelectionAndM2MField(
               value[element.key as string].name != undefined //!REVERETED AGAIN TO LABEL because for now backend sends label
               ? value[element.key as string].name
               : table
-              ? '--'
-              : null;
+                ? '--'
+                : null;
           }
 
         case REV_TYPE_ENUM['MANY2MANY']:
@@ -3022,8 +3019,8 @@ export function parseTypeSelectionAndM2MField(
             return valOpValue != undefined
               ? valOpValue.label
               : table
-              ? '--'
-              : null;
+                ? '--'
+                : null;
           } else {
             return value[element.key as string];
           }
@@ -3031,8 +3028,8 @@ export function parseTypeSelectionAndM2MField(
           return value[element.key as string] != undefined
             ? value[element.key as string]
             : table
-            ? '--'
-            : null;
+              ? '--'
+              : null;
       }
     } else if (
       element[1240].valRepresentation === REV_VAL_REPRESENTATION['DROPDOWN']
@@ -3189,7 +3186,7 @@ export function fixLayoutWithScreenSize(
     // Fetch rowConfig based on valRepresentation
     const rowConfig =
       rowsBasedOnValRepresentation[
-        element[screenSize]?.valRepresentation || element.valRepresentation
+      element[screenSize]?.valRepresentation || element.valRepresentation
       ];
 
     // If `useChilds` is true, calculate rows based on children
@@ -3346,7 +3343,7 @@ export function fixLayoutWithScreenSize(
 
     const rowConfig =
       rowsBasedOnValRepresentation[
-        element[screenSize]?.valRepresentation || element.valRepresentation
+      element[screenSize]?.valRepresentation || element.valRepresentation
       ];
     if (element && element.layout && !rowConfig.ignoreElement) {
       layoutData[elementKey].childs = sortChildsBasedOnY(
@@ -3475,8 +3472,39 @@ export function findObjectWithValRepresentation(
   return containers;
 }
 
+function isValidFormattedDate(dateStr: string, format: string): boolean {
+  // Build a dynamic regex based on the given format
+  const formatRegexMap: Record<string, string> = {
+    YYYY: '\\d{4}',
+    YY: '\\d{2}',
+    MMMM: '[A-Za-z]+',
+    MMM: '[A-Za-z]+',
+    MM: '\\d{2}',
+    WW: 'Week \\d{1,2}',
+    DDDD: '[A-Za-z]+',
+    DDD: '[A-Za-z]+',
+    DD: '\\d{2}',
+    HH: '\\d{2}',
+    hh: '\\d{2}',
+    mm: '\\d{2}',
+    SS: '\\d{2}',
+    A: 'AM|PM',
+    a: 'am|pm',
+  };
+
+  const regexStr = format.replace(
+    /YYYY|YY|MMMM|MMM|MM|WW|DDDD|DDD|DD|HH|hh|mm|SS|A|a/g,
+    (match) => formatRegexMap[match] || match
+  );
+
+  return new RegExp(`^${regexStr}$`).test(dateStr);
+}
+
 export function formatUnixTimestamp(timestamp: any, format: string) {
   // Check if timestamp is in milliseconds or seconds
+  if (typeof timestamp === 'string' && isValidFormattedDate(timestamp, format)) {
+    return timestamp; // If already in the format, return as is
+  }
 
   if (timestamp != null && timestamp != undefined && timestamp != '') {
     if (timestamp.toString().length === 10) {
@@ -3531,7 +3559,20 @@ export function formatUnixTimestamp(timestamp: any, format: string) {
     return '';
   }
 }
-export function formatTimeInDay(seconds: number, format: string): string {
+export function formatTimeInDay(seconds: any, format: string): string {
+  // CHAL RAHA HAI???
+  const formatRegex = format
+    .replace(/HH/, "\\d{2}")
+    .replace(/hh/, "\\d{2}")
+    .replace(/mm/, "\\d{2}")
+    .replace(/SS/, "\\d{2}")
+    .replace(/A/, "(AM|PM)")
+    .replace(/a/, "(am|pm)");
+
+  if (new RegExp(`^${formatRegex}$`).test(String(seconds))) {
+    return String(seconds); // Return as is if already formatted correctly
+  }
+
   if (seconds < 0 || seconds >= 86400) {
     throw new Error('Seconds must be between 0 and 86399');
   }
@@ -3611,13 +3652,13 @@ export function changeDataInPolicy(
         isPresent(field['1240'].valRepresentation) &&
         isPresent(
           fValueTransformBasedOnValRepresentation[
-            field['1240'].valRepresentation
+          field['1240'].valRepresentation
           ]
         )
       ) {
         const transformObject =
           fValueTransformBasedOnValRepresentation[
-            field['1240'].valRepresentation
+          field['1240'].valRepresentation
           ];
         console.log('$USE UNIT', (field as any)?.unit);
         if (transformObject.useUnits) {
@@ -3979,9 +4020,9 @@ export function fieldValidationAccordingToValueType(
         }
         if (
           policyItem[1240].valRepresentation ==
-            REV_VAL_REPRESENTATION['DATE_PICKER'] ||
+          REV_VAL_REPRESENTATION['DATE_PICKER'] ||
           policyItem[1240].valRepresentation ==
-            REV_VAL_REPRESENTATION['DATE_TIME_PICKER']
+          REV_VAL_REPRESENTATION['DATE_TIME_PICKER']
         ) {
           inputValue = utcToEpoch(inputValue);
         }
@@ -4408,7 +4449,7 @@ export function applyAffectedv2(
               //! Commented bacause isVisible was behaving weirdly.
               // fieldDef = structuredClone(
               //   insertFieldViewsIntoScreenSize(updatedField),
-              // );
+              // )https://prod.liveshare.vsengsaas.visualstudio.com/join?132EE0F7FD678D327DD182893FDCF7E5DD55;
               console.log(
                 'fieldDef supdate',
                 structuredClone(fieldDef),
@@ -4597,6 +4638,14 @@ export function changeValueAccordingToValueType(policy: any, values: any) {
           return val?._id || val;
         });
         console.log('newValue ', newValue);
+        values[value] = newValue;
+      } else if (field.fType == 7) {
+
+        let newValue = values[value]
+        if (typeof newValue == 'object') {
+          newValue = values[value]._id
+        }
+        console.log('newValue ', newValue, field.name);
         values[value] = newValue;
       }
     }

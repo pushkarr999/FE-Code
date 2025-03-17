@@ -13,8 +13,10 @@ import { CommonService } from 'src/app/core/commonServices/common.service';
 import { IGroupBy } from 'src/app/utilities/interfaces/common.interface';
 import FieldInterface from 'src/app/utilities/interfaces/field.interface';
 import {
+  addUnits,
   applyAffectee,
   getCSSRuleValue,
+  isPresent,
   newGETFormat,
   parseTypeSelectionAndM2MField,
 } from 'src/app/utilities/helpers';
@@ -26,6 +28,7 @@ import {
   REV_TYPE_ENUM,
   REV_VAL_REPRESENTATION,
   VAL_REPRESENTATION,
+  fValueTransformBasedOnValRepresentation,
 } from 'src/app/utilities/constants/constants';
 import { KeyValue } from '@angular/common';
 
@@ -382,7 +385,33 @@ export class TableGroupByComponent {
             Object.values(this.childs).forEach((col) => {
               const valueReturn = parseTypeSelectionAndM2MField(col, fV, true);
               fV[col.key as string] = valueReturn;
+
+
+              if (
+              col &&
+              col['1240'] &&
+                isPresent(col['1240'].valRepresentation) &&
+                isPresent(
+                  fValueTransformBasedOnValRepresentation[
+                    col['1240'].valRepresentation
+                  ]
+                )
+              ) {
+                const transformObject =
+                  fValueTransformBasedOnValRepresentation[
+                    col['1240'].valRepresentation
+                  ];
+                console.log('$USE UNIT', (col as any)?.unit);
+                if (transformObject.useUnits) {
+                  addUnits(col);
+                }
+              }
               });
+
+
+              
+
+
               console.log('$groupBy value ',listTable,fV,);
           })
           if (!!listTable && Array.isArray(listTable)) {
@@ -446,14 +475,16 @@ export class TableGroupByComponent {
                       //   rowItem
                       // );
                       if (!!rowItem) {
+
+                        // if cols of any column is 0 then we are giving it 5 
                         const gridWidth = getCSSRuleValue(
-                          `.gs-${this.totalColumns} > .grid-stack-item[gs-w="${this.childs[ch]['1240'].layout.cols}"]`,
+                          `.gs-${this.totalColumns} > .grid-stack-item[gs-w="${this.childs[ch]['1240'].layout.cols || 5}"]`,
                           'width',
                         );
-                        // console.log(
-                        //   'Table groupby in getViewData gridWidth ',
-                        //   gridWidth
-                        // );
+                        console.log(
+                          'Table groupby in getViewData gridWidth ',
+                          gridWidth,this.childs[ch],this.totalColumns,
+                        );
                         if (gridWidth) {
                           const actualWidth = parseFloat(
                             gridWidth.slice(0, gridWidth.length - 1),

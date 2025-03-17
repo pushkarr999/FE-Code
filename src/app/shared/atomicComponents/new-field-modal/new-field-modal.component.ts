@@ -36,6 +36,7 @@ import { ToasterComponent } from '../toaster/toaster.component';
 import { MatSnackBar } from '@angular/material/snack-bar';
 import { Subscription } from 'rxjs';
 import { ActivatedRoute } from '@angular/router';
+import { EnumInterface } from 'src/app/utilities/interfaces/common.interface';
 
 // enum Mode {
 //   select = 1,
@@ -220,6 +221,45 @@ export class NewFieldModalComponent implements OnInit, AfterViewInit {
     ],
   };
 
+
+  TYPE_ENUM: EnumInterface = {
+    0: 'Boolean',
+    1: 'Integer',
+    2: 'Float',
+    3: 'String',
+    4: 'Selection',
+    5: 'Date and Time',
+    6: 'one2many',
+    7: 'many2one',
+    8: 'many2many',
+    9: 'related field',
+    10: 'self field',
+    11: 'count',
+    12: 'model',
+    13: 'searchField', // saved QUERY
+    14: 'filter',
+    15: 'widgetCard',
+    16: 'Multiple Selection',
+    17: 'Date',
+    18: 'Time',
+    19: 'Array of Objects',
+    20: 'Paginator',
+    21: 'SUB Model Field',
+    22: 'Parameter Type Field',
+    100: 'LIST ',
+    101: 'TABS ',
+    102: 'SINGLE TAB ',
+    103: 'FORM ',
+    104: 'CONTAINER ',
+    105: 'ACCORDION ',
+    106: 'BUTTON ',
+    107: 'DUMMY ',
+    108: 'CANVAS COMPONENT ',
+    109: 'WIDGET ',
+    110: 'TABLE_CARD ',
+  };
+
+
   buttonId: string = '';
   componentType: string = '';
   saveOrNext: boolean = false;
@@ -267,6 +307,7 @@ export class NewFieldModalComponent implements OnInit, AfterViewInit {
       this.data.item.data[0]
     ) {
       this.title = TYPE_ENUM_ICON[this.data.item.data[0].fType];
+      this.title = this.title.charAt(0).toUpperCase() + this.title.slice(1).toLowerCase();
     }
   }
 

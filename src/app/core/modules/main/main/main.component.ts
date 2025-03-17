@@ -1238,6 +1238,7 @@ export class MainComponent {
               );
             }
           });
+          console.log(this.commonService.getNavbarFields(),'checkingnavdata')
         } else {
           this.snackBar.openFromComponent(
             ToasterComponent,
