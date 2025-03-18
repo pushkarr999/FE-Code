@@ -2193,18 +2193,17 @@ removeElement:any={
       "parent": "Options",
       "parentGridKey": "00061646",
       "affected": [
-          {
-              "action": [
-                  2,
-                  0
-              ],
-              "dependentFields": [
-                  "00061470",
-                  "00061456"
-              ],
-              "expr": "function showBtn(data){\n    let show = false;\n    if(data.txfnuqjlhq){\n        for(let lT of data.txfnuqjlhq){\n            if(lT.check) show = true;\n        }\n    }\n    return { 'edit.isEditable': show };\n}"
-          }
-      ],
+        {
+            "action": [
+                2,
+                0
+            ],
+            "dependentFields": [
+                "00062138","00062146"
+            ],
+            "expr": "function showBtn(data){\n    let show = false;\n    if(data.ayatepiitn){\n        for(let lT of data.ayatepiitn){\n            if(lT.check) show = true;\n        }\n    }\n    return { 'edit.isEditable': show };\n}"
+        }
+    ],
       "edit": {
           "isEditable": true,
           "condition": {
@@ -2227,18 +2226,17 @@ removeElement:any={
   "fieldviews_id": "00061461",
   "key": "removeRelationManyToMany00061643",
   "affected": [
-      {
-          "action": [
-              2,
-              0
-          ],
-          "dependentFields": [
-              "00061470",
-              "00061456"
-          ],
-          "expr": "function showBtn(data){\n    let show = false;\n    if(data.txfnuqjlhq){\n        for(let lT of data.txfnuqjlhq){\n            if(lT.check) show = true;\n        }\n    }\n    return { 'edit.isEditable': show };\n}"
-      }
-  ],
+    {
+        "action": [
+            2,
+            0
+        ],
+        "dependentFields": [
+            "00062138","00062146"
+        ],
+        "expr": "function showBtn(data){\n    let show = false;\n    if(data.ayatepiitn){\n        for(let lT of data.ayatepiitn){\n            if(lT.check) show = true;\n        }\n    }\n    return { 'edit.isEditable': show };\n}"
+    }
+],
   "cta": {
       "click": {
           "type": 0,
@@ -2951,17 +2949,17 @@ addRowsElement:any={
       "parent": "Options",
       "parentGridKey": "00061777",
       "affected": [
-          {
-              "action": [
-                  2,
-                  0
-              ],
-              "dependentFields": [
-                  "00061699"
-              ],
-              "expr": "function showBtn(data){        \n    let show = false;       \n    if(data.toggleArrayOfObject00061774){ //key of edit mode toggle\n        show = true       \n        }   \n    return { 'edit.isEditable': show }\n}"
-          }
-      ],
+        {
+            "action": [
+                2,
+                0
+            ],
+            "dependentFields": [
+                "00023082"
+            ],
+            "expr": "function showBtn(data){        \n    let show = false;       \n    if(data.toggleArrayOfObject00024225){ //key of edit mode toggle\n        show = true       \n        }   \n    return { 'edit.isEditable': show }\n}"
+        }
+    ],
       "edit": {
           "isEditable": true,
           "condition": {
@@ -2993,17 +2991,17 @@ addRowsElement:any={
       }
   },
   "affected": [
-      {
-          "action": [
-              2,
-              0
-          ],
-          "dependentFields": [
-              "00061699"
-          ],
-          "expr": "function showBtn(data){        \n    let show = false;       \n    if(data.toggleArrayOfObject00061774){ //key of edit mode toggle\n        show = true       \n        }   \n    return { 'edit.isEditable': show }\n}"
-      }
-  ],
+    {
+        "action": [
+            2,
+            0
+        ],
+        "dependentFields": [
+            "00023082"
+        ],
+        "expr": "function showBtn(data){        \n    let show = false;       \n    if(data.toggleArrayOfObject00024225){ //key of edit mode toggle\n        show = true       \n        }   \n    return { 'edit.isEditable': show }\n}"
+    }
+],
   "_id": "00061780",
   "name": "Add",
   "valueType": 0,
@@ -3219,17 +3217,17 @@ deleteRowsElement:any={
       "parent": "Options",
       "parentGridKey": "00061777",
       "affected": [
-          {
-              "action": [
-                  2,
-                  0
-              ],
-              "dependentFields": [
-                  "00061699"
-              ],
-              "expr": "function showBtn(data){        \n    let show = false;       \n    if(data.toggleArrayOfObject00061774){ //key of edit mode toggle\n        show = true       \n        }   \n    return { 'edit.isEditable': show }\n}"
-          }
-      ],
+        {
+            "action": [
+                2,
+                0
+            ],
+            "dependentFields": [
+                "00023082"
+            ],
+            "expr": "function showBtn(data){        \n    let show = false;       \n    if(data.toggleArrayOfObject00024225){ //key of edit mode toggle\n        show = true       \n        }   \n    return { 'edit.isEditable': show }\n}"
+        }
+    ],
       "edit": {
           "isEditable": true,
           "condition": {
@@ -3261,17 +3259,17 @@ deleteRowsElement:any={
       }
   },
   "affected": [
-      {
-          "action": [
-              2,
-              0
-          ],
-          "dependentFields": [
-              "00061699"
-          ],
-          "expr": "function showBtn(data){        \n    let show = false;       \n    if(data.toggleArrayOfObject00061774){ //key of edit mode toggle\n        show = true       \n        }   \n    return { 'edit.isEditable': show }\n}"
-      }
-  ],
+    {
+        "action": [
+            2,
+            0
+        ],
+        "dependentFields": [
+            "00023082"
+        ],
+        "expr": "function showBtn(data){        \n    let show = false;       \n    if(data.toggleArrayOfObject00024225){ //key of edit mode toggle\n        show = true       \n        }   \n    return { 'edit.isEditable': show }\n}"
+    }
+],
   "_id": "00061781",
   "name": "Delete",
   "valueType": 0,
@@ -3978,12 +3976,12 @@ VAL_REPRESENTATION: EnumInterface = VAL_REPRESENTATION;
 
     //this is a typical cta listener
     this.subscription = this.commonService
-      .getCtaListener()
-      .pipe(
-        filter((item: any) => item.parentGridKey === this.element.fieldviews_id) // Should return boolean
-      )
-      .subscribe((element: FieldInterface) => {
-        console.log("GETCTALISTENER IN TABLE CARD", element,this.viewMap)
+    .getCtaListener()
+    .subscribe((element: FieldInterface) => {
+      console.log("GETCTALISTENER IN TABLE CARD", element, this.viewMap);
+  
+      // If headerContents is not present, run the subscribe logic directly
+      if (!this.element.headerContents || element.parentGridKey === this.element.fieldviews_id) {
         if (
           element.fieldviews_id &&
           this.isFieldviewsIdPresent(this.viewMap.view, element.fieldviews_id)
@@ -3994,7 +3992,10 @@ VAL_REPRESENTATION: EnumInterface = VAL_REPRESENTATION;
             }
           }
         }
-      });
+      }
+    });
+  
+
 
     //this is responsible for change page in table_card
     this.pageListenerSubscription = this.commonService
@@ -4279,7 +4280,9 @@ VAL_REPRESENTATION: EnumInterface = VAL_REPRESENTATION;
       limit,
       sort,
     );
+    if(this.element&&this.element.headerContents && this.element.headerContents!=undefined){
     newFieldFormat={...newFieldFormat,paginator:1}
+    }
     const userCredentials = this.commonService.getUserCredentials();
 
     console.log('This is the newFieldFormat', structuredClone(newFieldFormat),projection);
@@ -4388,15 +4391,17 @@ VAL_REPRESENTATION: EnumInterface = VAL_REPRESENTATION;
       //     newFieldFormat[tableKey] = 1;
       //   }
       // }
-      // if (!!newFieldFormat.paginator && !!newFieldFormat[tableKey]) {
-      //   newFieldFormat.paginator = { _id: 1 };
-      //   if (newFieldFormat[tableKey].query)
-      //     newFieldFormat.paginator.query = newFieldFormat[tableKey].query;
-      //   if (newFieldFormat[tableKey].search)
-      //     newFieldFormat.paginator.search = newFieldFormat[tableKey].search;
-      //   if (newFieldFormat[tableKey].groupBy)
-      //     newFieldFormat.paginator.groupBy = newFieldFormat[tableKey].groupBy;
-      // }
+      if(this.element && this.element.headerContents==undefined){
+      if (!!newFieldFormat.paginator && !!newFieldFormat[tableKey]) {
+        newFieldFormat.paginator = { _id: 1 };
+        if (newFieldFormat[tableKey].query)
+          newFieldFormat.paginator.query = newFieldFormat[tableKey].query;
+        if (newFieldFormat[tableKey].search)
+          newFieldFormat.paginator.search = newFieldFormat[tableKey].search;
+        if (newFieldFormat[tableKey].groupBy)
+          newFieldFormat.paginator.groupBy = newFieldFormat[tableKey].groupBy;
+      }
+    }
     }
 
     let data: any = {
@@ -4426,8 +4431,8 @@ VAL_REPRESENTATION: EnumInterface = VAL_REPRESENTATION;
       if (relatedModal && relatedModal.recordType == 1) {
         const tableKey = this.tableKeys[0].key;
         if (newFieldFormat[tableKey].query) {
-          newFieldFormat[tableKey].query = 'id eq ' + this.resourceId;
-        } else newFieldFormat[tableKey].query = 'id eq ' + this.resourceId;
+          newFieldFormat[tableKey].query = "id eq '" + this.resourceId + "'";
+        } else newFieldFormat[tableKey].query = "id eq '" + this.resourceId + "'";;
       }
     }
 
@@ -4827,7 +4832,44 @@ VAL_REPRESENTATION: EnumInterface = VAL_REPRESENTATION;
 
     this.addElement.parentGridKey=this.element.fieldviews_id
     this.addElement['1240'].parentGridKey= this.element.fieldviews_id
-    console.log("LOGGING ALL THE ELEMENTS",this.element,this.addElement)
+    console.log("LOGGING ALL THE ELEMENTS",this.element,this.data,structuredClone(this.gridstackPolicy))
+
+    //logic for adding affected to remove button
+    if(this.gridstackPolicy){
+      let affectedForRemoveButton=[{}]
+      let dependentFields = []
+      let elementKey=''
+      if(this.gridstackPolicy&& this.gridstackPolicy['body']){
+        let firstKey=Object.keys(this.gridstackPolicy['body'])[0]
+        if(this.gridstackPolicy['body'] && this.gridstackPolicy['body'][firstKey] && this.gridstackPolicy['body'][firstKey].fieldviews_id){
+          dependentFields.push(this.gridstackPolicy['body'][firstKey].fieldviews_id)
+        }
+        if(this.gridstackPolicy['body'] && this.gridstackPolicy['body'][firstKey] && this.gridstackPolicy['body'][firstKey].key){
+          elementKey=this.gridstackPolicy['body'][firstKey].key
+        }
+        if (firstKey && this.gridstackPolicy['body'][firstKey].childs) {
+          for (const childKey in this.gridstackPolicy['body'][firstKey].childs) {
+              if (this.gridstackPolicy['body'][firstKey].childs[childKey].key === "check") {
+                  dependentFields.push(this.gridstackPolicy['body'][firstKey].childs[childKey].fieldviews_id);
+                  break;
+              }
+          }
+      }
+      }
+      affectedForRemoveButton=[
+        {
+            "action": [
+                2,
+                0
+            ],
+            "dependentFields": dependentFields,
+            "expr": `function showBtn(data){\n    let show = false;\n    if(data.${elementKey}){\n        for(let lT of data.${elementKey}){\n            if(lT.check) show = true;\n        }\n    }\n    return { 'edit.isEditable': show };\n}` 
+        }
+    ]
+    this.removeElement['1240'].affected=affectedForRemoveButton
+    this.removeElement.affected=affectedForRemoveButton
+    }
+
     const elementMap: Record<number, { key: string; value: any }> = {
       0: { key: '00000000', value: this.textTitleElement },
       1: { key: '00000001', value: this.fetchDataButton },

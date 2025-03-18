@@ -31,7 +31,7 @@
       <div
         *ngIf="
           gridstackPolicy &&
-          gridstackPolicy['header'] 
+          gridstackPolicy['header'] && element && element.headerContents 
         "
         class="external"
       >
@@ -46,19 +46,19 @@
         </div>
         <div class="headerElementsClass">
           
-          <div *ngIf="element && element.headerContents && (element.headerContents.includes(1))">
+          <div style="padding-right: 8px" *ngIf="element && element.headerContents && (element.headerContents.includes(1))">
             <app-icon [element]="fetchDataButton['1240']"></app-icon>
           </div>
-          <div *ngIf="element && element.headerContents && (element.headerContents.includes(2))">
+          <div style="padding-right: 4px" *ngIf="element && element.headerContents && (element.headerContents.includes(2))">
             <app-paginator [element]="paginatorElement['1240']"></app-paginator>
           </div>
-          <div *ngIf="element && element.headerContents && (element.headerContents.includes(7))">
+          <div style="padding-right: 4px" *ngIf="element && element.headerContents && (element.headerContents.includes(7))">
             <app-toggle
             [element]="toggleButtonElement"
             [hideLabel]="true"
           ></app-toggle>
           </div>
-          <div *ngIf="element && element.headerContents && (element.headerContents.includes(8))">
+          <div style="padding-right: 8px" *ngIf="element && element.headerContents && (element.headerContents.includes(8))">
             <app-icon [element]="saveButtonElement['1240']"></app-icon>
           </div>
           <div *ngIf="element && element.headerContents && (element.headerContents.includes(3)||element.headerContents.includes(4)||element.headerContents.includes(5)||element.headerContents.includes(6)||element.headerContents.includes(9)||element.headerContents.includes(10))">
@@ -67,8 +67,8 @@
         </div>
       </div>
 
-       <!-- <app-ui-builder
-        *ngIf="gridstackPolicy && gridstackPolicy['header']"
+       <app-ui-builder
+        *ngIf="gridstackPolicy && gridstackPolicy['header'] && element && element.headerContents==undefined "
         style="height: 48px; width: 100%"
         [bgColor]="'white'"
         [gridsterPolicy]="gridstackPolicy['header']"
@@ -80,7 +80,7 @@
         [autoHeight]="true"
         [isInsideTableCard]="true"
         [sourceFieldView]="element.fieldviews_id"
-      ></app-ui-builder>  -->
+      ></app-ui-builder> 
 
       <app-ui-builder
         *ngIf="gridstackPolicy && gridstackPolicy['body']"
