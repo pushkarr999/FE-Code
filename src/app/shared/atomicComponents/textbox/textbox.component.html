@@ -118,7 +118,7 @@
       ></mat-icon>
     </div>
     <input
-      maxlength="25"
+    maxlength="50"
       [type]="
         element &&
         ((element[1240] &&
@@ -145,6 +145,9 @@
             : 'not-allowed',
       }"
       [readonly]="(magicModeEnabled && !inMagicModal) || isEditable()"
+      [disabled]="
+        (magicModeEnabled && !inMagicModal) || isEditable()
+      "
       [placeholder]="
         element &&
         ((element[1240] &&

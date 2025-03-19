@@ -29,11 +29,6 @@
         [element]="returnField(fieldELement, item.field)"
       ></app-magic-dropdown>
 
-      <!-- <app-dropdown
-        (selectEmitter)="changeValue($event, item, 'field')"
-        *ngIf="item.expression == undefined && !isMagicMode"
-        [element]="returnField(fieldELement, item.field)"
-      ></app-dropdown> -->
       <app-magic-dropdown
         (selectEmitter)="changeValue($event, item, 'operator')"
         *ngIf="item.expression == undefined"
@@ -41,13 +36,7 @@
           returnField(operatorElement, item.operator, [], item.fType, item)
         "
       ></app-magic-dropdown>
-      <!-- <app-dropdown
-        (selectEmitter)="changeValue($event, item, 'operator')"
-        *ngIf="item.expression == undefined && !isMagicMode"
-        [element]="
-          returnField(operatorElement, item.operator, [], item.fType, item)
-        "
-      ></app-dropdown> -->
+
       <app-magic-textbox
         *ngIf="
           item.expression == undefined &&
@@ -56,22 +45,13 @@
         (input)="changeValue($event, item, 'value')"
         [element]="returnField(valueElement, item.value, [], item.fType)"
       ></app-magic-textbox>
-      <!-- <app-textbox
-        *ngIf="
-          item.expression == undefined &&
-          item.valRepresentation == REV_VAL_REPRESENTATION['TEXTBOX'] &&
-          !isMagicMode
-        "
-        (input)="changeValue($event, item, 'value')"
-        [element]="returnField(valueElement, item.value, [], item.fType)"
-      ></app-textbox> -->
+
       <app-magic-dropdown
         (selectEmitter)="changeValue($event, item, 'value')"
         *ngIf="
           item.expression == undefined &&
           item.valRepresentation == REV_VAL_REPRESENTATION['DROPDOWN'] &&
           (item.fType == REV_TYPE_ENUM['BOOLEAN'] ||
-            item.fType == REV_TYPE_ENUM['SELECTION'] ||
             item.fType == REV_TYPE_ENUM['LINK'])
         "
         [element]="
@@ -84,26 +64,26 @@
           )
         "
       ></app-magic-dropdown>
-      <!-- <app-dropdown
+
+      <app-magic-dropdown
         (selectEmitter)="changeValue($event, item, 'value')"
         *ngIf="
           item.expression == undefined &&
-          !isMagicMode &&
           item.valRepresentation == REV_VAL_REPRESENTATION['DROPDOWN'] &&
-          (item.fType == REV_TYPE_ENUM['BOOLEAN'] ||
-            item.fType == REV_TYPE_ENUM['SELECTION'] ||
-            item.fType == REV_TYPE_ENUM['LINK'])
+          (
+            item.fType == REV_TYPE_ENUM['SELECTION'])
         "
         [element]="
           returnField(
-            booleanElement,
+            selectionElement,
             item.value,
             item.valueOptions,
             item.fType,
             item
           )
         "
-      ></app-dropdown> -->
+      ></app-magic-dropdown>
+
       <app-magic-dropdown
         (selectEmitter)="changeValue($event, item, 'value')"
         *ngIf="
@@ -125,28 +105,7 @@
           )
         "
       ></app-magic-dropdown>
-      <!-- <app-dropdown
-        (selectEmitter)="changeValue($event, item, 'value')"
-        *ngIf="
-          item.expression == undefined &&
-          item.valRepresentation == REV_VAL_REPRESENTATION['DROPDOWN'] &&
-          !isMagicMode &&
-          (item.fType == REV_TYPE_ENUM['ONE2MANY'] ||
-            item.fType == REV_TYPE_ENUM['MANY2ONE'] ||
-            item.fType == REV_TYPE_ENUM['MANY2MANY'])
-        "
-        [element]="
-          returnField(
-            relationalValueElement,
-            item.value,
-            item.valueOptions,
-            item.fType,
-            item,
-            item.field,
-            item.operator
-          )
-        "
-      ></app-dropdown> -->
+
       <app-date-picker
         [element]="
           returnField(
@@ -244,13 +203,7 @@ isMagicMode ? 'childExpressionAdd' :  -->
           returnField(fieldELement, expression.field, [], expression.fType)
         "
       ></app-magic-dropdown>
-      <!-- <p *ngIf="expression.expression == undefined && !isMagicMode">{{expression|json}}</p> -->
-      <!-- <app-dropdown
-        [customStyle]="{ 'flex-direction': 'column !important', gap: '0.5rem' }"
-        (selectEmitter)="changeValue($event, expression, 'field')"
-        *ngIf="expression.expression == undefined && !isMagicMode"
-        [element]="returnField(fieldELement, expression.field)"
-      ></app-dropdown> -->
+
       <app-magic-dropdown
         (selectEmitter)="changeValue($event, expression, 'operator')"
         *ngIf="expression.expression == undefined"
@@ -264,21 +217,6 @@ isMagicMode ? 'childExpressionAdd' :  -->
           )
         "
       ></app-magic-dropdown>
-      <!-- <app-dropdown
-        (selectEmitter)="changeValue($event, expression, 'operator')"
-        *ngIf="expression.expression == undefined && !isMagicMode"
-        [element]="
-          returnField(
-            operatorElement,
-            expression.operator,
-            [],
-            expression.fType,
-            expression
-          )
-        "
-      ></app-dropdown> -->
-      <!-- <app-magic-textbox *ngIf="expression.expression==undefined" (input)="changeValue($event,expression,'value')"
-        [element]="returnField(valueElement,expression.value)"></app-magic-textbox> -->
 
       <app-magic-textbox
         *ngIf="
@@ -289,22 +227,12 @@ isMagicMode ? 'childExpressionAdd' :  -->
           returnField(valueElement, expression.value, [], expression.fType)
         "
       ></app-magic-textbox>
-      <!-- <app-textbox
-        *ngIf="
-          expression.valRepresentation == REV_VAL_REPRESENTATION['TEXTBOX'] &&
-          !isMagicMode
-        "
-        (input)="changeValue($event, expression, 'value')"
-        [element]="
-          returnField(valueElement, expression.value, [], expression.fType)
-        "
-      ></app-textbox> -->
+
       <app-magic-dropdown
         (selectEmitter)="changeValue($event, expression, 'value')"
         *ngIf="
           expression.valRepresentation == REV_VAL_REPRESENTATION['DROPDOWN'] &&
           (expression.fType == REV_TYPE_ENUM['BOOLEAN'] ||
-            expression.fType == REV_TYPE_ENUM['SELECTION'] ||
             expression.fType == REV_TYPE_ENUM['LINK'])
         "
         [element]="
@@ -317,26 +245,25 @@ isMagicMode ? 'childExpressionAdd' :  -->
           )
         "
       ></app-magic-dropdown>
-      <!-- <app-dropdown
+
+      <app-magic-dropdown
         (selectEmitter)="changeValue($event, expression, 'value')"
         *ngIf="
-          !isMagicMode &&
           expression.valRepresentation == REV_VAL_REPRESENTATION['DROPDOWN'] &&
-          (expression.fType == REV_TYPE_ENUM['BOOLEAN'] ||
-            expression.fType == REV_TYPE_ENUM['SELECTION'] ||
-            expression.fType == REV_TYPE_ENUM['LINK'])
+          (
+            expression.fType == REV_TYPE_ENUM['SELECTION'])
         "
         [element]="
           returnField(
-            booleanElement,
+            selectionElement,
             expression.value,
             expression.valueOptions,
             expression.fType,
             expression
           )
         "
-      ></app-dropdown> -->
-      <!-- (click)="getValueOptionsFromApi(expression)" -->
+      ></app-magic-dropdown>
+
       <app-magic-dropdown
         (selectEmitter)="changeValue($event, expression, 'value')"
         *ngIf="
@@ -358,28 +285,7 @@ isMagicMode ? 'childExpressionAdd' :  -->
         "
         (changeValueOptions)="updateValueOptions($event, expression)"
       ></app-magic-dropdown>
-      <!-- <app-dropdown
-        (selectEmitter)="changeValue($event, expression, 'value')"
-        *ngIf="
-          !isMagicMode &&
-          expression.valRepresentation == REV_VAL_REPRESENTATION['DROPDOWN'] &&
-          (expression.fType == REV_TYPE_ENUM['ONE2MANY'] ||
-            expression.fType == REV_TYPE_ENUM['MANY2ONE'] ||
-            expression.fType == REV_TYPE_ENUM['MANY2MANY'])
-        "
-        (click)="getValueOptionsFromApi(expression)"
-        [element]="
-          returnField(
-            relationalValueElement,
-            expression.value,
-            expression.valueOptions,
-            expression.fType,
-            expression,
-            expression.field,
-            expression.operator
-          )
-        "
-      ></app-dropdown> -->
+
       <app-date-picker
         [element]="
           returnField(

@@ -22,6 +22,7 @@ export class LabelButtonComponent implements ControlValueAccessor {
   @Input() element!: FieldInterface;
   @Input() viewMapId!: any;
   @Input() selectedElement!: FieldInterface;
+  @Input() inMagicModal: boolean = false;
   @Output() dataEmitted: EventEmitter<any> = new EventEmitter<any>();
   newDataSubscription!: Subscription;
   VISIBILITY_ENUM = VISIBILITY_ENUM;
@@ -44,10 +45,10 @@ export class LabelButtonComponent implements ControlValueAccessor {
     // ];
 
     this.buttonElement = {
-      disabled: !this.element.edit?.isEditable,
+      // disabled: !this.element.edit?.isEditable,
       name: this.element.value[0],
       key: 'edit',
-      edit: { isEditable: this.element.canEdit },
+      edit: { isEditable: this.element.edit?.isEditable },
       theme: {
         stroke: 'none !important',
         color: '#326ee9',
@@ -96,6 +97,7 @@ export class LabelButtonComponent implements ControlValueAccessor {
         },
         valueType: valueType,
         title: this.selectedElement?.name,
+        inMagicModal: this.inMagicModal
       },
     });
   }

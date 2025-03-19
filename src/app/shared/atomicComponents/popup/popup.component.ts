@@ -819,10 +819,18 @@ export class PopupComponent implements OnInit, AfterViewInit {
           ((typeof this.inputValue === 'string' &&
             this.inputValue.trim() == '') || // Not an empty string
             (typeof this.inputValue === 'object' &&
-              this.inputValue == null &&
-              Object.keys(this.inputValue).length == 0)) &&
+              this.inputValue == null 
+            //  && Object.keys(this.inputValue).length == 0 //!NEED TO CHECK IF WE NEED EMPTY OBJECT OF INPUT VALUE ANYWHERE
+            )
+            )&&
           (newCode != undefined || newCode != '')
         ) {
+          console.log('For css editor',data);
+          if(data.data[0]._id=='addRecord'){
+            this.dialogRef.close(fieldData);
+            this.commonService.setUpdateModalData(fieldData[0])
+            this.commonService.setCodeUpdate(newCode);
+          }else{
           this.backendService.updateAPI(data).subscribe((result: any) => {
             this.snackBar.openFromComponent(
               ToasterComponent,
@@ -830,7 +838,6 @@ export class PopupComponent implements OnInit, AfterViewInit {
             );
             this.dialogRef.close(fieldData);
             this.commonService.setUpdateModalData(fieldData[0])
-            console.log('For css editor', newCode, typeof newCode);
             this.commonService.setCodeUpdate(newCode);
           }),
             (error: any) => {
@@ -839,6 +846,7 @@ export class PopupComponent implements OnInit, AfterViewInit {
                 showAPIStatus([], error.error.message, 'Update'),
               );
             };
+          }
         } else if (typeof newCode === 'object') {
           let isDifferent = false;
           console.log(

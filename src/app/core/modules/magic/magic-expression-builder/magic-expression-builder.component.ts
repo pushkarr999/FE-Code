@@ -16,6 +16,7 @@ import {
   jsonToInfix,
   flattenExpression,
   showAPIStatus,
+  returnAPIStatus,
 } from 'src/app/utilities/helpers';
 import FieldInterface from 'src/app/utilities/interfaces/field.interface';
 
@@ -169,7 +170,7 @@ export class MagicExpressionBuilderComponent implements OnInit {
       },
     },
     visibility: 1,
-    edit: { isEditable: false },
+    edit: { isEditable: true },
     stroke: false,
   };
   isMagicMode = false;
@@ -240,43 +241,6 @@ export class MagicExpressionBuilderComponent implements OnInit {
       });
   }
 
-  // returnField(field: FieldInterface, fValue: string) {
-  //   return { ...field, fValue: fValue };
-  // }
-  // addExpression(index: number) {
-  //   const newExpression = ['', '', ''];
-  //   this.expressionBuilderArray = [
-  //     ...this.expressionBuilderArray.slice(0, index + 1),
-  //     newExpression,
-  //     ...this.expressionBuilderArray.slice(index + 1),
-  //   ];
-  // }
-  // deleteExpression(index: number): void {
-  //   // this.expressionBuilderArray =
-  //   this.expressionBuilderArray.splice(index, 1);
-  // }
-  // addChildExpression(parentIndex: any, childIndex: any) {
-  //   console.log('adding child expression');
-  //   const newExpression = ['', '', ''];
-  //   this.expressionBuilderArray[parentIndex][0].childs = [
-  //     ...this.expressionBuilderArray[parentIndex][0].childs.slice(
-  //       0,
-  //       childIndex + 1
-  //     ),
-  //     newExpression,
-  //     ...this.expressionBuilderArray[parentIndex][0].childs.slice(
-  //       childIndex + 1
-  //     ),
-  //   ];
-  //   console.log(
-  //     'adding child expression ',
-  //     this.expressionBuilderArray[parentIndex]
-  //   );
-  // }
-  // deleteChildExpression(parentIndex: any, childIndex: any) {
-  //   this.expressionBuilderArray[parentIndex][0]['childs'].splice(childIndex, 1);
-  // }
-
   closeModal() {
     this.dialogRef.close();
   }
@@ -326,6 +290,12 @@ export class MagicExpressionBuilderComponent implements OnInit {
       action: 1,
       // viewMapId: (parseInt(this.elementData?.viewmapId?this.elementData?.viewmapId:'')).toString().padStart(8, '0')
     };
+
+    //this is in case of filters
+    if(this.elementData.element.fType == 14){
+      data['collection'] = 'fields'
+    }
+
     if (this.elementData.viewmapId != null) {
       data = {
         ...data,
@@ -338,34 +308,48 @@ export class MagicExpressionBuilderComponent implements OnInit {
     }
     console.log('EXPRESSION COMPARISON', initialValue, this.expression);
     if (initialValue != this.expression) {
-      this.backendService.updateAPI(data).subscribe((data: any) => {
-        this.snackBar.openFromComponent(
-          ToasterComponent,
-          showAPIStatus(data.data, data.message, 'Update'),
-        );
-        this.commonService.setCodeUpdate(this.expression);
-        this.socketService.emitData(
-          (newData = {
-            [this.elementData.element.key]: this.expression,
-            _id: id && id != undefined ? id : this.elementData.element._id,
-          }),
-        );
-        this.dialogRef.close();
-      }),
+      this.backendService.updateAPI(data).subscribe(
+        (data: any) => {
+          let apiResponse = returnAPIStatus(data.data);
+          if (apiResponse.success) {
+            this.commonService.setCodeUpdate(this.expression);
+            this.socketService.emitData(
+              {
+                [this.elementData.element.key]: this.expression,
+                _id: id && id !== undefined ? id : this.elementData.element._id,
+              }
+            );
+            this.dialogRef.close();
+            this.snackBar.openFromComponent(
+              ToasterComponent,
+              showAPIStatus(
+                data.data || [{ isSuccess: true }],
+                data.message,
+                'Update'
+              )
+            );
+          } else {
+            this.snackBar.openFromComponent(
+              ToasterComponent,
+              showAPIStatus(
+                [],
+                data.data?.[apiResponse.failedIndex || 0]?.message || "An error occurred"
+              )
+            );
+          }
+        },
         (error: any) => {
           this.snackBar.openFromComponent(
             ToasterComponent,
-            showAPIStatus([], error.error.message, 'Update'),
+            showAPIStatus([], error?.error?.message || "An unexpected error occurred", 'Update')
           );
-          // console.error('Error while saving expression',error)
-        };
+          console.error('Error while saving expression:', error);
+        }
+      );
+      
     } else {
       this.dialogRef.close();
     }
-    // console.log(
-    //   '  transformBuilderToExpression(this.expressionBuilderArray) ',
-    //   transformBuilderToExpression(this.expressionBuilderArray)
-    // );
   }
   expressionChange(expression: any) {
     this.expressionBuilderArray = expression;
@@ -513,39 +497,6 @@ export class MagicExpressionBuilderComponent implements OnInit {
   }
 
   getExistingFields() {
-    // const data = {
-    //   orgs_id: '00000002',
-    //   departments_id: '00000001',
-    //   users_id: '00000001',
-    //   roles_id: '00000001',
-    //   fields: {
-    //     projection: {
-    //       fieldListTable: {
-    //         name: 1,
-    //         key: 1,
-    //         type: 1,
-    //         valueOptions: 1,
-    //         'dbConfig.source': 1,
-    //       },
-    //     },
-    //     query: [
-    //       ['fieldListTable', 'skip', 0], // 338 for valOption Field
-    //       // ['fieldListTable', 'limit', 5], // 5 for valOption Field
-    //       // ["name","groupList",""]
-    //       ['dbConfig.source', 'eq', 'devices'], //!CHECK
-    //     ],
-    //     fieldViews: [
-    //       '00000125',
-    //       '00000124',
-    //       '00000123',
-    //       '00000130',
-    //       '00000211',
-    //       '00001726',
-    //       '00001730',
-    //     ],
-    //   },
-    //   collection: 'fields',
-    // };
     const dbConfigExpr =
       this.elementData.element.relation &&
       this.elementData.element.relation.expr
@@ -593,9 +544,13 @@ export class MagicExpressionBuilderComponent implements OnInit {
 
       if (filteredFields.length > 0) {
         console.log('$filteredFields ', filteredFields);
-        data['fields']['listTable']['query'] += ` and key in [${filteredFields
+        // data['fields']['listTable']['query'] += ` or key in [${filteredFields
+        //   .map((ef) => `'${ef}'`)
+        //   .join(', ')}]`;
+        
+        data['fields']['listTable']['query'] = `(${dbConfigExpr} and state eq 0 and fType in [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 17, 18]) or (${dbConfigExpr} and state eq 0 and key in [${filteredFields
           .map((ef) => `'${ef}'`)
-          .join(', ')}]`;
+          .join(', ')}])`
       }
     }
     this.isLoading = true;
@@ -641,16 +596,6 @@ export class MagicExpressionBuilderComponent implements OnInit {
           }
         }
         this.isLoading = false;
-        // this.expression = this.expression.replaceAll(/\s/g, '');
-        // this.expression = this.isMagicMode
-        //   ? this.elementData.element['expr.user']
-        //   : this.elementData.element.fValue;
-        // if (this.expression != null) {
-        //   this.expressionBuilderArray = parseInfixToJSON(this.expression);
-        // } else {
-        //   this.addNewRule();
-        // }
-        // console.log("Expression magic expression expressionBuilderArray ", this.expressionBuilderArray)
       },
       (err: any) => {
         this.isLoading = false;

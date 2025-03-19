@@ -21,6 +21,7 @@ import { showAPIStatus } from 'src/app/utilities/helpers';
 })
 export class ChooseOrgUcComponent implements OnInit, OnChanges {
   @Input() isChangeOrgModal: boolean = false;
+  @Input() dialogRef!: any
   @Output() orgSelected: EventEmitter<any> = new EventEmitter<any>();
   // @Output() loader: EventEmitter<boolean> = new EventEmitter<boolean>();
   orgList: Array<any> = [];
@@ -35,12 +36,13 @@ export class ChooseOrgUcComponent implements OnInit, OnChanges {
       valRepresentation: 11,
     },
   };
+  getTokenRequest: any;
   constructor(
     private commonService: CommonService,
     private backendService: BackendService,
     private snackBar: MatSnackBar,
     private router: Router,
-  ) {}
+  ) { }
   isLoading: boolean = false;
   searchOrg() {
     const filtered = this.orgList.filter((org) => {
@@ -54,6 +56,14 @@ export class ChooseOrgUcComponent implements OnInit, OnChanges {
     // this.loader.emit(this.isLoading)
   }
   ngOnInit(): void {
+    if (this.dialogRef) {
+      this.dialogRef.afterClosed().subscribe((result: any) => {
+        if (this.getTokenRequest) {
+          this.getTokenRequest.unsubscribe()
+        }
+      })
+    }
+
     let orgs = this.commonService.getOrgList();
     if (this.isChangeOrgModal) {
       const userCredentials = this.commonService.getUserCredentials();
@@ -170,10 +180,10 @@ export class ChooseOrgUcComponent implements OnInit, OnChanges {
       orgs_id: orgs_id,
       // departments_id: departments_id,
     };
-    this.isLoading=true;
-    this.backendService.getToken(tokenData).subscribe(
+    this.isLoading = true;
+    this.getTokenRequest = this.backendService.getToken(tokenData).subscribe(
       (getTokenResult: any) => {
-    this.orgSelected.emit();
+        this.orgSelected.emit();
 
         this.commonService.setOrgList([]);
         const accessToken = getTokenResult.headers.get('access-token');
@@ -200,9 +210,9 @@ export class ChooseOrgUcComponent implements OnInit, OnChanges {
           const userName = getTokenResult.body.result.name;
 
           const hasDeveloperModeAccess =
-          getTokenResult.body.result.developermode;
+            getTokenResult.body.result.developermode;
           const hasWorkflowAccess =
-          getTokenResult.body.result.hasWorkflowAccess;
+            getTokenResult.body.result.hasWorkflowAccess;
           const hasMagicModeAccess = getTokenResult.body.result.magicmode;
 
           this.commonService.setDeveloperAccess(hasDeveloperModeAccess);

@@ -319,7 +319,7 @@ export class DetailViewComponent implements OnInit, OnDestroy {
           return element != undefined && element.includes('container');
         })
       )
-      .subscribe((element: string) => {
+      .subscribe((element: string) => {        
         if (element == 'containerInit') {
           this.numberOfGridsForLoaderInit += 1;
         } else if (element == 'containerDestroy') {
@@ -332,10 +332,19 @@ export class DetailViewComponent implements OnInit, OnDestroy {
             this.gridInits == this.numberOfGridsForLoaderInit
           ) {
             console.log('Stop the loader now', this.timeOutId);
-
-            this.bodyContainer.nativeElement.style.display = 'block';
-            this.isBodyLoading = false;
-            clearTimeout(this.timeOutId);
+            if(this.collectionType == true){
+              let genericGrids = Object.keys(this.entireCommonViewMap?.view?.body).length
+              let typeSpecificGrids = Object.keys(this.entireTypeViewMap?.view?.body).length
+              if(genericGrids + typeSpecificGrids == this.numberOfGridsForLoaderInit){
+                this.bodyContainer.nativeElement.style.display = 'block';
+                this.isBodyLoading = false;
+                clearTimeout(this.timeOutId);
+              }
+            }else{
+              this.bodyContainer.nativeElement.style.display = 'block';
+              this.isBodyLoading = false;
+              clearTimeout(this.timeOutId);
+            }
           }
         }
       });
@@ -834,10 +843,12 @@ export class DetailViewComponent implements OnInit, OnDestroy {
 
           if (this.fieldViews) {
             for (let fieldView of this.fieldViews) {
-              for (let fieldViewUpdated of element.data.fieldViews) {
+              for (let fieldViewUpdated of element.data.update) {
                 if (fieldView._id == fieldViewUpdated.data._id) {
                   foundInGeneric = false;
                   if (fieldView.view) {
+                    console.log('fieldViewUpdated in detailview ', element);
+
                     fieldView.view = fieldViewUpdated.data.view;
                   }
                 }
@@ -1065,6 +1076,7 @@ export class DetailViewComponent implements OnInit, OnDestroy {
                 if (fieldView._id == fieldViewUpdated.data._id) {
                   foundInGeneric = false;
                   if (fieldView.view) {
+                    console.log('fieldViewUpdated in detailview ',fieldViewUpdated.data.name);
                     fieldView.view = fieldViewUpdated.data.view;
                   }
                 }
@@ -1996,7 +2008,8 @@ export class DetailViewComponent implements OnInit, OnDestroy {
     const deviceFieldId = modalFields['devices'];
     let url = `detail?collection=devices&magic=true&tabId=${deviceFieldId}&collectionId=${deviceFieldId}&developer=${developerMode}&typeId=${this.resourceId}`;
     this.commonService.setDbConfig({ collectionType: true });
-
+    const magic={'isMagicEnabled':true}
+    this.commonService.setMagicModeToggle(magic)
     this.route
       .navigateByUrl('/loader', { skipLocationChange: false })
       .then(() => {

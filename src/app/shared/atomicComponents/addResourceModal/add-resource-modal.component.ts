@@ -423,6 +423,7 @@ export class AddRecourceModalComponent {
 
     if (this.data['useImport']) {
       listPayload.fields.paginator = 1;
+      listPayload.fields.listTable['sort']='installStatus sort -1'
       this.backendService.readResourceType(listPayload).subscribe(
         (result: any) => {
           console.log('!! response from read');

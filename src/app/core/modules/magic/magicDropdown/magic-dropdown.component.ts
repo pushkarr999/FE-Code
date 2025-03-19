@@ -251,7 +251,7 @@ export class MagicDropdownComponent implements OnChanges {
     ) {
       this.getViewMapList();
     } else if (this.element.key === 'exprfields') {
-      this.getFields();
+      // this.getFields();
     } else if (
       this.element.key === 'exprvalue' &&
       [

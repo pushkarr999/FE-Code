@@ -62,6 +62,7 @@ import {
   unflattenObject,
   parseInfluxData,
   isPresent,
+  makeGridsterPolicy,
 } from 'src/app/utilities/helpers';
 import FieldInterface from 'src/app/utilities/interfaces/field.interface';
 import ViewMapInterface from 'src/app/utilities/interfaces/viewMap.interface';
@@ -352,6 +353,7 @@ export class FormBuilderComponent implements OnInit, OnChanges {
         this.isLoading = false;
         
         if(this.hardwareTimeoutSubscription){
+          console.log('$socket fetched successfully')
           this.clearTimeout();
           this.commonService.setHardwareFormDisable(false);
           this.snackBar.openFromComponent(ToasterComponent, {
@@ -363,7 +365,7 @@ export class FormBuilderComponent implements OnInit, OnChanges {
               title: 'Success',
               message: this.isSaveClicked
                 ? 'Configuration sync successfully'
-                : 'Data fetch successfully',
+                : 'Data fetched successfully',
             },
           });
         }
@@ -934,6 +936,7 @@ export class FormBuilderComponent implements OnInit, OnChanges {
   ngOnChanges(changes: SimpleChanges): void {
     // this.calculate(window.innerWidth);
     // // this.gridsterPolicy=ele
+    console.log("On changes triggered for form")
     if (changes['gridsterPolicy'] && this.gridsterPolicy) {
       setTimeout(() => {
         this.initializeGridStack();
@@ -1445,8 +1448,8 @@ export class FormBuilderComponent implements OnInit, OnChanges {
       const tempFormGroup = this.addFormGroup(item);
       this.fieldsFormArray.push(tempFormGroup);
       // }
-      //console.log('fieldsFormArray after pushing', this.fieldsFormArray);
     });
+    // console.log('fieldsFormArray after pushing',this.fieldsFormArray);
     this.commonService.setGlobalFormOldValue(
       this.element.key + '',
       mergeArrayOfObjects(structuredClone(this.fieldsFormArray.value)),
@@ -1467,20 +1470,20 @@ export class FormBuilderComponent implements OnInit, OnChanges {
         const newValue = mergeArrayOfObjects(structuredClone(value));
         const oldValue = mergeArrayOfObjects(this.oldValue);
         const returnValue = getPartialEditValue(newValue, oldValue);
-        console.log('FORM RAW VALUIE new', structuredClone(returnValue),this.oldValue);
-
+        
         //LOGIC FOR EXCLUDING ALREADY UPDATED DATA FROM MODALS
         // let updatedModalData=this.commonService.getModalUpdateData()
         // if(updatedModalData&&updatedModalData!=undefined){
-        //   const updatedKeys=Object.keys(updatedModalData)
-        //   updatedKeys.forEach(key=>{
-        //     if(returnValue[key]===undefined){
-        //       delete returnValue[key]
-        //     }
-        //   })
-        // }
-
-        this.updateFValueInElement(newValue);
+          //   const updatedKeys=Object.keys(updatedModalData)
+          //   updatedKeys.forEach(key=>{
+            //     if(returnValue[key]===undefined){
+              //       delete returnValue[key]
+              //     }
+              //   })
+              // }
+              
+              this.updateFValueInElement(newValue);
+              console.log('FORM RAW VALUIE new',newValue,structuredClone(value));
         if (Object.keys(returnValue).length > 0) {
           //NEW PROCESS
           this.commonService.setGlobalFormNewValue(
@@ -1791,6 +1794,7 @@ export class FormBuilderComponent implements OnInit, OnChanges {
                 'This is the updated data',
                 structuredClone(this.formFieldChangeDueToDelete),
                 structuredClone(this.formFieldChangeDueToDrop),
+                structuredClone(this.formFieldChangeDueToReorder)
               );
 
               if (
@@ -3534,29 +3538,60 @@ export class FormBuilderComponent implements OnInit, OnChanges {
               result.result.data['magicModal' + key] = result.result.data[key];
             });
           }
-          Object.keys(this.gridsterPolicy).forEach((gridKey: string) => {
-            let parsedValues: any = structuredClone(
-              parseTypeSelectionAndM2MField(
-                this.gridsterPolicy[gridKey],
-                result.result.data || {},
-              ),
+          // Object.keys(this.gridsterPolicy).forEach((gridKey: string) => {
+          //   let parsedValues: any = structuredClone(
+          //     parseTypeSelectionAndM2MField(
+          //       this.gridsterPolicy[gridKey],
+          //       result.result.data || {},
+          //     ),
+          //   );
+          //   this.gridsterPolicy[gridKey].fValue = parsedValues;
+          //   console.log("This is the parsedValue in form builder on refresh",parsedValues)
+          //   // this.gridsterPolicy[gridKey].valueOptions = parsedValues.valueOptions
+
+          //   // this.gridsterPolicy = {
+          //   //   ...this.gridsterPolicy, // spread the current gridsterPolicy to maintain other properties
+          //   //   [gridKey]: {
+          //   //     ...this.gridsterPolicy[gridKey], // spread the specific gridKey object to maintain other properties
+          //   //     fValue: parseTypeSelectionAndM2MField(
+          //   //       this.gridsterPolicy[gridKey],
+          //   //       result.result.data
+          //   //     )
+          //   //   }
+          //   // }
+
+          //   // result.result.data[this.gridsterPolicy[gridKey].key + ''];
+          // });
+          makeGridsterPolicy(
+            this.gridsterPolicy,
+            result.result.fields,
+            result.result.fieldView,
+            result.result.data,
+            0,
+            0,
+            0,
+            this.commonService
+          );
+          const transformedData: Record<string, any> = {};
+          Object.keys(result.result.data).forEach((key) => {
+            const matchedEntry:any = Object.values(structuredClone(this.gridsterPolicy)).find(
+              (policy: any) => policy.key === key
             );
-            this.gridsterPolicy[gridKey].fValue = parsedValues;
-            // this.gridsterPolicy[gridKey].valueOptions = parsedValues.valueOptions
-
-            // this.gridsterPolicy = {
-            //   ...this.gridsterPolicy, // spread the current gridsterPolicy to maintain other properties
-            //   [gridKey]: {
-            //     ...this.gridsterPolicy[gridKey], // spread the specific gridKey object to maintain other properties
-            //     fValue: parseTypeSelectionAndM2MField(
-            //       this.gridsterPolicy[gridKey],
-            //       result.result.data
-            //     )
-            //   }
-            // }
-
-            // result.result.data[this.gridsterPolicy[gridKey].key + ''];
+            
+            if (matchedEntry) {
+              transformedData[key] = matchedEntry?.fValue;
+            } else {
+              transformedData[key] = result.result.data[key]; // Keep original if not found in policy
+            }
           });
+          console.log("Logging gridsterpolicy and result data for checking form value", structuredClone(this.gridsterPolicy),result.result.data)
+
+          // Object.keys(transformedData|| {}).forEach((dkey) => {
+          //   this.dropDownSelectionChanged(
+          //     { value: transformedData[dkey] },
+          //     dkey,
+          //   );
+          // });
           Object.keys(result.result.data || {}).forEach((dkey) => {
             this.dropDownSelectionChanged(
               { value: result.result.data[dkey] },
@@ -3635,7 +3670,7 @@ export class FormBuilderComponent implements OnInit, OnChanges {
       }
     });
     // const control = this.fieldsFormArray.controls.find((ctrl) => {
-    //   console.log("Selection controls find ", ctrl, ctrl.get(key))
+      console.log("Selection controls find ", key)
     //   ctrl.get(key)
     // });
     // console.log(`Selection ${key} control:`, control);
@@ -3661,6 +3696,7 @@ export class FormBuilderComponent implements OnInit, OnChanges {
       } else {
         this.isBodyLoading = false;
       }
+      console.log('$socket fetched error')
       this.commonService.setHardwareFormDisable(false);
       this.snackBar.openFromComponent(ToasterComponent, {
         duration: 5000,

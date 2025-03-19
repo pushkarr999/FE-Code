@@ -160,14 +160,21 @@ export class ExpressionComponent implements OnInit {
       visibility: 1,
     },
     valueOptions: [
-      {
-        key: true,
-        label: 'Yes',
-      },
-      {
-        key: false,
-        label: 'No',
-      },
+
+    ],
+    placeHolder: 'Select Value',
+  };
+  selectionElement: any = {
+    name: 'Value',
+    edit: {
+      isEditable: true,
+    },
+    key: 'exprvalue',
+    '1240': {
+      visibility: 1,
+    },
+    valueOptions: [
+
     ],
     placeHolder: 'Select Value',
   };
@@ -269,6 +276,7 @@ export class ExpressionComponent implements OnInit {
       this.commonService.setToggleinExpressionBuilder();
     }
   }
+
   returnField(
     field: FieldInterface,
     fValue: string | Array<any>,
@@ -278,6 +286,8 @@ export class ExpressionComponent implements OnInit {
     fieldDef?: FieldInterface,
     operator?: string,
   ): any {
+    // console.log("THESE ARE THE VALUEOPTIONS NOW",valueOptions);
+    
     let fValueObj: { key: string; label: string } | undefined = undefined;
     // const newField = structuredClone(field);
     if (valueOptions && valueOptions?.length > 0) {
@@ -442,7 +452,7 @@ export class ExpressionComponent implements OnInit {
     };
     if (fValueObj != undefined) {
       returnField = { ...returnField, fValueObj: fValueObj };
-    }
+    }    
     return returnField;
   }
   dropdownStyle: any = {
@@ -496,13 +506,21 @@ export class ExpressionComponent implements OnInit {
     if (!init && key != 'value') {
       // item.value = '';
     }
-    if (key == 'value') {
+    if (key == 'value') {      
       if (item.fType == 1 || item.fType == 2) {
         item.value = parseFloat(item.value);
       } else if (
         item.fType == REV_TYPE_ENUM['SELECTION'] &&
         (item.valueType == REV_TYPE_ENUM['INTEGER'] ||
-          item.valueType == REV_TYPE_ENUM['FLOAT'])
+          item.valueType == REV_TYPE_ENUM['FLOAT'] ||
+          item.valueType == REV_TYPE_ENUM['BOOLEAN'])
+      ) {
+        item.value = parseInt(item.value);
+      }
+      else if (
+        item.fType == REV_TYPE_ENUM['BOOLEAN'] &&
+        (item.valueType == REV_TYPE_ENUM['INTEGER'] ||
+          item.valueType == REV_TYPE_ENUM['BOOLEAN'])
       ) {
         item.value = parseInt(item.value);
       }
@@ -516,7 +534,7 @@ export class ExpressionComponent implements OnInit {
   }
   fieldChanged(item: any) {
     let field = this.existingFields.find((field) => field.key == item.field);
-    console.log('Item in expression fieldChanged after find ', field);
+    // console.log('Item in expression fieldChanged after find ', field);
     // if(field == undefined) field = item
     if (field) {
       item.valRepresentation =
@@ -528,6 +546,11 @@ export class ExpressionComponent implements OnInit {
       }
       item.fType = field?.fType;
       item.valueType = field.valueType;
+      // item.valueOptions = []
+      this.booleanElement['valueOptions'] = []
+      this.expression['valueOptions'] = []
+      console.log("VALUE OPTIONS OF BOOLEAN", structuredClone(this.booleanElement), structuredClone(this.expression));
+      
       if (field?.valueOptions) {
         item.valueOptions = field.valueOptions;
       }

@@ -38,6 +38,8 @@ export class VerifyComponent implements OnInit {
       isEditable: false,
     },
   };
+  navigationTimeLeft: number = 5;
+  navigationTimeout!: ReturnType<typeof setTimeout>;
 
   constructor(
     private activatedRoute: ActivatedRoute,
@@ -45,7 +47,7 @@ export class VerifyComponent implements OnInit {
     private backendService: BackendService,
     private snackBar: MatSnackBar,
     private router: Router,
-  ) {}
+  ) { }
 
   @HostListener('window:beforeunload', ['$event'])
   beforeUnloadHander(event: any) {
@@ -101,6 +103,17 @@ export class VerifyComponent implements OnInit {
       this.linkExpired = true;
       this.router.navigateByUrl('login');
     }, LINK_EXPIRY_TIME);
+  }
+  startNavigationTimer() {
+    // this.linkExpired = false;
+    clearInterval(this.navigationTimeout);
+    this.navigationTimeout = setInterval(() => {
+      this.navigationTimeLeft--
+      if (this.navigationTimeLeft <= 0) {
+        clearInterval(this.navigationTimeout);
+
+      }
+    }, 1000);
   }
 
   decreaseResendTime() {
@@ -190,9 +203,11 @@ export class VerifyComponent implements OnInit {
                 }
               } else {
                 console.log('RememberMe not found, redirecting to login page');
+                this.isLoading = false
+                this.startNavigationTimer()
                 setTimeout(() => {
                   this.router.navigateByUrl('login');
-                }, 2000);
+                }, 5000);
               }
             } else if (result.body.result.state == 1) {
               this.commonService.setVerifyData(

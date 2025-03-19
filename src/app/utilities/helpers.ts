@@ -400,7 +400,7 @@ export function addUnits(field: FieldInterface) {
   console.log('$USE UNIT', field, (field as any)?.unit);
   let value = structuredClone(field.fValue);
   if (
-    isPresent((field as any)?.unit?.condition?.expr) &&
+    isPresent((field as any)?.unit?.condition?.expr) && (typeof (field as any)?.unit?.condition?.expr === 'string' && (field as any)?.unit?.condition?.expr) &&
     isPresent(field.fValue) &&
     (field as any)?.unit?.autoScalling
   ) {
@@ -2952,7 +2952,9 @@ export function parseTypeSelectionAndM2MField(
             (vop) => vop.key === keyValue
           )?.label;
           return valOpValue != undefined ? valOpValue : table ? '--' : null;
-        case REV_TYPE_ENUM['MANY2ONE']: //Implement for many2many and one2many but for many2many it is getting multi fields because relation is with key
+        case REV_TYPE_ENUM['MANY2ONE']: 
+        //Implement for many2many and one2many but for many2many it is getting multi fields because relation is with key
+          // console.log("M2O parsing fValue",structuredClone(value[element.key as string].name!=undefined))
           if (
             value[element.key as string] != undefined &&
             value[element.key as string].value != undefined &&

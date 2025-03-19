@@ -1129,7 +1129,7 @@ export class ContainerComponent {
           this.dynamicallyAddedStyle = null; // Reset reference
           setTimeout(() => {
             this.containerFieldChangeDueToReorder = false;
-          }, 1000);
+          }, 2000);
         }
       });
     }
@@ -1455,7 +1455,7 @@ export class ContainerComponent {
           inputId == '6' ||
           inputId == '8'
             ? inputId
-            : null,
+            : null,    
         item: item,
       },
     });
@@ -2660,7 +2660,7 @@ export class ContainerComponent {
             ),
           );
 
-          console.log('ON CHANGE HAS BEEN CALLED');
+          console.log('ON CHANGE HAS BEEN CALLED ',this.containerFieldChangeDueToReorder,this.containerFieldChangeDueToDelete);
 
           this.commonService.setMagicModeLoaderListener(false);
 

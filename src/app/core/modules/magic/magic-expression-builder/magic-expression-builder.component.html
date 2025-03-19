@@ -3,26 +3,6 @@
   <!-- isMagicMode ? 'header' :  -->
   <div [ngClass]="'headerUC'">
     <div class="title">Expression Builder</div>
-    <!-- <div class="closeModal" (click)="closeModal()">
-      <mat-icon class="modalcross" svgIcon="modalcross"></mat-icon>
-    </div> -->
-    <!-- <app-magic-button
-      *ngIf="isMagicMode"
-      (click)="closeModal()"
-      [element]="{
-        elementType: 9,
-        name: '',
-        fIcon: 'removeWhite',
-        theme: {
-          color: '#30D5C8',
-          'background-color': 'transparent',
-          '--magic-button-hover-color': '#3D3D3D',
-          '--magic-button-click-color': '#181A1C',
-          '--magic-button-disabled-color': '#636363',
-        },
-      }"
-    ></app-magic-button> -->
-    <!-- *ngIf="!isMagicMode" -->
     <app-button
       (click)="closeModal()"
       [element]="{
@@ -61,7 +41,7 @@
     ></app-expression>
     <!-- isMagicMode ? 'addNew' :  -->
     <div
-      [ngClass]="'addNewUC'"
+      [ngClass]="(expressionBuilderArray | keyvalue)?.length ? 'addNewUC':'addNewUCEmpty'"
       style="cursor: pointer"
       *ngIf="!isLoading"
       (click)="addNewRule()"
@@ -70,19 +50,9 @@
       <mat-icon [svgIcon]="'ucSelectedAdd'"></mat-icon>
       Add new rule
     </div>
-    <div class="loader" *ngIf="isLoading"></div>
+    <div class="overlayLoader" *ngIf="isLoading"></div>
   </div>
   <div class="footer">
-    <!-- <div class="matIcon" (click)="saveExpression()" class="saveExpression">
-      <mat-icon [svgIcon]="'magicSave'" style="width: 1rem"></mat-icon> Save
-    </div> -->
-    <!-- <app-button
-      *ngIf="isMagicMode"
-      class="saveExpression"
-      (click)="saveExpression()"
-      [element]="footerPolicy"
-    ></app-button> -->
-    <!-- *ngIf="!isMagicMode" -->
     <app-button
       class="saveExpression"
       (click)="saveExpression()"

@@ -117,7 +117,7 @@
     *ngIf="
       element &&
       element.fValue &&
-      (element.fValue.value || element.fValue.value == 0) &&
+      (element.fValue || element.fValue.value || element.fValue.value == 0) &&
       ((element[1240] &&
         element[1240].visibility !== undefined &&
         element[1240].visibility != VISIBILITY_ENUM['LABEL']) ||
@@ -125,6 +125,7 @@
           element.visibility != VISIBILITY_ENUM['LABEL']))
     "
     [customToolTip]="headerTooltipText != undefined ? headerTooltipText : ''"
+    style="cursor: text;"
     [ngClass]="{
       labelWithIcon: visibility == 0,
       labelValue: visibility != 0,
@@ -134,6 +135,6 @@
         element.fType &&
         element.fType == 0,
     }"
-    >{{ element?.fValue?.value }}</label
+    >{{ element?.fValue?.value !== undefined ? element?.fValue.value : element.fValue }}</label
   >
 </div>

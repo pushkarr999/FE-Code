@@ -643,14 +643,15 @@ export class ValOptionsComponent implements OnInit, AfterViewInit {
             newKey = newKey.slice(10);
           }
           let id = this.commonService.getResourceID();
-          console.log('elementData ', this.elementData, id);
+          console.log('elementData ', this.elementData,this.elementData.apiData._id, id);
           if (this.elementData.apiData.fieldKey.includes('magicModal')) {
             id = this.commonService.getMagicModalData().resourceId;
           }
           let newData: any = [
             {
               [newKey]: newValOpts,
-              _id: id || this.elementData.apiData._id,
+              // _id: id || this.elementData.apiData._id,
+              _id: this.magicModeEnabled && !this.elementData.inMagicModal ? this.elementData.apiData._id : id 
             },
           ];
           let data: any = {

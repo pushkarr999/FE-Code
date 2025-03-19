@@ -131,7 +131,6 @@ export class TableCardComponent {
         if (params['collectionId'] != undefined) {
           this.collectionId = params['collectionId'];
         }
-
         if (
           this.router.url.includes('magic=true') &&
           this.commonService.getMagicModeAccess() == true
