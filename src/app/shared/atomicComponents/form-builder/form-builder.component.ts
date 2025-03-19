@@ -3593,8 +3593,14 @@ export class FormBuilderComponent implements OnInit, OnChanges {
           //   );
           // });
           Object.keys(result.result.data || {}).forEach((dkey) => {
+            let value: any | null = null
+            for(let gPolicy in  this.gridsterPolicy){
+              if(this.gridsterPolicy[gPolicy].key === dkey){
+                value = this.gridsterPolicy[gPolicy].fValue
+              }
+            }
             this.dropDownSelectionChanged(
-              { value: result.result.data[dkey] },
+              { value: value != null ? value : result.result.data[dkey] },
               dkey,
             );
           });
