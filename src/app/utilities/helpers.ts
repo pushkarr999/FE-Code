@@ -411,7 +411,7 @@ export function addUnits(field: FieldInterface) {
 
   if (isPresent((field as any)?.unit?.resolution) && isPresent(value)) {
     value = limitDecimalInString(
-      typeof value === 'object' && isPresent(value.value) ? value.value : value,
+      typeof value === 'object' && isPresent(value.value) ? value.value+'' : value+'',
       (field as any)?.unit?.resolution,
     );
   }
@@ -3030,7 +3030,7 @@ export function parseTypeSelectionAndM2MField(
               : null;
       }
     } else if (
-      element[1240].valRepresentation === REV_VAL_REPRESENTATION['DROPDOWN']
+      element[1240].valRepresentation === REV_VAL_REPRESENTATION['DROPDOWN'] && !table
     ) {
       console.log(
         'Type selection returning: ',

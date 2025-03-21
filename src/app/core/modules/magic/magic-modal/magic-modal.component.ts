@@ -377,7 +377,7 @@ export class MagicModalComponent {
               const updatedData = flattenObj(result.data[0].data);
               this.data = { ...this.data, ...updatedData };
               this.genericdata = { ...this.genericdata, ...updatedData };
-              console.log('$updated data ', this.data, updatedData);
+              console.log('$updated data ', this.data, updatedData, magicModalData, valueWithoutMagicModal);
 
               this.commonService.setUpdateDataInPolicyListener({
                 type: 'form_global_' + magicModalData.collection,
@@ -412,6 +412,11 @@ export class MagicModalComponent {
           },
         );
       } else {
+        //! NEED TO DO THIS WHERE WE ARE CALLING THE UPDATE API
+        // this.commonService.setUpdateDataInPolicyListener({
+        //   type: 'form_global_' + magicModalData.collection,
+        //   data: valueWithoutMagicModal,
+        // });
         this.dialogRef.close();
       }
     }

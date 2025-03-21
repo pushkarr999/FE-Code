@@ -4949,7 +4949,7 @@ export class TableCardComponent {
     );
     console.log('$tableField ', tableField);
     this.m2mRows =
-      this.gridstackPolicy['body'][tableField._id]['1240']['fValue'];
+      structuredClone(this.gridstackPolicy['body'][tableField._id]['1240']['fValue']);
     const newRows: any = [];
     const oldRows: any = [];
     let keys = Object.keys(this.gridstackPolicy['body']);
@@ -5394,13 +5394,20 @@ export class TableCardComponent {
       }
     });
 
-    console.log('this.m2mRows ', this.m2mRows, newRows, oldRows);
+    console.log('this.m2mRows ', this.m2mRows, newRows, structuredClone(oldRows));
     if (oldRows.length > 0) {
       // this.oldM2mRows = oldRows;
       this.updateM2M(oldRows);
     }
     if (newRows.length == 0) return;
 
+    for(let row of newRows){
+      if(isPresent(row['ovride.pid'])){
+        row['ovride.ovtype'] = 2
+      }else{
+        row['ovride.ovtype'] = 0
+      }
+    }
     const userCredentials = this.commonService.getUserCredentials();
     const data = {
       orgs_id: userCredentials.orgId,
@@ -5455,34 +5462,45 @@ export class TableCardComponent {
   updateM2M(rows: any) {
     let differingObjects: any = [];
 
+    rows = structuredClone(rows)
+    let oldRows = structuredClone(this.oldM2mRows)
     console.log(
       'rows ',
       structuredClone(rows),
       structuredClone(this.oldM2mRows),
     );
-    rows.forEach((row: any) => {
-      this.parseValuesAsPerType(row);
-    });
-    this.oldM2mRows.forEach((row: any) => {
-      this.parseValuesAsPerType(row);
-    });
-    console.log('parseValuesAsPerType done');
+
+    for(let row of rows){
+      // this.parseValuesAsPerType(row);
+      let rowKeys = Object.keys(row);
+      
+      for(let column of rowKeys){
+        if(typeof row[column] == 'object'){
+          row[column] = row[column]?._id
+        }
+      }
+    }
+
+    for(let row of oldRows){
+      // this.parseValuesAsPerType(row);
+      let rowKeys = Object.keys(row);
+      for(let column of rowKeys){
+        if(typeof row[column] == 'object'){
+          row[column] = row[column]?._id
+        }
+      }
+    }
+
     for (let key in rows) {
       // if (this.tablefValue.length >= key) {
-      if (this.oldM2mRows[key]) {
-        delete this.oldM2mRows[key]['check'];
+      if (oldRows[key]) {
+        delete oldRows[key]['check'];
       }
       delete rows[key]['check'];
       delete rows[key].fType;
       let unequalObjects = this.areObjectsEqual(
         rows[key],
-        this.oldM2mRows[key] || [],
-      );
-      console.log(
-        'These are unequal objects',
-        unequalObjects,
-        structuredClone(rows[key]),
-        structuredClone(this.oldM2mRows[key]),
+        oldRows[key] || [],
       );
 
       if (Object.keys(unequalObjects).length > 0) {
@@ -5522,6 +5540,40 @@ export class TableCardComponent {
             ),
           );
         } else {
+          
+          let keys = Object.keys(this.gridstackPolicy['body']);
+          //re-assign values to tables
+          if (keys.length > 0) {
+            let value = this.gridstackPolicy['body'][keys[0]]['1240'].fValue;
+            let resultData =
+              result.data;
+
+            // Convert array to map using idx as key
+            const map: { [key: number]: any } = resultData.reduce(
+              (acc: any, item: any) => {
+                acc[item.data._id] = item.data; // Using _id as the key
+                return acc;
+              },
+              {},
+            );
+
+            
+            value.forEach((val: any) => {
+              if (map[val._id]) {
+                let valueKeys = Object.keys(map[val._id]);
+                valueKeys.forEach((key: string) => {
+                  // console.log("[UPDATE]THIS IS THE MAP",key, val[key]);
+                  if (val[key] != undefined && key != '_id') {
+                    val[key] = map[val._id][key];
+                  }
+                });
+              }
+            });
+
+            this.oldM2mRows = structuredClone(value);
+            this.gridstackPolicy['body'][keys[0]].fValue = structuredClone(value)
+          }
+
           this.snackBar.openFromComponent(
             ToasterComponent,
             showAPIStatus(
@@ -5531,14 +5583,6 @@ export class TableCardComponent {
             ),
           );
         }
-        const tableField = findObjectByKey(
-          this.gridstackPolicy['body'],
-          this.tableKeys[0].key,
-        );
-        console.log('$tableField ', tableField);
-        this.oldM2mRows = structuredClone(
-          this.gridstackPolicy['body'][tableField._id]['1240'],
-        );
       },
       (err) => {
         this.tableCardLoading = false;
@@ -5577,7 +5621,11 @@ export class TableCardComponent {
           'updt.sendToDevice': false,
           'updt.updateSource': 1,
           'read.getSource': 2,
+          'ovride.pid': field.data.ovride.pid,
+          'ovride.ovtype': isPresent(field.data.ovride.pid) ? 2 : 0
         };
+
+        
         relationalField.push(newField);
       }
     });
@@ -6253,7 +6301,7 @@ export class TableCardComponent {
 
   areObjectsEqual(obj1: any, obj2: any) {
     let keys1 = Object.keys(obj1);
-    const keys2 = Object.keys(obj2);
+    let keys2 = Object.keys(obj2);
 
     console.log('These are received objs', obj1, obj2);
     //remove undefined and empty values from obj1
@@ -6263,7 +6311,14 @@ export class TableCardComponent {
       }
     }
 
+    for (const key of keys2) {
+      if (obj2[key] == '--' || obj2[key] == undefined || obj2[key] == null) {
+        delete obj2[key];
+      }
+    }
+
     keys1 = Object.keys(obj1);
+    keys2 = Object.keys(obj2);
 
     let differences: any = {};
     // Check if the keys are the same
@@ -6396,11 +6451,9 @@ export class TableCardComponent {
       let objKey = childs[key]?.key;
       if (fType == 7) {
         if (
-          (data[key] && typeof data[key] == 'object') ||
           (data[objKey] && typeof data[objKey] == 'object')
         ) {
-          console.log('parseValuesAsPerType ', data, fType, key, objKey);
-          data[key || objKey] = data[key || objKey]._id;
+          data[objKey] = data[objKey]._id;
         }
       }
     }

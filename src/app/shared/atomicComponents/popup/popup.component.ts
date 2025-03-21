@@ -792,10 +792,15 @@ export class PopupComponent implements OnInit, AfterViewInit {
                     ToasterComponent,
                     showAPIStatus(result.data, result.message, 'Update'),
                   );
+                  console.log("LOGGING FIELDDATA",structuredClone(fieldData),fieldData)
                   this.dialogRef.close(fieldData);
-                  this.commonService.setUpdateModalData(fieldData[0]);
+                  this.commonService.setUpdateModalData(structuredClone(fieldData[0]));
                   this.commonService.setCodeUpdate(newCode);
-
+                  this.commonService.setUpdateDataInPolicyListener({
+                    type: 'form_global_' + data.collection,
+                    data: fieldData[0],
+                  });
+                  
                   this.socketService.emitData(
                     (fieldData = {
                       [this.elementData.apiData.key]: newCode,

@@ -598,6 +598,7 @@
               "
             ></app-date-picker>
             <app-textarea
+              [typeId]=" viewMapType"
               [formControlName]="item.key"
               [inMagicModal]="inMagicModal"
               *ngIf="
@@ -619,6 +620,7 @@
               [selectedElement]="selectedElement"
               [activeTab]="activeTabIndex"
             ></app-textarea>
+            
             <app-timepicker
               [element]="item"
               [magicModeEnabled]="magicModeEnabled"

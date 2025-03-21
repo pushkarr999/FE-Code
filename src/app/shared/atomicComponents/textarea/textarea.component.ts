@@ -45,6 +45,7 @@ export class TextareaComponent implements ControlValueAccessor {
   @Input() magicModeEnabled: boolean = false;
   @Input() element!: FieldInterface;
   @Input() selectedElement!: any;
+  @Input() typeId!:any
   @Input() viewMapId!: string;
   @Input() inMagicModal: boolean = false;
   @Output() valueChange = new EventEmitter<any>();

@@ -875,6 +875,7 @@ export class FormBuilderComponent implements OnInit, OnChanges {
           }
         });
       });
+      console.log("Form Builder init", this.typeId)
   }
   closeMenu() {
     this.menuTrigger.closeMenu(); // This will close the mat-menu programmatically
@@ -2545,7 +2546,7 @@ export class FormBuilderComponent implements OnInit, OnChanges {
           [item.key]: new FormControl(
             {
               value: item.fValue,
-              disabled: false,
+              disabled: !item.edit.isEditable,
             },
             [this.booleanValidator],
           ),
@@ -2556,7 +2557,7 @@ export class FormBuilderComponent implements OnInit, OnChanges {
           [item.key]: new FormControl(
             {
               value: item.fValue,
-              disabled: false,
+              disabled: !item.edit.isEditable,
             },
             [this.integerValidator],
           ),
@@ -2622,7 +2623,7 @@ export class FormBuilderComponent implements OnInit, OnChanges {
           [item.key]: new FormControl(
             {
               value: item.fValue,
-              disabled: false,
+              disabled: !item.edit.isEditable,
             },
             [this.shortTextValidator],
           ),
@@ -2643,7 +2644,7 @@ export class FormBuilderComponent implements OnInit, OnChanges {
                 value: Array.isArray(item.fValue)
                   ? item.fValue.map((val: any) => val._id)
                   : [],
-                disabled: false,
+                disabled: !item.edit.isEditable,
               },
               [],
             ),
@@ -2653,7 +2654,7 @@ export class FormBuilderComponent implements OnInit, OnChanges {
             [item.key]: new FormControl(
               {
                 value: item.fValue,
-                disabled: false,
+                disabled: !item.edit.isEditable,
               },
               [],
             ),
@@ -2828,7 +2829,7 @@ export class FormBuilderComponent implements OnInit, OnChanges {
                   VALUE_TYPE_ENUM[policyItem.valueType] == 'integer' &&
                   inputValue.length > 0
                 ) {
-                  console.log('in validation of integer', inputValue);
+                  console.log('in validation of integer', inputValue, policyItem);
                   if (
                     policyItem.fType == REV_TYPE_ENUM['DATETIME'] ||
                     policyItem.fType == REV_TYPE_ENUM['DATE'] ||
