@@ -108,7 +108,8 @@
     font-size: var(--textbox-font-size) !important;
   }
   input {
-    color: #6c757d;
+    // color: #6c757d;
+    color: #495057;
   }
   input[type="text"]:disabled {
     pointer-events: none; /* Prevent the checkbox from blocking clicks */

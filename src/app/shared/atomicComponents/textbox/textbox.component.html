@@ -118,7 +118,18 @@
       ></mat-icon>
     </div>
     <input
-    maxlength="50"
+      [attr.maxlength]=" 
+        element &&
+        ((element[1240] &&
+          element[1240].valRepresentation !== undefined &&
+          element[1240].valRepresentation ==
+            REV_VAL_REPRESENTATION['PASSWORD_TEXTBOX']) ||
+          (element.valRepresentation !== undefined &&
+            element.valRepresentation ==
+              REV_VAL_REPRESENTATION['PASSWORD_TEXTBOX'])) &&
+        hide
+      ? 24
+      : 50"
       [type]="
         element &&
         ((element[1240] &&
