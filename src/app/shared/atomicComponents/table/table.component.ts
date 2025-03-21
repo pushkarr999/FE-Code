@@ -1501,7 +1501,8 @@ export class TableComponent implements OnChanges, AfterViewInit {
         if (
           this.element?.tempfValue &&
           Array.isArray(this.element.tempfValue) &&
-          index < this.element.tempfValue.length && !this.isInsideTableCard
+          index < this.element.tempfValue.length &&
+          !this.isInsideTableCard
         ) {
           const socket = this.socketService.connect(
             this.commonService,
@@ -1780,7 +1781,11 @@ export class TableComponent implements OnChanges, AfterViewInit {
   }
 
   ngOnDestroy() {
-    if (this.socketsConnected && this.socketsConnected.length > 0 && !this.isInsideTableCard) {
+    if (
+      this.socketsConnected &&
+      this.socketsConnected.length > 0 &&
+      !this.isInsideTableCard
+    ) {
       this.socketsConnected.forEach((socket) => {
         this.socketService.leaveRoom(
           this.collection + '_' + socket._id,

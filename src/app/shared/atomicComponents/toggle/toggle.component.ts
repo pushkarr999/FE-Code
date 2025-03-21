@@ -186,7 +186,7 @@ export class ToggleComponent
 
   writeValue(input: any) {
     // console.log("CHANGE HAS TRIGGERED");
-    
+
     if (this.tableInput != undefined) {
       this.element.fValue = structuredClone(this.tableInput);
     } else {

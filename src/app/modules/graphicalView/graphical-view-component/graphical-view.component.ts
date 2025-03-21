@@ -149,7 +149,8 @@ export class GraphicalViewComponent implements OnInit, OnDestroy {
               this.bodyContainer.nativeElement.style.display = 'block';
 
               setTimeout(() => {
-                this.bodyContainer.nativeElement.style.transition = 'opacity 0.3s ease-in-out';
+                this.bodyContainer.nativeElement.style.transition =
+                  'opacity 0.3s ease-in-out';
                 this.bodyContainer.nativeElement.style.opacity = '1';
               }, 10); // Small delay to ensure transition works
               this.isBodyLoading = false;
@@ -214,7 +215,8 @@ export class GraphicalViewComponent implements OnInit, OnDestroy {
               this.bodyContainer.nativeElement.style.display = 'block';
 
               setTimeout(() => {
-                this.bodyContainer.nativeElement.style.transition = 'opacity 0.3s ease-in-out';
+                this.bodyContainer.nativeElement.style.transition =
+                  'opacity 0.3s ease-in-out';
                 this.bodyContainer.nativeElement.style.opacity = '1';
               }, 10); // Small delay to ensure transition works
             }
@@ -908,7 +910,8 @@ export class GraphicalViewComponent implements OnInit, OnDestroy {
           this.bodyContainer.nativeElement.style.display = 'block';
 
           setTimeout(() => {
-            this.bodyContainer.nativeElement.style.transition = 'opacity 0.3s ease-in-out';
+            this.bodyContainer.nativeElement.style.transition =
+              'opacity 0.3s ease-in-out';
             this.bodyContainer.nativeElement.style.opacity = '1';
           }, 10); // Small delay to ensure transition works
         }

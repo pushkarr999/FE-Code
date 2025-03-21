@@ -260,7 +260,7 @@ export class MagicModalComponent {
     const cleanObj2 = { ...obj2 };
     delete cleanObj1._id;
     delete cleanObj2._id;
-  
+
     // Convert to string and compare
     return JSON.stringify(cleanObj1) === JSON.stringify(cleanObj2);
   }
@@ -328,22 +328,27 @@ export class MagicModalComponent {
           valueWithoutMagicModal[newKey] = differingValue[key + ''];
         }
       });
-      let updatedModalData=this.commonService.getModalUpdateData()
-      if(this.areObjectsEqualIgnoringId(updatedModalData,valueWithoutMagicModal)){
-        valueWithoutMagicModal={}
-        this.commonService.setUpdateModalData({})
-        
+      let updatedModalData = this.commonService.getModalUpdateData();
+      if (
+        this.areObjectsEqualIgnoringId(updatedModalData, valueWithoutMagicModal)
+      ) {
+        valueWithoutMagicModal = {};
+        this.commonService.setUpdateModalData({});
       }
       console.log(
         '$global save Value ',
         structuredClone(valueWithoutMagicModal),
-         structuredClone(updatedModalData)
+        structuredClone(updatedModalData),
       );
       // return
       const userCredentials = this.commonService.getUserCredentials();
       const magicModalData = this.commonService.getMagicModalData();
       console.log('$magicModalData ', magicModalData);
-      if(valueWithoutMagicModal&&Object.keys(valueWithoutMagicModal).length!=0)      valueWithoutMagicModal['_id'] = magicModalData['resourceId'];
+      if (
+        valueWithoutMagicModal &&
+        Object.keys(valueWithoutMagicModal).length != 0
+      )
+        valueWithoutMagicModal['_id'] = magicModalData['resourceId'];
       let updateData = {
         orgs_id: userCredentials.orgId,
         users_id: userCredentials.userId,
@@ -358,54 +363,57 @@ export class MagicModalComponent {
       if (this.viewMapId) updateData.viewMapId.push(this.viewMapId);
 
       console.log('updated data in global save', updateData);
-      if(valueWithoutMagicModal&&Object.keys(valueWithoutMagicModal).length!=0){
+      if (
+        valueWithoutMagicModal &&
+        Object.keys(valueWithoutMagicModal).length != 0
+      ) {
         this.isBodyLoading = true;
-      this.backendService.updateAPI(updateData).subscribe(
-        (result: any) => {
-          let apiResponse = returnAPIStatus(result.data);
-          if (apiResponse.success) {
-            console.log('UPDATE API RESULTS ', result);
-            // console.log('UPDATE API RESULTS ', result);
-            const updatedData = flattenObj(result.data[0].data);
-            this.data = { ...this.data, ...updatedData };
-            this.genericdata = { ...this.genericdata, ...updatedData };
-            console.log('$updated data ', this.data, updatedData);
+        this.backendService.updateAPI(updateData).subscribe(
+          (result: any) => {
+            let apiResponse = returnAPIStatus(result.data);
+            if (apiResponse.success) {
+              console.log('UPDATE API RESULTS ', result);
+              // console.log('UPDATE API RESULTS ', result);
+              const updatedData = flattenObj(result.data[0].data);
+              this.data = { ...this.data, ...updatedData };
+              this.genericdata = { ...this.genericdata, ...updatedData };
+              console.log('$updated data ', this.data, updatedData);
 
-            this.commonService.setUpdateDataInPolicyListener({
-              type: 'form_global_' + magicModalData.collection,
-              data: valueWithoutMagicModal,
-            });
-            this.makeGenericPolicy();
-            // this.commonService.resetGlobalFormValue();
+              this.commonService.setUpdateDataInPolicyListener({
+                type: 'form_global_' + magicModalData.collection,
+                data: valueWithoutMagicModal,
+              });
+              this.makeGenericPolicy();
+              // this.commonService.resetGlobalFormValue();
+              this.isBodyLoading = false;
+              this.snackbar.openFromComponent(
+                ToasterComponent,
+                showAPIStatus(result.data, result.message),
+              );
+              // this.commonService.changePage(0);
+
+              this.dialogRef.close();
+            } else {
+              console.log('!! error from updateAPI', result);
+              this.isBodyLoading = false;
+              this.snackbar.openFromComponent(
+                ToasterComponent,
+                showAPIStatus([], result[apiResponse.failedIndex || 0].message),
+              );
+            }
+          },
+          (error) => {
+            console.log('!! error from updateAPI', error);
             this.isBodyLoading = false;
             this.snackbar.openFromComponent(
               ToasterComponent,
-              showAPIStatus(result.data, result.message),
+              showAPIStatus([], ''),
             );
-            // this.commonService.changePage(0);
-
-            this.dialogRef.close();
-          } else {
-            console.log('!! error from updateAPI', result);
-            this.isBodyLoading = false;
-            this.snackbar.openFromComponent(
-              ToasterComponent,
-              showAPIStatus([], result[apiResponse.failedIndex || 0].message),
-            );
-          }
-        },
-        (error) => {
-          console.log('!! error from updateAPI', error);
-          this.isBodyLoading = false;
-          this.snackbar.openFromComponent(
-            ToasterComponent,
-            showAPIStatus([], ''),
-          );
-        },
-      );
-    }else{
-      this.dialogRef.close();
-    }
+          },
+        );
+      } else {
+        this.dialogRef.close();
+      }
     }
   }
 

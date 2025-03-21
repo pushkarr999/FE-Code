@@ -1,5 +1,6 @@
 export default interface FieldInterface {
   formType?: any;
+  headerContents?: any;
   parentGridKey?: string;
   parent?: string;
   gridKey?: string;

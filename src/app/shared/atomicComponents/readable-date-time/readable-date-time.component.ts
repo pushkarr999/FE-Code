@@ -27,7 +27,8 @@ import {
   styleUrls: ['./readable-date-time.component.scss'],
 })
 export class ReadableDateTimeComponent
-  implements OnInit, AfterViewInit, OnChanges, ControlValueAccessor {
+  implements OnInit, AfterViewInit, OnChanges, ControlValueAccessor
+{
   @Input() item!: FieldInterface;
   @Input() visibility!: any;
   @Input() isMagicModeEnabled!: boolean;
@@ -42,8 +43,6 @@ export class ReadableDateTimeComponent
   beforeTruncated: any = '';
   @ViewChild('labelContents') labelContent!: ElementRef;
   ngOnChanges(changes: SimpleChanges) {
-    console.log("CAME INTO CHANGES OF READABLE DATE TIME", changes);
-
     if (typeof this.item.fValue === 'number') {
       this.formatValue();
       this.beforeTruncated = this.item.name;
@@ -70,10 +69,10 @@ export class ReadableDateTimeComponent
       this.format = this.format.replace(/\b(HH|hh|mm|SS|A|a)\b/g, '');
     }
     if (isPresent(this.tableInput)) {
-      this.item.tempfValue = structuredClone(this.tableInput)
+      this.item.tempfValue = structuredClone(this.tableInput);
     }
-    console.log("$readable", structuredClone(this.item.tempfValue));
-    
+    console.log('$readable', structuredClone(this.item.tempfValue));
+
     if (this.item.tempfValue) {
       if (this.item.fType == 18) {
         const formatedValue = formatTimeInDay(
@@ -82,10 +81,7 @@ export class ReadableDateTimeComponent
         );
         // this.item = { ...this.item, fValue: formatedValue };
         this.item['fValue'] = formatedValue;
-        console.log(
-          '$readable time format',
-          this.item.fValue, formatedValue
-        );
+        console.log('$readable time format', this.item.fValue, formatedValue);
       } else {
         const formatedValue = formatUnixTimestamp(
           this.tableInput || this.item.tempfValue,
@@ -93,13 +89,10 @@ export class ReadableDateTimeComponent
         );
         // this.item = { ...this.item, fValue: formatedValue };
         this.item['fValue'] = formatedValue;
-        console.log(
-          '$readable time format',
-          this.item.fValue, formatedValue
-        );
+        console.log('$readable time format', this.item.fValue, formatedValue);
       }
-    }else{
-      this.item['fValue'] = ''
+    } else {
+      this.item['fValue'] = '';
     }
   }
   ngOnInit(): void {
@@ -107,7 +100,7 @@ export class ReadableDateTimeComponent
     if (this.tableInput !== undefined) {
       this.item = structuredClone(this.item);
     }
-    
+
     if (isNotPresent(this.format)) {
       this.format = 'DD-MM-YY HH:mm:SS a';
     }
@@ -135,9 +128,9 @@ export class ReadableDateTimeComponent
     setTimeout(() => {
       if (
         this.labelContent?.nativeElement?.scrollWidth >
-        this.labelContent?.nativeElement?.clientWidth ||
+          this.labelContent?.nativeElement?.clientWidth ||
         this.labelContent?.nativeElement?.scrollWidth >
-        this.labelContent?.nativeElement?.offsetWidth ||
+          this.labelContent?.nativeElement?.offsetWidth ||
         this.truncated
       ) {
         this.tooltipText = this.beforeTruncated;
@@ -153,21 +146,21 @@ export class ReadableDateTimeComponent
     }, 1000);
   }
 
-  constructor(private snackBar: MatSnackBar) { }
+  constructor(private snackBar: MatSnackBar) {}
 
   registerOnChange(onChange: any) {
     this.onChange = onChange;
   }
-  registerOnTouched(onTouched: any) { }
+  registerOnTouched(onTouched: any) {}
 
   onChange = (input: any) => {
-    console.log("On change triggered ")
-    this.writeValue(input)
+    console.log('On change triggered ');
+    this.writeValue(input);
   };
 
   writeValue(input: any) {
-    console.log("On change triggered", input);
-    this.formatValue()
+    console.log('On change triggered', input);
+    this.formatValue();
   }
 
   copyClicked(label: any) {

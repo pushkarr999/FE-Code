@@ -116,6 +116,98 @@ export class NewFieldModalComponent implements OnInit, AfterViewInit {
     isMultiSelect: true,
     placeHolder: 'Choose form header',
   };
+  o2mHeader: FieldInterface = {
+    name: 'Header Content',
+    edit: { isEditable: true },
+    fValue: [0],
+    valueOptions: [
+      {
+        key: 5,
+        label: 'Remove',
+      },
+      {
+        key: 6,
+        label: 'Export',
+      },
+    ],
+    isMultiSelect: true,
+    placeHolder: 'Choose form header',
+  };
+  m2mTypeHeader: FieldInterface = {
+    name: 'Choose a table type',
+    edit: { isEditable: true },
+    fValue: '',
+    valueOptions: [
+      {
+        key: 0,
+        label: 'Data Table',
+      },
+      {
+        key: 1,
+        label: 'Normal M2M',
+      },
+    ],
+    isMultiSelect: false,
+    placeHolder: 'Choose Table Type',
+  };
+  m2mHeader: FieldInterface = {
+    name: 'Header Content',
+    edit: { isEditable: false },
+    fValue: [0],
+    valueOptions: [
+      {
+        key: 4,
+        label: 'Add',
+      },
+      {
+        key: 5,
+        label: 'Remove',
+      },
+      {
+        key: 6,
+        label: 'Export',
+      },
+    ],
+    isMultiSelect: true,
+    placeHolder: 'Choose form header',
+  };
+  aooHeader: FieldInterface = {
+    name: 'Header Content',
+    edit: { isEditable: true },
+    fValue: [0],
+    valueOptions: [
+      {
+        key: 7,
+        label: 'Edit',
+      },
+      {
+        key: 8,
+        label: 'Save',
+      },
+      {
+        key: 11,
+        label: 'Fetch',
+      },
+      {
+        key: 9,
+        label: 'Add',
+      },
+      // {
+      //   key: 4,
+      //   label: 'Add',
+      // },
+      // {
+      //   key: 5,
+      //   label: 'Remove',
+      // },
+      {
+        key: 10,
+        label: 'Remove',
+      },
+    ],
+    isMultiSelect: true,
+    placeHolder: 'Choose form header',
+  };
   formFetchSource: FieldInterface = {
     name: 'Source For Fetch',
     edit: { isEditable: false },
@@ -131,6 +223,29 @@ export class NewFieldModalComponent implements OnInit, AfterViewInit {
     ],
     fValue: undefined,
     placeHolder: 'Choose fetch source',
+  };
+  tableFetchSource: FieldInterface = {
+    name: 'Source For Fetch',
+    edit: { isEditable: true },
+    valueOptions: [
+      {
+        key: 0,
+        label: 'Software',
+      },
+      {
+        key: 1,
+        label: 'Hardware',
+      },
+    ],
+    fValue: undefined,
+    placeHolder: 'Choose fetch source',
+  };
+  tablePartialEdit: FieldInterface = {
+    name: 'Partial Edit',
+    edit: { isEditable: true },
+    fValue: false,
+    visibility: 2,
+    placeHolder: '',
   };
   formPartialEdit: FieldInterface = {
     name: 'Partial Edit',
@@ -190,6 +305,7 @@ export class NewFieldModalComponent implements OnInit, AfterViewInit {
       label: 'String',
     },
   ];
+
   multiSelectValueOptions: any = [
     {
       key: '4',
@@ -220,7 +336,6 @@ export class NewFieldModalComponent implements OnInit, AfterViewInit {
       },
     ],
   };
-
 
   buttonId: string = '';
   componentType: string = '';
@@ -270,11 +385,12 @@ export class NewFieldModalComponent implements OnInit, AfterViewInit {
     ) {
       this.title = TYPE_ENUM_ICON[this.data.item.data[0].fType];
       // this.title = this.title.charAt(0).toUpperCase() + this.title.slice(1).toLowerCase();
-      this.title = this.title.replace(/\bfield\b/gi, '')  // Remove 'field' regardless of case
-      .split(' ')  // Split the string into words
-      .filter(Boolean)  // Remove empty entries after the replacement
-      .map(word => word.charAt(0).toUpperCase() + word.slice(1))  // Capitalize the first letter of each word
-      .join(' ');
+      this.title = this.title
+        .replace(/\bfield\b/gi, '') // Remove 'field' regardless of case
+        .split(' ') // Split the string into words
+        .filter(Boolean) // Remove empty entries after the replacement
+        .map((word) => word.charAt(0).toUpperCase() + word.slice(1)) // Capitalize the first letter of each word
+        .join(' ');
     }
   }
 
@@ -318,6 +434,13 @@ export class NewFieldModalComponent implements OnInit, AfterViewInit {
     if (dropdown == 'fieldFetch') {
       this.sendToDevice.edit!.isEditable = true;
     }
+    if (dropdown == 'tableHeader') {
+      if (event.value && event.value == '1') {
+        this.m2mHeader.edit!.isEditable = true;
+      } else {
+        this.m2mHeader.edit!.isEditable = false;
+      }
+    }
   }
 
   onNoClick(): void {
@@ -335,6 +458,7 @@ export class NewFieldModalComponent implements OnInit, AfterViewInit {
     ) {
       this.data.item.data[0]['name'] = this.labelField.fValue;
       this.data.item.data[0]['key'] = this.keyField.fValue.replace(/\s/g, '');
+      // this.data.item.data[0]['headerContent']=this.o2mHeader.fValue?this.o2mHeader.fValue:this.AoOHeader.fValue
 
       console.log('$data ', this.data);
       if (
@@ -410,7 +534,44 @@ export class NewFieldModalComponent implements OnInit, AfterViewInit {
           }
         }
       }
-
+      if (this.buttonId == '5' && this.componentType == 'components') {
+        this.data.item.data[0]['headerContents'] = this.aooHeader.fValue;
+        this.data.item.data[0]['headerContents'].push(0, 2);
+        this.data.item.data[0]['partialEdit'] = this.tablePartialEdit.fValue;
+        if (this.tableFetchSource.fValue == undefined) {
+          this.snackBar.openFromComponent(
+            ToasterComponent,
+            showAPIStatus([], 'Please select fetch source', 'mail'),
+          );
+          return;
+        } else {
+          this.data.item.data[0]['readSource'] = this.tableFetchSource.fValue;
+        }
+        console.log('Dropping aoo field', this.data);
+      }
+      if (
+        (this.buttonId == '6' && this.o2mHeader.fValue != null) ||
+        (this.buttonId == '8' && this.m2mHeader.fValue != null)
+      )
+        if (this.buttonId == '6' && this.componentType == 'o2mm2m') {
+          console.log('Dropping o2m field');
+          this.data.item.data[0]['headerContents'] = this.o2mHeader.fValue;
+          this.data.item.data[0]['headerContents'].push(0, 2); //+ [0,2]
+        } else if (this.buttonId == '8' && this.componentType == 'o2mm2m') {
+          this.data.item.data[0]['headerContents'] = this.m2mHeader.fValue;
+          this.data.item.data[0]['headerContents'].push(0); //+ [0]
+          console.log(
+            'Dropping o2m field',
+            this.m2mHeader.fValue,
+            this.data,
+            this.m2mTypeHeader.fValue,
+          );
+          if (this.m2mTypeHeader.fValue == 1) {
+            this.data.item.data[0]['headerContents'].push(2);
+          } else if (this.m2mTypeHeader.fValue == 0) {
+            this.data.item.data[0]['headerContents'].push(1);
+          }
+        }
       if (this.componentType == 'newFields') {
         if (this.fieldFetchSource.fValue == undefined) {
           this.snackBar.openFromComponent(

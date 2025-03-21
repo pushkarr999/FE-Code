@@ -159,9 +159,7 @@ export class ExpressionComponent implements OnInit {
     '1240': {
       visibility: 1,
     },
-    valueOptions: [
-
-    ],
+    valueOptions: [],
     placeHolder: 'Select Value',
   };
   selectionElement: any = {
@@ -173,9 +171,7 @@ export class ExpressionComponent implements OnInit {
     '1240': {
       visibility: 1,
     },
-    valueOptions: [
-
-    ],
+    valueOptions: [],
     placeHolder: 'Select Value',
   };
   REV_TYPE_ENUM = REV_TYPE_ENUM;
@@ -286,8 +282,6 @@ export class ExpressionComponent implements OnInit {
     fieldDef?: FieldInterface,
     operator?: string,
   ): any {
-    // console.log("THESE ARE THE VALUEOPTIONS NOW",valueOptions);
-    
     let fValueObj: { key: string; label: string } | undefined = undefined;
     // const newField = structuredClone(field);
     if (valueOptions && valueOptions?.length > 0) {
@@ -452,7 +446,7 @@ export class ExpressionComponent implements OnInit {
     };
     if (fValueObj != undefined) {
       returnField = { ...returnField, fValueObj: fValueObj };
-    }    
+    }
     return returnField;
   }
   dropdownStyle: any = {
@@ -506,7 +500,7 @@ export class ExpressionComponent implements OnInit {
     if (!init && key != 'value') {
       // item.value = '';
     }
-    if (key == 'value') {      
+    if (key == 'value') {
       if (item.fType == 1 || item.fType == 2) {
         item.value = parseFloat(item.value);
       } else if (
@@ -516,8 +510,7 @@ export class ExpressionComponent implements OnInit {
           item.valueType == REV_TYPE_ENUM['BOOLEAN'])
       ) {
         item.value = parseInt(item.value);
-      }
-      else if (
+      } else if (
         item.fType == REV_TYPE_ENUM['BOOLEAN'] &&
         (item.valueType == REV_TYPE_ENUM['INTEGER'] ||
           item.valueType == REV_TYPE_ENUM['BOOLEAN'])
@@ -547,10 +540,14 @@ export class ExpressionComponent implements OnInit {
       item.fType = field?.fType;
       item.valueType = field.valueType;
       // item.valueOptions = []
-      this.booleanElement['valueOptions'] = []
-      this.expression['valueOptions'] = []
-      console.log("VALUE OPTIONS OF BOOLEAN", structuredClone(this.booleanElement), structuredClone(this.expression));
-      
+      this.booleanElement['valueOptions'] = [];
+      this.expression['valueOptions'] = [];
+      console.log(
+        'VALUE OPTIONS OF BOOLEAN',
+        structuredClone(this.booleanElement),
+        structuredClone(this.expression),
+      );
+
       if (field?.valueOptions) {
         item.valueOptions = field.valueOptions;
       }

@@ -63,7 +63,7 @@ export class LabelTextComponent implements OnInit {
 
   ngOnChanges(changes: SimpleChanges) {
     //this is for related text
-    
+
     if (this.tableInput != undefined && changes['tableInput']) {
       this.item = structuredClone(this.item);
       if (this.item.fType == REV_TYPE_ENUM['SELECTION']) {
@@ -136,7 +136,7 @@ export class LabelTextComponent implements OnInit {
         const amPm = hours >= 12 ? 'PM' : 'AM';
         hours = hours % 12 || 12;
         this.item.fValue = `${day} ${month} ${year} ${hours}:${minutes}:${seconds} ${amPm}`;
-      } else  if (this.item.fType == REV_TYPE_ENUM['BOOLEAN']) {
+      } else if (this.item.fType == REV_TYPE_ENUM['BOOLEAN']) {
         let value = this.tableInput;
         if (this.item.valueOptions && this.item.valueOptions.length > 0) {
           let valueFound = false;

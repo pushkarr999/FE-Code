@@ -96,7 +96,7 @@ export class TableGroupByComponent {
     private activatedRoute: ActivatedRoute,
     private router: Router,
     private renderer: Renderer2,
-  ) { }
+  ) {}
 
   ngOnInit() {
     this.isListView = this.router.url.includes('list');
@@ -144,7 +144,6 @@ export class TableGroupByComponent {
     this.magicModeEnabled = this.commonService.getMagicMode();
 
     // this.dynamicHeight = this.dataSource.data.length * 52;
-
   }
 
   panelOpened($group: any) {
@@ -238,7 +237,7 @@ export class TableGroupByComponent {
             newFieldFormat[tableKey.key]['search'] =
               newFieldFormat[tableKey.key]['search'] != undefined
                 ? newFieldFormat[tableKey.key]['search'] +
-                ` ${fObj.key} regex '${fObj.editableValue}'`
+                  ` ${fObj.key} regex '${fObj.editableValue}'`
                 : `${fObj.key} regex '${fObj.editableValue}'`;
           } else if (fObj.type == 'operator') {
             newFieldFormat[tableKey.key]['search'] =
@@ -297,23 +296,27 @@ export class TableGroupByComponent {
       if (group.groupby.query) {
         newFieldFormat[tableKey.key]['query'] += group.groupby.query;
         if (queryField) {
-          newFieldFormat[tableKey.key]['query'] += ` and ${queryField} ${group.value == 'Others' ? 'exists' : 'eq'
-            } ${group.value == 'Others'
+          newFieldFormat[tableKey.key]['query'] += ` and ${queryField} ${
+            group.value == 'Others' ? 'exists' : 'eq'
+          } ${
+            group.value == 'Others'
               ? false
               : typeof group.value === 'string'
                 ? "'" + group.value + "'"
                 : group.value
-            }`;
+          }`;
         }
       } else {
         if (queryField) {
-          newFieldFormat[tableKey.key]['query'] += `${queryField} ${group.value == 'Others' ? 'exists' : 'eq'
-            } ${group.value == 'Others'
+          newFieldFormat[tableKey.key]['query'] += `${queryField} ${
+            group.value == 'Others' ? 'exists' : 'eq'
+          } ${
+            group.value == 'Others'
               ? false
               : typeof group.value === 'string'
                 ? "'" + group.value + "'"
                 : group.value
-            }`;
+          }`;
         }
       }
     });
@@ -382,27 +385,25 @@ export class TableGroupByComponent {
               const valueReturn = parseTypeSelectionAndM2MField(col, fV, true);
               fV[col.key as string] = valueReturn;
 
-
               if (
                 col &&
                 col['1240'] &&
                 isPresent(col['1240'].valRepresentation) &&
                 isPresent(
                   fValueTransformBasedOnValRepresentation[
-                  col['1240'].valRepresentation
-                  ]
+                    col['1240'].valRepresentation
+                  ],
                 )
               ) {
                 const transformObject =
                   fValueTransformBasedOnValRepresentation[
-                  col['1240'].valRepresentation
+                    col['1240'].valRepresentation
                   ];
                 console.log('$USE UNIT', (col as any)?.unit);
                 if (transformObject.useUnits) {
                   addUnits(col);
                 }
               }
-
             });
             // Object.values(this.childs).forEach((col) => {
             //   let currentX = 0;
@@ -414,10 +415,8 @@ export class TableGroupByComponent {
 
             // })
 
-
-
-            console.log('$groupBy value ', listTable, fV,);
-          })
+            console.log('$groupBy value ', listTable, fV);
+          });
           if (!!listTable && Array.isArray(listTable)) {
             group.opened = true;
             if (!group.childs) group.childs = {};
@@ -451,18 +450,17 @@ export class TableGroupByComponent {
 
             if (group.childs.sfg_type == 'list' && !!this.childs) {
               setTimeout(() => {
-                const sortedKeys:any = Object.keys(this.childs)
+                const sortedKeys: any = Object.keys(this.childs)
                   .sort(
                     (a, b) =>
                       this.childs[a]['1240'].layout.x -
                       this.childs[b]['1240'].layout.y,
                   )
-                  .forEach((ch, index) => {                    
+                  .forEach((ch, index) => {
                     if (
                       this.childs[ch]['1240'] &&
-                      (
-                        (this.childs[ch]['1240'] &&
-                          this.childs[ch]['1240'].isVisible))
+                      this.childs[ch]['1240'] &&
+                      this.childs[ch]['1240'].isVisible
                     ) {
                       group.childs.data.forEach((d: any) => {
                         // this.parseTableData(this.childs[ch], d);
@@ -478,15 +476,16 @@ export class TableGroupByComponent {
                       //   rowItem
                       // );
                       if (!!rowItem) {
-
-                        // if cols of any column is 0 then we are giving it 5 
+                        // if cols of any column is 0 then we are giving it 5
                         const gridWidth = getCSSRuleValue(
                           `.gs-${this.totalColumns} > .grid-stack-item[gs-w="${this.childs[ch]['1240'].layout.cols || 5}"]`,
                           'width',
                         );
                         console.log(
                           'Table groupby in getViewData gridWidth ',
-                          gridWidth, this.childs[ch], this.totalColumns,
+                          gridWidth,
+                          this.childs[ch],
+                          this.totalColumns,
                         );
                         if (gridWidth) {
                           const actualWidth = parseFloat(
@@ -501,13 +500,11 @@ export class TableGroupByComponent {
                         }
                       }
                     }
-                    
-                    
                   });
-                  // group.loading = false;                  
+                // group.loading = false;
               }, 100);
               this.listCheckboxEvent.emit(false);
-            }else{
+            } else {
               // group.loading = false;
             }
             group.noData = false;
@@ -518,11 +515,11 @@ export class TableGroupByComponent {
           // if (this.activatePage == 1)
           // this.findGroupForLoding(this.dataSource, group, false);
 
-
           group.loading = false;
           console.log(
             'Table groupby in getViewData updated group ',
-            structuredClone(group), this.childs,
+            structuredClone(group),
+            this.childs,
             ' display column ',
             this.displayColumns,
           );
@@ -892,7 +889,11 @@ export class TableGroupByComponent {
               (vop) => vop.key === keyValueBOOLEAN,
             )?.label;
             tableData[element.key as string] =
-              valOpValueBOOLEAN != undefined ? valOpValueBOOLEAN : table ? '--' : null;
+              valOpValueBOOLEAN != undefined
+                ? valOpValueBOOLEAN
+                : table
+                  ? '--'
+                  : null;
             break;
           case REV_TYPE_ENUM['MANY2ONE']: //Implement for many2many and one2many but for many2many it is getting multi fields because relation is with key
             if (
@@ -914,12 +915,13 @@ export class TableGroupByComponent {
                 2,
                 '0',
               )} ${ampm}`;
-              tableData[element.key as string] = ` ${tableData[element.key as string].value
-                } \n \n ${ist_time} `;
+              tableData[element.key as string] = ` ${
+                tableData[element.key as string].value
+              } \n \n ${ist_time} `;
             } else {
               tableData[element.key as string] =
                 tableData[element.key as string] != undefined &&
-                  tableData[element.key as string].name != undefined //!REVERETED AGAIN TO LABEL because for now backend sends label
+                tableData[element.key as string].name != undefined //!REVERETED AGAIN TO LABEL because for now backend sends label
                   ? tableData[element.key as string].name
                   : tableData
                     ? '--'

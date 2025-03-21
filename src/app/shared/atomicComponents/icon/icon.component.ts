@@ -30,7 +30,6 @@ export class IconComponent {
     private router: Router,
   ) {}
   ngOnInit() {
-    console.log('checkboxsss,', this.element);
 
     if (
       this.router.url.includes('magic=true') &&

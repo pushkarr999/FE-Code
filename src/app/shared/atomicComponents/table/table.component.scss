@@ -482,11 +482,15 @@ input[type="checkbox"]:disabled {
 .visible-div {
   opacity: 1;
   visibility: visible;
-  transition: opacity 0.3s ease-in-out, visibility 0s linear 0s;
+  transition:
+    opacity 0.3s ease-in-out,
+    visibility 0s linear 0s;
 }
 
 .hidden-div {
   opacity: 0;
   visibility: hidden;
-  transition: opacity 0.3s ease-in-out, visibility 0s linear 0.2s;
+  transition:
+    opacity 0.3s ease-in-out,
+    visibility 0s linear 0.2s;
 }

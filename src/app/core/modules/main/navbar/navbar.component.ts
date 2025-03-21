@@ -136,7 +136,7 @@ export class NavbarComponent {
     this.activatedRouteSubscription = this.activatedRoute.queryParams.subscribe(
       (params) => {
         let magicModeAccess = this.commonService.getMagicModeAccess();
-        console.log('$magicModeacces ',params,magicModeAccess);
+        console.log('$magicModeacces ', params, magicModeAccess);
         if (
           params['magic'] != undefined &&
           params['magic'] == 'true' &&
@@ -144,11 +144,11 @@ export class NavbarComponent {
         ) {
           this.magicMode = false;
         }
-        if(params['magic'] == undefined){
+        if (params['magic'] == undefined) {
           this.magicMode = false;
           console.log('RESIZE NAVBAR', this.navBarPolicy, this.policy);
-          let navPolicyBody = this.policy['body']
-  
+          let navPolicyBody = this.policy['body'];
+
           this.fixNavbarLayout(navPolicyBody);
         }
       },
@@ -366,7 +366,8 @@ export class NavbarComponent {
         element?.layout &&
         element.layout?.y !== undefined &&
         element.layout?.rows !== undefined &&
-        (element?.visible?.isVisible !== false ||element['1240']?.isVisible !== false )
+        (element?.visible?.isVisible !== false ||
+          element['1240']?.isVisible !== false)
       ) {
         element.layout.y = totalY;
         totalY += element?.layout.rows;

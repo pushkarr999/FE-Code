@@ -125,6 +125,9 @@ export class ContainerComponent {
   createdFieldView: any;
   createdField: any;
   tabId!: string;
+  headerContents: any;
+  partialEdit: any;
+  readSource: any;
   constructor(
     private commonService: CommonService,
     private backendService: BackendService,
@@ -1446,7 +1449,11 @@ export class ContainerComponent {
         (inputId == '5' && dropId! == 'compenents') ||
         (inputId == '16' && dropId! == 'compenents')
           ? '323px'
-          : '248px', //greater height for valuetype and form header(form header configs not implemented yet)
+          : inputId == '8' && dropId !== 'components'
+            ? '400px'
+            : inputId == '5' && dropId == 'components'
+              ? '435px'
+              : '350px', //greater height for valuetype and form header(form header configs not implemented yet)
       width: '320px',
       data: {
         id:
@@ -1455,13 +1462,47 @@ export class ContainerComponent {
           inputId == '6' ||
           inputId == '8'
             ? inputId
-            : null,    
+            : inputId == '5' && dropId == 'components'
+              ? inputId
+              : null,
         item: item,
+        componentType:
+          inputId == '6' || inputId == '8'
+            ? 'o2mm2m'
+            : inputId == '5' && dropId == 'components'
+              ? 'components'
+              : null,
       },
     });
 
     openDialog.afterClosed().subscribe((result) => {
       console.log('afterclose of newfieldmodal', result);
+      if (
+        result &&
+        result.item &&
+        result.item.data[0] &&
+        result.item.data[0]['headerContents'] &&
+        result.item.data[0]['headerContents'].length > 0
+      ) {
+        this.headerContents = result.item.data[0]['headerContents'];
+      }
+      if (
+        result &&
+        result.item &&
+        result.item.data[0] &&
+        result.item.data[0]['partialEdit'] &&
+        result.item.data[0]['partialEdit'] != undefined
+      ) {
+        this.partialEdit = result.item.data[0]['partialEdit'];
+      }
+      if (
+        result &&
+        result.item &&
+        result.item.data[0] &&
+        result.item.data[0]['readSource'] != undefined
+      ) {
+        this.readSource = result.item.data[0]['readSource'];
+      }
       if (result != null || result != undefined) {
         this.dialogFieldDropped = false;
         const fieldName = result.item.data[0].name;
@@ -1575,8 +1616,9 @@ export class ContainerComponent {
                 collection: 'fields',
               };
 
-              this.commonService.setMagicModeLoaderListener(true);
-              this.createFieldsForTable(apiData, dropId, droppedWidget);
+              this.commonService.setMagicModeLoaderListener(true); //!Commented for deriving logic for table softcode
+
+              this.createFieldsForTable(apiData, dropId, droppedWidget); //!Commented for deriving logic for table softcode
             }
           });
         } else if (dropId == 'components' && inputId == '5') {
@@ -1728,7 +1770,7 @@ export class ContainerComponent {
           //this is a table
           if (data.data.fType == 19) {
             tableField = data.data;
-            let viewObject1 = {
+            let viewObject1: any = {
               '1240': {
                 elementType: 3,
                 layout: {
@@ -1746,6 +1788,13 @@ export class ContainerComponent {
                 isVisible: true,
               },
             };
+            viewObject1 = {
+              ...viewObject1,
+              headerContents: this.headerContents,
+              partialEdit: this.partialEdit,
+              readSource: this.readSource,
+            };
+
             fieldViewData.push({
               fields_id: data.data._id,
               name: data.data._id,
@@ -1753,7 +1802,7 @@ export class ContainerComponent {
             });
 
             tableCardField = data.data;
-            let viewObject2 = {
+            let viewObject2: any = {
               '1240': {
                 layout: {
                   x: 0,
@@ -1765,6 +1814,13 @@ export class ContainerComponent {
                 isVisible: true,
               },
             };
+            viewObject2 = {
+              ...viewObject2,
+              headerContents: this.headerContents,
+              partialEdit: this.partialEdit,
+              readSource: this.readSource,
+            };
+
             fieldViewData.push({
               fields_id: data.data._id,
               name: data.data._id,
@@ -1841,7 +1897,7 @@ export class ContainerComponent {
           //this is a table
           if (data.data.fType == 100) {
             tableField = data.data;
-            let viewObject = {
+            let viewObject: any = {
               '1240': {
                 elementType: 3,
                 layout: {
@@ -1859,6 +1915,12 @@ export class ContainerComponent {
                 isVisible: true,
               },
             };
+            if (this.headerContents && this.headerContents.length > 0) {
+              viewObject = {
+                ...viewObject,
+                headerContents: this.headerContents,
+              };
+            }
             fieldViewData.push({
               fields_id: data.data._id,
               name: data.data._id,
@@ -1866,7 +1928,7 @@ export class ContainerComponent {
             });
           } else if (data.data.fType != 100) {
             tableCardField = data.data;
-            let viewObject = {
+            let viewObject: any = {
               '1240': {
                 layout: {
                   x: 0,
@@ -1878,6 +1940,7 @@ export class ContainerComponent {
                 isVisible: true,
               },
             };
+            viewObject = { ...viewObject, headerContents: this.headerContents };
             fieldViewData.push({
               fields_id: data.data._id,
               name: data.data._id,
@@ -2660,7 +2723,7 @@ export class ContainerComponent {
             ),
           );
 
-          console.log('ON CHANGE HAS BEEN CALLED ',this.containerFieldChangeDueToReorder,this.containerFieldChangeDueToDelete);
+          console.log('ON CHANGE HAS BEEN CALLED');
 
           this.commonService.setMagicModeLoaderListener(false);
 

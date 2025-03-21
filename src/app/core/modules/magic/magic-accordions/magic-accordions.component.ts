@@ -1503,24 +1503,33 @@ export class MagicAccordionsComponent implements OnInit, OnChanges {
           fType = this.element.fType;
         }
       }
-      let valueoptions = this.allValReps.filter(
-        (item) => {
-          // Check if the item's visibleTypes includes the current fType
-          if (item.visibleTypes.includes(this.element.fType)) {
-            // Get the visibleParentGrids for the current fType from visibleFTypesPerParentGrids
-            const visibleParentGridsForFType = item.visibleFTypesPerParentGrids[this.element.fType]?.visibleParentGrids;
-      
-            // Check if the visibleParentGrids for the current fType includes the parent grid type
-            if (visibleParentGridsForFType && visibleParentGridsForFType.includes(
-              REV_GRID_TYPES[this.gridElement?.parentGrid]
-            )) {
-              return true; // Include this item in the filtered results
-            }
+      let valueoptions = this.allValReps.filter((item) => {
+        // Check if the item's visibleTypes includes the current fType
+        if (item.visibleTypes.includes(this.element.fType)) {
+          // Get the visibleParentGrids for the current fType from visibleFTypesPerParentGrids
+          const visibleParentGridsForFType =
+            item.visibleFTypesPerParentGrids[this.element.fType]
+              ?.visibleParentGrids;
+
+          // Check if the visibleParentGrids for the current fType includes the parent grid type
+          if (
+            visibleParentGridsForFType &&
+            visibleParentGridsForFType.includes(
+              REV_GRID_TYPES[this.gridElement?.parentGrid],
+            )
+          ) {
+            return true; // Include this item in the filtered results
           }
-          return false; // Exclude this item from the filtered results
         }
+        return false; // Exclude this item from the filtered results
+      });
+      console.log(
+        'LOGGING VALOPTIONS',
+        valueoptions,
+        this.allValReps,
+        this.gridElement?.parentGrid,
+        this.element.fType,
       );
-      console.log("LOGGING VALOPTIONS", valueoptions,this.allValReps,this.gridElement?.parentGrid,this.element.fType);
       //Handling exceptional case for m2o and dbType influx
       if (
         this.element.fType === 7 &&

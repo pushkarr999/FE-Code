@@ -389,7 +389,7 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
     {
       key: 'readSource',
       valRepresentation: 20,
-      visibleType: [103],
+      visibleType: [103, 19],
       name: 'Source For Fetch',
       edit: { isEditable: true },
       valueOptions: [
@@ -431,9 +431,33 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
       placeHolder: 'Choose form header',
     },
     {
+      key: 'headerContents',
+      valRepresentation: 20,
+      fType: 16,
+      visibleType: [19, 8, 6],
+      name: 'Header Content',
+      edit: { isEditable: true },
+      fValue: [],
+      valueOptions: [
+        // { key: 0, label: 'Name' },
+        // { key: 1, label: 'Fetch button' },
+        // { key: 2, label: 'Paginator' },
+        // { key: 3, label: 'Kebab Menu' },
+        // { key: 4, label: 'Add' },
+        // { key: 5, label: 'Remove' },
+        // { key: 6, label: 'Export' },
+        // { key: 7, label: 'Edit toggle' },
+        // { key: 8, label: 'Save button' },
+        // { key: 9, label: 'Add Rows' },
+        // { key: 10, label: 'Delete Rows' }
+      ],
+      isMultiSelect: true,
+      placeHolder: 'Choose form header',
+    },
+    {
       key: 'partialEdit',
       valRepresentation: 6,
-      visibleType: [103],
+      visibleType: [103, 19],
       name: 'Partial Edit',
       edit: { isEditable: true },
       fValue: false,
@@ -466,6 +490,20 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
       ],
       edit: { isEditable: true },
     },
+  ];
+  headerContentsValueOptions: any = [
+    { key: 0, label: 'Name', visibleTypes: [] },
+    { key: 1, label: 'Refresh button', visibleTypes: [] },
+    { key: 2, label: 'Paginator', visibleTypes: [] },
+    { key: 3, label: 'Kebab Menu', visibleTypes: [] },
+    { key: 4, label: 'Add', visibleTypes: [] },
+    { key: 5, label: 'Remove', visibleTypes: [6, 8] },
+    { key: 6, label: 'Export', visibleTypes: [6, 8] },
+    { key: 7, label: 'Edit toggle', visibleTypes: [19] },
+    { key: 8, label: 'Save button', visibleTypes: [19] },
+    { key: 9, label: 'Add Rows', visibleTypes: [19] },
+    { key: 10, label: 'Delete Rows', visibleTypes: [19] },
+    { key: 11, label: 'Fetch ', visibleTypes: [19] },
   ];
   fieldsTabProperties: FieldInterface[] = [
     {
@@ -735,6 +773,7 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
   viewMapTabCopy: any = {};
   isError: boolean = false;
   completeElement: any;
+  isDataTable: boolean = false;
   showHiddenElements(event: any, key: string | undefined) {
     if (key == 'showHiddenElements') {
       this.commonService.setHiddenElements(event);
@@ -1494,7 +1533,28 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
         ) => {
           this.previousFieldView = element.field;
           this.completeElement = element;
+          let headerOptions = this.headerContentsValueOptions.filter(
+            (item: any) =>
+              item.visibleTypes.includes(this.completeElement?.field?.fType),
+          );
+          let modelFields = this.commonService.getNavbarFieldsData();
+          const matchedField = modelFields.find(
+            (field) =>
+              field.key === this.completeElement?.field?.relation?.source,
+          );
 
+          const recordType = matchedField ? matchedField.recordType : null; // Return recordType if found, otherwise null
+          if (recordType != null && recordType == 1) {
+            this.isDataTable = true;
+          } else {
+            this.isDataTable = false;
+          }
+          console.log('PRINTING HEADEROPTIONS', headerOptions, matchedField);
+          this.fieldsViewProperties = this.fieldsViewProperties.map((item) =>
+            item.key === 'headerContents'
+              ? { ...item, valueOptions: headerOptions }
+              : item,
+          );
           //to conditionally show edit visualization and read visualization dropdown for table columns only
           if (element?.gridType == 'column') {
             this.isColumn = true;
@@ -2265,6 +2325,14 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
     if (this.selectedElement.fType != 103 && fieldviews['formType']) {
       delete fieldviews['formType'];
     }
+    if (
+      this.selectedElement.fType != 19 &&
+      this.selectedElement.fType != 8 &&
+      this.selectedElement.fType != 6 &&
+      fieldviews['headerContents']
+    ) {
+      delete fieldviews['headerContents'];
+    }
     const userCredentials = this.commonService.getUserCredentials();
     let data = {
       _id: this.selectedElement.fieldviews_id,
@@ -2281,8 +2349,33 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
       // "viewMapId": "00000001",
       // query: [['_id', 'in', [this.selectedElement.fieldviews_id]]],
     };
-
+    console.log('Fieldviews for update in navbar', fieldviews);
+    if (fieldviews && fieldviews.headerContents) {
+      switch (this.selectedElement.fType) {
+        case 19:
+          // fieldviews.headerContents.push(0,2)
+          fieldviews.headerContents = Array.from(
+            new Set([...fieldviews.headerContents, ...[0, 2]]),
+          );
+          break;
+        case 8:
+          if (!this.isDataTable) {
+            // fieldviews.headerContents.push(0,2)
+            fieldviews.headerContents = Array.from(
+              new Set([...fieldviews.headerContents, ...[0, 2]]),
+            );
+          }
+          break;
+        case 6:
+          // fieldviews.headerContents.push(0,2)
+          fieldviews.headerContents = Array.from(
+            new Set([...fieldviews.headerContents, ...[0, 2]]),
+          );
+          break;
+      }
+    }
     this.commonService.setMagicModeLoaderListener(true);
+
     this.backendService.updateAPI(fieldViewData).subscribe(
       (fieldResult: any) => {
         let apiResponse = returnAPIStatus(fieldResult.data);

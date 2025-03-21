@@ -1238,7 +1238,7 @@ export class MainComponent {
               );
             }
           });
-          console.log(this.commonService.getNavbarFields(),'checkingnavdata')
+          console.log(this.commonService.getNavbarFields(), 'checkingnavdata');
         } else {
           this.snackBar.openFromComponent(
             ToasterComponent,
@@ -1557,80 +1557,82 @@ export class MainComponent {
 
     const magicModeAccess = this.commonService.getMagicModeAccess();
 
-    if(magicModeAccess !== undefined && magicModeAccess !== null && magicModeAccess == true) {
-      
-          if (!this.magicModeEnabled) {
-            // this.developerModeEnabled = false;
-            this.viewMapRecordField.fValue = false;
-            console.log('Setting into magic mode', this.developerModeEnabled);
-            localStorage.setItem('viewMapMode', 'false');
-            this.developerModeEnabled
-              ? this.commonService.setDeveloperModeSubscription(
-                  this.developerModeEnabled,
-                )
-              : this.commonService.setDeveloperModeSubscription(false);
-            this.commonService.setViewmapModeSubscription(false);
-      
-            this.isLoading = true;
-            // this.magicModeEnabled = true; // not needed
-      
-            let passObject = {
-              isMagicEnabled: true,
-            };
-      
-            // this.location.go('magic' + this.router.url);
-            this.commonService.setMagicModeToggle(passObject);
-      
-            if (this.router.url.includes('graphical?')) {
-              let url = this.router.url;
-              url = url.replaceAll('/graphical?', '/detail?');
-              // console.log("THIS IS THE ROUTE",this.route, this.router.url, url);
-      
-              this.router
-                .navigateByUrl('/loader', { skipLocationChange: true })
-                .then(() => {
-                  this.router.navigateByUrl(url);
-                });
-            } else {
-              this.router.navigate([], {
-                relativeTo: this.route,
-                queryParams: {
-                  magic: true,
-                  developer: this.developerModeEnabled,
-                },
-                queryParamsHandling: 'merge',
-                // preserve the existing query params in the route
-                skipLocationChange: false,
-                // do not trigger navigation
-              });
-            }
-          } else {
-            if (this.router.url.includes('graphical?')) {
-              let url = this.router.url;
-              url = url.replaceAll('/graphical?', '/detail?');
-              // console.log("THIS IS THE ROUTE",this.route, this.router.url, url);
-      
-              this.router
-                .navigateByUrl('/loader', { skipLocationChange: true })
-                .then(() => {
-                  this.router.navigateByUrl(url);
-                });
-            } else {
-              this.router.navigate([], {
-                relativeTo: this.route,
-                queryParams: {
-                  magic: true,
-                  developer: this.developerModeEnabled, // Comment later
-                },
-                queryParamsHandling: 'merge',
-                // preserve the existing query params in the route
-                skipLocationChange: false,
-                // do not trigger navigation
-              });
-            }
-          } 
-    }
-    else{
+    if (
+      magicModeAccess !== undefined &&
+      magicModeAccess !== null &&
+      magicModeAccess == true
+    ) {
+      if (!this.magicModeEnabled) {
+        // this.developerModeEnabled = false;
+        this.viewMapRecordField.fValue = false;
+        console.log('Setting into magic mode', this.developerModeEnabled);
+        localStorage.setItem('viewMapMode', 'false');
+        this.developerModeEnabled
+          ? this.commonService.setDeveloperModeSubscription(
+              this.developerModeEnabled,
+            )
+          : this.commonService.setDeveloperModeSubscription(false);
+        this.commonService.setViewmapModeSubscription(false);
+
+        this.isLoading = true;
+        // this.magicModeEnabled = true; // not needed
+
+        let passObject = {
+          isMagicEnabled: true,
+        };
+
+        // this.location.go('magic' + this.router.url);
+        this.commonService.setMagicModeToggle(passObject);
+
+        if (this.router.url.includes('graphical?')) {
+          let url = this.router.url;
+          url = url.replaceAll('/graphical?', '/detail?');
+          // console.log("THIS IS THE ROUTE",this.route, this.router.url, url);
+
+          this.router
+            .navigateByUrl('/loader', { skipLocationChange: true })
+            .then(() => {
+              this.router.navigateByUrl(url);
+            });
+        } else {
+          this.router.navigate([], {
+            relativeTo: this.route,
+            queryParams: {
+              magic: true,
+              developer: this.developerModeEnabled,
+            },
+            queryParamsHandling: 'merge',
+            // preserve the existing query params in the route
+            skipLocationChange: false,
+            // do not trigger navigation
+          });
+        }
+      } else {
+        if (this.router.url.includes('graphical?')) {
+          let url = this.router.url;
+          url = url.replaceAll('/graphical?', '/detail?');
+          // console.log("THIS IS THE ROUTE",this.route, this.router.url, url);
+
+          this.router
+            .navigateByUrl('/loader', { skipLocationChange: true })
+            .then(() => {
+              this.router.navigateByUrl(url);
+            });
+        } else {
+          this.router.navigate([], {
+            relativeTo: this.route,
+            queryParams: {
+              magic: true,
+              developer: this.developerModeEnabled, // Comment later
+            },
+            queryParamsHandling: 'merge',
+            // preserve the existing query params in the route
+            skipLocationChange: false,
+            // do not trigger navigation
+          });
+        }
+      }
+    } else {
       this.snackBar.openFromComponent(ToasterComponent, {
         duration: 5000,
         horizontalPosition: 'start',
@@ -1638,8 +1640,7 @@ export class MainComponent {
         data: {
           isError: true,
           title: 'Access Denied',
-          message:
-            'This User Doesn\'t have access to Magic Mode.',
+          message: "This User Doesn't have access to Magic Mode.",
         },
       });
     }

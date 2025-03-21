@@ -41,7 +41,11 @@
     ></app-expression>
     <!-- isMagicMode ? 'addNew' :  -->
     <div
-      [ngClass]="(expressionBuilderArray | keyvalue)?.length ? 'addNewUC':'addNewUCEmpty'"
+      [ngClass]="
+        (expressionBuilderArray | keyvalue)?.length
+          ? 'addNewUC'
+          : 'addNewUCEmpty'
+      "
       style="cursor: pointer"
       *ngIf="!isLoading"
       (click)="addNewRule()"

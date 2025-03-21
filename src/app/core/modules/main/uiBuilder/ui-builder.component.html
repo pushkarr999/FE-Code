@@ -201,10 +201,8 @@
           *ngIf="
             item.value['1240'].layout !== undefined &&
             item.value['1240'].valRepresentation !== undefined &&
-
             ((magicModeEnabled && !item.value['1240'].isVisible) ||
-              item.value['1240'].isVisible) 
-              &&
+              item.value['1240'].isVisible) &&
             (VAL_REPRESENTATION[item.value['1240'].valRepresentation] ===
               'BUTTON' ||
               VAL_REPRESENTATION[item.value['1240'].valRepresentation] ===

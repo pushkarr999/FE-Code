@@ -991,10 +991,10 @@ export class TabsComponent implements AfterViewInit {
       // Scroll to the right if the tab is beyond the visible range
       if (index > this.visibleTabEnd) {
         // if (hamburger) {
-          containerElement.scrollBy({
-            left: (index - this.visibleTabEnd) * this.tabWidth,
-            behavior: 'smooth',
-          });
+        containerElement.scrollBy({
+          left: (index - this.visibleTabEnd) * this.tabWidth,
+          behavior: 'smooth',
+        });
         // }
         this.visibleTabStart = index - this.noOfTabs + 1;
         this.visibleTabEnd = this.visibleTabStart + this.noOfTabs - 1;
@@ -1004,10 +1004,10 @@ export class TabsComponent implements AfterViewInit {
       // Scroll to the left if the tab is before the visible range
       if (index < this.visibleTabStart) {
         // if (hamburger) {
-          containerElement.scrollBy({
-            left: -(this.visibleTabStart - index) * this.tabWidth,
-            behavior: 'smooth',
-          });
+        containerElement.scrollBy({
+          left: -(this.visibleTabStart - index) * this.tabWidth,
+          behavior: 'smooth',
+        });
         // }
         this.visibleTabStart = index;
         this.visibleTabEnd = this.visibleTabStart + this.noOfTabs - 1;

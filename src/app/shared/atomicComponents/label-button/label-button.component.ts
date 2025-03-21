@@ -97,7 +97,7 @@ export class LabelButtonComponent implements ControlValueAccessor {
         },
         valueType: valueType,
         title: this.selectedElement?.name,
-        inMagicModal: this.inMagicModal
+        inMagicModal: this.inMagicModal,
       },
     });
   }

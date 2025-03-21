@@ -292,8 +292,8 @@ export class MagicExpressionBuilderComponent implements OnInit {
     };
 
     //this is in case of filters
-    if(this.elementData.element.fType == 14){
-      data['collection'] = 'fields'
+    if (this.elementData.element.fType == 14) {
+      data['collection'] = 'fields';
     }
 
     if (this.elementData.viewmapId != null) {
@@ -308,7 +308,7 @@ export class MagicExpressionBuilderComponent implements OnInit {
     }
     console.log('EXPRESSION COMPARISON', initialValue, this.expression);
     let isInsideTable = false;
-    if(this.elementData['isInsideTable'] != undefined){
+    if (this.elementData['isInsideTable'] != undefined) {
       isInsideTable = this.elementData['isInsideTable'];
     }
     if (initialValue != this.expression && !isInsideTable) {
@@ -317,50 +317,50 @@ export class MagicExpressionBuilderComponent implements OnInit {
           let apiResponse = returnAPIStatus(data.data);
           if (apiResponse.success) {
             this.commonService.setCodeUpdate(this.expression);
-            this.socketService.emitData(
-              {
-                [this.elementData.element.key]: this.expression,
-                _id: id && id !== undefined ? id : this.elementData.element._id,
-              }
-            );
+            this.socketService.emitData({
+              [this.elementData.element.key]: this.expression,
+              _id: id && id !== undefined ? id : this.elementData.element._id,
+            });
             this.dialogRef.close();
             this.snackBar.openFromComponent(
               ToasterComponent,
               showAPIStatus(
                 data.data || [{ isSuccess: true }],
                 data.message,
-                'Update'
-              )
+                'Update',
+              ),
             );
           } else {
             this.snackBar.openFromComponent(
               ToasterComponent,
               showAPIStatus(
                 [],
-                data.data?.[apiResponse.failedIndex || 0]?.message || "An error occurred"
-              )
+                data.data?.[apiResponse.failedIndex || 0]?.message ||
+                  'An error occurred',
+              ),
             );
           }
         },
         (error: any) => {
           this.snackBar.openFromComponent(
             ToasterComponent,
-            showAPIStatus([], error?.error?.message || "An unexpected error occurred", 'Update')
+            showAPIStatus(
+              [],
+              error?.error?.message || 'An unexpected error occurred',
+              'Update',
+            ),
           );
           console.error('Error while saving expression:', error);
-        }
+        },
       );
-      
-    } else if(initialValue != this.expression && isInsideTable){
+    } else if (initialValue != this.expression && isInsideTable) {
       this.commonService.setCodeUpdate(this.expression);
-      this.socketService.emitData(
-        {
-          [this.elementData.element.key]: this.expression,
-          _id: id && id !== undefined ? id : this.elementData.element._id,
-        }
-      );
+      this.socketService.emitData({
+        [this.elementData.element.key]: this.expression,
+        _id: id && id !== undefined ? id : this.elementData.element._id,
+      });
       this.dialogRef.close();
-    } else{
+    } else {
       this.dialogRef.close();
     }
   }
@@ -560,10 +560,11 @@ export class MagicExpressionBuilderComponent implements OnInit {
         // data['fields']['listTable']['query'] += ` or key in [${filteredFields
         //   .map((ef) => `'${ef}'`)
         //   .join(', ')}]`;
-        
-        data['fields']['listTable']['query'] = `(${dbConfigExpr} and state eq 0 and fType in [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 17, 18]) or (${dbConfigExpr} and state eq 0 and key in [${filteredFields
-          .map((ef) => `'${ef}'`)
-          .join(', ')}])`
+
+        data['fields']['listTable']['query'] =
+          `(${dbConfigExpr} and state eq 0 and fType in [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 17, 18]) or (${dbConfigExpr} and state eq 0 and key in [${filteredFields
+            .map((ef) => `'${ef}'`)
+            .join(', ')}])`;
       }
     }
     this.isLoading = true;

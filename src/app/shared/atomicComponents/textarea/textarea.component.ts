@@ -89,7 +89,7 @@ export class TextareaComponent implements ControlValueAccessor {
 
   openExpressionBuilder() {
     let isInsideTable = false;
-    if(this.tableInput != undefined){
+    if (this.tableInput != undefined) {
       isInsideTable = true;
     }
     if (this.magicModeEnabled && !this.inMagicModal) {
@@ -97,14 +97,22 @@ export class TextareaComponent implements ControlValueAccessor {
         height: '75vh', // '80%', // 55rem
         width: '75vw', //'79%', // 35rem
         panelClass: 'custom-panel-class',
-        data: { element: this.selectedElement, viewmapId: this.viewMapId, isInsideTable: isInsideTable},
+        data: {
+          element: this.selectedElement,
+          viewmapId: this.viewMapId,
+          isInsideTable: isInsideTable,
+        },
       }) as any;
     } else if (!this.magicModeEnabled || this.inMagicModal) {
       this.dialogRef = this.dialog.open(MagicExpressionBuilderComponent, {
         height: '79.53%', // 55rem
         width: '79.1%', // 35rem
         panelClass: '',
-        data: { element: this.element, viewmapId: this.viewMapId,  isInsideTable: isInsideTable },
+        data: {
+          element: this.element,
+          viewmapId: this.viewMapId,
+          isInsideTable: isInsideTable,
+        },
       }) as any;
     }
   }
@@ -152,12 +160,12 @@ export class TextareaComponent implements ControlValueAccessor {
         },
       });
       this.dialogRef.afterClosed().subscribe((result) => {
-        console.log("CLOSING CODE EDITOR",result)
-        if(result!=undefined){
+        console.log('CLOSING CODE EDITOR', result);
+        if (result != undefined) {
           // this.valueChanged(this.element.fValue)
           // this.commonService.setUpdateModalData()
-          }
-      })
+        }
+      });
     } else if (!this.magicModeEnabled || this.inMagicModal) {
       this.dialogRef = this.dialog.open(PopupComponent, {
         height: '75vh', //'44.18rem', // 55rem
@@ -201,11 +209,11 @@ export class TextareaComponent implements ControlValueAccessor {
         },
       });
       this.dialogRef.afterClosed().subscribe((result) => {
-        console.log("CLOSING CODE EDITOR",result)
-        if(result!=undefined){
+        console.log('CLOSING CODE EDITOR', result);
+        if (result != undefined) {
           // this.valueChanged(this.element.fValue)
-          }
-      })
+        }
+      });
     }
   }
   openJsonEditor() {
@@ -250,11 +258,11 @@ export class TextareaComponent implements ControlValueAccessor {
       },
     });
     this.dialogRef.afterClosed().subscribe((result) => {
-      console.log("CLOSING CODE EDITOR",result)
-      if(result!=undefined){
-      // this.valueChanged(this.element.fValue)
+      console.log('CLOSING CODE EDITOR', result);
+      if (result != undefined) {
+        // this.valueChanged(this.element.fValue)
       }
-    })
+    });
   }
   openValOptions(valOptions: any) {
     let action = 'edit';

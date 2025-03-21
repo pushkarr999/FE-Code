@@ -212,7 +212,7 @@ export class CommonService {
   url!: any;
   currentView!: any;
   socketConnected: any;
-    modalUpdateData: any;
+  modalUpdateData: any;
 
   setmagicNavbarData(data: any, collection: string) {
     const subscriptionData = {
@@ -224,8 +224,8 @@ export class CommonService {
   getMagicNavbarDataSubscription() {
     return this.magicNavbarDataSubscription.asObservable();
   }
-  setUpdateModalData(data:any){
-    this.modalUpdateData=data
+  setUpdateModalData(data: any) {
+    this.modalUpdateData = data;
   }
   getModalUpdateData() {
     return this.modalUpdateData;
@@ -418,7 +418,7 @@ export class CommonService {
   }
 
   setGlobalFormNewValue(formKey: string, value: any) {
-    console.log("Setting new value for form",formKey,value)
+    console.log('Setting new value for form', formKey, value);
     this.globalFormValue.newValue[formKey] = structuredClone(value);
   }
 
@@ -1515,11 +1515,11 @@ export class CommonService {
     console.log('Set whole url ', url);
     this.wholeUrl = url;
   }
-  
+
   getWholeUrl() {
     return this.wholeUrl;
   }
-  
+
   setHardwareFormDisable(value: boolean) {
     this.hardwareFormDisable.next(value);
   }
