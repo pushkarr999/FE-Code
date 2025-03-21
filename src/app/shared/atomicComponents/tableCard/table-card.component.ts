@@ -1541,8 +1541,14 @@ export class TableCardComponent {
       structuredClone(rows),
       structuredClone(this.oldM2mRows),
     );
-    this.parseValuesAsPerType(rows);
-    this.parseValuesAsPerType(this.oldM2mRows);
+    rows.forEach((row:any)=>{
+
+      this.parseValuesAsPerType(row);
+    })
+    this.oldM2mRows.forEach((row:any)=>{
+      this.parseValuesAsPerType(row);
+    })
+    console.log('parseValuesAsPerType done')
     for (let key in rows) {
       // if (this.tablefValue.length >= key) {
       if (this.oldM2mRows[key]) {
@@ -1557,8 +1563,8 @@ export class TableCardComponent {
       console.log(
         'These are unequal objects',
         unequalObjects,
-        rows[key],
-        this.oldM2mRows[key],
+        structuredClone(rows[key]),
+        structuredClone(this.oldM2mRows[key]),
       );
 
       if (Object.keys(unequalObjects).length > 0) {
@@ -2471,12 +2477,14 @@ export class TableCardComponent {
       let fType = childs[key]?.fType;
       let objKey = childs[key]?.key;
       if (fType == 7) {
-        if (data[key] && typeof data[key] == 'object') {
-          data[key] = data[key]._id;
+        if ((data[key] && typeof data[key] == 'object') || (data[objKey] && typeof data[objKey] == 'object')) {
+          console.log("parseValuesAsPerType ", data, fType, key,objKey)
+          data[key || objKey] = data[key || objKey]._id;
         }
       }
     }
   }
+ 
   //this calls delete in aoo
   deleteRowsArrayOfObjects() {
     const deleteDialog = this.dialog.open(DeleteFilterModalComponent, {

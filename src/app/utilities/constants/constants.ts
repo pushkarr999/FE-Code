@@ -1856,250 +1856,340 @@ export const EMPTY_VALUES_PER_VALUETYPE: any = {
   9: [],
 };
 export const ALL_VALREPS_FOR_MAGIC_ACCORDION: any[] = [
-  // 0: 'ui',
-  // 1: 'form',
-  // 2: 'table',
-  // 3: 'tab',
-  // 4: 'container',
-  // 5: 'tabs',
-  // 6: 'column',
-  // 7: 'accordion',
   {
     key: 0,
-    label: 'Text',
+    label: "Text",
     valRepresentation: 0,
     canEdit: true,
-    visibleTypes: [1, 2, 3],
-    visibleParentGrids: [1, 4, 2],
+    visibleTypes: [1, 2, 3, 0,4,16,7 ],
+    visibleFTypesPerParentGrids: {
+      1: { visibleParentGrids: [1, 4, 2] },
+      2: { visibleParentGrids: [1, 4, 2] },
+      3: { visibleParentGrids: [1, 4, 2] },
+      0: { visibleParentGrids: [2] },
+      4: { visibleParentGrids: [2] },
+      16: { visibleParentGrids: [2] },
+      7: { visibleParentGrids: [2] },
+     
+    }
   },
-
   {
     key: 2,
-    label: 'Button',
+    label: "Button",
     valRepresentation: 2,
-
     canEdit: true,
     visibleTypes: [1, 2, 3],
-    visibleParentGrids: [1, 2],
+    visibleFTypesPerParentGrids: {
+      1: { visibleParentGrids: [1, 2] },
+      2: { visibleParentGrids: [1, 2] },
+      3: { visibleParentGrids: [1, 2] }
+    }
   },
   {
     key: 6,
-    label: 'Check Box',
+    label: "Check Box",
     valRepresentation: 6,
     canEdit: true,
     visibleTypes: [0, 4],
-    visibleParentGrids: [1],
+    visibleFTypesPerParentGrids: {
+      0: { visibleParentGrids: [1] },
+      4: { visibleParentGrids: [1] }
+    }
   },
   {
     key: 8,
-    label: 'Chip',
+    label: "Chip",
     valRepresentation: 8,
     canEdit: true,
-    visibleTypes: [1, 2, 3,4],
-    visibleParentGrids: [1, 4, 2],
+    visibleTypes: [1, 2, 3, 4],
+    visibleFTypesPerParentGrids: {
+      1: { visibleParentGrids: [1, 4, 2] },
+      2: { visibleParentGrids: [1, 4, 2] },
+      3: { visibleParentGrids: [1, 4, 2] },
+      4: { visibleParentGrids: [1, 4] }
+    }
   },
   {
     key: 9,
-    label: 'Switchable Chip',
+    label: "Switchable Chip",
     valRepresentation: 9,
     canEdit: true,
     visibleTypes: [0],
-    visibleParentGrids: [1, 4, 2],
+    visibleFTypesPerParentGrids: {
+      0: { visibleParentGrids: [1, 4] }
+    }
   },
   {
     key: 11,
-    label: 'Text Box',
+    label: "Text Box",
     valRepresentation: 11,
     canEdit: true,
     visibleTypes: [1, 2, 3],
-    visibleParentGrids: [1, 4],
+    visibleFTypesPerParentGrids: {
+      1: { visibleParentGrids: [1, 4] },
+      2: { visibleParentGrids: [1, 4] },
+      3: { visibleParentGrids: [1, 4] }
+    }
   },
   {
     key: 12,
-    label: 'Text Area',
+    label: "Text Area",
     valRepresentation: 12,
     canEdit: true,
     visibleTypes: [1, 2, 3],
-    visibleParentGrids: [1, 4],
+    visibleFTypesPerParentGrids: {
+      1: { visibleParentGrids: [1, 4] },
+      2: { visibleParentGrids: [1, 4] },
+      3: { visibleParentGrids: [1, 4] }
+    }
   },
   {
     key: 13,
-    label: 'Radio Button',
+    label: "Radio Button",
     valRepresentation: 13,
     canEdit: true,
     visibleTypes: [0, 4],
-    visibleParentGrids: [1, 4],
+    visibleFTypesPerParentGrids: {
+      0: { visibleParentGrids: [1, 4] },
+      4: { visibleParentGrids: [1, 4] }
+    }
   },
   {
     key: 16,
-    label: 'Date Picker',
+    label: "Date Picker",
     valRepresentation: 16,
     canEdit: true,
     visibleTypes: [17],
-    visibleParentGrids: [1, 4],
+    visibleFTypesPerParentGrids: {
+      17: { visibleParentGrids: [1, 4] }
+    }
   },
   {
     key: 17,
-    label: 'Time Picker',
+    label: "Time Picker",
     valRepresentation: 17,
     canEdit: true,
     visibleTypes: [18],
-    visibleParentGrids: [1, 4],
+    visibleFTypesPerParentGrids: {
+      18: { visibleParentGrids: [1, 4] }
+    }
   },
   {
     key: 18,
-    label: 'Date and Time Picker',
+    label: "Date and Time Picker",
     valRepresentation: 18,
     canEdit: true,
     visibleTypes: [5],
-    visibleParentGrids: [1, 4],
+    visibleFTypesPerParentGrids: {
+      5: { visibleParentGrids: [1, 4] }
+    }
   },
   {
     key: 19,
-    label: 'Toggle Button',
+    label: "Toggle Button",
     valRepresentation: 19,
     canEdit: true,
     visibleTypes: [0, 4],
-    visibleParentGrids: [1, 4],
+    visibleFTypesPerParentGrids: {
+      0: { visibleParentGrids: [1, 4, 2] },
+      4: { visibleParentGrids: [1, 4] }
+    }
   },
   {
     key: 20,
-    label: 'Dropdown',
+    label: "Dropdown",
     valRepresentation: 20,
     canEdit: true,
     visibleTypes: [0, 4, 7],
-    visibleParentGrids: [1, 4],
+    visibleFTypesPerParentGrids: {
+      0: { visibleParentGrids: [1, 4] },
+      4: { visibleParentGrids: [1, 4] },
+      7: { visibleParentGrids: [1, 4] }
+    }
   },
   {
     key: 28,
-    label: 'Code Editor',
+    label: "Code Editor",
     valRepresentation: 28,
     canEdit: true,
     visibleTypes: [3, 9],
-    visibleParentGrids: [1, 4],
+    visibleFTypesPerParentGrids: {
+      3: { visibleParentGrids: [1, 4] },
+      9: { visibleParentGrids: [1, 4] }
+    }
   },
   {
     key: 29,
-    label: 'Password Text Box',
+    label: "Password Text Box",
     valRepresentation: 29,
     canEdit: true,
     visibleTypes: [1, 2, 3],
-    visibleParentGrids: [1, 4],
+    visibleFTypesPerParentGrids: {
+      1: { visibleParentGrids: [1, 4,2] },
+      2: { visibleParentGrids: [1, 4,2] },
+      3: { visibleParentGrids: [1, 4,2] }
+    }
   },
   {
     key: 30,
-    label: 'Text Box with Copy',
+    label: "Text Box with Copy",
     valRepresentation: 30,
     canEdit: true,
     visibleTypes: [1, 2, 3],
-    visibleParentGrids: [1, 4],
+    visibleFTypesPerParentGrids: {
+      1: { visibleParentGrids: [1, 4, 2] },
+      2: { visibleParentGrids: [1, 4] },
+      3: { visibleParentGrids: [1, 4,2] }
+    }
   },
   {
     key: 38,
-    label: 'Multi Check Box',
+    label: "Multi Check Box",
     valRepresentation: 38,
     canEdit: true,
     visibleTypes: [8, 16],
-    visibleParentGrids: [1],
+    visibleFTypesPerParentGrids: {
+      8: { visibleParentGrids: [1] },
+      16: { visibleParentGrids: [1] }
+    }
   },
   {
     key: 39,
-    label: 'Dropdown (Multi Select)',
+    label: "Dropdown (Multi Select)",
     valRepresentation: 39,
     canEdit: true,
     visibleTypes: [8, 16],
-    visibleParentGrids: [1],
+    visibleFTypesPerParentGrids: {
+      8: { visibleParentGrids: [1] },
+      16: { visibleParentGrids: [1] }
+    }
   },
   {
     key: 46,
-    label: 'Related Text',
+    label: "Related Text",
     valRepresentation: 46,
     canEdit: true,
-    visibleTypes: [9],
-    visibleParentGrids: [1, 4],
+    visibleTypes: [9,8,16],
+    visibleFTypesPerParentGrids: {
+      9: { visibleParentGrids: [1, 4] },
+      8: { visibleParentGrids: [2] },
+      16: { visibleParentGrids: [2] }
+    }
   },
   {
     key: 47,
-    label: 'Expression Builder',
+    label: "Expression Builder",
     valRepresentation: 47,
     canEdit: true,
     visibleTypes: [3],
-    visibleParentGrids: [1, 4],
+    visibleFTypesPerParentGrids: {
+      3: { visibleParentGrids: [1, 4] }
+    }
   },
   {
     key: 48,
-    label: 'Style Editor',
+    label: "Style Editor",
     valRepresentation: 48,
     canEdit: true,
     visibleTypes: [3],
-    visibleParentGrids: [1, 4],
+    visibleFTypesPerParentGrids: {
+      3: { visibleParentGrids: [1, 4] }
+    }
   },
   {
     key: 49,
-    label: 'JSON Editor',
+    label: "JSON Editor",
     valRepresentation: 49,
     canEdit: true,
     visibleTypes: [3, 6, 9, 19],
-    visibleParentGrids: [1],
+    visibleFTypesPerParentGrids: {
+      3: { visibleParentGrids: [1] },
+      6: { visibleParentGrids: [1] },
+      9: { visibleParentGrids: [1] },
+      19: { visibleParentGrids: [1] }
+    }
   },
   {
     key: 44,
-    label: 'Table Card',
+    label: "Table Card",
     valRepresentation: 44,
     canEdit: true,
     visibleTypes: [6, 8, 19],
-    visibleParentGrids: [2, 4],
+    visibleFTypesPerParentGrids: {
+      6: { visibleParentGrids: [ 4] },
+      8: { visibleParentGrids: [ 4] },
+      19: { visibleParentGrids: [2, 4] }
+    }
   },
   {
     key: 4,
-    label: 'Table',
+    label: "Table",
     valRepresentation: 4,
     canEdit: true,
     visibleTypes: [100],
-    visibleParentGrids: [2],
+    visibleFTypesPerParentGrids: {
+      100: { visibleParentGrids: [2] }
+    }
   },
   {
     key: 58,
-    label: 'Text (Date Time)',
+    label: "Text (Date Time)",
     valRepresentation: 58,
     canEdit: true,
-    visibleTypes: [5, 17, 18, 9],
-    visibleParentGrids: [1, 4, 2],
+    visibleTypes: [5, 12, 17, 18, 9],
+    visibleFTypesPerParentGrids: {
+      5: { visibleParentGrids: [1, 4, 2] },
+      12: { visibleParentGrids: [2] },
+      17: { visibleParentGrids: [1, 4, 2] },
+      18: { visibleParentGrids: [1, 4, 2] },
+      9: { visibleParentGrids: [1, 4, 2] },
+      
+    }
   },
-
   {
     key: 27,
-    label: 'Form',
+    label: "Form",
     valRepresentation: 27,
     canEdit: true,
     visibleTypes: [103],
-    visibleParentGrids: [4],
+    visibleFTypesPerParentGrids: {
+      103: { visibleParentGrids: [4] }
+    }
   },
   {
     key: 15,
-    label: 'Tab',
+    label: "Tab",
     valRepresentation: 15,
     canEdit: true,
     visibleTypes: [102, 101, 104],
-    visibleParentGrids: [3, 5],
+    visibleFTypesPerParentGrids: {
+      102: { visibleParentGrids: [3, 5] },
+      101: { visibleParentGrids: [3, 5] },
+      104: { visibleParentGrids: [3, 5] }
+    }
   },
   {
     key: 31,
-    label: 'Custom CheckBox',
+    label: "Custom CheckBox",
     valRepresentation: 31,
     canEdit: true,
     visibleTypes: [14, 4],
-    visibleParentGrids: [0],
+    visibleFTypesPerParentGrids: {
+      14: { visibleParentGrids: [0] },
+      4: { visibleParentGrids: [0] }
+    }
   },
   {
     key: 3,
-    label: 'Button',
+    label: "Button",
     valRepresentation: 3,
     canEdit: true,
     visibleTypes: [12],
-    visibleParentGrids: [0],
-  },
-];
+    visibleFTypesPerParentGrids: {
+      12: { visibleParentGrids: [0] }
+    }
+  }
+]
 
 export const PARENT_GRID_TYPES: any = {
   FORM: 0,

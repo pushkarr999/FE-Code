@@ -35,7 +35,7 @@ export class InviteModalComponent {
     private backendService: BackendService,
     public dialogRef: MatDialogRef<InviteModalComponent>,
     private snackbar: MatSnackBar,
-  ) {}
+  ) { }
   ngOnInit(): void {
     if (
       this.router.url.includes('magic=true') &&
@@ -102,7 +102,7 @@ export class InviteModalComponent {
       });
     }
   }
-  callDropDownCta(element: any) {}
+  callDropDownCta(element: any) { }
   convertToChip(event: Event) {
     const keyboardEvent = event as KeyboardEvent;
     if (keyboardEvent.key === 'Enter') {
@@ -301,7 +301,7 @@ export class InviteModalComponent {
             (status: any) => status !== SUCCESSFUL && status !== CREATED,
           ).length;
           const totalCount = data.body.data.length;
-
+          console.log('invite response ', allSuccess, allFailure, failedCount, totalCount);
           if (allSuccess) {
             //logic for all success: Success Toaster and Close the Modal
             this.snackbar.openFromComponent(ToasterComponent, {
@@ -314,7 +314,7 @@ export class InviteModalComponent {
                 title: 'Success!',
               },
             });
-            this.close();
+            this.close(data);
             return;
           } else if (allFailure) {
             //logic for all fail: Error Toaster and Keep the Modal Opened
@@ -338,19 +338,18 @@ export class InviteModalComponent {
               data: {
                 isSuccess: true,
                 title: 'Success',
-                message: `${
-                  totalCount - failedCount
-                } out of the ${totalCount} emails were sent successfully`,
+                message: `${totalCount - failedCount
+                  } out of the ${totalCount} emails were sent successfully`,
               },
             });
-            this.close();
+            this.close(data);
             return;
           }
         }
       });
     }
   }
-  close() {
-    this.dialogRef.close();
+  close(data: any) {
+    this.dialogRef.close(data);
   }
 }

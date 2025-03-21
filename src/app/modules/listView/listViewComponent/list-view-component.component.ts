@@ -1458,10 +1458,13 @@ export class ListViewComponent implements OnInit {
       inviteDialog.afterClosed().subscribe((result: any) => {
         // this.getViewData()
         // this.getViewMap()
-        this.activePage = 0;
-        this.isGroupPage = false;
-        this.isPageChange = true;
-        this.applyFilter(this.filterObject);
+        
+        if(result != undefined){
+          this.activePage = 0;
+          this.isGroupPage = false;
+          this.isPageChange = true;
+          this.applyFilter(this.filterObject);
+        }
       });
     }
   }

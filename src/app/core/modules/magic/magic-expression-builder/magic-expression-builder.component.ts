@@ -307,7 +307,11 @@ export class MagicExpressionBuilderComponent implements OnInit {
       };
     }
     console.log('EXPRESSION COMPARISON', initialValue, this.expression);
-    if (initialValue != this.expression) {
+    let isInsideTable = false;
+    if(this.elementData['isInsideTable'] != undefined){
+      isInsideTable = this.elementData['isInsideTable'];
+    }
+    if (initialValue != this.expression && !isInsideTable) {
       this.backendService.updateAPI(data).subscribe(
         (data: any) => {
           let apiResponse = returnAPIStatus(data.data);
@@ -347,7 +351,16 @@ export class MagicExpressionBuilderComponent implements OnInit {
         }
       );
       
-    } else {
+    } else if(initialValue != this.expression && isInsideTable){
+      this.commonService.setCodeUpdate(this.expression);
+      this.socketService.emitData(
+        {
+          [this.elementData.element.key]: this.expression,
+          _id: id && id !== undefined ? id : this.elementData.element._id,
+        }
+      );
+      this.dialogRef.close();
+    } else{
       this.dialogRef.close();
     }
   }

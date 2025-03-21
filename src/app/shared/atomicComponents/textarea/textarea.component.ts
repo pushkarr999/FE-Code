@@ -88,19 +88,23 @@ export class TextareaComponent implements ControlValueAccessor {
   }
 
   openExpressionBuilder() {
+    let isInsideTable = false;
+    if(this.tableInput != undefined){
+      isInsideTable = true;
+    }
     if (this.magicModeEnabled && !this.inMagicModal) {
       this.dialogRef = this.dialog.open(MagicExpressionBuilderComponent, {
         height: '75vh', // '80%', // 55rem
         width: '75vw', //'79%', // 35rem
         panelClass: 'custom-panel-class',
-        data: { element: this.selectedElement, viewmapId: this.viewMapId },
+        data: { element: this.selectedElement, viewmapId: this.viewMapId, isInsideTable: isInsideTable},
       }) as any;
     } else if (!this.magicModeEnabled || this.inMagicModal) {
       this.dialogRef = this.dialog.open(MagicExpressionBuilderComponent, {
         height: '79.53%', // 55rem
         width: '79.1%', // 35rem
         panelClass: '',
-        data: { element: this.element, viewmapId: this.viewMapId },
+        data: { element: this.element, viewmapId: this.viewMapId,  isInsideTable: isInsideTable },
       }) as any;
     }
   }

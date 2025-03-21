@@ -336,12 +336,26 @@ export class DetailViewComponent implements OnInit, OnDestroy {
               let genericGrids = Object.keys(this.entireCommonViewMap?.view?.body).length
               let typeSpecificGrids = Object.keys(this.entireTypeViewMap?.view?.body).length
               if(genericGrids + typeSpecificGrids == this.numberOfGridsForLoaderInit){
+                this.bodyContainer.nativeElement.style.opacity = '0';
                 this.bodyContainer.nativeElement.style.display = 'block';
+
+                setTimeout(() => {
+                  this.bodyContainer.nativeElement.style.transition = 'opacity 0.3s ease-in-out';
+                  this.bodyContainer.nativeElement.style.opacity = '1';
+                }, 10); // Small delay to ensure transition works
+
+                // this.bodyContainer.nativeElement.style.display = 'block';
                 this.isBodyLoading = false;
                 clearTimeout(this.timeOutId);
               }
             }else{
+              this.bodyContainer.nativeElement.style.opacity = '0';
               this.bodyContainer.nativeElement.style.display = 'block';
+
+              setTimeout(() => {
+                this.bodyContainer.nativeElement.style.transition = 'opacity 0.3s ease-in-out';
+                this.bodyContainer.nativeElement.style.opacity = '1';
+              }, 10); // Small delay to ensure transition works
               this.isBodyLoading = false;
               clearTimeout(this.timeOutId);
             }
@@ -1820,7 +1834,13 @@ export class DetailViewComponent implements OnInit, OnDestroy {
           (result: any) => {
             console.log('$Asset successfully Updated ', result);
             this.isBodyLoading = false;
+            this.bodyContainer.nativeElement.style.opacity = '0';
             this.bodyContainer.nativeElement.style.display = 'block';
+
+            setTimeout(() => {
+              this.bodyContainer.nativeElement.style.transition = 'opacity 0.3s ease-in-out';
+              this.bodyContainer.nativeElement.style.opacity = '1';
+            }, 10); // Small delay to ensure transition works
             if (result.status != 208) {
               this.snackBar.openFromComponent(ToasterComponent, {
                 duration: 5000,
@@ -1848,7 +1868,13 @@ export class DetailViewComponent implements OnInit, OnDestroy {
           },
           (err) => {
             this.isBodyLoading = false;
+            this.bodyContainer.nativeElement.style.opacity = '0';
             this.bodyContainer.nativeElement.style.display = 'block';
+
+            setTimeout(() => {
+              this.bodyContainer.nativeElement.style.transition = 'opacity 0.3s ease-in-out';
+              this.bodyContainer.nativeElement.style.opacity = '1';
+            }, 10); // Small delay to ensure transition works
             console.log('$Asset update error', err);
             this.snackBar.openFromComponent(
               ToasterComponent,
@@ -1959,7 +1985,13 @@ export class DetailViewComponent implements OnInit, OnDestroy {
     this.backendService.publishAsset(publishData).subscribe(
       (result: any) => {
         console.log('$Asset successfully published ', result);
+        this.bodyContainer.nativeElement.style.opacity = '0';
         this.bodyContainer.nativeElement.style.display = 'block';
+
+        setTimeout(() => {
+          this.bodyContainer.nativeElement.style.transition = 'opacity 0.3s ease-in-out';
+          this.bodyContainer.nativeElement.style.opacity = '1';
+        }, 10); // Small delay to ensure transition works
         this.isBodyLoading = false;
         this.snackBar.openFromComponent(ToasterComponent, {
           duration: 5000,
@@ -1987,7 +2019,13 @@ export class DetailViewComponent implements OnInit, OnDestroy {
       (err) => {
         console.log('$Asset published error', err);
 
+        this.bodyContainer.nativeElement.style.opacity = '0';
         this.bodyContainer.nativeElement.style.display = 'block';
+
+        setTimeout(() => {
+          this.bodyContainer.nativeElement.style.transition = 'opacity 0.3s ease-in-out';
+          this.bodyContainer.nativeElement.style.opacity = '1';
+        }, 10); // Small delay to ensure transition works
         this.isBodyLoading = false;
         this.snackBar.openFromComponent(
           ToasterComponent,
@@ -3642,7 +3680,13 @@ export class DetailViewComponent implements OnInit, OnDestroy {
           console.log('!! error from updateAPI');
           this.isBodyLoading = false;
           if (this.bodyContainer) {
+            this.bodyContainer.nativeElement.style.opacity = '0';
             this.bodyContainer.nativeElement.style.display = 'block';
+
+            setTimeout(() => {
+              this.bodyContainer.nativeElement.style.transition = 'opacity 0.3s ease-in-out';
+              this.bodyContainer.nativeElement.style.opacity = '1';
+            }, 10); // Small delay to ensure transition works
           }
           this.snackBar.openFromComponent(
             ToasterComponent,
@@ -4133,7 +4177,13 @@ export class DetailViewComponent implements OnInit, OnDestroy {
         });
         this.isBodyLoading = false;
         if (this.bodyContainer) {
+          this.bodyContainer.nativeElement.style.opacity = '0';
           this.bodyContainer.nativeElement.style.display = 'block';
+
+          setTimeout(() => {
+            this.bodyContainer.nativeElement.style.transition = 'opacity 0.3s ease-in-out';
+            this.bodyContainer.nativeElement.style.opacity = '1';
+          }, 10); // Small delay to ensure transition works
         }
       }
     }, LOADER_FALLBACK_TIMEOUT);

@@ -145,7 +145,13 @@ export class GraphicalViewComponent implements OnInit, OnDestroy {
             console.log('Canvas initialized in view', element);
             //had to put timeout to handle delete condition
             setTimeout(() => {
+              this.bodyContainer.nativeElement.style.opacity = '0';
               this.bodyContainer.nativeElement.style.display = 'block';
+
+              setTimeout(() => {
+                this.bodyContainer.nativeElement.style.transition = 'opacity 0.3s ease-in-out';
+                this.bodyContainer.nativeElement.style.opacity = '1';
+              }, 10); // Small delay to ensure transition works
               this.isBodyLoading = false;
               clearTimeout(this.timeOutId);
             }, 150);
@@ -204,7 +210,13 @@ export class GraphicalViewComponent implements OnInit, OnDestroy {
               if (this.timeOutId == undefined) this.loaderFallBackCondition();
             } else {
               clearTimeout(this.timeOutId);
+              this.bodyContainer.nativeElement.style.opacity = '0';
               this.bodyContainer.nativeElement.style.display = 'block';
+
+              setTimeout(() => {
+                this.bodyContainer.nativeElement.style.transition = 'opacity 0.3s ease-in-out';
+                this.bodyContainer.nativeElement.style.opacity = '1';
+              }, 10); // Small delay to ensure transition works
             }
           }
         }
@@ -892,7 +904,13 @@ export class GraphicalViewComponent implements OnInit, OnDestroy {
         });
         this.isBodyLoading = false;
         if (this.bodyContainer) {
+          this.bodyContainer.nativeElement.style.opacity = '0';
           this.bodyContainer.nativeElement.style.display = 'block';
+
+          setTimeout(() => {
+            this.bodyContainer.nativeElement.style.transition = 'opacity 0.3s ease-in-out';
+            this.bodyContainer.nativeElement.style.opacity = '1';
+          }, 10); // Small delay to ensure transition works
         }
       }
     }, LOADER_FALLBACK_TIMEOUT);

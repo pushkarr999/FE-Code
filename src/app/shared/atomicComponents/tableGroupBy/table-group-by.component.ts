@@ -504,22 +504,22 @@ export class TableGroupByComponent {
                     
                     
                   });
-                  group.loading = false;                  
+                  // group.loading = false;                  
               }, 100);
               this.listCheckboxEvent.emit(false);
             }else{
-              group.loading = false;
+              // group.loading = false;
             }
             group.noData = false;
           } else {
             group.noData = true;
-            group.loading = false;
+            // group.loading = false;
           }
           // if (this.activatePage == 1)
           // this.findGroupForLoding(this.dataSource, group, false);
 
 
-          // group.loading = false;
+          group.loading = false;
           console.log(
             'Table groupby in getViewData updated group ',
             structuredClone(group), this.childs,

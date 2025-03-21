@@ -15,7 +15,6 @@
 <div
   class="listView"
   [ngStyle]="{
-    visibility: gridInitialized ? 'visible' : 'hidden',
     height:
       ((emptyTable && !magicModeEnabled) || isLoading) && !isInsideTableCard
         ? '320px'
@@ -26,6 +25,8 @@
             : (dataSource.data.length + 1) * 32 + 8 + 'px',
   }"
   [ngClass]="{
+    'visible-div': gridInitialized,
+    'hidden-div': !gridInitialized,
     'max-height-87vh':
       sfgData.sfg_type != 'group' &&
       magicModeEnabled &&
