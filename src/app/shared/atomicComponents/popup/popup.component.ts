@@ -685,6 +685,12 @@ export class PopupComponent implements OnInit, AfterViewInit {
           collection: this.elementData.apiData.collection,
           action: 1,
         };
+        if(this.elementData?.apiData?.typeId!=null){
+          data = {
+           ...data,
+            typeId: this.elementData?.apiData?.typeId + '',
+          };
+        }
         if (this.elementData.viewmapId != null) {
           data = {
             ...data,
@@ -827,7 +833,7 @@ export class PopupComponent implements OnInit, AfterViewInit {
           //  && Object.keys(this.inputValue).length == 0 //!NEED TO CHECK IF WE NEED EMPTY OBJECT OF INPUT VALUE ANYWHERE
           (newCode != undefined || newCode != '')
         ) {
-          console.log('For css editor', data);
+          console.log('For css editor', data,this.elementData);
           if (data.data[0]._id == 'addRecord') {
             this.dialogRef.close(fieldData);
             this.commonService.setUpdateModalData(fieldData[0]);

@@ -1518,7 +1518,10 @@ export class MagicAccordionsComponent implements OnInit, OnChanges {
               REV_GRID_TYPES[this.gridElement?.parentGrid],
             )
           ) {
-            return true; // Include this item in the filtered results
+            // Check for visibleValueTypes condition (if present)
+            if (!item.visibleValueTypes || item.visibleValueTypes.includes(this.element.valueType)) {
+              return true; // Include this item in the filtered results
+            } // Include this item in the filtered results
           }
         }
         return false; // Exclude this item from the filtered results

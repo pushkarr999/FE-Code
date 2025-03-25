@@ -439,6 +439,9 @@ export function addUnits(field: FieldInterface) {
     field.fValue = value;
     // console.log('$USE UNIT final value else', value);
   }
+
+  console.log("$USE UNIT final value",structuredClone(value), structuredClone(field));
+  
 }
 export function limitDecimalInString(input: string, decimalPlaces: number) {
   // Match the number part and the unit part from the input string
@@ -595,126 +598,128 @@ export const addAffectee = (
   }
   // Helper function to recursively traverse policy object
   function traverseFields(fields: any, prefix: string = '') {
-    Object.keys(fields).forEach((fieldId) => {
-      const field = fields[fieldId];
-      const currentPath = prefix ? `${prefix}.${fieldId}` : fieldId;
-      // Check the visible condition for dependentField
-      if (field.visible?.condition?.dependentField?.length > 0) {
-        field.visible.condition.dependentField.forEach(
-          (dependentKey: string) => {
+    if(fields){
+      Object.keys(fields)?.forEach((fieldId) => {
+        const field = fields[fieldId];
+        const currentPath = prefix ? `${prefix}.${fieldId}` : fieldId;
+        // Check the visible condition for dependentField
+        if (field.visible?.condition?.dependentField?.length > 0) {
+          field.visible.condition.dependentField.forEach(
+            (dependentKey: string) => {
+              // Find the matching key in the whole policy
+              addAffecteeToMatchingFields(policy, dependentKey, field._id);
+              if (genericPolicy) {
+                addAffecteeToMatchingFields(
+                  genericPolicy,
+                  dependentKey,
+                  field._id,
+                );
+              }
+  
+              //for navbar policy
+              // addAffecteeToMatchingFields(navbarPolicy, dependentKey, field._id)
+            },
+          );
+        }
+  
+        // Check the edit condition for dependentField
+        if (field.edit?.condition?.dependentField?.length > 0) {
+          field.edit.condition.dependentField.forEach((dependentKey: string) => {
             // Find the matching key in the whole policy
             addAffecteeToMatchingFields(policy, dependentKey, field._id);
             if (genericPolicy) {
-              addAffecteeToMatchingFields(
-                genericPolicy,
-                dependentKey,
-                field._id,
-              );
+              addAffecteeToMatchingFields(genericPolicy, dependentKey, field._id);
             }
-
+  
             //for navbar policy
             // addAffecteeToMatchingFields(navbarPolicy, dependentKey, field._id)
-          },
-        );
-      }
-
-      // Check the edit condition for dependentField
-      if (field.edit?.condition?.dependentField?.length > 0) {
-        field.edit.condition.dependentField.forEach((dependentKey: string) => {
-          // Find the matching key in the whole policy
-          addAffecteeToMatchingFields(policy, dependentKey, field._id);
-          if (genericPolicy) {
-            addAffecteeToMatchingFields(genericPolicy, dependentKey, field._id);
-          }
-
-          //for navbar policy
-          // addAffecteeToMatchingFields(navbarPolicy, dependentKey, field._id)
-        });
-      }
-
-      //Check value in affected
-
-      if (
-        !!field['1240'] &&
-        !!field['1240'].affected &&
-        field['1240'].affected.length != 0
-      ) {
+          });
+        }
+  
+        //Check value in affected
+  
         if (
-          field['1240'] &&
-          field['1240'].affected &&
-          Array.isArray(field['1240'].affected)
+          !!field['1240'] &&
+          !!field['1240'].affected &&
+          field['1240'].affected.length != 0
         ) {
-          for (let affect of field['1240'].affected) {
-            if (affect.dependentFields.length != 0) {
-              for (let dependentField of affect.dependentFields) {
-                if (!!policy) {
-                  matchFieldViews(
-                    policy.header,
-                    dependentField,
-                    field,
-                    affect.action,
-                  );
-                  matchFieldViews(
-                    policy.body,
-                    dependentField,
-                    field,
-                    affect.action,
-                  );
-                  if (policy?.footer !== undefined)
+          if (
+            field['1240'] &&
+            field['1240'].affected &&
+            Array.isArray(field['1240'].affected)
+          ) {
+            for (let affect of field['1240'].affected) {
+              if (affect.dependentFields.length != 0) {
+                for (let dependentField of affect.dependentFields) {
+                  if (!!policy) {
                     matchFieldViews(
-                      policy?.footer,
+                      policy.header,
                       dependentField,
                       field,
                       affect.action,
                     );
+                    matchFieldViews(
+                      policy.body,
+                      dependentField,
+                      field,
+                      affect.action,
+                    );
+                    if (policy?.footer !== undefined)
+                      matchFieldViews(
+                        policy?.footer,
+                        dependentField,
+                        field,
+                        affect.action,
+                      );
+                  }
+                  if (!!genericPolicy) {
+                    matchFieldViews(
+                      genericPolicy.header,
+                      dependentField,
+                      field,
+                      affect.action,
+                    );
+                    matchFieldViews(
+                      genericPolicy.body,
+                      dependentField,
+                      field,
+                      affect.action,
+                    );
+                  }
+                  //for navbar policy
+                  // if (!!navbarPolicy) {
+                  //   console.log('navabar policy', navbarPolicy);
+                  //   matchFieldViews(
+                  //     navbarPolicy.header,
+                  //     dependentField,
+                  //     field,
+                  //     affect.action,
+                  //   )
+                  //   matchFieldViews(
+                  //     navbarPolicy.body,
+                  //     dependentField,
+                  //     field,
+                  //     affect.action,
+                  //   )
+                  //   matchFieldViews(
+                  //     navbarPolicy.footer,
+                  //     dependentField,
+                  //     field,
+                  //     affect.action,
+                  //   )
+                  // }
                 }
-                if (!!genericPolicy) {
-                  matchFieldViews(
-                    genericPolicy.header,
-                    dependentField,
-                    field,
-                    affect.action,
-                  );
-                  matchFieldViews(
-                    genericPolicy.body,
-                    dependentField,
-                    field,
-                    affect.action,
-                  );
-                }
-                //for navbar policy
-                // if (!!navbarPolicy) {
-                //   console.log('navabar policy', navbarPolicy);
-                //   matchFieldViews(
-                //     navbarPolicy.header,
-                //     dependentField,
-                //     field,
-                //     affect.action,
-                //   )
-                //   matchFieldViews(
-                //     navbarPolicy.body,
-                //     dependentField,
-                //     field,
-                //     affect.action,
-                //   )
-                //   matchFieldViews(
-                //     navbarPolicy.footer,
-                //     dependentField,
-                //     field,
-                //     affect.action,
-                //   )
-                // }
               }
             }
           }
         }
-      }
-
-      // Recursively check childs
-      if (field.childs) {
-        traverseFields(field.childs, field._id);
-      }
-    });
+  
+        // Recursively check childs
+        if (field.childs) {
+          traverseFields(field.childs, field._id);
+        }
+      });
+    }
   }
 
   function matchFieldViews(
@@ -3080,7 +3085,7 @@ export function parseTypeSelectionAndM2MField(
       if (element.fType == 18) {
         const formatedValue = formatTimeInDay(
           value[element.key as string],
-          element['1240'].unixFormat || 'DD-MM-YY HH:mm:SS a',
+          element['1240'].unixFormat || 'HH:mm:SS a',
         );
         value[element.key as string] = formatedValue;
         return formatedValue;

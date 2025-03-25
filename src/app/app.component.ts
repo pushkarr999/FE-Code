@@ -68,7 +68,7 @@ export class AppComponent {
 
   ngOnInit() {
     this.iconRegistryService.registerIconsFromSVG();
-
+    
     if (
       this.router.url.includes('magic=true') &&
       this.commonService.getMagicModeAccess() == true

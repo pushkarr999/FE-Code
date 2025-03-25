@@ -1899,6 +1899,7 @@ export const ALL_VALREPS_FOR_MAGIC_ACCORDION: any[] = [
     valRepresentation: 6,
     canEdit: true,
     visibleTypes: [0, 4],
+    visibleValueTypes:[0],
     visibleFTypesPerParentGrids: {
       0: { visibleParentGrids: [1] },
       4: { visibleParentGrids: [1] },
@@ -1998,6 +1999,7 @@ export const ALL_VALREPS_FOR_MAGIC_ACCORDION: any[] = [
     valRepresentation: 19,
     canEdit: true,
     visibleTypes: [0, 4],
+    visibleValueTypes: [0],
     visibleFTypesPerParentGrids: {
       0: { visibleParentGrids: [1, 4, 2] },
       4: { visibleParentGrids: [1, 4] },
@@ -2104,19 +2106,19 @@ export const ALL_VALREPS_FOR_MAGIC_ACCORDION: any[] = [
       3: { visibleParentGrids: [1, 4] },
     },
   },
-  {
-    key: 49,
-    label: 'JSON Editor',
-    valRepresentation: 49,
-    canEdit: true,
-    visibleTypes: [3, 6, 9, 19],
-    visibleFTypesPerParentGrids: {
-      3: { visibleParentGrids: [1] },
-      6: { visibleParentGrids: [1] },
-      9: { visibleParentGrids: [1] },
-      19: { visibleParentGrids: [1] },
-    },
-  },
+  // {  commented as backend uses this to update objects like fieldviews 
+  //   key: 49,
+  //   label: 'JSON Editor',
+  //   valRepresentation: 49,
+  //   canEdit: true,
+  //   visibleTypes: [3, 6, 9, 19],
+  //   visibleFTypesPerParentGrids: {
+  //     3: { visibleParentGrids: [1] },
+  //     6: { visibleParentGrids: [1] },
+  //     9: { visibleParentGrids: [1] },
+  //     19: { visibleParentGrids: [1] },
+  //   },
+  // },
   {
     key: 44,
     label: 'Table Card',

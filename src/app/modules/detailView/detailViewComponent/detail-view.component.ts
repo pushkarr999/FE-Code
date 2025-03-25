@@ -6,7 +6,7 @@ import {
   ViewChild,
 } from '@angular/core';
 import { MatDialog } from '@angular/material/dialog';
-import { MatSnackBar } from '@angular/material/snack-bar';
+import { MatSnackBar, MatSnackBarRef } from '@angular/material/snack-bar';
 import { ActivatedRoute, Router } from '@angular/router';
 import { GridStackOptions } from 'gridstack';
 import { Subscription, debounceTime, filter } from 'rxjs';
@@ -76,7 +76,7 @@ export class DetailViewComponent implements OnInit, OnDestroy {
   };
 
   reportHtml!: string;
-
+  private snackBarRef: MatSnackBarRef<ToasterComponent> | null = null;
   viewMap!: ViewMapInterface;
   viewMapId: string = '';
   genericViewMap!: ViewMapInterface;
@@ -1685,6 +1685,7 @@ export class DetailViewComponent implements OnInit, OnDestroy {
       },
     );
   }
+
   exportData(element: any): void {
     const formValue = this.commonService.getGlobalFormValue();
 
@@ -1718,6 +1719,15 @@ export class DetailViewComponent implements OnInit, OnDestroy {
     console.log('$reportData ', updateData, value, this.genericGridsterPolicy);
     // }
 
+    this.snackBarRef = this.snackBar.openFromComponent(ToasterComponent, {
+      horizontalPosition: 'start',
+      verticalPosition: 'bottom',
+      data: {
+        isInfo: true,
+        title: 'Exporting Report...',
+      },
+    });
+
     //add toaster later for showing data is being eported
     this.backendService.export(updateData).subscribe(
       (result) => {
@@ -1734,6 +1744,11 @@ export class DetailViewComponent implements OnInit, OnDestroy {
             fileName = match[1];
           }
         }
+
+        if (this.snackBarRef) {
+          this.snackBarRef.dismiss();
+        }
+
         const url = window.URL.createObjectURL(result.body as Blob);
         const a = document.createElement('a');
         a.href = url;
@@ -1756,7 +1771,9 @@ export class DetailViewComponent implements OnInit, OnDestroy {
         this.extractErrorMessage(err.error);
       },
     );
+
   }
+
   extractErrorMessage(blobError: Blob): void | string {
     const reader = new FileReader();
     reader.onload = () => {

@@ -311,17 +311,17 @@ export class FormBuilderComponent implements OnInit, OnChanges {
             ) {
               let policy: any = policyArray.find((obj: any) => obj.key === key);
               // console.log("THIS IS THE VALUE NOW",structuredClone(policy));
-
               if (policy['1240'] && policy['1240'].valRepresentation != 60) {
                 value.controls[key].setValue(parseInfluxData(dataOnkey));
               } else {
-                value.controls[key].setValue(dataOnkey);
+                //directly setting fValue because we have set and calculated units there
+                value.controls[key].setValue(policy.fValue);
               }
             } else if (
               dataOnkey &&
               dataOnkey.value != undefined &&
               dataOnkey.time == undefined
-            ) {
+            ) {              
               value.controls[key].setValue(dataOnkey.value);
             } else if (
               dataOnkey &&
@@ -551,7 +551,7 @@ export class FormBuilderComponent implements OnInit, OnChanges {
       .getWidgetDragStop()
       .subscribe((obj: any) => {
         this.dialogFieldDropped = true;
-        //console.log('Cleared event handlers get drag stop', this.eventHandlers);
+        // console.log('Cleared event handlers get drag stop', this.eventHandlers);
         let element: any = document.getElementById(
           this.element.key + (this.element._id || ''),
         );

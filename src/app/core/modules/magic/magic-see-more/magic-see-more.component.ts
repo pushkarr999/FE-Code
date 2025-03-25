@@ -61,6 +61,8 @@ export class MagicSeeMoreComponent {
   dataSource: any = [];
   tempDataSource: any = [];
 
+  hoveredRow:any;
+
   groupByPaginationSubscription!: Subscription;
   getSearchTextSubscription!: Subscription;
   queryParamsSubscription!: Subscription;

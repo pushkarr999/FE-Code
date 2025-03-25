@@ -18,6 +18,8 @@ import utc from 'dayjs/esm/plugin/utc';
 import { VISIBILITY_ENUM } from 'src/app/utilities/constants/constants';
 import { CommonService } from 'src/app/core/commonServices/common.service';
 import { ChangeDetectorRef } from '@angular/core';
+import { ToasterComponent } from '../toaster/toaster.component';
+import { MatSnackBar } from '@angular/material/snack-bar';
 
 @Component({
   selector: 'app-time-dropdown',
@@ -38,6 +40,7 @@ export class TimeDropdownComponent
     public dialogRef: MatDialogRef<TimeDropdownComponent>,
     private commonService: CommonService,
     private cdr: ChangeDetectorRef,
+    private snackBar: MatSnackBar,
   ) {
     const devicePixelRatio = window.devicePixelRatio;
     if (devicePixelRatio >= 1.5) {
@@ -279,7 +282,23 @@ export class TimeDropdownComponent
       'Checking viewchilds in time dropdown',
       this.timepicker1,
       this.timepicker2,
+      this.event?.startDate,
+      this.event?.endDate,
     );
+
+    if(this.event?.endDate == undefined){
+      this.snackBar.openFromComponent(ToasterComponent, {
+        duration: 2000,
+        horizontalPosition: 'start',
+        verticalPosition: 'bottom',
+        data: {
+          isError: true,
+          title: 'Please Select End Date',
+        },
+      });
+      return;
+    }
+    
     if (!this.isRelative) {
       // Convert timepicker values to 24-hour format
       const startDateTime = this.convertTo24HrFormat(

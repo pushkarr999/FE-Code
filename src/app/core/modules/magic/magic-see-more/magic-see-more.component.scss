@@ -111,6 +111,17 @@
   font-size: 12px !important;
 }
 
+
+.custom-data-row:hover,
+.highlight-row {
+  background-color: var(--table-row-hover);
+  cursor: pointer;
+}
+
+.selected-row {
+  background-color: var(--table-row-active) !important;
+}
+
 /* Style the checkbox in the header */
 th.mat-header-cell mat-checkbox {
   display: flex;

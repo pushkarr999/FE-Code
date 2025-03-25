@@ -35,6 +35,7 @@ export class SeeMoreModalComponent {
   ) {}
 
   displayedColumns: string[] = ['check'];
+  hoveredRow:any;
 
   activepage: number = 1;
   searchText: string = '';

@@ -385,12 +385,25 @@ export class NewFieldModalComponent implements OnInit, AfterViewInit {
     ) {
       this.title = TYPE_ENUM_ICON[this.data.item.data[0].fType];
       // this.title = this.title.charAt(0).toUpperCase() + this.title.slice(1).toLowerCase();
+      if(this.title)
       this.title = this.title
-        .replace(/\bfield\b/gi, '') // Remove 'field' regardless of case
+        ?.replace(/\bfield\b/gi, '') // Remove 'field' regardless of case
         .split(' ') // Split the string into words
         .filter(Boolean) // Remove empty entries after the replacement
-        .map((word) => word.charAt(0).toUpperCase() + word.slice(1)) // Capitalize the first letter of each word
+        .map((word) => word.charAt(0).toUpperCase() + word.slice(1).toLowerCase()) // Capitalize the first letter of each word
         .join(' ');
+    }
+    if(this.buttonId == '5' && this.componentType == 'components' ){
+      this.title = 'Table'
+    }
+    if(this.buttonId == '6' && this.componentType == 'o2mm2m'){
+      this.title = 'One2Many Table'
+    }
+    if(this.buttonId == '8' && this.componentType == 'o2mm2m'){
+      this.title = 'Many2Many Table'
+    }
+    if(this.buttonId == '1' && this.componentType == 'tab'){
+      this.title = 'Tab'
     }
   }
 
