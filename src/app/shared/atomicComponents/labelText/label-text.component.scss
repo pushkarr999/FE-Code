@@ -13,6 +13,7 @@
     font-family: inherit;
     font-size: inherit;
     color: inherit;
+    // color: #6c757d;
     margin-right: 4px;
     white-space: nowrap;
     // width: 26ch;
@@ -100,4 +101,13 @@
 }
 .disabled-label {
   cursor: not-allowed;
+}
+
+
+.value{
+  color: #495057 !important;
+  font-size: 0.75rem;
+  color: inherit;
+  font-family: inherit;
+  font-size: inherit;
 }

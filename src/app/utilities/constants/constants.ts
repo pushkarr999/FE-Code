@@ -743,7 +743,7 @@ export const NEW_FIELDS_DATA: DataInterface = {
         canStore: false,
       },
       edit: {
-        isEditable: false,
+        isEditable: true,
       },
       dbConfig: {
         source: 'devices',

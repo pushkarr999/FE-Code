@@ -41,7 +41,8 @@
     flex-direction: column;
     ::ng-deep .mdc-form-field > label {
       cursor: pointer;
-      color: #6c757d;
+      // color: #6c757d;
+      color: #495057;
       font-weight: 400;
       font-family: poppins;
       font-size: 12px !important;
@@ -58,7 +59,8 @@
     flex-direction: column;
     ::ng-deep .mdc-form-field > label {
       cursor: not-allowed;
-      color: #6c757d;
+      // color: #6c757d;
+      color: #495057;
       font-weight: 400;
       font-family: poppins;
       font-size: 12px !important;

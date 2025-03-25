@@ -120,7 +120,7 @@ label: visibility != 0, -->
     style="cursor: text;"
     [ngClass]="{
       labelWithIcon: visibility == 0,
-      labelValue: visibility != 0,
+      value: visibility != 0,
       'disabled-label':
         item.edit && !item.edit?.isEditable && item.fType && item.fType == 0,
     }"
