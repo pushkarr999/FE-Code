@@ -45,7 +45,7 @@ export class TextareaComponent implements ControlValueAccessor {
   @Input() magicModeEnabled: boolean = false;
   @Input() element!: FieldInterface;
   @Input() selectedElement!: any;
-  @Input() typeId!:any
+  @Input() typeId!: any;
   @Input() viewMapId!: string;
   @Input() inMagicModal: boolean = false;
   @Output() valueChange = new EventEmitter<any>();
@@ -132,7 +132,7 @@ export class TextareaComponent implements ControlValueAccessor {
           buttonIcon: 'save',
           valRepresentation: 28,
           apiData: {
-            typeId:this.typeId,
+            typeId: this.typeId,
             key: this.element.key,
             collection: this.element.dbConfig?.source,
           },
@@ -180,7 +180,7 @@ export class TextareaComponent implements ControlValueAccessor {
           aceType: 'javascript',
           valRepresentation: 28,
           apiData: {
-            typeId:this.typeId,
+            typeId: this.typeId,
             key: this.element.key,
             collection: this.element.dbConfig?.source,
           },
@@ -234,7 +234,7 @@ export class TextareaComponent implements ControlValueAccessor {
         theme: this.element.fValue,
         elementType: 6,
         apiData: {
-          typeId:this.typeId,
+          typeId: this.typeId,
           key: this.element.key,
           collection: this.element.dbConfig?.source,
         },
@@ -594,7 +594,7 @@ export class TextareaComponent implements ControlValueAccessor {
             key: this.element.name,
             aceType: 'javascript',
             apiData: {
-              typeId:this.typeId,
+              typeId: this.typeId,
               key: this.element.key,
               collection: this.element.dbConfig?.source,
             },
@@ -687,7 +687,7 @@ export class TextareaComponent implements ControlValueAccessor {
         aceType: 'scss',
         valRepresentation: REV_VAL_REPRESENTATION['CSS_EDITOR'],
         apiData: {
-          typeId:this.typeId,
+          typeId: this.typeId,
           key: this.element.key,
           collection: this.element.dbConfig?.source,
         },

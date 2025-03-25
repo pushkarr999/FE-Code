@@ -685,10 +685,10 @@ export class PopupComponent implements OnInit, AfterViewInit {
           collection: this.elementData.apiData.collection,
           action: 1,
         };
-        if(this.elementData?.apiData?.typeId!=null){
+        if (this.elementData?.apiData?.typeId != null) {
           data = {
-           ...data,
-            typeId: this.elementData?.apiData?.typeId + '',
+            ...data,
+            // typeId: this.elementData?.apiData?.typeId + '',
           };
         }
         if (this.elementData.viewmapId != null) {
@@ -798,15 +798,16 @@ export class PopupComponent implements OnInit, AfterViewInit {
                     ToasterComponent,
                     showAPIStatus(result.data, result.message, 'Update'),
                   );
-                  console.log("LOGGING FIELDDATA",structuredClone(fieldData),fieldData)
                   this.dialogRef.close(fieldData);
-                  this.commonService.setUpdateModalData(structuredClone(fieldData[0]));
+                  this.commonService.setUpdateModalData(
+                    structuredClone(fieldData[0]),
+                  );
                   this.commonService.setCodeUpdate(newCode);
                   this.commonService.setUpdateDataInPolicyListener({
                     type: 'form_global_' + data.collection,
                     data: fieldData[0],
                   });
-                  
+
                   this.socketService.emitData(
                     (fieldData = {
                       [this.elementData.apiData.key]: newCode,
@@ -833,7 +834,7 @@ export class PopupComponent implements OnInit, AfterViewInit {
           //  && Object.keys(this.inputValue).length == 0 //!NEED TO CHECK IF WE NEED EMPTY OBJECT OF INPUT VALUE ANYWHERE
           (newCode != undefined || newCode != '')
         ) {
-          console.log('For css editor', data,this.elementData);
+          console.log('For css editor', data, this.elementData);
           if (data.data[0]._id == 'addRecord') {
             this.dialogRef.close(fieldData);
             this.commonService.setUpdateModalData(fieldData[0]);

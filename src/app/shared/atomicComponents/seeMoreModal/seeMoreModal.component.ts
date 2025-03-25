@@ -35,7 +35,7 @@ export class SeeMoreModalComponent {
   ) {}
 
   displayedColumns: string[] = ['check'];
-  hoveredRow:any;
+  hoveredRow: any;
 
   activepage: number = 1;
   searchText: string = '';
@@ -247,7 +247,7 @@ export class SeeMoreModalComponent {
             _id: key,
             name: value,
 
-            check: this.data.fValue.toString()?.includes(key.toString()),
+            check: this.data.fValue.map(String)?.includes(key.toString()),
           };
           if (item.check) {
             trueItems.push(item);

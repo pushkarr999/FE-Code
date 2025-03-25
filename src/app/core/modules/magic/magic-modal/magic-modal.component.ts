@@ -377,7 +377,7 @@ export class MagicModalComponent {
               const updatedData = flattenObj(result.data[0].data);
               this.data = { ...this.data, ...updatedData };
               this.genericdata = { ...this.genericdata, ...updatedData };
-              console.log('$updated data ', this.data, updatedData, magicModalData, valueWithoutMagicModal);
+              console.log('$updated data ', this.data, updatedData);
 
               this.commonService.setUpdateDataInPolicyListener({
                 type: 'form_global_' + magicModalData.collection,

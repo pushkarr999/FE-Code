@@ -1771,7 +1771,6 @@ export class DetailViewComponent implements OnInit, OnDestroy {
         this.extractErrorMessage(err.error);
       },
     );
-
   }
 
   extractErrorMessage(blobError: Blob): void | string {
@@ -3296,6 +3295,17 @@ export class DetailViewComponent implements OnInit, OnDestroy {
                   });
                 }
               } else {
+                this.isBodyLoading = false;
+                if (this.bodyContainer) {
+                  this.bodyContainer.nativeElement.style.opacity = '0';
+                  this.bodyContainer.nativeElement.style.display = 'block';
+
+                  setTimeout(() => {
+                    this.bodyContainer.nativeElement.style.transition =
+                      'opacity 0.3s ease-in-out';
+                    this.bodyContainer.nativeElement.style.opacity = '1';
+                  }, 10); // Small delay to ensure transition works
+                }
                 this.snackBar.openFromComponent(
                   ToasterComponent,
                   showAPIStatus(
@@ -3446,6 +3456,17 @@ export class DetailViewComponent implements OnInit, OnDestroy {
                   );
                 }
               } else {
+                this.isBodyLoading = false;
+                if (this.bodyContainer) {
+                  this.bodyContainer.nativeElement.style.opacity = '0';
+                  this.bodyContainer.nativeElement.style.display = 'block';
+
+                  setTimeout(() => {
+                    this.bodyContainer.nativeElement.style.transition =
+                      'opacity 0.3s ease-in-out';
+                    this.bodyContainer.nativeElement.style.opacity = '1';
+                  }, 10); // Small delay to ensure transition works
+                }
                 this.snackBar.openFromComponent(
                   ToasterComponent,
                   showAPIStatus(

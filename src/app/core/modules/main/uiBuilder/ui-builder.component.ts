@@ -1755,7 +1755,7 @@ export class UiBuilderComponent {
         data: {
           id: inputId,
           item: item,
-          componentType: 'tab'
+          componentType: 'tab',
           // view:view
         },
       });

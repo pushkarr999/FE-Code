@@ -744,7 +744,7 @@ export const NEW_FIELDS_DATA: DataInterface = {
         canStore: false,
       },
       edit: {
-        isEditable: false,
+        isEditable: true,
       },
       dbConfig: {
         source: 'devices',
@@ -1684,6 +1684,11 @@ export const KEYS_WITH_BINDING_ON_KEY = {
     // 'parsing.device2db.dependentField',
     // 'parsing.db2device.dependentField',
     // 'read.condition.dependentField',
+    'magicModalrelation.source',
+    'magicModalrelation.queryKey',
+    'magicModalrelation.projectionKey',
+    'magicModalrelation.localKey',
+    'magicModaldbConfig.source',
     'relation.source',
     'relation.queryKey',
     'relation.projectionKey',
@@ -1899,7 +1904,7 @@ export const ALL_VALREPS_FOR_MAGIC_ACCORDION: any[] = [
     valRepresentation: 6,
     canEdit: true,
     visibleTypes: [0, 4],
-    visibleValueTypes:[0],
+    visibleValueTypes: [0],
     visibleFTypesPerParentGrids: {
       0: { visibleParentGrids: [1] },
       4: { visibleParentGrids: [1] },
@@ -2106,7 +2111,7 @@ export const ALL_VALREPS_FOR_MAGIC_ACCORDION: any[] = [
       3: { visibleParentGrids: [1, 4] },
     },
   },
-  // {  commented as backend uses this to update objects like fieldviews 
+  // {  commented as backend uses this to update objects like fieldviews
   //   key: 49,
   //   label: 'JSON Editor',
   //   valRepresentation: 49,

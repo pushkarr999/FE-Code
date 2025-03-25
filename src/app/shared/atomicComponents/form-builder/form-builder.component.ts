@@ -321,7 +321,7 @@ export class FormBuilderComponent implements OnInit, OnChanges {
               dataOnkey &&
               dataOnkey.value != undefined &&
               dataOnkey.time == undefined
-            ) {              
+            ) {
               value.controls[key].setValue(dataOnkey.value);
             } else if (
               dataOnkey &&
@@ -875,7 +875,6 @@ export class FormBuilderComponent implements OnInit, OnChanges {
           }
         });
       });
-      console.log("Form Builder init", this.typeId)
   }
   closeMenu() {
     this.menuTrigger.closeMenu(); // This will close the mat-menu programmatically
@@ -2829,7 +2828,7 @@ export class FormBuilderComponent implements OnInit, OnChanges {
                   VALUE_TYPE_ENUM[policyItem.valueType] == 'integer' &&
                   inputValue.length > 0
                 ) {
-                  console.log('in validation of integer', inputValue, policyItem);
+                  console.log('in validation of integer', inputValue);
                   if (
                     policyItem.fType == REV_TYPE_ENUM['DATETIME'] ||
                     policyItem.fType == REV_TYPE_ENUM['DATE'] ||

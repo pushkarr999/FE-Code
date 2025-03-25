@@ -1519,7 +1519,10 @@ export class MagicAccordionsComponent implements OnInit, OnChanges {
             )
           ) {
             // Check for visibleValueTypes condition (if present)
-            if (!item.visibleValueTypes || item.visibleValueTypes.includes(this.element.valueType)) {
+            if (
+              !item.visibleValueTypes ||
+              item.visibleValueTypes.includes(this.element.valueType)
+            ) {
               return true; // Include this item in the filtered results
             } // Include this item in the filtered results
           }

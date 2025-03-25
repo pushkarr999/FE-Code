@@ -90,8 +90,13 @@
     height: inherit;
   }
 
-  ::ng-deep .mat-mdc-form-field-infix{
-    min-height: 2rem;
+  //These two ngdeeps are to remove scroll from table
+  ::ng-deep .mat-mdc-form-field-infix {
+    min-height: 100%;
+  }
+
+  ::ng-deep .mat-mdc-form-field-subscript-wrapper {
+    display: none !important;
   }
 
   ::ng-deep .mat-mdc-text-field-wrapper:hover:not(.mdc-text-field--disabled) {
@@ -112,7 +117,8 @@
     font-size: var(--textbox-font-size) !important;
   }
   input {
-    color: #6c757d;
+    // color: #6c757d;
+    color: #495057;
   }
   input[type="text"]:disabled {
     pointer-events: none; /* Prevent the checkbox from blocking clicks */

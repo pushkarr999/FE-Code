@@ -71,7 +71,7 @@ export class ReadableDateTimeComponent
     if (isPresent(this.tableInput)) {
       this.item.tempfValue = structuredClone(this.tableInput);
     }
-    console.log('$readable', structuredClone(this.item.tempfValue));
+    // console.log('$readable', structuredClone(this.item.tempfValue));
 
     if (this.item.tempfValue) {
       if (this.item.fType == 18) {
@@ -89,7 +89,7 @@ export class ReadableDateTimeComponent
         );
         // this.item = { ...this.item, fValue: formatedValue };
         this.item['fValue'] = formatedValue;
-        console.log('$readable time format', this.item.fValue, formatedValue);
+        // console.log('$readable time format', this.item.fValue, formatedValue);
       }
     } else {
       this.item['fValue'] = '';
@@ -154,12 +154,12 @@ export class ReadableDateTimeComponent
   registerOnTouched(onTouched: any) {}
 
   onChange = (input: any) => {
-    console.log('On change triggered ');
+    // console.log('On change triggered ');
     this.writeValue(input);
   };
 
   writeValue(input: any) {
-    console.log('On change triggered', input);
+    // console.log('On change triggered', input);
     this.formatValue();
   }
 

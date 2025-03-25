@@ -130,14 +130,8 @@ export const makeGridsterPolicy = (
               }
             }
           }
-
-          //!Don't know why it was added but overriding actual isVisible and isEditable value
-          // fields[fieldIndex].isVisible = isVisible;
-          // fields[fieldIndex].canEdit = canEdit;
           fields[fieldIndex].access_view = isVisible;
           fields[fieldIndex].access_control = canEdit;
-          // fields[fieldIndex].edit!.isEditable = canEdit;
-          // fields[fieldIndex].visible.isVisible = isVisible;
         }
       } else {
         // fields[fieldIndex].canEdit = fields[fieldIndex].edit?.isEditable;
@@ -167,31 +161,6 @@ export const makeGridsterPolicy = (
           );
         }
       }
-      console.log(
-        'roless isvisible?-1',
-        structuredClone(fields[fieldIndex]),
-        fields[fieldIndex].access_view,
-      );
-
-      // if (fields[fieldIndex].access_view) {
-      //   if (
-      //     fields[fieldIndex].visible?.isVisible &&
-      //     fields[fieldIndex].visible != undefined &&
-      //     fields[fieldIndex].visible?.condition != undefined &&
-      //     fields[fieldIndex].visible?.condition?.expr != undefined &&
-      //     (fields[fieldIndex].visible?.condition?.expr as string).length > 0
-      //   ) {
-      //     evaluateVisibleCondtions(fields[fieldIndex], data, policy);
-      //   } else {
-      //     console.log(
-      //       'roless isvisible?f',
-      //       structuredClone(fields[fieldIndex]),
-      //     );
-      //     fields[fieldIndex].visible.isVisible =
-      //       fields[fieldIndex].visible?.isVisible &&
-      //       fields[fieldIndex].access_view;
-      //   }
-      // }
 
       //make copy of properties and insert into policy (for showing og data in magic navbar)
       let originalDataCopy: any = {};
@@ -251,22 +220,6 @@ export const makeGridsterPolicy = (
           data,
           policy[element].fValue,
         );
-        // const selectedGroupIndex = policy[element].fValue.findIndex(
-        //   (fV: IGroupBy) =>
-        //     fV.value === commonService?.getSelectedGroupBy().value
-        // );
-        // if (selectedGroupIndex != -1) {
-        //   policy[element].groupChild = {
-        //     type: commonService?.getGroupByArr().length == 0 ? 'list' : 'group',
-        //     data: data[policy[element].key || ''],
-        //     parent:
-        //       commonService.getPreviousSelectedGroupBy() != undefined
-        //         ? commonService.getPreviousSelectedGroupBy()
-        //         : null,
-        //   };
-        // } else {
-        //   policy[element].fValue = data[policy[element].key || ''];
-        // }
       } else {
         if (type === 'group' && currentGroup != null) {
           if (policy[element].key !== undefined) {
@@ -345,7 +298,6 @@ export const makeGridsterPolicy = (
         fValueTransformBasedOnValRepresentation[
           policy[element]['1240'].valRepresentation
         ];
-      console.log('$USE UNIT', (policy[element] as any)?.unit);
       if (transformObject.useUnits) {
         addUnits(policy[element]);
       }
@@ -373,17 +325,6 @@ export const makeGridsterPolicy = (
         policy[element]._id,
       );
     }
-    // if (fields[fieldIndex] !== undefined && fields[fieldIndex].fType == 7) {
-    //   policy[element].cta = {
-    //     click: {
-    //       type: 0,
-    //       detail: {
-    //         url: 'm2o',
-    //       },
-    //     },
-    //   };
-    //   // console.log('This is the related field', policy[element]);
-    // }
   }
   return policy;
 };
@@ -411,7 +352,9 @@ export function addUnits(field: FieldInterface) {
 
   if (isPresent((field as any)?.unit?.resolution) && isPresent(value)) {
     value = limitDecimalInString(
-      typeof value === 'object' && isPresent(value.value) ? value.value+'' : value+'',
+      typeof value === 'object' && isPresent(value.value)
+        ? value.value + ''
+        : value + '',
       (field as any)?.unit?.resolution,
     );
   }
@@ -439,9 +382,6 @@ export function addUnits(field: FieldInterface) {
     field.fValue = value;
     // console.log('$USE UNIT final value else', value);
   }
-
-  console.log("$USE UNIT final value",structuredClone(value), structuredClone(field));
-  
 }
 export function limitDecimalInString(input: string, decimalPlaces: number) {
   // Match the number part and the unit part from the input string
@@ -598,7 +538,7 @@ export const addAffectee = (
   }
   // Helper function to recursively traverse policy object
   function traverseFields(fields: any, prefix: string = '') {
-    if(fields){
+    if (fields) {
       Object.keys(fields)?.forEach((fieldId) => {
         const field = fields[fieldId];
         const currentPath = prefix ? `${prefix}.${fieldId}` : fieldId;
@@ -615,29 +555,35 @@ export const addAffectee = (
                   field._id,
                 );
               }
-  
+
               //for navbar policy
               // addAffecteeToMatchingFields(navbarPolicy, dependentKey, field._id)
             },
           );
         }
-  
+
         // Check the edit condition for dependentField
         if (field.edit?.condition?.dependentField?.length > 0) {
-          field.edit.condition.dependentField.forEach((dependentKey: string) => {
-            // Find the matching key in the whole policy
-            addAffecteeToMatchingFields(policy, dependentKey, field._id);
-            if (genericPolicy) {
-              addAffecteeToMatchingFields(genericPolicy, dependentKey, field._id);
-            }
-  
-            //for navbar policy
-            // addAffecteeToMatchingFields(navbarPolicy, dependentKey, field._id)
-          });
+          field.edit.condition.dependentField.forEach(
+            (dependentKey: string) => {
+              // Find the matching key in the whole policy
+              addAffecteeToMatchingFields(policy, dependentKey, field._id);
+              if (genericPolicy) {
+                addAffecteeToMatchingFields(
+                  genericPolicy,
+                  dependentKey,
+                  field._id,
+                );
+              }
+
+              //for navbar policy
+              // addAffecteeToMatchingFields(navbarPolicy, dependentKey, field._id)
+            },
+          );
         }
-  
+
         //Check value in affected
-  
+
         if (
           !!field['1240'] &&
           !!field['1240'].affected &&
@@ -713,7 +659,7 @@ export const addAffectee = (
             }
           }
         }
-  
+
         // Recursively check childs
         if (field.childs) {
           traverseFields(field.childs, field._id);
@@ -3035,7 +2981,8 @@ export function parseTypeSelectionAndM2MField(
               : null;
       }
     } else if (
-      element[1240].valRepresentation === REV_VAL_REPRESENTATION['DROPDOWN'] && !table
+      element[1240].valRepresentation === REV_VAL_REPRESENTATION['DROPDOWN'] &&
+      !table
     ) {
       console.log(
         'Type selection returning: ',
@@ -3179,7 +3126,7 @@ export function fixLayoutWithScreenSize(
   function processElement(element: any): number {
     let totalRows = 0;
     let currentY = 0;
-    console.log('Container Array in processElement ', element);
+    console.log('Container Array in processElement ', structuredClone(element));
 
     // Check visibility of the current element
     if (element['1240'] && !element['1240'].isVisible && !isMagicEnabled) {
