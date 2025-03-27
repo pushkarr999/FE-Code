@@ -164,10 +164,15 @@ export const makeGridsterPolicy = (
 
       //make copy of properties and insert into policy (for showing og data in magic navbar)
       let originalDataCopy: any = {};
+
       keysToStoreOriginal.forEach((prop: any) => {
-        if ((fields[fieldIndex] as any)[prop] != undefined)
-          originalDataCopy[`original${prop[0].toUpperCase() + prop.slice(1)}`] =
-            (fields[fieldIndex] as any)[prop];
+
+        const value = prop.split('.').reduce((o: any, key: any) => o?.[key], fields[fieldIndex] as any);
+
+        if (value !== undefined)
+          originalDataCopy[`original${prop[0].toUpperCase() + prop.slice(1)}`] = value
+            // (fields[fieldIndex] as any)[prop];
+            console.log('original data copy', originalDataCopy,prop,(fields[fieldIndex] as any),value);
       });
       fields[fieldIndex] = {
         ...(fields[fieldIndex] as any),
@@ -379,7 +384,14 @@ export function addUnits(field: FieldInterface) {
       field.fValue['value'] = value;
     }
   } else {
-    field.fValue = value;
+
+    if(field['1240']?.valRepresentation == 60){
+      field.fValue = {
+        value: value
+      }
+    }else{
+      field.fValue = value;
+    }
     // console.log('$USE UNIT final value else', value);
   }
 }
@@ -2991,14 +3003,7 @@ export function parseTypeSelectionAndM2MField(
       );
       switch (element.fType) {
         case REV_TYPE_ENUM['MANY2ONE']:
-          let keyOrId = 'key';
-          if (
-            element &&
-            element.key &&
-            KEYS_WITH_BINDING_ON_KEY.fields.includes(element.key)
-          ) {
-            keyOrId = '_id';
-          }
+          let keyOrId = '_id';
 
           if (
             element &&

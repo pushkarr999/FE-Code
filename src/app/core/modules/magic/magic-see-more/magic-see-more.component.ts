@@ -7,7 +7,6 @@ import { BackendService } from 'src/app/core/commonServices/backend.service';
 import { CommonService } from 'src/app/core/commonServices/common.service';
 import { ToasterComponent } from 'src/app/shared/atomicComponents/toaster/toaster.component';
 import {
-  KEYS_WITH_BINDING_ON_KEY,
   REV_TYPE_ENUM,
 } from 'src/app/utilities/constants/constants';
 import FieldInterface from 'src/app/utilities/interfaces/field.interface';
@@ -673,7 +672,6 @@ export class MagicSeeMoreComponent {
     let returnData: any;
     let valueoptions: any[];
     let keyToMap = '_id';
-    const keyArray: any = KEYS_WITH_BINDING_ON_KEY;
     if (this.selectedItems && this.selectedItems.length > 0) {
       if (this.isMultiple) {
         returnData = this.selectedItems.map((sI) => sI.key);

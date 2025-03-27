@@ -63,6 +63,7 @@ import {
   parseInfluxData,
   isPresent,
   makeGridsterPolicy,
+  addUnits,
 } from 'src/app/utilities/helpers';
 import FieldInterface from 'src/app/utilities/interfaces/field.interface';
 import ViewMapInterface from 'src/app/utilities/interfaces/viewMap.interface';
@@ -315,6 +316,8 @@ export class FormBuilderComponent implements OnInit, OnChanges {
                 value.controls[key].setValue(parseInfluxData(dataOnkey));
               } else {
                 //directly setting fValue because we have set and calculated units there
+                policy.fValue = dataOnkey.value
+                addUnits(policy)
                 value.controls[key].setValue(policy.fValue);
               }
             } else if (
@@ -339,9 +342,7 @@ export class FormBuilderComponent implements OnInit, OnChanges {
                 value.controls[key].setValue(policy.fValue);
               }
             }
-            // value[key].setValue(socketData[key]);
-            // if (value.controls[key] != undefined) {
-            // }
+
 
             isValueUpdated = true;
           }

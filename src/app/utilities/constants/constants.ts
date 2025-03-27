@@ -1684,16 +1684,16 @@ export const KEYS_WITH_BINDING_ON_KEY = {
     // 'parsing.device2db.dependentField',
     // 'parsing.db2device.dependentField',
     // 'read.condition.dependentField',
-    'magicModalrelation.source',
-    'magicModalrelation.queryKey',
-    'magicModalrelation.projectionKey',
-    'magicModalrelation.localKey',
-    'magicModaldbConfig.source',
-    'relation.source',
-    'relation.queryKey',
-    'relation.projectionKey',
-    'relation.localKey',
-    'dbConfig.source',
+    // 'magicModalrelation.source',
+    // 'magicModalrelation.queryKey',
+    // 'magicModalrelation.projectionKey',
+    // 'magicModalrelation.localKey',
+    // 'magicModaldbConfig.source',
+    // 'relation.source',
+    // 'relation.queryKey',
+    // 'relation.projectionKey',
+    // 'relation.localKey',
+    // 'dbConfig.source',
     // 'defv.condition.dependentField',
     // 'reqv.condition.dependentField',
     // 'chkv.condition.dependentField',
@@ -1735,6 +1735,8 @@ export const REV_VALUETYPE_ENUM = {
   ARRAY_OF_FLOAT: 8,
   ARRAY_OF_OBJECT: 9,
 };
+
+//if we add valReps here we have to change in formBuilder addUnits on socket receive
 export const fValueTransformBasedOnValRepresentation: any = {
   60: { useUnits: true },
 };

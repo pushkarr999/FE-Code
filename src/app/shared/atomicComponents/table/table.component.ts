@@ -513,7 +513,6 @@ export class TableComponent implements OnChanges, AfterViewInit {
         //Calculate the width for empty space
         if (this.magicModeEnabled && !this.isInsideTableCard) {
           setTimeout(() => {
-            this.cellWidth = this.grid.cellWidth();
             let totalOccupied =
               this.totalColumnsInTable +
               columnKeys.length * this.emptyColumnsInTable;
@@ -785,7 +784,7 @@ export class TableComponent implements OnChanges, AfterViewInit {
     this.grid.enableResize(true, true);
 
     this.grid.update(
-      this.previousStateOfGridHashMapForResize[this.checkKey].el,
+      this.previousStateOfGridHashMapForResize[this.checkKey]?.el,
       {
         noResize: true,
       },

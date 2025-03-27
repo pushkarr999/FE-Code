@@ -32,7 +32,7 @@ export class ReadableDateTimeComponent
   @Input() item!: FieldInterface;
   @Input() visibility!: any;
   @Input() isMagicModeEnabled!: boolean;
-  @Input() format: string = 'DD-MM-YY HH:mm:SS a';
+  @Input() format: string = '';
   @Input() tableInput!: any;
 
   VISIBILITY_ENUM = VISIBILITY_ENUM;
@@ -65,9 +65,20 @@ export class ReadableDateTimeComponent
     }
   }
   formatValue() {
-    if (this.item.fType == 17) {
-      this.format = this.format.replace(/\b(HH|hh|mm|SS|A|a)\b/g, '');
+    if (isNotPresent(this.format)) {
+      if(this.item.fType == 5){
+        this.format = 'DD-MM-YY HH:mm:SS a'
+      }
+      else if(this.item.fType == 17){
+        this.format = 'DD-MM-YY'
+      }
+      else if(this.item.fType == 18){
+        this.format = 'HH:mm:SS a'
+      }else{
+        this.format = 'DD-MM-YY HH:mm:SS a'
+      }
     }
+
     if (isPresent(this.tableInput)) {
       this.item.tempfValue = structuredClone(this.tableInput);
     }
@@ -100,10 +111,20 @@ export class ReadableDateTimeComponent
     if (this.tableInput !== undefined) {
       this.item = structuredClone(this.item);
     }
-
     if (isNotPresent(this.format)) {
-      this.format = 'DD-MM-YY HH:mm:SS a';
+      if(this.item.fType == 5){
+        this.format = 'DD-MM-YY HH:mm:SS a'
+      }
+      else if(this.item.fType == 17){
+        this.format = 'DD-MM-YY'
+      }
+      else if(this.item.fType == 18){
+        this.format = 'HH:mm:SS a'
+      }else{
+        this.format = 'DD-MM-YY HH:mm:SS a'
+      }
     }
+
     this.formatValue();
 
     this.beforeTruncated = this.item.name;
