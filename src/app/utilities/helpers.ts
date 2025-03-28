@@ -163,21 +163,21 @@ export const makeGridsterPolicy = (
       }
 
       //make copy of properties and insert into policy (for showing og data in magic navbar)
-      let originalDataCopy: any = {};
+      // let originalDataCopy: any = {};
 
-      keysToStoreOriginal.forEach((prop: any) => {
+      // keysToStoreOriginal.forEach((prop: any) => {
 
-        const value = prop.split('.').reduce((o: any, key: any) => o?.[key], fields[fieldIndex] as any);
+      //   const value = prop.split('.').reduce((o: any, key: any) => o?.[key], fields[fieldIndex] as any);
 
-        if (value !== undefined)
-          originalDataCopy[`original${prop[0].toUpperCase() + prop.slice(1)}`] = value
-            // (fields[fieldIndex] as any)[prop];
-            console.log('original data copy', originalDataCopy,prop,(fields[fieldIndex] as any),value);
-      });
-      fields[fieldIndex] = {
-        ...(fields[fieldIndex] as any),
-        ...originalDataCopy,
-      };
+      //   if (value !== undefined)
+      //     originalDataCopy[`original${prop[0].toUpperCase() + prop.slice(1)}`] = value
+      //       // (fields[fieldIndex] as any)[prop];
+      //       console.log('original data copy', originalDataCopy,prop,(fields[fieldIndex] as any),value);
+      // });
+      // fields[fieldIndex] = {
+      //   ...(fields[fieldIndex] as any),
+      //   ...originalDataCopy,
+      // };
 
       //setting dynamic property override
       if (typeof fields[fieldIndex].name == 'object') {
@@ -336,6 +336,12 @@ export const makeGridsterPolicy = (
 export function addUnits(field: FieldInterface) {
   console.log('$USE UNIT', field, (field as any)?.unit);
   let value = structuredClone(field.fValue);
+
+  // if((value != null || value != undefined ) && typeof value == 'object' && value.hasOwnProperty('value')){
+  //   if(value.value == null){
+  //     value.value = ''
+  //   }
+  // }
   if (
     isPresent((field as any)?.unit?.condition?.expr) &&
     typeof (field as any)?.unit?.condition?.expr === 'string' &&
@@ -347,7 +353,8 @@ export function addUnits(field: FieldInterface) {
     value = evaluateFunction((field as any)?.unit?.condition?.expr, data, []);
   } else if (isPresent((field as any)?.unit?.value) && isPresent(value)) {
     // Ensure we extract the numeric part if `value` is an object
-    if (typeof value === 'object' && isPresent(value.value)) {
+
+    if (typeof value === 'object' && value.hasOwnProperty('value')) {
       value = value.value; // Extract the number before concatenation
     }
     value = value + ' ' + (field as any)?.unit?.value;
@@ -356,6 +363,7 @@ export function addUnits(field: FieldInterface) {
   // console.log('$USE UNIT', structuredClone(value));
 
   if (isPresent((field as any)?.unit?.resolution) && isPresent(value)) {
+
     value = limitDecimalInString(
       typeof value === 'object' && isPresent(value.value)
         ? value.value + ''
@@ -4395,7 +4403,31 @@ export function applyAffectedv2(
               Object.keys(exprReturn || {}).length != 0 &&
               !checkReturnKeyAreValid(exprReturn)
             ) {
+
+              //store copy of changed properties
+              // let originalDataCopy: any = {};
+              // const fieldDefs = JSON.parse(JSON.stringify(fieldDef))
+
+              // Object.keys(exprReturn).forEach((prop: any) => {
+
+              //   const value = prop.split('.').reduce((o: any, key: any) => o?.[key], fieldDefs );
+              //   let key = `original${prop[0].toUpperCase() + prop.slice(1)}`
+              //   if (value !== undefined && fieldDefs[key] == undefined)
+              //     originalDataCopy[key] = value
+              //       // (fields[fieldIndex] as any)[prop];
+              //       console.log('original data copy', originalDataCopy,prop,fieldDefs,value);
+              // });
+
+              // // fieldDef = {
+              // //   ...(fieldDef as any),
+              // //   ...originalDataCopy,
+              // // };
+
+              // Object.assign(fieldDef, originalDataCopy);
+              
               const unflattenExprR = unflattenExprReturn(exprReturn);
+
+
               const updatedField = updateJSON(fieldDef, unflattenExprR);
               console.log(
                 'fieldDef supdate ',

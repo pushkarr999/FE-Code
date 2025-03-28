@@ -286,7 +286,7 @@ export class TimeDropdownComponent
       this.event?.endDate,
     );
 
-    if (this.event?.endDate == undefined) {
+    if (this.event?.endDate == undefined && !this.isRelative) {
       this.snackBar.openFromComponent(ToasterComponent, {
         duration: 2000,
         horizontalPosition: 'start',

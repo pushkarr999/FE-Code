@@ -1164,9 +1164,6 @@ export class ListViewComponent implements OnInit {
           case 'archive':
             this.actionClicked(element);
             break;
-          case 'getData':
-            this.getData(element);
-            break;
           case 'exportList':
             this.exportData(element);
         }
@@ -1655,9 +1652,7 @@ export class ListViewComponent implements OnInit {
     }
   }
 
-  getData(element: FieldInterface) {
-    this.tableData = structuredClone(this.groupByData);
-  }
+  
 
   applyFilter(obj: any) {
     if (!this.applyFilterObj) this.applyFilterObj = obj;

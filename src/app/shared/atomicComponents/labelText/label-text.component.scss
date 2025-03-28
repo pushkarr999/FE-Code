@@ -109,4 +109,9 @@
   color: inherit;
   font-family: inherit;
   font-size: inherit;
+  white-space: nowrap;     /* Prevents the text from wrapping to the next line */
+  overflow: hidden;        /* Hides the content that overflows the box */
+  text-overflow: ellipsis;
+  margin-right: 4px;
+  max-width: 250px;
 }

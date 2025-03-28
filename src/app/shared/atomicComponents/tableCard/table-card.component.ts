@@ -94,6 +94,7 @@ export class TableCardComponent {
   oldM2mRows: any = [];
   m2mIds: string[] = [];
   originalFValue: Array<any> = [];
+  
   textTitleElement: any = {
     '500': {
       defaultView: 1,
@@ -382,6 +383,7 @@ export class TableCardComponent {
     tempfValue: null,
     fValue: null,
   };
+
   fetchDataButton: any = {
     '500': {
       defaultView: 1,
@@ -650,6 +652,7 @@ export class TableCardComponent {
     originalHelp: 'Paginator',
     originalName: 'fetch',
   };
+
   toggleButtonElement: any = {
     '1240': {
       valRepresentation: 19,
@@ -865,6 +868,7 @@ export class TableCardComponent {
     tempfValue: false,
     fValue: false,
   };
+
   paginatorElement: any = {
     '500': {
       defaultView: 1,
@@ -1130,6 +1134,7 @@ export class TableCardComponent {
     itemPerPage: 15,
     pageNumber: 1,
   };
+
   kebabMenuElement: any = {
     '1240': {
       layout: {
@@ -2062,6 +2067,7 @@ export class TableCardComponent {
     tempfValue: null,
     fValue: null,
   };
+
   removeElement: any = {
     '1240': {
       theme: {
@@ -2310,6 +2316,7 @@ export class TableCardComponent {
     tempfValue: null,
     fValue: null,
   };
+
   exportElement: any = {
     '1240': {
       theme: {
@@ -2544,6 +2551,7 @@ export class TableCardComponent {
     tempfValue: null,
     fValue: null,
   };
+
   addElement: any = {
     '1240': {
       theme: {
@@ -2778,6 +2786,7 @@ export class TableCardComponent {
     tempfValue: null,
     fValue: null,
   };
+
   addRowsElement: any = {
     '1240': {
       theme: {
@@ -3026,6 +3035,7 @@ export class TableCardComponent {
     tempfValue: null,
     fValue: null,
   };
+
   deleteRowsElement: any = {
     '1240': {
       theme: {
@@ -3274,6 +3284,7 @@ export class TableCardComponent {
     tempfValue: null,
     fValue: null,
   };
+
   saveButtonElement: any = {
     '1240': {
       layout: {
@@ -3510,6 +3521,7 @@ export class TableCardComponent {
     tempfValue: null,
     fValue: null,
   };
+
   fetchForAoO: any = {
     '1240': {
       theme: {
@@ -4221,14 +4233,14 @@ export class TableCardComponent {
       showHidden: false,
     };
 
-    if (conditionSource == true) {
-      let readSource = this.element.readSource;
-      if (readSource == 0) {
-        data['conditionSource'] = 'getSource eq 0';
-      } else {
-        data['conditionSource'] = 'getSource eq 1';
-      }
+
+    let readSource = this.element.readSource;
+    if (readSource == 1) {
+      data['conditionSource'] = 'getSource eq 1';
+    } else if(readSource == 0) {
+      data['conditionSource'] = 'getSource eq 0';
     }
+    
     if (this.element.fType == 8) {
       const modalFieldData = this.commonService.getNavbarFieldsData();
       const relatedModal = modalFieldData.find((field: FieldInterface) => {

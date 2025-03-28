@@ -147,7 +147,9 @@
           },
           key: '1240.isVisible',
           visibility: 2,
-          fValue: element['1240.isVisible'],
+          fValue: element?.['original1240.isVisible'] !== undefined ? 
+          element['original1240.isVisible'] : 
+          element['1240.isVisible'],
         }"
       ></app-magic-toggle>
       <app-magic-textarea
@@ -156,7 +158,9 @@
           name: 'Change theme',
           fIcon: 'fullscreen',
           key: '1240.theme',
-          fValue: element['1240.theme'],
+          fValue: element?.['original1240.theme'] !== undefined ? 
+          element['original1240.theme'] : 
+          element['1240.theme'],
           edit: {
             isEditable: true,
           },

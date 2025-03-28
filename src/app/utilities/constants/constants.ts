@@ -1826,6 +1826,7 @@ export const AFFECTED_ACTION = {
 export const AFFECTED_FIELD_CHANGES = [
   'fValue',
   'valueOptions',
+  'placeholder',
   'edit.isEditable',
   'relation.expr',
   'relation.source',
@@ -1833,7 +1834,7 @@ export const AFFECTED_FIELD_CHANGES = [
   '1240.valRepresentation',
   '1240.name',
   '1240.isVisible',
-  'visibility',
+  '1240.visibility',
   'help',
   'name',
   'value',
@@ -1843,7 +1844,7 @@ export const AFFECTED_FIELD_CHANGES = [
 export const keysToStoreOriginal: string[] = [
   'valueOptions',
   'edit.isEditable',
-  'visible.isVisible',
+  '1240.isVisible',
   '1240.theme',
   '1240.valRepresentation',
   'visibility',

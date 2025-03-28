@@ -1594,7 +1594,9 @@ export class MagicAccordionsComponent implements OnInit, OnChanges {
       );
       this.unixFormat.valueOptions = unixValueOptions;
       //setting fvalue for visibility
-      this.visibilityDropdown.fValue = this.element['1240.visibility'];
+      this.visibilityDropdown.fValue = this.element?.['original1240.visibility'] ? 
+      this.element['original1240.visibility'] : 
+      this.element['1240.visibility'];
       //setting fvalue for read and edit Visualization
       this.readVisualizationDropdown.fValue =
         this.element['1240.readRepresentation'];
@@ -1605,16 +1607,18 @@ export class MagicAccordionsComponent implements OnInit, OnChanges {
           this.visibilityDropdown.valueOptions.slice(0, 3);
       }
       if (!this.isSubView) {
-        this.commonVisualisationDropdown.fValue =
-          this.element['1240.valRepresentation'];
+        this.commonVisualisationDropdown.fValue = this.element?.['original1240.valRepresentation'] !== undefined ? 
+        this.element['original1240.valRepresentation'] :
+        this.element['1240.valRepresentation'];
       }
 
       if (
         this.element.fType == REV_TYPE_ENUM['STRING'] &&
         this.element.valueType == REV_VALUETYPE_ENUM['STRING']
       ) {
-        this.commonVisualisationDropdown.fValue =
-          this.element['1240.valRepresentation'];
+        this.commonVisualisationDropdown.fValue = this.element?.['original1240.valRepresentation'] !== undefined ? 
+        this.element['original1240.valRepresentation'] :
+        this.element['1240.valRepresentation'];
         this.stringDropdown1440.fValue = this.element['1440.valRepresentation'];
 
         // this.stringDropdown1240.fValue = this.element['1240.valRepresentation'];

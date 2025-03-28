@@ -304,6 +304,7 @@ export class FormBuilderComponent implements OnInit, OnChanges {
           if (socketDataKeys.includes(key)) {
             // value[key] = socketData[key];
             // value.controls.setValue(socketData[key]);
+            // console.log("THIS IS THE SOCKET DATA",structuredClone(socketData));
             const dataOnkey = socketData[key];
             if (
               dataOnkey &&
