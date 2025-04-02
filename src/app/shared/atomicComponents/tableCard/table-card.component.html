@@ -22,9 +22,13 @@
       <p *ngIf="element.name !== undefined" class="labelButton">Edit</p>
     </button>
   </div>
-
   <div class="tableDetailView border-radius-6px">
-    <div class="tableHeaderHC" *ngIf="!tableCardLoading">
+    <div class="noAccess" *ngIf="noAcesss">
+      Sorry, You dont have access to
+   {{ this.relatedCollectionName }}
+      collection
+    </div>
+    <div class="tableHeaderHC" *ngIf="!tableCardLoading && !noAcesss">
       <!-- <p class="tableTitleNew">{{ element.name }}</p> -->
       <!-- <ng-container  *ngFor="let item of (gridstackPolicy['header'] | keyvalue)" class="newASD"> -->
       <!-- </ng-container> -->
@@ -60,7 +64,7 @@
               element.headerContents.includes(1)
             "
           >
-            <app-icon [element]="fetchDataButton['1240']"></app-icon>
+            <app-icon [element]="fetchDataButton"></app-icon>
           </div>
           <div
             style="padding-right: 4px"
@@ -93,7 +97,7 @@
               element.headerContents.includes(8)
             "
           >
-            <app-icon [element]="saveButtonElement['1240']"></app-icon>
+            <app-icon [element]="saveButtonElement"></app-icon>
           </div>
           <div
             *ngIf="
@@ -107,7 +111,7 @@
                 element.headerContents.includes(10))
             "
           >
-            <app-icon [element]="kebabMenuElement['1240']"></app-icon>
+            <app-icon [element]="kebabMenuElement"></app-icon>
           </div>
         </div>
       </div>

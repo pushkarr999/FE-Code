@@ -23,17 +23,22 @@ export class DeleteFilterModalComponent {
   btnElement = {
     name: 'Delete',
     key: 'deleteCurrentFilter',
-    theme: {
-      stroke: 'transparent !important',
-      color: '#F36565',
-      '--button-hover-color': '#F8F9FA',
-      '--button-click-color': '#E9ECEF',
-      '--button-disabled-color': '#000000',
-      'font-family': 'poppins',
-      'font-weight': '400',
+    edit: { isEditable: true },
+    '1240': {
+      name: 'Delete',
+      key: 'deleteCurrentFilter',
+      theme: {
+        stroke: 'transparent !important',
+        color: '#F36565',
+        '--button-hover-color': '#F8F9FA',
+        '--button-click-color': '#E9ECEF',
+        '--button-disabled-color': '#000000',
+        'font-family': 'poppins',
+        'font-weight': '400',
+      },
+      fIcon: 'magicDelete',
+      valRepresentation: 2,
     },
-    fIcon: 'magicDelete',
-    valRepresentation: 2,
   };
 
   ngOnInit() {

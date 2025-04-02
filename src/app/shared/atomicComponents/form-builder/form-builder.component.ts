@@ -104,6 +104,7 @@ export class FormBuilderComponent implements OnInit, OnChanges {
   @Input() dontHandleSelect: boolean = false;
   @ViewChild(MatMenuTrigger) menuTrigger!: MatMenuTrigger;
   @Input() inMagicModal: boolean = false;
+  noAccess: boolean = false;
   oldValue: any;
   gridInitialized: boolean = false;
   isLoading: boolean = false;
@@ -317,8 +318,8 @@ export class FormBuilderComponent implements OnInit, OnChanges {
                 value.controls[key].setValue(parseInfluxData(dataOnkey));
               } else {
                 //directly setting fValue because we have set and calculated units there
-                policy.fValue = dataOnkey.value
-                addUnits(policy)
+                policy.fValue = dataOnkey.value;
+                addUnits(policy);
                 value.controls[key].setValue(policy.fValue);
               }
             } else if (
@@ -343,7 +344,6 @@ export class FormBuilderComponent implements OnInit, OnChanges {
                 value.controls[key].setValue(policy.fValue);
               }
             }
-
 
             isValueUpdated = true;
           }
@@ -403,6 +403,20 @@ export class FormBuilderComponent implements OnInit, OnChanges {
       (params) => {
         if (params['collection'] != undefined) {
           this.collection = params['collection'];
+          const navbarFieldsData = this.commonService?.getNavbarFieldsData();
+          // 🔄 Find related modals for each source
+          const roleId = this.commonService?.getUserCredentials().roleId;
+          const relatedModal = navbarFieldsData?.find(
+            (field: any) => field.key === this.collection,
+          );
+          console.log('$noACCESS ', roleId, relatedModal?.access);
+          if (
+            relatedModal &&
+            relatedModal.accessControl &&
+            !relatedModal?.access['updt']?.includes(roleId)
+          ) {
+            this.noAccess = true;
+          }
         }
       },
     );
@@ -2781,8 +2795,9 @@ export class FormBuilderComponent implements OnInit, OnChanges {
   // function called when form is submitted
   onSubmit(item: FieldInterface) {
     if (
-      this.isHardwareFormDisable &&
-      this.element.readSource === FORM_READ_SOURCE['HARDWARE']
+      (this.isHardwareFormDisable &&
+        this.element.readSource === FORM_READ_SOURCE['HARDWARE']) ||
+      this.noAccess
     )
       return;
     if (

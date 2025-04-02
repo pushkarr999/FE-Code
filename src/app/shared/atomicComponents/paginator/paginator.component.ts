@@ -65,6 +65,11 @@ export class PaginatorComponent implements AfterViewInit {
       ) {
         let data = { page: this.pageNumber + 1, group: null };
         this.commonService.setGroupbyPagination(data);
+      } else if (this.element.page_type == 'table_card') {
+        this.commonService.changePage({
+          page: this.pageNumber + 1,
+          parentGridKey: this.element.parentGridKey,
+        });
       } else {
         this.commonService.changePage(this.pageNumber + 1);
       }
@@ -87,6 +92,11 @@ export class PaginatorComponent implements AfterViewInit {
       ) {
         let data = { page: this.pageNumber - 1, group: null };
         this.commonService.setGroupbyPagination(data);
+      } else if (this.element.page_type == 'table_card') {
+        this.commonService.changePage({
+          page: this.pageNumber - 1,
+          parentGridKey: this.element.parentGridKey,
+        });
       } else {
         this.commonService.changePage(this.pageNumber - 1);
       }

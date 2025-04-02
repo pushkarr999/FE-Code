@@ -49,56 +49,58 @@ export class CanvasComponent implements OnInit, OnDestroy, AfterViewInit {
     2: 'SHOW_BOTH_HEADER_AND_BODY',
   };
   settingElement: FieldInterface = {
-    fValue: 'kebab',
-    theme: {
-      width: '16px',
-    },
-    childs: {
-      addBtn: {
-        valRepresentation: 2,
-        name: 'Add',
-        isVisible: true,
-
-        1240: {
-          name: 'Add',
+    '1240': {
+      fValue: 'kebab',
+      theme: {
+        width: '16px',
+      },
+      childs: {
+        addBtn: {
           valRepresentation: 2,
+          name: 'Add',
           isVisible: true,
-          cta: {
-            click: {
-              type: 0,
-              detail: {
-                url: 'addWidgetModalInDetail',
+
+          1240: {
+            name: 'Add',
+            valRepresentation: 2,
+            isVisible: true,
+            cta: {
+              click: {
+                type: 0,
+                detail: {
+                  url: 'addWidgetModalInDetail',
+                },
               },
             },
-          },
-          layout: {
-            x: 0,
-            y: 0,
-            rows: 2,
-            cols: 1,
+            layout: {
+              x: 0,
+              y: 0,
+              rows: 2,
+              cols: 1,
+            },
           },
         },
-      },
-      editBtn: {
-        valRepresentation: 2,
-        isVisible: true,
-        name: 'Edit',
-        1240: {
-          isVisible: true,
+        editBtn: {
           valRepresentation: 2,
+          isVisible: true,
           name: 'Edit',
+          1240: {
+            isVisible: true,
+            valRepresentation: 2,
+            name: 'Edit',
 
-          layout: {
-            x: 0,
-            y: 2,
-            rows: 2,
-            cols: 1,
-          },
-          cta: {
-            click: {
-              type: 0,
-              detail: {
-                url: 'toggleEditWidgetHeader',
+            layout: {
+              x: 0,
+              y: 2,
+              rows: 2,
+              cols: 1,
+            },
+            cta: {
+              click: {
+                type: 0,
+                detail: {
+                  url: 'toggleEditWidgetHeader',
+                },
               },
             },
           },

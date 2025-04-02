@@ -194,10 +194,17 @@ export class LoginComponent implements OnInit {
           const hasWorkflowAccess =
             getTokenResult.body.result.hasWorkflowAccess;
           const hasMagicModeAccess = getTokenResult.body.result.magicmode;
+          const rolelevel = getTokenResult.body.result.roleDoc.rolelevel !== undefined ? 
+          getTokenResult.body.result.roleDoc.rolelevel : 10 
+
+          console.log('settingrolelevel', rolelevel)
 
           this.commonService.setDeveloperAccess(hasDeveloperModeAccess);
           this.commonService.setWorkflowAccess(hasWorkflowAccess);
           this.commonService.setMagicModeAccess(hasMagicModeAccess);
+          this.commonService.setRoleLevel(rolelevel);
+
+          console.log('setttingrolelevelww',this.commonService.getRoleLevel())
 
           const data = {
             orgId: orgId,

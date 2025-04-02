@@ -183,6 +183,7 @@ export class MainComponent {
           CTA_TYPE_ENUM[element?.cta['click']?.type] === 'ROUTE' &&
           !this.magicModeEnabled
         ) {
+          console.log('$route ', element?.cta);
           const url: string = element?.cta['click']?.detail?.view as string;
           //  +
           // '/' +

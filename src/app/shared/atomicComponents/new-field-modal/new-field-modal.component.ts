@@ -75,25 +75,29 @@ export class NewFieldModalComponent implements OnInit, AfterViewInit {
     placeholder: 'Enter key',
   };
   closePolicyUC: { [key: string]: any } = {
-    theme: {
-      color: '#6C757D',
-      '--button-background-color': '#EAF1F8',
-      '--button-hover-color': '#DEE2E6',
-      '--button-click-color': '#CED4DA',
-      '--button-disabled-color': '#636363',
-    },
-    // theme: {
-    //   'background-color': '#282B2E',
-    //   color: 'red',
-    //   'margin-right': '1rem',
-    // },
-    valRepresentation: 2,
-    fIcon: 'modalcross',
-    name: '',
-    visibility: 1,
     edit: { isEditable: false },
-    stroke: false,
-    elementType: 11,
+    name: '',
+    '1240': {
+      theme: {
+        color: '#6C757D',
+        '--button-background-color': '#EAF1F8',
+        '--button-hover-color': '#DEE2E6',
+        '--button-click-color': '#CED4DA',
+        '--button-disabled-color': '#636363',
+      },
+      // theme: {
+      //   'background-color': '#282B2E',
+      //   color: 'red',
+      //   'margin-right': '1rem',
+      // },
+      valRepresentation: 2,
+      fIcon: 'modalcross',
+      name: '',
+      visibility: 1,
+      edit: { isEditable: false },
+      stroke: false,
+      elementType: 11,
+    },
   };
   formHeaderContentField: FieldInterface = {
     name: 'Header Content',
@@ -124,10 +128,6 @@ export class NewFieldModalComponent implements OnInit, AfterViewInit {
       {
         key: 5,
         label: 'Remove',
-      },
-      {
-        key: 6,
-        label: 'Export',
       },
     ],
     isMultiSelect: true,
@@ -162,10 +162,6 @@ export class NewFieldModalComponent implements OnInit, AfterViewInit {
       {
         key: 5,
         label: 'Remove',
-      },
-      {
-        key: 6,
-        label: 'Export',
       },
     ],
     isMultiSelect: true,

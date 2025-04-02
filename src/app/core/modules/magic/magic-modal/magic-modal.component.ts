@@ -98,62 +98,71 @@ export class MagicModalComponent {
     },
   };
   footerPolicy: { [key: string]: any } = {
-    layout: {
-      x: 0,
-      y: 4,
-      rows: 2,
-      cols: 1,
-    },
-    // theme: this.elementData.buttonStyle,
-    theme: {
-      'margin-right': '1.5rem',
-      width: 'fit-content !important',
-      border: '1px solid  #326EE9 !important',
-      'border-radius': '4px !important',
-      color: '#326EE9',
-      fill: '#326EE9',
-      stroke: '#326EE9',
-    },
-    isVisible: true,
-    valRepresentation: 2,
-    fIcon: 'saveBlue',
-    name: 'Save',
-    cta: {
-      click: {
-        type: 0,
-        detail: {
-          url: '',
-          view: '',
-        },
-      },
-    },
-    visibility: 1,
     edit: { isEditable: false },
     key: 'saveMagicModalField',
     _id: '00000302',
     fieldviews_id: '00001302',
-    stroke: false,
+    '1240': {
+      layout: {
+        x: 0,
+        y: 4,
+        rows: 2,
+        cols: 1,
+      },
+      // theme: this.elementData.buttonStyle,
+      theme: {
+        'margin-right': '1.5rem',
+        width: 'fit-content !important',
+        border: '1px solid  #326EE9 !important',
+        'border-radius': '4px !important',
+        color: '#326EE9',
+        fill: '#326EE9',
+        stroke: '#326EE9',
+      },
+      isVisible: true,
+      valRepresentation: 2,
+      fIcon: 'saveBlue',
+      name: 'Save',
+      cta: {
+        click: {
+          type: 0,
+          detail: {
+            url: '',
+            view: '',
+          },
+        },
+      },
+      visibility: 1,
+      edit: { isEditable: false },
+      key: 'saveMagicModalField',
+      _id: '00000302',
+      fieldviews_id: '00001302',
+      stroke: false,
+    },
   };
   closeButtonPolicy: { [key: string]: any } = {
-    theme: {
-      color: '#6C757D',
-      '--button-background-color': '#EAF1F8',
-      '--button-hover-color': '#DEE2E6',
-      '--button-click-color': '#CED4DA',
-    },
-    // theme: {
-    //   'background-color': '#282B2E',
-    //   color: 'red',
-    //   'margin-right': '1rem',
-    // },
-    valRepresentation: 2,
-    fIcon: 'modalcross',
-    name: '',
-    visibility: 1,
     edit: { isEditable: false },
-    stroke: false,
-    white: true,
-    elementType: 11,
+    '1240': {
+      theme: {
+        color: '#6C757D',
+        '--button-background-color': '#EAF1F8',
+        '--button-hover-color': '#DEE2E6',
+        '--button-click-color': '#CED4DA',
+      },
+      // theme: {
+      //   'background-color': '#282B2E',
+      //   color: 'red',
+      //   'margin-right': '1rem',
+      // },
+      valRepresentation: 2,
+      fIcon: 'modalcross',
+      name: '',
+      visibility: 1,
+
+      stroke: false,
+      white: true,
+      elementType: 11,
+    },
   };
 
   MAGIC_TAB = {

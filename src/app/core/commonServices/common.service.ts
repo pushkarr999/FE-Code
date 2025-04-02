@@ -52,6 +52,7 @@ export class CommonService {
   developerAccess!: boolean;
   magicModeAccess!: boolean;
   workflowAccess!: boolean;
+  roleLevel!: number
 
   dbConfigDetails!: any;
   dbConfig!: any;
@@ -824,6 +825,7 @@ export class CommonService {
     rememberMe = rememberMeInLocalStorage;
     return rememberMe === 'true';
   }
+
   setToken(
     accessToken: string,
     refreshToken: string | null,
@@ -952,6 +954,36 @@ export class CommonService {
     return workflowAccess; // Returns a boolean value
   }
 
+  setRoleLevel(rolelevel: number) {
+    let rememberMe = this.getRememberMe();
+    if (rolelevel != undefined || rolelevel != null) {
+      this.roleLevel = rolelevel;
+    }
+    if (rememberMe) {
+      localStorage.setItem('roleLevel', JSON.stringify(rolelevel));
+    } else {
+      sessionStorage.setItem('roleLevel', JSON.stringify(rolelevel));
+    }
+  }
+
+  getRoleLevel(){
+    const rememberMeData = this.getRememberMe();
+    const rememberMe = rememberMeData;
+    let rolelevel;
+
+    if (rememberMe) {
+      // Retrieve from localStorage and parse the value
+      const storedValue = localStorage.getItem('roleLevel');
+      rolelevel = storedValue !== null ? JSON.parse(storedValue) : 10; // default to 10 if null
+    } else {
+      // Retrieve from sessionStorage and parse the value
+      const storedValue = sessionStorage.getItem('roleLevel');
+      rolelevel = storedValue !== null ? JSON.parse(storedValue) : 10; // default to 10 if null
+    }
+
+    return rolelevel; // Returns a boolean value
+  }
+
   checkUserSession() {
     let sessionValid = true;
     let rememberMeInSessionStorage = sessionStorage.getItem('rememberMe');
@@ -968,7 +1000,8 @@ export class CommonService {
       orgIdInLocalStorage &&
       orgIdInLocalStorage != orgIdInSessionStorage
     ) {
-      sessionValid = false;
+      //check why did we do this
+      // sessionValid = false;
     }
     return sessionValid;
   }
