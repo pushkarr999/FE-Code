@@ -60,7 +60,7 @@ export class ColorPickerComponent implements ControlValueAccessor {
   calculateDisplayLabel() {
     const found = this.element.valueOptions.find(
       (item: any) =>
-        item.key.toLowerCase() == this.element.fValue.toLowerCase(),
+        item?.key?.toLowerCase() == this.element.fValue.toLowerCase(),
     );
     console.log(found, 'ada', this.element.fValue, this.element.valueOptions);
     this.displayLabel = found ? found.label : this.element.fValue;

@@ -110,6 +110,7 @@ export class CommonService {
   private filterMenuListener = new Subject<any>();
   private magicModeLoaderListener = new Subject<any>();
   private widgetDataSubscriptionListener = new Subject<any>();
+  private paginationFvalue= new Subject<any>();
   private applyFilterListener = new Subject<any>();
   private deleteFilterListener = new Subject<any>();
   private updateDataInPolicy = new Subject<any>();
@@ -392,6 +393,12 @@ export class CommonService {
     }
     // this.widgetData = data;
   }
+  setPaginationFvalue(data:any){
+    this.paginationFvalue.next(data)
+  }
+  getPaginationFvalue(){
+    return this.paginationFvalue.asObservable()
+  }
   setWidgetDataSubscription(data: any) {
     this.widgetDataSubscriptionListener.next(data);
   }
@@ -432,7 +439,7 @@ export class CommonService {
   }
 
   setGlobalFormNewValue(formKey: string, value: any) {
-    console.log('Setting new value for form', formKey, value);
+    // console.log('Setting new value for form', formKey, value);
     this.globalFormValue.newValue[formKey] = structuredClone(value);
   }
 

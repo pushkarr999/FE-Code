@@ -48,6 +48,8 @@ export class SearchSeeMoreComponent {
   tabId: any;
   collection: any;
 
+  hoveredRow: any;
+
   page_element!: FieldInterface & { page_type: string };
 
   filterElement: FieldInterface & { page_type: string } = {

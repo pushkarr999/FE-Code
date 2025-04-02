@@ -336,9 +336,13 @@ export class DetailViewComponent implements OnInit, OnDestroy {
               let genericGrids = Object.keys(
                 this.entireCommonViewMap?.view?.body,
               ).length;
-              let typeSpecificGrids = Object.keys(
-                this.entireTypeViewMap?.view?.body,
-              ).length;
+
+              let typeSpecificGrids = 0;
+              if(this.entireTypeViewMap){
+                typeSpecificGrids = Object.keys(
+                  this.entireTypeViewMap?.view?.body,
+                ).length;
+              }
               if (
                 genericGrids + typeSpecificGrids ==
                 this.numberOfGridsForLoaderInit
@@ -1790,7 +1794,6 @@ export class DetailViewComponent implements OnInit, OnDestroy {
         this.extractErrorMessage(err.error);
       },
     );
-
   }
 
   extractErrorMessage(blobError: Blob): void | string {
@@ -2785,6 +2788,12 @@ export class DetailViewComponent implements OnInit, OnDestroy {
             // );
             this.widgetReadInType(result.result.data);
           }
+
+          if(isGeneric){
+            this.restoreLayoutOfGenericPolicy();
+          }else{
+            this.restoreLayoutOfTypePolicy();
+          }
           //call read API to fetch tab fields and fieldViews
           if (tabKeys && Object.keys(tabKeys).length > 0) {
             this.fetchTabData(tabKeys, result.result.fieldView);
@@ -3069,7 +3078,41 @@ export class DetailViewComponent implements OnInit, OnDestroy {
         null,
         'body',
       );
+    }
+    //
+  }
 
+  returnChilds(elemet: any) {
+    return Object.keys(elemet || {});
+  }
+
+  restoreLayoutOfGenericPolicy(){
+    const containerArray = findObjectWithValRepresentation(
+      this.genericGridsterPolicy['body'],
+      '1240',
+      26,
+      [],
+    );
+
+    const isMagicEnabled = this.isMagicModeEnabled;
+
+    containerArray.forEach((containerObject: any) => {
+      const output = fixLayoutWithScreenSize(
+        containerObject['1240'].childs,
+        rowsBasedOnValRepresentation,
+        '1240',
+        isMagicEnabled,
+        this.commonService,
+      );
+      const maxHeight = Math.max(output.maxHeight[0], output.maxHeight[1]);
+      containerObject['1240'].layout.rows = Math.ceil(maxHeight * 1.5) + 3;
+
+      this.genericContainerHeight = maxHeight * 1.5 * 16 + 48;
+    });
+  }
+
+  restoreLayoutOfTypePolicy(){
+    if(this.gridsterPolicy['body']){
       const containerArray = findObjectWithValRepresentation(
         this.gridsterPolicy['body'],
         '1240',
@@ -3091,11 +3134,6 @@ export class DetailViewComponent implements OnInit, OnDestroy {
         containerObject['1240'].layout.rows = Math.ceil(maxHeight * 1.5) + 5;
       });
     }
-    //
-  }
-
-  returnChilds(elemet: any) {
-    return Object.keys(elemet || {});
   }
 
   makeGenericPolicy() {
@@ -3191,28 +3229,6 @@ export class DetailViewComponent implements OnInit, OnDestroy {
       'genericBody',
     );
 
-    const containerArray = findObjectWithValRepresentation(
-      this.genericGridsterPolicy['body'],
-      '1240',
-      26,
-      [],
-    );
-
-    const isMagicEnabled = this.isMagicModeEnabled;
-
-    containerArray.forEach((containerObject: any) => {
-      const output = fixLayoutWithScreenSize(
-        containerObject['1240'].childs,
-        rowsBasedOnValRepresentation,
-        '1240',
-        isMagicEnabled,
-        this.commonService,
-      );
-      const maxHeight = Math.max(output.maxHeight[0], output.maxHeight[1]);
-      containerObject['1240'].layout.rows = Math.ceil(maxHeight * 1.5) + 3;
-
-      this.genericContainerHeight = maxHeight * 1.5 * 16 + 48;
-    });
   }
 
   addRecord(element: FieldInterface) {
@@ -3319,6 +3335,17 @@ export class DetailViewComponent implements OnInit, OnDestroy {
                   });
                 }
               } else {
+                this.isBodyLoading = false;
+                if (this.bodyContainer) {
+                  this.bodyContainer.nativeElement.style.opacity = '0';
+                  this.bodyContainer.nativeElement.style.display = 'block';
+
+                  setTimeout(() => {
+                    this.bodyContainer.nativeElement.style.transition =
+                      'opacity 0.3s ease-in-out';
+                    this.bodyContainer.nativeElement.style.opacity = '1';
+                  }, 10); // Small delay to ensure transition works
+                }
                 this.snackBar.openFromComponent(
                   ToasterComponent,
                   showAPIStatus(
@@ -3469,6 +3496,17 @@ export class DetailViewComponent implements OnInit, OnDestroy {
                   );
                 }
               } else {
+                this.isBodyLoading = false;
+                if (this.bodyContainer) {
+                  this.bodyContainer.nativeElement.style.opacity = '0';
+                  this.bodyContainer.nativeElement.style.display = 'block';
+
+                  setTimeout(() => {
+                    this.bodyContainer.nativeElement.style.transition =
+                      'opacity 0.3s ease-in-out';
+                    this.bodyContainer.nativeElement.style.opacity = '1';
+                  }, 10); // Small delay to ensure transition works
+                }
                 this.snackBar.openFromComponent(
                   ToasterComponent,
                   showAPIStatus(
@@ -3701,8 +3739,11 @@ export class DetailViewComponent implements OnInit, OnDestroy {
             this.genericdata = { ...this.genericdata, ...updatedData };
             if (this.viewMap) {
               this.makePolicy(); //!Need to check
+              this.restoreLayoutOfTypePolicy();
             }
             this.makeGenericPolicy();
+
+            this.restoreLayoutOfGenericPolicy();
             this.commonService.resetGlobalFormValue();
 
             this.snackBar.openFromComponent(

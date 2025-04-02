@@ -13,6 +13,7 @@
     font-family: inherit;
     font-size: inherit;
     color: inherit;
+    // color: #6c757d;
     margin-right: 4px;
     white-space: nowrap;
     // width: 26ch;
@@ -21,7 +22,7 @@
     text-overflow: ellipsis;
     white-space: nowrap;
     overflow: hidden;
-    max-width: 164px;
+    max-width: 250px;
   }
 
   .labelWithIcon {
@@ -100,4 +101,17 @@
 }
 .disabled-label {
   cursor: not-allowed;
+}
+
+.value {
+  color: #495057 !important;
+  font-size: 0.75rem;
+  color: inherit;
+  font-family: inherit;
+  font-size: inherit;
+  white-space: nowrap;     /* Prevents the text from wrapping to the next line */
+  overflow: hidden;        /* Hides the content that overflows the box */
+  text-overflow: ellipsis;
+  margin-right: 4px;
+  max-width: 250px;
 }

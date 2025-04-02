@@ -360,7 +360,7 @@ export class TableGroupByComponent {
     // this.commonService.setTableDataLoader(true);
     this.backendService.readv4(data).subscribe(
       (result: any) => {
-        group.loading = true;
+        // group.loading = true;
         console.log('!! response from read', result);
         // makeGridsterPolicy()
 
@@ -440,6 +440,7 @@ export class TableGroupByComponent {
               return { ...d };
             });
             // group.childs.data = structuredClone(group.childs.data);
+            
             group.childs.sfg_type =
               grpArr.length > 0 || currGrp ? 'group' : 'list';
             group.childs.parentValue =
@@ -447,8 +448,8 @@ export class TableGroupByComponent {
                 ? `${group.parentValue}_${group.value}`
                 : group.value;
             group.paginator.fValue = result.result.data.paginator;
-            group.paginator.pageNumber = this.activatePage;
-
+            group.paginator.pageNumber = this.activatePage;               
+            
             if (group.childs.sfg_type == 'list' && !!this.childs) {
               setTimeout(() => {
                 const sortedKeys: any = Object.keys(this.childs)
@@ -463,19 +464,10 @@ export class TableGroupByComponent {
                       this.childs[ch]['1240'] &&
                       this.childs[ch]['1240'].isVisible
                     ) {
-                      group.childs.data.forEach((d: any) => {
-                        // this.parseTableData(this.childs[ch], d);
-                      });
+
                       const id = `${this.childs[ch].fieldviews_id}${this.childs[ch]._id}${group.childs.parentValue}groupby`;
-                      // console.log(
-                      //   'Table groupby in getViewData element id ',
-                      //   id
-                      // );
                       const rowItem = document.getElementById(id);
-                      // console.log(
-                      //   'Table groupby in getViewData row item ',
-                      //   rowItem
-                      // );
+
                       if (!!rowItem) {
                         // if cols of any column is 0 then we are giving it 5
                         const gridWidth = getCSSRuleValue(
@@ -500,6 +492,11 @@ export class TableGroupByComponent {
                           );
                         }
                       }
+
+                      if (rowItem && rowItem.parentElement && index == Object.keys(this.childs).length - 1) {
+                        rowItem.parentElement.classList.add('show');
+                      }
+                      // console.log("GET EXPANSION PANEL",document.getElementById("expansion_panel"+index+group.g_id));
                     }
                   });
                 // group.loading = false;

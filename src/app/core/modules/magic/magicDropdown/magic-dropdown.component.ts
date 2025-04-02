@@ -16,11 +16,9 @@ import { skip, Subscription } from 'rxjs';
 import { MatDialog } from '@angular/material/dialog';
 import { MagicSeeMoreComponent } from 'src/app/core/modules/magic/magic-see-more/magic-see-more.component';
 import {
-  KEYS_WITH_BINDING_ON_KEY,
   REV_TYPE_ENUM,
   TYPE_ENUM_ICON,
 } from 'src/app/utilities/constants/constants';
-import { SeeMoreModalComponent } from 'src/app/shared/atomicComponents/seeMoreModal/seeMoreModal.component';
 import { formatUnixTimestamp } from 'src/app/utilities/helpers';
 
 @Component({
@@ -142,7 +140,6 @@ export class MagicDropdownComponent implements OnChanges {
       this.element.edit!.isEditable = false;
     }
 
-    // if((KEYS_WITH_BINDING_ON_KEY.fields.includes(this.element.key as string) && (this.element.fType == REV_TYPE_ENUM["MANY2MANY"] || this.element.fType == REV_TYPE_ENUM["MANY2ONE"])) || this.element.fType == REV_TYPE_ENUM["SELECTION"] || this.element.fType == REV_TYPE_ENUM["MULTI_SELECTION"] || this.element.fType == REV_TYPE_ENUM['INTEGER'] || this.element.fType == undefined) {
     this.idOrKey = 'key';
     // }
     // else{

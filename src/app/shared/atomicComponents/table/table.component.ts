@@ -150,6 +150,7 @@ export class TableComponent implements OnChanges, AfterViewInit {
   createdField: any;
   createdFieldView: any;
   socketSubscription!: Subscription;
+  dataAppenededInTable: boolean=false;
   //!EXP
 
   constructor(
@@ -515,7 +516,6 @@ export class TableComponent implements OnChanges, AfterViewInit {
         //Calculate the width for empty space
         if (this.magicModeEnabled && !this.isInsideTableCard) {
           setTimeout(() => {
-            this.cellWidth = this.grid.cellWidth();
             let totalOccupied =
               this.totalColumnsInTable +
               columnKeys.length * this.emptyColumnsInTable;
@@ -787,7 +787,7 @@ export class TableComponent implements OnChanges, AfterViewInit {
     this.grid.enableResize(true, true);
 
     this.grid.update(
-      this.previousStateOfGridHashMapForResize[this.checkKey].el,
+      this.previousStateOfGridHashMapForResize[this.checkKey]?.el,
       {
         noResize: true,
       },
@@ -1059,18 +1059,19 @@ export class TableComponent implements OnChanges, AfterViewInit {
           !Object.values(matchAoo as Record<string, any>)[0].includes(newItem.idx) &&
           this.dataSource.data.length < (this.viewMap?.lmt ?? 50)
       ) {
-          console.log("Can append data now");
+          // console.log("Can append data now");
   
           // Append the new item while ensuring the limit is not exceeded
           if (this.dataSource.data.length < (this.viewMap?.lmt ?? 50)) {
               this.dataSource.data.push(newItem);
+              this.dataAppenededInTable=true
           }
       }
     });
     if(this.dataSource.data.length>0){
       this.emptyTable=false
     }
-    
+    if(this.dataAppenededInTable) this.commonService.setPaginationFvalue(this.dataSource.data.length); this.dataAppenededInTable=false
     })
   }
 

@@ -286,7 +286,7 @@ export class TimeDropdownComponent
       this.event?.endDate,
     );
 
-    if(this.event?.endDate == undefined){
+    if (this.event?.endDate == undefined && !this.isRelative) {
       this.snackBar.openFromComponent(ToasterComponent, {
         duration: 2000,
         horizontalPosition: 'start',
@@ -298,7 +298,7 @@ export class TimeDropdownComponent
       });
       return;
     }
-    
+
     if (!this.isRelative) {
       // Convert timepicker values to 24-hour format
       const startDateTime = this.convertTo24HrFormat(

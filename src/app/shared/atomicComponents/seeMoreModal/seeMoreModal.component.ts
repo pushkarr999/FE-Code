@@ -5,8 +5,7 @@ import { Subscription } from 'rxjs';
 import { BackendService } from 'src/app/core/commonServices/backend.service';
 import { CommonService } from 'src/app/core/commonServices/common.service';
 import {
-  ADD_SIDEBAR_PER_VIEW,
-  KEYS_WITH_BINDING_ON_KEY,
+  ADD_SIDEBAR_PER_VIEW
 } from 'src/app/utilities/constants/constants';
 import FieldInterface from 'src/app/utilities/interfaces/field.interface';
 import { FilterComponent } from '../filter/filter.component';
@@ -35,7 +34,7 @@ export class SeeMoreModalComponent {
   ) {}
 
   displayedColumns: string[] = ['check'];
-  hoveredRow:any;
+  hoveredRow: any;
 
   activepage: number = 1;
   searchText: string = '';
@@ -247,7 +246,7 @@ export class SeeMoreModalComponent {
             _id: key,
             name: value,
 
-            check: this.data.fValue.toString()?.includes(key.toString()),
+            check: this.data.fValue.map(String)?.includes(key.toString()),
           };
           if (item.check) {
             trueItems.push(item);
@@ -374,13 +373,6 @@ export class SeeMoreModalComponent {
       if (this.data.fType == 7) {
         // if(Array.isArray(this.data.fValue))
         // this.dataSource.push({_id:this.data.fValue.key, name:this.data.fValue.label, check:true});
-        let keyToMap = '_id';
-        const keyArray: any = KEYS_WITH_BINDING_ON_KEY;
-
-        //for keys like dbConfig.source map with key
-        if (keyArray['fields'].includes(this.data.key)) {
-          keyToMap = 'key';
-        }
         if (typeof this.data.fValue == 'object' && this.data.fValue != null) {
           this.dataSource = Object.entries(this.data.fValueMap)
             .filter(([key, value]) =>
@@ -603,13 +595,8 @@ export class SeeMoreModalComponent {
           } else {
             let tableData = result.result.data.listTable;
             //accumulating valueoptions from read data
-            let keyToMap = '_id';
-            const keyArray: any = KEYS_WITH_BINDING_ON_KEY;
+            let keyToMap = this.data.queryKey || '_id';
 
-            //for keys like dbConfig.source map with key
-            if (keyArray['fields'].includes(this.data.key)) {
-              keyToMap = 'key';
-            }
             tableData.forEach((element: any) => {
               element['check'] = false;
               this.valueopt.push({
@@ -713,13 +700,7 @@ export class SeeMoreModalComponent {
     console.log('Add button clicked', this.selectedItems);
     let returnData: any;
     let valueoptions: any[];
-    let keyToMap = '_id';
-    const keyArray: any = KEYS_WITH_BINDING_ON_KEY;
-
-    //for keys like dbConfig.source map with key
-    if (keyArray['fields'].includes(this.data.key)) {
-      keyToMap = 'key';
-    }
+    let keyToMap = this.data.queryKey || '_id';
     if (this.selectedItems && this.selectedItems.length > 0) {
       if (this.data.fType == 7) {
         returnData = this.selectedItems[0][keyToMap];

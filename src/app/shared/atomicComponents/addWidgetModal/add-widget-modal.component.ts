@@ -35,6 +35,8 @@ export class AddWidgetModalComponent {
   searchText: string = '';
   itemsPerpage: number = 20;
 
+  hoveredRow: any;
+
   page_element!: FieldInterface & { page_type: string };
 
   filterElement: FieldInterface & { page_type: string } = {
@@ -227,8 +229,10 @@ export class AddWidgetModalComponent {
       return id == element._id;
     });
     if (index == -1) {
+      element.check = true;
       this.selectedWidgets.push(element._id);
     } else {
+      element.check = false;
       this.selectedWidgets.splice(index, 1);
     }
     this.selectedWidgetsTypeId[element._id] = element.widgettypes_id.key;

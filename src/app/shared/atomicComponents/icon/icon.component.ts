@@ -30,7 +30,6 @@ export class IconComponent {
     private router: Router,
   ) {}
   ngOnInit() {
-
     if (
       this.router.url.includes('magic=true') &&
       this.commonService.getMagicModeAccess() == true

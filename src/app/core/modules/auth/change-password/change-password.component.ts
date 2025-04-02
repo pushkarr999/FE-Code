@@ -84,7 +84,7 @@ export class ChangePasswordComponent implements OnInit {
         email: authData.email,
         type: authData.type,
       };
-
+      console.log("ValidatePassword value",this.validatePassword(confirmPassword.fValue))
       if (!this.validatePassword(confirmPassword.fValue)) {
         this.snackBar.openFromComponent(ToasterComponent, {
           duration: 5000,

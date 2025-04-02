@@ -96,6 +96,7 @@ export class TableCardComponent {
   oldM2mRows: any = [];
   m2mIds: string[] = [];
   originalFValue: Array<any> = [];
+  
   textTitleElement: any = {
     '500': {
       defaultView: 1,
@@ -384,6 +385,7 @@ export class TableCardComponent {
     tempfValue: null,
     fValue: null,
   };
+
   fetchDataButton: any = {
     '500': {
       defaultView: 1,
@@ -652,6 +654,7 @@ export class TableCardComponent {
     originalHelp: 'Paginator',
     originalName: 'fetch',
   };
+
   toggleButtonElement: any = {
     '1240': {
       valRepresentation: 19,
@@ -867,6 +870,7 @@ export class TableCardComponent {
     tempfValue: false,
     fValue: false,
   };
+
   paginatorElement: any = {
     '500': {
       defaultView: 1,
@@ -1132,6 +1136,7 @@ export class TableCardComponent {
     itemPerPage: 15,
     pageNumber: 1,
   };
+
   kebabMenuElement: any = {
     '1240': {
       layout: {
@@ -2064,6 +2069,7 @@ export class TableCardComponent {
     tempfValue: null,
     fValue: null,
   };
+
   removeElement: any = {
     '1240': {
       theme: {
@@ -2312,6 +2318,7 @@ export class TableCardComponent {
     tempfValue: null,
     fValue: null,
   };
+
   exportElement: any = {
     '1240': {
       theme: {
@@ -2546,6 +2553,7 @@ export class TableCardComponent {
     tempfValue: null,
     fValue: null,
   };
+
   addElement: any = {
     '1240': {
       theme: {
@@ -2780,6 +2788,7 @@ export class TableCardComponent {
     tempfValue: null,
     fValue: null,
   };
+
   addRowsElement: any = {
     '1240': {
       theme: {
@@ -3028,6 +3037,7 @@ export class TableCardComponent {
     tempfValue: null,
     fValue: null,
   };
+
   deleteRowsElement: any = {
     '1240': {
       theme: {
@@ -3276,6 +3286,7 @@ export class TableCardComponent {
     tempfValue: null,
     fValue: null,
   };
+
   saveButtonElement: any = {
     '1240': {
       layout: {
@@ -3512,6 +3523,7 @@ export class TableCardComponent {
     tempfValue: null,
     fValue: null,
   };
+
   fetchForAoO: any = {
     '1240': {
       theme: {
@@ -3737,6 +3749,7 @@ export class TableCardComponent {
   VAL_REPRESENTATION: EnumInterface = VAL_REPRESENTATION;
   hardwareFormDisableSubscription!: Subscription;
   isHardwareFormDisable!: boolean;
+  paginationFvalueSubscription!: Subscription;
 
   constructor(
     private commonService: CommonService,
@@ -3792,7 +3805,6 @@ export class TableCardComponent {
     this.subscription = this.commonService
       .getCtaListener()
       .subscribe((element: FieldInterface) => {
-
         // If headerContents is not present, run the subscribe logic directly
         if (
           !this.element.headerContents ||
@@ -3845,6 +3857,12 @@ export class TableCardComponent {
           // this.runFetchAffectedLogic()
         }
       });
+      this.paginationFvalueSubscription=this.commonService.getPaginationFvalue().subscribe((data:any)=>{
+        console.log("Received data for pagination from table", data,this.paginatorElement,structuredClone(this.paginatorElement))
+        this.paginatorElement.fValue =data
+        this.paginatorElement['1240'].fValue=data
+        this.paginatorElement={...(this.paginatorElement)}
+      })
   }
   runFetchAffectedLogic() {
     throw new Error('Method not implemented.');
@@ -3878,6 +3896,8 @@ export class TableCardComponent {
     if (this.hardwareFormDisableSubscription)
       this.hardwareFormDisableSubscription.unsubscribe();
     this.commonService.setAooFvalue([])
+    if (this.paginationFvalueSubscription)
+      this.paginationFvalueSubscription.unsubscribe();
   }
 
   callReadApi() {
@@ -4243,14 +4263,14 @@ export class TableCardComponent {
       showHidden: false,
     };
 
-    if (conditionSource == true) {
-      let readSource = this.element.readSource;
-      if (readSource == 0) {
-        data['conditionSource'] = 'getSource eq 0';
-      } else {
-        data['conditionSource'] = 'getSource eq 1';
-      }
+
+    let readSource = this.element.readSource;
+    if (readSource == 1) {
+      data['conditionSource'] = 'getSource eq 1';
+    } else if(readSource == 0) {
+      data['conditionSource'] = 'getSource eq 0';
     }
+    
     if (this.element.fType == 8) {
       const modalFieldData = this.commonService.getNavbarFieldsData();
       const relatedModal = modalFieldData.find((field: FieldInterface) => {
@@ -4976,8 +4996,9 @@ export class TableCardComponent {
       this.tableKeys[0].key,
     );
     console.log('$tableField ', tableField);
-    this.m2mRows =
-      structuredClone(this.gridstackPolicy['body'][tableField._id]['1240']['fValue']);
+    this.m2mRows = structuredClone(
+      this.gridstackPolicy['body'][tableField._id]['1240']['fValue'],
+    );
     const newRows: any = [];
     const oldRows: any = [];
     let keys = Object.keys(this.gridstackPolicy['body']);
@@ -5422,18 +5443,18 @@ export class TableCardComponent {
       }
     });
 
-    console.log('this.m2mRows ', this.m2mRows, newRows, structuredClone(oldRows));
+    console.log('this.m2mRows ', this.m2mRows, newRows, oldRows);
     if (oldRows.length > 0) {
       // this.oldM2mRows = oldRows;
       this.updateM2M(oldRows);
     }
     if (newRows.length == 0) return;
 
-    for(let row of newRows){
-      if(isPresent(row['ovride.pid'])){
-        row['ovride.ovtype'] = 2
-      }else{
-        row['ovride.ovtype'] = 0
+    for (let row of newRows) {
+      if (isPresent(row['ovride.pid'])) {
+        row['ovride.ovtype'] = 2;
+      } else {
+        row['ovride.ovtype'] = 0;
       }
     }
     const userCredentials = this.commonService.getUserCredentials();
@@ -5490,31 +5511,31 @@ export class TableCardComponent {
   updateM2M(rows: any) {
     let differingObjects: any = [];
 
-    rows = structuredClone(rows)
-    let oldRows = structuredClone(this.oldM2mRows)
+    rows = structuredClone(rows);
+    let oldRows = structuredClone(this.oldM2mRows);
     console.log(
       'rows ',
       structuredClone(rows),
       structuredClone(this.oldM2mRows),
     );
 
-    for(let row of rows){
+    for (let row of rows) {
       // this.parseValuesAsPerType(row);
       let rowKeys = Object.keys(row);
-      
-      for(let column of rowKeys){
-        if(typeof row[column] == 'object'){
-          row[column] = row[column]?._id
+
+      for (let column of rowKeys) {
+        if (typeof row[column] == 'object') {
+          row[column] = row[column]?._id;
         }
       }
     }
 
-    for(let row of oldRows){
+    for (let row of oldRows) {
       // this.parseValuesAsPerType(row);
       let rowKeys = Object.keys(row);
-      for(let column of rowKeys){
-        if(typeof row[column] == 'object'){
-          row[column] = row[column]?._id
+      for (let column of rowKeys) {
+        if (typeof row[column] == 'object') {
+          row[column] = row[column]?._id;
         }
       }
     }
@@ -5526,10 +5547,7 @@ export class TableCardComponent {
       }
       delete rows[key]['check'];
       delete rows[key].fType;
-      let unequalObjects = this.areObjectsEqual(
-        rows[key],
-        oldRows[key] || [],
-      );
+      let unequalObjects = this.areObjectsEqual(rows[key], oldRows[key] || []);
 
       if (Object.keys(unequalObjects).length > 0) {
         unequalObjects['_id'] = rows[key]._id;
@@ -5568,13 +5586,11 @@ export class TableCardComponent {
             ),
           );
         } else {
-          
           let keys = Object.keys(this.gridstackPolicy['body']);
           //re-assign values to tables
           if (keys.length > 0) {
             let value = this.gridstackPolicy['body'][keys[0]]['1240'].fValue;
-            let resultData =
-              result.data;
+            let resultData = result.data;
 
             // Convert array to map using idx as key
             const map: { [key: number]: any } = resultData.reduce(
@@ -5585,7 +5601,6 @@ export class TableCardComponent {
               {},
             );
 
-            
             value.forEach((val: any) => {
               if (map[val._id]) {
                 let valueKeys = Object.keys(map[val._id]);
@@ -5599,7 +5614,8 @@ export class TableCardComponent {
             });
 
             this.oldM2mRows = structuredClone(value);
-            this.gridstackPolicy['body'][keys[0]].fValue = structuredClone(value)
+            this.gridstackPolicy['body'][keys[0]].fValue =
+              structuredClone(value);
           }
 
           this.snackBar.openFromComponent(
@@ -5650,10 +5666,9 @@ export class TableCardComponent {
           'updt.updateSource': 1,
           'read.getSource': 2,
           'ovride.pid': field.data.ovride.pid,
-          'ovride.ovtype': isPresent(field.data.ovride.pid) ? 2 : 0
+          'ovride.ovtype': isPresent(field.data.ovride.pid) ? 2 : 0,
         };
 
-        
         relationalField.push(newField);
       }
     });
@@ -6478,9 +6493,7 @@ export class TableCardComponent {
       let fType = childs[key]?.fType;
       let objKey = childs[key]?.key;
       if (fType == 7) {
-        if (
-          (data[objKey] && typeof data[objKey] == 'object')
-        ) {
+        if (data[objKey] && typeof data[objKey] == 'object') {
           data[objKey] = data[objKey]._id;
         }
       }

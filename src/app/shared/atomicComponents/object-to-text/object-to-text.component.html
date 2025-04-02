@@ -111,9 +111,9 @@
     ></mat-icon>
   </div>
 
+  <!-- class="label" -->
   <label
     #labelContents
-    class="label"
     *ngIf="
       element &&
       element.fValue &&
@@ -128,7 +128,7 @@
     style="cursor: text"
     [ngClass]="{
       labelWithIcon: visibility == 0,
-      labelValue: visibility != 0,
+      value: visibility != 0,
       'disabled-label':
         element.edit &&
         !element.edit.isEditable &&

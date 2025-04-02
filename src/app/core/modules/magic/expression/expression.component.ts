@@ -282,6 +282,8 @@ export class ExpressionComponent implements OnInit {
     fieldDef?: FieldInterface,
     operator?: string,
   ): any {
+    // console.log("THESE ARE THE VALUEOPTIONS NOW",valueOptions);
+
     let fValueObj: { key: string; label: string } | undefined = undefined;
     // const newField = structuredClone(field);
     if (valueOptions && valueOptions?.length > 0) {
@@ -304,7 +306,6 @@ export class ExpressionComponent implements OnInit {
       (field as any)['relation.expr'] = this.fieldSource;
     if (fType !== undefined && field.valueOptions) {
       if (field.name == 'Operator') {
-        console.log("THESE ARE THE VALUEOPTIONS", structuredClone(field), fType);
         valueOption = field.valueOptions?.filter(
           (value: any, index: number) => {
             if (value.types && value.types.length > 0) {
@@ -327,8 +328,6 @@ export class ExpressionComponent implements OnInit {
           },
         );
 
-        console.log("THESE ARE THE VALUEOPTIONS", valueOption);
-        
         fValue = this.findMatchingKey(valueOption, fValue as string) as string;
         // console.log("New fvalue",fValue);
         item.operator = fValue;

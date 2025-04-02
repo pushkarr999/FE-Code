@@ -64,6 +64,7 @@ import {
   parseInfluxData,
   isPresent,
   makeGridsterPolicy,
+  addUnits,
 } from 'src/app/utilities/helpers';
 import FieldInterface from 'src/app/utilities/interfaces/field.interface';
 import ViewMapInterface from 'src/app/utilities/interfaces/viewMap.interface';
@@ -312,6 +313,7 @@ export class FormBuilderComponent implements OnInit, OnChanges {
           if (socketDataKeys.includes(key)) {
             // value[key] = socketData[key];
             // value.controls.setValue(socketData[key]);
+            // console.log("THIS IS THE SOCKET DATA",structuredClone(socketData));
             const dataOnkey = socketData[key];
             if (
               dataOnkey &&
@@ -324,13 +326,15 @@ export class FormBuilderComponent implements OnInit, OnChanges {
                 value.controls[key].setValue(parseInfluxData(dataOnkey));
               } else {
                 //directly setting fValue because we have set and calculated units there
+                policy.fValue = dataOnkey.value
+                addUnits(policy)
                 value.controls[key].setValue(policy.fValue);
               }
             } else if (
               dataOnkey &&
               dataOnkey.value != undefined &&
               dataOnkey.time == undefined
-            ) {              
+            ) {
               value.controls[key].setValue(dataOnkey.value);
             } else if (
               dataOnkey &&
@@ -348,9 +352,7 @@ export class FormBuilderComponent implements OnInit, OnChanges {
                 value.controls[key].setValue(policy.fValue);
               }
             }
-            // value[key].setValue(socketData[key]);
-            // if (value.controls[key] != undefined) {
-            // }
+
 
             isValueUpdated = true;
           }
@@ -2894,7 +2896,7 @@ export class FormBuilderComponent implements OnInit, OnChanges {
                   VALUE_TYPE_ENUM[policyItem.valueType] == 'integer' &&
                   inputValue.length > 0
                 ) {
-                  console.log('in validation of integer', inputValue, policyItem);
+                  console.log('in validation of integer', inputValue);
                   if (
                     policyItem.fType == REV_TYPE_ENUM['DATETIME'] ||
                     policyItem.fType == REV_TYPE_ENUM['DATE'] ||

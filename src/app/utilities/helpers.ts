@@ -130,14 +130,8 @@ export const makeGridsterPolicy = (
               }
             }
           }
-
-          //!Don't know why it was added but overriding actual isVisible and isEditable value
-          // fields[fieldIndex].isVisible = isVisible;
-          // fields[fieldIndex].canEdit = canEdit;
           fields[fieldIndex].access_view = isVisible;
           fields[fieldIndex].access_control = canEdit;
-          // fields[fieldIndex].edit!.isEditable = canEdit;
-          // fields[fieldIndex].visible.isVisible = isVisible;
         }
       } else {
         // fields[fieldIndex].canEdit = fields[fieldIndex].edit?.isEditable;
@@ -167,43 +161,23 @@ export const makeGridsterPolicy = (
           );
         }
       }
-      console.log(
-        'roless isvisible?-1',
-        structuredClone(fields[fieldIndex]),
-        fields[fieldIndex].access_view,
-      );
-
-      // if (fields[fieldIndex].access_view) {
-      //   if (
-      //     fields[fieldIndex].visible?.isVisible &&
-      //     fields[fieldIndex].visible != undefined &&
-      //     fields[fieldIndex].visible?.condition != undefined &&
-      //     fields[fieldIndex].visible?.condition?.expr != undefined &&
-      //     (fields[fieldIndex].visible?.condition?.expr as string).length > 0
-      //   ) {
-      //     evaluateVisibleCondtions(fields[fieldIndex], data, policy);
-      //   } else {
-      //     console.log(
-      //       'roless isvisible?f',
-      //       structuredClone(fields[fieldIndex]),
-      //     );
-      //     fields[fieldIndex].visible.isVisible =
-      //       fields[fieldIndex].visible?.isVisible &&
-      //       fields[fieldIndex].access_view;
-      //   }
-      // }
 
       //make copy of properties and insert into policy (for showing og data in magic navbar)
-      let originalDataCopy: any = {};
-      keysToStoreOriginal.forEach((prop: any) => {
-        if ((fields[fieldIndex] as any)[prop] != undefined)
-          originalDataCopy[`original${prop[0].toUpperCase() + prop.slice(1)}`] =
-            (fields[fieldIndex] as any)[prop];
-      });
-      fields[fieldIndex] = {
-        ...(fields[fieldIndex] as any),
-        ...originalDataCopy,
-      };
+      // let originalDataCopy: any = {};
+
+      // keysToStoreOriginal.forEach((prop: any) => {
+
+      //   const value = prop.split('.').reduce((o: any, key: any) => o?.[key], fields[fieldIndex] as any);
+
+      //   if (value !== undefined)
+      //     originalDataCopy[`original${prop[0].toUpperCase() + prop.slice(1)}`] = value
+      //       // (fields[fieldIndex] as any)[prop];
+      //       console.log('original data copy', originalDataCopy,prop,(fields[fieldIndex] as any),value);
+      // });
+      // fields[fieldIndex] = {
+      //   ...(fields[fieldIndex] as any),
+      //   ...originalDataCopy,
+      // };
 
       //setting dynamic property override
       if (typeof fields[fieldIndex].name == 'object') {
@@ -251,22 +225,6 @@ export const makeGridsterPolicy = (
           data,
           policy[element].fValue,
         );
-        // const selectedGroupIndex = policy[element].fValue.findIndex(
-        //   (fV: IGroupBy) =>
-        //     fV.value === commonService?.getSelectedGroupBy().value
-        // );
-        // if (selectedGroupIndex != -1) {
-        //   policy[element].groupChild = {
-        //     type: commonService?.getGroupByArr().length == 0 ? 'list' : 'group',
-        //     data: data[policy[element].key || ''],
-        //     parent:
-        //       commonService.getPreviousSelectedGroupBy() != undefined
-        //         ? commonService.getPreviousSelectedGroupBy()
-        //         : null,
-        //   };
-        // } else {
-        //   policy[element].fValue = data[policy[element].key || ''];
-        // }
       } else {
         if (type === 'group' && currentGroup != null) {
           if (policy[element].key !== undefined) {
@@ -345,7 +303,6 @@ export const makeGridsterPolicy = (
         fValueTransformBasedOnValRepresentation[
           policy[element]['1240'].valRepresentation
         ];
-      console.log('$USE UNIT', (policy[element] as any)?.unit);
       if (transformObject.useUnits) {
         addUnits(policy[element]);
       }
@@ -373,23 +330,18 @@ export const makeGridsterPolicy = (
         policy[element]._id,
       );
     }
-    // if (fields[fieldIndex] !== undefined && fields[fieldIndex].fType == 7) {
-    //   policy[element].cta = {
-    //     click: {
-    //       type: 0,
-    //       detail: {
-    //         url: 'm2o',
-    //       },
-    //     },
-    //   };
-    //   // console.log('This is the related field', policy[element]);
-    // }
   }
   return policy;
 };
 export function addUnits(field: FieldInterface) {
   console.log('$USE UNIT', field, (field as any)?.unit);
   let value = structuredClone(field.fValue);
+
+  // if((value != null || value != undefined ) && typeof value == 'object' && value.hasOwnProperty('value')){
+  //   if(value.value == null){
+  //     value.value = ''
+  //   }
+  // }
   if (
     isPresent((field as any)?.unit?.condition?.expr) &&
     typeof (field as any)?.unit?.condition?.expr === 'string' &&
@@ -401,7 +353,8 @@ export function addUnits(field: FieldInterface) {
     value = evaluateFunction((field as any)?.unit?.condition?.expr, data, []);
   } else if (isPresent((field as any)?.unit?.value) && isPresent(value)) {
     // Ensure we extract the numeric part if `value` is an object
-    if (typeof value === 'object' && isPresent(value.value)) {
+
+    if (typeof value === 'object' && value.hasOwnProperty('value')) {
       value = value.value; // Extract the number before concatenation
     }
     value = value + ' ' + (field as any)?.unit?.value;
@@ -410,8 +363,11 @@ export function addUnits(field: FieldInterface) {
   // console.log('$USE UNIT', structuredClone(value));
 
   if (isPresent((field as any)?.unit?.resolution) && isPresent(value)) {
+
     value = limitDecimalInString(
-      typeof value === 'object' && isPresent(value.value) ? value.value+'' : value+'',
+      typeof value === 'object' && isPresent(value.value)
+        ? value.value + ''
+        : value + '',
       (field as any)?.unit?.resolution,
     );
   }
@@ -436,12 +392,16 @@ export function addUnits(field: FieldInterface) {
       field.fValue['value'] = value;
     }
   } else {
-    field.fValue = value;
+
+    if(field['1240']?.valRepresentation == 60){
+      field.fValue = {
+        value: value
+      }
+    }else{
+      field.fValue = value;
+    }
     // console.log('$USE UNIT final value else', value);
   }
-
-  console.log("$USE UNIT final value",structuredClone(value), structuredClone(field));
-  
 }
 export function limitDecimalInString(input: string, decimalPlaces: number) {
   // Match the number part and the unit part from the input string
@@ -598,7 +558,7 @@ export const addAffectee = (
   }
   // Helper function to recursively traverse policy object
   function traverseFields(fields: any, prefix: string = '') {
-    if(fields){
+    if (fields) {
       Object.keys(fields)?.forEach((fieldId) => {
         const field = fields[fieldId];
         const currentPath = prefix ? `${prefix}.${fieldId}` : fieldId;
@@ -615,29 +575,35 @@ export const addAffectee = (
                   field._id,
                 );
               }
-  
+
               //for navbar policy
               // addAffecteeToMatchingFields(navbarPolicy, dependentKey, field._id)
             },
           );
         }
-  
+
         // Check the edit condition for dependentField
         if (field.edit?.condition?.dependentField?.length > 0) {
-          field.edit.condition.dependentField.forEach((dependentKey: string) => {
-            // Find the matching key in the whole policy
-            addAffecteeToMatchingFields(policy, dependentKey, field._id);
-            if (genericPolicy) {
-              addAffecteeToMatchingFields(genericPolicy, dependentKey, field._id);
-            }
-  
-            //for navbar policy
-            // addAffecteeToMatchingFields(navbarPolicy, dependentKey, field._id)
-          });
+          field.edit.condition.dependentField.forEach(
+            (dependentKey: string) => {
+              // Find the matching key in the whole policy
+              addAffecteeToMatchingFields(policy, dependentKey, field._id);
+              if (genericPolicy) {
+                addAffecteeToMatchingFields(
+                  genericPolicy,
+                  dependentKey,
+                  field._id,
+                );
+              }
+
+              //for navbar policy
+              // addAffecteeToMatchingFields(navbarPolicy, dependentKey, field._id)
+            },
+          );
         }
-  
+
         //Check value in affected
-  
+
         if (
           !!field['1240'] &&
           !!field['1240'].affected &&
@@ -713,7 +679,7 @@ export const addAffectee = (
             }
           }
         }
-  
+
         // Recursively check childs
         if (field.childs) {
           traverseFields(field.childs, field._id);
@@ -3035,7 +3001,8 @@ export function parseTypeSelectionAndM2MField(
               : null;
       }
     } else if (
-      element[1240].valRepresentation === REV_VAL_REPRESENTATION['DROPDOWN'] && !table
+      element[1240].valRepresentation === REV_VAL_REPRESENTATION['DROPDOWN'] &&
+      !table
     ) {
       console.log(
         'Type selection returning: ',
@@ -3044,14 +3011,7 @@ export function parseTypeSelectionAndM2MField(
       );
       switch (element.fType) {
         case REV_TYPE_ENUM['MANY2ONE']:
-          let keyOrId = 'key';
-          if (
-            element &&
-            element.key &&
-            KEYS_WITH_BINDING_ON_KEY.fields.includes(element.key)
-          ) {
-            keyOrId = '_id';
-          }
+          let keyOrId = '_id';
 
           if (
             element &&
@@ -3179,7 +3139,7 @@ export function fixLayoutWithScreenSize(
   function processElement(element: any): number {
     let totalRows = 0;
     let currentY = 0;
-    console.log('Container Array in processElement ', element);
+    console.log('Container Array in processElement ', structuredClone(element));
 
     // Check visibility of the current element
     if (element['1240'] && !element['1240'].isVisible && !isMagicEnabled) {
@@ -4443,7 +4403,31 @@ export function applyAffectedv2(
               Object.keys(exprReturn || {}).length != 0 &&
               !checkReturnKeyAreValid(exprReturn)
             ) {
+
+              //store copy of changed properties
+              // let originalDataCopy: any = {};
+              // const fieldDefs = JSON.parse(JSON.stringify(fieldDef))
+
+              // Object.keys(exprReturn).forEach((prop: any) => {
+
+              //   const value = prop.split('.').reduce((o: any, key: any) => o?.[key], fieldDefs );
+              //   let key = `original${prop[0].toUpperCase() + prop.slice(1)}`
+              //   if (value !== undefined && fieldDefs[key] == undefined)
+              //     originalDataCopy[key] = value
+              //       // (fields[fieldIndex] as any)[prop];
+              //       console.log('original data copy', originalDataCopy,prop,fieldDefs,value);
+              // });
+
+              // // fieldDef = {
+              // //   ...(fieldDef as any),
+              // //   ...originalDataCopy,
+              // // };
+
+              // Object.assign(fieldDef, originalDataCopy);
+              
               const unflattenExprR = unflattenExprReturn(exprReturn);
+
+
               const updatedField = updateJSON(fieldDef, unflattenExprR);
               console.log(
                 'fieldDef supdate ',
