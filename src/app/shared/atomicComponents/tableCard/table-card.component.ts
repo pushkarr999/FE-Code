@@ -33,6 +33,7 @@ import {
 } from 'src/app/utilities/constants/constants';
 import { Location } from '@angular/common';
 import { EnumInterface } from 'src/app/utilities/interfaces/common.interface';
+import { SocketService } from 'src/app/core/realTimeService/socketService';
 
 @Component({
   selector: 'app-table-card',
@@ -67,6 +68,7 @@ export class TableCardComponent {
   resourceId: string = '';
   viewMapSource: string = '';
   selectedSubscription: any;
+  socketSubscription: any
 
   gridstackBodyOptions: GridStackOptions = {
     cellHeight: 24,
@@ -3733,9 +3735,12 @@ export class TableCardComponent {
     fValue: null,
   };
   VAL_REPRESENTATION: EnumInterface = VAL_REPRESENTATION;
+  hardwareFormDisableSubscription!: Subscription;
+  isHardwareFormDisable!: boolean;
 
   constructor(
     private commonService: CommonService,
+    private socketService: SocketService,
     private backendService: BackendService,
     private activatedRoute: ActivatedRoute,
     public router: Router,
@@ -3817,6 +3822,8 @@ export class TableCardComponent {
         this.callReadApi();
       });
 
+
+
     //this selects table card
     this.selectedSubscription = this.commonService
       .getSelectedElement()
@@ -3830,6 +3837,17 @@ export class TableCardComponent {
           this.isElementSelectedInMagicMode = false;
         }
       });
+      this.hardwareFormDisableSubscription = this.commonService
+      .getHardwareFormDisable()
+      .subscribe((data) => {
+        if (data != undefined) {
+          this.isHardwareFormDisable = data;
+          // this.runFetchAffectedLogic()
+        }
+      });
+  }
+  runFetchAffectedLogic() {
+    throw new Error('Method not implemented.');
   }
 
   ngAfterViewInit() {
@@ -3857,6 +3875,9 @@ export class TableCardComponent {
     if (this.pageListenerSubscription)
       this.pageListenerSubscription.unsubscribe();
     if (this.subscription) this.subscription.unsubscribe();
+    if (this.hardwareFormDisableSubscription)
+      this.hardwareFormDisableSubscription.unsubscribe();
+    this.commonService.setAooFvalue([])
   }
 
   callReadApi() {
@@ -4299,7 +4320,14 @@ export class TableCardComponent {
             this.tablefValue = structuredClone(this.data[this.element.key]);
           }
         }
-        console.log('this.data[this.element.key] ', this.data);
+        let fvalueData={
+          [(Object.values(this.gridstackPolicy['body'])[0] as { fieldviews_id: string }).fieldviews_id]: 
+            structuredClone(this.element.fValue)
+        };
+        console.log('this.data[this.element.key] ', this.gridstackPolicy,structuredClone(this.element),fvalueData);
+        const fValueArray=this.commonService.getAooFvalue()
+        fValueArray.push(fvalueData)
+        this.commonService.setAooFvalue(fValueArray)
         if (
           this.tableKeys?.length == 1 &&
           this.data &&

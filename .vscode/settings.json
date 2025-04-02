@@ -14,5 +14,10 @@
     "Textbox",
     "unflatten",
     "viewmaps"
-  ]
+  ],
+  "workbench.list.smoothScrolling": true,
+  "editor.smoothScrolling": true,
+  "terminal.integrated.smoothScrolling": true,
+  "editor.cursorSmoothCaretAnimation": "on",
+  "editor.cursorBlinking": "smooth"
 }

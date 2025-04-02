@@ -382,6 +382,7 @@ export class TableGroupByComponent {
           const listTable = result.result.data.listTable;
           listTable.forEach((fV: any, index: number) => {
             Object.values(this.childs).forEach((col) => {
+              // console.log("Logging table-groupby listtable creation fields")
               const valueReturn = parseTypeSelectionAndM2MField(col, fV, true);
               fV[col.key as string] = valueReturn;
 

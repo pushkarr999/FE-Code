@@ -116,7 +116,7 @@ export class DropdownComponent
     ) {
       this.isMultiple = false;
 
-      if (this.element.fValue != null) this.fValueCount = 1;
+      if (this.element.fValue != null&&this.element.fValue!='') this.fValueCount = 1;
       this.dropDownApiLimit = 6 - this.fValueCount;
 
       //handling null fvalues

@@ -427,7 +427,7 @@ export class DetailViewComponent implements OnInit, OnDestroy {
         if (params['resourceId'] != undefined) {
           if (this.resourceId) {
             this.socketService.leaveRoom(
-              this.collection + this.resourceId,
+              this.collection +'_'+ this.resourceId,
               this.socketConnected,
             );
           }
@@ -470,11 +470,30 @@ export class DetailViewComponent implements OnInit, OnDestroy {
         }
 
         if (!this.isMagicModeEnabled) {
+          let collectionFields=this.commonService.getNavbarFieldsData()
+          const matchedObject = collectionFields.find(item => item._id === this.collectionId);
+          console.log("collectionField data", collectionFields, this.collectionId, matchedObject)
+          // if(matchedObject && Object.keys(matchedObject).length>0 && matchedObject.realTimeUpdate){
+          // this.socketConnected = this.socketService.connect(
+          //   this.commonService,
+          //   this.collection,
+          //   this.resourceId,
+          //   {},{},{},matchedObject?.realTimeUpdate
+          // );
+          this.socketConnected = this.socketService.getSocket()
+          if(matchedObject && Object.keys(matchedObject).length>0 && matchedObject.realTimeUpdate && !this.isMagicModeEnabled){
+
+          this.socketService.joinRoom(this.collection+'_'+this.resourceId,this.socketConnected)
           this.socketConnected = this.socketService.connect(
-            this.commonService,
-            this.collection,
-            this.resourceId,
-          );
+              this.commonService,
+              this.collection,
+              this.resourceId,
+              {},{},{},matchedObject?.realTimeUpdate
+            )
+        }
+        // }else{
+        //   this.snackBar.openFromComponent(ToasterComponent,showAPIStatus([],'RealTimeUpdate is false, cannot connect socket','fetch socket'))
+        // }
         }
 
         // console.log("Params key in detail view while setting navigation key",params['key'])
@@ -1525,7 +1544,7 @@ export class DetailViewComponent implements OnInit, OnDestroy {
     // this.commonService.setWidgetPolicies(this.widgetsViewMapPerCardInCommon)
     if (this.socketConnected)
       this.socketService.leaveRoom(
-        this.collection + this.resourceId,
+        this.collection +'_'+ this.resourceId,
         this.socketConnected,
       );
 
@@ -2465,6 +2484,10 @@ export class DetailViewComponent implements OnInit, OnDestroy {
       this.backendService.readv4(data).subscribe(
         (result: any) => {
           this.isLoading = false;
+          console.log("This is the result of read api from detail",result);
+          if(result.result.data.inpr!=undefined){
+            this.commonService.setDbInprStatus(result.result.data.inpr)
+          }
 
           // //this is to count number of containers for loaders
           // let fieldData = result.result.fields;

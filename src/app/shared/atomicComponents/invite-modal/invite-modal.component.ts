@@ -209,7 +209,7 @@ export class InviteModalComponent {
       }
     }
 
-    this.selectedRole = this.element.fValue;
+    this.selectedRole = this.element?.fValue;
     //   {
     //     "orgs_id": "00000001",
     //     "users_id": "00000001",

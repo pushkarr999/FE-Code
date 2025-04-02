@@ -112,6 +112,7 @@ export class TableComponent implements OnChanges, AfterViewInit {
   @Input() columnData!: { [key: string]: any };
   @Input() printHeader!: boolean;
   @Input() element!: FieldInterface;
+  @Input() fullElement!: FieldInterface;
   @Input() sfgData!: any;
   @Input() gridKey!: string;
   @Input() columns: { [key: string]: FieldInterface } = {};
@@ -148,6 +149,7 @@ export class TableComponent implements OnChanges, AfterViewInit {
   selectAllToGroupby: { value: boolean } = { value: false };
   createdField: any;
   createdFieldView: any;
+  socketSubscription!: Subscription;
   //!EXP
 
   constructor(
@@ -1003,6 +1005,8 @@ export class TableComponent implements OnChanges, AfterViewInit {
   };
 
   ngOnInit() {
+    console.log("Logging the init of table");
+    
     const navigateData = this.router.getCurrentNavigation();
     this.isListView = this.router.url.includes('list');
     this.selectIcon = {
@@ -1033,9 +1037,43 @@ export class TableComponent implements OnChanges, AfterViewInit {
       }
     });
 
+    const aooTableReadData=this.commonService.getAooFvalue()
+    const matchAoo = aooTableReadData.find((obj:any) => Object.keys(obj)[0] === this.element.fieldviews_id);
     this.idColumnPolicyForCTA = this.columns[IDKey];
     //softcode this key later
     delete this.hamburgerItems[this.checkKey];
+    if(this.isInsideTableCard && this.element.fType==19){ // WHat more checks can we use here to specify it for AOO
+    this.socketSubscription= this.socketService.getEmitDataListener().subscribe((data: any) => {
+      // this.dataSource.data = data[`${this.element.key}`]
+      const newData=data[`${this.element.key}`]
+      console.log("aoo table read data table ",aooTableReadData,this.dataSource.data.length,this.viewMap?.lmt,matchAoo,newData.some((newItem:any) => !Object.values(matchAoo as Record<string, any>)[0].includes(newItem.idx)))
+      newData.forEach((newItem:any) => {
+        const matchIndex = this.dataSource.data.findIndex((item) => item.idx === newItem.idx);
+    
+        if (matchIndex !== -1) {
+            // If a match is found, update the existing item
+            this.dataSource.data[matchIndex] = { ...newItem, check: this.dataSource.data[matchIndex].check };
+        } 
+        else if (
+          matchIndex === -1 && 
+          !Object.values(matchAoo as Record<string, any>)[0].includes(newItem.idx) &&
+          this.dataSource.data.length < (this.viewMap?.lmt ?? 50)
+      ) {
+          console.log("Can append data now");
+  
+          // Append the new item while ensuring the limit is not exceeded
+          if (this.dataSource.data.length < (this.viewMap?.lmt ?? 50)) {
+              this.dataSource.data.push(newItem);
+          }
+      }
+    });
+    if(this.dataSource.data.length>0){
+      this.emptyTable=false
+    }
+    
+    })
+  }
+
     this.activatedRouteSubscription = this.activatedRoute.queryParams.subscribe(
       (params) => {
         if (params['collection'] != undefined) {
@@ -1492,18 +1530,20 @@ export class TableComponent implements OnChanges, AfterViewInit {
         if (this.element.fValue[index]['check'] == undefined)
           this.element.fValue[index]['check'] = false;
       });
+      console.log("list view columns",this.columns)
       this.element.fValue.forEach((fV: any, index: number) => {
         Object.values(this.columns).forEach((col) => {
           const valueReturn = parseTypeSelectionAndM2MField(col, fV, true);
           fV[col.key as string] = valueReturn;
+          // console.log('EAZH TABLE ROW ', fV, index,this.element?.tempfValue[index]);
         });
-        // console.log('EAZH TABLE ROW ', fV, index,this.element?.tempfValue[index]);
         if (
           this.element?.tempfValue &&
           Array.isArray(this.element.tempfValue) &&
-          index < this.element.tempfValue.length &&
-          !this.isInsideTableCard
+          index < this.element.tempfValue.length 
+          && !this.isInsideTableCard
         ) {
+          //! EXPERIMENTING SOCKET JOIN INSTEAD OF CONNECT 
           const socket = this.socketService.connect(
             this.commonService,
             this.collection,
@@ -1511,13 +1551,39 @@ export class TableComponent implements OnChanges, AfterViewInit {
             this.element.tempfValue[index],
             fV,
             this.columns,
+            this.fullElement.realTimeUpdate
+          );
+          let collectionFields=this.commonService.getNavbarFieldsData()
+          const matchedObject = collectionFields.find(item => item.key === this.collection);
+          if(this.fullElement.realTimeUpdate&&(matchedObject&&Object.keys(matchedObject).length>0 && matchedObject.realTimeUpdate)&&!this.magicModeEnabled){
+          this.socketService.joinRoom(this.collection+'_'+this.element.tempfValue[index]._id,this.socketService.getSocket())
+          const socket = this.socketService.connect(
+            this.commonService,
+            this.collection,
+            this.element.tempfValue[index]._id,
+            this.element.tempfValue[index],
+            fV,
+            this.columns,
+            this.fullElement.realTimeUpdate
           );
           this.socketsConnected.push({
+            // socket: this.socketService.getSocket(),
             socket: socket,
             _id: this.element.tempfValue[index]._id,
           });
         }
+        }
+        else if (
+          this.element?.tempfValue &&
+          Array.isArray(this.element.tempfValue) &&
+          index < this.element.tempfValue.length 
+          && this.isInsideTableCard
+        ){
+          console.log("For table card socket")
+        }
       });
+      //!Experimentation code for column-wise table socket implementation
+      // this.socketService.joinRoom(this.collection+'_'+'00058631',this.socketService.getSocket())
     }
 
     this.columnData = this.element.fValue;
@@ -1809,6 +1875,9 @@ export class TableComponent implements OnChanges, AfterViewInit {
     if (this.subscription) {
       this.subscription.unsubscribe();
     }
+    if (this.socketSubscription) {
+      this.socketSubscription.unsubscribe();
+    }
     if (this.grid) {
       this.grid.destroy(false);
     }
@@ -1860,6 +1929,7 @@ export class TableComponent implements OnChanges, AfterViewInit {
 
   ngOnChanges(changes: SimpleChanges) {
     this.setGridsterOptions();
+    console.log("Table data changed",changes)
     if (changes['columnData']) {
       if (this.columnData['data'])
         this.dataSource = new MatTableDataSource<any>(this.columnData['data']);

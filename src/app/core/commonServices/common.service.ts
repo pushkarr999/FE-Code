@@ -37,6 +37,7 @@ export class CommonService {
   editMode: boolean = false;
   currentUrl: any;
   globalSaveForms: { [key: string]: any } = {};
+  aooFvalueArray: any = [];
 
   globalFormValue: any = {
     oldValue: {},
@@ -213,6 +214,7 @@ export class CommonService {
   currentView!: any;
   socketConnected: any;
   modalUpdateData: any;
+  dbInprStatus!: any;
 
   setmagicNavbarData(data: any, collection: string) {
     const subscriptionData = {
@@ -223,6 +225,18 @@ export class CommonService {
   }
   getMagicNavbarDataSubscription() {
     return this.magicNavbarDataSubscription.asObservable();
+  }
+  setDbInprStatus(inpr:any){
+    this.dbInprStatus=inpr
+  }
+  getDbInprStatus(){
+    return this.dbInprStatus
+  }
+  setAooFvalue(value:any){
+    this.aooFvalueArray=value
+  }
+  getAooFvalue(){
+    return this.aooFvalueArray
   }
   setUpdateModalData(data: any) {
     this.modalUpdateData = data;
