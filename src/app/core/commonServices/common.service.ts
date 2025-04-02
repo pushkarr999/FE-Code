@@ -78,6 +78,7 @@ export class CommonService {
   };
   modalFields: { [key: string]: string } = {};
   modalFieldsData: FieldInterface[] = [];
+  typesModalFields:[] = []
 
   labelButtonValueType: any;
 
@@ -242,6 +243,12 @@ export class CommonService {
   }
   getNavbarFieldsData() {
     return this.modalFieldsData;
+  }
+  setTypesNavbarFields(fieldKeys: any) {
+    this.typesModalFields = fieldKeys;
+  }
+  getTypesNavbarFields(){
+    return this.typesModalFields;
   }
 
   setMagicModalData(collection: any) {

@@ -318,7 +318,7 @@ export class FormBuilderComponent implements OnInit, OnChanges {
                 value.controls[key].setValue(parseInfluxData(dataOnkey));
               } else {
                 //directly setting fValue because we have set and calculated units there
-                policy.fValue = dataOnkey.value;
+                policy.fValue ={value: dataOnkey.value};
                 addUnits(policy);
                 value.controls[key].setValue(policy.fValue);
               }
@@ -950,6 +950,8 @@ export class FormBuilderComponent implements OnInit, OnChanges {
   ngOnChanges(changes: SimpleChanges): void {
     // this.calculate(window.innerWidth);
     // // this.gridsterPolicy=ele
+    console.log("CHANGES IN FORM OBSERVED",changes);
+    
     if (changes['gridsterPolicy'] && this.gridsterPolicy) {
       setTimeout(() => {
         this.initializeGridStack();

@@ -192,7 +192,7 @@ export const makeGridsterPolicy = (
         //store original name as a property
         fields[fieldIndex].originalName = (fields[fieldIndex].name as any)[
           '$original'
-        ]; //commeneted as backend pending
+        ];
 
         if (
           resourceId &&
@@ -286,6 +286,19 @@ export const makeGridsterPolicy = (
           fields[fieldIndex].accessDenied = true;
         }
       }
+
+
+    // if(fields[fieldIndex].fType == 12 && fields[fieldIndex]?.dbConfig?.collectionType == true){
+    //     let typeCollectionKey: any;
+    //       typeCollectionKey = fields[fieldIndex]?.key;
+    //       if (typeCollectionKey?.endsWith('s')) {
+    //         typeCollectionKey = typeCollectionKey.slice(0, -1) + 'types';
+    //       } else {
+    //         typeCollectionKey = typeCollectionKey + 'types';
+    //       }
+    //   console.log('checking type collection',typeCollectionKey)
+    // }
+
       policy[element] = {
         ...policy[element],
         ...fields[fieldIndex],
@@ -392,6 +405,15 @@ export const makeGridsterPolicy = (
         policy[element]['1240']?.isVisible && policy[element].access_view;
     }
 
+    //setting isVisible to false for types collection if developer mode is false 
+    let developerMode = commonService?.getDeveloperMode()
+    if(developerMode == false){
+      let typesKeys:any = commonService?.getTypesNavbarFields()
+      if(typesKeys?.includes(policy[element].key)){
+        policy[element]['1240'].isVisible = false
+      }
+    }
+
     if (policy[element].childs) {
       let parent = policy[element].name;
       makeGridsterPolicy(
@@ -421,6 +443,9 @@ export function addUnits(field: FieldInterface) {
   //     value.value = ''
   //   }
   // }
+  if(field?.key=='rV00000137')
+  console.log('$USE UNIT2',structuredClone(field),)
+
   if (
     isPresent((field as any)?.unit?.condition?.expr) &&
     typeof (field as any)?.unit?.condition?.expr === 'string' &&
@@ -439,7 +464,6 @@ export function addUnits(field: FieldInterface) {
     value = value + ' ' + (field as any)?.unit?.value;
   }
 
-  console.log('$USE UNIT', structuredClone(value));
 
   if (isPresent((field as any)?.unit?.resolution) && isPresent(value)) {
     value = limitDecimalInString(

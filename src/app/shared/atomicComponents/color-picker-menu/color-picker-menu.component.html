@@ -1,6 +1,6 @@
 <div class="tabs" (click)="stopPropagation($event)">
   <mat-tab-group
-    class="tabGroup"
+    class="colorTabGroup"
     disablePagination="true"
     [(selectedIndex)]="activeTabIndex"
   >
@@ -37,66 +37,70 @@
             [ngStyle]="{ marginTop: isChild ? '1rem' : '' }"
           ></div>
 
-          <div style="display: flex; flex-direction: column">
+          <div class="hexOpacity" style="display: flex; flex-direction: column">
             <label class="hexLabel"> Hex :</label>
+            <div class="colorTextBox" 
+            style="padding-left: 8px;
+            position: relative;
+            top: -14px;">
+              <div
+                class="colorPickerBox"
+                *ngIf="!isGradient"
+                style="
+                  margin-right: 4px;
+                  top: 21px;
+                  left: 4px;
+                  position: relative;
+                "
+                [style.background]="
+                  colorPickerColor.length > 6
+                    ? convertHexOpacity(colorPickerColor, +colorPickerOpacity)
+                    : ''
+                "
+              ></div>
 
-            <div
-              class="colorPickerBox"
-              *ngIf="!isGradient"
-              style="
-                margin-right: 4px;
-                top: 21px;
-                left: 4px;
-                position: relative;
-              "
-              [style.background]="
-                colorPickerColor.length > 6
-                  ? convertHexOpacity(colorPickerColor, +colorPickerOpacity)
-                  : ''
-              "
-            ></div>
+              <input
+                class="currentColor"
+                [(ngModel)]="colorPickerColor"
+                (input)="onColorInputChange(null)"
+                type="text"
+              />
 
-            <input
-              class="currentColor"
-              [(ngModel)]="colorPickerColor"
-              (input)="onColorInputChange(null)"
-              type="text"
-            />
-
-            <input
-              name="solidOpacity"
-              type="number"
-              min="0"
-              max="100"
-              [(ngModel)]="colorPickerOpacity"
-              (input)="onColorInputChange($event)"
-              class="no-spinner"
-              style="
-                border: none;
-                background: none;
-                width: 34px;
-                height: 22px;
-                padding-inline-start: 4px;
-                border-left: 1px solid #adb5bd;
-                border-bottom-left-radius: 0px;
-                border-top-left-radius: 0px;
-                top: -24px;
-                left: 168px;
-                position: relative;
-                -moz-appearance: textfield !important;
-              "
-            />
-            <span
-              class="percentLabel"
-              style="
-                width: 16px;
-                height: 24px;
-                top: -48px;
-                left: 192px;
-                position: relative;
-              "
-              >%</span
-            >
+              <input
+                name="solidOpacity"
+                type="number"
+                min="0"
+                max="100"
+                [(ngModel)]="colorPickerOpacity"
+                (input)="onColorInputChange($event)"
+                class="no-spinner"
+                style="
+                  border: none;
+                  background: none;
+                  width: 34px;
+                  height: 22px;
+                  padding-inline-start: 4px;
+                  border-left: 1px solid #adb5bd;
+                  border-bottom-left-radius: 0px;
+                  border-top-left-radius: 0px;
+                  top: -24px;
+                  left: 168px;
+                  position: relative;
+                  -moz-appearance: textfield !important;
+                "
+              />
+              <span
+                class="percentLabel"
+                style="
+                  width: 16px;
+                  height: 24px;
+                  top: -24px;
+                  left: 152px;
+                  position: relative;
+                "
+                >%</span
+              >
+          </div>
           </div>
         </ng-container>
         <ng-container *ngIf="isGradient">

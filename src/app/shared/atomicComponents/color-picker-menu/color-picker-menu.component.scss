@@ -226,7 +226,8 @@
   width: 220px;
 }
 
-.tabGroup {
+.colorTabGroup {
+  height: 356px;
   ::ng-deep .mat-mdc-tab.mdc-tab {
     min-width: unset;
     height: 36px;
@@ -290,6 +291,7 @@
 
 .hexLabel {
   font-size: 0.75rem;
+  padding-left: 8px;
   color: #6c757d;
   font-family: Poppins;
 }

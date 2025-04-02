@@ -3522,7 +3522,7 @@ export class TableCardComponent {
     public router: Router,
     private snackBar: MatSnackBar,
     private dialog: MatDialog,
-    private location: Location,
+    private location: Location
   ) {
     this.applyAffecteeSubscription = this.commonService
       .getApplyAffectee()
@@ -3535,7 +3535,7 @@ export class TableCardComponent {
             this.gridstackPolicy,
             commonService,
             false,
-            true,
+            true
           );
         }
       });
@@ -3561,7 +3561,7 @@ export class TableCardComponent {
         } else {
           this.isMagicModeEnabled = false;
         }
-      },
+      }
     );
 
     //this is a typical cta listener
@@ -3593,8 +3593,8 @@ export class TableCardComponent {
         filter(
           (page: any) =>
             typeof page !== 'object' ||
-            (typeof page == 'object' && page.parentGridKey != undefined),
-        ), // Filter only if detail page change is called
+            (typeof page == 'object' && page.parentGridKey != undefined)
+        ) // Filter only if detail page change is called
       )
       .subscribe((page: any) => {
         console.log('THIS IS THE PAGE', page);
@@ -3661,11 +3661,11 @@ export class TableCardComponent {
       (relatedModal: any, index: number) => {
         if (relatedModal?.accessControl) {
           return CTA_OBJ[index].accessKeys.some(
-            (key: string) => !relatedModal?.access[key]?.includes(roleId),
+            (key: string) => !relatedModal?.access[key]?.includes(roleId)
           );
         }
         return false;
-      },
+      }
     );
     // ❌ If any relatedModal has accessControl true AND denies access, disable editability
     if (anyAccessDenied) {
@@ -3685,11 +3685,7 @@ export class TableCardComponent {
       this.gridstackPolicy = structuredClone(this.viewMap.view);
       this.originalFValue = structuredClone(this.element.fValue);
 
-
-
-      if(this.checkIfhasRelationSourceAccess()){
-
-
+      if (this.checkIfhasRelationSourceAccess()) {
         this.callReadApi();
       }
     }
@@ -3700,19 +3696,21 @@ export class TableCardComponent {
 
     // 🔄 Find related modals for each source
     let source = this.element?.relation?.source;
-    const relatedModal = navbarFieldsData?.find((field: any) => field.key === source);
+    const relatedModal = navbarFieldsData?.find(
+      (field: any) => field.key === source
+    );
 
-    console.log('$checkIfhasRelationSourceAccess', roleId, relatedModal, );
+    console.log('$checkIfhasRelationSourceAccess', roleId, relatedModal);
 
-    const anyAccessDenied = !relatedModal?.access['view']?.includes(roleId)
-      this.relatedCollectionName=relatedModal?.name ||''
-         
+    const anyAccessDenied = !relatedModal?.access['view']?.includes(roleId);
+    this.relatedCollectionName = relatedModal?.name || '';
+
     // ❌ If any relatedModal has accessControl true AND denies access, disable editability
     if (anyAccessDenied && relatedModal?.accessControl) {
-      this.noAcesss=true;
-   return false
+      this.noAcesss = true;
+      return false;
     }
-return true
+    return true;
   }
 
   ngOnDestroy() {
@@ -3858,7 +3856,7 @@ return true
           skip,
           limit,
           sort,
-          true,
+          true
         );
       }
     }
@@ -3937,7 +3935,7 @@ return true
     skip: string,
     limit: string,
     sort: string,
-    conditionSource?: boolean,
+    conditionSource?: boolean
   ) {
     let projectionTemp = projection;
 
@@ -3948,7 +3946,7 @@ return true
       '',
       skip,
       limit,
-      sort,
+      sort
     );
     if (
       this.element &&
@@ -4033,7 +4031,7 @@ return true
           }' and ${this.element.key}.idx in [${this.element.fValue.map(
             (item: any) => {
               return `${item.idx}`;
-            },
+            }
           )}]`;
         } else if (newFieldFormat[tableKey.key]['query'] == undefined) {
           newFieldFormat[tableKey.key]['query'] = `_id eq '${
@@ -4041,7 +4039,7 @@ return true
           }' and ${this.element.key}.idx in [${this.element.fValue.map(
             (item: any) => {
               return `${item.idx}`;
-            },
+            }
           )}]`;
         } else {
           newFieldFormat[tableKey.key]['query'] = ` and _id eq '${
@@ -4049,7 +4047,7 @@ return true
           }' and ${this.element.key}.idx in [${this.element.fValue.map(
             (item: any) => {
               return `${item.idx}`;
-            },
+            }
           )}]`;
         }
       }
@@ -4136,8 +4134,8 @@ return true
             'THIS IS THE KEYS',
             structuredClone(
               this.gridstackPolicy['header'][headerKey]['1240']
-                ?.valRepresentation,
-            ),
+                ?.valRepresentation
+            )
           );
 
           if (
@@ -4146,11 +4144,11 @@ return true
               ?.valRepresentation == 19
           ) {
             let fValue = structuredClone(
-              this.gridstackPolicy['header'][headerKey]?.fValue,
+              this.gridstackPolicy['header'][headerKey]?.fValue
             );
             console.log(
               'THIS IS THE KEYS IF',
-              structuredClone(this.gridstackPolicy['header'][headerKey]),
+              structuredClone(this.gridstackPolicy['header'][headerKey])
             );
             if (fValue == undefined || fValue == null) {
               fValue = false;
@@ -4178,7 +4176,7 @@ return true
           // this.oldM2mRows = structuredClone(this.m2mRows);
         }
         this.gridstackPolicy['header'] = structuredClone(
-          this.viewMap.view.header,
+          this.viewMap.view.header
         ) as any;
 
         //set paginator manually for aoo
@@ -4286,7 +4284,7 @@ return true
             fValueLength, //pass deviceCount here
             this.resourcePerPage, //pass items per page hardcode 50
             this.activePage, //always first page is 1 while init
-            this.commonService,
+            this.commonService
           );
         }
 
@@ -4294,14 +4292,14 @@ return true
           'LOGGING THE GRIDSTACK POLICY HEADER',
           structuredClone(this.gridstackPolicy),
           this.viewMap,
-          this.element,
+          this.element
         );
         this.gridstackPolicy['body'] = structuredClone(
-          this.viewMap.view.body,
+          this.viewMap.view.body
         ) as any;
         console.log(
           'list view data...',
-          structuredClone(this.viewMap.view.body),
+          structuredClone(this.viewMap.view.body)
         );
 
         //for aoo we take the parent elements data
@@ -4316,7 +4314,7 @@ return true
           this.activePage, //always first page is 1 while init
           this.commonService,
           'list',
-          {},
+          {}
         );
 
         addAffectee(this.commonService, this.gridstackPolicy);
@@ -4340,12 +4338,12 @@ return true
         }
         const tableField = findObjectByKey(
           this.gridstackPolicy['body'],
-          this.tableKeys[0].key,
+          this.tableKeys[0].key
         );
 
         if (this.gridstackPolicy['body'][tableField._id])
           this.oldM2mRows = structuredClone(
-            this.gridstackPolicy['body'][tableField._id]['1240']['fValue'],
+            this.gridstackPolicy['body'][tableField._id]['1240']['fValue']
           );
 
         if (Object.keys(editModeToggle).length > 0)
@@ -4382,7 +4380,7 @@ return true
       (error: any) => {
         this.tableCardLoading = false;
         console.log('!! error from read', error);
-      },
+      }
     );
   }
 
@@ -4439,7 +4437,7 @@ return true
     const resourceData = {
       _id: this.resourceId,
       [this.element.key + '']: this.originalFValue.map(
-        (orgFValue) => orgFValue._id,
+        (orgFValue) => orgFValue._id
       ),
     };
     let updateData = {
@@ -4468,17 +4466,17 @@ return true
           showAPIStatus(
             result.data || [{ isSuccess: true }],
             result.message,
-            'Update',
-          ),
+            'Update'
+          )
         );
       },
       (err) => {
         this.tableCardLoading = false;
         this.snackBar.openFromComponent(
           ToasterComponent,
-          showAPIStatus([], err.error.message, 'Update'),
+          showAPIStatus([], err.error.message, 'Update')
         );
-      },
+      }
     );
   }
   handleSoftCodeLogic() {
@@ -4502,11 +4500,11 @@ return true
     this.removeElement['1240'].parentGridKey = this.element.fieldviews_id;
 
     //change CTA for one 2 many
-    if(this.element.fType == 6){
-      this.removeElement['1240'].cta.click.detail.url = 'removeRelationOneToMany';
+    if (this.element.fType == 6) {
+      this.removeElement['1240'].cta.click.detail.url =
+        'removeRelationOneToMany';
       this.removeElement.cta.click.detail.url = 'removeRelationOneToMany';
     }
-
 
     // this.exportElement.parentGridKey = this.element.fieldviews_id;
     // this.exportElement['1240'].parentGridKey = this.element.fieldviews_id;
@@ -4526,7 +4524,7 @@ return true
       'LOGGING ALL THE ELEMENTS',
       this.element,
       this.data,
-      structuredClone(this.gridstackPolicy),
+      structuredClone(this.gridstackPolicy)
     );
 
     //logic for adding affected to remove button
@@ -4542,7 +4540,7 @@ return true
           this.gridstackPolicy['body'][firstKey].fieldviews_id
         ) {
           dependentFields.push(
-            this.gridstackPolicy['body'][firstKey].fieldviews_id,
+            this.gridstackPolicy['body'][firstKey].fieldviews_id
           );
         }
         if (
@@ -4561,7 +4559,7 @@ return true
             ) {
               dependentFields.push(
                 this.gridstackPolicy['body'][firstKey].childs[childKey]
-                  .fieldviews_id,
+                  .fieldviews_id
               );
               break;
             }
@@ -4617,7 +4615,7 @@ return true
 
     // Check if 4, 5, or 6 is present in headerContents to add kebabMenu
     const kebabKeys = [4, 5, 6, 9, 10, 11].filter((key) =>
-      this.element.headerContents.includes(key),
+      this.element.headerContents.includes(key)
     );
 
     if (kebabKeys.length > 0) {
@@ -4673,7 +4671,7 @@ return true
         console.log(
           'THIS IS THE ELEMENT WHILE UPDATING THE DATA',
           structuredClone(this.element),
-          this.gridstackPolicy,
+          this.gridstackPolicy
         );
         this.textTitleElement['1240'].name = this.element?.name;
         this.paginatorElement['1240'].fValue += 1;
@@ -4691,7 +4689,7 @@ return true
           let tableData = this.gridstackPolicy['body'][keys[0]].fValue;
           let insertObj: any = {};
           let columnKeys = Object.keys(
-            this.gridstackPolicy['body'][keys[0]].childs,
+            this.gridstackPolicy['body'][keys[0]].childs
           );
 
           columnKeys.forEach((fieldId: string) => {
@@ -4709,7 +4707,7 @@ return true
           const max = resultData.reduce(
             (prev: any, current: any) =>
               prev.idx > current.idx ? prev : current,
-            0,
+            0
           );
 
           insertObj['idx'] = max.idx;
@@ -4748,13 +4746,13 @@ return true
 
             if (
               this.gridstackPolicy['header'][headerKey].key.includes(
-                'toggle',
+                'toggle'
               ) ||
               this.gridstackPolicy['header'][headerKey]['1240']
                 ?.valRepresentation == 19
             ) {
               const fValue = structuredClone(
-                this.gridstackPolicy['header'][headerKey].fValue,
+                this.gridstackPolicy['header'][headerKey].fValue
               );
               data[this.gridstackPolicy['header'][headerKey].key] = fValue;
               editModeToggleObject = this.gridstackPolicy['header'][headerKey];
@@ -4764,7 +4762,7 @@ return true
           //append new row to fValue
           if (Array.isArray(this.element.fValue))
             this.element.fValue = this.element.fValue.concat(
-              result.data[0].data[this.element.key || ''],
+              result.data[0].data[this.element.key || '']
             );
 
           data[this.gridstackPolicy['body'][keys[0]].key] = tableData;
@@ -4780,7 +4778,7 @@ return true
             this.activePage, //always first page is 1 while init
             this.commonService,
             'list',
-            {},
+            {}
           );
           // this.element.fValue = result.data[0].data[this.element.key || ''];
           makeGridsterPolicy(
@@ -4793,7 +4791,7 @@ return true
             this.activePage, //always first page is 1 while init
             this.commonService,
             'list',
-            {},
+            {}
           );
           addAffectee(this.commonService, this.gridstackPolicy);
 
@@ -4805,36 +4803,33 @@ return true
             showAPIStatus(
               result.data || [{ isSuccess: true }],
               result.message,
-              'Update',
-            ),
+              'Update'
+            )
           );
         } else {
           this.snackBar.openFromComponent(
             ToasterComponent,
-            showAPIStatus(
-              [],
-              result.data[apiResponse.failedIndex || 0].message,
-            ),
+            showAPIStatus([], result.data[apiResponse.failedIndex || 0].message)
           );
         }
       },
       (error: any) => {
         this.snackBar.openFromComponent(
           ToasterComponent,
-          showAPIStatus([], error.error.message),
+          showAPIStatus([], error.error.message)
         );
-      },
+      }
     );
   }
 
   saveM2M(element: FieldInterface): void {
     const tableField = findObjectByKey(
       this.gridstackPolicy['body'],
-      this.tableKeys[0].key,
+      this.tableKeys[0].key
     );
     console.log('$tableField ', tableField);
     this.m2mRows = structuredClone(
-      this.gridstackPolicy['body'][tableField._id]['1240']['fValue'],
+      this.gridstackPolicy['body'][tableField._id]['1240']['fValue']
     );
     const newRows: any = [];
     const oldRows: any = [];
@@ -4866,8 +4861,8 @@ return true
                     showAPIStatus(
                       [],
                       `${policyItem?.name} cannot be empty`,
-                      'Update',
-                    ),
+                      'Update'
+                    )
                   );
                   return;
                 }
@@ -5011,7 +5006,7 @@ return true
                           dayNum,
                           hours24,
                           minutesNum,
-                          secondsNum,
+                          secondsNum
                         );
 
                         // Convert the date to UTC or use as needed
@@ -5316,8 +5311,8 @@ return true
             showAPIStatus(
               [],
               result.data[apiResponse.failedIndex || 0].message,
-              'Create',
-            ),
+              'Create'
+            )
           );
         }
         console.log('m2m ids ', result.data);
@@ -5325,12 +5320,23 @@ return true
           this.m2mIds.push(eachField.data._id);
           this.originalFValue.push(eachField.data);
           const index = this.m2mRows.findIndex(
-            (r: any) => r.key === eachField.data.key,
+            (r: any) => r.key === eachField.data.key
           );
           if (index != -1 && eachField.status < 400) {
+            console.log('m2m ids ', eachField);
             this.m2mRows[index]['_id'] = eachField.data._id;
           }
         });
+
+        const tableField = findObjectByKey(
+          this.gridstackPolicy['body'],
+          this.tableKeys[0].key
+        );
+        console.log('$tableField ', tableField);
+        if (isPresent(tableField)) {
+          this.gridstackPolicy['body'][tableField._id]['1240']['fValue'] =
+            this.m2mRows;
+        }
         if (this.element.key == 'configs') {
           this.updateResource();
         } else {
@@ -5340,9 +5346,9 @@ return true
       (err) => {
         this.snackBar.openFromComponent(
           ToasterComponent,
-          showAPIStatus([], err.error.message, 'Import'),
+          showAPIStatus([], err.error.message, 'Import')
         );
-      },
+      }
     );
   }
   updateM2M(rows: any) {
@@ -5353,7 +5359,7 @@ return true
     console.log(
       'rows ',
       structuredClone(rows),
-      structuredClone(this.oldM2mRows),
+      structuredClone(this.oldM2mRows)
     );
 
     for (let row of rows) {
@@ -5419,8 +5425,8 @@ return true
             showAPIStatus(
               [],
               result.data[apiResponse.failedIndex || 0].message,
-              'Create',
-            ),
+              'Create'
+            )
           );
         } else {
           let keys = Object.keys(this.gridstackPolicy['body']);
@@ -5435,7 +5441,7 @@ return true
                 acc[item.data._id] = item.data; // Using _id as the key
                 return acc;
               },
-              {},
+              {}
             );
 
             value.forEach((val: any) => {
@@ -5460,8 +5466,8 @@ return true
             showAPIStatus(
               [{ isSuccess: true }],
               result.data[apiResponse.failedIndex || 0].message,
-              'Create',
-            ),
+              'Create'
+            )
           );
         }
       },
@@ -5469,9 +5475,9 @@ return true
         this.tableCardLoading = false;
         this.snackBar.openFromComponent(
           ToasterComponent,
-          showAPIStatus([], err.error.message, 'Create'),
+          showAPIStatus([], err.error.message, 'Create')
         );
-      },
+      }
     );
   }
   createRelationalFieldforM2M(fields: any) {
@@ -5528,9 +5534,9 @@ return true
       (err) => {
         this.snackBar.openFromComponent(
           ToasterComponent,
-          showAPIStatus([], err.error.message, 'Update'),
+          showAPIStatus([], err.error.message, 'Update')
         );
-      },
+      }
     );
   }
   //this is used to add relations in many to many
@@ -5581,14 +5587,14 @@ return true
     }
     const tableField = findObjectByKey(
       this.gridstackPolicy['body'],
-      this.tableKeys[0].key,
+      this.tableKeys[0].key
     );
     console.log('$tableField ', tableField);
     // this.gridstackPolicy['body'][tableField._id]['1240']['fValue'].push(newRow);
     this.gridstackPolicy['body'][tableField._id]['1240']['fValue'].splice(
       0,
       0,
-      newRow,
+      newRow
     );
     let data: any = [];
     let headerKeys = Object.keys(this.gridstackPolicy['header']);
@@ -5612,7 +5618,7 @@ return true
           19
       ) {
         const fValue = structuredClone(
-          this.gridstackPolicy['header'][headerKey].fValue,
+          this.gridstackPolicy['header'][headerKey].fValue
         );
         data[this.gridstackPolicy['header'][headerKey].key] = fValue;
       }
@@ -5620,7 +5626,7 @@ return true
     this.gridstackPolicy['body'][tableField._id]['1240']['fValue'] =
       this.gridstackPolicy['body'][tableField._id]['1240']['fValue'].splice(
         0,
-        this.resourcePerPage,
+        this.resourcePerPage
       );
 
     // this.gridstackPolicy['body'][tableField._id]['fValue'] =
@@ -5638,7 +5644,7 @@ return true
       this.activePage, //always first page is 1 while init
       this.commonService,
       'list',
-      {},
+      {}
     );
     // this .m2mRows.push(newRo  w);
 
@@ -5745,7 +5751,7 @@ return true
                 let elementData = this.element.fValue;
                 this.originalFValue = structuredClone(response);
                 let newData = response.filter((item: any) =>
-                  newIds.includes(item._id),
+                  newIds.includes(item._id)
                 );
 
                 let finalData = newData.concat(oldData);
@@ -5754,7 +5760,7 @@ return true
                   'THIS IS THE DATA',
                   oldData,
                   newData,
-                  structuredClone(finalData),
+                  structuredClone(finalData)
                 );
 
                 this.element.fValue = structuredClone(finalData);
@@ -5788,13 +5794,13 @@ return true
 
                   if (
                     this.gridstackPolicy['header'][headerKey].key.includes(
-                      'toggle',
+                      'toggle'
                     ) ||
                     this.gridstackPolicy['header'][headerKey]['1240']
                       ?.valRepresentation == 19
                   ) {
                     const fValue = structuredClone(
-                      this.gridstackPolicy['header'][headerKey].fValue,
+                      this.gridstackPolicy['header'][headerKey].fValue
                     );
                     data[this.gridstackPolicy['header'][headerKey].key] =
                       fValue;
@@ -5835,7 +5841,7 @@ return true
                   this.readAPIData.fieldviews_id,
                   this.readAPIData.skip,
                   this.readAPIData.limit,
-                  this.readAPIData.sort,
+                  this.readAPIData.sort
                 );
 
                 this.snackBar.openFromComponent(
@@ -5843,8 +5849,8 @@ return true
                   showAPIStatus(
                     result.data || [{ isSuccess: true }],
                     result.message,
-                    'Update',
-                  ),
+                    'Update'
+                  )
                 );
               } else {
                 this.snackBar.openFromComponent(
@@ -5852,18 +5858,18 @@ return true
                   showAPIStatus(
                     [],
                     result.data[apiResponse.failedIndex || 0].message,
-                    'Error',
-                  ),
+                    'Error'
+                  )
                 );
               }
             },
             (err) => {
               this.snackBar.openFromComponent(
                 ToasterComponent,
-                showAPIStatus([], err.error.message),
+                showAPIStatus([], err.error.message)
               );
               console.log('search error: ', err);
-            },
+            }
           );
         }
       }
@@ -5945,14 +5951,14 @@ return true
             'This is the navBarInfo',
             updateSource,
             this.commonService.getNavbarPolicy(),
-            this.commonService.getClickedNavbarField(),
+            this.commonService.getClickedNavbarField()
           );
 
           //!CHANGE TO ALL TYPE 12 FIELDS
-          let navBarPolicy:any = this.commonService.getNavbarFieldsData();
-          let relatedKey = this.element.relation?.source
-          console.log("[TYPEID] in typeID", navBarPolicy);
-          
+          let navBarPolicy: any = this.commonService.getNavbarFieldsData();
+          let relatedKey = this.element.relation?.source;
+          console.log('[TYPEID] in typeID', navBarPolicy);
+
           let typeId = '';
           if (navBarPolicy) {
             for (let field of navBarPolicy) {
@@ -5978,8 +5984,8 @@ return true
             collection: updateSource,
           };
 
-          console.log("[TYPEID] in typeID",typeId);
-          
+          console.log('[TYPEID] in typeID', typeId);
+
           if (typeId.length > 0 && updateSource != 'workflows') {
             data['typeId'] = typeId;
           }
@@ -5998,7 +6004,7 @@ return true
                     console.log('This is data', resultData);
 
                     const findIndex = existingFValue.findIndex(
-                      (value: any) => value._id == resultData.data._id,
+                      (value: any) => value._id == resultData.data._id
                     );
 
                     findIndex !== -1 && existingFValue.splice(findIndex, 1);
@@ -6012,7 +6018,7 @@ return true
                   this.readAPIData.fieldviews_id,
                   this.readAPIData.skip,
                   this.readAPIData.limit,
-                  this.readAPIData.sort,
+                  this.readAPIData.sort
                 );
 
                 this.snackBar.openFromComponent(
@@ -6020,8 +6026,8 @@ return true
                   showAPIStatus(
                     result.data || [{ isSuccess: true }],
                     result.message,
-                    'Update',
-                  ),
+                    'Update'
+                  )
                 );
               } else {
                 this.tableCardLoading = false;
@@ -6029,8 +6035,8 @@ return true
                   ToasterComponent,
                   showAPIStatus(
                     [],
-                    result.data[apiResponse.failedIndex || 0].message,
-                  ),
+                    result.data[apiResponse.failedIndex || 0].message
+                  )
                 );
                 // console.log('search error: ', err);
               }
@@ -6039,10 +6045,10 @@ return true
               this.tableCardLoading = false;
               this.snackBar.openFromComponent(
                 ToasterComponent,
-                showAPIStatus([], err.error.message),
+                showAPIStatus([], err.error.message)
               );
               console.log('search error: ', err);
-            },
+            }
           );
         }
       }
@@ -6074,7 +6080,8 @@ return true
         for (let key in this.gridstackPolicy['body']) {
           let element = this.gridstackPolicy['body'][key];
           if (element.elementType == 0) {
-            let fValue = element.fValue;
+            let fValue = element['1240'].fValue;
+            console.log('$UNASSIGN -> ', element, fValue);
             if (fValue && Array.isArray(fValue)) {
               for (let obj of fValue) {
                 if (obj['check']) {
@@ -6084,6 +6091,7 @@ return true
             }
           }
         }
+        console.log('$UNASSIGN -> ', fValueManyToMany, removedIds);
 
         for (let value of fValueManyToMany) {
           if (!removedIds.includes(value['_id'])) {
@@ -6156,8 +6164,8 @@ return true
                   showAPIStatus(
                     result.data || [{ isSuccess: true }],
                     result.message,
-                    'Update',
-                  ),
+                    'Update'
+                  )
                 );
               } else {
                 this.snackBar.openFromComponent(
@@ -6165,8 +6173,8 @@ return true
                   showAPIStatus(
                     [],
                     result.data[apiResponse.failedIndex || 0].message,
-                    'Update',
-                  ),
+                    'Update'
+                  )
                 );
               }
             },
@@ -6174,10 +6182,10 @@ return true
               this.tableCardLoading = false;
               this.snackBar.openFromComponent(
                 ToasterComponent,
-                showAPIStatus([], err.error.message),
+                showAPIStatus([], err.error.message)
               );
               console.log('search error: ', err);
-            },
+            }
           );
         }
       }
@@ -6290,13 +6298,13 @@ return true
           delete fValue[key]['check'];
           let unequalObjects = this.areObjectsEqual(
             fValue[key],
-            this.tablefValue[key] || [],
+            this.tablefValue[key] || []
           );
           console.log(
             'These are unequal objects',
             unequalObjects,
             fValue[key],
-            this.tablefValue[key],
+            this.tablefValue[key]
           );
 
           if (Object.keys(unequalObjects).length > 0) {
@@ -6449,7 +6457,7 @@ return true
                     this.readAPIData.fieldviews_id,
                     this.readAPIData.skip,
                     this.readAPIData.limit,
-                    this.readAPIData.sort,
+                    this.readAPIData.sort
                   );
 
                   this.snackBar.openFromComponent(
@@ -6457,8 +6465,8 @@ return true
                     showAPIStatus(
                       result.data || [{ isSuccess: true }],
                       result.message,
-                      'Update',
-                    ),
+                      'Update'
+                    )
                   );
                 } else {
                   this.tableCardLoading = false;
@@ -6467,8 +6475,8 @@ return true
                     showAPIStatus(
                       [],
                       result.data[apiResponse.failedIndex || 0].message,
-                      'Update',
-                    ),
+                      'Update'
+                    )
                   );
                 }
               },
@@ -6476,10 +6484,10 @@ return true
                 this.tableCardLoading = false;
                 this.snackBar.openFromComponent(
                   ToasterComponent,
-                  showAPIStatus([], err.error.message),
+                  showAPIStatus([], err.error.message)
                 );
                 console.log('search error: ', err);
-              },
+              }
             );
           } else {
             this.snackBar.openFromComponent(ToasterComponent, {
@@ -6527,8 +6535,8 @@ return true
                     showAPIStatus(
                       [],
                       `${policyItem?.name} cannot be empty`,
-                      'Update',
-                    ),
+                      'Update'
+                    )
                   );
                   return;
                 }
@@ -6672,7 +6680,7 @@ return true
                           dayNum,
                           hours24,
                           minutesNum,
-                          secondsNum,
+                          secondsNum
                         );
 
                         // Convert the date to UTC or use as needed
@@ -6980,7 +6988,7 @@ return true
       'Table card component typeId ',
       typeId,
       ' source ',
-      this.element.dbConfig?.source,
+      this.element.dbConfig?.source
     );
     if (typeId.length > 0 && this.element.dbConfig?.source != 'workflows') {
       let resourceType = this.commonService.getResourceType();
@@ -7007,7 +7015,7 @@ return true
                 acc[item.idx] = item; // Using idx as the key
                 return acc;
               },
-              {},
+              {}
             );
 
             value.forEach((val: any) => {
@@ -7031,17 +7039,14 @@ return true
             showAPIStatus(
               result.data || [{ isSuccess: true }],
               result.message,
-              'Update',
-            ),
+              'Update'
+            )
           );
         } else {
           this.tableCardLoading = false;
           this.snackBar.openFromComponent(
             ToasterComponent,
-            showAPIStatus(
-              [],
-              result.data[apiResponse.failedIndex || 0].message,
-            ),
+            showAPIStatus([], result.data[apiResponse.failedIndex || 0].message)
           );
         }
       },
@@ -7049,16 +7054,16 @@ return true
         this.tableCardLoading = false;
         this.snackBar.openFromComponent(
           ToasterComponent,
-          showAPIStatus([], error.error.message),
+          showAPIStatus([], error.error.message)
         );
-      },
+      }
     );
   }
 
   throwError(message: string) {
     this.snackBar.openFromComponent(
       ToasterComponent,
-      showAPIStatus([], message),
+      showAPIStatus([], message)
     );
   }
 
@@ -7081,7 +7086,7 @@ return true
       'setting urls',
       this.router.url,
       this.router,
-      this.activatedRoute,
+      this.activatedRoute
     );
     this.commonService.setUrl(this.router.url);
     console.log('setting urls2', this.commonService.getUrl());
@@ -7134,10 +7139,9 @@ return true
   }
 
   isCollectionOfType() {
-
-    let navBarPolicy:any = this.commonService.getNavbarFieldsData();
+    let navBarPolicy: any = this.commonService.getNavbarFieldsData();
     // console.log("[TYPEID] in typeID", navBarPolicy);
-    
+
     let typeId = '';
     if (navBarPolicy) {
       for (let field of navBarPolicy) {
