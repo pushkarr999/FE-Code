@@ -1071,7 +1071,7 @@ export class TableComponent implements OnChanges, AfterViewInit {
     if(this.dataSource.data.length>0){
       this.emptyTable=false
     }
-    if(this.dataAppenededInTable) this.commonService.setPaginationFvalue(this.dataSource.data.length); this.dataAppenededInTable=false
+    if(this.dataAppenededInTable) this.commonService.setPaginationFvalue({fValue:this.dataSource.data.length,parentGridKey:this.element.fieldviews_id}); this.dataAppenededInTable=false
     })
   }
 

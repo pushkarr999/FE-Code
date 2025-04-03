@@ -1369,62 +1369,62 @@ export class MagicAccordionsComponent implements OnInit, OnChanges {
       label: 'Wednesday, 19 February, 2025',
       visibleTypes: [5, 17, 1],
     },
-    { key: 'YYYY-MM-DD', label: '2025-02-19', visibleTypes: [5, 17,1] },
-    { key: 'DD/MM/YYYY', label: '19/02/2025', visibleTypes: [5, 17,1] },
-    { key: 'MM-DD-YYYY', label: '02-19-2025', visibleTypes: [5, 17,1] },
-    { key: 'hh:mm ', label: '02:30 PM', visibleTypes: [5, 18,1] },
-    { key: 'hh:mm:SS A', label: '02:30:45 PM', visibleTypes: [5, 18,1] },
-    { key: 'HH:mm', label: '14:30', visibleTypes: [5, 18,1] },
-    { key: 'HH:mm', label: '14:30', visibleTypes: [5, 18,1] },
-    { key: 'HH:mm:SS', label: '14:30:45', visibleTypes: [5, 18,1] },
-    { key: 'HH:mm:SS', label: '14:30:45', visibleTypes: [5, 18,1] },
+    { key: 'YYYY-MM-DD', label: '2025-02-19', visibleTypes: [5, 17, 1] },
+    { key: 'DD/MM/YYYY', label: '19/02/2025', visibleTypes: [5, 17, 1] },
+    { key: 'MM-DD-YYYY', label: '02-19-2025', visibleTypes: [5, 17, 1] },
+    { key: 'hh:mm ', label: '02:30 PM', visibleTypes: [5, 18, 1] },
+    { key: 'hh:mm:SS A', label: '02:30:45 PM', visibleTypes: [5, 18, 1] },
+    { key: 'HH:mm', label: '14:30', visibleTypes: [5, 18, 1] },
+    { key: 'HH:mm', label: '14:30', visibleTypes: [5, 18, 1] },
+    { key: 'HH:mm:SS', label: '14:30:45', visibleTypes: [5, 18, 1] },
+    { key: 'HH:mm:SS', label: '14:30:45', visibleTypes: [5, 18, 1] },
     {
       key: 'MM/DD/YYYY hh:mm A',
       label: '2/19/2025 2:30 PM',
-      visibleTypes: [5,1],
+      visibleTypes: [5, 1],
     },
     {
       key: 'MM/DD/YYYY hh:mm A',
       label: '02/19/2025 02:30 PM',
-      visibleTypes: [5,1],
+      visibleTypes: [5, 1],
     },
     {
       key: 'YYYY-MM-DD HH:mm:SS',
       label: '2025-02-19 14:30:45',
-      visibleTypes: [5,1],
+      visibleTypes: [5, 1],
     },
     {
       key: 'DD-MMM-YYYY hh:mm A',
       label: '19-Feb-2025 2:30 PM',
-      visibleTypes: [5,1],
+      visibleTypes: [5, 1],
     },
     {
       key: 'DD MMM HH:mm:SS a',
       label: '19 Feb 03:14:19 pm',
-      visibleTypes: [5,1],
+      visibleTypes: [5, 1],
     },
     {
       key: 'DDD,DD MMM, YYYY h:mm A',
       label: 'Wed, 19 Feb, 2025 2:30 PM',
-      visibleTypes: [5,1],
+      visibleTypes: [5, 1],
     },
-    { key: 'hh A', label: '02 PM', visibleTypes: [5,18,1] },
-    { key: 'HH:mm', label: '14:30', visibleTypes: [5, 18,1] },
-    { key: 'hh:mm A', label: '2:30 PM', visibleTypes: [5,18,1] },
-    { key: 'HH:mm:SS', label: '14:30:45', visibleTypes: [5,18,1] },
-    { key: 'hh:mm:SS A', label: '2:30:45 PM', visibleTypes: [5,18,1] },
-    { key: 'YYYY-WW', label: '2025-08', visibleTypes: [5, 17,1] },
-    { key: 'YYYY-WW-DD', label: '2025-08-03', visibleTypes: [5, 17,1] },
-    { key: 'DD', label: '19', visibleTypes: [5, 17,1] },
-    { key: 'DDD', label: 'Wed', visibleTypes: [5, 17,1] },
-    { key: 'DDDD', label: 'Wednesday', visibleTypes: [5, 17,1] },
-    { key: 'M', label: '2', visibleTypes: [5, 17,1] },
-    { key: 'MM', label: '02', visibleTypes: [5, 17,1] },
-    { key: 'MMM', label: 'Feb', visibleTypes: [5, 17,1] },
-    { key: 'MMMM', label: 'February', visibleTypes: [5, 17,1] },
-    { key: 'YY', label: '25', visibleTypes: [5, 17,1] },
-    { key: 'YYYY', label: '2025', visibleTypes: [5, 17,1] },
-    { key: 'hh', label: '02', visibleTypes: [5,18,1] },
+    { key: 'hh A', label: '02 PM', visibleTypes: [5, 18, 1] },
+    { key: 'HH:mm', label: '14:30', visibleTypes: [5, 18, 1] },
+    { key: 'hh:mm A', label: '2:30 PM', visibleTypes: [5, 18, 1] },
+    { key: 'HH:mm:SS', label: '14:30:45', visibleTypes: [5, 18, 1] },
+    { key: 'hh:mm:SS A', label: '2:30:45 PM', visibleTypes: [5, 18, 1] },
+    { key: 'YYYY-WW', label: '2025-08', visibleTypes: [5, 17, 1] },
+    { key: 'YYYY-WW-DD', label: '2025-08-03', visibleTypes: [5, 17, 1] },
+    { key: 'DD', label: '19', visibleTypes: [5, 17, 1] },
+    { key: 'DDD', label: 'Wed', visibleTypes: [5, 17, 1] },
+    { key: 'DDDD', label: 'Wednesday', visibleTypes: [5, 17, 1] },
+    { key: 'M', label: '2', visibleTypes: [5, 17, 1] },
+    { key: 'MM', label: '02', visibleTypes: [5, 17, 1] },
+    { key: 'MMM', label: 'Feb', visibleTypes: [5, 17, 1] },
+    { key: 'MMMM', label: 'February', visibleTypes: [5, 17, 1] },
+    { key: 'YY', label: '25', visibleTypes: [5, 17, 1] },
+    { key: 'YYYY', label: '2025', visibleTypes: [5, 17, 1] },
+    { key: 'hh', label: '02', visibleTypes: [5, 18, 1] },
   ];
 
   defaultViewDropdown1240: any = {
@@ -1594,9 +1594,9 @@ export class MagicAccordionsComponent implements OnInit, OnChanges {
       );
       this.unixFormat.valueOptions = unixValueOptions;
       //setting fvalue for visibility
-      this.visibilityDropdown.fValue = this.element?.['original1240.visibility'] ? 
-      this.element['original1240.visibility'] : 
-      this.element['1240.visibility'];
+      this.visibilityDropdown.fValue = this.element?.['original1240.visibility']
+        ? this.element['original1240.visibility']
+        : this.element['1240.visibility'];
       //setting fvalue for read and edit Visualization
       this.readVisualizationDropdown.fValue =
         this.element['1240.readRepresentation'];
@@ -1607,18 +1607,20 @@ export class MagicAccordionsComponent implements OnInit, OnChanges {
           this.visibilityDropdown.valueOptions.slice(0, 3);
       }
       if (!this.isSubView) {
-        this.commonVisualisationDropdown.fValue = this.element?.['original1240.valRepresentation'] !== undefined ? 
-        this.element['original1240.valRepresentation'] :
-        this.element['1240.valRepresentation'];
+        this.commonVisualisationDropdown.fValue =
+          this.element?.['original1240.valRepresentation'] !== undefined
+            ? this.element['original1240.valRepresentation']
+            : this.element['1240.valRepresentation'];
       }
 
       if (
         this.element.fType == REV_TYPE_ENUM['STRING'] &&
         this.element.valueType == REV_VALUETYPE_ENUM['STRING']
       ) {
-        this.commonVisualisationDropdown.fValue = this.element?.['original1240.valRepresentation'] !== undefined ? 
-        this.element['original1240.valRepresentation'] :
-        this.element['1240.valRepresentation'];
+        this.commonVisualisationDropdown.fValue =
+          this.element?.['original1240.valRepresentation'] !== undefined
+            ? this.element['original1240.valRepresentation']
+            : this.element['1240.valRepresentation'];
         this.stringDropdown1440.fValue = this.element['1440.valRepresentation'];
 
         // this.stringDropdown1240.fValue = this.element['1240.valRepresentation'];

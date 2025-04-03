@@ -559,7 +559,9 @@ export class MagicNavigationComponent implements OnInit, OnDestroy {
   populateNavigationType(navBar: { [key: string]: FieldInterface }) {
     if (typeof navBar == 'object' && Object.keys(navBar).length > 0) {
       const Keys = Object.keys(navBar);
-
+      const navbarFieldsData = this.commonService?.getNavbarFieldsData();
+      // 🔄 Find related modals for each source
+      const roleId = this.commonService?.getUserCredentials().roleId;
       this.navigationType.valueOptions = [];
       Keys.forEach((key) => {
         if (!!navBar[key] && !!navBar[key][1240]) {
@@ -568,7 +570,23 @@ export class MagicNavigationComponent implements OnInit, OnDestroy {
             label: navBar[key][1240].name as string,
             cta: navBar[key][1240].cta as string,
           };
-          this.navigationType.valueOptions?.push(newType);
+         
+          const relatedModal = navbarFieldsData?.find(
+            (field: any) => field.key === navBar[key].key,
+          );
+          console.log('$noACCESS ', roleId, relatedModal);
+          if (
+            relatedModal &&
+            relatedModal.accessControl &&
+            relatedModal?.access['view']?.includes(roleId)
+          ) {
+            this.navigationType.valueOptions?.push(newType);
+          }
+          else if (relatedModal && !relatedModal.accessControl) {
+            this.navigationType.valueOptions?.push(newType);
+          }
+
+
           if (
             VAL_REPRESENTATION[navBar[key][1240].valRepresentation] ==
             'ACCORDION'

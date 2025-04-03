@@ -9,8 +9,10 @@ import FieldInterface from 'src/app/utilities/interfaces/field.interface';
 export class NoPageFoundComponent {
   correctButton: FieldInterface = {
     name: 'Go to correct url',
-    valRepresentation: 2,
     key: 'naviagateButton',
-    theme: { color: '#326EE9', border: '1px solid #326EE9' },
+    '1240': {
+      valRepresentation: 2,
+      theme: { color: '#326EE9', border: '1px solid #326EE9' },
+    },
   };
 }

@@ -194,6 +194,13 @@ export class ChooseOrgUcComponent implements OnInit, OnChanges {
         if (rememberMe == undefined) {
           rememberMe = true;
         }
+
+        //if we have already logged in and we are changing org, then dont set in localstorage
+        if(localStorage.getItem('orgId') != undefined){
+          rememberMe = false;
+          sessionStorage.setItem('rememberMe','false')
+        }
+
         this.commonService.setToken(accessToken, refreshToken);
         this.commonService.setWorkflowToken(workflowToken);
 

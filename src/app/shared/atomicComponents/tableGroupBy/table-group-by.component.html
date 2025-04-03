@@ -45,7 +45,8 @@
     </mat-expansion-panel-header>
     <div
       *ngIf="group.childs !== undefined && !group.loading && !group.noData"
-      class="expansionPanelBody" [id]="'expansion_panel' + i + group.g_id"
+      class="expansionPanelBody"
+      [id]="'expansion_panel' + i + group.g_id"
       [ngStyle]="{ height: group.parentHeight + 'px' }"
     >
       <ng-container
@@ -109,8 +110,8 @@
 
           <div
             *ngIf="ch.childs !== undefined && !ch.loading && !ch.noData"
-            class="expansionPanelBody" [id]="child.parentValue +
-            'groupby'"
+            class="expansionPanelBody"
+            [id]="child.parentValue + 'groupby'"
             [ngStyle]="{ height: ch.parentHeight + 'px' }"
           >
             <ng-container
@@ -277,7 +278,7 @@
                         "
                       >
                         <app-icon
-                          [element]="column.value['1240']"
+                          [element]="column.value"
                           [resourceId]="row['_id']"
                         ></app-icon>
                       </div>
@@ -304,7 +305,7 @@
                         "
                       >
                         <app-button
-                          [element]="column.value['1240']"
+                          [element]="column.value"
                           [resourceId]="row['_id']"
                         ></app-button>
                       </div>

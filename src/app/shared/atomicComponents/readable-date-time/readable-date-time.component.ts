@@ -66,16 +66,14 @@ export class ReadableDateTimeComponent
   }
   formatValue() {
     if (isNotPresent(this.format)) {
-      if(this.item.fType == 5){
-        this.format = 'DD-MM-YY HH:mm:SS a'
-      }
-      else if(this.item.fType == 17){
-        this.format = 'DD-MM-YY'
-      }
-      else if(this.item.fType == 18){
-        this.format = 'HH:mm:SS a'
-      }else{
-        this.format = 'DD-MM-YY HH:mm:SS a'
+      if (this.item.fType == 5) {
+        this.format = 'DD-MM-YY HH:mm:SS a';
+      } else if (this.item.fType == 17) {
+        this.format = 'DD-MM-YY';
+      } else if (this.item.fType == 18) {
+        this.format = 'HH:mm:SS a';
+      } else {
+        this.format = 'DD-MM-YY HH:mm:SS a';
       }
     }
 
@@ -112,16 +110,14 @@ export class ReadableDateTimeComponent
       this.item = structuredClone(this.item);
     }
     if (isNotPresent(this.format)) {
-      if(this.item.fType == 5){
-        this.format = 'DD-MM-YY HH:mm:SS a'
-      }
-      else if(this.item.fType == 17){
-        this.format = 'DD-MM-YY'
-      }
-      else if(this.item.fType == 18){
-        this.format = 'HH:mm:SS a'
-      }else{
-        this.format = 'DD-MM-YY HH:mm:SS a'
+      if (this.item.fType == 5) {
+        this.format = 'DD-MM-YY HH:mm:SS a';
+      } else if (this.item.fType == 17) {
+        this.format = 'DD-MM-YY';
+      } else if (this.item.fType == 18) {
+        this.format = 'HH:mm:SS a';
+      } else {
+        this.format = 'DD-MM-YY HH:mm:SS a';
       }
     }
 

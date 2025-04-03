@@ -171,19 +171,24 @@ export class ChangePasswordModalComponent {
     );
   }
   forgotPassBtn = {
+    edit: { isEditable: true },
     name: 'Forgot Password',
     key: 'forgotPassword',
-    theme: {
-      stroke: 'transparent !important',
-      color: '#326EE9',
-      '--button-hover-color': '#F8F9FA',
-      '--button-click-color': '#E9ECEF',
-      '--button-disabled-color': '#000000',
-      'font-family': 'poppins',
-      'font-weight': '400',
+    '1240': {
+      name: 'Forgot Password',
+      key: 'forgotPassword',
+      theme: {
+        stroke: 'transparent !important',
+        color: '#326EE9',
+        '--button-hover-color': '#F8F9FA',
+        '--button-click-color': '#E9ECEF',
+        '--button-disabled-color': '#000000',
+        'font-family': 'poppins',
+        'font-weight': '400',
+      },
+      edit: { isEditable: true },
+      valRepresentation: 2,
     },
-    edit: { isEditable: true },
-    valRepresentation: 2,
   };
   currentPasswordElement = {
     '1240': {
@@ -243,20 +248,25 @@ export class ChangePasswordModalComponent {
     fValue: '',
   };
   updateBtn = {
+    edit: { isEditable: true },
     name: 'Update',
     key: 'Update',
-    fIcon: 'saveBlue',
-    theme: {
-      stroke: '#326EE9',
-      color: '#326EE9',
-      '--button-hover-color': '#F8F9FA',
-      '--button-click-color': '#E9ECEF',
-      '--button-disabled-color': '#000000',
-      'font-family': 'poppins',
-      'font-weight': '400',
+    '1240': {
+      name: 'Update',
+      key: 'Update',
+      fIcon: 'saveBlue',
+      theme: {
+        stroke: '#326EE9',
+        color: '#326EE9',
+        '--button-hover-color': '#F8F9FA',
+        '--button-click-color': '#E9ECEF',
+        '--button-disabled-color': '#000000',
+        'font-family': 'poppins',
+        'font-weight': '400',
+      },
+      edit: { isEditable: true },
+      valRepresentation: 2,
     },
-    edit: { isEditable: true },
-    valRepresentation: 2,
   };
   close() {
     this.dialogRef.close();

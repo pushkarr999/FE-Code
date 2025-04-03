@@ -219,9 +219,10 @@
           <!-- {{ item.value["1240"].layout.y }} -->
           <app-button
             (clickEmitter)="onButtonClick($event)"
-            [element]="item.value['1240']"
+            [element]="item.value"
             [resourceId]="resourceId"
             [canvasId]="canvasId"
+            [matMenuElement]="matMenuElement"
           ></app-button>
         </div>
         <div
@@ -358,7 +359,7 @@
         >
           <!-- {{ item.value["1240"].layout.y }} -->
           <app-icon
-            [element]="item.value['1240']"
+            [element]="item.value"
             [magicModeEnabled]="magicModeEnabled"
             [gridKey]="gridKey"
           ></app-icon>

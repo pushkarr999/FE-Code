@@ -7,6 +7,7 @@ export default interface FieldInterface {
   gridKey?: string;
   allowedView?: string[];
   readSource?: number;
+  accessDenied?:boolean;
   type?: number;
   action?: string;
   stroke?: boolean;

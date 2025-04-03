@@ -114,50 +114,57 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
   };
 
   footerPolicy: { [key: string]: any } = {
-    layout: {
-      x: 0,
-      y: 0,
-      rows: 1,
-      cols: 1,
-    },
-    disabled: !this.disableBack,
     edit: { isEditable: this.disableBack },
-    theme: {
-      '--button-background-color': '#282B2E',
-      '--button-hover-color': '#3D3D3D',
-      '--button-click-color': '#181A1C',
-      '--button-disabled-color': '#636363',
-      color: '#E3E6E8',
-      'margin-top': '4px',
-      'border-radius': '4px !important',
-      'padding-inline': '8px',
-      'margin-right': '-8px',
-      'margin-left': '6px',
-      width: '60px',
-    },
-    // theme: {
-    //   'background-color': '#282B2E',
-    //   color: 'red',
-    //   'margin-right': '1rem',
-    // },
-    isVisible: true,
-    valRepresentation: 2,
-    fIcon: 'exit',
     name: 'Exit',
-    cta: {
-      click: {
-        type: 0,
-        detail: {
-          url: '',
-          view: '',
-        },
-      },
-    },
-    visibility: 1,
     key: 'reportsSidebarLink',
     _id: '00000302',
     fieldviews_id: '00001302',
-    stroke: false,
+    '1240': {
+      layout: {
+        x: 0,
+        y: 0,
+        rows: 1,
+        cols: 1,
+      },
+      disabled: !this.disableBack,
+      edit: { isEditable: this.disableBack },
+      theme: {
+        '--button-background-color': '#282B2E',
+        '--button-hover-color': '#3D3D3D',
+        '--button-click-color': '#181A1C',
+        '--button-disabled-color': '#636363',
+        color: '#E3E6E8',
+        'margin-top': '4px',
+        'border-radius': '4px !important',
+        'padding-inline': '8px',
+        'margin-right': '-8px',
+        'margin-left': '6px',
+        width: '60px',
+      },
+      // theme: {
+      //   'background-color': '#282B2E',
+      //   color: 'red',
+      //   'margin-right': '1rem',
+      // },
+      isVisible: true,
+      valRepresentation: 2,
+      fIcon: 'exit',
+      name: 'Exit',
+      cta: {
+        click: {
+          type: 0,
+          detail: {
+            url: '',
+            view: '',
+          },
+        },
+      },
+      visibility: 1,
+      key: 'reportsSidebarLink',
+      _id: '00000302',
+      fieldviews_id: '00001302',
+      stroke: false,
+    },
   };
   backButttonPolicy: { [key: string]: any } = {
     disabled: false,

@@ -6,6 +6,7 @@ import {
   Output,
   SimpleChanges,
 } from '@angular/core';
+import { Subscription } from 'rxjs';
 import { CommonService } from 'src/app/core/commonServices/common.service';
 import FieldInterface from 'src/app/utilities/interfaces/field.interface';
 
@@ -32,11 +33,19 @@ export class PaginatorComponent implements AfterViewInit {
 
   startItemNo!: number;
   endItemNo!: number;
+  paginationFvalueSubscription!: Subscription;
 
   constructor(private commonService: CommonService) {}
 
   ngOnInit() {
     this.calculatePaginator();
+    this.paginationFvalueSubscription=this.commonService.getPaginationFvalue().subscribe((data:any)=>{
+      console.log("Received data for pagination from table", data,this.element)    
+      if(this.element && this.element.parentGridKey && this.element.parentGridKey==data.parentGridKey){
+        this.element.fValue=data.fValue
+        this.calculatePaginator()
+      }
+  })
   }
 
   ngAfterViewInit() {
@@ -46,6 +55,11 @@ export class PaginatorComponent implements AfterViewInit {
   ngOnChanges(changes: SimpleChanges) {
     //show changes
     this.calculatePaginator(); //recalculate paginator data on changes
+  }
+  ngOnDestroy(){
+    if(this.paginationFvalueSubscription){
+      this.paginationFvalueSubscription.unsubscribe()
+    }
   }
 
   goNextPage(event: MouseEvent, shouldNotNavigate: boolean) {
@@ -65,6 +79,11 @@ export class PaginatorComponent implements AfterViewInit {
       ) {
         let data = { page: this.pageNumber + 1, group: null };
         this.commonService.setGroupbyPagination(data);
+      } else if (this.element.page_type == 'table_card') {
+        this.commonService.changePage({
+          page: this.pageNumber + 1,
+          parentGridKey: this.element.parentGridKey,
+        });
       } else {
         this.commonService.changePage(this.pageNumber + 1);
       }
@@ -87,6 +106,11 @@ export class PaginatorComponent implements AfterViewInit {
       ) {
         let data = { page: this.pageNumber - 1, group: null };
         this.commonService.setGroupbyPagination(data);
+      } else if (this.element.page_type == 'table_card') {
+        this.commonService.changePage({
+          page: this.pageNumber - 1,
+          parentGridKey: this.element.parentGridKey,
+        });
       } else {
         this.commonService.changePage(this.pageNumber - 1);
       }
