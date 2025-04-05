@@ -4487,6 +4487,8 @@ export function applyAffectedv2(
               dependentFieldData,
               dependentField
             );
+
+            console.log('checking expressionreturn', exprReturn,dependentField,dependentField,aff);
             for (let expr in exprReturn) {
               if (!fieldDef.access_view) {
                 if (expr === 'edit.isEditable') delete exprReturn[expr];

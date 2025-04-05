@@ -744,7 +744,7 @@ export class TableGroupByComponent {
         }
         if (column.affectee) {
           // applyAffectee(column.affectee as Array<string>, this.commonService);
-          console.log('Data is here of affectee');
+          console.log('Data is here of affectee',column.affectee);
           for (let aff of column.affectee) {
             if (
               !!aff &&
@@ -1037,6 +1037,7 @@ export class TableGroupByComponent {
   }
 
   removeIdsFromSelectIdsAfterGroupClose(group: any) {
+    console.log('Remove ids from select ids after group close ', group);
     if (group.childs) {
       if (group.childs.data && group.childs.sfg_type === 'list') {
         this.selectedIds = this.selectedIds.filter(

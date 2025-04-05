@@ -1826,6 +1826,10 @@ export class DetailViewComponent implements OnInit, OnDestroy {
         footerBtn: {
           name: 'Update',
           key: 'saveCurrentFilter',
+          edit:{isEditable:true},
+          '1240':{
+          name: 'Update',
+          key: 'saveCurrentFilter',
           disabled: false,
           theme: {
             'font-family': 'poppins',
@@ -1835,6 +1839,7 @@ export class DetailViewComponent implements OnInit, OnDestroy {
           },
           fIcon: 'update',
           valRepresentation: 2,
+          }
         },
       },
     });
@@ -1849,9 +1854,10 @@ export class DetailViewComponent implements OnInit, OnDestroy {
           // departments_id: '00000001',
           users_id: userCredentials.userId,
           roles_id: userCredentials.roleId,
-          unique_id: value.uniqueCode,
+          // unique_id: value.uniqueCode,
           source: this.collection,
-          version: value.version,
+          resource_id:this.resourceId
+          // version: value.version,
         };
         console.log('calling import Api');
         this.isBodyLoading = true;
@@ -1939,6 +1945,7 @@ export class DetailViewComponent implements OnInit, OnDestroy {
           footerBtn: {
             name: 'Publish Anyway',
             key: 'saveCurrentFilter',
+            edit:{isEditable:true},
             disabled: false,
             theme: {
               'font-family': 'poppins',
@@ -1983,6 +1990,7 @@ export class DetailViewComponent implements OnInit, OnDestroy {
           footerBtn: {
             name: 'Publish',
             key: 'saveCurrentFilter',
+            edit:{isEditable:true},
             disabled: false,
             theme: {
               'font-family': 'poppins',
@@ -2028,9 +2036,10 @@ export class DetailViewComponent implements OnInit, OnDestroy {
       // departments_id: '00000001',
       users_id: userCredentials.userId,
       roles_id: userCredentials.roleId,
-      unique_id: value.uniqueCode,
+      // unique_id: value.uniqueCode,
       source: this.collection,
-      version: value.version,
+      resource_id:this.resourceId
+      // version: value.version,
     };
     this.bodyContainer.nativeElement.style.display = 'none';
     this.isBodyLoading = true;

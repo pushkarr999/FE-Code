@@ -2082,7 +2082,7 @@ export class TableCardComponent {
       },
       layout: {
         x: 0,
-        y: 0,
+        y: 3,
         rows: 2,
         cols: 1,
       },
@@ -2394,6 +2394,240 @@ export class TableCardComponent {
     },
     _id: '00061649',
     name: 'Assign',
+    valueType: 0,
+    valueOptions: [{}],
+    create: {
+      canStore: false,
+      condition: {
+        dependentField: [],
+        expr: '',
+      },
+    },
+    edit: {
+      isEditable: true,
+      condition: {
+        dependentField: [],
+        expr: '',
+      },
+    },
+    visible: {
+      isVisible: true,
+      condition: {
+        dependentField: [],
+        expr: '',
+      },
+    },
+    updt: {
+      updateSource: 0,
+      sendToDevice: false,
+      condition: {
+        dependentField: [],
+        expr: '',
+      },
+      conditionalSend: [],
+    },
+    onDelete: {
+      dType: 3,
+      value: null,
+      type: 0,
+    },
+    parsing: {
+      ui2db: {
+        dependentField: [],
+        parsing: '',
+      },
+      db2ui: {
+        dependentField: [],
+        parsing: '',
+      },
+      device2db: {
+        dependentField: [],
+        parsing: '',
+      },
+      db2device: {
+        dependentField: [],
+        parsing: '',
+      },
+    },
+    expr: {
+      user: '',
+      sys: '',
+      default: '',
+    },
+    validation: [],
+    realTimeUpdate: false,
+    read: {
+      getSource: 0,
+      condition: {
+        dependentField: [],
+        expr: '',
+      },
+    },
+    fType: 0,
+    copyValue: true,
+    help: '',
+    typeId: [],
+    relation: {
+      expr: null,
+      source: null,
+      localKey: '',
+      queryKey: null,
+      projectionKey: null,
+      rfType: null,
+    },
+    dbConfig: {
+      dbType: 0,
+      source: 'fields',
+      idex: false,
+      primaryKey: '_id',
+      collectionType: false,
+    },
+    orgs_id: ['00000039'],
+    groups: [],
+    groups_id: [],
+    group: [],
+    systemField: true,
+    placeHolder: '',
+    logChanges: false,
+    createdAt: 1741352183,
+    createdBy: '00000000',
+    updatedAt: 1741352183,
+    updatedBy: '00000000',
+    state: 0,
+    accessControl: false,
+    access: {
+      view: ['00000001'],
+      control: ['00000001'],
+      crt: [],
+      updt: [],
+      dlt: [],
+    },
+    parentId: [],
+    value: null,
+    isDefault: false,
+    unit: {
+      value: null,
+      autoScalling: false,
+      resolution: null,
+      condition: {
+        dependentField: [],
+        expr: '',
+      },
+    },
+    defv: {
+      isDefault: false,
+      value: 0,
+      condition: {
+        dependentField: [],
+        expr: '',
+      },
+    },
+    reqv: {
+      isRequired: false,
+      condition: {
+        dependentField: [],
+        expr: '',
+      },
+    },
+    chkv: {
+      isValueCheck: false,
+      condition: {
+        dependentField: [],
+        expr: '',
+      },
+    },
+    unqv: {
+      isUnique: false,
+      condition: {
+        dependentField: [],
+        expr: '',
+      },
+    },
+    childOf: [],
+    __v: 0,
+    parent: 'Options',
+    parentGridKey: '00061646',
+    access_view: true,
+    access_control: true,
+    originalValueOptions: [{}],
+    originalHelp: '',
+    originalName: 'Add',
+    tempfValue: null,
+    fValue: null,
+  };
+  deviceTypesAddRelationElement: any = {
+    '1240': {
+      theme: {
+        color: 'var(--body-regular)',
+        display: 'flex',
+        'justify-items': 'flex-start',
+        'justify-content': 'flex-start !important',
+      },
+      layout: {
+        x: 0,
+        y: 0,
+        rows: 2,
+        cols: 1,
+      },
+      visible: {
+        isVisible: true,
+        condition: {
+          dependentField: [],
+          expr: '',
+        },
+      },
+      valRepresentation: 2,
+      fIcon: '',
+      isVisible: true,
+      name: 'Add',
+      cta: {
+        click: {
+          type: 0,
+          detail: {
+            url: 'addRelationManyToManyDeviceTypes',
+            view: '',
+          },
+        },
+      },
+      placeHolder: '',
+      fType: 0,
+      key: 'addManyToMany00061643',
+      _id: '00061649',
+      fieldviews_id: '00061463',
+      parent: 'Options',
+      parentGridKey: '00061646',
+      edit: {
+        isEditable: true,
+        condition: {
+          dependentField: [],
+          expr: '',
+        },
+      },
+      access_view: true,
+      access_control: true,
+      accessControl: false,
+      relation: {
+        expr: null,
+        source: null,
+        localKey: '',
+        queryKey: null,
+        projectionKey: null,
+        rfType: null,
+      },
+    },
+    fieldviews_id: '00061463',
+    key: 'addManyToMany00061643',
+    cta: {
+      click: {
+        type: 0,
+        detail: {
+          url: 'addRelationManyToManyDeviceTypes',
+          view: '',
+        },
+      },
+    },
+    _id: '00061649',
+    name: 'Add',
     valueType: 0,
     valueOptions: [{}],
     create: {
@@ -4092,6 +4326,8 @@ export class TableCardComponent {
       data['conditionSource'] = 'getSource eq 1';
     } else if (readSource == 0) {
       data['conditionSource'] = 'getSource eq 0';
+    } else{
+      data['conditionSource'] = 'getSource eq 0';
     }
 
     if (this.element.fType == 8) {
@@ -4520,6 +4756,9 @@ export class TableCardComponent {
 
     this.addElement.parentGridKey = this.element.fieldviews_id;
     this.addElement['1240'].parentGridKey = this.element.fieldviews_id;
+
+    this.deviceTypesAddRelationElement.parentGridKey = this.element.fieldviews_id;
+    this.deviceTypesAddRelationElement['1240'].parentGridKey = this.element.fieldviews_id;
     console.log(
       'LOGGING ALL THE ELEMENTS',
       this.element,
@@ -4592,6 +4831,7 @@ export class TableCardComponent {
       9: { key: '00000009', value: this.addRowsElement },
       10: { key: '00000010', value: this.deleteRowsElement },
       11: { key: '00000011', value: this.fetchForAoO },
+      12: { key: '00000012', value: this.deviceTypesAddRelationElement}
     };
 
     const kebabChildMap: Record<number, any> = {
@@ -4601,6 +4841,7 @@ export class TableCardComponent {
       9: this.addRowsElement,
       10: this.deleteRowsElement,
       11: this.fetchForAoO,
+      12: this.deviceTypesAddRelationElement
     };
 
     this.gridstackPolicy['header'] = {}; // Initialize header
@@ -4614,7 +4855,7 @@ export class TableCardComponent {
     });
 
     // Check if 4, 5, or 6 is present in headerContents to add kebabMenu
-    const kebabKeys = [4, 5, 6, 9, 10, 11].filter((key) =>
+    const kebabKeys = [4, 5, 6, 9, 10, 11, 12].filter((key) =>
       this.element.headerContents.includes(key)
     );
 
@@ -5484,7 +5725,8 @@ export class TableCardComponent {
     const userCredentials = this.commonService.getUserCredentials();
     const relationalField: any = [];
     fields.forEach((field: any) => {
-      if (field.data['_id'] != undefined || field.data['_id'] != null) {
+      console.log('$relational ',field);
+      if (field.status <400 && isPresent(field.data['_id'])) {
         const newField = {
           name: field.data.name,
           key: field.data.key + this.resourceId,
@@ -5508,14 +5750,15 @@ export class TableCardComponent {
           'updt.sendToDevice': false,
           'updt.updateSource': 1,
           'read.getSource': 2,
-          'ovride.pid': field.data.ovride.pid,
-          'ovride.ovtype': isPresent(field.data.ovride.pid) ? 2 : 0,
+          'ovride.pid': field?.data?.ovride?.pid,
+          'ovride.ovtype': isPresent(field.data?.ovride?.pid) ? 2 : 0,
         };
 
         relationalField.push(newField);
       }
     });
     if (relationalField.length == 0) {
+      this.tableCardLoading = false;
       return;
     }
     const data = {

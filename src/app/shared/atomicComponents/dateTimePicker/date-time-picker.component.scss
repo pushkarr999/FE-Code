@@ -169,6 +169,7 @@
     .mat-mdc-form-field-infix {
     padding: 0 !important;
     height: inherit !important;
+    min-height: 0;
   }
 
   ::ng-deep .mat-mdc-text-field-wrapper {
@@ -206,6 +207,7 @@
     padding-top: 11px;
     padding-bottom: 0px;
     font-size: var(--textbox-font-size) !important;
+    min-height: 0;
   }
   ::ng-deep .mdc-text-field--outlined {
     --mdc-outlined-text-field-input-text-placeholder-color: #adb5bd !important 

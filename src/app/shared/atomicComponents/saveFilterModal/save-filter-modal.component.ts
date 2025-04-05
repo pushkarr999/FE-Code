@@ -20,11 +20,14 @@ export class SaveFilterModalComponent {
     placeholder: 'Enter name',
     fValue: '',
     1240: {
+      edit:{isEditable: true},
       visibility: 2,
     },
   };
 
   btnElement = {
+    edit:{isEditable:true},
+    1240:{edit:{isEditable:true}},
     name: 'Save',
     key: 'saveCurrentFilter',
     disabled: false,

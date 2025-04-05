@@ -157,11 +157,11 @@ export class NewFieldModalComponent implements OnInit, AfterViewInit {
     valueOptions: [
       {
         key: 4,
-        label: 'Add',
+        label: 'Assign',
       },
       {
         key: 5,
-        label: 'Remove',
+        label: 'Unassign',
       },
     ],
     isMultiSelect: true,
