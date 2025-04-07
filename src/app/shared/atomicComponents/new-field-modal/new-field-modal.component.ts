@@ -346,7 +346,7 @@ export class NewFieldModalComponent implements OnInit, AfterViewInit {
     this.isHardwareForm = this.data?.isHardwareForm;
 
     if (
-      this.buttonId == '5' ||
+      (this.buttonId == '5'&& this.componentType!='components') ||
       this.buttonId == '16' ||
       this.buttonId == '6' ||
       this.buttonId == '7' ||
