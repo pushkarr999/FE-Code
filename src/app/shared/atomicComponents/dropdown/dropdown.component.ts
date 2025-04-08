@@ -1330,4 +1330,18 @@ export class DropdownComponent
     }
     return Array.from(map.values());
   }
+
+
+  startLoader(){
+    if(this.element.fType == 6 || 
+      this.element.fType == 7 || 
+      this.element.fType == 8 || 
+      this.element.fType == 9
+    ){
+      this.isLoading = true;
+      this.isDropdownLoaded=false
+      this.showSeeMore = false;
+      console.log("loader true")
+    }
+  }
 }

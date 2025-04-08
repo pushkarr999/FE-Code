@@ -4405,25 +4405,20 @@ export function applyAffectedv2(
             ) {
 
               //store copy of changed properties
-              // let originalDataCopy: any = {};
-              // const fieldDefs = JSON.parse(JSON.stringify(fieldDef))
+              let originalDataCopy: any = {};
+              const fieldDefs = JSON.parse(JSON.stringify(fieldDef))
 
-              // Object.keys(exprReturn).forEach((prop: any) => {
+              Object.keys(exprReturn).forEach((prop: any) => {
 
-              //   const value = prop.split('.').reduce((o: any, key: any) => o?.[key], fieldDefs );
-              //   let key = `original${prop[0].toUpperCase() + prop.slice(1)}`
-              //   if (value !== undefined && fieldDefs[key] == undefined)
-              //     originalDataCopy[key] = value
-              //       // (fields[fieldIndex] as any)[prop];
-              //       console.log('original data copy', originalDataCopy,prop,fieldDefs,value);
-              // });
+                const value = prop.split('.').reduce((o: any, key: any) => o?.[key], fieldDefs );
+                let key = `original${prop[0].toUpperCase() + prop.slice(1)}`
+                if (value !== undefined && fieldDefs[key] == undefined)
+                  originalDataCopy[key] = value
+                    // (fields[fieldIndex] as any)[prop];
+                    console.log('original data copy', originalDataCopy,prop,fieldDefs,value);
+              });
 
-              // // fieldDef = {
-              // //   ...(fieldDef as any),
-              // //   ...originalDataCopy,
-              // // };
-
-              // Object.assign(fieldDef, originalDataCopy);
+              Object.assign(fieldDef, originalDataCopy);
               
               const unflattenExprR = unflattenExprReturn(exprReturn);
 

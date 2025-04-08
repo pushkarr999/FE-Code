@@ -124,6 +124,7 @@
         "
         [(ngModel)]="dropdownValue"
         (opened)="callAPI(element, true)"
+        (click)="startLoader()"
         (closed)="onClose()"
         (selectionChange)="selectionChange($event, element)"
         [placeholder]="

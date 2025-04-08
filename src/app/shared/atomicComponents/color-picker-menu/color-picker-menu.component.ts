@@ -286,7 +286,7 @@ export class ColorPickerMenuComponent {
         width: 200,
         handleSvg: '#handle',
         borderWidth: 1,
-        color: this.element.fValue.toLowerCase(),
+        color: this.element?.fValue?.toLowerCase(),
         borderColor: '#ADB5BD',
         layout: [
           {

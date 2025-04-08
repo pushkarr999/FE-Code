@@ -245,7 +245,7 @@ export class SeeMoreModalComponent {
           const item = {
             _id: key,
             name: value,
-
+            key: key,
             check: this.data.fValue.map(String)?.includes(key.toString()),
           };
           if (item.check) {
@@ -282,6 +282,7 @@ export class SeeMoreModalComponent {
         Object.entries(this.data.fValueMap).forEach(([key, value]) => {
           const item = {
             _id: key,
+            key:key,
             name: value,
             check: this.data.fValue == key,
           };
