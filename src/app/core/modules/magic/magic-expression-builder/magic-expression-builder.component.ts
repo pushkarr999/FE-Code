@@ -135,6 +135,7 @@ export class MagicExpressionBuilderComponent implements OnInit {
   };
   footerPolicyUC: { [key: string]: any } = {
     edit: { isEditable: true },
+    name: 'Save',
     '1240': {
       layout: {
         x: 0,

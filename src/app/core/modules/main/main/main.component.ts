@@ -395,7 +395,7 @@ export class MainComponent {
           !this.router.url.includes('/graphical?')
         ) {
           let developerMode = this.commonService.getDeveloperMode();
-
+          this.magicModeEnabled=false
           if (developerMode == true && developerAccess == false) {
             developerMode = false;
             this.commonService.setDeveloperModeSubscription(developerMode);

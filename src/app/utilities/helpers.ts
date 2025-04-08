@@ -211,7 +211,9 @@ export const makeGridsterPolicy = (
       const CTA_ACCESS = CTA_ACCESS_ENUM;
       const CTA_ACCESS_ENUM_Keys = Object.keys(CTA_ACCESS);
       let ctaUrl = fieldViews[fieldViewIndex]?.view?.cta?.click?.detail?.url;
-      if (fieldViews[fieldViewIndex]?.view?.cta?.click?.type == 1) {
+      
+      if (fieldViews[fieldViewIndex]?.view?.cta?.click?.type == 1 && !
+        CTA_ACCESS_ENUM_Keys.includes(ctaUrl)) {
         const source =
           fieldViews[fieldViewIndex]?.view?.cta?.click?.detail?.data?.params
             ?.collection?.key;
@@ -237,9 +239,9 @@ export const makeGridsterPolicy = (
         isPresent(fields[fieldIndex].edit) &&
         CTA_ACCESS_ENUM_Keys.includes(ctaUrl)
       ) {
-        if (ctaUrl == 'addRecord' || ctaUrl == 'addResource') {
-          ctaUrl = 'globalSubmit';
-        }
+        // if (ctaUrl == 'addRecord' || ctaUrl == 'addResource') {
+        //   ctaUrl = 'globalSubmit';
+        // }
 
         const CTA_ACCESS_LIST = CTA_ACCESS[ctaUrl];
         const navbarFieldsData = commonService?.getNavbarFieldsData();
@@ -281,6 +283,7 @@ export const makeGridsterPolicy = (
         );
 
         // ❌ If any relatedModal has accessControl true AND denies access, disable editability
+        
         if (anyAccessDenied) {
           (fields[fieldIndex].edit as any).isEditable = false;
           fields[fieldIndex].accessDenied = true;
