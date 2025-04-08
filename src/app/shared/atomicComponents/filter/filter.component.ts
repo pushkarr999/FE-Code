@@ -1088,6 +1088,9 @@ export class FilterComponent {
     if (this.element.page_type == 'modal') {
       this.commonService.setResourceModalSearchListener(this.searchText);
     } else {
+      //resetting selected groupby items
+      this.commonService.setGroupbySelected({})
+
       //! Commenting menu close because already it is triggered on enter
       // this.onMenuClosed();
       this.commonService.updateApplyFilterListener({

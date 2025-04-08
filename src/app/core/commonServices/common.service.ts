@@ -1539,9 +1539,12 @@ export class CommonService {
     return this.colorObjectChanged.asObservable();
   }
 
-  //to remember the sturcture of clicked open groupBy items
-  setGroupbySelected(groupBySelected: any){
-    this.groupBySelectedTree = groupBySelected
+  //to remember the sturcture of clicked open groupBy items and store last selected group
+  setGroupbySelected(groupBySelected: any,lastSelectedGroup :any = null ){
+    this.groupBySelectedTree ={
+      selectedTree:groupBySelected,
+      lastGroup:lastSelectedGroup
+    } 
   }
 
   getGroupbySelected() {
