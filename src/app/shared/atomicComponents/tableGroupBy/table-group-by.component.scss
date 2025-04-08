@@ -565,3 +565,24 @@ input[type="checkbox"]:disabled {
   font-size: 12px;
   line-height: 15.6px;
 }
+
+
+
+
+
+.gBloaderContainer {
+  height: 600px;
+  width: 80%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-color: #fff;
+
+}
+
+
+
+.containerGroupBy{
+  position: relative;
+  z-index: 1;
+}

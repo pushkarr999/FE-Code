@@ -21,7 +21,7 @@ import {
   parseTypeSelectionAndM2MField,
 } from 'src/app/utilities/helpers';
 import { BackendService } from 'src/app/core/commonServices/backend.service';
-import { Subscription } from 'rxjs';
+import { Subject, Subscription } from 'rxjs';
 import { ActivatedRoute, Router } from '@angular/router';
 import {
   AFFECTED_ACTION,
@@ -67,6 +67,10 @@ export class TableGroupByComponent {
   @ViewChildren('groupByPanel')
   expansionPanels!: QueryList<ElementRef>;
 
+  isGroupbyLoading:boolean = false;
+  groupbyLoadCounter = 0;
+
+  selectedTree:any={};
   parentHeight = 0;
   expanded = false;
   isPanelClosing = false;
@@ -99,6 +103,8 @@ export class TableGroupByComponent {
   ) {}
 
   ngOnInit() {
+
+    console.log('checking selected Groupbys',this.commonService.getGroupbySelected())
     this.isListView = this.router.url.includes('list');
     this.activatedRouteSubscription = this.activatedRoute.queryParams.subscribe(
       (params) => {
@@ -144,6 +150,12 @@ export class TableGroupByComponent {
     this.magicModeEnabled = this.commonService.getMagicMode();
 
     // this.dynamicHeight = this.dataSource.data.length * 52;
+
+    // to recursively load previously selected gorupbys when coming back from another page
+    let selected = this.commonService.getGroupbySelected()
+    if(Object.keys(selected).length > 0) {
+      this.getSelectedGroups(this.dataSource,selected)
+    }
   }
 
   panelOpened($group: any) {
@@ -179,6 +191,9 @@ export class TableGroupByComponent {
     fieldviews_id: string[],
     group: any,
   ) {
+    //subject to emit event when api call is complete
+    const result$ = new Subject<any>();
+
     const tableKeys = this.commonService.getTableKeys();
     const { limit: limitC, sort: sortC } = this.commonService.getLimitAndSort();
     let tablekey = tableKeys.find((tablekey: any) => {
@@ -509,28 +524,37 @@ export class TableGroupByComponent {
             group.noData = true;
             // group.loading = false;
           }
+
+          //trigger event
+          result$.next(result);
+          result$.complete();
+
           // if (this.activatePage == 1)
           // this.findGroupForLoding(this.dataSource, group, false);
 
           group.loading = false;
           console.log(
             'Table groupby in getViewData updated group ',
-            structuredClone(group),
+            // structuredClone(group),
             this.childs,
             ' display column ',
             this.displayColumns,
+            this.dataSource
           );
         }
       },
       (error: any) => {
         // this.tableLoading = false;
         this.commonService.setTableDataLoader(false);
+        result$.error(error);
         // this.isListViewLoading = false;
         group.noData = true;
         group.loading = false;
         console.log('!! error from read', error);
       },
     );
+    //return event of completeion of api call to listen for success for further action
+    return result$.asObservable();
   }
 
   panelClosed(group: any) {
@@ -555,6 +579,26 @@ export class TableGroupByComponent {
       this.listCheckboxEvent.emit(isAllSelect);
     }
     if (group.childs) delete group.childs;
+
+
+
+    //manually triggering apply affectee for check field
+    let gridsterPolicy:any= this.commonService.getGridsterPolicy();
+    let affectedObj:any
+    if(gridsterPolicy){
+      Object.keys(gridsterPolicy?.['body'] || {})?.forEach(field => {
+        const fieldData = gridsterPolicy?.['body'][field];
+        if(fieldData?.key == 'listTable')
+        affectedObj = fieldData; // check if key is 'listTable'
+      });
+      console.log('checking affectedObj',affectedObj)
+      if(affectedObj.affectee){
+        for(let aff of affectedObj.affectee){
+          this.commonService.setApplyAffectee(aff)
+        }
+      }
+    }
+
     // // this.updateParentHeights(group);
     // console.log('closedd');
 
@@ -784,6 +828,40 @@ export class TableGroupByComponent {
     return { ...group, ...group.paginator, page_type: 'group' };
   }
 
+  // to find group from data source recursively return the structural path (1:{2:{}})
+  findGroupPath(
+    data: any[],
+    group: any
+  ): any {
+    function search(current: any[], path: number[] = []): any {
+      for (let i = 0; i < current.length; i++) {
+        const dS = current[i];
+  
+        // Match based on condition
+        const isMatch =
+          (dS.parentValue === group.parentValue && dS.value === group.value) ||
+          (group.groupId === 0 && dS.value === group.value);
+  
+        if (isMatch) {
+          return buildNestedPath([...path, i]);
+        }
+  
+        if (dS.childs && Array.isArray(dS.childs.data)) {
+          const result = search(dS.childs.data, [...path, i]);
+          if (result) return result;
+        }
+      }
+      return null;
+    }
+  
+    function buildNestedPath(indices: number[]): any {
+      return indices.reverse().reduce((acc, index) => ({ [index]: acc }), {});
+    }
+    return search(data);
+  }
+    
+    
+
   openPanel($event: Event, $group: any, index: number) {
     if (this.isPanelClosing) {
       // Prevent the click event from firing if the panel is closing
@@ -822,7 +900,22 @@ export class TableGroupByComponent {
       //   this.commonService.setPreviousSelectedGroupBy(null);
       // }
       // this.expanded = true;
+
+      //updating the structure of selected items when new group is opened
+      this.selectedTree = this.deepMergePath(
+        this.selectedTree,
+        this.findGroupPath(this.dataSource, $group)
+      );
     }
+
+    //also merging old data from commonservice in case of coming back from another page
+    let oldItems = this.commonService.getGroupbySelected()
+    this.selectedTree = this.deepMergePath(this.selectedTree,oldItems)
+
+    this.commonService.setGroupbySelected(this.selectedTree);
+    console.log(this.selectedTree,'selectedTree')
+
+
   }
 
   setAutoScroll($group: IGroupBy) {
@@ -1077,6 +1170,79 @@ export class TableGroupByComponent {
         this.fieldviews_id,
         groupFromDatasource,
       );
+    }
+  }
+
+  // to update the structure of selected items when another group is opened
+  deepMergePath(target: any, source: any): any {
+    for (const key in source) {
+      if (
+        key in target &&
+        typeof target[key] === 'object' &&
+        target[key] !== null &&
+        typeof source[key] === 'object' &&
+        source[key] !== null
+      ) {
+        // Merge recursively
+        target[key] = this.deepMergePath(target[key], source[key]);
+      } else {
+        // Direct assign
+        target[key] = source[key];
+      }
+    }
+    return target;
+  }
+
+  //to load the data using data source and selected structure
+  getSelectedGroups(data: any[], selected: any) {
+    this.isGroupbyLoading =true
+
+    for (const index in selected) {
+      const i = +index;
+      const selectedGroup = data[i];
+      if (!selectedGroup) continue;
+
+      this.groupbyLoadCounter++
+  
+      console.log('Table groupby inside openPanel', structuredClone(selectedGroup), selected);
+  
+      this.projection = this.commonService.getFieldProjection();
+      this.fieldviews_id = this.commonService.getFieldViewsId();
+  
+      const query: any = [];
+      selectedGroup.loading = true;
+      selectedGroup.opened = true;
+      selectedGroup.init = true;
+      this.activatePage = 1;
+  
+      const { limit: limitC, sort: sortC } = this.commonService.getLimitAndSort();
+      selectedGroup['paginator'] = {
+        itemPerPage: limitC,
+        pageNumber: 1,
+        type: 'group',
+      };
+      
+      console.log('childs present before',structuredClone(selectedGroup),selectedGroup['childs'],);
+
+      //call api and make update data 
+      this.getViewData(query, this.projection, this.fieldviews_id, selectedGroup).subscribe(()=>{
+        //if child presentcall api and make update data
+        if (
+          selectedGroup.childs &&
+          selectedGroup.childs.data &&
+          selected[index] &&
+          Object.keys(selected[index]).length > 0
+        ) {
+          this.getSelectedGroups(selectedGroup.childs.data, selected[index]);
+        }
+         // Decrement counter after API completes
+      this.groupbyLoadCounter--;
+
+      // When last API is done, stop the loader
+      if (this.groupbyLoadCounter === 0) {
+        this.isGroupbyLoading = false;
+      }
+      });      
     }
   }
 }

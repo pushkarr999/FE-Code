@@ -1,3 +1,12 @@
+<div class="gBloaderContainer" *ngIf="isGroupbyLoading">
+  <mat-icon
+    class="iconStyle buttonLoader"
+    [svgIcon]="'buttonLoader'"
+  ></mat-icon>
+</div>
+
+
+<div class="containerGroupBy" [ngStyle]="{visibility:!isGroupbyLoading?'visible':'hidden'}" >
 <div *ngFor="let group of dataSource; let i = index" class="zIndex">
   <!-- <mat-accordion> -->
   <mat-expansion-panel
@@ -726,4 +735,5 @@
       </ng-container>
     </ng-template>
   </ng-template>
+</div>
 </div>

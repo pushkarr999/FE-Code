@@ -53,6 +53,8 @@ export class CommonService {
   magicModeAccess!: boolean;
   workflowAccess!: boolean;
 
+  groupBySelectedTree!:any
+
   dbConfigDetails!: any;
   dbConfig!: any;
   clickedNavbarFields!: any;
@@ -1536,4 +1538,14 @@ export class CommonService {
   getColorObject() {
     return this.colorObjectChanged.asObservable();
   }
+
+  //to remember the sturcture of clicked open groupBy items
+  setGroupbySelected(groupBySelected: any){
+    this.groupBySelectedTree = groupBySelected
+  }
+
+  getGroupbySelected() {
+    return this.groupBySelectedTree
+  }
+
 }
