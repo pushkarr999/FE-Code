@@ -120,7 +120,8 @@
         [disabled]="
           (element.edit && !element.edit?.isEditable) ||
           (magicModeEnabled && !inMagicModal) ||
-          isEditable()
+          isEditable() ||
+          !hasAccess()
         "
         [(ngModel)]="dropdownValue"
         (opened)="callAPI(element, true)"

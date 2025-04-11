@@ -274,10 +274,15 @@ export class ChooseOrgComponent implements OnInit {
           const hasWorkflowAccess =
             getTokenResult.body.result.hasWorkflowAccess;
           const hasMagicModeAccess = getTokenResult.body.result.magicmode;
+          const rolelevel =
+            getTokenResult.body.result.roleDoc.rolelevel !== undefined
+              ? getTokenResult.body.result.roleDoc.rolelevel
+              : 10;
 
           this.commonService.setDeveloperAccess(hasDeveloperModeAccess);
           this.commonService.setWorkflowAccess(hasWorkflowAccess);
           this.commonService.setMagicModeAccess(hasMagicModeAccess);
+          this.commonService.setRoleLevel(rolelevel);
 
           const data = {
             orgId: orgId,

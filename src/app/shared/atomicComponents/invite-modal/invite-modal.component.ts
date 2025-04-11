@@ -155,6 +155,7 @@ export class InviteModalComponent {
     visibility: 3,
     valueType: 3,
     fValue: '',
+    key: 'rolesDropdownInInviteUser',
     fIcon: 'removeUC',
     relation: {
       source: 'roles',
@@ -170,19 +171,24 @@ export class InviteModalComponent {
     valueOptions: [],
   };
   inviteBtn = {
+    edit: { isEditable: true },
     name: 'Invite',
     key: 'invite',
-    theme: {
-      stroke: 'transparent !important',
-      color: '#326EE9',
-      '--button-hover-color': '#F8F9FA',
-      '--button-click-color': '#E9ECEF',
-      '--button-disabled-color': '#000000',
-      'font-family': 'poppins',
-      'font-weight': '400',
+    '1240': {
+      name: 'Invite',
+      key: 'invite',
+      theme: {
+        stroke: 'transparent !important',
+        color: '#326EE9',
+        '--button-hover-color': '#F8F9FA',
+        '--button-click-color': '#E9ECEF',
+        '--button-disabled-color': '#000000',
+        'font-family': 'poppins',
+        'font-weight': '400',
+      },
+      edit: { isEditable: true },
+      valRepresentation: 2,
     },
-    edit: { isEditable: true },
-    valRepresentation: 2,
   };
   inviteClicked() {
     //adding chip if invite clicked but not converted to chip

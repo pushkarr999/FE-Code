@@ -278,8 +278,8 @@ export class ListViewComponent implements OnInit {
           }
           if (this.sourceFieldView) {
             //clear selected groupby items
-            this.commonService.setGroupbySelected({})
-            
+            this.commonService.setGroupbySelected({});
+
             this.commonService.setFilter({
               [this.sourceFieldView as string]: {
                 filterAndGroupBy: '',
@@ -982,6 +982,7 @@ export class ListViewComponent implements OnInit {
             this.resourceCount, //pass deviceCount here
             this.resourcePerPage, //pass items per page hardcode 50
             this.activePage, //always first page is 1 while init
+            this.commonService,
           );
         } else {
           for (let headerKey in this.gridsterPolicy['header']) {
@@ -1654,8 +1655,6 @@ export class ListViewComponent implements OnInit {
       });
     }
   }
-
-  
 
   applyFilter(obj: any) {
     if (!this.applyFilterObj) this.applyFilterObj = obj;

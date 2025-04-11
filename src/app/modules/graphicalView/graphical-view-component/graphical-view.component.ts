@@ -465,6 +465,10 @@ export class GraphicalViewComponent implements OnInit, OnDestroy {
           dashboardsFields,
           this.allFieldViews,
           this.graphicData,
+          0,
+          0,
+          0,
+          this.commonService,
         );
         makeGridsterPolicy(
           this.dashBoardViewMap.view.body,
@@ -474,7 +478,7 @@ export class GraphicalViewComponent implements OnInit, OnDestroy {
           0,
           0,
           0,
-          undefined,
+          this.commonService,
           null,
           null,
           null,
@@ -686,6 +690,10 @@ export class GraphicalViewComponent implements OnInit, OnDestroy {
         dashboardsFields,
         fieldViews,
         data,
+        0,
+        0,
+        0,
+        this.commonService,
       );
       Object.keys(this.dashBoardViewMap.view.header).forEach((headerKey) => {
         console.log(
@@ -713,7 +721,7 @@ export class GraphicalViewComponent implements OnInit, OnDestroy {
         0,
         0,
         0,
-        undefined,
+        this.commonService,
         null,
         null,
         null,
@@ -747,6 +755,10 @@ export class GraphicalViewComponent implements OnInit, OnDestroy {
           structuredClone(widgetInsideFields),
           structuredClone(fieldViews),
           widgetData,
+          0,
+          0,
+          0,
+          this.commonService,
         );
 
         makeGridsterPolicy(
@@ -754,6 +766,10 @@ export class GraphicalViewComponent implements OnInit, OnDestroy {
           widgetInsideFields,
           fieldViews,
           widgetData,
+          0,
+          0,
+          0,
+          this.commonService,
         );
       });
 

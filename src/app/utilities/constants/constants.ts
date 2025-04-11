@@ -132,7 +132,66 @@ export const VALREP_FOR_TYPE: any = {
   17: 16,
   18: 17,
 };
-
+export const CTA_ACCESS_ENUM: any = {
+  // 0 - DB CONFIG.SOURCE
+  // 1 - Relation.source
+  // 2 - fixed collection
+  // 'addRecord': {source:0,accessKeys:['crt','updt']},
+  // 'addResource': {source:0,accessKeys:['crt','updt']},
+  // 'importResourceModal': {source:0,accessKeys:['crt']},
+  // 'accountSettings':{source:2,collection:'users', accessKeys:['view']},
+  // 'addWidgetModalInDetail':{source:2,collection:'widget', accessKeys:['view']},
+  // 'globalSubmit':{source:0,accessKeys:['updt']},
+  // 'globalFetch':{source:0,accessKeys:['view']},
+  // 'changePassword':{source:2,collection:'users', accessKeys:['updt']},
+  // 'navigateToDeviceDetailPage':{source:2,collection:'devices', accessKeys:['view']},
+  // 'addWidgetModal':{source:2,collection:'dashboards', accessKeys:['updt']},
+  addRecord: [{ key: 0, accessKeys: ['crt'] }],
+  addResource: [{ key: 0, accessKeys: ['crt'] }],
+  importResourceModal: [{ key: 0, accessKeys: ['crt'] }],
+  addResourceModal: [{ key: 0, accessKeys: ['crt'] }],
+  inviteModal: [{ key: 2, collection: 'users', accessKeys: ['crt'] }],
+  accountSettings: [{ key: 2, collection: 'users', accessKeys: ['view'] }],
+  addWidgetModalInDetail: [
+    { key: 2, collection: 'widget', accessKeys: ['view'] },
+  ],
+  globalSubmit: [{ key: 0, accessKeys: ['updt'] }],
+  globalFetch: [{ key: 0, accessKeys: ['view'] }],
+  changePassword: [{ key: 2, collection: 'users', accessKeys: ['updt'] }],
+  navigateToDeviceDetailPage: [
+    { key: 2, collection: 'devices', accessKeys: ['view'] },
+  ],
+  addWidgetModal: [
+    { key: 2, collection: 'dashboards', accessKeys: ['updt'] },
+    { key: 2, collection: 'widgets', accessKeys: ['view'] },
+  ],
+  fetchWidgets: [
+    { key: 2, collection: 'dashboards', accessKeys: ['view'] },
+    { key: 2, collection: 'widgets', accessKeys: ['view'] },
+  ],
+  fullScreen: [{ key: 2, collection: 'dashboards', accessKeys: ['view'] }],
+  remove: [{ key: 0, accessKeys: ['dlt'] }],
+  archive: [{ key: 0, accessKeys: ['updt'] }],
+  removeWidget: [{ key: 2, collection: 'dashboards', accessKeys: ['updt'] }],
+  publishAsset: [{ key: 2, collection: 'assetreleases', accessKeys: ['crt'] }],
+  updateAsset: [{ key: 0, accessKeys: ['updt'] }],
+  exportDetail: [{ key: 0, accessKeys: ['view'] }],
+  exportList: [{ key: 0, accessKeys: ['view'] }],
+  toggleEditWidget: [{ key: 0, accessKeys: ['updt'] }],
+  changeTimeRange: [{ key: 0, accessKeys: ['view'] }],
+  download: [{ key: 0, accessKeys: ['view'] }],
+  editModeToggle: [{ key: 0, accessKeys: ['updt'] }],
+  removeRelationOneToMany: [{ key: 0, accessKeys: ['updt'] }],
+  removeRelationManyToMany: [{ key: 0, accessKeys: ['updt'] }],
+  addRelationManyToMany: [{ key: 0, accessKeys: ['updt'] }],
+  addRelationManyToManyDeviceTypes: [{ key: 0, accessKeys: ['updt'] }],
+  saveArrayOfObjects: [{ key: 0, accessKeys: ['updt'] }],
+  addRowsArrayOfObjects: [{ key: 0, accessKeys: ['updt'] }],
+  deleteRowsArrayOfObjects: [{ key: 0, accessKeys: ['updt'] }],
+  saveM2M: [{ key: 0, accessKeys: ['updt'] }],
+  fetchData: [{ key: 0, accessKeys: ['view'] }],
+  refreshDataTable: [{ key: 0, accessKeys: ['updt'] }],
+};
 export const REV_VAL_REPRESENTATION = {
   TEXT: 0,
   DIVIDER: 1,

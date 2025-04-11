@@ -115,18 +115,18 @@ export class MagicTextareaComponent implements OnInit, OnDestroy {
       ) {
         this.isSelection = true;
         this.isExpression = false;
-        this.valOptions = this.selectedElement?.originalValueOptions ? 
-        this.selectedElement?.originalValueOptions : 
-        this.selectedElement?.valueOptions;
+        this.valOptions = this.selectedElement?.originalValueOptions
+          ? this.selectedElement?.originalValueOptions
+          : this.selectedElement?.valueOptions;
       } else {
         this.isExpression = false;
         this.isSelection = false;
       }
     }
 
-    this.valOptions = this.selectedElement?.originalValueOptions ? 
-    structuredClone(this.selectedElement?.originalValueOptions || []) : 
-    structuredClone(this.selectedElement.valueOptions || []);
+    this.valOptions = this.selectedElement?.originalValueOptions
+      ? structuredClone(this.selectedElement?.originalValueOptions || [])
+      : structuredClone(this.selectedElement.valueOptions || []);
   }
 
   ngOnInit(): void {
@@ -154,9 +154,9 @@ export class MagicTextareaComponent implements OnInit, OnDestroy {
       ) {
         this.isSelection = true;
         this.isExpression = false;
-        this.valOptions = this.selectedElement?.originalValueOptions ? 
-        this.selectedElement?.originalValueOptions : 
-        this.selectedElement.valueOptions;
+        this.valOptions = this.selectedElement?.originalValueOptions
+          ? this.selectedElement?.originalValueOptions
+          : this.selectedElement.valueOptions;
       } else {
         this.isExpression = false;
         this.isSelection = false;

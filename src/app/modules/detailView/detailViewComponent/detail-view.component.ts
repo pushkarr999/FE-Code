@@ -338,7 +338,7 @@ export class DetailViewComponent implements OnInit, OnDestroy {
               ).length;
 
               let typeSpecificGrids = 0;
-              if(this.entireTypeViewMap){
+              if (this.entireTypeViewMap) {
                 typeSpecificGrids = Object.keys(
                   this.entireTypeViewMap?.view?.body,
                 ).length;
@@ -1690,6 +1690,26 @@ export class DetailViewComponent implements OnInit, OnDestroy {
     );
   }
 
+  accumulateProperties(data: any): { [key: string]: any } {
+    const accumulatedProperties: { [key: string]: any } = {};
+
+    // Iterate over each parent object in the provided data
+    for (const parent of Object.values(data)) {
+      // Ensure that parent is not null or undefined and is an object
+      if (parent && typeof parent === 'object') {
+        // Iterate over each key-value pair in the parent object
+        for (const [key, value] of Object.entries(parent)) {
+          // Ensure that the value is not undefined or null
+          if (value !== undefined && value !== null) {
+            accumulatedProperties[key] = value;
+          }
+        }
+      }
+    }
+
+    return accumulatedProperties;
+  }
+
   exportData(element: any): void {
     const formValue = this.commonService.getGlobalFormValue();
 
@@ -1702,13 +1722,18 @@ export class DetailViewComponent implements OnInit, OnDestroy {
     //   false
     // );
 
-    let value = {};
-    value = mergeOldandNewValue(formValue.oldValue, formValue.newValue);
-    //
-    // let keysArray = Object.keys(value);
+    let newVal = this.accumulateProperties(formValue.newValue);
+
+    console.log('export new data', newVal);
+
+    let value = newVal;
+    // value = mergeOldandNewValue(formValue.oldValue, formValue.newValue);
     changeValueAccordingToValueType(this.genericGridsterPolicy['body'], value);
     changeValueAccordingToValueType(this.gridsterPolicy['body'], value);
     const userCredentials = this.commonService.getUserCredentials();
+
+    value['_id'] = this.resourceId;
+    console.log('Export has been called ', value);
 
     let updateData: any = {
       orgs_id: userCredentials.orgId,
@@ -1773,6 +1798,15 @@ export class DetailViewComponent implements OnInit, OnDestroy {
       (err) => {
         console.log('error', err);
         this.extractErrorMessage(err.error);
+        this.snackBarRef = this.snackBar.openFromComponent(ToasterComponent, {
+          horizontalPosition: 'start',
+          verticalPosition: 'bottom',
+          duration: 5000,
+          data: {
+            isError: true,
+            title: 'Error while Exporting Report',
+          },
+        });
       },
     );
   }
@@ -1826,15 +1860,20 @@ export class DetailViewComponent implements OnInit, OnDestroy {
         footerBtn: {
           name: 'Update',
           key: 'saveCurrentFilter',
-          disabled: false,
-          theme: {
-            'font-family': 'poppins',
-            '--btn-hover-color': '#F8F9FA',
-            '--btn-click-color': '#E9ECEF',
-            '--button-disabled-color': 'yellow  ',
+          edit: { isEditable: true },
+          '1240': {
+            name: 'Update',
+            key: 'saveCurrentFilter',
+            disabled: false,
+            theme: {
+              'font-family': 'poppins',
+              '--btn-hover-color': '#F8F9FA',
+              '--btn-click-color': '#E9ECEF',
+              '--button-disabled-color': 'yellow  ',
+            },
+            fIcon: 'update',
+            valRepresentation: 2,
           },
-          fIcon: 'update',
-          valRepresentation: 2,
         },
       },
     });
@@ -1849,9 +1888,10 @@ export class DetailViewComponent implements OnInit, OnDestroy {
           // departments_id: '00000001',
           users_id: userCredentials.userId,
           roles_id: userCredentials.roleId,
-          unique_id: value.uniqueCode,
+          // unique_id: value.uniqueCode,
           source: this.collection,
-          version: value.version,
+          resource_id: this.resourceId,
+          // version: value.version,
         };
         console.log('calling import Api');
         this.isBodyLoading = true;
@@ -1939,6 +1979,7 @@ export class DetailViewComponent implements OnInit, OnDestroy {
           footerBtn: {
             name: 'Publish Anyway',
             key: 'saveCurrentFilter',
+            edit: { isEditable: true },
             disabled: false,
             theme: {
               'font-family': 'poppins',
@@ -1948,6 +1989,19 @@ export class DetailViewComponent implements OnInit, OnDestroy {
             },
             // fIcon: 'publish',
             valRepresentation: 2,
+            '1240': {
+              name: 'Publish Anyway',
+              key: 'saveCurrentFilter',
+              disabled: false,
+              theme: {
+                'font-family': 'poppins',
+                '--btn-hover-color': '#F8F9FA',
+                '--btn-click-color': '#E9ECEF',
+                border: '1px solid #326EE9 !important',
+              },
+              // fIcon: 'publish',
+              valRepresentation: 2,
+            },
           },
         },
       });
@@ -1970,6 +2024,7 @@ export class DetailViewComponent implements OnInit, OnDestroy {
           footerBtn: {
             name: 'Publish',
             key: 'saveCurrentFilter',
+            edit: { isEditable: true },
             disabled: false,
             theme: {
               'font-family': 'poppins',
@@ -1979,6 +2034,19 @@ export class DetailViewComponent implements OnInit, OnDestroy {
             },
             fIcon: 'publish',
             valRepresentation: 2,
+            1240: {
+              name: 'Publish',
+              key: 'saveCurrentFilter',
+              disabled: false,
+              theme: {
+                'font-family': 'poppins',
+                '--btn-hover-color': '#F8F9FA',
+                '--btn-click-color': '#E9ECEF',
+                '--button-disabled-color': 'yellow  ',
+              },
+              fIcon: 'publish',
+              valRepresentation: 2,
+            },
           },
         },
       });
@@ -2004,9 +2072,10 @@ export class DetailViewComponent implements OnInit, OnDestroy {
       // departments_id: '00000001',
       users_id: userCredentials.userId,
       roles_id: userCredentials.roleId,
-      unique_id: value.uniqueCode,
+      // unique_id: value.uniqueCode,
       source: this.collection,
-      version: value.version,
+      resource_id: this.resourceId,
+      // version: value.version,
     };
     this.bodyContainer.nativeElement.style.display = 'none';
     this.isBodyLoading = true;
@@ -2766,9 +2835,9 @@ export class DetailViewComponent implements OnInit, OnDestroy {
             this.widgetReadInType(result.result.data);
           }
 
-          if(isGeneric){
+          if (isGeneric) {
             this.restoreLayoutOfGenericPolicy();
-          }else{
+          } else {
             this.restoreLayoutOfTypePolicy();
           }
           //call read API to fetch tab fields and fieldViews
@@ -3063,7 +3132,7 @@ export class DetailViewComponent implements OnInit, OnDestroy {
     return Object.keys(elemet || {});
   }
 
-  restoreLayoutOfGenericPolicy(){
+  restoreLayoutOfGenericPolicy() {
     const containerArray = findObjectWithValRepresentation(
       this.genericGridsterPolicy['body'],
       '1240',
@@ -3088,8 +3157,8 @@ export class DetailViewComponent implements OnInit, OnDestroy {
     });
   }
 
-  restoreLayoutOfTypePolicy(){
-    if(this.gridsterPolicy['body']){
+  restoreLayoutOfTypePolicy() {
+    if (this.gridsterPolicy['body']) {
       const containerArray = findObjectWithValRepresentation(
         this.gridsterPolicy['body'],
         '1240',
@@ -3205,7 +3274,6 @@ export class DetailViewComponent implements OnInit, OnDestroy {
       null,
       'genericBody',
     );
-
   }
 
   addRecord(element: FieldInterface) {

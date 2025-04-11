@@ -194,6 +194,13 @@ export class ChooseOrgUcComponent implements OnInit, OnChanges {
         if (rememberMe == undefined) {
           rememberMe = true;
         }
+
+        //if we have already logged in and we are changing org, then dont set in localstorage
+        if (localStorage.getItem('orgId') != undefined) {
+          rememberMe = false;
+          sessionStorage.setItem('rememberMe', 'false');
+        }
+
         this.commonService.setToken(accessToken, refreshToken);
         this.commonService.setWorkflowToken(workflowToken);
 
@@ -213,10 +220,15 @@ export class ChooseOrgUcComponent implements OnInit, OnChanges {
           const hasWorkflowAccess =
             getTokenResult.body.result.hasWorkflowAccess;
           const hasMagicModeAccess = getTokenResult.body.result.magicmode;
+          const rolelevel =
+            getTokenResult.body.result.roleDoc.rolelevel !== undefined
+              ? getTokenResult.body.result.roleDoc.rolelevel
+              : 10;
 
           this.commonService.setDeveloperAccess(hasDeveloperModeAccess);
           this.commonService.setWorkflowAccess(hasWorkflowAccess);
           this.commonService.setMagicModeAccess(hasMagicModeAccess);
+          this.commonService.setRoleLevel(rolelevel);
 
           const data = {
             orgId: orgId,

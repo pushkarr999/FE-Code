@@ -34,6 +34,7 @@ export class ButtonComponent {
   @Input() insideForm: boolean = false;
   @Input() resourceId: string = '';
   @Input() canvasId: string = '';
+  @Input() matMenuElement: any;
 
   @ViewChild('labelContent') labelContent!: ElementRef;
   tooltipText: any = '';
@@ -107,7 +108,7 @@ export class ButtonComponent {
       }
       console.log('$calling cta ', this.resourceId, item);
       if (
-        item.edit &&
+        item?.edit &&
         item.edit?.isEditable &&
         item.cta !== undefined &&
         item.cta['click'] != undefined &&
@@ -118,7 +119,7 @@ export class ButtonComponent {
       }
 
       if (
-        item.edit &&
+        item?.edit &&
         item.edit?.isEditable &&
         item.cta !== undefined &&
         item.cta['click'] != undefined &&
@@ -126,7 +127,7 @@ export class ButtonComponent {
       ) {
         this.commonService.callCta(item);
       } else if (
-        item.edit &&
+        item?.edit &&
         item.edit?.isEditable &&
         item.cta !== undefined &&
         item.cta['click'] != undefined &&
@@ -146,17 +147,20 @@ export class ButtonComponent {
       }
       //! ADDED ELSE IF IN PLACE OF IF IT WAS CAUSING
       else if (
-        item.edit &&
+        item?.edit &&
         item.edit?.isEditable &&
         item.cta !== undefined &&
         item.cta['click'] != undefined &&
         item.cta['click'].detail.url == 'removeWidget'
       ) {
+        if (this.matMenuElement) {
+          this.matMenuElement.closeMenu();
+        }
         item['resourceId'] = this.resourceId;
         item['canvasId'] = this.canvasId;
         this.commonService.callCta(item);
       } else if (
-        item.edit &&
+        item?.edit &&
         item.edit?.isEditable &&
         item.cta !== undefined &&
         item.cta['click'] != undefined &&
@@ -165,7 +169,7 @@ export class ButtonComponent {
         item['resourceId'] = this.resourceId;
         this.commonService.callCta(item);
       } else if (
-        item.edit &&
+        item?.edit &&
         item.edit?.isEditable &&
         item.cta !== undefined &&
         item.cta['click'] != undefined &&
@@ -174,14 +178,18 @@ export class ButtonComponent {
         item['resourceId'] = this.resourceId;
         this.commonService.callCta(item);
       } else {
-        if (!isNotPresent(item.cta)) {
+        if (this.matMenuElement) {
+          this.matMenuElement.closeMenu();
+        }
+
+        if (!isNotPresent(item?.cta)) {
           this.commonService.callCta(item);
         }
         if (!this.insideForm) this.submitEmitter.emit();
       }
 
-      if (item.affectee) {
-        for (let aff of item.affectee) {
+      if (item?.affectee) {
+        for (let aff of item?.affectee) {
           if (
             !!aff &&
             !!aff.action &&

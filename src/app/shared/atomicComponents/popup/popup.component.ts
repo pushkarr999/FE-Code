@@ -227,65 +227,76 @@ export class PopupComponent implements OnInit, AfterViewInit {
     elementType: 11,
   };
   closePolicyUC: { [key: string]: any } = {
-    theme: {
-      color: '#6C757D',
-      '--button-background-color': '#EAF1F8',
-      '--button-hover-color': '#DEE2E6',
-      '--button-click-color': '#CED4DA',
-      '--button-disabled-color': '#636363',
+    '1240': {
+      theme: {
+        color: '#6C757D',
+        '--button-background-color': '#EAF1F8',
+        '--button-hover-color': '#DEE2E6',
+        '--button-click-color': '#CED4DA',
+        '--button-disabled-color': '#636363',
+      },
+      // theme: {
+      //   'background-color': '#282B2E',
+      //   color: 'red',
+      //   'margin-right': '1rem',
+      // },
+      valRepresentation: 2,
+      fIcon: 'modalcross',
+      name: '',
+      visibility: 1,
+      edit: { isEditable: true },
+      stroke: false,
+      elementType: 11,
     },
-    // theme: {
-    //   'background-color': '#282B2E',
-    //   color: 'red',
-    //   'margin-right': '1rem',
-    // },
-    valRepresentation: 2,
-    fIcon: 'modalcross',
-    name: '',
-    visibility: 1,
     edit: { isEditable: true },
-    stroke: false,
-    elementType: 11,
+    name: '',
   };
 
   footerPolicy: { [key: string]: any } = {
-    layout: {
-      x: 0,
-      y: 4,
-      rows: 2,
-      cols: 1,
-    },
-    theme: this.elementData.buttonStyle,
-    // theme: {
-    //   'background-color': '#282B2E',
-    //   color: 'red',
-    //   'margin-right': '1rem',
-    // },
-    visible: {
-      isVisible: true,
-      condition: {
-        dependentField: [],
-        expr: '',
-      },
-    },
-    valRepresentation: 2,
-    fIcon: this.buttonIcon,
-    name: this.buttonLabel,
-    cta: {
-      click: {
-        type: 0,
-        detail: {
-          url: '',
-          view: '',
-        },
-      },
-    },
-    visibility: 1,
     edit: { isEditable: true },
     key: 'reportsSidebarLink',
     _id: '00000302',
     fieldviews_id: '00001302',
-    stroke: false,
+    name: this.buttonLabel,
+    '1240': {
+      layout: {
+        x: 0,
+        y: 4,
+        rows: 2,
+        cols: 1,
+      },
+      theme: this.elementData.buttonStyle,
+      // theme: {
+      //   'background-color': '#282B2E',
+      //   color: 'red',
+      //   'margin-right': '1rem',
+      // },
+      visible: {
+        isVisible: true,
+        condition: {
+          dependentField: [],
+          expr: '',
+        },
+      },
+      valRepresentation: 2,
+      fIcon: this.buttonIcon,
+      name: this.buttonLabel,
+      cta: {
+        click: {
+          type: 0,
+          detail: {
+            url: '',
+            view: '',
+          },
+        },
+      },
+      visibility: 1,
+      edit: { isEditable: true },
+      key: 'reportsSidebarLink',
+      _id: '00000302',
+      fieldviews_id: '00001302',
+      stroke: false,
+    },
   };
 
   headerAndFooterGridsterOptions: GridsterConfig = {
@@ -685,10 +696,22 @@ export class PopupComponent implements OnInit, AfterViewInit {
           collection: this.elementData.apiData.collection,
           action: 1,
         };
-        if (this.elementData?.apiData?.typeId != null) {
+        let navbarFieldsData = this.commonService.getNavbarFieldsData();
+        const collectionField = navbarFieldsData.find((field) => {
+          return field.key == this.elementData.apiData.collection;
+        });
+        console.log(
+          'LOGGING COLLECTION FIELDS DATA FOR POPUP',
+          collectionField,
+        );
+        if (
+          this.elementData?.apiData?.typeId != null &&
+          collectionField &&
+          collectionField.dbConfig?.collectionType == true
+        ) {
           data = {
             ...data,
-            // typeId: this.elementData?.apiData?.typeId + '',
+            typeId: this.elementData?.apiData?.typeId + '',
           };
         }
         if (this.elementData.viewmapId != null) {
@@ -803,10 +826,18 @@ export class PopupComponent implements OnInit, AfterViewInit {
                     structuredClone(fieldData[0]),
                   );
                   this.commonService.setCodeUpdate(newCode);
-                  this.commonService.setUpdateDataInPolicyListener({
-                    type: 'form_global_' + data.collection,
-                    data: fieldData[0],
-                  });
+
+                  let key = this.elementData.apiData.key.includes('magicModal')
+                    ? this.elementData.apiData.key.replace('magicModal', '')
+                    : this.elementData.apiData.key;
+                  this.commonService.mergeNewValueIntoGlobalForm(key, newCode);
+
+                  if (this.magicModeEnabled) {
+                    this.commonService.setUpdateDataInPolicyListener({
+                      type: 'form_global_' + data.collection,
+                      data: fieldData[0],
+                    });
+                  }
 
                   this.socketService.emitData(
                     (fieldData = {
@@ -848,6 +879,11 @@ export class PopupComponent implements OnInit, AfterViewInit {
               this.dialogRef.close(fieldData);
               this.commonService.setUpdateModalData(fieldData[0]);
               this.commonService.setCodeUpdate(newCode);
+
+              let key = this.elementData.apiData.key.includes('magicModal')
+                ? this.elementData.apiData.key.replace('magicModal', '')
+                : this.elementData.apiData.key;
+              this.commonService.mergeNewValueIntoGlobalForm(key, newCode);
             }),
               (error: any) => {
                 this.snackBar.openFromComponent(

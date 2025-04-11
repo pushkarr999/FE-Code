@@ -41,7 +41,9 @@
   display: flex !important;
   opacity: 0;
   transform: translateY(10px); /* Move slightly down initially */
-  transition: opacity 0.3s ease-in-out, transform 0.3s ease-in-out;
+  transition:
+    opacity 0.3s ease-in-out,
+    transform 0.3s ease-in-out;
 }
 
 .displayFlex.show {
@@ -566,10 +568,6 @@ input[type="checkbox"]:disabled {
   line-height: 15.6px;
 }
 
-
-
-
-
 .gBloaderContainer {
   height: 600px;
   width: 80%;
@@ -577,12 +575,9 @@ input[type="checkbox"]:disabled {
   justify-content: center;
   align-items: center;
   background-color: #fff;
-
 }
 
-
-
-.containerGroupBy{
+.containerGroupBy {
   position: relative;
   z-index: 1;
 }

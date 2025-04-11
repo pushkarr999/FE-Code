@@ -15,6 +15,7 @@ import {
   KEYS_WITH_BINDING_ON_KEY,
   keysToStoreOriginal,
   fValueTransformBasedOnValRepresentation,
+  CTA_ACCESS_ENUM,
 } from './constants/constants';
 import { FIELDVIEW_PROPERTIES, FIELD_PROPERTIES } from './constants/constants';
 import BreadcrumbInterface from './interfaces/breadcrumb.interface';
@@ -207,6 +208,101 @@ export const makeGridsterPolicy = (
         }
       }
 
+      const CTA_ACCESS = CTA_ACCESS_ENUM;
+      const CTA_ACCESS_ENUM_Keys = Object.keys(CTA_ACCESS);
+      let ctaUrl = fieldViews[fieldViewIndex]?.view?.cta?.click?.detail?.url;
+
+      if (
+        fieldViews[fieldViewIndex]?.view?.cta?.click?.type == 1 &&
+        !CTA_ACCESS_ENUM_Keys.includes(ctaUrl)
+      ) {
+        const source =
+          fieldViews[fieldViewIndex]?.view?.cta?.click?.detail?.data?.params
+            ?.collection?.key;
+        const navbarFieldsData = commonService?.getNavbarFieldsData();
+        const relatedModal = navbarFieldsData?.find(
+          (field: any) => field.key === source,
+        );
+        console.log(
+          '$CTA SOURCE ',
+          relatedModal,
+          navbarFieldsData,
+          commonService,
+        );
+        if (relatedModal?.accessControl) {
+          let accessDenied = !relatedModal?.access['view']?.includes(roleId);
+          if (accessDenied) {
+            (fields[fieldIndex].edit as any).isEditable = false;
+            fields[fieldIndex].accessDenied = true;
+          }
+        }
+      } else if (
+        fields[fieldIndex] &&
+        isPresent(fields[fieldIndex].edit) &&
+        CTA_ACCESS_ENUM_Keys.includes(ctaUrl)
+      ) {
+        // if (ctaUrl == 'addRecord' || ctaUrl == 'addResource') {
+        //   ctaUrl = 'globalSubmit';
+        // }
+
+        const CTA_ACCESS_LIST = CTA_ACCESS[ctaUrl];
+        const navbarFieldsData = commonService?.getNavbarFieldsData();
+        // 🔄 Find related modals for each source
+        const relatedModals = CTA_ACCESS_LIST?.map((sourceObj: any) => {
+          let source = fields[fieldIndex].dbConfig?.source;
+
+          if (sourceObj.key === 1) {
+            source = fields[fieldIndex].relation?.source;
+          } else if (sourceObj.key === 2) {
+            source = sourceObj.collection;
+          }
+          return navbarFieldsData?.find((field: any) => field.key === source);
+        });
+
+        // 🔄 Check if the user has access to at least one source
+        // const hasAccess = relatedModals.some((relatedModal: any, index: number) => {
+        //   if (!relatedModal?.accessControl) {
+        //     return true;
+        //   }
+        //   return relatedModal &&
+        //     CTA_ACCESS_LIST[index].accessKeys.some((key: string) => relatedModal?.access[key]?.includes(roleId));
+        // });
+
+        // // ❌ If the user lacks access to all sources, disable editability
+        // if (!hasAccess) {
+        //   (fields[fieldIndex].edit as any).isEditable = false;
+        // }
+
+        const anyAccessDenied = relatedModals.some(
+          (relatedModal: any, index: number) => {
+            if (relatedModal?.accessControl) {
+              return CTA_ACCESS_LIST[index].accessKeys.some(
+                (key: string) => !relatedModal?.access[key]?.includes(roleId),
+              );
+            }
+            return false;
+          },
+        );
+
+        // ❌ If any relatedModal has accessControl true AND denies access, disable editability
+
+        if (anyAccessDenied) {
+          (fields[fieldIndex].edit as any).isEditable = false;
+          fields[fieldIndex].accessDenied = true;
+        }
+      }
+
+      // if(fields[fieldIndex].fType == 12 && fields[fieldIndex]?.dbConfig?.collectionType == true){
+      //     let typeCollectionKey: any;
+      //       typeCollectionKey = fields[fieldIndex]?.key;
+      //       if (typeCollectionKey?.endsWith('s')) {
+      //         typeCollectionKey = typeCollectionKey.slice(0, -1) + 'types';
+      //       } else {
+      //         typeCollectionKey = typeCollectionKey + 'types';
+      //       }
+      //   console.log('checking type collection',typeCollectionKey)
+      // }
+
       policy[element] = {
         ...policy[element],
         ...fields[fieldIndex],
@@ -313,6 +409,15 @@ export const makeGridsterPolicy = (
         policy[element]['1240']?.isVisible && policy[element].access_view;
     }
 
+    //setting isVisible to false for types collection if developer mode is false
+    let developerMode = commonService?.getDeveloperMode();
+    if (developerMode == false) {
+      let typesKeys: any = commonService?.getTypesNavbarFields();
+      if (typesKeys?.includes(policy[element].key)) {
+        policy[element]['1240'].isVisible = false;
+      }
+    }
+
     if (policy[element].childs) {
       let parent = policy[element].name;
       makeGridsterPolicy(
@@ -360,10 +465,7 @@ export function addUnits(field: FieldInterface) {
     value = value + ' ' + (field as any)?.unit?.value;
   }
 
-  // console.log('$USE UNIT', structuredClone(value));
-
   if (isPresent((field as any)?.unit?.resolution) && isPresent(value)) {
-
     value = limitDecimalInString(
       typeof value === 'object' && isPresent(value.value)
         ? value.value + ''
@@ -392,12 +494,11 @@ export function addUnits(field: FieldInterface) {
       field.fValue['value'] = value;
     }
   } else {
-
-    if(field['1240']?.valRepresentation == 60){
+    if (field['1240']?.valRepresentation == 60) {
       field.fValue = {
-        value: value
-      }
-    }else{
+        value: value,
+      };
+    } else {
       field.fValue = value;
     }
     // console.log('$USE UNIT final value else', value);
@@ -3037,11 +3138,11 @@ export function parseTypeSelectionAndM2MField(
       element[1240].valRepresentation ==
       REV_VAL_REPRESENTATION['READABLE_DATE_TIME']
     ) {
-      console.log(
-        '[CHANGE] THIS IS THE TOTAL ROWS NOW readable date time',
-        element,
-        value[element.key as string],
-      );
+      // console.log(
+      //   '[CHANGE] THIS IS THE TOTAL ROWS NOW readable date time',
+      //   element,
+      //   value[element.key as string],
+      // );
       if (element.fType == 18) {
         const formatedValue = formatTimeInDay(
           value[element.key as string],
@@ -4362,6 +4463,7 @@ export function applyAffectedv2(
             // const developerAccess = commonService?.getDeveloperAccess()
             const magicModeAccess = commonService?.getMagicModeAccess();
             const workflowAccess = commonService?.getWorkflowAccess();
+            const roleLevel = commonService?.getRoleLevel();
 
             console.log(
               'Logging the visibility data',
@@ -4371,6 +4473,7 @@ export function applyAffectedv2(
             if (dependentFieldData) {
               dependentFieldData = {
                 ...dependentFieldData,
+                roleLevel: roleLevel,
                 developerAccess: developerAccess,
                 magicModeAccess: magicModeAccess,
                 workflowAccess: workflowAccess,
@@ -4403,25 +4506,30 @@ export function applyAffectedv2(
               Object.keys(exprReturn || {}).length != 0 &&
               !checkReturnKeyAreValid(exprReturn)
             ) {
-
               //store copy of changed properties
               let originalDataCopy: any = {};
-              const fieldDefs = JSON.parse(JSON.stringify(fieldDef))
+              const fieldDefs = JSON.parse(JSON.stringify(fieldDef));
 
               Object.keys(exprReturn).forEach((prop: any) => {
-
-                const value = prop.split('.').reduce((o: any, key: any) => o?.[key], fieldDefs );
-                let key = `original${prop[0].toUpperCase() + prop.slice(1)}`
+                const value = prop
+                  .split('.')
+                  .reduce((o: any, key: any) => o?.[key], fieldDefs);
+                let key = `original${prop[0].toUpperCase() + prop.slice(1)}`;
                 if (value !== undefined && fieldDefs[key] == undefined)
-                  originalDataCopy[key] = value
-                    // (fields[fieldIndex] as any)[prop];
-                    console.log('original data copy', originalDataCopy,prop,fieldDefs,value);
+                  originalDataCopy[key] = value;
+                // (fields[fieldIndex] as any)[prop];
+                console.log(
+                  'original data copy',
+                  originalDataCopy,
+                  prop,
+                  fieldDefs,
+                  value,
+                );
               });
 
               Object.assign(fieldDef, originalDataCopy);
-              
-              const unflattenExprR = unflattenExprReturn(exprReturn);
 
+              const unflattenExprR = unflattenExprReturn(exprReturn);
 
               const updatedField = updateJSON(fieldDef, unflattenExprR);
               console.log(
@@ -4434,7 +4542,8 @@ export function applyAffectedv2(
               //! Commented bacause isVisible was behaving weirdly.
               // fieldDef = structuredClone(
               //   insertFieldViewsIntoScreenSize(updatedField),
-              // )https://prod.liveshare.vsengsaas.visualstudio.com/join?132EE0F7FD678D327DD182893FDCF7E5DD55;
+              // )
+
               console.log(
                 'fieldDef supdate',
                 structuredClone(fieldDef),

@@ -1316,7 +1316,22 @@ export class DropdownComponent
   isEditable() {
     return (this.element.edit && !this.element.edit.isEditable) as boolean;
   }
-
+  hasAccess() {
+    const navbarFieldsData = this.commonService?.getNavbarFieldsData();
+    // 🔄 Find related modals for each source
+    const roleId = this.commonService?.getUserCredentials().roleId;
+    const relatedModal = navbarFieldsData?.find(
+      (field: any) => field.key === this.element.relation?.source,
+    );
+    if (
+      relatedModal &&
+      relatedModal.accessControl &&
+      !relatedModal?.access['updt']?.includes(roleId)
+    ) {
+      return false;
+    }
+    return true;
+  }
   mergeArraysWithoutDuplicates<T extends { key: any }>(
     arr1: T[],
     arr2: T[],
@@ -1331,17 +1346,17 @@ export class DropdownComponent
     return Array.from(map.values());
   }
 
-
-  startLoader(){
-    if(this.element.fType == 6 || 
-      this.element.fType == 7 || 
-      this.element.fType == 8 || 
+  startLoader() {
+    if (
+      this.element.fType == 6 ||
+      this.element.fType == 7 ||
+      this.element.fType == 8 ||
       this.element.fType == 9
-    ){
+    ) {
       this.isLoading = true;
-      this.isDropdownLoaded=false
+      this.isDropdownLoaded = false;
       this.showSeeMore = false;
-      console.log("loader true")
+      console.log('loader true');
     }
   }
 }

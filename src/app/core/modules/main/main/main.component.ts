@@ -394,7 +394,7 @@ export class MainComponent {
           !this.router.url.includes('/graphical?')
         ) {
           let developerMode = this.commonService.getDeveloperMode();
-
+          this.magicModeEnabled = false;
           if (developerMode == true && developerAccess == false) {
             developerMode = false;
             this.commonService.setDeveloperModeSubscription(developerMode);
@@ -950,14 +950,29 @@ export class MainComponent {
         const navbarFields = result.result.fields;
         const modalFields: any = {};
         const modalFieldData: any = [];
+        const typesModalFields: any = [];
         navbarFields.forEach((field: FieldInterface) => {
           if (field.fType == 12 || field.fType == 21) {
+            // to store keys of type true modal (e.g., devicetype)
+            if (
+              field.fType === 12 &&
+              field?.dbConfig?.collectionType === true
+            ) {
+              let typeCollectionKey = field?.key;
+              // Modify the key to ensure it ends with 'types'
+              typeCollectionKey = typeCollectionKey?.endsWith('s')
+                ? typeCollectionKey.slice(0, -1) + 'types'
+                : typeCollectionKey + 'types';
+              typesModalFields.push(typeCollectionKey);
+            }
+
             modalFields[field.key + ''] = field._id;
             modalFieldData.push(field);
           }
         });
         this.commonService.setNavbarFieldsData(modalFieldData);
         this.commonService.setNavbarFields(modalFields);
+        this.commonService.setTypesNavbarFields(typesModalFields);
 
         // ! softCode this later
         this.navbarPolicy['header'] = structuredClone(

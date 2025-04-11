@@ -1089,7 +1089,7 @@ export class FilterComponent {
       this.commonService.setResourceModalSearchListener(this.searchText);
     } else {
       //resetting selected groupby items
-      this.commonService.setGroupbySelected({})
+      this.commonService.setGroupbySelected({});
 
       //! Commenting menu close because already it is triggered on enter
       // this.onMenuClosed();

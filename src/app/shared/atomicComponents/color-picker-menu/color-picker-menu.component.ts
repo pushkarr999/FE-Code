@@ -83,44 +83,53 @@ export class ColorPickerMenuComponent {
   ) {}
 
   addButtonPolicy: { [key: string]: any } = {
-    theme: {
-      '--button-click-color': '#CED4DA',
-      '--button-disabled-color': '#636363',
-      '--button-background-color': '#FFFFFF ',
-      '--button-hover-color': '#F8F9FA',
-      '--button-active-color': '#E9ECEF',
-      color: '#326EE9',
-      'border-radius': '4px !important',
-      'margin-left': '8px',
-      // 'border': '1px solid #326EE9 !important',
-    },
-    isVisible: true,
-    valRepresentation: 2,
-    // fIcon: 'select-outlined',
     name: 'Add',
-    visibility: 1,
-    canEdit: false,
-    stroke: false,
+    edit: { isEditable: true },
+    '1240': {
+      edit: { isEditable: true },
+      theme: {
+        '--button-click-color': '#CED4DA',
+        '--button-disabled-color': '#636363',
+        '--button-background-color': '#FFFFFF ',
+        '--button-hover-color': '#F8F9FA',
+        '--button-active-color': '#E9ECEF',
+        color: '#326EE9',
+        'border-radius': '4px !important',
+        'margin-left': '8px',
+        // 'border': '1px solid #326EE9 !important',
+      },
+      isVisible: true,
+      valRepresentation: 2,
+      // fIcon: 'select-outlined',
+      name: 'Add',
+      visibility: 1,
+      canEdit: false,
+      stroke: false,
+    },
   };
   selectButtonPolicy: { [key: string]: any } = {
-    theme: {
-      '--button-click-color': '#CED4DA',
-      '--button-disabled-color': '#636363',
-      '--button-background-color': '#FFFFFF ',
-      '--button-hover-color': '#F8F9FA',
-      '--button-active-color': '#E9ECEF',
-      color: '#326EE9',
-      'border-radius': '4px !important',
-      'padding-inline': '8px',
-      border: '1px solid #326EE9 !important',
-    },
-    isVisible: true,
-    valRepresentation: 2,
-    fIcon: 'select-outlined',
     name: 'Select',
-    visibility: 1,
-    canEdit: false,
-    stroke: false,
+    edit: { isEditable: true },
+    '1240': {
+      theme: {
+        '--button-click-color': '#CED4DA',
+        '--button-disabled-color': '#636363',
+        '--button-background-color': '#FFFFFF ',
+        '--button-hover-color': '#F8F9FA',
+        '--button-active-color': '#E9ECEF',
+        color: '#326EE9',
+        'border-radius': '4px !important',
+        'padding-inline': '8px',
+        border: '1px solid #326EE9 !important',
+      },
+      isVisible: true,
+      valRepresentation: 2,
+      fIcon: 'select-outlined',
+      name: 'Select',
+      visibility: 1,
+      canEdit: false,
+      stroke: false,
+    },
   };
   initializationCheckInterval: any;
   childElement: FieldInterface = {
@@ -536,7 +545,8 @@ export class ColorPickerMenuComponent {
         if (!this.isGradient)
           color = this.convertHexOpacity(hexString, +this.colorPickerOpacity);
 
-        if (this.isGradient) color = this.gradientColor;
+        if (this.isGradient)
+          color = this.gradientColor.replace('to right', 'to bottom');
 
         let newValOption = { label: result.name, key: color };
         this.element.valueOptions.push(newValOption);
@@ -629,7 +639,8 @@ export class ColorPickerMenuComponent {
       +this.colorPickerOpacity,
     );
 
-    if (this.isGradient) this.element.fValue = this.gradientColor;
+    if (this.isGradient)
+      this.element.fValue = this.gradientColor.replace('to right', 'to bottom'); // replalcing direction to bottom
 
     if (!!this.childMenuTrigger) this.childMenuTrigger.closeMenu();
 

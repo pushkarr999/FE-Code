@@ -4,9 +4,7 @@ import { ActivatedRoute, Router } from '@angular/router';
 import { Subscription } from 'rxjs';
 import { BackendService } from 'src/app/core/commonServices/backend.service';
 import { CommonService } from 'src/app/core/commonServices/common.service';
-import {
-  ADD_SIDEBAR_PER_VIEW
-} from 'src/app/utilities/constants/constants';
+import { ADD_SIDEBAR_PER_VIEW } from 'src/app/utilities/constants/constants';
 import FieldInterface from 'src/app/utilities/interfaces/field.interface';
 import { FilterComponent } from '../filter/filter.component';
 import { MatSnackBar } from '@angular/material/snack-bar';
@@ -81,25 +79,29 @@ export class SeeMoreModalComponent {
   };
 
   closeButtonPolicy: { [key: string]: any } = {
-    theme: {
-      color: '#6C757D',
-      '--button-background-color': '#EAF1F8',
-      '--button-hover-color': '#DEE2E6',
-      '--button-click-color': '#CED4DA',
+    '1240': {
+      theme: {
+        color: '#6C757D',
+        '--button-background-color': '#EAF1F8',
+        '--button-hover-color': '#DEE2E6',
+        '--button-click-color': '#CED4DA',
+      },
+      // theme: {
+      //   'background-color': '#282B2E',
+      //   color: 'red',
+      //   'margin-right': '1rem',
+      // },
+      valRepresentation: 2,
+      fIcon: 'modalcross',
+      name: '',
+      visibility: 1,
+      edit: { isEditable: true },
+      stroke: false,
+      white: true,
+      elementType: 11,
     },
-    // theme: {
-    //   'background-color': '#282B2E',
-    //   color: 'red',
-    //   'margin-right': '1rem',
-    // },
-    valRepresentation: 2,
-    fIcon: 'modalcross',
-    name: '',
-    visibility: 1,
     edit: { isEditable: true },
-    stroke: false,
-    white: true,
-    elementType: 11,
+    name: '',
   };
 
   addBtn = {
@@ -282,7 +284,7 @@ export class SeeMoreModalComponent {
         Object.entries(this.data.fValueMap).forEach(([key, value]) => {
           const item = {
             _id: key,
-            key:key,
+            key: key,
             name: value,
             check: this.data.fValue == key,
           };
@@ -398,7 +400,8 @@ export class SeeMoreModalComponent {
           this.data.apiInput.fields.listTable.query += ` and ${this.data?.queryKey == 'key' ? 'key' : '_id'} nin ['${this.data.fValue?.key}'] `;
         } else if (
           typeof this.data.fValue == 'string' &&
-          this.data.fValue != null
+          this.data.fValue != null &&
+          this.data.fValue != ''
         ) {
           let key = this.dataSource.push({
             [this.data?.queryKey == 'key' ? 'key' : '_id']: this.data.fValue,

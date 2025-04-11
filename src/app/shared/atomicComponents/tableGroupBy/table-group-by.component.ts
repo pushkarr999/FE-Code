@@ -67,10 +67,10 @@ export class TableGroupByComponent {
   @ViewChildren('groupByPanel')
   expansionPanels!: QueryList<ElementRef>;
 
-  isGroupbyLoading:boolean = false;
+  isGroupbyLoading: boolean = false;
   groupbyLoadCounter = 0;
 
-  selectedTree:any={};
+  selectedTree: any = {};
   parentHeight = 0;
   expanded = false;
   isPanelClosing = false;
@@ -106,8 +106,6 @@ export class TableGroupByComponent {
   ) {}
 
   ngOnInit() {
-
-    console.log('checking selected Groupbys',this.commonService.getGroupbySelected())
     this.isListView = this.router.url.includes('list');
     this.activatedRouteSubscription = this.activatedRoute.queryParams.subscribe(
       (params) => {
@@ -155,11 +153,11 @@ export class TableGroupByComponent {
     // this.dynamicHeight = this.dataSource.data.length * 52;
 
     // to recursively load previously selected gorupbys when coming back from another page
-    let selected = this.commonService.getGroupbySelected()
-    if(Object.keys(selected.selectedTree).length > 0) {
+    let selected = this.commonService.getGroupbySelected();
+    if (Object.keys(selected.selectedTree).length > 0) {
       //also update selectedtree
-      this.selectedTree = selected.selectedTree
-      this.getSelectedGroups(this.dataSource,selected.selectedTree)
+      this.selectedTree = selected.selectedTree;
+      this.getSelectedGroups(this.dataSource, selected.selectedTree);
     }
   }
 
@@ -459,7 +457,7 @@ export class TableGroupByComponent {
               return { ...d };
             });
             // group.childs.data = structuredClone(group.childs.data);
-            
+
             group.childs.sfg_type =
               grpArr.length > 0 || currGrp ? 'group' : 'list';
             group.childs.parentValue =
@@ -467,9 +465,9 @@ export class TableGroupByComponent {
                 ? `${group.parentValue}_${group.value}`
                 : group.value;
             group.paginator.fValue = result.result.data.paginator;
-            group.paginator.pageNumber = this.activatePage;      
-            group.g_id = `${Math.floor(Math.random() * 10000000)}`         
-            
+            group.paginator.pageNumber = this.activatePage;
+            group.g_id = `${Math.floor(Math.random() * 10000000)}`;
+
             if (group.childs.sfg_type == 'list' && !!this.childs) {
               setTimeout(() => {
                 const sortedKeys: any = Object.keys(this.childs)
@@ -484,7 +482,6 @@ export class TableGroupByComponent {
                       this.childs[ch]['1240'] &&
                       this.childs[ch]['1240'].isVisible
                     ) {
-
                       const id = `${this.childs[ch].fieldviews_id}${this.childs[ch]._id}${group.childs.parentValue}groupby`;
                       const rowItem = document.getElementById(id);
 
@@ -513,7 +510,11 @@ export class TableGroupByComponent {
                         }
                       }
 
-                      if (rowItem && rowItem.parentElement && index == Object.keys(this.childs).length - 1) {
+                      if (
+                        rowItem &&
+                        rowItem.parentElement &&
+                        index == Object.keys(this.childs).length - 1
+                      ) {
                         rowItem.parentElement.classList.add('show');
                       }
                       // console.log("GET EXPANSION PANEL",document.getElementById("expansion_panel"+index+group.g_id));
@@ -545,7 +546,7 @@ export class TableGroupByComponent {
             this.childs,
             ' display column ',
             this.displayColumns,
-            this.dataSource
+            this.dataSource,
           );
         }
       },
@@ -586,38 +587,46 @@ export class TableGroupByComponent {
     }
     if (group.childs) delete group.childs;
 
-
-
     //manually triggering apply affectee for check field
-    let gridsterPolicy:any= this.commonService.getGridsterPolicy();
-    let affectedObj:any
-    if(gridsterPolicy){
-      Object.keys(gridsterPolicy?.['body'] || {})?.forEach(field => {
+    let gridsterPolicy: any = this.commonService.getGridsterPolicy();
+    let affectedObj: any;
+    if (gridsterPolicy) {
+      Object.keys(gridsterPolicy?.['body'] || {})?.forEach((field) => {
         const fieldData = gridsterPolicy?.['body'][field];
-        if(fieldData?.key == 'listTable')
-        affectedObj = fieldData; // check if key is 'listTable'
+        if (fieldData?.key == 'listTable') affectedObj = fieldData; // check if key is 'listTable'
       });
-      console.log('checking affectedObj',affectedObj)
-      if(affectedObj.affectee){
-        for(let aff of affectedObj.affectee){
-          this.commonService.setApplyAffectee(aff)
+      console.log('checking affectedObj', affectedObj);
+      if (affectedObj.affectee) {
+        for (let aff of affectedObj.affectee) {
+          this.commonService.setApplyAffectee(aff);
         }
       }
     }
 
     //also merging old data from commonservice in case of coming back from another page
-    let oldItems = this.commonService.getGroupbySelected()
-    this.selectedTree = this.deepMergePath(this.selectedTree,oldItems.selectedTree)
-    
-    console.log('selectedTree asd',this.selectedTree,this.findGroupPath(this.dataSource,group))
+    let oldItems = this.commonService.getGroupbySelected();
+    this.selectedTree = this.deepMergePath(
+      this.selectedTree,
+      oldItems.selectedTree,
+    );
+
+    console.log(
+      'selectedTree asd',
+      this.selectedTree,
+      this.findGroupPath(this.dataSource, group),
+    );
 
     //updating the structure of selected items when group is closed
     this.selectedTree = this.updateJsonStructure(
       this.selectedTree,
-      this.findGroupPath(this.dataSource, group)
+      this.findGroupPath(this.dataSource, group),
     );
 
-    console.log('selectedTree updated',this.selectedTree,this.findGroupPath(this.dataSource,group))
+    console.log(
+      'selectedTree updated',
+      this.selectedTree,
+      this.findGroupPath(this.dataSource, group),
+    );
     this.commonService.setGroupbySelected(this.selectedTree);
 
     // Add a short delay to reset the closing state
@@ -847,23 +856,20 @@ export class TableGroupByComponent {
   }
 
   // to find group from data source recursively return the structural path (1:{2:{}})
-  findGroupPath(
-    data: any[],
-    group: any
-  ): any {
+  findGroupPath(data: any[], group: any): any {
     function search(current: any[], path: number[] = []): any {
       for (let i = 0; i < current.length; i++) {
         const dS = current[i];
-  
+
         // Match based on condition
         const isMatch =
           (dS.parentValue === group.parentValue && dS.value === group.value) ||
           (group.groupId === 0 && dS.value === group.value);
-  
+
         if (isMatch) {
           return buildNestedPath([...path, i]);
         }
-  
+
         if (dS.childs && Array.isArray(dS.childs.data)) {
           const result = search(dS.childs.data, [...path, i]);
           if (result) return result;
@@ -871,16 +877,14 @@ export class TableGroupByComponent {
       }
       return null;
     }
-  
+
     function buildNestedPath(indices: number[]): any {
       return indices.reverse().reduce((acc, index) => ({ [index]: acc }), {});
     }
     return search(data);
   }
-    
-    
 
-    openPanel($event: Event, $group: any, index: number) {
+  openPanel($event: Event, $group: any, index: number) {
     if (this.isPanelClosing) {
       // Prevent the click event from firing if the panel is closing
       this.isPanelClosing = false;
@@ -922,18 +926,19 @@ export class TableGroupByComponent {
       //updating the structure of selected items when new group is opened
       this.selectedTree = this.deepMergePath(
         this.selectedTree,
-        this.findGroupPath(this.dataSource, $group)
+        this.findGroupPath(this.dataSource, $group),
       );
     }
 
     //also merging old data from commonservice in case of coming back from another page
-    let oldItems = this.commonService.getGroupbySelected()
-    this.selectedTree = this.deepMergePath(this.selectedTree,oldItems.selectedTree)
+    let oldItems = this.commonService.getGroupbySelected();
+    this.selectedTree = this.deepMergePath(
+      this.selectedTree,
+      oldItems.selectedTree,
+    );
 
-    this.commonService.setGroupbySelected(this.selectedTree,$group);
-    console.log(this.selectedTree,'selectedTree')
-
-
+    this.commonService.setGroupbySelected(this.selectedTree, $group);
+    console.log(this.selectedTree, 'selectedTree');
   }
 
   setAutoScroll($group: IGroupBy) {
@@ -941,7 +946,7 @@ export class TableGroupByComponent {
       // const panel = this.expansionPanels.toArray()[index].nativeElement;
       const panel = document.getElementById($group.g_id);
       this.scrollToPanel(panel as HTMLElement);
-      console.log('panel',panel,$group)
+      console.log('panel', panel, $group);
       if (panel) {
         panel.focus();
       }
@@ -1212,62 +1217,78 @@ export class TableGroupByComponent {
   }
 
   //to remove deleted node from the selected items tree
-  updateJsonStructure(inputOne:any, inputTwo:any, keepEmptyParents = true) {
+  updateJsonStructure(inputOne: any, inputTwo: any, keepEmptyParents = true) {
     const result = JSON.parse(JSON.stringify(inputOne));
-    function removeMatchingPaths(obj:any, paths:any) {
-        for (const key in paths) {
-            if (obj.hasOwnProperty(key)) {
-                if (typeof paths[key] === 'object' && Object.keys(paths[key]).length > 0) {
-                    removeMatchingPaths(obj[key], paths[key]);
-                    
-                    // Only delete if not keeping empty parents
-                    if (!keepEmptyParents && Object.keys(obj[key]).length === 0) {
-                        delete obj[key];
-                    }
-                } else {
-                    delete obj[key];
-                }
+    function removeMatchingPaths(obj: any, paths: any) {
+      for (const key in paths) {
+        if (obj.hasOwnProperty(key)) {
+          if (
+            typeof paths[key] === 'object' &&
+            Object.keys(paths[key]).length > 0
+          ) {
+            removeMatchingPaths(obj[key], paths[key]);
+
+            // Only delete if not keeping empty parents
+            if (!keepEmptyParents && Object.keys(obj[key]).length === 0) {
+              delete obj[key];
             }
+          } else {
+            delete obj[key];
+          }
         }
-        return obj;
+      }
+      return obj;
     }
     return removeMatchingPaths(result, inputTwo);
-}
-
+  }
 
   //to load the data using data source and selected structure
   getSelectedGroups(data: any[], selected: any) {
-    this.isGroupbyLoading =true
+    this.isGroupbyLoading = true;
 
     for (const index in selected) {
       const i = +index;
       const selectedGroup = data[i];
       if (!selectedGroup) continue;
 
-      this.groupbyLoadCounter++
-  
-      console.log('Table groupby inside openPanel', structuredClone(selectedGroup), selected);
-  
+      this.groupbyLoadCounter++;
+
+      console.log(
+        'Table groupby inside openPanel',
+        structuredClone(selectedGroup),
+        selected,
+      );
+
       this.projection = this.commonService.getFieldProjection();
       this.fieldviews_id = this.commonService.getFieldViewsId();
-  
+
       const query: any = [];
       selectedGroup.loading = true;
       selectedGroup.opened = true;
       selectedGroup.init = true;
       this.activatePage = 1;
-  
-      const { limit: limitC, sort: sortC } = this.commonService.getLimitAndSort();
+
+      const { limit: limitC, sort: sortC } =
+        this.commonService.getLimitAndSort();
       selectedGroup['paginator'] = {
         itemPerPage: limitC,
         pageNumber: 1,
         type: 'group',
       };
-      
-      console.log('childs present before',structuredClone(selectedGroup),selectedGroup['childs'],);
 
-      //call api and make update data 
-      this.subscription = this.getViewData(query, this.projection, this.fieldviews_id, selectedGroup).subscribe(()=>{
+      console.log(
+        'childs present before',
+        structuredClone(selectedGroup),
+        selectedGroup['childs'],
+      );
+
+      //call api and make update data
+      this.subscription = this.getViewData(
+        query,
+        this.projection,
+        this.fieldviews_id,
+        selectedGroup,
+      ).subscribe(() => {
         //if child presentcall api and make update data
         if (
           selectedGroup.childs &&
@@ -1277,20 +1298,21 @@ export class TableGroupByComponent {
         ) {
           this.getSelectedGroups(selectedGroup.childs.data, selected[index]);
         }
-         // Decrement counter after API completes
-      this.groupbyLoadCounter--;
+        // Decrement counter after API completes
+        this.groupbyLoadCounter--;
 
-      // When last API is done, stop the loader
-      if (this.groupbyLoadCounter === 0) {
-        this.isGroupbyLoading = false;
-        let lastGroup = this.commonService.getGroupbySelected().lastGroup
+        // When last API is done, stop the loader
+        if (this.groupbyLoadCounter === 0) {
+          this.isGroupbyLoading = false;
+          let lastGroup = this.commonService.getGroupbySelected().lastGroup;
 
-        setTimeout(() => {
-          this.setAutoScroll(this.matchGroupInDataSource(this.dataSource,lastGroup))
-        }, 200);
-
-      }
-      });      
+          setTimeout(() => {
+            this.setAutoScroll(
+              this.matchGroupInDataSource(this.dataSource, lastGroup),
+            );
+          }, 200);
+        }
+      });
     }
   }
 
@@ -1300,5 +1322,4 @@ export class TableGroupByComponent {
       this.subscription.unsubscribe();
     }
   }
-
 }

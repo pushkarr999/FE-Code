@@ -52,8 +52,8 @@ export class CommonService {
   developerAccess!: boolean;
   magicModeAccess!: boolean;
   workflowAccess!: boolean;
-
-  groupBySelectedTree!:any
+  roleLevel!: number;
+  groupBySelectedTree!: any;
 
   dbConfigDetails!: any;
   dbConfig!: any;
@@ -79,6 +79,7 @@ export class CommonService {
   };
   modalFields: { [key: string]: string } = {};
   modalFieldsData: FieldInterface[] = [];
+  typesModalFields: [] = [];
 
   labelButtonValueType: any;
 
@@ -243,6 +244,12 @@ export class CommonService {
   }
   getNavbarFieldsData() {
     return this.modalFieldsData;
+  }
+  setTypesNavbarFields(fieldKeys: any) {
+    this.typesModalFields = fieldKeys;
+  }
+  getTypesNavbarFields() {
+    return this.typesModalFields;
   }
 
   setMagicModalData(collection: any) {
@@ -413,6 +420,18 @@ export class CommonService {
 
   getGlobalFormValue() {
     return this.globalFormValue;
+  }
+
+  mergeNewValueIntoGlobalForm(elementKey: string, newValue: any) {
+    let oldFormKeys = Object.keys(this.globalFormValue?.oldValue);
+    for (let formKey of oldFormKeys) {
+      if (this.globalFormValue?.oldValue[formKey].hasOwnProperty(elementKey)) {
+        if (this.globalFormValue?.oldValue[formKey]) {
+          this.globalFormValue.oldValue[formKey][elementKey] =
+            structuredClone(newValue);
+        }
+      }
+    }
   }
 
   setGlobalFormOldValue(formKey: string, value: any) {
@@ -826,6 +845,7 @@ export class CommonService {
     rememberMe = rememberMeInLocalStorage;
     return rememberMe === 'true';
   }
+
   setToken(
     accessToken: string,
     refreshToken: string | null,
@@ -954,6 +974,36 @@ export class CommonService {
     return workflowAccess; // Returns a boolean value
   }
 
+  setRoleLevel(rolelevel: number) {
+    let rememberMe = this.getRememberMe();
+    if (rolelevel != undefined || rolelevel != null) {
+      this.roleLevel = rolelevel;
+    }
+    if (rememberMe) {
+      localStorage.setItem('roleLevel', JSON.stringify(rolelevel));
+    } else {
+      sessionStorage.setItem('roleLevel', JSON.stringify(rolelevel));
+    }
+  }
+
+  getRoleLevel() {
+    const rememberMeData = this.getRememberMe();
+    const rememberMe = rememberMeData;
+    let rolelevel;
+
+    if (rememberMe) {
+      // Retrieve from localStorage and parse the value
+      const storedValue = localStorage.getItem('roleLevel');
+      rolelevel = storedValue !== null ? JSON.parse(storedValue) : 10; // default to 10 if null
+    } else {
+      // Retrieve from sessionStorage and parse the value
+      const storedValue = sessionStorage.getItem('roleLevel');
+      rolelevel = storedValue !== null ? JSON.parse(storedValue) : 10; // default to 10 if null
+    }
+
+    return rolelevel; // Returns a boolean value
+  }
+
   checkUserSession() {
     let sessionValid = true;
     let rememberMeInSessionStorage = sessionStorage.getItem('rememberMe');
@@ -970,7 +1020,8 @@ export class CommonService {
       orgIdInLocalStorage &&
       orgIdInLocalStorage != orgIdInSessionStorage
     ) {
-      sessionValid = false;
+      //check why did we do this
+      // sessionValid = false;
     }
     return sessionValid;
   }
@@ -1540,15 +1591,14 @@ export class CommonService {
   }
 
   //to remember the sturcture of clicked open groupBy items and store last selected group
-  setGroupbySelected(groupBySelected: any,lastSelectedGroup :any = null ){
-    this.groupBySelectedTree ={
-      selectedTree:groupBySelected,
-      lastGroup:lastSelectedGroup
-    } 
+  setGroupbySelected(groupBySelected: any, lastSelectedGroup: any = null) {
+    this.groupBySelectedTree = {
+      selectedTree: groupBySelected,
+      lastGroup: lastSelectedGroup,
+    };
   }
 
   getGroupbySelected() {
-    return this.groupBySelectedTree
+    return this.groupBySelectedTree;
   }
-
 }

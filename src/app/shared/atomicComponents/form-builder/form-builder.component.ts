@@ -104,6 +104,7 @@ export class FormBuilderComponent implements OnInit, OnChanges {
   @Input() dontHandleSelect: boolean = false;
   @ViewChild(MatMenuTrigger) menuTrigger!: MatMenuTrigger;
   @Input() inMagicModal: boolean = false;
+  noAccess: boolean = false;
   oldValue: any;
   gridInitialized: boolean = false;
   isLoading: boolean = false;
@@ -317,8 +318,8 @@ export class FormBuilderComponent implements OnInit, OnChanges {
                 value.controls[key].setValue(parseInfluxData(dataOnkey));
               } else {
                 //directly setting fValue because we have set and calculated units there
-                policy.fValue = dataOnkey.value
-                addUnits(policy)
+                policy.fValue = { value: dataOnkey.value };
+                addUnits(policy);
                 value.controls[key].setValue(policy.fValue);
               }
             } else if (
@@ -343,7 +344,6 @@ export class FormBuilderComponent implements OnInit, OnChanges {
                 value.controls[key].setValue(policy.fValue);
               }
             }
-
 
             isValueUpdated = true;
           }
@@ -403,6 +403,20 @@ export class FormBuilderComponent implements OnInit, OnChanges {
       (params) => {
         if (params['collection'] != undefined) {
           this.collection = params['collection'];
+          const navbarFieldsData = this.commonService?.getNavbarFieldsData();
+          // 🔄 Find related modals for each source
+          const roleId = this.commonService?.getUserCredentials().roleId;
+          const relatedModal = navbarFieldsData?.find(
+            (field: any) => field.key === this.collection,
+          );
+          console.log('$noACCESS ', roleId, relatedModal?.access);
+          if (
+            relatedModal &&
+            relatedModal.accessControl &&
+            !relatedModal?.access['updt']?.includes(roleId)
+          ) {
+            this.noAccess = true;
+          }
         }
       },
     );
@@ -1460,8 +1474,10 @@ export class FormBuilderComponent implements OnInit, OnChanges {
     this.formValueChanges();
   }
 
+  private isUpdating = false;
   formValueChanges() {
     this.fieldsFormArray.valueChanges.subscribe((value) => {
+      if (this.isUpdating) return; // Prevent recursion
       if (this.element.key !== undefined) {
         // console.log('FORM RAW VALUIE ', structuredClone(value),this.oldValue);
 
@@ -1527,8 +1543,11 @@ export class FormBuilderComponent implements OnInit, OnChanges {
               }
             }
           }
-          // this.addControls()
         });
+
+        this.isUpdating = true;
+        this.updateFormControls();
+        this.isUpdating = false;
       }
     });
   }
@@ -2666,6 +2685,28 @@ export class FormBuilderComponent implements OnInit, OnChanges {
     return returnGroup;
   }
 
+  updateFormControls() {
+    Object.keys(this.gridsterPolicy).forEach((gridKey: string) => {
+      const item: any = this.gridsterPolicy[gridKey];
+
+      // Use `at(index)` instead of `find()` for FormArray
+      const index = Object.keys(this.gridsterPolicy).indexOf(gridKey);
+      const formGroup = this.fieldsFormArray.at(index) as FormGroup;
+
+      if (!formGroup) {
+        console.warn(`FormGroup not found for ${gridKey}`);
+        return; // Skip if formGroup is undefined
+      }
+
+      const control = formGroup.controls[item.key];
+      if (item.edit.isEditable) {
+        control.enable(); // Enable when editable
+      } else {
+        control.disable(); // Disable when not editable
+      }
+    });
+  }
+
   //> different validators
 
   shortText(control: AbstractControl): ValidationErrors | null {
@@ -2781,8 +2822,9 @@ export class FormBuilderComponent implements OnInit, OnChanges {
   // function called when form is submitted
   onSubmit(item: FieldInterface) {
     if (
-      this.isHardwareFormDisable &&
-      this.element.readSource === FORM_READ_SOURCE['HARDWARE']
+      (this.isHardwareFormDisable &&
+        this.element.readSource === FORM_READ_SOURCE['HARDWARE']) ||
+      this.noAccess
     )
       return;
     if (

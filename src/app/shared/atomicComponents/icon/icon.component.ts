@@ -1,4 +1,10 @@
-import { Component, Input, SimpleChanges, ViewChild } from '@angular/core';
+import {
+  Component,
+  HostListener,
+  Input,
+  SimpleChanges,
+  ViewChild,
+} from '@angular/core';
 import { MatMenu, MatMenuTrigger } from '@angular/material/menu';
 import { Router } from '@angular/router';
 import { CompactType, DisplayGrid, GridType } from 'angular-gridster2';
@@ -39,10 +45,14 @@ export class IconComponent {
       this.magicModeEnabled = false;
     }
 
-    if (this.element && this.element.hasOwnProperty('childs')) {
-      for (let childs in this.element['childs']) {
-        if (this.element['childs'][childs] !== undefined) {
-          let childElement = this.element['childs'][childs];
+    if (
+      this.element &&
+      this.element['1240'] &&
+      this.element['1240'].hasOwnProperty('childs')
+    ) {
+      for (let childs in this.element['1240']['childs']) {
+        if (this.element['1240']['childs'][childs] !== undefined) {
+          let childElement = this.element['1240']['childs'][childs];
           if (
             childElement['1240']?.layout !== undefined &&
             childElement['1240'].isVisible == true
@@ -59,8 +69,8 @@ export class IconComponent {
 
   get areAnyChildrenVisible(): boolean {
     return (
-      this.element.childs &&
-      (Object.values(this.element.childs).some(
+      this.element['1240'].childs &&
+      (Object.values(this.element['1240'].childs).some(
         (child: any) => child['1240'].isVisible == true,
       ) as any)
     );
@@ -70,7 +80,13 @@ export class IconComponent {
     console.log('Calling closeMenu');
     this.isMenuOpen = !this.isMenuOpen;
   }
-  closeMenuTrigger(trigger: any) {}
+
+  closeMenuTrigger() {
+    console.log('closing trigger now');
+    if (this.trigger) {
+      // this.trigger.closeMenu();
+    }
+  }
 
   callCta(element: FieldInterface) {
     if (

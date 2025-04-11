@@ -78,25 +78,30 @@ export class TimeDropdownComponent
   unitOfTime: string | null = null;
   fValueCalculated!: string;
   closeButtonPolicy: { [key: string]: any } = {
+    edit: { isEditable: true },
     name: 'Set',
     key: 'set',
-    theme: {
-      stroke: 'transparent !important',
-      color: '#326EE9',
-      '--button-hover-color': '#F8F9FA',
-      '--button-click-color': '#E9ECEF',
-      '--button-disabled-color': '#000000',
-      'font-family': 'poppins',
-      'font-weight': '400',
-    },
-    edit: { isEditable: true },
-    valRepresentation: 2,
     '1240': {
-      cta: {
-        click: {
-          type: 0,
-          detail: {
-            url: 'changeTimeRange',
+      name: 'Set',
+      key: 'set',
+      theme: {
+        stroke: 'transparent !important',
+        color: '#326EE9',
+        '--button-hover-color': '#F8F9FA',
+        '--button-click-color': '#E9ECEF',
+        '--button-disabled-color': '#000000',
+        'font-family': 'poppins',
+        'font-weight': '400',
+      },
+      edit: { isEditable: true },
+      valRepresentation: 2,
+      '1240': {
+        cta: {
+          click: {
+            type: 0,
+            detail: {
+              url: 'changeTimeRange',
+            },
           },
         },
       },

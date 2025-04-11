@@ -1,11 +1,13 @@
 <div
   *ngIf="
     element !== undefined &&
-    (element.fValue !== undefined || element.fIcon !== undefined)
+    element['1240'] != undefined &&
+    (element['1240'].fValue !== undefined ||
+      element['1240'].fIcon !== undefined)
   "
 >
   <div
-    *ngIf="element.childs"
+    *ngIf="element['1240'].childs"
     [ngClass]="{
       'margin-left-12px':
         isWidgetRenderer &&
@@ -25,63 +27,70 @@
   >
     <mat-icon
       *ngIf="
-        element.childs &&
+        element['1240'].childs &&
         !magicModeEnabled &&
         element.edit &&
         element.edit.isEditable &&
         areAnyChildrenVisible
       "
-      [svgIcon]="element.fIcon || element.fValue"
-      [customStyle]="element"
+      [svgIcon]="element['1240'].fIcon || element['1240'].fValue"
+      [customStyle]="element['1240']"
       [matMenuTriggerFor]="menuIcon"
       #menuIconTrigger="matMenuTrigger"
-      (click)="callCta(element)"
+      (click)="callCta(element['1240'])"
       [ngClass]="[
         !magicModeEnabled ? 'hoverStates' : '',
-        element.childs !== undefined && !magicModeEnabled ? 'cursorClass' : '',
+        element['1240'].childs !== undefined && !magicModeEnabled
+          ? 'cursorClass'
+          : '',
         element.edit && !element.edit?.isEditable ? 'disabled' : '',
       ]"
     ></mat-icon>
 
     <mat-icon
       *ngIf="
-        element.childs &&
+        element['1240'].childs &&
         !magicModeEnabled &&
         element.edit &&
         !element.edit.isEditable
       "
-      [svgIcon]="element.fIcon || element.fValue"
-      [customStyle]="element"
-      (click)="callCta(element)"
+      [svgIcon]="element['1240'].fIcon || element['1240'].fValue"
+      [customStyle]="element['1240']"
+      (click)="callCta(element['1240'])"
       [ngClass]="[
         !magicModeEnabled ? 'hoverStates' : '',
-        element.childs !== undefined && !magicModeEnabled ? 'cursorClass' : '',
+        element['1240'].childs !== undefined && !magicModeEnabled
+          ? 'cursorClass'
+          : '',
         element.edit && !element.edit?.isEditable ? 'disabled' : '',
       ]"
     ></mat-icon>
 
     <mat-icon
-      *ngIf="element.childs && magicModeEnabled"
-      [svgIcon]="element.fIcon || element.fValue"
-      [customStyle]="element"
+      *ngIf="element['1240'].childs && magicModeEnabled"
+      [svgIcon]="element['1240'].fIcon || element['1240'].fValue"
+      [customStyle]="element['1240']"
       [ngClass]="
-        element.childs !== undefined && !magicModeEnabled ? 'cursorClass' : ''
+        element['1240'].childs !== undefined && !magicModeEnabled
+          ? 'cursorClass'
+          : ''
       "
     ></mat-icon>
   </div>
   <mat-icon
-    *ngIf="!element.childs"
-    [svgIcon]="element.fIcon || element.fValue"
-    [customStyle]="element"
-    (click)="callCta(element)"
+    *ngIf="!element['1240'].childs"
+    [svgIcon]="element['1240'].fIcon || element['1240'].fValue"
+    [customStyle]="element['1240']"
+    (click)="callCta(element['1240'])"
     [ngClass]="[
-      element.childs !== undefined ? 'cursorClass' : '',
+      element['1240'].childs !== undefined ? 'cursorClass' : '',
       selected ? 'strokeColor' : '',
       element.edit && !element.edit?.isEditable ? 'disabled' : '',
     ]"
     class="hoverStates"
   ></mat-icon>
 </div>
+
 <mat-menu
   #menuIcon="matMenu"
   style="height: 200px"
@@ -97,11 +106,17 @@
     [autoHeight]="false"
     [inDashboard]="true"
     [canvasId]="canvasId"
-    *ngIf="element !== undefined && element.childs != undefined && isMenuOpen"
+    *ngIf="
+      element !== undefined &&
+      element['1240'] != undefined &&
+      element['1240'].childs != undefined &&
+      isMenuOpen
+    "
     [ngClass]="[
       gridKey == 'navBarFooter' ? 'heightClassFooter' : 'heightClass',
     ]"
-    [gridsterPolicy]="element.childs"
+    [gridsterPolicy]="element['1240'].childs"
     [ngStyle]="{ height: menuRowHeight * 16 + 'px' }"
+    [matMenuElement]="trigger"
   ></app-ui-builder>
 </mat-menu>
