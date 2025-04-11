@@ -1,0 +1,341 @@
+<!-- element.visibility != VISIBILITY_ENUM["VALUE"] -->
+<div class="dropdownContainer" [customStyle]="element" *ngIf="!isIcon">
+  <div
+    class="labelAndIcon"
+    [ngStyle]="{ cursor: magicModeEnabled ? 'pointer' : '' }"
+    *ngIf="
+      element &&
+      ((element[1240] &&
+        element[1240].visibility !== undefined &&
+        element[1240].visibility !== VISIBILITY_ENUM['VALUE']) ||
+        (element.visibility !== undefined &&
+          element.visibility !== VISIBILITY_ENUM['VALUE']))
+    "
+  >
+    <label
+      [ngStyle]="{ cursor: magicModeEnabled ? 'pointer' : '' }"
+      class="dropdownLabel"
+      *ngIf="
+        element &&
+        ((element[1240] &&
+          element[1240].visibility !== undefined &&
+          element[1240].visibility !== VISIBILITY_ENUM['VALUE']) ||
+          (element.visibility !== undefined &&
+            element.visibility !== VISIBILITY_ENUM['VALUE']))
+      "
+      #labelContent
+      [customToolTip]="tooltipText != undefined ? tooltipText : ''"
+      [ngClass]="{
+        'disabled-label':
+          (element.edit && !element.edit.isEditable) ||
+          (magicModeEnabled && !inMagicModal),
+      }"
+      >{{ element.name }}</label
+    >
+    <span
+      [ngStyle]="{ cursor: magicModeEnabled ? 'pointer' : 'default' }"
+      class="colon"
+      *ngIf="
+        element.name &&
+        element.name.length > 0 &&
+        element &&
+        ((element[1240] &&
+          element[1240].visibility !== undefined &&
+          element[1240].visibility ==
+            VISIBILITY_ENUM['LABEL_WITH_COLON_AND_VALUE']) ||
+          (element.visibility !== undefined &&
+            element.visibility ==
+              VISIBILITY_ENUM['LABEL_WITH_COLON_AND_VALUE']))
+      "
+    >
+      :
+    </span>
+    <mat-icon
+      *ngIf="
+        element &&
+        ((element[1240] &&
+          element[1240].visibility != undefined &&
+          element[1240].visibility ==
+            VISIBILITY_ENUM['LABEL_WITH_COLON_AND_VALUE']) ||
+          (element[1240] &&
+            element[1240].visibility != undefined &&
+            element[1240].visibility == VISIBILITY_ENUM['LABEL']) ||
+          (element.visibility !== undefined &&
+            element.visibility ==
+              VISIBILITY_ENUM['LABEL_WITH_COLON_AND_VALUE']) ||
+          (element.visibility !== undefined &&
+            element.visibility == VISIBILITY_ENUM['LABEL'])) &&
+        element.help &&
+        element.name &&
+        element.name.length > 0
+      "
+      [svgIcon]="'tooltip'"
+      style="height: 18px; width: 12px; align-items: center; display: flex"
+      [customToolTip]="element.help"
+    ></mat-icon>
+  </div>
+  <!-- [customStyle]="element['1240']" -->
+
+  <div class="reorderableAndDropdown">
+    <mat-form-field
+      *ngIf="
+        element &&
+        ((element[1240] &&
+          element[1240].visibility !== undefined &&
+          element[1240].visibility != VISIBILITY_ENUM['LABEL']) ||
+          (element.visibility !== undefined &&
+            element.visibility != VISIBILITY_ENUM['LABEL']))
+      "
+      appearance="outline"
+      class="dropDownInputField"
+      [ngStyle]="{
+        cursor:
+          (element.edit && !element.edit?.isEditable) ||
+          (magicModeEnabled && !inMagicModal)
+            ? 'not-allowed'
+            : 'pointer',
+      }"
+      [ngClass]="{
+        disabled:
+          (element.edit && !element.edit?.isEditable) ||
+          magicModeEnabled ||
+          !inMagicModal,
+        maxWidth:
+          element &&
+          ((element[1240] &&
+            element[1240].visibility !== undefined &&
+            element[1240].visibility != VISIBILITY_ENUM['VALUE']) ||
+            (element.visibility !== undefined &&
+              element.visibility != VISIBILITY_ENUM['VALUE'])),
+      }"
+    >
+      <!-- <div *ngFor="let data of element.valueOptions"> -->
+
+      <!-- value:{{data[keyToMap]}}</div> -->
+      <div class="dropdown">
+        <mat-select
+          class="userConsoleDropdown"
+          panelClass="userConsoleDropdown"
+          #select="matSelect"
+          #dropdown
+          ngDefaultControl
+          [disabled]="
+            (element.edit && !element.edit?.isEditable) ||
+            (magicModeEnabled && !inMagicModal) ||
+            isEditable() ||
+            !hasAccess()
+          "
+          [(ngModel)]="dropdownValue"
+          (opened)="callAPI(element, true)"
+          (click)="startLoader()"
+          (closed)="onClose()"
+          (selectionChange)="selectionChange($event, element)"
+          [placeholder]="
+            element.placeHolder != undefined ? element.placeHolder + '' : ''
+          "
+          [multiple]="
+            element.fType == 6 ||
+            element.fType == 8 ||
+            (element &&
+              element['1240'] &&
+              element['1240'].valRepresentation == 39)
+          "
+          disableRipple
+        >
+          <mat-select-trigger
+            *ngIf="!isDropdownValueArray && idNameMap[dropdownValue] == null"
+          >
+            --
+          </mat-select-trigger>
+
+          <mat-option
+            *ngIf="!isLoading"
+            value="null"
+            class="matOptions {{
+              !isLoading && element.valueOptions?.length != 0
+                ? 'display-none'
+                : 'display-flex'
+            }}"
+            disabled
+          >
+            <mat-icon
+              *ngIf="isLoading"
+              class="iconStyle buttonLoader"
+              [svgIcon]="'buttonLoader'"
+            ></mat-icon>
+            <span
+              *ngIf="element?.valueOptions?.length == 0 && !isLoading"
+              class="no-data"
+              >No Data</span
+            >
+          </mat-option>
+
+          <div
+            *ngIf="
+              element.valueOptions &&
+              element &&
+              element['1240'] &&
+              element['1240'].valRepresentation != 42
+            "
+            [ngClass]="!isDropdownLoaded ? 'hideOption' : ''"
+          >
+            <!-- Show the selected options first -->
+
+            <ng-container
+              *ngIf="
+                (isDropdownValueArray &&
+                  dropdownValue &&
+                  dropdownValue.length > 0) ||
+                (!isDropdownValueArray && dropdownValue)
+              "
+            >
+              <!-- Handle single selection ftype -->
+              <mat-option [value]="dropdownValue" *ngIf="!isDropdownValueArray">
+                {{ idNameMap[dropdownValue] || "--" }}
+              </mat-option>
+
+              <!-- Handle multiple selection ftype -->
+              <div
+                *ngFor="
+                  let selectedKey of isDropdownValueArray ? dropdownValue : [];
+                  let j = index
+                "
+              >
+                <mat-option *ngIf="j < 6" [value]="selectedKey">
+                  {{ idNameMap[selectedKey] || "--" }}
+                </mat-option>
+              </div>
+            </ng-container>
+
+            <div *ngFor="let data of unselectedOptions; let i = index">
+              <!-- {{data[keyToMap]}} -->
+              <mat-option
+                [value]="
+                  element.valueType != 0 ? data[keyToMap] + '' : data[keyToMap]
+                "
+                *ngIf="
+                  (data.label != '' || data.name != '') &&
+                  i <
+                    6 -
+                      (isDropdownValueArray
+                        ? dropdownValue?.length
+                        : dropdownValue != null
+                          ? 1
+                          : 0)
+                "
+              >
+                {{ data.label || data.name || "--" }}
+              </mat-option>
+            </div>
+          </div>
+
+          <!-- for dropdown with icon -->
+          <!-- [ngStyle]="{'min-height': data.hidden? '0px !important': ''}" -->
+
+          <mat-option class="overlayContainer" *ngIf="!isDropdownLoaded">
+            <mat-icon
+              class="buttonLoader"
+              [svgIcon]="'buttonLoader'"
+            ></mat-icon>
+          </mat-option>
+
+          <!-- see more -->
+          <div
+            class="seeMore"
+            *ngIf="showSeeMore"
+            (click)="openSeeMoreModal(select)"
+          >
+            See More...
+          </div>
+        </mat-select>
+        <mat-icon
+          class="dropdownIcon"
+          [ngClass]="{
+            dropDownOpen: !dropdown.panelOpen,
+            dropDownClose: dropdown.panelOpen,
+          }"
+          [svgIcon]="'down'"
+        ></mat-icon>
+      </div>
+    </mat-form-field>
+
+    <div class="reOrderableContainer" #scrollMe>
+      <div
+        cdkDropList
+        class="ucPopupBody"
+        (cdkDropListDropped)="drop($event)"
+        #dropList="cdkDropList"
+        [cdkDropListData]="element.fValue"
+        [cdkDropListAutoScrollDisabled]="false"
+        [cdkDropListAutoScrollStep]="5"
+      >
+        <div
+          class="columns"
+          *ngFor="
+            let selectedKey of isDropdownValueArray ? dropdownValue : [];
+            let i = index
+          "
+        >
+          <div
+            class="popupLabels"
+            *ngIf="element.fValue"
+            cdkDragLockAxis="y"
+            cdkDrag
+            [ngClass]="{
+              'highlight-row': hoveredRow === selectedKey,
+            }"
+            (mouseenter)="hoveredRow = selectedKey"
+            (mouseleave)="hoveredRow = null"
+          >
+            <!-- preview -->
+            <div *cdkDragPreview [ngClass]="'drag-preview-normal'">
+              <span [ngClass]="'dragPreviewLabelNormal'">
+                {{ idNameMap[selectedKey] || "--" }}
+              </span>
+            </div>
+
+            <!-- placeHolder -->
+            <div
+              [ngClass]="'example-custom-placeholder-uc'"
+              *cdkDragPlaceholder
+            ></div>
+
+            <!-- drag icons -->
+
+            <mat-icon
+              class="dragItem"
+              svgIcon="reorder"
+              cdkDragHandle
+            ></mat-icon>
+
+            <!-- label -->
+            <div class="ucLabelTexts">
+              {{ idNameMap[selectedKey] || "--" }}
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- <div *ngIf="isIcon" class="iconDropdown" [customStyle]="element">
+    <div class="valueText">
+      {{ giveValueOptionsLabel(element.fValue) }}
+    </div>
+    <mat-icon
+      class="icon"
+      [svgIcon]="element['1240'].fIcon"
+      [matMenuTriggerFor]="menu"
+    >
+    </mat-icon>
+    <mat-menu #menu="matMenu" [xPosition]="'before'">
+      <button
+        mat-menu-item
+        (click)="setValue(item.key)"
+        *ngFor="let item of element.valueOptions"
+      >
+        {{ item.label }}
+      </button>
+    </mat-menu>
+  </div> -->
+  </div>
+</div>

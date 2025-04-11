@@ -385,6 +385,21 @@
               "
             ></app-theme-dropdown>
 
+            <app-re-orderable-dropdown
+              [formControlName]="item.key"
+              [element]="item"
+              [inMagicModal]="inMagicModal"
+              [magicModeEnabled]="magicModeEnabled"
+              *ngIf="
+                item.key &&
+                item['1240'].valRepresentation &&
+                ((magicModeEnabled && !item['1240'].isVisible) ||
+                  item['1240'].isVisible) &&
+                VAL_REPRESENTATION[item['1240'].valRepresentation] ==
+                  'REORDERABLE_DROPDOWN'
+              "
+            ></app-re-orderable-dropdown>
+
             <app-dropdown
               [formControlName]="item.key"
               [element]="item"

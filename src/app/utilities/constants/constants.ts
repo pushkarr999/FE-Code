@@ -113,6 +113,7 @@ export const VAL_REPRESENTATION: EnumInterface = {
   58: 'READABLE_DATE_TIME',
   59: 'READABLE_DATE_TIME_DROPDOWN',
   60: 'OBJECT_TO_TEXT',
+  61: 'REORDERABLE_DROPDOWN',
 };
 export const VALREP_FOR_TYPE: any = {
   0: 19,
@@ -1856,6 +1857,7 @@ export const rowsBasedOnValRepresentation: any = {
   49: { useValOptions: false, rows: 2 },
   50: { useValOptions: false, rows: 20, useChilds: false, ignoreElement: true },
   60: { useValOptions: false, rows: 1 },
+  61: { useValOptions: false, rows: 5 },
 };
 
 export const FAILURE = -1;
