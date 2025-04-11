@@ -2,9 +2,21 @@
   class="formBuilder border-radius-6px"
   [id]="element.key + 'form'"
   [customStyle]="element"
-  [ngStyle]="{ 'align-content': !(element !== undefined && (formType?.length !== 0 || formType == undefined)) ? 'center' : null }"
+  [ngStyle]="{
+    'align-content': !(
+      element !== undefined &&
+      (formType?.length !== 0 || formType == undefined)
+    )
+      ? 'center'
+      : null,
+  }"
+>
+  <div
+    *ngIf="
+      element !== undefined && (formType?.length !== 0 || formType == undefined)
+    "
+    class="formHeaderHC"
   >
-  <div *ngIf="element !== undefined && (formType?.length !== 0 || formType == undefined)" class="formHeaderHC" >
     <p
       class="formTitleNew"
       *ngIf="

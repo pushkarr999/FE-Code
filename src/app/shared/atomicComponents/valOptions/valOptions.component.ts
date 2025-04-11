@@ -708,9 +708,10 @@ export class ValOptionsComponent implements OnInit, AfterViewInit {
                   }),
                 );
 
-                if(!this.magicModeEnabled){
+                if (!this.magicModeEnabled) {
                   this.commonService.mergeNewValueIntoGlobalForm(
-                    this.elementData.apiData.fieldKey, newValOpts
+                    this.elementData.apiData.fieldKey,
+                    newValOpts,
                   );
                 }
 

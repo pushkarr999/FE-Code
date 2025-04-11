@@ -22,10 +22,11 @@
       <p *ngIf="element.name !== undefined" class="labelButton">Edit</p>
     </button>
   </div>
+
   <div class="tableDetailView border-radius-6px">
     <div class="noAccess" *ngIf="noAcesss">
       Sorry, You dont have access to
-   {{ this.relatedCollectionName }}
+      {{ this.relatedCollectionName }}
       collection
     </div>
     <div class="tableHeaderHC" *ngIf="!tableCardLoading && !noAcesss">

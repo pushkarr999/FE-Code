@@ -289,9 +289,6 @@ export class TextareaComponent implements ControlValueAccessor {
     });
   }
   ngOnInit() {
-
-    console.log("REINIT");
-    
     if (
       this.router.url.includes('magic=true') &&
       this.commonService.getMagicModeAccess() == true
@@ -532,8 +529,6 @@ export class TextareaComponent implements ControlValueAccessor {
 
           //   newCode = this.removeSpacesOutsideQuotes(newCode);
           // }
-          console.log("SET THIS CODE UPDATE",newCode);
-          
           if (newCode != undefined) {
             // this.element.fValue = JSON.stringify(structuredClone(newCode));
             this.element.fValue = newCode;
@@ -552,7 +547,7 @@ export class TextareaComponent implements ControlValueAccessor {
 
             // this.onChange("sasaS")
             this.valueChanged(this.element.fValue);
-            console.log("SET THIS CODE UPDATE",newCode,structuredClone(this.element.fValue));
+
             //  newCode = JSON.parse(newCode);
             // this.commonService.setDatainMagicNavbar(
             //   `${this.element.key}`,

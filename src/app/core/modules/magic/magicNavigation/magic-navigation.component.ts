@@ -570,25 +570,27 @@ export class MagicNavigationComponent implements OnInit, OnDestroy {
             label: navBar[key][1240].name as string,
             cta: navBar[key][1240].cta as string,
           };
-         
+
           const relatedModal = navbarFieldsData?.find(
             (field: any) => field.key === navBar[key].key,
           );
           console.log('$noACCESS ', roleId, relatedModal);
-          let typesModalKeys:any = this.commonService.getTypesNavbarFields()
-          let developerMode = this.commonService.getDeveloperMode()
-          if((developerMode == false && !typesModalKeys?.includes(relatedModal?.key)) || developerMode ==true)
+          let typesModalKeys: any = this.commonService.getTypesNavbarFields();
+          let developerMode = this.commonService.getDeveloperMode();
           if (
-            relatedModal &&
-            relatedModal.accessControl &&
-            relatedModal?.access['view']?.includes(roleId)
-          ) {
-            this.navigationType.valueOptions?.push(newType);
-          }
-          else if (relatedModal && !relatedModal.accessControl) {
-            this.navigationType.valueOptions?.push(newType);
-          }
-
+            (developerMode == false &&
+              !typesModalKeys?.includes(relatedModal?.key)) ||
+            developerMode == true
+          )
+            if (
+              relatedModal &&
+              relatedModal.accessControl &&
+              relatedModal?.access['view']?.includes(roleId)
+            ) {
+              this.navigationType.valueOptions?.push(newType);
+            } else if (relatedModal && !relatedModal.accessControl) {
+              this.navigationType.valueOptions?.push(newType);
+            }
 
           if (
             VAL_REPRESENTATION[navBar[key][1240].valRepresentation] ==

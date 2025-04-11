@@ -233,7 +233,6 @@ export class SeeMoreModalComponent {
 
     let dataa: any = [];
 
-
     //FOR SELECTION AND MULTIPLE SELECT
     if (this.data.fType == 4 || this.data.fType == 16) {
       let skipForSelection =
@@ -248,7 +247,7 @@ export class SeeMoreModalComponent {
           const item = {
             _id: key,
             name: value,
-            key:key,
+            key: key,
             check: this.data.fValue.map(String)?.includes(key.toString()),
           };
           if (item.check) {
@@ -285,7 +284,7 @@ export class SeeMoreModalComponent {
         Object.entries(this.data.fValueMap).forEach(([key, value]) => {
           const item = {
             _id: key,
-            key:key,
+            key: key,
             name: value,
             check: this.data.fValue == key,
           };
@@ -401,7 +400,8 @@ export class SeeMoreModalComponent {
           this.data.apiInput.fields.listTable.query += ` and ${this.data?.queryKey == 'key' ? 'key' : '_id'} nin ['${this.data.fValue?.key}'] `;
         } else if (
           typeof this.data.fValue == 'string' &&
-          this.data.fValue != null && this.data.fValue != ''
+          this.data.fValue != null &&
+          this.data.fValue != ''
         ) {
           let key = this.dataSource.push({
             [this.data?.queryKey == 'key' ? 'key' : '_id']: this.data.fValue,

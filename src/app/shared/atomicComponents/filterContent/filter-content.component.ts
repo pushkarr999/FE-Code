@@ -1205,6 +1205,9 @@ export class FilterContentComponent implements OnChanges {
         let saveCopy: any = [];
         let filterCopy: any = [];
         let groupByCopy: any = [];
+        //resetting groupBy selected items
+        this.commonService.setGroupbySelected({});
+
         this.filterChips = this.removeEmptyFilter(this.filterChips);
         this.filterChips.forEach((chip: any, i: number) => {
           if (i % 2 == 0) {
@@ -1347,6 +1350,8 @@ export class FilterContentComponent implements OnChanges {
           }
         });
       } else if (element.key == 'clearFilter') {
+        this.commonService.setGroupbySelected({});
+
         console.log('trying to clear filters', this.trigger);
         this.filterChips = [];
         this.groupByChips = [];

@@ -2572,6 +2572,24 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
           if (apiResponse.success) {
             this.commonService.setMagicModeLoaderListener(false);
 
+            //updating original values with user entered values
+            Object.keys(this.fieldsOldCopy).forEach((eachKey) => {
+              let origKey =
+                'original' + eachKey.charAt(0).toUpperCase() + eachKey.slice(1);
+              if (
+                (this.selectedElement as any)[origKey] !== undefined &&
+                Object.keys(fieldResult.data[0].data).includes(eachKey)
+              ) {
+                (fieldResult.data[0].data as any)[origKey] =
+                  this.fieldsOldCopy[eachKey];
+              }
+            });
+
+            console.log(
+              'final field data with original updated ',
+              fieldResult.data[0],
+            );
+
             //notify view that policy has changed
             this.commonService.setUpdateDataInPolicyListener({
               type: 'field',

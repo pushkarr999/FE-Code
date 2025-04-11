@@ -91,7 +91,7 @@ export class UiBuilderComponent {
   @Input() inMagicModal: boolean = false;
   //signifies if it is inside table card
   @Input() isInsideTableCard: boolean = false;
-  @Input() matMenuElement:any;
+  @Input() matMenuElement: any;
 
   @Input() bgColor!: string;
   VAL_REPRESENTATION: EnumInterface = VAL_REPRESENTATION;

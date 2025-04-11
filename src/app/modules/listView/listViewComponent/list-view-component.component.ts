@@ -277,6 +277,9 @@ export class ListViewComponent implements OnInit {
             this.isMagicModeEnabled = false;
           }
           if (this.sourceFieldView) {
+            //clear selected groupby items
+            this.commonService.setGroupbySelected({});
+
             this.commonService.setFilter({
               [this.sourceFieldView as string]: {
                 filterAndGroupBy: '',

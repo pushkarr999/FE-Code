@@ -10,7 +10,9 @@
   [customStyle]="element['1240']"
   [ngStyle]="{
     stroke:
-      element['1240']?.stroke && element['1240']?.stroke == true ? '#e3e6e8' : '',
+      element['1240']?.stroke && element['1240']?.stroke == true
+        ? '#e3e6e8'
+        : '',
   }"
   [disabled]="isEditable() ? isEditable() : element['1240']?.disabled"
   color="primary"

@@ -155,7 +155,7 @@ export class InviteModalComponent {
     visibility: 3,
     valueType: 3,
     fValue: '',
-    key:"rolesDropdownInInviteUser",
+    key: 'rolesDropdownInInviteUser',
     fIcon: 'removeUC',
     relation: {
       source: 'roles',

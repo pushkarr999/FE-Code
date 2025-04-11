@@ -327,13 +327,14 @@ export class MagicExpressionBuilderComponent implements OnInit {
             });
             this.dialogRef.close();
 
-            if(!this.isMagicMode){
+            if (!this.isMagicMode) {
               let key = this.elementData.element.key;
               this.commonService.mergeNewValueIntoGlobalForm(
-                key, this.expression
+                key,
+                this.expression,
               );
             }
-            
+
             this.snackBar.openFromComponent(
               ToasterComponent,
               showAPIStatus(

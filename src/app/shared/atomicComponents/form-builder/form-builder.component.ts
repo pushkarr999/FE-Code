@@ -318,7 +318,7 @@ export class FormBuilderComponent implements OnInit, OnChanges {
                 value.controls[key].setValue(parseInfluxData(dataOnkey));
               } else {
                 //directly setting fValue because we have set and calculated units there
-                policy.fValue ={value: dataOnkey.value};
+                policy.fValue = { value: dataOnkey.value };
                 addUnits(policy);
                 value.controls[key].setValue(policy.fValue);
               }
@@ -950,8 +950,6 @@ export class FormBuilderComponent implements OnInit, OnChanges {
   ngOnChanges(changes: SimpleChanges): void {
     // this.calculate(window.innerWidth);
     // // this.gridsterPolicy=ele
-    console.log("CHANGES IN FORM OBSERVED",changes);
-    
     if (changes['gridsterPolicy'] && this.gridsterPolicy) {
       setTimeout(() => {
         this.initializeGridStack();
@@ -1479,10 +1477,8 @@ export class FormBuilderComponent implements OnInit, OnChanges {
   private isUpdating = false;
   formValueChanges() {
     this.fieldsFormArray.valueChanges.subscribe((value) => {
-      
       if (this.isUpdating) return; // Prevent recursion
       if (this.element.key !== undefined) {
-        console.log("VALUE CHNGES TRIGGERED",value);
         // console.log('FORM RAW VALUIE ', structuredClone(value),this.oldValue);
 
         const newValue = mergeArrayOfObjects(structuredClone(value));
@@ -1530,21 +1526,13 @@ export class FormBuilderComponent implements OnInit, OnChanges {
         const policyKeys = Object.keys(this.gridsterPolicy);
         policyKeys.forEach((key) => {
           const affectee = this.gridsterPolicy[key];
-          // let changedKey = Object.keys(value[0])
           if (affectee.visible_edit_affectee) {
-
-            // let changedKey = Object.keys(value[0])
-            // if(changedKey[0] == this.gridsterPolicy[key].key)
-            // isAffectedApplied = true;
             applyAffectee(
               affectee.visible_edit_affectee as Array<string>,
               this.commonService,
             );
           }
           if (affectee.affectee) {
-            // let changedKey = Object.keys(value[0])
-            // if(changedKey[0] == this.gridsterPolicy[key].key)
-            // isAffectedApplied = true;
             for (let aff of affectee.affectee) {
               if (
                 !!aff &&
@@ -1555,12 +1543,10 @@ export class FormBuilderComponent implements OnInit, OnChanges {
               }
             }
           }
-          
-          
-        });   
+        });
 
         this.isUpdating = true;
-        this.updateFormControls()
+        this.updateFormControls();
         this.isUpdating = false;
       }
     });
@@ -2702,16 +2688,15 @@ export class FormBuilderComponent implements OnInit, OnChanges {
   updateFormControls() {
     Object.keys(this.gridsterPolicy).forEach((gridKey: string) => {
       const item: any = this.gridsterPolicy[gridKey];
-  
+
       // Use `at(index)` instead of `find()` for FormArray
       const index = Object.keys(this.gridsterPolicy).indexOf(gridKey);
       const formGroup = this.fieldsFormArray.at(index) as FormGroup;
-  
+
       if (!formGroup) {
         console.warn(`FormGroup not found for ${gridKey}`);
         return; // Skip if formGroup is undefined
       }
-  
 
       const control = formGroup.controls[item.key];
       if (item.edit.isEditable) {
@@ -2721,7 +2706,7 @@ export class FormBuilderComponent implements OnInit, OnChanges {
       }
     });
   }
-  
+
   //> different validators
 
   shortText(control: AbstractControl): ValidationErrors | null {
