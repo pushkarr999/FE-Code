@@ -326,6 +326,14 @@ export class MagicExpressionBuilderComponent implements OnInit {
               _id: id && id !== undefined ? id : this.elementData.element._id,
             });
             this.dialogRef.close();
+
+            if(!this.isMagicMode){
+              let key = this.elementData.element.key;
+              this.commonService.mergeNewValueIntoGlobalForm(
+                key, this.expression
+              );
+            }
+            
             this.snackBar.openFromComponent(
               ToasterComponent,
               showAPIStatus(

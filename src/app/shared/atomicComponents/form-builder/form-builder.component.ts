@@ -1479,8 +1479,10 @@ export class FormBuilderComponent implements OnInit, OnChanges {
   private isUpdating = false;
   formValueChanges() {
     this.fieldsFormArray.valueChanges.subscribe((value) => {
+      
       if (this.isUpdating) return; // Prevent recursion
       if (this.element.key !== undefined) {
+        console.log("VALUE CHNGES TRIGGERED",value);
         // console.log('FORM RAW VALUIE ', structuredClone(value),this.oldValue);
 
         const newValue = mergeArrayOfObjects(structuredClone(value));

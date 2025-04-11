@@ -1690,6 +1690,28 @@ export class DetailViewComponent implements OnInit, OnDestroy {
     );
   }
 
+  accumulateProperties(data: any): { [key: string]: any } {
+    const accumulatedProperties: { [key: string]: any } = {};
+  
+    // Iterate over each parent object in the provided data
+    for (const parent of Object.values(data)) {
+      // Ensure that parent is not null or undefined and is an object
+      if (parent && typeof parent === "object") {
+        // Iterate over each key-value pair in the parent object
+        for (const [key, value] of Object.entries(parent)) {
+          // Ensure that the value is not undefined or null
+          if (value !== undefined && value !== null) {
+            accumulatedProperties[key] = value;
+          }
+        }
+      }
+    }
+  
+    return accumulatedProperties;
+  }
+
+
+
   exportData(element: any): void {
     const formValue = this.commonService.getGlobalFormValue();
 
@@ -1702,13 +1724,20 @@ export class DetailViewComponent implements OnInit, OnDestroy {
     //   false
     // );
 
-    let value = {};
-    value = mergeOldandNewValue(formValue.oldValue, formValue.newValue);
-    //
-    // let keysArray = Object.keys(value);
+
+    let newVal = this.accumulateProperties(formValue.newValue)
+
+    console.log('export new data',newVal)
+
+    let value = newVal;
+    // value = mergeOldandNewValue(formValue.oldValue, formValue.newValue);
     changeValueAccordingToValueType(this.genericGridsterPolicy['body'], value);
     changeValueAccordingToValueType(this.gridsterPolicy['body'], value);
     const userCredentials = this.commonService.getUserCredentials();
+
+    value['_id'] = this.resourceId
+    console.log('Export has been called ', value);
+
 
     let updateData: any = {
       orgs_id: userCredentials.orgId,
@@ -1773,6 +1802,15 @@ export class DetailViewComponent implements OnInit, OnDestroy {
       (err) => {
         console.log('error', err);
         this.extractErrorMessage(err.error);
+        this.snackBarRef = this.snackBar.openFromComponent(ToasterComponent, {
+          horizontalPosition: 'start',
+          verticalPosition: 'bottom',
+          duration:5000,
+          data: {
+            isError: true,
+            title: 'Error while Exporting Report',
+          },
+        });
       }
     );
   }

@@ -42,6 +42,8 @@ export class CodeEditorComponent implements AfterViewInit {
     //   this.inputValue,
     //   this.type,
     // );
+    console.log("THIS IS THE INPUT VALUE",structuredClone(this.inputValue));
+    
     if (typeof this.inputValue == 'string') {
       this.inputValue = JSON.parse(this.inputValue);
     }

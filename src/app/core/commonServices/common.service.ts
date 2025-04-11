@@ -421,11 +421,26 @@ export class CommonService {
     return this.globalFormValue;
   }
 
+  mergeNewValueIntoGlobalForm(elementKey:string, newValue:any){
+    let oldFormKeys = Object.keys(this.globalFormValue?.oldValue);
+    for(let formKey of oldFormKeys){
+      if(this.globalFormValue?.oldValue[formKey].hasOwnProperty(elementKey)){
+        if(this.globalFormValue?.oldValue[formKey]){
+          
+          this.globalFormValue.oldValue[formKey][elementKey] = structuredClone(newValue)
+        }
+      }
+    }
+  }
+
   setGlobalFormOldValue(formKey: string, value: any) {
+    console.log("THIS IS VALUE REC OLD",value);
+    
     this.globalFormValue.oldValue[formKey] = structuredClone(value);
   }
 
   setGlobalFormNewValue(formKey: string, value: any) {
+    console.log("THIS IS VALUE REC OLD",value);
     // console.log('Setting new value for form', formKey, value);
     this.globalFormValue.newValue[formKey] = structuredClone(value);
   }

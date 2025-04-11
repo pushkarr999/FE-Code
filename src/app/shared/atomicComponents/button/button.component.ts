@@ -191,8 +191,8 @@ export class ButtonComponent {
         if (!this.insideForm) this.submitEmitter.emit();
       }
 
-      if (item.affectee) {
-        for (let aff of item.affectee) {
+      if (item?.affectee) {
+        for (let aff of item?.affectee) {
           if (
             !!aff &&
             !!aff.action &&
