@@ -882,9 +882,12 @@ export class FilterComponent {
 
         // this.getViewMap(this.completeViewMap._id);
       });
+      
+      let getFilter = this.commonService.getFilter()
+      if (getFilter && this.sourceFieldView && getFilter[this.sourceFieldView]) {
     this.filter =
       this.commonService.getFilter()[this.sourceFieldView as string];
-
+      }
     if (
       this.element.page_type != 'modal' &&
       !!this.filter &&
