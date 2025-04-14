@@ -422,6 +422,7 @@ export class DetailViewComponent implements OnInit, OnDestroy {
     // this.resourceId = this.route.url.split('/').at(-1) as string;
     this.activatedRouteSubscription = this.activatedRoute.queryParams.subscribe(
       (params) => {
+        // console.log("Init of detail view")
         console.log('Activated trigger in params ', params);
         this.commonService.resetGlobalFormValue();
         clearTimeout(this.timeOutId);
@@ -497,11 +498,13 @@ export class DetailViewComponent implements OnInit, OnDestroy {
         }
         const viewMapModeEnabled = this.commonService.getViewMapMode();
         if (!this.isMagicModeEnabled || this.resourceId != undefined) {
+          // console.log("Checking resource id before calling getview", this.resourceId)
           if (this.resourceId == 'addRecord') {
             this.getViewMap('00000000', true, false);
           } else if (this.resourceId == 'addResource') {
             const selectedElementData =
-              this.commonService.getselectElementForAddResource();
+            this.commonService.getselectElementForAddResource();
+            // console.log("adding a resource",selectedElementData)
             if (selectedElementData != null) {
               this.getViewMap('00000000', true, false, true);
               this.getViewMap(this.resourceType, false, false, true);
@@ -513,6 +516,8 @@ export class DetailViewComponent implements OnInit, OnDestroy {
                 developerMode = false;
                 this.commonService.setDeveloperModeSubscription(developerMode);
               }
+              // console.log("routing to list view",this.navigationKey,qParams, developerMode,this.route)
+              setTimeout(()=>{
               this.route.navigate(['list'], {
                 queryParams: {
                   key: this.navigationKey,
@@ -520,8 +525,12 @@ export class DetailViewComponent implements OnInit, OnDestroy {
                   developer: developerMode,
                   collectionId: qParams['collectionId'],
                   tabId: qParams['tabId'],
+                  magic:this.isMagicModeEnabled
                 },
               });
+              // console.log("routing to list view",this.navigationKey,qParams, developerMode,this.route)
+
+            },100)
             }
           }
         } else if (viewMapModeEnabled) {
@@ -1515,7 +1524,8 @@ export class DetailViewComponent implements OnInit, OnDestroy {
           this.isMagicModeEnabled = element['isMagicEnabled'];
         }
       });
-  }
+      console.log("Init of detail view")
+    }
 
   ngOnDestroy() {
     //resetting resource id after destroying detailview
