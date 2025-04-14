@@ -71,25 +71,28 @@ export class AddRecourceModalComponent {
   };
 
   closeButtonPolicy: { [key: string]: any } = {
-    theme: {
-      color: '#6C757D',
-      '--button-background-color': '#EAF1F8',
-      '--button-hover-color': '#DEE2E6',
-      '--button-click-color': '#CED4DA',
-    },
-    // theme: {
-    //   'background-color': '#282B2E',
-    //   color: 'red',
-    //   'margin-right': '1rem',
-    // },
-    valRepresentation: 2,
-    fIcon: 'modalcross',
-    name: '',
-    visibility: 1,
     edit: { isEditable: true },
-    stroke: false,
-    white: true,
-    elementType: 11,
+    '1240': {
+      theme: {
+        color: '#6C757D',
+        '--button-background-color': '#EAF1F8',
+        '--button-hover-color': '#DEE2E6',
+        '--button-click-color': '#CED4DA',
+      },
+      // theme: {
+      //   'background-color': '#282B2E',
+      //   color: 'red',
+      //   'margin-right': '1rem',
+      // },
+      valRepresentation: 2,
+      fIcon: 'modalcross',
+      name: '',
+      visibility: 1,
+      edit: { isEditable: true },
+      stroke: false,
+      white: true,
+      elementType: 11,
+    },
   };
 
   sample = {
@@ -174,7 +177,7 @@ export class AddRecourceModalComponent {
     }
     if (this.data['useImport']) {
       this.displayedColumns.push('version');
-      if(this.data['collection']=='devices')
+      if (this.data['collection'] == 'devices')
         this.displayedColumns.push('oemname');
       this.displayedColumns.push('installStatus');
     }
@@ -423,7 +426,7 @@ export class AddRecourceModalComponent {
 
     if (this.data['useImport']) {
       listPayload.fields.paginator = 1;
-      listPayload.fields.listTable['sort']='installStatus sort -1'
+      listPayload.fields.listTable['sort'] = 'installStatus sort -1';
       this.backendService.readResourceType(listPayload).subscribe(
         (result: any) => {
           console.log('!! response from read');

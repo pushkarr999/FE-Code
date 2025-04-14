@@ -30,7 +30,12 @@
         <!-- <label class="modelLabel">Key:</label>
           <input type="text" [(ngModel)]="transformedKey" [value]="transformedKey" placeholder="Key" /> -->
       </div>
-      <div class="inputItem" *ngIf="buttonId == '5' || buttonId == '16'">
+      <div
+        class="inputItem"
+        *ngIf="
+          (buttonId == '5' || buttonId == '16') && componentType != 'components'
+        "
+      >
         <app-magic-dropdown
           (selectEmitter)="onOptionSelected($event, 'type')"
           [element]="dataTypeField"
@@ -38,6 +43,65 @@
         ></app-magic-dropdown>
       </div>
 
+      <div
+        class="inputItem"
+        *ngIf="buttonId == '6' && componentType == 'o2mm2m'"
+      >
+        <app-magic-dropdown
+          [isInsideModal]="true"
+          (selectEmitter)="onOptionSelected($event, 'tableHeader')"
+          [element]="o2mHeader"
+        ></app-magic-dropdown>
+      </div>
+      <div
+        class="inputItem"
+        *ngIf="buttonId == '8' && componentType == 'o2mm2m'"
+      >
+        <app-magic-dropdown
+          [isInsideModal]="true"
+          (selectEmitter)="onOptionSelected($event, 'tableHeader')"
+          [element]="m2mTypeHeader"
+        ></app-magic-dropdown>
+      </div>
+      <div
+        class="inputItem"
+        *ngIf="buttonId == '8' && componentType == 'o2mm2m'"
+      >
+        <app-magic-dropdown
+          [isInsideModal]="true"
+          (selectEmitter)="onOptionSelected($event, 'tableHeaderNew')"
+          [element]="m2mHeader"
+        ></app-magic-dropdown>
+      </div>
+      <div
+        class="inputItem"
+        *ngIf="buttonId == '5' && componentType == 'components'"
+      >
+        <app-magic-dropdown
+          [isInsideModal]="true"
+          (selectEmitter)="onOptionSelected($event, 'tableHeaderNew')"
+          [element]="aooHeader"
+        ></app-magic-dropdown>
+      </div>
+      <div
+        class="inputItem"
+        *ngIf="buttonId == '5' && componentType == 'components'"
+      >
+        <app-magic-dropdown
+          [isInsideModal]="true"
+          (selectEmitter)="onOptionSelected($event, 'tableHeaderNew')"
+          [element]="tableFetchSource"
+        ></app-magic-dropdown>
+      </div>
+      <div
+        class="inputItem"
+        *ngIf="buttonId == '5' && componentType == 'components'"
+      >
+        <app-magic-checkbox
+          [isInsideModal]="true"
+          [element]="tablePartialEdit"
+        ></app-magic-checkbox>
+      </div>
       <div
         class="inputItem"
         *ngIf="buttonId == '0' && componentType == 'components'"

@@ -13,7 +13,7 @@
       : '',
     isInsideTableCard && viewMapId.indexOf('tableCardBody') != -1
       ? 'border-bottom-left-radius-6px border-bottom-right-radius-6px'
-      : '',
+      : ''
   ]"
   *ngIf="gridsterPolicy"
   [id]="element && element.key ? element.key : viewMapId"
@@ -53,10 +53,10 @@
       id == "filters"
         ? " Filters"
         : id == "groupBy"
-          ? " Groups"
-          : id == "saved"
-            ? " Saved Searches"
-            : " Data"
+        ? " Groups"
+        : id == "saved"
+        ? " Saved Searches"
+        : " Data"
     }}
   </div>
 
@@ -170,7 +170,7 @@
           [ngClass]="[
             !item.value['1240'].isVisible && showHiddenElements
               ? 'hiddenElement'
-              : '',
+              : ''
           ]"
           *ngIf="
             item.value['1240'].layout !== undefined &&
@@ -190,7 +190,7 @@
         >
           <app-label-text
             [showToolTip]="true"
-            [item]="item.value['1240']"
+            [item]="item.value"
           ></app-label-text>
         </div>
 
@@ -201,10 +201,8 @@
           *ngIf="
             item.value['1240'].layout !== undefined &&
             item.value['1240'].valRepresentation !== undefined &&
-
             ((magicModeEnabled && !item.value['1240'].isVisible) ||
-              item.value['1240'].isVisible) 
-              &&
+              item.value['1240'].isVisible) &&
             (VAL_REPRESENTATION[item.value['1240'].valRepresentation] ===
               'BUTTON' ||
               VAL_REPRESENTATION[item.value['1240'].valRepresentation] ===
@@ -221,9 +219,10 @@
           <!-- {{ item.value["1240"].layout.y }} -->
           <app-button
             (clickEmitter)="onButtonClick($event)"
-            [element]="item.value['1240']"
+            [element]="item.value"
             [resourceId]="resourceId"
             [canvasId]="canvasId"
+            [matMenuElement]="matMenuElement"
           ></app-button>
         </div>
         <div
@@ -359,7 +358,7 @@
         >
           <!-- {{ item.value["1240"].layout.y }} -->
           <app-icon
-            [element]="item.value['1240']"
+            [element]="item.value"
             [magicModeEnabled]="magicModeEnabled"
             [gridKey]="gridKey"
           ></app-icon>

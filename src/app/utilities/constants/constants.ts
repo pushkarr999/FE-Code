@@ -132,7 +132,66 @@ export const VALREP_FOR_TYPE: any = {
   17: 16,
   18: 17,
 };
-
+export const CTA_ACCESS_ENUM: any = {
+  // 0 - DB CONFIG.SOURCE
+  // 1 - Relation.source
+  // 2 - fixed collection
+  // 'addRecord': {source:0,accessKeys:['crt','updt']},
+  // 'addResource': {source:0,accessKeys:['crt','updt']},
+  // 'importResourceModal': {source:0,accessKeys:['crt']},
+  // 'accountSettings':{source:2,collection:'users', accessKeys:['view']},
+  // 'addWidgetModalInDetail':{source:2,collection:'widget', accessKeys:['view']},
+  // 'globalSubmit':{source:0,accessKeys:['updt']},
+  // 'globalFetch':{source:0,accessKeys:['view']},
+  // 'changePassword':{source:2,collection:'users', accessKeys:['updt']},
+  // 'navigateToDeviceDetailPage':{source:2,collection:'devices', accessKeys:['view']},
+  // 'addWidgetModal':{source:2,collection:'dashboards', accessKeys:['updt']},
+  addRecord: [{ key: 0, accessKeys: ['crt'] }],
+  addResource: [{ key: 0, accessKeys: ['crt'] }],
+  importResourceModal: [{ key: 0, accessKeys: ['crt'] }],
+  addResourceModal: [{ key: 0, accessKeys: ['crt'] }],
+  inviteModal: [{ key: 2, collection: 'users', accessKeys: ['crt'] }],
+  accountSettings: [{ key: 2, collection: 'users', accessKeys: ['view'] }],
+  addWidgetModalInDetail: [
+    { key: 2, collection: 'widget', accessKeys: ['view'] },
+  ],
+  globalSubmit: [{ key: 0, accessKeys: ['updt'] }],
+  globalFetch: [{ key: 0, accessKeys: ['view'] }],
+  changePassword: [{ key: 2, collection: 'users', accessKeys: ['updt'] }],
+  navigateToDeviceDetailPage: [
+    { key: 2, collection: 'devices', accessKeys: ['view'] },
+  ],
+  addWidgetModal: [
+    { key: 2, collection: 'dashboards', accessKeys: ['updt'] },
+    { key: 2, collection: 'widgets', accessKeys: ['view'] },
+  ],
+  fetchWidgets: [
+    { key: 2, collection: 'dashboards', accessKeys: ['view'] },
+    { key: 2, collection: 'widgets', accessKeys: ['view'] },
+  ],
+  fullScreen: [{ key: 2, collection: 'dashboards', accessKeys: ['view'] }],
+  remove: [{ key: 0, accessKeys: ['dlt'] }],
+  archive: [{ key: 0, accessKeys: ['updt'] }],
+  removeWidget: [{ key: 2, collection: 'dashboards', accessKeys: ['updt'] }],
+  publishAsset: [{ key: 2, collection: 'assetreleases', accessKeys: ['crt'] }],
+  updateAsset: [{ key: 0, accessKeys: ['updt'] }],
+  exportDetail: [{ key: 0, accessKeys: ['view'] }],
+  exportList: [{ key: 0, accessKeys: ['view'] }],
+  toggleEditWidget: [{ key: 0, accessKeys: ['updt'] }],
+  changeTimeRange: [{ key: 0, accessKeys: ['view'] }],
+  download: [{ key: 0, accessKeys: ['view'] }],
+  editModeToggle: [{ key: 0, accessKeys: ['updt'] }],
+  removeRelationOneToMany: [{ key: 0, accessKeys: ['updt'] }],
+  removeRelationManyToMany: [{ key: 0, accessKeys: ['updt'] }],
+  addRelationManyToMany: [{ key: 0, accessKeys: ['updt'] }],
+  addRelationManyToManyDeviceTypes: [{ key: 0, accessKeys: ['updt'] }],
+  saveArrayOfObjects: [{ key: 0, accessKeys: ['updt'] }],
+  addRowsArrayOfObjects: [{ key: 0, accessKeys: ['updt'] }],
+  deleteRowsArrayOfObjects: [{ key: 0, accessKeys: ['updt'] }],
+  saveM2M: [{ key: 0, accessKeys: ['updt'] }],
+  fetchData: [{ key: 0, accessKeys: ['view'] }],
+  refreshDataTable: [{ key: 0, accessKeys: ['updt'] }],
+};
 export const REV_VAL_REPRESENTATION = {
   TEXT: 0,
   DIVIDER: 1,
@@ -190,7 +249,7 @@ export const REV_VAL_REPRESENTATION = {
   FONT_AWESOME_ICON_MENU: 53,
   IMAGE_CAROUSEL: 54,
   DIGITAL_TWIN: 55,
-  READABLE_DATE_TIME: 58
+  READABLE_DATE_TIME: 58,
 };
 
 export const VALUE_TYPE_ENUM: EnumInterface = {
@@ -575,6 +634,7 @@ export const FIELDVIEW_PROPERTIES = [
   'readSource',
   'partialEdit',
   'fIcon',
+  'headerContents',
 ];
 export const ELEMENT_TYPES: EnumInterface = {
   0: 'TABLE',
@@ -743,7 +803,7 @@ export const NEW_FIELDS_DATA: DataInterface = {
         canStore: false,
       },
       edit: {
-        isEditable: false,
+        isEditable: true,
       },
       dbConfig: {
         source: 'devices',
@@ -1683,11 +1743,16 @@ export const KEYS_WITH_BINDING_ON_KEY = {
     // 'parsing.device2db.dependentField',
     // 'parsing.db2device.dependentField',
     // 'read.condition.dependentField',
-    'relation.source',
-    'relation.queryKey',
-    'relation.projectionKey',
-    'relation.localKey',
-    'dbConfig.source',
+    // 'magicModalrelation.source',
+    // 'magicModalrelation.queryKey',
+    // 'magicModalrelation.projectionKey',
+    // 'magicModalrelation.localKey',
+    // 'magicModaldbConfig.source',
+    // 'relation.source',
+    // 'relation.queryKey',
+    // 'relation.projectionKey',
+    // 'relation.localKey',
+    // 'dbConfig.source',
     // 'defv.condition.dependentField',
     // 'reqv.condition.dependentField',
     // 'chkv.condition.dependentField',
@@ -1729,6 +1794,8 @@ export const REV_VALUETYPE_ENUM = {
   ARRAY_OF_FLOAT: 8,
   ARRAY_OF_OBJECT: 9,
 };
+
+//if we add valReps here we have to change in formBuilder addUnits on socket receive
 export const fValueTransformBasedOnValRepresentation: any = {
   60: { useUnits: true },
 };
@@ -1816,16 +1883,18 @@ export const AFFECTED_ACTION = {
 };
 
 export const AFFECTED_FIELD_CHANGES = [
-  'fValue',
-  'valueOptions',
-  'edit.isEditable',
-  'relation.expr',
-  'relation.source',
-  '1240.theme',
+  'fValue', //
+  'valueOptions', //
+  'placeholder',
+  'edit.isEditable', //
+  'relation.expr', //
+  'relation.source', //
+  '1240.theme', //
   '1240.valRepresentation',
   '1240.name',
-  '1240.isVisible',
-  'visibility',
+  '1240.isVisible', //
+  '1240.visibility',
+  '1240.fIcon', //
   'help',
   'name',
   'value',
@@ -1835,7 +1904,7 @@ export const AFFECTED_FIELD_CHANGES = [
 export const keysToStoreOriginal: string[] = [
   'valueOptions',
   'edit.isEditable',
-  'visible.isVisible',
+  '1240.isVisible',
   '1240.theme',
   '1240.valRepresentation',
   'visibility',
@@ -1869,8 +1938,16 @@ export const ALL_VALREPS_FOR_MAGIC_ACCORDION: any[] = [
     label: 'Text',
     valRepresentation: 0,
     canEdit: true,
-    visibleTypes: [1, 2, 3],
-    visibleParentGrids: [1, 4, 2],
+    visibleTypes: [1, 2, 3, 0, 4, 16, 7],
+    visibleFTypesPerParentGrids: {
+      1: { visibleParentGrids: [1, 4, 2] },
+      2: { visibleParentGrids: [1, 4, 2] },
+      3: { visibleParentGrids: [1, 4, 2] },
+      0: { visibleParentGrids: [2] },
+      4: { visibleParentGrids: [2] },
+      16: { visibleParentGrids: [2] },
+      7: { visibleParentGrids: [2] },
+    },
   },
 
   {
@@ -1880,7 +1957,11 @@ export const ALL_VALREPS_FOR_MAGIC_ACCORDION: any[] = [
 
     canEdit: true,
     visibleTypes: [1, 2, 3],
-    visibleParentGrids: [1, 2],
+    visibleFTypesPerParentGrids: {
+      1: { visibleParentGrids: [1, 2] },
+      2: { visibleParentGrids: [1, 2] },
+      3: { visibleParentGrids: [1, 2] },
+    },
   },
   {
     key: 6,
@@ -1888,15 +1969,24 @@ export const ALL_VALREPS_FOR_MAGIC_ACCORDION: any[] = [
     valRepresentation: 6,
     canEdit: true,
     visibleTypes: [0, 4],
-    visibleParentGrids: [1],
+    visibleValueTypes: [0],
+    visibleFTypesPerParentGrids: {
+      0: { visibleParentGrids: [1] },
+      4: { visibleParentGrids: [1] },
+    },
   },
   {
     key: 8,
     label: 'Chip',
     valRepresentation: 8,
     canEdit: true,
-    visibleTypes: [1, 2, 3,4],
-    visibleParentGrids: [1, 4, 2],
+    visibleTypes: [1, 2, 3, 4],
+    visibleFTypesPerParentGrids: {
+      1: { visibleParentGrids: [1, 4, 2] },
+      2: { visibleParentGrids: [1, 4, 2] },
+      3: { visibleParentGrids: [1, 4, 2] },
+      4: { visibleParentGrids: [1, 4] },
+    },
   },
   {
     key: 9,
@@ -1904,7 +1994,9 @@ export const ALL_VALREPS_FOR_MAGIC_ACCORDION: any[] = [
     valRepresentation: 9,
     canEdit: true,
     visibleTypes: [0],
-    visibleParentGrids: [1, 4, 2],
+    visibleFTypesPerParentGrids: {
+      0: { visibleParentGrids: [1, 4] },
+    },
   },
   {
     key: 11,
@@ -1912,7 +2004,11 @@ export const ALL_VALREPS_FOR_MAGIC_ACCORDION: any[] = [
     valRepresentation: 11,
     canEdit: true,
     visibleTypes: [1, 2, 3],
-    visibleParentGrids: [1, 4],
+    visibleFTypesPerParentGrids: {
+      1: { visibleParentGrids: [1, 4] },
+      2: { visibleParentGrids: [1, 4] },
+      3: { visibleParentGrids: [1, 4] },
+    },
   },
   {
     key: 12,
@@ -1920,7 +2016,11 @@ export const ALL_VALREPS_FOR_MAGIC_ACCORDION: any[] = [
     valRepresentation: 12,
     canEdit: true,
     visibleTypes: [1, 2, 3],
-    visibleParentGrids: [1, 4],
+    visibleFTypesPerParentGrids: {
+      1: { visibleParentGrids: [1, 4] },
+      2: { visibleParentGrids: [1, 4] },
+      3: { visibleParentGrids: [1, 4] },
+    },
   },
   {
     key: 13,
@@ -1928,7 +2028,10 @@ export const ALL_VALREPS_FOR_MAGIC_ACCORDION: any[] = [
     valRepresentation: 13,
     canEdit: true,
     visibleTypes: [0, 4],
-    visibleParentGrids: [1, 4],
+    visibleFTypesPerParentGrids: {
+      0: { visibleParentGrids: [1, 4] },
+      4: { visibleParentGrids: [1, 4] },
+    },
   },
   {
     key: 16,
@@ -1936,7 +2039,9 @@ export const ALL_VALREPS_FOR_MAGIC_ACCORDION: any[] = [
     valRepresentation: 16,
     canEdit: true,
     visibleTypes: [17],
-    visibleParentGrids: [1, 4],
+    visibleFTypesPerParentGrids: {
+      17: { visibleParentGrids: [1, 4] },
+    },
   },
   {
     key: 17,
@@ -1944,7 +2049,9 @@ export const ALL_VALREPS_FOR_MAGIC_ACCORDION: any[] = [
     valRepresentation: 17,
     canEdit: true,
     visibleTypes: [18],
-    visibleParentGrids: [1, 4],
+    visibleFTypesPerParentGrids: {
+      18: { visibleParentGrids: [1, 4] },
+    },
   },
   {
     key: 18,
@@ -1952,7 +2059,9 @@ export const ALL_VALREPS_FOR_MAGIC_ACCORDION: any[] = [
     valRepresentation: 18,
     canEdit: true,
     visibleTypes: [5],
-    visibleParentGrids: [1, 4],
+    visibleFTypesPerParentGrids: {
+      5: { visibleParentGrids: [1, 4] },
+    },
   },
   {
     key: 19,
@@ -1960,7 +2069,11 @@ export const ALL_VALREPS_FOR_MAGIC_ACCORDION: any[] = [
     valRepresentation: 19,
     canEdit: true,
     visibleTypes: [0, 4],
-    visibleParentGrids: [1, 4],
+    visibleValueTypes: [0],
+    visibleFTypesPerParentGrids: {
+      0: { visibleParentGrids: [1, 4, 2] },
+      4: { visibleParentGrids: [1, 4] },
+    },
   },
   {
     key: 20,
@@ -1968,7 +2081,11 @@ export const ALL_VALREPS_FOR_MAGIC_ACCORDION: any[] = [
     valRepresentation: 20,
     canEdit: true,
     visibleTypes: [0, 4, 7],
-    visibleParentGrids: [1, 4],
+    visibleFTypesPerParentGrids: {
+      0: { visibleParentGrids: [1, 4] },
+      4: { visibleParentGrids: [1, 4] },
+      7: { visibleParentGrids: [1, 4] },
+    },
   },
   {
     key: 28,
@@ -1976,7 +2093,10 @@ export const ALL_VALREPS_FOR_MAGIC_ACCORDION: any[] = [
     valRepresentation: 28,
     canEdit: true,
     visibleTypes: [3, 9],
-    visibleParentGrids: [1, 4],
+    visibleFTypesPerParentGrids: {
+      3: { visibleParentGrids: [1, 4] },
+      9: { visibleParentGrids: [1, 4] },
+    },
   },
   {
     key: 29,
@@ -1984,7 +2104,11 @@ export const ALL_VALREPS_FOR_MAGIC_ACCORDION: any[] = [
     valRepresentation: 29,
     canEdit: true,
     visibleTypes: [1, 2, 3],
-    visibleParentGrids: [1, 4],
+    visibleFTypesPerParentGrids: {
+      1: { visibleParentGrids: [1, 4, 2] },
+      2: { visibleParentGrids: [1, 4, 2] },
+      3: { visibleParentGrids: [1, 4, 2] },
+    },
   },
   {
     key: 30,
@@ -1992,7 +2116,11 @@ export const ALL_VALREPS_FOR_MAGIC_ACCORDION: any[] = [
     valRepresentation: 30,
     canEdit: true,
     visibleTypes: [1, 2, 3],
-    visibleParentGrids: [1, 4],
+    visibleFTypesPerParentGrids: {
+      1: { visibleParentGrids: [1, 4, 2] },
+      2: { visibleParentGrids: [1, 4] },
+      3: { visibleParentGrids: [1, 4, 2] },
+    },
   },
   {
     key: 38,
@@ -2000,7 +2128,10 @@ export const ALL_VALREPS_FOR_MAGIC_ACCORDION: any[] = [
     valRepresentation: 38,
     canEdit: true,
     visibleTypes: [8, 16],
-    visibleParentGrids: [1],
+    visibleFTypesPerParentGrids: {
+      8: { visibleParentGrids: [1] },
+      16: { visibleParentGrids: [1] },
+    },
   },
   {
     key: 39,
@@ -2008,15 +2139,22 @@ export const ALL_VALREPS_FOR_MAGIC_ACCORDION: any[] = [
     valRepresentation: 39,
     canEdit: true,
     visibleTypes: [8, 16],
-    visibleParentGrids: [1],
+    visibleFTypesPerParentGrids: {
+      8: { visibleParentGrids: [1] },
+      16: { visibleParentGrids: [1] },
+    },
   },
   {
     key: 46,
     label: 'Related Text',
     valRepresentation: 46,
     canEdit: true,
-    visibleTypes: [9],
-    visibleParentGrids: [1, 4],
+    visibleTypes: [9, 8, 16],
+    visibleFTypesPerParentGrids: {
+      9: { visibleParentGrids: [1, 4] },
+      8: { visibleParentGrids: [2] },
+      16: { visibleParentGrids: [2] },
+    },
   },
   {
     key: 47,
@@ -2024,7 +2162,9 @@ export const ALL_VALREPS_FOR_MAGIC_ACCORDION: any[] = [
     valRepresentation: 47,
     canEdit: true,
     visibleTypes: [3],
-    visibleParentGrids: [1, 4],
+    visibleFTypesPerParentGrids: {
+      3: { visibleParentGrids: [1, 4] },
+    },
   },
   {
     key: 48,
@@ -2032,23 +2172,34 @@ export const ALL_VALREPS_FOR_MAGIC_ACCORDION: any[] = [
     valRepresentation: 48,
     canEdit: true,
     visibleTypes: [3],
-    visibleParentGrids: [1, 4],
+    visibleFTypesPerParentGrids: {
+      3: { visibleParentGrids: [1, 4] },
+    },
   },
-  {
-    key: 49,
-    label: 'JSON Editor',
-    valRepresentation: 49,
-    canEdit: true,
-    visibleTypes: [3, 6, 9, 19],
-    visibleParentGrids: [1],
-  },
+  // {  commented as backend uses this to update objects like fieldviews
+  //   key: 49,
+  //   label: 'JSON Editor',
+  //   valRepresentation: 49,
+  //   canEdit: true,
+  //   visibleTypes: [3, 6, 9, 19],
+  //   visibleFTypesPerParentGrids: {
+  //     3: { visibleParentGrids: [1] },
+  //     6: { visibleParentGrids: [1] },
+  //     9: { visibleParentGrids: [1] },
+  //     19: { visibleParentGrids: [1] },
+  //   },
+  // },
   {
     key: 44,
     label: 'Table Card',
     valRepresentation: 44,
     canEdit: true,
     visibleTypes: [6, 8, 19],
-    visibleParentGrids: [2, 4],
+    visibleFTypesPerParentGrids: {
+      6: { visibleParentGrids: [4] },
+      8: { visibleParentGrids: [4] },
+      19: { visibleParentGrids: [2, 4] },
+    },
   },
   {
     key: 4,
@@ -2056,15 +2207,23 @@ export const ALL_VALREPS_FOR_MAGIC_ACCORDION: any[] = [
     valRepresentation: 4,
     canEdit: true,
     visibleTypes: [100],
-    visibleParentGrids: [2],
+    visibleFTypesPerParentGrids: {
+      100: { visibleParentGrids: [2] },
+    },
   },
   {
     key: 58,
     label: 'Text (Date Time)',
     valRepresentation: 58,
     canEdit: true,
-    visibleTypes: [5, 17, 18, 9],
-    visibleParentGrids: [1, 4, 2],
+    visibleTypes: [5, 12, 17, 18, 9],
+    visibleFTypesPerParentGrids: {
+      5: { visibleParentGrids: [1, 4, 2] },
+      12: { visibleParentGrids: [2] },
+      17: { visibleParentGrids: [1, 4, 2] },
+      18: { visibleParentGrids: [1, 4, 2] },
+      9: { visibleParentGrids: [1, 4, 2] },
+    },
   },
 
   {
@@ -2073,7 +2232,9 @@ export const ALL_VALREPS_FOR_MAGIC_ACCORDION: any[] = [
     valRepresentation: 27,
     canEdit: true,
     visibleTypes: [103],
-    visibleParentGrids: [4],
+    visibleFTypesPerParentGrids: {
+      103: { visibleParentGrids: [4] },
+    },
   },
   {
     key: 15,
@@ -2081,7 +2242,11 @@ export const ALL_VALREPS_FOR_MAGIC_ACCORDION: any[] = [
     valRepresentation: 15,
     canEdit: true,
     visibleTypes: [102, 101, 104],
-    visibleParentGrids: [3, 5],
+    visibleFTypesPerParentGrids: {
+      102: { visibleParentGrids: [3, 5] },
+      101: { visibleParentGrids: [3, 5] },
+      104: { visibleParentGrids: [3, 5] },
+    },
   },
   {
     key: 31,
@@ -2089,7 +2254,10 @@ export const ALL_VALREPS_FOR_MAGIC_ACCORDION: any[] = [
     valRepresentation: 31,
     canEdit: true,
     visibleTypes: [14, 4],
-    visibleParentGrids: [0],
+    visibleFTypesPerParentGrids: {
+      14: { visibleParentGrids: [0] },
+      4: { visibleParentGrids: [0] },
+    },
   },
   {
     key: 3,
@@ -2097,7 +2265,9 @@ export const ALL_VALREPS_FOR_MAGIC_ACCORDION: any[] = [
     valRepresentation: 3,
     canEdit: true,
     visibleTypes: [12],
-    visibleParentGrids: [0],
+    visibleFTypesPerParentGrids: {
+      12: { visibleParentGrids: [0] },
+    },
   },
 ];
 

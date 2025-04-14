@@ -1,8 +1,16 @@
-import { Component, Input, SimpleChanges, ViewChild } from '@angular/core';
+import {
+  Component,
+  HostListener,
+  Input,
+  SimpleChanges,
+  ViewChild,
+} from '@angular/core';
 import { MatMenu, MatMenuTrigger } from '@angular/material/menu';
 import { Router } from '@angular/router';
 import { CompactType, DisplayGrid, GridType } from 'angular-gridster2';
+import { Subscription } from 'rxjs';
 import { CommonService } from 'src/app/core/commonServices/common.service';
+import { isPresent, updateJSON } from 'src/app/utilities/helpers';
 import FieldInterface from 'src/app/utilities/interfaces/field.interface';
 
 @Component({
@@ -19,19 +27,18 @@ export class IconComponent {
   @Input() parentPolicy!: any;
   @Input() isWidgetRenderer = false;
   @Input() gridKey: string = '';
-
+  @Input() insideTableCard: boolean = false;
+  @Input() insideTable: boolean = false;
+  @Input() rowId!: number;
+  @Input() tableId!: string;
+  tableCardAffectedChangesSubscription!: Subscription;
   @ViewChild('menuIcon') menuIcon!: MatMenu;
   isMenuOpen: boolean = false;
   menuRowHeight: number = 0;
   @ViewChild(MatMenuTrigger) trigger!: MatMenuTrigger;
 
-  constructor(
-    private commonService: CommonService,
-    private router: Router,
-  ) {}
+  constructor(private commonService: CommonService, private router: Router) {}
   ngOnInit() {
-    console.log('checkboxsss,', this.element);
-
     if (
       this.router.url.includes('magic=true') &&
       this.commonService.getMagicModeAccess() == true
@@ -41,10 +48,14 @@ export class IconComponent {
       this.magicModeEnabled = false;
     }
 
-    if (this.element && this.element.hasOwnProperty('childs')) {
-      for (let childs in this.element['childs']) {
-        if (this.element['childs'][childs] !== undefined) {
-          let childElement = this.element['childs'][childs];
+    if (
+      this.element &&
+      this.element['1240'] &&
+      this.element['1240'].hasOwnProperty('childs')
+    ) {
+      for (let childs in this.element['1240']['childs']) {
+        if (this.element['1240']['childs'][childs] !== undefined) {
+          let childElement = this.element['1240']['childs'][childs];
           if (
             childElement['1240']?.layout !== undefined &&
             childElement['1240'].isVisible == true
@@ -52,6 +63,35 @@ export class IconComponent {
             this.menuRowHeight += childElement['1240'].layout?.rows;
         }
       }
+    }
+    if (this.insideTable) {
+      this.tableCardAffectedChangesSubscription = this.commonService
+        .getTableCardAffectedChanges()
+        .subscribe((table: FieldInterface) => {
+          console.log(
+            '$tableCardAffectedChangesSubscription ',
+            this.element.name,
+            table._id,
+            this.rowId,
+            this.tableId
+          );
+          if (table._id == this.tableId) {
+            table.fValue.forEach((row: any) => {
+              if (
+                (row.idx == this.rowId || row._id == this.rowId) &&
+                isPresent(row?.$affected)
+              ) {
+                row?.$affected?.forEach((aff: any) => {
+                  if (aff.key == this.element.key) {
+                    this.element = structuredClone(this.element);
+                    this.element = updateJSON(this.element, aff);
+                    console.log('$VALUS SET ', row, this.element);
+                  }
+                });
+              }
+            });
+          }
+        });
     }
   }
 
@@ -61,9 +101,9 @@ export class IconComponent {
 
   get areAnyChildrenVisible(): boolean {
     return (
-      this.element.childs &&
-      (Object.values(this.element.childs).some(
-        (child: any) => child['1240'].isVisible == true,
+      this.element['1240'].childs &&
+      (Object.values(this.element['1240'].childs).some(
+        (child: any) => child['1240'].isVisible == true
       ) as any)
     );
   }
@@ -72,7 +112,13 @@ export class IconComponent {
     console.log('Calling closeMenu');
     this.isMenuOpen = !this.isMenuOpen;
   }
-  closeMenuTrigger(trigger: any) {}
+
+  closeMenuTrigger() {
+    console.log('closing trigger now');
+    if (this.trigger) {
+      // this.trigger.closeMenu();
+    }
+  }
 
   callCta(element: FieldInterface) {
     if (

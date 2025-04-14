@@ -15,6 +15,7 @@ import {
   KEYS_WITH_BINDING_ON_KEY,
   keysToStoreOriginal,
   fValueTransformBasedOnValRepresentation,
+  CTA_ACCESS_ENUM,
 } from './constants/constants';
 import { FIELDVIEW_PROPERTIES, FIELD_PROPERTIES } from './constants/constants';
 import BreadcrumbInterface from './interfaces/breadcrumb.interface';
@@ -51,10 +52,6 @@ export const modifyBreadcrumb = (breadcrumb: BreadcrumbInterface[]) => {
 };
 
 export const insertFieldViewsIntoScreenSize = (obj: any) => {
-  console.log(
-    '$FIELDVIEWinsertFieldViewsIntoScreenSize ',
-    structuredClone(obj)
-  );
   let keys: string[] = keysToInsertInsideScreen;
   for (let key of keys) {
     if (!isNotPresent(obj['1240'])) {
@@ -67,11 +64,6 @@ export const insertFieldViewsIntoScreenSize = (obj: any) => {
       }
     }
   }
-  console.log(
-    '$FIELDVIEWinsertFieldViewsIntoScreenSize ',
-    structuredClone(obj)
-  );
-
   return obj;
 };
 
@@ -176,43 +168,23 @@ export const makeGridsterPolicy = (
           );
         }
       }
-      console.log(
-        'roless isvisible?-1',
-        structuredClone(fields[fieldIndex]),
-        fields[fieldIndex].access_view
-      );
-
-      // if (fields[fieldIndex].access_view) {
-      //   if (
-      //     fields[fieldIndex].visible?.isVisible &&
-      //     fields[fieldIndex].visible != undefined &&
-      //     fields[fieldIndex].visible?.condition != undefined &&
-      //     fields[fieldIndex].visible?.condition?.expr != undefined &&
-      //     (fields[fieldIndex].visible?.condition?.expr as string).length > 0
-      //   ) {
-      //     evaluateVisibleCondtions(fields[fieldIndex], data, policy);
-      //   } else {
-      //     console.log(
-      //       'roless isvisible?f',
-      //       structuredClone(fields[fieldIndex]),
-      //     );
-      //     fields[fieldIndex].visible.isVisible =
-      //       fields[fieldIndex].visible?.isVisible &&
-      //       fields[fieldIndex].access_view;
-      //   }
-      // }
 
       //make copy of properties and insert into policy (for showing og data in magic navbar)
-      let originalDataCopy: any = {};
-      keysToStoreOriginal.forEach((prop: any) => {
-        if ((fields[fieldIndex] as any)[prop] != undefined)
-          originalDataCopy[`original${prop[0].toUpperCase() + prop.slice(1)}`] =
-            (fields[fieldIndex] as any)[prop];
-      });
-      fields[fieldIndex] = {
-        ...(fields[fieldIndex] as any),
-        ...originalDataCopy,
-      };
+      // let originalDataCopy: any = {};
+
+      // keysToStoreOriginal.forEach((prop: any) => {
+
+      //   const value = prop.split('.').reduce((o: any, key: any) => o?.[key], fields[fieldIndex] as any);
+
+      //   if (value !== undefined)
+      //     originalDataCopy[`original${prop[0].toUpperCase() + prop.slice(1)}`] = value
+      //       // (fields[fieldIndex] as any)[prop];
+      //       console.log('original data copy', originalDataCopy,prop,(fields[fieldIndex] as any),value);
+      // });
+      // fields[fieldIndex] = {
+      //   ...(fields[fieldIndex] as any),
+      //   ...originalDataCopy,
+      // };
 
       //setting dynamic property override
       if (typeof fields[fieldIndex].name == 'object') {
@@ -226,7 +198,7 @@ export const makeGridsterPolicy = (
         //store original name as a property
         fields[fieldIndex].originalName = (fields[fieldIndex].name as any)[
           '$original'
-        ]; //commeneted as backend pending
+        ];
 
         if (
           resourceId &&
@@ -241,6 +213,96 @@ export const makeGridsterPolicy = (
           fields[fieldIndex].name = (fields[fieldIndex].name as any)['default'];
         }
       }
+
+      const CTA_ACCESS = CTA_ACCESS_ENUM;
+      const CTA_ACCESS_ENUM_Keys = Object.keys(CTA_ACCESS);
+      let ctaUrl = fieldViews[fieldViewIndex]?.view?.cta?.click?.detail?.url;
+      if (fieldViews[fieldViewIndex]?.view?.cta?.click?.type == 1) {
+        const source =
+          fieldViews[fieldViewIndex]?.view?.cta?.click?.detail?.data?.params
+            ?.collection?.key;
+        const navbarFieldsData = commonService?.getNavbarFieldsData();
+        const relatedModal = navbarFieldsData?.find(
+          (field: any) => field.key === source
+        );
+        console.log(
+          '$CTA SOURCE ',
+          relatedModal,
+          navbarFieldsData,
+          commonService
+        );
+        if (relatedModal?.accessControl) {
+          let accessDenied = !relatedModal?.access['view']?.includes(roleId);
+          if (accessDenied) {
+            (fields[fieldIndex].edit as any).isEditable = false;
+            fields[fieldIndex].accessDenied = true;
+          }
+        }
+      } else if (
+        fields[fieldIndex] &&
+        isPresent(fields[fieldIndex].edit) &&
+        CTA_ACCESS_ENUM_Keys.includes(ctaUrl)
+      ) {
+        if (ctaUrl == 'addRecord' || ctaUrl == 'addResource') {
+          ctaUrl = 'globalSubmit';
+        }
+
+        const CTA_ACCESS_LIST = CTA_ACCESS[ctaUrl];
+        const navbarFieldsData = commonService?.getNavbarFieldsData();
+        // 🔄 Find related modals for each source
+        const relatedModals = CTA_ACCESS_LIST?.map((sourceObj: any) => {
+          let source = fields[fieldIndex].dbConfig?.source;
+
+          if (sourceObj.key === 1) {
+            source = fields[fieldIndex].relation?.source;
+          } else if (sourceObj.key === 2) {
+            source = sourceObj.collection;
+          }
+          return navbarFieldsData?.find((field: any) => field.key === source);
+        });
+
+        // 🔄 Check if the user has access to at least one source
+        // const hasAccess = relatedModals.some((relatedModal: any, index: number) => {
+        //   if (!relatedModal?.accessControl) {
+        //     return true;
+        //   }
+        //   return relatedModal &&
+        //     CTA_ACCESS_LIST[index].accessKeys.some((key: string) => relatedModal?.access[key]?.includes(roleId));
+        // });
+
+        // // ❌ If the user lacks access to all sources, disable editability
+        // if (!hasAccess) {
+        //   (fields[fieldIndex].edit as any).isEditable = false;
+        // }
+
+        const anyAccessDenied = relatedModals.some(
+          (relatedModal: any, index: number) => {
+            if (relatedModal?.accessControl) {
+              return CTA_ACCESS_LIST[index].accessKeys.some(
+                (key: string) => !relatedModal?.access[key]?.includes(roleId)
+              );
+            }
+            return false;
+          }
+        );
+
+        // ❌ If any relatedModal has accessControl true AND denies access, disable editability
+        if (anyAccessDenied) {
+          (fields[fieldIndex].edit as any).isEditable = false;
+          fields[fieldIndex].accessDenied = true;
+        }
+      }
+
+      // if(fields[fieldIndex].fType == 12 && fields[fieldIndex]?.dbConfig?.collectionType == true){
+      //     let typeCollectionKey: any;
+      //       typeCollectionKey = fields[fieldIndex]?.key;
+      //       if (typeCollectionKey?.endsWith('s')) {
+      //         typeCollectionKey = typeCollectionKey.slice(0, -1) + 'types';
+      //       } else {
+      //         typeCollectionKey = typeCollectionKey + 'types';
+      //       }
+      //   console.log('checking type collection',typeCollectionKey)
+      // }
 
       policy[element] = {
         ...policy[element],
@@ -260,22 +322,6 @@ export const makeGridsterPolicy = (
           data,
           policy[element].fValue
         );
-        // const selectedGroupIndex = policy[element].fValue.findIndex(
-        //   (fV: IGroupBy) =>
-        //     fV.value === commonService?.getSelectedGroupBy().value
-        // );
-        // if (selectedGroupIndex != -1) {
-        //   policy[element].groupChild = {
-        //     type: commonService?.getGroupByArr().length == 0 ? 'list' : 'group',
-        //     data: data[policy[element].key || ''],
-        //     parent:
-        //       commonService.getPreviousSelectedGroupBy() != undefined
-        //         ? commonService.getPreviousSelectedGroupBy()
-        //         : null,
-        //   };
-        // } else {
-        //   policy[element].fValue = data[policy[element].key || ''];
-        // }
       } else {
         if (type === 'group' && currentGroup != null) {
           if (policy[element].key !== undefined) {
@@ -346,15 +392,14 @@ export const makeGridsterPolicy = (
       isPresent(policy[element]['1240'].valRepresentation) &&
       isPresent(
         fValueTransformBasedOnValRepresentation[
-        policy[element]['1240'].valRepresentation
+          policy[element]['1240'].valRepresentation
         ]
       )
     ) {
       const transformObject =
         fValueTransformBasedOnValRepresentation[
-        policy[element]['1240'].valRepresentation
+          policy[element]['1240'].valRepresentation
         ];
-      console.log('$USE UNIT', (policy[element] as any)?.unit);
       if (transformObject.useUnits) {
         addUnits(policy[element]);
       }
@@ -363,6 +408,15 @@ export const makeGridsterPolicy = (
     if (policy[element] != undefined && policy[element]['1240'] !== undefined) {
       policy[element]['1240'].isVisible =
         policy[element]['1240']?.isVisible && policy[element].access_view;
+    }
+
+    //setting isVisible to false for types collection if developer mode is false
+    let developerMode = commonService?.getDeveloperMode();
+    if (developerMode == false) {
+      let typesKeys: any = commonService?.getTypesNavbarFields();
+      if (typesKeys?.includes(policy[element].key)) {
+        policy[element]['1240'].isVisible = false;
+      }
     }
 
     if (policy[element].childs) {
@@ -382,25 +436,25 @@ export const makeGridsterPolicy = (
         policy[element]._id
       );
     }
-    // if (fields[fieldIndex] !== undefined && fields[fieldIndex].fType == 7) {
-    //   policy[element].cta = {
-    //     click: {
-    //       type: 0,
-    //       detail: {
-    //         url: 'm2o',
-    //       },
-    //     },
-    //   };
-    //   // console.log('This is the related field', policy[element]);
-    // }
   }
   return policy;
 };
 export function addUnits(field: FieldInterface) {
   console.log('$USE UNIT', field, (field as any)?.unit);
   let value = structuredClone(field.fValue);
+
+  // if((value != null || value != undefined ) && typeof value == 'object' && value.hasOwnProperty('value')){
+  //   if(value.value == null){
+  //     value.value = ''
+  //   }
+  // }
+  if (field?.key == 'rV00000137')
+    console.log('$USE UNIT2', structuredClone(field));
+
   if (
-    isPresent((field as any)?.unit?.condition?.expr) && (typeof (field as any)?.unit?.condition?.expr === 'string' && (field as any)?.unit?.condition?.expr) &&
+    isPresent((field as any)?.unit?.condition?.expr) &&
+    typeof (field as any)?.unit?.condition?.expr === 'string' &&
+    (field as any)?.unit?.condition?.expr &&
     isPresent(field.fValue) &&
     (field as any)?.unit?.autoScalling
   ) {
@@ -408,17 +462,18 @@ export function addUnits(field: FieldInterface) {
     value = evaluateFunction((field as any)?.unit?.condition?.expr, data, []);
   } else if (isPresent((field as any)?.unit?.value) && isPresent(value)) {
     // Ensure we extract the numeric part if `value` is an object
-    if (typeof value === 'object' && isPresent(value.value)) {
+
+    if (typeof value === 'object' && value.hasOwnProperty('value')) {
       value = value.value; // Extract the number before concatenation
     }
     value = value + ' ' + (field as any)?.unit?.value;
   }
 
-  // console.log('$USE UNIT', structuredClone(value));
-
   if (isPresent((field as any)?.unit?.resolution) && isPresent(value)) {
     value = limitDecimalInString(
-      typeof value === 'object' && isPresent(value.value) ? value.value : value,
+      typeof value === 'object' && isPresent(value.value)
+        ? value.value + ''
+        : value + '',
       (field as any)?.unit?.resolution
     );
   }
@@ -443,7 +498,13 @@ export function addUnits(field: FieldInterface) {
       field.fValue['value'] = value;
     }
   } else {
-    field.fValue = value;
+    if (field['1240']?.valRepresentation == 60) {
+      field.fValue = {
+        value: value,
+      };
+    } else {
+      field.fValue = value;
+    }
     // console.log('$USE UNIT final value else', value);
   }
 }
@@ -602,126 +663,134 @@ export const addAffectee = (
   }
   // Helper function to recursively traverse policy object
   function traverseFields(fields: any, prefix: string = '') {
-    Object.keys(fields).forEach((fieldId) => {
-      const field = fields[fieldId];
-      const currentPath = prefix ? `${prefix}.${fieldId}` : fieldId;
-      // Check the visible condition for dependentField
-      if (field.visible?.condition?.dependentField?.length > 0) {
-        field.visible.condition.dependentField.forEach(
-          (dependentKey: string) => {
-            // Find the matching key in the whole policy
-            addAffecteeToMatchingFields(policy, dependentKey, field._id);
-            if (genericPolicy) {
-              addAffecteeToMatchingFields(
-                genericPolicy,
-                dependentKey,
-                field._id
-              );
+    if (fields) {
+      Object.keys(fields)?.forEach((fieldId) => {
+        const field = fields[fieldId];
+        const currentPath = prefix ? `${prefix}.${fieldId}` : fieldId;
+        // Check the visible condition for dependentField
+        if (field.visible?.condition?.dependentField?.length > 0) {
+          field.visible.condition.dependentField.forEach(
+            (dependentKey: string) => {
+              // Find the matching key in the whole policy
+              addAffecteeToMatchingFields(policy, dependentKey, field._id);
+              if (genericPolicy) {
+                addAffecteeToMatchingFields(
+                  genericPolicy,
+                  dependentKey,
+                  field._id
+                );
+              }
+
+              //for navbar policy
+              // addAffecteeToMatchingFields(navbarPolicy, dependentKey, field._id)
             }
+          );
+        }
 
-            //for navbar policy
-            // addAffecteeToMatchingFields(navbarPolicy, dependentKey, field._id)
-          }
-        );
-      }
+        // Check the edit condition for dependentField
+        if (field.edit?.condition?.dependentField?.length > 0) {
+          field.edit.condition.dependentField.forEach(
+            (dependentKey: string) => {
+              // Find the matching key in the whole policy
+              addAffecteeToMatchingFields(policy, dependentKey, field._id);
+              if (genericPolicy) {
+                addAffecteeToMatchingFields(
+                  genericPolicy,
+                  dependentKey,
+                  field._id
+                );
+              }
 
-      // Check the edit condition for dependentField
-      if (field.edit?.condition?.dependentField?.length > 0) {
-        field.edit.condition.dependentField.forEach((dependentKey: string) => {
-          // Find the matching key in the whole policy
-          addAffecteeToMatchingFields(policy, dependentKey, field._id);
-          if (genericPolicy) {
-            addAffecteeToMatchingFields(genericPolicy, dependentKey, field._id);
-          }
+              //for navbar policy
+              // addAffecteeToMatchingFields(navbarPolicy, dependentKey, field._id)
+            }
+          );
+        }
 
-          //for navbar policy
-          // addAffecteeToMatchingFields(navbarPolicy, dependentKey, field._id)
-        });
-      }
+        //Check value in affected
 
-      //Check value in affected
-
-      if (
-        !!field['1240'] &&
-        !!field['1240'].affected &&
-        field['1240'].affected.length != 0
-      ) {
         if (
-          field['1240'] &&
-          field['1240'].affected &&
-          Array.isArray(field['1240'].affected)
+          !!field['1240'] &&
+          !!field['1240'].affected &&
+          field['1240'].affected.length != 0
         ) {
-          for (let affect of field['1240'].affected) {
-            if (affect.dependentFields.length != 0) {
-              for (let dependentField of affect.dependentFields) {
-                if (!!policy) {
-                  matchFieldViews(
-                    policy.header,
-                    dependentField,
-                    field,
-                    affect.action
-                  );
-                  matchFieldViews(
-                    policy.body,
-                    dependentField,
-                    field,
-                    affect.action
-                  );
-                  if (policy?.footer !== undefined)
+          if (
+            field['1240'] &&
+            field['1240'].affected &&
+            Array.isArray(field['1240'].affected)
+          ) {
+            for (let affect of field['1240'].affected) {
+              if (affect.dependentFields.length != 0) {
+                for (let dependentField of affect.dependentFields) {
+                  if (!!policy) {
                     matchFieldViews(
-                      policy?.footer,
+                      policy.header,
                       dependentField,
                       field,
                       affect.action
                     );
+                    matchFieldViews(
+                      policy.body,
+                      dependentField,
+                      field,
+                      affect.action
+                    );
+                    if (policy?.footer !== undefined)
+                      matchFieldViews(
+                        policy?.footer,
+                        dependentField,
+                        field,
+                        affect.action
+                      );
+                  }
+                  if (!!genericPolicy) {
+                    matchFieldViews(
+                      genericPolicy.header,
+                      dependentField,
+                      field,
+                      affect.action
+                    );
+                    matchFieldViews(
+                      genericPolicy.body,
+                      dependentField,
+                      field,
+                      affect.action
+                    );
+                  }
+                  //for navbar policy
+                  // if (!!navbarPolicy) {
+                  //   console.log('navabar policy', navbarPolicy);
+                  //   matchFieldViews(
+                  //     navbarPolicy.header,
+                  //     dependentField,
+                  //     field,
+                  //     affect.action,
+                  //   )
+                  //   matchFieldViews(
+                  //     navbarPolicy.body,
+                  //     dependentField,
+                  //     field,
+                  //     affect.action,
+                  //   )
+                  //   matchFieldViews(
+                  //     navbarPolicy.footer,
+                  //     dependentField,
+                  //     field,
+                  //     affect.action,
+                  //   )
+                  // }
                 }
-                if (!!genericPolicy) {
-                  matchFieldViews(
-                    genericPolicy.header,
-                    dependentField,
-                    field,
-                    affect.action
-                  );
-                  matchFieldViews(
-                    genericPolicy.body,
-                    dependentField,
-                    field,
-                    affect.action
-                  );
-                }
-                //for navbar policy
-                // if (!!navbarPolicy) {
-                //   console.log('navabar policy', navbarPolicy);
-                //   matchFieldViews(
-                //     navbarPolicy.header,
-                //     dependentField,
-                //     field,
-                //     affect.action,
-                //   )
-                //   matchFieldViews(
-                //     navbarPolicy.body,
-                //     dependentField,
-                //     field,
-                //     affect.action,
-                //   )
-                //   matchFieldViews(
-                //     navbarPolicy.footer,
-                //     dependentField,
-                //     field,
-                //     affect.action,
-                //   )
-                // }
               }
             }
           }
         }
-      }
 
-      // Recursively check childs
-      if (field.childs) {
-        traverseFields(field.childs, field._id);
-      }
-    });
+        // Recursively check childs
+        if (field.childs) {
+          traverseFields(field.childs, field._id);
+        }
+      });
+    }
   }
 
   function matchFieldViews(
@@ -2207,18 +2276,19 @@ export function jsonToInfix(json: any) {
       }
 
       // Base case: single condition
-      return `${expression.field} ${expression.operator} ${typeof expression.value === 'string'
+      return `${expression.field} ${expression.operator} ${
+        typeof expression.value === 'string'
           ? [
-            REV_TYPE_ENUM['DATETIME'],
-            REV_TYPE_ENUM['DATE'],
-            REV_TYPE_ENUM['TIME'],
-          ].includes(expression.fType)
+              REV_TYPE_ENUM['DATETIME'],
+              REV_TYPE_ENUM['DATE'],
+              REV_TYPE_ENUM['TIME'],
+            ].includes(expression.fType)
             ? convertToEpoch(expression.value, expression)
             : `'${expression.value}'`
           : Array.isArray(expression.value)
-            ? `[${expression.value.map((v: any) => `'${v}'`).join(', ')}]`
-            : expression.value
-        }`;
+          ? `[${expression.value.map((v: any) => `'${v}'`).join(', ')}]`
+          : expression.value
+      }`;
     } else if (expression.operator) {
       // Recursive case: handle nested expressions
       const subExpressions = expression.expression.map(buildInfix);
@@ -2344,8 +2414,9 @@ export function showAPIStatus(data: any, result: string, api?: string): any {
       } else if (api == 'mail') {
         msg.data.message = `${successCount} out of ${dataLength} emails sent successfully`;
       } else {
-        msg.data.message = `${successCount} out of ${dataLength} ${api + 'd'
-          } successfully`;
+        msg.data.message = `${successCount} out of ${dataLength} ${
+          api + 'd'
+        } successfully`;
       }
     } else {
       msg.data['isSuccess'] = true;
@@ -2952,8 +3023,8 @@ export function parseTypeSelectionAndM2MField(
             (vop) => vop.key === keyValue
           )?.label;
           return valOpValue != undefined ? valOpValue : table ? '--' : null;
-        case REV_TYPE_ENUM['MANY2ONE']: 
-        //Implement for many2many and one2many but for many2many it is getting multi fields because relation is with key
+        case REV_TYPE_ENUM['MANY2ONE']:
+          //Implement for many2many and one2many but for many2many it is getting multi fields because relation is with key
           // console.log("M2O parsing fValue",structuredClone(value[element.key as string].name!=undefined))
           if (
             value[element.key as string] != undefined &&
@@ -2975,8 +3046,9 @@ export function parseTypeSelectionAndM2MField(
                 2,
                 '0'
               )} ${ampm}`;
-              return ` ${value[element.key as string].value
-                } \n \n ${ist_time} `;
+              return ` ${
+                value[element.key as string].value
+              } \n \n ${ist_time} `;
             }
             return ` ${value[element.key as string].value}`;
             return value;
@@ -2991,8 +3063,8 @@ export function parseTypeSelectionAndM2MField(
               value[element.key as string].name != undefined //!REVERETED AGAIN TO LABEL because for now backend sends label
               ? value[element.key as string].name
               : table
-                ? '--'
-                : null;
+              ? '--'
+              : null;
           }
 
         case REV_TYPE_ENUM['MANY2MANY']:
@@ -3021,8 +3093,8 @@ export function parseTypeSelectionAndM2MField(
             return valOpValue != undefined
               ? valOpValue.label
               : table
-                ? '--'
-                : null;
+              ? '--'
+              : null;
           } else {
             return value[element.key as string];
           }
@@ -3030,11 +3102,12 @@ export function parseTypeSelectionAndM2MField(
           return value[element.key as string] != undefined
             ? value[element.key as string]
             : table
-              ? '--'
-              : null;
+            ? '--'
+            : null;
       }
     } else if (
-      element[1240].valRepresentation === REV_VAL_REPRESENTATION['DROPDOWN']
+      element[1240].valRepresentation === REV_VAL_REPRESENTATION['DROPDOWN'] &&
+      !table
     ) {
       console.log(
         'Type selection returning: ',
@@ -3043,14 +3116,7 @@ export function parseTypeSelectionAndM2MField(
       );
       switch (element.fType) {
         case REV_TYPE_ENUM['MANY2ONE']:
-          let keyOrId = 'key';
-          if (
-            element &&
-            element.key &&
-            KEYS_WITH_BINDING_ON_KEY.fields.includes(element.key)
-          ) {
-            keyOrId = '_id';
-          }
+          let keyOrId = '_id';
 
           if (
             element &&
@@ -3076,15 +3142,15 @@ export function parseTypeSelectionAndM2MField(
       element[1240].valRepresentation ==
       REV_VAL_REPRESENTATION['READABLE_DATE_TIME']
     ) {
-      console.log(
-        '[CHANGE] THIS IS THE TOTAL ROWS NOW readable date time',
-        element,
-        value[element.key as string]
-      );
+      // console.log(
+      //   '[CHANGE] THIS IS THE TOTAL ROWS NOW readable date time',
+      //   element,
+      //   value[element.key as string],
+      // );
       if (element.fType == 18) {
         const formatedValue = formatTimeInDay(
           value[element.key as string],
-          element['1240'].unixFormat || 'DD-MM-YY HH:mm:SS a'
+          element['1240'].unixFormat || 'HH:mm:SS a'
         );
         value[element.key as string] = formatedValue;
         return formatedValue;
@@ -3178,7 +3244,7 @@ export function fixLayoutWithScreenSize(
   function processElement(element: any): number {
     let totalRows = 0;
     let currentY = 0;
-    console.log('Container Array in processElement ', element);
+    console.log('Container Array in processElement ', structuredClone(element));
 
     // Check visibility of the current element
     if (element['1240'] && !element['1240'].isVisible && !isMagicEnabled) {
@@ -3188,7 +3254,7 @@ export function fixLayoutWithScreenSize(
     // Fetch rowConfig based on valRepresentation
     const rowConfig =
       rowsBasedOnValRepresentation[
-      element[screenSize]?.valRepresentation || element.valRepresentation
+        element[screenSize]?.valRepresentation || element.valRepresentation
       ];
 
     // If `useChilds` is true, calculate rows based on children
@@ -3345,7 +3411,7 @@ export function fixLayoutWithScreenSize(
 
     const rowConfig =
       rowsBasedOnValRepresentation[
-      element[screenSize]?.valRepresentation || element.valRepresentation
+        element[screenSize]?.valRepresentation || element.valRepresentation
       ];
     if (element && element.layout && !rowConfig.ignoreElement) {
       layoutData[elementKey].childs = sortChildsBasedOnY(
@@ -3504,7 +3570,10 @@ function isValidFormattedDate(dateStr: string, format: string): boolean {
 
 export function formatUnixTimestamp(timestamp: any, format: string) {
   // Check if timestamp is in milliseconds or seconds
-  if (typeof timestamp === 'string' && isValidFormattedDate(timestamp, format)) {
+  if (
+    typeof timestamp === 'string' &&
+    isValidFormattedDate(timestamp, format)
+  ) {
     return timestamp; // If already in the format, return as is
   }
 
@@ -3564,12 +3633,12 @@ export function formatUnixTimestamp(timestamp: any, format: string) {
 export function formatTimeInDay(seconds: any, format: string): string {
   // CHAL RAHA HAI???
   const formatRegex = format
-    .replace(/HH/, "\\d{2}")
-    .replace(/hh/, "\\d{2}")
-    .replace(/mm/, "\\d{2}")
-    .replace(/SS/, "\\d{2}")
-    .replace(/A/, "(AM|PM)")
-    .replace(/a/, "(am|pm)");
+    .replace(/HH/, '\\d{2}')
+    .replace(/hh/, '\\d{2}')
+    .replace(/mm/, '\\d{2}')
+    .replace(/SS/, '\\d{2}')
+    .replace(/A/, '(AM|PM)')
+    .replace(/a/, '(am|pm)');
 
   if (new RegExp(`^${formatRegex}$`).test(String(seconds))) {
     return String(seconds); // Return as is if already formatted correctly
@@ -3654,13 +3723,13 @@ export function changeDataInPolicy(
         isPresent(field['1240'].valRepresentation) &&
         isPresent(
           fValueTransformBasedOnValRepresentation[
-          field['1240'].valRepresentation
+            field['1240'].valRepresentation
           ]
         )
       ) {
         const transformObject =
           fValueTransformBasedOnValRepresentation[
-          field['1240'].valRepresentation
+            field['1240'].valRepresentation
           ];
         console.log('$USE UNIT', (field as any)?.unit);
         if (transformObject.useUnits) {
@@ -4022,9 +4091,9 @@ export function fieldValidationAccordingToValueType(
         }
         if (
           policyItem[1240].valRepresentation ==
-          REV_VAL_REPRESENTATION['DATE_PICKER'] ||
+            REV_VAL_REPRESENTATION['DATE_PICKER'] ||
           policyItem[1240].valRepresentation ==
-          REV_VAL_REPRESENTATION['DATE_TIME_PICKER']
+            REV_VAL_REPRESENTATION['DATE_TIME_PICKER']
         ) {
           inputValue = utcToEpoch(inputValue);
         }
@@ -4275,7 +4344,8 @@ export function applyAffectedv2(
   policy: any,
   commonService?: CommonService,
   resize = false,
-  checkPolicy?: boolean
+  checkPolicy?: boolean,
+  rowValue?: any
 ) {
   const aff = data.field;
   const commonservice = new CommonService();
@@ -4284,14 +4354,15 @@ export function applyAffectedv2(
 
   const genericPolicy = commonService?.getGenericGridsterPolicy();
   const gridsterPolicy = commonService?.getGridsterPolicy();
-  // console.log("Policy is given ", policy, " checkPolicy ", checkPolicy)
+  console.log('Policy is given ', policy, ' checkPolicy ', checkPolicy, aff);
+
   if (!!aff && !!aff.ref_id && !!aff.action) {
     // const affectee = field.affectee as Array<{
     //   ref_id: string;
     //   action: string;
     // }>;
     if (aff) {
-      let fieldDef;
+      let fieldDef: any;
       if (aff.ref_id.indexOf('header') != -1) {
         if (
           genericPolicy != undefined &&
@@ -4315,6 +4386,7 @@ export function applyAffectedv2(
         //   fieldDef = findFieldByKeyInPolicy(aff, navbarPolicy['header']);
         // }
       }
+
       if (!fieldDef && aff.ref_id.indexOf('body') != -1) {
         if (
           fieldDef == undefined &&
@@ -4373,11 +4445,13 @@ export function applyAffectedv2(
           fieldDef = findFieldByKeyInPolicy(aff, policy['footer']);
         }
       }
+
       // console.log("Per pol fieldDef is here ", structuredClone(fieldDef))
       if (!!fieldDef && !!fieldDef['1240'] && fieldDef['1240'].affected) {
         for (let aff of fieldDef['1240'].affected) {
           let reCalculate = false;
           const dependentFields = aff.dependentFields;
+
           if (dependentFields.length != 0) {
             let [dependentFieldData, dependentField] =
               getDependentFieldDataByFieldView(
@@ -4393,20 +4467,28 @@ export function applyAffectedv2(
               developerMode = false;
               commonService?.setDeveloperModeSubscription(developerMode);
             }
+            if (isPresent(rowValue))
+              console.log('affecteee 2 ', data, rowValue);
 
             console.log('$settings.developerModeSubscriptions', developerMode);
             // const developerAccess = commonService?.getDeveloperAccess()
             const magicModeAccess = commonService?.getMagicModeAccess();
             const workflowAccess = commonService?.getWorkflowAccess();
+            const roleLevel = commonService?.getRoleLevel();
 
             console.log(
               'Logging the visibility data',
               dependentFieldData,
               developerMode
             );
+
+            if (isPresent(rowValue)) {
+              dependentFieldData = rowValue;
+            }
             if (dependentFieldData) {
               dependentFieldData = {
                 ...dependentFieldData,
+                roleLevel: roleLevel,
                 developerAccess: developerAccess,
                 magicModeAccess: magicModeAccess,
                 workflowAccess: workflowAccess,
@@ -4414,11 +4496,21 @@ export function applyAffectedv2(
                 userCredentials: userCredentials,
               };
             }
+
             let exprReturn = evaluateFunction(
               aff.expr,
               dependentFieldData,
               dependentField
             );
+            if (isPresent(rowValue))
+              console.log(
+                'affecteee    ',
+                rowValue,
+                fieldDef.name,
+                dependentFieldData,
+                dependentFieldData,
+                exprReturn
+              );
             for (let expr in exprReturn) {
               if (!fieldDef.access_view) {
                 if (expr === 'edit.isEditable') delete exprReturn[expr];
@@ -4434,12 +4526,51 @@ export function applyAffectedv2(
               structuredClone(fieldDef),
               structuredClone(exprReturn)
             );
+            if (isPresent(rowValue))
+              console.log(
+                'affecteee 2 expr  ',
+                rowValue,
+                dependentFieldData,
+                exprReturn
+              );
 
             if (
+              isPresent(rowValue) &&
               Object.keys(exprReturn || {}).length != 0 &&
               !checkReturnKeyAreValid(exprReturn)
             ) {
               const unflattenExprR = unflattenExprReturn(exprReturn);
+              if (isPresent(rowValue['$affected'])) {
+                let rowIndex = rowValue['$affected'].findIndex((aff: any) => {
+                  if (aff.key == fieldDef.key) {
+                    return true;
+                  }
+                  return false;
+                });
+                if (rowIndex != -1) {
+                  rowValue['$affected'][rowIndex] = {
+                    ...unflattenExprR,
+                    key: fieldDef.key,
+                  };
+                } else {
+                  rowValue['$affected'].push({
+                    ...unflattenExprR,
+                    key: fieldDef.key,
+                  });
+                }
+              } else {
+                rowValue = {
+                  ...rowValue,
+                  $affected: [{ ...unflattenExprR, key: fieldDef.key }],
+                };
+              }
+              console.log('affected ', rowValue);
+            } else if (
+              Object.keys(exprReturn || {}).length != 0 &&
+              !checkReturnKeyAreValid(exprReturn)
+            ) {
+              const unflattenExprR = unflattenExprReturn(exprReturn);
+
               const updatedField = updateJSON(fieldDef, unflattenExprR);
               console.log(
                 'fieldDef supdate ',
@@ -4451,7 +4582,8 @@ export function applyAffectedv2(
               //! Commented bacause isVisible was behaving weirdly.
               // fieldDef = structuredClone(
               //   insertFieldViewsIntoScreenSize(updatedField),
-              // )https://prod.liveshare.vsengsaas.visualstudio.com/join?132EE0F7FD678D327DD182893FDCF7E5DD55;
+              // )
+
               console.log(
                 'fieldDef supdate',
                 structuredClone(fieldDef),
@@ -4480,6 +4612,9 @@ export function applyAffectedv2(
     }
     // for (let aff of affectee) {
     // }
+  }
+  if (isPresent(rowValue)) {
+    return rowValue;
   }
 }
 
@@ -4642,10 +4777,9 @@ export function changeValueAccordingToValueType(policy: any, values: any) {
         console.log('newValue ', newValue);
         values[value] = newValue;
       } else if (field.fType == 7) {
-
-        let newValue = values[value]
+        let newValue = values[value];
         if (typeof newValue == 'object') {
-          newValue = values[value]._id
+          newValue = values[value]._id;
         }
         console.log('newValue ', newValue, field.name);
         values[value] = newValue;

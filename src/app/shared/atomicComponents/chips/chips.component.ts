@@ -10,6 +10,9 @@ import {
 } from '@angular/core';
 import FieldInterface from 'src/app/utilities/interfaces/field.interface';
 import { VISIBILITY_ENUM } from 'src/app/utilities/constants/constants';
+import { Subscription } from 'rxjs';
+import { isPresent, updateJSON } from 'src/app/utilities/helpers';
+import { CommonService } from 'src/app/core/commonServices/common.service';
 
 @Component({
   selector: 'app-chips',
@@ -23,6 +26,10 @@ export class ChipsComponent implements OnChanges {
   @Output() chipRemoved = new EventEmitter<string>();
   @Output() valueChange = new EventEmitter<any>();
   @ViewChild('labelContent') labelContent!: ElementRef;
+  @Input() insideTableCard: boolean = false;
+  @Input() rowId!: number;
+  @Input() tableId!: string;
+  tableCardAffectedChangesSubscription!: Subscription;
   tooltipText: any = '';
 
   isHovered: boolean = false;
@@ -30,6 +37,9 @@ export class ChipsComponent implements OnChanges {
 
   iconElement!: FieldInterface;
   VISIBILITY_ENUM = VISIBILITY_ENUM;
+
+  constructor(private commonService: CommonService) {}
+
   removeChip(chip: string) {
     this.chipRemoved.emit(chip); // Remove chip
   }
@@ -53,6 +63,40 @@ export class ChipsComponent implements OnChanges {
     if (this.chips.length == 0 && this.tableInput == undefined) {
       // this.chips = this.element.fValue?.split(',') || [];
       this.chips.push(this.element.fValue || ['']);
+    }
+    if (this.tableInput !== undefined) {
+      this.tableCardAffectedChangesSubscription = this.commonService
+        .getTableCardAffectedChanges()
+        .subscribe((table: FieldInterface) => {
+          console.log(
+            '$tableCardAffectedChangesSubscription ',
+            this.element.name,
+            table._id,
+            this.rowId,
+            this.tableId
+          );
+
+          if (table._id == this.tableId) {
+            table.fValue.forEach((row: any) => {
+              if (this.tableId == '00056719')
+                console.log('$chips affected ', row.idx, row._id, this.rowId);
+              if (
+                (row.idx == this.rowId || row._id == this.rowId) &&
+                isPresent(row?.$affected)
+              ) {
+                row?.$affected?.forEach((aff: any) => {
+                  if (aff.key == this.element.key) {
+                    this.element = structuredClone(this.element);
+                    this.element = updateJSON(this.element, aff);
+                    console.log('$VALUS SETCHOS ', row, aff, this.element);
+                    this.chips = [];
+                    this.chips.push(this.element.fValue || ['']);
+                  }
+                });
+              }
+            });
+          }
+        });
     }
   }
   ngOnChanges(changes: SimpleChanges) {

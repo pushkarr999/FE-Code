@@ -14,7 +14,9 @@ import { IGroupBy } from 'src/app/utilities/interfaces/common.interface';
 import FieldInterface from 'src/app/utilities/interfaces/field.interface';
 import {
   addUnits,
+  applyAffectedv2,
   applyAffectee,
+  findObjectByKey,
   getCSSRuleValue,
   isPresent,
   newGETFormat,
@@ -55,7 +57,7 @@ export class TableGroupByComponent {
     this.checkAllListData(this.dataSource, val.value);
     console.log(
       'Table groupby select all data updated dataSource ',
-      this.dataSource,
+      this.dataSource
     );
   }
   @Input() sourceFieldView?: string = '';
@@ -95,8 +97,8 @@ export class TableGroupByComponent {
     private backendService: BackendService,
     private activatedRoute: ActivatedRoute,
     private router: Router,
-    private renderer: Renderer2,
-  ) { }
+    private renderer: Renderer2
+  ) {}
 
   ngOnInit() {
     this.isListView = this.router.url.includes('list');
@@ -120,7 +122,7 @@ export class TableGroupByComponent {
         } else {
           this.isMagicModeEnabled = false;
         }
-      },
+      }
     );
 
     if (this.element.childs) this.childs = this.element.childs;
@@ -142,11 +144,98 @@ export class TableGroupByComponent {
 
     this.idColumnPolicyForCTA = this.childs[IDKey];
     this.magicModeEnabled = this.commonService.getMagicMode();
-
     // this.dynamicHeight = this.dataSource.data.length * 52;
-
   }
 
+  applyAffecteeInTable(group: any) {
+    const gridsterPolicy: any = this.commonService.getGridsterPolicy();
+    console.log('$tablecard applyAffecteeInTable', gridsterPolicy['body']);
+    for (let table in gridsterPolicy['body']) {
+      console.log('$tablecard perPOl ', table);
+
+      for (let pol in gridsterPolicy['body'][table].childs) {
+        if (gridsterPolicy['body'][table].childs) {
+          const perPol = (gridsterPolicy['body'][table].childs as any)[pol];
+          console.log('$tablecard perPOl ', perPol);
+          if (
+            (!!perPol.affectee && perPol.affectee.length != 0) ||
+            (!!perPol['1240'] &&
+              !!perPol['1240'].affectee &&
+              perPol['1240'].affectee.length != 0)
+          ) {
+            const affectee: any = perPol.affectee;
+            console.log(
+              '$tablecard Per pol affectee is here $tablecard',
+              affectee
+            );
+            for (let aff of affectee) {
+              if (
+                !!aff.action &&
+                aff.action.includes(AFFECTED_ACTION['onLoad'])
+              ) {
+                console.log(
+                  'Logging the state of componentPolicy listview',
+                  gridsterPolicy,
+                  aff
+                );
+                const tableField =
+                  //  structuredClone(
+                  findObjectByKey(
+                    gridsterPolicy['body'],
+                    this.element.key + ''
+                  );
+                // );
+                group.childs?.data.find((rowValue: any) => {
+                  // commonService.setApplyAffectee(aff);
+                  if (gridsterPolicy != null && aff) {
+                    // setTimeout(() => {
+                    rowValue = applyAffectedv2(
+                      { field: aff },
+                      gridsterPolicy,
+                      this.commonService,
+                      false,
+                      true,
+                      rowValue
+                    );
+                    tableField.fValue = group.childs.data.map((row: any) => {
+                      if (
+                        (row.idx !== undefined &&
+                          rowValue.idx !== undefined &&
+                          row.idx === rowValue.idx) ||
+                        (row.idx === undefined &&
+                          rowValue.idx === undefined &&
+                          row._id === rowValue._id)
+                      ) {
+                        console.log(
+                          '$changing row due to affected ',
+                          row,
+                          rowValue,
+                          row.idx == rowValue.idx,
+                          row._id == rowValue._id
+                        );
+                        row = rowValue;
+                      }
+                      console.log(row, 'HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH');
+                      return row;
+                    });
+                    group.childs.data = tableField.fValue;
+                    console.log('$tablecard $rowID ', tableField._id, rowValue);
+
+                    this.commonService.setTableCardAffectedChanges(tableField);
+                    // }, 5000);
+                  }
+                });
+
+                // if (!!genericPolicy) {
+                //   applyAffectedv2({ field: aff }, genericPolicy);
+                // }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
   panelOpened($group: any) {
     // this.updateAllHeights(false, null);
     // this.updateParentHeights(group);
@@ -178,7 +267,7 @@ export class TableGroupByComponent {
     query: any,
     projection: any,
     fieldviews_id: string[],
-    group: any,
+    group: any
   ) {
     const tableKeys = this.commonService.getTableKeys();
     const { limit: limitC, sort: sortC } = this.commonService.getLimitAndSort();
@@ -212,7 +301,7 @@ export class TableGroupByComponent {
       '',
       skip,
       limit,
-      sort,
+      sort
     );
 
     console.log(
@@ -223,7 +312,7 @@ export class TableGroupByComponent {
       structuredClone(projection),
       query,
       ' newFieldFormat ',
-      structuredClone(newFieldFormat),
+      structuredClone(newFieldFormat)
     );
 
     const userCredentials = this.commonService.getUserCredentials();
@@ -238,7 +327,7 @@ export class TableGroupByComponent {
             newFieldFormat[tableKey.key]['search'] =
               newFieldFormat[tableKey.key]['search'] != undefined
                 ? newFieldFormat[tableKey.key]['search'] +
-                ` ${fObj.key} regex '${fObj.editableValue}'`
+                  ` ${fObj.key} regex '${fObj.editableValue}'`
                 : `${fObj.key} regex '${fObj.editableValue}'`;
           } else if (fObj.type == 'operator') {
             newFieldFormat[tableKey.key]['search'] =
@@ -252,8 +341,9 @@ export class TableGroupByComponent {
         filterObj.searchText != undefined &&
         filterObj.searchText.length > 0
       ) {
-        newFieldFormat[tableKey.key]['search'] =
-          `name regex '${filterObj.searchText}'`;
+        newFieldFormat[tableKey.key][
+          'search'
+        ] = `name regex '${filterObj.searchText}'`;
       } else if (
         filterObj.search != undefined &&
         (filterObj as any).search.length > 0
@@ -297,23 +387,27 @@ export class TableGroupByComponent {
       if (group.groupby.query) {
         newFieldFormat[tableKey.key]['query'] += group.groupby.query;
         if (queryField) {
-          newFieldFormat[tableKey.key]['query'] += ` and ${queryField} ${group.value == 'Others' ? 'exists' : 'eq'
-            } ${group.value == 'Others'
+          newFieldFormat[tableKey.key]['query'] += ` and ${queryField} ${
+            group.value == 'Others' ? 'exists' : 'eq'
+          } ${
+            group.value == 'Others'
               ? false
               : typeof group.value === 'string'
-                ? "'" + group.value + "'"
-                : group.value
-            }`;
+              ? "'" + group.value + "'"
+              : group.value
+          }`;
         }
       } else {
         if (queryField) {
-          newFieldFormat[tableKey.key]['query'] += `${queryField} ${group.value == 'Others' ? 'exists' : 'eq'
-            } ${group.value == 'Others'
+          newFieldFormat[tableKey.key]['query'] += `${queryField} ${
+            group.value == 'Others' ? 'exists' : 'eq'
+          } ${
+            group.value == 'Others'
               ? false
               : typeof group.value === 'string'
-                ? "'" + group.value + "'"
-                : group.value
-            }`;
+              ? "'" + group.value + "'"
+              : group.value
+          }`;
         }
       }
     });
@@ -357,7 +451,7 @@ export class TableGroupByComponent {
     // this.commonService.setTableDataLoader(true);
     this.backendService.readv4(data).subscribe(
       (result: any) => {
-        group.loading = true;
+        // group.loading = true;
         console.log('!! response from read', result);
         // makeGridsterPolicy()
 
@@ -382,27 +476,25 @@ export class TableGroupByComponent {
               const valueReturn = parseTypeSelectionAndM2MField(col, fV, true);
               fV[col.key as string] = valueReturn;
 
-
               if (
                 col &&
                 col['1240'] &&
                 isPresent(col['1240'].valRepresentation) &&
                 isPresent(
                   fValueTransformBasedOnValRepresentation[
-                  col['1240'].valRepresentation
+                    col['1240'].valRepresentation
                   ]
                 )
               ) {
                 const transformObject =
                   fValueTransformBasedOnValRepresentation[
-                  col['1240'].valRepresentation
+                    col['1240'].valRepresentation
                   ];
                 console.log('$USE UNIT', (col as any)?.unit);
                 if (transformObject.useUnits) {
                   addUnits(col);
                 }
               }
-
             });
             // Object.values(this.childs).forEach((col) => {
             //   let currentX = 0;
@@ -414,10 +506,8 @@ export class TableGroupByComponent {
 
             // })
 
-
-
-            console.log('$groupBy value ', listTable, fV,);
-          })
+            console.log('$groupBy value ', listTable, fV);
+          });
           if (!!listTable && Array.isArray(listTable)) {
             group.opened = true;
             if (!group.childs) group.childs = {};
@@ -440,6 +530,7 @@ export class TableGroupByComponent {
               return { ...d };
             });
             // group.childs.data = structuredClone(group.childs.data);
+
             group.childs.sfg_type =
               grpArr.length > 0 || currGrp ? 'group' : 'list';
             group.childs.parentValue =
@@ -451,80 +542,80 @@ export class TableGroupByComponent {
 
             if (group.childs.sfg_type == 'list' && !!this.childs) {
               setTimeout(() => {
-                const sortedKeys:any = Object.keys(this.childs)
+                const sortedKeys: any = Object.keys(this.childs)
                   .sort(
                     (a, b) =>
                       this.childs[a]['1240'].layout.x -
-                      this.childs[b]['1240'].layout.y,
+                      this.childs[b]['1240'].layout.y
                   )
-                  .forEach((ch, index) => {                    
+                  .forEach((ch, index) => {
                     if (
                       this.childs[ch]['1240'] &&
-                      (
-                        (this.childs[ch]['1240'] &&
-                          this.childs[ch]['1240'].isVisible))
+                      this.childs[ch]['1240'] &&
+                      this.childs[ch]['1240'].isVisible
                     ) {
-                      group.childs.data.forEach((d: any) => {
-                        // this.parseTableData(this.childs[ch], d);
-                      });
                       const id = `${this.childs[ch].fieldviews_id}${this.childs[ch]._id}${group.childs.parentValue}groupby`;
-                      // console.log(
-                      //   'Table groupby in getViewData element id ',
-                      //   id
-                      // );
                       const rowItem = document.getElementById(id);
-                      // console.log(
-                      //   'Table groupby in getViewData row item ',
-                      //   rowItem
-                      // );
-                      if (!!rowItem) {
 
-                        // if cols of any column is 0 then we are giving it 5 
+                      if (!!rowItem) {
+                        // if cols of any column is 0 then we are giving it 5
                         const gridWidth = getCSSRuleValue(
-                          `.gs-${this.totalColumns} > .grid-stack-item[gs-w="${this.childs[ch]['1240'].layout.cols || 5}"]`,
-                          'width',
+                          `.gs-${this.totalColumns} > .grid-stack-item[gs-w="${
+                            this.childs[ch]['1240'].layout.cols || 5
+                          }"]`,
+                          'width'
                         );
                         console.log(
                           'Table groupby in getViewData gridWidth ',
-                          gridWidth, this.childs[ch], this.totalColumns,
+                          gridWidth,
+                          this.childs[ch],
+                          this.totalColumns
                         );
                         if (gridWidth) {
                           const actualWidth = parseFloat(
-                            gridWidth.slice(0, gridWidth.length - 1),
+                            gridWidth.slice(0, gridWidth.length - 1)
                           );
 
                           this.renderer.setStyle(
                             rowItem,
                             'width',
-                            `${actualWidth}%`,
+                            `${actualWidth}%`
                           );
                         }
                       }
+
+                      if (
+                        rowItem &&
+                        rowItem.parentElement &&
+                        index == Object.keys(this.childs).length - 1
+                      ) {
+                        rowItem.parentElement.classList.add('show');
+                      }
+                      // console.log("GET EXPANSION PANEL",document.getElementById("expansion_panel"+index+group.g_id));
                     }
-                    
-                    
                   });
-                  group.loading = false;                  
+                // group.loading = false;
               }, 100);
               this.listCheckboxEvent.emit(false);
-            }else{
-              group.loading = false;
+            } else {
+              // group.loading = false;
             }
             group.noData = false;
           } else {
             group.noData = true;
-            group.loading = false;
+            // group.loading = false;
           }
           // if (this.activatePage == 1)
           // this.findGroupForLoding(this.dataSource, group, false);
+          this.applyAffecteeInTable(group);
 
-
-          // group.loading = false;
+          group.loading = false;
           console.log(
             'Table groupby in getViewData updated group ',
-            structuredClone(group), this.childs,
+            // structuredClone(group),
+            this.childs,
             ' display column ',
-            this.displayColumns,
+            this.displayColumns
           );
         }
       },
@@ -535,7 +626,7 @@ export class TableGroupByComponent {
         group.noData = true;
         group.loading = false;
         console.log('!! error from read', error);
-      },
+      }
     );
   }
 
@@ -552,7 +643,7 @@ export class TableGroupByComponent {
     this.removeIdsFromSelectIdsAfterGroupClose(group);
 
     const isAllSelect = this.visibleIds.every((vI) =>
-      this.selectedIds.includes(vI),
+      this.selectedIds.includes(vI)
     );
 
     if (this.selectedIds.length === 0) {
@@ -650,7 +741,7 @@ export class TableGroupByComponent {
     row: any,
     index: number,
     data: Array<Record<string, any>>,
-    event?: Event,
+    event?: Event
   ) {
     console.log('Table Clicked', structuredClone(column), row, event);
     if (event != undefined) event.stopPropagation();
@@ -691,7 +782,7 @@ export class TableGroupByComponent {
             '!!IMP Unkown row is getting selected ',
             row,
             ' column ',
-            column,
+            column
           );
           // this.element.fValue.forEach((value: any, index: number) => {
           //   this.element.fValue[index]['check'] = this.selectAllCheckBox;
@@ -715,7 +806,7 @@ export class TableGroupByComponent {
           }
 
           const isAllSelect = this.visibleIds.every((vI) =>
-            this.selectedIds.includes(vI),
+            this.selectedIds.includes(vI)
           );
           this.listCheckboxEvent.emit(isAllSelect);
 
@@ -742,7 +833,7 @@ export class TableGroupByComponent {
         if (column.visible_edit_affectee) {
           applyAffectee(
             column.visible_edit_affectee as Array<string>,
-            this.commonService,
+            this.commonService
           );
         }
         if (column.affectee) {
@@ -782,7 +873,7 @@ export class TableGroupByComponent {
         index,
         cta,
         this.clickedCheckBoxes,
-        this.element.fValue,
+        this.element.fValue
       );
     }
   }
@@ -798,7 +889,7 @@ export class TableGroupByComponent {
     }
     console.log(
       '$tablegroup closingpanel emitting from tablegb ',
-      $group.check,
+      $group.check
     );
     $event.stopPropagation();
     // this.commonService.getItemsPerPage() != undefined
@@ -866,7 +957,7 @@ export class TableGroupByComponent {
   parseTableData(
     element: FieldInterface,
     tableData: any,
-    table: boolean = false,
+    table: boolean = false
   ) {
     if (
       element[1240] != undefined &&
@@ -881,7 +972,7 @@ export class TableGroupByComponent {
           case REV_TYPE_ENUM['SELECTION']:
             const keyValue = tableData[element.key as string];
             const valOpValue = element.valueOptions?.find(
-              (vop) => vop.key === keyValue,
+              (vop) => vop.key === keyValue
             )?.label;
             tableData[element.key as string] =
               valOpValue != undefined ? valOpValue : table ? '--' : null;
@@ -889,10 +980,14 @@ export class TableGroupByComponent {
           case REV_TYPE_ENUM['BOOLEAN']:
             const keyValueBOOLEAN = tableData[element.key as string];
             const valOpValueBOOLEAN = element.valueOptions?.find(
-              (vop) => vop.key === keyValueBOOLEAN,
+              (vop) => vop.key === keyValueBOOLEAN
             )?.label;
             tableData[element.key as string] =
-              valOpValueBOOLEAN != undefined ? valOpValueBOOLEAN : table ? '--' : null;
+              valOpValueBOOLEAN != undefined
+                ? valOpValueBOOLEAN
+                : table
+                ? '--'
+                : null;
             break;
           case REV_TYPE_ENUM['MANY2ONE']: //Implement for many2many and one2many but for many2many it is getting multi fields because relation is with key
             if (
@@ -905,25 +1000,26 @@ export class TableGroupByComponent {
               let ampm = hours >= 12 ? 'PM' : 'AM';
               const ist_time = `${String($time.getDate()).padStart(
                 2,
-                '0',
+                '0'
               )}/${String($time.getMonth() + 1).padStart(2, '0')}/${String(
-                $time.getFullYear(),
+                $time.getFullYear()
               ).padStart(2, '0')}, ${String(
-                hours % 12 ? hours % 12 : 12,
+                hours % 12 ? hours % 12 : 12
               ).padStart(2, '0')}:${String($time.getMinutes()).padStart(
                 2,
-                '0',
+                '0'
               )} ${ampm}`;
-              tableData[element.key as string] = ` ${tableData[element.key as string].value
-                } \n \n ${ist_time} `;
+              tableData[element.key as string] = ` ${
+                tableData[element.key as string].value
+              } \n \n ${ist_time} `;
             } else {
               tableData[element.key as string] =
                 tableData[element.key as string] != undefined &&
-                  tableData[element.key as string].name != undefined //!REVERETED AGAIN TO LABEL because for now backend sends label
+                tableData[element.key as string].name != undefined //!REVERETED AGAIN TO LABEL because for now backend sends label
                   ? tableData[element.key as string].name
                   : tableData
-                    ? '--'
-                    : null;
+                  ? '--'
+                  : null;
             }
             break;
           case REV_TYPE_ENUM['MANY2MANY']:
@@ -948,8 +1044,8 @@ export class TableGroupByComponent {
               tableData[element.key as string] != undefined
                 ? tableData[element.key as string]
                 : table
-                  ? '--'
-                  : null;
+                ? '--'
+                : null;
             break;
         }
       } else if (
@@ -1007,7 +1103,7 @@ export class TableGroupByComponent {
         ) {
           const groupInDataSource: any = this.matchGroupInDataSource(
             dS.childs.data,
-            group,
+            group
           );
           if (groupInDataSource) {
             return groupInDataSource;
@@ -1038,10 +1134,10 @@ export class TableGroupByComponent {
     if (group.childs) {
       if (group.childs.data && group.childs.sfg_type === 'list') {
         this.selectedIds = this.selectedIds.filter(
-          (sI) => !group.childs.data.find((chd: any) => chd._id === sI),
+          (sI) => !group.childs.data.find((chd: any) => chd._id === sI)
         );
         this.visibleIds = this.visibleIds.filter(
-          (vI) => !group.childs.data.find((chd: any) => chd._id === vI),
+          (vI) => !group.childs.data.find((chd: any) => chd._id === vI)
         );
         this.commonService.setDeleteTableItems(this.selectedIds);
       } else {
@@ -1062,7 +1158,7 @@ export class TableGroupByComponent {
     pageValue.group = { ...pageValue.group, loading: true };
     let groupFromDatasource: any = this.matchGroupInDataSource(
       this.dataSource,
-      pageValue.group,
+      pageValue.group
     );
     if (groupFromDatasource) {
       Object.keys(pageValue.group).forEach((grp) => {
@@ -1076,7 +1172,7 @@ export class TableGroupByComponent {
         [],
         this.projection,
         this.fieldviews_id,
-        groupFromDatasource,
+        groupFromDatasource
       );
     }
   }

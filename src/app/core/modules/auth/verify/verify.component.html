@@ -42,7 +42,9 @@
   >
     <mat-icon style="width: 3rem; height: 3rem" [svgIcon]="'tick'"></mat-icon>
     <div class="header">{{ invitationTitle }}</div>
-    <div class="subtitle">You will be navigated to Sign In Page in {{navigationTimeLeft}} seconds</div>
+    <div class="subtitle">
+      You will be navigated to Sign In Page in {{ navigationTimeLeft }} seconds
+    </div>
   </div>
   <div class="verifying" *ngIf="!hasVerificationFailed && isVerifyMail">
     <div class="header">{{ title }}</div>

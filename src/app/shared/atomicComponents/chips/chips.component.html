@@ -1,4 +1,4 @@
-<div class="chipsContainer" >
+<div class="chipsContainer" *ngIf="element['1240']?.isVisible">
   <div
     class="labelAndIcon"
     *ngIf="
@@ -117,8 +117,8 @@
           chip && chip == 'Online'
             ? 'green'
             : chip && chip == 'Offline'
-              ? 'red'
-              : 'red'
+            ? 'red'
+            : 'red'
         "
       >
       </mat-icon>

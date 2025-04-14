@@ -54,7 +54,7 @@
     <div
       class="grid-stack-item sections"
       *ngFor="
-        let section of filterPolicy['body'] | keyvalue: compareFn;
+        let section of filterPolicy['body'] | keyvalue : compareFn;
         let i = index
       "
       [attr.gs-x]="section.value['1240'].layout.x"
@@ -145,6 +145,7 @@
                       valRepresentation: 0,
                       name: filter.name,
                       visibility: 1,
+                      '1240':{isVisible:true},
                       edit: { isEditable: true },
                       skipValidation: true,
                       key: ele.value.key,
@@ -181,6 +182,7 @@
                       name: group.name,
                       visibility: 1,
                       edit: { isEditable: true },
+                      '1240':{isVisible:true},
                       skipValidation: true,
                       key: ele.value.key,
                     }"
@@ -207,7 +209,7 @@
             class="footerButtons"
             (click)="buttonClicked(ele.value, $event)"
             *ngIf="ele.value['1240'].valRepresentation === 2"
-            [element]="ele.value['1240']"
+            [element]="ele.value"
           ></app-button>
 
           <!-- <div gs-autoPosition="false" class="grid-stack-content">{{ele.value.label}}</div> -->

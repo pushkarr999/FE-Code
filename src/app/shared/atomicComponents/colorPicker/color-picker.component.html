@@ -74,9 +74,14 @@
   </div>
 
   <mat-form-field
-    [matMenuTriggerFor]="!magicModeEnabled ? colorMenu : null"
+    [matMenuTriggerFor]="
+      !magicModeEnabled && element.edit && element.edit?.isEditable
+        ? colorMenu
+        : null
+    "
     #menuTrigger="matMenuTrigger"
     (click)="setViewMode()"
+    [disabled]="(element.edit && !element.edit?.isEditable) || magicModeEnabled"
     *ngIf="
       element &&
       ((element[1240] &&
@@ -120,7 +125,9 @@
         [value]="displayLabel"
         matInput
         [placeholder]="element.placeHolder || 'Pick a Color'"
-        [disabled]="magicModeEnabled || element.canEdit == false"
+        [disabled]="
+          (element.edit && !element.edit?.isEditable) || magicModeEnabled
+        "
         style="cursor: pointer"
       />
     </div>

@@ -16,12 +16,12 @@ import { skip, Subscription } from 'rxjs';
 import { MatDialog } from '@angular/material/dialog';
 import { MagicSeeMoreComponent } from 'src/app/core/modules/magic/magic-see-more/magic-see-more.component';
 import {
-  KEYS_WITH_BINDING_ON_KEY,
   REV_TYPE_ENUM,
   TYPE_ENUM_ICON,
 } from 'src/app/utilities/constants/constants';
-import { SeeMoreModalComponent } from 'src/app/shared/atomicComponents/seeMoreModal/seeMoreModal.component';
 import { formatUnixTimestamp } from 'src/app/utilities/helpers';
+import { ToasterComponent } from 'src/app/shared/atomicComponents/toaster/toaster.component';
+import { MatSnackBar } from '@angular/material/snack-bar';
 
 @Component({
   selector: 'app-magic-dropdown',
@@ -36,6 +36,7 @@ export class MagicDropdownComponent implements OnChanges {
     private backendService: BackendService,
     private router: Router,
     private dialog: MatDialog,
+    private snackBar: MatSnackBar,
   ) {}
 
   queryParamsSubscription!: Subscription;
@@ -142,7 +143,6 @@ export class MagicDropdownComponent implements OnChanges {
       this.element.edit!.isEditable = false;
     }
 
-    // if((KEYS_WITH_BINDING_ON_KEY.fields.includes(this.element.key as string) && (this.element.fType == REV_TYPE_ENUM["MANY2MANY"] || this.element.fType == REV_TYPE_ENUM["MANY2ONE"])) || this.element.fType == REV_TYPE_ENUM["SELECTION"] || this.element.fType == REV_TYPE_ENUM["MULTI_SELECTION"] || this.element.fType == REV_TYPE_ENUM['INTEGER'] || this.element.fType == undefined) {
     this.idOrKey = 'key';
     // }
     // else{
@@ -926,6 +926,33 @@ export class MagicDropdownComponent implements OnChanges {
     let query = `state eq 0`;
     apiInput.fields.listTable['query'] = query;
 
+    const navbarFieldsData = this.commonService?.getNavbarFieldsData();
+    // 🔄 Find related modals for each source
+    const roleId = this.commonService?.getUserCredentials().roleId;
+    const relatedModal = navbarFieldsData?.find(
+      (field: any) => field.key === apiInput.collection,
+    );
+    console.log('$noACCESS ', roleId, relatedModal?.access);
+    if (
+      relatedModal &&
+      relatedModal.accessControl &&
+      !relatedModal?.access['updt']?.includes(roleId)
+    ) {
+      this.isLoading = false;
+      this.isEmpty = true;
+      this.snackBar.openFromComponent(ToasterComponent, {
+        duration: 5000,
+        horizontalPosition: 'start',
+        verticalPosition: 'bottom',
+        data: {
+          isError: true,
+          title: 'An error has occurred',
+          message: `You do not  have access to ${relatedModal.name} collection`,
+        },
+      });
+      return;
+    }
+
     this.backendService.readv4(apiInput).subscribe(
       (result) => {
         if (result.result.data.listTable) {
@@ -983,6 +1010,7 @@ export class MagicDropdownComponent implements OnChanges {
           result.result.data.paginator + this.element.valueOptions?.length;
         this.updatedValueOption();
         this.isLoading = false;
+
         // this.isEmpty = false;
       },
       (error) => {

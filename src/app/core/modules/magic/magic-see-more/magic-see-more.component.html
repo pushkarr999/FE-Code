@@ -58,8 +58,8 @@
               type="checkbox"
               style="cursor: pointer"
               [(ngModel)]="element.check"
-              (click)="onChecked(element)"
             />
+            <!-- (click)="onChecked(element)" -->
           </td>
         </ng-container>
 
@@ -131,6 +131,13 @@
           mat-row
           *matRowDef="let row; columns: displayedColumns"
           class="custom-data-row"
+          [ngClass]="{
+            'highlight-row': hoveredRow === row && !row.check,
+            'selected-row': row.check,
+          }"
+          (click)="onChecked(row)"
+          (mouseenter)="hoveredRow = row"
+          (mouseleave)="hoveredRow = null"
         ></tr>
       </table>
 

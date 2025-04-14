@@ -24,11 +24,106 @@
   </div>
 
   <div class="tableDetailView border-radius-6px">
-    <div class="tableHeaderHC" *ngIf="!tableCardLoading">
+    <div class="noAccess" *ngIf="noAcesss">
+      Sorry, You dont have access to
+      {{ this.relatedCollectionName }}
+      collection
+    </div>
+    <div class="tableHeaderHC" *ngIf="!tableCardLoading && !noAcesss">
       <!-- <p class="tableTitleNew">{{ element.name }}</p> -->
+      <!-- <ng-container  *ngFor="let item of (gridstackPolicy['header'] | keyvalue)" class="newASD"> -->
+      <!-- </ng-container> -->
+      <div
+        *ngIf="
+          gridstackPolicy &&
+          gridstackPolicy['header'] &&
+          element &&
+          element.headerContents
+        "
+        class="external"
+      >
+        <div class="textTitleClass">
+          <div
+            *ngIf="
+              element &&
+              element.headerContents &&
+              element.headerContents.includes(0)
+            "
+          >
+            <app-label-text
+              [showToolTip]="true"
+              [item]="textTitleElement['1240']"
+            ></app-label-text>
+          </div>
+        </div>
+        <div class="headerElementsClass">
+          <div
+            style="padding-right: 8px"
+            *ngIf="
+              element &&
+              element.headerContents &&
+              element.headerContents.includes(1)
+            "
+          >
+            <app-icon [element]="fetchDataButton"></app-icon>
+          </div>
+          <div
+            style="padding-right: 4px"
+            *ngIf="
+              element &&
+              element.headerContents &&
+              element.headerContents.includes(2)
+            "
+          >
+            <app-paginator [element]="paginatorElement['1240']"></app-paginator>
+          </div>
+          <div
+            style="padding-right: 4px"
+            *ngIf="
+              element &&
+              element.headerContents &&
+              element.headerContents.includes(7)
+            "
+          >
+            <app-toggle
+              [element]="toggleButtonElement"
+              [hideLabel]="true"
+            ></app-toggle>
+          </div>
+          <div
+            style="padding-right: 8px"
+            *ngIf="
+              element &&
+              element.headerContents &&
+              element.headerContents.includes(8)
+            "
+          >
+            <app-icon [element]="saveButtonElement"></app-icon>
+          </div>
+          <div
+            *ngIf="
+              element &&
+              element.headerContents &&
+              (element.headerContents.includes(3) ||
+                element.headerContents.includes(4) ||
+                element.headerContents.includes(5) ||
+                element.headerContents.includes(6) ||
+                element.headerContents.includes(9) ||
+                element.headerContents.includes(10))
+            "
+          >
+            <app-icon [element]="kebabMenuElement"></app-icon>
+          </div>
+        </div>
+      </div>
 
       <app-ui-builder
-        *ngIf="gridstackPolicy && gridstackPolicy['header']"
+        *ngIf="
+          gridstackPolicy &&
+          gridstackPolicy['header'] &&
+          element &&
+          element.headerContents == undefined
+        "
         style="height: 48px; width: 100%"
         [bgColor]="'white'"
         [gridsterPolicy]="gridstackPolicy['header']"
@@ -41,6 +136,7 @@
         [isInsideTableCard]="true"
         [sourceFieldView]="element.fieldviews_id"
       ></app-ui-builder>
+
       <app-ui-builder
         *ngIf="gridstackPolicy && gridstackPolicy['body']"
         style="height: calc(100% - 48px); width: 100%"

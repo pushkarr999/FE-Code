@@ -8,7 +8,10 @@ import {
   SimpleChanges,
 } from '@angular/core';
 import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
+import { Subscription } from 'rxjs';
+import { CommonService } from 'src/app/core/commonServices/common.service';
 import { VISIBILITY_ENUM } from 'src/app/utilities/constants/constants';
+import { isPresent, updateJSON } from 'src/app/utilities/helpers';
 import FieldInterface from 'src/app/utilities/interfaces/field.interface';
 
 @Component({
@@ -26,7 +29,10 @@ import FieldInterface from 'src/app/utilities/interfaces/field.interface';
 export class ToggleChipComponent implements ControlValueAccessor {
   @Input() element!: FieldInterface;
   @Input() magicModeEnabled!: boolean;
-
+  @Input() insideTableCard: boolean = false;
+  @Input() rowId!: number;
+  @Input() tableId!: string;
+  tableCardAffectedChangesSubscription!: Subscription;
   @Input() tableInput!: any;
   @Output() valueChange = new EventEmitter<any>();
 
@@ -36,7 +42,7 @@ export class ToggleChipComponent implements ControlValueAccessor {
   tooltipText: any = '';
 
   VISIBILITY_ENUM = VISIBILITY_ENUM;
-
+  constructor(private commonService: CommonService) {}
   ngOnInit() {
     //assigning default value for boolean type
     if (this.element.fType == 0 && this.element.fValue == null) {
@@ -51,6 +57,35 @@ export class ToggleChipComponent implements ControlValueAccessor {
     }
 
     this.setCaptions();
+    if (this.tableInput !== undefined) {
+      this.tableCardAffectedChangesSubscription = this.commonService
+        .getTableCardAffectedChanges()
+        .subscribe((table: FieldInterface) => {
+          console.log(
+            '$tableCardAffectedChangesSubscription ',
+            this.element.name,
+            table._id,
+            this.rowId,
+            this.tableId
+          );
+          if (table._id == this.tableId) {
+            table.fValue.forEach((row: any) => {
+              if (
+                (row.idx == this.rowId || row._id == this.rowId) &&
+                isPresent(row?.$affected)
+              ) {
+                row?.$affected?.forEach((aff: any) => {
+                  if (aff.key == this.element.key) {
+                    this.element = structuredClone(this.element);
+                    this.element = updateJSON(this.element, aff);
+                    console.log('$VALUS SET ', row, this.element);
+                  }
+                });
+              }
+            });
+          }
+        });
+    }
   }
 
   ngOnChanges(changes: SimpleChanges) {

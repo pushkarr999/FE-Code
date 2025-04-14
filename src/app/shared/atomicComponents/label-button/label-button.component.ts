@@ -31,7 +31,7 @@ export class LabelButtonComponent implements ControlValueAccessor {
   private onTouched: () => void = () => {};
   constructor(
     private dialog: MatDialog,
-    private commonService: CommonService,
+    private commonService: CommonService
   ) {}
 
   ngOnInit(): void {
@@ -63,6 +63,7 @@ export class LabelButtonComponent implements ControlValueAccessor {
         width: '70px !important',
         'justify-content': 'space-around !important',
       },
+      1240: { isVisible: true },
       fIcon: this.element['1240'].fIcon + '',
       valRepresentation: 2,
     };
@@ -97,7 +98,7 @@ export class LabelButtonComponent implements ControlValueAccessor {
         },
         valueType: valueType,
         title: this.selectedElement?.name,
-        inMagicModal: this.inMagicModal
+        inMagicModal: this.inMagicModal,
       },
     });
   }

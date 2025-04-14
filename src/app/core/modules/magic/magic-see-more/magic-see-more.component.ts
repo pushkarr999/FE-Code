@@ -6,10 +6,7 @@ import { Subscription } from 'rxjs';
 import { BackendService } from 'src/app/core/commonServices/backend.service';
 import { CommonService } from 'src/app/core/commonServices/common.service';
 import { ToasterComponent } from 'src/app/shared/atomicComponents/toaster/toaster.component';
-import {
-  KEYS_WITH_BINDING_ON_KEY,
-  REV_TYPE_ENUM,
-} from 'src/app/utilities/constants/constants';
+import { REV_TYPE_ENUM } from 'src/app/utilities/constants/constants';
 import FieldInterface from 'src/app/utilities/interfaces/field.interface';
 
 @Component({
@@ -30,27 +27,32 @@ export class MagicSeeMoreComponent {
   isMultiple = false;
   selectedItems: any[] = [];
   closeButtonPolicy: { [key: string]: any } = {
-    theme: {
-      color: '#6C757D',
-      '--button-background-color': '#EAF1F8',
-      '--button-hover-color': '#DEE2E6',
-      '--button-click-color': '#CED4DA',
-    },
-    // theme: {
-    //   'background-color': '#282B2E',
-    //   color: 'red',
-    //   'margin-right': '1rem',
-    // },
-    valRepresentation: 2,
-    fIcon: 'modalcross',
-    name: '',
-    visibility: 1,
     edit: {
-      isEditable: false,
+      isEditable: true,
     },
-    stroke: false,
-    white: true,
-    elementType: 11,
+    '1240': {
+      theme: {
+        color: '#6C757D',
+        '--button-background-color': '#EAF1F8',
+        '--button-hover-color': '#DEE2E6',
+        '--button-click-color': '#CED4DA',
+      },
+      // theme: {
+      //   'background-color': '#282B2E',
+      //   color: 'red',
+      //   'margin-right': '1rem',
+      // },
+      valRepresentation: 2,
+      fIcon: 'modalcross',
+      name: '',
+      visibility: 1,
+      edit: {
+        isEditable: false,
+      },
+      stroke: false,
+      white: true,
+      elementType: 11,
+    },
   };
   filterElement: FieldInterface & { page_type: string } = {
     valRepresentation: 10,
@@ -60,6 +62,8 @@ export class MagicSeeMoreComponent {
   };
   dataSource: any = [];
   tempDataSource: any = [];
+
+  hoveredRow: any;
 
   groupByPaginationSubscription!: Subscription;
   getSearchTextSubscription!: Subscription;
@@ -671,7 +675,6 @@ export class MagicSeeMoreComponent {
     let returnData: any;
     let valueoptions: any[];
     let keyToMap = '_id';
-    const keyArray: any = KEYS_WITH_BINDING_ON_KEY;
     if (this.selectedItems && this.selectedItems.length > 0) {
       if (this.isMultiple) {
         returnData = this.selectedItems.map((sI) => sI.key);

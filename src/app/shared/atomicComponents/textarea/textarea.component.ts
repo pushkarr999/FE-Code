@@ -6,6 +6,7 @@ import {
   SimpleChanges,
   ElementRef,
   ViewChild,
+  OnDestroy,
 } from '@angular/core';
 import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
 import { MatDialog, MatDialogRef } from '@angular/material/dialog';
@@ -21,6 +22,7 @@ import {
   VISIBILITY_ENUM,
 } from 'src/app/utilities/constants/constants';
 import { Router } from '@angular/router';
+import { isPresent, updateJSON } from 'src/app/utilities/helpers';
 
 @Component({
   selector: 'app-textarea',
@@ -34,23 +36,28 @@ import { Router } from '@angular/router';
     },
   ],
 })
-export class TextareaComponent implements ControlValueAccessor {
+export class TextareaComponent implements ControlValueAccessor, OnDestroy {
   isObject: boolean = false;
   constructor(
     public dialogRef: MatDialogRef<PopupComponent>,
     private dialog: MatDialog,
     private commonService: CommonService,
-    private router: Router,
+    private router: Router
   ) {}
   @Input() magicModeEnabled: boolean = false;
   @Input() element!: FieldInterface;
   @Input() selectedElement!: any;
+  @Input() typeId!: any;
   @Input() viewMapId!: string;
   @Input() inMagicModal: boolean = false;
   @Output() valueChange = new EventEmitter<any>();
   @Input() tableInput!: any;
   @ViewChild('labelContent') labelContent!: ElementRef;
   @Input() parentComponent!: string;
+  @Input() insideTableCard: boolean = false;
+  @Input() rowId!: number;
+  @Input() tableId!: string;
+  tableCardAffectedChangesSubscription!: Subscription;
   tooltipText: any = '';
 
   chips: string[] = [];
@@ -88,19 +95,31 @@ export class TextareaComponent implements ControlValueAccessor {
   }
 
   openExpressionBuilder() {
+    let isInsideTable = false;
+    if (this.tableInput != undefined) {
+      isInsideTable = true;
+    }
     if (this.magicModeEnabled && !this.inMagicModal) {
       this.dialogRef = this.dialog.open(MagicExpressionBuilderComponent, {
         height: '75vh', // '80%', // 55rem
         width: '75vw', //'79%', // 35rem
         panelClass: 'custom-panel-class',
-        data: { element: this.selectedElement, viewmapId: this.viewMapId },
+        data: {
+          element: this.selectedElement,
+          viewmapId: this.viewMapId,
+          isInsideTable: isInsideTable,
+        },
       }) as any;
     } else if (!this.magicModeEnabled || this.inMagicModal) {
       this.dialogRef = this.dialog.open(MagicExpressionBuilderComponent, {
         height: '79.53%', // 55rem
         width: '79.1%', // 35rem
         panelClass: '',
-        data: { element: this.element, viewmapId: this.viewMapId },
+        data: {
+          element: this.element,
+          viewmapId: this.viewMapId,
+          isInsideTable: isInsideTable,
+        },
       }) as any;
     }
   }
@@ -119,6 +138,7 @@ export class TextareaComponent implements ControlValueAccessor {
           buttonIcon: 'save',
           valRepresentation: 28,
           apiData: {
+            typeId: this.typeId,
             key: this.element.key,
             collection: this.element.dbConfig?.source,
           },
@@ -148,12 +168,12 @@ export class TextareaComponent implements ControlValueAccessor {
         },
       });
       this.dialogRef.afterClosed().subscribe((result) => {
-        console.log("CLOSING CODE EDITOR",result)
-        if(result!=undefined){
+        console.log('CLOSING CODE EDITOR', result);
+        if (result != undefined) {
           // this.valueChanged(this.element.fValue)
           // this.commonService.setUpdateModalData()
-          }
-      })
+        }
+      });
     } else if (!this.magicModeEnabled || this.inMagicModal) {
       this.dialogRef = this.dialog.open(PopupComponent, {
         height: '75vh', //'44.18rem', // 55rem
@@ -166,6 +186,7 @@ export class TextareaComponent implements ControlValueAccessor {
           aceType: 'javascript',
           valRepresentation: 28,
           apiData: {
+            typeId: this.typeId,
             key: this.element.key,
             collection: this.element.dbConfig?.source,
           },
@@ -197,11 +218,11 @@ export class TextareaComponent implements ControlValueAccessor {
         },
       });
       this.dialogRef.afterClosed().subscribe((result) => {
-        console.log("CLOSING CODE EDITOR",result)
-        if(result!=undefined){
+        console.log('CLOSING CODE EDITOR', result);
+        if (result != undefined) {
           // this.valueChanged(this.element.fValue)
-          }
-      })
+        }
+      });
     }
   }
   openJsonEditor() {
@@ -219,6 +240,7 @@ export class TextareaComponent implements ControlValueAccessor {
         theme: this.element.fValue,
         elementType: 6,
         apiData: {
+          typeId: this.typeId,
           key: this.element.key,
           collection: this.element.dbConfig?.source,
         },
@@ -246,11 +268,11 @@ export class TextareaComponent implements ControlValueAccessor {
       },
     });
     this.dialogRef.afterClosed().subscribe((result) => {
-      console.log("CLOSING CODE EDITOR",result)
-      if(result!=undefined){
-      // this.valueChanged(this.element.fValue)
+      console.log('CLOSING CODE EDITOR', result);
+      if (result != undefined) {
+        // this.valueChanged(this.element.fValue)
       }
-    })
+    });
   }
   openValOptions(valOptions: any) {
     let action = 'edit';
@@ -284,6 +306,64 @@ export class TextareaComponent implements ControlValueAccessor {
     if (this.tableInput != undefined) {
       this.element = structuredClone(this.element);
     }
+    this.formatValue();
+    // this.selectedValRepresentation = this.selectedElement[1240].valRepresentation ? this.selectedElement[1240].valRepresentation :
+
+    // if (
+    //   this.selectedElement['1240']?.valRepresentation ||
+    //   this.selectedElement?.['1240.valRepresentation'] || this.selectedElement[1240]?.valRepresentation
+    // ) {
+    //   let selectedValRep = this.selectedElement[1240]?.valRepresentation
+    //     ? this.selectedElement['1240']?.valRepresentation
+    //     : this.selectedElement?.['1240.valRepresentation'];
+    //     console.log('CElement inside textarea', this.selectedElement,selectedValRep);
+    //   if (selectedValRep == 12) {
+    //     this.isExpression = true;
+    //     this.isSelection = false;
+    //   } else if (selectedValRep == 20) {
+    //     this.isSelection = true;
+    //     this.isExpression = false;
+    //     this.valOptions = this.selectedElement.valueOptions;
+    //   } else {
+    //     this.isExpression = false;
+    //     this.isSelection = false;
+    //   }
+    //   console.log('CElement inside textarea', this.selectedElement);
+    // }
+    if (this.tableInput !== undefined) {
+      this.tableCardAffectedChangesSubscription = this.commonService
+        .getTableCardAffectedChanges()
+        .subscribe((table: FieldInterface) => {
+          if (table._id == this.tableId) {
+            table.fValue.forEach((row: any) => {
+              console.log(
+                '$tableCardAffectedChangesSubscriptionTEXTAREA ',
+                this.element.name,
+                table._id,
+                table.fValue,
+                this.rowId,
+                this.tableId,
+                row
+              );
+              if (
+                (row.idx == this.rowId || row._id == this.rowId) &&
+                isPresent(row?.$affected)
+              ) {
+                row?.$affected?.forEach((aff: any) => {
+                  if (aff.key == this.element.key) {
+                    this.element = structuredClone(this.element);
+                    this.element = updateJSON(this.element, aff);
+                    console.log('$VALUS SET ', row, row._id, this.element);
+                    this.formatValue();
+                  }
+                });
+              }
+            });
+          }
+        });
+    }
+  }
+  formatValue() {
     if (this.element.valueType == REV_VALUETYPE_ENUM['ARRAY_OF_OBJECT']) {
       this.isObject = true;
     }
@@ -322,7 +402,7 @@ export class TextareaComponent implements ControlValueAccessor {
         this.isObject = false;
       } else if (
         /parsing\.[^.]+\.parsing$|[^.]+\.condition\.expr$/.test(
-          this.selectedElement.key,
+          this.selectedElement.key
         ) ||
         this.selectedElement['1240'].valRepresentation == 28
       ) {
@@ -342,31 +422,7 @@ export class TextareaComponent implements ControlValueAccessor {
         this.isCode = false;
       }
     }
-    // this.selectedValRepresentation = this.selectedElement[1240].valRepresentation ? this.selectedElement[1240].valRepresentation :
-
-    // if (
-    //   this.selectedElement['1240']?.valRepresentation ||
-    //   this.selectedElement?.['1240.valRepresentation'] || this.selectedElement[1240]?.valRepresentation
-    // ) {
-    //   let selectedValRep = this.selectedElement[1240]?.valRepresentation
-    //     ? this.selectedElement['1240']?.valRepresentation
-    //     : this.selectedElement?.['1240.valRepresentation'];
-    //     console.log('CElement inside textarea', this.selectedElement,selectedValRep);
-    //   if (selectedValRep == 12) {
-    //     this.isExpression = true;
-    //     this.isSelection = false;
-    //   } else if (selectedValRep == 20) {
-    //     this.isSelection = true;
-    //     this.isExpression = false;
-    //     this.valOptions = this.selectedElement.valueOptions;
-    //   } else {
-    //     this.isExpression = false;
-    //     this.isSelection = false;
-    //   }
-    //   console.log('CElement inside textarea', this.selectedElement);
-    // }
   }
-
   codeModalPolicy = {
     '00000123': {
       '1240': {
@@ -489,7 +545,15 @@ export class TextareaComponent implements ControlValueAccessor {
   };
 
   openModal() {
-    if (!this.magicModeEnabled || this.inMagicModal) {
+    if (
+      (this.element.edit &&
+        this.element.edit?.isEditable &&
+        !this.magicModeEnabled) ||
+      (this.inMagicModal &&
+        this.magicModeEnabled &&
+        this.element.edit &&
+        this.element.edit.isEditable)
+    ) {
       this.newDataSubscription = this.commonService
         .getCodeUpdate()
         .subscribe((newCode: any) => {
@@ -578,6 +642,7 @@ export class TextareaComponent implements ControlValueAccessor {
             key: this.element.name,
             aceType: 'javascript',
             apiData: {
+              typeId: this.typeId,
               key: this.element.key,
               collection: this.element.dbConfig?.source,
             },
@@ -670,6 +735,7 @@ export class TextareaComponent implements ControlValueAccessor {
         aceType: 'scss',
         valRepresentation: REV_VAL_REPRESENTATION['CSS_EDITOR'],
         apiData: {
+          typeId: this.typeId,
           key: this.element.key,
           collection: this.element.dbConfig?.source,
         },
@@ -727,7 +793,11 @@ export class TextareaComponent implements ControlValueAccessor {
       }
     }
   }
-
+  ngOnDestroy() {
+    if (this.tableCardAffectedChangesSubscription) {
+      this.tableCardAffectedChangesSubscription?.unsubscribe();
+    }
+  }
   valueChanged(value: any) {
     this.onChange(value);
     this.valueChange.emit({ value: value, key: this.element.key });

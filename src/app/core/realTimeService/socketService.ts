@@ -8,6 +8,7 @@ import {
   applyAffectee,
   isNotPresent,
   parseTypeSelectionAndM2MField,
+  isPresent,
 } from 'src/app/utilities/helpers';
 import { CONFIG } from 'src/app/utilities/constants/constants';
 
@@ -29,7 +30,7 @@ export class SocketService {
     roomId: string = '',
     tableData: any = {},
     fValue: any = {},
-    columnData: any = {},
+    columnData: any = {}
   ): any {
     // console.log('$Socket CONNECTING  ', nameSpace, roomId);
     if (this.nameSpaceConnected != nameSpace) {
@@ -41,7 +42,7 @@ export class SocketService {
         window.location.hostname == 'localhost' ||
         window.location.hostname.includes('192.168.1.29')
       ) {
-        socketUrl = 'https://admin.eazyiot.com/';
+        socketUrl = 'http://localhost:3000/';
       }
       this.socket = io(socketUrl, {
         transports: ['websocket'], // Only allow WebSocket transport
@@ -60,7 +61,8 @@ export class SocketService {
     });
     if (Object.keys(tableData).length > 0) {
       this.socket.on('commonServiceEmitter', (message) => {
-        // console.log('RECIVED SOCKET:', message);
+        console.log('RECIVED SOCKET:', message);
+
         if (isNotPresent(message.data) || message.data._id !== connectedRoom) {
           return;
         } else {
@@ -78,11 +80,13 @@ export class SocketService {
             const valueReturn: any = parseTypeSelectionAndM2MField(
               col,
               tableData,
-              true,
+              true
             );
             // console.log('UPDATING TABLE DATA: ', col.key,valueReturn);
             fValue[col.key as string] = valueReturn;
           });
+          console.log('$socket receiveed in list ', commonService);
+          commonService?.setTableCardValueChanges({});
           // console.log(' RECEIVED TABLE DATA:', message.data, tableData);
 
           // }
@@ -101,19 +105,19 @@ export class SocketService {
               changeDataInPolicy(
                 genericPolicy['header'],
                 message.data,
-                commonService,
+                commonService
               );
             if (genericPolicy['body'])
               changeDataInPolicy(
                 genericPolicy['body'],
                 message.data,
-                commonService,
+                commonService
               );
             if (genericPolicy['footer'])
               changeDataInPolicy(
                 genericPolicy['footer'],
                 message.data,
-                commonService,
+                commonService
               );
           }
           if (typeSpecificPolicy) {
@@ -121,20 +125,20 @@ export class SocketService {
               changeDataInPolicy(
                 typeSpecificPolicy['header'],
                 message.data,
-                commonService,
+                commonService
               );
             if (typeSpecificPolicy['body'])
               changeDataInPolicy(
                 typeSpecificPolicy['body'],
                 message.data,
-                commonService,
+                commonService
               );
 
             if (typeSpecificPolicy['footer'])
               changeDataInPolicy(
                 typeSpecificPolicy['footer'],
                 message.data,
-                commonService,
+                commonService
               );
 
             // makeGridsterPolicy(
@@ -161,7 +165,9 @@ export class SocketService {
         }
       });
     }
-
+    if (isPresent(columnData)) {
+      columnData = structuredClone(columnData);
+    }
     return this.socket;
     // }
   }

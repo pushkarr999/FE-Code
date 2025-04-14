@@ -70,8 +70,7 @@
         *ngIf="
           item.expression == undefined &&
           item.valRepresentation == REV_VAL_REPRESENTATION['DROPDOWN'] &&
-          (
-            item.fType == REV_TYPE_ENUM['SELECTION'])
+          item.fType == REV_TYPE_ENUM['SELECTION']
         "
         [element]="
           returnField(
@@ -250,8 +249,7 @@ isMagicMode ? 'childExpressionAdd' :  -->
         (selectEmitter)="changeValue($event, expression, 'value')"
         *ngIf="
           expression.valRepresentation == REV_VAL_REPRESENTATION['DROPDOWN'] &&
-          (
-            expression.fType == REV_TYPE_ENUM['SELECTION'])
+          expression.fType == REV_TYPE_ENUM['SELECTION']
         "
         [element]="
           returnField(

@@ -2,8 +2,21 @@
   class="formBuilder border-radius-6px"
   [id]="element.key + 'form'"
   [customStyle]="element"
+  [ngStyle]="{
+    'align-content': !(
+      element !== undefined &&
+      (formType?.length !== 0 || formType == undefined)
+    )
+      ? 'center'
+      : null,
+  }"
 >
-  <div *ngIf="element !== undefined" class="formHeaderHC">
+  <div
+    *ngIf="
+      element !== undefined && (formType?.length !== 0 || formType == undefined)
+    "
+    class="formHeaderHC"
+  >
     <p
       class="formTitleNew"
       *ngIf="
@@ -81,30 +94,33 @@
         "
         [ngStyle]="{
           cursor:
-            (magicModeEnabled ||
+            ((magicModeEnabled ||
               resourceId == 'addRecord' ||
               resourceId == 'addResource' ||
               (element.readSource === FORM_READ_SOURCE['HARDWARE'] &&
                 isHardwareFormDisable)) &&
-            !inMagicModal
+              !inMagicModal) ||
+            noAccess
               ? 'not-allowed'
               : 'pointer',
           stroke:
-            (magicModeEnabled ||
+            ((magicModeEnabled ||
               resourceId == 'addRecord' ||
               resourceId == 'addResource' ||
               (element.readSource === FORM_READ_SOURCE['HARDWARE'] &&
                 isHardwareFormDisable)) &&
-            !inMagicModal
+              !inMagicModal) ||
+            noAccess
               ? '#DEE2E6'
               : '#6C757D',
           fill:
             element.readSource === FORM_READ_SOURCE['HARDWARE']
-              ? (magicModeEnabled ||
+              ? ((magicModeEnabled ||
                   resourceId == 'addRecord' ||
                   resourceId == 'addResource' ||
                   isHardwareFormDisable) &&
-                !inMagicModal
+                  !inMagicModal) ||
+                noAccess
                 ? '#DEE2E6'
                 : '#6C757D'
               : '',
@@ -536,7 +552,7 @@
                   item['1240'].isVisible) &&
                 VAL_REPRESENTATION[item['1240'].valRepresentation] == 'ICON'
               "
-              [element]="item['1240']"
+              [element]="item"
               [inMagicModal]="inMagicModal"
             ></app-icon>
             <app-font-awesome-icon
@@ -598,6 +614,7 @@
               "
             ></app-date-picker>
             <app-textarea
+              [typeId]="viewMapType"
               [formControlName]="item.key"
               [inMagicModal]="inMagicModal"
               *ngIf="
@@ -619,6 +636,7 @@
               [selectedElement]="selectedElement"
               [activeTab]="activeTabIndex"
             ></app-textarea>
+
             <app-timepicker
               [element]="item"
               [magicModeEnabled]="magicModeEnabled"

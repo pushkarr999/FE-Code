@@ -129,7 +129,8 @@
 }
 .userConsoleDropdown {
   ::ng-deep .mat-mdc-select-value-text {
-    color: #6c757d !important;
+    // color: #6c757d !important;
+    color: #495057 !important;
   }
   ::ng-deep .mat-mdc-select-min-line {
     color: inherit;

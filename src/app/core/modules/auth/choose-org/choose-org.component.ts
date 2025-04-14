@@ -129,13 +129,13 @@ export class ChooseOrgComponent implements OnInit {
     },
     prefixIcon: 'search',
   };
-  isLoading: boolean=false;
+  isLoading: boolean = false;
   constructor(
     private commonService: CommonService,
     private backendService: BackendService,
     private snackBar: MatSnackBar,
     private router: Router,
-  ) { }
+  ) {}
   searchOrg() {
     const filtered = this.orgList.filter((org) => {
       return org.title
@@ -245,10 +245,10 @@ export class ChooseOrgComponent implements OnInit {
       orgs_id: orgs_id,
       // departments_id: departments_id,
     };
-    this.isLoading = true
+    this.isLoading = true;
     this.backendService.getToken(tokenData).subscribe(
       (getTokenResult: any) => {
-        this.isLoading = false
+        this.isLoading = false;
         this.commonService.setOrgList([]);
         console.log('Token getTokenResult is here ', getTokenResult.headers);
         const accessToken = getTokenResult.headers.get('access-token');
@@ -269,17 +269,20 @@ export class ChooseOrgComponent implements OnInit {
           const orgName = getTokenResult.body.result.orgs[0].orgs_name;
           const userName = getTokenResult.body.result.name;
 
-
           const hasDeveloperModeAccess =
             getTokenResult.body.result.developermode;
           const hasWorkflowAccess =
             getTokenResult.body.result.hasWorkflowAccess;
           const hasMagicModeAccess = getTokenResult.body.result.magicmode;
+          const rolelevel =
+            getTokenResult.body.result.roleDoc.rolelevel !== undefined
+              ? getTokenResult.body.result.roleDoc.rolelevel
+              : 10;
 
           this.commonService.setDeveloperAccess(hasDeveloperModeAccess);
           this.commonService.setWorkflowAccess(hasWorkflowAccess);
           this.commonService.setMagicModeAccess(hasMagicModeAccess);
-
+          this.commonService.setRoleLevel(rolelevel);
 
           const data = {
             orgId: orgId,
@@ -299,7 +302,7 @@ export class ChooseOrgComponent implements OnInit {
           });
       },
       (error: any) => {
-        this.isLoading = false
+        this.isLoading = false;
 
         this.snackBar.openFromComponent(
           ToasterComponent,

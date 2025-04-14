@@ -134,44 +134,47 @@ export class MagicExpressionBuilderComponent implements OnInit {
     isVisible: true,
   };
   footerPolicyUC: { [key: string]: any } = {
-    layout: {
-      x: 0,
-      y: 0,
-      rows: 1,
-      cols: 1,
-    },
-    theme: {
-      '--button-click-color': '#CED4DA',
-      '--button-disabled-color': '#636363',
-      '--button-background-color': '#FFFFFF ',
-      '--button-hover-color': '#F8F9FA',
-      '--button-active-color': '#E9ECEF',
-      color: '#326EE9',
-      'border-radius': '4px !important',
-      'padding-inline': '8px',
-      border: '1px solid #326ee9 !important',
-    },
-    // theme: {
-    //   'background-color': '#282B2E',
-    //   color: 'red',
-    //   'margin-right': '1rem',
-    // },
-    isVisible: true,
-    valRepresentation: 2,
-    fIcon: 'saveBlue',
-    name: 'Save',
-    cta: {
-      click: {
-        type: 0,
-        detail: {
-          url: '',
-          view: '',
+    edit: { isEditable: true },
+    '1240': {
+      layout: {
+        x: 0,
+        y: 0,
+        rows: 1,
+        cols: 1,
+      },
+      theme: {
+        '--button-click-color': '#CED4DA',
+        '--button-disabled-color': '#636363',
+        '--button-background-color': '#FFFFFF ',
+        '--button-hover-color': '#F8F9FA',
+        '--button-active-color': '#E9ECEF',
+        color: '#326EE9',
+        'border-radius': '4px !important',
+        'padding-inline': '8px',
+        border: '1px solid #326ee9 !important',
+      },
+      // theme: {
+      //   'background-color': '#282B2E',
+      //   color: 'red',
+      //   'margin-right': '1rem',
+      // },
+      isVisible: true,
+      valRepresentation: 2,
+      fIcon: 'saveBlue',
+      name: 'Save',
+      cta: {
+        click: {
+          type: 0,
+          detail: {
+            url: '',
+            view: '',
+          },
         },
       },
+      visibility: 1,
+
+      stroke: false,
     },
-    visibility: 1,
-    edit: { isEditable: true },
-    stroke: false,
   };
   isMagicMode = false;
   activatedRouteSubscription!: Subscription;
@@ -292,8 +295,8 @@ export class MagicExpressionBuilderComponent implements OnInit {
     };
 
     //this is in case of filters
-    if(this.elementData.element.fType == 14){
-      data['collection'] = 'fields'
+    if (this.elementData.element.fType == 14) {
+      data['collection'] = 'fields';
     }
 
     if (this.elementData.viewmapId != null) {
@@ -307,46 +310,59 @@ export class MagicExpressionBuilderComponent implements OnInit {
       };
     }
     console.log('EXPRESSION COMPARISON', initialValue, this.expression);
-    if (initialValue != this.expression) {
+    let isInsideTable = false;
+    if (this.elementData['isInsideTable'] != undefined) {
+      isInsideTable = this.elementData['isInsideTable'];
+    }
+    if (initialValue != this.expression && !isInsideTable) {
       this.backendService.updateAPI(data).subscribe(
         (data: any) => {
           let apiResponse = returnAPIStatus(data.data);
           if (apiResponse.success) {
             this.commonService.setCodeUpdate(this.expression);
-            this.socketService.emitData(
-              {
-                [this.elementData.element.key]: this.expression,
-                _id: id && id !== undefined ? id : this.elementData.element._id,
-              }
-            );
+            this.socketService.emitData({
+              [this.elementData.element.key]: this.expression,
+              _id: id && id !== undefined ? id : this.elementData.element._id,
+            });
             this.dialogRef.close();
             this.snackBar.openFromComponent(
               ToasterComponent,
               showAPIStatus(
                 data.data || [{ isSuccess: true }],
                 data.message,
-                'Update'
-              )
+                'Update',
+              ),
             );
           } else {
             this.snackBar.openFromComponent(
               ToasterComponent,
               showAPIStatus(
                 [],
-                data.data?.[apiResponse.failedIndex || 0]?.message || "An error occurred"
-              )
+                data.data?.[apiResponse.failedIndex || 0]?.message ||
+                  'An error occurred',
+              ),
             );
           }
         },
         (error: any) => {
           this.snackBar.openFromComponent(
             ToasterComponent,
-            showAPIStatus([], error?.error?.message || "An unexpected error occurred", 'Update')
+            showAPIStatus(
+              [],
+              error?.error?.message || 'An unexpected error occurred',
+              'Update',
+            ),
           );
           console.error('Error while saving expression:', error);
-        }
+        },
       );
-      
+    } else if (initialValue != this.expression && isInsideTable) {
+      this.commonService.setCodeUpdate(this.expression);
+      this.socketService.emitData({
+        [this.elementData.element.key]: this.expression,
+        _id: id && id !== undefined ? id : this.elementData.element._id,
+      });
+      this.dialogRef.close();
     } else {
       this.dialogRef.close();
     }
@@ -547,10 +563,11 @@ export class MagicExpressionBuilderComponent implements OnInit {
         // data['fields']['listTable']['query'] += ` or key in [${filteredFields
         //   .map((ef) => `'${ef}'`)
         //   .join(', ')}]`;
-        
-        data['fields']['listTable']['query'] = `(${dbConfigExpr} and state eq 0 and fType in [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 17, 18]) or (${dbConfigExpr} and state eq 0 and key in [${filteredFields
-          .map((ef) => `'${ef}'`)
-          .join(', ')}])`
+
+        data['fields']['listTable']['query'] =
+          `(${dbConfigExpr} and state eq 0 and fType in [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 17, 18]) or (${dbConfigExpr} and state eq 0 and key in [${filteredFields
+            .map((ef) => `'${ef}'`)
+            .join(', ')}])`;
       }
     }
     this.isLoading = true;

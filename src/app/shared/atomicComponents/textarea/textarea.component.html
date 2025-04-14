@@ -1,7 +1,11 @@
 <!-- [ngClass]="{
     invisibleFieldGradient: magicModeEnabled && !inMagicModal && !element.isVisible,
   }" -->
-<div class="textareaContainer" [customStyle]="element">
+<div
+  class="textareaContainer"
+  [customStyle]="element"
+  *ngIf="element['1240']?.isVisible"
+>
   <div
     class="labelAndIcon"
     [ngStyle]="{ cursor: magicModeEnabled ? 'pointer' : '' }"
@@ -167,6 +171,7 @@
     "
   >
     <textarea
+      maxlength="255"
       rows="4"
       *ngIf="
         element['1240'].valRepresentation != 28 &&

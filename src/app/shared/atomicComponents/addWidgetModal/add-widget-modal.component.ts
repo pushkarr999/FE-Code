@@ -35,6 +35,8 @@ export class AddWidgetModalComponent {
   searchText: string = '';
   itemsPerpage: number = 20;
 
+  hoveredRow: any;
+
   page_element!: FieldInterface & { page_type: string };
 
   filterElement: FieldInterface & { page_type: string } = {
@@ -81,25 +83,28 @@ export class AddWidgetModalComponent {
   };
 
   closeButtonPolicy: { [key: string]: any } = {
-    theme: {
-      color: '#6C757D',
-      '--button-background-color': '#EAF1F8',
-      '--button-hover-color': '#DEE2E6',
-      '--button-click-color': '#CED4DA',
-    },
-    // theme: {
-    //   'background-color': '#282B2E',
-    //   color: 'red',
-    //   'margin-right': '1rem',
-    // },
-    valRepresentation: 2,
-    fIcon: 'modalcross',
-    name: '',
-    visibility: 1,
     edit: { isEditable: true },
-    stroke: false,
-    white: true,
-    elementType: 11,
+    '1240': {
+      theme: {
+        color: '#6C757D',
+        '--button-background-color': '#EAF1F8',
+        '--button-hover-color': '#DEE2E6',
+        '--button-click-color': '#CED4DA',
+      },
+      // theme: {
+      //   'background-color': '#282B2E',
+      //   color: 'red',
+      //   'margin-right': '1rem',
+      // },
+      valRepresentation: 2,
+      fIcon: 'modalcross',
+      name: '',
+      visibility: 1,
+      edit: { isEditable: true },
+      stroke: false,
+      white: true,
+      elementType: 11,
+    },
   };
 
   isLoading: boolean = true;
@@ -227,8 +232,10 @@ export class AddWidgetModalComponent {
       return id == element._id;
     });
     if (index == -1) {
+      element.check = true;
       this.selectedWidgets.push(element._id);
     } else {
+      element.check = false;
       this.selectedWidgets.splice(index, 1);
     }
     this.selectedWidgetsTypeId[element._id] = element.widgettypes_id.key;

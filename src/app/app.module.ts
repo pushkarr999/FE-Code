@@ -31,10 +31,6 @@ import { ChunkNotFound } from './core/commonServices/chunkNotFound.service';
       useClass: AuthInterceptorService,
       multi: true,
     },
-    {
-      provide: ErrorHandler,
-      useClass: ChunkNotFound,
-    },
   ],
   bootstrap: [AppComponent],
 })

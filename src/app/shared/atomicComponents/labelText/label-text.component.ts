@@ -14,6 +14,9 @@ import {
   REV_TYPE_ENUM,
   VISIBILITY_ENUM,
 } from 'src/app/utilities/constants/constants';
+import { Subscription } from 'rxjs';
+import { CommonService } from 'src/app/core/commonServices/common.service';
+import { isNotPresent, isPresent, updateJSON } from 'src/app/utilities/helpers';
 
 @Component({
   selector: 'app-label-text',
@@ -22,7 +25,10 @@ import {
 })
 export class LabelTextComponent implements OnInit {
   headerTooltipText: string | undefined;
-  constructor(private snackBar: MatSnackBar) {}
+  constructor(
+    private snackBar: MatSnackBar,
+    private commonService: CommonService
+  ) {}
   @Input() item!: FieldInterface;
   @Input() element!: FieldInterface;
   @Input() visibility!: any;
@@ -30,11 +36,14 @@ export class LabelTextComponent implements OnInit {
   @Input() showToolTip: boolean = false;
   @Input() tableInput: any;
   @Input() fromTable = false;
+  @Input() insideTableCard: boolean = false;
+  @Input() rowId!: number;
+  @Input() tableId!: string;
+  tableCardAffectedChangesSubscription!: Subscription;
   @ViewChild('labelContents') labelContent!: ElementRef;
   tooltipText: any = '';
   truncated: boolean = false;
   beforeTruncated: any = '';
-
   VISIBILITY_ENUM = VISIBILITY_ENUM;
   ngOnInit(): void {
     // console.log("Initializing label text", this.element, this.item)
@@ -59,11 +68,47 @@ export class LabelTextComponent implements OnInit {
       this.item.name = this.item.name.substring(0, 22) + '...';
       this.truncated = true;
     }
+    if (this.tableInput !== undefined) {
+      //change to tableInput
+      this.tableCardAffectedChangesSubscription = this.commonService
+        .getTableCardAffectedChanges()
+        .subscribe((table: FieldInterface) => {
+          console.log(
+            '$tableCardAffectedChangesSubscription ',
+            this.element.name,
+            table._id,
+            this.rowId,
+            this.tableId,
+            isPresent(this.tableInput),
+            this.tableInput
+          );
+          if (table._id == this.tableId) {
+            table.fValue.forEach((row: any) => {
+              if (
+                (row.idx == this.rowId || row._id == this.rowId) &&
+                isPresent(row?.$affected)
+              ) {
+                row?.$affected?.forEach((aff: any) => {
+                  console.log('$VALUS SET ', row, this.rowId, this.item, aff);
+                  if (aff.key == this.item.key) {
+                    this.item = structuredClone(this.item);
+                    this.item = updateJSON(this.item, aff);
+                  }
+                });
+              }
+            });
+          }
+        });
+    }
   }
 
   ngOnChanges(changes: SimpleChanges) {
-    //this is for related text
-    
+    //this is for related
+    console.log('CHANGES ', changes, this.element, this.tableInput);
+    if (isPresent(this.tableInput)) {
+      this.item.fValue = structuredClone(this.tableInput);
+    }
+
     if (this.tableInput != undefined && changes['tableInput']) {
       this.item = structuredClone(this.item);
       if (this.item.fType == REV_TYPE_ENUM['SELECTION']) {
@@ -136,7 +181,7 @@ export class LabelTextComponent implements OnInit {
         const amPm = hours >= 12 ? 'PM' : 'AM';
         hours = hours % 12 || 12;
         this.item.fValue = `${day} ${month} ${year} ${hours}:${minutes}:${seconds} ${amPm}`;
-      } else  if (this.item.fType == REV_TYPE_ENUM['BOOLEAN']) {
+      } else if (this.item.fType == REV_TYPE_ENUM['BOOLEAN']) {
         let value = this.tableInput;
         if (this.item.valueOptions && this.item.valueOptions.length > 0) {
           let valueFound = false;
@@ -172,8 +217,8 @@ export class LabelTextComponent implements OnInit {
         this.headerTooltipText = this.item.fValue
           ? this.item.fValue
           : this.item.name
-            ? this.item.name
-            : '';
+          ? this.item.name
+          : '';
       } else {
         this.tooltipText = undefined;
         this.headerTooltipText = undefined;

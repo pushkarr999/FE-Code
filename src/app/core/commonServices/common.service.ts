@@ -52,6 +52,7 @@ export class CommonService {
   developerAccess!: boolean;
   magicModeAccess!: boolean;
   workflowAccess!: boolean;
+  roleLevel!: number;
 
   dbConfigDetails!: any;
   dbConfig!: any;
@@ -77,6 +78,7 @@ export class CommonService {
   };
   modalFields: { [key: string]: string } = {};
   modalFieldsData: FieldInterface[] = [];
+  typesModalFields: [] = [];
 
   labelButtonValueType: any;
 
@@ -195,6 +197,8 @@ export class CommonService {
   } | null = null;
   private userVerified = false;
   private applyAffected = new Subject<{ field: FieldInterface }>();
+  private tableCardValueChanges = new Subject<any>();
+  private tableCardAffectedChanges = new BehaviorSubject<any>({});
   private reCalulateContainer = new Subject();
   private reCalculateNavbar = new Subject();
   private magicNavbarDataSubscription = new Subject<any>();
@@ -212,7 +216,7 @@ export class CommonService {
   url!: any;
   currentView!: any;
   socketConnected: any;
-    modalUpdateData: any;
+  modalUpdateData: any;
 
   setmagicNavbarData(data: any, collection: string) {
     const subscriptionData = {
@@ -224,8 +228,8 @@ export class CommonService {
   getMagicNavbarDataSubscription() {
     return this.magicNavbarDataSubscription.asObservable();
   }
-  setUpdateModalData(data:any){
-    this.modalUpdateData=data
+  setUpdateModalData(data: any) {
+    this.modalUpdateData = data;
   }
   getModalUpdateData() {
     return this.modalUpdateData;
@@ -241,6 +245,12 @@ export class CommonService {
   }
   getNavbarFieldsData() {
     return this.modalFieldsData;
+  }
+  setTypesNavbarFields(fieldKeys: any) {
+    this.typesModalFields = fieldKeys;
+  }
+  getTypesNavbarFields() {
+    return this.typesModalFields;
   }
 
   setMagicModalData(collection: any) {
@@ -334,7 +344,7 @@ export class CommonService {
     fields: FieldInterface[],
     fieldView: FieldInterface[],
     data: any,
-    isGeneric: boolean,
+    isGeneric: boolean
   ) {
     if (isGeneric) {
       this.genericViewInformation = {
@@ -418,7 +428,7 @@ export class CommonService {
   }
 
   setGlobalFormNewValue(formKey: string, value: any) {
-    console.log("Setting new value for form",formKey,value)
+    // console.log('Setting new value for form', formKey, value);
     this.globalFormValue.newValue[formKey] = structuredClone(value);
   }
 
@@ -508,7 +518,7 @@ export class CommonService {
     name: string;
   }[];
   private tableColumnsListener = new BehaviorSubject<typeof this.tableColumns>(
-    this.tableColumns,
+    this.tableColumns
   );
 
   private setDatainMagicNavbarlistener = new BehaviorSubject<any>({});
@@ -824,9 +834,10 @@ export class CommonService {
     rememberMe = rememberMeInLocalStorage;
     return rememberMe === 'true';
   }
+
   setToken(
     accessToken: string,
-    refreshToken: string | null,
+    refreshToken: string | null
     // rememberMe: boolean | string,
   ) {
     let rememberMe = this.getRememberMe();
@@ -866,7 +877,7 @@ export class CommonService {
     } else {
       sessionStorage.setItem(
         'developerAccess',
-        JSON.stringify(developerAccess),
+        JSON.stringify(developerAccess)
       );
     }
   }
@@ -899,7 +910,7 @@ export class CommonService {
     } else {
       sessionStorage.setItem(
         'magicModeAccess',
-        JSON.stringify(magicModeAccess),
+        JSON.stringify(magicModeAccess)
       );
     }
   }
@@ -952,6 +963,36 @@ export class CommonService {
     return workflowAccess; // Returns a boolean value
   }
 
+  setRoleLevel(rolelevel: number) {
+    let rememberMe = this.getRememberMe();
+    if (rolelevel != undefined || rolelevel != null) {
+      this.roleLevel = rolelevel;
+    }
+    if (rememberMe) {
+      localStorage.setItem('roleLevel', JSON.stringify(rolelevel));
+    } else {
+      sessionStorage.setItem('roleLevel', JSON.stringify(rolelevel));
+    }
+  }
+
+  getRoleLevel() {
+    const rememberMeData = this.getRememberMe();
+    const rememberMe = rememberMeData;
+    let rolelevel;
+
+    if (rememberMe) {
+      // Retrieve from localStorage and parse the value
+      const storedValue = localStorage.getItem('roleLevel');
+      rolelevel = storedValue !== null ? JSON.parse(storedValue) : 10; // default to 10 if null
+    } else {
+      // Retrieve from sessionStorage and parse the value
+      const storedValue = sessionStorage.getItem('roleLevel');
+      rolelevel = storedValue !== null ? JSON.parse(storedValue) : 10; // default to 10 if null
+    }
+
+    return rolelevel; // Returns a boolean value
+  }
+
   checkUserSession() {
     let sessionValid = true;
     let rememberMeInSessionStorage = sessionStorage.getItem('rememberMe');
@@ -968,7 +1009,8 @@ export class CommonService {
       orgIdInLocalStorage &&
       orgIdInLocalStorage != orgIdInSessionStorage
     ) {
-      sessionValid = false;
+      //check why did we do this
+      // sessionValid = false;
     }
     return sessionValid;
   }
@@ -1157,7 +1199,7 @@ export class CommonService {
 
   setBreadcrumb(
     breadcrumb: BreadcrumbInterface[],
-    poppedItemArr?: BreadcrumbInterface[],
+    poppedItemArr?: BreadcrumbInterface[]
   ) {
     // if(breadcrumb.length > 1 && breadcrumb[0].name === 'toBeRemoved'){
     //     this.breadcrumb = breadcrumb.slice(1);
@@ -1175,7 +1217,7 @@ export class CommonService {
       const isExists = this.wholeBreadcrumb.find(
         (wBreadC) =>
           wBreadC.url === breadc.url &&
-          wBreadC.params.collectionId === breadc.params.collectionId,
+          wBreadC.params.collectionId === breadc.params.collectionId
       );
       if (!isExists) {
         this.wholeBreadcrumb.push(breadc);
@@ -1186,7 +1228,7 @@ export class CommonService {
       const isExists = this.wholeBreadcrumb.find(
         (wBreadC) =>
           wBreadC.url === poppedI.url &&
-          wBreadC.params.collectionId === poppedI.params.collectionId,
+          wBreadC.params.collectionId === poppedI.params.collectionId
       );
       if (!isExists) {
         this.wholeBreadcrumb.push(poppedI);
@@ -1197,7 +1239,7 @@ export class CommonService {
       if (this.breadcrumb.length > 0) {
         sessionStorage.setItem(
           'lastBreadcrumb',
-          JSON.stringify(this.breadcrumb),
+          JSON.stringify(this.breadcrumb)
         );
       }
       // if (this.poppedItem.length > 0) { //wrong logic
@@ -1401,7 +1443,7 @@ export class CommonService {
       name: string;
       _id: string;
       uniquecode: string;
-    } | null,
+    } | null
   ) {
     this.selectElementForAddResource = element;
   }
@@ -1424,6 +1466,20 @@ export class CommonService {
 
   getApplyAffectee() {
     return this.applyAffected.asObservable();
+  }
+  setTableCardValueChanges(row: any) {
+    this.tableCardValueChanges.next(row);
+  }
+
+  getTableCardValueChanges() {
+    return this.tableCardValueChanges.asObservable();
+  }
+  setTableCardAffectedChanges(row: any) {
+    this.tableCardAffectedChanges.next(row);
+  }
+
+  getTableCardAffectedChanges() {
+    return this.tableCardAffectedChanges.asObservable();
   }
 
   setReCalculateContainer(trigger: boolean) {
@@ -1515,11 +1571,11 @@ export class CommonService {
     console.log('Set whole url ', url);
     this.wholeUrl = url;
   }
-  
+
   getWholeUrl() {
     return this.wholeUrl;
   }
-  
+
   setHardwareFormDisable(value: boolean) {
     this.hardwareFormDisable.next(value);
   }

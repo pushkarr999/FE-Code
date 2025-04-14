@@ -11,11 +11,15 @@ import {
 } from '@angular/core';
 import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
 import { MatMenuTrigger } from '@angular/material/menu';
+import { Subscription } from 'rxjs';
+import { CommonService } from 'src/app/core/commonServices/common.service';
 import { VISIBILITY_ENUM } from 'src/app/utilities/constants/constants';
 import {
   epochToUtc,
   formatStrDateandTime,
+  isPresent,
   localToUtc,
+  updateJSON,
   utcToLocal,
 } from 'src/app/utilities/helpers';
 import FieldInterface from 'src/app/utilities/interfaces/field.interface';
@@ -42,7 +46,10 @@ export class DatePickerComponent implements ControlValueAccessor {
     // this.ngOnInit();
   }
   @Output() emitOutput: EventEmitter<any> = new EventEmitter();
-
+  @Input() insideTableCard: boolean = false;
+  @Input() rowId!: number;
+  @Input() tableId!: string;
+  tableCardAffectedChangesSubscription!: Subscription;
   @Input() tableInput!: any;
   @Output() valueChange = new EventEmitter<any>();
 
@@ -62,7 +69,40 @@ export class DatePickerComponent implements ControlValueAccessor {
       this.element = structuredClone(this.element);
       this.element.fValue = structuredClone(this.tableInput);
     }
+    this.formatTime();
 
+    if (this.tableInput !== undefined) {
+      this.tableCardAffectedChangesSubscription = this.commonService
+        .getTableCardAffectedChanges()
+        .subscribe((table: FieldInterface) => {
+          console.log(
+            '$tableCardAffectedChangesSubscription ',
+            this.element.name,
+            table._id,
+            this.rowId,
+            this.tableId
+          );
+          if (table._id == this.tableId) {
+            table.fValue.forEach((row: any) => {
+              if (
+                (row.idx == this.rowId || row._id == this.rowId) &&
+                isPresent(row?.$affected)
+              ) {
+                row?.$affected?.forEach((aff: any) => {
+                  if (aff.key == this.element.key) {
+                    this.element = structuredClone(this.element);
+                    this.element = updateJSON(this.element, aff);
+                    console.log('$VALUS SET ', row, this.element);
+                    this.formatTime();
+                  }
+                });
+              }
+            });
+          }
+        });
+    }
+  }
+  formatTime() {
     if (!this.element.fValue || this.element.fValue == null) {
       // this.element.fValue = new Date();
       // this.valueChanged(this.element.fValue);
@@ -97,7 +137,7 @@ export class DatePickerComponent implements ControlValueAccessor {
   //     // You can perform other actions here based on the new values
   //   }
   // }
-
+  constructor(private commonService: CommonService) {}
   ngOnChanges(change: SimpleChanges) {
     if (!!change['tableInput']) {
       this.element.fValue = structuredClone(this.tableInput);
@@ -136,7 +176,7 @@ export class DatePickerComponent implements ControlValueAccessor {
         this.dateTimeInput.setFullYear(
           this.dateTimePicker.getFullYear(),
           this.dateTimePicker.getMonth(),
-          this.dateTimePicker.getDate(),
+          this.dateTimePicker.getDate()
         );
 
         this.dateTimePicker = this.dateTimeInput;
@@ -171,7 +211,7 @@ export class DatePickerComponent implements ControlValueAccessor {
         this.dateTimeInput = new Date(epochToUtc(this.element.fValue));
       }
       this.formattedDateTime = structuredClone(
-        this.formatDateTime(this.dateTimeInput),
+        this.formatDateTime(this.dateTimeInput)
       );
     } else {
       this.formattedDateTime = '';
@@ -237,7 +277,7 @@ export class DatePickerComponent implements ControlValueAccessor {
     };
 
     let formattedDate = new Intl.DateTimeFormat('en-GB', options).format(
-      validDate,
+      validDate
     );
 
     // Replace comma with hyphen (leave AM/PM as uppercase)
@@ -295,7 +335,7 @@ export class DatePickerComponent implements ControlValueAccessor {
         +day,
         hours24,
         +minutes,
-        +seconds,
+        +seconds
       );
       this.formattedDateTime = this.formatDateTime(this.dateTimeInput);
     } else {

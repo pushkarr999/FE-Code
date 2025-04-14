@@ -1,57 +1,61 @@
 <button
   *ngIf="
     (!isMagicMode || insideForm) &&
-    element.childs == undefined &&
-    (element.valRepresentation || element['1240'].valRepresentation)
+    element['1240']?.childs == undefined &&
+    (element.valRepresentation || element['1240']?.valRepresentation) &&
+    element['1240']?.isVisible
   "
   class="buttonStyle"
   mat-flat-button
-  (click)="!isMagicMode ? callCta(element, $event, 'button') : ''"
-  [customStyle]="element"
+  (click)="!isMagicMode ? callCta(element['1240'], $event, 'button') : ''"
+  [customStyle]="element['1240']"
   [ngStyle]="{
-    stroke: element.stroke && element.stroke == true ? '#e3e6e8' : '',
+    stroke:
+      element['1240']?.stroke && element['1240']?.stroke == true
+        ? '#e3e6e8'
+        : '',
   }"
-  [disabled]="isEditable() ? isEditable() : element.disabled"
+  [disabled]="isEditable() ? isEditable() : element['1240']?.disabled"
   color="primary"
   [ngClass]="[
     ELEMENT_TYPES[elementType] === 'ICON_BUTTON' ? 'closeButtonStroke' : '',
-    ELEMENT_TYPES[elementType] === 'ICON_BUTTON' && !element.stroke
+    ELEMENT_TYPES[elementType] === 'ICON_BUTTON' && !element['1240']?.stroke
       ? 'noStroke'
       : '',
-    element.selected ? 'strokeClass' : 'iconRegular',
+    element['1240']?.selected ? 'strokeClass' : 'iconRegular',
     element.key == 'applyFilter'
       ? 'applyFilter'
       : element.key == 'saveCurrentFilter'
-        ? 'save-current-filter'
-        : element.key == 'clearFilter'
-          ? 'clearFilter'
-          : '',
+      ? 'save-current-filter'
+      : element.key == 'clearFilter'
+      ? 'clearFilter'
+      : '',
     VAL_REPRESENTATION[
-      element.valRepresentation || element['1240'].valRepresentation
+      element.valRepresentation || element['1240']?.valRepresentation
     ] == 'MODAL_BUTTON'
       ? 'modalButton'
       : '',
-    isEditable() || element.disabled ? 'disabledButton' : '',
-    isMagicMode && element && !element.isVisible
+    isEditable() || element['1240']?.disabled ? 'disabledButton' : '',
+    isMagicMode && element['1240'] && !element['1240']?.isVisible
       ? 'background-color-unset'
-      : '',
+      : ''
   ]"
 >
   <mat-icon
     class="iconStyle"
     mat-icon-button
-    [svgIcon]="element.fIcon"
-    *ngIf="element.fIcon && !isLoading"
+    [svgIcon]="element['1240']?.fIcon"
+    *ngIf="element['1240']?.fIcon && !isLoading"
     [ngStyle]="{
       fill:
-        element.theme?.fill && !element.disabled
-          ? element.theme?.fill
-          : element.disabled
-            ? element.theme?.disabledFill
+        element['1240']?.theme?.fill && !element['1240']?.disabled
+          ? element['1240']?.theme?.fill
+          : element['1240']?.disabled
+            ? element['1240']?.theme?.disabledFill
             : '',
     }"
     [ngClass]="{
-      strokeClasss: element.selected,
+      strokeClasss: element['1240']?.selected,
       'save-button-color': element.key === 'saveCurrentFilter',
       closeButtonSize: ELEMENT_TYPES[elementType] === 'ICON_BUTTON',
     }"
@@ -62,12 +66,12 @@
     class="labelButton"
     [ngClass]="[
       ELEMENT_TYPES[elementType] === 'ICON_BUTTON' ? 'closeButton' : '',
-      element.selected ? 'strokeClass' : 'iconRegular',
+      element['1240']?.selected ? 'strokeClass' : 'iconRegular',
       element.key === 'applyFilter' || element.key === 'saveCurrentFilter'
         ? 'button-text-color'
         : '',
-      insideAccordion && !element.selected ? 'accordionButton' : '',
-      isEditable() || element.disabled ? 'disabledButton' : '',
+      insideAccordion && !element['1240']?.selected ? 'accordionButton' : '',
+      isEditable() || element['1240']?.disabled ? 'disabledButton' : ''
     ]"
     #labelContent
     [customToolTip]="tooltipText != undefined ? tooltipText : ''"
@@ -83,21 +87,25 @@
 <!-- {{element.stroke}} -->
 <label
   *ngIf="
-    isMagicMode && element.childs == undefined && element.valRepresentation
+    isMagicMode &&
+    element['1240']?.childs == undefined &&
+    element['1240']?.valRepresentation &&
+    element['1240']?.isVisible
   "
   class="buttonStyle"
   style="border-radius: 0%; width: auto"
   mat-flat-buttonSelected
   Element
-  [customStyle]="element"
+  [customStyle]="element['1240']"
   color="primary"
   [ngClass]="{
-    strokeClass: element.stroke,
-    iconRegular: !element.stroke,
+    strokeClass: element['1240']?.stroke,
+    iconRegular: !element['1240']?.stroke,
     closeButtonStroke: ELEMENT_TYPES[elementType] === 'ICON_BUTTON',
     modalButton:
-      VAL_REPRESENTATION[element.valRepresentation] == 'MODAL_BUTTON',
-    'background-color-unset': isMagicMode && element && !element.isVisible,
+      VAL_REPRESENTATION[element['1240']?.valRepresentation] == 'MODAL_BUTTON',
+    'background-color-unset':
+      isMagicMode && element['1240'] && !element['1240']?.isVisible,
   }"
 >
   <!-- noStroke: !element.stroke, -->
@@ -105,19 +113,19 @@
     class="iconStyle"
     [ngClass]="[
       insideAccordion ? 'accordionButton' : '',
-      ELEMENT_TYPES[elementType] === 'ICON_BUTTON' ? 'closeButtonSize' : '',
+      ELEMENT_TYPES[elementType] === 'ICON_BUTTON' ? 'closeButtonSize' : ''
     ]"
     mat-icon-button
-    [svgIcon]="element.fIcon"
-    *ngIf="element.fIcon && !isLoading"
+    [svgIcon]="element['1240']?.fIcon"
+    *ngIf="element['1240']?.fIcon && !isLoading"
   ></mat-icon>
   <p
     *ngIf="element.name !== undefined && !isLoading"
     class="labelButton"
     [ngClass]="[
-      element.stroke ? 'strokeClass' : 'iconRegular',
+      element['1240']?.stroke ? 'strokeClass' : 'iconRegular',
       ELEMENT_TYPES[elementType] === 'ICON_BUTTON' ? 'closeButton' : '',
-      insideAccordion ? 'accordionButton' : '',
+      insideAccordion ? 'accordionButton' : ''
     ]"
     #labelContent
     [customToolTip]="tooltipText != undefined ? tooltipText : ''"
@@ -133,24 +141,25 @@
 </label>
 
 <button
-  *ngIf="element.childs != undefined"
+  *ngIf="element['1240']?.childs != undefined && element['1240']?.isVisible"
   [matMenuTriggerFor]="menu"
   class="buttonStyle"
   mat-flat-button
-  (click)="callCta(element, $event, 'menu')"
-  [customStyle]="element"
-  [disabled]="element.disabled"
+  (click)="callCta(element['1240'], $event, 'menu')"
+  [customStyle]="element['1240']"
+  [disabled]="element['1240']?.disabled"
   color="primary"
   #menuTrigger="matMenuTrigger"
   [ngClass]="{
-    'background-color-unset': isMagicMode && element && !element.isVisible,
+    'background-color-unset':
+      isMagicMode && element['1240'] && !element['1240']?.isVisible,
   }"
 >
   <mat-icon
     class="iconStyle"
     mat-icon-button
-    [svgIcon]="element.fIcon"
-    *ngIf="element.fIcon"
+    [svgIcon]="element['1240']?.fIcon"
+    *ngIf="element['1240']?.fIcon"
   ></mat-icon>
   <p
     *ngIf="element.name !== undefined && !isLoading"
@@ -166,7 +175,7 @@
     class="downArrow"
     mat-icon-button
     [svgIcon]="'downArrow'"
-    *ngIf="element.fIcon"
+    *ngIf="element['1240']?.fIcon"
   ></mat-icon>
 </button>
 
@@ -175,10 +184,10 @@
     <!-- changes have occurred -->
 
     <app-ui-builder
-      *ngIf="element.childs != undefined && isMenuOpen"
+      *ngIf="element['1240']?.childs != undefined && isMenuOpen"
       style="height: 32px; width: 112px"
       class="heightClass"
-      [gridsterPolicy]="element.childs"
+      [gridsterPolicy]="element['1240']?.childs"
     ></app-ui-builder>
   </mat-menu>
 </div>

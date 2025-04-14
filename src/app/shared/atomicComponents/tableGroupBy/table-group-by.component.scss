@@ -39,6 +39,16 @@
 
 .displayFlex {
   display: flex !important;
+  opacity: 0;
+  transform: translateY(10px); /* Move slightly down initially */
+  transition:
+    opacity 0.3s ease-in-out,
+    transform 0.3s ease-in-out;
+}
+
+.displayFlex.show {
+  opacity: 1;
+  transform: translateY(0);
 }
 
 ::ng-deep {

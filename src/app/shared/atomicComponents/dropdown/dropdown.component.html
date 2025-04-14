@@ -1,5 +1,9 @@
 <!-- element.visibility != VISIBILITY_ENUM["VALUE"] -->
-<div class="dropdownContainer" [customStyle]="element" *ngIf="!isIcon">
+<div
+  class="dropdownContainer"
+  [customStyle]="element"
+  *ngIf="!isIcon && element['1240'].isVisible"
+>
   <div
     class="labelAndIcon"
     [ngStyle]="{ cursor: magicModeEnabled ? 'pointer' : '' }"
@@ -120,10 +124,12 @@
         [disabled]="
           (element.edit && !element.edit?.isEditable) ||
           (magicModeEnabled && !inMagicModal) ||
-          isEditable()
+          isEditable() ||
+          !hasAccess()
         "
         [(ngModel)]="dropdownValue"
         (opened)="callAPI(element, true)"
+        (click)="startLoader()"
         (closed)="onClose()"
         (selectionChange)="selectionChange($event, element)"
         [placeholder]="
@@ -265,8 +271,8 @@
                     (isDropdownValueArray
                       ? dropdownValue?.length
                       : dropdownValue != null
-                        ? 1
-                        : 0)
+                      ? 1
+                      : 0)
               "
             >
               {{ data.label || data.name || "--" }}

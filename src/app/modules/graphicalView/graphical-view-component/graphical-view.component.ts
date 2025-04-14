@@ -145,7 +145,14 @@ export class GraphicalViewComponent implements OnInit, OnDestroy {
             console.log('Canvas initialized in view', element);
             //had to put timeout to handle delete condition
             setTimeout(() => {
+              this.bodyContainer.nativeElement.style.opacity = '0';
               this.bodyContainer.nativeElement.style.display = 'block';
+
+              setTimeout(() => {
+                this.bodyContainer.nativeElement.style.transition =
+                  'opacity 0.3s ease-in-out';
+                this.bodyContainer.nativeElement.style.opacity = '1';
+              }, 10); // Small delay to ensure transition works
               this.isBodyLoading = false;
               clearTimeout(this.timeOutId);
             }, 150);
@@ -204,7 +211,14 @@ export class GraphicalViewComponent implements OnInit, OnDestroy {
               if (this.timeOutId == undefined) this.loaderFallBackCondition();
             } else {
               clearTimeout(this.timeOutId);
+              this.bodyContainer.nativeElement.style.opacity = '0';
               this.bodyContainer.nativeElement.style.display = 'block';
+
+              setTimeout(() => {
+                this.bodyContainer.nativeElement.style.transition =
+                  'opacity 0.3s ease-in-out';
+                this.bodyContainer.nativeElement.style.opacity = '1';
+              }, 10); // Small delay to ensure transition works
             }
           }
         }
@@ -451,6 +465,10 @@ export class GraphicalViewComponent implements OnInit, OnDestroy {
           dashboardsFields,
           this.allFieldViews,
           this.graphicData,
+          0,
+          0,
+          0,
+          this.commonService,
         );
         makeGridsterPolicy(
           this.dashBoardViewMap.view.body,
@@ -460,7 +478,7 @@ export class GraphicalViewComponent implements OnInit, OnDestroy {
           0,
           0,
           0,
-          undefined,
+          this.commonService,
           null,
           null,
           null,
@@ -672,6 +690,10 @@ export class GraphicalViewComponent implements OnInit, OnDestroy {
         dashboardsFields,
         fieldViews,
         data,
+        0,
+        0,
+        0,
+        this.commonService,
       );
       Object.keys(this.dashBoardViewMap.view.header).forEach((headerKey) => {
         console.log(
@@ -699,7 +721,7 @@ export class GraphicalViewComponent implements OnInit, OnDestroy {
         0,
         0,
         0,
-        undefined,
+        this.commonService,
         null,
         null,
         null,
@@ -733,6 +755,10 @@ export class GraphicalViewComponent implements OnInit, OnDestroy {
           structuredClone(widgetInsideFields),
           structuredClone(fieldViews),
           widgetData,
+          0,
+          0,
+          0,
+          this.commonService,
         );
 
         makeGridsterPolicy(
@@ -740,6 +766,10 @@ export class GraphicalViewComponent implements OnInit, OnDestroy {
           widgetInsideFields,
           fieldViews,
           widgetData,
+          0,
+          0,
+          0,
+          this.commonService,
         );
       });
 
@@ -892,7 +922,14 @@ export class GraphicalViewComponent implements OnInit, OnDestroy {
         });
         this.isBodyLoading = false;
         if (this.bodyContainer) {
+          this.bodyContainer.nativeElement.style.opacity = '0';
           this.bodyContainer.nativeElement.style.display = 'block';
+
+          setTimeout(() => {
+            this.bodyContainer.nativeElement.style.transition =
+              'opacity 0.3s ease-in-out';
+            this.bodyContainer.nativeElement.style.opacity = '1';
+          }, 10); // Small delay to ensure transition works
         }
       }
     }, LOADER_FALLBACK_TIMEOUT);

@@ -21,7 +21,7 @@ import { showAPIStatus } from 'src/app/utilities/helpers';
 })
 export class ChooseOrgUcComponent implements OnInit, OnChanges {
   @Input() isChangeOrgModal: boolean = false;
-  @Input() dialogRef!: any
+  @Input() dialogRef!: any;
   @Output() orgSelected: EventEmitter<any> = new EventEmitter<any>();
   // @Output() loader: EventEmitter<boolean> = new EventEmitter<boolean>();
   orgList: Array<any> = [];
@@ -42,7 +42,7 @@ export class ChooseOrgUcComponent implements OnInit, OnChanges {
     private backendService: BackendService,
     private snackBar: MatSnackBar,
     private router: Router,
-  ) { }
+  ) {}
   isLoading: boolean = false;
   searchOrg() {
     const filtered = this.orgList.filter((org) => {
@@ -59,9 +59,9 @@ export class ChooseOrgUcComponent implements OnInit, OnChanges {
     if (this.dialogRef) {
       this.dialogRef.afterClosed().subscribe((result: any) => {
         if (this.getTokenRequest) {
-          this.getTokenRequest.unsubscribe()
+          this.getTokenRequest.unsubscribe();
         }
-      })
+      });
     }
 
     let orgs = this.commonService.getOrgList();
@@ -137,7 +137,6 @@ export class ChooseOrgUcComponent implements OnInit, OnChanges {
     this.filteredOrgList = this.orgList || [];
   }
   chooseOrg(org: any) {
-
     const token = this.isChangeOrgModal
       ? this.getTokenForModal()
       : this.commonService.getLoginToken();
@@ -195,6 +194,13 @@ export class ChooseOrgUcComponent implements OnInit, OnChanges {
         if (rememberMe == undefined) {
           rememberMe = true;
         }
+
+        //if we have already logged in and we are changing org, then dont set in localstorage
+        if (localStorage.getItem('orgId') != undefined) {
+          rememberMe = false;
+          sessionStorage.setItem('rememberMe', 'false');
+        }
+
         this.commonService.setToken(accessToken, refreshToken);
         this.commonService.setWorkflowToken(workflowToken);
 
@@ -214,10 +220,15 @@ export class ChooseOrgUcComponent implements OnInit, OnChanges {
           const hasWorkflowAccess =
             getTokenResult.body.result.hasWorkflowAccess;
           const hasMagicModeAccess = getTokenResult.body.result.magicmode;
+          const rolelevel =
+            getTokenResult.body.result.roleDoc.rolelevel !== undefined
+              ? getTokenResult.body.result.roleDoc.rolelevel
+              : 10;
 
           this.commonService.setDeveloperAccess(hasDeveloperModeAccess);
           this.commonService.setWorkflowAccess(hasWorkflowAccess);
           this.commonService.setMagicModeAccess(hasMagicModeAccess);
+          this.commonService.setRoleLevel(rolelevel);
 
           const data = {
             orgId: orgId,

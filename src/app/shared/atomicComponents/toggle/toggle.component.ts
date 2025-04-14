@@ -13,9 +13,10 @@ import {
   AFFECTED_ACTION,
   VISIBILITY_ENUM,
 } from 'src/app/utilities/constants/constants';
-import { isNotPresent } from 'src/app/utilities/helpers';
+import { isNotPresent, isPresent, updateJSON } from 'src/app/utilities/helpers';
 import FieldInterface from 'src/app/utilities/interfaces/field.interface';
 import { OnInit, OnChanges } from '@angular/core';
+import { Subscription } from 'rxjs';
 @Component({
   selector: 'app-toggle',
   templateUrl: './toggle.component.html',
@@ -45,6 +46,10 @@ export class ToggleComponent
   }
   @Output() valueChange = new EventEmitter<any>();
   @ViewChild('labelContent') labelContent!: ElementRef;
+  @Input() insideTableCard: boolean = false;
+  @Input() rowId!: number;
+  @Input() tableId!: string;
+  tableCardAffectedChangesSubscription!: Subscription;
   tooltipText: any = '';
 
   VISIBILITY_ENUM = VISIBILITY_ENUM;
@@ -71,7 +76,7 @@ export class ToggleComponent
     //!WHAT WAS THIS USED FOR
     //! used for dashboard canvas
     let toggleValue = this.commonService.getCanvasState(
-      this.element.key as string,
+      this.element.key as string
     );
     // console.log('$toggleOnInit ', this.element, toggleValue, this.inDashboard);
     if (
@@ -122,6 +127,38 @@ export class ToggleComponent
           this.captionLabel = falseOption?.label ?? 'False';
         }
       }
+    }
+
+    if (this.tableInput !== undefined) {
+      this.tableCardAffectedChangesSubscription = this.commonService
+        .getTableCardAffectedChanges()
+        .subscribe((table: FieldInterface) => {
+          console.log(
+            '$tableCardAffectedChangesSubscription ',
+            this.element.name,
+            table._id,
+            this.rowId,
+            this.tableId
+          );
+          console.log('$VALUS SETTOGGLE ', table, this.tableId, this.element);
+
+          if (table._id == this.tableId) {
+            table.fValue.forEach((row: any) => {
+              if (
+                (row.idx == this.rowId || row._id == this.rowId) &&
+                isPresent(row?.$affected)
+              ) {
+                row?.$affected?.forEach((aff: any) => {
+                  if (aff.key == this.element.key) {
+                    this.element = structuredClone(this.element);
+                    this.element = updateJSON(this.element, aff);
+                    console.log('$VALUS SETTOGGLE ', row, this.element);
+                  }
+                });
+              }
+            });
+          }
+        });
     }
   }
 
@@ -186,7 +223,7 @@ export class ToggleComponent
 
   writeValue(input: any) {
     // console.log("CHANGE HAS TRIGGERED");
-    
+
     if (this.tableInput != undefined) {
       this.element.fValue = structuredClone(this.tableInput);
     } else {

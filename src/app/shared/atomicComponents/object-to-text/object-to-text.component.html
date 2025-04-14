@@ -111,9 +111,9 @@
     ></mat-icon>
   </div>
 
+  <!-- class="label" -->
   <label
     #labelContents
-    class="label"
     *ngIf="
       element &&
       element.fValue &&
@@ -125,16 +125,16 @@
           element.visibility != VISIBILITY_ENUM['LABEL']))
     "
     [customToolTip]="headerTooltipText != undefined ? headerTooltipText : ''"
-    style="cursor: text;"
+    style="cursor: text"
     [ngClass]="{
       labelWithIcon: visibility == 0,
-      labelValue: visibility != 0,
+      value: visibility != 0,
       'disabled-label':
         element.edit &&
         !element.edit.isEditable &&
         element.fType &&
         element.fType == 0,
     }"
-    >{{ element?.fValue?.value !== undefined ? element?.fValue.value : element.fValue }}</label
+    >{{ element?.fValue?.value }}</label
   >
 </div>

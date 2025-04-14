@@ -1,4 +1,12 @@
-import { Component, Input, OnInit, ElementRef, ViewChild } from '@angular/core';
+import {
+  Component,
+  Input,
+  OnInit,
+  ElementRef,
+  ViewChild,
+  OnChanges,
+  SimpleChanges,
+} from '@angular/core';
 import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
 import {
   REV_TYPE_ENUM,
@@ -19,7 +27,9 @@ import FieldInterface from 'src/app/utilities/interfaces/field.interface';
     },
   ],
 })
-export class MultiCheckboxComponent implements ControlValueAccessor, OnInit {
+export class MultiCheckboxComponent
+  implements ControlValueAccessor, OnInit, OnChanges
+{
   @Input() element!: FieldInterface;
   @Input() rowValue!: any;
   @Input() magicModeEnabled!: boolean;
@@ -33,15 +43,21 @@ export class MultiCheckboxComponent implements ControlValueAccessor, OnInit {
   checkboxStatus: boolean[] = [];
 
   ngOnInit(): void {
-    if (this.element.fType == 4 && this.element.fValue == null) {
+    this.formatValue();
+  }
+  ngOnChanges(changes: SimpleChanges): void {
+    this.formatValue();
+  }
+  formatValue() {
+    if (this.element.fType == 16 && this.element.fValue == null) {
       this.element.fValue = [];
     } else if (
-      this.element.type == REV_TYPE_ENUM['SELECTION'] &&
+      this.element.fType == REV_TYPE_ENUM['MULTI_SELECTION'] &&
       this.element.fValue != null &&
       this.element.valueOptions
     ) {
       this.checkboxStatus = this.element?.valueOptions.map((item) =>
-        this.element.fValue.includes(item.key),
+        this.element.fValue.includes(item.key)
       );
     }
     this.element = structuredClone(this.element);
@@ -53,55 +69,57 @@ export class MultiCheckboxComponent implements ControlValueAccessor, OnInit {
   }
   toggleCheckbox(key: string): void {
     // Check element type before proceeding
-    if (this.element['1240'].elementType != 10) {
-      if (this.element.edit && this.element.edit.isEditable) {
-        // Initialize fValue properly as an array or boolean
-        if (Array.isArray(this.element.fValue)) {
-          const index = this.element.fValue.indexOf(key);
+    // if (this.element['1240'].elementType != 10) {
+    //   if (this.element.edit && this.element.edit.isEditable) {
+    // Initialize fValue properly as an array or boolean
+    if (Array.isArray(this.element.fValue)) {
+      const index = this.element.fValue.indexOf(key);
 
-          // Toggle the presence of the key in the array
-          if (index === -1) {
-            this.element.fValue.push(key);
-          } else {
-            this.element.fValue.splice(index, 1);
-          }
-        } else if (typeof this.element.fValue === 'boolean') {
-          // Toggle boolean value
-          this.element.fValue = !this.element.fValue;
-        } else {
-          // Set fValue to default if undefined or another type
-          this.element.fValue = false;
-        }
-        this.onChange(this.element.fValue);
+      // Toggle the presence of the key in the array
+      if (index === -1) {
+        this.element.fValue.push(key);
+      } else {
+        this.element.fValue.splice(index, 1);
       }
+      // } else if (typeof this.element.fValue === 'boolean') {
+      //   // Toggle boolean value
+      //   this.element.fValue = !this.element.fValue;
     } else {
-      if (this.element.fValue == undefined) {
-        this.element.fValue == false;
-      }
-      this.element.fValue = !this.element.fValue;
-
-      this.onChange(this.element.fValue);
+      // Set fValue to default if undefined or another type
+      this.element.fValue = [];
+      this.element.fValue.push(key);
     }
+    this.onChange(this.element.fValue);
+    // }
+    // } else {
+    //   if (this.element.fValue == undefined) {
+    //     this.element.fValue = [];
+    //   }
+    //   // this.element.fValue = !this.element.fValue;
+
+    //   this.onChange(this.element.fValue);
+    // }
   }
 
   writeValue(input: any) {
-    if (input && input != null) {
-      this.element.fValue = input;
-      if (
-        this.element.type == REV_TYPE_ENUM['SELECTION'] &&
-        this.element.fValue == null
-      ) {
-        this.element.fValue = [];
-      } else if (
-        this.element.type == REV_TYPE_ENUM['SELECTION'] &&
-        this.element.fValue != null &&
-        this.element.valueOptions
-      ) {
-        this.checkboxStatus = this.element?.valueOptions.map((item) =>
-          this.element.fValue.includes(item.key),
-        );
-      }
-    }
+    console.log('writevaluecheckbox', structuredClone(input));
+    // if (input && input != null) {
+    //   this.element.fValue = input;
+    //   if (
+    //     this.element.type == REV_TYPE_ENUM['MULTI_SELECTION'] &&
+    //     this.element.fValue == null
+    //   ) {
+    //     this.element.fValue = [];
+    //   } else if (
+    //     this.element.type == REV_TYPE_ENUM['MULTI_SELECTION'] &&
+    //     this.element.fValue != null &&
+    //     this.element.valueOptions
+    //   ) {
+    //     this.checkboxStatus = this.element?.valueOptions.map((item) =>
+    //       this.element.fValue.includes(item.key),
+    //     );
+    //   }
+    // }
   }
 
   onChange = (input: any) => {};
