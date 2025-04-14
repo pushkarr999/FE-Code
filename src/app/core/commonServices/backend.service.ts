@@ -64,7 +64,7 @@ export class BackendService {
     let headers: HttpHeaders = new HttpHeaders();
     headers = headers.append('Content-Type', 'application/json');
     headers = headers.append('token', accessToken);
-    return this.http.post(backendUrl + 'report', data, {
+    return this.http.post(backendUrl + 'v2/report', data, {
       headers,
       responseType: 'blob',
       observe: 'response',

@@ -226,7 +226,7 @@
             item.key == 'headerContents' &&
             !isDataTable &&
             completeElement.field.key != 'dataPoints' &&
-            completeElement.field.key != 'configs'
+            completeElement.field.key != 'configs' && completeElement.parentGrid != 'form'
           "
           [element]="item"
           (selectEmitter)="setSelectedElementProperty($event, item.key + '')"
@@ -236,7 +236,7 @@
           *ngIf="
             item.valRepresentation == 20 &&
             !item.hidden &&
-            item.key !== 'headerContents'
+            item.key !== 'headerContents' && completeElement.parentGrid != 'form'
           "
           [element]="item"
           (selectEmitter)="setSelectedElementProperty($event, item.key + '')"

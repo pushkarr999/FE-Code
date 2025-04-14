@@ -259,7 +259,12 @@
       </div>
     </mat-form-field>
 
-    <div class="reOrderableContainer" #scrollMe>
+    <div class="reOrderableContainer" #scrollMe 
+    [ngStyle]="{'border': ((element.edit && !element.edit?.isEditable) ||
+      (magicModeEnabled && !inMagicModal) ||
+      isEditable() ||
+      !hasAccess())?'1px solid #E2E6F0':null}" 
+    >
       <div
         cdkDropList
         class="ucPopupBody"

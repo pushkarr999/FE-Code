@@ -66,6 +66,7 @@ export class TimeDropdownComponent
   @ViewChild('timepicker1') timepicker1!: TimepickerComponent; // Accessing first timepicker
   @ViewChild('timepicker2') timepicker2!: TimepickerComponent;
   @ViewChild('labelContent') labelContent!: ElementRef;
+  @Input() magicModeEnabled = false;
   tooltipText: any = '';
   selected: { startDate: dayjs.Dayjs; endDate: dayjs.Dayjs };
   event: any;
