@@ -441,7 +441,7 @@ export class DetailViewComponent implements OnInit, OnDestroy {
           this.commonService.setResourceID(this.resourceId);
         } else if (params['magic'] != 'true') {
           const url = this.route.url.replace('detail', 'list');
-          console.log('Reeplacing url here!!!!');
+          console.log('Reeplacing url here!!!!',url);
           this.route.navigateByUrl(url);
         }
 
@@ -525,10 +525,10 @@ export class DetailViewComponent implements OnInit, OnDestroy {
                   developer: developerMode,
                   collectionId: qParams['collectionId'],
                   tabId: qParams['tabId'],
-                  magic:this.isMagicModeEnabled
+                  magic:this.isMagicModeEnabled?this.isMagicModeEnabled:null
                 },
               });
-              // console.log("routing to list view",this.navigationKey,qParams, developerMode,this.route)
+              console.log("routing to list view",structuredClone(this.isMagicModeEnabled))
 
             },100)
             }
@@ -2144,6 +2144,7 @@ export class DetailViewComponent implements OnInit, OnDestroy {
     );
   }
   navigateToDeviceDetailPage(field: FieldInterface) {
+    console.log("Navigating to detail page now")
     let developerMode = this.commonService.getDeveloperMode();
     let developerAccess = this.commonService.getDeveloperAccess();
     if (developerMode == true && developerAccess == false) {

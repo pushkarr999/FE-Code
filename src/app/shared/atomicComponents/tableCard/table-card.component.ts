@@ -2555,6 +2555,7 @@ export class TableCardComponent {
     tempfValue: null,
     fValue: null,
   };
+
   deviceTypesAddRelationElement: any = {
     '1240': {
       theme: {
@@ -3747,6 +3748,7 @@ export class TableCardComponent {
     tempfValue: null,
     fValue: null,
   };
+
   VAL_REPRESENTATION: EnumInterface = VAL_REPRESENTATION;
 
   constructor(
@@ -3859,6 +3861,15 @@ export class TableCardComponent {
           this.isElementSelectedInMagicMode = false;
         }
       });
+
+    if(this.element.fType == 8){
+      if(this.saveButtonElement?.cta?.click?.detail?.url)
+      this.saveButtonElement.cta.click.detail.url = 'saveM2M'
+
+      if(this.saveButtonElement['1240']?.cta?.click?.detail?.url)
+      this.saveButtonElement['1240'].cta.click.detail.url = 'saveM2M'
+    }
+
     this.checkAccess();
   }
   checkAccess() {
@@ -5589,6 +5600,7 @@ export class TableCardComponent {
         }
       },
       (err) => {
+        this.tableCardLoading=false
         this.snackBar.openFromComponent(
           ToasterComponent,
           showAPIStatus([], err.error.message, 'Import'),
@@ -6440,7 +6452,7 @@ export class TableCardComponent {
     let keys1 = Object.keys(obj1);
     let keys2 = Object.keys(obj2);
 
-    console.log('These are received objs', obj1, obj2);
+    // console.log('These are received objs', obj1, obj2);
     //remove undefined and empty values from obj1
     for (const key of keys1) {
       if (obj1[key] == '--' || obj1[key] == undefined || obj1[key] == null) {

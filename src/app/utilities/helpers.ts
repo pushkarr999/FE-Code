@@ -3105,11 +3105,6 @@ export function parseTypeSelectionAndM2MField(
       element[1240].valRepresentation === REV_VAL_REPRESENTATION['DROPDOWN'] &&
       !table
     ) {
-      console.log(
-        'Type selection returning: ',
-        element,
-        value[element.key as string]?.key,
-      );
       switch (element.fType) {
         case REV_TYPE_ENUM['MANY2ONE']:
           let keyOrId = '_id';
@@ -3126,15 +3121,50 @@ export function parseTypeSelectionAndM2MField(
             ? value[element.key as string][keyOrId]
             : null;
         case REV_TYPE_ENUM['MANY2MANY']:
+          console.log(
+            'Type selection returning: ',
+            element,
+            value[element.key as string],
+          );
           // return ['00001392', '00001393'];
           return value[element.key as string];
-          return;
         default:
           return value[element.key as string] != undefined
             ? value[element.key as string]
             : null;
       }
-    } else if (
+    }
+    else if (
+      element[1240].valRepresentation === REV_VAL_REPRESENTATION['MULTI_DROPDOWN'] &&
+      !table
+    ) {
+      switch (element.fType) {
+        case REV_TYPE_ENUM['MANY2MANY']:
+          console.log(
+            'Type selection returning multi: ',
+            element,
+            value[element.key as string],
+          );
+          let keyOrId = '_id';
+
+          if (
+            element &&
+            element.relation &&
+            element.relation.queryKey != null
+          ) {
+            keyOrId = element.relation.queryKey;
+          }
+          const data = value[element.key as string]
+          element.valueOptions = data;
+          const values = data?.map((item:any) => item[keyOrId])
+          return values;
+        default:
+          return value[element.key as string] != undefined
+            ? value[element.key as string]
+            : null;
+      }
+    }
+     else if (
       element[1240].valRepresentation ==
       REV_VAL_REPRESENTATION['READABLE_DATE_TIME']
     ) {

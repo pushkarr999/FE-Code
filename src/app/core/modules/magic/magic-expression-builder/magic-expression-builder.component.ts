@@ -300,6 +300,22 @@ export class MagicExpressionBuilderComponent implements OnInit {
       data['collection'] = 'fields';
     }
 
+    let navbarFieldsData = this.commonService.getNavbarFieldsData();
+    const collectionField = navbarFieldsData.find((field) => {
+      return field.key == this.elementData.apiData.collection;
+    });
+    
+    if (
+      this.elementData?.apiData?.typeId != null &&
+      collectionField &&
+      collectionField.dbConfig?.collectionType == true
+    ) {
+      data = {
+        ...data,
+        typeId: this.elementData?.apiData?.typeId + '',
+      };
+    }
+
     if (this.elementData.viewmapId != null) {
       data = {
         ...data,

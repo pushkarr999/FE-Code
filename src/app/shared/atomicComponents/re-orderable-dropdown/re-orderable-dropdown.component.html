@@ -78,6 +78,7 @@
 
   <div class="reorderableAndDropdown">
     <mat-form-field
+    style="width: 100%;"
       *ngIf="
         element &&
         ((element[1240] &&
@@ -87,7 +88,7 @@
             element.visibility != VISIBILITY_ENUM['LABEL']))
       "
       appearance="outline"
-      class="dropDownInputField"
+      class="dropDownInputFieldReorder"
       [ngStyle]="{
         cursor:
           (element.edit && !element.edit?.isEditable) ||

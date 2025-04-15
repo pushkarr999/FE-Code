@@ -3304,7 +3304,9 @@ export class FormBuilderComponent implements OnInit, OnChanges {
       );
       const oldValue = mergeArrayOfObjects(this.oldValue);
       const returnValue = getPartialEditValue(newValue, oldValue);
-
+      
+      console.log("THESE ARE THE COMPARED VALUES",newValue, oldValue, returnValue);
+      
       item.fValue = returnValue;
 
       //! HARDCODE CHANGE AFTERWARDS
