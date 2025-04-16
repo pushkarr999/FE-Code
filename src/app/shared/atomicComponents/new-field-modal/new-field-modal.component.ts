@@ -579,8 +579,10 @@ export class NewFieldModalComponent implements OnInit, AfterViewInit {
           );
           if (this.m2mTypeHeader.fValue == 1) {
             this.data.item.data[0]['headerContents'].push(2);
+            this.data.item.data[0]['m2mTableType']=1
           } else if (this.m2mTypeHeader.fValue == 0) {
             this.data.item.data[0]['headerContents'].push(1);
+            this.data.item.data[0]['m2mTableType']=0
           }
         }
       if (this.componentType == 'newFields') {

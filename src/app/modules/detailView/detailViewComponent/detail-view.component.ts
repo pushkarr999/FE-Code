@@ -1743,6 +1743,7 @@ export class DetailViewComponent implements OnInit, OnDestroy {
     const userCredentials = this.commonService.getUserCredentials();
 
     value['_id'] = this.resourceId;
+
     console.log('Export has been called ', value);
 
     let updateData: any = {
@@ -1751,6 +1752,7 @@ export class DetailViewComponent implements OnInit, OnDestroy {
       roles_id: userCredentials.roleId,
       reporttypes_id: this.viewMapType,
       data: value,
+      timeZone: Intl.DateTimeFormat().resolvedOptions().timeZone,
       // collection: this.collection,
       // action: 1,
       // query: [['_id', 'in', [this.resourceId]]],
