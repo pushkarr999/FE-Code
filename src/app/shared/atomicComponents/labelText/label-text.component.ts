@@ -27,7 +27,7 @@ export class LabelTextComponent implements OnInit {
   headerTooltipText: string | undefined;
   constructor(
     private snackBar: MatSnackBar,
-    private commonService: CommonService
+    private commonService: CommonService,
   ) {}
   @Input() item!: FieldInterface;
   @Input() element!: FieldInterface;
@@ -80,7 +80,7 @@ export class LabelTextComponent implements OnInit {
             this.rowId,
             this.tableId,
             isPresent(this.tableInput),
-            this.tableInput
+            this.tableInput,
           );
           if (table._id == this.tableId) {
             table.fValue.forEach((row: any) => {
@@ -217,8 +217,8 @@ export class LabelTextComponent implements OnInit {
         this.headerTooltipText = this.item.fValue
           ? this.item.fValue
           : this.item.name
-          ? this.item.name
-          : '';
+            ? this.item.name
+            : '';
       } else {
         this.tooltipText = undefined;
         this.headerTooltipText = undefined;

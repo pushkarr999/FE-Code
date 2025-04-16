@@ -57,7 +57,7 @@ export class MultiCheckboxComponent
       this.element.valueOptions
     ) {
       this.checkboxStatus = this.element?.valueOptions.map((item) =>
-        this.element.fValue.includes(item.key)
+        this.element.fValue.includes(item.key),
       );
     }
     this.element = structuredClone(this.element);

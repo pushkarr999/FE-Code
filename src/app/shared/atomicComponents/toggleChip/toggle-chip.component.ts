@@ -66,7 +66,7 @@ export class ToggleChipComponent implements ControlValueAccessor {
             this.element.name,
             table._id,
             this.rowId,
-            this.tableId
+            this.tableId,
           );
           if (table._id == this.tableId) {
             table.fValue.forEach((row: any) => {
@@ -79,6 +79,7 @@ export class ToggleChipComponent implements ControlValueAccessor {
                     this.element = structuredClone(this.element);
                     this.element = updateJSON(this.element, aff);
                     console.log('$VALUS SET ', row, this.element);
+                    this.setCaptions();
                   }
                 });
               }
@@ -109,7 +110,7 @@ export class ToggleChipComponent implements ControlValueAccessor {
         });
       }
       this.setCaptions();
-      this.onChange(element.fValue);
+      // this.onChange(element.fValue);
     }
   }
 

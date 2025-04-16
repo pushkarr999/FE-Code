@@ -135,6 +135,7 @@ export class MagicExpressionBuilderComponent implements OnInit {
   };
   footerPolicyUC: { [key: string]: any } = {
     edit: { isEditable: true },
+    name: 'Save',
     '1240': {
       layout: {
         x: 0,
@@ -299,6 +300,22 @@ export class MagicExpressionBuilderComponent implements OnInit {
       data['collection'] = 'fields';
     }
 
+    let navbarFieldsData = this.commonService.getNavbarFieldsData();
+    const collectionField = navbarFieldsData.find((field) => {
+      return field.key == this.elementData.apiData.collection;
+    });
+
+    if (
+      this.elementData?.apiData?.typeId != null &&
+      collectionField &&
+      collectionField.dbConfig?.collectionType == true
+    ) {
+      data = {
+        ...data,
+        typeId: this.elementData?.apiData?.typeId + '',
+      };
+    }
+
     if (this.elementData.viewmapId != null) {
       data = {
         ...data,
@@ -325,6 +342,15 @@ export class MagicExpressionBuilderComponent implements OnInit {
               _id: id && id !== undefined ? id : this.elementData.element._id,
             });
             this.dialogRef.close();
+
+            if (!this.isMagicMode) {
+              let key = this.elementData.element.key;
+              this.commonService.mergeNewValueIntoGlobalForm(
+                key,
+                this.expression,
+              );
+            }
+
             this.snackBar.openFromComponent(
               ToasterComponent,
               showAPIStatus(

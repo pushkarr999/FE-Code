@@ -97,6 +97,7 @@
         (element.visibility !== undefined &&
           element.visibility !== VISIBILITY_ENUM['LABEL']))
     "
+    [disabled]="element.edit && !element.edit?.isEditable"
   >
     <div
       class="labelDiv"

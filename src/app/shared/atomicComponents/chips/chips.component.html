@@ -111,14 +111,14 @@
             (element &&
               element.valRepresentation &&
               element.valRepresentation == 8)) &&
-          element.fIcon
+          (element['1240'].fIcon || element.fIcon)
         "
         [ngClass]="
           chip && chip == 'Online'
             ? 'green'
             : chip && chip == 'Offline'
-            ? 'red'
-            : 'red'
+              ? 'red'
+              : 'red'
         "
       >
       </mat-icon>

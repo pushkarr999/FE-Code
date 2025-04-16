@@ -138,7 +138,7 @@
       <ng-container *ngIf="childs">
         <div class="displayFlex">
           <div
-            *ngFor="let column of childs | keyvalue : compareFn; let i = index"
+            *ngFor="let column of childs | keyvalue: compareFn; let i = index"
             [id]="
               column.value.fieldviews_id! +
               column.value._id +

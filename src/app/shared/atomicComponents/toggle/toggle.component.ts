@@ -76,7 +76,7 @@ export class ToggleComponent
     //!WHAT WAS THIS USED FOR
     //! used for dashboard canvas
     let toggleValue = this.commonService.getCanvasState(
-      this.element.key as string
+      this.element.key as string,
     );
     // console.log('$toggleOnInit ', this.element, toggleValue, this.inDashboard);
     if (
@@ -138,7 +138,7 @@ export class ToggleComponent
             this.element.name,
             table._id,
             this.rowId,
-            this.tableId
+            this.tableId,
           );
           console.log('$VALUS SETTOGGLE ', table, this.tableId, this.element);
 
@@ -152,6 +152,31 @@ export class ToggleComponent
                   if (aff.key == this.element.key) {
                     this.element = structuredClone(this.element);
                     this.element = updateJSON(this.element, aff);
+
+                    const visibility = this.element['1240'].visibility;
+                    const valueOptions = this.element.valueOptions || [
+                      { key: true, label: 'True' },
+                      { key: false, label: 'False' },
+                    ];
+                    const isCaptionVisible =
+                      visibility ===
+                        VISIBILITY_ENUM.LABEL_WITH_VALUE_AND_CAPTION ||
+                      visibility === VISIBILITY_ENUM.VALUE_WITH_CAPTION;
+
+                    if (isCaptionVisible) {
+                      const trueOption = valueOptions.find(
+                        (option) => option.key == true,
+                      );
+                      const falseOption = valueOptions.find(
+                        (option) => option.key == false,
+                      );
+
+                      if (this.element.fValue) {
+                        this.captionLabel = trueOption?.label ?? 'True';
+                      } else {
+                        this.captionLabel = falseOption?.label ?? 'False';
+                      }
+                    }
                     console.log('$VALUS SETTOGGLE ', row, this.element);
                   }
                 });

@@ -6,6 +6,7 @@ import {
   Validators,
 } from '@angular/forms';
 import { Observable, Subscription } from 'rxjs';
+import { BackendService } from 'src/app/core/commonServices/backend.service';
 import { CommonService } from 'src/app/core/commonServices/common.service';
 import { EMAIL_PATTERN } from 'src/app/utilities/constants/constants';
 import FieldInterface from 'src/app/utilities/interfaces/field.interface';
@@ -16,7 +17,10 @@ import FieldInterface from 'src/app/utilities/interfaces/field.interface';
   styleUrls: ['./auth-textbox.component.scss'],
 })
 export class AuthTextboxComponent {
-  constructor(private commonService: CommonService) {}
+  constructor(
+    private backendService: BackendService,
+    private commonService: CommonService,
+  ) {}
 
   @Input() element: any = {
     autoComplete: true,

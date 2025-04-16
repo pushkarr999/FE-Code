@@ -153652,14 +153652,12 @@
                           : "rect";
                     },
                   );
-                  e._brushController
-                    .setPanels(c)
-                    .enableBrush(
-                      !(!r || !c.length) && {
-                        brushType: "auto",
-                        brushStyle: i.getModel("brushStyle").getItemStyle(),
-                      },
-                    );
+                  e._brushController.setPanels(c).enableBrush(
+                    !(!r || !c.length) && {
+                      brushType: "auto",
+                      brushStyle: i.getModel("brushStyle").getItemStyle(),
+                    },
+                  );
                 })(e, n, this, r, o),
                 (function JY(i, t) {
                   i.setIconStatus(

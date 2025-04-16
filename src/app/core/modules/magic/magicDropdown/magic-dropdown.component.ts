@@ -166,6 +166,17 @@ export class MagicDropdownComponent implements OnChanges {
     ) {
       this.isEmpty = true;
     }
+
+    if (
+      this.element.key === 'exprvalue' &&
+      [
+        REV_TYPE_ENUM['MANY2MANY'],
+        REV_TYPE_ENUM['MANY2ONE'],
+        REV_TYPE_ENUM['ONE2MANY'],
+      ].includes(this.element.fType as number)
+    ) {
+      this.getExpressionValue();
+    }
   }
 
   ngOnDestroy() {
@@ -190,7 +201,7 @@ export class MagicDropdownComponent implements OnChanges {
         this.elementFValue = [this.elementFValue];
       }
     } else {
-      console.log('elementFValue', this.element);
+      // console.log('elementFValue', this.element);
       if (this.element['isMultiSelect'] == undefined)
         this.element['isMultiSelect'] = false;
       if (Array.isArray(this.elementFValue)) {

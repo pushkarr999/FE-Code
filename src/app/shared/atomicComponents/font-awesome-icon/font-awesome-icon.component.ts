@@ -33,7 +33,7 @@ export class FontAwesomeIconComponent implements OnInit {
             this.element.name,
             table._id,
             this.rowId,
-            this.tableId
+            this.tableId,
           );
           if (table._id == this.tableId) {
             table.fValue.forEach((row: any) => {

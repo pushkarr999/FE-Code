@@ -261,6 +261,9 @@ export class TimeDropdownComponent
   }
   opened() {
     console.log('Timepicker opened');
+    if (!this.element.edit?.isEditable) {
+      return;
+    }
     this.updateTabStyles();
     const tabGroup = document.querySelector('.tabGroup');
     const activeTab = tabGroup?.querySelector('.mat-tab-label-active');
