@@ -650,6 +650,7 @@ export const addAffectee = (
   commonService: CommonService,
   componentPolicy: any = null,
 ) => {
+  console.log("Getting this policy in addAffectee",componentPolicy)
   // let navbarPolicy: any = commonService.getNavbarPolicy();
   let policy: any = commonService.getGridsterPolicy();
   let genericPolicy: any = commonService.getGenericGridsterPolicy();

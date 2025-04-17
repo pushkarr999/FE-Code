@@ -535,10 +535,11 @@ export class ExpressionComponent implements OnInit {
       item.valRepresentation =
         EXPRESSION_VALUE_TYPE_VAL_REPRESENTATION[field?.fType] || '11';
 
-      if (field['dbConfig.dbType'] == 1 && field['valueOptions'] == null) {
-        // console.log("Item in expression fieldChanged after find");
-        item.valRepresentation = '11';
-      }
+      // if (field['dbConfig.dbType'] == 1 && field['valueOptions'] == null) {
+      //   // console.log("Item in expression fieldChanged after find");
+      //   // item.valRepresentation = '11';
+      // }
+      
       item.fType = field?.fType;
       item.valueType = field.valueType;
       // item.valueOptions = []

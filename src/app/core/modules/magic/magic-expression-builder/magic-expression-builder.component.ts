@@ -615,6 +615,10 @@ export class MagicExpressionBuilderComponent implements OnInit {
             //   if(existingField.valueOptions.length === 1 && Object.keys(existingField.valueOptions[0]).length === 0) delete existingField.valueOptions
             // }
 
+            console.log(
+              'Relational Field in getExistingFields ',
+              field,
+            );
             if (
               [
                 REV_TYPE_ENUM['MANY2MANY'],

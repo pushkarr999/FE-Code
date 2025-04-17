@@ -248,7 +248,7 @@ export class ToggleComponent
     }
     // setTimeout(() => { //why timeout
     this.commonService.callCta(this.element);
-    // console.log('$toggle cta ', this.element);
+    console.log('$toggle cta ', this.element);
     // }, 500);
   };
 

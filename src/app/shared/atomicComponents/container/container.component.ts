@@ -1046,6 +1046,7 @@ export class ContainerComponent {
                   data['gridKey'] = this.gridKey;
                   data['layout'] = itemComponent;
                   data['typeId'] = this.viewMapType;
+                  data['type']='addExistingField';
                   data['queryfType'] = [6, 8, 19];
 
                   //send typeId in type-specific collections for filtering existing fields

@@ -3792,9 +3792,13 @@ export class DetailViewComponent implements OnInit, OnDestroy {
           let apiResponse = returnAPIStatus(result.data);
           if (apiResponse.success) {
             // console.log('UPDATE API RESULTS ', result);
-            const updatedData = flattenObj(result.data[0].data);
+            //!------THERE WAS FLATTEN HERE, WHICH WAS INCORRECT
+            const updatedData = result.data[0].data;
             this.data = { ...this.data, ...updatedData };
             this.genericdata = { ...this.genericdata, ...updatedData };
+
+            console.log("THIS IS THE NEW DATA",this.data,this.genericdata, updatedData);
+            
             if (this.viewMap) {
               this.makePolicy(); //!Need to check
               this.restoreLayoutOfTypePolicy();
