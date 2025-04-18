@@ -327,7 +327,17 @@ export class FormBuilderComponent implements OnInit, OnChanges {
               dataOnkey.value != undefined &&
               dataOnkey.time == undefined
             ) {
-              value.controls[key].setValue(dataOnkey.value);
+              let policy: any = policyArray.find((obj: any) => obj.key === key);
+              // console.log("THIS IS THE VALUE NOW",structuredClone(policy));
+              if (policy['1240'] && policy['1240'].valRepresentation != 60) {
+                value.controls[key].setValue(parseInfluxData(dataOnkey));
+              } else {
+                //directly setting fValue because we have set and calculated units there
+                policy.fValue = { value: dataOnkey.value };
+                addUnits(policy);
+                value.controls[key].setValue(policy.fValue);
+              }
+              // value.controls[key].setValue(dataOnkey.value);
             } else if (
               dataOnkey &&
               dataOnkey.value == undefined &&

@@ -197,8 +197,8 @@ export class MagicExpressionBuilderComponent implements OnInit {
     this.activatedRouteSubscription?.unsubscribe();
   }
   ngOnInit(): void {
-    // this.expressionBuilderArray = transformExpression(this.expression);
-
+    // this.expressionBuilderArray = transformExpression(this.expression);;
+    
     this.activatedRouteSubscription = this.activatedRoute.queryParams.subscribe(
       (params) => {
         if (params['collection'] != undefined) {
@@ -615,31 +615,35 @@ export class MagicExpressionBuilderComponent implements OnInit {
             //   if(existingField.valueOptions.length === 1 && Object.keys(existingField.valueOptions[0]).length === 0) delete existingField.valueOptions
             // }
 
-            console.log(
-              'Relational Field in getExistingFields ',
-              field,
-            );
             if (
               [
                 REV_TYPE_ENUM['MANY2MANY'],
                 REV_TYPE_ENUM['ONE2MANY'],
                 REV_TYPE_ENUM['MANY2ONE'],
-              ].includes(field.fType as number) &&
-              field['dbConfig.dbType'] != 0
+              ].includes(field.fType as number)
             ) {
+              if(this.extractedFields.includes(field.key))
               this.relationalFields.push(existingField);
             }
             this.existingFieldList.push(existingField);
           });
+
+          //remove duplicates
+          const deduped = new Map();
+          for (const item of this.relationalFields) {
+            deduped.set(item.key, item); // keeps latest by key, overwrites silently
+          }
+
+          this.relationalFields = Array.from(deduped.values());
           console.log(
             'Relational Field in getExistingFields ',
             this.relationalFields,
           );
           if (this.relationalFields.length != 0) {
             //Get Relational Fields data
-            this.relationalFields.forEach((relFields) => {
-              this.getRelationalFieldData(relFields);
-            });
+            for(let field of this.relationalFields){
+              this.getRelationalFieldData(field);
+            }
           }
         }
         this.isLoading = false;

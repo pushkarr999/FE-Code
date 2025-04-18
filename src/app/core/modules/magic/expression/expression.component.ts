@@ -186,9 +186,11 @@ export class ExpressionComponent implements OnInit {
     if (this.activatedRouteSubscription)
       this.activatedRouteSubscription.unsubscribe();
   }
+  changed = 0;
   ngOnChanges(changes: SimpleChanges): void {
     if (this.expression.expression) {
       this.expression.expression.forEach((exp: any) => {
+        console.log("$[INIT] changes in expression",exp);
         if (exp.expression == undefined)
           this.changeValue(
             {
@@ -209,10 +211,12 @@ export class ExpressionComponent implements OnInit {
         true,
       );
     }
+
+    this.changed += 1;
+
   }
   ngOnInit(): void {
     // console.log("THIS IS ON INIT",structuredClone(this.expression));
-
     this.isMagicMode = this.commonService.getMagicMode();
     this.fieldELement.valueOptions = this.existingFields;
 
@@ -283,7 +287,8 @@ export class ExpressionComponent implements OnInit {
     operator?: string,
   ): any {
     // console.log("THESE ARE THE VALUEOPTIONS NOW",valueOptions);
-
+    // console.log("$[DEBUG] returnField called");
+    
     let fValueObj: { key: string; label: string } | undefined = undefined;
     // const newField = structuredClone(field);
     if (valueOptions && valueOptions?.length > 0) {
@@ -527,11 +532,13 @@ export class ExpressionComponent implements OnInit {
       this.fieldChanged(item);
     }
   }
+
   fieldChanged(item: any) {
     let field = this.existingFields.find((field) => field.key == item.field);
     // console.log('Item in expression fieldChanged after find ', field);
     // if(field == undefined) field = item
     if (field) {
+      
       item.valRepresentation =
         EXPRESSION_VALUE_TYPE_VAL_REPRESENTATION[field?.fType] || '11';
 
@@ -543,13 +550,11 @@ export class ExpressionComponent implements OnInit {
       item.fType = field?.fType;
       item.valueType = field.valueType;
       // item.valueOptions = []
-      this.booleanElement['valueOptions'] = [];
-      this.expression['valueOptions'] = [];
-      console.log(
-        'VALUE OPTIONS OF BOOLEAN',
-        structuredClone(this.booleanElement),
-        structuredClone(this.expression),
-      );
+
+      //-----WHY ARE WE CLEARING VALOPTIONS??
+      // this.booleanElement['valueOptions'] = [];
+      // this.expression['valueOptions'] = [];
+
 
       if (field?.valueOptions) {
         item.valueOptions = field.valueOptions;
