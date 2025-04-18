@@ -157,11 +157,11 @@ export class NewFieldModalComponent implements OnInit, AfterViewInit {
     valueOptions: [
       {
         key: 4,
-        label: 'Add',
+        label: 'Assign',
       },
       {
         key: 5,
-        label: 'Remove',
+        label: 'Unassign',
       },
     ],
     isMultiSelect: true,
@@ -346,7 +346,7 @@ export class NewFieldModalComponent implements OnInit, AfterViewInit {
     this.isHardwareForm = this.data?.isHardwareForm;
 
     if (
-      this.buttonId == '5' ||
+      (this.buttonId == '5' && this.componentType != 'components') ||
       this.buttonId == '16' ||
       this.buttonId == '6' ||
       this.buttonId == '7' ||
@@ -579,8 +579,10 @@ export class NewFieldModalComponent implements OnInit, AfterViewInit {
           );
           if (this.m2mTypeHeader.fValue == 1) {
             this.data.item.data[0]['headerContents'].push(2);
+            this.data.item.data[0]['m2mTableType'] = 1;
           } else if (this.m2mTypeHeader.fValue == 0) {
             this.data.item.data[0]['headerContents'].push(1);
+            this.data.item.data[0]['m2mTableType'] = 0;
           }
         }
       if (this.componentType == 'newFields') {

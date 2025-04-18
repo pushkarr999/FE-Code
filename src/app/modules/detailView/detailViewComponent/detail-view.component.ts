@@ -422,6 +422,7 @@ export class DetailViewComponent implements OnInit, OnDestroy {
     // this.resourceId = this.route.url.split('/').at(-1) as string;
     this.activatedRouteSubscription = this.activatedRoute.queryParams.subscribe(
       (params) => {
+        // console.log("Init of detail view")
         console.log('Activated trigger in params ', params);
         this.commonService.resetGlobalFormValue();
         clearTimeout(this.timeOutId);
@@ -440,7 +441,7 @@ export class DetailViewComponent implements OnInit, OnDestroy {
           this.commonService.setResourceID(this.resourceId);
         } else if (params['magic'] != 'true') {
           const url = this.route.url.replace('detail', 'list');
-          console.log('Reeplacing url here!!!!');
+          console.log('Reeplacing url here!!!!', url);
           this.route.navigateByUrl(url);
         }
 
@@ -513,15 +514,25 @@ export class DetailViewComponent implements OnInit, OnDestroy {
                 developerMode = false;
                 this.commonService.setDeveloperModeSubscription(developerMode);
               }
-              this.route.navigate(['list'], {
-                queryParams: {
-                  key: this.navigationKey,
-                  collection: qParams['collection'],
-                  developer: developerMode,
-                  collectionId: qParams['collectionId'],
-                  tabId: qParams['tabId'],
-                },
-              });
+              // console.log("routing to list view",this.navigationKey,qParams, developerMode,this.route)
+              setTimeout(() => {
+                this.route.navigate(['list'], {
+                  queryParams: {
+                    key: this.navigationKey,
+                    collection: qParams['collection'],
+                    developer: developerMode,
+                    collectionId: qParams['collectionId'],
+                    tabId: qParams['tabId'],
+                    magic: this.isMagicModeEnabled
+                      ? this.isMagicModeEnabled
+                      : null,
+                  },
+                });
+                console.log(
+                  'routing to list view',
+                  structuredClone(this.isMagicModeEnabled),
+                );
+              }, 100);
             }
           }
         } else if (viewMapModeEnabled) {
@@ -1515,6 +1526,7 @@ export class DetailViewComponent implements OnInit, OnDestroy {
           this.isMagicModeEnabled = element['isMagicEnabled'];
         }
       });
+    console.log('Init of detail view');
   }
 
   ngOnDestroy() {
@@ -1689,6 +1701,27 @@ export class DetailViewComponent implements OnInit, OnDestroy {
       },
     );
   }
+
+  accumulateProperties(data: any): { [key: string]: any } {
+    const accumulatedProperties: { [key: string]: any } = {};
+
+    // Iterate over each parent object in the provided data
+    for (const parent of Object.values(data)) {
+      // Ensure that parent is not null or undefined and is an object
+      if (parent && typeof parent === 'object') {
+        // Iterate over each key-value pair in the parent object
+        for (const [key, value] of Object.entries(parent)) {
+          // Ensure that the value is not undefined or null
+          if (value !== undefined && value !== null) {
+            accumulatedProperties[key] = value;
+          }
+        }
+      }
+    }
+
+    return accumulatedProperties;
+  }
+
   exportData(element: any): void {
     const formValue = this.commonService.getGlobalFormValue();
 
@@ -1701,13 +1734,19 @@ export class DetailViewComponent implements OnInit, OnDestroy {
     //   false
     // );
 
-    let value = {};
-    value = mergeOldandNewValue(formValue.oldValue, formValue.newValue);
-    //
-    // let keysArray = Object.keys(value);
+    let newVal = this.accumulateProperties(formValue.newValue);
+
+    console.log('export new data', newVal);
+
+    let value = newVal;
+    // value = mergeOldandNewValue(formValue.oldValue, formValue.newValue);
     changeValueAccordingToValueType(this.genericGridsterPolicy['body'], value);
     changeValueAccordingToValueType(this.gridsterPolicy['body'], value);
     const userCredentials = this.commonService.getUserCredentials();
+
+    value['_id'] = this.resourceId;
+
+    console.log('Export has been called ', value);
 
     let updateData: any = {
       orgs_id: userCredentials.orgId,
@@ -1715,6 +1754,7 @@ export class DetailViewComponent implements OnInit, OnDestroy {
       roles_id: userCredentials.roleId,
       reporttypes_id: this.viewMapType,
       data: value,
+      timeZone: Intl.DateTimeFormat().resolvedOptions().timeZone,
       // collection: this.collection,
       // action: 1,
       // query: [['_id', 'in', [this.resourceId]]],
@@ -1772,6 +1812,15 @@ export class DetailViewComponent implements OnInit, OnDestroy {
       (err) => {
         console.log('error', err);
         this.extractErrorMessage(err.error);
+        this.snackBarRef = this.snackBar.openFromComponent(ToasterComponent, {
+          horizontalPosition: 'start',
+          verticalPosition: 'bottom',
+          duration: 5000,
+          data: {
+            isError: true,
+            title: 'Error while Exporting Report',
+          },
+        });
       },
     );
   }
@@ -1825,15 +1874,20 @@ export class DetailViewComponent implements OnInit, OnDestroy {
         footerBtn: {
           name: 'Update',
           key: 'saveCurrentFilter',
-          disabled: false,
-          theme: {
-            'font-family': 'poppins',
-            '--btn-hover-color': '#F8F9FA',
-            '--btn-click-color': '#E9ECEF',
-            '--button-disabled-color': 'yellow  ',
+          edit: { isEditable: true },
+          '1240': {
+            name: 'Update',
+            key: 'saveCurrentFilter',
+            disabled: false,
+            theme: {
+              'font-family': 'poppins',
+              '--btn-hover-color': '#F8F9FA',
+              '--btn-click-color': '#E9ECEF',
+              '--button-disabled-color': 'yellow  ',
+            },
+            fIcon: 'update',
+            valRepresentation: 2,
           },
-          fIcon: 'update',
-          valRepresentation: 2,
         },
       },
     });
@@ -1848,9 +1902,10 @@ export class DetailViewComponent implements OnInit, OnDestroy {
           // departments_id: '00000001',
           users_id: userCredentials.userId,
           roles_id: userCredentials.roleId,
-          unique_id: value.uniqueCode,
+          // unique_id: value.uniqueCode,
           source: this.collection,
-          version: value.version,
+          resource_id: this.resourceId,
+          // version: value.version,
         };
         console.log('calling import Api');
         this.isBodyLoading = true;
@@ -1938,6 +1993,7 @@ export class DetailViewComponent implements OnInit, OnDestroy {
           footerBtn: {
             name: 'Publish Anyway',
             key: 'saveCurrentFilter',
+            edit: { isEditable: true },
             disabled: false,
             theme: {
               'font-family': 'poppins',
@@ -1982,6 +2038,7 @@ export class DetailViewComponent implements OnInit, OnDestroy {
           footerBtn: {
             name: 'Publish',
             key: 'saveCurrentFilter',
+            edit: { isEditable: true },
             disabled: false,
             theme: {
               'font-family': 'poppins',
@@ -2029,9 +2086,10 @@ export class DetailViewComponent implements OnInit, OnDestroy {
       // departments_id: '00000001',
       users_id: userCredentials.userId,
       roles_id: userCredentials.roleId,
-      unique_id: value.uniqueCode,
+      // unique_id: value.uniqueCode,
       source: this.collection,
-      version: value.version,
+      resource_id: this.resourceId,
+      // version: value.version,
     };
     this.bodyContainer.nativeElement.style.display = 'none';
     this.isBodyLoading = true;

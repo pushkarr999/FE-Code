@@ -7,6 +7,7 @@ import {
   insertFieldViewsIntoScreenSize,
   insertIntoViewMap,
   isNotPresent,
+  isPresent,
   newGETFormat,
   removeFromViewMap,
   returnAPIStatus,
@@ -128,6 +129,7 @@ export class ContainerComponent {
   headerContents: any;
   partialEdit: any;
   readSource: any;
+  m2mTableType: any;
   constructor(
     private commonService: CommonService,
     private backendService: BackendService,
@@ -1490,6 +1492,15 @@ export class ContainerComponent {
         result &&
         result.item &&
         result.item.data[0] &&
+        isPresent(result.item.data[0]['m2mTableType']) &&
+        result.item.data[0]['m2mTableType'] != null
+      ) {
+        this.m2mTableType = result.item.data[0]['m2mTableType'];
+      }
+      if (
+        result &&
+        result.item &&
+        result.item.data[0] &&
         result.item.data[0]['partialEdit'] &&
         result.item.data[0]['partialEdit'] != undefined
       ) {
@@ -1517,7 +1528,7 @@ export class ContainerComponent {
           const dialogRef = this.dialog.open(RelatedModalComponent, {
             height: '539px',
             width: '320px',
-            data: { buttonId: inputId },
+            data: { buttonId: inputId, m2mTableType: this.m2mTableType },
           });
 
           this.dialogFieldDropped = false;
@@ -1587,11 +1598,23 @@ export class ContainerComponent {
               }
               //many to many
               else if (result.buttonId == '8') {
-                const relations = {
-                  source: result.object.key,
-                  queryKey: '_id',
-                  projectionKey: 'name',
-                };
+                let relations = {};
+                if (result.m2mTableType != null && result.m2mTableType == 1) {
+                  relations = {
+                    source: result.object.key,
+                    queryKey: '_id',
+                    projectionKey: 'name',
+                  };
+                } else if (
+                  result.m2mTableType != null &&
+                  result.m2mTableType == 0
+                ) {
+                  relations = {
+                    source: result.object.key,
+                    queryKey: 'id',
+                    projectionKey: 'name',
+                  };
+                }
                 fieldData[0].dbConfig.source = result.object.key;
                 fieldData[0] = { ...fieldData[0], fType: 100 };
 

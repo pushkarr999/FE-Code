@@ -110,7 +110,7 @@ export class ToggleChipComponent implements ControlValueAccessor {
         });
       }
       this.setCaptions();
-      // this.onChange(element.fValue);
+      this.onChange(element.fValue);
     }
   }
 

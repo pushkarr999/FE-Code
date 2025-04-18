@@ -250,27 +250,6 @@
                             ] === 'TEXT'
                           "
                         >
-                          <!-- <div
-                            style="padding-left: 10px !important; padding: 5px"
-                            [customStyle]="column.value['1240']"
-                            class="ellipsisClass"
-                            [customToolTip]="
-                              element.name!.length >= 25
-                                ? element.name + ''
-                                : ''
-                            "
-                          >
-                            <!-- {{ row[column.value.key] }} -->
-                          <!-- <app-label-text
-                              [item]="column.value"
-                              [element]="column.value"
-                              [tableInput]="row[column?.value?.key || '_id']"
-                              [fromTable]="true"
-                              [insideTableCard]="isInsideTableCard"
-                              [rowId]="row['idx'] || row['_id']"
-                              [tableId]="element['_id'] + ''"
-                            ></app-label-text>
-                          </div> -->
                           <div
                             style="padding-left: 10px !important; padding: 5px"
                             [customStyle]="column.value['1240']"
@@ -351,6 +330,9 @@
                               [insideTableCard]="isInsideTableCard"
                               [rowId]="row['idx'] || row['_id']"
                               [tableId]="element['_id'] + ''"
+                              [insideTableCard]="isInsideTableCard"
+                              [rowId]="row['idx'] || row['_id']"
+                              [tableId]="element['_id'] + ''"
                             ></app-readable-date-time>
                           </div>
                         </ng-container>
@@ -402,6 +384,10 @@
                           <app-button
                             [element]="column.value"
                             [resourceId]="row['_id']"
+                            [insideTableCard]="isInsideTableCard"
+                            [insideTable]="true"
+                            [rowId]="row['idx'] || row['_id']"
+                            [tableId]="element['_id'] + ''"
                             [insideTableCard]="isInsideTableCard"
                             [insideTable]="true"
                             [rowId]="row['idx'] || row['_id']"

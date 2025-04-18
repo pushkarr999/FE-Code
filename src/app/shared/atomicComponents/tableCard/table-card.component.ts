@@ -2084,7 +2084,7 @@ export class TableCardComponent {
       },
       layout: {
         x: 0,
-        y: 0,
+        y: 3,
         rows: 2,
         cols: 1,
       },
@@ -2396,6 +2396,241 @@ export class TableCardComponent {
     },
     _id: '00061649',
     name: 'Assign',
+    valueType: 0,
+    valueOptions: [{}],
+    create: {
+      canStore: false,
+      condition: {
+        dependentField: [],
+        expr: '',
+      },
+    },
+    edit: {
+      isEditable: true,
+      condition: {
+        dependentField: [],
+        expr: '',
+      },
+    },
+    visible: {
+      isVisible: true,
+      condition: {
+        dependentField: [],
+        expr: '',
+      },
+    },
+    updt: {
+      updateSource: 0,
+      sendToDevice: false,
+      condition: {
+        dependentField: [],
+        expr: '',
+      },
+      conditionalSend: [],
+    },
+    onDelete: {
+      dType: 3,
+      value: null,
+      type: 0,
+    },
+    parsing: {
+      ui2db: {
+        dependentField: [],
+        parsing: '',
+      },
+      db2ui: {
+        dependentField: [],
+        parsing: '',
+      },
+      device2db: {
+        dependentField: [],
+        parsing: '',
+      },
+      db2device: {
+        dependentField: [],
+        parsing: '',
+      },
+    },
+    expr: {
+      user: '',
+      sys: '',
+      default: '',
+    },
+    validation: [],
+    realTimeUpdate: false,
+    read: {
+      getSource: 0,
+      condition: {
+        dependentField: [],
+        expr: '',
+      },
+    },
+    fType: 0,
+    copyValue: true,
+    help: '',
+    typeId: [],
+    relation: {
+      expr: null,
+      source: null,
+      localKey: '',
+      queryKey: null,
+      projectionKey: null,
+      rfType: null,
+    },
+    dbConfig: {
+      dbType: 0,
+      source: 'fields',
+      idex: false,
+      primaryKey: '_id',
+      collectionType: false,
+    },
+    orgs_id: ['00000039'],
+    groups: [],
+    groups_id: [],
+    group: [],
+    systemField: true,
+    placeHolder: '',
+    logChanges: false,
+    createdAt: 1741352183,
+    createdBy: '00000000',
+    updatedAt: 1741352183,
+    updatedBy: '00000000',
+    state: 0,
+    accessControl: false,
+    access: {
+      view: ['00000001'],
+      control: ['00000001'],
+      crt: [],
+      updt: [],
+      dlt: [],
+    },
+    parentId: [],
+    value: null,
+    isDefault: false,
+    unit: {
+      value: null,
+      autoScalling: false,
+      resolution: null,
+      condition: {
+        dependentField: [],
+        expr: '',
+      },
+    },
+    defv: {
+      isDefault: false,
+      value: 0,
+      condition: {
+        dependentField: [],
+        expr: '',
+      },
+    },
+    reqv: {
+      isRequired: false,
+      condition: {
+        dependentField: [],
+        expr: '',
+      },
+    },
+    chkv: {
+      isValueCheck: false,
+      condition: {
+        dependentField: [],
+        expr: '',
+      },
+    },
+    unqv: {
+      isUnique: false,
+      condition: {
+        dependentField: [],
+        expr: '',
+      },
+    },
+    childOf: [],
+    __v: 0,
+    parent: 'Options',
+    parentGridKey: '00061646',
+    access_view: true,
+    access_control: true,
+    originalValueOptions: [{}],
+    originalHelp: '',
+    originalName: 'Add',
+    tempfValue: null,
+    fValue: null,
+  };
+
+  deviceTypesAddRelationElement: any = {
+    '1240': {
+      theme: {
+        color: 'var(--body-regular)',
+        display: 'flex',
+        'justify-items': 'flex-start',
+        'justify-content': 'flex-start !important',
+      },
+      layout: {
+        x: 0,
+        y: 0,
+        rows: 2,
+        cols: 1,
+      },
+      visible: {
+        isVisible: true,
+        condition: {
+          dependentField: [],
+          expr: '',
+        },
+      },
+      valRepresentation: 2,
+      fIcon: '',
+      isVisible: true,
+      name: 'Add',
+      cta: {
+        click: {
+          type: 0,
+          detail: {
+            url: 'addRelationManyToManyDeviceTypes',
+            view: '',
+          },
+        },
+      },
+      placeHolder: '',
+      fType: 0,
+      key: 'addManyToMany00061643',
+      _id: '00061649',
+      fieldviews_id: '00061463',
+      parent: 'Options',
+      parentGridKey: '00061646',
+      edit: {
+        isEditable: true,
+        condition: {
+          dependentField: [],
+          expr: '',
+        },
+      },
+      access_view: true,
+      access_control: true,
+      accessControl: false,
+      relation: {
+        expr: null,
+        source: null,
+        localKey: '',
+        queryKey: null,
+        projectionKey: null,
+        rfType: null,
+      },
+    },
+    fieldviews_id: '00061463',
+    key: 'addManyToMany00061643',
+    cta: {
+      click: {
+        type: 0,
+        detail: {
+          url: 'addRelationManyToManyDeviceTypes',
+          view: '',
+        },
+      },
+    },
+    _id: '00061649',
+    name: 'Add',
     valueType: 0,
     valueOptions: [{}],
     create: {
@@ -3515,6 +3750,7 @@ export class TableCardComponent {
     tempfValue: null,
     fValue: null,
   };
+
   VAL_REPRESENTATION: EnumInterface = VAL_REPRESENTATION;
 
   constructor(
@@ -3664,6 +3900,15 @@ export class TableCardComponent {
           this.isElementSelectedInMagicMode = false;
         }
       });
+
+    if (this.element.fType == 8) {
+      if (this.saveButtonElement?.cta?.click?.detail?.url)
+        this.saveButtonElement.cta.click.detail.url = 'saveM2M';
+
+      if (this.saveButtonElement['1240']?.cta?.click?.detail?.url)
+        this.saveButtonElement['1240'].cta.click.detail.url = 'saveM2M';
+    }
+
     this.checkAccess();
   }
   checkAccess() {
@@ -3694,7 +3939,7 @@ export class TableCardComponent {
       return navbarFieldsData?.find((field: any) => field.key === source);
     });
 
-    console.log('$tablecard $eidtable', roleId, relatedModals, field);
+    console.log('$eidtable', roleId, relatedModals, field);
 
     const anyAccessDenied = relatedModals.some(
       (relatedModal: any, index: number) => {
@@ -3739,11 +3984,7 @@ export class TableCardComponent {
       (field: any) => field.key === source,
     );
 
-    console.log(
-      '$tablecard $checkIfhasRelationSourceAccess',
-      roleId,
-      relatedModal,
-    );
+    console.log('$checkIfhasRelationSourceAccess', roleId, relatedModal);
 
     const anyAccessDenied = !relatedModal?.access['view']?.includes(roleId);
     this.relatedCollectionName = relatedModal?.name || '';
@@ -3817,10 +4058,7 @@ export class TableCardComponent {
           sort = '';
         }
 
-        console.log(
-          '$tablecard This is the newFieldFormat',
-          structuredClone(projection),
-        );
+        console.log('This is the newFieldFormat', structuredClone(projection));
 
         this.readAPIData = {
           query,
@@ -3885,10 +4123,7 @@ export class TableCardComponent {
           sort = '';
         }
 
-        console.log(
-          '$tablecard This is the newFieldFormat',
-          structuredClone(projection),
-        );
+        console.log('This is the newFieldFormat', structuredClone(projection));
 
         this.readAPIData = {
           query,
@@ -3961,10 +4196,7 @@ export class TableCardComponent {
           sort = '';
         }
 
-        console.log(
-          '$tablecard This is the newFieldFormat',
-          structuredClone(projection),
-        );
+        console.log('This is the newFieldFormat', structuredClone(projection));
 
         this.readAPIData = {
           query,
@@ -4009,10 +4241,7 @@ export class TableCardComponent {
     }
     const userCredentials = this.commonService.getUserCredentials();
 
-    console.log(
-      '$tablecard This is the newFieldFormat',
-      structuredClone(newFieldFormat),
-    );
+    console.log('This is the newFieldFormat', structuredClone(newFieldFormat));
 
     this.tableKeys.forEach((tableKey) => {
       if (
@@ -4147,7 +4376,10 @@ export class TableCardComponent {
       data['conditionSource'] = 'getSource eq 1';
     } else if (readSource == 0) {
       data['conditionSource'] = 'getSource eq 0';
+    } else {
+      data['conditionSource'] = 'getSource eq 0';
     }
+
     if (this.element.fType == 8) {
       const modalFieldData = this.commonService.getNavbarFieldsData();
       const relatedModal = modalFieldData.find((field: FieldInterface) => {
@@ -4164,7 +4396,7 @@ export class TableCardComponent {
       }
     }
 
-    console.log('$tablecard This is the data API CALL', data);
+    console.log('This is the data API CALL', data);
 
     this.tableCardLoading = true;
     this.backendService.readv4(data).subscribe(
@@ -4217,7 +4449,7 @@ export class TableCardComponent {
             this.tablefValue = structuredClone(this.data[this.element.key]);
           }
         }
-        console.log('$tablecard this.data[this.element.key] ', this.data);
+        console.log('this.data[this.element.key] ', this.data);
         if (
           this.tableKeys?.length == 1 &&
           this.data &&
@@ -4651,6 +4883,11 @@ export class TableCardComponent {
 
     this.addElement.parentGridKey = this.element.fieldviews_id;
     this.addElement['1240'].parentGridKey = this.element.fieldviews_id;
+
+    this.deviceTypesAddRelationElement.parentGridKey =
+      this.element.fieldviews_id;
+    this.deviceTypesAddRelationElement['1240'].parentGridKey =
+      this.element.fieldviews_id;
     console.log(
       'LOGGING ALL THE ELEMENTS',
       this.element,
@@ -4723,6 +4960,7 @@ export class TableCardComponent {
       9: { key: '00000009', value: this.addRowsElement },
       10: { key: '00000010', value: this.deleteRowsElement },
       11: { key: '00000011', value: this.fetchForAoO },
+      12: { key: '00000012', value: this.deviceTypesAddRelationElement },
     };
 
     const kebabChildMap: Record<number, any> = {
@@ -4732,6 +4970,7 @@ export class TableCardComponent {
       9: this.addRowsElement,
       10: this.deleteRowsElement,
       11: this.fetchForAoO,
+      12: this.deviceTypesAddRelationElement,
     };
 
     this.gridstackPolicy['header'] = {}; // Initialize header
@@ -4745,7 +4984,7 @@ export class TableCardComponent {
     });
 
     // Check if 4, 5, or 6 is present in headerContents to add kebabMenu
-    const kebabKeys = [4, 5, 6, 9, 10, 11].filter((key) =>
+    const kebabKeys = [4, 5, 6, 9, 10, 11, 12].filter((key) =>
       this.element.headerContents.includes(key),
     );
 
@@ -4898,7 +5137,7 @@ export class TableCardComponent {
 
           data[this.gridstackPolicy['body'][keys[0]].key] = tableData;
           this.tablefValue = structuredClone(tableData);
-          console.log('$tablecard This is the data now', data);
+          console.log('This is the data now', data);
           makeGridsterPolicy(
             this.gridstackPolicy['header'],
             this.fields,
@@ -5323,15 +5562,15 @@ export class TableCardComponent {
                   inputValue !== null &&
                   inputValue?.length > 0
                 ) {
-                  console.log('$tablecard Float value is detected');
+                  console.log('Float value is detected');
                   if (this.isNumeric(inputValue)) {
                     row[item] = parseFloat(inputValue);
-                    // console.log('$tablecard Now parsing to float');
+                    // console.log('Now parsing to float');
                   }
                   if (Number.isInteger(parseFloat(inputValue))) {
                     //this was commented for some reason
                     row[item] = parseFloat(row[item]);
-                    // console.log('$tablecard converting to float', typeof row[item]);
+                    // console.log('converting to float', typeof row[item]);
                   } else if (
                     typeof inputValue == 'boolean' ||
                     typeof inputValue == 'string'
@@ -5457,7 +5696,6 @@ export class TableCardComponent {
             (r: any) => r.key === eachField.data.key,
           );
           if (index != -1 && eachField.status < 400) {
-            console.log('$tablecard m2m ids ', eachField);
             this.m2mRows[index]['_id'] = eachField.data._id;
           }
         });
@@ -5478,6 +5716,7 @@ export class TableCardComponent {
         }
       },
       (err) => {
+        this.tableCardLoading = false;
         this.snackBar.openFromComponent(
           ToasterComponent,
           showAPIStatus([], err.error.message, 'Import'),
@@ -5618,7 +5857,8 @@ export class TableCardComponent {
     const userCredentials = this.commonService.getUserCredentials();
     const relationalField: any = [];
     fields.forEach((field: any) => {
-      if (field.data['_id'] != undefined || field.data['_id'] != null) {
+      console.log('$relational ', field);
+      if (field.status < 400 && isPresent(field.data['_id'])) {
         const newField = {
           name: field.data.name,
           key: field.data.key + this.resourceId,
@@ -5642,14 +5882,15 @@ export class TableCardComponent {
           'updt.sendToDevice': false,
           'updt.updateSource': 1,
           'read.getSource': 2,
-          'ovride.pid': field.data.ovride.pid,
-          'ovride.ovtype': isPresent(field.data.ovride.pid) ? 2 : 0,
+          'ovride.pid': field?.data?.ovride?.pid,
+          'ovride.ovtype': isPresent(field.data?.ovride?.pid) ? 2 : 0,
         };
 
         relationalField.push(newField);
       }
     });
     if (relationalField.length == 0) {
+      this.tableCardLoading = false;
       return;
     }
     const data = {
@@ -5675,11 +5916,7 @@ export class TableCardComponent {
   }
   //this is used to add relations in many to many
   addRelationManyToManyDeviceTypes(element: FieldInterface) {
-    console.log(
-      '$tablecard This is the element in tablecard',
-      element,
-      this.viewMap.view,
-    );
+    console.log('This is the element in tablecard', element, this.viewMap.view);
 
     // let data: any = {};
     // data['collection'] = this.element.relation?.source;
@@ -5727,7 +5964,7 @@ export class TableCardComponent {
       this.gridstackPolicy['body'],
       this.tableKeys[0].key,
     );
-    console.log('$tablecard $tableField ', tableField);
+    console.log('$tableField ', tableField);
     // this.gridstackPolicy['body'][tableField._id]['1240']['fValue'].push(newRow);
     this.gridstackPolicy['body'][tableField._id]['1240']['fValue'].splice(
       0,
@@ -5791,11 +6028,7 @@ export class TableCardComponent {
     });
   }
   addRelationManyToMany(element: FieldInterface) {
-    console.log(
-      '$tablecard This is the element in tablecard',
-      element,
-      this.viewMap.view,
-    );
+    console.log('This is the element in tablecard', element, this.viewMap.view);
 
     let data: any = {};
     data['collection'] = this.element.relation?.source;
@@ -5806,7 +6039,7 @@ export class TableCardComponent {
     let keys = Object.keys(this.gridstackPolicy['body']);
     let fValueIds = this.gridstackPolicy['body'][keys[0]].fValue;
 
-    console.log('$tablecard This is the add relation many to many');
+    console.log('This is the add relation many to many');
 
     data['selectedValues'] = this.originalFValue;
     const openDialog = this.dialog.open(AddRecourceModalComponent, {
@@ -5816,7 +6049,7 @@ export class TableCardComponent {
     });
 
     openDialog.afterClosed().subscribe((result: any) => {
-      console.log('$tablecard This is the selected elements', result);
+      console.log('This is the selected elements', result);
       if (result && result.length > 0) {
         let updateSource = this.element.dbConfig?.source;
         let updateKey = this.element.key;
@@ -5828,15 +6061,12 @@ export class TableCardComponent {
         }
 
         for (let value of fValueManyToMany) {
-          console.log('$tablecard FValue M2m value ', value);
+          console.log('FValue M2m value ', value);
           if (value) resultIds.push(value['_id']);
         }
 
         resultIds = resultIds.concat(result);
-        console.log(
-          '$tablecard This is the selected elements resultIds ',
-          resultIds,
-        );
+        console.log('This is the selected elements resultIds ', resultIds);
         if (updateSource && updateKey && this.resourceId) {
           let obj: any = {
             _id: this.resourceId,
@@ -5878,7 +6108,7 @@ export class TableCardComponent {
             }
           }
 
-          console.log('$tablecard This is the payload', data);
+          console.log('This is the payload', data);
 
           this.backendService.updateAPI(data).subscribe(
             (result: any) => {
@@ -5917,7 +6147,7 @@ export class TableCardComponent {
                 }
 
                 data[this.gridstackPolicy['body'][keys[0]].key] = finalData;
-                console.log('$tablecard This is the data now', data);
+                console.log('This is the data now', data);
 
                 //add 1 to paginator
                 let headerKeys = Object.keys(this.gridstackPolicy['header']);
@@ -5952,7 +6182,7 @@ export class TableCardComponent {
                   }
                 });
 
-                console.log('$tablecard This is the data now', data);
+                console.log('This is the data now', data);
                 // makeGridsterPolicy(
                 //   this.gridstackPolicy['header'],
                 //   this.fields,
@@ -6013,7 +6243,7 @@ export class TableCardComponent {
                 ToasterComponent,
                 showAPIStatus([], err.error.message),
               );
-              console.log('$tablecard search error: ', err);
+              console.log('search error: ', err);
             },
           );
         }
@@ -6025,7 +6255,7 @@ export class TableCardComponent {
   editModeToggle(element: FieldInterface) {
     // this.tableCardBodyLoading = true;
     let bodyKeys = Object.keys(this.gridstackPolicy['body']);
-    console.log('$tablecard EDIT MODE TOGGLE CALLED', structuredClone(element));
+    console.log('EDIT MODE TOGGLE CALLED', structuredClone(element));
 
     if (bodyKeys.length > 0) {
       let bodyPolicy = this.gridstackPolicy['body'][bodyKeys[0]];
@@ -6102,7 +6332,7 @@ export class TableCardComponent {
           //!CHANGE TO ALL TYPE 12 FIELDS
           let navBarPolicy: any = this.commonService.getNavbarFieldsData();
           let relatedKey = this.element.relation?.source;
-          console.log('$tablecard [TYPEID] in typeID', navBarPolicy);
+          console.log('[TYPEID] in typeID', navBarPolicy);
 
           let typeId = '';
           if (navBarPolicy) {
@@ -6128,8 +6358,6 @@ export class TableCardComponent {
             data: updateData,
             collection: updateSource,
           };
-
-          console.log('$tablecard [TYPEID] in typeID', typeId);
 
           if (typeId.length > 0 && updateSource != 'workflows') {
             data['typeId'] = typeId;
@@ -6595,6 +6823,7 @@ export class TableCardComponent {
                   //call READ api again
                   this.element.fValue =
                     result.data[0].data[this.element.key || ''];
+
                   this.getViewData(
                     this.readAPIData.query,
                     this.readAPIData.projection,
@@ -6603,6 +6832,7 @@ export class TableCardComponent {
                     this.readAPIData.limit,
                     this.readAPIData.sort,
                   );
+
                   this.snackBar.openFromComponent(
                     ToasterComponent,
                     showAPIStatus(
@@ -7305,25 +7535,6 @@ export class TableCardComponent {
         }
       }
     }
-    // let navBarPolicy = this.commonService.getNavbarPolicy();
-    // let typeId = '';
-    // if (navBarPolicy) {
-    //   let bodyKeys = Object.keys(navBarPolicy['body']);
-    //   for (let key of bodyKeys) {
-    //     if (navBarPolicy['body'][key]) {
-    //       let dbConfig = navBarPolicy['body'][key].dbConfig;
-    //       let collectionType = dbConfig?.collectionType;
-
-    //       if (
-    //         this.collectionId &&
-    //         this.collectionId === key &&
-    //         collectionType
-    //       ) {
-    //         typeId = this.resourceId;
-    //       }
-    //     }
-    //   }
-    // }
     return typeId;
   }
 }

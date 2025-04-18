@@ -61,7 +61,7 @@ export class SocketService {
     });
     if (Object.keys(tableData).length > 0) {
       this.socket.on('commonServiceEmitter', (message) => {
-        console.log('RECIVED SOCKET:', message);
+        // console.log('RECIVED SOCKET:', message);
 
         if (isNotPresent(message.data) || message.data._id !== connectedRoom) {
           return;

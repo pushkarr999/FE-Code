@@ -108,6 +108,11 @@ export class TextareaComponent implements ControlValueAccessor, OnDestroy {
           element: this.selectedElement,
           viewmapId: this.viewMapId,
           isInsideTable: isInsideTable,
+          apiData: {
+            typeId: this.typeId,
+            key: this.element.key,
+            collection: this.element.dbConfig?.source,
+          },
         },
       }) as any;
     } else if (!this.magicModeEnabled || this.inMagicModal) {
@@ -119,6 +124,11 @@ export class TextareaComponent implements ControlValueAccessor, OnDestroy {
           element: this.element,
           viewmapId: this.viewMapId,
           isInsideTable: isInsideTable,
+          apiData: {
+            typeId: this.typeId,
+            key: this.element.key,
+            collection: this.element.dbConfig?.source,
+          },
         },
       }) as any;
     }
@@ -423,6 +433,7 @@ export class TextareaComponent implements ControlValueAccessor, OnDestroy {
       }
     }
   }
+
   codeModalPolicy = {
     '00000123': {
       '1240': {

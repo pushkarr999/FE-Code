@@ -140,14 +140,11 @@ export class ButtonComponent implements OnDestroy {
         const overlayPane = document.querySelector(
           '.cdk-overlay-pane .mat-mdc-menu-panel',
         );
-        console.log('OVERLAY PANE', overlayPane);
-
         if (overlayPane) {
           (overlayPane as HTMLElement).style.marginTop = '8px';
         }
       } else {
         const menuOpen = this.commonService.getMenuOpen();
-        console.log('OVERLAY PANE', menuOpen);
         if (menuOpen.open && menuOpen.matMenuTrigger) {
           menuOpen.matMenuTrigger.closeMenu();
           this.commonService.setMenuOpen(false, null);
@@ -155,7 +152,7 @@ export class ButtonComponent implements OnDestroy {
       }
       console.log('$calling cta ', this.resourceId, item);
       if (
-        item.edit &&
+        item?.edit &&
         item.edit?.isEditable &&
         item.cta !== undefined &&
         item.cta['click'] != undefined &&
@@ -166,7 +163,7 @@ export class ButtonComponent implements OnDestroy {
       }
 
       if (
-        item.edit &&
+        item?.edit &&
         item.edit?.isEditable &&
         item.cta !== undefined &&
         item.cta['click'] != undefined &&
@@ -174,7 +171,7 @@ export class ButtonComponent implements OnDestroy {
       ) {
         this.commonService.callCta(item);
       } else if (
-        item.edit &&
+        item?.edit &&
         item.edit?.isEditable &&
         item.cta !== undefined &&
         item.cta['click'] != undefined &&
@@ -194,7 +191,7 @@ export class ButtonComponent implements OnDestroy {
       }
       //! ADDED ELSE IF IN PLACE OF IF IT WAS CAUSING
       else if (
-        item.edit &&
+        item?.edit &&
         item.edit?.isEditable &&
         item.cta !== undefined &&
         item.cta['click'] != undefined &&
@@ -207,7 +204,7 @@ export class ButtonComponent implements OnDestroy {
         item['canvasId'] = this.canvasId;
         this.commonService.callCta(item);
       } else if (
-        item.edit &&
+        item?.edit &&
         item.edit?.isEditable &&
         item.cta !== undefined &&
         item.cta['click'] != undefined &&
@@ -216,7 +213,7 @@ export class ButtonComponent implements OnDestroy {
         item['resourceId'] = this.resourceId;
         this.commonService.callCta(item);
       } else if (
-        item.edit &&
+        item?.edit &&
         item.edit?.isEditable &&
         item.cta !== undefined &&
         item.cta['click'] != undefined &&
@@ -229,14 +226,14 @@ export class ButtonComponent implements OnDestroy {
           this.matMenuElement.closeMenu();
         }
 
-        if (!isNotPresent(item.cta)) {
+        if (!isNotPresent(item?.cta)) {
           this.commonService.callCta(item);
         }
         if (!this.insideForm) this.submitEmitter.emit();
       }
 
-      if (item.affectee) {
-        for (let aff of item.affectee) {
+      if (item?.affectee) {
+        for (let aff of item?.affectee) {
           if (
             !!aff &&
             !!aff.action &&

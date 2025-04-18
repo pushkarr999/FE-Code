@@ -187,6 +187,7 @@ export class TimepickerComponent implements ControlValueAccessor {
       this.meridian = '';
     }
   }
+
   ngOnChanges(changes: SimpleChanges) {
     console.log('changes: ' + this.element.fValue);
     if (!!changes['tableInput']) {

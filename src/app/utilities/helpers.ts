@@ -131,14 +131,8 @@ export const makeGridsterPolicy = (
               }
             }
           }
-
-          //!Don't know why it was added but overriding actual isVisible and isEditable value
-          // fields[fieldIndex].isVisible = isVisible;
-          // fields[fieldIndex].canEdit = canEdit;
           fields[fieldIndex].access_view = isVisible;
           fields[fieldIndex].access_control = canEdit;
-          // fields[fieldIndex].edit!.isEditable = canEdit;
-          // fields[fieldIndex].visible.isVisible = isVisible;
         }
       } else {
         // fields[fieldIndex].canEdit = fields[fieldIndex].edit?.isEditable;
@@ -217,7 +211,11 @@ export const makeGridsterPolicy = (
       const CTA_ACCESS = CTA_ACCESS_ENUM;
       const CTA_ACCESS_ENUM_Keys = Object.keys(CTA_ACCESS);
       let ctaUrl = fieldViews[fieldViewIndex]?.view?.cta?.click?.detail?.url;
-      if (fieldViews[fieldViewIndex]?.view?.cta?.click?.type == 1) {
+
+      if (
+        fieldViews[fieldViewIndex]?.view?.cta?.click?.type == 1 &&
+        !CTA_ACCESS_ENUM_Keys.includes(ctaUrl)
+      ) {
         const source =
           fieldViews[fieldViewIndex]?.view?.cta?.click?.detail?.data?.params
             ?.collection?.key;
@@ -243,9 +241,9 @@ export const makeGridsterPolicy = (
         isPresent(fields[fieldIndex].edit) &&
         CTA_ACCESS_ENUM_Keys.includes(ctaUrl)
       ) {
-        if (ctaUrl == 'addRecord' || ctaUrl == 'addResource') {
-          ctaUrl = 'globalSubmit';
-        }
+        // if (ctaUrl == 'addRecord' || ctaUrl == 'addResource') {
+        //   ctaUrl = 'globalSubmit';
+        // }
 
         const CTA_ACCESS_LIST = CTA_ACCESS[ctaUrl];
         const navbarFieldsData = commonService?.getNavbarFieldsData();
@@ -287,6 +285,7 @@ export const makeGridsterPolicy = (
         );
 
         // ❌ If any relatedModal has accessControl true AND denies access, disable editability
+
         if (anyAccessDenied) {
           (fields[fieldIndex].edit as any).isEditable = false;
           fields[fieldIndex].accessDenied = true;
@@ -448,9 +447,6 @@ export function addUnits(field: FieldInterface) {
   //     value.value = ''
   //   }
   // }
-  if (field?.key == 'rV00000137')
-    console.log('$USE UNIT2', structuredClone(field));
-
   if (
     isPresent((field as any)?.unit?.condition?.expr) &&
     typeof (field as any)?.unit?.condition?.expr === 'string' &&
@@ -3109,11 +3105,6 @@ export function parseTypeSelectionAndM2MField(
       element[1240].valRepresentation === REV_VAL_REPRESENTATION['DROPDOWN'] &&
       !table
     ) {
-      console.log(
-        'Type selection returning: ',
-        element,
-        value[element.key as string]?.key,
-      );
       switch (element.fType) {
         case REV_TYPE_ENUM['MANY2ONE']:
           let keyOrId = '_id';
@@ -3132,7 +3123,36 @@ export function parseTypeSelectionAndM2MField(
         case REV_TYPE_ENUM['MANY2MANY']:
           // return ['00001392', '00001393'];
           return value[element.key as string];
-          return;
+        default:
+          return value[element.key as string] != undefined
+            ? value[element.key as string]
+            : null;
+      }
+    } else if (
+      element[1240].valRepresentation ===
+        REV_VAL_REPRESENTATION['MULTI_DROPDOWN'] &&
+      !table
+    ) {
+      switch (element.fType) {
+        case REV_TYPE_ENUM['MANY2MANY']:
+          console.log(
+            'Type selection returning multi: ',
+            element,
+            value[element.key as string],
+          );
+          let keyOrId = '_id';
+
+          if (
+            element &&
+            element.relation &&
+            element.relation.queryKey != null
+          ) {
+            keyOrId = element.relation.queryKey;
+          }
+          const data = value[element.key as string];
+          element.valueOptions = data;
+          const values = data?.map((item: any) => item[keyOrId]);
+          return values;
         default:
           return value[element.key as string] != undefined
             ? value[element.key as string]
@@ -4354,8 +4374,7 @@ export function applyAffectedv2(
 
   const genericPolicy = commonService?.getGenericGridsterPolicy();
   const gridsterPolicy = commonService?.getGridsterPolicy();
-  console.log('Policy is given ', policy, ' checkPolicy ', checkPolicy, aff);
-
+  // console.log("Policy is given ", policy, " checkPolicy ", checkPolicy)
   if (!!aff && !!aff.ref_id && !!aff.action) {
     // const affectee = field.affectee as Array<{
     //   ref_id: string;

@@ -175,10 +175,10 @@ export class TabsComponent implements AfterViewInit {
     if (tabIndexes[this.element.key] > this.lastTabIndex) {
       this.commonService.setTabIndexes(this.element.key, this.lastTabIndex);
     }
-    console.log('TAB INIT CALLED', tabIndexes);
+    // console.log('TAB INIT CALLED', tabIndexes);
 
     if (isNotPresent(tabIndexes[this.element.key])) {
-      console.log('TAB INIT CALLED', tabIndexes);
+      // console.log('TAB INIT CALLED', tabIndexes);
       this.activeTabKey = Object.keys(this.element.childs).sort((a, b) => {
         const valueA = this.element.childs[a][1240].layout.x;
         const valueB = this.element.childs[b][1240].layout.x;
@@ -189,7 +189,7 @@ export class TabsComponent implements AfterViewInit {
       if (this.magicModeEnabled) {
         this.activeTabIndex = tabIndexes[this.element.key];
       }
-      console.log('Setting activetabindex', this.activeTabIndex);
+      // console.log('Setting activetabindex', this.activeTabIndex);
       let keys = Object.keys(this.element.childs).sort((a, b) => {
         const valueA = this.element.childs[a][1240].layout.x;
         const valueB = this.element.childs[b][1240].layout.x;
@@ -273,7 +273,7 @@ export class TabsComponent implements AfterViewInit {
         filter((element: any) => element.tabContainerId == this.element._id), // Filter based on the instance ID
       )
       .subscribe((data: any) => {
-        console.log('SETTING TAB POLICY');
+        // console.log('SETTING TAB POLICY');
 
         //data sends whether the tab should make loader or policy
         // if(data.type == 'policy'){
@@ -293,11 +293,11 @@ export class TabsComponent implements AfterViewInit {
 
         if (tab && !tab[1240]) {
           this.close();
-          console.log('calling close now');
+          // console.log('calling close now');
           this.commonService.setChangetabHeight(tab.value);
         } else if (tab && tab[1240]) {
           this.close();
-          console.log('calling close now');
+          // console.log('calling close now');
           this.commonService.setChangetabHeight(tab);
         }
         // }
@@ -322,7 +322,7 @@ export class TabsComponent implements AfterViewInit {
             const element = document.getElementById(
               preSelectedElement.key + 'tabs',
             );
-            console.log('Inside third if', element);
+            // console.log('Inside third if', element);
             if (element !== undefined && element !== null)
               this.renderer.setStyle(element, 'border', 'none');
           }
@@ -354,7 +354,7 @@ export class TabsComponent implements AfterViewInit {
           preSelectedElement.key != elementKey.key &&
           this.tabs[elementKey.key] !== undefined
         ) {
-          console.log('Inside first if in tabs in single tab');
+          // console.log('Inside first if in tabs in single tab');
           this.commonService.handleSelect({
             field: this.tabs[elementKey.key],
             action: 'edit',
@@ -381,7 +381,7 @@ export class TabsComponent implements AfterViewInit {
             preSelectedElement.key + 'tab',
           );
           if (element !== undefined && element !== null) {
-            console.log('Inside second if in tabs in single tab ', element);
+            // console.log('Inside second if in tabs in single tab ', element);
             this.renderer.removeStyle(element, 'outline');
             this.renderer.removeStyle(element, 'outline-offset');
           }
@@ -412,7 +412,7 @@ export class TabsComponent implements AfterViewInit {
           preSelectedElement.key !== elementKey.key &&
           this.tabs[elementKey.key] == undefined
         ) {
-          console.log('Inside third if in tabs in single tab');
+          // console.log('Inside third if in tabs in single tab');
 
           const element = document.getElementById(
             preSelectedElement.key + 'tab',
@@ -429,7 +429,7 @@ export class TabsComponent implements AfterViewInit {
           preSelectedElement.key == elementKey.key &&
           this.tabs[elementKey.key] !== undefined
         ) {
-          console.log('Inside dourth if in tabs in single tab');
+          // console.log('Inside dourth if in tabs in single tab');
 
           this.commonService.handleSelect({
             field: this.tabs[elementKey.key],
@@ -457,7 +457,7 @@ export class TabsComponent implements AfterViewInit {
           elementKey.grid == GRID_TYPES[5] &&
           this.element !== undefined
         ) {
-          console.log('Inside first if', elementKey, this.element._id);
+          // console.log('Inside first if', elementKey, this.element._id);
           this.commonService.handleSelect({
             field: this.element,
             action: 'edit',
@@ -486,7 +486,7 @@ export class TabsComponent implements AfterViewInit {
           const element = document.getElementById(
             preSelectedElement.key + 'tabs',
           );
-          console.log('Inside third if', element);
+          // console.log('Inside third if', element);
           this.tabElementSelected = false;
           if (element !== undefined && element !== null)
             this.renderer.setStyle(element, 'border', 'none');
@@ -501,7 +501,7 @@ export class TabsComponent implements AfterViewInit {
           const element = document.getElementById(
             preSelectedElement.key + 'tabs',
           );
-          console.log('Inside third if', element);
+          // console.log('Inside third if', element);
           this.tabElementSelected = false;
           if (element !== undefined && element !== null)
             this.renderer.setStyle(element, 'border', 'none');

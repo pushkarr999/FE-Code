@@ -827,10 +827,18 @@ export class PopupComponent implements OnInit, AfterViewInit {
                     structuredClone(fieldData[0]),
                   );
                   this.commonService.setCodeUpdate(newCode);
-                  this.commonService.setUpdateDataInPolicyListener({
-                    type: 'form_global_' + data.collection,
-                    data: fieldData[0],
-                  });
+
+                  let key = this.elementData.apiData.key.includes('magicModal')
+                    ? this.elementData.apiData.key.replace('magicModal', '')
+                    : this.elementData.apiData.key;
+                  this.commonService.mergeNewValueIntoGlobalForm(key, newCode);
+
+                  if (this.magicModeEnabled) {
+                    this.commonService.setUpdateDataInPolicyListener({
+                      type: 'form_global_' + data.collection,
+                      data: fieldData[0],
+                    });
+                  }
 
                   this.socketService.emitData(
                     (fieldData = {
@@ -872,6 +880,11 @@ export class PopupComponent implements OnInit, AfterViewInit {
               this.dialogRef.close(fieldData);
               this.commonService.setUpdateModalData(fieldData[0]);
               this.commonService.setCodeUpdate(newCode);
+
+              let key = this.elementData.apiData.key.includes('magicModal')
+                ? this.elementData.apiData.key.replace('magicModal', '')
+                : this.elementData.apiData.key;
+              this.commonService.mergeNewValueIntoGlobalForm(key, newCode);
             }),
               (error: any) => {
                 this.snackBar.openFromComponent(

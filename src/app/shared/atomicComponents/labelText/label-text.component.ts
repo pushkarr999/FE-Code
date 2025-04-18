@@ -44,6 +44,7 @@ export class LabelTextComponent implements OnInit {
   tooltipText: any = '';
   truncated: boolean = false;
   beforeTruncated: any = '';
+
   VISIBILITY_ENUM = VISIBILITY_ENUM;
   ngOnInit(): void {
     // console.log("Initializing label text", this.element, this.item)

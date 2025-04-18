@@ -13,6 +13,12 @@ export class IconRegistryService {
   ) {}
   registerIconsFromSVG() {
     this.iconRegistry.addSvgIcon(
+      'reorder',
+      this.sanitizer.bypassSecurityTrustResourceUrl(
+        '../assets/images/dragItem.svg', //svg resource
+      ),
+    );
+    this.iconRegistry.addSvgIcon(
       'publish',
       this.sanitizer.bypassSecurityTrustResourceUrl(
         '../assets/images/publish.svg', //svg resource

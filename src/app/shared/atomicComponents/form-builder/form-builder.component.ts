@@ -950,8 +950,6 @@ export class FormBuilderComponent implements OnInit, OnChanges {
   ngOnChanges(changes: SimpleChanges): void {
     // this.calculate(window.innerWidth);
     // // this.gridsterPolicy=ele
-    console.log('CHANGES IN FORM OBSERVED', changes);
-
     if (changes['gridsterPolicy'] && this.gridsterPolicy) {
       setTimeout(() => {
         this.initializeGridStack();
@@ -1476,8 +1474,10 @@ export class FormBuilderComponent implements OnInit, OnChanges {
     this.formValueChanges();
   }
 
+  private isUpdating = false;
   formValueChanges() {
     this.fieldsFormArray.valueChanges.subscribe((value) => {
+      if (this.isUpdating) return; // Prevent recursion
       if (this.element.key !== undefined) {
         // console.log('FORM RAW VALUIE ', structuredClone(value),this.oldValue);
 
@@ -1545,6 +1545,10 @@ export class FormBuilderComponent implements OnInit, OnChanges {
           }
           // this.addControls()
         });
+
+        this.isUpdating = true;
+        this.updateFormControls();
+        this.isUpdating = false;
       }
     });
   }
@@ -2680,6 +2684,28 @@ export class FormBuilderComponent implements OnInit, OnChanges {
         break;
     }
     return returnGroup;
+  }
+
+  updateFormControls() {
+    Object.keys(this.gridsterPolicy).forEach((gridKey: string) => {
+      const item: any = this.gridsterPolicy[gridKey];
+
+      // Use `at(index)` instead of `find()` for FormArray
+      const index = Object.keys(this.gridsterPolicy).indexOf(gridKey);
+      const formGroup = this.fieldsFormArray.at(index) as FormGroup;
+
+      if (!formGroup) {
+        console.warn(`FormGroup not found for ${gridKey}`);
+        return; // Skip if formGroup is undefined
+      }
+
+      const control = formGroup.controls[item.key];
+      if (item.edit.isEditable) {
+        control.enable(); // Enable when editable
+      } else {
+        control.disable(); // Disable when not editable
+      }
+    });
   }
 
   //> different validators

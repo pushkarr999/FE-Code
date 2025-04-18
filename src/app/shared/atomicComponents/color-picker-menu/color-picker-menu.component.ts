@@ -86,6 +86,7 @@ export class ColorPickerMenuComponent {
     name: 'Add',
     edit: { isEditable: true },
     '1240': {
+      edit: { isEditable: true },
       theme: {
         '--button-click-color': '#CED4DA',
         '--button-disabled-color': '#636363',
@@ -294,7 +295,7 @@ export class ColorPickerMenuComponent {
         width: 200,
         handleSvg: '#handle',
         borderWidth: 1,
-        color: this.element.fValue.toLowerCase(),
+        color: this.element?.fValue?.toLowerCase(),
         borderColor: '#ADB5BD',
         layout: [
           {
@@ -544,7 +545,8 @@ export class ColorPickerMenuComponent {
         if (!this.isGradient)
           color = this.convertHexOpacity(hexString, +this.colorPickerOpacity);
 
-        if (this.isGradient) color = this.gradientColor;
+        if (this.isGradient)
+          color = this.gradientColor.replace('to right', 'to bottom');
 
         let newValOption = { label: result.name, key: color };
         this.element.valueOptions.push(newValOption);
@@ -637,7 +639,8 @@ export class ColorPickerMenuComponent {
       +this.colorPickerOpacity,
     );
 
-    if (this.isGradient) this.element.fValue = this.gradientColor;
+    if (this.isGradient)
+      this.element.fValue = this.gradientColor.replace('to right', 'to bottom'); // replalcing direction to bottom
 
     if (!!this.childMenuTrigger) this.childMenuTrigger.closeMenu();
 

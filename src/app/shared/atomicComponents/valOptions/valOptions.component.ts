@@ -707,6 +707,14 @@ export class ValOptionsComponent implements OnInit, AfterViewInit {
                     _id: this.elementData.apiData._id,
                   }),
                 );
+
+                if (!this.magicModeEnabled) {
+                  this.commonService.mergeNewValueIntoGlobalForm(
+                    this.elementData.apiData.fieldKey,
+                    newValOpts,
+                  );
+                }
+
                 this.snackBar.openFromComponent(
                   ToasterComponent,
                   showAPIStatus(response.data, response.message, 'update'),
