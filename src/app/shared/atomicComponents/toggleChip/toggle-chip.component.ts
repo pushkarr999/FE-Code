@@ -6,6 +6,7 @@ import {
   EventEmitter,
   Output,
   SimpleChanges,
+  OnDestroy,
 } from '@angular/core';
 import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
 import { Subscription } from 'rxjs';
@@ -26,7 +27,7 @@ import FieldInterface from 'src/app/utilities/interfaces/field.interface';
     },
   ],
 })
-export class ToggleChipComponent implements ControlValueAccessor {
+export class ToggleChipComponent implements ControlValueAccessor, OnDestroy {
   @Input() element!: FieldInterface;
   @Input() magicModeEnabled!: boolean;
   @Input() insideTableCard: boolean = false;
@@ -43,6 +44,11 @@ export class ToggleChipComponent implements ControlValueAccessor {
 
   VISIBILITY_ENUM = VISIBILITY_ENUM;
   constructor(private commonService: CommonService) {}
+  ngOnDestroy() {
+    if (this.tableCardAffectedChangesSubscription) {
+      this.tableCardAffectedChangesSubscription.unsubscribe();
+    }
+  }
   ngOnInit() {
     //assigning default value for boolean type
     if (this.element.fType == 0 && this.element.fValue == null) {
@@ -66,7 +72,7 @@ export class ToggleChipComponent implements ControlValueAccessor {
             this.element.name,
             table._id,
             this.rowId,
-            this.tableId,
+            this.tableId
           );
           if (table._id == this.tableId) {
             table.fValue.forEach((row: any) => {

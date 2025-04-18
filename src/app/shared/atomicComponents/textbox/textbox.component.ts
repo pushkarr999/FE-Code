@@ -7,6 +7,7 @@ import {
   SimpleChanges,
   ViewChild,
   ElementRef,
+  OnDestroy,
 } from '@angular/core';
 import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
 import { MatSnackBar } from '@angular/material/snack-bar';
@@ -37,7 +38,7 @@ import { Subscription } from 'rxjs';
     },
   ],
 })
-export class TextboxComponent implements ControlValueAccessor {
+export class TextboxComponent implements ControlValueAccessor, OnDestroy {
   @Input() element!: FieldInterface;
   @Input() magicModeEnabled!: boolean;
   @Input() tableInput!: any;
@@ -60,8 +61,13 @@ export class TextboxComponent implements ControlValueAccessor {
 
   constructor(
     private commonService: CommonService,
-    private snackBar: MatSnackBar,
+    private snackBar: MatSnackBar
   ) {}
+  ngOnDestroy() {
+    if (this.tableCardAffectedChangesSubscription) {
+      this.tableCardAffectedChangesSubscription.unsubscribe();
+    }
+  }
   ngOnInit() {
     // console.log('element in textbox', this.element, this.element.help);
     //if this is a table textbox then deep copy the reference of row
@@ -88,7 +94,7 @@ export class TextboxComponent implements ControlValueAccessor {
             this.element.name,
             table._id,
             this.rowId,
-            this.tableId,
+            this.tableId
           );
           if (table._id == this.tableId) {
             table.fValue.forEach((row: any) => {
@@ -144,8 +150,8 @@ export class TextboxComponent implements ControlValueAccessor {
       ToasterComponent,
       showAPIStatus(
         [{ isSuccess: true }],
-        element.name + ' copied to clipboard!!',
-      ),
+        element.name + ' copied to clipboard!!'
+      )
     );
   }
 

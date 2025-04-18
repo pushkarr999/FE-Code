@@ -3,6 +3,7 @@ import {
   ElementRef,
   EventEmitter,
   Input,
+  OnDestroy,
   Output,
   SimpleChanges,
   ViewChild,
@@ -30,7 +31,7 @@ import { Subscription } from 'rxjs';
   ],
 })
 export class ToggleComponent
-  implements ControlValueAccessor, OnInit, OnChanges
+  implements ControlValueAccessor, OnInit, OnChanges, OnDestroy
 {
   @Input() element!: FieldInterface;
   // @Input() element.fValue!: FieldInterface;
@@ -55,7 +56,11 @@ export class ToggleComponent
   VISIBILITY_ENUM = VISIBILITY_ENUM;
   captionLabel = '';
   constructor(private commonService: CommonService) {}
-
+  ngOnDestroy() {
+    if (this.tableCardAffectedChangesSubscription) {
+      this.tableCardAffectedChangesSubscription.unsubscribe();
+    }
+  }
   ngOnInit(): void {
     if (this.element) {
       // this.element.canEdit=this.element.edit.is
@@ -76,7 +81,7 @@ export class ToggleComponent
     //!WHAT WAS THIS USED FOR
     //! used for dashboard canvas
     let toggleValue = this.commonService.getCanvasState(
-      this.element.key as string,
+      this.element.key as string
     );
     // console.log('$toggleOnInit ', this.element, toggleValue, this.inDashboard);
     if (
@@ -138,7 +143,7 @@ export class ToggleComponent
             this.element.name,
             table._id,
             this.rowId,
-            this.tableId,
+            this.tableId
           );
           console.log('$VALUS SETTOGGLE ', table, this.tableId, this.element);
 
@@ -165,10 +170,10 @@ export class ToggleComponent
 
                     if (isCaptionVisible) {
                       const trueOption = valueOptions.find(
-                        (option) => option.key == true,
+                        (option) => option.key == true
                       );
                       const falseOption = valueOptions.find(
-                        (option) => option.key == false,
+                        (option) => option.key == false
                       );
 
                       if (this.element.fValue) {

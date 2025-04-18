@@ -3,6 +3,7 @@ import {
   ElementRef,
   EventEmitter,
   Input,
+  OnDestroy,
   Output,
   SimpleChanges,
   ViewChild,
@@ -34,7 +35,7 @@ import FieldInterface from 'src/app/utilities/interfaces/field.interface';
     },
   ],
 })
-export class TimepickerComponent implements ControlValueAccessor {
+export class TimepickerComponent implements ControlValueAccessor, OnDestroy {
   @Input() element!: FieldInterface;
   @Input() magicModeEnabled!: boolean;
   @Input() set fValue(value: any) {
@@ -78,7 +79,11 @@ export class TimepickerComponent implements ControlValueAccessor {
   timeInput!: number;
 
   blankfValue: boolean = false;
-
+  ngOnDestroy() {
+    if (this.tableCardAffectedChangesSubscription) {
+      this.tableCardAffectedChangesSubscription.unsubscribe();
+    }
+  }
   ngOnInit() {
     console.log('timepicker', this.element.fValue);
     if (!!this.tableInput) {
@@ -98,7 +103,7 @@ export class TimepickerComponent implements ControlValueAccessor {
             this.element.name,
             table._id,
             this.rowId,
-            this.tableId,
+            this.tableId
           );
           if (table._id == this.tableId) {
             table.fValue.forEach((row: any) => {

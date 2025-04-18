@@ -6,6 +6,7 @@ import {
   Output,
   EventEmitter,
   SimpleChanges,
+  OnDestroy,
 } from '@angular/core';
 import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
 import { VISIBILITY_ENUM } from 'src/app/utilities/constants/constants';
@@ -36,7 +37,9 @@ import { CommonService } from 'src/app/core/commonServices/common.service';
     },
   ],
 })
-export class DateTimePickerComponent implements ControlValueAccessor {
+export class DateTimePickerComponent
+  implements ControlValueAccessor, OnDestroy
+{
   constructor(
     private snackBar: MatSnackBar,
     private commonService: CommonService
@@ -95,7 +98,11 @@ export class DateTimePickerComponent implements ControlValueAccessor {
   };
 
   selectedTime: any;
-
+  ngOnDestroy() {
+    if (this.tableCardAffectedChangesSubscription) {
+      this.tableCardAffectedChangesSubscription.unsubscribe();
+    }
+  }
   ngOnInit() {
     let dateIntermediate: any;
     //if this is a table textbox then deep copy the reference of row

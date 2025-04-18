@@ -1,4 +1,4 @@
-import { Component, Input, OnInit } from '@angular/core';
+import { Component, Input, OnDestroy, OnInit } from '@angular/core';
 import { Subscription } from 'rxjs';
 import { CommonService } from 'src/app/core/commonServices/common.service';
 import { isPresent, updateJSON } from 'src/app/utilities/helpers';
@@ -9,7 +9,7 @@ import FieldInterface from 'src/app/utilities/interfaces/field.interface';
   templateUrl: './font-awesome-icon.component.html',
   styleUrls: ['./font-awesome-icon.component.scss'],
 })
-export class FontAwesomeIconComponent implements OnInit {
+export class FontAwesomeIconComponent implements OnInit, OnDestroy {
   // fValue!: string;
   @Input() element!: FieldInterface;
   @Input() insideTableCard: boolean = false;
@@ -19,6 +19,11 @@ export class FontAwesomeIconComponent implements OnInit {
   tableCardAffectedChangesSubscription!: Subscription;
   parsedFvalue!: string;
   constructor(private commonService: CommonService) {}
+  ngOnDestroy() {
+    if (this.tableCardAffectedChangesSubscription) {
+      this.tableCardAffectedChangesSubscription.unsubscribe();
+    }
+  }
   ngOnInit() {
     // console.log('Font Awesome Icon Component', this.element);
     if (this.element['1240'].fValue) {
@@ -33,7 +38,7 @@ export class FontAwesomeIconComponent implements OnInit {
             this.element.name,
             table._id,
             this.rowId,
-            this.tableId,
+            this.tableId
           );
           if (table._id == this.tableId) {
             table.fValue.forEach((row: any) => {

@@ -2,6 +2,7 @@ import {
   Component,
   HostListener,
   Input,
+  OnDestroy,
   SimpleChanges,
   ViewChild,
 } from '@angular/core';
@@ -18,7 +19,7 @@ import FieldInterface from 'src/app/utilities/interfaces/field.interface';
   templateUrl: './icon.component.html',
   styleUrls: ['./icon.component.scss'],
 })
-export class IconComponent {
+export class IconComponent implements OnDestroy {
   @Input() element!: FieldInterface;
   @Input() selected: any;
   @Input() resourceId: string = '';
@@ -37,10 +38,12 @@ export class IconComponent {
   menuRowHeight: number = 0;
   @ViewChild(MatMenuTrigger) trigger!: MatMenuTrigger;
 
-  constructor(
-    private commonService: CommonService,
-    private router: Router,
-  ) {}
+  constructor(private commonService: CommonService, private router: Router) {}
+  ngOnDestroy() {
+    if (this.tableCardAffectedChangesSubscription) {
+      this.tableCardAffectedChangesSubscription.unsubscribe();
+    }
+  }
   ngOnInit() {
     if (
       this.router.url.includes('magic=true') &&
@@ -76,7 +79,7 @@ export class IconComponent {
             this.element.name,
             table._id,
             this.rowId,
-            this.tableId,
+            this.tableId
           );
           if (table._id == this.tableId) {
             table.fValue.forEach((row: any) => {
@@ -106,7 +109,7 @@ export class IconComponent {
     return (
       this.element['1240'].childs &&
       (Object.values(this.element['1240'].childs).some(
-        (child: any) => child['1240'].isVisible == true,
+        (child: any) => child['1240'].isVisible == true
       ) as any)
     );
   }

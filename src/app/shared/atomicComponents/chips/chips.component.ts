@@ -7,6 +7,7 @@ import {
   SimpleChanges,
   ViewChild,
   ElementRef,
+  OnDestroy,
 } from '@angular/core';
 import FieldInterface from 'src/app/utilities/interfaces/field.interface';
 import { VISIBILITY_ENUM } from 'src/app/utilities/constants/constants';
@@ -19,7 +20,7 @@ import { CommonService } from 'src/app/core/commonServices/common.service';
   templateUrl: './chips.component.html',
   styleUrls: ['./chips.component.scss'],
 })
-export class ChipsComponent implements OnChanges {
+export class ChipsComponent implements OnChanges, OnDestroy {
   @Input() element!: FieldInterface;
   @Input() chips: string[] = [];
   @Input() tableInput!: any;
@@ -73,7 +74,7 @@ export class ChipsComponent implements OnChanges {
             this.element.name,
             table._id,
             this.rowId,
-            this.tableId,
+            this.tableId
           );
 
           if (table._id == this.tableId) {
@@ -99,6 +100,13 @@ export class ChipsComponent implements OnChanges {
         });
     }
   }
+
+  ngOnDestroy() {
+    if (this.tableCardAffectedChangesSubscription) {
+      this.tableCardAffectedChangesSubscription.unsubscribe();
+    }
+  }
+
   ngOnChanges(changes: SimpleChanges) {
     console.log('CHipssss', changes, this.element.fValue);
     if (this.tableInput != undefined) {

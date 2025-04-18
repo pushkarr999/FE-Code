@@ -4,6 +4,7 @@ import {
   ElementRef,
   Input,
   OnChanges,
+  OnDestroy,
   OnInit,
   SimpleChanges,
   ViewChild,
@@ -30,7 +31,7 @@ import { CommonService } from 'src/app/core/commonServices/common.service';
   styleUrls: ['./readable-date-time.component.scss'],
 })
 export class ReadableDateTimeComponent
-  implements OnInit, AfterViewInit, OnChanges, ControlValueAccessor
+  implements OnInit, AfterViewInit, OnChanges, ControlValueAccessor, OnDestroy
 {
   @Input() item!: FieldInterface;
   @Input() visibility!: any;
@@ -92,7 +93,7 @@ export class ReadableDateTimeComponent
       if (this.item.fType == 18) {
         const formatedValue = formatTimeInDay(
           this.tableInput || this.item.tempfValue,
-          this.format,
+          this.format
         );
         // this.item = { ...this.item, fValue: formatedValue };
         this.item['fValue'] = formatedValue;
@@ -100,7 +101,7 @@ export class ReadableDateTimeComponent
       } else {
         const formatedValue = formatUnixTimestamp(
           this.tableInput || this.item.tempfValue,
-          this.format,
+          this.format
         );
         // this.item = { ...this.item, fValue: formatedValue };
         this.item['fValue'] = formatedValue;
@@ -108,6 +109,11 @@ export class ReadableDateTimeComponent
       }
     } else {
       this.item['fValue'] = '';
+    }
+  }
+  ngOnDestroy() {
+    if (this.tableCardAffectedChangesSubscription) {
+      this.tableCardAffectedChangesSubscription.unsubscribe();
     }
   }
   ngOnInit(): void {
@@ -155,7 +161,7 @@ export class ReadableDateTimeComponent
             this.item.name,
             table._id,
             this.rowId,
-            this.tableId,
+            this.tableId
           );
           if (table._id == this.tableId) {
             table.fValue.forEach((row: any) => {
@@ -191,8 +197,8 @@ export class ReadableDateTimeComponent
         this.headerTooltipText = this.item.fValue
           ? this.item.fValue
           : this.item.name
-            ? this.item.name
-            : '';
+          ? this.item.name
+          : '';
       } else {
         this.tooltipText = undefined;
         this.headerTooltipText = undefined;
@@ -202,7 +208,7 @@ export class ReadableDateTimeComponent
 
   constructor(
     private snackBar: MatSnackBar,
-    private commonService: CommonService,
+    private commonService: CommonService
   ) {}
 
   registerOnChange(onChange: any) {

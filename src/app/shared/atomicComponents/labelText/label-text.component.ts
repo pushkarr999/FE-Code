@@ -5,6 +5,7 @@ import {
   ViewChild,
   ElementRef,
   SimpleChanges,
+  OnDestroy,
 } from '@angular/core';
 import FieldInterface from 'src/app/utilities/interfaces/field.interface';
 import { ClipboardModule } from '@angular/cdk/clipboard';
@@ -23,11 +24,11 @@ import { isNotPresent, isPresent, updateJSON } from 'src/app/utilities/helpers';
   templateUrl: './label-text.component.html',
   styleUrls: ['./label-text.component.scss'],
 })
-export class LabelTextComponent implements OnInit {
+export class LabelTextComponent implements OnInit, OnDestroy {
   headerTooltipText: string | undefined;
   constructor(
     private snackBar: MatSnackBar,
-    private commonService: CommonService,
+    private commonService: CommonService
   ) {}
   @Input() item!: FieldInterface;
   @Input() element!: FieldInterface;
@@ -46,6 +47,12 @@ export class LabelTextComponent implements OnInit {
   beforeTruncated: any = '';
 
   VISIBILITY_ENUM = VISIBILITY_ENUM;
+
+  ngOnDestroy() {
+    if (this.tableCardAffectedChangesSubscription) {
+      this.tableCardAffectedChangesSubscription.unsubscribe();
+    }
+  }
   ngOnInit(): void {
     // console.log("Initializing label text", this.element, this.item)
     if (this.tableInput !== undefined) {
@@ -81,7 +88,7 @@ export class LabelTextComponent implements OnInit {
             this.rowId,
             this.tableId,
             isPresent(this.tableInput),
-            this.tableInput,
+            this.tableInput
           );
           if (table._id == this.tableId) {
             table.fValue.forEach((row: any) => {
@@ -218,8 +225,8 @@ export class LabelTextComponent implements OnInit {
         this.headerTooltipText = this.item.fValue
           ? this.item.fValue
           : this.item.name
-            ? this.item.name
-            : '';
+          ? this.item.name
+          : '';
       } else {
         this.tooltipText = undefined;
         this.headerTooltipText = undefined;
