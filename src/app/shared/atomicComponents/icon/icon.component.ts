@@ -2,12 +2,14 @@ import {
   Component,
   HostListener,
   Input,
+  OnDestroy,
   SimpleChanges,
   ViewChild,
 } from '@angular/core';
 import { MatMenu, MatMenuTrigger } from '@angular/material/menu';
 import { Router } from '@angular/router';
 import { CompactType, DisplayGrid, GridType } from 'angular-gridster2';
+import { Subscription } from 'rxjs';
 import { CommonService } from 'src/app/core/commonServices/common.service';
 import FieldInterface from 'src/app/utilities/interfaces/field.interface';
 
@@ -16,7 +18,7 @@ import FieldInterface from 'src/app/utilities/interfaces/field.interface';
   templateUrl: './icon.component.html',
   styleUrls: ['./icon.component.scss'],
 })
-export class IconComponent {
+export class IconComponent implements OnDestroy {
   @Input() element!: FieldInterface;
   @Input() selected: any;
   @Input() resourceId: string = '';
@@ -30,11 +32,9 @@ export class IconComponent {
   isMenuOpen: boolean = false;
   menuRowHeight: number = 0;
   @ViewChild(MatMenuTrigger) trigger!: MatMenuTrigger;
+  fullScreenSubscription!: Subscription;
 
-  constructor(
-    private commonService: CommonService,
-    private router: Router,
-  ) {}
+  constructor(private commonService: CommonService, private router: Router) {}
   ngOnInit() {
     if (
       this.router.url.includes('magic=true') &&
@@ -45,6 +45,11 @@ export class IconComponent {
       this.magicModeEnabled = false;
     }
 
+    this.fullScreenSubscription = this.commonService
+      .getFullScreenSubscription()
+      .subscribe((value: boolean) => {
+        this.toggleFullScreen(value);
+      });
     if (
       this.element &&
       this.element['1240'] &&
@@ -62,16 +67,22 @@ export class IconComponent {
       }
     }
   }
-
+  ngOnDestroy(): void {
+    this.fullScreenSubscription?.unsubscribe();
+  }
   ngOnChanges(changes: SimpleChanges) {
     console.log('Changes detected in icon');
+  }
+  toggleFullScreen(value: boolean) {
+    if (this.element.edit && this.element.parentGridKey == 'widgetHeader')
+      this.element.edit.isEditable = !value;
   }
 
   get areAnyChildrenVisible(): boolean {
     return (
       this.element['1240'].childs &&
       (Object.values(this.element['1240'].childs).some(
-        (child: any) => child['1240'].isVisible == true,
+        (child: any) => child['1240'].isVisible == true
       ) as any)
     );
   }

@@ -121,11 +121,10 @@ export class CanvasComponent implements OnInit, OnDestroy, AfterViewInit {
   constructor(
     private commonService: CommonService,
     private backendService: BackendService,
-    private snackBar: MatSnackBar,
+    private snackBar: MatSnackBar
   ) {}
   ngOnInit(): void {
     this.widgetPolicies = this.commonService.getWidgetPolicies();
-
     this.ctaSubscription = this.commonService
       .getCtaListener()
       .subscribe((element: FieldInterface) => {
@@ -256,7 +255,7 @@ export class CanvasComponent implements OnInit, OnDestroy, AfterViewInit {
           flattenObj(this.element.childs[key]),
           fields,
           fieldViews,
-          extra,
+          extra
         );
         fieldViews = unflattenObject(fieldViews);
 
@@ -287,47 +286,48 @@ export class CanvasComponent implements OnInit, OnDestroy, AfterViewInit {
         collection: 'fieldviews',
       };
 
-      this.commonService.setGraphicData({ isLoading: true, data: null });
-      this.backendService.updateAPI(fieldViewData).subscribe(
-        (fieldViewResult: any) => {
-          let apiResponse = returnAPIStatus(fieldViewResult.data);
-          if (apiResponse.success) {
-            this.snackBar.openFromComponent(
-              ToasterComponent,
-              showAPIStatus(
-                fieldViewResult.data || [{ isSuccess: true }],
-                'Widget updated successfully',
-                'Update',
-              ),
-            );
+      this.commonService.setDashboardFieldviews(changedData);
+      // this.commonService.setGraphicData({ isLoading: true, data: null });
+      // this.backendService.updateAPI(fieldViewData).subscribe(
+      //   (fieldViewResult: any) => {
+      //     let apiResponse = returnAPIStatus(fieldViewResult.data);
+      //     if (apiResponse.success) {
+      //       this.snackBar.openFromComponent(
+      //         ToasterComponent,
+      //         showAPIStatus(
+      //           fieldViewResult.data || [{ isSuccess: true }],
+      //           'Widget updated successfully',
+      //           'Update',
+      //         ),
+      //       );
 
-            this.commonService.setGraphicData({ isLoading: false, data: null });
+      //       this.commonService.setGraphicData({ isLoading: false, data: null });
 
-            // this.onAddContainerItems(mainChangedItem)
-          } else {
-            this.commonService.setMagicModeLoaderListener(false);
-            this.snackBar.openFromComponent(
-              ToasterComponent,
-              showAPIStatus(
-                [],
-                fieldViewResult.data[apiResponse.failedIndex || 0].message,
-                'Update',
-              ),
-            );
-          }
-        },
-        (error: any) => {
-          this.commonService.setMagicModeLoaderListener(false);
-          this.snackBar.openFromComponent(
-            ToasterComponent,
-            showAPIStatus(
-              [],
-              'Failed to add widget. Please try again.',
-              'Update',
-            ),
-          );
-        },
-      );
+      //       // this.onAddContainerItems(mainChangedItem)
+      //     } else {
+      //       this.commonService.setMagicModeLoaderListener(false);
+      //       this.snackBar.openFromComponent(
+      //         ToasterComponent,
+      //         showAPIStatus(
+      //           [],
+      //           fieldViewResult.data[apiResponse.failedIndex || 0].message,
+      //           'Update',
+      //         ),
+      //       );
+      //     }
+      //   },
+      //   (error: any) => {
+      //     this.commonService.setMagicModeLoaderListener(false);
+      //     this.snackBar.openFromComponent(
+      //       ToasterComponent,
+      //       showAPIStatus(
+      //         [],
+      //         'Failed to add widget. Please try again.',
+      //         'Update',
+      //       ),
+      //     );
+      //   },
+      // );
     }
   }
 
@@ -361,7 +361,7 @@ export class CanvasComponent implements OnInit, OnDestroy, AfterViewInit {
 
     this.commonService.setCanvasState(
       this.element.key as string,
-      toggleElement.fValue,
+      toggleElement.fValue
     );
   }
 

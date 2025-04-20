@@ -1,3 +1,4 @@
+import { DOCUMENT } from '@angular/common';
 import { Component, Inject, HostListener } from '@angular/core';
 import { MAT_DIALOG_DATA, MatDialogRef } from '@angular/material/dialog';
 
@@ -12,10 +13,11 @@ export class FullScreenComponent {
   viewMap: any;
   isEmpty!: boolean;
   gridOptions: any;
-
+  elem!: any;
   constructor(
     private dialogRef: MatDialogRef<FullScreenComponent>,
     @Inject(MAT_DIALOG_DATA) public dialogData: any,
+    @Inject(DOCUMENT) private document: any
   ) {}
 
   ngOnInit() {
@@ -27,16 +29,16 @@ export class FullScreenComponent {
     this.isEmpty = this.dialogData.isEmpty;
     Object.keys(this.dashBoardViewMap.view.body).forEach((bodyId) => {
       if (this.dashBoardViewMap.view.body[bodyId].key === 'canvas') {
-        this.dashBoardViewMap.view.body[bodyId].key =
-          `${this.dashBoardViewMap.view.body[bodyId].key}fullScreen`;
+        this.dashBoardViewMap.view.body[
+          bodyId
+        ].key = `${this.dashBoardViewMap.view.body[bodyId].key}fullScreen`;
         if (this.dashBoardViewMap.view.body[bodyId].childs) {
           Object.keys(this.dashBoardViewMap.view.body[bodyId].childs).forEach(
             (bodyChildId) => {
               this.dashBoardViewMap.view.body[bodyId]['childs'][
                 bodyChildId
-              ].key =
-                `${this.dashBoardViewMap.view.body[bodyId]['childs'][bodyChildId].key}fullScreen`;
-            },
+              ].key = `${this.dashBoardViewMap.view.body[bodyId]['childs'][bodyChildId].key}fullScreen`;
+            }
           );
         }
       }

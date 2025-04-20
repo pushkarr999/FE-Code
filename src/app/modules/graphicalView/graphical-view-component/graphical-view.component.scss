@@ -24,6 +24,19 @@
     overflow-x: hidden;
     overflow-y: scroll;
   }
+  .fullScreenBody {
+    height: calc(100% - 4rem);
+  }
+  .fullScreenHeader {
+    display: flex;
+    justify-content: space-between;
+    padding-inline: 1.5rem;
+    align-items: center;
+    height: 4rem;
+    box-shadow: 0px 2px 4px 0px #00000040;
+    z-index: 1;
+    position: relative;
+  }
 }
 
 .overlayContainer {
