@@ -248,7 +248,20 @@ export class MainComponent {
           }
 
           queryParams = { ...queryParams, developer: developerMode };
-
+          const dashboardChanged=this.commonService.getDashboardChanged() 
+          if(dashboardChanged){
+            this.commonService.setDashboardChanged(false  )
+            this.snackBar.openFromComponent(ToasterComponent, {
+              duration: 2000,
+              horizontalPosition: 'start',
+              verticalPosition: 'bottom',
+              data: {
+                isInfo: true,
+                title: 'Unsaved Changes on Page',
+                message:'There are few unsaved changes on the page. The changes will be lost if you proceed without saving'
+              },
+            });
+          }else{
           this.router
             .navigateByUrl('/loader', { skipLocationChange: true })
             .then(() => {
@@ -358,6 +371,7 @@ export class MainComponent {
             this.ctaFunctionCaller(element);
           }
         }
+      }
       });
 
     this.magicModeToggleSubscription = this.commonService

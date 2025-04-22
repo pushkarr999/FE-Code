@@ -105,6 +105,7 @@ export class CommonService {
   viewMapModeEnabled: boolean = false;
 
   dashboardFieldviews: any = [];
+  dashboardChanged:boolean=false
   fullScreenEnabled: boolean = false;
   private filterAndGroupByGridKey!: string;
 
@@ -258,13 +259,14 @@ export class CommonService {
     // Return as array
     return Array.from(updatedMap.values());
   }
+  getDashboardChanged(){
+    return this.dashboardChanged
+  }
+  setDashboardChanged(value:boolean){
+    this.dashboardChanged=value
+  }
   setDashboardFieldviews(fieldviews: any[]) {
-    // this
-    // const updatedArray = this.dashboardFieldviews.map((obj: any) => {
-    //   const updated = fieldviews.find((item) => item._id === obj._id);
-    //   return updated ? { ...obj, ...updated } : obj;
-    // });
-
+this.setDashboardChanged(true)
     this.dashboardFieldviews = this.updateOrInsertById(
       this.dashboardFieldviews,
       fieldviews

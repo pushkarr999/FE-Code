@@ -73,7 +73,7 @@ export class ToggleComponent
     let toggleValue = this.commonService.getCanvasState(
       this.element.key as string,
     );
-    // console.log('$toggleOnInit ', this.element, toggleValue, this.inDashboard);
+    console.log('$toggleOnInit ', this.element, toggleValue, this.inDashboard);
     if (
       !isNotPresent(toggleValue) &&
       this.inDashboard &&

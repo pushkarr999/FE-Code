@@ -134,6 +134,26 @@ export class GraphicalViewComponent implements OnInit, OnDestroy {
   //   console.log('keydown.escape ', event);
   //   this.isFullScreen = false;
   // }
+  @HostListener('window:beforeunload', ['$event'])
+  preventReload = (event: BeforeUnloadEvent) => {
+    const dashboardChanged=this.commonService.getDashboardChanged() 
+    if (dashboardChanged) {
+      this.commonService.setDashboardChanged(false)
+      event.preventDefault();
+      event.returnValue = 'Unsaved Changes on Page'; // Needed for some browsers to show a confirmation dialog
+    }
+  };
+  @HostListener('window:popstate', ['$event'])
+  onPopState(event: PopStateEvent) {
+    const dashboardChanged=this.commonService.getDashboardChanged() 
+    if (dashboardChanged) {
+      this.commonService.setDashboardChanged(false)
+      history.pushState(null, '', location.href); // Re-push to block back
+      console.log('Back button press blocked once.');
+    } else {
+      console.log('Back navigation allowed.');
+    }
+  }
   constructor(
     private commonService: CommonService,
     private _backendService: BackendService,
@@ -281,6 +301,7 @@ export class GraphicalViewComponent implements OnInit, OnDestroy {
     this.commonService.setWidgetInformation([]);
     this.commonService.resetWidgetOptions();
     clearTimeout(this.timeOutId);
+    this.commonService.setDashboardChanged(false)
     document.removeEventListener('fullscreenchange', this.toggleFullScreen);
   }
 

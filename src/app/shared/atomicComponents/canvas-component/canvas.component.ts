@@ -43,6 +43,7 @@ export class CanvasComponent implements OnInit, OnDestroy, AfterViewInit {
   isLoading: boolean = false;
   DEFAULT_WIDGET_DIMENSIONS_RESTRICTIONS =
     DEFAULT_WIDGET_DIMENSIONS_RESTRICTIONS;
+    toggleElement!:FieldInterface
   VISIBLITY_ENUM: any = {
     0: 'SHOW_ONLY_HEADER',
     1: 'SHOW_ONLY_BODY',
@@ -134,6 +135,15 @@ export class CanvasComponent implements OnInit, OnDestroy, AfterViewInit {
           }
         }
       });
+      this.commonService.getFullScreenSubscription().subscribe((value)=>{
+        if(value){
+          this.grid.disable();
+          this.commonService.setCanvasState(
+            this.toggleElement.key as string,
+            false
+          );          
+        }
+      })
 
     this.addWidgetListener = this.commonService
       .getAddWidgetListener()
@@ -353,6 +363,8 @@ export class CanvasComponent implements OnInit, OnDestroy, AfterViewInit {
   }
 
   toggleEditWidget(toggleElement: FieldInterface) {
+    console.log('$toggleOnInit ',toggleElement);
+    this.toggleElement=toggleElement;
     if (toggleElement.fValue) {
       this.grid.enable();
     } else {

@@ -1053,7 +1053,7 @@ export class WidgetRendererComponent implements AfterViewInit, OnDestroy {
           scroll: true,
         },
         resizable: {
-          handles: 'e, se, s, sw, w',
+          handles: ' se',
         },
       };
 
