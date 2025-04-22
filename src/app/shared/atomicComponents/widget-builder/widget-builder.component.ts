@@ -102,20 +102,9 @@ export class WidgetBuilderComponent
         console.log('This is getWidget Data Listener', id, this.widgetCardId);
 
         if (id == this.widgetCardId && this.widget && this.widgetHTMLElement) {
-          // this.option = this.widgetData.options;
-          // this.widget.setOption(this.option);
         }
       });
-    // this.widgetDataSubscription = this.commonService
-    //   .getWidgetDataSubscription()
-    //   .subscribe((data) => {
-    //     console.log(
-    //       'Widget$Information widgetData subscription',
-    //       data,
-    //       this.widgetData,
-    //     );
 
-    //   });
   }
   loadData(): void {
     // this.isLoading = true;
@@ -142,18 +131,10 @@ export class WidgetBuilderComponent
       } catch (error) {
         this.isError = true;
         console.log('Catching some error in widget builder', error);
-        // this.isLoading=false
-
-        // this.isLoading=false
-        // this.isError = true;
       }
     } else if (!isNotPresent(this.widgetOptions)) {
       this.isError = true;
     }
-    // else{
-    //   this.isError=true
-    // }
-
     return;
   }
   ngOnDestroy(): void {
@@ -169,7 +150,6 @@ export class WidgetBuilderComponent
         const functionName: string = element.cta['click'].detail?.url;
         switch (functionName) {
           case 'changeTimeRange':
-            // this.fetchData(element);
             break;
         }
       }
@@ -185,64 +165,7 @@ export class WidgetBuilderComponent
       this.loadData();
     }, 500);
 
-    //!THIS TIMEOUT SHOULD BE NOT THERE, FIND A WAY TO ELIMINATE THIS
-    // const widgetCardIdFromGV$ = this.commonService
-    // .getWidgetCardId()
-    // .subscribe((widgetCardIdFromGV) => {
-    //   console.log('widgetCard id in widget builder', widgetCardIdFromGV);
-    //   if (
-    //     this.widgetCardId &&
-    //     widgetCardIdFromGV &&
-    //     this.widgetCardId == widgetCardIdFromGV
-    //   ) {
-    //     console.log('Ids matched in afterviewinit');
-    //     setTimeout(() => {
-    //       // this.loadData();
-    //     }, 500);
-    //   }
-    // });
-    // setTimeout(() => {
-    //   if (this.widgetTypeId !== '00000003' && this.widgetTypeId !== '') {
-    //     try {
-    //       this.widget = echarts.init(this.widgetHTMLElement);
-    //       this.option = this.widgetData.options;
-    //       console.log(
-    //         '$widget options ',
-    //         this.widgetCardId,
-    //         this.option,
-    //         !Array.isArray(this.option.series),
-    //       );
-
-    //       this.option = this.unstringifyFormatter(this.option);
-
-    //       // series object and series.data .lenght ==0 then throw error
-    //       // else setOption
-    //       if (
-    //         typeof this.option.series == 'object' &&
-    //         (this.option?.series as any).data?.length == 0
-    //       ) {
-    //         throw new Error('Widget options undefined');
-    //       } else {
-    //         console.log('Widget options set ', this.option);
-    //         this.widget.setOption(this.option);
-    //       }
-    //       // if (
-    //       //   this.option &&
-    //       //   this.option?.series
-    //       // ){
-    //       //   this.widget.setOption(this.option);
-    //       // }else if((this.option?.series as any).data.length>0 ){
-    //       //   this.widget.setOption(this.option);
-    //       // }
-    //       // else {
-    //       //   throw new Error('Widget options undefined');
-    //       // }
-    //     } catch (error) {
-    //       console.log('EROR:', error);
-    //       this.isError = true;
-    //     }
-    //   }
-    // }, 1000);
+    
   }
 
   unstringifyFormatter(obj: any): any {
@@ -274,107 +197,6 @@ export class WidgetBuilderComponent
     return obj;
   }
 
-  // fetchData(ctaElement: FieldInterface) {
-  //   console.log(
-  //     'ctaElement',
-  //     ctaElement,
-  //     'resource',
-  //     this.resourceId,
-  //     'widgetInformation',
-  //     this.widgetInformation,
-  //   );
-  //   if (ctaElement['resourceId'] != this.resourceId) {
-  //     return;
-  //   }
-  //   this.isLoading = true;
-  //   const userCredentials = this.commonService.getUserCredentials();
-  //   if (this.widgetInformation) {
-  //     this.widgetInformation.timeRange = ctaElement.fValue;
-  //   }
-  //   const matchingWidget: any = this.widgetInformation;
-  //   const readData: any = {
-  //     orgs_id: userCredentials.orgId,
-  //     users_id: userCredentials.userId,
-  //     roles_id: userCredentials.roleId,
-  //     resourceId: matchingWidget?._id,
-  //     fields: {},
-  //   };
-
-  //   readData.fields[this.widgetData.key] = 1;
-  //   const currentDate = new Date();
-  //   const timeZoneOffset = currentDate.getTimezoneOffset();
-  //   let parameter = `[${matchingWidget?.parameters
-  //     ?.map((item: any) => `'${item}'`)
-  //     .join(',')}]`;
-  //   let resourceId = '';
-  //   if (matchingWidget?.resourceId) {
-  //     resourceId = `[${matchingWidget?.resourceId
-  //       .map((item: any) => `'${item}'`)
-  //       .join(',')}]`;
-  //   }
-
-  //   //!THESE KEYS ARE SUPPOSEDLY HARDCODED IN BACKEND AS WELL THAT IS WHY HARDCODING ON FRONTEND TOO
-  //   readData.fields['query'] =
-  //     `parameters in ${parameter} and timeRange eq ${matchingWidget?.timeRange} and resourceId in ${resourceId} and source eq '${matchingWidget?.source}' and mathOperation eq '${matchingWidget?.mathOperation}' and timeZone eq ${timeZoneOffset}`;
-  //   console.log('Second Read Mock Payload', readData, matchingWidget);
-  //   let options = matchingWidget?.options;
-  //   console.log('$$ output of second read', options);
-  //   this.widget?.dispose();
-  //   this.isError = false;
-  //   this._backendService.readWidget(readData).subscribe(
-  //     (read) => {
-  //       if (isNotPresent(options?.series)) {
-  //         options = { ...options, series: { data: {} } };
-  //       }
-  //       // options.series.data = read.body.result.data[this.widgetData.key];
-  //       options = read.body.result.data[this.widgetData.key];
-
-  //       console.log('$$ output of second read', read, options);
-  //       // insertOptionsAndDataIntoWidget(
-  //       //   widgetCardViewMap.view.body,
-  //       //   field.key,
-  //       //   options
-  //       // );
-  //       try {
-  //         this.widget = echarts.init(this.widgetHTMLElement);
-  //         // this.option = this.widgetData.options;
-  //         this.option = this.unstringifyFormatter(options);
-  //         console.log('1727444159 ', this.option);
-  //         this.widgetOptions=this.option
-
-  //         if (
-  //           typeof this.option?.series == 'object' &&
-  //           (this.option?.series as any).data?.length == 0
-  //         ) {
-  //           console.log('Series is object and data is empty');
-  //           throw new Error('Widget options undefined');
-  //         } else {
-  //         this.dataFetched=true
-
-  //           this.widget.setOption(this.option);
-  //           this.isError = false;
-  //         }
-  //       } catch (error) {
-  //         console.log('EROR:', error);
-  //         this.isError = true;
-  //       }
-
-  //       // this.widget.setOption(options, true);
-  //       // this.widget.resize();
-  //       console.log('widgetCardView ', options, this.widget);
-  //       this.isLoading = false;
-  //       // this.isError = false;
-  //       this.showToaster({ isSuccess: true }, 'Data fetched successfully');
-  //       // console.log('This is output of mock second read', read, options);
-  //     },
-  //     (err) => {
-  //       this.isLoading = false;
-  //       this.isError = true;
-  //       this.showToaster({ isError: true }, 'Something went wrong');
-  //       console.log('$$error while fetching data ', err);
-  //     },
-  //   );
-  // }
 
   showToaster(toasterData: any, title: string) {
     this.snackBar.openFromComponent(ToasterComponent, {

@@ -27,18 +27,23 @@ export class ToolTipRendererDirective {
   // Input flag to decide whether to use mousemove or positionStrategy
   @Input() useMousePosition: boolean = false;
 
-  private _overlayRef!: OverlayRef;
+  private _overlayRef: OverlayRef | null = null;
   private _lastPositionUpdateTime = 0;
   private _throttleDelay = 10; // Milliseconds between position updates for throttling
 
   constructor(
     private _overlay: Overlay,
     private _overlayPositionBuilder: OverlayPositionBuilder,
-    private _elementRef: ElementRef,
+    private _elementRef: ElementRef
   ) {}
 
   ngOnInit() {
     if (!this.showToolTip && this.text == undefined) {
+      return;
+    }
+
+    // Only create overlay if tooltip should be shown and text exists
+    if (!this.showToolTip || !this.text?.trim()) {
       return;
     }
 
@@ -94,7 +99,9 @@ export class ToolTipRendererDirective {
   private updateTooltipPosition(event: MouseEvent) {
     if (this._overlayRef && this._overlayRef.hasAttached()) {
       const overlayElement = this._overlayRef.overlayElement;
-      overlayElement.style.transform = `translate(${event.clientX + 10}px, ${event.clientY + 10}px)`;
+      overlayElement.style.transform = `translate(${event.clientX + 10}px, ${
+        event.clientY + 10
+      }px)`;
     }
   }
 
@@ -104,12 +111,17 @@ export class ToolTipRendererDirective {
   }
 
   ngOnDestroy() {
-    this.closeToolTip();
+    this.closeToolTip(true);
   }
 
-  private closeToolTip() {
+  private closeToolTip(dispose = false) {
     if (this._overlayRef) {
       this._overlayRef.detach();
+
+      if (dispose) {
+        this._overlayRef.dispose();
+        this._overlayRef = null;
+      }
     }
   }
 }

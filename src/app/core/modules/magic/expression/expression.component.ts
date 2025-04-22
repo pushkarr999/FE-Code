@@ -290,7 +290,7 @@ export class ExpressionComponent implements OnInit {
     // console.log("$[DEBUG] returnField called");
     
     let fValueObj: { key: string; label: string } | undefined = undefined;
-    // const newField = structuredClone(field);
+    field = structuredClone(field);
     if (valueOptions && valueOptions?.length > 0) {
       field['valueOptions'] = valueOptions;
     }

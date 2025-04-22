@@ -64,7 +64,7 @@ export class ReadableDateTimeComponent
       }
     }
   }
-  formatValue() {
+  formatValue() {    
     if (isNotPresent(this.format)) {
       if (this.item.fType == 5) {
         this.format = 'DD-MM-YY, HH:mm:SS a';
