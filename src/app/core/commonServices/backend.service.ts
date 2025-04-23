@@ -330,7 +330,7 @@ export class BackendService {
     headers = headers.append('token', accessToken);
     return this.http.post<{
       message: string;
-    }>(backendUrl + 'v3/readWidget', data, {
+    }>('http://192.168.1.213:3001/api/' + 'v4/readWidget', data, {
       headers,
       observe: 'response',
     });
@@ -343,7 +343,6 @@ export class BackendService {
       (item: any) => item.id === data.resourceId,
     );
     if (matchingIndex != -1) {
-      // this.stopPeriodicWidgetDataCall(data.wId);
       // console.log('$periodicReadWidget stopping previous ', data.resourceId);
       this.stopOnePeriodicCall(data.resourceId);
       this.periodicSignals.splice(matchingIndex, 1);
@@ -352,19 +351,6 @@ export class BackendService {
       subscription: stopSignal$,
       id: data.resourceId,
     });
-    // return this.readWidget(data).pipe(
-    //   switchMap(() =>
-    //     timer(0, interval).pipe(
-    //       catchError((error) => {
-    //         console.error('Periodic API call failed:', error);
-    //         // Handle error and continue with the next interval
-    //         return of(null);
-    //       }),
-    //       switchMap(() => this.readWidget(data)),
-    //       takeUntil(stopSignal$)
-    //     )
-    //   )
-    // );
     return timer(0, interval * 1000).pipe(
       switchMap(() =>
         this.readWidget(data).pipe(
@@ -377,27 +363,6 @@ export class BackendService {
       ),
       takeUntil(stopSignal$), // Stop periodic calls when stopSignal$ emits
     );
-    // return this.readWidget(data).pipe(
-    //   catchError((error) => {
-    //     console.error('Initial API call failed:', error);
-    //     // Return an empty observable or fallback to allow the outer stream to continue
-    //     return of(null);
-    //   }),
-    //   switchMap(() =>
-    //     timer(0, interval).pipe(
-    //       switchMap(() =>
-    //         this.readWidget(data).pipe(
-    //           catchError((error) => {
-    //             console.error('Periodic API call failed:', error);
-    //             // Handle error and continue with the next interval
-    //             return of(null);
-    //           })
-    //         )
-    //       ),
-    //       takeUntil(stopSignal$) // Stop periodic calls when stopSignal$ emits
-    //     )
-    //   )
-    // );
   }
   stopOnePeriodicCall(id: number) {
     const subscriptionIndex = this.periodicSignals.findIndex((data: any) => {
