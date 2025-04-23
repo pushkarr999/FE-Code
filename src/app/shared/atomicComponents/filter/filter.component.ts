@@ -882,12 +882,12 @@ export class FilterComponent {
 
         // this.getViewMap(this.completeViewMap._id);
       });
-      
-      let getFilter = this.commonService.getFilter()
-      if (getFilter && this.sourceFieldView && getFilter[this.sourceFieldView]) {
-    this.filter =
-      this.commonService.getFilter()[this.sourceFieldView as string];
-      }
+
+    let getFilter = this.commonService.getFilter();
+    if (getFilter && this.sourceFieldView && getFilter[this.sourceFieldView]) {
+      this.filter =
+        this.commonService.getFilter()[this.sourceFieldView as string];
+    }
     if (
       this.element.page_type != 'modal' &&
       !!this.filter &&
@@ -1091,6 +1091,9 @@ export class FilterComponent {
     if (this.element.page_type == 'modal') {
       this.commonService.setResourceModalSearchListener(this.searchText);
     } else {
+      //resetting selected groupby items
+      this.commonService.setGroupbySelected({});
+
       //! Commenting menu close because already it is triggered on enter
       // this.onMenuClosed();
       this.commonService.updateApplyFilterListener({

@@ -183,7 +183,6 @@ export class MainComponent {
           CTA_TYPE_ENUM[element?.cta['click']?.type] === 'ROUTE' &&
           !this.magicModeEnabled
         ) {
-          console.log('$route ', element?.cta);
           const url: string = element?.cta['click']?.detail?.view as string;
           //  +
           // '/' +
@@ -395,7 +394,7 @@ export class MainComponent {
           !this.router.url.includes('/graphical?')
         ) {
           let developerMode = this.commonService.getDeveloperMode();
-          this.magicModeEnabled=false
+          this.magicModeEnabled = false;
           if (developerMode == true && developerAccess == false) {
             developerMode = false;
             this.commonService.setDeveloperModeSubscription(developerMode);
@@ -954,14 +953,16 @@ export class MainComponent {
         const typesModalFields: any = [];
         navbarFields.forEach((field: FieldInterface) => {
           if (field.fType == 12 || field.fType == 21) {
-
             // to store keys of type true modal (e.g., devicetype)
-            if (field.fType === 12 && field?.dbConfig?.collectionType === true) {
+            if (
+              field.fType === 12 &&
+              field?.dbConfig?.collectionType === true
+            ) {
               let typeCollectionKey = field?.key;
               // Modify the key to ensure it ends with 'types'
-              typeCollectionKey = typeCollectionKey?.endsWith('s') 
+              typeCollectionKey = typeCollectionKey?.endsWith('s')
                 ? typeCollectionKey.slice(0, -1) + 'types'
-                : typeCollectionKey + 'types';    
+                : typeCollectionKey + 'types';
               typesModalFields.push(typeCollectionKey);
             }
 
@@ -972,8 +973,6 @@ export class MainComponent {
         this.commonService.setNavbarFieldsData(modalFieldData);
         this.commonService.setNavbarFields(modalFields);
         this.commonService.setTypesNavbarFields(typesModalFields);
-
-
 
         // ! softCode this later
         this.navbarPolicy['header'] = structuredClone(

@@ -52,7 +52,8 @@ export class CommonService {
   developerAccess!: boolean;
   magicModeAccess!: boolean;
   workflowAccess!: boolean;
-  roleLevel!: number
+  roleLevel!: number;
+  groupBySelectedTree!: any;
 
   dbConfigDetails!: any;
   dbConfig!: any;
@@ -78,7 +79,7 @@ export class CommonService {
   };
   modalFields: { [key: string]: string } = {};
   modalFieldsData: FieldInterface[] = [];
-  typesModalFields:[] = []
+  typesModalFields: [] = [];
 
   labelButtonValueType: any;
 
@@ -247,7 +248,7 @@ export class CommonService {
   setTypesNavbarFields(fieldKeys: any) {
     this.typesModalFields = fieldKeys;
   }
-  getTypesNavbarFields(){
+  getTypesNavbarFields() {
     return this.typesModalFields;
   }
 
@@ -419,6 +420,18 @@ export class CommonService {
 
   getGlobalFormValue() {
     return this.globalFormValue;
+  }
+
+  mergeNewValueIntoGlobalForm(elementKey: string, newValue: any) {
+    let oldFormKeys = Object.keys(this.globalFormValue?.oldValue);
+    for (let formKey of oldFormKeys) {
+      if (this.globalFormValue?.oldValue[formKey].hasOwnProperty(elementKey)) {
+        if (this.globalFormValue?.oldValue[formKey]) {
+          this.globalFormValue.oldValue[formKey][elementKey] =
+            structuredClone(newValue);
+        }
+      }
+    }
   }
 
   setGlobalFormOldValue(formKey: string, value: any) {
@@ -973,7 +986,7 @@ export class CommonService {
     }
   }
 
-  getRoleLevel(){
+  getRoleLevel() {
     const rememberMeData = this.getRememberMe();
     const rememberMe = rememberMeData;
     let rolelevel;
@@ -1575,5 +1588,17 @@ export class CommonService {
 
   getColorObject() {
     return this.colorObjectChanged.asObservable();
+  }
+
+  //to remember the sturcture of clicked open groupBy items and store last selected group
+  setGroupbySelected(groupBySelected: any, lastSelectedGroup: any = null) {
+    this.groupBySelectedTree = {
+      selectedTree: groupBySelected,
+      lastGroup: lastSelectedGroup,
+    };
+  }
+
+  getGroupbySelected() {
+    return this.groupBySelectedTree;
   }
 }

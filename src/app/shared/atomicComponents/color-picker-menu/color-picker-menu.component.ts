@@ -545,7 +545,8 @@ export class ColorPickerMenuComponent {
         if (!this.isGradient)
           color = this.convertHexOpacity(hexString, +this.colorPickerOpacity);
 
-        if (this.isGradient) color = this.gradientColor.replace('to right', 'to bottom');
+        if (this.isGradient)
+          color = this.gradientColor.replace('to right', 'to bottom');
 
         let newValOption = { label: result.name, key: color };
         this.element.valueOptions.push(newValOption);
@@ -638,7 +639,8 @@ export class ColorPickerMenuComponent {
       +this.colorPickerOpacity,
     );
 
-    if (this.isGradient) this.element.fValue = this.gradientColor.replace('to right', 'to bottom');// replalcing direction to bottom 
+    if (this.isGradient)
+      this.element.fValue = this.gradientColor.replace('to right', 'to bottom'); // replalcing direction to bottom
 
     if (!!this.childMenuTrigger) this.childMenuTrigger.closeMenu();
 

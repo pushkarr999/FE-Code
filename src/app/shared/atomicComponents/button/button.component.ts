@@ -34,7 +34,7 @@ export class ButtonComponent {
   @Input() insideForm: boolean = false;
   @Input() resourceId: string = '';
   @Input() canvasId: string = '';
-  @Input() matMenuElement:any;
+  @Input() matMenuElement: any;
 
   @ViewChild('labelContent') labelContent!: ElementRef;
   tooltipText: any = '';
@@ -96,14 +96,11 @@ export class ButtonComponent {
         const overlayPane = document.querySelector(
           '.cdk-overlay-pane .mat-mdc-menu-panel',
         );
-        console.log("OVERLAY PANE",overlayPane);
-        
         if (overlayPane) {
           (overlayPane as HTMLElement).style.marginTop = '8px';
         }
       } else {
         const menuOpen = this.commonService.getMenuOpen();
-        console.log("OVERLAY PANE",menuOpen);
         if (menuOpen.open && menuOpen.matMenuTrigger) {
           menuOpen.matMenuTrigger.closeMenu();
           this.commonService.setMenuOpen(false, null);
@@ -156,8 +153,8 @@ export class ButtonComponent {
         item.cta['click'] != undefined &&
         item.cta['click'].detail.url == 'removeWidget'
       ) {
-        if(this.matMenuElement){
-          this.matMenuElement.closeMenu()
+        if (this.matMenuElement) {
+          this.matMenuElement.closeMenu();
         }
         item['resourceId'] = this.resourceId;
         item['canvasId'] = this.canvasId;
@@ -181,18 +178,18 @@ export class ButtonComponent {
         item['resourceId'] = this.resourceId;
         this.commonService.callCta(item);
       } else {
-        if(this.matMenuElement){
-          this.matMenuElement.closeMenu()
+        if (this.matMenuElement) {
+          this.matMenuElement.closeMenu();
         }
-        
+
         if (!isNotPresent(item?.cta)) {
           this.commonService.callCta(item);
         }
         if (!this.insideForm) this.submitEmitter.emit();
       }
 
-      if (item.affectee) {
-        for (let aff of item.affectee) {
+      if (item?.affectee) {
+        for (let aff of item?.affectee) {
           if (
             !!aff &&
             !!aff.action &&

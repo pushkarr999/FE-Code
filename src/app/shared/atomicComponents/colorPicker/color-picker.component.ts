@@ -135,7 +135,7 @@ export class ColorPickerComponent implements ControlValueAccessor {
   }
 
   closeMenu() {
-    console.log('closeMenucalled',this.element.fValue);
+    console.log('closeMenucalled');
     this.onChange(this.element.fValue);
     this.menuTrigger.closeMenu();
     this.calculateDisplayLabel();

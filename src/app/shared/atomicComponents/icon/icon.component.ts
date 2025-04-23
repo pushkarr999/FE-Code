@@ -1,4 +1,10 @@
-import { Component, HostListener, Input, SimpleChanges, ViewChild } from '@angular/core';
+import {
+  Component,
+  HostListener,
+  Input,
+  SimpleChanges,
+  ViewChild,
+} from '@angular/core';
 import { MatMenu, MatMenuTrigger } from '@angular/material/menu';
 import { Router } from '@angular/router';
 import { CompactType, DisplayGrid, GridType } from 'angular-gridster2';
@@ -76,9 +82,8 @@ export class IconComponent {
   }
 
   closeMenuTrigger() {
-    console.log("closing trigger now");
+    console.log('closing trigger now');
     if (this.trigger) {
-      
       // this.trigger.closeMenu();
     }
   }
