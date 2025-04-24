@@ -1524,7 +1524,7 @@ export class DetailViewComponent implements OnInit, OnDestroy {
           this.isMagicModeEnabled = element['isMagicEnabled'];
         }
       });
-      console.log("Init of detail view")
+      console.log("Init of detail view",this.gridsterPolicy)
     }
 
   ngOnDestroy() {

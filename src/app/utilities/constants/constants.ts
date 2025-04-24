@@ -114,6 +114,7 @@ export const VAL_REPRESENTATION: EnumInterface = {
   59: 'READABLE_DATE_TIME_DROPDOWN',
   60: 'OBJECT_TO_TEXT',
   61: 'REORDERABLE_DROPDOWN',
+  62:'PREVIEW_WINDOW'
 };
 export const VALREP_FOR_TYPE: any = {
   0: 19,

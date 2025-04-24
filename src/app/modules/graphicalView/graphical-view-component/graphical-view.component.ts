@@ -260,7 +260,7 @@ export class GraphicalViewComponent implements OnInit, OnDestroy {
     this.graphicDataListener?.unsubscribe();
     this.gridInitSubscription?.unsubscribe();
     this.commonService.resetWidgetData();
-    this.commonService.setWidgetInformation([]);
+    // this.commonService.setWidgetInformation([]);
     this.commonService.resetWidgetOptions();
     clearTimeout(this.timeOutId);
   }

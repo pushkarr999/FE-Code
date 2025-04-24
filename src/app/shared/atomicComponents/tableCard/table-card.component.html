@@ -1,24 +1,11 @@
 <div class="tableContainer">
   <div class="overlayDiv" *ngIf="isElementSelectedInMagicMode">
-    <button
-      [ngStyle]="element.theme"
-      class="buttonStyle"
-      mat-flat-button
-      [disabled]="
+    <button [ngStyle]="element.theme" class="buttonStyle" mat-flat-button [disabled]="
         element.disabled || (element.edit && !element.edit.isEditable)
-      "
-      color="primary"
-      (click)="openEditMode($event)"
-    >
-      <mat-icon
-        class="iconStyle"
-        [ngStyle]="{
+      " color="primary" (click)="openEditMode($event)">
+      <mat-icon class="iconStyle" [ngStyle]="{
           fill: element.theme?.fill ? element.theme?.fill : '#E3E6E8',
-        }"
-        mat-icon-button
-        [svgIcon]="element.fIcon"
-        *ngIf="element.fIcon"
-      ></mat-icon>
+        }" mat-icon-button [svgIcon]="element.fIcon" *ngIf="element.fIcon"></mat-icon>
       <p *ngIf="element.name !== undefined" class="labelButton">Edit</p>
     </button>
   </div>
@@ -33,75 +20,51 @@
       <!-- <p class="tableTitleNew">{{ element.name }}</p> -->
       <!-- <ng-container  *ngFor="let item of (gridstackPolicy['header'] | keyvalue)" class="newASD"> -->
       <!-- </ng-container> -->
-      <div
-        *ngIf="
+      <div *ngIf="
           gridstackPolicy &&
           gridstackPolicy['header'] &&
           element &&
           element.headerContents
-        "
-        class="external"
-      >
+        " class="external">
         <div class="textTitleClass">
-          <div
-            *ngIf="
+          <div *ngIf="
               element &&
               element.headerContents &&
               element.headerContents.includes(0)
-            "
-          >
-            <app-label-text
-              [showToolTip]="true"
-              [item]="textTitleElement['1240']"
-            ></app-label-text>
+            ">
+            <app-label-text [showToolTip]="true" [item]="textTitleElement['1240']"></app-label-text>
           </div>
         </div>
         <div class="headerElementsClass">
-          <div
-            style="padding-right: 8px"
-            *ngIf="
+          <div style="padding-right: 8px" *ngIf="
               element &&
               element.headerContents &&
               element.headerContents.includes(1)
-            "
-          >
+            ">
             <app-icon [element]="fetchDataButton"></app-icon>
           </div>
-          <div
-            style="padding-right: 4px"
-            *ngIf="
+          <div style="padding-right: 4px" *ngIf="
               element &&
               element.headerContents &&
               element.headerContents.includes(2)
-            "
-          >
+            ">
             <app-paginator [element]="paginatorElement['1240']"></app-paginator>
           </div>
-          <div
-            style="padding-right: 4px"
-            *ngIf="
+          <div style="padding-right: 4px" *ngIf="
               element &&
               element.headerContents &&
               element.headerContents.includes(7)
-            "
-          >
-            <app-toggle
-              [element]="toggleButtonElement"
-              [hideLabel]="true"
-            ></app-toggle>
+            ">
+            <app-toggle [element]="toggleButtonElement" [hideLabel]="true"></app-toggle>
           </div>
-          <div
-            style="padding-right: 8px"
-            *ngIf="
+          <div style="padding-right: 8px" *ngIf="
               element &&
               element.headerContents &&
               element.headerContents.includes(8)
-            "
-          >
+            ">
             <app-icon [element]="saveButtonElement"></app-icon>
           </div>
-          <div
-            *ngIf="
+          <div *ngIf="
               element &&
               element.headerContents &&
               (element.headerContents.includes(3) ||
@@ -110,49 +73,27 @@
                 element.headerContents.includes(6) ||
                 element.headerContents.includes(9) ||
                 element.headerContents.includes(10))
-            "
-          >
+            ">
             <app-icon [element]="kebabMenuElement"></app-icon>
           </div>
         </div>
       </div>
 
-      <app-ui-builder
-        *ngIf="
+      <app-ui-builder *ngIf="
           gridstackPolicy &&
           gridstackPolicy['header'] &&
           element &&
           element.headerContents == undefined
-        "
-        style="height: 48px; width: 100%"
-        [bgColor]="'white'"
-        [gridsterPolicy]="gridstackPolicy['header']"
-        [gridstackOptions]="gridstackHeaderOptions"
-        [viewMap]="viewMap"
-        [gridKey]="element._id || ''"
-        [viewMapId]="viewMapId + 'tableCardHeader'"
-        [totalColumns]="60"
-        [autoHeight]="true"
-        [isInsideTableCard]="true"
-        [sourceFieldView]="element.fieldviews_id"
-      ></app-ui-builder>
+        " style="height: 48px; width: 100%" [bgColor]="'white'" [gridsterPolicy]="gridstackPolicy['header']"
+        [gridstackOptions]="gridstackHeaderOptions" [viewMap]="viewMap" [gridKey]="element._id || ''"
+        [viewMapId]="viewMapId + 'tableCardHeader'" [totalColumns]="60" [autoHeight]="true" [isInsideTableCard]="true"
+        [sourceFieldView]="element.fieldviews_id"></app-ui-builder>
 
-      <app-ui-builder
-        *ngIf="gridstackPolicy && gridstackPolicy['body']"
-        style="height: calc(100% - 48px); width: 100%"
-        [bgColor]="'white'"
-        [gridsterPolicy]="gridstackPolicy['body']"
-        [gridstackOptions]="gridstackBodyOptions"
-        [viewMap]="viewMap"
-        [gridKey]="element._id || ''"
-        [viewMapId]="viewMapId + 'tableCardBody'"
-        [totalColumns]="12"
-        [tableData]="tableData"
-        [autoHeight]="false"
-        [sfgData]="sfgData"
-        [isInsideTableCard]="true"
-        [sourceFieldView]="element.fieldviews_id"
-      ></app-ui-builder>
+      <app-ui-builder *ngIf="gridstackPolicy && gridstackPolicy['body']" style="height: calc(100% - 48px); width: 100%"
+        [bgColor]="'white'" [gridsterPolicy]="gridstackPolicy['body']" [gridstackOptions]="gridstackBodyOptions"
+        [viewMap]="viewMap" [gridKey]="element._id || ''" [viewMapId]="viewMapId + 'tableCardBody'" [totalColumns]="12"
+        [tableData]="tableData" [autoHeight]="false" [sfgData]="sfgData" [isInsideTableCard]="true"
+        [sourceFieldView]="element.fieldviews_id"></app-ui-builder>
     </div>
     <div *ngIf="tableCardLoading" class="overlayLoader"></div>
   </div>

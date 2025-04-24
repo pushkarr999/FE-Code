@@ -322,7 +322,7 @@ export class WidgetRendererComponent implements AfterViewInit, OnDestroy {
     //   this.dynamicLayoutIndex=Math.floor(Math.random() * 3)
     //   console.log('Math.floor(Math.random() * 3) ',this.dynamicLayoutIndex);
     // }, 10000)
-
+    console.log("init of widget rendererer", this.policy, this.element, this.viewMapId, this.canvasId)
     this.cardElement = findObjectWithValRepresentation(
       this.element.body,
       '1240',
