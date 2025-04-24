@@ -418,4 +418,16 @@ export class BackendService {
   downloadFile(url: string) {
     return this.http.get(url, { responseType: 'blob' });
   }
+
+
+  fileHandler(data: any): Observable<any> {
+    const accessToken = this.commonService.getToken().accessToken as string;
+
+    let headers: HttpHeaders = new HttpHeaders();
+    headers = headers.append('Content-Type', 'application/json');
+    headers = headers.append('token', accessToken);
+    return this.http.post<{
+      message: string;
+    }>(backendUrl + 'fileHandler', data, { headers });
+  }
 }

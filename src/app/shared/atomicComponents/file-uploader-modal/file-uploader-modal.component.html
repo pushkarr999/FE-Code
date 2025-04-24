@@ -1,0 +1,192 @@
+<div class="popupContainer">
+
+<div class="popupHeader">
+    <div class="headerContainer">
+
+        <mat-icon [svgIcon]="'modalBack'" *ngIf="addItems && (files && files.length!=0)" class="headerClose"  style="width: 16px; height: 16px; border-radius: 4px; padding: 1px;" (click)="goBack()"></mat-icon>
+
+        <span class="popup-title">File Uploader</span>
+
+        <!-- <app-button (click)="close()" [element]="closePolicyUC"></app-button> -->
+        <mat-icon [svgIcon]="'cross2'" class="headerClose"  style="width: 16px; height: 16px; border-radius: 4px; padding: 1px; cursor: pointer;" (click)="close()"></mat-icon>
+
+    </div>
+
+</div>
+
+<div class="popupBody">
+
+    <div class="addContainer" *ngIf="addItems" style="display: flex; flex-direction: column; align-items: center;">
+
+        <div class="dragAndDrop" (click)="fileInput.click()" style="height: 167px; width: 240px; display: flex; border: 2px dashed #ADB5BD; border-radius: 4px; margin-top: 24px; display: flex; align-items: center; flex-direction: column; justify-content: space-between; background: #F8F9FA; margin-bottom: 1rem;"
+        ng2FileDrop
+        [ngClass]="{'file-drop-zone': hasBaseDropZoneOver}"
+        (fileOver)="fileOverBase($event)"
+        [uploader]="uploader" 
+        >
+        
+            
+            <div style="height: 96px;
+            width: 96px;
+            border-radius: 50px;
+            display: flex;
+            background-color: #E9ECEF;
+            align-items: center;
+            justify-content: center;
+            margin-top: 1rem;" >
+                <mat-icon [svgIcon]="'uploadIcon'" style="height: 64px; width: 64px;"> </mat-icon>
+            </div>
+    
+            <div style="margin-bottom: 1rem;"> 
+            <p style="margin: 0; font-size: 16px;
+            font-family: Poppins;
+            font-weight: 500;
+            font-size: 12px;
+            line-height: 130%;
+            letter-spacing: 0%;
+            text-align: center;
+            color: #6C757D;
+            ">Drag & Drop here </p>
+    
+            <p style="margin: 0; font-size: 8px; font-family: Poppins;
+            font-weight: 300;
+            font-size: 9px;
+            line-height: 130%;
+            letter-spacing: 0%;
+            text-align: center;
+            color: #6C757D;
+            ">Only JPEG,PNG,PDF,CSV allowed below 10Mb </p>
+            </div>
+    
+        </div>
+
+        <div class="fileItems" style="    
+        width: 288px;
+        max-height: 196px;
+        overflow: auto;
+        overflow-x: hidden;">
+            <div *ngFor="let item of uploader.queue" class="singleFileItem" 
+            style="height: 64px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;">
+                <div style="display: flex; height: 24px; gap: 6px; width: 288px; justify-content: space-between;">
+                    <p class="uploadedFile" *ngIf="!(item.isUploading)" >
+                        {{ item?.file?.name }} ({{ item?.file?.size / 1024 | number:'1.2-2' }} KB)</p>
+        
+                        <!-- <mat-icon [svgIcon]="'download2'" class="fileIcons"  style="width: 16px; height: 16px;"  (click)="{}"></mat-icon> -->
+                    </div>
+                    
+                    <!-- (item.isUploading || item.isSuccess || item.isError) && false -->
+                    <div style="display: flex; gap: 8px; align-items: center;">
+                        <div class="progress-bar-container">
+                            <div class="progress-bar" [style.width.%]="item.progress" [style.background]="item.isError?'#f36565':null"></div>
+                        </div>
+                        
+                        <span style="font-family: Poppins;
+                        font-weight: 400;
+                        font-size: 10px;
+                        line-height: 24px;
+                        letter-spacing: 0%;
+                        color: #6C757D;
+                        width: 22px;
+                        ">{{ item.isError? 0 : item.progress }}%</span>
+                        <mat-icon [svgIcon]="'cross2'" class="fileIcons"  style="width: 16px; height: 16px; display: flex;" (click)="item.remove()"></mat-icon>
+                    </div>
+            </div>
+        </div>
+    
+        <div
+        class="uploadLocal"
+        (click)="fileInput.click()">
+            <input type="file" #fileInput ng2FileSelect [uploader]="uploader" accept=".pdf,.docx,.jpg,.png,.svg,.csv,.xlsx,.hex," style="display: none" [attr.multiple]="allowMultiple ? true : null"  />
+            <mat-icon [svgIcon]="'computer'" style="margin-left: 1rem;" ></mat-icon>
+            <p style=" margin: 0;
+            font-family: Poppins;
+            font-weight: 400;
+            font-size: 12px;
+            line-height: 24px;
+            letter-spacing: 0%;
+            color: #6C757D;
+            "> 
+            Upload from Device
+            </p>
+        </div>
+    </div>
+
+    <div class="existingContainer" *ngIf="!addItems" style="overflow: auto; max-height: 458px; overflow-x: hidden;"> 
+        <div *ngIf="files && files.length==0" style="height: 266px;
+        display: flex;
+        align-items: center;
+        justify-content: center;">No Data</div>
+        <div *ngFor="let file of files let i = index" style="width: 276px;
+        display: flex;
+        height: 56px;
+        align-items: center;
+        border-bottom: 1px solid #DEE2E6"
+        >
+            <p class="uploadedFile" #el [customToolTip]="checkIfTruncated(el) ? file.name : ''">
+                {{ file?.name }} ({{ file?.size / 1024 | number:'1.2-2' }} KB)</p>
+                <div style="padding-left: 24px; gap:8px; display: flex;">
+                    <mat-icon [svgIcon]="'download3'" class="fileIcons"  style="width: 16px; height: 16px;"  (click)="download(file)"></mat-icon>
+                    <mat-icon [svgIcon]="'cross2'" class="fileIcons"  style="width: 16px; height: 16px;" (click)="removeAddedFile(file)"></mat-icon>
+                </div>
+        </div>
+
+    </div>
+
+
+</div>
+
+<div class="popupFooter">
+    <div class="footerContainer">
+        <div *ngIf="true" class="icon-text" style="display: flex; flex-direction: row; justify-content: space-between; width: 100%;">
+            <!-- <mat-icon class="saveIcon" svgIcon="magicSave"></mat-icon>
+            <span class="save">Save</span> -->
+
+            <div>
+                <app-magic-button
+                *ngIf="!addItems"
+                (submitEmitter)="add()"
+                [element]="{
+                    name: 'Add',
+                    edit: { isEditable: true },
+                    disabled: false,
+                    theme: {
+                    'border':'1px solid',
+                    'margin-left':'0px',
+                    color: '#326ee9',
+                    'background-color': 'transparent',
+                    '--magic-button-hover-color': '#F8F9FA',
+                    '--magic-button-click-color': '#E9ECEF',
+                    '--magic-button-disabled-color': '#E9ECEF',
+                    },
+                }"
+                ></app-magic-button>
+            </div>
+
+            <div> 
+                <app-magic-button
+                (submitEmitter)="action()"
+                [element]="{
+                    name: addItems?'Upload':'Save',
+                    fIcon: 'primarySave',
+                    edit: { isEditable: true },
+                    disabled: false,
+                    theme: {
+                    border:'1px solid',
+                    color: '#326ee9',
+                    'background-color': 'transparent',
+                    '--magic-button-hover-color': '#F8F9FA',
+                    '--magic-button-click-color': '#E9ECEF',
+                    '--magic-button-disabled-color': '#E9ECEF',
+                    },
+                }"
+                ></app-magic-button>
+            </div>
+
+        </div>
+        </div>
+</div>
+
+</div>
