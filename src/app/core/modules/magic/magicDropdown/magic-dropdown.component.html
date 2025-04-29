@@ -196,6 +196,16 @@
           </div>
         </mat-select>
 
+        <div class="deselect"
+        (click)="clearSelection($event)"
+        *ngIf="showClearSelection && elementFValue != null" >
+          <mat-icon
+            class="dropdownIcon"
+            style="height: 24px; width: 7px;"
+            [svgIcon]="'modalcross'"
+        ></mat-icon>
+        </div>
+
         <mat-icon
           class="dropdownIcon"
           [ngClass]="{

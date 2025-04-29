@@ -47,6 +47,7 @@ export class MagicDropdownComponent implements OnChanges {
   @Input() isInsideModal = false;
   @Input() isTimeDropdown: boolean = false;
 
+  showClearSelection:boolean = false
   collection!: string;
   isLoading: boolean = false;
   isEmpty: boolean = false;
@@ -57,6 +58,11 @@ export class MagicDropdownComponent implements OnChanges {
   isExpr = false;
 
   ngOnInit() {
+
+    if(this.element?.showClearSelection){
+      this.showClearSelection = this.element?.showClearSelection
+    }
+
     if (this.isTimeDropdown) {
       const date = Date.now();
       this.element.valueOptions?.forEach((value: any) => {
@@ -1035,5 +1041,15 @@ export class MagicDropdownComponent implements OnChanges {
         console.log('Get expression value failed ', error);
       },
     );
+  }
+
+  clearSelection(event:Event){
+    event.stopPropagation()
+    this.elementFValue = null;
+    this.element.fValue = null;
+    // this.dropdownValue = null;
+    // this.element.fValue = null;
+    // this.idFvalue = null;
+    // this.onChange(null);
   }
 }

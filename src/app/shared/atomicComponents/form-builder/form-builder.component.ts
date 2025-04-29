@@ -3362,12 +3362,17 @@ export class FormBuilderComponent implements OnInit, OnChanges {
       data = { ...oldValue, ...convertArrayToObject(newValue) };
     }
 
+    console.log('new Data: af',data)
+
     const dataKeys = Object.keys(data);
-    dataKeys.forEach((key) => {
-      if (isNotPresent(data[key])) {
-        delete data[key];
-      }
-    });
+    // dataKeys.forEach((key) => {
+    //   if (isNotPresent(data[key])) {
+    //     delete data[key];
+    //   }
+    // });
+
+    console.log('new Data: after',data)
+
     data['_id'] = this.commonService.getResourceID();
     if (this.inMagicModal) {
       const magicModalData = this.commonService.getMagicModalData();

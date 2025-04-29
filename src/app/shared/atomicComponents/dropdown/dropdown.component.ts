@@ -1399,4 +1399,12 @@ export class DropdownComponent
       console.log('loader true');
     }
   }
+
+  clearSelection(event:Event){
+    event.stopPropagation()
+    this.dropdownValue = null;
+    this.element.fValue = null;
+    this.idFvalue = null;
+    this.onChange(null);
+  }
 }

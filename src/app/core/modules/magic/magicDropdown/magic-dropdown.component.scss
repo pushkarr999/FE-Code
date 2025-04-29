@@ -43,6 +43,7 @@
   display: flex;
   justify-content: space-between;
   width: 100%;
+  align-items: center;
 }
 
 .dropDownInputField {
@@ -278,7 +279,9 @@
 .dropdownIcon {
   stroke: #d9d9d9;
   // stroke: #6c757d;
-  width: 0.5rem;
+  height: 24px; 
+  width: 10px;
+  // padding: 0 4px;
 }
 
 .dropdownIconExpr {
@@ -586,4 +589,35 @@
 
 .expression-title-color {
   color: #6c757d;
+}
+
+
+.matSelect{
+  // max-width: 140px;
+  width: 100%;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  overflow: hidden;
+
+  ::ng-deep .mat-mdc-select-value{
+    color: #e3e6e8 !important;
+  }
+
+}
+
+.deselect{
+  width: 12px;
+  height: 10px;
+  display: flex;
+  border-radius: 2px;
+  // background-color: red;
+  justify-content: center;
+  align-items: center;
+  margin-right: 3px;
+}
+.deselect:hover{
+background-color: #0000000A;
+}
+.deselect:active{
+  background-color: #00000014;
 }

@@ -172,4 +172,5 @@ export default interface FieldInterface {
   read?: {
     getSource?: number;
   };
+  showClearSelection?:boolean;
 }
