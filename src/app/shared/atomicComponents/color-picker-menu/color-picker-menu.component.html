@@ -1,9 +1,11 @@
 <div class="tabs" (click)="stopPropagation($event)">
-  <mat-tab-group
-    class="colorTabGroup"
-    disablePagination="true"
-    [(selectedIndex)]="activeTabIndex"
-  >
+    <mat-tab-group
+      *ngIf="element?.['1240']?.valRepresentation !== REV_VAL_REPRESENTATION['LIST_COLORPICKER'] &&
+          element?.['1240']?.valRepresentation !== REV_VAL_REPRESENTATION['THRESHOLD_COLORPICKER']"
+      class="colorTabGroup"
+      disablePagination="true"
+      [(selectedIndex)]="activeTabIndex"
+    >
     <!-- (selectedTabChange)="{}" -->
 
     <mat-tab label="Custom" class="customTab">
@@ -276,6 +278,127 @@
       </div>
     </mat-tab>
   </mat-tab-group>
+
+
+
+<div class="thresholdListContainer" 
+  style="
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;" 
+  *ngIf="element?.['1240']?.valRepresentation == REV_VAL_REPRESENTATION['LIST_COLORPICKER'] ||
+  element?.['1240']?.valRepresentation == REV_VAL_REPRESENTATION['THRESHOLD_COLORPICKER']">
+  
+  <ng-container >
+    <div class="gradient-container" style="margin-top: 1rem;">
+  
+      <div class="stopsHeader" style="width: 210px;">
+        <span> {{element?.['1240']?.valRepresentation == REV_VAL_REPRESENTATION['LIST_COLORPICKER'] ? 'Position' : 
+        element?.['1240']?.valRepresentation == REV_VAL_REPRESENTATION['THRESHOLD_COLORPICKER'] ? 'Threshold' : 'Stops'}} </span>
+        <button class="addButton" style="margin-right: 0px;" (click)="addThresholdListStop()">
+          +
+        </button>
+      </div>
+      <!-- Stops List -->
+      <div class="stops-list" style="height: 240px;">
+        <div
+          class="stop-item"
+          style="width: 210px; gap:6px"
+          *ngFor="let stop of gradientStops; let i = index"
+        >
+          <input
+            name="gradientOpacity"
+            style="
+              padding-left: 4px;
+              -moz-appearance: textfield !important;
+              background: #fff;
+              width: 45px !important;
+            "
+            type="number"
+            [(ngModel)]="stop.position"
+            min="0"
+            max="100"
+            (blur)="onBlur()"
+            (input)="validateNumberInput($event)"
+            (change)="updateGradient()"
+            class="no-spinner"
+            [disabled]="element?.['1240']?.valRepresentation == REV_VAL_REPRESENTATION['LIST_COLORPICKER']"
+            [ngStyle]="{border: element?.['1240']?.valRepresentation == REV_VAL_REPRESENTATION['LIST_COLORPICKER'] ? '1px solid #DEE2E6': null}"
+            />
+            <!-- (input)="stopChanged(stop.position, i, $event)" -->
+            
+          <div class="color-Opacity" (click)="selectedStopIndex = i">
+            <div
+              class="colorPickerBox"
+              [matMenuTriggerFor]="childColorMenu"
+              #childMenuTrigger="matMenuTrigger"
+              (click)="onChildMenuOpened(i)"
+              [style]="{
+                background: convertHexOpacity(stop.color, stop.opacity),
+              }"
+            ></div>
+  
+            <input
+              class="inputColor"
+              type="text"
+              style="
+                background: none;
+                width: 60px;
+                font-size: 12px;
+                border: none;
+              "
+              (input)="updateGradient()"
+              [(ngModel)]="stop.color"
+            />
+  
+            <div>
+              <input
+                class="inputOpacity"
+                type="number"
+                [(ngModel)]="stop.opacity"
+                min="0"
+                max="100"
+                (input)="updateGradient(); opacityChanged($event)"
+                class="no-spinner"
+                style="
+                  border: none;
+                  background: none;
+                  width: 34px;
+                  padding-inline-start: 4px;
+                  border-left: 1px solid #adb5bd;
+                  border-bottom-left-radius: 0px;
+                  border-top-left-radius: 0px;
+                  -moz-appearance: textfield !important;
+                "
+              />
+              <span
+                class="percentage"
+                style="margin-left: -16px; margin-right: 4px"
+                >%</span
+              >
+            </div>
+          </div>
+  
+          <button (click)="removeStop(i)" class="removeButton" style="width: 1rem;height: 1rem;">-</button>
+        </div>
+      </div>
+    </div>
+  </ng-container>
+  
+  <div class="footer" style="justify-content: end !important;" >
+    <app-button
+      (click)="selectThresholdList()"
+      [element]="selectButtonPolicy"
+    ></app-button>
+  </div>
+  
+
+</div>
+
+
+
+
 </div>
 
 <mat-menu

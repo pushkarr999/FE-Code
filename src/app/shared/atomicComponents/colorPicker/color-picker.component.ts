@@ -58,12 +58,27 @@ export class ColorPickerComponent implements ControlValueAccessor {
   }
 
   calculateDisplayLabel() {
-    const found = this.element.valueOptions.find(
-      (item: any) =>
-        item?.key?.toLowerCase() == this.element?.fValue?.toLowerCase(),
-    );
-    console.log(found, 'ada', this.element.fValue, this.element.valueOptions);
-    this.displayLabel = found ? found.label : this.element.fValue;
+
+    if(this.element?.['1240']?.valRepresentation == REV_VAL_REPRESENTATION['LIST_COLORPICKER'] || 
+      this.element?.['1240']?.valRepresentation == REV_VAL_REPRESENTATION['THRESHOLD_COLORPICKER']){
+        if (this.element?.fValue && typeof this.element.fValue === 'object' && !Array.isArray(this.element.fValue)) {
+          this.displayLabel = Object.entries(this.element.fValue)
+            .map(([key, value]) => `${key}: ${value}`)
+            .join(', ');
+        }
+        //  else {
+        //   this.displayLabel = String(this.element?.fValue ?? '');
+        // }
+        }
+      else{
+        const found = this.element.valueOptions.find(
+          (item: any) =>
+            item?.key?.toLowerCase() == this.element?.fValue?.toLowerCase(),
+        );
+        console.log(found, 'ada', this.element.fValue, this.element.valueOptions);
+        this.displayLabel = found ? found.label : this.element.fValue;
+      }
+    
   }
 
   ngAfterViewInit() {
@@ -120,6 +135,8 @@ export class ColorPickerComponent implements ControlValueAccessor {
     this.menuOpened = !this.menuOpened;
 
     if (
+      (this.element?.['1240'].valRepresentation != REV_VAL_REPRESENTATION['LIST_COLORPICKER'] && 
+        this.element?.['1240'].valRepresentation != REV_VAL_REPRESENTATION['THRESHOLD_COLORPICKER']) &&
       this.element.fValue != null &&
       this.element.fValue.startsWith('linear-gradient')
     ) {

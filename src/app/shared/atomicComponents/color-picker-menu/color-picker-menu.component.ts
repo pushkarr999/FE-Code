@@ -70,8 +70,8 @@ export class ColorPickerMenuComponent {
   activeTabIndex: number = 0;
 
   gradientStops = [
-    { position: 0, color: '#ff0000', opacity: 100 },
-    { position: 80, color: '#0000ff', opacity: 100 },
+    { position: 0, color: '#c6c6c6', opacity: 100 },
+    // { position: 80, color: '#0000ff', opacity: 100 },
     // { position: 60, color: '#0000ff', opacity: 100 }
   ];
 
@@ -146,6 +146,43 @@ export class ColorPickerMenuComponent {
   ngOnInit() {
     console.log('Initializationssss', this.element, this.child?.element);
 
+    //converting fvalue to gradient stops to show proper stops for list and threshold colorpicker
+    if(this.element?.['1240']?.valRepresentation == REV_VAL_REPRESENTATION['LIST_COLORPICKER'] ||
+      this.element?.['1240']?.valRepresentation == REV_VAL_REPRESENTATION['THRESHOLD_COLORPICKER']){
+        if(this.element?.fValue){
+          if(typeof this.element.fValue == 'object'){
+
+            const items = Object.entries(this.element.fValue).map(([threshold, color]) => {
+              const [hexColor, opacity] = this.convertEightDigitHextoSix(color as string);
+            
+              return {
+                color: hexColor,
+                opacity,
+                position: +threshold,
+              };
+            });
+            
+            this.gradientStops = items
+
+            console.log('threshold data oninit',items)
+          }
+          if(Array.isArray(this.element.fValue)){
+            const items = this.element.fValue.map((color:any,i:any)=>{  
+              const [hex, opacity] = this.convertEightDigitHextoSix(color);
+
+              return {
+                color:hex,
+                opacity,
+                position: i 
+              };
+            })
+
+            this.gradientStops = items
+            console.log('list data oninit',items)
+          }
+        }
+      }
+
     if (this.element.valueOptions.length > 0) {
       this.childElement.valueOptions = this.element.valueOptions;
     }
@@ -161,6 +198,7 @@ export class ColorPickerMenuComponent {
             this.currentStopIndex !== null &&
             this.currentStopIndex !== undefined
           ) {
+            // console.log('checkinsag',structuredClone(this.gradientStops),this.currentStopIndex,structuredClone(this.gradientStops[this.currentStopIndex]))
             this.gradientStops[this.currentStopIndex].color = obj.color;
             this.gradientStops[this.currentStopIndex].opacity = obj.opacity;
             this.updateGradient();
@@ -171,7 +209,7 @@ export class ColorPickerMenuComponent {
   }
 
   ngOnChanges(changes: SimpleChanges) {
-    if (changes['isMenuOpened']) {
+    if (changes['isMenuOpened'] && (this.element?.['1240']?.valRepresentation != REV_VAL_REPRESENTATION['LIST_COLORPICKER'] && this.element?.['1240']?.valRepresentation != REV_VAL_REPRESENTATION['THRESHOLD_COLORPICKER'])) {
       //setting values according to favlue
       if (
         this.element?.fValue !== null &&
@@ -283,6 +321,7 @@ export class ColorPickerMenuComponent {
   initializeIro() {
     if (this.colorPicker) {
       const container = this.colorPickerContainer?.nativeElement;
+      if(container)
       container.innerHTML = ''; // Clear the content of the color picker container
       this.colorPicker = null; // Optionally clear the reference
     }
@@ -290,7 +329,7 @@ export class ColorPickerMenuComponent {
     console.log('initializeIroAA', this.element.fValue, this.colorPicker);
 
     this.colorPicker = iro.ColorPicker(
-      this.colorPickerContainer.nativeElement,
+      this.colorPickerContainer?.nativeElement,
       {
         width: 200,
         handleSvg: '#handle',
@@ -453,6 +492,11 @@ export class ColorPickerMenuComponent {
       this.gradientStops.splice(index, 1);
       this.selectedStopIndex = this.gradientStops.length - 1;
       this.updateGradient();
+
+      if(this.element?.['1240']?.valRepresentation == REV_VAL_REPRESENTATION['LIST_COLORPICKER']){
+        this.gradientStops.forEach((stop,i)=>{ stop.position = i })
+      }
+
     }
   }
 
@@ -925,4 +969,99 @@ export class ColorPickerMenuComponent {
     console.log('closeChildMenu', childMenuTrigger);
     childMenuTrigger.closeMenu();
   }
+
+
+
+
+
+
+
+
+
+
+  selectThresholdList(){
+    // if(this.element['1240'].valRepresentation == REV_VAL_REPRESENTATION['LIST_COLORPICKER']){
+    //   let data:any = {};
+    //   this.gradientStops.forEach(stop=>{ data.push(this.convertHexOpacity(stop.color,stop.opacity)) })
+    //   console.log('finalData list',data,this.gradientStops)
+    //   this.element.fValue = data
+    // }
+    // else if(this.element['1240'].valRepresentation == REV_VAL_REPRESENTATION['THRESHOLD_COLORPICKER']){
+      let data:any = {};
+      this.gradientStops.forEach(stop=>{ data[stop.position] = this.convertHexOpacity(stop.color,stop.opacity) })
+      console.log('finalData threshold',data,this.gradientStops)
+      this.element.fValue = data
+    // }
+
+    if (!!this.childMenuTrigger) this.childMenuTrigger.closeMenu();
+
+    console.log(
+      'selectColorButton',
+      this.childMenuTrigger,
+      this.child?.childMenuTrigger,
+    );
+
+    this.closeMenuOut.emit();
+    // this.element.fValue = this.gradientColor.replace('to right', 'to bottom'); // replalcing direction to bottom
+  }
+
+
+
+  addThresholdListStop() {
+    if (this.gradientStops.length < 8) {
+
+      // if(this.element?.['1240']?.valRepresentation == REV_VAL_REPRESENTATION['LIST_COLORPICKER'] ||
+      //   this.element?.['1240']?.valRepresentation == REV_VAL_REPRESENTATION['THRESHOLD_COLORPICKER']){
+
+      if(this.element?.['1240']?.valRepresentation == REV_VAL_REPRESENTATION['THRESHOLD_COLORPICKER']){
+        if (this.gradientStops.length == 1) {
+          this.gradientStops.push({
+            position: 1,
+            color: '#c6c6c6',
+            opacity: 100,
+          });
+        }
+        else{
+          this.gradientStops.push({
+            position: this.gradientStops[this.gradientStops.length-1].position +1,
+            color: '#c6c6c6',
+            opacity: 100,
+          });
+        }
+      }
+      else if(this.element?.['1240']?.valRepresentation == REV_VAL_REPRESENTATION['LIST_COLORPICKER']){
+        this.gradientStops.push({
+          position:this.gradientStops.length,
+          color:'#c6c6c6',
+          opacity: 100
+        })
+      }
+
+      console.log('selasd', this.selectedStopIndex);
+      this.gradientStops = this.sortGradientByPosition(this.gradientStops);
+      this.updateGradient();
+    } else {
+      this.snackBar.openFromComponent(ToasterComponent, {
+        duration: 5000,
+        horizontalPosition: 'start',
+        verticalPosition: 'bottom',
+        data: {
+          isError: true,
+          title: `Stop Limit Exceeded`,
+          message: `Cannot Add more than 8 Stops`,
+        },
+      });
+    }
+  }
+
+  onBlur(){
+    console.log('onBlur',this.gradientStops)
+    this.gradientStops = this.sortGradientByPosition(this.gradientStops);
+  }
+
+  validateNumberInput(event: any) {
+    // Remove any non-numeric characters
+    event.target.value = event.target.value.replace(/[^0-9.]/g, '');
+  }
+  
 }
