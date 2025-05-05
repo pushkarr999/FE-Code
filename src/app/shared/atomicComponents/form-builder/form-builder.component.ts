@@ -1553,6 +1553,7 @@ export class FormBuilderComponent implements OnInit, OnChanges {
               }
             }
           }
+          // this.addControls()
         });
 
         this.isUpdating = true;

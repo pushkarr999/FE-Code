@@ -4370,6 +4370,7 @@ export function applyAffectedv2(
   commonService?: CommonService,
   resize = false,
   checkPolicy?: boolean,
+  rowValue?: any,
 ) {
   const aff = data.field;
   const commonservice = new CommonService();
@@ -4385,7 +4386,7 @@ export function applyAffectedv2(
     //   action: string;
     // }>;
     if (aff) {
-      let fieldDef;
+      let fieldDef: any;
       if (aff.ref_id.indexOf('header') != -1) {
         if (
           genericPolicy != undefined &&
@@ -4409,6 +4410,7 @@ export function applyAffectedv2(
         //   fieldDef = findFieldByKeyInPolicy(aff, navbarPolicy['header']);
         // }
       }
+
       if (!fieldDef && aff.ref_id.indexOf('body') != -1) {
         if (
           fieldDef == undefined &&
@@ -4467,11 +4469,13 @@ export function applyAffectedv2(
           fieldDef = findFieldByKeyInPolicy(aff, policy['footer']);
         }
       }
+
       // console.log("Per pol fieldDef is here ", structuredClone(fieldDef))
       if (!!fieldDef && !!fieldDef['1240'] && fieldDef['1240'].affected) {
         for (let aff of fieldDef['1240'].affected) {
           let reCalculate = false;
           const dependentFields = aff.dependentFields;
+
           if (dependentFields.length != 0) {
             let [dependentFieldData, dependentField] =
               getDependentFieldDataByFieldView(
@@ -4487,6 +4491,8 @@ export function applyAffectedv2(
               developerMode = false;
               commonService?.setDeveloperModeSubscription(developerMode);
             }
+            if (isPresent(rowValue))
+              console.log('affecteee 2 ', data, rowValue);
 
             console.log('$settings.developerModeSubscriptions', developerMode);
             // const developerAccess = commonService?.getDeveloperAccess()
@@ -4499,6 +4505,10 @@ export function applyAffectedv2(
               dependentFieldData,
               developerMode,
             );
+
+            if (isPresent(rowValue)) {
+              dependentFieldData = rowValue;
+            }
             if (dependentFieldData) {
               dependentFieldData = {
                 ...dependentFieldData,
@@ -4510,11 +4520,21 @@ export function applyAffectedv2(
                 userCredentials: userCredentials,
               };
             }
+
             let exprReturn = evaluateFunction(
               aff.expr,
               dependentFieldData,
               dependentField,
             );
+            if (isPresent(rowValue))
+              console.log(
+                'affecteee    ',
+                rowValue,
+                fieldDef.name,
+                dependentFieldData,
+                dependentFieldData,
+                exprReturn,
+              );
             for (let expr in exprReturn) {
               if (!fieldDef.access_view) {
                 if (expr === 'edit.isEditable') delete exprReturn[expr];
@@ -4530,34 +4550,49 @@ export function applyAffectedv2(
               structuredClone(fieldDef),
               structuredClone(exprReturn),
             );
+            if (isPresent(rowValue))
+              console.log(
+                'affecteee 2 expr  ',
+                rowValue,
+                dependentFieldData,
+                exprReturn,
+              );
 
             if (
+              isPresent(rowValue) &&
               Object.keys(exprReturn || {}).length != 0 &&
               !checkReturnKeyAreValid(exprReturn)
             ) {
-              //store copy of changed properties
-              let originalDataCopy: any = {};
-              const fieldDefs = JSON.parse(JSON.stringify(fieldDef));
-
-              Object.keys(exprReturn).forEach((prop: any) => {
-                const value = prop
-                  .split('.')
-                  .reduce((o: any, key: any) => o?.[key], fieldDefs);
-                let key = `original${prop[0].toUpperCase() + prop.slice(1)}`;
-                if (value !== undefined && fieldDefs[key] == undefined)
-                  originalDataCopy[key] = value;
-                // (fields[fieldIndex] as any)[prop];
-                console.log(
-                  'original data copy',
-                  originalDataCopy,
-                  prop,
-                  fieldDefs,
-                  value,
-                );
-              });
-
-              Object.assign(fieldDef, originalDataCopy);
-
+              const unflattenExprR = unflattenExprReturn(exprReturn);
+              if (isPresent(rowValue['$affected'])) {
+                let rowIndex = rowValue['$affected'].findIndex((aff: any) => {
+                  if (aff.key == fieldDef.key) {
+                    return true;
+                  }
+                  return false;
+                });
+                if (rowIndex != -1) {
+                  rowValue['$affected'][rowIndex] = {
+                    ...unflattenExprR,
+                    key: fieldDef.key,
+                  };
+                } else {
+                  rowValue['$affected'].push({
+                    ...unflattenExprR,
+                    key: fieldDef.key,
+                  });
+                }
+              } else {
+                rowValue = {
+                  ...rowValue,
+                  $affected: [{ ...unflattenExprR, key: fieldDef.key }],
+                };
+              }
+              console.log('affected ', rowValue);
+            } else if (
+              Object.keys(exprReturn || {}).length != 0 &&
+              !checkReturnKeyAreValid(exprReturn)
+            ) {
               const unflattenExprR = unflattenExprReturn(exprReturn);
 
               const updatedField = updateJSON(fieldDef, unflattenExprR);
@@ -4601,6 +4636,9 @@ export function applyAffectedv2(
     }
     // for (let aff of affectee) {
     // }
+  }
+  if (isPresent(rowValue)) {
+    return rowValue;
   }
 }
 

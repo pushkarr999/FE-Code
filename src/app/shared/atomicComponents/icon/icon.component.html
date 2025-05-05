@@ -3,7 +3,8 @@
     element !== undefined &&
     element['1240'] != undefined &&
     (element['1240'].fValue !== undefined ||
-      element['1240'].fIcon !== undefined)
+      element['1240'].fIcon !== undefined) &&
+    element['1240']?.isVisible
   "
 >
   <div
@@ -77,6 +78,7 @@
       "
     ></mat-icon>
   </div>
+
   <mat-icon
     *ngIf="!element['1240'].childs"
     [svgIcon]="element['1240'].fIcon || element['1240'].fValue"

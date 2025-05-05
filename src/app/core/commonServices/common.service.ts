@@ -203,6 +203,8 @@ export class CommonService {
   } | null = null;
   private userVerified = false;
   private applyAffected = new Subject<{ field: FieldInterface }>();
+  private tableCardValueChanges = new Subject<any>();
+  private tableCardAffectedChanges = new BehaviorSubject<any>({});
   private reCalulateContainer = new Subject();
   private reCalculateNavbar = new Subject();
   private magicNavbarDataSubscription = new Subject<any>();
@@ -1537,6 +1539,20 @@ export class CommonService {
 
   getApplyAffectee() {
     return this.applyAffected.asObservable();
+  }
+  setTableCardValueChanges(row: any) {
+    this.tableCardValueChanges.next(row);
+  }
+
+  getTableCardValueChanges() {
+    return this.tableCardValueChanges.asObservable();
+  }
+  setTableCardAffectedChanges(row: any) {
+    this.tableCardAffectedChanges.next(row);
+  }
+
+  getTableCardAffectedChanges() {
+    return this.tableCardAffectedChanges.asObservable();
   }
 
   setReCalculateContainer(trigger: boolean) {

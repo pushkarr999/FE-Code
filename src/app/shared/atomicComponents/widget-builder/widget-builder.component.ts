@@ -149,6 +149,7 @@ export class WidgetBuilderComponent
         const functionName: string = element.cta['click'].detail?.url;
         switch (functionName) {
           case 'changeTimeRange':
+            // this.fetchData(element);
             break;
         }
       }
@@ -163,6 +164,65 @@ export class WidgetBuilderComponent
     setTimeout(() => {
       this.loadData();
     }, 500);
+
+    //!THIS TIMEOUT SHOULD BE NOT THERE, FIND A WAY TO ELIMINATE THIS
+    // const widgetCardIdFromGV$ = this.commonService
+    // .getWidgetCardId()
+    // .subscribe((widgetCardIdFromGV) => {
+    //   console.log('widgetCard id in widget builder', widgetCardIdFromGV);
+    //   if (
+    //     this.widgetCardId &&
+    //     widgetCardIdFromGV &&
+    //     this.widgetCardId == widgetCardIdFromGV
+    //   ) {
+    //     console.log('Ids matched in afterviewinit');
+    //     setTimeout(() => {
+    //       // this.loadData();
+    //     }, 500);
+    //   }
+    // });
+    // setTimeout(() => {
+    //   if (this.widgetTypeId !== '00000003' && this.widgetTypeId !== '') {
+    //     try {
+    //       this.widget = echarts.init(this.widgetHTMLElement);
+    //       this.option = this.widgetData.options;
+    //       console.log(
+    //         '$widget options ',
+    //         this.widgetCardId,
+    //         this.option,
+    //         !Array.isArray(this.option.series),
+    //       );
+
+    //       this.option = this.unstringifyFormatter(this.option);
+
+    //       // series object and series.data .lenght ==0 then throw error
+    //       // else setOption
+    //       if (
+    //         typeof this.option.series == 'object' &&
+    //         (this.option?.series as any).data?.length == 0
+    //       ) {
+    //         throw new Error('Widget options undefined');
+    //       } else {
+    //         console.log('Widget options set ', this.option);
+    //         this.widget.setOption(this.option);
+    //       }
+    //       // if (
+    //       //   this.option &&
+    //       //   this.option?.series
+    //       // ){
+    //       //   this.widget.setOption(this.option);
+    //       // }else if((this.option?.series as any).data.length>0 ){
+    //       //   this.widget.setOption(this.option);
+    //       // }
+    //       // else {
+    //       //   throw new Error('Widget options undefined');
+    //       // }
+    //     } catch (error) {
+    //       console.log('EROR:', error);
+    //       this.isError = true;
+    //     }
+    //   }
+    // }, 1000);
   }
 
   unstringifyFormatter(obj: any): any {

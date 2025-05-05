@@ -1,5 +1,9 @@
 <!-- element.visibility != VISIBILITY_ENUM["VALUE"] -->
-<div class="dropdownContainer" [customStyle]="element" *ngIf="!isIcon">
+<div
+  class="dropdownContainer"
+  [customStyle]="element"
+  *ngIf="!isIcon && element['1240'].isVisible"
+>
   <div
     class="labelAndIcon"
     [ngStyle]="{ cursor: magicModeEnabled ? 'pointer' : '' }"

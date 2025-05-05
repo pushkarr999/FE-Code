@@ -14,7 +14,9 @@ import { IGroupBy } from 'src/app/utilities/interfaces/common.interface';
 import FieldInterface from 'src/app/utilities/interfaces/field.interface';
 import {
   addUnits,
+  applyAffectedv2,
   applyAffectee,
+  findObjectByKey,
   getCSSRuleValue,
   isPresent,
   newGETFormat,
@@ -158,6 +160,96 @@ export class TableGroupByComponent {
       //also update selectedtree
       this.selectedTree = selected.selectedTree;
       this.getSelectedGroups(this.dataSource, selected.selectedTree);
+    }
+  }
+
+  applyAffecteeInTable(group: any) {
+    const gridsterPolicy: any = this.commonService.getGridsterPolicy();
+    console.log('$tablecard applyAffecteeInTable', gridsterPolicy['body']);
+    for (let table in gridsterPolicy['body']) {
+      console.log('$tablecard perPOl ', table);
+
+      for (let pol in gridsterPolicy['body'][table].childs) {
+        if (gridsterPolicy['body'][table].childs) {
+          const perPol = (gridsterPolicy['body'][table].childs as any)[pol];
+          console.log('$tablecard perPOl ', perPol);
+          if (
+            (!!perPol.affectee && perPol.affectee.length != 0) ||
+            (!!perPol['1240'] &&
+              !!perPol['1240'].affectee &&
+              perPol['1240'].affectee.length != 0)
+          ) {
+            const affectee: any = perPol.affectee;
+            console.log(
+              '$tablecard Per pol affectee is here $tablecard',
+              affectee,
+            );
+            for (let aff of affectee) {
+              if (
+                !!aff.action &&
+                aff.action.includes(AFFECTED_ACTION['onLoad'])
+              ) {
+                console.log(
+                  'Logging the state of componentPolicy listview',
+                  gridsterPolicy,
+                  aff,
+                );
+                const tableField =
+                  //  structuredClone(
+                  findObjectByKey(
+                    gridsterPolicy['body'],
+                    this.element.key + '',
+                  );
+                // );
+                group.childs?.data.find((rowValue: any) => {
+                  // commonService.setApplyAffectee(aff);
+                  if (gridsterPolicy != null && aff) {
+                    // setTimeout(() => {
+                    rowValue = applyAffectedv2(
+                      { field: aff },
+                      gridsterPolicy,
+                      this.commonService,
+                      false,
+                      true,
+                      rowValue,
+                    );
+                    tableField.fValue = group.childs.data.map((row: any) => {
+                      if (
+                        (row.idx !== undefined &&
+                          rowValue.idx !== undefined &&
+                          row.idx === rowValue.idx) ||
+                        (row.idx === undefined &&
+                          rowValue.idx === undefined &&
+                          row._id === rowValue._id)
+                      ) {
+                        console.log(
+                          '$changing row due to affected ',
+                          row,
+                          rowValue,
+                          row.idx == rowValue.idx,
+                          row._id == rowValue._id,
+                        );
+                        row = rowValue;
+                      }
+                      console.log(row, 'HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH');
+                      return row;
+                    });
+                    group.childs.data = tableField.fValue;
+                    console.log('$tablecard $rowID ', tableField._id, rowValue);
+
+                    this.commonService.setTableCardAffectedChanges(tableField);
+                    // }, 5000);
+                  }
+                });
+
+                // if (!!genericPolicy) {
+                //   applyAffectedv2({ field: aff }, genericPolicy);
+                // }
+              }
+            }
+          }
+        }
+      }
     }
   }
 
@@ -538,6 +630,7 @@ export class TableGroupByComponent {
 
           // if (this.activatePage == 1)
           // this.findGroupForLoding(this.dataSource, group, false);
+          this.applyAffecteeInTable(group);
 
           group.loading = false;
           console.log(
@@ -947,6 +1040,7 @@ export class TableGroupByComponent {
       const panel = document.getElementById($group.g_id);
       this.scrollToPanel(panel as HTMLElement);
       console.log('panel', panel, $group);
+
       if (panel) {
         panel.focus();
       }

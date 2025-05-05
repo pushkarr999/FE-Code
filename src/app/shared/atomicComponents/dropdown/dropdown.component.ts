@@ -8,6 +8,7 @@ import {
   OnChanges,
   SimpleChanges,
   ElementRef,
+  OnDestroy,
 } from '@angular/core';
 import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
 import { MatSelect, MatSelectChange } from '@angular/material/select';
@@ -25,7 +26,12 @@ import IValueOptions from 'src/app/utilities/interfaces/common.interface';
 import FieldInterface from 'src/app/utilities/interfaces/field.interface';
 import { SeeMoreModalComponent } from '../seeMoreModal/seeMoreModal.component';
 import { MatDialog } from '@angular/material/dialog';
-import { arraysAreDifferent, isNotPresent } from 'src/app/utilities/helpers';
+import {
+  arraysAreDifferent,
+  isNotPresent,
+  isPresent,
+  updateJSON,
+} from 'src/app/utilities/helpers';
 import { Subscription } from 'rxjs';
 
 @Component({
@@ -41,7 +47,7 @@ import { Subscription } from 'rxjs';
   ],
 })
 export class DropdownComponent
-  implements OnInit, OnChanges, ControlValueAccessor
+  implements OnInit, OnChanges, ControlValueAccessor, OnDestroy
 {
   apiInput: any;
   constructor(
@@ -51,6 +57,11 @@ export class DropdownComponent
     private dialog: MatDialog,
   ) {}
   @Input() element: FieldInterface = {};
+  @Input() insideTableCard: boolean = false;
+  @Input() rowId!: number;
+  @Input() tableId!: string;
+  @Input() affectedValue!: any;
+
   @Input() magicModeEnabled!: boolean;
   @Input() inMagicModal: boolean = false;
   @Input() isLoading: boolean = false;
@@ -67,6 +78,7 @@ export class DropdownComponent
   @ViewChild('labelContent') labelContent!: ElementRef;
   tooltipText: any = '';
   activatedRouteSubscription!: Subscription;
+  tableCardAffectedChangesSubscription!: Subscription;
   filteredOptions: any[] = [];
   searchQuery!: string;
   keyToMap: keyof IValueOptions = '_id';
@@ -342,8 +354,6 @@ export class DropdownComponent
             ? item.label
             : item.name;
         });
-
-      // console.log("THIS IS THE IDNAMEMAP",structuredClone(this.element.valueOptions),structuredClone(this.idNameMap));
     } else if (this.element.fType == 4 || this.element.fType == 16) {
       this.idNameMap = {};
       if (
@@ -360,16 +370,42 @@ export class DropdownComponent
         this.idNameMap[item.key] = item.label;
       });
     }
+    this.tableCardAffectedChangesSubscription = this.commonService
+      .getTableCardAffectedChanges()
+      .subscribe((table: FieldInterface) => {
+        if (table._id == this.tableId) {
+          table?.fValue?.forEach((row: any) => {
+            if (
+              (row.idx == this.rowId || row._id == this.rowId) &&
+              isPresent(row?.$affected)
+            ) {
+              console.log('$VALUS SET ', row, this.element);
+              row?.$affected?.forEach((aff: any) => {
+                if (aff.key == this.element.key) {
+                  this.element = structuredClone(this.element);
+                  this.element = updateJSON(this.element, aff);
+                  this.dropdownValue = this.element.fValue;
+                  this.idFvalue = this.element.fValue;
+                }
+              });
+            }
+          });
+        }
+      });
   }
 
   ngOnDestroy() {
     if (this.activatedRouteSubscription)
       this.activatedRouteSubscription.unsubscribe();
+    if (this.tableCardAffectedChangesSubscription) {
+      this.tableCardAffectedChangesSubscription.unsubscribe();
+    }
   }
 
   ngOnChanges(changes: SimpleChanges): void {
     if (changes['tableInput']) {
       if (this.tableInput != undefined) {
+        this.rowId = structuredClone(this.rowId);
         this.element = structuredClone(this.element);
         this.element.fValue = structuredClone(this.tableInput);
         this.idFvalue = structuredClone(this.tableInput);
@@ -886,6 +922,7 @@ export class DropdownComponent
     this.unselectedOptions = this.getUnselectedOptions();
 
     this.isDropdownValueArray = this.checkDropdownValueisArray();
+
     this.onChange(this.idFvalue);
   }
 
@@ -1264,6 +1301,23 @@ export class DropdownComponent
           hidden: false,
         };
       });
+    if (this.tableInput !== undefined) {
+      for (let aff of this.element?.affectee || []) {
+        if (
+          !!aff &&
+          !!aff.action &&
+          (aff.action as any).includes(AFFECTED_ACTION['onChange'])
+        ) {
+          console.log('$affectee in dropdown ', this.element, aff);
+
+          this.commonService.setTableCardValueChanges({
+            id: this.rowId,
+            aff: aff,
+          });
+          // this.commonService.setApplyAffectee(aff);
+        }
+      }
+    }
   }
 
   getUnselectedOptions(): any[] {

@@ -1896,17 +1896,18 @@ export const AFFECTED_ACTION = {
 };
 
 export const AFFECTED_FIELD_CHANGES = [
-  'fValue',
-  'valueOptions',
+  'fValue', //
+  'valueOptions', //
   'placeholder',
-  'edit.isEditable',
-  'relation.expr',
-  'relation.source',
-  '1240.theme',
+  'edit.isEditable', //
+  'relation.expr', //
+  'relation.source', //
+  '1240.theme', //
   '1240.valRepresentation',
   '1240.name',
-  '1240.isVisible',
+  '1240.isVisible', //
   '1240.visibility',
+  '1240.fIcon', //
   'help',
   'name',
   'value',
@@ -1961,10 +1962,12 @@ export const ALL_VALREPS_FOR_MAGIC_ACCORDION: any[] = [
       7: { visibleParentGrids: [2] },
     },
   },
+
   {
     key: 2,
     label: 'Button',
     valRepresentation: 2,
+
     canEdit: true,
     visibleTypes: [1, 2, 3],
     visibleFTypesPerParentGrids: {
@@ -2235,6 +2238,7 @@ export const ALL_VALREPS_FOR_MAGIC_ACCORDION: any[] = [
       9: { visibleParentGrids: [1, 4, 2] },
     },
   },
+
   {
     key: 27,
     label: 'Form',

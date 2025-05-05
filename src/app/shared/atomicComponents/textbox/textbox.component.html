@@ -1,4 +1,8 @@
-<div class="textboxContainer" [customStyle]="element">
+<div
+  class="textboxContainer"
+  [customStyle]="element"
+  *ngIf="element['1240']?.isVisible"
+>
   <div
     [ngStyle]="{ cursor: magicModeEnabled ? 'pointer' : '' }"
     [ngClass]="isChangePassModal ? 'labelAndIconCPM' : 'labelAndIcon'"
@@ -207,6 +211,5 @@
       [svgIcon]="'copy'"
       (click)="copyClicked(element)"
     ></mat-icon>
-    <!-- [ngClass]="{ disabled: magicModeEnabled && !inMagicModal }" -->
   </mat-form-field>
 </div>

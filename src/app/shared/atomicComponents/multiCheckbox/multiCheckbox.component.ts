@@ -1,4 +1,12 @@
-import { Component, Input, OnInit, ElementRef, ViewChild } from '@angular/core';
+import {
+  Component,
+  Input,
+  OnInit,
+  ElementRef,
+  ViewChild,
+  OnChanges,
+  SimpleChanges,
+} from '@angular/core';
 import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
 import {
   REV_TYPE_ENUM,
@@ -19,7 +27,9 @@ import FieldInterface from 'src/app/utilities/interfaces/field.interface';
     },
   ],
 })
-export class MultiCheckboxComponent implements ControlValueAccessor, OnInit {
+export class MultiCheckboxComponent
+  implements ControlValueAccessor, OnInit, OnChanges
+{
   @Input() element!: FieldInterface;
   @Input() rowValue!: any;
   @Input() magicModeEnabled!: boolean;
@@ -33,6 +43,12 @@ export class MultiCheckboxComponent implements ControlValueAccessor, OnInit {
   checkboxStatus: boolean[] = [];
 
   ngOnInit(): void {
+    this.formatValue();
+  }
+  ngOnChanges(changes: SimpleChanges): void {
+    this.formatValue();
+  }
+  formatValue() {
     if (this.element.fType == 16 && this.element.fValue == null) {
       this.element.fValue = [];
     } else if (

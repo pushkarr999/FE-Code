@@ -46,7 +46,7 @@ export class LabelButtonComponent implements ControlValueAccessor {
 
     this.buttonElement = {
       // disabled: !this.element.edit?.isEditable,
-      name: this.element.value[0],
+      name: this.element.value ? this.element.value[0] : 'Edit',
       key: 'edit',
       edit: { isEditable: this.element.edit?.isEditable },
       theme: {
@@ -63,6 +63,7 @@ export class LabelButtonComponent implements ControlValueAccessor {
         width: '70px !important',
         'justify-content': 'space-around !important',
       },
+      '1240': { isVisible: true },
       fIcon: this.element['1240'].fIcon + '',
       valRepresentation: 2,
     };
@@ -129,7 +130,27 @@ export class LabelButtonComponent implements ControlValueAccessor {
     this.openValOptions(this.valOptions, this.element.placeHolder + '');
     this.onChange(this.element.fValue);
   }
-  buttonElement = {
+  buttonElement: any = {
+    name: '',
+    key: 'edit',
+    edit: { isEditable: true },
+    theme: {
+      stroke: 'none !important',
+      color: '#326ee9',
+      fill: '#326ee9 ',
+      disabledFill: '#86A5E5',
+      '--disabled-color': '',
+      '--button-hover-color': '#F8F9FA',
+      '--button-click-color': '#E9ECEF',
+      '--button-disabled-color': '#DEE2E6',
+      'font-family': 'poppins',
+      'font-weight': '500',
+      width: '70px !important',
+      'justify-content': 'space-around !important',
+    },
+    '1240': { isVisible: true },
+    fIcon: '',
+    valRepresentation: 2,
     // label: 'edit',
     // key: 'edit',
     // theme: {
