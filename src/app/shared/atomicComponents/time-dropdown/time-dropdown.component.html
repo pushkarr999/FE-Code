@@ -73,11 +73,14 @@
     ></mat-icon>
   </div>
   <!-- class="outerFormField" -->
+
   <mat-form-field
     appearance="outline"
     #matMenuTrigger
     matInput
-    [matMenuTriggerFor]="menu"
+    [matMenuTriggerFor]="
+      element.edit?.isEditable && !magicModeEnabled && !isPreview ? menu : null
+    "
     (click)="(element.edit?.isEditable || magicModeEnabled) && opened()"
     [ngClass]="[
       parent == 'formBuilder' ? 'outerFormFieldFb' : 'outerFormField',
@@ -88,6 +91,9 @@
       parentPolicy['1240'].layout.cols >= 6
         ? 'position-widget'
         : '',
+      !element.edit?.isEditable || magicModeEnabled || isPreview
+        ? 'DISABLED'
+        : ''
     ]"
     *ngIf="
       element &&
@@ -95,7 +101,9 @@
         element[1240].visibility !== undefined &&
         element[1240].visibility !== VISIBILITY_ENUM['LABEL']) ||
         (element.visibility !== undefined &&
-          element.visibility !== VISIBILITY_ENUM['LABEL'])) && (element.edit?.isEditable && !magicModeEnabled)
+          element.visibility !== VISIBILITY_ENUM['LABEL'])) &&
+      element.edit?.isEditable &&
+      !magicModeEnabled
     "
     [ngStyle]="{
       cursor:
@@ -114,11 +122,22 @@
     >
       {{ fValueCalculated || element.placeHolder }}
     </div>
-    <div class="iconInputContainer">
+    <div
+      class="iconInputContainer"
+      [ngClass]="
+        !element.edit?.isEditable || magicModeEnabled || isPreview
+          ? 'DISABLED'
+          : ''
+      "
+    >
       <input
         #matMenuTrigger
         matInput
-        [matMenuTriggerFor]="menu"
+        [matMenuTriggerFor]="
+          element.edit?.isEditable && !magicModeEnabled && !isPreview
+            ? menu
+            : null
+        "
         (click)="(element.edit?.isEditable || magicModeEnabled) && opened()"
         readonly
         class="inputButton"
@@ -159,7 +178,7 @@
       parentPolicy['1240'].layout &&
       parentPolicy['1240'].layout.cols >= 6
         ? 'position-widget'
-        : '',
+        : ''
     ]"
     [ngStyle]="{
       cursor:
@@ -175,7 +194,8 @@
         element[1240].visibility !== undefined &&
         element[1240].visibility !== VISIBILITY_ENUM['LABEL']) ||
         (element.visibility !== undefined &&
-          element.visibility !== VISIBILITY_ENUM['LABEL'])) && (!element.edit?.isEditable)
+          element.visibility !== VISIBILITY_ENUM['LABEL'])) &&
+      !element.edit?.isEditable
     "
   >
     <div
@@ -190,7 +210,11 @@
       <input
         #matMenuTrigger
         matInput
-        [matMenuTriggerFor]="menu"
+        [matMenuTriggerFor]="
+          element.edit?.isEditable && !magicModeEnabled && !isPreview
+            ? menu
+            : null
+        "
         (click)="(element.edit?.isEditable || magicModeEnabled) && opened()"
         readonly
         class="inputButton"

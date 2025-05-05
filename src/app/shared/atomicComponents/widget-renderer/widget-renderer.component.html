@@ -58,6 +58,7 @@
           [element]="item"
           [parentPolicy]="policy"
           [isWidgetRenderer]="true"
+          [isPreview]="isPreview"
         ></app-icon>
         <app-font-awesome-icon
           *ngIf="
@@ -71,6 +72,7 @@
           [canvasId]="canvasId"
           [element]="item"
           [parentPolicy]="policy"
+          [isPreview]="isPreview"
           [isWidgetRenderer]="true"
         ></app-font-awesome-icon>
 
@@ -83,6 +85,7 @@
             VAL_REPRESENTATION[item['1240'].valRepresentation] == 'TOGGLE'
           "
           [magicModeEnabled]="magicModeEnabled"
+          [isPreview]="isPreview"
           [element]="item"
         ></app-toggle>
         <app-divider
@@ -93,6 +96,7 @@
             item['1240'].isVisible &&
             VAL_REPRESENTATION[item['1240'].valRepresentation] == 'DIVIDER'
           "
+          [isPreview]="isPreview"
           [element]="item"
         ></app-divider>
         <app-textarea
@@ -111,6 +115,7 @@
           [parent]="'widgetRenderer'"
           [resourceId]="widgetId"
           [isWidgetRenderer]="true"
+          [isPreview]="isPreview"
           [parentPolicy]="policy"
           *ngIf="
             item.key &&
@@ -126,6 +131,7 @@
           [resourceId]="widgetId"
           [magicModeEnabled]="magicModeEnabled"
           [isIcon]="true"
+          [isPreview]="isPreview"
           *ngIf="
             item.key &&
             item['1240'].valRepresentation &&

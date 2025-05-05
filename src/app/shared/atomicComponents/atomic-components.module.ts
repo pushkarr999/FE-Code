@@ -94,6 +94,7 @@ import { ReadableDateTimeComponent } from './readable-date-time/readable-date-ti
 import { ObjectToTextComponent } from './object-to-text/object-to-text.component';
 import { ReOrderableDropdownComponent } from './re-orderable-dropdown/re-orderable-dropdown.component';
 import { PreviewWindowComponent } from './preview-window/preview-window.component';
+import { DetailViewModalComponent } from './detail-view-modal/detail-view-modal.component';
 // import { ChooseOrgComponent } from 'src/app/core/modules/auth/choose-org/choose-org.component';
 // import { NewFieldModalComponent } from './new-field-modal/new-field-modal.component';
 // import { NgxDaterangepickerMd } from 'ngx-daterangepicker-material';
@@ -177,6 +178,7 @@ import { PreviewWindowComponent } from './preview-window/preview-window.componen
     ObjectToTextComponent,
     ReOrderableDropdownComponent,
     PreviewWindowComponent,
+    DetailViewModalComponent,
     // NewFieldModalComponent,
     // ChooseOrgComponent
     // NewFieldModalComponent,

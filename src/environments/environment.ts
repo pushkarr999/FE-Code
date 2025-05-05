@@ -8,5 +8,5 @@ export const environment = {
   // backendUrl: 'https://uatapp.eazyiot.in/api/',
   // backendUrl: 'https://uatadmin.eazyiot.in/api/',
   // backendUrl: 'https://admin.eazyiot.com/api/',
-  backendUrl: 'http://localhost:3009/api/',
+  backendUrl: 'http://localhost:3001/api/',
 };

@@ -92,6 +92,17 @@
     <button
       class="buttonStyle"
       mat-flat-button
+      (click)="addResourceModal(createNew)"
+      [customStyle]="createNew"
+      color="primary"
+    >
+      <p *ngIf="createNew.name !== undefined" class="labelButton">
+        {{ createNew.name }}
+      </p>
+    </button>
+    <button
+      class="buttonStyle"
+      mat-flat-button
       (click)="addBtnClicked(addBtn)"
       [customStyle]="addBtn"
       color="primary"

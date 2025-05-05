@@ -2,7 +2,11 @@ import { viewMapHelperInterface } from './../../../utilities/interfaces/viewMap.
 import { DataInterface } from './../../../utilities/interfaces/common.interface';
 import { DEFAULT_WIDGET_DIMENSIONS } from './../../../utilities/constants/constants';
 import { Component, Inject } from '@angular/core';
-import { MAT_DIALOG_DATA, MatDialogRef } from '@angular/material/dialog';
+import {
+  MAT_DIALOG_DATA,
+  MatDialog,
+  MatDialogRef,
+} from '@angular/material/dialog';
 import { Subscription } from 'rxjs';
 import { BackendService } from 'src/app/core/commonServices/backend.service';
 import { CommonService } from 'src/app/core/commonServices/common.service';
@@ -14,6 +18,7 @@ import {
 import FieldInterface from 'src/app/utilities/interfaces/field.interface';
 import { ToasterComponent } from '../toaster/toaster.component';
 import { MatSnackBar } from '@angular/material/snack-bar';
+import { AddRecourceModalComponent } from '../addResourceModal/add-resource-modal.component';
 
 @Component({
   selector: 'app-add-widget-modal',
@@ -27,8 +32,9 @@ export class AddWidgetModalComponent {
     private commonService: CommonService,
     private backendService: BackendService,
     private snackBar: MatSnackBar,
+    private dialog: MatDialog,
     public dialogRef: MatDialogRef<AddWidgetModalComponent>,
-    @Inject(MAT_DIALOG_DATA) public data: any,
+    @Inject(MAT_DIALOG_DATA) public data: any
   ) {}
 
   activepage: number = 1;
@@ -66,6 +72,38 @@ export class AddWidgetModalComponent {
         type: 1,
         detail: {
           url: 'addResource',
+          view: 'detail',
+          data: {
+            params: {
+              resourceId: 'addResource',
+              collection: 'devices',
+            },
+          },
+        },
+      },
+    },
+    edit: { isEditable: true },
+    key: 'fields.addResource',
+    _id: '00000000',
+    fieldviews_id: '00000000',
+  };
+  createNew = {
+    valRepresentation: 2,
+    theme: {
+      // border: '#326EE9 1px solid !important',
+      width: 'min-content !important',
+      height: '32px !important',
+      'border-radius': '4px !important',
+      color: '#326EE9',
+      'font-family': 'Poppins',
+      stroke: '#326EE9 !important',
+    },
+    name: 'Create New Widget',
+    cta: {
+      click: {
+        type: 1,
+        detail: {
+          url: 'addWidget',
           view: 'detail',
           data: {
             params: {
@@ -187,8 +225,9 @@ export class AddWidgetModalComponent {
       showHidden: false,
     };
     if (this.searchText && this.searchText.length > 0) {
-      listPayload.fields.listTable['search'] =
-        `name regex '${this.searchText}'`;
+      listPayload.fields.listTable[
+        'search'
+      ] = `name regex '${this.searchText}'`;
       listPayload.fields.paginator.search = listPayload.fields.listTable.search;
     }
     this.isLoading = true;
@@ -215,7 +254,7 @@ export class AddWidgetModalComponent {
 
         this.isLoading = false;
       },
-      (error: any) => {},
+      (error: any) => {}
     );
   }
   // triggerPageChange() {
@@ -247,7 +286,7 @@ export class AddWidgetModalComponent {
       let data: any = {};
 
       data[dashboardData.canvasKey] = this.alreadyAddedWidgetsInArray.concat(
-        this.selectedWidgets,
+        this.selectedWidgets
       );
 
       //!TEMPORARY FIX OF ARRAY OF ARRAY INSERTING IN CANVAS KEY IN DASHBOARD
@@ -291,7 +330,7 @@ export class AddWidgetModalComponent {
           } else {
             this.showToaster(
               { isError: true },
-              result.data[apiResponse.failedIndex || 0].message,
+              result.data[apiResponse.failedIndex || 0].message
             );
           }
         },
@@ -301,9 +340,9 @@ export class AddWidgetModalComponent {
           }
           this.showToaster(
             { isError: true },
-            'Failed to add widget. Please try again.',
+            'Failed to add widget. Please try again.'
           );
-        },
+        }
       );
     } else {
       this.snackBar.openFromComponent(ToasterComponent, {
@@ -318,7 +357,19 @@ export class AddWidgetModalComponent {
       });
     }
   }
-
+  addResourceModal(element: any) {
+    element['collection'] = 'widgets';
+    element['openInModal'] = true;
+    element['addWidgetData'] = this.data;
+    const openDialog = this.dialog.open(AddRecourceModalComponent, {
+      height: '75vh',
+      width: '60vw',
+      data: element,
+    });
+    openDialog.afterOpened().subscribe(() => {
+      this.dialogRef.close();
+    });
+  }
   callGetViewMaps(selectedWidgets: any) {
     let viewMaps: any = {};
     let fetchedViewMaps = -1;
@@ -330,7 +381,7 @@ export class AddWidgetModalComponent {
       selectedWidgets,
       this.collection,
       selectedModal,
-      widgetField,
+      widgetField
     );
     let source = '';
     for (const obj in widgetField) {
@@ -366,9 +417,9 @@ export class AddWidgetModalComponent {
           this.isLoading = false;
           this.showToaster(
             { isError: true },
-            'Failed to add widget. Please try again.',
+            'Failed to add widget. Please try again.'
           );
-        },
+        }
       );
     });
   }
@@ -441,13 +492,13 @@ export class AddWidgetModalComponent {
       (error) => {
         this.showToaster(
           { isError: true },
-          'Failed to add widget. Please try again.',
+          'Failed to add widget. Please try again.'
         );
         this.commonService.setGraphicData({
           isLoading: false,
           data: null,
         });
-      },
+      }
     );
   }
 
@@ -535,21 +586,21 @@ export class AddWidgetModalComponent {
         } else {
           this.showToaster(
             { isError: true },
-            result.data[apiResponse.failedIndex || 0].message,
+            result.data[apiResponse.failedIndex || 0].message
           );
         }
       },
       (error) => {
         this.showToaster(
           { isError: true },
-          'Failed to add widget. Please try again.',
+          'Failed to add widget. Please try again.'
         );
         this.commonService.setGraphicData({
           isLoading: false,
           data: null,
         });
         console.log('!! error from write', error);
-      },
+      }
     );
   }
 
@@ -558,7 +609,7 @@ export class AddWidgetModalComponent {
     this.viewMapHelperFunction(
       viewMapUpdated.body,
       this.data.dashboard.canvasKey,
-      viewMapObjects,
+      viewMapObjects
     );
 
     const userCredentials = this.commonService.getUserCredentials();
@@ -591,16 +642,16 @@ export class AddWidgetModalComponent {
         } else {
           this.showToaster(
             { isError: true },
-            result.data[apiResponse.failedIndex || 0].message,
+            result.data[apiResponse.failedIndex || 0].message
           );
         }
       },
       (error) => {
         this.showToaster(
           { isError: true },
-          'Failed to add widget. Please try again.',
+          'Failed to add widget. Please try again.'
         );
-      },
+      }
     );
   }
 

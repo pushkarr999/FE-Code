@@ -1,4 +1,12 @@
 <div class="parentDiv">
-    <div class="nameClass">Preview</div>{{this.element|json}}
-    <app-widget-renderer *ngIf="this.element && this.viewmapId" [policy]="widgetPolicy" [element]="this.element" [viewMapId]="this.viewmapId" [canvasId]="'canvas'"></app-widget-renderer>
+  <app-widget-renderer
+    class="previewRender"
+    *ngIf="this.element && this.viewmapId && !isLoading"
+    [policy]="widgetPolicy"
+    [element]="this.element"
+    [viewMapId]="this.viewmapId"
+    [canvasId]="'canvas'"
+    [isPreview]="true"
+    [widgetInformation]="widgetInfo"
+  ></app-widget-renderer>
 </div>

@@ -25,16 +25,13 @@ export class IconComponent {
   @Input() parentPolicy!: any;
   @Input() isWidgetRenderer = false;
   @Input() gridKey: string = '';
-
+  @Input() isPreview!: boolean;
   @ViewChild('menuIcon') menuIcon!: MatMenu;
   isMenuOpen: boolean = false;
   menuRowHeight: number = 0;
   @ViewChild(MatMenuTrigger) trigger!: MatMenuTrigger;
 
-  constructor(
-    private commonService: CommonService,
-    private router: Router,
-  ) {}
+  constructor(private commonService: CommonService, private router: Router) {}
   ngOnInit() {
     if (
       this.router.url.includes('magic=true') &&
@@ -71,7 +68,7 @@ export class IconComponent {
     return (
       this.element['1240'].childs &&
       (Object.values(this.element['1240'].childs).some(
-        (child: any) => child['1240'].isVisible == true,
+        (child: any) => child['1240'].isVisible == true
       ) as any)
     );
   }
