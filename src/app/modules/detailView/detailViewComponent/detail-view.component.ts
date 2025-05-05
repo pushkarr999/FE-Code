@@ -422,7 +422,6 @@ export class DetailViewComponent implements OnInit, OnDestroy {
     // this.resourceId = this.route.url.split('/').at(-1) as string;
     this.activatedRouteSubscription = this.activatedRoute.queryParams.subscribe(
       (params) => {
-        // console.log("Init of detail view")
         console.log('Activated trigger in params ', params);
         this.commonService.resetGlobalFormValue();
         clearTimeout(this.timeOutId);
@@ -441,7 +440,7 @@ export class DetailViewComponent implements OnInit, OnDestroy {
           this.commonService.setResourceID(this.resourceId);
         } else if (params['magic'] != 'true') {
           const url = this.route.url.replace('detail', 'list');
-          console.log('Reeplacing url here!!!!',url);
+          console.log('Reeplacing url here!!!!', url);
           this.route.navigateByUrl(url);
         }
 
@@ -498,13 +497,11 @@ export class DetailViewComponent implements OnInit, OnDestroy {
         }
         const viewMapModeEnabled = this.commonService.getViewMapMode();
         if (!this.isMagicModeEnabled || this.resourceId != undefined) {
-          // console.log("Checking resource id before calling getview", this.resourceId)
           if (this.resourceId == 'addRecord') {
             this.getViewMap('00000000', true, false);
           } else if (this.resourceId == 'addResource') {
             const selectedElementData =
-            this.commonService.getselectElementForAddResource();
-            // console.log("adding a resource",selectedElementData)
+              this.commonService.getselectElementForAddResource();
             if (selectedElementData != null) {
               this.getViewMap('00000000', true, false, true);
               this.getViewMap(this.resourceType, false, false, true);
@@ -517,20 +514,24 @@ export class DetailViewComponent implements OnInit, OnDestroy {
                 this.commonService.setDeveloperModeSubscription(developerMode);
               }
               // console.log("routing to list view",this.navigationKey,qParams, developerMode,this.route)
-              setTimeout(()=>{
-              this.route.navigate(['list'], {
-                queryParams: {
-                  key: this.navigationKey,
-                  collection: qParams['collection'],
-                  developer: developerMode,
-                  collectionId: qParams['collectionId'],
-                  tabId: qParams['tabId'],
-                  magic:this.isMagicModeEnabled?this.isMagicModeEnabled:null
-                },
-              });
-              console.log("routing to list view",structuredClone(this.isMagicModeEnabled))
-
-            },100)
+              setTimeout(() => {
+                this.route.navigate(['list'], {
+                  queryParams: {
+                    key: this.navigationKey,
+                    collection: qParams['collection'],
+                    developer: developerMode,
+                    collectionId: qParams['collectionId'],
+                    tabId: qParams['tabId'],
+                    magic: this.isMagicModeEnabled
+                      ? this.isMagicModeEnabled
+                      : null,
+                  },
+                });
+                console.log(
+                  'routing to list view',
+                  structuredClone(this.isMagicModeEnabled),
+                );
+              }, 100);
             }
           }
         } else if (viewMapModeEnabled) {
@@ -1524,8 +1525,7 @@ export class DetailViewComponent implements OnInit, OnDestroy {
           this.isMagicModeEnabled = element['isMagicEnabled'];
         }
       });
-      console.log("Init of detail view")
-    }
+  }
 
   ngOnDestroy() {
     //resetting resource id after destroying detailview
@@ -2146,7 +2146,6 @@ export class DetailViewComponent implements OnInit, OnDestroy {
     );
   }
   navigateToDeviceDetailPage(field: FieldInterface) {
-    console.log("Navigating to detail page now")
     let developerMode = this.commonService.getDeveloperMode();
     let developerAccess = this.commonService.getDeveloperAccess();
     if (developerMode == true && developerAccess == false) {
@@ -3796,9 +3795,6 @@ export class DetailViewComponent implements OnInit, OnDestroy {
             const updatedData = result.data[0].data;
             this.data = { ...this.data, ...updatedData };
             this.genericdata = { ...this.genericdata, ...updatedData };
-
-            console.log("THIS IS THE NEW DATA",this.data,this.genericdata, updatedData);
-            
             if (this.viewMap) {
               this.makePolicy(); //!Need to check
               this.restoreLayoutOfTypePolicy();

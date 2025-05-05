@@ -718,7 +718,7 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
       ],
       isVisible: this.isListPage,
       edit: { isEditable: true },
-      // showClearSelection: true, 
+      // showClearSelection: true,
     },
     {
       key: 'sortBy',
@@ -729,7 +729,7 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
       edit: { isEditable: true },
       isVisible: this.isListPage,
       valueOptions: [],
-      // showClearSelection: true, 
+      // showClearSelection: true,
     },
     {
       key: 'sortOrder',
@@ -751,7 +751,7 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
           canEdit: false,
         },
       ],
-      // showClearSelection: true, 
+      // showClearSelection: true,
     },
     {
       key: 'saveSearch',
@@ -763,7 +763,7 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
       edit: { isEditable: true },
       isVisible: this.isListPage,
       valueOptions: [],
-      showClearSelection: true, 
+      showClearSelection: true,
     },
   ];
   sortByFields!: any[];
@@ -1341,7 +1341,6 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
     this.getCompleteViewMapSubscription = this.commonService
       .getCompleteViewMap()
       .subscribe((completeViewMap: any) => {
-        console.log('completeviewmap',completeViewMap)
         let sort = completeViewMap.srt;
         // Split the string by spaces
         let sortBy = '';
@@ -1423,11 +1422,15 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
                   }))
                 : [];
             field.fValue =
-              Array.isArray(saveSearch) && saveSearch.length != 0 && typeof saveSearch[0] === 'object' &&
+              Array.isArray(saveSearch) &&
+              saveSearch.length != 0 &&
+              typeof saveSearch[0] === 'object' &&
               Object.keys(saveSearch[0]).length > 0
-                ? saveSearch[0]._id :saveSearch?.length > 0 && typeof(saveSearch)== 'string' ? saveSearch : null;
+                ? saveSearch[0]._id
+                : saveSearch?.length > 0 && typeof saveSearch == 'string'
+                  ? saveSearch
+                  : null;
             // field.valueOptions = []
-            console.log('final',field.fValue,saveSearch,completeViewMap)
           }
 
           if (field.key == 'sortBy') {
@@ -2148,8 +2151,6 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
     });
 
     let changedData = getPartialEditValue(viewMapTabNew, this.viewMapTabCopy);
-
-    console.log('changesviewap',changedData)
 
     let keys = Object.keys(changedData);
     const data: any = {};

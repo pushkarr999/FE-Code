@@ -6,7 +6,7 @@
 }
 .dropdownIcon {
   // stroke: #495057;
-  stroke: #6C757D;
+  stroke: #6c757d;
   width: 11px;
   // width: 0.75rem;
 }
@@ -74,7 +74,7 @@
     .mat-mdc-form-field-infix {
     padding-top: 0 !important;
   }
-  ::ng-deep .mdc-text-field--outlined{
+  ::ng-deep .mdc-text-field--outlined {
     padding-right: 4px !important;
   }
 }
@@ -386,19 +386,18 @@
   display: flex;
 }
 
-
-.deselect{
-  height: 10px; 
-  width: 12px; 
-  margin-right: 3px; 
-  display: flex; 
-  align-items: center; 
+.deselect {
+  height: 10px;
+  width: 12px;
+  margin-right: 3px;
+  display: flex;
+  align-items: center;
   justify-content: center;
-  border-radius: 2px ;
+  border-radius: 2px;
 }
-.deselect:hover{
-  background-color: #0000000A;
+.deselect:hover {
+  background-color: #0000000a;
 }
-.deselect:active{
+.deselect:active {
   background-color: #00000014;
 }

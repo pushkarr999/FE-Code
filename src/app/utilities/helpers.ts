@@ -650,7 +650,6 @@ export const addAffectee = (
   commonService: CommonService,
   componentPolicy: any = null,
 ) => {
-  console.log("Getting this policy in addAffectee",componentPolicy)
   // let navbarPolicy: any = commonService.getNavbarPolicy();
   let policy: any = commonService.getGridsterPolicy();
   let genericPolicy: any = commonService.getGenericGridsterPolicy();
@@ -3122,11 +3121,6 @@ export function parseTypeSelectionAndM2MField(
             ? value[element.key as string][keyOrId]
             : null;
         case REV_TYPE_ENUM['MANY2MANY']:
-          console.log(
-            'Type selection returning: ',
-            element,
-            value[element.key as string],
-          );
           // return ['00001392', '00001393'];
           return value[element.key as string];
         default:
@@ -3134,9 +3128,9 @@ export function parseTypeSelectionAndM2MField(
             ? value[element.key as string]
             : null;
       }
-    }
-    else if (
-      element[1240].valRepresentation === REV_VAL_REPRESENTATION['MULTI_DROPDOWN'] &&
+    } else if (
+      element[1240].valRepresentation ===
+        REV_VAL_REPRESENTATION['MULTI_DROPDOWN'] &&
       !table
     ) {
       switch (element.fType) {
@@ -3155,17 +3149,16 @@ export function parseTypeSelectionAndM2MField(
           ) {
             keyOrId = element.relation.queryKey;
           }
-          const data = value[element.key as string]
+          const data = value[element.key as string];
           element.valueOptions = data;
-          const values = data?.map((item:any) => item[keyOrId])
+          const values = data?.map((item: any) => item[keyOrId]);
           return values;
         default:
           return value[element.key as string] != undefined
             ? value[element.key as string]
             : null;
       }
-    }
-     else if (
+    } else if (
       element[1240].valRepresentation ==
       REV_VAL_REPRESENTATION['READABLE_DATE_TIME']
     ) {
@@ -3568,6 +3561,7 @@ export function findObjectWithValRepresentation(
 }
 
 function isValidFormattedDate(dateStr: string, format: string): boolean {
+  // Build a dynamic regex based on the given format
   const formatRegexMap: Record<string, string> = {
     YYYY: '\\d{4}',
     YY: '\\d{2}',
@@ -3598,7 +3592,6 @@ function isValidFormattedDate(dateStr: string, format: string): boolean {
   const regex = new RegExp(`^${regexStr}$`);
   return regex.test(dateStr);
 }
-
 
 export function formatUnixTimestamp(timestamp: any, format: string) {
   // Check if timestamp is in milliseconds or seconds

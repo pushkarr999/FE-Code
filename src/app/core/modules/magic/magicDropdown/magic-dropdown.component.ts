@@ -47,7 +47,7 @@ export class MagicDropdownComponent implements OnChanges {
   @Input() isInsideModal = false;
   @Input() isTimeDropdown: boolean = false;
 
-  showClearSelection:boolean = false
+  showClearSelection: boolean = false;
   collection!: string;
   isLoading: boolean = false;
   isEmpty: boolean = false;
@@ -58,9 +58,8 @@ export class MagicDropdownComponent implements OnChanges {
   isExpr = false;
 
   ngOnInit() {
-
-    if(this.element?.showClearSelection){
-      this.showClearSelection = this.element?.showClearSelection
+    if (this.element?.showClearSelection) {
+      this.showClearSelection = this.element?.showClearSelection;
     }
 
     if (this.isTimeDropdown) {
@@ -976,8 +975,6 @@ export class MagicDropdownComponent implements OnChanges {
     this.backendService.readv4(apiInput).subscribe(
       (result) => {
         if (result.result.data.listTable) {
-          console.log("THESE ARE THE VALOPTIONS",structuredClone(this.element.valueOptions));
-          
           if (
             this.element.valueOptions &&
             this.element.valueOptions?.length > 0
@@ -1043,8 +1040,8 @@ export class MagicDropdownComponent implements OnChanges {
     );
   }
 
-  clearSelection(event:Event){
-    event.stopPropagation()
+  clearSelection(event: Event) {
+    event.stopPropagation();
     this.elementFValue = null;
     this.element.fValue = null;
     // this.dropdownValue = null;

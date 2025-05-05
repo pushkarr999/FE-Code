@@ -95,8 +95,9 @@
     }"
     [ngClass]="{
       disabled:
-      (element.edit && !element.edit.isEditable) ||
-      (magicModeEnabled && !inMagicModal),
+        (element.edit && !element.edit?.isEditable) ||
+        magicModeEnabled ||
+        !inMagicModal,
       maxWidth:
         element &&
         ((element[1240] &&
@@ -317,28 +318,33 @@
           See More...
         </div>
       </mat-select>
-<div style="display: flex; height: 24px; min-width: 0; align-items: center;">
+      <div
+        style="display: flex; height: 24px; min-width: 0; align-items: center"
+      >
+        <div
+          class="deselect"
+          *ngIf="
+            dropdownValue != null &&
+            (element.fType == 4 || element.fType == 7 || element.fType == 0)
+          "
+          (click)="clearSelection($event)"
+        >
+          <mat-icon
+            class="dropdownIcon"
+            style="height: 24px; width: 6px; stroke: #969da3 !important"
+            [svgIcon]="'modalcross'"
+          ></mat-icon>
+        </div>
 
-  <div class="deselect"
-  *ngIf="dropdownValue != null && (element.fType == 4 || element.fType == 7 || element.fType == 0) "
-  (click)="clearSelection($event)" >
-    <mat-icon
-      class="dropdownIcon"
-      style="height: 24px; width: 6px; stroke: #969da3 !important;"
-      [svgIcon]="'modalcross'"
-    ></mat-icon>
-  </div>
-
-  <mat-icon
-    class="dropdownIcon"
-    [ngClass]="{
-      dropDownOpen: !dropdown.panelOpen,
-      dropDownClose: dropdown.panelOpen,
-    }"
-    [svgIcon]="'down'"
-  ></mat-icon>
-
-</div>      
+        <mat-icon
+          class="dropdownIcon"
+          [ngClass]="{
+            dropDownOpen: !dropdown.panelOpen,
+            dropDownClose: dropdown.panelOpen,
+          }"
+          [svgIcon]="'down'"
+        ></mat-icon>
+      </div>
     </div>
   </mat-form-field>
 </div>

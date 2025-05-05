@@ -3314,9 +3314,7 @@ export class FormBuilderComponent implements OnInit, OnChanges {
       );
       const oldValue = mergeArrayOfObjects(this.oldValue);
       const returnValue = getPartialEditValue(newValue, oldValue);
-      
-      console.log("THESE ARE THE COMPARED VALUES",newValue, oldValue, returnValue);
-      
+
       item.fValue = returnValue;
 
       //! HARDCODE CHANGE AFTERWARDS
@@ -3362,8 +3360,6 @@ export class FormBuilderComponent implements OnInit, OnChanges {
       data = { ...oldValue, ...convertArrayToObject(newValue) };
     }
 
-    console.log('new Data: af',data)
-
     const dataKeys = Object.keys(data);
     // dataKeys.forEach((key) => {
     //   if (isNotPresent(data[key])) {
@@ -3371,7 +3367,7 @@ export class FormBuilderComponent implements OnInit, OnChanges {
     //   }
     // });
 
-    console.log('new Data: after',data)
+    console.log('new Data: after', data);
 
     data['_id'] = this.commonService.getResourceID();
     if (this.inMagicModal) {
