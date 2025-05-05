@@ -3,16 +3,21 @@ import {
   ElementRef,
   EventEmitter,
   Input,
+  OnDestroy,
   Output,
   SimpleChanges,
   ViewChild,
 } from '@angular/core';
 import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
+import { Subscription } from 'rxjs';
+import { CommonService } from 'src/app/core/commonServices/common.service';
 import { VISIBILITY_ENUM } from 'src/app/utilities/constants/constants';
 import {
   epochToUtc,
   formatStrDateandTime,
+  isPresent,
   localToUtc,
+  updateJSON,
   utcToLocal,
 } from 'src/app/utilities/helpers';
 
@@ -30,7 +35,7 @@ import FieldInterface from 'src/app/utilities/interfaces/field.interface';
     },
   ],
 })
-export class TimepickerComponent implements ControlValueAccessor {
+export class TimepickerComponent implements ControlValueAccessor, OnDestroy {
   @Input() element!: FieldInterface;
   @Input() magicModeEnabled!: boolean;
   @Input() set fValue(value: any) {
@@ -39,6 +44,10 @@ export class TimepickerComponent implements ControlValueAccessor {
   }
   @Input() expression = false;
   @ViewChild('labelContent') labelContent!: ElementRef;
+  @Input() insideTableCard: boolean = false;
+  @Input() rowId!: number;
+  @Input() tableId!: string;
+  tableCardAffectedChangesSubscription!: Subscription;
   tooltipText: any = '';
 
   @ViewChild('hoursInput') hoursInput!: ElementRef;
@@ -70,14 +79,53 @@ export class TimepickerComponent implements ControlValueAccessor {
   timeInput!: number;
 
   blankfValue: boolean = false;
-
+  ngOnDestroy() {
+    if (this.tableCardAffectedChangesSubscription) {
+      this.tableCardAffectedChangesSubscription.unsubscribe();
+    }
+  }
   ngOnInit() {
     console.log('timepicker', this.element.fValue);
     if (!!this.tableInput) {
       this.element = structuredClone(this.element);
       this.element.fValue = structuredClone(this.tableInput);
     }
+    this.formatTime();
 
+    // this.element.fValue = this.updateTime(this.element.fValue, this.timeInput);
+
+    if (this.tableInput !== undefined) {
+      this.tableCardAffectedChangesSubscription = this.commonService
+        .getTableCardAffectedChanges()
+        .subscribe((table: FieldInterface) => {
+          console.log(
+            '$tableCardAffectedChangesSubscription ',
+            this.element.name,
+            table._id,
+            this.rowId,
+            this.tableId,
+          );
+          if (table._id == this.tableId) {
+            table.fValue.forEach((row: any) => {
+              if (
+                (row.idx == this.rowId || row._id == this.rowId) &&
+                isPresent(row?.$affected)
+              ) {
+                row?.$affected?.forEach((aff: any) => {
+                  if (aff.key == this.element.key) {
+                    this.element = structuredClone(this.element);
+                    this.element = updateJSON(this.element, aff);
+                    console.log('$VALUS SET ', row, this.element);
+                    this.formatTime();
+                  }
+                });
+              }
+            });
+          }
+        });
+    }
+  }
+  formatTime() {
     if (
       (typeof this.element.fValue == 'string' && this.element.fValue == '') ||
       this.element.fValue == null
@@ -187,6 +235,7 @@ export class TimepickerComponent implements ControlValueAccessor {
       }
     }, 1000);
   }
+  constructor(private commonService: CommonService) {}
 
   utcToEpoch(dateString: string) {
     const date = new Date(dateString);

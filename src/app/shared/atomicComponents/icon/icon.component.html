@@ -3,7 +3,8 @@
     element !== undefined &&
     element['1240'] != undefined &&
     (element['1240'].fValue !== undefined ||
-      element['1240'].fIcon !== undefined)
+      element['1240'].fIcon !== undefined) &&
+    element['1240']?.isVisible
   "
 >
   <div
@@ -43,7 +44,7 @@
         element['1240'].childs !== undefined && !magicModeEnabled
           ? 'cursorClass'
           : '',
-        element.edit && !element.edit?.isEditable ? 'disabled' : ''
+        element.edit && !element.edit?.isEditable ? 'disabled' : '',
       ]"
     ></mat-icon>
 
@@ -62,7 +63,7 @@
         element['1240'].childs !== undefined && !magicModeEnabled
           ? 'cursorClass'
           : '',
-        element.edit && !element.edit?.isEditable ? 'disabled' : ''
+        element.edit && !element.edit?.isEditable ? 'disabled' : '',
       ]"
     ></mat-icon>
 
@@ -77,6 +78,7 @@
       "
     ></mat-icon>
   </div>
+
   <mat-icon
     *ngIf="!element['1240'].childs"
     [svgIcon]="element['1240'].fIcon || element['1240'].fValue"
@@ -85,7 +87,7 @@
     [ngClass]="[
       element['1240'].childs !== undefined ? 'cursorClass' : '',
       selected ? 'strokeColor' : '',
-      element.edit && !element.edit?.isEditable ? 'disabled' : ''
+      element.edit && !element.edit?.isEditable ? 'disabled' : '',
     ]"
     class="hoverStates"
   ></mat-icon>
@@ -113,7 +115,7 @@
       isMenuOpen
     "
     [ngClass]="[
-      gridKey == 'navBarFooter' ? 'heightClassFooter' : 'heightClass'
+      gridKey == 'navBarFooter' ? 'heightClassFooter' : 'heightClass',
     ]"
     [gridsterPolicy]="element['1240'].childs"
     [ngStyle]="{ height: menuRowHeight * 16 + 'px' }"

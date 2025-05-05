@@ -40,7 +40,9 @@ export interface BreadCrumb {
 export class BreadcrumbComponent implements OnInit, OnChanges {
   breadCrumbSubscription!: Subscription;
   breadCrumbMarginSubscription!: Subscription;
-  constructor(private commonService: CommonService, private router: Router,
+  constructor(
+    private commonService: CommonService,
+    private router: Router,
     private snackBar: MatSnackBar,
   ) {}
 
@@ -131,7 +133,7 @@ export class BreadcrumbComponent implements OnInit, OnChanges {
     if (
       compareUrlAndObject(
         this.currentUrl,
-        this.breadcrumb[this.breadcrumb.length - 2]
+        this.breadcrumb[this.breadcrumb.length - 2],
       ) &&
       structuredClone(this.poppedItems)
     ) {
@@ -152,13 +154,13 @@ export class BreadcrumbComponent implements OnInit, OnChanges {
       if (
         compareUrlAndObject(
           this.currentUrl,
-          this.poppedItems[this.poppedItems.length - 1]
+          this.poppedItems[this.poppedItems.length - 1],
         )
       ) {
         // let itemToAdd = this.poppedItems[this.poppedItems.length - 1];
         this.poppedItems = this.poppedItems.slice(
           0,
-          this.poppedItems.length - 1
+          this.poppedItems.length - 1,
         );
         // this.breadcrumb.push(itemToAdd);
         this.commonService.setBreadcrumb(this.breadcrumb, this.poppedItems);
@@ -240,7 +242,7 @@ export class BreadcrumbComponent implements OnInit, OnChanges {
         if (type == 'visible')
           this.breadcrumb = this.breadcrumb.slice(
             0,
-            this.hiddenCrumbs.length + i + 1
+            this.hiddenCrumbs.length + i + 1,
           );
         else if (type == 'hidden')
           this.breadcrumb = this.breadcrumb.slice(0, i + 2);

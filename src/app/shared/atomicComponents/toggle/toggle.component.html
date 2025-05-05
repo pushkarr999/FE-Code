@@ -2,6 +2,7 @@
   class="toggleContainer"
   [customStyle]="element"
   (click)="stopPropogation($event)"
+  *ngIf="element['1240']?.isVisible"
 >
   <div
     class="labelAndIcon"

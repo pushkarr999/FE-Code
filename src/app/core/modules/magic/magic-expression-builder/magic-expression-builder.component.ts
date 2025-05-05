@@ -197,7 +197,7 @@ export class MagicExpressionBuilderComponent implements OnInit {
     this.activatedRouteSubscription?.unsubscribe();
   }
   ngOnInit(): void {
-    // this.expressionBuilderArray = transformExpression(this.expression);
+    // this.expressionBuilderArray = transformExpression(this.expression);;
 
     this.activatedRouteSubscription = this.activatedRoute.queryParams.subscribe(
       (params) => {
@@ -248,149 +248,187 @@ export class MagicExpressionBuilderComponent implements OnInit {
   closeModal() {
     this.dialogRef.close();
   }
+
+  checkValidExpression(expressionObj: any) {
+    // Base case: if this node has a field, check if it's not empty
+    if ('field' in expressionObj) {
+      if (!expressionObj.field || expressionObj.field.trim() === '') {
+        return false;
+      }
+    }
+
+    // If it's a nested expression group
+    if (expressionObj.expression && Array.isArray(expressionObj.expression)) {
+      for (const subExpr of expressionObj.expression) {
+        if (!this.checkValidExpression(subExpr)) {
+          return false;
+        }
+      }
+    }
+
+    // If all checks passed
+    return true;
+  }
+
   saveExpression(): void {
     //> this.expression=this.elementData['query.userQuery']
-    this.expression = jsonToInfix(this.expressionBuilderArray);
-    // console.log("Setting Expression using saveExpression",structuredClone(this.elementData.element.fValue)==this.expression)
-    let initialValue;
-    if (this.isMagicMode) {
-      initialValue = structuredClone(this.elementData.element['expr.user']);
-    } else {
-      initialValue = structuredClone(this.elementData.element.fValue);
-    }
-    const userCredentials = this.commonService.getUserCredentials();
-    let id = this.commonService.getResourceID();
-    if (this.elementData.element.key.includes('magicModal')) {
-      id = this.commonService.getMagicModalData().resourceId;
-    }
-    let newData: any = [];
-    if (this.isMagicMode) {
-      this.elementData.element['expr.user'] = this.expression;
-      newData = [
-        {
-          ['expr.user']: this.expression,
-          _id: id && id != undefined ? id : this.elementData.element._id,
-        },
-      ];
-    } else {
-      this.elementData.element.fValue = this.expression;
-      newData = [
-        {
-          [this.elementData.element.key]: this.expression,
-          _id: id && id != undefined ? id : this.elementData.element._id,
-        },
-      ];
-    }
+    let checkIfValidExpression = this.checkValidExpression(
+      this.expressionBuilderArray,
+    );
 
-    let data: any = {
-      orgs_id: userCredentials.orgId,
-      // departments_id: '00000001',
-      users_id: userCredentials.userId,
-      roles_id: userCredentials.roleId,
-      data: newData,
-      collection: this.elementData.element.dbConfig?.source
-        ? this.elementData.element.dbConfig?.source
-        : this.elementData.element['dbConfig.source'],
-      action: 1,
-      // viewMapId: (parseInt(this.elementData?.viewmapId?this.elementData?.viewmapId:'')).toString().padStart(8, '0')
-    };
+    if (checkIfValidExpression) {
+      this.expression = jsonToInfix(this.expressionBuilderArray);
+      // console.log("Setting Expression using saveExpression",structuredClone(this.elementData.element.fValue)==this.expression)
+      let initialValue;
+      if (this.isMagicMode) {
+        initialValue = structuredClone(this.elementData.element['expr.user']);
+      } else {
+        initialValue = structuredClone(this.elementData.element.fValue);
+      }
+      const userCredentials = this.commonService.getUserCredentials();
+      let id = this.commonService.getResourceID();
+      if (this.elementData.element.key.includes('magicModal')) {
+        id = this.commonService.getMagicModalData().resourceId;
+      }
+      let newData: any = [];
+      if (this.isMagicMode) {
+        this.elementData.element['expr.user'] = this.expression;
+        newData = [
+          {
+            ['expr.user']: this.expression,
+            _id: id && id != undefined ? id : this.elementData.element._id,
+          },
+        ];
+      } else {
+        this.elementData.element.fValue = this.expression;
+        newData = [
+          {
+            [this.elementData.element.key]: this.expression,
+            _id: id && id != undefined ? id : this.elementData.element._id,
+          },
+        ];
+      }
 
-    //this is in case of filters
-    if (this.elementData.element.fType == 14) {
-      data['collection'] = 'fields';
-    }
-
-    let navbarFieldsData = this.commonService.getNavbarFieldsData();
-    const collectionField = navbarFieldsData.find((field) => {
-      return field.key == this.elementData.apiData.collection;
-    });
-    
-    if (
-      this.elementData?.apiData?.typeId != null &&
-      collectionField &&
-      collectionField.dbConfig?.collectionType == true
-    ) {
-      data = {
-        ...data,
-        typeId: this.elementData?.apiData?.typeId + '',
+      let data: any = {
+        orgs_id: userCredentials.orgId,
+        // departments_id: '00000001',
+        users_id: userCredentials.userId,
+        roles_id: userCredentials.roleId,
+        data: newData,
+        collection: this.elementData.element.dbConfig?.source
+          ? this.elementData.element.dbConfig?.source
+          : this.elementData.element['dbConfig.source'],
+        action: 1,
+        // viewMapId: (parseInt(this.elementData?.viewmapId?this.elementData?.viewmapId:'')).toString().padStart(8, '0')
       };
-    }
 
-    if (this.elementData.viewmapId != null) {
-      data = {
-        ...data,
-        viewMapId: parseInt(
-          this.elementData?.viewmapId ? this.elementData?.viewmapId : '',
-        )
-          .toString()
-          .padStart(8, '0'),
-      };
-    }
-    console.log('EXPRESSION COMPARISON', initialValue, this.expression);
-    let isInsideTable = false;
-    if (this.elementData['isInsideTable'] != undefined) {
-      isInsideTable = this.elementData['isInsideTable'];
-    }
-    if (initialValue != this.expression && !isInsideTable) {
-      this.backendService.updateAPI(data).subscribe(
-        (data: any) => {
-          let apiResponse = returnAPIStatus(data.data);
-          if (apiResponse.success) {
-            this.commonService.setCodeUpdate(this.expression);
-            this.socketService.emitData({
-              [this.elementData.element.key]: this.expression,
-              _id: id && id !== undefined ? id : this.elementData.element._id,
-            });
-            this.dialogRef.close();
+      //this is in case of filters
+      if (this.elementData.element.fType == 14) {
+        data['collection'] = 'fields';
+      }
 
-            if (!this.isMagicMode) {
-              let key = this.elementData.element.key;
-              this.commonService.mergeNewValueIntoGlobalForm(
-                key,
-                this.expression,
+      let navbarFieldsData = this.commonService.getNavbarFieldsData();
+      const collectionField = navbarFieldsData.find((field) => {
+        return field.key == this.elementData.apiData.collection;
+      });
+
+      if (
+        this.elementData?.apiData?.typeId != null &&
+        collectionField &&
+        collectionField.dbConfig?.collectionType == true
+      ) {
+        data = {
+          ...data,
+          typeId: this.elementData?.apiData?.typeId + '',
+        };
+      }
+
+      if (this.elementData.viewmapId != null) {
+        data = {
+          ...data,
+          viewMapId: parseInt(
+            this.elementData?.viewmapId ? this.elementData?.viewmapId : '',
+          )
+            .toString()
+            .padStart(8, '0'),
+        };
+      }
+      console.log('EXPRESSION COMPARISON', initialValue, this.expression);
+      let isInsideTable = false;
+      if (this.elementData['isInsideTable'] != undefined) {
+        isInsideTable = this.elementData['isInsideTable'];
+      }
+      if (initialValue != this.expression && !isInsideTable) {
+        this.backendService.updateAPI(data).subscribe(
+          (data: any) => {
+            let apiResponse = returnAPIStatus(data.data);
+            if (apiResponse.success) {
+              this.commonService.setCodeUpdate(this.expression);
+              this.socketService.emitData({
+                [this.elementData.element.key]: this.expression,
+                _id: id && id !== undefined ? id : this.elementData.element._id,
+              });
+              this.dialogRef.close();
+
+              if (!this.isMagicMode) {
+                let key = this.elementData.element.key;
+                this.commonService.mergeNewValueIntoGlobalForm(
+                  key,
+                  this.expression,
+                );
+              }
+
+              this.snackBar.openFromComponent(
+                ToasterComponent,
+                showAPIStatus(
+                  data.data || [{ isSuccess: true }],
+                  data.message,
+                  'Update',
+                ),
+              );
+            } else {
+              this.snackBar.openFromComponent(
+                ToasterComponent,
+                showAPIStatus(
+                  [],
+                  data.data?.[apiResponse.failedIndex || 0]?.message ||
+                    'An error occurred',
+                ),
               );
             }
-
-            this.snackBar.openFromComponent(
-              ToasterComponent,
-              showAPIStatus(
-                data.data || [{ isSuccess: true }],
-                data.message,
-                'Update',
-              ),
-            );
-          } else {
+          },
+          (error: any) => {
             this.snackBar.openFromComponent(
               ToasterComponent,
               showAPIStatus(
                 [],
-                data.data?.[apiResponse.failedIndex || 0]?.message ||
-                  'An error occurred',
+                error?.error?.message || 'An unexpected error occurred',
+                'Update',
               ),
             );
-          }
-        },
-        (error: any) => {
-          this.snackBar.openFromComponent(
-            ToasterComponent,
-            showAPIStatus(
-              [],
-              error?.error?.message || 'An unexpected error occurred',
-              'Update',
-            ),
-          );
-          console.error('Error while saving expression:', error);
-        },
-      );
-    } else if (initialValue != this.expression && isInsideTable) {
-      this.commonService.setCodeUpdate(this.expression);
-      this.socketService.emitData({
-        [this.elementData.element.key]: this.expression,
-        _id: id && id !== undefined ? id : this.elementData.element._id,
-      });
-      this.dialogRef.close();
+            console.error('Error while saving expression:', error);
+          },
+        );
+      } else if (initialValue != this.expression && isInsideTable) {
+        this.commonService.setCodeUpdate(this.expression);
+        this.socketService.emitData({
+          [this.elementData.element.key]: this.expression,
+          _id: id && id !== undefined ? id : this.elementData.element._id,
+        });
+        this.dialogRef.close();
+      } else {
+        this.dialogRef.close();
+      }
     } else {
-      this.dialogRef.close();
+      this.snackBar.openFromComponent(ToasterComponent, {
+        duration: 2000,
+        horizontalPosition: 'start',
+        verticalPosition: 'bottom',
+        data: {
+          isError: true,
+          title: 'Few expressions are empty',
+        },
+      });
     }
   }
   expressionChange(expression: any) {
@@ -615,34 +653,40 @@ export class MagicExpressionBuilderComponent implements OnInit {
             //   if(existingField.valueOptions.length === 1 && Object.keys(existingField.valueOptions[0]).length === 0) delete existingField.valueOptions
             // }
 
-            console.log(
-              'Relational Field in getExistingFields ',
-              field,
-            );
             if (
               [
                 REV_TYPE_ENUM['MANY2MANY'],
                 REV_TYPE_ENUM['ONE2MANY'],
                 REV_TYPE_ENUM['MANY2ONE'],
-              ].includes(field.fType as number) &&
-              field['dbConfig.dbType'] != 0
+              ].includes(field.fType as number)
             ) {
-              this.relationalFields.push(existingField);
+              if (this.extractedFields.includes(field.key))
+                this.relationalFields.push(existingField);
             }
             this.existingFieldList.push(existingField);
           });
+
+          //remove duplicates
+          const deduped = new Map();
+          for (const item of this.relationalFields) {
+            deduped.set(item.key, item); // keeps latest by key, overwrites silently
+          }
+
+          this.relationalFields = Array.from(deduped.values());
           console.log(
             'Relational Field in getExistingFields ',
             this.relationalFields,
           );
           if (this.relationalFields.length != 0) {
             //Get Relational Fields data
-            this.relationalFields.forEach((relFields) => {
-              this.getRelationalFieldData(relFields);
-            });
+            for (let i = 0; i < this.relationalFields.length; i++) {
+              const field = this.relationalFields[i];
+              this.getRelationalFieldData(field, i);
+            }
+          } else {
+            this.isLoading = false;
           }
         }
-        this.isLoading = false;
       },
       (err: any) => {
         this.isLoading = false;
@@ -651,7 +695,7 @@ export class MagicExpressionBuilderComponent implements OnInit {
     );
   }
 
-  getRelationalFieldData(fields: FieldInterface) {
+  getRelationalFieldData(fields: FieldInterface, index: number) {
     const userInfo = this.commonService.userCredentials;
     console.log('THIS IS THE SOURCE', fields);
 
@@ -700,6 +744,11 @@ export class MagicExpressionBuilderComponent implements OnInit {
                 },
               );
               this.extractFieldsFromExpression(fields, apiValueOptions);
+            }
+            if (index == this.relationalFields.length - 1) {
+              setTimeout(() => {
+                this.isLoading = false;
+              }, 100);
             }
           },
           (error) => {

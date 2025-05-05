@@ -14,12 +14,11 @@ import { ToasterComponent } from 'src/app/shared/atomicComponents/toaster/toaste
 import { MatSnackBar } from '@angular/material/snack-bar';
 
 @Injectable()
-export class AuthGuard implements CanActivate,CanDeactivate<any> {
+export class AuthGuard implements CanActivate, CanDeactivate<any> {
   constructor(
     private router: Router,
     private commonService: CommonService,
-    private snackBar:MatSnackBar
-
+    private snackBar: MatSnackBar,
   ) {}
   canActivate(
     route: ActivatedRouteSnapshot,
@@ -153,10 +152,10 @@ export class AuthGuard implements CanActivate,CanDeactivate<any> {
   }
   canDeactivate(component: any) {
     // will prevent user from going back
-    const dashboardChanged=this.commonService.getDashboardChanged()
+    const dashboardChanged = this.commonService.getDashboardChanged();
     if (dashboardChanged) {
-      this.commonService.setDashboardChanged(false)
-      event?.preventDefault()
+      this.commonService.setDashboardChanged(false);
+      event?.preventDefault();
       this.snackBar.openFromComponent(ToasterComponent, {
         duration: 2000,
         horizontalPosition: 'start',
@@ -164,7 +163,8 @@ export class AuthGuard implements CanActivate,CanDeactivate<any> {
         data: {
           isInfo: true,
           title: 'Unsaved Changes on Page',
-          message:'There are few unsaved changes on the page. The changes will be lost if you proceed without saving'
+          message:
+            'There are few unsaved changes on the page. The changes will be lost if you proceed without saving',
         },
       });
       // push current state again to prevent further attempts.

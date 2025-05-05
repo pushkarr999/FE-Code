@@ -208,7 +208,6 @@ export class AddRecourceModalComponent {
         this.activepage = data.page;
         this.getTableData();
       });
-      console.log("This is the data in add resource modal", this.data)
   }
 
   ngAfterViewInit() {

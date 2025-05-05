@@ -13,7 +13,7 @@ const routes: Routes = [
     children: [
       {
         canActivate: [AuthGuard],
-        canDeactivate:[AuthGuard],
+        canDeactivate: [AuthGuard],
         path: 'list',
         loadChildren: () =>
           import('../../../modules/listView/list-view.module').then(
@@ -22,7 +22,7 @@ const routes: Routes = [
       },
       {
         canActivate: [AuthGuard],
-        canDeactivate:[AuthGuard],
+        canDeactivate: [AuthGuard],
 
         path: 'detail',
         loadChildren: () =>
@@ -32,7 +32,7 @@ const routes: Routes = [
       },
       {
         canActivate: [AuthGuard],
-        canDeactivate:[AuthGuard],
+        canDeactivate: [AuthGuard],
 
         path: 'graphical',
         loadChildren: () =>
@@ -42,7 +42,7 @@ const routes: Routes = [
       },
       {
         canActivate: [AuthGuard],
-        canDeactivate:[AuthGuard],
+        canDeactivate: [AuthGuard],
 
         path: 'flow',
         loadChildren: () =>
@@ -51,7 +51,7 @@ const routes: Routes = [
           ),
       },
       {
-        canDeactivate:[AuthGuard],
+        canDeactivate: [AuthGuard],
         canActivate: [AuthGuard],
         path: 'search',
         loadChildren: () =>
@@ -61,7 +61,7 @@ const routes: Routes = [
       },
       {
         canActivate: [AuthGuard],
-        canDeactivate:[AuthGuard],
+        canDeactivate: [AuthGuard],
 
         path: 'navbar',
         loadChildren: () =>
@@ -72,7 +72,7 @@ const routes: Routes = [
       },
 
       {
-        canDeactivate:[AuthGuard],
+        canDeactivate: [AuthGuard],
         path: 'loader',
         component: LoaderComponent,
       },

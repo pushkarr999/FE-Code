@@ -122,8 +122,8 @@ export class RelatedModalComponent implements OnInit, AfterViewInit {
     this.butId = id;
 
     //Adding this logic for data table
-    if(this.elementData?.m2mTableType!=null){
-      this.m2mTableType=this.elementData.m2mTableType
+    if (this.elementData?.m2mTableType != null) {
+      this.m2mTableType = this.elementData.m2mTableType;
     }
 
     //setting modal title
@@ -148,9 +148,9 @@ export class RelatedModalComponent implements OnInit, AfterViewInit {
     if (id == '8') {
       this.query =
         "dbConfig.source eq 'navbars' and fType eq 12 and state eq 0";
-        if(this.m2mTableType==0){
-          this.query+=' and recordType eq 1'
-        }
+      if (this.m2mTableType == 0) {
+        this.query += ' and recordType eq 1';
+      }
     }
     if (id == '9') {
       this.query = `dbConfig.source eq '${this.collection}' and fType in [7]`;
@@ -342,7 +342,7 @@ export class RelatedModalComponent implements OnInit, AfterViewInit {
       object: this.filteredLabels[this.currentSelectedId],
       breadcrumb: this.breadcrumb,
       buttonId: this.butId,
-      m2mTableType:this.m2mTableType
+      m2mTableType: this.m2mTableType,
     }); //pass data here
   }
 

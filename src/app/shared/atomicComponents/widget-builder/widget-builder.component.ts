@@ -31,7 +31,7 @@ import { MatSnackBar } from '@angular/material/snack-bar';
 export class WidgetBuilderComponent
   implements OnInit, OnDestroy, OnChanges, AfterViewInit
 {
-  @Input() option: any = {};
+  @Input() option: EChartsOption = {};
   @Input() resourceId: string = '';
   widgetHTMLElement!: HTMLElement;
   widget!: echarts.ECharts;
@@ -63,7 +63,7 @@ export class WidgetBuilderComponent
   constructor(
     private _backendService: BackendService,
     private commonService: CommonService,
-    private snackBar: MatSnackBar
+    private snackBar: MatSnackBar,
   ) {}
   ngOnChanges(changes: SimpleChanges): void {
     console.log('This might be causing the load data to be called');
@@ -102,8 +102,8 @@ export class WidgetBuilderComponent
         this.option = this.unstringifyFormatter(this.option);
 
         if (
-          typeof this.option.series === 'object' &&
-          (this.option.series as any).data?.length === 0
+          typeof this.option.series == 'object' &&
+          (this.option?.series as any).data?.length == 0
         ) {
           this.isError = true;
           throw new Error('Widget options undefined');
@@ -198,7 +198,7 @@ export class WidgetBuilderComponent
 
   renderCustomLegend(): void {
     const legendContainer = document.getElementById(
-      `legend-${this.widgetCardId}`
+      `legend-${this.widgetCardId}`,
     );
     if (!legendContainer || !this.widget) return;
 
@@ -212,8 +212,8 @@ export class WidgetBuilderComponent
       legendItem.innerText = seriesItem.name
         ? seriesItem.name
         : seriesItem.data[0].name
-        ? seriesItem.data[0].name
-        : '';
+          ? seriesItem.data[0].name
+          : '';
       legendItem.className = 'custom-legend-item';
       legendItem.style.cursor = 'pointer';
       legendItem.style.margin = '4px';
@@ -263,7 +263,7 @@ export class WidgetBuilderComponent
 
   ngAfterViewInit(): void {
     this.widgetHTMLElement = document.getElementById(
-      'widget' + (this.isMagicModal ? 'fullScreen' : '') + this.widgetCardId
+      'widget' + (this.isMagicModal ? 'fullScreen' : '') + this.widgetCardId,
     ) as HTMLElement;
 
     setTimeout(() => {
@@ -301,108 +301,6 @@ export class WidgetBuilderComponent
     }
     return obj;
   }
-
-  // fetchData(ctaElement: FieldInterface) {
-  //   console.log(
-  //     'ctaElement',
-  //     ctaElement,
-  //     'resource',
-  //     this.resourceId,
-  //     'widgetInformation',
-  //     this.widgetInformation,
-  //   );
-  //   if (ctaElement['resourceId'] != this.resourceId) {
-  //     return;
-  //   }
-  //   this.isLoading = true;
-  //   const userCredentials = this.commonService.getUserCredentials();
-  //   if (this.widgetInformation) {
-  //     this.widgetInformation.timeRange = ctaElement.fValue;
-  //   }
-  //   const matchingWidget: any = this.widgetInformation;
-  //   const readData: any = {
-  //     orgs_id: userCredentials.orgId,
-  //     users_id: userCredentials.userId,
-  //     roles_id: userCredentials.roleId,
-  //     resourceId: matchingWidget?._id,
-  //     fields: {},
-  //   };
-
-  //   readData.fields[this.widgetData.key] = 1;
-  //   const currentDate = new Date();
-  //   const timeZoneOffset = currentDate.getTimezoneOffset();
-  //   let parameter = `[${matchingWidget?.parameters
-  //     ?.map((item: any) => `'${item}'`)
-  //     .join(',')}]`;
-  //   let resourceId = '';
-  //   if (matchingWidget?.resourceId) {
-  //     resourceId = `[${matchingWidget?.resourceId
-  //       .map((item: any) => `'${item}'`)
-  //       .join(',')}]`;
-  //   }
-
-  //   //!THESE KEYS ARE SUPPOSEDLY HARDCODED IN BACKEND AS WELL THAT IS WHY HARDCODING ON FRONTEND TOO
-  //   readData.fields['query'] =
-  //     `parameters in ${parameter} and timeRange eq ${matchingWidget?.timeRange} and resourceId in ${resourceId} and source eq '${matchingWidget?.source}' and mathOperation eq '${matchingWidget?.mathOperation}' and timeZone eq ${timeZoneOffset}`;
-  //   console.log('Second Read Mock Payload', readData, matchingWidget);
-  //   let options = matchingWidget?.options;
-  //   console.log('$$ output of second read', options);
-  //   this.widget?.dispose();
-  //   this.isError = false;
-  //   this._backendService.readWidget(readData).subscribe(
-  //     (read) => {
-  //       if (isNotPresent(options?.series)) {
-  //         options = { ...options, series: { data: {} } };
-  //       }
-  //       // options.series.data = read.body.result.data[this.widgetData.key];
-  //       options = read.body.result.data[this.widgetData.key];
-
-  //       console.log('$$ output of second read', read, options);
-  //       // insertOptionsAndDataIntoWidget(
-  //       //   widgetCardViewMap.view.body,
-  //       //   field.key,
-  //       //   options
-  //       // );
-  //       try {
-  //         this.widget = echarts.init(this.widgetHTMLElement);
-  //         // this.option = this.widgetData.options;
-  //         this.option = this.unstringifyFormatter(options);
-  //         console.log('1727444159 ', this.option);
-  //         this.widgetOptions=this.option
-
-  //         if (
-  //           typeof this.option?.series == 'object' &&
-  //           (this.option?.series as any).data?.length == 0
-  //         ) {
-  //           console.log('Series is object and data is empty');
-  //           throw new Error('Widget options undefined');
-  //         } else {
-  //         this.dataFetched=true
-
-  //           this.widget.setOption(this.option);
-  //           this.isError = false;
-  //         }
-  //       } catch (error) {
-  //         console.log('EROR:', error);
-  //         this.isError = true;
-  //       }
-
-  //       // this.widget.setOption(options, true);
-  //       // this.widget.resize();
-  //       console.log('widgetCardView ', options, this.widget);
-  //       this.isLoading = false;
-  //       // this.isError = false;
-  //       this.showToaster({ isSuccess: true }, 'Data fetched successfully');
-  //       // console.log('This is output of mock second read', read, options);
-  //     },
-  //     (err) => {
-  //       this.isLoading = false;
-  //       this.isError = true;
-  //       this.showToaster({ isError: true }, 'Something went wrong');
-  //       console.log('$$error while fetching data ', err);
-  //     },
-  //   );
-  // }
 
   showToaster(toasterData: any, title: string) {
     this.snackBar.openFromComponent(ToasterComponent, {

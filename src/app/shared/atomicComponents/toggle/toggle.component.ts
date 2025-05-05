@@ -3,6 +3,7 @@ import {
   ElementRef,
   EventEmitter,
   Input,
+  OnDestroy,
   Output,
   SimpleChanges,
   ViewChild,
@@ -13,9 +14,10 @@ import {
   AFFECTED_ACTION,
   VISIBILITY_ENUM,
 } from 'src/app/utilities/constants/constants';
-import { isNotPresent } from 'src/app/utilities/helpers';
+import { isNotPresent, isPresent, updateJSON } from 'src/app/utilities/helpers';
 import FieldInterface from 'src/app/utilities/interfaces/field.interface';
 import { OnInit, OnChanges } from '@angular/core';
+import { Subscription } from 'rxjs';
 @Component({
   selector: 'app-toggle',
   templateUrl: './toggle.component.html',
@@ -29,7 +31,7 @@ import { OnInit, OnChanges } from '@angular/core';
   ],
 })
 export class ToggleComponent
-  implements ControlValueAccessor, OnInit, OnChanges
+  implements ControlValueAccessor, OnInit, OnChanges, OnDestroy
 {
   @Input() element!: FieldInterface;
   // @Input() element.fValue!: FieldInterface;
@@ -45,12 +47,20 @@ export class ToggleComponent
   }
   @Output() valueChange = new EventEmitter<any>();
   @ViewChild('labelContent') labelContent!: ElementRef;
+  @Input() insideTableCard: boolean = false;
+  @Input() rowId!: number;
+  @Input() tableId!: string;
+  tableCardAffectedChangesSubscription!: Subscription;
   tooltipText: any = '';
 
   VISIBILITY_ENUM = VISIBILITY_ENUM;
   captionLabel = '';
   constructor(private commonService: CommonService) {}
-
+  ngOnDestroy() {
+    if (this.tableCardAffectedChangesSubscription) {
+      this.tableCardAffectedChangesSubscription.unsubscribe();
+    }
+  }
   ngOnInit(): void {
     if (this.element) {
       // this.element.canEdit=this.element.edit.is
@@ -73,7 +83,7 @@ export class ToggleComponent
     let toggleValue = this.commonService.getCanvasState(
       this.element.key as string,
     );
-    console.log('$toggleOnInit ', this.element, toggleValue, this.inDashboard);
+    // console.log('$toggleOnInit ', this.element, toggleValue, this.inDashboard);
     if (
       !isNotPresent(toggleValue) &&
       this.inDashboard &&
@@ -122,6 +132,63 @@ export class ToggleComponent
           this.captionLabel = falseOption?.label ?? 'False';
         }
       }
+    }
+
+    if (this.tableInput !== undefined) {
+      this.tableCardAffectedChangesSubscription = this.commonService
+        .getTableCardAffectedChanges()
+        .subscribe((table: FieldInterface) => {
+          console.log(
+            '$tableCardAffectedChangesSubscription ',
+            this.element.name,
+            table._id,
+            this.rowId,
+            this.tableId,
+          );
+          console.log('$VALUS SETTOGGLE ', table, this.tableId, this.element);
+
+          if (table._id == this.tableId) {
+            table.fValue.forEach((row: any) => {
+              if (
+                (row.idx == this.rowId || row._id == this.rowId) &&
+                isPresent(row?.$affected)
+              ) {
+                row?.$affected?.forEach((aff: any) => {
+                  if (aff.key == this.element.key) {
+                    this.element = structuredClone(this.element);
+                    this.element = updateJSON(this.element, aff);
+
+                    const visibility = this.element['1240'].visibility;
+                    const valueOptions = this.element.valueOptions || [
+                      { key: true, label: 'True' },
+                      { key: false, label: 'False' },
+                    ];
+                    const isCaptionVisible =
+                      visibility ===
+                        VISIBILITY_ENUM.LABEL_WITH_VALUE_AND_CAPTION ||
+                      visibility === VISIBILITY_ENUM.VALUE_WITH_CAPTION;
+
+                    if (isCaptionVisible) {
+                      const trueOption = valueOptions.find(
+                        (option) => option.key == true,
+                      );
+                      const falseOption = valueOptions.find(
+                        (option) => option.key == false,
+                      );
+
+                      if (this.element.fValue) {
+                        this.captionLabel = trueOption?.label ?? 'True';
+                      } else {
+                        this.captionLabel = falseOption?.label ?? 'False';
+                      }
+                    }
+                    console.log('$VALUS SETTOGGLE ', row, this.element);
+                  }
+                });
+              }
+            });
+          }
+        });
     }
   }
 
@@ -248,7 +315,7 @@ export class ToggleComponent
     }
     // setTimeout(() => { //why timeout
     this.commonService.callCta(this.element);
-    console.log('$toggle cta ', this.element);
+    // console.log('$toggle cta ', this.element);
     // }, 500);
   };
 

@@ -8,6 +8,7 @@ import {
   applyAffectee,
   isNotPresent,
   parseTypeSelectionAndM2MField,
+  isPresent,
 } from 'src/app/utilities/helpers';
 import { CONFIG } from 'src/app/utilities/constants/constants';
 
@@ -41,7 +42,7 @@ export class SocketService {
         window.location.hostname == 'localhost' ||
         window.location.hostname.includes('192.168.1.29')
       ) {
-        socketUrl = 'https://uatapp.eazyiot.in/';
+        socketUrl = 'https://app.eazyiot.in/';
       }
       this.socket = io(socketUrl, {
         transports: ['websocket'], // Only allow WebSocket transport
@@ -84,6 +85,8 @@ export class SocketService {
             // console.log('UPDATING TABLE DATA: ', col.key,valueReturn);
             fValue[col.key as string] = valueReturn;
           });
+          console.log('$socket receiveed in list ', commonService);
+          commonService?.setTableCardValueChanges({});
           // console.log(' RECEIVED TABLE DATA:', message.data, tableData);
 
           // }
@@ -162,7 +165,9 @@ export class SocketService {
         }
       });
     }
-
+    if (isPresent(columnData)) {
+      columnData = structuredClone(columnData);
+    }
     return this.socket;
     // }
   }

@@ -129,7 +129,7 @@ export class ContainerComponent {
   headerContents: any;
   partialEdit: any;
   readSource: any;
-    m2mTableType: any;
+  m2mTableType: any;
   constructor(
     private commonService: CommonService,
     private backendService: BackendService,
@@ -1046,7 +1046,7 @@ export class ContainerComponent {
                   data['gridKey'] = this.gridKey;
                   data['layout'] = itemComponent;
                   data['typeId'] = this.viewMapType;
-                  data['type']='addExistingField';
+                  data['type'] = 'addExistingField';
                   data['queryfType'] = [6, 8, 19];
 
                   //send typeId in type-specific collections for filtering existing fields
@@ -1489,13 +1489,15 @@ export class ContainerComponent {
       ) {
         this.headerContents = result.item.data[0]['headerContents'];
       }
-      if(result &&
+      if (
+        result &&
         result.item &&
         result.item.data[0] &&
-        isPresent(result.item.data[0]['m2mTableType'])&&
-        result.item.data[0]['m2mTableType']!=null){
-          this.m2mTableType=result.item.data[0]['m2mTableType']
-        }
+        isPresent(result.item.data[0]['m2mTableType']) &&
+        result.item.data[0]['m2mTableType'] != null
+      ) {
+        this.m2mTableType = result.item.data[0]['m2mTableType'];
+      }
       if (
         result &&
         result.item &&
@@ -1518,7 +1520,7 @@ export class ContainerComponent {
         const fieldName = result.item.data[0].name;
         const fieldkey = result.item.data[0].key;
         const fType = result.item.data[0].fType;
-        console.log('finalnewfieldmodal', fieldName, fieldkey,this.m2mTableType);
+        console.log('finalnewfieldmodal', fieldName, fieldkey);
 
         // this.onEmptyCellContainer(updatedItem, layout, id, type)
         // this.onEmptyCellContainer(item, itemComponent);
@@ -1527,12 +1529,11 @@ export class ContainerComponent {
           const dialogRef = this.dialog.open(RelatedModalComponent, {
             height: '539px',
             width: '320px',
-            data: { buttonId: inputId, m2mTableType:this.m2mTableType },
+            data: { buttonId: inputId, m2mTableType: this.m2mTableType },
           });
 
           this.dialogFieldDropped = false;
           dialogRef.afterClosed().subscribe((result) => {
-            console.log("Received this data from new fields modal for data table",result)
             if (
               result?.buttonId &&
               result.buttonId != undefined &&
@@ -1598,21 +1599,23 @@ export class ContainerComponent {
               }
               //many to many
               else if (result.buttonId == '8') {
-                let relations={}
-                if( result.m2mTableType!=null&&result.m2mTableType==1){
-                relations = {
-                  source: result.object.key,
-                  queryKey: '_id',
-                  projectionKey: 'name',
-                };
-              }
-              else if(result.m2mTableType!=null&&result.m2mTableType==0){
-                relations = {
-                  source: result.object.key,
-                  queryKey: 'id',
-                  projectionKey: 'name',
-                };
-              }
+                let relations = {};
+                if (result.m2mTableType != null && result.m2mTableType == 1) {
+                  relations = {
+                    source: result.object.key,
+                    queryKey: '_id',
+                    projectionKey: 'name',
+                  };
+                } else if (
+                  result.m2mTableType != null &&
+                  result.m2mTableType == 0
+                ) {
+                  relations = {
+                    source: result.object.key,
+                    queryKey: 'id',
+                    projectionKey: 'name',
+                  };
+                }
                 fieldData[0].dbConfig.source = result.object.key;
                 fieldData[0] = { ...fieldData[0], fType: 100 };
 

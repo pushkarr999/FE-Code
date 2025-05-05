@@ -230,7 +230,15 @@
                                 : ''
                             "
                           >
-                            {{ row[column.value.key] }}
+                            <app-label-text
+                              [item]="column.value"
+                              [element]="column.value"
+                              [tableInput]="row[column?.value?.key || '_id']"
+                              [fromTable]="true"
+                              [insideTableCard]="false"
+                              [rowId]="row['idx'] || row['_id']"
+                              [tableId]="element['_id'] + ''"
+                            ></app-label-text>
                           </div>
                         </ng-container>
 
@@ -259,6 +267,15 @@
                               [element]="column.value"
                               [tableInput]="row[column?.value?.key || '_id']"
                               [fromTable]="true"
+                              [insideTableCard]="false"
+                              [rowId]="row['idx'] || row['_id']"
+                              [tableId]="element['_id'] + ''"
+                              [insideTableCard]="false"
+                              [rowId]="row['idx'] || row['_id']"
+                              [tableId]="element['_id'] + ''"
+                              [insideTableCard]="false"
+                              [rowId]="row['idx'] || row['_id']"
+                              [tableId]="element['_id'] + ''"
                             ></app-label-text>
                           </div>
                         </ng-container>
@@ -286,6 +303,9 @@
                               [item]="column.value"
                               [format]="column.value['1240'].unixFormat"
                               [tableInput]="row[column?.value?.key || '_id']"
+                              [insideTableCard]="false"
+                              [rowId]="row['idx'] || row['_id']"
+                              [tableId]="element['_id'] + ''"
                             ></app-readable-date-time>
                           </div>
                         </ng-container>
@@ -302,6 +322,9 @@
                           <app-icon
                             [element]="column.value"
                             [resourceId]="row['_id']"
+                            [insideTableCard]="false"
+                            [rowId]="row['idx'] || row['_id']"
+                            [tableId]="element['_id'] + ''"
                           ></app-icon>
                         </div>
                         <div
@@ -315,6 +338,12 @@
                         >
                           <app-font-awesome-icon
                             [element]="column.value"
+                            [insideTableCard]="false"
+                            [rowId]="row['idx'] || row['_id']"
+                            [tableId]="element['_id'] + ''"
+                            [insideTableCard]="false"
+                            [rowId]="row['idx'] || row['_id']"
+                            [tableId]="element['_id'] + ''"
                           ></app-font-awesome-icon>
                         </div>
                         <div
@@ -329,6 +358,18 @@
                           <app-button
                             [element]="column.value"
                             [resourceId]="row['_id']"
+                            [insideTableCard]="false"
+                            [insideTable]="true"
+                            [rowId]="row['idx'] || row['_id']"
+                            [tableInput]="row[column?.value?.key || '_id']"
+                            [tableId]="element['_id'] + ''"
+                            [id]="column.value._id"
+                            [insideTableCard]="false"
+                            [insideTable]="true"
+                            [rowId]="row['idx'] || row['_id']"
+                            [tableInput]="row[column?.value?.key || '_id']"
+                            [tableId]="element['_id'] + ''"
+                            [id]="column.value._id"
                           ></app-button>
                         </div>
 
@@ -346,6 +387,9 @@
                             [element]="column.value"
                             [tableInput]="row[column?.value?.key || '_id']"
                             [magicModeEnabled]="magicModeEnabled"
+                            [insideTableCard]="false"
+                            [rowId]="row['idx'] || row['_id']"
+                            [tableId]="element['_id'] + ''"
                           ></app-textbox>
                         </div>
                         <div
@@ -372,6 +416,12 @@
                             [element]="column.value"
                             [tableInput]="row[column?.value?.key || '_id']"
                             [magicModeEnabled]="magicModeEnabled"
+                            [insideTableCard]="false"
+                            [rowId]="row['idx'] || row['_id']"
+                            [tableId]="element['_id'] + ''"
+                            [insideTableCard]="false"
+                            [rowId]="row['idx'] || row['_id']"
+                            [tableId]="element['_id'] + ''"
                           ></app-textarea>
                         </div>
 
@@ -389,15 +439,19 @@
                           }"
                         >
                           <!-- [tableInput]="
-                            getDropdownValues(
-                              row[column?.value?.key || '_id'],
-                              column.value
-                            )
-                          " -->
+                          getDropdownValues(
+                            row[column?.value?.key || '_id'],
+                            column.value
+                          )
+                        " -->
                           <app-dropdown
                             [magicModeEnabled]="magicModeEnabled"
                             [element]="column.value"
                             [valueOptions]="row[column?.value?.key || '_id']"
+                            [insideTableCard]="false"
+                            [rowId]="row['idx'] || row['_id']"
+                            [tableId]="element['_id'] + ''"
+                            [insideTable]="true"
                           ></app-dropdown>
                         </div>
 
@@ -417,6 +471,10 @@
                             [tableInput]="
                               row[column?.value?.key || '_id'] || false
                             "
+                            [insideTable]="true"
+                            [insideTableCard]="false"
+                            [rowId]="row['idx'] || row['_id']"
+                            [tableId]="element['_id'] + ''"
                           ></app-toggle>
                         </div>
 
@@ -433,23 +491,10 @@
                           <app-chips
                             [tableInput]="row[column?.value?.key || '_id']"
                             [element]="column.value"
+                            [insideTableCard]="false"
+                            [rowId]="row['idx'] || row['_id']"
+                            [tableId]="element['_id'] + ''"
                           ></app-chips>
-                        </div>
-
-                        <div
-                          *ngIf="
-                            column.value['1240'].valRepresentation &&
-                            column.value['1240'].valRepresentation !==
-                              undefined &&
-                            VAL_REPRESENTATION[
-                              column.value['1240'].valRepresentation
-                            ] === 'CHIP'
-                          "
-                        >
-                          <app-chip
-                            [tableInput]="row[column?.value?.key || '_id']"
-                            [element]="column.value"
-                          ></app-chip>
                         </div>
 
                         <div
@@ -467,6 +512,10 @@
                             [element]="column.value"
                             [magicModeEnabled]="magicModeEnabled"
                             [tableInput]="row[column?.value?.key || '_id']"
+                            [insideTableCard]="false"
+                            [insideTable]="true"
+                            [rowId]="row['idx'] || row['_id']"
+                            [tableId]="element['_id'] + ''"
                           ></app-date-time-picker>
                         </div>
 
@@ -485,6 +534,10 @@
                             [magicModeEnabled]="magicModeEnabled"
                             [fValue]="row[column?.value?.key || '_id']"
                             [tableInput]="row[column?.value?.key || '_id']"
+                            [insideTableCard]="false"
+                            [rowId]="row['idx'] || row['_id']"
+                            [insideTable]="true"
+                            [tableId]="element['_id'] + ''"
                           ></app-timepicker>
                         </div>
 
@@ -503,6 +556,10 @@
                             [magicModeEnabled]="magicModeEnabled"
                             [fValue]="row[column?.value?.key || '_id']"
                             [tableInput]="row[column?.value?.key || '_id']"
+                            [insideTable]="true"
+                            [insideTableCard]="false"
+                            [rowId]="row['idx'] || row['_id']"
+                            [tableId]="element['_id'] + ''"
                           ></app-date-picker>
                         </div>
 
@@ -521,6 +578,10 @@
                             [element]="column.value"
                             [magicModeEnabled]="magicModeEnabled"
                             [valueOptions]="row[column?.value?.key || '_id']"
+                            [insideTableCard]="false"
+                            [insideTable]="true"
+                            [rowId]="row['idx'] || row['_id']"
+                            [tableId]="element['_id'] + ''"
                           ></app-dropdown>
                         </div>
 
@@ -538,6 +599,14 @@
                             [element]="column.value"
                             [magicModeEnabled]="magicModeEnabled"
                             [tableInput]="row[column?.value?.key || '_id']"
+                            [insideTableCard]="false"
+                            [rowId]="row['idx'] || row['_id']"
+                            [insideTable]="true"
+                            [tableId]="element['_id'] + ''"
+                            [insideTableCard]="false"
+                            [rowId]="row['idx'] || row['_id']"
+                            [insideTable]="true"
+                            [tableId]="element['_id'] + ''"
                           ></app-textbox>
                         </div>
 
@@ -554,169 +623,190 @@
                           <app-toggle-chip
                             [tableInput]="row[column?.value?.key || '_id']"
                             [element]="column.value"
+                            [insideTableCard]="false"
+                            [rowId]="row['idx'] || row['_id']"
+                            [insideTable]="true"
+                            [tableId]="element['_id'] + ''"
                           ></app-toggle-chip>
                         </div>
-
-                        <!-- <div *ngIf="
+                        <div
+                          *ngIf="
                             column.value['1240'].valRepresentation !==
                               undefined &&
                             VAL_REPRESENTATION[
                               column.value['1240'].valRepresentation
                             ] === 'ICON'
-                          ">
-                            <app-icon [element]="column.value['1240']" [resourceId]="row['_id']"></app-icon>
-                          </div> -->
+                          "
+                        >
+                          <app-icon
+                            [element]="column.value"
+                            [resourceId]="row['_id']"
+                            [insideTableCard]="false"
+                            [rowId]="row['idx'] || row['_id']"
+                            [tableId]="element['_id'] + ''"
+                            [insideTable]="true"
+                          ></app-icon>
+                        </div>
                         <!-- <div *ngIf="
-                            column.value['1240'].valRepresentation !==
-                              undefined &&
-                            VAL_REPRESENTATION[
-                              column.value['1240'].valRepresentation
-                            ] === 'BUTTON'
-                          ">
-                            <app-button [element]="column.value['1240']" [resourceId]="row['_id']"></app-button>
-                          </div> -->
+                          column.value['1240'].valRepresentation !==
+                            undefined &&
+                          VAL_REPRESENTATION[
+                            column.value['1240'].valRepresentation
+                          ] === 'ICON'
+                        ">
+                          <app-icon [element]="column.value['1240']" [resourceId]="row['_id']"></app-icon>
+                        </div> -->
+                        <!-- <div *ngIf="
+                          column.value['1240'].valRepresentation !==
+                            undefined &&
+                          VAL_REPRESENTATION[
+                            column.value['1240'].valRepresentation
+                          ] === 'BUTTON'
+                        ">
+                          <app-button [element]="column.value['1240']" [resourceId]="row['_id']"></app-button>
+                        </div> -->
 
                         <!-- <div *ngIf="
-                            column.value['1240'].valRepresentation &&
-                            column.value['1240'].valRepresentation !==
-                              undefined &&
-                            VAL_REPRESENTATION[
-                              column.value['1240'].valRepresentation
-                            ] === 'TEXTBOX'
-                          ">
-                            <app-textbox (valueChange)="setProperty($event, j)" [element]="column.value"
-                              [tableInput]="row[column?.value?.key || '_id']"
-                              [magicModeEnabled]="magicModeEnabled"></app-textbox>
-                          </div> -->
+                          column.value['1240'].valRepresentation &&
+                          column.value['1240'].valRepresentation !==
+                            undefined &&
+                          VAL_REPRESENTATION[
+                            column.value['1240'].valRepresentation
+                          ] === 'TEXTBOX'
+                        ">
+                          <app-textbox (valueChange)="setProperty($event, j)" [element]="column.value"
+                            [tableInput]="row[column?.value?.key || '_id']"
+                            [magicModeEnabled]="magicModeEnabled"></app-textbox>
+                        </div> -->
 
                         <!-- <div *ngIf="
-                            column.value['1240'].valRepresentation &&
-                            column.value['1240'].valRepresentation !==
-                              undefined &&
-                            VAL_REPRESENTATION[
-                              column.value['1240'].valRepresentation
-                            ] === 'DROPDOWN'
-                          " [ngStyle]="{
-                            'max-width':'80%'
-                          }">
-                            <app-dropdown [magicModeEnabled]="magicModeEnabled" [element]="column.value"
-                              (valueChange)="setProperty($event, j)"
-                              [tableInput]="row[column?.value?.key || '_id']"></app-dropdown>
-                          </div> -->
+                          column.value['1240'].valRepresentation &&
+                          column.value['1240'].valRepresentation !==
+                            undefined &&
+                          VAL_REPRESENTATION[
+                            column.value['1240'].valRepresentation
+                          ] === 'DROPDOWN'
+                        " [ngStyle]="{
+                          'max-width':'80%'
+                        }">
+                          <app-dropdown [magicModeEnabled]="magicModeEnabled" [element]="column.value"
+                            (valueChange)="setProperty($event, j)"
+                            [tableInput]="row[column?.value?.key || '_id']"></app-dropdown>
+                        </div> -->
 
                         <!-- <div *ngIf="
-                            column.value['1240'].valRepresentation &&
-                            column.value['1240'].valRepresentation !==
-                              undefined &&
-                            VAL_REPRESENTATION[
-                              column.value['1240'].valRepresentation
-                            ] === 'TOGGLE'
-                          ">
-                            <app-toggle [magicModeEnabled]="magicModeEnabled" [element]="column.value"
-                              (valueChange)="setProperty($event, j)"
-                              [tableInput]="row[column?.value?.key || '_id']"></app-toggle>
-                          </div> -->
+                          column.value['1240'].valRepresentation &&
+                          column.value['1240'].valRepresentation !==
+                            undefined &&
+                          VAL_REPRESENTATION[
+                            column.value['1240'].valRepresentation
+                          ] === 'TOGGLE'
+                        ">
+                          <app-toggle [magicModeEnabled]="magicModeEnabled" [element]="column.value"
+                            (valueChange)="setProperty($event, j)"
+                            [tableInput]="row[column?.value?.key || '_id']"></app-toggle>
+                        </div> -->
 
                         <!-- <div *ngIf="
-                            column.value['1240'].valRepresentation &&
-                            column.value['1240'].valRepresentation !==
-                              undefined &&
-                            VAL_REPRESENTATION[
-                              column.value['1240'].valRepresentation
-                            ] === 'CHIP'
-                          "> (valueChange)="setProperty($event, j)" 
-                            <app-chips 
-                              [tableInput]="row[column?.value?.key || '_id']" [element]="column.value"></app-chips>
-                          </div> -->
+                          column.value['1240'].valRepresentation &&
+                          column.value['1240'].valRepresentation !==
+                            undefined &&
+                          VAL_REPRESENTATION[
+                            column.value['1240'].valRepresentation
+                          ] === 'CHIP'
+                        "> (valueChange)="setProperty($event, j)"
+                          <app-chips
+                            [tableInput]="row[column?.value?.key || '_id']" [element]="column.value"></app-chips>
+                        </div> -->
 
                         <!-- <div *ngIf="
-                            column.value['1240'].valRepresentation &&
-                            column.value['1240'].valRepresentation !==
-                              undefined &&
-                            VAL_REPRESENTATION[
-                              column.value['1240'].valRepresentation
-                            ] === 'CHIP'
-                          ">
-                            <app-chip (valueChange)="setProperty($event, j)"
-                              [tableInput]="row[column?.value?.key || '_id']" [element]="column.value"></app-chip>
-                          </div> -->
+                          column.value['1240'].valRepresentation &&
+                          column.value['1240'].valRepresentation !==
+                            undefined &&
+                          VAL_REPRESENTATION[
+                            column.value['1240'].valRepresentation
+                          ] === 'CHIP'
+                        ">
+                          <app-chip (valueChange)="setProperty($event, j)"
+                            [tableInput]="row[column?.value?.key || '_id']" [element]="column.value"></app-chip>
+                        </div> -->
 
                         <!-- <div *ngIf="
-                            column.value['1240'].valRepresentation &&
-                            column.value['1240'].valRepresentation !==
-                              undefined &&
-                            VAL_REPRESENTATION[
-                              column.value['1240'].valRepresentation
-                            ] === 'DATE_TIME_PICKER'
-                          ">
-                            <app-date-time-picker [fValue]="row[column?.value?.key || '_id']" [element]="column.value"
-                              [magicModeEnabled]="magicModeEnabled" (valueChange)="setProperty($event, j)"
-                              [tableInput]="row[column?.value?.key || '_id']"></app-date-time-picker>
-                          </div> -->
+                          column.value['1240'].valRepresentation &&
+                          column.value['1240'].valRepresentation !==
+                            undefined &&
+                          VAL_REPRESENTATION[
+                            column.value['1240'].valRepresentation
+                          ] === 'DATE_TIME_PICKER'
+                        ">
+                          <app-date-time-picker [fValue]="row[column?.value?.key || '_id']" [element]="column.value"
+                            [magicModeEnabled]="magicModeEnabled" (valueChange)="setProperty($event, j)"
+                            [tableInput]="row[column?.value?.key || '_id']"></app-date-time-picker>
+                        </div> -->
 
                         <!-- <div *ngIf="
-                            column.value['1240'].valRepresentation &&
-                            column.value['1240'].valRepresentation !==
-                              undefined &&
-                            VAL_REPRESENTATION[
-                              column.value['1240'].valRepresentation
-                            ] === 'TIME_PICKER'
-                          ">
-                            <app-timepicker [element]="column.value" [magicModeEnabled]="magicModeEnabled"
-                              [fValue]="row[column?.value?.key || '_id']" (valueChange)="setProperty($event, j)"
-                              [tableInput]="row[column?.value?.key || '_id']"></app-timepicker>
-                          </div> -->
+                          column.value['1240'].valRepresentation &&
+                          column.value['1240'].valRepresentation !==
+                            undefined &&
+                          VAL_REPRESENTATION[
+                            column.value['1240'].valRepresentation
+                          ] === 'TIME_PICKER'
+                        ">
+                          <app-timepicker [element]="column.value" [magicModeEnabled]="magicModeEnabled"
+                            [fValue]="row[column?.value?.key || '_id']" (valueChange)="setProperty($event, j)"
+                            [tableInput]="row[column?.value?.key || '_id']"></app-timepicker>
+                        </div> -->
 
                         <!-- <div *ngIf="
-                            column.value['1240'].valRepresentation &&
-                            column.value['1240'].valRepresentation !==
-                              undefined &&
-                            VAL_REPRESENTATION[
-                              column.value['1240'].valRepresentation
-                            ] === 'DATE_PICKER'
-                          ">
-                            <app-date-picker [element]="column.value" [magicModeEnabled]="magicModeEnabled"
-                              [fValue]="row[column?.value?.key || '_id']" (valueChange)="setProperty($event, j)"
-                              [tableInput]="row[column?.value?.key || '_id']"></app-date-picker>
-                          </div> -->
+                          column.value['1240'].valRepresentation &&
+                          column.value['1240'].valRepresentation !==
+                            undefined &&
+                          VAL_REPRESENTATION[
+                            column.value['1240'].valRepresentation
+                          ] === 'DATE_PICKER'
+                        ">
+                          <app-date-picker [element]="column.value" [magicModeEnabled]="magicModeEnabled"
+                            [fValue]="row[column?.value?.key || '_id']" (valueChange)="setProperty($event, j)"
+                            [tableInput]="row[column?.value?.key || '_id']"></app-date-picker>
+                        </div> -->
 
                         <!-- <div *ngIf="
-                            column.value['1240'].valRepresentation &&
-                            column.value['1240'].valRepresentation !==
-                              undefined &&
-                            VAL_REPRESENTATION[
-                              column.value['1240'].valRepresentation
-                            ] === 'MULTI_DROPDOWN'
-                          ">
-                            <app-dropdown (valueChange)="setProperty($event, j)"
-                              [tableInput]="row[column?.value?.key || '_id']" [element]="column.value"
-                              [magicModeEnabled]="magicModeEnabled"></app-dropdown>
-                          </div> -->
+                          column.value['1240'].valRepresentation &&
+                          column.value['1240'].valRepresentation !==
+                            undefined &&
+                          VAL_REPRESENTATION[
+                            column.value['1240'].valRepresentation
+                          ] === 'MULTI_DROPDOWN'
+                        ">
+                          <app-dropdown (valueChange)="setProperty($event, j)"
+                            [tableInput]="row[column?.value?.key || '_id']" [element]="column.value"
+                            [magicModeEnabled]="magicModeEnabled"></app-dropdown>
+                        </div> -->
 
                         <!-- <div *ngIf="
-                            column.value['1240'].valRepresentation &&
-                            column.value['1240'].valRepresentation !==
-                              undefined &&
-                            VAL_REPRESENTATION[
-                              column.value['1240'].valRepresentation
-                            ] === 'COPY_TEXTBOX'
-                          ">
-                            <app-textbox [element]="column.value" [magicModeEnabled]="magicModeEnabled"
-                              (valueChange)="setProperty($event, j)"
-                              [tableInput]="row[column?.value?.key || '_id']"></app-textbox>
-                          </div> -->
+                          column.value['1240'].valRepresentation &&
+                          column.value['1240'].valRepresentation !==
+                            undefined &&
+                          VAL_REPRESENTATION[
+                            column.value['1240'].valRepresentation
+                          ] === 'COPY_TEXTBOX'
+                        ">
+                          <app-textbox [element]="column.value" [magicModeEnabled]="magicModeEnabled"
+                            (valueChange)="setProperty($event, j)"
+                            [tableInput]="row[column?.value?.key || '_id']"></app-textbox>
+                        </div> -->
 
                         <!-- <div *ngIf="
-                            column.value['1240'].valRepresentation &&
-                            column.value['1240'].valRepresentation !==
-                              undefined &&
-                            VAL_REPRESENTATION[
-                              column.value['1240'].valRepresentation
-                            ] === 'TOGGLE_CHIP'
-                          ">
-                            <app-toggle-chip (valueChange)="setProperty($event, j)"
-                              [tableInput]="row[column?.value?.key || '_id']" [element]="column.value"></app-toggle-chip>
-                          </div> -->
+                          column.value['1240'].valRepresentation &&
+                          column.value['1240'].valRepresentation !==
+                            undefined &&
+                          VAL_REPRESENTATION[
+                            column.value['1240'].valRepresentation
+                          ] === 'TOGGLE_CHIP'
+                        ">
+                          <app-toggle-chip (valueChange)="setProperty($event, j)"
+                            [tableInput]="row[column?.value?.key || '_id']" [element]="column.value"></app-toggle-chip>
+                        </div> -->
 
                         <div
                           style="padding-left: 20px !important; padding: 5px"

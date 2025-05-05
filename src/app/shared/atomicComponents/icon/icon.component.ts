@@ -11,6 +11,7 @@ import { Router } from '@angular/router';
 import { CompactType, DisplayGrid, GridType } from 'angular-gridster2';
 import { Subscription } from 'rxjs';
 import { CommonService } from 'src/app/core/commonServices/common.service';
+import { isPresent, updateJSON } from 'src/app/utilities/helpers';
 import FieldInterface from 'src/app/utilities/interfaces/field.interface';
 
 @Component({
@@ -27,14 +28,27 @@ export class IconComponent implements OnDestroy {
   @Input() parentPolicy!: any;
   @Input() isWidgetRenderer = false;
   @Input() gridKey: string = '';
-
+  @Input() insideTableCard: boolean = false;
+  @Input() insideTable: boolean = false;
+  @Input() rowId!: number;
+  @Input() tableId!: string;
+  tableCardAffectedChangesSubscription!: Subscription;
   @ViewChild('menuIcon') menuIcon!: MatMenu;
   isMenuOpen: boolean = false;
   menuRowHeight: number = 0;
   @ViewChild(MatMenuTrigger) trigger!: MatMenuTrigger;
   fullScreenSubscription!: Subscription;
 
-  constructor(private commonService: CommonService, private router: Router) {}
+  constructor(
+    private commonService: CommonService,
+    private router: Router,
+  ) {}
+  ngOnDestroy() {
+    if (this.tableCardAffectedChangesSubscription) {
+      this.tableCardAffectedChangesSubscription.unsubscribe();
+    }
+ this.fullScreenSubscription?.unsubscribe();
+  }
   ngOnInit() {
     if (
       this.router.url.includes('magic=true') &&
@@ -66,10 +80,37 @@ export class IconComponent implements OnDestroy {
         }
       }
     }
+    if (this.insideTable) {
+      this.tableCardAffectedChangesSubscription = this.commonService
+        .getTableCardAffectedChanges()
+        .subscribe((table: FieldInterface) => {
+          console.log(
+            '$tableCardAffectedChangesSubscription ',
+            this.element.name,
+            table._id,
+            this.rowId,
+            this.tableId,
+          );
+          if (table._id == this.tableId) {
+            table.fValue.forEach((row: any) => {
+              if (
+                (row.idx == this.rowId || row._id == this.rowId) &&
+                isPresent(row?.$affected)
+              ) {
+                row?.$affected?.forEach((aff: any) => {
+                  if (aff.key == this.element.key) {
+                    this.element = structuredClone(this.element);
+                    this.element = updateJSON(this.element, aff);
+                    console.log('$VALUS SET ', row, this.element);
+                  }
+                });
+              }
+            });
+          }
+        });
+    }
   }
-  ngOnDestroy(): void {
-    this.fullScreenSubscription?.unsubscribe();
-  }
+
   ngOnChanges(changes: SimpleChanges) {
     console.log('Changes detected in icon');
   }
@@ -82,7 +123,7 @@ export class IconComponent implements OnDestroy {
     return (
       this.element['1240'].childs &&
       (Object.values(this.element['1240'].childs).some(
-        (child: any) => child['1240'].isVisible == true
+        (child: any) => child['1240'].isVisible == true,
       ) as any)
     );
   }

@@ -95,13 +95,13 @@
         element[1240].visibility !== undefined &&
         element[1240].visibility !== VISIBILITY_ENUM['LABEL']) ||
         (element.visibility !== undefined &&
-          element.visibility !== VISIBILITY_ENUM['LABEL'])) && (element.edit?.isEditable && !magicModeEnabled)
+          element.visibility !== VISIBILITY_ENUM['LABEL'])) &&
+      element.edit?.isEditable &&
+      !magicModeEnabled
     "
     [ngStyle]="{
       cursor:
-        element.edit &&
-        element.edit.isEditable &&
-        (!magicModeEnabled)
+        element.edit && element.edit.isEditable && !magicModeEnabled
           ? 'text'
           : 'not-allowed',
     }"
@@ -125,9 +125,7 @@
         [disabled]="!element.edit?.isEditable || magicModeEnabled"
         [ngStyle]="{
           cursor:
-            element.edit &&
-            element.edit.isEditable &&
-            (!magicModeEnabled)
+            element.edit && element.edit.isEditable && !magicModeEnabled
               ? 'text'
               : 'not-allowed',
         }"
@@ -163,9 +161,7 @@
     ]"
     [ngStyle]="{
       cursor:
-        element.edit &&
-        element.edit.isEditable &&
-        (!magicModeEnabled)
+        element.edit && element.edit.isEditable && !magicModeEnabled
           ? 'text'
           : 'not-allowed',
     }"
@@ -175,7 +171,8 @@
         element[1240].visibility !== undefined &&
         element[1240].visibility !== VISIBILITY_ENUM['LABEL']) ||
         (element.visibility !== undefined &&
-          element.visibility !== VISIBILITY_ENUM['LABEL'])) && (!element.edit?.isEditable)
+          element.visibility !== VISIBILITY_ENUM['LABEL'])) &&
+      !element.edit?.isEditable
     "
   >
     <div
@@ -197,9 +194,7 @@
         [disabled]="!element.edit?.isEditable || magicModeEnabled"
         [ngStyle]="{
           cursor:
-            element.edit &&
-            element.edit.isEditable &&
-            (!magicModeEnabled)
+            element.edit && element.edit.isEditable && !magicModeEnabled
               ? 'text'
               : 'not-allowed',
         }"

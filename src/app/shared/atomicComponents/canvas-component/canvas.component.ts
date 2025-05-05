@@ -123,10 +123,11 @@ export class CanvasComponent implements OnInit, OnDestroy, AfterViewInit {
   constructor(
     private commonService: CommonService,
     private backendService: BackendService,
-    private snackBar: MatSnackBar
+    private snackBar: MatSnackBar,
   ) {}
   ngOnInit(): void {
     this.widgetPolicies = this.commonService.getWidgetPolicies();
+
     this.ctaSubscription = this.commonService
       .getCtaListener()
       .subscribe((element: FieldInterface) => {
@@ -143,7 +144,7 @@ export class CanvasComponent implements OnInit, OnDestroy, AfterViewInit {
           this.grid.disable();
           this.commonService.setCanvasState(
             this.toggleElement.key as string,
-            false
+            false,
           );
         }
       });
@@ -269,7 +270,7 @@ export class CanvasComponent implements OnInit, OnDestroy, AfterViewInit {
           flattenObj(this.element.childs[key]),
           fields,
           fieldViews,
-          extra
+          extra,
         );
         fieldViews = unflattenObject(fieldViews);
 
@@ -377,7 +378,7 @@ export class CanvasComponent implements OnInit, OnDestroy, AfterViewInit {
 
     this.commonService.setCanvasState(
       this.element.key as string,
-      toggleElement.fValue
+      toggleElement.fValue,
     );
   }
 

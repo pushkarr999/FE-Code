@@ -105,7 +105,7 @@ export class CommonService {
   viewMapModeEnabled: boolean = false;
 
   dashboardFieldviews: any = [];
-  dashboardChanged:boolean=false
+  dashboardChanged: boolean = false;
   fullScreenEnabled: boolean = false;
   private filterAndGroupByGridKey!: string;
 
@@ -203,6 +203,8 @@ export class CommonService {
   } | null = null;
   private userVerified = false;
   private applyAffected = new Subject<{ field: FieldInterface }>();
+  private tableCardValueChanges = new Subject<any>();
+  private tableCardAffectedChanges = new BehaviorSubject<any>({});
   private reCalulateContainer = new Subject();
   private reCalculateNavbar = new Subject();
   private magicNavbarDataSubscription = new Subject<any>();
@@ -240,7 +242,7 @@ export class CommonService {
   }
   updateOrInsertById(targetArray: any[], inputArray: any[]) {
     const updatedMap = new Map(
-      targetArray.map((item) => [item._id, { ...item }])
+      targetArray.map((item) => [item._id, { ...item }]),
     );
 
     inputArray.forEach((update) => {
@@ -259,22 +261,22 @@ export class CommonService {
     // Return as array
     return Array.from(updatedMap.values());
   }
-  getDashboardChanged(){
-    return this.dashboardChanged
+  getDashboardChanged() {
+    return this.dashboardChanged;
   }
-  setDashboardChanged(value:boolean){
-    this.dashboardChanged=value
+  setDashboardChanged(value: boolean) {
+    this.dashboardChanged = value;
   }
   setDashboardFieldviews(fieldviews: any[]) {
-this.setDashboardChanged(true)
+    this.setDashboardChanged(true);
     this.dashboardFieldviews = this.updateOrInsertById(
       this.dashboardFieldviews,
-      fieldviews
+      fieldviews,
     );
     console.log(
       '$setDashboardFieldviews ',
       this.dashboardFieldviews,
-      fieldviews
+      fieldviews,
     );
   }
   getDashboardFieldViews() {
@@ -403,7 +405,7 @@ this.setDashboardChanged(true)
     fields: FieldInterface[],
     fieldView: FieldInterface[],
     data: any,
-    isGeneric: boolean
+    isGeneric: boolean,
   ) {
     if (isGeneric) {
       this.genericViewInformation = {
@@ -589,7 +591,7 @@ this.setDashboardChanged(true)
     name: string;
   }[];
   private tableColumnsListener = new BehaviorSubject<typeof this.tableColumns>(
-    this.tableColumns
+    this.tableColumns,
   );
 
   private setDatainMagicNavbarlistener = new BehaviorSubject<any>({});
@@ -908,7 +910,7 @@ this.setDashboardChanged(true)
 
   setToken(
     accessToken: string,
-    refreshToken: string | null
+    refreshToken: string | null,
     // rememberMe: boolean | string,
   ) {
     let rememberMe = this.getRememberMe();
@@ -948,7 +950,7 @@ this.setDashboardChanged(true)
     } else {
       sessionStorage.setItem(
         'developerAccess',
-        JSON.stringify(developerAccess)
+        JSON.stringify(developerAccess),
       );
     }
   }
@@ -981,7 +983,7 @@ this.setDashboardChanged(true)
     } else {
       sessionStorage.setItem(
         'magicModeAccess',
-        JSON.stringify(magicModeAccess)
+        JSON.stringify(magicModeAccess),
       );
     }
   }
@@ -1270,7 +1272,7 @@ this.setDashboardChanged(true)
 
   setBreadcrumb(
     breadcrumb: BreadcrumbInterface[],
-    poppedItemArr?: BreadcrumbInterface[]
+    poppedItemArr?: BreadcrumbInterface[],
   ) {
     // if(breadcrumb.length > 1 && breadcrumb[0].name === 'toBeRemoved'){
     //     this.breadcrumb = breadcrumb.slice(1);
@@ -1288,7 +1290,7 @@ this.setDashboardChanged(true)
       const isExists = this.wholeBreadcrumb.find(
         (wBreadC) =>
           wBreadC.url === breadc.url &&
-          wBreadC.params.collectionId === breadc.params.collectionId
+          wBreadC.params.collectionId === breadc.params.collectionId,
       );
       if (!isExists) {
         this.wholeBreadcrumb.push(breadc);
@@ -1299,7 +1301,7 @@ this.setDashboardChanged(true)
       const isExists = this.wholeBreadcrumb.find(
         (wBreadC) =>
           wBreadC.url === poppedI.url &&
-          wBreadC.params.collectionId === poppedI.params.collectionId
+          wBreadC.params.collectionId === poppedI.params.collectionId,
       );
       if (!isExists) {
         this.wholeBreadcrumb.push(poppedI);
@@ -1310,7 +1312,7 @@ this.setDashboardChanged(true)
       if (this.breadcrumb.length > 0) {
         sessionStorage.setItem(
           'lastBreadcrumb',
-          JSON.stringify(this.breadcrumb)
+          JSON.stringify(this.breadcrumb),
         );
       }
       // if (this.poppedItem.length > 0) { //wrong logic
@@ -1514,7 +1516,7 @@ this.setDashboardChanged(true)
       name: string;
       _id: string;
       uniquecode: string;
-    } | null
+    } | null,
   ) {
     this.selectElementForAddResource = element;
   }
@@ -1537,6 +1539,20 @@ this.setDashboardChanged(true)
 
   getApplyAffectee() {
     return this.applyAffected.asObservable();
+  }
+  setTableCardValueChanges(row: any) {
+    this.tableCardValueChanges.next(row);
+  }
+
+  getTableCardValueChanges() {
+    return this.tableCardValueChanges.asObservable();
+  }
+  setTableCardAffectedChanges(row: any) {
+    this.tableCardAffectedChanges.next(row);
+  }
+
+  getTableCardAffectedChanges() {
+    return this.tableCardAffectedChanges.asObservable();
   }
 
   setReCalculateContainer(trigger: boolean) {

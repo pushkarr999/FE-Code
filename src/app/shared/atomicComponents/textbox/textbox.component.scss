@@ -108,6 +108,24 @@
   }
 }
 
+.disabledTb {
+  ::ng-deep .mdc-text-field--outlined {
+    --mdc-outlined-text-field-focus-outline-color: var(
+      --textbox-border-disabled-color
+    );
+    --mdc-outlined-text-field-outline-color: var(
+      --textbox-border-disabled-color
+    ) !important;
+    --mdc-outlined-text-field-hover-outline-color: var(
+      --textbox-border-disabled-color
+    );
+    --mdc-outlined-text-field-disabled-outline-color: var(
+      --textbox-border-disabled-color
+    );
+    background-color: white;
+  }
+}
+
 .textBox {
   ::ng-deep
     .mat-mdc-text-field-wrapper.mdc-text-field--outlined

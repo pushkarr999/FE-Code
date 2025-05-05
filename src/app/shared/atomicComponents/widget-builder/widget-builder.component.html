@@ -1,4 +1,3 @@
-
 <!-- 👇 CUSTOM LEGEND CONTAINER -->
 <div
   *ngIf="widgetTypeId !== ''"
@@ -20,6 +19,7 @@
   [ngStyle]="{ top: dataFetched ? '-100%' : '0' }"
   *ngIf="isError || widgetOptions?.series?.data?.length == 0"
 >
+  <!-- {{isError}} -->
   No Data Found
 </div>
 

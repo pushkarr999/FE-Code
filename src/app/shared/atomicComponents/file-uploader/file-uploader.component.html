@@ -1,0 +1,122 @@
+<div class="textboxContainer" [customStyle]="element">
+  <div
+    class="labelAndIcon"
+    [ngStyle]="{ cursor: magicModeEnabled ? 'pointer' : '' }"
+    *ngIf="
+      element &&
+      ((element[1240] &&
+        element[1240]?.visibility !== undefined &&
+        element[1240]?.visibility !== VISIBILITY_ENUM['VALUE']) ||
+        (element?.visibility !== undefined &&
+          element?.visibility !== VISIBILITY_ENUM['VALUE']))
+    "
+  >
+    <label
+      class="toggleLabel"
+      [ngStyle]="{ cursor: magicModeEnabled ? 'pointer' : '' }"
+      *ngIf="
+        element &&
+        ((element[1240] &&
+          element[1240]?.visibility !== undefined &&
+          element[1240]?.visibility !== VISIBILITY_ENUM['VALUE']) ||
+          (element?.visibility !== undefined &&
+            element?.visibility !== VISIBILITY_ENUM['VALUE']))
+      "
+      [ngClass]="{ 'disabled-label': element.edit && !element.edit.isEditable }"
+      #labelContent
+      [customToolTip]="tooltipText != undefined ? tooltipText : ''"
+      >{{ element.name }}
+    </label>
+    <!-- <span style="width: 1rem; align-items: end; position: relative"> </span> -->
+    <span
+      [ngStyle]="{ cursor: magicModeEnabled ? 'pointer' : 'default' }"
+      *ngIf="
+        element.name &&
+        element.name.length > 0 &&
+        element &&
+        ((element[1240] &&
+          element[1240]?.visibility !== undefined &&
+          element[1240]?.visibility ==
+            VISIBILITY_ENUM['LABEL_WITH_COLON_AND_VALUE']) ||
+          (element?.visibility !== undefined &&
+            element?.visibility ==
+              VISIBILITY_ENUM['LABEL_WITH_COLON_AND_VALUE']))
+      "
+      style="
+        font-size: 12px;
+        display: flex;
+        padding-right: 4px;
+        font-family: inherit;
+        color: inherit;
+        cursor: default;
+        font-size: inherit;
+      "
+    >
+      :
+    </span>
+    <mat-icon
+      *ngIf="
+        element &&
+        ((element[1240] &&
+          element[1240]?.visibility !== undefined &&
+          element[1240]?.visibility ==
+            VISIBILITY_ENUM['LABEL_WITH_COLON_AND_VALUE']) ||
+          element[1240]?.visibility == VISIBILITY_ENUM['LABEL'] ||
+          (element?.visibility !== undefined &&
+            element?.visibility ==
+              VISIBILITY_ENUM['LABEL_WITH_COLON_AND_VALUE']) ||
+          element?.visibility == VISIBILITY_ENUM['LABEL']) &&
+        element.help
+      "
+      [svgIcon]="'tooltip'"
+      style="height: 18px; width: 12px; align-items: center; display: flex"
+      [customToolTip]="element.help"
+    ></mat-icon>
+  </div>
+
+  <div class="file-upload-container" style="height: 24px; display: flex">
+    <p
+      *ngIf="element?.fValue?.length > 0"
+      style="
+        max-width: 186px;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+        overflow: hidden;
+        height: 24px;
+        margin: 0;
+        align-content: end;
+        text-decoration: underline;
+        color: #6c757d;
+      "
+      #el
+      [customToolTip]="checkIfTruncated(el) ? element.fValue[0]?.name : ''"
+    >
+      {{ element.fValue[0]?.name }}
+    </p>
+
+    <p
+      *ngIf="element?.fValue?.length > 1"
+      style="
+        max-width: 186px;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+        overflow: hidden;
+        height: 24px;
+        margin: 0;
+        align-content: end;
+        color: #6c757d;
+        margin-left: 2px;
+      "
+    >
+      +{{ element.fValue?.length - 1 }}
+    </p>
+
+    <mat-icon
+      (click)="openModal()"
+      [svgIcon]="'upload'"
+      class="fileIcons"
+      [ngStyle]="{ cursor: magicModeEnabled ? 'not-allowed' : 'pointer' }"
+      style="width: 24px; height: 24px; margin-left: 8px"
+    ></mat-icon>
+  </div>
+</div>

@@ -23,7 +23,7 @@ import { MatSnackBarModule } from '@angular/material/snack-bar';
     HttpClientModule,
     GridstackModule,
     MatMenuModule,
-    MatSnackBarModule
+    MatSnackBarModule,
   ],
   providers: [
     { provide: LocationStrategy, useClass: HashLocationStrategy },

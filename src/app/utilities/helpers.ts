@@ -650,7 +650,6 @@ export const addAffectee = (
   commonService: CommonService,
   componentPolicy: any = null,
 ) => {
-  console.log("Getting this policy in addAffectee",componentPolicy)
   // let navbarPolicy: any = commonService.getNavbarPolicy();
   let policy: any = commonService.getGridsterPolicy();
   let genericPolicy: any = commonService.getGenericGridsterPolicy();
@@ -3122,11 +3121,6 @@ export function parseTypeSelectionAndM2MField(
             ? value[element.key as string][keyOrId]
             : null;
         case REV_TYPE_ENUM['MANY2MANY']:
-          console.log(
-            'Type selection returning: ',
-            element,
-            value[element.key as string],
-          );
           // return ['00001392', '00001393'];
           return value[element.key as string];
         default:
@@ -3134,9 +3128,9 @@ export function parseTypeSelectionAndM2MField(
             ? value[element.key as string]
             : null;
       }
-    }
-    else if (
-      element[1240].valRepresentation === REV_VAL_REPRESENTATION['MULTI_DROPDOWN'] &&
+    } else if (
+      element[1240].valRepresentation ===
+        REV_VAL_REPRESENTATION['MULTI_DROPDOWN'] &&
       !table
     ) {
       switch (element.fType) {
@@ -3155,17 +3149,16 @@ export function parseTypeSelectionAndM2MField(
           ) {
             keyOrId = element.relation.queryKey;
           }
-          const data = value[element.key as string]
+          const data = value[element.key as string];
           element.valueOptions = data;
-          const values = data?.map((item:any) => item[keyOrId])
+          const values = data?.map((item: any) => item[keyOrId]);
           return values;
         default:
           return value[element.key as string] != undefined
             ? value[element.key as string]
             : null;
       }
-    }
-     else if (
+    } else if (
       element[1240].valRepresentation ==
       REV_VAL_REPRESENTATION['READABLE_DATE_TIME']
     ) {
@@ -3184,7 +3177,7 @@ export function parseTypeSelectionAndM2MField(
       } else {
         const formatedValue = formatUnixTimestamp(
           value[element.key as string],
-          element['1240'].unixFormat || 'DD-MM-YY HH:mm:SS a',
+          element['1240'].unixFormat || 'DD-MM-YY, HH:mm:SS a',
         );
         return formatedValue;
       }
@@ -3583,16 +3576,21 @@ function isValidFormattedDate(dateStr: string, format: string): boolean {
     hh: '\\d{2}',
     mm: '\\d{2}',
     SS: '\\d{2}',
-    A: 'AM|PM',
-    a: 'am|pm',
+    A: '(AM|PM)',
+    a: '(am|pm)',
   };
 
-  const regexStr = format.replace(
+  // Escape non-format characters (like "-", ":", ",", etc.)
+  const escapedFormat = format.replace(/([.*+?^=!:${}()|\[\]\/\\])/g, '\\$1');
+
+  // Replace format tokens with regex equivalents
+  const regexStr = escapedFormat.replace(
     /YYYY|YY|MMMM|MMM|MM|WW|DDDD|DDD|DD|HH|hh|mm|SS|A|a/g,
     (match) => formatRegexMap[match] || match,
   );
 
-  return new RegExp(`^${regexStr}$`).test(dateStr);
+  const regex = new RegExp(`^${regexStr}$`);
+  return regex.test(dateStr);
 }
 
 export function formatUnixTimestamp(timestamp: any, format: string) {
@@ -4372,6 +4370,7 @@ export function applyAffectedv2(
   commonService?: CommonService,
   resize = false,
   checkPolicy?: boolean,
+  rowValue?: any,
 ) {
   const aff = data.field;
   const commonservice = new CommonService();
@@ -4387,7 +4386,7 @@ export function applyAffectedv2(
     //   action: string;
     // }>;
     if (aff) {
-      let fieldDef;
+      let fieldDef: any;
       if (aff.ref_id.indexOf('header') != -1) {
         if (
           genericPolicy != undefined &&
@@ -4411,6 +4410,7 @@ export function applyAffectedv2(
         //   fieldDef = findFieldByKeyInPolicy(aff, navbarPolicy['header']);
         // }
       }
+
       if (!fieldDef && aff.ref_id.indexOf('body') != -1) {
         if (
           fieldDef == undefined &&
@@ -4469,11 +4469,13 @@ export function applyAffectedv2(
           fieldDef = findFieldByKeyInPolicy(aff, policy['footer']);
         }
       }
+
       // console.log("Per pol fieldDef is here ", structuredClone(fieldDef))
       if (!!fieldDef && !!fieldDef['1240'] && fieldDef['1240'].affected) {
         for (let aff of fieldDef['1240'].affected) {
           let reCalculate = false;
           const dependentFields = aff.dependentFields;
+
           if (dependentFields.length != 0) {
             let [dependentFieldData, dependentField] =
               getDependentFieldDataByFieldView(
@@ -4501,6 +4503,10 @@ export function applyAffectedv2(
               dependentFieldData,
               developerMode,
             );
+
+            if (isPresent(rowValue)) {
+              dependentFieldData = rowValue;
+            }
             if (dependentFieldData) {
               dependentFieldData = {
                 ...dependentFieldData,
@@ -4512,6 +4518,7 @@ export function applyAffectedv2(
                 userCredentials: userCredentials,
               };
             }
+
             let exprReturn = evaluateFunction(
               aff.expr,
               dependentFieldData,
@@ -4534,32 +4541,40 @@ export function applyAffectedv2(
             );
 
             if (
+              isPresent(rowValue) &&
               Object.keys(exprReturn || {}).length != 0 &&
               !checkReturnKeyAreValid(exprReturn)
             ) {
-              //store copy of changed properties
-              let originalDataCopy: any = {};
-              const fieldDefs = JSON.parse(JSON.stringify(fieldDef));
-
-              Object.keys(exprReturn).forEach((prop: any) => {
-                const value = prop
-                  .split('.')
-                  .reduce((o: any, key: any) => o?.[key], fieldDefs);
-                let key = `original${prop[0].toUpperCase() + prop.slice(1)}`;
-                if (value !== undefined && fieldDefs[key] == undefined)
-                  originalDataCopy[key] = value;
-                // (fields[fieldIndex] as any)[prop];
-                console.log(
-                  'original data copy',
-                  originalDataCopy,
-                  prop,
-                  fieldDefs,
-                  value,
-                );
-              });
-
-              Object.assign(fieldDef, originalDataCopy);
-
+              const unflattenExprR = unflattenExprReturn(exprReturn);
+              if (isPresent(rowValue['$affected'])) {
+                let rowIndex = rowValue['$affected'].findIndex((aff: any) => {
+                  if (aff.key == fieldDef.key) {
+                    return true;
+                  }
+                  return false;
+                });
+                if (rowIndex != -1) {
+                  rowValue['$affected'][rowIndex] = {
+                    ...unflattenExprR,
+                    key: fieldDef.key,
+                  };
+                } else {
+                  rowValue['$affected'].push({
+                    ...unflattenExprR,
+                    key: fieldDef.key,
+                  });
+                }
+              } else {
+                rowValue = {
+                  ...rowValue,
+                  $affected: [{ ...unflattenExprR, key: fieldDef.key }],
+                };
+              }
+              console.log('affected ', rowValue);
+            } else if (
+              Object.keys(exprReturn || {}).length != 0 &&
+              !checkReturnKeyAreValid(exprReturn)
+            ) {
               const unflattenExprR = unflattenExprReturn(exprReturn);
 
               const updatedField = updateJSON(fieldDef, unflattenExprR);
@@ -4603,6 +4618,9 @@ export function applyAffectedv2(
     }
     // for (let aff of affectee) {
     // }
+  }
+  if (isPresent(rowValue)) {
+    return rowValue;
   }
 }
 

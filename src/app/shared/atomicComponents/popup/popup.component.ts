@@ -164,6 +164,7 @@ export class PopupComponent implements OnInit, AfterViewInit {
         },
       },
     },
+    '1240': { isVisible: true },
     visibility: 1,
     edit: { isEditable: true },
     key: 'devices',
