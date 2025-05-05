@@ -248,7 +248,7 @@ export class SeeMoreModalComponent {
             _id: key,
             name: value,
             key: key,
-            check: this.data.fValue.map(String)?.includes(key.toString()),
+            check: this.data?.fValue?.map(String)?.includes(key.toString()),
           };
           if (item.check) {
             trueItems.push(item);
@@ -286,7 +286,7 @@ export class SeeMoreModalComponent {
             _id: key,
             key: key,
             name: value,
-            check: this.data.fValue == key,
+            check: this.data?.fValue == key,
           };
           if (item.check) {
             trueItems.push(item);
@@ -376,7 +376,7 @@ export class SeeMoreModalComponent {
       if (this.data.fType == 7) {
         // if(Array.isArray(this.data.fValue))
         // this.dataSource.push({_id:this.data.fValue.key, name:this.data.fValue.label, check:true});
-        if (typeof this.data.fValue == 'object' && this.data.fValue != null) {
+        if (typeof this.data?.fValue == 'object' && this.data?.fValue != null) {
           this.dataSource = Object.entries(this.data.fValueMap)
             .filter(([key, value]) =>
               this.data.fValue.key
@@ -399,8 +399,8 @@ export class SeeMoreModalComponent {
           //add new query for changed fvalue
           this.data.apiInput.fields.listTable.query += ` and ${this.data?.queryKey == 'key' ? 'key' : '_id'} nin ['${this.data.fValue?.key}'] `;
         } else if (
-          typeof this.data.fValue == 'string' &&
-          this.data.fValue != null &&
+          typeof this.data?.fValue == 'string' &&
+          this.data?.fValue != null &&
           this.data.fValue != ''
         ) {
           let key = this.dataSource.push({
@@ -432,7 +432,7 @@ export class SeeMoreModalComponent {
         }
       } else if (
         (this.data.fType == 8 || this.data.fType == 9) &&
-        Array.isArray(this.data.fValue)
+        Array.isArray(this.data?.fValue)
       ) {
         if (typeof this.data.fValue[0] == 'string') {
           this.dataSource = Object.entries(this.data.fValueMap)
@@ -464,7 +464,7 @@ export class SeeMoreModalComponent {
         } else {
           this.dataSource = Object.entries(this.data.fValueMap)
             .filter(([key, value]) =>
-              this.data.fValue.some((fValueObj: any) => fValueObj._id == key),
+              this.data?.fValue.some((fValueObj: any) => fValueObj._id == key),
             )
             .map(([key, value]) => ({
               _id: key, // You can keep `key` as a string or convert it if needed
