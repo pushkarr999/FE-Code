@@ -5,8 +5,10 @@
   transform: rotate(0deg);
 }
 .dropdownIcon {
-  stroke: #495057;
-  width: 0.75rem;
+  // stroke: #495057;
+  stroke: #6c757d;
+  width: 11px;
+  // width: 0.75rem;
 }
 .disabled {
   .dropdownIcon {
@@ -24,6 +26,7 @@
 
 .maxWidth {
   max-width: 12.5rem;
+  width: 200px;
 }
 .dropdownContainer {
   display: flex;
@@ -71,6 +74,9 @@
     .mat-mdc-form-field-infix {
     padding-top: 0 !important;
   }
+  ::ng-deep .mdc-text-field--outlined {
+    padding-right: 4px !important;
+  }
 }
 .matOptions {
   height: 2rem;
@@ -95,7 +101,7 @@
   ::ng-deep .mat-mdc-select-value-text {
     // color: #6c757d !important;
     color: #495057 !important;
-    width: 168px;
+    max-width: 148px;
   }
   ::ng-deep .mat-mdc-select-min-line {
     color: inherit;
@@ -167,8 +173,8 @@
   height: 100%;
   aspect-ratio: 1;
   border-radius: 50%;
-  background: radial-gradient(farthest-side, #326ee9 94%, #0000) top/7px 7px
-      no-repeat,
+  background:
+    radial-gradient(farthest-side, #326ee9 94%, #0000) top/7px 7px no-repeat,
     conic-gradient(#0000 30%, #326ee9);
   -webkit-mask: radial-gradient(farthest-side, #0000 calc(100% - 6px), #000 0);
   animation: l13 1s infinite linear;
@@ -222,8 +228,8 @@
   height: auto;
   aspect-ratio: 1;
   border-radius: 50%;
-  background: radial-gradient(farthest-side, #326ee9 94%, #0000) top/4px 4px
-      no-repeat,
+  background:
+    radial-gradient(farthest-side, #326ee9 94%, #0000) top/4px 4px no-repeat,
     conic-gradient(#0000 30%, #326ee9);
   -webkit-mask: radial-gradient(farthest-side, #0000 calc(100% - 4px), #000 0);
   animation: l13 1s infinite linear;
@@ -234,46 +240,45 @@
     transform: rotate(1turn);
   }
 }
-.dropdownContainer {
-  ::ng-deep :has(.dropdownContainer) {
-    .mat-mdc-option .mdc-list-item__primary-text {
-      font-family: "Poppins" !important;
-    }
 
-    .mat-mdc-form-field-infix {
-      min-height: 100%;
-      height: 100%;
-    }
+::ng-deep:has(.dropdownContainer) {
+  .mat-mdc-option .mdc-list-item__primary-text {
+    font-family: "Poppins" !important;
+  }
 
-    .mat-mdc-form-field-flex {
-      height: 100%;
-    }
+  .mat-mdc-form-field-infix {
+    min-height: 100%;
+    height: 100%;
+  }
 
-    .mat-mdc-form-field-subscript-wrapper {
-      display: none !important;
-    }
-    .mat-pseudo-checkbox {
-      width: 0.875rem !important;
-      height: 0.875rem !important;
-      border-radius: 3px !important;
-      margin-bottom: 3px !important;
-    }
-    .mat-primary .mat-pseudo-checkbox-checked.mat-pseudo-checkbox-full,
-    .mat-primary .mat-pseudo-checkbox-indeterminate.mat-pseudo-checkbox-full {
-      background: #326ee9;
-    }
-    .mat-pseudo-checkbox-full.mat-pseudo-checkbox-checked::after {
-      position: absolute;
-      content: "";
-      width: 0.5rem !important;
-      height: 0.2rem !important;
-      top: 0px !important;
-      transform: rotate(-45deg);
-      left: 1px !important;
-      border: 2px solid white;
-      border-right: none;
-      border-top: none;
-    }
+  .mat-mdc-form-field-flex {
+    height: 100%;
+  }
+
+  .mat-mdc-form-field-subscript-wrapper {
+    display: none !important;
+  }
+  .mat-pseudo-checkbox {
+    width: 0.875rem !important;
+    height: 0.875rem !important;
+    border-radius: 3px !important;
+    margin-bottom: 3px !important;
+  }
+  .mat-primary .mat-pseudo-checkbox-checked.mat-pseudo-checkbox-full,
+  .mat-primary .mat-pseudo-checkbox-indeterminate.mat-pseudo-checkbox-full {
+    background: #326ee9;
+  }
+  .mat-pseudo-checkbox-full.mat-pseudo-checkbox-checked::after {
+    position: absolute;
+    content: "";
+    width: 0.5rem !important;
+    height: 0.2rem !important;
+    top: 0px !important;
+    transform: rotate(-45deg);
+    left: 1px !important;
+    border: 2px solid white;
+    border-right: none;
+    border-top: none;
   }
 }
 
@@ -379,4 +384,20 @@
 
 .display-flex {
   display: flex;
+}
+
+.deselect {
+  height: 10px;
+  width: 12px;
+  margin-right: 3px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 2px;
+}
+.deselect:hover {
+  background-color: #0000000a;
+}
+.deselect:active {
+  background-color: #00000014;
 }

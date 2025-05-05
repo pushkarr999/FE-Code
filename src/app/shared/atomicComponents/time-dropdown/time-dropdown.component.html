@@ -93,7 +93,7 @@
         : '',
       !element.edit?.isEditable || magicModeEnabled || isPreview
         ? 'DISABLED'
-        : ''
+        : '',
     ]"
     *ngIf="
       element &&
@@ -107,9 +107,7 @@
     "
     [ngStyle]="{
       cursor:
-        element.edit &&
-        element.edit.isEditable &&
-        (!magicModeEnabled)
+        element.edit && element.edit.isEditable && !magicModeEnabled
           ? 'text'
           : 'not-allowed',
     }"
@@ -144,9 +142,7 @@
         [disabled]="!element.edit?.isEditable || magicModeEnabled"
         [ngStyle]="{
           cursor:
-            element.edit &&
-            element.edit.isEditable &&
-            (!magicModeEnabled)
+            element.edit && element.edit.isEditable && !magicModeEnabled
               ? 'text'
               : 'not-allowed',
         }"
@@ -178,13 +174,11 @@
       parentPolicy['1240'].layout &&
       parentPolicy['1240'].layout.cols >= 6
         ? 'position-widget'
-        : ''
+        : '',
     ]"
     [ngStyle]="{
       cursor:
-        element.edit &&
-        element.edit.isEditable &&
-        (!magicModeEnabled)
+        element.edit && element.edit.isEditable && !magicModeEnabled
           ? 'text'
           : 'not-allowed',
     }"
@@ -221,9 +215,7 @@
         [disabled]="!element.edit?.isEditable || magicModeEnabled"
         [ngStyle]="{
           cursor:
-            element.edit &&
-            element.edit.isEditable &&
-            (!magicModeEnabled)
+            element.edit && element.edit.isEditable && !magicModeEnabled
               ? 'text'
               : 'not-allowed',
         }"

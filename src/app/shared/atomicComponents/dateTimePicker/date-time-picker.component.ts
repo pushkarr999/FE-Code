@@ -6,6 +6,7 @@ import {
   Output,
   EventEmitter,
   SimpleChanges,
+  OnDestroy,
 } from '@angular/core';
 import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
 import { VISIBILITY_ENUM } from 'src/app/utilities/constants/constants';
@@ -16,9 +17,13 @@ import { ToasterComponent } from '../toaster/toaster.component';
 import {
   epochToUtc,
   formatStrDateandTime,
+  isPresent,
   showAPIStatus,
+  updateJSON,
 } from 'src/app/utilities/helpers';
 import { MatSnackBar } from '@angular/material/snack-bar';
+import { Subscription } from 'rxjs';
+import { CommonService } from 'src/app/core/commonServices/common.service';
 
 @Component({
   selector: 'app-date-time-picker',
@@ -32,8 +37,13 @@ import { MatSnackBar } from '@angular/material/snack-bar';
     },
   ],
 })
-export class DateTimePickerComponent implements ControlValueAccessor {
-  constructor(private snackBar: MatSnackBar) {}
+export class DateTimePickerComponent
+  implements ControlValueAccessor, OnDestroy
+{
+  constructor(
+    private snackBar: MatSnackBar,
+    private commonService: CommonService,
+  ) {}
 
   @ViewChild('labelContent') labelContent!: ElementRef;
   tooltipText: any = '';
@@ -41,6 +51,10 @@ export class DateTimePickerComponent implements ControlValueAccessor {
   @Input() element!: FieldInterface;
   @Input() magicModeEnabled: boolean = false;
   @ViewChild(TimepickerComponent) timePickerData!: TimepickerComponent;
+  @Input() insideTableCard: boolean = false;
+  @Input() rowId!: number;
+  @Input() tableId!: string;
+  tableCardAffectedChangesSubscription!: Subscription;
   @Input() set fValue(value: number | string) {
     // console.log('setting fValue',value,this.element.key)
     // this.ngOnInit();
@@ -84,13 +98,51 @@ export class DateTimePickerComponent implements ControlValueAccessor {
   };
 
   selectedTime: any;
-
+  ngOnDestroy() {
+    if (this.tableCardAffectedChangesSubscription) {
+      this.tableCardAffectedChangesSubscription.unsubscribe();
+    }
+  }
   ngOnInit() {
     let dateIntermediate: any;
     //if this is a table textbox then deep copy the reference of row
     if (!!this.tableInput) {
       this.element = structuredClone(this.element);
     }
+    this.formatOnTime();
+    if (this.tableInput !== undefined) {
+      this.tableCardAffectedChangesSubscription = this.commonService
+        .getTableCardAffectedChanges()
+        .subscribe((table: FieldInterface) => {
+          console.log(
+            '$tableCardAffectedChangesSubscription ',
+            this.element.name,
+            table._id,
+            this.rowId,
+            this.tableId,
+          );
+          if (table._id == this.tableId) {
+            table.fValue.forEach((row: any) => {
+              if (
+                (row.idx == this.rowId || row._id == this.rowId) &&
+                isPresent(row?.$affected)
+              ) {
+                row?.$affected?.forEach((aff: any) => {
+                  if (aff.key == this.element.key) {
+                    this.element = structuredClone(this.element);
+                    this.element = updateJSON(this.element, aff);
+                    console.log('$VALUS SET ', row, this.element);
+                    this.formatOnTime();
+                  }
+                });
+              }
+            });
+          }
+        });
+    }
+  }
+  formatOnTime() {
+    let dateIntermediate: any;
 
     if (!this.element?.fValue || this.element?.fValue == null) {
       this.formattedDateTime = '';

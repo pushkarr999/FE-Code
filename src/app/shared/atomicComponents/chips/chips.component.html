@@ -1,4 +1,4 @@
-<div class="chipsContainer">
+<div class="chipsContainer" *ngIf="element['1240']?.isVisible">
   <div
     class="labelAndIcon"
     *ngIf="
@@ -111,7 +111,7 @@
             (element &&
               element.valRepresentation &&
               element.valRepresentation == 8)) &&
-          element.fIcon
+          (element['1240'].fIcon || element.fIcon)
         "
         [ngClass]="
           chip && chip == 'Online'

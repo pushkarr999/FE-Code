@@ -718,6 +718,7 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
       ],
       isVisible: this.isListPage,
       edit: { isEditable: true },
+      // showClearSelection: true,
     },
     {
       key: 'sortBy',
@@ -728,6 +729,7 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
       edit: { isEditable: true },
       isVisible: this.isListPage,
       valueOptions: [],
+      // showClearSelection: true,
     },
     {
       key: 'sortOrder',
@@ -749,6 +751,7 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
           canEdit: false,
         },
       ],
+      // showClearSelection: true,
     },
     {
       key: 'saveSearch',
@@ -760,6 +763,7 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
       edit: { isEditable: true },
       isVisible: this.isListPage,
       valueOptions: [],
+      showClearSelection: true,
     },
   ];
   sortByFields!: any[];
@@ -1342,7 +1346,7 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
         let sortBy = '';
         let sortOrder = '';
         let itemPerPage = 0;
-        let saveSearch: Array<any> = [];
+        let saveSearch: any = '';
         if (sort && sort != undefined && typeof sort == 'string') {
           let parts = sort.split(' ');
 
@@ -1418,9 +1422,14 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
                   }))
                 : [];
             field.fValue =
-              Array.isArray(saveSearch) && saveSearch.length != 0
+              Array.isArray(saveSearch) &&
+              saveSearch.length != 0 &&
+              typeof saveSearch[0] === 'object' &&
+              Object.keys(saveSearch[0]).length > 0
                 ? saveSearch[0]._id
-                : saveSearch;
+                : saveSearch?.length > 0 && typeof saveSearch == 'string'
+                  ? saveSearch
+                  : null;
             // field.valueOptions = []
           }
 
@@ -2135,7 +2144,7 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
     this.viewMapTabProperties.forEach((property) => {
       if (
         property.key != undefined &&
-        property.fValue != undefined &&
+        property.fValue !== undefined &&
         property.hidden != true
       )
         viewMapTabNew[property.key] = property.fValue;

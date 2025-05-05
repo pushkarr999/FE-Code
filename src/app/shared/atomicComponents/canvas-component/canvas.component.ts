@@ -43,6 +43,7 @@ export class CanvasComponent implements OnInit, OnDestroy, AfterViewInit {
   isLoading: boolean = false;
   DEFAULT_WIDGET_DIMENSIONS_RESTRICTIONS =
     DEFAULT_WIDGET_DIMENSIONS_RESTRICTIONS;
+  toggleElement!: FieldInterface;
   VISIBLITY_ENUM: any = {
     0: 'SHOW_ONLY_HEADER',
     1: 'SHOW_ONLY_BODY',
@@ -118,6 +119,7 @@ export class CanvasComponent implements OnInit, OnDestroy, AfterViewInit {
   widgetPolicies!: any;
   VAL_REPRESENTATION = VAL_REPRESENTATION;
   listeningGridEvents!: boolean;
+  fullScreenSubscription!: Subscription;
   constructor(
     private commonService: CommonService,
     private backendService: BackendService,
@@ -135,6 +137,17 @@ export class CanvasComponent implements OnInit, OnDestroy, AfterViewInit {
           }
         }
       });
+    this.fullScreenSubscription = this.commonService
+      .getFullScreenSubscription()
+      .subscribe((value) => {
+        if (value) {
+          this.grid.disable();
+          this.commonService.setCanvasState(
+            this.toggleElement.key as string,
+            false,
+          );
+        }
+      });
 
     this.addWidgetListener = this.commonService
       .getAddWidgetListener()
@@ -150,6 +163,7 @@ export class CanvasComponent implements OnInit, OnDestroy, AfterViewInit {
     this.addWidgetListener?.unsubscribe();
     this.ctaSubscription?.unsubscribe();
     if (this.grid) this.grid.destroy();
+    this.fullScreenSubscription?.unsubscribe();
     // this.commonService.setCanvasState(
     //   this.element.key as string,
     //   false,
@@ -287,47 +301,48 @@ export class CanvasComponent implements OnInit, OnDestroy, AfterViewInit {
         collection: 'fieldviews',
       };
 
-      this.commonService.setGraphicData({ isLoading: true, data: null });
-      this.backendService.updateAPI(fieldViewData).subscribe(
-        (fieldViewResult: any) => {
-          let apiResponse = returnAPIStatus(fieldViewResult.data);
-          if (apiResponse.success) {
-            this.snackBar.openFromComponent(
-              ToasterComponent,
-              showAPIStatus(
-                fieldViewResult.data || [{ isSuccess: true }],
-                'Widget updated successfully',
-                'Update',
-              ),
-            );
+      this.commonService.setDashboardFieldviews(changedData);
+      // this.commonService.setGraphicData({ isLoading: true, data: null });
+      // this.backendService.updateAPI(fieldViewData).subscribe(
+      //   (fieldViewResult: any) => {
+      //     let apiResponse = returnAPIStatus(fieldViewResult.data);
+      //     if (apiResponse.success) {
+      //       this.snackBar.openFromComponent(
+      //         ToasterComponent,
+      //         showAPIStatus(
+      //           fieldViewResult.data || [{ isSuccess: true }],
+      //           'Widget updated successfully',
+      //           'Update',
+      //         ),
+      //       );
 
-            this.commonService.setGraphicData({ isLoading: false, data: null });
+      //       this.commonService.setGraphicData({ isLoading: false, data: null });
 
-            // this.onAddContainerItems(mainChangedItem)
-          } else {
-            this.commonService.setMagicModeLoaderListener(false);
-            this.snackBar.openFromComponent(
-              ToasterComponent,
-              showAPIStatus(
-                [],
-                fieldViewResult.data[apiResponse.failedIndex || 0].message,
-                'Update',
-              ),
-            );
-          }
-        },
-        (error: any) => {
-          this.commonService.setMagicModeLoaderListener(false);
-          this.snackBar.openFromComponent(
-            ToasterComponent,
-            showAPIStatus(
-              [],
-              'Failed to add widget. Please try again.',
-              'Update',
-            ),
-          );
-        },
-      );
+      //       // this.onAddContainerItems(mainChangedItem)
+      //     } else {
+      //       this.commonService.setMagicModeLoaderListener(false);
+      //       this.snackBar.openFromComponent(
+      //         ToasterComponent,
+      //         showAPIStatus(
+      //           [],
+      //           fieldViewResult.data[apiResponse.failedIndex || 0].message,
+      //           'Update',
+      //         ),
+      //       );
+      //     }
+      //   },
+      //   (error: any) => {
+      //     this.commonService.setMagicModeLoaderListener(false);
+      //     this.snackBar.openFromComponent(
+      //       ToasterComponent,
+      //       showAPIStatus(
+      //         [],
+      //         'Failed to add widget. Please try again.',
+      //         'Update',
+      //       ),
+      //     );
+      //   },
+      // );
     }
   }
 
@@ -353,6 +368,8 @@ export class CanvasComponent implements OnInit, OnDestroy, AfterViewInit {
   }
 
   toggleEditWidget(toggleElement: FieldInterface) {
+    console.log('$toggleOnInit ', toggleElement);
+    this.toggleElement = toggleElement;
     if (toggleElement.fValue) {
       this.grid.enable();
     } else {

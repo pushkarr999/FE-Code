@@ -1,5 +1,57 @@
 <div class="graphicalViewComponent">
-  <div class="headerListView" *ngIf="!isHeaderLoading && !isMagicModeEnabled">
+  <div *ngIf="isFullScreen" class="fullScreenHeader">
+    <app-label-text
+      [element]="{
+        name: graphicData.name,
+        fValue: graphicData.name,
+        '1240': {
+          isVisible: true,
+          valRepresentation: 0,
+          visibility: 3,
+          theme: {
+            color: '#326EE9 !important',
+            fill: '#326EE9 !important',
+          },
+        },
+      }"
+      [item]="{
+        name: graphicData.name,
+        fValue: graphicData.name,
+        '1240': {
+          isVisible: true,
+          valRepresentation: 0,
+          visibility: 3,
+          theme: {
+            color: '#326EE9 !important',
+            fill: '#326EE9 !important',
+            'font-size': '16px !important',
+            'font-weight': '500 !important',
+            'line-height': '20.8px !important',
+          },
+        },
+      }"
+    ></app-label-text>
+    <app-button
+      (click)="closeFullScreen()"
+      [element]="{
+        name: 'Exit Full Screen',
+        '1240': {
+          isVisible: true,
+          valRepresentation: 2,
+          fIcon: 'exitfullscreen',
+          theme: {
+            color: '#326EE9 !important',
+            fill: '#326EE9 !important',
+            stroke: '#326EE9 !important',
+          },
+        },
+      }"
+    ></app-button>
+  </div>
+  <div
+    class="headerListView"
+    *ngIf="!isHeaderLoading && !isMagicModeEnabled && !isFullScreen"
+  >
     <app-breadcrumb style="display: block"></app-breadcrumb>
     <!-- <app-loader style="margin: 50%" *ngIf="isLoading"></app-loader> -->
     <app-ui-builder
@@ -20,6 +72,7 @@
     *ngIf="widgetCardFields?.length != 0"
     #bodyGraphicalView
     id="bodyGraphicalView"
+    [ngClass]="isFullScreen ? 'fullScreenBody' : ''"
   >
     <app-ui-builder
       [bgColor]="'#fff'"

@@ -8,7 +8,7 @@ describe('PreviewWindowComponent', () => {
 
   beforeEach(() => {
     TestBed.configureTestingModule({
-      declarations: [PreviewWindowComponent]
+      declarations: [PreviewWindowComponent],
     });
     fixture = TestBed.createComponent(PreviewWindowComponent);
     component = fixture.componentInstance;

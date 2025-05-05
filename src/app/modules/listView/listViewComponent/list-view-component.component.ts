@@ -23,6 +23,7 @@ import {
   compareUrlAndObject,
   unflattenObject,
   showAPIStatus,
+  findObjectByKey,
 } from 'src/app/utilities/helpers';
 import ViewMapInterface from 'src/app/utilities/interfaces/viewMap.interface';
 import { MatSnackBar } from '@angular/material/snack-bar';
@@ -34,6 +35,7 @@ import { AddRecourceModalComponent } from 'src/app/shared/atomicComponents/addRe
 import { InviteModalComponent } from 'src/app/shared/atomicComponents/invite-modal/invite-modal.component';
 import { DeleteFilterModalComponent } from 'src/app/shared/atomicComponents/deleteFilterModal/delete-filter-modal.component';
 import {
+  AFFECTED_ACTION,
   API_SUCCESS,
   LOADER_FALLBACK_TIMEOUT,
   REV_TYPE_ENUM,
@@ -216,6 +218,12 @@ export class ListViewComponent implements OnInit {
       'List view navigated data is here url magic mode ',
       this.location.path(),
     );
+
+    this.commonService.getTableCardValueChanges().subscribe((row: any) => {
+      console.log('$socket receiveed in list');
+      this.applyAffecteeInTable();
+    });
+
     if (
       this.location.path().includes('magic=true') &&
       this.commonService.getMagicModeAccess() == true
@@ -242,7 +250,7 @@ export class ListViewComponent implements OnInit {
           clearTimeout(this.timeoutId);
         }
       });
-      
+
     this.activatedRouteSubscription = this.activatedRoute.queryParams.subscribe(
       (params) => {
         if (!this.isNavigateData) {
@@ -330,28 +338,28 @@ export class ListViewComponent implements OnInit {
             [this.sourceFieldView as string]: { ...this.filterObj, ...obj },
           });
           this.filterObject = obj;
-          if(this.isMagicModeEnabled){
-          //   {
-          //     "filterAndGroupBy": "",
-          //     "completeQuery": "",
-          //     "saved_section": "",
-          //     "searchText": "",
-          //     "query": "",
-          //     "groupBy": "",
-          //     "parameters": [
-          //         {
-          //             "id": "00056796",
-          //             "name": "Device Name",
-          //             "editableValue": "live",
-          //             "isEditing": true,
-          //             "type": "value",
-          //             "key": "name"
-          //         }
-          //     ]
-          // }
-            this.filterObj.search='';
-            this.filterObj.groupBy=''
-            this.filterObj.query=''
+          if (this.isMagicModeEnabled) {
+            //   {
+            //     "filterAndGroupBy": "",
+            //     "completeQuery": "",
+            //     "saved_section": "",
+            //     "searchText": "",
+            //     "query": "",
+            //     "groupBy": "",
+            //     "parameters": [
+            //         {
+            //             "id": "00056796",
+            //             "name": "Device Name",
+            //             "editableValue": "live",
+            //             "isEditing": true,
+            //             "type": "value",
+            //             "key": "name"
+            //         }
+            //     ]
+            // }
+            this.filterObj.search = '';
+            this.filterObj.groupBy = '';
+            this.filterObj.query = '';
           }
           this.activePage = 1;
           this.resourcePerPage = this.limitFromViewMap;
@@ -880,12 +888,11 @@ export class ListViewComponent implements OnInit {
     );
 
     const userCredentials = this.commonService.getUserCredentials();
-    if(this.isMagicModeEnabled){
-     
-        this.filterObj.search='';
-        this.filterObj.groupBy=''
-        this.filterObj.query=''
-      }
+    if (this.isMagicModeEnabled) {
+      this.filterObj.search = '';
+      this.filterObj.groupBy = '';
+      this.filterObj.query = '';
+    }
     if (
       this.filterObj.search != undefined &&
       this.filterObj.search.length > 0
@@ -1120,7 +1127,7 @@ export class ListViewComponent implements OnInit {
 
         this.commonService.emitGridster(this.gridsterPolicy);
         addAffectee(this.commonService);
-
+        this.applyAffecteeInTable();
         this.commonService.setMagicModeLoaderListener(false);
         this.commonService.setTableDataLoader(false);
         // this.tableLoading = false;
@@ -1174,7 +1181,92 @@ export class ListViewComponent implements OnInit {
       },
     );
   }
+  applyAffecteeInTable() {
+    console.log('$tablecard applyAffecteeInTable', this.gridsterPolicy['body']);
+    for (let table in this.gridsterPolicy['body']) {
+      console.log('$tablecard perPOl ', table);
 
+      for (let pol in this.gridsterPolicy['body'][table].childs) {
+        if (this.gridsterPolicy['body'][table].childs) {
+          const perPol = (this.gridsterPolicy['body'][table].childs as any)[
+            pol
+          ];
+          console.log('$tablecard perPOl ', perPol);
+          if (
+            (!!perPol.affectee && perPol.affectee.length != 0) ||
+            (!!perPol['1240'] &&
+              !!perPol['1240'].affectee &&
+              perPol['1240'].affectee.length != 0)
+          ) {
+            const affectee: any = perPol.affectee;
+            console.log(
+              '$tablecard Per pol affectee is here $tablecard',
+              affectee,
+            );
+            for (let aff of affectee) {
+              if (
+                !!aff.action &&
+                aff.action.includes(AFFECTED_ACTION['onLoad'])
+              ) {
+                console.log(
+                  'Logging the state of componentPolicy listview',
+                  this.gridsterPolicy,
+                  aff,
+                );
+                const tableField = structuredClone(
+                  findObjectByKey(
+                    this.gridsterPolicy['body'],
+                    this.tableKeys[0].key,
+                  ),
+                );
+                tableField['1240']?.fValue?.find((rowValue: any) => {
+                  // commonService.setApplyAffectee(aff);
+                  if (this.gridsterPolicy != null && aff) {
+                    // setTimeout(() => {
+                    rowValue = applyAffectedv2(
+                      { field: aff },
+                      this.gridsterPolicy,
+                      this.commonService,
+                      false,
+                      true,
+                      rowValue,
+                    );
+                    tableField.fValue = tableField.fValue.map((row: any) => {
+                      if (
+                        (row.idx !== undefined &&
+                          rowValue.idx !== undefined &&
+                          row.idx === rowValue.idx) ||
+                        (row.idx === undefined &&
+                          rowValue.idx === undefined &&
+                          row._id === rowValue._id)
+                      ) {
+                        console.log(
+                          '$changing row due to affected ',
+                          row,
+                          rowValue,
+                          row.idx == rowValue.idx,
+                          row._id == rowValue._id,
+                        );
+                        row = rowValue;
+                      }
+                      return row;
+                    });
+                    console.log('$tablecard $rowID ', tableField._id, rowValue);
+
+                    this.commonService.setTableCardAffectedChanges(tableField);
+                    // }, 5000);
+                  }
+                });
+                // if (!!genericPolicy) {
+                //   applyAffectedv2({ field: aff }, genericPolicy);
+                // }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
   ctaFunctionCaller(element: FieldInterface) {
     if (element.cta) {
       if (element.cta['click'].detail?.url) {

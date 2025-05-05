@@ -1,6 +1,10 @@
 <!-- labelWithIcon: visibility == 0,
 label: visibility != 0, -->
-<div class="labelContainer" [customStyle]="item">
+<div
+  class="labelContainer"
+  [customStyle]="item"
+  *ngIf="item['1240']?.isVisible"
+>
   <div
     class="labelAndIcon"
     [ngStyle]="{ cursor: isMagicModeEnabled ? 'pointer' : '' }"

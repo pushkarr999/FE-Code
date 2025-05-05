@@ -2,7 +2,8 @@
   *ngIf="
     (!isMagicMode || insideForm) &&
     element['1240']?.childs == undefined &&
-    (element.valRepresentation || element['1240']?.valRepresentation)
+    (element.valRepresentation || element['1240']?.valRepresentation) &&
+    element['1240']?.isVisible
   "
   class="buttonStyle"
   mat-flat-button
@@ -88,7 +89,8 @@
   *ngIf="
     isMagicMode &&
     element['1240']?.childs == undefined &&
-    element['1240']?.valRepresentation
+    element['1240']?.valRepresentation &&
+    element['1240']?.isVisible
   "
   class="buttonStyle"
   style="border-radius: 0%; width: auto"
@@ -139,7 +141,7 @@
 </label>
 
 <button
-  *ngIf="element['1240']?.childs != undefined"
+  *ngIf="element['1240']?.childs != undefined && element['1240']?.isVisible"
   [matMenuTriggerFor]="menu"
   class="buttonStyle"
   mat-flat-button

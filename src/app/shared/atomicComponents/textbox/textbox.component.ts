@@ -7,6 +7,7 @@ import {
   SimpleChanges,
   ViewChild,
   ElementRef,
+  OnDestroy,
 } from '@angular/core';
 import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
 import { MatSnackBar } from '@angular/material/snack-bar';
@@ -16,8 +17,14 @@ import { ToasterComponent } from '../toaster/toaster.component';
 import {
   VISIBILITY_ENUM,
   REV_VAL_REPRESENTATION,
+  AFFECTED_ACTION,
 } from 'src/app/utilities/constants/constants';
-import { showAPIStatus } from 'src/app/utilities/helpers';
+import {
+  isPresent,
+  showAPIStatus,
+  updateJSON,
+} from 'src/app/utilities/helpers';
+import { Subscription } from 'rxjs';
 
 @Component({
   selector: 'app-textbox',
@@ -31,7 +38,7 @@ import { showAPIStatus } from 'src/app/utilities/helpers';
     },
   ],
 })
-export class TextboxComponent implements ControlValueAccessor {
+export class TextboxComponent implements ControlValueAccessor, OnDestroy {
   @Input() element!: FieldInterface;
   @Input() magicModeEnabled!: boolean;
   @Input() tableInput!: any;
@@ -39,7 +46,10 @@ export class TextboxComponent implements ControlValueAccessor {
   @Output() valueChange = new EventEmitter<any>();
   @Input() isChangePassModal: boolean = false;
   @Output() input = new EventEmitter<any>();
-
+  @Input() insideTableCard: boolean = false;
+  @Input() rowId!: number;
+  @Input() tableId!: string;
+  tableCardAffectedChangesSubscription!: Subscription;
   @ViewChild('labelContent') labelContent!: ElementRef;
   tooltipText: any = '';
 
@@ -53,6 +63,11 @@ export class TextboxComponent implements ControlValueAccessor {
     private commonService: CommonService,
     private snackBar: MatSnackBar,
   ) {}
+  ngOnDestroy() {
+    if (this.tableCardAffectedChangesSubscription) {
+      this.tableCardAffectedChangesSubscription.unsubscribe();
+    }
+  }
   ngOnInit() {
     // console.log('element in textbox', this.element, this.element.help);
     //if this is a table textbox then deep copy the reference of row
@@ -69,6 +84,35 @@ export class TextboxComponent implements ControlValueAccessor {
       this.hide = true;
     } else {
       this.hide = false;
+    }
+    if (this.tableInput !== undefined) {
+      this.tableCardAffectedChangesSubscription = this.commonService
+        .getTableCardAffectedChanges()
+        .subscribe((table: FieldInterface) => {
+          console.log(
+            '$tableCardAffectedChangesSubscription ',
+            this.element.name,
+            table._id,
+            this.rowId,
+            this.tableId,
+          );
+          if (table._id == this.tableId) {
+            table.fValue.forEach((row: any) => {
+              if (
+                (row.idx == this.rowId || row._id == this.rowId) &&
+                isPresent(row?.$affected)
+              ) {
+                row?.$affected?.forEach((aff: any) => {
+                  if (aff.key == this.element.key) {
+                    this.element = structuredClone(this.element);
+                    this.element = updateJSON(this.element, aff);
+                    console.log('$VALUS SET ', row, this.element);
+                  }
+                });
+              }
+            });
+          }
+        });
     }
   }
 
@@ -118,6 +162,23 @@ export class TextboxComponent implements ControlValueAccessor {
   valueChanged(value: any): void {
     this.onChange(value);
     this.element.fValue = value;
+    if (this.tableInput !== undefined) {
+      for (let aff of this.element?.affectee || []) {
+        if (
+          !!aff &&
+          !!aff.action &&
+          (aff.action as any).includes(AFFECTED_ACTION['onChange'])
+        ) {
+          console.log('$affectee in dropdown ', this.element, aff);
+
+          this.commonService.setTableCardValueChanges({
+            id: this.rowId,
+            aff: aff,
+          });
+          // this.commonService.setApplyAffectee(aff);
+        }
+      }
+    }
   }
 
   writeValue(input: any) {

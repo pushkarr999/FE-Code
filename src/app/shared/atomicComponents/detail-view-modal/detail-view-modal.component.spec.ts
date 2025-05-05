@@ -8,7 +8,7 @@ describe('DetailViewModalComponent', () => {
 
   beforeEach(() => {
     TestBed.configureTestingModule({
-      declarations: [DetailViewModalComponent]
+      declarations: [DetailViewModalComponent],
     });
     fixture = TestBed.createComponent(DetailViewModalComponent);
     component = fixture.componentInstance;

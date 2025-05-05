@@ -58,6 +58,8 @@ export class LoginComponent implements OnInit {
 
   ngOnInit(): void {
     // this.callLoginApi();
+    localStorage.clear();
+    sessionStorage.clear();
   }
   onValueChanged(event: any, element: FieldInterface) {
     // const regex = (event.target.value as string).match(EMAIL_PATTERN);

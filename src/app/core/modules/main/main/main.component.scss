@@ -11,7 +11,9 @@
   background: #ffffff;
   z-index: 101;
 }
-
+.fullScreenBody {
+  width: 100% !important;
+}
 .bodyContainer {
   width: calc(100% - 15.75rem);
   background-color: white;

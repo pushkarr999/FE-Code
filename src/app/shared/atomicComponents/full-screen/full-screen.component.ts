@@ -1,3 +1,4 @@
+import { DOCUMENT } from '@angular/common';
 import { Component, Inject, HostListener } from '@angular/core';
 import { MAT_DIALOG_DATA, MatDialogRef } from '@angular/material/dialog';
 
@@ -12,10 +13,11 @@ export class FullScreenComponent {
   viewMap: any;
   isEmpty!: boolean;
   gridOptions: any;
-
+  elem!: any;
   constructor(
     private dialogRef: MatDialogRef<FullScreenComponent>,
     @Inject(MAT_DIALOG_DATA) public dialogData: any,
+    @Inject(DOCUMENT) private document: any,
   ) {}
 
   ngOnInit() {

@@ -25,6 +25,8 @@ import { ValOptionsComponent } from 'src/app/shared/atomicComponents/valOptions/
 import { NavBarModalComponent } from 'src/app/shared/atomicComponents/navBarModal/navBarModal.component';
 import { MagicModalComponent } from './magic-modal/magic-modal.component';
 import { NewFieldModalComponent } from 'src/app/shared/atomicComponents/new-field-modal/new-field-modal.component';
+import { FileUploaderModalComponent } from 'src/app/shared/atomicComponents/file-uploader-modal/file-uploader-modal.component';
+import { FileUploadModule } from 'ng2-file-upload';
 import { MagicSeeMoreComponent } from 'src/app/core/modules/magic/magic-see-more/magic-see-more.component';
 
 @NgModule({
@@ -48,6 +50,7 @@ import { MagicSeeMoreComponent } from 'src/app/core/modules/magic/magic-see-more
     ValOptionsComponent,
     MagicModalComponent,
     MagicSeeMoreComponent,
+    FileUploaderModalComponent,
   ],
   // imports: [CommonModule, MaterialModule, DirectivesModule, FormsModule],
   // exports: [
@@ -62,6 +65,7 @@ import { MagicSeeMoreComponent } from 'src/app/core/modules/magic/magic-see-more
     FormsModule,
     GridstackModule,
     AtomicComponentsModule, // ! importing for datepicker component should be removed when magic datepicker created
+    FileUploadModule,
   ],
   exports: [
     MagicNavbarComponent,
