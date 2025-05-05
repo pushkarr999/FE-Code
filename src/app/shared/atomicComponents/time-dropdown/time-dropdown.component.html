@@ -73,11 +73,14 @@
     ></mat-icon>
   </div>
   <!-- class="outerFormField" -->
+
   <mat-form-field
     appearance="outline"
     #matMenuTrigger
     matInput
-    [matMenuTriggerFor]="menu"
+    [matMenuTriggerFor]="
+      element.edit?.isEditable && !magicModeEnabled && !isPreview ? menu : null
+    "
     (click)="(element.edit?.isEditable || magicModeEnabled) && opened()"
     [ngClass]="[
       parent == 'formBuilder' ? 'outerFormFieldFb' : 'outerFormField',
@@ -87,6 +90,9 @@
       parentPolicy['1240'].layout &&
       parentPolicy['1240'].layout.cols >= 6
         ? 'position-widget'
+        : '',
+      !element.edit?.isEditable || magicModeEnabled || isPreview
+        ? 'DISABLED'
         : '',
     ]"
     *ngIf="
@@ -114,11 +120,22 @@
     >
       {{ fValueCalculated || element.placeHolder }}
     </div>
-    <div class="iconInputContainer">
+    <div
+      class="iconInputContainer"
+      [ngClass]="
+        !element.edit?.isEditable || magicModeEnabled || isPreview
+          ? 'DISABLED'
+          : ''
+      "
+    >
       <input
         #matMenuTrigger
         matInput
-        [matMenuTriggerFor]="menu"
+        [matMenuTriggerFor]="
+          element.edit?.isEditable && !magicModeEnabled && !isPreview
+            ? menu
+            : null
+        "
         (click)="(element.edit?.isEditable || magicModeEnabled) && opened()"
         readonly
         class="inputButton"
@@ -187,7 +204,11 @@
       <input
         #matMenuTrigger
         matInput
-        [matMenuTriggerFor]="menu"
+        [matMenuTriggerFor]="
+          element.edit?.isEditable && !magicModeEnabled && !isPreview
+            ? menu
+            : null
+        "
         (click)="(element.edit?.isEditable || magicModeEnabled) && opened()"
         readonly
         class="inputButton"

@@ -1,0 +1,19 @@
+.parentDiv {
+  height: 100%;
+  // box-shadow: 0px 0px 4px 0px rgba(0, 0, 0, 0.1607843137);
+  margin-inline: -1.5rem;
+  margin-top: -1.5rem;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: var(--Monochrome-monochrome-2, #ecf3f9);
+  box-shadow: 0px 0px 8px 0px #00000040;
+
+  .previewRender {
+    height: 16.25rem;
+    aspect-ratio: 1.45;
+    background-color: white;
+    position: relative;
+    box-shadow: 0px 0px 4px 0px #0000001f;
+  }
+}

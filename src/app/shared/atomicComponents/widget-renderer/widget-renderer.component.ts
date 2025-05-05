@@ -20,14 +20,18 @@ import {
   VAL_REPRESENTATION,
   REV_VAL_REPRESENTATION,
   REV_TYPE_ENUM,
+  PREVIEW_FIELDS,
 } from 'src/app/utilities/constants/constants';
 import FieldInterface from 'src/app/utilities/interfaces/field.interface';
 import { BackendService } from 'src/app/core/commonServices/backend.service';
 import {
   findObjectWithValRepresentation,
+  hasMatchingKeyGroup,
   insertOptionsAndDataIntoWidget,
   isNotPresent,
   isPresent,
+  mergeOldandNewValue,
+
   showAPIStatus,
 } from 'src/app/utilities/helpers';
 import { MatSnackBar } from '@angular/material/snack-bar';
@@ -47,6 +51,7 @@ export class WidgetRendererComponent implements AfterViewInit, OnDestroy {
   @Input() canvasId: any;
   @Input() isMagicModal = false;
   @ViewChild('rendererBody', { static: true }) widgetElement!: ElementRef;
+  @Input() isPreview!: boolean;
   private observer!: IntersectionObserver;
   isLoading: boolean = true;
   isError: boolean = true;
@@ -54,6 +59,7 @@ export class WidgetRendererComponent implements AfterViewInit, OnDestroy {
   readWidgetCalled: boolean = false;
   isImageWidget = false;
   ctaListener!: Subscription;
+  previewWidgetListener!: Subscription;
 
   VAL_REPRESENTATION = VAL_REPRESENTATION;
   REV_VAL_REPRESENTATION = REV_VAL_REPRESENTATION;
@@ -184,7 +190,9 @@ export class WidgetRendererComponent implements AfterViewInit, OnDestroy {
 
         layoutArray[layoutRowIndex] = newLayoutRow;
       });
-
+      if (this.widgetData?.theme?.showIcon === true) {
+        if (layoutArray[0][0] != 'icon') layoutArray[0].unshift('icon');
+      }
       layoutArray = this.removeExcessDots(layoutArray);
 
       // Remove consecutive dots at the end
@@ -323,7 +331,141 @@ export class WidgetRendererComponent implements AfterViewInit, OnDestroy {
     //   this.dynamicLayoutIndex=Math.floor(Math.random() * 3)
     //   console.log('Math.floor(Math.random() * 3) ',this.dynamicLayoutIndex);
     // }, 10000)
+    // this.previewWidgetListener = this.commonService
+    //   .getPreviewWidgetListener()
+    //   .subscribe((value) => {
+    //     const valueKeys = Object.keys(value);
+    //     console.log('$VALUEKSY', valueKeys);
+    //     valueKeys.forEach((key) => {
+    //       if (PREVIEW_FIELDS.FE.includes(key)) {
+    //         if (key == 'cardLayout') {
+    //           value = { ...value, area: value.cardLayout };
+    //         }
+    //         if (key == 'cardcoloricon') {
+    //           value = { ...value, iconColor: value.cardcoloricon };
+    //         }
 
+    //         if (key == 'cardiconsize') {
+    //           value = { ...value, iconSize: value.cardiconsize };
+    //         }
+
+    //         this.widgetData.theme = { ...this.widgetData.theme, ...value };
+    //         this.widgetData = { ...this.widgetData, ...value };
+    //         this.widgetData.theme.area = this.adjustCardLayout(
+    //           this.widgetData?.theme?.area,
+    //           this.widgetData?.series?.data?.length
+    //         );
+    //         console.log('$$ key ', key, this.widgetData);
+    //       } else if (PREVIEW_FIELDS.BE.includes(key)) {
+    //         this.widgetInformation[key] = value[key];
+    //         const globalValue = this.commonService.getGlobalFormValue();
+    //         const latestValue = mergeOldandNewValue(
+    //           globalValue.oldValue,
+    //           globalValue.newValue
+    //         );
+    //         console.log(
+    //           'widgetInformation ',
+    //           this.widgetInformation,
+    //           hasMatchingKeyGroup(
+    //             latestValue,
+    //             PREVIEW_FIELDS.BE_DEPENDENT[key] as string[][]
+    //           )
+    //         );
+    //         if (
+    //           hasMatchingKeyGroup(
+    //             latestValue,
+    //             PREVIEW_FIELDS.BE_DEPENDENT[key] as string[][]
+    //           )
+    //         ) {
+    //           console.log('$widgetInformation callingReadWidget');
+
+    //           // if (value[key] === null || value[key] === undefined) return true;
+    //           // if (Array.isArray(value[key]) &&value[key].length == 0 ) return true
+    //           // return true;
+    //           console.log('$widgetInformation callingReadWidget');
+    //           this.widgetInformation.preview = true;
+    //           this.isLoading = true;
+    //           this.callReadWidget(this.widgetInformation);
+    //           return true;
+    //         }
+    //       }
+    //       return true;
+    //     });
+    //   });
+    this.previewWidgetListener = this.commonService
+      .getPreviewWidgetListener()
+      .subscribe((value) => {
+        // Extracting the keys of the value object
+        const valueKeys = Object.keys(value);
+
+        // Iterating over each key in the value object
+        valueKeys.forEach((key) => {
+          // Checking if the key is in the FE (Front-End) fields
+          if (PREVIEW_FIELDS.FE.includes(key)) {
+            // Handling specific keys by updating the value object
+            if (key == 'cardLayout') {
+              value = { ...value, area: value.cardLayout }; // Adding 'area' if 'cardLayout' is found
+            }
+
+            if (key == 'cardcoloricon') {
+              value = { ...value, iconColor: value.cardcoloricon }; // Adding 'iconColor' if 'cardcoloricon' is found
+            }
+
+            if (key == 'cardiconsize') {
+              value = { ...value, iconSize: value.cardiconsize }; // Adding 'iconSize' if 'cardiconsize' is found
+            }
+
+            // Updating the theme and widget data with the modified value
+            this.widgetData.theme = { ...this.widgetData.theme, ...value };
+            this.widgetData = { ...this.widgetData, ...value };
+
+            // Adjusting the card layout if applicable
+            this.widgetData.theme.area = this.adjustCardLayout(
+              this.widgetData?.theme?.area,
+              this.widgetData?.series?.data?.length,
+            );
+          }
+          // Checking if the key is in the BE (Back-End) fields
+          else if (PREVIEW_FIELDS.BE.includes(key)) {
+            // Updating the widget information for the BE field
+            this.widgetInformation[key] = value[key];
+
+            // Getting the global form value from the common service
+            const globalValue = this.commonService.getGlobalFormValue();
+
+            // Merging old and new values from global form
+            const latestValue = mergeOldandNewValue(
+              globalValue.oldValue,
+              globalValue.newValue,
+            );
+
+            // Checking if the BE field's value matches any dependent key group
+            if (
+              hasMatchingKeyGroup(
+                latestValue,
+                PREVIEW_FIELDS.BE_DEPENDENT[key] as string[][],
+              )
+            ) {
+              // Marking the widget as in preview mode and setting loading state
+              this.widgetInformation.preview = true;
+              this.isLoading = true;
+
+              // Calling the method to read the widget data
+              this.callReadWidget(this.widgetInformation);
+              return true;
+            }
+          }
+          return true;
+        });
+      });
+
+    console.log(
+      'init of widget rendererer',
+      this.policy,
+      this.element,
+      this.viewMapId,
+      this.canvasId,
+    );
     this.cardElement = findObjectWithValRepresentation(
       this.element.body,
       '1240',
@@ -347,10 +489,13 @@ export class WidgetRendererComponent implements AfterViewInit, OnDestroy {
       this.policy._id,
       this.cardElement,
     );
-    this.widgetInformation = allWidgetData.find((widget: any) => {
-      // console.log('$widgetInfo ', widget.widgetCardId, this.policy._id);
-      return widget.widgetCardId == this.policy._id;
-    });
+    if (!this.isPreview) {
+      this.widgetInformation = allWidgetData.find((widget: any) => {
+        // console.log('$widgetInfo ', widget.widgetCardId, this.policy._id);
+        return widget.widgetCardId == this.policy._id;
+      });
+    }
+    console.log('$widgetInformation ', this.widgetInformation);
     this.widgetId = this.widgetInformation._id;
 
     this.widgetDataSubscription = this.commonService
@@ -533,6 +678,9 @@ export class WidgetRendererComponent implements AfterViewInit, OnDestroy {
     this.socketConnected = undefined;
     this.commonService.setSocketConnected(this.socketConnected);
     this.observer.disconnect();
+    if (this.previewWidgetListener) {
+      this.previewWidgetListener?.unsubscribe();
+    }
   }
 
   callReadWidget(matchingWidget: any) {
@@ -563,21 +711,29 @@ export class WidgetRendererComponent implements AfterViewInit, OnDestroy {
         ];
       }
     }
-
+    if (matchingWidget.preview) {
+      readData.data = {};
+      PREVIEW_FIELDS.BE.forEach((key: string) => {
+        readData.data[key] = matchingWidget[key];
+      });
+    }
     this.isError = false;
 
     if (
       matchingWidget.periodicInterval != undefined &&
       matchingWidget.periodicInterval != null &&
-      matchingWidget.periodicInterval != 0
+      matchingWidget.periodicInterval != 0 &&
+      !this.isPreview
     ) {
       this.periodicReadWidget(readData, matchingWidget);
     } else {
       this._backendService.readWidget(readData).subscribe(
         (read) => {
           this.processReadWidget(read, matchingWidget);
-
+          //Connect Socket
+          // setTimeout(() => {
           this.connectWidgetSocket(matchingWidget);
+          // }, 500)e
         },
         (err) => {
           this.isLoading = false;
@@ -680,7 +836,7 @@ export class WidgetRendererComponent implements AfterViewInit, OnDestroy {
         }
       });
     }
-    this.isLoading = false;
+    // this.isLoading = false;
     console.log('$processReadWidget ', this.isLoading);
   }
   renderOptions() {
@@ -724,6 +880,7 @@ export class WidgetRendererComponent implements AfterViewInit, OnDestroy {
           case 'changeTimeRange':
             if (element['resourceId'] == this.widgetInformation._id) {
               this.widgetInformation.timeRange = element.fValue;
+
               this.widgetInformation.timeRangeChanged = true;
               this.isLoading = true;
               this.callReadWidget(this.widgetInformation);

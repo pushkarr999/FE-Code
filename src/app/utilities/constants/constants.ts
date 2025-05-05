@@ -525,6 +525,74 @@ export const keysToInsertInsideScreen: string[] = [
   'relation',
 ];
 
+export const PREVIEW_FIELDS: {
+  FE: string[];
+  BE: string[];
+  BE_DEPENDENT: {
+    [key: string]: string[][];
+  };
+} = {
+  FE: [
+    'name',
+    'cardIcon',
+    'showLabel',
+    'showIcon',
+    'cardLayout',
+    'cardiconsize',
+    'fontSize',
+    'timeFontSize',
+    'cardcoloricon',
+  ],
+  BE: [
+    'flds1',
+    'resId1',
+    'src1',
+    'timeRange',
+    'flds2',
+    'resId2',
+    'src2',
+    'flds3',
+    'resId3',
+    'src3',
+    'flds4',
+    'resId4',
+    'src4',
+    'flds5',
+    'resId5',
+    'src5',
+    'flds6',
+    'resId6',
+    'src6',
+  ],
+  BE_DEPENDENT: {
+    flds1: [['src1', 'mOp1']],
+    resId1: [['src1', 'flds1', 'mOp1']],
+    src1: [['flds1', 'mOp1']],
+    flds2: [['src2', 'mOp2']],
+    resId2: [['src2', 'flds2', 'mOp2']],
+    src2: [['flds2', 'mOp2']],
+    flds3: [['src3', 'mOp3']],
+    resId3: [['src3', 'flds3', 'mOp3']],
+    src3: [['flds3', 'mOp3']],
+    flds4: [['src4', 'mOp4']],
+    resId4: [['src4', 'flds4', 'mOp4']],
+    src4: [['flds4', 'mOp4']],
+    flds5: [['src5', 'mOp5']],
+    resId5: [['src5', 'flds5', 'mOp5']],
+    src5: [['flds5', 'mOp5']],
+    flds6: [['src6', 'mOp6']],
+    resId6: [['src6', 'flds6', 'mOp6']],
+    src6: [['flds6', 'mOp6']],
+    timeRange: [
+      ['src1', 'flds1', 'mOp1'],
+      ['src2', 'flds2', 'mOp2'],
+      ['src3', 'flds3', 'mOp3'],
+      ['src4', 'flds4', 'mOp4'],
+      ['src5', 'flds5', 'mOp5'],
+      ['src6', 'flds6', 'mOp6'],
+    ],
+  },
+};
 export const screenSizes: string[] = ['1240'];
 
 export const FIELD_PROPERTIES = [
@@ -1869,6 +1937,7 @@ export const rowsBasedOnValRepresentation: any = {
   50: { useValOptions: false, rows: 20, useChilds: false, ignoreElement: true },
   60: { useValOptions: false, rows: 1 },
   61: { useValOptions: false, rows: 5 },
+  63: { useValOptions: false, rows: 5 },
 };
 
 export const FAILURE = -1;
@@ -1967,7 +2036,6 @@ export const ALL_VALREPS_FOR_MAGIC_ACCORDION: any[] = [
     key: 2,
     label: 'Button',
     valRepresentation: 2,
-
     canEdit: true,
     visibleTypes: [1, 2, 3],
     visibleFTypesPerParentGrids: {

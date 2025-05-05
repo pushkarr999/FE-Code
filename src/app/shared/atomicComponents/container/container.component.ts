@@ -1520,7 +1520,12 @@ export class ContainerComponent {
         const fieldName = result.item.data[0].name;
         const fieldkey = result.item.data[0].key;
         const fType = result.item.data[0].fType;
-        console.log('finalnewfieldmodal', fieldName, fieldkey);
+        console.log(
+          'finalnewfieldmodal',
+          fieldName,
+          fieldkey,
+          this.m2mTableType,
+        );
 
         // this.onEmptyCellContainer(updatedItem, layout, id, type)
         // this.onEmptyCellContainer(item, itemComponent);

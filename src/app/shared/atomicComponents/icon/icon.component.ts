@@ -34,6 +34,7 @@ export class IconComponent implements OnDestroy {
   @Input() tableId!: string;
   tableCardAffectedChangesSubscription!: Subscription;
   @ViewChild('menuIcon') menuIcon!: MatMenu;
+  @Input() isPreview!: boolean;
   isMenuOpen: boolean = false;
   menuRowHeight: number = 0;
   @ViewChild(MatMenuTrigger) trigger!: MatMenuTrigger;
@@ -47,7 +48,7 @@ export class IconComponent implements OnDestroy {
     if (this.tableCardAffectedChangesSubscription) {
       this.tableCardAffectedChangesSubscription.unsubscribe();
     }
- this.fullScreenSubscription?.unsubscribe();
+    this.fullScreenSubscription?.unsubscribe();
   }
   ngOnInit() {
     if (

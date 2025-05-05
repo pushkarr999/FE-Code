@@ -1,5 +1,9 @@
 import { Component, Inject, SimpleChanges, ViewChild } from '@angular/core';
-import { MAT_DIALOG_DATA, MatDialogRef } from '@angular/material/dialog';
+import {
+  MAT_DIALOG_DATA,
+  MatDialog,
+  MatDialogRef,
+} from '@angular/material/dialog';
 import { ActivatedRoute, Router } from '@angular/router';
 import { Subscription } from 'rxjs';
 import { BackendService } from 'src/app/core/commonServices/backend.service';
@@ -10,6 +14,7 @@ import { FilterComponent } from '../filter/filter.component';
 import { returnAPIStatus, showAPIStatus } from 'src/app/utilities/helpers';
 import { MatSnackBar } from '@angular/material/snack-bar';
 import { ToasterComponent } from '../toaster/toaster.component';
+import { DetailViewModalComponent } from '../detail-view-modal/detail-view-modal.component';
 
 @Component({
   selector: 'app-add-resource-modal',
@@ -29,9 +34,27 @@ export class AddRecourceModalComponent {
     private activatedRoute: ActivatedRoute,
     private snackBar: MatSnackBar,
     @Inject(MAT_DIALOG_DATA) public data: any,
+    private dialog: MatDialog,
   ) {}
 
   displayedColumns: string[] = ['check'];
+
+  openDetail(element: any) {
+    element['collection'] = 'widgets';
+    element['element'] = this.singleSelectedElement;
+    element['resourceId'] = 'addResource';
+    element['addWidgetData'] = this.data.addWidgetData;
+    this.commonService.setResourceType(this.singleSelectedElement._id);
+
+    const openDialog = this.dialog.open(DetailViewModalComponent, {
+      height: '75vh',
+      width: '60vw',
+      data: element,
+    });
+    openDialog.afterOpened().subscribe(() => {
+      this.dialogRef.close();
+    });
+  }
 
   activepage: number = 1;
   searchText: string = '';
@@ -208,6 +231,10 @@ export class AddRecourceModalComponent {
         this.activepage = data.page;
         this.getTableData();
       });
+    console.log('This is the data in add resource modal', this.data);
+    if (this.data.openInModal) {
+      this.addBtn.name = 'Select';
+    }
   }
 
   ngAfterViewInit() {
@@ -322,9 +349,15 @@ export class AddRecourceModalComponent {
         this.data.resourceId
       ) {
         listPayload.fields.listTable['query'] +=
-          ` and ${this.data.element.relation.expr.replace('$resourceId', `['${this.data.resourceId}']`)}`;
+          ` and ${this.data.element.relation.expr.replace(
+            '$resourceId',
+            `['${this.data.resourceId}']`,
+          )}`;
         listPayload.fields.paginator['query'] +=
-          ` and ${this.data.element.relation.expr.replace('$resourceId', `['${this.data.resourceId}']`)}`;
+          ` and ${this.data.element.relation.expr.replace(
+            '$resourceId',
+            `['${this.data.resourceId}']`,
+          )}`;
       }
     } else {
       let idsForQuery: any[] = [];
@@ -716,8 +749,11 @@ export class AddRecourceModalComponent {
   }
 
   addBtnClicked(addBtn: any) {
-    console.log('addBtnClicked', addBtn);
-    if (this.singleSelectedElement?.installStatus == 0) {
+    console.log('addBtnClicked', addBtn, this.data);
+    if (this.data.openInModal && this.singleSelectedElement) {
+      this.openDetail({});
+      return;
+    } else if (this.singleSelectedElement?.installStatus == 0) {
       this.importResourceType(
         this.singleSelectedElement.uniqueCode,
         addBtn,

@@ -100,7 +100,6 @@ export class WidgetBuilderComponent
       try {
         this.option = this.widgetOptions;
         this.option = this.unstringifyFormatter(this.option);
-
         if (
           typeof this.option.series == 'object' &&
           (this.option?.series as any).data?.length == 0

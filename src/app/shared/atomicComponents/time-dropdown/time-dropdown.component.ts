@@ -63,6 +63,7 @@ export class TimeDropdownComponent
   @Input() resourceId!: string;
   @Input() isWidgetRenderer = false;
   @Input() parentPolicy: any;
+  @Input() isPreview!: boolean;
   @ViewChild(MatMenuTrigger) matMenuTrigger!: MatMenuTrigger;
   @ViewChild(DaterangepickerDirective, { static: false })
   pickerDirective!: DaterangepickerDirective;
@@ -277,12 +278,16 @@ export class TimeDropdownComponent
     this.unitOfTime = event.value;
   }
   opened() {
-    console.log('Timepicker opened');
-    this.updateTabStyles();
-    const tabGroup = document.querySelector('.tabGroup');
-    const activeTab = tabGroup?.querySelector('.mat-tab-label-active');
-    if (activeTab) {
-      (activeTab as HTMLElement).style.backgroundColor = 'white';
+    if (this.isPreview) {
+      return;
+    } else {
+      console.log('Timepicker opened');
+      this.updateTabStyles();
+      const tabGroup = document.querySelector('.tabGroup');
+      const activeTab = tabGroup?.querySelector('.mat-tab-label-active');
+      if (activeTab) {
+        (activeTab as HTMLElement).style.backgroundColor = 'white';
+      }
     }
   }
   closed() {

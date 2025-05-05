@@ -139,6 +139,7 @@ export class CommonService {
 
   private breadcrumbListener = new Subject<BreadcrumbInterface[]>();
   private selectListener = new Subject<any | any>();
+  private previewWidgetListener = new Subject<any>();
   private graphicViewData = new Subject<{ isLoading: boolean; data: any }>();
   //this listener is used to re-init magic-accordions
   private gridstackInit = new Subject<any>();
@@ -223,6 +224,7 @@ export class CommonService {
   currentView!: any;
   socketConnected: any;
   modalUpdateData: any;
+  isDetailViewModal!: boolean;
 
   setmagicNavbarData(data: any, collection: string) {
     const subscriptionData = {
@@ -468,6 +470,19 @@ export class CommonService {
     return [this.verifyData, this.verifyParams];
   }
 
+  triggerPreviewWidget(value: any) {
+    this.previewWidgetListener.next(value);
+  }
+  getPreviewWidgetListener() {
+    return this.previewWidgetListener.asObservable();
+  }
+  setDetailViewModal(value: boolean) {
+    this.isDetailViewModal = value;
+  }
+
+  getDetailViewModal() {
+    return this.isDetailViewModal;
+  }
   setResourceID(value: string) {
     this.resourceId = value;
   }

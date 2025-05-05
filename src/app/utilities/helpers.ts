@@ -3713,7 +3713,23 @@ export function mergeOldandNewValue(oldValue: any, newValue: any) {
   });
   return newObject;
 }
+export function hasMatchingKeyGroup(
+  obj: Record<string, any> | null,
+  keyGroups: string[][],
+): boolean {
+  if (typeof obj !== 'object' || obj === null || Array.isArray(obj)) {
+    return false;
+  }
 
+  return keyGroups.some((group) =>
+    group.every((key) => {
+      const value = obj[key];
+      if (value === null || value === undefined) return false;
+      if (Array.isArray(value)) return value.length > 0;
+      return true;
+    }),
+  );
+}
 export function changeDataInPolicy(
   obj: any,
   data: any,

@@ -2744,7 +2744,7 @@ export class DetailViewComponent implements OnInit, OnDestroy {
             // this.commonService.setWidgetPolicies(
             //   this.widgetsViewMapPerCardInCommon
             // );
-            this.widgetReadInCommon(result.result.data);
+            // this.widgetReadInCommon(result.result.data);
           } else {
             //! ASSUMING WIDGET TYPE 109
             this.widgetFieldsInType = result.result.fields.filter(
@@ -3027,6 +3027,7 @@ export class DetailViewComponent implements OnInit, OnDestroy {
       //Get the keys of current viewMap and match the fields received in second API (can there be duplicate keys?)
       let widgetCardViewMap =
         this.widgetsViewMapPerCardInCommon[widgetCard._id];
+      console.log('widgetCardViewMap ', widgetCardViewMap);
       const [fieldKeys, fieldViewIDs, tableKeys, tableViewIDs, canvasKeys] =
         getKeysFromViewMap(widgetCardViewMap?.view, {}, []);
       let fieldKeyInCurrentViewMap = Object.keys(fieldKeys);

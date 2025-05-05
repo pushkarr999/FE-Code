@@ -64,6 +64,7 @@ import {
   isPresent,
   makeGridsterPolicy,
   addUnits,
+  areObjectsEqual,
 } from 'src/app/utilities/helpers';
 import FieldInterface from 'src/app/utilities/interfaces/field.interface';
 import ViewMapInterface from 'src/app/utilities/interfaces/viewMap.interface';
@@ -1553,13 +1554,25 @@ export class FormBuilderComponent implements OnInit, OnChanges {
               }
             }
           }
-          // this.addControls()
         });
 
         this.isUpdating = true;
         this.updateFormControls();
         this.isUpdating = false;
       }
+    });
+    this.fieldsFormArray.controls.forEach((control, index) => {
+      let previousValue = control.value;
+
+      control.valueChanges.subscribe((newValue) => {
+        if (!areObjectsEqual(newValue, previousValue)) {
+          console.log(`$$Field at index ${index} changed.`);
+          console.log('$$Old value:', previousValue);
+          console.log('$$New value:', newValue);
+          previousValue = newValue;
+          this.commonService.triggerPreviewWidget(newValue);
+        }
+      });
     });
   }
 
