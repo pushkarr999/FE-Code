@@ -102,6 +102,7 @@ export class MagicModalComponent {
     key: 'saveMagicModalField',
     _id: '00000302',
     fieldviews_id: '00001302',
+    name: 'Save',
     '1240': {
       layout: {
         x: 0,

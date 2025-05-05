@@ -440,7 +440,7 @@ export class DetailViewComponent implements OnInit, OnDestroy {
           this.commonService.setResourceID(this.resourceId);
         } else if (params['magic'] != 'true') {
           const url = this.route.url.replace('detail', 'list');
-          console.log('Reeplacing url here!!!!');
+          console.log('Reeplacing url here!!!!', url);
           this.route.navigateByUrl(url);
         }
 
@@ -513,15 +513,25 @@ export class DetailViewComponent implements OnInit, OnDestroy {
                 developerMode = false;
                 this.commonService.setDeveloperModeSubscription(developerMode);
               }
-              this.route.navigate(['list'], {
-                queryParams: {
-                  key: this.navigationKey,
-                  collection: qParams['collection'],
-                  developer: developerMode,
-                  collectionId: qParams['collectionId'],
-                  tabId: qParams['tabId'],
-                },
-              });
+              // console.log("routing to list view",this.navigationKey,qParams, developerMode,this.route)
+              setTimeout(() => {
+                this.route.navigate(['list'], {
+                  queryParams: {
+                    key: this.navigationKey,
+                    collection: qParams['collection'],
+                    developer: developerMode,
+                    collectionId: qParams['collectionId'],
+                    tabId: qParams['tabId'],
+                    magic: this.isMagicModeEnabled
+                      ? this.isMagicModeEnabled
+                      : null,
+                  },
+                });
+                console.log(
+                  'routing to list view',
+                  structuredClone(this.isMagicModeEnabled),
+                );
+              }, 100);
             }
           }
         } else if (viewMapModeEnabled) {
@@ -1733,6 +1743,7 @@ export class DetailViewComponent implements OnInit, OnDestroy {
     const userCredentials = this.commonService.getUserCredentials();
 
     value['_id'] = this.resourceId;
+
     console.log('Export has been called ', value);
 
     let updateData: any = {
@@ -1741,6 +1752,7 @@ export class DetailViewComponent implements OnInit, OnDestroy {
       roles_id: userCredentials.roleId,
       reporttypes_id: this.viewMapType,
       data: value,
+      timeZone: Intl.DateTimeFormat().resolvedOptions().timeZone,
       // collection: this.collection,
       // action: 1,
       // query: [['_id', 'in', [this.resourceId]]],
@@ -3779,7 +3791,8 @@ export class DetailViewComponent implements OnInit, OnDestroy {
           let apiResponse = returnAPIStatus(result.data);
           if (apiResponse.success) {
             // console.log('UPDATE API RESULTS ', result);
-            const updatedData = flattenObj(result.data[0].data);
+            //!------THERE WAS FLATTEN HERE, WHICH WAS INCORRECT
+            const updatedData = result.data[0].data;
             this.data = { ...this.data, ...updatedData };
             this.genericdata = { ...this.genericdata, ...updatedData };
             if (this.viewMap) {

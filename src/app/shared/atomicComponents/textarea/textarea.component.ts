@@ -102,6 +102,11 @@ export class TextareaComponent implements ControlValueAccessor {
           element: this.selectedElement,
           viewmapId: this.viewMapId,
           isInsideTable: isInsideTable,
+          apiData: {
+            typeId: this.typeId,
+            key: this.element.key,
+            collection: this.element.dbConfig?.source,
+          },
         },
       }) as any;
     } else if (!this.magicModeEnabled || this.inMagicModal) {
@@ -113,6 +118,11 @@ export class TextareaComponent implements ControlValueAccessor {
           element: this.element,
           viewmapId: this.viewMapId,
           isInsideTable: isInsideTable,
+          apiData: {
+            typeId: this.typeId,
+            key: this.element.key,
+            collection: this.element.dbConfig?.source,
+          },
         },
       }) as any;
     }

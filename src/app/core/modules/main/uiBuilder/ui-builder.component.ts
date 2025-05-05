@@ -1540,6 +1540,7 @@ export class UiBuilderComponent {
       } else {
         data = structuredClone(NEW_FIELDS_DATA[inputId][0]);
         data['collection'] = this.collection;
+        data['type'] = 'addExistingField';
         data['isFieldList'] = true;
         data['layout'] = {
           x: newWidget.x,
@@ -3692,22 +3693,26 @@ export class UiBuilderComponent {
     if (gridKey == this.gridKey) {
       let data = cta?.click?.detail?.data;
       let item = {
-        name: data.name,
+        name: data[0].name,
         action: 'existingField',
-        key: data.key,
-        _id: data._id,
-        field_id: data._id,
-        'relation.source': data?.['relation.source']?.['key'],
+        key: data[0].key,
+        _id: data[0]._id,
+        field_id: data[0]._id,
+        'relation.source': data[0]?.['relation.source']?.['key'],
       };
       console.log('data in relation source', data);
 
       const userCredentials = this.commonService.getUserCredentials();
-
+      const fields: any = {};
+      data.forEach((field: any) => {
+        fields[field.key as string] = 1;
+      });
       let readData = {
         orgs_id: userCredentials.orgId,
         users_id: userCredentials.userId,
         roles_id: userCredentials.roleId,
-        fields: { [data.key as string]: 1 },
+        // fields: { [data.key as string]: 1 },
+        fields: fields,
         fieldViews: [],
         collection: this.collection,
       };

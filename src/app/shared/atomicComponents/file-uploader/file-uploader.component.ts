@@ -38,11 +38,10 @@ export class FileUploaderComponent implements ControlValueAccessor {
   @Input() magicModeEnabled!: boolean;
   @Input() tableInput!: any;
   @Input() inMagicModal: boolean = false;
-  @Input() viewmapId!:any;
+  @Input() viewmapId!: any;
   @Output() valueChange = new EventEmitter<any>();
   @Input() isChangePassModal: boolean = false;
   @Output() input = new EventEmitter<any>();
-
 
   @ViewChild('labelContent') labelContent!: ElementRef;
   tooltipText: any = '';
@@ -57,20 +56,19 @@ export class FileUploaderComponent implements ControlValueAccessor {
     private dialog: MatDialog,
   ) {}
 
-
-  ngOnInit(){
-  }
-
+  ngOnInit() {}
 
   checkIfTruncated(el: HTMLElement): boolean {
     return el.offsetWidth < el.scrollWidth;
   }
 
-  openModal(){
-
-    if(!this.magicModeEnabled){
-      let dailogData :any = { files: this.element.fValue, element: this.element, viewmapId: this.viewmapId}
-
+  openModal() {
+    if (!this.magicModeEnabled) {
+      let dailogData: any = {
+        files: this.element.fValue,
+        element: this.element,
+        viewmapId: this.viewmapId,
+      };
 
       const openDialog = this.dialog.open(FileUploaderModalComponent, {
         // height: '346px',
@@ -78,16 +76,13 @@ export class FileUploaderComponent implements ControlValueAccessor {
         data: dailogData,
       });
       openDialog.afterClosed().subscribe((result) => {
-
-        if(result !== undefined ){
-          this.element.fValue = result
+        if (result !== undefined) {
+          this.element.fValue = result;
         }
         console.log('afterclose of newfieldmodal', result);
-
       });
     }
   }
-
 
   valueChanged(value: any): void {
     this.onChange(value);

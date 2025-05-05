@@ -51,7 +51,6 @@ import { MagicSeeMoreComponent } from 'src/app/core/modules/magic/magic-see-more
     MagicModalComponent,
     MagicSeeMoreComponent,
     FileUploaderModalComponent,
-    
   ],
   // imports: [CommonModule, MaterialModule, DirectivesModule, FormsModule],
   // exports: [
@@ -66,7 +65,7 @@ import { MagicSeeMoreComponent } from 'src/app/core/modules/magic/magic-see-more
     FormsModule,
     GridstackModule,
     AtomicComponentsModule, // ! importing for datepicker component should be removed when magic datepicker created
-    FileUploadModule
+    FileUploadModule,
   ],
   exports: [
     MagicNavbarComponent,

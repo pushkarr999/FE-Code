@@ -1,204 +1,193 @@
 .textBox {
-    max-width: 80%;
-    // width: 100%;
-    width: 280px !important;
-    height: 1.5rem;
-  }
-  .textBox:disabled {
-    cursor: not-allowed;
-  }
-  .maxWidth {
-    max-width: 12.5rem;
-  }
-  .labelAndIcon {
-    display: flex;
-    min-width: 190px;
-    // min-width: inherit;
-    max-width: 23ch;
-    font-family: inherit;
-    // font-size: inherit;
-    color: inherit;
-    align-items: center;
-  }
-  .prefixIconClass {
-    width: 16px;
-    height: 24px;
-    // margin-left: -6px;
-    margin-right: 6px;
-  }
-  .labelAndIconCPM {
-    display: flex;
-    min-width: 181px;
-    // min-width: inherit;
-    max-width: 23ch;
-    font-family: inherit;
-    // font-size: inherit;
-    color: inherit;
-  }
-  .textboxContainer {
-    display: flex;
-    min-width: 100%;
-    max-width: 100%;
-    justify-content: space-between;
-    color: #6c757d;
-    font-size: 0.75rem;
-    font-family: Poppins;
-  
-    .toggleLabel {
-      // position: fixed;
-      // font-size: 0.75rem;
-      font-family: inherit;
-      font-size: inherit;
-      color: inherit;
-      margin-right: 4px;
-      white-space: nowrap;
-      // width: 23ch;
-      // max-width: 23ch;
-      // min-width: 23ch;
-      text-overflow: ellipsis;
-      white-space: nowrap;
-      overflow: hidden;
-      max-width: 164px;
-    }
-  }
-  
-  .textBox {
-    ::ng-deep .mdc-text-field--outlined {
-      --mdc-outlined-text-field-focus-outline-color: var(
-        --textbox-border-active-color
-      );
-      --mdc-outlined-text-field-outline-color: var(--textbox-border-color);
-      --mdc-outlined-text-field-hover-outline-color: var(
-        --textbox-border-hover-color
-      );
-      --mdc-outlined-text-field-disabled-outline-color: var(
-        --textbox-border-disabled-color
-      );
-    }
-  
-    ::ng-deep .mat-mdc-form-field-flex {
-      height: inherit !important;
-    }
-  
-    ::ng-deep
-      .mat-mdc-text-field-wrapper.mdc-text-field--outlined
-      .mat-mdc-form-field-infix {
-      padding: 0 !important;
-      height: inherit !important;
-    }
-  
-    ::ng-deep .mat-mdc-text-field-wrapper {
-      height: inherit;
-    }
-  
-    //These two ngdeeps are to remove scroll from table
-    ::ng-deep .mat-mdc-form-field-infix {
-      min-height: 100%;
-    }
-  
-    ::ng-deep .mat-mdc-form-field-subscript-wrapper {
-      display: none !important;
-    }
-  
-    ::ng-deep .mat-mdc-text-field-wrapper:hover:not(.mdc-text-field--disabled) {
-      background-color: var(--textbox-background-hover-color);
-    }
-  
-    ::ng-deep .mdc-notched-outline {
-      height: 100% !important;
-    }
-  }
-  
-  .textBox {
-    ::ng-deep
-      .mat-mdc-text-field-wrapper.mdc-text-field--outlined
-      .mat-mdc-form-field-infix {
-      padding-top: 11px;
-      padding-bottom: 0px;
-      font-size: var(--textbox-font-size) !important;
-    }
-    input {
-      // color: #6c757d;
-      color: #495057;
-    }
-    input[type="text"]:disabled {
-      pointer-events: none; /* Prevent the checkbox from blocking clicks */
-      cursor: not-allowed;
-    }
-  
-    input::placeholder {
-      color: #adb5bd;
-    }
-  
-    .iconInTextBox {
-      fill: #6c757d;
-      cursor: pointer;
-      width: 1rem;
-    }
-    .iconInTextBox:active {
-      fill: #326ee9;
-    }
-    .disabled {
-      opacity: 0.4;
-    }
-    .prefixIconClassInternal {
-      fill: #6c757d;
-      cursor: pointer;
-      width: 0.75rem;
-      // height: 0.75rem;
-    }
-  }
-  
+  max-width: 80%;
+  // width: 100%;
+  width: 280px !important;
+  height: 1.5rem;
+}
+.textBox:disabled {
+  cursor: not-allowed;
+}
+.maxWidth {
+  max-width: 12.5rem;
+}
+.labelAndIcon {
+  display: flex;
+  min-width: 190px;
+  // min-width: inherit;
+  max-width: 23ch;
+  font-family: inherit;
+  // font-size: inherit;
+  color: inherit;
+  align-items: center;
+}
+.prefixIconClass {
+  width: 16px;
+  height: 24px;
+  // margin-left: -6px;
+  margin-right: 6px;
+}
+.labelAndIconCPM {
+  display: flex;
+  min-width: 181px;
+  // min-width: inherit;
+  max-width: 23ch;
+  font-family: inherit;
+  // font-size: inherit;
+  color: inherit;
+}
+.textboxContainer {
+  display: flex;
+  min-width: 100%;
+  max-width: 100%;
+  justify-content: space-between;
+  color: #6c757d;
+  font-size: 0.75rem;
+  font-family: Poppins;
 
-
-
-
-  .file-drop-zone {
-    background: #f5f5f5;
-    border-color: #ccc;
-    background: #eaf1f8;
-    border: dotted 2px #6c757d;
-    border-radius: 4px;
-    box-sizing: border-box;
-  }
-  
-
-  .uploadedFile{
-    margin: 0;
-    max-width: 200px;
-    color: #495057 !important;
-    color: #6C757D !important;
-    font-size: 0.75rem;
-    color: inherit;
+  .toggleLabel {
+    // position: fixed;
+    // font-size: 0.75rem;
     font-family: inherit;
     font-size: inherit;
+    color: inherit;
+    margin-right: 4px;
+    white-space: nowrap;
+    // width: 23ch;
+    // max-width: 23ch;
+    // min-width: 23ch;
+    text-overflow: ellipsis;
     white-space: nowrap;
     overflow: hidden;
-    text-overflow: ellipsis;
-    text-decoration: underline;
+    max-width: 164px;
+  }
+}
+
+.textBox {
+  ::ng-deep .mdc-text-field--outlined {
+    --mdc-outlined-text-field-focus-outline-color: var(
+      --textbox-border-active-color
+    );
+    --mdc-outlined-text-field-outline-color: var(--textbox-border-color);
+    --mdc-outlined-text-field-hover-outline-color: var(
+      --textbox-border-hover-color
+    );
+    --mdc-outlined-text-field-disabled-outline-color: var(
+      --textbox-border-disabled-color
+    );
   }
 
-  .uploadedFile:active{
-    color: #326EE9;
+  ::ng-deep .mat-mdc-form-field-flex {
+    height: inherit !important;
   }
 
-  .fileIcons{
-    // height: 1rem;
-    // width: 1rem;
-    border-radius:4px;
-    padding: 1px;
-    cursor: pointer;
+  ::ng-deep
+    .mat-mdc-text-field-wrapper.mdc-text-field--outlined
+    .mat-mdc-form-field-infix {
+    padding: 0 !important;
+    height: inherit !important;
   }
-  .fileIcons:hover {
+
+  ::ng-deep .mat-mdc-text-field-wrapper {
+    height: inherit;
+  }
+
+  //These two ngdeeps are to remove scroll from table
+  ::ng-deep .mat-mdc-form-field-infix {
+    min-height: 100%;
+  }
+
+  ::ng-deep .mat-mdc-form-field-subscript-wrapper {
+    display: none !important;
+  }
+
+  ::ng-deep .mat-mdc-text-field-wrapper:hover:not(.mdc-text-field--disabled) {
     background-color: var(--textbox-background-hover-color);
   }
-  
-  .fileIcons:active {
-    background-color: var(--button-click-color);
+
+  ::ng-deep .mdc-notched-outline {
+    height: 100% !important;
   }
-  
+}
 
+.textBox {
+  ::ng-deep
+    .mat-mdc-text-field-wrapper.mdc-text-field--outlined
+    .mat-mdc-form-field-infix {
+    padding-top: 11px;
+    padding-bottom: 0px;
+    font-size: var(--textbox-font-size) !important;
+  }
+  input {
+    // color: #6c757d;
+    color: #495057;
+  }
+  input[type="text"]:disabled {
+    pointer-events: none; /* Prevent the checkbox from blocking clicks */
+    cursor: not-allowed;
+  }
 
+  input::placeholder {
+    color: #adb5bd;
+  }
 
+  .iconInTextBox {
+    fill: #6c757d;
+    cursor: pointer;
+    width: 1rem;
+  }
+  .iconInTextBox:active {
+    fill: #326ee9;
+  }
+  .disabled {
+    opacity: 0.4;
+  }
+  .prefixIconClassInternal {
+    fill: #6c757d;
+    cursor: pointer;
+    width: 0.75rem;
+    // height: 0.75rem;
+  }
+}
 
-  
+.file-drop-zone {
+  background: #f5f5f5;
+  border-color: #ccc;
+  background: #eaf1f8;
+  border: dotted 2px #6c757d;
+  border-radius: 4px;
+  box-sizing: border-box;
+}
+
+.uploadedFile {
+  margin: 0;
+  max-width: 200px;
+  color: #495057 !important;
+  color: #6c757d !important;
+  font-size: 0.75rem;
+  color: inherit;
+  font-family: inherit;
+  font-size: inherit;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  text-decoration: underline;
+}
+
+.uploadedFile:active {
+  color: #326ee9;
+}
+
+.fileIcons {
+  // height: 1rem;
+  // width: 1rem;
+  border-radius: 4px;
+  padding: 1px;
+  cursor: pointer;
+}
+.fileIcons:hover {
+  background-color: var(--textbox-background-hover-color);
+}
+
+.fileIcons:active {
+  background-color: var(--button-click-color);
+}

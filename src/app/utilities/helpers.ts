@@ -3105,11 +3105,6 @@ export function parseTypeSelectionAndM2MField(
       element[1240].valRepresentation === REV_VAL_REPRESENTATION['DROPDOWN'] &&
       !table
     ) {
-      console.log(
-        'Type selection returning: ',
-        element,
-        value[element.key as string]?.key,
-      );
       switch (element.fType) {
         case REV_TYPE_ENUM['MANY2ONE']:
           let keyOrId = '_id';
@@ -3128,7 +3123,36 @@ export function parseTypeSelectionAndM2MField(
         case REV_TYPE_ENUM['MANY2MANY']:
           // return ['00001392', '00001393'];
           return value[element.key as string];
-          return;
+        default:
+          return value[element.key as string] != undefined
+            ? value[element.key as string]
+            : null;
+      }
+    } else if (
+      element[1240].valRepresentation ===
+        REV_VAL_REPRESENTATION['MULTI_DROPDOWN'] &&
+      !table
+    ) {
+      switch (element.fType) {
+        case REV_TYPE_ENUM['MANY2MANY']:
+          console.log(
+            'Type selection returning multi: ',
+            element,
+            value[element.key as string],
+          );
+          let keyOrId = '_id';
+
+          if (
+            element &&
+            element.relation &&
+            element.relation.queryKey != null
+          ) {
+            keyOrId = element.relation.queryKey;
+          }
+          const data = value[element.key as string];
+          element.valueOptions = data;
+          const values = data?.map((item: any) => item[keyOrId]);
+          return values;
         default:
           return value[element.key as string] != undefined
             ? value[element.key as string]
@@ -3153,7 +3177,7 @@ export function parseTypeSelectionAndM2MField(
       } else {
         const formatedValue = formatUnixTimestamp(
           value[element.key as string],
-          element['1240'].unixFormat || 'DD-MM-YY HH:mm:SS a',
+          element['1240'].unixFormat || 'DD-MM-YY, HH:mm:SS a',
         );
         return formatedValue;
       }
@@ -3552,16 +3576,21 @@ function isValidFormattedDate(dateStr: string, format: string): boolean {
     hh: '\\d{2}',
     mm: '\\d{2}',
     SS: '\\d{2}',
-    A: 'AM|PM',
-    a: 'am|pm',
+    A: '(AM|PM)',
+    a: '(am|pm)',
   };
 
-  const regexStr = format.replace(
+  // Escape non-format characters (like "-", ":", ",", etc.)
+  const escapedFormat = format.replace(/([.*+?^=!:${}()|\[\]\/\\])/g, '\\$1');
+
+  // Replace format tokens with regex equivalents
+  const regexStr = escapedFormat.replace(
     /YYYY|YY|MMMM|MMM|MM|WW|DDDD|DDD|DD|HH|hh|mm|SS|A|a/g,
     (match) => formatRegexMap[match] || match,
   );
 
-  return new RegExp(`^${regexStr}$`).test(dateStr);
+  const regex = new RegExp(`^${regexStr}$`);
+  return regex.test(dateStr);
 }
 
 export function formatUnixTimestamp(timestamp: any, format: string) {

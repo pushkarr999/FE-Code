@@ -167,6 +167,7 @@ export class MagicDropdownComponent implements OnChanges {
       this.isEmpty = true;
     }
 
+    // ----why is this needed on ngOnInit
     if (
       this.element.key === 'exprvalue' &&
       [
@@ -175,7 +176,8 @@ export class MagicDropdownComponent implements OnChanges {
         REV_TYPE_ENUM['ONE2MANY'],
       ].includes(this.element.fType as number)
     ) {
-      this.getExpressionValue();
+      // this.getExpressionValue();
+      // this.element = structuredClone(this.element)
     }
   }
 
@@ -935,6 +937,7 @@ export class MagicDropdownComponent implements OnChanges {
       collection: (this.element as any)['relation.source'].key,
     };
     let query = `state eq 0`;
+
     apiInput.fields.listTable['query'] = query;
 
     const navbarFieldsData = this.commonService?.getNavbarFieldsData();

@@ -85,16 +85,13 @@
           element[1240]?.visibility !== VISIBILITY_ENUM['VALUE']) ||
           (element?.visibility !== undefined &&
             element?.visibility !== VISIBILITY_ENUM['VALUE'])),
+      disabledTb:
+        (element.edit && !element.edit?.isEditable) ||
+        (magicModeEnabled && !inMagicModal),
     }"
     class="textBox small"
-    [ngStyle]="{
-      cursor:
-        (element.edit && !element.edit?.isEditable) ||
-        (magicModeEnabled && !inMagicModal)
-          ? 'not-allowed'
-          : 'pointer',
-    }"
     appearance="outline"
+    [disabled]="true"
     *ngIf="
       element &&
       ((element[1240] &&
@@ -157,7 +154,6 @@
             : 'not-allowed',
       }"
       [readonly]="(magicModeEnabled && !inMagicModal) || isEditable()"
-      [disabled]="(magicModeEnabled && !inMagicModal) || isEditable()"
       [placeholder]="
         element &&
         ((element[1240] &&
@@ -208,9 +204,9 @@
               REV_VAL_REPRESENTATION['COPY_TEXTBOX']))
       "
       class="iconInTextBox"
-      [ngClass]="{ disabled: magicModeEnabled && !inMagicModal }"
       [svgIcon]="'copy'"
       (click)="copyClicked(element)"
     ></mat-icon>
+    <!-- [ngClass]="{ disabled: magicModeEnabled && !inMagicModal }" -->
   </mat-form-field>
 </div>

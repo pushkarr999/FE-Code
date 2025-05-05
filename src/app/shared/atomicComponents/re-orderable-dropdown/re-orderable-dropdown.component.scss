@@ -66,7 +66,7 @@
   justify-content: space-between;
   width: 100%;
 }
-.dropDownInputField {
+.dropDownInputFieldReorder {
   ::ng-deep
     .mat-mdc-text-field-wrapper.mdc-text-field--outlined
     .mat-mdc-form-field-infix {
@@ -337,7 +337,7 @@
   cursor: pointer;
 }
 
-.dropDownInputField {
+.dropDownInputFieldReorder {
   ::ng-deep .mat-mdc-text-field-wrapper:hover {
     // background-color: black !important;;
     background-color: #f8f9fa !important;
@@ -357,7 +357,7 @@
   overflow: auto;
   overflow-x: hidden;
   border: 1px solid #adb5bd;
-  width: 196px;
+  // width: 100%;
   height: 168px;
   border-radius: 4px;
   border-width: 1px;
@@ -486,7 +486,7 @@
   width: 16px;
   height: 16px;
   margin-left: 8px;
-  cursor: move;
+  // cursor: move;
 }
 
 .ucLabelTexts {
@@ -505,4 +505,8 @@
   margin-left: -2px;
   padding-left: 2px;
   padding-right: 4px;
+}
+
+.reorderableAndDropdown {
+  width: calc(100% - 190px);
 }
