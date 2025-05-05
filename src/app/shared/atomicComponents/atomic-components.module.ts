@@ -94,12 +94,12 @@ import { ReadableDateTimeComponent } from './readable-date-time/readable-date-ti
 import { ObjectToTextComponent } from './object-to-text/object-to-text.component';
 import { ReOrderableDropdownComponent } from './re-orderable-dropdown/re-orderable-dropdown.component';
 import { FileUploaderComponent } from './file-uploader/file-uploader.component';
-import { FileUploadModule } from 'ng2-file-upload';
+// import { FileUploadModule } from 'ng2-file-upload';
 // import { FileUploaderModalComponent } from './file-uploader-modal/file-uploader-modal.component';
-
 
 import { PreviewWindowComponent } from './preview-window/preview-window.component';
 import { DetailViewModalComponent } from './detail-view-modal/detail-view-modal.component';
+import { FileUploadModule } from 'ng2-file-upload';
 // import { ChooseOrgComponent } from 'src/app/core/modules/auth/choose-org/choose-org.component';
 // import { NewFieldModalComponent } from './new-field-modal/new-field-modal.component';
 // import { NgxDaterangepickerMd } from 'ngx-daterangepicker-material';
@@ -184,7 +184,7 @@ import { DetailViewModalComponent } from './detail-view-modal/detail-view-modal.
     ReOrderableDropdownComponent,
     FileUploaderComponent,
     // FileUploaderModalComponent,
-PreviewWindowComponent,
+    PreviewWindowComponent,
     DetailViewModalComponent,
     // NewFieldModalComponent,
     // ChooseOrgComponent
