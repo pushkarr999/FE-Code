@@ -73,13 +73,6 @@
       [customToolTip]="element.help"
     ></mat-icon>
   </div>
-  <!-- [ngStyle]="{
-    cursor:
-      (element.edit && !element.edit?.isEditable) ||
-      (magicModeEnabled && !inMagicModal)
-        ? 'not-allowed'
-        : 'pointer',
-  }" -->
 
   <mat-form-field
     [attr.autocomplete]="'new-password'"
@@ -175,7 +168,6 @@
       "
       (change)="valueChanged(element.fValue)"
     />
-    <!-- [disabled]="(magicModeEnabled && !inMagicModal) || isEditable()" -->
     <!-- <mat-icon
       *ngIf="element['1240'].valRepresentation == 11 && element.fIcon"
       [svgIcon]="element.fIcon"

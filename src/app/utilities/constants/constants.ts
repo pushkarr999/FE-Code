@@ -296,6 +296,9 @@ export const FTYPE_ENUM: EnumInterface = {
   21: 'SUB Model Field',
   22: 'Parameter Type Field',
   23: 'Data Table',
+  24: 'Computed Field',
+  25: 'File',
+  26: 'Multipe File',
 };
 
 export const GRID_TYPES: EnumInterface = {
@@ -1787,6 +1790,8 @@ export const REV_TYPE_ENUM = {
   COLLECTION: 12,
   PARENT_TAB: 101,
   ACCORDION: 105,
+  FILE: 25,
+  MULTIPLE_FILE: 26,
 };
 
 export const REV_VALUETYPE_ENUM = {

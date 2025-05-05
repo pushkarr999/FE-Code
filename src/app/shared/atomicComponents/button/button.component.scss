@@ -14,6 +14,9 @@
   font-family: "Poppins";
   // font-weight: var(--button-font-weight);
 }
+.buttonStyle:focus-visible{
+  outline: none;
+}
 .modalButton {
   color: var(--body-regular);
   display: flex !important;

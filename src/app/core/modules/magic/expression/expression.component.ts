@@ -190,7 +190,6 @@ export class ExpressionComponent implements OnInit {
   ngOnChanges(changes: SimpleChanges): void {
     if (this.expression.expression) {
       this.expression.expression.forEach((exp: any) => {
-        console.log('$[INIT] changes in expression', exp);
         if (exp.expression == undefined)
           this.changeValue(
             {
@@ -286,7 +285,6 @@ export class ExpressionComponent implements OnInit {
     operator?: string,
   ): any {
     // console.log("THESE ARE THE VALUEOPTIONS NOW",valueOptions);
-    // console.log("$[DEBUG] returnField called");
 
     let fValueObj: { key: string; label: string } | undefined = undefined;
     field = structuredClone(field);

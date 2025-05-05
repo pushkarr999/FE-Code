@@ -205,12 +205,6 @@ export class DropdownComponent
       } else {
         this.idFvalue = structuredClone(this.element.fValue);
       }
-      console.log(
-        'THIS IS THE RESULT',
-        this.element.key,
-        structuredClone(this.idFvalue),
-        structuredClone(this.element),
-      );
     } else {
       this.idFvalue = structuredClone(this.element.fValue);
     }

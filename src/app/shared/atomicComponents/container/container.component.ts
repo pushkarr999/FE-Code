@@ -1520,12 +1520,7 @@ export class ContainerComponent {
         const fieldName = result.item.data[0].name;
         const fieldkey = result.item.data[0].key;
         const fType = result.item.data[0].fType;
-        console.log(
-          'finalnewfieldmodal',
-          fieldName,
-          fieldkey,
-          this.m2mTableType,
-        );
+        console.log('finalnewfieldmodal', fieldName, fieldkey);
 
         // this.onEmptyCellContainer(updatedItem, layout, id, type)
         // this.onEmptyCellContainer(item, itemComponent);
@@ -1539,10 +1534,6 @@ export class ContainerComponent {
 
           this.dialogFieldDropped = false;
           dialogRef.afterClosed().subscribe((result) => {
-            console.log(
-              'Received this data from new fields modal for data table',
-              result,
-            );
             if (
               result?.buttonId &&
               result.buttonId != undefined &&

@@ -144,7 +144,6 @@ export class ColorPickerMenuComponent {
   };
 
   ngOnInit() {
-
     //converting fvalue to gradient stops to show proper stops for list and threshold colorpicker
     if (
       this.element?.['1240']?.valRepresentation ==
