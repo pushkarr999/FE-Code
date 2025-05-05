@@ -6660,7 +6660,6 @@ export class TableCardComponent {
     for (let key of childKeys) {
       let fType = childs[key]?.fType;
       let objKey = childs[key]?.key;
-      console.log('${UPDATE} updating in policy', fType, objKey, data);
       if (fType == 7) {
         if (data[objKey] && typeof data[objKey] == 'object') {
           data[objKey] = data[objKey]._id;

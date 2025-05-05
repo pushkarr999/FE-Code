@@ -2187,7 +2187,6 @@ export class FormBuilderComponent implements OnInit, OnChanges {
               return field;
             }
           });
-          console.log('modelFields ', relatedModal);
           if (relatedModal?.dbConfig?.dbType == 1) {
             influxvalRep = 60;
           }

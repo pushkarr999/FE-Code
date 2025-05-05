@@ -414,6 +414,7 @@
   flex-direction: column;
   gap: 5px;
   height: 172px;
+  // height: 240px;
   overflow: auto;
   overflow-x: hidden;
 }
@@ -556,4 +557,11 @@ input:focus {
   // -moz-appearance: none!important;
   -moz-appearance: textfield !important;
   appearance: none !important;
+}
+
+::ng-deep .hideHeader .mat-mdc-tab-header {
+  // background-color: rgb(255, 0, 0);  /* Example style */
+  // font-weight: bold;
+  // color: darkblue;
+  display: none;
 }

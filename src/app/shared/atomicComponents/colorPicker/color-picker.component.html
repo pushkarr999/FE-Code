@@ -111,6 +111,12 @@
     >
       <div
         class="colorBox"
+        *ngIf="
+          element?.['1240']?.valRepresentation !=
+            REV_VAL_REPRESENTATION['LIST_COLORPICKER'] &&
+          element?.['1240']?.valRepresentation !=
+            REV_VAL_REPRESENTATION['THRESHOLD_COLORPICKER']
+        "
         [ngStyle]="{ background: element?.fValue ? element?.fValue : '#000' }"
       ></div>
 
@@ -152,53 +158,4 @@
       (closeMenuOut)="closeMenu()"
     ></app-color-picker-menu>
   </mat-menu>
-
-  <!-- child color picker -->
-  <!-- <mat-menu
-  class="colorMatMenu"
-  #childColorMenu="matMenu"
-  xPosition="before"
-  style="height: 356px; width: 220px"
-  >
-  <app-color-picker-menu [element]="element" [isChild]="false"></app-color-picker-menu>
-</mat-menu> -->
 </div>
-
-<!-- <mat-form-field appearance="outline" class="matFormField">
-  <div style="display: flex; align-items: center; height: 1.5rem; width: 100%">
-    <input
-      matInput
-      [(ngModel)]="colorInput"
-      (input)="changeColorInput(colorInput)"
-      [placeholder]="element.placeholder || ''"
-    />
-    <div
-      [matMenuTriggerFor]="menu"
-      #menuContacts="matMenuTrigger"
-      class="colorSwatch"
-      [ngStyle]="{ 'background-color': colorInput }"
-    ></div>
-  </div>
-  <mat-hint class="mat-error" *ngIf="hasError"
-    >Please provide hex code</mat-hint
-  >
-</mat-form-field> -->
-<!-- <input /> -->
-<!-- <mat-menu #menu="matMenu" [id]="'matMenu'"> -->
-<!-- {{colorPickerColor}} -->
-<!-- <div class="colorPickerMenu">
-    <div
-      [style.background]="colorPickerColor"
-      [(colorPicker)]="colorPickerColor"
-      [cpOKButton]="true"
-      [cpOutputFormat]="'hex'"
-      [cpToggle]="true"
-      [cpDialogDisplay]="'inline'"
-      [cpPositionRelativeToArrow]="true"
-      [cpAlphaChannel]="'disabled'"
-      (colorPickerSelect)="colorPickerValueSet($event)"
-      [cpPosition]="'auto'"
-      [cpOKButtonText]="'Set'"
-    ></div>
-  </div>
-</mat-menu> -->

@@ -277,8 +277,12 @@
                 item['1240'].valRepresentation &&
                 ((magicModeEnabled && !item['1240'].isVisible) ||
                   item['1240'].isVisible) &&
-                VAL_REPRESENTATION[item['1240'].valRepresentation] ==
-                  'COLOR_PICKER'
+                (VAL_REPRESENTATION[item['1240'].valRepresentation] ==
+                  'COLOR_PICKER' ||
+                  VAL_REPRESENTATION[item['1240'].valRepresentation] ==
+                    'THRESHOLD_COLORPICKER' ||
+                  VAL_REPRESENTATION[item['1240'].valRepresentation] ==
+                    'LIST_COLORPICKER')
               "
               [element]="item"
               [magicModeEnabled]="magicModeEnabled"
