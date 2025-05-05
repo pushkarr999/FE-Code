@@ -550,6 +550,12 @@ export class IconRegistryService {
       ),
     );
     this.iconRegistry.addSvgIcon(
+      'exitfullscreen',
+      this.sanitizer.bypassSecurityTrustResourceUrl(
+        '../assets/images/exitfullscreen.svg', //svg resource
+      ),
+    );
+    this.iconRegistry.addSvgIcon(
       'plus',
       this.sanitizer.bypassSecurityTrustResourceUrl(
         '../assets/images/plus.svg', //svg resource

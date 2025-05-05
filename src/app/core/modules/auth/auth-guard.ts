@@ -3,18 +3,22 @@ import {
   ActivatedRoute,
   ActivatedRouteSnapshot,
   CanActivate,
+  CanDeactivate,
   Router,
   RouterStateSnapshot,
   UrlTree,
 } from '@angular/router';
 import { Observable } from 'rxjs';
 import { CommonService } from '../../commonServices/common.service';
+import { ToasterComponent } from 'src/app/shared/atomicComponents/toaster/toaster.component';
+import { MatSnackBar } from '@angular/material/snack-bar';
 
 @Injectable()
-export class AuthGuard implements CanActivate {
+export class AuthGuard implements CanActivate, CanDeactivate<any> {
   constructor(
     private router: Router,
     private commonService: CommonService,
+    private snackBar: MatSnackBar,
   ) {}
   canActivate(
     route: ActivatedRouteSnapshot,
@@ -145,5 +149,28 @@ export class AuthGuard implements CanActivate {
       }
     }
     return false;
+  }
+  canDeactivate(component: any) {
+    // will prevent user from going back
+    const dashboardChanged = this.commonService.getDashboardChanged();
+    if (dashboardChanged) {
+      this.commonService.setDashboardChanged(false);
+      event?.preventDefault();
+      this.snackBar.openFromComponent(ToasterComponent, {
+        duration: 2000,
+        horizontalPosition: 'start',
+        verticalPosition: 'bottom',
+        data: {
+          isInfo: true,
+          title: 'Unsaved Changes on Page',
+          message:
+            'There are few unsaved changes on the page. The changes will be lost if you proceed without saving',
+        },
+      });
+      // push current state again to prevent further attempts.
+      history.pushState(null, ' ', location.href);
+      return false;
+    }
+    return true;
   }
 }

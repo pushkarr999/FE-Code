@@ -42,6 +42,8 @@ import { Location } from '@angular/common';
 })
 export class MainComponent {
   invalidSessionSubscription!: Subscription;
+  isFullScreen: boolean = false;
+  fullScreenSubscription!: Subscription;
   constructor(
     private commonService: CommonService,
     private _overlay: Overlay,
@@ -144,6 +146,11 @@ export class MainComponent {
     // };
     // this.commonService.setUserDetails(userDetails);
 
+    this.fullScreenSubscription = this.commonService
+      .getFullScreenSubscription()
+      .subscribe(() => {
+        this.toggleFullScreen();
+      });
     this.magicModeLoaderSubscription = this.commonService
       .getMagicModeLoaderListener()
       .subscribe((data) => {
@@ -239,63 +246,79 @@ export class MainComponent {
           }
 
           queryParams = { ...queryParams, developer: developerMode };
-
-          this.router
-            .navigateByUrl('/loader', { skipLocationChange: true })
-            .then(() => {
-              this.router.navigate([url], { queryParams });
+          const dashboardChanged = this.commonService.getDashboardChanged();
+          if (dashboardChanged) {
+            this.commonService.setDashboardChanged(false);
+            this.snackBar.openFromComponent(ToasterComponent, {
+              duration: 2000,
+              horizontalPosition: 'start',
+              verticalPosition: 'bottom',
+              data: {
+                isInfo: true,
+                title: 'Unsaved Changes on Page',
+                message:
+                  'There are few unsaved changes on the page. The changes will be lost if you proceed without saving',
+              },
             });
-          // this.router.navigateByUrl(url);
+          } else {
+            this.router
+              .navigateByUrl('/loader', { skipLocationChange: true })
+              .then(() => {
+                this.router.navigate([url], { queryParams });
+              });
+            // this.router.navigateByUrl(url);
 
-          //resetting breadcrumb on model and submodel fields and also checking for accordion parent then adding
-          if (!this.magicModeEnabled) {
-            if (element.fType == 12 || element.fType == 21) {
-              if (
-                (this.commonService.poppedItem.length != 0 &&
-                  queryParams.collection ==
-                    this.commonService?.poppedItem[
-                      this.commonService.poppedItem.length - 1
-                    ]?.params.collection &&
-                  url ==
-                    this.commonService?.poppedItem[
-                      this.commonService.poppedItem.length - 1
-                    ].url) ||
-                this.commonService.poppedItem.length == 0
-              ) {
-                let poppeditems: BreadcrumbInterface[] = this.breadcrumb;
-                this.commonService.poppedItem = poppeditems;
+            //resetting breadcrumb on model and submodel fields and also checking for accordion parent then adding
+            if (!this.magicModeEnabled) {
+              if (element.fType == 12 || element.fType == 21) {
+                if (
+                  (this.commonService.poppedItem.length != 0 &&
+                    queryParams.collection ==
+                      this.commonService?.poppedItem[
+                        this.commonService.poppedItem.length - 1
+                      ]?.params.collection &&
+                    url ==
+                      this.commonService?.poppedItem[
+                        this.commonService.poppedItem.length - 1
+                      ].url) ||
+                  this.commonService.poppedItem.length == 0
+                ) {
+                  let poppeditems: BreadcrumbInterface[] = this.breadcrumb;
+                  this.commonService.poppedItem = poppeditems;
+                }
+
+                this.breadcrumb = [];
+                this.commonService.breadcrumb = this.breadcrumb;
+                if (
+                  element.parent &&
+                  (element.fType == 12 || element.fType == 21)
+                ) {
+                  let accordionElement = { name: element.parent };
+                  this.setBreadCrumb(accordionElement, '', {});
+                }
+
+                this.setBreadCrumb(element, url, queryParams);
+                element['stroke'] = true;
+              } else if (element.cta['click'].detail.url == 'addRecord') {
+                let poppedItems: BreadcrumbInterface[] = [];
+                //push 'Add Record' to breadcrumb
+                this.setBreadCrumb(
+                  { name: 'Add Record' },
+                  url,
+                  queryParams,
+                  poppedItems,
+                );
+                // {} as BreadcrumbInterface[]
+              } else {
+                let poppedItems: BreadcrumbInterface[] = JSON.parse(
+                  sessionStorage.getItem('poppedItem') as string,
+                );
+                this.setBreadCrumb(element, url, queryParams, poppedItems);
+                element['stroke'] = true;
               }
-
-              this.breadcrumb = [];
-              this.commonService.breadcrumb = this.breadcrumb;
-              if (
-                element.parent &&
-                (element.fType == 12 || element.fType == 21)
-              ) {
-                let accordionElement = { name: element.parent };
-                this.setBreadCrumb(accordionElement, '', {});
-              }
-
-              this.setBreadCrumb(element, url, queryParams);
-              element['stroke'] = true;
-            } else if (element.cta['click'].detail.url == 'addRecord') {
-              let poppedItems: BreadcrumbInterface[] = [];
-              //push 'Add Record' to breadcrumb
-              this.setBreadCrumb(
-                { name: 'Add Record' },
-                url,
-                queryParams,
-                poppedItems,
-              );
-              // {} as BreadcrumbInterface[]
-            } else {
-              let poppedItems: BreadcrumbInterface[] = JSON.parse(
-                sessionStorage.getItem('poppedItem') as string,
-              );
-              this.setBreadCrumb(element, url, queryParams, poppedItems);
-              element['stroke'] = true;
             }
           }
+
           // if (element.parent && element.fType == 12) {
           //   let accordionElement = { name: element.parent };
           //   this.setBreadCrumb(accordionElement, '', {});
@@ -411,6 +434,11 @@ export class MainComponent {
 
     // if(!this.router.url.includes('/navbar?'))(was calling read two times for magic mode navbar, one already called in navbar-view.ts)
     this.getViewMap('');
+  }
+
+  toggleFullScreen() {
+    if (this.isFullScreen) this.isFullScreen = false;
+    else this.isFullScreen = true;
   }
 
   @HostListener('window:keydown', ['$event'])

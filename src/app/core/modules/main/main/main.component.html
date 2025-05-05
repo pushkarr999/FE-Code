@@ -16,7 +16,7 @@
 >
   <div class="magicModeFlexBox" [ngStyle]="{ height: '100vh' }">
     <div class="mainContainer">
-      <div class="navBarContainer">
+      <div class="navBarContainer" *ngIf="!isFullScreen">
         <!-- calling navbar -->
         <app-navbar
           *ngIf="!magicModeEnabled"
@@ -28,11 +28,11 @@
       </div>
       <div
         class="bodyContainer"
-        [ngClass]="
-          this.magicModeEnabled && router.url.includes('search')
-            ? 'search-view-background'
-            : ''
-        "
+        [ngClass]="{
+          'search-view-background':
+            this.magicModeEnabled && router.url.includes('search'),
+          fullScreenBody: isFullScreen,
+        }"
       >
         <!-- calling main view -->
 

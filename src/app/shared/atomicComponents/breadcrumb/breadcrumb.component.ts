@@ -23,6 +23,8 @@ import {
   areObjectsEqual,
   compareUrlAndObject,
 } from 'src/app/utilities/helpers';
+import { MatSnackBar } from '@angular/material/snack-bar';
+import { ToasterComponent } from '../toaster/toaster.component';
 
 export interface BreadCrumb {
   name?: string;
@@ -41,6 +43,7 @@ export class BreadcrumbComponent implements OnInit, OnChanges {
   constructor(
     private commonService: CommonService,
     private router: Router,
+    private snackBar: MatSnackBar,
   ) {}
 
   currentUrl = this.router.url;
@@ -216,21 +219,37 @@ export class BreadcrumbComponent implements OnInit, OnChanges {
         queryParams = { ...queryParams, magic: true };
       }
       // this.router.navigateByUrl(url);
-      this.router
-        .navigateByUrl('/loader', { skipLocationChange: true })
-        .then(() => {
-          this.router.navigate([url], { queryParams });
+      const dashboardChanged = this.commonService.getDashboardChanged();
+      if (dashboardChanged) {
+        this.commonService.setDashboardChanged(false);
+        this.snackBar.openFromComponent(ToasterComponent, {
+          duration: 2000,
+          horizontalPosition: 'start',
+          verticalPosition: 'bottom',
+          data: {
+            isInfo: true,
+            title: 'Unsaved Changes on Page',
+            message:
+              'There are few unsaved changes on the page. The changes will be lost if you proceed without saving',
+          },
         });
-      if (type == 'visible')
-        this.breadcrumb = this.breadcrumb.slice(
-          0,
-          this.hiddenCrumbs.length + i + 1,
-        );
-      else if (type == 'hidden')
-        this.breadcrumb = this.breadcrumb.slice(0, i + 2);
+      } else {
+        this.router
+          .navigateByUrl('/loader', { skipLocationChange: true })
+          .then(() => {
+            this.router.navigate([url], { queryParams });
+          });
+        if (type == 'visible')
+          this.breadcrumb = this.breadcrumb.slice(
+            0,
+            this.hiddenCrumbs.length + i + 1,
+          );
+        else if (type == 'hidden')
+          this.breadcrumb = this.breadcrumb.slice(0, i + 2);
 
-      // this.breadcrumb.push(item); //! Need to check why are we pushing into breadcrumb again after slicing
-      this.commonService.setBreadcrumb(this.breadcrumb);
+        // this.breadcrumb.push(item); //! Need to check why are we pushing into breadcrumb again after slicing
+        this.commonService.setBreadcrumb(this.breadcrumb);
+      }
     }
   }
 }

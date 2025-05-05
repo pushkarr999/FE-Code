@@ -4491,8 +4491,6 @@ export function applyAffectedv2(
               developerMode = false;
               commonService?.setDeveloperModeSubscription(developerMode);
             }
-            if (isPresent(rowValue))
-              console.log('affecteee 2 ', data, rowValue);
 
             console.log('$settings.developerModeSubscriptions', developerMode);
             // const developerAccess = commonService?.getDeveloperAccess()
@@ -4526,15 +4524,6 @@ export function applyAffectedv2(
               dependentFieldData,
               dependentField,
             );
-            if (isPresent(rowValue))
-              console.log(
-                'affecteee    ',
-                rowValue,
-                fieldDef.name,
-                dependentFieldData,
-                dependentFieldData,
-                exprReturn,
-              );
             for (let expr in exprReturn) {
               if (!fieldDef.access_view) {
                 if (expr === 'edit.isEditable') delete exprReturn[expr];
@@ -4550,13 +4539,6 @@ export function applyAffectedv2(
               structuredClone(fieldDef),
               structuredClone(exprReturn),
             );
-            if (isPresent(rowValue))
-              console.log(
-                'affecteee 2 expr  ',
-                rowValue,
-                dependentFieldData,
-                exprReturn,
-              );
 
             if (
               isPresent(rowValue) &&

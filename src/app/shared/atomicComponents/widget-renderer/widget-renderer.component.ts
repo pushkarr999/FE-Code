@@ -27,6 +27,7 @@ import {
   findObjectWithValRepresentation,
   insertOptionsAndDataIntoWidget,
   isNotPresent,
+  isPresent,
   showAPIStatus,
 } from 'src/app/utilities/helpers';
 import { MatSnackBar } from '@angular/material/snack-bar';
@@ -543,91 +544,26 @@ export class WidgetRendererComponent implements AfterViewInit, OnDestroy {
       orgs_id: userCredentials.orgId,
       users_id: userCredentials.userId,
       roles_id: userCredentials.roleId,
-      resourceId: matchingWidget?._id,
-      fields: {},
+      widgetId: matchingWidget?._id,
+      // fields: {},
+
+      timeZone: Intl.DateTimeFormat().resolvedOptions().timeZone,
+      viewmapId: this.viewMapId,
     };
 
-    readData.fields[matchingWidget['widgetField']['key']] = 1;
-    if (matchingWidget['widgetPaginatorField']?.fType == 11) {
-      readData.fields[matchingWidget['widgetPaginatorField']['key']] = 1;
-    }
-    let parameter = `[${matchingWidget?.parameters
-      ?.map((item: any) => `'${item}'`)
-      .join(',')}]`;
-    let resourceId = `[${matchingWidget?.resourceId
-      ?.map((item: any) => `'${item}'`)
-      .join(',')}]`;
-    //!THESE KEYS ARE SUPPOSEDLY HARDCODED IN BACKEND AS WELL THAT IS WHY HARDCODING ON FRONTEND TOO
-    if (!isNotPresent(matchingWidget.source)) {
-      readData.fields['query'] = `source eq '${matchingWidget?.source}' `;
-    }
-
-    if (!isNotPresent(matchingWidget.resourceId)) {
-      readData.fields['query'] += `and resourceId in ${resourceId} `;
-    }
-
-    if (!isNotPresent(matchingWidget.timeRange)) {
+    if (matchingWidget.timeRangeChanged) {
+      readData.data = {};
       if (matchingWidget.timeRange[0] == 0) {
-        readData.fields['query'] +=
-          ` and timeRange in [${matchingWidget?.timeRange}]`;
+        readData.data['timeRange'] = matchingWidget?.timeRange;
       } else {
-        readData.fields['query'] +=
-          ` and timeRange in [${matchingWidget.timeRange[0]}, '${matchingWidget.timeRange[1]}', ${matchingWidget.timeRange[2]}]`;
+        readData.data['timeRange'] = [
+          matchingWidget.timeRange[0],
+          matchingWidget.timeRange[1],
+          matchingWidget.timeRange[2],
+        ];
       }
-      // readData.fields['query'] +=
-      //   ` and timeRange in [1, P_1_D_X, null]`;
     }
 
-    if (!isNotPresent(matchingWidget.parameters)) {
-      readData.fields['query'] += ` and parameters in ${parameter}`;
-    }
-
-    if (!isNotPresent(matchingWidget?.mathOperation)) {
-      readData.fields['query'] +=
-        ` and mathOperation eq '${matchingWidget?.mathOperation}'`;
-    }
-    if (
-      !isNotPresent(matchingWidget?.interval) &&
-      !isNotPresent(matchingWidget?.mathOperation) &&
-      matchingWidget?.mathOperation != ''
-    ) {
-      readData.fields['query'] +=
-        ` and interval eq '${matchingWidget?.interval}'`;
-    }
-
-    if (!isNotPresent(matchingWidget.filterexpr)) {
-      readData.fields['query'] += ` and ${matchingWidget.filterexpr}`;
-    }
-
-    if (
-      !isNotPresent(matchingWidget.image_limit) &&
-      !isNotPresent(matchingWidget['widgetPaginatorField'])
-    ) {
-      readData.fields['limit'] =
-        `${matchingWidget['widgetField']['key']} limit ${matchingWidget.image_limit}`;
-    }
-    if (
-      !isNotPresent(matchingWidget.dataLimit) &&
-      !isNotPresent(matchingWidget['widgetPaginatorField'])
-    ) {
-      readData.fields['limit'] =
-        `${matchingWidget['widgetField']['key']} limit ${matchingWidget.dataLimit}`;
-      readData.fields['skip'] =
-        `${matchingWidget['widgetField']['key']} skip ${(this.activePageNumber - 1) * matchingWidget.dataLimit}`;
-    }
-    if (
-      !isNotPresent(matchingWidget.dataSortBy) &&
-      !isNotPresent(matchingWidget['widgetPaginatorField'])
-    ) {
-      readData.fields['sort'] = `${matchingWidget.dataSortBy} sort -1`;
-    }
-
-    const currentDate = new Date();
-    const timeZoneOffset = currentDate.getTimezoneOffset();
-    // if(!isNotPresent(matchingWidget.timeZone))
-    readData.fields['query'] +=
-      ` and timeZone eq ${timeZoneOffset} and orgs_id eq '$orgs_id'`;
-    // console.log('Second Read Mock Payload', readData, matchingWidget);
     this.isError = false;
 
     if (
@@ -640,10 +576,8 @@ export class WidgetRendererComponent implements AfterViewInit, OnDestroy {
       this._backendService.readWidget(readData).subscribe(
         (read) => {
           this.processReadWidget(read, matchingWidget);
-          //Connect Socket
-          // setTimeout(() => {
+
           this.connectWidgetSocket(matchingWidget);
-          // }, 500)e
         },
         (err) => {
           this.isLoading = false;
@@ -790,6 +724,7 @@ export class WidgetRendererComponent implements AfterViewInit, OnDestroy {
           case 'changeTimeRange':
             if (element['resourceId'] == this.widgetInformation._id) {
               this.widgetInformation.timeRange = element.fValue;
+              this.widgetInformation.timeRangeChanged = true;
               this.isLoading = true;
               this.callReadWidget(this.widgetInformation);
             }
@@ -1053,7 +988,7 @@ export class WidgetRendererComponent implements AfterViewInit, OnDestroy {
           scroll: true,
         },
         resizable: {
-          handles: 'e, se, s, sw, w',
+          handles: ' se',
         },
       };
 
@@ -1317,7 +1252,9 @@ export class WidgetRendererComponent implements AfterViewInit, OnDestroy {
         this._backendService.downloadFile(url).subscribe((blob) => {
           saveAs(
             blob,
-            `${recordByResourceId.name}${recordByResourceId.ts}${url.slice(url.lastIndexOf('.'))}`,
+            `${recordByResourceId.name}${recordByResourceId.ts}${url.slice(
+              url.lastIndexOf('.'),
+            )}`,
           );
         });
       } else {

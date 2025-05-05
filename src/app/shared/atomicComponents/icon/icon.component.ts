@@ -37,6 +37,7 @@ export class IconComponent implements OnDestroy {
   isMenuOpen: boolean = false;
   menuRowHeight: number = 0;
   @ViewChild(MatMenuTrigger) trigger!: MatMenuTrigger;
+  fullScreenSubscription!: Subscription;
 
   constructor(
     private commonService: CommonService,
@@ -46,6 +47,7 @@ export class IconComponent implements OnDestroy {
     if (this.tableCardAffectedChangesSubscription) {
       this.tableCardAffectedChangesSubscription.unsubscribe();
     }
+ this.fullScreenSubscription?.unsubscribe();
   }
   ngOnInit() {
     if (
@@ -57,6 +59,11 @@ export class IconComponent implements OnDestroy {
       this.magicModeEnabled = false;
     }
 
+    this.fullScreenSubscription = this.commonService
+      .getFullScreenSubscription()
+      .subscribe((value: boolean) => {
+        this.toggleFullScreen(value);
+      });
     if (
       this.element &&
       this.element['1240'] &&
@@ -106,6 +113,10 @@ export class IconComponent implements OnDestroy {
 
   ngOnChanges(changes: SimpleChanges) {
     console.log('Changes detected in icon');
+  }
+  toggleFullScreen(value: boolean) {
+    if (this.element.edit && this.element.parentGridKey == 'widgetHeader')
+      this.element.edit.isEditable = !value;
   }
 
   get areAnyChildrenVisible(): boolean {

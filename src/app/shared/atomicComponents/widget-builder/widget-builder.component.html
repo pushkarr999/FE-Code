@@ -1,3 +1,11 @@
+<!-- 👇 CUSTOM LEGEND CONTAINER -->
+<div
+  *ngIf="widgetTypeId !== ''"
+  [id]="'legend-' + widgetCardId"
+  class="legend-container"
+></div>
+
+<!-- 👇 ECHART CONTAINER -->
 <div
   *ngIf="widgetTypeId !== ''"
   [id]="'widget' + (isMagicModal ? 'fullScreen' : '') + widgetCardId"
@@ -5,6 +13,7 @@
   [ngClass]="isError ? 'shiftUp' : ''"
 ></div>
 
+<!-- 👇 ERROR / EMPTY STATE -->
 <div
   class="noDataFound"
   [ngStyle]="{ top: dataFetched ? '-100%' : '0' }"
@@ -13,6 +22,8 @@
   <!-- {{isError}} -->
   No Data Found
 </div>
+
+<!-- 👇 LOADING OVERLAY -->
 <div *ngIf="isLoading" class="overlayContainer">
   <div class="overlayLoader"></div>
 </div>

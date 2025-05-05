@@ -4,6 +4,7 @@ import {
   ViewChild,
   AfterViewInit,
   ElementRef,
+  OnDestroy,
 } from '@angular/core';
 import { MatDialogRef } from '@angular/material/dialog';
 import { MatMenuTrigger } from '@angular/material/menu';
@@ -20,6 +21,7 @@ import { CommonService } from 'src/app/core/commonServices/common.service';
 import { ChangeDetectorRef } from '@angular/core';
 import { ToasterComponent } from '../toaster/toaster.component';
 import { MatSnackBar } from '@angular/material/snack-bar';
+import { Subscription } from 'rxjs';
 
 @Component({
   selector: 'app-time-dropdown',
@@ -34,8 +36,9 @@ import { MatSnackBar } from '@angular/material/snack-bar';
   ],
 })
 export class TimeDropdownComponent
-  implements ControlValueAccessor, AfterViewInit
+  implements ControlValueAccessor, AfterViewInit, OnDestroy
 {
+  fullScreenSubscription!: Subscription;
   constructor(
     public dialogRef: MatDialogRef<TimeDropdownComponent>,
     private commonService: CommonService,
@@ -108,6 +111,10 @@ export class TimeDropdownComponent
       },
     },
   };
+
+  ngOnDestroy(): void {
+    this.fullScreenSubscription?.unsubscribe();
+  }
   ngAfterViewInit() {
     this.updateTabStyles();
     const tabGroup = document.querySelector('.tabGroup');
@@ -219,11 +226,20 @@ export class TimeDropdownComponent
     this.isRelative = false;
     this.event = event;
   }
+
+  toggleFullScreen(value: boolean) {
+    if (this.element.edit && this.element.parentGridKey == 'widgetHeader')
+      this.element.edit.isEditable = !value;
+  }
   ngOnInit(): void {
     // if (this.pickerDirective) {
     //   this.pickerDirective.open(); // Automatically opens the datepicker
     // }
-
+    this.fullScreenSubscription = this.commonService
+      .getFullScreenSubscription()
+      .subscribe((value: boolean) => {
+        this.toggleFullScreen(value);
+      });
     if (Array.isArray(this.element.fValue) && this.element.fValue[0] == 0) {
       console.log('Custom date range picker', this.selected);
       this.fValueCalculated = this.convertUnixToDates(this.element.fValue);
