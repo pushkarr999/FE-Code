@@ -64,7 +64,7 @@ export class IconComponent {
   }
 
   ngOnChanges(changes: SimpleChanges) {
-    console.log('Changes detected in icon');
+    console.log('Changes detected in icon',changes,this.element);
   }
 
   get areAnyChildrenVisible(): boolean {

@@ -93,6 +93,7 @@ import { FullScreenComponent } from './full-screen/full-screen.component';
 import { ReadableDateTimeComponent } from './readable-date-time/readable-date-time.component';
 import { ObjectToTextComponent } from './object-to-text/object-to-text.component';
 import { ReOrderableDropdownComponent } from './re-orderable-dropdown/re-orderable-dropdown.component';
+import { HeadingComponent } from './heading/heading.component';
 // import { ChooseOrgComponent } from 'src/app/core/modules/auth/choose-org/choose-org.component';
 // import { NewFieldModalComponent } from './new-field-modal/new-field-modal.component';
 // import { NgxDaterangepickerMd } from 'ngx-daterangepicker-material';
@@ -175,6 +176,7 @@ import { ReOrderableDropdownComponent } from './re-orderable-dropdown/re-orderab
     ReadableDateTimeComponent,
     ObjectToTextComponent,
     ReOrderableDropdownComponent,
+    HeadingComponent,
     // NewFieldModalComponent,
     // ChooseOrgComponent
     // NewFieldModalComponent,

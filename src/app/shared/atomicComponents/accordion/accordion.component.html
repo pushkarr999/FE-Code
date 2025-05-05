@@ -16,11 +16,12 @@
       [ngClass]="element.fValue ? 'expanded' : ''"
     >
       <mat-panel-title
+      style="gap:8px;"
         [ngClass]="element.selected ? 'strokeClass' : 'iconRegular'"
       >
         <app-icon [element]="appIcon"></app-icon>
         <!-- (click)="callCta(element)" -->
-        <p class="panelTitle" [ngClass]="element.fValue ? 'expanded' : ''">
+        <p class="panelTitle" [ngStyle]="{color:element.fValue? '#326ee9':'#495057'}" [ngClass]="element.fValue ? 'expanded' : ''">
           {{ element.name }}
         </p>
         <app-icon
@@ -63,13 +64,15 @@
             [attr.fieldKey]="i.value.key"
           >
             <ng-container *ngIf="i.value">
+              <!-- i.value['1240'].isVisible && -->
               <div
                 [id]="i.key + gridKey + 'accordion'"
                 class="grid-stack-content"
                 *ngIf="
                   i.value['1240'].layout !== undefined &&
                   i.value['1240'].valRepresentation !== undefined &&
-                  i.value['1240'].isVisible &&
+                  ((magicModeEnabled && !i.value['1240'].isVisible) ||
+                  i.value['1240'].isVisible) &&
                   (VAL_REPRESENTATION[i.value['1240'].valRepresentation] ===
                     'BUTTON' ||
                     VAL_REPRESENTATION[i.value['1240'].valRepresentation] ===

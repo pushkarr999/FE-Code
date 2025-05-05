@@ -1639,7 +1639,7 @@ export class UiBuilderComponent {
     dropId: string,
     view?: string,
   ): void {
-    if (view != 'navbar') {
+    if (view != 'navbar' || (view == 'navbar' && dropId == 'components' && (inputId == '3' || inputId == '6'))) {
       const openDialog = this.dialog.open(NewFieldModalComponent, {
         height: inputId == '5' || inputId == '16' ? '323px' : '248px',
         width: '320px',

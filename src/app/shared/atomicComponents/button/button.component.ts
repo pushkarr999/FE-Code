@@ -59,6 +59,7 @@ export class ButtonComponent {
   ) {}
 
   ngOnInit() {
+    console.log('elementbutton',this.element.key,this.element)
     this.elementType = this.element.elementType || -1;
 
     this.activatedRouteSubscription = this.activatedRoute.queryParams.subscribe(

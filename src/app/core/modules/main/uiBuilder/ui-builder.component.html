@@ -225,6 +225,37 @@
             [matMenuElement]="matMenuElement"
           ></app-button>
         </div>
+
+        <div
+        [id]="item.key + gridKey + 'ui'"
+        gs-autoPosition="false"
+        class="grid-stack-content"
+        *ngIf="
+          item.value['1240'].layout !== undefined &&
+          item.value['1240'].valRepresentation !== undefined &&
+          ((magicModeEnabled && !item.value['1240'].isVisible) ||
+            item.value['1240'].isVisible) &&
+          (VAL_REPRESENTATION[item.value['1240'].valRepresentation] ===
+            'HEADING')
+        "
+        (click)="selectItem(item.key, '', $event)"
+        [ngClass]="{
+          invisibleFieldGradient:
+            magicModeEnabled &&
+            !inMagicModal &&
+            !item.value['1240'].isVisible,
+        }"
+      >
+        <!-- {{ item.value["1240"].layout.y }} -->
+        <!-- (clickEmitter)="onButtonClick($event)"
+        [resourceId]="resourceId"
+        [canvasId]="canvasId"
+        [matMenuElement]="matMenuElement" -->
+        <app-heading
+          [element]="item.value"
+        ></app-heading>
+      </div>
+
         <div
           [id]="item.key + gridKey + 'ui'"
           gs-autoPosition="false"

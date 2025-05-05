@@ -350,8 +350,8 @@ export class NavbarComponent {
       return valueA - valueB;
     });
 
-    // for (const elementKey of sortedKeys)
-    //   console.log('finalsorted Policy before', policy[elementKey]['1240']?.layout?.y, policy[elementKey]?.name);
+    for (const elementKey of sortedKeys)
+      console.log('finalsorted Policy before', policy[elementKey]['1240']?.layout?.y, policy[elementKey]?.name);
 
     let totalY = 0;
 
@@ -374,8 +374,8 @@ export class NavbarComponent {
       }
     }
 
-    // for (const elementKey of sortedKeys)
-    //   if(policy[elementKey]['1240']?.layout?.visible?.isVisible == true)
-    // console.log('finalsorted Policy after', policy[elementKey]['1240']?.layout?.y, policy[elementKey]?.name);
+    for (const elementKey of sortedKeys)
+      if(policy[elementKey]['1240']?.isVisible == true)
+    console.log('finalsorted Policy after', policy[elementKey]['1240']?.layout?.y, policy[elementKey]?.name);
   }
 }

@@ -101,12 +101,14 @@ export class AccordionComponent implements AfterViewInit {
   VAL_REPRESENTATION: EnumInterface = VAL_REPRESENTATION;
   grid!: GridStack;
   expansionPanelIcon: FieldInterface = {
-    fValue: 'downArrow',
     key: 'expansionPanel',
-    theme: {
-      height: '12px',
-      width: '12px',
-    },
+    1240: {
+      fValue: 'downArrow',
+      theme: {
+        height: '12px',
+        width: '12px',
+      },
+    }
   };
   rows: number = 1;
   item = [
@@ -155,6 +157,11 @@ export class AccordionComponent implements AfterViewInit {
 
     if (this.child !== undefined && this.child !== null) {
       this.numberOfChilds = Object.keys(this.child).length;
+      if(this.numberOfChilds>0){
+        // for(let eachChild of Object.keys(this.child)){
+        //   this.child[eachChild]['1240'].fIcon = '9j5%4$12@31';
+        // }
+      }
     } else {
       this.numberOfChilds = 0;
     }
@@ -181,6 +188,7 @@ export class AccordionComponent implements AfterViewInit {
         ) {
           console.log('Inside first if');
           this.commonService.handleSelect({
+            parentGrid: 'accordion',
             field: this.child[elementKey.key],
             action: 'edit',
           });
@@ -190,7 +198,7 @@ export class AccordionComponent implements AfterViewInit {
           const element = document.getElementById(
             elementKey.key + this.gridKey + 'accordion',
           );
-          this.commonService.setMagicModeLoaderListener(true);
+          // this.commonService.setMagicModeLoaderListener(true);
           if (element !== undefined)
             this.renderer.setStyle(element, 'border', '1px solid #30D5C8');
         }
@@ -607,11 +615,16 @@ export class AccordionComponent implements AfterViewInit {
       this.magicModeEnabled = false;
     }
     this.appIcon = {
-      fValue: this.element.fIcon,
-      key: 'icon' + this.element.key,
-      theme: {
-        height: '16px',
+      1240: {
+        fValue: this.element.fIcon,
+        theme: {
+          height: '16px',
+          width: '16px',
+          // stroke:'#495057 !important',
+          // fill:'#495057 !important',
+        },
       },
+      key: 'icon' + this.element.key,
     };
   }
 

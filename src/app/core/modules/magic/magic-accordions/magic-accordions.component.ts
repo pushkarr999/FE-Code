@@ -1493,6 +1493,7 @@ export class MagicAccordionsComponent implements OnInit, OnChanges {
   }
 
   ngOnInit(): void {
+
     this.allValReps = ALL_VALREPS_FOR_MAGIC_ACCORDION;
     if (this.element) {
       //setting valueoptions for visualisation types dropdown based on fType
@@ -1510,7 +1511,7 @@ export class MagicAccordionsComponent implements OnInit, OnChanges {
           const visibleParentGridsForFType =
             item.visibleFTypesPerParentGrids[this.element.fType]
               ?.visibleParentGrids;
-
+          console.log('awdawdwad',this.element.key,visibleParentGridsForFType,this.gridElement )
           // Check if the visibleParentGrids for the current fType includes the parent grid type
           if (
             visibleParentGridsForFType &&
