@@ -114,6 +114,10 @@ export const VAL_REPRESENTATION: EnumInterface = {
   59: 'READABLE_DATE_TIME_DROPDOWN',
   60: 'OBJECT_TO_TEXT',
   61: 'REORDERABLE_DROPDOWN',
+  62: 'FILE_UPLOADER',
+  63: 'PREVIEW_WINDOW',
+  64: 'THRESHOLD_COLORPICKER',
+  65: 'LIST_COLORPICKER',
 };
 export const VALREP_FOR_TYPE: any = {
   0: 19,
@@ -251,6 +255,8 @@ export const REV_VAL_REPRESENTATION = {
   IMAGE_CAROUSEL: 54,
   DIGITAL_TWIN: 55,
   READABLE_DATE_TIME: 58,
+  THRESHOLD_COLORPICKER: 64,
+  LIST_COLORPICKER: 65,
 };
 
 export const VALUE_TYPE_ENUM: EnumInterface = {
@@ -290,6 +296,9 @@ export const FTYPE_ENUM: EnumInterface = {
   21: 'SUB Model Field',
   22: 'Parameter Type Field',
   23: 'Data Table',
+  24: 'Computed Field',
+  25: 'File',
+  26: 'Multipe File',
 };
 
 export const GRID_TYPES: EnumInterface = {
@@ -1781,6 +1790,8 @@ export const REV_TYPE_ENUM = {
   COLLECTION: 12,
   PARENT_TAB: 101,
   ACCORDION: 105,
+  FILE: 25,
+  MULTIPLE_FILE: 26,
 };
 
 export const REV_VALUETYPE_ENUM = {

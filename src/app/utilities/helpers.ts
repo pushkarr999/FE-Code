@@ -192,7 +192,7 @@ export const makeGridsterPolicy = (
         //store original name as a property
         fields[fieldIndex].originalName = (fields[fieldIndex].name as any)[
           '$original'
-        ];
+        ]; //commeneted as backend pending
 
         if (
           resourceId &&
@@ -3177,7 +3177,7 @@ export function parseTypeSelectionAndM2MField(
       } else {
         const formatedValue = formatUnixTimestamp(
           value[element.key as string],
-          element['1240'].unixFormat || 'DD-MM-YY HH:mm:SS a',
+          element['1240'].unixFormat || 'DD-MM-YY, HH:mm:SS a',
         );
         return formatedValue;
       }
@@ -3576,16 +3576,21 @@ function isValidFormattedDate(dateStr: string, format: string): boolean {
     hh: '\\d{2}',
     mm: '\\d{2}',
     SS: '\\d{2}',
-    A: 'AM|PM',
-    a: 'am|pm',
+    A: '(AM|PM)',
+    a: '(am|pm)',
   };
 
-  const regexStr = format.replace(
+  // Escape non-format characters (like "-", ":", ",", etc.)
+  const escapedFormat = format.replace(/([.*+?^=!:${}()|\[\]\/\\])/g, '\\$1');
+
+  // Replace format tokens with regex equivalents
+  const regexStr = escapedFormat.replace(
     /YYYY|YY|MMMM|MMM|MM|WW|DDDD|DDD|DD|HH|hh|mm|SS|A|a/g,
     (match) => formatRegexMap[match] || match,
   );
 
-  return new RegExp(`^${regexStr}$`).test(dateStr);
+  const regex = new RegExp(`^${regexStr}$`);
+  return regex.test(dateStr);
 }
 
 export function formatUnixTimestamp(timestamp: any, format: string) {

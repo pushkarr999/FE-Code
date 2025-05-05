@@ -47,6 +47,7 @@ export class MagicDropdownComponent implements OnChanges {
   @Input() isInsideModal = false;
   @Input() isTimeDropdown: boolean = false;
 
+  showClearSelection: boolean = false;
   collection!: string;
   isLoading: boolean = false;
   isEmpty: boolean = false;
@@ -57,6 +58,10 @@ export class MagicDropdownComponent implements OnChanges {
   isExpr = false;
 
   ngOnInit() {
+    if (this.element?.showClearSelection) {
+      this.showClearSelection = this.element?.showClearSelection;
+    }
+
     if (this.isTimeDropdown) {
       const date = Date.now();
       this.element.valueOptions?.forEach((value: any) => {
@@ -167,6 +172,7 @@ export class MagicDropdownComponent implements OnChanges {
       this.isEmpty = true;
     }
 
+    // ----why is this needed on ngOnInit
     if (
       this.element.key === 'exprvalue' &&
       [
@@ -175,7 +181,8 @@ export class MagicDropdownComponent implements OnChanges {
         REV_TYPE_ENUM['ONE2MANY'],
       ].includes(this.element.fType as number)
     ) {
-      this.getExpressionValue();
+      // this.getExpressionValue();
+      // this.element = structuredClone(this.element)
     }
   }
 
@@ -935,6 +942,7 @@ export class MagicDropdownComponent implements OnChanges {
       collection: (this.element as any)['relation.source'].key,
     };
     let query = `state eq 0`;
+
     apiInput.fields.listTable['query'] = query;
 
     const navbarFieldsData = this.commonService?.getNavbarFieldsData();
@@ -1030,5 +1038,15 @@ export class MagicDropdownComponent implements OnChanges {
         console.log('Get expression value failed ', error);
       },
     );
+  }
+
+  clearSelection(event: Event) {
+    event.stopPropagation();
+    this.elementFValue = null;
+    this.element.fValue = null;
+    // this.dropdownValue = null;
+    // this.element.fValue = null;
+    // this.idFvalue = null;
+    // this.onChange(null);
   }
 }

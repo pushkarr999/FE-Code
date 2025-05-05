@@ -422,7 +422,6 @@ export class DetailViewComponent implements OnInit, OnDestroy {
     // this.resourceId = this.route.url.split('/').at(-1) as string;
     this.activatedRouteSubscription = this.activatedRoute.queryParams.subscribe(
       (params) => {
-        // console.log("Init of detail view")
         console.log('Activated trigger in params ', params);
         this.commonService.resetGlobalFormValue();
         clearTimeout(this.timeOutId);
@@ -1526,7 +1525,6 @@ export class DetailViewComponent implements OnInit, OnDestroy {
           this.isMagicModeEnabled = element['isMagicEnabled'];
         }
       });
-    console.log('Init of detail view');
   }
 
   ngOnDestroy() {
@@ -3793,7 +3791,8 @@ export class DetailViewComponent implements OnInit, OnDestroy {
           let apiResponse = returnAPIStatus(result.data);
           if (apiResponse.success) {
             // console.log('UPDATE API RESULTS ', result);
-            const updatedData = flattenObj(result.data[0].data);
+            //!------THERE WAS FLATTEN HERE, WHICH WAS INCORRECT
+            const updatedData = result.data[0].data;
             this.data = { ...this.data, ...updatedData };
             this.genericdata = { ...this.genericdata, ...updatedData };
             if (this.viewMap) {

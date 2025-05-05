@@ -153,6 +153,7 @@ export class TableGroupByComponent {
     this.magicModeEnabled = this.commonService.getMagicMode();
 
     // this.dynamicHeight = this.dataSource.data.length * 52;
+
     // to recursively load previously selected gorupbys when coming back from another page
     let selected = this.commonService.getGroupbySelected();
     if (Object.keys(selected.selectedTree).length > 0) {

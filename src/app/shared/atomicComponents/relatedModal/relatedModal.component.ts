@@ -149,7 +149,7 @@ export class RelatedModalComponent implements OnInit, AfterViewInit {
       this.query =
         "dbConfig.source eq 'navbars' and fType eq 12 and state eq 0";
       if (this.m2mTableType == 0) {
-        this.query += ' and dbConfig.dbType eq 1';
+        this.query += ' and recordType eq 1';
       }
     }
     if (id == '9') {

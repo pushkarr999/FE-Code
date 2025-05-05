@@ -74,7 +74,7 @@ export class ChipsComponent implements OnChanges, OnDestroy {
             this.element.name,
             table._id,
             this.rowId,
-            this.tableId
+            this.tableId,
           );
 
           if (table._id == this.tableId) {

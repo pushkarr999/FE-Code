@@ -103,7 +103,7 @@ export class TimepickerComponent implements ControlValueAccessor, OnDestroy {
             this.element.name,
             table._id,
             this.rowId,
-            this.tableId
+            this.tableId,
           );
           if (table._id == this.tableId) {
             table.fValue.forEach((row: any) => {
@@ -191,6 +191,7 @@ export class TimepickerComponent implements ControlValueAccessor, OnDestroy {
       this.secs = '';
       this.meridian = '';
     }
+    // this.element.fValue = this.updateTime(this.element.fValue, this.timeInput);
   }
 
   ngOnChanges(changes: SimpleChanges) {

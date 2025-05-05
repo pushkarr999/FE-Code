@@ -293,9 +293,11 @@
             class="popupLabels"
             *ngIf="element.fValue"
             cdkDragLockAxis="y"
+            [cdkDragDisabled]="magicModeEnabled"
             cdkDrag
+            [ngStyle]="{ cursor: magicModeEnabled ? 'not-allowed' : 'move' }"
             [ngClass]="{
-              'highlight-row': hoveredRow === selectedKey,
+              'highlight-row': hoveredRow === selectedKey && !magicModeEnabled,
             }"
             (mouseenter)="hoveredRow = selectedKey"
             (mouseleave)="hoveredRow = null"

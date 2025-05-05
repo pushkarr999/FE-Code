@@ -103,6 +103,10 @@ export class CommonService {
   userCredentials!: UserCredentials;
   developerModeEnabled: boolean = false;
   viewMapModeEnabled: boolean = false;
+
+  dashboardFieldviews: any = [];
+  dashboardChanged: boolean = false;
+  fullScreenEnabled: boolean = false;
   private filterAndGroupByGridKey!: string;
 
   private completeViewMap = new BehaviorSubject<any>('');
@@ -190,6 +194,7 @@ export class CommonService {
   private menuOpen = false;
   private matMenuTrigger: MatMenuTrigger | null = null;
   private changeTabHeight = new Subject<FieldInterface>();
+  private fullscreenChange = new Subject<boolean>();
   private selectElementForAddResource: {
     key?: string;
     name: string;
@@ -234,6 +239,61 @@ export class CommonService {
   }
   getModalUpdateData() {
     return this.modalUpdateData;
+  }
+  updateOrInsertById(targetArray: any[], inputArray: any[]) {
+    const updatedMap = new Map(
+      targetArray.map((item) => [item._id, { ...item }]),
+    );
+
+    inputArray.forEach((update) => {
+      if (updatedMap.has(update._id)) {
+        // Merge update into existing object
+        updatedMap.set(update._id, {
+          ...updatedMap.get(update._id),
+          ...update,
+        });
+      } else {
+        // Add new object
+        updatedMap.set(update._id, { ...update });
+      }
+    });
+
+    // Return as array
+    return Array.from(updatedMap.values());
+  }
+  getDashboardChanged() {
+    return this.dashboardChanged;
+  }
+  setDashboardChanged(value: boolean) {
+    this.dashboardChanged = value;
+  }
+  setDashboardFieldviews(fieldviews: any[]) {
+    this.setDashboardChanged(true);
+    this.dashboardFieldviews = this.updateOrInsertById(
+      this.dashboardFieldviews,
+      fieldviews,
+    );
+    console.log(
+      '$setDashboardFieldviews ',
+      this.dashboardFieldviews,
+      fieldviews,
+    );
+  }
+  getDashboardFieldViews() {
+    return this.dashboardFieldviews;
+  }
+  resetDashboardFieldviews() {
+    this.dashboardFieldviews = [];
+  }
+  setFullScreenMode(value: boolean) {
+    this.fullScreenEnabled = value;
+    this.fullscreenChange.next(value);
+  }
+  getFullScreenMode() {
+    return this.fullScreenEnabled;
+  }
+  getFullScreenSubscription() {
+    return this.fullscreenChange;
   }
   setNavbarFields(fields: any) {
     this.modalFields = fields;

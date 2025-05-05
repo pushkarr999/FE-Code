@@ -64,7 +64,7 @@ export class ButtonComponent implements OnDestroy {
   ) {}
 
   ngOnInit() {
-    this.elementType = this.element.elementType || -1;
+    this.elementType = this.element?.['1240']?.elementType || -1;
 
     this.activatedRouteSubscription = this.activatedRoute.queryParams.subscribe(
       (params) => {

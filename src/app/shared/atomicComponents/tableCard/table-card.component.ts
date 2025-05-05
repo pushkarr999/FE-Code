@@ -1685,6 +1685,13 @@ export class TableCardComponent {
             'justify-items': 'flex-start',
             'justify-content': 'flex-start !important',
           },
+          affected: [
+            {
+              action: [2, 0],
+              dependentFields: ['00023082'],
+              expr: "function showBtn(data){        \n    let show = false;       \n    if(data.toggleArrayOfObject00024225){ //key of edit mode toggle\n        show = true       \n        }   \n    return { 'edit.isEditable': show }\n}",
+            },
+          ],
           layout: {
             x: 0,
             y: 2,
@@ -1737,6 +1744,13 @@ export class TableCardComponent {
             rfType: null,
           },
         },
+        affected: [
+          {
+            action: [2, 0],
+            dependentFields: ['00023082'],
+            expr: "function showBtn(data){        \n    let show = false;       \n    if(data.toggleArrayOfObject00024225){ //key of edit mode toggle\n        show = true       \n        }   \n    return { 'edit.isEditable': show }\n}",
+          },
+        ],
         fieldviews_id: '00061463',
         key: 'addManyToMany00061643',
         cta: {
@@ -2337,6 +2351,13 @@ export class TableCardComponent {
         rows: 2,
         cols: 1,
       },
+      affected: [
+        {
+          action: [2, 0],
+          dependentFields: ['00023082'],
+          expr: "function showBtn(data){        \n    let show = false;       \n    if(data.toggleArrayOfObject00024225){ //key of edit mode toggle\n        show = true       \n        }   \n    return { 'edit.isEditable': show }\n}",
+        },
+      ],
       visible: {
         isVisible: true,
         condition: {
@@ -2383,6 +2404,13 @@ export class TableCardComponent {
         rfType: null,
       },
     },
+    affected: [
+      {
+        action: [2, 0],
+        dependentFields: ['00023082'],
+        expr: "function showBtn(data){        \n    let show = false;       \n    if(data.toggleArrayOfObject00024225){ //key of edit mode toggle\n        show = true       \n        }   \n    return { 'edit.isEditable': show }\n}",
+      },
+    ],
     fieldviews_id: '00061463',
     key: 'addManyToMany00061643',
     cta: {
@@ -2566,6 +2594,13 @@ export class TableCardComponent {
         'justify-items': 'flex-start',
         'justify-content': 'flex-start !important',
       },
+      affected: [
+        {
+          action: [2, 0],
+          dependentFields: ['00023082'],
+          expr: "function showBtn(data){        \n    let show = false;       \n    if(data.toggleArrayOfObject00024225){ //key of edit mode toggle\n        show = true       \n        }   \n    return { 'edit.isEditable': show }\n}",
+        },
+      ],
       layout: {
         x: 0,
         y: 0,
@@ -2618,6 +2653,13 @@ export class TableCardComponent {
         rfType: null,
       },
     },
+    affected: [
+      {
+        action: [2, 0],
+        dependentFields: ['00023082'],
+        expr: "function showBtn(data){        \n    let show = false;       \n    if(data.toggleArrayOfObject00024225){ //key of edit mode toggle\n        show = true       \n        }   \n    return { 'edit.isEditable': show }\n}",
+      },
+    ],
     fieldviews_id: '00061463',
     key: 'addManyToMany00061643',
     cta: {
@@ -5775,6 +5817,14 @@ export class TableCardComponent {
     if (differingObjects.length == 0) {
       return;
     }
+
+    for (let row of differingObjects) {
+      if (isPresent(row['ovride.pid'])) {
+        row['ovride.ovtype'] = 2;
+      } else {
+        row['ovride.ovtype'] = 0;
+      }
+    }
     const userCredentials = this.commonService.getUserCredentials();
     const data = {
       orgs_id: userCredentials.orgId,
@@ -5960,6 +6010,7 @@ export class TableCardComponent {
         'updt.updateSource': 0,
       };
     }
+
     const tableField = findObjectByKey(
       this.gridstackPolicy['body'],
       this.tableKeys[0].key,
@@ -5980,6 +6031,8 @@ export class TableCardComponent {
         if (this.gridstackPolicy['header'][headerKey].fValue != undefined) {
           this.gridstackPolicy['header'][headerKey].fValue += 1;
           paginatorValue = this.gridstackPolicy['header'][headerKey].fValue;
+          this.paginatorElement['1240'].fValue += 1;
+          this.textTitleElement['1240'].name = this.element.name;
         } else {
           this.gridstackPolicy['header'][headerKey].fValue = 1;
           paginatorValue = 1;
@@ -6009,17 +6062,28 @@ export class TableCardComponent {
     //   0,
     //   this.resourcePerPage,
     // );
-    makeGridsterPolicy(
-      this.gridstackPolicy['header'],
-      this.fields,
-      this.fieldView,
-      data,
-      150, //pass deviceCount here
-      this.resourcePerPage, //pass items per page hardcode 50
-      this.activePage, //always first page is 1 while init
-      this.commonService,
-      'list',
-      {},
+    if (
+      isPresent(this.element?.headerContents) &&
+      this.element.headerContents.length > 0
+    ) {
+      this.handleSoftCodeLogic();
+    } else {
+      makeGridsterPolicy(
+        this.gridstackPolicy['header'],
+        this.fields,
+        this.fieldView,
+        data,
+        150, //pass deviceCount here
+        this.resourcePerPage, //pass items per page hardcode 50
+        this.activePage, //always first page is 1 while init
+        this.commonService,
+        'list',
+        {},
+      );
+    }
+    console.log(
+      'This is the current gridstack policy',
+      structuredClone(this.gridstackPolicy),
     );
     // this .m2mRows.push(newRo  w);
 
@@ -6267,6 +6331,8 @@ export class TableCardComponent {
         if (columnPolicy.edit.isEditable && columnPolicy.key != 'check') {
           let readRepresentation = columnPolicy['1240'].readRepresentation || 0;
           let editRepresentation = columnPolicy['1240'].editRepresentation || 0;
+          let fType = columnPolicy.fType;
+
           if (element.fValue) {
             columnPolicy['1240'].valRepresentation = editRepresentation;
           } else {
@@ -6657,10 +6723,7 @@ export class TableCardComponent {
       this.tablefValue = [];
     }
 
-    this.parseValuesAsPerType(fValue);
-    this.parseValuesAsPerType(this.tablefValue);
-
-    console.log('$tablecard This is the tableFValue', fValue, this.tablefValue);
+    console.log('This is the tableFValue', fValue, this.tablefValue);
     let partialEdit = this.element.partialEdit;
     if (partialEdit) {
       for (let key in fValue) {
@@ -6669,15 +6732,13 @@ export class TableCardComponent {
             delete this.tablefValue[key]['check'];
           }
           delete fValue[key]['check'];
+          let fValueTemp = structuredClone(fValue);
+          let tablefValueTemp = structuredClone(this.tablefValue);
+          this.parseValuesAsPerType(fValueTemp[key]);
+          this.parseValuesAsPerType(tablefValueTemp[key] || []);
           let unequalObjects = this.areObjectsEqual(
-            fValue[key],
-            this.tablefValue[key] || [],
-          );
-          console.log(
-            'These are unequal objects',
-            unequalObjects,
-            fValue[key],
-            this.tablefValue[key],
+            fValueTemp[key],
+            tablefValueTemp[key] || [],
           );
 
           if (Object.keys(unequalObjects).length > 0) {

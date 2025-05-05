@@ -34,7 +34,7 @@
             item['1240'].isVisible &&
             VAL_REPRESENTATION[item['1240'].valRepresentation] == 'TEXT'
           "
-          [item]="item"
+          [item]="item['1240']"
         ></app-label-text>
         <app-paginator
           *ngIf="
@@ -43,7 +43,7 @@
             item['1240'].isVisible &&
             VAL_REPRESENTATION[item['1240'].valRepresentation] == 'PAGINATOR'
           "
-          [element]="item"
+          [element]="item['1240']"
         ></app-paginator>
 
         <app-icon
