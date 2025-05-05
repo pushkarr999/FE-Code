@@ -104,7 +104,6 @@ export class WidgetBuilderComponent
         if (id == this.widgetCardId && this.widget && this.widgetHTMLElement) {
         }
       });
-
   }
   loadData(): void {
     // this.isLoading = true;
@@ -164,8 +163,6 @@ export class WidgetBuilderComponent
     setTimeout(() => {
       this.loadData();
     }, 500);
-
-    
   }
 
   unstringifyFormatter(obj: any): any {
@@ -196,7 +193,6 @@ export class WidgetBuilderComponent
     }
     return obj;
   }
-
 
   showToaster(toasterData: any, title: string) {
     this.snackBar.openFromComponent(ToasterComponent, {

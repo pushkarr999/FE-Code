@@ -441,7 +441,7 @@ export class DetailViewComponent implements OnInit, OnDestroy {
           this.commonService.setResourceID(this.resourceId);
         } else if (params['magic'] != 'true') {
           const url = this.route.url.replace('detail', 'list');
-          console.log('Reeplacing url here!!!!',url);
+          console.log('Reeplacing url here!!!!', url);
           this.route.navigateByUrl(url);
         }
 
@@ -503,7 +503,7 @@ export class DetailViewComponent implements OnInit, OnDestroy {
             this.getViewMap('00000000', true, false);
           } else if (this.resourceId == 'addResource') {
             const selectedElementData =
-            this.commonService.getselectElementForAddResource();
+              this.commonService.getselectElementForAddResource();
             // console.log("adding a resource",selectedElementData)
             if (selectedElementData != null) {
               this.getViewMap('00000000', true, false, true);
@@ -517,20 +517,24 @@ export class DetailViewComponent implements OnInit, OnDestroy {
                 this.commonService.setDeveloperModeSubscription(developerMode);
               }
               // console.log("routing to list view",this.navigationKey,qParams, developerMode,this.route)
-              setTimeout(()=>{
-              this.route.navigate(['list'], {
-                queryParams: {
-                  key: this.navigationKey,
-                  collection: qParams['collection'],
-                  developer: developerMode,
-                  collectionId: qParams['collectionId'],
-                  tabId: qParams['tabId'],
-                  magic:this.isMagicModeEnabled?this.isMagicModeEnabled:null
-                },
-              });
-              console.log("routing to list view",structuredClone(this.isMagicModeEnabled))
-
-            },100)
+              setTimeout(() => {
+                this.route.navigate(['list'], {
+                  queryParams: {
+                    key: this.navigationKey,
+                    collection: qParams['collection'],
+                    developer: developerMode,
+                    collectionId: qParams['collectionId'],
+                    tabId: qParams['tabId'],
+                    magic: this.isMagicModeEnabled
+                      ? this.isMagicModeEnabled
+                      : null,
+                  },
+                });
+                console.log(
+                  'routing to list view',
+                  structuredClone(this.isMagicModeEnabled),
+                );
+              }, 100);
             }
           }
         } else if (viewMapModeEnabled) {
@@ -1524,8 +1528,8 @@ export class DetailViewComponent implements OnInit, OnDestroy {
           this.isMagicModeEnabled = element['isMagicEnabled'];
         }
       });
-      console.log("Init of detail view")
-    }
+    console.log('Init of detail view');
+  }
 
   ngOnDestroy() {
     //resetting resource id after destroying detailview
@@ -2146,7 +2150,7 @@ export class DetailViewComponent implements OnInit, OnDestroy {
     );
   }
   navigateToDeviceDetailPage(field: FieldInterface) {
-    console.log("Navigating to detail page now")
+    console.log('Navigating to detail page now');
     let developerMode = this.commonService.getDeveloperMode();
     let developerAccess = this.commonService.getDeveloperAccess();
     if (developerMode == true && developerAccess == false) {
@@ -3797,8 +3801,13 @@ export class DetailViewComponent implements OnInit, OnDestroy {
             this.data = { ...this.data, ...updatedData };
             this.genericdata = { ...this.genericdata, ...updatedData };
 
-            console.log("THIS IS THE NEW DATA",this.data,this.genericdata, updatedData);
-            
+            console.log(
+              'THIS IS THE NEW DATA',
+              this.data,
+              this.genericdata,
+              updatedData,
+            );
+
             if (this.viewMap) {
               this.makePolicy(); //!Need to check
               this.restoreLayoutOfTypePolicy();

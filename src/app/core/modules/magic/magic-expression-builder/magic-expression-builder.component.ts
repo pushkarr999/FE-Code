@@ -198,7 +198,7 @@ export class MagicExpressionBuilderComponent implements OnInit {
   }
   ngOnInit(): void {
     // this.expressionBuilderArray = transformExpression(this.expression);;
-    
+
     this.activatedRouteSubscription = this.activatedRoute.queryParams.subscribe(
       (params) => {
         if (params['collection'] != undefined) {
@@ -249,7 +249,7 @@ export class MagicExpressionBuilderComponent implements OnInit {
     this.dialogRef.close();
   }
 
-  checkValidExpression(expressionObj:any){
+  checkValidExpression(expressionObj: any) {
     // Base case: if this node has a field, check if it's not empty
     if ('field' in expressionObj) {
       if (!expressionObj.field || expressionObj.field.trim() === '') {
@@ -272,9 +272,11 @@ export class MagicExpressionBuilderComponent implements OnInit {
 
   saveExpression(): void {
     //> this.expression=this.elementData['query.userQuery']
-    let checkIfValidExpression = this.checkValidExpression(this.expressionBuilderArray)
+    let checkIfValidExpression = this.checkValidExpression(
+      this.expressionBuilderArray,
+    );
 
-    if(checkIfValidExpression){
+    if (checkIfValidExpression) {
       this.expression = jsonToInfix(this.expressionBuilderArray);
       // console.log("Setting Expression using saveExpression",structuredClone(this.elementData.element.fValue)==this.expression)
       let initialValue;
@@ -306,7 +308,7 @@ export class MagicExpressionBuilderComponent implements OnInit {
           },
         ];
       }
-  
+
       let data: any = {
         orgs_id: userCredentials.orgId,
         // departments_id: '00000001',
@@ -319,17 +321,17 @@ export class MagicExpressionBuilderComponent implements OnInit {
         action: 1,
         // viewMapId: (parseInt(this.elementData?.viewmapId?this.elementData?.viewmapId:'')).toString().padStart(8, '0')
       };
-  
+
       //this is in case of filters
       if (this.elementData.element.fType == 14) {
         data['collection'] = 'fields';
       }
-  
+
       let navbarFieldsData = this.commonService.getNavbarFieldsData();
       const collectionField = navbarFieldsData.find((field) => {
         return field.key == this.elementData.apiData.collection;
       });
-      
+
       if (
         this.elementData?.apiData?.typeId != null &&
         collectionField &&
@@ -340,7 +342,7 @@ export class MagicExpressionBuilderComponent implements OnInit {
           typeId: this.elementData?.apiData?.typeId + '',
         };
       }
-  
+
       if (this.elementData.viewmapId != null) {
         data = {
           ...data,
@@ -367,7 +369,7 @@ export class MagicExpressionBuilderComponent implements OnInit {
                 _id: id && id !== undefined ? id : this.elementData.element._id,
               });
               this.dialogRef.close();
-  
+
               if (!this.isMagicMode) {
                 let key = this.elementData.element.key;
                 this.commonService.mergeNewValueIntoGlobalForm(
@@ -375,7 +377,7 @@ export class MagicExpressionBuilderComponent implements OnInit {
                   this.expression,
                 );
               }
-  
+
               this.snackBar.openFromComponent(
                 ToasterComponent,
                 showAPIStatus(
@@ -417,7 +419,7 @@ export class MagicExpressionBuilderComponent implements OnInit {
       } else {
         this.dialogRef.close();
       }
-    }else{
+    } else {
       this.snackBar.openFromComponent(ToasterComponent, {
         duration: 2000,
         horizontalPosition: 'start',
@@ -427,7 +429,7 @@ export class MagicExpressionBuilderComponent implements OnInit {
           title: 'Few expressions are empty',
         },
       });
-    }    
+    }
   }
   expressionChange(expression: any) {
     this.expressionBuilderArray = expression;
@@ -658,8 +660,8 @@ export class MagicExpressionBuilderComponent implements OnInit {
                 REV_TYPE_ENUM['MANY2ONE'],
               ].includes(field.fType as number)
             ) {
-              if(this.extractedFields.includes(field.key))
-              this.relationalFields.push(existingField);
+              if (this.extractedFields.includes(field.key))
+                this.relationalFields.push(existingField);
             }
             this.existingFieldList.push(existingField);
           });
@@ -681,7 +683,7 @@ export class MagicExpressionBuilderComponent implements OnInit {
               const field = this.relationalFields[i];
               this.getRelationalFieldData(field, i);
             }
-          }else{
+          } else {
             this.isLoading = false;
           }
         }
@@ -743,9 +745,9 @@ export class MagicExpressionBuilderComponent implements OnInit {
               );
               this.extractFieldsFromExpression(fields, apiValueOptions);
             }
-            if(index == this.relationalFields.length - 1){
+            if (index == this.relationalFields.length - 1) {
               setTimeout(() => {
-                this.isLoading = false
+                this.isLoading = false;
               }, 100);
             }
           },

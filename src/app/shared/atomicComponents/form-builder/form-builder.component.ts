@@ -2187,6 +2187,7 @@ export class FormBuilderComponent implements OnInit, OnChanges {
               return field;
             }
           });
+          console.log('modelFields ', relatedModal);
           if (relatedModal?.dbConfig?.dbType == 1) {
             influxvalRep = 60;
           }
@@ -3314,9 +3315,14 @@ export class FormBuilderComponent implements OnInit, OnChanges {
       );
       const oldValue = mergeArrayOfObjects(this.oldValue);
       const returnValue = getPartialEditValue(newValue, oldValue);
-      
-      console.log("THESE ARE THE COMPARED VALUES",newValue, oldValue, returnValue);
-      
+
+      console.log(
+        'THESE ARE THE COMPARED VALUES',
+        newValue,
+        oldValue,
+        returnValue,
+      );
+
       item.fValue = returnValue;
 
       //! HARDCODE CHANGE AFTERWARDS
