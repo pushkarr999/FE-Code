@@ -7,5 +7,5 @@ import FieldInterface from 'src/app/utilities/interfaces/field.interface';
   styleUrls: ['./image.component.scss'],
 })
 export class ImageComponent {
-  @Input() element!: FieldInterface;
+  @Input() element!: any;
 }
