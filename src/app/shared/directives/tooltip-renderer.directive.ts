@@ -34,7 +34,7 @@ export class ToolTipRendererDirective {
   constructor(
     private _overlay: Overlay,
     private _overlayPositionBuilder: OverlayPositionBuilder,
-    private _elementRef: ElementRef
+    private _elementRef: ElementRef,
   ) {}
 
   ngOnInit() {

@@ -2329,3 +2329,14 @@ export const FORM_READ_SOURCE = {
   SOFTWARE: 0,
   HARDWARE: 1,
 };
+
+export const HARDCODE_AFFECTED: any = {
+  reprtResSrc: {
+    action: [0, 1],
+    change: ['dtType'],
+  },
+  dtType: {
+    action: [0, 1],
+    change: ['filters'],
+  },
+};

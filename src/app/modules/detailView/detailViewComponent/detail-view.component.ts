@@ -24,6 +24,7 @@ import {
   API_SUCCESS,
   REV_VAL_REPRESENTATION,
   LOADER_FALLBACK_TIMEOUT,
+  HARDCODE_AFFECTED,
 } from 'src/app/utilities/constants/constants';
 import {
   addAffectee,
@@ -218,6 +219,7 @@ export class DetailViewComponent implements OnInit, OnDestroy {
   developerModeSubscription!: Subscription;
   typeId: string = '';
   viewMapRecordSubscription!: Subscription;
+  hardcodeAffectedSubscription!: Subscription;
   nameField: FieldInterface | null = null;
   breadcrumb!: BreadcrumbInterface[];
   gridInitSubscription!: Subscription;
@@ -385,6 +387,558 @@ export class DetailViewComponent implements OnInit, OnDestroy {
           }
         }
       });
+
+    this.hardcodeAffectedSubscription = this.commonService
+      .getHardCodeAffected()
+      .subscribe((element: any) => {
+        console.log('affected triggered hardcode', element);
+        if (element.changed == 'reprtResSrc' && element.type == 'meterlog') {
+          //THIS IS FOR FIELDDTYPE
+          let fieldDType = findObjectByKey(
+            this.gridsterPolicy['body'],
+            'dtType',
+          );
+
+          //THIS IS FOR FILTERS
+          let fieldFilters = findObjectByKey(
+            this.gridsterPolicy['body'],
+            'filters',
+          );
+
+          //THIS IS FOR PARAMS
+          let fieldParams = findObjectByKey(
+            this.gridsterPolicy['body'],
+            'paramVal',
+          );
+
+          //THIS IS FOR FIELDS
+          let fieldFields = findObjectByKey(
+            this.gridsterPolicy['body'],
+            'fieldVal',
+          );
+
+          //THIS IS FOR DATATYPE
+          let fieldDataType = findObjectByKey(
+            this.gridsterPolicy['body'],
+            'datatype',
+          );
+
+          //do this if it is onchange
+          // fieldDType['1240'].fValue = null;
+          // fieldDType.fValue = null;
+
+          if (element.value) {
+            fieldDType['1240'].isVisible = true;
+            fieldFilters['1240'].isVisible = true;
+            fieldFields['1240'].isVisible = true;
+
+            let matchingType12 = this.commonService
+              .getNavbarFieldsData()
+              .find((obj) => obj['_id'] == element.value);
+
+            if (matchingType12) {
+              console.log('$HARDCODE AFFECTED matching type12', matchingType12);
+
+              //---------------get dtType
+              let dtTypeValue = ['00000000'];
+              let formValue = this.commonService.getGlobalFormValue();
+              let newFormValue = formValue['newValue'].reportfilters23.dtType;
+              let oldFormValue = formValue['oldValue'].reportfilters23.dtType;
+
+              if (newFormValue) {
+                dtTypeValue = newFormValue;
+                dtTypeValue.push('00000000');
+              } else if (oldFormValue) {
+                dtTypeValue = ['00000000'];
+                for (let val of oldFormValue) {
+                  if (val['_id']) {
+                    dtTypeValue.push(val['_id']);
+                  }
+                }
+              }
+              //------------------------------------------------
+
+              if (matchingType12.dbConfig?.collectionType) {
+                //for resource type
+                fieldDType['1240'].isVisible = true;
+                fieldFilters['1240'].isVisible = true;
+                fieldDType.relation.source =
+                  matchingType12.key?.slice(0, -1) + 'types';
+
+                //for filters
+                fieldFilters.relation.expr = `typeId in [${dtTypeValue.map(
+                  (item: any) => {
+                    return `'${item?._id || item?.key || item}'`;
+                  },
+                )}] and dbConfig.source eq '${
+                  matchingType12.key
+                }' and key nin ['check','name','_id']`;
+
+                //for fields
+                fieldFields.relation.expr = `typeId in [${dtTypeValue.map(
+                  (item: any) => {
+                    return `'${item?._id || item?.key || item}'`;
+                  },
+                )}] and dbConfig.source eq '${
+                  matchingType12.key
+                }' and key nin ['id','time'] and dbConfig.dbType eq 1`;
+
+                console.log('$HARDCODE FIELDS FOUND MATCHING TYPE');
+              } else {
+                if (
+                  matchingType12.relation != undefined &&
+                  matchingType12.relation.source
+                ) {
+                  let matchingRelationSource = this.commonService
+                    .getNavbarFieldsData()
+                    .find(
+                      (obj) => obj['key'] == matchingType12?.relation?.source,
+                    );
+                  console.log(
+                    '$HARDCODE FIELDS FOUND MATCHING TYPE',
+                    matchingRelationSource,
+                  );
+                  if (
+                    matchingRelationSource &&
+                    matchingRelationSource.dbConfig?.collectionType
+                  ) {
+                    //for resource type
+                    fieldDType['1240'].isVisible = true;
+                    fieldFilters['1240'].isVisible = true;
+                    fieldDType.relation.source =
+                      matchingRelationSource.key?.slice(0, -1) + 'types';
+
+                    //for filters
+                    fieldFilters.relation.expr = `typeId in [${dtTypeValue.map(
+                      (item: any) => {
+                        return `'${item?._id || item?.key || item}'`;
+                      },
+                    )}] and dbConfig.source eq '${
+                      matchingType12.key
+                    }' and key nin ['check','name','_id']`;
+
+                    //for fields
+                    fieldFields.relation.expr = `typeId in [${dtTypeValue.map(
+                      (item: any) => {
+                        return `'${item?._id || item?.key || item}'`;
+                      },
+                    )}] and dbConfig.source eq '${
+                      matchingType12.key
+                    }' and key nin ['id','time'] and dbConfig.dbType eq 1`;
+                  } else {
+                    fieldDType['1240'].isVisible = false;
+                    fieldDType.relation.source = 'fields';
+
+                    //for filters
+                    fieldFilters.relation.expr = `typeId in ['00000000'] and dbConfig.source eq '${matchingType12.key}' and key nin ['check','name','_id']`;
+
+                    fieldFields.relation.expr = `typeId in ['00000000'] and dbConfig.source eq '${matchingType12.key}' and key nin ['id','time'] and dbConfig.dbType eq 1`;
+                  }
+                } else {
+                  fieldDType['1240'].isVisible = false;
+
+                  fieldDType.relation.source = 'fields';
+
+                  //for filters
+                  fieldFilters.relation.expr = `typeId in ['00000000'] and dbConfig.source eq '${matchingType12.key}' and key nin ['check','name','_id']`;
+                }
+              }
+
+              //for paramVal
+              if (matchingType12 && matchingType12.key == 'devices') {
+                fieldParams['1240'].isVisible = true;
+                fieldDataType['1240'].isVisible = true;
+              } else {
+                fieldParams['1240'].isVisible = false;
+                fieldDataType['1240'].isVisible = false;
+              }
+            }
+          } else {
+            fieldDType['1240'].isVisible = false;
+            fieldFilters['1240'].isVisible = false;
+            fieldParams['1240'].isVisible = false;
+            fieldFields['1240'].isVisible = false;
+            fieldDType.relation.source = 'fields';
+          }
+        }
+
+        if (element.changed == 'dtType' && element.type == 'meterlog') {
+          //THIS IS FOR FILTERS
+          let fieldFilters = findObjectByKey(
+            this.gridsterPolicy['body'],
+            'filters',
+          );
+
+          //THIS IS FOR FIELDS
+          let fieldFields = findObjectByKey(
+            this.gridsterPolicy['body'],
+            'fieldVal',
+          );
+
+          //---------------get reprtResSrc
+          let reprtResSrc: any = '';
+          let matchingId = '';
+          let formValue = this.commonService.getGlobalFormValue();
+          let newFormValue = formValue['newValue'].reportfilters23.reprtResSrc;
+          let oldFormValue = formValue['oldValue'].reportfilters23.reprtResSrc;
+          if (newFormValue) {
+            matchingId = newFormValue;
+          } else {
+            matchingId = oldFormValue;
+          }
+
+          let matchingType12 = this.commonService
+            .getNavbarFieldsData()
+            .find((obj) => obj['_id'] == matchingId);
+
+          if (matchingType12 && matchingType12.dbConfig?.collectionType) {
+            reprtResSrc = matchingType12.key;
+          }
+          //------------------------------------------------
+
+          if (element.value && Array.isArray(element.value)) {
+            let typeId = structuredClone(element.value);
+            typeId.push('00000000');
+
+            fieldFilters.relation.expr = `typeId in [${typeId.map(
+              (item: any) => {
+                return `'${item?._id || item?.key || item}'`;
+              },
+            )}] and dbConfig.source eq '${
+              reprtResSrc
+            }' and key nin ['check','name','_id']`;
+
+            fieldFields.relation.expr = `typeId in [${typeId.map(
+              (item: any) => {
+                return `'${item?._id || item?.key || item}'`;
+              },
+            )}] and dbConfig.source eq '${
+              reprtResSrc
+            }' and key nin ['time','id'] and dbConfig.dbType eq 1`;
+          } else {
+            fieldFilters.relation.expr = `typeId in ['00000000'] and dbConfig.source eq '${
+              reprtResSrc
+            }' and key nin ['check','name','_id']`;
+
+            fieldFields.relation.expr = `typeId in ['00000000'] and dbConfig.source eq '${
+              reprtResSrc
+            }' and key nin ['time','id'] and dbConfig.dbType eq 1`;
+          }
+        }
+
+        if (element.changed == 'reprtResSrc' && element.type == 'matrix') {
+          //THIS IS FOR FIELDDTYPE
+          let fieldDType = findObjectByKey(
+            this.gridsterPolicy['body'],
+            'dtType',
+          );
+
+          //THIS IS FOR FILTERS
+          let fieldFilters = findObjectByKey(
+            this.gridsterPolicy['body'],
+            'filters',
+          );
+
+          //THIS IS FOR PARAMS
+          let fieldParams = findObjectByKey(
+            this.gridsterPolicy['body'],
+            'paramVal',
+          );
+
+          //THIS IS FOR FIELDS
+          let fieldFields = findObjectByKey(
+            this.gridsterPolicy['body'],
+            'fieldVal',
+          );
+
+          //THIS IS FOR ROWVALUES
+          let fieldRowValues = findObjectByKey(
+            this.gridsterPolicy['body'],
+            'rowValues',
+          );
+
+          //THIS IS FOR COLUMNVALUES
+          let fieldColumnValues = findObjectByKey(
+            this.gridsterPolicy['body'],
+            'columnValues',
+          );
+
+          //do this if it is onchange
+          // fieldDType['1240'].fValue = null;
+          // fieldDType.fValue = null;
+
+          if (element.value) {
+            fieldDType['1240'].isVisible = true;
+            // fieldFilters['1240'].isVisible = true;
+            // fieldFields['1240'].isVisible = true;
+
+            let matchingType12 = this.commonService
+              .getNavbarFieldsData()
+              .find((obj) => obj['_id'] == element.value);
+
+            if (matchingType12) {
+              console.log('$HARDCODE AFFECTED matching type12', matchingType12);
+
+              //---------------get dtType
+              let dtTypeValue = ['00000000'];
+              let formValue = this.commonService.getGlobalFormValue();
+              let newFormValue = formValue['newValue'].reportfilters123.dtType;
+              let oldFormValue = formValue['oldValue'].reportfilters123.dtType;
+
+              if (newFormValue) {
+                dtTypeValue = newFormValue;
+                dtTypeValue.push('00000000');
+              } else if (oldFormValue) {
+                dtTypeValue = ['00000000'];
+                for (let val of oldFormValue) {
+                  if (val['_id']) {
+                    dtTypeValue.push(val['_id']);
+                  }
+                }
+              }
+              //------------------------------------------------
+
+              if (matchingType12.dbConfig?.collectionType) {
+                //for resource type
+                fieldDType['1240'].isVisible = true;
+                // fieldFilters['1240'].isVisible = true;
+                fieldDType.relation.source =
+                  matchingType12.key?.slice(0, -1) + 'types';
+
+                //for filters
+                fieldFilters.relation.expr = `typeId in [${dtTypeValue.map(
+                  (item: any) => {
+                    return `'${item?._id || item?.key || item}'`;
+                  },
+                )}] and dbConfig.source eq '${
+                  matchingType12.key
+                }' and key nin ['check','name','_id']`;
+
+                //for fields
+                fieldFields.relation.expr = `typeId in [${dtTypeValue.map(
+                  (item: any) => {
+                    return `'${item?._id || item?.key || item}'`;
+                  },
+                )}] and dbConfig.source eq '${
+                  matchingType12.key
+                }' and key nin ['id','time'] and dbConfig.dbType eq 1`;
+
+                console.log('$HARDCODE FIELDS FOUND MATCHING TYPE');
+              } else {
+                if (
+                  matchingType12.relation != undefined &&
+                  matchingType12.relation.source
+                ) {
+                  let matchingRelationSource = this.commonService
+                    .getNavbarFieldsData()
+                    .find(
+                      (obj) => obj['key'] == matchingType12?.relation?.source,
+                    );
+                  console.log(
+                    '$HARDCODE FIELDS FOUND MATCHING TYPE',
+                    matchingRelationSource,
+                  );
+                  if (
+                    matchingRelationSource &&
+                    matchingRelationSource.dbConfig?.collectionType
+                  ) {
+                    //for resource type
+                    fieldDType['1240'].isVisible = true;
+                    // fieldFilters['1240'].isVisible = true;
+                    fieldDType.relation.source =
+                      matchingRelationSource.key?.slice(0, -1) + 'types';
+
+                    //for filters
+                    fieldFilters.relation.expr = `typeId in [${dtTypeValue.map(
+                      (item: any) => {
+                        return `'${item?._id || item?.key || item}'`;
+                      },
+                    )}] and dbConfig.source eq '${
+                      matchingType12.key
+                    }' and key nin ['check','name','_id']`;
+
+                    //for fields
+                    fieldFields.relation.expr = `typeId in [${dtTypeValue.map(
+                      (item: any) => {
+                        return `'${item?._id || item?.key || item}'`;
+                      },
+                    )}] and dbConfig.source eq '${
+                      matchingType12.key
+                    }' and key nin ['id','time'] and dbConfig.dbType eq 1`;
+                  } else {
+                    fieldDType['1240'].isVisible = false;
+                    fieldDType.relation.source = 'fields';
+
+                    //for filters
+                    fieldFilters.relation.expr = `typeId in ['00000000'] and dbConfig.source eq '${matchingType12.key}' and key nin ['check','name','_id']`;
+
+                    fieldFields.relation.expr = `typeId in ['00000000'] and dbConfig.source eq '${matchingType12.key}' and key nin ['id','time'] and dbConfig.dbType eq 1`;
+                  }
+                } else {
+                  fieldDType['1240'].isVisible = false;
+
+                  fieldDType.relation.source = 'fields';
+
+                  //for filters
+                  fieldFilters.relation.expr = `typeId in ['00000000'] and dbConfig.source eq '${matchingType12.key}' and key nin ['check','name','_id']`;
+                }
+              }
+
+              //for paramVal
+              if (
+                matchingType12 &&
+                (matchingType12.key == 'devices' ||
+                  matchingType12.key == 'consumptions')
+              ) {
+                fieldParams['1240'].isVisible = true;
+              } else {
+                fieldParams['1240'].isVisible = false;
+              }
+
+              //for rowValue and columnValue
+              if (matchingType12 && matchingType12.key == 'devices') {
+                fieldRowValues.relation.expr = `typeId in [${dtTypeValue.map(
+                  (item: any) => {
+                    return `'${item?._id || item?.key || item}'`;
+                  },
+                )}] and key nin ['name','time','id'] and dbConfig.dbType eq 1`;
+
+                fieldColumnValues.relation.expr = `typeId in [${dtTypeValue.map(
+                  (item: any) => {
+                    return `'${item?._id || item?.key || item}'`;
+                  },
+                )}] and key nin ['name','time','id'] and dbConfig.dbType eq 1`;
+              } else {
+                fieldColumnValues.relation.expr = `dbConfig.source eq '${
+                  matchingType12.key
+                }'`;
+                fieldRowValues.relation.expr = `dbConfig.source eq '${
+                  matchingType12.key
+                }'`;
+              }
+            }
+          } else {
+            fieldDType['1240'].isVisible = false;
+            // fieldFilters['1240'].isVisible = false;
+            fieldParams['1240'].isVisible = false;
+            // fieldFields['1240'].isVisible = false;
+            fieldDType.relation.source = 'fields';
+          }
+        }
+
+        if (element.changed == 'dtType' && element.type == 'matrix') {
+          //THIS IS FOR FILTERS
+          let fieldFilters = findObjectByKey(
+            this.gridsterPolicy['body'],
+            'filters',
+          );
+
+          //THIS IS FOR FIELDS
+          let fieldFields = findObjectByKey(
+            this.gridsterPolicy['body'],
+            'fieldVal',
+          );
+
+          //THIS IS FOR ROWVALUES
+          let fieldRowValues = findObjectByKey(
+            this.gridsterPolicy['body'],
+            'rowValues',
+          );
+
+          //THIS IS FOR COLUMNVALUES
+          let fieldColumnValues = findObjectByKey(
+            this.gridsterPolicy['body'],
+            'columnValues',
+          );
+
+          //---------------get reprtResSrc
+          let reprtResSrc: any = '';
+          let matchingId = '';
+          let formValue = this.commonService.getGlobalFormValue();
+          let newFormValue = formValue['newValue'].reportfilters123.reprtResSrc;
+          let oldFormValue = formValue['oldValue'].reportfilters123.reprtResSrc;
+          if (newFormValue) {
+            matchingId = newFormValue;
+          } else {
+            matchingId = oldFormValue;
+          }
+
+          let matchingType12 = this.commonService
+            .getNavbarFieldsData()
+            .find((obj) => obj['_id'] == matchingId);
+
+          if (matchingType12 && matchingType12.dbConfig?.collectionType) {
+            reprtResSrc = matchingType12.key;
+          }
+          //------------------------------------------------
+
+          if (element.value && Array.isArray(element.value)) {
+            let typeId = structuredClone(element.value);
+            typeId.push('00000000');
+
+            fieldFilters.relation.expr = `typeId in [${typeId.map(
+              (item: any) => {
+                return `'${item?._id || item?.key || item}'`;
+              },
+            )}] and dbConfig.source eq '${
+              reprtResSrc
+            }' and key nin ['check','name','_id']`;
+
+            fieldFields.relation.expr = `typeId in [${typeId.map(
+              (item: any) => {
+                return `'${item?._id || item?.key || item}'`;
+              },
+            )}] and dbConfig.source eq '${
+              reprtResSrc
+            }' and key nin ['time','id'] and dbConfig.dbType eq 1`;
+
+            if (reprtResSrc && reprtResSrc == 'devices') {
+              fieldColumnValues.relation.expr = `typeId in [${typeId.map(
+                (item: any) => {
+                  return `'${item?._id || item?.key || item}'`;
+                },
+              )}] and key nin ['time','id','name'] and dbConfig.dbType eq 1`;
+
+              fieldRowValues.relation.expr = `typeId in [${typeId.map(
+                (item: any) => {
+                  return `'${item?._id || item?.key || item}'`;
+                },
+              )}] and key nin ['time','id','name'] and dbConfig.dbType eq 1`;
+            } else {
+              fieldColumnValues.relation.expr = `dbConfig.source eq '${
+                reprtResSrc
+              }'`;
+              fieldRowValues.relation.expr = `dbConfig.source eq '${
+                reprtResSrc
+              }'`;
+            }
+          } else {
+            fieldFilters.relation.expr = `typeId in ['00000000'] and dbConfig.source eq '${
+              reprtResSrc
+            }' and key nin ['check','name','_id']`;
+
+            fieldFields.relation.expr = `typeId in ['00000000'] and dbConfig.source eq '${
+              reprtResSrc
+            }' and key nin ['time','id'] and dbConfig.dbType eq 1`;
+
+            if (reprtResSrc && reprtResSrc == 'devices') {
+              fieldRowValues.relation.expr = `typeId in ['00000000'] and key nin ['time','id','name'] and dbConfig.dbType eq 1`;
+              fieldColumnValues.relation.expr = `typeId in ['00000000'] and key nin ['time','id','name'] and dbConfig.dbType eq 1`;
+            } else {
+              fieldColumnValues.relation.expr = `dbConfig.source eq '${
+                reprtResSrc
+              }'`;
+              fieldRowValues.relation.expr = `dbConfig.source eq '${
+                reprtResSrc
+              }'`;
+            }
+          }
+        }
+
+        this.restoreLayoutOfTypePolicy();
+        // field['1240'].isVisible = false;
+      });
+
     this.viewMapRecordSubscription = this.commonService
       .getViewmapModeSubscription()
       .subscribe((data: boolean) => {
@@ -396,6 +950,7 @@ export class DetailViewComponent implements OnInit, OnDestroy {
         }
         this.viewMapMode = data;
       });
+
     this.commonViewMapSubscription = this.commonService
       .getCommonViewMapSubscription()
       .subscribe((data: any) => {
@@ -441,7 +996,7 @@ export class DetailViewComponent implements OnInit, OnDestroy {
           this.commonService.setResourceID(this.resourceId);
         } else if (params['magic'] != 'true') {
           const url = this.route.url.replace('detail', 'list');
-          console.log('Reeplacing url here!!!!',url);
+          console.log('Reeplacing url here!!!!', url);
           this.route.navigateByUrl(url);
         }
 
@@ -503,7 +1058,7 @@ export class DetailViewComponent implements OnInit, OnDestroy {
             this.getViewMap('00000000', true, false);
           } else if (this.resourceId == 'addResource') {
             const selectedElementData =
-            this.commonService.getselectElementForAddResource();
+              this.commonService.getselectElementForAddResource();
             // console.log("adding a resource",selectedElementData)
             if (selectedElementData != null) {
               this.getViewMap('00000000', true, false, true);
@@ -517,20 +1072,24 @@ export class DetailViewComponent implements OnInit, OnDestroy {
                 this.commonService.setDeveloperModeSubscription(developerMode);
               }
               // console.log("routing to list view",this.navigationKey,qParams, developerMode,this.route)
-              setTimeout(()=>{
-              this.route.navigate(['list'], {
-                queryParams: {
-                  key: this.navigationKey,
-                  collection: qParams['collection'],
-                  developer: developerMode,
-                  collectionId: qParams['collectionId'],
-                  tabId: qParams['tabId'],
-                  magic:this.isMagicModeEnabled?this.isMagicModeEnabled:null
-                },
-              });
-              console.log("routing to list view",structuredClone(this.isMagicModeEnabled))
-
-            },100)
+              setTimeout(() => {
+                this.route.navigate(['list'], {
+                  queryParams: {
+                    key: this.navigationKey,
+                    collection: qParams['collection'],
+                    developer: developerMode,
+                    collectionId: qParams['collectionId'],
+                    tabId: qParams['tabId'],
+                    magic: this.isMagicModeEnabled
+                      ? this.isMagicModeEnabled
+                      : null,
+                  },
+                });
+                console.log(
+                  'routing to list view',
+                  structuredClone(this.isMagicModeEnabled),
+                );
+              }, 100);
             }
           }
         } else if (viewMapModeEnabled) {
@@ -1524,8 +2083,8 @@ export class DetailViewComponent implements OnInit, OnDestroy {
           this.isMagicModeEnabled = element['isMagicEnabled'];
         }
       });
-      console.log("Init of detail view")
-    }
+    console.log('Init of detail view');
+  }
 
   ngOnDestroy() {
     //resetting resource id after destroying detailview
@@ -1566,6 +2125,10 @@ export class DetailViewComponent implements OnInit, OnDestroy {
 
     if (this.viewMapRecordSubscription) {
       this.viewMapRecordSubscription.unsubscribe();
+    }
+
+    if (this.hardcodeAffectedSubscription) {
+      this.hardcodeAffectedSubscription.unsubscribe();
     }
 
     this.commonService.setSelectedElementKey({
@@ -1638,7 +2201,7 @@ export class DetailViewComponent implements OnInit, OnDestroy {
       .getApplyAffectee()
       .subscribe((data) => {
         if (data && data.field && !this.isMagicModeEnabled) {
-          console.log('THIS IS THE DATA', data);
+          console.log('affected triggered');
 
           applyAffectedv2(
             data,
@@ -2146,7 +2709,7 @@ export class DetailViewComponent implements OnInit, OnDestroy {
     );
   }
   navigateToDeviceDetailPage(field: FieldInterface) {
-    console.log("Navigating to detail page now")
+    console.log('Navigating to detail page now');
     let developerMode = this.commonService.getDeveloperMode();
     let developerAccess = this.commonService.getDeveloperAccess();
     if (developerMode == true && developerAccess == false) {
@@ -3797,8 +4360,13 @@ export class DetailViewComponent implements OnInit, OnDestroy {
             this.data = { ...this.data, ...updatedData };
             this.genericdata = { ...this.genericdata, ...updatedData };
 
-            console.log("THIS IS THE NEW DATA",this.data,this.genericdata, updatedData);
-            
+            console.log(
+              'THIS IS THE NEW DATA',
+              this.data,
+              this.genericdata,
+              updatedData,
+            );
+
             if (this.viewMap) {
               this.makePolicy(); //!Need to check
               this.restoreLayoutOfTypePolicy();

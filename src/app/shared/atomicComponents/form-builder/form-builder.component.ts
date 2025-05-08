@@ -442,6 +442,7 @@ export class FormBuilderComponent implements OnInit, OnChanges {
           }
         }
       });
+
     this.magicModeToggleSubscription = this.commonService
       .getMagicModeToggle()
       .subscribe((element: { [key: string]: string | boolean }) => {
@@ -491,6 +492,7 @@ export class FormBuilderComponent implements OnInit, OnChanges {
           }
         });
       });
+
     this.widgetDragStartSubscription = this.commonService
       .getWidgetDragStart()
       .subscribe((obj: any) => {
@@ -3314,9 +3316,14 @@ export class FormBuilderComponent implements OnInit, OnChanges {
       );
       const oldValue = mergeArrayOfObjects(this.oldValue);
       const returnValue = getPartialEditValue(newValue, oldValue);
-      
-      console.log("THESE ARE THE COMPARED VALUES",newValue, oldValue, returnValue);
-      
+
+      console.log(
+        'THESE ARE THE COMPARED VALUES',
+        newValue,
+        oldValue,
+        returnValue,
+      );
+
       item.fValue = returnValue;
 
       //! HARDCODE CHANGE AFTERWARDS

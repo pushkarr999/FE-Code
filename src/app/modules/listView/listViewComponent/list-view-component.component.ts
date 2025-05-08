@@ -242,7 +242,7 @@ export class ListViewComponent implements OnInit {
           clearTimeout(this.timeoutId);
         }
       });
-      
+
     this.activatedRouteSubscription = this.activatedRoute.queryParams.subscribe(
       (params) => {
         if (!this.isNavigateData) {
@@ -330,28 +330,28 @@ export class ListViewComponent implements OnInit {
             [this.sourceFieldView as string]: { ...this.filterObj, ...obj },
           });
           this.filterObject = obj;
-          if(this.isMagicModeEnabled){
-          //   {
-          //     "filterAndGroupBy": "",
-          //     "completeQuery": "",
-          //     "saved_section": "",
-          //     "searchText": "",
-          //     "query": "",
-          //     "groupBy": "",
-          //     "parameters": [
-          //         {
-          //             "id": "00056796",
-          //             "name": "Device Name",
-          //             "editableValue": "live",
-          //             "isEditing": true,
-          //             "type": "value",
-          //             "key": "name"
-          //         }
-          //     ]
-          // }
-            this.filterObj.search='';
-            this.filterObj.groupBy=''
-            this.filterObj.query=''
+          if (this.isMagicModeEnabled) {
+            //   {
+            //     "filterAndGroupBy": "",
+            //     "completeQuery": "",
+            //     "saved_section": "",
+            //     "searchText": "",
+            //     "query": "",
+            //     "groupBy": "",
+            //     "parameters": [
+            //         {
+            //             "id": "00056796",
+            //             "name": "Device Name",
+            //             "editableValue": "live",
+            //             "isEditing": true,
+            //             "type": "value",
+            //             "key": "name"
+            //         }
+            //     ]
+            // }
+            this.filterObj.search = '';
+            this.filterObj.groupBy = '';
+            this.filterObj.query = '';
           }
           this.activePage = 1;
           this.resourcePerPage = this.limitFromViewMap;
@@ -880,12 +880,11 @@ export class ListViewComponent implements OnInit {
     );
 
     const userCredentials = this.commonService.getUserCredentials();
-    if(this.isMagicModeEnabled){
-     
-        this.filterObj.search='';
-        this.filterObj.groupBy=''
-        this.filterObj.query=''
-      }
+    if (this.isMagicModeEnabled) {
+      this.filterObj.search = '';
+      this.filterObj.groupBy = '';
+      this.filterObj.query = '';
+    }
     if (
       this.filterObj.search != undefined &&
       this.filterObj.search.length > 0

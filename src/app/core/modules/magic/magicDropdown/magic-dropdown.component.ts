@@ -970,8 +970,11 @@ export class MagicDropdownComponent implements OnChanges {
     this.backendService.readv4(apiInput).subscribe(
       (result) => {
         if (result.result.data.listTable) {
-          console.log("THESE ARE THE VALOPTIONS",structuredClone(this.element.valueOptions));
-          
+          console.log(
+            'THESE ARE THE VALOPTIONS',
+            structuredClone(this.element.valueOptions),
+          );
+
           if (
             this.element.valueOptions &&
             this.element.valueOptions?.length > 0

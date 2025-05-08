@@ -650,7 +650,7 @@ export const addAffectee = (
   commonService: CommonService,
   componentPolicy: any = null,
 ) => {
-  console.log("Getting this policy in addAffectee",componentPolicy)
+  console.log('Getting this policy in addAffectee', componentPolicy);
   // let navbarPolicy: any = commonService.getNavbarPolicy();
   let policy: any = commonService.getGridsterPolicy();
   let genericPolicy: any = commonService.getGenericGridsterPolicy();
@@ -3134,9 +3134,9 @@ export function parseTypeSelectionAndM2MField(
             ? value[element.key as string]
             : null;
       }
-    }
-    else if (
-      element[1240].valRepresentation === REV_VAL_REPRESENTATION['MULTI_DROPDOWN'] &&
+    } else if (
+      element[1240].valRepresentation ===
+        REV_VAL_REPRESENTATION['MULTI_DROPDOWN'] &&
       !table
     ) {
       switch (element.fType) {
@@ -3155,17 +3155,16 @@ export function parseTypeSelectionAndM2MField(
           ) {
             keyOrId = element.relation.queryKey;
           }
-          const data = value[element.key as string]
+          const data = value[element.key as string];
           element.valueOptions = data;
-          const values = data?.map((item:any) => item[keyOrId])
+          const values = data?.map((item: any) => item[keyOrId]);
           return values;
         default:
           return value[element.key as string] != undefined
             ? value[element.key as string]
             : null;
       }
-    }
-     else if (
+    } else if (
       element[1240].valRepresentation ==
       REV_VAL_REPRESENTATION['READABLE_DATE_TIME']
     ) {
@@ -3598,7 +3597,6 @@ function isValidFormattedDate(dateStr: string, format: string): boolean {
   const regex = new RegExp(`^${regexStr}$`);
   return regex.test(dateStr);
 }
-
 
 export function formatUnixTimestamp(timestamp: any, format: string) {
   // Check if timestamp is in milliseconds or seconds
@@ -4495,17 +4493,11 @@ export function applyAffectedv2(
               commonService?.setDeveloperModeSubscription(developerMode);
             }
 
-            console.log('$settings.developerModeSubscriptions', developerMode);
             // const developerAccess = commonService?.getDeveloperAccess()
             const magicModeAccess = commonService?.getMagicModeAccess();
             const workflowAccess = commonService?.getWorkflowAccess();
             const roleLevel = commonService?.getRoleLevel();
 
-            console.log(
-              'Logging the visibility data',
-              dependentFieldData,
-              developerMode,
-            );
             if (dependentFieldData) {
               dependentFieldData = {
                 ...dependentFieldData,
@@ -4532,11 +4524,6 @@ export function applyAffectedv2(
               }
               if (expr === '1240.isVisible') reCalculate = true;
             }
-            console.log(
-              'fieldDef before',
-              structuredClone(fieldDef),
-              structuredClone(exprReturn),
-            );
 
             if (
               Object.keys(exprReturn || {}).length != 0 &&
@@ -4554,13 +4541,6 @@ export function applyAffectedv2(
                 if (value !== undefined && fieldDefs[key] == undefined)
                   originalDataCopy[key] = value;
                 // (fields[fieldIndex] as any)[prop];
-                console.log(
-                  'original data copy',
-                  originalDataCopy,
-                  prop,
-                  fieldDefs,
-                  value,
-                );
               });
 
               Object.assign(fieldDef, originalDataCopy);
@@ -4568,24 +4548,12 @@ export function applyAffectedv2(
               const unflattenExprR = unflattenExprReturn(exprReturn);
 
               const updatedField = updateJSON(fieldDef, unflattenExprR);
-              console.log(
-                'fieldDef supdate ',
-                structuredClone(updatedField),
-                unflattenExprR,
-                resize,
-              );
 
               //! Commented bacause isVisible was behaving weirdly.
               // fieldDef = structuredClone(
               //   insertFieldViewsIntoScreenSize(updatedField),
               // )
 
-              console.log(
-                'fieldDef supdate',
-                structuredClone(fieldDef),
-                unflattenExprR,
-                resize,
-              );
               if (resize && reCalculate) {
                 //fieldDef.dbConfig.source == 'navbars'
                 //   resize = fieldDef.dbConfig.source == 'navbars'? true:false
@@ -4593,12 +4561,6 @@ export function applyAffectedv2(
 
                 commonService?.setReCalculateContainer(resize);
               }
-              console.log(
-                'fieldDef supdatere',
-                structuredClone(fieldDef),
-                unflattenExprR,
-                resize,
-              );
 
               commonService?.setReCalculateNavbar(true);
             }

@@ -1540,7 +1540,7 @@ export class UiBuilderComponent {
       } else {
         data = structuredClone(NEW_FIELDS_DATA[inputId][0]);
         data['collection'] = this.collection;
-        data['type']='addExistingField'
+        data['type'] = 'addExistingField';
         data['isFieldList'] = true;
         data['layout'] = {
           x: newWidget.x,
