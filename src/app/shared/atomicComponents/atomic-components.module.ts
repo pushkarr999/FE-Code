@@ -213,7 +213,7 @@ import { FileUploadModule } from 'ng2-file-upload';
   exports: [
     ColorPickerComponent,
     ColorPickerMenuComponent,
-
+    PreviewWindowComponent,
     UiBuilderComponent,
     DividerComponent,
     ButtonComponent,

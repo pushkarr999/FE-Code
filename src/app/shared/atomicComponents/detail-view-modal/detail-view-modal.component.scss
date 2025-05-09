@@ -209,8 +209,8 @@
   top: 40%;
   left: 49%;
   position: relative;
-  background:
-    radial-gradient(farthest-side, #326ee9 94%, #0000) top/4px 4px no-repeat,
+  background: radial-gradient(farthest-side, #326ee9 94%, #0000) top/4px 4px
+      no-repeat,
     conic-gradient(#0000 30%, #326ee9);
   -webkit-mask: radial-gradient(farthest-side, #0000 calc(100% - 4px), #000 0);
   animation: l13 1s infinite linear;
@@ -220,4 +220,11 @@
   100% {
     transform: rotate(1turn);
   }
+}
+.previewWindow {
+  position: sticky;
+  top: 0;
+  z-index: 3; //BECAUSE UI BUILDER has z-index=2
+  height: 17rem;
+  margin-bottom: 1rem;
 }

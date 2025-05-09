@@ -25,7 +25,7 @@ export class PreviewWindowComponent {
   constructor(
     private router: Router,
     private commonService: CommonService,
-    private backendService: BackendService,
+    private backendService: BackendService
   ) {}
   widgetPolicy: any = {};
   widgetInfo!: any;
@@ -59,9 +59,9 @@ export class PreviewWindowComponent {
             0,
             0,
             0,
-            this.commonService,
+            this.commonService
           );
-          if (this.widgetInfo.builderType === 2 && key == 'cardIcon') {
+          if (this.widgetInfo.builderType === 2 && key == 'cardIconV2') {
             this.isLoading = true;
 
             makeGridsterPolicy(
@@ -76,7 +76,7 @@ export class PreviewWindowComponent {
               null,
               null,
               null,
-              'widgetBody',
+              'widgetBody'
             );
             setTimeout(() => {
               this.isLoading = false;
@@ -112,7 +112,7 @@ export class PreviewWindowComponent {
         'This is the data from getview',
         result,
         this.viewmapId,
-        this.element,
+        this.element
       );
       const [
         fieldKeys,
@@ -133,7 +133,7 @@ export class PreviewWindowComponent {
     fieldviews_id: string[],
     isGeneric?: boolean,
     element?: FieldInterface,
-    tabKeys?: any,
+    tabKeys?: any
   ) {
     console.log('projection ', projection);
     projection = { ...projection, builderType: 1, key: 1 };
@@ -177,19 +177,19 @@ export class PreviewWindowComponent {
       this.backendService.readv4(data).subscribe(
         (result: any) => {
           console.log('$preview ', result.result.data);
-          (this.fields = result.result.fields),
-            (this.fieldviews = result.result.fieldView),
-            (this.data = result.result.data),
-            makeGridsterPolicy(
-              this.element['header'],
-              result.result.fields,
-              result.result.fieldView,
-              result.result.data,
-              0,
-              0,
-              0,
-              this.commonService,
-            );
+          this.fields = result.result.fields;
+          this.fieldviews = result.result.fieldView;
+          this.data = result.result.data;
+          makeGridsterPolicy(
+            this.element['header'],
+            result.result.fields,
+            result.result.fieldView,
+            result.result.data,
+            0,
+            0,
+            0,
+            this.commonService
+          );
 
           makeGridsterPolicy(
             this.element['body'],
@@ -203,7 +203,7 @@ export class PreviewWindowComponent {
             null,
             null,
             null,
-            'widgetBody',
+            'widgetBody'
           );
           let widgetFieldKey = '';
           result.result.fields.forEach((field: FieldInterface) => {
@@ -214,8 +214,10 @@ export class PreviewWindowComponent {
           this.widgetInfo = {
             _id: this.resourceId,
             ...result.result.data,
-            widgetField: { key: widgetFieldKey },
+            fieldviews: this.fieldviews,
+            type: this.widgetTypeId,
           };
+          console.log('$widgetInfro ', this.widgetInfo);
           this.isLoading = false;
         },
         (error) => {
@@ -223,7 +225,7 @@ export class PreviewWindowComponent {
 
           console.log('!! error from read');
           this.commonService.setMagicModeLoaderListener(false);
-        },
+        }
       );
     }
   }

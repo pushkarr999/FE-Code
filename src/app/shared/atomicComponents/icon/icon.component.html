@@ -50,7 +50,7 @@
           : '',
         (element.edit && !element.edit?.isEditable) || isPreview
           ? 'disabled'
-          : '',
+          : ''
       ]"
     ></mat-icon>
 
@@ -71,7 +71,7 @@
           : '',
         (element.edit && !element.edit?.isEditable) || isPreview
           ? 'disabled'
-          : '',
+          : ''
       ]"
     ></mat-icon>
 
@@ -95,9 +95,7 @@
     [ngClass]="[
       element['1240'].childs !== undefined ? 'cursorClass' : '',
       selected ? 'strokeColor' : '',
-      (element.edit && !element.edit?.isEditable) || isPreview
-        ? 'disabled'
-        : '',
+      (element.edit && !element.edit?.isEditable) || isPreview ? 'disabled' : ''
     ]"
     class="hoverStates"
   ></mat-icon>
@@ -125,7 +123,7 @@
       isMenuOpen
     "
     [ngClass]="[
-      gridKey == 'navBarFooter' ? 'heightClassFooter' : 'heightClass',
+      gridKey == 'navBarFooter' ? 'heightClassFooter' : 'heightClass'
     ]"
     [gridsterPolicy]="element['1240'].childs"
     [ngStyle]="{ height: menuRowHeight * 16 + 'px' }"

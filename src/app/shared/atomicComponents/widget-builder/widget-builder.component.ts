@@ -11,7 +11,7 @@ import {
 } from '@angular/core';
 import { EChartsOption } from 'echarts';
 import * as echarts from 'echarts';
-import { Subscription } from 'rxjs';
+import { elementAt, Subscription } from 'rxjs';
 import { BackendService } from 'src/app/core/commonServices/backend.service';
 import { CommonService } from 'src/app/core/commonServices/common.service';
 import { RESIZE_DEBOUNCE_TIME_IN_MS } from 'src/app/utilities/constants/constants';
@@ -63,7 +63,7 @@ export class WidgetBuilderComponent
   constructor(
     private _backendService: BackendService,
     private commonService: CommonService,
-    private snackBar: MatSnackBar,
+    private snackBar: MatSnackBar
   ) {}
   ngOnChanges(changes: SimpleChanges): void {
     console.log('This might be causing the load data to be called');
@@ -97,6 +97,7 @@ export class WidgetBuilderComponent
   }
   loadData(): void {
     if (!isNotPresent(this.widgetOptions)) {
+      console.log('$BYUILDER OPtions ', this.widgetData.key);
       try {
         this.option = this.widgetOptions;
         this.option = this.unstringifyFormatter(this.option);
@@ -197,7 +198,7 @@ export class WidgetBuilderComponent
 
   renderCustomLegend(): void {
     const legendContainer = document.getElementById(
-      `legend-${this.widgetCardId}`,
+      `legend-${this.widgetCardId}`
     );
     if (!legendContainer || !this.widget) return;
 
@@ -211,8 +212,8 @@ export class WidgetBuilderComponent
       legendItem.innerText = seriesItem.name
         ? seriesItem.name
         : seriesItem.data[0].name
-          ? seriesItem.data[0].name
-          : '';
+        ? seriesItem.data[0].name
+        : '';
       legendItem.className = 'custom-legend-item';
       legendItem.style.cursor = 'pointer';
       legendItem.style.margin = '4px';
@@ -262,7 +263,7 @@ export class WidgetBuilderComponent
 
   ngAfterViewInit(): void {
     this.widgetHTMLElement = document.getElementById(
-      'widget' + (this.isMagicModal ? 'fullScreen' : '') + this.widgetCardId,
+      'widget' + (this.isMagicModal ? 'fullScreen' : '') + this.widgetCardId
     ) as HTMLElement;
 
     setTimeout(() => {

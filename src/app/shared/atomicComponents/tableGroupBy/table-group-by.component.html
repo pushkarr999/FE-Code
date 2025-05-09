@@ -152,7 +152,10 @@
         <ng-container *ngIf="childs">
           <div class="displayFlex">
             <div
-              *ngFor="let column of childs | keyvalue: compareFn; let i = index"
+              *ngFor="
+                let column of childs | keyvalue : compareFn;
+                let i = index
+              "
               [id]="
                 column.value.fieldviews_id! +
                 column.value._id +
@@ -629,7 +632,7 @@
                             [tableId]="element['_id'] + ''"
                           ></app-toggle-chip>
                         </div>
-                        <div
+                        <!-- <div
                           *ngIf="
                             column.value['1240'].valRepresentation !==
                               undefined &&
@@ -646,7 +649,7 @@
                             [tableId]="element['_id'] + ''"
                             [insideTable]="true"
                           ></app-icon>
-                        </div>
+                        </div> -->
                         <!-- <div *ngIf="
                           column.value['1240'].valRepresentation !==
                             undefined &&

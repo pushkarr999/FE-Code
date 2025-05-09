@@ -1,5 +1,6 @@
 <div class="detailViewComponent" #bodyContainer>
   <app-breadcrumb *ngIf="!isMagicModeEnabled"></app-breadcrumb>
+
   <div class="headerdetailView" *ngIf="!isMagicModeEnabled">
     <!-- <app-loader style="margin: 50%" *ngIf="isLoading"></app-loader> -->
     <app-ui-builder
@@ -16,6 +17,9 @@
   </div>
 
   <div class="bodydetailView">
+    <div class="previewWindow" *ngIf="viewMapType && collection == 'widgets'">
+      <app-preview-window [widgetTypeId]="viewMapType"></app-preview-window>
+    </div>
     <!-- This is for common viewMap -->
     <app-ui-builder
       [ngStyle]="{

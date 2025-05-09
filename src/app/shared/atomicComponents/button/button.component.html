@@ -26,10 +26,10 @@
     element.key == 'applyFilter'
       ? 'applyFilter'
       : element.key == 'saveCurrentFilter'
-        ? 'save-current-filter'
-        : element.key == 'clearFilter'
-          ? 'clearFilter'
-          : '',
+      ? 'save-current-filter'
+      : element.key == 'clearFilter'
+      ? 'clearFilter'
+      : '',
     VAL_REPRESENTATION[
       element.valRepresentation || element['1240']?.valRepresentation
     ] == 'MODAL_BUTTON'
@@ -38,7 +38,7 @@
     isEditable() || element['1240']?.disabled ? 'disabledButton' : '',
     isMagicMode && element['1240'] && !element['1240']?.isVisible
       ? 'background-color-unset'
-      : '',
+      : ''
   ]"
 >
   <mat-icon
@@ -71,7 +71,7 @@
         ? 'button-text-color'
         : '',
       insideAccordion && !element['1240']?.selected ? 'accordionButton' : '',
-      isEditable() || element['1240']?.disabled ? 'disabledButton' : '',
+      isEditable() || element['1240']?.disabled ? 'disabledButton' : ''
     ]"
     #labelContent
     [customToolTip]="tooltipText != undefined ? tooltipText : ''"
@@ -113,7 +113,7 @@
     class="iconStyle"
     [ngClass]="[
       insideAccordion ? 'accordionButton' : '',
-      ELEMENT_TYPES[elementType] === 'ICON_BUTTON' ? 'closeButtonSize' : '',
+      ELEMENT_TYPES[elementType] === 'ICON_BUTTON' ? 'closeButtonSize' : ''
     ]"
     mat-icon-button
     [svgIcon]="element['1240']?.fIcon"
@@ -125,7 +125,7 @@
     [ngClass]="[
       element['1240']?.stroke ? 'strokeClass' : 'iconRegular',
       ELEMENT_TYPES[elementType] === 'ICON_BUTTON' ? 'closeButton' : '',
-      insideAccordion ? 'accordionButton' : '',
+      insideAccordion ? 'accordionButton' : ''
     ]"
     #labelContent
     [customToolTip]="tooltipText != undefined ? tooltipText : ''"
