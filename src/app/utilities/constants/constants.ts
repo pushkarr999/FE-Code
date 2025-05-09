@@ -2333,10 +2333,18 @@ export const FORM_READ_SOURCE = {
 export const HARDCODE_AFFECTED: any = {
   reprtResSrc: {
     action: [0, 1],
-    change: ['dtType'],
+    change: [
+      'dtType',
+      'filters',
+      'paramVal',
+      'fieldVal',
+      'datatype',
+      'rowValues',
+      'columnValues',
+    ],
   },
   dtType: {
     action: [0, 1],
-    change: ['filters'],
+    change: ['filters', 'fieldVal'],
   },
 };

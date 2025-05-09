@@ -16,6 +16,7 @@ import { CommonService } from 'src/app/core/commonServices/common.service';
 import { MagicExpressionBuilderComponent } from 'src/app/core/modules/magic/magic-expression-builder/magic-expression-builder.component';
 import { ValOptionsComponent } from '../valOptions/valOptions.component';
 import {
+  HARDCODE_AFFECTED,
   REV_VALUETYPE_ENUM,
   REV_VAL_REPRESENTATION,
   VISIBILITY_ENUM,
@@ -40,7 +41,7 @@ export class TextareaComponent implements ControlValueAccessor {
     public dialogRef: MatDialogRef<PopupComponent>,
     private dialog: MatDialog,
     private commonService: CommonService,
-    private router: Router,
+    private router: Router
   ) {}
   @Input() magicModeEnabled: boolean = false;
   @Input() element!: FieldInterface;
@@ -58,6 +59,7 @@ export class TextareaComponent implements ControlValueAccessor {
   VISIBILITY_ENUM = VISIBILITY_ENUM;
   valOptions: any[] = [];
   newDataSubscription!: Subscription;
+  hardcodeAffectedSubscription!: Subscription;
   isExpression: boolean = false;
   isSelection: boolean = false;
   isCss: boolean = false;
@@ -323,6 +325,7 @@ export class TextareaComponent implements ControlValueAccessor {
     } else if (!this.element.fValue) {
       // this.getModel = this.element.placeHolder + '';
     }
+
     if (this.element) {
       this.selectedElement = structuredClone(this.element);
     }
@@ -348,7 +351,7 @@ export class TextareaComponent implements ControlValueAccessor {
         this.isObject = false;
       } else if (
         /parsing\.[^.]+\.parsing$|[^.]+\.condition\.expr$/.test(
-          this.selectedElement.key,
+          this.selectedElement.key
         ) ||
         this.selectedElement['1240'].valRepresentation == 28
       ) {
@@ -391,6 +394,39 @@ export class TextareaComponent implements ControlValueAccessor {
     //   }
     //   console.log('CElement inside textarea', this.selectedElement);
     // }
+
+    //THIS IS FOR HARDCODE AFFECTED
+    let objectKeys = Object.keys(HARDCODE_AFFECTED);
+    let isHardCodeAffected = false;
+    for (let key of objectKeys) {
+      if (HARDCODE_AFFECTED[key].change.includes(this.element.key)) {
+        isHardCodeAffected = true;
+      }
+    }
+    if (isHardCodeAffected) {
+      this.hardcodeAffectedSubscription = this.commonService
+        .getHardCodeAffected()
+        .subscribe((value: any) => {
+          if (value.type == 'valuechange' && value.key == this.element.key) {
+            console.log('HARDCODE EFFECTED FOUND', value);
+            this.element.fValue = value.value;
+            this.element['1240'].fValue = value.value;
+            this.selectedElement.fValue = value.value;
+            this.selectedElement['1240'].fValue = value.value;
+            this.onChange(value.value);
+            this.valueChange.emit({
+              value: value.value,
+              key: this.element.key,
+            });
+            // this.getModel = value.value;
+            if (typeof value.value == 'object') {
+              this.getModel = JSON.stringify(value.value, null, 2);
+            } else {
+              this.getModel = value.value;
+            }
+          }
+        });
+    }
   }
 
   codeModalPolicy = {
@@ -753,6 +789,12 @@ export class TextareaComponent implements ControlValueAccessor {
       } else {
         this.element.fValue = structuredClone(this.tableInput);
       }
+    }
+  }
+
+  ngOnDestroy() {
+    if (this.hardcodeAffectedSubscription) {
+      this.hardcodeAffectedSubscription.unsubscribe();
     }
   }
 
