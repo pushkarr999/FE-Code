@@ -272,6 +272,7 @@ export class PopupComponent implements OnInit, AfterViewInit {
       //   color: 'red',
       //   'margin-right': '1rem',
       // },
+      isVisible: true,
       visible: {
         isVisible: true,
         condition: {

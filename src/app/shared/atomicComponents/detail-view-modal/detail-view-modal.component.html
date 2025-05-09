@@ -9,6 +9,9 @@
 </div>
 <div class="detailViewComponent" #bodyContainer>
   <div class="bodydetailView">
+    <div class="previewWindow">
+      <app-preview-window [widgetTypeId]="typeId"></app-preview-window>
+    </div>
     <!-- This is for common viewMap -->
     <app-ui-builder
       [ngStyle]="{

@@ -66,14 +66,13 @@ export class SocketService {
         if (isNotPresent(message.data) || message.data._id !== connectedRoom) {
           return;
         } else {
-        
           const dataKey = Object.keys(message.data);
-          const tableKeys = Object.keys(tableData)
-          const ignoreKeys = ['_id','inpr']
-          const shouldRun = dataKey.some(item => 
-            tableKeys.includes(item) && !ignoreKeys.includes(item)
+          const tableKeys = Object.keys(tableData);
+          const ignoreKeys = ['_id', 'inpr'];
+          const shouldRun = dataKey.some(
+            (item) => tableKeys.includes(item) && !ignoreKeys.includes(item),
           );
-          if(shouldRun){
+          if (shouldRun) {
             dataKey.forEach((key) => {
               tableData[key] = message.data[key];
             });
@@ -86,13 +85,12 @@ export class SocketService {
               );
               fValue[col.key as string] = valueReturn;
             });
-            
+
             if (isPresent(columnData)) {
               columnData = structuredClone(columnData);
             }
             commonService?.setTableCardValueChanges({});
           }
-
         }
       });
     } else {
@@ -168,7 +166,7 @@ export class SocketService {
         }
       });
     }
-    
+
     return this.socket;
     // }
   }

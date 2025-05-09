@@ -966,6 +966,9 @@ SOFTWARE.
 
 gridstack-angular
 
+ng2-file-upload
+MIT
+
 ngx-color-picker
 MIT
 

@@ -97,7 +97,6 @@ import { FileUploaderComponent } from './file-uploader/file-uploader.component';
 import { FileUploadModule } from 'ng2-file-upload';
 // import { FileUploaderModalComponent } from './file-uploader-modal/file-uploader-modal.component';
 
-
 import { PreviewWindowComponent } from './preview-window/preview-window.component';
 import { DetailViewModalComponent } from './detail-view-modal/detail-view-modal.component';
 // import { ChooseOrgComponent } from 'src/app/core/modules/auth/choose-org/choose-org.component';
@@ -184,7 +183,7 @@ import { DetailViewModalComponent } from './detail-view-modal/detail-view-modal.
     ReOrderableDropdownComponent,
     FileUploaderComponent,
     // FileUploaderModalComponent,
-PreviewWindowComponent,
+    PreviewWindowComponent,
     DetailViewModalComponent,
     // NewFieldModalComponent,
     // ChooseOrgComponent
@@ -213,7 +212,7 @@ PreviewWindowComponent,
   exports: [
     ColorPickerComponent,
     ColorPickerMenuComponent,
-
+    PreviewWindowComponent,
     UiBuilderComponent,
     DividerComponent,
     ButtonComponent,

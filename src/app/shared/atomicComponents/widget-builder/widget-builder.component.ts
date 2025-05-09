@@ -11,7 +11,7 @@ import {
 } from '@angular/core';
 import { EChartsOption } from 'echarts';
 import * as echarts from 'echarts';
-import { Subscription } from 'rxjs';
+import { elementAt, Subscription } from 'rxjs';
 import { BackendService } from 'src/app/core/commonServices/backend.service';
 import { CommonService } from 'src/app/core/commonServices/common.service';
 import { RESIZE_DEBOUNCE_TIME_IN_MS } from 'src/app/utilities/constants/constants';

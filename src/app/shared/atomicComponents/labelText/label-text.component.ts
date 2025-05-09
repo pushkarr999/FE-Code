@@ -59,9 +59,8 @@ export class LabelTextComponent implements OnInit, OnDestroy {
       this.item = structuredClone(this.item);
     }
 
-    if(this.fromTable){      
-      if(this.item['1240'].visibility == 1){
-
+    if (this.fromTable) {
+      if (this.item['1240'].visibility == 1) {
         this.item['1240'].visibility = 3;
         this.element['1240'].visibility = 1;
       }
@@ -111,8 +110,7 @@ export class LabelTextComponent implements OnInit, OnDestroy {
   ngOnChanges(changes: SimpleChanges) {
     //this is for related
     console.log('CHANGES ', changes, this.element, this.tableInput);
-     //this is a failsafe condition for visibility
-     
+    //this is a failsafe condition for visibility
 
     if (isPresent(this.tableInput)) {
       this.item.fValue = structuredClone(this.tableInput);

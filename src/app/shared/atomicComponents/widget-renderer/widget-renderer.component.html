@@ -2,6 +2,7 @@
 <div
   [id]="policy._id + (isMagicModal ? 'fullScreen' : '') + 'header'"
   class="grid-stack widgetRendererHeader"
+  *ngIf="!isPreview"
 >
   <ng-container
     *ngFor="let item of getObjectValues(element.header); let i = index"
@@ -34,7 +35,7 @@
             item['1240'].isVisible &&
             VAL_REPRESENTATION[item['1240'].valRepresentation] == 'TEXT'
           "
-          [item]="item['1240']"
+          [item]="item"
         ></app-label-text>
         <app-paginator
           *ngIf="
@@ -193,6 +194,9 @@
 <div
   #rendererBody
   class="rendererBody"
+  [ngClass]="{
+    previewBody: isPreview,
+  }"
   [id]="policy._id + (isMagicModal ? 'fullScreen' : '') + 'rendererBody'"
 >
   <div
@@ -271,7 +275,8 @@
               item['1240'].valRepresentation != undefined &&
               item['1240'].isVisible &&
               VAL_REPRESENTATION[item['1240'].valRepresentation] ==
-                'FONT_AWESOME_ICON'
+                'FONT_AWESOME_ICON' &&
+              !isLoading
             "
             [resourceId]="widgetId"
             [canvasId]="canvasId"
@@ -347,7 +352,7 @@
           [ngStyle]="{ 'grid-area': 'icon' }"
           *ngIf="
             widgetData?.theme?.showIcon &&
-            cardElement.key != undefined &&
+            cardElement?.key != undefined &&
             cardElement['1240'].valRepresentation != undefined &&
             cardElement['1240'].isVisible &&
             VAL_REPRESENTATION[cardElement['1240'].valRepresentation] == 'ICON'
@@ -360,11 +365,12 @@
         <app-font-awesome-icon
           *ngIf="
             widgetData?.theme?.showIcon &&
-            cardElement.key != undefined &&
+            cardElement?.key != undefined &&
             cardElement['1240'].valRepresentation != undefined &&
             cardElement['1240'].isVisible &&
             VAL_REPRESENTATION[cardElement['1240'].valRepresentation] ==
-              'FONT_AWESOME_ICON'
+              'FONT_AWESOME_ICON' &&
+            !isLoading
           "
           [ngStyle]="{
             'font-size': widgetData.iconSize + 'px',

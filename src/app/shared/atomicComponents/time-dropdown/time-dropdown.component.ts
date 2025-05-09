@@ -100,6 +100,7 @@ export class TimeDropdownComponent
       },
       edit: { isEditable: true },
       valRepresentation: 2,
+      isVisible: true,
       '1240': {
         cta: {
           click: {

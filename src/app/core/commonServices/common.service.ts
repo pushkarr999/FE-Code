@@ -6,7 +6,11 @@ import { GridsterConfig } from 'angular-gridster2';
 import { EChartsOption } from 'echarts';
 import { GridHTMLElement } from 'gridstack';
 import { BehaviorSubject, Subject } from 'rxjs';
-import { isNotPresent, modifyBreadcrumb } from 'src/app/utilities/helpers';
+import {
+  isNotPresent,
+  isPresent,
+  modifyBreadcrumb,
+} from 'src/app/utilities/helpers';
 import UserCredentials from 'src/app/utilities/interfaces/UserCredentials.interface';
 import BreadcrumbInterface from 'src/app/utilities/interfaces/breadcrumb.interface';
 import {
@@ -281,6 +285,21 @@ export class CommonService {
       fieldviews,
     );
   }
+  removeDashboardFieldViews(fieldViewId: any) {
+    const index = this.dashboardFieldviews.findIndex(
+      (field: FieldInterface) => {
+        console.log('$removing ', fieldViewId, field._id);
+        return field._id == fieldViewId;
+      },
+    );
+    if (index != -1) {
+      this.dashboardFieldviews = this.dashboardFieldviews.slice(index + 1);
+      if (this.dashboardFieldviews.length == 0) {
+        this.setDashboardChanged(false);
+      }
+    }
+
+  }
   getDashboardFieldViews() {
     return this.dashboardFieldviews;
   }
@@ -370,7 +389,14 @@ export class CommonService {
   setWidgetInformation(widgetInformation: any) {
     this.widgetInformation = widgetInformation;
   }
+  updateWidgetInformation(widget: any) {
+    if (isPresent(this.widgetInformation))
+      this.widgetInformation[widget._id] = {
+        ...widget,
+        ...(this.widgetInformation ? this.widgetInformation[widget._id] : {}),
+      };
 
+  }
   getWidgetInformation() {
     return this.widgetInformation;
   }

@@ -54,7 +54,13 @@ export class MainComponent {
     private dialog: MatDialog,
     private backendService: BackendService,
     private location: Location,
-  ) {}
+  ) {
+    this.fullScreenSubscription = this.commonService
+      .getFullScreenSubscription()
+      .subscribe(() => {
+        this.toggleFullScreen();
+      });
+  }
   breadcrumb!: BreadcrumbInterface[];
   magicModeEnabled: boolean = false;
   selectedView: string = '';
@@ -103,7 +109,9 @@ export class MainComponent {
       this.invalidSessionSubscription?.unsubscribe();
     if (this.activatedRouteSubscription)
       this.activatedRouteSubscription.unsubscribe();
-
+    if (this.fullScreenSubscription) {
+      this.fullScreenSubscription.unsubscribe();
+    }
     window.removeEventListener('popstate', this.disableNavigation);
   }
   viewMapEditToggled(event: boolean) {
@@ -123,7 +131,7 @@ export class MainComponent {
     localStorage.setItem('viewMapMode', false + '');
     this.commonService.setViewmapModeSubscription(false);
     this.commonService.setDeveloperModeSubscription(this.developerModeEnabled);
-    
+
     this.router.navigate(['/main'], {
       queryParams: { developer: this.developerModeEnabled },
     });
@@ -149,13 +157,6 @@ export class MainComponent {
     // };
     // this.commonService.setUserDetails(userDetails);
 
-    this.fullScreenSubscription = this.commonService
-      .getFullScreenSubscription()
-      .subscribe(() => {
-        console.log("SUB CALLED",structuredClone(this.isFullScreen));
-        
-        this.toggleFullScreen();
-      });
     this.magicModeLoaderSubscription = this.commonService
       .getMagicModeLoaderListener()
       .subscribe((data) => {

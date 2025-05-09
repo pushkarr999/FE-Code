@@ -1487,7 +1487,6 @@ export class FormBuilderComponent implements OnInit, OnChanges {
 
   private isUpdating = false;
   formValueChanges() {
-    
     this.fieldsFormArray.valueChanges.subscribe((value) => {
       if (this.isUpdating) return; // Prevent recursion
       if (this.element.key !== undefined) {
@@ -1562,20 +1561,24 @@ export class FormBuilderComponent implements OnInit, OnChanges {
         this.isUpdating = false;
       }
     });
+    if (this.collection == 'dashboards' || this.collection == 'widgets')
+      this.fieldsFormArray.controls.forEach((control, index) => {
+        let previousValue = control.value;
 
-    // this.fieldsFormArray.controls.forEach((control, index) => {
-    //   let previousValue = control.value;
-
-    //   control.valueChanges.subscribe((newValue) => {
-    //     if (!areObjectsEqual(newValue, previousValue)) {
-    //       console.log(`$$Field at index ${index} changed.`);
-    //       console.log('$$Old value:', previousValue);
-    //       console.log('$$New value:', newValue);
-    //       previousValue = newValue;
-    //       this.commonService.triggerPreviewWidget(newValue);
-    //     }
-    //   });
-    // });
+        control.valueChanges.subscribe((newValue) => {
+          console.log('$$Old value:', previousValue);
+          console.log('$$New value:', newValue);
+          console.log(
+            '$$VALUE CHANGED ',
+            !areObjectsEqual(newValue, previousValue),
+          );
+          if (!areObjectsEqual(newValue, previousValue)) {
+            console.log(`$$Field at index ${index} changed.`);
+            previousValue = newValue;
+            this.commonService.triggerPreviewWidget(newValue);
+          }
+        });
+      });
   }
 
   onDataEmitted(newData: any) {

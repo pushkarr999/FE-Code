@@ -416,7 +416,7 @@ export const makeGridsterPolicy = (
       if (typesKeys?.includes(policy[element].key)) {
         policy[element]['1240'].isVisible = false;
       }
-    }else{
+    } else {
       let typesKeys: any = commonService?.getTypesNavbarFields();
       if (typesKeys?.includes(policy[element].key)) {
         policy[element]['1240'].isVisible = true;

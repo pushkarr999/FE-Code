@@ -12,10 +12,14 @@ import FieldInterface from 'src/app/utilities/interfaces/field.interface';
 export class ImageComponent {
   @Input() element!: FieldInterface;
 
-  constructor(private commonService:CommonService,private backendService: BackendService,private http: HttpClient,){}
+  constructor(
+    private commonService: CommonService,
+    private backendService: BackendService,
+    private http: HttpClient,
+  ) {}
 
-  ngOnInit(){
-    this.download({})
+  ngOnInit() {
+    this.download({});
   }
   download(file: any) {
     let fileData: any = {

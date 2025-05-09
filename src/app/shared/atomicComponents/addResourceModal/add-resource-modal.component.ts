@@ -112,7 +112,7 @@ export class AddRecourceModalComponent {
       name: '',
       visibility: 1,
       edit: { isEditable: true },
-      isVisible:true,
+      isVisible: true,
       stroke: false,
       white: true,
       elementType: 11,
@@ -148,21 +148,20 @@ export class AddRecourceModalComponent {
   };
 
   addBtn = {
-    '1240':{
-    valRepresentation: 2,
-    fIcon: 'addIcon',
-    isVisible:true,
-    theme: {
-      border: '#326EE9 1px solid !important',
-      'margin-left': '24px',
-      width: '61px !important',
-      height: '32px !important',
-      'border-radius': '4px !important',
-      color: '#326EE9',
-      'font-family': 'Poppins',
-      stroke: '#326EE9 !important',
-    },
-    
+    '1240': {
+      valRepresentation: 2,
+      fIcon: 'addIcon',
+      isVisible: true,
+      theme: {
+        border: '#326EE9 1px solid !important',
+        'margin-left': '24px',
+        width: '61px !important',
+        height: '32px !important',
+        'border-radius': '4px !important',
+        color: '#326EE9',
+        'font-family': 'Poppins',
+        stroke: '#326EE9 !important',
+      },
     },
     edit: { isEditable: true },
     name: 'Add',
@@ -700,10 +699,16 @@ export class AddRecourceModalComponent {
                   ToasterComponent,
                   showAPIStatus([], 'Table is full'),
                 );
-              } else if (this.data['gridType'] == 'form' || this.data['gridType'] == 'container' ) {
+              } else if (
+                this.data['gridType'] == 'form' ||
+                this.data['gridType'] == 'container'
+              ) {
                 this.snackBar.openFromComponent(
                   ToasterComponent,
-                  showAPIStatus([], `Cannot add more than ${maxSelectable} at a time`),
+                  showAPIStatus(
+                    [],
+                    `Cannot add more than ${maxSelectable} at a time`,
+                  ),
                 );
               }
             }
@@ -716,10 +721,16 @@ export class AddRecourceModalComponent {
                 ToasterComponent,
                 showAPIStatus([], 'Table is full'),
               );
-            } else if (this.data['gridType'] == 'form' || this.data['gridType'] == 'container' ) {
+            } else if (
+              this.data['gridType'] == 'form' ||
+              this.data['gridType'] == 'container'
+            ) {
               this.snackBar.openFromComponent(
                 ToasterComponent,
-                showAPIStatus([], `Cannot add more than ${maxSelectable} at a time`),
+                showAPIStatus(
+                  [],
+                  `Cannot add more than ${maxSelectable} at a time`,
+                ),
               );
             }
             console.log('TABLE FULL');

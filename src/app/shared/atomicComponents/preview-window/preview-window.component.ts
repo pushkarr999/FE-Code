@@ -61,7 +61,7 @@ export class PreviewWindowComponent {
             0,
             this.commonService,
           );
-          if (this.widgetInfo.builderType === 2 && key == 'cardIcon') {
+          if (this.widgetInfo.builderType === 2 && key == 'cardIconV2') {
             this.isLoading = true;
 
             makeGridsterPolicy(
@@ -177,19 +177,19 @@ export class PreviewWindowComponent {
       this.backendService.readv4(data).subscribe(
         (result: any) => {
           console.log('$preview ', result.result.data);
-          (this.fields = result.result.fields),
-            (this.fieldviews = result.result.fieldView),
-            (this.data = result.result.data),
-            makeGridsterPolicy(
-              this.element['header'],
-              result.result.fields,
-              result.result.fieldView,
-              result.result.data,
-              0,
-              0,
-              0,
-              this.commonService,
-            );
+          this.fields = result.result.fields;
+          this.fieldviews = result.result.fieldView;
+          this.data = result.result.data;
+          makeGridsterPolicy(
+            this.element['header'],
+            result.result.fields,
+            result.result.fieldView,
+            result.result.data,
+            0,
+            0,
+            0,
+            this.commonService,
+          );
 
           makeGridsterPolicy(
             this.element['body'],
@@ -214,7 +214,8 @@ export class PreviewWindowComponent {
           this.widgetInfo = {
             _id: this.resourceId,
             ...result.result.data,
-            widgetField: { key: widgetFieldKey },
+            fieldviews: this.fieldviews,
+            type: this.widgetTypeId,
           };
           this.isLoading = false;
         },

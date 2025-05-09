@@ -1069,7 +1069,11 @@ export class ContainerComponent {
                     {
                       height: '75vh',
                       width: '60vw',
-                      data: { ...data, presentIds: getObjectKeys(this.child), availableSpace:5 },
+                      data: {
+                        ...data,
+                        presentIds: getObjectKeys(this.child),
+                        availableSpace: 5,
+                      },
                     },
                   );
                 } else {
