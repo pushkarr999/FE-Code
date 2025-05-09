@@ -416,6 +416,11 @@ export const makeGridsterPolicy = (
       if (typesKeys?.includes(policy[element].key)) {
         policy[element]['1240'].isVisible = false;
       }
+    }else{
+      let typesKeys: any = commonService?.getTypesNavbarFields();
+      if (typesKeys?.includes(policy[element].key)) {
+        policy[element]['1240'].isVisible = true;
+      }
     }
 
     if (policy[element].childs) {
@@ -3603,7 +3608,7 @@ export function formatUnixTimestamp(timestamp: any, format: string) {
   }
 
   if (timestamp != null && timestamp != undefined && timestamp != '') {
-    if (timestamp.toString().length === 10) {
+    if (timestamp.toString().length <= 10) {
       timestamp *= 1000; // Convert seconds to milliseconds
     }
 

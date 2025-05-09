@@ -1047,6 +1047,7 @@ export class ContainerComponent {
                   data['layout'] = itemComponent;
                   data['typeId'] = this.viewMapType;
                   data['type'] = 'addExistingField';
+                  data['gridType'] = 'container';
                   data['queryfType'] = [6, 8, 19];
 
                   //send typeId in type-specific collections for filtering existing fields
@@ -1068,7 +1069,7 @@ export class ContainerComponent {
                     {
                       height: '75vh',
                       width: '60vw',
-                      data: { ...data, presentIds: getObjectKeys(this.child) },
+                      data: { ...data, presentIds: getObjectKeys(this.child), availableSpace:5 },
                     },
                   );
                 } else {

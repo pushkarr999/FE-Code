@@ -59,6 +59,14 @@ export class LabelTextComponent implements OnInit, OnDestroy {
       this.item = structuredClone(this.item);
     }
 
+    if(this.fromTable){      
+      if(this.item['1240'].visibility == 1){
+
+        this.item['1240'].visibility = 3;
+        this.element['1240'].visibility = 1;
+      }
+    }
+
     this.beforeTruncated = structuredClone(this.item.name);
     if (
       this.item.name &&
@@ -81,15 +89,6 @@ export class LabelTextComponent implements OnInit, OnDestroy {
       this.tableCardAffectedChangesSubscription = this.commonService
         .getTableCardAffectedChanges()
         .subscribe((table: FieldInterface) => {
-          console.log(
-            '$tableCardAffectedChangesSubscription ',
-            this.element.name,
-            table._id,
-            this.rowId,
-            this.tableId,
-            isPresent(this.tableInput),
-            this.tableInput,
-          );
           if (table._id == this.tableId) {
             table.fValue.forEach((row: any) => {
               if (
@@ -97,7 +96,6 @@ export class LabelTextComponent implements OnInit, OnDestroy {
                 isPresent(row?.$affected)
               ) {
                 row?.$affected?.forEach((aff: any) => {
-                  console.log('$VALUS SET ', row, this.rowId, this.item, aff);
                   if (aff.key == this.item.key) {
                     this.item = structuredClone(this.item);
                     this.item = updateJSON(this.item, aff);
@@ -113,6 +111,9 @@ export class LabelTextComponent implements OnInit, OnDestroy {
   ngOnChanges(changes: SimpleChanges) {
     //this is for related
     console.log('CHANGES ', changes, this.element, this.tableInput);
+     //this is a failsafe condition for visibility
+     
+
     if (isPresent(this.tableInput)) {
       this.item.fValue = structuredClone(this.tableInput);
     }

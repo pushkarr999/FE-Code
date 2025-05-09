@@ -112,6 +112,7 @@ export class AddRecourceModalComponent {
       name: '',
       visibility: 1,
       edit: { isEditable: true },
+      isVisible:true,
       stroke: false,
       white: true,
       elementType: 11,
@@ -147,8 +148,10 @@ export class AddRecourceModalComponent {
   };
 
   addBtn = {
+    '1240':{
     valRepresentation: 2,
     fIcon: 'addIcon',
+    isVisible:true,
     theme: {
       border: '#326EE9 1px solid !important',
       'margin-left': '24px',
@@ -159,6 +162,9 @@ export class AddRecourceModalComponent {
       'font-family': 'Poppins',
       stroke: '#326EE9 !important',
     },
+    
+    },
+    edit: { isEditable: true },
     name: 'Add',
     cta: {
       click: {
@@ -175,7 +181,6 @@ export class AddRecourceModalComponent {
         },
       },
     },
-    edit: { isEditable: true },
     key: 'fields.addResource',
     _id: '00000000',
     fieldviews_id: '00000000',
@@ -695,10 +700,10 @@ export class AddRecourceModalComponent {
                   ToasterComponent,
                   showAPIStatus([], 'Table is full'),
                 );
-              } else if (this.data['gridType'] == 'form') {
+              } else if (this.data['gridType'] == 'form' || this.data['gridType'] == 'container' ) {
                 this.snackBar.openFromComponent(
                   ToasterComponent,
-                  showAPIStatus([], 'Form Limit Reached'),
+                  showAPIStatus([], `Cannot add more than ${maxSelectable} at a time`),
                 );
               }
             }
@@ -711,10 +716,10 @@ export class AddRecourceModalComponent {
                 ToasterComponent,
                 showAPIStatus([], 'Table is full'),
               );
-            } else if (this.data['gridType'] == 'form') {
+            } else if (this.data['gridType'] == 'form' || this.data['gridType'] == 'container' ) {
               this.snackBar.openFromComponent(
                 ToasterComponent,
-                showAPIStatus([], 'Form Limit Reached'),
+                showAPIStatus([], `Cannot add more than ${maxSelectable} at a time`),
               );
             }
             console.log('TABLE FULL');

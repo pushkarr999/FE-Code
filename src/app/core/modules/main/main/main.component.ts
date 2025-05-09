@@ -112,6 +112,7 @@ export class MainComponent {
     this.commonService.setViewmapModeSubscription(event);
     localStorage.setItem('viewMapMode', event + '');
   }
+
   toggleDeveloperMode() {
     this.developerModeEnabled = !this.developerModeEnabled;
 
@@ -122,10 +123,12 @@ export class MainComponent {
     localStorage.setItem('viewMapMode', false + '');
     this.commonService.setViewmapModeSubscription(false);
     this.commonService.setDeveloperModeSubscription(this.developerModeEnabled);
+    
     this.router.navigate(['/main'], {
       queryParams: { developer: this.developerModeEnabled },
     });
   }
+
   ngOnInit() {
     console.log('main component init', window.location.host);
 
@@ -149,6 +152,8 @@ export class MainComponent {
     this.fullScreenSubscription = this.commonService
       .getFullScreenSubscription()
       .subscribe(() => {
+        console.log("SUB CALLED",structuredClone(this.isFullScreen));
+        
         this.toggleFullScreen();
       });
     this.magicModeLoaderSubscription = this.commonService

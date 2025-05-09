@@ -3850,7 +3850,6 @@ export class TableCardComponent {
           }
           return row;
         });
-        console.log('$tablecard $rowID ', tableField, rowValue);
 
         commonService.setTableCardAffectedChanges(tableField);
         // }

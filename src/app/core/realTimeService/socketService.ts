@@ -66,30 +66,33 @@ export class SocketService {
         if (isNotPresent(message.data) || message.data._id !== connectedRoom) {
           return;
         } else {
-          // if(message.data?._id==tableData._id){
-          // console.log(' RECEIVED TABLE DATA:', message.data, roomId);
-          // tableData={...tableData,...message.data}
+        
           const dataKey = Object.keys(message.data);
-          dataKey.forEach((key) => {
-            tableData[key] = message.data[key];
-          });
-          // tableData.name='SARVESSSSSSS'
-          // console.log('UPDATING TABLE DATA: ', tableData);
+          const tableKeys = Object.keys(tableData)
+          const ignoreKeys = ['_id','inpr']
+          const shouldRun = dataKey.some(item => 
+            tableKeys.includes(item) && !ignoreKeys.includes(item)
+          );
+          if(shouldRun){
+            dataKey.forEach((key) => {
+              tableData[key] = message.data[key];
+            });
 
-          Object.values(columnData).forEach((col: any) => {
-            const valueReturn: any = parseTypeSelectionAndM2MField(
-              col,
-              tableData,
-              true,
-            );
-            // console.log('UPDATING TABLE DATA: ', col.key,valueReturn);
-            fValue[col.key as string] = valueReturn;
-          });
-          console.log('$socket receiveed in list ', commonService);
-          commonService?.setTableCardValueChanges({});
-          // console.log(' RECEIVED TABLE DATA:', message.data, tableData);
+            Object.values(columnData).forEach((col: any) => {
+              const valueReturn: any = parseTypeSelectionAndM2MField(
+                col,
+                tableData,
+                true,
+              );
+              fValue[col.key as string] = valueReturn;
+            });
+            
+            if (isPresent(columnData)) {
+              columnData = structuredClone(columnData);
+            }
+            commonService?.setTableCardValueChanges({});
+          }
 
-          // }
         }
       });
     } else {
@@ -165,9 +168,7 @@ export class SocketService {
         }
       });
     }
-    if (isPresent(columnData)) {
-      columnData = structuredClone(columnData);
-    }
+    
     return this.socket;
     // }
   }
