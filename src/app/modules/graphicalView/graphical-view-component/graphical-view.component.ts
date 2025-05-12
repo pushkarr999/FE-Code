@@ -165,6 +165,7 @@ export class GraphicalViewComponent implements OnInit, OnDestroy {
   ) {}
   ngOnInit() {
     this.commonService.resetDashboardFieldviews();
+    this._backendService.resetPeriodicCalls();
     this.gridInitSubscription = this.commonService
       .getGridInitialized()
       .pipe(

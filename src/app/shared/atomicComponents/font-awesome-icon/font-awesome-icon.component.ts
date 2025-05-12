@@ -32,7 +32,11 @@ export class FontAwesomeIconComponent implements OnInit, OnDestroy, OnChanges {
     }
   }
   ngOnInit() {
-    console.log('Font Awesome Icon Component', this.element['1240'].fValue);
+    console.log(
+      'Font Awesome Icon Component',
+      this.element,
+      this.element['1240'].fValue
+    );
     if (this.element['1240'].fValue) {
       this.parsedFvalue = 'fa-' + this.element['1240'].fValue;
     }

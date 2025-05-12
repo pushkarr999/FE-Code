@@ -21,10 +21,7 @@ const backendUrl = environment.backendUrl;
   providedIn: 'root',
 })
 export class BackendService {
-  constructor(
-    private http: HttpClient,
-    private commonService: CommonService,
-  ) {}
+  constructor(private http: HttpClient, private commonService: CommonService) {}
   periodicSignals: any = [];
 
   readResourceType(data: any): Observable<any> {
@@ -129,7 +126,7 @@ export class BackendService {
       {
         headers,
         observe: 'response',
-      },
+      }
     );
   }
 
@@ -237,7 +234,7 @@ export class BackendService {
       {
         headers,
         observe: 'response',
-      },
+      }
     );
   }
 
@@ -258,7 +255,7 @@ export class BackendService {
       {
         headers,
         observe: 'response',
-      },
+      }
     );
   }
 
@@ -336,21 +333,22 @@ export class BackendService {
     });
   }
   periodicReadWidget(data: any, interval: number) {
-    // console.log('$periodicReadWidget ', data, interval);
+    console.log('$periodicReadWidget ', data, interval);
     const stopSignal$ = new Subject<void>();
     let matchingIndex = -1;
     matchingIndex = this.periodicSignals.findIndex(
-      (item: any) => item.id === data.resourceId,
+      (item: any) => item.id === data.widgetId
     );
     if (matchingIndex != -1) {
       // console.log('$periodicReadWidget stopping previous ', data.resourceId);
-      this.stopOnePeriodicCall(data.resourceId);
+      this.stopOnePeriodicCall(data.widgetId);
       this.periodicSignals.splice(matchingIndex, 1);
     }
     this.periodicSignals.push({
       subscription: stopSignal$,
-      id: data.resourceId,
+      id: data.widgetId,
     });
+    console.log('$periodcic ', this.periodicSignals);
     return timer(0, interval * 1000).pipe(
       switchMap(() =>
         this.readWidget(data).pipe(
@@ -358,10 +356,10 @@ export class BackendService {
             console.error('API call failed:', error);
             // Handle error and continue with the next interval
             return of(null); // Fallback value
-          }),
-        ),
+          })
+        )
       ),
-      takeUntil(stopSignal$), // Stop periodic calls when stopSignal$ emits
+      takeUntil(stopSignal$) // Stop periodic calls when stopSignal$ emits
     );
   }
   stopOnePeriodicCall(id: number) {
@@ -374,12 +372,18 @@ export class BackendService {
     }
   }
   stopallPeriodicCalls() {
-    // console.log('$periodicReadWidget stopped', this.periodicSignals);
+    console.log('$periodicReadWidget stopped', this.periodicSignals);
 
-    this.periodicSignals.forEach((signal: any) => signal.subscription.next());
+    this.periodicSignals.forEach((signal: any, index: number) => {
+      console.log('$periodicReadWidget stopped ', signal);
+      signal.subscription.next();
+      // this.periodicSignals.splice(index, 1);
+    });
+    // this.periodicSignals = [];
+  }
+  resetPeriodicCalls() {
     this.periodicSignals = [];
   }
-
   downloadFile(url: string) {
     return this.http.get(url, { responseType: 'blob' });
   }

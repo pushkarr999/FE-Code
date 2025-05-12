@@ -67,8 +67,10 @@ export class WidgetBuilderComponent
   ) {}
   ngOnChanges(changes: SimpleChanges): void {
     console.log('This might be causing the load data to be called');
+    // this.isLoading = true;
     setTimeout(() => {
       this.loadData();
+      // this.isLoading = false;
     }, 500);
   }
   ngOnInit(): void {
@@ -97,7 +99,6 @@ export class WidgetBuilderComponent
   }
   loadData(): void {
     if (!isNotPresent(this.widgetOptions)) {
-      console.log('$BYUILDER OPtions ', this.widgetData.key);
       try {
         this.option = this.widgetOptions;
         this.option = this.unstringifyFormatter(this.option);
@@ -110,7 +111,11 @@ export class WidgetBuilderComponent
         } else {
           // Dispose old chart if it exists
           this.widget?.dispose();
-
+          this.widgetHTMLElement = document.getElementById(
+            'widget' +
+              (this.isMagicModal ? 'fullScreen' : '') +
+              this.widgetCardId
+          ) as HTMLElement;
           // Remove internal legend from chart
           // this.option.legend = { show: false };
 
@@ -118,6 +123,11 @@ export class WidgetBuilderComponent
           this.widget = echarts.init(this.widgetHTMLElement);
           this.option = { ...this.option, animation: false };
           this.widget.setOption(this.option);
+          console.log(
+            '$BYUILDER OPtions ',
+            this.option,
+            this.widgetHTMLElement
+          );
 
           this.isError = false;
 
@@ -267,7 +277,7 @@ export class WidgetBuilderComponent
     ) as HTMLElement;
 
     setTimeout(() => {
-      this.loadData();
+      // this.loadData();
     }, 500);
 
     //!THIS TIMEOUT SHOULD BE NOT THERE, FIND A WAY TO ELIMINATE THIS
