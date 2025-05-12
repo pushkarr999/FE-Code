@@ -21,6 +21,7 @@ import {
   KEYS_WITH_BINDING_ON_KEY,
   REV_VALUETYPE_ENUM,
   AFFECTED_ACTION,
+  HARDCODE_AFFECTED,
 } from 'src/app/utilities/constants/constants';
 import IValueOptions from 'src/app/utilities/interfaces/common.interface';
 import FieldInterface from 'src/app/utilities/interfaces/field.interface';
@@ -79,6 +80,7 @@ export class DropdownComponent
   tooltipText: any = '';
   activatedRouteSubscription!: Subscription;
   tableCardAffectedChangesSubscription!: Subscription;
+  hardcodeAffectedSubscription!: Subscription;
   filteredOptions: any[] = [];
   searchQuery!: string;
   keyToMap: keyof IValueOptions = '_id';
@@ -370,6 +372,33 @@ export class DropdownComponent
         this.idNameMap[item.key] = item.label;
       });
     }
+
+    //THIS IS FOR HARDCODE AFFECTED
+    let objectKeys = Object.keys(HARDCODE_AFFECTED);
+    let isHardCodeAffected = false;
+    for (let key of objectKeys) {
+      if (HARDCODE_AFFECTED[key].change.includes(this.element.key)) {
+        isHardCodeAffected = true;
+      }
+    }
+    if (isHardCodeAffected) {
+      this.hardcodeAffectedSubscription = this.commonService
+        .getHardCodeAffected()
+        .subscribe((value: any) => {
+          if (value.type == 'valuechange' && value.key == this.element.key) {
+            this.element.fValue = value.value;
+            this.dropdownValue = value.value;
+
+            this.onChange(value.value);
+            this.valueChange.emit({
+              value: value.value,
+              key: this.element.key,
+            });
+            this.elementChanged();
+          }
+        });
+    }
+
     this.tableCardAffectedChangesSubscription = this.commonService
       .getTableCardAffectedChanges()
       .subscribe((table: FieldInterface) => {
@@ -397,11 +426,57 @@ export class DropdownComponent
   ngOnDestroy() {
     if (this.activatedRouteSubscription)
       this.activatedRouteSubscription.unsubscribe();
+    if (this.hardcodeAffectedSubscription)
+      this.hardcodeAffectedSubscription.unsubscribe();
     if (this.tableCardAffectedChangesSubscription) {
       this.tableCardAffectedChangesSubscription.unsubscribe();
     }
   }
 
+  elementChanged() {
+    if (
+        this.element.fType != 6 &&
+        this.element.fType != 8 &&
+        this.element.fValue != null
+      ) {
+        //change the keys of type number to string so that dropdown can work
+        if (
+          typeof this.element.fValue == 'number' &&
+          this.element.valueType != 2
+        ) {
+          this.dropdownValue = this.element.fValue + '';
+        } else if (
+          typeof this.element.fValue == 'object' &&
+          !Array.isArray(this.element.fValue) &&
+          this.element.fType == 7
+        ) {
+          if (this.element.fValue._id) {
+            this.dropdownValue = this.element.fValue._id;
+          }
+        } else if (this.element.fValue == '--') {
+          this.dropdownValue = '';
+        } else {
+          this.dropdownValue = this.element.fValue;
+        }
+      } else if (this.element.fType == 8) {
+        if (this.idFvalue == undefined) {
+          this.idFvalue = [];
+        }
+        //handles condition and inserts correct value in idFvalue array
+        // if (
+        //   Array.isArray(this.idFvalue) &&
+        //   Array.isArray(this.element?.fValue)
+        // ) {
+        //   this.idFvalue = this.element?.fValue.map((value: any) => {
+        //     return value[this.keyToMap];
+        //   });
+        // }
+        // this.element.fValue = this.idFvalue;
+        //ngModel is binded on this
+        this.dropdownValue = this.element.fValue;
+      }
+  }
+  runAffectedOnce = false;
   ngOnChanges(changes: SimpleChanges): void {
     if (changes['tableInput']) {
       if (this.tableInput != undefined) {
@@ -504,46 +579,22 @@ export class DropdownComponent
 
     if (changes['element']) {
       //change the keys of type number to string so that dropdown can work
-      if (
-        this.element.fType != 6 &&
-        this.element.fType != 8 &&
-        this.element.fValue != null
-      ) {
-        //change the keys of type number to string so that dropdown can work
-        if (
-          typeof this.element.fValue == 'number' &&
-          this.element.valueType != 2
-        ) {
-          this.dropdownValue = this.element.fValue + '';
-        } else if (
-          typeof this.element.fValue == 'object' &&
-          !Array.isArray(this.element.fValue) &&
-          this.element.fType == 7
-        ) {
-          if (this.element.fValue._id) {
-            this.dropdownValue = this.element.fValue._id;
+
+      this.elementChanged();
+
+      if (!this.runAffectedOnce) {
+        // for affected triggering
+        if (this.element.key) {
+          this.runAffectedOnce = true;
+          if (HARDCODE_AFFECTED.hasOwnProperty(this.element.key)) {
+            this.commonService.setHardCodeAffected({
+              changed: this.element.key,
+              type: this.element.type,
+              value: this.element.fValue,
+              action: 'load',
+            });
           }
-        } else if (this.element.fValue == '--') {
-          this.dropdownValue = '';
-        } else {
-          this.dropdownValue = this.element.fValue;
         }
-      } else if (this.element.fType == 8) {
-        if (this.idFvalue == undefined) {
-          this.idFvalue = [];
-        }
-        //handles condition and inserts correct value in idFvalue array
-        // if (
-        //   Array.isArray(this.idFvalue) &&
-        //   Array.isArray(this.element?.fValue)
-        // ) {
-        //   this.idFvalue = this.element?.fValue.map((value: any) => {
-        //     return value[this.keyToMap];
-        //   });
-        // }
-        // this.element.fValue = this.idFvalue;
-        //ngModel is binded on this
-        this.dropdownValue = this.element.fValue;
       }
     }
   }
@@ -923,6 +974,16 @@ export class DropdownComponent
 
     this.isDropdownValueArray = this.checkDropdownValueisArray();
 
+    if (this.element.key) {
+      if (HARDCODE_AFFECTED.hasOwnProperty(this.element.key)) {
+        this.commonService.setHardCodeAffected({
+          changed: this.element.key,
+          type: this.element.type,
+          value: this.element.fValue,
+          action: 'change',
+        });
+      }
+    }
     this.onChange(this.idFvalue);
   }
 
@@ -1217,6 +1278,16 @@ export class DropdownComponent
           // this.element.valueOptions?.push({key:result,name:"STS Slave 1",_id:result})
           this.element = structuredClone(this.element);
           this.element = { ...this.element };
+          if (this.element.key) {
+            if (HARDCODE_AFFECTED.hasOwnProperty(this.element.key)) {
+              this.commonService.setHardCodeAffected({
+                changed: this.element.key,
+                type: this.element.type,
+                value: result.returnData,
+                action: 'change',
+              });
+            }
+          }
           this.onChange(result.returnData);
           this.valueChange.emit({
             value: result.returnData,

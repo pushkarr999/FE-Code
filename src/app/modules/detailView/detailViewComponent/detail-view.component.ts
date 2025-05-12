@@ -24,6 +24,7 @@ import {
   API_SUCCESS,
   REV_VAL_REPRESENTATION,
   LOADER_FALLBACK_TIMEOUT,
+  HARDCODE_AFFECTED,
 } from 'src/app/utilities/constants/constants';
 import {
   addAffectee,
@@ -110,12 +111,14 @@ export class DetailViewComponent implements OnInit, OnDestroy {
     body: {},
     footer: {},
   };
+
   genericGridsterPolicy: { [key: string]: { [key: string]: FieldInterface } } =
     {
       header: {},
       body: {},
       footer: {},
     };
+
   gridstackHeaderOptions: any = {
     staticGrid: true,
     animate: false,
@@ -218,6 +221,7 @@ export class DetailViewComponent implements OnInit, OnDestroy {
   developerModeSubscription!: Subscription;
   typeId: string = '';
   viewMapRecordSubscription!: Subscription;
+  hardcodeAffectedSubscription!: Subscription;
   nameField: FieldInterface | null = null;
   breadcrumb!: BreadcrumbInterface[];
   gridInitSubscription!: Subscription;
@@ -385,6 +389,861 @@ export class DetailViewComponent implements OnInit, OnDestroy {
           }
         }
       });
+
+    this.hardcodeAffectedSubscription = this.commonService
+      .getHardCodeAffected()
+      .subscribe((element: any) => {
+        if (element.type != 'valuechange') {
+          console.log('affected triggered hardcode', element);
+          if (element.changed == 'reprtResSrc' && element.type == 'meterlog') {
+            //THIS IS FOR FIELDDTYPE
+            let fieldDType = findObjectByKey(
+              this.gridsterPolicy['body'],
+              'dtType',
+            );
+
+            //THIS IS FOR FILTERS
+            let fieldFilters = findObjectByKey(
+              this.gridsterPolicy['body'],
+              'filters',
+            );
+
+            //THIS IS FOR PARAMS
+            let fieldParams = findObjectByKey(
+              this.gridsterPolicy['body'],
+              'paramVal',
+            );
+
+            //THIS IS FOR FIELDS
+            let fieldFields = findObjectByKey(
+              this.gridsterPolicy['body'],
+              'fieldVal',
+            );
+
+            //THIS IS FOR DATATYPE
+            let fieldDataType = findObjectByKey(
+              this.gridsterPolicy['body'],
+              'datatype',
+            );
+
+            //do this if it is onchange
+            if (element.action == 'change') {
+              fieldDType['1240'].fValue = [];
+              fieldDType.fValue = [];
+              this.commonService.setHardCodeAffected({
+                type: 'valuechange',
+                value: [],
+                key: 'dtType',
+              });
+              this.data['dtType'] = [];
+
+              fieldFilters['1240'].fValue = '';
+              fieldFilters.fValue = '';
+              this.commonService.setHardCodeAffected({
+                type: 'valuechange',
+                value: '',
+                key: 'filters',
+              });
+              this.data['filters'] = '';
+
+              fieldParams['1240'].fValue = [];
+              fieldParams.fValue = [];
+              this.commonService.setHardCodeAffected({
+                type: 'valuechange',
+                value: [],
+                key: 'paramVal',
+              });
+              this.data['paramVal'] = [];
+
+              fieldFields['1240'].fValue = [];
+              fieldFields.fValue = [];
+              this.commonService.setHardCodeAffected({
+                type: 'valuechange',
+                value: [],
+                key: 'fieldVal',
+              });
+              this.data['fieldVal'] = [];
+
+              let getNewFormValue =
+                this.commonService.getGlobalFormValue().newValue[
+                  'reportfilters23'
+                ] || {};
+              getNewFormValue['dtType'] = [];
+              getNewFormValue['filters'] = '';
+              this.commonService.setGlobalFormNewValue(
+                'reportfilters23',
+                getNewFormValue,
+              );
+              getNewFormValue =
+                this.commonService.getGlobalFormValue().newValue['column'] ||
+                {};
+              getNewFormValue['paramVal'] = [];
+              getNewFormValue['fieldVal'] = [];
+              this.commonService.setGlobalFormNewValue(
+                'column',
+                getNewFormValue,
+              );
+            }
+
+            console.log('THIS IS FIELD FILTERS', structuredClone(fieldFilters));
+
+            if (element.value) {
+              fieldDType.edit.isEditable = true;
+              fieldFilters.edit.isEditable = true;
+              fieldFields.edit.isEditable = true;
+
+              let matchingType12 = this.commonService
+                .getNavbarFieldsData()
+                .find((obj) => obj['_id'] == element.value);
+
+              if (matchingType12) {
+                console.log(
+                  '$HARDCODE AFFECTED matching type12',
+                  matchingType12,
+                );
+
+                //---------------get dtType
+                let dtTypeValue = ['00000000'];
+                let formValue = this.commonService.getGlobalFormValue();
+                let newFormValue = formValue['newValue'].reportfilters23.dtType;
+                let oldFormValue = formValue['oldValue'].reportfilters23.dtType;
+
+                if (newFormValue) {
+                  dtTypeValue = newFormValue;
+                  dtTypeValue.push('00000000');
+                } else if (oldFormValue) {
+                  dtTypeValue = ['00000000'];
+                  for (let val of oldFormValue) {
+                    if (val['_id']) {
+                      dtTypeValue.push(val['_id']);
+                    }
+                  }
+                }
+                //------------------------------------------------
+
+                if (matchingType12.dbConfig?.collectionType) {
+                  //for resource type
+                  fieldDType.edit.isEditable = true;
+                  fieldFilters.edit.isEditable = true;
+                  fieldDType.relation.source =
+                    matchingType12.key?.slice(0, -1) + 'types';
+
+                  //for filters
+                  let dbConfigTypeArray = [matchingType12.key];
+                  for (let dType of dtTypeValue) {
+                    dbConfigTypeArray.push(dType + '_pd');
+                  }
+
+                  fieldFilters.relation.expr = `typeId in [${dtTypeValue.map(
+                    (item: any) => {
+                      return `'${item?._id || item?.key || item}'`;
+                    },
+                  )}] and dbConfig.source in [${dbConfigTypeArray
+                    .filter((item: any) => item !== '')
+                    .map(
+                      (item: any) => `'${item}'`,
+                    )}] and key nin ['check','name','_id']`;
+
+                  //for fields
+                  fieldFields.relation.expr = `typeId in [${dtTypeValue.map(
+                    (item: any) => {
+                      return `'${item?._id || item?.key || item}'`;
+                    },
+                  )}] and dbConfig.source eq '${
+                    matchingType12.key
+                  }' and key nin ['id','time'] and dbConfig.dbType eq 1`;
+
+                  console.log('$HARDCODE FIELDS FOUND MATCHING TYPE');
+                } else {
+                  if (
+                    matchingType12.relation != undefined &&
+                    matchingType12.relation.source
+                  ) {
+                    let matchingRelationSource = this.commonService
+                      .getNavbarFieldsData()
+                      .find(
+                        (obj) => obj['key'] == matchingType12?.relation?.source,
+                      );
+                    console.log(
+                      '$HARDCODE FIELDS FOUND MATCHING TYPE',
+                      matchingRelationSource,
+                    );
+                    if (
+                      matchingRelationSource &&
+                      matchingRelationSource.dbConfig?.collectionType
+                    ) {
+                      //for resource type
+                      fieldDType.edit.isEditable = true;
+                      fieldFilters.edit.isEditable = true;
+                      fieldDType.relation.source =
+                        matchingRelationSource.key?.slice(0, -1) + 'types';
+
+                      let dbConfigTypeArray = [matchingType12.key];
+                      for (let dType of dtTypeValue) {
+                        dbConfigTypeArray.push(dType + '_pd');
+                      }
+                      //for filters
+                      fieldFilters.relation.expr = `typeId in [${dtTypeValue.map(
+                        (item: any) => {
+                          return `'${item?._id || item?.key || item}'`;
+                        },
+                      )}] and dbConfig.source in [${dbConfigTypeArray
+                        .filter((item: any) => item !== '')
+                        .map(
+                          (item: any) => `'${item}'`,
+                        )}] and key nin ['check','name','_id']`;
+
+                      //for fields
+                      fieldFields.relation.expr = `typeId in [${dtTypeValue.map(
+                        (item: any) => {
+                          return `'${item?._id || item?.key || item}'`;
+                        },
+                      )}] and dbConfig.source eq '${
+                        matchingType12.key
+                      }' and key nin ['id','time'] and dbConfig.dbType eq 1`;
+                    } else {
+                      fieldDType.edit.isEditable = false;
+                      fieldDType.relation.source = 'fields';
+
+                      //for filters
+                      fieldFilters.relation.expr = `typeId in ['00000000'] and dbConfig.source eq '${matchingType12.key}' and key nin ['check','name','_id']`;
+
+                      fieldFields.relation.expr = `typeId in ['00000000'] and dbConfig.source eq '${matchingType12.key}' and key nin ['id','time'] and dbConfig.dbType eq 1`;
+                    }
+                  } else {
+                    fieldDType.edit.isEditable = false;
+
+                    fieldDType.relation.source = 'fields';
+
+                    //for filters
+                    fieldFilters.relation.expr = `typeId in ['00000000'] and dbConfig.source eq '${matchingType12.key}' and key nin ['check','name','_id']`;
+                  }
+                }
+
+                //for paramVal
+                if (matchingType12 && matchingType12.key == 'devices') {
+                  fieldParams.edit.isEditable = true;
+                  fieldDataType.edit.isEditable = true;
+                } else {
+                  fieldParams.edit.isEditable = false;
+                  fieldDataType.edit.isEditable = false;
+                }
+              }
+            } else {
+              fieldDType.edit.isEditable = false;
+              fieldFilters.edit.isEditable = false;
+              fieldParams.edit.isEditable = false;
+              fieldFields.edit.isEditable = false;
+              fieldDataType.edit.isEditable = false;
+              fieldDType.relation.source = 'fields';
+            }
+          }
+
+          if (element.changed == 'dtType' && element.type == 'meterlog') {
+            //THIS IS FOR FILTERS
+            let fieldFilters = findObjectByKey(
+              this.gridsterPolicy['body'],
+              'filters',
+            );
+
+            //THIS IS FOR FIELDS
+            let fieldFields = findObjectByKey(
+              this.gridsterPolicy['body'],
+              'fieldVal',
+            );
+
+            //do this if it is onchange
+            if (element.action == 'change') {
+              fieldFilters['1240'].fValue = '';
+              fieldFilters.fValue = '';
+              this.commonService.setHardCodeAffected({
+                type: 'valuechange',
+                value: '',
+                key: 'filters',
+              });
+              this.data['filters'] = [];
+
+              fieldFields['1240'].fValue = [];
+              fieldFields.fValue = [];
+              this.commonService.setHardCodeAffected({
+                type: 'valuechange',
+                value: [],
+                key: 'fieldVal',
+              });
+              this.data['fieldVal'] = [];
+
+              let getNewFormValue =
+                this.commonService.getGlobalFormValue().newValue[
+                  'reportfilters23'
+                ] || {};
+              getNewFormValue['filters'] = '';
+              this.commonService.setGlobalFormNewValue(
+                'reportfilters23',
+                getNewFormValue,
+              );
+              getNewFormValue =
+                this.commonService.getGlobalFormValue().newValue['column'] ||
+                {};
+              getNewFormValue['fieldVal'] = '';
+              this.commonService.setGlobalFormNewValue(
+                'column',
+                getNewFormValue,
+              );
+            }
+            //---------------get reprtResSrc
+            let reprtResSrc: any = '';
+            let matchingId = '';
+            let formValue = this.commonService.getGlobalFormValue();
+            let newFormValue =
+              formValue['newValue'].reportfilters23.reprtResSrc;
+            let oldFormValue =
+              formValue['oldValue'].reportfilters23.reprtResSrc;
+            if (newFormValue) {
+              matchingId = newFormValue;
+            } else {
+              matchingId = oldFormValue;
+            }
+
+            let matchingType12 = this.commonService
+              .getNavbarFieldsData()
+              .find((obj) => obj['_id'] == matchingId);
+
+            if (matchingType12) {
+              reprtResSrc = matchingType12.key;
+            }
+            //------------------------------------------------
+
+            if (element.value && Array.isArray(element.value)) {
+              let typeId = structuredClone(element.value);
+              typeId.push('00000000');
+
+              let dbConfigTypeArray = [reprtResSrc];
+              for (let dType of typeId) {
+                dbConfigTypeArray.push(dType + '_pd');
+              }
+              fieldFilters.relation.expr = `typeId in [${typeId.map(
+                (item: any) => {
+                  return `'${item?._id || item?.key || item}'`;
+                },
+              )}] and dbConfig.source in [${dbConfigTypeArray
+                .filter((item: any) => item !== '')
+                .map(
+                  (item: any) => `'${item}'`,
+                )}] and key nin ['check','name','_id']`;
+
+              fieldFields.relation.expr = `typeId in [${typeId.map(
+                (item: any) => {
+                  return `'${item?._id || item?.key || item}'`;
+                },
+              )}] and dbConfig.source eq '${reprtResSrc}' and key nin ['time','id'] and dbConfig.dbType eq 1`;
+            } else {
+              fieldFilters.relation.expr = `typeId in ['00000000'] and dbConfig.source eq '${reprtResSrc}' and key nin ['check','name','_id']`;
+
+              fieldFields.relation.expr = `typeId in ['00000000'] and dbConfig.source eq '${reprtResSrc}' and key nin ['time','id'] and dbConfig.dbType eq 1`;
+            }
+          }
+
+          if (element.changed == 'reprtResSrc' && element.type == 'matrix') {
+            //THIS IS FOR FIELDDTYPE
+            let fieldDType = findObjectByKey(
+              this.gridsterPolicy['body'],
+              'dtType',
+            );
+
+            //THIS IS FOR FILTERS
+            let fieldFilters = findObjectByKey(
+              this.gridsterPolicy['body'],
+              'filters',
+            );
+
+            //THIS IS FOR PARAMS
+            let fieldParams = findObjectByKey(
+              this.gridsterPolicy['body'],
+              'paramVal',
+            );
+
+            //THIS IS FOR FIELDS
+            let fieldFields = findObjectByKey(
+              this.gridsterPolicy['body'],
+              'fieldVal',
+            );
+
+            //THIS IS FOR ROWVALUES
+            let fieldRowValues = findObjectByKey(
+              this.gridsterPolicy['body'],
+              'rowValues',
+            );
+
+            //THIS IS FOR COLUMNVALUES
+            let fieldColumnValues = findObjectByKey(
+              this.gridsterPolicy['body'],
+              'columnValues',
+            );
+
+            //do this if it is onchange
+            if (element.action == 'change') {
+              fieldDType['1240'].fValue = [];
+              fieldDType.fValue = [];
+              this.commonService.setHardCodeAffected({
+                type: 'valuechange',
+                value: [],
+                key: 'dtType',
+              });
+              this.data['dtType'] = [];
+
+              fieldFilters['1240'].fValue = '';
+              fieldFilters.fValue = '';
+              this.commonService.setHardCodeAffected({
+                type: 'valuechange',
+                value: '',
+                key: 'filters',
+              });
+              this.data['filters'] = '';
+
+              fieldParams['1240'].fValue = [];
+              fieldParams.fValue = [];
+              this.commonService.setHardCodeAffected({
+                type: 'valuechange',
+                value: [],
+                key: 'paramVal',
+              });
+              this.data['paramVal'] = [];
+
+              fieldFields['1240'].fValue = [];
+              fieldFields.fValue = [];
+              this.commonService.setHardCodeAffected({
+                type: 'valuechange',
+                value: [],
+                key: 'fieldVal',
+              });
+              this.data['fieldVal'] = [];
+
+              fieldRowValues['1240'].fValue = [];
+              fieldRowValues.fValue = [];
+              this.commonService.setHardCodeAffected({
+                type: 'valuechange',
+                value: [],
+                key: 'rowValues',
+              });
+              this.data['rowValues'] = [];
+
+              fieldColumnValues['1240'].fValue = [];
+              fieldColumnValues.fValue = [];
+              this.commonService.setHardCodeAffected({
+                type: 'valuechange',
+                value: [],
+                key: 'columnValues',
+              });
+              this.data['columnValues'] = [];
+
+              //this is for resetting form values
+              let getNewFormValue =
+                this.commonService.getGlobalFormValue().newValue[
+                  'reportfilters123'
+                ] || {};
+              getNewFormValue['dtType'] = [];
+              this.commonService.setGlobalFormNewValue(
+                'reportfilters123',
+                getNewFormValue,
+              );
+              getNewFormValue =
+                this.commonService.getGlobalFormValue().newValue[
+                  'filtersform123'
+                ] || {};
+              getNewFormValue['filters'] = '';
+              this.commonService.setGlobalFormNewValue(
+                'filtersform123',
+                getNewFormValue,
+              );
+              getNewFormValue =
+                this.commonService.getGlobalFormValue().newValue[
+                  'columns123'
+                ] || {};
+              getNewFormValue['columnValues'] = [];
+              this.commonService.setGlobalFormNewValue(
+                'columns123',
+                getNewFormValue,
+              );
+              getNewFormValue =
+                this.commonService.getGlobalFormValue().newValue['rows123'] ||
+                {};
+              getNewFormValue['rowValues'] = [];
+              this.commonService.setGlobalFormNewValue(
+                'rows123',
+                getNewFormValue,
+              );
+              getNewFormValue =
+                this.commonService.getGlobalFormValue().newValue['values123'] ||
+                {};
+              getNewFormValue['paramVal'] = [];
+              getNewFormValue['fieldVal'] = [];
+              this.commonService.setGlobalFormNewValue(
+                'values123',
+                getNewFormValue,
+              );
+            }
+
+            if (element.value) {
+              fieldDType.edit.isEditable = true;
+              // fieldFilters.edit.isEditable = true;
+              // fieldFields.edit.isEditable = true;
+
+              let matchingType12 = this.commonService
+                .getNavbarFieldsData()
+                .find((obj) => obj['_id'] == element.value);
+
+              if (matchingType12) {
+                console.log(
+                  '$HARDCODE AFFECTED matching type12',
+                  matchingType12,
+                );
+
+                //---------------get dtType
+                let dtTypeValue = ['00000000'];
+                let formValue = this.commonService.getGlobalFormValue();
+                let newFormValue =
+                  formValue['newValue'].reportfilters123.dtType;
+                let oldFormValue =
+                  formValue['oldValue'].reportfilters123.dtType;
+
+                if (newFormValue) {
+                  dtTypeValue = newFormValue;
+                  dtTypeValue.push('00000000');
+                } else if (oldFormValue) {
+                  dtTypeValue = ['00000000'];
+                  for (let val of oldFormValue) {
+                    if (val['_id']) {
+                      dtTypeValue.push(val['_id']);
+                    }
+                  }
+                }
+                //------------------------------------------------
+
+                if (matchingType12.dbConfig?.collectionType) {
+                  //for resource type
+                  fieldDType.edit.isEditable = true;
+                  // fieldFilters.edit.isEditable = true;
+                  fieldDType.relation.source =
+                    matchingType12.key?.slice(0, -1) + 'types';
+
+                  let dbConfigSourceArray = [matchingType12.key];
+                  for (let dType of dtTypeValue) {
+                    dbConfigSourceArray.push(dType + '_pd');
+                  }
+                  //for filters
+                  fieldFilters.relation.expr = `typeId in [${dtTypeValue.map(
+                    (item: any) => {
+                      return `'${item?._id || item?.key || item}'`;
+                    },
+                  )}] and dbConfig.source in [${dbConfigSourceArray
+                    .filter((item: any) => item !== '')
+                    .map(
+                      (item: any) => `'${item}'`,
+                    )}] and key nin ['check','name','_id']`;
+
+                  //for fields
+                  fieldFields.relation.expr = `typeId in [${dtTypeValue.map(
+                    (item: any) => {
+                      return `'${item?._id || item?.key || item}'`;
+                    },
+                  )}] and dbConfig.source eq '${
+                    matchingType12.key
+                  }' and key nin ['id','time'] and dbConfig.dbType eq 1`;
+
+                  console.log('$HARDCODE FIELDS FOUND MATCHING TYPE');
+                } else {
+                  if (
+                    matchingType12.relation != undefined &&
+                    matchingType12.relation.source
+                  ) {
+                    let matchingRelationSource = this.commonService
+                      .getNavbarFieldsData()
+                      .find(
+                        (obj) => obj['key'] == matchingType12?.relation?.source,
+                      );
+                    console.log(
+                      '$HARDCODE FIELDS FOUND MATCHING TYPE',
+                      matchingRelationSource,
+                    );
+                    if (
+                      matchingRelationSource &&
+                      matchingRelationSource.dbConfig?.collectionType
+                    ) {
+                      //for resource type
+                      fieldDType.edit.isEditable = true;
+                      // fieldFilters.edit.isEditable = true;
+                      fieldDType.relation.source =
+                        matchingRelationSource.key?.slice(0, -1) + 'types';
+
+                      let dbConfigSourceArray = [matchingRelationSource.key];
+                      for (let dType of dtTypeValue) {
+                        dbConfigSourceArray.push(dType + '_pd');
+                      }
+                      //for filters
+                      fieldFilters.relation.expr = `typeId in [${dtTypeValue.map(
+                        (item: any) => {
+                          return `'${item?._id || item?.key || item}'`;
+                        },
+                      )}] and dbConfig.source in [${dbConfigSourceArray
+                        .filter((item: any) => item !== '')
+                        .map(
+                          (item: any) => `'${item}'`,
+                        )}] and key nin ['check','name','_id']`;
+
+                      //for fields
+                      fieldFields.relation.expr = `typeId in [${dtTypeValue.map(
+                        (item: any) => {
+                          return `'${item?._id || item?.key || item}'`;
+                        },
+                      )}] and dbConfig.source eq '${
+                        matchingType12.key
+                      }' and key nin ['id','time'] and dbConfig.dbType eq 1`;
+                    } else {
+                      fieldDType.edit.isEditable = false;
+                      fieldDType.relation.source = 'fields';
+
+                      //for filters
+                      fieldFilters.relation.expr = `typeId in ['00000000'] and dbConfig.source eq '${matchingType12.key}' and key nin ['check','name','_id']`;
+
+                      fieldFields.relation.expr = `typeId in ['00000000'] and dbConfig.source eq '${matchingType12.key}' and key nin ['id','time'] and dbConfig.dbType eq 1`;
+                    }
+                  } else {
+                    fieldDType.edit.isEditable = false;
+
+                    fieldDType.relation.source = 'fields';
+
+                    //for filters
+                    fieldFilters.relation.expr = `typeId in ['00000000'] and dbConfig.source eq '${matchingType12.key}' and key nin ['check','name','_id']`;
+                  }
+                }
+
+                //for paramVal
+                if (
+                  matchingType12 &&
+                  (matchingType12.key == 'devices' ||
+                    matchingType12.key == 'consumptions')
+                ) {
+                  fieldParams.edit.isEditable = true;
+                } else {
+                  fieldParams.edit.isEditable = false;
+                }
+
+                //for rowValue and columnValue
+                if (matchingType12 && matchingType12.key == 'devices') {
+                  fieldRowValues.relation.expr = `typeId in [${dtTypeValue.map(
+                    (item: any) => {
+                      return `'${item?._id || item?.key || item}'`;
+                    },
+                  )}] and key nin ['name','time','id'] and dbConfig.dbType eq 1`;
+
+                  fieldColumnValues.relation.expr = `typeId in [${dtTypeValue.map(
+                    (item: any) => {
+                      return `'${item?._id || item?.key || item}'`;
+                    },
+                  )}] and key nin ['name','time','id'] and dbConfig.dbType eq 1`;
+                } else {
+                  fieldColumnValues.relation.expr = `dbConfig.source eq '${matchingType12.key}'`;
+                  fieldRowValues.relation.expr = `dbConfig.source eq '${matchingType12.key}'`;
+                }
+              }
+            } else {
+              fieldDType.edit.isEditable = false;
+              // fieldFilters.edit.isEditable = false;
+              fieldParams.edit.isEditable = false;
+              // fieldFields.edit.isEditable = false;
+              fieldDType.relation.source = 'fields';
+            }
+          }
+
+          if (element.changed == 'dtType' && element.type == 'matrix') {
+            //THIS IS FOR FILTERS
+            let fieldFilters = findObjectByKey(
+              this.gridsterPolicy['body'],
+              'filters',
+            );
+
+            //THIS IS FOR FIELDS
+            let fieldFields = findObjectByKey(
+              this.gridsterPolicy['body'],
+              'fieldVal',
+            );
+
+            //THIS IS FOR ROWVALUES
+            let fieldRowValues = findObjectByKey(
+              this.gridsterPolicy['body'],
+              'rowValues',
+            );
+
+            //THIS IS FOR COLUMNVALUES
+            let fieldColumnValues = findObjectByKey(
+              this.gridsterPolicy['body'],
+              'columnValues',
+            );
+
+            //do this if it is onchange
+            if (element.action == 'change') {
+              fieldFilters['1240'].fValue = '';
+              fieldFilters.fValue = '';
+              this.commonService.setHardCodeAffected({
+                type: 'valuechange',
+                value: '',
+                key: 'filters',
+              });
+              this.data['filters'] = '';
+
+              fieldFields['1240'].fValue = [];
+              fieldFields.fValue = [];
+              this.commonService.setHardCodeAffected({
+                type: 'valuechange',
+                value: [],
+                key: 'fieldVal',
+              });
+              this.data['fieldVal'] = [];
+
+              fieldRowValues['1240'].fValue = [];
+              fieldRowValues.fValue = [];
+              this.commonService.setHardCodeAffected({
+                type: 'valuechange',
+                value: [],
+                key: 'rowValues',
+              });
+              this.data['rowValues'] = [];
+
+              fieldColumnValues['1240'].fValue = [];
+              fieldColumnValues.fValue = [];
+              this.commonService.setHardCodeAffected({
+                type: 'valuechange',
+                value: [],
+                key: 'columnValues',
+              });
+              this.data['columnValues'] = [];
+
+              let getNewFormValue =
+                this.commonService.getGlobalFormValue().newValue[
+                  'filtersform123'
+                ] || {};
+              getNewFormValue['filters'] = '';
+              this.commonService.setGlobalFormNewValue(
+                'filtersform123',
+                getNewFormValue,
+              );
+
+              getNewFormValue =
+                this.commonService.getGlobalFormValue().newValue[
+                  'columns123'
+                ] || {};
+              getNewFormValue['columnValues'] = [];
+              this.commonService.setGlobalFormNewValue(
+                'columns123',
+                getNewFormValue,
+              );
+              getNewFormValue =
+                this.commonService.getGlobalFormValue().newValue['rows123'] ||
+                {};
+              getNewFormValue['rowValues'] = [];
+              this.commonService.setGlobalFormNewValue(
+                'rows123',
+                getNewFormValue,
+              );
+              getNewFormValue =
+                this.commonService.getGlobalFormValue().newValue['values123'] ||
+                {};
+              getNewFormValue['fieldVal'] = [];
+              this.commonService.setGlobalFormNewValue(
+                'values123',
+                getNewFormValue,
+              );
+            }
+            //---------------get reprtResSrc
+            let reprtResSrc: any = '';
+            let matchingId = '';
+            let formValue = this.commonService.getGlobalFormValue();
+            let newFormValue =
+              formValue['newValue'].reportfilters123.reprtResSrc;
+            let oldFormValue =
+              formValue['oldValue'].reportfilters123.reprtResSrc;
+            if (newFormValue) {
+              matchingId = newFormValue;
+            } else {
+              matchingId = oldFormValue;
+            }
+
+            let matchingType12 = this.commonService
+              .getNavbarFieldsData()
+              .find((obj) => obj['_id'] == matchingId);
+
+            if (matchingType12) {
+              reprtResSrc = matchingType12.key;
+            }
+            //------------------------------------------------
+
+            if (element.value && Array.isArray(element.value)) {
+              let typeId = structuredClone(element.value);
+              typeId.push('00000000');
+
+              let dbConfigSourceArray = [reprtResSrc];
+              for (let dType of typeId) {
+                dbConfigSourceArray.push(dType + '_pd');
+              }
+
+              fieldFilters.relation.expr = `typeId in [${typeId.map(
+                (item: any) => {
+                  return `'${item?._id || item?.key || item}'`;
+                },
+              )}] and dbConfig.source in [${dbConfigSourceArray
+                .filter((item: any) => item !== '')
+                .map(
+                  (item: any) => `'${item}'`,
+                )}] and key nin ['check','name','_id']`;
+
+              fieldFields.relation.expr = `typeId in [${typeId.map(
+                (item: any) => {
+                  return `'${item?._id || item?.key || item}'`;
+                },
+              )}] and dbConfig.source eq '${reprtResSrc}' and key nin ['time','id'] and dbConfig.dbType eq 1`;
+
+              if (reprtResSrc && reprtResSrc == 'devices') {
+                fieldColumnValues.relation.expr = `typeId in [${typeId.map(
+                  (item: any) => {
+                    return `'${item?._id || item?.key || item}'`;
+                  },
+                )}] and key nin ['name'] and dbConfig.dbType eq 1 and fType nin [12]`;
+
+                fieldRowValues.relation.expr = `typeId in [${typeId.map(
+                  (item: any) => {
+                    return `'${item?._id || item?.key || item}'`;
+                  },
+                )}] and key nin ['name'] and dbConfig.dbType eq 1 and fType nin [12]`;
+              } else {
+                fieldColumnValues.relation.expr = `dbConfig.source eq '${reprtResSrc}'`;
+                fieldRowValues.relation.expr = `dbConfig.source eq '${reprtResSrc}'`;
+              }
+            } else {
+              fieldFilters.relation.expr = `typeId in ['00000000'] and dbConfig.source eq '${reprtResSrc}' and key nin ['check','name','_id']`;
+
+              fieldFields.relation.expr = `typeId in ['00000000'] and dbConfig.source eq '${reprtResSrc}' and key nin ['time','id'] and dbConfig.dbType eq 1`;
+
+              if (reprtResSrc && reprtResSrc == 'devices') {
+                fieldRowValues.relation.expr = `typeId in ['00000000'] and key nin ['name'] and dbConfig.dbType eq 1 and fType nin [12]`;
+                fieldColumnValues.relation.expr = `typeId in ['00000000'] and key nin ['time','id','name'] and dbConfig.dbType eq 1 and fType nin [12]`;
+              } else {
+                fieldColumnValues.relation.expr = `dbConfig.source eq '${reprtResSrc}'`;
+                fieldRowValues.relation.expr = `dbConfig.source eq '${reprtResSrc}'`;
+              }
+            }
+          }
+
+          // console.log('BEFORE', structuredClone(this.gridsterPolicy['body']));
+
+          // setTimeout(() => {
+          //   this.restoreLayoutOfTypePolicy();
+
+          //   console.log('BEFORE', structuredClone(this.gridsterPolicy['body']));
+          // }, 1000);
+        }
+        // field['1240'].isVisible = false;
+      });
+
     this.viewMapRecordSubscription = this.commonService
       .getViewmapModeSubscription()
       .subscribe((data: boolean) => {
@@ -396,6 +1255,7 @@ export class DetailViewComponent implements OnInit, OnDestroy {
         }
         this.viewMapMode = data;
       });
+
     this.commonViewMapSubscription = this.commonService
       .getCommonViewMapSubscription()
       .subscribe((data: any) => {
@@ -422,6 +1282,7 @@ export class DetailViewComponent implements OnInit, OnDestroy {
     // this.resourceId = this.route.url.split('/').at(-1) as string;
     this.activatedRouteSubscription = this.activatedRoute.queryParams.subscribe(
       (params) => {
+        // console.log("Init of detail view")
         console.log('Activated trigger in params ', params);
         this.commonService.resetGlobalFormValue();
         clearTimeout(this.timeOutId);
@@ -1566,6 +2427,10 @@ export class DetailViewComponent implements OnInit, OnDestroy {
 
     if (this.viewMapRecordSubscription) {
       this.viewMapRecordSubscription.unsubscribe();
+    }
+
+    if (this.hardcodeAffectedSubscription) {
+      this.hardcodeAffectedSubscription.unsubscribe();
     }
 
     this.commonService.setSelectedElementKey({

@@ -70,7 +70,7 @@ export class MagicExpressionBuilderComponent implements OnInit {
   // expression: any =
   //   '_id == 1 and fields.desc == True and ( country_id == 001 or phone_sanitized == "" or ( email == "" and lang == "en_IN" ) or type == "contact" )';
   // expression: any = '_id eq 1 ';
-  expression =
+  expression: any =
     "deviceCount eq '11' and deviceCount eq 1 and (devicetypes_id eq 1 or (devicetypes_id gte '12' and key eq 'ee') )";
   expressionBuilderArray: any = {
     // operator: 'and',
@@ -355,10 +355,21 @@ export class MagicExpressionBuilderComponent implements OnInit {
       }
       console.log('EXPRESSION COMPARISON', initialValue, this.expression);
       let isInsideTable = false;
+      let isReportsExpression = false;
       if (this.elementData['isInsideTable'] != undefined) {
         isInsideTable = this.elementData['isInsideTable'];
       }
-      if (initialValue != this.expression && !isInsideTable) {
+      if (
+        this.elementData['apiData'].key == 'filters' &&
+        this.elementData['apiData'].collection == 'reports'
+      ) {
+        isReportsExpression = true;
+      }
+      if (
+        initialValue != this.expression &&
+        !isInsideTable &&
+        !isReportsExpression
+      ) {
         this.backendService.updateAPI(data).subscribe(
           (data: any) => {
             let apiResponse = returnAPIStatus(data.data);
@@ -409,7 +420,10 @@ export class MagicExpressionBuilderComponent implements OnInit {
             console.error('Error while saving expression:', error);
           },
         );
-      } else if (initialValue != this.expression && isInsideTable) {
+      } else if (
+        initialValue != this.expression &&
+        (isInsideTable || isReportsExpression)
+      ) {
         this.commonService.setCodeUpdate(this.expression);
         this.socketService.emitData({
           [this.elementData.element.key]: this.expression,
@@ -722,7 +736,9 @@ export class MagicExpressionBuilderComponent implements OnInit {
             if (Array.isArray(getFieldValue.value)) {
               query += ` and ${
                 (fields as any)['relation.queryKey'].key
-              } in [${getFieldValue.value.map((v: any) => `'${v}'`).join(', ')}]`;
+              } in [${getFieldValue.value
+                .map((v: any) => `'${v}'`)
+                .join(', ')}]`;
             } else if (typeof getFieldValue.value !== 'object') {
               query += ` and ${(fields as any)['relation.queryKey'].key} eq '${
                 getFieldValue.value

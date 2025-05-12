@@ -943,6 +943,43 @@ export class MagicDropdownComponent implements OnChanges {
     };
     let query = `state eq 0`;
 
+    if (
+      this.element.key == 'exprvalue' &&
+      (this.element as any)['relation.source'].key == 'devices' &&
+      (this.element as any)['relation.queryKey'].key == '_id' &&
+      this.collection == 'reports'
+    ) {
+      console.log('MATCHING FIELD FOUND');
+
+      //---------------get dtType
+      let dtTypeValue = ['00000000'];
+      let formValue = this.commonService.getGlobalFormValue();
+      let newFormValue = [];
+      let oldFormValue = [];
+      if (formValue['newValue'].reportfilters23) {
+        newFormValue = formValue['newValue'].reportfilters23.dtType;
+        oldFormValue = formValue['oldValue'].reportfilters23.dtType;
+      } else if (formValue['newValue'].reportfilters123) {
+        newFormValue = formValue['newValue'].reportfilters123.dtType;
+        oldFormValue = formValue['oldValue'].reportfilters123.dtType;
+      }
+
+      if (newFormValue) {
+        dtTypeValue = newFormValue;
+        dtTypeValue.push('00000000');
+      } else if (oldFormValue) {
+        dtTypeValue = ['00000000'];
+        for (let val of oldFormValue) {
+          if (val['_id']) {
+            dtTypeValue.push(val['_id']);
+          }
+        }
+      }
+      //------------------------------------------------
+      query = `devicetypes_id in [${dtTypeValue.map((item: any) => {
+        return `'${item?._id || item?.key || item}'`;
+      })}] and state eq 0`;
+    }
     apiInput.fields.listTable['query'] = query;
 
     const navbarFieldsData = this.commonService?.getNavbarFieldsData();

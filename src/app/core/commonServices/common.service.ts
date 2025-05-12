@@ -219,6 +219,7 @@ export class CommonService {
   private previousUrl!: string;
   private wholeUrl!: string;
   private hardwareFormDisable = new Subject<boolean>();
+  private hardcodeAffectedListener = new Subject<any>();
 
   otherViewMapsHashmap: any = {};
   magicModalData: any = '';
@@ -298,7 +299,6 @@ export class CommonService {
         this.setDashboardChanged(false);
       }
     }
-
   }
   getDashboardFieldViews() {
     return this.dashboardFieldviews;
@@ -395,7 +395,6 @@ export class CommonService {
         ...widget,
         ...(this.widgetInformation ? this.widgetInformation[widget._id] : {}),
       };
-
   }
   getWidgetInformation() {
     return this.widgetInformation;
@@ -1696,6 +1695,14 @@ export class CommonService {
 
   getHardwareFormDisable() {
     return this.hardwareFormDisable.asObservable();
+  }
+
+  setHardCodeAffected(value: any) {
+    this.hardcodeAffectedListener.next(value);
+  }
+
+  getHardCodeAffected() {
+    return this.hardcodeAffectedListener.asObservable();
   }
 
   setColorObject(color: string, opacity: any) {

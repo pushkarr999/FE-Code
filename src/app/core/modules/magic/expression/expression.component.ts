@@ -334,6 +334,12 @@ export class ExpressionComponent implements OnInit {
         fValue = this.findMatchingKey(valueOption, fValue as string) as string;
         // console.log("New fvalue",fValue);
         item.operator = fValue;
+        if (
+          (item.operator == 'in' || item.operator == 'nin') &&
+          !Array.isArray(item.value)
+        ) {
+          item.value = [item.value];
+        }
       } else if (
         !!item &&
         (field.name == 'Value' || field.key === 'exprvalue')
