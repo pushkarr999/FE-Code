@@ -952,7 +952,9 @@ export class ColorPickerMenuComponent {
     if (overlays.length > 0) {
       let dynamicElement = overlays[0]?.nextSibling?.['children']?.[0];
       if (dynamicElement) {
-        (dynamicElement as HTMLElement).style.marginRight = '80px';
+        (dynamicElement as HTMLElement).style.marginRight = 
+        this.element?.['1240']?.valRepresentation == REV_VAL_REPRESENTATION['LIST_COLORPICKER'] ||
+          this.element?.['1240']?.valRepresentation == REV_VAL_REPRESENTATION['THRESHOLD_COLORPICKER'] ? '96px' : '80px';
       }
     }
   }
