@@ -165,6 +165,7 @@ export class GraphicalViewComponent implements OnInit, OnDestroy {
   ) {}
   ngOnInit() {
     this.commonService.resetDashboardFieldviews();
+    this._backendService.resetPeriodicCalls();
     this.gridInitSubscription = this.commonService
       .getGridInitialized()
       .pipe(
@@ -860,6 +861,7 @@ export class GraphicalViewComponent implements OnInit, OnDestroy {
           (obj: any) => obj._id == widgetCardId,
         )[0];
         let widgetCardWidgetId = widgetCardField.value;
+
         let widgetCardViewMap = this.widgetsViewMapPerCard[widgetCardId];
         let widgetData = data[this.canvasKeys[0]].filter(
           (obj: any) => obj._id == widgetCardWidgetId,
@@ -932,6 +934,7 @@ export class GraphicalViewComponent implements OnInit, OnDestroy {
             let widgetValueInField = widgetCard.value;
             //we will now find widget data received in API 2 corresponding to the widget with given key/id and present in current viewMap
             let matchingWidgetInData: any = [];
+
             this.canvasKeys.forEach((key: string) => {
               data[key].forEach((widget: any) => {
                 console.log(

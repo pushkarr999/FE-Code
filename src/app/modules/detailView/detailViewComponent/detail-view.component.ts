@@ -2391,7 +2391,8 @@ export class DetailViewComponent implements OnInit, OnDestroy {
   ngOnDestroy() {
     //resetting resource id after destroying detailview
     this.commonService.setResourceID('');
-
+    this.commonService.setWidgetInformation({});
+    this.commonService.resetWidgetOptions();
     this.commonService.setOtherViewMaps({});
 
     for (let obj in this.widgetsViewMapPerCardInCommon) {
@@ -3596,12 +3597,12 @@ export class DetailViewComponent implements OnInit, OnDestroy {
                 result.result.fieldView,
                 structuredClone(widgetData),
               );
-              makeGridsterPolicy(
-                widgetCardViewMap.view.body,
-                structuredClone(widgetInsideFields),
-                result.result.fieldView,
-                widgetData,
-              );
+              // makeGridsterPolicy(
+              //   widgetCardViewMap.view.body,
+              //   structuredClone(widgetInsideFields),
+              //   result.result.fieldView,
+              //   widgetData
+              // );
             });
 
             this.commonService.setWidgetData(this.widgetDataPerIdInCommon);
@@ -3695,12 +3696,12 @@ export class DetailViewComponent implements OnInit, OnDestroy {
                 structuredClone(result.result.fieldView),
                 structuredClone(widgetData),
               );
-              makeGridsterPolicy(
-                widgetCardViewMap.view.body,
-                structuredClone(widgetInsideFields),
-                structuredClone(result.result.fieldView),
-                structuredClone(widgetData),
-              );
+              // makeGridsterPolicy(
+              //   widgetCardViewMap.view.body,
+              //   structuredClone(widgetInsideFields),
+              //   structuredClone(result.result.fieldView),
+              //   structuredClone(widgetData)
+              // );
             });
             //
 

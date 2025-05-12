@@ -61,7 +61,7 @@
           [isWidgetRenderer]="true"
           [isPreview]="isPreview"
         ></app-icon>
-        <app-font-awesome-icon
+        <!-- <app-font-awesome-icon
           *ngIf="
             item.key != undefined &&
             item['1240'].valRepresentation != undefined &&
@@ -75,7 +75,7 @@
           [parentPolicy]="policy"
           [isPreview]="isPreview"
           [isWidgetRenderer]="true"
-        ></app-font-awesome-icon>
+        ></app-font-awesome-icon> -->
 
         <app-toggle
           [formControlName]="item.key"
@@ -269,21 +269,20 @@
             [canvasId]="canvasId"
             [element]="item"
           ></app-icon>
-          <app-font-awesome-icon
+          <!-- <app-font-awesome-icon
             *ngIf="
               item.key != undefined &&
               item['1240'].valRepresentation != undefined &&
               item['1240'].isVisible &&
               VAL_REPRESENTATION[item['1240'].valRepresentation] ==
-                'FONT_AWESOME_ICON' &&
-              !isLoading
+                'FONT_AWESOME_ICON'
             "
             [resourceId]="widgetId"
             [canvasId]="canvasId"
             [element]="item"
             [parentPolicy]="policy"
             [isWidgetRenderer]="true"
-          ></app-font-awesome-icon>
+          ></app-font-awesome-icon> -->
         </div>
       </ng-container>
     </ng-container>
@@ -369,8 +368,7 @@
             cardElement['1240'].valRepresentation != undefined &&
             cardElement['1240'].isVisible &&
             VAL_REPRESENTATION[cardElement['1240'].valRepresentation] ==
-              'FONT_AWESOME_ICON' &&
-            !isLoading
+              'FONT_AWESOME_ICON'
           "
           [ngStyle]="{
             'font-size': widgetData.iconSize + 'px',

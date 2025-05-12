@@ -382,14 +382,17 @@ export class WidgetRendererComponent implements AfterViewInit, OnDestroy {
               const globalValue = this.commonService.getGlobalFormValue();
 
               // Merging old and new values from global form
-              const latestValue = mergeOldandNewValue(
-                globalValue.oldValue,
-                globalValue.newValue,
-              );
+              let latestValue = structuredClone(this.widgetData);
+              latestValue = {
+                ...latestValue,
+                ...mergeOldandNewValue(
+                  globalValue.oldValue,
+                  globalValue.newValue,
+                ),
+              };
               console.log(
                 '$valuekeys ',
                 key,
-                latestValue,
                 latestValue,
                 PREVIEW_FIELDS.BE_DEPENDENT[key] as string[][],
               );
@@ -421,20 +424,7 @@ export class WidgetRendererComponent implements AfterViewInit, OnDestroy {
       this.viewMapId,
       this.canvasId,
     );
-    this.cardElement = findObjectWithValRepresentation(
-      this.element.body,
-      '1240',
-      7,
-      [],
-    )[0];
-    if (isNotPresent(this.cardElement)) {
-      this.cardElement = findObjectWithValRepresentation(
-        this.element.body,
-        '1240',
-        52,
-        [],
-      )[0];
-    }
+
     const allWidgetData = structuredClone(
       this.commonService.getWidgetInformation(),
     );
@@ -617,11 +607,11 @@ export class WidgetRendererComponent implements AfterViewInit, OnDestroy {
       .getGroupbyPagination()
       .pipe(debounceTime(300))
       .subscribe((page_data) => {
-        console.log('Page Listener Subscription ', page_data);
-        if (page_data.group.widget_id === this.widgetInformation['_id']) {
-          this.activePageNumber = page_data.page;
-          this.callReadWidget(this.widgetInformation);
-        }
+        // console.log('Page Listener Subscription ', page_data);
+        // if (page_data.group.widget_id === this.widgetInformation['_id']) {
+        //   this.activePageNumber = page_data.page;
+        //   this.callReadWidget(this.widgetInformation);
+        // }
       });
   }
 
@@ -833,17 +823,17 @@ export class WidgetRendererComponent implements AfterViewInit, OnDestroy {
           read.body.result.widgetData?.periodicInterval,
         );
 
-        // if (
-        //   read.body.result.widgetData?.periodicInterval != undefined &&
-        //   read.body.result.widgetData?.periodicInterval != null &&
-        //   read.body.result.widgetData?.periodicInterval != 0 &&
-        //   !this.isPreview
-        // ) {
-        //   // console.log('$cALLPERIODIC');
-        //   // setTimeout(() => {
-        //   //   this.periodicReadWidget(readData, read.body.result.widgetData);
-        //   // }, read.body.result.widgetData.periodicInterval * 1000);
-        // }
+        if (
+          read.body.result.widgetData?.periodicInterval != undefined &&
+          read.body.result.widgetData?.periodicInterval != null &&
+          read.body.result.widgetData?.periodicInterval != 0 &&
+          !this.isPreview
+        ) {
+          console.log('$cALLPERIODIC ', this.isPreview);
+          setTimeout(() => {
+            this.periodicReadWidget(readData, read.body.result.widgetData);
+          }, read.body.result.widgetData.periodicInterval * 1000);
+        }
       },
       (err) => {
         this.isLoading = false;
@@ -858,14 +848,8 @@ export class WidgetRendererComponent implements AfterViewInit, OnDestroy {
       (data) => {
         console.log('$periodicCall output ', data, this.widgetInformation);
         this.isError = false;
-        // if (isNotPresent(data)) {
-        //   // throw new Error('periodic call failed')
-        //   this.isError = true;
-        //   this.isLoading = false;
-        //   this.commonService.setWidgetOptions({}, this.widgetId);
-        // } else {
+
         this.processReadWidget(data, matchingWidget);
-        // }
       },
       (err) => {
         this.isLoading = false;
@@ -914,44 +898,47 @@ export class WidgetRendererComponent implements AfterViewInit, OnDestroy {
     this.calculateBuilder();
 
     // read=structuredClone(read);
-    makeGridsterPolicy(
-      this.element.header,
-      structuredClone(read.body.result.fields),
-      structuredClone(this.widgetInformation.fieldViews),
-      this.widgetInformation,
-      // read.body.result.data,
-      0,
-      0,
-      0,
-      this.commonService,
-      null,
-      null,
-      null,
-      'widgetHeader',
-    );
-    makeGridsterPolicy(
-      this.element.body,
-      structuredClone(read.body.result.fields),
-      structuredClone(this.widgetInformation.fieldViews),
-      // { cardIconV2: 'users' },
-      this.widgetInformation,
-      // read.body.result.data,
-      0,
-      0,
-      0,
-      this.commonService,
-      null,
-      null,
-      null,
-      'widgetBody',
-    );
-    ('00074585');
-    console.log(
-      '$procsss ',
-      read.body.result,
-      this.widgetInformation,
-      structuredClone(this.element.body),
-    );
+    if (this.isCard) {
+      makeGridsterPolicy(
+        this.element.header,
+        structuredClone(read.body.result.fields),
+        structuredClone(this.widgetInformation.fieldViews),
+        this.widgetInformation,
+        // read.body.result.data,
+        0,
+        0,
+        0,
+        this.commonService,
+        null,
+        null,
+        null,
+        'widgetHeader',
+      );
+      makeGridsterPolicy(
+        this.element.body,
+        structuredClone(read.body.result.fields),
+        structuredClone(this.widgetInformation.fieldViews),
+        // { cardIconV2: 'users' },
+        this.widgetInformation,
+        // read.body.result.data,
+        0,
+        0,
+        0,
+        this.commonService,
+        null,
+        null,
+        null,
+        'widgetBody',
+      );
+
+      this.cardElement = findObjectWithValRepresentation(
+        this.element.body,
+        '1240',
+        52,
+        [],
+      )[0];
+    }
+
     let options = read.body.result.data[this.policy.key];
     if (isNotPresent(options?.series)) {
       options = { ...options, series: { data: {} } };
@@ -970,6 +957,7 @@ export class WidgetRendererComponent implements AfterViewInit, OnDestroy {
           : widgetFieldKey
       ],
     );
+    this.widgetData = { ...this.widgetData, ...read.body.result.widgetData };
     // console.log('$widgetDATA ', this.widgetData);
     if (
       this.widgetData &&
@@ -1039,14 +1027,18 @@ export class WidgetRendererComponent implements AfterViewInit, OnDestroy {
         (this.isMagicModal ? 'fullScreen' : '') +
         'rendererBody',
     );
-    if (this.widgetData?.theme?.cardBodyColor) {
+    if (this.widgetData?.theme?.cardBodyColor && this.renderer) {
       this.renderer.setStyle(
         bodyElement,
         'background',
         `${this.widgetData.theme.cardBodyColor}`,
       );
     }
-    if (this.widgetData?.theme?.cardHeaderColor && !this.isPreview) {
+    if (
+      this.widgetData?.theme?.cardHeaderColor &&
+      !this.isPreview &&
+      this.renderer
+    ) {
       this.renderer.setStyle(
         headerElement,
         'background',
@@ -1190,7 +1182,7 @@ export class WidgetRendererComponent implements AfterViewInit, OnDestroy {
                 'Widget information is here ',
                 this.widgetInformation,
               );
-              this.calculateBuilder();
+              // this.calculateBuilder();
 
               if (isNotPresent(options)) {
                 // this.isLoading=true
@@ -1211,6 +1203,32 @@ export class WidgetRendererComponent implements AfterViewInit, OnDestroy {
                   this.showIcon = false;
                 }
                 this.renderOptions();
+                this.calculateBuilder();
+                if (this.isCard) {
+                  makeGridsterPolicy(
+                    this.element.body,
+                    structuredClone(this.widgetInformation.fields),
+                    structuredClone(this.widgetInformation.fieldViews),
+                    // { cardIconV2: 'users' },
+                    this.widgetInformation,
+                    // read.body.result.data,
+                    0,
+                    0,
+                    0,
+                    this.commonService,
+                    null,
+                    null,
+                    null,
+                    'widgetBody',
+                  );
+                  this.cardElement = findObjectWithValRepresentation(
+                    this.element.body,
+                    '1240',
+                    52,
+                    [],
+                  )[0];
+                  console.log('$cardEleemtnt ', this.cardElement);
+                }
               }
             }, 1000);
           }

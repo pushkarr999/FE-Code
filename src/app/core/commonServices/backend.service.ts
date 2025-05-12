@@ -340,16 +340,16 @@ export class BackendService {
     const stopSignal$ = new Subject<void>();
     let matchingIndex = -1;
     matchingIndex = this.periodicSignals.findIndex(
-      (item: any) => item.id === data.resourceId,
+      (item: any) => item.id === data.widgetId,
     );
     if (matchingIndex != -1) {
       // console.log('$periodicReadWidget stopping previous ', data.resourceId);
-      this.stopOnePeriodicCall(data.resourceId);
+      this.stopOnePeriodicCall(data.widgetId);
       this.periodicSignals.splice(matchingIndex, 1);
     }
     this.periodicSignals.push({
       subscription: stopSignal$,
-      id: data.resourceId,
+      id: data.widgetId,
     });
     return timer(0, interval * 1000).pipe(
       switchMap(() =>
@@ -376,7 +376,14 @@ export class BackendService {
   stopallPeriodicCalls() {
     // console.log('$periodicReadWidget stopped', this.periodicSignals);
 
-    this.periodicSignals.forEach((signal: any) => signal.subscription.next());
+    this.periodicSignals.forEach((signal: any, index: number) => {
+      console.log('$periodicReadWidget stopped ', signal);
+      signal.subscription.next();
+      // this.periodicSignals.splice(index, 1);
+    });
+    // this.periodicSignals = [];
+  }
+  resetPeriodicCalls() {
     this.periodicSignals = [];
   }
 

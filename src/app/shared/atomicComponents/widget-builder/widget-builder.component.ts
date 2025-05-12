@@ -69,6 +69,7 @@ export class WidgetBuilderComponent
     console.log('This might be causing the load data to be called');
     setTimeout(() => {
       this.loadData();
+      // this.isLoading = false;
     }, 500);
   }
   ngOnInit(): void {
@@ -109,7 +110,11 @@ export class WidgetBuilderComponent
         } else {
           // Dispose old chart if it exists
           this.widget?.dispose();
-
+          this.widgetHTMLElement = document.getElementById(
+            'widget' +
+              (this.isMagicModal ? 'fullScreen' : '') +
+              this.widgetCardId,
+          ) as HTMLElement;
           // Remove internal legend from chart
           // this.option.legend = { show: false };
 
@@ -266,7 +271,7 @@ export class WidgetBuilderComponent
     ) as HTMLElement;
 
     setTimeout(() => {
-      this.loadData();
+      // this.loadData();
     }, 500);
 
     //!THIS TIMEOUT SHOULD BE NOT THERE, FIND A WAY TO ELIMINATE THIS

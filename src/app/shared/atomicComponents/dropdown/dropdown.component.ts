@@ -435,46 +435,46 @@ export class DropdownComponent
 
   elementChanged() {
     if (
-        this.element.fType != 6 &&
-        this.element.fType != 8 &&
-        this.element.fValue != null
+      this.element.fType != 6 &&
+      this.element.fType != 8 &&
+      this.element.fValue != null
+    ) {
+      //change the keys of type number to string so that dropdown can work
+      if (
+        typeof this.element.fValue == 'number' &&
+        this.element.valueType != 2
       ) {
-        //change the keys of type number to string so that dropdown can work
-        if (
-          typeof this.element.fValue == 'number' &&
-          this.element.valueType != 2
-        ) {
-          this.dropdownValue = this.element.fValue + '';
-        } else if (
-          typeof this.element.fValue == 'object' &&
-          !Array.isArray(this.element.fValue) &&
-          this.element.fType == 7
-        ) {
-          if (this.element.fValue._id) {
-            this.dropdownValue = this.element.fValue._id;
-          }
-        } else if (this.element.fValue == '--') {
-          this.dropdownValue = '';
-        } else {
-          this.dropdownValue = this.element.fValue;
+        this.dropdownValue = this.element.fValue + '';
+      } else if (
+        typeof this.element.fValue == 'object' &&
+        !Array.isArray(this.element.fValue) &&
+        this.element.fType == 7
+      ) {
+        if (this.element.fValue._id) {
+          this.dropdownValue = this.element.fValue._id;
         }
-      } else if (this.element.fType == 8) {
-        if (this.idFvalue == undefined) {
-          this.idFvalue = [];
-        }
-        //handles condition and inserts correct value in idFvalue array
-        // if (
-        //   Array.isArray(this.idFvalue) &&
-        //   Array.isArray(this.element?.fValue)
-        // ) {
-        //   this.idFvalue = this.element?.fValue.map((value: any) => {
-        //     return value[this.keyToMap];
-        //   });
-        // }
-        // this.element.fValue = this.idFvalue;
-        //ngModel is binded on this
+      } else if (this.element.fValue == '--') {
+        this.dropdownValue = '';
+      } else {
         this.dropdownValue = this.element.fValue;
       }
+    } else if (this.element.fType == 8) {
+      if (this.idFvalue == undefined) {
+        this.idFvalue = [];
+      }
+      //handles condition and inserts correct value in idFvalue array
+      // if (
+      //   Array.isArray(this.idFvalue) &&
+      //   Array.isArray(this.element?.fValue)
+      // ) {
+      //   this.idFvalue = this.element?.fValue.map((value: any) => {
+      //     return value[this.keyToMap];
+      //   });
+      // }
+      // this.element.fValue = this.idFvalue;
+      //ngModel is binded on this
+      this.dropdownValue = this.element.fValue;
+    }
   }
   runAffectedOnce = false;
   ngOnChanges(changes: SimpleChanges): void {
