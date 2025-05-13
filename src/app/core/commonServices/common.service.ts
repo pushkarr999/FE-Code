@@ -1,9 +1,6 @@
 import { viewMapHelperInterface } from './../../utilities/interfaces/viewMap.interface';
 import { Injectable } from '@angular/core';
-import { FormArray } from '@angular/forms';
 import { MatMenuTrigger } from '@angular/material/menu';
-import { Observable } from '@influxdata/influxdb-client';
-import { GridsterConfig } from 'angular-gridster2';
 import { EChartsOption } from 'echarts';
 import { GridHTMLElement } from 'gridstack';
 import { BehaviorSubject, Subject } from 'rxjs';
