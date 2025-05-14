@@ -499,6 +499,7 @@ export class CommonService {
   }
 
   setMagicModeLoaderListener(value: boolean) {
+    console.log('setting magic mode loader listener', value);
     this.magicModeLoaderListener.next(value);
   }
 

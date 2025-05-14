@@ -187,7 +187,7 @@ export class NavbarViewComponent {
           if (this.fieldData) {
             let createdFields = element.data.field;
             for (let fields of createdFields) {
-              this.fieldData.push(fields);
+              this.fieldData.push(fields.data);
             }
           }
 
