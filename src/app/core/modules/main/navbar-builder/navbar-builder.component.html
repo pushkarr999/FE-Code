@@ -1,0 +1,191 @@
+    <!-- autoHeight ? '' : 'fullHeight', !!Need to check why this condition is added-->
+    <!-- visibility: gridInitialized ? 'visible' : 'hidden', -->
+
+    <div
+    class=" editable overlayHidden"
+    [ngClass]="[
+        autoHeight ? 'noScroll' : 'fullHeight',
+
+    ]"
+    *ngIf="gridsterPolicy"
+    [id]="element && element.key ? element.key : viewMapId"
+    #gridster
+    [ngStyle]="{
+        'background-color': bgColor,
+        overflow:
+            gridKey == 'navBarBody' && !magicModeEnabled
+            ? 'visible'
+            : gridKey == 'navBarBody' && magicModeEnabled
+                ? 'auto'
+                : 'hidden',
+    }"
+    >
+
+    <ng-container *ngFor="let item of sortedGridsterPolicy">
+        <div
+        class="item"
+        *ngIf="
+            item &&
+            item.value &&
+            item.value['1240'] &&
+            ((magicModeEnabled && !item.value['1240'].isVisible) ||
+            item.value['1240'].isVisible)"
+            style="padding-bottom: 12px;"
+        [ngStyle]="{
+            width:
+            inlinePadding == 0
+                ? 'dont-apply'
+                : 'calc(100% - ' + 2 * inlinePadding + 'rem) ',
+
+            'padding-inline': inlinePadding + 'rem',
+        }"
+        >
+        <ng-container
+            *ngIf="
+            item.value &&
+            item.value['1240'] &&
+            (item.value['1240'] !== undefined &&
+                ((magicModeEnabled && !item.value['1240'].isVisible) ||
+                item.value['1240'].isVisible))
+            "
+        >
+            <div
+            [id]="item.key + gridKey + 'ui'"
+            class="content"
+            *ngIf="
+                item.value['1240'].layout !== undefined &&
+                item.value['1240'].valRepresentation !== undefined &&
+                ((magicModeEnabled && !item.value['1240'].isVisible) ||
+                item.value['1240'].isVisible ) &&
+                VAL_REPRESENTATION[item.value['1240'].valRepresentation] === 'TEXT'
+            "
+            [ngClass]="{
+                invisibleFieldGradient:
+                magicModeEnabled &&
+                !inMagicModal &&
+                !item.value['1240'].isVisible,
+            }"
+            >
+
+            <app-label-text
+                [showToolTip]="true"
+                [item]="item.value['1240']"
+            ></app-label-text>
+            </div>
+
+            <div
+            [id]="item.key + gridKey + 'ui'"
+            class="content"
+            *ngIf="
+                item.value['1240'].layout !== undefined &&
+                item.value['1240'].valRepresentation !== undefined &&
+                ((magicModeEnabled && !item.value['1240'].isVisible) ||
+                item.value['1240'].isVisible) &&
+                (VAL_REPRESENTATION[item.value['1240'].valRepresentation] ===
+                'BUTTON' ||
+                VAL_REPRESENTATION[item.value['1240'].valRepresentation] ===
+                    'MODAL_BUTTON')
+            "
+
+            [ngClass]="{
+                invisibleFieldGradient:
+                magicModeEnabled &&
+                !inMagicModal &&
+                !item.value['1240'].isVisible,
+            }"
+            >
+            <!-- {{ item.value["1240"].layout.y }} -->
+            <app-button
+                (clickEmitter)="onButtonClick($event)"
+                [element]="item.value"
+                [resourceId]="resourceId"
+            ></app-button>
+            </div>
+
+            <div
+            [id]="item.key + gridKey + 'ui'"
+            class="content"
+            *ngIf="
+                item.value['1240'].layout !== undefined &&
+                item.value['1240'].valRepresentation !== undefined &&
+                ((magicModeEnabled && !item.value['1240'].isVisible) ||
+                item.value['1240'].isVisible) &&
+                VAL_REPRESENTATION[item.value['1240'].valRepresentation] ===
+                'HEADING'
+            "
+
+            [ngClass]="{
+            invisibleFieldGradient:
+                magicModeEnabled &&
+                !inMagicModal &&
+                !item.value['1240'].isVisible,
+            }"
+            >
+            <app-heading [element]="item.value"></app-heading>
+            </div>
+
+            <div
+            [id]="item.key + gridKey + 'ui'"
+            class="content borderClass"
+            *ngIf="
+                item.value['1240'].layout !== undefined &&
+                item.value['1240'].valRepresentation !== undefined &&
+                ((magicModeEnabled && !item.value['1240'].isVisible) ||
+                item.value['1240'].isVisible) &&
+                VAL_REPRESENTATION[item.value['1240'].valRepresentation] ===
+                'ACCORDION'
+            "
+            [ngClass]="{
+                invisibleFieldGradient:
+                magicModeEnabled &&
+                !inMagicModal &&
+                !item.value['1240'].isVisible,
+            }"
+            >
+            <!-- (click)="selectItem(item.key, '', $event)" -->
+            <app-accordion
+                [element]="item.value['1240']"
+                [gridsterPolicy]="gridsterPolicy"
+                [viewMap]="viewMap"
+                [viewMapId]="viewMapId"
+                [gridKey]="item.key"
+                [gridFieldKey]="item.value.key || ''"
+                [child]="item.value['1240'].childs || {}"
+            ></app-accordion>
+            </div>
+
+            <div
+            [id]="item.key + gridKey + 'ui'"
+            class="content borderClass"
+            *ngIf="
+                item.value['1240'].layout !== undefined &&
+                item.value['1240'].valRepresentation !== undefined &&
+                ((magicModeEnabled && !item.value['1240'].isVisible) ||
+                item.value['1240'].isVisible) &&
+                VAL_REPRESENTATION[item.value['1240'].valRepresentation] ===
+                'NAV_LIST_BUTTON'
+            "
+            [ngClass]="{
+                invisibleFieldGradient:
+                magicModeEnabled &&
+                !inMagicModal &&
+                !item.value['1240'].isVisible,
+            }"
+            >
+            <!-- (click)="selectItem(item.key, '', $event)" -->
+            <app-nav-list-button
+                [element]="item.value['1240']"
+                [gridsterPolicy]="gridsterPolicy"
+                [viewMap]="viewMap"
+                [viewMapId]="viewMapId"
+                [gridKey]="item.key"
+                [gridFieldKey]="item.value.key || ''"
+                [child]="item.value['1240'].childs || {}"
+            ></app-nav-list-button>
+            </div>
+
+        </ng-container>
+        </div>
+    </ng-container>
+    </div>
+    

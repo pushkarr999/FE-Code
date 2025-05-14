@@ -4,7 +4,7 @@
     class="expansionClass"
     [customStyle]="element"
     hideToggle="true"
-    [expanded]="magicModeEnabled"
+    [expanded]="magicModeEnabled || element.selected"
     (opened)="expansionPanelOpened()"
     (afterCollapse)="expansionPanelClosed()"
     [disabled]="magicModeEnabled ? true : false"
@@ -21,13 +21,14 @@
       >
         <app-icon [element]="appIcon"></app-icon>
         <!-- (click)="callCta(element)" -->
-        <p class="panelTitle" [ngStyle]="{color:element.fValue? '#326ee9':'#495057'}" [ngClass]="element.fValue ? 'expanded' : ''">
+        <p class="panelTitle" [ngStyle]="{color:element.selected? '#326ee9':'#495057'}" [ngClass]="element.selected ? 'expanded' : ''">
           {{ element.name }}
         </p>
         <app-icon
           class="openIcon"
           [element]="expansionPanelIcon"
           [selected]="element.selected"
+          [flipIcon]="element.fValue"
         ></app-icon>
       </mat-panel-title>
     </mat-expansion-panel-header>
@@ -35,7 +36,7 @@
       <div
         [id]="element._id"
         class="grid-stack accordion"
-        style="background-color: #f7f7f7; height: 32px !important"
+        style="background-color: #f7f7f7; height: 32px !important;"
       >
         <div
           class="emptyState"
@@ -51,10 +52,16 @@
           No Data
         </div>
         <ng-container *ngIf="child">
-          <div
+          <ng-container *ngFor="let i of child | keyvalue"> 
+
+            <div
             class="grid-stack-item forLoop"
-            *ngFor="let i of child | keyvalue"
-            style="align-content: center !important"
+            style="align-content: end !important"
+            *ngIf="i &&
+            i.value &&
+            i.value['1240'] &&
+            ((magicModeEnabled && !i.value['1240'].isVisible) ||
+              i.value['1240'].isVisible)"
             [attr.gs-x]="i.value['1240'].layout.x"
             [attr.gs-y]="i.value['1240'].layout.y"
             [attr.gs-h]="i.value['1240'].layout.rows"
@@ -111,6 +118,8 @@
             {{element.childs}}
           </div> -->
           </div>
+
+        </ng-container>
         </ng-container>
         <!-- <div *ngIf="!child" class="grid-stack-item">
           <div class="grid-stack-content"></div>

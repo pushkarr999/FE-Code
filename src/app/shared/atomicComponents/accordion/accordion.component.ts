@@ -103,7 +103,7 @@ export class AccordionComponent implements AfterViewInit {
   expansionPanelIcon: FieldInterface = {
     key: 'expansionPanel',
     1240: {
-      fValue: 'downArrow',
+      fValue: 'downArrow2',
       theme: {
         height: '12px',
         width: '12px',
@@ -660,7 +660,7 @@ export class AccordionComponent implements AfterViewInit {
 
   private initializeGrisStack(): void {
     let element = document.getElementById(this.element._id || '');
-    console.log('Element in initialize gridstack ', element);
+    console.log('Element in initialize gridstack ', element, this.element._id);
     if (element) {
       console.log('This is the gridstack', this.grid);
       if (this.grid) {
@@ -674,7 +674,7 @@ export class AccordionComponent implements AfterViewInit {
         handle: '.drag',
         disableDrag: false,
         disableResize: true,
-        cellHeight: 38, // !THIS IS IN USE
+        cellHeight: 32, // !THIS IS IN USE
         margin: 0,
         minRow: policyKeys.length + 1,
         maxRow: policyKeys.length + 1,
@@ -692,7 +692,7 @@ export class AccordionComponent implements AfterViewInit {
       if (!this.magicModeEnabled) {
         console.log('ROW: magic mode');
         // ACCORDION SHOULD NOT HAVE EMPTY ROW IN USER MODE
-        rowOptions.minRow = policyKeys.length;
+        rowOptions.minRow = this.calculateMinRows(this.child);
         rowOptions.maxRow = policyKeys.length;
       }
       this.grid = GridStack.init(rowOptions, element);
@@ -741,6 +741,8 @@ export class AccordionComponent implements AfterViewInit {
       // ACCORDION SHOULD NOT HAVE EMPTY ROW IN USER MODE
       this.rowOptions.minRow = policyKeys.length;
       this.rowOptions.maxRow = policyKeys.length;
+
+      console.log('ROW: magic mode', this.rowOptions.minRow);
     }
     // this.initializeGridStack();
   }
@@ -1739,13 +1741,20 @@ export class AccordionComponent implements AfterViewInit {
       if (this.child[ch]['1240'].selected) isChildSelected = true;
     }
     this.element.fValue = !this.element.fValue;
-    this.element.selected = this.element.fValue
-      ? this.element.selected
-        ? true
-        : true
-      : isChildSelected
-        ? true
-        : false;
+    // this.element.selected = this.element.fValue
+    //   ? this.element.selected
+    //     ? true
+    //     : true
+    //   : isChildSelected
+    //     ? true
+    //     : false;
+    // this.appIcon.selected = this.element.fValue
+    //   ? this.element.selected
+    //     ? true
+    //     : true
+    //   : isChildSelected
+    //     ? true
+    //     : false;
   }
 
   callCta(item: FieldInterface) {
@@ -1758,6 +1767,9 @@ export class AccordionComponent implements AfterViewInit {
   expansionPanelOpened() {
     console.log('ExpansionPanelOpened', this.element);
     // this.element.selected = true;
+    setTimeout(() => {
+      this.initializeGrisStack()
+    }, 100);
     if (this.element._id)
       this.commonService.setAccordionOpenEvent(this.element._id, 'open');
   }
@@ -1775,5 +1787,18 @@ export class AccordionComponent implements AfterViewInit {
   trackByFieldViewId(index: number, item: any): any {
     // Assuming each item has a unique fieldviews_id or key
     return item.value.fieldviews_id || item.key;
+  }
+
+  calculateMinRows(policy:any){
+    let minRows = 0;
+    let policyKeys = Object.keys(policy);
+    for(let field of policyKeys){
+      let fieldLayout = policy[field]['1240'].layout;
+      if(policy[field]?.['1240']?.isVisible){
+        minRows+=1;
+      }
+    }
+    console.log('Minimum Rows',minRows);
+    return minRows;
   }
 }

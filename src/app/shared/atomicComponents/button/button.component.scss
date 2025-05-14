@@ -92,7 +92,7 @@
 
 .strokeClass {
   stroke: var(--primary-color);
-  color: var(--primary-color);
+  color: var(--primary-color) !important;
 }
 
 .iconRegular {

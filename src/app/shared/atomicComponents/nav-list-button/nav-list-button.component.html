@@ -1,0 +1,126 @@
+<div (click)="clickButton()">
+    <mat-expansion-panel
+      [ngClass]="magicModeEnabled ? 'isMagic' : ''"
+      class="expansionClass"
+      [customStyle]="element"
+      hideToggle="true"
+      [expanded]="magicModeEnabled ? false : !magicModeEnabled && itemLimitExceeded ? false : true "
+      (opened)="expansionPanelOpened()"
+      (closed)="panelClosed()"
+      (afterCollapse)="expansionPanelClosed()"
+      [disabled]="magicModeEnabled || itemLimitExceeded ? true : false"
+      (click)="clickButton()"
+      >
+      <!-- (click)="!magicModeEnabled ? callCta(element) : null" -->
+      <!-- [expanded]="element.fValue" -->
+      <mat-expansion-panel-header
+        (click)="magicModeEnabled || itemLimitExceeded ? callCta(element) : openPanel($event)"
+        class="expansionHeader"
+        [ngClass]="element.fValue ? 'expanded' : ''"
+      >
+        <mat-panel-title
+        style="gap:8px;"
+          [ngClass]="element.selected ? 'strokeClass' : 'iconRegular'"
+        >
+        <mat-icon style="width: 16px; height: 16px;" [ngClass]="{strokesClass:element.selected}" [svgIcon]="element.fIcon ? element.fIcon : ''">  </mat-icon>
+          <!-- <app-icon [element]="appIcon" [selected]="element.selected"></app-icon> -->
+          <!-- (click)="callCta(element)" -->
+          <p class="panelTitle" [ngStyle]="{color:element.selected? '#326ee9':'#495057'}" [ngClass]="element.fValue ? 'expanded' : ''">
+            {{ element.name }}
+          </p>
+          <app-icon
+          *ngIf="!itemLimitExceeded || magicModeEnabled"
+            class="openIcon"
+            [element]="expansionPanelIcon"
+            [selected]="element.selected"
+          ></app-icon>
+        </mat-panel-title>
+      </mat-expansion-panel-header>
+      <ng-template matExpansionPanelContent>
+        <div
+          [id]="element._id"
+          class="accordion"
+          style="background-color: #f7f7f7;"
+        >
+          <!-- <div
+            class="emptyState"
+            *ngIf="numberOfChilds == 0 && magicModeEnabled && !onMouseOverToggle"
+          >
+            + Drag & Drop a field here
+          </div> -->
+  
+          <div
+            class="emptyState"
+            *ngIf="numberOfChilds == 0 && !magicModeEnabled"
+          >
+            No Data
+          </div>
+          <ng-container *ngIf="child">
+            <ng-container *ngFor="let i of child | keyvalue"> 
+  
+              <div
+              class="item forLoop"
+              style="height: 24px !important; margin-top: 8px;"
+              *ngIf="i &&
+              i.value &&
+              i.value['1240'] &&
+              ((magicModeEnabled && !i.value['1240'].isVisible) ||
+                i.value['1240'].isVisible)"
+            >
+            <!-- [attr.gs-id]="i.value.fieldviews_id"
+            [attr.fieldId]="i.key"
+            [attr.fieldKey]="i.value.key" -->
+              <ng-container *ngIf="i.value">
+                <!-- i.value['1240'].isVisible && -->
+                <div
+                  [id]="i.key + gridKey + 'accordion'"
+                  class="content"
+                  *ngIf="
+                    i.value['1240'].valRepresentation !== undefined &&
+                    ((magicModeEnabled && !i.value['1240'].isVisible) ||
+                    i.value['1240'].isVisible) &&
+                    (VAL_REPRESENTATION[i.value['1240'].valRepresentation] ===
+                      'BUTTON' ||
+                      VAL_REPRESENTATION[i.value['1240'].valRepresentation] ===
+                        'MODAL_BUTTON')
+                  "
+                  (click)="selectItem(i.key, $event)"
+                  [ngClass]="{
+                    invisibleFieldGradient:
+                      magicModeEnabled && !i.value['1240'].isVisible,
+                  }"
+                >
+                  <app-button
+                    [element]="i.value"
+                    [insideAccordion]="true"
+                  ></app-button>
+                </div>
+              </ng-container>
+              <!-- <ng-container *ngIf="i.value">
+                <div
+                  [id]="i.key + gridKey + 'accordion'"
+                  class="grid-stack-content"
+                  *ngIf="
+                    i.value['1240'].layout !== undefined &&
+                    i.value['1240'].valRepresentation !== undefined &&
+                    i.value['1240'].isVisible &&
+                    VAL_REPRESENTATION[i.value['1240'].valRepresentation] ===
+                      'TEXTBOX'
+                  "
+                  (click)="selectItem(i.key, $event)"
+                >
+                  <app-textbox [element]="i.value['1240']"></app-textbox>
+                </div>
+              </ng-container> -->
+  
+              <!-- <div class="grid-stack-content" >
+              {{element.childs}}
+            </div> -->
+            </div>
+  
+          </ng-container>
+          </ng-container>
+        </div>
+      </ng-template>
+    </mat-expansion-panel>
+  </div>

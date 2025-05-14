@@ -94,6 +94,8 @@ import { ReadableDateTimeComponent } from './readable-date-time/readable-date-ti
 import { ObjectToTextComponent } from './object-to-text/object-to-text.component';
 import { ReOrderableDropdownComponent } from './re-orderable-dropdown/re-orderable-dropdown.component';
 import { HeadingComponent } from './heading/heading.component';
+import { NavbarBuilderComponent } from 'src/app/core/modules/main/navbar-builder/navbar-builder.component';
+import { NavListButtonComponent } from './nav-list-button/nav-list-button.component';
 // import { ChooseOrgComponent } from 'src/app/core/modules/auth/choose-org/choose-org.component';
 // import { NewFieldModalComponent } from './new-field-modal/new-field-modal.component';
 // import { NgxDaterangepickerMd } from 'ngx-daterangepicker-material';
@@ -131,6 +133,7 @@ import { HeadingComponent } from './heading/heading.component';
     TabsComponent,
     PopupMenuComponent,
     UiBuilderComponent,
+    NavbarBuilderComponent,
     ContainerComponent,
     FormBuilderComponent,
     PopupComponent,
@@ -177,6 +180,7 @@ import { HeadingComponent } from './heading/heading.component';
     ObjectToTextComponent,
     ReOrderableDropdownComponent,
     HeadingComponent,
+    NavListButtonComponent,
     // NewFieldModalComponent,
     // ChooseOrgComponent
     // NewFieldModalComponent,
@@ -203,7 +207,7 @@ import { HeadingComponent } from './heading/heading.component';
   exports: [
     ColorPickerComponent,
     ColorPickerMenuComponent,
-
+    NavbarBuilderComponent,
     UiBuilderComponent,
     DividerComponent,
     ButtonComponent,

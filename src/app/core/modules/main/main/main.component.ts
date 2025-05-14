@@ -178,6 +178,7 @@ export class MainComponent {
     this.getCtaSubscription = this.commonService
       .getCtaListener()
       .subscribe((element: FieldInterface) => {
+        console.log('selected element', element,element?.cta?.['click']?.detail?.view as string);
         if (
           element.cta &&
           CTA_TYPE_ENUM[element?.cta['click']?.type] === 'ROUTE' &&
@@ -202,7 +203,13 @@ export class MainComponent {
           if (this.magicModeEnabled) {
             queryParams = { ...queryParams, magic: true };
           }
-          if (url.includes('list')) {
+
+
+          //
+
+          console.log('setting fienal if0', this.selectedElement,this.firstElement,queryParams,element._id,queryParams.collection['_id'],element?.cta['click']?.detail?.data?.params   );
+
+          if (url.includes('list')) { 
             const navbarBody = this.navbarPolicy['body'];
             if (!!navbarBody) {
               this.navbarPolicy['body'] = this.setSelectedModel(
@@ -211,6 +218,9 @@ export class MainComponent {
                 queryParams.collection['_id'],
               );
             }
+
+          console.log('setting fienal if1', this.selectedElement,this.firstElement,queryParams,element._id,queryParams.collection['_id'],url);
+
             queryParams = {
               ...queryParams,
               tabId: this.selectedElement
@@ -218,18 +228,30 @@ export class MainComponent {
                 : this.firstElement?._id,
             };
 
+            console.log('setting fienal if', this.selectedElement,this.firstElement,queryParams);
             this.commonService.setNavigationKey(element.key as string);
           } else {
-            queryParams = {
-              ...queryParams,
-              // tabId: this.commonService.getNavigationKey(),
-              tabId: this.selectedElement
-                ? this.selectedElement._id
-                : this.firstElement
-                  ? this.firstElement._id
-                  : queryParams?.collectionId,
-            };
+            if((element as any)['navListItem'] != null && (element as any)['navListItem'] == true){
+              queryParams = {
+                ...queryParams,
+                tabId: queryParams.collectionId,
+                resourceId: element?.cta['click']?.detail?.data?.params.collection.resourceId,
+              }
+              console.log('setting fienal esle', this.selectedElement,this.firstElement,queryParams,element);
+            }
+            else{
+              queryParams = {
+                ...queryParams,
+                // tabId: this.commonService.getNavigationKey(),
+                tabId: this.selectedElement
+                  ? this.selectedElement._id
+                  : this.firstElement
+                    ? this.firstElement._id
+                    : queryParams?.collectionId,
+              };
+            }
           }
+
 
           let developerMode = this.commonService.getDeveloperMode();
           let developerAccess = this.commonService.getDeveloperAccess();
@@ -797,6 +819,7 @@ export class MainComponent {
           this.commonService.setDbConfig(navbarBody[bodyKey].dbConfig);
         }
       } else {
+        console.log('navbarBody[bodyKey]', navbarBody[bodyKey],navbarBody[bodyKey].name);
         if (!!navbarBody[bodyKey].childs) {
           this.setSelectedModel(
             navbarBody[bodyKey].childs as { [key: string]: FieldInterface },
@@ -810,7 +833,12 @@ export class MainComponent {
             )[nbodychilds]['1240'].selected;
             if (childSelected) {
               navbarBody[bodyKey]['1240'].selected = true;
-              this.selectedElement = navbarBody[bodyKey];
+              this.selectedElement = (
+                navbarBody[bodyKey].childs as { [key: string]: FieldInterface }
+              )[nbodychilds];
+              console.log('setting childss', navbarBody[bodyKey],(
+                navbarBody[bodyKey].childs as { [key: string]: FieldInterface }
+              )[nbodychilds]);
               break;
             }
           }

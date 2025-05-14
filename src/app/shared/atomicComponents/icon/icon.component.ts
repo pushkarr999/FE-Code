@@ -19,6 +19,7 @@ import FieldInterface from 'src/app/utilities/interfaces/field.interface';
 export class IconComponent {
   @Input() element!: FieldInterface;
   @Input() selected: any;
+  @Input() flipIcon: any;
   @Input() resourceId: string = '';
   @Input() canvasId: string = '';
   @Input() magicModeEnabled: boolean = false;

@@ -39,7 +39,7 @@ spacer {
   padding: 0;
   padding-right: 1rem;
   padding-left: 0.75rem;
-  margin-bottom: 8px;
+  // margin-bottom: 8px;
 }
 
 .panelTitle {
@@ -112,6 +112,7 @@ spacer {
   align-items: center;
   flex-wrap: wrap;
   margin-inline: 1rem;
+  margin-top: 8px;
 }
 
 .no-child-height {
@@ -129,7 +130,8 @@ spacer {
   // padding-top: 0.5rem;
   // padding-left: 1rem;
   // top: 150%;
-  height: 26px;
+  height: 24px;
+  margin-top: 8px;
   display: flex;
   align-items: center;
   justify-content: center;

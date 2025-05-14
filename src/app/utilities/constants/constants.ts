@@ -118,7 +118,8 @@ export const VAL_REPRESENTATION: EnumInterface = {
   63: 'PREVIEW_WINDOW',
   64: 'THRESHOLD_COLORPICKER',
   65: 'LIST_COLORPICKER',
-  66: 'HEADING'
+  66: 'HEADING',
+  67: 'NAV_LIST_BUTTON'
 };
 export const VALREP_FOR_TYPE: any = {
   0: 19,
@@ -258,7 +259,8 @@ export const REV_VAL_REPRESENTATION = {
   READABLE_DATE_TIME: 58,
   THRESHOLD_COLORPICKER: 64,
   LIST_COLORPICKER:65,
-  HEADING:66
+  HEADING:66,
+  NAV_LIST_BUTTON:67 
 };
 
 export const VALUE_TYPE_ENUM: EnumInterface = {
@@ -645,6 +647,7 @@ export const FIELDVIEW_PROPERTIES = [
   'partialEdit',
   'fIcon',
   'headerContents',
+  'expandInNav'
 ];
 export const ELEMENT_TYPES: EnumInterface = {
   0: 'TABLE',

@@ -11,7 +11,8 @@
   </div>
   <!-- <div class="body"> -->
   <div [ngClass]="!magicMode ? 'body' : 'magicBody'">
-    <app-ui-builder
+    <!-- <app-ui-builder
+      *ngIf="magicMode"
       [inlinePadding]="0.25"
       [autoHeight]="isMagicModeEnabled === true ? true : false"
       class="navbarBody"
@@ -24,7 +25,22 @@
       [totalColumns]="1"
       [isMagic]="magicMode"
       [magicModeEnabled]="magicMode"
-    ></app-ui-builder>
+    ></app-ui-builder> -->
+    <!-- *ngIf="!magicMode" -->
+    <app-navbar-builder
+      [inlinePadding]="0.25"
+      [autoHeight]="isMagicModeEnabled === true ? true : false"
+      class="navbarBody"
+      [viewMapId]="viewMapId"
+      [gridstackOptions]="gridstackOptions"
+      [bgColor]="'white'"
+      [viewMap]="viewMap"
+      [gridsterPolicy]="policy['body']"
+      [gridKey]="'navBarBody'"
+      [totalColumns]="1"
+      [isMagic]="magicMode"
+      [magicModeEnabled]="magicMode"
+    ></app-navbar-builder>
   </div>
   <div class="footer" #footer *ngIf="!magicMode">
     <app-ui-builder

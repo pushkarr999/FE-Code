@@ -13,6 +13,7 @@
       element['1240']?.stroke && element['1240']?.stroke == true
         ? '#e3e6e8'
         : '',
+    height: insideAccordion ? '24px' : null
   }"
   [disabled]="isEditable() ? isEditable() : element['1240']?.disabled"
   color="primary"
@@ -40,6 +41,7 @@
       : '',
   ]"
 >
+<!-- asd -->
   <mat-icon
     class="iconStyle"
     mat-icon-button
@@ -77,12 +79,13 @@
       element.key === 'applyFilter' || element.key === 'saveCurrentFilter'
         ? 'button-text-color'
         : '',
-      insideAccordion && !element['1240']?.selected ? 'accordionButton' : '',
+      insideAccordion  ? 'accordionButton' : '',
       isEditable() || element['1240']?.disabled ? 'disabledButton' : '',
     ]"
     #labelContent
     [customToolTip]="tooltipText != undefined ? tooltipText : ''"
   >
+  <!-- && !element['1240']?.selected -->
     {{ element.name }}
   </p>
   <mat-icon
