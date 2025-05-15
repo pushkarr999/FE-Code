@@ -89,6 +89,7 @@ export class WidgetRendererComponent implements AfterViewInit, OnDestroy {
   parameterFields: any;
   activePageNumber = 1;
   pageListenerSubscription!: Subscription;
+  periodicTimeout!: ReturnType<typeof setTimeout>;;
   // dynamicLayout: any[] = [
   //   [
   //     {
@@ -742,6 +743,11 @@ export class WidgetRendererComponent implements AfterViewInit, OnDestroy {
   }
 
   ngOnDestroy(): void {
+    console.log('CLEARING PERIODIC TIMEOUT ',this.periodicTimeout);
+    if(this.periodicTimeout){
+      
+      clearTimeout(this.periodicTimeout)
+    }
     if (this.ctaListener) this.ctaListener?.unsubscribe();
     if (this.widgetDataSubscription) this.widgetDataSubscription.unsubscribe();
     if (this.socketDataListener) this.socketDataListener.unsubscribe();
@@ -754,6 +760,7 @@ export class WidgetRendererComponent implements AfterViewInit, OnDestroy {
     if (this.previewWidgetListener) {
       this.previewWidgetListener?.unsubscribe();
     }
+ 
   }
 
   callReadWidget(matchingWidget: any) {
@@ -830,7 +837,7 @@ export class WidgetRendererComponent implements AfterViewInit, OnDestroy {
           !this.isPreview
         ) {
           console.log('$cALLPERIODIC ', this.isPreview);
-          setTimeout(() => {
+          this.periodicTimeout= setTimeout(() => {
             this.periodicReadWidget(readData, read.body.result.widgetData);
           }, read.body.result.widgetData.periodicInterval * 1000);
         }

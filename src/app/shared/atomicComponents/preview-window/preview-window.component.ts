@@ -136,7 +136,7 @@ export class PreviewWindowComponent {
     tabKeys?: any,
   ) {
     console.log('projection ', projection);
-    projection = { ...projection, builderType: 1, key: 1 };
+    projection = { ...projection, key: 1 };
     let newFieldFormat = newGETFormat(projection, '', [], query, '', '', '');
     const userCredentials = this.commonService.getUserCredentials();
     const readSource = isNotPresent(element?.readSource)
