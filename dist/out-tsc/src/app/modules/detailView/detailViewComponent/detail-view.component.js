@@ -1,0 +1,3704 @@
+import { __decorate } from "tslib";
+import { Component, ViewChild, } from '@angular/core';
+import { filter } from 'rxjs';
+import { AddWidgetModalComponent } from 'src/app/shared/atomicComponents/addWidgetModal/add-widget-modal.component';
+import { ToasterComponent } from 'src/app/shared/atomicComponents/toaster/toaster.component';
+import { REV_TYPE_ENUM, rowsBasedOnValRepresentation, SUCCESS, FAILURE, API_SUCCESS, LOADER_FALLBACK_TIMEOUT, } from 'src/app/utilities/constants/constants';
+import { addAffectee, findAndInsertWidgetViewMaps, findObjectByKey, findObjectWithValRepresentation, fixLayoutWithScreenSize, getKeysFromViewMap, getNewValuesForDifferingKeys, insertOptionsAndDataIntoWidget, isNotPresent, makeGridsterPolicy, mergeOldandNewValue, newGETFormat, removeFromViewMap, returnFieldPresentInViewMap, showAPIStatus, unflattenObject, fieldValidationAccordingToValueType, mapViewMaps, applyAffectedv2, getKeysFromObject, returnAPIStatus, compareUrlAndObject, changeValueAccordingToValueType, } from 'src/app/utilities/helpers';
+import { ChangePasswordModalComponent } from 'src/app/shared/atomicComponents/change-password-modal/change-password-modal.component';
+import { SaveFilterModalComponent } from 'src/app/shared/atomicComponents/saveFilterModal/save-filter-modal.component';
+let DetailViewComponent = class DetailViewComponent {
+    sendMsg() {
+        this.socketService.sendMessage(this.resourceId, this.resourceId, this.socketConnected);
+    }
+    ngOnInit() {
+        //clear viewmap hashmap
+        this.otherViewMapsMappedAgainstFieldId = {};
+        setTimeout(() => {
+            if (this.commonService.getDbConfig())
+                this.collectionType = this.commonService.getDbConfig().collectionType;
+            if (this.collection == 'workflows' && this.resourceId != 'addRecord') {
+                this.collectionType = true;
+            }
+        }, 500);
+        if (this.route.url.includes('magic=true') &&
+            this.commonService.getMagicModeAccess() == true) {
+            this.isMagicModeEnabled = true;
+        }
+        this.pageListener = this.commonService
+            .getPageListener()
+            .pipe(filter((element) => element == 0 || typeof element == 'object'))
+            .subscribe((data) => {
+            //re-render condition
+            if (data == 0) {
+                this.viewMap = this.commonService.getViewDetails().viewMap;
+                this.viewMapId = this.commonService.getViewDetails().viewMapId;
+                console.log('get page listener ', data, this.viewMapTypes);
+                // this.getViewMap(this.viewMapType);
+                const viewMapModeEnabled = this.commonService.getViewMapMode();
+                if (this.viewMapTypes.length > 0 && !viewMapModeEnabled) {
+                    this.getViewMap(this.viewMapTypes[0]._id, true, false);
+                    if (this.viewMapTypes[1] !== undefined) {
+                        this.getViewMap(this.viewMapTypes[1]._id, false, false);
+                    }
+                }
+                else if (viewMapModeEnabled) {
+                    console.log('$viewMapModeEnabled');
+                    const isGeneric = this.typeId == '00000000';
+                    this.getViewMap(this.typeId, isGeneric);
+                }
+            }
+            else {
+                //tab lazy loading get call
+                if (data.tabKey && data.viewMapId && data.tabContainerId) {
+                    let viewMap = {};
+                    let isGeneric = false;
+                    if (this.entireTypeViewMap &&
+                        this.entireTypeViewMap._id == data.viewMapId) {
+                        viewMap = structuredClone(this.entireTypeViewMap);
+                    }
+                    else if (this.entireCommonViewMap &&
+                        this.entireCommonViewMap._id == data.viewMapId) {
+                        viewMap = structuredClone(this.entireCommonViewMap);
+                        isGeneric = true;
+                    }
+                    let tabChilds = viewMap.view.body[data.tabContainerId].childs;
+                    if (tabChilds) {
+                        let tabViewMap = tabChilds[data.tabKey]?.childs;
+                        //canvas wont work directly, table also might not
+                        if (tabViewMap) {
+                            let keys = {};
+                            let fieldViewsIds = [];
+                            getKeysFromObject(tabViewMap, keys, fieldViewsIds, '', [], []);
+                            this.getTabData('', keys, fieldViewsIds, data, isGeneric);
+                        }
+                    }
+                }
+            }
+        });
+        this.gridInitSubscription = this.commonService
+            .getGridInitialized()
+            .pipe(filter((element) => {
+            return element != undefined && element.includes('container');
+        }))
+            .subscribe((element) => {
+            if (element == 'containerInit') {
+                this.numberOfGridsForLoaderInit += 1;
+            }
+            else if (element == 'containerDestroy') {
+                this.numberOfGridsForLoaderInit -= 1;
+            }
+            else if (element == 'container') {
+                this.gridInits += 1;
+                this.isBodyLoading = true;
+                if (this.bodyContainer &&
+                    this.gridInits == this.numberOfGridsForLoaderInit) {
+                    console.log('Stop the loader now', this.timeOutId);
+                    if (this.collectionType == true) {
+                        let genericGrids = Object.keys(this.entireCommonViewMap?.view?.body).length;
+                        let typeSpecificGrids = 0;
+                        if (this.entireTypeViewMap) {
+                            typeSpecificGrids = Object.keys(this.entireTypeViewMap?.view?.body).length;
+                        }
+                        if (genericGrids + typeSpecificGrids ==
+                            this.numberOfGridsForLoaderInit) {
+                            this.bodyContainer.nativeElement.style.opacity = '0';
+                            this.bodyContainer.nativeElement.style.display = 'block';
+                            setTimeout(() => {
+                                this.bodyContainer.nativeElement.style.transition =
+                                    'opacity 0.3s ease-in-out';
+                                this.bodyContainer.nativeElement.style.opacity = '1';
+                            }, 10); // Small delay to ensure transition works
+                            // this.bodyContainer.nativeElement.style.display = 'block';
+                            this.isBodyLoading = false;
+                            clearTimeout(this.timeOutId);
+                        }
+                    }
+                    else {
+                        this.bodyContainer.nativeElement.style.opacity = '0';
+                        this.bodyContainer.nativeElement.style.display = 'block';
+                        setTimeout(() => {
+                            this.bodyContainer.nativeElement.style.transition =
+                                'opacity 0.3s ease-in-out';
+                            this.bodyContainer.nativeElement.style.opacity = '1';
+                        }, 10); // Small delay to ensure transition works
+                        this.isBodyLoading = false;
+                        clearTimeout(this.timeOutId);
+                    }
+                }
+            }
+        });
+        this.subscription = this.commonService
+            .getCtaListener()
+            .subscribe((element) => {
+            if (element.cta) {
+                if (element.cta['click']?.type == 0) {
+                    this.ctaFunctionCaller(element);
+                }
+            }
+        });
+        this.hardcodeAffectedSubscription = this.commonService
+            .getHardCodeAffected()
+            .subscribe((element) => {
+            if (element.type != 'valuechange') {
+                console.log('affected triggered hardcode', element);
+                if (element.changed == 'reprtResSrc' && element.type == 'meterlog') {
+                    //THIS IS FOR FIELDDTYPE
+                    let fieldDType = findObjectByKey(this.gridsterPolicy['body'], 'dtType');
+                    //THIS IS FOR FILTERS
+                    let fieldFilters = findObjectByKey(this.gridsterPolicy['body'], 'filters');
+                    //THIS IS FOR PARAMS
+                    let fieldParams = findObjectByKey(this.gridsterPolicy['body'], 'paramVal');
+                    //THIS IS FOR FIELDS
+                    let fieldFields = findObjectByKey(this.gridsterPolicy['body'], 'fieldVal');
+                    //THIS IS FOR DATATYPE
+                    let fieldDataType = findObjectByKey(this.gridsterPolicy['body'], 'datatype');
+                    //do this if it is onchange
+                    if (element.action == 'change') {
+                        fieldDType['1240'].fValue = [];
+                        fieldDType.fValue = [];
+                        this.commonService.setHardCodeAffected({
+                            type: 'valuechange',
+                            value: [],
+                            key: 'dtType',
+                        });
+                        this.data['dtType'] = [];
+                        fieldFilters['1240'].fValue = '';
+                        fieldFilters.fValue = '';
+                        this.commonService.setHardCodeAffected({
+                            type: 'valuechange',
+                            value: '',
+                            key: 'filters',
+                        });
+                        this.data['filters'] = '';
+                        fieldParams['1240'].fValue = [];
+                        fieldParams.fValue = [];
+                        this.commonService.setHardCodeAffected({
+                            type: 'valuechange',
+                            value: [],
+                            key: 'paramVal',
+                        });
+                        this.data['paramVal'] = [];
+                        fieldFields['1240'].fValue = [];
+                        fieldFields.fValue = [];
+                        this.commonService.setHardCodeAffected({
+                            type: 'valuechange',
+                            value: [],
+                            key: 'fieldVal',
+                        });
+                        this.data['fieldVal'] = [];
+                        let getNewFormValue = this.commonService.getGlobalFormValue().newValue['reportfilters23'] || {};
+                        getNewFormValue['dtType'] = [];
+                        getNewFormValue['filters'] = '';
+                        this.commonService.setGlobalFormNewValue('reportfilters23', getNewFormValue);
+                        getNewFormValue =
+                            this.commonService.getGlobalFormValue().newValue['column'] ||
+                                {};
+                        getNewFormValue['paramVal'] = [];
+                        getNewFormValue['fieldVal'] = [];
+                        this.commonService.setGlobalFormNewValue('column', getNewFormValue);
+                    }
+                    console.log('THIS IS FIELD FILTERS', structuredClone(fieldFilters));
+                    if (element.value) {
+                        fieldDType.edit.isEditable = true;
+                        fieldFilters.edit.isEditable = true;
+                        fieldFields.edit.isEditable = true;
+                        let matchingType12 = this.commonService
+                            .getNavbarFieldsData()
+                            .find((obj) => obj['_id'] == element.value);
+                        if (matchingType12) {
+                            console.log('$HARDCODE AFFECTED matching type12', matchingType12);
+                            //---------------get dtType
+                            let dtTypeValue = ['00000000'];
+                            let formValue = this.commonService.getGlobalFormValue();
+                            let newFormValue = formValue['newValue'].reportfilters23.dtType;
+                            let oldFormValue = formValue['oldValue'].reportfilters23.dtType;
+                            if (newFormValue) {
+                                dtTypeValue = newFormValue;
+                                dtTypeValue.push('00000000');
+                            }
+                            else if (oldFormValue) {
+                                dtTypeValue = ['00000000'];
+                                for (let val of oldFormValue) {
+                                    if (val['_id']) {
+                                        dtTypeValue.push(val['_id']);
+                                    }
+                                }
+                            }
+                            //------------------------------------------------
+                            if (matchingType12.dbConfig?.collectionType) {
+                                //for resource type
+                                fieldDType.edit.isEditable = true;
+                                fieldFilters.edit.isEditable = true;
+                                fieldDType.relation.source =
+                                    matchingType12.key?.slice(0, -1) + 'types';
+                                //for filters
+                                let dbConfigTypeArray = [matchingType12.key];
+                                for (let dType of dtTypeValue) {
+                                    dbConfigTypeArray.push(dType + '_pd');
+                                }
+                                fieldFilters.relation.expr = `typeId in [${dtTypeValue.map((item) => {
+                                    return `'${item?._id || item?.key || item}'`;
+                                })}] and dbConfig.source in [${dbConfigTypeArray
+                                    .filter((item) => item !== '')
+                                    .map((item) => `'${item}'`)}] and key nin ['check','name','_id']`;
+                                //for fields
+                                fieldFields.relation.expr = `typeId in [${dtTypeValue.map((item) => {
+                                    return `'${item?._id || item?.key || item}'`;
+                                })}] and dbConfig.source eq '${matchingType12.key}' and key nin ['id','time'] and dbConfig.dbType eq 1`;
+                                console.log('$HARDCODE FIELDS FOUND MATCHING TYPE');
+                            }
+                            else {
+                                if (matchingType12.relation != undefined &&
+                                    matchingType12.relation.source) {
+                                    let matchingRelationSource = this.commonService
+                                        .getNavbarFieldsData()
+                                        .find((obj) => obj['key'] == matchingType12?.relation?.source);
+                                    console.log('$HARDCODE FIELDS FOUND MATCHING TYPE', matchingRelationSource);
+                                    if (matchingRelationSource &&
+                                        matchingRelationSource.dbConfig?.collectionType) {
+                                        //for resource type
+                                        fieldDType.edit.isEditable = true;
+                                        fieldFilters.edit.isEditable = true;
+                                        fieldDType.relation.source =
+                                            matchingRelationSource.key?.slice(0, -1) + 'types';
+                                        let dbConfigTypeArray = [matchingType12.key];
+                                        for (let dType of dtTypeValue) {
+                                            dbConfigTypeArray.push(dType + '_pd');
+                                        }
+                                        //for filters
+                                        fieldFilters.relation.expr = `typeId in [${dtTypeValue.map((item) => {
+                                            return `'${item?._id || item?.key || item}'`;
+                                        })}] and dbConfig.source in [${dbConfigTypeArray
+                                            .filter((item) => item !== '')
+                                            .map((item) => `'${item}'`)}] and key nin ['check','name','_id']`;
+                                        //for fields
+                                        fieldFields.relation.expr = `typeId in [${dtTypeValue.map((item) => {
+                                            return `'${item?._id || item?.key || item}'`;
+                                        })}] and dbConfig.source eq '${matchingType12.key}' and key nin ['id','time'] and dbConfig.dbType eq 1`;
+                                    }
+                                    else {
+                                        fieldDType.edit.isEditable = false;
+                                        fieldDType.relation.source = 'fields';
+                                        //for filters
+                                        fieldFilters.relation.expr = `typeId in ['00000000'] and dbConfig.source eq '${matchingType12.key}' and key nin ['check','name','_id']`;
+                                        fieldFields.relation.expr = `typeId in ['00000000'] and dbConfig.source eq '${matchingType12.key}' and key nin ['id','time'] and dbConfig.dbType eq 1`;
+                                    }
+                                }
+                                else {
+                                    fieldDType.edit.isEditable = false;
+                                    fieldDType.relation.source = 'fields';
+                                    //for filters
+                                    fieldFilters.relation.expr = `typeId in ['00000000'] and dbConfig.source eq '${matchingType12.key}' and key nin ['check','name','_id']`;
+                                }
+                            }
+                            //for paramVal
+                            if (matchingType12 && matchingType12.key == 'devices') {
+                                fieldParams.edit.isEditable = true;
+                                fieldDataType.edit.isEditable = true;
+                            }
+                            else {
+                                fieldParams.edit.isEditable = false;
+                                fieldDataType.edit.isEditable = false;
+                            }
+                        }
+                    }
+                    else {
+                        fieldDType.edit.isEditable = false;
+                        fieldFilters.edit.isEditable = false;
+                        fieldParams.edit.isEditable = false;
+                        fieldFields.edit.isEditable = false;
+                        fieldDataType.edit.isEditable = false;
+                        fieldDType.relation.source = 'fields';
+                    }
+                }
+                if (element.changed == 'dtType' && element.type == 'meterlog') {
+                    //THIS IS FOR FILTERS
+                    let fieldFilters = findObjectByKey(this.gridsterPolicy['body'], 'filters');
+                    //THIS IS FOR FIELDS
+                    let fieldFields = findObjectByKey(this.gridsterPolicy['body'], 'fieldVal');
+                    //do this if it is onchange
+                    if (element.action == 'change') {
+                        fieldFilters['1240'].fValue = '';
+                        fieldFilters.fValue = '';
+                        this.commonService.setHardCodeAffected({
+                            type: 'valuechange',
+                            value: '',
+                            key: 'filters',
+                        });
+                        this.data['filters'] = [];
+                        fieldFields['1240'].fValue = [];
+                        fieldFields.fValue = [];
+                        this.commonService.setHardCodeAffected({
+                            type: 'valuechange',
+                            value: [],
+                            key: 'fieldVal',
+                        });
+                        this.data['fieldVal'] = [];
+                        let getNewFormValue = this.commonService.getGlobalFormValue().newValue['reportfilters23'] || {};
+                        getNewFormValue['filters'] = '';
+                        this.commonService.setGlobalFormNewValue('reportfilters23', getNewFormValue);
+                        getNewFormValue =
+                            this.commonService.getGlobalFormValue().newValue['column'] ||
+                                {};
+                        getNewFormValue['fieldVal'] = '';
+                        this.commonService.setGlobalFormNewValue('column', getNewFormValue);
+                    }
+                    //---------------get reprtResSrc
+                    let reprtResSrc = '';
+                    let matchingId = '';
+                    let formValue = this.commonService.getGlobalFormValue();
+                    let newFormValue = formValue['newValue'].reportfilters23.reprtResSrc;
+                    let oldFormValue = formValue['oldValue'].reportfilters23.reprtResSrc;
+                    if (newFormValue) {
+                        matchingId = newFormValue;
+                    }
+                    else {
+                        matchingId = oldFormValue;
+                    }
+                    let matchingType12 = this.commonService
+                        .getNavbarFieldsData()
+                        .find((obj) => obj['_id'] == matchingId);
+                    if (matchingType12) {
+                        reprtResSrc = matchingType12.key;
+                    }
+                    //------------------------------------------------
+                    if (element.value && Array.isArray(element.value)) {
+                        let typeId = structuredClone(element.value);
+                        typeId.push('00000000');
+                        let dbConfigTypeArray = [reprtResSrc];
+                        for (let dType of typeId) {
+                            dbConfigTypeArray.push(dType + '_pd');
+                        }
+                        fieldFilters.relation.expr = `typeId in [${typeId.map((item) => {
+                            return `'${item?._id || item?.key || item}'`;
+                        })}] and dbConfig.source in [${dbConfigTypeArray
+                            .filter((item) => item !== '')
+                            .map((item) => `'${item}'`)}] and key nin ['check','name','_id']`;
+                        fieldFields.relation.expr = `typeId in [${typeId.map((item) => {
+                            return `'${item?._id || item?.key || item}'`;
+                        })}] and dbConfig.source eq '${reprtResSrc}' and key nin ['time','id'] and dbConfig.dbType eq 1`;
+                    }
+                    else {
+                        fieldFilters.relation.expr = `typeId in ['00000000'] and dbConfig.source eq '${reprtResSrc}' and key nin ['check','name','_id']`;
+                        fieldFields.relation.expr = `typeId in ['00000000'] and dbConfig.source eq '${reprtResSrc}' and key nin ['time','id'] and dbConfig.dbType eq 1`;
+                    }
+                }
+                if (element.changed == 'reprtResSrc' && element.type == 'matrix') {
+                    //THIS IS FOR FIELDDTYPE
+                    let fieldDType = findObjectByKey(this.gridsterPolicy['body'], 'dtType');
+                    //THIS IS FOR FILTERS
+                    let fieldFilters = findObjectByKey(this.gridsterPolicy['body'], 'filters');
+                    //THIS IS FOR PARAMS
+                    let fieldParams = findObjectByKey(this.gridsterPolicy['body'], 'paramVal');
+                    //THIS IS FOR FIELDS
+                    let fieldFields = findObjectByKey(this.gridsterPolicy['body'], 'fieldVal');
+                    //THIS IS FOR ROWVALUES
+                    let fieldRowValues = findObjectByKey(this.gridsterPolicy['body'], 'rowValues');
+                    //THIS IS FOR COLUMNVALUES
+                    let fieldColumnValues = findObjectByKey(this.gridsterPolicy['body'], 'columnValues');
+                    //do this if it is onchange
+                    if (element.action == 'change') {
+                        fieldDType['1240'].fValue = [];
+                        fieldDType.fValue = [];
+                        this.commonService.setHardCodeAffected({
+                            type: 'valuechange',
+                            value: [],
+                            key: 'dtType',
+                        });
+                        this.data['dtType'] = [];
+                        fieldFilters['1240'].fValue = '';
+                        fieldFilters.fValue = '';
+                        this.commonService.setHardCodeAffected({
+                            type: 'valuechange',
+                            value: '',
+                            key: 'filters',
+                        });
+                        this.data['filters'] = '';
+                        fieldParams['1240'].fValue = [];
+                        fieldParams.fValue = [];
+                        this.commonService.setHardCodeAffected({
+                            type: 'valuechange',
+                            value: [],
+                            key: 'paramVal',
+                        });
+                        this.data['paramVal'] = [];
+                        fieldFields['1240'].fValue = [];
+                        fieldFields.fValue = [];
+                        this.commonService.setHardCodeAffected({
+                            type: 'valuechange',
+                            value: [],
+                            key: 'fieldVal',
+                        });
+                        this.data['fieldVal'] = [];
+                        fieldRowValues['1240'].fValue = [];
+                        fieldRowValues.fValue = [];
+                        this.commonService.setHardCodeAffected({
+                            type: 'valuechange',
+                            value: [],
+                            key: 'rowValues',
+                        });
+                        this.data['rowValues'] = [];
+                        fieldColumnValues['1240'].fValue = [];
+                        fieldColumnValues.fValue = [];
+                        this.commonService.setHardCodeAffected({
+                            type: 'valuechange',
+                            value: [],
+                            key: 'columnValues',
+                        });
+                        this.data['columnValues'] = [];
+                        //this is for resetting form values
+                        let getNewFormValue = this.commonService.getGlobalFormValue().newValue['reportfilters123'] || {};
+                        getNewFormValue['dtType'] = [];
+                        this.commonService.setGlobalFormNewValue('reportfilters123', getNewFormValue);
+                        getNewFormValue =
+                            this.commonService.getGlobalFormValue().newValue['filtersform123'] || {};
+                        getNewFormValue['filters'] = '';
+                        this.commonService.setGlobalFormNewValue('filtersform123', getNewFormValue);
+                        getNewFormValue =
+                            this.commonService.getGlobalFormValue().newValue['columns123'] || {};
+                        getNewFormValue['columnValues'] = [];
+                        this.commonService.setGlobalFormNewValue('columns123', getNewFormValue);
+                        getNewFormValue =
+                            this.commonService.getGlobalFormValue().newValue['rows123'] ||
+                                {};
+                        getNewFormValue['rowValues'] = [];
+                        this.commonService.setGlobalFormNewValue('rows123', getNewFormValue);
+                        getNewFormValue =
+                            this.commonService.getGlobalFormValue().newValue['values123'] ||
+                                {};
+                        getNewFormValue['paramVal'] = [];
+                        getNewFormValue['fieldVal'] = [];
+                        this.commonService.setGlobalFormNewValue('values123', getNewFormValue);
+                    }
+                    if (element.value) {
+                        fieldDType.edit.isEditable = true;
+                        // fieldFilters.edit.isEditable = true;
+                        // fieldFields.edit.isEditable = true;
+                        let matchingType12 = this.commonService
+                            .getNavbarFieldsData()
+                            .find((obj) => obj['_id'] == element.value);
+                        if (matchingType12) {
+                            console.log('$HARDCODE AFFECTED matching type12', matchingType12);
+                            //---------------get dtType
+                            let dtTypeValue = ['00000000'];
+                            let formValue = this.commonService.getGlobalFormValue();
+                            let newFormValue = formValue['newValue'].reportfilters123.dtType;
+                            let oldFormValue = formValue['oldValue'].reportfilters123.dtType;
+                            if (newFormValue) {
+                                dtTypeValue = newFormValue;
+                                dtTypeValue.push('00000000');
+                            }
+                            else if (oldFormValue) {
+                                dtTypeValue = ['00000000'];
+                                for (let val of oldFormValue) {
+                                    if (val['_id']) {
+                                        dtTypeValue.push(val['_id']);
+                                    }
+                                }
+                            }
+                            //------------------------------------------------
+                            if (matchingType12.dbConfig?.collectionType) {
+                                //for resource type
+                                fieldDType.edit.isEditable = true;
+                                // fieldFilters.edit.isEditable = true;
+                                fieldDType.relation.source =
+                                    matchingType12.key?.slice(0, -1) + 'types';
+                                let dbConfigSourceArray = [matchingType12.key];
+                                for (let dType of dtTypeValue) {
+                                    dbConfigSourceArray.push(dType + '_pd');
+                                }
+                                //for filters
+                                fieldFilters.relation.expr = `typeId in [${dtTypeValue.map((item) => {
+                                    return `'${item?._id || item?.key || item}'`;
+                                })}] and dbConfig.source in [${dbConfigSourceArray
+                                    .filter((item) => item !== '')
+                                    .map((item) => `'${item}'`)}] and key nin ['check','name','_id']`;
+                                //for fields
+                                fieldFields.relation.expr = `typeId in [${dtTypeValue.map((item) => {
+                                    return `'${item?._id || item?.key || item}'`;
+                                })}] and dbConfig.source eq '${matchingType12.key}' and key nin ['id','time'] and dbConfig.dbType eq 1`;
+                                console.log('$HARDCODE FIELDS FOUND MATCHING TYPE');
+                            }
+                            else {
+                                if (matchingType12.relation != undefined &&
+                                    matchingType12.relation.source) {
+                                    let matchingRelationSource = this.commonService
+                                        .getNavbarFieldsData()
+                                        .find((obj) => obj['key'] == matchingType12?.relation?.source);
+                                    console.log('$HARDCODE FIELDS FOUND MATCHING TYPE', matchingRelationSource);
+                                    if (matchingRelationSource &&
+                                        matchingRelationSource.dbConfig?.collectionType) {
+                                        //for resource type
+                                        fieldDType.edit.isEditable = true;
+                                        // fieldFilters.edit.isEditable = true;
+                                        fieldDType.relation.source =
+                                            matchingRelationSource.key?.slice(0, -1) + 'types';
+                                        let dbConfigSourceArray = [matchingRelationSource.key];
+                                        for (let dType of dtTypeValue) {
+                                            dbConfigSourceArray.push(dType + '_pd');
+                                        }
+                                        //for filters
+                                        fieldFilters.relation.expr = `typeId in [${dtTypeValue.map((item) => {
+                                            return `'${item?._id || item?.key || item}'`;
+                                        })}] and dbConfig.source in [${dbConfigSourceArray
+                                            .filter((item) => item !== '')
+                                            .map((item) => `'${item}'`)}] and key nin ['check','name','_id']`;
+                                        //for fields
+                                        fieldFields.relation.expr = `typeId in [${dtTypeValue.map((item) => {
+                                            return `'${item?._id || item?.key || item}'`;
+                                        })}] and dbConfig.source eq '${matchingType12.key}' and key nin ['id','time'] and dbConfig.dbType eq 1`;
+                                    }
+                                    else {
+                                        fieldDType.edit.isEditable = false;
+                                        fieldDType.relation.source = 'fields';
+                                        //for filters
+                                        fieldFilters.relation.expr = `typeId in ['00000000'] and dbConfig.source eq '${matchingType12.key}' and key nin ['check','name','_id']`;
+                                        fieldFields.relation.expr = `typeId in ['00000000'] and dbConfig.source eq '${matchingType12.key}' and key nin ['id','time'] and dbConfig.dbType eq 1`;
+                                    }
+                                }
+                                else {
+                                    fieldDType.edit.isEditable = false;
+                                    fieldDType.relation.source = 'fields';
+                                    //for filters
+                                    fieldFilters.relation.expr = `typeId in ['00000000'] and dbConfig.source eq '${matchingType12.key}' and key nin ['check','name','_id']`;
+                                }
+                            }
+                            //for paramVal
+                            if (matchingType12 &&
+                                (matchingType12.key == 'devices' ||
+                                    matchingType12.key == 'consumptions')) {
+                                fieldParams.edit.isEditable = true;
+                            }
+                            else {
+                                fieldParams.edit.isEditable = false;
+                            }
+                            //for rowValue and columnValue
+                            if (matchingType12 && matchingType12.key == 'devices') {
+                                fieldRowValues.relation.expr = `typeId in [${dtTypeValue.map((item) => {
+                                    return `'${item?._id || item?.key || item}'`;
+                                })}] and key nin ['name','time','id'] and dbConfig.dbType eq 1`;
+                                fieldColumnValues.relation.expr = `typeId in [${dtTypeValue.map((item) => {
+                                    return `'${item?._id || item?.key || item}'`;
+                                })}] and key nin ['name','time','id'] and dbConfig.dbType eq 1`;
+                            }
+                            else {
+                                fieldColumnValues.relation.expr = `dbConfig.source eq '${matchingType12.key}'`;
+                                fieldRowValues.relation.expr = `dbConfig.source eq '${matchingType12.key}'`;
+                            }
+                        }
+                    }
+                    else {
+                        fieldDType.edit.isEditable = false;
+                        // fieldFilters.edit.isEditable = false;
+                        fieldParams.edit.isEditable = false;
+                        // fieldFields.edit.isEditable = false;
+                        fieldDType.relation.source = 'fields';
+                    }
+                }
+                if (element.changed == 'dtType' && element.type == 'matrix') {
+                    //THIS IS FOR FILTERS
+                    let fieldFilters = findObjectByKey(this.gridsterPolicy['body'], 'filters');
+                    //THIS IS FOR FIELDS
+                    let fieldFields = findObjectByKey(this.gridsterPolicy['body'], 'fieldVal');
+                    //THIS IS FOR ROWVALUES
+                    let fieldRowValues = findObjectByKey(this.gridsterPolicy['body'], 'rowValues');
+                    //THIS IS FOR COLUMNVALUES
+                    let fieldColumnValues = findObjectByKey(this.gridsterPolicy['body'], 'columnValues');
+                    //do this if it is onchange
+                    if (element.action == 'change') {
+                        fieldFilters['1240'].fValue = '';
+                        fieldFilters.fValue = '';
+                        this.commonService.setHardCodeAffected({
+                            type: 'valuechange',
+                            value: '',
+                            key: 'filters',
+                        });
+                        this.data['filters'] = '';
+                        fieldFields['1240'].fValue = [];
+                        fieldFields.fValue = [];
+                        this.commonService.setHardCodeAffected({
+                            type: 'valuechange',
+                            value: [],
+                            key: 'fieldVal',
+                        });
+                        this.data['fieldVal'] = [];
+                        fieldRowValues['1240'].fValue = [];
+                        fieldRowValues.fValue = [];
+                        this.commonService.setHardCodeAffected({
+                            type: 'valuechange',
+                            value: [],
+                            key: 'rowValues',
+                        });
+                        this.data['rowValues'] = [];
+                        fieldColumnValues['1240'].fValue = [];
+                        fieldColumnValues.fValue = [];
+                        this.commonService.setHardCodeAffected({
+                            type: 'valuechange',
+                            value: [],
+                            key: 'columnValues',
+                        });
+                        this.data['columnValues'] = [];
+                        let getNewFormValue = this.commonService.getGlobalFormValue().newValue['filtersform123'] || {};
+                        getNewFormValue['filters'] = '';
+                        this.commonService.setGlobalFormNewValue('filtersform123', getNewFormValue);
+                        getNewFormValue =
+                            this.commonService.getGlobalFormValue().newValue['columns123'] || {};
+                        getNewFormValue['columnValues'] = [];
+                        this.commonService.setGlobalFormNewValue('columns123', getNewFormValue);
+                        getNewFormValue =
+                            this.commonService.getGlobalFormValue().newValue['rows123'] ||
+                                {};
+                        getNewFormValue['rowValues'] = [];
+                        this.commonService.setGlobalFormNewValue('rows123', getNewFormValue);
+                        getNewFormValue =
+                            this.commonService.getGlobalFormValue().newValue['values123'] ||
+                                {};
+                        getNewFormValue['fieldVal'] = [];
+                        this.commonService.setGlobalFormNewValue('values123', getNewFormValue);
+                    }
+                    //---------------get reprtResSrc
+                    let reprtResSrc = '';
+                    let matchingId = '';
+                    let formValue = this.commonService.getGlobalFormValue();
+                    let newFormValue = formValue['newValue'].reportfilters123.reprtResSrc;
+                    let oldFormValue = formValue['oldValue'].reportfilters123.reprtResSrc;
+                    if (newFormValue) {
+                        matchingId = newFormValue;
+                    }
+                    else {
+                        matchingId = oldFormValue;
+                    }
+                    let matchingType12 = this.commonService
+                        .getNavbarFieldsData()
+                        .find((obj) => obj['_id'] == matchingId);
+                    if (matchingType12) {
+                        reprtResSrc = matchingType12.key;
+                    }
+                    //------------------------------------------------
+                    if (element.value && Array.isArray(element.value)) {
+                        let typeId = structuredClone(element.value);
+                        typeId.push('00000000');
+                        let dbConfigSourceArray = [reprtResSrc];
+                        for (let dType of typeId) {
+                            dbConfigSourceArray.push(dType + '_pd');
+                        }
+                        fieldFilters.relation.expr = `typeId in [${typeId.map((item) => {
+                            return `'${item?._id || item?.key || item}'`;
+                        })}] and dbConfig.source in [${dbConfigSourceArray
+                            .filter((item) => item !== '')
+                            .map((item) => `'${item}'`)}] and key nin ['check','name','_id']`;
+                        fieldFields.relation.expr = `typeId in [${typeId.map((item) => {
+                            return `'${item?._id || item?.key || item}'`;
+                        })}] and dbConfig.source eq '${reprtResSrc}' and key nin ['time','id'] and dbConfig.dbType eq 1`;
+                        if (reprtResSrc && reprtResSrc == 'devices') {
+                            fieldColumnValues.relation.expr = `typeId in [${typeId.map((item) => {
+                                return `'${item?._id || item?.key || item}'`;
+                            })}] and key nin ['name'] and dbConfig.dbType eq 1 and fType nin [12]`;
+                            fieldRowValues.relation.expr = `typeId in [${typeId.map((item) => {
+                                return `'${item?._id || item?.key || item}'`;
+                            })}] and key nin ['name'] and dbConfig.dbType eq 1 and fType nin [12]`;
+                        }
+                        else {
+                            fieldColumnValues.relation.expr = `dbConfig.source eq '${reprtResSrc}'`;
+                            fieldRowValues.relation.expr = `dbConfig.source eq '${reprtResSrc}'`;
+                        }
+                    }
+                    else {
+                        fieldFilters.relation.expr = `typeId in ['00000000'] and dbConfig.source eq '${reprtResSrc}' and key nin ['check','name','_id']`;
+                        fieldFields.relation.expr = `typeId in ['00000000'] and dbConfig.source eq '${reprtResSrc}' and key nin ['time','id'] and dbConfig.dbType eq 1`;
+                        if (reprtResSrc && reprtResSrc == 'devices') {
+                            fieldRowValues.relation.expr = `typeId in ['00000000'] and key nin ['name'] and dbConfig.dbType eq 1 and fType nin [12]`;
+                            fieldColumnValues.relation.expr = `typeId in ['00000000'] and key nin ['time','id','name'] and dbConfig.dbType eq 1 and fType nin [12]`;
+                        }
+                        else {
+                            fieldColumnValues.relation.expr = `dbConfig.source eq '${reprtResSrc}'`;
+                            fieldRowValues.relation.expr = `dbConfig.source eq '${reprtResSrc}'`;
+                        }
+                    }
+                }
+                // console.log('BEFORE', structuredClone(this.gridsterPolicy['body']));
+                // setTimeout(() => {
+                //   this.restoreLayoutOfTypePolicy();
+                //   console.log('BEFORE', structuredClone(this.gridsterPolicy['body']));
+                // }, 1000);
+            }
+            // field['1240'].isVisible = false;
+        });
+        this.viewMapRecordSubscription = this.commonService
+            .getViewmapModeSubscription()
+            .subscribe((data) => {
+            if (!data && this.viewMapMode) {
+                console.log('$viewmapRecordSubscription url ', this.route.url);
+                let url = this.route.url;
+                url = url.replace('detail', 'list');
+                this.route.navigateByUrl(url);
+            }
+            this.viewMapMode = data;
+        });
+        this.commonViewMapSubscription = this.commonService
+            .getCommonViewMapSubscription()
+            .subscribe((data) => {
+            if (data.hasOwnProperty('isCommon')) {
+                if (this.viewMapTypes == undefined) {
+                    this.viewMapTypes.push([]);
+                    this.viewMapTypes.push([]);
+                }
+                this.viewMapTypes[0] = { _id: '00000000' };
+                this.isGenericSelected = data.isCommon;
+            }
+            if (data.hasOwnProperty('id') && data.id != undefined) {
+                if (this.viewMapTypes == undefined) {
+                    this.viewMapTypes.push([]);
+                    this.viewMapTypes.push([]);
+                }
+                this.viewMapTypes[1] = { _id: data.id };
+                //giving error in case of magic mode change viewMap
+                if (this.collectionId)
+                    this.getViewMap(data.id, false, true);
+            }
+        });
+        // this.resourceId = this.route.url.split('/').at(-1) as string;
+        this.activatedRouteSubscription = this.activatedRoute.queryParams.subscribe((params) => {
+            // console.log("Init of detail view")
+            console.log('Activated trigger in params ', params);
+            this.commonService.resetGlobalFormValue();
+            clearTimeout(this.timeOutId);
+            if (params['resourceType'] != undefined) {
+                this.resourceType = params['resourceType'];
+            }
+            if (params['resourceId'] != undefined) {
+                if (this.resourceId) {
+                    this.socketService.leaveRoom(this.collection + this.resourceId, this.socketConnected);
+                }
+                this.resourceId = params['resourceId'];
+                this.commonService.setResourceID(this.resourceId);
+            }
+            else if (params['magic'] != 'true') {
+                const url = this.route.url.replace('detail', 'list');
+                console.log('Reeplacing url here!!!!', url);
+                this.route.navigateByUrl(url);
+            }
+            if (params['collection'] != undefined) {
+                this.collection = params['collection'];
+                //!HARDCODE FOR WORKFLOW DETAIL VIEW
+                if (this.collection == 'workflows') {
+                    this.isWorkflow = true;
+                }
+            }
+            if (params['collectionId'] != undefined) {
+                this.collectionId = params['collectionId'];
+            }
+            if (params['typeId'] != undefined) {
+                this.typeId = params['typeId'];
+            }
+            if (params['tabId'] != undefined) {
+                this.commonService.setPreviousUrl(params['tabId']);
+            }
+            if (this.route.url.includes('magic=true') &&
+                this.commonService.getMagicModeAccess() == true) {
+                this.isMagicModeEnabled = true;
+            }
+            else {
+                this.isMagicModeEnabled = false;
+            }
+            if (!this.isMagicModeEnabled) {
+                this.socketConnected = this.socketService.connect(this.commonService, this.collection, this.resourceId);
+            }
+            // console.log("Params key in detail view while setting navigation key",params['key'])
+            if (params['key'] !== undefined) {
+                this.navigationKey = params['key'];
+                this.commonService.setNavigationKey(params['key']);
+            }
+            if (this.resourceId != undefined &&
+                this.resourceId != 'addResource' &&
+                this.resourceId != 'addRecord') {
+                //only call if viewMap was blank
+                this.getViewMap();
+            }
+            const viewMapModeEnabled = this.commonService.getViewMapMode();
+            if (!this.isMagicModeEnabled || this.resourceId != undefined) {
+                if (this.resourceId == 'addRecord') {
+                    this.getViewMap('00000000', true, false);
+                }
+                else if (this.resourceId == 'addResource') {
+                    const selectedElementData = this.commonService.getselectElementForAddResource();
+                    if (selectedElementData != null) {
+                        this.getViewMap('00000000', true, false, true);
+                        this.getViewMap(this.resourceType, false, false, true);
+                    }
+                    else {
+                        const qParams = this.activatedRoute.snapshot.queryParams;
+                        let developerMode = this.commonService.getDeveloperMode();
+                        let developerAccess = this.commonService.getDeveloperAccess();
+                        if (developerMode == true && developerAccess == false) {
+                            developerMode = false;
+                            this.commonService.setDeveloperModeSubscription(developerMode);
+                        }
+                        // console.log("routing to list view",this.navigationKey,qParams, developerMode,this.route)
+                        setTimeout(() => {
+                            this.route.navigate(['list'], {
+                                queryParams: {
+                                    key: this.navigationKey,
+                                    collection: qParams['collection'],
+                                    developer: developerMode,
+                                    collectionId: qParams['collectionId'],
+                                    tabId: qParams['tabId'],
+                                    magic: this.isMagicModeEnabled
+                                        ? this.isMagicModeEnabled
+                                        : null,
+                                },
+                            });
+                            console.log('routing to list view', structuredClone(this.isMagicModeEnabled));
+                        }, 100);
+                    }
+                }
+            }
+            else if (viewMapModeEnabled) {
+                console.log('$viewMapModeEnabled');
+                const isGeneric = this.typeId == '00000000';
+                this.getViewMap(this.typeId, false);
+            }
+            const navbarPolicy = this.commonService.getNavbarPolicy();
+            if (!!navbarPolicy && !!navbarPolicy['body']) {
+                const navbarPolicyBody = navbarPolicy['body'];
+                Object.keys(navbarPolicyBody).forEach((navPolicyBody) => {
+                    if (navbarPolicyBody[navPolicyBody].key == this.navigationKey) {
+                        this.collectionType = navbarPolicyBody[navPolicyBody].dbConfig
+                            ?.collectionType;
+                        if (this.collection == 'workflows' &&
+                            this.resourceId != 'addRecord') {
+                            this.collectionType = true;
+                        }
+                    }
+                });
+            }
+        });
+        this.getTriggerGetViewMapSubscription = this.commonService
+            .getTriggerGetViewMap()
+            .subscribe((data) => {
+            if (data.length > 0) {
+                this.viewMapTypes = data;
+                let currentDataArray = [];
+                //this extra logic is to avoid unnecessary API calls
+                data.forEach((dataPoint) => {
+                    currentDataArray.push(dataPoint._id);
+                });
+                if (JSON.stringify(currentDataArray) !=
+                    JSON.stringify(this.viewMapDataArray)) {
+                    console.log('trigger getViewMap', data);
+                    this.viewMapDataArray = currentDataArray;
+                    let developerMode = this.commonService.getDeveloperMode();
+                    let developerAccess = this.commonService.getDeveloperAccess();
+                    if (developerMode == true && developerAccess == false) {
+                        developerMode = false;
+                        this.commonService.setDeveloperModeSubscription(developerMode);
+                    }
+                    const viewMapModeEnabled = this.commonService.getViewMapMode();
+                    if (this.resourceId == undefined && !viewMapModeEnabled) {
+                        if (!this.collection.includes('workflows'))
+                            this.getViewMap(data[0]._id, true);
+                        if (data[1] !== undefined) {
+                            this.getViewMap(data[1]._id, false);
+                        }
+                        if (data.length == 1 && this.collection != 'workflows') {
+                            // !DOING THIS FOR TIME BEING
+                            this.noViewMapFound = true;
+                        }
+                    }
+                    else {
+                        this.getViewMap(this.typeId, false);
+                    }
+                }
+                else {
+                }
+            }
+        });
+        //when we update field, fieldview update it in policy
+        this.updateDataInPolicySubscription = this.commonService
+            .getUpdateDataInPolicyListener()
+            .subscribe((element) => {
+            console.log('This is the updated data', element);
+            if (element.type == 'field' ||
+                element.type == 'form_global_fields' ||
+                element.type == 'form_fields') {
+                let foundInGeneric = true;
+                const unflattenData = unflattenObject(element.data);
+                for (let field of this.genericFields) {
+                    if (field._id == element.data._id) {
+                        foundInGeneric = true;
+                        let dataKeys = Object.keys(unflattenData);
+                        for (let dataKey of dataKeys) {
+                            if (typeof unflattenData[dataKey] === 'object' &&
+                                !Array.isArray(unflattenData[dataKey])) {
+                                for (let objDataKey of Object.keys(unflattenData[dataKey])) {
+                                    field[dataKey][objDataKey] =
+                                        unflattenData[dataKey][objDataKey];
+                                }
+                            }
+                            else {
+                                field[dataKey] = unflattenData[dataKey];
+                            }
+                        }
+                    }
+                }
+                if (this.fields) {
+                    for (let field of this.fields) {
+                        if (field._id == element.data._id) {
+                            foundInGeneric = false;
+                            let dataKeys = Object.keys(unflattenData);
+                            for (let dataKey of dataKeys) {
+                                if (typeof unflattenData[dataKey] === 'object' &&
+                                    !Array.isArray(unflattenData[dataKey])) {
+                                    for (let objDataKey of Object.keys(unflattenData[dataKey])) {
+                                        field[dataKey][objDataKey] =
+                                            unflattenData[dataKey][objDataKey];
+                                    }
+                                }
+                                else {
+                                    field[dataKey] = unflattenData[dataKey];
+                                }
+                            }
+                        }
+                    }
+                }
+                if (foundInGeneric) {
+                    makeGridsterPolicy(this.genericGridsterPolicy['body'], this.genericFields, this.genericFieldViews, this.genericdata, 0, 0, 0, this.commonService);
+                    const containerArray = findObjectWithValRepresentation(this.genericGridsterPolicy['body'], '1240', 26, []);
+                    const isMagicEnabled = this.commonService.getMagicMode();
+                    containerArray.forEach((containerObject) => {
+                        const output = fixLayoutWithScreenSize(containerObject['1240'].childs, rowsBasedOnValRepresentation, '1240', isMagicEnabled, this.commonService);
+                        const maxHeight = Math.max(output.maxHeight[0], output.maxHeight[1]);
+                        containerObject['1240'].layout.rows =
+                            Math.ceil(maxHeight * 1.5) + 3;
+                        this.genericContainerHeight = maxHeight * 1.5 * 16 + 48;
+                    });
+                    //extra conditions to avoid tab overlap
+                    let policyKeys = Object.keys(this.genericGridsterPolicy['body']);
+                    let currentY = 0;
+                    for (let key of policyKeys) {
+                        if (this.genericGridsterPolicy['body'][key].fType == 104) {
+                            let layout = this.genericGridsterPolicy['body'][key]?.[1240]?.layout?.rows;
+                            currentY += layout;
+                        }
+                    }
+                    for (let key of policyKeys) {
+                        if (this.genericGridsterPolicy['body'][key].fType == 101) {
+                            let tab = this.genericGridsterPolicy['body'][key];
+                            tab['1240'].layout.y = currentY;
+                        }
+                    }
+                }
+                else {
+                    makeGridsterPolicy(this.gridsterPolicy['body'], this.fields, this.fieldViews, this.data, 0, 0, 0, this.commonService);
+                    const containerArray = findObjectWithValRepresentation(this.gridsterPolicy['body'], '1240', 26, []);
+                    const isMagicEnabled = this.commonService.getMagicMode();
+                    containerArray.forEach((containerObject) => {
+                        const output = fixLayoutWithScreenSize(containerObject['1240'].childs, rowsBasedOnValRepresentation, '1240', isMagicEnabled, this.commonService);
+                        const maxHeight = Math.max(output.maxHeight[0], output.maxHeight[1]);
+                        containerObject['1240'].layout.rows =
+                            Math.ceil(maxHeight * 1.5) + 5;
+                    });
+                }
+            }
+            if (element.type == 'fieldView' ||
+                element.type == 'form_global_fieldviews' ||
+                element.type == 'form_fieldviews') {
+                let foundInGeneric = true;
+                for (let fieldView of this.genericFieldViews) {
+                    if (fieldView._id == element.data._id) {
+                        foundInGeneric = true;
+                        if (fieldView.view)
+                            fieldView.view = element.data.view;
+                    }
+                }
+                if (this.fieldViews) {
+                    for (let fieldView of this.fieldViews) {
+                        if (fieldView._id == element.data._id) {
+                            foundInGeneric = false;
+                            if (fieldView.view)
+                                fieldView.view = element.data.view;
+                        }
+                    }
+                }
+                if (foundInGeneric) {
+                    makeGridsterPolicy(this.genericGridsterPolicy['body'], this.genericFields, this.genericFieldViews, this.genericdata, 0, 0, 0, this.commonService);
+                    const containerArray = findObjectWithValRepresentation(this.genericGridsterPolicy['body'], '1240', 26, []);
+                    const isMagicEnabled = this.commonService.getMagicMode();
+                    containerArray.forEach((containerObject) => {
+                        const output = fixLayoutWithScreenSize(containerObject['1240'].childs, rowsBasedOnValRepresentation, '1240', isMagicEnabled, this.commonService);
+                        const maxHeight = Math.max(output.maxHeight[0], output.maxHeight[1]);
+                        containerObject['1240'].layout.rows =
+                            Math.ceil(maxHeight * 1.5) + 3;
+                        this.genericContainerHeight = maxHeight * 1.5 * 16 + 48;
+                    });
+                    //extra conditions to avoid tab overlap
+                    let policyKeys = Object.keys(this.genericGridsterPolicy['body']);
+                    let currentY = 0;
+                    for (let key of policyKeys) {
+                        if (this.genericGridsterPolicy['body'][key].fType == 104) {
+                            let layout = this.genericGridsterPolicy['body'][key]?.[1240]?.layout?.rows;
+                            currentY += layout;
+                        }
+                    }
+                    for (let key of policyKeys) {
+                        if (this.genericGridsterPolicy['body'][key].fType == 101) {
+                            let tab = this.genericGridsterPolicy['body'][key];
+                            tab['1240'].layout.y = currentY;
+                        }
+                    }
+                }
+                else {
+                    makeGridsterPolicy(this.gridsterPolicy['body'], this.fields, this.fieldViews, this.data, 0, 0, 0, this.commonService);
+                    const containerArray = findObjectWithValRepresentation(this.gridsterPolicy['body'], '1240', 26, []);
+                    const isMagicEnabled = this.commonService.getMagicMode();
+                    containerArray.forEach((containerObject) => {
+                        const output = fixLayoutWithScreenSize(containerObject['1240'].childs, rowsBasedOnValRepresentation, '1240', isMagicEnabled, this.commonService);
+                        const maxHeight = Math.max(output.maxHeight[0], output.maxHeight[1]);
+                        containerObject['1240'].layout.rows =
+                            Math.ceil(maxHeight * 1.5) + 5;
+                    });
+                }
+            }
+            if (element.type == 'reorder') {
+                let foundInGeneric = undefined;
+                for (let fieldView of this.genericFieldViews) {
+                    for (let fieldViewUpdated of element.data.update) {
+                        if (fieldView._id == fieldViewUpdated.data._id) {
+                            foundInGeneric = true;
+                            if (fieldView.view) {
+                                fieldView.view = fieldViewUpdated.data.view;
+                            }
+                        }
+                    }
+                }
+                if (this.fieldViews) {
+                    for (let fieldView of this.fieldViews) {
+                        for (let fieldViewUpdated of element.data.update) {
+                            if (fieldView._id == fieldViewUpdated.data._id) {
+                                foundInGeneric = false;
+                                if (fieldView.view) {
+                                    fieldView.view = fieldViewUpdated.data.view;
+                                }
+                            }
+                        }
+                    }
+                }
+                if (foundInGeneric == true) {
+                    makeGridsterPolicy(this.genericGridsterPolicy['body'], this.genericFields, this.genericFieldViews, this.genericdata, 0, 0, 0, this.commonService);
+                    const containerArray = findObjectWithValRepresentation(this.genericGridsterPolicy['body'], '1240', 26, []);
+                    const isMagicEnabled = this.commonService.getMagicMode();
+                    containerArray.forEach((containerObject) => {
+                        const output = fixLayoutWithScreenSize(containerObject['1240'].childs, rowsBasedOnValRepresentation, '1240', isMagicEnabled, this.commonService);
+                        const maxHeight = Math.max(output.maxHeight[0], output.maxHeight[1]);
+                        containerObject['1240'].layout.rows =
+                            Math.ceil(maxHeight * 1.5) + 3;
+                        this.genericContainerHeight = maxHeight * 1.5 * 16 + 48;
+                    });
+                    //extra conditions to avoid tab overlap
+                    let policyKeys = Object.keys(this.genericGridsterPolicy['body']);
+                    let currentY = 0;
+                    for (let key of policyKeys) {
+                        if (this.genericGridsterPolicy['body'][key].fType == 104) {
+                            let layout = this.genericGridsterPolicy['body'][key]?.[1240]?.layout?.rows;
+                            currentY += layout;
+                        }
+                    }
+                    for (let key of policyKeys) {
+                        if (this.genericGridsterPolicy['body'][key].fType == 101) {
+                            let tab = this.genericGridsterPolicy['body'][key];
+                            tab['1240'].layout.y = currentY;
+                        }
+                    }
+                }
+                else if (foundInGeneric == false) {
+                    makeGridsterPolicy(this.gridsterPolicy['body'], this.fields, this.fieldViews, this.data, 0, 0, 0, this.commonService);
+                    const containerArray = findObjectWithValRepresentation(this.gridsterPolicy['body'], '1240', 26, []);
+                    const isMagicEnabled = this.commonService.getMagicMode();
+                    containerArray.forEach((containerObject) => {
+                        const output = fixLayoutWithScreenSize(containerObject['1240'].childs, rowsBasedOnValRepresentation, '1240', isMagicEnabled, this.commonService);
+                        const maxHeight = Math.max(output.maxHeight[0], output.maxHeight[1]);
+                        containerObject['1240'].layout.rows =
+                            Math.ceil(maxHeight * 1.5) + 5;
+                    });
+                }
+                else {
+                    makeGridsterPolicy(this.genericGridsterPolicy['body'], this.genericFields, this.genericFieldViews, this.genericdata, 0, 0, 0, this.commonService);
+                    const isMagicEnabled = this.commonService.getMagicMode();
+                    const containerArrayGeneric = findObjectWithValRepresentation(this.genericGridsterPolicy['body'], '1240', 26, []);
+                    containerArrayGeneric.forEach((containerObject) => {
+                        const output = fixLayoutWithScreenSize(containerObject['1240'].childs, rowsBasedOnValRepresentation, '1240', isMagicEnabled, this.commonService);
+                        const maxHeight = Math.max(output.maxHeight[0], output.maxHeight[1]);
+                        containerObject['1240'].layout.rows =
+                            Math.ceil(maxHeight * 1.5) + 3;
+                        this.genericContainerHeight = maxHeight * 1.5 * 16 + 48;
+                    });
+                    makeGridsterPolicy(this.gridsterPolicy['body'], this.fields, this.fieldViews, this.data, 0, 0, 0, this.commonService);
+                    const containerArray = findObjectWithValRepresentation(this.gridsterPolicy['body'], '1240', 26, []);
+                    containerArray.forEach((containerObject) => {
+                        const output = fixLayoutWithScreenSize(containerObject['1240'].childs, rowsBasedOnValRepresentation, '1240', isMagicEnabled, this.commonService);
+                        const maxHeight = Math.max(output.maxHeight[0], output.maxHeight[1]);
+                        containerObject['1240'].layout.rows =
+                            Math.ceil(maxHeight * 1.5) + 5;
+                    });
+                }
+            }
+            if (element.type == 'create') {
+                let viewMap = element.data.viewMap;
+                if (viewMap._id == this.entireCommonViewMap._id) {
+                    this.genericGridsterPolicy['body'] = structuredClone(viewMap.view.body);
+                    //push field and fieldViews
+                    if (this.genericFields) {
+                        let createdFields = element.data.field;
+                        for (let fields of createdFields) {
+                            this.genericFields.push(fields.data);
+                        }
+                    }
+                    if (this.genericFieldViews) {
+                        let createdFieldViews = element.data.fieldViews;
+                        for (let fieldViews of createdFieldViews) {
+                            this.genericFieldViews.push(fieldViews.data);
+                        }
+                    }
+                }
+                else {
+                    this.gridsterPolicy['body'] = structuredClone(viewMap.view.body);
+                    //push field and fieldViews
+                    if (this.fields) {
+                        let createdFields = element.data.field;
+                        for (let fields of createdFields) {
+                            this.fields.push(fields.data);
+                        }
+                    }
+                    if (this.fieldViews) {
+                        let createdFieldViews = element.data.fieldViews;
+                        for (let fieldViews of createdFieldViews) {
+                            this.fieldViews.push(fieldViews.data);
+                        }
+                    }
+                }
+                let foundInGeneric = undefined;
+                for (let fieldView of this.genericFieldViews) {
+                    for (let fieldViewUpdated of element.data.update) {
+                        if (fieldView._id == fieldViewUpdated.data._id) {
+                            foundInGeneric = true;
+                            if (fieldView.view) {
+                                fieldView.view = fieldViewUpdated.data.view;
+                            }
+                        }
+                    }
+                }
+                if (this.fieldViews) {
+                    for (let fieldView of this.fieldViews) {
+                        for (let fieldViewUpdated of element.data.update) {
+                            if (fieldView._id == fieldViewUpdated.data._id) {
+                                foundInGeneric = false;
+                                if (fieldView.view) {
+                                    fieldView.view = fieldViewUpdated.data.view;
+                                }
+                            }
+                        }
+                    }
+                }
+                console.log('found in generic', foundInGeneric);
+                if (foundInGeneric == true) {
+                    makeGridsterPolicy(this.genericGridsterPolicy['body'], this.genericFields, this.genericFieldViews, this.genericdata, 0, 0, 0, this.commonService);
+                    const containerArray = findObjectWithValRepresentation(this.genericGridsterPolicy['body'], '1240', 26, []);
+                    const isMagicEnabled = this.commonService.getMagicMode();
+                    containerArray.forEach((containerObject) => {
+                        const output = fixLayoutWithScreenSize(containerObject['1240'].childs, rowsBasedOnValRepresentation, '1240', isMagicEnabled, this.commonService);
+                        const maxHeight = Math.max(output.maxHeight[0], output.maxHeight[1]);
+                        containerObject['1240'].layout.rows =
+                            Math.ceil(maxHeight * 1.5) + 3;
+                        this.genericContainerHeight = maxHeight * 1.5 * 16 + 48;
+                    });
+                    //extra conditions to avoid tab overlap
+                    let policyKeys = Object.keys(this.genericGridsterPolicy['body']);
+                    let currentY = 0;
+                    for (let key of policyKeys) {
+                        if (this.genericGridsterPolicy['body'][key].fType == 104) {
+                            let layout = this.genericGridsterPolicy['body'][key]?.[1240]?.layout?.rows;
+                            currentY += layout;
+                        }
+                    }
+                    for (let key of policyKeys) {
+                        if (this.genericGridsterPolicy['body'][key].fType == 101) {
+                            let tab = this.genericGridsterPolicy['body'][key];
+                            tab['1240'].layout.y = currentY;
+                        }
+                    }
+                }
+                else if (foundInGeneric == false) {
+                    makeGridsterPolicy(this.gridsterPolicy['body'], this.fields, this.fieldViews, this.data, 0, 0, 0, this.commonService);
+                    const containerArray = findObjectWithValRepresentation(this.gridsterPolicy['body'], '1240', 26, []);
+                    const isMagicEnabled = this.commonService.getMagicMode();
+                    containerArray.forEach((containerObject) => {
+                        const output = fixLayoutWithScreenSize(containerObject['1240'].childs, rowsBasedOnValRepresentation, '1240', isMagicEnabled, this.commonService);
+                        const maxHeight = Math.max(output.maxHeight[0], output.maxHeight[1]);
+                        containerObject['1240'].layout.rows =
+                            Math.ceil(maxHeight * 1.5) + 3;
+                    });
+                }
+                else {
+                    makeGridsterPolicy(this.genericGridsterPolicy['body'], this.genericFields, this.genericFieldViews, this.genericdata, 0, 0, 0, this.commonService);
+                    const isMagicEnabled = this.commonService.getMagicMode();
+                    const containerArrayGeneric = findObjectWithValRepresentation(this.genericGridsterPolicy['body'], '1240', 26, []);
+                    containerArrayGeneric.forEach((containerObject) => {
+                        const output = fixLayoutWithScreenSize(containerObject['1240'].childs, rowsBasedOnValRepresentation, '1240', isMagicEnabled, this.commonService);
+                        const maxHeight = Math.max(output.maxHeight[0], output.maxHeight[1]);
+                        containerObject['1240'].layout.rows =
+                            Math.ceil(maxHeight * 1.5) + 3;
+                        this.genericContainerHeight = maxHeight * 1.5 * 16 + 48;
+                    });
+                    //extra conditions to avoid tab overlap
+                    let policyKeys = Object.keys(this.genericGridsterPolicy['body']);
+                    let currentY = 0;
+                    for (let key of policyKeys) {
+                        if (this.genericGridsterPolicy['body'][key].fType == 104) {
+                            let layout = this.genericGridsterPolicy['body'][key]?.[1240]?.layout?.rows;
+                            currentY += layout;
+                        }
+                    }
+                    for (let key of policyKeys) {
+                        if (this.genericGridsterPolicy['body'][key].fType == 101) {
+                            let tab = this.genericGridsterPolicy['body'][key];
+                            tab['1240'].layout.y = currentY;
+                        }
+                    }
+                    makeGridsterPolicy(this.gridsterPolicy['body'], this.fields, this.fieldViews, this.data, 0, 0, 0, this.commonService);
+                    const containerArray = findObjectWithValRepresentation(this.gridsterPolicy['body'], '1240', 26, []);
+                    containerArray.forEach((containerObject) => {
+                        const output = fixLayoutWithScreenSize(containerObject['1240'].childs, rowsBasedOnValRepresentation, '1240', isMagicEnabled, this.commonService);
+                        const maxHeight = Math.max(output.maxHeight[0], output.maxHeight[1]);
+                        containerObject['1240'].layout.rows =
+                            Math.ceil(maxHeight * 1.5) + 5;
+                    });
+                }
+            }
+            if (element.type == 'delete') {
+                let viewMap = element.data.viewMap;
+                if (viewMap._id == this.entireCommonViewMap._id) {
+                    this.genericGridsterPolicy['body'] = structuredClone(viewMap.view.body);
+                }
+                else {
+                    this.gridsterPolicy['body'] = structuredClone(viewMap.view.body);
+                }
+                let foundInGeneric = undefined;
+                for (let fieldView of this.genericFieldViews) {
+                    for (let fieldViewUpdated of element.data.fieldViews) {
+                        if (fieldView._id == fieldViewUpdated.data._id) {
+                            foundInGeneric = true;
+                            if (fieldView.view) {
+                                fieldView.view = fieldViewUpdated.data.view;
+                            }
+                        }
+                    }
+                }
+                if (this.fieldViews) {
+                    for (let fieldView of this.fieldViews) {
+                        for (let fieldViewUpdated of element.data.fieldViews) {
+                            if (fieldView._id == fieldViewUpdated.data._id) {
+                                foundInGeneric = false;
+                                if (fieldView.view) {
+                                    fieldView.view = fieldViewUpdated.data.view;
+                                }
+                            }
+                        }
+                    }
+                }
+                console.log('found in generic', foundInGeneric);
+                if (foundInGeneric == true) {
+                    makeGridsterPolicy(this.genericGridsterPolicy['body'], this.genericFields, this.genericFieldViews, this.genericdata, 0, 0, 0, this.commonService);
+                    const containerArray = findObjectWithValRepresentation(this.genericGridsterPolicy['body'], '1240', 26, []);
+                    const isMagicEnabled = this.commonService.getMagicMode();
+                    containerArray.forEach((containerObject) => {
+                        const output = fixLayoutWithScreenSize(containerObject['1240'].childs, rowsBasedOnValRepresentation, '1240', isMagicEnabled, this.commonService);
+                        const maxHeight = Math.max(output.maxHeight[0], output.maxHeight[1]);
+                        containerObject['1240'].layout.rows =
+                            Math.ceil(maxHeight * 1.5) + 3;
+                        this.genericContainerHeight = maxHeight * 1.5 * 16 + 48;
+                    });
+                    //extra conditions to avoid tab overlap
+                    let policyKeys = Object.keys(this.genericGridsterPolicy['body']);
+                    let currentY = 0;
+                    for (let key of policyKeys) {
+                        if (this.genericGridsterPolicy['body'][key].fType == 104) {
+                            let layout = this.genericGridsterPolicy['body'][key]?.[1240]?.layout?.rows;
+                            currentY += layout;
+                        }
+                    }
+                    for (let key of policyKeys) {
+                        if (this.genericGridsterPolicy['body'][key].fType == 101) {
+                            let tab = this.genericGridsterPolicy['body'][key];
+                            tab['1240'].layout.y = currentY;
+                        }
+                    }
+                }
+                else if (foundInGeneric == false) {
+                    makeGridsterPolicy(this.gridsterPolicy['body'], this.fields, this.fieldViews, this.data, 0, 0, 0, this.commonService);
+                    const containerArray = findObjectWithValRepresentation(this.gridsterPolicy['body'], '1240', 26, []);
+                    const isMagicEnabled = this.commonService.getMagicMode();
+                    containerArray.forEach((containerObject) => {
+                        const output = fixLayoutWithScreenSize(containerObject['1240'].childs, rowsBasedOnValRepresentation, '1240', isMagicEnabled, this.commonService);
+                        const maxHeight = Math.max(output.maxHeight[0], output.maxHeight[1]);
+                        containerObject['1240'].layout.rows =
+                            Math.ceil(maxHeight * 1.5) + 5;
+                    });
+                }
+                else {
+                    makeGridsterPolicy(this.genericGridsterPolicy['body'], this.genericFields, this.genericFieldViews, this.genericdata, 0, 0, 0, this.commonService);
+                    const isMagicEnabled = this.commonService.getMagicMode();
+                    const containerArrayGeneric = findObjectWithValRepresentation(this.genericGridsterPolicy['body'], '1240', 26, []);
+                    containerArrayGeneric.forEach((containerObject) => {
+                        const output = fixLayoutWithScreenSize(containerObject['1240'].childs, rowsBasedOnValRepresentation, '1240', isMagicEnabled, this.commonService);
+                        const maxHeight = Math.max(output.maxHeight[0], output.maxHeight[1]);
+                        containerObject['1240'].layout.rows =
+                            Math.ceil(maxHeight * 1.5) + 3;
+                        this.genericContainerHeight = maxHeight * 1.5 * 16 + 48;
+                    });
+                    //extra conditions to avoid tab overlap
+                    let policyKeys = Object.keys(this.genericGridsterPolicy['body']);
+                    let currentY = 0;
+                    for (let key of policyKeys) {
+                        if (this.genericGridsterPolicy['body'][key].fType == 104) {
+                            let layout = this.genericGridsterPolicy['body'][key]?.[1240]?.layout?.rows;
+                            currentY += layout;
+                        }
+                    }
+                    for (let key of policyKeys) {
+                        if (this.genericGridsterPolicy['body'][key].fType == 101) {
+                            let tab = this.genericGridsterPolicy['body'][key];
+                            tab['1240'].layout.y = currentY;
+                        }
+                    }
+                    makeGridsterPolicy(this.gridsterPolicy['body'], this.fields, this.fieldViews, this.data, 0, 0, 0, this.commonService);
+                    const containerArray = findObjectWithValRepresentation(this.gridsterPolicy['body'], '1240', 26, []);
+                    containerArray.forEach((containerObject) => {
+                        const output = fixLayoutWithScreenSize(containerObject['1240'].childs, rowsBasedOnValRepresentation, '1240', isMagicEnabled, this.commonService);
+                        const maxHeight = Math.max(output.maxHeight[0], output.maxHeight[1]);
+                        containerObject['1240'].layout.rows =
+                            Math.ceil(maxHeight * 1.5) + 5;
+                    });
+                }
+            }
+        });
+        this.magicListener = this.commonService
+            .getMagicModeToggle()
+            .subscribe((element) => {
+            if (typeof element['isMagicEnabled'] == 'boolean') {
+                this.isMagicModeEnabled = element['isMagicEnabled'];
+            }
+        });
+    }
+    ngOnDestroy() {
+        //resetting resource id after destroying detailview
+        this.commonService.setResourceID('');
+        this.commonService.setWidgetInformation({});
+        this.commonService.resetWidgetOptions();
+        this.commonService.setOtherViewMaps({});
+        for (let obj in this.widgetsViewMapPerCardInCommon) {
+            this.widgetsViewMapPerCardInCommon[obj] = undefined;
+        }
+        // this.commonService.setWidgetPolicies(this.widgetsViewMapPerCardInCommon)
+        if (this.socketConnected)
+            this.socketService.leaveRoom(this.collection + this.resourceId, this.socketConnected);
+        if (this.updateDataInPolicySubscription)
+            this.updateDataInPolicySubscription.unsubscribe();
+        if (this.subscription)
+            this.subscription.unsubscribe();
+        if (this.widgetDeleteSubscription)
+            this.widgetDeleteSubscription.unsubscribe();
+        if (this.pageListener)
+            this.pageListener.unsubscribe();
+        if (this.gridInitSubscription)
+            this.gridInitSubscription.unsubscribe();
+        if (this.magicListener)
+            this.magicListener.unsubscribe();
+        if (this.getTriggerGetViewMapSubscription) {
+            this.getTriggerGetViewMapSubscription.unsubscribe();
+            this.commonService.setTriggerGetViewMap([]);
+        }
+        if (this.activatedRouteSubscription)
+            this.activatedRouteSubscription.unsubscribe();
+        if (this.commonViewMapSubscription)
+            this.commonViewMapSubscription.unsubscribe();
+        this.commonService.resetGlobalFormValue();
+        this.applyAffecteeSubscription &&
+            this.applyAffecteeSubscription.unsubscribe();
+        if (this.viewMapRecordSubscription) {
+            this.viewMapRecordSubscription.unsubscribe();
+        }
+        if (this.hardcodeAffectedSubscription) {
+            this.hardcodeAffectedSubscription.unsubscribe();
+        }
+        this.commonService.setSelectedElementKey({
+            key: '',
+            grid: '',
+            gridKey: '',
+        });
+        clearTimeout(this.timeOutId);
+    }
+    ctaFunctionCaller(element) {
+        if (element.cta) {
+            if (element.cta['click'].detail?.url) {
+                const functionName = element.cta['click'].detail?.url;
+                switch (functionName) {
+                    case 'addWidgetModalInDetail':
+                        this.addWidgetModal(element);
+                        break;
+                    case 'addResource':
+                        this.addResource(element);
+                        break;
+                    case 'addRecord':
+                        this.addRecord(element);
+                        break;
+                    case 'globalSubmit':
+                        this.globalSubmit(element);
+                        break;
+                    case 'globalFetch':
+                        this.globalFetch(element);
+                        break;
+                    case 'publishAsset':
+                        this.publishAsset(element);
+                        break;
+                    case 'updateAsset':
+                        this.updateAsset(element);
+                        break;
+                    case 'changePassword':
+                        this.changePassword(element);
+                        break;
+                    case 'navigateToDeviceDetailPage':
+                        this.navigateToDeviceDetailPage(element);
+                        break;
+                    case 'runTest':
+                        this.runTest(element);
+                        break;
+                    case 'showReport':
+                        this.showReport(element);
+                        break;
+                    case 'exportDetail':
+                        this.exportData(element);
+                        break;
+                    case 'sendCommand':
+                        this.sendCommand(element);
+                        break;
+                }
+            }
+        }
+    }
+    constructor(backendService, commonService, route, activatedRoute, snackBar, dialog, socketService) {
+        this.backendService = backendService;
+        this.commonService = commonService;
+        this.route = route;
+        this.activatedRoute = activatedRoute;
+        this.snackBar = snackBar;
+        this.dialog = dialog;
+        this.socketService = socketService;
+        this.tableData = {};
+        this.sfgData = {
+            sfg_type: 'list', // 'list' 'group'
+        };
+        this.snackBarRef = null;
+        this.viewMapId = '';
+        this.genericViewMapId = '';
+        this.viewMapTypes = [];
+        this.collectionType = false;
+        this.isGenericSelected = true;
+        this.genericContainerHeight = 0;
+        this.isMagicModeEnabled = false;
+        this.isBodyLoading = false;
+        this.noViewMapFound = false;
+        this.otherViewMaps = [];
+        this.gridsterPolicy = {
+            header: {},
+            body: {},
+            footer: {},
+        };
+        this.genericGridsterPolicy = {
+            header: {},
+            body: {},
+            footer: {},
+        };
+        this.gridstackHeaderOptions = {
+            staticGrid: true,
+            animate: false,
+            handle: '.drag',
+            disableDrag: false,
+            disableResize: true,
+            cellHeight: 16,
+            margin: 0,
+            float: true,
+            minRow: 10,
+            acceptWidgets: false,
+            draggable: {
+                handle: '.drag',
+                scroll: true,
+            },
+        };
+        this.isLoading = true;
+        this.isWorkflow = false;
+        this.widgetViewMapsInCommon = [];
+        this.widgetDataPerCanvasKeyInCommon = {};
+        this.widgetDataPerCanvasKeyInType = {};
+        this.gridstackOptions = {
+            staticGrid: false,
+            animate: false,
+            handle: '.drag',
+            disableDrag: false,
+            disableResize: true,
+            cellHeight: 16,
+            margin: 0,
+            float: false,
+            minRow: 10,
+            acceptWidgets: function (el) {
+                let id = el.getAttribute('id') || '0';
+                let contentElement = el.querySelector('.grid-stack-content');
+                let gridId = contentElement ? contentElement.id : '';
+                return id == 'components' && gridId == '1';
+            },
+            draggable: {
+                handle: '.drag',
+                scroll: true,
+            },
+        };
+        this.gridstackBodyOptions = {
+            staticGrid: false,
+            animate: false,
+            handle: '.drag',
+            disableDrag: false,
+            disableResize: true,
+            cellHeight: 16,
+            margin: 0,
+            float: false,
+            minRow: 10,
+            acceptWidgets: function (el) {
+                let id = el.getAttribute('id') || '0';
+                let contentElement = el.querySelector('.grid-stack-content');
+                let gridId = contentElement ? contentElement.id : '';
+                return id == 'components' && gridId == '1';
+            },
+            draggable: {
+                handle: '.drag',
+                scroll: true,
+            },
+        };
+        //this variable stores other viewmaps that are present within current viewMap
+        this.otherViewMapsMappedAgainstFieldId = {};
+        this.widgetsViewMapPerCardInType = [];
+        this.widgetDataPerIdInType = [];
+        this.widgetDataPerIdInCommon = [];
+        this.widgetCardFieldsInType = [];
+        this.widgetsViewMapPerCardInCommon = [];
+        this.widgetViewMapsInType = [];
+        this.widgetViewMaps = [];
+        this.viewMapDataArray = [];
+        this.viewMapMode = false;
+        this.developerMode = false;
+        this.typeId = '';
+        this.nameField = null;
+        this.gridInits = 0;
+        this.numberOfGridsForLoaderInit = 0;
+        this.runTest = async (element) => {
+            let result;
+            // element.name = 'Loading...'
+            // const testName = 'MMListDragDrop';
+            // const subTestName = 'type 1 Integer field at random column';
+            const formValue = this.commonService.getGlobalFormValue();
+            const testName = formValue.oldValue.commonForm1.name;
+            const subTestName = formValue.newValue.commonForm1.subtestnametwo
+                ? formValue.newValue.commonForm1.subtestnametwo
+                : formValue.oldValue.commonForm1.subtestnametwo;
+            console.log('runTest for:', testName, subTestName, formValue);
+            this.snackBar.openFromComponent(ToasterComponent, {
+                duration: 30000,
+                horizontalPosition: 'start',
+                verticalPosition: 'bottom',
+                data: {
+                    isSuccess: true,
+                    title: `Loading...`,
+                    message: `${testName}: ${subTestName}`,
+                },
+            });
+            try {
+                const response = await fetch(window.location.protocol +
+                    '//' +
+                    window.location.hostname +
+                    '/api/runPlaywrightTests', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ testName, subTestName }),
+                });
+                if (response.ok) {
+                    // Parse the JSON response
+                    const responseData = await response.json();
+                    this.reportHtml = responseData.report;
+                    result = responseData.result;
+                    console.log('Test started successfully', response, this.reportHtml);
+                    this.snackBar.openFromComponent(ToasterComponent, {
+                        duration: 5000,
+                        horizontalPosition: 'start',
+                        verticalPosition: 'bottom',
+                        data: {
+                            isSuccess: result.includes('passed'),
+                            isError: result.includes('failed'),
+                            title: `${result}`,
+                            message: subTestName && subTestName.length > 0 && subTestName != 'none'
+                                ? `${testName}: ${subTestName}`
+                                : `${testName}`,
+                        },
+                    });
+                }
+                else {
+                    const error = await response.json();
+                    console.error('Error:', error);
+                    alert('Test failed: ' + error.details || 'Unknown error');
+                }
+            }
+            catch (err) {
+                console.error('Request failed:', err);
+            }
+            // element.name = result
+        };
+        this.applyAffecteeSubscription = this.commonService
+            .getApplyAffectee()
+            .subscribe((data) => {
+            if (data && data.field && !this.isMagicModeEnabled) {
+                console.log('THIS IS THE DATA', data);
+                applyAffectedv2(data, this.genericGridsterPolicy, this.commonService, true);
+                // if (Object.keys(this.gridsterPolicy).length != 0) {
+                //   applyAffectedv2(
+                //     data,
+                //     this.gridsterPolicy,
+                //     true,
+                //     this.commonService
+                //   );
+                // }
+            }
+        });
+    }
+    sendCommand(element) {
+        // return
+        const value = { _id: this.resourceId };
+        value[element.key + ''] = 1;
+        if (element.fType == REV_TYPE_ENUM['STRING']) {
+            value[element.key + ''] = '1';
+        }
+        const userCredentials = this.commonService.getUserCredentials();
+        let updateData = {
+            orgs_id: userCredentials.orgId,
+            users_id: userCredentials.userId,
+            roles_id: userCredentials.roleId,
+            data: [value],
+            collection: this.collection,
+            typeId: this.viewMapType,
+            viewMapId: [this.genericViewMapId, this.viewMapId],
+            action: 1,
+            // query: [['_id', 'in', [this.resourceId]]],
+        };
+        this.backendService.updateAPI(updateData).subscribe((result) => {
+            let apiResponse = returnAPIStatus(result.data);
+            this.snackBar.openFromComponent(ToasterComponent, {
+                duration: 5000,
+                horizontalPosition: 'start',
+                verticalPosition: 'bottom',
+                data: {
+                    isSuccess: true,
+                    title: `Command Sent Successfully`,
+                    // message: 'Org created successfully',
+                },
+            });
+        }, (error) => {
+            //console.log('!! error from updateAPI', error);
+            this.snackBar.openFromComponent(ToasterComponent, showAPIStatus([], error.error.message));
+        });
+    }
+    accumulateProperties(data) {
+        const accumulatedProperties = {};
+        // Iterate over each parent object in the provided data
+        for (const parent of Object.values(data)) {
+            // Ensure that parent is not null or undefined and is an object
+            if (parent && typeof parent === 'object') {
+                // Iterate over each key-value pair in the parent object
+                for (const [key, value] of Object.entries(parent)) {
+                    // Ensure that the value is not undefined or null
+                    if (value !== undefined && value !== null) {
+                        accumulatedProperties[key] = value;
+                    }
+                }
+            }
+        }
+        return accumulatedProperties;
+    }
+    exportData(element) {
+        const formValue = this.commonService.getGlobalFormValue();
+        console.log('Export has been called ', formValue);
+        let formValues = this.commonService.getGlobalFormValue();
+        // const differingvalue = getNewValuesForDifferingKeys(
+        //   formValues.oldValue,
+        //   formValues.newValue,
+        //   false
+        // );
+        let newVal = this.accumulateProperties(formValue.newValue);
+        console.log('export new data', newVal);
+        let value = newVal;
+        // value = mergeOldandNewValue(formValue.oldValue, formValue.newValue);
+        changeValueAccordingToValueType(this.genericGridsterPolicy['body'], value);
+        changeValueAccordingToValueType(this.gridsterPolicy['body'], value);
+        const userCredentials = this.commonService.getUserCredentials();
+        value['_id'] = this.resourceId;
+        console.log('Export has been called ', value);
+        let updateData = {
+            orgs_id: userCredentials.orgId,
+            users_id: userCredentials.userId,
+            roles_id: userCredentials.roleId,
+            reporttypes_id: this.viewMapType,
+            data: value,
+            timeZone: Intl.DateTimeFormat().resolvedOptions().timeZone,
+            // collection: this.collection,
+            // action: 1,
+            // query: [['_id', 'in', [this.resourceId]]],
+        };
+        console.log('$reportData ', updateData, value, this.genericGridsterPolicy);
+        // }
+        this.snackBarRef = this.snackBar.openFromComponent(ToasterComponent, {
+            horizontalPosition: 'start',
+            verticalPosition: 'bottom',
+            data: {
+                isInfo: true,
+                title: 'Exporting Report...',
+            },
+        });
+        //add toaster later for showing data is being eported
+        this.backendService.export(updateData).subscribe((result) => {
+            console.log('success', result);
+            const contentDisposition = result.headers.get('Content-Disposition');
+            let fileName = 'default_name.xlsx'; // Fallback if header is missing
+            if (contentDisposition) {
+                // const match = contentDisposition.match(/filename="(.+?)"/);
+                const match = contentDisposition.match(/filename="?([^"]+)"?/);
+                console.log('$contentDisposition ', contentDisposition, match);
+                if (match && match[1]) {
+                    fileName = match[1];
+                }
+            }
+            if (this.snackBarRef) {
+                this.snackBarRef.dismiss();
+            }
+            const url = window.URL.createObjectURL(result.body);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = fileName; // Change file name if needed
+            a.click();
+            window.URL.revokeObjectURL(url);
+            this.snackBar.openFromComponent(ToasterComponent, {
+                duration: 5000,
+                horizontalPosition: 'start',
+                verticalPosition: 'bottom',
+                data: {
+                    isSuccess: true,
+                    title: `Data Exported Successfully`,
+                    // message: 'Org created successfully',
+                },
+            });
+        }, (err) => {
+            console.log('error', err);
+            this.extractErrorMessage(err.error);
+            this.snackBarRef = this.snackBar.openFromComponent(ToasterComponent, {
+                horizontalPosition: 'start',
+                verticalPosition: 'bottom',
+                duration: 5000,
+                data: {
+                    isError: true,
+                    title: 'Error while Exporting Report',
+                },
+            });
+        });
+    }
+    extractErrorMessage(blobError) {
+        const reader = new FileReader();
+        reader.onload = () => {
+            try {
+                const errorJson = JSON.parse(reader.result);
+                console.error('Error message:', errorJson.message);
+                // return errorJson.message
+                this.snackBar.openFromComponent(ToasterComponent, {
+                    duration: 5000,
+                    horizontalPosition: 'start',
+                    verticalPosition: 'bottom',
+                    data: {
+                        isError: true,
+                        title: `Something went wrong`,
+                        message: errorJson.message || 'Error',
+                    },
+                });
+            }
+            catch (e) {
+                console.error('Error parsing the error response:', e);
+            }
+        };
+        reader.onerror = () => {
+            console.error('Error reading the Blob error response');
+        };
+        reader.readAsText(blobError);
+    }
+    updateAsset(field) {
+        const formValue = this.commonService.getGlobalFormValue();
+        const differingValue = getNewValuesForDifferingKeys(formValue.oldValue, formValue.newValue);
+        const differingValueKeys = Object.keys(differingValue);
+        const value = mergeOldandNewValue(formValue.oldValue, formValue.newValue);
+        const navbarFieldsData = this.commonService.getNavbarFieldsData();
+        const collectionField = navbarFieldsData.find((field) => {
+            return field.key == this.collection;
+        });
+        const collectionName = collectionField?.name?.slice(0, -1);
+        const updateDialog = this.dialog.open(SaveFilterModalComponent, {
+            height: '10rem',
+            width: '27rem',
+            data: {
+                header: 'Update ' + collectionName,
+                bodyText: `Are you sure you want to update this ${collectionName}? This action is irreversible.`,
+                footerBtn: {
+                    name: 'Update',
+                    key: 'saveCurrentFilter',
+                    edit: { isEditable: true },
+                    '1240': {
+                        name: 'Update',
+                        key: 'saveCurrentFilter',
+                        disabled: false,
+                        theme: {
+                            'font-family': 'poppins',
+                            '--btn-hover-color': '#F8F9FA',
+                            '--btn-click-color': '#E9ECEF',
+                            '--button-disabled-color': 'yellow  ',
+                        },
+                        fIcon: 'update',
+                        valRepresentation: 2,
+                    },
+                },
+            },
+        });
+        updateDialog.afterClosed().subscribe((result) => {
+            if (isNotPresent(result)) {
+                return;
+            }
+            else {
+                const userCredentials = this.commonService.getUserCredentials();
+                let publishData = {
+                    orgs_id: userCredentials.orgId,
+                    // departments_id: '00000001',
+                    users_id: userCredentials.userId,
+                    roles_id: userCredentials.roleId,
+                    // unique_id: value.uniqueCode,
+                    source: this.collection,
+                    resource_id: this.resourceId,
+                    // version: value.version,
+                };
+                console.log('calling import Api');
+                this.isBodyLoading = true;
+                this.bodyContainer.nativeElement.style.display = 'none';
+                this.backendService.importResourceType(publishData).subscribe((result) => {
+                    console.log('$Asset successfully Updated ', result);
+                    this.isBodyLoading = false;
+                    this.bodyContainer.nativeElement.style.opacity = '0';
+                    this.bodyContainer.nativeElement.style.display = 'block';
+                    setTimeout(() => {
+                        this.bodyContainer.nativeElement.style.transition =
+                            'opacity 0.3s ease-in-out';
+                        this.bodyContainer.nativeElement.style.opacity = '1';
+                    }, 10); // Small delay to ensure transition works
+                    if (result.status != 208) {
+                        this.snackBar.openFromComponent(ToasterComponent, {
+                            duration: 5000,
+                            horizontalPosition: 'start',
+                            verticalPosition: 'bottom',
+                            data: {
+                                isSuccess: true,
+                                title: `${collectionName} Updated Successfully`,
+                                // message: 'Org created successfully',
+                            },
+                        });
+                        this.globalFetch({});
+                    }
+                    else {
+                        this.snackBar.openFromComponent(ToasterComponent, {
+                            duration: 5000,
+                            horizontalPosition: 'start',
+                            verticalPosition: 'bottom',
+                            data: {
+                                isInfo: true,
+                                title: `${collectionName} is up to date`,
+                                // message: 'Org created successfully',
+                            },
+                        });
+                    }
+                }, (err) => {
+                    this.isBodyLoading = false;
+                    this.bodyContainer.nativeElement.style.opacity = '0';
+                    this.bodyContainer.nativeElement.style.display = 'block';
+                    setTimeout(() => {
+                        this.bodyContainer.nativeElement.style.transition =
+                            'opacity 0.3s ease-in-out';
+                        this.bodyContainer.nativeElement.style.opacity = '1';
+                    }, 10); // Small delay to ensure transition works
+                    console.log('$Asset update error', err);
+                    this.snackBar.openFromComponent(ToasterComponent, showAPIStatus([], err.error?.message || 'An Error occurred '));
+                });
+            }
+        });
+    }
+    publishAsset(field) {
+        const formValue = this.commonService.getGlobalFormValue();
+        const differingValue = getNewValuesForDifferingKeys(formValue.oldValue, formValue.newValue);
+        const differingValueKeys = Object.keys(differingValue);
+        const value = mergeOldandNewValue(formValue.oldValue, formValue.newValue);
+        const navbarFieldsData = this.commonService.getNavbarFieldsData();
+        const collectionField = navbarFieldsData.find((field) => {
+            return field.key == this.collection;
+        });
+        const collectionName = collectionField?.name?.slice(0, -1);
+        console.log('publishing asset ', differingValue, value, formValue);
+        if (differingValueKeys.length > 0) {
+            const unsavedDialog = this.dialog.open(SaveFilterModalComponent, {
+                height: '10rem',
+                width: '27rem',
+                data: {
+                    header: 'Data is not saved',
+                    bodyText: 'You are trying to publish asset without saving the changes, Kindly save before publishing',
+                    footerBtn: {
+                        name: 'Publish Anyway',
+                        key: 'saveCurrentFilter',
+                        edit: { isEditable: true },
+                        disabled: false,
+                        theme: {
+                            'font-family': 'poppins',
+                            '--btn-hover-color': '#F8F9FA',
+                            '--btn-click-color': '#E9ECEF',
+                            border: '1px solid #326EE9 !important',
+                        },
+                        // fIcon: 'publish',
+                        valRepresentation: 2,
+                        '1240': {
+                            name: 'Publish Anyway',
+                            key: 'saveCurrentFilter',
+                            disabled: false,
+                            theme: {
+                                'font-family': 'poppins',
+                                '--btn-hover-color': '#F8F9FA',
+                                '--btn-click-color': '#E9ECEF',
+                                border: '1px solid #326EE9 !important',
+                            },
+                            // fIcon: 'publish',
+                            valRepresentation: 2,
+                        },
+                    },
+                },
+            });
+            // return
+            unsavedDialog.afterClosed().subscribe((result) => {
+                if (isNotPresent(result)) {
+                    return;
+                }
+                else {
+                    this.callExportApi(value);
+                }
+            });
+        }
+        else {
+            const publishDialog = this.dialog.open(SaveFilterModalComponent, {
+                height: '10rem',
+                width: '27rem',
+                data: {
+                    header: 'Publish Record',
+                    bodyText: 'Are you sure you want to publish this asset? Once published, it will be accessible to users.',
+                    footerBtn: {
+                        name: 'Publish',
+                        key: 'saveCurrentFilter',
+                        edit: { isEditable: true },
+                        disabled: false,
+                        theme: {
+                            'font-family': 'poppins',
+                            '--btn-hover-color': '#F8F9FA',
+                            '--btn-click-color': '#E9ECEF',
+                            '--button-disabled-color': 'yellow  ',
+                        },
+                        fIcon: 'publish',
+                        valRepresentation: 2,
+                        1240: {
+                            name: 'Publish',
+                            key: 'saveCurrentFilter',
+                            disabled: false,
+                            theme: {
+                                'font-family': 'poppins',
+                                '--btn-hover-color': '#F8F9FA',
+                                '--btn-click-color': '#E9ECEF',
+                                '--button-disabled-color': 'yellow  ',
+                            },
+                            fIcon: 'publish',
+                            valRepresentation: 2,
+                        },
+                    },
+                },
+            });
+            publishDialog.afterClosed().subscribe((result) => {
+                if (isNotPresent(result)) {
+                    return;
+                }
+                else {
+                    this.callExportApi(value);
+                }
+            });
+        }
+    }
+    callExportApi(value) {
+        console.log('$CALLEXPORT API ', value);
+        const userCredentials = this.commonService.getUserCredentials();
+        const navbarFieldsData = this.commonService.getNavbarFieldsData();
+        const collectionField = navbarFieldsData.find((field) => {
+            return field.key == this.collection;
+        });
+        const collectionName = collectionField?.name?.slice(0, -1);
+        let publishData = {
+            orgs_id: userCredentials.orgId,
+            // departments_id: '00000001',
+            users_id: userCredentials.userId,
+            roles_id: userCredentials.roleId,
+            // unique_id: value.uniqueCode,
+            source: this.collection,
+            resource_id: this.resourceId,
+            // version: value.version,
+        };
+        this.bodyContainer.nativeElement.style.display = 'none';
+        this.isBodyLoading = true;
+        this.backendService.publishAsset(publishData).subscribe((result) => {
+            console.log('$Asset successfully published ', result);
+            this.bodyContainer.nativeElement.style.opacity = '0';
+            this.bodyContainer.nativeElement.style.display = 'block';
+            setTimeout(() => {
+                this.bodyContainer.nativeElement.style.transition =
+                    'opacity 0.3s ease-in-out';
+                this.bodyContainer.nativeElement.style.opacity = '1';
+            }, 10); // Small delay to ensure transition works
+            this.isBodyLoading = false;
+            this.snackBar.openFromComponent(ToasterComponent, {
+                duration: 5000,
+                horizontalPosition: 'start',
+                verticalPosition: 'bottom',
+                data: {
+                    isSuccess: true,
+                    title: `${collectionName} Published Successfully`,
+                    // message: 'Org created successfully',
+                },
+            });
+            const qParams = this.activatedRoute.snapshot.queryParams;
+            let developerMode = this.commonService.getDeveloperMode();
+            this.route.navigate(['/list'], {
+                queryParams: {
+                    collection: qParams['collection'],
+                    collectionId: qParams['collectionId'],
+                    tabId: qParams['tabId'],
+                    developer: developerMode,
+                    // key: qParams['key'],
+                },
+            });
+        }, (err) => {
+            console.log('$Asset published error', err);
+            this.bodyContainer.nativeElement.style.opacity = '0';
+            this.bodyContainer.nativeElement.style.display = 'block';
+            setTimeout(() => {
+                this.bodyContainer.nativeElement.style.transition =
+                    'opacity 0.3s ease-in-out';
+                this.bodyContainer.nativeElement.style.opacity = '1';
+            }, 10); // Small delay to ensure transition works
+            this.isBodyLoading = false;
+            this.snackBar.openFromComponent(ToasterComponent, showAPIStatus([], err.error?.message || 'An Error occurred '));
+        });
+    }
+    navigateToDeviceDetailPage(field) {
+        let developerMode = this.commonService.getDeveloperMode();
+        let developerAccess = this.commonService.getDeveloperAccess();
+        if (developerMode == true && developerAccess == false) {
+            developerMode = false;
+            this.commonService.setDeveloperModeSubscription(developerMode);
+        }
+        // detail?collection=devices&magic=true&tabId=00013212&collectionId=00013212&developer=false
+        const modalFields = this.commonService.getNavbarFields();
+        const deviceFieldId = modalFields['devices'];
+        let url = `detail?collection=devices&magic=true&tabId=${deviceFieldId}&collectionId=${deviceFieldId}&developer=${developerMode}&typeId=${this.resourceId}`;
+        this.commonService.setDbConfig({ collectionType: true });
+        const magic = { isMagicEnabled: true };
+        this.commonService.setMagicModeToggle(magic);
+        this.route
+            .navigateByUrl('/loader', { skipLocationChange: false })
+            .then(() => {
+            this.route.navigateByUrl(url);
+        });
+    }
+    getViewMap(type, isGeneric, getViewMapFromToggle, addResource) {
+        const userCredentials = this.commonService.getUserCredentials();
+        let data = {
+            orgs_id: userCredentials.orgId,
+            // departments_id: '00000001',
+            users_id: userCredentials.userId,
+            roles_id: userCredentials.roleId,
+            source: this.collectionId,
+            viewType: 2,
+        };
+        if (getViewMapFromToggle == undefined ||
+            (this.collection == 'workflows' && this.resourceId != 'addRecord')) {
+            if (this.collection == 'workflows' && this.resourceId != 'addRecord') {
+                data['resourceId'] =
+                    this.resourceId != undefined ? this.resourceId : type;
+            }
+            else {
+                data['resourceId'] = this.resourceId;
+            }
+        }
+        if (type != undefined &&
+            type.length > 0 &&
+            this.collection != 'workflows') {
+            data['type'] = type;
+        }
+        //this loader should only be there in user mode
+        if (isGeneric != false && getViewMapFromToggle != true) {
+            this.isLoading = true;
+            this.isBodyLoading = true;
+            this.gridInits = 0;
+            if (this.bodyContainer) {
+                this.bodyContainer.nativeElement.style.display = 'none';
+            }
+        }
+        if (this.timeOutId == undefined)
+            this.loaderFallBackCondition();
+        this.noViewMapFound = false;
+        this.backendService.getViewMap(data).subscribe((result) => {
+            this.getViewMapResult = result;
+            this.processViewMapResponse(result, addResource, isGeneric);
+            this.noViewMapFound = false;
+        }, (error) => {
+            this.isLoading = false;
+            this.noViewMapFound = true;
+        });
+    }
+    processViewMapResponse(result, addResource, isGeneric, element) {
+        this.isLoading = false;
+        let completeViewMap;
+        // = result.data[0];
+        if (this.viewMapTypes == undefined) {
+            this.viewMapTypes.push([]);
+            this.viewMapTypes.push([]);
+        }
+        //this if handles no data condition where there is no type specific viewmap
+        let numberOfDetailViewMaps = 0;
+        let genericData = {};
+        let fetchGenericViewMap = false;
+        //!THIS WILL CHANGE FOR VIEW INHERITANCE
+        result.result.viewmaps.forEach((data) => {
+            if (data.viewType == 2) {
+                numberOfDetailViewMaps += 1;
+            }
+        });
+        //! commenting this for now need to come with better logic this is interfering in magic Mode.
+        if (!this.isMagicModeEnabled &&
+            this.collection != 'workflows' &&
+            numberOfDetailViewMaps == 1 &&
+            addResource == undefined) {
+            this.noViewMapFound = true;
+        }
+        else {
+            this.noViewMapFound = false;
+        }
+        result.result.viewmaps.forEach((data) => {
+            //include only common viewMaps and in case of workflows include viewMap with resourceId 00000000
+            if (data.vType !== '00000000' &&
+                data.viewType == 2 &&
+                data.resourceId == undefined) {
+                completeViewMap = data;
+                this.viewMapId = data._id;
+                this.viewMapType = data.vType;
+                this.entireTypeViewMap = structuredClone(data);
+                this.commonService.setResourceType(data.vType);
+                this.typeReadSource = data.readSource;
+                this.viewMapTypes[1] = { _id: data.vType };
+            }
+            else if (data.vType == '00000000' &&
+                data.viewType == 2 &&
+                (data.resourceId == undefined ||
+                    (data.resourceId && data.resourceId == '00000000'))) {
+                // completeViewMap = data;
+                this.viewMapTypes[0] = { _id: '00000000' };
+                genericData = data;
+                fetchGenericViewMap = true;
+                this.commonReadSource = data.readSource;
+                this.entireCommonViewMap = structuredClone(data);
+            }
+            else if (data.viewType == 4) {
+                this.widgetViewMaps.push(structuredClone(data));
+            }
+            else if (data.viewType == 2 &&
+                data.resourceId &&
+                data.resourceId != '00000000') {
+                completeViewMap = data;
+                this.viewMapId = data._id;
+                this.entireTypeViewMap = structuredClone(data);
+                this.viewMapType = data.resourceId;
+                this.viewMapTypes[1] = {
+                    _id: data.resourceId,
+                };
+                this.commonService.setResourceType(data.vType);
+            }
+            else {
+                this.otherViewMaps.push(data);
+            }
+        });
+        if (completeViewMap != undefined) {
+            if (this.widgetViewMaps.length > 0) {
+                let viewMapIds = [];
+                findAndInsertWidgetViewMaps(this.widgetViewMaps, completeViewMap.view.body, viewMapIds);
+                findAndInsertWidgetViewMaps(this.widgetViewMaps, completeViewMap.view.header, viewMapIds);
+                viewMapIds.forEach((id) => {
+                    let matchingView = this.widgetViewMaps.find((map) => map._id == id);
+                    this.widgetViewMapsInType.push(structuredClone(matchingView));
+                });
+                this.widgetViewMapsInType.forEach((viewMap) => {
+                    if (canvasKeys !== undefined) {
+                        const [fieldKeys, fieldViewIDs, tableKeys, tableViewIDs, canvasKey,] = getKeysFromViewMap(viewMap.view, {}, [], [], [], {}, []);
+                        fieldviews_id.push(...fieldViewIDs);
+                    }
+                    projection = { ...projection, ...fieldKeys };
+                    this.canvasKeysInType = canvasKeys;
+                });
+            }
+            this.commonService.setCompleteViewMap(completeViewMap);
+            this.viewMap = structuredClone(completeViewMap.view);
+            this.commonService.setViewDetails(this.viewMap, this.viewMapId);
+            const [fieldKeys, fieldViewIDs, tableKeys, tableViewIDs, canvasKeys, tabKeys,] = getKeysFromViewMap(this.viewMap, {}, [], [], [], {}, [], {});
+            console.log('These are the tab Keys', tabKeys);
+            let query = '';
+            //  [['_id', 'eq', this.resourceId]];
+            let projection = fieldKeys;
+            let fieldviews_id = fieldViewIDs || [];
+            if (this.otherViewMaps.length > 0) {
+                mapViewMaps(completeViewMap.view.body, this.otherViewMaps, this.otherViewMapsMappedAgainstFieldId);
+                this.commonService.setOtherViewMaps(this.otherViewMapsMappedAgainstFieldId);
+            }
+            this.getViewData(query, projection, fieldviews_id, isGeneric, element, tabKeys);
+        }
+        if (fetchGenericViewMap) {
+            this.getGenericViewMap(genericData, element);
+        }
+    }
+    getGenericViewMap(type, element) {
+        const userCredentials = this.commonService.getUserCredentials();
+        const data = {
+            orgs_id: userCredentials.orgId,
+            // departments_id: '00000001',
+            users_id: userCredentials.userId,
+            roles_id: userCredentials.roleId,
+            source: this.collection,
+            viewType: 2,
+            resourceId: this.resourceId,
+        };
+        let completeViewMap = type;
+        if (completeViewMap != undefined) {
+            //process for canvas viewmaps
+            if (this.widgetViewMaps.length > 0) {
+                let viewMapIds = [];
+                findAndInsertWidgetViewMaps(this.widgetViewMaps, completeViewMap.view.body, viewMapIds);
+                findAndInsertWidgetViewMaps(this.widgetViewMaps, completeViewMap.view.header, viewMapIds);
+                viewMapIds.forEach((id) => {
+                    let matchingView = this.widgetViewMaps.find((map) => map._id == id);
+                    if (matchingView)
+                        this.widgetViewMapsInCommon.push(structuredClone(matchingView));
+                });
+                this.widgetViewMapsInCommon.forEach((viewMap) => {
+                    this.getFieldViewIds = [];
+                    if (canvasKeys !== undefined) {
+                        const [fieldKeys, fieldViewIDs, tableKeys, tableViewIDs, canvasKeys,] = getKeysFromViewMap(viewMap.view, {}, [], [], [], {}, []);
+                        fieldviews_id.push(...fieldViewIDs);
+                    }
+                    projection = { ...projection, ...fieldKeys };
+                    this.canvasKeysInCommon = canvasKeys;
+                });
+            }
+            this.genericViewMapId = completeViewMap._id;
+            this.commonService.setCompleteViewMap(completeViewMap);
+            this.genericViewMap = structuredClone(completeViewMap.view);
+            this.commonService.setViewDetails(this.genericViewMap, this.genericViewMapId);
+            const [fieldKeys, fieldViewIDs, tableKeys, tableViewIDs, canvasKeys, tabKeys,] = getKeysFromViewMap(this.genericViewMap, {}, [], [], [], {}, [], {});
+            let query = '';
+            let projection = fieldKeys;
+            let fieldviews_id = fieldViewIDs || [];
+            if (this.otherViewMaps.length > 0) {
+                mapViewMaps(completeViewMap.view.body, this.otherViewMaps, this.otherViewMapsMappedAgainstFieldId);
+                this.commonService.setOtherViewMaps(this.otherViewMapsMappedAgainstFieldId);
+            }
+            this.getViewData(query, projection, fieldviews_id, true, element, tabKeys);
+        }
+    }
+    getViewData(query, projection, fieldviews_id, isGeneric, element, tabKeys) {
+        let newFieldFormat = newGETFormat(projection, '', [], query, '', '', '');
+        const userCredentials = this.commonService.getUserCredentials();
+        const readSource = isNotPresent(element?.readSource)
+            ? 0
+            : element?.readSource;
+        if (Object.keys(newFieldFormat).length > 1) {
+            if (this.resourceId) {
+                newFieldFormat = {
+                    ...newFieldFormat,
+                    query: `_id eq '${this.resourceId}' `,
+                };
+            }
+            else {
+                newFieldFormat = {
+                    ...newFieldFormat,
+                    query: `_id eq 'readResource' `,
+                };
+            }
+            // const getSource =
+            const data = {
+                orgs_id: userCredentials.orgId,
+                users_id: userCredentials.userId,
+                roles_id: userCredentials.roleId,
+                fields: newFieldFormat,
+                fieldViews: fieldviews_id.filter((fv_id) => fv_id != null),
+                conditionSource: `getSource eq ${isGeneric && this.commonReadSource != undefined
+                    ? this.commonReadSource
+                    : this.typeReadSource != undefined
+                        ? this.typeReadSource
+                        : readSource}`,
+                collection: this.collection,
+            };
+            //this loader should only come in user mode
+            //-----------remove loader here
+            // if (!this.isMagicModeEnabled) {
+            //   this.isLoading = true;
+            //   this.isBodyLoading = true;
+            //   if (this.bodyContainer) {
+            //     this.bodyContainer.nativeElement.style.display = 'none';
+            //   }
+            // }
+            this.backendService.readv4(data).subscribe((result) => {
+                this.isLoading = false;
+                // //this is to count number of containers for loaders
+                // let fieldData = result.result.fields;
+                // result.result.fieldView.forEach((fieldViewObject: any) => {
+                //   if (
+                //     fieldViewObject.view['1240'].valRepresentation ==
+                //     REV_VAL_REPRESENTATION['CONTAINER']
+                //   ) {
+                //     //this add is for common container
+                //     this.numberOfGridsForLoaderInit += 1;
+                //     console.log('THIS IS THE FIELDVIEW bla bla', fieldViewObject);
+                //   }
+                // });
+                if (this.resourceId === 'addResource') {
+                    const selectedElementData = this.commonService.getselectElementForAddResource();
+                    if (selectedElementData != null &&
+                        result.result.data[`${this.collection.slice(0, -1)}types_id`] ==
+                            null) {
+                        result.result.data[`${this.collection.slice(0, -1)}types_id`] =
+                            selectedElementData;
+                    }
+                    if (selectedElementData != null &&
+                        result.result.data['uniquecode'] == null) {
+                        result.result.data['uniquecode'] = selectedElementData.uniquecode;
+                    }
+                }
+                //
+                if (isGeneric) {
+                    this.genericFields = result.result.fields;
+                    this.genericFieldViews = result.result.fieldView;
+                    this.genericdata = result.result.data || {};
+                    this.commonService.setViewInformation(this.genericFields, this.genericFieldViews, this.genericdata, true);
+                }
+                else {
+                    this.fields = result.result.fields;
+                    this.fieldViews = result.result.fieldView;
+                    this.data = result.result.data || {};
+                    this.commonService.setViewInformation(this.fields, this.fieldViews, this.data, false);
+                }
+                // makeGridsterPolicy()
+                // ! softCode this later
+                if (isGeneric) {
+                    this.genericGridsterPolicy['header'] = structuredClone(this.genericViewMap.header);
+                }
+                else {
+                    this.gridsterPolicy['header'] = structuredClone(this.viewMap.header);
+                }
+                if (isGeneric) {
+                    this.genericGridsterPolicy['body'] = structuredClone(this.genericViewMap.body);
+                }
+                else {
+                    this.gridsterPolicy['body'] = structuredClone(this.viewMap.body);
+                }
+                //This calculates the height of common container
+                if (this.viewMap) {
+                    this.gridsterPolicy['footer'] = structuredClone(this.viewMap['footer']);
+                }
+                if (isGeneric) {
+                    if (this.resourceId == 'addRecord') {
+                        const navbarPolicyBody = this.commonService.getNavbarPolicy()['body'];
+                        const field = findObjectByKey(navbarPolicyBody, this.navigationKey);
+                        // this.genericdata['name'] = 'Add ' + field.name;
+                        // this.genericdata['name'] = 'Add ' + field.name;
+                        // this.genericdata['name'] = 'Add Record';
+                        // this.genericdata['name'] = 'Add Record ';
+                    }
+                    this.makeGenericPolicy();
+                    this.commonService.emitGenericGridster(this.genericGridsterPolicy);
+                    if (!this.viewMapType) {
+                        this.commonService.emitGridster(this.genericGridsterPolicy);
+                        this.commonService.setMagicModeLoaderListener(false);
+                    }
+                }
+                else {
+                    this.makePolicy();
+                    this.commonService.emitGridster(this.gridsterPolicy);
+                    this.commonService.setMagicModeLoaderListener(false);
+                }
+                addAffectee(this.commonService);
+                //!THIS IS NOW FOR WIDGETS AND CANVAS
+                if (isGeneric) {
+                    //! ASSUMING WIDGET TYPE 109
+                    this.widgetFieldsInCommon = result.result.fields.filter((obj) => obj.fType == 109);
+                    this.widgetCardFieldsInCommon = result.result.fields.filter((obj) => obj.fType == 15);
+                    //!THIS SHOULD BE OPTIMIZED LATER
+                    if (this.canvasKeysInCommon !== undefined &&
+                        this.canvasKeysInCommon.length > 0) {
+                        let canvasChilds = this.getCanvasChilds(this.genericGridsterPolicy['body'], this.canvasKeysInCommon[0]);
+                        //get all canvas keys and store their data
+                        this.canvasKeysInCommon.forEach((key) => {
+                            this.widgetDataPerCanvasKeyInCommon[key] = {};
+                            this.widgetDataPerCanvasKeyInCommon[key] =
+                                result.result.data[key];
+                        });
+                        //get all widget cards and save their viewMap
+                        let canvasChildKeys = Object.keys(canvasChilds || {});
+                        canvasChildKeys.forEach((widgetCardKey) => {
+                            let widgetViewMapIds = Object.keys(this.widgetViewMapsInCommon);
+                            widgetViewMapIds.forEach((viewMapId) => {
+                                if (this.widgetViewMapsInCommon[viewMapId]._id ==
+                                    canvasChilds[widgetCardKey].viewMapId) {
+                                    this.widgetsViewMapPerCardInCommon[widgetCardKey] =
+                                        structuredClone(this.widgetViewMapsInCommon[viewMapId]);
+                                }
+                            });
+                        });
+                    }
+                    let viewMapIds = Object.keys(this.widgetsViewMapPerCardInCommon);
+                    let widgetInsideFields = [];
+                    result.result.fields.forEach((field) => {
+                        if (field.dbConfig.source == 'widgets') {
+                            widgetInsideFields.push(field);
+                        }
+                    });
+                    //construct viewMap of widgets according to data
+                    viewMapIds.forEach((widgetCardId, index) => {
+                        let widgetCardField = this.widgetCardFieldsInCommon.filter((obj) => obj._id == widgetCardId)[0];
+                        let widgetCardWidgetId = widgetCardField.value;
+                        let widgetCardViewMap = this.widgetsViewMapPerCardInCommon[widgetCardId];
+                        let widgetData = result.result.data[this.canvasKeysInCommon[0]].filter((obj) => obj._id == widgetCardWidgetId)[0];
+                        this.widgetDataPerIdInCommon[widgetCardId] = widgetData;
+                        makeGridsterPolicy(widgetCardViewMap.view.header, structuredClone(widgetInsideFields), result.result.fieldView, structuredClone(widgetData));
+                        // makeGridsterPolicy(
+                        //   widgetCardViewMap.view.body,
+                        //   structuredClone(widgetInsideFields),
+                        //   result.result.fieldView,
+                        //   widgetData
+                        // );
+                    });
+                    this.commonService.setWidgetData(this.widgetDataPerIdInCommon);
+                    //You can now view at least the title and other things of widget card, everything apart from data(actual widget)
+                    // this.commonService.setWidgetPolicies(
+                    //   this.widgetsViewMapPerCardInCommon
+                    // );
+                    // this.widgetReadInCommon(result.result.data);
+                }
+                else {
+                    //! ASSUMING WIDGET TYPE 109
+                    this.widgetFieldsInType = result.result.fields.filter((obj) => obj.fType == 109);
+                    this.widgetCardFieldsInType = result.result.fields.filter((obj) => obj.fType == 15);
+                    //!THIS SHOULD BE OPTIMIZED LATER
+                    console.log('Canvas Keys in type ', this.canvasKeysInType);
+                    if (this.canvasKeysInType && this.canvasKeysInType.length > 0) {
+                        let canvasChilds = {};
+                        for (let key of this.canvasKeysInType) {
+                            let individualCanvasChilds = this.getCanvasChilds(this.gridsterPolicy['body'], key);
+                            canvasChilds = { ...canvasChilds, ...individualCanvasChilds };
+                        }
+                        //get all widget cards and save their viewMap
+                        let canvasChildKeys = Object.keys(canvasChilds || {});
+                        canvasChildKeys.forEach((widgetCardKey) => {
+                            let widgetViewMapIds = Object.keys(this.widgetViewMapsInType);
+                            widgetViewMapIds.forEach((viewMapId) => {
+                                if (this.widgetViewMapsInType[viewMapId]._id ==
+                                    canvasChilds[widgetCardKey].viewMapId) {
+                                    this.widgetsViewMapPerCardInType[widgetCardKey] =
+                                        structuredClone(this.widgetViewMapsInType[viewMapId]);
+                                }
+                            });
+                        });
+                        //get all canvas keys and store their data
+                        this.canvasKeysInType.forEach((key) => {
+                            this.widgetDataPerCanvasKeyInType[key] = {};
+                            this.widgetDataPerCanvasKeyInType[key] =
+                                result.result.data[key];
+                        });
+                    }
+                    let viewMapIds = Object.keys(this.widgetsViewMapPerCardInType);
+                    let widgetInsideFields = [];
+                    result.result.fields.forEach((field) => {
+                        if (field.dbConfig.source == 'widgets') {
+                            widgetInsideFields.push(field);
+                        }
+                    });
+                    //construct viewMap of widgets according to data
+                    viewMapIds.forEach((widgetCardId, index) => {
+                        let widgetCardField = this.widgetCardFieldsInType.filter((obj) => obj._id == widgetCardId)[0];
+                        let widgetCardWidgetId = widgetCardField.value;
+                        if (Array.isArray(widgetCardWidgetId)) {
+                            widgetCardWidgetId = widgetCardWidgetId[0];
+                        }
+                        let widgetCardViewMap = this.widgetsViewMapPerCardInType[widgetCardId];
+                        let widgetData = {};
+                        this.canvasKeysInType.forEach((canvasKey) => {
+                            let canvasData = result.result.data[canvasKey];
+                            canvasData.forEach((data) => {
+                                if (data._id == widgetCardWidgetId) {
+                                    widgetData = structuredClone(data);
+                                }
+                            });
+                        });
+                        this.widgetDataPerIdInType[widgetCardId] =
+                            structuredClone(widgetData);
+                        makeGridsterPolicy(widgetCardViewMap.view.header, structuredClone(widgetInsideFields), structuredClone(result.result.fieldView), structuredClone(widgetData));
+                        // makeGridsterPolicy(
+                        //   widgetCardViewMap.view.body,
+                        //   structuredClone(widgetInsideFields),
+                        //   structuredClone(result.result.fieldView),
+                        //   structuredClone(widgetData)
+                        // );
+                    });
+                    //
+                    this.commonService.setWidgetData(this.widgetDataPerIdInType);
+                    //You can now view at least the title and other things of widget card, everything apart from data(actual widget)
+                    // this.commonService.setWidgetPolicies(
+                    //   this.widgetsViewMapPerCardInType
+                    // );
+                    this.widgetReadInType(result.result.data);
+                }
+                if (isGeneric) {
+                    this.restoreLayoutOfGenericPolicy();
+                }
+                else {
+                    this.restoreLayoutOfTypePolicy();
+                }
+                //call read API to fetch tab fields and fieldViews
+                if (tabKeys && Object.keys(tabKeys).length > 0) {
+                    this.fetchTabData(tabKeys, result.result.fieldView);
+                }
+                if (this.genericGridsterPolicy) {
+                    this.foundValueTypeField = findObjectByKey(this.genericGridsterPolicy['body'], 'valueType');
+                    this.commonService.setLabelButtonValueType(this.foundValueTypeField?.fValue);
+                    console.log('foundValues', this.genericGridsterPolicy['body'], this.foundValueTypeField);
+                }
+            }, (error) => {
+                console.log('!! error from read');
+                this.commonService.setMagicModeLoaderListener(false);
+                this.isLoading = false;
+            });
+        }
+        else {
+            this.isLoading = false;
+            if (isGeneric) {
+                this.genericGridsterPolicy['header'] = {};
+                this.genericGridsterPolicy['body'] = {};
+            }
+            else {
+                this.gridsterPolicy['header'] = {};
+                this.gridsterPolicy['body'] = {};
+            }
+        }
+    }
+    fetchTabData(tabKeys, fieldViews) {
+        let arrayOfTabKeys = Object.keys(tabKeys);
+        let fieldViewsAsHashMap = {};
+        for (let fieldView of fieldViews) {
+            fieldViewsAsHashMap[fieldView._id] = {
+                x: fieldView.view['1240']?.layout?.x,
+                field_id: fieldView.fields_id,
+            };
+        }
+        for (let key of arrayOfTabKeys) {
+            // console.log('These are the keys', key, fieldViews);
+            let fieldViewIdsInTab = tabKeys[key];
+            //find the tab with minimum x
+            let minTabId = '';
+            let minTabLength = Infinity;
+            for (let fieldViewId of fieldViewIdsInTab) {
+                if (fieldViewsAsHashMap[fieldViewId] != undefined) {
+                    if (fieldViewsAsHashMap[fieldViewId].x < minTabLength) {
+                        minTabId = fieldViewsAsHashMap[fieldViewId].field_id;
+                        minTabLength = fieldViewsAsHashMap[fieldViewId].x;
+                    }
+                }
+            }
+            let data = {
+                tabKey: minTabId,
+                viewMapId: '00000058',
+                tabContainerId: key,
+            };
+            if (data.tabKey && data.viewMapId && data.tabContainerId) {
+                let viewMap = {};
+                let isGeneric = false;
+                if (this.entireTypeViewMap &&
+                    this.entireTypeViewMap._id == data.viewMapId) {
+                    viewMap = structuredClone(this.entireTypeViewMap);
+                }
+                else if (this.entireCommonViewMap &&
+                    this.entireCommonViewMap._id == data.viewMapId) {
+                    isGeneric = true;
+                    viewMap = structuredClone(this.entireCommonViewMap);
+                }
+                let tabChilds = viewMap.view?.body[data.tabContainerId]?.childs;
+                if (tabChilds) {
+                    let tabViewMap = tabChilds[data.tabKey].childs;
+                    console.log('This is the viewMap', tabViewMap);
+                    //canvas wont work directly, table also might not
+                    if (tabViewMap) {
+                        let keys = {};
+                        let fieldViewsIds = [];
+                        getKeysFromObject(tabViewMap, keys, fieldViewsIds, '', [], []);
+                        this.getTabData('', keys, fieldViewsIds, data, isGeneric);
+                        console.log('These are the keys', keys, fieldViewsIds, tabViewMap);
+                    }
+                }
+            }
+        }
+    }
+    widgetReadInType(data) {
+        this.widgetCardFieldsInType.forEach((widgetCard) => {
+            //Get the keys of current viewMap and match the fields received in second API (can there be duplicate keys?)
+            let widgetCardViewMap = this.widgetsViewMapPerCardInType[widgetCard._id];
+            const [fieldKeys, fieldViewIDs, tableKeys, tableViewIDs, canvasKeys] = getKeysFromViewMap(widgetCardViewMap.view, {}, []);
+            let fieldKeyInCurrentViewMap = Object.keys(fieldKeys);
+            this.widgetFieldsInType.forEach((field) => {
+                if (fieldKeyInCurrentViewMap.includes(field.key)) {
+                    let widgetValueInField = widgetCard.value;
+                    if (Array.isArray(widgetValueInField)) {
+                        widgetValueInField = widgetValueInField[0];
+                    }
+                    //we will now find widget data received in API 2 corresponding to the widget with given key/id and present in current viewMap
+                    let matchingWidgetInData = [];
+                    this.canvasKeysInType.forEach((key) => {
+                        let matchingCanvas = data[key];
+                        matchingCanvas.forEach((widgetData) => {
+                            if (widgetData._id == widgetValueInField) {
+                                matchingWidgetInData = widgetData;
+                            }
+                        });
+                    });
+                    let matchingWidget = matchingWidgetInData;
+                    const userCredentials = this.commonService.getUserCredentials();
+                    const readData = {
+                        orgs_id: userCredentials.orgId,
+                        users_id: userCredentials.userId,
+                        roles_id: userCredentials.roleId,
+                        resourceId: matchingWidget?._id,
+                        fields: {},
+                    };
+                    readData.fields[field.key] = 1;
+                    let parameter = `[${matchingWidget?.parameters
+                        ?.map((item) => `'${item}'`)
+                        .join(',')}]`;
+                    let resourceId = `[${matchingWidget?.resourceId
+                        .map((item) => `'${item}'`)
+                        .join(',')}]`;
+                    //!THESE KEYS ARE SUPPOSEDLY HARDCODED IN BACKEND AS WELL THAT IS WHY HARDCODING ON FRONTEND TOO
+                    readData.fields['query'] =
+                        `parameters in ${parameter} and timeRange eq ${matchingWidget?.timeRange} and resourceId in ${resourceId} and source eq '${matchingWidget?.source}' and mathOperation eq '${matchingWidget?.mathOperation}'`;
+                    this.backendService.readWidget(readData).subscribe((read) => {
+                        let options = matchingWidget.options;
+                        options.series.data = read.body.result.data[field.key];
+                        insertOptionsAndDataIntoWidget(widgetCardViewMap.view.body, field.key, options);
+                        this.commonService.setWidgetDataListener(widgetCard._id);
+                    });
+                }
+            });
+        });
+    }
+    widgetReadInCommon(data) {
+        this.widgetCardFieldsInCommon.forEach((widgetCard) => {
+            //Get the keys of current viewMap and match the fields received in second API (can there be duplicate keys?)
+            let widgetCardViewMap = this.widgetsViewMapPerCardInCommon[widgetCard._id];
+            console.log('widgetCardViewMap ', widgetCardViewMap);
+            const [fieldKeys, fieldViewIDs, tableKeys, tableViewIDs, canvasKeys] = getKeysFromViewMap(widgetCardViewMap?.view, {}, []);
+            let fieldKeyInCurrentViewMap = Object.keys(fieldKeys);
+            this.widgetFieldsInCommon.forEach((field) => {
+                if (fieldKeyInCurrentViewMap.includes(field.key)) {
+                    console.log('This is the viewMap');
+                    let widgetValueInField = widgetCard.value;
+                    //we will now find widget data received in API 2 corresponding to the widget with given key/id and present in current viewMap
+                    let matchingWidgetInData = [];
+                    this.canvasKeysInCommon.forEach((key) => {
+                        matchingWidgetInData = data[key].filter((obj) => obj._id == widgetValueInField);
+                    });
+                    let matchingWidget = matchingWidgetInData[0];
+                    const userCredentials = this.commonService.getUserCredentials();
+                    const readData = {
+                        orgs_id: userCredentials.orgId,
+                        users_id: userCredentials.userId,
+                        roles_id: userCredentials.roleId,
+                        resourceId: matchingWidget?._id,
+                        fields: {},
+                    };
+                    readData.fields[field.key] = 1;
+                    let parameter = `[${matchingWidget?.parameters
+                        ?.map((item) => `'${item}'`)
+                        .join(',')}]`;
+                    let resourceId = `[${matchingWidget?.resourceId
+                        .map((item) => `'${item}'`)
+                        .join(',')}]`;
+                    //!THESE KEYS ARE SUPPOSEDLY HARDCODED IN BACKEND AS WELL THAT IS WHY HARDCODING ON FRONTEND TOO
+                    readData.fields['query'] =
+                        `parameters in ${parameter} and timeRange eq ${matchingWidget?.timeRange} and resourceId in ${resourceId} and source eq '${matchingWidget?.source}' and mathOperation eq '${matchingWidget?.mathOperation}'`;
+                    this.backendService.readWidget(readData).subscribe((read) => {
+                        let options = matchingWidget.options;
+                        options.series.data = read.body.result.data[field.key];
+                        insertOptionsAndDataIntoWidget(widgetCardViewMap.view.body, field.key, options);
+                        this.commonService.setWidgetDataListener(widgetCard._id);
+                    });
+                }
+            });
+        });
+    }
+    getCanvasChilds(viewMap, canvasKey) {
+        if (viewMap !== undefined) {
+            for (let obj in viewMap) {
+                if (viewMap[obj].key == canvasKey) {
+                    if (!isNotPresent(viewMap[obj].childs) &&
+                        viewMap[obj].childs !== undefined) {
+                        return viewMap[obj].childs;
+                    }
+                }
+                if (!isNotPresent(viewMap[obj].childs) &&
+                    viewMap[obj].childs !== undefined) {
+                    let result = this.getCanvasChilds(viewMap[obj].childs, canvasKey);
+                    if (result) {
+                        return result;
+                    }
+                }
+            }
+        }
+        return undefined; // explicit return if nothing is found
+    }
+    makePolicy() {
+        this.gridsterPolicy['header'] = structuredClone(this.viewMap.header);
+        makeGridsterPolicy(this.gridsterPolicy['header'], this.fields, this.fieldViews, this.data, 0, 0, 0, this.commonService);
+        this.gridsterPolicy['body'] = structuredClone(this.viewMap.body);
+        if (this.gridsterPolicy['body']) {
+            makeGridsterPolicy(this.gridsterPolicy['body'], this.fields, this.fieldViews, this.data, 0, 0, 0, this.commonService, null, null, null, 'body');
+        }
+        //
+    }
+    returnChilds(elemet) {
+        return Object.keys(elemet || {});
+    }
+    restoreLayoutOfGenericPolicy() {
+        const containerArray = findObjectWithValRepresentation(this.genericGridsterPolicy['body'], '1240', 26, []);
+        const isMagicEnabled = this.isMagicModeEnabled;
+        containerArray.forEach((containerObject) => {
+            const output = fixLayoutWithScreenSize(containerObject['1240'].childs, rowsBasedOnValRepresentation, '1240', isMagicEnabled, this.commonService);
+            const maxHeight = Math.max(output.maxHeight[0], output.maxHeight[1]);
+            containerObject['1240'].layout.rows = Math.ceil(maxHeight * 1.5) + 3;
+            this.genericContainerHeight = maxHeight * 1.5 * 16 + 48;
+        });
+    }
+    restoreLayoutOfTypePolicy() {
+        if (this.gridsterPolicy['body']) {
+            const containerArray = findObjectWithValRepresentation(this.gridsterPolicy['body'], '1240', 26, []);
+            const isMagicEnabled = this.isMagicModeEnabled;
+            // containerKeys.forEach((key) => {
+            containerArray.forEach((containerObject) => {
+                const output = fixLayoutWithScreenSize(containerObject['1240'].childs, rowsBasedOnValRepresentation, '1240', isMagicEnabled, this.commonService);
+                const maxHeight = Math.max(output.maxHeight[0], output.maxHeight[1]);
+                containerObject['1240'].layout.rows = Math.ceil(maxHeight * 1.5) + 5;
+            });
+        }
+    }
+    makeGenericPolicy() {
+        this.genericGridsterPolicy['header'] = structuredClone(this.genericViewMap.header);
+        makeGridsterPolicy(this.genericGridsterPolicy['header'], this.genericFields, this.genericFieldViews, this.genericdata, 0, 0, 0, this.commonService);
+        /**
+         * While adding record or resource we are adding title and hiding fetch button
+         */
+        // if (this.resourceId === 'addRecord' || this.resourceId === 'addResource') {
+        Object.keys(this.genericGridsterPolicy['header']).forEach((gheader) => {
+            if (this.genericGridsterPolicy['header'][gheader] &&
+                this.genericGridsterPolicy['header'][gheader].key === 'name') {
+                if (this.resourceId === 'addRecord') {
+                    this.genericGridsterPolicy['header'][gheader].fValue = 'Add Record';
+                    this.genericGridsterPolicy['header'][gheader]['1240'].fValue =
+                        'Add Record';
+                }
+                else if (this.resourceId === 'addResource') {
+                    const selectTypeElement = this.commonService.getselectElementForAddResource();
+                    if (this.genericGridsterPolicy['header'][gheader]) {
+                        this.genericGridsterPolicy['header'][gheader].fValue =
+                            `Add ${selectTypeElement?.name}`;
+                    }
+                    if (this.genericGridsterPolicy['header'][gheader]['1240']) {
+                        this.genericGridsterPolicy['header'][gheader]['1240'].fValue =
+                            `Add ${selectTypeElement?.name}`;
+                    }
+                }
+                this.nameField = this.genericGridsterPolicy['header'][gheader];
+            }
+            else if (this.genericGridsterPolicy['header'][gheader] &&
+                this.genericGridsterPolicy['header'][gheader].key === 'fetch' &&
+                (this.resourceId === 'addRecord' || this.resourceId === 'addResource')) {
+                if (this.genericGridsterPolicy['header'][gheader]['1240']) {
+                    // this.genericGridsterPolicy['header'][gheader][
+                    //   '1240'
+                    // ].visible.isVisible = false;
+                    this.genericGridsterPolicy['header'][gheader]['1240'].isVisible =
+                        false;
+                }
+                // if (this.genericGridsterPolicy['header'][gheader]) {
+                //   this.genericGridsterPolicy['header'][gheader].visible.isVisible =
+                //     false;
+                //   this.genericGridsterPolicy['header'][gheader].isVisible = false;
+                // }
+            }
+        });
+        // }
+        console.log('Detail component.ts nameField ', this.nameField);
+        if (this.nameField != null && !this.isMagicModeEnabled) {
+            this.setBreadCrumb({ name: this.nameField.fValue }, this.route.url.slice(this.route.url.indexOf('/') + 1, this.route.url.indexOf('?')), this.activatedRoute.snapshot.queryParams);
+        }
+        this.genericGridsterPolicy['body'] = structuredClone(this.genericViewMap.body);
+        makeGridsterPolicy(this.genericGridsterPolicy['body'], this.genericFields, this.genericFieldViews, this.genericdata, 0, 0, 0, this.commonService, null, null, null, 'genericBody');
+    }
+    addRecord(element) {
+        if (this.resourceId == 'addRecord') {
+            let updateFields = {};
+            let formValues = this.commonService.getGlobalFormValue();
+            const differingValue = getNewValuesForDifferingKeys(formValues.oldValue, formValues.newValue, false);
+            let keys = Object.keys(differingValue);
+            let matchingFields = this.findMatchingFields(this.genericGridsterPolicy['body'], keys);
+            if (keys.length > 0) {
+                matchingFields = matchingFields.concat(this.findMatchingFields(this.gridsterPolicy['body'], keys));
+            }
+            let errorMsg = FAILURE;
+            const diffKeys = Object.keys(differingValue);
+            // if (keys.length > 0) {
+            for (let key of diffKeys) {
+                // let unflattenObj = unflattenObject(differingValue[key]);
+                // console.log
+                // updateFields = deepMerge(unflattenObj, updateFields);
+                const foundField = matchingFields.find((item) => item[key]);
+                if (foundField) {
+                    let policyItem = foundField[key];
+                    errorMsg = fieldValidationAccordingToValueType(policyItem, differingValue, key, this.snackBar);
+                    if (errorMsg === FAILURE)
+                        return;
+                }
+            }
+            // }
+            if (errorMsg === SUCCESS) {
+                const userCredentials = this.commonService.getUserCredentials();
+                const updateData = {
+                    orgs_id: userCredentials.orgId,
+                    users_id: userCredentials.userId,
+                    roles_id: userCredentials.roleId,
+                    data: [differingValue],
+                    collection: this.collection,
+                    viewMapId: this.genericViewMapId,
+                    action: 1,
+                    // query: [['_id', 'in', [this.resourceId]]],
+                };
+                if (Object.keys(differingValue).length > 0) {
+                    this.isBodyLoading = true;
+                    if (this.bodyContainer) {
+                        this.gridInits = 0;
+                        this.bodyContainer.nativeElement.style.display = 'none';
+                    }
+                    if (this.timeOutId == undefined)
+                        this.loaderFallBackCondition();
+                    this.backendService.write(updateData).subscribe((result) => {
+                        let apiResponse = returnAPIStatus(result.data);
+                        if (apiResponse.success) {
+                            let error = false;
+                            result.data.forEach((d) => {
+                                if (!API_SUCCESS.includes(d.status)) {
+                                    error = true;
+                                    this.snackBar.openFromComponent(ToasterComponent, showAPIStatus([], d.message, 'write'));
+                                }
+                            });
+                            if (!error) {
+                                this.commonService.resetGlobalFormValue();
+                                const qParams = this.activatedRoute.snapshot.queryParams;
+                                let developerMode = this.commonService.getDeveloperMode();
+                                let developerAccess = this.commonService.getDeveloperAccess();
+                                if (developerMode == true && developerAccess == false) {
+                                    developerMode = false;
+                                    this.commonService.setDeveloperModeSubscription(developerMode);
+                                }
+                                this.snackBar.openFromComponent(ToasterComponent, showAPIStatus(result.data, result.message));
+                                this.route.navigate(['/list'], {
+                                    queryParams: {
+                                        collection: qParams['collection'],
+                                        collectionId: qParams['collectionId'],
+                                        tabId: qParams['tabId'],
+                                        developer: developerMode,
+                                        // key: qParams['key'],
+                                    },
+                                });
+                            }
+                        }
+                        else {
+                            this.isBodyLoading = false;
+                            if (this.bodyContainer) {
+                                this.bodyContainer.nativeElement.style.opacity = '0';
+                                this.bodyContainer.nativeElement.style.display = 'block';
+                                setTimeout(() => {
+                                    this.bodyContainer.nativeElement.style.transition =
+                                        'opacity 0.3s ease-in-out';
+                                    this.bodyContainer.nativeElement.style.opacity = '1';
+                                }, 10); // Small delay to ensure transition works
+                            }
+                            this.snackBar.openFromComponent(ToasterComponent, showAPIStatus([], result.data[apiResponse.failedIndex || 0].message, 'write'));
+                        }
+                    }, (error) => {
+                        this.snackBar.openFromComponent(ToasterComponent, showAPIStatus([], error.error.message));
+                    });
+                }
+                console.log('Add Record has been called');
+            }
+            else {
+                this.snackBar.openFromComponent(ToasterComponent, showAPIStatus([], 'No data to save', 'write'));
+            }
+        }
+        else {
+            this.globalSubmit(element);
+        }
+    }
+    addResource(element) {
+        if (this.resourceId == 'addResource') {
+            let updateFields = {};
+            let formValues = this.commonService.getGlobalFormValue();
+            const differingValue = getNewValuesForDifferingKeys(formValues.oldValue, formValues.newValue, false);
+            let keys = Object.keys(differingValue);
+            let matchingFields = this.findMatchingFields(this.genericGridsterPolicy['body'], keys);
+            if (keys.length > 0) {
+                matchingFields = matchingFields.concat(this.findMatchingFields(this.gridsterPolicy['body'], keys));
+            }
+            let errorMsg = FAILURE;
+            const diffKeys = Object.keys(differingValue);
+            for (let key of diffKeys) {
+                // let unflattenObj = unflattenObject(formValues[key]);
+                // updateFields = deepMerge(unflattenObj, updateFields);
+                // console.log('Add resource has been called', unflattenObj);
+                const foundField = matchingFields.find((item) => item[key]);
+                if (foundField) {
+                    let policyItem = foundField[key];
+                    errorMsg = fieldValidationAccordingToValueType(policyItem, differingValue, key, this.snackBar);
+                    if (errorMsg === FAILURE)
+                        return;
+                }
+            }
+            if (errorMsg === SUCCESS) {
+                let typeCollection = this.collection.substring(0, this.collection.length - 1) + 'types_id';
+                differingValue[typeCollection] = this.resourceType;
+                const userCredentials = this.commonService.getUserCredentials();
+                const updateData = {
+                    orgs_id: userCredentials.orgId,
+                    users_id: userCredentials.userId,
+                    roles_id: userCredentials.roleId,
+                    data: [differingValue],
+                    collection: this.collection,
+                    viewMapId: [this.genericViewMapId],
+                    action: 1,
+                    typeId: this.resourceType,
+                    // query: [['_id', 'in', [this.resourceId]]],
+                };
+                if (this.viewMapId)
+                    updateData.viewMapId.push(this.viewMapId);
+                if (Object.keys(differingValue).length > 0) {
+                    console.log('updated data in global save', updateData);
+                    this.isBodyLoading = true;
+                    if (this.bodyContainer) {
+                        this.gridInits = 0;
+                        this.bodyContainer.nativeElement.style.display = 'none';
+                    }
+                    if (this.timeOutId == undefined)
+                        this.loaderFallBackCondition();
+                    this.backendService.write(updateData).subscribe((result) => {
+                        let apiResponse = returnAPIStatus(result.data);
+                        if (apiResponse.success) {
+                            let error = false;
+                            let developerMode = this.commonService.getDeveloperMode();
+                            let developerAccess = this.commonService.getDeveloperAccess();
+                            if (developerMode == true && developerAccess == false) {
+                                developerMode = false;
+                                this.commonService.setDeveloperModeSubscription(developerMode);
+                            }
+                            result.data.forEach((d) => {
+                                if (!API_SUCCESS.includes(d.status)) {
+                                    error = true;
+                                    this.snackBar.openFromComponent(ToasterComponent, showAPIStatus([], d.message, 'write'));
+                                }
+                            });
+                            if (!error) {
+                                this.snackBar.openFromComponent(ToasterComponent, showAPIStatus(result.data, result.message));
+                                const qParams = this.activatedRoute.snapshot.queryParams;
+                                this.route.navigate(['/list'], {
+                                    queryParams: {
+                                        collection: qParams['collection'],
+                                        collectionId: qParams['collectionId'],
+                                        tabId: qParams['tabId'],
+                                        developer: developerMode,
+                                    },
+                                });
+                                if (!error) {
+                                    const qParams = this.activatedRoute.snapshot.queryParams;
+                                    this.route.navigate(['/list'], {
+                                        queryParams: {
+                                            collection: qParams['collection'],
+                                            collectionId: qParams['collectionId'],
+                                            tabId: qParams['tabId'],
+                                            developer: developerMode,
+                                        },
+                                    });
+                                }
+                            }
+                            else {
+                                this.snackBar.openFromComponent(ToasterComponent, showAPIStatus([], result.data[0].message, 'write'));
+                            }
+                        }
+                        else {
+                            this.isBodyLoading = false;
+                            if (this.bodyContainer) {
+                                this.bodyContainer.nativeElement.style.opacity = '0';
+                                this.bodyContainer.nativeElement.style.display = 'block';
+                                setTimeout(() => {
+                                    this.bodyContainer.nativeElement.style.transition =
+                                        'opacity 0.3s ease-in-out';
+                                    this.bodyContainer.nativeElement.style.opacity = '1';
+                                }, 10); // Small delay to ensure transition works
+                            }
+                            this.snackBar.openFromComponent(ToasterComponent, showAPIStatus([], result.data[apiResponse.failedIndex || 0].message, 'write'));
+                        }
+                    }, (error) => {
+                        console.log('!! error from updateAPI');
+                        this.snackBar.openFromComponent(ToasterComponent, showAPIStatus([], error.error.message));
+                    });
+                }
+            }
+            else {
+                this.snackBar.openFromComponent(ToasterComponent, showAPIStatus([], 'No data to save', 'write'));
+            }
+        }
+        else {
+            this.globalSubmit(element);
+        }
+    }
+    addWidgetModal(element) {
+        if (!this.isMagicModeEnabled) {
+            let canvasFoundInCommon = undefined;
+            let canvasFoundInType = undefined;
+            let modalData = {};
+            //Check where the clicked canvas is present-------------
+            if (this.genericGridsterPolicy !== undefined) {
+                //This function checks if that canvas is present in given viewMap
+                let foundInCommon = returnFieldPresentInViewMap(element.resourceId, this.genericGridsterPolicy['body']);
+                if (foundInCommon !== undefined) {
+                    canvasFoundInCommon = foundInCommon;
+                }
+            }
+            if (this.gridsterPolicy !== undefined && !this.noViewMapFound) {
+                let foundInType = returnFieldPresentInViewMap(element.resourceId, this.gridsterPolicy['body']);
+                if (foundInType !== undefined) {
+                    canvasFoundInType = foundInType;
+                }
+            }
+            if (canvasFoundInCommon !== undefined && canvasFoundInType == undefined) {
+                let widgetDimensions = [];
+                let canvasChilds = Object.keys(canvasFoundInCommon.childs);
+                canvasChilds.forEach((key) => {
+                    widgetDimensions.push(canvasFoundInCommon.childs[key]['1240'].layout);
+                });
+                modalData = {
+                    widgets: structuredClone(Object.values(canvasFoundInCommon.childs)),
+                    dashboard: {
+                        _id: this.resourceId,
+                        canvasKey: canvasFoundInCommon.key,
+                        viewMapId: this.entireCommonViewMap['_id'],
+                        viewMap: this.entireCommonViewMap,
+                    },
+                    collection: this.collection,
+                    typeId: this.viewMapType,
+                    existingWidgetDimension: widgetDimensions,
+                };
+            }
+            else if (canvasFoundInCommon == undefined &&
+                canvasFoundInType !== undefined) {
+                let widgetDimensions = [];
+                let canvasChilds = Object.keys(canvasFoundInType.childs);
+                canvasChilds.forEach((key) => {
+                    widgetDimensions.push(canvasFoundInType.childs[key]['1240'].layout);
+                });
+                modalData = {
+                    widgets: structuredClone(Object.values(canvasFoundInType.childs)),
+                    dashboard: {
+                        _id: this.resourceId,
+                        canvasKey: canvasFoundInType.key,
+                        viewMapId: this.entireTypeViewMap['_id'],
+                        viewMap: this.entireTypeViewMap,
+                    },
+                    collection: this.collection,
+                    typeId: this.viewMapType,
+                    existingWidgetDimension: widgetDimensions,
+                };
+            }
+            else {
+                console.error('No Canvas Found');
+            }
+            //-------------------------------------------------------
+            const addWidgetDialog = this.dialog.open(AddWidgetModalComponent, {
+                height: '75vh',
+                width: '60vw',
+                data: modalData,
+            });
+        }
+    }
+    changePassword(element) {
+        console.log('change password called in detail view');
+        const changePasswordDialog = this.dialog.open(ChangePasswordModalComponent, { height: '29vh', width: '24vw' });
+    }
+    globalFetch(element) {
+        // this.getViewMap();
+        this.isBodyLoading = true;
+        if (this.bodyContainer) {
+            this.gridInits = 0;
+            this.bodyContainer.nativeElement.style.display = 'none';
+        }
+        if (this.timeOutId == undefined)
+            this.loaderFallBackCondition();
+        this.processViewMapResponse(this.getViewMapResult, false, false, element);
+    }
+    globalSubmit(element) {
+        const formValue = this.commonService.getGlobalFormValue();
+        const differingValue = getNewValuesForDifferingKeys(formValue.oldValue, formValue.newValue);
+        console.log('Global Submit has been called', formValue);
+        //make array of keys to match
+        let keysArray = Object.keys(differingValue);
+        //make an array of objects that will store the object matchedof matching keys
+        //traverse through generic gridster policy first and then type specific policy if keysArray is empty
+        //pop the item in keys array if matched and store in saveObjects
+        //now we have a savObjects array that contains the key as well as the valueType
+        //do validations and only then update
+        let matchingFields = this.findMatchingFields(this.genericGridsterPolicy['body'], keysArray);
+        if (keysArray.length > 0) {
+            matchingFields = matchingFields.concat(this.findMatchingFields(this.gridsterPolicy['body'], keysArray));
+        }
+        let errorMsg = SUCCESS;
+        if (!this.isMagicModeEnabled) {
+            // item = structuredClone(item);
+            const diffKeys = Object.keys(differingValue);
+            for (let key of diffKeys) {
+                const foundField = matchingFields.find((item) => item[key]);
+                if (foundField) {
+                    let policyItem = foundField[key];
+                    errorMsg = fieldValidationAccordingToValueType(policyItem, differingValue, key, this.snackBar);
+                    if (errorMsg === FAILURE)
+                        return;
+                }
+            }
+        }
+        // return;
+        if (Object.keys(differingValue).length == 0) {
+            this.snackBar.openFromComponent(ToasterComponent, {
+                duration: 2000,
+                horizontalPosition: 'start',
+                verticalPosition: 'bottom',
+                data: {
+                    isInfo: true,
+                    title: 'No changes to save',
+                },
+            });
+            return;
+        }
+        let value = {};
+        if (isNotPresent(element.partialEdit) || element.partialEdit) {
+            value = differingValue;
+        }
+        else {
+            value = mergeOldandNewValue(formValue.oldValue, formValue.newValue);
+        }
+        if (errorMsg === SUCCESS) {
+            const userCredentials = this.commonService.getUserCredentials();
+            differingValue['_id'] = this.resourceId;
+            let updateData = {
+                orgs_id: userCredentials.orgId,
+                users_id: userCredentials.userId,
+                roles_id: userCredentials.roleId,
+                data: [value],
+                collection: this.collection,
+                typeId: this.viewMapType,
+                viewMapId: [this.genericViewMapId],
+                action: 1,
+                // query: [['_id', 'in', [this.resourceId]]],
+            };
+            // if (this.collection == 'workflows') delete updateData['typeId'];
+            if (this.viewMapId)
+                updateData.viewMapId.push(this.viewMapId);
+            console.log('updated data in global save', updateData);
+            this.isBodyLoading = true;
+            if (this.bodyContainer) {
+                this.gridInits = 0;
+                this.bodyContainer.nativeElement.style.display = 'none';
+            }
+            if (this.timeOutId == undefined)
+                this.loaderFallBackCondition();
+            this.backendService.updateAPI(updateData).subscribe((result) => {
+                let apiResponse = returnAPIStatus(result.data);
+                if (apiResponse.success) {
+                    // console.log('UPDATE API RESULTS ', result);
+                    //!------THERE WAS FLATTEN HERE, WHICH WAS INCORRECT
+                    const updatedData = result.data[0].data;
+                    this.data = { ...this.data, ...updatedData };
+                    this.genericdata = { ...this.genericdata, ...updatedData };
+                    if (this.viewMap) {
+                        this.makePolicy(); //!Need to check
+                        this.restoreLayoutOfTypePolicy();
+                    }
+                    this.makeGenericPolicy();
+                    this.restoreLayoutOfGenericPolicy();
+                    this.commonService.resetGlobalFormValue();
+                    this.snackBar.openFromComponent(ToasterComponent, showAPIStatus(result.data, result.message));
+                }
+                else {
+                    this.snackBar.openFromComponent(ToasterComponent, showAPIStatus([], result.data[apiResponse.failedIndex || 0].message));
+                }
+            }, (error) => {
+                console.log('!! error from updateAPI');
+                this.isBodyLoading = false;
+                if (this.bodyContainer) {
+                    this.bodyContainer.nativeElement.style.opacity = '0';
+                    this.bodyContainer.nativeElement.style.display = 'block';
+                    setTimeout(() => {
+                        this.bodyContainer.nativeElement.style.transition =
+                            'opacity 0.3s ease-in-out';
+                        this.bodyContainer.nativeElement.style.opacity = '1';
+                    }, 10); // Small delay to ensure transition works
+                }
+                this.snackBar.openFromComponent(ToasterComponent, showAPIStatus([], ''));
+            });
+        }
+        return;
+    }
+    findMatchingFields(policy, keys) {
+        let result = []; // Result is now an array of objects
+        for (const fieldid in policy) {
+            const currentField = policy[fieldid];
+            let keyIndex;
+            // Check if the key matches
+            if (currentField.key) {
+                keyIndex = keys.indexOf(currentField.key);
+                if (keyIndex !== -1) {
+                    // Push the entire fieldid element (as an object) into the result array
+                    result.push({ [currentField.key]: currentField });
+                    // Pop the matched key from the keys array
+                    keys.splice(keyIndex, 1);
+                }
+            }
+            // Recursively check childs if they exist
+            if (currentField.childs) {
+                const childResult = this.findMatchingFields(currentField.childs, keys);
+                // Concatenate the child results into the main result array
+                result = result.concat(childResult);
+            }
+            // Stop traversing if no keys are left to match
+            if (keys.length === 0) {
+                break;
+            }
+        }
+        return result;
+    }
+    deleteWidgetField(policy) {
+        const userCredentials = this.commonService.getUserCredentials();
+        const data = {
+            orgs_id: userCredentials.orgId,
+            users_id: userCredentials.userId,
+            roles_id: userCredentials.roleId,
+            collection: 'fields',
+            // query: [
+            //   ['_id', 'in', [policy._id]],
+            //   // more array can be added
+            // ],
+            resourceIds: [policy._id],
+        };
+        this.isBodyLoading = true;
+        if (this.bodyContainer) {
+            this.gridInits = 0;
+            this.bodyContainer.nativeElement.style.display = 'none';
+        }
+        if (this.timeOutId == undefined)
+            this.loaderFallBackCondition();
+        this.backendService.delete(data).subscribe((result) => {
+            console.log('!! response from delete');
+            this.deleteWidgetFieldView(policy);
+        }, (error) => {
+            console.log('!! error from delete');
+        });
+    }
+    deleteWidgetFieldView(policy) {
+        const userCredentials = this.commonService.getUserCredentials();
+        const data = {
+            orgs_id: userCredentials.orgId,
+            users_id: userCredentials.userId,
+            roles_id: userCredentials.roleId,
+            collection: 'fieldviews',
+            // query: [
+            //   ['_id', 'in', [policy.fieldviews_id]],
+            //   // more array can be added
+            // ],
+            resourceIds: [policy.fieldviews_id],
+        };
+        this.backendService.delete(data).subscribe((result) => {
+            this.removeWidgetFromViewMap(policy);
+        }, (error) => { });
+    }
+    removeWidgetFromViewMap(policy) {
+        let removedFieldViewId = false;
+        let updatedViewMap = undefined;
+        if (policy.fieldviews_id) {
+            let presentInCommon = this.checkIfFieldViewIsPresentInViewMap(this.entireCommonViewMap.view.body, policy.fieldviews_id);
+            let presentInType = this.checkIfFieldViewIsPresentInViewMap(this.entireTypeViewMap.view.body, policy.fieldviews_id);
+            //field view could be present in either of the viewMaps
+            if (presentInCommon && !presentInType) {
+                removedFieldViewId = removeFromViewMap(this.entireCommonViewMap.view['body'], policy.fieldviews_id);
+                updatedViewMap = this.entireCommonViewMap;
+            }
+            else if (!presentInCommon && presentInType) {
+                removedFieldViewId = removeFromViewMap(this.entireTypeViewMap.view['body'], policy.fieldviews_id);
+                updatedViewMap = this.entireTypeViewMap;
+            }
+            if (removedFieldViewId) {
+                const userCredentials = this.commonService.getUserCredentials();
+                let data = {
+                    _id: updatedViewMap._id,
+                    view: updatedViewMap.view,
+                };
+                const viewMapToBeUpdated = {
+                    orgs_id: userCredentials.orgId,
+                    users_id: userCredentials.userId,
+                    roles_id: userCredentials.roleId,
+                    data: [data],
+                    action: 1,
+                    collection: 'viewmaps',
+                };
+                // update viewMap
+                this.backendService.updateAPI(viewMapToBeUpdated).subscribe((result) => {
+                    let apiResponse = returnAPIStatus(result.data);
+                    if (apiResponse.success) {
+                        this.updateResource(policy, updatedViewMap, presentInCommon, presentInType);
+                    }
+                    else {
+                        this.snackBar.openFromComponent(ToasterComponent, showAPIStatus([], result.data[apiResponse.failedIndex || 0].message));
+                    }
+                }, (error) => { });
+            }
+        }
+    }
+    updateResource(policy, viewMap, presentInCommon, presentInType) {
+        let widgetIds = [];
+        let widgetCardFields = [];
+        let widgetData;
+        if (presentInCommon && !presentInType) {
+            widgetCardFields = structuredClone(this.widgetCardFieldsInCommon);
+            widgetData = this.widgetDataPerCanvasKeyInCommon;
+        }
+        else if (!presentInCommon && presentInType) {
+            widgetCardFields = structuredClone(this.widgetCardFieldsInType);
+            widgetData = this.widgetDataPerCanvasKeyInType;
+        }
+        let data = {};
+        if (widgetData[policy.canvasId] !== undefined) {
+            widgetData[policy.canvasId].forEach((widgets) => {
+                if (widgets._id !== policy.resourceId) {
+                    widgetIds.push(widgets._id);
+                }
+            });
+        }
+        data['_id'] = this.resourceId;
+        data[policy.canvasId] = widgetIds;
+        const userCredentials = this.commonService.getUserCredentials();
+        const updateData = {
+            orgs_id: userCredentials.orgId,
+            users_id: userCredentials.userId,
+            roles_id: userCredentials.roleId,
+            data: [data],
+            collection: this.collection,
+            viewMapId: viewMap._id,
+            action: 1,
+        };
+        if (this.viewMapType !== undefined) {
+            updateData['typeId'] = this.viewMapType;
+        }
+        this.backendService.updateAPI(updateData).subscribe((result) => {
+            let apiResponse = returnAPIStatus(result.data);
+            if (apiResponse.success) {
+            }
+            else {
+                this.snackBar.openFromComponent(ToasterComponent, showAPIStatus([], result.data[apiResponse.failedIndex || 0].message));
+            }
+            // this.mockGetViewMap();
+        }, (error) => { });
+    }
+    checkIfFieldViewIsPresentInViewMap(viewMap, fieldviews_id) {
+        for (let key in viewMap) {
+            if (viewMap.hasOwnProperty(key)) {
+                // Check if the object has the 'fieldviews_id'
+                if (viewMap[key].fieldviews_id === fieldviews_id) {
+                    return true;
+                }
+                // Recursively search in 'childs' if it exists
+                if (viewMap[key].childs) {
+                    const result = this.checkIfFieldViewIsPresentInViewMap(viewMap[key].childs, fieldviews_id);
+                    if (result) {
+                        return true; // Return true if found in recursion
+                    }
+                }
+            }
+        }
+        // Return false if no match is found at any level
+        return false;
+    }
+    //calls read API for just the tabs
+    getTabData(query, projection, fieldviews_id, tabInfo, isGeneric, element) {
+        console.log('$getting generic view map', isGeneric, structuredClone(element), tabInfo);
+        let newFieldFormat = newGETFormat(projection, '', [], query, '', '', '');
+        const userCredentials = this.commonService.getUserCredentials();
+        const readSource = isNotPresent(element?.readSource)
+            ? 0
+            : element?.readSource;
+        if (Object.keys(newFieldFormat).length > 1) {
+            const data = {
+                orgs_id: userCredentials.orgId,
+                users_id: userCredentials.userId,
+                roles_id: userCredentials.roleId,
+                fields: { ...newFieldFormat, query: `_id eq '${this.resourceId}' ` },
+                fieldViews: fieldviews_id.filter((fv_id) => fv_id != null),
+                conditionSource: `getSource eq ${readSource}`,
+                collection: this.collection,
+            };
+            //this loader should only come in user mode
+            // if (!this.isMagicModeEnabled) {
+            //   this.isLoading = true;
+            //   this.isBodyLoading = true;
+            // }
+            this.backendService.readv4(data).subscribe((result) => {
+                //
+                if (isGeneric) {
+                    this.genericFields.concat(result.result.fields);
+                    this.genericFieldViews.concat(result.result.fieldView);
+                    this.genericdata = { ...this.genericdata, ...result.result.data };
+                    this.commonService.setViewInformation(this.genericFields, this.genericFieldViews, this.genericdata, true);
+                }
+                else {
+                    this.fields.concat(result.result.fields);
+                    this.fieldViews.concat(result.result.fieldView);
+                    this.data = { ...this.data, ...result.result.data };
+                    this.commonService.setViewInformation(this.fields, this.fieldViews, this.data, false);
+                }
+                // makeGridsterPolicy()
+                // ! softCode this later
+                if (isGeneric) {
+                    makeGridsterPolicy(this.genericGridsterPolicy['body'][tabInfo.tabContainerId]['1240']['childs'][tabInfo.tabKey].childs, result.result.fields, result.result.fieldView, this.genericdata, 0, 0, 0, this.commonService);
+                    const containerArray = findObjectWithValRepresentation(this.genericGridsterPolicy['body'][tabInfo.tabContainerId]['1240']['childs'][tabInfo.tabKey].childs, '1240', 26, []);
+                    const isMagicEnabled = this.commonService.getMagicMode();
+                    // containerKeys.forEach((key) => {
+                    containerArray.forEach((containerObject) => {
+                        const output = fixLayoutWithScreenSize(containerObject['1240'].childs, rowsBasedOnValRepresentation, '1240', isMagicEnabled, this.commonService);
+                        const maxHeight = Math.max(output.maxHeight[0], output.maxHeight[1]);
+                        containerObject['1240'].layout.rows =
+                            Math.ceil(maxHeight * 1.5) + 5;
+                    });
+                    tabInfo['type'] = 'policy';
+                    this.commonService.setTabPolicy(tabInfo);
+                    this.commonService.emitGenericGridster(this.genericGridsterPolicy);
+                    if (!this.viewMapType) {
+                        this.commonService.emitGridster(this.genericGridsterPolicy);
+                        //
+                        this.commonService.setMagicModeLoaderListener(false);
+                    }
+                }
+                else {
+                    makeGridsterPolicy(this.gridsterPolicy['body'][tabInfo.tabContainerId]['1240']['childs'][tabInfo.tabKey].childs, result.result.fields, result.result.fieldView, this.data, 0, 0, 0, this.commonService, null, null, null, 'body');
+                    const containerArray = findObjectWithValRepresentation(this.gridsterPolicy['body'][tabInfo.tabContainerId]['1240']['childs'][tabInfo.tabKey].childs, '1240', 26, []);
+                    const isMagicEnabled = this.commonService.getMagicMode();
+                    // containerKeys.forEach((key) => {
+                    containerArray.forEach((containerObject) => {
+                        const output = fixLayoutWithScreenSize(containerObject['1240'].childs, rowsBasedOnValRepresentation, '1240', isMagicEnabled, this.commonService);
+                        const maxHeight = Math.max(output.maxHeight[0], output.maxHeight[1]);
+                        containerObject['1240'].layout.rows =
+                            Math.ceil(maxHeight * 1.5) + 5;
+                    });
+                    tabInfo['type'] = 'policy';
+                    console.log('SETTING TAB POLICY', tabInfo);
+                    this.commonService.setTabPolicy(tabInfo);
+                    this.commonService.emitGridster(this.gridsterPolicy);
+                    //
+                    this.commonService.setMagicModeLoaderListener(false);
+                }
+                console.log('ADDINGAFECTE');
+                addAffectee(this.commonService);
+            }, (error) => {
+                console.log('!! error from read', error);
+                this.commonService.setMagicModeLoaderListener(false);
+                this.isLoading = false;
+            });
+        }
+        else {
+            this.isLoading = false;
+            if (isGeneric) {
+                this.genericGridsterPolicy['header'] = {};
+                this.genericGridsterPolicy['body'] = {};
+            }
+            else {
+                this.gridsterPolicy['header'] = {};
+                this.gridsterPolicy['body'] = {};
+            }
+        }
+    }
+    utcToEpoch(datestring) {
+        const date = new Date(datestring);
+        return Math.floor(date.getTime() / 1000);
+    }
+    throwError(message) {
+        this.snackBar.openFromComponent(ToasterComponent, showAPIStatus([], message));
+    }
+    isNumeric(str) {
+        // Regular expression to check if the string contains only digits
+        const regex = /^\d+$/;
+        return regex.test(str);
+    }
+    isPolicyPresent(policy) {
+        const childKeys = Object.keys(policy);
+        let length = childKeys.length;
+        return length > 0;
+    }
+    loaderFallBackCondition() {
+        //fallback condition if loading not stopped
+        this.timeOutId = setTimeout(() => {
+            let style = this.bodyContainer.nativeElement.style.display;
+            if (this.isBodyLoading && style != 'block') {
+                this.snackBar.openFromComponent(ToasterComponent, {
+                    duration: 5000,
+                    horizontalPosition: 'start',
+                    verticalPosition: 'bottom',
+                    data: {
+                        isError: true,
+                        title: `Something went wrong!`,
+                        message: `Please contact admin`,
+                        textElipsis: false,
+                        element: {
+                            theme: {
+                                'white-space': 'pre-line',
+                                width: '20rem !important',
+                                'line-height': '8px',
+                                'padding-top': '0.5rem',
+                            },
+                        },
+                    },
+                });
+                this.isBodyLoading = false;
+                if (this.bodyContainer) {
+                    this.bodyContainer.nativeElement.style.opacity = '0';
+                    this.bodyContainer.nativeElement.style.display = 'block';
+                    setTimeout(() => {
+                        this.bodyContainer.nativeElement.style.transition =
+                            'opacity 0.3s ease-in-out';
+                        this.bodyContainer.nativeElement.style.opacity = '1';
+                    }, 10); // Small delay to ensure transition works
+                }
+            }
+        }, LOADER_FALLBACK_TIMEOUT);
+    }
+    setBreadCrumb(element, url, queryParams, popped) {
+        const crumb = { name: element.name, url: url, params: queryParams };
+        this.breadcrumb = this.commonService.breadcrumb;
+        console.log('Main component.ts common setBreadCrumb ', this.breadcrumb, ' crumb ', crumb);
+        if (compareUrlAndObject(this.route.url, this.breadcrumb[this.breadcrumb.length - 2])) {
+            console.log('Detail component common if condition');
+            popped = JSON.parse(sessionStorage.getItem('poppedItem')) || [];
+            popped?.push(this.breadcrumb[this.breadcrumb.length - 1]);
+            this.breadcrumb = this.breadcrumb.splice(0, this.breadcrumb.length - 1);
+        }
+        else {
+            const lastCrumb = this.breadcrumb[this.breadcrumb.length - 1];
+            const secondLastCrumb = this.breadcrumb[this.breadcrumb.length - 2];
+            // let poppedItems : BreadcrumbInterface [] = []
+            console.log('Detail component else common is here', lastCrumb);
+            // crumb.url != lastCrumb.url ||
+            if (!this.breadcrumb.length ||
+                (lastCrumb &&
+                    crumb &&
+                    lastCrumb.params.collectionId != crumb.params.collectionId) ||
+                lastCrumb.params.tabId != crumb.params.tabId ||
+                (secondLastCrumb &&
+                    secondLastCrumb.url == 'graphical' &&
+                    crumb.url == lastCrumb.url) ||
+                (crumb.url != lastCrumb.url &&
+                    crumb.params.collectionId == lastCrumb.params.collectionId)) {
+                console.log('Detail component.ts common else inside if stasified');
+                if ((secondLastCrumb &&
+                    secondLastCrumb.url == 'graphical' &&
+                    crumb.url == lastCrumb.url) ||
+                    (lastCrumb.params.collectionId != crumb.params.collectionId &&
+                        lastCrumb.params.tabId != crumb.params.tabId)) {
+                    this.breadcrumb.pop();
+                }
+                console.log('Detail component.ts common breadcrumb ', this.breadcrumb);
+                this.breadcrumb.push(crumb);
+            }
+        }
+        this.commonService.setBreadcrumb(this.breadcrumb, popped);
+    }
+    showReport(element) {
+        if (this.reportHtml) {
+            // Create a Blob URL for the HTML content
+            const blob = new Blob([this.reportHtml], { type: 'text/html' });
+            const url = URL.createObjectURL(blob);
+            // Open the report in a new tab
+            window.open(url, '_blank');
+        }
+        else {
+            // alert('No report available, Run a test first.');
+            this.snackBar.openFromComponent(ToasterComponent, {
+                duration: 5000,
+                horizontalPosition: 'start',
+                verticalPosition: 'bottom',
+                data: {
+                    isError: true,
+                    title: `No report available`,
+                    message: `Run a test first.`,
+                },
+            });
+        }
+    }
+};
+__decorate([
+    ViewChild('bodyContainer')
+], DetailViewComponent.prototype, "bodyContainer", void 0);
+DetailViewComponent = __decorate([
+    Component({
+        selector: 'app-detail-view',
+        templateUrl: './detail-view.component.html',
+        styleUrls: ['./detail-view.component.scss'],
+    })
+], DetailViewComponent);
+export { DetailViewComponent };
+//# sourceMappingURL=detail-view.component.js.map
