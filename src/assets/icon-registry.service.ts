@@ -12,6 +12,31 @@ export class IconRegistryService {
     private sanitizer: DomSanitizer,
   ) {}
   registerIconsFromSVG() {
+
+   this.iconRegistry.addSvgIcon(
+      'downArrow2',
+      this.sanitizer.bypassSecurityTrustResourceUrl(
+        '../assets/images/downArrow2.svg', //svg resource
+      ),
+    );
+    this.iconRegistry.addSvgIcon(
+      'plusSign',
+      this.sanitizer.bypassSecurityTrustResourceUrl(
+        '../assets/images/plusIcon.svg', //svg resource
+      ),
+    );
+    this.iconRegistry.addSvgIcon(
+      'minusSign',
+      this.sanitizer.bypassSecurityTrustResourceUrl(
+        '../assets/images/minusIcon.svg', //svg resource
+      ),
+    );
+    this.iconRegistry.addSvgIcon(
+      'heading',
+      this.sanitizer.bypassSecurityTrustResourceUrl(
+        '../assets/images/heading.svg', //svg resource
+      ),
+    );
     this.iconRegistry.addSvgIcon(
       'file',
       this.sanitizer.bypassSecurityTrustResourceUrl(

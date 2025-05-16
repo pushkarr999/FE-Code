@@ -141,7 +141,7 @@ export class InviteModalComponent {
   }
   element = {
     '1240': {
-      isVisible:true,
+      isVisible: true,
       valRepresentation: 37,
       layout: {
         x: 0,
@@ -153,22 +153,22 @@ export class InviteModalComponent {
         width: '100%',
       },
 
-    visibility: 3,
-    valueType: 3,
-    fValue: '',
-    key: 'rolesDropdownInInviteUser',
-    fIcon: 'removeUC',
-    relation: {
-      source: 'roles',
-      projectionKey: 'name',
-      queryKey: '_id',
-    },
-    edit: {
-      isEditable: true,
-    },
-    'edit.isEditable': true,
-    fType: 7,
-    placeHolder: 'Select a role',
+      visibility: 3,
+      valueType: 3,
+      fValue: '',
+      key: 'rolesDropdownInInviteUser',
+      fIcon: 'removeUC',
+      relation: {
+        source: 'roles',
+        projectionKey: 'name',
+        queryKey: '_id',
+      },
+      edit: {
+        isEditable: true,
+      },
+      'edit.isEditable': true,
+      fType: 7,
+      placeHolder: 'Select a role',
     },
     visibility: 3,
     valueType: 3,
@@ -205,7 +205,7 @@ export class InviteModalComponent {
         'font-weight': '400',
       },
       edit: { isEditable: true },
-      isVisible:true,
+      isVisible: true,
       valRepresentation: 2,
     },
   };

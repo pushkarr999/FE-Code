@@ -861,7 +861,6 @@ export class GraphicalViewComponent implements OnInit, OnDestroy {
           (obj: any) => obj._id == widgetCardId,
         )[0];
         let widgetCardWidgetId = widgetCardField.value;
-
         let widgetCardViewMap = this.widgetsViewMapPerCard[widgetCardId];
         let widgetData = data[this.canvasKeys[0]].filter(
           (obj: any) => obj._id == widgetCardWidgetId,

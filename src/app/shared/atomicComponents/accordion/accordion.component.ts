@@ -41,6 +41,7 @@ import {
   removeFromViewMap,
   findFieldInPolicy,
   showAPIStatus,
+  returnAPIStatus,
 } from 'src/app/utilities/helpers';
 import { EnumInterface } from 'src/app/utilities/interfaces/common.interface';
 import FieldInterface from 'src/app/utilities/interfaces/field.interface';
@@ -68,6 +69,12 @@ export class AccordionComponent implements AfterViewInit {
   @Input() gridKey!: string; // what is parent of formBuilder component
   @Input() viewMap!: ViewMapInterface;
   @Input() gridFieldKey!: string;
+
+  isLoading!: boolean;
+  droppedFieldView: any; //dropped field view for change event
+  updatedViewMap: any;
+  accordionChangeDueToReorder: boolean = false;
+  formFieldChangeDueToIncorrectDrop: boolean = false;
 
   accordionDropSubscription!: Subscription;
   accordionDeleteSubscription!: Subscription;
@@ -101,11 +108,13 @@ export class AccordionComponent implements AfterViewInit {
   VAL_REPRESENTATION: EnumInterface = VAL_REPRESENTATION;
   grid!: GridStack;
   expansionPanelIcon: FieldInterface = {
-    fValue: 'downArrow',
     key: 'expansionPanel',
-    theme: {
-      height: '12px',
-      width: '12px',
+    1240: {
+      fValue: 'downArrow2',
+      theme: {
+        height: '12px',
+        width: '12px',
+      },
     },
   };
   rows: number = 1;
@@ -125,6 +134,7 @@ export class AccordionComponent implements AfterViewInit {
 
   totalChangeEventsAfterAccordionDelete: number = 0;
   accordionChangeDueToDelete: boolean = false;
+  accordionChangeDueToCreate: boolean = false;
   dynamicallyAddedStyle!: any;
 
   accordionChangeDueToIncorrectDrop: boolean = false;
@@ -134,6 +144,8 @@ export class AccordionComponent implements AfterViewInit {
   accordionInitialzed = false;
   droppedElement: any;
   getMagicModeToggleSubscription!: Subscription;
+  createdField!: any[];
+  createdFieldView!: any[];
   constructor(
     private commonService: CommonService,
     private renderer: Renderer2,
@@ -155,6 +167,11 @@ export class AccordionComponent implements AfterViewInit {
 
     if (this.child !== undefined && this.child !== null) {
       this.numberOfChilds = Object.keys(this.child).length;
+      if (this.numberOfChilds > 0) {
+        // for(let eachChild of Object.keys(this.child)){
+        //   this.child[eachChild]['1240'].fIcon = '9j5%4$12@31';
+        // }
+      }
     } else {
       this.numberOfChilds = 0;
     }
@@ -181,6 +198,7 @@ export class AccordionComponent implements AfterViewInit {
         ) {
           console.log('Inside first if');
           this.commonService.handleSelect({
+            parentGrid: 'accordion',
             field: this.child[elementKey.key],
             action: 'edit',
           });
@@ -190,7 +208,7 @@ export class AccordionComponent implements AfterViewInit {
           const element = document.getElementById(
             elementKey.key + this.gridKey + 'accordion',
           );
-          this.commonService.setMagicModeLoaderListener(true);
+          // this.commonService.setMagicModeLoaderListener(true);
           if (element !== undefined)
             this.renderer.setStyle(element, 'border', '1px solid #30D5C8');
         }
@@ -416,12 +434,12 @@ export class AccordionComponent implements AfterViewInit {
       } else {
         this.magicModeEnabled = false;
       }
-      this.initializeGrisStack();
+      // this.initializeGrisStack();
       if (!this.magicModeEnabled) {
         this.expansionPanelClosed();
       }
       if (this.magicModeEnabled) {
-        this.gridstackEventListeners();
+        // this.gridstackEventListeners();
       } else {
         this.gridstackBlockEventListeners();
         // setTimeout(() => {
@@ -488,11 +506,11 @@ export class AccordionComponent implements AfterViewInit {
                 resourceIds: [element._id],
               };
             }
+            this.commonService.setMagicModeLoaderListener(true);
             this.backendService.delete(data).subscribe(
               (result) => {
                 console.log('!! response from delete', result);
                 let removedFieldViewId = false;
-
                 this.snackBar.openFromComponent(
                   ToasterComponent,
                   showAPIStatus(
@@ -545,31 +563,70 @@ export class AccordionComponent implements AfterViewInit {
                   // update viewMap
                   this.backendService.updateAPI(viewMapToBeUpdated).subscribe(
                     (result) => {
-                      console.log(
-                        '!! response from updateAPI',
-                        result,
-                        element._id,
-                        objectKeys,
-                      );
-                      this.commonService.setCompleteViewMap(
-                        result.data[0].data,
-                      );
-                      this.grid.removeWidget(widget);
-                      if (element._id == objectKeys[objectKeys.length - 1]) {
-                        if (this.element._id)
-                          this.commonService.setHandleAccordionDelete(
+                      let apiResponse = returnAPIStatus(result.data);
+                      if (apiResponse.success) {
+                        this.updatedViewMap = result.data[0].data;
+
+                        console.log(
+                          '!! response from updateAPI',
+                          result,
+                          element._id,
+                          objectKeys,
+                        );
+                        this.commonService.setCompleteViewMap(
+                          result.data[0].data,
+                        );
+                        this.grid.removeWidget(widget);
+                        if (element._id == objectKeys[objectKeys.length - 1]) {
+                          // if (this.element._id)
+                          // this.commonService.setHandleAccordionDelete(
+                          //   this.element._id
+                          // );
+                        }
+                        if (this.accordionChangeDueToDelete) {
+                          console.log(
+                            'Accordion change due to delete',
+                            this.accordionChangeDueToDelete,
                             this.element._id,
                           );
+                          // this.totalChangeEventsAfterAccordionDelete--;
+                          // if (this.totalChangeEventsAfterAccordionDelete == 0) {
+                          this.accordionChangeDueToDelete = false;
+
+                          if (this.element._id) {
+                            this.commonService.setUpdateDataInPolicyListener({
+                              type: 'delete',
+                              data: {
+                                viewMap: this.updatedViewMap,
+                                fieldViews: [],
+                              },
+                            });
+                            this.commonService.setMagicModeLoaderListener(
+                              false,
+                            );
+
+                            //   }
+                            // }
+                          }
+                        }
+                        // this.notifyMain();
+                        this.snackBar.openFromComponent(
+                          ToasterComponent,
+                          showAPIStatus(
+                            result.data || [{ isSuccess: true }],
+                            result.message || result.body.message,
+                            'Update',
+                          ),
+                        );
+                      } else {
+                        this.snackBar.openFromComponent(
+                          ToasterComponent,
+                          showAPIStatus(
+                            [],
+                            result.data[apiResponse.failedIndex || 0].message,
+                          ),
+                        );
                       }
-                      // this.notifyMain();
-                      this.snackBar.openFromComponent(
-                        ToasterComponent,
-                        showAPIStatus(
-                          result.data || [{ isSuccess: true }],
-                          result.message || result.body.message,
-                          'Update',
-                        ),
-                      );
                     },
                     (error: any) => {
                       console.log('!! error from updateAPI', error);
@@ -607,11 +664,16 @@ export class AccordionComponent implements AfterViewInit {
       this.magicModeEnabled = false;
     }
     this.appIcon = {
-      fValue: this.element.fIcon,
-      key: 'icon' + this.element.key,
-      theme: {
-        height: '16px',
+      1240: {
+        fValue: this.element.fIcon,
+        theme: {
+          height: '16px',
+          width: '16px',
+          // stroke:'#495057 !important',
+          // fill:'#495057 !important',
+        },
       },
+      key: 'icon' + this.element.key,
     };
   }
 
@@ -619,6 +681,9 @@ export class AccordionComponent implements AfterViewInit {
     setTimeout(() => {
       // this.initializeGrisStack();
     }, 100);
+
+    //! WE CAN REMOVE THIS
+
     this.ngZone.runOutsideAngular(() => {
       setTimeout(() => {
         this.ngZone.run(() => {
@@ -630,24 +695,30 @@ export class AccordionComponent implements AfterViewInit {
   ngOnChanges(changes: SimpleChanges) {
     if (changes['element'] && this.child) {
       setTimeout(() => {
+        console.log('accordion changes', this.child, this.element);
+        this.isLoading = true;
+        // this.child = structuredClone(this.child);
+        setTimeout(() => {
+          this.isLoading = false;
+        }, 2000);
         this.initializeGrisStack();
       }, 100);
     }
   }
 
   onMouseOver(event: MouseEvent, target: HTMLElement) {
-    console.log('entered mouseover event');
+    // console.log('entered mouseover event');
     this.onMouseOverToggle = true;
   }
 
   onMouseLeave(event: MouseEvent, target: HTMLElement) {
-    console.log('entered mouseleave event');
+    // console.log('entered mouseleave event');
     this.onMouseOverToggle = false;
   }
 
   private initializeGrisStack(): void {
     let element = document.getElementById(this.element._id || '');
-    console.log('Element in initialize gridstack ', element);
+    console.log('Element in initialize gridstack ', element, this.element._id);
     if (element) {
       console.log('This is the gridstack', this.grid);
       if (this.grid) {
@@ -661,12 +732,22 @@ export class AccordionComponent implements AfterViewInit {
         handle: '.drag',
         disableDrag: false,
         disableResize: true,
-        cellHeight: 38, // !THIS IS IN USE
+        cellHeight: 44, // !THIS IS IN USE
         margin: 0,
         minRow: policyKeys.length + 1,
         maxRow: policyKeys.length + 1,
         float: false,
-        acceptWidgets: true,
+        // acceptWidgets: true,
+        acceptWidgets: function (el) {
+          let id = el.getAttribute('id') || '0';
+          let contentElement = el.querySelector('.grid-stack-content');
+          let gridId: string = contentElement ? contentElement.id : '';
+          console.log('contentElement ', contentElement);
+          const valRep = contentElement?.getAttribute('valRep');
+          //   // const field = policy['body'][fieldId];
+          // const field = findFieldInPolicy(policy['body'], fieldId as string);
+          return valRep == '3' || id == 'newFields' || id == 'existingField';
+        },
         draggable: {
           handle: '.drag',
           scroll: true,
@@ -679,7 +760,7 @@ export class AccordionComponent implements AfterViewInit {
       if (!this.magicModeEnabled) {
         console.log('ROW: magic mode');
         // ACCORDION SHOULD NOT HAVE EMPTY ROW IN USER MODE
-        rowOptions.minRow = policyKeys.length;
+        rowOptions.minRow = this.calculateMinRows(this.child);
         rowOptions.maxRow = policyKeys.length;
       }
       this.grid = GridStack.init(rowOptions, element);
@@ -728,13 +809,15 @@ export class AccordionComponent implements AfterViewInit {
       // ACCORDION SHOULD NOT HAVE EMPTY ROW IN USER MODE
       this.rowOptions.minRow = policyKeys.length;
       this.rowOptions.maxRow = policyKeys.length;
+
+      console.log('ROW: magic mode', this.rowOptions.minRow);
     }
     // this.initializeGridStack();
   }
 
   gridstackEventListeners() {
     if (this.magicModeEnabled && this.grid) {
-      console.log('Listening to events in form');
+      console.log('Listening to events in accordion');
       this.listeningGridEvents = true;
       this.grid.setStatic(false);
 
@@ -742,6 +825,7 @@ export class AccordionComponent implements AfterViewInit {
       // this.grid.disable(false); // ! COULD NOT DRAG MODELS BEACUSE OF THIS
 
       this.grid.on('change', (event: Event, items: GridStackNode[]) => {
+        console.log('This is the changed item accordion ', items);
         let changedItems: any = {};
         items.forEach((item: GridStackNode) => {
           console.log('This is change', item);
@@ -755,8 +839,8 @@ export class AccordionComponent implements AfterViewInit {
         });
         console.log('These are changed items', changedItems);
         if (this.accordionChangeDueToDelete) {
-          this.totalChangeEventsAfterAccordionDelete =
-            Object.keys(changedItems).length;
+          // this.totalChangeEventsAfterAccordionDelete =
+          //   Object.keys(changedItems).length;
         }
         this.changedItems = { ...this.changedItems, ...changedItems };
         if (
@@ -910,7 +994,10 @@ export class AccordionComponent implements AfterViewInit {
         },
       );
       this.grid.on('dragstart', (event: Event, el: GridItemHTMLElement) => {
-        console.log('entered grid dragstart', event, el);
+        console.log('entered grid dragstart', event);
+        this.accordionChangeDueToReorder = true;
+        this.formFieldChangeDueToIncorrectDrop = false;
+
         this.commonService.setWidgetDragStart(event, el);
       });
       this.grid.on('dragstop', (event: Event, el: GridItemHTMLElement) => {
@@ -922,6 +1009,9 @@ export class AccordionComponent implements AfterViewInit {
           this.renderer.removeChild(this.grid.el, this.dynamicallyAddedStyle);
           this.dynamicallyAddedStyle = null; // Reset reference
         }
+        setTimeout(() => {
+          this.accordionChangeDueToReorder = false;
+        }, 5000);
         this.commonService.setWidgetDragStop(event, el);
       });
     }
@@ -991,7 +1081,7 @@ export class AccordionComponent implements AfterViewInit {
         this.createSchema(data, fieldViews);
         // this.createFields(fields, fieldViews);
       }
-      this.commonService.changePage(0);
+      // this.commonService.changePage(0);
     });
   }
 
@@ -1013,6 +1103,7 @@ export class AccordionComponent implements AfterViewInit {
     this.backendService.createSchema(data).subscribe(
       (result: any) => {
         console.log('!! response from write', result);
+        this.accordionChangeDueToCreate = true;
         this.snackBar.openFromComponent(
           ToasterComponent,
           showAPIStatus(
@@ -1021,6 +1112,12 @@ export class AccordionComponent implements AfterViewInit {
             'create',
           ),
         );
+        this.createdField = [];
+        for (let field of result.result.modal) {
+          this.createdField.push({
+            data: field,
+          });
+        }
         // let fields_id=result.result.modal[0]._id;
         // fieldViews={...fieldViews,fields_id: fields_id}
         console.log('FIELDVIEW IN CREATEFIELDVIEW', fieldViews);
@@ -1089,6 +1186,12 @@ export class AccordionComponent implements AfterViewInit {
     });
   }
   accordionChanged(changedItem: any) {
+    console.log(
+      'This is the changed item accordion',
+      this.accordionChangeDueToDelete,
+      this.accordionChangeDueToIncorrectDrop,
+      this.modelWidgetDropped,
+    );
     let changedKeys = Object.keys(changedItem);
 
     let allGridItems = this.grid.getGridItems().reduce(
@@ -1252,11 +1355,18 @@ export class AccordionComponent implements AfterViewInit {
           console.log('ELSE CHILD LAYOUT ', allGridItems[key]);
         }
       });
-      changedKeys.forEach((key: string) => {
-        console.log('Accordion changed event ', key);
-        console.log('Accordion change event gridster ', this.gridsterPolicy);
+
+      console.log(
+        'This is the changed item accordion',
+        changedItem,
+        changedKeys,
+      );
+      let changedData: any = [];
+      //use changedkeys to make fieldview data to update (stored in changedData)
+      this.droppedFieldView = {};
+      changedKeys.forEach((key: string, ind: number) => {
+        console.log('Accordion changed event ', key, this.child[key]);
         if (this.child[key] !== undefined) {
-          changedItem[key] = allGridItems[key];
           let fields: FieldInterface = {};
           let fieldViews: FieldInterface = {};
           let extra = {};
@@ -1274,60 +1384,259 @@ export class AccordionComponent implements AfterViewInit {
             fieldViews['1240'].layout.rows = changedItem[key].h;
             fieldViews['1240'].layout.cols = changedItem[key].w;
           }
-          console.log('Gridster polic key ', this.child[key]);
+
           if (this.child[key].fieldviews_id != undefined) {
-            const userCredentials = this.commonService.getUserCredentials();
-            const fieldViewData = {
-              orgs_id: userCredentials.orgId,
-              // departments_id: '00000001',
-              users_id: userCredentials.userId,
-              roles_id: userCredentials.roleId,
-              data: { view: { ...fieldViews } },
-              collection: 'fieldviews',
-              // "viewMapId": "00000001",
-              query: [['_id', 'in', [this.child[key].fieldviews_id]]],
-            };
-            // this.commonService.setMagicModeLoaderListener(true);
-            this.backendService.updateAPI(fieldViewData).subscribe(
-              (fieldViewResult: any) => {
-                console.log('!! response from updateAPI', fieldViewResult);
-                this.snackBar.openFromComponent(
-                  ToasterComponent,
-                  showAPIStatus(
-                    fieldViewResult.data || [{ isSuccess: true }],
-                    fieldViewResult.message,
-                    'Update',
-                  ),
-                );
-                if (this.accordionChangeDueToDelete) {
-                  this.totalChangeEventsAfterAccordionDelete--;
-                  if (this.totalChangeEventsAfterAccordionDelete == 0) {
-                    this.accordionChangeDueToDelete = false;
-                    if (this.element._id) {
-                      this.commonService.setHandleAccordionDelete(
-                        this.element._id,
-                      );
-                      this.commonService.setMagicModeLoaderListener(false);
-                      console.log('Change form now');
-                    }
-                  }
-                }
-                console.log('field updated', fieldViewResult);
-              },
-              (error: any) => {
-                console.log('!! error from updateAPI', error);
-                this.commonService.setMagicModeLoaderListener(false);
-                this.snackBar.openFromComponent(
-                  ToasterComponent,
-                  showAPIStatus([], error.error.message, 'Update'),
-                );
-                console.log('error while updating', error);
-              },
-            );
+            changedData.push({
+              view: { ...fieldViews },
+              _id: this.child[key].fieldviews_id,
+            });
           }
-          console.log('This is the changed fieldview', fieldViews);
+          //console.log('This is the changed fieldview', fieldViews);
         }
       });
+
+      //call update
+      if (changedData.length > 0) {
+        // if (!this.dialogFieldDropped) {
+        this.commonService.setMagicModeLoaderListener(true);
+        // }
+        const userCredentials = this.commonService.getUserCredentials();
+        const fieldViewData = {
+          orgs_id: userCredentials.orgId,
+          users_id: userCredentials.userId,
+          roles_id: userCredentials.roleId,
+          action: 1,
+          data: changedData,
+          collection: 'fieldviews',
+          // "viewMapId": "00000001",
+          // query: [['_id', 'in', [this.child[key].fieldviews_id]]],
+        };
+
+        this.backendService.updateAPI(fieldViewData).subscribe(
+          (fieldViewResult: any) => {
+            //console.log('!! response from updateAPI', fieldViewResult);
+            let apiResponse = returnAPIStatus(fieldViewResult.data);
+            if (apiResponse.success) {
+              // if (!this.dialogFieldDropped) {
+              this.snackBar.openFromComponent(
+                ToasterComponent,
+                showAPIStatus(
+                  fieldViewResult.data || [{ isSuccess: true }],
+                  fieldViewResult.message,
+                  'update',
+                ),
+              );
+              // }
+              //on sucess, update policy based on action
+              if (this.accordionChangeDueToReorder) {
+                console.log(
+                  'Accordion change due to reorder',
+                  this.accordionChangeDueToReorder,
+                  this.element._id,
+                );
+                this.accordionChangeDueToReorder = false;
+                this.commonService.setUpdateDataInPolicyListener({
+                  type: 'reorder',
+                  data: {
+                    update: fieldViewResult.data,
+                  },
+                });
+                this.commonService.setMagicModeLoaderListener(false);
+              }
+              // if (this.formFieldChangeDueToDrop) {
+              //   this.formFieldChangeDueToDrop = false;
+              //   this.commonService.setUpdateDataInPolicyListener({
+              //     type: 'create',
+              //     data: {
+              //       viewMap: this.updatedViewMap,
+              //       fieldViews: this.createdFieldView,
+              //       field: this.createdField,
+              //       update: fieldViewResult.data,
+              //     },
+              //   });
+              //   this.commonService.setMagicModeLoaderListener(false);
+              // }
+              // console.log(
+              //   'This is the updated data',
+              //   structuredClone(this.formFieldChangeDueToDelete),
+              //   structuredClone(this.formFieldChangeDueToDrop),
+              // );
+              // if (
+              //   !this.formFieldChangeDueToDelete &&
+              //   !this.formFieldChangeDueToDrop
+              // ) {
+              //   this.commonService.setMagicModeLoaderListener(false);
+              // }
+              // if (this.accordionChangeDueToDelete) {
+              //   this.formFieldChangeDueToDelete = false;
+              //   this.commonService.setMagicModeLoaderListener(false);
+              //   if (this.element._id) {
+              //     this.commonService.setUpdateDataInPolicyListener({
+              //       type: 'delete',
+              //       data: {
+              //         viewMap: this.updatedViewMap,
+              //         fieldViews: fieldViewResult.data,
+              //       },
+              //     });
+              //     // this.commonService.setHandleFormDelete(this.element._id);
+              //     //console.log('Change form now');
+              //   }
+              // }
+              else if (this.accordionChangeDueToDelete) {
+                console.log(
+                  'Accordion change due to delete',
+                  this.accordionChangeDueToDelete,
+                  this.element._id,
+                );
+                // this.totalChangeEventsAfterAccordionDelete--;
+                // if (this.totalChangeEventsAfterAccordionDelete == 0) {
+                this.accordionChangeDueToDelete = false;
+
+                if (this.element._id) {
+                  this.commonService.setUpdateDataInPolicyListener({
+                    type: 'delete',
+                    data: {
+                      viewMap: this.updatedViewMap,
+                      fieldViews: fieldViewResult.data,
+                    },
+                  });
+                  this.commonService.setMagicModeLoaderListener(false);
+
+                  //   }
+                  // }
+                }
+
+                // setTimeout(() => {
+
+                //   if (this.element._id) {
+                //     this.commonService.setHandleAccordionDelete(
+                //       this.element._id,
+                //     );
+                //     this.commonService.setMagicModeLoaderListener(false);
+                //     console.log('Change form now');
+                //   }
+
+                //         }, 2000);
+              } else if (this.accordionChangeDueToCreate) {
+                this.accordionChangeDueToCreate = false;
+                this.commonService.setUpdateDataInPolicyListener({
+                  type: 'create',
+                  data: {
+                    // viewMap: this.updatedViewMap,
+                    fieldViews: this.createdFieldView,
+                    viewMap: this.updatedViewMap,
+                    // fieldViews: this.createdFieldView,
+                    field: this.createdField,
+                    update: fieldViewResult.data || [],
+                  },
+                });
+                this.commonService.setMagicModeLoaderListener(false);
+              }
+              console.log('field updated', fieldViewResult);
+              // this.commonService.setMagicModeLoaderListener(false);
+            } else {
+              this.commonService.setMagicModeLoaderListener(false);
+              this.snackBar.openFromComponent(
+                ToasterComponent,
+                showAPIStatus(
+                  [],
+                  fieldViewData.data[apiResponse.failedIndex || 0].message,
+                  'Update',
+                ),
+              );
+            }
+          },
+          (error: any) => {
+            this.commonService.setMagicModeLoaderListener(false);
+
+            // if (!this.dialogFieldDropped) {
+            this.snackBar.openFromComponent(
+              ToasterComponent,
+              showAPIStatus([], error.error.message),
+            );
+            // }
+          },
+        );
+      }
+
+      // return
+      // changedKeys.forEach((key: string) => {
+      //   console.log('Accordion changed event ', key);
+      //   console.log('Accordion change event gridster ', this.gridsterPolicy);
+      //   if (this.child[key] !== undefined) {
+      //     changedItem[key] = allGridItems[key];
+      //     let fields: FieldInterface = {};
+      //     let fieldViews: FieldInterface = {};
+      //     let extra = {};
+      //     getBifurcatedDataFromField(
+      //       flattenObj(this.child[key]),
+      //       fields,
+      //       fieldViews,
+      //       extra,
+      //     );
+      //     fieldViews = unflattenObject(fieldViews);
+
+      //     if (fieldViews['1240'].layout !== undefined) {
+      //       fieldViews['1240'].layout.x = changedItem[key].x;
+      //       fieldViews['1240'].layout.y = changedItem[key].y;
+      //       fieldViews['1240'].layout.rows = changedItem[key].h;
+      //       fieldViews['1240'].layout.cols = changedItem[key].w;
+      //     }
+      //     console.log('Gridster polic key ', this.child[key]);
+      //     if (this.child[key].fieldviews_id != undefined) {
+      //       const userCredentials = this.commonService.getUserCredentials();
+      //       const fieldViewData = {
+      //         orgs_id: userCredentials.orgId,
+      //         // departments_id: '00000001',
+      //         users_id: userCredentials.userId,
+      //         roles_id: userCredentials.roleId,
+      //         data: [{ view: { ...fieldViews } ,_id:this.child[key].fieldviews_id}],
+      //         action: 1,
+      //         collection: 'fieldviews',
+      //         // "viewMapId": "00000001",
+      //         // query: [['_id', 'in', [this.child[key].fieldviews_id]]],
+      //       };
+      //       // this.commonService.setMagicModeLoaderListener(true);
+      //       this.backendService.updateAPI(fieldViewData).subscribe(
+      //         (fieldViewResult: any) => {
+      //           console.log('!! response from updateAPI', fieldViewResult);
+      //           this.snackBar.openFromComponent(
+      //             ToasterComponent,
+      //             showAPIStatus(
+      //               fieldViewResult.data || [{ isSuccess: true }],
+      //               fieldViewResult.message,
+      //               'Update',
+      //             ),
+      //           );
+      //           if (this.accordionChangeDueToDelete) {
+      //             this.totalChangeEventsAfterAccordionDelete--;
+      //             if (this.totalChangeEventsAfterAccordionDelete == 0) {
+      //               this.accordionChangeDueToDelete = false;
+      //               if (this.element._id) {
+      //                 this.commonService.setHandleAccordionDelete(
+      //                   this.element._id,
+      //                 );
+      //                 this.commonService.setMagicModeLoaderListener(false);
+      //                 console.log('Change form now');
+      //               }
+      //             }
+      //           }
+      //           console.log('field updated', fieldViewResult);
+      //         },
+      //         (error: any) => {
+      //           console.log('!! error from updateAPI', error);
+      //           this.commonService.setMagicModeLoaderListener(false);
+      //           this.snackBar.openFromComponent(
+      //             ToasterComponent,
+      //             showAPIStatus([], error.error.message, 'Update'),
+      //           );
+      //           console.log('error while updating', error);
+      //         },
+      //       );
+      //     }
+      //     console.log('This is the changed fieldview', fieldViews);
+      //   }
+      // });
     }
   }
 
@@ -1376,6 +1685,10 @@ export class AccordionComponent implements AfterViewInit {
           key: fieldKey,
           fieldviews_id: result.data[0].data._id,
         };
+        this.createdFieldView = [];
+        for (let field of result.data) {
+          this.createdFieldView.push(field);
+        }
         this.droppedElement = {
           x: result.data[0].data.view['1240'].layout.x,
           y: result.data[0].data.view['1240'].layout.y,
@@ -1467,52 +1780,92 @@ export class AccordionComponent implements AfterViewInit {
     // return;
     this.backendService.updateAPI(data).subscribe(
       (result: any) => {
-        console.log('!! response from updateAPI', result);
-        this.commonService.setViewDetails(result.data.view, result.data._id);
+        let apiResponse = returnAPIStatus(result.data);
+        if (apiResponse.success) {
+          this.updatedViewMap = result.data[0].data;
 
-        console.log('Gridster Policy after update ', this.gridsterPolicy);
-        console.log('Element after update ', this.element);
-        this.tempGridsterPolicy = structuredClone(this.gridsterPolicy);
-        let floatingWindow = structuredClone(newField);
-        floatingWindow['fieldviews_id'] = fieldView._id;
-        // window.dispatchEvent(new Event('resize'));
-        this.gridsterPolicy[this.element._id as string].childs = {
-          ...this.gridsterPolicy[this.element._id as string].childs,
-          [newField._id as string]: newField,
-        };
-        this.gridsterPolicy[this.element._id as string]['1240'].childs = {
-          ...this.gridsterPolicy[this.element._id as string]['1240'].childs,
-          [newField._id as string]: newField,
-        };
-        this.commonService.handleSelect({
-          field: floatingWindow,
-          action: action, // can be existingField
-        });
-        this.commonService.setHandleAccordionDrop(this.element._id || '');
-        // this.commonService.changePage(0);
-        this.commonService.setMagicModeLoaderListener(false);
-        this.setGridStackOptions();
-        console.log(
-          'These are object inside insertInViewMap ',
-          this.accordionChangeDueToIncorrectDrop,
-          ' modelWidgetDropped ',
-          this.modelWidgetDropped,
-        );
-        if (
-          !this.accordionChangeDueToIncorrectDrop &&
-          this.modelWidgetDropped
-        ) {
-          this.modelWidgetDropped = false;
-          this.accordionChanged(this.changedItems);
+          console.log('!! response from updateAPI', result);
+          this.commonService.setViewDetails(result.data.view, result.data._id);
+          console.log('Gridster Policy after update ', this.gridsterPolicy);
+          console.log('Element after update ', this.element);
+          // this.tempGridsterPolicy = structuredClone(this.gridsterPolicy);
+          // let floatingWindow = structuredClone(newField);
+          // floatingWindow['fieldviews_id'] = fieldView._id;
+          // window.dispatchEvent(new Event('resize'));
+          // this.gridsterPolicy[this.element._id as string].childs = {
+          //   ...this.gridsterPolicy[this.element._id as string].childs,
+          //   [newField._id as string]: newField,
+          // };
+          // this.gridsterPolicy[this.element._id as string]['1240'].childs = {
+          //   ...this.gridsterPolicy[this.element._id as string]['1240'].childs,
+          //   [newField._id as string]: newField,
+          // };
+          // this.commonService.handleSelect({
+          //   field: floatingWindow,
+          //   action: action, // can be existingField
+          // });
+          // this.commonService.setHandleAccordionDrop(this.element._id || '');
+          // this.commonService.changePage(0);
+          this.commonService.setMagicModeLoaderListener(false);
+          this.setGridStackOptions();
+          console.log(
+            'These are object inside insertInViewMap ',
+            structuredClone(this.accordionChangeDueToIncorrectDrop),
+            ' modelWidgetDropped ',
+            structuredClone(this.modelWidgetDropped),
+            structuredClone(this.accordionChangeDueToCreate),
+          );
+          if (
+            !this.accordionChangeDueToIncorrectDrop &&
+            this.modelWidgetDropped
+          ) {
+            this.modelWidgetDropped = false;
+            this.accordionChanged(this.changedItems);
+          }
+          // else {
+          else if (this.accordionChangeDueToCreate) {
+            this.accordionChangeDueToCreate = false;
+            this.commonService.setUpdateDataInPolicyListener({
+              type: 'create',
+              data: {
+                fieldViews: this.createdFieldView || [],
+                viewMap: this.updatedViewMap,
+                field: this.createdField || [],
+                update: [],
+              },
+            });
+            this.commonService.setMagicModeLoaderListener(false);
+          } else {
+            this.commonService.setUpdateDataInPolicyListener({
+              type: 'interchange',
+              data: {
+                fieldViews: this.createdFieldView || [],
+                viewMap: this.updatedViewMap,
+                field: this.createdField || [],
+                update: [],
+              },
+            });
+            this.commonService.setMagicModeLoaderListener(false);
+          }
+          this.snackBar.openFromComponent(
+            ToasterComponent,
+            showAPIStatus(
+              result.data || [{ isSuccess: true }],
+              result.message,
+              'Update',
+            ),
+          );
+        } else {
+          this.commonService.setMagicModeLoaderListener(false);
+          this.snackBar.openFromComponent(
+            ToasterComponent,
+            showAPIStatus(
+              [],
+              result.data[apiResponse.failedIndex || 0].message,
+              'Update',
+            ),
+          );
         }
-        this.snackBar.openFromComponent(
-          ToasterComponent,
-          showAPIStatus(
-            result.data || [{ isSuccess: true }],
-            result.message,
-            'Update',
-          ),
-        );
       },
       (error) => {
         console.log('!! error from updateAPI', error);
@@ -1726,13 +2079,20 @@ export class AccordionComponent implements AfterViewInit {
       if (this.child[ch]['1240'].selected) isChildSelected = true;
     }
     this.element.fValue = !this.element.fValue;
-    this.element.selected = this.element.fValue
-      ? this.element.selected
-        ? true
-        : true
-      : isChildSelected
-        ? true
-        : false;
+    // this.element.selected = this.element.fValue
+    //   ? this.element.selected
+    //     ? true
+    //     : true
+    //   : isChildSelected
+    //     ? true
+    //     : false;
+    // this.appIcon.selected = this.element.fValue
+    //   ? this.element.selected
+    //     ? true
+    //     : true
+    //   : isChildSelected
+    //     ? true
+    //     : false;
   }
 
   callCta(item: FieldInterface) {
@@ -1745,6 +2105,9 @@ export class AccordionComponent implements AfterViewInit {
   expansionPanelOpened() {
     console.log('ExpansionPanelOpened', this.element);
     // this.element.selected = true;
+    setTimeout(() => {
+      if (!this.magicModeEnabled) this.initializeGrisStack();
+    }, 100);
     if (this.element._id)
       this.commonService.setAccordionOpenEvent(this.element._id, 'open');
   }
@@ -1762,5 +2125,18 @@ export class AccordionComponent implements AfterViewInit {
   trackByFieldViewId(index: number, item: any): any {
     // Assuming each item has a unique fieldviews_id or key
     return item.value.fieldviews_id || item.key;
+  }
+
+  calculateMinRows(policy: any) {
+    let minRows = 0;
+    let policyKeys = Object.keys(policy);
+    for (let field of policyKeys) {
+      let fieldLayout = policy[field]['1240'].layout;
+      if (policy[field]?.['1240']?.isVisible) {
+        minRows += 1;
+      }
+    }
+    console.log('Minimum Rows', minRows);
+    return minRows;
   }
 }

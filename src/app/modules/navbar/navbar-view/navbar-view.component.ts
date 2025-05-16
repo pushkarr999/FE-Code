@@ -4,6 +4,8 @@ import ViewMapInterface from 'src/app/utilities/interfaces/viewMap.interface';
 import { CommonService } from 'src/app/core/commonServices/common.service';
 import { BackendService } from 'src/app/core/commonServices/backend.service';
 import {
+  fixLayoutWithScreenSize,
+  fixNavbar,
   getKeysFromViewMap,
   makeGridsterPolicy,
   newGETFormat,
@@ -11,6 +13,7 @@ import {
 } from 'src/app/utilities/helpers';
 import { ActivatedRoute, Router } from '@angular/router';
 import { Subscription } from 'rxjs';
+import { rowsBasedOnValRepresentation } from 'src/app/utilities/constants/constants';
 @Component({
   selector: 'app-navbar-view',
   templateUrl: './navbar-view.component.html',
@@ -155,6 +158,10 @@ export class NavbarViewComponent {
         }
 
         if (element.type == 'reorder') {
+          if (element.data.viewMap) {
+            let viewMap = element.data.viewMap;
+            this.navbarPolicy['body'] = structuredClone(viewMap.view.body);
+          }
           if (this.fieldViewData) {
             for (let fieldView of this.fieldViewData) {
               for (let fieldViewUpdated of element.data.update) {
@@ -180,6 +187,7 @@ export class NavbarViewComponent {
         }
 
         if (element.type == 'create') {
+          // return;
           let viewMap = element.data.viewMap;
           this.navbarPolicy['body'] = structuredClone(viewMap.view.body);
 
@@ -187,7 +195,7 @@ export class NavbarViewComponent {
           if (this.fieldData) {
             let createdFields = element.data.field;
             for (let fields of createdFields) {
-              this.fieldData.push(fields);
+              this.fieldData.push(fields.data);
             }
           }
 
@@ -217,6 +225,48 @@ export class NavbarViewComponent {
             {},
           );
         }
+        if (element.type == 'interchange') {
+          // return;
+          let viewMap = element.data.viewMap;
+          this.navbarPolicy['body'] = structuredClone(viewMap.view.body);
+
+          //push field and fieldViews
+
+          if (this.fieldViewData) {
+            let createdFieldViews = element.data.fieldViews;
+            for (let fieldViews of createdFieldViews) {
+              // this.fieldViewData.push(fieldViews.data);
+              const index = this.fieldViewData.findIndex(
+                (fV: FieldInterface) => {
+                  return fV._id == fieldViews.data._id;
+                },
+              );
+              if (index != -1) {
+                fieldViews[index] = fieldViews.data;
+              }
+            }
+          }
+
+          makeGridsterPolicy(
+            this.navbarPolicy['body'],
+            this.fieldData,
+            this.fieldViewData,
+            {},
+          );
+        }
+        // const sortedPol = fixLayoutWithScreenSize(
+        //   this.navbarPolicy['body'],
+        //   rowsBasedOnValRepresentation,
+        //   '1240',
+        //   true
+        // );
+        console.log(
+          'UPDATE DATA LISTERNER ',
+          structuredClone(this.navbarPolicy['body']),
+        );
+
+        const sortedPol = fixNavbar(this.navbarPolicy['body']);
+        console.log('UPDATE DATA LISTERNER ', sortedPol);
       });
     this.pageListenerSubscription = this.commonService
       .getPageListener()
@@ -347,6 +397,14 @@ export class NavbarViewComponent {
           null,
           'navBarBody',
         );
+
+        // const sortedPol = fixLayoutWithScreenSize(
+        //   this.navbarPolicy['body'],
+        //   rowsBasedOnValRepresentation,
+        //   '1240',
+        //   true
+        // );
+        const sortedPol = fixNavbar(this.navbarPolicy['body']);
 
         this.navbarPolicy['footer'] = structuredClone(
           this.viewMap.footer,

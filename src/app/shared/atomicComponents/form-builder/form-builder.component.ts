@@ -1615,6 +1615,7 @@ export class FormBuilderComponent implements OnInit, OnChanges {
   }
 
   formFieldChanged(changedItem: any, droppedElement: any) {
+    //get all grid items
     let allGridItems = this.grid.getGridItems().reduce(
       (acc, item) => {
         const gridItem = {
@@ -1639,7 +1640,7 @@ export class FormBuilderComponent implements OnInit, OnChanges {
     };
 
     console.log('[CHANGE] droppedElement', structuredClone(droppedElement));
-
+    //store dropped element layout for single or more items
     if (
       droppedElement &&
       droppedElement['1240'] &&
@@ -1660,6 +1661,7 @@ export class FormBuilderComponent implements OnInit, OnChanges {
       droppedElementLayout['rows'] = numberOfRows;
     }
 
+    //sort items by y
     let objectKeys = Object.keys(allGridItems).sort((a, b) => {
       const valueA = allGridItems[a].y;
       const valueB = allGridItems[b].y;
@@ -1746,6 +1748,7 @@ export class FormBuilderComponent implements OnInit, OnChanges {
       let changedData: any = [];
       console.log('[CHANGE] these are the changed items', changedKeys);
 
+      //use changedkeys to make fieldview data to update (stored in changedData)
       this.droppedFieldView = {};
       changedKeys.forEach((key: string, ind: number) => {
         if (this.gridsterPolicy[key] !== undefined) {
@@ -1777,6 +1780,7 @@ export class FormBuilderComponent implements OnInit, OnChanges {
         }
       });
 
+      //call update
       if (changedData.length > 0) {
         if (!this.dialogFieldDropped) {
           this.commonService.setMagicModeLoaderListener(true);
@@ -1809,6 +1813,7 @@ export class FormBuilderComponent implements OnInit, OnChanges {
                 // );
               }
 
+              //on sucess, update policy based on action
               if (this.formFieldChangeDueToReorder) {
                 this.formFieldChangeDueToReorder = false;
                 this.commonService.setUpdateDataInPolicyListener({

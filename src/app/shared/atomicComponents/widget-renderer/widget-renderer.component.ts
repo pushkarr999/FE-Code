@@ -89,7 +89,7 @@ export class WidgetRendererComponent implements AfterViewInit, OnDestroy {
   parameterFields: any;
   activePageNumber = 1;
   pageListenerSubscription!: Subscription;
-  periodicTimeout!: ReturnType<typeof setTimeout>;;
+  periodicTimeout!: ReturnType<typeof setTimeout>;
   // dynamicLayout: any[] = [
   //   [
   //     {
@@ -417,15 +417,6 @@ export class WidgetRendererComponent implements AfterViewInit, OnDestroy {
           });
         });
     }
-
-    console.log(
-      'init of widget rendererer',
-      this.policy,
-      this.element,
-      this.viewMapId,
-      this.canvasId,
-    );
-
     const allWidgetData = structuredClone(
       this.commonService.getWidgetInformation(),
     );
@@ -743,10 +734,9 @@ export class WidgetRendererComponent implements AfterViewInit, OnDestroy {
   }
 
   ngOnDestroy(): void {
-    console.log('CLEARING PERIODIC TIMEOUT ',this.periodicTimeout);
-    if(this.periodicTimeout){
-      
-      clearTimeout(this.periodicTimeout)
+    console.log('CLEARING PERIODIC TIMEOUT ', this.periodicTimeout);
+    if (this.periodicTimeout) {
+      clearTimeout(this.periodicTimeout);
     }
     if (this.ctaListener) this.ctaListener?.unsubscribe();
     if (this.widgetDataSubscription) this.widgetDataSubscription.unsubscribe();
@@ -760,7 +750,6 @@ export class WidgetRendererComponent implements AfterViewInit, OnDestroy {
     if (this.previewWidgetListener) {
       this.previewWidgetListener?.unsubscribe();
     }
- 
   }
 
   callReadWidget(matchingWidget: any) {
@@ -837,7 +826,7 @@ export class WidgetRendererComponent implements AfterViewInit, OnDestroy {
           !this.isPreview
         ) {
           console.log('$cALLPERIODIC ', this.isPreview);
-          this.periodicTimeout= setTimeout(() => {
+          this.periodicTimeout = setTimeout(() => {
             this.periodicReadWidget(readData, read.body.result.widgetData);
           }, read.body.result.widgetData.periodicInterval * 1000);
         }

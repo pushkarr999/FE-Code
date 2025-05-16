@@ -3564,6 +3564,46 @@ export function findObjectWithValRepresentation(
   // If no object with valRepresentation is found, return null
   return containers;
 }
+export function fixNavbar(pol: any) {
+  let currentY = 0;
+  const sortedPol: any = sortBasedOnY(pol, '1240');
+  const sortedPolKeys = Object.keys(sortedPol);
+  sortedPolKeys.forEach((key) => {
+    sortedPol[key]['1240'].layout.y = currentY;
+    if (sortedPol[key]['1240'].valRepresentation == 14) {
+      const childRows = findChildsRow(sortedPol[key]);
+      sortedPol[key]['1240'].layout.rows = childRows;
+      console.log('$fixNavbar childRows ', childRows, sortedPol[key].childs);
+      currentY += childRows;
+    } else {
+      sortedPol[key]['1240'].layout.rows = 1;
+
+      currentY += 1;
+    }
+  });
+  return sortedPol;
+}
+export function findChildsRow(element: any) {
+  if (element.childs) {
+    let rowCount = Object.keys(element.childs);
+    return rowCount.length + 2;
+  } else return 2;
+}
+export function sortBasedOnY(element: any, screenSize: string) {
+  // Sorting based on the "age" property
+  let sortedData = {};
+  if (element) {
+    sortedData = Object.fromEntries(
+      Object.entries(element).sort(
+        ([, objA], [, objB]) =>
+          (objA as any)[screenSize].layout.y -
+          (objB as any)[screenSize].layout.y,
+      ),
+    );
+  }
+
+  return sortedData;
+}
 
 function isValidFormattedDate(dateStr: string, format: string): boolean {
   // Build a dynamic regex based on the given format

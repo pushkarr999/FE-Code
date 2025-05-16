@@ -118,6 +118,8 @@ export const VAL_REPRESENTATION: EnumInterface = {
   63: 'PREVIEW_WINDOW',
   64: 'THRESHOLD_COLORPICKER',
   65: 'LIST_COLORPICKER',
+  66: 'HEADING',
+  67: 'NAV_LIST_BUTTON',
 };
 export const VALREP_FOR_TYPE: any = {
   0: 19,
@@ -257,6 +259,8 @@ export const REV_VAL_REPRESENTATION = {
   READABLE_DATE_TIME: 58,
   THRESHOLD_COLORPICKER: 64,
   LIST_COLORPICKER: 65,
+  HEADING: 66,
+  NAV_LIST_BUTTON: 67,
 };
 
 export const VALUE_TYPE_ENUM: EnumInterface = {
@@ -375,6 +379,7 @@ export const TYPE_ENUM_ICON: EnumInterface = {
   108: 'CANVAS COMPONENT ',
   109: 'WIDGET ',
   110: 'TABLE_CARD ',
+  111: 'HEADER',
 };
 
 // 0 - boolean
@@ -769,6 +774,7 @@ export const FIELDVIEW_PROPERTIES = [
   'partialEdit',
   'fIcon',
   'headerContents',
+  'expandInNav',
 ];
 export const ELEMENT_TYPES: EnumInterface = {
   0: 'TABLE',
@@ -1420,11 +1426,39 @@ export const NEW_COMPONENT_DATA: DataInterface = {
       },
     },
   ],
+  6: [
+    {
+      fType: 111,
+      // key: 'FORM1' + Math.random() * 10000000,
+      create: {
+        canStore: false,
+      },
+      edit: {
+        isEditable: false,
+      },
+      dbConfig: {
+        source: 'navbars',
+        idex: false,
+        primaryKey: '_id',
+        dbType: 0,
+      },
+    },
+    {
+      '1240': {
+        valRepresentation: 66,
+        fIcon: 'devices',
+        layout: {
+          rows: 5,
+          cols: 1,
+        },
+      },
+    },
+  ],
 };
 
 export const NAVBAR_FIELDS: DataInterface = {
   newFields: ['0', '12', '15', '21'],
-  components: ['3'],
+  components: ['3', '6'],
   existingField: true,
 };
 
@@ -1493,8 +1527,13 @@ export const ADD_SIDEBAR_PER_VIEW: DataInterface = {
     [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 16, 17, 18],
   ],
   // '14', '15'
+  //[[index of component from COMPONENT_LIST],[index of field from NEW_FIELD_LIST],[fType for exisiting field query]]
   search: [[], ['17', '18'], [0, 7, 4]],
-  navbar: [[], ['15', '18'], [12, 21]], //add 3 for accordion
+  navbar: [
+    ['4', '6'],
+    ['15', '18'],
+    [12, 21],
+  ], //add 3 for accordion
   flow: [[], []],
 };
 
@@ -1559,6 +1598,12 @@ export const COMPONENT_LIST: any = [
     icon: 'graph',
     id: 4,
     help: 'Canvas',
+    defaultDisabled: true,
+  },
+  {
+    icon: 'heading',
+    id: 6,
+    help: 'Heading',
     defaultDisabled: true,
   },
 ];
@@ -1916,6 +1961,7 @@ export const REV_TYPE_ENUM = {
   ACCORDION: 105,
   FILE: 25,
   MULTIPLE_FILE: 26,
+  HEADING: 111,
 };
 
 export const REV_VALUETYPE_ENUM = {
@@ -1994,6 +2040,7 @@ export const rowsBasedOnValRepresentation: any = {
   60: { useValOptions: false, rows: 1 },
   61: { useValOptions: false, rows: 5 },
   63: { useValOptions: false, rows: 5 },
+  67: { useValOptions: false, rows: 1 },
 };
 
 export const FAILURE = -1;
@@ -2403,7 +2450,7 @@ export const ALL_VALREPS_FOR_MAGIC_ACCORDION: any[] = [
     canEdit: true,
     visibleTypes: [12],
     visibleFTypesPerParentGrids: {
-      12: { visibleParentGrids: [0] },
+      12: { visibleParentGrids: [0, 7] },
     },
   },
 ];
