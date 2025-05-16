@@ -719,7 +719,11 @@ export class DetailViewComponent implements OnInit, OnDestroy {
 
               let dbConfigTypeArray = [reprtResSrc];
               for (let dType of typeId) {
-                dbConfigTypeArray.push(dType + '_pd');
+                if (typeof dType == 'object') {
+                  dbConfigTypeArray.push(dType['_id'] + '_pd');
+                } else {
+                  dbConfigTypeArray.push(dType + '_pd');
+                }
               }
               fieldFilters.relation.expr = `typeId in [${typeId.map(
                 (item: any) => {
@@ -1183,7 +1187,11 @@ export class DetailViewComponent implements OnInit, OnDestroy {
 
               let dbConfigSourceArray = [reprtResSrc];
               for (let dType of typeId) {
-                dbConfigSourceArray.push(dType + '_pd');
+                if (typeof dType == 'object') {
+                  dbConfigSourceArray.push(dType['_id'] + '_pd');
+                } else {
+                  dbConfigSourceArray.push(dType + '_pd');
+                }
               }
 
               fieldFilters.relation.expr = `typeId in [${typeId.map(
@@ -1232,14 +1240,6 @@ export class DetailViewComponent implements OnInit, OnDestroy {
               }
             }
           }
-
-          // console.log('BEFORE', structuredClone(this.gridsterPolicy['body']));
-
-          // setTimeout(() => {
-          //   this.restoreLayoutOfTypePolicy();
-
-          //   console.log('BEFORE', structuredClone(this.gridsterPolicy['body']));
-          // }, 1000);
         }
         // field['1240'].isVisible = false;
       });
@@ -4316,6 +4316,9 @@ export class DetailViewComponent implements OnInit, OnDestroy {
         formValues.newValue,
         false
       );
+
+      console.log('CALLING ADD RESOURCE', differingValue, formValues);
+
       let keys = Object.keys(differingValue);
       let matchingFields = this.findMatchingFields(
         this.genericGridsterPolicy['body'],
@@ -4329,6 +4332,7 @@ export class DetailViewComponent implements OnInit, OnDestroy {
       let errorMsg = FAILURE;
       const diffKeys = Object.keys(differingValue);
       for (let key of diffKeys) {
+        console.log('CALLING ADD RESOURCE', key);
         // let unflattenObj = unflattenObject(formValues[key]);
         // updateFields = deepMerge(unflattenObj, updateFields);
         // console.log('Add resource has been called', unflattenObj);
