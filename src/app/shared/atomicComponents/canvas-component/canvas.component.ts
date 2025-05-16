@@ -17,6 +17,7 @@ import { Subscription } from 'rxjs';
 import { BackendService } from 'src/app/core/commonServices/backend.service';
 import { CommonService } from 'src/app/core/commonServices/common.service';
 import {
+  DEFAULT_WIDGET_DIMENSIONS_PER_WIDGETTYPE,
   DEFAULT_WIDGET_DIMENSIONS_RESTRICTIONS,
   VAL_REPRESENTATION,
 } from 'src/app/utilities/constants/constants';
@@ -120,13 +121,15 @@ export class CanvasComponent implements OnInit, OnDestroy, AfterViewInit {
   VAL_REPRESENTATION = VAL_REPRESENTATION;
   listeningGridEvents!: boolean;
   fullScreenSubscription!: Subscription;
+  editMode: boolean = true;
   constructor(
     private commonService: CommonService,
     private backendService: BackendService,
-    private snackBar: MatSnackBar,
+    private snackBar: MatSnackBar
   ) {}
   ngOnInit(): void {
     this.widgetPolicies = this.commonService.getWidgetPolicies();
+    console.log('Widget policy in canvas component', this.widgetPolicies);
 
     this.ctaSubscription = this.commonService
       .getCtaListener()
@@ -144,7 +147,7 @@ export class CanvasComponent implements OnInit, OnDestroy, AfterViewInit {
           this.grid.disable();
           this.commonService.setCanvasState(
             this.toggleElement.key as string,
-            false,
+            false
           );
         }
       });
@@ -179,7 +182,24 @@ export class CanvasComponent implements OnInit, OnDestroy, AfterViewInit {
     if (obj != undefined) return Object.values(obj);
     else return [];
   }
-
+  calculateHeight(id: any, property: string) {
+    if (this.widgetPolicies) {
+      const matchedPolicy = this.widgetPolicies[`${id}`]['view']['body'];
+      let widgetTypeKey = null;
+      for (const key in matchedPolicy) {
+        if (matchedPolicy[key].fType === 109) {
+          widgetTypeKey = matchedPolicy[key]['key'];
+          break; // Exit loop once found
+        }
+      }
+      // console.log(
+      //   'This is the key for this widgett:',
+      //   widgetTypeKey,
+      //   DEFAULT_WIDGET_DIMENSIONS_PER_WIDGETTYPE[widgetTypeKey][property]
+      // );
+      return DEFAULT_WIDGET_DIMENSIONS_PER_WIDGETTYPE[widgetTypeKey][property];
+    }
+  }
   private initializeGridStack(): void {
     console.log('initializeGridStack in canvas ');
     if (this.element.key !== undefined) {
@@ -202,7 +222,7 @@ export class CanvasComponent implements OnInit, OnDestroy, AfterViewInit {
           margin: '10px',
           minRow: 0,
           maxRow: 100,
-          float: true,
+          float: false,
           alwaysShowResizeHandle: true,
           acceptWidgets: function (el) {
             let id = el.getAttribute('id') || '0';
@@ -215,11 +235,12 @@ export class CanvasComponent implements OnInit, OnDestroy, AfterViewInit {
             scroll: true,
           },
           resizable: {
-            handles: 'se',
+            handles: 'se, sw, ne, nw, e, w, n, s',
           },
         };
 
         this.grid = GridStack.init(this.rowOptions, element);
+
         this.grid.disable();
 
         this.grid.column(12, 'none');
@@ -270,7 +291,7 @@ export class CanvasComponent implements OnInit, OnDestroy, AfterViewInit {
           flattenObj(this.element.childs[key]),
           fields,
           fieldViews,
-          extra,
+          extra
         );
         fieldViews = unflattenObject(fieldViews);
 
@@ -375,10 +396,10 @@ export class CanvasComponent implements OnInit, OnDestroy, AfterViewInit {
     } else {
       this.grid.disable();
     }
-
+    this.editMode = toggleElement.fValue;
     this.commonService.setCanvasState(
       this.element.key as string,
-      toggleElement.fValue,
+      toggleElement.fValue
     );
   }
 
