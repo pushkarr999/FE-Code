@@ -55,11 +55,11 @@ export class ButtonComponent {
     private router: Router,
     private overlayContainer: OverlayContainer,
     private renderer: Renderer2,
-    private activatedRoute: ActivatedRoute,
+    private activatedRoute: ActivatedRoute
   ) {}
 
   ngOnInit() {
-    console.log('elementbutton',this.element.key,this.element)
+    console.log('elementbutton ONINIT', this.element.key, this.element);
     this.elementType = this.element.elementType || -1;
 
     this.activatedRouteSubscription = this.activatedRoute.queryParams.subscribe(
@@ -73,7 +73,7 @@ export class ButtonComponent {
         else {
           this.isMagicMode = false;
         }
-      },
+      }
     );
   }
 
@@ -95,7 +95,7 @@ export class ButtonComponent {
       if (type === 'menu') {
         this.commonService.setMenuOpen(true, this.menuTrigger);
         const overlayPane = document.querySelector(
-          '.cdk-overlay-pane .mat-mdc-menu-panel',
+          '.cdk-overlay-pane .mat-mdc-menu-panel'
         );
         if (overlayPane) {
           (overlayPane as HTMLElement).style.marginTop = '8px';

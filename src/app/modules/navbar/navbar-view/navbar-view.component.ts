@@ -4,6 +4,8 @@ import ViewMapInterface from 'src/app/utilities/interfaces/viewMap.interface';
 import { CommonService } from 'src/app/core/commonServices/common.service';
 import { BackendService } from 'src/app/core/commonServices/backend.service';
 import {
+  fixLayoutWithScreenSize,
+  fixNavbar,
   getKeysFromViewMap,
   makeGridsterPolicy,
   newGETFormat,
@@ -11,6 +13,7 @@ import {
 } from 'src/app/utilities/helpers';
 import { ActivatedRoute, Router } from '@angular/router';
 import { Subscription } from 'rxjs';
+import { rowsBasedOnValRepresentation } from 'src/app/utilities/constants/constants';
 @Component({
   selector: 'app-navbar-view',
   templateUrl: './navbar-view.component.html',
@@ -28,7 +31,7 @@ export class NavbarViewComponent {
   constructor(
     private commonService: CommonService,
     private backendService: BackendService,
-    private route: Router,
+    private route: Router
   ) {}
 
   fieldData: any;
@@ -106,7 +109,7 @@ export class NavbarViewComponent {
             this.navbarPolicy['body'],
             this.fieldData,
             this.fieldViewData,
-            {},
+            {}
           );
         }
 
@@ -127,7 +130,7 @@ export class NavbarViewComponent {
             this.navbarPolicy['body'],
             this.fieldData,
             this.fieldViewData,
-            {},
+            {}
           );
         }
 
@@ -150,11 +153,15 @@ export class NavbarViewComponent {
             this.navbarPolicy['body'],
             this.fieldData,
             this.fieldViewData,
-            {},
+            {}
           );
         }
 
         if (element.type == 'reorder') {
+          if (element.data.viewMap) {
+            let viewMap = element.data.viewMap;
+            this.navbarPolicy['body'] = structuredClone(viewMap.view.body);
+          }
           if (this.fieldViewData) {
             for (let fieldView of this.fieldViewData) {
               for (let fieldViewUpdated of element.data.update) {
@@ -171,15 +178,16 @@ export class NavbarViewComponent {
             this.navbarPolicy['body'],
             this.fieldData,
             this.fieldViewData,
-            {},
+            {}
           );
 
           this.navbarPolicy['body'] = structuredClone(
-            this.navbarPolicy['body'],
+            this.navbarPolicy['body']
           );
         }
 
         if (element.type == 'create') {
+          // return;
           let viewMap = element.data.viewMap;
           this.navbarPolicy['body'] = structuredClone(viewMap.view.body);
 
@@ -214,9 +222,51 @@ export class NavbarViewComponent {
             this.navbarPolicy['body'],
             this.fieldData,
             this.fieldViewData,
-            {},
+            {}
           );
         }
+        if (element.type == 'interchange') {
+          // return;
+          let viewMap = element.data.viewMap;
+          this.navbarPolicy['body'] = structuredClone(viewMap.view.body);
+
+          //push field and fieldViews
+
+          if (this.fieldViewData) {
+            let createdFieldViews = element.data.fieldViews;
+            for (let fieldViews of createdFieldViews) {
+              // this.fieldViewData.push(fieldViews.data);
+              const index = this.fieldViewData.findIndex(
+                (fV: FieldInterface) => {
+                  return fV._id == fieldViews.data._id;
+                }
+              );
+              if (index != -1) {
+                fieldViews[index] = fieldViews.data;
+              }
+            }
+          }
+
+          makeGridsterPolicy(
+            this.navbarPolicy['body'],
+            this.fieldData,
+            this.fieldViewData,
+            {}
+          );
+        }
+        // const sortedPol = fixLayoutWithScreenSize(
+        //   this.navbarPolicy['body'],
+        //   rowsBasedOnValRepresentation,
+        //   '1240',
+        //   true
+        // );
+        console.log(
+          'UPDATE DATA LISTERNER ',
+          structuredClone(this.navbarPolicy['body'])
+        );
+
+        const sortedPol = fixNavbar(this.navbarPolicy['body']);
+        console.log('UPDATE DATA LISTERNER ', sortedPol);
       });
     this.pageListenerSubscription = this.commonService
       .getPageListener()
@@ -249,7 +299,7 @@ export class NavbarViewComponent {
         // this.viewMap = result.result.data.view;
         // this.sourceCollection = result.result.data.source;
         this.commonService.setNavbarViewMap(
-          structuredClone(result.result.viewmaps[0]),
+          structuredClone(result.result.viewmaps[0])
         );
         this.commonService.setCompleteViewMap(result.result.viewmaps[0]);
 
@@ -272,7 +322,7 @@ export class NavbarViewComponent {
       },
       (err) => {
         this.isLoading = false;
-      },
+      }
     );
   }
 
@@ -322,14 +372,14 @@ export class NavbarViewComponent {
         this.isLoading = false;
         // ! softCode this later
         this.navbarPolicy['header'] = structuredClone(
-          this.viewMap.header,
+          this.viewMap.header
         ) as any;
 
         makeGridsterPolicy(
           this.navbarPolicy['header'],
           result.result.fields,
           result.result.fieldView,
-          {},
+          {}
         );
 
         this.navbarPolicy['body'] = structuredClone(this.viewMap.body) as any;
@@ -345,17 +395,25 @@ export class NavbarViewComponent {
           null,
           null,
           null,
-          'navBarBody',
+          'navBarBody'
         );
 
+        // const sortedPol = fixLayoutWithScreenSize(
+        //   this.navbarPolicy['body'],
+        //   rowsBasedOnValRepresentation,
+        //   '1240',
+        //   true
+        // );
+        const sortedPol = fixNavbar(this.navbarPolicy['body']);
+
         this.navbarPolicy['footer'] = structuredClone(
-          this.viewMap.footer,
+          this.viewMap.footer
         ) as any;
         makeGridsterPolicy(
           this.navbarPolicy['footer'],
           result.result.fields,
           result.result.fieldView,
-          {},
+          {}
         );
 
         this.fieldData = result.result.fields;
@@ -367,7 +425,7 @@ export class NavbarViewComponent {
       },
       (error) => {
         this.isLoading = false;
-      },
+      }
     );
   }
   openMagicMode() {

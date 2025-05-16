@@ -119,7 +119,7 @@ export const VAL_REPRESENTATION: EnumInterface = {
   64: 'THRESHOLD_COLORPICKER',
   65: 'LIST_COLORPICKER',
   66: 'HEADING',
-  67: 'NAV_LIST_BUTTON'
+  67: 'NAV_LIST_BUTTON',
 };
 export const VALREP_FOR_TYPE: any = {
   0: 19,
@@ -258,9 +258,9 @@ export const REV_VAL_REPRESENTATION = {
   DIGITAL_TWIN: 55,
   READABLE_DATE_TIME: 58,
   THRESHOLD_COLORPICKER: 64,
-  LIST_COLORPICKER:65,
-  HEADING:66,
-  NAV_LIST_BUTTON:67 
+  LIST_COLORPICKER: 65,
+  HEADING: 66,
+  NAV_LIST_BUTTON: 67,
 };
 
 export const VALUE_TYPE_ENUM: EnumInterface = {
@@ -376,7 +376,7 @@ export const TYPE_ENUM_ICON: EnumInterface = {
   108: 'CANVAS COMPONENT ',
   109: 'WIDGET ',
   110: 'TABLE_CARD ',
-  111: 'HEADER'
+  111: 'HEADER',
 };
 
 // 0 - boolean
@@ -647,7 +647,7 @@ export const FIELDVIEW_PROPERTIES = [
   'partialEdit',
   'fIcon',
   'headerContents',
-  'expandInNav'
+  'expandInNav',
 ];
 export const ELEMENT_TYPES: EnumInterface = {
   0: 'TABLE',
@@ -1300,7 +1300,7 @@ export const NEW_COMPONENT_DATA: DataInterface = {
       },
     },
   ],
-  6 : [
+  6: [
     {
       fType: 111,
       // key: 'FORM1' + Math.random() * 10000000,
@@ -1327,12 +1327,12 @@ export const NEW_COMPONENT_DATA: DataInterface = {
         },
       },
     },
-  ]
+  ],
 };
 
 export const NAVBAR_FIELDS: DataInterface = {
   newFields: ['0', '12', '15', '21'],
-  components: ['3','6'],
+  components: ['3', '6'],
   existingField: true,
 };
 
@@ -1403,7 +1403,11 @@ export const ADD_SIDEBAR_PER_VIEW: DataInterface = {
   // '14', '15'
   //[[index of component from COMPONENT_LIST],[index of field from NEW_FIELD_LIST],[fType for exisiting field query]]
   search: [[], ['17', '18'], [0, 7, 4]],
-  navbar: [['4','6'], ['15', '18'], [12, 21]], //add 3 for accordion
+  navbar: [
+    ['4', '6'],
+    ['15', '18'],
+    [12, 21],
+  ], //add 3 for accordion
   flow: [[], []],
 };
 
@@ -1476,7 +1480,6 @@ export const COMPONENT_LIST: any = [
     help: 'Heading',
     defaultDisabled: true,
   },
-
 ];
 
 //!THIS SHOULD COME FROM WIDGET DATA
@@ -1830,7 +1833,7 @@ export const REV_TYPE_ENUM = {
   COLLECTION: 12,
   PARENT_TAB: 101,
   ACCORDION: 105,
-  HEADING:111
+  HEADING: 111,
 };
 
 export const REV_VALUETYPE_ENUM = {
@@ -1869,7 +1872,7 @@ export const rowsBasedOnValRepresentation: any = {
   11: { useValOptions: false, rows: 1 },
   12: { useValOptions: false, rows: 2, ignoreElement: true },
   13: { useValOptions: true, rows: 1 },
-  14: { useValOptions: false, rows: 1, ignoreElement: true },
+  14: { useValOptions: false, rows: 1, useChilds: true },
   15: { useValOptions: false, rows: 1 },
   16: { useValOptions: false, rows: 1 },
   17: { useValOptions: false, rows: 1 },
@@ -1908,6 +1911,7 @@ export const rowsBasedOnValRepresentation: any = {
   50: { useValOptions: false, rows: 20, useChilds: false, ignoreElement: true },
   60: { useValOptions: false, rows: 1 },
   61: { useValOptions: false, rows: 5 },
+  67: { useValOptions: false, rows: 1 },
 };
 
 export const FAILURE = -1;
@@ -2314,7 +2318,7 @@ export const ALL_VALREPS_FOR_MAGIC_ACCORDION: any[] = [
     canEdit: true,
     visibleTypes: [12],
     visibleFTypesPerParentGrids: {
-      12: { visibleParentGrids: [0,7] },
+      12: { visibleParentGrids: [0, 7] },
     },
   },
 ];

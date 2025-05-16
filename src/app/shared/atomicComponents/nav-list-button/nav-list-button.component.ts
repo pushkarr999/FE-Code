@@ -1,4 +1,3 @@
-
 import {
   AfterViewInit,
   Component,
@@ -59,13 +58,9 @@ import { NavBarModalComponent } from '../navBarModal/navBarModal.component';
 @Component({
   selector: 'app-nav-list-button',
   templateUrl: './nav-list-button.component.html',
-  styleUrls: ['./nav-list-button.component.scss']
+  styleUrls: ['./nav-list-button.component.scss'],
 })
 export class NavListButtonComponent {
-
-
-
-
   @Input() element!: FieldInterface;
   @Input() gridsterPolicy!: { [key: string]: FieldInterface };
   @Input() child!: { [key: string]: FieldInterface };
@@ -74,303 +69,301 @@ export class NavListButtonComponent {
   @Input() viewMap!: ViewMapInterface;
   @Input() gridFieldKey!: string;
 
-
   itemCount: number = 0;
   //sample data
-//   tempChild:any = {
-//     "00076909": {
-//         "1240": {
-//             "fIcon": '*@%!*^@$(#&%#*',//hardcode
-//             "valRepresentation": 3,//hardcode
-//             "isVisible": true,//hardcode
-//             "name": "Roles",
-//             "cta": {
-//                 "click": {
-//                     "type": 1,
-//                     "detail": {
-//                         "url": "",
-//                         "view": "list",
-//                         "data": {
-//                             "params": {
-//                                 "collection": {
-//                                     "key": "roles",
-//                                     "_id": "00076909"
-//                                 }
-//                             }
-//                         }
-//                     }
-//                 }
-//             },
-//         },
-//         "_id": "00076909",
-//         "name": "Roles",
-//     },
-//     "00076901": {
-//         "1240": {
-//             "fIcon": 'devices',
-//             "valRepresentation": 3,
-//             "isVisible": true,
-//             "name": "Roles",
-//             "cta": {
-//                 "click": {
-//                     "type": 1,
-//                     "detail": {
-//                         "url": "",
-//                         "view": "list",
-//                         "data": {
-//                             "params": {
-//                                 "collection": {
-//                                     "key": "roles",
-//                                     "_id": "00076909"
-//                                 }
-//                             }
-//                         }
-//                     }
-//                 }
-//             },
-//             // "visible": {
-//             //     "isVisible": true,
-//             //     "condition": {
-//             //         "dependentField": [],
-//             //         "expr": ""
-//             //     }
-//             // },
-//             // "placeHolder": "Enter Value",
-//             // "fType": 12,
-//             // "key": "roles",
-//             // "_id": "00076909",
-//             // "fieldviews_id": "00079173",
-//             // "parent": "Accoordion Test",
-//             // "parentGridKey": "00078130",
-//             // "edit": {
-//             //     "isEditable": true,
-//             //     "condition": {
-//             //         "dependentField": [],
-//             //         "expr": ""
-//             //     }
-//             // },
-//             // "access_view": true,
-//             // "access_control": false,
-//             // "accessControl": true,
-//             // "relation": {
-//             //     "expr": null,
-//             //     "source": "roles",
-//             //     "localKey": "",
-//             //     "queryKey": "",
-//             //     "projectionKey": "",
-//             //     "rfType": null
-//             // }
-//         },
-//         "key": "roles",
-//         "fieldviews_id": "00079173",
-//         // "allowedView": [
-//         //     3,
-//         //     2,
-//         //     1
-//         // ],
-//         // "cta": {
-//         //     "click": {
-//         //         "type": 1,
-//         //         "detail": {
-//         //             "url": "",
-//         //             "view": "list",
-//         //             "data": {
-//         //                 "params": {
-//         //                     "collection": {
-//         //                         "key": "roles",
-//         //                         "_id": "00076909"
-//         //                     }
-//         //                 }
-//         //             }
-//         //         }
-//         //     }
-//         // },
-//         "_id": "00076909",
-//         "name": "Roles",
-//         // "valueType": 3,
-//         // "valueOptions": [
-//         //     {}
-//         // ],
-//         // "create": {
-//         //     "canStore": false,
-//         //     "condition": {
-//         //         "dependentField": [],
-//         //         "expr": ""
-//         //     }
-//         // },
-//         // "edit": {
-//         //     "isEditable": true,
-//         //     "condition": {
-//         //         "dependentField": [],
-//         //         "expr": ""
-//         //     }
-//         // },
-//         // "visible": {
-//         //     "isVisible": true,
-//         //     "condition": {
-//         //         "dependentField": [],
-//         //         "expr": ""
-//         //     }
-//         // },
-//         // "updt": {
-//         //     "updateSource": 1,
-//         //     "sendToDevice": false,
-//         //     "conditionalSend": [],
-//         //     "condition": {
-//         //         "dependentField": [],
-//         //         "expr": ""
-//         //     }
-//         // },
-//         // "onDelete": {
-//         //     "dType": 3,
-//         //     "type": 0,
-//         //     "value": null
-//         // },
-//         // "parsing": {
-//         //     "ui2db": {
-//         //         "dependentField": [],
-//         //         "parsing": ""
-//         //     },
-//         //     "db2ui": {
-//         //         "dependentField": [],
-//         //         "parsing": ""
-//         //     },
-//         //     "device2db": {
-//         //         "dependentField": [],
-//         //         "parsing": ""
-//         //     },
-//         //     "db2device": {
-//         //         "dependentField": [],
-//         //         "parsing": ""
-//         //     }
-//         // },
-//         // "expr": {
-//         //     "user": "",
-//         //     "sys": "",
-//         //     "default": ""
-//         // },
-//         // "validation": [],
-//         // "realTimeUpdate": false,
-//         // "read": {
-//         //     "getSource": 0,
-//         //     "condition": {
-//         //         "dependentField": [],
-//         //         "expr": ""
-//         //     }
-//         // },
-//         // "fType": 12,
-//         // "copyValue": true,
-//         // "help": "",
-//         // "typeId": [
-//         //     "00000000"
-//         // ],
-//         // "relation": {
-//         //     "expr": null,
-//         //     "source": "roles",
-//         //     "localKey": "",
-//         //     "queryKey": "",
-//         //     "projectionKey": "",
-//         //     "rfType": null
-//         // },
-//         // "dbConfig": {
-//         //     "collectionType": false,
-//         //     "dbType": 0,
-//         //     "source": "navbars",
-//         //     "idex": false,
-//         //     "primaryKey": "_id"
-//         // },
-//         // "orgs_id": [
-//         //     "00000051"
-//         // ],
-//         // "groups": [],
-//         // "groups_id": [],
-//         // "group": [],
-//         // "systemField": false,
-//         // "placeHolder": "Enter Value",
-//         // "logChanges": false,
-//         // "createdAt": 1746163687,
-//         // "createdBy": "00000116",
-//         // "updatedAt": 1746163687,
-//         // "updatedBy": "00000116",
-//         // "state": 0,
-//         // "accessControl": true,
-//         // "access": {
-//         //     "view": [
-//         //         "00000000",
-//         //         "00000192",
-//         //         "00000193",
-//         //         "00000190"
-//         //     ],
-//         //     "control": [],
-//         //     "crt": [
-//         //         "00000000",
-//         //         "00000193"
-//         //     ],
-//         //     "updt": [
-//         //         "00000000",
-//         //         "00000192",
-//         //         "00000193"
-//         //     ],
-//         //     "dlt": [
-//         //         "00000000",
-//         //         "00000193"
-//         //     ]
-//         // },
-//         // "parentId": [],
-//         // "value": null,
-//         // "isDefault": false,
-//         // "unit": {
-//         //     "value": null,
-//         //     "autoScalling": false,
-//         //     "resolution": null,
-//         //     "condition": {
-//         //         "dependentField": [],
-//         //         "expr": ""
-//         //     }
-//         // },
-//         // "defv": {
-//         //     "isDefault": false,
-//         //     "value": 0,
-//         //     "condition": {
-//         //         "dependentField": [],
-//         //         "expr": ""
-//         //     }
-//         // },
-//         // "reqv": {
-//         //     "isRequired": false,
-//         //     "condition": {
-//         //         "dependentField": [],
-//         //         "expr": ""
-//         //     }
-//         // },
-//         // "chkv": {
-//         //     "isValueCheck": false,
-//         //     "condition": {
-//         //         "dependentField": [],
-//         //         "expr": ""
-//         //     }
-//         // },
-//         // "unqv": {
-//         //     "isUnique": false,
-//         //     "condition": {
-//         //         "dependentField": [],
-//         //         "expr": ""
-//         //     }
-//         // },
-//         // "childOf": [],
-//         // "params": {},
-//         // "ovride": {
-//         //     "props": []
-//         // },
-//         // "__v": 0,
-//         // "parent": "Accoordion Test",
-//         // "parentGridKey": "00078130",
-//         // "access_view": true,
-//         // "access_control": false
-//     },
+  //   tempChild:any = {
+  //     "00076909": {
+  //         "1240": {
+  //             "fIcon": '*@%!*^@$(#&%#*',//hardcode
+  //             "valRepresentation": 3,//hardcode
+  //             "isVisible": true,//hardcode
+  //             "name": "Roles",
+  //             "cta": {
+  //                 "click": {
+  //                     "type": 1,
+  //                     "detail": {
+  //                         "url": "",
+  //                         "view": "list",
+  //                         "data": {
+  //                             "params": {
+  //                                 "collection": {
+  //                                     "key": "roles",
+  //                                     "_id": "00076909"
+  //                                 }
+  //                             }
+  //                         }
+  //                     }
+  //                 }
+  //             },
+  //         },
+  //         "_id": "00076909",
+  //         "name": "Roles",
+  //     },
+  //     "00076901": {
+  //         "1240": {
+  //             "fIcon": 'devices',
+  //             "valRepresentation": 3,
+  //             "isVisible": true,
+  //             "name": "Roles",
+  //             "cta": {
+  //                 "click": {
+  //                     "type": 1,
+  //                     "detail": {
+  //                         "url": "",
+  //                         "view": "list",
+  //                         "data": {
+  //                             "params": {
+  //                                 "collection": {
+  //                                     "key": "roles",
+  //                                     "_id": "00076909"
+  //                                 }
+  //                             }
+  //                         }
+  //                     }
+  //                 }
+  //             },
+  //             // "visible": {
+  //             //     "isVisible": true,
+  //             //     "condition": {
+  //             //         "dependentField": [],
+  //             //         "expr": ""
+  //             //     }
+  //             // },
+  //             // "placeHolder": "Enter Value",
+  //             // "fType": 12,
+  //             // "key": "roles",
+  //             // "_id": "00076909",
+  //             // "fieldviews_id": "00079173",
+  //             // "parent": "Accoordion Test",
+  //             // "parentGridKey": "00078130",
+  //             // "edit": {
+  //             //     "isEditable": true,
+  //             //     "condition": {
+  //             //         "dependentField": [],
+  //             //         "expr": ""
+  //             //     }
+  //             // },
+  //             // "access_view": true,
+  //             // "access_control": false,
+  //             // "accessControl": true,
+  //             // "relation": {
+  //             //     "expr": null,
+  //             //     "source": "roles",
+  //             //     "localKey": "",
+  //             //     "queryKey": "",
+  //             //     "projectionKey": "",
+  //             //     "rfType": null
+  //             // }
+  //         },
+  //         "key": "roles",
+  //         "fieldviews_id": "00079173",
+  //         // "allowedView": [
+  //         //     3,
+  //         //     2,
+  //         //     1
+  //         // ],
+  //         // "cta": {
+  //         //     "click": {
+  //         //         "type": 1,
+  //         //         "detail": {
+  //         //             "url": "",
+  //         //             "view": "list",
+  //         //             "data": {
+  //         //                 "params": {
+  //         //                     "collection": {
+  //         //                         "key": "roles",
+  //         //                         "_id": "00076909"
+  //         //                     }
+  //         //                 }
+  //         //             }
+  //         //         }
+  //         //     }
+  //         // },
+  //         "_id": "00076909",
+  //         "name": "Roles",
+  //         // "valueType": 3,
+  //         // "valueOptions": [
+  //         //     {}
+  //         // ],
+  //         // "create": {
+  //         //     "canStore": false,
+  //         //     "condition": {
+  //         //         "dependentField": [],
+  //         //         "expr": ""
+  //         //     }
+  //         // },
+  //         // "edit": {
+  //         //     "isEditable": true,
+  //         //     "condition": {
+  //         //         "dependentField": [],
+  //         //         "expr": ""
+  //         //     }
+  //         // },
+  //         // "visible": {
+  //         //     "isVisible": true,
+  //         //     "condition": {
+  //         //         "dependentField": [],
+  //         //         "expr": ""
+  //         //     }
+  //         // },
+  //         // "updt": {
+  //         //     "updateSource": 1,
+  //         //     "sendToDevice": false,
+  //         //     "conditionalSend": [],
+  //         //     "condition": {
+  //         //         "dependentField": [],
+  //         //         "expr": ""
+  //         //     }
+  //         // },
+  //         // "onDelete": {
+  //         //     "dType": 3,
+  //         //     "type": 0,
+  //         //     "value": null
+  //         // },
+  //         // "parsing": {
+  //         //     "ui2db": {
+  //         //         "dependentField": [],
+  //         //         "parsing": ""
+  //         //     },
+  //         //     "db2ui": {
+  //         //         "dependentField": [],
+  //         //         "parsing": ""
+  //         //     },
+  //         //     "device2db": {
+  //         //         "dependentField": [],
+  //         //         "parsing": ""
+  //         //     },
+  //         //     "db2device": {
+  //         //         "dependentField": [],
+  //         //         "parsing": ""
+  //         //     }
+  //         // },
+  //         // "expr": {
+  //         //     "user": "",
+  //         //     "sys": "",
+  //         //     "default": ""
+  //         // },
+  //         // "validation": [],
+  //         // "realTimeUpdate": false,
+  //         // "read": {
+  //         //     "getSource": 0,
+  //         //     "condition": {
+  //         //         "dependentField": [],
+  //         //         "expr": ""
+  //         //     }
+  //         // },
+  //         // "fType": 12,
+  //         // "copyValue": true,
+  //         // "help": "",
+  //         // "typeId": [
+  //         //     "00000000"
+  //         // ],
+  //         // "relation": {
+  //         //     "expr": null,
+  //         //     "source": "roles",
+  //         //     "localKey": "",
+  //         //     "queryKey": "",
+  //         //     "projectionKey": "",
+  //         //     "rfType": null
+  //         // },
+  //         // "dbConfig": {
+  //         //     "collectionType": false,
+  //         //     "dbType": 0,
+  //         //     "source": "navbars",
+  //         //     "idex": false,
+  //         //     "primaryKey": "_id"
+  //         // },
+  //         // "orgs_id": [
+  //         //     "00000051"
+  //         // ],
+  //         // "groups": [],
+  //         // "groups_id": [],
+  //         // "group": [],
+  //         // "systemField": false,
+  //         // "placeHolder": "Enter Value",
+  //         // "logChanges": false,
+  //         // "createdAt": 1746163687,
+  //         // "createdBy": "00000116",
+  //         // "updatedAt": 1746163687,
+  //         // "updatedBy": "00000116",
+  //         // "state": 0,
+  //         // "accessControl": true,
+  //         // "access": {
+  //         //     "view": [
+  //         //         "00000000",
+  //         //         "00000192",
+  //         //         "00000193",
+  //         //         "00000190"
+  //         //     ],
+  //         //     "control": [],
+  //         //     "crt": [
+  //         //         "00000000",
+  //         //         "00000193"
+  //         //     ],
+  //         //     "updt": [
+  //         //         "00000000",
+  //         //         "00000192",
+  //         //         "00000193"
+  //         //     ],
+  //         //     "dlt": [
+  //         //         "00000000",
+  //         //         "00000193"
+  //         //     ]
+  //         // },
+  //         // "parentId": [],
+  //         // "value": null,
+  //         // "isDefault": false,
+  //         // "unit": {
+  //         //     "value": null,
+  //         //     "autoScalling": false,
+  //         //     "resolution": null,
+  //         //     "condition": {
+  //         //         "dependentField": [],
+  //         //         "expr": ""
+  //         //     }
+  //         // },
+  //         // "defv": {
+  //         //     "isDefault": false,
+  //         //     "value": 0,
+  //         //     "condition": {
+  //         //         "dependentField": [],
+  //         //         "expr": ""
+  //         //     }
+  //         // },
+  //         // "reqv": {
+  //         //     "isRequired": false,
+  //         //     "condition": {
+  //         //         "dependentField": [],
+  //         //         "expr": ""
+  //         //     }
+  //         // },
+  //         // "chkv": {
+  //         //     "isValueCheck": false,
+  //         //     "condition": {
+  //         //         "dependentField": [],
+  //         //         "expr": ""
+  //         //     }
+  //         // },
+  //         // "unqv": {
+  //         //     "isUnique": false,
+  //         //     "condition": {
+  //         //         "dependentField": [],
+  //         //         "expr": ""
+  //         //     }
+  //         // },
+  //         // "childOf": [],
+  //         // "params": {},
+  //         // "ovride": {
+  //         //     "props": []
+  //         // },
+  //         // "__v": 0,
+  //         // "parent": "Accoordion Test",
+  //         // "parentGridKey": "00078130",
+  //         // "access_view": true,
+  //         // "access_control": false
+  //     },
 
-// }
-
+  // }
 
   accordionDropSubscription!: Subscription;
   accordionDeleteSubscription!: Subscription;
@@ -411,9 +404,9 @@ export class NavListButtonComponent {
         height: '10px',
         width: '10px',
         display: 'flex',
-        'align-items': 'center'
+        'align-items': 'center',
       },
-    }
+    },
   };
   rows: number = 1;
   item = [
@@ -455,8 +448,7 @@ export class NavListButtonComponent {
     private dialog: MatDialog,
     private router: Router,
     private ngZone: NgZone,
-    private activatedRoute: ActivatedRoute,
-    
+    private activatedRoute: ActivatedRoute
   ) {}
 
   private eventHandlers = new Map<
@@ -464,29 +456,27 @@ export class NavListButtonComponent {
     { mouseover: any; mouseleave: any }
   >();
 
-
-
-
-  getData(){
-
+  getData() {
+    if (this.magicModeEnabled) {
+      return;
+    }
     const userCredentials = this.commonService.getUserCredentials();
-
 
     const data = {
       orgs_id: userCredentials.orgId,
       users_id: userCredentials.userId,
       roles_id: userCredentials.roleId,
       fields: {
-        listTable:{      
-        "check": 1,
-        "_id": 1,
-        "name": 1,
-        "isDisabled": 1,
-        "sort": "name sort 1",
-        "limit": "listTable limit 20",
-        "skip": "listTable skip 0"
-      },
-      paginator:1,
+        listTable: {
+          check: 1,
+          _id: 1,
+          name: 1,
+          isDisabled: 1,
+          sort: 'name sort 1',
+          limit: 'listTable limit 20',
+          skip: 'listTable skip 0',
+        },
+        paginator: 1,
       },
       // fieldViews: fieldviews_id,
       collection: this.element.key,
@@ -495,97 +485,97 @@ export class NavListButtonComponent {
 
     // this.commonService.setDeleteTableItems([]);
     // this.commonService.setTableDataLoader(true);
-    this.backendService.readv4(data).subscribe(
-      (result: any) => {
-        console.log('!! response from readnav', result);
+    this.backendService.readv4(data).subscribe((result: any) => {
+      console.log('!! response from readnav', result);
 
-        // this.commonService.setTableDataLoader(false);
+      // this.commonService.setTableDataLoader(false);
 
-        let dataItems = result.result.data.listTable
-        this.itemCount = result.result.data.paginator
-        let finalData:any = {};
+      let dataItems = result.result.data.listTable;
+      this.itemCount = result.result.data.paginator;
+      let finalData: any = {};
 
-        if(this.itemCount>this.itemLimit){ //hardcoded limit for now
-          // this.element.valRepresentation = 3
-          this.itemLimitExceeded = true
-        }
+      if (this.itemCount > this.itemLimit) {
+        //hardcoded limit for now
+        // this.element.valRepresentation = 3
+        this.itemLimitExceeded = true;
+      }
 
-        console.log('!!ctas ',this.element?.cta?.['click']?.detail?.view,this.element.cta)
+      console.log(
+        '!!ctas ',
+        this.element?.cta?.['click']?.detail?.view,
+        this.element.cta
+      );
 
-        dataItems.forEach((item: any) => {
-          finalData[item._id] = {
-            "1240": {
-                  "fIcon": '*@%!*^@$(#&%#*',//hardcode
-                  "valRepresentation": 3,//hardcode
-                  "isVisible": true,//hardcode
-                  "name": item.name,
-                  "navListItem":true,
-                  "cta": {
-                      "click": {
-                          "type": 1,
-                          "detail": {
-                              "url": "",
-                              "view": this.element?.cta?.['click']?.detail?.view,
-                              "resourceId": item._id,
-                              "data": {
-                                  "params": {
-                                      "collection": {
-                                          "key": this.element.key,
-                                          "_id": this.element._id,
-                                          "resourceId": item._id,
-                                      },
-                                      // url:"",
-                                      // view:this.element?.cta?.['click']?.detail?.data?.view,
-                                  },
-                              }
-                          }
-                      }
+      dataItems.forEach((item: any) => {
+        finalData[item._id] = {
+          '1240': {
+            fIcon: '*@%!*^@$(#&%#*', //hardcode
+            valRepresentation: 3, //hardcode
+            isVisible: true, //hardcode
+            name: item.name,
+            navListItem: true,
+            cta: {
+              click: {
+                type: 1,
+                detail: {
+                  url: '',
+                  view: this.element?.cta?.['click']?.detail?.view,
+                  resourceId: item._id,
+                  data: {
+                    params: {
+                      collection: {
+                        key: this.element.key,
+                        _id: this.element._id,
+                        resourceId: item._id,
+                      },
+                      // url:"",
+                      // view:this.element?.cta?.['click']?.detail?.data?.view,
+                    },
                   },
+                },
               },
-              "_id": item._id,
-              "name": item.name? item.name : '--', 
-          };
-        })
+            },
+          },
+          _id: item._id,
+          name: item.name ? item.name : '--',
+        };
+      });
 
-        console.log('!! response from readnav final', finalData);
-        this.child = finalData;
+      console.log('!! response from readnav final', finalData);
+      this.child = finalData;
 
-        this.checkSelectedChilds()
+      this.checkSelectedChilds();
 
-        if (this.child !== undefined && this.child !== null) {
-          this.numberOfChilds = Object.keys(this.child).length;
-          if(this.numberOfChilds>0){
-          }
-        } else {
-          this.numberOfChilds = 0;
+      if (this.child !== undefined && this.child !== null) {
+        this.numberOfChilds = Object.keys(this.child).length;
+        if (this.numberOfChilds > 0) {
         }
-        console.log('numberOfChilds', this.numberOfChilds);
-      })
+      } else {
+        this.numberOfChilds = 0;
+      }
+      console.log('numberOfChilds', this.numberOfChilds);
+    });
   }
 
-
-
-
-  checkSelectedChilds(){
-    for(let eachChild of Object.keys(this.child)){
-      console.log('This is the params',this.resourceId, this.child[eachChild]['_id']);
-      if(this.child[eachChild]['_id'] == this.resourceId){
+  checkSelectedChilds() {
+    for (let eachChild of Object.keys(this.child)) {
+      console.log(
+        'This is the params',
+        this.resourceId,
+        this.child[eachChild]['_id']
+      );
+      if (this.child[eachChild]['_id'] == this.resourceId) {
         (this.child as any)[eachChild]['1240']['selected'] = true;
         console.log('This is the selected child', this.child[eachChild]);
-      }
-      else{
+      } else {
         (this.child as any)[eachChild]['1240']['selected'] = false;
       }
     }
   }
 
-
-
-
   ngOnInit() {
     console.log('TESTT', this.element);
     console.log('CHILDDD', this.child);
-
 
     // this.child = this.tempChild
 
@@ -618,7 +608,7 @@ export class NavListButtonComponent {
             this.commonService.setSelectedElementKey(elementKey);
           }, 100);
           const element = document.getElementById(
-            elementKey.key + this.gridKey + 'accordion',
+            elementKey.key + this.gridKey + 'accordion'
           );
           // this.commonService.setMagicModeLoaderListener(true);
           if (element !== undefined)
@@ -633,7 +623,7 @@ export class NavListButtonComponent {
           this.child[preSelectedElement.key] !== undefined
         ) {
           const element = document.getElementById(
-            preSelectedElement.key + this.gridKey + 'accordion',
+            preSelectedElement.key + this.gridKey + 'accordion'
           );
           console.log('Inside third if', element);
           if (element !== undefined && element !== null)
@@ -648,7 +638,7 @@ export class NavListButtonComponent {
           this.child[preSelectedElement.key] !== undefined
         ) {
           const element = document.getElementById(
-            preSelectedElement.key + this.gridKey + 'accordion',
+            preSelectedElement.key + this.gridKey + 'accordion'
           );
 
           console.log('Inside third if', element);
@@ -664,7 +654,7 @@ export class NavListButtonComponent {
           this.child[preSelectedElement.key] !== undefined
         ) {
           const element = document.getElementById(
-            preSelectedElement.key + this.gridKey + 'accordion',
+            preSelectedElement.key + this.gridKey + 'accordion'
           );
           this.commonService.handleSelect({
             field: this.child[elementKey.key],
@@ -691,7 +681,7 @@ export class NavListButtonComponent {
           elementKey.key == 'addTab'
         ) {
           const element = document.getElementById(
-            preSelectedElement.key + this.gridKey + 'accordion',
+            preSelectedElement.key + this.gridKey + 'accordion'
           );
           // console.log('add tab if', element);
           if (element !== undefined && element !== null)
@@ -705,31 +695,23 @@ export class NavListButtonComponent {
         this.magicModeEnabled = mode['isMagicEnabled'] as boolean;
       });
 
-
-
-      this.activatedRouteSubscription = this.activatedRoute.queryParams.subscribe(
-        (params) => {
-          console.log('This is the params', params);
-            if (params['collection'] != undefined) {
-              this.collection = params['collection'];
-              this.tabId = params['tabId'];
-            }
-            if(params['resourceId'] != undefined){
-              this.resourceId = params['resourceId'];
-              this.checkSelectedChilds()
-            }
-            else{
-              for(let eachChild of Object.keys(this.child)){
-                (this.child as any)[eachChild]['1240']['selected'] = false;
-              }
-            }
-        })
-          
-
-
-
-
-
+    this.activatedRouteSubscription = this.activatedRoute.queryParams.subscribe(
+      (params) => {
+        console.log('This is the params', params);
+        if (params['collection'] != undefined) {
+          this.collection = params['collection'];
+          this.tabId = params['tabId'];
+        }
+        if (params['resourceId'] != undefined) {
+          this.resourceId = params['resourceId'];
+          this.checkSelectedChilds();
+        } else {
+          for (let eachChild of Object.keys(this.child)) {
+            (this.child as any)[eachChild]['1240']['selected'] = false;
+          }
+        }
+      }
+    );
 
     // this.widgetDragStopSubscription = this.commonService
     //   .getWidgetDragStop()
@@ -1078,12 +1060,7 @@ export class NavListButtonComponent {
   }
 
   ngAfterViewInit(): void {
-
-
-
-    this.getData()
-
-
+    this.getData();
 
     // this.ngZone.runOutsideAngular(() => {
     //   setTimeout(() => {
@@ -1161,12 +1138,12 @@ export class NavListButtonComponent {
     // if (this.widgetDeleteSubscription)
     //   this.widgetDeleteSubscription.unsubscribe();
     // if (this.selectedSubscription) this.selectedSubscription.unsubscribe();
-    if (this.getMagicModeToggleSubscription){
+    if (this.getMagicModeToggleSubscription) {
       this.getMagicModeToggleSubscription.unsubscribe();
     }
-    
+
     this.activatedRouteSubscription &&
-    this.activatedRouteSubscription.unsubscribe();
+      this.activatedRouteSubscription.unsubscribe();
   }
   // setGridStackOptions() {
   //   let policyKeys = Object.keys(this.child);
@@ -2098,7 +2075,7 @@ export class NavListButtonComponent {
   throwError(message: string) {
     this.snackBar.openFromComponent(
       ToasterComponent,
-      showAPIStatus([], message),
+      showAPIStatus([], message)
     );
   }
   // createExistingFieldViews(itemComponent: any, item: any) {
@@ -2203,14 +2180,14 @@ export class NavListButtonComponent {
         ? true
         : true
       : isChildSelected
-        ? true
-        : false;
+      ? true
+      : false;
   }
 
   callCta(item: FieldInterface) {
     console.log('Clicked Item', item);
     if (!isNotPresent(item.cta) && !this.magicModeEnabled) {
-      if(this.itemLimitExceeded && item?.cta?.['click']?.detail?.view){
+      if (this.itemLimitExceeded && item?.cta?.['click']?.detail?.view) {
         item.cta['click'].detail.view = 'list';
       }
       this.commonService.callCta(item);
@@ -2220,7 +2197,7 @@ export class NavListButtonComponent {
   expansionPanelOpened() {
     console.log('ExpansionPanelOpened', this.element);
 
-    this.expansionPanelIcon['1240'].fValue = 'minusSign'
+    this.expansionPanelIcon['1240'].fValue = 'minusSign';
     // this.element.selected = true;
     // setTimeout(() => {
     //   this.initializeGrisStack()
@@ -2239,8 +2216,8 @@ export class NavListButtonComponent {
     }
   }
 
-  panelClosed(){
-    this.expansionPanelIcon['1240'].fValue = 'plusSign'
+  panelClosed() {
+    this.expansionPanelIcon['1240'].fValue = 'plusSign';
   }
 
   trackByFieldViewId(index: number, item: any): any {
@@ -2248,9 +2225,8 @@ export class NavListButtonComponent {
     return item.value.fieldviews_id || item.key;
   }
 
-
-  clickButton(){
-    console.log('Clicked Button');  
+  clickButton() {
+    console.log('Clicked Button');
   }
 
   // calculateMinRows(policy:any){
