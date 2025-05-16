@@ -45,7 +45,7 @@
           [ngStyle]="{ color: element.selected ? '#326ee9' : '#495057' }"
           [ngClass]="element.fValue ? 'expanded' : ''"
         >
-          {{ element.name }}-{{ element._id }}
+          {{ element.name }}
         </p>
         <app-icon
           *ngIf="!itemLimitExceeded || magicModeEnabled"

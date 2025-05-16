@@ -185,7 +185,7 @@ import { NavListButtonComponent } from './nav-list-button/nav-list-button.compon
     ReadableDateTimeComponent,
     ObjectToTextComponent,
     ReOrderableDropdownComponent,
-HeadingComponent,
+    HeadingComponent,
     NavListButtonComponent,
     FileUploaderComponent,
     // FileUploaderModalComponent,

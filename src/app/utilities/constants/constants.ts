@@ -1910,6 +1910,49 @@ export const DEFAULT_WIDGET_DIMENSIONS_RESTRICTIONS: widgetLayout = {
   rows: 4,
 };
 
+export const DEFAULT_WIDGET_DIMENSIONS_PER_WIDGETTYPE: any = {
+  pieChartV2: {
+    minCols: 4,
+    maxCols: 12,
+    minRows: 6,
+    maxRows: 12,
+    x: 0,
+    y: 0,
+    cols: 4,
+    rows: 6,
+  },
+  lineChartV2: {
+    minCols: 6,
+    maxCols: 12,
+    minRows: 4,
+    maxRows: 12,
+    x: 0,
+    y: 0,
+    cols: 6,
+    rows: 4,
+  },
+  cardChartV2: {
+    minCols: 2,
+    maxCols: 5,
+    minRows: 2,
+    maxRows: 4,
+    x: 0,
+    y: 0,
+    cols: 2,
+    rows: 4,
+  },
+  GuageChartV2: {
+    minCols: 4,
+    maxCols: 12,
+    minRows: 5,
+    maxRows: 12,
+    x: 0,
+    y: 0,
+    cols: 4,
+    rows: 5,
+  },
+};
+
 export const KEYS_WITH_BINDING_ON_KEY = {
   // viewmaps: ['source'],
   fields: [
