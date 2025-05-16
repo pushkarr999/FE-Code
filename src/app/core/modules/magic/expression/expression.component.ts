@@ -190,7 +190,6 @@ export class ExpressionComponent implements OnInit {
   ngOnChanges(changes: SimpleChanges): void {
     if (this.expression.expression) {
       this.expression.expression.forEach((exp: any) => {
-        console.log("$[INIT] changes in expression",exp);
         if (exp.expression == undefined)
           this.changeValue(
             {
@@ -213,7 +212,6 @@ export class ExpressionComponent implements OnInit {
     }
 
     this.changed += 1;
-
   }
   ngOnInit(): void {
     // console.log("THIS IS ON INIT",structuredClone(this.expression));
@@ -287,8 +285,7 @@ export class ExpressionComponent implements OnInit {
     operator?: string,
   ): any {
     // console.log("THESE ARE THE VALUEOPTIONS NOW",valueOptions);
-    // console.log("$[DEBUG] returnField called");
-    
+
     let fValueObj: { key: string; label: string } | undefined = undefined;
     field = structuredClone(field);
     if (valueOptions && valueOptions?.length > 0) {
@@ -336,6 +333,12 @@ export class ExpressionComponent implements OnInit {
         fValue = this.findMatchingKey(valueOption, fValue as string) as string;
         // console.log("New fvalue",fValue);
         item.operator = fValue;
+        if (
+          (item.operator == 'in' || item.operator == 'nin') &&
+          !Array.isArray(item.value)
+        ) {
+          item.value = [item.value];
+        }
       } else if (
         !!item &&
         (field.name == 'Value' || field.key === 'exprvalue')
@@ -538,7 +541,6 @@ export class ExpressionComponent implements OnInit {
     // console.log('Item in expression fieldChanged after find ', field);
     // if(field == undefined) field = item
     if (field) {
-      
       item.valRepresentation =
         EXPRESSION_VALUE_TYPE_VAL_REPRESENTATION[field?.fType] || '11';
 
@@ -546,7 +548,7 @@ export class ExpressionComponent implements OnInit {
       //   // console.log("Item in expression fieldChanged after find");
       //   // item.valRepresentation = '11';
       // }
-      
+
       item.fType = field?.fType;
       item.valueType = field.valueType;
       // item.valueOptions = []
@@ -554,7 +556,6 @@ export class ExpressionComponent implements OnInit {
       //-----WHY ARE WE CLEARING VALOPTIONS??
       // this.booleanElement['valueOptions'] = [];
       // this.expression['valueOptions'] = [];
-
 
       if (field?.valueOptions) {
         item.valueOptions = field.valueOptions;

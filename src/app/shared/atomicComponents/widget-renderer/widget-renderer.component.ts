@@ -20,13 +20,19 @@ import {
   VAL_REPRESENTATION,
   REV_VAL_REPRESENTATION,
   REV_TYPE_ENUM,
+  PREVIEW_FIELDS,
 } from 'src/app/utilities/constants/constants';
 import FieldInterface from 'src/app/utilities/interfaces/field.interface';
 import { BackendService } from 'src/app/core/commonServices/backend.service';
 import {
   findObjectWithValRepresentation,
+  getNewValuesForDifferingKeys,
+  hasMatchingKeyGroup,
   insertOptionsAndDataIntoWidget,
   isNotPresent,
+  isPresent,
+  makeGridsterPolicy,
+  mergeOldandNewValue,
   showAPIStatus,
 } from 'src/app/utilities/helpers';
 import { MatSnackBar } from '@angular/material/snack-bar';
@@ -46,6 +52,7 @@ export class WidgetRendererComponent implements AfterViewInit, OnDestroy {
   @Input() canvasId: any;
   @Input() isMagicModal = false;
   @ViewChild('rendererBody', { static: true }) widgetElement!: ElementRef;
+  @Input() isPreview!: boolean;
   private observer!: IntersectionObserver;
   isLoading: boolean = true;
   isError: boolean = true;
@@ -53,6 +60,7 @@ export class WidgetRendererComponent implements AfterViewInit, OnDestroy {
   readWidgetCalled: boolean = false;
   isImageWidget = false;
   ctaListener!: Subscription;
+  previewWidgetListener!: Subscription;
 
   VAL_REPRESENTATION = VAL_REPRESENTATION;
   REV_VAL_REPRESENTATION = REV_VAL_REPRESENTATION;
@@ -67,7 +75,7 @@ export class WidgetRendererComponent implements AfterViewInit, OnDestroy {
   headerOptions!: GridStackOptions;
   bodyOptions!: GridStackOptions;
   dynamicallyAddedStyle!: any;
-  widgetInformation!: any;
+  @Input() widgetInformation!: any;
   listeningGridEvents!: boolean;
   showIcon: boolean = true;
   isCard: boolean = false;
@@ -81,6 +89,7 @@ export class WidgetRendererComponent implements AfterViewInit, OnDestroy {
   parameterFields: any;
   activePageNumber = 1;
   pageListenerSubscription!: Subscription;
+  periodicTimeout!: ReturnType<typeof setTimeout>;
   // dynamicLayout: any[] = [
   //   [
   //     {
@@ -183,7 +192,9 @@ export class WidgetRendererComponent implements AfterViewInit, OnDestroy {
 
         layoutArray[layoutRowIndex] = newLayoutRow;
       });
-
+      if (this.widgetData?.theme?.showIcon === true) {
+        if (layoutArray[0][0] != 'icon') layoutArray[0].unshift('icon');
+      }
       layoutArray = this.removeExcessDots(layoutArray);
 
       // Remove consecutive dots at the end
@@ -318,24 +329,93 @@ export class WidgetRendererComponent implements AfterViewInit, OnDestroy {
   }
 
   ngOnInit() {
-    // setInterval(() => {
-    //   this.dynamicLayoutIndex=Math.floor(Math.random() * 3)
-    //   console.log('Math.floor(Math.random() * 3) ',this.dynamicLayoutIndex);
-    // }, 10000)
+    if (this.isPreview) {
+      this.previewWidgetListener = this.commonService
+        .getPreviewWidgetListener()
+        .subscribe((value) => {
+          console.log('$previewSUbSCITPIOn removing ', value);
+          // Extracting the keys of the value object
+          const valueKeys = Object.keys(value);
 
-    this.cardElement = findObjectWithValRepresentation(
-      this.element.body,
-      '1240',
-      7,
-      [],
-    )[0];
-    if (isNotPresent(this.cardElement)) {
-      this.cardElement = findObjectWithValRepresentation(
-        this.element.body,
-        '1240',
-        52,
-        [],
-      )[0];
+          // Iterating over each key in the value object
+          valueKeys.forEach((key) => {
+            // Checking if the key is in the FE (Front-End) fields
+            if (PREVIEW_FIELDS.FE.includes(key)) {
+              // Handling specific keys by updating the value object
+              if (key == 'cardLayout') {
+                value = { ...value, area: value.cardLayout }; // Adding 'area' if 'cardLayout' is found
+              }
+
+              if (key == 'cardcoloricon') {
+                value = { ...value, iconColor: value.cardcoloricon }; // Adding 'iconColor' if 'cardcoloricon' is found
+              }
+
+              if (key == 'cardiconsize') {
+                value = { ...value, iconSize: value.cardiconsize }; // Adding 'iconSize' if 'cardiconsize' is found
+              }
+
+              if (key.includes('graphType')) {
+                this.updateGraphType(key, value);
+              } else if (key.includes('showBaseline')) {
+                this.updateShowBaseline(key, value);
+              } else if (key.includes('baselineType')) {
+                this.updateBaselineType(key, value);
+              } else if (key.includes('baselineValue')) {
+                this.updateBaselineValue(key, value);
+              }
+
+              // Updating the theme and widget data with the modified value
+              this.widgetData.theme = { ...this.widgetData.theme, ...value };
+              this.widgetData = { ...this.widgetData, ...value };
+
+              // Adjusting the card layout if applicable
+              this.widgetData.theme.area = this.adjustCardLayout(
+                this.widgetData?.theme?.area,
+                this.widgetData?.series?.data?.length,
+              );
+            }
+            // Checking if the key is in the BE (Back-End) fields
+            else if (PREVIEW_FIELDS.BE.includes(key)) {
+              // Updating the widget information for the BE field
+              this.widgetInformation[key] = value[key];
+
+              // Getting the global form value from the common service
+              const globalValue = this.commonService.getGlobalFormValue();
+
+              // Merging old and new values from global form
+              let latestValue = structuredClone(this.widgetData);
+              latestValue = {
+                ...latestValue,
+                ...mergeOldandNewValue(
+                  globalValue.oldValue,
+                  globalValue.newValue,
+                ),
+              };
+              console.log(
+                '$valuekeys ',
+                key,
+                latestValue,
+                PREVIEW_FIELDS.BE_DEPENDENT[key] as string[][],
+              );
+              // Checking if the BE field's value matches any dependent key group
+              if (
+                hasMatchingKeyGroup(
+                  latestValue,
+                  PREVIEW_FIELDS.BE_DEPENDENT[key] as string[][],
+                )
+              ) {
+                // Marking the widget as in preview mode and setting loading state
+                this.widgetInformation.preview = true;
+                this.isLoading = true;
+
+                // Calling the method to read the widget data
+                this.callReadWidget(this.widgetInformation);
+                return true;
+              }
+            }
+            return true;
+          });
+        });
     }
     const allWidgetData = structuredClone(
       this.commonService.getWidgetInformation(),
@@ -346,11 +426,15 @@ export class WidgetRendererComponent implements AfterViewInit, OnDestroy {
       this.policy._id,
       this.cardElement,
     );
-    this.widgetInformation = allWidgetData.find((widget: any) => {
-      // console.log('$widgetInfo ', widget.widgetCardId, this.policy._id);
-      return widget.widgetCardId == this.policy._id;
-    });
-    this.widgetId = this.widgetInformation._id;
+    if (!this.isPreview) {
+      // this.widgetInformation = allWidgetData?.find((widget: any) => {
+      //   // console.log('$widgetInfo ', widget.widgetCardId, this.policy._id);
+      //   return widget.widgetCardId == this.policy._id;
+      // });
+      this.widgetInformation = allWidgetData[this.policy._id];
+    }
+    console.log('$widgetInformation ', this.widgetInformation);
+    this.widgetId = this.widgetInformation?._id;
 
     this.widgetDataSubscription = this.commonService
       .getWidgetDataSubscription()
@@ -515,14 +599,145 @@ export class WidgetRendererComponent implements AfterViewInit, OnDestroy {
       .getGroupbyPagination()
       .pipe(debounceTime(300))
       .subscribe((page_data) => {
-        console.log('Page Listener Subscription ', page_data);
-        if (page_data.group.widget_id === this.widgetInformation['_id']) {
-          this.activePageNumber = page_data.page;
-          this.callReadWidget(this.widgetInformation);
-        }
+        // console.log('Page Listener Subscription ', page_data);
+        // if (page_data.group.widget_id === this.widgetInformation['_id']) {
+        //   this.activePageNumber = page_data.page;
+        //   this.callReadWidget(this.widgetInformation);
+        // }
       });
   }
+
+  updateGraphType(key: string, value: any): void {
+    if (!key.startsWith('graphType')) return;
+
+    const index = parseInt(key.replace('graphType', '')) - 1;
+    if (isNaN(index) || index < 0) return;
+
+    const graphType = value[key];
+
+    // Ensure the series index exists
+    if (!this.widgetData.series[index]) {
+      this.widgetData.series[index] = { data: [] }; // Initialize if missing
+    }
+
+    if (graphType === 'area') {
+      this.widgetData.series[index].type = 'line';
+      this.widgetData.series[index].areaStyle = {};
+    } else {
+      console.log(`Removing areaStyle from series ${index + 1}`);
+      this.widgetData.series[index].type = graphType;
+      delete this.widgetData.series[index].areaStyle;
+    }
+  }
+  updateShowBaseline(key: string, value: any): void {
+    if (!key.startsWith('showBaseline')) return;
+
+    const index = parseInt(key.replace('showBaseline', '')) - 1;
+    if (isNaN(index) || index < 0) return;
+    const globalFormValue = this.commonService.getGlobalFormValue();
+    const differingValue = getNewValuesForDifferingKeys(
+      globalFormValue.oldValue,
+      globalFormValue.newValue,
+    );
+    const differingValueKeys = Object.keys(differingValue);
+    const latestValue = mergeOldandNewValue(
+      globalFormValue.oldValue,
+      globalFormValue.newValue,
+    );
+    const showBaseline = value[`showBaseline${index + 1}`] ?? false;
+    const marklineType = latestValue[`baselineType${index + 1}`] ?? 'average';
+
+    // Ensure the series index exists
+    if (!this.widgetData.series[index]) {
+      this.widgetData.series[index] = { data: [] };
+    }
+
+    if (showBaseline) {
+      this.widgetData.series[index].markLine = {
+        data: [{ type: marklineType, name: 'MarkLine' }],
+      };
+    } else {
+      delete this.widgetData.series[index].markLine;
+    }
+  }
+  updateBaselineValue(key: string, value: any): void {
+    if (!key.startsWith('baselineValue')) return;
+    console.log('$baseLIneTYpe ', key);
+
+    const index = parseInt(key.replace('baselineValue', '')) - 1;
+    if (isNaN(index) || index < 0) return;
+    const globalFormValue = this.commonService.getGlobalFormValue();
+    const differingValue = getNewValuesForDifferingKeys(
+      globalFormValue.oldValue,
+      globalFormValue.newValue,
+    );
+    const differingValueKeys = Object.keys(differingValue);
+    const latestValue = mergeOldandNewValue(
+      globalFormValue.oldValue,
+      globalFormValue.newValue,
+    );
+    const showBaseline = latestValue[`showBaseline${index + 1}`] ?? false;
+    const marklineType = latestValue[`baselineType${index + 1}`] ?? 'average';
+    const fixed = value[`baselineValue${index + 1}`] ?? 0;
+    // Ensure the series index exists
+    if (!this.widgetData.series[index]) {
+      this.widgetData.series[index] = { data: [] };
+    }
+    console.log('$baseLIneTYpe ', marklineType);
+    if (showBaseline && marklineType == 'fixedvalue') {
+      this.widgetData.series[index].markLine = {
+        data: [{ yAxis: fixed }],
+      };
+    } else if (showBaseline) {
+      this.widgetData.series[index].markLine = {
+        data: [{ type: marklineType, name: 'MarkLine' }],
+      };
+    } else {
+      delete this.widgetData.series[index].markLine;
+    }
+  }
+  updateBaselineType(key: string, value: any): void {
+    if (!key.startsWith('baselineType')) return;
+    console.log('$baseLIneTYpe ', key);
+
+    const index = parseInt(key.replace('baselineType', '')) - 1;
+    if (isNaN(index) || index < 0) return;
+    const globalFormValue = this.commonService.getGlobalFormValue();
+    const differingValue = getNewValuesForDifferingKeys(
+      globalFormValue.oldValue,
+      globalFormValue.newValue,
+    );
+    const differingValueKeys = Object.keys(differingValue);
+    const latestValue = mergeOldandNewValue(
+      globalFormValue.oldValue,
+      globalFormValue.newValue,
+    );
+    const showBaseline = latestValue[`showBaseline${index + 1}`] ?? false;
+    const marklineType = value[`baselineType${index + 1}`] ?? 'average';
+
+    // Ensure the series index exists
+    if (!this.widgetData.series[index]) {
+      this.widgetData.series[index] = { data: [] };
+    }
+    console.log('$baseLIneTYpe ', marklineType);
+    if (showBaseline && marklineType == 'fixedvalue') {
+      this.widgetData.series[index].markLine = {
+        data: [{ yAxis: latestValue[`baselineValue${index + 1}`] || 0 }],
+      };
+    } else if (showBaseline) {
+      this.widgetData.series[index].markLine = {
+        data: [{ type: marklineType, name: 'MarkLine' }],
+      };
+    } else {
+      delete this.widgetData.series[index].markLine;
+    }
+  }
+
   ngOnDestroy(): void {
+    console.log('CLEARING PERIODIC TIMEOUT ', this.periodicTimeout);
+    if (this.periodicTimeout) {
+      clearTimeout(this.periodicTimeout);
+    }
     if (this.ctaListener) this.ctaListener?.unsubscribe();
     if (this.widgetDataSubscription) this.widgetDataSubscription.unsubscribe();
     if (this.socketDataListener) this.socketDataListener.unsubscribe();
@@ -532,6 +747,9 @@ export class WidgetRendererComponent implements AfterViewInit, OnDestroy {
     this.socketConnected = undefined;
     this.commonService.setSocketConnected(this.socketConnected);
     this.observer.disconnect();
+    if (this.previewWidgetListener) {
+      this.previewWidgetListener?.unsubscribe();
+    }
   }
 
   callReadWidget(matchingWidget: any) {
@@ -543,129 +761,91 @@ export class WidgetRendererComponent implements AfterViewInit, OnDestroy {
       orgs_id: userCredentials.orgId,
       users_id: userCredentials.userId,
       roles_id: userCredentials.roleId,
-      resourceId: matchingWidget?._id,
-      fields: {},
+      widgetId:
+        matchingWidget?._id !== 'readResource' &&
+        matchingWidget?._id !== 'addResource'
+          ? matchingWidget?._id
+          : undefined,
+      // fields: {},
+      widgetTypeId:
+        matchingWidget?._id == 'readResource' ||
+        matchingWidget?._id == 'addResource'
+          ? matchingWidget.type
+          : undefined,
+      timeZone: Intl.DateTimeFormat().resolvedOptions().timeZone,
+      viewmapId: this.viewMapId,
     };
 
-    readData.fields[matchingWidget['widgetField']['key']] = 1;
-    if (matchingWidget['widgetPaginatorField']?.fType == 11) {
-      readData.fields[matchingWidget['widgetPaginatorField']['key']] = 1;
-    }
-    let parameter = `[${matchingWidget?.parameters
-      ?.map((item: any) => `'${item}'`)
-      .join(',')}]`;
-    let resourceId = `[${matchingWidget?.resourceId
-      ?.map((item: any) => `'${item}'`)
-      .join(',')}]`;
-    //!THESE KEYS ARE SUPPOSEDLY HARDCODED IN BACKEND AS WELL THAT IS WHY HARDCODING ON FRONTEND TOO
-    if (!isNotPresent(matchingWidget.source)) {
-      readData.fields['query'] = `source eq '${matchingWidget?.source}' `;
-    }
-
-    if (!isNotPresent(matchingWidget.resourceId)) {
-      readData.fields['query'] += `and resourceId in ${resourceId} `;
-    }
-
-    if (!isNotPresent(matchingWidget.timeRange)) {
+    if (matchingWidget?.timeRangeChanged) {
+      readData.data = {};
       if (matchingWidget.timeRange[0] == 0) {
-        readData.fields['query'] +=
-          ` and timeRange in [${matchingWidget?.timeRange}]`;
+        readData.data['timeRange'] = matchingWidget?.timeRange;
       } else {
-        readData.fields['query'] +=
-          ` and timeRange in [${matchingWidget.timeRange[0]}, '${matchingWidget.timeRange[1]}', ${matchingWidget.timeRange[2]}]`;
+        readData.data['timeRange'] = [
+          matchingWidget.timeRange[0],
+          matchingWidget.timeRange[1],
+          matchingWidget.timeRange[2],
+        ];
       }
-      // readData.fields['query'] +=
-      //   ` and timeRange in [1, P_1_D_X, null]`;
+    }
+    if (matchingWidget?.preview) {
+      readData.data = {};
+      PREVIEW_FIELDS.BE.forEach((key: string) => {
+        readData.data[key] = matchingWidget[key];
+      });
     }
 
-    if (!isNotPresent(matchingWidget.parameters)) {
-      readData.fields['query'] += ` and parameters in ${parameter}`;
-    }
-
-    if (!isNotPresent(matchingWidget?.mathOperation)) {
-      readData.fields['query'] +=
-        ` and mathOperation eq '${matchingWidget?.mathOperation}'`;
-    }
-    if (
-      !isNotPresent(matchingWidget?.interval) &&
-      !isNotPresent(matchingWidget?.mathOperation) &&
-      matchingWidget?.mathOperation != ''
-    ) {
-      readData.fields['query'] +=
-        ` and interval eq '${matchingWidget?.interval}'`;
-    }
-
-    if (!isNotPresent(matchingWidget.filterexpr)) {
-      readData.fields['query'] += ` and ${matchingWidget.filterexpr}`;
-    }
-
-    if (
-      !isNotPresent(matchingWidget.image_limit) &&
-      !isNotPresent(matchingWidget['widgetPaginatorField'])
-    ) {
-      readData.fields['limit'] =
-        `${matchingWidget['widgetField']['key']} limit ${matchingWidget.image_limit}`;
-    }
-    if (
-      !isNotPresent(matchingWidget.dataLimit) &&
-      !isNotPresent(matchingWidget['widgetPaginatorField'])
-    ) {
-      readData.fields['limit'] =
-        `${matchingWidget['widgetField']['key']} limit ${matchingWidget.dataLimit}`;
-      readData.fields['skip'] =
-        `${matchingWidget['widgetField']['key']} skip ${(this.activePageNumber - 1) * matchingWidget.dataLimit}`;
-    }
-    if (
-      !isNotPresent(matchingWidget.dataSortBy) &&
-      !isNotPresent(matchingWidget['widgetPaginatorField'])
-    ) {
-      readData.fields['sort'] = `${matchingWidget.dataSortBy} sort -1`;
-    }
-
-    const currentDate = new Date();
-    const timeZoneOffset = currentDate.getTimezoneOffset();
-    // if(!isNotPresent(matchingWidget.timeZone))
-    readData.fields['query'] +=
-      ` and timeZone eq ${timeZoneOffset} and orgs_id eq '$orgs_id'`;
-    // console.log('Second Read Mock Payload', readData, matchingWidget);
     this.isError = false;
+    console.log('matchingWidget ', matchingWidget);
+    // if (
+    //   matchingWidget?.periodicInterval != undefined &&
+    //   matchingWidget?.periodicInterval != null &&
+    //   matchingWidget?.periodicInterval != 0 &&
+    //   !this.isPreview
+    // ) {
+    //   this.periodicReadWidget(readData, matchingWidget);
+    // } else {
+    this._backendService.readWidget(readData).subscribe(
+      (read) => {
+        console.log('redada ', read);
 
-    if (
-      matchingWidget.periodicInterval != undefined &&
-      matchingWidget.periodicInterval != null &&
-      matchingWidget.periodicInterval != 0
-    ) {
-      this.periodicReadWidget(readData, matchingWidget);
-    } else {
-      this._backendService.readWidget(readData).subscribe(
-        (read) => {
-          this.processReadWidget(read, matchingWidget);
-          //Connect Socket
-          // setTimeout(() => {
-          this.connectWidgetSocket(matchingWidget);
-          // }, 500)e
-        },
-        (err) => {
-          this.isLoading = false;
-          this.isError = true;
-          this.commonService.setWidgetOptions({}, this.widgetId);
-        },
-      );
-    }
+        //Connect Socket
+        // setTimeout(() => {
+        this.processReadWidget(read, matchingWidget);
+        // }, 5000);
+        // this.connectWidgetSocket(matchingWidget);
+        console.log(
+          '$cALLPERIODIC ',
+          read.body.result.widgetData?.periodicInterval,
+        );
+
+        if (
+          read.body.result.widgetData?.periodicInterval != undefined &&
+          read.body.result.widgetData?.periodicInterval != null &&
+          read.body.result.widgetData?.periodicInterval != 0 &&
+          !this.isPreview
+        ) {
+          console.log('$cALLPERIODIC ', this.isPreview);
+          this.periodicTimeout = setTimeout(() => {
+            this.periodicReadWidget(readData, read.body.result.widgetData);
+          }, read.body.result.widgetData.periodicInterval * 1000);
+        }
+      },
+      (err) => {
+        this.isLoading = false;
+        this.isError = true;
+        this.commonService.setWidgetOptions({}, this.widgetId);
+      },
+    );
+    // }
   }
   periodicReadWidget(readData: any, matchingWidget: any) {
-    this.periodicCall(readData, matchingWidget.periodicInterval).subscribe(
+    this.periodicCall(readData, matchingWidget?.periodicInterval).subscribe(
       (data) => {
-        // console.log('$periodicCall output ', data, this.widgetInformation);
+        console.log('$periodicCall output ', data, this.widgetInformation);
         this.isError = false;
-        if (isNotPresent(data)) {
-          // throw new Error('periodic call failed')
-          this.isError = true;
-          this.isLoading = false;
-          this.commonService.setWidgetOptions({}, this.widgetId);
-        } else {
-          this.processReadWidget(data, matchingWidget);
-        }
+
+        this.processReadWidget(data, matchingWidget);
       },
       (err) => {
         this.isLoading = false;
@@ -677,17 +857,103 @@ export class WidgetRendererComponent implements AfterViewInit, OnDestroy {
   periodicCall(data: any, periodicInterval: number) {
     return this._backendService.periodicReadWidget(data, periodicInterval);
   }
+
+  calculateBuilder() {
+    console.log('$calcylate Builder ', this.widgetInformation);
+    if (
+      this.widgetInformation?.builderType == 2 ||
+      this.widgetInformation?.buildertype == 2
+    ) {
+      this.isCard = true;
+    } else if (
+      this.widgetInformation?.builderType === 3 ||
+      this.widgetInformation?.buildertype == 3
+    ) {
+      this.isUiBuilder = true;
+    } else if (
+      this.widgetInformation?.builderType === 4 ||
+      this.widgetInformation?.buildertype == 4
+    ) {
+      this.isImageWidget = true;
+    }
+  }
+
   processReadWidget(read: any, matchingWidget: any) {
+    this.widgetInformation = {
+      ...read.body.result,
+      ...read.body.result.widgetData,
+      ...this.widgetInformation,
+    };
+    if (!this.isPreview) {
+      this.commonService.updateWidgetInformation({
+        ...this.widgetInformation,
+        _id: this.policy._id,
+      });
+    }
+
+    this.calculateBuilder();
+
     // read=structuredClone(read);
+    if (this.isCard) {
+      makeGridsterPolicy(
+        this.element.header,
+        structuredClone(read.body.result.fields),
+        structuredClone(this.widgetInformation.fieldViews),
+        this.widgetInformation,
+        // read.body.result.data,
+        0,
+        0,
+        0,
+        this.commonService,
+        null,
+        null,
+        null,
+        'widgetHeader',
+      );
+      makeGridsterPolicy(
+        this.element.body,
+        structuredClone(read.body.result.fields),
+        structuredClone(this.widgetInformation.fieldViews),
+        // { cardIconV2: 'users' },
+        this.widgetInformation,
+        // read.body.result.data,
+        0,
+        0,
+        0,
+        this.commonService,
+        null,
+        null,
+        null,
+        'widgetBody',
+      );
+
+      this.cardElement = findObjectWithValRepresentation(
+        this.element.body,
+        '1240',
+        52,
+        [],
+      )[0];
+    }
 
     let options = read.body.result.data[this.policy.key];
     if (isNotPresent(options?.series)) {
       options = { ...options, series: { data: {} } };
     }
+    let widgetFieldKey = '';
+    read.body.result.fields.forEach((field: FieldInterface) => {
+      if (field.fType == 109) {
+        widgetFieldKey = field.key as string;
+      }
+    });
     // console.log('$$ output of second read', read.body.result.data);
     this.widgetData = structuredClone(
-      read.body.result.data[matchingWidget['widgetField']['key']],
+      read.body.result.data[
+        matchingWidget['widgetField']
+          ? matchingWidget['widgetField']['key']
+          : widgetFieldKey
+      ],
     );
+    this.widgetData = { ...this.widgetData, ...read.body.result.widgetData };
     // console.log('$widgetDATA ', this.widgetData);
     if (
       this.widgetData &&
@@ -746,8 +1012,7 @@ export class WidgetRendererComponent implements AfterViewInit, OnDestroy {
         }
       });
     }
-    this.isLoading = false;
-    console.log('$processReadWidget ', this.isLoading);
+    // this.isLoading = false;
   }
   renderOptions() {
     const headerElement = document.getElementById(
@@ -758,21 +1023,27 @@ export class WidgetRendererComponent implements AfterViewInit, OnDestroy {
         (this.isMagicModal ? 'fullScreen' : '') +
         'rendererBody',
     );
-    if (this.widgetData?.theme?.cardBodyColor) {
+    if (this.widgetData?.theme?.cardBodyColor && this.renderer) {
       this.renderer.setStyle(
         bodyElement,
         'background',
         `${this.widgetData.theme.cardBodyColor}`,
       );
     }
-    if (this.widgetData?.theme?.cardHeaderColor) {
+    if (
+      this.widgetData?.theme?.cardHeaderColor &&
+      !this.isPreview &&
+      this.renderer
+    ) {
       this.renderer.setStyle(
         headerElement,
         'background',
         `${this.widgetData.theme.cardHeaderColor}`,
       );
     }
+    // setTimeout(() => {
     this.isLoading = false;
+    // }, 10000);
     this.isError = false;
   }
   ctaFunctionCaller(element: FieldInterface) {
@@ -790,6 +1061,8 @@ export class WidgetRendererComponent implements AfterViewInit, OnDestroy {
           case 'changeTimeRange':
             if (element['resourceId'] == this.widgetInformation._id) {
               this.widgetInformation.timeRange = element.fValue;
+
+              this.widgetInformation.timeRangeChanged = true;
               this.isLoading = true;
               this.callReadWidget(this.widgetInformation);
             }
@@ -905,22 +1178,8 @@ export class WidgetRendererComponent implements AfterViewInit, OnDestroy {
                 'Widget information is here ',
                 this.widgetInformation,
               );
-              if (
-                this.widgetInformation.buildertype === 2 ||
-                this.widgetInformation.builderType === 2
-              ) {
-                this.isCard = true;
-              } else if (
-                this.widgetInformation.buildertype === 3 ||
-                this.widgetInformation.builderType === 3
-              ) {
-                this.isUiBuilder = true;
-              } else if (
-                this.widgetInformation.buildertype === 4 ||
-                this.widgetInformation.builderType === 4
-              ) {
-                this.isImageWidget = true;
-              }
+              // this.calculateBuilder();
+
               if (isNotPresent(options)) {
                 // this.isLoading=true
                 // this.isError = true;
@@ -940,6 +1199,32 @@ export class WidgetRendererComponent implements AfterViewInit, OnDestroy {
                   this.showIcon = false;
                 }
                 this.renderOptions();
+                this.calculateBuilder();
+                if (this.isCard) {
+                  makeGridsterPolicy(
+                    this.element.body,
+                    structuredClone(this.widgetInformation.fields),
+                    structuredClone(this.widgetInformation.fieldViews),
+                    // { cardIconV2: 'users' },
+                    this.widgetInformation,
+                    // read.body.result.data,
+                    0,
+                    0,
+                    0,
+                    this.commonService,
+                    null,
+                    null,
+                    null,
+                    'widgetBody',
+                  );
+                  this.cardElement = findObjectWithValRepresentation(
+                    this.element.body,
+                    '1240',
+                    52,
+                    [],
+                  )[0];
+                  console.log('$cardEleemtnt ', this.cardElement);
+                }
               }
             }, 1000);
           }
@@ -1053,7 +1338,7 @@ export class WidgetRendererComponent implements AfterViewInit, OnDestroy {
           scroll: true,
         },
         resizable: {
-          handles: 'e, se, s, sw, w',
+          handles: ' se',
         },
       };
 
@@ -1317,7 +1602,9 @@ export class WidgetRendererComponent implements AfterViewInit, OnDestroy {
         this._backendService.downloadFile(url).subscribe((blob) => {
           saveAs(
             blob,
-            `${recordByResourceId.name}${recordByResourceId.ts}${url.slice(url.lastIndexOf('.'))}`,
+            `${recordByResourceId.name}${recordByResourceId.ts}${url.slice(
+              url.lastIndexOf('.'),
+            )}`,
           );
         });
       } else {

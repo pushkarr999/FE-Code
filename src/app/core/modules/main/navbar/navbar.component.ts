@@ -207,7 +207,6 @@ export class NavbarComponent {
       .getCtaListener()
       .subscribe((element: FieldInterface) => {
         if (element.cta && element?.cta['click']?.type === 1) {
-          console.log('THIS IS THE ELEMENT', element);
           let currentNavKey = this.commonService.getNavigationKey();
           let newCollection =
             element.cta['click'].detail?.data?.params?.collection['_id'];
@@ -331,7 +330,6 @@ export class NavbarComponent {
   fixNavbarLayout(policy: any) {
     // let keys = Object.keys(policy);
     // // console.log('sorr', policy, keys.length);
-
     // // for (const key of keys) {
     // //   if (
     // //     policy[key]['1240']?.layout &&
@@ -340,7 +338,6 @@ export class NavbarComponent {
     // //     console.log('sorr', policy[key]['1240'].layout.y, policy[key].name);
     // //   }
     // // }
-
     // let sortedKeys = Object.keys(policy).sort((a, b) => {
     //   const valueA =
     //     (policy[a]['1240']?.oldLayout?.y || policy[a]['1240']?.layout?.y) ??
@@ -350,18 +347,14 @@ export class NavbarComponent {
     //     Infinity; // Use Infinity if undefined
     //   return valueA - valueB;
     // });
-
     // for (const elementKey of sortedKeys)
     //   console.log('finalsorted Policy before', policy[elementKey]['1240']?.layout?.y, policy[elementKey]?.name);
-
     // let totalY = 0;
-
     // for (const elementKey of sortedKeys) {
     //   const element = policy[elementKey]['1240']; // Access the layout for the specific screen size
     //   if (element && isNotPresent(element?.oldLayout)) {
     //     element.oldLayout = structuredClone(element?.layout);
     //   }
-
     //   // console.log('finalsorted', element.layout.y, element.name);
     //   if (
     //     element?.layout &&
@@ -374,7 +367,6 @@ export class NavbarComponent {
     //     totalY += element?.layout.rows;
     //   }
     // }
-
     // for (const elementKey of sortedKeys)
     //   if(policy[elementKey]['1240']?.isVisible == true)
     // console.log('finalsorted Policy after', policy[elementKey]['1240']?.layout?.y, policy[elementKey]?.name);

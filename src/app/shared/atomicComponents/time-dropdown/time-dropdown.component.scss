@@ -1,7 +1,9 @@
 .custom-menu {
   width: 800px; /* Adjust width as needed */
 }
-
+.DISABLED {
+  cursor: not-allowed !important;
+}
 .labelAndIcon {
   display: flex;
   // max-width: 23ch;

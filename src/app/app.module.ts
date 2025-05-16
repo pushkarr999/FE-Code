@@ -11,6 +11,7 @@ import { GridstackModule } from 'gridstack/dist/angular';
 import { AuthInterceptorService } from './core/modules/auth/auth-interceptor';
 import { MatMenuModule } from '@angular/material/menu';
 import { ChunkNotFound } from './core/commonServices/chunkNotFound.service';
+import { MatSnackBarModule } from '@angular/material/snack-bar';
 
 @NgModule({
   declarations: [AppComponent],
@@ -22,6 +23,7 @@ import { ChunkNotFound } from './core/commonServices/chunkNotFound.service';
     HttpClientModule,
     GridstackModule,
     MatMenuModule,
+    MatSnackBarModule,
   ],
   providers: [
     { provide: LocationStrategy, useClass: HashLocationStrategy },

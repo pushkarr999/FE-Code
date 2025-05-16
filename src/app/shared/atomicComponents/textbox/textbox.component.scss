@@ -61,7 +61,6 @@
   }
 }
 
-
 .textBox {
   ::ng-deep .mdc-text-field--outlined {
     --mdc-outlined-text-field-focus-outline-color: var(
@@ -111,8 +110,12 @@
 
 .disabledTb {
   ::ng-deep .mdc-text-field--outlined {
-    --mdc-outlined-text-field-focus-outline-color: var(--textbox-border-disabled-color);
-    --mdc-outlined-text-field-outline-color: var(--textbox-border-disabled-color) !important;
+    --mdc-outlined-text-field-focus-outline-color: var(
+      --textbox-border-disabled-color
+    );
+    --mdc-outlined-text-field-outline-color: var(
+      --textbox-border-disabled-color
+    ) !important;
     --mdc-outlined-text-field-hover-outline-color: var(
       --textbox-border-disabled-color
     );

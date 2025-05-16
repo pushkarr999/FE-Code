@@ -5,6 +5,7 @@ import {
   ViewChild,
   ElementRef,
   SimpleChanges,
+  OnDestroy,
 } from '@angular/core';
 import FieldInterface from 'src/app/utilities/interfaces/field.interface';
 import { ClipboardModule } from '@angular/cdk/clipboard';
@@ -14,15 +15,21 @@ import {
   REV_TYPE_ENUM,
   VISIBILITY_ENUM,
 } from 'src/app/utilities/constants/constants';
+import { Subscription } from 'rxjs';
+import { CommonService } from 'src/app/core/commonServices/common.service';
+import { isNotPresent, isPresent, updateJSON } from 'src/app/utilities/helpers';
 
 @Component({
   selector: 'app-label-text',
   templateUrl: './label-text.component.html',
   styleUrls: ['./label-text.component.scss'],
 })
-export class LabelTextComponent implements OnInit {
+export class LabelTextComponent implements OnInit, OnDestroy {
   headerTooltipText: string | undefined;
-  constructor(private snackBar: MatSnackBar) {}
+  constructor(
+    private snackBar: MatSnackBar,
+    private commonService: CommonService,
+  ) {}
   @Input() item!: FieldInterface;
   @Input() element!: FieldInterface;
   @Input() visibility!: any;
@@ -30,16 +37,33 @@ export class LabelTextComponent implements OnInit {
   @Input() showToolTip: boolean = false;
   @Input() tableInput: any;
   @Input() fromTable = false;
+  @Input() insideTableCard: boolean = false;
+  @Input() rowId!: number;
+  @Input() tableId!: string;
+  tableCardAffectedChangesSubscription!: Subscription;
   @ViewChild('labelContents') labelContent!: ElementRef;
   tooltipText: any = '';
   truncated: boolean = false;
   beforeTruncated: any = '';
 
   VISIBILITY_ENUM = VISIBILITY_ENUM;
+
+  ngOnDestroy() {
+    if (this.tableCardAffectedChangesSubscription) {
+      this.tableCardAffectedChangesSubscription.unsubscribe();
+    }
+  }
   ngOnInit(): void {
     // console.log("Initializing label text", this.element, this.item)
     if (this.tableInput !== undefined) {
       this.item = structuredClone(this.item);
+    }
+
+    if (this.fromTable) {
+      if (this.item['1240'].visibility == 1) {
+        this.item['1240'].visibility = 3;
+        this.element['1240'].visibility = 1;
+      }
     }
 
     this.beforeTruncated = structuredClone(this.item.name);
@@ -59,10 +83,38 @@ export class LabelTextComponent implements OnInit {
       this.item.name = this.item.name.substring(0, 22) + '...';
       this.truncated = true;
     }
+    if (this.tableInput !== undefined) {
+      //change to tableInput
+      this.tableCardAffectedChangesSubscription = this.commonService
+        .getTableCardAffectedChanges()
+        .subscribe((table: FieldInterface) => {
+          if (table._id == this.tableId) {
+            table.fValue.forEach((row: any) => {
+              if (
+                (row.idx == this.rowId || row._id == this.rowId) &&
+                isPresent(row?.$affected)
+              ) {
+                row?.$affected?.forEach((aff: any) => {
+                  if (aff.key == this.item.key) {
+                    this.item = structuredClone(this.item);
+                    this.item = updateJSON(this.item, aff);
+                  }
+                });
+              }
+            });
+          }
+        });
+    }
   }
 
   ngOnChanges(changes: SimpleChanges) {
-    //this is for related text
+    //this is for related
+    console.log('CHANGES ', changes, this.element, this.tableInput);
+    //this is a failsafe condition for visibility
+
+    if (isPresent(this.tableInput)) {
+      this.item.fValue = structuredClone(this.tableInput);
+    }
 
     if (this.tableInput != undefined && changes['tableInput']) {
       this.item = structuredClone(this.item);

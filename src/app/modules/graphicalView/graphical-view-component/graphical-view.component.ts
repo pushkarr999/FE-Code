@@ -1,6 +1,7 @@
 import {
   compareUrlAndObject,
   removeFromViewMap,
+  returnAPIStatus,
   showAPIStatus,
 } from './../../../utilities/helpers';
 import viewMapInterface, {
@@ -9,6 +10,7 @@ import viewMapInterface, {
 import {
   Component,
   ElementRef,
+  HostListener,
   OnDestroy,
   OnInit,
   ViewChild,
@@ -55,6 +57,8 @@ export class GraphicalViewComponent implements OnInit, OnDestroy {
   resourceId: string = '';
   firstReadFieldViews!: string[];
   firstReadProjection!: any;
+  elem!: any;
+  isFullScreen: boolean = false;
 
   //this viewMap eventually changes to policy
   dashBoardViewMap!: any;
@@ -122,6 +126,34 @@ export class GraphicalViewComponent implements OnInit, OnDestroy {
   isEmpty: boolean = false;
   nameField: FieldInterface | null = null;
   breadcrumb!: BreadcrumbInterface[];
+  fullscreenListener!: void;
+
+  // @HostListener('document:keydown.escape', ['$event']) onKeydownHandler(
+  //   event: KeyboardEvent
+  // ) {
+  //   console.log('keydown.escape ', event);
+  //   this.isFullScreen = false;
+  // }
+  @HostListener('window:beforeunload', ['$event'])
+  preventReload = (event: BeforeUnloadEvent) => {
+    const dashboardChanged = this.commonService.getDashboardChanged();
+    if (dashboardChanged) {
+      this.commonService.setDashboardChanged(false);
+      event.preventDefault();
+      this.snackBar.openFromComponent(ToasterComponent, {
+        duration: 2000,
+        horizontalPosition: 'start',
+        verticalPosition: 'bottom',
+        data: {
+          isInfo: true,
+          title: 'Unsaved Changes on Page',
+          message:
+            'There are few unsaved changes on the page. The changes will be lost if you proceed without saving',
+        },
+      });
+      event.returnValue = 'Unsaved Changes on Page'; // Needed for some browsers to show a confirmation dialog
+    }
+  };
 
   constructor(
     private commonService: CommonService,
@@ -132,6 +164,8 @@ export class GraphicalViewComponent implements OnInit, OnDestroy {
     private router: Router,
   ) {}
   ngOnInit() {
+    this.commonService.resetDashboardFieldviews();
+    this._backendService.resetPeriodicCalls();
     this.gridInitSubscription = this.commonService
       .getGridInitialized()
       .pipe(
@@ -169,6 +203,10 @@ export class GraphicalViewComponent implements OnInit, OnDestroy {
         }
       });
 
+    this.fullscreenListener = document.addEventListener(
+      'fullscreenchange',
+      this.fullScreenCallback,
+    );
     this.widgetDeleteSubscription = this.commonService
       .getWidgetDeleteListener()
       .subscribe((policy: any) => {
@@ -246,6 +284,9 @@ export class GraphicalViewComponent implements OnInit, OnDestroy {
     );
     this.mockGetViewMap();
   }
+  fullScreenCallback = () => {
+    this.toggleFullScreen();
+  };
   ngOnDestroy(): void {
     // console.log("Widgets viewmap per card in common while destroying graphical view",this.widgetsViewMapPerCard )
     // for(let obj in this.widgetsViewMapPerCard){
@@ -263,6 +304,12 @@ export class GraphicalViewComponent implements OnInit, OnDestroy {
     this.commonService.setWidgetInformation([]);
     this.commonService.resetWidgetOptions();
     clearTimeout(this.timeOutId);
+    this.commonService.setDashboardChanged(false);
+    document.removeEventListener(
+      'fullscreenchange',
+      this.fullScreenCallback,
+      // });
+    );
   }
 
   ctaFunctionCaller(element: FieldInterface) {
@@ -279,10 +326,81 @@ export class GraphicalViewComponent implements OnInit, OnDestroy {
           case 'fullScreen':
             this.openFullScreenModal();
             break;
+          case 'saveDashboard':
+            this.saveDashboard();
+            break;
         }
       }
     }
   }
+  saveDashboard() {
+    const fieldViews = this.commonService.getDashboardFieldViews();
+    if (fieldViews.length > 0) {
+      const userCredentials = this.commonService.getUserCredentials();
+      const fieldViewData = {
+        orgs_id: userCredentials.orgId,
+        users_id: userCredentials.userId,
+        action: 1,
+        roles_id: userCredentials.roleId,
+        data: fieldViews,
+        collection: 'fieldviews',
+      };
+      this.commonService.setGraphicData({ isLoading: true, data: null });
+      this._backendService.updateAPI(fieldViewData).subscribe(
+        (fieldViewResult: any) => {
+          let apiResponse = returnAPIStatus(fieldViewResult.data);
+          this.commonService.resetDashboardFieldviews();
+          this.commonService.setDashboardChanged(false);
+          if (apiResponse.success) {
+            this.snackBar.openFromComponent(
+              ToasterComponent,
+              showAPIStatus(
+                fieldViewResult.data || [{ isSuccess: true }],
+                'Dashboard saved successfully',
+                'Update',
+              ),
+            );
+
+            this.commonService.setGraphicData({ isLoading: false, data: null });
+
+            // this.onAddContainerItems(mainChangedItem)
+          } else {
+            this.commonService.setMagicModeLoaderListener(false);
+            this.snackBar.openFromComponent(
+              ToasterComponent,
+              showAPIStatus(
+                [],
+                fieldViewResult.data[apiResponse.failedIndex || 0].message,
+                'Update',
+              ),
+            );
+          }
+        },
+        (error: any) => {
+          this.commonService.setMagicModeLoaderListener(false);
+          this.snackBar.openFromComponent(
+            ToasterComponent,
+            showAPIStatus(
+              [],
+              'Failed to add widget. Please try again.',
+              'Update',
+            ),
+          );
+        },
+      );
+    } else {
+      this.snackBar.openFromComponent(ToasterComponent, {
+        duration: 2000,
+        horizontalPosition: 'start',
+        verticalPosition: 'bottom',
+        data: {
+          isInfo: true,
+          title: 'No changes to save',
+        },
+      });
+    }
+  }
+
   fetchWidget() {
     const userCredentials = this.commonService.getUserCredentials();
 
@@ -350,6 +468,7 @@ export class GraphicalViewComponent implements OnInit, OnDestroy {
 
     this._backendService.delete(data).subscribe(
       (result) => {
+        this.commonService.removeDashboardFieldViews(policy.fieldviews_id);
         this.removeWidgetFromViewMap(policy);
       },
       (error: any) => {
@@ -624,8 +743,8 @@ export class GraphicalViewComponent implements OnInit, OnDestroy {
     this.mockFirstRead(readData, type);
   }
   mockFirstRead(apiData: any, type: string) {
-    this._backendService.readv3(apiData).subscribe((read) => {
-      console.log('$graphicalRead');
+    this._backendService.readv4(apiData).subscribe((read) => {
+      console.log('$graphicalRead ', read);
       this.allFields = read.result.fields;
       this.allFieldViews = read.result.fieldView;
       this.graphicData = read.result.data;
@@ -741,14 +860,22 @@ export class GraphicalViewComponent implements OnInit, OnDestroy {
         let widgetCardField = this.widgetCardFields.filter(
           (obj: any) => obj._id == widgetCardId,
         )[0];
-        console.log('Logging widgetcardfield', widgetCardField);
         let widgetCardWidgetId = widgetCardField.value;
         let widgetCardViewMap = this.widgetsViewMapPerCard[widgetCardId];
         let widgetData = data[this.canvasKeys[0]].filter(
           (obj: any) => obj._id == widgetCardWidgetId,
         )[0];
-
-        this.widgetDataPerId[widgetCardId] = widgetData;
+        const allWIdgetInfo = this.commonService.getWidgetInformation();
+        this.widgetDataPerId[widgetCardId] = {
+          ...(allWIdgetInfo ? allWIdgetInfo[widgetCardId] : {}),
+          ...widgetData,
+          fieldViews: fieldViews,
+        };
+        console.log(
+          'widgetDatawidgetData ',
+          this.widgetDataPerId[widgetCardId],
+        );
+        this.commonService.setWidgetInformation(this.widgetDataPerId);
 
         makeGridsterPolicy(
           widgetCardViewMap.view.header,
@@ -759,6 +886,10 @@ export class GraphicalViewComponent implements OnInit, OnDestroy {
           0,
           0,
           this.commonService,
+          null,
+          null,
+          null,
+          'widgetHeader',
         );
 
         makeGridsterPolicy(
@@ -782,7 +913,7 @@ export class GraphicalViewComponent implements OnInit, OnDestroy {
         }
       }
       this.commonService.setWidgetPolicies(this.widgetsViewMapPerCard);
-      this.mockSecondRead(data);
+      // this.mockSecondRead(data);
     });
   }
 
@@ -802,6 +933,7 @@ export class GraphicalViewComponent implements OnInit, OnDestroy {
             let widgetValueInField = widgetCard.value;
             //we will now find widget data received in API 2 corresponding to the widget with given key/id and present in current viewMap
             let matchingWidgetInData: any = [];
+
             this.canvasKeys.forEach((key: string) => {
               data[key].forEach((widget: any) => {
                 console.log(
@@ -934,25 +1066,68 @@ export class GraphicalViewComponent implements OnInit, OnDestroy {
       }
     }, LOADER_FALLBACK_TIMEOUT);
   }
+  closeFullScreen() {
+    if (document.exitFullscreen) {
+      document.exitFullscreen();
+    } else if ((document as any).webkitExitFullscreen) {
+      (document as any).webkitExitFullscreen(); // Safari
+    } else if ((document as any).mozCancelFullScreen) {
+      (document as any).mozCancelFullScreen(); // Firefox
+    } else if ((document as any).msExitFullscreen) {
+      (document as any).msExitFullscreen(); // IE/Edge
+    } else {
+      console.warn('Fullscreen API is not supported.');
+    }
+  }
 
   openFullScreenModal() {
     console.log('Opening full screen modal ', this.widgetsViewMap);
     if (!this.isMagicModeEnabled) {
-      const data = {
-        dashboardViewMap: structuredClone(this.dashBoardViewMap),
-        widgetCardFields: structuredClone(this.widgetCardFields),
-        isEmpty: this.isEmpty,
-        gridOptions: structuredClone(this.gridOptions),
-        viewMap: structuredClone(this.viewMap),
-      };
+      // const data = {
+      //   dashboardViewMap: structuredClone(this.dashBoardViewMap),
+      //   widgetCardFields: structuredClone(this.widgetCardFields),
+      //   isEmpty: this.isEmpty,
+      //   gridOptions: structuredClone(this.gridOptions),
+      //   viewMap: structuredClone(this.viewMap),
+      // };
 
-      const fullScreenModal = this.dialog.open(FullScreenComponent, {
-        width: '100vw',
-        height: '100vh',
-        maxWidth: '100vw',
-        disableClose: true,
-        data: data,
-      });
+      // const fullScreenModal = this.dialog.open(FullScreenComponent, {
+      //   width: '100vw',
+      //   h      eight: '100vh',
+      //   maxWidth: '100vw',
+      //   disableClose: true,
+      //   data: data,
+      // });
+
+      this.elem = document.documentElement;
+
+      if (this.elem.requestFullscreen) {
+        this.elem
+          .requestFullscreen()
+          .then(() => console.log('Entered fullscreen'))
+          .catch((err: any) => console.warn('Failed to enter fullscreen', err));
+      } else if (this.elem.mozRequestFullScreen) {
+        /* Firefox */
+        this.elem.mozRequestFullScreen();
+      } else if (this.elem.webkitRequestFullscreen) {
+        /* Chrome, Safari and Opera */
+        this.elem
+          .webkitRequestFullscreen()
+          .then(() => console.log('Entered fullscreen'))
+          .catch((err: any) => console.warn('Failed to enter fullscreen', err));
+      } else if (this.elem.msRequestFullscreen) {
+        /* IE/Edge */
+        this.elem.msRequestFullscreen();
+      }
+
+      // document
     }
+  }
+  toggleFullScreen() {
+    console.log('toggleFullScreen');
+    if (this.isFullScreen) {
+      this.isFullScreen = false;
+    } else this.isFullScreen = true;
+    this.commonService.setFullScreenMode(this.isFullScreen);
   }
 }

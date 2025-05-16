@@ -12,7 +12,8 @@ export class IconRegistryService {
     private sanitizer: DomSanitizer,
   ) {}
   registerIconsFromSVG() {
-    this.iconRegistry.addSvgIcon(
+
+   this.iconRegistry.addSvgIcon(
       'downArrow2',
       this.sanitizer.bypassSecurityTrustResourceUrl(
         '../assets/images/downArrow2.svg', //svg resource
@@ -34,6 +35,54 @@ export class IconRegistryService {
       'heading',
       this.sanitizer.bypassSecurityTrustResourceUrl(
         '../assets/images/heading.svg', //svg resource
+      ),
+    );
+    this.iconRegistry.addSvgIcon(
+      'file',
+      this.sanitizer.bypassSecurityTrustResourceUrl(
+        '../assets/images/fileIcon.svg', //svg resource
+      ),
+    );
+    this.iconRegistry.addSvgIcon(
+      'download3',
+      this.sanitizer.bypassSecurityTrustResourceUrl(
+        '../assets/images/download3.svg', //svg resource
+      ),
+    );
+    this.iconRegistry.addSvgIcon(
+      'computer',
+      this.sanitizer.bypassSecurityTrustResourceUrl(
+        '../assets/images/computer.svg', //svg resource
+      ),
+    );
+    this.iconRegistry.addSvgIcon(
+      'uploadIcon',
+      this.sanitizer.bypassSecurityTrustResourceUrl(
+        '../assets/images/uploadIcon.svg', //svg resource
+      ),
+    );
+    this.iconRegistry.addSvgIcon(
+      'upload',
+      this.sanitizer.bypassSecurityTrustResourceUrl(
+        '../assets/images/uploadButton.svg', //svg resource
+      ),
+    );
+    this.iconRegistry.addSvgIcon(
+      'cross2',
+      this.sanitizer.bypassSecurityTrustResourceUrl(
+        '../assets/images/cross2.svg', //svg resource
+      ),
+    );
+    this.iconRegistry.addSvgIcon(
+      'download2',
+      this.sanitizer.bypassSecurityTrustResourceUrl(
+        '../assets/images/download2.svg', //svg resource
+      ),
+    );
+    this.iconRegistry.addSvgIcon(
+      'attach',
+      this.sanitizer.bypassSecurityTrustResourceUrl(
+        '../assets/images/attach.svg', //svg resource
       ),
     );
     this.iconRegistry.addSvgIcon(
@@ -523,6 +572,12 @@ export class IconRegistryService {
       'fullscreen',
       this.sanitizer.bypassSecurityTrustResourceUrl(
         '../assets/images/fullscreen.svg', //svg resource
+      ),
+    );
+    this.iconRegistry.addSvgIcon(
+      'exitfullscreen',
+      this.sanitizer.bypassSecurityTrustResourceUrl(
+        '../assets/images/exitfullscreen.svg', //svg resource
       ),
     );
     this.iconRegistry.addSvgIcon(

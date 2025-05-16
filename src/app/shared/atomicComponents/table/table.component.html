@@ -260,7 +260,15 @@
                                 : ''
                             "
                           >
-                            {{ row[column.value.key] }}
+                            <app-label-text
+                              [item]="column.value"
+                              [element]="column.value"
+                              [tableInput]="row[column?.value?.key || '_id']"
+                              [fromTable]="true"
+                              [insideTableCard]="isInsideTableCard"
+                              [rowId]="row['idx'] || row['_id']"
+                              [tableId]="element['_id'] + ''"
+                            ></app-label-text>
                           </div>
                         </ng-container>
 
@@ -289,6 +297,9 @@
                               [element]="column.value"
                               [tableInput]="row[column?.value?.key || '_id']"
                               [fromTable]="true"
+                              [insideTableCard]="isInsideTableCard"
+                              [rowId]="row['idx'] || row['_id']"
+                              [tableId]="element['_id'] + ''"
                             ></app-label-text>
                           </div>
                         </ng-container>
@@ -312,11 +323,16 @@
                                 : ''
                             "
                           >
-                            
                             <app-readable-date-time
                               [item]="column.value"
                               [format]="column.value['1240'].unixFormat"
                               [tableInput]="row[column?.value?.key || '_id']"
+                              [insideTableCard]="isInsideTableCard"
+                              [rowId]="row['idx'] || row['_id']"
+                              [tableId]="element['_id'] + ''"
+                              [insideTableCard]="isInsideTableCard"
+                              [rowId]="row['idx'] || row['_id']"
+                              [tableId]="element['_id'] + ''"
                             ></app-readable-date-time>
                           </div>
                         </ng-container>
@@ -333,6 +349,10 @@
                           <app-icon
                             [element]="column.value"
                             [resourceId]="row['_id']"
+                            [insideTableCard]="isInsideTableCard"
+                            [rowId]="row['idx'] || row['_id']"
+                            [tableId]="element['_id'] + ''"
+                            [insideTable]="true"
                           ></app-icon>
                         </div>
                         <div
@@ -346,6 +366,10 @@
                         >
                           <app-font-awesome-icon
                             [element]="column.value"
+                            [insideTableCard]="isInsideTableCard"
+                            [rowId]="row['idx'] || row['_id']"
+                            [tableId]="element['_id'] + ''"
+                            [insideTable]="true"
                           ></app-font-awesome-icon>
                         </div>
                         <div
@@ -360,6 +384,14 @@
                           <app-button
                             [element]="column.value"
                             [resourceId]="row['_id']"
+                            [insideTableCard]="isInsideTableCard"
+                            [insideTable]="true"
+                            [rowId]="row['idx'] || row['_id']"
+                            [tableId]="element['_id'] + ''"
+                            [insideTableCard]="isInsideTableCard"
+                            [insideTable]="true"
+                            [rowId]="row['idx'] || row['_id']"
+                            [tableId]="element['_id'] + ''"
                           ></app-button>
                         </div>
 
@@ -378,6 +410,9 @@
                             [element]="column.value"
                             [tableInput]="row[column?.value?.key || '_id']"
                             [magicModeEnabled]="magicModeEnabled"
+                            [insideTableCard]="isInsideTableCard"
+                            [rowId]="row['idx'] || row['_id']"
+                            [tableId]="element['_id'] + ''"
                           ></app-textbox>
                         </div>
                         <div
@@ -405,6 +440,9 @@
                             [element]="column.value"
                             [tableInput]="row[column?.value?.key || '_id']"
                             [magicModeEnabled]="magicModeEnabled"
+                            [insideTableCard]="isInsideTableCard"
+                            [rowId]="row['idx'] || row['_id']"
+                            [tableId]="element['_id'] + ''"
                           ></app-textarea>
                         </div>
 
@@ -425,6 +463,10 @@
                             [magicModeEnabled]="magicModeEnabled"
                             [element]="column.value"
                             (valueChange)="setProperty($event, j)"
+                            [insideTableCard]="isInsideTableCard"
+                            [rowId]="row['idx'] || row['_id']"
+                            [tableId]="element['_id'] + ''"
+                            [affectedValue]="element.fValue[j]['$affected']"
                             [tableInput]="
                               getDropdownValues(
                                 row[column?.value?.key || '_id'],
@@ -432,6 +474,9 @@
                               )
                             "
                             [valueOptions]="row[column?.value?.key || '_id']"
+                            [insideTableCard]="isInsideTableCard"
+                            [rowId]="row['idx'] || row['_id']"
+                            [tableId]="element['_id'] + ''"
                           ></app-dropdown>
                         </div>
 
@@ -452,6 +497,9 @@
                             [tableInput]="
                               row[column?.value?.key || '_id'] || false
                             "
+                            [insideTableCard]="isInsideTableCard"
+                            [rowId]="row['idx'] || row['_id']"
+                            [tableId]="element['_id'] + ''"
                           ></app-toggle>
                         </div>
 
@@ -469,24 +517,10 @@
                             (valueChange)="setProperty($event, j)"
                             [tableInput]="row[column?.value?.key || '_id']"
                             [element]="column.value"
+                            [insideTableCard]="isInsideTableCard"
+                            [rowId]="row['idx'] || row['_id']"
+                            [tableId]="element['_id'] + ''"
                           ></app-chips>
-                        </div>
-
-                        <div
-                          *ngIf="
-                            column.value['1240'].valRepresentation &&
-                            column.value['1240'].valRepresentation !==
-                              undefined &&
-                            VAL_REPRESENTATION[
-                              column.value['1240'].valRepresentation
-                            ] === 'CHIP'
-                          "
-                        >
-                          <app-chip
-                            (valueChange)="setProperty($event, j)"
-                            [tableInput]="row[column?.value?.key || '_id']"
-                            [element]="column.value"
-                          ></app-chip>
                         </div>
 
                         <div
@@ -505,6 +539,9 @@
                             [magicModeEnabled]="magicModeEnabled"
                             (valueChange)="setProperty($event, j)"
                             [tableInput]="row[column?.value?.key || '_id']"
+                            [insideTableCard]="isInsideTableCard"
+                            [rowId]="row['idx'] || row['_id']"
+                            [tableId]="element['_id'] + ''"
                           ></app-date-time-picker>
                         </div>
 
@@ -524,6 +561,9 @@
                             [fValue]="row[column?.value?.key || '_id']"
                             (valueChange)="setProperty($event, j)"
                             [tableInput]="row[column?.value?.key || '_id']"
+                            [insideTableCard]="isInsideTableCard"
+                            [rowId]="row['idx'] || row['_id']"
+                            [tableId]="element['_id'] + ''"
                           ></app-timepicker>
                         </div>
 
@@ -543,6 +583,9 @@
                             [fValue]="row[column?.value?.key || '_id']"
                             (valueChange)="setProperty($event, j)"
                             [tableInput]="row[column?.value?.key || '_id']"
+                            [insideTableCard]="isInsideTableCard"
+                            [rowId]="row['idx'] || row['_id']"
+                            [tableId]="element['_id'] + ''"
                           ></app-date-picker>
                         </div>
 
@@ -557,6 +600,9 @@
                           "
                         >
                           <app-dropdown
+                            [insideTableCard]="isInsideTableCard"
+                            [rowId]="row['idx'] || row['_id']"
+                            [tableId]="element['_id'] + ''"
                             (valueChange)="setProperty($event, j)"
                             [tableInput]="row[column?.value?.key || '_id']"
                             [element]="column.value"
@@ -580,6 +626,9 @@
                             [magicModeEnabled]="magicModeEnabled"
                             (valueChange)="setProperty($event, j)"
                             [tableInput]="row[column?.value?.key || '_id']"
+                            [insideTableCard]="isInsideTableCard"
+                            [rowId]="row['idx'] || row['_id']"
+                            [tableId]="element['_id'] + ''"
                           ></app-textbox>
                         </div>
 
@@ -597,6 +646,9 @@
                             (valueChange)="setProperty($event, j)"
                             [tableInput]="row[column?.value?.key || '_id']"
                             [element]="column.value"
+                            [insideTableCard]="isInsideTableCard"
+                            [rowId]="row['idx'] || row['_id']"
+                            [tableId]="element['_id'] + ''"
                           ></app-toggle-chip>
                         </div>
 

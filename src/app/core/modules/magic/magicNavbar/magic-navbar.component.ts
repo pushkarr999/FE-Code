@@ -502,8 +502,8 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
       key: 'expandInNav',
       valRepresentation: 6,
       visibleType: [12],
-      fValue:false
-    }
+      fValue: false,
+    },
   ];
   headerContentsValueOptions: any = [
     { key: 0, label: 'Name', visibleTypes: [] },
@@ -725,6 +725,7 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
       ],
       isVisible: this.isListPage,
       edit: { isEditable: true },
+      // showClearSelection: true,
     },
     {
       key: 'sortBy',
@@ -735,6 +736,7 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
       edit: { isEditable: true },
       isVisible: this.isListPage,
       valueOptions: [],
+      // showClearSelection: true,
     },
     {
       key: 'sortOrder',
@@ -756,6 +758,7 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
           canEdit: false,
         },
       ],
+      // showClearSelection: true,
     },
     {
       key: 'saveSearch',
@@ -767,6 +770,7 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
       edit: { isEditable: true },
       isVisible: this.isListPage,
       valueOptions: [],
+      showClearSelection: true,
     },
   ];
   sortByFields!: any[];
@@ -1349,7 +1353,7 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
         let sortBy = '';
         let sortOrder = '';
         let itemPerPage = 0;
-        let saveSearch: Array<any> = [];
+        let saveSearch: any = '';
         if (sort && sort != undefined && typeof sort == 'string') {
           let parts = sort.split(' ');
 
@@ -1425,9 +1429,14 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
                   }))
                 : [];
             field.fValue =
-              Array.isArray(saveSearch) && saveSearch.length != 0
+              Array.isArray(saveSearch) &&
+              saveSearch.length != 0 &&
+              typeof saveSearch[0] === 'object' &&
+              Object.keys(saveSearch[0]).length > 0
                 ? saveSearch[0]._id
-                : saveSearch;
+                : saveSearch?.length > 0 && typeof saveSearch == 'string'
+                  ? saveSearch
+                  : null;
             // field.valueOptions = []
           }
 
@@ -2142,7 +2151,7 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
     this.viewMapTabProperties.forEach((property) => {
       if (
         property.key != undefined &&
-        property.fValue != undefined &&
+        property.fValue !== undefined &&
         property.hidden != true
       )
         viewMapTabNew[property.key] = property.fValue;
@@ -2347,13 +2356,10 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
     ) {
       delete fieldviews['headerContents'];
     }
-    if(
-      this.selectedElement.fType != 12 &&
-      fieldviews['expandInNav'] 
-    ){
+    if (this.selectedElement.fType != 12 && fieldviews['expandInNav']) {
       delete fieldviews['expandInNav'];
     }
-    console.log('fieldviewssa', fieldviews,this.selectedElement);
+    console.log('fieldviewssa', fieldviews, this.selectedElement);
     const userCredentials = this.commonService.getUserCredentials();
     let data = {
       _id: this.selectedElement.fieldviews_id,
@@ -2397,11 +2403,10 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
     }
 
     //to set valrep to navlist button if expand in nav is true
-    if(fieldviews && fieldviews['expandInNav'] != null){
-      if(fieldviews['expandInNav'] == true){
+    if (fieldviews && fieldviews['expandInNav'] != null) {
+      if (fieldviews['expandInNav'] == true) {
         fieldviews['1240'].valRepresentation = 67;
-      }
-      else{
+      } else {
         fieldviews['1240'].valRepresentation = 3;
       }
     }
@@ -3021,7 +3026,7 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
         field.fValue = (this.selectedElement as any)[field.key];
       }
 
-      console.log('THIS IS THE FIELD', field,(this.selectedElement as any )[field.key],this.selectedElement);
+      console.log('THIS IS THE FIELD', field);
 
       if (
         (field.key == 'readSource' || field.key == 'partialEdit') &&

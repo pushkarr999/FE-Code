@@ -42,6 +42,8 @@ import { Location } from '@angular/common';
 })
 export class MainComponent {
   invalidSessionSubscription!: Subscription;
+  isFullScreen: boolean = false;
+  fullScreenSubscription!: Subscription;
   constructor(
     private commonService: CommonService,
     private _overlay: Overlay,
@@ -52,7 +54,13 @@ export class MainComponent {
     private dialog: MatDialog,
     private backendService: BackendService,
     private location: Location,
-  ) {}
+  ) {
+    this.fullScreenSubscription = this.commonService
+      .getFullScreenSubscription()
+      .subscribe(() => {
+        this.toggleFullScreen();
+      });
+  }
   breadcrumb!: BreadcrumbInterface[];
   magicModeEnabled: boolean = false;
   selectedView: string = '';
@@ -101,7 +109,9 @@ export class MainComponent {
       this.invalidSessionSubscription?.unsubscribe();
     if (this.activatedRouteSubscription)
       this.activatedRouteSubscription.unsubscribe();
-
+    if (this.fullScreenSubscription) {
+      this.fullScreenSubscription.unsubscribe();
+    }
     window.removeEventListener('popstate', this.disableNavigation);
   }
   viewMapEditToggled(event: boolean) {
@@ -110,6 +120,7 @@ export class MainComponent {
     this.commonService.setViewmapModeSubscription(event);
     localStorage.setItem('viewMapMode', event + '');
   }
+
   toggleDeveloperMode() {
     this.developerModeEnabled = !this.developerModeEnabled;
 
@@ -120,10 +131,12 @@ export class MainComponent {
     localStorage.setItem('viewMapMode', false + '');
     this.commonService.setViewmapModeSubscription(false);
     this.commonService.setDeveloperModeSubscription(this.developerModeEnabled);
+
     this.router.navigate(['/main'], {
       queryParams: { developer: this.developerModeEnabled },
     });
   }
+
   ngOnInit() {
     console.log('main component init', window.location.host);
 
@@ -178,7 +191,6 @@ export class MainComponent {
     this.getCtaSubscription = this.commonService
       .getCtaListener()
       .subscribe((element: FieldInterface) => {
-        console.log('selected element', element,element?.cta?.['click']?.detail?.view as string);
         if (
           element.cta &&
           CTA_TYPE_ENUM[element?.cta['click']?.type] === 'ROUTE' &&
@@ -203,13 +215,7 @@ export class MainComponent {
           if (this.magicModeEnabled) {
             queryParams = { ...queryParams, magic: true };
           }
-
-
-          //
-
-          console.log('setting fienal if0', this.selectedElement,this.firstElement,queryParams,element._id,queryParams.collection['_id'],element?.cta['click']?.detail?.data?.params   );
-
-          if (url.includes('list')) { 
+          if (url.includes('list')) {
             const navbarBody = this.navbarPolicy['body'];
             if (!!navbarBody) {
               this.navbarPolicy['body'] = this.setSelectedModel(
@@ -218,9 +224,6 @@ export class MainComponent {
                 queryParams.collection['_id'],
               );
             }
-
-          console.log('setting fienal if1', this.selectedElement,this.firstElement,queryParams,element._id,queryParams.collection['_id'],url);
-
             queryParams = {
               ...queryParams,
               tabId: this.selectedElement
@@ -228,18 +231,27 @@ export class MainComponent {
                 : this.firstElement?._id,
             };
 
-            console.log('setting fienal if', this.selectedElement,this.firstElement,queryParams);
             this.commonService.setNavigationKey(element.key as string);
           } else {
-            if((element as any)['navListItem'] != null && (element as any)['navListItem'] == true){
+            if (
+              (element as any)['navListItem'] != null &&
+              (element as any)['navListItem'] == true
+            ) {
               queryParams = {
                 ...queryParams,
                 tabId: queryParams.collectionId,
-                resourceId: element?.cta['click']?.detail?.data?.params.collection.resourceId,
-              }
-              console.log('setting fienal esle', this.selectedElement,this.firstElement,queryParams,element);
-            }
-            else{
+                resourceId:
+                  element?.cta['click']?.detail?.data?.params.collection
+                    .resourceId,
+              };
+              console.log(
+                'setting fienal esle',
+                this.selectedElement,
+                this.firstElement,
+                queryParams,
+                element,
+              );
+            } else {
               queryParams = {
                 ...queryParams,
                 // tabId: this.commonService.getNavigationKey(),
@@ -252,7 +264,6 @@ export class MainComponent {
             }
           }
 
-
           let developerMode = this.commonService.getDeveloperMode();
           let developerAccess = this.commonService.getDeveloperAccess();
           if (developerMode == true && developerAccess == false) {
@@ -261,63 +272,79 @@ export class MainComponent {
           }
 
           queryParams = { ...queryParams, developer: developerMode };
-
-          this.router
-            .navigateByUrl('/loader', { skipLocationChange: true })
-            .then(() => {
-              this.router.navigate([url], { queryParams });
+          const dashboardChanged = this.commonService.getDashboardChanged();
+          if (dashboardChanged) {
+            this.commonService.setDashboardChanged(false);
+            this.snackBar.openFromComponent(ToasterComponent, {
+              duration: 2000,
+              horizontalPosition: 'start',
+              verticalPosition: 'bottom',
+              data: {
+                isInfo: true,
+                title: 'Unsaved Changes on Page',
+                message:
+                  'There are few unsaved changes on the page. The changes will be lost if you proceed without saving',
+              },
             });
-          // this.router.navigateByUrl(url);
+          } else {
+            this.router
+              .navigateByUrl('/loader', { skipLocationChange: true })
+              .then(() => {
+                this.router.navigate([url], { queryParams });
+              });
+            // this.router.navigateByUrl(url);
 
-          //resetting breadcrumb on model and submodel fields and also checking for accordion parent then adding
-          if (!this.magicModeEnabled) {
-            if (element.fType == 12 || element.fType == 21) {
-              if (
-                (this.commonService.poppedItem.length != 0 &&
-                  queryParams.collection ==
-                    this.commonService?.poppedItem[
-                      this.commonService.poppedItem.length - 1
-                    ]?.params.collection &&
-                  url ==
-                    this.commonService?.poppedItem[
-                      this.commonService.poppedItem.length - 1
-                    ].url) ||
-                this.commonService.poppedItem.length == 0
-              ) {
-                let poppeditems: BreadcrumbInterface[] = this.breadcrumb;
-                this.commonService.poppedItem = poppeditems;
+            //resetting breadcrumb on model and submodel fields and also checking for accordion parent then adding
+            if (!this.magicModeEnabled) {
+              if (element.fType == 12 || element.fType == 21) {
+                if (
+                  (this.commonService.poppedItem.length != 0 &&
+                    queryParams.collection ==
+                      this.commonService?.poppedItem[
+                        this.commonService.poppedItem.length - 1
+                      ]?.params.collection &&
+                    url ==
+                      this.commonService?.poppedItem[
+                        this.commonService.poppedItem.length - 1
+                      ].url) ||
+                  this.commonService.poppedItem.length == 0
+                ) {
+                  let poppeditems: BreadcrumbInterface[] = this.breadcrumb;
+                  this.commonService.poppedItem = poppeditems;
+                }
+
+                this.breadcrumb = [];
+                this.commonService.breadcrumb = this.breadcrumb;
+                if (
+                  element.parent &&
+                  (element.fType == 12 || element.fType == 21)
+                ) {
+                  let accordionElement = { name: element.parent };
+                  this.setBreadCrumb(accordionElement, '', {});
+                }
+
+                this.setBreadCrumb(element, url, queryParams);
+                element['stroke'] = true;
+              } else if (element.cta['click'].detail.url == 'addRecord') {
+                let poppedItems: BreadcrumbInterface[] = [];
+                //push 'Add Record' to breadcrumb
+                this.setBreadCrumb(
+                  { name: 'Add Record' },
+                  url,
+                  queryParams,
+                  poppedItems,
+                );
+                // {} as BreadcrumbInterface[]
+              } else {
+                let poppedItems: BreadcrumbInterface[] = JSON.parse(
+                  sessionStorage.getItem('poppedItem') as string,
+                );
+                this.setBreadCrumb(element, url, queryParams, poppedItems);
+                element['stroke'] = true;
               }
-
-              this.breadcrumb = [];
-              this.commonService.breadcrumb = this.breadcrumb;
-              if (
-                element.parent &&
-                (element.fType == 12 || element.fType == 21)
-              ) {
-                let accordionElement = { name: element.parent };
-                this.setBreadCrumb(accordionElement, '', {});
-              }
-
-              this.setBreadCrumb(element, url, queryParams);
-              element['stroke'] = true;
-            } else if (element.cta['click'].detail.url == 'addRecord') {
-              let poppedItems: BreadcrumbInterface[] = [];
-              //push 'Add Record' to breadcrumb
-              this.setBreadCrumb(
-                { name: 'Add Record' },
-                url,
-                queryParams,
-                poppedItems,
-              );
-              // {} as BreadcrumbInterface[]
-            } else {
-              let poppedItems: BreadcrumbInterface[] = JSON.parse(
-                sessionStorage.getItem('poppedItem') as string,
-              );
-              this.setBreadCrumb(element, url, queryParams, poppedItems);
-              element['stroke'] = true;
             }
           }
+
           // if (element.parent && element.fType == 12) {
           //   let accordionElement = { name: element.parent };
           //   this.setBreadCrumb(accordionElement, '', {});
@@ -433,6 +460,11 @@ export class MainComponent {
 
     // if(!this.router.url.includes('/navbar?'))(was calling read two times for magic mode navbar, one already called in navbar-view.ts)
     this.getViewMap('');
+  }
+
+  toggleFullScreen() {
+    if (this.isFullScreen) this.isFullScreen = false;
+    else this.isFullScreen = true;
   }
 
   @HostListener('window:keydown', ['$event'])
@@ -819,7 +851,6 @@ export class MainComponent {
           this.commonService.setDbConfig(navbarBody[bodyKey].dbConfig);
         }
       } else {
-        console.log('navbarBody[bodyKey]', navbarBody[bodyKey],navbarBody[bodyKey].name);
         if (!!navbarBody[bodyKey].childs) {
           this.setSelectedModel(
             navbarBody[bodyKey].childs as { [key: string]: FieldInterface },
@@ -836,9 +867,15 @@ export class MainComponent {
               this.selectedElement = (
                 navbarBody[bodyKey].childs as { [key: string]: FieldInterface }
               )[nbodychilds];
-              console.log('setting childss', navbarBody[bodyKey],(
-                navbarBody[bodyKey].childs as { [key: string]: FieldInterface }
-              )[nbodychilds]);
+              console.log(
+                'setting childss',
+                navbarBody[bodyKey],
+                (
+                  navbarBody[bodyKey].childs as {
+                    [key: string]: FieldInterface;
+                  }
+                )[nbodychilds],
+              );
               break;
             }
           }

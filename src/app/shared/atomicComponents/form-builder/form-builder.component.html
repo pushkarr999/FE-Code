@@ -277,8 +277,12 @@
                 item['1240'].valRepresentation &&
                 ((magicModeEnabled && !item['1240'].isVisible) ||
                   item['1240'].isVisible) &&
-                VAL_REPRESENTATION[item['1240'].valRepresentation] ==
-                  'COLOR_PICKER'
+                (VAL_REPRESENTATION[item['1240'].valRepresentation] ==
+                  'COLOR_PICKER' ||
+                  VAL_REPRESENTATION[item['1240'].valRepresentation] ==
+                    'THRESHOLD_COLORPICKER' ||
+                  VAL_REPRESENTATION[item['1240'].valRepresentation] ==
+                    'LIST_COLORPICKER')
               "
               [element]="item"
               [magicModeEnabled]="magicModeEnabled"
@@ -370,6 +374,22 @@
               "
               [element]="item"
             ></app-textarea>
+
+            <app-file-uploader
+              [formControlName]="item.key"
+              [element]="item"
+              [inMagicModal]="inMagicModal"
+              [magicModeEnabled]="magicModeEnabled"
+              [viewmapId]="viewMapId"
+              *ngIf="
+                item.key &&
+                item['1240'].valRepresentation &&
+                ((magicModeEnabled && !item['1240'].isVisible) ||
+                  item['1240'].isVisible) &&
+                VAL_REPRESENTATION[item['1240'].valRepresentation] ==
+                  'FILE_UPLOADER'
+              "
+            ></app-file-uploader>
 
             <app-theme-dropdown
               [formControlName]="item.key"

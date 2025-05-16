@@ -10,14 +10,14 @@
     [id]="element && element.key ? element.key : viewMapId"
     #gridster
     [ngStyle]="{
-            'background-color': bgColor,
-            overflow:
-                gridKey == 'navBarBody' && !magicModeEnabled
-                ? 'visible'
-                : gridKey == 'navBarBody' && magicModeEnabled
-                    ? 'auto'
-                    : 'hidden',
-        }"
+      'background-color': bgColor,
+      overflow:
+        gridKey == 'navBarBody' && !magicModeEnabled
+          ? 'visible'
+          : gridKey == 'navBarBody' && magicModeEnabled
+            ? 'auto'
+            : 'hidden',
+    }"
   >
     <ng-container *ngFor="let item of sortedGridsterPolicy">
       <div
@@ -31,13 +31,13 @@
         "
         style="padding-bottom: 12px"
         [ngStyle]="{
-                width:
-                inlinePadding == 0
-                    ? 'dont-apply'
-                    : 'calc(100% - ' + 2 * inlinePadding + 'rem) ',
+          width:
+            inlinePadding == 0
+              ? 'dont-apply'
+              : 'calc(100% - ' + 2 * inlinePadding + 'rem) ',
 
-                'padding-inline': inlinePadding + 'rem',
-            }"
+          'padding-inline': inlinePadding + 'rem',
+        }"
       >
         <ng-container
           *ngIf="
@@ -60,11 +60,11 @@
                 'TEXT'
             "
             [ngClass]="{
-                    invisibleFieldGradient:
-                    magicModeEnabled &&
-                    !inMagicModal &&
-                    !item.value['1240'].isVisible,
-                }"
+              invisibleFieldGradient:
+                magicModeEnabled &&
+                !inMagicModal &&
+                !item.value['1240'].isVisible,
+            }"
           >
             <app-label-text
               [showToolTip]="true"
@@ -86,11 +86,11 @@
                   'MODAL_BUTTON')
             "
             [ngClass]="{
-                    invisibleFieldGradient:
-                    magicModeEnabled &&
-                    !inMagicModal &&
-                    !item.value['1240'].isVisible,
-                }"
+              invisibleFieldGradient:
+                magicModeEnabled &&
+                !inMagicModal &&
+                !item.value['1240'].isVisible,
+            }"
           >
             <!-- {{ item.value["1240"].layout.y }} -->
             <app-button
@@ -112,11 +112,11 @@
                 'HEADING'
             "
             [ngClass]="{
-                invisibleFieldGradient:
-                    magicModeEnabled &&
-                    !inMagicModal &&
-                    !item.value['1240'].isVisible,
-                }"
+              invisibleFieldGradient:
+                magicModeEnabled &&
+                !inMagicModal &&
+                !item.value['1240'].isVisible,
+            }"
           >
             <app-heading [element]="item.value"></app-heading>
           </div>
@@ -133,11 +133,11 @@
                 'ACCORDION'
             "
             [ngClass]="{
-                    invisibleFieldGradient:
-                    magicModeEnabled &&
-                    !inMagicModal &&
-                    !item.value['1240'].isVisible,
-                }"
+              invisibleFieldGradient:
+                magicModeEnabled &&
+                !inMagicModal &&
+                !item.value['1240'].isVisible,
+            }"
           >
             <!-- (click)="selectItem(item.key, '', $event)" -->
             <app-accordion
@@ -163,11 +163,11 @@
                 'NAV_LIST_BUTTON'
             "
             [ngClass]="{
-                    invisibleFieldGradient:
-                    magicModeEnabled &&
-                    !inMagicModal &&
-                    !item.value['1240'].isVisible,
-                }"
+              invisibleFieldGradient:
+                magicModeEnabled &&
+                !inMagicModal &&
+                !item.value['1240'].isVisible,
+            }"
           >
             <!-- (click)="selectItem(item.key, '', $event)" -->
             <app-nav-list-button
@@ -195,23 +195,23 @@
     [ngClass]="[
       autoHeight ? 'noScroll' : 'fullHeight',
       isListView ? 'fullHeight' : '',
-      inlinePadding > 0 ? 'scroll' : ''
+      inlinePadding > 0 ? 'scroll' : '',
     ]"
     *ngIf="gridsterPolicy"
     [id]="element && element.key ? element.key : viewMapId"
     #gridster
     [ngStyle]="{
-    'background-color': bgColor,
-    visibility: gridInitialized ? 'visible' : 'hidden',
-    overflow:
-      gridKey == 'canvasBody' || gridKey == 'canvasBodyFullScreen'
-        ? 'auto'
-        : gridKey == 'navBarBody' && !magicModeEnabled
-          ? 'visible'
-          : gridKey == 'navBarBody' && magicModeEnabled
-            ? 'auto'
-            : 'hidden',
-  }"
+      'background-color': bgColor,
+      visibility: gridInitialized ? 'visible' : 'hidden',
+      overflow:
+        gridKey == 'canvasBody' || gridKey == 'canvasBodyFullScreen'
+          ? 'auto'
+          : gridKey == 'navBarBody' && !magicModeEnabled
+            ? 'visible'
+            : gridKey == 'navBarBody' && magicModeEnabled
+              ? 'auto'
+              : 'hidden',
+    }"
   >
     <div
       class="emptyState"
@@ -275,33 +275,33 @@
         [attr.fieldId]="item.key"
         [attr.fieldKey]="item.value.key"
         [ngStyle]="{
-        width:
-          inlinePadding == 0
-            ? 'dont-apply'
-            : 'calc(100% - ' + 2 * inlinePadding + 'rem) ',
+          width:
+            inlinePadding == 0
+              ? 'dont-apply'
+              : 'calc(100% - ' + 2 * inlinePadding + 'rem) ',
 
-        'padding-inline': inlinePadding + 'rem',
-        height:
-          VAL_REPRESENTATION[item.value['1240'].valRepresentation] ===
-            'TABLE' && currentView == 'list'
-            ? '100%'
-            : VAL_REPRESENTATION[item.value['1240'].valRepresentation] ===
-                  'MODAL_BUTTON' ||
-                VAL_REPRESENTATION[item.value['1240'].valRepresentation] ===
-                  'ACCORDION' ||
-                VAL_REPRESENTATION[item.value['1240'].valRepresentation] ===
-                  'CONTAINER'
-              ? gridKey == 'canvasBodyFullScreen' || gridKey == 'canvasBody'
-                ? '16px !important'
-                : ''
-              : '',
-      }"
+          'padding-inline': inlinePadding + 'rem',
+          height:
+            VAL_REPRESENTATION[item.value['1240'].valRepresentation] ===
+              'TABLE' && currentView == 'list'
+              ? '100%'
+              : VAL_REPRESENTATION[item.value['1240'].valRepresentation] ===
+                    'MODAL_BUTTON' ||
+                  VAL_REPRESENTATION[item.value['1240'].valRepresentation] ===
+                    'ACCORDION' ||
+                  VAL_REPRESENTATION[item.value['1240'].valRepresentation] ===
+                    'CONTAINER'
+                ? gridKey == 'canvasBodyFullScreen' || gridKey == 'canvasBody'
+                  ? '16px !important'
+                  : ''
+                : '',
+        }"
         [style]="{
-        height:
-          gridKey == 'canvasBodyFullScreen' || gridKey == 'canvasBody'
-            ? '16px !important'
-            : '',
-      }"
+          height:
+            gridKey == 'canvasBodyFullScreen' || gridKey == 'canvasBody'
+              ? '16px !important'
+              : '',
+        }"
       >
         <!-- Was 'auto' in above height need for now removed it, need to check for it-->
         <!-- VAL_REPRESENTATION[item.value['1240'].valRepresentation] === 'MODAL_BUTTON'? '':'auto' ||
@@ -332,11 +332,11 @@
             "
             (click)="selectItem(item.key, '', $event)"
             [ngClass]="{
-            invisibleFieldGradient:
-              magicModeEnabled &&
-              !inMagicModal &&
-              !item.value['1240'].isVisible,
-          }"
+              invisibleFieldGradient:
+                magicModeEnabled &&
+                !inMagicModal &&
+                !item.value['1240'].isVisible,
+            }"
           >
             <app-label-text
               [showToolTip]="true"
@@ -361,11 +361,11 @@
             "
             (click)="selectItem(item.key, '', $event)"
             [ngClass]="{
-            invisibleFieldGradient:
-              magicModeEnabled &&
-              !inMagicModal &&
-              !item.value['1240'].isVisible,
-          }"
+              invisibleFieldGradient:
+                magicModeEnabled &&
+                !inMagicModal &&
+                !item.value['1240'].isVisible,
+            }"
           >
             <!-- {{ item.value["1240"].layout.y }} -->
             <app-button
@@ -392,11 +392,11 @@
             "
             (click)="selectItem(item.key, '', $event)"
             [ngClass]="{
-          invisibleFieldGradient:
-            magicModeEnabled &&
-            !inMagicModal &&
-            !item.value['1240'].isVisible,
-        }"
+              invisibleFieldGradient:
+                magicModeEnabled &&
+                !inMagicModal &&
+                !item.value['1240'].isVisible,
+            }"
           >
             <!-- {{ item.value["1240"].layout.y }} -->
             <!-- (clickEmitter)="onButtonClick($event)"
@@ -421,11 +421,11 @@
             "
             (click)="selectItem(item.key, '', $event)"
             [ngClass]="{
-            invisibleFieldGradient:
-              magicModeEnabled &&
-              !inMagicModal &&
-              !item.value['1240'].isVisible,
-          }"
+              invisibleFieldGradient:
+                magicModeEnabled &&
+                !inMagicModal &&
+                !item.value['1240'].isVisible,
+            }"
           >
             <app-accordion
               [element]="item.value['1240']"
@@ -452,7 +452,7 @@
             "
             (click)="selectItem(item.key, '', $event)"
             [ngClass]="{
-                invisibleFieldGradient:
+              invisibleFieldGradient:
                 magicModeEnabled &&
                 !inMagicModal &&
                 !item.value['1240'].isVisible,

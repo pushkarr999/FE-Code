@@ -164,6 +164,7 @@ export class PopupComponent implements OnInit, AfterViewInit {
         },
       },
     },
+    '1240': { isVisible: true },
     visibility: 1,
     edit: { isEditable: true },
     key: 'devices',
@@ -271,6 +272,7 @@ export class PopupComponent implements OnInit, AfterViewInit {
       //   color: 'red',
       //   'margin-right': '1rem',
       // },
+      isVisible: true,
       visible: {
         isVisible: true,
         condition: {

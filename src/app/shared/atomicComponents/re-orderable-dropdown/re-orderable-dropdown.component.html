@@ -78,7 +78,7 @@
 
   <div class="reorderableAndDropdown">
     <mat-form-field
-    style="width: 100%;"
+      style="width: 100%"
       *ngIf="
         element &&
         ((element[1240] &&
@@ -260,11 +260,18 @@
       </div>
     </mat-form-field>
 
-    <div class="reOrderableContainer" #scrollMe 
-    [ngStyle]="{'border': ((element.edit && !element.edit?.isEditable) ||
-      (magicModeEnabled && !inMagicModal) ||
-      isEditable() ||
-      !hasAccess())?'1px solid #E2E6F0':null}" 
+    <div
+      class="reOrderableContainer"
+      #scrollMe
+      [ngStyle]="{
+        border:
+          (element.edit && !element.edit?.isEditable) ||
+          (magicModeEnabled && !inMagicModal) ||
+          isEditable() ||
+          !hasAccess()
+            ? '1px solid #E2E6F0'
+            : null,
+      }"
     >
       <div
         cdkDropList
@@ -286,9 +293,11 @@
             class="popupLabels"
             *ngIf="element.fValue"
             cdkDragLockAxis="y"
+            [cdkDragDisabled]="magicModeEnabled"
             cdkDrag
+            [ngStyle]="{ cursor: magicModeEnabled ? 'not-allowed' : 'move' }"
             [ngClass]="{
-              'highlight-row': hoveredRow === selectedKey,
+              'highlight-row': hoveredRow === selectedKey && !magicModeEnabled,
             }"
             (mouseenter)="hoveredRow = selectedKey"
             (mouseleave)="hoveredRow = null"

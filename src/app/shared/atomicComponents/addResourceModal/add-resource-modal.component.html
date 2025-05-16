@@ -1,6 +1,9 @@
 <div Class="listViewListNormal">
   <div class="header">
-    <span class="headingText"> Select {{isAddExistingModal?'Existing Fields': collectionTitle }}</span>
+    <span class="headingText">
+      Select
+      {{ isAddExistingModal ? "Existing Fields" : collectionTitle }}</span
+    >
     <div class="cross"></div>
     <app-button
       (click)="close()"
@@ -205,8 +208,8 @@
       <mat-icon
         class="iconStyle"
         mat-icon-button
-        [svgIcon]="addBtn.fIcon"
-        *ngIf="addBtn.fIcon && !isApiCalled"
+        [svgIcon]="addBtn['1240'].fIcon"
+        *ngIf="addBtn['1240'].fIcon && !isApiCalled"
       ></mat-icon>
       <p *ngIf="addBtn.name !== undefined && !isApiCalled" class="labelButton">
         {{ addBtn.name }}

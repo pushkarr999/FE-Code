@@ -4,6 +4,7 @@ import {
   ElementRef,
   Input,
   OnChanges,
+  OnDestroy,
   OnInit,
   SimpleChanges,
   ViewChild,
@@ -19,7 +20,10 @@ import {
   formatUnixTimestamp,
   isNotPresent,
   isPresent,
+  updateJSON,
 } from 'src/app/utilities/helpers';
+import { Subscription } from 'rxjs';
+import { CommonService } from 'src/app/core/commonServices/common.service';
 
 @Component({
   selector: 'app-readable-date-time',
@@ -27,14 +31,17 @@ import {
   styleUrls: ['./readable-date-time.component.scss'],
 })
 export class ReadableDateTimeComponent
-  implements OnInit, AfterViewInit, OnChanges, ControlValueAccessor
+  implements OnInit, AfterViewInit, OnChanges, ControlValueAccessor, OnDestroy
 {
   @Input() item!: FieldInterface;
   @Input() visibility!: any;
   @Input() isMagicModeEnabled!: boolean;
   @Input() format: string = '';
   @Input() tableInput!: any;
-
+  @Input() insideTableCard: boolean = false;
+  @Input() rowId!: number;
+  @Input() tableId!: string;
+  tableCardAffectedChangesSubscription!: Subscription;
   VISIBILITY_ENUM = VISIBILITY_ENUM;
   headerTooltipText: string | undefined;
   tooltipText: any = '';
@@ -64,7 +71,7 @@ export class ReadableDateTimeComponent
       }
     }
   }
-  formatValue() {    
+  formatValue() {
     if (isNotPresent(this.format)) {
       if (this.item.fType == 5) {
         this.format = 'DD-MM-YY, HH:mm:SS a';
@@ -104,6 +111,11 @@ export class ReadableDateTimeComponent
       this.item['fValue'] = '';
     }
   }
+  ngOnDestroy() {
+    if (this.tableCardAffectedChangesSubscription) {
+      this.tableCardAffectedChangesSubscription.unsubscribe();
+    }
+  }
   ngOnInit(): void {
     // console.log('$readableDATETIME FORMAT ', structuredClone(this.item));
     if (this.tableInput !== undefined) {
@@ -140,6 +152,37 @@ export class ReadableDateTimeComponent
       this.item.name = this.item.name.substring(0, 22) + '...';
       this.truncated = true;
     }
+    if (this.tableInput !== undefined) {
+      this.tableCardAffectedChangesSubscription = this.commonService
+        .getTableCardAffectedChanges()
+        .subscribe((table: FieldInterface) => {
+          console.log(
+            '$tableCardAffectedChangesSubscription ',
+            this.item.name,
+            table._id,
+            this.rowId,
+            this.tableId,
+          );
+          if (table._id == this.tableId) {
+            table.fValue.forEach((row: any) => {
+              if (
+                (row.idx == this.rowId || row._id == this.rowId) &&
+                isPresent(row?.$affected)
+              ) {
+                row?.$affected?.forEach((aff: any) => {
+                  if (aff.key == this.item.key) {
+                    this.item = structuredClone(this.item);
+                    this.item = updateJSON(this.item, aff);
+                    console.log('$VALUS SET ', row, this.item);
+                    this.tableInput = this.item.fValue;
+                    this.formatValue();
+                  }
+                });
+              }
+            });
+          }
+        });
+    }
   }
   ngAfterViewInit() {
     setTimeout(() => {
@@ -163,7 +206,10 @@ export class ReadableDateTimeComponent
     }, 1000);
   }
 
-  constructor(private snackBar: MatSnackBar) {}
+  constructor(
+    private snackBar: MatSnackBar,
+    private commonService: CommonService,
+  ) {}
 
   registerOnChange(onChange: any) {
     this.onChange = onChange;

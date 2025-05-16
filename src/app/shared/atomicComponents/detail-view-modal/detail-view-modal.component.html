@@ -1,0 +1,88 @@
+<div class="header">
+  <span class="headingText"> Create {{ modalName }}</span>
+  <div class="cross"></div>
+  <app-button
+    (click)="close()"
+    style="padding-right: 1.5rem"
+    [element]="closeButtonPolicy"
+  ></app-button>
+</div>
+<div class="detailViewComponent" #bodyContainer>
+  <div class="bodydetailView">
+    <div class="previewWindow">
+      <app-preview-window [widgetTypeId]="typeId"></app-preview-window>
+    </div>
+    <!-- This is for common viewMap -->
+    <app-ui-builder
+      [ngStyle]="{
+        height: isMagicModeEnabled ? 'auto' : genericContainerHeight + 'px',
+        display: 'block',
+        'box-shadow':
+          !noViewMapFound && collectionType
+            ? 'rgba(0, 0, 0, 0.16) 0px 0px 4px 0px'
+            : '',
+        position: !noViewMapFound && collectionType ? 'relative' : '',
+        'z-index': !noViewMapFound && collectionType ? 2 : '',
+      }"
+      class="unselectedOverlay"
+      [autoHeight]="true"
+      [bgColor]="'#FFFFFF'"
+      [tabContainer]="true"
+      *ngIf="
+        genericGridsterPolicy && isPolicyPresent(genericGridsterPolicy['body'])
+      "
+      [gridsterPolicy]="genericGridsterPolicy['body']"
+      [gridKey]="'genericBody'"
+      [viewMap]="genericViewMap"
+      [viewMapId]="genericViewMapId + 'genericHeader'"
+      [totalColumns]="12"
+      [gridstackOptions]="gridstackOptions"
+      [sfgData]="sfgData"
+      [tableData]="tableData"
+      [typeId]="viewMapType"
+    ></app-ui-builder>
+
+    <!-- This is for type viewMap -->
+    <app-ui-builder
+      [bgColor]="'#F9FAFA'"
+      [gridsterPolicy]="gridsterPolicy['body']"
+      *ngIf="!noViewMapFound && collectionType"
+      [gridKey]="'body'"
+      [viewMap]="viewMap"
+      [tabContainer]="true"
+      [viewMapType]="viewMapType"
+      [viewMapId]="viewMapId + 'header'"
+      [totalColumns]="12"
+      [gridstackOptions]="gridstackBodyOptions"
+      [autoHeight]="true"
+      [isMagic]="isMagicModeEnabled"
+    ></app-ui-builder>
+  </div>
+</div>
+<div *ngIf="isBodyLoading" class="buttonLoader"></div>
+
+<div class="footer">
+  <button
+    class="buttonStyle"
+    mat-flat-button
+    (click)="addBtnClicked(addBtn)"
+    [customStyle]="addBtn"
+    color="primary"
+  >
+    <mat-icon
+      class="iconStyle"
+      mat-icon-button
+      [svgIcon]="addBtn.fIcon"
+      *ngIf="addBtn.fIcon && !isApiCalled"
+    ></mat-icon>
+    <p *ngIf="addBtn.name !== undefined && !isApiCalled" class="labelButton">
+      {{ addBtn.name }}
+    </p>
+
+    <mat-icon
+      *ngIf="isApiCalled"
+      class="iconStyle buttonLoader"
+      [svgIcon]="'buttonLoader'"
+    ></mat-icon>
+  </button>
+</div>

@@ -64,6 +64,7 @@ import {
   isPresent,
   makeGridsterPolicy,
   addUnits,
+  areObjectsEqual,
 } from 'src/app/utilities/helpers';
 import FieldInterface from 'src/app/utilities/interfaces/field.interface';
 import ViewMapInterface from 'src/app/utilities/interfaces/viewMap.interface';
@@ -1244,7 +1245,7 @@ export class FormBuilderComponent implements OnInit, OnChanges {
                 data['isFieldList'] = true;
                 data['gridKey'] = this.gridKey;
                 data['type'] = 'addExistingField';
-                data['availableSpace'] = 6;
+                data['availableSpace'] = 5;
                 data['gridType'] = 'form';
                 data['layout'] = {
                   x: newWidget.x,
@@ -1560,6 +1561,24 @@ export class FormBuilderComponent implements OnInit, OnChanges {
         this.isUpdating = false;
       }
     });
+    if (this.collection == 'dashboards' || this.collection == 'widgets')
+      this.fieldsFormArray.controls.forEach((control, index) => {
+        let previousValue = control.value;
+
+        control.valueChanges.subscribe((newValue) => {
+          console.log('$$Old value:', previousValue);
+          console.log('$$New value:', newValue);
+          console.log(
+            '$$VALUE CHANGED ',
+            !areObjectsEqual(newValue, previousValue),
+          );
+          if (!areObjectsEqual(newValue, previousValue)) {
+            console.log(`$$Field at index ${index} changed.`);
+            previousValue = newValue;
+            this.commonService.triggerPreviewWidget(newValue);
+          }
+        });
+      });
   }
 
   onDataEmitted(newData: any) {
@@ -1727,7 +1746,7 @@ export class FormBuilderComponent implements OnInit, OnChanges {
 
       let changedKeys = Object.keys(changedItem);
       let changedData: any = [];
-      console.log('[CHANGE] these are the changed items', changedKeys,changedItem);
+      console.log('[CHANGE] these are the changed items', changedKeys);
 
       //use changedkeys to make fieldview data to update (stored in changedData)
       this.droppedFieldView = {};
@@ -1794,7 +1813,7 @@ export class FormBuilderComponent implements OnInit, OnChanges {
                 // );
               }
 
-              //on sucess, update policy based on action 
+              //on sucess, update policy based on action
               if (this.formFieldChangeDueToReorder) {
                 this.formFieldChangeDueToReorder = false;
                 this.commonService.setUpdateDataInPolicyListener({
@@ -3319,9 +3338,7 @@ export class FormBuilderComponent implements OnInit, OnChanges {
       );
       const oldValue = mergeArrayOfObjects(this.oldValue);
       const returnValue = getPartialEditValue(newValue, oldValue);
-      
-      console.log("THESE ARE THE COMPARED VALUES",newValue, oldValue, returnValue);
-      
+
       item.fValue = returnValue;
 
       //! HARDCODE CHANGE AFTERWARDS
@@ -3368,11 +3385,14 @@ export class FormBuilderComponent implements OnInit, OnChanges {
     }
 
     const dataKeys = Object.keys(data);
-    dataKeys.forEach((key) => {
-      if (isNotPresent(data[key])) {
-        delete data[key];
-      }
-    });
+    // dataKeys.forEach((key) => {
+    //   if (isNotPresent(data[key])) {
+    //     delete data[key];
+    //   }
+    // });
+
+    console.log('new Data: after', data);
+
     data['_id'] = this.commonService.getResourceID();
     if (this.inMagicModal) {
       const magicModalData = this.commonService.getMagicModalData();

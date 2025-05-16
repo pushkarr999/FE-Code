@@ -19,7 +19,9 @@
   border-bottom-left-radius: 6px;
   border-bottom-right-radius: 6px;
 }
-
+.previewBody {
+  height: 100% !important;
+}
 .disable-select {
   -webkit-user-select: none;
   /* Safari */

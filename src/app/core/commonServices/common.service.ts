@@ -1,12 +1,14 @@
 import { viewMapHelperInterface } from './../../utilities/interfaces/viewMap.interface';
 import { Injectable } from '@angular/core';
-import { FormArray } from '@angular/forms';
 import { MatMenuTrigger } from '@angular/material/menu';
-import { GridsterConfig } from 'angular-gridster2';
 import { EChartsOption } from 'echarts';
 import { GridHTMLElement } from 'gridstack';
 import { BehaviorSubject, Subject } from 'rxjs';
-import { isNotPresent, modifyBreadcrumb } from 'src/app/utilities/helpers';
+import {
+  isNotPresent,
+  isPresent,
+  modifyBreadcrumb,
+} from 'src/app/utilities/helpers';
 import UserCredentials from 'src/app/utilities/interfaces/UserCredentials.interface';
 import BreadcrumbInterface from 'src/app/utilities/interfaces/breadcrumb.interface';
 import {
@@ -103,6 +105,10 @@ export class CommonService {
   userCredentials!: UserCredentials;
   developerModeEnabled: boolean = false;
   viewMapModeEnabled: boolean = false;
+
+  dashboardFieldviews: any = [];
+  dashboardChanged: boolean = false;
+  fullScreenEnabled: boolean = false;
   private filterAndGroupByGridKey!: string;
 
   private completeViewMap = new BehaviorSubject<any>('');
@@ -135,6 +141,7 @@ export class CommonService {
 
   private breadcrumbListener = new Subject<BreadcrumbInterface[]>();
   private selectListener = new Subject<any | any>();
+  private previewWidgetListener = new Subject<any>();
   private graphicViewData = new Subject<{ isLoading: boolean; data: any }>();
   //this listener is used to re-init magic-accordions
   private gridstackInit = new Subject<any>();
@@ -190,6 +197,7 @@ export class CommonService {
   private menuOpen = false;
   private matMenuTrigger: MatMenuTrigger | null = null;
   private changeTabHeight = new Subject<FieldInterface>();
+  private fullscreenChange = new Subject<boolean>();
   private selectElementForAddResource: {
     key?: string;
     name: string;
@@ -198,6 +206,8 @@ export class CommonService {
   } | null = null;
   private userVerified = false;
   private applyAffected = new Subject<{ field: FieldInterface }>();
+  private tableCardValueChanges = new Subject<any>();
+  private tableCardAffectedChanges = new BehaviorSubject<any>({});
   private reCalulateContainer = new Subject();
   private reCalculateNavbar = new Subject();
   private magicNavbarDataSubscription = new Subject<any>();
@@ -207,6 +217,7 @@ export class CommonService {
   private previousUrl!: string;
   private wholeUrl!: string;
   private hardwareFormDisable = new Subject<boolean>();
+  private hardcodeAffectedListener = new Subject<any>();
 
   otherViewMapsHashmap: any = {};
   magicModalData: any = '';
@@ -216,6 +227,7 @@ export class CommonService {
   currentView!: any;
   socketConnected: any;
   modalUpdateData: any;
+  isDetailViewModal!: boolean;
 
   setmagicNavbarData(data: any, collection: string) {
     const subscriptionData = {
@@ -232,6 +244,75 @@ export class CommonService {
   }
   getModalUpdateData() {
     return this.modalUpdateData;
+  }
+  updateOrInsertById(targetArray: any[], inputArray: any[]) {
+    const updatedMap = new Map(
+      targetArray.map((item) => [item._id, { ...item }]),
+    );
+
+    inputArray.forEach((update) => {
+      if (updatedMap.has(update._id)) {
+        // Merge update into existing object
+        updatedMap.set(update._id, {
+          ...updatedMap.get(update._id),
+          ...update,
+        });
+      } else {
+        // Add new object
+        updatedMap.set(update._id, { ...update });
+      }
+    });
+
+    // Return as array
+    return Array.from(updatedMap.values());
+  }
+  getDashboardChanged() {
+    return this.dashboardChanged;
+  }
+  setDashboardChanged(value: boolean) {
+    this.dashboardChanged = value;
+  }
+  setDashboardFieldviews(fieldviews: any[]) {
+    this.setDashboardChanged(true);
+    this.dashboardFieldviews = this.updateOrInsertById(
+      this.dashboardFieldviews,
+      fieldviews,
+    );
+    console.log(
+      '$setDashboardFieldviews ',
+      this.dashboardFieldviews,
+      fieldviews,
+    );
+  }
+  removeDashboardFieldViews(fieldViewId: any) {
+    const index = this.dashboardFieldviews.findIndex(
+      (field: FieldInterface) => {
+        console.log('$removing ', fieldViewId, field._id);
+        return field._id == fieldViewId;
+      },
+    );
+    if (index != -1) {
+      this.dashboardFieldviews = this.dashboardFieldviews.slice(index + 1);
+      if (this.dashboardFieldviews.length == 0) {
+        this.setDashboardChanged(false);
+      }
+    }
+  }
+  getDashboardFieldViews() {
+    return this.dashboardFieldviews;
+  }
+  resetDashboardFieldviews() {
+    this.dashboardFieldviews = [];
+  }
+  setFullScreenMode(value: boolean) {
+    this.fullScreenEnabled = value;
+    this.fullscreenChange.next(value);
+  }
+  getFullScreenMode() {
+    return this.fullScreenEnabled;
+  }
+  getFullScreenSubscription() {
+    return this.fullscreenChange;
   }
   setNavbarFields(fields: any) {
     this.modalFields = fields;
@@ -306,7 +387,13 @@ export class CommonService {
   setWidgetInformation(widgetInformation: any) {
     this.widgetInformation = widgetInformation;
   }
-
+  updateWidgetInformation(widget: any) {
+    if (isPresent(this.widgetInformation))
+      this.widgetInformation[widget._id] = {
+        ...widget,
+        ...(this.widgetInformation ? this.widgetInformation[widget._id] : {}),
+      };
+  }
   getWidgetInformation() {
     return this.widgetInformation;
   }
@@ -406,6 +493,19 @@ export class CommonService {
     return [this.verifyData, this.verifyParams];
   }
 
+  triggerPreviewWidget(value: any) {
+    this.previewWidgetListener.next(value);
+  }
+  getPreviewWidgetListener() {
+    return this.previewWidgetListener.asObservable();
+  }
+  setDetailViewModal(value: boolean) {
+    this.isDetailViewModal = value;
+  }
+
+  getDetailViewModal() {
+    return this.isDetailViewModal;
+  }
   setResourceID(value: string) {
     this.resourceId = value;
   }
@@ -499,7 +599,6 @@ export class CommonService {
   }
 
   setMagicModeLoaderListener(value: boolean) {
-    console.log('setting magic mode loader listener', value);
     this.magicModeLoaderListener.next(value);
   }
 
@@ -1479,6 +1578,20 @@ export class CommonService {
   getApplyAffectee() {
     return this.applyAffected.asObservable();
   }
+  setTableCardValueChanges(row: any) {
+    this.tableCardValueChanges.next(row);
+  }
+
+  getTableCardValueChanges() {
+    return this.tableCardValueChanges.asObservable();
+  }
+  setTableCardAffectedChanges(row: any) {
+    this.tableCardAffectedChanges.next(row);
+  }
+
+  getTableCardAffectedChanges() {
+    return this.tableCardAffectedChanges.asObservable();
+  }
 
   setReCalculateContainer(trigger: boolean) {
     this.reCalulateContainer.next(trigger);
@@ -1580,6 +1693,14 @@ export class CommonService {
 
   getHardwareFormDisable() {
     return this.hardwareFormDisable.asObservable();
+  }
+
+  setHardCodeAffected(value: any) {
+    this.hardcodeAffectedListener.next(value);
+  }
+
+  getHardCodeAffected() {
+    return this.hardcodeAffectedListener.asObservable();
   }
 
   setColorObject(color: string, opacity: any) {

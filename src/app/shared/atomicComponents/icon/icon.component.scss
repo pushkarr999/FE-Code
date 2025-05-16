@@ -85,18 +85,7 @@
   ::ng-deep svg {
     path {
       color: #326ee9 !important;
-      // stroke: #326ee9 !important;
-      // transform-origin: center;
-      // transform: rotate(180deg);
-    }
-  }
-}
-
-.flipIcon{
-  ::ng-deep svg {
-    path {
-      // color: #326ee9 !important;
-      // stroke: #326ee9 !important;
+      stroke: #326ee9 !important;
       transform-origin: center;
       transform: rotate(180deg);
     }

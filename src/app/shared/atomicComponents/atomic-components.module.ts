@@ -93,6 +93,12 @@ import { FullScreenComponent } from './full-screen/full-screen.component';
 import { ReadableDateTimeComponent } from './readable-date-time/readable-date-time.component';
 import { ObjectToTextComponent } from './object-to-text/object-to-text.component';
 import { ReOrderableDropdownComponent } from './re-orderable-dropdown/re-orderable-dropdown.component';
+import { FileUploaderComponent } from './file-uploader/file-uploader.component';
+import { FileUploadModule } from 'ng2-file-upload';
+// import { FileUploaderModalComponent } from './file-uploader-modal/file-uploader-modal.component';
+
+import { PreviewWindowComponent } from './preview-window/preview-window.component';
+import { DetailViewModalComponent } from './detail-view-modal/detail-view-modal.component';
 import { HeadingComponent } from './heading/heading.component';
 import { NavbarBuilderComponent } from 'src/app/core/modules/main/navbar-builder/navbar-builder.component';
 import { NavListButtonComponent } from './nav-list-button/nav-list-button.component';
@@ -179,8 +185,12 @@ import { NavListButtonComponent } from './nav-list-button/nav-list-button.compon
     ReadableDateTimeComponent,
     ObjectToTextComponent,
     ReOrderableDropdownComponent,
-    HeadingComponent,
+HeadingComponent,
     NavListButtonComponent,
+    FileUploaderComponent,
+    // FileUploaderModalComponent,
+    PreviewWindowComponent,
+    DetailViewModalComponent,
     // NewFieldModalComponent,
     // ChooseOrgComponent
     // NewFieldModalComponent,
@@ -201,6 +211,7 @@ import { NavListButtonComponent } from './nav-list-button/nav-list-button.compon
     ClipboardModule,
     NgxDaterangepickerMd.forRoot(),
     ImageCarourselComponent,
+    FileUploadModule,
     // AuthModule, //! Need to find a solution, this brings the auth page in nav view and search-view
   ],
   schemas: [CUSTOM_ELEMENTS_SCHEMA],
@@ -208,6 +219,7 @@ import { NavListButtonComponent } from './nav-list-button/nav-list-button.compon
     ColorPickerComponent,
     ColorPickerMenuComponent,
     NavbarBuilderComponent,
+    PreviewWindowComponent,
     UiBuilderComponent,
     DividerComponent,
     ButtonComponent,

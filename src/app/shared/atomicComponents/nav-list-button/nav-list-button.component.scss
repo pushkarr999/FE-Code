@@ -1,160 +1,156 @@
 .expansionClass {
-    ::ng-deep .mat-expansion-panel-body {
-      padding: 0 !important;
-    }
+  ::ng-deep .mat-expansion-panel-body {
+    padding: 0 !important;
   }
-  .isMagic {
-    // border: 1px solid var(--Colors-Components-component-disabled, #dee2e6) !important;
-    border: 1px solid  var(--body-light) !important;
-  }
-  spacer {
-    margin-bottom: 1rem;
-  }
-  
+}
+.isMagic {
+  // border: 1px solid var(--Colors-Components-component-disabled, #dee2e6) !important;
+  border: 1px solid var(--body-light) !important;
+}
+spacer {
+  margin-bottom: 1rem;
+}
+
+.expansionHeader:hover {
+  background-color: var(--accordion-hover-color);
+}
+
+.expansionHeader:active {
+  background-color: var(--accordion-click-color);
+}
+
+.mat-expansion-panel-header.mat-expanded:focus,
+.mat-expansion-panel-header.mat-expanded:hover {
+  background-color: var(--accordion-hover-color);
+}
+
+.mat-expansion-panel-header.mat-expanded {
+  // background: #e9ecef !important;
+}
+
+.mat-expansion-panel:not([class*="mat-elevation-z"]) {
+  box-shadow: none;
+  border: none;
+  border-radius: 4px;
+}
+
+.expansionHeader {
+  height: 2rem !important;
+  padding: 0;
+  padding-right: 1rem;
+  padding-left: 0.75rem;
+  // margin-bottom: 8px;
+  cursor: pointer;
+}
+
+.panelTitle {
+  font-family: "Poppins";
+  font-size: var(--accordion-header-font-size);
+  line-height: var(--accordion-header-line-height);
+  font-weight: var(--accordion-header-font-weight);
+  color: inherit;
+  margin: 0 4px;
+  // margin-left: 0.25rem !important;
+}
+
+.openIcon {
+  position: absolute;
+  right: 9px;
+}
+
+.expanded {
+  // background-color: var(--accordion-click-color) !important;
   .expansionHeader:hover {
-    background-color: var(--accordion-hover-color);
-  }
-  
-  .expansionHeader:active {
     background-color: var(--accordion-click-color);
   }
-  
-  .mat-expansion-panel-header.mat-expanded:focus,
   .mat-expansion-panel-header.mat-expanded:hover {
-    background-color: var(--accordion-hover-color);
+    background: red;
   }
-  
-  .mat-expansion-panel-header.mat-expanded {
-    // background: #e9ecef !important;
-  }
-  
-  .mat-expansion-panel:not([class*="mat-elevation-z"]) {
-    box-shadow: none;
-    border: none;
-    border-radius: 4px;
-  }
-  
+}
+
+.expanded:hover {
   .expansionHeader {
-    height: 2rem !important;
-    padding: 0;
-    padding-right: 1rem;
-    padding-left: 0.75rem;
-    // margin-bottom: 8px;
-    cursor: pointer;
+    background-color: var(--accordion-click-color);
   }
-  
-  .panelTitle {
-    font-family: "Poppins";
-    font-size: var(--accordion-header-font-size);
-    line-height: var(--accordion-header-line-height);
-    font-weight: var(--accordion-header-font-weight);
-    color: inherit;
-    margin: 0 4px;
-    // margin-left: 0.25rem !important;
-  }
-  
-  .openIcon {
-    position: absolute;
-    right: 9px;
-  }
-  
-  .expanded {
-    // background-color: var(--accordion-click-color) !important;
-    .expansionHeader:hover {
-      background-color: var(--accordion-click-color);
-    }
-    .mat-expansion-panel-header.mat-expanded:hover {
-      background: red;
-    }
-  }
-  
-  .expanded:hover {
-    .expansionHeader {
-      background-color: var(--accordion-click-color);
-    }
-  }
-  
-  .childTitles {
-    font-size: var(--accordion-header-font-size);
-    line-height: var(--accordion-header-line-height);
-    font-weight: var(--accordion-header-font-weight);
-    color: var(--accordion-font-body-color);
-    cursor: pointer;
-    padding-inline: 2.5rem;
-    height: 2rem !important;
-    display: flex;
-    align-items: center;
-  }
-  
-  .childTitles:hover {
-    background-color: var(--accordion-hover-color);
-  }
-  
-  .iconRegular {
-    stroke: var(--modal-body);
-    color: var(--accordion-font-header-color);
-  }
-  
-  .strokeClass {
-    stroke: var(--primary-color) !important;
-    fill: var(--primary-color) !important;
-    color: var(--primary-color) !important;
-  }
-  .form {
-    height: 100%;
-    width: 100%;
-  
-    // box-shadow: 0px 0px 4px 0px #00000029;
-  }
-  .formHeaderHC {
-    display: block;
-    height: 1rem;
-    width: calc(100% - 2rem);
-    justify-content: space-between;
-    align-items: center;
-    flex-wrap: wrap;
-    margin-inline: 1rem;
-    margin-top: 8px;
-  }
-  
-  .no-child-height {
-    height: 32px !important;
-  }
-  
-  .accordion {
-    display: block;
-    // margin-left: 1.75rem;
-    background-color: var(--white-color) !important;
-  }
-  
-  .emptyState {
-    position: relative;
-    // padding-top: 0.5rem;
-    // padding-left: 1rem;
-    // top: 150%;
-    height: 24px;
-    margin-top: 8px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 10px;
-    font-weight: 400;
-    line-height: 130%;
-    color: #adb5bd;
-  }
+}
 
+.childTitles {
+  font-size: var(--accordion-header-font-size);
+  line-height: var(--accordion-header-line-height);
+  font-weight: var(--accordion-header-font-weight);
+  color: var(--accordion-font-body-color);
+  cursor: pointer;
+  padding-inline: 2.5rem;
+  height: 2rem !important;
+  display: flex;
+  align-items: center;
+}
 
-  .strokeClass{
-    stroke: var(--primary-color) !important;
-    fill: var(--primary-color) !important;
-    color: var(--primary-color) !important;
-  }
+.childTitles:hover {
+  background-color: var(--accordion-hover-color);
+}
 
-  .strokesClass{
-    stroke: #326ee9 !important;
-    fill: #326ee9 !important;
-    // color: var(--primary-color) !important;
-  }
+.iconRegular {
+  stroke: var(--modal-body);
+  color: var(--accordion-font-header-color);
+}
 
+.strokeClass {
+  stroke: var(--primary-color) !important;
+  fill: var(--primary-color) !important;
+  color: var(--primary-color) !important;
+}
+.form {
+  height: 100%;
+  width: 100%;
 
-  
+  // box-shadow: 0px 0px 4px 0px #00000029;
+}
+.formHeaderHC {
+  display: block;
+  height: 1rem;
+  width: calc(100% - 2rem);
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  margin-inline: 1rem;
+  margin-top: 8px;
+}
+
+.no-child-height {
+  height: 32px !important;
+}
+
+.accordion {
+  display: block;
+  // margin-left: 1.75rem;
+  background-color: var(--white-color) !important;
+}
+
+.emptyState {
+  position: relative;
+  // padding-top: 0.5rem;
+  // padding-left: 1rem;
+  // top: 150%;
+  height: 24px;
+  margin-top: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 10px;
+  font-weight: 400;
+  line-height: 130%;
+  color: #adb5bd;
+}
+
+.strokeClass {
+  stroke: var(--primary-color) !important;
+  fill: var(--primary-color) !important;
+  color: var(--primary-color) !important;
+}
+
+.strokesClass {
+  stroke: #326ee9 !important;
+  fill: #326ee9 !important;
+  // color: var(--primary-color) !important;
+}

@@ -1,10 +1,13 @@
 import {
+  applyAffectedv2,
   applyAffectee,
+  findObjectByKey,
   flattenObj,
   flattenObject2,
   getBifurcatedDataFromField,
   getCSSRuleValue,
   getObjectKeys,
+  isPresent,
   parseTypeSelectionAndM2MField,
   removeFromViewMap,
   returnAPIStatus,
@@ -569,6 +572,70 @@ export class TableComponent implements OnChanges, AfterViewInit {
           this.gridstackBlockEventListeners();
         }
       }
+    }
+    // this.applyAffecteeInTable();
+  }
+
+  applyAffecteeInTable() {
+    console.log('$tablecard applyAffecteeInTable', this.columns);
+
+    for (let pol in this.columns) {
+      const perPol = this.columns[pol];
+      console.log('$tablecard perPOl ', perPol);
+      if (this.element._id == '00062011')
+        if (
+          (!!perPol.affectee && perPol.affectee.length != 0) ||
+          (!!perPol['1240'] &&
+            !!perPol['1240'].affectee &&
+            perPol['1240'].affectee.length != 0)
+        ) {
+          const affectee: any = perPol.affectee;
+          console.log(
+            '$tablecard Per pol affectee is here $tablecard',
+            affectee,
+          );
+          for (let aff of affectee) {
+            if (
+              !!aff.action &&
+              aff.action.includes(AFFECTED_ACTION['onLoad'])
+            ) {
+              console.log('Logging the state of componentPolicy', this.columns);
+              // const tableField = structuredClone(
+              //   findObjectByKey(
+              //     this. this.columns['body'],
+              //     this.tableKeys[0].key
+              //   )
+              // );
+              this.element?.fValue?.find((rowValue: any) => {
+                // commonService.setApplyAffectee(aff);
+                if (this.columns != null && aff) {
+                  // setTimeout(() => {
+                  rowValue = applyAffectedv2(
+                    { field: aff },
+                    this.columns,
+                    this.commonService,
+                    false,
+                    true,
+                    rowValue,
+                  );
+                  this.element.fValue = this.element.fValue.map((row: any) => {
+                    if (row.idx == rowValue.idx) {
+                      row = rowValue;
+                    }
+                    return row;
+                  });
+                  console.log('$tablecard $rowID ', this.element._id, rowValue);
+
+                  this.commonService.setTableCardAffectedChanges(this.element);
+                  // }, 5000);
+                }
+              });
+              // if (!!genericPolicy) {
+              //   applyAffectedv2({ field: aff }, genericPolicy);
+              // }
+            }
+          }
+        }
     }
   }
 

@@ -178,6 +178,32 @@
             [viewMapId]="viewMapId"
           ></app-table>
         </div>
+        <div
+          [id]="column.key + gridKey + 'container'"
+          class="grid-stack-content fillElement"
+          (click)="selectItem(column.key, $event)"
+          *ngIf="
+            column.value['1240'].layout !== undefined &&
+            column.value['1240'].valRepresentation !== undefined &&
+            ((magicModeEnabled && !column.value['1240'].isVisible) ||
+              column.value['1240'].isVisible) &&
+            VAL_REPRESENTATION[column.value['1240'].valRepresentation] ===
+              'PREVIEW_WINDOW'
+          "
+          [ngClass]="{
+            invisibleFieldGradient:
+              magicModeEnabled &&
+              !inMagicModal &&
+              !column.value['1240'].isVisible,
+          }"
+        >
+          <!-- <ng-container *ngFor="let ch of column.value.childs | keyvalue">
+            <app-ui-builder *ngIf="VAL_REPRESENTATION[ch.value['1240'].valRepresentation] === 'CONTAINER'"
+              [gridsterPolicy]="ch.value.childs || {}" [viewMapId]="viewMapId" [viewMap]="viewMap" [gridKey]="ch.key"
+              [element]="ch.value" [autoHeight]="true"></app-ui-builder>
+          </ng-container> -->
+          <app-preview-window [widgetTypeId]="typeId"></app-preview-window>
+        </div>
       </ng-container>
     </div>
   </ng-container>

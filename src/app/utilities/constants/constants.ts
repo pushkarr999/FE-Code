@@ -300,6 +300,9 @@ export const FTYPE_ENUM: EnumInterface = {
   21: 'SUB Model Field',
   22: 'Parameter Type Field',
   23: 'Data Table',
+  24: 'Computed Field',
+  25: 'File',
+  26: 'Multipe File',
 };
 
 export const GRID_TYPES: EnumInterface = {
@@ -527,6 +530,130 @@ export const keysToInsertInsideScreen: string[] = [
   'relation',
 ];
 
+export const PREVIEW_FIELDS: {
+  FE: string[];
+  BE: string[];
+  BE_DEPENDENT: {
+    [key: string]: string[][];
+  };
+} = {
+  FE: [
+    'name',
+    'cardIcon',
+    'cardIconV2',
+    'showLabel',
+    'showIcon',
+    'cardLayout',
+    'cardiconsize',
+    'fontSize',
+    'timeFontSize',
+    'cardcoloricon',
+    'graphType1',
+    'graphType2',
+    'graphType3',
+    'graphType4',
+    'graphType5',
+    'graphType6',
+    'showBaseline1',
+    'showBaseline2',
+    'showBaseline3',
+    'showBaseline4',
+    'showBaseline5',
+    'showBaseline6',
+    'baselineType1',
+    'baselineType2',
+    'baselineType3',
+    'baselineType4',
+    'baselineType5',
+    'baselineType6',
+    'baselineValue1',
+    'baselineValue2',
+    'baselineValue3',
+    'baselineValue4',
+    'baselineValue5',
+    'baselineValue6',
+  ],
+  BE: [
+    'timeRange',
+    'flds1',
+    'resId1',
+    'src1',
+    'mOp1',
+    'flds2',
+    'resId2',
+    'src2',
+    'mOp2',
+    'flds3',
+    'resId3',
+    'src3',
+    'mOp3',
+    'flds4',
+    'resId4',
+    'src4',
+    'mOp4',
+    'flds5',
+    'resId5',
+    'src5',
+    'mOp5',
+    'flds6',
+    'resId6',
+    'src6',
+    'mOp6',
+    'interval1',
+    'interval2',
+    'interval3',
+    'interval4',
+    'interval5',
+    'interval6',
+  ],
+  BE_DEPENDENT: {
+    flds1: [['src1', 'mOp1']],
+    resId1: [['src1', 'flds1', 'mOp1']],
+    src1: [['flds1', 'mOp1']],
+    flds2: [['src2', 'mOp2']],
+    resId2: [['src2', 'flds2', 'mOp2']],
+    src2: [['flds2', 'mOp2']],
+    flds3: [['src3', 'mOp3']],
+    resId3: [['src3', 'flds3', 'mOp3']],
+    src3: [['flds3', 'mOp3']],
+    flds4: [['src4', 'mOp4']],
+    resId4: [['src4', 'flds4', 'mOp4']],
+    src4: [['flds4', 'mOp4']],
+    flds5: [['src5', 'mOp5']],
+    resId5: [['src5', 'flds5', 'mOp5']],
+    src5: [['flds5', 'mOp5']],
+    flds6: [['src6', 'mOp6']],
+    resId6: [['src6', 'flds6', 'mOp6']],
+    src6: [['flds6', 'mOp6']],
+    mOp1: [['flds1', 'src1']],
+    mOp2: [['flds2', 'src2']],
+    mOp3: [
+      ['flds3', 'src3'],
+      ['params3', 'src3'],
+    ],
+    mOp4: [['flds4', 'src4']],
+    mOp5: [['flds5', 'src5']],
+    mOp6: [['flds6', 'src6']],
+    interval1: [['mOp1', 'flds1', 'src1']],
+    interval2: [['mOp2', 'flds2', 'src2']],
+    interval3: [
+      ['mOp3', 'flds3', 'src3'],
+      ['mOp3', 'params3', 'src3'],
+    ],
+    interval4: [['mOp4', 'flds4', 'src4']],
+    interval5: [['mOp5', 'flds5', 'src5']],
+    interval6: [['mOp6', 'flds6', 'src6']],
+
+    timeRange: [
+      ['src1', 'flds1', 'mOp1'],
+      ['src2', 'flds2', 'mOp2'],
+      ['src3', 'flds3', 'mOp3'],
+      ['src4', 'flds4', 'mOp4'],
+      ['src5', 'flds5', 'mOp5'],
+      ['src6', 'flds6', 'mOp6'],
+    ],
+  },
+};
 export const screenSizes: string[] = ['1240'];
 
 export const FIELD_PROPERTIES = [
@@ -1235,7 +1362,6 @@ export const NEW_COMPONENT_DATA: DataInterface = {
     {
       '1240': {
         valRepresentation: 14,
-        fIcon: 'devices',
         layout: {
           rows: 5,
           cols: 1,
@@ -1833,6 +1959,8 @@ export const REV_TYPE_ENUM = {
   COLLECTION: 12,
   PARENT_TAB: 101,
   ACCORDION: 105,
+  FILE: 25,
+  MULTIPLE_FILE: 26,
   HEADING: 111,
 };
 
@@ -1872,7 +2000,7 @@ export const rowsBasedOnValRepresentation: any = {
   11: { useValOptions: false, rows: 1 },
   12: { useValOptions: false, rows: 2, ignoreElement: true },
   13: { useValOptions: true, rows: 1 },
-  14: { useValOptions: false, rows: 1, useChilds: true },
+  14: { useValOptions: false, rows: 1, ignoreElement: true },
   15: { useValOptions: false, rows: 1 },
   16: { useValOptions: false, rows: 1 },
   17: { useValOptions: false, rows: 1 },
@@ -1911,6 +2039,7 @@ export const rowsBasedOnValRepresentation: any = {
   50: { useValOptions: false, rows: 20, useChilds: false, ignoreElement: true },
   60: { useValOptions: false, rows: 1 },
   61: { useValOptions: false, rows: 5 },
+  63: { useValOptions: false, rows: 5 },
   67: { useValOptions: false, rows: 1 },
 };
 
@@ -1939,17 +2068,18 @@ export const AFFECTED_ACTION = {
 };
 
 export const AFFECTED_FIELD_CHANGES = [
-  'fValue',
-  'valueOptions',
+  'fValue', //
+  'valueOptions', //
   'placeholder',
-  'edit.isEditable',
-  'relation.expr',
-  'relation.source',
-  '1240.theme',
+  'edit.isEditable', //
+  'relation.expr', //
+  'relation.source', //
+  '1240.theme', //
   '1240.valRepresentation',
   '1240.name',
-  '1240.isVisible',
+  '1240.isVisible', //
   '1240.visibility',
+  '1240.fIcon', //
   'help',
   'name',
   'value',
@@ -2004,6 +2134,7 @@ export const ALL_VALREPS_FOR_MAGIC_ACCORDION: any[] = [
       7: { visibleParentGrids: [2] },
     },
   },
+
   {
     key: 2,
     label: 'Button',
@@ -2278,6 +2409,7 @@ export const ALL_VALREPS_FOR_MAGIC_ACCORDION: any[] = [
       9: { visibleParentGrids: [1, 4, 2] },
     },
   },
+
   {
     key: 27,
     label: 'Form',
@@ -2382,4 +2514,23 @@ export const DEFAULT_VALREPS_FOR_TABLE: any = {
 export const FORM_READ_SOURCE = {
   SOFTWARE: 0,
   HARDWARE: 1,
+};
+
+export const HARDCODE_AFFECTED: any = {
+  reprtResSrc: {
+    action: [0, 1],
+    change: [
+      'dtType',
+      'filters',
+      'paramVal',
+      'fieldVal',
+      'datatype',
+      'rowValues',
+      'columnValues',
+    ],
+  },
+  dtType: {
+    action: [0, 1],
+    change: ['filters', 'fieldVal'],
+  },
 };

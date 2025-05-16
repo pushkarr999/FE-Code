@@ -8,6 +8,7 @@ import {
   ViewChild,
   ElementRef,
   SimpleChanges,
+  OnDestroy,
 } from '@angular/core';
 import { MatMenuTrigger } from '@angular/material/menu';
 import { ActivatedRoute, Router } from '@angular/router';
@@ -19,7 +20,7 @@ import {
   ELEMENT_TYPES,
   VAL_REPRESENTATION,
 } from 'src/app/utilities/constants/constants';
-import { isNotPresent } from 'src/app/utilities/helpers';
+import { isNotPresent, isPresent, updateJSON } from 'src/app/utilities/helpers';
 import { EnumInterface } from 'src/app/utilities/interfaces/common.interface';
 import FieldInterface from 'src/app/utilities/interfaces/field.interface';
 
@@ -28,14 +29,18 @@ import FieldInterface from 'src/app/utilities/interfaces/field.interface';
   templateUrl: './button.component.html',
   styleUrls: ['./button.component.scss'],
 })
-export class ButtonComponent {
+export class ButtonComponent implements OnDestroy {
   @Input() element!: FieldInterface;
   @Input() insideAccordion: boolean = false;
   @Input() insideForm: boolean = false;
   @Input() resourceId: string = '';
   @Input() canvasId: string = '';
   @Input() matMenuElement: any;
-
+  @Input() insideTableCard: boolean = false;
+  @Input() insideTable: boolean = false;
+  @Input() rowId!: string;
+  @Input() tableId!: string;
+  tableCardAffectedChangesSubscription!: Subscription;
   @ViewChild('labelContent') labelContent!: ElementRef;
   tooltipText: any = '';
 
@@ -55,12 +60,11 @@ export class ButtonComponent {
     private router: Router,
     private overlayContainer: OverlayContainer,
     private renderer: Renderer2,
-    private activatedRoute: ActivatedRoute
+    private activatedRoute: ActivatedRoute,
   ) {}
 
   ngOnInit() {
-    console.log('elementbutton ONINIT', this.element.key, this.element);
-    this.elementType = this.element.elementType || -1;
+    this.elementType = this.element?.['1240']?.elementType || -1;
 
     this.activatedRouteSubscription = this.activatedRoute.queryParams.subscribe(
       (params) => {
@@ -73,8 +77,46 @@ export class ButtonComponent {
         else {
           this.isMagicMode = false;
         }
-      }
+      },
     );
+    if (this.insideTable) {
+      this.element = structuredClone(this.element);
+      this.tableCardAffectedChangesSubscription = this.commonService
+        .getTableCardAffectedChanges()
+        .subscribe((table: FieldInterface) => {
+          console.log(
+            '$tableCardAffectedChangesSubscription ',
+            this.element.name,
+            table._id,
+            this.rowId,
+            this.tableId,
+          );
+          // if (this.rowId == '00000034') this.element['1240'].isVisible = false;
+          if (table._id == this.tableId) {
+            table.fValue.forEach((row: any) => {
+              if (
+                (row.idx == this.rowId || row._id == this.rowId) &&
+                isPresent(row?.$affected)
+              ) {
+                row?.$affected?.forEach((aff: any) => {
+                  if (aff.key == this.element.key) {
+                    this.element = structuredClone(this.element);
+                    this.element = updateJSON(this.element, aff);
+                    // this.element = {};
+                    console.log(
+                      '$VALUS SETBUTTOn ',
+                      row,
+                      structuredClone(this.element),
+
+                      document.getElementById('00057184'),
+                    );
+                  }
+                });
+              }
+            });
+          }
+        });
+    }
   }
 
   ngOnChanges(changes: SimpleChanges) {
@@ -83,6 +125,7 @@ export class ButtonComponent {
 
   ngOnDestroy() {
     this.activatedRouteSubscription?.unsubscribe();
+    this.tableCardAffectedChangesSubscription?.unsubscribe();
   }
 
   callCta(item: FieldInterface, event: Event, type: string) {
@@ -95,7 +138,7 @@ export class ButtonComponent {
       if (type === 'menu') {
         this.commonService.setMenuOpen(true, this.menuTrigger);
         const overlayPane = document.querySelector(
-          '.cdk-overlay-pane .mat-mdc-menu-panel'
+          '.cdk-overlay-pane .mat-mdc-menu-panel',
         );
         if (overlayPane) {
           (overlayPane as HTMLElement).style.marginTop = '8px';
