@@ -147,36 +147,87 @@
 //     margin-left: auto;
 //   }
 // }
-.label {
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-.time {
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-.value {
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
 
 /* Media query for very small screens (max-width: 400px) */
 @container widgetContainer (max-width: 400px) {
   .cardBody {
     grid-template-areas: "param0" !important;
+    .label {
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 22ch;
+    }
+    .value {
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 22ch;
+    }
+    .time {
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 22ch;
+    }
   }
 
   .fontAwesomeClass {
     display: none !important;
   }
-  .label {
-    // width: 2ch;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
+}
+@container widgetContainer (max-width: 300px) {
+  .cardBody {
+    grid-template-areas: "param0" !important;
+    .label {
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 15ch;
+    }
+    .value {
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 15ch;
+    }
+    .time {
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 15ch;
+    }
+  }
+
+  .fontAwesomeClass {
+    display: none !important;
+  }
+}
+@container widgetContainer (max-width: 200px) {
+  .cardBody {
+    grid-template-areas: "param0" !important;
+    .label {
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 10ch;
+    }
+    .value {
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 10ch;
+    }
+    .time {
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 10ch;
+    }
+  }
+
+  .fontAwesomeClass {
+    display: none !important;
   }
 }
 @container widgetContainer (max-height: 150px) {
