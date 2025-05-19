@@ -23,7 +23,7 @@ deploy:
   image: ubuntu:20.04
   stage: deploy
   only:
-    - rachana
+    - test-uat
   before_script:
     - echo "Setting up SSH configuration"
     - apt-get -yq update && apt-get -yqq install ssh # Install SSH client
