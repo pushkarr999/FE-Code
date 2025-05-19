@@ -73,6 +73,11 @@
   <p
     *ngIf="element.name !== undefined && !isLoading"
     class="labelButton"
+    [ngStyle]="{
+      'font-weight': VAL_REPRESENTATION[
+      element.valRepresentation || element['1240']?.valRepresentation
+    ] == 'MODAL_BUTTON'? '500' : null,
+      }"
     [ngClass]="[
       ELEMENT_TYPES[elementType] === 'ICON_BUTTON' ? 'closeButton' : '',
       element['1240']?.selected ? 'strokeClass' : 'iconRegular',

@@ -133,7 +133,7 @@ export class FormBuilderComponent implements OnInit, OnChanges {
     key: 'icon123',
     theme: {
       scale: 1,
-      width: '16px',
+      width: '24px',
     },
   };
 
@@ -1069,7 +1069,7 @@ export class FormBuilderComponent implements OnInit, OnChanges {
           disableDrag:
             this.magicModeEnabled && !this.inMagicModal ? false : true,
           disableResize: true,
-          cellHeight: 48,
+          cellHeight: 40,
           margin: 0,
           minRow: totalHeight + 1,
           maxRow: totalHeight + 1,

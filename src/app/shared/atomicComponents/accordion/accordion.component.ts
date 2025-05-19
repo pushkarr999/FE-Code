@@ -2012,9 +2012,9 @@ export class AccordionComponent implements AfterViewInit {
   expansionPanelOpened() {
     console.log('ExpansionPanelOpened', this.element);
     // this.element.selected = true;
-    setTimeout(() => {
-      if (!this.magicModeEnabled) this.initializeGrisStack();
-    }, 100);
+    // setTimeout(() => {
+    //   if (!this.magicModeEnabled) this.initializeGrisStack();
+    // }, 100);
     if (this.element._id)
       this.commonService.setAccordionOpenEvent(this.element._id, 'open');
   }

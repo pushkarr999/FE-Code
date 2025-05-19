@@ -48,6 +48,7 @@
   <div
     [id]="element.key"
     class="grid-stack canvasBody"
+    [style.backgroundImage] = "editMode ? svgUrl: ''"
     *ngIf="
       element !== undefined &&
       element.childs &&

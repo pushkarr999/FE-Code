@@ -38,7 +38,8 @@ export class ToolTipRendererDirective {
   ) {}
 
   ngOnInit() {
-    if (!this.showToolTip && this.text == undefined) {
+        console.log('Using mouse position for tooltip before',this.showToolTip,this._overlayRef,this.text);
+        if (!this.showToolTip && this.text == undefined) {
       return;
     }
 
@@ -49,6 +50,7 @@ export class ToolTipRendererDirective {
 
     if (this.text != undefined) {
       if (this.useMousePosition) {
+        console.log('Using mouse position for tooltip');
         // No position strategy when using mouse position
         this._overlayRef = this._overlay.create();
       } else {

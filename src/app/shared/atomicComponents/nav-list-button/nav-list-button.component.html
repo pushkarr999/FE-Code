@@ -25,7 +25,7 @@
         <mat-icon style="width: 16px; height: 16px;" [ngClass]="{strokesClass:element.selected}" [svgIcon]="element.fIcon ? element.fIcon : ''">  </mat-icon>
           <!-- <app-icon [element]="appIcon" [selected]="element.selected"></app-icon> -->
           <!-- (click)="callCta(element)" -->
-          <p class="panelTitle" [ngStyle]="{color:element.selected? '#326ee9':'#495057'}" [ngClass]="element.fValue ? 'expanded' : ''">
+          <p class="panelTitle" [ngStyle]="{color:element.selected? '#326ee9':'var(--modal-body)','font-weight': '500'}" [ngClass]="element.fValue ? 'expanded' : ''">
             {{ element.name }}
           </p>
           <app-icon

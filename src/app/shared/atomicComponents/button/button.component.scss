@@ -27,11 +27,11 @@
   color: #6C757D !important;
   // stroke: #adb5bd !important;
 }
-.buttonStyle:hover {
+.buttonStyle:hover:not(.strokeClass) {
   background-color: var(--button-hover-color);
 }
 
-.buttonStyle:active {
+.buttonStyle:active:not(.strokeClass) {
   background-color: var(--button-click-color);
 }
 .disabled {
@@ -83,6 +83,7 @@
   // font-size: var(--button-font-size);
   // font-family: "Poppins";
   font-weight: inherit;
+  // font-weight: 500 !important;
   font-size: inherit;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -93,6 +94,7 @@
 .strokeClass {
   stroke: var(--primary-color);
   color: var(--primary-color) !important;
+  background-color: #EAF1F8;
 }
 
 .iconRegular {

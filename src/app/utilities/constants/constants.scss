@@ -22,7 +22,7 @@
   --cta-btn-active: #2658bf;
   --cta-btn-disabled: #ebf2ff;
 
-  --table-header-color: #eaf1f8;
+  --table-header-color: #d9eaf6;
   --table-body-bg-color: #ffffff;
   --table-divider-color: #e5ecf6;
   --table-row-color: #ffffff;
@@ -30,7 +30,7 @@
   --table-row-active: #e9ecef;
   --table-border-color: #eaf1f8;
   --table-header-text-color: #354669;
-  --table-body-text-color: #5b6885;
+  --table-body-text-color: #535a61;
 
   --icon-hover: #f8f9fa;
   --icon-active: #e9ecef;
@@ -100,21 +100,21 @@
   --accordion-font-header-color: #6c757d;
 
   --body-title: #212529;
-  --body-regular: #6c757d;
+  --body-regular: #535a61;
   --body-light: #adb5bd;
 
   --modal-body: #495057;
 
   --tabs-box-shadow: 0px 0px 4px 0px #00000040;
-  --tabs-header-background-color: #f9f9f9;
+  --tabs-header-background-color: #ffffff;
   --tabs-header-border-color: #d5d5d5;
   --tabs-header-hover-color: #f8f9fa;
   --tabs-header-click-color: #e9ecef;
-  --tabs-header-font-size: 0.75rem;
+  --tabs-header-font-size: 14px;
   --tabs-header-font-weight: 400;
   --tabs-header-line-height: 1rem;
   --tabs-pagination-disabled-stroke: #dee2e6;
-  --tabs-active-background-color: #ffffff;
+  --tabs-active-background-color: #F6F9FC;
 
   --date-picker-header-font-size: 0.875rem;
   --date-picker-header-line-height: 1.1375rem;
@@ -161,6 +161,9 @@
   --magic-auth-textbox-disable-background-color: #495057;
   --magic-font-family: Poppins;
   --magic-font-color: #f4f4f4;
+
+
+  --new-global-text-color: #181a1b;
 
   font-family: var(--magic-font-family);
 }

@@ -33,14 +33,20 @@
                 item.value['1240'] &&
                 ((magicModeEnabled && !item.value['1240'].isVisible) ||
                 item.value['1240'].isVisible)"
-                style="padding-bottom: 12px;"
+                style="padding-bottom: 4px;"
             [ngStyle]="{
                 width:
-                inlinePadding == 0
+                item.value &&
+                item.value['1240'] &&
+                (item.value['1240'] !== undefined &&
+                VAL_REPRESENTATION[item.value['1240'].valRepresentation] !== 'HEADING') ? inlinePadding == 0
                     ? 'dont-apply'
-                    : 'calc(100% - ' + 2 * inlinePadding + 'rem) ',
+                    : 'calc(100% - ' + inlinePadding + 'rem) ' : '',
     
-                'padding-inline': inlinePadding + 'rem',
+                'padding-left': item.value &&
+                item.value['1240'] &&
+                (item.value['1240'] !== undefined &&
+                VAL_REPRESENTATION[item.value['1240'].valRepresentation] !== 'HEADING') ? (inlinePadding) + 'rem' : '',
             }"
             >
             <ng-container

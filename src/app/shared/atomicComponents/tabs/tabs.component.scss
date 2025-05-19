@@ -34,7 +34,7 @@
         font-size: var(--tabs-header-font-size);
         font-weight: var(--tabs-header-font-weight);
         line-height: var(--tabs-header-line-height);
-        color: var(--body-regular);
+        color: var(--new-global-text-color);
         background-color: var(--tabs-header-background-color);
         // background-color: var(--tabs-header-background-color);
         cursor: pointer;
@@ -68,10 +68,13 @@
       align-items: center;
       justify-content: center;
 
+
+      background-color: var(--tabs-header-background-color);
       font-size: var(--tabs-header-font-size);
       font-weight: var(--tabs-header-font-weight);
       line-height: var(--tabs-header-line-height);
-      color: var(--body-regular);
+      // color: var(--body-regular);
+      color: var(--new-global-text-color);
     }
   }
 
