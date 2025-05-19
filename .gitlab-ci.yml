@@ -19,7 +19,7 @@ build_image:
     - echo "Pushing docker image to registry"
     - docker push $CI_REGISTRY_IMAGE/frontend:latest
 
-deploy:
+# deploy:
   image: ubuntu:20.04
   stage: deploy
   only:
