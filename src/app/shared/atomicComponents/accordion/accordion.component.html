@@ -26,7 +26,7 @@
           [ngStyle]="{ color: element.selected ? '#326ee9' : '#495057' }"
           [ngClass]="element.selected ? 'expanded' : ''"
         >
-          {{ element.name }}-{{ element._id }}
+          {{ element.name }}-{{ element.fieldviews_id }}-{{ element.layout?.y }}
         </p>
         <app-icon
           class="openIcon"
@@ -70,7 +70,7 @@
               [attr.gs-x]="i.value['1240'].layout.x"
               [attr.gs-y]="i.value['1240'].layout.y"
               [attr.gs-h]="i.value['1240'].layout.rows"
-              [attr.gs-w]="i.value['1240'].layout.cols"
+              [attr.gs-w]="12"
               [attr.gs-id]="i.value.fieldviews_id"
               [attr.fieldId]="i.key"
               [attr.fieldKey]="i.value.key"

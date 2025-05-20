@@ -8,8 +8,8 @@
       magicModeEnabled
         ? false
         : !magicModeEnabled && itemLimitExceeded
-          ? false
-          : true
+        ? false
+        : true
     "
     (opened)="expansionPanelOpened()"
     (closed)="panelClosed()"
@@ -45,7 +45,7 @@
           [ngStyle]="{ color: element.selected ? '#326ee9' : '#495057' }"
           [ngClass]="element.fValue ? 'expanded' : ''"
         >
-          {{ element.name }}-{{ element._id }}
+          {{ element.name }}-{{ element._id }}-{{ element.layout?.y }}
         </p>
         <app-icon
           *ngIf="!itemLimitExceeded || magicModeEnabled"

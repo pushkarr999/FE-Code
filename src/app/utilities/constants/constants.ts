@@ -1469,7 +1469,7 @@ export const UI_BUILDER_FIELDS: DataInterface = {
 };
 
 export const ACCORDION_FIELDS: DataInterface = {
-  newFields: ['0', '12'],
+  newFields: ['0', '12', '15'],
   components: [],
   existingField: true,
 };
