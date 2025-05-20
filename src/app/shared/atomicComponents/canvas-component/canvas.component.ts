@@ -197,7 +197,9 @@ export class CanvasComponent implements OnInit, OnDestroy, AfterViewInit {
       //   widgetTypeKey,
       //   DEFAULT_WIDGET_DIMENSIONS_PER_WIDGETTYPE[widgetTypeKey][property]
       // );
-      return DEFAULT_WIDGET_DIMENSIONS_PER_WIDGETTYPE[widgetTypeKey][property];
+      return DEFAULT_WIDGET_DIMENSIONS_PER_WIDGETTYPE[widgetTypeKey]
+        ? DEFAULT_WIDGET_DIMENSIONS_PER_WIDGETTYPE[widgetTypeKey][property]
+        : 0;
     }
   }
   private initializeGridStack(): void {

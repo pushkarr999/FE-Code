@@ -99,6 +99,9 @@ import { FileUploadModule } from 'ng2-file-upload';
 
 import { PreviewWindowComponent } from './preview-window/preview-window.component';
 import { DetailViewModalComponent } from './detail-view-modal/detail-view-modal.component';
+import { HeadingComponent } from './heading/heading.component';
+import { NavbarBuilderComponent } from 'src/app/core/modules/main/navbar-builder/navbar-builder.component';
+import { NavListButtonComponent } from './nav-list-button/nav-list-button.component';
 // import { ChooseOrgComponent } from 'src/app/core/modules/auth/choose-org/choose-org.component';
 // import { NewFieldModalComponent } from './new-field-modal/new-field-modal.component';
 // import { NgxDaterangepickerMd } from 'ngx-daterangepicker-material';
@@ -136,6 +139,7 @@ import { DetailViewModalComponent } from './detail-view-modal/detail-view-modal.
     TabsComponent,
     PopupMenuComponent,
     UiBuilderComponent,
+    NavbarBuilderComponent,
     ContainerComponent,
     FormBuilderComponent,
     PopupComponent,
@@ -181,6 +185,8 @@ import { DetailViewModalComponent } from './detail-view-modal/detail-view-modal.
     ReadableDateTimeComponent,
     ObjectToTextComponent,
     ReOrderableDropdownComponent,
+    HeadingComponent,
+    NavListButtonComponent,
     FileUploaderComponent,
     // FileUploaderModalComponent,
     PreviewWindowComponent,
@@ -212,6 +218,7 @@ import { DetailViewModalComponent } from './detail-view-modal/detail-view-modal.
   exports: [
     ColorPickerComponent,
     ColorPickerMenuComponent,
+    NavbarBuilderComponent,
     PreviewWindowComponent,
     UiBuilderComponent,
     DividerComponent,

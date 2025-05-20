@@ -2,9 +2,18 @@
 .widgetRendererHeader {
   // border-bottom: 1px solid rgba(0, 0, 0, 0.08);
   height: 0 !important;
+  height: 0 !important;
   border-top-left-radius: 4px;
   border-top-right-radius: 4px;
   box-shadow: 0px 0px 4px 0px #0000001f;
+}
+.headerClass {
+  height: 40px !important;
+  display: flex;
+  align-items: center;
+  background: transparent;
+  justify-content: space-between;
+  padding: 0px 16px 0 0;
 }
 .headerClass {
   height: 40px !important;
@@ -21,6 +30,8 @@
 }
 
 .rendererBody {
+  // height: calc(100% - 41px);
+  height: 100%;
   // height: calc(100% - 41px);
   height: 100%;
   --columns: 1;
@@ -150,7 +161,7 @@
 
 /* Media query for very small screens (max-width: 400px) */
 @container widgetContainer (max-width: 400px) {
-  .cardBody {
+  .cardBodyNotPreview {
     grid-template-areas: "param0" !important;
     .label {
       white-space: nowrap;
@@ -177,7 +188,7 @@
   }
 }
 @container widgetContainer (max-width: 300px) {
-  .cardBody {
+  .cardBodyNotPreview {
     grid-template-areas: "param0" !important;
     .label {
       white-space: nowrap;
@@ -204,7 +215,7 @@
   }
 }
 @container widgetContainer (max-width: 200px) {
-  .cardBody {
+  .cardBodyNotPreview {
     grid-template-areas: "param0" !important;
     .label {
       white-space: nowrap;

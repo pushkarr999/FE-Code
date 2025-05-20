@@ -14,6 +14,7 @@
       element['1240']?.stroke && element['1240']?.stroke == true
         ? '#e3e6e8'
         : '',
+    height: insideAccordion ? '24px' : null,
   }"
   [disabled]="isEditable() ? isEditable() : element['1240']?.disabled"
   color="primary"
@@ -41,10 +42,11 @@
       : '',
   ]"
 >
+  <!-- asd -->
   <mat-icon
     class="iconStyle"
     mat-icon-button
-    [svgIcon]="element['1240']?.fIcon"
+    [svgIcon]="insideAccordion ? null : element['1240']?.fIcon"
     *ngIf="element['1240']?.fIcon && !isLoading"
     [ngStyle]="{
       fill:
@@ -59,6 +61,20 @@
       'save-button-color': element.key === 'saveCurrentFilter',
       closeButtonSize: ELEMENT_TYPES[elementType] === 'ICON_BUTTON',
     }"
+    [ngStyle]="{
+      fill:
+        VAL_REPRESENTATION[
+          element.valRepresentation || element['1240']?.valRepresentation
+        ] == 'MODAL_BUTTON'
+          ? 'var(--modal-body)'
+          : null,
+      stroke:
+        VAL_REPRESENTATION[
+          element.valRepresentation || element['1240']?.valRepresentation
+        ] == 'MODAL_BUTTON'
+          ? 'var(--modal-body)'
+          : null,
+    }"
   ></mat-icon>
 
   <p
@@ -70,12 +86,13 @@
       element.key === 'applyFilter' || element.key === 'saveCurrentFilter'
         ? 'button-text-color'
         : '',
-      insideAccordion && !element['1240']?.selected ? 'accordionButton' : '',
+      insideAccordion ? 'accordionButton' : '',
       isEditable() || element['1240']?.disabled ? 'disabledButton' : '',
     ]"
     #labelContent
     [customToolTip]="tooltipText != undefined ? tooltipText : ''"
   >
+    <!-- && !element['1240']?.selected -->
     {{ element.name }}
   </p>
   <mat-icon
@@ -111,12 +128,13 @@
   <!-- noStroke: !element.stroke, -->
   <mat-icon
     class="iconStyle"
+    style="fill: var(--modal-body); stroke: var(--modal-body)"
     [ngClass]="[
       insideAccordion ? 'accordionButton' : '',
       ELEMENT_TYPES[elementType] === 'ICON_BUTTON' ? 'closeButtonSize' : '',
     ]"
     mat-icon-button
-    [svgIcon]="element['1240']?.fIcon"
+    [svgIcon]="insideAccordion ? null : element['1240']?.fIcon"
     *ngIf="element['1240']?.fIcon && !isLoading"
   ></mat-icon>
   <p

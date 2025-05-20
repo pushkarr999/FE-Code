@@ -233,15 +233,35 @@ export class MainComponent {
 
             this.commonService.setNavigationKey(element.key as string);
           } else {
-            queryParams = {
-              ...queryParams,
-              // tabId: this.commonService.getNavigationKey(),
-              tabId: this.selectedElement
-                ? this.selectedElement._id
-                : this.firstElement
-                  ? this.firstElement._id
-                  : queryParams?.collectionId,
-            };
+            if (
+              (element as any)['navListItem'] != null &&
+              (element as any)['navListItem'] == true
+            ) {
+              queryParams = {
+                ...queryParams,
+                tabId: queryParams.collectionId,
+                resourceId:
+                  element?.cta['click']?.detail?.data?.params.collection
+                    .resourceId,
+              };
+              console.log(
+                'setting fienal esle',
+                this.selectedElement,
+                this.firstElement,
+                queryParams,
+                element,
+              );
+            } else {
+              queryParams = {
+                ...queryParams,
+                // tabId: this.commonService.getNavigationKey(),
+                tabId: this.selectedElement
+                  ? this.selectedElement._id
+                  : this.firstElement
+                    ? this.firstElement._id
+                    : queryParams?.collectionId,
+              };
+            }
           }
 
           let developerMode = this.commonService.getDeveloperMode();
@@ -844,7 +864,18 @@ export class MainComponent {
             )[nbodychilds]['1240'].selected;
             if (childSelected) {
               navbarBody[bodyKey]['1240'].selected = true;
-              this.selectedElement = navbarBody[bodyKey];
+              this.selectedElement = (
+                navbarBody[bodyKey].childs as { [key: string]: FieldInterface }
+              )[nbodychilds];
+              console.log(
+                'setting childss',
+                navbarBody[bodyKey],
+                (
+                  navbarBody[bodyKey].childs as {
+                    [key: string]: FieldInterface;
+                  }
+                )[nbodychilds],
+              );
               break;
             }
           }
