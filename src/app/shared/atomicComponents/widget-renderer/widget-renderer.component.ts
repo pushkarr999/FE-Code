@@ -1928,9 +1928,31 @@ export class WidgetRendererComponent implements AfterViewInit, OnDestroy {
 
               // Getting the global form value from the common service
               const globalValue = this.commonService.getGlobalFormValue();
+              console.log(
+                '$valuekeys ',
 
+                this.widgetData
+              );
               // Merging old and new values from global form
-              let latestValue = structuredClone(this.widgetData);
+              function removeFormatters(obj: any) {
+                if (Array.isArray(obj)) {
+                  obj.forEach(removeFormatters);
+                } else if (typeof obj === 'object' && obj !== null) {
+                  for (const key in obj) {
+                    if (key === 'formatter' && typeof obj[key] === 'function') {
+                      obj[key] = undefined;
+                    } else {
+                      removeFormatters(obj[key]);
+                    }
+                  }
+                }
+              }
+              const safeCopy = JSON.parse(JSON.stringify(this.widgetData));
+              // const widgetDataWithoutFormatter = removeFormatters(
+              //   this.widgetData
+              // );
+              removeFormatters(safeCopy);
+              let latestValue = structuredClone(safeCopy);
               latestValue = {
                 ...latestValue,
                 ...mergeOldandNewValue(
@@ -1938,12 +1960,7 @@ export class WidgetRendererComponent implements AfterViewInit, OnDestroy {
                   globalValue.newValue
                 ),
               };
-              console.log(
-                '$valuekeys ',
-                key,
-                latestValue,
-                PREVIEW_FIELDS.BE_DEPENDENT[key] as string[][]
-              );
+
               // Checking if the BE field's value matches any dependent key group
               if (
                 hasMatchingKeyGroup(
@@ -1951,6 +1968,7 @@ export class WidgetRendererComponent implements AfterViewInit, OnDestroy {
                   PREVIEW_FIELDS.BE_DEPENDENT[key] as string[][]
                 )
               ) {
+                console.log('$valuekeys renderer', key);
                 // Marking the widget as in preview mode and setting loading state
                 this.widgetInformation.preview = true;
                 this.isLoading = true;
