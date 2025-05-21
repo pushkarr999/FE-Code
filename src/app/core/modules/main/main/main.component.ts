@@ -233,15 +233,35 @@ export class MainComponent {
 
             this.commonService.setNavigationKey(element.key as string);
           } else {
-            queryParams = {
-              ...queryParams,
-              // tabId: this.commonService.getNavigationKey(),
-              tabId: this.selectedElement
-                ? this.selectedElement._id
-                : this.firstElement
-                  ? this.firstElement._id
-                  : queryParams?.collectionId,
-            };
+            if (
+              (element as any)['navListItem'] != null &&
+              (element as any)['navListItem'] == true
+            ) {
+              queryParams = {
+                ...queryParams,
+                tabId: queryParams.collectionId,
+                resourceId:
+                  element?.cta['click']?.detail?.data?.params.collection
+                    .resourceId,
+              };
+              console.log(
+                'setting fienal esle',
+                this.selectedElement,
+                this.firstElement,
+                queryParams,
+                element,
+              );
+            } else {
+              queryParams = {
+                ...queryParams,
+                // tabId: this.commonService.getNavigationKey(),
+                tabId: this.selectedElement
+                  ? this.selectedElement._id
+                  : this.firstElement
+                    ? this.firstElement._id
+                    : queryParams?.collectionId,
+              };
+            }
           }
 
           let developerMode = this.commonService.getDeveloperMode();
@@ -844,7 +864,18 @@ export class MainComponent {
             )[nbodychilds]['1240'].selected;
             if (childSelected) {
               navbarBody[bodyKey]['1240'].selected = true;
-              this.selectedElement = navbarBody[bodyKey];
+              this.selectedElement = (
+                navbarBody[bodyKey].childs as { [key: string]: FieldInterface }
+              )[nbodychilds];
+              console.log(
+                'setting childss',
+                navbarBody[bodyKey],
+                (
+                  navbarBody[bodyKey].childs as {
+                    [key: string]: FieldInterface;
+                  }
+                )[nbodychilds],
+              );
               break;
             }
           }
@@ -979,8 +1010,6 @@ export class MainComponent {
     this.isLoading = true;
     this.backendService.readv4(data).subscribe(
       (result: any) => {
-        this.isLoading = false;
-
         const navbarFields = result.result.fields;
         const modalFields: any = {};
         const modalFieldData: any = [];
@@ -1079,7 +1108,7 @@ export class MainComponent {
             this.getFirstModel(this.navbarPolicy['body']);
             if (this.firstElement != null) {
               let urlView: string =
-                VIEW_URL_ENUM[this.firstElement.defaultView as number];
+                VIEW_URL_ENUM[(this.firstElement.defaultView as number) || 1];
               // if(lowestYChild.defaultView=="1"){
               //   urlView="list"
               // }
@@ -1119,7 +1148,7 @@ export class MainComponent {
               if (this.magicModeEnabled) {
                 queryParam = { ...queryParam, magic: true };
               }
-              if (urlView.includes('list')) {
+              if (urlView?.includes('list')) {
                 queryParam = {
                   ...queryParam,
                   tabId: this.firstElement._id,
@@ -1152,6 +1181,19 @@ export class MainComponent {
                 }
                 this.setBreadCrumb(this.firstElement, urlView, queryParam);
               }
+              console.log(
+                'queryParams firstElement ',
+                this.firstElement,
+                urlView,
+              );
+
+              if ((this.firstElement as any).expanded) {
+                this.isLoading = false;
+
+                return;
+              }
+              this.isLoading = false;
+
               this.router
                 .navigateByUrl('/loader', { skipLocationChange: true })
                 .then(() => {
@@ -1174,6 +1216,8 @@ export class MainComponent {
               this.logout();
             }
           } else {
+            this.isLoading = false;
+
             if (!this.magicModeEnabled) {
               this.selectModelAndSetBreadCrumb();
             }
@@ -1332,6 +1376,10 @@ export class MainComponent {
         navBarBody[nbody]['1240'].layout
       ) {
         let currentChild = structuredClone(navBarBody[nbody]['1240']);
+        currentChild = {
+          ...currentChild,
+          expanded: (navBarBody[nbody] as any)['expandInNav'],
+        };
         if (
           (this.firstElement === null &&
             currentChild.valRepresentation != 14) ||

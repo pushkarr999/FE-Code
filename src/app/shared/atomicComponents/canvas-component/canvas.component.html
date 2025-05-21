@@ -62,34 +62,47 @@
     <ng-container
       *ngFor="let item of getObjectValues(element.childs); let i = index"
     >
+      <!-- <div class="grid-stack-item widget " [ngClass]="{cropping:this.editMode}" [attr.gs-x]="item['1240'].layout.x"
+        [attr.gs-y]="item['1240'].layout.y" [attr.gs-w]="item['1240'].layout.cols"
+        [attr.gs-h]="item['1240'].layout.rows" [attr.gs-id]="item.fieldviews_id" [attr.gs-min-w]="
+          item['1240'].layout.minCols ||
+          DEFAULT_WIDGET_DIMENSIONS_RESTRICTIONS.minCols
+        " [attr.gs-min-h]="
+          item['1240'].layout.minRows ||
+          DEFAULT_WIDGET_DIMENSIONS_RESTRICTIONS.minRows
+        " [attr.gs-max-w]="
+          item['1240'].layout.maxCols ||
+          DEFAULT_WIDGET_DIMENSIONS_RESTRICTIONS.maxCols
+        " [attr.gs-max-h]="
+          item['1240'].layout.maxRows ||
+          DEFAULT_WIDGET_DIMENSIONS_RESTRICTIONS.maxRows
+        " [id]="item._id" *ngIf="item && item['1240']"> -->
       <div
         class="grid-stack-item widget"
+        [ngClass]="{ cropping: this.editMode }"
         [attr.gs-x]="item['1240'].layout.x"
         [attr.gs-y]="item['1240'].layout.y"
         [attr.gs-w]="item['1240'].layout.cols"
         [attr.gs-h]="item['1240'].layout.rows"
         [attr.gs-id]="item.fieldviews_id"
         [attr.gs-min-w]="
-          item['1240'].layout.minCols ||
-          DEFAULT_WIDGET_DIMENSIONS_RESTRICTIONS.minCols
+          calculateHeight(item._id, 'minCols') || item['1240'].layout.minCols
         "
         [attr.gs-min-h]="
-          item['1240'].layout.minRows ||
-          DEFAULT_WIDGET_DIMENSIONS_RESTRICTIONS.minRows
+          calculateHeight(item._id, 'minRows') || item['1240'].layout.minRows
         "
         [attr.gs-max-w]="
-          item['1240'].layout.maxCols ||
-          DEFAULT_WIDGET_DIMENSIONS_RESTRICTIONS.maxCols
+          calculateHeight(item._id, 'maxCols') || item['1240'].layout.maxCols
         "
         [attr.gs-max-h]="
-          item['1240'].layout.maxRows ||
-          DEFAULT_WIDGET_DIMENSIONS_RESTRICTIONS.maxRows
+          calculateHeight(item._id, 'maxRows') || item['1240'].layout.maxRows
         "
         [id]="item._id"
         *ngIf="item && item['1240']"
       >
+        <!-- [ngClass]="{cropping:this.editMode}" -->
         <div
-          class="grid-stack-content widgetBuilder border-radius-6px"
+          class="grid-stack-content widgetBuilder border-radius-6px borderbirder"
           *ngIf="
             item != undefined &&
             item['1240'] != undefined &&

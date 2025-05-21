@@ -45,14 +45,26 @@
   position: relative;
 
   ::ng-deep .grid-stack-item .ui-resizable-se {
-    display: none;
+    // display: none;
+
+    background-image: none;
   }
-  ::ng-deep .grid-stack-item:hover .ui-resizable-se {
-    display: block;
+  ::ng-deep .grid-stack-item .ui-resizable-sw {
+    background-image: none;
   }
-  ::ng-deep .grid-stack-placeholder > .placeholder-content {
-    background-color: #e7f5e9;
+  ::ng-deep .grid-stack-item .ui-resizable-ne {
+    background-image: none;
   }
+  ::ng-deep .grid-stack-item .ui-resizable-nw {
+    background-image: none;
+  }
+
+  // ::ng-deep .grid-stack-item:hover  {
+  //   display: none;
+  // }
+  // ::ng-deep .grid-stack-placeholder > .placeholder-content {
+  //   background-color: #e7f5e9;
+  // }
 }
 .overlayContainer {
   position: absolute;
@@ -95,4 +107,84 @@
 }
 ::ng-deep .grid-stack-placeholder > .placeholder-content {
   background-color: #e7f5e9;
+}
+.cropping:hover .borderbirder {
+  position: relative;
+  border: 2px solid rgba(0, 102, 255, 0.6);
+  box-shadow: 0 0 4px rgba(0, 102, 255, 0.4);
+  border-radius: 4px; /* Ensure it appears above other items */
+}
+.cropping:hover .borderbirder::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(#2962ff 0 0) top left,
+    linear-gradient(#2962ff 0 0) top center,
+    linear-gradient(#2962ff 0 0) top right,
+    linear-gradient(#2962ff 0 0) center left,
+    linear-gradient(#2962ff 0 0) center right,
+    linear-gradient(#2962ff 0 0) bottom left,
+    linear-gradient(#2962ff 0 0) bottom center,
+    linear-gradient(#2962ff 0 0) bottom right;
+  background-size: 8px 8px;
+  background-repeat: no-repeat;
+  background-position:
+    top left,
+    top center,
+    top right,
+    center left,
+    center right,
+    bottom left,
+    bottom center,
+    bottom right;
+  z-index: 1;
+}
+
+// .cropping:hover .borderbirder::before {
+//   content: '';
+//   position: absolute;
+//   top: 0; left: 0; right: 0; bottom: 0;
+//   pointer-events: none;
+//   z-index: 2;
+// }
+
+// /* Individual handles as pseudo-elements */
+// .cropping:hover .borderbirder::before {
+//   content: '';
+//   position: absolute;
+//   top: 0;
+//   left: 0;
+//   right: 0;
+//   bottom: 0;
+//   pointer-events: none;
+//   z-index: 2;
+//   background:
+//     linear-gradient(#2962FF, #2962FF) top left,
+//     linear-gradient(#2962FF, #2962FF) top center,
+//     linear-gradient(#2962FF, #2962FF) top right,
+//     linear-gradient(#2962FF, #2962FF) center left,
+//     linear-gradient(#2962FF, #2962FF) center right,
+//     linear-gradient(#2962FF, #2962FF) bottom left,
+//     linear-gradient(#2962FF, #2962FF) bottom center,
+//     linear-gradient(#2962FF, #2962FF) bottom right;
+//   background-size: 8px 8px;
+//   background-repeat: no-repeat;
+//   background-position:
+//     calc(0% - 4px) calc(0% - 4px),      /* top-left */
+//     50%          calc(0% - 4px),        /* top-center */
+//     calc(100% - 0px) calc(0% - 4px),    /* top-right */
+//     calc(0% - 4px) 50%,                 /* center-left */
+//     calc(100% - 0px) 50%,               /* center-right */
+//     calc(0% - 4px) calc(100% - 0px),    /* bottom-left */
+//     50%          calc(100% - 0px),      /* bottom-center */
+//     calc(100% - 0px) calc(100% - 0px);  /* bottom-right */
+// }
+/* Optional: Hide the default placeholder */
+.grid-stack-item.ui-draggable-dragging + .grid-stack-placeholder {
+  opacity: 0;
 }

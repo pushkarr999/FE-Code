@@ -361,7 +361,7 @@ export class NavBarModalComponent implements OnInit, AfterViewInit {
     this.filteredLabels[id]['dbConfig.primaryKey'] = this.selectedForeignKey;
     // this.keyField.fValue=this.labels[id].key;
     this.dataBaseField.fValue = this.selectedDatabase;
-    this.foreignKeyField.fValue = this.selectedForeignKey;
+    this.foreignKeyField.fValue = '_id';
     // this.labelField.fValue=this.labels[id].name
     this.collectionTypeField.fValue =
       // this.labels[id]['dbConfig.collectionType'] == false ? 'no' : 'yes';
@@ -469,6 +469,7 @@ export class NavBarModalComponent implements OnInit, AfterViewInit {
             key: this.transformedKey,
             isExisting: true,
             // source: this.labels[this.currentSelected].key,
+            primaryKey: this.foreignKeyField.fValue,
             source: this.filteredLabels[this.currentSelected].key,
           };
           this.dialogRef.close(newerData);

@@ -61,7 +61,9 @@ export class PreviewWindowComponent {
             0,
             this.commonService,
           );
-          if (this.widgetInfo.builderType === 2 && key == 'cardIconV2') {
+          if (key == 'cardIconV2') {
+            this.widgetInfo = this.commonService.getWidgetInformation();
+            this.widgetInfo = { ...this.widgetInfo, ...value };
             this.isLoading = true;
 
             makeGridsterPolicy(
@@ -136,7 +138,7 @@ export class PreviewWindowComponent {
     tabKeys?: any,
   ) {
     console.log('projection ', projection);
-    projection = { ...projection, builderType: 1, key: 1 };
+    projection = { ...projection, key: 1 };
     let newFieldFormat = newGETFormat(projection, '', [], query, '', '', '');
     const userCredentials = this.commonService.getUserCredentials();
     const readSource = isNotPresent(element?.readSource)

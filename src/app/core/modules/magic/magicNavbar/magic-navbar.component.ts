@@ -497,6 +497,13 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
       ],
       edit: { isEditable: true },
     },
+    {
+      name: 'Show Expanded in Navbar',
+      key: 'expandInNav',
+      valRepresentation: 6,
+      visibleType: [12],
+      fValue: false,
+    },
   ];
   headerContentsValueOptions: any = [
     { key: 0, label: 'Name', visibleTypes: [] },
@@ -2349,6 +2356,10 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
     ) {
       delete fieldviews['headerContents'];
     }
+    if (this.selectedElement.fType != 12 && fieldviews['expandInNav']) {
+      delete fieldviews['expandInNav'];
+    }
+    console.log('fieldviewssa', fieldviews, this.selectedElement);
     const userCredentials = this.commonService.getUserCredentials();
     let data = {
       _id: this.selectedElement.fieldviews_id,
@@ -2390,6 +2401,16 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
           break;
       }
     }
+
+    //to set valrep to navlist button if expand in nav is true
+    if (fieldviews && fieldviews['expandInNav'] != null) {
+      if (fieldviews['expandInNav'] == true) {
+        fieldviews['1240'].valRepresentation = 67;
+      } else {
+        fieldviews['1240'].valRepresentation = 3;
+      }
+    }
+
     this.commonService.setMagicModeLoaderListener(true);
 
     this.backendService.updateAPI(fieldViewData).subscribe(
@@ -3026,6 +3047,13 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
         field.hidden = true;
       } else {
         field.hidden = false;
+      }
+
+      if (
+        field.key == 'expandInNav' &&
+        !selectedKeys.includes(field.key as string)
+      ) {
+        field.fValue = false;
       }
     });
 

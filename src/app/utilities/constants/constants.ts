@@ -118,7 +118,10 @@ export const VAL_REPRESENTATION: EnumInterface = {
   63: 'PREVIEW_WINDOW',
   64: 'THRESHOLD_COLORPICKER',
   65: 'LIST_COLORPICKER',
+  66: 'HEADING',
+  67: 'NAV_LIST_BUTTON',
 };
+
 export const VALREP_FOR_TYPE: any = {
   0: 19,
   1: 11,
@@ -257,6 +260,8 @@ export const REV_VAL_REPRESENTATION = {
   READABLE_DATE_TIME: 58,
   THRESHOLD_COLORPICKER: 64,
   LIST_COLORPICKER: 65,
+  HEADING: 66,
+  NAV_LIST_BUTTON: 67,
 };
 
 export const VALUE_TYPE_ENUM: EnumInterface = {
@@ -375,6 +380,7 @@ export const TYPE_ENUM_ICON: EnumInterface = {
   108: 'CANVAS COMPONENT ',
   109: 'WIDGET ',
   110: 'TABLE_CARD ',
+  111: 'HEADER',
 };
 
 // 0 - boolean
@@ -537,12 +543,26 @@ export const PREVIEW_FIELDS: {
     'cardIcon',
     'cardIconV2',
     'showLabel',
+    'showLabel1',
     'showIcon',
+    'labelName1',
+    'labelName2',
+    'labelName3',
+    'labelName4',
+    'labelName5',
+    'labelName6',
     'cardLayout',
+    'colorThemeForGraph',
     'cardiconsize',
     'fontSize',
     'timeFontSize',
     'cardcoloricon',
+    'colorThemeCard',
+    'colorThemeGauge',
+    'colorForPie',
+    'graphpietype',
+    'maximum1',
+    'minimum1',
     'graphType1',
     'graphType2',
     'graphType3',
@@ -573,26 +593,45 @@ export const PREVIEW_FIELDS: {
     'timeRange',
     'flds1',
     'resId1',
+    'srcTyp1',
+    'isExpr1',
+    'resExpr1',
+    'params1',
     'src1',
     'mOp1',
     'flds2',
     'resId2',
+    'srcTyp2',
+    'isExpr2',
+    'resExpr2',
     'src2',
     'mOp2',
     'flds3',
     'resId3',
+    'srcTyp3',
+    'isExpr3',
+    'resExpr3',
     'src3',
     'mOp3',
     'flds4',
     'resId4',
+    'srcTyp4',
+    'isExpr4',
+    'resExpr4',
     'src4',
     'mOp4',
     'flds5',
     'resId5',
+    'srcTyp5',
+    'isExpr5',
+    'resExpr5',
     'src5',
     'mOp5',
     'flds6',
     'resId6',
+    'srcTyp6',
+    'isExpr6',
+    'resExpr6',
     'src6',
     'mOp6',
     'interval1',
@@ -605,31 +644,79 @@ export const PREVIEW_FIELDS: {
   BE_DEPENDENT: {
     flds1: [['src1', 'mOp1']],
     resId1: [['src1', 'flds1', 'mOp1']],
+    srcTyp1: [
+      ['params1', 'mOp1', 'src1'],
+      ['flds1', 'mOp1', 'src1'],
+    ],
+    isExpr1: [['src1', 'mOp1', 'resExpr1']],
+    resExpr1: [['src1', 'mOp1', 'isExpr1']],
+    params1: [['src1', 'mOp1']],
     src1: [['flds1', 'mOp1']],
     flds2: [['src2', 'mOp2']],
     resId2: [['src2', 'flds2', 'mOp2']],
+    srcTyp2: [
+      ['params2', 'mOp2', 'src2'],
+      ['flds2', 'mOp2', 'src2'],
+    ],
+    isExpr2: [['src2', 'mOp2', 'resExpr2']],
+    resExpr2: [['src2', 'mOp2', 'isExpr2']],
+    params2: [['src2', 'mOp2']],
     src2: [['flds2', 'mOp2']],
     flds3: [['src3', 'mOp3']],
     resId3: [['src3', 'flds3', 'mOp3']],
+    srcTyp3: [
+      ['params3', 'mOp3', 'src3'],
+      ['flds3', 'mOp3', 'src3'],
+    ],
+    isExpr3: [['src3', 'mOp3', 'resExpr3']],
+    resExpr3: [['src3', 'mOp3', 'isExpr3']],
+    params3: [['src3', 'mOp3']],
     src3: [['flds3', 'mOp3']],
     flds4: [['src4', 'mOp4']],
     resId4: [['src4', 'flds4', 'mOp4']],
+    srcTyp4: [
+      ['params4', 'mOp4', 'src4'],
+      ['flds4', 'mOp4', 'src4'],
+    ],
+    isExpr4: [['src4', 'mOp4', 'resExpr4']],
+    resExpr4: [['src4', 'mOp4', 'isExpr4']],
+    params4: [['src4', 'mOp4']],
     src4: [['flds4', 'mOp4']],
     flds5: [['src5', 'mOp5']],
     resId5: [['src5', 'flds5', 'mOp5']],
+    srcTyp5: [
+      ['params5', 'mOp5', 'src5'],
+      ['flds5', 'mOp5', 'src5'],
+    ],
+    isExpr5: [['src5', 'mOp5', 'resExpr5']],
+    resExpr5: [['src5', 'mOp5', 'isExpr5']],
+    params5: [['src5', 'mOp5']],
     src5: [['flds5', 'mOp5']],
     flds6: [['src6', 'mOp6']],
     resId6: [['src6', 'flds6', 'mOp6']],
+    srcTyp6: [
+      ['params6', 'mOp6', 'src6'],
+      ['flds6', 'mOp6', 'src6'],
+    ],
+    isExpr6: [['src6', 'mOp6', 'resExpr6']],
+    resExpr6: [['src6', 'mOp6', 'isExpr6']],
+    params6: [['src6', 'mOp6']],
     src6: [['flds6', 'mOp6']],
     mOp1: [['flds1', 'src1']],
     mOp2: [['flds2', 'src2']],
-    mOp3: [['flds3', 'src3']],
+    mOp3: [
+      ['flds3', 'src3'],
+      ['params3', 'src3'],
+    ],
     mOp4: [['flds4', 'src4']],
     mOp5: [['flds5', 'src5']],
     mOp6: [['flds6', 'src6']],
     interval1: [['mOp1', 'flds1', 'src1']],
     interval2: [['mOp2', 'flds2', 'src2']],
-    interval3: [['mOp3', 'flds3', 'src3']],
+    interval3: [
+      ['mOp3', 'flds3', 'src3'],
+      ['mOp3', 'params3', 'src3'],
+    ],
     interval4: [['mOp4', 'flds4', 'src4']],
     interval5: [['mOp5', 'flds5', 'src5']],
     interval6: [['mOp6', 'flds6', 'src6']],
@@ -764,6 +851,7 @@ export const FIELDVIEW_PROPERTIES = [
   'partialEdit',
   'fIcon',
   'headerContents',
+  'expandInNav',
 ];
 export const ELEMENT_TYPES: EnumInterface = {
   0: 'TABLE',
@@ -1415,11 +1503,39 @@ export const NEW_COMPONENT_DATA: DataInterface = {
       },
     },
   ],
+  6: [
+    {
+      fType: 111,
+      // key: 'FORM1' + Math.random() * 10000000,
+      create: {
+        canStore: false,
+      },
+      edit: {
+        isEditable: false,
+      },
+      dbConfig: {
+        source: 'navbars',
+        idex: false,
+        primaryKey: '_id',
+        dbType: 0,
+      },
+    },
+    {
+      '1240': {
+        valRepresentation: 66,
+        fIcon: 'devices',
+        layout: {
+          rows: 5,
+          cols: 1,
+        },
+      },
+    },
+  ],
 };
 
 export const NAVBAR_FIELDS: DataInterface = {
   newFields: ['0', '12', '15', '21'],
-  components: ['3'],
+  components: ['3', '6'],
   existingField: true,
 };
 
@@ -1430,7 +1546,7 @@ export const UI_BUILDER_FIELDS: DataInterface = {
 };
 
 export const ACCORDION_FIELDS: DataInterface = {
-  newFields: ['0', '12'],
+  newFields: ['0', '12', '15'],
   components: [],
   existingField: true,
 };
@@ -1488,8 +1604,13 @@ export const ADD_SIDEBAR_PER_VIEW: DataInterface = {
     [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 16, 17, 18],
   ],
   // '14', '15'
+  //[[index of component from COMPONENT_LIST],[index of field from NEW_FIELD_LIST],[fType for exisiting field query]]
   search: [[], ['17', '18'], [0, 7, 4]],
-  navbar: [[], ['15', '18'], [12, 21]], //add 3 for accordion
+  navbar: [
+    ['4', '6'],
+    ['15', '18'],
+    [12, 21],
+  ], //add 3 for accordion
   flow: [[], []],
 };
 
@@ -1556,6 +1677,12 @@ export const COMPONENT_LIST: any = [
     help: 'Canvas',
     defaultDisabled: true,
   },
+  {
+    icon: 'heading',
+    id: 6,
+    help: 'Heading',
+    defaultDisabled: true,
+  },
 ];
 
 //!THIS SHOULD COME FROM WIDGET DATA
@@ -1581,8 +1708,8 @@ export const DEFAULT_WIDGET_DIMENSIONS: any = {
     maxRows: 12,
   },
   default: {
-    rows: 5,
-    cols: 5,
+    rows: 4,
+    cols: 4,
     minCols: 4,
     maxCols: 12,
     minRows: 4,
@@ -1856,8 +1983,51 @@ export const DEFAULT_WIDGET_DIMENSIONS_RESTRICTIONS: widgetLayout = {
   maxRows: 12,
   x: 0,
   y: 0,
-  cols: 2,
+  cols: 4,
   rows: 4,
+};
+
+export const DEFAULT_WIDGET_DIMENSIONS_PER_WIDGETTYPE: any = {
+  pieChartV2: {
+    minCols: 4,
+    maxCols: 12,
+    minRows: 6,
+    maxRows: 12,
+    x: 0,
+    y: 0,
+    cols: 4,
+    rows: 6,
+  },
+  lineChartV2: {
+    minCols: 6,
+    maxCols: 12,
+    minRows: 4,
+    maxRows: 12,
+    x: 0,
+    y: 0,
+    cols: 6,
+    rows: 4,
+  },
+  cardChartV2: {
+    minCols: 2,
+    maxCols: 5,
+    minRows: 2,
+    maxRows: 4,
+    x: 0,
+    y: 0,
+    cols: 2,
+    rows: 4,
+  },
+  GuageChartV2: {
+    minCols: 4,
+    maxCols: 12,
+    minRows: 5,
+    maxRows: 12,
+    x: 0,
+    y: 0,
+    cols: 4,
+    rows: 5,
+  },
 };
 
 export const KEYS_WITH_BINDING_ON_KEY = {
@@ -1911,6 +2081,7 @@ export const REV_TYPE_ENUM = {
   ACCORDION: 105,
   FILE: 25,
   MULTIPLE_FILE: 26,
+  HEADING: 111,
 };
 
 export const REV_VALUETYPE_ENUM = {
@@ -1989,6 +2160,7 @@ export const rowsBasedOnValRepresentation: any = {
   60: { useValOptions: false, rows: 1 },
   61: { useValOptions: false, rows: 5 },
   63: { useValOptions: false, rows: 5 },
+  67: { useValOptions: false, rows: 1 },
 };
 
 export const FAILURE = -1;
@@ -2398,7 +2570,7 @@ export const ALL_VALREPS_FOR_MAGIC_ACCORDION: any[] = [
     canEdit: true,
     visibleTypes: [12],
     visibleFTypesPerParentGrids: {
-      12: { visibleParentGrids: [0] },
+      12: { visibleParentGrids: [0, 7] },
     },
   },
 ];
@@ -2475,6 +2647,7 @@ export const HARDCODE_AFFECTED: any = {
       'datatype',
       'rowValues',
       'columnValues',
+      'operation',
     ],
   },
   dtType: {
@@ -2496,5 +2669,20 @@ export const HARDCODE_AFFECTED: any = {
   },
   timeRange: {
     change: ['interval1'],
+  },
+};
+
+export const GETPARAMS_API: any = {
+  fieldVal: {
+    key: 'fieldVal',
+    'dbConfig.source': 'reports',
+    projection: 1,
+    fDbType: 1,
+  },
+  paramVal: {
+    key: 'paramVal',
+    'dbConfig.source': 'reports',
+    projection: 0,
+    fDbType: 0,
   },
 };

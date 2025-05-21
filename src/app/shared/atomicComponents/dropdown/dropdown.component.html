@@ -2,7 +2,7 @@
 <div
   class="dropdownContainer"
   [customStyle]="element"
-  *ngIf="!isIcon && element['1240'].isVisible"
+  *ngIf="(!isIcon && element['1240'].isVisible) || magicModeEnabled"
 >
   <div
     class="labelAndIcon"

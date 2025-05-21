@@ -4,7 +4,8 @@
   }
 }
 .isMagic {
-  border: 1px solid var(--Colors-Components-component-disabled, #dee2e6) !important;
+  // border: 1px solid var(--Colors-Components-component-disabled, #dee2e6) !important;
+  border: 1px solid var(--body-light) !important;
 }
 spacer {
   margin-bottom: 1rem;
@@ -24,13 +25,13 @@ spacer {
 }
 
 .mat-expansion-panel-header.mat-expanded {
-  background: #e9ecef !important;
+  // background: #e9ecef !important;
 }
 
 .mat-expansion-panel:not([class*="mat-elevation-z"]) {
   box-shadow: none;
   border: none;
-  border-radius: 0;
+  border-radius: 4px;
 }
 
 .expansionHeader {
@@ -38,7 +39,7 @@ spacer {
   padding: 0;
   padding-right: 1rem;
   padding-left: 0.75rem;
-  margin-bottom: 8px;
+  // margin-bottom: 8px;
 }
 
 .panelTitle {
@@ -47,12 +48,13 @@ spacer {
   line-height: var(--accordion-header-line-height);
   font-weight: var(--accordion-header-font-weight);
   color: inherit;
+  margin: 0 4px;
   // margin-left: 0.25rem !important;
 }
 
 .openIcon {
   position: absolute;
-  right: 1rem;
+  right: 9px;
 }
 
 .expanded {
@@ -88,7 +90,7 @@ spacer {
 }
 
 .iconRegular {
-  stroke: var(--body-regular);
+  stroke: var(--modal-body);
   color: var(--accordion-font-header-color);
 }
 
@@ -110,6 +112,7 @@ spacer {
   align-items: center;
   flex-wrap: wrap;
   margin-inline: 1rem;
+  margin-top: 8px;
 }
 
 .no-child-height {
@@ -118,16 +121,21 @@ spacer {
 
 .accordion {
   display: block;
-  margin-left: 1.75rem;
+  // margin-left: 1.75rem;
   background-color: var(--white-color) !important;
 }
 
 .emptyState {
   position: relative;
-  padding-top: 0.5rem;
-  padding-left: 1rem;
+  // padding-top: 0.5rem;
+  // padding-left: 1rem;
   // top: 150%;
-  font-size: 12px;
+  height: 44px;
+  // margin-top: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 10px;
   font-weight: 400;
   line-height: 130%;
   color: #adb5bd;

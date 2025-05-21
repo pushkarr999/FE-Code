@@ -11,7 +11,7 @@
 <div
   class="dateContainer"
   [customStyle]="element"
-  *ngIf="element['1240']?.isVisible"
+  *ngIf="element['1240']?.isVisible || magicModeEnabled"
 >
   <!-- [ngStyle]="{ color: expression ? 'var(--magic-toolbar-title-color)' : '' }" -->
   <div

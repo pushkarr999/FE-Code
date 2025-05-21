@@ -237,7 +237,7 @@ export class DetailViewComponent implements OnInit, OnDestroy {
     this.socketService.sendMessage(
       this.resourceId,
       this.resourceId,
-      this.socketConnected
+      this.socketConnected,
     );
   }
   ngOnInit(): void {
@@ -263,7 +263,7 @@ export class DetailViewComponent implements OnInit, OnDestroy {
     this.pageListener = this.commonService
       .getPageListener()
       .pipe(
-        filter((element: any) => element == 0 || typeof element == 'object') // Filter only if detail page change is called
+        filter((element: any) => element == 0 || typeof element == 'object'), // Filter only if detail page change is called
       )
       .subscribe((data) => {
         //re-render condition
@@ -323,7 +323,7 @@ export class DetailViewComponent implements OnInit, OnDestroy {
       .pipe(
         filter((element: string) => {
           return element != undefined && element.includes('container');
-        })
+        }),
       )
       .subscribe((element: string) => {
         if (element == 'containerInit') {
@@ -340,13 +340,13 @@ export class DetailViewComponent implements OnInit, OnDestroy {
             console.log('Stop the loader now', this.timeOutId);
             if (this.collectionType == true) {
               let genericGrids = Object.keys(
-                this.entireCommonViewMap?.view?.body
+                this.entireCommonViewMap?.view?.body,
               ).length;
 
               let typeSpecificGrids = 0;
               if (this.entireTypeViewMap) {
                 typeSpecificGrids = Object.keys(
-                  this.entireTypeViewMap?.view?.body
+                  this.entireTypeViewMap?.view?.body,
                 ).length;
               }
               if (
@@ -400,32 +400,32 @@ export class DetailViewComponent implements OnInit, OnDestroy {
           if (element.changed == 'reprtResSrc' && element.type == 'meterlog') {
             //THIS IS FOR FIELDDTYPE
             let fieldDType = findObjectByKey(
-              this.gridsterPolicy['body'],
-              'dtType'
+              this.genericGridsterPolicy['body'],
+              'dtType',
             );
 
             //THIS IS FOR FILTERS
             let fieldFilters = findObjectByKey(
               this.gridsterPolicy['body'],
-              'filters'
+              'filters',
             );
 
             //THIS IS FOR PARAMS
             let fieldParams = findObjectByKey(
               this.gridsterPolicy['body'],
-              'paramVal'
+              'paramVal',
             );
 
             //THIS IS FOR FIELDS
             let fieldFields = findObjectByKey(
               this.gridsterPolicy['body'],
-              'fieldVal'
+              'fieldVal',
             );
 
             //THIS IS FOR DATATYPE
             let fieldDataType = findObjectByKey(
               this.gridsterPolicy['body'],
-              'datatype'
+              'datatype',
             );
 
             //do this if it is onchange
@@ -468,14 +468,24 @@ export class DetailViewComponent implements OnInit, OnDestroy {
 
               let getNewFormValue =
                 this.commonService.getGlobalFormValue().newValue[
-                  'reportfilters23'
+                  'commonfilters'
                 ] || {};
               getNewFormValue['dtType'] = [];
+              this.commonService.setGlobalFormNewValue(
+                'commonfilters',
+                getNewFormValue,
+              );
+
+              getNewFormValue =
+                this.commonService.getGlobalFormValue().newValue[
+                  'reportfilters23'
+                ] || {};
               getNewFormValue['filters'] = '';
               this.commonService.setGlobalFormNewValue(
                 'reportfilters23',
-                getNewFormValue
+                getNewFormValue,
               );
+
               getNewFormValue =
                 this.commonService.getGlobalFormValue().newValue['column'] ||
                 {};
@@ -483,7 +493,7 @@ export class DetailViewComponent implements OnInit, OnDestroy {
               getNewFormValue['fieldVal'] = [];
               this.commonService.setGlobalFormNewValue(
                 'column',
-                getNewFormValue
+                getNewFormValue,
               );
             }
 
@@ -501,23 +511,25 @@ export class DetailViewComponent implements OnInit, OnDestroy {
               if (matchingType12) {
                 console.log(
                   '$HARDCODE AFFECTED matching type12',
-                  matchingType12
+                  matchingType12,
                 );
 
                 //---------------get dtType
-                let dtTypeValue = ['00000000'];
+                let dtTypeValue = [];
                 let formValue = this.commonService.getGlobalFormValue();
-                let newFormValue = formValue['newValue'].reportfilters23.dtType;
-                let oldFormValue = formValue['oldValue'].reportfilters23.dtType;
+                let newFormValue = formValue['newValue'].commonfilters.dtType;
+                let oldFormValue = formValue['oldValue'].commonfilters.dtType;
 
                 if (newFormValue) {
                   dtTypeValue = newFormValue;
-                  dtTypeValue.push('00000000');
+                  if (dtTypeValue.length > 0) dtTypeValue.push('00000000');
                 } else if (oldFormValue) {
-                  dtTypeValue = ['00000000'];
+                  if (oldFormValue.length > 0) dtTypeValue = ['00000000'];
                   for (let val of oldFormValue) {
                     if (val['_id']) {
                       dtTypeValue.push(val['_id']);
+                    } else if (typeof val != 'object') {
+                      dtTypeValue.push(val);
                     }
                   }
                 }
@@ -536,25 +548,35 @@ export class DetailViewComponent implements OnInit, OnDestroy {
                     dbConfigTypeArray.push(dType + '_pd');
                   }
 
-                  fieldFilters.relation.expr = `typeId in [${dtTypeValue.map(
-                    (item: any) => {
-                      return `'${item?._id || item?.key || item}'`;
-                    }
-                  )}] and dbConfig.source in [${dbConfigTypeArray
-                    .filter((item: any) => item !== '')
-                    .map(
-                      (item: any) => `'${item}'`
-                    )}] and key nin ['check','name','_id']`;
+                  if (dtTypeValue.length > 0) {
+                    fieldFilters.relation.expr = `typeId in [${dtTypeValue.map(
+                      (item: any) => {
+                        return `'${item?._id || item?.key || item}'`;
+                      },
+                    )}] and dbConfig.source in [${dbConfigTypeArray
+                      .filter((item: any) => item !== '')
+                      .map(
+                        (item: any) => `'${item}'`,
+                      )}] and key nin ['check','name','_id']`;
 
-                  //for fields
-                  fieldFields.relation.expr = `typeId in [${dtTypeValue.map(
-                    (item: any) => {
-                      return `'${item?._id || item?.key || item}'`;
-                    }
-                  )}] and dbConfig.source eq '${
-                    matchingType12.key
-                  }' and key nin ['id','time'] and dbConfig.dbType eq 1`;
+                    //for fields
+                    fieldFields.relation.expr = `typeId in [${dtTypeValue.map(
+                      (item: any) => {
+                        return `'${item?._id || item?.key || item}'`;
+                      },
+                    )}] and dbConfig.source eq '${
+                      matchingType12.key
+                    }' and key nin ['id','time'] and dbConfig.dbType eq 1`;
+                  } else {
+                    fieldFilters.relation.expr = `dbConfig.source in [${dbConfigTypeArray
+                      .filter((item: any) => item !== '')
+                      .map(
+                        (item: any) => `'${item}'`,
+                      )}] and key nin ['check','name','_id']`;
 
+                    //for fields
+                    fieldFields.relation.expr = `dbConfig.source eq '${matchingType12.key}' and key nin ['id','time'] and dbConfig.dbType eq 1`;
+                  }
                   console.log('$HARDCODE FIELDS FOUND MATCHING TYPE');
                 } else {
                   if (
@@ -564,11 +586,11 @@ export class DetailViewComponent implements OnInit, OnDestroy {
                     let matchingRelationSource = this.commonService
                       .getNavbarFieldsData()
                       .find(
-                        (obj) => obj['key'] == matchingType12?.relation?.source
+                        (obj) => obj['key'] == matchingType12?.relation?.source,
                       );
                     console.log(
                       '$HARDCODE FIELDS FOUND MATCHING TYPE',
-                      matchingRelationSource
+                      matchingRelationSource,
                     );
                     if (
                       matchingRelationSource &&
@@ -584,33 +606,46 @@ export class DetailViewComponent implements OnInit, OnDestroy {
                       for (let dType of dtTypeValue) {
                         dbConfigTypeArray.push(dType + '_pd');
                       }
-                      //for filters
-                      fieldFilters.relation.expr = `typeId in [${dtTypeValue.map(
-                        (item: any) => {
-                          return `'${item?._id || item?.key || item}'`;
-                        }
-                      )}] and dbConfig.source in [${dbConfigTypeArray
-                        .filter((item: any) => item !== '')
-                        .map(
-                          (item: any) => `'${item}'`
-                        )}] and key nin ['check','name','_id']`;
 
-                      //for fields
-                      fieldFields.relation.expr = `typeId in [${dtTypeValue.map(
-                        (item: any) => {
-                          return `'${item?._id || item?.key || item}'`;
-                        }
-                      )}] and dbConfig.source eq '${
-                        matchingType12.key
-                      }' and key nin ['id','time'] and dbConfig.dbType eq 1`;
+                      if (dtTypeValue.length > 0) {
+                        //for filters
+                        fieldFilters.relation.expr = `typeId in [${dtTypeValue.map(
+                          (item: any) => {
+                            return `'${item?._id || item?.key || item}'`;
+                          },
+                        )}] and dbConfig.source in [${dbConfigTypeArray
+                          .filter((item: any) => item !== '')
+                          .map(
+                            (item: any) => `'${item}'`,
+                          )}] and key nin ['check','name','_id']`;
+
+                        //for fields
+                        fieldFields.relation.expr = `typeId in [${dtTypeValue.map(
+                          (item: any) => {
+                            return `'${item?._id || item?.key || item}'`;
+                          },
+                        )}] and dbConfig.source eq '${
+                          matchingType12.key
+                        }' and key nin ['id','time'] and dbConfig.dbType eq 1`;
+                      } else {
+                        //for filters
+                        fieldFilters.relation.expr = `dbConfig.source in [${dbConfigTypeArray
+                          .filter((item: any) => item !== '')
+                          .map(
+                            (item: any) => `'${item}'`,
+                          )}] and key nin ['check','name','_id']`;
+
+                        //for fields
+                        fieldFields.relation.expr = `dbConfig.source eq '${matchingType12.key}' and key nin ['id','time'] and dbConfig.dbType eq 1`;
+                      }
                     } else {
                       fieldDType.edit.isEditable = false;
                       fieldDType.relation.source = 'fields';
 
                       //for filters
-                      fieldFilters.relation.expr = `typeId in ['00000000'] and dbConfig.source eq '${matchingType12.key}' and key nin ['check','name','_id']`;
+                      fieldFilters.relation.expr = `dbConfig.source eq '${matchingType12.key}' and key nin ['check','name','_id']`;
 
-                      fieldFields.relation.expr = `typeId in ['00000000'] and dbConfig.source eq '${matchingType12.key}' and key nin ['id','time'] and dbConfig.dbType eq 1`;
+                      fieldFields.relation.expr = `dbConfig.source eq '${matchingType12.key}' and key nin ['id','time'] and dbConfig.dbType eq 1`;
                     }
                   } else {
                     fieldDType.edit.isEditable = false;
@@ -618,7 +653,7 @@ export class DetailViewComponent implements OnInit, OnDestroy {
                     fieldDType.relation.source = 'fields';
 
                     //for filters
-                    fieldFilters.relation.expr = `typeId in ['00000000'] and dbConfig.source eq '${matchingType12.key}' and key nin ['check','name','_id']`;
+                    fieldFilters.relation.expr = `dbConfig.source eq '${matchingType12.key}' and key nin ['check','name','_id']`;
                   }
                 }
 
@@ -645,13 +680,13 @@ export class DetailViewComponent implements OnInit, OnDestroy {
             //THIS IS FOR FILTERS
             let fieldFilters = findObjectByKey(
               this.gridsterPolicy['body'],
-              'filters'
+              'filters',
             );
 
             //THIS IS FOR FIELDS
             let fieldFields = findObjectByKey(
               this.gridsterPolicy['body'],
-              'fieldVal'
+              'fieldVal',
             );
 
             //do this if it is onchange
@@ -681,25 +716,23 @@ export class DetailViewComponent implements OnInit, OnDestroy {
               getNewFormValue['filters'] = '';
               this.commonService.setGlobalFormNewValue(
                 'reportfilters23',
-                getNewFormValue
+                getNewFormValue,
               );
               getNewFormValue =
                 this.commonService.getGlobalFormValue().newValue['column'] ||
                 {};
-              getNewFormValue['fieldVal'] = '';
+              getNewFormValue['fieldVal'] = [];
               this.commonService.setGlobalFormNewValue(
                 'column',
-                getNewFormValue
+                getNewFormValue,
               );
             }
             //---------------get reprtResSrc
             let reprtResSrc: any = '';
             let matchingId = '';
             let formValue = this.commonService.getGlobalFormValue();
-            let newFormValue =
-              formValue['newValue'].reportfilters23.reprtResSrc;
-            let oldFormValue =
-              formValue['oldValue'].reportfilters23.reprtResSrc;
+            let newFormValue = formValue['newValue'].commonfilters.reprtResSrc;
+            let oldFormValue = formValue['oldValue'].commonfilters.reprtResSrc;
             if (newFormValue) {
               matchingId = newFormValue;
             } else {
@@ -717,69 +750,92 @@ export class DetailViewComponent implements OnInit, OnDestroy {
 
             if (element.value && Array.isArray(element.value)) {
               let typeId = structuredClone(element.value);
-              typeId.push('00000000');
+              if (typeId.length > 0) typeId.push('00000000');
 
               let dbConfigTypeArray = [reprtResSrc];
-              for (let dType of typeId) {
-                dbConfigTypeArray.push(dType + '_pd');
+
+              if (reprtResSrc == 'devices')
+                for (let dType of typeId) {
+                  if (typeof dType == 'object') {
+                    dbConfigTypeArray.push(dType['_id'] + '_pd');
+                  } else {
+                    dbConfigTypeArray.push(dType + '_pd');
+                  }
+                }
+
+              if (typeId.length > 0) {
+                fieldFilters.relation.expr = `typeId in [${typeId.map(
+                  (item: any) => {
+                    return `'${item?._id || item?.key || item}'`;
+                  },
+                )}] and dbConfig.source in [${dbConfigTypeArray
+                  .filter((item: any) => item !== '')
+                  .map(
+                    (item: any) => `'${item}'`,
+                  )}] and key nin ['check','name','_id']`;
+
+                fieldFields.relation.expr = `typeId in [${typeId.map(
+                  (item: any) => {
+                    return `'${item?._id || item?.key || item}'`;
+                  },
+                )}] and dbConfig.source eq '${reprtResSrc}' and key nin ['time','id'] and dbConfig.dbType eq 1`;
+              } else {
+                fieldFilters.relation.expr = `dbConfig.source in [${dbConfigTypeArray
+                  .filter((item: any) => item !== '')
+                  .map(
+                    (item: any) => `'${item}'`,
+                  )}] and key nin ['check','name','_id']`;
+
+                fieldFields.relation.expr = `dbConfig.source eq '${reprtResSrc}' and key nin ['time','id'] and dbConfig.dbType eq 1`;
               }
-              fieldFilters.relation.expr = `typeId in [${typeId.map(
-                (item: any) => {
-                  return `'${item?._id || item?.key || item}'`;
-                }
-              )}] and dbConfig.source in [${dbConfigTypeArray
-                .filter((item: any) => item !== '')
-                .map(
-                  (item: any) => `'${item}'`
-                )}] and key nin ['check','name','_id']`;
-
-              fieldFields.relation.expr = `typeId in [${typeId.map(
-                (item: any) => {
-                  return `'${item?._id || item?.key || item}'`;
-                }
-              )}] and dbConfig.source eq '${reprtResSrc}' and key nin ['time','id'] and dbConfig.dbType eq 1`;
             } else {
-              fieldFilters.relation.expr = `typeId in ['00000000'] and dbConfig.source eq '${reprtResSrc}' and key nin ['check','name','_id']`;
+              fieldFilters.relation.expr = `dbConfig.source eq '${reprtResSrc}' and key nin ['check','name','_id']`;
 
-              fieldFields.relation.expr = `typeId in ['00000000'] and dbConfig.source eq '${reprtResSrc}' and key nin ['time','id'] and dbConfig.dbType eq 1`;
+              fieldFields.relation.expr = `dbConfig.source eq '${reprtResSrc}' and key nin ['time','id'] and dbConfig.dbType eq 1`;
             }
           }
 
           if (element.changed == 'reprtResSrc' && element.type == 'matrix') {
             //THIS IS FOR FIELDDTYPE
             let fieldDType = findObjectByKey(
-              this.gridsterPolicy['body'],
-              'dtType'
+              this.genericGridsterPolicy['body'],
+              'dtType',
             );
 
             //THIS IS FOR FILTERS
             let fieldFilters = findObjectByKey(
               this.gridsterPolicy['body'],
-              'filters'
+              'filters',
             );
 
             //THIS IS FOR PARAMS
             let fieldParams = findObjectByKey(
               this.gridsterPolicy['body'],
-              'paramVal'
+              'paramVal',
             );
 
             //THIS IS FOR FIELDS
             let fieldFields = findObjectByKey(
               this.gridsterPolicy['body'],
-              'fieldVal'
+              'fieldVal',
             );
 
             //THIS IS FOR ROWVALUES
             let fieldRowValues = findObjectByKey(
               this.gridsterPolicy['body'],
-              'rowValues'
+              'rowValues',
             );
 
             //THIS IS FOR COLUMNVALUES
             let fieldColumnValues = findObjectByKey(
               this.gridsterPolicy['body'],
-              'columnValues'
+              'columnValues',
+            );
+
+            //THIS IS FOR COLUMNVALUES
+            let fieldOperation = findObjectByKey(
+              this.gridsterPolicy['body'],
+              'operation',
             );
 
             //do this if it is onchange
@@ -801,6 +857,15 @@ export class DetailViewComponent implements OnInit, OnDestroy {
                 key: 'filters',
               });
               this.data['filters'] = '';
+
+              fieldOperation['1240'].fValue = '';
+              fieldOperation.fValue = '';
+              this.commonService.setHardCodeAffected({
+                type: 'valuechange',
+                value: '',
+                key: 'operation',
+              });
+              this.data['operation'] = '';
 
               fieldParams['1240'].fValue = [];
               fieldParams.fValue = [];
@@ -841,21 +906,23 @@ export class DetailViewComponent implements OnInit, OnDestroy {
               //this is for resetting form values
               let getNewFormValue =
                 this.commonService.getGlobalFormValue().newValue[
-                  'reportfilters123'
+                  'commonfilters'
                 ] || {};
               getNewFormValue['dtType'] = [];
               this.commonService.setGlobalFormNewValue(
-                'reportfilters123',
-                getNewFormValue
+                'commonfilters',
+                getNewFormValue,
               );
+
               getNewFormValue =
                 this.commonService.getGlobalFormValue().newValue[
                   'filtersform123'
                 ] || {};
               getNewFormValue['filters'] = '';
+              getNewFormValue['operation'] = '';
               this.commonService.setGlobalFormNewValue(
                 'filtersform123',
-                getNewFormValue
+                getNewFormValue,
               );
               getNewFormValue =
                 this.commonService.getGlobalFormValue().newValue[
@@ -864,7 +931,7 @@ export class DetailViewComponent implements OnInit, OnDestroy {
               getNewFormValue['columnValues'] = [];
               this.commonService.setGlobalFormNewValue(
                 'columns123',
-                getNewFormValue
+                getNewFormValue,
               );
               getNewFormValue =
                 this.commonService.getGlobalFormValue().newValue['rows123'] ||
@@ -872,7 +939,7 @@ export class DetailViewComponent implements OnInit, OnDestroy {
               getNewFormValue['rowValues'] = [];
               this.commonService.setGlobalFormNewValue(
                 'rows123',
-                getNewFormValue
+                getNewFormValue,
               );
               getNewFormValue =
                 this.commonService.getGlobalFormValue().newValue['values123'] ||
@@ -881,7 +948,7 @@ export class DetailViewComponent implements OnInit, OnDestroy {
               getNewFormValue['fieldVal'] = [];
               this.commonService.setGlobalFormNewValue(
                 'values123',
-                getNewFormValue
+                getNewFormValue,
               );
             }
 
@@ -897,25 +964,25 @@ export class DetailViewComponent implements OnInit, OnDestroy {
               if (matchingType12) {
                 console.log(
                   '$HARDCODE AFFECTED matching type12',
-                  matchingType12
+                  matchingType12,
                 );
 
                 //---------------get dtType
-                let dtTypeValue = ['00000000'];
+                let dtTypeValue = [];
                 let formValue = this.commonService.getGlobalFormValue();
-                let newFormValue =
-                  formValue['newValue'].reportfilters123.dtType;
-                let oldFormValue =
-                  formValue['oldValue'].reportfilters123.dtType;
+                let newFormValue = formValue['newValue'].commonfilters.dtType;
+                let oldFormValue = formValue['oldValue'].commonfilters.dtType;
 
                 if (newFormValue) {
                   dtTypeValue = newFormValue;
-                  dtTypeValue.push('00000000');
+                  if (dtTypeValue.length > 0) dtTypeValue.push('00000000');
                 } else if (oldFormValue) {
-                  dtTypeValue = ['00000000'];
+                  if (oldFormValue.length > 0) dtTypeValue = ['00000000'];
                   for (let val of oldFormValue) {
                     if (val['_id']) {
                       dtTypeValue.push(val['_id']);
+                    } else if (typeof val != 'object') {
+                      dtTypeValue.push(val);
                     }
                   }
                 }
@@ -932,26 +999,38 @@ export class DetailViewComponent implements OnInit, OnDestroy {
                   for (let dType of dtTypeValue) {
                     dbConfigSourceArray.push(dType + '_pd');
                   }
-                  //for filters
-                  fieldFilters.relation.expr = `typeId in [${dtTypeValue.map(
-                    (item: any) => {
-                      return `'${item?._id || item?.key || item}'`;
-                    }
-                  )}] and dbConfig.source in [${dbConfigSourceArray
-                    .filter((item: any) => item !== '')
-                    .map(
-                      (item: any) => `'${item}'`
-                    )}] and key nin ['check','name','_id']`;
 
-                  //for fields
-                  fieldFields.relation.expr = `typeId in [${dtTypeValue.map(
-                    (item: any) => {
-                      return `'${item?._id || item?.key || item}'`;
-                    }
-                  )}] and dbConfig.source eq '${
-                    matchingType12.key
-                  }' and key nin ['id','time'] and dbConfig.dbType eq 1`;
+                  if (dtTypeValue.length > 0) {
+                    //for filters
+                    fieldFilters.relation.expr = `typeId in [${dtTypeValue.map(
+                      (item: any) => {
+                        return `'${item?._id || item?.key || item}'`;
+                      },
+                    )}] and dbConfig.source in [${dbConfigSourceArray
+                      .filter((item: any) => item !== '')
+                      .map(
+                        (item: any) => `'${item}'`,
+                      )}] and key nin ['check','name','_id']`;
 
+                    //for fields
+                    fieldFields.relation.expr = `typeId in [${dtTypeValue.map(
+                      (item: any) => {
+                        return `'${item?._id || item?.key || item}'`;
+                      },
+                    )}] and dbConfig.source eq '${
+                      matchingType12.key
+                    }' and key nin ['id','time'] and dbConfig.dbType eq 1`;
+                  } else {
+                    //for filters
+                    fieldFilters.relation.expr = `dbConfig.source in [${dbConfigSourceArray
+                      .filter((item: any) => item !== '')
+                      .map(
+                        (item: any) => `'${item}'`,
+                      )}] and key nin ['check','name','_id']`;
+
+                    //for fields
+                    fieldFields.relation.expr = `dbConfig.source eq '${matchingType12.key}' and key nin ['id','time'] and dbConfig.dbType eq 1`;
+                  }
                   console.log('$HARDCODE FIELDS FOUND MATCHING TYPE');
                 } else {
                   if (
@@ -961,11 +1040,11 @@ export class DetailViewComponent implements OnInit, OnDestroy {
                     let matchingRelationSource = this.commonService
                       .getNavbarFieldsData()
                       .find(
-                        (obj) => obj['key'] == matchingType12?.relation?.source
+                        (obj) => obj['key'] == matchingType12?.relation?.source,
                       );
                     console.log(
                       '$HARDCODE FIELDS FOUND MATCHING TYPE',
-                      matchingRelationSource
+                      matchingRelationSource,
                     );
                     if (
                       matchingRelationSource &&
@@ -977,37 +1056,50 @@ export class DetailViewComponent implements OnInit, OnDestroy {
                       fieldDType.relation.source =
                         matchingRelationSource.key?.slice(0, -1) + 'types';
 
-                      let dbConfigSourceArray = [matchingRelationSource.key];
+                      let dbConfigSourceArray = [matchingType12.key];
                       for (let dType of dtTypeValue) {
                         dbConfigSourceArray.push(dType + '_pd');
                       }
-                      //for filters
-                      fieldFilters.relation.expr = `typeId in [${dtTypeValue.map(
-                        (item: any) => {
-                          return `'${item?._id || item?.key || item}'`;
-                        }
-                      )}] and dbConfig.source in [${dbConfigSourceArray
-                        .filter((item: any) => item !== '')
-                        .map(
-                          (item: any) => `'${item}'`
-                        )}] and key nin ['check','name','_id']`;
 
-                      //for fields
-                      fieldFields.relation.expr = `typeId in [${dtTypeValue.map(
-                        (item: any) => {
-                          return `'${item?._id || item?.key || item}'`;
-                        }
-                      )}] and dbConfig.source eq '${
-                        matchingType12.key
-                      }' and key nin ['id','time'] and dbConfig.dbType eq 1`;
+                      if (dtTypeValue.length > 0) {
+                        //for filters
+                        fieldFilters.relation.expr = `typeId in [${dtTypeValue.map(
+                          (item: any) => {
+                            return `'${item?._id || item?.key || item}'`;
+                          },
+                        )}] and dbConfig.source in [${dbConfigSourceArray
+                          .filter((item: any) => item !== '')
+                          .map(
+                            (item: any) => `'${item}'`,
+                          )}] and key nin ['check','name','_id']`;
+
+                        //for fields
+                        fieldFields.relation.expr = `typeId in [${dtTypeValue.map(
+                          (item: any) => {
+                            return `'${item?._id || item?.key || item}'`;
+                          },
+                        )}] and dbConfig.source eq '${
+                          matchingType12.key
+                        }' and key nin ['id','time'] and dbConfig.dbType eq 1`;
+                      } else {
+                        //for filters
+                        fieldFilters.relation.expr = `dbConfig.source in [${dbConfigSourceArray
+                          .filter((item: any) => item !== '')
+                          .map(
+                            (item: any) => `'${item}'`,
+                          )}] and key nin ['check','name','_id']`;
+
+                        //for fields
+                        fieldFields.relation.expr = `dbConfig.source eq '${matchingType12.key}' and key nin ['id','time'] and dbConfig.dbType eq 1`;
+                      }
                     } else {
                       fieldDType.edit.isEditable = false;
                       fieldDType.relation.source = 'fields';
 
                       //for filters
-                      fieldFilters.relation.expr = `typeId in ['00000000'] and dbConfig.source eq '${matchingType12.key}' and key nin ['check','name','_id']`;
+                      fieldFilters.relation.expr = `dbConfig.source eq '${matchingType12.key}' and key nin ['check','name','_id']`;
 
-                      fieldFields.relation.expr = `typeId in ['00000000'] and dbConfig.source eq '${matchingType12.key}' and key nin ['id','time'] and dbConfig.dbType eq 1`;
+                      fieldFields.relation.expr = `dbConfig.source eq '${matchingType12.key}' and key nin ['id','time'] and dbConfig.dbType eq 1`;
                     }
                   } else {
                     fieldDType.edit.isEditable = false;
@@ -1015,7 +1107,7 @@ export class DetailViewComponent implements OnInit, OnDestroy {
                     fieldDType.relation.source = 'fields';
 
                     //for filters
-                    fieldFilters.relation.expr = `typeId in ['00000000'] and dbConfig.source eq '${matchingType12.key}' and key nin ['check','name','_id']`;
+                    fieldFilters.relation.expr = `dbConfig.source eq '${matchingType12.key}' and key nin ['check','name','_id']`;
                   }
                 }
 
@@ -1030,19 +1122,30 @@ export class DetailViewComponent implements OnInit, OnDestroy {
                   fieldParams.edit.isEditable = false;
                 }
 
+                if (matchingType12 && matchingType12.key == 'devices') {
+                  fieldOperation.edit.isEditable = true;
+                } else {
+                  fieldOperation.edit.isEditable = false;
+                }
                 //for rowValue and columnValue
                 if (matchingType12 && matchingType12.key == 'devices') {
-                  fieldRowValues.relation.expr = `typeId in [${dtTypeValue.map(
-                    (item: any) => {
-                      return `'${item?._id || item?.key || item}'`;
-                    }
-                  )}] and key nin ['name','time','id'] and dbConfig.dbType eq 1`;
+                  if (dtTypeValue.length > 0) {
+                    fieldRowValues.relation.expr = `typeId in [${dtTypeValue.map(
+                      (item: any) => {
+                        return `'${item?._id || item?.key || item}'`;
+                      },
+                    )}] and key nin ['name','time','id'] and dbConfig.dbType eq 1`;
 
-                  fieldColumnValues.relation.expr = `typeId in [${dtTypeValue.map(
-                    (item: any) => {
-                      return `'${item?._id || item?.key || item}'`;
-                    }
-                  )}] and key nin ['name','time','id'] and dbConfig.dbType eq 1`;
+                    fieldColumnValues.relation.expr = `typeId in [${dtTypeValue.map(
+                      (item: any) => {
+                        return `'${item?._id || item?.key || item}'`;
+                      },
+                    )}] and key nin ['name','time','id'] and dbConfig.dbType eq 1`;
+                  } else {
+                    fieldRowValues.relation.expr = `key nin ['name','time','id'] and dbConfig.dbType eq 1`;
+
+                    fieldColumnValues.relation.expr = `key nin ['name','time','id'] and dbConfig.dbType eq 1`;
+                  }
                 } else {
                   fieldColumnValues.relation.expr = `dbConfig.source eq '${matchingType12.key}'`;
                   fieldRowValues.relation.expr = `dbConfig.source eq '${matchingType12.key}'`;
@@ -1061,25 +1164,25 @@ export class DetailViewComponent implements OnInit, OnDestroy {
             //THIS IS FOR FILTERS
             let fieldFilters = findObjectByKey(
               this.gridsterPolicy['body'],
-              'filters'
+              'filters',
             );
 
             //THIS IS FOR FIELDS
             let fieldFields = findObjectByKey(
               this.gridsterPolicy['body'],
-              'fieldVal'
+              'fieldVal',
             );
 
             //THIS IS FOR ROWVALUES
             let fieldRowValues = findObjectByKey(
               this.gridsterPolicy['body'],
-              'rowValues'
+              'rowValues',
             );
 
             //THIS IS FOR COLUMNVALUES
             let fieldColumnValues = findObjectByKey(
               this.gridsterPolicy['body'],
-              'columnValues'
+              'columnValues',
             );
 
             //do this if it is onchange
@@ -1127,7 +1230,7 @@ export class DetailViewComponent implements OnInit, OnDestroy {
               getNewFormValue['filters'] = '';
               this.commonService.setGlobalFormNewValue(
                 'filtersform123',
-                getNewFormValue
+                getNewFormValue,
               );
 
               getNewFormValue =
@@ -1137,7 +1240,7 @@ export class DetailViewComponent implements OnInit, OnDestroy {
               getNewFormValue['columnValues'] = [];
               this.commonService.setGlobalFormNewValue(
                 'columns123',
-                getNewFormValue
+                getNewFormValue,
               );
               getNewFormValue =
                 this.commonService.getGlobalFormValue().newValue['rows123'] ||
@@ -1145,7 +1248,7 @@ export class DetailViewComponent implements OnInit, OnDestroy {
               getNewFormValue['rowValues'] = [];
               this.commonService.setGlobalFormNewValue(
                 'rows123',
-                getNewFormValue
+                getNewFormValue,
               );
               getNewFormValue =
                 this.commonService.getGlobalFormValue().newValue['values123'] ||
@@ -1153,17 +1256,15 @@ export class DetailViewComponent implements OnInit, OnDestroy {
               getNewFormValue['fieldVal'] = [];
               this.commonService.setGlobalFormNewValue(
                 'values123',
-                getNewFormValue
+                getNewFormValue,
               );
             }
             //---------------get reprtResSrc
             let reprtResSrc: any = '';
             let matchingId = '';
             let formValue = this.commonService.getGlobalFormValue();
-            let newFormValue =
-              formValue['newValue'].reportfilters123.reprtResSrc;
-            let oldFormValue =
-              formValue['oldValue'].reportfilters123.reprtResSrc;
+            let newFormValue = formValue['newValue'].commonfilters.reprtResSrc;
+            let oldFormValue = formValue['oldValue'].commonfilters.reprtResSrc;
             if (newFormValue) {
               matchingId = newFormValue;
             } else {
@@ -1181,53 +1282,74 @@ export class DetailViewComponent implements OnInit, OnDestroy {
 
             if (element.value && Array.isArray(element.value)) {
               let typeId = structuredClone(element.value);
-              typeId.push('00000000');
+              if (typeId.length > 0) typeId.push('00000000');
 
               let dbConfigSourceArray = [reprtResSrc];
-              for (let dType of typeId) {
-                dbConfigSourceArray.push(dType + '_pd');
+
+              if (reprtResSrc == 'devices')
+                for (let dType of typeId) {
+                  if (typeof dType == 'object') {
+                    dbConfigSourceArray.push(dType['_id'] + '_pd');
+                  } else {
+                    dbConfigSourceArray.push(dType + '_pd');
+                  }
+                }
+
+              if (typeId.length > 0) {
+                fieldFilters.relation.expr = `typeId in [${typeId.map(
+                  (item: any) => {
+                    return `'${item?._id || item?.key || item}'`;
+                  },
+                )}] and dbConfig.source in [${dbConfigSourceArray
+                  .filter((item: any) => item !== '')
+                  .map(
+                    (item: any) => `'${item}'`,
+                  )}] and key nin ['check','name','_id']`;
+
+                fieldFields.relation.expr = `typeId in [${typeId.map(
+                  (item: any) => {
+                    return `'${item?._id || item?.key || item}'`;
+                  },
+                )}] and dbConfig.source eq '${reprtResSrc}' and key nin ['time','id'] and dbConfig.dbType eq 1`;
+              } else {
+                fieldFilters.relation.expr = `dbConfig.source in [${dbConfigSourceArray
+                  .filter((item: any) => item !== '')
+                  .map(
+                    (item: any) => `'${item}'`,
+                  )}] and key nin ['check','name','_id']`;
+
+                fieldFields.relation.expr = `dbConfig.source eq '${reprtResSrc}' and key nin ['time','id'] and dbConfig.dbType eq 1`;
               }
-
-              fieldFilters.relation.expr = `typeId in [${typeId.map(
-                (item: any) => {
-                  return `'${item?._id || item?.key || item}'`;
-                }
-              )}] and dbConfig.source in [${dbConfigSourceArray
-                .filter((item: any) => item !== '')
-                .map(
-                  (item: any) => `'${item}'`
-                )}] and key nin ['check','name','_id']`;
-
-              fieldFields.relation.expr = `typeId in [${typeId.map(
-                (item: any) => {
-                  return `'${item?._id || item?.key || item}'`;
-                }
-              )}] and dbConfig.source eq '${reprtResSrc}' and key nin ['time','id'] and dbConfig.dbType eq 1`;
-
               if (reprtResSrc && reprtResSrc == 'devices') {
-                fieldColumnValues.relation.expr = `typeId in [${typeId.map(
-                  (item: any) => {
-                    return `'${item?._id || item?.key || item}'`;
-                  }
-                )}] and key nin ['name'] and dbConfig.dbType eq 1 and fType nin [12]`;
+                if (typeId.length > 0) {
+                  fieldColumnValues.relation.expr = `typeId in [${typeId.map(
+                    (item: any) => {
+                      return `'${item?._id || item?.key || item}'`;
+                    },
+                  )}] and key nin ['name'] and dbConfig.dbType eq 1 and fType nin [12]`;
 
-                fieldRowValues.relation.expr = `typeId in [${typeId.map(
-                  (item: any) => {
-                    return `'${item?._id || item?.key || item}'`;
-                  }
-                )}] and key nin ['name'] and dbConfig.dbType eq 1 and fType nin [12]`;
+                  fieldRowValues.relation.expr = `typeId in [${typeId.map(
+                    (item: any) => {
+                      return `'${item?._id || item?.key || item}'`;
+                    },
+                  )}] and key nin ['name'] and dbConfig.dbType eq 1 and fType nin [12]`;
+                } else {
+                  fieldColumnValues.relation.expr = `key nin ['name'] and dbConfig.dbType eq 1 and fType nin [12]`;
+
+                  fieldRowValues.relation.expr = `key nin ['name'] and dbConfig.dbType eq 1 and fType nin [12]`;
+                }
               } else {
                 fieldColumnValues.relation.expr = `dbConfig.source eq '${reprtResSrc}'`;
                 fieldRowValues.relation.expr = `dbConfig.source eq '${reprtResSrc}'`;
               }
             } else {
-              fieldFilters.relation.expr = `typeId in ['00000000'] and dbConfig.source eq '${reprtResSrc}' and key nin ['check','name','_id']`;
+              fieldFilters.relation.expr = `dbConfig.source eq '${reprtResSrc}' and key nin ['check','name','_id']`;
 
-              fieldFields.relation.expr = `typeId in ['00000000'] and dbConfig.source eq '${reprtResSrc}' and key nin ['time','id'] and dbConfig.dbType eq 1`;
+              fieldFields.relation.expr = `dbConfig.source eq '${reprtResSrc}' and key nin ['time','id'] and dbConfig.dbType eq 1`;
 
               if (reprtResSrc && reprtResSrc == 'devices') {
-                fieldRowValues.relation.expr = `typeId in ['00000000'] and key nin ['name'] and dbConfig.dbType eq 1 and fType nin [12]`;
-                fieldColumnValues.relation.expr = `typeId in ['00000000'] and key nin ['time','id','name'] and dbConfig.dbType eq 1 and fType nin [12]`;
+                fieldRowValues.relation.expr = `key nin ['name'] and dbConfig.dbType eq 1 and fType nin [12]`;
+                fieldColumnValues.relation.expr = `key nin ['time','id','name'] and dbConfig.dbType eq 1 and fType nin [12]`;
               } else {
                 fieldColumnValues.relation.expr = `dbConfig.source eq '${reprtResSrc}'`;
                 fieldRowValues.relation.expr = `dbConfig.source eq '${reprtResSrc}'`;
@@ -1249,7 +1371,7 @@ export class DetailViewComponent implements OnInit, OnDestroy {
               affectedKeys.forEach((key: string) => {
                 let resId1Fields = findObjectByKey(
                   this.gridsterPolicy['body'],
-                  key
+                  key,
                 );
                 resId1Fields['1240'].fValue = affectedField[key].value;
                 resId1Fields.fValue = affectedField[key].value;
@@ -1262,7 +1384,7 @@ export class DetailViewComponent implements OnInit, OnDestroy {
                 getNewFormValue[key] = affectedField[key].value;
                 this.commonService.setGlobalFormNewValue(
                   'dataconfigurationgauge',
-                  getNewFormValue
+                  getNewFormValue,
                 );
                 this.commonService.setHardCodeAffected({
                   type: 'valuechange',
@@ -1276,7 +1398,7 @@ export class DetailViewComponent implements OnInit, OnDestroy {
               let value = '';
               let resId1Fields = findObjectByKey(
                 this.gridsterPolicy['body'],
-                key
+                key,
               );
               let matchingType12 = this.commonService
                 .getNavbarFieldsData()
@@ -1289,7 +1411,7 @@ export class DetailViewComponent implements OnInit, OnDestroy {
               key = 'srcTyp1';
               let srcTypeField = findObjectByKey(
                 this.gridsterPolicy['body'],
-                key
+                key,
               );
               if (srcTypeField && matchingType12) {
                 srcTypeField.edit.isEditable =
@@ -1304,13 +1426,13 @@ export class DetailViewComponent implements OnInit, OnDestroy {
               getNewFormValue['srcTyp1'] = {};
               this.commonService.setGlobalFormNewValue(
                 'dataconfigurationgauge',
-                getNewFormValue
+                getNewFormValue,
               );
             } else if (element.action == 'load') {
               let key = 'srcTyp1';
               let srcTypeField = findObjectByKey(
                 this.gridsterPolicy['body'],
-                key
+                key,
               );
               let matchingType12;
               // if(srcField){
@@ -1334,12 +1456,12 @@ export class DetailViewComponent implements OnInit, OnDestroy {
             let value = '';
             let resId1Fields = findObjectByKey(
               this.gridsterPolicy['body'],
-              key
+              key,
             );
             resId1Fields.relation.expr = `typeId in [${element.value.map(
               (item: any) => {
                 return `'${item?._id || item?.key || item}'`;
-              }
+              },
             )}]`;
             console.log('resId1 ', resId1Fields);
           } else if (
@@ -1349,7 +1471,7 @@ export class DetailViewComponent implements OnInit, OnDestroy {
           ) {
             let resExpr1Fields = findObjectByKey(
               this.gridsterPolicy['body'],
-              'resId1'
+              'resId1',
             );
             if (resExpr1Fields) {
               resExpr1Fields.edit.isEditable = false;
@@ -1366,7 +1488,7 @@ export class DetailViewComponent implements OnInit, OnDestroy {
             let value = '';
             let resId1Fields = findObjectByKey(
               this.gridsterPolicy['body'],
-              key
+              key,
             );
             resId1Fields['1240'].fValue = value;
             resId1Fields.fValue = value;
@@ -1379,7 +1501,7 @@ export class DetailViewComponent implements OnInit, OnDestroy {
             getNewFormValue[key] = value;
             this.commonService.setGlobalFormNewValue(
               'dataconfigurationgauge',
-              getNewFormValue
+              getNewFormValue,
             );
             this.commonService.setHardCodeAffected({
               type: 'valuechange',
@@ -1397,20 +1519,20 @@ export class DetailViewComponent implements OnInit, OnDestroy {
             let value = '';
             let resId1Fields = findObjectByKey(
               this.gridsterPolicy['body'],
-              key
+              key,
             );
             const options = structuredClone(
               filterTimeOptions(
                 time['start'],
                 time['stop'],
-                resId1Fields.valueOptions
-              )
+                resId1Fields.valueOptions,
+              ),
             );
             // resId1Fields.valueOptions = options;
             console.log(
               'hardcoded time ',
               options,
-              resId1Fields
+              resId1Fields,
               // this.gridsterPolicy['body']
             );
 
@@ -1482,7 +1604,7 @@ export class DetailViewComponent implements OnInit, OnDestroy {
           if (this.resourceId) {
             this.socketService.leaveRoom(
               this.collection + this.resourceId,
-              this.socketConnected
+              this.socketConnected,
             );
           }
           this.resourceId = params['resourceId'];
@@ -1527,7 +1649,7 @@ export class DetailViewComponent implements OnInit, OnDestroy {
           this.socketConnected = this.socketService.connect(
             this.commonService,
             this.collection,
-            this.resourceId
+            this.resourceId,
           );
         }
 
@@ -1579,7 +1701,7 @@ export class DetailViewComponent implements OnInit, OnDestroy {
                 });
                 console.log(
                   'routing to list view',
-                  structuredClone(this.isMagicModeEnabled)
+                  structuredClone(this.isMagicModeEnabled),
                 );
               }, 100);
             }
@@ -1605,7 +1727,7 @@ export class DetailViewComponent implements OnInit, OnDestroy {
             }
           });
         }
-      }
+      },
     );
 
     this.getTriggerGetViewMapSubscription = this.commonService
@@ -1693,7 +1815,7 @@ export class DetailViewComponent implements OnInit, OnDestroy {
                     !Array.isArray(unflattenData[dataKey])
                   ) {
                     for (let objDataKey of Object.keys(
-                      unflattenData[dataKey]
+                      unflattenData[dataKey],
                     )) {
                       field[dataKey][objDataKey] =
                         unflattenData[dataKey][objDataKey];
@@ -1715,14 +1837,14 @@ export class DetailViewComponent implements OnInit, OnDestroy {
               0,
               0,
               0,
-              this.commonService
+              this.commonService,
             );
 
             const containerArray = findObjectWithValRepresentation(
               this.genericGridsterPolicy['body'],
               '1240',
               26,
-              []
+              [],
             );
 
             const isMagicEnabled = this.commonService.getMagicMode();
@@ -1733,11 +1855,11 @@ export class DetailViewComponent implements OnInit, OnDestroy {
                 rowsBasedOnValRepresentation,
                 '1240',
                 isMagicEnabled,
-                this.commonService
+                this.commonService,
               );
               const maxHeight = Math.max(
                 output.maxHeight[0],
-                output.maxHeight[1]
+                output.maxHeight[1],
               );
               containerObject['1240'].layout.rows =
                 Math.ceil(maxHeight * 1.5) + 3;
@@ -1770,14 +1892,14 @@ export class DetailViewComponent implements OnInit, OnDestroy {
               0,
               0,
               0,
-              this.commonService
+              this.commonService,
             );
 
             const containerArray = findObjectWithValRepresentation(
               this.gridsterPolicy['body'],
               '1240',
               26,
-              []
+              [],
             );
 
             const isMagicEnabled = this.commonService.getMagicMode();
@@ -1788,11 +1910,11 @@ export class DetailViewComponent implements OnInit, OnDestroy {
                 rowsBasedOnValRepresentation,
                 '1240',
                 isMagicEnabled,
-                this.commonService
+                this.commonService,
               );
               const maxHeight = Math.max(
                 output.maxHeight[0],
-                output.maxHeight[1]
+                output.maxHeight[1],
               );
               containerObject['1240'].layout.rows =
                 Math.ceil(maxHeight * 1.5) + 5;
@@ -1831,14 +1953,14 @@ export class DetailViewComponent implements OnInit, OnDestroy {
               0,
               0,
               0,
-              this.commonService
+              this.commonService,
             );
 
             const containerArray = findObjectWithValRepresentation(
               this.genericGridsterPolicy['body'],
               '1240',
               26,
-              []
+              [],
             );
 
             const isMagicEnabled = this.commonService.getMagicMode();
@@ -1849,11 +1971,11 @@ export class DetailViewComponent implements OnInit, OnDestroy {
                 rowsBasedOnValRepresentation,
                 '1240',
                 isMagicEnabled,
-                this.commonService
+                this.commonService,
               );
               const maxHeight = Math.max(
                 output.maxHeight[0],
-                output.maxHeight[1]
+                output.maxHeight[1],
               );
               containerObject['1240'].layout.rows =
                 Math.ceil(maxHeight * 1.5) + 3;
@@ -1885,14 +2007,14 @@ export class DetailViewComponent implements OnInit, OnDestroy {
               0,
               0,
               0,
-              this.commonService
+              this.commonService,
             );
 
             const containerArray = findObjectWithValRepresentation(
               this.gridsterPolicy['body'],
               '1240',
               26,
-              []
+              [],
             );
 
             const isMagicEnabled = this.commonService.getMagicMode();
@@ -1903,11 +2025,11 @@ export class DetailViewComponent implements OnInit, OnDestroy {
                 rowsBasedOnValRepresentation,
                 '1240',
                 isMagicEnabled,
-                this.commonService
+                this.commonService,
               );
               const maxHeight = Math.max(
                 output.maxHeight[0],
-                output.maxHeight[1]
+                output.maxHeight[1],
               );
               containerObject['1240'].layout.rows =
                 Math.ceil(maxHeight * 1.5) + 5;
@@ -1950,14 +2072,14 @@ export class DetailViewComponent implements OnInit, OnDestroy {
               0,
               0,
               0,
-              this.commonService
+              this.commonService,
             );
 
             const containerArray = findObjectWithValRepresentation(
               this.genericGridsterPolicy['body'],
               '1240',
               26,
-              []
+              [],
             );
 
             const isMagicEnabled = this.commonService.getMagicMode();
@@ -1968,11 +2090,11 @@ export class DetailViewComponent implements OnInit, OnDestroy {
                 rowsBasedOnValRepresentation,
                 '1240',
                 isMagicEnabled,
-                this.commonService
+                this.commonService,
               );
               const maxHeight = Math.max(
                 output.maxHeight[0],
-                output.maxHeight[1]
+                output.maxHeight[1],
               );
               containerObject['1240'].layout.rows =
                 Math.ceil(maxHeight * 1.5) + 3;
@@ -2005,14 +2127,14 @@ export class DetailViewComponent implements OnInit, OnDestroy {
               0,
               0,
               0,
-              this.commonService
+              this.commonService,
             );
 
             const containerArray = findObjectWithValRepresentation(
               this.gridsterPolicy['body'],
               '1240',
               26,
-              []
+              [],
             );
 
             const isMagicEnabled = this.commonService.getMagicMode();
@@ -2023,11 +2145,11 @@ export class DetailViewComponent implements OnInit, OnDestroy {
                 rowsBasedOnValRepresentation,
                 '1240',
                 isMagicEnabled,
-                this.commonService
+                this.commonService,
               );
               const maxHeight = Math.max(
                 output.maxHeight[0],
-                output.maxHeight[1]
+                output.maxHeight[1],
               );
               containerObject['1240'].layout.rows =
                 Math.ceil(maxHeight * 1.5) + 5;
@@ -2041,14 +2163,14 @@ export class DetailViewComponent implements OnInit, OnDestroy {
               0,
               0,
               0,
-              this.commonService
+              this.commonService,
             );
             const isMagicEnabled = this.commonService.getMagicMode();
             const containerArrayGeneric = findObjectWithValRepresentation(
               this.genericGridsterPolicy['body'],
               '1240',
               26,
-              []
+              [],
             );
 
             containerArrayGeneric.forEach((containerObject: any) => {
@@ -2057,11 +2179,11 @@ export class DetailViewComponent implements OnInit, OnDestroy {
                 rowsBasedOnValRepresentation,
                 '1240',
                 isMagicEnabled,
-                this.commonService
+                this.commonService,
               );
               const maxHeight = Math.max(
                 output.maxHeight[0],
-                output.maxHeight[1]
+                output.maxHeight[1],
               );
               containerObject['1240'].layout.rows =
                 Math.ceil(maxHeight * 1.5) + 3;
@@ -2077,14 +2199,14 @@ export class DetailViewComponent implements OnInit, OnDestroy {
               0,
               0,
               0,
-              this.commonService
+              this.commonService,
             );
 
             const containerArray = findObjectWithValRepresentation(
               this.gridsterPolicy['body'],
               '1240',
               26,
-              []
+              [],
             );
 
             containerArray.forEach((containerObject: any) => {
@@ -2093,11 +2215,11 @@ export class DetailViewComponent implements OnInit, OnDestroy {
                 rowsBasedOnValRepresentation,
                 '1240',
                 isMagicEnabled,
-                this.commonService
+                this.commonService,
               );
               const maxHeight = Math.max(
                 output.maxHeight[0],
-                output.maxHeight[1]
+                output.maxHeight[1],
               );
               containerObject['1240'].layout.rows =
                 Math.ceil(maxHeight * 1.5) + 5;
@@ -2110,7 +2232,7 @@ export class DetailViewComponent implements OnInit, OnDestroy {
 
           if (viewMap._id == this.entireCommonViewMap._id) {
             this.genericGridsterPolicy['body'] = structuredClone(
-              viewMap.view.body
+              viewMap.view.body,
             );
             //push field and fieldViews
             if (this.genericFields) {
@@ -2179,14 +2301,14 @@ export class DetailViewComponent implements OnInit, OnDestroy {
               0,
               0,
               0,
-              this.commonService
+              this.commonService,
             );
 
             const containerArray = findObjectWithValRepresentation(
               this.genericGridsterPolicy['body'],
               '1240',
               26,
-              []
+              [],
             );
 
             const isMagicEnabled = this.commonService.getMagicMode();
@@ -2197,11 +2319,11 @@ export class DetailViewComponent implements OnInit, OnDestroy {
                 rowsBasedOnValRepresentation,
                 '1240',
                 isMagicEnabled,
-                this.commonService
+                this.commonService,
               );
               const maxHeight = Math.max(
                 output.maxHeight[0],
-                output.maxHeight[1]
+                output.maxHeight[1],
               );
               containerObject['1240'].layout.rows =
                 Math.ceil(maxHeight * 1.5) + 3;
@@ -2234,14 +2356,14 @@ export class DetailViewComponent implements OnInit, OnDestroy {
               0,
               0,
               0,
-              this.commonService
+              this.commonService,
             );
 
             const containerArray = findObjectWithValRepresentation(
               this.gridsterPolicy['body'],
               '1240',
               26,
-              []
+              [],
             );
 
             const isMagicEnabled = this.commonService.getMagicMode();
@@ -2252,11 +2374,11 @@ export class DetailViewComponent implements OnInit, OnDestroy {
                 rowsBasedOnValRepresentation,
                 '1240',
                 isMagicEnabled,
-                this.commonService
+                this.commonService,
               );
               const maxHeight = Math.max(
                 output.maxHeight[0],
-                output.maxHeight[1]
+                output.maxHeight[1],
               );
               containerObject['1240'].layout.rows =
                 Math.ceil(maxHeight * 1.5) + 3;
@@ -2270,14 +2392,14 @@ export class DetailViewComponent implements OnInit, OnDestroy {
               0,
               0,
               0,
-              this.commonService
+              this.commonService,
             );
             const isMagicEnabled = this.commonService.getMagicMode();
             const containerArrayGeneric = findObjectWithValRepresentation(
               this.genericGridsterPolicy['body'],
               '1240',
               26,
-              []
+              [],
             );
 
             containerArrayGeneric.forEach((containerObject: any) => {
@@ -2286,11 +2408,11 @@ export class DetailViewComponent implements OnInit, OnDestroy {
                 rowsBasedOnValRepresentation,
                 '1240',
                 isMagicEnabled,
-                this.commonService
+                this.commonService,
               );
               const maxHeight = Math.max(
                 output.maxHeight[0],
-                output.maxHeight[1]
+                output.maxHeight[1],
               );
               containerObject['1240'].layout.rows =
                 Math.ceil(maxHeight * 1.5) + 3;
@@ -2323,14 +2445,14 @@ export class DetailViewComponent implements OnInit, OnDestroy {
               0,
               0,
               0,
-              this.commonService
+              this.commonService,
             );
 
             const containerArray = findObjectWithValRepresentation(
               this.gridsterPolicy['body'],
               '1240',
               26,
-              []
+              [],
             );
 
             containerArray.forEach((containerObject: any) => {
@@ -2339,11 +2461,11 @@ export class DetailViewComponent implements OnInit, OnDestroy {
                 rowsBasedOnValRepresentation,
                 '1240',
                 isMagicEnabled,
-                this.commonService
+                this.commonService,
               );
               const maxHeight = Math.max(
                 output.maxHeight[0],
-                output.maxHeight[1]
+                output.maxHeight[1],
               );
               containerObject['1240'].layout.rows =
                 Math.ceil(maxHeight * 1.5) + 5;
@@ -2356,7 +2478,7 @@ export class DetailViewComponent implements OnInit, OnDestroy {
 
           if (viewMap._id == this.entireCommonViewMap._id) {
             this.genericGridsterPolicy['body'] = structuredClone(
-              viewMap.view.body
+              viewMap.view.body,
             );
           } else {
             this.gridsterPolicy['body'] = structuredClone(viewMap.view.body);
@@ -2397,14 +2519,14 @@ export class DetailViewComponent implements OnInit, OnDestroy {
               0,
               0,
               0,
-              this.commonService
+              this.commonService,
             );
 
             const containerArray = findObjectWithValRepresentation(
               this.genericGridsterPolicy['body'],
               '1240',
               26,
-              []
+              [],
             );
 
             const isMagicEnabled = this.commonService.getMagicMode();
@@ -2415,11 +2537,11 @@ export class DetailViewComponent implements OnInit, OnDestroy {
                 rowsBasedOnValRepresentation,
                 '1240',
                 isMagicEnabled,
-                this.commonService
+                this.commonService,
               );
               const maxHeight = Math.max(
                 output.maxHeight[0],
-                output.maxHeight[1]
+                output.maxHeight[1],
               );
               containerObject['1240'].layout.rows =
                 Math.ceil(maxHeight * 1.5) + 3;
@@ -2451,14 +2573,14 @@ export class DetailViewComponent implements OnInit, OnDestroy {
               0,
               0,
               0,
-              this.commonService
+              this.commonService,
             );
 
             const containerArray = findObjectWithValRepresentation(
               this.gridsterPolicy['body'],
               '1240',
               26,
-              []
+              [],
             );
 
             const isMagicEnabled = this.commonService.getMagicMode();
@@ -2469,11 +2591,11 @@ export class DetailViewComponent implements OnInit, OnDestroy {
                 rowsBasedOnValRepresentation,
                 '1240',
                 isMagicEnabled,
-                this.commonService
+                this.commonService,
               );
               const maxHeight = Math.max(
                 output.maxHeight[0],
-                output.maxHeight[1]
+                output.maxHeight[1],
               );
               containerObject['1240'].layout.rows =
                 Math.ceil(maxHeight * 1.5) + 5;
@@ -2487,14 +2609,14 @@ export class DetailViewComponent implements OnInit, OnDestroy {
               0,
               0,
               0,
-              this.commonService
+              this.commonService,
             );
             const isMagicEnabled = this.commonService.getMagicMode();
             const containerArrayGeneric = findObjectWithValRepresentation(
               this.genericGridsterPolicy['body'],
               '1240',
               26,
-              []
+              [],
             );
 
             containerArrayGeneric.forEach((containerObject: any) => {
@@ -2503,11 +2625,11 @@ export class DetailViewComponent implements OnInit, OnDestroy {
                 rowsBasedOnValRepresentation,
                 '1240',
                 isMagicEnabled,
-                this.commonService
+                this.commonService,
               );
               const maxHeight = Math.max(
                 output.maxHeight[0],
-                output.maxHeight[1]
+                output.maxHeight[1],
               );
               containerObject['1240'].layout.rows =
                 Math.ceil(maxHeight * 1.5) + 3;
@@ -2539,14 +2661,14 @@ export class DetailViewComponent implements OnInit, OnDestroy {
               0,
               0,
               0,
-              this.commonService
+              this.commonService,
             );
 
             const containerArray = findObjectWithValRepresentation(
               this.gridsterPolicy['body'],
               '1240',
               26,
-              []
+              [],
             );
 
             containerArray.forEach((containerObject: any) => {
@@ -2555,11 +2677,11 @@ export class DetailViewComponent implements OnInit, OnDestroy {
                 rowsBasedOnValRepresentation,
                 '1240',
                 isMagicEnabled,
-                this.commonService
+                this.commonService,
               );
               const maxHeight = Math.max(
                 output.maxHeight[0],
-                output.maxHeight[1]
+                output.maxHeight[1],
               );
               containerObject['1240'].layout.rows =
                 Math.ceil(maxHeight * 1.5) + 5;
@@ -2580,7 +2702,8 @@ export class DetailViewComponent implements OnInit, OnDestroy {
   ngOnDestroy() {
     //resetting resource id after destroying detailview
     this.commonService.setResourceID('');
-
+    this.commonService.setWidgetInformation({});
+    this.commonService.resetWidgetOptions();
     this.commonService.setOtherViewMaps({});
 
     for (let obj in this.widgetsViewMapPerCardInCommon) {
@@ -2590,7 +2713,7 @@ export class DetailViewComponent implements OnInit, OnDestroy {
     if (this.socketConnected)
       this.socketService.leaveRoom(
         this.collection + this.resourceId,
-        this.socketConnected
+        this.socketConnected,
       );
 
     if (this.updateDataInPolicySubscription)
@@ -2686,7 +2809,7 @@ export class DetailViewComponent implements OnInit, OnDestroy {
     private activatedRoute: ActivatedRoute,
     private snackBar: MatSnackBar,
     private dialog: MatDialog,
-    private socketService: SocketService
+    private socketService: SocketService,
   ) {
     this.applyAffecteeSubscription = this.commonService
       .getApplyAffectee()
@@ -2698,7 +2821,7 @@ export class DetailViewComponent implements OnInit, OnDestroy {
             data,
             this.genericGridsterPolicy,
             this.commonService,
-            true
+            true,
           );
           // if (Object.keys(this.gridsterPolicy).length != 0) {
           //   applyAffectedv2(
@@ -2748,9 +2871,9 @@ export class DetailViewComponent implements OnInit, OnDestroy {
         //console.log('!! error from updateAPI', error);
         this.snackBar.openFromComponent(
           ToasterComponent,
-          showAPIStatus([], error.error.message)
+          showAPIStatus([], error.error.message),
         );
-      }
+      },
     );
   }
 
@@ -2873,7 +2996,7 @@ export class DetailViewComponent implements OnInit, OnDestroy {
             title: 'Error while Exporting Report',
           },
         });
-      }
+      },
     );
   }
 
@@ -2907,7 +3030,7 @@ export class DetailViewComponent implements OnInit, OnDestroy {
     const formValue = this.commonService.getGlobalFormValue();
     const differingValue = getNewValuesForDifferingKeys(
       formValue.oldValue,
-      formValue.newValue
+      formValue.newValue,
     );
     const differingValueKeys = Object.keys(differingValue);
     const value = mergeOldandNewValue(formValue.oldValue, formValue.newValue);
@@ -2938,6 +3061,7 @@ export class DetailViewComponent implements OnInit, OnDestroy {
               '--button-disabled-color': 'yellow  ',
             },
             fIcon: 'update',
+            isVisible: true,
             valRepresentation: 2,
           },
         },
@@ -3012,9 +3136,9 @@ export class DetailViewComponent implements OnInit, OnDestroy {
             console.log('$Asset update error', err);
             this.snackBar.openFromComponent(
               ToasterComponent,
-              showAPIStatus([], err.error?.message || 'An Error occurred ')
+              showAPIStatus([], err.error?.message || 'An Error occurred '),
             );
-          }
+          },
         );
       }
     });
@@ -3023,7 +3147,7 @@ export class DetailViewComponent implements OnInit, OnDestroy {
     const formValue = this.commonService.getGlobalFormValue();
     const differingValue = getNewValuesForDifferingKeys(
       formValue.oldValue,
-      formValue.newValue
+      formValue.newValue,
     );
     const differingValueKeys = Object.keys(differingValue);
     const value = mergeOldandNewValue(formValue.oldValue, formValue.newValue);
@@ -3057,6 +3181,7 @@ export class DetailViewComponent implements OnInit, OnDestroy {
             valRepresentation: 2,
             '1240': {
               name: 'Publish Anyway',
+              isVisible: true,
               key: 'saveCurrentFilter',
               disabled: false,
               theme: {
@@ -3104,6 +3229,7 @@ export class DetailViewComponent implements OnInit, OnDestroy {
               name: 'Publish',
               key: 'saveCurrentFilter',
               disabled: false,
+              isVisible: true,
               theme: {
                 'font-family': 'poppins',
                 '--btn-hover-color': '#F8F9FA',
@@ -3194,9 +3320,9 @@ export class DetailViewComponent implements OnInit, OnDestroy {
         this.isBodyLoading = false;
         this.snackBar.openFromComponent(
           ToasterComponent,
-          showAPIStatus([], err.error?.message || 'An Error occurred ')
+          showAPIStatus([], err.error?.message || 'An Error occurred '),
         );
-      }
+      },
     );
   }
   navigateToDeviceDetailPage(field: FieldInterface) {
@@ -3224,7 +3350,7 @@ export class DetailViewComponent implements OnInit, OnDestroy {
     type?: string,
     isGeneric?: boolean,
     getViewMapFromToggle?: boolean,
-    addResource?: boolean
+    addResource?: boolean,
   ) {
     const userCredentials = this.commonService.getUserCredentials();
 
@@ -3280,7 +3406,7 @@ export class DetailViewComponent implements OnInit, OnDestroy {
         this.isLoading = false;
 
         this.noViewMapFound = true;
-      }
+      },
     );
   }
 
@@ -3288,7 +3414,7 @@ export class DetailViewComponent implements OnInit, OnDestroy {
     result: any,
     addResource?: boolean,
     isGeneric?: boolean,
-    element?: FieldInterface
+    element?: FieldInterface,
   ): void {
     this.isLoading = false;
     let completeViewMap!: any;
@@ -3374,16 +3500,16 @@ export class DetailViewComponent implements OnInit, OnDestroy {
         findAndInsertWidgetViewMaps(
           this.widgetViewMaps,
           completeViewMap.view.body,
-          viewMapIds
+          viewMapIds,
         );
         findAndInsertWidgetViewMaps(
           this.widgetViewMaps,
           completeViewMap.view.header,
-          viewMapIds
+          viewMapIds,
         );
         viewMapIds.forEach((id: any) => {
           let matchingView = this.widgetViewMaps.find(
-            (map: any) => map._id == id
+            (map: any) => map._id == id,
           );
           this.widgetViewMapsInType.push(structuredClone(matchingView));
         });
@@ -3428,10 +3554,10 @@ export class DetailViewComponent implements OnInit, OnDestroy {
         mapViewMaps(
           completeViewMap.view.body,
           this.otherViewMaps,
-          this.otherViewMapsMappedAgainstFieldId
+          this.otherViewMapsMappedAgainstFieldId,
         );
         this.commonService.setOtherViewMaps(
-          this.otherViewMapsMappedAgainstFieldId
+          this.otherViewMapsMappedAgainstFieldId,
         );
       }
 
@@ -3441,7 +3567,7 @@ export class DetailViewComponent implements OnInit, OnDestroy {
         fieldviews_id,
         isGeneric,
         element,
-        tabKeys
+        tabKeys,
       );
     }
     if (fetchGenericViewMap) {
@@ -3470,17 +3596,17 @@ export class DetailViewComponent implements OnInit, OnDestroy {
         findAndInsertWidgetViewMaps(
           this.widgetViewMaps,
           completeViewMap.view.body,
-          viewMapIds
+          viewMapIds,
         );
         findAndInsertWidgetViewMaps(
           this.widgetViewMaps,
           completeViewMap.view.header,
-          viewMapIds
+          viewMapIds,
         );
 
         viewMapIds.forEach((id: any) => {
           let matchingView = this.widgetViewMaps.find(
-            (map: any) => map._id == id
+            (map: any) => map._id == id,
           );
 
           if (matchingView)
@@ -3511,7 +3637,7 @@ export class DetailViewComponent implements OnInit, OnDestroy {
       this.genericViewMap = structuredClone(completeViewMap.view);
       this.commonService.setViewDetails(
         this.genericViewMap,
-        this.genericViewMapId
+        this.genericViewMapId,
       );
 
       const [
@@ -3531,10 +3657,10 @@ export class DetailViewComponent implements OnInit, OnDestroy {
         mapViewMaps(
           completeViewMap.view.body,
           this.otherViewMaps,
-          this.otherViewMapsMappedAgainstFieldId
+          this.otherViewMapsMappedAgainstFieldId,
         );
         this.commonService.setOtherViewMaps(
-          this.otherViewMapsMappedAgainstFieldId
+          this.otherViewMapsMappedAgainstFieldId,
         );
       }
 
@@ -3544,7 +3670,7 @@ export class DetailViewComponent implements OnInit, OnDestroy {
         fieldviews_id,
         true,
         element,
-        tabKeys
+        tabKeys,
       );
     }
   }
@@ -3555,7 +3681,7 @@ export class DetailViewComponent implements OnInit, OnDestroy {
     fieldviews_id: string[],
     isGeneric?: boolean,
     element?: FieldInterface,
-    tabKeys?: any
+    tabKeys?: any,
   ) {
     let newFieldFormat = newGETFormat(projection, '', [], query, '', '', '');
     const userCredentials = this.commonService.getUserCredentials();
@@ -3586,8 +3712,8 @@ export class DetailViewComponent implements OnInit, OnDestroy {
           isGeneric && this.commonReadSource != undefined
             ? this.commonReadSource
             : this.typeReadSource != undefined
-            ? this.typeReadSource
-            : readSource
+              ? this.typeReadSource
+              : readSource
         }`,
         collection: this.collection,
       };
@@ -3620,6 +3746,7 @@ export class DetailViewComponent implements OnInit, OnDestroy {
           if (this.resourceId === 'addResource') {
             const selectedElementData =
               this.commonService.getselectElementForAddResource();
+            console.log('SELECTED ELEMENT', selectedElementData);
             if (
               selectedElementData != null &&
               result.result.data[`${this.collection.slice(0, -1)}types_id`] ==
@@ -3644,7 +3771,7 @@ export class DetailViewComponent implements OnInit, OnDestroy {
               this.genericFields,
               this.genericFieldViews,
               this.genericdata,
-              true
+              true,
             );
           } else {
             this.fields = result.result.fields;
@@ -3654,34 +3781,34 @@ export class DetailViewComponent implements OnInit, OnDestroy {
               this.fields,
               this.fieldViews,
               this.data,
-              false
+              false,
             );
           }
           // makeGridsterPolicy()
           // ! softCode this later
           if (isGeneric) {
             this.genericGridsterPolicy['header'] = structuredClone(
-              this.genericViewMap.header
+              this.genericViewMap.header,
             ) as any;
           } else {
             this.gridsterPolicy['header'] = structuredClone(
-              this.viewMap.header
+              this.viewMap.header,
             ) as any;
           }
 
           if (isGeneric) {
             this.genericGridsterPolicy['body'] = structuredClone(
-              this.genericViewMap.body
+              this.genericViewMap.body,
             ) as any;
           } else {
             this.gridsterPolicy['body'] = structuredClone(
-              this.viewMap.body
+              this.viewMap.body,
             ) as any;
           }
           //This calculates the height of common container
           if (this.viewMap) {
             this.gridsterPolicy['footer'] = structuredClone(
-              this.viewMap['footer']
+              this.viewMap['footer'],
             );
           }
           if (isGeneric) {
@@ -3690,7 +3817,7 @@ export class DetailViewComponent implements OnInit, OnDestroy {
                 this.commonService.getNavbarPolicy()['body'];
               const field = findObjectByKey(
                 navbarPolicyBody,
-                this.navigationKey
+                this.navigationKey,
               );
               // this.genericdata['name'] = 'Add ' + field.name;
               // this.genericdata['name'] = 'Add ' + field.name;
@@ -3716,11 +3843,11 @@ export class DetailViewComponent implements OnInit, OnDestroy {
           if (isGeneric) {
             //! ASSUMING WIDGET TYPE 109
             this.widgetFieldsInCommon = result.result.fields.filter(
-              (obj: any) => obj.fType == 109
+              (obj: any) => obj.fType == 109,
             );
 
             this.widgetCardFieldsInCommon = result.result.fields.filter(
-              (obj: any) => obj.fType == 15
+              (obj: any) => obj.fType == 15,
             );
 
             //!THIS SHOULD BE OPTIMIZED LATER
@@ -3731,7 +3858,7 @@ export class DetailViewComponent implements OnInit, OnDestroy {
             ) {
               let canvasChilds = this.getCanvasChilds(
                 this.genericGridsterPolicy['body'],
-                this.canvasKeysInCommon[0]
+                this.canvasKeysInCommon[0],
               );
               //get all canvas keys and store their data
               this.canvasKeysInCommon.forEach((key: string) => {
@@ -3767,7 +3894,7 @@ export class DetailViewComponent implements OnInit, OnDestroy {
             //construct viewMap of widgets according to data
             viewMapIds.forEach((widgetCardId: any, index: number) => {
               let widgetCardField = this.widgetCardFieldsInCommon.filter(
-                (obj: any) => obj._id == widgetCardId
+                (obj: any) => obj._id == widgetCardId,
               )[0];
 
               let widgetCardWidgetId = widgetCardField.value;
@@ -3783,14 +3910,14 @@ export class DetailViewComponent implements OnInit, OnDestroy {
                 widgetCardViewMap.view.header,
                 structuredClone(widgetInsideFields),
                 result.result.fieldView,
-                structuredClone(widgetData)
+                structuredClone(widgetData),
               );
-              makeGridsterPolicy(
-                widgetCardViewMap.view.body,
-                structuredClone(widgetInsideFields),
-                result.result.fieldView,
-                widgetData
-              );
+              // makeGridsterPolicy(
+              //   widgetCardViewMap.view.body,
+              //   structuredClone(widgetInsideFields),
+              //   result.result.fieldView,
+              //   widgetData
+              // );
             });
 
             this.commonService.setWidgetData(this.widgetDataPerIdInCommon);
@@ -3802,11 +3929,11 @@ export class DetailViewComponent implements OnInit, OnDestroy {
           } else {
             //! ASSUMING WIDGET TYPE 109
             this.widgetFieldsInType = result.result.fields.filter(
-              (obj: any) => obj.fType == 109
+              (obj: any) => obj.fType == 109,
             );
 
             this.widgetCardFieldsInType = result.result.fields.filter(
-              (obj: any) => obj.fType == 15
+              (obj: any) => obj.fType == 15,
             );
 
             //!THIS SHOULD BE OPTIMIZED LATER
@@ -3816,7 +3943,7 @@ export class DetailViewComponent implements OnInit, OnDestroy {
               for (let key of this.canvasKeysInType) {
                 let individualCanvasChilds = this.getCanvasChilds(
                   this.gridsterPolicy['body'],
-                  key
+                  key,
                 );
                 canvasChilds = { ...canvasChilds, ...individualCanvasChilds };
               }
@@ -3855,7 +3982,7 @@ export class DetailViewComponent implements OnInit, OnDestroy {
             //construct viewMap of widgets according to data
             viewMapIds.forEach((widgetCardId: any, index: number) => {
               let widgetCardField = this.widgetCardFieldsInType.filter(
-                (obj: any) => obj._id == widgetCardId
+                (obj: any) => obj._id == widgetCardId,
               )[0];
 
               let widgetCardWidgetId = widgetCardField.value;
@@ -3882,14 +4009,14 @@ export class DetailViewComponent implements OnInit, OnDestroy {
                 widgetCardViewMap.view.header,
                 structuredClone(widgetInsideFields),
                 structuredClone(result.result.fieldView),
-                structuredClone(widgetData)
+                structuredClone(widgetData),
               );
-              makeGridsterPolicy(
-                widgetCardViewMap.view.body,
-                structuredClone(widgetInsideFields),
-                structuredClone(result.result.fieldView),
-                structuredClone(widgetData)
-              );
+              // makeGridsterPolicy(
+              //   widgetCardViewMap.view.body,
+              //   structuredClone(widgetInsideFields),
+              //   structuredClone(result.result.fieldView),
+              //   structuredClone(widgetData)
+              // );
             });
             //
 
@@ -3913,15 +4040,15 @@ export class DetailViewComponent implements OnInit, OnDestroy {
           if (this.genericGridsterPolicy) {
             this.foundValueTypeField = findObjectByKey(
               this.genericGridsterPolicy['body'],
-              'valueType'
+              'valueType',
             );
             this.commonService.setLabelButtonValueType(
-              this.foundValueTypeField?.fValue
+              this.foundValueTypeField?.fValue,
             );
             console.log(
               'foundValues',
               this.genericGridsterPolicy['body'],
-              this.foundValueTypeField
+              this.foundValueTypeField,
             );
           }
         },
@@ -3930,7 +4057,7 @@ export class DetailViewComponent implements OnInit, OnDestroy {
           this.commonService.setMagicModeLoaderListener(false);
 
           this.isLoading = false;
-        }
+        },
       );
     } else {
       this.isLoading = false;
@@ -4057,9 +4184,8 @@ export class DetailViewComponent implements OnInit, OnDestroy {
             .map((item: any) => `'${item}'`)
             .join(',')}]`;
           //!THESE KEYS ARE SUPPOSEDLY HARDCODED IN BACKEND AS WELL THAT IS WHY HARDCODING ON FRONTEND TOO
-          readData.fields[
-            'query'
-          ] = `parameters in ${parameter} and timeRange eq ${matchingWidget?.timeRange} and resourceId in ${resourceId} and source eq '${matchingWidget?.source}' and mathOperation eq '${matchingWidget?.mathOperation}'`;
+          readData.fields['query'] =
+            `parameters in ${parameter} and timeRange eq ${matchingWidget?.timeRange} and resourceId in ${resourceId} and source eq '${matchingWidget?.source}' and mathOperation eq '${matchingWidget?.mathOperation}'`;
 
           this.backendService.readWidget(readData).subscribe((read) => {
             let options = matchingWidget.options;
@@ -4067,7 +4193,7 @@ export class DetailViewComponent implements OnInit, OnDestroy {
             insertOptionsAndDataIntoWidget(
               widgetCardViewMap.view.body,
               field.key,
-              options
+              options,
             );
 
             this.commonService.setWidgetDataListener(widgetCard._id);
@@ -4095,7 +4221,7 @@ export class DetailViewComponent implements OnInit, OnDestroy {
           let matchingWidgetInData: any = [];
           this.canvasKeysInCommon.forEach((key: string) => {
             matchingWidgetInData = data[key].filter(
-              (obj: any) => obj._id == widgetValueInField
+              (obj: any) => obj._id == widgetValueInField,
             );
           });
           let matchingWidget = matchingWidgetInData[0];
@@ -4118,9 +4244,8 @@ export class DetailViewComponent implements OnInit, OnDestroy {
             .map((item: any) => `'${item}'`)
             .join(',')}]`;
           //!THESE KEYS ARE SUPPOSEDLY HARDCODED IN BACKEND AS WELL THAT IS WHY HARDCODING ON FRONTEND TOO
-          readData.fields[
-            'query'
-          ] = `parameters in ${parameter} and timeRange eq ${matchingWidget?.timeRange} and resourceId in ${resourceId} and source eq '${matchingWidget?.source}' and mathOperation eq '${matchingWidget?.mathOperation}'`;
+          readData.fields['query'] =
+            `parameters in ${parameter} and timeRange eq ${matchingWidget?.timeRange} and resourceId in ${resourceId} and source eq '${matchingWidget?.source}' and mathOperation eq '${matchingWidget?.mathOperation}'`;
 
           this.backendService.readWidget(readData).subscribe((read) => {
             let options = matchingWidget.options;
@@ -4128,7 +4253,7 @@ export class DetailViewComponent implements OnInit, OnDestroy {
             insertOptionsAndDataIntoWidget(
               widgetCardViewMap.view.body,
               field.key,
-              options
+              options,
             );
 
             this.commonService.setWidgetDataListener(widgetCard._id);
@@ -4173,7 +4298,7 @@ export class DetailViewComponent implements OnInit, OnDestroy {
       0,
       0,
       0,
-      this.commonService
+      this.commonService,
     );
 
     this.gridsterPolicy['body'] = structuredClone(this.viewMap.body) as any;
@@ -4191,7 +4316,7 @@ export class DetailViewComponent implements OnInit, OnDestroy {
         null,
         null,
         null,
-        'body'
+        'body',
       );
     }
     //
@@ -4206,7 +4331,7 @@ export class DetailViewComponent implements OnInit, OnDestroy {
       this.genericGridsterPolicy['body'],
       '1240',
       26,
-      []
+      [],
     );
 
     const isMagicEnabled = this.isMagicModeEnabled;
@@ -4217,7 +4342,7 @@ export class DetailViewComponent implements OnInit, OnDestroy {
         rowsBasedOnValRepresentation,
         '1240',
         isMagicEnabled,
-        this.commonService
+        this.commonService,
       );
       const maxHeight = Math.max(output.maxHeight[0], output.maxHeight[1]);
       containerObject['1240'].layout.rows = Math.ceil(maxHeight * 1.5) + 3;
@@ -4232,7 +4357,7 @@ export class DetailViewComponent implements OnInit, OnDestroy {
         this.gridsterPolicy['body'],
         '1240',
         26,
-        []
+        [],
       );
       const isMagicEnabled = this.isMagicModeEnabled;
 
@@ -4243,7 +4368,7 @@ export class DetailViewComponent implements OnInit, OnDestroy {
           rowsBasedOnValRepresentation,
           '1240',
           isMagicEnabled,
-          this.commonService
+          this.commonService,
         );
         const maxHeight = Math.max(output.maxHeight[0], output.maxHeight[1]);
         containerObject['1240'].layout.rows = Math.ceil(maxHeight * 1.5) + 5;
@@ -4253,7 +4378,7 @@ export class DetailViewComponent implements OnInit, OnDestroy {
 
   makeGenericPolicy() {
     this.genericGridsterPolicy['header'] = structuredClone(
-      this.genericViewMap.header
+      this.genericViewMap.header,
     ) as any;
     makeGridsterPolicy(
       this.genericGridsterPolicy['header'],
@@ -4263,7 +4388,7 @@ export class DetailViewComponent implements OnInit, OnDestroy {
       0,
       0,
       0,
-      this.commonService
+      this.commonService,
     );
 
     /**
@@ -4283,15 +4408,13 @@ export class DetailViewComponent implements OnInit, OnDestroy {
           const selectTypeElement =
             this.commonService.getselectElementForAddResource();
           if (this.genericGridsterPolicy['header'][gheader]) {
-            this.genericGridsterPolicy['header'][
-              gheader
-            ].fValue = `Add ${selectTypeElement?.name}`;
+            this.genericGridsterPolicy['header'][gheader].fValue =
+              `Add ${selectTypeElement?.name}`;
           }
 
           if (this.genericGridsterPolicy['header'][gheader]['1240']) {
-            this.genericGridsterPolicy['header'][gheader][
-              '1240'
-            ].fValue = `Add ${selectTypeElement?.name}`;
+            this.genericGridsterPolicy['header'][gheader]['1240'].fValue =
+              `Add ${selectTypeElement?.name}`;
           }
         }
         this.nameField = this.genericGridsterPolicy['header'][gheader];
@@ -4322,14 +4445,14 @@ export class DetailViewComponent implements OnInit, OnDestroy {
         { name: this.nameField.fValue },
         this.route.url.slice(
           this.route.url.indexOf('/') + 1,
-          this.route.url.indexOf('?')
+          this.route.url.indexOf('?'),
         ),
-        this.activatedRoute.snapshot.queryParams
+        this.activatedRoute.snapshot.queryParams,
       );
     }
 
     this.genericGridsterPolicy['body'] = structuredClone(
-      this.genericViewMap.body
+      this.genericViewMap.body,
     ) as any;
     makeGridsterPolicy(
       this.genericGridsterPolicy['body'],
@@ -4343,7 +4466,7 @@ export class DetailViewComponent implements OnInit, OnDestroy {
       null,
       null,
       null,
-      'genericBody'
+      'genericBody',
     );
   }
 
@@ -4355,17 +4478,17 @@ export class DetailViewComponent implements OnInit, OnDestroy {
       const differingValue = getNewValuesForDifferingKeys(
         formValues.oldValue,
         formValues.newValue,
-        false
+        false,
       );
 
       let keys = Object.keys(differingValue);
       let matchingFields = this.findMatchingFields(
         this.genericGridsterPolicy['body'],
-        keys
+        keys,
       );
       if (keys.length > 0) {
         matchingFields = matchingFields.concat(
-          this.findMatchingFields(this.gridsterPolicy['body'], keys)
+          this.findMatchingFields(this.gridsterPolicy['body'], keys),
         );
       }
       let errorMsg = FAILURE;
@@ -4382,7 +4505,7 @@ export class DetailViewComponent implements OnInit, OnDestroy {
             policyItem,
             differingValue,
             key,
-            this.snackBar
+            this.snackBar,
           );
           if (errorMsg === FAILURE) return;
         }
@@ -4420,7 +4543,7 @@ export class DetailViewComponent implements OnInit, OnDestroy {
                     error = true;
                     this.snackBar.openFromComponent(
                       ToasterComponent,
-                      showAPIStatus([], d.message, 'write')
+                      showAPIStatus([], d.message, 'write'),
                     );
                   }
                 });
@@ -4432,12 +4555,12 @@ export class DetailViewComponent implements OnInit, OnDestroy {
                   if (developerMode == true && developerAccess == false) {
                     developerMode = false;
                     this.commonService.setDeveloperModeSubscription(
-                      developerMode
+                      developerMode,
                     );
                   }
                   this.snackBar.openFromComponent(
                     ToasterComponent,
-                    showAPIStatus(result.data, result.message)
+                    showAPIStatus(result.data, result.message),
                   );
 
                   this.route.navigate(['/list'], {
@@ -4467,24 +4590,24 @@ export class DetailViewComponent implements OnInit, OnDestroy {
                   showAPIStatus(
                     [],
                     result.data[apiResponse.failedIndex || 0].message,
-                    'write'
-                  )
+                    'write',
+                  ),
                 );
               }
             },
             (error) => {
               this.snackBar.openFromComponent(
                 ToasterComponent,
-                showAPIStatus([], error.error.message)
+                showAPIStatus([], error.error.message),
               );
-            }
+            },
           );
         }
         console.log('Add Record has been called');
       } else {
         this.snackBar.openFromComponent(
           ToasterComponent,
-          showAPIStatus([], 'No data to save', 'write')
+          showAPIStatus([], 'No data to save', 'write'),
         );
       }
     } else {
@@ -4500,16 +4623,16 @@ export class DetailViewComponent implements OnInit, OnDestroy {
       const differingValue = getNewValuesForDifferingKeys(
         formValues.oldValue,
         formValues.newValue,
-        false
+        false,
       );
       let keys = Object.keys(differingValue);
       let matchingFields = this.findMatchingFields(
         this.genericGridsterPolicy['body'],
-        keys
+        keys,
       );
       if (keys.length > 0) {
         matchingFields = matchingFields.concat(
-          this.findMatchingFields(this.gridsterPolicy['body'], keys)
+          this.findMatchingFields(this.gridsterPolicy['body'], keys),
         );
       }
       let errorMsg = FAILURE;
@@ -4525,7 +4648,7 @@ export class DetailViewComponent implements OnInit, OnDestroy {
             policyItem,
             differingValue,
             key,
-            this.snackBar
+            this.snackBar,
           );
           if (errorMsg === FAILURE) return;
         }
@@ -4567,7 +4690,7 @@ export class DetailViewComponent implements OnInit, OnDestroy {
                 if (developerMode == true && developerAccess == false) {
                   developerMode = false;
                   this.commonService.setDeveloperModeSubscription(
-                    developerMode
+                    developerMode,
                   );
                 }
 
@@ -4576,14 +4699,14 @@ export class DetailViewComponent implements OnInit, OnDestroy {
                     error = true;
                     this.snackBar.openFromComponent(
                       ToasterComponent,
-                      showAPIStatus([], d.message, 'write')
+                      showAPIStatus([], d.message, 'write'),
                     );
                   }
                 });
                 if (!error) {
                   this.snackBar.openFromComponent(
                     ToasterComponent,
-                    showAPIStatus(result.data, result.message)
+                    showAPIStatus(result.data, result.message),
                   );
                   const qParams = this.activatedRoute.snapshot.queryParams;
                   this.route.navigate(['/list'], {
@@ -4608,7 +4731,7 @@ export class DetailViewComponent implements OnInit, OnDestroy {
                 } else {
                   this.snackBar.openFromComponent(
                     ToasterComponent,
-                    showAPIStatus([], result.data[0].message, 'write')
+                    showAPIStatus([], result.data[0].message, 'write'),
                   );
                 }
               } else {
@@ -4628,8 +4751,8 @@ export class DetailViewComponent implements OnInit, OnDestroy {
                   showAPIStatus(
                     [],
                     result.data[apiResponse.failedIndex || 0].message,
-                    'write'
-                  )
+                    'write',
+                  ),
                 );
               }
             },
@@ -4638,15 +4761,15 @@ export class DetailViewComponent implements OnInit, OnDestroy {
 
               this.snackBar.openFromComponent(
                 ToasterComponent,
-                showAPIStatus([], error.error.message)
+                showAPIStatus([], error.error.message),
               );
-            }
+            },
           );
         }
       } else {
         this.snackBar.openFromComponent(
           ToasterComponent,
-          showAPIStatus([], 'No data to save', 'write')
+          showAPIStatus([], 'No data to save', 'write'),
         );
       }
     } else {
@@ -4665,7 +4788,7 @@ export class DetailViewComponent implements OnInit, OnDestroy {
         //This function checks if that canvas is present in given viewMap
         let foundInCommon = returnFieldPresentInViewMap(
           element.resourceId,
-          this.genericGridsterPolicy['body']
+          this.genericGridsterPolicy['body'],
         );
         if (foundInCommon !== undefined) {
           canvasFoundInCommon = foundInCommon;
@@ -4675,7 +4798,7 @@ export class DetailViewComponent implements OnInit, OnDestroy {
       if (this.gridsterPolicy !== undefined && !this.noViewMapFound) {
         let foundInType = returnFieldPresentInViewMap(
           element.resourceId,
-          this.gridsterPolicy['body']
+          this.gridsterPolicy['body'],
         );
         if (foundInType !== undefined) {
           canvasFoundInType = foundInType;
@@ -4740,7 +4863,7 @@ export class DetailViewComponent implements OnInit, OnDestroy {
     console.log('change password called in detail view');
     const changePasswordDialog = this.dialog.open(
       ChangePasswordModalComponent,
-      { height: '29vh', width: '24vw' }
+      { height: '29vh', width: '24vw' },
     );
   }
   globalFetch(element: FieldInterface) {
@@ -4758,7 +4881,7 @@ export class DetailViewComponent implements OnInit, OnDestroy {
     const formValue = this.commonService.getGlobalFormValue();
     const differingValue = getNewValuesForDifferingKeys(
       formValue.oldValue,
-      formValue.newValue
+      formValue.newValue,
     );
     console.log('Global Submit has been called', formValue);
 
@@ -4771,11 +4894,11 @@ export class DetailViewComponent implements OnInit, OnDestroy {
     //do validations and only then update
     let matchingFields = this.findMatchingFields(
       this.genericGridsterPolicy['body'],
-      keysArray
+      keysArray,
     );
     if (keysArray.length > 0) {
       matchingFields = matchingFields.concat(
-        this.findMatchingFields(this.gridsterPolicy['body'], keysArray)
+        this.findMatchingFields(this.gridsterPolicy['body'], keysArray),
       );
     }
 
@@ -4792,7 +4915,7 @@ export class DetailViewComponent implements OnInit, OnDestroy {
             policyItem,
             differingValue,
             key,
-            this.snackBar
+            this.snackBar,
           );
           if (errorMsg === FAILURE) return;
         }
@@ -4865,15 +4988,15 @@ export class DetailViewComponent implements OnInit, OnDestroy {
 
             this.snackBar.openFromComponent(
               ToasterComponent,
-              showAPIStatus(result.data, result.message)
+              showAPIStatus(result.data, result.message),
             );
           } else {
             this.snackBar.openFromComponent(
               ToasterComponent,
               showAPIStatus(
                 [],
-                result.data[apiResponse.failedIndex || 0].message
-              )
+                result.data[apiResponse.failedIndex || 0].message,
+              ),
             );
           }
         },
@@ -4892,9 +5015,9 @@ export class DetailViewComponent implements OnInit, OnDestroy {
           }
           this.snackBar.openFromComponent(
             ToasterComponent,
-            showAPIStatus([], '')
+            showAPIStatus([], ''),
           );
-        }
+        },
       );
     }
     return;
@@ -4902,7 +5025,7 @@ export class DetailViewComponent implements OnInit, OnDestroy {
 
   findMatchingFields(
     policy: { [key: string]: FieldInterface },
-    keys: string[]
+    keys: string[],
   ): { [key: string]: FieldInterface }[] {
     let result: { [key: string]: FieldInterface }[] = []; // Result is now an array of objects
 
@@ -4964,7 +5087,7 @@ export class DetailViewComponent implements OnInit, OnDestroy {
       },
       (error: any) => {
         console.log('!! error from delete');
-      }
+      },
     );
   }
 
@@ -4986,7 +5109,7 @@ export class DetailViewComponent implements OnInit, OnDestroy {
       (result) => {
         this.removeWidgetFromViewMap(policy);
       },
-      (error: any) => {}
+      (error: any) => {},
     );
   }
 
@@ -4996,25 +5119,25 @@ export class DetailViewComponent implements OnInit, OnDestroy {
     if (policy.fieldviews_id) {
       let presentInCommon = this.checkIfFieldViewIsPresentInViewMap(
         this.entireCommonViewMap.view.body,
-        policy.fieldviews_id
+        policy.fieldviews_id,
       );
 
       let presentInType = this.checkIfFieldViewIsPresentInViewMap(
         this.entireTypeViewMap.view.body,
-        policy.fieldviews_id
+        policy.fieldviews_id,
       );
 
       //field view could be present in either of the viewMaps
       if (presentInCommon && !presentInType) {
         removedFieldViewId = removeFromViewMap(
           this.entireCommonViewMap.view['body'],
-          policy.fieldviews_id
+          policy.fieldviews_id,
         );
         updatedViewMap = this.entireCommonViewMap;
       } else if (!presentInCommon && presentInType) {
         removedFieldViewId = removeFromViewMap(
           this.entireTypeViewMap.view['body'],
-          policy.fieldviews_id
+          policy.fieldviews_id,
         );
         updatedViewMap = this.entireTypeViewMap;
       }
@@ -5042,19 +5165,19 @@ export class DetailViewComponent implements OnInit, OnDestroy {
                 policy,
                 updatedViewMap,
                 presentInCommon,
-                presentInType
+                presentInType,
               );
             } else {
               this.snackBar.openFromComponent(
                 ToasterComponent,
                 showAPIStatus(
                   [],
-                  result.data[apiResponse.failedIndex || 0].message
-                )
+                  result.data[apiResponse.failedIndex || 0].message,
+                ),
               );
             }
           },
-          (error: any) => {}
+          (error: any) => {},
         );
       }
     }
@@ -5064,7 +5187,7 @@ export class DetailViewComponent implements OnInit, OnDestroy {
     policy: any,
     viewMap: any,
     presentInCommon: boolean,
-    presentInType: boolean
+    presentInType: boolean,
   ) {
     let widgetIds: any = [];
     let widgetCardFields: any = [];
@@ -5110,18 +5233,21 @@ export class DetailViewComponent implements OnInit, OnDestroy {
         } else {
           this.snackBar.openFromComponent(
             ToasterComponent,
-            showAPIStatus([], result.data[apiResponse.failedIndex || 0].message)
+            showAPIStatus(
+              [],
+              result.data[apiResponse.failedIndex || 0].message,
+            ),
           );
         }
         // this.mockGetViewMap();
       },
-      (error) => {}
+      (error) => {},
     );
   }
 
   checkIfFieldViewIsPresentInViewMap(
     viewMap: any,
-    fieldviews_id: string
+    fieldviews_id: string,
   ): boolean {
     for (let key in viewMap) {
       if (viewMap.hasOwnProperty(key)) {
@@ -5134,7 +5260,7 @@ export class DetailViewComponent implements OnInit, OnDestroy {
         if (viewMap[key].childs) {
           const result = this.checkIfFieldViewIsPresentInViewMap(
             viewMap[key].childs,
-            fieldviews_id
+            fieldviews_id,
           );
           if (result) {
             return true; // Return true if found in recursion
@@ -5154,13 +5280,13 @@ export class DetailViewComponent implements OnInit, OnDestroy {
     fieldviews_id: string[],
     tabInfo: any,
     isGeneric?: boolean,
-    element?: FieldInterface
+    element?: FieldInterface,
   ) {
     console.log(
       '$getting generic view map',
       isGeneric,
       structuredClone(element),
-      tabInfo
+      tabInfo,
     );
     let newFieldFormat = newGETFormat(projection, '', [], query, '', '', '');
     const userCredentials = this.commonService.getUserCredentials();
@@ -5194,7 +5320,7 @@ export class DetailViewComponent implements OnInit, OnDestroy {
               this.genericFields,
               this.genericFieldViews,
               this.genericdata,
-              true
+              true,
             );
           } else {
             this.fields.concat(result.result.fields);
@@ -5204,7 +5330,7 @@ export class DetailViewComponent implements OnInit, OnDestroy {
               this.fields,
               this.fieldViews,
               this.data,
-              false
+              false,
             );
           }
           // makeGridsterPolicy()
@@ -5221,7 +5347,7 @@ export class DetailViewComponent implements OnInit, OnDestroy {
               0,
               0,
               0,
-              this.commonService
+              this.commonService,
             );
 
             const containerArray = findObjectWithValRepresentation(
@@ -5230,7 +5356,7 @@ export class DetailViewComponent implements OnInit, OnDestroy {
               ]['childs'][tabInfo.tabKey].childs,
               '1240',
               26,
-              []
+              [],
             );
             const isMagicEnabled = this.commonService.getMagicMode();
             // containerKeys.forEach((key) => {
@@ -5240,11 +5366,11 @@ export class DetailViewComponent implements OnInit, OnDestroy {
                 rowsBasedOnValRepresentation,
                 '1240',
                 isMagicEnabled,
-                this.commonService
+                this.commonService,
               );
               const maxHeight = Math.max(
                 output.maxHeight[0],
-                output.maxHeight[1]
+                output.maxHeight[1],
               );
               containerObject['1240'].layout.rows =
                 Math.ceil(maxHeight * 1.5) + 5;
@@ -5272,7 +5398,7 @@ export class DetailViewComponent implements OnInit, OnDestroy {
               null,
               null,
               null,
-              'body'
+              'body',
             );
             const containerArray = findObjectWithValRepresentation(
               this.gridsterPolicy['body'][tabInfo.tabContainerId]['1240'][
@@ -5280,7 +5406,7 @@ export class DetailViewComponent implements OnInit, OnDestroy {
               ][tabInfo.tabKey].childs,
               '1240',
               26,
-              []
+              [],
             );
             const isMagicEnabled = this.commonService.getMagicMode();
             // containerKeys.forEach((key) => {
@@ -5290,11 +5416,11 @@ export class DetailViewComponent implements OnInit, OnDestroy {
                 rowsBasedOnValRepresentation,
                 '1240',
                 isMagicEnabled,
-                this.commonService
+                this.commonService,
               );
               const maxHeight = Math.max(
                 output.maxHeight[0],
-                output.maxHeight[1]
+                output.maxHeight[1],
               );
               containerObject['1240'].layout.rows =
                 Math.ceil(maxHeight * 1.5) + 5;
@@ -5315,7 +5441,7 @@ export class DetailViewComponent implements OnInit, OnDestroy {
           this.commonService.setMagicModeLoaderListener(false);
 
           this.isLoading = false;
-        }
+        },
       );
     } else {
       this.isLoading = false;
@@ -5336,7 +5462,7 @@ export class DetailViewComponent implements OnInit, OnDestroy {
   throwError(message: string) {
     this.snackBar.openFromComponent(
       ToasterComponent,
-      showAPIStatus([], message)
+      showAPIStatus([], message),
     );
   }
   isNumeric(str: string) {
@@ -5396,7 +5522,7 @@ export class DetailViewComponent implements OnInit, OnDestroy {
     element: any,
     url: any,
     queryParams: any,
-    popped?: BreadcrumbInterface[]
+    popped?: BreadcrumbInterface[],
   ) {
     const crumb = { name: element.name, url: url, params: queryParams };
 
@@ -5405,12 +5531,12 @@ export class DetailViewComponent implements OnInit, OnDestroy {
       'Main component.ts common setBreadCrumb ',
       this.breadcrumb,
       ' crumb ',
-      crumb
+      crumb,
     );
     if (
       compareUrlAndObject(
         this.route.url,
-        this.breadcrumb[this.breadcrumb.length - 2]
+        this.breadcrumb[this.breadcrumb.length - 2],
       )
     ) {
       console.log('Detail component common if condition');
@@ -5488,7 +5614,7 @@ export class DetailViewComponent implements OnInit, OnDestroy {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({ testName, subTestName }),
-        }
+        },
       );
 
       if (response.ok) {

@@ -1319,15 +1319,18 @@ export class ListViewComponent implements OnInit {
           name: 'Retrieve',
           key: 'saveCurrentFilter',
           disabled: false,
-          theme: {
-            border: '1px solid #326EE9 !important',
-            'font-family': 'poppins',
-            '--btn-hover-color': '#F8F9FA',
-            '--btn-click-color': '#E9ECEF',
-            '--button-disabled-color': 'yellow  ',
+          1240: {
+            theme: {
+              border: '1px solid #326EE9 !important',
+              'font-family': 'poppins',
+              '--btn-hover-color': '#F8F9FA',
+              '--btn-click-color': '#E9ECEF',
+              '--button-disabled-color': 'yellow  ',
+            },
+            isVisible: true,
+            // fIcon: 'publish',
+            valRepresentation: 2,
           },
-          // fIcon: 'publish',
-          valRepresentation: 2,
         },
       },
     });

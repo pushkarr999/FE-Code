@@ -12,7 +12,6 @@ import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
 import { CommonService } from 'src/app/core/commonServices/common.service';
 import {
   AFFECTED_ACTION,
-  HARDCODE_AFFECTED,
   VISIBILITY_ENUM,
 } from 'src/app/utilities/constants/constants';
 import { isNotPresent, isPresent, updateJSON } from 'src/app/utilities/helpers';
@@ -42,7 +41,6 @@ export class ToggleComponent
   @Input() isInsideForm = false;
   @Input() tableInput!: any;
   @Input() inMagicModal: boolean = false;
-  hardcodeAffectedSubscription!: Subscription;
   @Input() set fValue(value: boolean) {
     // console.log("Checking fValue and value before setting it to onchange", this.element.fValue, value)
     this.onChange(value);
@@ -73,29 +71,6 @@ export class ToggleComponent
     //   console.log('yesse', this.element.label);
     // }
 
-    //THIS IS FOR HARDCODE AFFECTED
-    let objectKeys = Object.keys(HARDCODE_AFFECTED);
-    let isHardCodeAffected = false;
-    for (let key of objectKeys) {
-      if (HARDCODE_AFFECTED[key].change.includes(this.element.key)) {
-        isHardCodeAffected = true;
-      }
-    }
-    if (isHardCodeAffected) {
-      this.hardcodeAffectedSubscription = this.commonService
-        .getHardCodeAffected()
-        .subscribe((value: any) => {
-          if (value.type == 'valuechange' && value.key == this.element.key) {
-            this.element.fValue = value.value;
-            this.onChange(value.value);
-            this.valueChange.emit({
-              value: value.value,
-              key: this.element.key,
-            });
-          }
-        });
-    }
-
     //if this is a table textbox then deep copy the reference of row
     if (this.tableInput != undefined) {
       this.element = structuredClone(this.element);
@@ -106,7 +81,7 @@ export class ToggleComponent
     //!WHAT WAS THIS USED FOR
     //! used for dashboard canvas
     let toggleValue = this.commonService.getCanvasState(
-      this.element.key as string
+      this.element.key as string,
     );
     // console.log('$toggleOnInit ', this.element, toggleValue, this.inDashboard);
     if (
@@ -168,7 +143,7 @@ export class ToggleComponent
             this.element.name,
             table._id,
             this.rowId,
-            this.tableId
+            this.tableId,
           );
           console.log('$VALUS SETTOGGLE ', table, this.tableId, this.element);
 
@@ -195,10 +170,10 @@ export class ToggleComponent
 
                     if (isCaptionVisible) {
                       const trueOption = valueOptions.find(
-                        (option) => option.key == true
+                        (option) => option.key == true,
                       );
                       const falseOption = valueOptions.find(
-                        (option) => option.key == false
+                        (option) => option.key == false,
                       );
 
                       if (this.element.fValue) {
@@ -271,16 +246,7 @@ export class ToggleComponent
         }
       }
     }
-    if (this.element.key) {
-      if (HARDCODE_AFFECTED.hasOwnProperty(this.element.key)) {
-        this.commonService.setHardCodeAffected({
-          changed: this.element.key,
-          type: this.element.type,
-          value: null,
-          action: 'change',
-        });
-      }
-    }
+
     this.onChange(value);
     this.commonService.setCanvasState(this.element.key as string, value);
   }

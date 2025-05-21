@@ -1,6 +1,13 @@
 <div *ngIf="element.fValue !== undefined" class="imageClass">
   <img
+    *ngIf="element.url == undefined || element.url == null"
     [src]="'../../../../../assets/images/' + element.fValue"
+    [customStyle]="element"
+  />
+
+  <img
+    *ngIf="element.url != undefined || element.url != null"
+    [src]="element.fValue"
     [customStyle]="element"
   />
 </div>
