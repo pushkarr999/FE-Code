@@ -398,7 +398,7 @@ export class DetailViewComponent implements OnInit, OnDestroy {
           if (element.changed == 'reprtResSrc' && element.type == 'meterlog') {
             //THIS IS FOR FIELDDTYPE
             let fieldDType = findObjectByKey(
-              this.gridsterPolicy['body'],
+              this.genericGridsterPolicy['body'],
               'dtType'
             );
 
@@ -466,14 +466,24 @@ export class DetailViewComponent implements OnInit, OnDestroy {
 
               let getNewFormValue =
                 this.commonService.getGlobalFormValue().newValue[
-                  'reportfilters23'
+                  'commonfilters'
                 ] || {};
               getNewFormValue['dtType'] = [];
+              this.commonService.setGlobalFormNewValue(
+                'commonfilters',
+                getNewFormValue
+              );
+
+              getNewFormValue =
+                this.commonService.getGlobalFormValue().newValue[
+                  'reportfilters23'
+                ] || {};
               getNewFormValue['filters'] = '';
               this.commonService.setGlobalFormNewValue(
                 'reportfilters23',
                 getNewFormValue
               );
+
               getNewFormValue =
                 this.commonService.getGlobalFormValue().newValue['column'] ||
                 {};
@@ -503,19 +513,21 @@ export class DetailViewComponent implements OnInit, OnDestroy {
                 );
 
                 //---------------get dtType
-                let dtTypeValue = ['00000000'];
+                let dtTypeValue = [];
                 let formValue = this.commonService.getGlobalFormValue();
-                let newFormValue = formValue['newValue'].reportfilters23.dtType;
-                let oldFormValue = formValue['oldValue'].reportfilters23.dtType;
+                let newFormValue = formValue['newValue'].commonfilters.dtType;
+                let oldFormValue = formValue['oldValue'].commonfilters.dtType;
 
                 if (newFormValue) {
                   dtTypeValue = newFormValue;
-                  dtTypeValue.push('00000000');
+                  if (dtTypeValue.length > 0) dtTypeValue.push('00000000');
                 } else if (oldFormValue) {
-                  dtTypeValue = ['00000000'];
+                  if (oldFormValue.length > 0) dtTypeValue = ['00000000'];
                   for (let val of oldFormValue) {
                     if (val['_id']) {
                       dtTypeValue.push(val['_id']);
+                    } else if (typeof val != 'object') {
+                      dtTypeValue.push(val);
                     }
                   }
                 }
@@ -534,25 +546,35 @@ export class DetailViewComponent implements OnInit, OnDestroy {
                     dbConfigTypeArray.push(dType + '_pd');
                   }
 
-                  fieldFilters.relation.expr = `typeId in [${dtTypeValue.map(
-                    (item: any) => {
-                      return `'${item?._id || item?.key || item}'`;
-                    }
-                  )}] and dbConfig.source in [${dbConfigTypeArray
-                    .filter((item: any) => item !== '')
-                    .map(
-                      (item: any) => `'${item}'`
-                    )}] and key nin ['check','name','_id']`;
+                  if (dtTypeValue.length > 0) {
+                    fieldFilters.relation.expr = `typeId in [${dtTypeValue.map(
+                      (item: any) => {
+                        return `'${item?._id || item?.key || item}'`;
+                      }
+                    )}] and dbConfig.source in [${dbConfigTypeArray
+                      .filter((item: any) => item !== '')
+                      .map(
+                        (item: any) => `'${item}'`
+                      )}] and key nin ['check','name','_id']`;
 
-                  //for fields
-                  fieldFields.relation.expr = `typeId in [${dtTypeValue.map(
-                    (item: any) => {
-                      return `'${item?._id || item?.key || item}'`;
-                    }
-                  )}] and dbConfig.source eq '${
-                    matchingType12.key
-                  }' and key nin ['id','time'] and dbConfig.dbType eq 1`;
+                    //for fields
+                    fieldFields.relation.expr = `typeId in [${dtTypeValue.map(
+                      (item: any) => {
+                        return `'${item?._id || item?.key || item}'`;
+                      }
+                    )}] and dbConfig.source eq '${
+                      matchingType12.key
+                    }' and key nin ['id','time'] and dbConfig.dbType eq 1`;
+                  } else {
+                    fieldFilters.relation.expr = `dbConfig.source in [${dbConfigTypeArray
+                      .filter((item: any) => item !== '')
+                      .map(
+                        (item: any) => `'${item}'`
+                      )}] and key nin ['check','name','_id']`;
 
+                    //for fields
+                    fieldFields.relation.expr = `dbConfig.source eq '${matchingType12.key}' and key nin ['id','time'] and dbConfig.dbType eq 1`;
+                  }
                   console.log('$HARDCODE FIELDS FOUND MATCHING TYPE');
                 } else {
                   if (
@@ -582,33 +604,46 @@ export class DetailViewComponent implements OnInit, OnDestroy {
                       for (let dType of dtTypeValue) {
                         dbConfigTypeArray.push(dType + '_pd');
                       }
-                      //for filters
-                      fieldFilters.relation.expr = `typeId in [${dtTypeValue.map(
-                        (item: any) => {
-                          return `'${item?._id || item?.key || item}'`;
-                        }
-                      )}] and dbConfig.source in [${dbConfigTypeArray
-                        .filter((item: any) => item !== '')
-                        .map(
-                          (item: any) => `'${item}'`
-                        )}] and key nin ['check','name','_id']`;
 
-                      //for fields
-                      fieldFields.relation.expr = `typeId in [${dtTypeValue.map(
-                        (item: any) => {
-                          return `'${item?._id || item?.key || item}'`;
-                        }
-                      )}] and dbConfig.source eq '${
-                        matchingType12.key
-                      }' and key nin ['id','time'] and dbConfig.dbType eq 1`;
+                      if (dtTypeValue.length > 0) {
+                        //for filters
+                        fieldFilters.relation.expr = `typeId in [${dtTypeValue.map(
+                          (item: any) => {
+                            return `'${item?._id || item?.key || item}'`;
+                          }
+                        )}] and dbConfig.source in [${dbConfigTypeArray
+                          .filter((item: any) => item !== '')
+                          .map(
+                            (item: any) => `'${item}'`
+                          )}] and key nin ['check','name','_id']`;
+
+                        //for fields
+                        fieldFields.relation.expr = `typeId in [${dtTypeValue.map(
+                          (item: any) => {
+                            return `'${item?._id || item?.key || item}'`;
+                          }
+                        )}] and dbConfig.source eq '${
+                          matchingType12.key
+                        }' and key nin ['id','time'] and dbConfig.dbType eq 1`;
+                      } else {
+                        //for filters
+                        fieldFilters.relation.expr = `dbConfig.source in [${dbConfigTypeArray
+                          .filter((item: any) => item !== '')
+                          .map(
+                            (item: any) => `'${item}'`
+                          )}] and key nin ['check','name','_id']`;
+
+                        //for fields
+                        fieldFields.relation.expr = `dbConfig.source eq '${matchingType12.key}' and key nin ['id','time'] and dbConfig.dbType eq 1`;
+                      }
                     } else {
                       fieldDType.edit.isEditable = false;
                       fieldDType.relation.source = 'fields';
 
                       //for filters
-                      fieldFilters.relation.expr = `typeId in ['00000000'] and dbConfig.source eq '${matchingType12.key}' and key nin ['check','name','_id']`;
+                      fieldFilters.relation.expr = `dbConfig.source eq '${matchingType12.key}' and key nin ['check','name','_id']`;
 
-                      fieldFields.relation.expr = `typeId in ['00000000'] and dbConfig.source eq '${matchingType12.key}' and key nin ['id','time'] and dbConfig.dbType eq 1`;
+                      fieldFields.relation.expr = `dbConfig.source eq '${matchingType12.key}' and key nin ['id','time'] and dbConfig.dbType eq 1`;
                     }
                   } else {
                     fieldDType.edit.isEditable = false;
@@ -616,7 +651,7 @@ export class DetailViewComponent implements OnInit, OnDestroy {
                     fieldDType.relation.source = 'fields';
 
                     //for filters
-                    fieldFilters.relation.expr = `typeId in ['00000000'] and dbConfig.source eq '${matchingType12.key}' and key nin ['check','name','_id']`;
+                    fieldFilters.relation.expr = `dbConfig.source eq '${matchingType12.key}' and key nin ['check','name','_id']`;
                   }
                 }
 
@@ -684,7 +719,7 @@ export class DetailViewComponent implements OnInit, OnDestroy {
               getNewFormValue =
                 this.commonService.getGlobalFormValue().newValue['column'] ||
                 {};
-              getNewFormValue['fieldVal'] = '';
+              getNewFormValue['fieldVal'] = [];
               this.commonService.setGlobalFormNewValue(
                 'column',
                 getNewFormValue
@@ -694,10 +729,8 @@ export class DetailViewComponent implements OnInit, OnDestroy {
             let reprtResSrc: any = '';
             let matchingId = '';
             let formValue = this.commonService.getGlobalFormValue();
-            let newFormValue =
-              formValue['newValue'].reportfilters23.reprtResSrc;
-            let oldFormValue =
-              formValue['oldValue'].reportfilters23.reprtResSrc;
+            let newFormValue = formValue['newValue'].commonfilters.reprtResSrc;
+            let oldFormValue = formValue['oldValue'].commonfilters.reprtResSrc;
             if (newFormValue) {
               matchingId = newFormValue;
             } else {
@@ -715,7 +748,7 @@ export class DetailViewComponent implements OnInit, OnDestroy {
 
             if (element.value && Array.isArray(element.value)) {
               let typeId = structuredClone(element.value);
-              typeId.push('00000000');
+              if (typeId.length > 0) typeId.push('00000000');
 
               let dbConfigTypeArray = [reprtResSrc];
               for (let dType of typeId) {
@@ -725,32 +758,43 @@ export class DetailViewComponent implements OnInit, OnDestroy {
                   dbConfigTypeArray.push(dType + '_pd');
                 }
               }
-              fieldFilters.relation.expr = `typeId in [${typeId.map(
-                (item: any) => {
-                  return `'${item?._id || item?.key || item}'`;
-                }
-              )}] and dbConfig.source in [${dbConfigTypeArray
-                .filter((item: any) => item !== '')
-                .map(
-                  (item: any) => `'${item}'`
-                )}] and key nin ['check','name','_id']`;
 
-              fieldFields.relation.expr = `typeId in [${typeId.map(
-                (item: any) => {
-                  return `'${item?._id || item?.key || item}'`;
-                }
-              )}] and dbConfig.source eq '${reprtResSrc}' and key nin ['time','id'] and dbConfig.dbType eq 1`;
+              if (typeId.length > 0) {
+                fieldFilters.relation.expr = `typeId in [${typeId.map(
+                  (item: any) => {
+                    return `'${item?._id || item?.key || item}'`;
+                  }
+                )}] and dbConfig.source in [${dbConfigTypeArray
+                  .filter((item: any) => item !== '')
+                  .map(
+                    (item: any) => `'${item}'`
+                  )}] and key nin ['check','name','_id']`;
+
+                fieldFields.relation.expr = `typeId in [${typeId.map(
+                  (item: any) => {
+                    return `'${item?._id || item?.key || item}'`;
+                  }
+                )}] and dbConfig.source eq '${reprtResSrc}' and key nin ['time','id'] and dbConfig.dbType eq 1`;
+              } else {
+                fieldFilters.relation.expr = `dbConfig.source in [${dbConfigTypeArray
+                  .filter((item: any) => item !== '')
+                  .map(
+                    (item: any) => `'${item}'`
+                  )}] and key nin ['check','name','_id']`;
+
+                fieldFields.relation.expr = `dbConfig.source eq '${reprtResSrc}' and key nin ['time','id'] and dbConfig.dbType eq 1`;
+              }
             } else {
-              fieldFilters.relation.expr = `typeId in ['00000000'] and dbConfig.source eq '${reprtResSrc}' and key nin ['check','name','_id']`;
+              fieldFilters.relation.expr = `dbConfig.source eq '${reprtResSrc}' and key nin ['check','name','_id']`;
 
-              fieldFields.relation.expr = `typeId in ['00000000'] and dbConfig.source eq '${reprtResSrc}' and key nin ['time','id'] and dbConfig.dbType eq 1`;
+              fieldFields.relation.expr = `dbConfig.source eq '${reprtResSrc}' and key nin ['time','id'] and dbConfig.dbType eq 1`;
             }
           }
 
           if (element.changed == 'reprtResSrc' && element.type == 'matrix') {
             //THIS IS FOR FIELDDTYPE
             let fieldDType = findObjectByKey(
-              this.gridsterPolicy['body'],
+              this.genericGridsterPolicy['body'],
               'dtType'
             );
 
@@ -784,6 +828,12 @@ export class DetailViewComponent implements OnInit, OnDestroy {
               'columnValues'
             );
 
+            //THIS IS FOR COLUMNVALUES
+            let fieldOperation = findObjectByKey(
+              this.gridsterPolicy['body'],
+              'operation'
+            );
+
             //do this if it is onchange
             if (element.action == 'change') {
               fieldDType['1240'].fValue = [];
@@ -803,6 +853,15 @@ export class DetailViewComponent implements OnInit, OnDestroy {
                 key: 'filters',
               });
               this.data['filters'] = '';
+
+              fieldOperation['1240'].fValue = '';
+              fieldOperation.fValue = '';
+              this.commonService.setHardCodeAffected({
+                type: 'valuechange',
+                value: '',
+                key: 'operation',
+              });
+              this.data['operation'] = '';
 
               fieldParams['1240'].fValue = [];
               fieldParams.fValue = [];
@@ -843,18 +902,20 @@ export class DetailViewComponent implements OnInit, OnDestroy {
               //this is for resetting form values
               let getNewFormValue =
                 this.commonService.getGlobalFormValue().newValue[
-                  'reportfilters123'
+                  'commonfilters'
                 ] || {};
               getNewFormValue['dtType'] = [];
               this.commonService.setGlobalFormNewValue(
-                'reportfilters123',
+                'commonfilters',
                 getNewFormValue
               );
+
               getNewFormValue =
                 this.commonService.getGlobalFormValue().newValue[
                   'filtersform123'
                 ] || {};
               getNewFormValue['filters'] = '';
+              getNewFormValue['operation'] = '';
               this.commonService.setGlobalFormNewValue(
                 'filtersform123',
                 getNewFormValue
@@ -903,21 +964,21 @@ export class DetailViewComponent implements OnInit, OnDestroy {
                 );
 
                 //---------------get dtType
-                let dtTypeValue = ['00000000'];
+                let dtTypeValue = [];
                 let formValue = this.commonService.getGlobalFormValue();
-                let newFormValue =
-                  formValue['newValue'].reportfilters123.dtType;
-                let oldFormValue =
-                  formValue['oldValue'].reportfilters123.dtType;
+                let newFormValue = formValue['newValue'].commonfilters.dtType;
+                let oldFormValue = formValue['oldValue'].commonfilters.dtType;
 
                 if (newFormValue) {
                   dtTypeValue = newFormValue;
-                  dtTypeValue.push('00000000');
+                  if (dtTypeValue.length > 0) dtTypeValue.push('00000000');
                 } else if (oldFormValue) {
-                  dtTypeValue = ['00000000'];
+                  if (oldFormValue.length > 0) dtTypeValue = ['00000000'];
                   for (let val of oldFormValue) {
                     if (val['_id']) {
                       dtTypeValue.push(val['_id']);
+                    } else if (typeof val != 'object') {
+                      dtTypeValue.push(val);
                     }
                   }
                 }
@@ -934,26 +995,38 @@ export class DetailViewComponent implements OnInit, OnDestroy {
                   for (let dType of dtTypeValue) {
                     dbConfigSourceArray.push(dType + '_pd');
                   }
-                  //for filters
-                  fieldFilters.relation.expr = `typeId in [${dtTypeValue.map(
-                    (item: any) => {
-                      return `'${item?._id || item?.key || item}'`;
-                    }
-                  )}] and dbConfig.source in [${dbConfigSourceArray
-                    .filter((item: any) => item !== '')
-                    .map(
-                      (item: any) => `'${item}'`
-                    )}] and key nin ['check','name','_id']`;
 
-                  //for fields
-                  fieldFields.relation.expr = `typeId in [${dtTypeValue.map(
-                    (item: any) => {
-                      return `'${item?._id || item?.key || item}'`;
-                    }
-                  )}] and dbConfig.source eq '${
-                    matchingType12.key
-                  }' and key nin ['id','time'] and dbConfig.dbType eq 1`;
+                  if (dtTypeValue.length > 0) {
+                    //for filters
+                    fieldFilters.relation.expr = `typeId in [${dtTypeValue.map(
+                      (item: any) => {
+                        return `'${item?._id || item?.key || item}'`;
+                      }
+                    )}] and dbConfig.source in [${dbConfigSourceArray
+                      .filter((item: any) => item !== '')
+                      .map(
+                        (item: any) => `'${item}'`
+                      )}] and key nin ['check','name','_id']`;
 
+                    //for fields
+                    fieldFields.relation.expr = `typeId in [${dtTypeValue.map(
+                      (item: any) => {
+                        return `'${item?._id || item?.key || item}'`;
+                      }
+                    )}] and dbConfig.source eq '${
+                      matchingType12.key
+                    }' and key nin ['id','time'] and dbConfig.dbType eq 1`;
+                  } else {
+                    //for filters
+                    fieldFilters.relation.expr = `dbConfig.source in [${dbConfigSourceArray
+                      .filter((item: any) => item !== '')
+                      .map(
+                        (item: any) => `'${item}'`
+                      )}] and key nin ['check','name','_id']`;
+
+                    //for fields
+                    fieldFields.relation.expr = `dbConfig.source eq '${matchingType12.key}' and key nin ['id','time'] and dbConfig.dbType eq 1`;
+                  }
                   console.log('$HARDCODE FIELDS FOUND MATCHING TYPE');
                 } else {
                   if (
@@ -983,33 +1056,46 @@ export class DetailViewComponent implements OnInit, OnDestroy {
                       for (let dType of dtTypeValue) {
                         dbConfigSourceArray.push(dType + '_pd');
                       }
-                      //for filters
-                      fieldFilters.relation.expr = `typeId in [${dtTypeValue.map(
-                        (item: any) => {
-                          return `'${item?._id || item?.key || item}'`;
-                        }
-                      )}] and dbConfig.source in [${dbConfigSourceArray
-                        .filter((item: any) => item !== '')
-                        .map(
-                          (item: any) => `'${item}'`
-                        )}] and key nin ['check','name','_id']`;
 
-                      //for fields
-                      fieldFields.relation.expr = `typeId in [${dtTypeValue.map(
-                        (item: any) => {
-                          return `'${item?._id || item?.key || item}'`;
-                        }
-                      )}] and dbConfig.source eq '${
-                        matchingType12.key
-                      }' and key nin ['id','time'] and dbConfig.dbType eq 1`;
+                      if (dtTypeValue.length > 0) {
+                        //for filters
+                        fieldFilters.relation.expr = `typeId in [${dtTypeValue.map(
+                          (item: any) => {
+                            return `'${item?._id || item?.key || item}'`;
+                          }
+                        )}] and dbConfig.source in [${dbConfigSourceArray
+                          .filter((item: any) => item !== '')
+                          .map(
+                            (item: any) => `'${item}'`
+                          )}] and key nin ['check','name','_id']`;
+
+                        //for fields
+                        fieldFields.relation.expr = `typeId in [${dtTypeValue.map(
+                          (item: any) => {
+                            return `'${item?._id || item?.key || item}'`;
+                          }
+                        )}] and dbConfig.source eq '${
+                          matchingType12.key
+                        }' and key nin ['id','time'] and dbConfig.dbType eq 1`;
+                      } else {
+                        //for filters
+                        fieldFilters.relation.expr = `dbConfig.source in [${dbConfigSourceArray
+                          .filter((item: any) => item !== '')
+                          .map(
+                            (item: any) => `'${item}'`
+                          )}] and key nin ['check','name','_id']`;
+
+                        //for fields
+                        fieldFields.relation.expr = `dbConfig.source eq '${matchingType12.key}' and key nin ['id','time'] and dbConfig.dbType eq 1`;
+                      }
                     } else {
                       fieldDType.edit.isEditable = false;
                       fieldDType.relation.source = 'fields';
 
                       //for filters
-                      fieldFilters.relation.expr = `typeId in ['00000000'] and dbConfig.source eq '${matchingType12.key}' and key nin ['check','name','_id']`;
+                      fieldFilters.relation.expr = `dbConfig.source eq '${matchingType12.key}' and key nin ['check','name','_id']`;
 
-                      fieldFields.relation.expr = `typeId in ['00000000'] and dbConfig.source eq '${matchingType12.key}' and key nin ['id','time'] and dbConfig.dbType eq 1`;
+                      fieldFields.relation.expr = `dbConfig.source eq '${matchingType12.key}' and key nin ['id','time'] and dbConfig.dbType eq 1`;
                     }
                   } else {
                     fieldDType.edit.isEditable = false;
@@ -1017,7 +1103,7 @@ export class DetailViewComponent implements OnInit, OnDestroy {
                     fieldDType.relation.source = 'fields';
 
                     //for filters
-                    fieldFilters.relation.expr = `typeId in ['00000000'] and dbConfig.source eq '${matchingType12.key}' and key nin ['check','name','_id']`;
+                    fieldFilters.relation.expr = `dbConfig.source eq '${matchingType12.key}' and key nin ['check','name','_id']`;
                   }
                 }
 
@@ -1032,19 +1118,30 @@ export class DetailViewComponent implements OnInit, OnDestroy {
                   fieldParams.edit.isEditable = false;
                 }
 
+                if (matchingType12 && matchingType12.key == 'devices') {
+                  fieldOperation.edit.isEditable = true;
+                } else {
+                  fieldOperation.edit.isEditable = false;
+                }
                 //for rowValue and columnValue
                 if (matchingType12 && matchingType12.key == 'devices') {
-                  fieldRowValues.relation.expr = `typeId in [${dtTypeValue.map(
-                    (item: any) => {
-                      return `'${item?._id || item?.key || item}'`;
-                    }
-                  )}] and key nin ['name','time','id'] and dbConfig.dbType eq 1`;
+                  if (dtTypeValue.length > 0) {
+                    fieldRowValues.relation.expr = `typeId in [${dtTypeValue.map(
+                      (item: any) => {
+                        return `'${item?._id || item?.key || item}'`;
+                      }
+                    )}] and key nin ['name','time','id'] and dbConfig.dbType eq 1`;
 
-                  fieldColumnValues.relation.expr = `typeId in [${dtTypeValue.map(
-                    (item: any) => {
-                      return `'${item?._id || item?.key || item}'`;
-                    }
-                  )}] and key nin ['name','time','id'] and dbConfig.dbType eq 1`;
+                    fieldColumnValues.relation.expr = `typeId in [${dtTypeValue.map(
+                      (item: any) => {
+                        return `'${item?._id || item?.key || item}'`;
+                      }
+                    )}] and key nin ['name','time','id'] and dbConfig.dbType eq 1`;
+                  } else {
+                    fieldRowValues.relation.expr = `key nin ['name','time','id'] and dbConfig.dbType eq 1`;
+
+                    fieldColumnValues.relation.expr = `key nin ['name','time','id'] and dbConfig.dbType eq 1`;
+                  }
                 } else {
                   fieldColumnValues.relation.expr = `dbConfig.source eq '${matchingType12.key}'`;
                   fieldRowValues.relation.expr = `dbConfig.source eq '${matchingType12.key}'`;
@@ -1162,10 +1259,8 @@ export class DetailViewComponent implements OnInit, OnDestroy {
             let reprtResSrc: any = '';
             let matchingId = '';
             let formValue = this.commonService.getGlobalFormValue();
-            let newFormValue =
-              formValue['newValue'].reportfilters123.reprtResSrc;
-            let oldFormValue =
-              formValue['oldValue'].reportfilters123.reprtResSrc;
+            let newFormValue = formValue['newValue'].commonfilters.reprtResSrc;
+            let oldFormValue = formValue['oldValue'].commonfilters.reprtResSrc;
             if (newFormValue) {
               matchingId = newFormValue;
             } else {
@@ -1183,7 +1278,7 @@ export class DetailViewComponent implements OnInit, OnDestroy {
 
             if (element.value && Array.isArray(element.value)) {
               let typeId = structuredClone(element.value);
-              typeId.push('00000000');
+              if (typeId.length > 0) typeId.push('00000000');
 
               let dbConfigSourceArray = [reprtResSrc];
               for (let dType of typeId) {
@@ -1194,46 +1289,61 @@ export class DetailViewComponent implements OnInit, OnDestroy {
                 }
               }
 
-              fieldFilters.relation.expr = `typeId in [${typeId.map(
-                (item: any) => {
-                  return `'${item?._id || item?.key || item}'`;
-                }
-              )}] and dbConfig.source in [${dbConfigSourceArray
-                .filter((item: any) => item !== '')
-                .map(
-                  (item: any) => `'${item}'`
-                )}] and key nin ['check','name','_id']`;
+              if (typeId.length > 0) {
+                fieldFilters.relation.expr = `typeId in [${typeId.map(
+                  (item: any) => {
+                    return `'${item?._id || item?.key || item}'`;
+                  }
+                )}] and dbConfig.source in [${dbConfigSourceArray
+                  .filter((item: any) => item !== '')
+                  .map(
+                    (item: any) => `'${item}'`
+                  )}] and key nin ['check','name','_id']`;
 
-              fieldFields.relation.expr = `typeId in [${typeId.map(
-                (item: any) => {
-                  return `'${item?._id || item?.key || item}'`;
-                }
-              )}] and dbConfig.source eq '${reprtResSrc}' and key nin ['time','id'] and dbConfig.dbType eq 1`;
+                fieldFields.relation.expr = `typeId in [${typeId.map(
+                  (item: any) => {
+                    return `'${item?._id || item?.key || item}'`;
+                  }
+                )}] and dbConfig.source eq '${reprtResSrc}' and key nin ['time','id'] and dbConfig.dbType eq 1`;
+              } else {
+                fieldFilters.relation.expr = `dbConfig.source in [${dbConfigSourceArray
+                  .filter((item: any) => item !== '')
+                  .map(
+                    (item: any) => `'${item}'`
+                  )}] and key nin ['check','name','_id']`;
 
+                fieldFields.relation.expr = `dbConfig.source eq '${reprtResSrc}' and key nin ['time','id'] and dbConfig.dbType eq 1`;
+              }
               if (reprtResSrc && reprtResSrc == 'devices') {
-                fieldColumnValues.relation.expr = `typeId in [${typeId.map(
-                  (item: any) => {
-                    return `'${item?._id || item?.key || item}'`;
-                  }
-                )}] and key nin ['name'] and dbConfig.dbType eq 1 and fType nin [12]`;
+                if (typeId.length > 0) {
+                  fieldColumnValues.relation.expr = `typeId in [${typeId.map(
+                    (item: any) => {
+                      return `'${item?._id || item?.key || item}'`;
+                    }
+                  )}] and key nin ['name'] and dbConfig.dbType eq 1 and fType nin [12]`;
 
-                fieldRowValues.relation.expr = `typeId in [${typeId.map(
-                  (item: any) => {
-                    return `'${item?._id || item?.key || item}'`;
-                  }
-                )}] and key nin ['name'] and dbConfig.dbType eq 1 and fType nin [12]`;
+                  fieldRowValues.relation.expr = `typeId in [${typeId.map(
+                    (item: any) => {
+                      return `'${item?._id || item?.key || item}'`;
+                    }
+                  )}] and key nin ['name'] and dbConfig.dbType eq 1 and fType nin [12]`;
+                } else {
+                  fieldColumnValues.relation.expr = `key nin ['name'] and dbConfig.dbType eq 1 and fType nin [12]`;
+
+                  fieldRowValues.relation.expr = `key nin ['name'] and dbConfig.dbType eq 1 and fType nin [12]`;
+                }
               } else {
                 fieldColumnValues.relation.expr = `dbConfig.source eq '${reprtResSrc}'`;
                 fieldRowValues.relation.expr = `dbConfig.source eq '${reprtResSrc}'`;
               }
             } else {
-              fieldFilters.relation.expr = `typeId in ['00000000'] and dbConfig.source eq '${reprtResSrc}' and key nin ['check','name','_id']`;
+              fieldFilters.relation.expr = `dbConfig.source eq '${reprtResSrc}' and key nin ['check','name','_id']`;
 
-              fieldFields.relation.expr = `typeId in ['00000000'] and dbConfig.source eq '${reprtResSrc}' and key nin ['time','id'] and dbConfig.dbType eq 1`;
+              fieldFields.relation.expr = `dbConfig.source eq '${reprtResSrc}' and key nin ['time','id'] and dbConfig.dbType eq 1`;
 
               if (reprtResSrc && reprtResSrc == 'devices') {
-                fieldRowValues.relation.expr = `typeId in ['00000000'] and key nin ['name'] and dbConfig.dbType eq 1 and fType nin [12]`;
-                fieldColumnValues.relation.expr = `typeId in ['00000000'] and key nin ['time','id','name'] and dbConfig.dbType eq 1 and fType nin [12]`;
+                fieldRowValues.relation.expr = `key nin ['name'] and dbConfig.dbType eq 1 and fType nin [12]`;
+                fieldColumnValues.relation.expr = `key nin ['time','id','name'] and dbConfig.dbType eq 1 and fType nin [12]`;
               } else {
                 fieldColumnValues.relation.expr = `dbConfig.source eq '${reprtResSrc}'`;
                 fieldRowValues.relation.expr = `dbConfig.source eq '${reprtResSrc}'`;

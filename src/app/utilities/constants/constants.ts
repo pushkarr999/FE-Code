@@ -115,6 +115,7 @@ export const VAL_REPRESENTATION: EnumInterface = {
   60: 'OBJECT_TO_TEXT',
   61: 'REORDERABLE_DROPDOWN',
 };
+
 export const VALREP_FOR_TYPE: any = {
   0: 19,
   1: 11,
@@ -2341,10 +2342,26 @@ export const HARDCODE_AFFECTED: any = {
       'datatype',
       'rowValues',
       'columnValues',
+      'operation',
     ],
   },
   dtType: {
     action: [0, 1],
     change: ['filters', 'fieldVal'],
+  },
+};
+
+export const GETPARAMS_API: any = {
+  fieldVal: {
+    key: 'fieldVal',
+    'dbConfig.source': 'reports',
+    projection: 1,
+    fDbType: 1,
+  },
+  paramVal: {
+    key: 'paramVal',
+    'dbConfig.source': 'reports',
+    projection: 0,
+    fDbType: 0,
   },
 };

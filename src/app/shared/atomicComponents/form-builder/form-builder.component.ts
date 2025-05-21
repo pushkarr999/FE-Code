@@ -1478,7 +1478,10 @@ export class FormBuilderComponent implements OnInit, OnChanges {
       this.element.key + '',
       mergeArrayOfObjects(structuredClone(this.fieldsFormArray.value))
     );
+
+    //!WHY ARE WE DOING THIS
     this.commonService.setGlobalFormNewValue(this.element.key + '', {});
+
     if (this.componentInit) {
       this.oldValue = structuredClone(this.fieldsFormArray.value || {});
       this.componentInit = false;
@@ -1511,6 +1514,7 @@ export class FormBuilderComponent implements OnInit, OnChanges {
         this.updateFValueInElement(newValue);
         if (Object.keys(returnValue).length > 0) {
           //NEW PROCESS
+          console.log('SETTING NULL VALUE', this.element.key, returnValue);
           this.commonService.setGlobalFormNewValue(
             this.element.key,
             returnValue
@@ -3478,6 +3482,7 @@ export class FormBuilderComponent implements OnInit, OnChanges {
             });
           }
 
+          console.log('SETTING NULL VALUE');
           this.commonService.setGlobalFormNewValue(this.element.key + '', {});
 
           // this.data = { ...this.data, ...updatedData };

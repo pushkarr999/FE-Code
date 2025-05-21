@@ -951,19 +951,19 @@ export class MagicDropdownComponent implements OnChanges {
       let formValue = this.commonService.getGlobalFormValue();
       let newFormValue = [];
       let oldFormValue = [];
-      if (formValue['newValue'].reportfilters23) {
-        newFormValue = formValue['newValue'].reportfilters23.dtType;
-        oldFormValue = formValue['oldValue'].reportfilters23.dtType;
-      } else if (formValue['newValue'].reportfilters123) {
-        newFormValue = formValue['newValue'].reportfilters123.dtType;
-        oldFormValue = formValue['oldValue'].reportfilters123.dtType;
+      if (formValue['newValue'].commonfilters) {
+        newFormValue = formValue['newValue'].commonfilters.dtType;
+        oldFormValue = formValue['oldValue'].commonfilters.dtType;
+      } else if (formValue['newValue'].commonfilters) {
+        newFormValue = formValue['newValue'].commonfilters.dtType;
+        oldFormValue = formValue['oldValue'].commonfilters.dtType;
       }
 
       if (newFormValue) {
         dtTypeValue = newFormValue;
-        dtTypeValue.push('00000000');
+        // dtTypeValue.push('00000000');
       } else if (oldFormValue) {
-        dtTypeValue = ['00000000'];
+        // dtTypeValue = ['00000000'];
         for (let val of oldFormValue) {
           if (val['_id']) {
             dtTypeValue.push(val['_id']);
@@ -971,9 +971,11 @@ export class MagicDropdownComponent implements OnChanges {
         }
       }
       //------------------------------------------------
-      query = `devicetypes_id in [${dtTypeValue.map((item: any) => {
-        return `'${item?._id || item?.key || item}'`;
-      })}] and state eq 0`;
+      if (dtTypeValue.length > 0) {
+        query = `devicetypes_id in [${dtTypeValue.map((item: any) => {
+          return `'${item?._id || item?.key || item}'`;
+        })}] and state eq 0`;
+      }
     }
     apiInput.fields.listTable['query'] = query;
 
