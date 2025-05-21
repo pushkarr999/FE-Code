@@ -448,7 +448,7 @@ export class NavListButtonComponent {
     private dialog: MatDialog,
     private router: Router,
     private ngZone: NgZone,
-    private activatedRoute: ActivatedRoute
+    private activatedRoute: ActivatedRoute,
   ) {}
 
   private eventHandlers = new Map<
@@ -503,9 +503,9 @@ export class NavListButtonComponent {
       console.log(
         '!!ctas ',
         this.element?.cta?.['click']?.detail?.view,
-        this.element.cta
+        this.element.cta,
       );
-      console.log('queryParams ', this.element);
+
       dataItems.forEach((item: any) => {
         finalData[item._id] = {
           '1240': {
@@ -572,7 +572,7 @@ export class NavListButtonComponent {
       console.log(
         'This is the params',
         this.resourceId,
-        this.child[eachChild]['_id']
+        this.child[eachChild]['_id'],
       );
       if (this.child[eachChild]['_id'] == this.resourceId) {
         (this.child as any)[eachChild]['1240']['selected'] = true;
@@ -618,7 +618,7 @@ export class NavListButtonComponent {
             this.commonService.setSelectedElementKey(elementKey);
           }, 100);
           const element = document.getElementById(
-            elementKey.key + this.gridKey + 'accordion'
+            elementKey.key + this.gridKey + 'accordion',
           );
           // this.commonService.setMagicModeLoaderListener(true);
           if (element !== undefined)
@@ -633,7 +633,7 @@ export class NavListButtonComponent {
           this.child[preSelectedElement.key] !== undefined
         ) {
           const element = document.getElementById(
-            preSelectedElement.key + this.gridKey + 'accordion'
+            preSelectedElement.key + this.gridKey + 'accordion',
           );
           console.log('Inside third if', element);
           if (element !== undefined && element !== null)
@@ -648,7 +648,7 @@ export class NavListButtonComponent {
           this.child[preSelectedElement.key] !== undefined
         ) {
           const element = document.getElementById(
-            preSelectedElement.key + this.gridKey + 'accordion'
+            preSelectedElement.key + this.gridKey + 'accordion',
           );
 
           console.log('Inside third if', element);
@@ -664,7 +664,7 @@ export class NavListButtonComponent {
           this.child[preSelectedElement.key] !== undefined
         ) {
           const element = document.getElementById(
-            preSelectedElement.key + this.gridKey + 'accordion'
+            preSelectedElement.key + this.gridKey + 'accordion',
           );
           this.commonService.handleSelect({
             field: this.child[elementKey.key],
@@ -691,7 +691,7 @@ export class NavListButtonComponent {
           elementKey.key == 'addTab'
         ) {
           const element = document.getElementById(
-            preSelectedElement.key + this.gridKey + 'accordion'
+            preSelectedElement.key + this.gridKey + 'accordion',
           );
           // console.log('add tab if', element);
           if (element !== undefined && element !== null)
@@ -720,7 +720,7 @@ export class NavListButtonComponent {
             (this.child as any)[eachChild]['1240']['selected'] = false;
           }
         }
-      }
+      },
     );
 
     // this.widgetDragStopSubscription = this.commonService
@@ -2085,7 +2085,7 @@ export class NavListButtonComponent {
   throwError(message: string) {
     this.snackBar.openFromComponent(
       ToasterComponent,
-      showAPIStatus([], message)
+      showAPIStatus([], message),
     );
   }
   // createExistingFieldViews(itemComponent: any, item: any) {
@@ -2190,8 +2190,8 @@ export class NavListButtonComponent {
         ? true
         : true
       : isChildSelected
-      ? true
-      : false;
+        ? true
+        : false;
   }
 
   callCta(item: FieldInterface) {

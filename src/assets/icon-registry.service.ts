@@ -12,8 +12,7 @@ export class IconRegistryService {
     private sanitizer: DomSanitizer,
   ) {}
   registerIconsFromSVG() {
-
-   this.iconRegistry.addSvgIcon(
+    this.iconRegistry.addSvgIcon(
       'downArrow2',
       this.sanitizer.bypassSecurityTrustResourceUrl(
         '../assets/images/downArrow2.svg', //svg resource

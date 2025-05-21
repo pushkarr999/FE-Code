@@ -55,7 +55,7 @@ export class NavBarModalComponent implements OnInit, AfterViewInit {
     private snackBar: MatSnackBar,
     private backendService: BackendService,
     @Inject(MAT_DIALOG_DATA) public data: any,
-    private activatedRoute: ActivatedRoute
+    private activatedRoute: ActivatedRoute,
   ) {}
   labelField: FieldInterface = {
     name: 'Name',
@@ -159,7 +159,7 @@ export class NavBarModalComponent implements OnInit, AfterViewInit {
         if (params['collection'] != undefined) {
           this.collection = params['collection'];
         }
-      }
+      },
     );
     let id = this.elementData.buttonId;
     let idsForQuery: any[] = [];
@@ -258,14 +258,14 @@ export class NavBarModalComponent implements OnInit, AfterViewInit {
         this.isLoading = false;
 
         console.log('getExistingFields error: ');
-      }
+      },
     );
   }
   applyFilter(filterValue: string) {
     filterValue = filterValue.trim(); // Remove whitespace
     filterValue = filterValue.toLowerCase(); // Convert to lowercase
     this.filteredLabels = this.labels.filter((item) =>
-      item.name.toLowerCase().includes(filterValue)
+      item.name.toLowerCase().includes(filterValue),
     );
   }
   backButtonClicked(event: Event) {
@@ -530,7 +530,7 @@ export class NavBarModalComponent implements OnInit, AfterViewInit {
   throwError(message: string) {
     this.snackBar.openFromComponent(
       ToasterComponent,
-      showAPIStatus([], message)
+      showAPIStatus([], message),
     );
   }
 

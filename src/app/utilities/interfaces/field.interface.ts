@@ -7,7 +7,7 @@ export default interface FieldInterface {
   allowedView?: string[];
   readSource?: number;
   accessDenied?: boolean;
-  type?: number;
+  type?: any;
   action?: string;
   stroke?: boolean;
   clickable?: boolean;

@@ -2747,7 +2747,15 @@ export function getNewValuesForDifferingKeys(
       const fullPath = key;
       // const fullPath = path ? `${path}.${key}` : key;
       if (!oldObj.hasOwnProperty(key)) {
-        differingKeys[fullPath] = newObj[key];
+        //!THIS IF IS SPECIFICALLY WRITTEN AFTER REPORT AFFECTED
+        if (typeof newObj[key] == 'object' && !Array.isArray(key)) {
+          let objectKeys = Object.keys(newObj[key]);
+          for (let k of objectKeys) {
+            differingKeys[k] = newObj[key][k];
+          }
+        } else {
+          differingKeys[fullPath] = newObj[key];
+        }
       }
     }
   }
@@ -4553,7 +4561,6 @@ export function applyAffectedv2(
               commonService?.setDeveloperModeSubscription(developerMode);
             }
 
-            console.log('$settings.developerModeSubscriptions', developerMode);
             // const developerAccess = commonService?.getDeveloperAccess()
             const magicModeAccess = commonService?.getMagicModeAccess();
             const workflowAccess = commonService?.getWorkflowAccess();
@@ -4595,11 +4602,6 @@ export function applyAffectedv2(
               }
               if (expr === '1240.isVisible') reCalculate = true;
             }
-            console.log(
-              'fieldDef before',
-              structuredClone(fieldDef),
-              structuredClone(exprReturn),
-            );
 
             if (
               isPresent(rowValue) &&
@@ -4639,24 +4641,12 @@ export function applyAffectedv2(
               const unflattenExprR = unflattenExprReturn(exprReturn);
 
               const updatedField = updateJSON(fieldDef, unflattenExprR);
-              console.log(
-                'fieldDef supdate ',
-                structuredClone(updatedField),
-                unflattenExprR,
-                resize,
-              );
 
               //! Commented bacause isVisible was behaving weirdly.
               // fieldDef = structuredClone(
               //   insertFieldViewsIntoScreenSize(updatedField),
               // )
 
-              console.log(
-                'fieldDef supdate',
-                structuredClone(fieldDef),
-                unflattenExprR,
-                resize,
-              );
               if (resize && reCalculate) {
                 //fieldDef.dbConfig.source == 'navbars'
                 //   resize = fieldDef.dbConfig.source == 'navbars'? true:false
@@ -4664,12 +4654,6 @@ export function applyAffectedv2(
 
                 commonService?.setReCalculateContainer(resize);
               }
-              console.log(
-                'fieldDef supdatere',
-                structuredClone(fieldDef),
-                unflattenExprR,
-                resize,
-              );
 
               commonService?.setReCalculateNavbar(true);
             }

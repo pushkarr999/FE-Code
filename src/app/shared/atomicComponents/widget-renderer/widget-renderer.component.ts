@@ -46,6 +46,18 @@ import { saveAs } from 'file-saver';
   styleUrls: ['./widget-renderer.component.scss'],
 })
 export class WidgetRendererComponent implements AfterViewInit, OnDestroy {
+  hoverEnd(event: MouseEvent) {
+    if (event.currentTarget === event.target) {
+      console.log('Hover detectedd', event);
+      this.hoverOnCurrentCard = false;
+    }
+  }
+  hoverTrigger(event: MouseEvent) {
+    if (event.currentTarget === event.target) {
+      console.log('Hover detectedd', event);
+      this.hoverOnCurrentCard = true;
+    }
+  }
   @Input() element: any;
   @Input() viewMapId: string = '';
   @Input() policy: any;
@@ -56,6 +68,7 @@ export class WidgetRendererComponent implements AfterViewInit, OnDestroy {
   private observer!: IntersectionObserver;
   isLoading: boolean = true;
   isError: boolean = true;
+  hoverOnCurrentCard: boolean = false;
   editMode!: boolean;
   readWidgetCalled: boolean = false;
   isImageWidget = false;
@@ -89,7 +102,1427 @@ export class WidgetRendererComponent implements AfterViewInit, OnDestroy {
   parameterFields: any;
   activePageNumber = 1;
   pageListenerSubscription!: Subscription;
+
   periodicTimeout!: ReturnType<typeof setTimeout>;
+  nameElement: any = {
+    '1240': {
+      valRepresentation: 0,
+      visibility: 3,
+      layout: {
+        x: 0,
+        y: 0,
+        rows: 1,
+        cols: 4,
+      },
+      theme: {
+        'padding-inline-start': '1rem',
+        'font-weight': '500',
+        'font-family': 'Poppins',
+        color: '#212529 !important',
+      },
+      isVisible: true,
+      name: 'Name',
+      visible: {
+        isVisible: true,
+        condition: {
+          dependentField: [],
+          expr: '',
+        },
+      },
+      placeHolder: 'Label',
+      fValue: 'Card Test',
+      fType: 3,
+      key: 'name',
+      _id: '00056905',
+      fieldviews_id: '00076640',
+      parentGridKey: 'widgetHeader',
+      tempfValue: 'Card Test',
+      edit: {
+        isEditable: true,
+        condition: {
+          dependentField: [],
+          expr: '',
+        },
+      },
+      access_view: true,
+      access_control: true,
+      accessControl: false,
+      relation: {
+        expr: null,
+        source: '',
+        localKey: '',
+        queryKey: '',
+        projectionKey: '',
+      },
+    },
+    key: 'name',
+    fieldviews_id: '00076640',
+    _id: '00056905',
+    name: 'Name',
+    valueType: 3,
+    valueOptions: [{}],
+    create: {
+      canStore: true,
+      condition: {
+        dependentField: [],
+        expr: '',
+      },
+    },
+    edit: {
+      isEditable: true,
+      condition: {
+        dependentField: [],
+        expr: '',
+      },
+    },
+    visible: {
+      isVisible: true,
+      condition: {
+        dependentField: [],
+        expr: '',
+      },
+    },
+    updt: {
+      updateSource: 1,
+      sendToDevice: true,
+      conditionalSend: [],
+      condition: {
+        dependentField: [],
+        expr: '',
+      },
+    },
+    onDelete: {
+      dType: 4,
+      type: 0,
+      value: null,
+    },
+    parsing: {
+      ui2db: {
+        dependentField: [],
+        parsing: '',
+      },
+      db2ui: {
+        dependentField: [],
+        parsing: '',
+      },
+      device2db: {
+        dependentField: [],
+        parsing: '',
+      },
+      db2device: {
+        dependentField: [],
+        parsing: '',
+      },
+    },
+    expr: {
+      user: '',
+      sys: '',
+      default: '',
+    },
+    validation: [],
+    realTimeUpdate: false,
+    read: {
+      getSource: 0,
+      condition: {
+        dependentField: [],
+        expr: '',
+      },
+    },
+    fType: 3,
+    copyValue: true,
+    help: '',
+    typeId: [
+      '00000000',
+      '00000022',
+      '00000024',
+      '00000076',
+      '00000077',
+      '00000084',
+      '00000087',
+      '00000088',
+      '00000089',
+      '00000090',
+      '00000091',
+    ],
+    relation: {
+      expr: null,
+      source: '',
+      localKey: '',
+      queryKey: '',
+      projectionKey: '',
+    },
+    dbConfig: {
+      collectionType: false,
+      dbType: 0,
+      source: 'widgets',
+      idex: false,
+      primaryKey: '_id',
+    },
+    orgs_id: ['00000039'],
+    groups: [],
+    groups_id: [],
+    group: [],
+    systemField: false,
+    placeHolder: 'Label',
+    logChanges: false,
+    createdAt: 1740468564,
+    createdBy: '00000088',
+    updatedAt: 1745398283,
+    updatedBy: '00000048',
+    state: 0,
+    accessControl: false,
+    access: {
+      view: [],
+      control: [],
+      crt: [],
+      updt: [],
+      dlt: [],
+    },
+    parentId: [],
+    value: null,
+    isDefault: false,
+    defv: {
+      isDefault: true,
+      value: 0,
+      condition: {
+        dependentField: [],
+        expr: "function getRandomFieldKey(data) {\n  return 'Default Label'  \n}",
+      },
+    },
+    reqv: {
+      isRequired: false,
+      condition: {
+        dependentField: [],
+        expr: '',
+      },
+    },
+    chkv: {
+      isValueCheck: false,
+      condition: {
+        dependentField: [],
+        expr: '',
+      },
+    },
+    unqv: {
+      isUnique: false,
+      condition: {
+        dependentField: [],
+        expr: '',
+      },
+    },
+    childOf: [],
+    __v: 0,
+    parentGridKey: 'widgetHeader',
+    access_view: true,
+    access_control: true,
+    tempfValue: 'Card Test',
+    fValue: 'Card Test',
+  };
+  kebabMenuElement: any = {
+    '1240': {
+      layout: {
+        x: 11,
+        y: 0,
+        rows: 1,
+        cols: 1,
+      },
+      theme: {
+        width: '100%',
+        height: '24px',
+        position: 'relative',
+        right: '0',
+      },
+      visible: {
+        isVisible: true,
+        condition: {
+          dependentField: [],
+          expr: '',
+        },
+      },
+      valRepresentation: 7,
+      fValue: 'kebab',
+      isVisible: true,
+      name: 'Kebab Menu',
+      childs: {
+        '00070033': {
+          '1240': {
+            theme: {
+              color: 'var(--body-regular)',
+              display: 'flex',
+              'justify-items': 'flex-start',
+            },
+            layout: {
+              x: 1,
+              y: 0,
+              rows: 2,
+              cols: 1,
+            },
+            visible: {
+              isVisible: true,
+              condition: {
+                dependentField: [],
+                expr: '',
+              },
+            },
+            valRepresentation: 2,
+            fIcon: '',
+            isVisible: true,
+            name: 'Remove',
+            cta: {
+              click: {
+                type: 0,
+                detail: {
+                  url: 'removeWidget',
+                },
+              },
+            },
+            fType: 0,
+            key: 'widgetRemove',
+            _id: '00070033',
+            fieldviews_id: '00076733',
+            parent: 'Kebab Menu',
+            parentGridKey: '00070032',
+            edit: {
+              isEditable: true,
+              condition: {
+                dependentField: [],
+                expr: '',
+              },
+            },
+            access_view: true,
+            access_control: true,
+            accessControl: false,
+            relation: {
+              expr: null,
+              source: null,
+              localKey: '',
+              queryKey: null,
+              projectionKey: null,
+              rfType: null,
+            },
+          },
+          key: 'widgetRemove',
+          fieldviews_id: '00076733',
+          cta: {
+            click: {
+              type: 0,
+              detail: {
+                url: 'removeWidget',
+              },
+            },
+          },
+          _id: '00070033',
+          name: 'Remove',
+          valueType: 0,
+          valueOptions: [],
+          create: {
+            canStore: false,
+            condition: {
+              dependentField: [],
+              expr: '',
+            },
+          },
+          edit: {
+            isEditable: true,
+            condition: {
+              dependentField: [],
+              expr: '',
+            },
+          },
+          visible: {
+            isVisible: true,
+            condition: {
+              dependentField: [],
+              expr: '',
+            },
+          },
+          updt: {
+            updateSource: 1,
+            sendToDevice: false,
+            conditionalSend: [],
+            condition: {
+              dependentField: [],
+              expr: '',
+            },
+          },
+          onDelete: {
+            dType: 4,
+            type: 0,
+          },
+          parsing: {
+            ui2db: {
+              dependentField: [],
+              parsing: null,
+            },
+            db2ui: {
+              dependentField: [],
+              parsing: null,
+            },
+            device2db: {
+              dependentField: [],
+              parsing: null,
+            },
+            db2device: {
+              dependentField: [],
+              parsing: null,
+            },
+          },
+          expr: {
+            user: '',
+            sys: '',
+            default: '',
+          },
+          validation: [],
+          realTimeUpdate: false,
+          read: {
+            getSource: 0,
+            condition: {
+              dependentField: [],
+              expr: '',
+            },
+          },
+          fType: 0,
+          copyValue: true,
+          help: '',
+          typeId: [
+            '00000076',
+            '00000077',
+            '00000084',
+            '00000087',
+            '00000088',
+            '00000089',
+            '00000090',
+            '00000091',
+          ],
+          relation: {
+            expr: null,
+            source: null,
+            localKey: '',
+            queryKey: null,
+            projectionKey: null,
+            rfType: null,
+          },
+          dbConfig: {
+            collectionType: false,
+            dbType: 0,
+            source: 'widgets',
+            idex: false,
+            primaryKey: '_id',
+          },
+          orgs_id: ['00000039'],
+          groups: [],
+          groups_id: [],
+          group: [],
+          systemField: false,
+          placeHolder: null,
+          logChanges: false,
+          createdAt: 1743270090,
+          createdBy: '00000105',
+          updatedAt: 1745398283,
+          updatedBy: '00000048',
+          state: 0,
+          accessControl: false,
+          access: {
+            view: [],
+            control: [],
+            crt: [],
+            updt: [],
+            dlt: [],
+          },
+          parentId: [],
+          value: null,
+          isDefault: false,
+          unit: {
+            value: null,
+            autoScalling: false,
+            resolution: null,
+            condition: {
+              dependentField: [],
+              expr: '',
+            },
+          },
+          defv: {
+            isDefault: false,
+            condition: {
+              dependentField: [],
+              expr: '',
+            },
+          },
+          reqv: {
+            isRequired: false,
+            condition: {
+              dependentField: [],
+              expr: '',
+            },
+          },
+          chkv: {
+            isValueCheck: false,
+            condition: {
+              dependentField: [],
+              expr: '',
+            },
+          },
+          unqv: {
+            isUnique: false,
+            condition: {
+              dependentField: [],
+              expr: '',
+            },
+          },
+          childOf: [],
+          params: {},
+          ovride: {
+            props: [],
+          },
+          __v: 0,
+          parent: 'Kebab Menu',
+          parentGridKey: '00070032',
+          access_view: true,
+          access_control: true,
+        },
+        '00070034': {
+          '1240': {
+            theme: {
+              color: 'var(--body-regular)',
+              display: 'flex',
+              'justify-items': 'flex-start',
+            },
+            layout: {
+              x: 1,
+              y: 1,
+              rows: 2,
+              cols: 1,
+            },
+            visible: {
+              isVisible: true,
+              condition: {
+                dependentField: [],
+                expr: '',
+              },
+            },
+            valRepresentation: 2,
+            fIcon: '',
+            isVisible: true,
+            name: 'Detail',
+            cta: {
+              click: {
+                type: 1,
+                detail: {
+                  url: '',
+                  view: 'detail',
+                  data: {
+                    params: {
+                      resourceId: '',
+                      collection: {
+                        key: 'widgets',
+                        _id: '00056390',
+                      },
+                    },
+                  },
+                },
+              },
+            },
+            fType: 106,
+            key: 'widgetDetail',
+            _id: '00070034',
+            fieldviews_id: '00076734',
+            parent: 'Kebab Menu',
+            parentGridKey: '00070032',
+            edit: {
+              isEditable: true,
+              condition: {
+                dependentField: [],
+                expr: '',
+              },
+            },
+            access_view: true,
+            access_control: true,
+            accessControl: false,
+            relation: {
+              expr: null,
+              source: null,
+              localKey: '',
+              queryKey: null,
+              projectionKey: null,
+              rfType: null,
+            },
+          },
+          key: 'widgetDetail',
+          fieldviews_id: '00076734',
+          cta: {
+            click: {
+              type: 1,
+              detail: {
+                url: '',
+                view: 'detail',
+                data: {
+                  params: {
+                    resourceId: '',
+                    collection: {
+                      key: 'widgets',
+                      _id: '00056390',
+                    },
+                  },
+                },
+              },
+            },
+          },
+          _id: '00070034',
+          name: 'Detail',
+          valueType: 0,
+          valueOptions: [],
+          create: {
+            canStore: false,
+            condition: {
+              dependentField: [],
+              expr: '',
+            },
+          },
+          edit: {
+            isEditable: true,
+            condition: {
+              dependentField: [],
+              expr: '',
+            },
+          },
+          visible: {
+            isVisible: true,
+            condition: {
+              dependentField: [],
+              expr: '',
+            },
+          },
+          updt: {
+            updateSource: 1,
+            sendToDevice: false,
+            conditionalSend: [],
+            condition: {
+              dependentField: [],
+              expr: '',
+            },
+          },
+          onDelete: {
+            dType: 4,
+            type: 0,
+          },
+          parsing: {
+            ui2db: {
+              dependentField: [],
+              parsing: null,
+            },
+            db2ui: {
+              dependentField: [],
+              parsing: null,
+            },
+            device2db: {
+              dependentField: [],
+              parsing: null,
+            },
+            db2device: {
+              dependentField: [],
+              parsing: null,
+            },
+          },
+          expr: {
+            user: '',
+            sys: '',
+            default: '',
+          },
+          validation: [],
+          realTimeUpdate: false,
+          read: {
+            getSource: 0,
+            condition: {
+              dependentField: [],
+              expr: '',
+            },
+          },
+          fType: 106,
+          copyValue: true,
+          help: '',
+          typeId: [
+            '00000076',
+            '00000077',
+            '00000084',
+            '00000087',
+            '00000088',
+            '00000089',
+            '00000090',
+            '00000091',
+          ],
+          relation: {
+            expr: null,
+            source: null,
+            localKey: '',
+            queryKey: null,
+            projectionKey: null,
+            rfType: null,
+          },
+          dbConfig: {
+            collectionType: false,
+            source: 'widgets',
+            idex: false,
+            primaryKey: '_id',
+          },
+          orgs_id: ['00000039'],
+          groups: [],
+          groups_id: [],
+          group: [],
+          systemField: false,
+          placeHolder: null,
+          logChanges: false,
+          createdAt: 1743270090,
+          createdBy: '00000105',
+          updatedAt: 1745398283,
+          updatedBy: '00000048',
+          state: 0,
+          accessControl: false,
+          access: {
+            view: [],
+            control: [],
+            crt: [],
+            updt: [],
+            dlt: [],
+          },
+          parentId: [],
+          value: null,
+          isDefault: false,
+          unit: {
+            value: null,
+            autoScalling: false,
+            resolution: null,
+            condition: {
+              dependentField: [],
+              expr: '',
+            },
+          },
+          defv: {
+            isDefault: false,
+            condition: {
+              dependentField: [],
+              expr: '',
+            },
+          },
+          reqv: {
+            isRequired: false,
+            condition: {
+              dependentField: [],
+              expr: '',
+            },
+          },
+          chkv: {
+            isValueCheck: false,
+            condition: {
+              dependentField: [],
+              expr: '',
+            },
+          },
+          unqv: {
+            isUnique: false,
+            condition: {
+              dependentField: [],
+              expr: '',
+            },
+          },
+          childOf: [],
+          params: {},
+          ovride: {
+            props: [],
+          },
+          __v: 0,
+          parent: 'Kebab Menu',
+          parentGridKey: '00070032',
+          access_view: true,
+          access_control: true,
+        },
+      },
+      fType: 107,
+      key: 'widgetKebab',
+      _id: '00070032',
+      fieldviews_id: '00076732',
+      parentGridKey: 'widgetHeader',
+      edit: {
+        isEditable: true,
+        condition: {
+          dependentField: [],
+          expr: '',
+        },
+      },
+      access_view: true,
+      access_control: true,
+      accessControl: false,
+      relation: {
+        expr: null,
+        source: null,
+        localKey: '',
+        queryKey: null,
+        projectionKey: null,
+        rfType: null,
+      },
+    },
+    key: 'widgetKebab',
+    fieldviews_id: '00076732',
+    childs: {
+      '00070033': {
+        '1240': {
+          theme: {
+            color: 'var(--body-regular)',
+            display: 'flex',
+            'justify-items': 'flex-start',
+          },
+          layout: {
+            x: 1,
+            y: 0,
+            rows: 2,
+            cols: 1,
+          },
+          visible: {
+            isVisible: true,
+            condition: {
+              dependentField: [],
+              expr: '',
+            },
+          },
+          valRepresentation: 2,
+          fIcon: '',
+          isVisible: true,
+          name: 'Remove',
+          cta: {
+            click: {
+              type: 0,
+              detail: {
+                url: 'removeWidget',
+              },
+            },
+          },
+          fType: 0,
+          key: 'widgetRemove',
+          _id: '00070033',
+          fieldviews_id: '00076733',
+          parent: 'Kebab Menu',
+          parentGridKey: '00070032',
+          edit: {
+            isEditable: true,
+            condition: {
+              dependentField: [],
+              expr: '',
+            },
+          },
+          access_view: true,
+          access_control: true,
+          accessControl: false,
+          relation: {
+            expr: null,
+            source: null,
+            localKey: '',
+            queryKey: null,
+            projectionKey: null,
+            rfType: null,
+          },
+        },
+        key: 'widgetRemove',
+        fieldviews_id: '00076733',
+        cta: {
+          click: {
+            type: 0,
+            detail: {
+              url: 'removeWidget',
+            },
+          },
+        },
+        _id: '00070033',
+        name: 'Remove',
+        valueType: 0,
+        valueOptions: [],
+        create: {
+          canStore: false,
+          condition: {
+            dependentField: [],
+            expr: '',
+          },
+        },
+        edit: {
+          isEditable: true,
+          condition: {
+            dependentField: [],
+            expr: '',
+          },
+        },
+        visible: {
+          isVisible: true,
+          condition: {
+            dependentField: [],
+            expr: '',
+          },
+        },
+        updt: {
+          updateSource: 1,
+          sendToDevice: false,
+          conditionalSend: [],
+          condition: {
+            dependentField: [],
+            expr: '',
+          },
+        },
+        onDelete: {
+          dType: 4,
+          type: 0,
+        },
+        parsing: {
+          ui2db: {
+            dependentField: [],
+            parsing: null,
+          },
+          db2ui: {
+            dependentField: [],
+            parsing: null,
+          },
+          device2db: {
+            dependentField: [],
+            parsing: null,
+          },
+          db2device: {
+            dependentField: [],
+            parsing: null,
+          },
+        },
+        expr: {
+          user: '',
+          sys: '',
+          default: '',
+        },
+        validation: [],
+        realTimeUpdate: false,
+        read: {
+          getSource: 0,
+          condition: {
+            dependentField: [],
+            expr: '',
+          },
+        },
+        fType: 0,
+        copyValue: true,
+        help: '',
+        typeId: [
+          '00000076',
+          '00000077',
+          '00000084',
+          '00000087',
+          '00000088',
+          '00000089',
+          '00000090',
+          '00000091',
+        ],
+        relation: {
+          expr: null,
+          source: null,
+          localKey: '',
+          queryKey: null,
+          projectionKey: null,
+          rfType: null,
+        },
+        dbConfig: {
+          collectionType: false,
+          dbType: 0,
+          source: 'widgets',
+          idex: false,
+          primaryKey: '_id',
+        },
+        orgs_id: ['00000039'],
+        groups: [],
+        groups_id: [],
+        group: [],
+        systemField: false,
+        placeHolder: null,
+        logChanges: false,
+        createdAt: 1743270090,
+        createdBy: '00000105',
+        updatedAt: 1745398283,
+        updatedBy: '00000048',
+        state: 0,
+        accessControl: false,
+        access: {
+          view: [],
+          control: [],
+          crt: [],
+          updt: [],
+          dlt: [],
+        },
+        parentId: [],
+        value: null,
+        isDefault: false,
+        unit: {
+          value: null,
+          autoScalling: false,
+          resolution: null,
+          condition: {
+            dependentField: [],
+            expr: '',
+          },
+        },
+        defv: {
+          isDefault: false,
+          condition: {
+            dependentField: [],
+            expr: '',
+          },
+        },
+        reqv: {
+          isRequired: false,
+          condition: {
+            dependentField: [],
+            expr: '',
+          },
+        },
+        chkv: {
+          isValueCheck: false,
+          condition: {
+            dependentField: [],
+            expr: '',
+          },
+        },
+        unqv: {
+          isUnique: false,
+          condition: {
+            dependentField: [],
+            expr: '',
+          },
+        },
+        childOf: [],
+        params: {},
+        ovride: {
+          props: [],
+        },
+        __v: 0,
+        parent: 'Kebab Menu',
+        parentGridKey: '00070032',
+        access_view: true,
+        access_control: true,
+      },
+      '00070034': {
+        '1240': {
+          theme: {
+            color: 'var(--body-regular)',
+            display: 'flex',
+            'justify-items': 'flex-start',
+          },
+          layout: {
+            x: 1,
+            y: 1,
+            rows: 2,
+            cols: 1,
+          },
+          visible: {
+            isVisible: true,
+            condition: {
+              dependentField: [],
+              expr: '',
+            },
+          },
+          valRepresentation: 2,
+          fIcon: '',
+          isVisible: true,
+          name: 'Detail',
+          cta: {
+            click: {
+              type: 1,
+              detail: {
+                url: '',
+                view: 'detail',
+                data: {
+                  params: {
+                    resourceId: '',
+                    collection: {
+                      key: 'widgets',
+                      _id: '00056390',
+                    },
+                  },
+                },
+              },
+            },
+          },
+          fType: 106,
+          key: 'widgetDetail',
+          _id: '00070034',
+          fieldviews_id: '00076734',
+          parent: 'Kebab Menu',
+          parentGridKey: '00070032',
+          edit: {
+            isEditable: true,
+            condition: {
+              dependentField: [],
+              expr: '',
+            },
+          },
+          access_view: true,
+          access_control: true,
+          accessControl: false,
+          relation: {
+            expr: null,
+            source: null,
+            localKey: '',
+            queryKey: null,
+            projectionKey: null,
+            rfType: null,
+          },
+        },
+        key: 'widgetDetail',
+        fieldviews_id: '00076734',
+        cta: {
+          click: {
+            type: 1,
+            detail: {
+              url: '',
+              view: 'detail',
+              data: {
+                params: {
+                  resourceId: '',
+                  collection: {
+                    key: 'widgets',
+                    _id: '00056390',
+                  },
+                },
+              },
+            },
+          },
+        },
+        _id: '00070034',
+        name: 'Detail',
+        valueType: 0,
+        valueOptions: [],
+        create: {
+          canStore: false,
+          condition: {
+            dependentField: [],
+            expr: '',
+          },
+        },
+        edit: {
+          isEditable: true,
+          condition: {
+            dependentField: [],
+            expr: '',
+          },
+        },
+        visible: {
+          isVisible: true,
+          condition: {
+            dependentField: [],
+            expr: '',
+          },
+        },
+        updt: {
+          updateSource: 1,
+          sendToDevice: false,
+          conditionalSend: [],
+          condition: {
+            dependentField: [],
+            expr: '',
+          },
+        },
+        onDelete: {
+          dType: 4,
+          type: 0,
+        },
+        parsing: {
+          ui2db: {
+            dependentField: [],
+            parsing: null,
+          },
+          db2ui: {
+            dependentField: [],
+            parsing: null,
+          },
+          device2db: {
+            dependentField: [],
+            parsing: null,
+          },
+          db2device: {
+            dependentField: [],
+            parsing: null,
+          },
+        },
+        expr: {
+          user: '',
+          sys: '',
+          default: '',
+        },
+        validation: [],
+        realTimeUpdate: false,
+        read: {
+          getSource: 0,
+          condition: {
+            dependentField: [],
+            expr: '',
+          },
+        },
+        fType: 106,
+        copyValue: true,
+        help: '',
+        typeId: [
+          '00000076',
+          '00000077',
+          '00000084',
+          '00000087',
+          '00000088',
+          '00000089',
+          '00000090',
+          '00000091',
+        ],
+        relation: {
+          expr: null,
+          source: null,
+          localKey: '',
+          queryKey: null,
+          projectionKey: null,
+          rfType: null,
+        },
+        dbConfig: {
+          collectionType: false,
+          source: 'widgets',
+          idex: false,
+          primaryKey: '_id',
+        },
+        orgs_id: ['00000039'],
+        groups: [],
+        groups_id: [],
+        group: [],
+        systemField: false,
+        placeHolder: null,
+        logChanges: false,
+        createdAt: 1743270090,
+        createdBy: '00000105',
+        updatedAt: 1745398283,
+        updatedBy: '00000048',
+        state: 0,
+        accessControl: false,
+        access: {
+          view: [],
+          control: [],
+          crt: [],
+          updt: [],
+          dlt: [],
+        },
+        parentId: [],
+        value: null,
+        isDefault: false,
+        unit: {
+          value: null,
+          autoScalling: false,
+          resolution: null,
+          condition: {
+            dependentField: [],
+            expr: '',
+          },
+        },
+        defv: {
+          isDefault: false,
+          condition: {
+            dependentField: [],
+            expr: '',
+          },
+        },
+        reqv: {
+          isRequired: false,
+          condition: {
+            dependentField: [],
+            expr: '',
+          },
+        },
+        chkv: {
+          isValueCheck: false,
+          condition: {
+            dependentField: [],
+            expr: '',
+          },
+        },
+        unqv: {
+          isUnique: false,
+          condition: {
+            dependentField: [],
+            expr: '',
+          },
+        },
+        childOf: [],
+        params: {},
+        ovride: {
+          props: [],
+        },
+        __v: 0,
+        parent: 'Kebab Menu',
+        parentGridKey: '00070032',
+        access_view: true,
+        access_control: true,
+      },
+    },
+    _id: '00070032',
+    name: 'Kebab Menu',
+    valueType: 0,
+    valueOptions: [],
+    create: {
+      canStore: true,
+      condition: {
+        dependentField: [],
+        expr: '',
+      },
+    },
+    edit: {
+      isEditable: true,
+      condition: {
+        dependentField: [],
+        expr: '',
+      },
+    },
+    visible: {
+      isVisible: true,
+      condition: {
+        dependentField: [],
+        expr: '',
+      },
+    },
+    updt: {
+      updateSource: 1,
+      sendToDevice: false,
+      conditionalSend: [],
+      condition: {
+        dependentField: [],
+        expr: '',
+      },
+    },
+    onDelete: {
+      dType: 4,
+      type: 0,
+    },
+    parsing: {
+      ui2db: {
+        dependentField: [],
+        parsing: null,
+      },
+      db2ui: {
+        dependentField: [],
+        parsing: null,
+      },
+      device2db: {
+        dependentField: [],
+        parsing: null,
+      },
+      db2device: {
+        dependentField: [],
+        parsing: null,
+      },
+    },
+    expr: {
+      user: '',
+      sys: '',
+      default: '',
+    },
+    validation: [],
+    realTimeUpdate: false,
+    read: {
+      getSource: 0,
+      condition: {
+        dependentField: [],
+        expr: '',
+      },
+    },
+    fType: 107,
+    copyValue: true,
+    help: '',
+    typeId: [
+      '00000076',
+      '00000077',
+      '00000084',
+      '00000087',
+      '00000088',
+      '00000089',
+      '00000090',
+      '00000091',
+    ],
+    relation: {
+      expr: null,
+      source: null,
+      localKey: '',
+      queryKey: null,
+      projectionKey: null,
+      rfType: null,
+    },
+    dbConfig: {
+      collectionType: false,
+      dbType: 0,
+      source: 'widgets',
+      idex: false,
+      primaryKey: '_id',
+    },
+    orgs_id: ['00000039'],
+    groups: [],
+    groups_id: [],
+    group: [],
+    systemField: false,
+    placeHolder: null,
+    logChanges: false,
+    createdAt: 1743270089,
+    createdBy: '00000105',
+    updatedAt: 1745398283,
+    updatedBy: '00000048',
+    state: 0,
+    accessControl: false,
+    access: {
+      view: [],
+      control: [],
+      crt: [],
+      updt: [],
+      dlt: [],
+    },
+    parentId: [],
+    value: null,
+    isDefault: false,
+    unit: {
+      value: null,
+      autoScalling: false,
+      resolution: null,
+      condition: {
+        dependentField: [],
+        expr: '',
+      },
+    },
+    defv: {
+      isDefault: false,
+      condition: {
+        dependentField: [],
+        expr: '',
+      },
+    },
+    reqv: {
+      isRequired: false,
+      condition: {
+        dependentField: [],
+        expr: '',
+      },
+    },
+    chkv: {
+      isValueCheck: false,
+      condition: {
+        dependentField: [],
+        expr: '',
+      },
+    },
+    unqv: {
+      isUnique: false,
+      condition: {
+        dependentField: [],
+        expr: '',
+      },
+    },
+    childOf: [],
+    params: {},
+    ovride: {
+      props: [],
+    },
+    __v: 0,
+    parentGridKey: 'widgetHeader',
+    access_view: true,
+    access_control: true,
+  };
   // dynamicLayout: any[] = [
   //   [
   //     {
@@ -605,6 +2038,10 @@ export class WidgetRendererComponent implements AfterViewInit, OnDestroy {
         //   this.callReadWidget(this.widgetInformation);
         // }
       });
+    console.log('These are the header elements', this.element.header);
+    if (this.widgetInformation) {
+      this.nameElement.fValue = this.widgetInformation.name;
+    }
   }
 
   updateGraphType(key: string, value: any): void {
@@ -1035,11 +2472,13 @@ export class WidgetRendererComponent implements AfterViewInit, OnDestroy {
       !this.isPreview &&
       this.renderer
     ) {
-      this.renderer.setStyle(
-        headerElement,
-        'background',
-        `${this.widgetData.theme.cardHeaderColor}`,
-      );
+      if (headerElement) {
+        this.renderer.setStyle(
+          headerElement,
+          'background',
+          `${this.widgetData.theme.cardHeaderColor}`,
+        );
+      }
     }
     // setTimeout(() => {
     this.isLoading = false;

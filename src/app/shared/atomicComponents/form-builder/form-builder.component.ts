@@ -443,6 +443,7 @@ export class FormBuilderComponent implements OnInit, OnChanges {
           }
         }
       });
+
     this.magicModeToggleSubscription = this.commonService
       .getMagicModeToggle()
       .subscribe((element: { [key: string]: string | boolean }) => {
@@ -492,6 +493,7 @@ export class FormBuilderComponent implements OnInit, OnChanges {
           }
         });
       });
+
     this.widgetDragStartSubscription = this.commonService
       .getWidgetDragStart()
       .subscribe((obj: any) => {
@@ -1477,7 +1479,10 @@ export class FormBuilderComponent implements OnInit, OnChanges {
       this.element.key + '',
       mergeArrayOfObjects(structuredClone(this.fieldsFormArray.value)),
     );
+
+    //!WHY ARE WE DOING THIS
     this.commonService.setGlobalFormNewValue(this.element.key + '', {});
+
     if (this.componentInit) {
       this.oldValue = structuredClone(this.fieldsFormArray.value || {});
       this.componentInit = false;

@@ -725,7 +725,6 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
       ],
       isVisible: this.isListPage,
       edit: { isEditable: true },
-      // showClearSelection: true,
     },
     {
       key: 'sortBy',
@@ -736,7 +735,6 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
       edit: { isEditable: true },
       isVisible: this.isListPage,
       valueOptions: [],
-      // showClearSelection: true,
     },
     {
       key: 'sortOrder',
@@ -758,7 +756,6 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
           canEdit: false,
         },
       ],
-      // showClearSelection: true,
     },
     {
       key: 'saveSearch',
