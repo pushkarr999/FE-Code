@@ -56,6 +56,8 @@ import {
   returnAPIStatus,
   compareUrlAndObject,
   changeValueAccordingToValueType,
+  getStartStopTime,
+  filterTimeOptions,
 } from 'src/app/utilities/helpers';
 import FieldInterface from 'src/app/utilities/interfaces/field.interface';
 import ViewMapInterface, {
@@ -751,13 +753,15 @@ export class DetailViewComponent implements OnInit, OnDestroy {
               if (typeId.length > 0) typeId.push('00000000');
 
               let dbConfigTypeArray = [reprtResSrc];
-              for (let dType of typeId) {
-                if (typeof dType == 'object') {
-                  dbConfigTypeArray.push(dType['_id'] + '_pd');
-                } else {
-                  dbConfigTypeArray.push(dType + '_pd');
+
+              if (reprtResSrc == 'devices')
+                for (let dType of typeId) {
+                  if (typeof dType == 'object') {
+                    dbConfigTypeArray.push(dType['_id'] + '_pd');
+                  } else {
+                    dbConfigTypeArray.push(dType + '_pd');
+                  }
                 }
-              }
 
               if (typeId.length > 0) {
                 fieldFilters.relation.expr = `typeId in [${typeId.map(
@@ -1052,7 +1056,7 @@ export class DetailViewComponent implements OnInit, OnDestroy {
                       fieldDType.relation.source =
                         matchingRelationSource.key?.slice(0, -1) + 'types';
 
-                      let dbConfigSourceArray = [matchingRelationSource.key];
+                      let dbConfigSourceArray = [matchingType12.key];
                       for (let dType of dtTypeValue) {
                         dbConfigSourceArray.push(dType + '_pd');
                       }
@@ -1281,13 +1285,15 @@ export class DetailViewComponent implements OnInit, OnDestroy {
               if (typeId.length > 0) typeId.push('00000000');
 
               let dbConfigSourceArray = [reprtResSrc];
-              for (let dType of typeId) {
-                if (typeof dType == 'object') {
-                  dbConfigSourceArray.push(dType['_id'] + '_pd');
-                } else {
-                  dbConfigSourceArray.push(dType + '_pd');
+
+              if (reprtResSrc == 'devices')
+                for (let dType of typeId) {
+                  if (typeof dType == 'object') {
+                    dbConfigSourceArray.push(dType['_id'] + '_pd');
+                  } else {
+                    dbConfigSourceArray.push(dType + '_pd');
+                  }
                 }
-              }
 
               if (typeId.length > 0) {
                 fieldFilters.relation.expr = `typeId in [${typeId.map(
@@ -1350,6 +1356,201 @@ export class DetailViewComponent implements OnInit, OnDestroy {
               }
             }
           }
+          if (element.changed == 'src1' && element.type == 'gaugeWidget') {
+            if (element.action == 'change') {
+              //THIS CODE IS FOR CLEARING OF VALUES
+              const affectedField: any = {
+                srcTyp1: { value: '' },
+                resExpr1: { value: '' },
+                resId1: { value: [] },
+                params1: { value: '' },
+                flds1: { value: '' },
+                isExpr1: { value: false },
+              };
+              const affectedKeys = Object.keys(affectedField);
+              affectedKeys.forEach((key: string) => {
+                let resId1Fields = findObjectByKey(
+                  this.gridsterPolicy['body'],
+                  key,
+                );
+                resId1Fields['1240'].fValue = affectedField[key].value;
+                resId1Fields.fValue = affectedField[key].value;
+                console.log('Res id affected', resId1Fields);
+                this.data[key] = affectedField[key].value;
+                let getNewFormValue =
+                  this.commonService.getGlobalFormValue().newValue[
+                    'dataconfigurationgauge'
+                  ] || {};
+                getNewFormValue[key] = affectedField[key].value;
+                this.commonService.setGlobalFormNewValue(
+                  'dataconfigurationgauge',
+                  getNewFormValue,
+                );
+                this.commonService.setHardCodeAffected({
+                  type: 'valuechange',
+                  value: affectedField[key].value,
+                  key: key,
+                });
+              });
+
+              // THIS CODE IS FOR CHANGING RELATION SOURCE OF RESOURCES
+              let key = 'resId1';
+              let value = '';
+              let resId1Fields = findObjectByKey(
+                this.gridsterPolicy['body'],
+                key,
+              );
+              let matchingType12 = this.commonService
+                .getNavbarFieldsData()
+                .find((obj) => obj['_id'] == element.value);
+
+              resId1Fields.relation.source = matchingType12?.key;
+              console.log('$resId1 ', resId1Fields, matchingType12);
+
+              //THIS CODE IS FOR CHANGING THE EDITABILITY OF SOURCE TYPE BASED ON COLLECTIONTYPE OF THE SELECTED SOURCE
+              key = 'srcTyp1';
+              let srcTypeField = findObjectByKey(
+                this.gridsterPolicy['body'],
+                key,
+              );
+              if (srcTypeField && matchingType12) {
+                srcTypeField.edit.isEditable =
+                  matchingType12['dbConfig']?.['collectionType'];
+                srcTypeField['1240'].edit.isEditable =
+                  matchingType12['dbConfig']?.['collectionType'];
+              }
+              let getNewFormValue =
+                this.commonService.getGlobalFormValue().newValue[
+                  'dataconfigurationgauge'
+                ] || {};
+              getNewFormValue['srcTyp1'] = {};
+              this.commonService.setGlobalFormNewValue(
+                'dataconfigurationgauge',
+                getNewFormValue,
+              );
+            } else if (element.action == 'load') {
+              let key = 'srcTyp1';
+              let srcTypeField = findObjectByKey(
+                this.gridsterPolicy['body'],
+                key,
+              );
+              let matchingType12;
+              // if(srcField){
+              matchingType12 = this.commonService
+                .getNavbarFieldsData()
+                .find((obj) => obj['_id'] == element.value);
+              // }
+              if (srcTypeField && matchingType12) {
+                srcTypeField.edit.isEditable =
+                  matchingType12['dbConfig']?.['collectionType'];
+                srcTypeField['1240'].edit.isEditable =
+                  matchingType12['dbConfig']?.['collectionType'];
+              }
+            }
+          } else if (
+            element.changed == 'srcTyp1' &&
+            element.type == 'gaugeWidget' &&
+            element.action == 'change'
+          ) {
+            let key = 'resId1';
+            let value = '';
+            let resId1Fields = findObjectByKey(
+              this.gridsterPolicy['body'],
+              key,
+            );
+            resId1Fields.relation.expr = `typeId in [${element.value.map(
+              (item: any) => {
+                return `'${item?._id || item?.key || item}'`;
+              },
+            )}]`;
+            console.log('resId1 ', resId1Fields);
+          } else if (
+            element.changed == 'isExpr1' &&
+            element.type == 'gaugeWidget' &&
+            element.action == 'change'
+          ) {
+            let resExpr1Fields = findObjectByKey(
+              this.gridsterPolicy['body'],
+              'resId1',
+            );
+            if (resExpr1Fields) {
+              resExpr1Fields.edit.isEditable = false;
+              resExpr1Fields['1240'].edit.isEditable = false;
+            }
+            // resExpr1Fields = structuredClone(resExpr1Fields);
+            console.log('$toggle ResExpr1 ', resExpr1Fields);
+          } else if (
+            element.changed == 'params1' &&
+            element.type == 'gaugeWidget' &&
+            element.action == 'change'
+          ) {
+            let key = 'flds1';
+            let value = '';
+            let resId1Fields = findObjectByKey(
+              this.gridsterPolicy['body'],
+              key,
+            );
+            resId1Fields['1240'].fValue = value;
+            resId1Fields.fValue = value;
+
+            this.data[key] = value;
+            let getNewFormValue =
+              this.commonService.getGlobalFormValue().newValue[
+                'dataconfigurationgauge'
+              ] || {};
+            getNewFormValue[key] = value;
+            this.commonService.setGlobalFormNewValue(
+              'dataconfigurationgauge',
+              getNewFormValue,
+            );
+            this.commonService.setHardCodeAffected({
+              type: 'valuechange',
+              value: value,
+              key: key,
+            });
+          } else if (
+            element.changed == 'timeRange' &&
+            element.type == 'gaugeWidget' &&
+            element.action == 'change'
+          ) {
+            const time = getStartStopTime(element.value, 0);
+            console.log('$hardcoe timerange value ', element, time);
+            let key = 'interval1';
+            let value = '';
+            let resId1Fields = findObjectByKey(
+              this.gridsterPolicy['body'],
+              key,
+            );
+            const options = structuredClone(
+              filterTimeOptions(
+                time['start'],
+                time['stop'],
+                resId1Fields.valueOptions,
+              ),
+            );
+            // resId1Fields.valueOptions = options;
+            console.log(
+              'hardcoded time ',
+              options,
+              resId1Fields,
+              // this.gridsterPolicy['body']
+            );
+
+            this.commonService.setHardCodeAffected({
+              type: 'valuechange',
+              value: value,
+              // valueOptions: options,
+              key: key,
+            });
+          }
+
+          // console.log('BEFORE', structuredClone(this.gridsterPolicy['body']));
+
+          // setTimeout(() => {
+          //   this.restoreLayoutOfTypePolicy();
+
+          //   console.log('BEFORE', structuredClone(this.gridsterPolicy['body']));
+          // }, 1000);
         }
         // field['1240'].isVisible = false;
       });
@@ -2860,6 +3061,7 @@ export class DetailViewComponent implements OnInit, OnDestroy {
               '--button-disabled-color': 'yellow  ',
             },
             fIcon: 'update',
+            isVisible: true,
             valRepresentation: 2,
           },
         },
@@ -2979,6 +3181,7 @@ export class DetailViewComponent implements OnInit, OnDestroy {
             valRepresentation: 2,
             '1240': {
               name: 'Publish Anyway',
+              isVisible: true,
               key: 'saveCurrentFilter',
               disabled: false,
               theme: {
@@ -3026,6 +3229,7 @@ export class DetailViewComponent implements OnInit, OnDestroy {
               name: 'Publish',
               key: 'saveCurrentFilter',
               disabled: false,
+              isVisible: true,
               theme: {
                 'font-family': 'poppins',
                 '--btn-hover-color': '#F8F9FA',
@@ -3542,6 +3746,7 @@ export class DetailViewComponent implements OnInit, OnDestroy {
           if (this.resourceId === 'addResource') {
             const selectedElementData =
               this.commonService.getselectElementForAddResource();
+            console.log('SELECTED ELEMENT', selectedElementData);
             if (
               selectedElementData != null &&
               result.result.data[`${this.collection.slice(0, -1)}types_id`] ==

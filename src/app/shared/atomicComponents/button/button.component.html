@@ -107,7 +107,7 @@
     isMagicMode &&
     element['1240']?.childs == undefined &&
     element['1240']?.valRepresentation &&
-    element['1240']?.isVisible
+    (element['1240']?.isVisible || isMagicMode)
   "
   class="buttonStyle"
   style="border-radius: 0%; width: auto"

@@ -75,7 +75,7 @@ export class ReOrderableDropdownComponent
   @ViewChild('labelContent') labelContent!: ElementRef;
   tooltipText: any = '';
   activatedRouteSubscription!: Subscription;
-  hardcodeAffectedSubscription!:Subscription;
+  hardcodeAffectedSubscription!: Subscription;
   filteredOptions: any[] = [];
   searchQuery!: string;
   keyToMap: keyof IValueOptions = '_id';
@@ -197,7 +197,7 @@ export class ReOrderableDropdownComponent
           }
         });
     }
-    
+
     if (
       this.element.fType == 4 ||
       this.element.fType == 16 ||
@@ -398,8 +398,8 @@ export class ReOrderableDropdownComponent
   }
 
   ngOnDestroy() {
-    if(this.hardcodeAffectedSubscription)
-    this.hardcodeAffectedSubscription.unsubscribe()
+    if (this.hardcodeAffectedSubscription)
+      this.hardcodeAffectedSubscription.unsubscribe();
     if (this.activatedRouteSubscription)
       this.activatedRouteSubscription.unsubscribe();
   }
@@ -805,7 +805,7 @@ export class ReOrderableDropdownComponent
     }
   }
 
-  elementChanged(){
+  elementChanged() {
     if (
       this.element.fType != 6 &&
       this.element.fType != 8 &&

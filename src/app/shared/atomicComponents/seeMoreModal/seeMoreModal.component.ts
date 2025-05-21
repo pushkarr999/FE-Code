@@ -410,9 +410,8 @@ export class SeeMoreModalComponent {
             this.data.apiInput.fields.listTable.query += ` and ${
               this.data?.queryKey == 'key' ? 'key' : '_id'
             } nin ['${this.data.fValue?.key}'] `;
-           
           }
-          } else if (
+        } else if (
           typeof this.data?.fValue == 'string' &&
           this.data?.fValue != null &&
           this.data.fValue != ''

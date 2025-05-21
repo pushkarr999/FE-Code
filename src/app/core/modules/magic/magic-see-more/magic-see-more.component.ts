@@ -51,6 +51,7 @@ export class MagicSeeMoreComponent {
       },
       stroke: false,
       white: true,
+      isVisible: true,
       elementType: 11,
     },
   };
@@ -916,6 +917,56 @@ export class MagicSeeMoreComponent {
       collection: (this.data.element as any)['relation.source'].key,
     };
     let query = `state eq 0`;
+
+    if (
+      this.data.element.key == 'exprvalue' &&
+      (this.data.element as any)['relation.source'].key == 'devices' &&
+      (this.data.element as any)['relation.queryKey'].key == '_id' &&
+      this.collection == 'reports'
+    ) {
+      console.log('MATCHING FIELD FOUND');
+
+      //---------------get dtType
+      let dtTypeValue = [];
+      let formValue = this.commonService.getGlobalFormValue();
+      let newFormValue = [];
+      let oldFormValue = [];
+      if (formValue['newValue'].commonfilters) {
+        newFormValue = formValue['newValue'].commonfilters.dtType;
+        oldFormValue = formValue['oldValue'].commonfilters.dtType;
+      } else if (formValue['newValue'].commonfilters) {
+        newFormValue = formValue['newValue'].commonfilters.dtType;
+        oldFormValue = formValue['oldValue'].commonfilters.dtType;
+      }
+
+      if (newFormValue && newFormValue.length > 0) {
+        dtTypeValue = newFormValue;
+        // dtTypeValue.push('00000000');
+      } else if (oldFormValue) {
+        // dtTypeValue = ['00000000'];
+        for (let val of oldFormValue) {
+          if (val['_id']) {
+            dtTypeValue.push(val['_id']);
+          } else if (typeof val != 'object') {
+            dtTypeValue.push(val);
+          }
+        }
+      }
+      console.log(
+        'MATCHING FIELD FOUND',
+        newFormValue,
+        oldFormValue,
+        dtTypeValue,
+      );
+
+      //------------------------------------------------
+      if (dtTypeValue.length > 0) {
+        query = `devicetypes_id in [${dtTypeValue.map((item: any) => {
+          return `'${item?._id || item?.key || item}'`;
+        })}] and state eq 0`;
+      }
+    }
+
     apiInput.fields.listTable['query'] = query;
     apiInput.fields.paginator['query'] = query;
     if (this.searchText) {

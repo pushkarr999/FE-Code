@@ -1,7 +1,7 @@
 <div
   class="textboxContainer"
   [customStyle]="element"
-  *ngIf="element['1240']?.isVisible"
+  *ngIf="element['1240']?.isVisible || magicModeEnabled"
 >
   <div
     [ngStyle]="{ cursor: magicModeEnabled ? 'pointer' : '' }"

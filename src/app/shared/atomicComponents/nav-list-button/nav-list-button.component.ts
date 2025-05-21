@@ -519,7 +519,10 @@ export class NavListButtonComponent {
                 type: 1,
                 detail: {
                   url: '',
-                  view: this.element?.cta?.['click']?.detail?.view,
+                  view:
+                    this.element.relation?.source == 'dashboards'
+                      ? 'graphical'
+                      : 'detail',
                   resourceId: item._id,
                   data: {
                     params: {
@@ -545,6 +548,13 @@ export class NavListButtonComponent {
       this.child = finalData;
 
       this.checkSelectedChilds();
+      const childKeys = Object.keys(this.child);
+      // setTimeout(() => {
+      if (this.router.url.includes('/main')) {
+        console.log('queryParams ', this.child, this.router);
+        this.commonService.callCta(this.child[childKeys[0]]['1240']);
+      }
+      // }, 3000);
 
       if (this.child !== undefined && this.child !== null) {
         this.numberOfChilds = Object.keys(this.child).length;

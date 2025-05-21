@@ -952,7 +952,7 @@ export class MagicDropdownComponent implements OnChanges {
       console.log('MATCHING FIELD FOUND');
 
       //---------------get dtType
-      let dtTypeValue = ['00000000'];
+      let dtTypeValue = [];
       let formValue = this.commonService.getGlobalFormValue();
       let newFormValue = [];
       let oldFormValue = [];
@@ -964,7 +964,7 @@ export class MagicDropdownComponent implements OnChanges {
         oldFormValue = formValue['oldValue'].commonfilters.dtType;
       }
 
-      if (newFormValue) {
+      if (newFormValue && newFormValue.length > 0) {
         dtTypeValue = newFormValue;
         // dtTypeValue.push('00000000');
       } else if (oldFormValue) {
@@ -972,9 +972,18 @@ export class MagicDropdownComponent implements OnChanges {
         for (let val of oldFormValue) {
           if (val['_id']) {
             dtTypeValue.push(val['_id']);
+          } else if (typeof val != 'object') {
+            dtTypeValue.push(val);
           }
         }
       }
+      console.log(
+        'MATCHING FIELD FOUND',
+        newFormValue,
+        oldFormValue,
+        dtTypeValue,
+      );
+
       //------------------------------------------------
       if (dtTypeValue.length > 0) {
         query = `devicetypes_id in [${dtTypeValue.map((item: any) => {

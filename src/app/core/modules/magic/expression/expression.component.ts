@@ -215,6 +215,7 @@ export class ExpressionComponent implements OnInit {
   }
   ngOnInit(): void {
     // console.log("THIS IS ON INIT",structuredClone(this.expression));
+
     this.isMagicMode = this.commonService.getMagicMode();
     this.fieldELement.valueOptions = this.existingFields;
 

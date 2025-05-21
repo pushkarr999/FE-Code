@@ -4839,3 +4839,276 @@ export function changeValueAccordingToValueType(policy: any, values: any) {
   });
   return values;
 }
+
+type TimeOption = {
+  label: string;
+  key: string | null;
+};
+
+const durationToSeconds = (duration: string): number => {
+  const unit = duration.slice(-1);
+  const value = parseInt(duration.slice(0, -1));
+
+  switch (unit) {
+    case 'm':
+      return value * 60;
+    case 'h':
+      return value * 60 * 60;
+    case 'd':
+      return value * 60 * 60 * 24;
+    default:
+      return Infinity; // Unknown format, skip
+  }
+};
+
+export function filterTimeOptions(
+  startTime: number,
+  endTime: number,
+  options: TimeOption[],
+): TimeOption[] {
+  const rangeInSeconds = endTime - startTime;
+
+  return options.filter((option) => {
+    if (option.key === null) return true; // always include "None"
+
+    const intervalInSeconds = durationToSeconds(option.key);
+    return intervalInSeconds <= rangeInSeconds;
+  });
+}
+
+const throwCustomError = (name: string, message: string) => {
+  throw {
+    name: name,
+    message: message,
+  };
+};
+enum TIMERANGE_TYPE {
+  ENUM = 1,
+  CUSTOM = 0,
+}
+
+export function getStartStopTime(
+  timeRange: number | string | Array<any>,
+  timeZone: number,
+): Record<string, number> {
+  console.log('$hardcoded ', timeRange);
+  try {
+    if (
+      isPresent(timeRange) &&
+      typeof timeRange === 'object' &&
+      Array.isArray(timeRange) &&
+      timeRange[0] === TIMERANGE_TYPE.CUSTOM
+    ) {
+      let start = 0;
+      let stop: any = 'now()';
+      if ((timeRange as Array<number>).length === 3) {
+        start = timeRange[1] + (isPresent(timeZone) ? 0 * 60 : 0 * 60);
+        stop = timeRange[2] + (isPresent(timeZone) ? 0 * 60 : 0 * 60);
+        if (
+          start >= stop ||
+          Math.floor(Math.log10(start)) + 1 !== 10 ||
+          Math.floor(Math.log10(stop)) + 1 !== 10
+        ) {
+          throwCustomError('TimeRange', 'Provided time range is invalid');
+        }
+      } // else if ((timeRange as Array<number>).length === 1) {
+      // start = timeRange[1];
+      // if (Math.floor(Math.log10(start)) + 1 !== 10) {
+      //   throwCustomError("TimeRange", "Provided time range is invalid");
+      // }
+      // }
+      else {
+        throwCustomError(
+          'TimeRange',
+          'Provided time range is in invalid format',
+        );
+      }
+      return {
+        start,
+        stop,
+      };
+    } else if (typeof timeRange === 'string') {
+      const splitTimeRange = timeRange.split(',');
+      if (isNotPresent(splitTimeRange) || splitTimeRange.length !== 3) {
+        throwCustomError('TimeRange', 'Provided time range is invalid');
+      }
+      if (
+        !Number.isNaN(parseInt(splitTimeRange[0].trim())) &&
+        parseInt(splitTimeRange[0].trim()) === TIMERANGE_TYPE.ENUM
+      ) {
+        return getTimeRangeFromEnum(
+          (splitTimeRange[1] as string).trim().split('_'),
+          timeZone,
+        );
+      } else if (
+        !Number.isNaN(parseInt(splitTimeRange[0].trim())) &&
+        parseInt(splitTimeRange[0].trim()) === TIMERANGE_TYPE.CUSTOM
+      ) {
+        let start =
+          parseInt(splitTimeRange[1].trim()) +
+          (isPresent(timeZone) ? timeZone * 0 * 60 : 0 * 60);
+        let stop =
+          parseInt(splitTimeRange[2].trim()) +
+          (isPresent(timeZone) ? timeZone * 0 * 60 : 0 * 60);
+        if (
+          start >= stop ||
+          Math.floor(Math.log10(start)) + 1 !== 10 ||
+          Math.floor(Math.log10(stop)) + 1 !== 10
+        ) {
+          throwCustomError('TimeRange', 'Provided time range is invalid unix');
+        }
+        return {
+          start,
+          stop,
+        };
+      } else {
+        throwCustomError('TimeRange', 'Provided time range is invalid enum');
+      }
+    } else if (
+      isPresent(timeRange) &&
+      typeof timeRange === 'object' &&
+      Array.isArray(timeRange) &&
+      timeRange[0] === TIMERANGE_TYPE.ENUM
+    ) {
+      return getTimeRangeFromEnum(
+        (timeRange[1] as string).trim().split('_'),
+        timeZone,
+      );
+    }
+    return {
+      start: 0,
+      stop: 0,
+    };
+  } catch (error: any) {
+    console.error('err', error);
+    throw {
+      name: error?.name ?? 'TimeRange',
+      message:
+        error?.message ??
+        'Error: While building time range using the fields parsing',
+    };
+  }
+}
+export function getTimeRangeFromEnum(
+  timeRangeEnum: Array<string>,
+  timeZone: number,
+): Record<string, number> {
+  try {
+    const now = new Date();
+    console.log(
+      'original timezone',
+      timeZone,
+      'current offset',
+      now.getTimezoneOffset(),
+    );
+    timeZone = timeZone - now.getTimezoneOffset();
+    console.log('timeZone', timeZone);
+    // Apply the time zone offset
+    // const localNow = new Date(now.getTime() - (timeZone * 60 * 1000));
+    const localNow = new Date(now.getTime());
+    // Parse the components of the input string
+    const dType = timeRangeEnum[0]; // 'C' or 'P'
+    const number = parseInt(timeRangeEnum[1]); // Extract the number
+    const unit = timeRangeEnum[2]; // 'D', 'M', 'Y', or 'H'
+    const boundary = timeRangeEnum[3]; // 'I', 'E', or 'X'
+    let start: any = 0;
+    let stop: any = 0;
+    // Helper function to adjust dates
+    const adjustDate = (date: Date, value: number, unit: string): Date => {
+      const adjusted = new Date(date);
+      switch (unit) {
+        case 'D':
+          adjusted.setDate(adjusted.getDate() + value);
+          break;
+        case 'M':
+          adjusted.setMonth(adjusted.getMonth() + value);
+          break;
+        case 'Y':
+          adjusted.setFullYear(adjusted.getFullYear() + value);
+          break;
+        case 'H':
+          adjusted.setHours(adjusted.getHours() + value);
+          break;
+        default:
+          throw new Error('Invalid time unit');
+      }
+      return adjusted;
+    };
+    if (dType === 'C') {
+      // Current period
+      if (unit === 'D') {
+        start = new Date(
+          localNow.getFullYear(),
+          localNow.getMonth(),
+          localNow.getDate(),
+        );
+        stop = adjustDate(start, number, unit);
+      } else if (unit === 'M') {
+        start = new Date(localNow.getFullYear(), localNow.getMonth(), 1);
+        stop = adjustDate(start, number, unit);
+      } else if (unit === 'Y') {
+        start = new Date(localNow.getFullYear(), 0, 1);
+        stop = adjustDate(start, number, unit);
+      } else if (unit === 'H') {
+        start = new Date(
+          localNow.getFullYear(),
+          localNow.getMonth(),
+          localNow.getDate(),
+          localNow.getHours(),
+        );
+        stop = adjustDate(start, number, unit);
+      }
+    } else if (dType === 'P') {
+      // Previous period
+      stop = localNow;
+      if (unit === 'D') {
+        stop = new Date(
+          localNow.getFullYear(),
+          localNow.getMonth(),
+          localNow.getDate(),
+        );
+        start = adjustDate(stop, -number, unit);
+      } else if (unit === 'M') {
+        stop = new Date(localNow.getFullYear(), localNow.getMonth(), 1);
+        start = adjustDate(stop, -number, unit);
+      } else if (unit === 'Y') {
+        stop = new Date(localNow.getFullYear(), 0, 1);
+        start = adjustDate(stop, -number, unit);
+      } else if (unit === 'H') {
+        stop = new Date(
+          localNow.getFullYear(),
+          localNow.getMonth(),
+          localNow.getDate(),
+          localNow.getHours(),
+        );
+        start = adjustDate(stop, -number, unit);
+      }
+    } else {
+      throw new Error('Invalid time range type');
+    }
+    // Adjust based on boundary (inclusive/exclusive)
+    if (boundary === 'E') {
+      stop = adjustDate(stop, -1, unit === 'H' ? 'H' : 'D');
+    }
+    if (unit !== 'H') {
+      start = new Date(start.getTime() + timeZone * 60 * 1000);
+      stop = new Date(stop.getTime() + timeZone * 60 * 1000);
+    } else if (timeZone !== 0) {
+      start = new Date(start.getTime() + 30 * 60 * 1000);
+      stop = new Date(stop.getTime() + 30 * 60 * 1000);
+    }
+    // return `|> range(start: ${Math.floor(start.getTime() / 1000) + 1}, stop: ${Math.floor(stop.getTime() / 1000)})`;
+    return {
+      start: Math.floor(start.getTime() / 1000) + 1,
+      stop: Math.floor(stop.getTime() / 1000),
+    };
+  } catch (error: any) {
+    console.error('err', error);
+    throw {
+      name: error?.name ?? 'TimeRange',
+      message:
+        error?.message ??
+        'Error: While building time range using time range enum',
+    };
+  }
+}

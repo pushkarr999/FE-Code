@@ -405,6 +405,10 @@ export class DropdownComponent
               value: value.value,
               key: this.element.key,
             });
+            if (value.key == 'interval1') {
+              console.log('$hardcode affected ');
+              this.unselectedOptions = value.valueOptions;
+            }
             this.elementChanged();
           }
         });

@@ -61,7 +61,9 @@ export class PreviewWindowComponent {
             0,
             this.commonService,
           );
-          if (this.widgetInfo.builderType === 2 && key == 'cardIconV2') {
+          if (key == 'cardIconV2') {
+            this.widgetInfo = this.commonService.getWidgetInformation();
+            this.widgetInfo = { ...this.widgetInfo, ...value };
             this.isLoading = true;
 
             makeGridsterPolicy(

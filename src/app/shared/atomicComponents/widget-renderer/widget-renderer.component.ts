@@ -64,7 +64,7 @@ export class WidgetRendererComponent implements AfterViewInit, OnDestroy {
   @Input() canvasId: any;
   @Input() isMagicModal = false;
   @ViewChild('rendererBody', { static: true }) widgetElement!: ElementRef;
-  @Input() isPreview!: boolean;
+  @Input() isPreview: boolean = false;
   private observer!: IntersectionObserver;
   isLoading: boolean = true;
   isError: boolean = true;
@@ -1766,7 +1766,7 @@ export class WidgetRendererComponent implements AfterViewInit, OnDestroy {
       this.previewWidgetListener = this.commonService
         .getPreviewWidgetListener()
         .subscribe((value) => {
-          console.log('$previewSUbSCITPIOn removing ', value);
+          console.log('$previewSUbSCITPIOn removing ', value, this.widgetData);
           // Extracting the keys of the value object
           const valueKeys = Object.keys(value);
 
@@ -1774,6 +1774,7 @@ export class WidgetRendererComponent implements AfterViewInit, OnDestroy {
           valueKeys.forEach((key) => {
             // Checking if the key is in the FE (Front-End) fields
             if (PREVIEW_FIELDS.FE.includes(key)) {
+              // console.log('This is the key for preview ', key);
               // Handling specific keys by updating the value object
               if (key == 'cardLayout') {
                 value = { ...value, area: value.cardLayout }; // Adding 'area' if 'cardLayout' is found
@@ -1796,7 +1797,122 @@ export class WidgetRendererComponent implements AfterViewInit, OnDestroy {
               } else if (key.includes('baselineValue')) {
                 this.updateBaselineValue(key, value);
               }
+              if (key == 'graphpietype') {
+                this.widgetData.series[0].radius =
+                  value[key] == 'pie' ? '60%' : ['30%', '60%'];
+              }
+              if (key == 'colorForPie') {
+                this.widgetData.color = Object.values(value[key]);
+              }
+              if (key == 'showLabel1' && this.widgetData.builderType == 2) {
+                this.widgetData.theme = {
+                  ...this.widgetData.theme,
+                  showLabel: value.showLabel1,
+                };
+              } else if (
+                key == 'showLabel1' &&
+                this.widgetData.builderType == 1
+              ) {
+                this.widgetData.graphic[0].style.opacity =
+                  value.showLabel1 == true ? 1 : 0;
+                this.widgetData = { ...this.widgetData };
+              }
+              console.log('labelName1', this.widgetData, value);
+              if (key === 'labelName1' && this.widgetData?.builderType == 2) {
+                const dynamicKey = 'data[0].name';
+                this.widgetData.series.data[0].name = value.labelName1;
+                this.widgetInformation['labelName1'] = value.labelName1;
 
+                // {
+                //   ...this.widgetData.series,
+                //   [dynamicKey]: value.labelName1,
+                // };
+              }
+              if (
+                key.includes('labelName') &&
+                this.widgetData?.builderType == 1
+              ) {
+                let index = parseInt(key.at(-1) as string) || 0;
+                console.log(
+                  'label name is being changed',
+                  key,
+                  this.widgetData,
+                );
+                const position = this.widgetData.series.findIndex(
+                  (item: any) => item.resourceIdIndex === index,
+                );
+                this.widgetData.series[position].name = value[key];
+              }
+              if (key == 'colorThemeCard') {
+                this.setCardColor(value);
+              }
+              if (key == 'maximum1') {
+                this.widgetData.series[0].max = value[key];
+              }
+              if (key == 'minimum1') {
+                this.widgetData.series[0].min = value[key];
+              }
+              if (key == 'colorThemeGauge') {
+                this.setGaugeColor(value);
+              }
+              if (key == 'colorThemeForGraph') {
+                let colors = {};
+                function lightenColor(hex: string, percent = 0.6) {
+                  // Remove alpha if present
+                  hex = hex.slice(0, 7);
+
+                  let r = parseInt(hex.substring(1, 3), 16);
+                  let g = parseInt(hex.substring(3, 5), 16);
+                  let b = parseInt(hex.substring(5, 7), 16);
+
+                  r = Math.round(r + (255 - r) * percent);
+                  g = Math.round(g + (255 - g) * percent);
+                  b = Math.round(b + (255 - b) * percent);
+
+                  return `#${r.toString(16).padStart(2, '0')}${g
+                    .toString(16)
+                    .padStart(2, '0')}${b.toString(16).padStart(2, '0')}`;
+                }
+                function hexToRgba(hex: string, alpha = 1) {
+                  hex = hex.slice(0, 7); // Ensure no alpha in hex
+                  const r = parseInt(hex.substring(1, 3), 16);
+                  const g = parseInt(hex.substring(3, 5), 16);
+                  const b = parseInt(hex.substring(5, 7), 16);
+                  return `rgba(${r}, ${g}, ${b}, ${alpha})`;
+                }
+                const baseColors = Object.values(value.colorThemeForGraph);
+                colors = baseColors.map((baseColor: any, index) => {
+                  const lightHex = lightenColor(baseColor); // Your function
+
+                  // Gradual opacity reduction for offset: 1
+                  const alphaStep = 0.5; // or whatever step you like
+                  const alpha = Math.max(1 - index * alphaStep, 0.1); // clamp at 0.1
+
+                  return {
+                    type: 'linear',
+                    x: 0,
+                    y: 0,
+                    x2: 0,
+                    y2: 1,
+                    colorStops: [
+                      {
+                        offset: 0,
+                        color: baseColor.slice(0, 7), // keep original solid color
+                      },
+                      {
+                        offset: 1,
+                        color: hexToRgba(lightHex, alpha), // progressively transparent
+                      },
+                    ],
+                  };
+                });
+                // console.log(
+                //   'These are the colors for graph',
+                //   colors,
+                //   this.widgetData
+                // );
+                this.widgetData.color = colors;
+              }
               // Updating the theme and widget data with the modified value
               this.widgetData.theme = { ...this.widgetData.theme, ...value };
               this.widgetData = { ...this.widgetData, ...value };
@@ -1814,9 +1930,31 @@ export class WidgetRendererComponent implements AfterViewInit, OnDestroy {
 
               // Getting the global form value from the common service
               const globalValue = this.commonService.getGlobalFormValue();
+              console.log(
+                '$valuekeys ',
 
+                this.widgetData,
+              );
               // Merging old and new values from global form
-              let latestValue = structuredClone(this.widgetData);
+              function removeFormatters(obj: any) {
+                if (Array.isArray(obj)) {
+                  obj.forEach(removeFormatters);
+                } else if (typeof obj === 'object' && obj !== null) {
+                  for (const key in obj) {
+                    if (key === 'formatter' && typeof obj[key] === 'function') {
+                      obj[key] = undefined;
+                    } else {
+                      removeFormatters(obj[key]);
+                    }
+                  }
+                }
+              }
+              const safeCopy = JSON.parse(JSON.stringify(this.widgetData));
+              // const widgetDataWithoutFormatter = removeFormatters(
+              //   this.widgetData
+              // );
+              removeFormatters(safeCopy);
+              let latestValue = structuredClone(safeCopy);
               latestValue = {
                 ...latestValue,
                 ...mergeOldandNewValue(
@@ -1824,12 +1962,7 @@ export class WidgetRendererComponent implements AfterViewInit, OnDestroy {
                   globalValue.newValue,
                 ),
               };
-              console.log(
-                '$valuekeys ',
-                key,
-                latestValue,
-                PREVIEW_FIELDS.BE_DEPENDENT[key] as string[][],
-              );
+
               // Checking if the BE field's value matches any dependent key group
               if (
                 hasMatchingKeyGroup(
@@ -1837,6 +1970,7 @@ export class WidgetRendererComponent implements AfterViewInit, OnDestroy {
                   PREVIEW_FIELDS.BE_DEPENDENT[key] as string[][],
                 )
               ) {
+                console.log('$valuekeys renderer', key);
                 // Marking the widget as in preview mode and setting loading state
                 this.widgetInformation.preview = true;
                 this.isLoading = true;
@@ -1858,6 +1992,7 @@ export class WidgetRendererComponent implements AfterViewInit, OnDestroy {
       allWidgetData,
       this.policy._id,
       this.cardElement,
+      this.isPreview,
     );
     if (!this.isPreview) {
       // this.widgetInformation = allWidgetData?.find((widget: any) => {
@@ -2043,33 +2178,176 @@ export class WidgetRendererComponent implements AfterViewInit, OnDestroy {
       this.nameElement.fValue = this.widgetInformation.name;
     }
   }
+  setGaugeColor(value: any) {
+    function getGaugeGradient(input: any) {
+      if (typeof input !== 'string') return [];
+
+      // Not a gradient? Return single-color gradient stops with both offsets
+      if (!input.startsWith('linear-gradient')) {
+        return [
+          [
+            1,
+            {
+              type: 'linear',
+              x: 0,
+              y: 0,
+              x2: 1,
+              y2: 0,
+              colorStops: [
+                { offset: 0, color: input },
+                { offset: 1, color: input },
+              ],
+            },
+          ],
+        ];
+      }
+
+      // Extract content inside the parentheses
+      const content = input.match(/\((.*)\)/)?.[1];
+      if (!content) return [];
+
+      const parts = content.split(/,(?![^\(]*\))/).map((s) => s.trim());
+
+      // First part is direction (optional)
+      const direction = parts[0].toLowerCase();
+      let x = 0,
+        y = 0,
+        x2 = 1,
+        y2 = 0;
+      //Keeping this code commented in case we need dynamic direction logic
+      //   if (direction.includes('right')) { x2 = 1; y2 = 0; }
+      //   else if (direction.includes('left')) { x = 1; y2 = 0; }
+      //   else if (direction.includes('top')) { y = 1; y2 = 0; }
+      //   else if (direction.includes('bottom')) { y = 0; y2 = 1; }
+
+      const stops = parts
+        .slice(1)
+        .map((part) => {
+          const match = part.match(
+            /((#[0-9a-fA-F]{6,8})|(rgba?\([^)]+\)))\s*(\d+)%?/,
+          );
+          if (!match) return null;
+          const color = match[1].trim();
+          const offset = parseFloat(match[4]) / 100;
+          return { offset, color };
+        })
+        .filter(Boolean);
+
+      return [
+        [
+          1,
+          {
+            type: 'linear',
+            x,
+            y,
+            x2,
+            y2,
+            colorStops: stops,
+          },
+        ],
+      ];
+    }
+    this.widgetData.series[0].axisLine.lineStyle.color = getGaugeGradient(
+      value.colorThemeGauge,
+    );
+  }
+  setCardColor(value: any) {
+    const themeObject = value['colorThemeCard'] || {
+      0: 'black',
+      1000: 'black',
+    };
+    console.log('Value for setting card color', themeObject);
+
+    const getThresholdColor = (value: any) => {
+      const thresholds = Object.keys(themeObject)
+        .map(Number)
+        .sort((a, b) => a - b);
+      if (value < thresholds[0]) {
+        return themeObject[thresholds[0]];
+      }
+
+      for (let i = thresholds.length - 1; i >= 0; i--) {
+        if (value >= thresholds[i]) {
+          return themeObject[thresholds[i]];
+        }
+      }
+      return 'black';
+    };
+    function hexToRgba(hex: any, opacity = 0.64) {
+      // Remove the hash if present
+      hex = hex.replace(/^#/, '');
+
+      let r, g, b, a;
+
+      if (hex.length === 3) {
+        // Shorthand (#abc)
+        r = parseInt(hex[0] + hex[0], 16);
+        g = parseInt(hex[1] + hex[1], 16);
+        b = parseInt(hex[2] + hex[2], 16);
+        a = opacity;
+      } else if (hex.length === 6) {
+        // Standard hex
+        r = parseInt(hex.slice(0, 2), 16);
+        g = parseInt(hex.slice(2, 4), 16);
+        b = parseInt(hex.slice(4, 6), 16);
+        a = opacity;
+      } else if (hex.length === 8) {
+        // Hex with alpha
+        r = parseInt(hex.slice(0, 2), 16);
+        g = parseInt(hex.slice(2, 4), 16);
+        b = parseInt(hex.slice(4, 6), 16);
+        // Ignore original alpha and replace with new opacity
+        a = opacity;
+      } else {
+        throw new Error('Invalid hex color format');
+      }
+
+      return `rgba(${r}, ${g}, ${b}, ${a})`;
+    }
+    if (value) {
+      this.widgetData.series.data[0].color = getThresholdColor(
+        parseFloat(this.widgetData.series.data[0].value),
+      );
+      this.widgetData.series.data[0].labelColor = hexToRgba(
+        getThresholdColor(parseFloat(this.widgetData.series.data[0].value)),
+        0.64,
+      );
+      this.widgetData.series.data[0].timeColor = hexToRgba(
+        getThresholdColor(parseFloat(this.widgetData.series.data[0].value)),
+        0.48,
+      );
+    }
+  }
 
   updateGraphType(key: string, value: any): void {
     if (!key.startsWith('graphType')) return;
 
-    const index = parseInt(key.replace('graphType', '')) - 1;
+    const index = parseInt(key.replace('graphType', ''));
+    const position = this.widgetData.series.findIndex(
+      (item: any) => item.resourceIdIndex === index,
+    );
     if (isNaN(index) || index < 0) return;
 
     const graphType = value[key];
 
     // Ensure the series index exists
-    if (!this.widgetData.series[index]) {
-      this.widgetData.series[index] = { data: [] }; // Initialize if missing
+    if (!this.widgetData.series[position]) {
+      this.widgetData.series[position] = { data: [] }; // Initialize if missing
     }
 
     if (graphType === 'area') {
-      this.widgetData.series[index].type = 'line';
-      this.widgetData.series[index].areaStyle = {};
+      this.widgetData.series[position].type = 'line';
+      this.widgetData.series[position].areaStyle = {};
     } else {
       console.log(`Removing areaStyle from series ${index + 1}`);
-      this.widgetData.series[index].type = graphType;
-      delete this.widgetData.series[index].areaStyle;
+      this.widgetData.series[position].type = graphType;
+      delete this.widgetData.series[position].areaStyle;
     }
   }
   updateShowBaseline(key: string, value: any): void {
     if (!key.startsWith('showBaseline')) return;
 
-    const index = parseInt(key.replace('showBaseline', '')) - 1;
+    const index = parseInt(key.replace('showBaseline', ''));
     if (isNaN(index) || index < 0) return;
     const globalFormValue = this.commonService.getGlobalFormValue();
     const differingValue = getNewValuesForDifferingKeys(
@@ -2081,27 +2359,34 @@ export class WidgetRendererComponent implements AfterViewInit, OnDestroy {
       globalFormValue.oldValue,
       globalFormValue.newValue,
     );
-    const showBaseline = value[`showBaseline${index + 1}`] ?? false;
-    const marklineType = latestValue[`baselineType${index + 1}`] ?? 'average';
+    const position = this.widgetData.series.findIndex(
+      (item: any) => item.resourceIdIndex === index,
+    );
+    console.log('Changing baseline here', position, index, this.widgetData);
+    const showBaseline = value[`showBaseline${index}`] ?? false;
+    const marklineType = latestValue[`baselineType${index}`] ?? 'average';
 
     // Ensure the series index exists
-    if (!this.widgetData.series[index]) {
-      this.widgetData.series[index] = { data: [] };
+    if (!this.widgetData.series[position]) {
+      this.widgetData.series[position] = { data: [] };
     }
 
     if (showBaseline) {
-      this.widgetData.series[index].markLine = {
+      this.widgetData.series[position].markLine = {
         data: [{ type: marklineType, name: 'MarkLine' }],
       };
     } else {
-      delete this.widgetData.series[index].markLine;
+      delete this.widgetData.series[position].markLine;
     }
   }
   updateBaselineValue(key: string, value: any): void {
     if (!key.startsWith('baselineValue')) return;
     console.log('$baseLIneTYpe ', key);
 
-    const index = parseInt(key.replace('baselineValue', '')) - 1;
+    const index = parseInt(key.replace('baselineValue', ''));
+    const position = this.widgetData.series.findIndex(
+      (item: any) => item.resourceIdIndex === index,
+    );
     if (isNaN(index) || index < 0) return;
     const globalFormValue = this.commonService.getGlobalFormValue();
     const differingValue = getNewValuesForDifferingKeys(
@@ -2113,31 +2398,31 @@ export class WidgetRendererComponent implements AfterViewInit, OnDestroy {
       globalFormValue.oldValue,
       globalFormValue.newValue,
     );
-    const showBaseline = latestValue[`showBaseline${index + 1}`] ?? false;
-    const marklineType = latestValue[`baselineType${index + 1}`] ?? 'average';
-    const fixed = value[`baselineValue${index + 1}`] ?? 0;
+    const showBaseline = latestValue[`showBaseline${index}`] ?? false;
+    const marklineType = latestValue[`baselineType${index}`] ?? 'average';
+    const fixed = value[`baselineValue${index}`] ?? 0;
     // Ensure the series index exists
-    if (!this.widgetData.series[index]) {
-      this.widgetData.series[index] = { data: [] };
+    if (!this.widgetData.series[position]) {
+      this.widgetData.series[position] = { data: [] };
     }
     console.log('$baseLIneTYpe ', marklineType);
     if (showBaseline && marklineType == 'fixedvalue') {
-      this.widgetData.series[index].markLine = {
+      this.widgetData.series[position].markLine = {
         data: [{ yAxis: fixed }],
       };
     } else if (showBaseline) {
-      this.widgetData.series[index].markLine = {
+      this.widgetData.series[position].markLine = {
         data: [{ type: marklineType, name: 'MarkLine' }],
       };
     } else {
-      delete this.widgetData.series[index].markLine;
+      delete this.widgetData.series[position].markLine;
     }
   }
   updateBaselineType(key: string, value: any): void {
     if (!key.startsWith('baselineType')) return;
     console.log('$baseLIneTYpe ', key);
 
-    const index = parseInt(key.replace('baselineType', '')) - 1;
+    const index = parseInt(key.replace('baselineType', ''));
     if (isNaN(index) || index < 0) return;
     const globalFormValue = this.commonService.getGlobalFormValue();
     const differingValue = getNewValuesForDifferingKeys(
@@ -2149,24 +2434,26 @@ export class WidgetRendererComponent implements AfterViewInit, OnDestroy {
       globalFormValue.oldValue,
       globalFormValue.newValue,
     );
-    const showBaseline = latestValue[`showBaseline${index + 1}`] ?? false;
-    const marklineType = value[`baselineType${index + 1}`] ?? 'average';
-
+    const showBaseline = latestValue[`showBaseline${index}`] ?? false;
+    const marklineType = value[`baselineType${index}`] ?? 'average';
+    const position = this.widgetData.series.findIndex(
+      (item: any) => item.resourceIdIndex === index,
+    );
     // Ensure the series index exists
-    if (!this.widgetData.series[index]) {
-      this.widgetData.series[index] = { data: [] };
+    if (!this.widgetData.series[position]) {
+      this.widgetData.series[position] = { data: [] };
     }
     console.log('$baseLIneTYpe ', marklineType);
     if (showBaseline && marklineType == 'fixedvalue') {
-      this.widgetData.series[index].markLine = {
+      this.widgetData.series[position].markLine = {
         data: [{ yAxis: latestValue[`baselineValue${index + 1}`] || 0 }],
       };
     } else if (showBaseline) {
-      this.widgetData.series[index].markLine = {
+      this.widgetData.series[position].markLine = {
         data: [{ type: marklineType, name: 'MarkLine' }],
       };
     } else {
-      delete this.widgetData.series[index].markLine;
+      delete this.widgetData.series[position].markLine;
     }
   }
 
@@ -2254,8 +2541,37 @@ export class WidgetRendererComponent implements AfterViewInit, OnDestroy {
         console.log(
           '$cALLPERIODIC ',
           read.body.result.widgetData?.periodicInterval,
+          structuredClone(this.commonService.globalFormValue.newValue),
+          Object.values(this.commonService.globalFormValue.newValue),
         );
-
+        Object.values(this.commonService.globalFormValue.newValue).forEach(
+          (obj: any) => {
+            if (Object.keys(obj).length == 0) {
+              return;
+            } else {
+              for (let key in Object.keys(obj)) {
+                console.log(
+                  'This is the key inside the form:',
+                  Object.keys(obj),
+                  obj,
+                );
+                if (Object.keys(obj).length > 0) {
+                  for (const [key, value] of Object.entries(obj)) {
+                    console.log('setting somethinggg', obj, { [key]: value });
+                    let previewFields = PREVIEW_FIELDS;
+                    if (previewFields.FE.includes(key)) {
+                      this.commonService.triggerPreviewWidget({ [key]: value });
+                    }
+                  }
+                }
+                // else if (Object.keys(obj).length == 1) {
+                //   console.log('Preview trigger ', obj);
+                //   // this.commonService.triggerPreviewWidget(obj);
+                // }
+              }
+            }
+          },
+        );
         if (
           read.body.result.widgetData?.periodicInterval != undefined &&
           read.body.result.widgetData?.periodicInterval != null &&
@@ -2322,9 +2638,15 @@ export class WidgetRendererComponent implements AfterViewInit, OnDestroy {
       ...this.widgetInformation,
     };
     if (!this.isPreview) {
+      console.log('UPDATE WDHET INFORM ', this.widgetInformation);
       this.commonService.updateWidgetInformation({
         ...this.widgetInformation,
         _id: this.policy._id,
+      });
+    } else {
+      this.commonService.setWidgetInformation({
+        ...this.widgetInformation,
+        // _id: this.policy._id,
       });
     }
 
@@ -2615,7 +2937,7 @@ export class WidgetRendererComponent implements AfterViewInit, OnDestroy {
               );
               console.log(
                 'Widget information is here ',
-                this.widgetInformation,
+                structuredClone(this.widgetInformation),
               );
               // this.calculateBuilder();
 

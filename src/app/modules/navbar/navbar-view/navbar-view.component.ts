@@ -261,12 +261,12 @@ export class NavbarViewComponent {
         //   true
         // );
         console.log(
-          'UPDATE DATA LISTERNER ',
+          'This is the updated data ',
           structuredClone(this.navbarPolicy['body']),
         );
 
         const sortedPol = fixNavbar(this.navbarPolicy['body']);
-        console.log('UPDATE DATA LISTERNER ', sortedPol);
+        console.log('This is the updated data ', sortedPol);
       });
     this.pageListenerSubscription = this.commonService
       .getPageListener()

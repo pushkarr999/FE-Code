@@ -11,6 +11,36 @@
           *ngIf="
             widgetInformation &&
             widgetInformation.name &&
+            widgetInformation.name != '' &&
+            widgetInformation?.showWidgetName
+          "
+          [item]="nameElement"
+        ></app-label-text>
+      </div>
+      <app-icon
+        class="kebabMenu"
+        [resourceId]="widgetId"
+        *ngIf="this.editMode"
+        [canvasId]="canvasId"
+        [element]="kebabMenuElement"
+        [parentPolicy]="policy"
+        [isWidgetRenderer]="true"
+        [isPreview]="isPreview"
+      ></app-icon>
+    </div>
+    <!-- 
+<div class="widgetContainer" [ngClass]="{ cropping: this.editMode }">
+  <div
+    [id]="policy._id + (isMagicModal ? 'fullScreen' : '') + 'header'"
+    class="grid-stack widgetRendererHeader"
+    *ngIf="!isPreview"
+  >
+    <div class="headerClass">
+      <div>
+        <app-label-text
+          *ngIf="
+            widgetInformation &&
+            widgetInformation.name &&
             widgetInformation.name != ''
           "
           [item]="nameElement"
@@ -221,7 +251,7 @@
             ? widgetData?.theme?.area
             : '',
       }"
-      [ngClass]="isCard ? 'cardBody' : ''"
+      [ngClass]="{ cardBody: isCard, cardBodyNotPreview: !isPreview }"
     >
       <ng-container *ngIf="!isCard && !isUiBuilder">
         <ng-container
@@ -319,9 +349,9 @@
             [ngClass]="getClasses('param' + index)"
             [ngStyle]="{ 'grid-area': 'param' + index }"
           >
-            <!-- [customStyle]="item" -->
+            <!-- [customStyle]="item"class="label"  -->
             <div
-              class="label"
+              [ngClass]="{ label: !isPreview }"
               *ngIf="widgetData?.theme?.showLabel"
               [ngStyle]="{
                 color: widgetData.series.data[index].labelColor
@@ -332,8 +362,9 @@
             >
               {{ item.name }}
             </div>
+            <!-- class="value"  -->
             <div
-              class="value"
+              [ngClass]="{ value: !isPreview }"
               [ngStyle]="{
                 color: widgetData.series.data[index].color
                   ? widgetData.series.data[index].color
@@ -343,8 +374,9 @@
             >
               {{ item.value }}
             </div>
+            <!-- class="time" -->
             <div
-              class="time"
+              [ngClass]="{ time: !isPreview }"
               *ngIf="widgetData?.theme?.showTime"
               [ngStyle]="{
                 color: widgetData.series.data[index].timeColor
@@ -373,7 +405,9 @@
           ></app-icon>
           <!-- {{cardElement['1240'].valRepresentation}} -->
           <app-font-awesome-icon
-            class="fontAwesomeClass"
+            [ngClass]="{
+              fontAwesomeClass: !isPreview,
+            }"
             *ngIf="
               widgetData?.theme?.showIcon &&
               cardElement?.key != undefined &&
@@ -384,7 +418,9 @@
             "
             [ngStyle]="{
               'font-size': widgetData.iconSize + 'px',
-              color: widgetData.iconColor,
+              color: widgetData.series.data[index].color
+                ? widgetData.series.data[index].color
+                : '',
               'grid-area': 'icon',
             }"
             [element]="cardElement"
