@@ -389,6 +389,7 @@ export class TextareaComponent implements ControlValueAccessor, OnDestroy {
     } else if (!this.element.fValue) {
       // this.getModel = this.element.placeHolder + '';
     }
+
     if (this.element) {
       this.selectedElement = structuredClone(this.element);
     }
@@ -862,6 +863,7 @@ export class TextareaComponent implements ControlValueAccessor, OnDestroy {
       }
     }
   }
+
   ngOnDestroy() {
     if (this.tableCardAffectedChangesSubscription) {
       this.tableCardAffectedChangesSubscription?.unsubscribe();
@@ -870,6 +872,7 @@ export class TextareaComponent implements ControlValueAccessor, OnDestroy {
       this.hardcodeAffectedSubscription.unsubscribe();
     }
   }
+
   valueChanged(value: any) {
     this.onChange(value);
     this.valueChange.emit({ value: value, key: this.element.key });

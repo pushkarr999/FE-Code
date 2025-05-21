@@ -85,10 +85,18 @@
         [attr.gs-w]="item['1240'].layout.cols"
         [attr.gs-h]="item['1240'].layout.rows"
         [attr.gs-id]="item.fieldviews_id"
-        [attr.gs-min-w]="calculateHeight(item._id, 'minCols') || item['1240'].layout.minCols"
-        [attr.gs-min-h]="calculateHeight(item._id, 'minRows') || item['1240'].layout.minRows"
-        [attr.gs-max-w]="calculateHeight(item._id, 'maxCols') || item['1240'].layout.maxCols"
-        [attr.gs-max-h]="calculateHeight(item._id, 'maxRows') || item['1240'].layout.maxRows"
+        [attr.gs-min-w]="
+          calculateHeight(item._id, 'minCols') || item['1240'].layout.minCols
+        "
+        [attr.gs-min-h]="
+          calculateHeight(item._id, 'minRows') || item['1240'].layout.minRows
+        "
+        [attr.gs-max-w]="
+          calculateHeight(item._id, 'maxCols') || item['1240'].layout.maxCols
+        "
+        [attr.gs-max-h]="
+          calculateHeight(item._id, 'maxRows') || item['1240'].layout.maxRows
+        "
         [id]="item._id"
         *ngIf="item && item['1240']"
       >

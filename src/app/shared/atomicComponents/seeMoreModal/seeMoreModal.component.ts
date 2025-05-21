@@ -4,7 +4,10 @@ import { ActivatedRoute, Router } from '@angular/router';
 import { Subscription } from 'rxjs';
 import { BackendService } from 'src/app/core/commonServices/backend.service';
 import { CommonService } from 'src/app/core/commonServices/common.service';
-import { ADD_SIDEBAR_PER_VIEW } from 'src/app/utilities/constants/constants';
+import {
+  ADD_SIDEBAR_PER_VIEW,
+  GETPARAMS_API,
+} from 'src/app/utilities/constants/constants';
 import FieldInterface from 'src/app/utilities/interfaces/field.interface';
 import { FilterComponent } from '../filter/filter.component';
 import { MatSnackBar } from '@angular/material/snack-bar';
@@ -233,6 +236,9 @@ export class SeeMoreModalComponent {
 
     let dataa: any = [];
 
+    let isGetParam =
+      GETPARAMS_API[this.data.key] &&
+      GETPARAMS_API[this.data.key]['dbConfig.source'] == this.data.dbConfig;
     //FOR SELECTION AND MULTIPLE SELECT
     if (this.data.fType == 4 || this.data.fType == 16) {
       let skipForSelection =
@@ -390,15 +396,23 @@ export class SeeMoreModalComponent {
             }));
 
           //removing older query and setting proper query for changed fvalue
-          const index =
-            this.data.apiInput.fields.listTable.query.indexOf('and _id nin');
-          if (index !== -1) {
-            this.data.apiInput.fields.listTable.query =
-              this.data.apiInput.fields.listTable.query.slice(0, index).trim(); // Trim to remove extra spaces if needed
+
+          if (!isGetParam) {
+            const index =
+              this.data.apiInput.fields.listTable.query.indexOf('and _id nin');
+            if (index !== -1) {
+              this.data.apiInput.fields.listTable.query =
+                this.data.apiInput.fields.listTable.query
+                  .slice(0, index)
+                  .trim(); // Trim to remove extra spaces if needed
+            }
+            //add new query for changed fvalue
+            this.data.apiInput.fields.listTable.query += ` and ${
+              this.data?.queryKey == 'key' ? 'key' : '_id'
+            } nin ['${this.data.fValue?.key}'] `;
+           
           }
-          //add new query for changed fvalue
-          this.data.apiInput.fields.listTable.query += ` and ${this.data?.queryKey == 'key' ? 'key' : '_id'} nin ['${this.data.fValue?.key}'] `;
-        } else if (
+          } else if (
           typeof this.data?.fValue == 'string' &&
           this.data?.fValue != null &&
           this.data.fValue != ''
@@ -410,14 +424,21 @@ export class SeeMoreModalComponent {
           });
 
           //removing older query and setting proper query for changed fvalue
-          const index =
-            this.data.apiInput.fields.listTable.query.indexOf('and _id nin');
-          if (index !== -1) {
-            this.data.apiInput.fields.listTable.query =
-              this.data.apiInput.fields.listTable.query.slice(0, index).trim(); // Trim to remove extra spaces if needed
+
+          if (!isGetParam) {
+            const index =
+              this.data.apiInput.fields.listTable.query.indexOf('and _id nin');
+            if (index !== -1) {
+              this.data.apiInput.fields.listTable.query =
+                this.data.apiInput.fields.listTable.query
+                  .slice(0, index)
+                  .trim(); // Trim to remove extra spaces if needed
+            }
+            //add new query for changed fvalue
+            this.data.apiInput.fields.listTable.query += ` and ${
+              this.data?.queryKey == 'key' ? 'key' : '_id'
+            } nin ['${this.data?.fValue}'] `;
           }
-          //add new query for changed fvalue
-          this.data.apiInput.fields.listTable.query += ` and ${this.data?.queryKey == 'key' ? 'key' : '_id'} nin ['${this.data?.fValue}'] `;
         }
         //setting selected data & pushing to selected items
         if (
@@ -444,23 +465,27 @@ export class SeeMoreModalComponent {
             }));
 
           //removing older query and setting proper query for changed fvalue
-          const index =
-            this.data.apiInput.fields.listTable.query.indexOf('and _id nin');
-          if (index !== -1) {
-            this.data.apiInput.fields.listTable.query =
-              this.data.apiInput.fields.listTable.query.slice(0, index).trim(); // Trim to remove extra spaces if needed
-          }
-          // loop through using for each fvalue and add new query
-          if (
-            this.data?.fValue.map((id: any) => {
-              return `'${id}'`;
-            }).length > 0
-          )
-            this.data.apiInput.fields.listTable.query += ` and _id nin [${this.data?.fValue.map(
-              (id: any) => {
+          if (!isGetParam) {
+            const index =
+              this.data.apiInput.fields.listTable.query.indexOf('and _id nin');
+            if (index !== -1) {
+              this.data.apiInput.fields.listTable.query =
+                this.data.apiInput.fields.listTable.query
+                  .slice(0, index)
+                  .trim(); // Trim to remove extra spaces if needed
+            }
+            // loop through using for each fvalue and add new query
+            if (
+              this.data?.fValue.map((id: any) => {
                 return `'${id}'`;
-              },
-            )}] `;
+              }).length > 0
+            )
+              this.data.apiInput.fields.listTable.query += ` and _id nin [${this.data?.fValue.map(
+                (id: any) => {
+                  return `'${id}'`;
+                },
+              )}] `;
+          }
         } else {
           this.dataSource = Object.entries(this.data.fValueMap)
             .filter(([key, value]) =>
@@ -473,26 +498,30 @@ export class SeeMoreModalComponent {
             }));
 
           //removing older query and setting proper query for changed fvalue
-          const index =
-            this.data.apiInput.fields.listTable.query.indexOf('and _id nin');
-          if (index !== -1) {
-            this.data.apiInput.fields.listTable.query =
-              this.data.apiInput.fields.listTable.query.slice(0, index).trim(); // Trim to remove extra spaces if needed
-          }
-          // // loop through using for each fvalue and add new query
-          // this.data.fValue.forEach((item:any) => {
-          //   this.data.apiInput.fields.listTable.query += ` and _id ne '${item._id}' `
-          // });
-          if (
-            this.data?.fValue.map((item: any) => {
-              return `'${item._id}'`;
-            }).length > 0
-          )
-            this.data.apiInput.fields.listTable.query += ` and _id nin [${this.data?.fValue.map(
-              (item: any) => {
+          if (!isGetParam) {
+            const index =
+              this.data.apiInput.fields.listTable.query.indexOf('and _id nin');
+            if (index !== -1) {
+              this.data.apiInput.fields.listTable.query =
+                this.data.apiInput.fields.listTable.query
+                  .slice(0, index)
+                  .trim(); // Trim to remove extra spaces if needed
+            }
+            // // loop through using for each fvalue and add new query
+            // this.data.fValue.forEach((item:any) => {
+            //   this.data.apiInput.fields.listTable.query += ` and _id ne '${item._id}' `
+            // });
+            if (
+              this.data?.fValue.map((item: any) => {
                 return `'${item._id}'`;
-              },
-            )}] `;
+              }).length > 0
+            )
+              this.data.apiInput.fields.listTable.query += ` and _id nin [${this.data?.fValue.map(
+                (item: any) => {
+                  return `'${item._id}'`;
+                },
+              )}] `;
+          }
         }
 
         // pushing to selected items (needs more thinking)
@@ -554,103 +583,204 @@ export class SeeMoreModalComponent {
       this.data.fType != 16
     ) {
       // this.data.apiInput.fields.listTable.query += ' and state eq 0 '
-      if (this.shouldCallApi == this.activepage) {
-        this.data.apiInput.fields.listTable.limit = `listTable limit ${this.seeMoreApiLimit + (this.fValueCount - +this.selectedCountAfterSearch)}`;
-      } else {
-        this.data.apiInput.fields.listTable.limit = `listTable limit ${this.itemsPerpage}`;
-      }
-      let skip =
-        (this.activepage > 0 ? this.activepage - 1 : this.activepage) *
-        this.itemsPerpage;
-      // this.data.apiInput.fields.listTable.skip = `listTable skip ${ skip > 0 ? skip - this.selectedCountAfterSearch : skip }` //- this.fValueCount
-      this.data.apiInput.fields.listTable.skip = `listTable skip ${this.shouldCallApi < this.activepage ? skip - this.selectedCountAfterSearch : 0}`;
+      if (!isGetParam) {
+        if (this.shouldCallApi == this.activepage) {
+          this.data.apiInput.fields.listTable.limit = `listTable limit ${
+            this.seeMoreApiLimit +
+            (this.fValueCount - +this.selectedCountAfterSearch)
+          }`;
+        } else {
+          this.data.apiInput.fields.listTable.limit = `listTable limit ${this.itemsPerpage}`;
+        }
+        let skip =
+          (this.activepage > 0 ? this.activepage - 1 : this.activepage) *
+          this.itemsPerpage;
+        // this.data.apiInput.fields.listTable.skip = `listTable skip ${ skip > 0 ? skip - this.selectedCountAfterSearch : skip }` //- this.fValueCount
+        this.data.apiInput.fields.listTable.skip = `listTable skip ${
+          this.shouldCallApi < this.activepage
+            ? skip - this.selectedCountAfterSearch
+            : 0
+        }`;
 
-      if (this.searchText && this.searchText.length > 0) {
-        // this.dataSource = []
-        this.data.apiInput.fields.listTable['search'] =
-          `name regex '${this.searchText}'`;
+        if (this.searchText && this.searchText.length > 0) {
+          // this.dataSource = []
+          this.data.apiInput.fields.listTable['search'] =
+            `name regex '${this.searchText}'`;
 
-        //resetting active page to 1 and removing skip from api input
-        // this.activepage = 1
-        // delete this.data.apiInput.fields.listTable.skip
+          //resetting active page to 1 and removing skip from api input
+          // this.activepage = 1
+          // delete this.data.apiInput.fields.listTable.skip
 
-        this.data.apiInput.fields.paginator.search =
-          this.data.apiInput.fields.listTable.search;
-      }
-      this.isLoading = true;
-      this.backendService.readv4(this.data.apiInput).subscribe(
-        (result: any) => {
-          console.log('!! response from read');
-          if (
-            result.result.data.listTable == null ||
-            result.result.data.listTable == undefined
-          ) {
-            console.log('null response from read', this.dataSource);
-            // this.dataSource = [];
+          this.data.apiInput.fields.paginator.search =
+            this.data.apiInput.fields.listTable.search;
+        }
+        this.isLoading = true;
+        this.backendService.readv4(this.data.apiInput).subscribe(
+          (result: any) => {
+            console.log('!! response from read');
             if (
-              this.dataSource &&
-              this.dataSource.length > 0 &&
-              this.selectedCountAfterSearch > 0
+              result.result.data.listTable == null ||
+              result.result.data.listTable == undefined
             ) {
-              // this.dataSource = []
+              console.log('null response from read', this.dataSource);
+              // this.dataSource = [];
+              if (
+                this.dataSource &&
+                this.dataSource.length > 0 &&
+                this.selectedCountAfterSearch > 0
+              ) {
+                // this.dataSource = []
+              } else {
+                this.dataSource = [];
+              }
             } else {
-              this.dataSource = [];
-            }
-          } else {
-            let tableData = result.result.data.listTable;
-            //accumulating valueoptions from read data
-            let keyToMap = this.data.queryKey || '_id';
+              let tableData = result.result.data.listTable;
+              //accumulating valueoptions from read data
+              let keyToMap = this.data.queryKey || '_id';
 
-            tableData.forEach((element: any) => {
-              element['check'] = false;
-              this.valueopt.push({
-                key: element[keyToMap],
-                _id: element[keyToMap],
-                oldKey: element['key'],
-                label: element.name,
+              tableData.forEach((element: any) => {
+                element['check'] = false;
+                this.valueopt.push({
+                  key: element[keyToMap],
+                  _id: element[keyToMap],
+                  oldKey: element['key'],
+                  label: element.name,
+                });
               });
-            });
-            if (
-              this.apiCallCount == 0 ||
-              this.shouldCallApi >= this.activepage
-            ) {
-              //&& !this.searchText  //&& this.searchText == ''
+              if (
+                this.apiCallCount == 0 ||
+                this.shouldCallApi >= this.activepage
+              ) {
+                //&& !this.searchText  //&& this.searchText == ''
 
-              this.dataSource = this.dataSource.concat(tableData);
-            } else {
-              this.dataSource = tableData;
+                this.dataSource = this.dataSource.concat(tableData);
+              } else {
+                this.dataSource = tableData;
+              }
             }
-          }
-          // this.filterElement.fValue = 'sad';
+            // this.filterElement.fValue = 'sad';
 
-          this.page_element = {
-            fValue: result.result.data.paginator,
-            itemPerPage: this.itemsPerpage,
-            pageNumber: this.activepage,
-            page_type: 'modal',
-          };
-          // this.element.fValue = result.result.data.listTable.length;
+            this.page_element = {
+              fValue: result.result.data.paginator,
+              itemPerPage: this.itemsPerpage,
+              pageNumber: this.activepage,
+              page_type: 'modal',
+            };
+            // this.element.fValue = result.result.data.listTable.length;
 
-          this.isLoading = false;
-          this.apiCallCount++;
-          // this.searchText = ''
+            this.isLoading = false;
+            this.apiCallCount++;
+            // this.searchText = ''
 
-          // this.data.apiInput.fields.listTable['search'] = ''
-          // this.data.apiInput.fields.paginator.search = this.data.apiInput.fields.listTable.search;
-          delete this.data.apiInput.fields.listTable['search'];
-          delete this.data.apiInput.fields.paginator['search'];
+            // this.data.apiInput.fields.listTable['search'] = ''
+            // this.data.apiInput.fields.paginator.search = this.data.apiInput.fields.listTable.search;
+            delete this.data.apiInput.fields.listTable['search'];
+            delete this.data.apiInput.fields.paginator['search'];
 
-          //check for selected items and set check true if present
-          this.calculateCheckboxValue();
-        },
-        (error: any) => {},
-      );
+            //check for selected items and set check true if present
+            this.calculateCheckboxValue();
+          },
+          (error: any) => {},
+        );
+      } else {
+        this.getParams();
+      }
     } else {
     }
     this.isInitialized++;
     //store page after everthing is loaded
   }
 
+  getParams() {
+    if (this.shouldCallApi == this.activepage) {
+      this.data.apiInput.filter.limit =
+        this.seeMoreApiLimit +
+        (this.fValueCount - +this.selectedCountAfterSearch);
+    } else {
+      this.data.apiInput.filter.limit = this.itemsPerpage;
+    }
+    let skip =
+      (this.activepage > 0 ? this.activepage - 1 : this.activepage) *
+      this.itemsPerpage;
+    // this.data.apiInput.fields.listTable.skip = `listTable skip ${ skip > 0 ? skip - this.selectedCountAfterSearch : skip }` //- this.fValueCount
+    this.data.apiInput.filter.skip =
+      this.shouldCallApi < this.activepage
+        ? skip - this.selectedCountAfterSearch
+        : 0;
+
+    if (this.searchText && this.searchText.length > 0) {
+      // this.dataSource = []
+      this.data.apiInput.filter['search'] = `name regex '${this.searchText}'`;
+
+      //resetting active page to 1 and removing skip from api input
+      // this.activepage = 1
+      // delete this.data.apiInput.fields.listTable.skip
+    }
+    this.isLoading = true;
+    this.backendService.readParams(this.data.apiInput).subscribe(
+      (result: any) => {
+        console.log('!! response from read');
+        if (
+          result.body.data[0].listTable == null ||
+          result.body.data[0].listTable == undefined
+        ) {
+          console.log('null response from read', this.dataSource);
+          // this.dataSource = [];
+          if (
+            this.dataSource &&
+            this.dataSource.length > 0 &&
+            this.selectedCountAfterSearch > 0
+          ) {
+            // this.dataSource = []
+          } else {
+            this.dataSource = [];
+          }
+        } else {
+          let tableData = result.body.data[0].listTable;
+          //accumulating valueoptions from read data
+          let keyToMap = this.data.queryKey || '_id';
+
+          tableData.forEach((element: any) => {
+            element['check'] = false;
+            this.valueopt.push({
+              key: element[keyToMap],
+              _id: element[keyToMap],
+              oldKey: element['key'],
+              label: element.name,
+            });
+          });
+          if (this.apiCallCount == 0 || this.shouldCallApi >= this.activepage) {
+            //&& !this.searchText  //&& this.searchText == ''
+
+            this.dataSource = this.dataSource.concat(tableData);
+          } else {
+            this.dataSource = tableData;
+          }
+        }
+        // this.filterElement.fValue = 'sad';
+
+        this.page_element = {
+          fValue: result.body.data[0].paginator,
+          itemPerPage: this.itemsPerpage,
+          pageNumber: this.activepage,
+          page_type: 'modal',
+        };
+        // this.element.fValue = result.result.data.listTable.length;
+
+        this.isLoading = false;
+        this.apiCallCount++;
+        // this.searchText = ''
+
+        // this.data.apiInput.fields.listTable['search'] = ''
+        // this.data.apiInput.fields.paginator.search = this.data.apiInput.fields.listTable.search;
+        delete this.data.apiInput.filter['search'];
+
+        //check for selected items and set check true if present
+        this.calculateCheckboxValue();
+      },
+      (error: any) => {},
+    );
+  }
   onChecked(element: any) {
     //for multi selection ftype 7 and 4
     if (!this.isMultiple) {
@@ -705,78 +835,78 @@ export class SeeMoreModalComponent {
     let returnData: any;
     let valueoptions: any[];
     let keyToMap = this.data.queryKey || '_id';
-    if (this.selectedItems && this.selectedItems.length > 0) {
-      if (this.data.fType == 7) {
-        returnData = this.selectedItems[0][keyToMap];
-      } else if (this.data.fType == 8) {
-        returnData = this.selectedItems.map((item) => item[keyToMap]);
-      } else if (this.data.fType == 4) {
-        returnData = this.selectedItems[0][keyToMap];
-      } else if (this.data.fType == 16) {
-        returnData = this.selectedItems.map((item) => {
-          return item[keyToMap];
-        });
-      }
-      let finalData: any = {
-        returnData: returnData,
-        valueOptions: this.valueopt,
-      };
-      this.dialogRef.close(finalData);
-
-      // console.log('This is the button ', this.data, addBtn);
-      // const qParams = this.activatedRoute.snapshot.queryParams;
-
-      // if (this.singleSelectedID.length > 0) {
-      //   if (!this.data['isFieldList']) {
-      //     addBtn['cta'] = {
-      //       click: {
-      //         type: 1,
-      //         detail: {
-      //           url: 'addResource',
-      //           view: 'detail',
-      //           data: {
-      //             params: {
-      //               resourceType: this.singleSelectedID,
-      //               resourceId: 'addResource',
-      //               collection: qParams['collection'],
-      //               collectionId: qParams['collectionId'],
-      //               tabId: qParams['tabId'],
-      //             },
-      //           },
-      //         },
-      //       },
-      //     };
-      //   } else {
-      //     console.log('Enetered in Else');
-
-      //     addBtn['cta'] = {
-      //       click: {
-      //         type: 0,
-      //         detail: {
-      //           url: 'addExistingField',
-      //           data: this.singleSelectedElement,
-      //           gridKey: this.data['gridKey'],
-      //           layout: this.data['layout'],
-      //         },
-      //       },
-      //     };
-      //   }
-      if (this.searchBar && this.searchBar.cleanUpSubscription)
-        this.searchBar.cleanUpSubscription(); // Unsubscribing all events in searchbar before calling
-      //   this.commonService.callCta(addBtn);
-      // }
-    } else {
-      this.snackBar.openFromComponent(ToasterComponent, {
-        duration: 5000,
-        horizontalPosition: 'start',
-        verticalPosition: 'bottom',
-        data: {
-          isError: true,
-          title: 'Error',
-          message: 'Please select one option',
-        },
+    // if (this.selectedItems && this.selectedItems.length > 0) {
+    if (this.data.fType == 7) {
+      returnData = this.selectedItems[0][keyToMap];
+    } else if (this.data.fType == 8) {
+      returnData = this.selectedItems.map((item) => item[keyToMap]);
+    } else if (this.data.fType == 4) {
+      returnData = this.selectedItems[0][keyToMap];
+    } else if (this.data.fType == 16) {
+      returnData = this.selectedItems.map((item) => {
+        return item[keyToMap];
       });
     }
+    let finalData: any = {
+      returnData: returnData,
+      valueOptions: this.valueopt,
+    };
+    this.dialogRef.close(finalData);
+
+    // console.log('This is the button ', this.data, addBtn);
+    // const qParams = this.activatedRoute.snapshot.queryParams;
+
+    // if (this.singleSelectedID.length > 0) {
+    //   if (!this.data['isFieldList']) {
+    //     addBtn['cta'] = {
+    //       click: {
+    //         type: 1,
+    //         detail: {
+    //           url: 'addResource',
+    //           view: 'detail',
+    //           data: {
+    //             params: {
+    //               resourceType: this.singleSelectedID,
+    //               resourceId: 'addResource',
+    //               collection: qParams['collection'],
+    //               collectionId: qParams['collectionId'],
+    //               tabId: qParams['tabId'],
+    //             },
+    //           },
+    //         },
+    //       },
+    //     };
+    //   } else {
+    //     console.log('Enetered in Else');
+
+    //     addBtn['cta'] = {
+    //       click: {
+    //         type: 0,
+    //         detail: {
+    //           url: 'addExistingField',
+    //           data: this.singleSelectedElement,
+    //           gridKey: this.data['gridKey'],
+    //           layout: this.data['layout'],
+    //         },
+    //       },
+    //     };
+    //   }
+    if (this.searchBar && this.searchBar.cleanUpSubscription)
+      this.searchBar.cleanUpSubscription(); // Unsubscribing all events in searchbar before calling
+    //   this.commonService.callCta(addBtn);
+    // }
+    // } else {
+    //   this.snackBar.openFromComponent(ToasterComponent, {
+    //     duration: 5000,
+    //     horizontalPosition: 'start',
+    //     verticalPosition: 'bottom',
+    //     data: {
+    //       isError: true,
+    //       title: 'Error',
+    //       message: 'Please select one option',
+    //     },
+    //   });
+    // }
   }
 
   calculateCheckboxValue() {
