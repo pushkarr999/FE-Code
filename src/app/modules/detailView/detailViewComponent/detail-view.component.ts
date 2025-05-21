@@ -1241,8 +1241,8 @@ export class DetailViewComponent implements OnInit, OnDestroy {
                 srcTyp1: { value: '' },
                 resExpr1: { value: '' },
                 resId1: { value: [] },
-                params1: { value: [] },
-                flds1: { value: [] },
+                params1: { value: '' },
+                flds1: { value: '' },
                 isExpr1: { value: false },
               };
               const affectedKeys = Object.keys(affectedField);
@@ -1253,7 +1253,7 @@ export class DetailViewComponent implements OnInit, OnDestroy {
                 );
                 resId1Fields['1240'].fValue = affectedField[key].value;
                 resId1Fields.fValue = affectedField[key].value;
-
+                console.log('Res id affected', resId1Fields);
                 this.data[key] = affectedField[key].value;
                 let getNewFormValue =
                   this.commonService.getGlobalFormValue().newValue[
@@ -1283,7 +1283,47 @@ export class DetailViewComponent implements OnInit, OnDestroy {
                 .find((obj) => obj['_id'] == element.value);
 
               resId1Fields.relation.source = matchingType12?.key;
-              console.log('$resId1 ', resId1Fields);
+              console.log('$resId1 ', resId1Fields, matchingType12);
+
+              //THIS CODE IS FOR CHANGING THE EDITABILITY OF SOURCE TYPE BASED ON COLLECTIONTYPE OF THE SELECTED SOURCE
+              key = 'srcTyp1';
+              let srcTypeField = findObjectByKey(
+                this.gridsterPolicy['body'],
+                key
+              );
+              if (srcTypeField && matchingType12) {
+                srcTypeField.edit.isEditable =
+                  matchingType12['dbConfig']?.['collectionType'];
+                srcTypeField['1240'].edit.isEditable =
+                  matchingType12['dbConfig']?.['collectionType'];
+              }
+              let getNewFormValue =
+                this.commonService.getGlobalFormValue().newValue[
+                  'dataconfigurationgauge'
+                ] || {};
+              getNewFormValue['srcTyp1'] = {};
+              this.commonService.setGlobalFormNewValue(
+                'dataconfigurationgauge',
+                getNewFormValue
+              );
+            } else if (element.action == 'load') {
+              let key = 'srcTyp1';
+              let srcTypeField = findObjectByKey(
+                this.gridsterPolicy['body'],
+                key
+              );
+              let matchingType12;
+              // if(srcField){
+              matchingType12 = this.commonService
+                .getNavbarFieldsData()
+                .find((obj) => obj['_id'] == element.value);
+              // }
+              if (srcTypeField && matchingType12) {
+                srcTypeField.edit.isEditable =
+                  matchingType12['dbConfig']?.['collectionType'];
+                srcTypeField['1240'].edit.isEditable =
+                  matchingType12['dbConfig']?.['collectionType'];
+              }
             }
           } else if (
             element.changed == 'srcTyp1' &&
