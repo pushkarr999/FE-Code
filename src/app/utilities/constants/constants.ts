@@ -567,6 +567,7 @@ export const PREVIEW_FIELDS: {
     'baselineValue4',
     'baselineValue5',
     'baselineValue6',
+    'maximum1',
   ],
   BE: [
     'timeRange',
@@ -2479,5 +2480,21 @@ export const HARDCODE_AFFECTED: any = {
   dtType: {
     action: [0, 1],
     change: ['filters', 'fieldVal'],
+  },
+  src1: {
+    // act
+    change: ['resId1', 'srcTyp1', 'resExpr1', 'params1', 'flds1', 'isExpr1'],
+  },
+  srcTyp1: {
+    change: ['resId1'],
+  },
+  isExpr1: {
+    change: ['resExpr1'],
+  },
+  params1: {
+    change: ['flds1'],
+  },
+  timeRange: {
+    change: ['interval1'],
   },
 };

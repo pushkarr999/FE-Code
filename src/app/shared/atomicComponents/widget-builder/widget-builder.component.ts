@@ -63,7 +63,7 @@ export class WidgetBuilderComponent
   constructor(
     private _backendService: BackendService,
     private commonService: CommonService,
-    private snackBar: MatSnackBar,
+    private snackBar: MatSnackBar
   ) {}
   ngOnChanges(changes: SimpleChanges): void {
     console.log('This might be causing the load data to be called');
@@ -197,7 +197,7 @@ export class WidgetBuilderComponent
 
   renderCustomLegend(): void {
     const legendContainer = document.getElementById(
-      `legend-${this.widgetCardId}`,
+      `legend-${this.widgetCardId}`
     );
     if (!legendContainer || !this.widget) return;
 
@@ -211,8 +211,8 @@ export class WidgetBuilderComponent
       legendItem.innerText = seriesItem.name
         ? seriesItem.name
         : seriesItem.data[0].name
-          ? seriesItem.data[0].name
-          : '';
+        ? seriesItem.data[0].name
+        : '';
       legendItem.className = 'custom-legend-item';
       legendItem.style.cursor = 'pointer';
       legendItem.style.margin = '4px';
@@ -262,7 +262,7 @@ export class WidgetBuilderComponent
 
   ngAfterViewInit(): void {
     this.widgetHTMLElement = document.getElementById(
-      'widget' + (this.isMagicModal ? 'fullScreen' : '') + this.widgetCardId,
+      'widget' + (this.isMagicModal ? 'fullScreen' : '') + this.widgetCardId
     ) as HTMLElement;
 
     setTimeout(() => {
