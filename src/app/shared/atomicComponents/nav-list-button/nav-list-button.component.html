@@ -7,21 +7,21 @@
     [expanded]="
       magicModeEnabled
         ? false
-        : !magicModeEnabled && itemLimitExceeded
+        : !magicModeEnabled && (itemLimitExceeded ||numberOfChilds==0)
           ? false
           : true
     "
     (opened)="expansionPanelOpened()"
     (closed)="panelClosed()"
     (afterCollapse)="expansionPanelClosed()"
-    [disabled]="magicModeEnabled || itemLimitExceeded ? true : false"
+    [disabled]="magicModeEnabled || itemLimitExceeded || numberOfChilds==0? true : false"
     (click)="clickButton()"
   >
     <!-- (click)="!magicModeEnabled ? callCta(element) : null" -->
     <!-- [expanded]="element.fValue" -->
     <mat-expansion-panel-header
       (click)="
-        magicModeEnabled || itemLimitExceeded
+        magicModeEnabled || itemLimitExceeded || numberOfChilds==0
           ? callCta(element)
           : openPanel($event)
       "

@@ -927,8 +927,8 @@ export class DropdownComponent
           formValue['newValue'].commonfilters.dtType || undefined;
         let oldFormValue =
           formValue['oldValue'].commonfilters.dtType || undefined;
-        console.log('THIS IS LOG dtType', oldFormValue, newFormValue);
-        if (newFormValue) {
+        console.log('THIS IS LOG dtType', oldFormValue, newFormValue, formValue);
+        if (formValue['newValue'].commonfilters.hasOwnProperty('dtType')) {
           dtTypeValue = newFormValue;
         } else if (oldFormValue) {
           for (let val of oldFormValue) {
@@ -947,7 +947,7 @@ export class DropdownComponent
         oldFormValue =
           formValue['oldValue'].commonfilters.reprtResSrc || undefined;
 
-        if (newFormValue) {
+        if (formValue['newValue'].commonfilters.hasOwnProperty('reprtResSrc')) {
           source = newFormValue;
         } else if (oldFormValue) {
           source = oldFormValue;
@@ -977,7 +977,7 @@ export class DropdownComponent
             formValue['oldValue'].filtersform123.filters || undefined;
         }
         console.log('THIS IS LOG', formValue, oldFormValue, newFormValue);
-        if (newFormValue) {
+        if ((formValue['newValue'].reportfilters23?.hasOwnProperty('filters') || formValue['newValue'].filtersform123?.hasOwnProperty('filters'))) {
           sourceFilter = newFormValue;
         } else if (oldFormValue) {
           sourceFilter = oldFormValue;
@@ -996,12 +996,16 @@ export class DropdownComponent
             oldFormValue = formValue['oldValue'].column.paramVal || undefined;
           }
 
-          if (newFormValue) {
+          console.log("THIS IS THE PARAMVAL");
+          
+          if ((formValue['newValue'].column?.hasOwnProperty('paramVal') || formValue['newValue'].values123?.hasOwnProperty('paramVal'))) {
             parameterId = newFormValue;
           } else if (oldFormValue) {
             for (let val of oldFormValue) {
               if (val['_id']) {
                 parameterId.push(val['_id']);
+              } else if (typeof val != 'object') {
+                parameterId.push(val);
               }
             }
           }

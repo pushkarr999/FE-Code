@@ -31,7 +31,7 @@ import {
   REV_TYPE_ENUM,
   VIEW_URL_ENUM,
 } from 'src/app/utilities/constants/constants';
-import { Subscription } from 'rxjs';
+import { Subscription, filter } from 'rxjs';
 import { ChangeOrgModalComponent } from 'src/app/shared/atomicComponents/change-org-modal/change-org-modal.component';
 import { Location } from '@angular/common';
 
@@ -44,6 +44,7 @@ export class MainComponent {
   invalidSessionSubscription!: Subscription;
   isFullScreen: boolean = false;
   fullScreenSubscription!: Subscription;
+    navlistInit: number=0;
   constructor(
     private commonService: CommonService,
     private _overlay: Overlay,
@@ -77,7 +78,7 @@ export class MainComponent {
   existingFields!: Array<{ [key: string]: string }>;
   activatedRouteSubscription!: Subscription;
   magicModeLoaderSubscription!: Subscription;
-
+  navListCount:number=0
   //has the first collection in the navbar
   firstElement: FieldInterface | null = null;
   firstAccordion: FieldInterface | null = null;
@@ -139,7 +140,22 @@ export class MainComponent {
 
   ngOnInit() {
     console.log('main component init', window.location.host);
-
+    // this.gridInitSubscription =
+     this.commonService
+      .getGridInitialized()
+      .pipe(
+        filter((element: string) => {
+          return element != undefined && element.includes('navlist');
+          // return true
+        }),
+      )
+      .subscribe((element: string) => {
+        console.log('getGridInitialized ',element);
+        this.navlistInit++;
+        if(this.navListCount==this.navlistInit){
+          this.isLoading=false
+        }
+      })
     this.commonService.setUserVerified(false);
     //! Navigation logic to disable forward and back button
     // this.checkForwardBackward()
@@ -926,7 +942,7 @@ export class MainComponent {
     this.isLoading = true;
     this.backendService.getViewMap(data).subscribe(
       (result: any) => {
-        this.isLoading = false;
+        // this.isLoading = false;
         this.viewMap = result.result.viewmaps[0].view;
         this.sourceCollection = result.result.viewmaps[0].source;
         // this.viewMap = result.result.data.view;
@@ -1095,6 +1111,17 @@ export class MainComponent {
           null,
           'navbarFooter',
         );
+        const navbarKeys=Object.keys(this.navbarPolicy['body'])
+        navbarKeys.forEach((navFields)=>{
+          // if(na)
+          if(this.navbarPolicy['body'][navFields]['1240'].valRepresentation==67){
+          console.log('navListCount ',this.navbarPolicy['body'][navFields]);
+            this.navListCount++
+          }
+        })
+        if(this.navListCount==0 || this.magicModeEnabled){
+          this.isLoading=false
+        }
         this.commonService.setNavbarPolicy(this.navbarPolicy);
         let firstObj = Object.values(this.navbarPolicy.body)[0];
 
@@ -1188,11 +1215,11 @@ export class MainComponent {
               );
 
               if ((this.firstElement as any).expanded) {
-                this.isLoading = false;
+                // this.isLoading = false;
 
                 return;
               }
-              this.isLoading = false;
+              // this.isLoading = false;
 
               this.router
                 .navigateByUrl('/loader', { skipLocationChange: true })
@@ -1216,7 +1243,7 @@ export class MainComponent {
               this.logout();
             }
           } else {
-            this.isLoading = false;
+            // this.isLoading = false;
 
             if (!this.magicModeEnabled) {
               this.selectModelAndSetBreadCrumb();

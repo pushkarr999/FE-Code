@@ -1511,9 +1511,10 @@ export class FormBuilderComponent implements OnInit, OnChanges {
         //     }
         //   })
         // }
-
+        
         this.updateFValueInElement(newValue);
         if (Object.keys(returnValue).length > 0) {
+          console.log("Setting new value for form",returnValue,newValue,oldValue);
           //NEW PROCESS
           this.commonService.setGlobalFormNewValue(
             this.element.key,
@@ -1539,6 +1540,8 @@ export class FormBuilderComponent implements OnInit, OnChanges {
             this.commonService.pushGlobalSave(returnValue, this.element.key);
           }
         }
+
+
         const policyKeys = Object.keys(this.gridsterPolicy);
         policyKeys.forEach((key) => {
           const affectee = this.gridsterPolicy[key];

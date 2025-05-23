@@ -506,7 +506,7 @@ export class NavListButtonComponent {
         this.element.cta,
       );
 
-      dataItems.forEach((item: any) => {
+      dataItems?.forEach((item: any) => {
         finalData[item._id] = {
           '1240': {
             fIcon: '*@%!*^@$(#&%#*', //hardcode
@@ -562,8 +562,12 @@ export class NavListButtonComponent {
         }
       } else {
         this.numberOfChilds = 0;
+        
       }
       console.log('numberOfChilds', this.numberOfChilds);
+      this.commonService.setGridInitialized('navlist')
+    },(err:any)=>{
+      this.commonService.setGridInitialized('navlist')
     });
   }
 

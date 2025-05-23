@@ -4834,6 +4834,13 @@ export function changeValueAccordingToValueType(policy: any, values: any) {
         }
         console.log('newValue ', newValue, field.name);
         values[value] = newValue;
+      }else if (field.fType == 4) {
+        let newValue = values[value];
+        if (field.valueType == 1) {
+          newValue = +newValue;
+        }
+        console.log('newValue ', newValue, field.name);
+        values[value] = newValue;
       }
     }
   });
