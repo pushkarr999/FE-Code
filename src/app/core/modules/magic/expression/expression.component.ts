@@ -291,7 +291,8 @@ export class ExpressionComponent implements OnInit {
     fType?: number,
     item?: any,
     fieldDef?: FieldInterface,
-    operator?: string
+    operator?: string,
+    valueType?: number
   ): any {
     // console.log("THESE ARE THE VALUEOPTIONS NOW",valueOptions);
 
@@ -318,9 +319,6 @@ export class ExpressionComponent implements OnInit {
       (field as any)['relation.expr'] = this.fieldSource;
     if (fType !== undefined && field.valueOptions) {
       if (field.name == 'Operator') {
-        let valueType = item.valueType;
-        // console.log('THIS IS THE ITEM VALUETYPE', valueType);
-
         valueOption = field.valueOptions?.filter(
           (value: any, index: number) => {
             if (

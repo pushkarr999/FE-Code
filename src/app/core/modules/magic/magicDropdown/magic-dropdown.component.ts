@@ -36,7 +36,7 @@ export class MagicDropdownComponent implements OnChanges {
     private backendService: BackendService,
     private router: Router,
     private dialog: MatDialog,
-    private snackBar: MatSnackBar,
+    private snackBar: MatSnackBar
   ) {}
 
   queryParamsSubscription!: Subscription;
@@ -72,7 +72,7 @@ export class MagicDropdownComponent implements OnChanges {
       this.element &&
       this.element.key &&
       ['exprvalue', 'exprfields', 'exproperator'].includes(
-        this.element.key as string,
+        this.element.key as string
       )
     ) {
       this.isExpr = true;
@@ -91,7 +91,7 @@ export class MagicDropdownComponent implements OnChanges {
         if (params['collection'] != undefined) {
           this.collection = params['collection'];
         }
-      },
+      }
     );
 
     if (
@@ -110,10 +110,10 @@ export class MagicDropdownComponent implements OnChanges {
     this.isDropdownMultiSelect();
     console.log(
       'Value options in dropdown magic ',
-      structuredClone(this.element.valueOptions),
+      structuredClone(this.element.valueOptions)
     );
     this.element.valueOptions = this.element.valueOptions?.filter(
-      (valOp) => valOp.key != undefined,
+      (valOp) => valOp.key != undefined
     );
     this.updatedValueOption();
     let timer: any;
@@ -220,6 +220,16 @@ export class MagicDropdownComponent implements OnChanges {
   ngOnChanges(changes: SimpleChanges) {
     if (changes['element']) {
       // this.updatedValueOption()
+      if (
+        this.element.valueOptions &&
+        (this.element.valueOptions.length == 0 ||
+          (this.element.valueOptions.length == 1 &&
+            Object.keys(this.element.valueOptions).length === 0))
+      ) {
+        this.isEmpty = true;
+      } else {
+        this.isEmpty = false;
+      }
       this.isDropdownMultiSelect();
       this.cdr.detectChanges(); // Ensure changes are reflected
     }
@@ -234,11 +244,11 @@ export class MagicDropdownComponent implements OnChanges {
       this.element.fValue = event.value;
       this.elementFValue = event.value;
       const valueChangeOption = this.updatedValueOptions.find(
-        (uValOp) => uValOp.key === event.value,
+        (uValOp) => uValOp.key === event.value
       );
       console.log(
         'Selected option in magic dropdown valueChangeOption ',
-        valueChangeOption,
+        valueChangeOption
       );
       if (valueChangeOption != undefined) {
         //! Commenting it for now can't recollect why we are pushing
@@ -340,7 +350,7 @@ export class MagicDropdownComponent implements OnChanges {
           this.isLoading = false;
           this.isEmpty = true;
           console.error('Error in GetSavedSearch ', err);
-        },
+        }
       );
     }
   }
@@ -415,7 +425,7 @@ export class MagicDropdownComponent implements OnChanges {
           ) {
             result.result.data.listTable.forEach((lT: any) => {
               const getIndex = this.element.valueOptions?.findIndex(
-                (valOp) => valOp.key === lT.key,
+                (valOp) => valOp.key === lT.key
               );
               if (getIndex == -1) {
                 this.element.valueOptions?.push({ ...lT, label: lT.name });
@@ -424,7 +434,7 @@ export class MagicDropdownComponent implements OnChanges {
             if (this.element.valueOptions.length > 6) {
               this.element.valueOptions.splice(
                 this.element.valueOptions.length,
-                1,
+                1
               );
             }
           } else {
@@ -435,7 +445,7 @@ export class MagicDropdownComponent implements OnChanges {
                   label: data.name,
                   ...data,
                 };
-              },
+              }
             );
           }
           this.currentCount =
@@ -457,7 +467,7 @@ export class MagicDropdownComponent implements OnChanges {
       (err: any) => {
         this.isEmpty = true;
         this.isLoading = false;
-      },
+      }
     );
     // }else{
     //   this.updatedValueOption()
@@ -522,7 +532,7 @@ export class MagicDropdownComponent implements OnChanges {
             if (this.element.valueOptions.length > 6) {
               this.element.valueOptions.splice(
                 this.element.valueOptions.length,
-                1,
+                1
               );
             }
           } else {
@@ -533,7 +543,7 @@ export class MagicDropdownComponent implements OnChanges {
                   label: data.name,
                   ...data,
                 };
-              },
+              }
             );
           }
           this.currentCount =
@@ -552,7 +562,7 @@ export class MagicDropdownComponent implements OnChanges {
         this.isLoading = false;
         this.isEmpty = true;
         console.log('!! error from read', error);
-      },
+      }
     );
   }
 
@@ -563,7 +573,7 @@ export class MagicDropdownComponent implements OnChanges {
     if (typeof this.element.fValue == 'string') {
       selectedElement = this.element.valueOptions?.filter(
         (valOp) =>
-          valOp[this.idOrKey as keyof typeof valOp] == this.element.fValue,
+          valOp[this.idOrKey as keyof typeof valOp] == this.element.fValue
       );
       console.log('Selected element see more magic dropdown ', selectedElement);
     } else if (
@@ -575,7 +585,7 @@ export class MagicDropdownComponent implements OnChanges {
     const data = {
       name: this.element.name,
       valueOptions: this.element.valueOptions?.filter(
-        (valOp) => valOp.key != 'see_more',
+        (valOp) => valOp.key != 'see_more'
       ),
       fValue: this.element.fValue,
       element: this.element,
@@ -637,10 +647,6 @@ export class MagicDropdownComponent implements OnChanges {
   updatedValueOption() {
     // if(templateIP == null){
     if (this.element && this.element.valueOptions) {
-      console.log(
-        'Value options in dropdown magic updatedValueOptions ',
-        this.element.valueOptions,
-      );
       if (this.element.valueOptions.length > this.currentCount) {
         this.currentCount = this.element.valueOptions.length;
       }
@@ -663,7 +669,7 @@ export class MagicDropdownComponent implements OnChanges {
         let tempValueOptions: Array<any> = this.element.valueOptions;
         this.updatedValueOptions.forEach((uValOp) => {
           const dupIndex = this.element.valueOptions?.findIndex(
-            (valOp) => valOp.key === uValOp.key,
+            (valOp) => valOp.key === uValOp.key
           );
           if (dupIndex === -1) tempValueOptions.push(uValOp);
         });
@@ -673,7 +679,7 @@ export class MagicDropdownComponent implements OnChanges {
           typeof fValue !== 'object'
         ) {
           const fValueIndex = this.element.valueOptions.findIndex(
-            (valOp) => valOp.key === fValue,
+            (valOp) => valOp.key === fValue
           );
           if (fValueIndex != -1) {
             const fValueItem = this.element.valueOptions[fValueIndex];
@@ -683,7 +689,7 @@ export class MagicDropdownComponent implements OnChanges {
         } else if (Array.isArray(fValue)) {
           for (let fV of fValue) {
             const fValueIndex = this.element.valueOptions.findIndex(
-              (valOp) => valOp.key === fV,
+              (valOp) => valOp.key === fV
             );
             if (fValueIndex != -1) {
               const fValueItem = this.element.valueOptions[fValueIndex];
@@ -697,7 +703,7 @@ export class MagicDropdownComponent implements OnChanges {
         tempValueOptions.forEach((valOp, index) => {
           if (newValOptions.length < maxItem) {
             const dupIndex = newValOptions.findIndex(
-              (newValOp) => newValOp.key === valOp.key,
+              (newValOp) => newValOp.key === valOp.key
             );
             if (dupIndex === -1) {
               newValOptions.push(valOp);
@@ -709,7 +715,7 @@ export class MagicDropdownComponent implements OnChanges {
           !newValOptions.find((valOp) => valOp.key === 'see_more')
         ) {
           console.log(
-            'Magic dropdown updatedValueOptions currentcount add see more',
+            'Magic dropdown updatedValueOptions currentcount add see more'
           );
           newValOptions.push({
             label: 'See More',
@@ -719,10 +725,10 @@ export class MagicDropdownComponent implements OnChanges {
         }
         console.log(
           'Magic dropdown updatedValueOptions currentcount newValOptions ',
-          newValOptions,
+          newValOptions
         );
         this.updatedValueOptions = newValOptions.filter(
-          (newValOp) => newValOp.key != undefined,
+          (newValOp) => newValOp.key != undefined
         );
       } else if (!empty) {
         let newValOptions: Array<any> = [];
@@ -748,7 +754,7 @@ export class MagicDropdownComponent implements OnChanges {
         // newValOptions = [...newValOptions, ...tempValOptions]
         this.updatedValueOptions.forEach((uValOp) => {
           const dupIndex = this.element.valueOptions?.findIndex(
-            (valOp) => valOp.key === uValOp.key,
+            (valOp) => valOp.key === uValOp.key
           );
           if (dupIndex === -1) tempValueOptions.push(uValOp);
         });
@@ -758,7 +764,7 @@ export class MagicDropdownComponent implements OnChanges {
           typeof fValue !== 'object'
         ) {
           const fValueIndex = this.element.valueOptions.findIndex(
-            (valOp) => valOp.key === fValue,
+            (valOp) => valOp.key === fValue
           );
           if (fValueIndex != -1) {
             const fValueItem = this.element.valueOptions[fValueIndex];
@@ -768,7 +774,7 @@ export class MagicDropdownComponent implements OnChanges {
         } else if (Array.isArray(fValue)) {
           for (let fV of fValue) {
             const fValueIndex = this.element.valueOptions.findIndex(
-              (valOp) => valOp.key === fV,
+              (valOp) => valOp.key === fV
             );
             if (fValueIndex != -1) {
               const fValueItem = this.element.valueOptions[fValueIndex];
@@ -782,7 +788,7 @@ export class MagicDropdownComponent implements OnChanges {
         tempValueOptions.forEach((valOp, index) => {
           // if (newValOptions.length < maxItem) {
           const dupIndex = newValOptions.findIndex(
-            (newValOp) => newValOp.key === valOp.key,
+            (newValOp) => newValOp.key === valOp.key
           );
           if (dupIndex === -1) {
             newValOptions.push(valOp);
@@ -793,7 +799,7 @@ export class MagicDropdownComponent implements OnChanges {
         //   newValOptions = []
         // }
         this.updatedValueOptions = newValOptions.filter(
-          (newValOp) => newValOp.key != undefined,
+          (newValOp) => newValOp.key != undefined
         );
       }
       this.isLoading = false;
@@ -805,7 +811,7 @@ export class MagicDropdownComponent implements OnChanges {
       'Elemen in magic dropdown onOpenChange ',
       structuredClone(this.element),
       ' element ',
-      this.element,
+      this.element
     );
     dropdown.toggle;
     if (this.element.key === 'sortBy') {
@@ -871,7 +877,7 @@ export class MagicDropdownComponent implements OnChanges {
           ) {
             result.result.data.listTable.forEach((lT: any) => {
               const getIndex = this.element.valueOptions?.findIndex(
-                (valOp) => valOp.key === lT.key,
+                (valOp) => valOp.key === lT.key
               );
               if (getIndex == -1) {
                 this.element.valueOptions?.push({ ...lT, label: lT.name });
@@ -880,7 +886,7 @@ export class MagicDropdownComponent implements OnChanges {
             if (this.element.valueOptions.length > 6) {
               this.element.valueOptions.splice(
                 this.element.valueOptions.length,
-                1,
+                1
               );
             }
           } else {
@@ -891,7 +897,7 @@ export class MagicDropdownComponent implements OnChanges {
                   label: data.name,
                   ...data,
                 };
-              },
+              }
             );
           }
           this.isEmpty = false;
@@ -918,7 +924,7 @@ export class MagicDropdownComponent implements OnChanges {
         this.isLoading = false;
         this.isEmpty = true;
         console.log('getExistingFields error: ', err);
-      },
+      }
     );
   }
 
@@ -981,7 +987,7 @@ export class MagicDropdownComponent implements OnChanges {
         'MATCHING FIELD FOUND',
         newFormValue,
         oldFormValue,
-        dtTypeValue,
+        dtTypeValue
       );
 
       //------------------------------------------------
@@ -997,7 +1003,7 @@ export class MagicDropdownComponent implements OnChanges {
     // 🔄 Find related modals for each source
     const roleId = this.commonService?.getUserCredentials().roleId;
     const relatedModal = navbarFieldsData?.find(
-      (field: any) => field.key === apiInput.collection,
+      (field: any) => field.key === apiInput.collection
     );
     console.log('$noACCESS ', roleId, relatedModal?.access);
     if (
@@ -1036,13 +1042,13 @@ export class MagicDropdownComponent implements OnChanges {
                 valOps = { ...valOps, key: lT._id };
               }
               const getIndex = this.element.valueOptions?.findIndex(
-                (valOp) => valOp.key === valOps.key,
+                (valOp) => valOp.key === valOps.key
               );
               console.log(
                 'Element valueOptions before updating getIndex ',
                 getIndex,
                 ' ListTable ',
-                lT,
+                lT
               );
               if (getIndex == -1) {
                 this.element.valueOptions?.push(valOps);
@@ -1051,7 +1057,7 @@ export class MagicDropdownComponent implements OnChanges {
             if (this.element.valueOptions.length > 6) {
               this.element.valueOptions.splice(
                 this.element.valueOptions.length,
-                1,
+                1
               );
             }
           } else {
@@ -1062,12 +1068,12 @@ export class MagicDropdownComponent implements OnChanges {
                   valOps = { ...valOps, key: data._id };
                 }
                 return valOps;
-              },
+              }
             );
           }
           console.log(
             'Element valueOptions before updating ',
-            structuredClone(this.element.valueOptions),
+            structuredClone(this.element.valueOptions)
           );
           this.isEmpty = false;
         } else {
@@ -1084,7 +1090,7 @@ export class MagicDropdownComponent implements OnChanges {
         this.isEmpty = true;
         this.isLoading = false;
         console.log('Get expression value failed ', error);
-      },
+      }
     );
   }
 

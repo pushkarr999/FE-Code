@@ -28,7 +28,7 @@ export class LabelTextComponent implements OnInit, OnDestroy {
   headerTooltipText: string | undefined;
   constructor(
     private snackBar: MatSnackBar,
-    private commonService: CommonService,
+    private commonService: CommonService
   ) {}
   @Input() item!: FieldInterface;
   @Input() element!: FieldInterface;
@@ -109,7 +109,6 @@ export class LabelTextComponent implements OnInit, OnDestroy {
 
   ngOnChanges(changes: SimpleChanges) {
     //this is for related
-    console.log('CHANGES ', changes, this.element, this.tableInput);
     //this is a failsafe condition for visibility
 
     if (isPresent(this.tableInput)) {
@@ -224,8 +223,8 @@ export class LabelTextComponent implements OnInit, OnDestroy {
         this.headerTooltipText = this.item.fValue
           ? this.item.fValue
           : this.item.name
-            ? this.item.name
-            : '';
+          ? this.item.name
+          : '';
       } else {
         this.tooltipText = undefined;
         this.headerTooltipText = undefined;

@@ -1,25 +1,37 @@
 <div class="uiViewComponent">
+  <!-- ACTIVE PAGE -{{ activePage }}- -->
+
   <div class="uiViewGrid">
     <ng-container *ngFor="let item of gridsterPolicy | keyvalue">
       <app-label-text
         *ngIf="item.value.key == 'textTitle'"
         [showToolTip]="true"
         style="grid-area: name"
-        [item]="titleField"
+        [item]="item.value"
       ></app-label-text>
       <app-filter
         *ngIf="item.value.key?.includes('searchBox')"
         class="filterHeight"
         style="grid-area: searchBox"
-        [element]="searchBoxField"
-        [policy]="searchBoxField"
+        [element]="item.value"
+        [policy]="item.value"
         [sourceFieldView]="sourceFieldView"
       ></app-filter>
       <app-paginator
         style="grid-area: paginator"
         *ngIf="item.value.key?.includes('paginator')"
-        [element]="paginatorField"
+        [element]="item.value"
       ></app-paginator>
+      <app-button
+        style="grid-area: addButton"
+        *ngIf="item.value.key?.includes('add')"
+        [element]="item.value"
+      ></app-button>
+      <app-button
+        style="grid-area: actionButton"
+        *ngIf="item.value.key?.includes('actionButton')"
+        [element]="item.value"
+      ></app-button>
 
       <!-- [savedFilter]="keysWithOperators"
             [isInsideTableCard]="isInsideTableCard"
