@@ -88,41 +88,49 @@ export class ExpressionComponent implements OnInit {
         key: 'eq',
         label: 'Equal',
         types: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 11, 17, 18],
+        valueTypes: [0, 1, 2, 3],
       },
       {
         key: 'ne',
         label: 'Not Equal to',
         types: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 11, 17, 18],
+        valueTypes: [0, 1, 2, 3],
       },
       {
         key: 'gt',
         label: 'Greater than',
         types: [1, 2, 3, 4, 5, 6, 7, 8, 17, 18],
+        valueTypes: [1, 2],
       },
       {
         key: 'lt',
         label: 'Lower than',
         types: [1, 2, 3, 4, 5, 6, 7, 8, 17, 18],
+        valueTypes: [1, 2],
       },
       {
         key: 'gte',
         label: 'Greater than Equal to',
         types: [1, 2, 3, 4, 5, 6, 7, 8, 17, 18],
+        valueTypes: [1, 2],
       },
       {
         key: 'lte',
         label: 'Lower than Equal to',
         types: [1, 2, 3, 4, 5, 6, 7, 8, 17, 18],
+        valueTypes: [1, 2],
       },
       {
         key: 'in',
         label: 'Contain',
         types: [6, 7, 8],
+        valueTypes: [0, 1, 2, 3],
       },
       {
         key: 'nin',
         label: 'Not Contain',
         types: [6, 7, 8],
+        valueTypes: [0, 1, 2, 3],
       },
     ],
     placeHolder: 'Select Operator',
@@ -179,7 +187,7 @@ export class ExpressionComponent implements OnInit {
   constructor(
     private commonService: CommonService,
     private backendService: BackendService,
-    private activatedRoute: ActivatedRoute,
+    private activatedRoute: ActivatedRoute
   ) {}
 
   ngOnDestroy() {
@@ -197,7 +205,7 @@ export class ExpressionComponent implements OnInit {
             },
             exp,
             'field',
-            true,
+            true
           );
       });
     } else {
@@ -207,7 +215,7 @@ export class ExpressionComponent implements OnInit {
         },
         this.expression,
         'field',
-        true,
+        true
       );
     }
 
@@ -224,7 +232,7 @@ export class ExpressionComponent implements OnInit {
         if (params['collection'] != undefined) {
           this.collection = params['collection'];
         }
-      },
+      }
     );
     // if (!Array.isArray(this.expression[1])) {
     //   // this.showParentOperator = false;
@@ -244,7 +252,7 @@ export class ExpressionComponent implements OnInit {
             },
             exp,
             'field',
-            true,
+            true
           );
       });
     } else {
@@ -254,7 +262,7 @@ export class ExpressionComponent implements OnInit {
         },
         this.expression,
         'field',
-        true,
+        true
       );
     }
   }
@@ -264,7 +272,7 @@ export class ExpressionComponent implements OnInit {
       this.expression.expression.length > 0
     ) {
       const currentIndex = element.data.findIndex(
-        (option: any) => option.value === element.value,
+        (option: any) => option.value === element.value
       );
       const nextIndex = (currentIndex + 1) % element.data.length; // Calculate the next index in a circular manner
 
@@ -283,7 +291,7 @@ export class ExpressionComponent implements OnInit {
     fType?: number,
     item?: any,
     fieldDef?: FieldInterface,
-    operator?: string,
+    operator?: string
   ): any {
     // console.log("THESE ARE THE VALUEOPTIONS NOW",valueOptions);
 
@@ -299,6 +307,7 @@ export class ExpressionComponent implements OnInit {
     if (!fType && field.fType) {
       fType = field.fType;
     }
+
     if ((field as any).expr_operator) delete (field as any).expr_operator;
     if (item && item.valRepresentation != undefined) {
       field.valRepresentation = item.valRepresentation;
@@ -309,26 +318,29 @@ export class ExpressionComponent implements OnInit {
       (field as any)['relation.expr'] = this.fieldSource;
     if (fType !== undefined && field.valueOptions) {
       if (field.name == 'Operator') {
+        let valueType = item.valueType;
+        // console.log('THIS IS THE ITEM VALUETYPE', valueType);
+
         valueOption = field.valueOptions?.filter(
           (value: any, index: number) => {
-            if (value.types && value.types.length > 0) {
-              if (value.types.includes(fType)) {
+            if (
+              value.types &&
+              value.types.length > 0 &&
+              value.valueTypes &&
+              value.valueTypes.length > 0
+            ) {
+              if (
+                value.types.includes(fType) &&
+                value.valueTypes.includes(valueType)
+              ) {
                 return true;
               } else {
                 return false;
               }
-
-              // const typeIndex = value.types.findIndex((valueType: any) => {
-              //   // [0,1,2,3]
-              //   return valueType == type;
-              // });
-              // if (typeIndex == -1) {
-              //   valueOption?.splice(index, 1);
-              // }
             } else {
               return true;
             }
-          },
+          }
         );
 
         fValue = this.findMatchingKey(valueOption, fValue as string) as string;
@@ -347,7 +359,7 @@ export class ExpressionComponent implements OnInit {
         if (fType == REV_TYPE_ENUM['BOOLEAN']) {
           fValue = this.findMatchingKey(
             valueOption || [],
-            fValue as string,
+            fValue as string
           ) as string;
           item.value = fValue;
         } else if (
@@ -361,7 +373,7 @@ export class ExpressionComponent implements OnInit {
           fType == REV_TYPE_ENUM['MANY2MANY']
         ) {
           const getFieldDef = this.existingFields.find(
-            (extF) => extF.key === fieldDef,
+            (extF) => extF.key === fieldDef
           );
           if (getFieldDef) {
             if (getFieldDef['relation.source']) {
@@ -385,7 +397,7 @@ export class ExpressionComponent implements OnInit {
           fValueObj = this.findMatchingKey(
             valueOption,
             fValue as string,
-            true,
+            true
           ) as {
             key: string;
             label: string;
@@ -468,7 +480,7 @@ export class ExpressionComponent implements OnInit {
   findMatchingKey(
     array: any,
     fvalue: string | any,
-    isRelation: boolean = false,
+    isRelation: boolean = false
   ): string | { key: string; label: string } {
     // for (let obj of structuredClone(array)) {
     //   if (obj.key === fvalue) {
@@ -478,7 +490,7 @@ export class ExpressionComponent implements OnInit {
     // console.log("find matching key in expression.ts ", array, " fValue ", fvalue, " isRelation ", isRelation)
     if (!isRelation) {
       const index = array.findIndex(
-        (obj: { key: string }) => obj.key === fvalue,
+        (obj: { key: string }) => obj.key === fvalue
       );
       if (index != -1) {
         fvalue = array[index].key;
@@ -490,7 +502,7 @@ export class ExpressionComponent implements OnInit {
         fvalue = array;
       } else {
         const index = array.findIndex(
-          (obj: { key: string; label: string }) => obj.key === fvalue,
+          (obj: { key: string; label: string }) => obj.key === fvalue
         );
         if (index != -1) {
           fvalue = array[index];
@@ -731,7 +743,7 @@ export class ExpressionComponent implements OnInit {
       'Event in updateValueOption in expression component.ts ',
       event,
       ' item ',
-      item,
+      item
     );
     item.valueOptions = event.filter((ev: any) => ev.key !== 'see_more');
   }

@@ -1,0 +1,6 @@
+.uiViewComponent {
+  .uiViewGrid {
+    display: grid;
+    grid-template-areas: "name  . searchBox" ". . paginator";
+  }
+}

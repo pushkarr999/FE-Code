@@ -15,11 +15,11 @@ export class ImageComponent {
   constructor(
     private commonService: CommonService,
     private backendService: BackendService,
-    private http: HttpClient,
+    private http: HttpClient
   ) {}
 
   ngOnInit() {
-    this.download({});
+    // this.download({});
   }
   download(file: any) {
     let fileData: any = {
@@ -48,7 +48,7 @@ export class ImageComponent {
             console.log('result', response);
             // Extract the Content-Disposition header
             const contentDisposition = response.headers.get(
-              'Content-Disposition',
+              'Content-Disposition'
             );
 
             let filename = result.result[0].name; // Fallback to the name from your result if the header isn't present
@@ -69,7 +69,7 @@ export class ImageComponent {
       },
       (error) => {
         console.log('error downloading', error);
-      },
+      }
     );
   }
 }

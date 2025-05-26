@@ -16,6 +16,7 @@ import { RouterModule } from '@angular/router';
 import { MagicModule } from '../magic/magic.module';
 import { AuthModule } from '../auth/auth.module';
 import { NavbarModule } from 'src/app/modules/navbar/navbar.module';
+import { UiViewComponent } from './ui-view/ui-view.component';
 
 @NgModule({
   declarations: [MainComponent],
