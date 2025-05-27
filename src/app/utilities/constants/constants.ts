@@ -1987,6 +1987,13 @@ export const DEFAULT_WIDGET_DIMENSIONS_RESTRICTIONS: widgetLayout = {
   rows: 4,
 };
 
+export const WIDGET_AFFECTED_KEYS: any = [
+  'gaugeWidget',
+  'lineWidget',
+  'pieWidget',
+  'cardWidget',
+];
+
 export const DEFAULT_WIDGET_DIMENSIONS_PER_WIDGETTYPE: any = {
   pieChartV2: {
     minCols: 4,
@@ -2667,6 +2674,111 @@ export const HARDCODE_AFFECTED: any = {
   params1: {
     change: ['flds1'],
   },
+  baselineType1: {
+    change: ['baselineValue1'],
+  },
+  showBaseline1: {
+    change: ['baselineType1', 'baselineValue1'],
+  },
+  src2: {
+    //act
+    change: ['resId2', 'srcTyp2', 'resExpr2', 'params2', 'flds2', 'isExpr2'],
+  },
+  srcTyp2: {
+    change: ['resId2'],
+  },
+  isExpr2: {
+    change: ['resExpr2'],
+  },
+  params2: {
+    change: ['flds2'],
+  },
+  baselineType2: {
+    change: ['baselineValue2'],
+  },
+  showBaseline2: {
+    change: ['baselineType2', 'baselineValue2'],
+  },
+
+  src3: {
+    // act
+    change: ['resId3', 'srcTyp3', 'resExpr3', 'params3', 'flds3', 'isExpr3'],
+  },
+  srcTyp3: {
+    change: ['resId3'],
+  },
+  isExpr3: {
+    change: ['resExpr3'],
+  },
+  params3: {
+    change: ['flds3'],
+  },
+  baselineType3: {
+    change: ['baselineValue3'],
+  },
+  showBaseline3: {
+    change: ['baselineType3', 'baselineValue3'],
+  },
+
+  src4: {
+    // act
+    change: ['resId4', 'srcTyp4', 'resExpr4', 'params4', 'flds4', 'isExpr4'],
+  },
+  srcTyp4: {
+    change: ['resId4'],
+  },
+  isExpr4: {
+    change: ['resExpr4'],
+  },
+  params4: {
+    change: ['flds4'],
+  },
+  baselineType4: {
+    change: ['baselineValue4'],
+  },
+  showBaseline4: {
+    change: ['baselineType4', 'baselineValue4'],
+  },
+
+  src5: {
+    // act
+    change: ['resId5', 'srcTyp5', 'resExpr5', 'params5', 'flds5', 'isExpr5'],
+  },
+  srcTyp5: {
+    change: ['resId5'],
+  },
+  isExpr5: {
+    change: ['resExpr5'],
+  },
+  params5: {
+    change: ['flds5'],
+  },
+  baselineType5: {
+    change: ['baselineValue5'],
+  },
+  showBaseline5: {
+    change: ['baselineType5', 'baselineValue5'],
+  },
+
+  src6: {
+    // act
+    change: ['resId6', 'srcTyp6', 'resExpr6', 'params6', 'flds6', 'isExpr6'],
+  },
+  srcTyp6: {
+    change: ['resId6'],
+  },
+  isExpr6: {
+    change: ['resExpr'],
+  },
+  params6: {
+    change: ['flds6'],
+  },
+  baselineType6: {
+    change: ['baselineValue6'],
+  },
+  showBaseline6: {
+    change: ['baselineType6', 'baselineValue6'],
+  },
   timeRange: {
     change: ['interval1'],
   },
@@ -2682,6 +2794,42 @@ export const GETPARAMS_API: any = {
   paramVal: {
     key: 'paramVal',
     'dbConfig.source': 'reports',
+    projection: 0,
+    fDbType: 0,
+  },
+  params1: {
+    key: 'params1',
+    'dbConfig.source': 'widgets',
+    projection: 0,
+    fDbType: 0,
+  },
+  params2: {
+    key: 'params2',
+    'dbConfig.source': 'widgets',
+    projection: 0,
+    fDbType: 0,
+  },
+  params3: {
+    key: 'params3',
+    'dbConfig.source': 'widgets',
+    projection: 0,
+    fDbType: 0,
+  },
+  params4: {
+    key: 'params4',
+    'dbConfig.source': 'widgets',
+    projection: 0,
+    fDbType: 0,
+  },
+  params5: {
+    key: 'params5',
+    'dbConfig.source': 'widgets',
+    projection: 0,
+    fDbType: 0,
+  },
+  params6: {
+    key: 'params6',
+    'dbConfig.source': 'widgets',
     projection: 0,
     fDbType: 0,
   },

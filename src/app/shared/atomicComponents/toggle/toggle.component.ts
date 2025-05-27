@@ -81,7 +81,7 @@ export class ToggleComponent
     //!WHAT WAS THIS USED FOR
     //! used for dashboard canvas
     let toggleValue = this.commonService.getCanvasState(
-      this.element.key as string,
+      this.element.key as string
     );
     // console.log('$toggleOnInit ', this.element, toggleValue, this.inDashboard);
     if (
@@ -143,7 +143,7 @@ export class ToggleComponent
             this.element.name,
             table._id,
             this.rowId,
-            this.tableId,
+            this.tableId
           );
           console.log('$VALUS SETTOGGLE ', table, this.tableId, this.element);
 
@@ -170,10 +170,10 @@ export class ToggleComponent
 
                     if (isCaptionVisible) {
                       const trueOption = valueOptions.find(
-                        (option) => option.key == true,
+                        (option) => option.key == true
                       );
                       const falseOption = valueOptions.find(
-                        (option) => option.key == false,
+                        (option) => option.key == false
                       );
 
                       if (this.element.fValue) {
@@ -206,13 +206,22 @@ export class ToggleComponent
       }
     }, 1000);
   }
-
+  runAffectedOnce = false;
   ngOnChanges(changes: SimpleChanges) {
     // console.log("CHANGE HAS TRIGGERED");
     if (changes['tableInput'] != undefined) {
       this.element.fValue = changes['tableInput'].currentValue;
     } else {
       this.element.fValue = this.element.fValue;
+      if (!this.runAffectedOnce) {
+        this.runAffectedOnce = true;
+        this.commonService.setHardCodeAffected({
+          changed: this.element.key,
+          type: this.element.type,
+          value: this.element.fValue,
+          action: 'load',
+        });
+      }
     }
   }
   stopPropogation(event: any) {
@@ -226,6 +235,12 @@ export class ToggleComponent
   valueChanged(value: boolean) {
     // console.log('$toggle change ');
     this.element.fValue = value;
+    this.commonService.setHardCodeAffected({
+      changed: this.element.key,
+      type: this.element.type,
+      value: this.element.fValue,
+      action: 'change',
+    });
     this.valueChange.emit({ value: value, key: this.element.key });
     //This is for caption label
     if (this.element['1240'] && !!this.element['1240'].visibility) {
