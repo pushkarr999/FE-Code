@@ -972,7 +972,7 @@ export class NavbarBuilderComponent {
 
     if (element) {
       const selectedElement = this.commonService.getSelectedElementKey();
-      console.log('This is the gridstack', selectedElement,element);
+      console.log('This is the gridstack', selectedElement, element);
       if (this.gridKey == selectedElement.gridKey) {
         this.commonService.handleSelect({
           field: this.gridsterPolicy[selectedElement.key],
@@ -2087,7 +2087,7 @@ export class NavbarBuilderComponent {
     //   }
 
     if (changes['gridsterPolicy'] && this.gridsterPolicy) {
-    this.sortGridsterPolicy();
+      this.sortGridsterPolicy();
 
       // console.log("THERE ARE CHANGES IN POLICY");
 
