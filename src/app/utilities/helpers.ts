@@ -27,6 +27,7 @@ import ViewMapInterface, {
 import widgetLayout from './interfaces/wigetLayout.interface';
 import { MatSnackBar } from '@angular/material/snack-bar';
 import { ToasterComponent } from 'src/app/shared/atomicComponents/toaster/toaster.component';
+import { LISTVIEW_FIELDVIEW } from './constants/headerConstants';
 
 export const isNotPresent = (data: any) => {
   return data === null || data === undefined;
@@ -67,6 +68,87 @@ export const insertFieldViewsIntoScreenSize = (obj: any) => {
   return obj;
 };
 
+export const makeHeaderPolicy = (
+  policy: { [key: string]: FieldInterface },
+  fieldViews: any = [],
+  data: any,
+  resourceCount?: number,
+  resourcePerPage?: number,
+  activePage?: number,
+  collection?: string,
+) => {
+  console.log(
+    '$MAKE HEADER POLICY ',
+    policy,
+    fieldViews,
+    data,
+    resourceCount,
+    resourcePerPage,
+    activePage,
+  );
+  const policyKeys = Object.keys(policy);
+  policyKeys.forEach((fieldId: string) => {
+    let field: FieldInterface = policy[fieldId];
+
+    let key = field.key;
+    if (key?.includes('searchBox')) {
+      key = 'searchBox';
+    }
+    field = { ...field, ...LISTVIEW_FIELDVIEW[key + ''] };
+    field.fValue = data[key + ''];
+
+    if (key?.includes('paginator')) {
+      field.itemCount = resourceCount;
+      field.itemPerPage = resourcePerPage;
+      field.pageNumber = activePage;
+    }
+    if (key?.includes('addButton')) {
+      const importCollection = ['devices', 'widgets', 'reports'];
+      if (importCollection.includes(collection + '')) {
+        // field.name = 'Add';
+        if (
+          (field &&
+            field.cta &&
+            field.cta['click'] &&
+            field.cta['click'].detail &&
+            field.cta['click'].detail?.url) ||
+          (field['1240'].cta &&
+            field['1240'].cta['click'] &&
+            field['1240'].cta['click'].detail &&
+            field['1240'].cta['click'].detail?.url)
+        ) {
+          (field as any).cta['click'].detail.url = 'importResourceModal';
+          field['1240'].cta.click.detail.url = 'importResourceModal';
+        }
+      }
+      if (collection?.includes('users')) {
+        field.name = 'Invite';
+        if (
+          (field &&
+            field.cta &&
+            field.cta['click'] &&
+            field.cta['click'].detail &&
+            field.cta['click'].detail?.url) ||
+          (field['1240'].cta &&
+            field['1240'].cta['click'] &&
+            field['1240'].cta['click'].detail &&
+            field['1240'].cta['click'].detail?.url)
+        ) {
+          (field as any).cta['click'].detail.url = 'inviteModal';
+          field['1240'].cta.click.detail.url = 'inviteModal';
+        }
+      }
+    }
+    if (key?.includes('actionButton')) {
+      const childKeys = Object.keys(field.childs || {});
+      (field as any)['1240'].childs[childKeys[0]] = {
+        ...(field as any).childs[childKeys[0]],
+        ...fieldViews['removeButton'],
+      };
+    }
+    policy[fieldId] = field;
+  });
+};
 export const makeGridsterPolicy = (
   policy: { [key: string]: FieldInterface },
   fields: FieldInterface[] = [],
@@ -4831,6 +4913,13 @@ export function changeValueAccordingToValueType(policy: any, values: any) {
         let newValue = values[value];
         if (typeof newValue == 'object') {
           newValue = values[value]._id;
+        }
+        console.log('newValue ', newValue, field.name);
+        values[value] = newValue;
+      } else if (field.fType == 4) {
+        let newValue = values[value];
+        if (field.valueType == 1) {
+          newValue = +newValue;
         }
         console.log('newValue ', newValue, field.name);
         values[value] = newValue;

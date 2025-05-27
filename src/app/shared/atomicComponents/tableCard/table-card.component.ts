@@ -6775,6 +6775,11 @@ export class TableCardComponent {
     for (let key of childKeys) {
       let fType = childs[key]?.fType;
       let objKey = childs[key]?.key;
+      // console.log('THESE ARE THE CHILDKEYS', childs[key]);
+      if (childs[key].edit.isEditable == false) {
+        delete data[objKey];
+      }
+
       if (fType == 7) {
         if (data[objKey] && typeof data[objKey] == 'object') {
           data[objKey] = data[objKey]._id;

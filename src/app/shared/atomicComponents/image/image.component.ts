@@ -19,7 +19,7 @@ export class ImageComponent {
   ) {}
 
   ngOnInit() {
-    this.download({});
+    // this.download({});
   }
   download(file: any) {
     let fileData: any = {

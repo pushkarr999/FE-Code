@@ -219,7 +219,7 @@ export class NavbarBuilderComponent {
   }
 
   ngOnInit(): void {
-    this.sortGridsterPolicy();
+    // this.sortGridsterPolicy();
     console.log('gridster policy in uibuilder init', this.gridsterPolicy);
 
     this.magicModeEnabled = this.commonService.getMagicMode();
@@ -972,7 +972,7 @@ export class NavbarBuilderComponent {
 
     if (element) {
       const selectedElement = this.commonService.getSelectedElementKey();
-      console.log('This is the gridstack', selectedElement);
+      console.log('This is the gridstack', selectedElement, element);
       if (this.gridKey == selectedElement.gridKey) {
         this.commonService.handleSelect({
           field: this.gridsterPolicy[selectedElement.key],
@@ -2087,6 +2087,8 @@ export class NavbarBuilderComponent {
     //   }
 
     if (changes['gridsterPolicy'] && this.gridsterPolicy) {
+      this.sortGridsterPolicy();
+
       // console.log("THERE ARE CHANGES IN POLICY");
 
       // if (
@@ -2105,6 +2107,7 @@ export class NavbarBuilderComponent {
       }, 100);
     }
     //   // this.setGridsterOptions();
+
     this.setGridStackOptions();
   }
 

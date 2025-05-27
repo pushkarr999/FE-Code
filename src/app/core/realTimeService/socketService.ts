@@ -40,7 +40,7 @@ export class SocketService {
         window.location.protocol + '//' + window.location.hostname;
       if (
         window.location.hostname == 'localhost' ||
-        window.location.hostname.includes('192.168.1.29')
+        window.location.hostname.includes('192.168.1.')
       ) {
         socketUrl = 'https://app.eazyiot.in/';
       }

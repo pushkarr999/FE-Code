@@ -57,7 +57,7 @@ export class DropdownComponent
     private backendService: BackendService,
     private commonService: CommonService,
     private activatedRoute: ActivatedRoute,
-    private dialog: MatDialog
+    private dialog: MatDialog,
   ) {}
   @Input() element: FieldInterface = {};
   @Input() insideTableCard: boolean = false;
@@ -174,7 +174,7 @@ export class DropdownComponent
         if (params['collection']) {
           this.selectedCollection = params['collection'];
         }
-      }
+      },
     );
 
     if (
@@ -211,7 +211,7 @@ export class DropdownComponent
         this.idFvalue = structuredClone(this.element.fValue).map(
           (item: { _id: any }) => {
             return item?._id || item;
-          }
+          },
         );
 
         //assign empty if already undefined
@@ -232,7 +232,7 @@ export class DropdownComponent
         'valueOps before',
         this.element.key,
         structuredClone(this.element.valueOptions),
-        this.element
+        this.element,
       );
     this.element.valueOptions = this.element.valueOptions?.map(
       (valueOption: any) => {
@@ -243,7 +243,7 @@ export class DropdownComponent
           oldKey: valueOption['key'],
           key: valueOption[this.keyToMap],
         };
-      }
+      },
     );
     // }
     console.log('valueOps after', structuredClone(this.element.valueOptions));
@@ -387,7 +387,6 @@ export class DropdownComponent
       this.hardcodeAffectedSubscription = this.commonService
         .getHardCodeAffected()
         .subscribe((value: any) => {
-          console.log("Setting valuechange properties in dropdown", this.element, value)
           if (value.type == 'valuechange' && value.key == this.element.key) {
             this.element.fValue = value.value;
             this.dropdownValue = value.value;
@@ -689,9 +688,8 @@ export class DropdownComponent
           this.apiInput.fields['listTable'] = {};
 
           if (element.relation?.projectionKey) {
-            this.apiInput.fields['listTable'][
-              element.relation.projectionKey
-            ] = 1;
+            this.apiInput.fields['listTable'][element.relation.projectionKey] =
+              1;
           }
 
           //make query from expr in relation
@@ -700,7 +698,7 @@ export class DropdownComponent
               this.apiInput.fields['listTable']['query'] =
                 element.relation.expr.replace(
                   '${dbConfig.source}',
-                  `'${element.dbConfig.source}'`
+                  `'${element.dbConfig.source}'`,
                 );
             } else {
               this.apiInput.fields['listTable']['query'] =
@@ -712,42 +710,35 @@ export class DropdownComponent
           if (this.apiInput.fields['listTable']['query']) {
             if (this.apiInput.fields['listTable']['query'] != '') {
               if (element.relation?.source == 'users') {
-                this.apiInput.fields['listTable'][
-                  'query'
-                ] += ` and orgs.orgs_id eq '${userCredentials.orgId}'`;
+                this.apiInput.fields['listTable']['query'] +=
+                  ` and orgs.orgs_id eq '${userCredentials.orgId}'`;
               } else {
-                this.apiInput.fields['listTable'][
-                  'query'
-                ] += ` and orgs_id eq '${userCredentials.orgId}'`;
+                this.apiInput.fields['listTable']['query'] +=
+                  ` and orgs_id eq '${userCredentials.orgId}'`;
               }
             } else {
               if (element.relation?.source == 'users') {
-                this.apiInput.fields['listTable'][
-                  'query'
-                ] = `orgs.orgs_id eq '${userCredentials.orgId}'`;
+                this.apiInput.fields['listTable']['query'] =
+                  `orgs.orgs_id eq '${userCredentials.orgId}'`;
               } else {
-                this.apiInput.fields['listTable'][
-                  'query'
-                ] = `orgs_id eq '${userCredentials.orgId}'`;
+                this.apiInput.fields['listTable']['query'] =
+                  `orgs_id eq '${userCredentials.orgId}'`;
               }
             }
           } else {
             if (element.relation?.source == 'users') {
-              this.apiInput.fields['listTable'][
-                'query'
-              ] = `orgs.orgs_id eq '${userCredentials.orgId}'`;
+              this.apiInput.fields['listTable']['query'] =
+                `orgs.orgs_id eq '${userCredentials.orgId}'`;
             } else {
-              this.apiInput.fields['listTable'][
-                'query'
-              ] = `orgs_id eq '${userCredentials.orgId}'`;
+              this.apiInput.fields['listTable']['query'] =
+                `orgs_id eq '${userCredentials.orgId}'`;
             }
           }
 
           //setting limit
           if (this.dropDownApiLimit > 0)
-            this.apiInput.fields['listTable'][
-              'limit'
-            ] = `listTable limit ${this.dropDownApiLimit}`;
+            this.apiInput.fields['listTable']['limit'] =
+              `listTable limit ${this.dropDownApiLimit}`;
           // apiInput.fields['listTable']['limit'] = `listTable limit 6`;
           //asking for paginator data
           this.apiInput.fields['paginator'] = {
@@ -803,13 +794,13 @@ export class DropdownComponent
                 this.apiInput.fields.listTable.query += ` and _id nin [${this.element.fValue.map(
                   (item: any) => {
                     return `'${item?._id || item?.key || item}'`;
-                  }
+                  },
                 )}] `;
               } else if (this.keyToMap == 'key') {
                 this.apiInput.fields.listTable.query += ` and key nin [${this.element.fValue.map(
                   (item: any) => {
                     return `'${item._id}'`;
-                  }
+                  },
                 )}] `;
               }
             }
@@ -844,7 +835,7 @@ export class DropdownComponent
                       if (item._id) {
                         // Find the key that is not `_id`
                         const otherKey = Object.keys(item).find(
-                          (key) => key !== '_id'
+                          (key) => key !== '_id',
                         );
                         const labelValue = otherKey ? item[otherKey] : 'name';
 
@@ -859,7 +850,7 @@ export class DropdownComponent
                         // If `_id` is missing, return item as-is or handle it differently
                         return item;
                       }
-                    }
+                    },
                   );
 
                 //assign valueOptions
@@ -867,7 +858,7 @@ export class DropdownComponent
                 console.log(
                   'finalresultsbefore',
                   element.valueOptions,
-                  result.result.data.listTable
+                  result.result.data.listTable,
                 );
 
                 //concat existing and result
@@ -912,7 +903,7 @@ export class DropdownComponent
               this.isDropdownLoaded = true;
               this.isError = true;
               this.element.valueOptions = [];
-            }
+            },
           );
         } else {
           this.getParams(element);
@@ -973,8 +964,13 @@ export class DropdownComponent
           formValue['newValue'].commonfilters.dtType || undefined;
         let oldFormValue =
           formValue['oldValue'].commonfilters.dtType || undefined;
-        console.log('THIS IS LOG dtType', oldFormValue, newFormValue);
-        if (newFormValue) {
+        console.log(
+          'THIS IS LOG dtType',
+          oldFormValue,
+          newFormValue,
+          formValue,
+        );
+        if (formValue['newValue'].commonfilters.hasOwnProperty('dtType')) {
           dtTypeValue = newFormValue;
         } else if (oldFormValue) {
           for (let val of oldFormValue) {
@@ -993,7 +989,7 @@ export class DropdownComponent
         oldFormValue =
           formValue['oldValue'].commonfilters.reprtResSrc || undefined;
 
-        if (newFormValue) {
+        if (formValue['newValue'].commonfilters.hasOwnProperty('reprtResSrc')) {
           source = newFormValue;
         } else if (oldFormValue) {
           source = oldFormValue;
@@ -1023,7 +1019,10 @@ export class DropdownComponent
             formValue['oldValue'].filtersform123.filters || undefined;
         }
         console.log('THIS IS LOG', formValue, oldFormValue, newFormValue);
-        if (newFormValue) {
+        if (
+          formValue['newValue'].reportfilters23?.hasOwnProperty('filters') ||
+          formValue['newValue'].filtersform123?.hasOwnProperty('filters')
+        ) {
           sourceFilter = newFormValue;
         } else if (oldFormValue) {
           sourceFilter = oldFormValue;
@@ -1042,12 +1041,19 @@ export class DropdownComponent
             oldFormValue = formValue['oldValue'].column.paramVal || undefined;
           }
 
-          if (newFormValue) {
+          console.log('THIS IS THE PARAMVAL');
+
+          if (
+            formValue['newValue'].column?.hasOwnProperty('paramVal') ||
+            formValue['newValue'].values123?.hasOwnProperty('paramVal')
+          ) {
             parameterId = newFormValue;
           } else if (oldFormValue) {
             for (let val of oldFormValue) {
               if (val['_id']) {
                 parameterId.push(val['_id']);
+              } else if (typeof val != 'object') {
+                parameterId.push(val);
               }
             }
           }
@@ -1069,11 +1075,11 @@ export class DropdownComponent
         //get resid
         let newFormValue = findKeyInObject(
           formValue['newValue'],
-          `resId${index}`
+          `resId${index}`,
         );
         let oldFOrmValue = findKeyInObject(
           formValue['oldValue'],
-          `resId${index}`
+          `resId${index}`,
         );
         if (newFormValue) {
           parameterId.push(...newFormValue);
@@ -1085,11 +1091,11 @@ export class DropdownComponent
         //for resExpr
         newFormValue = findKeyInObject(
           formValue['newValue'],
-          `resExpr${index}`
+          `resExpr${index}`,
         );
         oldFOrmValue = findKeyInObject(
           formValue['oldValue'],
-          `resExpr${index}`
+          `resExpr${index}`,
         );
         if (newFormValue) {
           sourceFilter = newFormValue;
@@ -1157,7 +1163,7 @@ export class DropdownComponent
                   if (item._id) {
                     // Find the key that is not `_id`
                     const otherKey = Object.keys(item).find(
-                      (key) => key !== '_id'
+                      (key) => key !== '_id',
                     );
                     const labelValue = otherKey ? item[otherKey] : 'name';
 
@@ -1172,7 +1178,7 @@ export class DropdownComponent
                     // If `_id` is missing, return item as-is or handle it differently
                     return item;
                   }
-                }
+                },
               );
 
             //assign valueOptions
@@ -1180,7 +1186,7 @@ export class DropdownComponent
             console.log(
               'finalresultsbefore',
               element.valueOptions,
-              result.body.data[0].listTable
+              result.body.data[0].listTable,
             );
 
             //concat existing and result
@@ -1225,7 +1231,7 @@ export class DropdownComponent
           this.isDropdownLoaded = true;
           this.isError = true;
           this.element.valueOptions = [];
-        }
+        },
       );
     }
   }
@@ -1389,11 +1395,11 @@ export class DropdownComponent
   getObjectById(id: string) {
     console.log('recalcobj', id, this.element.valueOptions);
     let value = this.element.valueOptions?.find(
-      (option: IValueOptions) => option['key'] == id
+      (option: IValueOptions) => option['key'] == id,
     );
     if (value == undefined) {
       value = this.element.valueOptions?.find(
-        (option: IValueOptions) => option['_id'] == id
+        (option: IValueOptions) => option['_id'] == id,
       );
     }
     return value;
@@ -1627,7 +1633,7 @@ export class DropdownComponent
           ) {
             if (Array.isArray(result.returnData)) {
               result.returnData = result.returnData.map((str: any) =>
-                parseInt(str, 10)
+                parseInt(str, 10),
               );
             }
           } else if (
@@ -1635,7 +1641,7 @@ export class DropdownComponent
           ) {
             if (Array.isArray(result.returnData)) {
               result.returnData = result.returnData.map((str: any) =>
-                parseFloat(str)
+                parseFloat(str),
               );
             }
           }
@@ -1648,7 +1654,7 @@ export class DropdownComponent
           if (this.element.valueOptions)
             this.element.valueOptions = this.mergeArraysWithoutDuplicates(
               this.element?.valueOptions,
-              result.valueOptions
+              result.valueOptions,
             );
           this.dropdownValue = result.returnData;
           this.isDropdownValueArray = this.checkDropdownValueisArray();
@@ -1846,11 +1852,11 @@ export class DropdownComponent
       }
       if (typeof selectedKeys[0] == 'string') {
         return options.filter(
-          (opt: any) => !selectedKeys.includes(String(opt[this.keyToMap]))
+          (opt: any) => !selectedKeys.includes(String(opt[this.keyToMap])),
         );
       } else {
         return options.filter(
-          (opt: any) => !selectedKeys.includes(opt[this.keyToMap])
+          (opt: any) => !selectedKeys.includes(opt[this.keyToMap]),
         );
       }
     } //for boolean
@@ -1867,7 +1873,7 @@ export class DropdownComponent
           options = this.element.valueOptions;
         }
         return options.filter(
-          (opt: any) => !selectedKeys.includes(Boolean(opt[this.keyToMap]))
+          (opt: any) => !selectedKeys.includes(Boolean(opt[this.keyToMap])),
         );
       } else if (typeof selectedKeys[0] == 'string') {
         let options: any = [];
@@ -1878,7 +1884,7 @@ export class DropdownComponent
           options = this.element.valueOptions;
         }
         return options.filter(
-          (opt: any) => !selectedKeys.includes(String(opt[this.keyToMap]))
+          (opt: any) => !selectedKeys.includes(String(opt[this.keyToMap])),
         );
       } else {
         return [];
@@ -1894,7 +1900,7 @@ export class DropdownComponent
       }
 
       return options.filter(
-        (opt: any) => !selectedKeys.includes(opt['_id'] || opt['key'])
+        (opt: any) => !selectedKeys.includes(opt['_id'] || opt['key']),
       );
     }
   }
@@ -1902,7 +1908,7 @@ export class DropdownComponent
   getOptionLabel(optionKey: string | null): string {
     if (!optionKey) return '';
     const option = this.element.valueOptions?.find(
-      (opt) => opt[this.keyToMap] === optionKey
+      (opt) => opt[this.keyToMap] === optionKey,
     );
     return option?.label || option?.name || '';
   }
@@ -1920,7 +1926,7 @@ export class DropdownComponent
     // 🔄 Find related modals for each source
     const roleId = this.commonService?.getUserCredentials().roleId;
     const relatedModal = navbarFieldsData?.find(
-      (field: any) => field.key === this.element.relation?.source
+      (field: any) => field.key === this.element.relation?.source,
     );
     if (
       relatedModal &&
@@ -1933,7 +1939,7 @@ export class DropdownComponent
   }
   mergeArraysWithoutDuplicates<T extends { key: any }>(
     arr1: T[],
-    arr2: T[]
+    arr2: T[],
   ): T[] {
     const map = new Map<any, T>();
     for (const item of arr1) {

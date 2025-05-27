@@ -1484,7 +1484,7 @@ export class FormBuilderComponent implements OnInit, OnChanges {
     this.commonService.setGlobalFormNewValue(this.element.key + '', {});
 
     if (this.componentInit) {
-      this.oldValue = structuredClone(this.fieldsFormArray.value || {});
+      this.oldValue = structuredClone(this.fieldsFormArray.value) || {};
       this.componentInit = false;
     }
     this.formValueChanges();
@@ -1497,8 +1497,9 @@ export class FormBuilderComponent implements OnInit, OnChanges {
       if (this.element.key !== undefined) {
         // console.log('FORM RAW VALUIE ', structuredClone(value),this.oldValue);
 
+        let formValue = this.commonService.getGlobalFormValue().oldValue;
         const newValue = mergeArrayOfObjects(structuredClone(value));
-        const oldValue = mergeArrayOfObjects(this.oldValue);
+        const oldValue = formValue[this.element.key];
         const returnValue = getPartialEditValue(newValue, oldValue);
 
         //LOGIC FOR EXCLUDING ALREADY UPDATED DATA FROM MODALS
@@ -1539,6 +1540,7 @@ export class FormBuilderComponent implements OnInit, OnChanges {
             this.commonService.pushGlobalSave(returnValue, this.element.key);
           }
         }
+
         const policyKeys = Object.keys(this.gridsterPolicy);
         policyKeys.forEach((key) => {
           const affectee = this.gridsterPolicy[key];

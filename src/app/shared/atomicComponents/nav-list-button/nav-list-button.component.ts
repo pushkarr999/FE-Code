@@ -485,86 +485,92 @@ export class NavListButtonComponent {
 
     // this.commonService.setDeleteTableItems([]);
     // this.commonService.setTableDataLoader(true);
-    this.backendService.readv4(data).subscribe((result: any) => {
-      console.log('!! response from readnav', result);
+    this.backendService.readv4(data).subscribe(
+      (result: any) => {
+        console.log('!! response from readnav', result);
 
-      // this.commonService.setTableDataLoader(false);
+        // this.commonService.setTableDataLoader(false);
 
-      let dataItems = result.result.data.listTable;
-      this.itemCount = result.result.data.paginator;
-      let finalData: any = {};
+        let dataItems = result.result.data.listTable;
+        this.itemCount = result.result.data.paginator;
+        let finalData: any = {};
 
-      if (this.itemCount > this.itemLimit) {
-        //hardcoded limit for now
-        // this.element.valRepresentation = 3
-        this.itemLimitExceeded = true;
-      }
+        if (this.itemCount > this.itemLimit) {
+          //hardcoded limit for now
+          // this.element.valRepresentation = 3
+          this.itemLimitExceeded = true;
+        }
 
-      console.log(
-        '!!ctas ',
-        this.element?.cta?.['click']?.detail?.view,
-        this.element.cta,
-      );
+        console.log(
+          '!!ctas ',
+          this.element?.cta?.['click']?.detail?.view,
+          this.element.cta,
+        );
 
-      dataItems.forEach((item: any) => {
-        finalData[item._id] = {
-          '1240': {
-            fIcon: '*@%!*^@$(#&%#*', //hardcode
-            valRepresentation: 3, //hardcode
-            isVisible: true, //hardcode
-            name: item.name,
-            navListItem: true,
-            cta: {
-              click: {
-                type: 1,
-                detail: {
-                  url: '',
-                  view:
-                    this.element.relation?.source == 'dashboards'
-                      ? 'graphical'
-                      : 'detail',
-                  resourceId: item._id,
-                  data: {
-                    params: {
-                      collection: {
-                        key: this.element.key,
-                        _id: this.element._id,
-                        resourceId: item._id,
+        dataItems?.forEach((item: any) => {
+          finalData[item._id] = {
+            '1240': {
+              fIcon: '*@%!*^@$(#&%#*', //hardcode
+              valRepresentation: 3, //hardcode
+              isVisible: true, //hardcode
+              name: item.name,
+              navListItem: true,
+              cta: {
+                click: {
+                  type: 1,
+                  detail: {
+                    url: '',
+                    view:
+                      this.element.relation?.source == 'dashboards'
+                        ? 'graphical'
+                        : 'detail',
+                    resourceId: item._id,
+                    data: {
+                      params: {
+                        collection: {
+                          key: this.element.key,
+                          _id: this.element._id,
+                          resourceId: item._id,
+                        },
+                        // url:"",
+                        // view:this.element?.cta?.['click']?.detail?.data?.view,
                       },
-                      // url:"",
-                      // view:this.element?.cta?.['click']?.detail?.data?.view,
                     },
                   },
                 },
               },
             },
-          },
-          _id: item._id,
-          name: item.name ? item.name : '--',
-        };
-      });
+            _id: item._id,
+            name: item.name ? item.name : '--',
+          };
+        });
 
-      console.log('!! response from readnav final', finalData);
-      this.child = finalData;
+        console.log('!! response from readnav final', finalData);
+        this.child = finalData;
 
-      this.checkSelectedChilds();
-      const childKeys = Object.keys(this.child);
-      // setTimeout(() => {
-      if (this.router.url.includes('/main')) {
-        console.log('queryParams ', this.child, this.router);
-        this.commonService.callCta(this.child[childKeys[0]]['1240']);
-      }
-      // }, 3000);
-
-      if (this.child !== undefined && this.child !== null) {
-        this.numberOfChilds = Object.keys(this.child).length;
-        if (this.numberOfChilds > 0) {
+        this.checkSelectedChilds();
+        const childKeys = Object.keys(this.child);
+        // setTimeout(() => {
+        if (this.router.url.includes('/main')) {
+          console.log('queryParams ', this.child, this.router);
+          this.commonService.callCta(this.child[childKeys[0]]['1240']);
         }
-      } else {
-        this.numberOfChilds = 0;
-      }
-      console.log('numberOfChilds', this.numberOfChilds);
-    });
+        // }, 3000);
+
+        if (this.child !== undefined && this.child !== null) {
+          this.numberOfChilds = Object.keys(this.child).length;
+          if (this.numberOfChilds > 0) {
+          }
+        } else {
+          this.numberOfChilds = 0;
+        }
+        console.log('numberOfChilds', this.numberOfChilds);
+        this.commonService.setGridInitialized('navlist');
+      },
+      (err: any) => {
+        this.commonService.setGridInitialized('navlist');
+      },
+    );
   }
 
   checkSelectedChilds() {

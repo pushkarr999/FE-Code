@@ -98,6 +98,7 @@ export class SeeMoreModalComponent {
       fIcon: 'modalcross',
       name: '',
       visibility: 1,
+      isVisible: true,
       edit: { isEditable: true },
       stroke: false,
       white: true,

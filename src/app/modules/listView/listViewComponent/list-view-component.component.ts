@@ -24,6 +24,7 @@ import {
   unflattenObject,
   showAPIStatus,
   findObjectByKey,
+  makeHeaderPolicy,
 } from 'src/app/utilities/helpers';
 import ViewMapInterface from 'src/app/utilities/interfaces/viewMap.interface';
 import { MatSnackBar } from '@angular/material/snack-bar';
@@ -47,6 +48,7 @@ import {
 } from 'src/app/utilities/interfaces/common.interface';
 import { Location } from '@angular/common';
 import { SaveFilterModalComponent } from 'src/app/shared/atomicComponents/saveFilterModal/save-filter-modal.component';
+import { LISTVIEW_FIELDVIEW } from 'src/app/utilities/constants/headerConstants';
 
 @Component({
   selector: 'app-list-view-component',
@@ -180,6 +182,7 @@ export class ListViewComponent implements OnInit {
   }
   collection!: string;
   viewMapKey!: string;
+
   collectionId!: string;
   tabId!: string;
   viewMap!: ViewMapInterface;
@@ -563,7 +566,7 @@ export class ListViewComponent implements OnInit {
         this.isGroupPage = false;
         this.isPageChange = true;
         this.applyFilter(this.filterObject);
-        console.log('applying filter pagelistener');
+        console.log('applying filter pagelistener ', page);
         return;
       });
 
@@ -1013,14 +1016,33 @@ export class ListViewComponent implements OnInit {
           makeGridsterPolicy(
             this.gridsterPolicy['header'],
             result.result.fields,
-            result.result.fieldView,
+            result.result.fieldView || [],
             result.result.data,
             this.resourceCount, //pass deviceCount here
             this.resourcePerPage, //pass items per page hardcode 50
             this.activePage, //always first page is 1 while init
             this.commonService,
           );
+
+          // makeHeaderPolicy(
+          //   this.gridsterPolicy['header'],
+          //   LISTVIEW_FIELDVIEW,
+          //   result.result.data,
+          //   this.resourceCount, //pass deviceCount here
+          //   this.resourcePerPage, //pass items per page hardcode 50
+          //   this.activePage,
+          //   this.collection
+          // );
         } else {
+          // makeHeaderPolicy(
+          //   this.gridsterPolicy['header'],
+          //   LISTVIEW_FIELDVIEW,
+          //   result.result.data,
+          //   this.resourceCount, //pass deviceCount here
+          //   this.resourcePerPage, //pass items per page hardcode 50
+          //   this.activePage,
+          //   this.collection
+          // );
           for (let headerKey in this.gridsterPolicy['header']) {
             if (
               this.gridsterPolicy['header'][headerKey]['1240'] != undefined &&

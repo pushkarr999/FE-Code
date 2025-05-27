@@ -759,6 +759,7 @@ export class AccordionComponent implements AfterViewInit {
           const valRep = contentElement?.getAttribute('valRep');
           //   // const field = policy['body'][fieldId];
           // const field = findFieldInPolicy(policy['body'], fieldId as string);
+          // valRep == '67' ||
           return valRep == '3' || id == 'newFields' || id == 'existingField';
         },
         draggable: {
@@ -872,6 +873,7 @@ export class AccordionComponent implements AfterViewInit {
           previousWidget: GridStackNode,
           newWidget: GridStackNode,
         ) => {
+          this.modelWidgetDropped = true;
           let elementN: any = document.getElementById(this.element._id || '');
           console.log('Cleared event handlers', this.eventHandlers, elementN);
           if (elementN) {
@@ -1256,6 +1258,7 @@ export class AccordionComponent implements AfterViewInit {
       structuredClone(allGridItems),
       ' sorted key ',
       objectKeys,
+      this.droppedElement,
     );
 
     if (!!this.droppedElement) {
@@ -1306,98 +1309,107 @@ export class AccordionComponent implements AfterViewInit {
       //   firstElementHeight = firstElementNumberOfChilds + 2;
       // }
 
-      if (
-        (firstElementLayout.y != 0 ||
-          firstElementLayout.h != firstElementHeight) &&
-        (
-          this.gridsterPolicy[this.element._id as string]['childs'] as {
-            [key: string]: FieldInterface;
-          }
-        )[objectKeys[0]]
-      ) {
-        isOverLap = true;
-        (
-          this.gridsterPolicy[this.element._id as string]['childs'] as {
-            [key: string]: FieldInterface;
-          }
-        )[objectKeys[0]][1240].layout.y = 0;
-        (
-          this.gridsterPolicy[this.element._id as string]['childs'] as {
-            [key: string]: FieldInterface;
-          }
-        )[objectKeys[0]][1240].layout.rows = firstElementHeight;
-        changedItem[objectKeys[0]] = {
-          x: 0,
-          y: 0,
-          w: 12,
-          h: firstElementHeight,
-        };
-        allGridItems[objectKeys[0]].x = 0;
-        allGridItems[objectKeys[0]].y = 0;
-        allGridItems[objectKeys[0]].w = 12;
-        allGridItems[objectKeys[0]].h = firstElementHeight;
-      }
+      // if (
+      //   (firstElementLayout.y != 0 ||
+      //     firstElementLayout.h != firstElementHeight) &&
+      //   (
+      //     this.gridsterPolicy[this.element._id as string]['childs'] as {
+      //       [key: string]: FieldInterface;
+      //     }
+      //   )[objectKeys[0]]
+      // ) {
+      //   isOverLap = true;
+      //   (
+      //     this.gridsterPolicy[this.element._id as string]['childs'] as {
+      //       [key: string]: FieldInterface;
+      //     }
+      //   )[objectKeys[0]][1240].layout.y = 0;
+      //   (
+      //     this.gridsterPolicy[this.element._id as string]['childs'] as {
+      //       [key: string]: FieldInterface;
+      //     }
+      //   )[objectKeys[0]][1240].layout.rows = firstElementHeight;
+      //   changedItem[objectKeys[0]] = {
+      //     x: 0,
+      //     y: 0,
+      //     w: 12,
+      //     h: firstElementHeight,
+      //   };
+      //   allGridItems[objectKeys[0]].x = 0;
+      //   allGridItems[objectKeys[0]].y = 0;
+      //   allGridItems[objectKeys[0]].w = 12;
+      //   allGridItems[objectKeys[0]].h = firstElementHeight;
+      // }
+      // objectKeys.forEach((key: string, ind) => {
+      //   if (ind != 0) {
+      //     let currentLayout = allGridItems[key];
+      //     let previousLayout = allGridItems[objectKeys[ind - 1]];
+      //     let currentElementHeight = 1;
+
+      //     // if (
+      //     //   (this.gridsterPolicy[objectKeys[ind]] &&
+      //     //     !isNotPresent(
+      //     //       this.gridsterPolicy[objectKeys[ind]][1240].childs
+      //     //     )) ||
+      //     //   (this.gridsterPolicy[objectKeys[ind]] &&
+      //     //     this.gridsterPolicy[objectKeys[ind]][1240].valRepresentation ==
+      //     //       14)
+      //     // ) {
+      //     //   let currentElementChilds =
+      //     //     this.gridsterPolicy[objectKeys[ind]][1240].childs || {};
+      //     //   let currentElementNumberOfChilds =
+      //     //     Object.keys(currentElementChilds).length;
+      //     //   currentElementHeight = currentElementNumberOfChilds + 2;
+      //     // }
+
+      //     if (
+      //       currentLayout.y != previousLayout.y + previousLayout.h ||
+      //       currentLayout.h != currentElementHeight
+      //     ) {
+      //       isOverLap = true;
+      //       if (
+      //         (
+      //           this.gridsterPolicy[this.element._id as string]['childs'] as {
+      //             [key: string]: FieldInterface;
+      //           }
+      //         )[key]
+      //       ) {
+      //         (
+      //           this.gridsterPolicy[this.element._id as string]['childs'] as {
+      //             [key: string]: FieldInterface;
+      //           }
+      //         )[key][1240].layout.y = previousLayout.y + previousLayout.h;
+      //         (
+      //           this.gridsterPolicy[this.element._id as string]['childs'] as {
+      //             [key: string]: FieldInterface;
+      //           }
+      //         )[key][1240].layout.rows = currentElementHeight;
+      //       }
+      //       changedItem[objectKeys[ind]] = {
+      //         x: 0,
+      //         y: previousLayout.y + previousLayout.h,
+      //         w: 12,
+      //         h: currentElementHeight,
+      //       };
+      //       allGridItems[objectKeys[ind]].x = 0;
+      //       allGridItems[objectKeys[ind]].y =
+      //         previousLayout.y + previousLayout.h;
+      //       allGridItems[objectKeys[ind]].w = 12;
+      //       allGridItems[objectKeys[ind]].h = currentElementHeight;
+      //     }
+      //     console.log('ELSE CHILD LAYOUT ', allGridItems[key]);
+      //   }
+      // });
+      let currentH = 0;
       objectKeys.forEach((key: string, ind) => {
-        if (ind != 0) {
-          let currentLayout = allGridItems[key];
-          let previousLayout = allGridItems[objectKeys[ind - 1]];
-          let currentElementHeight = 1;
-
-          // if (
-          //   (this.gridsterPolicy[objectKeys[ind]] &&
-          //     !isNotPresent(
-          //       this.gridsterPolicy[objectKeys[ind]][1240].childs
-          //     )) ||
-          //   (this.gridsterPolicy[objectKeys[ind]] &&
-          //     this.gridsterPolicy[objectKeys[ind]][1240].valRepresentation ==
-          //       14)
-          // ) {
-          //   let currentElementChilds =
-          //     this.gridsterPolicy[objectKeys[ind]][1240].childs || {};
-          //   let currentElementNumberOfChilds =
-          //     Object.keys(currentElementChilds).length;
-          //   currentElementHeight = currentElementNumberOfChilds + 2;
-          // }
-
-          if (
-            currentLayout.y != previousLayout.y + previousLayout.h ||
-            currentLayout.h != currentElementHeight
-          ) {
-            isOverLap = true;
-            if (
-              (
-                this.gridsterPolicy[this.element._id as string]['childs'] as {
-                  [key: string]: FieldInterface;
-                }
-              )[key]
-            ) {
-              (
-                this.gridsterPolicy[this.element._id as string]['childs'] as {
-                  [key: string]: FieldInterface;
-                }
-              )[key][1240].layout.y = previousLayout.y + previousLayout.h;
-              (
-                this.gridsterPolicy[this.element._id as string]['childs'] as {
-                  [key: string]: FieldInterface;
-                }
-              )[key][1240].layout.rows = currentElementHeight;
-            }
-            changedItem[objectKeys[ind]] = {
-              x: 0,
-              y: previousLayout.y + previousLayout.h,
-              w: 12,
-              h: currentElementHeight,
-            };
-            allGridItems[objectKeys[ind]].x = 0;
-            allGridItems[objectKeys[ind]].y =
-              previousLayout.y + previousLayout.h;
-            allGridItems[objectKeys[ind]].w = 12;
-            allGridItems[objectKeys[ind]].h = currentElementHeight;
-          }
-          console.log('ELSE CHILD LAYOUT ', allGridItems[key]);
+        if (
+          this.droppedElement?.y <= currentH &&
+          this.droppedElement.id != key
+        ) {
+          allGridItems[objectKeys[ind]].y++;
         }
+        currentH += allGridItems[objectKeys[ind]].h;
       });
-
       console.log(
         'This is the changed item accordion',
         changedItem,

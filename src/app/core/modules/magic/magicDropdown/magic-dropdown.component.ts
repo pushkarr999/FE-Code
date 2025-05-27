@@ -220,6 +220,16 @@ export class MagicDropdownComponent implements OnChanges {
   ngOnChanges(changes: SimpleChanges) {
     if (changes['element']) {
       // this.updatedValueOption()
+      if (
+        this.element.valueOptions &&
+        (this.element.valueOptions.length == 0 ||
+          (this.element.valueOptions.length == 1 &&
+            Object.keys(this.element.valueOptions).length === 0))
+      ) {
+        this.isEmpty = true;
+      } else {
+        this.isEmpty = false;
+      }
       this.isDropdownMultiSelect();
       this.cdr.detectChanges(); // Ensure changes are reflected
     }
@@ -637,10 +647,6 @@ export class MagicDropdownComponent implements OnChanges {
   updatedValueOption() {
     // if(templateIP == null){
     if (this.element && this.element.valueOptions) {
-      console.log(
-        'Value options in dropdown magic updatedValueOptions ',
-        this.element.valueOptions,
-      );
       if (this.element.valueOptions.length > this.currentCount) {
         this.currentCount = this.element.valueOptions.length;
       }
