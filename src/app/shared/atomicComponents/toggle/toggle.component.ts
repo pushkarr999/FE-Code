@@ -206,13 +206,22 @@ export class ToggleComponent
       }
     }, 1000);
   }
-
+  runAffectedOnce = false;
   ngOnChanges(changes: SimpleChanges) {
     // console.log("CHANGE HAS TRIGGERED");
     if (changes['tableInput'] != undefined) {
       this.element.fValue = changes['tableInput'].currentValue;
     } else {
       this.element.fValue = this.element.fValue;
+      if (!this.runAffectedOnce) {
+        this.runAffectedOnce = true;
+        this.commonService.setHardCodeAffected({
+          changed: this.element.key,
+          type: this.element.type,
+          value: this.element.fValue,
+          action: 'load',
+        });
+      }
     }
   }
   stopPropogation(event: any) {
@@ -226,6 +235,12 @@ export class ToggleComponent
   valueChanged(value: boolean) {
     // console.log('$toggle change ');
     this.element.fValue = value;
+    this.commonService.setHardCodeAffected({
+      changed: this.element.key,
+      type: this.element.type,
+      value: this.element.fValue,
+      action: 'change',
+    });
     this.valueChange.emit({ value: value, key: this.element.key });
     //This is for caption label
     if (this.element['1240'] && !!this.element['1240'].visibility) {

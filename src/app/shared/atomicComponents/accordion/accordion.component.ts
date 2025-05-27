@@ -1412,7 +1412,6 @@ export class AccordionComponent implements AfterViewInit {
       });
       console.log(
         'This is the changed item accordion',
-        this.droppedElement,
         changedItem,
         changedKeys,
       );

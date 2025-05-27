@@ -594,11 +594,29 @@ export class DropdownComponent
             let uniqueCode =
               this.commonService.getGlobalFormValue()['oldValue']?.commonForm1
                 ?.uniquecode;
-
-            if (uniqueCode == 'UT_METE4043') {
-              this.element.type = 'meterlog';
-            } else if (uniqueCode == 'UT_MATR3483') {
-              this.element.type = 'matrix';
+            console.log('Unique code on dropdown init', uniqueCode);
+            switch (uniqueCode) {
+              case 'UT_METE4043':
+                this.element.type = 'meterlog';
+                break;
+              case 'UT_MATR3483':
+                this.element.type = 'matrix';
+                break;
+              case 'UT_GAUG3620':
+                this.element.type = 'gaugeWidget';
+                break;
+              case 'UT_LINE9007':
+                this.element.type = 'lineWidget';
+                break;
+              case 'UT_PIE 2861':
+                this.element.type = 'pieWidget';
+                break;
+              case 'UT_CARD2392':
+                this.element.type = 'cardWidget';
+                break;
+              default:
+                this.element.type = undefined;
+                break;
             }
             this.commonService.setHardCodeAffected({
               changed: this.element.key,
@@ -914,7 +932,26 @@ export class DropdownComponent
       else {
         this.apiInput.filter['limit'] = 10;
       }
+      function findKeyInObject(obj: any, key: any, maxDepth = 2): any {
+        // Check top-level keys first
+        if (obj.hasOwnProperty(key)) {
+          return obj[key];
+        }
 
+        // If maxDepth allows, search nested objects
+        if (maxDepth > 0) {
+          for (const prop in obj) {
+            if (typeof obj[prop] === 'object' && obj[prop] !== null) {
+              const found = findKeyInObject(obj[prop], key, maxDepth - 1);
+              if (found !== undefined) {
+                return found;
+              }
+            }
+          }
+        }
+
+        return undefined; // Key not found
+      }
       if (constObj['dbConfig.source'] == 'reports') {
         //get typeId
         let dtTypeValue = [];
@@ -1024,6 +1061,82 @@ export class DropdownComponent
           this.apiInput.filter['parameterId'] = parameterId;
         }
 
+        this.apiInput.filter['sourceFilter'] = sourceFilter;
+        this.apiInput.filter['source'] = source;
+        this.apiInput.filter['typeId'] = dtTypeValue;
+      } else if (constObj['dbConfig.source'] == 'widgets') {
+        const index = parseInt((constObj.key.match(/\d+$/) || [])[0], 10);
+        let dtTypeValue = [];
+        let source = '';
+        let sourceFilter = '';
+        let parameterId = [];
+
+        let formValue = this.commonService.getGlobalFormValue();
+        //get resid
+        let newFormValue = findKeyInObject(
+          formValue['newValue'],
+          `resId${index}`,
+        );
+        let oldFOrmValue = findKeyInObject(
+          formValue['oldValue'],
+          `resId${index}`,
+        );
+        if (newFormValue) {
+          parameterId.push(...newFormValue);
+        } else if (oldFOrmValue) {
+          parameterId.push(...oldFOrmValue);
+        }
+        newFormValue = undefined;
+        oldFOrmValue = undefined;
+        //for resExpr
+        newFormValue = findKeyInObject(
+          formValue['newValue'],
+          `resExpr${index}`,
+        );
+        oldFOrmValue = findKeyInObject(
+          formValue['oldValue'],
+          `resExpr${index}`,
+        );
+        if (newFormValue) {
+          sourceFilter = newFormValue;
+        } else if (oldFOrmValue) {
+          sourceFilter = oldFOrmValue;
+        }
+        newFormValue = undefined;
+        oldFOrmValue = undefined;
+        //for source
+        if (newFormValue) {
+          source = newFormValue;
+        } else if (oldFOrmValue) {
+          source = oldFOrmValue;
+        }
+
+        let matchingType12 = this.commonService
+          .getNavbarFieldsData()
+          .find((obj) => obj['_id'] == source);
+
+        if (matchingType12) {
+          source = matchingType12.key || 'devices';
+        } else {
+          source = 'devices';
+        }
+        newFormValue = undefined;
+        oldFOrmValue = undefined;
+        //for typeid
+        newFormValue = findKeyInObject(formValue['newValue'], `srcTyp${index}`);
+        oldFOrmValue = findKeyInObject(formValue['oldValue'], `srcTyp${index}`);
+        if (newFormValue) {
+          dtTypeValue = newFormValue;
+        } else if (oldFOrmValue) {
+          for (let val of oldFOrmValue) {
+            if (val['_id']) {
+              dtTypeValue.push(val['_id']);
+            } else if (typeof val != 'object') {
+              dtTypeValue.push(val);
+            }
+          }
+        }
+        this.apiInput.filter['resourceId'] = parameterId;
         this.apiInput.filter['sourceFilter'] = sourceFilter;
         this.apiInput.filter['source'] = source;
         this.apiInput.filter['typeId'] = dtTypeValue;
@@ -1241,6 +1354,32 @@ export class DropdownComponent
           this.element.type = 'meterlog';
         } else if (uniqueCode == 'UT_MATR3483') {
           this.element.type = 'matrix';
+        }
+        switch (uniqueCode) {
+          case 'UT_METE4043':
+            this.element.type = 'meterlog';
+            break;
+          case 'UT_MATR3483':
+            this.element.type = 'matrix';
+            break;
+          case 'UT_GAUG3620':
+            this.element.type = 'gaugeWidget';
+            break;
+          case 'UT_METE4043':
+            this.element.type = 'meterlog';
+            break;
+          case 'UT_LINE9007':
+            this.element.type = 'lineWidget';
+            break;
+          case 'UT_PIE 2861':
+            this.element.type = 'pieWidget';
+            break;
+          case 'UT_CARD2392':
+            this.element.type = 'cardWidget';
+            break;
+          default:
+            this.element.type = undefined;
+            break;
         }
         this.commonService.setHardCodeAffected({
           changed: this.element.key,
@@ -1556,6 +1695,32 @@ export class DropdownComponent
               } else if (uniqueCode == 'UT_MATR3483') {
                 this.element.type = 'matrix';
               }
+              switch (uniqueCode) {
+                case 'UT_METE4043':
+                  this.element.type = 'meterlog';
+                  break;
+                case 'UT_MATR3483':
+                  this.element.type = 'matrix';
+                  break;
+                case 'UT_GAUG3620':
+                  this.element.type = 'gaugeWidget';
+                  break;
+                case 'UT_METE4043':
+                  this.element.type = 'meterlog';
+                  break;
+                case 'UT_LINE9007':
+                  this.element.type = 'lineWidget';
+                  break;
+                case 'UT_PIE 2861':
+                  this.element.type = 'pieWidget';
+                  break;
+                case 'UT_CARD2392':
+                  this.element.type = 'cardWidget';
+                  break;
+                default:
+                  this.element.type = undefined;
+                  break;
+              }
               this.commonService.setHardCodeAffected({
                 changed: this.element.key,
                 type: this.element.type,
@@ -1816,6 +1981,32 @@ export class DropdownComponent
           this.element.type = 'meterlog';
         } else if (uniqueCode == 'UT_MATR3483') {
           this.element.type = 'matrix';
+        }
+        switch (uniqueCode) {
+          case 'UT_METE4043':
+            this.element.type = 'meterlog';
+            break;
+          case 'UT_MATR3483':
+            this.element.type = 'matrix';
+            break;
+          case 'UT_GAUG3620':
+            this.element.type = 'gaugeWidget';
+            break;
+          case 'UT_METE4043':
+            this.element.type = 'meterlog';
+            break;
+          case 'UT_LINE9007':
+            this.element.type = 'lineWidget';
+            break;
+          case 'UT_PIE 2861':
+            this.element.type = 'pieWidget';
+            break;
+          case 'UT_CARD2392':
+            this.element.type = 'cardWidget';
+            break;
+          default:
+            this.element.type = undefined;
+            break;
         }
         this.commonService.setHardCodeAffected({
           changed: this.element.key,
