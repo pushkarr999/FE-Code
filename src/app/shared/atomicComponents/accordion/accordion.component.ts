@@ -873,7 +873,7 @@ export class AccordionComponent implements AfterViewInit {
           previousWidget: GridStackNode,
           newWidget: GridStackNode,
         ) => {
-          this.modelWidgetDropped=true;
+          this.modelWidgetDropped = true;
           let elementN: any = document.getElementById(this.element._id || '');
           console.log('Cleared event handlers', this.eventHandlers, elementN);
           if (elementN) {
@@ -1252,13 +1252,13 @@ export class AccordionComponent implements AfterViewInit {
       const valueB = allGridItems[b].y;
       return valueA - valueB;
     });
-   
 
     console.log(
       'These are objects accordion ',
       structuredClone(allGridItems),
       ' sorted key ',
-      objectKeys,this.droppedElement
+      objectKeys,
+      this.droppedElement,
     );
 
     if (!!this.droppedElement) {
@@ -1411,7 +1411,8 @@ export class AccordionComponent implements AfterViewInit {
         currentH += allGridItems[objectKeys[ind]].h;
       });
       console.log(
-        'This is the changed item accordion',this.droppedElement,
+        'This is the changed item accordion',
+        this.droppedElement,
         changedItem,
         changedKeys,
       );

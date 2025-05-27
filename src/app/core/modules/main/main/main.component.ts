@@ -44,7 +44,7 @@ export class MainComponent {
   invalidSessionSubscription!: Subscription;
   isFullScreen: boolean = false;
   fullScreenSubscription!: Subscription;
-    navlistInit: number=0;
+  navlistInit: number = 0;
   constructor(
     private commonService: CommonService,
     private _overlay: Overlay,
@@ -78,7 +78,7 @@ export class MainComponent {
   existingFields!: Array<{ [key: string]: string }>;
   activatedRouteSubscription!: Subscription;
   magicModeLoaderSubscription!: Subscription;
-  navListCount:number=0
+  navListCount: number = 0;
   //has the first collection in the navbar
   firstElement: FieldInterface | null = null;
   firstAccordion: FieldInterface | null = null;
@@ -141,7 +141,7 @@ export class MainComponent {
   ngOnInit() {
     console.log('main component init', window.location.host);
     // this.gridInitSubscription =
-     this.commonService
+    this.commonService
       .getGridInitialized()
       .pipe(
         filter((element: string) => {
@@ -150,12 +150,12 @@ export class MainComponent {
         }),
       )
       .subscribe((element: string) => {
-        console.log('getGridInitialized ',element);
+        console.log('getGridInitialized ', element);
         this.navlistInit++;
-        if(this.navListCount==this.navlistInit){
-          this.isLoading=false
+        if (this.navListCount == this.navlistInit) {
+          this.isLoading = false;
         }
-      })
+      });
     this.commonService.setUserVerified(false);
     //! Navigation logic to disable forward and back button
     // this.checkForwardBackward()
@@ -1111,16 +1111,18 @@ export class MainComponent {
           null,
           'navbarFooter',
         );
-        const navbarKeys=Object.keys(this.navbarPolicy['body'])
-        navbarKeys.forEach((navFields)=>{
+        const navbarKeys = Object.keys(this.navbarPolicy['body']);
+        navbarKeys.forEach((navFields) => {
           // if(na)
-          if(this.navbarPolicy['body'][navFields]['1240'].valRepresentation==67){
-          console.log('navListCount ',this.navbarPolicy['body'][navFields]);
-            this.navListCount++
+          if (
+            this.navbarPolicy['body'][navFields]['1240'].valRepresentation == 67
+          ) {
+            console.log('navListCount ', this.navbarPolicy['body'][navFields]);
+            this.navListCount++;
           }
-        })
-        if(this.navListCount==0 || this.magicModeEnabled){
-          this.isLoading=false
+        });
+        if (this.navListCount == 0 || this.magicModeEnabled) {
+          this.isLoading = false;
         }
         this.commonService.setNavbarPolicy(this.navbarPolicy);
         let firstObj = Object.values(this.navbarPolicy.body)[0];

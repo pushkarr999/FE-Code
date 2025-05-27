@@ -395,44 +395,46 @@ export class DetailViewComponent implements OnInit, OnDestroy {
     this.hardcodeAffectedSubscription = this.commonService
       .getHardCodeAffected()
       .subscribe((element: any) => {
-
         const delay = element.action == 'load' ? 100 : 0;
 
-        (delay ? setTimeout : ((fn:any) => fn()))(() => {
+        (delay ? setTimeout : (fn: any) => fn())(() => {
           // your code here
           if (element.type != 'valuechange') {
             console.log('affected triggered hardcode', element);
-            if (element.changed == 'reprtResSrc' && element.type == 'meterlog') {
+            if (
+              element.changed == 'reprtResSrc' &&
+              element.type == 'meterlog'
+            ) {
               //THIS IS FOR FIELDDTYPE
               let fieldDType = findObjectByKey(
                 this.genericGridsterPolicy['body'],
                 'dtType',
               );
-  
+
               //THIS IS FOR FILTERS
               let fieldFilters = findObjectByKey(
                 this.gridsterPolicy['body'],
                 'filters',
               );
-  
+
               //THIS IS FOR PARAMS
               let fieldParams = findObjectByKey(
                 this.gridsterPolicy['body'],
                 'paramVal',
               );
-  
+
               //THIS IS FOR FIELDS
               let fieldFields = findObjectByKey(
                 this.gridsterPolicy['body'],
                 'fieldVal',
               );
-  
+
               //THIS IS FOR DATATYPE
               let fieldDataType = findObjectByKey(
                 this.gridsterPolicy['body'],
                 'datatype',
               );
-  
+
               //do this if it is onchange
               if (element.action == 'change') {
                 fieldDType['1240'].fValue = [];
@@ -443,7 +445,7 @@ export class DetailViewComponent implements OnInit, OnDestroy {
                   key: 'dtType',
                 });
                 this.data['dtType'] = [];
-  
+
                 fieldFilters['1240'].fValue = '';
                 fieldFilters.fValue = '';
                 this.commonService.setHardCodeAffected({
@@ -452,7 +454,7 @@ export class DetailViewComponent implements OnInit, OnDestroy {
                   key: 'filters',
                 });
                 this.data['filters'] = '';
-  
+
                 fieldParams['1240'].fValue = [];
                 fieldParams.fValue = [];
                 this.commonService.setHardCodeAffected({
@@ -461,7 +463,7 @@ export class DetailViewComponent implements OnInit, OnDestroy {
                   key: 'paramVal',
                 });
                 this.data['paramVal'] = [];
-  
+
                 fieldFields['1240'].fValue = [];
                 fieldFields.fValue = [];
                 this.commonService.setHardCodeAffected({
@@ -470,7 +472,7 @@ export class DetailViewComponent implements OnInit, OnDestroy {
                   key: 'fieldVal',
                 });
                 this.data['fieldVal'] = [];
-  
+
                 let getNewFormValue =
                   this.commonService.getGlobalFormValue().newValue[
                     'commonfilters'
@@ -480,7 +482,7 @@ export class DetailViewComponent implements OnInit, OnDestroy {
                   'commonfilters',
                   getNewFormValue,
                 );
-  
+
                 getNewFormValue =
                   this.commonService.getGlobalFormValue().newValue[
                     'reportfilters23'
@@ -490,7 +492,7 @@ export class DetailViewComponent implements OnInit, OnDestroy {
                   'reportfilters23',
                   getNewFormValue,
                 );
-  
+
                 getNewFormValue =
                   this.commonService.getGlobalFormValue().newValue['column'] ||
                   {};
@@ -501,31 +503,38 @@ export class DetailViewComponent implements OnInit, OnDestroy {
                   getNewFormValue,
                 );
               }
-  
-              console.log('THIS IS FIELD FILTERS', structuredClone(fieldFilters));
-  
+
+              console.log(
+                'THIS IS FIELD FILTERS',
+                structuredClone(fieldFilters),
+              );
+
               if (element.value) {
                 fieldDType.edit.isEditable = true;
                 fieldFilters.edit.isEditable = true;
                 fieldFields.edit.isEditable = true;
-  
+
                 let matchingType12 = this.commonService
                   .getNavbarFieldsData()
                   .find((obj) => obj['_id'] == element.value);
-  
+
                 if (matchingType12) {
                   console.log(
                     '$HARDCODE AFFECTED matching type12',
                     matchingType12,
                   );
-  
+
                   //---------------get dtType
                   let dtTypeValue = [];
                   let formValue = this.commonService.getGlobalFormValue();
                   let newFormValue = formValue['newValue'].commonfilters.dtType;
                   let oldFormValue = formValue['oldValue'].commonfilters.dtType;
-  
-                  if (formValue['newValue'].commonfilters?.hasOwnProperty('dtType')){
+
+                  if (
+                    formValue['newValue'].commonfilters?.hasOwnProperty(
+                      'dtType',
+                    )
+                  ) {
                     dtTypeValue = newFormValue;
                     if (dtTypeValue.length > 0) dtTypeValue.push('00000000');
                   } else if (oldFormValue) {
@@ -539,20 +548,20 @@ export class DetailViewComponent implements OnInit, OnDestroy {
                     }
                   }
                   //------------------------------------------------
-  
+
                   if (matchingType12.dbConfig?.collectionType) {
                     //for resource type
                     fieldDType.edit.isEditable = true;
                     fieldFilters.edit.isEditable = true;
                     fieldDType.relation.source =
                       matchingType12.key?.slice(0, -1) + 'types';
-  
+
                     //for filters
                     let dbConfigTypeArray = [matchingType12.key];
                     for (let dType of dtTypeValue) {
                       dbConfigTypeArray.push(dType + '_pd');
                     }
-  
+
                     if (dtTypeValue.length > 0) {
                       fieldFilters.relation.expr = `typeId in [${dtTypeValue.map(
                         (item: any) => {
@@ -563,7 +572,7 @@ export class DetailViewComponent implements OnInit, OnDestroy {
                         .map(
                           (item: any) => `'${item}'`,
                         )}] and key nin ['check','name','_id']`;
-  
+
                       //for fields
                       fieldFields.relation.expr = `typeId in [${dtTypeValue.map(
                         (item: any) => {
@@ -578,7 +587,7 @@ export class DetailViewComponent implements OnInit, OnDestroy {
                         .map(
                           (item: any) => `'${item}'`,
                         )}] and key nin ['check','name','_id']`;
-  
+
                       //for fields
                       fieldFields.relation.expr = `dbConfig.source eq '${matchingType12.key}' and key nin ['id','time'] and dbConfig.dbType eq 1`;
                     }
@@ -591,7 +600,8 @@ export class DetailViewComponent implements OnInit, OnDestroy {
                       let matchingRelationSource = this.commonService
                         .getNavbarFieldsData()
                         .find(
-                          (obj) => obj['key'] == matchingType12?.relation?.source,
+                          (obj) =>
+                            obj['key'] == matchingType12?.relation?.source,
                         );
                       console.log(
                         '$HARDCODE FIELDS FOUND MATCHING TYPE',
@@ -606,12 +616,12 @@ export class DetailViewComponent implements OnInit, OnDestroy {
                         fieldFilters.edit.isEditable = true;
                         fieldDType.relation.source =
                           matchingRelationSource.key?.slice(0, -1) + 'types';
-  
+
                         let dbConfigTypeArray = [matchingType12.key];
                         for (let dType of dtTypeValue) {
                           dbConfigTypeArray.push(dType + '_pd');
                         }
-  
+
                         if (dtTypeValue.length > 0) {
                           //for filters
                           fieldFilters.relation.expr = `typeId in [${dtTypeValue.map(
@@ -623,7 +633,7 @@ export class DetailViewComponent implements OnInit, OnDestroy {
                             .map(
                               (item: any) => `'${item}'`,
                             )}] and key nin ['check','name','_id']`;
-  
+
                           //for fields
                           fieldFields.relation.expr = `typeId in [${dtTypeValue.map(
                             (item: any) => {
@@ -639,29 +649,29 @@ export class DetailViewComponent implements OnInit, OnDestroy {
                             .map(
                               (item: any) => `'${item}'`,
                             )}] and key nin ['check','name','_id']`;
-  
+
                           //for fields
                           fieldFields.relation.expr = `dbConfig.source eq '${matchingType12.key}' and key nin ['id','time'] and dbConfig.dbType eq 1`;
                         }
                       } else {
                         fieldDType.edit.isEditable = false;
                         fieldDType.relation.source = 'fields';
-  
+
                         //for filters
                         fieldFilters.relation.expr = `dbConfig.source eq '${matchingType12.key}' and key nin ['check','name','_id']`;
-  
+
                         fieldFields.relation.expr = `dbConfig.source eq '${matchingType12.key}' and key nin ['id','time'] and dbConfig.dbType eq 1`;
                       }
                     } else {
                       fieldDType.edit.isEditable = false;
-  
+
                       fieldDType.relation.source = 'fields';
-  
+
                       //for filters
                       fieldFilters.relation.expr = `dbConfig.source eq '${matchingType12.key}' and key nin ['check','name','_id']`;
                     }
                   }
-  
+
                   //for paramVal
                   if (matchingType12 && matchingType12.key == 'devices') {
                     fieldParams.edit.isEditable = true;
@@ -680,20 +690,20 @@ export class DetailViewComponent implements OnInit, OnDestroy {
                 fieldDType.relation.source = 'fields';
               }
             }
-  
+
             if (element.changed == 'dtType' && element.type == 'meterlog') {
               //THIS IS FOR FILTERS
               let fieldFilters = findObjectByKey(
                 this.gridsterPolicy['body'],
                 'filters',
               );
-  
+
               //THIS IS FOR FIELDS
               let fieldFields = findObjectByKey(
                 this.gridsterPolicy['body'],
                 'fieldVal',
               );
-  
+
               //do this if it is onchange
               if (element.action == 'change') {
                 fieldFilters['1240'].fValue = '';
@@ -704,7 +714,7 @@ export class DetailViewComponent implements OnInit, OnDestroy {
                   key: 'filters',
                 });
                 this.data['filters'] = [];
-  
+
                 fieldFields['1240'].fValue = [];
                 fieldFields.fValue = [];
                 this.commonService.setHardCodeAffected({
@@ -713,7 +723,7 @@ export class DetailViewComponent implements OnInit, OnDestroy {
                   key: 'fieldVal',
                 });
                 this.data['fieldVal'] = [];
-  
+
                 let getNewFormValue =
                   this.commonService.getGlobalFormValue().newValue[
                     'reportfilters23'
@@ -736,29 +746,35 @@ export class DetailViewComponent implements OnInit, OnDestroy {
               let reprtResSrc: any = '';
               let matchingId = '';
               let formValue = this.commonService.getGlobalFormValue();
-              let newFormValue = formValue['newValue'].commonfilters.reprtResSrc;
-              let oldFormValue = formValue['oldValue'].commonfilters.reprtResSrc;
-              if (formValue['newValue'].commonfilters?.hasOwnProperty('reprtResSrc')) {
+              let newFormValue =
+                formValue['newValue'].commonfilters.reprtResSrc;
+              let oldFormValue =
+                formValue['oldValue'].commonfilters.reprtResSrc;
+              if (
+                formValue['newValue'].commonfilters?.hasOwnProperty(
+                  'reprtResSrc',
+                )
+              ) {
                 matchingId = newFormValue;
               } else {
                 matchingId = oldFormValue;
               }
-  
+
               let matchingType12 = this.commonService
                 .getNavbarFieldsData()
                 .find((obj) => obj['_id'] == matchingId);
-  
+
               if (matchingType12) {
                 reprtResSrc = matchingType12.key;
               }
               //------------------------------------------------
-  
+
               if (element.value && Array.isArray(element.value)) {
                 let typeId = structuredClone(element.value);
                 if (typeId.length > 0) typeId.push('00000000');
-  
+
                 let dbConfigTypeArray = [reprtResSrc];
-  
+
                 if (reprtResSrc == 'devices')
                   for (let dType of typeId) {
                     if (typeof dType == 'object') {
@@ -767,7 +783,7 @@ export class DetailViewComponent implements OnInit, OnDestroy {
                       dbConfigTypeArray.push(dType + '_pd');
                     }
                   }
-  
+
                 if (typeId.length > 0) {
                   fieldFilters.relation.expr = `typeId in [${typeId.map(
                     (item: any) => {
@@ -778,7 +794,7 @@ export class DetailViewComponent implements OnInit, OnDestroy {
                     .map(
                       (item: any) => `'${item}'`,
                     )}] and key nin ['check','name','_id']`;
-  
+
                   fieldFields.relation.expr = `typeId in [${typeId.map(
                     (item: any) => {
                       return `'${item?._id || item?.key || item}'`;
@@ -790,59 +806,59 @@ export class DetailViewComponent implements OnInit, OnDestroy {
                     .map(
                       (item: any) => `'${item}'`,
                     )}] and key nin ['check','name','_id']`;
-  
+
                   fieldFields.relation.expr = `dbConfig.source eq '${reprtResSrc}' and key nin ['time','id'] and dbConfig.dbType eq 1`;
                 }
               } else {
                 fieldFilters.relation.expr = `dbConfig.source eq '${reprtResSrc}' and key nin ['check','name','_id']`;
-  
+
                 fieldFields.relation.expr = `dbConfig.source eq '${reprtResSrc}' and key nin ['time','id'] and dbConfig.dbType eq 1`;
               }
             }
-  
+
             if (element.changed == 'reprtResSrc' && element.type == 'matrix') {
               //THIS IS FOR FIELDDTYPE
               let fieldDType = findObjectByKey(
                 this.genericGridsterPolicy['body'],
                 'dtType',
               );
-  
+
               //THIS IS FOR FILTERS
               let fieldFilters = findObjectByKey(
                 this.gridsterPolicy['body'],
                 'filters',
               );
-  
+
               //THIS IS FOR PARAMS
               let fieldParams = findObjectByKey(
                 this.gridsterPolicy['body'],
                 'paramVal',
               );
-  
+
               //THIS IS FOR FIELDS
               let fieldFields = findObjectByKey(
                 this.gridsterPolicy['body'],
                 'fieldVal',
               );
-  
+
               //THIS IS FOR ROWVALUES
               let fieldRowValues = findObjectByKey(
                 this.gridsterPolicy['body'],
                 'rowValues',
               );
-  
+
               //THIS IS FOR COLUMNVALUES
               let fieldColumnValues = findObjectByKey(
                 this.gridsterPolicy['body'],
                 'columnValues',
               );
-  
+
               //THIS IS FOR COLUMNVALUES
               let fieldOperation = findObjectByKey(
                 this.gridsterPolicy['body'],
                 'operation',
               );
-  
+
               //do this if it is onchange
               if (element.action == 'change') {
                 fieldDType['1240'].fValue = [];
@@ -853,7 +869,7 @@ export class DetailViewComponent implements OnInit, OnDestroy {
                   key: 'dtType',
                 });
                 this.data['dtType'] = [];
-  
+
                 fieldFilters['1240'].fValue = '';
                 fieldFilters.fValue = '';
                 this.commonService.setHardCodeAffected({
@@ -862,7 +878,7 @@ export class DetailViewComponent implements OnInit, OnDestroy {
                   key: 'filters',
                 });
                 this.data['filters'] = '';
-  
+
                 fieldOperation['1240'].fValue = '';
                 fieldOperation.fValue = '';
                 this.commonService.setHardCodeAffected({
@@ -871,7 +887,7 @@ export class DetailViewComponent implements OnInit, OnDestroy {
                   key: 'operation',
                 });
                 this.data['operation'] = '';
-  
+
                 fieldParams['1240'].fValue = [];
                 fieldParams.fValue = [];
                 this.commonService.setHardCodeAffected({
@@ -880,7 +896,7 @@ export class DetailViewComponent implements OnInit, OnDestroy {
                   key: 'paramVal',
                 });
                 this.data['paramVal'] = [];
-  
+
                 fieldFields['1240'].fValue = [];
                 fieldFields.fValue = [];
                 this.commonService.setHardCodeAffected({
@@ -889,7 +905,7 @@ export class DetailViewComponent implements OnInit, OnDestroy {
                   key: 'fieldVal',
                 });
                 this.data['fieldVal'] = [];
-  
+
                 fieldRowValues['1240'].fValue = [];
                 fieldRowValues.fValue = [];
                 this.commonService.setHardCodeAffected({
@@ -898,7 +914,7 @@ export class DetailViewComponent implements OnInit, OnDestroy {
                   key: 'rowValues',
                 });
                 this.data['rowValues'] = [];
-  
+
                 fieldColumnValues['1240'].fValue = [];
                 fieldColumnValues.fValue = [];
                 this.commonService.setHardCodeAffected({
@@ -907,7 +923,7 @@ export class DetailViewComponent implements OnInit, OnDestroy {
                   key: 'columnValues',
                 });
                 this.data['columnValues'] = [];
-  
+
                 //this is for resetting form values
                 let getNewFormValue =
                   this.commonService.getGlobalFormValue().newValue[
@@ -918,7 +934,7 @@ export class DetailViewComponent implements OnInit, OnDestroy {
                   'commonfilters',
                   getNewFormValue,
                 );
-  
+
                 getNewFormValue =
                   this.commonService.getGlobalFormValue().newValue[
                     'filtersform123'
@@ -947,8 +963,9 @@ export class DetailViewComponent implements OnInit, OnDestroy {
                   getNewFormValue,
                 );
                 getNewFormValue =
-                  this.commonService.getGlobalFormValue().newValue['values123'] ||
-                  {};
+                  this.commonService.getGlobalFormValue().newValue[
+                    'values123'
+                  ] || {};
                 getNewFormValue['paramVal'] = [];
                 getNewFormValue['fieldVal'] = [];
                 this.commonService.setGlobalFormNewValue(
@@ -956,29 +973,33 @@ export class DetailViewComponent implements OnInit, OnDestroy {
                   getNewFormValue,
                 );
               }
-  
+
               if (element.value) {
                 fieldDType.edit.isEditable = true;
                 // fieldFilters.edit.isEditable = true;
                 // fieldFields.edit.isEditable = true;
-  
+
                 let matchingType12 = this.commonService
                   .getNavbarFieldsData()
                   .find((obj) => obj['_id'] == element.value);
-  
+
                 if (matchingType12) {
                   console.log(
                     '$HARDCODE AFFECTED matching type12',
                     matchingType12,
                   );
-  
+
                   //---------------get dtType
                   let dtTypeValue = [];
                   let formValue = this.commonService.getGlobalFormValue();
                   let newFormValue = formValue['newValue'].commonfilters.dtType;
                   let oldFormValue = formValue['oldValue'].commonfilters.dtType;
-  
-                  if (formValue['newValue'].commonfilters?.hasOwnProperty('dtType')){
+
+                  if (
+                    formValue['newValue'].commonfilters?.hasOwnProperty(
+                      'dtType',
+                    )
+                  ) {
                     dtTypeValue = newFormValue;
                     if (dtTypeValue.length > 0) dtTypeValue.push('00000000');
                   } else if (oldFormValue) {
@@ -992,19 +1013,19 @@ export class DetailViewComponent implements OnInit, OnDestroy {
                     }
                   }
                   //------------------------------------------------
-  
+
                   if (matchingType12.dbConfig?.collectionType) {
                     //for resource type
                     fieldDType.edit.isEditable = true;
                     // fieldFilters.edit.isEditable = true;
                     fieldDType.relation.source =
                       matchingType12.key?.slice(0, -1) + 'types';
-  
+
                     let dbConfigSourceArray = [matchingType12.key];
                     for (let dType of dtTypeValue) {
                       dbConfigSourceArray.push(dType + '_pd');
                     }
-  
+
                     if (dtTypeValue.length > 0) {
                       //for filters
                       fieldFilters.relation.expr = `typeId in [${dtTypeValue.map(
@@ -1016,7 +1037,7 @@ export class DetailViewComponent implements OnInit, OnDestroy {
                         .map(
                           (item: any) => `'${item}'`,
                         )}] and key nin ['check','name','_id']`;
-  
+
                       //for fields
                       fieldFields.relation.expr = `typeId in [${dtTypeValue.map(
                         (item: any) => {
@@ -1032,7 +1053,7 @@ export class DetailViewComponent implements OnInit, OnDestroy {
                         .map(
                           (item: any) => `'${item}'`,
                         )}] and key nin ['check','name','_id']`;
-  
+
                       //for fields
                       fieldFields.relation.expr = `dbConfig.source eq '${matchingType12.key}' and key nin ['id','time'] and dbConfig.dbType eq 1`;
                     }
@@ -1045,7 +1066,8 @@ export class DetailViewComponent implements OnInit, OnDestroy {
                       let matchingRelationSource = this.commonService
                         .getNavbarFieldsData()
                         .find(
-                          (obj) => obj['key'] == matchingType12?.relation?.source,
+                          (obj) =>
+                            obj['key'] == matchingType12?.relation?.source,
                         );
                       console.log(
                         '$HARDCODE FIELDS FOUND MATCHING TYPE',
@@ -1060,12 +1082,12 @@ export class DetailViewComponent implements OnInit, OnDestroy {
                         // fieldFilters.edit.isEditable = true;
                         fieldDType.relation.source =
                           matchingRelationSource.key?.slice(0, -1) + 'types';
-  
+
                         let dbConfigSourceArray = [matchingType12.key];
                         for (let dType of dtTypeValue) {
                           dbConfigSourceArray.push(dType + '_pd');
                         }
-  
+
                         if (dtTypeValue.length > 0) {
                           //for filters
                           fieldFilters.relation.expr = `typeId in [${dtTypeValue.map(
@@ -1077,7 +1099,7 @@ export class DetailViewComponent implements OnInit, OnDestroy {
                             .map(
                               (item: any) => `'${item}'`,
                             )}] and key nin ['check','name','_id']`;
-  
+
                           //for fields
                           fieldFields.relation.expr = `typeId in [${dtTypeValue.map(
                             (item: any) => {
@@ -1093,29 +1115,29 @@ export class DetailViewComponent implements OnInit, OnDestroy {
                             .map(
                               (item: any) => `'${item}'`,
                             )}] and key nin ['check','name','_id']`;
-  
+
                           //for fields
                           fieldFields.relation.expr = `dbConfig.source eq '${matchingType12.key}' and key nin ['id','time'] and dbConfig.dbType eq 1`;
                         }
                       } else {
                         fieldDType.edit.isEditable = false;
                         fieldDType.relation.source = 'fields';
-  
+
                         //for filters
                         fieldFilters.relation.expr = `dbConfig.source eq '${matchingType12.key}' and key nin ['check','name','_id']`;
-  
+
                         fieldFields.relation.expr = `dbConfig.source eq '${matchingType12.key}' and key nin ['id','time'] and dbConfig.dbType eq 1`;
                       }
                     } else {
                       fieldDType.edit.isEditable = false;
-  
+
                       fieldDType.relation.source = 'fields';
-  
+
                       //for filters
                       fieldFilters.relation.expr = `dbConfig.source eq '${matchingType12.key}' and key nin ['check','name','_id']`;
                     }
                   }
-  
+
                   //for paramVal
                   if (
                     matchingType12 &&
@@ -1126,7 +1148,7 @@ export class DetailViewComponent implements OnInit, OnDestroy {
                   } else {
                     fieldParams.edit.isEditable = false;
                   }
-  
+
                   if (matchingType12 && matchingType12.key == 'devices') {
                     fieldOperation.edit.isEditable = true;
                   } else {
@@ -1140,7 +1162,7 @@ export class DetailViewComponent implements OnInit, OnDestroy {
                           return `'${item?._id || item?.key || item}'`;
                         },
                       )}] and key nin ['name','time','id'] and dbConfig.dbType eq 1`;
-  
+
                       fieldColumnValues.relation.expr = `typeId in [${dtTypeValue.map(
                         (item: any) => {
                           return `'${item?._id || item?.key || item}'`;
@@ -1148,7 +1170,7 @@ export class DetailViewComponent implements OnInit, OnDestroy {
                       )}] and key nin ['name','time','id'] and dbConfig.dbType eq 1`;
                     } else {
                       fieldRowValues.relation.expr = `key nin ['name','time','id'] and dbConfig.dbType eq 1`;
-  
+
                       fieldColumnValues.relation.expr = `key nin ['name','time','id'] and dbConfig.dbType eq 1`;
                     }
                   } else {
@@ -1164,34 +1186,34 @@ export class DetailViewComponent implements OnInit, OnDestroy {
                 fieldDType.relation.source = 'fields';
               }
             }
-  
+
             if (element.changed == 'dtType' && element.type == 'matrix') {
               //THIS IS FOR FILTERS
               let fieldFilters = findObjectByKey(
                 this.gridsterPolicy['body'],
                 'filters',
               );
-              
-              console.log("this is fields",fieldFilters);
-              
+
+              console.log('this is fields', fieldFilters);
+
               //THIS IS FOR FIELDS
               let fieldFields = findObjectByKey(
                 this.gridsterPolicy['body'],
                 'fieldVal',
               );
-  
+
               //THIS IS FOR ROWVALUES
               let fieldRowValues = findObjectByKey(
                 this.gridsterPolicy['body'],
                 'rowValues',
               );
-  
+
               //THIS IS FOR COLUMNVALUES
               let fieldColumnValues = findObjectByKey(
                 this.gridsterPolicy['body'],
                 'columnValues',
               );
-  
+
               //do this if it is onchange
               if (element.action == 'change') {
                 fieldFilters['1240'].fValue = '';
@@ -1202,7 +1224,7 @@ export class DetailViewComponent implements OnInit, OnDestroy {
                   key: 'filters',
                 });
                 this.data['filters'] = '';
-  
+
                 fieldFields['1240'].fValue = [];
                 fieldFields.fValue = [];
                 this.commonService.setHardCodeAffected({
@@ -1211,7 +1233,7 @@ export class DetailViewComponent implements OnInit, OnDestroy {
                   key: 'fieldVal',
                 });
                 this.data['fieldVal'] = [];
-  
+
                 fieldRowValues['1240'].fValue = [];
                 fieldRowValues.fValue = [];
                 this.commonService.setHardCodeAffected({
@@ -1220,7 +1242,7 @@ export class DetailViewComponent implements OnInit, OnDestroy {
                   key: 'rowValues',
                 });
                 this.data['rowValues'] = [];
-  
+
                 fieldColumnValues['1240'].fValue = [];
                 fieldColumnValues.fValue = [];
                 this.commonService.setHardCodeAffected({
@@ -1229,7 +1251,7 @@ export class DetailViewComponent implements OnInit, OnDestroy {
                   key: 'columnValues',
                 });
                 this.data['columnValues'] = [];
-  
+
                 let getNewFormValue =
                   this.commonService.getGlobalFormValue().newValue[
                     'filtersform123'
@@ -1239,7 +1261,7 @@ export class DetailViewComponent implements OnInit, OnDestroy {
                   'filtersform123',
                   getNewFormValue,
                 );
-  
+
                 getNewFormValue =
                   this.commonService.getGlobalFormValue().newValue[
                     'columns123'
@@ -1258,8 +1280,9 @@ export class DetailViewComponent implements OnInit, OnDestroy {
                   getNewFormValue,
                 );
                 getNewFormValue =
-                  this.commonService.getGlobalFormValue().newValue['values123'] ||
-                  {};
+                  this.commonService.getGlobalFormValue().newValue[
+                    'values123'
+                  ] || {};
                 getNewFormValue['fieldVal'] = [];
                 this.commonService.setGlobalFormNewValue(
                   'values123',
@@ -1270,29 +1293,35 @@ export class DetailViewComponent implements OnInit, OnDestroy {
               let reprtResSrc: any = '';
               let matchingId = '';
               let formValue = this.commonService.getGlobalFormValue();
-              let newFormValue = formValue['newValue'].commonfilters.reprtResSrc;
-              let oldFormValue = formValue['oldValue'].commonfilters.reprtResSrc;
-              if (formValue['newValue'].commonfilters.hasOwnProperty('reprtResSrc')) {
+              let newFormValue =
+                formValue['newValue'].commonfilters.reprtResSrc;
+              let oldFormValue =
+                formValue['oldValue'].commonfilters.reprtResSrc;
+              if (
+                formValue['newValue'].commonfilters.hasOwnProperty(
+                  'reprtResSrc',
+                )
+              ) {
                 matchingId = newFormValue;
               } else {
                 matchingId = oldFormValue;
               }
-  
+
               let matchingType12 = this.commonService
                 .getNavbarFieldsData()
                 .find((obj) => obj['_id'] == matchingId);
-  
+
               if (matchingType12) {
                 reprtResSrc = matchingType12.key;
               }
               //------------------------------------------------
-  
+
               if (element.value && Array.isArray(element.value)) {
                 let typeId = structuredClone(element.value);
                 if (typeId.length > 0) typeId.push('00000000');
-  
+
                 let dbConfigSourceArray = [reprtResSrc];
-  
+
                 if (reprtResSrc == 'devices')
                   for (let dType of typeId) {
                     if (typeof dType == 'object') {
@@ -1301,7 +1330,7 @@ export class DetailViewComponent implements OnInit, OnDestroy {
                       dbConfigSourceArray.push(dType + '_pd');
                     }
                   }
-  
+
                 if (typeId.length > 0) {
                   fieldFilters.relation.expr = `typeId in [${typeId.map(
                     (item: any) => {
@@ -1312,7 +1341,7 @@ export class DetailViewComponent implements OnInit, OnDestroy {
                     .map(
                       (item: any) => `'${item}'`,
                     )}] and key nin ['check','name','_id']`;
-  
+
                   fieldFields.relation.expr = `typeId in [${typeId.map(
                     (item: any) => {
                       return `'${item?._id || item?.key || item}'`;
@@ -1324,7 +1353,7 @@ export class DetailViewComponent implements OnInit, OnDestroy {
                     .map(
                       (item: any) => `'${item}'`,
                     )}] and key nin ['check','name','_id']`;
-  
+
                   fieldFields.relation.expr = `dbConfig.source eq '${reprtResSrc}' and key nin ['time','id'] and dbConfig.dbType eq 1`;
                 }
                 if (reprtResSrc && reprtResSrc == 'devices') {
@@ -1334,7 +1363,7 @@ export class DetailViewComponent implements OnInit, OnDestroy {
                         return `'${item?._id || item?.key || item}'`;
                       },
                     )}] and key nin ['name'] and dbConfig.dbType eq 1 and fType nin [12]`;
-  
+
                     fieldRowValues.relation.expr = `typeId in [${typeId.map(
                       (item: any) => {
                         return `'${item?._id || item?.key || item}'`;
@@ -1342,7 +1371,7 @@ export class DetailViewComponent implements OnInit, OnDestroy {
                     )}] and key nin ['name'] and dbConfig.dbType eq 1 and fType nin [12]`;
                   } else {
                     fieldColumnValues.relation.expr = `key nin ['name'] and dbConfig.dbType eq 1 and fType nin [12]`;
-  
+
                     fieldRowValues.relation.expr = `key nin ['name'] and dbConfig.dbType eq 1 and fType nin [12]`;
                   }
                 } else {
@@ -1351,9 +1380,9 @@ export class DetailViewComponent implements OnInit, OnDestroy {
                 }
               } else {
                 fieldFilters.relation.expr = `dbConfig.source eq '${reprtResSrc}' and key nin ['check','name','_id']`;
-  
+
                 fieldFields.relation.expr = `dbConfig.source eq '${reprtResSrc}' and key nin ['time','id'] and dbConfig.dbType eq 1`;
-  
+
                 if (reprtResSrc && reprtResSrc == 'devices') {
                   fieldRowValues.relation.expr = `key nin ['name'] and dbConfig.dbType eq 1 and fType nin [12]`;
                   fieldColumnValues.relation.expr = `key nin ['time','id','name'] and dbConfig.dbType eq 1 and fType nin [12]`;
@@ -1399,7 +1428,7 @@ export class DetailViewComponent implements OnInit, OnDestroy {
                     key: key,
                   });
                 });
-  
+
                 // THIS CODE IS FOR CHANGING RELATION SOURCE OF RESOURCES
                 let key = 'resId1';
                 let value = '';
@@ -1410,10 +1439,10 @@ export class DetailViewComponent implements OnInit, OnDestroy {
                 let matchingType12 = this.commonService
                   .getNavbarFieldsData()
                   .find((obj) => obj['_id'] == element.value);
-  
+
                 resId1Fields.relation.source = matchingType12?.key;
                 console.log('$resId1 ', resId1Fields, matchingType12);
-  
+
                 //THIS CODE IS FOR CHANGING THE EDITABILITY OF SOURCE TYPE BASED ON COLLECTIONTYPE OF THE SELECTED SOURCE
                 key = 'srcTyp1';
                 let srcTypeField = findObjectByKey(
@@ -1499,7 +1528,7 @@ export class DetailViewComponent implements OnInit, OnDestroy {
               );
               resId1Fields['1240'].fValue = value;
               resId1Fields.fValue = value;
-  
+
               this.data[key] = value;
               let getNewFormValue =
                 this.commonService.getGlobalFormValue().newValue[
@@ -1542,7 +1571,7 @@ export class DetailViewComponent implements OnInit, OnDestroy {
                 resId1Fields,
                 // this.gridsterPolicy['body']
               );
-  
+
               this.commonService.setHardCodeAffected({
                 type: 'valuechange',
                 value: value,
@@ -1550,18 +1579,17 @@ export class DetailViewComponent implements OnInit, OnDestroy {
                 key: key,
               });
             }
-  
+
             // console.log('BEFORE', structuredClone(this.gridsterPolicy['body']));
-  
+
             // setTimeout(() => {
             //   this.restoreLayoutOfTypePolicy();
-  
+
             //   console.log('BEFORE', structuredClone(this.gridsterPolicy['body']));
             // }, 1000);
           }
         });
-          
-       
+
         // field['1240'].isVisible = false;
       });
 

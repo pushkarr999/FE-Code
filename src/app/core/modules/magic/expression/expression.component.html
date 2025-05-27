@@ -33,7 +33,16 @@
         (selectEmitter)="changeValue($event, item, 'operator')"
         *ngIf="item.expression == undefined"
         [element]="
-          returnField(operatorElement, item.operator, [], item.fType, item)
+          returnField(
+            operatorElement,
+            item.operator,
+            [],
+            item.fType,
+            item,
+            undefined,
+            '',
+            item.valueType
+          )
         "
       ></app-magic-dropdown>
 
@@ -164,7 +173,7 @@
           [svgIcon]="'ucExprAdd'"
           (click)="addExpression(index, item)"
         ></mat-icon>
-        <!-- isMagicMode ? 'childExpressionAdd' : 
+        <!-- isMagicMode ? 'childExpressionAdd' :
 isMagicMode ? 'childExpressionAdd' :  -->
         <mat-icon
           *ngIf="item.expression == undefined"
@@ -212,7 +221,10 @@ isMagicMode ? 'childExpressionAdd' :  -->
             expression.operator,
             [],
             expression.fType,
-            expression
+            expression,
+            undefined,
+            '',
+            expression.valueType
           )
         "
       ></app-magic-dropdown>
@@ -340,7 +352,7 @@ isMagicMode ? 'childExpressionAdd' :  -->
           [svgIcon]="'ucExprAdd'"
           (click)="addExpression(-1, expression)"
         ></mat-icon>
-        <!-- isMagicMode ? 'childExpressionAdd' : 
+        <!-- isMagicMode ? 'childExpressionAdd' :
 isMagicMode ? 'childExpressionAdd' :  -->
         <mat-icon
           class="matIcon"

@@ -109,7 +109,6 @@ export class LabelTextComponent implements OnInit, OnDestroy {
 
   ngOnChanges(changes: SimpleChanges) {
     //this is for related
-    console.log('CHANGES ', changes, this.element, this.tableInput);
     //this is a failsafe condition for visibility
 
     if (isPresent(this.tableInput)) {

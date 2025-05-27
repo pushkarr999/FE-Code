@@ -539,7 +539,6 @@ export class CommonService {
   }
 
   setGlobalFormNewValue(formKey: string, value: any) {
-    console.log('Setting new value for form', formKey, value);
     this.globalFormValue.newValue[formKey] = structuredClone(value);
   }
 
