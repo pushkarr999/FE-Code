@@ -674,6 +674,8 @@ export class DropdownComponent
           GETPARAMS_API[this.element.key]['dbConfig.source'] ==
             this.element.dbConfig?.source;
 
+        console.log("THIS IS GET PARAMS",isGetParam);
+        
         if (!isGetParam) {
           const userCredentials = this.commonService.getUserCredentials();
           this.apiInput = {
@@ -932,26 +934,27 @@ export class DropdownComponent
       else {
         this.apiInput.filter['limit'] = 10;
       }
-      function findKeyInObject(obj: any, key: any, maxDepth = 2): any {
+      function findKeyInObject(obj: any, key: string, maxDepth = 2): [any, boolean] {
         // Check top-level keys first
         if (obj.hasOwnProperty(key)) {
-          return obj[key];
+          return [obj[key], true];
         }
-
-        // If maxDepth allows, search nested objects
+      
+        // Recursively search nested objects if depth allows
         if (maxDepth > 0) {
           for (const prop in obj) {
             if (typeof obj[prop] === 'object' && obj[prop] !== null) {
-              const found = findKeyInObject(obj[prop], key, maxDepth - 1);
-              if (found !== undefined) {
-                return found;
+              const [foundValue, found] = findKeyInObject(obj[prop], key, maxDepth - 1);
+              if (found) {
+                return [foundValue, true];
               }
             }
           }
         }
-
-        return undefined; // Key not found
+      
+        return [undefined, false]; // Key not found
       }
+      
       if (constObj['dbConfig.source'] == 'reports') {
         //get typeId
         let dtTypeValue = [];
@@ -1070,42 +1073,74 @@ export class DropdownComponent
         let source = '';
         let sourceFilter = '';
         let parameterId = [];
+        let resourceId = [];
 
         let formValue = this.commonService.getGlobalFormValue();
         //get resid
-        let newFormValue = findKeyInObject(
+        let [newFormValue,foundNew] = findKeyInObject(
           formValue['newValue'],
           `resId${index}`,
         );
-        let oldFOrmValue = findKeyInObject(
+        let [oldFOrmValue,foundOld] = findKeyInObject(
           formValue['oldValue'],
           `resId${index}`,
         );
-        if (newFormValue) {
-          parameterId.push(...newFormValue);
+        // console.log("Logging the newformvalue states", newFormValue,foundNew,oldFOrmValue,foundOld)
+        if (foundNew) {
+          resourceId = newFormValue;
         } else if (oldFOrmValue) {
-          parameterId.push(...oldFOrmValue);
+          for (let val of oldFOrmValue) {
+            if (val['_id']) {
+              resourceId.push(val['_id']);
+            } else if (typeof val != 'object') {
+              resourceId.push(val);
+            }
+          }
         }
-        newFormValue = undefined;
-        oldFOrmValue = undefined;
+        [newFormValue,foundNew] = [undefined,false];
+        [oldFOrmValue,foundOld] = [undefined,false];
+
+        //for param
+        [newFormValue,foundNew] = findKeyInObject(
+          formValue['newValue'],
+          `params${index}`,
+        );
+        [oldFOrmValue,foundOld] = findKeyInObject(
+          formValue['oldValue'],
+          `params${index}`,
+        );
+        if (foundNew) {
+          parameterId = [newFormValue];
+        } else if (oldFOrmValue) {
+          for (let val of oldFOrmValue) {
+            if (val['_id']) {
+              parameterId.push(val['_id']);
+            } else if (typeof val != 'object') {
+              parameterId.push(val);
+            }
+          }
+        }
+        [newFormValue,foundNew] = [undefined,false];
+        [oldFOrmValue,foundOld] = [undefined,false];
+
         //for resExpr
-        newFormValue = findKeyInObject(
+        [newFormValue,foundNew] = findKeyInObject(
           formValue['newValue'],
           `resExpr${index}`,
         );
-        oldFOrmValue = findKeyInObject(
+        [oldFOrmValue,foundOld] = findKeyInObject(
           formValue['oldValue'],
           `resExpr${index}`,
         );
-        if (newFormValue) {
+        if (foundNew) {
           sourceFilter = newFormValue;
         } else if (oldFOrmValue) {
           sourceFilter = oldFOrmValue;
         }
-        newFormValue = undefined;
-        oldFOrmValue = undefined;
+        [newFormValue,foundNew] = [undefined,false];
+        [oldFOrmValue,foundOld] = [undefined,false];
         //for source
-        if (newFormValue) {
+        if (foundNew) {
           source = newFormValue;
         } else if (oldFOrmValue) {
           source = oldFOrmValue;
@@ -1120,12 +1155,12 @@ export class DropdownComponent
         } else {
           source = 'devices';
         }
-        newFormValue = undefined;
-        oldFOrmValue = undefined;
+        [newFormValue,foundNew] = [undefined,false];
+        [oldFOrmValue,foundOld] = [undefined,false];
         //for typeid
-        newFormValue = findKeyInObject(formValue['newValue'], `srcTyp${index}`);
-        oldFOrmValue = findKeyInObject(formValue['oldValue'], `srcTyp${index}`);
-        if (newFormValue) {
+        [newFormValue,foundNew] = findKeyInObject(formValue['newValue'], `srcTyp${index}`);
+        [oldFOrmValue,foundOld] = findKeyInObject(formValue['oldValue'], `srcTyp${index}`);
+        if (foundNew) {
           dtTypeValue = newFormValue;
         } else if (oldFOrmValue) {
           for (let val of oldFOrmValue) {
@@ -1136,10 +1171,11 @@ export class DropdownComponent
             }
           }
         }
-        this.apiInput.filter['resourceId'] = parameterId;
+        this.apiInput.filter['resourceId'] = resourceId;
         this.apiInput.filter['sourceFilter'] = sourceFilter;
         this.apiInput.filter['source'] = source;
         this.apiInput.filter['typeId'] = dtTypeValue;
+        this.apiInput.filter['parameterId'] = parameterId;
       }
       this.apiInput['fDbType'] = constObj['fDbType'];
       this.apiInput['projection'] = constObj['projection'];

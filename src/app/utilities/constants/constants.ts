@@ -2833,4 +2833,40 @@ export const GETPARAMS_API: any = {
     projection: 0,
     fDbType: 0,
   },
+  flds1: {
+    key: 'flds1',
+    'dbConfig.source': 'widgets',
+    projection: 1,
+    fDbType: 1,
+  },
+  flds2: {
+    key: 'flds2',
+    'dbConfig.source': 'widgets',
+    projection: 1,
+    fDbType: 1,
+  },
+  flds3: {
+    key: 'flds3',
+    'dbConfig.source': 'widgets',
+    projection: 1,
+    fDbType: 1,
+  },
+  flds4: {
+    key: 'flds4',
+    'dbConfig.source': 'widgets',
+    projection: 1,
+    fDbType: 1,
+  },
+  flds5: {
+    key: 'flds5',
+    'dbConfig.source': 'widgets',
+    projection: 1,
+    fDbType: 1,
+  },
+  flds6: {
+    key: 'flds6',
+    'dbConfig.source': 'widgets',
+    projection: 1,
+    fDbType: 1,
+  },
 };

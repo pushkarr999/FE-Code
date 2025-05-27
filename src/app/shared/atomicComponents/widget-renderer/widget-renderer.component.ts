@@ -1926,6 +1926,8 @@ export class WidgetRendererComponent implements AfterViewInit, OnDestroy {
             // Checking if the key is in the BE (Back-End) fields
             else if (PREVIEW_FIELDS.BE.includes(key)) {
               // Updating the widget information for the BE field
+              console.log("Widget information and key before adding preview logic for be", key, this.widgetInformation, value)
+              if(this.widgetInformation&&this.widgetInformation.hasOwnProperty(key))
               this.widgetInformation[key] = value[key];
 
               // Getting the global form value from the common service
@@ -1949,36 +1951,39 @@ export class WidgetRendererComponent implements AfterViewInit, OnDestroy {
                   }
                 }
               }
-              const safeCopy = JSON.parse(JSON.stringify(this.widgetData));
-              // const widgetDataWithoutFormatter = removeFormatters(
-              //   this.widgetData
-              // );
-              removeFormatters(safeCopy);
-              let latestValue = structuredClone(safeCopy);
-              latestValue = {
-                ...latestValue,
-                ...mergeOldandNewValue(
-                  globalValue.oldValue,
-                  globalValue.newValue,
-                ),
-              };
+              if(this.widgetData){
 
-              // Checking if the BE field's value matches any dependent key group
-              if (
-                hasMatchingKeyGroup(
-                  latestValue,
-                  PREVIEW_FIELDS.BE_DEPENDENT[key] as string[][],
-                )
-              ) {
-                console.log('$valuekeys renderer', key);
-                // Marking the widget as in preview mode and setting loading state
-                this.widgetInformation.preview = true;
-                this.isLoading = true;
-
-                // Calling the method to read the widget data
-                this.callReadWidget(this.widgetInformation);
-                return true;
+                const safeCopy = JSON.parse(JSON.stringify(this.widgetData));
+                // const widgetDataWithoutFormatter = removeFormatters(
+                //   this.widgetData
+                // );
+                removeFormatters(safeCopy);
+                let latestValue = structuredClone(safeCopy);
+                latestValue = {
+                  ...latestValue,
+                  ...mergeOldandNewValue(
+                    globalValue.oldValue,
+                    globalValue.newValue,
+                  ),
+                };
+                // Checking if the BE field's value matches any dependent key group
+                if (
+                  hasMatchingKeyGroup(
+                    latestValue,
+                    PREVIEW_FIELDS.BE_DEPENDENT[key] as string[][],
+                  )
+                ) {
+                  console.log('$valuekeys renderer', key);
+                  // Marking the widget as in preview mode and setting loading state
+                  this.widgetInformation.preview = true;
+                  this.isLoading = true;
+  
+                  // Calling the method to read the widget data
+                  this.callReadWidget(this.widgetInformation);
+                  return true;
+                }
               }
+              
             }
             return true;
           });
@@ -2304,7 +2309,7 @@ export class WidgetRendererComponent implements AfterViewInit, OnDestroy {
 
       return `rgba(${r}, ${g}, ${b}, ${a})`;
     }
-    if (value) {
+    if (value && this.widgetData && this.widgetData.series) {
       this.widgetData.series.data[0].color = getThresholdColor(
         parseFloat(this.widgetData.series.data[0].value),
       );

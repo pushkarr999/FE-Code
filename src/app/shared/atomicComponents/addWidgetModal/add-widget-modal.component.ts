@@ -359,6 +359,7 @@ export class AddWidgetModalComponent {
   addResourceModal(element: any) {
     element['collection'] = 'widgets';
     element['openInModal'] = true;
+    element['useImport'] = true;
     element['addWidgetData'] = this.data;
     const openDialog = this.dialog.open(AddRecourceModalComponent, {
       height: '75vh',

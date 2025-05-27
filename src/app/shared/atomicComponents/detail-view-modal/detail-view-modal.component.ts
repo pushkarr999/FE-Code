@@ -170,6 +170,7 @@ export class DetailViewModalComponent implements OnInit, OnDestroy {
       fIcon: 'modalcross',
       name: '',
       visibility: 1,
+      isVisible:true,
       edit: { isEditable: true },
       stroke: false,
       white: true,
@@ -240,7 +241,15 @@ export class DetailViewModalComponent implements OnInit, OnDestroy {
     this.gridInitSubscription?.unsubscribe();
   }
   ngOnInit(): void {
-    console.log(' dialogData', this.dialogData);
+    
+    let modelFields = this.commonService.getNavbarFieldsData();
+    
+    let matchingType:any = modelFields.find((obj) => obj.key == 'widgets');
+    console.log(' dialogData', this.dialogData,matchingType);
+
+    if(matchingType){
+      this.collectionId = matchingType['_id'];
+    }
     this.commonService.setDetailViewModal(true);
     this.collection = this.dialogData.collection;
     this.typeId = this.dialogData.element._id;
