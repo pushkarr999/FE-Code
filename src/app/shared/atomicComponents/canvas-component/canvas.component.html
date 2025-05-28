@@ -48,6 +48,7 @@
   <div
     [id]="element.key"
     class="grid-stack canvasBody"
+    [style.backgroundImage]="editMode ? svgUrl : ''"
     *ngIf="
       element !== undefined &&
       element.childs &&
@@ -86,16 +87,20 @@
         [attr.gs-h]="item['1240'].layout.rows"
         [attr.gs-id]="item.fieldviews_id"
         [attr.gs-min-w]="
-          calculateHeight(item._id, 'minCols') || item['1240'].layout.minCols
+          item['1240'].layout.minCols ||
+          DEFAULT_WIDGET_DIMENSIONS_RESTRICTIONS.minCols
         "
         [attr.gs-min-h]="
-          calculateHeight(item._id, 'minRows') || item['1240'].layout.minRows
+          item['1240'].layout.minRows ||
+          DEFAULT_WIDGET_DIMENSIONS_RESTRICTIONS.minRows
         "
         [attr.gs-max-w]="
-          calculateHeight(item._id, 'maxCols') || item['1240'].layout.maxCols
+          item['1240'].layout.maxCols ||
+          DEFAULT_WIDGET_DIMENSIONS_RESTRICTIONS.maxCols
         "
         [attr.gs-max-h]="
-          calculateHeight(item._id, 'maxRows') || item['1240'].layout.maxRows
+          item['1240'].layout.maxRows ||
+          DEFAULT_WIDGET_DIMENSIONS_RESTRICTIONS.maxRows
         "
         [id]="item._id"
         *ngIf="item && item['1240']"

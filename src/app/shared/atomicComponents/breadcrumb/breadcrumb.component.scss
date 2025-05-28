@@ -1,6 +1,6 @@
 .breadcrumb {
   display: flex;
-  background-color: white;
+  background-color: var(--global-header-background);
   padding-left: 24px;
 }
 
@@ -106,7 +106,8 @@
 }
 /* Track */
 ::-webkit-scrollbar-track {
-  background: white;
+  // background: white;
+  background: var(--global-scroll-background);
   width: 0.5rem;
   border-radius: 8px;
 }
@@ -114,6 +115,6 @@
 ::-webkit-scrollbar-thumb {
   border-right: 4px white transparent;
   background-clip: padding-box;
-  background: var(--text-body-5-color);
+  background: var(--global-scroll-thumb-color);
   border-radius: 12px;
 }

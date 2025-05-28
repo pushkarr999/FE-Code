@@ -521,16 +521,6 @@ export class NavbarBuilderComponent {
         if (match && match[1]) {
           view = match[1];
         }
-        console.log(
-          'Widget drag start is here ',
-          id,
-          'NAVBAR_FIELDS',
-          NAVBAR_FIELDS,
-          'ELEMENTID',
-          obj.element.id,
-          view,
-          obj.element.gridstackNode.el?.getAttribute('id'),
-        );
 
         if (
           ((!!NAVBAR_FIELDS[obj.element.id] &&
@@ -972,7 +962,7 @@ export class NavbarBuilderComponent {
 
     if (element) {
       const selectedElement = this.commonService.getSelectedElementKey();
-      console.log('This is the gridstack', selectedElement,element);
+      console.log('This is the gridstack', selectedElement, element);
       if (this.gridKey == selectedElement.gridKey) {
         this.commonService.handleSelect({
           field: this.gridsterPolicy[selectedElement.key],
@@ -1460,7 +1450,7 @@ export class NavbarBuilderComponent {
         data['gridKey'] = this.gridKey;
 
         const openDialog = this.dialog.open(AddRecourceModalComponent, {
-          height: '75vh',
+          height: '80vh',
           width: '60vw',
           data: { ...data, presentIds: getObjectKeys(this.gridsterPolicy) },
         });
@@ -2087,7 +2077,7 @@ export class NavbarBuilderComponent {
     //   }
 
     if (changes['gridsterPolicy'] && this.gridsterPolicy) {
-    this.sortGridsterPolicy();
+      this.sortGridsterPolicy();
 
       // console.log("THERE ARE CHANGES IN POLICY");
 

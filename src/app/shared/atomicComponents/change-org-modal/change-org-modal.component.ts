@@ -37,8 +37,10 @@ export class ChangeOrgModalComponent {
     edit: { isEditable: true },
     '1240': {
       theme: {
+        width: '22px !important',
+        height: '22px !important',
         color: '#6C757D',
-        '--button-background-color': '#EAF1F8',
+        '--button-background-color': '#fff',
         '--button-hover-color': '#DEE2E6',
         '--button-click-color': '#CED4DA',
       },

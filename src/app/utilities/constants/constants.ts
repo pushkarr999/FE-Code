@@ -120,6 +120,8 @@ export const VAL_REPRESENTATION: EnumInterface = {
   65: 'LIST_COLORPICKER',
   66: 'HEADING',
   67: 'NAV_LIST_BUTTON',
+  68: 'BLUE_FILLED_BUTTON',
+  69: 'BLUE_OUTLINE_BUTTON',
 };
 
 export const VALREP_FOR_TYPE: any = {
@@ -262,6 +264,8 @@ export const REV_VAL_REPRESENTATION = {
   LIST_COLORPICKER: 65,
   HEADING: 66,
   NAV_LIST_BUTTON: 67,
+  BLUE_FILLED_BUTTON: 68,
+  BLUE_OUTLINE_BUTTON: 69,
 };
 
 export const VALUE_TYPE_ENUM: EnumInterface = {
@@ -1439,6 +1443,7 @@ export const NEW_COMPONENT_DATA: DataInterface = {
     {
       '1240': {
         valRepresentation: 14,
+        fIcon: 'devices',
         layout: {
           rows: 5,
           cols: 1,

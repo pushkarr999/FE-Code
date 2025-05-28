@@ -22,7 +22,8 @@
   max-width: 100%;
   justify-content: flex-end;
   font-size: 0.75rem;
-  color: #6c757d;
+  // color: #6c757d;
+  color: var(--global-label-color);
   .timeDropdownLabel {
     font-family: inherit;
     color: inherit;
@@ -67,7 +68,7 @@
   font-size: 12px;
 }
 .datePickerClass ::ng-deep .md-drppicker td.available span {
-  color: #6c757d;
+  color: var(--global-label-color);
 }
 
 .datePickerClass ::ng-deep .md-drppicker td.off span {
@@ -89,11 +90,11 @@
   th {
     font-size: 14px;
     font-weight: 400;
-    color: #6c757d;
+    color: var(--global-label-color);
   }
 }
 .datePickerClass ::ng-deep .md-drppicker .available td span {
-  color: #6c757d !important;
+  color: var(--global-label-color) !important;
 }
 .datePickerClass ::ng-deep .md-drppicker td.active,
 .md-drppicker td.active:hover {
@@ -205,7 +206,7 @@ button {
   background: #f9f9f9;
 }
 ::ng-deep .mat-mdc-tab .mdc-tab__text-label {
-  --mat-tab-header-inactive-label-text-color: #6c757d;
+  --mat-tab-header-inactive-label-text-color: var(--global-label-color);
 }
 ::ng-deep .md-drppicker td.active,
 .md-drppicker td.active:hover {
@@ -254,7 +255,7 @@ button {
   border: none;
   background: none;
   font-size: 12px !important;
-  color: #6c757d !important;
+  color: var(--global-label-color) !important;
 }
 .looperButtons:hover {
   background-color: #f8f9fa;
@@ -337,7 +338,8 @@ button {
   font-size: 12px !important;
   font-family: poppins;
   // color: #6c757d;
-  color: #495057 !important;
+  // color: #495057 !important;
+  color: var(--global-value-color) !important;
   max-width: 37ch;
   text-overflow: ellipsis !important;
   display: flex;
@@ -358,7 +360,7 @@ button {
 .inputButton {
   font-size: 12px !important;
   font-family: poppins;
-  color: #6c757d !important;
+  color: var(--global-label-color) !important;
   display: flex !important;
   top: 0;
   position: absolute;

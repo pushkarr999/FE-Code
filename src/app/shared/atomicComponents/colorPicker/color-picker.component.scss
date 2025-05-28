@@ -73,7 +73,8 @@
   justify-content: space-between;
   // align-items: center;
   font-size: 0.75rem;
-  color: #6c757d;
+  // color: #6c757d;
+  color: var(--global-label-color);
   font-family: Poppins;
 
   .dropdownLabel {
@@ -108,12 +109,12 @@
   --mdc-outlined-text-field-focus-outline-color: var(
     --textbox-border-active-color
   );
-  --mdc-outlined-text-field-outline-color: var(--textbox-border-color);
+  --mdc-outlined-text-field-outline-color: var(--global-outline-color-enabled);
   --mdc-outlined-text-field-hover-outline-color: var(
     --textbox-border-hover-color
   );
   --mdc-outlined-text-field-disabled-outline-color: var(
-    --textbox-border-disabled-color
+    --global-outline-color-disabled
   );
 }
 ::ng-deep .mat-mdc-option.mat-mdc-option-active.mdc-list-item {
@@ -158,12 +159,14 @@
     --mdc-outlined-text-field-focus-outline-color: var(
       --textbox-border-active-color
     );
-    --mdc-outlined-text-field-outline-color: var(--textbox-border-color);
+    --mdc-outlined-text-field-outline-color: var(
+      --global-outline-color-enabled
+    );
     --mdc-outlined-text-field-hover-outline-color: var(
       --textbox-border-hover-color
     );
     --mdc-outlined-text-field-disabled-outline-color: var(
-      --textbox-border-disabled-color
+      --global-outline-color-disabled
     );
   }
   ::ng-deep .mat-mdc-form-field-flex {
@@ -454,7 +457,8 @@ span {
 input {
   font-size: 12px !important;
   // color: #6c757d !important;
-  color: #495057 !important;
+  // color: #495057 !important;
+  color: var(--global-value-color);
 
   font-family: Poppins !important;
 }

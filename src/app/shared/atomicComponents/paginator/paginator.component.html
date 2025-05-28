@@ -3,15 +3,15 @@
   [ngClass]="{ 'margin-top-unset': element.page_type === 'group' }"
   [customStyle]="element"
 >
-  <div class="paginatorText">
-    {{ startItemNo }}-{{ endItemNo }} / {{ itemCount }}
-  </div>
   <mat-icon
     (click)="goPreviousPage($event, startItemNo == 1)"
     class="margin buttonState"
     [ngClass]="startItemNo <= 1 ? 'disabled' : 'navigation'"
     [svgIcon]="'paginatorPrevious'"
   ></mat-icon>
+  <div class="paginatorText">
+    {{ startItemNo }}-{{ endItemNo }} / {{ itemCount }}
+  </div>
   <mat-icon
     (click)="goNextPage($event, itemCount == endItemNo)"
     [ngClass]="itemCount == endItemNo ? 'disabled' : 'navigation'"

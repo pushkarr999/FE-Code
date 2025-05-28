@@ -94,7 +94,7 @@ export class UiViewComponent {
   // };
   constructor(
     private activatedRoute: ActivatedRoute,
-    private commonService: CommonService
+    private commonService: CommonService,
   ) {}
   ngOnInit() {
     this.activatedRouteSubscription = this.activatedRoute.queryParams.subscribe(
@@ -109,7 +109,7 @@ export class UiViewComponent {
             params['collection'],
 
             modalFields,
-            selectedModal
+            selectedModal,
           );
           const collectionName = selectedModal?.name;
           const policyKeys = Object.keys(this.gridsterPolicy);
@@ -131,12 +131,12 @@ export class UiViewComponent {
           });
           console.log(
             ' $UiViewComponent ',
-            this.gridsterPolicy
+            this.gridsterPolicy,
             // this.apiData,
             // this.activePage
           );
         }
-      }
+      },
     );
     console.log('$UiViewComponent ', this.gridsterPolicy);
   }

@@ -30,12 +30,14 @@
     --mdc-outlined-text-field-focus-outline-color: var(
       --textbox-border-active-color
     );
-    --mdc-outlined-text-field-outline-color: var(--textbox-border-color);
+    --mdc-outlined-text-field-outline-color: var(
+      --global-outline-color-enabled
+    );
     --mdc-outlined-text-field-hover-outline-color: var(
       --textbox-border-hover-color
     );
     --mdc-outlined-text-field-disabled-outline-color: var(
-      --textbox-border-disabled-color
+      --global-outline-color-disabled
     );
     --mdc-outlined-text-field-input-text-placeholder-color: var(
       --textbox-placeholder-font-color
@@ -49,7 +51,8 @@
   .form-control {
     width: 2rem !important;
     margin-left: 0.5rem !important;
-    color: #6c757d;
+    color: var(--global-label-color);
+    // color: #6c757d;
     // color: var(--filter-header-font-color);
     // max-width: 4rem !important;
     // min-width: 4rem !important;
@@ -67,7 +70,8 @@
   height: 24px;
   justify-content: center;
   font-size: 12px;
-  color: #6c757d;
+  // color: #6c757d;
+  color: var(--global-label-color);
   font-family: Poppins;
 
   .timeLabel {
@@ -96,7 +100,8 @@
   .mat-mdc-text-field-wrapper .mat-mdc-form-field-input-control {
     // height: 10px !important;
     // color: #6c757d;
-    color: #495057 !important;
+    // color: #495057 !important;
+    color: var(--global-value-color) !important;
 
     max-width: unset !important;
   }

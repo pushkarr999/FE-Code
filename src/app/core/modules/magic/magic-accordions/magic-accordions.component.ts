@@ -1510,7 +1510,6 @@ export class MagicAccordionsComponent implements OnInit, OnChanges {
           const visibleParentGridsForFType =
             item.visibleFTypesPerParentGrids[this.element.fType]
               ?.visibleParentGrids;
-
           // Check if the visibleParentGrids for the current fType includes the parent grid type
           if (
             visibleParentGridsForFType &&

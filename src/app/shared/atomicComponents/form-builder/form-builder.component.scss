@@ -3,6 +3,7 @@
   width: 100%;
   box-shadow: 0px 0px 4px 0px #00000029;
   position: relative;
+  background: #ffffff;
 }
 .expansionClass {
   height: 15rem;
@@ -40,10 +41,12 @@
 }
 
 .formTitleNew {
-  font-size: 0.75rem;
+  // font-size: 0.75rem;
+  font-size: 12px;
   font-weight: 600;
   line-height: 130%;
-  color: var(--body-title, #212529);
+  // color: var(--body-title, #212529);
+  color: #181a1b;
 }
 
 .formIcons {
@@ -88,7 +91,7 @@
 .emptyState {
   position: relative;
   padding-left: 1rem;
-  padding-top: 1rem;
+  padding-top: 8px;
   // top: 150%;
   font-size: 12px;
   font-weight: 400;

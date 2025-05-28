@@ -7,21 +7,25 @@
     [expanded]="
       magicModeEnabled
         ? false
-        : !magicModeEnabled && (itemLimitExceeded ||numberOfChilds==0)
+        : !magicModeEnabled && (itemLimitExceeded || numberOfChilds == 0)
           ? false
           : true
     "
     (opened)="expansionPanelOpened()"
     (closed)="panelClosed()"
     (afterCollapse)="expansionPanelClosed()"
-    [disabled]="magicModeEnabled || itemLimitExceeded || numberOfChilds==0? true : false"
+    [disabled]="
+      magicModeEnabled || itemLimitExceeded || numberOfChilds == 0
+        ? true
+        : false
+    "
     (click)="clickButton()"
   >
     <!-- (click)="!magicModeEnabled ? callCta(element) : null" -->
     <!-- [expanded]="element.fValue" -->
     <mat-expansion-panel-header
       (click)="
-        magicModeEnabled || itemLimitExceeded || numberOfChilds==0
+        magicModeEnabled || itemLimitExceeded || numberOfChilds == 0
           ? callCta(element)
           : openPanel($event)
       "
@@ -42,7 +46,10 @@
         <!-- (click)="callCta(element)" -->
         <p
           class="panelTitle"
-          [ngStyle]="{ color: element.selected ? '#326ee9' : '#495057' }"
+          [ngStyle]="{
+            color: element.selected ? '#326ee9' : 'var(--global-label-color)',
+            'font-weight': '500',
+          }"
           [ngClass]="element.fValue ? 'expanded' : ''"
         >
           {{ element.name }}

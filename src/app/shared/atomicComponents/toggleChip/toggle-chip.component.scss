@@ -86,6 +86,7 @@ p {
   align-items: center;
   font-family: Poppins;
   color: #6c757d;
+  color: var(--global-label-color);
   font-size: 0.75rem;
   .Label {
     // position: fixed;

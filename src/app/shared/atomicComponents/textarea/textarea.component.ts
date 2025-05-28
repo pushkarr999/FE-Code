@@ -389,7 +389,6 @@ export class TextareaComponent implements ControlValueAccessor, OnDestroy {
     } else if (!this.element.fValue) {
       // this.getModel = this.element.placeHolder + '';
     }
-
     if (this.element) {
       this.selectedElement = structuredClone(this.element);
     }

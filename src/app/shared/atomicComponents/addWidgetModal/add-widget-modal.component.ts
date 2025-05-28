@@ -57,14 +57,18 @@ export class AddWidgetModalComponent {
     valRepresentation: 2,
     fIcon: 'addIcon',
     theme: {
-      border: '#326EE9 1px solid !important',
+      // border: '#326EE9 1px solid !important',
       'margin-left': '24px',
       width: '61px !important',
       height: '32px !important',
       'border-radius': '4px !important',
-      color: '#326EE9',
+      // color: '#326EE9',
       'font-family': 'Poppins',
-      stroke: '#326EE9 !important',
+      stroke: '#fff !important',
+      color: '#fff !important',
+      background: 'var(--primary-color) !important',
+      '--button-hover-color': '#DEE2E6 !important',
+      '--button-click-color': '#CED4DA !important',
     },
     name: 'Add',
     cta: {
@@ -124,8 +128,10 @@ export class AddWidgetModalComponent {
     edit: { isEditable: true },
     '1240': {
       theme: {
+        width: '22px !important',
+        height: '22px !important',
         color: '#6C757D',
-        '--button-background-color': '#EAF1F8',
+        '--button-background-color': '#fff',
         '--button-hover-color': '#DEE2E6',
         '--button-click-color': '#CED4DA',
       },
@@ -361,7 +367,7 @@ export class AddWidgetModalComponent {
     element['openInModal'] = true;
     element['addWidgetData'] = this.data;
     const openDialog = this.dialog.open(AddRecourceModalComponent, {
-      height: '75vh',
+      height: '80vh',
       width: '60vw',
       data: element,
     });
