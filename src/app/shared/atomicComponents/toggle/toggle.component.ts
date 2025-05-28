@@ -81,7 +81,7 @@ export class ToggleComponent
     //!WHAT WAS THIS USED FOR
     //! used for dashboard canvas
     let toggleValue = this.commonService.getCanvasState(
-      this.element.key as string,
+      this.element.key as string
     );
     // console.log('$toggleOnInit ', this.element, toggleValue, this.inDashboard);
     if (
@@ -143,7 +143,7 @@ export class ToggleComponent
             this.element.name,
             table._id,
             this.rowId,
-            this.tableId,
+            this.tableId
           );
           console.log('$VALUS SETTOGGLE ', table, this.tableId, this.element);
 
@@ -170,10 +170,10 @@ export class ToggleComponent
 
                     if (isCaptionVisible) {
                       const trueOption = valueOptions.find(
-                        (option) => option.key == true,
+                        (option) => option.key == true
                       );
                       const falseOption = valueOptions.find(
-                        (option) => option.key == false,
+                        (option) => option.key == false
                       );
 
                       if (this.element.fValue) {
@@ -282,7 +282,7 @@ export class ToggleComponent
     }
   }
   onChange = (input: any) => {
-    // console.log("On change triggered ")
+    console.log('On change triggered ');
     if (!this.isInsideForm) {
       if (this.element.affectee) {
         for (let aff of this.element.affectee) {
@@ -314,6 +314,8 @@ export class ToggleComponent
       }
     }
     // setTimeout(() => { //why timeout
+    console.log('On change triggered ');
+
     this.commonService.callCta(this.element);
     // console.log('$toggle cta ', this.element);
     // }, 500);

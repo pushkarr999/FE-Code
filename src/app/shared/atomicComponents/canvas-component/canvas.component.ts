@@ -125,7 +125,7 @@ export class CanvasComponent implements OnInit, OnDestroy, AfterViewInit {
   constructor(
     private commonService: CommonService,
     private backendService: BackendService,
-    private snackBar: MatSnackBar,
+    private snackBar: MatSnackBar
   ) {}
   ngOnInit(): void {
     this.widgetPolicies = this.commonService.getWidgetPolicies();
@@ -133,6 +133,7 @@ export class CanvasComponent implements OnInit, OnDestroy, AfterViewInit {
     this.ctaSubscription = this.commonService
       .getCtaListener()
       .subscribe((element: FieldInterface) => {
+        console.log('CTA IN CANVAS ', element);
         if (element.cta) {
           if (element.cta['click']?.type == 0) {
             this.ctaFunctionCaller(element);
@@ -146,7 +147,7 @@ export class CanvasComponent implements OnInit, OnDestroy, AfterViewInit {
           this.grid.disable();
           this.commonService.setCanvasState(
             this.toggleElement.key as string,
-            false,
+            false
           );
         }
       });
@@ -292,7 +293,7 @@ export class CanvasComponent implements OnInit, OnDestroy, AfterViewInit {
           flattenObj(this.element.childs[key]),
           fields,
           fieldViews,
-          extra,
+          extra
         );
         fieldViews = unflattenObject(fieldViews);
 
@@ -369,6 +370,7 @@ export class CanvasComponent implements OnInit, OnDestroy, AfterViewInit {
   }
 
   ctaFunctionCaller(element: FieldInterface) {
+    console.log('CTA IN CANVAS');
     if (element.cta) {
       if (element.cta['click'].detail?.url) {
         const functionName: string = element.cta['click'].detail?.url;
@@ -400,7 +402,7 @@ export class CanvasComponent implements OnInit, OnDestroy, AfterViewInit {
     this.editMode = toggleElement.fValue;
     this.commonService.setCanvasState(
       this.element.key as string,
-      toggleElement.fValue,
+      toggleElement.fValue
     );
   }
 

@@ -12,6 +12,7 @@ import FieldInterface from 'src/app/utilities/interfaces/field.interface';
 export class UiViewComponent {
   @Input() gridsterPolicy: { [key: string]: FieldInterface & any } = {};
   @Input() sourceFieldView!: any;
+  @Input() gridTemplate!: string;
   // @Input() apiData!: any;
   // @Input() resourceCount!: number;
   // @Input() resourcePerPage!: number;

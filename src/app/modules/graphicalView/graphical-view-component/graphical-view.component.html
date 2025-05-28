@@ -54,7 +54,7 @@
   >
     <app-breadcrumb style="display: block"></app-breadcrumb>
     <!-- <app-loader style="margin: 50%" *ngIf="isLoading"></app-loader> -->
-    <app-ui-builder
+    <!-- <app-ui-builder
       style="height: 97px; display: block"
       class="header"
       [inDashboard]="true"
@@ -64,7 +64,12 @@
       [unitOptions]="gridHeaderOptions"
       [gridKey]="'canvasHeader'"
       [totalColumns]="12"
-    ></app-ui-builder>
+    ></app-ui-builder> -->
+    <!-- [sourceFieldView]="sourceFieldView" -->
+    <app-ui-view
+      [gridsterPolicy]="dashBoardViewMap.view['header']"
+      [gridTemplate]="headerGrid"
+    ></app-ui-view>
   </div>
 
   <div

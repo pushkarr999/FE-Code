@@ -1,5 +1,6 @@
 import {
   compareUrlAndObject,
+  makeHeaderPolicy,
   removeFromViewMap,
   returnAPIStatus,
   showAPIStatus,
@@ -43,12 +44,14 @@ import {
 import BreadcrumbInterface from 'src/app/utilities/interfaces/breadcrumb.interface';
 import FieldInterface from 'src/app/utilities/interfaces/field.interface';
 import { FullScreenComponent } from 'src/app/shared/atomicComponents/full-screen/full-screen.component';
+import { GRAPHICAL_FIELVIEW } from 'src/app/utilities/constants/headerConstants';
 @Component({
   selector: 'app-graphical-view-component',
   templateUrl: './graphical-view.component.html',
   styleUrls: ['./graphical-view.component.scss'],
 })
 export class GraphicalViewComponent implements OnInit, OnDestroy {
+  headerGrid: string = "'name name . addWidget toggle'";
   ctaListener!: Subscription;
   gridInitSubscription!: Subscription;
   widgetDeleteSubscription!: Subscription;
@@ -161,7 +164,7 @@ export class GraphicalViewComponent implements OnInit, OnDestroy {
     private activatedRoute: ActivatedRoute,
     private dialog: MatDialog,
     private snackBar: MatSnackBar,
-    private router: Router,
+    private router: Router
   ) {}
   ngOnInit() {
     this.commonService.resetDashboardFieldviews();
@@ -171,7 +174,7 @@ export class GraphicalViewComponent implements OnInit, OnDestroy {
       .pipe(
         filter((element: string) => {
           return element == 'canvas-ui';
-        }),
+        })
       )
       .subscribe((element: string) => {
         if (element == 'canvas-ui') {
@@ -205,7 +208,7 @@ export class GraphicalViewComponent implements OnInit, OnDestroy {
 
     this.fullscreenListener = document.addEventListener(
       'fullscreenchange',
-      this.fullScreenCallback,
+      this.fullScreenCallback
     );
     this.widgetDeleteSubscription = this.commonService
       .getWidgetDeleteListener()
@@ -280,7 +283,7 @@ export class GraphicalViewComponent implements OnInit, OnDestroy {
         } else {
           this.isMagicModeEnabled = false;
         }
-      },
+      }
     );
     this.mockGetViewMap();
   }
@@ -307,7 +310,7 @@ export class GraphicalViewComponent implements OnInit, OnDestroy {
     this.commonService.setDashboardChanged(false);
     document.removeEventListener(
       'fullscreenchange',
-      this.fullScreenCallback,
+      this.fullScreenCallback
       // });
     );
   }
@@ -329,9 +332,46 @@ export class GraphicalViewComponent implements OnInit, OnDestroy {
           case 'saveDashboard':
             this.saveDashboard();
             break;
+          case 'toggleEditWidget':
+            this.toggleEditWidget(element);
+            break;
         }
       }
     }
+  }
+
+  toggleEditWidget(element: FieldInterface) {
+    console.log('this.dashBoardViewMap ', this.dashBoardViewMap);
+    const headerKeys = Object.keys(this.dashBoardViewMap.view['header']);
+    headerKeys.forEach((key: string) => {
+      const field = this.dashBoardViewMap.view['header'][key];
+
+      if (field.key == 'addWidget') {
+        if (element.fValue) {
+          field.name = 'Add';
+          field['1240'].fIcon = 'addIcon';
+          field['1240'].cta = {
+            click: {
+              type: 0,
+              detail: {
+                url: 'addWidgetModal',
+              },
+            },
+          };
+        } else {
+          field.name = 'Full Screen';
+          field['1240'].fIcon = 'fullscreen';
+          field['1240'].cta = {
+            click: {
+              detail: {
+                url: 'fullScreen',
+              },
+              type: 0,
+            },
+          };
+        }
+      }
+    });
   }
   saveDashboard() {
     const fieldViews = this.commonService.getDashboardFieldViews();
@@ -357,8 +397,8 @@ export class GraphicalViewComponent implements OnInit, OnDestroy {
               showAPIStatus(
                 fieldViewResult.data || [{ isSuccess: true }],
                 'Dashboard saved successfully',
-                'Update',
-              ),
+                'Update'
+              )
             );
 
             this.commonService.setGraphicData({ isLoading: false, data: null });
@@ -371,8 +411,8 @@ export class GraphicalViewComponent implements OnInit, OnDestroy {
               showAPIStatus(
                 [],
                 fieldViewResult.data[apiResponse.failedIndex || 0].message,
-                'Update',
-              ),
+                'Update'
+              )
             );
           }
         },
@@ -383,10 +423,10 @@ export class GraphicalViewComponent implements OnInit, OnDestroy {
             showAPIStatus(
               [],
               'Failed to add widget. Please try again.',
-              'Update',
-            ),
+              'Update'
+            )
           );
-        },
+        }
       );
     } else {
       this.snackBar.openFromComponent(ToasterComponent, {
@@ -446,9 +486,9 @@ export class GraphicalViewComponent implements OnInit, OnDestroy {
       (error: any) => {
         this.showToaster(
           { isError: true },
-          'Failed to remove widget. Please try again.',
+          'Failed to remove widget. Please try again.'
         );
-      },
+      }
     );
   }
 
@@ -474,9 +514,9 @@ export class GraphicalViewComponent implements OnInit, OnDestroy {
       (error: any) => {
         this.showToaster(
           { isError: true },
-          'Failed to remove widget. Please try again.',
+          'Failed to remove widget. Please try again.'
         );
-      },
+      }
     );
   }
 
@@ -485,7 +525,7 @@ export class GraphicalViewComponent implements OnInit, OnDestroy {
     if (this.viewMap != undefined) {
       removedFieldViewId = removeFromViewMap(
         this.viewMap.view['body'],
-        policy.fieldviews_id,
+        policy.fieldviews_id
       );
     }
 
@@ -511,9 +551,9 @@ export class GraphicalViewComponent implements OnInit, OnDestroy {
         (error: any) => {
           this.showToaster(
             { isError: true },
-            'Failed to remove widget. Please try again.',
+            'Failed to remove widget. Please try again.'
           );
-        },
+        }
       );
     }
   }
@@ -575,11 +615,12 @@ export class GraphicalViewComponent implements OnInit, OnDestroy {
         console.log(
           'Widget Card Fields',
           this.widgetCardFields,
-          this.allFields,
+          this.allFields
         );
 
         this.dashBoardViewMap = structuredClone(this.viewMap);
         makeGridsterPolicy(
+          //
           this.dashBoardViewMap.view.header,
           dashboardsFields,
           this.allFieldViews,
@@ -587,7 +628,7 @@ export class GraphicalViewComponent implements OnInit, OnDestroy {
           0,
           0,
           0,
-          this.commonService,
+          this.commonService
         );
         makeGridsterPolicy(
           this.dashBoardViewMap.view.body,
@@ -601,7 +642,7 @@ export class GraphicalViewComponent implements OnInit, OnDestroy {
           null,
           null,
           null,
-          'canvasBody',
+          'canvasBody'
         );
         this.showToaster({ isSuccess: true }, 'Widget removed successfully.');
         //
@@ -609,21 +650,21 @@ export class GraphicalViewComponent implements OnInit, OnDestroy {
       (error) => {
         this.showToaster(
           { isError: true },
-          'Failed to remove widget. Please try again.',
+          'Failed to remove widget. Please try again.'
         );
-      },
+      }
     );
   }
   showToaster(toasterData: any, title: string) {
     if (toasterData.isSuccess) {
       this.snackBar.openFromComponent(
         ToasterComponent,
-        showAPIStatus([toasterData], title),
+        showAPIStatus([toasterData], title)
       );
     } else if (toasterData.isError) {
       this.snackBar.openFromComponent(
         ToasterComponent,
-        showAPIStatus([], title),
+        showAPIStatus([], title)
       );
     } else {
       this.snackBar.openFromComponent(ToasterComponent, {
@@ -694,7 +735,7 @@ export class GraphicalViewComponent implements OnInit, OnDestroy {
           [],
           [],
           {},
-          [],
+          []
         );
         fieldViews.push(...fieldViewIDs);
       } else {
@@ -705,7 +746,7 @@ export class GraphicalViewComponent implements OnInit, OnDestroy {
         getFieldViewsOfCanvas(
           viewMap.view.body,
           canvasKeys[0],
-          this.getFieldViewIds,
+          this.getFieldViewIds
         );
 
         projection = fieldKeys;
@@ -717,7 +758,7 @@ export class GraphicalViewComponent implements OnInit, OnDestroy {
           if (type != 'add') this.dashBoardViewMap = structuredClone(viewMap);
           else {
             this.dashBoardViewMap.view.body = structuredClone(
-              viewMap.view.body,
+              viewMap.view.body
             );
           }
         } else {
@@ -762,19 +803,19 @@ export class GraphicalViewComponent implements OnInit, OnDestroy {
       });
       //! ASSUMING WIDGET TYPE 109
       this.widgetFields = fields.filter(
-        (obj: any) => obj.fType == 109 || obj.fType == REV_TYPE_ENUM['COUNT'],
+        (obj: any) => obj.fType == 109 || obj.fType == REV_TYPE_ENUM['COUNT']
       );
 
       //!THIS SHOULD BE OPTIMIZED LATER
       let canvasChilds = this.getCanvasChilds(
         this.dashBoardViewMap.view.body,
-        this.canvasKeys[0],
+        this.canvasKeys[0]
       );
 
       //get all widget cards and save their viewMap
       let canvasChildKeys = Object.keys(canvasChilds || {});
       this.widgetCardFields = fields.filter(
-        (obj: any) => obj.fType == 15 && canvasChildKeys.includes(obj._id),
+        (obj: any) => obj.fType == 15 && canvasChildKeys.includes(obj._id)
       );
 
       this.canvasChildsCount = this.widgetCardFields.length;
@@ -792,7 +833,7 @@ export class GraphicalViewComponent implements OnInit, OnDestroy {
             canvasChilds[widgetCardKey].viewMapId
           ) {
             this.widgetsViewMapPerCard[widgetCardKey] = structuredClone(
-              this.widgetsViewMap[viewMapId],
+              this.widgetsViewMap[viewMapId]
             );
           }
         });
@@ -804,22 +845,32 @@ export class GraphicalViewComponent implements OnInit, OnDestroy {
           dashboardsFields.push(field);
         }
       });
-      makeGridsterPolicy(
+      makeHeaderPolicy(
         this.dashBoardViewMap.view.header,
-        dashboardsFields,
-        fieldViews,
+        GRAPHICAL_FIELVIEW,
         data,
+        0, //pass deviceCount here
+        0, //pass items per page hardcode 50
         0,
-        0,
-        0,
-        this.commonService,
+        { name: this.collection, id: this.collectionId },
+        this.dashBoardViewMap.view['body']
       );
+      // makeGridsterPolicy(
+      //   this.dashBoardViewMap.view.header,
+      //   dashboardsFields,
+      //   fieldViews,
+      //   data,
+      //   0,
+      //   0,
+      //   0,
+      //   this.commonService
+      // );
       Object.keys(this.dashBoardViewMap.view.header).forEach((headerKey) => {
         console.log(
           'Graphical component.ts dashboardViewMap ',
           this.dashBoardViewMap.view.header,
           ' headerKey ',
-          this.dashBoardViewMap.view.header[headerKey],
+          this.dashBoardViewMap.view.header[headerKey]
         );
         if (this.dashBoardViewMap.view.header[headerKey].key === 'name') {
           this.nameField = this.dashBoardViewMap.view.header[headerKey];
@@ -827,7 +878,7 @@ export class GraphicalViewComponent implements OnInit, OnDestroy {
             this.setBreadCrumb(
               { name: this.nameField.fValue },
               'graphical',
-              this.activatedRoute.snapshot.queryParams,
+              this.activatedRoute.snapshot.queryParams
             );
           }
         }
@@ -844,7 +895,7 @@ export class GraphicalViewComponent implements OnInit, OnDestroy {
         null,
         null,
         null,
-        'canvasBody',
+        'canvasBody'
       );
       this.isHeaderLoading = false;
       let viewMapIds = Object.keys(this.widgetsViewMapPerCard);
@@ -858,13 +909,13 @@ export class GraphicalViewComponent implements OnInit, OnDestroy {
       //construct viewMap of widgets according to data
       viewMapIds.forEach((widgetCardId: any, index: number) => {
         let widgetCardField = this.widgetCardFields.filter(
-          (obj: any) => obj._id == widgetCardId,
+          (obj: any) => obj._id == widgetCardId
         )[0];
         let widgetCardWidgetId = widgetCardField.value;
 
         let widgetCardViewMap = this.widgetsViewMapPerCard[widgetCardId];
         let widgetData = data[this.canvasKeys[0]].filter(
-          (obj: any) => obj._id == widgetCardWidgetId,
+          (obj: any) => obj._id == widgetCardWidgetId
         )[0];
         const allWIdgetInfo = this.commonService.getWidgetInformation();
         this.widgetDataPerId[widgetCardId] = {
@@ -874,7 +925,7 @@ export class GraphicalViewComponent implements OnInit, OnDestroy {
         };
         console.log(
           'widgetDatawidgetData ',
-          this.widgetDataPerId[widgetCardId],
+          this.widgetDataPerId[widgetCardId]
         );
         this.commonService.setWidgetInformation(this.widgetDataPerId);
 
@@ -890,7 +941,7 @@ export class GraphicalViewComponent implements OnInit, OnDestroy {
           null,
           null,
           null,
-          'widgetHeader',
+          'widgetHeader'
         );
 
         makeGridsterPolicy(
@@ -901,7 +952,7 @@ export class GraphicalViewComponent implements OnInit, OnDestroy {
           0,
           0,
           0,
-          this.commonService,
+          this.commonService
         );
       });
 
@@ -941,7 +992,7 @@ export class GraphicalViewComponent implements OnInit, OnDestroy {
                   'Projection for $canvasjet ',
                   widget._id,
                   widgetValueInField,
-                  field,
+                  field
                 );
                 if (widget._id == widgetValueInField) {
                   widget['widgetCardId'] = widgetCard._id;
@@ -954,7 +1005,7 @@ export class GraphicalViewComponent implements OnInit, OnDestroy {
               });
               this.commonService.setWidgetInformation(data[key]);
               matchingWidgetInData = data[key].filter(
-                (obj: any) => obj._id == widgetValueInField,
+                (obj: any) => obj._id == widgetValueInField
               );
             });
             let matchingWidget = matchingWidgetInData[0];
@@ -964,7 +1015,7 @@ export class GraphicalViewComponent implements OnInit, OnDestroy {
             insertOptionsAndDataIntoWidget(
               widgetCardViewMap.view.body,
               field.key,
-              this.widgetData[widgetCard._id],
+              this.widgetData[widgetCard._id]
             );
           }
         });
@@ -998,7 +1049,7 @@ export class GraphicalViewComponent implements OnInit, OnDestroy {
     element: any,
     url: any,
     queryParams: any,
-    popped?: BreadcrumbInterface[],
+    popped?: BreadcrumbInterface[]
   ) {
     const crumb = { name: element.name, url: url, params: queryParams };
 
@@ -1006,7 +1057,7 @@ export class GraphicalViewComponent implements OnInit, OnDestroy {
     if (
       compareUrlAndObject(
         this.router.url,
-        this.breadcrumb[this.breadcrumb.length - 2],
+        this.breadcrumb[this.breadcrumb.length - 2]
       )
     ) {
       popped = JSON.parse(sessionStorage.getItem('poppedItem') as string) || [];
@@ -1018,7 +1069,7 @@ export class GraphicalViewComponent implements OnInit, OnDestroy {
         'Main component.ts common setBreadCrumb ',
         this.breadcrumb,
         ' last breadcrumb ',
-        lastCrumb,
+        lastCrumb
       );
       // let poppedItems : BreadcrumbInterface [] = []
 

@@ -10,8 +10,11 @@
   align-items: center;
 }
 ::ng-deep .first + .cdk-overlay-connected-position-bounding-box {
-  top: 8.2% !important;
-  right: 0.87% !important;
+  // top: 8.2% !important;
+  // right: 0.87% !important;
+  top: 12.2% !important;
+  /* right: 8.87% !important; */
+  left: 315px !important;
 }
 ::ng-deep .second + .cdk-overlay-connected-position-bounding-box {
   top: 18.5% !important;
@@ -577,8 +580,8 @@
   height: auto;
   aspect-ratio: 1;
   border-radius: 50%;
-  background:
-    radial-gradient(farthest-side, #326ee9 94%, #0000) top/4px 4px no-repeat,
+  background: radial-gradient(farthest-side, #326ee9 94%, #0000) top/4px 4px
+      no-repeat,
     conic-gradient(#0000 30%, #326ee9);
   -webkit-mask: radial-gradient(farthest-side, #0000 calc(100% - 4px), #000 0);
   animation: l13 1s infinite linear;
