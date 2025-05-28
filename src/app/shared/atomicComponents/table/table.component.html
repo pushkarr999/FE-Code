@@ -664,11 +664,14 @@
 
     <div *ngIf="isLoading" class="overlayLoader"></div>
 
-    <mat-icon
+    <!-- <mat-icon
       *ngIf="emptyTable && !magicModeEnabled && !isLoading"
       [svgIcon]="'noData'"
       class="emptyPage"
-    ></mat-icon>
+    ></mat-icon> -->
+
+    <div class="emptyPage" *ngIf="emptyTable && !magicModeEnabled && !isLoading" >No Data Found</div>
+
   </div>
   <div class="tableSelect" *ngIf="magicModeEnabled && !isInsideTableCard">
     <mat-icon

@@ -39,7 +39,8 @@
   min-width: 100%;
   max-width: 100%;
   justify-content: space-between;
-  color: #6c757d;
+  // color: #6c757d;
+  color: var(--global-label-color);
   font-size: 0.75rem;
   font-family: Poppins;
 
@@ -67,12 +68,12 @@
     --mdc-outlined-text-field-focus-outline-color: var(
       --textbox-border-active-color
     );
-    --mdc-outlined-text-field-outline-color: var(--textbox-border-color);
+    --mdc-outlined-text-field-outline-color: var(--global-outline-color-enabled);
     --mdc-outlined-text-field-hover-outline-color: var(
       --textbox-border-hover-color
     );
     --mdc-outlined-text-field-disabled-outline-color: var(
-      --textbox-border-disabled-color
+      --global-outline-color-disabled
     );
   }
 
@@ -133,7 +134,7 @@
   }
   input {
     // color: #6c757d;
-    color: #495057;
+    color: var(--global-value-color);
   }
   input[type="text"]:disabled {
     pointer-events: none; /* Prevent the checkbox from blocking clicks */

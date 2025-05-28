@@ -2,7 +2,7 @@
   --h1-medium-color: #212529 --h1-semibold-color: #212529 --h1-medium-weight:
     500 --h1-semibold-weight: 600 --white-color: #ffffff;
   --primary-color: #326ee9;
-  --text-body-1-color: #354669;
+  --text-body-1-color: #535a61;
   --text-body-2-color: #5b6885;
   --text-body-3-color: #8492a6;
   --text-body-4-color: #97a1b6;
@@ -56,7 +56,7 @@
   --mat-option-hover-state-layer-color: #e5eaf6;
 
   --chip-background-color: #ffffff;
-  --chip-border-color: #adb5bd;
+  --chip-border-color: #9fa6ad;
   --chip-font-size: 0.75rem;
   --chip-font-weight: 400;
   --chip-line-height: 1rem;
@@ -166,4 +166,57 @@
   --new-global-text-color: #181a1b;
 
   font-family: var(--magic-font-family);
+
+  --global-header-text-color: #181a1b;
+  --global-label-color: #535a61;
+  --global-value-color: #32373d;
+  --global-outline-color-enabled: #9fa6ad;
+  --global-outline-color-disabled: #c1cbd4;
+
+
+
+  /* --breadcrumb-background :   ; */
+
+  --global-header-background : #fff;
+  --global-scroll-thumb-color: #adb5bd ; 
+  --global-scroll-background: #00000000 ;
+  
+
+  --navbar-header-color: white; 
+  --navbar-body-color : white;
+  --navbar-footer-color : white ;
+  --navbar-scroll-thumb-color:  #e1e4ea ;
+  --navbar-scroll-background: #00000000;
+
+
+  --list-body-color : #c9d8f51a;
+
+
+  --detail-body-color : #c9d8f51a ;
+
+
+  --search-body-color : #c9d8f51a;
+
+
+  --graphical-body-color : #c9d8f51a;
+  --graphical-grid-color : ;
+
+
+  --modal-header-color : #fff;
+  --modal-body-color : #fff;
+  --modal-footer-color: #fff;
+
+
+  --H1: 16px;
+  --H2: 14px;
+  --H3: 12px;
+  --H4: 10px;
+  --H5: ;
+  --H6: ;
+
+
+  /*
+  --table-header-color: ;
+  --table-body-color: ;
+*/
 }

@@ -151,14 +151,15 @@
     <!-- <app-button [element]="addBtn"></app-button> -->
   </div>
   <div class="footer">
-    <button
+    <app-button
       class="buttonStyle"
       mat-flat-button
       (click)="addBtnClicked(addBtn)"
       [customStyle]="addBtn"
       color="primary"
+      [element]="addBtn"
     >
-      <mat-icon
+      <!-- <mat-icon
         class="iconStyle"
         mat-icon-button
         [svgIcon]="addBtn.fIcon"
@@ -166,7 +167,7 @@
       ></mat-icon>
       <p *ngIf="addBtn.name !== undefined" class="labelButton">
         {{ addBtn.name }}
-      </p>
-    </button>
+      </p> -->
+    </app-button>
   </div>
 </div>

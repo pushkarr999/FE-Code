@@ -1452,7 +1452,7 @@ export class ListViewComponent implements OnInit {
     if (!this.isMagicModeEnabled) {
       element['collection'] = this.collection;
       const openDialog = this.dialog.open(AddRecourceModalComponent, {
-        height: '75vh',
+        height: '80vh',
         width: '60vw',
         data: element,
       });
@@ -1464,7 +1464,7 @@ export class ListViewComponent implements OnInit {
       element['collection'] = this.collection;
       element['useImport'] = true;
       const openDialog = this.dialog.open(AddRecourceModalComponent, {
-        height: '75vh',
+        height: '80vh',
         width: '60vw',
         data: element,
       });

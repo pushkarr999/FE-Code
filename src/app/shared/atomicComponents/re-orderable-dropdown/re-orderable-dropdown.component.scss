@@ -34,7 +34,8 @@
   min-width: 100%;
   justify-content: space-between;
   font-size: 0.75rem;
-  color: #6c757d;
+  // color: #6c757d;
+  color: var(--global-label-color);
   font-family: Poppins;
   // align-items: center;
   .dropdownLabel {
@@ -51,7 +52,7 @@
   }
   .colon {
     font-size: 0.75rem;
-    color: #6c757d;
+    color: var(--global-label-color);
     margin-right: 4px;
     white-space: nowrap;
     font-family: inherit;
@@ -95,7 +96,8 @@
 .userConsoleDropdown {
   ::ng-deep .mat-mdc-select-value-text {
     // color: #6c757d !important;
-    color: #495057 !important;
+    // color: #495057 !important;
+    color: var(--global-value-color) !important;
     width: 168px;
   }
   ::ng-deep .mat-mdc-select-min-line {
@@ -141,12 +143,12 @@
   --mdc-outlined-text-field-focus-outline-color: var(
     --textbox-border-active-color
   );
-  --mdc-outlined-text-field-outline-color: var(--textbox-border-color);
+  --mdc-outlined-text-field-outline-color: var(--global-outline-color-enabled);
   --mdc-outlined-text-field-hover-outline-color: var(
     --textbox-border-hover-color
   );
   --mdc-outlined-text-field-disabled-outline-color: var(
-    --textbox-border-disabled-color
+    --global-outline-color-disabled
   );
 }
 ::ng-deep .mat-mdc-option.mat-mdc-option-active.mdc-list-item {
@@ -239,6 +241,7 @@
 ::ng-deep:has(.dropdownContainer) {
   .mat-mdc-option .mdc-list-item__primary-text {
     font-family: "Poppins" !important;
+    color: var(--global-value-color) !important;
   }
 
   .mat-mdc-form-field-infix {
@@ -283,7 +286,7 @@
   align-items: center;
   padding-top: 1px;
   font-size: 0.75rem;
-  color: #6c757d;
+  color: var(--global-label-color);
   white-space: nowrap;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -304,7 +307,7 @@
 }
 .searchInput {
   font-size: 0.75rem;
-  color: #6c757d;
+  color: var(--global-label-color);
   white-space: nowrap;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -356,7 +359,7 @@
 .reOrderableContainer {
   overflow: auto;
   overflow-x: hidden;
-  border: 1px solid #adb5bd;
+  border: 1px solid var(--global-outline-color-enabled);
   width: 100%;
   height: 168px;
   border-radius: 4px;
@@ -422,7 +425,7 @@
 .dragPreviewLabelNormal {
   // width: 19.25rem;
   padding-left: 0.75rem;
-  color: #6c757d;
+  color: var(--global-view-color);
   font-size: 0.75rem;
   font-family: Poppins;
   font-weight: 400;
@@ -492,7 +495,8 @@
 .ucLabelTexts {
   // width: 19.25rem;
   padding-left: 1rem;
-  color: var(--text-body-2-color);
+  // color: var(--text-body-2-color);
+  color: var(--global-value-color);
   font-size: 0.75rem;
   font-family: Poppins;
   font-weight: 400;

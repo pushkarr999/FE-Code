@@ -20,8 +20,8 @@
 
   // background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 132 50'><rect width='106' height='34' y='10' x='14' rx='4' fill='%23e5f1fa'/></svg>");
     background-size: 105px 48px;
-    background-color: rgb(255, 255, 255);
-    background-color: #f6f9fc;
+    // background-color: rgb(255, 255, 255);
+    // background-color: #f6f9fc;
     margin: 0.5rem;
 }
 .widget {
@@ -57,6 +57,9 @@
 }
 .canvasContainer {
   position: relative;
+
+  // background-color: #f6f9fc;
+
 
   ::ng-deep .grid-stack-item .ui-resizable-se {
     display: none;

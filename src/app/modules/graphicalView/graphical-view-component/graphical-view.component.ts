@@ -532,7 +532,7 @@ export class GraphicalViewComponent implements OnInit, OnDestroy {
         existingWidgetDimension: this.getWidgetDimensions,
       };
       const addWidgetDialog = this.dialog.open(AddWidgetModalComponent, {
-        height: '75vh',
+        height: '80vh',
         width: '60vw',
         data: modalData,
       });

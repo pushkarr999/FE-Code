@@ -137,8 +137,9 @@ export class PopupComponent implements OnInit, AfterViewInit {
     },
     theme: {
       color: '#354669 !important',
-      'font-weight': '600',
+      'font-weight': '500',
       cursor: 'default',
+      'font-size':'14px !important',
     },
     visible: {
       isVisible: true,
@@ -230,10 +231,12 @@ export class PopupComponent implements OnInit, AfterViewInit {
     '1240': {
       theme: {
         color: '#6C757D',
-        '--button-background-color': '#EAF1F8',
+        // '--button-background-color': '#EAF1F8',
         '--button-hover-color': '#DEE2E6',
         '--button-click-color': '#CED4DA',
         '--button-disabled-color': '#636363',
+        width:'20px !important',
+        height:'20px !important'
       },
       // theme: {
       //   'background-color': '#282B2E',

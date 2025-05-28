@@ -4,7 +4,8 @@
   justify-content: space-between;
   display: flex;
   font-size: 0.75rem;
-  color: #6c757d;
+  // color: #6c757d;
+  color: var(--global-label-color);
   font-family: Poppins;
   .label,
   .labelValue {
@@ -104,4 +105,5 @@
 
 .value {
   color: #495057 !important;
+  color: var(--global-value-color) !important;
 }

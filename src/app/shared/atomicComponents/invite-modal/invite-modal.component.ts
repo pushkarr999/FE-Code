@@ -179,7 +179,8 @@ export class InviteModalComponent {
       key: 'invite',
       theme: {
         stroke: 'transparent !important',
-        color: '#326EE9',
+        color: '#fff',
+        background:'#326EE9 !important',
         '--button-hover-color': '#F8F9FA',
         '--button-click-color': '#E9ECEF',
         '--button-disabled-color': '#000000',

@@ -32,8 +32,10 @@ export class MagicSeeMoreComponent {
     },
     '1240': {
       theme: {
+        width: '10px !important',
+        height: '10px !important',
         color: '#6C757D',
-        '--button-background-color': '#EAF1F8',
+        '--button-background-color': '#fff',
         '--button-hover-color': '#DEE2E6',
         '--button-click-color': '#CED4DA',
       },
@@ -89,14 +91,15 @@ export class MagicSeeMoreComponent {
     valRepresentation: 2,
     fIcon: 'selectSvg',
     theme: {
-      border: '#326EE9 1px solid !important',
+      // border: '#326EE9 1px solid !important',
       'margin-left': '24px',
       width: '76px !important',
       height: '32px !important',
       'border-radius': '4px !important',
-      color: '#326EE9',
       'font-family': 'Poppins',
-      // stroke: '#326EE9 !important',
+      stroke: '#fff !important',
+      color: '#fff !important',
+      background: 'var(--primary-color) !important'
     },
     name: 'Select',
     // cta: {

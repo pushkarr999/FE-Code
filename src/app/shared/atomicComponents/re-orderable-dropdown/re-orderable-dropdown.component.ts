@@ -1035,8 +1035,8 @@ export class ReOrderableDropdownComponent
       const openDialog = this.dialog.open(SeeMoreModalComponent, {
         // height: '75vh',
         // width: '60vw',
-        height: '75vh',
-        width: '75vw',
+        height: '80vh',
+        width: '60vw',
         data: data,
       });
 

@@ -12,10 +12,26 @@
   overflow: hidden;
   font-size: var(--button-font-size);
   font-family: "Poppins";
+  position: relative;
   // font-weight: var(--button-font-weight);
+  // color: var(--global-label-color);
+}
+.blueOutline{
+  background: #fff !important ;
+  color: #326ee9 !important;
+  stroke: #326ee9 !important;
+  fill: #326ee9 !important;
+}
+.blueFilled{
+background:#326ee9 !important ;
+color: #fff !important;
+stroke: white !important;
+fill: white !important;
+border: none !important;
 }
 .modalButton {
-  color: var(--modal-body);
+  // color: var(--modal-body);
+  color: var(--global-label-color);
   display: flex !important;
   align-items: center !important;
   justify-content: flex-start !important;
@@ -27,13 +43,13 @@
   color: #6C757D !important;
   // stroke: #adb5bd !important;
 }
-.buttonStyle:hover:not(.strokeClass) {
-  background-color: var(--button-hover-color);
-}
+// .buttonStyle:hover:not(.strokeClass) {
+//   background-color: var(--button-hover-color);
+// }
 
-.buttonStyle:active:not(.strokeClass) {
-  background-color: var(--button-click-color);
-}
+// .buttonStyle:active:not(.strokeClass) {
+//   background-color: var(--button-click-color);
+// }
 .disabled {
   background-color: black !important;
 }
@@ -181,3 +197,26 @@
 // ::ng-deep .matmenuContent .mat-mdc-menu-panel {
 //   margin-top: 5px !important;
 // }apply proper margin later
+
+
+
+
+.overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: black;
+  opacity: 0; /* Initially hidden */
+  transition: opacity 0.2s opacity 0.2s ease;
+  border-radius: 2px; /* To match the button's rounded corners */
+}
+
+.buttonStyle:hover .overlay {
+  opacity: 0.08; /* 8% opacity on hover */
+}
+
+.buttonStyle:active .overlay {
+  opacity: 0.16; /* 16% opacity on active state */
+}

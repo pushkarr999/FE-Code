@@ -131,7 +131,8 @@ input {
   // max-width: 23ch;
   // justify-content: space-between;
   align-items: center;
-  color: #6c757d;
+  color: var(--global-label-color);
+  // color: #6c757d;
   font-family: Poppins;
   font-size: 12px;
 }
@@ -154,5 +155,7 @@ input {
 
 .captionValue {
   color: inherit;
-  color: #495057;
+  // color: #495057;
+  color: var(--global-value-color);
+
 }

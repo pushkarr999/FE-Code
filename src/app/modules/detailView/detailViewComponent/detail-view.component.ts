@@ -3672,7 +3672,7 @@ export class DetailViewComponent implements OnInit, OnDestroy {
       //-------------------------------------------------------
 
       const addWidgetDialog = this.dialog.open(AddWidgetModalComponent, {
-        height: '75vh',
+        height: '80vh',
         width: '60vw',
         data: modalData,
       });

@@ -74,8 +74,10 @@ export class AddRecourceModalComponent {
     edit: { isEditable: true },
     '1240': {
       theme: {
+        width: '22px !important',
+        height: '22px !important',
         color: '#6C757D',
-        '--button-background-color': '#EAF1F8',
+        '--button-background-color': '#fff',
         '--button-hover-color': '#DEE2E6',
         '--button-click-color': '#CED4DA',
       },
@@ -86,13 +88,14 @@ export class AddRecourceModalComponent {
       // },
       valRepresentation: 2,
       fIcon: 'modalcross',
-      name: '',
+      name: 'Add',
       visibility: 1,
       edit: { isEditable: true },
       stroke: false,
       white: true,
       elementType: 11,
     },
+    // name:''
   };
 
   sample = {
@@ -124,38 +127,43 @@ export class AddRecourceModalComponent {
   };
 
   addBtn = {
-    valRepresentation: 2,
-    fIcon: 'addIcon',
-    theme: {
-      border: '#326EE9 1px solid !important',
-      'margin-left': '24px',
-      width: '61px !important',
-      height: '32px !important',
-      'border-radius': '4px !important',
-      color: '#326EE9',
-      'font-family': 'Poppins',
-      stroke: '#326EE9 !important',
-    },
-    name: 'Add',
-    cta: {
-      click: {
-        type: 1,
-        detail: {
-          url: 'addResource',
-          view: 'detail',
-          data: {
-            params: {
-              resourceId: 'addResource',
-              collection: 'devices',
+    1240:{
+      valRepresentation: 2,
+      fIcon: 'addIcon',
+      theme: {
+        // border: '#326EE9 1px solid !important',
+        // 'margin-left': '24px',
+        width: '61px !important',
+        height: '32px !important',
+        'border-radius': '4px !important',
+        'font-family': 'Poppins',
+        stroke: '#fff !important',
+        color: '#fff !important',
+        background: 'var(--primary-color) !important'
+      },
+      name: 'Add',
+      cta: {
+        click: {
+          type: 1,
+          detail: {
+            url: 'addResource',
+            view: 'detail',
+            data: {
+              params: {
+                resourceId: 'addResource',
+                collection: 'devices',
+              },
             },
           },
         },
-      },
     },
     edit: { isEditable: true },
     key: 'fields.addResource',
     _id: '00000000',
     fieldviews_id: '00000000',
+    },
+    name: 'Add',
+
   };
   dataSource: any = [
     // {

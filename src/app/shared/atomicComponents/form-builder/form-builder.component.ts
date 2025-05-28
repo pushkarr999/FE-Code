@@ -1069,7 +1069,7 @@ export class FormBuilderComponent implements OnInit, OnChanges {
           disableDrag:
             this.magicModeEnabled && !this.inMagicModal ? false : true,
           disableResize: true,
-          cellHeight: 40,
+          cellHeight: 48,
           margin: 0,
           minRow: totalHeight + 1,
           maxRow: totalHeight + 1,
@@ -1270,7 +1270,7 @@ export class FormBuilderComponent implements OnInit, OnChanges {
                 );
                 this.renderer.removeStyle(formElement, 'border');
                 const openDialog = this.dialog.open(AddRecourceModalComponent, {
-                  height: '75vh',
+                  height: '80vh',
                   width: '60vw',
                   data: {
                     ...data,

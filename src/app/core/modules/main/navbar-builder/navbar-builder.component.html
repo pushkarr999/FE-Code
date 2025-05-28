@@ -24,7 +24,7 @@
         }"
         >
     
-        <ng-container *ngFor="let item of sortedGridsterPolicy">
+        <ng-container *ngFor="let item of sortedGridsterPolicy; let i = index ">
             <div
             class="item"
             *ngIf="
@@ -41,7 +41,7 @@
                 (item.value['1240'] !== undefined &&
                 VAL_REPRESENTATION[item.value['1240'].valRepresentation] !== 'HEADING') ? inlinePadding == 0
                     ? 'dont-apply'
-                    : 'calc(100% - ' + inlinePadding + 'rem) ' : '',
+                    : 'calc(100% - ' + inlinePadding*2 + 'rem + 3px) ' : '',
     
                 'padding-left': item.value &&
                 item.value['1240'] &&
@@ -122,7 +122,8 @@
                     VAL_REPRESENTATION[item.value['1240'].valRepresentation] ===
                     'HEADING'
                 "
-    
+                [ngStyle]="{'margin-top': i==0? '-20px' : null}"
+                
                 [ngClass]="{
                 invisibleFieldGradient:
                     magicModeEnabled &&

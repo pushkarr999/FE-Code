@@ -577,11 +577,11 @@ export class MagicDropdownComponent implements OnChanges {
     };
 
     const seeMore = this.dialog.open(MagicSeeMoreComponent, {
-      // height: '75vh',
-      // width: '60vw',
-      height: '80%', // 55rem
-      width: '79%', // 35rem
-      panelClass: 'custom-panel-class',
+      height: '80vh',
+      width: '60vw',
+      // height: '80%', // 55rem
+      // width: '79%', // 35rem
+      // panelClass: 'custom-panel-class',
       data: data,
     });
 

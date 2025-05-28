@@ -487,7 +487,7 @@ export class FilterComponent {
       this.apiData['expr_user'] = this.policy.expr.user;
     }
     const openDialog = this.dialog.open(SearchSeeMoreComponent, {
-      height: '75vh',
+      height: '80vh',
       width: '60vw',
       data: {
         data: this.apiData,

@@ -38,12 +38,12 @@
   align-items: center;
   flex-wrap: wrap;
   margin-inline: 1rem;
-  padding-bottom: 8px;
+  // padding-bottom: 8px;
 }
 
 .formTitleNew {
   // font-size: 0.75rem;
-  font-size: 14px;
+  font-size: 12px;
   font-weight: 600;
   line-height: 130%;
   // color: var(--body-title, #212529);
@@ -92,7 +92,7 @@
 .emptyState {
   position: relative;
   padding-left: 1rem;
-  padding-top: 1rem;
+  padding-top: 8px;
   // top: 150%;
   font-size: 12px;
   font-weight: 400;
