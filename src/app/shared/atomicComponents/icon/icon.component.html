@@ -50,7 +50,7 @@
           : '',
         (element.edit && !element.edit?.isEditable) || isPreview
           ? 'disabled'
-          : '',
+          : ''
       ]"
     ></mat-icon>
 
@@ -71,7 +71,7 @@
           : '',
         (element.edit && !element.edit?.isEditable) || isPreview
           ? 'disabled'
-          : '',
+          : ''
       ]"
     ></mat-icon>
 
@@ -98,6 +98,7 @@
       (element.edit && !element.edit?.isEditable) || isPreview
         ? 'disabled'
         : '',
+      flipIcon ? 'flipIcon' : ''
     ]"
     class="hoverStates"
   ></mat-icon>
@@ -125,7 +126,7 @@
       isMenuOpen
     "
     [ngClass]="[
-      gridKey == 'navBarFooter' ? 'heightClassFooter' : 'heightClass',
+      gridKey == 'navBarFooter' ? 'heightClassFooter' : 'heightClass'
     ]"
     [gridsterPolicy]="element['1240'].childs"
     [ngStyle]="{ height: menuRowHeight * 16 + 'px' }"

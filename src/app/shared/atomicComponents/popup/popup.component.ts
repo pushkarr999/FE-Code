@@ -37,7 +37,7 @@ export class PopupComponent implements OnInit, AfterViewInit {
     private snackBar: MatSnackBar,
     private commonService: CommonService,
     private backendService: BackendService,
-    private socketService: SocketService,
+    private socketService: SocketService
   ) {}
   noOfColumns: number = 30;
   fixedRowHeight: number = 16;
@@ -641,7 +641,7 @@ export class PopupComponent implements OnInit, AfterViewInit {
           this.commonService.setDatainMagicNavbar(
             this.elementData.key,
             newCode,
-            'update',
+            'update'
           );
           this.dialogRef.close();
           return;
@@ -649,7 +649,7 @@ export class PopupComponent implements OnInit, AfterViewInit {
           console.log(
             'NEW CODE BEFORE PARSE',
             structuredClone(newCode),
-            typeof structuredClone(newCode),
+            typeof structuredClone(newCode)
           );
 
           let value;
@@ -689,7 +689,7 @@ export class PopupComponent implements OnInit, AfterViewInit {
           console.log(
             'NEW CODE BEFORE PARSE',
             structuredClone(newCode),
-            typeof structuredClone(newCode),
+            typeof structuredClone(newCode)
           );
         }
         let data: any = {
@@ -707,7 +707,7 @@ export class PopupComponent implements OnInit, AfterViewInit {
         });
         console.log(
           'LOGGING COLLECTION FIELDS DATA FOR POPUP',
-          collectionField,
+          collectionField
         );
         if (
           this.elementData?.apiData?.typeId != null &&
@@ -723,7 +723,7 @@ export class PopupComponent implements OnInit, AfterViewInit {
           data = {
             ...data,
             viewMapId: parseInt(
-              this.elementData?.viewmapId ? this.elementData?.viewmapId : '',
+              this.elementData?.viewmapId ? this.elementData?.viewmapId : ''
             )
               .toString()
               .padStart(8, '0'),
@@ -736,7 +736,7 @@ export class PopupComponent implements OnInit, AfterViewInit {
           typeof structuredClone(newCode),
           structuredClone(newCode),
           this.inputValue,
-          typeof this.inputValue,
+          typeof this.inputValue
         );
         if (
           (this.inputValue == undefined ||
@@ -748,7 +748,7 @@ export class PopupComponent implements OnInit, AfterViewInit {
             typeof newCode,
             newCode,
             typeof this.inputValue,
-            this.inputValue,
+            this.inputValue
           );
           this.dialogRef.close();
           this.commonService.setCodeUpdate(newCode);
@@ -777,7 +777,7 @@ export class PopupComponent implements OnInit, AfterViewInit {
             try {
               // Attempt to parse inputValue and newCode if they are valid JSON
               const parsedInputValue = JSON.parse(
-                JSON.stringify(this.inputValue),
+                JSON.stringify(this.inputValue)
               );
               const parsedNewCode = JSON.parse(newCode);
               console.log(
@@ -786,7 +786,7 @@ export class PopupComponent implements OnInit, AfterViewInit {
                 newCode,
                 typeof this.inputValue,
                 this.inputValue,
-                isDifferent,
+                isDifferent
               );
 
               // Compare the parsed objects
@@ -824,11 +824,11 @@ export class PopupComponent implements OnInit, AfterViewInit {
                 (result: any) => {
                   this.snackBar.openFromComponent(
                     ToasterComponent,
-                    showAPIStatus(result.data, result.message, 'Update'),
+                    showAPIStatus(result.data, result.message, 'Update')
                   );
                   this.dialogRef.close(fieldData);
                   this.commonService.setUpdateModalData(
-                    structuredClone(fieldData[0]),
+                    structuredClone(fieldData[0])
                   );
                   this.commonService.setCodeUpdate(newCode);
 
@@ -848,15 +848,15 @@ export class PopupComponent implements OnInit, AfterViewInit {
                     (fieldData = {
                       [this.elementData.apiData.key]: newCode,
                       _id: id,
-                    }),
+                    })
                   );
                 },
                 (error: any) => {
                   this.snackBar.openFromComponent(
                     ToasterComponent,
-                    showAPIStatus([], error.error.message, 'Update'),
+                    showAPIStatus([], error.error.message, 'Update')
                   );
-                },
+                }
               );
             } else {
               this.dialogRef.close();
@@ -879,7 +879,7 @@ export class PopupComponent implements OnInit, AfterViewInit {
             this.backendService.updateAPI(data).subscribe((result: any) => {
               this.snackBar.openFromComponent(
                 ToasterComponent,
-                showAPIStatus(result.data, result.message, 'Update'),
+                showAPIStatus(result.data, result.message, 'Update')
               );
               this.dialogRef.close(fieldData);
               this.commonService.setUpdateModalData(fieldData[0]);
@@ -893,7 +893,7 @@ export class PopupComponent implements OnInit, AfterViewInit {
               (error: any) => {
                 this.snackBar.openFromComponent(
                   ToasterComponent,
-                  showAPIStatus([], error.error.message, 'Update'),
+                  showAPIStatus([], error.error.message, 'Update')
                 );
               };
           }
@@ -905,13 +905,13 @@ export class PopupComponent implements OnInit, AfterViewInit {
             newCode,
             typeof this.inputValue,
             this.inputValue,
-            isDifferent,
+            isDifferent
           );
 
           try {
             // Attempt to parse inputValue and newCode if they are valid JSON
             const parsedInputValue = JSON.parse(
-              JSON.stringify(this.inputValue),
+              JSON.stringify(this.inputValue)
             );
             const parsedNewCode = JSON.parse(newCode);
 
@@ -960,14 +960,14 @@ export class PopupComponent implements OnInit, AfterViewInit {
               this.commonService.setDatainMagicNavbar(
                 this.elementData.key,
                 newCode,
-                'update',
+                'update'
               );
               this.dialogRef.close();
             } else {
               this.backendService.updateAPI(data).subscribe((result: any) => {
                 this.snackBar.openFromComponent(
                   ToasterComponent,
-                  showAPIStatus(result.data, result.message, 'Update'),
+                  showAPIStatus(result.data, result.message, 'Update')
                 );
                 this.dialogRef.close(fieldData);
                 this.commonService.setUpdateModalData(fieldData[0]);
@@ -977,7 +977,7 @@ export class PopupComponent implements OnInit, AfterViewInit {
                 (error: any) => {
                   this.snackBar.openFromComponent(
                     ToasterComponent,
-                    showAPIStatus([], error.error.message, 'Update'),
+                    showAPIStatus([], error.error.message, 'Update')
                   );
                 };
             }
@@ -998,7 +998,7 @@ export class PopupComponent implements OnInit, AfterViewInit {
             try {
               // Attempt to parse inputValue and newCode if they are valid JSON
               const parsedInputValue = JSON.parse(
-                JSON.stringify(this.inputValue),
+                JSON.stringify(this.inputValue)
               );
               const parsedNewCode = JSON.parse(newCode);
               console.log(
@@ -1007,7 +1007,7 @@ export class PopupComponent implements OnInit, AfterViewInit {
                 newCode,
                 typeof this.inputValue,
                 this.inputValue,
-                isDifferent,
+                isDifferent
               );
 
               // Compare the parsed objects
@@ -1045,7 +1045,7 @@ export class PopupComponent implements OnInit, AfterViewInit {
                 (result: any) => {
                   this.snackBar.openFromComponent(
                     ToasterComponent,
-                    showAPIStatus(result.data, result.message, 'Update'),
+                    showAPIStatus(result.data, result.message, 'Update')
                   );
                   this.dialogRef.close(fieldData);
                   this.commonService.setUpdateModalData(fieldData[0]);
@@ -1055,15 +1055,15 @@ export class PopupComponent implements OnInit, AfterViewInit {
                     (fieldData = {
                       [this.elementData.apiData.key]: newCode,
                       _id: id,
-                    }),
+                    })
                   );
                 },
                 (error: any) => {
                   this.snackBar.openFromComponent(
                     ToasterComponent,
-                    showAPIStatus([], error.error.message, 'Update'),
+                    showAPIStatus([], error.error.message, 'Update')
                   );
-                },
+                }
               );
             } else {
               this.dialogRef.close();

@@ -22,6 +22,7 @@ import FieldInterface from 'src/app/utilities/interfaces/field.interface';
 export class IconComponent implements OnDestroy {
   @Input() element!: FieldInterface;
   @Input() selected: any;
+  @Input() flipIcon: any;
   @Input() resourceId: string = '';
   @Input() canvasId: string = '';
   @Input() magicModeEnabled: boolean = false;
@@ -40,10 +41,7 @@ export class IconComponent implements OnDestroy {
   @ViewChild(MatMenuTrigger) trigger!: MatMenuTrigger;
   fullScreenSubscription!: Subscription;
 
-  constructor(
-    private commonService: CommonService,
-    private router: Router,
-  ) {}
+  constructor(private commonService: CommonService, private router: Router) {}
   ngOnDestroy() {
     if (this.tableCardAffectedChangesSubscription) {
       this.tableCardAffectedChangesSubscription.unsubscribe();
@@ -90,7 +88,7 @@ export class IconComponent implements OnDestroy {
             this.element.name,
             table._id,
             this.rowId,
-            this.tableId,
+            this.tableId
           );
           if (table._id == this.tableId) {
             table.fValue.forEach((row: any) => {
@@ -124,7 +122,7 @@ export class IconComponent implements OnDestroy {
     return (
       this.element['1240'].childs &&
       (Object.values(this.element['1240'].childs).some(
-        (child: any) => child['1240'].isVisible == true,
+        (child: any) => child['1240'].isVisible == true
       ) as any)
     );
   }

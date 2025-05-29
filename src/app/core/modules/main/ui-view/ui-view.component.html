@@ -1,9 +1,90 @@
 <div class="uiViewComponent">
-  <!-- ACTIVE PAGE -{{ activePage }}- -->
-
-  <div class="uiViewGrid" [ngStyle]="{ 'grid-template-areas': gridTemplate }">
-    <ng-container *ngFor="let item of gridsterPolicy | keyvalue">
-      <app-label-text
+  <div class="uiViewGrid">
+    <!-- <ng-container *ngFor="let item of gridsterPolicy | keyvalue"> -->
+    <ng-container *ngIf="viewType == 1">
+      <div class="firstRow row">
+        <div class="firstHalf">
+          <app-label-text
+            [showToolTip]="true"
+            [item]="titleField"
+          ></app-label-text>
+        </div>
+        <div class="secondHalf">
+          <!-- style="
+            grid-area: addButton;
+            display: flex;
+            justify-content: end;
+            margin-right: 1.5rem;
+          " -->
+          <!-- *ngIf="item.value.key?.includes('add') && item.value.key != 'addWidget'" -->
+          <!-- *ngIf="item.value.key?.includes('actionButton')" -->
+          <app-button
+            style="grid-area: actionButton"
+            [element]="actionButton"
+          ></app-button>
+          <app-button [element]="addButton"></app-button>
+        </div>
+      </div>
+      <div class="secondRow row">
+        <div class="firstHalf" style="width: 50%">
+          <app-filter
+            style="margin-left: 1.5rem"
+            class="filterHeight"
+            [element]="searchBoxField"
+            [policy]="searchBoxField"
+            [sourceFieldView]="sourceFieldView"
+          ></app-filter>
+        </div>
+        <div class="secondHalf">
+          <app-paginator [element]="paginatorField"></app-paginator>
+        </div>
+      </div>
+    </ng-container>
+    <ng-container *ngIf="viewType == 2">
+      <div class="firstRow row">
+        <div class="firstHalf">
+          <app-label-text
+            [showToolTip]="true"
+            [item]="titleField"
+          ></app-label-text>
+        </div>
+        <div class="secondHalf">
+          <app-button [element]="goToDetailPage"></app-button>
+          <app-button [element]="secondaryButton"></app-button>
+          <app-button
+            *ngIf="
+              saveButton && saveButton['1240'] && saveButton['1240']?.isVisible
+            "
+            [element]="saveButton"
+          ></app-button>
+        </div>
+      </div>
+    </ng-container>
+    <ng-container *ngIf="viewType == 4">
+      <div class="firstRow row">
+        <div class="firstHalf">
+          <app-label-text
+            [showToolTip]="true"
+            [item]="titleField"
+          ></app-label-text>
+        </div>
+        <div class="secondHalf">
+          <app-button [element]="addButton"></app-button>
+          <app-button
+            *ngIf="
+              saveButton && saveButton['1240'] && saveButton['1240']?.isVisible
+            "
+            [element]="saveButton"
+          ></app-button>
+          <!-- *ngIf="item.value.key == 'toggleEditMode'" -->
+          <app-toggle
+            [showToolTip]="true"
+            [element]="toggleButton"
+          ></app-toggle>
+        </div>
+      </div>
+    </ng-container>
+    <!--  <app-label-text
         *ngIf="item.value.key == 'textTitle' || item.value.key == 'name'"
         [showToolTip]="true"
         style="grid-area: name"
@@ -57,11 +138,8 @@
         style="grid-area: fetch"
         *ngIf="item.value.key == 'fetch'"
         [element]="item.value"
-      ></app-button>
+      ></app-button> -->
 
-      <!-- [savedFilter]="keysWithOperators"
-            [isInsideTableCard]="isInsideTableCard"
-            [sourceFieldView]="sourceFieldView" -->
-    </ng-container>
+    <!-- </ng-container> -->
   </div>
 </div>

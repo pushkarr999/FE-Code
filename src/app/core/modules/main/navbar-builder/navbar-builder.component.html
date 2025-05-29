@@ -32,19 +32,18 @@
         style="padding-bottom: 4px"
         [ngStyle]="{
           width:
-            inlinePadding == 0
+          item.value &&
+          item.value['1240'] &&
+          (item.value['1240'] !== undefined &&
+          VAL_REPRESENTATION[item.value['1240'].valRepresentation] !== 'HEADING') ? inlinePadding == 0
               ? 'dont-apply'
-              : 'calc(100% - ' + 2 * inlinePadding + 'rem) ',
+              : 'calc(100% - ' + inlinePadding*2 + 'rem + 3px) ' : '',
 
-          'padding-left':
-            item.value &&
-            item.value['1240'] &&
-            item.value['1240'] !== undefined &&
-              VAL_REPRESENTATION[item.value['1240'].valRepresentation] !==
-                'HEADING'
-              ? inlinePadding + 'rem'
-              : '',
-        }"
+          'padding-left': item.value &&
+          item.value['1240'] &&
+          (item.value['1240'] !== undefined &&
+          VAL_REPRESENTATION[item.value['1240'].valRepresentation] !== 'HEADING') ? (inlinePadding) + 'rem' : '',
+      }"
       >
         <ng-container
           *ngIf="
@@ -203,7 +202,7 @@
     [ngClass]="[
       autoHeight ? 'noScroll' : 'fullHeight',
       isListView ? 'fullHeight' : '',
-      inlinePadding > 0 ? 'scroll' : '',
+      inlinePadding > 0 ? 'scroll' : ''
     ]"
     *ngIf="gridsterPolicy"
     [id]="element && element.key ? element.key : viewMapId"
@@ -320,8 +319,8 @@
             item.value &&
             item.value['1240'] &&
             item.value['1240'] !== undefined &&
-              ((magicModeEnabled && !item.value['1240'].isVisible) ||
-                item.value['1240'].isVisible)
+            ((magicModeEnabled && !item.value['1240'].isVisible) ||
+              item.value['1240'].isVisible)
           "
         >
           <div

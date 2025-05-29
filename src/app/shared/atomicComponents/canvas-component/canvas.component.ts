@@ -162,6 +162,9 @@ export class CanvasComponent implements OnInit, OnDestroy, AfterViewInit {
             this.element.childs[key + Math.random() * 1000] = addWidget[key];
         });
       });
+    window.addEventListener('resize', () =>
+      this.updateSvgBackgroundSize(this.grid)
+    );
   }
   ngOnDestroy(): void {
     this.addWidgetListener?.unsubscribe();
@@ -176,6 +179,9 @@ export class CanvasComponent implements OnInit, OnDestroy, AfterViewInit {
 
   ngAfterViewInit(): void {
     this.initializeGridStack();
+    setTimeout(() => {
+      this.updateSvgBackgroundSize(this.grid);
+    }, 1000);
   }
   onSubmit(): void {}
   getObjectValues(obj: FieldInterface): any[] {
@@ -260,6 +266,7 @@ export class CanvasComponent implements OnInit, OnDestroy, AfterViewInit {
 
   gridstackEventListener() {
     this.grid.on('change', (event: Event, items: GridStackNode[]) => {
+      this.updateSvgBackgroundSize(this.grid);
       console.log('These are change event');
       // window.dispatchEvent(new Event('resize'));
       let changedItems: any = {};
@@ -274,6 +281,7 @@ export class CanvasComponent implements OnInit, OnDestroy, AfterViewInit {
 
       this.canvasFieldChanged(changedItems);
     });
+    this.grid.on('resizestop', () => this.updateSvgBackgroundSize(this.grid));
   }
 
   canvasFieldChanged(changedItem: any) {
@@ -411,4 +419,24 @@ export class CanvasComponent implements OnInit, OnDestroy, AfterViewInit {
     // Assuming each item has a unique fieldviews_id or key
     return item.fieldviews_id;
   }
+
+  updateSvgBackgroundSize(grid: any) {
+    const container: any = document.querySelector('.grid-stack.canvasBody');
+    console.log('containerss before', container, grid);
+
+    if (!container || !grid) return;
+
+    const colCount = grid.getColumn();
+    const containerWidth = container.clientWidth;
+
+    const cellWidth = containerWidth / colCount;
+    const rowHeight = parseFloat(grid.opts.cellHeight) || 60;
+
+    console.log('containerss', container, grid, cellWidth, rowHeight);
+
+    // Set new background-size based on current cell size
+    container.style.backgroundSize = `${cellWidth}px ${rowHeight}px`;
+  }
+
+  //browser window event listener to update background size on resize
 }

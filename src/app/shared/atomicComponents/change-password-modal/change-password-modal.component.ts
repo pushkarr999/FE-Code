@@ -22,14 +22,14 @@ export class ChangePasswordModalComponent {
     private commonService: CommonService,
     private backendService: BackendService,
     private router: Router,
-    private snackBar: MatSnackBar,
+    private snackBar: MatSnackBar
   ) {}
   updateClicked($event: Event) {
     let isNewPassProper = this.checkPasswordRegex();
     console.log(
       'Update clicked',
       this.newPasswordElement.fValue,
-      isNewPassProper,
+      isNewPassProper
     );
     if (!isNewPassProper) {
       this.snackBar.openFromComponent(ToasterComponent, {
@@ -63,8 +63,8 @@ export class ChangePasswordModalComponent {
         ToasterComponent,
         showAPIStatus(
           [],
-          'Please enter password that is not matching with the current password',
-        ),
+          'Please enter password that is not matching with the current password'
+        )
       );
       return;
     } else if (isNewPassProper && this.currentPasswordElement.fValue != '') {
@@ -92,8 +92,8 @@ export class ChangePasswordModalComponent {
             showAPIStatus(
               result.data || [{ isSuccess: true }],
               result.body.message,
-              'changePassword',
-            ),
+              'changePassword'
+            )
           );
           this.dialogRef.close();
           localStorage.clear();
@@ -112,9 +112,9 @@ export class ChangePasswordModalComponent {
           // }
           this.snackBar.openFromComponent(
             ToasterComponent,
-            showAPIStatus([], error.error.message, 'changePassword'),
+            showAPIStatus([], error.error.message, 'changePassword')
           );
-        },
+        }
       );
 
       // this.snackBar.openFromComponent(
@@ -131,7 +131,7 @@ export class ChangePasswordModalComponent {
     } else if (this.currentPasswordElement.fValue == '') {
       this.snackBar.openFromComponent(
         ToasterComponent,
-        showAPIStatus([], 'Current Password field is mandatory.'),
+        showAPIStatus([], 'Current Password field is mandatory.')
       );
       return;
     }
@@ -156,8 +156,8 @@ export class ChangePasswordModalComponent {
           showAPIStatus(
             result.data || [{ isSuccess: true }],
             result.body.message,
-            'mail',
-          ),
+            'mail'
+          )
         );
         this.dialogRef.close();
         this.router.navigateByUrl('/verifyMail');
@@ -165,9 +165,9 @@ export class ChangePasswordModalComponent {
       (error: any) => {
         this.snackBar.openFromComponent(
           ToasterComponent,
-          showAPIStatus([], error.error.message, 'mail'),
+          showAPIStatus([], error.error.message, 'mail')
         );
-      },
+      }
     );
   }
   forgotPassBtn = {
@@ -175,6 +175,7 @@ export class ChangePasswordModalComponent {
     name: 'Forgot Password',
     key: 'forgotPassword',
     '1240': {
+      isVisible: true,
       name: 'Forgot Password',
       key: 'forgotPassword',
       theme: {
@@ -192,6 +193,7 @@ export class ChangePasswordModalComponent {
   };
   currentPasswordElement = {
     '1240': {
+      isVisible: true,
       valRepresentation: 29,
       layout: {
         rows: 1,
@@ -219,6 +221,7 @@ export class ChangePasswordModalComponent {
   };
   newPasswordElement = {
     '1240': {
+      isVisible: true,
       valRepresentation: 29,
       layout: {
         rows: 1,
@@ -238,9 +241,9 @@ export class ChangePasswordModalComponent {
     },
     key: 'trpkqhocfr',
     name: 'New Password',
-    help: `• Minimum 8 and Maximum 24 Characters 
+    help: `• Minimum 8 and Maximum 24 Characters
              • Contains 1 uppercase and 1 lowercase letter
-             • Contains 1 number 
+             • Contains 1 number
              • Contains 1 special character`,
     edit: { isEditable: true },
     isVisible: true,
@@ -252,6 +255,7 @@ export class ChangePasswordModalComponent {
     name: 'Update',
     key: 'Update',
     '1240': {
+      isVisible: true,
       name: 'Update',
       key: 'Update',
       fIcon: 'saveBlue',

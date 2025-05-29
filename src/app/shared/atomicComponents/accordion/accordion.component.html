@@ -41,11 +41,8 @@
     </mat-expansion-panel-header>
     <ng-template matExpansionPanelContent>
       <ng-container *ngIf="!magicModeEnabled">
-        <div
-          [id]="element._id"
-          class="accordion"
-          style="background-color: #f7f7f7"
-        >
+        <!-- [id]="element._id" -->
+        <div class="accordion" style="background-color: #f7f7f7">
           <div
             class="emptyState"
             *ngIf="

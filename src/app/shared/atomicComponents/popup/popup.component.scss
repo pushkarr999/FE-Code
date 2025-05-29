@@ -28,9 +28,12 @@
   .popupFooterUC {
     height: 2.5rem;
     background-color: var(--modal-footer-color);
-    border-top: 1px solid #eaf1f8;
+    // border-top: 1px solid #eaf1f8;
     box-shadow: 0px 0px 6px 0px #00000040;
     position: relative;
+    display: flex;
+    justify-content: end;
+    align-items: center;
   }
 }
 
@@ -55,4 +58,22 @@
 
 .footerContainer {
   padding-top: 3px;
+}
+
+.closeButton {
+  height: 1rem;
+  width: 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.closeButton:hover {
+  background: var(--accordion-hover-color);
+}
+
+.closeButton:active {
+  background-color: var(--accordion-click-color);
 }

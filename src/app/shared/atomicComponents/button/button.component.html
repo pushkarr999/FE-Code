@@ -27,10 +27,10 @@
     element.key == 'applyFilter'
       ? 'applyFilter'
       : element.key == 'saveCurrentFilter'
-        ? 'save-current-filter'
-        : element.key == 'clearFilter'
-          ? 'clearFilter'
-          : '',
+      ? 'save-current-filter'
+      : element.key == 'clearFilter'
+      ? 'clearFilter'
+      : '',
     VAL_REPRESENTATION[
       element.valRepresentation || element['1240']?.valRepresentation
     ] == 'MODAL_BUTTON'
@@ -47,7 +47,7 @@
     VAL_REPRESENTATION[element['1240']?.valRepresentation] ==
     'BLUE_OUTLINE_BUTTON'
       ? 'blueOutline'
-      : '',
+      : ''
   ]"
 >
   <!-- asd -->
@@ -105,7 +105,7 @@
         ? 'button-text-color'
         : '',
       insideAccordion ? 'accordionButton' : '',
-      isEditable() || element['1240']?.disabled ? 'disabledButton' : '',
+      isEditable() || element['1240']?.disabled ? 'disabledButton' : ''
     ]"
     #labelContent
     [customToolTip]="tooltipText != undefined ? tooltipText : ''"
@@ -119,14 +119,12 @@
     [svgIcon]="'buttonLoader'"
   ></mat-icon>
 
-  <span
-    class="overlay"
-    *ngIf="
+  <!-- *ngIf="
       VAL_REPRESENTATION[
         element.valRepresentation || element['1240']?.valRepresentation
       ] !== 'MODAL_BUTTON'
-    "
-  >
+    " -->
+  <span class="overlay">
     <!-- &&
       (VAL_REPRESENTATION[
       element.valRepresentation || element['1240']?.valRepresentation
@@ -173,7 +171,7 @@
     style="fill: var(--modal-body); stroke: var(--modal-body)"
     [ngClass]="[
       insideAccordion ? 'accordionButton' : '',
-      ELEMENT_TYPES[elementType] === 'ICON_BUTTON' ? 'closeButtonSize' : '',
+      ELEMENT_TYPES[elementType] === 'ICON_BUTTON' ? 'closeButtonSize' : ''
     ]"
     [ngStyle]="{
       fill:
@@ -199,7 +197,7 @@
     [ngClass]="[
       element['1240']?.stroke ? 'strokeClass' : 'iconRegular',
       ELEMENT_TYPES[elementType] === 'ICON_BUTTON' ? 'closeButton' : '',
-      insideAccordion ? 'accordionButton' : '',
+      insideAccordion ? 'accordionButton' : ''
     ]"
     #labelContent
     [customToolTip]="tooltipText != undefined ? tooltipText : ''"
@@ -207,9 +205,7 @@
     {{ element.name }}
   </p>
 
-  <span
-    class="overlay"
-    *ngIf="
+  <!-- *ngIf="
       VAL_REPRESENTATION[
         element.valRepresentation || element['1240']?.valRepresentation
       ] !== 'MODAL_BUTTON' &&
@@ -219,9 +215,8 @@
         VAL_REPRESENTATION[
           element.valRepresentation || element['1240']?.valRepresentation
         ] == 'BLUE_OUTLINE_BUTTON')
-    "
-  >
-  </span>
+    " -->
+  <span class="overlay"> </span>
 
   <mat-icon
     *ngIf="isLoading"

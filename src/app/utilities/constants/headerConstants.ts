@@ -97,7 +97,6 @@ export const LISTVIEW_FIELDVIEW: any = {
       },
       theme: {
         border: '#6C757D 1px solid !important',
-        'margin-left': '24px',
         width: '104px !important',
         height: '32px !important',
         'border-radius': '4px !important',
@@ -195,7 +194,8 @@ export const GRAPHICAL_FIELVIEW: any = {
     },
     '1240': {
       theme: {
-        'margin-inline': '20px',
+        'margin-left': '20px',
+        'margin-right': '-18px',
       },
       edit: {
         isEditable: true,
@@ -210,19 +210,46 @@ export const GRAPHICAL_FIELVIEW: any = {
         },
       },
 
-      visibility: 2,
+      visibility: 3,
     },
   },
-  addWidget: {
+  saveDashboard: {
     '1240': {
-      fIcon: 'fullscreen',
+      fIcon: 'saveBlue',
       visibility: 2,
-      valRepresentation: 2,
+      valRepresentation: 68,
       name: 'Add',
       theme: {
         border: '#326EE9 1px solid !important',
         'margin-left': '24px',
         width: '72px !important',
+        height: '32px !important',
+        'border-radius': '4px !important',
+        color: '#326EE9',
+        'font-family': 'Poppins',
+        stroke: '#326EE9 !important',
+      },
+      isVisible: false,
+      cta: {
+        click: {
+          type: 0,
+          detail: {
+            url: 'saveDashboard',
+          },
+        },
+      },
+    },
+    name: 'Save',
+  },
+  addWidget: {
+    '1240': {
+      fIcon: 'fullscreen',
+      visibility: 2,
+      valRepresentation: 69,
+      name: 'Add',
+      theme: {
+        border: '#326EE9 1px solid !important',
+        'padding-inline': '24px',
         height: '32px !important',
         'border-radius': '4px !important',
         color: '#326EE9',
@@ -289,14 +316,53 @@ export const DETAIL_FIELDVIEW: any = {
       },
     },
   },
-  fetch: {
-    name: 'Fetch',
-
+  changePassword: {
+    name: 'Change Password',
     '1240': {
-      fIcon: 'fetch',
-      visibility: 2,
+      valRepresentation: 2,
+      fIcon: 'changePassword',
+      visible: {
+        isVisible: true,
+      },
+
       theme: {
-        width: '72px !important',
+        width: '150px !important',
+        height: '32px !important',
+        color: '#326EE9',
+        'font-family': 'Poppins',
+        fill: '#326EE9 !important',
+        gap: '3px',
+      },
+      isVisible: true,
+
+      cta: {
+        click: {
+          detail: {
+            url: 'changePassword',
+          },
+          type: 0,
+        },
+      },
+    },
+
+    cta: {
+      click: {
+        detail: {
+          url: 'changePassword',
+        },
+        type: 0,
+      },
+    },
+  },
+
+  export: {
+    name: 'Export',
+    '1240': {
+      valRepresentation: 2,
+      visible: {
+        isVisible: true,
+      },
+      theme: {
         height: '32px !important',
         color: '#326EE9',
         'font-family': 'Poppins',
@@ -304,17 +370,103 @@ export const DETAIL_FIELDVIEW: any = {
         'margin-left': '12px',
         gap: '3px',
       },
-      valRepresentation: 2,
       isVisible: true,
-      name: 'Fetch',
       cta: {
         click: {
           detail: {
-            url: 'globalFetch',
+            url: 'exportDetail',
           },
           type: 0,
         },
       },
+    },
+  },
+  fetch: {
+    name: 'Update',
+    '1240': {
+      cta: {
+        click: {
+          detail: {
+            url: 'updateAsset',
+          },
+          type: 0,
+        },
+      },
+      valRepresentation: 2,
+      fIcon: 'update',
+      visible: {
+        isVisible: true,
+      },
+      theme: {
+        height: '32px !important',
+        color: '#326EE9',
+        'font-family': 'Poppins',
+        stroke: '#326EE9 !important',
+        'margin-left': '12px',
+        gap: '3px',
+      },
+      isVisible: true,
+    },
+  },
+  publishAsset: {
+    name: 'Publish',
+    '1240': {
+      valRepresentation: 2,
+      fIcon: 'publish',
+      cta: {
+        click: {
+          type: 0,
+          detail: {
+            url: 'publishAsset',
+          },
+        },
+      },
+      theme: {
+        width: '87px !important',
+        height: '32px !important',
+        'border-radius': '4px !important',
+        color: '#326EE9',
+        'font-family': 'Poppins',
+        stroke: '#326EE9 !important',
+      },
+      visible: {
+        isVisible: true,
+      },
+      isVisible: true,
+    },
+    affected: [
+      {
+        action: [0],
+        dependentFields: ['00022631'],
+        expr: 'function editable(data){\n   let isEdit = true;\n    if(data[\'_id\'] == null){\n        isEdit = false\n    }\n  const returnValue={"edit.isEditable": isEdit,"1240.isVisible": isEdit};  console.log(\'$tabHIDE\',data,returnValue);  return returnValue \n}',
+      },
+    ],
+  },
+  navigatetoDetail: {
+    name: 'Detail',
+    '1240': {
+      valRepresentation: 2,
+      visible: {
+        isVisible: true,
+      },
+
+      cta: {
+        click: {
+          type: 0,
+          detail: {
+            url: 'navigateToDeviceDetailPage',
+          },
+        },
+      },
+      theme: {
+        height: '32px !important',
+        'border-radius': '4px !important',
+        color: '#326EE9',
+        'font-family': 'Poppins',
+        stroke: '#326EE9 !important',
+        'margin-right': '1.5rem',
+      },
+      isVisible: true,
     },
   },
 };

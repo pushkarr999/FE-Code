@@ -13,7 +13,7 @@ export class DeleteFilterModalComponent {
     public dialogRef: MatDialogRef<DeleteFilterModalComponent>,
     private router: Router,
     @Inject(MAT_DIALOG_DATA) public data: any,
-    private activatedRoute: ActivatedRoute,
+    private activatedRoute: ActivatedRoute
   ) {}
   // @Input() element!:any;
   modalType!: string;
@@ -36,6 +36,7 @@ export class DeleteFilterModalComponent {
         'font-family': 'poppins',
         'font-weight': '400',
       },
+      isVisible: true,
       fIcon: 'magicDelete',
       valRepresentation: 2,
     },
@@ -51,7 +52,7 @@ export class DeleteFilterModalComponent {
           this.collection = params['collection'];
           // this.viewMapKey =
         }
-      },
+      }
     );
   }
 

@@ -3,16 +3,8 @@
     <div class="headerContainer">
       <app-label-text [item]="headerPolicyUC"></app-label-text>
       <!-- <app-button (click)="close()" [element]="closePolicyUC"></app-button> -->
-      <div
-        style="
-          height: 1rem;
-          width: 1rem;
-          display: flex;
-          align-items: center;
-          justify-content: center;
-        "
-      >
-        <mat-icon style="stroke: black; width: 10px" svgIcon="modalcross">
+      <div class="closeButton" (click)="close()">
+        <mat-icon style="stroke: #535a61; width: 10px" svgIcon="modalcross">
         </mat-icon>
       </div>
     </div>
