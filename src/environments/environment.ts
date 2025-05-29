@@ -3,7 +3,7 @@ export const environment = {
   // backendUrl: 'http://localhost:3001/api/',
   // backendUrl: 'http://localhost:3009/api/',
   // backendUrl: 'https://app.eazyiot.in/api/',
-  backendUrl: 'http://192.168.102.179:3001/api/',
+  backendUrl: 'http://192.168.102.36:3002/api/',
   // backendUrl: 'https://app.eazyiot.in/api/',
   // backendUrl: 'https://uatapp.eazyiot.in/api/',
   // backendUrl: 'https://uatadmin.eazyiot.in/api/',
