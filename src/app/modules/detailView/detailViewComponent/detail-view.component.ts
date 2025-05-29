@@ -26,6 +26,7 @@ import {
   LOADER_FALLBACK_TIMEOUT,
   HARDCODE_AFFECTED,
   WIDGET_AFFECTED_KEYS,
+  FORM_KEYS_FOR_WIDGET_AFFECTED,
 } from 'src/app/utilities/constants/constants';
 import {
   addAffectee,
@@ -422,16 +423,17 @@ export class DetailViewComponent implements OnInit, OnDestroy {
               break;
           }
         }
-        console.log(
-          'affected triggered hardcode',
-          structuredClone(element),
-          WIDGET_AFFECTED_KEYS.includes(element.type)
-        );
         const delay = element.action == 'load' ? 100 : 0;
 
         (delay ? setTimeout : (fn: any) => fn())(() => {
           // your code here
           if (element.type != 'valuechange') {
+            console.log(
+              'affected triggered hardcode',
+              structuredClone(element),
+              /^src\d+$/.test(element.changed),
+              WIDGET_AFFECTED_KEYS.includes(element.type)
+            );
             if (
               element.changed == 'reprtResSrc' &&
               element.type == 'meterlog'
@@ -1449,7 +1451,7 @@ export class DetailViewComponent implements OnInit, OnDestroy {
 
               return [undefined, false]; // Key not found
             }
-
+            let formKey = FORM_KEYS_FOR_WIDGET_AFFECTED[element.type];
             if (
               /^src\d+$/.test(element.changed) &&
               WIDGET_AFFECTED_KEYS.includes(element.type)
@@ -1483,10 +1485,12 @@ export class DetailViewComponent implements OnInit, OnDestroy {
                 }
               }
 
+              let formKey = FORM_KEYS_FOR_WIDGET_AFFECTED[element.type];
+
               if (element.action == 'change') {
                 //THIS CODE IS FOR CLEARING OF VALUES
                 const affectedField: any = {
-                  [`srcTyp${index}`]: { value: '' },
+                  [`srcTyp${index}`]: { value: [] },
                   [`resExpr${index}`]: { value: '' },
                   [`resId${index}`]: { value: [] },
                   [`params${index}`]: { value: '' },
@@ -1505,11 +1509,13 @@ export class DetailViewComponent implements OnInit, OnDestroy {
                   this.data[key] = affectedField[key].value;
                   let getNewFormValue =
                     this.commonService.getGlobalFormValue().newValue[
-                      'dataconfigurationgauge'
+                      `${formKey[index]}`
                     ] || {};
+
                   getNewFormValue[key] = affectedField[key].value;
+
                   this.commonService.setGlobalFormNewValue(
-                    'dataconfigurationgauge',
+                    `${formKey[index]}`,
                     getNewFormValue
                   );
                   this.commonService.setHardCodeAffected({
@@ -1539,20 +1545,25 @@ export class DetailViewComponent implements OnInit, OnDestroy {
                   this.gridsterPolicy['body'],
                   key
                 );
-                console.log("Src change detected", srcTypeField,matchingType12)
+                console.log(
+                  'Src change detected',
+                  srcTypeField,
+                  matchingType12
+                );
                 if (srcTypeField && matchingType12) {
                   srcTypeField.edit.isEditable =
                     matchingType12['dbConfig']?.['collectionType'];
-                  srcTypeField['1240'].edit.isEditable =
-                    matchingType12['dbConfig']?.['collectionType'];
+                  // srcTypeField['1240'].edit.isEditable =
+                  //   matchingType12['dbConfig']?.['collectionType'];
                 }
                 let getNewFormValue =
                   this.commonService.getGlobalFormValue().newValue[
-                    'dataconfigurationgauge'
+                    `${formKey[index]}`
                   ] || {};
-                getNewFormValue[`srcTyp${index}`] = {};
+                getNewFormValue[`srcTyp${index}`] = [];
+
                 this.commonService.setGlobalFormNewValue(
-                  'dataconfigurationgauge',
+                  `${formKey[index]}`,
                   getNewFormValue
                 );
                 key = `resExpr${index}`;
@@ -1562,18 +1573,21 @@ export class DetailViewComponent implements OnInit, OnDestroy {
                 );
                 // if (element.value) {
                 // resExprField['dbConfig']['source'] = matchingType12?.key;
-
-                resExprField.relation.expr = `typeId in [${typeId?.map(
-                  (item: any) => {
-                    return `'${item?._id || item?.key || item}'`;
-                  }
-                )}] and dbConfig.source in ['${
-                  matchingType12?.key
-                }'] and key nin ['check','name','_id']`;
+                if (typeId && Array.isArray(typeId) && typeId.length > 0) {
+                  resExprField.relation.expr = `typeId in [${typeId?.map(
+                    (item: any) => {
+                      return `'${item?._id || item?.key || item}'`;
+                    }
+                  )}] and dbConfig.source in ['${
+                    matchingType12?.key
+                  }'] and key nin ['check','name','_id']`;
+                } else {
+                  resExprField.relation.expr = `dbConfig.source in ['${matchingType12?.key}'] and key nin ['check','name','_id']`;
+                }
                 // }
               } else if (element.action == 'load') {
                 const affectedField: any = {
-                  [`srcTyp${index}`]: { value: '' },
+                  [`srcTyp${index}`]: { value: [] },
                   [`resExpr${index}`]: { value: '' },
                   [`resId${index}`]: { value: [] },
                   [`params${index}`]: { value: '' },
@@ -1625,13 +1639,17 @@ export class DetailViewComponent implements OnInit, OnDestroy {
                 );
                 resId1Fields.relation.source = matchingType12?.key;
 
-                resExprField.relation.expr = `typeId in [${typeId?.map(
-                  (item: any) => {
-                    return `'${item?._id || item?.key || item}'`;
-                  }
-                )}] and dbConfig.source in ['${
-                  matchingType12?.key
-                }'] and key nin ['check','name','_id']`;
+                if (typeId && Array.isArray(typeId) && typeId.length > 0) {
+                  resExprField.relation.expr = `typeId in [${typeId?.map(
+                    (item: any) => {
+                      return `'${item?._id || item?.key || item}'`;
+                    }
+                  )}] and dbConfig.source in ['${
+                    matchingType12?.key
+                  }'] and key nin ['check','name','_id']`;
+                } else {
+                  resExprField.relation.expr = `dbConfig.source in ['${matchingType12?.key}'] and key nin ['check','name','_id']`;
+                }
               }
             } else if (
               /^srcTyp\d+$/.test(element.changed) &&
@@ -1668,13 +1686,17 @@ export class DetailViewComponent implements OnInit, OnDestroy {
                 this.gridsterPolicy['body'],
                 key
               );
-              resId1Fields.relation.expr = `typeId in [${element.value.map(
+              this.commonService.setHardCodeAffected({
+                type: 'valuechange',
+                value: '',
+                key: key,
+              });
+              let callKey = matchingType12?.key?.slice(0, -1) + 'types_id';
+              resId1Fields.relation.expr = `${callKey} in [${element.value.map(
                 (item: any) => {
                   return `'${item?._id || item?.key || item}'`;
                 }
-              )}] and dbConfig.source in ['${
-                matchingType12?.key
-              }'] and key nin ['check','name','_id']`;
+              )}]`;
               key = `resExpr${index}`;
               let resExprField = findObjectByKey(
                 this.gridsterPolicy['body'],
@@ -1824,11 +1846,12 @@ export class DetailViewComponent implements OnInit, OnDestroy {
               this.data[key] = value;
               let getNewFormValue =
                 this.commonService.getGlobalFormValue().newValue[
-                  'dataconfigurationgauge'
+                  `${formKey[index]}`
                 ] || {};
               getNewFormValue[key] = value;
+              // console.log("GET FORM KEY",formKey[index]);
               this.commonService.setGlobalFormNewValue(
-                'dataconfigurationgauge',
+                `${formKey[index]}`,
                 getNewFormValue
               );
               this.commonService.setHardCodeAffected({
@@ -1994,6 +2017,35 @@ export class DetailViewComponent implements OnInit, OnDestroy {
                 } else {
                   baseLineValueField.edit.isEditable = false;
                   baseLineValueField['1240'].edit.isEditable = false;
+                }
+              }
+            } else if (
+              element.changed == 'mOp1' &&
+              WIDGET_AFFECTED_KEYS.includes(element.type)
+            ) {
+              if (element.action == 'load') {
+                let mOp2Field = findObjectByKey(
+                  this.gridsterPolicy['body'],
+                  'mOpApp1'
+                );
+                if (element.value && element.value != null) {
+                  mOp2Field.edit.isEditable = true;
+                  mOp2Field['1240'].edit.isEditable = true;
+                } else {
+                  mOp2Field.edit.isEditable = false;
+                  mOp2Field['1240'].edit.isEditable = false;
+                }
+              } else if (element.action == 'change') {
+                let mOp2Field = findObjectByKey(
+                  this.gridsterPolicy['body'],
+                  'mOpApp1'
+                );
+                if (element.value && element.value != null) {
+                  mOp2Field.edit.isEditable = true;
+                  mOp2Field['1240'].edit.isEditable = true;
+                } else {
+                  mOp2Field.edit.isEditable = false;
+                  mOp2Field['1240'].edit.isEditable = false;
                 }
               }
             }
@@ -5084,6 +5136,13 @@ export class DetailViewComponent implements OnInit, OnDestroy {
         formValues.newValue,
         false
       );
+      console.log(
+        'THESE ARE THE VALUES FROM FORM',
+        formValues.oldValue,
+        formValues.newValue,
+        differingValue
+      );
+
       let keys = Object.keys(differingValue);
       let matchingFields = this.findMatchingFields(
         this.genericGridsterPolicy['body'],

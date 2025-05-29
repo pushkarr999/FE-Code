@@ -2005,6 +2005,16 @@ export const DEFAULT_WIDGET_DIMENSIONS_PER_WIDGETTYPE: any = {
     cols: 4,
     rows: 6,
   },
+  circularChart: {
+    minCols: 5,
+    maxCols: 12,
+    minRows: 6,
+    maxRows: 12,
+    x: 0,
+    y: 0,
+    cols: 5,
+    rows: 6,
+  },
   lineChartV2: {
     minCols: 6,
     maxCols: 12,
@@ -2642,7 +2652,28 @@ export const FORM_READ_SOURCE = {
   SOFTWARE: 0,
   HARDWARE: 1,
 };
-
+export const FORM_KEYS_FOR_WIDGET_AFFECTED: any = {
+  gaugeWidget: ['', 'dataconfigurationgauge'],
+  lineWidget: [
+    '',
+    'configFormOne',
+    'configurationTwo',
+    'configurationThree',
+    'configurationFour',
+    'configurationFive',
+    'configurationSix',
+  ],
+  pieWidget: [
+    '',
+    'dataconfigurationone',
+    'dataconfigurationtwo',
+    'dataconfigurationthree',
+    'dataconfigurationfour',
+    'dataconfigurationfive',
+    'dataconfigurationsix',
+  ],
+  cardWidget: ['', 'dataconfigurationcard'],
+};
 export const HARDCODE_AFFECTED: any = {
   reprtResSrc: {
     action: [0, 1],
@@ -2661,9 +2692,15 @@ export const HARDCODE_AFFECTED: any = {
     action: [0, 1],
     change: ['filters', 'fieldVal'],
   },
+  mOp1: {
+    change: ['mOpApp1'],
+  },
   src1: {
     // act
     change: ['resId1', 'srcTyp1', 'resExpr1', 'params1', 'flds1', 'isExpr1'],
+  },
+  flds1: {
+    change: ['groupBy1'],
   },
   srcTyp1: {
     change: ['resId1'],

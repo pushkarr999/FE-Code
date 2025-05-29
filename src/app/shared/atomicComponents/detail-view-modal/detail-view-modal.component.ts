@@ -16,17 +16,22 @@ import {
   API_SUCCESS,
   DEFAULT_WIDGET_DIMENSIONS,
   FAILURE,
+  FORM_KEYS_FOR_WIDGET_AFFECTED,
   LOADER_FALLBACK_TIMEOUT,
   rowsBasedOnValRepresentation,
   SUCCESS,
+  WIDGET_AFFECTED_KEYS,
 } from 'src/app/utilities/constants/constants';
 import {
   addAffectee,
   fieldValidationAccordingToValueType,
+  filterTimeOptions,
+  findObjectByKey,
   findObjectWithValRepresentation,
   fixLayoutWithScreenSize,
   getKeysFromViewMap,
   getNewValuesForDifferingKeys,
+  getStartStopTime,
   insertRectangles,
   isNotPresent,
   makeGridsterPolicy,
@@ -37,7 +42,7 @@ import {
 import FieldInterface from 'src/app/utilities/interfaces/field.interface';
 import ViewMapInterface from 'src/app/utilities/interfaces/viewMap.interface';
 import { ToasterComponent } from '../toaster/toaster.component';
-import { filter } from 'rxjs';
+import { filter, Subscription } from 'rxjs';
 
 @Component({
   selector: 'app-detail-view-modal',
@@ -132,6 +137,7 @@ export class DetailViewModalComponent implements OnInit, OnDestroy {
   @ViewChild('bodyContainer') bodyContainer!: ElementRef;
   subscription: any;
   viewMapRecordSubscription: any;
+  hardcodeAffectedSubscription!: Subscription;
   viewMapMode!: boolean;
   commonViewMapSubscription: any;
   isGenericSelected: any;
@@ -170,7 +176,7 @@ export class DetailViewModalComponent implements OnInit, OnDestroy {
       fIcon: 'modalcross',
       name: '',
       visibility: 1,
-      isVisible:true,
+      isVisible: true,
       edit: { isEditable: true },
       stroke: false,
       white: true,
@@ -233,21 +239,21 @@ export class DetailViewModalComponent implements OnInit, OnDestroy {
     public dialogRef: MatDialogRef<DetailViewModalComponent>,
     private backendService: BackendService,
     private snackBar: MatSnackBar,
-    @Inject(MAT_DIALOG_DATA) public dialogData: any,
+    @Inject(MAT_DIALOG_DATA) public dialogData: any
   ) {}
 
   ngOnDestroy(): void {
     this.commonService.setDetailViewModal(false);
     this.gridInitSubscription?.unsubscribe();
+    this.hardcodeAffectedSubscription?.unsubscribe();
   }
   ngOnInit(): void {
-    
     let modelFields = this.commonService.getNavbarFieldsData();
-    
-    let matchingType:any = modelFields.find((obj) => obj.key == 'widgets');
-    console.log(' dialogData', this.dialogData,matchingType);
 
-    if(matchingType){
+    let matchingType: any = modelFields.find((obj) => obj.key == 'widgets');
+    console.log(' dialogData', this.dialogData, matchingType);
+
+    if (matchingType) {
       this.collectionId = matchingType['_id'];
     }
     this.commonService.setDetailViewModal(true);
@@ -261,19 +267,670 @@ export class DetailViewModalComponent implements OnInit, OnDestroy {
     this.isLoading = true;
     this.isBodyLoading = true;
 
+    this.hardcodeAffectedSubscription = this.commonService
+      .getHardCodeAffected()
+      .subscribe((element: any) => {
+        if (element?.type == undefined) {
+          let uniquecode = this.genericdata.uniquecode;
+          switch (uniquecode) {
+            case 'UT_METE4043':
+              element.type = 'meterlog';
+              break;
+            case 'UT_MATR3483':
+              element.type = 'matrix';
+              break;
+            case 'UT_GAUG3620':
+              element.type = 'gaugeWidget';
+              break;
+            case 'UT_LINE9007':
+              element.type = 'lineWidget';
+              break;
+            case 'UT_PIE 2861':
+              element.type = 'pieWidget';
+              break;
+            case 'UT_CARD2392':
+              element.type = 'cardWidget';
+              break;
+            default:
+              element.type = undefined;
+              break;
+          }
+        }
+        const delay = element.action == 'load' ? 100 : 0;
+
+        (delay ? setTimeout : (fn: any) => fn())(() => {
+          // your code here
+          if (element.type != 'valuechange') {
+            console.log(
+              'affected triggered hardcode',
+              structuredClone(element),
+              /^src\d+$/.test(element.changed),
+              WIDGET_AFFECTED_KEYS.includes(element.type)
+            );
+
+            function findKeyInObject(
+              obj: any,
+              key: string,
+              maxDepth = 2
+            ): [any, boolean] {
+              // Check top-level keys first
+              if (obj.hasOwnProperty(key)) {
+                return [obj[key], true];
+              }
+
+              // Recursively search nested objects if depth allows
+              if (maxDepth > 0) {
+                for (const prop in obj) {
+                  if (typeof obj[prop] === 'object' && obj[prop] !== null) {
+                    const [foundValue, found] = findKeyInObject(
+                      obj[prop],
+                      key,
+                      maxDepth - 1
+                    );
+                    if (found) {
+                      return [foundValue, true];
+                    }
+                  }
+                }
+              }
+
+              return [undefined, false]; // Key not found
+            }
+            let formKey = FORM_KEYS_FOR_WIDGET_AFFECTED[element.type];
+            if (
+              /^src\d+$/.test(element.changed) &&
+              WIDGET_AFFECTED_KEYS.includes(element.type)
+            ) {
+              let index = parseInt(
+                (element.changed.match(/\d+$/) || [])[0],
+                10
+              );
+
+              let typeId = [];
+
+              let formValue = this.commonService.getGlobalFormValue();
+              //get resid
+              let [newFormValue, foundNew] = findKeyInObject(
+                formValue['newValue'],
+                `srcTyp${index}`
+              );
+              let [oldFOrmValue, foundOld] = findKeyInObject(
+                formValue['oldValue'],
+                `srcTyp${index}`
+              );
+              if (foundNew) {
+                typeId = newFormValue;
+              } else if (oldFOrmValue) {
+                for (let val of oldFOrmValue) {
+                  if (val['_id']) {
+                    typeId.push(val['_id']);
+                  } else if (typeof val != 'object') {
+                    typeId.push(val);
+                  }
+                }
+              }
+
+              let formKey = FORM_KEYS_FOR_WIDGET_AFFECTED[element.type];
+
+              if (element.action == 'change') {
+                //THIS CODE IS FOR CLEARING OF VALUES
+                const affectedField: any = {
+                  [`srcTyp${index}`]: { value: [] },
+                  [`resExpr${index}`]: { value: '' },
+                  [`resId${index}`]: { value: [] },
+                  [`params${index}`]: { value: '' },
+                  [`flds${index}`]: { value: '' },
+                  [`isExpr${index}`]: { value: false },
+                };
+                const affectedKeys = Object.keys(affectedField);
+                affectedKeys.forEach((key: string) => {
+                  let resId1Fields = findObjectByKey(
+                    this.gridsterPolicy['body'],
+                    key
+                  );
+                  resId1Fields['1240'].fValue = affectedField[key].value;
+                  resId1Fields.fValue = affectedField[key].value;
+                  // console.log('Res id affected', resId1Fields);
+                  this.data[key] = affectedField[key].value;
+                  let getNewFormValue =
+                    this.commonService.getGlobalFormValue().newValue[
+                      `${formKey[index]}`
+                    ] || {};
+
+                  getNewFormValue[key] = affectedField[key].value;
+
+                  this.commonService.setGlobalFormNewValue(
+                    `${formKey[index]}`,
+                    getNewFormValue
+                  );
+                  this.commonService.setHardCodeAffected({
+                    type: 'valuechange',
+                    value: affectedField[key].value,
+                    key: key,
+                  });
+                });
+
+                // THIS CODE IS FOR CHANGING RELATION SOURCE OF RESOURCES
+                let key = `resId${index}`;
+                let value = '';
+                let resId1Fields = findObjectByKey(
+                  this.gridsterPolicy['body'],
+                  key
+                );
+                let matchingType12 = this.commonService
+                  .getNavbarFieldsData()
+                  .find((obj) => obj['_id'] == element.value);
+
+                resId1Fields.relation.source = matchingType12?.key;
+                // console.log('$resId1 ', resId1Fields, matchingType12);
+
+                //THIS CODE IS FOR CHANGING THE EDITABILITY OF SOURCE TYPE BASED ON COLLECTIONTYPE OF THE SELECTED SOURCE
+                key = `srcTyp${index}`;
+                let srcTypeField = findObjectByKey(
+                  this.gridsterPolicy['body'],
+                  key
+                );
+                console.log(
+                  'Src change detected',
+                  srcTypeField,
+                  matchingType12
+                );
+                if (srcTypeField && matchingType12) {
+                  srcTypeField.edit.isEditable =
+                    matchingType12['dbConfig']?.['collectionType'];
+                  // srcTypeField['1240'].edit.isEditable =
+                  //   matchingType12['dbConfig']?.['collectionType'];
+                }
+                let getNewFormValue =
+                  this.commonService.getGlobalFormValue().newValue[
+                    `${formKey[index]}`
+                  ] || {};
+                getNewFormValue[`srcTyp${index}`] = [];
+
+                this.commonService.setGlobalFormNewValue(
+                  `${formKey[index]}`,
+                  getNewFormValue
+                );
+                key = `resExpr${index}`;
+                let resExprField = findObjectByKey(
+                  this.gridsterPolicy['body'],
+                  key
+                );
+                // if (element.value) {
+                // resExprField['dbConfig']['source'] = matchingType12?.key;
+                if (typeId && Array.isArray(typeId) && typeId.length > 0) {
+                  resExprField.relation.expr = `typeId in [${typeId?.map(
+                    (item: any) => {
+                      return `'${item?._id || item?.key || item}'`;
+                    }
+                  )}] and dbConfig.source in ['${
+                    matchingType12?.key
+                  }'] and key nin ['check','name','_id']`;
+                } else {
+                  resExprField.relation.expr = `dbConfig.source in ['${matchingType12?.key}'] and key nin ['check','name','_id']`;
+                }
+                // }
+              } else if (element.action == 'load') {
+                const affectedField: any = {
+                  [`srcTyp${index}`]: { value: [] },
+                  [`resExpr${index}`]: { value: '' },
+                  [`resId${index}`]: { value: [] },
+                  [`params${index}`]: { value: '' },
+                  [`flds${index}`]: { value: '' },
+                  [`isExpr${index}`]: { value: false },
+                };
+                const affectedKeys = Object.keys(affectedField);
+                affectedKeys.forEach((key: string) => {
+                  let resId1Fields = findObjectByKey(
+                    this.gridsterPolicy['body'],
+                    key
+                  );
+                  // if (element.value == undefined) {
+                  //   resId1Fields.edit.isEditable = false;
+                  //   resId1Fields['1240'].edit.isEditable = false;
+                  // }
+                });
+                let key = `srcTyp${index}`;
+                let srcTypeField = findObjectByKey(
+                  this.gridsterPolicy['body'],
+                  key
+                );
+                let matchingType12;
+                // if(srcField){
+                matchingType12 = this.commonService
+                  .getNavbarFieldsData()
+                  .find((obj) => obj['_id'] == element.value);
+                // }
+                if (srcTypeField && matchingType12 && element.value != null) {
+                  srcTypeField.edit.isEditable =
+                    matchingType12['dbConfig']?.['collectionType'];
+                  srcTypeField['1240'].edit.isEditable =
+                    matchingType12['dbConfig']?.['collectionType'];
+                } else if (element.value == null) {
+                  srcTypeField.edit.isEditable = false;
+                  srcTypeField['1240'].edit.isEditable = false;
+                }
+                key = `resExpr${index}`;
+                let resExprField = findObjectByKey(
+                  this.gridsterPolicy['body'],
+                  key
+                );
+                // resExprField['dbConfig']['source'] = matchingType12?.key;
+                key = `resId${index}`;
+                let value = '';
+                let resId1Fields = findObjectByKey(
+                  this.gridsterPolicy['body'],
+                  key
+                );
+                resId1Fields.relation.source = matchingType12?.key;
+
+                if (typeId && Array.isArray(typeId) && typeId.length > 0) {
+                  resExprField.relation.expr = `typeId in [${typeId?.map(
+                    (item: any) => {
+                      return `'${item?._id || item?.key || item}'`;
+                    }
+                  )}] and dbConfig.source in ['${
+                    matchingType12?.key
+                  }'] and key nin ['check','name','_id']`;
+                } else {
+                  resExprField.relation.expr = `dbConfig.source in ['${matchingType12?.key}'] and key nin ['check','name','_id']`;
+                }
+              }
+            } else if (
+              /^srcTyp\d+$/.test(element.changed) &&
+              WIDGET_AFFECTED_KEYS.includes(element.type) &&
+              element.action == 'change'
+            ) {
+              let src = '';
+              let index = parseInt(
+                (element.changed.match(/\d+$/) || [])[0],
+                10
+              );
+              let formValue = this.commonService.getGlobalFormValue();
+              //get resid
+              let [newFormValue, foundNew] = findKeyInObject(
+                formValue['newValue'],
+                `src${index}`
+              );
+              let [oldFOrmValue, foundOld] = findKeyInObject(
+                formValue['oldValue'],
+                `src${index}`
+              );
+              if (foundNew) {
+                src = newFormValue;
+              } else if (oldFOrmValue) {
+                src = oldFOrmValue;
+              }
+              let matchingType12 = this.commonService
+                .getNavbarFieldsData()
+                .find((obj) => obj['_id'] == src);
+
+              let key = `resId${index}`;
+              let value = '';
+              let resId1Fields = findObjectByKey(
+                this.gridsterPolicy['body'],
+                key
+              );
+              this.commonService.setHardCodeAffected({
+                type: 'valuechange',
+                value: '',
+                key: key,
+              });
+              let callKey = matchingType12?.key?.slice(0, -1) + 'types_id';
+              resId1Fields.relation.expr = `${callKey} in [${element.value.map(
+                (item: any) => {
+                  return `'${item?._id || item?.key || item}'`;
+                }
+              )}]`;
+              key = `resExpr${index}`;
+              let resExprField = findObjectByKey(
+                this.gridsterPolicy['body'],
+                key
+              );
+              if (resExprField) {
+                resExprField.relation.expr = `typeId in ['00000000', ${element.value.map(
+                  (item: any) => {
+                    return `'${item?._id || item?.key || item}'`;
+                  }
+                )}]`;
+              }
+              console.log('resId1 ', resId1Fields);
+            } else if (
+              /^srcTyp\d+$/.test(element.changed) &&
+              WIDGET_AFFECTED_KEYS.includes(element.type) &&
+              element.action == 'load'
+            ) {
+              let index = parseInt(
+                (element.changed.match(/\d+$/) || [])[0],
+                10
+              );
+              let src = '';
+              let formValue = this.commonService.getGlobalFormValue();
+              //get resid
+              let [newFormValue, foundNew] = findKeyInObject(
+                formValue['newValue'],
+                `src${index}`
+              );
+              let [oldFOrmValue, foundOld] = findKeyInObject(
+                formValue['oldValue'],
+                `src${index}`
+              );
+              if (foundNew) {
+                src = newFormValue;
+              } else if (oldFOrmValue) {
+                src = oldFOrmValue;
+              }
+              let matchingType12 = this.commonService
+                .getNavbarFieldsData()
+                .find((obj) => obj['_id'] == src);
+              let key = `resExpr${index}`;
+              let resExprField = findObjectByKey(
+                this.gridsterPolicy['body'],
+                key
+              );
+              if (resExprField) {
+                resExprField.relation.expr = `typeId in ['00000000', ${element?.value?.map(
+                  (item: any) => {
+                    return `'${item?._id || item?.key || item}'`;
+                  }
+                )}] and dbConfig.source in ['${
+                  matchingType12?.key
+                }'] and key nin ['check','name','_id']`;
+              }
+              key = `resId${index}`;
+              let value = '';
+              let resId1Fields = findObjectByKey(
+                this.gridsterPolicy['body'],
+                key
+              );
+              resId1Fields.relation.expr = `typeId in [${element?.value?.map(
+                (item: any) => {
+                  return `'${item?._id || item?.key || item}'`;
+                }
+              )}]`;
+            } else if (
+              /^isExpr\d+$/.test(element.changed) &&
+              WIDGET_AFFECTED_KEYS.includes(element.type) &&
+              element.action == 'change'
+            ) {
+              let index = parseInt(
+                (element.changed.match(/\d+$/) || [])[0],
+                10
+              );
+              let resExpr1Fields = findObjectByKey(
+                this.gridsterPolicy['body'],
+                `resExpr${index}`
+              );
+              let resIdField = findObjectByKey(
+                this.gridsterPolicy['body'],
+                `resId${index}`
+              );
+              if (resExpr1Fields) {
+                resExpr1Fields.edit.isEditable = element.value;
+                resExpr1Fields['1240'].edit.isEditable = element.value;
+                if (!element.value) {
+                  this.commonService.setHardCodeAffected({
+                    type: 'valuechange',
+                    value: '',
+                    key: `resExpr${index}`,
+                  });
+                }
+              }
+              if (resIdField) {
+                resIdField.edit.isEditable = !element.value;
+                resIdField['1240'].edit.isEditable = !element.value;
+              }
+              // resExpr1Fields = structuredClone(resExpr1Fields);
+              console.log('$toggle ResExpr1 ', resExpr1Fields);
+            } else if (
+              /^isExpr\d+$/.test(element.changed) &&
+              WIDGET_AFFECTED_KEYS.includes(element.type) &&
+              element.action == 'load'
+            ) {
+              let index = parseInt(
+                (element.changed.match(/\d+$/) || [])[0],
+                10
+              );
+              let resExpr1Fields = findObjectByKey(
+                this.gridsterPolicy['body'],
+                `resExpr${index}`
+              );
+              let resIdField = findObjectByKey(
+                this.gridsterPolicy['body'],
+                `resId${index}`
+              );
+              if (resExpr1Fields) {
+                resExpr1Fields.edit.isEditable = element.value;
+                resExpr1Fields['1240'].edit.isEditable = element.value;
+              }
+              if (resIdField) {
+                resIdField.edit.isEditable = !element.value;
+                resIdField['1240'].edit.isEditable = !element.value;
+              }
+              // resExpr1Fields = structuredClone(resExpr1Fields);
+              console.log('$toggle ResExpr1 ', resExpr1Fields);
+            } else if (
+              /^params\d+$/.test(element.changed) &&
+              WIDGET_AFFECTED_KEYS.includes(element.type) &&
+              element.action == 'change'
+            ) {
+              let index = parseInt(
+                (element.changed.match(/\d+$/) || [])[0],
+                10
+              );
+
+              let key = `flds${index}`;
+              let value = '';
+              let resId1Fields = findObjectByKey(
+                this.gridsterPolicy['body'],
+                key
+              );
+              resId1Fields['1240'].fValue = value;
+              resId1Fields.fValue = value;
+
+              this.data[key] = value;
+              let getNewFormValue =
+                this.commonService.getGlobalFormValue().newValue[
+                  `${formKey[index]}`
+                ] || {};
+              getNewFormValue[key] = value;
+              // console.log("GET FORM KEY",formKey[index]);
+              this.commonService.setGlobalFormNewValue(
+                `${formKey[index]}`,
+                getNewFormValue
+              );
+              this.commonService.setHardCodeAffected({
+                type: 'valuechange',
+                value: value,
+                key: key,
+              });
+            } else if (
+              element.changed == 'timeRange' &&
+              WIDGET_AFFECTED_KEYS.includes(element.type) &&
+              element.action == 'change'
+            ) {
+              const time = getStartStopTime(element.value, 0);
+              console.log('$hardcoe timerange value ', element, time);
+              let key = 'interval1';
+              let value = '';
+              let resId1Fields = findObjectByKey(
+                this.gridsterPolicy['body'],
+                key
+              );
+              const options = structuredClone(
+                filterTimeOptions(
+                  time['start'],
+                  time['stop'],
+                  resId1Fields.valueOptions
+                )
+              );
+              // resId1Fields.valueOptions = options;
+              console.log(
+                'hardcoded time ',
+                options,
+                resId1Fields
+                // this.gridsterPolicy['body']
+              );
+
+              this.commonService.setHardCodeAffected({
+                type: 'valuechange',
+                value: value,
+                // valueOptions: options,
+                key: key,
+              });
+            } else if (
+              /^showBaseline\d+$/.test(element.changed) &&
+              WIDGET_AFFECTED_KEYS.includes(element.type)
+            ) {
+              if (element.action == 'load') {
+                let index = parseInt(
+                  (element.changed.match(/\d+$/) || [])[0],
+                  10
+                );
+                let key = `baselineType${index}`;
+                let baseLineTypeField = findObjectByKey(
+                  this.gridsterPolicy['body'],
+                  key
+                );
+                let baseLineValueField = findObjectByKey(
+                  this.gridsterPolicy['body'],
+                  `baselineValue${index}`
+                );
+                let baselineTypeValue = findObjectByKey(
+                  this.gridsterPolicy['body'],
+                  `baselineType${index}`
+                ).fValue;
+                if (element.value == false) {
+                  baseLineTypeField.edit.isEditable = false;
+                  baseLineTypeField['1240'].edit.isEditable = false;
+                  if (baselineTypeValue == 'fixedvalue') {
+                    console.log(
+                      'This is the value of baseline type ',
+                      baselineTypeValue
+                    );
+                    baseLineValueField.edit.isEditable = true;
+                    baseLineValueField['1240'].edit.isEditable = true;
+                  } else {
+                    baseLineValueField.edit.isEditable = false;
+                    baseLineValueField['1240'].edit.isEditable = false;
+                  }
+                } else {
+                  baseLineTypeField.edit.isEditable = true;
+                  baseLineTypeField['1240'].edit.isEditable = true;
+                  if (baselineTypeValue == 'fixedvalue') {
+                    console.log(
+                      'This is the value of baseline type ',
+                      baselineTypeValue
+                    );
+                    baseLineValueField.edit.isEditable = true;
+                    baseLineValueField['1240'].edit.isEditable = true;
+                  } else {
+                    baseLineValueField.edit.isEditable = false;
+                    baseLineValueField['1240'].edit.isEditable = false;
+                  }
+                }
+              } else if (element.action == 'change') {
+                let index = parseInt(
+                  (element.changed.match(/\d+$/) || [])[0],
+                  10
+                );
+                let key = `baselineType${index}`;
+                let baseLineTypeField = findObjectByKey(
+                  this.gridsterPolicy['body'],
+                  key
+                );
+                let baseLineValueField = findObjectByKey(
+                  this.gridsterPolicy['body'],
+                  `baselineValue${index}`
+                );
+                let baselineTypeValue = findObjectByKey(
+                  this.gridsterPolicy['body'],
+                  `baselineType${index}`
+                ).fValue;
+                if (element.value == false) {
+                  baseLineTypeField.edit.isEditable = false;
+                  baseLineTypeField['1240'].edit.isEditable = false;
+                  baseLineValueField.edit.isEditable = false;
+                  baseLineValueField['1240'].edit.isEditable = false;
+                  baseLineValueField.fValue = '';
+                  baseLineValueField['1240'].fValue = '';
+                  this.commonService.setHardCodeAffected({
+                    type: 'valuechange',
+                    value: '',
+                    key: `baselineType${index}`,
+                  });
+                  this.commonService.setHardCodeAffected({
+                    type: 'valuechange',
+                    value: '',
+                    key: `baselineValue${index}`,
+                  });
+                } else {
+                  baseLineTypeField.edit.isEditable = true;
+                  baseLineTypeField['1240'].edit.isEditable = true;
+                  baseLineValueField.edit.isEditable = false;
+                  baseLineValueField['1240'].edit.isEditable = false;
+                }
+              }
+            } else if (
+              /^baselineType\d+$/.test(element.changed) &&
+              WIDGET_AFFECTED_KEYS.includes(element.type)
+            ) {
+              let index = parseInt(
+                (element.changed.match(/\d+$/) || [])[0],
+                10
+              );
+              if (element.action == 'load') {
+                let baseLineValueField = findObjectByKey(
+                  this.gridsterPolicy['body'],
+                  `baselineValue${index}`
+                );
+                if (element.value == 'fixedvalue') {
+                  baseLineValueField.edit.isEditable = true;
+                  baseLineValueField['1240'].edit.isEditable = true;
+                } else {
+                  baseLineValueField.edit.isEditable = false;
+                  baseLineValueField['1240'].edit.isEditable = false;
+                }
+              } else if (element.action == 'change') {
+                let baseLineValueField = findObjectByKey(
+                  this.gridsterPolicy['body'],
+                  `baselineValue${index}`
+                );
+                if (element.value == 'fixedvalue') {
+                  baseLineValueField.edit.isEditable = true;
+                  baseLineValueField['1240'].edit.isEditable = true;
+                } else {
+                  baseLineValueField.edit.isEditable = false;
+                  baseLineValueField['1240'].edit.isEditable = false;
+                }
+              }
+            }
+
+            // console.log('BEFORE', structuredClone(this.gridsterPolicy['body']));
+
+            // setTimeout(() => {
+            //   this.restoreLayoutOfTypePolicy();
+
+            //   console.log('BEFORE', structuredClone(this.gridsterPolicy['body']));
+            // }, 1000);
+          }
+        });
+        // field['1240'].isVisible = false;
+      });
+
     this.gridInitSubscription = this.commonService
       .getGridInitialized()
       .pipe(
         filter((element: string) => {
           return element != undefined && element.includes('container');
-        }),
+        })
       )
       .subscribe((element: string) => {
         console.log(
           '$GRIDINIT ',
           element,
           this.gridInits,
-          this.numberOfGridsForLoaderInit,
+          this.numberOfGridsForLoaderInit
         );
         if (element == 'containerInit') {
           this.numberOfGridsForLoaderInit += 1;
@@ -289,13 +946,13 @@ export class DetailViewModalComponent implements OnInit, OnDestroy {
             console.log('Stop the loader now', this.timeOutId);
             if (this.collectionType == true) {
               let genericGrids = Object.keys(
-                this.entireCommonViewMap?.view?.body,
+                this.entireCommonViewMap?.view?.body
               ).length;
 
               let typeSpecificGrids = 0;
               if (this.entireTypeViewMap) {
                 typeSpecificGrids = Object.keys(
-                  this.entireTypeViewMap?.view?.body,
+                  this.entireTypeViewMap?.view?.body
                 ).length;
               }
               if (
@@ -375,7 +1032,7 @@ export class DetailViewModalComponent implements OnInit, OnDestroy {
   }
   findMatchingFields(
     policy: { [key: string]: FieldInterface },
-    keys: string[],
+    keys: string[]
   ): { [key: string]: FieldInterface }[] {
     let result: { [key: string]: FieldInterface }[] = []; // Result is now an array of objects
 
@@ -417,17 +1074,17 @@ export class DetailViewModalComponent implements OnInit, OnDestroy {
     const differingValue = getNewValuesForDifferingKeys(
       formValues.oldValue,
       formValues.newValue,
-      false,
+      false
     );
 
     let keys = Object.keys(differingValue);
     let matchingFields = this.findMatchingFields(
       this.genericGridsterPolicy['body'],
-      keys,
+      keys
     );
     if (keys.length > 0) {
       matchingFields = matchingFields.concat(
-        this.findMatchingFields(this.gridsterPolicy['body'], keys),
+        this.findMatchingFields(this.gridsterPolicy['body'], keys)
       );
     }
     let errorMsg = FAILURE;
@@ -444,7 +1101,7 @@ export class DetailViewModalComponent implements OnInit, OnDestroy {
           policyItem,
           differingValue,
           key,
-          this.snackBar,
+          this.snackBar
         );
         if (errorMsg === FAILURE) return;
       }
@@ -483,7 +1140,7 @@ export class DetailViewModalComponent implements OnInit, OnDestroy {
                   error = true;
                   this.snackBar.openFromComponent(
                     ToasterComponent,
-                    showAPIStatus([], d.message, 'write'),
+                    showAPIStatus([], d.message, 'write')
                   );
                 }
               });
@@ -495,12 +1152,12 @@ export class DetailViewModalComponent implements OnInit, OnDestroy {
                 if (developerMode == true && developerAccess == false) {
                   developerMode = false;
                   this.commonService.setDeveloperModeSubscription(
-                    developerMode,
+                    developerMode
                   );
                 }
                 this.snackBar.openFromComponent(
                   ToasterComponent,
-                  showAPIStatus(result.data, result.message),
+                  showAPIStatus(result.data, result.message)
                 );
                 console.log('result.data ', result);
                 this.selectedWidgets.push(result?.data[0]?.data?._id);
@@ -532,24 +1189,24 @@ export class DetailViewModalComponent implements OnInit, OnDestroy {
                 showAPIStatus(
                   [],
                   result.data[apiResponse.failedIndex || 0].message,
-                  'write',
-                ),
+                  'write'
+                )
               );
             }
           },
           (error) => {
             this.snackBar.openFromComponent(
               ToasterComponent,
-              showAPIStatus([], error.error.message),
+              showAPIStatus([], error.error.message)
             );
-          },
+          }
         );
       }
       console.log('Add Record has been called');
     } else {
       this.snackBar.openFromComponent(
         ToasterComponent,
-        showAPIStatus([], 'No data to save', 'write'),
+        showAPIStatus([], 'No data to save', 'write')
       );
     }
   }
@@ -572,7 +1229,7 @@ export class DetailViewModalComponent implements OnInit, OnDestroy {
     let data: any = {};
 
     data[dashboardData.canvasKey] = this.alreadyAddedWidgetsInArray.concat(
-      this.selectedWidgets,
+      this.selectedWidgets
     );
 
     //!TEMPORARY FIX OF ARRAY OF ARRAY INSERTING IN CANVAS KEY IN DASHBOARD
@@ -619,7 +1276,7 @@ export class DetailViewModalComponent implements OnInit, OnDestroy {
         } else {
           this.showToaster(
             { isError: true },
-            result.data[apiResponse.failedIndex || 0].message,
+            result.data[apiResponse.failedIndex || 0].message
           );
         }
       },
@@ -629,9 +1286,9 @@ export class DetailViewModalComponent implements OnInit, OnDestroy {
         }
         this.showToaster(
           { isError: true },
-          'Failed to add widget. Please try again.',
+          'Failed to add widget. Please try again.'
         );
-      },
+      }
     );
   }
 
@@ -646,7 +1303,7 @@ export class DetailViewModalComponent implements OnInit, OnDestroy {
       selectedWidgets,
       this.collection,
       selectedModal,
-      widgetField,
+      widgetField
     );
     let source = '';
     for (const obj in widgetField) {
@@ -682,9 +1339,9 @@ export class DetailViewModalComponent implements OnInit, OnDestroy {
           this.isLoading = false;
           this.showToaster(
             { isError: true },
-            'Failed to add widget. Please try again.',
+            'Failed to add widget. Please try again.'
           );
-        },
+        }
       );
     });
   }
@@ -757,13 +1414,13 @@ export class DetailViewModalComponent implements OnInit, OnDestroy {
       (error) => {
         this.showToaster(
           { isError: true },
-          'Failed to add widget. Please try again.',
+          'Failed to add widget. Please try again.'
         );
         this.commonService.setGraphicData({
           isLoading: false,
           data: null,
         });
-      },
+      }
     );
   }
 
@@ -849,21 +1506,21 @@ export class DetailViewModalComponent implements OnInit, OnDestroy {
         } else {
           this.showToaster(
             { isError: true },
-            result.data[apiResponse.failedIndex || 0].message,
+            result.data[apiResponse.failedIndex || 0].message
           );
         }
       },
       (error) => {
         this.showToaster(
           { isError: true },
-          'Failed to add widget. Please try again.',
+          'Failed to add widget. Please try again.'
         );
         this.commonService.setGraphicData({
           isLoading: false,
           data: null,
         });
         console.log('!! error from write', error);
-      },
+      }
     );
   }
 
@@ -898,12 +1555,12 @@ export class DetailViewModalComponent implements OnInit, OnDestroy {
   }
   insertWidgetsIntoViewMap(viewMapObjects: any) {
     let viewMapUpdated = structuredClone(
-      this.dialogData.addWidgetData.dashboard.viewMap.view,
+      this.dialogData.addWidgetData.dashboard.viewMap.view
     );
     this.viewMapHelperFunction(
       viewMapUpdated.body,
       this.dialogData.addWidgetData.dashboard.canvasKey,
-      viewMapObjects,
+      viewMapObjects
     );
 
     const userCredentials = this.commonService.getUserCredentials();
@@ -936,16 +1593,16 @@ export class DetailViewModalComponent implements OnInit, OnDestroy {
         } else {
           this.showToaster(
             { isError: true },
-            result.data[apiResponse.failedIndex || 0].message,
+            result.data[apiResponse.failedIndex || 0].message
           );
         }
       },
       (error) => {
         this.showToaster(
           { isError: true },
-          'Failed to add widget. Please try again.',
+          'Failed to add widget. Please try again.'
         );
-      },
+      }
     );
   }
   showToaster(toasterData: any, title: string) {
@@ -1028,7 +1685,7 @@ export class DetailViewModalComponent implements OnInit, OnDestroy {
     fieldviews_id: string[],
     isGeneric?: boolean,
     element?: FieldInterface,
-    tabKeys?: any,
+    tabKeys?: any
   ) {
     let newFieldFormat = newGETFormat(projection, '', [], query, '', '', '');
     const userCredentials = this.commonService.getUserCredentials();
@@ -1076,19 +1733,26 @@ export class DetailViewModalComponent implements OnInit, OnDestroy {
             result.result.data[`${this.collection.slice(0, -1)}types_id`] =
               selectedElementData;
           }
+
+          if (
+            selectedElementData != null &&
+            result.result.data['uniquecode'] == null
+          ) {
+            result.result.data['uniquecode'] = selectedElementData.uniquecode;
+          }
           if (isGeneric) {
             this.genericFields = result.result.fields;
             this.genericFieldViews = result.result.fieldView;
             this.genericdata = result.result.data || {};
             this.genericGridsterPolicy = structuredClone(
-              this.genericViewMap,
+              this.genericViewMap
             ) as any;
 
             this.makePolicy(
               this.genericGridsterPolicy,
               this.genericFields,
               this.genericFieldViews,
-              this.genericdata,
+              this.genericdata
             );
             console.log('$POLICY G', this.genericGridsterPolicy);
             this.restoreLayoutOfGenericPolicy();
@@ -1101,7 +1765,7 @@ export class DetailViewModalComponent implements OnInit, OnDestroy {
               this.gridsterPolicy,
               this.fields,
               this.fieldViews,
-              this.data,
+              this.data
             );
             this.restoreLayoutOfTypePolicy();
           }
@@ -1113,7 +1777,7 @@ export class DetailViewModalComponent implements OnInit, OnDestroy {
           this.commonService.setMagicModeLoaderListener(false);
 
           this.isLoading = false;
-        },
+        }
       );
     } else {
       this.isLoading = false;
@@ -1140,7 +1804,7 @@ export class DetailViewModalComponent implements OnInit, OnDestroy {
       0,
       0,
       0,
-      this.commonService,
+      this.commonService
     );
 
     //  policy['body'] = structuredClone(this.viewMap.body) as any;
@@ -1157,7 +1821,7 @@ export class DetailViewModalComponent implements OnInit, OnDestroy {
       null,
       null,
       null,
-      'body',
+      'body'
     );
     //
   }
@@ -1173,7 +1837,7 @@ export class DetailViewModalComponent implements OnInit, OnDestroy {
       this.genericGridsterPolicy['body'],
       '1240',
       26,
-      [],
+      []
     );
 
     const isMagicEnabled = this.isMagicModeEnabled;
@@ -1184,7 +1848,7 @@ export class DetailViewModalComponent implements OnInit, OnDestroy {
         rowsBasedOnValRepresentation,
         '1240',
         isMagicEnabled,
-        this.commonService,
+        this.commonService
       );
       const maxHeight = Math.max(output.maxHeight[0], output.maxHeight[1]);
       containerObject['1240'].layout.rows = Math.ceil(maxHeight * 1.5) + 3;
@@ -1199,7 +1863,7 @@ export class DetailViewModalComponent implements OnInit, OnDestroy {
         this.gridsterPolicy['body'],
         '1240',
         26,
-        [],
+        []
       );
       const isMagicEnabled = this.isMagicModeEnabled;
 
@@ -1210,7 +1874,7 @@ export class DetailViewModalComponent implements OnInit, OnDestroy {
           rowsBasedOnValRepresentation,
           '1240',
           isMagicEnabled,
-          this.commonService,
+          this.commonService
         );
         const maxHeight = Math.max(output.maxHeight[0], output.maxHeight[1]);
         containerObject['1240'].layout.rows = Math.ceil(maxHeight * 1.5) + 5;
