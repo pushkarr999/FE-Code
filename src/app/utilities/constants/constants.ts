@@ -2686,12 +2686,16 @@ export const HARDCODE_AFFECTED: any = {
       'rowValues',
       'columnValues',
       'operation',
+      'isExpr1',
+      'resExpr1',
+      'resId1',
     ],
   },
   dtType: {
     action: [0, 1],
     change: ['filters', 'fieldVal'],
   },
+
   mOp1: {
     change: ['mOpApp1'],
   },
@@ -2818,6 +2822,31 @@ export const HARDCODE_AFFECTED: any = {
   },
   timeRange: {
     change: ['interval1'],
+  },
+  noCond: {
+    change: ['yfjomyjwdx'],
+  },
+  actionsId: {
+    change: [],
+  },
+  rType: {
+    change: ['noCond'],
+  },
+  source: {
+    change: [
+      'resType1',
+      'resType2',
+      'resType3',
+      'resType4',
+      'resType5',
+      'resType6',
+    ],
+  },
+  resExprOrId1: {
+    change: ['resExpr1', 'resId1'],
+  },
+  timeOrSmpl1: {
+    change: [],
   },
 };
 

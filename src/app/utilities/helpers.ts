@@ -1959,7 +1959,7 @@ export function getPartialEditValue(
   if (update) {
     for (let key in formFields) {
       // Check if the key exists in the second object
-      if (validationValue.hasOwnProperty(key)) {
+      if (validationValue?.hasOwnProperty(key)) {
         // If the values for the matching key are different, store in the third object
 
         if (
@@ -3873,11 +3873,13 @@ export function changeDataInPolicy(
 ) {
   const policyKeys = Object.keys(obj);
   const dataKeys = Object.keys(data);
+  console.log('$SOCKET ', dataKeys, policyKeys);
 
   policyKeys.forEach((policyKey) => {
     let field = obj[policyKey];
     if (dataKeys.includes(field.key)) {
       // obj[policyKey].fValue=data[obj[policyKey]key];
+      console.log('$SOCKET ', field);
       field.fValue = parseTypeSelectionAndM2MField(field, data);
       // field.fValue =data[obj[policyKey].key];
       // addUnits(field)

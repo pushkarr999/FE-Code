@@ -388,6 +388,7 @@ export class DropdownComponent
         .getHardCodeAffected()
         .subscribe((value: any) => {
           if (value.type == 'valuechange' && value.key == this.element.key) {
+            console.log('$hardoce in dropdwodn ', this.element);
             this.element.fValue = value.value;
             this.dropdownValue = value.value;
 
@@ -398,8 +399,9 @@ export class DropdownComponent
             this.fvalueCopy = value.value;
             this.idFvalue = value.value;
             this.idNameMap = {};
+            this.element.valueOptions = [];
             //-----------------------
-
+            this.isDropdownValueArray = this.checkDropdownValueisArray();
             this.onChange(value.value);
             this.valueChange.emit({
               value: value.value,
@@ -865,11 +867,6 @@ export class DropdownComponent
 
                 //assign valueOptions
                 let results: any = result.result.data.listTable;
-                console.log(
-                  'finalresultsbefore',
-                  element.valueOptions,
-                  result.result.data.listTable
-                );
 
                 //concat existing and result
                 let valueOptionKeys = [];

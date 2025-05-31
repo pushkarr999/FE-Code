@@ -93,7 +93,7 @@ export class ReadableDateTimeComponent
       if (this.item.fType == 18) {
         const formatedValue = formatTimeInDay(
           this.tableInput || this.item.tempfValue,
-          this.format,
+          this.format
         );
         // this.item = { ...this.item, fValue: formatedValue };
         this.item['fValue'] = formatedValue;
@@ -101,7 +101,7 @@ export class ReadableDateTimeComponent
       } else {
         const formatedValue = formatUnixTimestamp(
           this.tableInput || this.item.tempfValue,
-          this.format,
+          this.format
         );
         // this.item = { ...this.item, fValue: formatedValue };
         this.item['fValue'] = formatedValue;
@@ -156,13 +156,6 @@ export class ReadableDateTimeComponent
       this.tableCardAffectedChangesSubscription = this.commonService
         .getTableCardAffectedChanges()
         .subscribe((table: FieldInterface) => {
-          console.log(
-            '$tableCardAffectedChangesSubscription ',
-            this.item.name,
-            table._id,
-            this.rowId,
-            this.tableId,
-          );
           if (table._id == this.tableId) {
             table.fValue.forEach((row: any) => {
               if (
@@ -197,8 +190,8 @@ export class ReadableDateTimeComponent
         this.headerTooltipText = this.item.fValue
           ? this.item.fValue
           : this.item.name
-            ? this.item.name
-            : '';
+          ? this.item.name
+          : '';
       } else {
         this.tooltipText = undefined;
         this.headerTooltipText = undefined;
@@ -208,7 +201,7 @@ export class ReadableDateTimeComponent
 
   constructor(
     private snackBar: MatSnackBar,
-    private commonService: CommonService,
+    private commonService: CommonService
   ) {}
 
   registerOnChange(onChange: any) {

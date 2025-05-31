@@ -69,18 +69,8 @@ export class ChipsComponent implements OnChanges, OnDestroy {
       this.tableCardAffectedChangesSubscription = this.commonService
         .getTableCardAffectedChanges()
         .subscribe((table: FieldInterface) => {
-          console.log(
-            '$tableCardAffectedChangesSubscription ',
-            this.element.name,
-            table._id,
-            this.rowId,
-            this.tableId,
-          );
-
           if (table._id == this.tableId) {
             table.fValue.forEach((row: any) => {
-              if (this.tableId == '00056719')
-                console.log('$chips affected ', row.idx, row._id, this.rowId);
               if (
                 (row.idx == this.rowId || row._id == this.rowId) &&
                 isPresent(row?.$affected)
