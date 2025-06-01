@@ -1,6 +1,6 @@
 stages:
   - build
-  - deploy
+  # - deploy
 build_image:
   image: docker:20.10.16
   services:
@@ -15,32 +15,32 @@ build_image:
     - echo "$CI_REGISTRY_USER $CI_REGISTRY_PASSWORD $CI_REGISTRY"
   script:
     - echo "Building docker image"
-    - docker build -t $CI_REGISTRY_IMAGE/frontend:latest .
+    - docker build -t $CI_REGISTRY_IMAGE/test-frontend:latest .
     - echo "Pushing docker image to registry"
-    - docker push $CI_REGISTRY_IMAGE/frontend:latest
+    - docker push $CI_REGISTRY_IMAGE/test-frontend:latest
 
 
-deploy:
-  image: ubuntu:20.04
-  stage: deploy
-  only:
-    - test-uat
-  before_script:
-    - echo "Setting up SSH configuration"
-    - apt-get -yq update && apt-get -yqq install ssh # Install SSH client
-    - mkdir -p ~/.ssh # Create SSH directory
-    - echo "$SSH_PRIVATE_KEY" | base64 -d > ~/.ssh/id_rsa # Decode private key
-    - chmod 600 ~/.ssh/id_rsa # Set proper permissions
-    - ssh-keyscan -H $SSH_HOST >> ~/.ssh/known_hosts # Add server to known_hosts
-  script:
-    - echo "Deploying to server..."
-    - ssh -o StrictHostKeyChecking=no $SSH_USER@$SSH_HOST "
-      cd $WORK_DIR &&
-      docker login -u \"$CI_REGISTRY_USER\" -p \"$CI_REGISTRY_PASSWORD\" \"$CI_REGISTRY\" &&
-      docker-compose pull &&
-      docker-compose up test-frontend -d --remove-orphans &&
-      docker image prune -f
-      "
+# deploy:
+#   image: ubuntu:20.04
+#   stage: deploy
+#   only:
+#     - test-uat
+#   before_script:
+#     - echo "Setting up SSH configuration"
+#     - apt-get -yq update && apt-get -yqq install ssh # Install SSH client
+#     - mkdir -p ~/.ssh # Create SSH directory
+#     - echo "$SSH_PRIVATE_KEY" | base64 -d > ~/.ssh/id_rsa # Decode private key
+#     - chmod 600 ~/.ssh/id_rsa # Set proper permissions
+#     - ssh-keyscan -H $SSH_HOST >> ~/.ssh/known_hosts # Add server to known_hosts
+#   script:
+#     - echo "Deploying to server..."
+#     - ssh -o StrictHostKeyChecking=no $SSH_USER@$SSH_HOST "
+#       cd $WORK_DIR &&
+#       docker login -u \"$CI_REGISTRY_USER\" -p \"$CI_REGISTRY_PASSWORD\" \"$CI_REGISTRY\" &&
+#       docker-compose pull &&
+#       docker-compose up test-frontend -d --remove-orphans &&
+#       docker image prune -f
+#       "
   after_script:
     - echo "Cleaning up SSH configuration"
     - rm -rf ~/.ssh
