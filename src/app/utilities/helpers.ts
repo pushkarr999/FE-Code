@@ -186,6 +186,11 @@ export const makeGridsterPolicy = (
       } // adding parent label if available
 
       fields[fieldIndex].parentGridKey = parentGridKey;
+      if (
+        isPresent(fieldViews[fieldViewIndex]) &&
+        isPresent(fieldViews[fieldViewIndex]['1240'])
+      )
+        fieldViews[fieldViewIndex]['1240'].parentGridKey = parentGridKey;
       const roleId = commonService?.getUserCredentials().roleId;
 
       //to filter out type 21 fields with type 12 fields having view/control false

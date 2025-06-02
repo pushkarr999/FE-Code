@@ -24,6 +24,12 @@ export class SocketService {
 
   public emitDataListener = new Subject<any>();
 
+  setSocket(socket: any) {
+    this.socket = socket;
+  }
+  getSocket() {
+    return this.socket;
+  }
   connect(
     commonService: CommonService,
     nameSpace: string,
@@ -31,10 +37,17 @@ export class SocketService {
     tableData: any = {},
     fValue: any = {},
     columnData: any = {},
+    realTimeUpdate: any = true
   ): any {
-    // console.log('$Socket CONNECTING  ', nameSpace, roomId);
+    console.log(
+      '$Socket CONNECTING  ',
+      tableData,
+      columnData,
+      fValue,
+      nameSpace
+    );
     if (this.nameSpaceConnected != nameSpace) {
-      if (this.socket) this.socket.disconnect();
+      // if (this.socket) this.socket.disconnect();
 
       let socketUrl =
         window.location.protocol + '//' + window.location.hostname;
@@ -45,14 +58,17 @@ export class SocketService {
         socketUrl = 'https://uatapp.eazyiot.in/';
         // socketUrl = 'http://localhost:3000/';
       }
-      this.socket = io(socketUrl, {
-        transports: ['websocket'], // Only allow WebSocket transport
-        upgrade: false, // Disable upgrading from polling to WebSocket
-      });
+      // this.socket = io(socketUrl, {
+      //   transports: ['websocket'], // Only allow WebSocket transport
+      //   upgrade: false, // Disable upgrading from polling to WebSocket
+      // });
       this.nameSpaceConnected = nameSpace;
     }
     const connectedRoom = roomId;
-    this.joinRoom(roomId ? nameSpace + '_' + roomId : nameSpace, this.socket);
+    //! Commenting this for now
+    // if(realTimeUpdate){
+    // this.joinRoom(roomId ? nameSpace + '_' + roomId : nameSpace, this.socket);
+    // }
     this.socket.on('connect_error', (err) => {
       console.error('$Socket Connection Error:', err);
     });
@@ -71,7 +87,7 @@ export class SocketService {
           const tableKeys = Object.keys(tableData);
           const ignoreKeys = ['_id', 'inpr'];
           const shouldRun = dataKey.some(
-            (item) => tableKeys.includes(item) && !ignoreKeys.includes(item),
+            (item) => tableKeys.includes(item) && !ignoreKeys.includes(item)
           );
           if (shouldRun) {
             dataKey.forEach((key) => {
@@ -82,7 +98,7 @@ export class SocketService {
               const valueReturn: any = parseTypeSelectionAndM2MField(
                 col,
                 tableData,
-                true,
+                true
               );
               fValue[col.key as string] = valueReturn;
             });
@@ -107,19 +123,19 @@ export class SocketService {
               changeDataInPolicy(
                 genericPolicy['header'],
                 message.data,
-                commonService,
+                commonService
               );
             if (genericPolicy['body'])
               changeDataInPolicy(
                 genericPolicy['body'],
                 message.data,
-                commonService,
+                commonService
               );
             if (genericPolicy['footer'])
               changeDataInPolicy(
                 genericPolicy['footer'],
                 message.data,
-                commonService,
+                commonService
               );
           }
           if (typeSpecificPolicy) {
@@ -127,20 +143,20 @@ export class SocketService {
               changeDataInPolicy(
                 typeSpecificPolicy['header'],
                 message.data,
-                commonService,
+                commonService
               );
             if (typeSpecificPolicy['body'])
               changeDataInPolicy(
                 typeSpecificPolicy['body'],
                 message.data,
-                commonService,
+                commonService
               );
 
             if (typeSpecificPolicy['footer'])
               changeDataInPolicy(
                 typeSpecificPolicy['footer'],
                 message.data,
-                commonService,
+                commonService
               );
 
             // makeGridsterPolicy(
