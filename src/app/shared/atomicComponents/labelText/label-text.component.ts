@@ -63,7 +63,7 @@ export class LabelTextComponent implements OnInit, OnDestroy {
       if (this.item['1240'].visibility == 1) {
         this.item['1240'].visibility = 3;
         this.element['1240'].visibility = 3;
-      } else if(this.item['1240'].visibility == undefined){
+      } else if (this.item['1240'].visibility == undefined) {
         this.item['1240'].visibility = 3;
         this.element['1240'].visibility = 3;
       }

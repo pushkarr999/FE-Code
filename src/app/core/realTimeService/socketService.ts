@@ -30,7 +30,7 @@ export class SocketService {
     roomId: string = '',
     tableData: any = {},
     fValue: any = {},
-    columnData: any = {}
+    columnData: any = {},
   ): any {
     // console.log('$Socket CONNECTING  ', nameSpace, roomId);
     if (this.nameSpaceConnected != nameSpace) {
@@ -71,7 +71,7 @@ export class SocketService {
           const tableKeys = Object.keys(tableData);
           const ignoreKeys = ['_id', 'inpr'];
           const shouldRun = dataKey.some(
-            (item) => tableKeys.includes(item) && !ignoreKeys.includes(item)
+            (item) => tableKeys.includes(item) && !ignoreKeys.includes(item),
           );
           if (shouldRun) {
             dataKey.forEach((key) => {
@@ -82,7 +82,7 @@ export class SocketService {
               const valueReturn: any = parseTypeSelectionAndM2MField(
                 col,
                 tableData,
-                true
+                true,
               );
               fValue[col.key as string] = valueReturn;
             });
@@ -107,19 +107,19 @@ export class SocketService {
               changeDataInPolicy(
                 genericPolicy['header'],
                 message.data,
-                commonService
+                commonService,
               );
             if (genericPolicy['body'])
               changeDataInPolicy(
                 genericPolicy['body'],
                 message.data,
-                commonService
+                commonService,
               );
             if (genericPolicy['footer'])
               changeDataInPolicy(
                 genericPolicy['footer'],
                 message.data,
-                commonService
+                commonService,
               );
           }
           if (typeSpecificPolicy) {
@@ -127,20 +127,20 @@ export class SocketService {
               changeDataInPolicy(
                 typeSpecificPolicy['header'],
                 message.data,
-                commonService
+                commonService,
               );
             if (typeSpecificPolicy['body'])
               changeDataInPolicy(
                 typeSpecificPolicy['body'],
                 message.data,
-                commonService
+                commonService,
               );
 
             if (typeSpecificPolicy['footer'])
               changeDataInPolicy(
                 typeSpecificPolicy['footer'],
                 message.data,
-                commonService
+                commonService,
               );
 
             // makeGridsterPolicy(
