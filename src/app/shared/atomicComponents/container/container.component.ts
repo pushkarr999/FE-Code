@@ -215,6 +215,19 @@ export class ContainerComponent {
 
   ngOnInit() {
     //calculates number of forms for loader stopping
+
+    // setTimeout(() => {
+    //   this.initializeGridStack();
+    // }, 5000);
+    this.commonService.getHardCodeAffected().subscribe((value: any) => {
+      if (value.type == 'valuechange' && value.key == 'actionsId') {
+        console.log('getHardCodeAffected CONTSINER');
+        setTimeout(() => {
+          this.initializeGridStack();
+        }, 0);
+      }
+    });
+
     if (this.element.childs == undefined) {
       this.element.childs = {};
     }

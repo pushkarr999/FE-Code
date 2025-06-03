@@ -33,6 +33,7 @@
     "moment": "^2.30.1",
     "ng2-file-upload": "^5.0.0",
     "ngx-color-picker": "^16.0.0",
+    "ngx-cron-jobs": "^18.2.0",
     "ngx-daterangepicker-material": "^6.0.4",
     "ngx-drag-drop": "^16.1.0",
     "rxjs": "~7.8.0",

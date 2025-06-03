@@ -120,6 +120,7 @@ export const VAL_REPRESENTATION: EnumInterface = {
   65: 'LIST_COLORPICKER',
   66: 'HEADING',
   67: 'NAV_LIST_BUTTON',
+  // 70: '',
 };
 
 export const VALREP_FOR_TYPE: any = {
@@ -2840,12 +2841,69 @@ export const HARDCODE_AFFECTED: any = {
       'resType4',
       'resType5',
       'resType6',
+      'condExpr1',
+      'condExpr2',
+      'condExpr3',
+      'condExpr4',
+      'condExpr5',
+      'condExpr6',
     ],
   },
   resExprOrId1: {
     change: ['resExpr1', 'resId1'],
   },
+  resExprOrId2: {
+    change: ['resExpr2', 'resId2'],
+  },
+  resExprOrId3: {
+    change: ['resExpr3', 'resId3'],
+  },
+  resExprOrId4: {
+    change: ['resExpr4', 'resId4'],
+  },
+  resExprOrId5: {
+    change: ['resExpr5', 'resId5'],
+  },
+  resExprOrId6: {
+    change: ['resExpr6', 'resId6'],
+  },
   timeOrSmpl1: {
+    change: [],
+  },
+  timeOrSmpl2: {
+    change: [],
+  },
+  timeOrSmpl3: {
+    change: [],
+  },
+  timeOrSmpl4: {
+    change: [],
+  },
+  timeOrSmpl5: {
+    change: [],
+  },
+  timeOrSmpl6: {
+    change: [],
+  },
+  uSrc: {
+    change: ['uResId'],
+  },
+  resType1: {
+    change: [],
+  },
+  resType2: {
+    change: [],
+  },
+  resType3: {
+    change: [],
+  },
+  resType4: {
+    change: [],
+  },
+  resType5: {
+    change: [],
+  },
+  resType6: {
     change: [],
   },
 };

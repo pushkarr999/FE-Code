@@ -60,6 +60,7 @@ import {
   changeValueAccordingToValueType,
   getStartStopTime,
   filterTimeOptions,
+  isPresent,
 } from 'src/app/utilities/helpers';
 import FieldInterface from 'src/app/utilities/interfaces/field.interface';
 import ViewMapInterface, {
@@ -449,13 +450,11 @@ export class DetailViewComponent implements OnInit, OnDestroy {
                 childKeys.forEach((key: string, index) => {
                   tabChilds[key]['1240'].isVisible = index <= element.value;
                 });
-
                 this.commonService.setHardCodeAffected({
                   type: 'valuechange',
                   value: '',
                   childs:
-                    this.genericGridsterPolicy['body']['00030683']['1240']
-                      .childs,
+                    this.genericGridsterPolicy['body'][tabsId]['1240'].childs,
                   key: 'kszxydqfeq',
                 });
               } else if (element.changed == 'actionsId') {
@@ -491,27 +490,35 @@ export class DetailViewComponent implements OnInit, OnDestroy {
                 );
 
                 setTimeout(() => {
-                  if (element.value.includes('00000024')) {
+                  console.log('CONTSINER ', element.value);
+                  if (element?.value?.includes('00000024')) {
                     emailTemplateForm['1240'].isVisible = true;
                   } else {
                     emailTemplateForm['1240'].isVisible = false;
                   }
-                  if (element.value.includes('00000025')) {
+                  if (element?.value?.includes('00000025')) {
                     smstemplateForm['1240'].isVisible = true;
                   } else {
                     smstemplateForm['1240'].isVisible = false;
                   }
 
-                  if (element.value.includes('00000026')) {
+                  if (element?.value?.includes('00000026')) {
                     createForm['1240'].isVisible = true;
                   } else {
                     createForm['1240'].isVisible = false;
                   }
-                  if (element.value.includes('00000027')) {
+                  if (element?.value?.includes('00000027')) {
                     updateForm['1240'].isVisible = true;
                   } else {
                     updateForm['1240'].isVisible = false;
                   }
+                  this.commonService.setHardCodeAffected({
+                    type: 'valuechange',
+                    value: '',
+
+                    key: element.changed,
+                  });
+                  // this.restoreLayoutOfGenericPolicy();
                 }, 0);
               } else if (element.changed == 'rType') {
                 let resExpr1Fields = findObjectByKey(
@@ -520,8 +527,69 @@ export class DetailViewComponent implements OnInit, OnDestroy {
                 );
                 if (element.value == '2') {
                   resExpr1Fields.edit.isEditable = true;
+                  const noOFConds = this.genericdata['noCond'];
+                  console.log(
+                    'noOFCondsnoOFCondsnoOFCondsnoOFConds ',
+                    noOFConds,
+                    this.genericdata
+                  );
+                  let tabsId = '';
+                  const bodyKeys = Object.keys(
+                    this.genericGridsterPolicy['body']
+                  );
+                  bodyKeys.forEach((key) => {
+                    if (
+                      (this.genericGridsterPolicy['body'] as any)[key]['1240']
+                        .valRepresentation == 15
+                    ) {
+                      tabsId = key;
+                    }
+                  });
+                  const tabChilds = this.genericGridsterPolicy['body'][tabsId]
+                    .childs as any;
+                  const childKeys = Object.keys(tabChilds);
+                  childKeys.forEach((key: string, index) => {
+                    tabChilds[key]['1240'].isVisible = index <= noOFConds;
+                  });
+
+                  this.commonService.setHardCodeAffected({
+                    type: 'valuechange',
+                    value: '',
+                    childs:
+                      this.genericGridsterPolicy['body']['00030683']['1240']
+                        .childs,
+                    key: 'kszxydqfeq',
+                  });
                 } else {
                   resExpr1Fields.edit.isEditable = false;
+
+                  let tabsId = '';
+                  const bodyKeys = Object.keys(
+                    this.genericGridsterPolicy['body']
+                  );
+                  bodyKeys.forEach((key) => {
+                    if (
+                      (this.genericGridsterPolicy['body'] as any)[key]['1240']
+                        .valRepresentation == 15
+                    ) {
+                      tabsId = key;
+                    }
+                  });
+                  const tabChilds = this.genericGridsterPolicy['body'][tabsId]
+                    .childs as any;
+                  const childKeys = Object.keys(tabChilds);
+                  childKeys.forEach((key: string, index) => {
+                    tabChilds[key]['1240'].isVisible = index == 0;
+                  });
+
+                  this.commonService.setHardCodeAffected({
+                    type: 'valuechange',
+                    value: '',
+                    childs:
+                      this.genericGridsterPolicy['body']['00030683']['1240']
+                        .childs,
+                    key: 'kszxydqfeq',
+                  });
                 }
               } else if (element.changed == 'source') {
                 const keys = [
@@ -545,7 +613,10 @@ export class DetailViewComponent implements OnInit, OnDestroy {
                   );
                   resTypeFields.edit.isEditable =
                     navbarModal?.dbConfig?.collectionType;
+
                   if (element.action != 'load') {
+                    resTypeFields.fValue = '';
+                    resTypeFields['1240'].fValue = '';
                     this.commonService.setHardCodeAffected({
                       type: 'valuechange',
                       value: '',
@@ -554,37 +625,166 @@ export class DetailViewComponent implements OnInit, OnDestroy {
                   }
                 });
 
-                const exprKeys = ['resExpr1'];
+                const exprKeys = [
+                  'resExpr1',
+                  'resExpr2',
+                  'resExpr3',
+                  'resExpr4',
+                  'resExpr5',
+                  'resExpr6',
+                  'condExpr1',
+                  'condExpr2',
+                  'condExpr3',
+                  'condExpr4',
+                  'condExpr5',
+                  'condExpr6',
+                ];
                 exprKeys.forEach((key) => {
                   let resExprField = findObjectByKey(
                     this.genericGridsterPolicy['body'],
                     key
                   );
                   resExprField.relation.expr = `dbConfig.source eq '${navbarModal?.key}'`;
+                  if (element.action != 'load') {
+                    resExprField.fValue = '';
+                    resExprField['1240'].fValue = '';
+                    this.commonService.setHardCodeAffected({
+                      type: 'valuechange',
+                      value: '',
+                      key: key,
+                    });
+                  }
                   console.log('resExprField ', resExprField);
                 });
-              } else if (element.changed == 'resExprOrId1') {
+
+                const resourceKeys = [
+                  'resId1',
+                  'resId2',
+                  'resId3',
+                  'resId4',
+                  'resId5',
+                  'resId6',
+                ];
+                resourceKeys.forEach((key) => {
+                  let resExprField = findObjectByKey(
+                    this.genericGridsterPolicy['body'],
+                    key
+                  );
+                  resExprField.relation.source = navbarModal?.key;
+                  console.log('resExprField ', resExprField);
+                  if (element.action != 'load') {
+                    resExprField.fValue = [];
+                    resExprField['1240'].fValue = [];
+                    this.commonService.setHardCodeAffected({
+                      type: 'valuechange',
+                      value: [],
+                      key: key,
+                    });
+                  }
+                });
+              } else if (element.changed.includes('resExprOrId')) {
+                let index = parseInt(
+                  (element.changed.match(/\d+$/) || [])[0],
+                  10
+                );
                 let resExpr1Field = findObjectByKey(
                   this.genericGridsterPolicy['body'],
-                  `resExpr1`
+                  `resExpr${index}`
                 );
                 let resId1Field = findObjectByKey(
                   this.genericGridsterPolicy['body'],
-                  `resId1`
+                  `resId${index}`
                 );
                 resExpr1Field.edit.isEditable = !element.value;
                 resId1Field.edit.isEditable = element.value;
-              } else if (element.changed == 'timeOrSmpl1') {
+              } else if (element.changed.includes('timeOrSmpl')) {
+                let index = parseInt(
+                  (element.changed.match(/\d+$/) || [])[0],
+                  10
+                );
                 let TimeField = findObjectByKey(
                   this.genericGridsterPolicy['body'],
-                  `minTime1`
+                  `minTime${index}`
                 );
                 let sampleField = findObjectByKey(
                   this.genericGridsterPolicy['body'],
-                  `minSmpl1`
+                  `minSmpl${index}`
                 );
                 TimeField['1240'].isVisible = element.value;
                 sampleField['1240'].isVisible = !element.value;
+                this.restoreLayoutOfGenericPolicy();
+              } else if (element.changed == 'uSrc') {
+                let uResIdField = findObjectByKey(
+                  this.genericGridsterPolicy['body'],
+                  `uResId`
+                );
+                if (isPresent(element.value)) {
+                  const navbarModals = this.commonService.getNavbarFieldsData();
+                  const navbarModal = navbarModals.find(
+                    (modal: FieldInterface) => {
+                      return modal._id == element.value;
+                    }
+                  );
+                  uResIdField.edit.isEditable = true;
+                  uResIdField.relation.source = navbarModal?.key;
+                } else uResIdField.edit.isEditable = false;
+              } else if (element.changed.includes('resType')) {
+                let index = parseInt(
+                  (element.changed.match(/\d+$/) || [])[0],
+                  10
+                );
+                const navbarModals = this.commonService.getNavbarFieldsData();
+                const navbarModal = navbarModals.find(
+                  (modal: FieldInterface) => {
+                    return modal._id == this.genericdata['source']._id;
+                  }
+                );
+
+                const modalKey = navbarModal?.key?.slice(0, -1) + 'types_id';
+                const exprKeys = ['resExpr' + index];
+                exprKeys.forEach((key) => {
+                  let resExprField = findObjectByKey(
+                    this.genericGridsterPolicy['body'],
+                    key
+                  );
+                  if (isPresent(element.value)) {
+                    resExprField.relation.expr = `dbConfig.source eq '${navbarModal?.key}' and typeId in ['${element.value}','00000000']`;
+                  } else
+                    resExprField.relation.expr = `dbConfig.source eq '${navbarModal?.key}'`;
+                  if (element.action != 'load') {
+                    resExprField.fValue = '';
+                    resExprField['1240'].fValue = '';
+                    this.commonService.setHardCodeAffected({
+                      type: 'valuechange',
+                      value: '',
+                      key: key,
+                    });
+                  }
+                  console.log('resExprField ', resExprField);
+                });
+
+                const resourceKeys = ['resId' + index];
+                resourceKeys.forEach((key) => {
+                  let resExprField = findObjectByKey(
+                    this.genericGridsterPolicy['body'],
+                    key
+                  );
+                  // resExprField.relation.source = navbarModal?.key;
+                  if (isPresent(element.value)) {
+                    resExprField.relation.expr = ` ${modalKey} eq '${element.value}'`;
+                  } else resExprField.relation.expr = null;
+
+                  console.log('resExprField ', resExprField);
+                  if (element.action != 'load') {
+                    resExprField.fValue = [];
+                    resExprField['1240'].fValue = [];
+                    this.commonService.setHardCodeAffected({
+                      type: 'valuechange',
+                      value: [],
+                      key: key,
+                    });
+                  }
+                });
               }
             }
 

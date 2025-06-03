@@ -3490,6 +3490,17 @@ export function fixLayoutWithScreenSize(
         layoutData[elementKey],
         screenSize
       );
+      if (
+        element[screenSize]?.valRepresentation == 27 ||
+        element.valRepresentation == 27
+      ) {
+        console.log(
+          'Container Array CURRENTY ',
+          structuredClone(element),
+          // structuredClone(),
+          structuredClone(currentY)
+        );
+      }
       const childRows = processElement(layoutData[elementKey]); // Process each parent element
       // const childKeys = Object.keys(element.childs);
       // const childKeyLength = childKeys?.length || 1;
