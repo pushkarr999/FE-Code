@@ -6234,7 +6234,6 @@ export class DetailViewComponent implements OnInit, OnDestroy {
       formValue.oldValue,
       formValue.newValue
     );
-    console.log('Global Submit has been called', formValue);
 
     //make array of keys to match
     let keysArray = Object.keys(differingValue);
@@ -6262,11 +6261,23 @@ export class DetailViewComponent implements OnInit, OnDestroy {
         const foundField = matchingFields.find((item: any) => item[key]);
         if (foundField) {
           let policyItem = foundField[key];
+          console.log(
+            'Global Submit has been called',
+            formValue,
+            structuredClone(policyItem),
+            structuredClone(differingValue)
+          );
           errorMsg = fieldValidationAccordingToValueType(
             policyItem,
             differingValue,
             key,
             this.snackBar
+          );
+          console.log(
+            'Global Submit has been called',
+            formValue,
+            structuredClone(policyItem),
+            structuredClone(differingValue)
           );
           if (errorMsg === FAILURE) return;
         }
