@@ -41,7 +41,7 @@ export class TextareaComponent implements ControlValueAccessor {
     public dialogRef: MatDialogRef<PopupComponent>,
     private dialog: MatDialog,
     private commonService: CommonService,
-    private router: Router
+    private router: Router,
   ) {}
   @Input() magicModeEnabled: boolean = false;
   @Input() element!: FieldInterface;
@@ -351,7 +351,7 @@ export class TextareaComponent implements ControlValueAccessor {
         this.isObject = false;
       } else if (
         /parsing\.[^.]+\.parsing$|[^.]+\.condition\.expr$/.test(
-          this.selectedElement.key
+          this.selectedElement.key,
         ) ||
         this.selectedElement['1240'].valRepresentation == 28
       ) {

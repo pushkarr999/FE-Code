@@ -4561,9 +4561,9 @@ export class TableCardComponent {
           this.handleSoftCodeLogic();
           this.paginatorElement['1240'].pageNumber = this.activePage;
           this.paginatorElement['1240'].itemPerPage = this.limitFromViewMap;
-          this.paginatorElement.fValue = result?.result?.data?.paginator;
+          this.paginatorElement.fValue = result?.result?.data?.paginator || 0;
           this.paginatorElement['1240'].fValue =
-            result?.result?.data?.paginator;
+            result?.result?.data?.paginator || 0;
         } else {
           makeGridsterPolicy(
             this.gridstackPolicy['header'],
@@ -6605,11 +6605,8 @@ export class TableCardComponent {
       this.tablefValue = [];
     }
 
-    this.parseValuesAsPerType(fValue);
-    this.parseValuesAsPerType(this.tablefValue);
-
-    console.log('This is the tableFValue', fValue, this.tablefValue);
     let partialEdit = this.element.partialEdit;
+    console.log('This is the tableFValue', fValue, this.tablefValue);
     if (partialEdit) {
       for (let key in fValue) {
         if (this.tablefValue.length >= key) {
@@ -6617,15 +6614,15 @@ export class TableCardComponent {
             delete this.tablefValue[key]['check'];
           }
           delete fValue[key]['check'];
+          let fValueTemp = structuredClone(fValue);
+          let tablefValueTemp = structuredClone(this.tablefValue);
+
+          this.parseValuesAsPerType(fValueTemp[key]);
+          this.parseValuesAsPerType(tablefValueTemp[key] || []);
+
           let unequalObjects = this.areObjectsEqual(
-            fValue[key],
-            this.tablefValue[key] || [],
-          );
-          console.log(
-            'These are unequal objects',
-            unequalObjects,
-            fValue[key],
-            this.tablefValue[key],
+            fValueTemp[key],
+            tablefValueTemp[key] || [],
           );
 
           if (Object.keys(unequalObjects).length > 0) {
@@ -6663,6 +6660,11 @@ export class TableCardComponent {
     for (let key of childKeys) {
       let fType = childs[key]?.fType;
       let objKey = childs[key]?.key;
+      // console.log('THESE ARE THE CHILDKEYS', childs[key]);
+      if (childs[key].edit.isEditable == false && childs[key].key != 'idx') {
+        delete data[objKey];
+      }
+
       if (fType == 7) {
         if (data[objKey] && typeof data[objKey] == 'object') {
           data[objKey] = data[objKey]._id;
