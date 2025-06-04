@@ -23,7 +23,7 @@ import {
   FormGroup,
   ValidationErrors,
 } from '@angular/forms';
-import { Subscription, filter, shareReplay, timer } from 'rxjs';
+import { NotFoundError, Subscription, filter, shareReplay, timer } from 'rxjs';
 import { BackendService } from 'src/app/core/commonServices/backend.service';
 import { CommonService } from 'src/app/core/commonServices/common.service';
 import { SocketService } from 'src/app/core/realTimeService/socketService';
@@ -66,6 +66,7 @@ import {
   makeGridsterPolicy,
   addUnits,
   areObjectsEqual,
+  fieldValidationAccordingToValueType,
 } from 'src/app/utilities/helpers';
 import FieldInterface from 'src/app/utilities/interfaces/field.interface';
 import ViewMapInterface from 'src/app/utilities/interfaces/viewMap.interface';
@@ -87,6 +88,7 @@ import { ActivatedRoute, Router } from '@angular/router';
 import { AddRecourceModalComponent } from '../addResourceModal/add-resource-modal.component';
 import { MatMenuTrigger } from '@angular/material/menu';
 import { NewFieldModalComponent } from '../new-field-modal/new-field-modal.component';
+import { FOUND } from 'src/app/utilities/constants/statusCode';
 @Component({
   selector: 'app-form-builder',
   templateUrl: './form-builder.component.html',
@@ -1568,6 +1570,7 @@ export class FormBuilderComponent implements OnInit, OnChanges {
   }
 
   private isUpdating = false;
+  private pendingUpdates: Record<string, any> = {};
   formValueChanges() {
     this.fieldsFormArray.valueChanges.subscribe((value) => {
       if (this.isUpdating) return; // Prevent recursion
@@ -1593,6 +1596,23 @@ export class FormBuilderComponent implements OnInit, OnChanges {
         this.updateFValueInElement(newValue);
         if (Object.keys(returnValue).length > 0) {
           //NEW PROCESS
+          let foundObject;
+          if (this.element.childs)
+            foundObject = Object.values(this.element.childs).find(
+              (obj) => obj.key === Object.keys(returnValue)[0]
+            );
+          // let errorMsg = fieldValidationAccordingToValueType(
+          //   foundObject || {},
+          //   returnValue,
+          //   Object.keys(returnValue)[0],
+          //   this.snackBar
+          // );
+          console.log(
+            'Setting global form value after updating form',
+            structuredClone(returnValue),
+            structuredClone(this.element),
+            foundObject
+          );
           this.commonService.setGlobalFormNewValue(
             this.element.key,
             returnValue
@@ -1661,9 +1681,26 @@ export class FormBuilderComponent implements OnInit, OnChanges {
 
             console.log(`$$Field at index ${index} changed.`);
             if (this.updateTimeout) clearTimeout(this.updateTimeout);
-
+            let foundObject;
+            let clonedClone = structuredClone(newValue);
+            if (this.element.childs)
+              foundObject = Object.values(this.element.childs).find(
+                (obj) => obj.key === Object.keys(clonedClone)[0]
+              );
+            let errorMsg = fieldValidationAccordingToValueType(
+              foundObject || {},
+              clonedClone,
+              Object.keys(clonedClone)[0],
+              this.snackBar
+            );
+            this.pendingUpdates = { ...this.pendingUpdates, ...clonedClone };
+            console.log(
+              'This is the clonedClone value ',
+              structuredClone(clonedClone),
+              this.pendingUpdates
+            );
             this.updateTimeout = setTimeout(() => {
-              this.commonService.triggerPreviewWidget(newValue);
+              this.commonService.triggerPreviewWidget(this.pendingUpdates);
             }, 500); // Adjust delay as needed
           }
         });

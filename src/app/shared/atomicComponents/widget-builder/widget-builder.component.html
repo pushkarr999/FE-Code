@@ -1,24 +1,13 @@
 <!-- 👇 CUSTOM LEGEND CONTAINER -->
-<div
-  *ngIf="widgetTypeId !== ''"
-  [id]="'legend-' + widgetCardId"
-  class="legend-container"
-></div>
+<div *ngIf="widgetTypeId !== ''" [id]="'legend-' + widgetCardId" class="legend-container"></div>
 
 <!-- 👇 ECHART CONTAINER -->
-<div
-  *ngIf="widgetTypeId !== ''"
-  [id]="'widget' + (isMagicModal ? 'fullScreen' : '') + widgetCardId"
-  style="height: 100%; width: 100%"
-  [ngClass]="isError ? 'shiftUp' : ''"
-></div>
+<div *ngIf="widgetTypeId !== ''" [id]="'widget' + (isMagicModal ? 'fullScreen' : '') + widgetCardId"
+  style="height: 100%; width: 100%" [ngClass]="isError ? 'shiftUp' : ''"></div>
 
 <!-- 👇 ERROR / EMPTY STATE -->
-<div
-  class="noDataFound"
-  [ngStyle]="{ top: dataFetched ? '-100%' : '0' }"
-  *ngIf="isError || widgetOptions?.series?.data?.length == 0"
->
+<div class="noDataFound" [ngStyle]="{ top: dataFetched ? '-100%' : '0', width:'100%' }"
+  *ngIf="isError || widgetOptions?.series?.data?.length == 0">
   <!-- {{isError}} -->
   No Data Found
 </div>

@@ -1787,7 +1787,7 @@ export class WidgetRendererComponent implements AfterViewInit, OnDestroy {
           console.log('$previewSUbSCITPIOn removing ', value, this.widgetData);
           // Extracting the keys of the value object
           const valueKeys = Object.keys(value);
-
+          let shouldCallReadWidget = false;
           // Iterating over each key in the value object
           valueKeys.forEach((key) => {
             // Checking if the key is in the FE (Front-End) fields
@@ -1953,27 +1953,15 @@ export class WidgetRendererComponent implements AfterViewInit, OnDestroy {
             }
             // Checking if the key is in the BE (Back-End) fields
             else if (PREVIEW_FIELDS.BE.includes(key)) {
-              // Updating the widget information for the BE field
-              console.log(
-                'Widget information and key before adding preview logic for be',
-                key,
-                this.widgetInformation,
-                value
-              );
               if (
                 this.widgetInformation &&
                 this.widgetInformation.hasOwnProperty(key)
-              )
+              ) {
                 this.widgetInformation[key] = value[key];
+              }
 
-              // Getting the global form value from the common service
               const globalValue = this.commonService.getGlobalFormValue();
-              console.log(
-                '$valuekeys ',
 
-                this.widgetData
-              );
-              // Merging old and new values from global form
               function removeFormatters(obj: any) {
                 if (Array.isArray(obj)) {
                   obj.forEach(removeFormatters);
@@ -1987,25 +1975,13 @@ export class WidgetRendererComponent implements AfterViewInit, OnDestroy {
                   }
                 }
               }
-              console.log(
-                'This is the widgetData before creating a safecopy widgetData',
-                structuredClone(this.widgetData)
-              );
-              // if (this.widgetData) {
+
               const safeCopy = JSON.parse(
                 JSON.stringify(this.widgetData || {})
               );
-              // const widgetDataWithoutFormatter = removeFormatters(
-              //   this.widgetData
-              // );
               removeFormatters(safeCopy);
-              console.log(
-                'This is the widgetData before creating a safecopy SafeCOpy',
-                structuredClone(safeCopy),
-                structuredClone(globalValue.newValue),
-                structuredClone(globalValue.oldValue)
-              );
               let latestValue = structuredClone(safeCopy);
+
               latestValue = {
                 ...latestValue,
                 ...mergeOldandNewValue(
@@ -2013,31 +1989,27 @@ export class WidgetRendererComponent implements AfterViewInit, OnDestroy {
                   globalValue.newValue
                 ),
               };
-              console.log(
-                'Checking the latestValue for readwidget',
-                structuredClone(latestValue),
-                this.widgetInformation
-              );
-              // Checking if the BE field's value matches any dependent key group
+
               if (
                 hasMatchingKeyGroup(
                   latestValue,
                   PREVIEW_FIELDS.BE_DEPENDENT[key] as string[][]
                 )
               ) {
-                // Marking the widget as in preview mode and setting loading state
-                this.widgetInformation.preview = true;
-                this.isLoading = true;
-
-                console.log('$valuekeys renderer', key, this.widgetInformation);
-                // Calling the method to read the widget data
-                this.callReadWidget(this.widgetInformation);
-                return true;
+                shouldCallReadWidget = true;
               }
-              // }
             }
             return true;
           });
+          console.log(
+            'This is widgeTInformation',
+            structuredClone(this.widgetInformation)
+          );
+          if (shouldCallReadWidget) {
+            this.widgetInformation.preview = true;
+            this.isLoading = true;
+            this.callReadWidget(this.widgetInformation);
+          }
         });
     }
     const allWidgetData = structuredClone(
@@ -2419,7 +2391,7 @@ export class WidgetRendererComponent implements AfterViewInit, OnDestroy {
       globalFormValue.oldValue,
       globalFormValue.newValue
     );
-    const position = this.widgetData.series.findIndex(
+    const position = this.widgetData?.series?.findIndex(
       (item: any) => item.resourceIdIndex === index
     );
     console.log('Changing baseline here', position, index, this.widgetData);

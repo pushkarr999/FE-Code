@@ -3865,7 +3865,6 @@ export function hasMatchingKeyGroup(
   return keyGroups.some((group) =>
     group.every((key) => {
       const value = obj[key];
-      console.log('Checking for every group', key, group, value);
       if (value === null || value === undefined) return false;
       if (Array.isArray(value)) return value.length > 0;
       return true;
@@ -4918,7 +4917,7 @@ export function changeValueAccordingToValueType(policy: any, values: any) {
         values[value] = newValue;
       } else if (field.fType == 7) {
         let newValue = values[value];
-        if (typeof newValue == 'object') {
+        if (typeof newValue == 'object' && newValue != null) {
           newValue = values[value]._id;
         }
         console.log('newValue ', newValue, field.name);

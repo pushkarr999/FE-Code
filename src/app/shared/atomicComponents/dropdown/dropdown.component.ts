@@ -395,11 +395,15 @@ export class DropdownComponent
             //reset dropdown
             this.fValueCount = 0;
             this.dropDownApiLimit = 6;
-            this.filteredOptions = [];
+
             this.fvalueCopy = value.value;
             this.idFvalue = value.value;
             this.idNameMap = {};
-            this.element.valueOptions = [];
+            // this.element.valueOptions = [];
+            if (this.element.fType != 4 && this.element.fType != 16) {
+              this.element.valueOptions = [];
+              this.filteredOptions = [];
+            }
             //-----------------------
             this.isDropdownValueArray = this.checkDropdownValueisArray();
             this.onChange(value.value);
@@ -416,7 +420,6 @@ export class DropdownComponent
           }
         });
     }
-
     this.tableCardAffectedChangesSubscription = this.commonService
       .getTableCardAffectedChanges()
       .subscribe((table: FieldInterface) => {
@@ -485,6 +488,11 @@ export class DropdownComponent
   }
   runAffectedOnce = false;
   ngOnChanges(changes: SimpleChanges): void {
+    console.log(
+      'This is the dropdown element',
+      this.element,
+      this.valueOptions
+    );
     if (changes['tableInput']) {
       if (this.tableInput != undefined) {
         this.rowId = structuredClone(this.rowId);
@@ -920,6 +928,7 @@ export class DropdownComponent
         }
       }
     }
+    this.unselectedOptions = this.getUnselectedOptions();
   }
 
   getParams(element: any) {
@@ -934,6 +943,7 @@ export class DropdownComponent
       },
     };
 
+    let filter = '';
     if (this.element.key) {
       let constObj = GETPARAMS_API[this.element.key];
       //setting limit
@@ -969,6 +979,62 @@ export class DropdownComponent
         }
 
         return [undefined, false]; // Key not found
+      }
+
+      if (element.fValue) {
+        if (
+          typeof this.element.fValue == 'object' &&
+          (this.element.fType == 6 || this.element.fType == 7)
+        ) {
+          // this.apiInput.fields['listTable']['query'] +=
+          //   `and _id ne '${this.element.fValue['key']}'`;
+
+          if (this.keyToMap == '_id')
+            filter = `_id nin ['${
+              this.element.fValue['_id']
+                ? this.element.fValue['_id']
+                : this.element.fValue['key']
+            }'] `;
+          else if (this.keyToMap == 'key')
+            filter = `key nin ['${
+              this.element.fValue['_id']
+                ? this.element.fValue['_id']
+                : this.element.fValue['key']
+            }'] `;
+          // this.apiInput.fields.listTable.query += ` and _id nin ['${this.element.fValue['key']}'] `;
+        } else if (
+          typeof this.element.fValue == 'string' &&
+          this.element.fType == 7
+        ) {
+          // this.apiInput.fields['listTable']['query'] +=
+          //   `and _id ne '${this.element.fValue['key']}'`;
+
+          if (this.keyToMap == '_id')
+            filter = `_id nin ['${this.element.fValue}'] `;
+          else if (this.keyToMap == 'key')
+            filter = `key nin ['${this.element.fValue}'] `;
+          // this.apiInput.fields.listTable.query += ` and _id nin ['${this.element.fValue['key']}'] `;
+        } else if (
+          Array.isArray(this.element.fValue) &&
+          (this.element.fType == 8 ||
+            this.element.fType == 9 ||
+            this.element.fType == 16)
+        ) {
+          // this.element.fValue.forEach((item) => {
+          //   this.apiInput.fields['listTable']['query'] +=
+          //     ` and _id ne '${item._id}'`;
+          // });
+
+          if (this.keyToMap == '_id') {
+            filter = `_id nin [${this.element.fValue.map((item: any) => {
+              return `'${item?._id || item?.key || item}'`;
+            })}] `;
+          } else if (this.keyToMap == 'key') {
+            filter = `key nin [${this.element.fValue.map((item: any) => {
+              return `'${item._id}'`;
+            })}] `;
+          }
+        }
       }
 
       if (constObj['dbConfig.source'] == 'reports') {
@@ -1223,7 +1289,7 @@ export class DropdownComponent
         }
 
         //to get common data as well
-        dtTypeValue.push('00000000');
+        if (!dtTypeValue.includes('00000000')) dtTypeValue.push('00000000');
 
         this.apiInput.filter['resourceId'] = resourceId;
         this.apiInput.filter['sourceFilter'] = sourceFilter;
@@ -1233,6 +1299,9 @@ export class DropdownComponent
       }
       this.apiInput['fDbType'] = constObj['fDbType'];
 
+      if (filter != '') {
+        this.apiInput.filter['filter'] = filter;
+      }
       let uniqueCode =
         this.commonService.getGlobalFormValue()['oldValue']?.commonForm1
           ?.uniquecode;
@@ -1520,7 +1589,18 @@ export class DropdownComponent
     );
     this.onChange(this.idFvalue);
   }
-
+  isValidDropdownValue(value: any): boolean {
+    return (
+      value !== null &&
+      value !== '' &&
+      !(Array.isArray(value) && value.length === 0) &&
+      !(
+        typeof value === 'object' &&
+        !Array.isArray(value) &&
+        Object.keys(value || {}).length === 0
+      )
+    );
+  }
   getObjectById(id: string) {
     console.log('recalcobj', id, this.element.valueOptions);
     let value = this.element.valueOptions?.find(
@@ -2111,6 +2191,24 @@ export class DropdownComponent
     this.element.fValue = null;
     this.idFvalue = null;
     this.onChange(null);
+
+    //reset dropdown
+    this.fValueCount = 0;
+    this.dropDownApiLimit = 6;
+
+    this.fvalueCopy = null;
+    this.idNameMap = {};
+    // this.element.valueOptions = [];
+
+    //-----------------------
+    this.isDropdownValueArray = this.checkDropdownValueisArray();
+
+    this.valueChange.emit({
+      value: null,
+      key: this.element.key,
+    });
+
+    this.elementChanged();
     if (this.element.key) {
       if (HARDCODE_AFFECTED.hasOwnProperty(this.element.key)) {
         let uniqueCode =

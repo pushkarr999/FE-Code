@@ -2696,7 +2696,9 @@ export const HARDCODE_AFFECTED: any = {
     action: [0, 1],
     change: ['filters', 'fieldVal'],
   },
-
+  paramVal: {
+    change: ['fieldVal'],
+  },
   mOp1: {
     change: ['mOpApp1'],
   },
