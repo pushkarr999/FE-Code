@@ -403,6 +403,7 @@ export class DropdownComponent
             //-----------------------
             this.isDropdownValueArray = this.checkDropdownValueisArray();
             this.onChange(value.value);
+
             this.valueChange.emit({
               value: value.value,
               key: this.element.key,
@@ -587,6 +588,7 @@ export class DropdownComponent
       //change the keys of type number to string so that dropdown can work
 
       this.elementChanged();
+      //THIS IS A HARDCODE CONDITION FOR REPORTS
 
       if (!this.runAffectedOnce) {
         // for affected triggering
@@ -597,6 +599,7 @@ export class DropdownComponent
               this.commonService.getGlobalFormValue()['oldValue']?.commonForm1
                 ?.uniquecode;
             console.log('Unique code on dropdown init', uniqueCode);
+
             switch (uniqueCode) {
               case 'UT_METE4043':
                 this.element.type = 'meterlog';
@@ -1510,6 +1513,11 @@ export class DropdownComponent
         });
       }
     }
+    console.log(
+      'This is the dropdown current element',
+      structuredClone(this.element),
+      structuredClone(this.idFvalue)
+    );
     this.onChange(this.idFvalue);
   }
 

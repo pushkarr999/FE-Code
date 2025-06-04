@@ -1536,6 +1536,7 @@ export class FormBuilderComponent implements OnInit, OnChanges {
       );
     }
   }
+  updateTimeout: any;
   addControls() {
     // function which adds controls to form.
     this.fieldsFormArray = this.formBuilder.array([]);
@@ -1644,21 +1645,22 @@ export class FormBuilderComponent implements OnInit, OnChanges {
         this.isUpdating = false;
       }
     });
+
     if (this.collection == 'dashboards' || this.collection == 'widgets')
       this.fieldsFormArray.controls.forEach((control, index) => {
         let previousValue = control.value;
-
         control.valueChanges.subscribe((newValue) => {
           console.log('$$Old value:', previousValue);
-          console.log('$$New value:', newValue);
-          console.log(
-            '$$VALUE CHANGED ',
-            !areObjectsEqual(newValue, previousValue)
-          );
+          console.log('$$New value:', structuredClone(newValue));
           if (!areObjectsEqual(newValue, previousValue)) {
-            console.log(`$$Field at index ${index} changed.`);
             previousValue = newValue;
-            this.commonService.triggerPreviewWidget(newValue);
+
+            console.log(`$$Field at index ${index} changed.`);
+            if (this.updateTimeout) clearTimeout(this.updateTimeout);
+
+            this.updateTimeout = setTimeout(() => {
+              this.commonService.triggerPreviewWidget(newValue);
+            }, 500); // Adjust delay as needed
           }
         });
       });

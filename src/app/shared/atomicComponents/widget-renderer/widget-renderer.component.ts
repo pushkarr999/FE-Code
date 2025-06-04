@@ -39,6 +39,7 @@ import { MatSnackBar } from '@angular/material/snack-bar';
 import { ToasterComponent } from '../toaster/toaster.component';
 import { SocketService } from 'src/app/core/realTimeService/socketService';
 import { saveAs } from 'file-saver';
+import { SelectControlValueAccessor } from '@angular/forms';
 
 @Component({
   selector: 'app-widget-renderer',
@@ -1986,37 +1987,54 @@ export class WidgetRendererComponent implements AfterViewInit, OnDestroy {
                   }
                 }
               }
-              if (this.widgetData) {
-                const safeCopy = JSON.parse(JSON.stringify(this.widgetData));
-                // const widgetDataWithoutFormatter = removeFormatters(
-                //   this.widgetData
-                // );
-                removeFormatters(safeCopy);
-                let latestValue = structuredClone(safeCopy);
-                latestValue = {
-                  ...latestValue,
-                  ...mergeOldandNewValue(
-                    globalValue.oldValue,
-                    globalValue.newValue
-                  ),
-                };
-                // Checking if the BE field's value matches any dependent key group
-                if (
-                  hasMatchingKeyGroup(
-                    latestValue,
-                    PREVIEW_FIELDS.BE_DEPENDENT[key] as string[][]
-                  )
-                ) {
-                  console.log('$valuekeys renderer', key);
-                  // Marking the widget as in preview mode and setting loading state
-                  this.widgetInformation.preview = true;
-                  this.isLoading = true;
+              console.log(
+                'This is the widgetData before creating a safecopy widgetData',
+                structuredClone(this.widgetData)
+              );
+              // if (this.widgetData) {
+              const safeCopy = JSON.parse(
+                JSON.stringify(this.widgetData || {})
+              );
+              // const widgetDataWithoutFormatter = removeFormatters(
+              //   this.widgetData
+              // );
+              removeFormatters(safeCopy);
+              console.log(
+                'This is the widgetData before creating a safecopy SafeCOpy',
+                structuredClone(safeCopy),
+                structuredClone(globalValue.newValue),
+                structuredClone(globalValue.oldValue)
+              );
+              let latestValue = structuredClone(safeCopy);
+              latestValue = {
+                ...latestValue,
+                ...mergeOldandNewValue(
+                  globalValue.oldValue,
+                  globalValue.newValue
+                ),
+              };
+              console.log(
+                'Checking the latestValue for readwidget',
+                structuredClone(latestValue),
+                this.widgetInformation
+              );
+              // Checking if the BE field's value matches any dependent key group
+              if (
+                hasMatchingKeyGroup(
+                  latestValue,
+                  PREVIEW_FIELDS.BE_DEPENDENT[key] as string[][]
+                )
+              ) {
+                // Marking the widget as in preview mode and setting loading state
+                this.widgetInformation.preview = true;
+                this.isLoading = true;
 
-                  // Calling the method to read the widget data
-                  this.callReadWidget(this.widgetInformation);
-                  return true;
-                }
+                console.log('$valuekeys renderer', key, this.widgetInformation);
+                // Calling the method to read the widget data
+                this.callReadWidget(this.widgetInformation);
+                return true;
               }
+              // }
             }
             return true;
           });
@@ -2348,14 +2366,14 @@ export class WidgetRendererComponent implements AfterViewInit, OnDestroy {
     }
     if (value && this.widgetData && this.widgetData.series) {
       this.widgetData.series.data[0].color = getThresholdColor(
-        parseFloat(this.widgetData.series.data[0].value)
+        parseFloat(this.widgetData?.series?.data[0].value)
       );
       this.widgetData.series.data[0].labelColor = hexToRgba(
-        getThresholdColor(parseFloat(this.widgetData.series.data[0].value)),
+        getThresholdColor(parseFloat(this.widgetData?.series?.data[0].value)),
         0.64
       );
       this.widgetData.series.data[0].timeColor = hexToRgba(
-        getThresholdColor(parseFloat(this.widgetData.series.data[0].value)),
+        getThresholdColor(parseFloat(this.widgetData?.series?.data[0].value)),
         0.48
       );
     }

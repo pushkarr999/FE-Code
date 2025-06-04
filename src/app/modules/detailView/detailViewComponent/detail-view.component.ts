@@ -1045,7 +1045,7 @@ export class DetailViewComponent implements OnInit, OnDestroy {
                 this.data['filters'] = [];
 
                 fieldExpr['1240'].fValue = '';
-                fieldExpr.fValue = [];
+                fieldExpr.fValue = '';
                 this.commonService.setHardCodeAffected({
                   type: 'valuechange',
                   value: '',
@@ -1061,6 +1061,8 @@ export class DetailViewComponent implements OnInit, OnDestroy {
                   value: [],
                   key: 'resId1',
                 });
+                this.data['resId1'] = [];
+                this.genericdata['resId1'] = [];
 
                 fieldFields['1240'].fValue = [];
                 fieldFields.fValue = [];
@@ -1776,7 +1778,7 @@ export class DetailViewComponent implements OnInit, OnDestroy {
                 this.data['filters'] = '';
 
                 fieldExpr['1240'].fValue = '';
-                fieldExpr.fValue = [];
+                fieldExpr.fValue = '';
                 this.commonService.setHardCodeAffected({
                   type: 'valuechange',
                   value: '',
@@ -1792,6 +1794,8 @@ export class DetailViewComponent implements OnInit, OnDestroy {
                   value: [],
                   key: 'resId1',
                 });
+                this.data['resId1'] = [];
+                this.genericdata['resId1'] = [];
 
                 fieldFields['1240'].fValue = [];
                 fieldFields.fValue = [];
@@ -2043,10 +2047,62 @@ export class DetailViewComponent implements OnInit, OnDestroy {
                     key: `resExpr1`,
                   });
                 }
+
+                if (element.value == false) {
+                  resExpr1Fields['1240'].fValue = '';
+                  resExpr1Fields.fValue = '';
+                  this.commonService.setHardCodeAffected({
+                    type: 'valuechange',
+                    value: '',
+                    key: 'resExpr1',
+                  });
+                  this.data['resExpr1'] = '';
+                  this.genericdata['resExpr1'] = '';
+
+                  let getNewFormValue =
+                    this.commonService.getGlobalFormValue().newValue[
+                      'commonfilters'
+                    ] || {};
+                  getNewFormValue['resExpr1'] = '';
+                  this.commonService.setGlobalFormNewValue(
+                    'commonfilters',
+                    getNewFormValue
+                  );
+                }
               }
               if (resIdField) {
                 resIdField.edit.isEditable = !element.value;
                 resIdField['1240'].edit.isEditable = !element.value;
+
+                if (element.value) {
+                  this.commonService.setHardCodeAffected({
+                    type: 'valuechange',
+                    value: [],
+                    key: `resId1`,
+                  });
+                }
+
+                if (element.value) {
+                  resIdField['1240'].fValue = [];
+                  resIdField.fValue = [];
+                  this.commonService.setHardCodeAffected({
+                    type: 'valuechange',
+                    value: [],
+                    key: 'resId1',
+                  });
+                  this.data['resId1'] = [];
+                  this.genericdata['resId1'] = [];
+
+                  let getNewFormValue =
+                    this.commonService.getGlobalFormValue().newValue[
+                      'commonfilters'
+                    ] || {};
+                  getNewFormValue['resId1'] = [];
+                  this.commonService.setGlobalFormNewValue(
+                    'commonfilters',
+                    getNewFormValue
+                  );
+                }
               }
               // resExpr1Fields = structuredClone(resExpr1Fields);
               console.log('$toggle ResExpr1 ', resExpr1Fields);
@@ -2149,6 +2205,7 @@ export class DetailViewComponent implements OnInit, OnDestroy {
                   [`resExpr${index}`]: { value: '' },
                   [`resId${index}`]: { value: [] },
                   [`params${index}`]: { value: '' },
+                  [`groupBy${index}`]: { value: '' },
                   [`flds${index}`]: { value: '' },
                   [`isExpr${index}`]: { value: false },
                 };
@@ -2158,8 +2215,15 @@ export class DetailViewComponent implements OnInit, OnDestroy {
                     this.gridsterPolicy['body'],
                     key
                   );
-                  resId1Fields['1240'].fValue = affectedField[key].value;
-                  resId1Fields.fValue = affectedField[key].value;
+                  console.log(
+                    'This is the resid field',
+                    structuredClone(resId1Fields),
+                    key
+                  );
+                  if (resId1Fields) {
+                    resId1Fields['1240']['fValue'] = affectedField[key].value;
+                    resId1Fields['fValue'] = affectedField[key].value;
+                  }
                   // console.log('Res id affected', resId1Fields);
                   this.data[key] = affectedField[key].value;
                   let getNewFormValue =
@@ -2246,6 +2310,7 @@ export class DetailViewComponent implements OnInit, OnDestroy {
                   [`resExpr${index}`]: { value: '' },
                   [`resId${index}`]: { value: [] },
                   [`params${index}`]: { value: '' },
+                  [`groupBy${index}`]: { value: '' },
                   [`flds${index}`]: { value: '' },
                   [`isExpr${index}`]: { value: false },
                 };
@@ -2343,7 +2408,7 @@ export class DetailViewComponent implements OnInit, OnDestroy {
               );
               this.commonService.setHardCodeAffected({
                 type: 'valuechange',
-                value: '',
+                value: [],
                 key: key,
               });
               let callKey = matchingType12?.key?.slice(0, -1) + 'types_id';
@@ -2570,7 +2635,7 @@ export class DetailViewComponent implements OnInit, OnDestroy {
                   this.gridsterPolicy['body'],
                   `baselineType${index}`
                 ).fValue;
-                if (element.value == false) {
+                if (element.value == false || element.value == null) {
                   baseLineTypeField.edit.isEditable = false;
                   baseLineTypeField['1240'].edit.isEditable = false;
                   if (baselineTypeValue == 'fixedvalue') {
@@ -2722,8 +2787,9 @@ export class DetailViewComponent implements OnInit, OnDestroy {
                   'Groupby fields and changedKey',
                   `listTable groupBy '${element.changedKey}'`,
                   groupByField,
-                  element.changedKey,
-                  groupByField && element?.changedKey != null
+                  element,
+                  groupByField && element?.changedKey != null,
+                  element.value == null
                 );
                 if (groupByField && element?.changedKey != null) {
                   groupByField.fValue = `listTable groupBy '${element.changedKey}'`;
@@ -2733,6 +2799,16 @@ export class DetailViewComponent implements OnInit, OnDestroy {
                   this.commonService.setHardCodeAffected({
                     type: 'valuechange',
                     value: `listTable groupBy '${element.changedKey}'`,
+                    // valueOptions: options,
+                    key: key,
+                  });
+                }
+                if (element.value == null) {
+                  groupByField.fValue = '';
+                  groupByField['1240'].fValue = '';
+                  this.commonService.setHardCodeAffected({
+                    type: 'valuechange',
+                    value: '',
                     // valueOptions: options,
                     key: key,
                   });
@@ -5661,6 +5737,23 @@ export class DetailViewComponent implements OnInit, OnDestroy {
       } else if (
         this.genericGridsterPolicy['header'][gheader] &&
         this.genericGridsterPolicy['header'][gheader].key === 'fetch' &&
+        (this.resourceId === 'addRecord' || this.resourceId === 'addResource')
+      ) {
+        if (this.genericGridsterPolicy['header'][gheader]['1240']) {
+          // this.genericGridsterPolicy['header'][gheader][
+          //   '1240'
+          // ].visible.isVisible = false;
+          this.genericGridsterPolicy['header'][gheader]['1240'].isVisible =
+            false;
+        }
+        // if (this.genericGridsterPolicy['header'][gheader]) {
+        //   this.genericGridsterPolicy['header'][gheader].visible.isVisible =
+        //     false;
+        //   this.genericGridsterPolicy['header'][gheader].isVisible = false;
+        // }
+      } else if (
+        this.genericGridsterPolicy['header'][gheader] &&
+        this.genericGridsterPolicy['header'][gheader].key === 'export' &&
         (this.resourceId === 'addRecord' || this.resourceId === 'addResource')
       ) {
         if (this.genericGridsterPolicy['header'][gheader]['1240']) {
