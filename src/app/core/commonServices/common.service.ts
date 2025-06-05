@@ -39,6 +39,7 @@ export class CommonService {
   editMode: boolean = false;
   currentUrl: any;
   globalSaveForms: { [key: string]: any } = {};
+  aooFvalueArray: any = [];
 
   globalFormValue: any = {
     oldValue: {},
@@ -118,6 +119,7 @@ export class CommonService {
   private filterMenuListener = new Subject<any>();
   private magicModeLoaderListener = new Subject<any>();
   private widgetDataSubscriptionListener = new Subject<any>();
+  private paginationFvalue = new Subject<any>();
   private applyFilterListener = new Subject<any>();
   private deleteFilterListener = new Subject<any>();
   private updateDataInPolicy = new Subject<any>();
@@ -228,6 +230,7 @@ export class CommonService {
   socketConnected: any;
   modalUpdateData: any;
   isDetailViewModal!: boolean;
+  dbInprStatus!: any;
 
   setmagicNavbarData(data: any, collection: string) {
     const subscriptionData = {
@@ -238,6 +241,18 @@ export class CommonService {
   }
   getMagicNavbarDataSubscription() {
     return this.magicNavbarDataSubscription.asObservable();
+  }
+  setDbInprStatus(inpr: any) {
+    this.dbInprStatus = inpr;
+  }
+  getDbInprStatus() {
+    return this.dbInprStatus;
+  }
+  setAooFvalue(value: any) {
+    this.aooFvalueArray = value;
+  }
+  getAooFvalue() {
+    return this.aooFvalueArray;
   }
   setUpdateModalData(data: any) {
     this.modalUpdateData = data;
@@ -473,6 +488,12 @@ export class CommonService {
       }
     }
     // this.widgetData = data;
+  }
+  setPaginationFvalue(data: any) {
+    this.paginationFvalue.next(data);
+  }
+  getPaginationFvalue() {
+    return this.paginationFvalue.asObservable();
   }
   setWidgetDataSubscription(data: any) {
     this.widgetDataSubscriptionListener.next(data);

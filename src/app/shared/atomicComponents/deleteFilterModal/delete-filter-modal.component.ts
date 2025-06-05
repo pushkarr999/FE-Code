@@ -13,7 +13,7 @@ export class DeleteFilterModalComponent {
     public dialogRef: MatDialogRef<DeleteFilterModalComponent>,
     private router: Router,
     @Inject(MAT_DIALOG_DATA) public data: any,
-    private activatedRoute: ActivatedRoute
+    private activatedRoute: ActivatedRoute,
   ) {}
   // @Input() element!:any;
   modalType!: string;
@@ -52,7 +52,7 @@ export class DeleteFilterModalComponent {
           this.collection = params['collection'];
           // this.viewMapKey =
         }
-      }
+      },
     );
   }
 

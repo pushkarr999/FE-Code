@@ -233,6 +233,18 @@
               [fValue]="item.fValue"
               [isInsideForm]="true"
             ></app-toggle>
+
+            <!-- <app-cron-input
+              [element]="item"
+              *ngIf="
+                item.key &&
+                item['1240'].valRepresentation &&
+                ((magicModeEnabled && !item['1240'].isVisible) ||
+                  item['1240'].isVisible) &&
+                VAL_REPRESENTATION[item['1240'].valRepresentation] ==
+                  'CRON_JOB_BUTTON'
+              "
+            ></app-cron-input> -->
             <app-divider
               class="centerVertically"
               *ngIf="
@@ -327,6 +339,20 @@
                   item['1240'].isVisible) &&
                 item['1240'].valRepresentation &&
                 VAL_REPRESENTATION[item['1240'].valRepresentation] == 'TEXTBOX'
+              "
+            ></app-textbox>
+            <app-textbox
+              [element]="item"
+              [magicModeEnabled]="magicModeEnabled"
+              [formControlName]="item.key"
+              [inMagicModal]="inMagicModal"
+              *ngIf="
+                item.key &&
+                ((magicModeEnabled && !item['1240'].isVisible) ||
+                  item['1240'].isVisible) &&
+                item['1240'].valRepresentation &&
+                VAL_REPRESENTATION[item['1240'].valRepresentation] ==
+                  'CRON_JOB_BUTTON'
               "
             ></app-textbox>
 

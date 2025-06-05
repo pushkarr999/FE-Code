@@ -241,6 +241,7 @@ export class PopupComponent implements OnInit, AfterViewInit {
       //   color: 'red',
       //   'margin-right': '1rem',
       // },
+      isVisible: true,
       valRepresentation: 2,
       fIcon: 'modalcross',
       name: '',
@@ -1078,6 +1079,12 @@ export class PopupComponent implements OnInit, AfterViewInit {
     } else if (this.elementData.elementType == 7) {
       // delete
       this.dialogRef.close(this.elementData.fType);
+    } else if (this.elementData.elementType == 8) {
+      console.log(
+        'form-inline ng-pristine ng-valid ng-star-inserted ng-touched ',
+        this.bodyPolicy[''],
+      );
+      this.dialogRef.close(this.bodyPolicy['00000123'].fValue);
     }
   }
   convertObjectToFormattedString(styleObject: Record<string, any>): string {

@@ -25,6 +25,8 @@ import {
   updateJSON,
 } from 'src/app/utilities/helpers';
 import { Subscription } from 'rxjs';
+import { PopupComponent } from '../popup/popup.component';
+import { MatDialog } from '@angular/material/dialog';
 
 @Component({
   selector: 'app-textbox',
@@ -62,10 +64,85 @@ export class TextboxComponent implements ControlValueAccessor, OnDestroy {
   constructor(
     private commonService: CommonService,
     private snackBar: MatSnackBar,
+    private dialog: MatDialog,
   ) {}
   ngOnDestroy() {
     if (this.tableCardAffectedChangesSubscription) {
       this.tableCardAffectedChangesSubscription.unsubscribe();
+    }
+  }
+
+  cronInputModalPolicy = {
+    '00000123': {
+      '1240': {
+        layout: {
+          x: 0,
+          y: 0,
+          rows: 1,
+          cols: 30,
+        },
+        theme: {
+          'background-color': '#484C50',
+          'font-family': 'poppins',
+          color: 'white !important',
+          'font-weight': '500',
+          'font-size': '0.75rem !important',
+          'line-height': '0.975rem',
+        },
+        isVisible: true,
+        valRepresentation: 71,
+        fIcon: 'devices',
+        name: 'Devices',
+
+        visibility: 1,
+        edit: { isEditable: false },
+        key: 'devices',
+        _id: '00000303',
+        fieldviews_id: '00001303',
+        stroke: false,
+      },
+      isVisible: true,
+      fValue: '',
+    },
+  };
+  openCronInput(event: any) {
+    if (this.element['1240'].valRepresentation == 70) {
+      event.preventDefault();
+      console.log('openCronInputopenCronInputopenCronInput');
+      this.cronInputModalPolicy['00000123'].fValue = this.element.fValue;
+      const dialogRef = this.dialog.open(PopupComponent, {
+        height: '12rem', // 55rem
+        width: '40rem', // 35rem
+        data: {
+          key: 'edit theme',
+          title: `Scheduler`,
+          theme: {
+            height: '2rem',
+          },
+          elementType: 8,
+          buttonLabel: 'Set',
+          buttonStyle: {
+            // 'background-color': '#282B2E !important',
+            width: '5rem !important',
+            height: '2rem !important',
+            // color: '#F36565',
+
+            position: 'absolute',
+            right: '0.75rem',
+          },
+          cronInput: this.element.fValue,
+          modalPolicy: this.cronInputModalPolicy,
+        },
+      });
+      dialogRef.afterClosed().subscribe((value) => {
+        console.log('dialogdialogdialog ', value);
+        if (isPresent(value))
+          this.inputChanges({
+            target: {
+              value: value,
+            },
+          });
+      });
     }
   }
   ngOnInit() {

@@ -60,7 +60,7 @@ export class ButtonComponent implements OnDestroy {
     private router: Router,
     private overlayContainer: OverlayContainer,
     private renderer: Renderer2,
-    private activatedRoute: ActivatedRoute
+    private activatedRoute: ActivatedRoute,
   ) {}
 
   ngOnInit() {
@@ -77,7 +77,7 @@ export class ButtonComponent implements OnDestroy {
         else {
           this.isMagicMode = false;
         }
-      }
+      },
     );
     if (this.insideTable) {
       this.element = structuredClone(this.element);
@@ -101,7 +101,7 @@ export class ButtonComponent implements OnDestroy {
                       row,
                       structuredClone(this.element),
 
-                      document.getElementById('00057184')
+                      document.getElementById('00057184'),
                     );
                   }
                 });
@@ -131,7 +131,7 @@ export class ButtonComponent implements OnDestroy {
       if (type === 'menu') {
         this.commonService.setMenuOpen(true, this.menuTrigger);
         const overlayPane = document.querySelector(
-          '.cdk-overlay-pane .mat-mdc-menu-panel'
+          '.cdk-overlay-pane .mat-mdc-menu-panel',
         );
         if (overlayPane) {
           (overlayPane as HTMLElement).style.marginTop = '8px';

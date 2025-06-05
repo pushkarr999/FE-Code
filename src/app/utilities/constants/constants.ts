@@ -120,7 +120,8 @@ export const VAL_REPRESENTATION: EnumInterface = {
   65: 'LIST_COLORPICKER',
   66: 'HEADING',
   67: 'NAV_LIST_BUTTON',
-  // 70: '',
+  70: 'CRON_JOB_BUTTON',
+  71: 'CRON_JOB_INPUT',
 };
 
 export const VALREP_FOR_TYPE: any = {
