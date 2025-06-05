@@ -280,9 +280,12 @@
       <!-- {{widgetData?.series?.data|json}} -->
       <ng-container *ngIf="
           (widgetData?.series?.data?.length == 0 ||
-            ((widgetData == null || widgetData.length == 0) && isError)) &&
-          isCard
+            ((widgetData == null || widgetData.length == 0) || isError)) &&
+            isCard
         ">
+        <!-- &&
+        isCard -->
+
         <div class="noDataFound">No Data Found</div>
       </ng-container>
       <ng-container *ngIf="isCard && widgetData?.series && widgetData?.series?.data">

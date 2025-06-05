@@ -494,7 +494,8 @@ export class MainComponent {
       event.ctrlKey &&
       event.shiftKey &&
       event.key.toLowerCase() === 'm' &&
-      magicModeAccess === true
+      magicModeAccess === true &&
+      !this.isFullScreen
     ) {
       event.preventDefault(); // Prevent default browser action
       if (this.magicModeEnabled) {
@@ -1736,13 +1737,27 @@ export class MainComponent {
 
         if (this.router.url.includes('graphical?')) {
           let url = this.router.url;
-          url = url.replaceAll('/graphical?', '/detail?');
-          // console.log("THIS IS THE ROUTE",this.route, this.router.url, url);
+          url = url.replaceAll('/graphical?', '/list?');
+          console.log('THIS IS THE ROUTE', this.route, this.router.url, url);
+
+          const [path, query] = url.split('?');
+          const params = new URLSearchParams(query);
+
+          // Remove resourceId
+          params.delete('resourceId');
+
+          // Add magic=true
+          params.set('magic', 'true');
+
+          params.set('developer', this.developerModeEnabled ? 'true' : 'false');
+
+          // Return the transformed URL
+          const newUrl = `${path}?${params.toString()}`;
 
           this.router
             .navigateByUrl('/loader', { skipLocationChange: true })
             .then(() => {
-              this.router.navigateByUrl(url);
+              this.router.navigateByUrl(newUrl);
             });
         } else {
           this.router.navigate([], {

@@ -30,7 +30,11 @@ import { ToasterComponent } from 'src/app/shared/atomicComponents/toaster/toaste
 import { LISTVIEW_FIELDVIEW } from './constants/headerConstants';
 
 export const isNotPresent = (data: any) => {
-  return data === null || data === undefined;
+  return (
+    data === null ||
+    data === undefined ||
+    (typeof data == 'object' && Object.keys(data).length == 0)
+  );
 };
 
 export const isPresent = (data: any) => {

@@ -13,7 +13,14 @@ import {
   GridStackNode,
   GridStackOptions,
 } from 'gridstack';
-import { Subscription, filter, debounceTime } from 'rxjs';
+import {
+  Subscription,
+  filter,
+  debounceTime,
+  EMPTY,
+  interval,
+  switchMap,
+} from 'rxjs';
 import { CommonService } from 'src/app/core/commonServices/common.service';
 import {
   ALLOWED_PLACEHOLDER,
@@ -2623,28 +2630,51 @@ export class WidgetRendererComponent implements AfterViewInit, OnDestroy {
       (err) => {
         this.isLoading = false;
         this.isError = true;
+        this.isCard = true;
         this.commonService.setWidgetOptions({}, this.widgetId);
       }
     );
     // }
   }
   periodicReadWidget(readData: any, matchingWidget: any) {
-    this.periodicCall(readData, matchingWidget?.periodicInterval).subscribe(
-      (data) => {
-        console.log('$periodicCall output ', data, this.widgetInformation);
-        this.isError = false;
+    const intervalMs = (matchingWidget?.periodicInterval || 0) * 1000; // assuming interval in seconds
 
-        this.processReadWidget(data, matchingWidget);
-      },
-      (err) => {
-        this.isLoading = false;
-        this.isError = true;
-        this.commonService.setWidgetOptions({}, this.widgetId);
-      }
-    );
+    interval(intervalMs)
+      .pipe(
+        switchMap(() => {
+          const previewStatus = this.commonService.getPreviewOpenedStatus();
+          console.log('This is the previewStatus', previewStatus);
+          if (previewStatus) {
+            return this._backendService.periodicReadWidget(
+              readData,
+              matchingWidget?.periodicInterval
+            );
+          } else {
+            return EMPTY; // skip the call
+          }
+        })
+      )
+      .subscribe({
+        next: (data) => {
+          console.log('$periodicCall output ', data, this.widgetInformation);
+          this.isError = false;
+          this.processReadWidget(data, matchingWidget);
+        },
+        error: (err) => {
+          this.isLoading = false;
+          this.isError = true;
+          this.isCard = true;
+          this.commonService.setWidgetOptions({}, this.widgetId);
+        },
+      });
   }
   periodicCall(data: any, periodicInterval: number) {
-    return this._backendService.periodicReadWidget(data, periodicInterval);
+    const previewStatus = this.commonService.getPreviewOpenedStatus();
+    if (previewStatus) {
+      return this._backendService.periodicReadWidget(data, periodicInterval);
+    } else {
+      return EMPTY;
+    }
   }
 
   calculateBuilder() {
@@ -2971,7 +3001,8 @@ export class WidgetRendererComponent implements AfterViewInit, OnDestroy {
               );
               console.log(
                 'Widget information is here ',
-                structuredClone(this.widgetInformation)
+                structuredClone(this.widgetInformation),
+                structuredClone(options)
               );
               // this.calculateBuilder();
 
@@ -2988,10 +3019,11 @@ export class WidgetRendererComponent implements AfterViewInit, OnDestroy {
                 this.isLoading = false;
                 this.widgetData = options;
                 if (
-                  this.widgetInformation.builderType === 2 &&
+                  this.widgetInformation?.builderType === 2 &&
                   this.widgetData.series.data.length > 1
                 ) {
                   this.showIcon = false;
+                  this.isCard = true;
                 }
                 this.renderOptions();
                 this.calculateBuilder();

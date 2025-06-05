@@ -57,6 +57,7 @@ export class CommonService {
   workflowAccess!: boolean;
   roleLevel!: number;
   groupBySelectedTree!: any;
+  previewStatus: boolean = true;
 
   dbConfigDetails!: any;
   dbConfig!: any;
@@ -247,6 +248,12 @@ export class CommonService {
   }
   getDbInprStatus() {
     return this.dbInprStatus;
+  }
+  setPreviewOpenedStatus(status: boolean) {
+    this.previewStatus = status;
+  }
+  getPreviewOpenedStatus() {
+    return this.previewStatus;
   }
   setAooFvalue(value: any) {
     this.aooFvalueArray = value;

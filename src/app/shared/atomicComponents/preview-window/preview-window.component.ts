@@ -25,7 +25,7 @@ export class PreviewWindowComponent {
   constructor(
     private router: Router,
     private commonService: CommonService,
-    private backendService: BackendService,
+    private backendService: BackendService
   ) {}
   widgetPolicy: any = {};
   widgetInfo!: any;
@@ -37,6 +37,7 @@ export class PreviewWindowComponent {
   isDetailViewModal!: boolean;
   // resourceId:any
   ngOnInit() {
+    this.commonService.setPreviewOpenedStatus(false);
     this.isDetailViewModal = this.commonService.getDetailViewModal();
     if (this.isDetailViewModal) {
       this.resourceId = 'readResource';
@@ -59,7 +60,7 @@ export class PreviewWindowComponent {
             0,
             0,
             0,
-            this.commonService,
+            this.commonService
           );
           if (key == 'cardIconV2') {
             this.widgetInfo = this.commonService.getWidgetInformation();
@@ -78,7 +79,7 @@ export class PreviewWindowComponent {
               null,
               null,
               null,
-              'widgetBody',
+              'widgetBody'
             );
             setTimeout(() => {
               this.isLoading = false;
@@ -114,7 +115,7 @@ export class PreviewWindowComponent {
         'This is the data from getview',
         result,
         this.viewmapId,
-        this.element,
+        this.element
       );
       const [
         fieldKeys,
@@ -129,13 +130,16 @@ export class PreviewWindowComponent {
       this.getViewData('', fieldKeys, fieldViewIDs);
     });
   }
+  ngOnDestroy() {
+    this.commonService.setPreviewOpenedStatus(true);
+  }
   getViewData(
     query: any,
     projection: any,
     fieldviews_id: string[],
     isGeneric?: boolean,
     element?: FieldInterface,
-    tabKeys?: any,
+    tabKeys?: any
   ) {
     console.log('projection ', projection);
     projection = { ...projection, key: 1 };
@@ -190,7 +194,7 @@ export class PreviewWindowComponent {
             0,
             0,
             0,
-            this.commonService,
+            this.commonService
           );
 
           makeGridsterPolicy(
@@ -205,7 +209,7 @@ export class PreviewWindowComponent {
             null,
             null,
             null,
-            'widgetBody',
+            'widgetBody'
           );
           let widgetFieldKey = '';
           result.result.fields.forEach((field: FieldInterface) => {
@@ -226,7 +230,7 @@ export class PreviewWindowComponent {
 
           console.log('!! error from read');
           this.commonService.setMagicModeLoaderListener(false);
-        },
+        }
       );
     }
   }

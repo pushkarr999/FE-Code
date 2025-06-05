@@ -246,10 +246,11 @@ export class DetailViewModalComponent implements OnInit, OnDestroy {
     this.commonService.setDetailViewModal(false);
     this.gridInitSubscription?.unsubscribe();
     this.hardcodeAffectedSubscription?.unsubscribe();
+    this.commonService.setPreviewOpenedStatus(true);
   }
   ngOnInit(): void {
     let modelFields = this.commonService.getNavbarFieldsData();
-
+    this.commonService.setPreviewOpenedStatus(false);
     let matchingType: any = modelFields.find((obj) => obj.key == 'widgets');
     console.log(' dialogData', this.dialogData, matchingType);
 
