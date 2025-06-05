@@ -27,6 +27,7 @@ import ViewMapInterface, {
 import widgetLayout from './interfaces/wigetLayout.interface';
 import { MatSnackBar } from '@angular/material/snack-bar';
 import { ToasterComponent } from 'src/app/shared/atomicComponents/toaster/toaster.component';
+import { LISTVIEW_FIELDVIEW } from './constants/headerConstants';
 
 export const isNotPresent = (data: any) => {
   return data === null || data === undefined;
@@ -67,6 +68,87 @@ export const insertFieldViewsIntoScreenSize = (obj: any) => {
   return obj;
 };
 
+export const makeHeaderPolicy = (
+  policy: { [key: string]: FieldInterface },
+  fieldViews: any = [],
+  data: any,
+  resourceCount?: number,
+  resourcePerPage?: number,
+  activePage?: number,
+  collection?: string,
+) => {
+  console.log(
+    '$MAKE HEADER POLICY ',
+    policy,
+    fieldViews,
+    data,
+    resourceCount,
+    resourcePerPage,
+    activePage,
+  );
+  const policyKeys = Object.keys(policy);
+  policyKeys.forEach((fieldId: string) => {
+    let field: FieldInterface = policy[fieldId];
+
+    let key = field.key;
+    if (key?.includes('searchBox')) {
+      key = 'searchBox';
+    }
+    field = { ...field, ...LISTVIEW_FIELDVIEW[key + ''] };
+    field.fValue = data[key + ''];
+
+    if (key?.includes('paginator')) {
+      field.itemCount = resourceCount;
+      field.itemPerPage = resourcePerPage;
+      field.pageNumber = activePage;
+    }
+    if (key?.includes('addButton')) {
+      const importCollection = ['devices', 'widgets', 'reports'];
+      if (importCollection.includes(collection + '')) {
+        // field.name = 'Add';
+        if (
+          (field &&
+            field.cta &&
+            field.cta['click'] &&
+            field.cta['click'].detail &&
+            field.cta['click'].detail?.url) ||
+          (field['1240'].cta &&
+            field['1240'].cta['click'] &&
+            field['1240'].cta['click'].detail &&
+            field['1240'].cta['click'].detail?.url)
+        ) {
+          (field as any).cta['click'].detail.url = 'importResourceModal';
+          field['1240'].cta.click.detail.url = 'importResourceModal';
+        }
+      }
+      if (collection?.includes('users')) {
+        field.name = 'Invite';
+        if (
+          (field &&
+            field.cta &&
+            field.cta['click'] &&
+            field.cta['click'].detail &&
+            field.cta['click'].detail?.url) ||
+          (field['1240'].cta &&
+            field['1240'].cta['click'] &&
+            field['1240'].cta['click'].detail &&
+            field['1240'].cta['click'].detail?.url)
+        ) {
+          (field as any).cta['click'].detail.url = 'inviteModal';
+          field['1240'].cta.click.detail.url = 'inviteModal';
+        }
+      }
+    }
+    if (key?.includes('actionButton')) {
+      const childKeys = Object.keys(field.childs || {});
+      (field as any)['1240'].childs[childKeys[0]] = {
+        ...(field as any).childs[childKeys[0]],
+        ...fieldViews['removeButton'],
+      };
+    }
+    policy[fieldId] = field;
+  });
+};
 export const makeGridsterPolicy = (
   policy: { [key: string]: FieldInterface },
   fields: FieldInterface[] = [],
@@ -104,6 +186,11 @@ export const makeGridsterPolicy = (
       } // adding parent label if available
 
       fields[fieldIndex].parentGridKey = parentGridKey;
+      if (
+        isPresent(fieldViews[fieldViewIndex]) &&
+        isPresent(fieldViews[fieldViewIndex]['1240'])
+      )
+        fieldViews[fieldViewIndex]['1240'].parentGridKey = parentGridKey;
       const roleId = commonService?.getUserCredentials().roleId;
 
       //to filter out type 21 fields with type 12 fields having view/control false
@@ -416,6 +503,11 @@ export const makeGridsterPolicy = (
       if (typesKeys?.includes(policy[element].key)) {
         policy[element]['1240'].isVisible = false;
       }
+    } else {
+      let typesKeys: any = commonService?.getTypesNavbarFields();
+      if (typesKeys?.includes(policy[element].key)) {
+        policy[element]['1240'].isVisible = true;
+      }
     }
 
     if (policy[element].childs) {
@@ -650,7 +742,6 @@ export const addAffectee = (
   commonService: CommonService,
   componentPolicy: any = null,
 ) => {
-  console.log('Getting this policy in addAffectee', componentPolicy);
   // let navbarPolicy: any = commonService.getNavbarPolicy();
   let policy: any = commonService.getGridsterPolicy();
   let genericPolicy: any = commonService.getGenericGridsterPolicy();
@@ -1873,7 +1964,7 @@ export function getPartialEditValue(
   if (update) {
     for (let key in formFields) {
       // Check if the key exists in the second object
-      if (validationValue.hasOwnProperty(key)) {
+      if (validationValue?.hasOwnProperty(key)) {
         // If the values for the matching key are different, store in the third object
 
         if (
@@ -2724,6 +2815,7 @@ export function getNewValuesForDifferingKeys(
           // Recursively compare nested objects
           // compareObjects(oldObj[key], newObj[key], fullPath);
           // if()
+
           const returnValue = getPartialEditValue(
             newObj[key],
             oldObj[key],
@@ -2747,7 +2839,7 @@ export function getNewValuesForDifferingKeys(
         if (typeof newObj[key] == 'object' && !Array.isArray(key)) {
           let objectKeys = Object.keys(newObj[key]);
           for (let k of objectKeys) {
-            differingKeys[k] = newObj[key][k];
+            differingKeys[fullPath] = newObj[key][k];
           }
         } else {
           differingKeys[fullPath] = newObj[key];
@@ -3130,11 +3222,6 @@ export function parseTypeSelectionAndM2MField(
             ? value[element.key as string][keyOrId]
             : null;
         case REV_TYPE_ENUM['MANY2MANY']:
-          console.log(
-            'Type selection returning: ',
-            element,
-            value[element.key as string],
-          );
           // return ['00001392', '00001393'];
           return value[element.key as string];
         default:
@@ -3573,8 +3660,49 @@ export function findObjectWithValRepresentation(
   // If no object with valRepresentation is found, return null
   return containers;
 }
+export function fixNavbar(pol: any) {
+  let currentY = 0;
+  const sortedPol: any = sortBasedOnY(pol, '1240');
+  const sortedPolKeys = Object.keys(sortedPol);
+  sortedPolKeys.forEach((key) => {
+    sortedPol[key]['1240'].layout.y = currentY;
+    if (sortedPol[key]['1240'].valRepresentation == 14) {
+      const childRows = findChildsRow(sortedPol[key]);
+      sortedPol[key]['1240'].layout.rows = childRows;
+      console.log('$fixNavbar childRows ', childRows, sortedPol[key].childs);
+      currentY += childRows;
+    } else {
+      sortedPol[key]['1240'].layout.rows = 1;
+
+      currentY += 1;
+    }
+  });
+  return sortedPol;
+}
+export function findChildsRow(element: any) {
+  if (element.childs) {
+    let rowCount = Object.keys(element.childs);
+    return rowCount.length + 2;
+  } else return 2;
+}
+export function sortBasedOnY(element: any, screenSize: string) {
+  // Sorting based on the "age" property
+  let sortedData = {};
+  if (element) {
+    sortedData = Object.fromEntries(
+      Object.entries(element).sort(
+        ([, objA], [, objB]) =>
+          (objA as any)[screenSize].layout.y -
+          (objB as any)[screenSize].layout.y,
+      ),
+    );
+  }
+
+  return sortedData;
+}
 
 function isValidFormattedDate(dateStr: string, format: string): boolean {
+  // Build a dynamic regex based on the given format
   const formatRegexMap: Record<string, string> = {
     YYYY: '\\d{4}',
     YY: '\\d{2}',
@@ -3616,7 +3744,7 @@ export function formatUnixTimestamp(timestamp: any, format: string) {
   }
 
   if (timestamp != null && timestamp != undefined && timestamp != '') {
-    if (timestamp.toString().length === 10) {
+    if (timestamp.toString().length <= 10) {
       timestamp *= 1000; // Convert seconds to milliseconds
     }
 
@@ -3726,7 +3854,23 @@ export function mergeOldandNewValue(oldValue: any, newValue: any) {
   });
   return newObject;
 }
+export function hasMatchingKeyGroup(
+  obj: Record<string, any> | null,
+  keyGroups: string[][],
+): boolean {
+  if (typeof obj !== 'object' || obj === null || Array.isArray(obj)) {
+    return false;
+  }
 
+  return keyGroups.some((group) =>
+    group.every((key) => {
+      const value = obj[key];
+      if (value === null || value === undefined) return false;
+      if (Array.isArray(value)) return value.length > 0;
+      return true;
+    }),
+  );
+}
 export function changeDataInPolicy(
   obj: any,
   data: any,
@@ -4383,6 +4527,7 @@ export function applyAffectedv2(
   commonService?: CommonService,
   resize = false,
   checkPolicy?: boolean,
+  rowValue?: any,
 ) {
   const aff = data.field;
   const commonservice = new CommonService();
@@ -4398,7 +4543,7 @@ export function applyAffectedv2(
     //   action: string;
     // }>;
     if (aff) {
-      let fieldDef;
+      let fieldDef: any;
       if (aff.ref_id.indexOf('header') != -1) {
         if (
           genericPolicy != undefined &&
@@ -4422,6 +4567,7 @@ export function applyAffectedv2(
         //   fieldDef = findFieldByKeyInPolicy(aff, navbarPolicy['header']);
         // }
       }
+
       if (!fieldDef && aff.ref_id.indexOf('body') != -1) {
         if (
           fieldDef == undefined &&
@@ -4480,11 +4626,13 @@ export function applyAffectedv2(
           fieldDef = findFieldByKeyInPolicy(aff, policy['footer']);
         }
       }
+
       // console.log("Per pol fieldDef is here ", structuredClone(fieldDef))
       if (!!fieldDef && !!fieldDef['1240'] && fieldDef['1240'].affected) {
         for (let aff of fieldDef['1240'].affected) {
           let reCalculate = false;
           const dependentFields = aff.dependentFields;
+
           if (dependentFields.length != 0) {
             let [dependentFieldData, dependentField] =
               getDependentFieldDataByFieldView(
@@ -4506,6 +4654,15 @@ export function applyAffectedv2(
             const workflowAccess = commonService?.getWorkflowAccess();
             const roleLevel = commonService?.getRoleLevel();
 
+            console.log(
+              'Logging the visibility data',
+              dependentFieldData,
+              developerMode,
+            );
+
+            if (isPresent(rowValue)) {
+              dependentFieldData = rowValue;
+            }
             if (dependentFieldData) {
               dependentFieldData = {
                 ...dependentFieldData,
@@ -4517,6 +4674,7 @@ export function applyAffectedv2(
                 userCredentials: userCredentials,
               };
             }
+
             let exprReturn = evaluateFunction(
               aff.expr,
               dependentFieldData,
@@ -4534,25 +4692,40 @@ export function applyAffectedv2(
             }
 
             if (
+              isPresent(rowValue) &&
               Object.keys(exprReturn || {}).length != 0 &&
               !checkReturnKeyAreValid(exprReturn)
             ) {
-              //store copy of changed properties
-              let originalDataCopy: any = {};
-              const fieldDefs = JSON.parse(JSON.stringify(fieldDef));
-
-              Object.keys(exprReturn).forEach((prop: any) => {
-                const value = prop
-                  .split('.')
-                  .reduce((o: any, key: any) => o?.[key], fieldDefs);
-                let key = `original${prop[0].toUpperCase() + prop.slice(1)}`;
-                if (value !== undefined && fieldDefs[key] == undefined)
-                  originalDataCopy[key] = value;
-                // (fields[fieldIndex] as any)[prop];
-              });
-
-              Object.assign(fieldDef, originalDataCopy);
-
+              const unflattenExprR = unflattenExprReturn(exprReturn);
+              if (isPresent(rowValue['$affected'])) {
+                let rowIndex = rowValue['$affected'].findIndex((aff: any) => {
+                  if (aff.key == fieldDef.key) {
+                    return true;
+                  }
+                  return false;
+                });
+                if (rowIndex != -1) {
+                  rowValue['$affected'][rowIndex] = {
+                    ...unflattenExprR,
+                    key: fieldDef.key,
+                  };
+                } else {
+                  rowValue['$affected'].push({
+                    ...unflattenExprR,
+                    key: fieldDef.key,
+                  });
+                }
+              } else {
+                rowValue = {
+                  ...rowValue,
+                  $affected: [{ ...unflattenExprR, key: fieldDef.key }],
+                };
+              }
+              console.log('affected ', rowValue);
+            } else if (
+              Object.keys(exprReturn || {}).length != 0 &&
+              !checkReturnKeyAreValid(exprReturn)
+            ) {
               const unflattenExprR = unflattenExprReturn(exprReturn);
 
               const updatedField = updateJSON(fieldDef, unflattenExprR);
@@ -4578,6 +4751,9 @@ export function applyAffectedv2(
     }
     // for (let aff of affectee) {
     // }
+  }
+  if (isPresent(rowValue)) {
+    return rowValue;
   }
 }
 
@@ -4741,8 +4917,15 @@ export function changeValueAccordingToValueType(policy: any, values: any) {
         values[value] = newValue;
       } else if (field.fType == 7) {
         let newValue = values[value];
-        if (typeof newValue == 'object') {
+        if (typeof newValue == 'object' && newValue != null) {
           newValue = values[value]._id;
+        }
+        console.log('newValue ', newValue, field.name);
+        values[value] = newValue;
+      } else if (field.fType == 4) {
+        let newValue = values[value];
+        if (field.valueType == 1) {
+          newValue = +newValue;
         }
         console.log('newValue ', newValue, field.name);
         values[value] = newValue;
@@ -4750,4 +4933,277 @@ export function changeValueAccordingToValueType(policy: any, values: any) {
     }
   });
   return values;
+}
+
+type TimeOption = {
+  label: string;
+  key: string | null;
+};
+
+const durationToSeconds = (duration: string): number => {
+  const unit = duration.slice(-1);
+  const value = parseInt(duration.slice(0, -1));
+
+  switch (unit) {
+    case 'm':
+      return value * 60;
+    case 'h':
+      return value * 60 * 60;
+    case 'd':
+      return value * 60 * 60 * 24;
+    default:
+      return Infinity; // Unknown format, skip
+  }
+};
+
+export function filterTimeOptions(
+  startTime: number,
+  endTime: number,
+  options: TimeOption[],
+): TimeOption[] {
+  const rangeInSeconds = endTime - startTime;
+
+  return options.filter((option) => {
+    if (option.key === null) return true; // always include "None"
+
+    const intervalInSeconds = durationToSeconds(option.key);
+    return intervalInSeconds <= rangeInSeconds;
+  });
+}
+
+const throwCustomError = (name: string, message: string) => {
+  throw {
+    name: name,
+    message: message,
+  };
+};
+enum TIMERANGE_TYPE {
+  ENUM = 1,
+  CUSTOM = 0,
+}
+
+export function getStartStopTime(
+  timeRange: number | string | Array<any>,
+  timeZone: number,
+): Record<string, number> {
+  console.log('$hardcoded ', timeRange);
+  try {
+    if (
+      isPresent(timeRange) &&
+      typeof timeRange === 'object' &&
+      Array.isArray(timeRange) &&
+      timeRange[0] === TIMERANGE_TYPE.CUSTOM
+    ) {
+      let start = 0;
+      let stop: any = 'now()';
+      if ((timeRange as Array<number>).length === 3) {
+        start = timeRange[1] + (isPresent(timeZone) ? 0 * 60 : 0 * 60);
+        stop = timeRange[2] + (isPresent(timeZone) ? 0 * 60 : 0 * 60);
+        if (
+          start >= stop ||
+          Math.floor(Math.log10(start)) + 1 !== 10 ||
+          Math.floor(Math.log10(stop)) + 1 !== 10
+        ) {
+          throwCustomError('TimeRange', 'Provided time range is invalid');
+        }
+      } // else if ((timeRange as Array<number>).length === 1) {
+      // start = timeRange[1];
+      // if (Math.floor(Math.log10(start)) + 1 !== 10) {
+      //   throwCustomError("TimeRange", "Provided time range is invalid");
+      // }
+      // }
+      else {
+        throwCustomError(
+          'TimeRange',
+          'Provided time range is in invalid format',
+        );
+      }
+      return {
+        start,
+        stop,
+      };
+    } else if (typeof timeRange === 'string') {
+      const splitTimeRange = timeRange.split(',');
+      if (isNotPresent(splitTimeRange) || splitTimeRange.length !== 3) {
+        throwCustomError('TimeRange', 'Provided time range is invalid');
+      }
+      if (
+        !Number.isNaN(parseInt(splitTimeRange[0].trim())) &&
+        parseInt(splitTimeRange[0].trim()) === TIMERANGE_TYPE.ENUM
+      ) {
+        return getTimeRangeFromEnum(
+          (splitTimeRange[1] as string).trim().split('_'),
+          timeZone,
+        );
+      } else if (
+        !Number.isNaN(parseInt(splitTimeRange[0].trim())) &&
+        parseInt(splitTimeRange[0].trim()) === TIMERANGE_TYPE.CUSTOM
+      ) {
+        let start =
+          parseInt(splitTimeRange[1].trim()) +
+          (isPresent(timeZone) ? timeZone * 0 * 60 : 0 * 60);
+        let stop =
+          parseInt(splitTimeRange[2].trim()) +
+          (isPresent(timeZone) ? timeZone * 0 * 60 : 0 * 60);
+        if (
+          start >= stop ||
+          Math.floor(Math.log10(start)) + 1 !== 10 ||
+          Math.floor(Math.log10(stop)) + 1 !== 10
+        ) {
+          throwCustomError('TimeRange', 'Provided time range is invalid unix');
+        }
+        return {
+          start,
+          stop,
+        };
+      } else {
+        throwCustomError('TimeRange', 'Provided time range is invalid enum');
+      }
+    } else if (
+      isPresent(timeRange) &&
+      typeof timeRange === 'object' &&
+      Array.isArray(timeRange) &&
+      timeRange[0] === TIMERANGE_TYPE.ENUM
+    ) {
+      return getTimeRangeFromEnum(
+        (timeRange[1] as string).trim().split('_'),
+        timeZone,
+      );
+    }
+    return {
+      start: 0,
+      stop: 0,
+    };
+  } catch (error: any) {
+    console.error('err', error);
+    throw {
+      name: error?.name ?? 'TimeRange',
+      message:
+        error?.message ??
+        'Error: While building time range using the fields parsing',
+    };
+  }
+}
+export function getTimeRangeFromEnum(
+  timeRangeEnum: Array<string>,
+  timeZone: number,
+): Record<string, number> {
+  try {
+    const now = new Date();
+    console.log(
+      'original timezone',
+      timeZone,
+      'current offset',
+      now.getTimezoneOffset(),
+    );
+    timeZone = timeZone - now.getTimezoneOffset();
+    console.log('timeZone', timeZone);
+    // Apply the time zone offset
+    // const localNow = new Date(now.getTime() - (timeZone * 60 * 1000));
+    const localNow = new Date(now.getTime());
+    // Parse the components of the input string
+    const dType = timeRangeEnum[0]; // 'C' or 'P'
+    const number = parseInt(timeRangeEnum[1]); // Extract the number
+    const unit = timeRangeEnum[2]; // 'D', 'M', 'Y', or 'H'
+    const boundary = timeRangeEnum[3]; // 'I', 'E', or 'X'
+    let start: any = 0;
+    let stop: any = 0;
+    // Helper function to adjust dates
+    const adjustDate = (date: Date, value: number, unit: string): Date => {
+      const adjusted = new Date(date);
+      switch (unit) {
+        case 'D':
+          adjusted.setDate(adjusted.getDate() + value);
+          break;
+        case 'M':
+          adjusted.setMonth(adjusted.getMonth() + value);
+          break;
+        case 'Y':
+          adjusted.setFullYear(adjusted.getFullYear() + value);
+          break;
+        case 'H':
+          adjusted.setHours(adjusted.getHours() + value);
+          break;
+        default:
+          throw new Error('Invalid time unit');
+      }
+      return adjusted;
+    };
+    if (dType === 'C') {
+      // Current period
+      if (unit === 'D') {
+        start = new Date(
+          localNow.getFullYear(),
+          localNow.getMonth(),
+          localNow.getDate(),
+        );
+        stop = adjustDate(start, number, unit);
+      } else if (unit === 'M') {
+        start = new Date(localNow.getFullYear(), localNow.getMonth(), 1);
+        stop = adjustDate(start, number, unit);
+      } else if (unit === 'Y') {
+        start = new Date(localNow.getFullYear(), 0, 1);
+        stop = adjustDate(start, number, unit);
+      } else if (unit === 'H') {
+        start = new Date(
+          localNow.getFullYear(),
+          localNow.getMonth(),
+          localNow.getDate(),
+          localNow.getHours(),
+        );
+        stop = adjustDate(start, number, unit);
+      }
+    } else if (dType === 'P') {
+      // Previous period
+      stop = localNow;
+      if (unit === 'D') {
+        stop = new Date(
+          localNow.getFullYear(),
+          localNow.getMonth(),
+          localNow.getDate(),
+        );
+        start = adjustDate(stop, -number, unit);
+      } else if (unit === 'M') {
+        stop = new Date(localNow.getFullYear(), localNow.getMonth(), 1);
+        start = adjustDate(stop, -number, unit);
+      } else if (unit === 'Y') {
+        stop = new Date(localNow.getFullYear(), 0, 1);
+        start = adjustDate(stop, -number, unit);
+      } else if (unit === 'H') {
+        stop = new Date(
+          localNow.getFullYear(),
+          localNow.getMonth(),
+          localNow.getDate(),
+          localNow.getHours(),
+        );
+        start = adjustDate(stop, -number, unit);
+      }
+    } else {
+      throw new Error('Invalid time range type');
+    }
+    // Adjust based on boundary (inclusive/exclusive)
+    if (boundary === 'E') {
+      stop = adjustDate(stop, -1, unit === 'H' ? 'H' : 'D');
+    }
+    if (unit !== 'H') {
+      start = new Date(start.getTime() + timeZone * 60 * 1000);
+      stop = new Date(stop.getTime() + timeZone * 60 * 1000);
+    } else if (timeZone !== 0) {
+      start = new Date(start.getTime() + 30 * 60 * 1000);
+      stop = new Date(stop.getTime() + 30 * 60 * 1000);
+    }
+    // return `|> range(start: ${Math.floor(start.getTime() / 1000) + 1}, stop: ${Math.floor(stop.getTime() / 1000)})`;
+    return {
+      start: Math.floor(start.getTime() / 1000) + 1,
+      stop: Math.floor(stop.getTime() / 1000),
+    };
+  } catch (error: any) {
+    console.error('err', error);
+    throw {
+      name: error?.name ?? 'TimeRange',
+      message:
+        error?.message ??
+        'Error: While building time range using time range enum',
+    };
+  }
 }

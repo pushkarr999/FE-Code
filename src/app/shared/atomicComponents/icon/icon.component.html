@@ -3,7 +3,8 @@
     element !== undefined &&
     element['1240'] != undefined &&
     (element['1240'].fValue !== undefined ||
-      element['1240'].fIcon !== undefined)
+      element['1240'].fIcon !== undefined) &&
+    element['1240']?.isVisible
   "
 >
   <div
@@ -35,7 +36,11 @@
       "
       [svgIcon]="element['1240'].fIcon || element['1240'].fValue"
       [customStyle]="element['1240']"
-      [matMenuTriggerFor]="menuIcon"
+      [matMenuTriggerFor]="
+        (element.edit && !element.edit?.isEditable) || !isPreview
+          ? menuIcon
+          : null
+      "
       #menuIconTrigger="matMenuTrigger"
       (click)="callCta(element['1240'])"
       [ngClass]="[
@@ -43,7 +48,9 @@
         element['1240'].childs !== undefined && !magicModeEnabled
           ? 'cursorClass'
           : '',
-        element.edit && !element.edit?.isEditable ? 'disabled' : '',
+        (element.edit && !element.edit?.isEditable) || isPreview
+          ? 'disabled'
+          : '',
       ]"
     ></mat-icon>
 
@@ -62,7 +69,9 @@
         element['1240'].childs !== undefined && !magicModeEnabled
           ? 'cursorClass'
           : '',
-        element.edit && !element.edit?.isEditable ? 'disabled' : '',
+        (element.edit && !element.edit?.isEditable) || isPreview
+          ? 'disabled'
+          : '',
       ]"
     ></mat-icon>
 
@@ -77,6 +86,7 @@
       "
     ></mat-icon>
   </div>
+
   <mat-icon
     *ngIf="!element['1240'].childs"
     [svgIcon]="element['1240'].fIcon || element['1240'].fValue"
@@ -85,7 +95,9 @@
     [ngClass]="[
       element['1240'].childs !== undefined ? 'cursorClass' : '',
       selected ? 'strokeColor' : '',
-      element.edit && !element.edit?.isEditable ? 'disabled' : '',
+      (element.edit && !element.edit?.isEditable) || isPreview
+        ? 'disabled'
+        : '',
     ]"
     class="hoverStates"
   ></mat-icon>

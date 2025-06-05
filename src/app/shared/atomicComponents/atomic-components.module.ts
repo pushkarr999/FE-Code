@@ -93,6 +93,16 @@ import { FullScreenComponent } from './full-screen/full-screen.component';
 import { ReadableDateTimeComponent } from './readable-date-time/readable-date-time.component';
 import { ObjectToTextComponent } from './object-to-text/object-to-text.component';
 import { ReOrderableDropdownComponent } from './re-orderable-dropdown/re-orderable-dropdown.component';
+import { FileUploaderComponent } from './file-uploader/file-uploader.component';
+import { FileUploadModule } from 'ng2-file-upload';
+// import { FileUploaderModalComponent } from './file-uploader-modal/file-uploader-modal.component';
+
+import { PreviewWindowComponent } from './preview-window/preview-window.component';
+import { DetailViewModalComponent } from './detail-view-modal/detail-view-modal.component';
+import { HeadingComponent } from './heading/heading.component';
+import { NavbarBuilderComponent } from 'src/app/core/modules/main/navbar-builder/navbar-builder.component';
+import { NavListButtonComponent } from './nav-list-button/nav-list-button.component';
+import { UiViewComponent } from 'src/app/core/modules/main/ui-view/ui-view.component';
 // import { ChooseOrgComponent } from 'src/app/core/modules/auth/choose-org/choose-org.component';
 // import { NewFieldModalComponent } from './new-field-modal/new-field-modal.component';
 // import { NgxDaterangepickerMd } from 'ngx-daterangepicker-material';
@@ -129,7 +139,8 @@ import { ReOrderableDropdownComponent } from './re-orderable-dropdown/re-orderab
     DropdownComponent,
     TabsComponent,
     PopupMenuComponent,
-    UiBuilderComponent,
+    UiViewComponent,
+    NavbarBuilderComponent,
     ContainerComponent,
     FormBuilderComponent,
     PopupComponent,
@@ -175,6 +186,12 @@ import { ReOrderableDropdownComponent } from './re-orderable-dropdown/re-orderab
     ReadableDateTimeComponent,
     ObjectToTextComponent,
     ReOrderableDropdownComponent,
+    HeadingComponent,
+    NavListButtonComponent,
+    FileUploaderComponent,
+    // FileUploaderModalComponent,
+    PreviewWindowComponent,
+    DetailViewModalComponent,
     // NewFieldModalComponent,
     // ChooseOrgComponent
     // NewFieldModalComponent,
@@ -195,14 +212,17 @@ import { ReOrderableDropdownComponent } from './re-orderable-dropdown/re-orderab
     ClipboardModule,
     NgxDaterangepickerMd.forRoot(),
     ImageCarourselComponent,
+    FileUploadModule,
     // AuthModule, //! Need to find a solution, this brings the auth page in nav view and search-view
   ],
   schemas: [CUSTOM_ELEMENTS_SCHEMA],
   exports: [
     ColorPickerComponent,
     ColorPickerMenuComponent,
-
+    NavbarBuilderComponent,
+    PreviewWindowComponent,
     UiBuilderComponent,
+    UiViewComponent,
     DividerComponent,
     ButtonComponent,
     TableComponent,

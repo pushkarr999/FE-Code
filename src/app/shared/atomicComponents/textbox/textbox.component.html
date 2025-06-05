@@ -1,4 +1,8 @@
-<div class="textboxContainer" [customStyle]="element">
+<div
+  class="textboxContainer"
+  [customStyle]="element"
+  *ngIf="element['1240']?.isVisible || magicModeEnabled"
+>
   <div
     [ngStyle]="{ cursor: magicModeEnabled ? 'pointer' : '' }"
     [ngClass]="isChangePassModal ? 'labelAndIconCPM' : 'labelAndIcon'"
@@ -73,13 +77,6 @@
       [customToolTip]="element.help"
     ></mat-icon>
   </div>
-  <!-- [ngStyle]="{
-    cursor:
-      (element.edit && !element.edit?.isEditable) ||
-      (magicModeEnabled && !inMagicModal)
-        ? 'not-allowed'
-        : 'pointer',
-  }" -->
 
   <mat-form-field
     [attr.autocomplete]="'new-password'"
@@ -98,7 +95,6 @@
     }"
     class="textBox small"
     appearance="outline"
-    [disabled]="true"
     *ngIf="
       element &&
       ((element[1240] &&
@@ -175,7 +171,6 @@
       "
       (change)="valueChanged(element.fValue)"
     />
-    <!-- [disabled]="(magicModeEnabled && !inMagicModal) || isEditable()" -->
     <!-- <mat-icon
       *ngIf="element['1240'].valRepresentation == 11 && element.fIcon"
       [svgIcon]="element.fIcon"
@@ -215,6 +210,5 @@
       [svgIcon]="'copy'"
       (click)="copyClicked(element)"
     ></mat-icon>
-    <!-- [ngClass]="{ disabled: magicModeEnabled && !inMagicModal }" -->
   </mat-form-field>
 </div>

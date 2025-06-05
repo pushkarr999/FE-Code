@@ -1,0 +1,12 @@
+<div class="parentDiv">
+  <app-widget-renderer
+    class="previewRender"
+    *ngIf="this.element && this.viewmapId && !isLoading"
+    [policy]="widgetPolicy"
+    [element]="this.element"
+    [viewMapId]="this.viewmapId"
+    [canvasId]="'canvas'"
+    [isPreview]="true"
+    [widgetInformation]="widgetInfo"
+  ></app-widget-renderer>
+</div>

@@ -497,6 +497,13 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
       ],
       edit: { isEditable: true },
     },
+    {
+      name: 'Show Expanded in Navbar',
+      key: 'expandInNav',
+      valRepresentation: 6,
+      visibleType: [12],
+      fValue: false,
+    },
   ];
   headerContentsValueOptions: any = [
     { key: 0, label: 'Name', visibleTypes: [] },
@@ -718,6 +725,7 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
       ],
       isVisible: this.isListPage,
       edit: { isEditable: true },
+      // showClearSelection: true,
     },
     {
       key: 'sortBy',
@@ -728,6 +736,7 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
       edit: { isEditable: true },
       isVisible: this.isListPage,
       valueOptions: [],
+      // showClearSelection: true,
     },
     {
       key: 'sortOrder',
@@ -749,6 +758,7 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
           canEdit: false,
         },
       ],
+      // showClearSelection: true,
     },
     {
       key: 'saveSearch',
@@ -760,6 +770,7 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
       edit: { isEditable: true },
       isVisible: this.isListPage,
       valueOptions: [],
+      showClearSelection: true,
     },
   ];
   sortByFields!: any[];
@@ -789,6 +800,7 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
 
   alertModalPolicy = {
     '00000123': {
+      name: 'Are you sure you want to delete this field?',
       '1240': {
         layout: {
           x: 2,
@@ -854,7 +866,7 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
         },
       },
       _id: '00000303',
-      name: 'Devices',
+
       placeholder: '',
       valueType: 0,
       valueOptions: [{}],
@@ -1342,7 +1354,7 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
         let sortBy = '';
         let sortOrder = '';
         let itemPerPage = 0;
-        let saveSearch: Array<any> = [];
+        let saveSearch: any = '';
         if (sort && sort != undefined && typeof sort == 'string') {
           let parts = sort.split(' ');
 
@@ -1418,9 +1430,14 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
                   }))
                 : [];
             field.fValue =
-              Array.isArray(saveSearch) && saveSearch.length != 0
+              Array.isArray(saveSearch) &&
+              saveSearch.length != 0 &&
+              typeof saveSearch[0] === 'object' &&
+              Object.keys(saveSearch[0]).length > 0
                 ? saveSearch[0]._id
-                : saveSearch;
+                : saveSearch?.length > 0 && typeof saveSearch == 'string'
+                  ? saveSearch
+                  : null;
             // field.valueOptions = []
           }
 
@@ -2135,7 +2152,7 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
     this.viewMapTabProperties.forEach((property) => {
       if (
         property.key != undefined &&
-        property.fValue != undefined &&
+        property.fValue !== undefined &&
         property.hidden != true
       )
         viewMapTabNew[property.key] = property.fValue;
@@ -2340,6 +2357,10 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
     ) {
       delete fieldviews['headerContents'];
     }
+    if (this.selectedElement.fType != 12 && fieldviews['expandInNav']) {
+      delete fieldviews['expandInNav'];
+    }
+    console.log('fieldviewssa', fieldviews, this.selectedElement);
     const userCredentials = this.commonService.getUserCredentials();
     let data = {
       _id: this.selectedElement.fieldviews_id,
@@ -2381,6 +2402,20 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
           break;
       }
     }
+
+    //to set valrep to navlist button if expand in nav is true
+    if (
+      fieldviews &&
+      fieldviews['expandInNav'] != null &&
+      this.router.url.includes('navbar?')
+    ) {
+      if (fieldviews['expandInNav'] == true) {
+        fieldviews['1240'].valRepresentation = 67;
+      } else {
+        fieldviews['1240'].valRepresentation = 3;
+      }
+    }
+
     this.commonService.setMagicModeLoaderListener(true);
 
     this.backendService.updateAPI(fieldViewData).subscribe(
@@ -3017,6 +3052,13 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
         field.hidden = true;
       } else {
         field.hidden = false;
+      }
+
+      if (
+        field.key == 'expandInNav' &&
+        !selectedKeys.includes(field.key as string)
+      ) {
+        field.fValue = false;
       }
     });
 

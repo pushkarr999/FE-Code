@@ -47,6 +47,7 @@ export class MagicDropdownComponent implements OnChanges {
   @Input() isInsideModal = false;
   @Input() isTimeDropdown: boolean = false;
 
+  showClearSelection: boolean = false;
   collection!: string;
   isLoading: boolean = false;
   isEmpty: boolean = false;
@@ -57,6 +58,10 @@ export class MagicDropdownComponent implements OnChanges {
   isExpr = false;
 
   ngOnInit() {
+    if (this.element?.showClearSelection) {
+      this.showClearSelection = this.element?.showClearSelection;
+    }
+
     if (this.isTimeDropdown) {
       const date = Date.now();
       this.element.valueOptions?.forEach((value: any) => {
@@ -215,6 +220,16 @@ export class MagicDropdownComponent implements OnChanges {
   ngOnChanges(changes: SimpleChanges) {
     if (changes['element']) {
       // this.updatedValueOption()
+      if (
+        this.element.valueOptions &&
+        (this.element.valueOptions.length == 0 ||
+          (this.element.valueOptions.length == 1 &&
+            Object.keys(this.element.valueOptions).length === 0))
+      ) {
+        this.isEmpty = true;
+      } else {
+        this.isEmpty = false;
+      }
       this.isDropdownMultiSelect();
       this.cdr.detectChanges(); // Ensure changes are reflected
     }
@@ -632,10 +647,6 @@ export class MagicDropdownComponent implements OnChanges {
   updatedValueOption() {
     // if(templateIP == null){
     if (this.element && this.element.valueOptions) {
-      console.log(
-        'Value options in dropdown magic updatedValueOptions ',
-        this.element.valueOptions,
-      );
       if (this.element.valueOptions.length > this.currentCount) {
         this.currentCount = this.element.valueOptions.length;
       }
@@ -947,33 +958,37 @@ export class MagicDropdownComponent implements OnChanges {
       console.log('MATCHING FIELD FOUND');
 
       //---------------get dtType
-      let dtTypeValue = ['00000000'];
+      let dtTypeValue = [];
       let formValue = this.commonService.getGlobalFormValue();
       let newFormValue = [];
       let oldFormValue = [];
-      if (formValue['newValue'].reportfilters23) {
-        newFormValue = formValue['newValue'].reportfilters23.dtType;
-        oldFormValue = formValue['oldValue'].reportfilters23.dtType;
-      } else if (formValue['newValue'].reportfilters123) {
-        newFormValue = formValue['newValue'].reportfilters123.dtType;
-        oldFormValue = formValue['oldValue'].reportfilters123.dtType;
+      if (formValue['newValue'].commonfilters) {
+        newFormValue = formValue['newValue'].commonfilters.dtType;
+        oldFormValue = formValue['oldValue'].commonfilters.dtType;
+      } else if (formValue['newValue'].commonfilters) {
+        newFormValue = formValue['newValue'].commonfilters.dtType;
+        oldFormValue = formValue['oldValue'].commonfilters.dtType;
       }
 
-      if (newFormValue) {
+      if (newFormValue && newFormValue.length > 0) {
         dtTypeValue = newFormValue;
-        dtTypeValue.push('00000000');
+        // dtTypeValue.push('00000000');
       } else if (oldFormValue) {
-        dtTypeValue = ['00000000'];
+        // dtTypeValue = ['00000000'];
         for (let val of oldFormValue) {
           if (val['_id']) {
             dtTypeValue.push(val['_id']);
+          } else if (typeof val != 'object') {
+            dtTypeValue.push(val);
           }
         }
       }
       //------------------------------------------------
-      query = `devicetypes_id in [${dtTypeValue.map((item: any) => {
-        return `'${item?._id || item?.key || item}'`;
-      })}] and state eq 0`;
+      if (dtTypeValue.length > 0) {
+        query = `devicetypes_id in [${dtTypeValue.map((item: any) => {
+          return `'${item?._id || item?.key || item}'`;
+        })}] and state eq 0`;
+      }
     }
     apiInput.fields.listTable['query'] = query;
 
@@ -1007,11 +1022,6 @@ export class MagicDropdownComponent implements OnChanges {
     this.backendService.readv4(apiInput).subscribe(
       (result) => {
         if (result.result.data.listTable) {
-          console.log(
-            'THESE ARE THE VALOPTIONS',
-            structuredClone(this.element.valueOptions),
-          );
-
           if (
             this.element.valueOptions &&
             this.element.valueOptions?.length > 0
@@ -1075,5 +1085,15 @@ export class MagicDropdownComponent implements OnChanges {
         console.log('Get expression value failed ', error);
       },
     );
+  }
+
+  clearSelection(event: Event) {
+    event.stopPropagation();
+    this.elementFValue = null;
+    this.element.fValue = null;
+    // this.dropdownValue = null;
+    // this.element.fValue = null;
+    // this.idFvalue = null;
+    // this.onChange(null);
   }
 }

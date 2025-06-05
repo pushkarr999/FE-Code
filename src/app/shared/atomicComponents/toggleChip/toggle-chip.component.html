@@ -5,7 +5,7 @@
 </mat-chip> -->
 
 <div
-  *ngIf="element.fType != 0"
+  *ngIf="element.fType != 0 && element['1240']?.isVisible"
   class="custom-chip"
   (click)="callCta(element)"
   [customStyle]="element"
@@ -15,7 +15,11 @@
   </div>
 </div>
 
-<div class="container" [customStyle]="element">
+<div
+  class="container"
+  [customStyle]="element"
+  *ngIf="element.fType == 0 && element['1240']?.isVisible"
+>
   <div
     class="labelAndIcon"
     *ngIf="

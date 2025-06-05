@@ -1,6 +1,10 @@
 <!-- labelWithIcon: visibility == 0,
 label: visibility != 0, -->
-<div class="labelContainer" [customStyle]="item">
+<div
+  class="labelContainer"
+  [customStyle]="item"
+  *ngIf="item['1240']?.isVisible"
+>
   <div
     class="labelAndIcon"
     [ngStyle]="{ cursor: isMagicModeEnabled ? 'pointer' : '' }"
@@ -117,7 +121,7 @@ label: visibility != 0, -->
         (item.visibility !== undefined &&
           item.visibility != VISIBILITY_ENUM['LABEL']))
     "
-    style="cursor: text"
+    style="cursor: pointer"
     [customToolTip]="headerTooltipText != undefined ? headerTooltipText : ''"
     [ngClass]="{
       labelWithIcon: visibility == 0,

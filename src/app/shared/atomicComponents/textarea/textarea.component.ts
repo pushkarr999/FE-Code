@@ -6,6 +6,7 @@ import {
   SimpleChanges,
   ElementRef,
   ViewChild,
+  OnDestroy,
 } from '@angular/core';
 import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
 import { MatDialog, MatDialogRef } from '@angular/material/dialog';
@@ -22,6 +23,7 @@ import {
   VISIBILITY_ENUM,
 } from 'src/app/utilities/constants/constants';
 import { Router } from '@angular/router';
+import { isPresent, updateJSON } from 'src/app/utilities/helpers';
 
 @Component({
   selector: 'app-textarea',
@@ -35,7 +37,7 @@ import { Router } from '@angular/router';
     },
   ],
 })
-export class TextareaComponent implements ControlValueAccessor {
+export class TextareaComponent implements ControlValueAccessor, OnDestroy {
   isObject: boolean = false;
   constructor(
     public dialogRef: MatDialogRef<PopupComponent>,
@@ -53,6 +55,10 @@ export class TextareaComponent implements ControlValueAccessor {
   @Input() tableInput!: any;
   @ViewChild('labelContent') labelContent!: ElementRef;
   @Input() parentComponent!: string;
+  @Input() insideTableCard: boolean = false;
+  @Input() rowId!: number;
+  @Input() tableId!: string;
+  tableCardAffectedChangesSubscription!: Subscription;
   tooltipText: any = '';
 
   chips: string[] = [];
@@ -312,6 +318,64 @@ export class TextareaComponent implements ControlValueAccessor {
     if (this.tableInput != undefined) {
       this.element = structuredClone(this.element);
     }
+    this.formatValue();
+    // this.selectedValRepresentation = this.selectedElement[1240].valRepresentation ? this.selectedElement[1240].valRepresentation :
+
+    // if (
+    //   this.selectedElement['1240']?.valRepresentation ||
+    //   this.selectedElement?.['1240.valRepresentation'] || this.selectedElement[1240]?.valRepresentation
+    // ) {
+    //   let selectedValRep = this.selectedElement[1240]?.valRepresentation
+    //     ? this.selectedElement['1240']?.valRepresentation
+    //     : this.selectedElement?.['1240.valRepresentation'];
+    //     console.log('CElement inside textarea', this.selectedElement,selectedValRep);
+    //   if (selectedValRep == 12) {
+    //     this.isExpression = true;
+    //     this.isSelection = false;
+    //   } else if (selectedValRep == 20) {
+    //     this.isSelection = true;
+    //     this.isExpression = false;
+    //     this.valOptions = this.selectedElement.valueOptions;
+    //   } else {
+    //     this.isExpression = false;
+    //     this.isSelection = false;
+    //   }
+    //   console.log('CElement inside textarea', this.selectedElement);
+    // }
+    if (this.tableInput !== undefined) {
+      this.tableCardAffectedChangesSubscription = this.commonService
+        .getTableCardAffectedChanges()
+        .subscribe((table: FieldInterface) => {
+          if (table._id == this.tableId) {
+            table.fValue.forEach((row: any) => {
+              console.log(
+                '$tableCardAffectedChangesSubscriptionTEXTAREA ',
+                this.element.name,
+                table._id,
+                table.fValue,
+                this.rowId,
+                this.tableId,
+                row,
+              );
+              if (
+                (row.idx == this.rowId || row._id == this.rowId) &&
+                isPresent(row?.$affected)
+              ) {
+                row?.$affected?.forEach((aff: any) => {
+                  if (aff.key == this.element.key) {
+                    this.element = structuredClone(this.element);
+                    this.element = updateJSON(this.element, aff);
+                    console.log('$VALUS SET ', row, row._id, this.element);
+                    this.formatValue();
+                  }
+                });
+              }
+            });
+          }
+        });
+    }
+  }
+  formatValue() {
     if (this.element.valueType == REV_VALUETYPE_ENUM['ARRAY_OF_OBJECT']) {
       this.isObject = true;
     }
@@ -551,7 +615,15 @@ export class TextareaComponent implements ControlValueAccessor {
   };
 
   openModal() {
-    if (!this.magicModeEnabled || this.inMagicModal) {
+    if (
+      (this.element.edit &&
+        this.element.edit?.isEditable &&
+        !this.magicModeEnabled) ||
+      (this.inMagicModal &&
+        this.magicModeEnabled &&
+        this.element.edit &&
+        this.element.edit.isEditable)
+    ) {
       this.newDataSubscription = this.commonService
         .getCodeUpdate()
         .subscribe((newCode: any) => {
@@ -793,6 +865,9 @@ export class TextareaComponent implements ControlValueAccessor {
   }
 
   ngOnDestroy() {
+    if (this.tableCardAffectedChangesSubscription) {
+      this.tableCardAffectedChangesSubscription?.unsubscribe();
+    }
     if (this.hardcodeAffectedSubscription) {
       this.hardcodeAffectedSubscription.unsubscribe();
     }

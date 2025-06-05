@@ -1,5 +1,9 @@
 import { Component, Inject, SimpleChanges, ViewChild } from '@angular/core';
-import { MAT_DIALOG_DATA, MatDialogRef } from '@angular/material/dialog';
+import {
+  MAT_DIALOG_DATA,
+  MatDialog,
+  MatDialogRef,
+} from '@angular/material/dialog';
 import { ActivatedRoute, Router } from '@angular/router';
 import { Subscription } from 'rxjs';
 import { BackendService } from 'src/app/core/commonServices/backend.service';
@@ -10,6 +14,7 @@ import { FilterComponent } from '../filter/filter.component';
 import { returnAPIStatus, showAPIStatus } from 'src/app/utilities/helpers';
 import { MatSnackBar } from '@angular/material/snack-bar';
 import { ToasterComponent } from '../toaster/toaster.component';
+import { DetailViewModalComponent } from '../detail-view-modal/detail-view-modal.component';
 
 @Component({
   selector: 'app-add-resource-modal',
@@ -29,9 +34,27 @@ export class AddRecourceModalComponent {
     private activatedRoute: ActivatedRoute,
     private snackBar: MatSnackBar,
     @Inject(MAT_DIALOG_DATA) public data: any,
+    private dialog: MatDialog,
   ) {}
 
   displayedColumns: string[] = ['check'];
+
+  openDetail(element: any) {
+    element['collection'] = 'widgets';
+    element['element'] = this.singleSelectedElement;
+    element['resourceId'] = 'addResource';
+    element['addWidgetData'] = this.data.addWidgetData;
+    this.commonService.setResourceType(this.singleSelectedElement._id);
+
+    const openDialog = this.dialog.open(DetailViewModalComponent, {
+      height: '75vh',
+      width: '60vw',
+      data: element,
+    });
+    openDialog.afterOpened().subscribe(() => {
+      this.dialogRef.close();
+    });
+  }
 
   activepage: number = 1;
   searchText: string = '';
@@ -89,6 +112,7 @@ export class AddRecourceModalComponent {
       name: '',
       visibility: 1,
       edit: { isEditable: true },
+      isVisible: true,
       stroke: false,
       white: true,
       elementType: 11,
@@ -124,18 +148,22 @@ export class AddRecourceModalComponent {
   };
 
   addBtn = {
-    valRepresentation: 2,
-    fIcon: 'addIcon',
-    theme: {
-      border: '#326EE9 1px solid !important',
-      'margin-left': '24px',
-      width: '61px !important',
-      height: '32px !important',
-      'border-radius': '4px !important',
-      color: '#326EE9',
-      'font-family': 'Poppins',
-      stroke: '#326EE9 !important',
+    '1240': {
+      valRepresentation: 2,
+      fIcon: 'addIcon',
+      isVisible: true,
+      theme: {
+        border: '#326EE9 1px solid !important',
+        'margin-left': '24px',
+        width: '61px !important',
+        height: '32px !important',
+        'border-radius': '4px !important',
+        color: '#326EE9',
+        'font-family': 'Poppins',
+        stroke: '#326EE9 !important',
+      },
     },
+    edit: { isEditable: true },
     name: 'Add',
     cta: {
       click: {
@@ -152,7 +180,6 @@ export class AddRecourceModalComponent {
         },
       },
     },
-    edit: { isEditable: true },
     key: 'fields.addResource',
     _id: '00000000',
     fieldviews_id: '00000000',
@@ -209,6 +236,9 @@ export class AddRecourceModalComponent {
         this.getTableData();
       });
     console.log('This is the data in add resource modal', this.data);
+    if (this.data.openInModal) {
+      this.addBtn.name = 'Select';
+    }
   }
 
   ngAfterViewInit() {
@@ -323,9 +353,15 @@ export class AddRecourceModalComponent {
         this.data.resourceId
       ) {
         listPayload.fields.listTable['query'] +=
-          ` and ${this.data.element.relation.expr.replace('$resourceId', `['${this.data.resourceId}']`)}`;
+          ` and ${this.data.element.relation.expr.replace(
+            '$resourceId',
+            `['${this.data.resourceId}']`,
+          )}`;
         listPayload.fields.paginator['query'] +=
-          ` and ${this.data.element.relation.expr.replace('$resourceId', `['${this.data.resourceId}']`)}`;
+          ` and ${this.data.element.relation.expr.replace(
+            '$resourceId',
+            `['${this.data.resourceId}']`,
+          )}`;
       }
     } else {
       let idsForQuery: any[] = [];
@@ -371,6 +407,7 @@ export class AddRecourceModalComponent {
             ? this.data.queryfType
             : magicNavExistingFieldsQuery
         }] and state eq 0 and key ne 'navbars'`;
+
         listPayload.fields.paginator['query'] = `dbConfig.source eq '${
           this.data['collection']
         }' and fType in [${
@@ -548,6 +585,10 @@ export class AddRecourceModalComponent {
           ToasterComponent,
           showAPIStatus([{ isSuccess: true }], result.body.message, 'Import'),
         );
+        if (this.data.openInModal && this.singleSelectedElement) {
+          this.openDetail({});
+          return;
+        }
         // } else {
         this.isApiCalled = false;
         this.singleSelectedID = result.body.data[0]._id;
@@ -663,10 +704,16 @@ export class AddRecourceModalComponent {
                   ToasterComponent,
                   showAPIStatus([], 'Table is full'),
                 );
-              } else if (this.data['gridType'] == 'form') {
+              } else if (
+                this.data['gridType'] == 'form' ||
+                this.data['gridType'] == 'container'
+              ) {
                 this.snackBar.openFromComponent(
                   ToasterComponent,
-                  showAPIStatus([], 'Form Limit Reached'),
+                  showAPIStatus(
+                    [],
+                    `Cannot add more than ${maxSelectable} at a time`,
+                  ),
                 );
               }
             }
@@ -679,10 +726,16 @@ export class AddRecourceModalComponent {
                 ToasterComponent,
                 showAPIStatus([], 'Table is full'),
               );
-            } else if (this.data['gridType'] == 'form') {
+            } else if (
+              this.data['gridType'] == 'form' ||
+              this.data['gridType'] == 'container'
+            ) {
               this.snackBar.openFromComponent(
                 ToasterComponent,
-                showAPIStatus([], 'Form Limit Reached'),
+                showAPIStatus(
+                  [],
+                  `Cannot add more than ${maxSelectable} at a time`,
+                ),
               );
             }
             console.log('TABLE FULL');
@@ -717,14 +770,16 @@ export class AddRecourceModalComponent {
   }
 
   addBtnClicked(addBtn: any) {
-    console.log('addBtnClicked', addBtn);
+    console.log('addBtnClicked', addBtn, this.data);
     if (this.singleSelectedElement?.installStatus == 0) {
       this.importResourceType(
         this.singleSelectedElement.uniqueCode,
         addBtn,
         this.singleSelectedElement?.version,
       );
-
+      return;
+    } else if (this.data.openInModal && this.singleSelectedElement) {
+      this.openDetail({});
       return;
     }
     this.actionAfterAddBtnClicked(addBtn);

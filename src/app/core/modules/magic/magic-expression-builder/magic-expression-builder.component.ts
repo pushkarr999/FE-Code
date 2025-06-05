@@ -292,10 +292,11 @@ export class MagicExpressionBuilderComponent implements OnInit {
       }
       let newData: any = [];
       if (this.isMagicMode) {
-        this.elementData.element['expr.user'] = this.expression;
+        let newKey = this.elementData.element.key.replace('magicModal', '');
+        this.elementData.element[newKey] = this.expression;
         newData = [
           {
-            ['expr.user']: this.expression,
+            [newKey]: this.expression,
             _id: id && id != undefined ? id : this.elementData.element._id,
           },
         ];
@@ -360,7 +361,8 @@ export class MagicExpressionBuilderComponent implements OnInit {
         isInsideTable = this.elementData['isInsideTable'];
       }
       if (
-        this.elementData['apiData'].key == 'filters' &&
+        (this.elementData['apiData'].key == 'filters' ||
+          this.elementData['apiData'].key == 'resExpr1') &&
         this.elementData['apiData'].collection == 'reports'
       ) {
         isReportsExpression = true;
@@ -500,14 +502,6 @@ export class MagicExpressionBuilderComponent implements OnInit {
       ? this.elementData.element['expr.user']
       : this.elementData.element.fValue;
     console.log('Magic expression component.ts expression ', this.expression);
-
-    //this is for hardcode affected
-    // if (
-    //   typeof this.expression == 'object' &&
-    //   this.expression.hasOwnProperty('type')
-    // ) {
-    //   this.expression = this.expression['value'] || '';
-    // }
     if (this.expression) {
       console.log(
         ' expressionBuilderArray ',

@@ -8,7 +8,11 @@
 </mat-form-field> -->
 <!-- <button (click)="closeMenu()">Click Me</button> -->
 
-<div class="dateContainer" [customStyle]="element">
+<div
+  class="dateContainer"
+  [customStyle]="element"
+  *ngIf="element['1240']?.isVisible || magicModeEnabled"
+>
   <!-- [ngStyle]="{ color: expression ? 'var(--magic-toolbar-title-color)' : '' }" -->
   <div
     class="labelAndIcon"

@@ -2,7 +2,11 @@ import { viewMapHelperInterface } from './../../../utilities/interfaces/viewMap.
 import { DataInterface } from './../../../utilities/interfaces/common.interface';
 import { DEFAULT_WIDGET_DIMENSIONS } from './../../../utilities/constants/constants';
 import { Component, Inject } from '@angular/core';
-import { MAT_DIALOG_DATA, MatDialogRef } from '@angular/material/dialog';
+import {
+  MAT_DIALOG_DATA,
+  MatDialog,
+  MatDialogRef,
+} from '@angular/material/dialog';
 import { Subscription } from 'rxjs';
 import { BackendService } from 'src/app/core/commonServices/backend.service';
 import { CommonService } from 'src/app/core/commonServices/common.service';
@@ -14,6 +18,7 @@ import {
 import FieldInterface from 'src/app/utilities/interfaces/field.interface';
 import { ToasterComponent } from '../toaster/toaster.component';
 import { MatSnackBar } from '@angular/material/snack-bar';
+import { AddRecourceModalComponent } from '../addResourceModal/add-resource-modal.component';
 
 @Component({
   selector: 'app-add-widget-modal',
@@ -27,6 +32,7 @@ export class AddWidgetModalComponent {
     private commonService: CommonService,
     private backendService: BackendService,
     private snackBar: MatSnackBar,
+    private dialog: MatDialog,
     public dialogRef: MatDialogRef<AddWidgetModalComponent>,
     @Inject(MAT_DIALOG_DATA) public data: any,
   ) {}
@@ -66,6 +72,38 @@ export class AddWidgetModalComponent {
         type: 1,
         detail: {
           url: 'addResource',
+          view: 'detail',
+          data: {
+            params: {
+              resourceId: 'addResource',
+              collection: 'devices',
+            },
+          },
+        },
+      },
+    },
+    edit: { isEditable: true },
+    key: 'fields.addResource',
+    _id: '00000000',
+    fieldviews_id: '00000000',
+  };
+  createNew = {
+    valRepresentation: 2,
+    theme: {
+      // border: '#326EE9 1px solid !important',
+      width: 'min-content !important',
+      height: '32px !important',
+      'border-radius': '4px !important',
+      color: '#326EE9',
+      'font-family': 'Poppins',
+      stroke: '#326EE9 !important',
+    },
+    name: 'Create New Widget',
+    cta: {
+      click: {
+        type: 1,
+        detail: {
+          url: 'addWidget',
           view: 'detail',
           data: {
             params: {
@@ -318,7 +356,20 @@ export class AddWidgetModalComponent {
       });
     }
   }
-
+  addResourceModal(element: any) {
+    element['collection'] = 'widgets';
+    element['openInModal'] = true;
+    element['useImport'] = true;
+    element['addWidgetData'] = this.data;
+    const openDialog = this.dialog.open(AddRecourceModalComponent, {
+      height: '75vh',
+      width: '60vw',
+      data: element,
+    });
+    openDialog.afterOpened().subscribe(() => {
+      this.dialogRef.close();
+    });
+  }
   callGetViewMaps(selectedWidgets: any) {
     let viewMaps: any = {};
     let fetchedViewMaps = -1;

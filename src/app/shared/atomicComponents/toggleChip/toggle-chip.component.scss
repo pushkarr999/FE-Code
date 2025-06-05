@@ -52,11 +52,11 @@
 }
 .disabled:hover {
   background-color: var(--chip-background-color);
-  cursor: default;
+  cursor: not-allowed;
 }
 .disabled:active {
   background-color: var(--chip-background-color);
-  cursor: default;
+  cursor: not-allowed;
 }
 
 .operator {

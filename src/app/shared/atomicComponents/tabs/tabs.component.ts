@@ -124,6 +124,7 @@ export class TabsComponent implements AfterViewInit {
   @ViewChild('hamburger', { static: false }) hamburgerElement!: ElementRef;
   @ViewChild('header') header!: ElementRef;
   activatedRouteSubscription!: Subscription;
+  getHardCodeAffectedSubscription!: Subscription;
   constructor(
     private commonService: CommonService,
     private backendService: BackendService,
@@ -143,6 +144,13 @@ export class TabsComponent implements AfterViewInit {
   }
 
   ngOnInit() {
+    this.getHardCodeAffectedSubscription = this.commonService
+      .getHardCodeAffected()
+      .subscribe((value: any) => {
+        if (value.type == 'valuechange' && value.key == this.element.key) {
+          this.cloneTabs = structuredClone(value.childs);
+        }
+      });
     if (this.element.childs == undefined || this.element.childs == null) {
       this.element.childs = {};
     }
@@ -718,6 +726,7 @@ export class TabsComponent implements AfterViewInit {
   ngOnChanges() {}
 
   ngOnDestroy() {
+    this.getHardCodeAffectedSubscription?.unsubscribe();
     if (this.tabListenerSubscription) {
       this.tabListenerSubscription.unsubscribe();
     }

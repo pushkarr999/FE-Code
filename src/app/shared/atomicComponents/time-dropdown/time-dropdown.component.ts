@@ -4,6 +4,7 @@ import {
   ViewChild,
   AfterViewInit,
   ElementRef,
+  OnDestroy,
 } from '@angular/core';
 import { MatDialogRef } from '@angular/material/dialog';
 import { MatMenuTrigger } from '@angular/material/menu';
@@ -20,6 +21,7 @@ import { CommonService } from 'src/app/core/commonServices/common.service';
 import { ChangeDetectorRef } from '@angular/core';
 import { ToasterComponent } from '../toaster/toaster.component';
 import { MatSnackBar } from '@angular/material/snack-bar';
+import { Subscription } from 'rxjs';
 
 @Component({
   selector: 'app-time-dropdown',
@@ -34,8 +36,9 @@ import { MatSnackBar } from '@angular/material/snack-bar';
   ],
 })
 export class TimeDropdownComponent
-  implements ControlValueAccessor, AfterViewInit
+  implements ControlValueAccessor, AfterViewInit, OnDestroy
 {
+  fullScreenSubscription!: Subscription;
   constructor(
     public dialogRef: MatDialogRef<TimeDropdownComponent>,
     private commonService: CommonService,
@@ -60,6 +63,7 @@ export class TimeDropdownComponent
   @Input() resourceId!: string;
   @Input() isWidgetRenderer = false;
   @Input() parentPolicy: any;
+  @Input() isPreview!: boolean;
   @ViewChild(MatMenuTrigger) matMenuTrigger!: MatMenuTrigger;
   @ViewChild(DaterangepickerDirective, { static: false })
   pickerDirective!: DaterangepickerDirective;
@@ -96,6 +100,7 @@ export class TimeDropdownComponent
       },
       edit: { isEditable: true },
       valRepresentation: 2,
+      isVisible: true,
       '1240': {
         cta: {
           click: {
@@ -108,6 +113,10 @@ export class TimeDropdownComponent
       },
     },
   };
+
+  ngOnDestroy(): void {
+    this.fullScreenSubscription?.unsubscribe();
+  }
   ngAfterViewInit() {
     this.updateTabStyles();
     const tabGroup = document.querySelector('.tabGroup');
@@ -156,6 +165,7 @@ export class TimeDropdownComponent
     '1240': {
       valRepresentation: 18,
       visibility: 3,
+      isVisible: true,
     },
     edit: { isEditable: true },
     name: 'Start Time',
@@ -165,9 +175,10 @@ export class TimeDropdownComponent
     '1240': {
       valRepresentation: 18,
       visibility: 3,
+      isVisible: true,
     },
     edit: { isEditable: true },
-    fValue: 0,
+    fValue: 86399,
   };
   // Handles changes to the duration input
   onDurationChange(value: number): void {
@@ -219,11 +230,20 @@ export class TimeDropdownComponent
     this.isRelative = false;
     this.event = event;
   }
+
+  toggleFullScreen(value: boolean) {
+    if (this.element.edit && this.element.parentGridKey == 'widgetHeader')
+      this.element.edit.isEditable = !value;
+  }
   ngOnInit(): void {
     // if (this.pickerDirective) {
     //   this.pickerDirective.open(); // Automatically opens the datepicker
     // }
-
+    this.fullScreenSubscription = this.commonService
+      .getFullScreenSubscription()
+      .subscribe((value: boolean) => {
+        this.toggleFullScreen(value);
+      });
     if (Array.isArray(this.element.fValue) && this.element.fValue[0] == 0) {
       console.log('Custom date range picker', this.selected);
       this.fValueCalculated = this.convertUnixToDates(this.element.fValue);
@@ -261,12 +281,16 @@ export class TimeDropdownComponent
     this.unitOfTime = event.value;
   }
   opened() {
-    console.log('Timepicker opened');
-    this.updateTabStyles();
-    const tabGroup = document.querySelector('.tabGroup');
-    const activeTab = tabGroup?.querySelector('.mat-tab-label-active');
-    if (activeTab) {
-      (activeTab as HTMLElement).style.backgroundColor = 'white';
+    if (this.isPreview) {
+      return;
+    } else {
+      console.log('Timepicker opened');
+      this.updateTabStyles();
+      const tabGroup = document.querySelector('.tabGroup');
+      const activeTab = tabGroup?.querySelector('.mat-tab-label-active');
+      if (activeTab) {
+        (activeTab as HTMLElement).style.backgroundColor = 'white';
+      }
     }
   }
   closed() {

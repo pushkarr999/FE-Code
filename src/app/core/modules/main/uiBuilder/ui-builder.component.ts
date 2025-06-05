@@ -895,7 +895,9 @@ export class UiBuilderComponent {
 
               if (
                 this.gridsterPolicy[elementKey.key][1240].valRepresentation !=
-                14
+                  REV_VAL_REPRESENTATION['ACCORDION'] &&
+                this.gridsterPolicy[elementKey.key][1240].valRepresentation !=
+                  REV_VAL_REPRESENTATION['NAV_LIST_BUTTON']
               )
                 this.renderer.setStyle(element, 'outline-offset', '-1px');
             }
@@ -1639,7 +1641,12 @@ export class UiBuilderComponent {
     dropId: string,
     view?: string,
   ): void {
-    if (view != 'navbar') {
+    if (
+      view != 'navbar' ||
+      (view == 'navbar' &&
+        dropId == 'components' &&
+        (inputId == '3' || inputId == '6'))
+    ) {
       const openDialog = this.dialog.open(NewFieldModalComponent, {
         height: inputId == '5' || inputId == '16' ? '323px' : '248px',
         width: '320px',
@@ -3693,22 +3700,26 @@ export class UiBuilderComponent {
     if (gridKey == this.gridKey) {
       let data = cta?.click?.detail?.data;
       let item = {
-        name: data.name,
+        name: data[0].name,
         action: 'existingField',
-        key: data.key,
-        _id: data._id,
-        field_id: data._id,
-        'relation.source': data?.['relation.source']?.['key'],
+        key: data[0].key,
+        _id: data[0]._id,
+        field_id: data[0]._id,
+        'relation.source': data[0]?.['relation.source']?.['key'],
       };
       console.log('data in relation source', data);
 
       const userCredentials = this.commonService.getUserCredentials();
-
+      const fields: any = {};
+      data.forEach((field: any) => {
+        fields[field.key as string] = 1;
+      });
       let readData = {
         orgs_id: userCredentials.orgId,
         users_id: userCredentials.userId,
         roles_id: userCredentials.roleId,
-        fields: { [data.key as string]: 1 },
+        // fields: { [data.key as string]: 1 },
+        fields: fields,
         fieldViews: [],
         collection: this.collection,
       };

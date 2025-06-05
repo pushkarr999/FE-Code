@@ -10,13 +10,13 @@
 ></app-loader>
 
 <div
-  *ngIf="isLoading != true && shouldRerender != true"
+  *ngIf="shouldRerender != true"
   id="mainContainer"
   class="magicModeContainer"
 >
   <div class="magicModeFlexBox" [ngStyle]="{ height: '100vh' }">
     <div class="mainContainer">
-      <div class="navBarContainer">
+      <div class="navBarContainer" *ngIf="!isFullScreen">
         <!-- calling navbar -->
         <app-navbar
           *ngIf="!magicModeEnabled"
@@ -28,11 +28,12 @@
       </div>
       <div
         class="bodyContainer"
-        [ngClass]="
-          this.magicModeEnabled && router.url.includes('search')
-            ? 'search-view-background'
-            : ''
-        "
+        [ngClass]="{
+          'search-view-background':
+            this.magicModeEnabled && router.url.includes('search'),
+          fullScreenBody: isFullScreen,
+        }"
+        *ngIf="isLoading != true"
       >
         <!-- calling main view -->
 

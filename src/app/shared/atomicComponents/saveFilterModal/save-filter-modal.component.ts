@@ -27,18 +27,20 @@ export class SaveFilterModalComponent {
 
   btnElement = {
     edit: { isEditable: true },
-    1240: { edit: { isEditable: true } },
-    name: 'Save',
-    key: 'saveCurrentFilter',
-    disabled: false,
-    theme: {
-      'font-family': 'poppins',
-      '--btn-hover-color': '#F8F9FA',
-      '--btn-click-color': '#E9ECEF',
-      '--button-disabled-color': 'yellow  ',
+    '1240': {
+      isVisible: true,
+      name: 'Save',
+      key: 'saveCurrentFilter',
+      disabled: false,
+      theme: {
+        'font-family': 'poppins',
+        '--btn-hover-color': '#F8F9FA',
+        '--btn-click-color': '#E9ECEF',
+        '--button-disabled-color': 'yellow  ',
+      },
+      fIcon: 'save',
+      valRepresentation: 2,
     },
-    fIcon: 'save',
-    valRepresentation: 2,
   };
   modalClose() {
     this.dialogRef.close();

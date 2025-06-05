@@ -1,6 +1,7 @@
 <div
   class="timeContainer {{ expression ? 'height-unset' : '' }}"
   [customStyle]="element"
+  *ngIf="element['1240']?.isVisible || magicModeEnabled"
 >
   <div
     class="labelAndIcon"

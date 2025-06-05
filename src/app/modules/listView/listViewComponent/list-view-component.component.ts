@@ -23,6 +23,8 @@ import {
   compareUrlAndObject,
   unflattenObject,
   showAPIStatus,
+  findObjectByKey,
+  makeHeaderPolicy,
 } from 'src/app/utilities/helpers';
 import ViewMapInterface from 'src/app/utilities/interfaces/viewMap.interface';
 import { MatSnackBar } from '@angular/material/snack-bar';
@@ -34,6 +36,7 @@ import { AddRecourceModalComponent } from 'src/app/shared/atomicComponents/addRe
 import { InviteModalComponent } from 'src/app/shared/atomicComponents/invite-modal/invite-modal.component';
 import { DeleteFilterModalComponent } from 'src/app/shared/atomicComponents/deleteFilterModal/delete-filter-modal.component';
 import {
+  AFFECTED_ACTION,
   API_SUCCESS,
   LOADER_FALLBACK_TIMEOUT,
   REV_TYPE_ENUM,
@@ -45,6 +48,7 @@ import {
 } from 'src/app/utilities/interfaces/common.interface';
 import { Location } from '@angular/common';
 import { SaveFilterModalComponent } from 'src/app/shared/atomicComponents/saveFilterModal/save-filter-modal.component';
+import { LISTVIEW_FIELDVIEW } from 'src/app/utilities/constants/headerConstants';
 
 @Component({
   selector: 'app-list-view-component',
@@ -178,6 +182,7 @@ export class ListViewComponent implements OnInit {
   }
   collection!: string;
   viewMapKey!: string;
+
   collectionId!: string;
   tabId!: string;
   viewMap!: ViewMapInterface;
@@ -216,6 +221,12 @@ export class ListViewComponent implements OnInit {
       'List view navigated data is here url magic mode ',
       this.location.path(),
     );
+
+    this.commonService.getTableCardValueChanges().subscribe((row: any) => {
+      console.log('$socket receiveed in list');
+      this.applyAffecteeInTable();
+    });
+
     if (
       this.location.path().includes('magic=true') &&
       this.commonService.getMagicModeAccess() == true
@@ -555,7 +566,7 @@ export class ListViewComponent implements OnInit {
         this.isGroupPage = false;
         this.isPageChange = true;
         this.applyFilter(this.filterObject);
-        console.log('applying filter pagelistener');
+        console.log('applying filter pagelistener ', page);
         return;
       });
 
@@ -1005,14 +1016,33 @@ export class ListViewComponent implements OnInit {
           makeGridsterPolicy(
             this.gridsterPolicy['header'],
             result.result.fields,
-            result.result.fieldView,
+            result.result.fieldView || [],
             result.result.data,
             this.resourceCount, //pass deviceCount here
             this.resourcePerPage, //pass items per page hardcode 50
             this.activePage, //always first page is 1 while init
             this.commonService,
           );
+
+          // makeHeaderPolicy(
+          //   this.gridsterPolicy['header'],
+          //   LISTVIEW_FIELDVIEW,
+          //   result.result.data,
+          //   this.resourceCount, //pass deviceCount here
+          //   this.resourcePerPage, //pass items per page hardcode 50
+          //   this.activePage,
+          //   this.collection
+          // );
         } else {
+          // makeHeaderPolicy(
+          //   this.gridsterPolicy['header'],
+          //   LISTVIEW_FIELDVIEW,
+          //   result.result.data,
+          //   this.resourceCount, //pass deviceCount here
+          //   this.resourcePerPage, //pass items per page hardcode 50
+          //   this.activePage,
+          //   this.collection
+          // );
           for (let headerKey in this.gridsterPolicy['header']) {
             if (
               this.gridsterPolicy['header'][headerKey]['1240'] != undefined &&
@@ -1119,7 +1149,7 @@ export class ListViewComponent implements OnInit {
 
         this.commonService.emitGridster(this.gridsterPolicy);
         addAffectee(this.commonService);
-
+        this.applyAffecteeInTable();
         this.commonService.setMagicModeLoaderListener(false);
         this.commonService.setTableDataLoader(false);
         // this.tableLoading = false;
@@ -1173,7 +1203,92 @@ export class ListViewComponent implements OnInit {
       },
     );
   }
+  applyAffecteeInTable() {
+    console.log('$tablecard applyAffecteeInTable', this.gridsterPolicy['body']);
+    for (let table in this.gridsterPolicy['body']) {
+      console.log('$tablecard perPOl ', table);
 
+      for (let pol in this.gridsterPolicy['body'][table].childs) {
+        if (this.gridsterPolicy['body'][table].childs) {
+          const perPol = (this.gridsterPolicy['body'][table].childs as any)[
+            pol
+          ];
+          console.log('$tablecard perPOl ', perPol);
+          if (
+            (!!perPol.affectee && perPol.affectee.length != 0) ||
+            (!!perPol['1240'] &&
+              !!perPol['1240'].affectee &&
+              perPol['1240'].affectee.length != 0)
+          ) {
+            const affectee: any = perPol.affectee;
+            console.log(
+              '$tablecard Per pol affectee is here $tablecard',
+              affectee,
+            );
+            for (let aff of affectee) {
+              if (
+                !!aff.action &&
+                aff.action.includes(AFFECTED_ACTION['onLoad'])
+              ) {
+                console.log(
+                  'Logging the state of componentPolicy listview',
+                  this.gridsterPolicy,
+                  aff,
+                );
+                const tableField = structuredClone(
+                  findObjectByKey(
+                    this.gridsterPolicy['body'],
+                    this.tableKeys[0].key,
+                  ),
+                );
+                tableField['1240']?.fValue?.find((rowValue: any) => {
+                  // commonService.setApplyAffectee(aff);
+                  if (this.gridsterPolicy != null && aff) {
+                    // setTimeout(() => {
+                    rowValue = applyAffectedv2(
+                      { field: aff },
+                      this.gridsterPolicy,
+                      this.commonService,
+                      false,
+                      true,
+                      rowValue,
+                    );
+                    tableField.fValue = tableField.fValue.map((row: any) => {
+                      if (
+                        (row.idx !== undefined &&
+                          rowValue.idx !== undefined &&
+                          row.idx === rowValue.idx) ||
+                        (row.idx === undefined &&
+                          rowValue.idx === undefined &&
+                          row._id === rowValue._id)
+                      ) {
+                        console.log(
+                          '$changing row due to affected ',
+                          row,
+                          rowValue,
+                          row.idx == rowValue.idx,
+                          row._id == rowValue._id,
+                        );
+                        row = rowValue;
+                      }
+                      return row;
+                    });
+                    console.log('$tablecard $rowID ', tableField._id, rowValue);
+
+                    this.commonService.setTableCardAffectedChanges(tableField);
+                    // }, 5000);
+                  }
+                });
+                // if (!!genericPolicy) {
+                //   applyAffectedv2({ field: aff }, genericPolicy);
+                // }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
   ctaFunctionCaller(element: FieldInterface) {
     if (element.cta) {
       if (element.cta['click'].detail?.url) {
@@ -1226,15 +1341,18 @@ export class ListViewComponent implements OnInit {
           name: 'Retrieve',
           key: 'saveCurrentFilter',
           disabled: false,
-          theme: {
-            border: '1px solid #326EE9 !important',
-            'font-family': 'poppins',
-            '--btn-hover-color': '#F8F9FA',
-            '--btn-click-color': '#E9ECEF',
-            '--button-disabled-color': 'yellow  ',
+          1240: {
+            theme: {
+              border: '1px solid #326EE9 !important',
+              'font-family': 'poppins',
+              '--btn-hover-color': '#F8F9FA',
+              '--btn-click-color': '#E9ECEF',
+              '--button-disabled-color': 'yellow  ',
+            },
+            isVisible: true,
+            // fIcon: 'publish',
+            valRepresentation: 2,
           },
-          // fIcon: 'publish',
-          valRepresentation: 2,
         },
       },
     });

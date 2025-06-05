@@ -5,6 +5,7 @@ export const PROD = true;
 export const HOVER_DEBOUNCE_TIME_IN_MS = 100;
 export const ONE_SECS_IN_MS = 1000;
 export const LINK_EXPIRY_TIME = 900000;
+export const FORM_INPR_FIELD_TIMEOUT = 5000;
 export const LOADER_FALLBACK_TIMEOUT = 20000;
 export const EMAIL_PATTERN =
   '^[a-zA-Z]{1,}[.+_-]{0,1}[a-zA-Z0-9]{1,}@[a-zA-Z]{1,}[.+_-]{1}[a-zA-Z]{2,}[.+_-]{0,1}[a-zA-Z]{0,3}$';
@@ -114,7 +115,14 @@ export const VAL_REPRESENTATION: EnumInterface = {
   59: 'READABLE_DATE_TIME_DROPDOWN',
   60: 'OBJECT_TO_TEXT',
   61: 'REORDERABLE_DROPDOWN',
+  62: 'FILE_UPLOADER',
+  63: 'PREVIEW_WINDOW',
+  64: 'THRESHOLD_COLORPICKER',
+  65: 'LIST_COLORPICKER',
+  66: 'HEADING',
+  67: 'NAV_LIST_BUTTON',
 };
+
 export const VALREP_FOR_TYPE: any = {
   0: 19,
   1: 11,
@@ -251,6 +259,10 @@ export const REV_VAL_REPRESENTATION = {
   IMAGE_CAROUSEL: 54,
   DIGITAL_TWIN: 55,
   READABLE_DATE_TIME: 58,
+  THRESHOLD_COLORPICKER: 64,
+  LIST_COLORPICKER: 65,
+  HEADING: 66,
+  NAV_LIST_BUTTON: 67,
 };
 
 export const VALUE_TYPE_ENUM: EnumInterface = {
@@ -290,6 +302,9 @@ export const FTYPE_ENUM: EnumInterface = {
   21: 'SUB Model Field',
   22: 'Parameter Type Field',
   23: 'Data Table',
+  24: 'Computed Field',
+  25: 'File',
+  26: 'Multipe File',
 };
 
 export const GRID_TYPES: EnumInterface = {
@@ -366,6 +381,7 @@ export const TYPE_ENUM_ICON: EnumInterface = {
   108: 'CANVAS COMPONENT ',
   109: 'WIDGET ',
   110: 'TABLE_CARD ',
+  111: 'HEADER',
 };
 
 // 0 - boolean
@@ -516,6 +532,206 @@ export const keysToInsertInsideScreen: string[] = [
   'relation',
 ];
 
+export const PREVIEW_FIELDS: {
+  FE: string[];
+  BE: string[];
+  BE_DEPENDENT: {
+    [key: string]: string[][];
+  };
+} = {
+  FE: [
+    'name',
+    'cardIcon',
+    'cardIconV2',
+    'showLabel',
+    'showLabel1',
+    'showIcon',
+    'labelName1',
+    'labelName2',
+    'labelName3',
+    'labelName4',
+    'labelName5',
+    'labelName6',
+    'cardLayout',
+    'colorThemeForGraph',
+    'cardiconsize',
+    'fontSize',
+    'timeFontSize',
+    'cardcoloricon',
+    'colorThemeCard',
+    'colorThemeGauge',
+    'colorForPie',
+    'graphpietype',
+    'maximum1',
+    'minimum1',
+    'graphType1',
+    'graphType2',
+    'graphType3',
+    'graphType4',
+    'graphType5',
+    'graphType6',
+    'showBaseline1',
+    'showBaseline2',
+    'showBaseline3',
+    'showBaseline4',
+    'showBaseline5',
+    'showBaseline6',
+    'baselineType1',
+    'baselineType2',
+    'baselineType3',
+    'baselineType4',
+    'baselineType5',
+    'baselineType6',
+    'baselineValue1',
+    'baselineValue2',
+    'baselineValue3',
+    'baselineValue4',
+    'baselineValue5',
+    'baselineValue6',
+    'maximum1',
+  ],
+  BE: [
+    'timeRange',
+    'flds1',
+    'resId1',
+    'srcTyp1',
+    'isExpr1',
+    'resExpr1',
+    'params1',
+    'src1',
+    'mOp1',
+    'flds2',
+    'resId2',
+    'srcTyp2',
+    'isExpr2',
+    'resExpr2',
+    'src2',
+    'mOp2',
+    'flds3',
+    'resId3',
+    'srcTyp3',
+    'isExpr3',
+    'resExpr3',
+    'src3',
+    'mOp3',
+    'flds4',
+    'resId4',
+    'srcTyp4',
+    'isExpr4',
+    'resExpr4',
+    'src4',
+    'mOp4',
+    'flds5',
+    'resId5',
+    'srcTyp5',
+    'isExpr5',
+    'resExpr5',
+    'src5',
+    'mOp5',
+    'flds6',
+    'resId6',
+    'srcTyp6',
+    'isExpr6',
+    'resExpr6',
+    'src6',
+    'mOp6',
+    'interval1',
+    'interval2',
+    'interval3',
+    'interval4',
+    'interval5',
+    'interval6',
+  ],
+  BE_DEPENDENT: {
+    flds1: [['src1', 'mOp1']],
+    resId1: [['src1', 'flds1', 'mOp1']],
+    srcTyp1: [
+      ['params1', 'mOp1', 'src1'],
+      ['flds1', 'mOp1', 'src1'],
+    ],
+    isExpr1: [['src1', 'mOp1', 'resExpr1']],
+    resExpr1: [['src1', 'mOp1', 'isExpr1']],
+    params1: [['src1', 'mOp1']],
+    src1: [['flds1', 'mOp1']],
+    flds2: [['src2', 'mOp2']],
+    resId2: [['src2', 'flds2', 'mOp2']],
+    srcTyp2: [
+      ['params2', 'mOp2', 'src2'],
+      ['flds2', 'mOp2', 'src2'],
+    ],
+    isExpr2: [['src2', 'mOp2', 'resExpr2']],
+    resExpr2: [['src2', 'mOp2', 'isExpr2']],
+    params2: [['src2', 'mOp2']],
+    src2: [['flds2', 'mOp2']],
+    flds3: [['src3', 'mOp3']],
+    resId3: [['src3', 'flds3', 'mOp3']],
+    srcTyp3: [
+      ['params3', 'mOp3', 'src3'],
+      ['flds3', 'mOp3', 'src3'],
+    ],
+    isExpr3: [['src3', 'mOp3', 'resExpr3']],
+    resExpr3: [['src3', 'mOp3', 'isExpr3']],
+    params3: [['src3', 'mOp3']],
+    src3: [['flds3', 'mOp3']],
+    flds4: [['src4', 'mOp4']],
+    resId4: [['src4', 'flds4', 'mOp4']],
+    srcTyp4: [
+      ['params4', 'mOp4', 'src4'],
+      ['flds4', 'mOp4', 'src4'],
+    ],
+    isExpr4: [['src4', 'mOp4', 'resExpr4']],
+    resExpr4: [['src4', 'mOp4', 'isExpr4']],
+    params4: [['src4', 'mOp4']],
+    src4: [['flds4', 'mOp4']],
+    flds5: [['src5', 'mOp5']],
+    resId5: [['src5', 'flds5', 'mOp5']],
+    srcTyp5: [
+      ['params5', 'mOp5', 'src5'],
+      ['flds5', 'mOp5', 'src5'],
+    ],
+    isExpr5: [['src5', 'mOp5', 'resExpr5']],
+    resExpr5: [['src5', 'mOp5', 'isExpr5']],
+    params5: [['src5', 'mOp5']],
+    src5: [['flds5', 'mOp5']],
+    flds6: [['src6', 'mOp6']],
+    resId6: [['src6', 'flds6', 'mOp6']],
+    srcTyp6: [
+      ['params6', 'mOp6', 'src6'],
+      ['flds6', 'mOp6', 'src6'],
+    ],
+    isExpr6: [['src6', 'mOp6', 'resExpr6']],
+    resExpr6: [['src6', 'mOp6', 'isExpr6']],
+    params6: [['src6', 'mOp6']],
+    src6: [['flds6', 'mOp6']],
+    mOp1: [['flds1', 'src1']],
+    mOp2: [['flds2', 'src2']],
+    mOp3: [
+      ['flds3', 'src3'],
+      ['params3', 'src3'],
+    ],
+    mOp4: [['flds4', 'src4']],
+    mOp5: [['flds5', 'src5']],
+    mOp6: [['flds6', 'src6']],
+    interval1: [['mOp1', 'flds1', 'src1']],
+    interval2: [['mOp2', 'flds2', 'src2']],
+    interval3: [
+      ['mOp3', 'flds3', 'src3'],
+      ['mOp3', 'params3', 'src3'],
+    ],
+    interval4: [['mOp4', 'flds4', 'src4']],
+    interval5: [['mOp5', 'flds5', 'src5']],
+    interval6: [['mOp6', 'flds6', 'src6']],
+
+    timeRange: [
+      ['src1', 'flds1', 'mOp1'],
+      ['src2', 'flds2', 'mOp2'],
+      ['src3', 'flds3', 'mOp3'],
+      ['src4', 'flds4', 'mOp4'],
+      ['src5', 'flds5', 'mOp5'],
+      ['src6', 'flds6', 'mOp6'],
+    ],
+  },
+};
 export const screenSizes: string[] = ['1240'];
 
 export const FIELD_PROPERTIES = [
@@ -636,6 +852,7 @@ export const FIELDVIEW_PROPERTIES = [
   'partialEdit',
   'fIcon',
   'headerContents',
+  'expandInNav',
 ];
 export const ELEMENT_TYPES: EnumInterface = {
   0: 'TABLE',
@@ -1287,11 +1504,39 @@ export const NEW_COMPONENT_DATA: DataInterface = {
       },
     },
   ],
+  6: [
+    {
+      fType: 111,
+      // key: 'FORM1' + Math.random() * 10000000,
+      create: {
+        canStore: false,
+      },
+      edit: {
+        isEditable: false,
+      },
+      dbConfig: {
+        source: 'navbars',
+        idex: false,
+        primaryKey: '_id',
+        dbType: 0,
+      },
+    },
+    {
+      '1240': {
+        valRepresentation: 66,
+        fIcon: 'devices',
+        layout: {
+          rows: 5,
+          cols: 1,
+        },
+      },
+    },
+  ],
 };
 
 export const NAVBAR_FIELDS: DataInterface = {
   newFields: ['0', '12', '15', '21'],
-  components: ['3'],
+  components: ['3', '6'],
   existingField: true,
 };
 
@@ -1302,7 +1547,7 @@ export const UI_BUILDER_FIELDS: DataInterface = {
 };
 
 export const ACCORDION_FIELDS: DataInterface = {
-  newFields: ['0', '12'],
+  newFields: ['0', '12', '15'],
   components: [],
   existingField: true,
 };
@@ -1360,8 +1605,13 @@ export const ADD_SIDEBAR_PER_VIEW: DataInterface = {
     [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 16, 17, 18],
   ],
   // '14', '15'
+  //[[index of component from COMPONENT_LIST],[index of field from NEW_FIELD_LIST],[fType for exisiting field query]]
   search: [[], ['17', '18'], [0, 7, 4]],
-  navbar: [[], ['15', '18'], [12, 21]], //add 3 for accordion
+  navbar: [
+    ['4', '6'],
+    ['15', '18'],
+    [12, 21],
+  ], //add 3 for accordion
   flow: [[], []],
 };
 
@@ -1428,6 +1678,12 @@ export const COMPONENT_LIST: any = [
     help: 'Canvas',
     defaultDisabled: true,
   },
+  {
+    icon: 'heading',
+    id: 6,
+    help: 'Heading',
+    defaultDisabled: true,
+  },
 ];
 
 //!THIS SHOULD COME FROM WIDGET DATA
@@ -1453,8 +1709,8 @@ export const DEFAULT_WIDGET_DIMENSIONS: any = {
     maxRows: 12,
   },
   default: {
-    rows: 5,
-    cols: 5,
+    rows: 4,
+    cols: 4,
     minCols: 4,
     maxCols: 12,
     minRows: 4,
@@ -1728,8 +1984,68 @@ export const DEFAULT_WIDGET_DIMENSIONS_RESTRICTIONS: widgetLayout = {
   maxRows: 12,
   x: 0,
   y: 0,
-  cols: 2,
+  cols: 4,
   rows: 4,
+};
+
+export const WIDGET_AFFECTED_KEYS: any = [
+  'gaugeWidget',
+  'lineWidget',
+  'pieWidget',
+  'cardWidget',
+];
+
+export const DEFAULT_WIDGET_DIMENSIONS_PER_WIDGETTYPE: any = {
+  pieChartV2: {
+    minCols: 4,
+    maxCols: 12,
+    minRows: 6,
+    maxRows: 12,
+    x: 0,
+    y: 0,
+    cols: 4,
+    rows: 6,
+  },
+  circularChart: {
+    minCols: 5,
+    maxCols: 12,
+    minRows: 6,
+    maxRows: 12,
+    x: 0,
+    y: 0,
+    cols: 5,
+    rows: 6,
+  },
+  lineChartV2: {
+    minCols: 6,
+    maxCols: 12,
+    minRows: 4,
+    maxRows: 12,
+    x: 0,
+    y: 0,
+    cols: 6,
+    rows: 4,
+  },
+  cardChartV2: {
+    minCols: 2,
+    maxCols: 5,
+    minRows: 2,
+    maxRows: 4,
+    x: 0,
+    y: 0,
+    cols: 2,
+    rows: 4,
+  },
+  GuageChartV2: {
+    minCols: 4,
+    maxCols: 12,
+    minRows: 5,
+    maxRows: 12,
+    x: 0,
+    y: 0,
+    cols: 4,
+    rows: 5,
+  },
 };
 
 export const KEYS_WITH_BINDING_ON_KEY = {
@@ -1781,6 +2097,9 @@ export const REV_TYPE_ENUM = {
   COLLECTION: 12,
   PARENT_TAB: 101,
   ACCORDION: 105,
+  FILE: 25,
+  MULTIPLE_FILE: 26,
+  HEADING: 111,
 };
 
 export const REV_VALUETYPE_ENUM = {
@@ -1858,6 +2177,8 @@ export const rowsBasedOnValRepresentation: any = {
   50: { useValOptions: false, rows: 20, useChilds: false, ignoreElement: true },
   60: { useValOptions: false, rows: 1 },
   61: { useValOptions: false, rows: 5 },
+  63: { useValOptions: false, rows: 5 },
+  67: { useValOptions: false, rows: 1 },
 };
 
 export const FAILURE = -1;
@@ -1885,17 +2206,18 @@ export const AFFECTED_ACTION = {
 };
 
 export const AFFECTED_FIELD_CHANGES = [
-  'fValue',
-  'valueOptions',
+  'fValue', //
+  'valueOptions', //
   'placeholder',
-  'edit.isEditable',
-  'relation.expr',
-  'relation.source',
-  '1240.theme',
+  'edit.isEditable', //
+  'relation.expr', //
+  'relation.source', //
+  '1240.theme', //
   '1240.valRepresentation',
   '1240.name',
-  '1240.isVisible',
+  '1240.isVisible', //
   '1240.visibility',
+  '1240.fIcon', //
   'help',
   'name',
   'value',
@@ -1950,6 +2272,7 @@ export const ALL_VALREPS_FOR_MAGIC_ACCORDION: any[] = [
       7: { visibleParentGrids: [2] },
     },
   },
+
   {
     key: 2,
     label: 'Button',
@@ -2224,6 +2547,7 @@ export const ALL_VALREPS_FOR_MAGIC_ACCORDION: any[] = [
       9: { visibleParentGrids: [1, 4, 2] },
     },
   },
+
   {
     key: 27,
     label: 'Form',
@@ -2264,7 +2588,7 @@ export const ALL_VALREPS_FOR_MAGIC_ACCORDION: any[] = [
     canEdit: true,
     visibleTypes: [12],
     visibleFTypesPerParentGrids: {
-      12: { visibleParentGrids: [0] },
+      12: { visibleParentGrids: [0, 7] },
     },
   },
 ];
@@ -2329,7 +2653,28 @@ export const FORM_READ_SOURCE = {
   SOFTWARE: 0,
   HARDWARE: 1,
 };
-
+export const FORM_KEYS_FOR_WIDGET_AFFECTED: any = {
+  gaugeWidget: ['', 'dataconfigurationgauge'],
+  lineWidget: [
+    '',
+    'configFormOne',
+    'configurationTwo',
+    'configurationThree',
+    'configurationFour',
+    'configurationFive',
+    'configurationSix',
+  ],
+  pieWidget: [
+    '',
+    'dataconfigurationone',
+    'dataconfigurationtwo',
+    'dataconfigurationthree',
+    'dataconfigurationfour',
+    'dataconfigurationfive',
+    'dataconfigurationsix',
+  ],
+  cardWidget: ['', 'dataconfigurationcard'],
+};
 export const HARDCODE_AFFECTED: any = {
   reprtResSrc: {
     action: [0, 1],
@@ -2341,10 +2686,256 @@ export const HARDCODE_AFFECTED: any = {
       'datatype',
       'rowValues',
       'columnValues',
+      'operation',
+      'isExpr1',
+      'resExpr1',
+      'resId1',
     ],
   },
   dtType: {
     action: [0, 1],
     change: ['filters', 'fieldVal'],
+  },
+  paramVal: {
+    change: ['fieldVal'],
+  },
+  mOp1: {
+    change: ['mOpApp1'],
+  },
+  src1: {
+    // act
+    change: ['resId1', 'srcTyp1', 'resExpr1', 'params1', 'flds1', 'isExpr1'],
+  },
+  flds1: {
+    change: ['groupBy1'],
+  },
+  srcTyp1: {
+    change: ['resId1'],
+  },
+  isExpr1: {
+    change: ['resExpr1'],
+  },
+  params1: {
+    change: ['flds1'],
+  },
+  baselineType1: {
+    change: ['baselineValue1'],
+  },
+  showBaseline1: {
+    change: ['baselineType1', 'baselineValue1'],
+  },
+  src2: {
+    //act
+    change: ['resId2', 'srcTyp2', 'resExpr2', 'params2', 'flds2', 'isExpr2'],
+  },
+  srcTyp2: {
+    change: ['resId2'],
+  },
+  isExpr2: {
+    change: ['resExpr2'],
+  },
+  params2: {
+    change: ['flds2'],
+  },
+  baselineType2: {
+    change: ['baselineValue2'],
+  },
+  showBaseline2: {
+    change: ['baselineType2', 'baselineValue2'],
+  },
+
+  src3: {
+    // act
+    change: ['resId3', 'srcTyp3', 'resExpr3', 'params3', 'flds3', 'isExpr3'],
+  },
+  srcTyp3: {
+    change: ['resId3'],
+  },
+  isExpr3: {
+    change: ['resExpr3'],
+  },
+  params3: {
+    change: ['flds3'],
+  },
+  baselineType3: {
+    change: ['baselineValue3'],
+  },
+  showBaseline3: {
+    change: ['baselineType3', 'baselineValue3'],
+  },
+
+  src4: {
+    // act
+    change: ['resId4', 'srcTyp4', 'resExpr4', 'params4', 'flds4', 'isExpr4'],
+  },
+  srcTyp4: {
+    change: ['resId4'],
+  },
+  isExpr4: {
+    change: ['resExpr4'],
+  },
+  params4: {
+    change: ['flds4'],
+  },
+  baselineType4: {
+    change: ['baselineValue4'],
+  },
+  showBaseline4: {
+    change: ['baselineType4', 'baselineValue4'],
+  },
+
+  src5: {
+    // act
+    change: ['resId5', 'srcTyp5', 'resExpr5', 'params5', 'flds5', 'isExpr5'],
+  },
+  srcTyp5: {
+    change: ['resId5'],
+  },
+  isExpr5: {
+    change: ['resExpr5'],
+  },
+  params5: {
+    change: ['flds5'],
+  },
+  baselineType5: {
+    change: ['baselineValue5'],
+  },
+  showBaseline5: {
+    change: ['baselineType5', 'baselineValue5'],
+  },
+
+  src6: {
+    // act
+    change: ['resId6', 'srcTyp6', 'resExpr6', 'params6', 'flds6', 'isExpr6'],
+  },
+  srcTyp6: {
+    change: ['resId6'],
+  },
+  isExpr6: {
+    change: ['resExpr'],
+  },
+  params6: {
+    change: ['flds6'],
+  },
+  baselineType6: {
+    change: ['baselineValue6'],
+  },
+  showBaseline6: {
+    change: ['baselineType6', 'baselineValue6'],
+  },
+  timeRange: {
+    change: ['interval1'],
+  },
+  noCond: {
+    change: ['yfjomyjwdx'],
+  },
+  actionsId: {
+    change: [],
+  },
+  rType: {
+    change: ['noCond'],
+  },
+  source: {
+    change: [
+      'resType1',
+      'resType2',
+      'resType3',
+      'resType4',
+      'resType5',
+      'resType6',
+    ],
+  },
+  resExprOrId1: {
+    change: ['resExpr1', 'resId1'],
+  },
+  timeOrSmpl1: {
+    change: [],
+  },
+};
+
+export const GETPARAMS_API: any = {
+  fieldVal: {
+    key: 'fieldVal',
+    'dbConfig.source': 'reports',
+    projection: 1,
+    fDbType: 1,
+  },
+  paramVal: {
+    key: 'paramVal',
+    'dbConfig.source': 'reports',
+    projection: 0,
+    fDbType: 0,
+  },
+  params1: {
+    key: 'params1',
+    'dbConfig.source': 'widgets',
+    projection: 0,
+    fDbType: 0,
+  },
+  params2: {
+    key: 'params2',
+    'dbConfig.source': 'widgets',
+    projection: 0,
+    fDbType: 0,
+  },
+  params3: {
+    key: 'params3',
+    'dbConfig.source': 'widgets',
+    projection: 0,
+    fDbType: 0,
+  },
+  params4: {
+    key: 'params4',
+    'dbConfig.source': 'widgets',
+    projection: 0,
+    fDbType: 0,
+  },
+  params5: {
+    key: 'params5',
+    'dbConfig.source': 'widgets',
+    projection: 0,
+    fDbType: 0,
+  },
+  params6: {
+    key: 'params6',
+    'dbConfig.source': 'widgets',
+    projection: 0,
+    fDbType: 0,
+  },
+  flds1: {
+    key: 'flds1',
+    'dbConfig.source': 'widgets',
+    projection: 1,
+    fDbType: 1,
+  },
+  flds2: {
+    key: 'flds2',
+    'dbConfig.source': 'widgets',
+    projection: 1,
+    fDbType: 1,
+  },
+  flds3: {
+    key: 'flds3',
+    'dbConfig.source': 'widgets',
+    projection: 1,
+    fDbType: 1,
+  },
+  flds4: {
+    key: 'flds4',
+    'dbConfig.source': 'widgets',
+    projection: 1,
+    fDbType: 1,
+  },
+  flds5: {
+    key: 'flds5',
+    'dbConfig.source': 'widgets',
+    projection: 1,
+    fDbType: 1,
+  },
+  flds6: {
+    key: 'flds6',
+    'dbConfig.source': 'widgets',
+    projection: 1,
+    fDbType: 1,
   },
 };

@@ -7,22 +7,30 @@ import {
   SimpleChanges,
   ViewChild,
   ElementRef,
+  OnDestroy,
 } from '@angular/core';
 import FieldInterface from 'src/app/utilities/interfaces/field.interface';
 import { VISIBILITY_ENUM } from 'src/app/utilities/constants/constants';
+import { Subscription } from 'rxjs';
+import { isPresent, updateJSON } from 'src/app/utilities/helpers';
+import { CommonService } from 'src/app/core/commonServices/common.service';
 
 @Component({
   selector: 'app-chips',
   templateUrl: './chips.component.html',
   styleUrls: ['./chips.component.scss'],
 })
-export class ChipsComponent implements OnChanges {
+export class ChipsComponent implements OnChanges, OnDestroy {
   @Input() element!: FieldInterface;
   @Input() chips: string[] = [];
   @Input() tableInput!: any;
   @Output() chipRemoved = new EventEmitter<string>();
   @Output() valueChange = new EventEmitter<any>();
   @ViewChild('labelContent') labelContent!: ElementRef;
+  @Input() insideTableCard: boolean = false;
+  @Input() rowId!: number;
+  @Input() tableId!: string;
+  tableCardAffectedChangesSubscription!: Subscription;
   tooltipText: any = '';
 
   isHovered: boolean = false;
@@ -30,6 +38,9 @@ export class ChipsComponent implements OnChanges {
 
   iconElement!: FieldInterface;
   VISIBILITY_ENUM = VISIBILITY_ENUM;
+
+  constructor(private commonService: CommonService) {}
+
   removeChip(chip: string) {
     this.chipRemoved.emit(chip); // Remove chip
   }
@@ -54,9 +65,40 @@ export class ChipsComponent implements OnChanges {
       // this.chips = this.element.fValue?.split(',') || [];
       this.chips.push(this.element.fValue || ['']);
     }
+    if (this.tableInput !== undefined) {
+      this.tableCardAffectedChangesSubscription = this.commonService
+        .getTableCardAffectedChanges()
+        .subscribe((table: FieldInterface) => {
+          if (table._id == this.tableId) {
+            table.fValue.forEach((row: any) => {
+              if (
+                (row.idx == this.rowId || row._id == this.rowId) &&
+                isPresent(row?.$affected)
+              ) {
+                row?.$affected?.forEach((aff: any) => {
+                  if (aff.key == this.element.key) {
+                    this.element = structuredClone(this.element);
+                    this.element = updateJSON(this.element, aff);
+                    console.log('$VALUS SETCHOS ', row, aff, this.element);
+                    this.chips = [];
+                    this.chips.push(this.element.fValue || ['']);
+                  }
+                });
+              }
+            });
+          }
+        });
+    }
   }
+
+  ngOnDestroy() {
+    if (this.tableCardAffectedChangesSubscription) {
+      this.tableCardAffectedChangesSubscription.unsubscribe();
+    }
+  }
+
   ngOnChanges(changes: SimpleChanges) {
-    console.log('CHipssss', changes, this.element.fValue);
+    // console.log('CHipssss', changes, this.element.fValue);
     if (this.tableInput != undefined) {
       this.element.fValue = this.tableInput;
     }

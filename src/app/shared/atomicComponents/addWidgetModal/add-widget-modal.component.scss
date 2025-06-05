@@ -170,6 +170,7 @@ th.mat-header-cell mat-checkbox {
   display: flex;
   align-items: center;
   justify-content: center;
+  margin-left: 1.5rem;
   background-color: var(--button-background-color);
   border: 0;
   cursor: pointer;
@@ -208,6 +209,8 @@ th.mat-header-cell mat-checkbox {
   margin: 0.25rem;
   font-family: "Poppins";
   color: inherit;
+  display: flex;
+  white-space: nowrap;
   font-size: var(--button-font-size);
   font-weight: var(--button-font-weight);
   line-height: var(--button-line-height);

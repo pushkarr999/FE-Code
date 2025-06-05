@@ -99,3 +99,11 @@
     transform: rotate(1turn);
   }
 }
+
+.previewWindow {
+  position: sticky;
+  top: 0;
+  z-index: 3; //BECAUSE UI BUILDER has z-index=2
+  height: 17rem;
+  margin-bottom: 1rem;
+}

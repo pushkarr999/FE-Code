@@ -88,41 +88,49 @@ export class ExpressionComponent implements OnInit {
         key: 'eq',
         label: 'Equal',
         types: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 11, 17, 18],
+        valueTypes: [0, 1, 2, 3],
       },
       {
         key: 'ne',
         label: 'Not Equal to',
         types: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 11, 17, 18],
+        valueTypes: [0, 1, 2, 3],
       },
       {
         key: 'gt',
         label: 'Greater than',
         types: [1, 2, 3, 4, 5, 6, 7, 8, 17, 18],
+        valueTypes: [1, 2],
       },
       {
         key: 'lt',
         label: 'Lower than',
         types: [1, 2, 3, 4, 5, 6, 7, 8, 17, 18],
+        valueTypes: [1, 2],
       },
       {
         key: 'gte',
         label: 'Greater than Equal to',
         types: [1, 2, 3, 4, 5, 6, 7, 8, 17, 18],
+        valueTypes: [1, 2],
       },
       {
         key: 'lte',
         label: 'Lower than Equal to',
         types: [1, 2, 3, 4, 5, 6, 7, 8, 17, 18],
+        valueTypes: [1, 2],
       },
       {
         key: 'in',
         label: 'Contain',
         types: [6, 7, 8],
+        valueTypes: [0, 1, 2, 3],
       },
       {
         key: 'nin',
         label: 'Not Contain',
         types: [6, 7, 8],
+        valueTypes: [0, 1, 2, 3],
       },
     ],
     placeHolder: 'Select Operator',
@@ -190,7 +198,6 @@ export class ExpressionComponent implements OnInit {
   ngOnChanges(changes: SimpleChanges): void {
     if (this.expression.expression) {
       this.expression.expression.forEach((exp: any) => {
-        console.log('$[INIT] changes in expression', exp);
         if (exp.expression == undefined)
           this.changeValue(
             {
@@ -284,9 +291,9 @@ export class ExpressionComponent implements OnInit {
     item?: any,
     fieldDef?: FieldInterface,
     operator?: string,
+    valueType?: number,
   ): any {
     // console.log("THESE ARE THE VALUEOPTIONS NOW",valueOptions);
-    // console.log("$[DEBUG] returnField called");
 
     let fValueObj: { key: string; label: string } | undefined = undefined;
     field = structuredClone(field);
@@ -300,6 +307,7 @@ export class ExpressionComponent implements OnInit {
     if (!fType && field.fType) {
       fType = field.fType;
     }
+
     if ((field as any).expr_operator) delete (field as any).expr_operator;
     if (item && item.valRepresentation != undefined) {
       field.valRepresentation = item.valRepresentation;
@@ -312,20 +320,20 @@ export class ExpressionComponent implements OnInit {
       if (field.name == 'Operator') {
         valueOption = field.valueOptions?.filter(
           (value: any, index: number) => {
-            if (value.types && value.types.length > 0) {
-              if (value.types.includes(fType)) {
+            if (
+              value.types &&
+              value.types.length > 0 &&
+              value.valueTypes &&
+              value.valueTypes.length > 0
+            ) {
+              if (
+                value.types.includes(fType) &&
+                value.valueTypes.includes(valueType)
+              ) {
                 return true;
               } else {
                 return false;
               }
-
-              // const typeIndex = value.types.findIndex((valueType: any) => {
-              //   // [0,1,2,3]
-              //   return valueType == type;
-              // });
-              // if (typeIndex == -1) {
-              //   valueOption?.splice(index, 1);
-              // }
             } else {
               return true;
             }

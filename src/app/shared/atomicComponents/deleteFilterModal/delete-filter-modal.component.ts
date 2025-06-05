@@ -25,6 +25,7 @@ export class DeleteFilterModalComponent {
     key: 'deleteCurrentFilter',
     edit: { isEditable: true },
     '1240': {
+      isVisible: true,
       name: 'Delete',
       key: 'deleteCurrentFilter',
       theme: {

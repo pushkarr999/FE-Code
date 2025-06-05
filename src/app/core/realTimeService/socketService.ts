@@ -8,6 +8,7 @@ import {
   applyAffectee,
   isNotPresent,
   parseTypeSelectionAndM2MField,
+  isPresent,
 } from 'src/app/utilities/helpers';
 import { CONFIG } from 'src/app/utilities/constants/constants';
 
@@ -29,7 +30,7 @@ export class SocketService {
     roomId: string = '',
     tableData: any = {},
     fValue: any = {},
-    columnData: any = {},
+    columnData: any = {}
   ): any {
     // console.log('$Socket CONNECTING  ', nameSpace, roomId);
     if (this.nameSpaceConnected != nameSpace) {
@@ -39,7 +40,7 @@ export class SocketService {
         window.location.protocol + '//' + window.location.hostname;
       if (
         window.location.hostname == 'localhost' ||
-        window.location.hostname.includes('192.168.1.29')
+        window.location.hostname.includes('192.168.1')
       ) {
         socketUrl = 'https://app.eazyiot.in/';
       }
@@ -69,24 +70,30 @@ export class SocketService {
           // console.log(' RECEIVED TABLE DATA:', message.data, roomId);
           // tableData={...tableData,...message.data}
           const dataKey = Object.keys(message.data);
-          dataKey.forEach((key) => {
-            tableData[key] = message.data[key];
-          });
-          // tableData.name='SARVESSSSSSS'
-          // console.log('UPDATING TABLE DATA: ', tableData);
+          const tableKeys = Object.keys(tableData);
+          const ignoreKeys = ['_id', 'inpr'];
+          const shouldRun = dataKey.some(
+            (item) => tableKeys.includes(item) && !ignoreKeys.includes(item)
+          );
+          if (shouldRun) {
+            dataKey.forEach((key) => {
+              tableData[key] = message.data[key];
+            });
 
-          Object.values(columnData).forEach((col: any) => {
-            const valueReturn: any = parseTypeSelectionAndM2MField(
-              col,
-              tableData,
-              true,
-            );
-            // console.log('UPDATING TABLE DATA: ', col.key,valueReturn);
-            fValue[col.key as string] = valueReturn;
-          });
-          // console.log(' RECEIVED TABLE DATA:', message.data, tableData);
+            Object.values(columnData).forEach((col: any) => {
+              const valueReturn: any = parseTypeSelectionAndM2MField(
+                col,
+                tableData,
+                true
+              );
+              fValue[col.key as string] = valueReturn;
+            });
 
-          // }
+            if (isPresent(columnData)) {
+              columnData = structuredClone(columnData);
+            }
+            commonService?.setTableCardValueChanges({});
+          }
         }
       });
     } else {
@@ -102,19 +109,19 @@ export class SocketService {
               changeDataInPolicy(
                 genericPolicy['header'],
                 message.data,
-                commonService,
+                commonService
               );
             if (genericPolicy['body'])
               changeDataInPolicy(
                 genericPolicy['body'],
                 message.data,
-                commonService,
+                commonService
               );
             if (genericPolicy['footer'])
               changeDataInPolicy(
                 genericPolicy['footer'],
                 message.data,
-                commonService,
+                commonService
               );
           }
           if (typeSpecificPolicy) {
@@ -122,20 +129,20 @@ export class SocketService {
               changeDataInPolicy(
                 typeSpecificPolicy['header'],
                 message.data,
-                commonService,
+                commonService
               );
             if (typeSpecificPolicy['body'])
               changeDataInPolicy(
                 typeSpecificPolicy['body'],
                 message.data,
-                commonService,
+                commonService
               );
 
             if (typeSpecificPolicy['footer'])
               changeDataInPolicy(
                 typeSpecificPolicy['footer'],
                 message.data,
-                commonService,
+                commonService
               );
 
             // makeGridsterPolicy(

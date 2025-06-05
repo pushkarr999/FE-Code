@@ -1,4 +1,5 @@
 export default interface FieldInterface {
+  realTimeUpdate?: boolean;
   formType?: any;
   headerContents?: any;
   parentGridKey?: string;
@@ -7,7 +8,7 @@ export default interface FieldInterface {
   allowedView?: string[];
   readSource?: number;
   accessDenied?: boolean;
-  type?: number;
+  type?: any;
   action?: string;
   stroke?: boolean;
   clickable?: boolean;
@@ -172,4 +173,5 @@ export default interface FieldInterface {
   read?: {
     getSource?: number;
   };
+  showClearSelection?: boolean;
 }
