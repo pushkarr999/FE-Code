@@ -206,7 +206,7 @@ export const makeGridsterPolicy = (
       ) {
         if (roleId != undefined) {
           let isVisible = fields[fieldIndex].access?.view?.includes(roleId);
-          let canEdit = fields[fieldIndex].access?.control?.includes(roleId);
+          let canEdit = fields[fieldIndex].access?.updt?.includes(roleId);
           if (
             fields[fieldIndex].fType == 21 &&
             isVisible &&
@@ -218,12 +218,20 @@ export const makeGridsterPolicy = (
               modelField = findObjectByKey(policy, relationKey);
               if (roleId != undefined && modelField != null) {
                 isVisible = modelField.access?.view?.includes(roleId);
-                canEdit = modelField.access?.control?.includes(roleId);
+                canEdit = modelField.access?.updt?.includes(roleId);
               }
             }
           }
           fields[fieldIndex].access_view = isVisible;
           fields[fieldIndex].access_control = canEdit;
+          // (fields[fieldIndex].edit as any).isEditable = canEdit;
+
+          // console.log(
+          //   'THis is the access control loggg',
+          //   fields[fieldIndex],
+          //   canEdit,
+          //   fields[fieldIndex].access_control
+          // );
         }
       } else {
         // fields[fieldIndex].canEdit = fields[fieldIndex].edit?.isEditable;

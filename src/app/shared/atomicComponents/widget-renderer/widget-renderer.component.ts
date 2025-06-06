@@ -1792,6 +1792,7 @@ export class WidgetRendererComponent implements AfterViewInit, OnDestroy {
         .getPreviewWidgetListener()
         .subscribe((value) => {
           console.log('$previewSUbSCITPIOn removing ', value, this.widgetData);
+          this.widgetInformation = { ...this.widgetInformation, ...value };
           // Extracting the keys of the value object
           const valueKeys = Object.keys(value);
           let shouldCallReadWidget = false;
@@ -2286,9 +2287,11 @@ export class WidgetRendererComponent implements AfterViewInit, OnDestroy {
         ],
       ];
     }
-    this.widgetData.series[0].axisLine.lineStyle.color = getGaugeGradient(
-      value.colorThemeGauge
-    );
+    if (this.widgetData?.series) {
+      this.widgetData.series[0].axisLine.lineStyle.color = getGaugeGradient(
+        value.colorThemeGauge
+      );
+    }
   }
   setCardColor(value: any) {
     const themeObject = value['colorThemeCard'] || {
@@ -2501,6 +2504,7 @@ export class WidgetRendererComponent implements AfterViewInit, OnDestroy {
     if (this.periodicTimeout) {
       clearTimeout(this.periodicTimeout);
     }
+    this.widgetInformation = {};
     if (this.ctaListener) this.ctaListener?.unsubscribe();
     if (this.widgetDataSubscription) this.widgetDataSubscription.unsubscribe();
     if (this.socketDataListener) this.socketDataListener.unsubscribe();
@@ -3023,7 +3027,7 @@ export class WidgetRendererComponent implements AfterViewInit, OnDestroy {
                   this.widgetData.series.data.length > 1
                 ) {
                   this.showIcon = false;
-                  this.isCard = true;
+                  // this.isCard = true;
                 }
                 this.renderOptions();
                 this.calculateBuilder();

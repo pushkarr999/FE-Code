@@ -402,6 +402,7 @@ export class DropdownComponent
             // this.element.valueOptions = [];
             if (this.element.fType != 4 && this.element.fType != 16) {
               this.element.valueOptions = [];
+              console.log('entering the dropdown log', this.element.fType);
               this.filteredOptions = [];
             }
             //-----------------------
@@ -1151,8 +1152,6 @@ export class DropdownComponent
             oldFormValue = formValue['oldValue'].column.paramVal || undefined;
           }
 
-          console.log('THIS IS THE PARAMVAL');
-
           if (
             formValue['newValue'].column?.hasOwnProperty('paramVal') ||
             formValue['newValue'].values123?.hasOwnProperty('paramVal')
@@ -1180,7 +1179,7 @@ export class DropdownComponent
         let dtTypeValue = [];
         let source = '';
         let sourceFilter = '';
-        let parameterId = [];
+        let parameterId: any[] = [];
         let resourceId = [];
 
         let formValue = this.commonService.getGlobalFormValue();
@@ -1221,14 +1220,15 @@ export class DropdownComponent
         );
         if (foundNew) {
           if (newFormValue != '') parameterId = [newFormValue];
-        } else if (oldFOrmValue) {
-          for (let val of oldFOrmValue) {
-            if (val['_id']) {
-              parameterId.push(val['_id']);
-            } else if (typeof val != 'object') {
-              parameterId.push(val);
-            }
-          }
+        } else if (
+          oldFOrmValue &&
+          oldFOrmValue != '' &&
+          typeof oldFOrmValue == 'object' &&
+          Object.keys(oldFOrmValue).length != 0 &&
+          Array.isArray(oldFOrmValue) &&
+          oldFOrmValue.length != 0
+        ) {
+          parameterId = [oldFOrmValue];
         }
         [newFormValue, foundNew] = [undefined, false];
         [oldFOrmValue, foundOld] = [undefined, false];
@@ -2154,7 +2154,13 @@ export class DropdownComponent
       !relatedModal?.access['updt']?.includes(roleId)
     ) {
       return false;
+    } else if (
+      this.element.accessControl &&
+      !this.element.access['updt'].includes(roleId)
+    ) {
+      return false;
     }
+    // console.log('This field does not have access', relatedModal);
     return true;
   }
   mergeArraysWithoutDuplicates<T extends { key: any }>(
