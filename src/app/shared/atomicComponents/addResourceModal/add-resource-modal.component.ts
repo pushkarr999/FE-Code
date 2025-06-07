@@ -605,6 +605,10 @@ export class AddRecourceModalComponent {
           ToasterComponent,
           showAPIStatus([{ isSuccess: true }], result.body.message, 'Import'),
         );
+        if (this.data.openInModal && this.singleSelectedElement) {
+          this.openDetail({});
+          return;
+        }
         // } else {
         this.isApiCalled = false;
         this.singleSelectedID = result.body.data[0]._id;
@@ -787,16 +791,15 @@ export class AddRecourceModalComponent {
 
   addBtnClicked(addBtn: any) {
     console.log('addBtnClicked', addBtn, this.data);
-    if (this.data.openInModal && this.singleSelectedElement) {
-      this.openDetail({});
-      return;
-    } else if (this.singleSelectedElement?.installStatus == 0) {
+    if (this.singleSelectedElement?.installStatus == 0) {
       this.importResourceType(
         this.singleSelectedElement.uniqueCode,
         addBtn,
         this.singleSelectedElement?.version,
       );
-
+      return;
+    } else if (this.data.openInModal && this.singleSelectedElement) {
+      this.openDetail({});
       return;
     }
     this.actionAfterAddBtnClicked(addBtn);

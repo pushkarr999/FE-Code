@@ -23,7 +23,7 @@ import {
   FormGroup,
   ValidationErrors,
 } from '@angular/forms';
-import { Subscription, filter, shareReplay, timer } from 'rxjs';
+import { NotFoundError, Subscription, filter, shareReplay, timer } from 'rxjs';
 import { BackendService } from 'src/app/core/commonServices/backend.service';
 import { CommonService } from 'src/app/core/commonServices/common.service';
 import { SocketService } from 'src/app/core/realTimeService/socketService';
@@ -31,6 +31,7 @@ import {
   AFFECTED_ACTION,
   ALLOWED_PLACEHOLDER,
   FORM_FIELDS,
+  FORM_INPR_FIELD_TIMEOUT,
   FORM_READ_SOURCE,
   GRID_TYPES,
   NEW_COMPONENT_DATA,
@@ -65,6 +66,7 @@ import {
   makeGridsterPolicy,
   addUnits,
   areObjectsEqual,
+  fieldValidationAccordingToValueType,
 } from 'src/app/utilities/helpers';
 import FieldInterface from 'src/app/utilities/interfaces/field.interface';
 import ViewMapInterface from 'src/app/utilities/interfaces/viewMap.interface';
@@ -86,6 +88,7 @@ import { ActivatedRoute, Router } from '@angular/router';
 import { AddRecourceModalComponent } from '../addResourceModal/add-resource-modal.component';
 import { MatMenuTrigger } from '@angular/material/menu';
 import { NewFieldModalComponent } from '../new-field-modal/new-field-modal.component';
+import { FOUND } from 'src/app/utilities/constants/statusCode';
 @Component({
   selector: 'app-form-builder',
   templateUrl: './form-builder.component.html',
@@ -250,6 +253,9 @@ export class FormBuilderComponent implements OnInit, OnChanges {
   isHardwareFormDisable = false;
   isSaveClicked = false;
   isFetchClicked = false;
+  fetchCalledFromThisInstance: boolean = false;
+  stopInprTimeout: boolean = false;
+  fieldKeysArray: any;
   isNumeric(str: string) {
     // Regular expression to check if the string contains only digits
     const regex = /^[+-]?\d+$/;
@@ -291,6 +297,13 @@ export class FormBuilderComponent implements OnInit, OnChanges {
     this.socketDataSubscription = this.socketService
       .getEmitDataListener()
       .subscribe((socketData: any) => {
+        console.log('Received data from sockett', socketData);
+        let hasMatch;
+        if (socketData != undefined && this.fieldKeysArray != undefined) {
+          hasMatch = Object.keys(this.fieldKeysArray).some(
+            (key) => key in socketData,
+          );
+        }
         const socketDataKeys = Object.keys(socketData);
         this.oldValue.forEach((value: any) => {
           const key = Object.keys(value)[0];
@@ -331,7 +344,7 @@ export class FormBuilderComponent implements OnInit, OnChanges {
               let policy: any = policyArray.find((obj: any) => obj.key === key);
               // console.log("THIS IS THE VALUE NOW",structuredClone(policy));
               if (policy['1240'] && policy['1240'].valRepresentation != 60) {
-                value.controls[key].setValue(parseInfluxData(dataOnkey));
+                value.controls[key].setValue(dataOnkey);
               } else {
                 //directly setting fValue because we have set and calculated units there
                 policy.fValue = { value: dataOnkey.value };
@@ -363,22 +376,61 @@ export class FormBuilderComponent implements OnInit, OnChanges {
         this.isBodyLoading = false;
         this.isLoading = false;
 
-        if (this.hardwareTimeoutSubscription) {
-          console.log('$socket fetched successfully');
+        // if (this.hardwareTimeoutSubscription) {
+        console.log('$socket fetched successfully', socketData);
+        if (socketData.inpr == 0) {
+          this.isBodyLoading = false;
           this.clearTimeout();
-          this.commonService.setHardwareFormDisable(false);
-          this.snackBar.openFromComponent(ToasterComponent, {
-            duration: 5000,
-            horizontalPosition: 'start',
-            verticalPosition: 'bottom',
-            data: {
-              isSuccess: true,
-              title: 'Success',
-              message: this.isSaveClicked
-                ? 'Configuration sync successfully'
-                : 'Data fetched successfully',
-            },
-          });
+          if (
+            this.fetchCalledFromThisInstance &&
+            !this.stopInprTimeout &&
+            hasMatch
+          ) {
+            this.commonService.setHardwareFormDisable(false);
+            this.stopInprTimeout = false;
+            this.snackBar.openFromComponent(ToasterComponent, {
+              duration: 5000,
+              horizontalPosition: 'start',
+              verticalPosition: 'bottom',
+              data: {
+                isSuccess: true,
+                title: 'Success',
+                message: this.isSaveClicked
+                  ? 'Configuration sync successfully'
+                  : 'Data fetched successfully',
+              },
+            });
+            this.fetchCalledFromThisInstance = false;
+          } else if (
+            !this.fetchCalledFromThisInstance &&
+            !this.stopInprTimeout &&
+            !hasMatch
+          ) {
+            this.commonService.setHardwareFormDisable(false);
+            this.stopInprTimeout = false;
+          }
+          // }
+        } else if (socketData.inpr == 1) {
+          this.commonService.setHardwareFormDisable(true);
+          this.isHardwareFormDisable = true;
+          setTimeout(() => {
+            if (this.fetchCalledFromThisInstance) {
+              this.stopInprTimeout = true;
+              this.isBodyLoading = false;
+              this.snackBar.openFromComponent(ToasterComponent, {
+                duration: 5000,
+                horizontalPosition: 'start',
+                verticalPosition: 'bottom',
+                data: {
+                  isError: true,
+                  title: 'Error',
+                  message: 'No Response received',
+                },
+              });
+              this.commonService.setHardwareFormDisable(false);
+              this.fetchCalledFromThisInstance = false;
+            }
+          }, FORM_INPR_FIELD_TIMEOUT);
         }
         if (isValueUpdated) {
           // this.fieldsFormArray.patchValue(newValue);
@@ -904,6 +956,32 @@ export class FormBuilderComponent implements OnInit, OnChanges {
           }
         });
       });
+    console.log('Form Builder init', this.typeId);
+    let inprStatus = this.commonService.getDbInprStatus();
+    if (inprStatus != null) {
+      if (inprStatus == 1) {
+        this.commonService.setHardwareFormDisable(true);
+        this.isHardwareFormDisable = true;
+        setTimeout(() => {
+          if (this.fetchCalledFromThisInstance) {
+            this.stopInprTimeout = true;
+            this.isBodyLoading = false;
+            this.snackBar.openFromComponent(ToasterComponent, {
+              duration: 5000,
+              horizontalPosition: 'start',
+              verticalPosition: 'bottom',
+              data: {
+                isError: true,
+                title: 'Error',
+                message: 'No Response received',
+              },
+            });
+            this.commonService.setHardwareFormDisable(false);
+            this.fetchCalledFromThisInstance = false;
+          }
+        }, FORM_INPR_FIELD_TIMEOUT);
+      }
+    }
   }
   closeMenu() {
     this.menuTrigger.closeMenu(); // This will close the mat-menu programmatically
@@ -1054,7 +1132,7 @@ export class FormBuilderComponent implements OnInit, OnChanges {
 
       //console.log('This is the gridstack', element, this.gridsterPolicy);
       Object.keys(this.gridsterPolicy).forEach((key) => {
-        console.log('this.gridsterPolicy[key] ', this.gridsterPolicy[key], key);
+        //console.log('this.gridsterPolicy[key] ', this.gridsterPolicy[key]);
         totalHeight = totalHeight + this.gridsterPolicy[key][1240].layout.rows;
       });
       //console.log('total height', totalHeight);
@@ -1460,6 +1538,7 @@ export class FormBuilderComponent implements OnInit, OnChanges {
       );
     }
   }
+  updateTimeout: any;
   addControls() {
     // function which adds controls to form.
     this.fieldsFormArray = this.formBuilder.array([]);
@@ -1491,6 +1570,7 @@ export class FormBuilderComponent implements OnInit, OnChanges {
   }
 
   private isUpdating = false;
+  private pendingUpdates: Record<string, any> = {};
   formValueChanges() {
     this.fieldsFormArray.valueChanges.subscribe((value) => {
       if (this.isUpdating) return; // Prevent recursion
@@ -1516,6 +1596,23 @@ export class FormBuilderComponent implements OnInit, OnChanges {
         this.updateFValueInElement(newValue);
         if (Object.keys(returnValue).length > 0) {
           //NEW PROCESS
+          let foundObject;
+          if (this.element.childs)
+            foundObject = Object.values(this.element.childs).find(
+              (obj) => obj.key === Object.keys(returnValue)[0],
+            );
+          // let errorMsg = fieldValidationAccordingToValueType(
+          //   foundObject || {},
+          //   returnValue,
+          //   Object.keys(returnValue)[0],
+          //   this.snackBar
+          // );
+          console.log(
+            'Setting global form value after updating form',
+            structuredClone(returnValue),
+            structuredClone(this.element),
+            foundObject,
+          );
           this.commonService.setGlobalFormNewValue(
             this.element.key,
             returnValue,
@@ -1568,6 +1665,7 @@ export class FormBuilderComponent implements OnInit, OnChanges {
         this.isUpdating = false;
       }
     });
+
     if (this.collection == 'dashboards' || this.collection == 'widgets')
       this.fieldsFormArray.controls.forEach((control, index) => {
         let previousValue = control.value;
@@ -1576,13 +1674,37 @@ export class FormBuilderComponent implements OnInit, OnChanges {
           console.log('$$Old value:', previousValue);
           console.log('$$New value:', newValue);
           console.log(
-            '$$VALUE CHANGED ',
-            !areObjectsEqual(newValue, previousValue),
+            '$$New value:',
+            structuredClone(newValue),
+            structuredClone(this.element),
           );
           if (!areObjectsEqual(newValue, previousValue)) {
             console.log(`$$Field at index ${index} changed.`);
             previousValue = newValue;
-            this.commonService.triggerPreviewWidget(newValue);
+
+            console.log(`$$Field at index ${index} changed.`);
+            if (this.updateTimeout) clearTimeout(this.updateTimeout);
+            let foundObject;
+            let clonedClone = structuredClone(newValue);
+            if (this.element.childs)
+              foundObject = Object.values(this.element.childs).find(
+                (obj) => obj.key === Object.keys(clonedClone)[0],
+              );
+            let errorMsg = fieldValidationAccordingToValueType(
+              foundObject || {},
+              clonedClone,
+              Object.keys(clonedClone)[0],
+              this.snackBar,
+            );
+            this.pendingUpdates = { ...this.pendingUpdates, ...clonedClone };
+            console.log(
+              'This is the clonedClone value ',
+              structuredClone(clonedClone),
+              this.pendingUpdates,
+            );
+            this.updateTimeout = setTimeout(() => {
+              this.commonService.triggerPreviewWidget(this.pendingUpdates);
+            }, 500); // Adjust delay as needed
           }
         });
       });
@@ -3569,7 +3691,9 @@ export class FormBuilderComponent implements OnInit, OnChanges {
     Object.keys(this.gridsterPolicy).forEach((gridKey: string) => {
       fieldKeys[this.gridsterPolicy[gridKey].key + ''] = 1;
     });
+    this.fieldKeysArray = fieldKeys;
     this.getViewData(fieldKeys);
+    this.fetchCalledFromThisInstance = true;
   }
   getViewData(fieldKeys: any) {
     const userCredentials = this.commonService.getUserCredentials();
@@ -3791,16 +3915,21 @@ export class FormBuilderComponent implements OnInit, OnChanges {
       }
       console.log('$socket fetched error');
       this.commonService.setHardwareFormDisable(false);
-      this.snackBar.openFromComponent(ToasterComponent, {
-        duration: 5000,
-        horizontalPosition: 'start',
-        verticalPosition: 'bottom',
-        data: {
-          isError: true,
-          title: 'Error',
-          message: 'No Response received',
-        },
-      });
+      if (!this.stopInprTimeout && this.fetchCalledFromThisInstance) {
+        this.fetchCalledFromThisInstance = false;
+        // this.stopInprTimeout=true
+
+        this.snackBar.openFromComponent(ToasterComponent, {
+          duration: 5000,
+          horizontalPosition: 'start',
+          verticalPosition: 'bottom',
+          data: {
+            isError: true,
+            title: 'Error',
+            message: 'No Response received',
+          },
+        });
+      }
     });
   }
 

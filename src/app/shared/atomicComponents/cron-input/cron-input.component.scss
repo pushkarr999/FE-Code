@@ -1,0 +1,14 @@
+.cronInput {
+  display: flex;
+  gap: 1rem;
+}
+.legendsGroup {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  height: 22rem;
+  overflow-y: scroll;
+  .legends {
+    cursor: pointer;
+  }
+}

@@ -329,8 +329,8 @@
         <div
           class="deselect"
           *ngIf="
-            dropdownValue != null &&
-            (element.fType == 4 || element.fType == 7 || element.fType == 0)
+            isValidDropdownValue(dropdownValue) &&
+            (element.fType === 4 || element.fType === 7 || element.fType === 0)
           "
           (click)="clearSelection($event)"
         >

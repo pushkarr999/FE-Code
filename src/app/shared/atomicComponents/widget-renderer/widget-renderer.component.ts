@@ -39,6 +39,7 @@ import { MatSnackBar } from '@angular/material/snack-bar';
 import { ToasterComponent } from '../toaster/toaster.component';
 import { SocketService } from 'src/app/core/realTimeService/socketService';
 import { saveAs } from 'file-saver';
+import { SelectControlValueAccessor } from '@angular/forms';
 
 @Component({
   selector: 'app-widget-renderer',
@@ -1788,7 +1789,7 @@ export class WidgetRendererComponent implements AfterViewInit, OnDestroy {
           console.log('$previewSUbSCITPIOn removing ', value, this.widgetData);
           // Extracting the keys of the value object
           const valueKeys = Object.keys(value);
-
+          let shouldCallReadWidget = false;
           // Iterating over each key in the value object
           valueKeys.forEach((key) => {
             // Checking if the key is in the FE (Front-End) fields
@@ -1816,21 +1817,29 @@ export class WidgetRendererComponent implements AfterViewInit, OnDestroy {
               } else if (key.includes('baselineValue')) {
                 this.updateBaselineValue(key, value);
               }
-              if (key == 'graphpietype') {
+              if (
+                key == 'graphpietype' &&
+                this.widgetData &&
+                this.widgetData.series
+              ) {
                 this.widgetData.series[0].radius =
                   value[key] == 'pie' ? '60%' : ['30%', '60%'];
               }
-              if (key == 'colorForPie') {
+              if (
+                key == 'colorForPie' &&
+                this.widgetData &&
+                this.widgetData.color
+              ) {
                 this.widgetData.color = Object.values(value[key]);
               }
-              if (key == 'showLabel1' && this.widgetData.builderType == 2) {
+              if (key == 'showLabel1' && this.widgetData?.builderType == 2) {
                 this.widgetData.theme = {
                   ...this.widgetData.theme,
                   showLabel: value.showLabel1,
                 };
               } else if (
                 key == 'showLabel1' &&
-                this.widgetData.builderType == 1
+                this.widgetData?.builderType == 1
               ) {
                 this.widgetData.graphic[0].style.opacity =
                   value.showLabel1 == true ? 1 : 0;
@@ -1933,39 +1942,28 @@ export class WidgetRendererComponent implements AfterViewInit, OnDestroy {
                 this.widgetData.color = colors;
               }
               // Updating the theme and widget data with the modified value
-              if (this.widgetData)
+              if (this.widgetData) {
                 this.widgetData.theme = { ...this.widgetData.theme, ...value };
-              this.widgetData = { ...this.widgetData, ...value };
+                this.widgetData = { ...this.widgetData, ...value };
 
-              // Adjusting the card layout if applicable
-              this.widgetData.theme.area = this.adjustCardLayout(
-                this.widgetData?.theme?.area,
-                this.widgetData?.series?.data?.length,
-              );
+                // Adjusting the card layout if applicable
+                this.widgetData.theme.area = this.adjustCardLayout(
+                  this.widgetData?.theme?.area,
+                  this.widgetData?.series?.data?.length,
+                );
+              }
             }
             // Checking if the key is in the BE (Back-End) fields
             else if (PREVIEW_FIELDS.BE.includes(key)) {
-              // Updating the widget information for the BE field
-              console.log(
-                'Widget information and key before adding preview logic for be',
-                key,
-                this.widgetInformation,
-                value,
-              );
               if (
                 this.widgetInformation &&
                 this.widgetInformation.hasOwnProperty(key)
-              )
+              ) {
                 this.widgetInformation[key] = value[key];
+              }
 
-              // Getting the global form value from the common service
               const globalValue = this.commonService.getGlobalFormValue();
-              console.log(
-                '$valuekeys ',
 
-                this.widgetData,
-              );
-              // Merging old and new values from global form
               function removeFormatters(obj: any) {
                 if (Array.isArray(obj)) {
                   obj.forEach(removeFormatters);
@@ -1979,40 +1977,41 @@ export class WidgetRendererComponent implements AfterViewInit, OnDestroy {
                   }
                 }
               }
-              if (this.widgetData) {
-                const safeCopy = JSON.parse(JSON.stringify(this.widgetData));
-                // const widgetDataWithoutFormatter = removeFormatters(
-                //   this.widgetData
-                // );
-                removeFormatters(safeCopy);
-                let latestValue = structuredClone(safeCopy);
-                latestValue = {
-                  ...latestValue,
-                  ...mergeOldandNewValue(
-                    globalValue.oldValue,
-                    globalValue.newValue,
-                  ),
-                };
-                // Checking if the BE field's value matches any dependent key group
-                if (
-                  hasMatchingKeyGroup(
-                    latestValue,
-                    PREVIEW_FIELDS.BE_DEPENDENT[key] as string[][],
-                  )
-                ) {
-                  console.log('$valuekeys renderer', key);
-                  // Marking the widget as in preview mode and setting loading state
-                  this.widgetInformation.preview = true;
-                  this.isLoading = true;
 
-                  // Calling the method to read the widget data
-                  this.callReadWidget(this.widgetInformation);
-                  return true;
-                }
+              const safeCopy = JSON.parse(
+                JSON.stringify(this.widgetData || {}),
+              );
+              removeFormatters(safeCopy);
+              let latestValue = structuredClone(safeCopy);
+
+              latestValue = {
+                ...latestValue,
+                ...mergeOldandNewValue(
+                  globalValue.oldValue,
+                  globalValue.newValue,
+                ),
+              };
+
+              if (
+                hasMatchingKeyGroup(
+                  latestValue,
+                  PREVIEW_FIELDS.BE_DEPENDENT[key] as string[][],
+                )
+              ) {
+                shouldCallReadWidget = true;
               }
             }
             return true;
           });
+          console.log(
+            'This is widgeTInformation',
+            structuredClone(this.widgetInformation),
+          );
+          if (shouldCallReadWidget) {
+            this.widgetInformation.preview = true;
+            this.isLoading = true;
+            this.callReadWidget(this.widgetInformation);
+          }
         });
     }
     const allWidgetData = structuredClone(
@@ -2204,7 +2203,11 @@ export class WidgetRendererComponent implements AfterViewInit, OnDestroy {
         //   this.callReadWidget(this.widgetInformation);
         // }
       });
-    console.log('These are the header elements', this.element.header);
+    console.log(
+      'These are the header elements',
+      structuredClone(this.widgetInformation),
+      this.element.header,
+    );
     if (this.widgetInformation) {
       this.nameElement.fValue = this.widgetInformation.name;
     }
@@ -2337,14 +2340,14 @@ export class WidgetRendererComponent implements AfterViewInit, OnDestroy {
     }
     if (value && this.widgetData && this.widgetData.series) {
       this.widgetData.series.data[0].color = getThresholdColor(
-        parseFloat(this.widgetData.series.data[0].value),
+        parseFloat(this.widgetData?.series?.data[0].value),
       );
       this.widgetData.series.data[0].labelColor = hexToRgba(
-        getThresholdColor(parseFloat(this.widgetData.series.data[0].value)),
+        getThresholdColor(parseFloat(this.widgetData?.series?.data[0].value)),
         0.64,
       );
       this.widgetData.series.data[0].timeColor = hexToRgba(
-        getThresholdColor(parseFloat(this.widgetData.series.data[0].value)),
+        getThresholdColor(parseFloat(this.widgetData?.series?.data[0].value)),
         0.48,
       );
     }
@@ -2390,7 +2393,7 @@ export class WidgetRendererComponent implements AfterViewInit, OnDestroy {
       globalFormValue.oldValue,
       globalFormValue.newValue,
     );
-    const position = this.widgetData.series.findIndex(
+    const position = this.widgetData?.series?.findIndex(
       (item: any) => item.resourceIdIndex === index,
     );
     console.log('Changing baseline here', position, index, this.widgetData);
@@ -2543,6 +2546,11 @@ export class WidgetRendererComponent implements AfterViewInit, OnDestroy {
         ];
       }
     }
+    console.log(
+      'matchingWidget ',
+      structuredClone(readData),
+      structuredClone(matchingWidget),
+    );
     if (matchingWidget?.preview) {
       readData.data = {};
       PREVIEW_FIELDS.BE.forEach((key: string) => {
@@ -2551,7 +2559,6 @@ export class WidgetRendererComponent implements AfterViewInit, OnDestroy {
     }
 
     this.isError = false;
-    console.log('matchingWidget ', matchingWidget);
     // if (
     //   matchingWidget?.periodicInterval != undefined &&
     //   matchingWidget?.periodicInterval != null &&

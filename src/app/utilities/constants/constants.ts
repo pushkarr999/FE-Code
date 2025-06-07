@@ -5,6 +5,7 @@ export const PROD = true;
 export const HOVER_DEBOUNCE_TIME_IN_MS = 100;
 export const ONE_SECS_IN_MS = 1000;
 export const LINK_EXPIRY_TIME = 900000;
+export const FORM_INPR_FIELD_TIMEOUT = 5000;
 export const LOADER_FALLBACK_TIMEOUT = 20000;
 export const EMAIL_PATTERN =
   '^[a-zA-Z]{1,}[.+_-]{0,1}[a-zA-Z0-9]{1,}@[a-zA-Z]{1,}[.+_-]{1}[a-zA-Z]{2,}[.+_-]{0,1}[a-zA-Z]{0,3}$';
@@ -2180,6 +2181,7 @@ export const rowsBasedOnValRepresentation: any = {
   61: { useValOptions: false, rows: 5 },
   63: { useValOptions: false, rows: 5 },
   67: { useValOptions: false, rows: 1 },
+  70: { useValOptions: false, rows: 2, ignoreElement: true },
 };
 
 export const FAILURE = -1;
@@ -2697,7 +2699,9 @@ export const HARDCODE_AFFECTED: any = {
     action: [0, 1],
     change: ['filters', 'fieldVal'],
   },
-
+  paramVal: {
+    change: ['fieldVal'],
+  },
   mOp1: {
     change: ['mOpApp1'],
   },
@@ -2907,6 +2911,24 @@ export const HARDCODE_AFFECTED: any = {
   resType6: {
     change: [],
   },
+  // resExprOrId2: {
+  //   change: ['resExpr2', 'resId2'],
+  // },
+  // resExprOrId3: {
+  //   change: ['resExpr3', 'resId3'],
+  // },
+  // resExprOrId4: {
+  //   change: ['resExpr4', 'resId4'],
+  // },
+  // resExprOrId5: {
+  //   change: ['resExpr5', 'resId5'],
+  // },
+  // resExprOrId6: {
+  //   change: ['resExpr6', 'resId6'],
+  // },
+  // timeOrSmpl1: {
+  //   change: [],
+  // },
 };
 
 export const GETPARAMS_API: any = {

@@ -13,7 +13,7 @@
       : '',
     isInsideTableCard && viewMapId.indexOf('tableCardBody') != -1
       ? 'border-bottom-left-radius-6px border-bottom-right-radius-6px'
-      : '',
+      : ''
   ]"
   *ngIf="gridsterPolicy"
   [id]="element && element.key ? element.key : viewMapId"
@@ -53,10 +53,10 @@
       id == "filters"
         ? " Filters"
         : id == "groupBy"
-          ? " Groups"
-          : id == "saved"
-            ? " Saved Searches"
-            : " Data"
+        ? " Groups"
+        : id == "saved"
+        ? " Saved Searches"
+        : " Data"
     }}
   </div>
 
@@ -170,7 +170,7 @@
           [ngClass]="[
             !item.value['1240'].isVisible && showHiddenElements
               ? 'hiddenElement'
-              : '',
+              : ''
           ]"
           *ngIf="
             item.value['1240'].layout !== undefined &&
@@ -205,7 +205,8 @@
           style="padding: 0.75rem 1.5rem"
           class="cronJobs"
         >
-          <cron-jobs [(ngModel)]="item.value.fValue"></cron-jobs>
+          <!-- <cron-jobs [(ngModel)]="item.value.fValue"></cron-jobs> -->
+          <app-cron-input [element]="item.value"></app-cron-input>
         </div>
         <div
           [id]="item.key + gridKey + 'ui'"
@@ -343,6 +344,7 @@
           <!-- list table looks different in list view and detail view -->
           <app-table
             [element]="item.value['1240']"
+            [fullElement]="item.value"
             [columnData]="tableData"
             [columns]="item.value['1240'].childs"
             [isInsideTableCard]="isInsideTableCard"

@@ -270,35 +270,35 @@ export class DetailViewModalComponent implements OnInit, OnDestroy {
     this.hardcodeAffectedSubscription = this.commonService
       .getHardCodeAffected()
       .subscribe((element: any) => {
-        if (element?.type == undefined) {
-          let uniquecode = this.genericdata.uniquecode;
-          switch (uniquecode) {
-            case 'UT_METE4043':
-              element.type = 'meterlog';
-              break;
-            case 'UT_MATR3483':
-              element.type = 'matrix';
-              break;
-            case 'UT_GAUG3620':
-              element.type = 'gaugeWidget';
-              break;
-            case 'UT_LINE9007':
-              element.type = 'lineWidget';
-              break;
-            case 'UT_PIE 2861':
-              element.type = 'pieWidget';
-              break;
-            case 'UT_CARD2392':
-              element.type = 'cardWidget';
-              break;
-            default:
-              element.type = undefined;
-              break;
-          }
-        }
         const delay = element.action == 'load' ? 100 : 0;
 
         (delay ? setTimeout : (fn: any) => fn())(() => {
+          if (element?.type == undefined) {
+            let uniquecode = this.genericdata.uniquecode;
+            switch (uniquecode) {
+              case 'UT_METE4043':
+                element.type = 'meterlog';
+                break;
+              case 'UT_MATR3483':
+                element.type = 'matrix';
+                break;
+              case 'UT_GAUG3620':
+                element.type = 'gaugeWidget';
+                break;
+              case 'UT_LINE9007':
+                element.type = 'lineWidget';
+                break;
+              case 'UT_PIE 2861':
+                element.type = 'pieWidget';
+                break;
+              case 'UT_CARD2392':
+                element.type = 'cardWidget';
+                break;
+              default:
+                element.type = undefined;
+                break;
+            }
+          }
           // your code here
           if (element.type != 'valuechange') {
             console.log(
@@ -379,6 +379,7 @@ export class DetailViewModalComponent implements OnInit, OnDestroy {
                   [`resExpr${index}`]: { value: '' },
                   [`resId${index}`]: { value: [] },
                   [`params${index}`]: { value: '' },
+                  [`groupBy${index}`]: { value: '' },
                   [`flds${index}`]: { value: '' },
                   [`isExpr${index}`]: { value: false },
                 };
@@ -388,8 +389,10 @@ export class DetailViewModalComponent implements OnInit, OnDestroy {
                     this.gridsterPolicy['body'],
                     key,
                   );
-                  resId1Fields['1240'].fValue = affectedField[key].value;
-                  resId1Fields.fValue = affectedField[key].value;
+                  if (resId1Fields) {
+                    resId1Fields['1240'].fValue = affectedField[key].value;
+                    resId1Fields.fValue = affectedField[key].value;
+                  }
                   // console.log('Res id affected', resId1Fields);
                   this.data[key] = affectedField[key].value;
                   let getNewFormValue =
@@ -476,6 +479,7 @@ export class DetailViewModalComponent implements OnInit, OnDestroy {
                   [`resExpr${index}`]: { value: '' },
                   [`resId${index}`]: { value: [] },
                   [`params${index}`]: { value: '' },
+                  [`groupBy${index}`]: { value: '' },
                   [`flds${index}`]: { value: '' },
                   [`isExpr${index}`]: { value: false },
                 };
@@ -573,7 +577,7 @@ export class DetailViewModalComponent implements OnInit, OnDestroy {
               );
               this.commonService.setHardCodeAffected({
                 type: 'valuechange',
-                value: '',
+                value: [],
                 key: key,
               });
               let callKey = matchingType12?.key?.slice(0, -1) + 'types_id';
@@ -800,7 +804,7 @@ export class DetailViewModalComponent implements OnInit, OnDestroy {
                   this.gridsterPolicy['body'],
                   `baselineType${index}`,
                 ).fValue;
-                if (element.value == false) {
+                if (element.value == false || element.value == null) {
                   baseLineTypeField.edit.isEditable = false;
                   baseLineTypeField['1240'].edit.isEditable = false;
                   if (baselineTypeValue == 'fixedvalue') {
@@ -902,6 +906,71 @@ export class DetailViewModalComponent implements OnInit, OnDestroy {
                 } else {
                   baseLineValueField.edit.isEditable = false;
                   baseLineValueField['1240'].edit.isEditable = false;
+                }
+              }
+            } else if (
+              element.changed == 'mOp1' &&
+              WIDGET_AFFECTED_KEYS.includes(element.type)
+            ) {
+              if (element.action == 'load') {
+                let mOp2Field = findObjectByKey(
+                  this.gridsterPolicy['body'],
+                  'mOpApp1',
+                );
+                if (element.value && element.value != null) {
+                  mOp2Field.edit.isEditable = true;
+                  mOp2Field['1240'].edit.isEditable = true;
+                } else {
+                  if (mOp2Field) {
+                    mOp2Field.edit.isEditable = false;
+                    mOp2Field['1240'].edit.isEditable = false;
+                  }
+                }
+              } else if (element.action == 'change') {
+                let mOp2Field = findObjectByKey(
+                  this.gridsterPolicy['body'],
+                  'mOpApp1',
+                );
+                if (element.value && element.value != null) {
+                  mOp2Field.edit.isEditable = true;
+                  mOp2Field['1240'].edit.isEditable = true;
+                } else {
+                  mOp2Field.edit.isEditable = false;
+                  mOp2Field['1240'].edit.isEditable = false;
+                }
+              }
+            } else if (
+              /^flds\d+$/.test(element.changed) &&
+              WIDGET_AFFECTED_KEYS.includes(element.type)
+            ) {
+              let index = parseInt(
+                (element.changed.match(/\d+$/) || [])[0],
+                10,
+              );
+              if (element.action == 'change') {
+                let key = `groupBy${index}`;
+                let value = '';
+                let groupByField = findObjectByKey(
+                  this.gridsterPolicy['body'],
+                  key,
+                );
+                console.log(
+                  'Groupby fields and changedKey',
+                  `listTable groupBy '${element.changedKey}'`,
+                  groupByField,
+                  element.changedKey,
+                  groupByField && element?.changedKey != null,
+                );
+                if (groupByField && element?.changedKey != null) {
+                  groupByField.fValue = `listTable groupBy '${element.changedKey}'`;
+                  groupByField['1240'].fValue =
+                    `listTable groupBy '${element.changedKey}'`;
+                  this.commonService.setHardCodeAffected({
+                    type: 'valuechange',
+                    value: `listTable groupBy '${element.changedKey}'`,
+                    // valueOptions: options,
+                    key: key,
+                  });
                 }
               }
             }

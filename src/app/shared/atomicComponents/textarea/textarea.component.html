@@ -86,6 +86,7 @@
       (element['1240'].valRepresentation == 28 ||
         element['1240'].valRepresentation == 47 ||
         element['1240'].valRepresentation == 48 ||
+        element['1240'].valRepresentation == 70 ||
         element['1240'].valRepresentation == 49) &&
       element &&
       parentComponent == 'table' &&
@@ -101,6 +102,7 @@
         (element['1240'].valRepresentation == 28 ||
           element['1240'].valRepresentation == 47 ||
           element['1240'].valRepresentation == 48 ||
+          element['1240'].valRepresentation == 70 ||
           element['1240'].valRepresentation == 49) &&
         element &&
         parentComponent == 'table' &&
@@ -153,6 +155,7 @@
       (element['1240'].valRepresentation == 28 ||
         element['1240'].valRepresentation == 47 ||
         element['1240'].valRepresentation == 48 ||
+        element['1240'].valRepresentation == 70 ||
         element['1240'].valRepresentation == 49) &&
       parentComponent != 'table' &&
       (!magicModeEnabled || (element.edit && element.edit.isEditable))
@@ -178,6 +181,7 @@
         element['1240'].valRepresentation != 47 &&
         element['1240'].valRepresentation != 48 &&
         element['1240'].valRepresentation != 49 &&
+        element['1240'].valRepresentation != 70 &&
         element['1240'].valRepresentation != 37
       "
       matInput
@@ -273,6 +277,40 @@
       [(ngModel)]="getModel"
       ngDefaultControl
     ></textarea>
+    <textarea
+      *ngIf="
+        element['1240'].valRepresentation == 70 &&
+        element &&
+        parentComponent != 'table' &&
+        ((element[1240] &&
+          element[1240].visibility !== undefined &&
+          element[1240].visibility != VISIBILITY_ENUM['LABEL']) ||
+          (element.visibility !== undefined &&
+            element.visibility != VISIBILITY_ENUM['LABEL']))
+      "
+      matInput
+      class="textArea"
+      [disabled]="
+        (magicModeEnabled && !inMagicModal) ||
+        (element.edit && $any(!element.edit.isEditable))
+      "
+      (click)="openModal()"
+      (input)="inputChanges($event)"
+      [placeholder]="element.placeHolder + ''"
+      [ngStyle]="{
+      overflow: 'hidden !important',
+      cursor:
+        (element.edit && element.edit?.isEditable && !magicModeEnabled) ||
+        (inMagicModal &&
+          magicModeEnabled &&
+          element.edit &&
+          element.edit.isEditable)
+          ? 'text'
+          : 'not-allowed',
+    }"
+      [(ngModel)]="humanInput"
+      ngDefaultControl
+    ></textarea>
     <!-- </div> -->
     <!-- {{element.fValue | json}} -->
     <!-- [(ngModel)]="getModel"  -->
@@ -286,7 +324,7 @@
         (magicModeEnabled && !inMagicModal) ||
         (element.edit && !element.edit.isEditable)
       "
-      >{{ element.fValue }}</textarea
+      >{{ element.fValue }} </textarea
     >
   </mat-form-field>
   <mat-icon

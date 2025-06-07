@@ -165,6 +165,7 @@ export class TimeDropdownComponent
     '1240': {
       valRepresentation: 18,
       visibility: 3,
+      isVisible: true,
     },
     edit: { isEditable: true },
     name: 'Start Time',
@@ -174,9 +175,10 @@ export class TimeDropdownComponent
     '1240': {
       valRepresentation: 18,
       visibility: 3,
+      isVisible: true,
     },
     edit: { isEditable: true },
-    fValue: 0,
+    fValue: 86399,
   };
   // Handles changes to the duration input
   onDurationChange(value: number): void {

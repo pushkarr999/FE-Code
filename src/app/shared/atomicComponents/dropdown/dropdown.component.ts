@@ -53,6 +53,7 @@ export class DropdownComponent
   implements OnInit, OnChanges, ControlValueAccessor, OnDestroy
 {
   apiInput: any;
+  fieldKey: any;
   constructor(
     private backendService: BackendService,
     private commonService: CommonService,
@@ -388,22 +389,25 @@ export class DropdownComponent
         .getHardCodeAffected()
         .subscribe((value: any) => {
           if (value.type == 'valuechange' && value.key == this.element.key) {
-            console.log('$hardoce in dropdwodn ', this.element);
             this.element.fValue = value.value;
             this.dropdownValue = value.value;
 
             //reset dropdown
             this.fValueCount = 0;
             this.dropDownApiLimit = 6;
-            this.filteredOptions = [];
+
             this.fvalueCopy = value.value;
             this.idFvalue = value.value;
             this.idNameMap = {};
-            if (this.element.fType != 4 && this.element.fType != 16)
+            // this.element.valueOptions = [];
+            if (this.element.fType != 4 && this.element.fType != 16) {
               this.element.valueOptions = [];
+              this.filteredOptions = [];
+            }
             //-----------------------
             this.isDropdownValueArray = this.checkDropdownValueisArray();
             this.onChange(value.value);
+
             this.valueChange.emit({
               value: value.value,
               key: this.element.key,
@@ -588,6 +592,7 @@ export class DropdownComponent
       //change the keys of type number to string so that dropdown can work
 
       this.elementChanged();
+      //THIS IS A HARDCODE CONDITION FOR REPORTS
 
       if (!this.runAffectedOnce) {
         // for affected triggering
@@ -598,6 +603,7 @@ export class DropdownComponent
               this.commonService.getGlobalFormValue()['oldValue']?.commonForm1
                 ?.uniquecode;
             console.log('Unique code on dropdown init', uniqueCode);
+
             switch (uniqueCode) {
               case 'UT_METE4043':
                 this.element.type = 'meterlog';
@@ -910,6 +916,7 @@ export class DropdownComponent
         }
       }
     }
+    this.unselectedOptions = this.getUnselectedOptions();
   }
 
   getParams(element: any) {
@@ -924,6 +931,7 @@ export class DropdownComponent
       },
     };
 
+    let filter = '';
     if (this.element.key) {
       let constObj = GETPARAMS_API[this.element.key];
       //setting limit
@@ -961,12 +969,69 @@ export class DropdownComponent
         return [undefined, false]; // Key not found
       }
 
+      if (element.fValue) {
+        if (
+          typeof this.element.fValue == 'object' &&
+          (this.element.fType == 6 || this.element.fType == 7)
+        ) {
+          // this.apiInput.fields['listTable']['query'] +=
+          //   `and _id ne '${this.element.fValue['key']}'`;
+
+          if (this.keyToMap == '_id')
+            filter = `_id nin ['${
+              this.element.fValue['_id']
+                ? this.element.fValue['_id']
+                : this.element.fValue['key']
+            }'] `;
+          else if (this.keyToMap == 'key')
+            filter = `key nin ['${
+              this.element.fValue['_id']
+                ? this.element.fValue['_id']
+                : this.element.fValue['key']
+            }'] `;
+          // this.apiInput.fields.listTable.query += ` and _id nin ['${this.element.fValue['key']}'] `;
+        } else if (
+          typeof this.element.fValue == 'string' &&
+          this.element.fType == 7
+        ) {
+          // this.apiInput.fields['listTable']['query'] +=
+          //   `and _id ne '${this.element.fValue['key']}'`;
+
+          if (this.keyToMap == '_id')
+            filter = `_id nin ['${this.element.fValue}'] `;
+          else if (this.keyToMap == 'key')
+            filter = `key nin ['${this.element.fValue}'] `;
+          // this.apiInput.fields.listTable.query += ` and _id nin ['${this.element.fValue['key']}'] `;
+        } else if (
+          Array.isArray(this.element.fValue) &&
+          (this.element.fType == 8 ||
+            this.element.fType == 9 ||
+            this.element.fType == 16)
+        ) {
+          // this.element.fValue.forEach((item) => {
+          //   this.apiInput.fields['listTable']['query'] +=
+          //     ` and _id ne '${item._id}'`;
+          // });
+
+          if (this.keyToMap == '_id') {
+            filter = `_id nin [${this.element.fValue.map((item: any) => {
+              return `'${item?._id || item?.key || item}'`;
+            })}] `;
+          } else if (this.keyToMap == 'key') {
+            filter = `key nin [${this.element.fValue.map((item: any) => {
+              return `'${item._id}'`;
+            })}] `;
+          }
+        }
+      }
+
       if (constObj['dbConfig.source'] == 'reports') {
         //get typeId
         let dtTypeValue = [];
         let source = '';
         let sourceFilter = '';
         let parameterId = [];
+        let resourceId = [];
 
         let formValue = this.commonService.getGlobalFormValue();
         let newFormValue =
@@ -1014,6 +1079,30 @@ export class DropdownComponent
           source = 'devices';
         }
         console.log('THIS IS LOG', matchingType12);
+        let foundNew = false;
+        let foundOld = false;
+        //get resid
+        [newFormValue, foundNew] = findKeyInObject(
+          formValue['newValue'],
+          `resId1`,
+        );
+        [oldFormValue, foundOld] = findKeyInObject(
+          formValue['oldValue'],
+          `resId1`,
+        );
+        // console.log("Logging the newformvalue states", newFormValue,foundNew,oldFOrmValue,foundOld)
+        if (foundNew) {
+          resourceId = newFormValue;
+        } else if (oldFormValue) {
+          for (let val of oldFormValue) {
+            if (val['_id']) {
+              resourceId.push(val['_id']);
+            } else if (typeof val != 'object') {
+              resourceId.push(val);
+            }
+          }
+        }
+
         newFormValue = undefined;
         oldFormValue = undefined;
         if (formValue['oldValue'].reportfilters23) {
@@ -1073,6 +1162,7 @@ export class DropdownComponent
         this.apiInput.filter['sourceFilter'] = sourceFilter;
         this.apiInput.filter['source'] = source;
         this.apiInput.filter['typeId'] = dtTypeValue;
+        this.apiInput.filter['resourceId'] = resourceId;
       } else if (constObj['dbConfig.source'] == 'widgets') {
         const index = parseInt((constObj.key.match(/\d+$/) || [])[0], 10);
         let dtTypeValue = [];
@@ -1187,7 +1277,7 @@ export class DropdownComponent
         }
 
         //to get common data as well
-        dtTypeValue.push('00000000');
+        if (!dtTypeValue.includes('00000000')) dtTypeValue.push('00000000');
 
         this.apiInput.filter['resourceId'] = resourceId;
         this.apiInput.filter['sourceFilter'] = sourceFilter;
@@ -1197,6 +1287,9 @@ export class DropdownComponent
       }
       this.apiInput['fDbType'] = constObj['fDbType'];
 
+      if (filter != '') {
+        this.apiInput.filter['filter'] = filter;
+      }
       let uniqueCode =
         this.commonService.getGlobalFormValue()['oldValue']?.commonForm1
           ?.uniquecode;
@@ -1338,7 +1431,14 @@ export class DropdownComponent
   //     return 0;
   //   });
   // }
+  findOldKey(valueOptions: any, id: any) {
+    // Try to find matching item by _id, key, or oldKey
+    const foundItem = valueOptions.find(
+      (item: any) => item._id === id || item.key === id || item.oldKey === id,
+    );
 
+    return foundItem?.oldKey || null;
+  }
   //this is called on selection change event in mat-select
   selectionChange(event: MatSelectChange, dropdown: FieldInterface) {
     //if the dropdown is of multiple select and idFvalue is null , then set to blank array
@@ -1395,6 +1495,10 @@ export class DropdownComponent
       this.element.fType == 7
     ) {
       this.idNameMap = {};
+      this.fieldKey = this.findOldKey(
+        this.element.valueOptions,
+        this.element.fValue,
+      );
       this.element.valueOptions?.forEach((item: any) => {
         this.idNameMap[item[this.keyToMap]] = item.label || item.name;
       });
@@ -1462,12 +1566,29 @@ export class DropdownComponent
           type: this.element.type,
           value: this.element.fValue,
           action: 'change',
+          changedKey: this.element.key == 'flds1' ? this.fieldKey : null,
         });
       }
     }
+    console.log(
+      'This is the dropdown current element',
+      structuredClone(this.element),
+      structuredClone(this.idFvalue),
+    );
     this.onChange(this.idFvalue);
   }
-
+  isValidDropdownValue(value: any): boolean {
+    return (
+      value !== null &&
+      value !== '' &&
+      !(Array.isArray(value) && value.length === 0) &&
+      !(
+        typeof value === 'object' &&
+        !Array.isArray(value) &&
+        Object.keys(value || {}).length === 0
+      )
+    );
+  }
   getObjectById(id: string) {
     console.log('recalcobj', id, this.element.valueOptions);
     let value = this.element.valueOptions?.find(
@@ -1724,6 +1845,9 @@ export class DropdownComponent
           console.log('final data in dropdown after', result);
 
           this.element.fValue = result.returnData;
+          if (result.key != null) {
+            this.fieldKey = result.key;
+          }
           this.fvalueCopy = result.returnData;
 
           //adding new valueoptions without duplication
@@ -1802,6 +1926,14 @@ export class DropdownComponent
                 type: this.element.type,
                 value: result.returnData,
                 action: 'change',
+                // changedKey:
+                //   this.element.key == 'flds1'
+                //     ? this.element.tempfValue?.key
+                //     : '',
+                changedKey:
+                  this.fieldKey != null && this.element.key == 'flds1'
+                    ? this.fieldKey
+                    : null,
               });
             }
           }
@@ -2047,6 +2179,24 @@ export class DropdownComponent
     this.element.fValue = null;
     this.idFvalue = null;
     this.onChange(null);
+
+    //reset dropdown
+    this.fValueCount = 0;
+    this.dropDownApiLimit = 6;
+
+    this.fvalueCopy = null;
+    this.idNameMap = {};
+    // this.element.valueOptions = [];
+
+    //-----------------------
+    this.isDropdownValueArray = this.checkDropdownValueisArray();
+
+    this.valueChange.emit({
+      value: null,
+      key: this.element.key,
+    });
+
+    this.elementChanged();
     if (this.element.key) {
       if (HARDCODE_AFFECTED.hasOwnProperty(this.element.key)) {
         let uniqueCode =

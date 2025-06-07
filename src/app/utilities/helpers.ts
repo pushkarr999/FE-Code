@@ -186,6 +186,11 @@ export const makeGridsterPolicy = (
       } // adding parent label if available
 
       fields[fieldIndex].parentGridKey = parentGridKey;
+      if (
+        isPresent(fieldViews[fieldViewIndex]) &&
+        isPresent(fieldViews[fieldViewIndex]['1240'])
+      )
+        fieldViews[fieldViewIndex]['1240'].parentGridKey = parentGridKey;
       const roleId = commonService?.getUserCredentials().roleId;
 
       //to filter out type 21 fields with type 12 fields having view/control false
@@ -3491,17 +3496,6 @@ export function fixLayoutWithScreenSize(
         layoutData[elementKey],
         screenSize,
       );
-      if (
-        element[screenSize]?.valRepresentation == 27 ||
-        element.valRepresentation == 27
-      ) {
-        console.log(
-          'Container Array CURRENTY ',
-          structuredClone(element),
-          // structuredClone(),
-          structuredClone(currentY),
-        );
-      }
       const childRows = processElement(layoutData[elementKey]); // Process each parent element
       // const childKeys = Object.keys(element.childs);
       // const childKeyLength = childKeys?.length || 1;
@@ -4926,7 +4920,7 @@ export function changeValueAccordingToValueType(policy: any, values: any) {
         values[value] = newValue;
       } else if (field.fType == 7) {
         let newValue = values[value];
-        if (typeof newValue == 'object') {
+        if (typeof newValue == 'object' && newValue != null) {
           newValue = values[value]._id;
         }
         console.log('newValue ', newValue, field.name);

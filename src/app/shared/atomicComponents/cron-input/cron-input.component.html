@@ -1,5 +1,51 @@
-<div (click)="openCronInputModal()" style="cursor: pointer">OPEN CRONJOB</div>
-<!-- <mat-menu #cronJobMenu="matMenu">
-  ABCD
+<div class="cron-converter">
+  <!-- <input
+    type="text"
+    placeholder="e.g., Every 5 hours"
+    [(ngModel)]="humanInput"
+  /> -->
+  <div class="cronInput">
+    <app-textarea
+      [element]="{
+        'edit':{'isEditable':true},
+      '1240':{
+        isVisible:true,
+        visibility:3,
 
-</mat-menu> -->
+      },fValue:humanInput
+    }"
+      (valueChange)="inputChange($event)"
+    ></app-textarea>
+
+    <!-- <button (click)="convertToCron()">Convert</button> -->
+    <app-button
+      (click)="convertToCron()"
+      [element]="{
+        '1240': {
+          isVisible: true,
+          visibility: 3,
+          valRepresentation: 2,
+          theme: {
+            border: '1px solid #326ee9 ',
+            color: '#326ee9 '
+          }
+        },
+        name: 'Convert'
+      }"
+    ></app-button>
+  </div>
+  <p *ngIf="this.element.fValue">
+    Cron Expression: <b>{{ this.element.fValue }}</b>
+  </p>
+  <h3>Supported Expression</h3>
+  <div class="legendsGroup">
+    <div
+      class="legends"
+      (click)="addLegend(item.description)"
+      *ngFor="let item of cronList"
+      matTooltip="{{ item.notes }}"
+    >
+      {{ item.description }}
+    </div>
+  </div>
+</div>

@@ -35,6 +35,7 @@ import {
 } from 'src/app/utilities/constants/constants';
 import { Location } from '@angular/common';
 import { EnumInterface } from 'src/app/utilities/interfaces/common.interface';
+import { SocketService } from 'src/app/core/realTimeService/socketService';
 
 @Component({
   selector: 'app-table-card',
@@ -52,6 +53,9 @@ export class TableCardComponent {
   viewMapId: string = '';
   limitFromViewMap: number = 15;
   resourcePerPage: number = 15;
+
+  socketData = true;
+
   sortInViewMap: string = '';
   activePage: number = 1;
   noAcesss: boolean = false;
@@ -71,6 +75,7 @@ export class TableCardComponent {
   resourceId: string = '';
   viewMapSource: string = '';
   selectedSubscription: any;
+  socketSubscription: any;
 
   gridstackBodyOptions: GridStackOptions = {
     cellHeight: 24,
@@ -3794,9 +3799,13 @@ export class TableCardComponent {
   };
 
   VAL_REPRESENTATION: EnumInterface = VAL_REPRESENTATION;
+  hardwareFormDisableSubscription!: Subscription;
+  isHardwareFormDisable!: boolean;
+  paginationFvalueSubscription!: Subscription;
 
   constructor(
     private commonService: CommonService,
+    private socketService: SocketService,
     private backendService: BackendService,
     private activatedRoute: ActivatedRoute,
     public router: Router,
@@ -3913,7 +3922,7 @@ export class TableCardComponent {
         ), // Filter only if detail page change is called
       )
       .subscribe((page: any) => {
-        console.log('$tablecard THIS IS THE PAGE', page);
+        console.log('THIS IS THE PAGE', page);
 
         if (
           !this.element.headerContents ||
@@ -3941,6 +3950,37 @@ export class TableCardComponent {
           this.isElementSelectedInMagicMode = false;
         }
       });
+    this.hardwareFormDisableSubscription = this.commonService
+      .getHardwareFormDisable()
+      .subscribe((data) => {
+        if (data != undefined) {
+          this.isHardwareFormDisable = data;
+          // this.runFetchAffectedLogic()
+        }
+      });
+    this.paginationFvalueSubscription = this.commonService
+      .getPaginationFvalue()
+      .subscribe((data: any) => {
+        this.paginatorElement.fValue = data.fValue;
+        this.paginatorElement['1240'].fValue = data.fValue;
+        this.paginatorElement['1240'] = {
+          ...this.paginatorElement['1240'],
+          fValue: data.fValue,
+        };
+        this.paginatorElement['1240'] = structuredClone(this.paginatorElement);
+        this.socketData = false;
+        // this.paginatorElement={...(this.paginatorElement)}
+        // console.log("Received data for pagination from table", data,Object.values(this.gridstackPolicy.header).find((obj:any) => obj.key === "paginator"))
+        const paginatorKey = Object.keys(this.gridstackPolicy.header).find(
+          (key) => this.gridstackPolicy.header[key].key === 'paginator',
+        );
+
+        if (paginatorKey) {
+          this.gridstackPolicy.header[paginatorKey]['1240'].fValue =
+            data.fValue;
+          // this.gridstackPolicy={...structuredClone(this.gridstackPolicy)}
+        }
+      });
 
     if (this.element.fType == 8) {
       if (this.saveButtonElement?.cta?.click?.detail?.url)
@@ -3951,6 +3991,9 @@ export class TableCardComponent {
     }
 
     this.checkAccess();
+  }
+  runFetchAffectedLogic() {
+    throw new Error('Method not implemented.');
   }
   checkAccess() {
     // this.fetchDataButton.
@@ -4047,6 +4090,11 @@ export class TableCardComponent {
     if (this.pageListenerSubscription)
       this.pageListenerSubscription.unsubscribe();
     if (this.subscription) this.subscription.unsubscribe();
+    if (this.hardwareFormDisableSubscription)
+      this.hardwareFormDisableSubscription.unsubscribe();
+    this.commonService.setAooFvalue([]);
+    if (this.paginationFvalueSubscription)
+      this.paginationFvalueSubscription.unsubscribe();
   }
 
   callReadApi() {
@@ -4490,7 +4538,22 @@ export class TableCardComponent {
             this.tablefValue = structuredClone(this.data[this.element.key]);
           }
         }
-        console.log('this.data[this.element.key] ', this.data);
+        let fvalueData = {
+          [(
+            Object.values(this.gridstackPolicy['body'])[0] as {
+              fieldviews_id: string;
+            }
+          ).fieldviews_id]: structuredClone(this.element.fValue),
+        };
+        console.log(
+          'this.data[this.element.key] ',
+          this.gridstackPolicy,
+          structuredClone(this.element),
+          fvalueData,
+        );
+        const fValueArray = this.commonService.getAooFvalue();
+        fValueArray.push(fvalueData);
+        this.commonService.setAooFvalue(fValueArray);
         if (
           this.tableKeys?.length == 1 &&
           this.data &&
@@ -4599,9 +4662,9 @@ export class TableCardComponent {
           this.handleSoftCodeLogic();
           this.paginatorElement['1240'].pageNumber = this.activePage;
           this.paginatorElement['1240'].itemPerPage = this.limitFromViewMap;
-          this.paginatorElement.fValue = result?.result?.data?.paginator;
+          this.paginatorElement.fValue = result?.result?.data?.paginator || 0;
           this.paginatorElement['1240'].fValue =
-            result?.result?.data?.paginator;
+            result?.result?.data?.paginator || 0;
         } else {
           makeGridsterPolicy(
             this.gridstackPolicy['header'],
@@ -4612,6 +4675,11 @@ export class TableCardComponent {
             this.resourcePerPage, //pass items per page hardcode 50
             this.activePage, //always first page is 1 while init
             this.commonService,
+            null,
+            null,
+            null,
+            this.viewMap.view.body[Object.keys(this.viewMap.view.body)[0]]
+              .fieldviews_id + '',
           );
         }
 
@@ -4642,6 +4710,9 @@ export class TableCardComponent {
           this.commonService,
           'list',
           {},
+          null,
+          this.viewMap.view.body[Object.keys(this.viewMap.view.body)[0]]
+            .fieldviews_id + '',
         );
 
         addAffectee(this.commonService, this.gridstackPolicy);
@@ -5190,6 +5261,9 @@ export class TableCardComponent {
             this.commonService,
             'list',
             {},
+            null,
+            this.viewMap.view.body[Object.keys(this.viewMap.view.body)[0]]
+              .fieldviews_id + '',
           );
           // this.element.fValue = result.data[0].data[this.element.key || ''];
           makeGridsterPolicy(
@@ -5203,6 +5277,9 @@ export class TableCardComponent {
             this.commonService,
             'list',
             {},
+            null,
+            this.viewMap.view.body[Object.keys(this.viewMap.view.body)[0]]
+              .fieldviews_id + '',
           );
           addAffectee(this.commonService, this.gridstackPolicy);
           this.applyAffecteeInTable();
@@ -6078,6 +6155,9 @@ export class TableCardComponent {
         this.commonService,
         'list',
         {},
+        null,
+        this.viewMap.view.body[Object.keys(this.viewMap.view.body)[0]]
+          .fieldviews_id + '',
       );
     }
     console.log(
@@ -6722,8 +6802,8 @@ export class TableCardComponent {
       this.tablefValue = [];
     }
 
-    console.log('This is the tableFValue', fValue, this.tablefValue);
     let partialEdit = this.element.partialEdit;
+    console.log('This is the tableFValue', fValue, this.tablefValue);
     if (partialEdit) {
       for (let key in fValue) {
         if (this.tablefValue.length >= key) {
@@ -6733,8 +6813,10 @@ export class TableCardComponent {
           delete fValue[key]['check'];
           let fValueTemp = structuredClone(fValue);
           let tablefValueTemp = structuredClone(this.tablefValue);
+
           this.parseValuesAsPerType(fValueTemp[key]);
           this.parseValuesAsPerType(tablefValueTemp[key] || []);
+
           let unequalObjects = this.areObjectsEqual(
             fValueTemp[key],
             tablefValueTemp[key] || [],
@@ -6772,11 +6854,12 @@ export class TableCardComponent {
     let keys = Object.keys(this.gridstackPolicy['body']);
     let childs = this.gridstackPolicy['body'][keys[0]].childs;
     let childKeys = Object.keys(this.gridstackPolicy['body'][keys[0]].childs);
+
     for (let key of childKeys) {
       let fType = childs[key]?.fType;
       let objKey = childs[key]?.key;
       // console.log('THESE ARE THE CHILDKEYS', childs[key]);
-      if (childs[key].edit.isEditable == false) {
+      if (childs[key].edit.isEditable == false && childs[key].key != 'idx') {
         delete data[objKey];
       }
 

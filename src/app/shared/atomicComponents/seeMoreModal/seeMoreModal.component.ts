@@ -851,6 +851,9 @@ export class SeeMoreModalComponent {
       returnData: returnData,
       valueOptions: this.valueopt,
     };
+    if (this.data.fType == 7) {
+      finalData = { ...finalData, key: this.selectedItems[0]['key'] };
+    }
     this.dialogRef.close(finalData);
 
     // console.log('This is the button ', this.data, addBtn);

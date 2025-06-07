@@ -245,7 +245,6 @@ export class ContainerComponent {
       ) {
         isValidForm = false;
       }
-      console.log('child ', child);
       if (
         child['1240'].valRepresentation !=
           REV_VAL_REPRESENTATION['FORM_BUILDER'] &&

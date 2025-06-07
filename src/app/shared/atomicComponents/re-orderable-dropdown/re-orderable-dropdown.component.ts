@@ -188,6 +188,7 @@ export class ReOrderableDropdownComponent
             this.idNameMap = {};
             //-----------------------
 
+            this.isDropdownValueArray = this.checkDropdownValueisArray();
             this.onChange(value.value);
             this.valueChange.emit({
               value: value.value,

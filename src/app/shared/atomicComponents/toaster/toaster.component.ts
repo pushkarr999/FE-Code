@@ -12,9 +12,10 @@ import {
 export class ToasterComponent implements OnInit {
   constructor(
     @Inject(MAT_SNACK_BAR_DATA) public data: any,
-    private snackBarRef: MatSnackBar,
+    private snackBarRef: MatSnackBar
   ) {}
   ngOnInit(): void {
+    console.log('dDATA ', this.data);
     if (this.data?.textElipsis) {
       if (this.data.title.length > 30) {
         this.data.title = this.data.title.slice(0, 30) + '...';

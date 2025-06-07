@@ -1,4 +1,5 @@
 export default interface FieldInterface {
+  realTimeUpdate?: boolean;
   formType?: any;
   headerContents?: any;
   parentGridKey?: string;

@@ -34,6 +34,8 @@ import {
 import { Subscription, filter } from 'rxjs';
 import { ChangeOrgModalComponent } from 'src/app/shared/atomicComponents/change-org-modal/change-org-modal.component';
 import { Location } from '@angular/common';
+import { io } from 'socket.io-client';
+import { SocketService } from 'src/app/core/realTimeService/socketService';
 
 @Component({
   selector: 'app-main',
@@ -41,6 +43,7 @@ import { Location } from '@angular/common';
   styleUrls: ['./main.component.scss'],
 })
 export class MainComponent {
+  socket!: ReturnType<typeof io>;
   invalidSessionSubscription!: Subscription;
   isFullScreen: boolean = false;
   fullScreenSubscription!: Subscription;
@@ -55,6 +58,7 @@ export class MainComponent {
     private dialog: MatDialog,
     private backendService: BackendService,
     private location: Location,
+    private socketService: SocketService,
   ) {
     this.fullScreenSubscription = this.commonService
       .getFullScreenSubscription()
@@ -905,6 +909,15 @@ export class MainComponent {
 
   getViewMap(_id: string) {
     //! OLD INPUT
+    let socketUrl = window.location.protocol + '//' + window.location.hostname;
+    if (
+      window.location.hostname == 'localhost' ||
+      window.location.hostname.includes('192.168.1')
+    ) {
+      socketUrl = 'https://uatapp.eazyiot.in';
+      // socketUrl = 'http://192.168.1.9:3000/';
+      // socketUrl='https://app.eazyiot.in/';
+    }
     // const data = {
     //   orgs_id: '00000002',
     //   departments_id: '00000001',
@@ -931,7 +944,17 @@ export class MainComponent {
     //   fieldViews: [],
     //   collection: 'viewmaps',
     // };
-
+    // console.log("Is socket already connected?", this.socket,this.socketService.getSocket())
+    if (
+      !this.socketService.getSocket() ||
+      !this.socketService.getSocket().connected
+    ) {
+      this.socket = io(socketUrl, {
+        transports: ['websocket'], // Only allow WebSocket transport
+        upgrade: false, // Disable upgrading from polling to WebSocket
+      });
+      this.socketService.setSocket(this.socket);
+    }
     const userCredentials = this.commonService.getUserCredentials();
     const data = {
       orgs_id: userCredentials.orgId,
@@ -940,6 +963,7 @@ export class MainComponent {
       viewType: 0,
     };
     this.isLoading = true;
+
     this.backendService.getViewMap(data).subscribe(
       (result: any) => {
         // this.isLoading = false;

@@ -361,7 +361,8 @@ export class MagicExpressionBuilderComponent implements OnInit {
         isInsideTable = this.elementData['isInsideTable'];
       }
       if (
-        this.elementData['apiData'].key == 'filters' &&
+        (this.elementData['apiData'].key == 'filters' ||
+          this.elementData['apiData'].key == 'resExpr1') &&
         this.elementData['apiData'].collection == 'reports'
       ) {
         isReportsExpression = true;
@@ -648,11 +649,6 @@ export class MagicExpressionBuilderComponent implements OnInit {
             .map((ef) => `'${ef}'`)
             .join(', ')}])`;
       }
-    } else {
-      console.log('Extracted fields ', data['fields']);
-
-      // (data['fields']['listTable'] as any)['limit'] = '  listTable limit 7';
-      console.log('Extracted fields ', data['fields']);
     }
     this.isLoading = true;
     this.existingFieldList = [];

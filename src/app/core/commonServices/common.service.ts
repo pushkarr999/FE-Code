@@ -262,7 +262,7 @@ export class CommonService {
   }
   updateOrInsertById(targetArray: any[], inputArray: any[]) {
     const updatedMap = new Map(
-      targetArray.map((item) => [item._id, { ...item }]),
+      targetArray.map((item) => [item._id, { ...item }])
     );
 
     inputArray.forEach((update) => {
@@ -291,12 +291,12 @@ export class CommonService {
     this.setDashboardChanged(true);
     this.dashboardFieldviews = this.updateOrInsertById(
       this.dashboardFieldviews,
-      fieldviews,
+      fieldviews
     );
     console.log(
       '$setDashboardFieldviews ',
       this.dashboardFieldviews,
-      fieldviews,
+      fieldviews
     );
   }
   removeDashboardFieldViews(fieldViewId: any) {
@@ -304,7 +304,7 @@ export class CommonService {
       (field: FieldInterface) => {
         console.log('$removing ', fieldViewId, field._id);
         return field._id == fieldViewId;
-      },
+      }
     );
     if (index != -1) {
       this.dashboardFieldviews = this.dashboardFieldviews.slice(index + 1);
@@ -445,7 +445,7 @@ export class CommonService {
     fields: FieldInterface[],
     fieldView: FieldInterface[],
     data: any,
-    isGeneric: boolean,
+    isGeneric: boolean
   ) {
     if (isGeneric) {
       this.genericViewInformation = {
@@ -560,6 +560,8 @@ export class CommonService {
   }
 
   setGlobalFormNewValue(formKey: string, value: any) {
+    console.log('setGlobalFormNewValue ', formKey, value);
+
     this.globalFormValue.newValue[formKey] = structuredClone(value);
   }
 
@@ -649,7 +651,7 @@ export class CommonService {
     name: string;
   }[];
   private tableColumnsListener = new BehaviorSubject<typeof this.tableColumns>(
-    this.tableColumns,
+    this.tableColumns
   );
 
   private setDatainMagicNavbarlistener = new BehaviorSubject<any>({});
@@ -968,7 +970,7 @@ export class CommonService {
 
   setToken(
     accessToken: string,
-    refreshToken: string | null,
+    refreshToken: string | null
     // rememberMe: boolean | string,
   ) {
     let rememberMe = this.getRememberMe();
@@ -1008,7 +1010,7 @@ export class CommonService {
     } else {
       sessionStorage.setItem(
         'developerAccess',
-        JSON.stringify(developerAccess),
+        JSON.stringify(developerAccess)
       );
     }
   }
@@ -1041,7 +1043,7 @@ export class CommonService {
     } else {
       sessionStorage.setItem(
         'magicModeAccess',
-        JSON.stringify(magicModeAccess),
+        JSON.stringify(magicModeAccess)
       );
     }
   }
@@ -1330,7 +1332,7 @@ export class CommonService {
 
   setBreadcrumb(
     breadcrumb: BreadcrumbInterface[],
-    poppedItemArr?: BreadcrumbInterface[],
+    poppedItemArr?: BreadcrumbInterface[]
   ) {
     // if(breadcrumb.length > 1 && breadcrumb[0].name === 'toBeRemoved'){
     //     this.breadcrumb = breadcrumb.slice(1);
@@ -1348,7 +1350,7 @@ export class CommonService {
       const isExists = this.wholeBreadcrumb.find(
         (wBreadC) =>
           wBreadC.url === breadc.url &&
-          wBreadC.params.collectionId === breadc.params.collectionId,
+          wBreadC.params.collectionId === breadc.params.collectionId
       );
       if (!isExists) {
         this.wholeBreadcrumb.push(breadc);
@@ -1359,7 +1361,7 @@ export class CommonService {
       const isExists = this.wholeBreadcrumb.find(
         (wBreadC) =>
           wBreadC.url === poppedI.url &&
-          wBreadC.params.collectionId === poppedI.params.collectionId,
+          wBreadC.params.collectionId === poppedI.params.collectionId
       );
       if (!isExists) {
         this.wholeBreadcrumb.push(poppedI);
@@ -1370,7 +1372,7 @@ export class CommonService {
       if (this.breadcrumb.length > 0) {
         sessionStorage.setItem(
           'lastBreadcrumb',
-          JSON.stringify(this.breadcrumb),
+          JSON.stringify(this.breadcrumb)
         );
       }
       // if (this.poppedItem.length > 0) { //wrong logic
@@ -1574,7 +1576,7 @@ export class CommonService {
       name: string;
       _id: string;
       uniquecode: string;
-    } | null,
+    } | null
   ) {
     this.selectElementForAddResource = element;
   }
