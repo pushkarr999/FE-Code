@@ -135,7 +135,7 @@ export class TextareaComponent implements ControlValueAccessor, OnDestroy {
       console.log('openCronInputopenCronInputopenCronInput');
       this.cronInputModalPolicy['00000123'].fValue = this.element.fValue;
       const dialogRef = this.dialog.open(PopupComponent, {
-        height: '40rem', // 55rem
+        height: '30rem', // 55rem
         width: '40rem', // 35rem
         data: {
           key: 'edit theme',
@@ -174,86 +174,133 @@ export class TextareaComponent implements ControlValueAccessor, OnDestroy {
   }
 
   parseCronToHuman(): string {
-    const [min, hr, dom, mon, dow] = this.element.fValue.trim().split(' ');
+    const [min, hour, dom, month, dow] = this.element.fValue.trim().split(' ');
 
-    const dayNames = [
-      'Sunday',
-      'Monday',
-      'Tuesday',
-      'Wednesday',
-      'Thursday',
-      'Friday',
-      'Saturday',
-    ];
-    const monthNames = [
-      'January',
-      'February',
-      'March',
-      'April',
-      'May',
-      'June',
-      'July',
-      'August',
-      'September',
-      'October',
-      'November',
-      'December',
-    ];
-
-    const parseTime = (h: string, m: string) => {
-      let hour = parseInt(h);
-      const minute = m.padStart(2, '0');
-      const suffix = hour >= 12 ? 'PM' : 'AM';
-      hour = hour % 12 || 12;
-      return `${hour}:${minute} ${suffix}`;
+    // Helper functions
+    const isEvery = (val: string, total: number) =>
+      val === '*' || val === `*/1`;
+    const to12Hr = (h: number) => {
+      const period = h >= 12 ? 'PM' : 'AM';
+      const hr = h % 12 || 12;
+      return `${hr} ${period}`;
+    };
+    const formatTime = (h: string, m: string) => {
+      const hour = parseInt(h, 10);
+      const minute = parseInt(m, 10);
+      const ampm = hour >= 12 ? 'PM' : 'AM';
+      const hour12 = hour % 12 || 12;
+      return `${hour12}:${minute.toString().padStart(2, '0')} ${ampm}`;
     };
 
-    const time = parseTime(hr, min);
-
-    if (this.element.fValue === '* * * * *') return 'Every minute';
-    if (min.startsWith('*/')) return `Every ${min.slice(2)} minute(s)`;
-    if (hr.startsWith('*/')) return `Every ${hr.slice(2)} hour(s) at minute 0`;
-
-    // Daily
     if (
-      hr !== '*' &&
-      min !== '*' &&
+      /^\*\/\d+$/.test(min) &&
+      hour === '*' &&
       dom === '*' &&
-      mon === '*' &&
+      month === '*' &&
       dow === '*'
     ) {
-      return `Every day at ${time}`;
+      return `Every ${min.replace('*/', '')} minutes`;
     }
 
-    // Specific day(s) of week
-    if (dow !== '*' && dom === '*' && mon === '*') {
-      const days = dow
-        .split(',')
-        .map((d: any) => dayNames[parseInt(d)])
-        .join(', ');
-      return `Every ${days} at ${time}`;
+    if (
+      /^\d+$/.test(min) &&
+      hour === '*' &&
+      dom === '*' &&
+      month === '*' &&
+      dow === '*'
+    ) {
+      return `Every ${min}th minute of the hour`;
     }
 
-    // Specific date of the month
-    if (dom !== '*' && mon === '*' && dow === '*') {
-      return `Every month on the ${dom}${this.getOrdinal(dom)} at ${time}`;
+    if (
+      min === '0' &&
+      /^\*\/\d+$/.test(hour) &&
+      dom === '*' &&
+      month === '*' &&
+      dow === '*'
+    ) {
+      return `Every ${hour.replace('*/', '')} hours`;
     }
 
-    // Specific month(s)
-    if (mon !== '*' && dom !== '*') {
-      const months = mon
-        .split(',')
-        .map((m: any) => monthNames[parseInt(m) - 1])
-        .join(', ');
-      return `On the ${dom}${this.getOrdinal(dom)} of ${months} at ${time}`;
+    if (
+      min === '0' &&
+      hour === '*' &&
+      dom === '*' &&
+      month === '*' &&
+      dow === '*'
+    ) {
+      return `Every hour`;
     }
 
-    // Every X days
-    if (dom.startsWith('*/')) return `Every ${dom.slice(2)} day(s) at ${time}`;
-    if (mon.startsWith('*/'))
-      return `Every ${mon.slice(2)} month(s) on the 1st at ${time}`;
+    if (
+      min === '0' &&
+      hour.match(/^\d+-\d+$/) &&
+      dom === '*' &&
+      month === '*' &&
+      dow === '*'
+    ) {
+      const [from, to] = hour.split('-').map(Number);
+      return `Every day between ${to12Hr(from)} to ${to12Hr(to)}`;
+    }
 
-    return `cron ${this.element.fValue}`;
+    if (
+      min === '0' &&
+      hour === '0' &&
+      dom === '*' &&
+      month === '*' &&
+      dow === '*'
+    ) {
+      return `Every day at 12:00 AM`;
+    }
+
+    if (
+      min === '0' &&
+      hour === '0' &&
+      dom === '*' &&
+      month === '*' &&
+      dow === '1-5'
+    ) {
+      return `Every weekday`;
+    }
+
+    if (dow === '1-5') {
+      return `Every weekday at ${formatTime(hour, min)}`;
+    }
+
+    if (/^[0-6]$/.test(dow) && dom === '*' && month === '*') {
+      const days = [
+        'Sunday',
+        'Monday',
+        'Tuesday',
+        'Wednesday',
+        'Thursday',
+        'Friday',
+        'Saturday',
+      ];
+      return `Every ${days[parseInt(dow)]} at ${formatTime(hour, min)}`;
+    }
+
+    if (dow === '6,0') {
+      return `Every weekend at ${formatTime(hour, min)}`;
+    }
+
+    if (dom === '1' && month === '*' && dow === '*') {
+      return `Every 1st of the month at ${formatTime(hour, min)}`;
+    }
+
+    if (dom === '7' && month === '*' && dow === '*') {
+      return `Every 7th of the month at ${formatTime(hour, min)}`;
+    }
+
+    if (dom === '1' && hour === '0' && min === '0') {
+      return `Every month`;
+    }
+
+    if (dom === '28-31' && month === '*' && dow === '*') {
+      return `Every last day of the month at ${formatTime(hour, min)}`;
+    }
+
+    return `Unrecognized cron expression`;
   }
   getOrdinal(n: string | number): string {
     const num = typeof n === 'string' ? parseInt(n) : n;
