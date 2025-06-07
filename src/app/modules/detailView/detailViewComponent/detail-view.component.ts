@@ -4156,6 +4156,7 @@ export class DetailViewComponent implements OnInit, OnDestroy {
     this.commonService.setWidgetInformation({});
     this.commonService.resetWidgetOptions();
     this.commonService.setOtherViewMaps({});
+    this.commonService.setWidgetOptions({}, 'readResource');
 
     for (let obj in this.widgetsViewMapPerCardInCommon) {
       this.widgetsViewMapPerCardInCommon[obj] = undefined;

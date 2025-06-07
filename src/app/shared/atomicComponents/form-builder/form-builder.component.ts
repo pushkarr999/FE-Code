@@ -1670,12 +1670,12 @@ export class FormBuilderComponent implements OnInit, OnChanges {
       this.fieldsFormArray.controls.forEach((control, index) => {
         let previousValue = control.value;
         control.valueChanges.subscribe((newValue) => {
-          console.log('$$Old value:', previousValue);
-          console.log(
-            '$$New value:',
-            structuredClone(newValue),
-            structuredClone(this.element)
-          );
+          // console.log('$$Old value:', previousValue);
+          // console.log(
+          //   '$$New value:',
+          //   structuredClone(newValue),
+          //   structuredClone(this.element)
+          // );
           if (!areObjectsEqual(newValue, previousValue)) {
             previousValue = newValue;
 

@@ -1792,7 +1792,11 @@ export class WidgetRendererComponent implements AfterViewInit, OnDestroy {
         .getPreviewWidgetListener()
         .subscribe((value) => {
           console.log('$previewSUbSCITPIOn removing ', value, this.widgetData);
-          this.widgetInformation = { ...this.widgetInformation, ...value };
+          this.widgetData = { ...this.widgetData, ...value };
+          this.widgetInformation = {
+            ...structuredClone(this.widgetInformation),
+            ...value,
+          };
           // Extracting the keys of the value object
           const valueKeys = Object.keys(value);
           let shouldCallReadWidget = false;
@@ -1838,21 +1842,29 @@ export class WidgetRendererComponent implements AfterViewInit, OnDestroy {
               ) {
                 this.widgetData.color = Object.values(value[key]);
               }
-              if (key == 'showLabel1' && this.widgetData?.builderType == 2) {
+
+              if (
+                key == 'showLabel1' &&
+                this.widgetInformation?.builderType == 2
+              ) {
                 this.widgetData.theme = {
                   ...this.widgetData.theme,
                   showLabel: value.showLabel1,
                 };
               } else if (
                 key == 'showLabel1' &&
-                this.widgetData?.builderType == 1
+                this.widgetInformation?.builderType == 1
               ) {
-                this.widgetData.graphic[0].style.opacity =
+                this.widgetData.series[0].title.show =
                   value.showLabel1 == true ? 1 : 0;
                 this.widgetData = { ...this.widgetData };
               }
               console.log('labelName1', this.widgetData, value);
-              if (key === 'labelName1' && this.widgetData?.builderType == 2) {
+
+              if (
+                key === 'labelName1' &&
+                this.widgetInformation?.builderType == 2
+              ) {
                 const dynamicKey = 'data[0].name';
                 this.widgetData.series.data[0].name = value.labelName1;
                 this.widgetInformation['labelName1'] = value.labelName1;
@@ -1864,7 +1876,7 @@ export class WidgetRendererComponent implements AfterViewInit, OnDestroy {
               }
               if (
                 key.includes('labelName') &&
-                this.widgetData?.builderType == 1
+                this.widgetInformation?.builderType == 1
               ) {
                 let index = parseInt(key.at(-1) as string) || 0;
                 console.log(
@@ -1877,6 +1889,7 @@ export class WidgetRendererComponent implements AfterViewInit, OnDestroy {
                 );
                 this.widgetData.series[position].name = value[key];
               }
+
               if (key == 'colorThemeCard') {
                 this.setCardColor(value);
               }
@@ -2504,6 +2517,8 @@ export class WidgetRendererComponent implements AfterViewInit, OnDestroy {
     if (this.periodicTimeout) {
       clearTimeout(this.periodicTimeout);
     }
+    // this.commonService.setWidgetOptions({}, this.widgetId);
+
     this.widgetInformation = {};
     if (this.ctaListener) this.ctaListener?.unsubscribe();
     if (this.widgetDataSubscription) this.widgetDataSubscription.unsubscribe();
@@ -2579,7 +2594,13 @@ export class WidgetRendererComponent implements AfterViewInit, OnDestroy {
     this._backendService.readWidget(readData).subscribe(
       (read) => {
         console.log('redada ', read);
-
+        if (read?.body?.result?.builderType) {
+          if (read?.body?.result?.builderType == 1) {
+            this.isCard = false;
+          } else if (read?.body?.result?.builderType) {
+            this.isCard = true;
+          }
+        }
         //Connect Socket
         // setTimeout(() => {
         this.processReadWidget(read, matchingWidget);
@@ -2632,6 +2653,7 @@ export class WidgetRendererComponent implements AfterViewInit, OnDestroy {
         }
       },
       (err) => {
+        console.log('setting isCard true here');
         this.isLoading = false;
         this.isError = true;
         this.isCard = true;
@@ -2668,6 +2690,7 @@ export class WidgetRendererComponent implements AfterViewInit, OnDestroy {
           this.isLoading = false;
           this.isError = true;
           this.isCard = true;
+          console.log('setting isCard true here');
           this.commonService.setWidgetOptions({}, this.widgetId);
         },
       });
@@ -2688,6 +2711,7 @@ export class WidgetRendererComponent implements AfterViewInit, OnDestroy {
       this.widgetInformation?.buildertype == 2
     ) {
       this.isCard = true;
+      console.log('setting isCard true here');
     } else if (
       this.widgetInformation?.builderType === 3 ||
       this.widgetInformation?.buildertype == 3
@@ -2797,7 +2821,7 @@ export class WidgetRendererComponent implements AfterViewInit, OnDestroy {
     this.commonService.setWidgetOptions(this.widgetData, this.widgetId);
     this.renderOptions();
     if (
-      this.widgetInformation.builderType === 2 &&
+      this.widgetInformation?.builderType === 2 &&
       this.widgetData?.series?.data?.length > 1
     ) {
       this.showIcon = false;

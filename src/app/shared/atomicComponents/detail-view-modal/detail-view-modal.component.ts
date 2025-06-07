@@ -247,6 +247,7 @@ export class DetailViewModalComponent implements OnInit, OnDestroy {
     this.gridInitSubscription?.unsubscribe();
     this.hardcodeAffectedSubscription?.unsubscribe();
     this.commonService.setPreviewOpenedStatus(true);
+    this.commonService.setWidgetOptions({}, 'readResource');
   }
   ngOnInit(): void {
     let modelFields = this.commonService.getNavbarFieldsData();
