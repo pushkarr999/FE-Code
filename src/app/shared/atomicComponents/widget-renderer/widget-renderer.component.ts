@@ -2011,6 +2011,12 @@ export class WidgetRendererComponent implements AfterViewInit, OnDestroy {
                 ),
               };
 
+              console.log(
+                'HASMATCHINGKEYGROUP',
+                latestValue,
+                PREVIEW_FIELDS.BE_DEPENDENT[key] as string[][]
+              );
+
               if (
                 hasMatchingKeyGroup(
                   latestValue,
