@@ -121,7 +121,10 @@ export class DropdownComponent
     ) {
       this.isMultiple = true;
       this.fValueCount = this.element.fValue?.length;
+      // if(this.fValueCount)
       this.dropDownApiLimit = 6 - this.fValueCount;
+      // else
+      // this.dropDownApiLimit = 6
 
       if (this.element.fType == 16)
         this.totalCount = this.element.valueOptions?.length; //get total count of items from valueOptions (ftype multiselection)
@@ -389,6 +392,8 @@ export class DropdownComponent
         .getHardCodeAffected()
         .subscribe((value: any) => {
           if (value.type == 'valuechange' && value.key == this.element.key) {
+            console.log("DROPDOWN AFFECTED CALLED");
+            
             this.element.fValue = value.value;
             this.dropdownValue = value.value;
 
@@ -767,6 +772,7 @@ export class DropdownComponent
           //asking for paginator data
           this.apiInput.fields['paginator'] = {
             _id: 1,
+            // query: this.apiInput.fields.listTable['query']
           };
 
           //setting query to not include already chosen data present in fvalue
@@ -838,13 +844,28 @@ export class DropdownComponent
             this.apiInput.fields['listTable']['key'] = 1;
           }
           this.apiInput.fields['listTable']['_id'] = 1;
+          // this.apiInput.fields.paginator.query=this.apiInput.fields['listTable'].query
+          console.log('mewQuery',this.apiInput)
           // this.isError = false;
           this.isLoading = true;
           this.backendService.readv4(this.apiInput).subscribe(
             (result: any) => {
               //storing total count of items from read result
               this.totalCount = result?.result?.data?.paginator;
-              if (this.totalCount) this.showSeeMore = this.totalCount > 6;
+              if (this.totalCount != null && this.dropdownValue?.length > 0){
+                
+                this.showSeeMore = (this.totalCount + this.dropdownValue?.length) > 6;
+              } 
+              else if(this.totalCount == null && this.dropdownValue?.length > 0 ) {
+                this.showSeeMore = (this.dropdownValue?.length) > 6;
+              }
+              else if((this.dropdownValue?.length == 0 || this.dropdownValue==undefined) && this.totalCount != null){
+                this.showSeeMore = this.totalCount>6
+                console.log('intoto',this.dropdownValue,this.totalCount)
+              } 
+            
+              console.log('checkings',this.totalCount,this.dropdownValue?.length)
+              // if (this.totalCount) this.showSeeMore = this.totalCount > 6;
 
               //check if we got the list data
               //Here listTable has the data that is shown inside valueOptions
@@ -1218,6 +1239,7 @@ export class DropdownComponent
           formValue['oldValue'],
           `params${index}`
         );
+        
         if (foundNew) {
           if (newFormValue != '') parameterId = [newFormValue];
         } else if (
@@ -1227,6 +1249,12 @@ export class DropdownComponent
           Object.keys(oldFOrmValue).length != 0 &&
           Array.isArray(oldFOrmValue) &&
           oldFOrmValue.length != 0
+        ) {
+          parameterId = [oldFOrmValue];
+        }else if (
+          oldFOrmValue &&
+          oldFOrmValue != '' &&
+          typeof oldFOrmValue == 'string'
         ) {
           parameterId = [oldFOrmValue];
         }

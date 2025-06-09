@@ -239,7 +239,7 @@ export class DetailViewModalComponent implements OnInit, OnDestroy {
     public dialogRef: MatDialogRef<DetailViewModalComponent>,
     private backendService: BackendService,
     private snackBar: MatSnackBar,
-    @Inject(MAT_DIALOG_DATA) public dialogData: any
+    @Inject(MAT_DIALOG_DATA) public dialogData: any,
   ) {}
 
   ngOnDestroy(): void {
@@ -307,13 +307,13 @@ export class DetailViewModalComponent implements OnInit, OnDestroy {
               'affected triggered hardcode',
               structuredClone(element),
               /^src\d+$/.test(element.changed),
-              WIDGET_AFFECTED_KEYS.includes(element.type)
+              WIDGET_AFFECTED_KEYS.includes(element.type),
             );
 
             function findKeyInObject(
               obj: any,
               key: string,
-              maxDepth = 2
+              maxDepth = 2,
             ): [any, boolean] {
               // Check top-level keys first
               if (obj.hasOwnProperty(key)) {
@@ -327,7 +327,7 @@ export class DetailViewModalComponent implements OnInit, OnDestroy {
                     const [foundValue, found] = findKeyInObject(
                       obj[prop],
                       key,
-                      maxDepth - 1
+                      maxDepth - 1,
                     );
                     if (found) {
                       return [foundValue, true];
@@ -345,7 +345,7 @@ export class DetailViewModalComponent implements OnInit, OnDestroy {
             ) {
               let index = parseInt(
                 (element.changed.match(/\d+$/) || [])[0],
-                10
+                10,
               );
 
               let typeId = [];
@@ -354,11 +354,11 @@ export class DetailViewModalComponent implements OnInit, OnDestroy {
               //get resid
               let [newFormValue, foundNew] = findKeyInObject(
                 formValue['newValue'],
-                `srcTyp${index}`
+                `srcTyp${index}`,
               );
               let [oldFOrmValue, foundOld] = findKeyInObject(
                 formValue['oldValue'],
-                `srcTyp${index}`
+                `srcTyp${index}`,
               );
               if (foundNew) {
                 typeId = newFormValue;
@@ -389,11 +389,11 @@ export class DetailViewModalComponent implements OnInit, OnDestroy {
                 affectedKeys.forEach((key: string) => {
                   let resId1Fields = findObjectByKey(
                     this.gridsterPolicy['body'],
-                    key
+                    key,
                   );
                   if (resId1Fields) {
-                    resId1Fields['1240'].fValue = affectedField[key].value;
-                    resId1Fields.fValue = affectedField[key].value;
+                    resId1Fields['1240']['fValue'] = affectedField[key].value;
+                    resId1Fields['fValue'] = affectedField[key].value;
                   }
                   // console.log('Res id affected', resId1Fields);
                   this.data[key] = affectedField[key].value;
@@ -406,7 +406,7 @@ export class DetailViewModalComponent implements OnInit, OnDestroy {
 
                   this.commonService.setGlobalFormNewValue(
                     `${formKey[index]}`,
-                    getNewFormValue
+                    getNewFormValue,
                   );
                   this.commonService.setHardCodeAffected({
                     type: 'valuechange',
@@ -420,7 +420,7 @@ export class DetailViewModalComponent implements OnInit, OnDestroy {
                 let value = '';
                 let resId1Fields = findObjectByKey(
                   this.gridsterPolicy['body'],
-                  key
+                  key,
                 );
                 let matchingType12 = this.commonService
                   .getNavbarFieldsData()
@@ -433,12 +433,12 @@ export class DetailViewModalComponent implements OnInit, OnDestroy {
                 key = `srcTyp${index}`;
                 let srcTypeField = findObjectByKey(
                   this.gridsterPolicy['body'],
-                  key
+                  key,
                 );
                 console.log(
                   'Src change detected',
                   srcTypeField,
-                  matchingType12
+                  matchingType12,
                 );
                 if (srcTypeField && matchingType12) {
                   srcTypeField.edit.isEditable =
@@ -454,12 +454,12 @@ export class DetailViewModalComponent implements OnInit, OnDestroy {
 
                 this.commonService.setGlobalFormNewValue(
                   `${formKey[index]}`,
-                  getNewFormValue
+                  getNewFormValue,
                 );
                 key = `resExpr${index}`;
                 let resExprField = findObjectByKey(
                   this.gridsterPolicy['body'],
-                  key
+                  key,
                 );
                 // if (element.value) {
                 // resExprField['dbConfig']['source'] = matchingType12?.key;
@@ -467,7 +467,7 @@ export class DetailViewModalComponent implements OnInit, OnDestroy {
                   resExprField.relation.expr = `typeId in [${typeId?.map(
                     (item: any) => {
                       return `'${item?._id || item?.key || item}'`;
-                    }
+                    },
                   )}] and dbConfig.source in ['${
                     matchingType12?.key
                   }'] and key nin ['check','name','_id']`;
@@ -489,7 +489,7 @@ export class DetailViewModalComponent implements OnInit, OnDestroy {
                 affectedKeys.forEach((key: string) => {
                   let resId1Fields = findObjectByKey(
                     this.gridsterPolicy['body'],
-                    key
+                    key,
                   );
                   // if (element.value == undefined) {
                   //   resId1Fields.edit.isEditable = false;
@@ -499,7 +499,7 @@ export class DetailViewModalComponent implements OnInit, OnDestroy {
                 let key = `srcTyp${index}`;
                 let srcTypeField = findObjectByKey(
                   this.gridsterPolicy['body'],
-                  key
+                  key,
                 );
                 let matchingType12;
                 // if(srcField){
@@ -519,14 +519,14 @@ export class DetailViewModalComponent implements OnInit, OnDestroy {
                 key = `resExpr${index}`;
                 let resExprField = findObjectByKey(
                   this.gridsterPolicy['body'],
-                  key
+                  key,
                 );
                 // resExprField['dbConfig']['source'] = matchingType12?.key;
                 key = `resId${index}`;
                 let value = '';
                 let resId1Fields = findObjectByKey(
                   this.gridsterPolicy['body'],
-                  key
+                  key,
                 );
                 resId1Fields.relation.source = matchingType12?.key;
 
@@ -534,7 +534,7 @@ export class DetailViewModalComponent implements OnInit, OnDestroy {
                   resExprField.relation.expr = `typeId in [${typeId?.map(
                     (item: any) => {
                       return `'${item?._id || item?.key || item}'`;
-                    }
+                    },
                   )}] and dbConfig.source in ['${
                     matchingType12?.key
                   }'] and key nin ['check','name','_id']`;
@@ -550,17 +550,17 @@ export class DetailViewModalComponent implements OnInit, OnDestroy {
               let src = '';
               let index = parseInt(
                 (element.changed.match(/\d+$/) || [])[0],
-                10
+                10,
               );
               let formValue = this.commonService.getGlobalFormValue();
               //get resid
               let [newFormValue, foundNew] = findKeyInObject(
                 formValue['newValue'],
-                `src${index}`
+                `src${index}`,
               );
               let [oldFOrmValue, foundOld] = findKeyInObject(
                 formValue['oldValue'],
-                `src${index}`
+                `src${index}`,
               );
               if (foundNew) {
                 src = newFormValue;
@@ -575,7 +575,7 @@ export class DetailViewModalComponent implements OnInit, OnDestroy {
               let value = '';
               let resId1Fields = findObjectByKey(
                 this.gridsterPolicy['body'],
-                key
+                key,
               );
               this.commonService.setHardCodeAffected({
                 type: 'valuechange',
@@ -586,18 +586,18 @@ export class DetailViewModalComponent implements OnInit, OnDestroy {
               resId1Fields.relation.expr = `${callKey} in [${element.value.map(
                 (item: any) => {
                   return `'${item?._id || item?.key || item}'`;
-                }
+                },
               )}]`;
               key = `resExpr${index}`;
               let resExprField = findObjectByKey(
                 this.gridsterPolicy['body'],
-                key
+                key,
               );
               if (resExprField) {
                 resExprField.relation.expr = `typeId in ['00000000', ${element.value.map(
                   (item: any) => {
                     return `'${item?._id || item?.key || item}'`;
-                  }
+                  },
                 )}]`;
               }
               console.log('resId1 ', resId1Fields);
@@ -608,18 +608,18 @@ export class DetailViewModalComponent implements OnInit, OnDestroy {
             ) {
               let index = parseInt(
                 (element.changed.match(/\d+$/) || [])[0],
-                10
+                10,
               );
               let src = '';
               let formValue = this.commonService.getGlobalFormValue();
               //get resid
               let [newFormValue, foundNew] = findKeyInObject(
                 formValue['newValue'],
-                `src${index}`
+                `src${index}`,
               );
               let [oldFOrmValue, foundOld] = findKeyInObject(
                 formValue['oldValue'],
-                `src${index}`
+                `src${index}`,
               );
               if (foundNew) {
                 src = newFormValue;
@@ -632,13 +632,13 @@ export class DetailViewModalComponent implements OnInit, OnDestroy {
               let key = `resExpr${index}`;
               let resExprField = findObjectByKey(
                 this.gridsterPolicy['body'],
-                key
+                key,
               );
               if (resExprField) {
                 resExprField.relation.expr = `typeId in ['00000000', ${element?.value?.map(
                   (item: any) => {
                     return `'${item?._id || item?.key || item}'`;
-                  }
+                  },
                 )}] and dbConfig.source in ['${
                   matchingType12?.key
                 }'] and key nin ['check','name','_id']`;
@@ -647,12 +647,13 @@ export class DetailViewModalComponent implements OnInit, OnDestroy {
               let value = '';
               let resId1Fields = findObjectByKey(
                 this.gridsterPolicy['body'],
-                key
+                key,
               );
-              resId1Fields.relation.expr = `typeId in [${element?.value?.map(
+              let callKey = matchingType12?.key?.slice(0, -1) + 'types_id';
+              resId1Fields.relation.expr = `${callKey} in [${element?.value?.map(
                 (item: any) => {
                   return `'${item?._id || item?.key || item}'`;
-                }
+                },
               )}]`;
             } else if (
               /^isExpr\d+$/.test(element.changed) &&
@@ -661,20 +662,20 @@ export class DetailViewModalComponent implements OnInit, OnDestroy {
             ) {
               let index = parseInt(
                 (element.changed.match(/\d+$/) || [])[0],
-                10
+                10,
               );
               let resExpr1Fields = findObjectByKey(
                 this.gridsterPolicy['body'],
-                `resExpr${index}`
+                `resExpr${index}`,
               );
               let resIdField = findObjectByKey(
                 this.gridsterPolicy['body'],
-                `resId${index}`
+                `resId${index}`,
               );
               if (resExpr1Fields) {
                 resExpr1Fields.edit.isEditable = element.value;
                 resExpr1Fields['1240'].edit.isEditable = element.value;
-                if (!element.value) {
+                if (element.value == false) {
                   this.commonService.setHardCodeAffected({
                     type: 'valuechange',
                     value: '',
@@ -685,6 +686,13 @@ export class DetailViewModalComponent implements OnInit, OnDestroy {
               if (resIdField) {
                 resIdField.edit.isEditable = !element.value;
                 resIdField['1240'].edit.isEditable = !element.value;
+                if (element.value == true) {
+                  this.commonService.setHardCodeAffected({
+                    type: 'valuechange',
+                    value: [],
+                    key: `resId${index}`,
+                  });
+                }
               }
               // resExpr1Fields = structuredClone(resExpr1Fields);
               console.log('$toggle ResExpr1 ', resExpr1Fields);
@@ -695,15 +703,15 @@ export class DetailViewModalComponent implements OnInit, OnDestroy {
             ) {
               let index = parseInt(
                 (element.changed.match(/\d+$/) || [])[0],
-                10
+                10,
               );
               let resExpr1Fields = findObjectByKey(
                 this.gridsterPolicy['body'],
-                `resExpr${index}`
+                `resExpr${index}`,
               );
               let resIdField = findObjectByKey(
                 this.gridsterPolicy['body'],
-                `resId${index}`
+                `resId${index}`,
               );
               if (resExpr1Fields) {
                 resExpr1Fields.edit.isEditable = element.value;
@@ -722,14 +730,14 @@ export class DetailViewModalComponent implements OnInit, OnDestroy {
             ) {
               let index = parseInt(
                 (element.changed.match(/\d+$/) || [])[0],
-                10
+                10,
               );
 
               let key = `flds${index}`;
               let value = '';
               let resId1Fields = findObjectByKey(
                 this.gridsterPolicy['body'],
-                key
+                key,
               );
               resId1Fields['1240'].fValue = value;
               resId1Fields.fValue = value;
@@ -743,7 +751,7 @@ export class DetailViewModalComponent implements OnInit, OnDestroy {
               // console.log("GET FORM KEY",formKey[index]);
               this.commonService.setGlobalFormNewValue(
                 `${formKey[index]}`,
-                getNewFormValue
+                getNewFormValue,
               );
               this.commonService.setHardCodeAffected({
                 type: 'valuechange',
@@ -761,20 +769,20 @@ export class DetailViewModalComponent implements OnInit, OnDestroy {
               let value = '';
               let resId1Fields = findObjectByKey(
                 this.gridsterPolicy['body'],
-                key
+                key,
               );
               const options = structuredClone(
                 filterTimeOptions(
                   time['start'],
                   time['stop'],
-                  resId1Fields.valueOptions
-                )
+                  resId1Fields.valueOptions,
+                ),
               );
               // resId1Fields.valueOptions = options;
               console.log(
                 'hardcoded time ',
                 options,
-                resId1Fields
+                resId1Fields,
                 // this.gridsterPolicy['body']
               );
 
@@ -791,20 +799,20 @@ export class DetailViewModalComponent implements OnInit, OnDestroy {
               if (element.action == 'load') {
                 let index = parseInt(
                   (element.changed.match(/\d+$/) || [])[0],
-                  10
+                  10,
                 );
                 let key = `baselineType${index}`;
                 let baseLineTypeField = findObjectByKey(
                   this.gridsterPolicy['body'],
-                  key
+                  key,
                 );
                 let baseLineValueField = findObjectByKey(
                   this.gridsterPolicy['body'],
-                  `baselineValue${index}`
+                  `baselineValue${index}`,
                 );
                 let baselineTypeValue = findObjectByKey(
                   this.gridsterPolicy['body'],
-                  `baselineType${index}`
+                  `baselineType${index}`,
                 ).fValue;
                 if (element.value == false || element.value == null) {
                   baseLineTypeField.edit.isEditable = false;
@@ -812,7 +820,7 @@ export class DetailViewModalComponent implements OnInit, OnDestroy {
                   if (baselineTypeValue == 'fixedvalue') {
                     console.log(
                       'This is the value of baseline type ',
-                      baselineTypeValue
+                      baselineTypeValue,
                     );
                     baseLineValueField.edit.isEditable = true;
                     baseLineValueField['1240'].edit.isEditable = true;
@@ -826,7 +834,7 @@ export class DetailViewModalComponent implements OnInit, OnDestroy {
                   if (baselineTypeValue == 'fixedvalue') {
                     console.log(
                       'This is the value of baseline type ',
-                      baselineTypeValue
+                      baselineTypeValue,
                     );
                     baseLineValueField.edit.isEditable = true;
                     baseLineValueField['1240'].edit.isEditable = true;
@@ -838,20 +846,20 @@ export class DetailViewModalComponent implements OnInit, OnDestroy {
               } else if (element.action == 'change') {
                 let index = parseInt(
                   (element.changed.match(/\d+$/) || [])[0],
-                  10
+                  10,
                 );
                 let key = `baselineType${index}`;
                 let baseLineTypeField = findObjectByKey(
                   this.gridsterPolicy['body'],
-                  key
+                  key,
                 );
                 let baseLineValueField = findObjectByKey(
                   this.gridsterPolicy['body'],
-                  `baselineValue${index}`
+                  `baselineValue${index}`,
                 );
                 let baselineTypeValue = findObjectByKey(
                   this.gridsterPolicy['body'],
-                  `baselineType${index}`
+                  `baselineType${index}`,
                 ).fValue;
                 if (element.value == false) {
                   baseLineTypeField.edit.isEditable = false;
@@ -862,7 +870,7 @@ export class DetailViewModalComponent implements OnInit, OnDestroy {
                   baseLineValueField['1240'].fValue = '';
                   this.commonService.setHardCodeAffected({
                     type: 'valuechange',
-                    value: '',
+                    value: null,
                     key: `baselineType${index}`,
                   });
                   this.commonService.setHardCodeAffected({
@@ -876,6 +884,7 @@ export class DetailViewModalComponent implements OnInit, OnDestroy {
                   baseLineValueField.edit.isEditable = false;
                   baseLineValueField['1240'].edit.isEditable = false;
                 }
+                baseLineTypeField = structuredClone(baseLineTypeField);
               }
             } else if (
               /^baselineType\d+$/.test(element.changed) &&
@@ -883,12 +892,12 @@ export class DetailViewModalComponent implements OnInit, OnDestroy {
             ) {
               let index = parseInt(
                 (element.changed.match(/\d+$/) || [])[0],
-                10
+                10,
               );
               if (element.action == 'load') {
                 let baseLineValueField = findObjectByKey(
                   this.gridsterPolicy['body'],
-                  `baselineValue${index}`
+                  `baselineValue${index}`,
                 );
                 if (element.value == 'fixedvalue') {
                   baseLineValueField.edit.isEditable = true;
@@ -900,7 +909,7 @@ export class DetailViewModalComponent implements OnInit, OnDestroy {
               } else if (element.action == 'change') {
                 let baseLineValueField = findObjectByKey(
                   this.gridsterPolicy['body'],
-                  `baselineValue${index}`
+                  `baselineValue${index}`,
                 );
                 if (element.value == 'fixedvalue') {
                   baseLineValueField.edit.isEditable = true;
@@ -917,21 +926,19 @@ export class DetailViewModalComponent implements OnInit, OnDestroy {
               if (element.action == 'load') {
                 let mOp2Field = findObjectByKey(
                   this.gridsterPolicy['body'],
-                  'mOpApp1'
+                  'mOpApp1',
                 );
-                if (element.value && element.value != null) {
+                if (element.value != undefined && element.value != null) {
                   mOp2Field.edit.isEditable = true;
                   mOp2Field['1240'].edit.isEditable = true;
                 } else {
-                  if (mOp2Field) {
-                    mOp2Field.edit.isEditable = false;
-                    mOp2Field['1240'].edit.isEditable = false;
-                  }
+                  mOp2Field.edit.isEditable = false;
+                  mOp2Field['1240'].edit.isEditable = false;
                 }
               } else if (element.action == 'change') {
                 let mOp2Field = findObjectByKey(
                   this.gridsterPolicy['body'],
-                  'mOpApp1'
+                  'mOpApp1',
                 );
                 if (element.value && element.value != null) {
                   mOp2Field.edit.isEditable = true;
@@ -947,33 +954,85 @@ export class DetailViewModalComponent implements OnInit, OnDestroy {
             ) {
               let index = parseInt(
                 (element.changed.match(/\d+$/) || [])[0],
-                10
+                10,
               );
               if (element.action == 'change') {
                 let key = `groupBy${index}`;
                 let value = '';
                 let groupByField = findObjectByKey(
                   this.gridsterPolicy['body'],
-                  key
+                  key,
                 );
                 console.log(
                   'Groupby fields and changedKey',
                   `listTable groupBy '${element.changedKey}'`,
                   groupByField,
-                  element.changedKey,
-                  groupByField && element?.changedKey != null
+                  element,
+                  groupByField && element?.changedKey != null,
+                  element.value == null,
                 );
                 if (groupByField && element?.changedKey != null) {
                   groupByField.fValue = `listTable groupBy '${element.changedKey}'`;
-                  groupByField[
-                    '1240'
-                  ].fValue = `listTable groupBy '${element.changedKey}'`;
+                  groupByField['1240'].fValue =
+                    `listTable groupBy '${element.changedKey}'`;
                   this.commonService.setHardCodeAffected({
                     type: 'valuechange',
                     value: `listTable groupBy '${element.changedKey}'`,
                     // valueOptions: options,
                     key: key,
                   });
+                }
+                if (element.value == null) {
+                  groupByField.fValue = '';
+                  groupByField['1240'].fValue = '';
+                  this.commonService.setHardCodeAffected({
+                    type: 'valuechange',
+                    value: '',
+                    // valueOptions: options,
+                    key: key,
+                  });
+                }
+              }
+            } else if (
+              /^showLabel\d+$/.test(element.changed) &&
+              WIDGET_AFFECTED_KEYS.includes(element.type)
+            ) {
+              let index = parseInt(
+                (element.changed.match(/\d+$/) || [])[0],
+                10,
+              );
+              if (element.action == 'change') {
+                let labelName = findObjectByKey(
+                  this.gridsterPolicy['body'],
+                  `labelName${index}`,
+                );
+                if (element.value == false) {
+                  labelName.edit.isEditable = false;
+                  labelName['1240'].edit.isEditable = false;
+                  labelName.fValue = '';
+                  labelName['1240'].fValue = '';
+                  console.log('This is the labelname affected code', labelName);
+                  this.commonService.setHardCodeAffected({
+                    type: 'valuechange',
+                    value: '',
+                    key: `labelName${index}`,
+                  });
+                } else if (element.value == true) {
+                  labelName.edit.isEditable = true;
+                  labelName['1240'].edit.isEditable = true;
+                }
+              } else if ((element.action = 'load')) {
+                let labelName = findObjectByKey(
+                  this.gridsterPolicy['body'],
+                  `labelName${index}`,
+                );
+                // console.log("This is the labelName object",labelName,element)
+                if (element.value == false || element.value == null) {
+                  labelName.edit.isEditable = false;
+                  labelName['1240'].edit.isEditable = false;
+                } else if (element.value == true) {
+                  labelName.edit.isEditable = true;
+                  labelName['1240'].edit.isEditable = true;
                 }
               }
             }
@@ -995,14 +1054,14 @@ export class DetailViewModalComponent implements OnInit, OnDestroy {
       .pipe(
         filter((element: string) => {
           return element != undefined && element.includes('container');
-        })
+        }),
       )
       .subscribe((element: string) => {
         console.log(
           '$GRIDINIT ',
           element,
           this.gridInits,
-          this.numberOfGridsForLoaderInit
+          this.numberOfGridsForLoaderInit,
         );
         if (element == 'containerInit') {
           this.numberOfGridsForLoaderInit += 1;
@@ -1018,13 +1077,13 @@ export class DetailViewModalComponent implements OnInit, OnDestroy {
             console.log('Stop the loader now', this.timeOutId);
             if (this.collectionType == true) {
               let genericGrids = Object.keys(
-                this.entireCommonViewMap?.view?.body
+                this.entireCommonViewMap?.view?.body,
               ).length;
 
               let typeSpecificGrids = 0;
               if (this.entireTypeViewMap) {
                 typeSpecificGrids = Object.keys(
-                  this.entireTypeViewMap?.view?.body
+                  this.entireTypeViewMap?.view?.body,
                 ).length;
               }
               if (
@@ -1104,7 +1163,7 @@ export class DetailViewModalComponent implements OnInit, OnDestroy {
   }
   findMatchingFields(
     policy: { [key: string]: FieldInterface },
-    keys: string[]
+    keys: string[],
   ): { [key: string]: FieldInterface }[] {
     let result: { [key: string]: FieldInterface }[] = []; // Result is now an array of objects
 
@@ -1146,17 +1205,17 @@ export class DetailViewModalComponent implements OnInit, OnDestroy {
     const differingValue = getNewValuesForDifferingKeys(
       formValues.oldValue,
       formValues.newValue,
-      false
+      false,
     );
 
     let keys = Object.keys(differingValue);
     let matchingFields = this.findMatchingFields(
       this.genericGridsterPolicy['body'],
-      keys
+      keys,
     );
     if (keys.length > 0) {
       matchingFields = matchingFields.concat(
-        this.findMatchingFields(this.gridsterPolicy['body'], keys)
+        this.findMatchingFields(this.gridsterPolicy['body'], keys),
       );
     }
     let errorMsg = FAILURE;
@@ -1173,7 +1232,7 @@ export class DetailViewModalComponent implements OnInit, OnDestroy {
           policyItem,
           differingValue,
           key,
-          this.snackBar
+          this.snackBar,
         );
         if (errorMsg === FAILURE) return;
       }
@@ -1212,7 +1271,7 @@ export class DetailViewModalComponent implements OnInit, OnDestroy {
                   error = true;
                   this.snackBar.openFromComponent(
                     ToasterComponent,
-                    showAPIStatus([], d.message, 'write')
+                    showAPIStatus([], d.message, 'write'),
                   );
                 }
               });
@@ -1224,12 +1283,12 @@ export class DetailViewModalComponent implements OnInit, OnDestroy {
                 if (developerMode == true && developerAccess == false) {
                   developerMode = false;
                   this.commonService.setDeveloperModeSubscription(
-                    developerMode
+                    developerMode,
                   );
                 }
                 this.snackBar.openFromComponent(
                   ToasterComponent,
-                  showAPIStatus(result.data, result.message)
+                  showAPIStatus(result.data, result.message),
                 );
                 console.log('result.data ', result);
                 this.selectedWidgets.push(result?.data[0]?.data?._id);
@@ -1261,24 +1320,24 @@ export class DetailViewModalComponent implements OnInit, OnDestroy {
                 showAPIStatus(
                   [],
                   result.data[apiResponse.failedIndex || 0].message,
-                  'write'
-                )
+                  'write',
+                ),
               );
             }
           },
           (error) => {
             this.snackBar.openFromComponent(
               ToasterComponent,
-              showAPIStatus([], error.error.message)
+              showAPIStatus([], error.error.message),
             );
-          }
+          },
         );
       }
       console.log('Add Record has been called');
     } else {
       this.snackBar.openFromComponent(
         ToasterComponent,
-        showAPIStatus([], 'No data to save', 'write')
+        showAPIStatus([], 'No data to save', 'write'),
       );
     }
   }
@@ -1301,7 +1360,7 @@ export class DetailViewModalComponent implements OnInit, OnDestroy {
     let data: any = {};
 
     data[dashboardData.canvasKey] = this.alreadyAddedWidgetsInArray.concat(
-      this.selectedWidgets
+      this.selectedWidgets,
     );
 
     //!TEMPORARY FIX OF ARRAY OF ARRAY INSERTING IN CANVAS KEY IN DASHBOARD
@@ -1348,7 +1407,7 @@ export class DetailViewModalComponent implements OnInit, OnDestroy {
         } else {
           this.showToaster(
             { isError: true },
-            result.data[apiResponse.failedIndex || 0].message
+            result.data[apiResponse.failedIndex || 0].message,
           );
         }
       },
@@ -1358,9 +1417,9 @@ export class DetailViewModalComponent implements OnInit, OnDestroy {
         }
         this.showToaster(
           { isError: true },
-          'Failed to add widget. Please try again.'
+          'Failed to add widget. Please try again.',
         );
-      }
+      },
     );
   }
 
@@ -1375,7 +1434,7 @@ export class DetailViewModalComponent implements OnInit, OnDestroy {
       selectedWidgets,
       this.collection,
       selectedModal,
-      widgetField
+      widgetField,
     );
     let source = '';
     for (const obj in widgetField) {
@@ -1411,9 +1470,9 @@ export class DetailViewModalComponent implements OnInit, OnDestroy {
           this.isLoading = false;
           this.showToaster(
             { isError: true },
-            'Failed to add widget. Please try again.'
+            'Failed to add widget. Please try again.',
           );
-        }
+        },
       );
     });
   }
@@ -1486,13 +1545,13 @@ export class DetailViewModalComponent implements OnInit, OnDestroy {
       (error) => {
         this.showToaster(
           { isError: true },
-          'Failed to add widget. Please try again.'
+          'Failed to add widget. Please try again.',
         );
         this.commonService.setGraphicData({
           isLoading: false,
           data: null,
         });
-      }
+      },
     );
   }
 
@@ -1578,21 +1637,21 @@ export class DetailViewModalComponent implements OnInit, OnDestroy {
         } else {
           this.showToaster(
             { isError: true },
-            result.data[apiResponse.failedIndex || 0].message
+            result.data[apiResponse.failedIndex || 0].message,
           );
         }
       },
       (error) => {
         this.showToaster(
           { isError: true },
-          'Failed to add widget. Please try again.'
+          'Failed to add widget. Please try again.',
         );
         this.commonService.setGraphicData({
           isLoading: false,
           data: null,
         });
         console.log('!! error from write', error);
-      }
+      },
     );
   }
 
@@ -1627,12 +1686,12 @@ export class DetailViewModalComponent implements OnInit, OnDestroy {
   }
   insertWidgetsIntoViewMap(viewMapObjects: any) {
     let viewMapUpdated = structuredClone(
-      this.dialogData.addWidgetData.dashboard.viewMap.view
+      this.dialogData.addWidgetData.dashboard.viewMap.view,
     );
     this.viewMapHelperFunction(
       viewMapUpdated.body,
       this.dialogData.addWidgetData.dashboard.canvasKey,
-      viewMapObjects
+      viewMapObjects,
     );
 
     const userCredentials = this.commonService.getUserCredentials();
@@ -1665,16 +1724,16 @@ export class DetailViewModalComponent implements OnInit, OnDestroy {
         } else {
           this.showToaster(
             { isError: true },
-            result.data[apiResponse.failedIndex || 0].message
+            result.data[apiResponse.failedIndex || 0].message,
           );
         }
       },
       (error) => {
         this.showToaster(
           { isError: true },
-          'Failed to add widget. Please try again.'
+          'Failed to add widget. Please try again.',
         );
-      }
+      },
     );
   }
   showToaster(toasterData: any, title: string) {
@@ -1757,7 +1816,7 @@ export class DetailViewModalComponent implements OnInit, OnDestroy {
     fieldviews_id: string[],
     isGeneric?: boolean,
     element?: FieldInterface,
-    tabKeys?: any
+    tabKeys?: any,
   ) {
     let newFieldFormat = newGETFormat(projection, '', [], query, '', '', '');
     const userCredentials = this.commonService.getUserCredentials();
@@ -1817,14 +1876,14 @@ export class DetailViewModalComponent implements OnInit, OnDestroy {
             this.genericFieldViews = result.result.fieldView;
             this.genericdata = result.result.data || {};
             this.genericGridsterPolicy = structuredClone(
-              this.genericViewMap
+              this.genericViewMap,
             ) as any;
 
             this.makePolicy(
               this.genericGridsterPolicy,
               this.genericFields,
               this.genericFieldViews,
-              this.genericdata
+              this.genericdata,
             );
             console.log('$POLICY G', this.genericGridsterPolicy);
             this.restoreLayoutOfGenericPolicy();
@@ -1837,7 +1896,7 @@ export class DetailViewModalComponent implements OnInit, OnDestroy {
               this.gridsterPolicy,
               this.fields,
               this.fieldViews,
-              this.data
+              this.data,
             );
             this.restoreLayoutOfTypePolicy();
           }
@@ -1849,7 +1908,7 @@ export class DetailViewModalComponent implements OnInit, OnDestroy {
           this.commonService.setMagicModeLoaderListener(false);
 
           this.isLoading = false;
-        }
+        },
       );
     } else {
       this.isLoading = false;
@@ -1876,7 +1935,7 @@ export class DetailViewModalComponent implements OnInit, OnDestroy {
       0,
       0,
       0,
-      this.commonService
+      this.commonService,
     );
 
     //  policy['body'] = structuredClone(this.viewMap.body) as any;
@@ -1893,7 +1952,7 @@ export class DetailViewModalComponent implements OnInit, OnDestroy {
       null,
       null,
       null,
-      'body'
+      'body',
     );
     //
   }
@@ -1909,7 +1968,7 @@ export class DetailViewModalComponent implements OnInit, OnDestroy {
       this.genericGridsterPolicy['body'],
       '1240',
       26,
-      []
+      [],
     );
 
     const isMagicEnabled = this.isMagicModeEnabled;
@@ -1920,7 +1979,7 @@ export class DetailViewModalComponent implements OnInit, OnDestroy {
         rowsBasedOnValRepresentation,
         '1240',
         isMagicEnabled,
-        this.commonService
+        this.commonService,
       );
       const maxHeight = Math.max(output.maxHeight[0], output.maxHeight[1]);
       containerObject['1240'].layout.rows = Math.ceil(maxHeight * 1.5) + 3;
@@ -1935,7 +1994,7 @@ export class DetailViewModalComponent implements OnInit, OnDestroy {
         this.gridsterPolicy['body'],
         '1240',
         26,
-        []
+        [],
       );
       const isMagicEnabled = this.isMagicModeEnabled;
 
@@ -1946,7 +2005,7 @@ export class DetailViewModalComponent implements OnInit, OnDestroy {
           rowsBasedOnValRepresentation,
           '1240',
           isMagicEnabled,
-          this.commonService
+          this.commonService,
         );
         const maxHeight = Math.max(output.maxHeight[0], output.maxHeight[1]);
         containerObject['1240'].layout.rows = Math.ceil(maxHeight * 1.5) + 5;

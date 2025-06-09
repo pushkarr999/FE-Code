@@ -18,6 +18,7 @@ import {
   VISIBILITY_ENUM,
   REV_VAL_REPRESENTATION,
   AFFECTED_ACTION,
+  HARDCODE_AFFECTED,
 } from 'src/app/utilities/constants/constants';
 import {
   isPresent,
@@ -58,6 +59,7 @@ export class TextboxComponent implements ControlValueAccessor, OnDestroy {
   oldValue!: string;
   changeTimeout!: ReturnType<typeof setTimeout>;
   hide!: boolean;
+  hardcodeAffectedSubscription!: Subscription;
 
   constructor(
     private commonService: CommonService,
@@ -67,6 +69,8 @@ export class TextboxComponent implements ControlValueAccessor, OnDestroy {
     if (this.tableCardAffectedChangesSubscription) {
       this.tableCardAffectedChangesSubscription.unsubscribe();
     }
+    if (this.hardcodeAffectedSubscription)
+      this.hardcodeAffectedSubscription.unsubscribe;
   }
   ngOnInit() {
     // console.log('element in textbox', this.element, this.element.help);
@@ -76,6 +80,37 @@ export class TextboxComponent implements ControlValueAccessor, OnDestroy {
     }
 
     this.oldValue = structuredClone(this.element.fValue);
+    let objectKeys = Object.keys(HARDCODE_AFFECTED);
+    let isHardCodeAffected = false;
+    for (let key of objectKeys) {
+      if (HARDCODE_AFFECTED[key].change.includes(this.element.key)) {
+        isHardCodeAffected = true;
+      }
+    }
+    if (isHardCodeAffected) {
+      this.hardcodeAffectedSubscription = this.commonService
+        .getHardCodeAffected()
+        .subscribe((value: any) => {
+          if (value.type == 'valuechange' && value.key == this.element.key) {
+            console.log('HARDCODE EFFECTED FOUND', value);
+            this.element.fValue = value.value;
+            this.element['1240'].fValue = value.value;
+            // this.selectedElement.fValue = value.value;
+            // this.selectedElement['1240'].fValue = value.value;
+            this.onChange(value.value);
+            this.valueChange.emit({
+              value: value.value,
+              key: this.element.key,
+            });
+            // this.getModel = value.value;
+            // if (typeof value.value == 'object') {
+            //   this.getModel = JSON.stringify(value.value, null, 2);
+            // } else {
+            //   this.getModel = value.value;
+            // }
+          }
+        });
+    }
 
     if (
       this.element.valRepresentation == 29 ||
