@@ -60,7 +60,7 @@
     }}
   </div>
 
-  <mat-icon
+  <!-- <mat-icon
     *ngIf="
       numberOfChilds == 0 &&
       !onMouseOverToggle &&
@@ -70,7 +70,20 @@
     "
     [svgIcon]="'noData'"
     class="emptyPage"
-  ></mat-icon>
+  ></mat-icon> -->
+
+  <div
+    *ngIf="
+      numberOfChilds == 0 &&
+      !onMouseOverToggle &&
+      !magicModeEnabled &&
+      !id &&
+      this.gridKey != 'header'
+    "
+    class="emptyPage"
+  >
+    No Data Found
+  </div>
   <!-- trackBy: trackByFieldViewId -->
   <!-- item &&
   item.value &&
@@ -206,7 +219,11 @@
             (VAL_REPRESENTATION[item.value['1240'].valRepresentation] ===
               'BUTTON' ||
               VAL_REPRESENTATION[item.value['1240'].valRepresentation] ===
-                'MODAL_BUTTON')
+                'MODAL_BUTTON' ||
+              VAL_REPRESENTATION[item.value['1240'].valRepresentation] ===
+                'BLUE_FILLED_BUTTON' ||
+              VAL_REPRESENTATION[item.value['1240'].valRepresentation] ===
+                'BLUE_OUTLINE_BUTTON')
           "
           (click)="selectItem(item.key, '', $event)"
           [ngClass]="{

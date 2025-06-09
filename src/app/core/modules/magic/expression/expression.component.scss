@@ -13,7 +13,7 @@
   border: 1px solid var(--chip-border-color);
   border-radius: 1rem;
   padding: 0rem 0.75rem;
-  background-color: var(--chip-background-color);
+  // background-color: var(--chip-background-color);
   height: 1.5rem;
   overflow: hidden;
   width: max-content;
@@ -57,7 +57,8 @@
   }
 }
 .expressionContainerUC {
-  background-color: #ffffff;
+  // background-color: #ffffff;
+  background-color: var(--modal-body-color);
   // height: 100%;
   // width: 100%;
 

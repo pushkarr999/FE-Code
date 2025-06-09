@@ -56,6 +56,9 @@ import { LISTVIEW_FIELDVIEW } from 'src/app/utilities/constants/headerConstants'
   styleUrls: ['./list-view-component.component.scss'],
 })
 export class ListViewComponent implements OnInit {
+  headerGrid: string =
+    "'name . . . . . actionButton addButton' 'searchBox searchBox searchBox searchBox . . . paginator'";
+
   tableData: { [key: string]: any } = {};
   resourceCount: number = 150;
   resourcePerPage: number = 50;
@@ -1013,36 +1016,38 @@ export class ListViewComponent implements OnInit {
           this.gridsterPolicy['header'] = structuredClone(
             this.viewMap.header,
           ) as any;
-          makeGridsterPolicy(
+          // makeGridsterPolicy(
+          //   this.gridsterPolicy['header'],
+          //   result.result.fields,
+          //   result.result.fieldView || [],
+          //   result.result.data,
+          //   this.resourceCount, //pass deviceCount here
+          //   this.resourcePerPage, //pass items per page hardcode 50
+          //   this.activePage, //always first page is 1 while init
+          //   this.commonService
+          // );
+
+          makeHeaderPolicy(
             this.gridsterPolicy['header'],
-            result.result.fields,
-            result.result.fieldView || [],
+            LISTVIEW_FIELDVIEW,
             result.result.data,
             this.resourceCount, //pass deviceCount here
             this.resourcePerPage, //pass items per page hardcode 50
-            this.activePage, //always first page is 1 while init
-            this.commonService,
+            this.activePage,
+            { name: this.collection, id: this.collectionId },
+            this.viewMap['body'],
           );
-
-          // makeHeaderPolicy(
-          //   this.gridsterPolicy['header'],
-          //   LISTVIEW_FIELDVIEW,
-          //   result.result.data,
-          //   this.resourceCount, //pass deviceCount here
-          //   this.resourcePerPage, //pass items per page hardcode 50
-          //   this.activePage,
-          //   this.collection
-          // );
         } else {
-          // makeHeaderPolicy(
-          //   this.gridsterPolicy['header'],
-          //   LISTVIEW_FIELDVIEW,
-          //   result.result.data,
-          //   this.resourceCount, //pass deviceCount here
-          //   this.resourcePerPage, //pass items per page hardcode 50
-          //   this.activePage,
-          //   this.collection
-          // );
+          makeHeaderPolicy(
+            this.gridsterPolicy['header'],
+            LISTVIEW_FIELDVIEW,
+            result.result.data,
+            this.resourceCount, //pass deviceCount here
+            this.resourcePerPage, //pass items per page hardcode 50
+            this.activePage,
+            { name: this.collection, id: this.collectionId },
+            this.viewMap['body'],
+          );
           for (let headerKey in this.gridsterPolicy['header']) {
             if (
               this.gridsterPolicy['header'][headerKey]['1240'] != undefined &&
@@ -1569,7 +1574,7 @@ export class ListViewComponent implements OnInit {
     if (!this.isMagicModeEnabled) {
       element['collection'] = this.collection;
       const openDialog = this.dialog.open(AddRecourceModalComponent, {
-        height: '75vh',
+        height: '80vh',
         width: '60vw',
         data: element,
       });
@@ -1581,7 +1586,7 @@ export class ListViewComponent implements OnInit {
       element['collection'] = this.collection;
       element['useImport'] = true;
       const openDialog = this.dialog.open(AddRecourceModalComponent, {
-        height: '75vh',
+        height: '80vh',
         width: '60vw',
         data: element,
       });

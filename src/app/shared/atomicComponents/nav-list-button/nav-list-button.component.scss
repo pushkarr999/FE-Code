@@ -49,6 +49,10 @@ spacer {
   line-height: var(--accordion-header-line-height);
   font-weight: var(--accordion-header-font-weight);
   color: inherit;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  overflow: hidden;
+  max-width: 21ch;
   margin: 0 4px;
   // margin-left: 0.25rem !important;
 }

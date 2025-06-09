@@ -399,6 +399,7 @@ export class NavListButtonComponent {
   expansionPanelIcon: FieldInterface = {
     key: 'expansionPanel',
     1240: {
+      isVisible: true,
       fValue: 'plusSign',
       theme: {
         height: '10px',

@@ -34,7 +34,8 @@ input[type="checkbox"]:disabled {
   // justify-content: space-between;
   align-items: center;
   font-family: Poppins;
-  color: #6c757d;
+  color: var(--global-label-color);
+  // color: #6c757d;
   font-size: 0.75rem;
 }
 .labelAndIcon {
@@ -85,14 +86,19 @@ input:hover + .slider:before {
   background-color: #f8f9fa;
 }
 .checked {
-  background-color: #326ee9;
+  // background-color: #326ee9;
+  transition: background-color 0.3s ease;
+  background: linear-gradient(270deg, #1c3e83 0%, #326ee9 100%) !important;
 }
 
 input:focus + .slider {
-  box-shadow: 0 0 1px #326ee9;
+  // box-shadow: 0 0 1px #326ee9;
+  background: linear-gradient(270deg, #1c3e83 0%, #326ee9 100%) !important;
 }
 input + .slider {
-  box-shadow: 0 0 1px #aeb0b4;
+  // box-shadow: 0 0 1px #aeb0b4;
+  transition: background-color 0.3s ease;
+  background: linear-gradient(90deg, #6c757d 19.77%, #c4d4e3 74.42%);
 }
 
 // input:checked + .slider:before {
@@ -108,7 +114,8 @@ input + .slider {
 }
 
 .switch input:disabled + .slider {
-  background-color: #dee2e6;
+  // background-color: #dee2e6;
+  background: linear-gradient(90deg, #dee2e6 19.77%, #c1c9d1 74.42%);
   cursor: not-allowed !important;
 }
 
@@ -142,5 +149,6 @@ input + .slider {
 
 .captionValue {
   color: inherit;
-  color: #495057;
+  // color: #495057;
+  color: var(--global-value-color);
 }

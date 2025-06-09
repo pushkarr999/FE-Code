@@ -407,7 +407,7 @@ export class FilterComponent {
           let overlayRef = this.trigger?._overlayRef?._pane;
           if (overlayRef) {
             // Modify the position of the menu by setting the left property
-            overlayRef.style.left = `${leftPosition}px`;
+            overlayRef.style.left = `${0}px`;
             overlayRef.style.position = 'fixed';
             // overlayRef.style.top = `${topPosition+14}px`;
           }
@@ -450,7 +450,8 @@ export class FilterComponent {
           let overlayRef = trigger._overlayRef._pane;
           if (overlayRef) {
             // Modify the position of the menu by setting the left property
-            overlayRef.style.left = `${leftPosition}px`;
+            overlayRef.style.left = `${270}px`;
+            overlayRef.style.top = `${171}px`;
             overlayRef.style.position = 'fixed';
           }
         }, 0);
@@ -487,7 +488,7 @@ export class FilterComponent {
       this.apiData['expr_user'] = this.policy.expr.user;
     }
     const openDialog = this.dialog.open(SearchSeeMoreComponent, {
-      height: '75vh',
+      height: '80vh',
       width: '60vw',
       data: {
         data: this.apiData,
@@ -1298,6 +1299,8 @@ export class FilterComponent {
     );
     if (overlayPane) {
       (overlayPane as HTMLElement).style.marginTop = '20px';
+      (overlayPane as HTMLElement).style.left = '269px';
+      (overlayPane as HTMLElement).style.position = 'fixed';
     }
     // this.commonService.setFilterMenuOpen();
     if (!this.isMagicModeEnabled) this.getViewMap('');

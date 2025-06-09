@@ -3,7 +3,7 @@
 
   <div class="headerdetailView" *ngIf="!isMagicModeEnabled">
     <!-- <app-loader style="margin: 50%" *ngIf="isLoading"></app-loader> -->
-    <app-ui-builder
+    <!-- <app-ui-builder
       [bgColor]="'#fff'"
       *ngIf="genericGridsterPolicy['header']"
       [gridstackOptions]="gridstackHeaderOptions"
@@ -13,7 +13,13 @@
       [viewMap]="viewMap"
       [viewMapId]="genericViewMapId"
       [totalColumns]="12"
-    ></app-ui-builder>
+    ></app-ui-builder> -->
+    <app-ui-view
+      *ngIf="genericdata"
+      [gridsterPolicy]="genericGridsterPolicy['header']"
+      [gridTemplate]="headerGrid"
+      [viewType]="2"
+    ></app-ui-view>
   </div>
 
   <div class="bodydetailView">
@@ -34,7 +40,6 @@
       }"
       class="unselectedOverlay"
       [autoHeight]="true"
-      [bgColor]="'#FFFFFF'"
       [tabContainer]="true"
       [gridsterPolicy]="genericGridsterPolicy['body']"
       *ngIf="isPolicyPresent(genericGridsterPolicy['body'])"

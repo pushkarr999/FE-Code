@@ -79,7 +79,9 @@ export const makeHeaderPolicy = (
   resourceCount?: number,
   resourcePerPage?: number,
   activePage?: number,
-  collection?: string,
+  collection?: any,
+  BodyPolicy?: { [key: string]: FieldInterface },
+  viewType?: number,
 ) => {
   console.log(
     '$MAKE HEADER POLICY ',
@@ -98,34 +100,48 @@ export const makeHeaderPolicy = (
     if (key?.includes('searchBox')) {
       key = 'searchBox';
     }
-    field = { ...field, ...LISTVIEW_FIELDVIEW[key + ''] };
+    field = { ...field, ...fieldViews[key + ''] };
     field.fValue = data[key + ''];
-
+    console.log('$FIVLWIS ');
     if (key?.includes('paginator')) {
       field.itemCount = resourceCount;
       field.itemPerPage = resourcePerPage;
       field.pageNumber = activePage;
     }
+    const importCollection = ['devices', 'widgets', 'reports'];
     if (key?.includes('addButton')) {
-      const importCollection = ['devices', 'widgets', 'reports'];
-      if (importCollection.includes(collection + '')) {
+      if (importCollection.includes(collection.name + '')) {
+        console.log('$makeHeader ', collection);
         // field.name = 'Add';
-        if (
-          (field &&
-            field.cta &&
-            field.cta['click'] &&
-            field.cta['click'].detail &&
-            field.cta['click'].detail?.url) ||
-          (field['1240'].cta &&
-            field['1240'].cta['click'] &&
-            field['1240'].cta['click'].detail &&
-            field['1240'].cta['click'].detail?.url)
-        ) {
-          (field as any).cta['click'].detail.url = 'importResourceModal';
-          field['1240'].cta.click.detail.url = 'importResourceModal';
-        }
+        (field as any)['1240'].cta = {
+          click: {
+            type: 0,
+            detail: {
+              url: 'importResourceModal',
+            },
+          },
+        };
+      } else {
+        (field as any)['1240'].cta = {
+          click: {
+            type: 1,
+            detail: {
+              url: 'import',
+              view: 'detail',
+              data: {
+                params: {
+                  resourceId: 'addRecord',
+                  collection: {
+                    key: collection.name,
+                    _id: collection.id,
+                  },
+                },
+              },
+            },
+          },
+        };
       }
-      if (collection?.includes('users')) {
+      if (collection.name?.includes('users')) {
         field.name = 'Invite';
         if (
           (field &&
@@ -138,13 +154,53 @@ export const makeHeaderPolicy = (
             field['1240'].cta['click'].detail &&
             field['1240'].cta['click'].detail?.url)
         ) {
-          (field as any).cta['click'].detail.url = 'inviteModal';
-          field['1240'].cta.click.detail.url = 'inviteModal';
+          // (field as any).cta['click'].detail.url = 'inviteModal';
+          field['1240'].cta = {
+            click: {
+              type: 0,
+              detail: {
+                url: 'inviteModal',
+              },
+            },
+          };
         }
       }
-    }
-    if (key?.includes('actionButton')) {
+    } else if (key?.includes('save')) {
+      if (!importCollection.includes(collection.name + '')) {
+        console.log('$makeHeader ', collection);
+        // field.name = 'Add';
+        (field as any)['1240'].cta = {
+          click: {
+            type: 0,
+            detail: {
+              url: 'addRecord',
+            },
+          },
+        };
+      }
+    } else if (key?.includes('actionButton')) {
+      const bodyKey = Object.keys(BodyPolicy || {});
+      let checkFieldviewId;
+      if (BodyPolicy) {
+        let tableKeys = Object.keys(BodyPolicy[bodyKey[0]]?.childs || {});
+        // BodyPolicy[bodyKey[0]]?.childs?.forEach(())
+        tableKeys.forEach((tableKey: string) => {
+          if (
+            BodyPolicy[bodyKey[0]]?.childs &&
+            (BodyPolicy as any)[bodyKey[0]]?.childs[tableKey].key == 'check'
+          ) {
+            checkFieldviewId = (BodyPolicy as any)[bodyKey[0]]?.childs[tableKey]
+              .fieldviews_id;
+          }
+        });
+      }
+      console.log('BodyPolicy ', BodyPolicy, bodyKey);
+      field.affected[0].dependentFields = [
+        checkFieldviewId,
+        (BodyPolicy as any)[bodyKey[0]].fieldviews_id,
+      ];
       const childKeys = Object.keys(field.childs || {});
+      (field as any)['1240'] = { ...field, ...field['1240'] };
       (field as any)['1240'].childs[childKeys[0]] = {
         ...(field as any).childs[childKeys[0]],
         ...fieldViews['removeButton'],

@@ -336,7 +336,9 @@
       <ng-container
         *ngIf="
           (widgetData?.series?.data?.length == 0 ||
-            widgetData == null || widgetData.length == 0 || isError) &&
+            widgetData == null ||
+            widgetData.length == 0 ||
+            isError) &&
           isCard
         "
       >

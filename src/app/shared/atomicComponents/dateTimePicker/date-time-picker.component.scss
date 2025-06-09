@@ -1,7 +1,8 @@
 .dateTimeContainer {
   display: flex;
   font-size: 12px;
-  color: #6c757d;
+  // color: #6c757d;
+  color: var(--global-label-color);
   font-family: Poppins;
 
   .dateTimeLabel {
@@ -152,12 +153,14 @@
     --mdc-outlined-text-field-focus-outline-color: var(
       --textbox-border-active-color
     );
-    --mdc-outlined-text-field-outline-color: var(--textbox-border-color);
+    --mdc-outlined-text-field-outline-color: var(
+      --global-outline-color-enabled
+    );
     --mdc-outlined-text-field-hover-outline-color: var(
       --textbox-border-hover-color
     );
     --mdc-outlined-text-field-disabled-outline-color: var(
-      --textbox-border-disabled-color
+      --global-outline-color-disabled
     );
   }
   ::ng-deep .mat-mdc-form-field-flex {
@@ -285,7 +288,8 @@
 
 .inputBoxValue {
   font-size: 0.75rem;
-  color: #495057 !important;
+  // color: #495057 !important;
+  color: var(--global-value-color) !important;
   // color: #6c757d !important;
 }
 

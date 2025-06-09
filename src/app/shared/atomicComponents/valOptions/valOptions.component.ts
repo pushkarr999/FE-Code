@@ -303,7 +303,10 @@ export class ValOptionsComponent implements OnInit, AfterViewInit {
     let developerAccess = this.commonService.getDeveloperAccess();
     if (developerMode == true && developerAccess == false) {
       developerMode = false;
+      this.isDeveloperMode = false;
       this.commonService.setDeveloperModeSubscription(developerMode);
+    } else {
+      this.isDeveloperMode = developerMode;
     }
   }
   ngAfterViewInit(): void {

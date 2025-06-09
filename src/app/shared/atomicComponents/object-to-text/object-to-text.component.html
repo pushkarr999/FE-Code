@@ -125,7 +125,7 @@
           element.visibility != VISIBILITY_ENUM['LABEL']))
     "
     [customToolTip]="headerTooltipText != undefined ? headerTooltipText : ''"
-    style="cursor: text"
+    style="cursor: text; color: var(--global-value-color) !important"
     [ngClass]="{
       labelWithIcon: visibility == 0,
       value: visibility != 0,

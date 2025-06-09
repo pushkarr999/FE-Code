@@ -12,16 +12,16 @@
 }
 
 ::-webkit-scrollbar {
-  width: 6px;
+  width: 4px;
   flex-shrink: 0;
 }
 /* Track */
 ::-webkit-scrollbar-track {
-  background: white;
+  background: var(--global-scroll-background);
 }
 /* Handle */
 ::-webkit-scrollbar-thumb {
-  background: #e1e4ea;
+  background: var(--global-scroll-thumb-color);
   border-radius: 12px;
 }
 
@@ -154,12 +154,21 @@
 .emptyPage {
   height: 100%;
   width: 100%;
-
-  top: 30%;
+  top: 22%;
   left: 30%;
   position: relative;
   height: 40%;
   width: 40%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: Poppins;
+  font-weight: 500;
+  font-size: 14px;
+  line-height: 130%;
+  letter-spacing: 0%;
+  text-align: center;
+  color: #6c757d;
 }
 
 .overflow-y__auto {

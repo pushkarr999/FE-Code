@@ -16,7 +16,7 @@
 <!-- 👇 ERROR / EMPTY STATE -->
 <div
   class="noDataFound"
-  [ngStyle]="{ top: dataFetched ? '-100%' : '0', width: '100%' }"
+  [ngStyle]="{ top: dataFetched ? '-100%' : '0' }"
   *ngIf="isError || widgetOptions?.series?.data?.length == 0"
 >
   <!-- {{isError}} -->

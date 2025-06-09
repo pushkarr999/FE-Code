@@ -16,14 +16,15 @@
   top: 17%;
   max-width: 260px;
   overflow-y: auto;
+  background: var(--navbar-body-color);
 }
 
 .body {
   height: calc(100% - 214px);
   padding-top: 20px;
   // padding-right: 3px;
-  background: #ffffff;
-  overflow: auto !important;
+  background: var(--navbar-body-color);
+  overflow-y: auto !important;
 }
 // .body::-webkit-scrollbar {
 //   width: 3px !important;
@@ -36,13 +37,13 @@
 
 /* Outer track of the scrollbar */
 .body::-webkit-scrollbar-track {
-  background: rgba(255, 255, 255, 0.5); /* Transparent white */
+  background: var(--navbar-scroll-background); /* Transparent white */
   border-radius: 10px; /* Optional: smooth rounded corners */
 }
 
 /* Inner thumb (draggable part) */
 .body::-webkit-scrollbar-thumb {
-  background-color: #e1e4ea; /* Light gray color */
+  background-color: var(--navbar-scroll-thumb-color); /* Light gray color */
   width: 3px; /* Thumb width */
   border-radius: 10px; /* Optional: smooth rounded corners */
   border: 3px solid transparent; /* Creates the effect of thumb being 3px wide inside the track */
@@ -58,7 +59,7 @@
   height: 100%;
 }
 .footer {
-  height: 128px;
+  height: 130px;
   box-shadow: 0px -1px 4px 0px #00000029;
   z-index: 1000;
   position: relative;

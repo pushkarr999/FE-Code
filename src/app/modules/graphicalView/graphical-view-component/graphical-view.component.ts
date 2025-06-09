@@ -1,5 +1,6 @@
 import {
   compareUrlAndObject,
+  makeHeaderPolicy,
   removeFromViewMap,
   returnAPIStatus,
   showAPIStatus,
@@ -43,12 +44,14 @@ import {
 import BreadcrumbInterface from 'src/app/utilities/interfaces/breadcrumb.interface';
 import FieldInterface from 'src/app/utilities/interfaces/field.interface';
 import { FullScreenComponent } from 'src/app/shared/atomicComponents/full-screen/full-screen.component';
+import { GRAPHICAL_FIELVIEW } from 'src/app/utilities/constants/headerConstants';
 @Component({
   selector: 'app-graphical-view-component',
   templateUrl: './graphical-view.component.html',
   styleUrls: ['./graphical-view.component.scss'],
 })
 export class GraphicalViewComponent implements OnInit, OnDestroy {
+  headerGrid: string = "'name name . addWidget toggle'";
   ctaListener!: Subscription;
   gridInitSubscription!: Subscription;
   widgetDeleteSubscription!: Subscription;
@@ -329,9 +332,49 @@ export class GraphicalViewComponent implements OnInit, OnDestroy {
           case 'saveDashboard':
             this.saveDashboard();
             break;
+          case 'toggleEditWidget':
+            this.toggleEditWidget(element);
+            break;
         }
       }
     }
+  }
+
+  toggleEditWidget(element: FieldInterface) {
+    console.log('this.dashBoardViewMap ', this.dashBoardViewMap);
+    const headerKeys = Object.keys(this.dashBoardViewMap.view['header']);
+    headerKeys.forEach((key: string) => {
+      const field = this.dashBoardViewMap.view['header'][key];
+
+      if (field.key == 'addWidget') {
+        if (element.fValue) {
+          field.name = 'Add';
+          field['1240'].fIcon = 'addIcon';
+          field['1240'].cta = {
+            click: {
+              type: 0,
+              detail: {
+                url: 'addWidgetModal',
+              },
+            },
+          };
+        } else {
+          field.name = 'Full Screen';
+          field['1240'].fIcon = 'fullscreen';
+          field['1240'].cta = {
+            click: {
+              detail: {
+                url: 'fullScreen',
+              },
+              type: 0,
+            },
+          };
+        }
+      }
+      if (field.key == 'saveDashboard') {
+        field['1240'].isVisible = element.fValue;
+      }
+    });
   }
   saveDashboard() {
     const fieldViews = this.commonService.getDashboardFieldViews();
@@ -580,6 +623,7 @@ export class GraphicalViewComponent implements OnInit, OnDestroy {
 
         this.dashBoardViewMap = structuredClone(this.viewMap);
         makeGridsterPolicy(
+          //
           this.dashBoardViewMap.view.header,
           dashboardsFields,
           this.allFieldViews,
@@ -651,7 +695,7 @@ export class GraphicalViewComponent implements OnInit, OnDestroy {
         existingWidgetDimension: this.getWidgetDimensions,
       };
       const addWidgetDialog = this.dialog.open(AddWidgetModalComponent, {
-        height: '75vh',
+        height: '80vh',
         width: '60vw',
         data: modalData,
       });
@@ -804,15 +848,15 @@ export class GraphicalViewComponent implements OnInit, OnDestroy {
           dashboardsFields.push(field);
         }
       });
-      makeGridsterPolicy(
+      makeHeaderPolicy(
         this.dashBoardViewMap.view.header,
-        dashboardsFields,
-        fieldViews,
+        GRAPHICAL_FIELVIEW,
         data,
+        0, //pass deviceCount here
+        0, //pass items per page hardcode 50
         0,
-        0,
-        0,
-        this.commonService,
+        { name: this.collection, id: this.collectionId },
+        this.dashBoardViewMap.view['body'],
       );
       Object.keys(this.dashBoardViewMap.view.header).forEach((headerKey) => {
         console.log(

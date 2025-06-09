@@ -18,6 +18,7 @@
     width: 100%;
     box-shadow: 0px 0px 4px 0px #00000029;
     position: relative;
+    background-color: #ffffff;
     .noAccess {
       display: flex;
       justify-content: center;
@@ -25,6 +26,7 @@
       height: 100%;
     }
     .tableHeaderHC {
+      background: #ffffff;
       display: flex;
       height: 100%;
       width: 100%;
@@ -33,6 +35,7 @@
       flex-wrap: wrap;
       opacity: 1;
       transition: opacity 0.5s ease-in-out;
+      border-radius: 6px;
       .external {
         display: flex;
         justify-content: space-between;

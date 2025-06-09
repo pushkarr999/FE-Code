@@ -175,6 +175,7 @@ export class ChangePasswordModalComponent {
     name: 'Forgot Password',
     key: 'forgotPassword',
     '1240': {
+      isVisible: true,
       name: 'Forgot Password',
       key: 'forgotPassword',
       theme: {
@@ -192,6 +193,7 @@ export class ChangePasswordModalComponent {
   };
   currentPasswordElement = {
     '1240': {
+      isVisible: true,
       valRepresentation: 29,
       layout: {
         rows: 1,
@@ -219,6 +221,7 @@ export class ChangePasswordModalComponent {
   };
   newPasswordElement = {
     '1240': {
+      isVisible: true,
       valRepresentation: 29,
       layout: {
         rows: 1,
@@ -252,6 +255,7 @@ export class ChangePasswordModalComponent {
     name: 'Update',
     key: 'Update',
     '1240': {
+      isVisible: true,
       name: 'Update',
       key: 'Update',
       fIcon: 'saveBlue',

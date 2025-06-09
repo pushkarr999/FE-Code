@@ -88,6 +88,7 @@
   .expressionBuilder {
     flex: 1;
     overflow: auto;
+    background-color: var(--modal-body-color);
     .expression {
       display: flex;
     }
@@ -102,7 +103,8 @@
     }
   }
   .headerUC {
-    background-color: #eaf1f8;
+    // background-color: #eaf1f8;
+    background-color: var(--modal-header-color);
     height: 2.5rem;
     display: flex;
     justify-content: space-between;
@@ -125,7 +127,8 @@
     }
   }
   .footer {
-    background-color: #ffffff;
+    // background-color: #ffffff;
+    background-color: var(--modal-footer-color);
     height: 2.5rem;
     display: flex;
     justify-content: space-between;

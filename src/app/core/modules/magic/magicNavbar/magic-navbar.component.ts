@@ -2478,9 +2478,11 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
   deleteFieldView() {
     this.alertModalPolicy['00000123']['1240']['name'] =
       'Are you sure you want to delete this fieldview?';
+    this.alertModalPolicy['00000123']['name'] =
+      'Are you sure you want to delete this fieldview?';
     const deleteFieldViewAlert = this.dialog.open(PopupComponent, {
-      height: '15rem', // 55rem
-      width: '28rem', // 35rem
+      height: '10rem', // 55rem
+      width: '20rem', // 35rem
       data: {
         key: 'Delete Field View',
         title: `Delete Fieldview`,
@@ -2495,12 +2497,14 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
         buttonStyle: {
           width: '4.5rem !important',
           'justify-content': 'space-evenly !important',
-          height: '2rem !important',
+          height: '24px !important',
           color: '#F36565',
           'border-radius': '4px !important',
           'padding-inline-start': '4px',
+          border: '1px solid #F36565 !important',
           position: 'absolute',
           right: '1.5rem',
+          // 'margin-top': '4px',
         },
         fType: 'deleteFieldView',
         modalPolicy: this.alertModalPolicy,
@@ -2667,9 +2671,11 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
   deleteField() {
     this.alertModalPolicy['00000123']['1240']['name'] =
       'Are you sure you want to delete this field?';
+    this.alertModalPolicy['00000123']['name'] =
+      'Are you sure you want to delete this field?';
     const deleteFieldAlert = this.dialog.open(PopupComponent, {
-      height: '15rem', // 55rem
-      width: '28rem', // 35rem
+      height: '10rem', // 55rem
+      width: '20rem', // 35rem
       data: {
         key: 'Delete Field',
         title: `Delete Field`,
@@ -2684,13 +2690,14 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
         buttonStyle: {
           width: '4.5rem !important',
           'justify-content': 'space-evenly !important',
-          height: '2rem !important',
+          height: '24px !important',
           color: '#F36565',
           'border-radius': '4px !important',
           'padding-inline-start': '4px',
-
+          border: '1px solid #F36565 !important',
           position: 'absolute',
           right: '1.5rem',
+          // 'margin-top': '4px',
         },
         fType: 'deleteField',
         modalPolicy: this.alertModalPolicy,
@@ -2956,8 +2963,8 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
   }
   openAdvanceProperties(activeTab: number) {
     const openMagicModal = this.dialog.open(MagicModalComponent, {
-      height: '75vh',
-      width: '75vw',
+      height: '80vh',
+      width: '65vw',
       data: {
         currentTab: activeTab,
         field: this.selectedElement,
@@ -2967,8 +2974,8 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
   openAdvanceViewMapProperties(activeTab: number) {
     const viewMapId = this.commonService.getViewDetails().viewMapId;
     const openMagicModal = this.dialog.open(MagicModalComponent, {
-      height: '75vh',
-      width: '75vw',
+      height: '80vh',
+      width: '65vw',
       data: {
         currentTab: activeTab,
         field: { _id: viewMapId, name: this.completeViewMap.name },

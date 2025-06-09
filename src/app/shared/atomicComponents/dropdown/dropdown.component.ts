@@ -121,10 +121,10 @@ export class DropdownComponent
     ) {
       this.isMultiple = true;
       this.fValueCount = this.element.fValue?.length;
-      // if(this.fValueCount)
+      if(this.fValueCount)
       this.dropDownApiLimit = 6 - this.fValueCount;
-      // else
-      // this.dropDownApiLimit = 6
+      else
+      this.dropDownApiLimit = 6
 
       if (this.element.fType == 16)
         this.totalCount = this.element.valueOptions?.length; //get total count of items from valueOptions (ftype multiselection)

@@ -597,6 +597,7 @@ export const PREVIEW_FIELDS: {
     'srcTyp1',
     'isExpr1',
     'resExpr1',
+    'groupBy1',
     'params1',
     'src1',
     'mOp1',
@@ -646,6 +647,7 @@ export const PREVIEW_FIELDS: {
   BE_DEPENDENT: {
     flds1: [['src1']],
     resId1: [['src1', 'flds1']],
+    groupBy1:[['flds1']],
     srcTyp1: [
       ['params1', 'src1'],
       ['flds1', 'src1'],
@@ -705,10 +707,7 @@ export const PREVIEW_FIELDS: {
     params6: [['src6']],
     src6: [['flds6']],
     mOp1: [['flds1', 'src1']],
-    mOpApp1: [
-      ['flds1', 'src1'],
-      ['params1', 'src1'],
-    ],
+    mOpApp1: [['flds1', 'src1'],['params1', 'src1']],
     mOp2: [['flds2', 'src2']],
     mOp3: [
       ['flds3', 'src3'],
@@ -717,23 +716,23 @@ export const PREVIEW_FIELDS: {
     mOp4: [['flds4', 'src4']],
     mOp5: [['flds5', 'src5']],
     mOp6: [['flds6', 'src6']],
-    interval1: [['flds1', 'src1']],
-    interval2: [['flds2', 'src2']],
+    interval1: [[ 'flds1', 'src1']],
+    interval2: [[ 'flds2', 'src2']],
     interval3: [
-      ['flds3', 'src3'],
-      ['params3', 'src3'],
+      [ 'flds3', 'src3'],
+      [ 'params3', 'src3'],
     ],
-    interval4: [['flds4', 'src4']],
-    interval5: [['flds5', 'src5']],
-    interval6: [['flds6', 'src6']],
+    interval4: [[ 'flds4', 'src4']],
+    interval5: [[ 'flds5', 'src5']],
+    interval6: [[ 'flds6', 'src6']],
 
     timeRange: [
-      ['src1', 'flds1'],
-      ['src2', 'flds2'],
-      ['src3', 'flds3'],
-      ['src4', 'flds4'],
-      ['src5', 'flds5'],
-      ['src6', 'flds6'],
+      ['src1', 'flds1', ],
+      ['src2', 'flds2', ],
+      ['src3', 'flds3', ],
+      ['src4', 'flds4', ],
+      ['src5', 'flds5', ],
+      ['src6', 'flds6', ],
     ],
   },
 };
@@ -2714,8 +2713,8 @@ export const HARDCODE_AFFECTED: any = {
   flds1: {
     change: ['groupBy1'],
   },
-  showLabel1: {
-    change: ['labelName1'],
+  showLabel1:{
+    change:['labelName1']
   },
   srcTyp1: {
     change: ['resId1'],

@@ -1,10 +1,11 @@
 .inviteModalHeader {
   display: flex;
   height: 40px;
-  background-color: #eaf1f8;
+  background-color: var(modal-header-color);
   justify-content: space-between;
   align-items: center;
   box-shadow: 0px 0px 4px 0px #00000040;
+  position: relative;
 
   /* border-bottom:1px solid #EAF1F8; */
 }
@@ -21,7 +22,7 @@
   font-family: Poppins !important;
   font-weight: 500;
   color: #212529;
-  font-size: 12px;
+  font-size: 14px;
 }
 .crossIcon {
   // margin-right: 27px;
@@ -117,9 +118,10 @@
   width: 4rem;
   background: transparent;
   color: #326ee9;
-  border: 1px solid #326ee9;
+  // border: 1px solid #326ee9;
   border-radius: 4px;
   margin-right: 12px;
+  background: var(--modal-body-color);
 }
 .headerCross {
   width: 1rem;
@@ -165,6 +167,8 @@
   max-width: 100%;
   min-width: 100%;
   justify-content: center;
+  margin-left: 6px;
+  margin-top: -26px;
   // align-items: center;
   .dropdownLabel {
     // position: fixed;

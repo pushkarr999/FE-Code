@@ -60,6 +60,7 @@ import {
   changeValueAccordingToValueType,
   getStartStopTime,
   filterTimeOptions,
+  makeHeaderPolicy,
   isPresent,
 } from 'src/app/utilities/helpers';
 import FieldInterface from 'src/app/utilities/interfaces/field.interface';
@@ -69,6 +70,10 @@ import ViewMapInterface, {
 import { ChangePasswordModalComponent } from 'src/app/shared/atomicComponents/change-password-modal/change-password-modal.component';
 import BreadcrumbInterface from 'src/app/utilities/interfaces/breadcrumb.interface';
 import { SaveFilterModalComponent } from 'src/app/shared/atomicComponents/saveFilterModal/save-filter-modal.component';
+import {
+  DETAIL_FIELDVIEW,
+  GRAPHICAL_FIELVIEW,
+} from 'src/app/utilities/constants/headerConstants';
 
 @Component({
   selector: 'app-detail-view',
@@ -76,6 +81,7 @@ import { SaveFilterModalComponent } from 'src/app/shared/atomicComponents/saveFi
   styleUrls: ['./detail-view.component.scss'],
 })
 export class DetailViewComponent implements OnInit, OnDestroy {
+  headerGrid: string = "'name . . . . . fetch save'";
   tableData: { [key: string]: any } = {};
   sfgData: any = {
     sfg_type: 'list', // 'list' 'group'
@@ -2509,11 +2515,18 @@ export class DetailViewComponent implements OnInit, OnDestroy {
                 key: key,
               });
               let callKey = matchingType12?.key?.slice(0, -1) + 'types_id';
-              resId1Fields.relation.expr = `${callKey} in [${element.value.map(
-                (item: any) => {
-                  return `'${item?._id || item?.key || item}'`;
-                },
-              )}]`;
+              // console.log("This is the callKey",matchingType12)
+              if (
+                callKey &&
+                callKey != undefined &&
+                matchingType12?.key != undefined
+              ) {
+                resId1Fields.relation.expr = `${callKey} in [${element.value.map(
+                  (item: any) => {
+                    return `'${item?._id || item?.key || item}'`;
+                  },
+                )}]`;
+              }
               key = `resExpr${index}`;
               let resExprField = findObjectByKey(
                 this.gridsterPolicy['body'],
@@ -2576,11 +2589,18 @@ export class DetailViewComponent implements OnInit, OnDestroy {
                 key,
               );
               let callKey = matchingType12?.key?.slice(0, -1) + 'types_id';
-              resId1Fields.relation.expr = `${callKey} in [${element?.value?.map(
-                (item: any) => {
-                  return `'${item?._id || item?.key || item}'`;
-                },
-              )}]`;
+              // console.log("This is the callKey",matchingType12)
+              if (
+                callKey &&
+                callKey != undefined &&
+                matchingType12?.key != undefined
+              ) {
+                resId1Fields.relation.expr = `${callKey} in [${element?.value?.map(
+                  (item: any) => {
+                    return `'${item?._id || item?.key || item}'`;
+                  },
+                )}]`;
+              }
             } else if (
               /^isExpr\d+$/.test(element.changed) &&
               WIDGET_AFFECTED_KEYS.includes(element.type) &&
@@ -5840,15 +5860,26 @@ export class DetailViewComponent implements OnInit, OnDestroy {
     this.genericGridsterPolicy['header'] = structuredClone(
       this.genericViewMap.header,
     ) as any;
-    makeGridsterPolicy(
+    // makeGridsterPolicy(//
+    //   this.genericGridsterPolicy['header'],
+    //   this.genericFields,
+    //   this.genericFieldViews,
+    //   this.genericdata,
+    //   0,
+    //   0,
+    //   0,
+    //   this.commonService
+    // );
+    makeHeaderPolicy(
       this.genericGridsterPolicy['header'],
-      this.genericFields,
-      this.genericFieldViews,
+      DETAIL_FIELDVIEW,
       this.genericdata,
+      0, //pass deviceCount here
+      0, //pass items per page hardcode 50
       0,
-      0,
-      0,
-      this.commonService,
+      { name: this.collection, id: this.collectionId },
+      this.genericGridsterPolicy['body'],
+      2,
     );
 
     /**
@@ -6348,7 +6379,7 @@ export class DetailViewComponent implements OnInit, OnDestroy {
       //-------------------------------------------------------
 
       const addWidgetDialog = this.dialog.open(AddWidgetModalComponent, {
-        height: '75vh',
+        height: '80vh',
         width: '60vw',
         data: modalData,
       });

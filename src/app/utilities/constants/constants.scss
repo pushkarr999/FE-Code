@@ -2,7 +2,7 @@
   --h1-medium-color: #212529 --h1-semibold-color: #212529 --h1-medium-weight:
     500 --h1-semibold-weight: 600 --white-color: #ffffff;
   --primary-color: #326ee9;
-  --text-body-1-color: #354669;
+  --text-body-1-color: #535a61;
   --text-body-2-color: #5b6885;
   --text-body-3-color: #8492a6;
   --text-body-4-color: #97a1b6;
@@ -22,7 +22,7 @@
   --cta-btn-active: #2658bf;
   --cta-btn-disabled: #ebf2ff;
 
-  --table-header-color: #eaf1f8;
+  --table-header-color: #d9eaf6;
   --table-body-bg-color: #ffffff;
   --table-divider-color: #e5ecf6;
   --table-row-color: #ffffff;
@@ -30,7 +30,7 @@
   --table-row-active: #e9ecef;
   --table-border-color: #eaf1f8;
   --table-header-text-color: #354669;
-  --table-body-text-color: #5b6885;
+  --table-body-text-color: #535a61;
 
   --icon-hover: #f8f9fa;
   --icon-active: #e9ecef;
@@ -56,7 +56,7 @@
   --mat-option-hover-state-layer-color: #e5eaf6;
 
   --chip-background-color: #ffffff;
-  --chip-border-color: #adb5bd;
+  --chip-border-color: #9fa6ad;
   --chip-font-size: 0.75rem;
   --chip-font-weight: 400;
   --chip-line-height: 1rem;
@@ -100,21 +100,21 @@
   --accordion-font-header-color: #6c757d;
 
   --body-title: #212529;
-  --body-regular: #6c757d;
+  --body-regular: #535a61;
   --body-light: #adb5bd;
 
   --modal-body: #495057;
 
   --tabs-box-shadow: 0px 0px 4px 0px #00000040;
-  --tabs-header-background-color: #f9f9f9;
+  --tabs-header-background-color: #ffffff;
   --tabs-header-border-color: #d5d5d5;
   --tabs-header-hover-color: #f8f9fa;
   --tabs-header-click-color: #e9ecef;
-  --tabs-header-font-size: 0.75rem;
+  --tabs-header-font-size: 14px;
   --tabs-header-font-weight: 400;
   --tabs-header-line-height: 1rem;
   --tabs-pagination-disabled-stroke: #dee2e6;
-  --tabs-active-background-color: #ffffff;
+  --tabs-active-background-color: #f6f9fc;
 
   --date-picker-header-font-size: 0.875rem;
   --date-picker-header-line-height: 1.1375rem;
@@ -162,5 +162,50 @@
   --magic-font-family: Poppins;
   --magic-font-color: #f4f4f4;
 
+  --new-global-text-color: #181a1b;
+
   font-family: var(--magic-font-family);
+
+  --global-header-text-color: #181a1b;
+  --global-label-color: #535a61;
+  --global-value-color: #32373d;
+  --global-outline-color-enabled: #9fa6ad;
+  --global-outline-color-disabled: #c1cbd4;
+
+  /* --breadcrumb-background :   ; */
+
+  --global-header-background: #fff;
+  --global-scroll-thumb-color: #adb5bd;
+  --global-scroll-background: #00000000;
+
+  --navbar-header-color: white;
+  --navbar-body-color: white;
+  --navbar-footer-color: white;
+  --navbar-scroll-thumb-color: #e1e4ea;
+  --navbar-scroll-background: #00000000;
+
+  --list-body-color: #c9d8f51a;
+
+  --detail-body-color: #c9d8f51a;
+
+  --search-body-color: #c9d8f51a;
+
+  --graphical-body-color: #c9d8f51a;
+  --graphical-grid-color: ;
+
+  --modal-header-color: #fff;
+  --modal-body-color: #fff;
+  --modal-footer-color: #fff;
+
+  --H1: 16px;
+  --H2: 14px;
+  --H3: 12px;
+  --H4: 10px;
+  --H5: ;
+  --H6: ;
+
+  /*
+  --table-header-color: ;
+  --table-body-color: ;
+*/
 }
