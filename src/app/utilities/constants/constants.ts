@@ -641,6 +641,7 @@ export const PREVIEW_FIELDS: {
     'interval4',
     'interval5',
     'interval6',
+    'mOpApp1',
   ],
   BE_DEPENDENT: {
     flds1: [['src1', 'mOp1']],

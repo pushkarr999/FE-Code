@@ -2890,7 +2890,7 @@ export class DetailViewComponent implements OnInit, OnDestroy {
                   this.gridsterPolicy['body'],
                   'mOpApp1'
                 );
-                if (element.value && element.value != null) {
+                if (element.value != undefined && element.value != null) {
                   mOp2Field.edit.isEditable = true;
                   mOp2Field['1240'].edit.isEditable = true;
                 } else {

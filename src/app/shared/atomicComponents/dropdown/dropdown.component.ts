@@ -1250,6 +1250,14 @@ export class DropdownComponent
         [newFormValue, foundNew] = [undefined, false];
         [oldFOrmValue, foundOld] = [undefined, false];
         //for source
+        [newFormValue, foundNew] = findKeyInObject(
+          formValue['newValue'],
+          `src${index}`
+        );
+        [oldFOrmValue, foundOld] = findKeyInObject(
+          formValue['oldValue'],
+          `src${index}`
+        );
         if (foundNew) {
           source = newFormValue;
         } else if (oldFOrmValue) {
@@ -1260,6 +1268,7 @@ export class DropdownComponent
           .getNavbarFieldsData()
           .find((obj) => obj['_id'] == source);
 
+        console.log('THIS IS THE SOURCE', source, matchingType12);
         if (matchingType12) {
           source = matchingType12.key || 'devices';
         } else {
