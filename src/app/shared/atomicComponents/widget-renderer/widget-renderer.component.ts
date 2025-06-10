@@ -47,6 +47,8 @@ import { ToasterComponent } from '../toaster/toaster.component';
 import { SocketService } from 'src/app/core/realTimeService/socketService';
 import { saveAs } from 'file-saver';
 import { SelectControlValueAccessor } from '@angular/forms';
+import { DeleteFilterModalComponent } from '../deleteFilterModal/delete-filter-modal.component';
+import { MatDialog } from '@angular/material/dialog';
 
 @Component({
   selector: 'app-widget-renderer',
@@ -54,6 +56,7 @@ import { SelectControlValueAccessor } from '@angular/forms';
   styleUrls: ['./widget-renderer.component.scss'],
 })
 export class WidgetRendererComponent implements AfterViewInit, OnDestroy {
+  apiCalled:boolean=false
   hoverEnd(event: MouseEvent) {
     if (event.currentTarget === event.target) {
       console.log('Hover detectedd', event);
@@ -1567,6 +1570,7 @@ export class WidgetRendererComponent implements AfterViewInit, OnDestroy {
     private commonService: CommonService,
     private renderer: Renderer2,
     private _backendService: BackendService,
+    private dialog: MatDialog,
     private snackBar: MatSnackBar,
     private socketService: SocketService,
   ) {}
@@ -2116,7 +2120,7 @@ export class WidgetRendererComponent implements AfterViewInit, OnDestroy {
           }
         }
       });
-    this.editMode = this.commonService.getCanvasState(
+    this.editMode =   this.commonService.getCanvasState(
       this.policy.key as string,
     );
 
@@ -2604,6 +2608,7 @@ export class WidgetRendererComponent implements AfterViewInit, OnDestroy {
     // ) {
     //   this.periodicReadWidget(readData, matchingWidget);
     // } else {
+      this.apiCalled=true;
     this._backendService.readWidget(readData).subscribe(
       (read) => {
         console.log('redada ', read);
@@ -3045,12 +3050,12 @@ export class WidgetRendererComponent implements AfterViewInit, OnDestroy {
               );
               console.log(
                 'Widget information is here ',
-                structuredClone(this.widgetInformation),
-                structuredClone(options),
+                this.widgetInformation,
+                options,
               );
               // this.calculateBuilder();
 
-              if (isNotPresent(options)) {
+              if (isNotPresent(options) && !this.apiCalled) {
                 // this.isLoading=true
                 // this.isError = true;
                 this.callReadWidget(this.widgetInformation);
@@ -3365,15 +3370,27 @@ export class WidgetRendererComponent implements AfterViewInit, OnDestroy {
   }
 
   removeWidget(element: FieldInterface) {
-    console.log('These are the info', element, this.widgetId, this.canvasId);
+    
     if (
       element.resourceId == this.widgetId &&
       element.canvasId == this.canvasId
     ) {
-      let widgetCardObject = structuredClone(this.policy);
-      widgetCardObject['resourceId'] = this.widgetId;
-      widgetCardObject['canvasId'] = this.canvasId;
-      this.commonService.setWidgetDeleteListener(widgetCardObject);
+      const deleteDialog = this.dialog.open(DeleteFilterModalComponent, {
+        height: '10rem',
+        width: '25rem',
+        data: element,
+      });
+      deleteDialog.afterClosed().subscribe((result: any) => {
+        
+        console.log('These are the info',result, element, this.widgetId, this.canvasId);
+        if(result && result!=undefined){
+          // let widgetCardObject = structuredClone(this.policy);
+          // widgetCardObject['resourceId'] = this.widgetId;
+          // widgetCardObject['canvasId'] = this.canvasId;
+          // this.commonService.setWidgetDeleteListener(widgetCardObject);
+          
+        }
+      })
     }
   }
   calculateHeight(heightPercentage: number, id: string): number {

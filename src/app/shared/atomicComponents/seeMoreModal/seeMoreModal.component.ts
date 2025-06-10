@@ -661,8 +661,10 @@ export class SeeMoreModalComponent {
             }
             // this.filterElement.fValue = 'sad';
 
+            console.log('datainapi',result.result.data,this.data)
+
             this.page_element = {
-              fValue: result.result.data.paginator,
+              fValue: result.result.data.paginator + (this.data?.fValueCount ?? 0),
               itemPerPage: this.itemsPerpage,
               pageNumber: this.activepage,
               page_type: 'modal',
@@ -760,8 +762,11 @@ export class SeeMoreModalComponent {
         }
         // this.filterElement.fValue = 'sad';
 
+        console.log('datainapis',result.body.data[0],this.data)
+
+
         this.page_element = {
-          fValue: result.body.data[0].paginator,
+          fValue: result.body.data[0].paginator + (this.data?.fValueCount ?? 0),
           itemPerPage: this.itemsPerpage,
           pageNumber: this.activepage,
           page_type: 'modal',

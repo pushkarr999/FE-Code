@@ -46,6 +46,7 @@ export class DeleteFilterModalComponent {
     if (this.data.field && this.data.field == 'removeRelation') {
       this.removeRelation = true;
     }
+    console.log("This is the data in delete filter modal",this.data)
     this.activatedRouteSubscription = this.activatedRoute.queryParams.subscribe(
       (params) => {
         if (params['collection'] != undefined) {

@@ -209,13 +209,6 @@ export class ChooseOrgComponent implements OnInit {
     const type = this.isChangeOrgModal
       ? 'refreshToken'
       : this.commonService.getLoginTokenType();
-    console.log(
-      'Logging the orgs ',
-      token,
-      type,
-      org.orgs_id,
-      org.departments_id,
-    );
     this.getToken(token, type, org.orgs_id);
   }
   getTokenForModal(): string {

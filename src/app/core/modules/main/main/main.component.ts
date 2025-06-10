@@ -1114,11 +1114,6 @@ export class MainComponent {
           'navBarBody',
         );
         const orgName = userCredentials.orgName;
-        console.log(
-          'Logging orgname for navbar footer',
-          userCredentials.orgName,
-          userCredentials,
-        );
         this.navbarPolicy['footer'] = structuredClone(
           this.viewMap.footer,
         ) as any;

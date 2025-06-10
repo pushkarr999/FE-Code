@@ -1041,10 +1041,6 @@ export const addAffectee = (
               !!aff.action &&
               aff.action.includes(AFFECTED_ACTION['onLoad'])
             ) {
-              console.log(
-                'Logging the state of componentPolicy',
-                componentPolicy,
-              );
               // commonService.setApplyAffectee(aff);
               if (componentPolicy != null) {
                 applyAffectedv2(
@@ -4666,11 +4662,6 @@ export function applyAffectedv2(
             const workflowAccess = commonService?.getWorkflowAccess();
             const roleLevel = commonService?.getRoleLevel();
 
-            console.log(
-              'Logging the visibility data',
-              dependentFieldData,
-              developerMode,
-            );
 
             if (isPresent(rowValue)) {
               dependentFieldData = rowValue;
