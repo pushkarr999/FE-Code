@@ -5,7 +5,7 @@
       {{
         data.key == "archiveAction" || data.key == "removeAction"
           ? collection
-          : "Save Search"
+          :data.key=='widgetRemove'?"Widget":"Save Search"
       }}
     </p>
     <p *ngIf="removeRelation">Remove Selected Relation?</p>
@@ -22,7 +22,7 @@
       {{
         data.key == "archiveAction" || data.key == "removeAction"
           ? "Record"
-          : "Search"
+          : data.key=='widgetRemove'?'Widget': "Search"
       }}?
     </p>
     <p *ngIf="removeRelation">Are you sure you want to remove this relation?</p>
