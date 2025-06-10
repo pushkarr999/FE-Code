@@ -377,13 +377,13 @@ export class DetailViewModalComponent implements OnInit, OnDestroy {
               if (element.action == 'change') {
                 //THIS CODE IS FOR CLEARING OF VALUES
                 const affectedField: any = {
-                  [`srcTyp${index}`]: { value: [] },
-                  [`resExpr${index}`]: { value: '' },
-                  [`resId${index}`]: { value: [] },
-                  [`params${index}`]: { value: '' },
-                  [`groupBy${index}`]: { value: '' },
-                  [`flds${index}`]: { value: '' },
-                  [`isExpr${index}`]: { value: false },
+                  [`srcTyp${index}`]: { value: null },
+                  [`resExpr${index}`]: { value: null },
+                  [`resId${index}`]: { value: null },
+                  [`params${index}`]: { value: null },
+                  [`groupBy${index}`]: { value: null },
+                  [`flds${index}`]: { value: null },
+                  [`isExpr${index}`]: { value: null },
                 };
                 const affectedKeys = Object.keys(affectedField);
                 affectedKeys.forEach((key: string) => {
@@ -426,7 +426,10 @@ export class DetailViewModalComponent implements OnInit, OnDestroy {
                   .getNavbarFieldsData()
                   .find((obj) => obj['_id'] == element.value);
 
-                resId1Fields.relation.source = matchingType12?.key=='consumptions'?'devices': matchingType12?.key;
+                resId1Fields.relation.source =
+                  matchingType12?.key == 'consumptions'
+                    ? 'devices'
+                    : matchingType12?.key;
                 // console.log('$resId1 ', resId1Fields, matchingType12);
 
                 //THIS CODE IS FOR CHANGING THE EDITABILITY OF SOURCE TYPE BASED ON COLLECTIONTYPE OF THE SELECTED SOURCE
@@ -440,15 +443,23 @@ export class DetailViewModalComponent implements OnInit, OnDestroy {
                   srcTypeField,
                   matchingType12
                 );
-                if (srcTypeField!=undefined && matchingType12!=undefined && matchingType12.key!=='consumptions') {
+                if (
+                  srcTypeField != undefined &&
+                  matchingType12 != undefined &&
+                  matchingType12.key !== 'consumptions'
+                ) {
                   srcTypeField.edit.isEditable =
-                  matchingType12['dbConfig']?.['collectionType'];
+                    matchingType12['dbConfig']?.['collectionType'];
                   // srcTypeField['1240'].edit.isEditable =
                   //   matchingType12['dbConfig']?.['collectionType'];
-                }else if(srcTypeField && matchingType12 && matchingType12.key=='consumptions'){
-                  srcTypeField.edit.isEditable =true
+                } else if (
+                  srcTypeField &&
+                  matchingType12 &&
+                  matchingType12.key == 'consumptions'
+                ) {
+                  srcTypeField.edit.isEditable = true;
                   // console.log("This is the editable value of source type dropdown", structuredClone(matchingType12),structuredClone(element),structuredClone(srcTypeField))
-                }else if (element.value == null) {
+                } else if (element.value == null) {
                   srcTypeField.edit.isEditable = false;
                   srcTypeField['1240'].edit.isEditable = false;
                 }
@@ -509,23 +520,30 @@ export class DetailViewModalComponent implements OnInit, OnDestroy {
                 );
                 let matchingType12;
                 // if(srcField){
-                  matchingType12 = this.commonService
+                matchingType12 = this.commonService
                   .getNavbarFieldsData()
                   .find((obj) => obj['_id'] == element.value);
-                  
+
                 // }
-                if (srcTypeField && matchingType12 && element.value != null ) {
-                  if (srcTypeField && matchingType12 && matchingType12.key!=='consumptions') {
+                if (srcTypeField && matchingType12 && element.value != null) {
+                  if (
+                    srcTypeField &&
+                    matchingType12 &&
+                    matchingType12.key !== 'consumptions'
+                  ) {
                     srcTypeField.edit.isEditable =
                       matchingType12['dbConfig']?.['collectionType'];
-                      srcTypeField['1240'].edit.isEditable =
+                    srcTypeField['1240'].edit.isEditable =
                       matchingType12['dbConfig']?.['collectionType'];
                     // srcTypeField['1240'].edit.isEditable =
                     //   matchingType12['dbConfig']?.['collectionType'];
-                  }else if(srcTypeField && matchingType12 && matchingType12.key=='consumptions'){
-                    srcTypeField.edit.isEditable =true
-                    srcTypeField['1240'].edit.isEditable =true
-
+                  } else if (
+                    srcTypeField &&
+                    matchingType12 &&
+                    matchingType12.key == 'consumptions'
+                  ) {
+                    srcTypeField.edit.isEditable = true;
+                    srcTypeField['1240'].edit.isEditable = true;
                   }
                   // srcTypeField.edit.isEditable =
                   //   matchingType12['dbConfig']?.['collectionType'];
@@ -547,7 +565,10 @@ export class DetailViewModalComponent implements OnInit, OnDestroy {
                   this.gridsterPolicy['body'],
                   key
                 );
-                resId1Fields.relation.source = matchingType12?.key=='consumptions'?'devices': matchingType12?.key;
+                resId1Fields.relation.source =
+                  matchingType12?.key == 'consumptions'
+                    ? 'devices'
+                    : matchingType12?.key;
 
                 if (typeId && Array.isArray(typeId) && typeId.length > 0) {
                   resExprField.relation.expr = `typeId in [${typeId?.map(
@@ -601,7 +622,10 @@ export class DetailViewModalComponent implements OnInit, OnDestroy {
                 value: [],
                 key: key,
               });
-              let callKey =matchingType12?.key=='consumptions'? 'devicetypes_id': matchingType12?.key?.slice(0, -1) + 'types_id';
+              let callKey =
+                matchingType12?.key == 'consumptions'
+                  ? 'devicetypes_id'
+                  : matchingType12?.key?.slice(0, -1) + 'types_id';
               if (
                 matchingType12 &&
                 matchingType12.key &&
@@ -622,17 +646,22 @@ export class DetailViewModalComponent implements OnInit, OnDestroy {
                 const ids = element.value.map(
                   (item: any) => `'${item?._id || item?.key || item}'`
                 );
-              
-                const sourceList = matchingType12?.key === 'consumptions'
-                  ? `['devices', ${element.value.map(
-                      (item: any) => `'${(item?._id || item?.key || item)+'_pd'}'`
-                    ).join(', ')}]`
-                  : `['${matchingType12?.key}']`;
-              
-                resExprField.relation.expr = `typeId in ['00000000', ${ids.join(', ')}] and dbConfig.source in ${sourceList} and key nin ['check','name','_id']`;
+
+                const sourceList =
+                  matchingType12?.key === 'consumptions'
+                    ? `['devices', ${element.value
+                        .map(
+                          (item: any) =>
+                            `'${(item?._id || item?.key || item) + '_pd'}'`
+                        )
+                        .join(', ')}]`
+                    : `['${matchingType12?.key}']`;
+
+                resExprField.relation.expr = `typeId in ['00000000', ${ids.join(
+                  ', '
+                )}] and dbConfig.source in ${sourceList} and key nin ['check','name','_id']`;
               }
-              
-              
+
               console.log('resId1 ', resId1Fields);
             } else if (
               /^srcTyp\d+$/.test(element.changed) &&
@@ -671,14 +700,20 @@ export class DetailViewModalComponent implements OnInit, OnDestroy {
                 const ids = element?.value?.map(
                   (item: any) => `'${item?._id || item?.key || item}'`
                 );
-              
-                const sourceList = matchingType12?.key === 'consumptions'
-                  ? `['devices', ${element?.value?.map(
-                      (item: any) => `'${(item?._id || item?.key || item)+'_pd'}'`
-                    ).join(', ')}]`
-                  : `['${matchingType12?.key}']`;
-              
-                resExprField.relation.expr = `typeId in ['00000000', ${ids.join(', ')}] and dbConfig.source in ${sourceList} and key nin ['check','name','_id']`;
+
+                const sourceList =
+                  matchingType12?.key === 'consumptions'
+                    ? `['devices', ${element?.value
+                        ?.map(
+                          (item: any) =>
+                            `'${(item?._id || item?.key || item) + '_pd'}'`
+                        )
+                        .join(', ')}]`
+                    : `['${matchingType12?.key}']`;
+
+                resExprField.relation.expr = `typeId in ['00000000', ${ids.join(
+                  ', '
+                )}] and dbConfig.source in ${sourceList} and key nin ['check','name','_id']`;
               }
               key = `resId${index}`;
               let value = '';
@@ -686,7 +721,10 @@ export class DetailViewModalComponent implements OnInit, OnDestroy {
                 this.gridsterPolicy['body'],
                 key
               );
-              let callKey =matchingType12?.key=='consumptions'? 'devicetypes_id': matchingType12?.key?.slice(0, -1) + 'types_id';
+              let callKey =
+                matchingType12?.key == 'consumptions'
+                  ? 'devicetypes_id'
+                  : matchingType12?.key?.slice(0, -1) + 'types_id';
               if (
                 matchingType12 &&
                 matchingType12.key &&

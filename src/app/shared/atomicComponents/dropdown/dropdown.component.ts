@@ -121,10 +121,8 @@ export class DropdownComponent
     ) {
       this.isMultiple = true;
       this.fValueCount = this.element.fValue?.length;
-      if(this.fValueCount)
-      this.dropDownApiLimit = 6 - this.fValueCount;
-      else
-      this.dropDownApiLimit = 6
+      if (this.fValueCount) this.dropDownApiLimit = 6 - this.fValueCount;
+      else this.dropDownApiLimit = 6;
 
       if (this.element.fType == 16)
         this.totalCount = this.element.valueOptions?.length; //get total count of items from valueOptions (ftype multiselection)
@@ -392,8 +390,8 @@ export class DropdownComponent
         .getHardCodeAffected()
         .subscribe((value: any) => {
           if (value.type == 'valuechange' && value.key == this.element.key) {
-            console.log("DROPDOWN AFFECTED CALLED");
-            
+            console.log('DROPDOWN AFFECTED CALLED', value);
+
             this.element.fValue = value.value;
             this.dropdownValue = value.value;
 
@@ -845,26 +843,35 @@ export class DropdownComponent
           }
           this.apiInput.fields['listTable']['_id'] = 1;
           // this.apiInput.fields.paginator.query=this.apiInput.fields['listTable'].query
-          console.log('mewQuery',this.apiInput)
+          console.log('mewQuery', this.apiInput);
           // this.isError = false;
           this.isLoading = true;
           this.backendService.readv4(this.apiInput).subscribe(
             (result: any) => {
               //storing total count of items from read result
               this.totalCount = result?.result?.data?.paginator;
-              if (this.totalCount != null && this.dropdownValue?.length > 0){
-                
-                this.showSeeMore = (this.totalCount + this.dropdownValue?.length) > 6;
-              } 
-              else if(this.totalCount == null && this.dropdownValue?.length > 0 ) {
-                this.showSeeMore = (this.dropdownValue?.length) > 6;
+              if (this.totalCount != null && this.dropdownValue?.length > 0) {
+                this.showSeeMore =
+                  this.totalCount + this.dropdownValue?.length > 6;
+              } else if (
+                this.totalCount == null &&
+                this.dropdownValue?.length > 0
+              ) {
+                this.showSeeMore = this.dropdownValue?.length > 6;
+              } else if (
+                (this.dropdownValue?.length == 0 ||
+                  this.dropdownValue == undefined) &&
+                this.totalCount != null
+              ) {
+                this.showSeeMore = this.totalCount > 6;
+                console.log('intoto', this.dropdownValue, this.totalCount);
               }
-              else if((this.dropdownValue?.length == 0 || this.dropdownValue==undefined) && this.totalCount != null){
-                this.showSeeMore = this.totalCount>6
-                console.log('intoto',this.dropdownValue,this.totalCount)
-              } 
-            
-              console.log('checkings',this.totalCount,this.dropdownValue?.length)
+
+              console.log(
+                'checkings',
+                this.totalCount,
+                this.dropdownValue?.length
+              );
               // if (this.totalCount) this.showSeeMore = this.totalCount > 6;
 
               //check if we got the list data
@@ -1239,7 +1246,7 @@ export class DropdownComponent
           formValue['oldValue'],
           `params${index}`
         );
-        
+
         if (foundNew) {
           if (newFormValue != '') parameterId = [newFormValue];
         } else if (
@@ -1251,7 +1258,7 @@ export class DropdownComponent
           oldFOrmValue.length != 0
         ) {
           parameterId = [oldFOrmValue];
-        }else if (
+        } else if (
           oldFOrmValue &&
           oldFOrmValue != '' &&
           typeof oldFOrmValue == 'string'
@@ -1326,7 +1333,7 @@ export class DropdownComponent
         }
 
         //to get common data as well
-        if (!dtTypeValue.includes('00000000')) dtTypeValue.push('00000000');
+        // if (!dtTypeValue.includes('00000000')) dtTypeValue.push('00000000');
 
         this.apiInput.filter['resourceId'] = resourceId;
         this.apiInput.filter['sourceFilter'] = sourceFilter;
@@ -2185,7 +2192,7 @@ export class DropdownComponent
     const relatedModal = navbarFieldsData?.find(
       (field: any) => field.key === this.element.relation?.source
     );
-    console.log("THis is the element in dropdown access check", this.element,relatedModal, navbarFieldsData)
+    // console.log("THis is the element in dropdown access check", this.element,relatedModal, navbarFieldsData)
     if (
       relatedModal &&
       relatedModal.accessControl &&

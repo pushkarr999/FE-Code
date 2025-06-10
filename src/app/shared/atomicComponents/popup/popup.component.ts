@@ -241,6 +241,7 @@ export class PopupComponent implements OnInit, AfterViewInit {
       //   color: 'red',
       //   'margin-right': '1rem',
       // },
+      isVisible:true,
       valRepresentation: 2,
       fIcon: 'modalcross',
       name: '',

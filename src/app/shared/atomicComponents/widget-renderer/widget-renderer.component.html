@@ -28,7 +28,7 @@
         [isPreview]="isPreview"
       ></app-icon>
     </div>
-    <!-- 
+    <!--
 <div class="widgetContainer" [ngClass]="{ cropping: this.editMode }">
   <div
     [id]="policy._id + (isMagicModal ? 'fullScreen' : '') + 'header'"
@@ -57,7 +57,7 @@
         [isPreview]="isPreview"
       ></app-icon>
     </div>
-    <!-- 
+    <!--
   <ng-container
     *ngFor="let item of getObjectValues(element.header); let i = index"
   >
@@ -115,7 +115,7 @@
           [isWidgetRenderer]="true"
           [isPreview]="isPreview"
         ></app-icon>
-        
+
 
         <app-toggle
           [formControlName]="item.key"
@@ -336,7 +336,9 @@
       <ng-container
         *ngIf="
           (widgetData?.series?.data?.length == 0 ||
-            widgetData == null || widgetData.length == 0 || isError) &&
+            widgetData == null ||
+            widgetData.length == 0 ||
+            isError) &&
           isCard
         "
       >

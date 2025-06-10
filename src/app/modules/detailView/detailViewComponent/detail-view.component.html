@@ -17,7 +17,10 @@
   </div>
 
   <div class="bodydetailView">
-    <div class="previewWindow" *ngIf="viewMapType && collection == 'widgets' && !widgetLoaded ">
+    <div
+      class="previewWindow"
+      *ngIf="viewMapType && collection == 'widgets' && !isBodyLoading"
+    >
       <app-preview-window [widgetTypeId]="viewMapType"></app-preview-window>
     </div>
     <!-- This is for common viewMap -->

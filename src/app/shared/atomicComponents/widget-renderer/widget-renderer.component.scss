@@ -277,8 +277,23 @@
   display: block;
 }
 
-::ng-deep .grid-stack-item > .ui-resizable-n {
-  top:0px !important; 
+::ng-deep {
+  .grid-stack-item > .ui-resizable-n {
+    top: 0px !important;
+  }
+  .grid-stack-item > .ui-resizable-w {
+    left: 0px !important;
+  }
+  .grid-stack-item > .ui-resizable-nw {
+    left: 0 !important;
+    top: -10px !important;
+  }
+  .grid-stack-item > .ui-resizable-sw {
+    left: 0 !important;
+  }
+  .grid-stack-item > .ui-resizable-ne {
+    top: -10px !important ;
+  }
 }
 
 .cardValues {
