@@ -15,12 +15,12 @@
       [totalColumns]="12"
     ></app-ui-builder>
   </div>
-
   <div class="bodydetailView">
     <div
       class="previewWindow"
-      *ngIf="viewMapType && collection == 'widgets' && !isBodyLoading"
+      *ngIf="viewMapType && collection == 'widgets' && isapiLoaded"
     >
+      <!-- && !isBodyLoading MAGIC MODE small preview fix -->
       <app-preview-window [widgetTypeId]="viewMapType"></app-preview-window>
     </div>
     <!-- This is for common viewMap -->

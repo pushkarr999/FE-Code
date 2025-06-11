@@ -1798,7 +1798,12 @@ export class WidgetRendererComponent implements AfterViewInit, OnDestroy {
       this.previewWidgetListener = this.commonService
         .getPreviewWidgetListener()
         .subscribe((value) => {
-          console.log('$previewSUbSCITPIOn removing ', value, this.widgetData);
+          console.log(
+            '$previewSUbSCITPIOn removing ',
+            value,
+            this.widgetData,
+            this.widgetInformation
+          );
           this.widgetData = { ...this.widgetData, ...value };
           this.widgetInformation = {
             ...structuredClone(this.widgetInformation),
@@ -2011,11 +2016,11 @@ export class WidgetRendererComponent implements AfterViewInit, OnDestroy {
               let latestValue = structuredClone(safeCopy);
 
               latestValue = {
+                ...latestValue,
                 ...mergeOldandNewValue(
                   globalValue.oldValue,
                   globalValue.newValue
                 ),
-                ...latestValue,
               };
 
               console.log(

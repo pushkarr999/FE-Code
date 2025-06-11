@@ -711,7 +711,7 @@ export class DropdownComponent
               element.relation.projectionKey
             ] = 1;
           }
-
+          console.log('Dropdown element is here ', element);
           //make query from expr in relation
           if (element.relation?.expr) {
             if (element.dbConfig?.source) {
@@ -733,7 +733,7 @@ export class DropdownComponent
                 this.apiInput.fields['listTable'][
                   'query'
                 ] += ` and orgs.orgs_id eq '${userCredentials.orgId}'`;
-              } else {
+              } else if (element.relation?.source != 'orgs') {
                 this.apiInput.fields['listTable'][
                   'query'
                 ] += ` and orgs_id eq '${userCredentials.orgId}'`;
@@ -743,7 +743,7 @@ export class DropdownComponent
                 this.apiInput.fields['listTable'][
                   'query'
                 ] = `orgs.orgs_id eq '${userCredentials.orgId}'`;
-              } else {
+              } else if (element.relation?.source != 'orgs') {
                 this.apiInput.fields['listTable'][
                   'query'
                 ] = `orgs_id eq '${userCredentials.orgId}'`;
@@ -754,7 +754,7 @@ export class DropdownComponent
               this.apiInput.fields['listTable'][
                 'query'
               ] = `orgs.orgs_id eq '${userCredentials.orgId}'`;
-            } else {
+            } else if (element.relation?.source != 'orgs') {
               this.apiInput.fields['listTable'][
                 'query'
               ] = `orgs_id eq '${userCredentials.orgId}'`;
@@ -782,18 +782,37 @@ export class DropdownComponent
               // this.apiInput.fields['listTable']['query'] +=
               //   `and _id ne '${this.element.fValue['key']}'`;
 
-              if (this.keyToMap == '_id')
-                this.apiInput.fields.listTable.query += ` and _id nin ['${
-                  this.element.fValue['_id']
-                    ? this.element.fValue['_id']
-                    : this.element.fValue['key']
-                }'] `;
-              else if (this.keyToMap == 'key')
-                this.apiInput.fields.listTable.query += ` and key nin ['${
-                  this.element.fValue['_id']
-                    ? this.element.fValue['_id']
-                    : this.element.fValue['key']
-                }'] `;
+              if (this.keyToMap == '_id') {
+                this.apiInput.fields.listTable.query =
+                  this.apiInput.fields['listTable']['query'] &&
+                  this.apiInput.fields['listTable']['query'] != ''
+                    ? this.apiInput.fields['listTable']['query'] +
+                      ` and _id nin ['${
+                        this.element.fValue['_id']
+                          ? this.element.fValue['_id']
+                          : this.element.fValue['key']
+                      }'] `
+                    : `_id nin ['${
+                        this.element.fValue['_id']
+                          ? this.element.fValue['_id']
+                          : this.element.fValue['key']
+                      }'] `;
+              } else if (this.keyToMap == 'key') {
+                this.apiInput.fields.listTable.query =
+                  this.apiInput.fields['listTable']['query'] &&
+                  this.apiInput.fields['listTable']['query'] != ''
+                    ? this.apiInput.fields['listTable']['query'] +
+                      ` and key nin ['${
+                        this.element.fValue['_id']
+                          ? this.element.fValue['_id']
+                          : this.element.fValue['key']
+                      }'] `
+                    : `key nin ['${
+                        this.element.fValue['_id']
+                          ? this.element.fValue['_id']
+                          : this.element.fValue['key']
+                      }'] `;
+              }
               // this.apiInput.fields.listTable.query += ` and _id nin ['${this.element.fValue['key']}'] `;
             } else if (
               typeof this.element.fValue == 'string' &&
@@ -803,9 +822,19 @@ export class DropdownComponent
               //   `and _id ne '${this.element.fValue['key']}'`;
 
               if (this.keyToMap == '_id')
-                this.apiInput.fields.listTable.query += ` and _id nin ['${this.element.fValue}'] `;
+                this.apiInput.fields.listTable.query =
+                  this.apiInput.fields['listTable']['query'] &&
+                  this.apiInput.fields['listTable']['query'] != ''
+                    ? this.apiInput.fields['listTable']['query'] +
+                      ` and _id nin ['${this.element.fValue}'] `
+                    : `_id nin ['${this.element.fValue}'] `;
               else if (this.keyToMap == 'key')
-                this.apiInput.fields.listTable.query += ` and key nin ['${this.element.fValue}'] `;
+                this.apiInput.fields.listTable.query =
+                  this.apiInput.fields['listTable']['query'] &&
+                  this.apiInput.fields['listTable']['query'] != ''
+                    ? this.apiInput.fields['listTable']['query'] +
+                      ` and key nin ['${this.element.fValue}'] `
+                    : `key nin ['${this.element.fValue}'] `;
               // this.apiInput.fields.listTable.query += ` and _id nin ['${this.element.fValue['key']}'] `;
             } else if (
               Array.isArray(this.element.fValue) &&
@@ -819,17 +848,27 @@ export class DropdownComponent
               // });
 
               if (this.keyToMap == '_id') {
-                this.apiInput.fields.listTable.query += ` and _id nin [${this.element.fValue.map(
-                  (item: any) => {
-                    return `'${item?._id || item?.key || item}'`;
-                  }
-                )}] `;
+                this.apiInput.fields.listTable.query =
+                  this.apiInput.fields['listTable']['query'] &&
+                  this.apiInput.fields['listTable']['query'] != ''
+                    ? this.apiInput.fields['listTable']['query'] +
+                      ` and _id nin [${this.element.fValue.map((item: any) => {
+                        return `'${item?._id || item?.key || item}'`;
+                      })}] `
+                    : `_id nin [${this.element.fValue.map((item: any) => {
+                        return `'${item?._id || item?.key || item}'`;
+                      })}] `;
               } else if (this.keyToMap == 'key') {
-                this.apiInput.fields.listTable.query += ` and key nin [${this.element.fValue.map(
-                  (item: any) => {
-                    return `'${item._id}'`;
-                  }
-                )}] `;
+                this.apiInput.fields.listTable.query =
+                  this.apiInput.fields['listTable']['query'] &&
+                  this.apiInput.fields['listTable']['query'] != ''
+                    ? this.apiInput.fields['listTable']['query'] +
+                      ` and key nin [${this.element.fValue.map((item: any) => {
+                        return `'${item._id}'`;
+                      })}] `
+                    : `key nin [${this.element.fValue.map((item: any) => {
+                        return `'${item._id}'`;
+                      })}] `;
               }
             }
           }
@@ -1200,7 +1239,8 @@ export class DropdownComponent
 
         this.apiInput.filter['sourceFilter'] = sourceFilter;
         this.apiInput.filter['source'] = source;
-        this.apiInput.filter['typeId'] = dtTypeValue;
+        if (matchingType12 && matchingType12.dbConfig?.collectionType)
+          this.apiInput.filter['typeId'] = dtTypeValue;
         this.apiInput.filter['resourceId'] = resourceId;
       } else if (constObj['dbConfig.source'] == 'widgets') {
         const index = parseInt((constObj.key.match(/\d+$/) || [])[0], 10);
@@ -1338,7 +1378,8 @@ export class DropdownComponent
         this.apiInput.filter['resourceId'] = resourceId;
         this.apiInput.filter['sourceFilter'] = sourceFilter;
         this.apiInput.filter['source'] = source;
-        this.apiInput.filter['typeId'] = dtTypeValue;
+        if (matchingType12 && matchingType12.dbConfig?.collectionType)
+          this.apiInput.filter['typeId'] = dtTypeValue;
         this.apiInput.filter['parameterId'] = parameterId;
       }
       this.apiInput['fDbType'] = constObj['fDbType'];

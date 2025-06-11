@@ -16,6 +16,8 @@ import {
   keysToStoreOriginal,
   fValueTransformBasedOnValRepresentation,
   CTA_ACCESS_ENUM,
+  FORM_KEYS_FOR_WIDGET_AFFECTED,
+  WIDGET_AFFECTED_KEYS,
 } from './constants/constants';
 import { FIELDVIEW_PROPERTIES, FIELD_PROPERTIES } from './constants/constants';
 import BreadcrumbInterface from './interfaces/breadcrumb.interface';
@@ -50,8 +52,8 @@ export const modifyBreadcrumb = (breadcrumb: BreadcrumbInterface[]) => {
 
   const arr2 = breadcrumb.slice(1, -7);
 
-  // this.visibleCrumbs = arr1;
-  // this.hiddenCrumbs = arr2;
+  // visibleCrumbs = arr1;
+  // hiddenCrumbs = arr2;
 
   return [arr1, arr2];
 };
@@ -70,6 +72,807 @@ export const insertFieldViewsIntoScreenSize = (obj: any) => {
     }
   }
   return obj;
+};
+
+function findKeyInObject(obj: any, key: string, maxDepth = 2): [any, boolean] {
+  // Check top-level keys first
+  if (obj.hasOwnProperty(key)) {
+    return [obj[key], true];
+  }
+
+  // Recursively search nested objects if depth allows
+  if (maxDepth > 0) {
+    for (const prop in obj) {
+      if (typeof obj[prop] === 'object' && obj[prop] !== null) {
+        const [foundValue, found] = findKeyInObject(
+          obj[prop],
+          key,
+          maxDepth - 1
+        );
+        if (found) {
+          return [foundValue, true];
+        }
+      }
+    }
+  }
+
+  return [undefined, false]; // Key not found
+}
+export const processWidgetAffecteds = (
+  element: any,
+  gridsterPolicy: any,
+  commonService: CommonService,
+  data: any
+) => {
+  let formKey = FORM_KEYS_FOR_WIDGET_AFFECTED[element.type];
+  if (
+    /^src\d+$/.test(element.changed) &&
+    WIDGET_AFFECTED_KEYS.includes(element.type)
+  ) {
+    let index = parseInt((element.changed.match(/\d+$/) || [])[0], 10);
+
+    let typeId = [];
+
+    let formValue = commonService.getGlobalFormValue();
+    //get resid
+    let [newFormValue, foundNew] = findKeyInObject(
+      formValue['newValue'],
+      `srcTyp${index}`
+    );
+    let [oldFOrmValue, foundOld] = findKeyInObject(
+      formValue['oldValue'],
+      `srcTyp${index}`
+    );
+    if (foundNew) {
+      typeId = newFormValue;
+    } else if (oldFOrmValue) {
+      for (let val of oldFOrmValue) {
+        if (val['_id']) {
+          typeId.push(val['_id']);
+        } else if (typeof val != 'object') {
+          typeId.push(val);
+        }
+      }
+    }
+
+    let formKey = FORM_KEYS_FOR_WIDGET_AFFECTED[element.type];
+
+    if (element.action == 'change') {
+      //THIS CODE IS FOR CLEARING OF VALUES
+      const affectedField: any = {
+        [`srcTyp${index}`]: { value: [] },
+        [`resExpr${index}`]: { value: '' },
+        [`resId${index}`]: { value: [] },
+        [`params${index}`]: { value: '' },
+        [`groupBy${index}`]: { value: '' },
+        [`flds${index}`]: { value: '' },
+        [`isExpr${index}`]: { value: false },
+      };
+      const affectedKeys = Object.keys(affectedField);
+      affectedKeys.forEach((key: string) => {
+        let resId1Fields = findObjectByKey(gridsterPolicy['body'], key);
+        if (resId1Fields) {
+          resId1Fields['1240']['fValue'] = affectedField[key].value;
+          resId1Fields['fValue'] = affectedField[key].value;
+          resId1Fields['relation']['expr'] = '';
+        }
+        // console.log('Res id affected', resId1Fields);
+        data[key] = affectedField[key].value;
+        let getNewFormValue =
+          commonService.getGlobalFormValue().newValue[`${formKey[index]}`] ||
+          {};
+
+        getNewFormValue[key] = affectedField[key].value;
+
+        commonService.setGlobalFormNewValue(
+          `${formKey[index]}`,
+          getNewFormValue,
+          key
+        );
+        commonService.setHardCodeAffected({
+          type: 'valuechange',
+          value: affectedField[key].value,
+          key: key,
+        });
+      });
+
+      // THIS CODE IS FOR CHANGING RELATION SOURCE OF RESOURCES
+      let key = `resId${index}`;
+      let value = '';
+      let resId1Fields = findObjectByKey(gridsterPolicy['body'], key);
+      let matchingType12 = commonService
+        .getNavbarFieldsData()
+        .find((obj: any) => obj['_id'] == element.value);
+
+      resId1Fields.relation.source =
+        matchingType12?.key == 'consumptions' ? 'devices' : matchingType12?.key;
+      // console.log('$resId1 ', resId1Fields, matchingType12);
+
+      //THIS CODE IS FOR CHANGING THE EDITABILITY OF SOURCE TYPE BASED ON COLLECTIONTYPE OF THE SELECTED SOURCE
+      key = `srcTyp${index}`;
+      let srcTypeField = findObjectByKey(gridsterPolicy['body'], key);
+      console.log('Src change detected', srcTypeField, matchingType12);
+      key = `params${index}`;
+      let paramsField = findObjectByKey(gridsterPolicy['body'], key);
+      if (paramsField) {
+        if (element.value == null) {
+          commonService.setHardCodeAffected({
+            type: 'valuechange',
+            value: '',
+            key: key,
+          });
+          paramsField.edit.isEditable = false;
+          paramsField['1240'].edit.isEditable = false;
+        } else if (element.value != null) {
+          paramsField.edit.isEditable = true;
+          paramsField['1240'].edit.isEditable = true;
+        }
+      }
+      key = `flds${index}`;
+      let fldsField = findObjectByKey(gridsterPolicy['body'], key);
+      if (fldsField) {
+        if (element.value == null) {
+          commonService.setHardCodeAffected({
+            type: 'valuechange',
+            value: '',
+            key: key,
+          });
+          fldsField.edit.isEditable = false;
+          fldsField['1240'].edit.isEditable = false;
+        } else if (element.value != null) {
+          fldsField.edit.isEditable = true;
+          fldsField['1240'].edit.isEditable = true;
+        }
+      }
+      if (
+        srcTypeField != undefined &&
+        matchingType12 != undefined &&
+        matchingType12.key !== 'consumptions'
+      ) {
+        srcTypeField.edit.isEditable =
+          matchingType12['dbConfig']?.['collectionType'];
+        srcTypeField.relation.source =
+          matchingType12?.key?.slice(0, -1) + 'types';
+        // srcTypeField['1240'].edit.isEditable =
+        //   matchingType12['dbConfig']?.['collectionType'];
+      } else if (
+        srcTypeField &&
+        matchingType12 &&
+        matchingType12.key == 'consumptions'
+      ) {
+        srcTypeField.edit.isEditable = true;
+        srcTypeField.relation.source = 'devicetypes_id';
+        // console.log("This is the editable value of source type dropdown", structuredClone(matchingType12),structuredClone(element),structuredClone(srcTypeField))
+      } else if (element.value == null) {
+        srcTypeField.edit.isEditable = false;
+        srcTypeField['1240'].edit.isEditable = false;
+      }
+      let getNewFormValue =
+        commonService.getGlobalFormValue().newValue[`${formKey[index]}`] || {};
+      getNewFormValue[`srcTyp${index}`] = [];
+
+      commonService.setGlobalFormNewValue(
+        `${formKey[index]}`,
+        getNewFormValue,
+        key
+      );
+      key = `resExpr${index}`;
+      let resExprField = findObjectByKey(gridsterPolicy['body'], key);
+      // if (element.value) {
+      // resExprField['dbConfig']['source'] = matchingType12?.key;
+
+      if (typeId && Array.isArray(typeId) && typeId.length > 0) {
+        console.log('Adding relation expression', resExprField, matchingType12);
+        resExprField.relation.expr = `dbConfig.source in ['${matchingType12?.key}'] and key nin ['check','name','_id']`;
+        if (matchingType12 && matchingType12['dbConfig']?.['collectionType']) {
+          resExprField.relation.expr += ` and typeId in [${typeId?.map(
+            (item: any) => {
+              return `'${item?._id || item?.key || item}'`;
+            }
+          )}]`;
+        }
+      } else {
+        resExprField.relation.expr = `dbConfig.source in ['${matchingType12?.key}'] and key nin ['check','name','_id']`;
+      }
+      // }
+    } else if (element.action == 'load') {
+      const affectedField: any = {
+        [`srcTyp${index}`]: { value: [] },
+        [`resExpr${index}`]: { value: '' },
+        [`resId${index}`]: { value: [] },
+        [`params${index}`]: { value: '' },
+        [`groupBy${index}`]: { value: '' },
+        [`flds${index}`]: { value: '' },
+        [`isExpr${index}`]: { value: false },
+      };
+      const affectedKeys = Object.keys(affectedField);
+      affectedKeys.forEach((key: string) => {
+        let resId1Fields = findObjectByKey(gridsterPolicy['body'], key);
+        // if (element.value == undefined) {
+        //   resId1Fields.edit.isEditable = false;
+        //   resId1Fields['1240'].edit.isEditable = false;
+        // }
+      });
+      let key = `srcTyp${index}`;
+      let srcTypeField = findObjectByKey(gridsterPolicy['body'], key);
+      let matchingType12;
+      // if(srcField){
+      matchingType12 = commonService
+        .getNavbarFieldsData()
+        .find((obj: any) => obj['_id'] == element.value);
+
+      // }
+      if (srcTypeField && matchingType12 && element.value != null) {
+        if (
+          srcTypeField &&
+          matchingType12 &&
+          matchingType12.key !== 'consumptions'
+        ) {
+          srcTypeField.edit.isEditable =
+            matchingType12['dbConfig']?.['collectionType'];
+          srcTypeField['1240'].edit.isEditable =
+            matchingType12['dbConfig']?.['collectionType'];
+          srcTypeField.relation.source =
+            matchingType12?.key?.slice(0, -1) + 'types';
+          // srcTypeField['1240'].edit.isEditable =
+          //   matchingType12['dbConfig']?.['collectionType'];
+        } else if (
+          srcTypeField &&
+          matchingType12 &&
+          matchingType12.key == 'consumptions'
+        ) {
+          srcTypeField.edit.isEditable = true;
+          srcTypeField['1240'].edit.isEditable = true;
+          srcTypeField.relation.source = 'devicetypes';
+        }
+        // srcTypeField.edit.isEditable =
+        //   matchingType12['dbConfig']?.['collectionType'];
+        // srcTypeField['1240'].edit.isEditable =
+        //   matchingType12['dbConfig']?.['collectionType'];
+      } else if (element.value == null) {
+        srcTypeField.edit.isEditable = false;
+        srcTypeField['1240'].edit.isEditable = false;
+      }
+      key = `resExpr${index}`;
+      let resExprField = findObjectByKey(gridsterPolicy['body'], key);
+      // resExprField['dbConfig']['source'] = matchingType12?.key;
+      key = `resId${index}`;
+      let value = '';
+      let resId1Fields = findObjectByKey(gridsterPolicy['body'], key);
+      resId1Fields.relation.source =
+        matchingType12?.key == 'consumptions' ? 'devices' : matchingType12?.key;
+
+      if (typeId && Array.isArray(typeId) && typeId.length > 0) {
+        resExprField.relation.expr = `dbConfig.source in ['${matchingType12?.key}'] and key nin ['check','name','_id']`;
+        if (matchingType12 && matchingType12['dbConfig']?.['collectionType']) {
+          resExprField.relation.expr += ` and typeId in [${typeId?.map(
+            (item: any) => {
+              return `'${item?._id || item?.key || item}'`;
+            }
+          )}]`;
+        }
+      } else {
+        resExprField.relation.expr = `dbConfig.source in ['${matchingType12?.key}'] and key nin ['check','name','_id']`;
+      }
+      key = `params${index}`;
+      let paramsField = findObjectByKey(gridsterPolicy['body'], key);
+      if (paramsField) {
+        if (element.value == null) {
+          paramsField.edit.isEditable = false;
+          paramsField['1240'].edit.isEditable = false;
+        } else if (element.value != null) {
+          paramsField.edit.isEditable = true;
+          paramsField['1240'].edit.isEditable = true;
+        }
+      }
+      key = `flds${index}`;
+      let fldsField = findObjectByKey(gridsterPolicy['body'], key);
+      if (fldsField) {
+        if (element.value == null) {
+          fldsField.edit.isEditable = false;
+          fldsField['1240'].edit.isEditable = false;
+        } else if (element.value != null) {
+          fldsField.edit.isEditable = true;
+          fldsField['1240'].edit.isEditable = true;
+        }
+      }
+    }
+  } else if (
+    /^srcTyp\d+$/.test(element.changed) &&
+    WIDGET_AFFECTED_KEYS.includes(element.type) &&
+    element.action == 'change'
+  ) {
+    let src = '';
+    let index = parseInt((element.changed.match(/\d+$/) || [])[0], 10);
+    let formValue = commonService.getGlobalFormValue();
+    //get resid
+    let [newFormValue, foundNew] = findKeyInObject(
+      formValue['newValue'],
+      `src${index}`
+    );
+    let [oldFOrmValue, foundOld] = findKeyInObject(
+      formValue['oldValue'],
+      `src${index}`
+    );
+    if (foundNew) {
+      src = newFormValue;
+    } else if (oldFOrmValue) {
+      src = oldFOrmValue;
+    }
+    let matchingType12 = commonService
+      .getNavbarFieldsData()
+      .find((obj) => obj['_id'] == src);
+
+    let key = `resId${index}`;
+    let value = '';
+    let resId1Fields = findObjectByKey(gridsterPolicy['body'], key);
+    commonService.setHardCodeAffected({
+      type: 'valuechange',
+      value: [],
+      key: key,
+    });
+    let callKey =
+      matchingType12?.key == 'consumptions'
+        ? 'devicetypes_id'
+        : matchingType12?.key?.slice(0, -1) + 'types_id';
+    if (
+      matchingType12 &&
+      matchingType12.key &&
+      matchingType12['dbConfig']?.['collectionType'] &&
+      callKey != undefined
+    ) {
+      resId1Fields.relation.expr = `${callKey} in [${element.value.map(
+        (item: any) => {
+          return `'${item?._id || item?.key || item}'`;
+        }
+      )}]`;
+    }
+    key = `resExpr${index}`;
+    let resExprField = findObjectByKey(gridsterPolicy['body'], key);
+    if (resExprField) {
+      const ids = element.value.map(
+        (item: any) => `'${item?._id || item?.key || item}'`
+      );
+
+      const sourceList =
+        matchingType12?.key === 'consumptions'
+          ? `['devices', ${element.value
+              .map(
+                (item: any) => `'${(item?._id || item?.key || item) + '_pd'}'`
+              )
+              .join(', ')}]`
+          : `['${matchingType12?.key}']`;
+
+      resExprField.relation.expr = `typeId in ['00000000', ${ids.join(
+        ', '
+      )}] and dbConfig.source in ${sourceList} and key nin ['check','name','_id']`;
+    }
+
+    console.log('resId1 ', resId1Fields);
+  } else if (
+    /^srcTyp\d+$/.test(element.changed) &&
+    WIDGET_AFFECTED_KEYS.includes(element.type) &&
+    element.action == 'load'
+  ) {
+    let index = parseInt((element.changed.match(/\d+$/) || [])[0], 10);
+    let src = '';
+    let formValue = commonService.getGlobalFormValue();
+    //get resid
+    let [newFormValue, foundNew] = findKeyInObject(
+      formValue['newValue'],
+      `src${index}`
+    );
+    let [oldFOrmValue, foundOld] = findKeyInObject(
+      formValue['oldValue'],
+      `src${index}`
+    );
+    if (foundNew) {
+      src = newFormValue;
+    } else if (oldFOrmValue) {
+      src = oldFOrmValue;
+    }
+    let matchingType12 = commonService
+      .getNavbarFieldsData()
+      .find((obj) => obj['_id'] == src);
+    let key = `resExpr${index}`;
+    let resExprField = findObjectByKey(gridsterPolicy['body'], key);
+    if (resExprField) {
+      const ids = element?.value?.map(
+        (item: any) => `'${item?._id || item?.key || item}'`
+      );
+
+      const sourceList =
+        matchingType12?.key === 'consumptions'
+          ? `['devices', ${element?.value
+              .map(
+                (item: any) => `'${(item?._id || item?.key || item) + '_pd'}'`
+              )
+              .join(', ')}]`
+          : `['${matchingType12?.key}']`;
+
+      resExprField.relation.expr = `typeId in ['00000000', ${ids?.join(
+        ', '
+      )}] and dbConfig.source in ${sourceList} and key nin ['check','name','_id']`;
+    }
+    key = `resId${index}`;
+    let value = '';
+    let resId1Fields = findObjectByKey(gridsterPolicy['body'], key);
+    let callKey =
+      matchingType12?.key == 'consumptions'
+        ? 'devicetypes_id'
+        : matchingType12?.key?.slice(0, -1) + 'types_id';
+    if (
+      matchingType12 &&
+      matchingType12.key &&
+      matchingType12.dbConfig?.collectionType &&
+      callKey != undefined
+    ) {
+      resId1Fields.relation.expr = `${callKey} in [${element?.value?.map(
+        (item: any) => {
+          return `'${item?._id || item?.key || item}'`;
+        }
+      )}]`;
+    }
+  } else if (
+    /^isExpr\d+$/.test(element.changed) &&
+    WIDGET_AFFECTED_KEYS.includes(element.type) &&
+    element.action == 'change'
+  ) {
+    let index = parseInt((element.changed.match(/\d+$/) || [])[0], 10);
+    let resExpr1Fields = findObjectByKey(
+      gridsterPolicy['body'],
+      `resExpr${index}`
+    );
+    let resIdField = findObjectByKey(gridsterPolicy['body'], `resId${index}`);
+    if (resExpr1Fields) {
+      resExpr1Fields.edit.isEditable = element.value;
+      resExpr1Fields['1240'].edit.isEditable = element.value;
+      if (element.value == false) {
+        commonService.setHardCodeAffected({
+          type: 'valuechange',
+          value: '',
+          key: `resExpr${index}`,
+        });
+      }
+    }
+    if (resIdField) {
+      resIdField.edit.isEditable = !element.value;
+      resIdField['1240'].edit.isEditable = !element.value;
+      if (element.value == true) {
+        commonService.setHardCodeAffected({
+          type: 'valuechange',
+          value: [],
+          key: `resId${index}`,
+        });
+      }
+    }
+    // resExpr1Fields = structuredClone(resExpr1Fields);
+    console.log('$toggle ResExpr1 ', resExpr1Fields);
+  } else if (
+    /^isExpr\d+$/.test(element.changed) &&
+    WIDGET_AFFECTED_KEYS.includes(element.type) &&
+    element.action == 'load'
+  ) {
+    let index = parseInt((element.changed.match(/\d+$/) || [])[0], 10);
+    let resExpr1Fields = findObjectByKey(
+      gridsterPolicy['body'],
+      `resExpr${index}`
+    );
+    let resIdField = findObjectByKey(gridsterPolicy['body'], `resId${index}`);
+    if (resExpr1Fields) {
+      resExpr1Fields.edit.isEditable = element.value;
+      resExpr1Fields['1240'].edit.isEditable = element.value;
+    }
+    if (resIdField) {
+      resIdField.edit.isEditable = !element.value;
+      resIdField['1240'].edit.isEditable = !element.value;
+    }
+    // resExpr1Fields = structuredClone(resExpr1Fields);
+    console.log('$toggle ResExpr1 ', resExpr1Fields);
+  } else if (
+    /^params\d+$/.test(element.changed) &&
+    WIDGET_AFFECTED_KEYS.includes(element.type) &&
+    element.action == 'change'
+  ) {
+    let index = parseInt((element.changed.match(/\d+$/) || [])[0], 10);
+
+    let key = `flds${index}`;
+    let value = '';
+    let resId1Fields = findObjectByKey(gridsterPolicy['body'], key);
+    resId1Fields['1240'].fValue = value;
+    resId1Fields.fValue = value;
+
+    data[key] = value;
+    let getNewFormValue =
+      commonService.getGlobalFormValue().newValue[`${formKey[index]}`] || {};
+    getNewFormValue[key] = value;
+    // console.log("GET FORM KEY",formKey[index]);
+    commonService.setGlobalFormNewValue(
+      `${formKey[index]}`,
+      getNewFormValue,
+      key
+    );
+    commonService.setHardCodeAffected({
+      type: 'valuechange',
+      value: value,
+      key: key,
+    });
+  } else if (
+    element.changed == 'timeRange' &&
+    WIDGET_AFFECTED_KEYS.includes(element.type) &&
+    element.action == 'change'
+  ) {
+    const time = getStartStopTime(element.value, 0);
+    console.log('$hardcoe timerange value ', element, time);
+    let key = 'interval1';
+    let value = '';
+    let resId1Fields = findObjectByKey(gridsterPolicy['body'], key);
+    const options = structuredClone(
+      filterTimeOptions(time['start'], time['stop'], resId1Fields.valueOptions)
+    );
+    // resId1Fields.valueOptions = options;
+    console.log(
+      'hardcoded time ',
+      options,
+      resId1Fields
+      // gridsterPolicy['body']
+    );
+
+    commonService.setHardCodeAffected({
+      type: 'valuechange',
+      value: value,
+      // valueOptions: options,
+      key: key,
+    });
+  } else if (
+    /^showBaseline\d+$/.test(element.changed) &&
+    WIDGET_AFFECTED_KEYS.includes(element.type)
+  ) {
+    if (element.action == 'load') {
+      let index = parseInt((element.changed.match(/\d+$/) || [])[0], 10);
+      let key = `baselineType${index}`;
+      let baseLineTypeField = findObjectByKey(gridsterPolicy['body'], key);
+      let baseLineValueField = findObjectByKey(
+        gridsterPolicy['body'],
+        `baselineValue${index}`
+      );
+      let baselineTypeValue = findObjectByKey(
+        gridsterPolicy['body'],
+        `baselineType${index}`
+      ).fValue;
+      if (element.value == false || element.value == null) {
+        baseLineTypeField.edit.isEditable = false;
+        baseLineTypeField['1240'].edit.isEditable = false;
+        if (baselineTypeValue == 'fixedvalue') {
+          console.log('This is the value of baseline type ', baselineTypeValue);
+          baseLineValueField.edit.isEditable = true;
+          baseLineValueField['1240'].edit.isEditable = true;
+        } else {
+          baseLineValueField.edit.isEditable = false;
+          baseLineValueField['1240'].edit.isEditable = false;
+        }
+      } else {
+        baseLineTypeField.edit.isEditable = true;
+        baseLineTypeField['1240'].edit.isEditable = true;
+        if (baselineTypeValue == 'fixedvalue') {
+          console.log('This is the value of baseline type ', baselineTypeValue);
+          baseLineValueField.edit.isEditable = true;
+          baseLineValueField['1240'].edit.isEditable = true;
+        } else {
+          baseLineValueField.edit.isEditable = false;
+          baseLineValueField['1240'].edit.isEditable = false;
+        }
+      }
+    } else if (element.action == 'change') {
+      let index = parseInt((element.changed.match(/\d+$/) || [])[0], 10);
+      let key = `baselineType${index}`;
+      let baseLineTypeField = findObjectByKey(gridsterPolicy['body'], key);
+      let baseLineValueField = findObjectByKey(
+        gridsterPolicy['body'],
+        `baselineValue${index}`
+      );
+      let baselineTypeValue = findObjectByKey(
+        gridsterPolicy['body'],
+        `baselineType${index}`
+      ).fValue;
+      if (element.value == false) {
+        baseLineTypeField.edit.isEditable = false;
+        baseLineTypeField['1240'].edit.isEditable = false;
+        baseLineValueField.edit.isEditable = false;
+        baseLineValueField['1240'].edit.isEditable = false;
+        baseLineValueField.fValue = '';
+        baseLineValueField['1240'].fValue = '';
+        commonService.setHardCodeAffected({
+          type: 'valuechange',
+          value: null,
+          key: `baselineType${index}`,
+        });
+        commonService.setHardCodeAffected({
+          type: 'valuechange',
+          value: '',
+          key: `baselineValue${index}`,
+        });
+      } else {
+        baseLineTypeField.edit.isEditable = true;
+        baseLineTypeField['1240'].edit.isEditable = true;
+        baseLineValueField.edit.isEditable = false;
+        baseLineValueField['1240'].edit.isEditable = false;
+      }
+      baseLineTypeField = structuredClone(baseLineTypeField);
+    }
+  } else if (
+    /^baselineType\d+$/.test(element.changed) &&
+    WIDGET_AFFECTED_KEYS.includes(element.type)
+  ) {
+    let index = parseInt((element.changed.match(/\d+$/) || [])[0], 10);
+    if (element.action == 'load') {
+      let baseLineValueField = findObjectByKey(
+        gridsterPolicy['body'],
+        `baselineValue${index}`
+      );
+      if (element.value == 'fixedvalue') {
+        baseLineValueField.edit.isEditable = true;
+        baseLineValueField['1240'].edit.isEditable = true;
+      } else {
+        baseLineValueField.edit.isEditable = false;
+        baseLineValueField['1240'].edit.isEditable = false;
+      }
+    } else if (element.action == 'change') {
+      let baseLineValueField = findObjectByKey(
+        gridsterPolicy['body'],
+        `baselineValue${index}`
+      );
+      if (element.value == 'fixedvalue') {
+        baseLineValueField.edit.isEditable = true;
+        baseLineValueField['1240'].edit.isEditable = true;
+      } else {
+        baseLineValueField.edit.isEditable = false;
+        baseLineValueField['1240'].edit.isEditable = false;
+      }
+    }
+  } else if (
+    element.changed == 'mOp1' &&
+    WIDGET_AFFECTED_KEYS.includes(element.type)
+  ) {
+    if (element.action == 'load') {
+      let mOp2Field = findObjectByKey(gridsterPolicy['body'], 'mOpApp1');
+      if (
+        element.value != undefined &&
+        element.value != null &&
+        mOp2Field != undefined
+      ) {
+        mOp2Field.edit.isEditable = true;
+        mOp2Field['1240'].edit.isEditable = true;
+      } else if (mOp2Field) {
+        mOp2Field.edit.isEditable = false;
+        mOp2Field['1240'].edit.isEditable = false;
+      }
+    } else if (element.action == 'change') {
+      let mOp2Field = findObjectByKey(gridsterPolicy['body'], 'mOpApp1');
+      if (element.value && element.value != null && mOp2Field) {
+        mOp2Field.edit.isEditable = true;
+        mOp2Field['1240'].edit.isEditable = true;
+      } else if (mOp2Field) {
+        mOp2Field.edit.isEditable = false;
+        mOp2Field['1240'].edit.isEditable = false;
+        mOp2Field.fValue = null;
+        mOp2Field['1240'].fValue = null;
+        commonService.setHardCodeAffected({
+          type: 'valuechange',
+          value: null,
+          key: `mOpApp1`,
+        });
+        let getNewFormValue =
+          commonService.getGlobalFormValue().newValue[
+            `timeconfigurationpieone`
+          ] || {};
+        getNewFormValue['mOpApp1'] = null;
+        commonService.setGlobalFormNewValue(
+          `timeconfigurationpieone`,
+          getNewFormValue,
+          'groupBy1'
+        );
+        // let oldFormValue=commonService.getGlobalFormValue().oldValue['timeconfigurationsgauge']||{}
+        console.log('This is the getNewFormValue ', getNewFormValue);
+      }
+    }
+  } else if (
+    /^flds\d+$/.test(element.changed) &&
+    WIDGET_AFFECTED_KEYS.includes(element.type)
+  ) {
+    let index = parseInt((element.changed.match(/\d+$/) || [])[0], 10);
+    if (element.action == 'change') {
+      let key = `groupBy${index}`;
+      let value = '';
+      let groupByField = findObjectByKey(gridsterPolicy['body'], key);
+
+      if (groupByField && element?.changedKey != null) {
+        groupByField.fValue = `listTable groupBy '${element.changedKey}'`;
+        groupByField[
+          '1240'
+        ].fValue = `listTable groupBy '${element.changedKey}'`;
+        commonService.setHardCodeAffected({
+          type: 'valuechange',
+          value: `listTable groupBy '${element.changedKey}'`,
+          // valueOptions: options,
+          key: key,
+        });
+        let getOldFormValue =
+          commonService.getGlobalFormValue().oldValue[`${formKey[index]}`] ||
+          {};
+        getOldFormValue[key] = '';
+        commonService.setGlobalFormOldValue(
+          `${formKey[index]}`,
+          getOldFormValue
+        );
+        let getNewFormValue =
+          commonService.getGlobalFormValue().newValue[`${formKey[index]}`] ||
+          {};
+        getNewFormValue[key] = `listTable groupBy '${element.changedKey}'`;
+        commonService.setGlobalFormNewValue(
+          `${formKey[index]}`,
+          getNewFormValue
+        );
+        console.log(
+          'Groupby fields and changedKey',
+          `listTable groupBy '${element.changedKey}'`,
+          groupByField,
+          element,
+          key,
+          getNewFormValue
+        );
+      }
+      if (element.value == null) {
+        groupByField.fValue = '';
+        groupByField['1240'].fValue = '';
+        commonService.setHardCodeAffected({
+          type: 'valuechange',
+          value: '',
+          // valueOptions: options,
+          key: key,
+        });
+      }
+    }
+  } else if (
+    /^showLabel\d+$/.test(element.changed) &&
+    WIDGET_AFFECTED_KEYS.includes(element.type)
+  ) {
+    let index = parseInt((element.changed.match(/\d+$/) || [])[0], 10);
+    if (element.action == 'change') {
+      let labelName = findObjectByKey(
+        gridsterPolicy['body'],
+        `labelName${index}`
+      );
+      if (element.value == false) {
+        labelName.edit.isEditable = false;
+        labelName['1240'].edit.isEditable = false;
+        labelName.fValue = '';
+        labelName['1240'].fValue = '';
+        console.log('This is the labelname affected code', labelName);
+        commonService.setHardCodeAffected({
+          type: 'valuechange',
+          value: '',
+          key: `labelName${index}`,
+        });
+      } else if (element.value == true) {
+        labelName.edit.isEditable = true;
+        labelName['1240'].edit.isEditable = true;
+      }
+    } else if ((element.action = 'load')) {
+      let labelName = findObjectByKey(
+        gridsterPolicy['body'],
+        `labelName${index}`
+      );
+      // console.log("This is the labelName object",labelName,element)
+      if (element.value == false || element.value == null) {
+        labelName.edit.isEditable = false;
+        labelName['1240'].edit.isEditable = false;
+      } else if (element.value == true) {
+        labelName.edit.isEditable = true;
+        labelName['1240'].edit.isEditable = true;
+      }
+    }
+  }
 };
 
 export const makeHeaderPolicy = (
@@ -1343,9 +2146,9 @@ export const returnResult = () => {
         isVisible: {
           '1400': true,
         },
-        // itemCount: this.resourceCount,
-        // itemPerPage: this.resourcePerPage,
-        // pageNumber: this.activePage,
+        // itemCount: resourceCount,
+        // itemPerPage: resourcePerPage,
+        // pageNumber: activePage,
         key: 'page',
       },
       {
@@ -4140,7 +4943,7 @@ export function fieldValidationAccordingToValueType(
           }
           if (inputValue === undefined || inputValue === null)
             errorMsg = `${policyItem.name}: Invalid Date and Time`;
-          // this.valueChanged(this.element.fValue);
+          // valueChanged(element.fValue);
 
           // const dateTimeRegex =
           //   /^(0[1-9]|[12][0-9]|3[01])\/(0[1-9]|1[0-2])\/\d{4}, (0[1-9]|1[0-2]):([0-5][0-9]):([0-5][0-9]) (AM|PM)$/;
@@ -4216,7 +5019,7 @@ export function fieldValidationAccordingToValueType(
           }
           if (inputValue === undefined || inputValue === null)
             errorMsg = `${policyItem.name}: Invalid Date`;
-          // this.valueChanged(this.element.fValue);
+          // valueChanged(element.fValue);
         } else if (
           policyItem[1240].valRepresentation ==
           REV_VAL_REPRESENTATION['TIME_PICKER']
@@ -4299,7 +5102,7 @@ export function fieldValidationAccordingToValueType(
                 errorMsg += `${policyItem.name} should be an integer`;
               }
             }
-        // this.throwError(`not a number ${policyItem.label}`);
+        // throwError(`not a number ${policyItem.label}`);
       } else {
         differingValue[key] = parseInt(differingValue[key]);
       }
@@ -4318,7 +5121,7 @@ export function fieldValidationAccordingToValueType(
                 errorMsg += `${policyItem.name} should be an float`;
               }
             }
-        // this.throwError(`not a number ${policyItem.label}`);
+        // throwError(`not a number ${policyItem.label}`);
       } else {
         differingValue[key] = parseFloat(differingValue[key]);
       }
@@ -4359,13 +5162,13 @@ export function fieldValidationAccordingToValueType(
       //     }
       //   }
       // }
-      // if (!this.isFloat(inputValue)) {
+      // if (!isFloat(inputValue)) {
       //   if (errorMsg.length > 0) {
       //     errorMsg += `, ${policyItem.name} should be a float`;
       //   } else {
       //     errorMsg += `${policyItem.name} should be a float`;
       //   }
-      //   // this.throwError(`not a  ${policyItem.name}`);
+      //   // throwError(`not a  ${policyItem.name}`);
       // } else {
       //   differingValue[key] = parseFloat(differingValue[key]);
       // }

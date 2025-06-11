@@ -368,9 +368,9 @@ export class MagicExpressionBuilderComponent implements OnInit {
       ) {
         isReportsExpression = true;
       }
-      let resourceId=this.commonService.getResourceID()
-      if(resourceId=='addRecord'||resourceId=='addResource'){
-        isReportsExpression=true
+      let resourceId = this.commonService.getResourceID();
+      if (resourceId == 'addRecord' || resourceId == 'addResource') {
+        isReportsExpression = true;
       }
 
       console.log(
@@ -610,7 +610,7 @@ export class MagicExpressionBuilderComponent implements OnInit {
       this.elementData.element.relation.expr
         ? this.elementData.element.relation.expr
         : `dbConfig.source eq '${this.collection}'`;
-    console.log("dbConfigExpr ", dbConfigExpr)
+    console.log('dbConfigExpr ', dbConfigExpr);
     const userCredentials = this.commonService.getUserCredentials();
     const data = {
       orgs_id: userCredentials.orgId,
@@ -716,8 +716,8 @@ export class MagicExpressionBuilderComponent implements OnInit {
           } else {
             this.isLoading = false;
           }
-        }else{
-          this.isLoading = false
+        } else {
+          this.isLoading = false;
         }
       },
       (err: any) => {

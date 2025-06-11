@@ -642,6 +642,7 @@ export const PREVIEW_FIELDS: {
     'interval5',
     'interval6',
     'mOpApp1',
+    'groupBy1',
   ],
   BE_DEPENDENT: {
     flds1: [['src1']],
@@ -650,6 +651,7 @@ export const PREVIEW_FIELDS: {
       ['params1', 'src1'],
       ['flds1', 'src1'],
     ],
+    groupBy1: [['flds1']],
     isExpr1: [['src1', 'resExpr1']],
     resExpr1: [['src1', 'isExpr1']],
     params1: [['src1']],

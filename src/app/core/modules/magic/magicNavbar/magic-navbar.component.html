@@ -4,7 +4,7 @@
       class="tab"
       [ngClass]="[
         tab.active ? 'activeTab' : '',
-        tab.disabled ? 'disabled' : '',
+        tab.disabled ? 'disabled' : ''
       ]"
       *ngFor="let tab of tabs; let index = index"
       (click)="selectTab(index, tab.disabled)"
@@ -227,6 +227,7 @@
             !isDataTable &&
             completeElement.field.key != 'dataPoints' &&
             completeElement.field.key != 'configs' &&
+            completeElement.field.key != 'events' &&
             completeElement.parentGrid != 'form'
           "
           [element]="item"

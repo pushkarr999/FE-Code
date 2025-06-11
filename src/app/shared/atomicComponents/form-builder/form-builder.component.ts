@@ -1610,6 +1610,8 @@ export class FormBuilderComponent implements OnInit, OnChanges {
           console.log(
             'Setting global form value after updating form',
             structuredClone(returnValue),
+            oldValue,
+            newValue,
             structuredClone(this.element),
             foundObject
           );
@@ -2984,521 +2986,533 @@ export class FormBuilderComponent implements OnInit, OnChanges {
       this.noAccess
     )
       return;
-    if (
-      (!this.magicModeEnabled || this.inMagicModal) &&
-      this.resourceId != 'addRecord' &&
-      this.resourceId != 'addResource'
-    ) {
-      item = structuredClone(item);
-      let errorMsg = '';
-      for (let item of this.fieldsFormArray.value) {
-        let currKey;
-        currKey = Object.keys(item)[0];
-        // //console.log(
-        //   'Current key ',
-        //   currKey,
-        //   ' items key ',
-        //   item,
-        //   item[currKey],
-        // );
-        if (currKey && item[currKey] != undefined) {
-          for (const policyKey in this.gridsterPolicy) {
-            if (this.gridsterPolicy[policyKey].key === currKey) {
-              const policyItem = this.gridsterPolicy[policyKey];
-              if (policyItem.valueType != undefined) {
-                let inputValue = item[currKey];
 
-                if (
-                  (VALUE_TYPE_ENUM[policyItem.valueType] == 'integer' ||
-                    VALUE_TYPE_ENUM[policyItem.valueType] == 'float') &&
-                  inputValue.length == 0
-                ) {
-                  // console.log('Inside int null case');
-                  // item[currKey] = null;
-                  this.snackBar.openFromComponent(
-                    ToasterComponent,
-                    showAPIStatus(
-                      [],
-                      `${policyItem?.name} cannot be empty`,
-                      'Update'
-                    )
-                  );
-                  return;
-                }
-                if (
-                  VALUE_TYPE_ENUM[policyItem.valueType] == 'integer' &&
-                  inputValue.length > 0
-                ) {
-                  console.log('in validation of integer', inputValue);
+    if (this.collection == 'widgets') {
+      console.log('widgetscollection');
+    } else {
+      if (
+        (!this.magicModeEnabled || this.inMagicModal) &&
+        this.resourceId != 'addRecord' &&
+        this.resourceId != 'addResource'
+      ) {
+        console.log(this.fieldsFormArray.getRawValue(), 'rawvalue');
+        item = structuredClone(item);
+        let errorMsg = '';
+        for (let item of this.fieldsFormArray.value) {
+          let currKey;
+          currKey = Object.keys(item)[0];
+          // //console.log(
+          //   'Current key ',
+          //   currKey,
+          //   ' items key ',
+          //   item,
+          //   item[currKey],
+          // );
+          if (currKey && item[currKey] != undefined) {
+            for (const policyKey in this.gridsterPolicy) {
+              if (this.gridsterPolicy[policyKey].key === currKey) {
+                const policyItem = this.gridsterPolicy[policyKey];
+                if (policyItem.valueType != undefined) {
+                  let inputValue = item[currKey];
+
                   if (
-                    policyItem.fType == REV_TYPE_ENUM['DATETIME'] ||
-                    policyItem.fType == REV_TYPE_ENUM['DATE'] ||
-                    policyItem.fType == REV_TYPE_ENUM['TIME']
+                    (VALUE_TYPE_ENUM[policyItem.valueType] == 'integer' ||
+                      VALUE_TYPE_ENUM[policyItem.valueType] == 'float') &&
+                    inputValue.length == 0
                   ) {
-                    //checking datetime format
+                    // console.log('Inside int null case');
+                    // item[currKey] = null;
+                    this.snackBar.openFromComponent(
+                      ToasterComponent,
+                      showAPIStatus(
+                        [],
+                        `${policyItem?.name} cannot be empty`,
+                        'Update'
+                      )
+                    );
+                    return;
+                  }
+                  if (
+                    VALUE_TYPE_ENUM[policyItem.valueType] == 'integer' &&
+                    inputValue.length > 0
+                  ) {
+                    console.log('in validation of integer', inputValue);
                     if (
-                      policyItem[1240].valRepresentation ==
-                      REV_VAL_REPRESENTATION['DATE_TIME_PICKER']
+                      policyItem.fType == REV_TYPE_ENUM['DATETIME'] ||
+                      policyItem.fType == REV_TYPE_ENUM['DATE'] ||
+                      policyItem.fType == REV_TYPE_ENUM['TIME']
                     ) {
-                      // //console.log(
-                      //   'in validation of DateTime',
-                      //   policyItem[1240].valRepresentation,
-                      // );
+                      //checking datetime format
+                      if (
+                        policyItem[1240].valRepresentation ==
+                        REV_VAL_REPRESENTATION['DATE_TIME_PICKER']
+                      ) {
+                        // //console.log(
+                        //   'in validation of DateTime',
+                        //   policyItem[1240].valRepresentation,
+                        // );
 
-                      // const dateTimeRegex =
-                      //   /^\d{2}\/\d{2}\/\d{4}, \d{2}:\d{2}:\d{2} (AM|PM)$/;
-                      const dateTimeRegex =
-                        /^(0[1-9]|[12]\d|3[01])\/(0[1-9]|1[0-2])\/\d{4}, (0[1-9]|1[0-2]):[0-5]\d:[0-5]\d ([Aa][Mm]|[Pp][Mm])$/;
+                        // const dateTimeRegex =
+                        //   /^\d{2}\/\d{2}\/\d{4}, \d{2}:\d{2}:\d{2} (AM|PM)$/;
+                        const dateTimeRegex =
+                          /^(0[1-9]|[12]\d|3[01])\/(0[1-9]|1[0-2])\/\d{4}, (0[1-9]|1[0-2]):[0-5]\d:[0-5]\d ([Aa][Mm]|[Pp][Mm])$/;
 
-                      // Validate the format first using regex
-                      //&& inputValue.length !== 23  //! condition not met yet so keeping
-                      if (!dateTimeRegex.test(inputValue)) {
-                        // console.error('Invalid format: should be DD/MM/YYYY, HH:MM:SS AM/PM');
-                        errorMsg = `${policyItem.name}: Invalid format`;
-                      } else {
-                        // Ensure the input has both date and time parts
-                        const [datePart, timePartWithPeriod] =
-                          inputValue.split(', '); // Split by comma and space
-                        if (!datePart || !timePartWithPeriod) {
-                          // console.error('Invalid input format: missing date or time part');
+                        // Validate the format first using regex
+                        //&& inputValue.length !== 23  //! condition not met yet so keeping
+                        if (!dateTimeRegex.test(inputValue)) {
+                          // console.error('Invalid format: should be DD/MM/YYYY, HH:MM:SS AM/PM');
+                          errorMsg = `${policyItem.name}: Invalid format`;
+                        } else {
+                          // Ensure the input has both date and time parts
+                          const [datePart, timePartWithPeriod] =
+                            inputValue.split(', '); // Split by comma and space
+                          if (!datePart || !timePartWithPeriod) {
+                            // console.error('Invalid input format: missing date or time part');
+                            errorMsg = `${policyItem.name}: Invalid format`;
+                          }
+
+                          const [day, month, year] = datePart.split('/'); // Keep these as strings for now
+                          const [timePart, period] =
+                            timePartWithPeriod.split(' '); // Split time and period (AM/PM)
+                          const [hours, minutes, seconds] = timePart.split(':'); // Keep these as strings for now
+
+                          // Ensure all parts are present
+                          if (
+                            !day ||
+                            !month ||
+                            !year ||
+                            !hours ||
+                            !minutes ||
+                            !seconds ||
+                            !period
+                          ) {
+                            // console.error('Incomplete date or time values');
+                            errorMsg = `${policyItem.name}: Incomplete/Invalid date or time values`;
+                          }
+
+                          // Convert day, month, year, hours, minutes, and seconds to numbers
+                          const dayNum = parseInt(day, 10);
+                          const monthNum = parseInt(month, 10);
+                          const yearNum = parseInt(year, 10);
+                          const hoursNum = parseInt(hours, 10);
+                          const minutesNum = parseInt(minutes, 10);
+                          const secondsNum = parseInt(seconds, 10);
+
+                          // Validate month range
+                          if (monthNum < 1 || monthNum > 12) {
+                            // console.error('Invalid month: must be between 1 and 12');
+                            errorMsg = `${policyItem.name}: Invalid Date and Time`;
+                          }
+
+                          // Validate day range (considering leap years)
+                          const isLeapYear = (year: number) =>
+                            (year % 4 === 0 && year % 100 !== 0) ||
+                            year % 400 === 0;
+                          const daysInMonth = [
+                            31,
+                            isLeapYear(yearNum) ? 29 : 28,
+                            31,
+                            30,
+                            31,
+                            30,
+                            31,
+                            31,
+                            30,
+                            31,
+                            30,
+                            31,
+                          ];
+
+                          if (
+                            dayNum < 1 ||
+                            dayNum > daysInMonth[monthNum - 1]
+                          ) {
+                            // console.error(
+                            //   `Day must be between 1 and ${
+                            //     daysInMonth[monthNum - 1]
+                            //   } for month ${monthNum}`
+                            // );
+                            errorMsg = `${policyItem.name}: Invalid Date and Time`;
+                          }
+
+                          // Validate year range (optional, modify as per your requirement)
+                          if (yearNum < 1000 || yearNum > 3500) {
+                            // console.error('Invalid year');
+                            errorMsg = `${policyItem.name}: Invalid Date`;
+                          }
+
+                          // Validate hours, minutes, and seconds range
+                          if (hoursNum < 1 || hoursNum > 12) {
+                            // console.error('Invalid hours: must be between 1 and 12');
+                            errorMsg = `${policyItem.name}: Invalid Time`;
+                          }
+                          if (minutesNum < 0 || minutesNum >= 60) {
+                            // console.error('Invalid minutes: must be between 0 and 59');
+                            errorMsg = `${policyItem.name}: Invalid Time`;
+                          }
+                          if (secondsNum < 0 || secondsNum >= 60) {
+                            // console.error('Invalid seconds: must be between 0 and 59');
+                            errorMsg = `${policyItem.name}: Invalid Time`;
+                          }
+
+                          // Validate AM/PM
+                          if (
+                            period.toLowerCase() !== 'am' &&
+                            period.toLowerCase() !== 'pm'
+                          ) {
+                            // console.error('Invalid period: must be AM or PM');
+                            errorMsg = `${policyItem.name}: Invalid Time`;
+                          }
+
+                          // Convert to 24-hour format based on AM/PM
+                          let hours24 = hoursNum;
+                          if (period.toLowerCase() === 'pm' && hoursNum < 12) {
+                            hours24 += 12;
+                          } else if (
+                            period.toLowerCase() === 'am' &&
+                            hoursNum === 12
+                          ) {
+                            hours24 = 0; // Midnight case
+                          }
+
+                          // If all validations pass, create the Date object
+                          let newDate = new Date(
+                            yearNum,
+                            monthNum - 1,
+                            dayNum,
+                            hours24,
+                            minutesNum,
+                            secondsNum
+                          );
+
+                          // Convert the date to UTC or use as needed
+                          inputValue = localToUtc(newDate);
+                        }
+                        if (inputValue === undefined || inputValue === null)
+                          errorMsg = `${policyItem.name}: Invalid Date and Time`;
+                        // this.valueChanged(this.element.fValue);
+                        //console.log(inputValue, 'successfully changed and saved');
+
+                        // const dateTimeRegex =
+                        //   /^(0[1-9]|[12][0-9]|3[01])\/(0[1-9]|1[0-2])\/\d{4}, (0[1-9]|1[0-2]):([0-5][0-9]):([0-5][0-9]) (AM|PM)$/;
+                        // const dateTimeRegex =
+                        //   /^(Mon|Tue|Wed|Thu|Fri|Sat|Sun), \d{1,2} (Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec) \d{4} \d{2}:\d{2}:\d{2} GMT$/;
+
+                        // if (1) {
+                        //   if (errorMsg.length > 0) {
+                        //     errorMsg += `, ${policyItem.label} : invalid Format `;
+                        //   } else {
+                        //     errorMsg += `${policyItem.label}: invalid Format`;
+                        //   }
+                        // }
+                      } else if (
+                        policyItem[1240].valRepresentation ==
+                        REV_VAL_REPRESENTATION['DATE_PICKER']
+                      ) {
+                        // //console.log(
+                        //   'in validation of Date',
+                        //   policyItem[1240].valRepresentation,
+                        // );
+                        const dateRegex =
+                          /^(0[1-9]|[12]\d|3[01])\/(0[1-9]|1[0-2])\/\d{4}$/;
+                        // &&
+                        // inputValue.length !== 10  //! reverify
+                        if (!dateRegex.test(inputValue)) {
+                          errorMsg = `${policyItem.name}: Invalid format`;
+                        } else {
+                          // Split the date part
+                          const [day, month, year] = inputValue.split('/'); // Keep these as strings for now
+
+                          // Ensure all parts are present
+                          if (!day || !month || !year) {
+                            errorMsg = `${policyItem.name}: Incomplete/Invalid Date`;
+                          }
+
+                          // Convert day, month, and year to numbers
+                          const dayNum = parseInt(day, 10);
+                          const monthNum = parseInt(month, 10);
+                          const yearNum = parseInt(year, 10);
+
+                          // Validate month range
+                          if (monthNum < 1 || monthNum > 12) {
+                            errorMsg = `${policyItem.name}: Invalid Date`;
+                          }
+
+                          // Validate day range (considering leap years)
+                          const isLeapYear = (year: number) =>
+                            (year % 4 === 0 && year % 100 !== 0) ||
+                            year % 400 === 0;
+                          const daysInMonth = [
+                            31,
+                            isLeapYear(yearNum) ? 29 : 28,
+                            31,
+                            30,
+                            31,
+                            30,
+                            31,
+                            31,
+                            30,
+                            31,
+                            30,
+                            31,
+                          ];
+
+                          if (
+                            dayNum < 1 ||
+                            dayNum > daysInMonth[monthNum - 1]
+                          ) {
+                            errorMsg = `${policyItem.name}: Invalid Date`;
+                          }
+
+                          // Validate year range (optional, modify as per your requirement)
+                          // if (yearNum < 900 || yearNum > 2500) {
+                          //   errorMsg = `${policyItem.label}: Invalid year`;
+                          // }
+
+                          // If all validations pass, create the Date object
+                          let newDate = new Date(yearNum, monthNum - 1, dayNum);
+
+                          // Convert the date to UTC or use as needed
+                          inputValue = localToUtc(newDate);
+                        }
+                        if (inputValue === undefined || inputValue === null)
+                          errorMsg = `${policyItem.name}: Invalid Date`;
+                        // this.valueChanged(this.element.fValue);
+                        //console.log(inputValue, 'successfully changed and saved');
+                      } else if (
+                        policyItem[1240].valRepresentation ==
+                        REV_VAL_REPRESENTATION['TIME_PICKER']
+                      ) {
+                        // //console.log(
+                        //   'in validation of Time',
+                        //   policyItem[1240].valRepresentation,
+                        // );
+
+                        const timeRegex =
+                          /^(0[0-9]|1[0-2]):([0-5][0-9]):([0-5][0-9]) ([Aa][Mm]|[Pp][Mm])$/;
+
+                        if (!timeRegex.test(inputValue)) {
                           errorMsg = `${policyItem.name}: Invalid format`;
                         }
 
-                        const [day, month, year] = datePart.split('/'); // Keep these as strings for now
-                        const [timePart, period] =
-                          timePartWithPeriod.split(' '); // Split time and period (AM/PM)
-                        const [hours, minutes, seconds] = timePart.split(':'); // Keep these as strings for now
+                        // Split the time into parts
+                        const [time, period] = inputValue.split(' ');
+                        const [hours, minutes, seconds] = time.split(':');
 
                         // Ensure all parts are present
-                        if (
-                          !day ||
-                          !month ||
-                          !year ||
-                          !hours ||
-                          !minutes ||
-                          !seconds ||
-                          !period
-                        ) {
-                          // console.error('Incomplete date or time values');
-                          errorMsg = `${policyItem.name}: Incomplete/Invalid date or time values`;
+                        if (!hours || !minutes || !seconds || !period) {
+                          errorMsg = `${policyItem.name}: Incomplete/Invalid Time`;
                         }
 
-                        // Convert day, month, year, hours, minutes, and seconds to numbers
-                        const dayNum = parseInt(day, 10);
-                        const monthNum = parseInt(month, 10);
-                        const yearNum = parseInt(year, 10);
+                        // Convert hours, minutes, and seconds to numbers
                         const hoursNum = parseInt(hours, 10);
                         const minutesNum = parseInt(minutes, 10);
                         const secondsNum = parseInt(seconds, 10);
 
-                        // Validate month range
-                        if (monthNum < 1 || monthNum > 12) {
-                          // console.error('Invalid month: must be between 1 and 12');
-                          errorMsg = `${policyItem.name}: Invalid Date and Time`;
-                        }
-
-                        // Validate day range (considering leap years)
-                        const isLeapYear = (year: number) =>
-                          (year % 4 === 0 && year % 100 !== 0) ||
-                          year % 400 === 0;
-                        const daysInMonth = [
-                          31,
-                          isLeapYear(yearNum) ? 29 : 28,
-                          31,
-                          30,
-                          31,
-                          30,
-                          31,
-                          31,
-                          30,
-                          31,
-                          30,
-                          31,
-                        ];
-
-                        if (dayNum < 1 || dayNum > daysInMonth[monthNum - 1]) {
-                          // console.error(
-                          //   `Day must be between 1 and ${
-                          //     daysInMonth[monthNum - 1]
-                          //   } for month ${monthNum}`
-                          // );
-                          errorMsg = `${policyItem.name}: Invalid Date and Time`;
-                        }
-
-                        // Validate year range (optional, modify as per your requirement)
-                        if (yearNum < 1000 || yearNum > 3500) {
-                          // console.error('Invalid year');
-                          errorMsg = `${policyItem.name}: Invalid Date`;
-                        }
-
-                        // Validate hours, minutes, and seconds range
+                        // Validate hour range (01-12 for 12-hour format)
                         if (hoursNum < 1 || hoursNum > 12) {
-                          // console.error('Invalid hours: must be between 1 and 12');
-                          errorMsg = `${policyItem.name}: Invalid Time`;
-                        }
-                        if (minutesNum < 0 || minutesNum >= 60) {
-                          // console.error('Invalid minutes: must be between 0 and 59');
-                          errorMsg = `${policyItem.name}: Invalid Time`;
-                        }
-                        if (secondsNum < 0 || secondsNum >= 60) {
-                          // console.error('Invalid seconds: must be between 0 and 59');
                           errorMsg = `${policyItem.name}: Invalid Time`;
                         }
 
-                        // Validate AM/PM
+                        // Validate minute and second range (0-59)
+                        if (minutesNum < 0 || minutesNum > 59) {
+                          errorMsg = `${policyItem.name}: Invalid Time`;
+                        }
+
+                        if (secondsNum < 0 || secondsNum > 59) {
+                          errorMsg = `${policyItem.name}: Invalid Time`;
+                        }
+
+                        // Additional check for invalid characters like alphanumerics
                         if (
-                          period.toLowerCase() !== 'am' &&
-                          period.toLowerCase() !== 'pm'
+                          isNaN(hoursNum) ||
+                          isNaN(minutesNum) ||
+                          isNaN(secondsNum)
                         ) {
-                          // console.error('Invalid period: must be AM or PM');
                           errorMsg = `${policyItem.name}: Invalid Time`;
                         }
 
-                        // Convert to 24-hour format based on AM/PM
-                        let hours24 = hoursNum;
-                        if (period.toLowerCase() === 'pm' && hoursNum < 12) {
-                          hours24 += 12;
+                        // Apply AM/PM conversion to 24-hour format
+                        let adjustedHours = hoursNum;
+
+                        if (period.toUpperCase() === 'PM' && hoursNum !== 12) {
+                          adjustedHours = hoursNum + 12; // Convert PM hours to 24-hour format
                         } else if (
-                          period.toLowerCase() === 'am' &&
+                          period.toUpperCase() == 'AM' &&
                           hoursNum === 12
                         ) {
-                          hours24 = 0; // Midnight case
+                          adjustedHours = 0; // Midnight case (12 AM)
                         }
 
-                        // If all validations pass, create the Date object
-                        let newDate = new Date(
-                          yearNum,
-                          monthNum - 1,
-                          dayNum,
-                          hours24,
-                          minutesNum,
-                          secondsNum
-                        );
+                        // If all validations pass, convert the time into seconds
+                        if (!errorMsg) {
+                          inputValue =
+                            adjustedHours * 3600 + minutesNum * 60 + secondsNum;
 
-                        // Convert the date to UTC or use as needed
-                        inputValue = localToUtc(newDate);
-                      }
-                      if (inputValue === undefined || inputValue === null)
-                        errorMsg = `${policyItem.name}: Invalid Date and Time`;
-                      // this.valueChanged(this.element.fValue);
-                      //console.log(inputValue, 'successfully changed and saved');
-
-                      // const dateTimeRegex =
-                      //   /^(0[1-9]|[12][0-9]|3[01])\/(0[1-9]|1[0-2])\/\d{4}, (0[1-9]|1[0-2]):([0-5][0-9]):([0-5][0-9]) (AM|PM)$/;
-                      // const dateTimeRegex =
-                      //   /^(Mon|Tue|Wed|Thu|Fri|Sat|Sun), \d{1,2} (Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec) \d{4} \d{2}:\d{2}:\d{2} GMT$/;
-
-                      // if (1) {
-                      //   if (errorMsg.length > 0) {
-                      //     errorMsg += `, ${policyItem.label} : invalid Format `;
-                      //   } else {
-                      //     errorMsg += `${policyItem.label}: invalid Format`;
-                      //   }
-                      // }
-                    } else if (
-                      policyItem[1240].valRepresentation ==
-                      REV_VAL_REPRESENTATION['DATE_PICKER']
-                    ) {
-                      // //console.log(
-                      //   'in validation of Date',
-                      //   policyItem[1240].valRepresentation,
-                      // );
-                      const dateRegex =
-                        /^(0[1-9]|[12]\d|3[01])\/(0[1-9]|1[0-2])\/\d{4}$/;
-                      // &&
-                      // inputValue.length !== 10  //! reverify
-                      if (!dateRegex.test(inputValue)) {
-                        errorMsg = `${policyItem.name}: Invalid format`;
-                      } else {
-                        // Split the date part
-                        const [day, month, year] = inputValue.split('/'); // Keep these as strings for now
-
-                        // Ensure all parts are present
-                        if (!day || !month || !year) {
-                          errorMsg = `${policyItem.name}: Incomplete/Invalid Date`;
+                          // Use the validated time as needed
+                          // //console.log(
+                          //   inputValue,
+                          //   'successfully changed and saved',
+                          // );
+                        } else {
+                          console.error(errorMsg);
                         }
-
-                        // Convert day, month, and year to numbers
-                        const dayNum = parseInt(day, 10);
-                        const monthNum = parseInt(month, 10);
-                        const yearNum = parseInt(year, 10);
-
-                        // Validate month range
-                        if (monthNum < 1 || monthNum > 12) {
-                          errorMsg = `${policyItem.name}: Invalid Date`;
-                        }
-
-                        // Validate day range (considering leap years)
-                        const isLeapYear = (year: number) =>
-                          (year % 4 === 0 && year % 100 !== 0) ||
-                          year % 400 === 0;
-                        const daysInMonth = [
-                          31,
-                          isLeapYear(yearNum) ? 29 : 28,
-                          31,
-                          30,
-                          31,
-                          30,
-                          31,
-                          31,
-                          30,
-                          31,
-                          30,
-                          31,
-                        ];
-
-                        if (dayNum < 1 || dayNum > daysInMonth[monthNum - 1]) {
-                          errorMsg = `${policyItem.name}: Invalid Date`;
-                        }
-
-                        // Validate year range (optional, modify as per your requirement)
-                        // if (yearNum < 900 || yearNum > 2500) {
-                        //   errorMsg = `${policyItem.label}: Invalid year`;
-                        // }
-
-                        // If all validations pass, create the Date object
-                        let newDate = new Date(yearNum, monthNum - 1, dayNum);
-
-                        // Convert the date to UTC or use as needed
-                        inputValue = localToUtc(newDate);
                       }
-                      if (inputValue === undefined || inputValue === null)
-                        errorMsg = `${policyItem.name}: Invalid Date`;
-                      // this.valueChanged(this.element.fValue);
-                      //console.log(inputValue, 'successfully changed and saved');
-                    } else if (
-                      policyItem[1240].valRepresentation ==
-                      REV_VAL_REPRESENTATION['TIME_PICKER']
-                    ) {
-                      // //console.log(
-                      //   'in validation of Time',
-                      //   policyItem[1240].valRepresentation,
-                      // );
-
-                      const timeRegex =
-                        /^(0[0-9]|1[0-2]):([0-5][0-9]):([0-5][0-9]) ([Aa][Mm]|[Pp][Mm])$/;
-
-                      if (!timeRegex.test(inputValue)) {
-                        errorMsg = `${policyItem.name}: Invalid format`;
-                      }
-
-                      // Split the time into parts
-                      const [time, period] = inputValue.split(' ');
-                      const [hours, minutes, seconds] = time.split(':');
-
-                      // Ensure all parts are present
-                      if (!hours || !minutes || !seconds || !period) {
-                        errorMsg = `${policyItem.name}: Incomplete/Invalid Time`;
-                      }
-
-                      // Convert hours, minutes, and seconds to numbers
-                      const hoursNum = parseInt(hours, 10);
-                      const minutesNum = parseInt(minutes, 10);
-                      const secondsNum = parseInt(seconds, 10);
-
-                      // Validate hour range (01-12 for 12-hour format)
-                      if (hoursNum < 1 || hoursNum > 12) {
-                        errorMsg = `${policyItem.name}: Invalid Time`;
-                      }
-
-                      // Validate minute and second range (0-59)
-                      if (minutesNum < 0 || minutesNum > 59) {
-                        errorMsg = `${policyItem.name}: Invalid Time`;
-                      }
-
-                      if (secondsNum < 0 || secondsNum > 59) {
-                        errorMsg = `${policyItem.name}: Invalid Time`;
-                      }
-
-                      // Additional check for invalid characters like alphanumerics
                       if (
-                        isNaN(hoursNum) ||
-                        isNaN(minutesNum) ||
-                        isNaN(secondsNum)
+                        policyItem[1240].valRepresentation ==
+                          REV_VAL_REPRESENTATION['DATE_TIME_PICKER'] ||
+                        policyItem[1240].valRepresentation ==
+                          REV_VAL_REPRESENTATION['DATE_PICKER']
                       ) {
-                        errorMsg = `${policyItem.name}: Invalid Time`;
+                        inputValue = this.utcToEpoch(inputValue);
                       }
-
-                      // Apply AM/PM conversion to 24-hour format
-                      let adjustedHours = hoursNum;
-
-                      if (period.toUpperCase() === 'PM' && hoursNum !== 12) {
-                        adjustedHours = hoursNum + 12; // Convert PM hours to 24-hour format
-                      } else if (
-                        period.toUpperCase() == 'AM' &&
-                        hoursNum === 12
-                      ) {
-                        adjustedHours = 0; // Midnight case (12 AM)
-                      }
-
-                      // If all validations pass, convert the time into seconds
-                      if (!errorMsg) {
-                        inputValue =
-                          adjustedHours * 3600 + minutesNum * 60 + secondsNum;
-
-                        // Use the validated time as needed
-                        // //console.log(
-                        //   inputValue,
-                        //   'successfully changed and saved',
-                        // );
-                      } else {
-                        console.error(errorMsg);
+                      if (!(errorMsg.length > 0)) {
+                        item[currKey] = inputValue;
                       }
                     }
-                    if (
-                      policyItem[1240].valRepresentation ==
-                        REV_VAL_REPRESENTATION['DATE_TIME_PICKER'] ||
-                      policyItem[1240].valRepresentation ==
-                        REV_VAL_REPRESENTATION['DATE_PICKER']
+                    if (!this.isNumeric(inputValue)) {
+                      if (!Number.isNaN(inputValue))
+                        if (policyItem.fType != 5)
+                          if (
+                            inputValue.includes('.') ||
+                            !this.isNumeric(inputValue)
+                          ) {
+                            if (errorMsg.length > 0) {
+                              errorMsg += `, ${policyItem.name} , should be an integer`;
+                            } else {
+                              errorMsg += `${policyItem.name} should be an integer`;
+                            }
+                          }
+                      // this.throwError(`not a number ${policyItem.label}`);
+                    } else {
+                      item[currKey] = parseInt(item[currKey]);
+                    }
+                  } else if (
+                    VALUE_TYPE_ENUM[policyItem.valueType] == 'float' &&
+                    inputValue !== null &&
+                    inputValue?.length > 0
+                  ) {
+                    if (this.isNumeric(inputValue)) {
+                      item[currKey] = parseFloat(inputValue);
+                    }
+                    if (Number.isInteger(parseFloat(inputValue))) {
+                      //this was commented for some reason
+                      item[currKey] = parseFloat(item[currKey]);
+                    } else if (
+                      typeof inputValue == 'boolean' ||
+                      typeof inputValue == 'string'
                     ) {
-                      inputValue = this.utcToEpoch(inputValue);
-                    }
-                    if (!(errorMsg.length > 0)) {
-                      item[currKey] = inputValue;
-                    }
-                  }
-                  if (!this.isNumeric(inputValue)) {
-                    if (!Number.isNaN(inputValue))
-                      if (policyItem.fType != 5)
-                        if (
-                          inputValue.includes('.') ||
-                          !this.isNumeric(inputValue)
-                        ) {
+                      if (typeof inputValue == 'string') {
+                        if (!isNaN(+inputValue)) {
+                          item[currKey] = +inputValue;
+                        } else {
+                          if (!inputValue.includes('.')) {
+                          }
                           if (errorMsg.length > 0) {
-                            errorMsg += `, ${policyItem.name} , should be an integer`;
+                            errorMsg += `, ${policyItem.name} should be a float`;
                           } else {
-                            errorMsg += `${policyItem.name} should be an integer`;
+                            errorMsg += `${policyItem.name} should be a float`;
                           }
                         }
-                    // this.throwError(`not a number ${policyItem.label}`);
-                  } else {
-                    item[currKey] = parseInt(item[currKey]);
-                  }
-                } else if (
-                  VALUE_TYPE_ENUM[policyItem.valueType] == 'float' &&
-                  inputValue !== null &&
-                  inputValue?.length > 0
-                ) {
-                  if (this.isNumeric(inputValue)) {
-                    item[currKey] = parseFloat(inputValue);
-                  }
-                  if (Number.isInteger(parseFloat(inputValue))) {
-                    //this was commented for some reason
-                    item[currKey] = parseFloat(item[currKey]);
-                  } else if (
-                    typeof inputValue == 'boolean' ||
-                    typeof inputValue == 'string'
-                  ) {
-                    if (typeof inputValue == 'string') {
-                      if (!isNaN(+inputValue)) {
-                        item[currKey] = +inputValue;
                       } else {
-                        if (!inputValue.includes('.')) {
-                        }
                         if (errorMsg.length > 0) {
                           errorMsg += `, ${policyItem.name} should be a float`;
                         } else {
                           errorMsg += `${policyItem.name} should be a float`;
                         }
                       }
-                    } else {
+                    }
+                    // if (!this.isFloat(inputValue)) {
+                    //   if (errorMsg.length > 0) {
+                    //     errorMsg += `, ${policyItem.label} should be a float`;
+                    //   } else {
+                    //     errorMsg += `${policyItem.label} should be a float`;
+                    //   }
+                    //   // this.throwError(`not a  ${policyItem.label}`);
+                    // } else {
+                    //   item[currKey] = parseFloat(item[currKey]);
+                    // }
+                  } else if (
+                    VALUE_TYPE_ENUM[policyItem.valueType] == 'boolean' &&
+                    inputValue !== null &&
+                    inputValue.length > 0
+                  ) {
+                    //console.log('in validation of boolean', typeof inputValue);
+                    if (inputValue !== 'true' && inputValue !== 'false') {
                       if (errorMsg.length > 0) {
-                        errorMsg += `, ${policyItem.name} should be a float`;
+                        errorMsg += `, ${policyItem.name} should be a boolean`;
                       } else {
-                        errorMsg += `${policyItem.name} should be a float`;
+                        errorMsg += `${policyItem.name} should be a boolean`;
                       }
                     }
+                  } else if (
+                    VALUE_TYPE_ENUM[policyItem.valueType] == 'string' &&
+                    inputValue?.length > 0
+                  ) {
+                    item[currKey] = inputValue;
                   }
-                  // if (!this.isFloat(inputValue)) {
-                  //   if (errorMsg.length > 0) {
-                  //     errorMsg += `, ${policyItem.label} should be a float`;
-                  //   } else {
-                  //     errorMsg += `${policyItem.label} should be a float`;
-                  //   }
-                  //   // this.throwError(`not a  ${policyItem.label}`);
-                  // } else {
-                  //   item[currKey] = parseFloat(item[currKey]);
-                  // }
-                } else if (
-                  VALUE_TYPE_ENUM[policyItem.valueType] == 'boolean' &&
-                  inputValue !== null &&
-                  inputValue.length > 0
-                ) {
-                  //console.log('in validation of boolean', typeof inputValue);
-                  if (inputValue !== 'true' && inputValue !== 'false') {
-                    if (errorMsg.length > 0) {
-                      errorMsg += `, ${policyItem.name} should be a boolean`;
-                    } else {
-                      errorMsg += `${policyItem.name} should be a boolean`;
-                    }
-                  }
-                } else if (
-                  VALUE_TYPE_ENUM[policyItem.valueType] == 'string' &&
-                  inputValue?.length > 0
-                ) {
-                  item[currKey] = inputValue;
-                }
 
-                if (errorMsg && errorMsg.length > 0) {
-                  this.throwError(errorMsg);
-                  return;
+                  if (errorMsg && errorMsg.length > 0) {
+                    this.throwError(errorMsg);
+                    return;
+                  }
+                  // //console.log(
+                  //   'matching value type...',
+                  //   TYPE_ENUM_ICON[policyItem.valueType],
+                  //   typeof inputValue,
+                  //   item[currKey],
+                  // );
                 }
-                // //console.log(
-                //   'matching value type...',
-                //   TYPE_ENUM_ICON[policyItem.valueType],
-                //   typeof inputValue,
-                //   item[currKey],
-                // );
               }
             }
           }
         }
-      }
 
-      const setOldValue = structuredClone(this.fieldsFormArray.value);
-      const newValue = mergeArrayOfObjects(
-        structuredClone(this.fieldsFormArray.value)
-      );
-      const oldValue = mergeArrayOfObjects(this.oldValue);
-      const returnValue = getPartialEditValue(newValue, oldValue);
-      console.log(
-        'this is the form value changed ',
-        oldValue,
-        returnValue,
-        setOldValue,
-        newValue
-      );
-      item.fValue = returnValue;
+        const setOldValue = structuredClone(this.fieldsFormArray.value);
+        const newValue = mergeArrayOfObjects(
+          structuredClone(this.fieldsFormArray.value)
+        );
+        const oldValue = mergeArrayOfObjects(this.oldValue);
+        const returnValue = getPartialEditValue(newValue, oldValue);
+        console.log(
+          'this is the form value changed ',
+          oldValue,
+          returnValue,
+          setOldValue,
+          newValue
+        );
+        item.fValue = returnValue;
 
-      //! HARDCODE CHANGE AFTERWARDS
-      item.cta = {
-        click: {
-          type: 0,
-          detail: {
-            url: 'updateAPI',
+        //! HARDCODE CHANGE AFTERWARDS
+        item.cta = {
+          click: {
+            type: 0,
+            detail: {
+              url: 'updateAPI',
+            },
           },
-        },
-      };
-      if (
-        !isNotPresent(item.fValue) &&
-        Object.keys(item.fValue).length > 0 &&
-        (!this.magicModeEnabled || this.inMagicModal) &&
-        !errorMsg
-      ) {
-        this.updateAPI(item, oldValue, setOldValue);
-      } else {
-        // showAPIStatus()
-        this.snackBar.openFromComponent(ToasterComponent, {
-          duration: 2000,
-          horizontalPosition: 'start',
-          verticalPosition: 'bottom',
-          data: {
-            isInfo: true,
-            title: 'No changes to save',
-          },
-        });
+        };
+        if (
+          !isNotPresent(item.fValue) &&
+          Object.keys(item.fValue).length > 0 &&
+          (!this.magicModeEnabled || this.inMagicModal) &&
+          !errorMsg
+        ) {
+          this.updateAPI(item, oldValue, setOldValue);
+        } else {
+          // showAPIStatus()
+          this.snackBar.openFromComponent(ToasterComponent, {
+            duration: 2000,
+            horizontalPosition: 'start',
+            verticalPosition: 'bottom',
+            data: {
+              isInfo: true,
+              title: 'No changes to save',
+            },
+          });
+        }
+        this.fieldsFormArray.markAllAsTouched();
       }
-      this.fieldsFormArray.markAllAsTouched();
     }
   }
 

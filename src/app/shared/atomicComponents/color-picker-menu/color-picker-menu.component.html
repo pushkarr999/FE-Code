@@ -316,9 +316,40 @@
             class="addButton"
             style="margin-right: 0px"
             (click)="addThresholdListStop()"
+            [customToolTip]="'Add'"
           >
             +
           </button>
+        </div>
+        <!-- value color opacity header -->
+        <div
+          class="stopsHeader"
+          style="
+            width: 210px;
+            border: none;
+            margin-bottom: -2px;
+            justify-content: space-around;
+          "
+        >
+          <span
+            [ngStyle]="{'margin-left':element?.['1240']?.valRepresentation !==
+            REV_VAL_REPRESENTATION['LIST_COLORPICKER']?'-6px':''}"
+          >
+            <ng-container
+              *ngIf="element?.['1240']?.valRepresentation !==
+            REV_VAL_REPRESENTATION['LIST_COLORPICKER'] "
+            >
+              Value
+            </ng-container>
+          </span>
+
+          <span
+            [ngStyle]="{'margin-left':element?.['1240']?.valRepresentation !==
+            REV_VAL_REPRESENTATION['LIST_COLORPICKER']?'12px':'44px'}"
+          >
+            Color
+          </span>
+          <span> Opacity </span>
         </div>
         <!-- Stops List -->
         <div class="stops-list" style="height: 240px">
@@ -413,6 +444,7 @@
               (click)="removeStop(i)"
               class="removeButton"
               style="width: 1rem; height: 1rem"
+              [customToolTip]="'Remove'"
             >
               -
             </button>
