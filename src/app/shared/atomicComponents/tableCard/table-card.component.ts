@@ -7,6 +7,7 @@ import { CommonService } from 'src/app/core/commonServices/common.service';
 import {
   addAffectee,
   applyAffectedv2,
+  arraysAreDifferent,
   findObjectByKey,
   getKeysFromViewMap,
   isNotPresent,
@@ -5885,7 +5886,8 @@ export class TableCardComponent {
       }
       delete rows[key]['check'];
       delete rows[key].fType;
-      let unequalObjects = this.areObjectsEqual(rows[key], oldRows[key] || []);
+      // const equal=arraysAreDifferent()
+      let unequalObjects = this.areObjectsEqual(rows[key], oldRows[key] || {});
 
       if (Object.keys(unequalObjects).length > 0) {
         unequalObjects['_id'] = rows[key]._id;
@@ -5939,6 +5941,8 @@ export class TableCardComponent {
         } else {
           let keys = Object.keys(this.gridstackPolicy['body']);
           //re-assign values to tables
+
+          
           if (keys.length > 0) {
             let value = this.gridstackPolicy['body'][keys[0]]['1240'].fValue;
             let resultData = result.data;
@@ -5951,20 +5955,20 @@ export class TableCardComponent {
               },
               {}
             );
-
+            const columnKeys=Object.keys(this.fieldProjection[this.tableKeys[0].key])
             value.forEach((val: any) => {
               if (map[val._id]) {
                 let valueKeys = Object.keys(map[val._id]);
                 valueKeys.forEach((key: string) => {
                   // console.log("[UPDATE]THIS IS THE MAP",key, val[key]);
-                  if (val[key] != undefined && key != '_id') {
+                  if (val[key] != undefined && key != '_id' && columnKeys.includes(key)) {
                     val[key] = map[val._id][key];
                   }
                 });
               }
             });
-
             this.oldM2mRows = structuredClone(value);
+            console.log('$tablecard These are received objs ',this.oldM2mRows,value,rows);
             this.gridstackPolicy['body'][keys[0]].fValue =
               structuredClone(value);
           }

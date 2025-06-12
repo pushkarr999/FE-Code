@@ -1,0 +1,54 @@
+.modalContainer {
+  display: flex;
+  flex-direction: column;
+
+  .modalHeader {
+    height: 2.5rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: #eaf1f8;
+    padding-inline: 1.5rem;
+    box-shadow: 0px 0px 4px 0px #00000040;
+    font-family: "Poppins";
+    font-size: 0.75rem;
+    font-weight: 600;
+    z-index: 1;
+
+    .close-icon {
+      width: 0.5rem;
+      height: 1rem;
+      cursor: pointer;
+      padding: 4px;
+    }
+
+    .close-icon:hover {
+      background-color: #dee2e6;
+      border-radius: 4px;
+    }
+
+    .close-icon:active {
+      background-color: #ced4da;
+      border-radius: 4px;
+    }
+  }
+  .modalBody {
+    display: flex;
+    height: 5rem;
+    padding-inline: 1.5rem;
+    background-color: #ffffff;
+    align-items: center;
+
+    font-family: "Poppins";
+    font-size: 0.75rem;
+  }
+  .modalFooter {
+    height: 2.5rem;
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    padding-inline: 1.5rem;
+    background-color: #ffffff;
+    box-shadow: 0px 0px 4px 0px #00000040;
+  }
+}

@@ -34,6 +34,7 @@ import {
   FORM_INPR_FIELD_TIMEOUT,
   FORM_READ_SOURCE,
   GRID_TYPES,
+  HARDCODE_AFFECTED,
   NEW_COMPONENT_DATA,
   NEW_FIELDS_DATA,
   NOT_ALLOWED_PLACEHOLDER,
@@ -1703,6 +1704,7 @@ export class FormBuilderComponent implements OnInit, OnChanges {
             );
             this.updateTimeout = setTimeout(() => {
               this.commonService.triggerPreviewWidget(this.pendingUpdates);
+              this.pendingUpdates=structuredClone({})
             }, 500); // Adjust delay as needed
           }
         });
@@ -2987,9 +2989,6 @@ export class FormBuilderComponent implements OnInit, OnChanges {
     )
       return;
 
-    if (this.collection == 'widgets') {
-      console.log('widgetscollection');
-    } else {
       if (
         (!this.magicModeEnabled || this.inMagicModal) &&
         this.resourceId != 'addRecord' &&
@@ -3513,7 +3512,7 @@ export class FormBuilderComponent implements OnInit, OnChanges {
         }
         this.fieldsFormArray.markAllAsTouched();
       }
-    }
+    // }
   }
 
   updateAPI(item: FieldInterface, oldValue: any, newValue: any) {
@@ -3533,6 +3532,34 @@ export class FormBuilderComponent implements OnInit, OnChanges {
       data = { ...oldValue, ...convertArrayToObject(newValue) };
     }
 
+    
+    const rawData = this.fieldsFormArray.getRawValue()
+    
+    const result:any = {};
+
+    rawData.forEach(obj => {
+      const key = Object.keys(obj)[0];
+
+      // Skip if key is already in the final data
+      if (key in data) return;
+
+      // Check if this missing key is affected by any present key
+      for (const presentKey of Object.keys(data)) {
+        const affected = HARDCODE_AFFECTED[presentKey]?.change || [];
+        console.log('founds',affected,key,presentKey)
+        if (affected.includes(key)) {
+          result[key] = obj[key];
+          break;
+        }
+      }
+    });
+
+    // for also including data from disabled fields
+    data = {...data,...result}
+    
+    
+    console.log('new Data: after', data,this.fieldsFormArray.getRawValue(),result);
+    
     const dataKeys = Object.keys(data);
     // dataKeys.forEach((key) => {
     //   if (isNotPresent(data[key])) {
@@ -3540,7 +3567,6 @@ export class FormBuilderComponent implements OnInit, OnChanges {
     //   }
     // });
 
-    console.log('new Data: after', data);
 
     data['_id'] = this.commonService.getResourceID();
     if (this.inMagicModal) {

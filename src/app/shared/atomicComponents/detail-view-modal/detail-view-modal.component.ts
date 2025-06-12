@@ -273,7 +273,7 @@ export class DetailViewModalComponent implements OnInit, OnDestroy {
     this.hardcodeAffectedSubscription = this.commonService
       .getHardCodeAffected()
       .subscribe((element: any) => {
-        const delay = element.action == 'load' ? 100 : 0;
+        const delay = element.action == 'load' ? 1000 : 0;
 
         (delay ? setTimeout : (fn: any) => fn())(() => {
           if (element?.type == undefined) {

@@ -103,6 +103,7 @@ import { HeadingComponent } from './heading/heading.component';
 import { NavbarBuilderComponent } from 'src/app/core/modules/main/navbar-builder/navbar-builder.component';
 import { NavListButtonComponent } from './nav-list-button/nav-list-button.component';
 import { UiViewComponent } from 'src/app/core/modules/main/ui-view/ui-view.component';
+import { GenericDialogModalComponent } from './generic-dialog-modal/generic-dialog-modal.component';
 // import { ChooseOrgComponent } from 'src/app/core/modules/auth/choose-org/choose-org.component';
 // import { NewFieldModalComponent } from './new-field-modal/new-field-modal.component';
 // import { NgxDaterangepickerMd } from 'ngx-daterangepicker-material';
@@ -192,6 +193,7 @@ import { UiViewComponent } from 'src/app/core/modules/main/ui-view/ui-view.compo
     // FileUploaderModalComponent,
     PreviewWindowComponent,
     DetailViewModalComponent,
+    GenericDialogModalComponent,
     // NewFieldModalComponent,
     // ChooseOrgComponent
     // NewFieldModalComponent,

@@ -2016,18 +2016,23 @@ export class WidgetRendererComponent implements AfterViewInit, OnDestroy {
               let latestValue = structuredClone(safeCopy);
 
               latestValue = {
-                ...latestValue,
                 ...mergeOldandNewValue(
                   globalValue.oldValue,
                   globalValue.newValue
                 ),
+                ...latestValue,
               };
 
               console.log(
                 'HASMATCHINGKEYGROUP',
-                latestValue,
+                latestValue,globalValue.oldValue,
+                globalValue.newValue,safeCopy,
                 PREVIEW_FIELDS.BE_DEPENDENT[key] as string[][],
-                key
+                key,
+                hasMatchingKeyGroup(
+                  latestValue,
+                  PREVIEW_FIELDS.BE_DEPENDENT[key] as string[][]
+                )
               );
 
               if (
@@ -2607,6 +2612,9 @@ export class WidgetRendererComponent implements AfterViewInit, OnDestroy {
       PREVIEW_FIELDS.BE.forEach((key: string) => {
         readData.data[key] = matchingWidget[key];
       });
+    }
+    if(isNotPresent(readData.widgetId) && isNotPresent(readData.data)){
+      return
     }
 
     this.isError = false;

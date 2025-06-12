@@ -21,7 +21,7 @@ export class DeleteFilterModalComponent {
   activatedRouteSubscription!: Subscription;
   collection!: any;
   btnElement = {
-    name: 'Delete',
+    name:  this.data.key == 'widgetRemove' ? "Remove" : 'Delete',
     key: 'deleteCurrentFilter',
     edit: { isEditable: true },
     '1240': {

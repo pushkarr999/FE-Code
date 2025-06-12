@@ -1104,6 +1104,7 @@ export class DropdownComponent
           }
         }
       }
+      let matchingType12Object
 
       if (constObj['dbConfig.source'] == 'reports') {
         //get typeId
@@ -1342,10 +1343,15 @@ export class DropdownComponent
         let matchingType12 = this.commonService
           .getNavbarFieldsData()
           .find((obj) => obj['_id'] == source);
-
+        matchingType12Object=matchingType12
         console.log('THIS IS THE SOURCE', source, matchingType12);
         if (matchingType12) {
-          source = matchingType12.key || 'devices';
+          source =
+            (matchingType12.key == 'devices' ||
+            matchingType12.key == 'consumptions' ||
+            matchingType12?.relation?.source == 'devices'
+              ? 'devices'
+              : matchingType12.key) || 'devices';
         } else {
           source = 'devices';
         }
@@ -1390,22 +1396,26 @@ export class DropdownComponent
       let uniqueCode =
         this.commonService.getGlobalFormValue()['oldValue']?.commonForm1
           ?.uniquecode;
-      switch (uniqueCode) {
-        case 'UT_GAUG3620':
-          this.apiInput['fDbType'] = 2;
-          break;
-        case 'UT_LINE9007':
-          this.apiInput['fDbType'] = 1;
-          break;
-        case 'UT_PIE 2861':
-          this.apiInput['fDbType'] = 0;
-          break;
-        case 'UT_CARD2392':
-          this.apiInput['fDbType'] = 2;
-          break;
-        default:
-          this.apiInput['fDbType'] = constObj['fDbType'];
-          break;
+      if (matchingType12Object && matchingType12Object?.relation?.source=='devices'){
+        switch (uniqueCode) {
+          case 'UT_GAUG3620':
+            this.apiInput['fDbType'] = 2;
+            break;
+          case 'UT_LINE9007':
+            this.apiInput['fDbType'] = 1;
+            break;
+          case 'UT_PIE 2861':
+            this.apiInput['fDbType'] = 0;
+            break;
+          case 'UT_CARD2392':
+            this.apiInput['fDbType'] = 2;
+            break;
+          default:
+            this.apiInput['fDbType'] = constObj['fDbType'];
+            break;
+        }
+      }else{
+        this.apiInput['fDbType'] = 0
       }
 
       this.apiInput['projection'] = constObj['projection'];

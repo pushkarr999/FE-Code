@@ -1,0 +1,20 @@
+<div class="modalContainer">
+  <div class="modalHeader">
+    Unsaved Changes on Page
+    <mat-icon
+      class="authBackArrow close-icon"
+      (click)="modalClose()"
+      [svgIcon]="'chipCross'"
+    ></mat-icon>
+  </div>
+  <div class="modalBody">
+      There are a few unsaved changes on the page. The changes will be lost if you proceed without saving
+  </div>
+  <div class="modalFooter">
+    <!-- <button (click)="deleteClicked()">Delete</button> -->
+    <app-button
+      [element]="btnElement"
+      (submitEmitter)="buttonClicked()"
+    ></app-button>
+  </div>
+</div>

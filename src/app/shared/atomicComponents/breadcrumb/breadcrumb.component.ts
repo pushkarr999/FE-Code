@@ -25,6 +25,8 @@ import {
 } from 'src/app/utilities/helpers';
 import { MatSnackBar } from '@angular/material/snack-bar';
 import { ToasterComponent } from '../toaster/toaster.component';
+import { GenericDialogModalComponent } from '../generic-dialog-modal/generic-dialog-modal.component';
+import { MatDialog } from '@angular/material/dialog';
 
 export interface BreadCrumb {
   name?: string;
@@ -41,6 +43,7 @@ export class BreadcrumbComponent implements OnInit, OnChanges {
   breadCrumbSubscription!: Subscription;
   breadCrumbMarginSubscription!: Subscription;
   constructor(
+    private dialog: MatDialog,
     private commonService: CommonService,
     private router: Router,
     private snackBar: MatSnackBar,
@@ -221,18 +224,25 @@ export class BreadcrumbComponent implements OnInit, OnChanges {
       // this.router.navigateByUrl(url);
       const dashboardChanged = this.commonService.getDashboardChanged();
       if (dashboardChanged) {
-        this.commonService.setDashboardChanged(false);
-        this.snackBar.openFromComponent(ToasterComponent, {
-          duration: 2000,
-          horizontalPosition: 'start',
-          verticalPosition: 'bottom',
-          data: {
-            isInfo: true,
-            title: 'Unsaved Changes on Page',
-            message:
-              'There are few unsaved changes on the page. The changes will be lost if you proceed without saving',
-          },
+        // this.commonService.setDashboardChanged(false);
+        // this.snackBar.openFromComponent(ToasterComponent, {
+        //   duration: 2000,
+        //   horizontalPosition: 'start',
+        //   verticalPosition: 'bottom',
+        //   data: {
+        //     isInfo: true,
+        //     title: 'Unsaved Changes on Page',
+        //     message:
+        //       'There are few unsaved changes on the page. The changes will be lost if you proceed without saving',
+        //   },
+        // });
+
+        const unsavedDialog = this.dialog.open(GenericDialogModalComponent, {
+        height: '10rem',
+        width: '25rem',
+        // data: element,
         });
+
       } else {
         this.router
           .navigateByUrl('/loader', { skipLocationChange: true })

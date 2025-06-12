@@ -42,8 +42,10 @@ export class AddRecourceModalComponent {
   openDetail(element: any) {
     element['collection'] = 'widgets';
     element['element'] = this.singleSelectedElement;
+    element['element']['_id']=this.singleSelectedID!=null&&this.singleSelectedID!=''?this.singleSelectedID:this.singleSelectedElement._id
     element['resourceId'] = 'addResource';
     element['addWidgetData'] = this.data.addWidgetData;
+    this.singleSelectedElement._id=this.singleSelectedID!=null&&this.singleSelectedID!=''?this.singleSelectedID:this.singleSelectedElement._id
     this.commonService.setResourceType(this.singleSelectedElement._id);
 
     const openDialog = this.dialog.open(DetailViewModalComponent, {
@@ -254,7 +256,8 @@ export class AddRecourceModalComponent {
       this.collectionTitle =
         this.collectionTitle.charAt(0).toUpperCase() +
         this.collectionTitle.slice(1);
-      this.filterElement.placeHolder = this.collectionTitle;
+      this.filterElement.placeHolder ='Search '+ this.collectionTitle;
+      console.log("This is the data for filter element",structuredClone(this.collectionTitle),this.data,this.typeCollection)
       if (this.collectionTitle.endsWith('s')) {
         this.collectionTitle = this.collectionTitle.slice(
           0,
@@ -622,13 +625,13 @@ export class AddRecourceModalComponent {
           ToasterComponent,
           showAPIStatus([{ isSuccess: true }], result.body.message, 'Import')
         );
+        this.singleSelectedID = result.body.data[0]._id;
         if (this.data.openInModal && this.singleSelectedElement) {
           this.openDetail({});
           return;
         }
         // } else {
         this.isApiCalled = false;
-        this.singleSelectedID = result.body.data[0]._id;
         if (this.data['collection'] == 'workflows') {
           const qParams = this.activatedRoute.snapshot.queryParams;
           addBtn['cta'] = {

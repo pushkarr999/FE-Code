@@ -70,7 +70,7 @@ export class ColorPickerMenuComponent {
   activeTabIndex: number = 0;
 
   gradientStops = [
-    { position: 0, color: '#c6c6c6', opacity: 100 },
+    { position: 0, color: '#b0d0ff', opacity: 100 },
     // { position: 80, color: '#0000ff', opacity: 100 },
     // { position: 60, color: '#0000ff', opacity: 100 }
   ];
@@ -1029,14 +1029,14 @@ export class ColorPickerMenuComponent {
         if (this.gradientStops.length == 1) {
           this.gradientStops.push({
             position: 1,
-            color: '#c6c6c6',
+            color: '#b0d0ff',
             opacity: 100,
           });
         } else {
           this.gradientStops.push({
             position:
               this.gradientStops[this.gradientStops.length - 1].position + 1,
-            color: '#c6c6c6',
+            color: '#b0d0ff', //c6c6c6
             opacity: 100,
           });
         }
@@ -1046,7 +1046,7 @@ export class ColorPickerMenuComponent {
       ) {
         this.gradientStops.push({
           position: this.gradientStops.length,
-          color: '#c6c6c6',
+          color: '#b0d0ff',
           opacity: 100,
         });
       }
