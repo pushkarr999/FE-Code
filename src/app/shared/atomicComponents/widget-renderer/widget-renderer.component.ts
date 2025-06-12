@@ -2614,6 +2614,9 @@ export class WidgetRendererComponent implements AfterViewInit, OnDestroy {
       });
     }
     if(isNotPresent(readData.widgetId) && isNotPresent(readData.data)){
+      this.isLoading = false;
+      this.isError = true;
+      this.isCard = true;
       return
     }
 

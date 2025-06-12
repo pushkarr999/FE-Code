@@ -12,6 +12,8 @@ import { Observable } from 'rxjs';
 import { CommonService } from '../../commonServices/common.service';
 import { ToasterComponent } from 'src/app/shared/atomicComponents/toaster/toaster.component';
 import { MatSnackBar } from '@angular/material/snack-bar';
+import { GenericDialogModalComponent } from 'src/app/shared/atomicComponents/generic-dialog-modal/generic-dialog-modal.component';
+import { MatDialog } from '@angular/material/dialog';
 
 @Injectable()
 export class AuthGuard implements CanActivate, CanDeactivate<any> {
@@ -19,6 +21,7 @@ export class AuthGuard implements CanActivate, CanDeactivate<any> {
     private router: Router,
     private commonService: CommonService,
     private snackBar: MatSnackBar,
+    private dialog: MatDialog,
   ) {}
   canActivate(
     route: ActivatedRouteSnapshot,
@@ -154,18 +157,23 @@ export class AuthGuard implements CanActivate, CanDeactivate<any> {
     // will prevent user from going back
     const dashboardChanged = this.commonService.getDashboardChanged();
     if (dashboardChanged) {
-      this.commonService.setDashboardChanged(false);
-      event?.preventDefault();
-      this.snackBar.openFromComponent(ToasterComponent, {
-        duration: 2000,
-        horizontalPosition: 'start',
-        verticalPosition: 'bottom',
-        data: {
-          isInfo: true,
-          title: 'Unsaved Changes on Page',
-          message:
-            'There are few unsaved changes on the page. The changes will be lost if you proceed without saving',
-        },
+      // this.commonService.setDashboardChanged(false);
+      // event?.preventDefault();
+      // this.snackBar.openFromComponent(ToasterComponent, {
+      //   duration: 2000,
+      //   horizontalPosition: 'start',
+      //   verticalPosition: 'bottom',
+      //   data: {
+      //     isInfo: true,
+      //     title: 'Unsaved Changes on Page',
+      //     message:
+      //       'There are few unsaved changes on the page. The changes will be lost if you proceed without saving',
+      //   },
+      // });
+      const unsavedDialog = this.dialog.open(GenericDialogModalComponent, {
+      height: '10rem',
+      width: '25rem',
+      // data: element,
       });
       // push current state again to prevent further attempts.
       history.pushState(null, ' ', location.href);

@@ -43,6 +43,7 @@ import {
 import BreadcrumbInterface from 'src/app/utilities/interfaces/breadcrumb.interface';
 import FieldInterface from 'src/app/utilities/interfaces/field.interface';
 import { FullScreenComponent } from 'src/app/shared/atomicComponents/full-screen/full-screen.component';
+import { GenericDialogModalComponent } from 'src/app/shared/atomicComponents/generic-dialog-modal/generic-dialog-modal.component';
 @Component({
   selector: 'app-graphical-view-component',
   templateUrl: './graphical-view.component.html',
@@ -138,19 +139,26 @@ export class GraphicalViewComponent implements OnInit, OnDestroy {
   preventReload = (event: BeforeUnloadEvent) => {
     const dashboardChanged = this.commonService.getDashboardChanged();
     if (dashboardChanged) {
-      this.commonService.setDashboardChanged(false);
-      event.preventDefault();
-      this.snackBar.openFromComponent(ToasterComponent, {
-        duration: 2000,
-        horizontalPosition: 'start',
-        verticalPosition: 'bottom',
-        data: {
-          isInfo: true,
-          title: 'Unsaved Changes on Page',
-          message:
-            'There are few unsaved changes on the page. The changes will be lost if you proceed without saving',
-        },
+      // this.commonService.setDashboardChanged(false);
+      // event.preventDefault();
+      // this.snackBar.openFromComponent(ToasterComponent, {
+      //   duration: 2000,
+      //   horizontalPosition: 'start',
+      //   verticalPosition: 'bottom',
+      //   data: {
+      //     isInfo: true,
+      //     title: 'Unsaved Changes on Page',
+      //     message:
+      //       'There are few unsaved changes on the page. The changes will be lost if you proceed without saving',
+      //   },
+      // });
+
+      const unsavedDialog = this.dialog.open(GenericDialogModalComponent, {
+        height: '10rem',
+        width: '25rem',
+        // data: element,
       });
+      
       event.returnValue = 'Unsaved Changes on Page'; // Needed for some browsers to show a confirmation dialog
     }
   };
@@ -216,6 +224,7 @@ export class GraphicalViewComponent implements OnInit, OnDestroy {
     this.ctaListener = this.commonService
       .getCtaListener()
       .subscribe((ctaData: any) => {
+        console.log('ctalistened',ctaData)
         if (ctaData.cta) {
           if (ctaData.cta['click']?.type == 0) {
             this.ctaFunctionCaller(ctaData);
@@ -638,22 +647,34 @@ export class GraphicalViewComponent implements OnInit, OnDestroy {
     }
   }
   addWidgetModal(element: any) {
-    if (!this.isMagicModeEnabled) {
-      let modalData = {
-        widgets: this.widgetCardFields,
-        dashboard: {
-          _id: this.resourceId,
-          canvasKey: this.canvasKeys[0],
-          viewMapId: this.dashBoardViewMap['_id'],
-          viewMap: this.viewMap,
-        },
-        collection: this.collection,
-        existingWidgetDimension: this.getWidgetDimensions,
-      };
-      const addWidgetDialog = this.dialog.open(AddWidgetModalComponent, {
-        height: '75vh',
-        width: '60vw',
-        data: modalData,
+
+    const dashboardChanged = this.commonService.getDashboardChanged();
+
+    if(!dashboardChanged){
+      if (!this.isMagicModeEnabled) {
+        let modalData = {
+          widgets: this.widgetCardFields,
+          dashboard: {
+            _id: this.resourceId,
+            canvasKey: this.canvasKeys[0],
+            viewMapId: this.dashBoardViewMap['_id'],
+            viewMap: this.viewMap,
+          },
+          collection: this.collection,
+          existingWidgetDimension: this.getWidgetDimensions,
+        };
+        const addWidgetDialog = this.dialog.open(AddWidgetModalComponent, {
+          height: '75vh',
+          width: '60vw',
+          data: modalData,
+        });
+      }
+    }
+    else{
+      const unsavedDialog = this.dialog.open(GenericDialogModalComponent, {
+        height: '10rem',
+        width: '25rem',
+        data: element,
       });
     }
   }

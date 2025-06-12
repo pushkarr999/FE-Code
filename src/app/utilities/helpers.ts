@@ -104,6 +104,7 @@ export const processWidgetAffecteds = (
   commonService: CommonService,
   data: any
 ) => {
+  console.log('processWidgetAffecteds ',element);
   let formKey = FORM_KEYS_FOR_WIDGET_AFFECTED[element.type];
   if (
     /^src\d+$/.test(element.changed) &&
@@ -183,7 +184,20 @@ export const processWidgetAffecteds = (
       let matchingType12 = commonService
         .getNavbarFieldsData()
         .find((obj: any) => obj['_id'] == element.value);
-
+      if (resId1Fields) {
+        if (element.value == null) {
+          commonService.setHardCodeAffected({
+            type: 'valuechange',
+            value: '',
+            key: key,
+          });
+          resId1Fields['1240'].edit.isEditable = false;
+          resId1Fields.edit.isEditable = false;
+        } else if (element.value != null) {
+          resId1Fields['1240'].edit.isEditable = true;
+          resId1Fields.edit.isEditable = true;
+        }
+      }
       resId1Fields.relation.source =
         matchingType12?.key == 'consumptions' ? 'devices' : matchingType12?.key;
       // console.log('$resId1 ', resId1Fields, matchingType12);
@@ -204,8 +218,21 @@ export const processWidgetAffecteds = (
           paramsField.edit.isEditable = false;
           paramsField['1240'].edit.isEditable = false;
         } else if (element.value != null) {
-          paramsField.edit.isEditable = true;
-          paramsField['1240'].edit.isEditable = true;
+          if (
+            matchingType12?.key == 'devices' ||
+            matchingType12?.key == 'consumptions'
+          ) {
+            paramsField.edit.isEditable = true;
+            paramsField['1240'].edit.isEditable = true;
+          } else {
+            paramsField.edit.isEditable = false;
+            paramsField['1240'].edit.isEditable = false;
+            commonService.setHardCodeAffected({
+              type: 'valuechange',
+              value: '',
+              key: key,
+            });
+          }
         }
       }
       key = `flds${index}`;
@@ -256,6 +283,22 @@ export const processWidgetAffecteds = (
         getNewFormValue,
         key
       );
+      key = `isExpr${index}`;
+      let isExprField = findObjectByKey(gridsterPolicy['body'], key);
+      if (isExprField) {
+        if (element.value == null) {
+          commonService.setHardCodeAffected({
+            type: 'valuechange',
+            value: '',
+            key: key,
+          });
+          isExprField['1240'].edit.isEditable = false;
+          isExprField.edit.isEditable = false;
+        } else if (element.value != null) {
+          isExprField['1240'].edit.isEditable = true;
+          isExprField.edit.isEditable = true;
+        }
+      }
       key = `resExpr${index}`;
       let resExprField = findObjectByKey(gridsterPolicy['body'], key);
       // if (element.value) {
@@ -333,15 +376,36 @@ export const processWidgetAffecteds = (
         srcTypeField.edit.isEditable = false;
         srcTypeField['1240'].edit.isEditable = false;
       }
+      key = `isExpr${index}`;
+      let isExprField = findObjectByKey(gridsterPolicy['body'], key);
+      if (isExprField) {
+        if (element.value == null) {
+          isExprField['1240'].edit.isEditable = false;
+          isExprField.edit.isEditable = false;
+        } else if (element.value != null) {
+          isExprField['1240'].edit.isEditable = true;
+          isExprField.edit.isEditable = true;
+        }
+      }
       key = `resExpr${index}`;
       let resExprField = findObjectByKey(gridsterPolicy['body'], key);
       // resExprField['dbConfig']['source'] = matchingType12?.key;
       key = `resId${index}`;
       let value = '';
       let resId1Fields = findObjectByKey(gridsterPolicy['body'], key);
+      console.log('This is the res id field', resId1Fields, element);
       resId1Fields.relation.source =
         matchingType12?.key == 'consumptions' ? 'devices' : matchingType12?.key;
 
+      if (resId1Fields) {
+        if (element.value == null) {
+          resId1Fields['1240'].edit.isEditable = false;
+          resId1Fields.edit.isEditable = false;
+        } else if (element.value != null) {
+          resId1Fields['1240'].edit.isEditable = true;
+          resId1Fields.edit.isEditable = true;
+        }
+      }
       if (typeId && Array.isArray(typeId) && typeId.length > 0) {
         resExprField.relation.expr = `dbConfig.source in ['${matchingType12?.key}'] and key nin ['check','name','_id']`;
         if (matchingType12 && matchingType12['dbConfig']?.['collectionType']) {
@@ -361,8 +425,16 @@ export const processWidgetAffecteds = (
           paramsField.edit.isEditable = false;
           paramsField['1240'].edit.isEditable = false;
         } else if (element.value != null) {
-          paramsField.edit.isEditable = true;
-          paramsField['1240'].edit.isEditable = true;
+          if (
+            matchingType12?.key == 'devices' ||
+            matchingType12?.key == 'consumptions'
+          ) {
+            paramsField.edit.isEditable = true;
+            paramsField['1240'].edit.isEditable = true;
+          } else {
+            paramsField.edit.isEditable = false;
+            paramsField['1240'].edit.isEditable = false;
+          }
         }
       }
       key = `flds${index}`;
@@ -415,18 +487,24 @@ export const processWidgetAffecteds = (
       matchingType12?.key == 'consumptions'
         ? 'devicetypes_id'
         : matchingType12?.key?.slice(0, -1) + 'types_id';
-    if (
-      matchingType12 &&
-      matchingType12.key &&
-      matchingType12['dbConfig']?.['collectionType'] &&
-      callKey != undefined
-    ) {
-      resId1Fields.relation.expr = `${callKey} in [${element.value.map(
-        (item: any) => {
-          return `'${item?._id || item?.key || item}'`;
+        if (
+          matchingType12 &&
+          matchingType12.key &&
+          matchingType12.dbConfig?.collectionType &&
+          callKey != undefined
+        ) {
+          console.log('RESOURCE TYPE $QUERY ',callKey,element.value);
+          if(element.value && element.value.length>0){
+
+            resId1Fields.relation.expr = `${callKey} in [${element?.value?.map(
+              (item: any) => {
+                return `'${item?._id || item?.key || item}'`;
+              }
+            )}]`;
+          }else{
+            resId1Fields.relation.expr=''
+          }
         }
-      )}]`;
-    }
     key = `resExpr${index}`;
     let resExprField = findObjectByKey(gridsterPolicy['body'], key);
     if (resExprField) {
@@ -454,6 +532,7 @@ export const processWidgetAffecteds = (
     WIDGET_AFFECTED_KEYS.includes(element.type) &&
     element.action == 'load'
   ) {
+    console.log('RESOURCE TYPE $QUERY load');
     let index = parseInt((element.changed.match(/\d+$/) || [])[0], 10);
     let src = '';
     let formValue = commonService.getGlobalFormValue();
@@ -501,12 +580,16 @@ export const processWidgetAffecteds = (
       matchingType12?.key == 'consumptions'
         ? 'devicetypes_id'
         : matchingType12?.key?.slice(0, -1) + 'types_id';
+      console.log('RESOURCE TYPE $QUERY ',callKey,matchingType12);
+
     if (
       matchingType12 &&
       matchingType12.key &&
       matchingType12.dbConfig?.collectionType &&
       callKey != undefined
     ) {
+      console.log('RESOURCE TYPE $QUERY ',callKey,element.value);
+
       resId1Fields.relation.expr = `${callKey} in [${element?.value?.map(
         (item: any) => {
           return `'${item?._id || item?.key || item}'`;
@@ -519,26 +602,54 @@ export const processWidgetAffecteds = (
     element.action == 'change'
   ) {
     let index = parseInt((element.changed.match(/\d+$/) || [])[0], 10);
-    let resExpr1Fields = findObjectByKey(
-      gridsterPolicy['body'],
-      `resExpr${index}`
-    );
-    let resIdField = findObjectByKey(gridsterPolicy['body'], `resId${index}`);
-    if (resExpr1Fields) {
-      resExpr1Fields.edit.isEditable = element.value;
-      resExpr1Fields['1240'].edit.isEditable = element.value;
-      if (element.value == false) {
+    let isExprField = findObjectByKey(gridsterPolicy['body'], `isExpr${index}`);
+    if (isExprField && isExprField.edit.isEditable) {
+      let resExpr1Fields = findObjectByKey(
+        gridsterPolicy['body'],
+        `resExpr${index}`
+      );
+      let resIdField = findObjectByKey(gridsterPolicy['body'], `resId${index}`);
+      if (resExpr1Fields) {
+        resExpr1Fields.edit.isEditable = element.value;
+        resExpr1Fields['1240'].edit.isEditable = element.value;
+        if (element.value == false) {
+          commonService.setHardCodeAffected({
+            type: 'valuechange',
+            value: '',
+            key: `resExpr${index}`,
+          });
+        }
+      }
+      if (resIdField) {
+        resIdField.edit.isEditable = !element.value;
+        resIdField['1240'].edit.isEditable = !element.value;
+        if (element.value == true) {
+          commonService.setHardCodeAffected({
+            type: 'valuechange',
+            value: [],
+            key: `resId${index}`,
+          });
+        }
+      }
+    } else if (isExprField && !isExprField.edit.isEditable) {
+      let resExpr1Fields = findObjectByKey(
+        gridsterPolicy['body'],
+        `resExpr${index}`
+      );
+      let resIdField = findObjectByKey(gridsterPolicy['body'], `resId${index}`);
+      if (resExpr1Fields) {
+        resExpr1Fields.edit.isEditable = false;
+        resExpr1Fields['1240'].edit.isEditable = false;
+
         commonService.setHardCodeAffected({
           type: 'valuechange',
           value: '',
           key: `resExpr${index}`,
         });
       }
-    }
-    if (resIdField) {
-      resIdField.edit.isEditable = !element.value;
-      resIdField['1240'].edit.isEditable = !element.value;
-      if (element.value == true) {
+      if (resIdField) {
+        resIdField.edit.isEditable = false;
+        resIdField['1240'].edit.isEditable = false;
         commonService.setHardCodeAffected({
           type: 'valuechange',
           value: [],
@@ -547,28 +658,43 @@ export const processWidgetAffecteds = (
       }
     }
     // resExpr1Fields = structuredClone(resExpr1Fields);
-    console.log('$toggle ResExpr1 ', resExpr1Fields);
+    // console.log('$toggle ResExpr1 ', resExpr1Fields);
   } else if (
     /^isExpr\d+$/.test(element.changed) &&
     WIDGET_AFFECTED_KEYS.includes(element.type) &&
     element.action == 'load'
   ) {
     let index = parseInt((element.changed.match(/\d+$/) || [])[0], 10);
-    let resExpr1Fields = findObjectByKey(
-      gridsterPolicy['body'],
-      `resExpr${index}`
-    );
-    let resIdField = findObjectByKey(gridsterPolicy['body'], `resId${index}`);
-    if (resExpr1Fields) {
-      resExpr1Fields.edit.isEditable = element.value;
-      resExpr1Fields['1240'].edit.isEditable = element.value;
+    let isExprField = findObjectByKey(gridsterPolicy['body'], `isExpr${index}`);
+    if (isExprField && isExprField.edit.isEditable) {
+      let resExpr1Fields = findObjectByKey(
+        gridsterPolicy['body'],
+        `resExpr${index}`
+      );
+      let resIdField = findObjectByKey(gridsterPolicy['body'], `resId${index}`);
+      if (resExpr1Fields) {
+        resExpr1Fields.edit.isEditable = element.value;
+        resExpr1Fields['1240'].edit.isEditable = element.value;
+      }
+      if (resIdField) {
+        resIdField.edit.isEditable = !element.value;
+        resIdField['1240'].edit.isEditable = !element.value;
+      }
+    } else if (isExprField && !isExprField.edit.isEditable) {
+      let resExpr1Fields = findObjectByKey(
+        gridsterPolicy['body'],
+        `resExpr${index}`
+      );
+      let resIdField = findObjectByKey(gridsterPolicy['body'], `resId${index}`);
+      if (resExpr1Fields) {
+        resExpr1Fields.edit.isEditable = false;
+        resExpr1Fields['1240'].edit.isEditable = false;
+      }
+      if (resIdField) {
+        resIdField.edit.isEditable = false;
+        resIdField['1240'].edit.isEditable = false;
+      }
     }
-    if (resIdField) {
-      resIdField.edit.isEditable = !element.value;
-      resIdField['1240'].edit.isEditable = !element.value;
-    }
-    // resExpr1Fields = structuredClone(resExpr1Fields);
-    console.log('$toggle ResExpr1 ', resExpr1Fields);
   } else if (
     /^params\d+$/.test(element.changed) &&
     WIDGET_AFFECTED_KEYS.includes(element.type) &&
@@ -586,17 +712,17 @@ export const processWidgetAffecteds = (
     let getNewFormValue =
       commonService.getGlobalFormValue().newValue[`${formKey[index]}`] || {};
     getNewFormValue[key] = value;
-    // console.log("GET FORM KEY",formKey[index]);
-    commonService.setGlobalFormNewValue(
-      `${formKey[index]}`,
-      getNewFormValue,
-      key
-    );
+    console.log('GET FORM KEY', formKey[index]);
     commonService.setHardCodeAffected({
       type: 'valuechange',
       value: value,
       key: key,
     });
+    commonService.setGlobalFormNewValue(
+      `${formKey[index]}`,
+      getNewFormValue,
+      key
+    );
   } else if (
     element.changed == 'timeRange' &&
     WIDGET_AFFECTED_KEYS.includes(element.type) &&
@@ -762,13 +888,27 @@ export const processWidgetAffecteds = (
           value: null,
           key: `mOpApp1`,
         });
+        //timeconfigurationcard
+        //timeconfigurationsgauge
+        //timeconfigurationpieone
+        let timeFormKey;
+        switch (element.type) {
+          case 'gaugeWidget':
+            timeFormKey = 'timeconfigurationsgauge';
+            break;
+          case 'pieWidget':
+            timeFormKey = 'timeconfigurationpieone';
+            break;
+          case 'cardWidget':
+            timeFormKey = 'timeconfigurationcard';
+            break;
+          default:
+        }
         let getNewFormValue =
-          commonService.getGlobalFormValue().newValue[
-            `timeconfigurationpieone`
-          ] || {};
+          commonService.getGlobalFormValue().newValue[`${timeFormKey}`] || {};
         getNewFormValue['mOpApp1'] = null;
         commonService.setGlobalFormNewValue(
-          `timeconfigurationpieone`,
+          `${timeFormKey}`,
           getNewFormValue,
           'groupBy1'
         );
@@ -819,6 +959,7 @@ export const processWidgetAffecteds = (
           groupByField,
           element,
           key,
+          formKey[index],
           getNewFormValue
         );
       }
@@ -4676,7 +4817,12 @@ export function hasMatchingKeyGroup(
   return keyGroups.some((group) =>
     group.every((key) => {
       const value = obj[key];
-      if (value === null || value === undefined) return false;
+      if (
+        value === null ||
+        value === undefined ||
+        (!Array.isArray(value) && value.length <= 0)
+      )
+        return false;
       if (Array.isArray(value)) return value.length > 0;
       return true;
     })

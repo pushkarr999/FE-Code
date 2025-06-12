@@ -36,6 +36,7 @@ import { ChangeOrgModalComponent } from 'src/app/shared/atomicComponents/change-
 import { Location } from '@angular/common';
 import { io } from 'socket.io-client';
 import { SocketService } from 'src/app/core/realTimeService/socketService';
+import { GenericDialogModalComponent } from 'src/app/shared/atomicComponents/generic-dialog-modal/generic-dialog-modal.component';
 
 @Component({
   selector: 'app-main',
@@ -216,6 +217,34 @@ export class MainComponent {
           CTA_TYPE_ENUM[element?.cta['click']?.type] === 'ROUTE' &&
           !this.magicModeEnabled
         ) {
+
+
+
+          const dashboardChanged = this.commonService.getDashboardChanged();
+          if (dashboardChanged) {
+            // this.commonService.setDashboardChanged(false);
+            // this.snackBar.openFromComponent(ToasterComponent, {
+            //   duration: 2000,
+            //   horizontalPosition: 'start',
+            //   verticalPosition: 'bottom',
+            //   data: {
+            //     isInfo: true,
+            //     title: 'Unsaved Changes on Page',
+            //     message:
+            //       'There are few unsaved changes on the page. The changes will be lost if you proceed without saving',
+            //   },
+            // });
+
+            const unsavedDialog = this.dialog.open(GenericDialogModalComponent, {
+            height: '10rem',
+            width: '25rem',
+            // data: element,
+            });
+            return
+
+          } else {
+
+
           const url: string = element?.cta['click']?.detail?.view as string;
           //  +
           // '/' +
@@ -292,21 +321,11 @@ export class MainComponent {
           }
 
           queryParams = { ...queryParams, developer: developerMode };
-          const dashboardChanged = this.commonService.getDashboardChanged();
-          if (dashboardChanged) {
-            this.commonService.setDashboardChanged(false);
-            this.snackBar.openFromComponent(ToasterComponent, {
-              duration: 2000,
-              horizontalPosition: 'start',
-              verticalPosition: 'bottom',
-              data: {
-                isInfo: true,
-                title: 'Unsaved Changes on Page',
-                message:
-                  'There are few unsaved changes on the page. The changes will be lost if you proceed without saving',
-              },
-            });
-          } else {
+          
+
+
+
+
             this.router
               .navigateByUrl('/loader', { skipLocationChange: true })
               .then(() => {

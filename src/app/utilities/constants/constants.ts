@@ -655,7 +655,7 @@ export const PREVIEW_FIELDS: {
     isExpr1: [['src1', 'resExpr1']],
     resExpr1: [['src1', 'isExpr1']],
     params1: [['src1']],
-    src1: [['flds1']],
+    src1: [['flds1','mOp1']],
     flds2: [['src2']],
     resId2: [['src2', 'flds2']],
     srcTyp2: [
