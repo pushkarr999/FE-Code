@@ -21,7 +21,7 @@ export class DeleteFilterModalComponent {
   activatedRouteSubscription!: Subscription;
   collection!: any;
   btnElement = {
-    name:  this.data.key == 'widgetRemove' ? "Remove" : 'Delete',
+    name: this.data.key == 'widgetRemove' ? 'Remove' : 'Delete',
     key: 'deleteCurrentFilter',
     edit: { isEditable: true },
     '1240': {
@@ -46,7 +46,7 @@ export class DeleteFilterModalComponent {
     if (this.data.field && this.data.field == 'removeRelation') {
       this.removeRelation = true;
     }
-    console.log("This is the data in delete filter modal",this.data)
+    console.log('This is the data in delete filter modal', this.data);
     this.activatedRouteSubscription = this.activatedRoute.queryParams.subscribe(
       (params) => {
         if (params['collection'] != undefined) {

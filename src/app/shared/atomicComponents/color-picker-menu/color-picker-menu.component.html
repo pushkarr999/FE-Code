@@ -332,20 +332,32 @@
           "
         >
           <span
-            [ngStyle]="{'margin-left':element?.['1240']?.valRepresentation !==
-            REV_VAL_REPRESENTATION['LIST_COLORPICKER']?'-6px':''}"
+            [ngStyle]="{
+              'margin-left':
+                element?.['1240']?.valRepresentation !==
+                REV_VAL_REPRESENTATION['LIST_COLORPICKER']
+                  ? '-6px'
+                  : '',
+            }"
           >
             <ng-container
-              *ngIf="element?.['1240']?.valRepresentation !==
-            REV_VAL_REPRESENTATION['LIST_COLORPICKER'] "
+              *ngIf="
+                element?.['1240']?.valRepresentation !==
+                REV_VAL_REPRESENTATION['LIST_COLORPICKER']
+              "
             >
               Value
             </ng-container>
           </span>
 
           <span
-            [ngStyle]="{'margin-left':element?.['1240']?.valRepresentation !==
-            REV_VAL_REPRESENTATION['LIST_COLORPICKER']?'12px':'44px'}"
+            [ngStyle]="{
+              'margin-left':
+                element?.['1240']?.valRepresentation !==
+                REV_VAL_REPRESENTATION['LIST_COLORPICKER']
+                  ? '12px'
+                  : '44px',
+            }"
           >
             Color
           </span>

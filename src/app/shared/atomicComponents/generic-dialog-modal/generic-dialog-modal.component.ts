@@ -1,5 +1,3 @@
-
-
 import { Component, Inject, Input } from '@angular/core';
 import { MAT_DIALOG_DATA, MatDialogRef } from '@angular/material/dialog';
 import { ActivatedRoute, Router } from '@angular/router';
@@ -9,7 +7,7 @@ import { CommonService } from 'src/app/core/commonServices/common.service';
 @Component({
   selector: 'app-generic-dialog-modal',
   templateUrl: './generic-dialog-modal.component.html',
-  styleUrls: ['./generic-dialog-modal.component.scss']
+  styleUrls: ['./generic-dialog-modal.component.scss'],
 })
 export class GenericDialogModalComponent {
   constructor(
@@ -26,12 +24,12 @@ export class GenericDialogModalComponent {
   collection!: any;
   btnElement = {
     // name:  this.data.key == 'widgetRemove' ? "Remove" : 'Delete',
-    name:  'Save',
+    name: 'Save',
     // key: 'deleteCurrentFilter',
     edit: { isEditable: true },
     '1240': {
       isVisible: true,
-      name:  'Save',
+      name: 'Save',
       // key: 'deleteCurrentFilter',
       theme: {
         stroke: 'transparent !important',
@@ -44,14 +42,15 @@ export class GenericDialogModalComponent {
       },
       fIcon: 'saveBlue',
       valRepresentation: 2,
-      cta:{
-        "click": { //softcode cta later
-            "type": 0,
-            "detail": {
-                "url": "saveDashboard"
-            }
-        }
-      }
+      cta: {
+        click: {
+          //softcode cta later
+          type: 0,
+          detail: {
+            url: 'saveDashboard',
+          },
+        },
+      },
     },
   };
 
@@ -59,7 +58,7 @@ export class GenericDialogModalComponent {
     // if (this.data.field && this.data.field == 'removeRelation') {
     //   // this.removeRelation = true;
     // }
-    console.log("This is the data in delete filter modal",this.data)
+    console.log('This is the data in delete filter modal', this.data);
     this.activatedRouteSubscription = this.activatedRoute.queryParams.subscribe(
       (params) => {
         if (params['collection'] != undefined) {
@@ -86,10 +85,8 @@ export class GenericDialogModalComponent {
 
     this.commonService.setDashboardChanged(false);
 
-    this.commonService.callCta(this.btnElement[1240])
+    this.commonService.callCta(this.btnElement[1240]);
 
     this.dialogRef.close(obj);
   }
 }
-
-

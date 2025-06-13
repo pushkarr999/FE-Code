@@ -8,7 +8,7 @@ describe('GenericDialogModalComponent', () => {
 
   beforeEach(() => {
     TestBed.configureTestingModule({
-      declarations: [GenericDialogModalComponent]
+      declarations: [GenericDialogModalComponent],
     });
     fixture = TestBed.createComponent(GenericDialogModalComponent);
     component = fixture.componentInstance;

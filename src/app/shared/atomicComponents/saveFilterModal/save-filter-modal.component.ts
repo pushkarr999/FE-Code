@@ -20,7 +20,7 @@ export class SaveFilterModalComponent {
     placeholder: 'Enter name',
     fValue: '',
     1240: {
-      isVisible:true,
+      isVisible: true,
       edit: { isEditable: true },
       visibility: 2,
     },

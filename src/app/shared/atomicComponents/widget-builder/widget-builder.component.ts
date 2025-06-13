@@ -52,7 +52,6 @@ export class WidgetBuilderComponent
   widgetDataSubscription!: Subscription;
   getMagicToggleSubscription!: Subscription;
 
-
   @Input() isLoading!: boolean;
   @HostListener('window:resize', ['$event'])
   onResize(event: any) {
@@ -69,10 +68,10 @@ export class WidgetBuilderComponent
   ) {}
   ngOnChanges(changes: SimpleChanges): void {
     console.log('This might be causing the load data to be called');
-     if (changes['isLoading']) {
-      console.log('changesloader',this.widget)
-        // if (this.widget) this.widget.resize();
-     }
+    if (changes['isLoading']) {
+      console.log('changesloader', this.widget);
+      // if (this.widget) this.widget.resize();
+    }
     setTimeout(() => {
       this.loadData();
       // this.isLoading = false;
@@ -93,18 +92,21 @@ export class WidgetBuilderComponent
       .getWidgetResized()
       .subscribe((id: string) => {
         if (id == this.widgetCardId) {
-          console.log('$widgetBuilder resized ', id,this.widgetInformation,this.widget);
+          console.log(
+            '$widgetBuilder resized ',
+            id,
+            this.widgetInformation,
+            this.widget,
+          );
           // have to put widget id ( field Id of widget in chart field)
-          setTimeout(()=>{
-
+          setTimeout(() => {
             if (this.widget) this.widget.resize();
-          },500)
+          }, 500);
         }
       });
     if (this.widgetData) {
       this.option = this.widgetData.options || this.widgetOptions;
     }
-
 
     this.getMagicToggleSubscription = this.commonService
       .getMagicModeToggle()
@@ -112,17 +114,15 @@ export class WidgetBuilderComponent
         console.log('THESE ARE THE PARAMS', element);
 
         // if (id == this.widgetCardId) {
-          // have to put widget id ( field Id of widget in chart field)
-          setTimeout(() => {
-            if (this.widget ){
+        // have to put widget id ( field Id of widget in chart field)
+        setTimeout(() => {
+          if (this.widget) {
+            // this.widget.resize();
+            // this.widget = echarts.init(this.widgetHTMLElement);
 
-              // this.widget.resize();
-          // this.widget = echarts.init(this.widgetHTMLElement);
-
-              console.log('resizingwidget',this.widget)
-            } 
-            
-          }, 8000);
+            console.log('resizingwidget', this.widget);
+          }
+        }, 8000);
         // }
 
         // this.magicMode = element['magicMode'] as boolean;
@@ -131,8 +131,6 @@ export class WidgetBuilderComponent
         //   // this.setFooterOptions();
         // }, 500);
       });
-
-
   }
   loadData(): void {
     if (!isNotPresent(this.widgetOptions)) {
@@ -156,6 +154,7 @@ export class WidgetBuilderComponent
           // Remove internal legend from chart
           // this.option.legend = { show: false };
 
+          console.log('trying to fix widgets',this.widget,structuredClone(this.option))
           // Init and render the chart
           this.widget = echarts.init(this.widgetHTMLElement);
           this.option = { ...this.option, animation: false };
@@ -304,7 +303,7 @@ export class WidgetBuilderComponent
   }
 
   ngAfterViewInit(): void {
-    console.log('loadadad')
+    console.log('loadadad');
     this.widgetHTMLElement = document.getElementById(
       'widget' + (this.isMagicModal ? 'fullScreen' : '') + this.widgetCardId,
     ) as HTMLElement;

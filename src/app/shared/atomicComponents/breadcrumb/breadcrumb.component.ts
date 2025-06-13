@@ -238,11 +238,10 @@ export class BreadcrumbComponent implements OnInit, OnChanges {
         // });
 
         const unsavedDialog = this.dialog.open(GenericDialogModalComponent, {
-        height: '10rem',
-        width: '25rem',
-        // data: element,
+          height: '10rem',
+          width: '25rem',
+          // data: element,
         });
-
       } else {
         this.router
           .navigateByUrl('/loader', { skipLocationChange: true })
