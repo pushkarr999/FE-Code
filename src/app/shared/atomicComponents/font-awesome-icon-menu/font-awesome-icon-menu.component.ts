@@ -1,5 +1,6 @@
 import { Component, Input, SimpleChanges } from '@angular/core';
 import {
+    HARDCODE_AFFECTED,
   REV_VAL_REPRESENTATION,
   VISIBILITY_ENUM,
 } from 'src/app/utilities/constants/constants';
@@ -9,6 +10,8 @@ import IValueOptions from 'src/app/utilities/interfaces/common.interface';
 import { OnChanges } from '@angular/core';
 import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
 import { arraysAreDifferent } from 'src/app/utilities/helpers';
+import { CommonService } from 'src/app/core/commonServices/common.service';
+
 
 @Component({
   selector: 'app-font-awesome-icon-menu',
@@ -36,6 +39,13 @@ export class FontAwesomeIconMenuComponent implements ControlValueAccessor {
   filteredOptions: any;
   filteredFIcon!: string;
   fValueToShow!: string;
+
+
+    constructor(
+    private commonService: CommonService,
+  ) {}
+
+
   ngOnInit() {
     // this.findMatchingLabel(this.element.fValue)
 
@@ -209,4 +219,97 @@ export class FontAwesomeIconMenuComponent implements ControlValueAccessor {
       }
     }
   }
+
+
+  isValidDropdownValue(value: any): boolean {
+    return (
+      value !== undefined &&
+      value !== null &&
+      value !== '' &&
+      !(Array.isArray(value) && value.length === 0) &&
+      !(
+        typeof value === 'object' &&
+        !Array.isArray(value) &&
+        Object.keys(value || {}).length === 0
+      )
+    );
+  }
+
+
+
+  clearSelection(event: Event) {
+    event.stopPropagation();
+    this.dropdownValue = null;
+    this.element.fValue = null;
+    console.log('clearings',)
+    if(this.element?.[1240])
+    this.element['1240'].fValue = null;
+    // this.idFvalue = null;
+    this.onChange(null);
+
+    //reset dropdown
+    // this.fValueCount = 0;
+    // this.dropDownApiLimit = 6;
+
+    // this.fvalueCopy = null;
+    // this.idNameMap = {};
+    // this.element.valueOptions = [];
+
+    //-----------------------
+    // this.isDropdownValueArray = this.checkDropdownValueisArray();
+
+    // this.valueChange.emit({
+    //   value: null,
+    //   key: this.element.key,
+    // });
+
+    // this.elementChanged();
+    if (this.element.key) {
+      if (HARDCODE_AFFECTED.hasOwnProperty(this.element.key)) {
+        let uniqueCode =
+          this.commonService.getGlobalFormValue()['oldValue']?.commonForm1
+            ?.uniquecode;
+
+        if (uniqueCode == 'UT_METE4043') {
+          this.element.type = 'meterlog';
+        } else if (uniqueCode == 'UT_MATR3483') {
+          this.element.type = 'matrix';
+        }
+        switch (uniqueCode) {
+          case 'UT_METE4043':
+            this.element.type = 'meterlog';
+            break;
+          case 'UT_MATR3483':
+            this.element.type = 'matrix';
+            break;
+          case 'UT_GAUG3620':
+            this.element.type = 'gaugeWidget';
+            break;
+          case 'UT_METE4043':
+            this.element.type = 'meterlog';
+            break;
+          case 'UT_LINE9007':
+            this.element.type = 'lineWidget';
+            break;
+          case 'UT_PIE 2861':
+            this.element.type = 'pieWidget';
+            break;
+          case 'UT_CARD2392':
+            this.element.type = 'cardWidget';
+            break;
+          default:
+            this.element.type = undefined;
+            break;
+        }
+        this.commonService.setHardCodeAffected({
+          changed: this.element.key,
+          type: this.element.type,
+          value: null,
+          action: 'change',
+        });
+      }
+    }
+  }
+
+
 }

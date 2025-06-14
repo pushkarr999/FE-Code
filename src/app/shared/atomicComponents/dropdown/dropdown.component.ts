@@ -1,4 +1,4 @@
-  import { GETPARAMS_API } from './../../../utilities/constants/constants';
+import { GETPARAMS_API } from './../../../utilities/constants/constants';
 import {
   Component,
   Input,
@@ -1202,6 +1202,7 @@ export class DropdownComponent
         if (this.element.key == 'fieldVal') {
           newFormValue = undefined;
           oldFormValue = undefined;
+          console.log("Form value when fieldVal Open ", formValue)
           if (formValue['oldValue'].values123) {
             newFormValue =
               formValue['newValue'].values123.paramVal || undefined;
@@ -1216,8 +1217,10 @@ export class DropdownComponent
             formValue['newValue'].column?.hasOwnProperty('paramVal') ||
             formValue['newValue'].values123?.hasOwnProperty('paramVal')
           ) {
+            console.log('new form value report ');
             parameterId = newFormValue;
           } else if (oldFormValue) {
+            console.log("Old form value report ", oldFormValue)
             for (let val of oldFormValue) {
               if (val['_id']) {
                 parameterId.push(val['_id']);
@@ -1245,7 +1248,6 @@ export class DropdownComponent
 
         let formValue = this.commonService.getGlobalFormValue();
         // console.log('THIS IS THE FORMVALUE', formValue);
-
         //get resid
         let [newFormValue, foundNew] = findKeyInObject(
           formValue['newValue'],
@@ -1269,7 +1271,7 @@ export class DropdownComponent
         }
         [newFormValue, foundNew] = [undefined, false];
         [oldFOrmValue, foundOld] = [undefined, false];
-
+        console.log("New form value in widgets ", formValue);
         //for param
         [newFormValue, foundNew] = findKeyInObject(
           formValue['newValue'],
@@ -1279,10 +1281,11 @@ export class DropdownComponent
           formValue['oldValue'],
           `params${index}`,
         );
-
+        console.log("New form value widget ", newFormValue, " oldFormValue ", oldFOrmValue,foundNew)
         if (foundNew) {
-          if (newFormValue != '') parameterId = [newFormValue];
-        } else if (
+          if (newFormValue != '' && isPresent(newFormValue)) parameterId = [newFormValue];
+        } 
+        else if (
           oldFOrmValue &&
           oldFOrmValue != '' &&
           typeof oldFOrmValue == 'object' &&
@@ -1358,6 +1361,8 @@ export class DropdownComponent
           formValue['oldValue'],
           `srcTyp${index}`,
         );
+
+        console.log('foundNEW ',foundNew,newFormValue);
         if (foundNew) {
           dtTypeValue = newFormValue;
         } else if (oldFOrmValue) {
@@ -1376,7 +1381,8 @@ export class DropdownComponent
         this.apiInput.filter['resourceId'] = resourceId;
         this.apiInput.filter['sourceFilter'] = sourceFilter;
         this.apiInput.filter['source'] = source;
-        if (matchingType12 && matchingType12.dbConfig?.collectionType)
+        if (matchingType12 &&( matchingType12.dbConfig?.collectionType||
+          matchingType12.key == 'consumptions'))
           this.apiInput.filter['typeId'] = dtTypeValue;
         this.apiInput.filter['parameterId'] = parameterId;
       }

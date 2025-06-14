@@ -569,7 +569,8 @@ export class CommonService {
   setGlobalFormNewValue(formKey: string, value: any, key?: string) {
     console.log('GLOBAL FORM NEW VALUE', value, formKey, key);
 
-    this.globalFormValue.newValue[formKey] = value;
+    this.globalFormValue.newValue[formKey] = {...this.globalFormValue.newValue[formKey], ...value};
+    // this.globalFormValue.newValue[formKey] =  value;
   }
 
   resetGlobalFormValue() {

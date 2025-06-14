@@ -645,17 +645,60 @@ export const PREVIEW_FIELDS: {
     'groupBy1',
   ],
   BE_DEPENDENT: {
-    flds1: [['src1']],
-    resId1: [['src1', 'flds1']],
+    minimumRequirement:[
+      ['src1', 'timeRange','resId1','flds1','mOp1'],
+      ['src1', 'timeRange','resId1','params1','mOp1'],
+      ['src1', 'timeRange','srcType1', 'flds1','mOp1'],
+
+      ['src2', 'timeRange','resId2','flds2','mOp2'],
+      ['src2', 'timeRange','resId2','params2','mOp2'],
+      ['src2', 'timeRange','srcType2', 'flds2','mOp2'],
+
+      ['src3', 'timeRange','resId3','flds3','mOp3'],
+      ['src3', 'timeRange','resId3','params3','mOp3'],
+      ['src3', 'timeRange','srcType3', 'flds3','mOp3'],
+
+      ['src4', 'timeRange','resId4','flds4','mOp4'],
+      ['src4', 'timeRange','resId4','params4','mOp4'],
+      ['src4', 'timeRange','srcType4', 'flds4','mOp4'],
+
+      ['src5', 'timeRange','resId5','flds5','mOp5'],
+      ['src5', 'timeRange','resId5','params5','mOp5'],
+      ['src5', 'timeRange','srcType5', 'flds5','mOp5'],
+
+      ['src6  ', 'timeRange','resId6','flds6','mOp6'],
+      ['src6', 'timeRange','resId6','params6','mOp6'],
+      ['src6', 'timeRange','srcType6', 'flds6','mOp6']
+    ],
+    flds1: [
+      ['src1', 'timeRange', 'resId1', 'mOp1'],
+      ['srcTyp1', 'src1', 'timeRange', 'mOp1'],
+    ],
+    resId1: [
+      ['src1', 'flds1', 'timeRange', 'mOp1'],
+      ['params1', 'src1', 'timeRange', 'mOp1'],
+    ],
     srcTyp1: [
-      ['params1', 'src1'],
-      ['flds1', 'src1'],
+      ['src1', 'flds1', 'timeRange', 'mOp1'],
+      ['params1', 'src1', 'timeRange', 'mOp1'],
+    ],
+    // isExpr1: [['src1', 'resExpr1']],
+    resExpr1: [
+      ['src1', 'flds1', 'timeRange', 'mOp1'],
+      ['params1', 'src1', 'timeRange', 'mOp1'],
+    ],
+    params1: [['resId1', 'src1', 'timeRange', 'mOp1']],
+    src1: [
+      ['mOp1'],
+      ['timeRange', 'mOp1', 'flds1', 'resId1'],
+      ['timeRange', 'mOp1', 'flds1', 'srcTyp1'],
+      ['timeRange', 'mOp1', 'params1', 'srcTyp1'],
+    ],
+    mOp1: [
+      // ['src1'],
+      ['src1', 'flds1', 'resId1', 'timeRange'],
     ],
     groupBy1: [['flds1']],
-    isExpr1: [['src1', 'resExpr1']],
-    resExpr1: [['src1', 'isExpr1']],
-    params1: [['src1']],
-    src1: [['flds1','mOp1']],
     flds2: [['src2']],
     resId2: [['src2', 'flds2']],
     srcTyp2: [
@@ -706,7 +749,6 @@ export const PREVIEW_FIELDS: {
     resExpr6: [['src6', 'isExpr6']],
     params6: [['src6']],
     src6: [['flds6']],
-    mOp1: [['flds1', 'src1']],
     mOpApp1: [
       ['flds1', 'src1'],
       ['params1', 'src1'],
@@ -730,7 +772,8 @@ export const PREVIEW_FIELDS: {
     interval6: [['flds6', 'src6']],
 
     timeRange: [
-      ['src1', 'flds1'],
+      ['src1', 'flds1','mOp1'],
+      ['src1', 'params1','mOp1'],
       ['src2', 'flds2'],
       ['src3', 'flds3'],
       ['src4', 'flds4'],

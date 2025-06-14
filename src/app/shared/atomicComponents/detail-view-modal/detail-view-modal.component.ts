@@ -39,6 +39,7 @@ import {
   newGETFormat,
   returnAPIStatus,
   showAPIStatus,
+  isPresent,
 } from 'src/app/utilities/helpers';
 import FieldInterface from 'src/app/utilities/interfaces/field.interface';
 import ViewMapInterface from 'src/app/utilities/interfaces/viewMap.interface';
@@ -249,6 +250,8 @@ export class DetailViewModalComponent implements OnInit, OnDestroy {
     this.hardcodeAffectedSubscription?.unsubscribe();
     this.commonService.setPreviewOpenedStatus(true);
     this.commonService.setWidgetOptions({}, 'readResource');
+    this.commonService.resetGlobalFormValue();
+
   }
   ngOnInit(): void {
     let modelFields = this.commonService.getNavbarFieldsData();
@@ -1349,7 +1352,11 @@ export class DetailViewModalComponent implements OnInit, OnDestroy {
       formValues.newValue,
       false,
     );
-
+    console.log("This is the widget type id", differingValue)
+    if(differingValue?.uniquecode && differingValue.uniquecode!="UT_PIE 2861"){
+      if(isPresent(differingValue.groupBy1))
+      delete differingValue.groupBy1
+    }
     let keys = Object.keys(differingValue);
     let matchingFields = this.findMatchingFields(
       this.genericGridsterPolicy['body'],

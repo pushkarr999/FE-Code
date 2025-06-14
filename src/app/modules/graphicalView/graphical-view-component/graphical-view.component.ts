@@ -158,6 +158,9 @@ export class GraphicalViewComponent implements OnInit, OnDestroy {
         width: '25rem',
         // data: element,
       });
+      unsavedDialog.afterClosed().subscribe((result:any) => { 
+      this.commonService.setDashboardChanged(false);
+      })
       
       event.returnValue = 'Unsaved Changes on Page'; // Needed for some browsers to show a confirmation dialog
     }
@@ -676,6 +679,9 @@ export class GraphicalViewComponent implements OnInit, OnDestroy {
         width: '25rem',
         data: element,
       });
+      unsavedDialog.afterClosed().subscribe((result:any) => { 
+      this.commonService.setDashboardChanged(false);
+      })
     }
   }
 

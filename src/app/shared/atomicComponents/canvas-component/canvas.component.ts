@@ -126,6 +126,8 @@ export class CanvasComponent implements OnInit, OnDestroy, AfterViewInit {
     private commonService: CommonService,
     private backendService: BackendService,
     private snackBar: MatSnackBar,
+
+    private renderer: Renderer2,
   ) {}
   ngOnInit(): void {
     this.widgetPolicies = this.commonService.getWidgetPolicies();
@@ -234,6 +236,7 @@ export class CanvasComponent implements OnInit, OnDestroy, AfterViewInit {
           draggable: {
             handle: '.drag',
             scroll: true,
+            // cursor: 'move'  
           },
           resizable: {
             handles: 'se, sw, ne, nw, e, w, n, s',
@@ -250,6 +253,7 @@ export class CanvasComponent implements OnInit, OnDestroy, AfterViewInit {
         });
         this.gridstackEventListener();
         this.gridInitialized = true;
+
 
         this.commonService.setGridInitialized(this.element.parentGridKey);
       }
@@ -272,6 +276,25 @@ export class CanvasComponent implements OnInit, OnDestroy, AfterViewInit {
 
       this.canvasFieldChanged(changedItems);
     });
+    this.grid.on('dragstart', (event, el) => {
+      // el.style.cursor = 'move';
+      const element=document.getElementById(el.id)
+      this.renderer.setStyle(element, 'cursor', `move`);
+      console.log('el',element);
+
+    });
+this.grid.on('dragstop', (event, el) => {
+  // el.style.cursor = '';
+  const element=document.getElementById(el.id)
+
+  setTimeout(()=>{
+
+    this.renderer.setStyle(element, 'cursor', `initial`);
+  },500)
+  console.log('el',element);
+
+
+});    
   }
 
   canvasFieldChanged(changedItem: any) {

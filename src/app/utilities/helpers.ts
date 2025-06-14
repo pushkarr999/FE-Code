@@ -164,7 +164,7 @@ export const processWidgetAffecteds = (
           {};
 
         getNewFormValue[key] = affectedField[key].value;
-
+        console.log("Set global form new value ", `${formKey[index]} getNewFormValue ${JSON.stringify(getNewFormValue)} keyyy ${key}`)
         commonService.setGlobalFormNewValue(
           `${formKey[index]}`,
           getNewFormValue,
@@ -268,7 +268,7 @@ export const processWidgetAffecteds = (
         matchingType12.key == 'consumptions'
       ) {
         srcTypeField.edit.isEditable = true;
-        srcTypeField.relation.source = 'devicetypes_id';
+        srcTypeField.relation.source = 'devicetypes';
         // console.log("This is the editable value of source type dropdown", structuredClone(matchingType12),structuredClone(element),structuredClone(srcTypeField))
       } else if (element.value == null) {
         srcTypeField.edit.isEditable = false;
@@ -471,6 +471,7 @@ export const processWidgetAffecteds = (
     } else if (oldFOrmValue) {
       src = oldFOrmValue;
     }
+   
     let matchingType12 = commonService
       .getNavbarFieldsData()
       .find((obj) => obj['_id'] == src);
@@ -487,10 +488,12 @@ export const processWidgetAffecteds = (
       matchingType12?.key == 'consumptions'
         ? 'devicetypes_id'
         : matchingType12?.key?.slice(0, -1) + 'types_id';
+        console.log('RESOURCE TYPE $QUERY ',callKey,matchingType12,src);
+
         if (
           matchingType12 &&
           matchingType12.key &&
-          matchingType12.dbConfig?.collectionType &&
+         ( matchingType12?.key == 'consumptions'|| matchingType12.dbConfig?.collectionType )&&
           callKey != undefined
         ) {
           console.log('RESOURCE TYPE $QUERY ',callKey,element.value);
@@ -527,6 +530,32 @@ export const processWidgetAffecteds = (
     }
 
     console.log('resId1 ', resId1Fields);
+
+
+   let  paramkey = `params${index}`;
+    let paramsField = findObjectByKey(gridsterPolicy['body'], paramkey);
+    if (paramsField) {
+
+        commonService.setHardCodeAffected({
+          type: 'valuechange',
+          value: '',
+          key: paramkey,
+        });
+        let getNewFormValue =
+        commonService.getGlobalFormValue().newValue[`${formKey[index]}`] ||
+        {};
+
+      getNewFormValue[paramkey] = '';
+      commonService.setGlobalFormNewValue(
+        `${formKey[index]}`,
+        getNewFormValue,
+        paramkey
+      );
+    paramsField.fValue=''
+    paramsField['1240'].fValue=''
+    }
+      
+
   } else if (
     /^srcTyp\d+$/.test(element.changed) &&
     WIDGET_AFFECTED_KEYS.includes(element.type) &&
@@ -573,6 +602,15 @@ export const processWidgetAffecteds = (
         ', '
       )}] and dbConfig.source in ${sourceList} and key nin ['check','name','_id']`;
     }
+    let  paramkey = `params${index}`;
+    let paramsField = findObjectByKey(gridsterPolicy['body'], paramkey);
+    if (paramsField) {
+      
+        paramsField.fValue=''
+        paramsField['1240'].fValue=''
+      
+    
+    }
     key = `resId${index}`;
     let value = '';
     let resId1Fields = findObjectByKey(gridsterPolicy['body'], key);
@@ -589,12 +627,40 @@ export const processWidgetAffecteds = (
       callKey != undefined
     ) {
       console.log('RESOURCE TYPE $QUERY ',callKey,element.value);
-
+if(element && element.value.length>0)
       resId1Fields.relation.expr = `${callKey} in [${element?.value?.map(
         (item: any) => {
           return `'${item?._id || item?.key || item}'`;
         }
       )}]`;
+    }
+  }else if (
+    /^resId\d+$/.test(element.changed) &&
+    WIDGET_AFFECTED_KEYS.includes(element.type) &&
+    element.action == 'change'
+  ) {
+    let index = parseInt((element.changed.match(/\d+$/) || [])[0], 10);
+    let  paramkey = `params${index}`;
+    let paramsField = findObjectByKey(gridsterPolicy['body'], paramkey);
+    if (paramsField) {
+
+        commonService.setHardCodeAffected({
+          type: 'valuechange',
+          value: '',
+          key: paramkey,
+        });
+        let getNewFormValue =
+        commonService.getGlobalFormValue().newValue[`${formKey[index]}`] ||
+        {};
+
+      getNewFormValue[paramkey] = '';
+      commonService.setGlobalFormNewValue(
+        `${formKey[index]}`,
+        getNewFormValue,
+        paramkey
+      );
+    paramsField.fValue=''
+    paramsField['1240'].fValue=''
     }
   } else if (
     /^isExpr\d+$/.test(element.changed) &&
@@ -858,7 +924,7 @@ export const processWidgetAffecteds = (
     }
   } else if (
     element.changed == 'mOp1' &&
-    WIDGET_AFFECTED_KEYS.includes(element.type)
+    WIDGET_AFFECTED_KEYS.includes(element.type) && (element.type=='gaugeWidget'||element.type=='cardWidget')
   ) {
     if (element.action == 'load') {
       let mOp2Field = findObjectByKey(gridsterPolicy['body'], 'mOpApp1');
@@ -917,11 +983,24 @@ export const processWidgetAffecteds = (
       }
     }
   } else if (
+    /^mOp\d+$/.test(element.changed) &&
+    WIDGET_AFFECTED_KEYS.includes(element.type) && (element.type=='lineWidget'||
+  element.type=='pieWidget')
+  ){
+    let index = parseInt((element.changed.match(/\d+$/) || [])[0], 10);
+    let mOpField=findObjectByKey(gridsterPolicy['body'],`mOp${index}`)
+    console.log("Math op field", mOpField)
+    mOpField.valueOptions = mOpField.valueOptions.filter((item:any) => item.key !== 7);
+  }
+
+    else if (
     /^flds\d+$/.test(element.changed) &&
-    WIDGET_AFFECTED_KEYS.includes(element.type)
+    WIDGET_AFFECTED_KEYS.includes(element.type) && element.type=='pieWidget'
   ) {
     let index = parseInt((element.changed.match(/\d+$/) || [])[0], 10);
+    console.log("Element in processAffected ", element)
     if (element.action == 'change') {
+     
       let key = `groupBy${index}`;
       let value = '';
       let groupByField = findObjectByKey(gridsterPolicy['body'], key);
@@ -935,7 +1014,9 @@ export const processWidgetAffecteds = (
           type: 'valuechange',
           value: `listTable groupBy '${element.changedKey}'`,
           // valueOptions: options,
+          widgetType:'pieWidget',
           key: key,
+          // element:groupByField
         });
         let getOldFormValue =
           commonService.getGlobalFormValue().oldValue[`${formKey[index]}`] ||
@@ -960,7 +1041,7 @@ export const processWidgetAffecteds = (
           element,
           key,
           formKey[index],
-          getNewFormValue
+          // structuredClone(getNewFormValue)
         );
       }
       if (element.value == null) {

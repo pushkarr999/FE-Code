@@ -240,6 +240,9 @@ export class MainComponent {
             width: '25rem',
             // data: element,
             });
+            unsavedDialog.afterClosed().subscribe((result:any) => { 
+            this.commonService.setDashboardChanged(false);
+            })
             return
 
           } else {

@@ -19,6 +19,7 @@
   [id]="element && element.key ? element.key : viewMapId"
   #gridster
   [ngStyle]="{
+    height:canvas?'calc(100%  )':null,
     'background-color': bgColor,
     visibility: gridInitialized ? 'visible' : 'hidden',
     overflow:

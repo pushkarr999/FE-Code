@@ -463,10 +463,12 @@ export class FormBuilderComponent implements OnInit, OnChanges {
             console.log('HARDCODE EFFECTED FOUND', value);
             this.fieldsFormArray.controls.forEach((fArr) => {
               console.log('Farrrrrrrrrrrrrrrrrrrrrrr ', fArr.get(value.key));
-              const groupBy1 = fArr.get(value.key)
-              if(groupBy1 && (value.changedKey || value.value)){
-                const groupBy1Val = value.changedKey ? `listTable groupBy ${value.changedKey}` : value.value
-                groupBy1.setValue(groupBy1Val)
+              const groupBy1 = fArr.get(value.key);
+              if (groupBy1 && (value.changedKey || value.value)) {
+                const groupBy1Val = value.changedKey
+                  ? `listTable groupBy ${value.changedKey}`
+                  : value.value;
+                groupBy1.setValue(groupBy1Val);
               }
               // fArr[key]
             });
@@ -1035,6 +1037,7 @@ export class FormBuilderComponent implements OnInit, OnChanges {
     if (this.activatedRouteSubscription)
       this.activatedRouteSubscription.unsubscribe();
     if (this.socketDataSubscription) this.socketDataSubscription.unsubscribe();
+    if(this.hardcodeAffectedSubscription) this.hardcodeAffectedSubscription.unsubscribe()
 
     if (this.fieldViewValRepSubscription)
       this.fieldViewValRepSubscription.unsubscribe();
@@ -1657,7 +1660,6 @@ export class FormBuilderComponent implements OnInit, OnChanges {
           //   Object.keys(returnValue)[0],
           //   this.snackBar
           // );
-
           this.commonService.setGlobalFormNewValue(
             this.element.key,
             returnValue,
@@ -1747,7 +1749,7 @@ export class FormBuilderComponent implements OnInit, OnChanges {
             this.updateTimeout = setTimeout(() => {
               this.commonService.triggerPreviewWidget(this.pendingUpdates);
               this.pendingUpdates = structuredClone({});
-            }, 500); // Adjust delay as needed
+            }, 1000); // Adjust delay as needed
           }
         });
       });

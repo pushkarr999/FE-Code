@@ -49,6 +49,7 @@ export class PreviewWindowComponent {
     this.commonService.getPreviewWidgetListener().subscribe((value) => {
       const valueKeys = Object.keys(value);
       valueKeys.forEach((key) => {
+        console.log('triggeredp',value)
         if (PREVIEW_FIELDS.FE.includes(key)) {
           this.data = { ...this.data, ...value };
           console.log('$$ UPDATED DATA ', this.data, this.element['body']);
@@ -67,20 +68,27 @@ export class PreviewWindowComponent {
             this.widgetInfo = { ...this.widgetInfo, ...value };
             this.isLoading = true;
 
-            makeGridsterPolicy(
-              this.element['body'],
-              this.fields,
-              this.fieldviews,
-              this.data,
-              0,
-              0,
-              0,
-              this.commonService,
-              null,
-              null,
-              null,
-              'widgetBody',
-            );
+            let element = findObjectByKey(this.element['body'],'cardIconV2')
+            console.log('trying to fine',element,value,this.widgetInfo)
+
+            this.widgetInfo.cardIconV2 =null
+
+            element.fValue = value[key]
+            element['1240'].fValue = value[key] 
+            // makeGridsterPolicy(
+            //   this.element['body'],
+            //   this.fields,
+            //   this.fieldviews,
+            //   this.data,
+            //   0,
+            //   0,
+            //   0,
+            //   this.commonService,
+            //   null,
+            //   null,
+            //   null,
+            //   'widgetBody',
+            // );
             setTimeout(() => {
               this.isLoading = false;
             }, 0);

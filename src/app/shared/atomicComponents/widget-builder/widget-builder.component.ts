@@ -154,10 +154,17 @@ export class WidgetBuilderComponent
           // Remove internal legend from chart
           // this.option.legend = { show: false };
 
-          console.log('trying to fix widgets',this.widget,structuredClone(this.option))
+          console.log(
+            'trying to fix widgets',
+            this.widget,
+            this.option,
+            this.widgetOptions,
+            this.widgetData.options
+          );
           // Init and render the chart
           this.widget = echarts.init(this.widgetHTMLElement);
           this.option = { ...this.option, animation: false };
+          console.log("E charts options ", this.option)
           this.widget.setOption(this.option);
 
           this.isError = false;

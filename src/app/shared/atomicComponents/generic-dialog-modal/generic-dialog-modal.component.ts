@@ -71,6 +71,8 @@ export class GenericDialogModalComponent {
 
   modalClose() {
     this.dialogRef.close();
+    this.commonService.setDashboardChanged(false);
+
   }
   ngOnDestroy() {
     this.activatedRouteSubscription.unsubscribe();
