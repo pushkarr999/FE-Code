@@ -490,37 +490,44 @@ export class DetailViewComponent implements OnInit, OnDestroy {
                   tabChilds,
                   'smstemplateForm'
                 );
+                const runCodeForm = findObjectByKey(tabChilds, 'runCodeForm');
 
-                setTimeout(() => {
-                  console.log('CONTSINER ', element.value);
-                  if (element?.value?.includes('00000024')) {
-                    emailTemplateForm['1240'].isVisible = true;
-                  } else {
-                    emailTemplateForm['1240'].isVisible = false;
-                  }
-                  if (element?.value?.includes('00000025')) {
-                    smstemplateForm['1240'].isVisible = true;
-                  } else {
-                    smstemplateForm['1240'].isVisible = false;
-                  }
+                // setTimeout(() => {
+                //   console.log('CONTSINER ', element.value);
+                //   if (element?.value?.includes('00000001')) {
+                //     emailTemplateForm['1240'].isVisible = true;
+                //   } else {
+                //     emailTemplateForm['1240'].isVisible = false;
+                //   }
+                //   if (element?.value?.includes('00000002')) {
+                //     smstemplateForm['1240'].isVisible = true;
+                //   } else {
+                //     smstemplateForm['1240'].isVisible = false;
+                //   }
 
-                  if (element?.value?.includes('00000026')) {
-                    createForm['1240'].isVisible = true;
-                  } else {
-                    createForm['1240'].isVisible = false;
-                  }
-                  if (element?.value?.includes('00000027')) {
-                    updateForm['1240'].isVisible = true;
-                  } else {
-                    updateForm['1240'].isVisible = false;
-                  }
-                  this.commonService.setHardCodeAffected({
-                    type: 'valuechange',
-                    value: '',
-                    key: element.changed,
-                  });
-                  // this.restoreLayoutOfGenericPolicy();
-                }, 0);
+                //   if (element?.value?.includes('00000003')) {
+                //     updateForm['1240'].isVisible = true;
+                //   } else {
+                //     updateForm['1240'].isVisible = false;
+                //   }
+
+                //   if (element?.value?.includes('00000004')) {
+                //     createForm['1240'].isVisible = true;
+                //   } else {
+                //     createForm['1240'].isVisible = false;
+                //   }
+                //   if (element?.value?.includes('00000005')) {
+                //     runCodeForm['1240'].isVisible = true;
+                //   } else {
+                //     runCodeForm['1240'].isVisible = false;
+                //   }
+                //   this.commonService.setHardCodeAffected({
+                //     type: 'valuechange',
+                //     value: '',
+                //     key: element.changed,
+                //   });
+                //   // this.restoreLayoutOfTypePolicy();
+                // }, 0);
               } else if (element.changed == 'rType') {
                 let resExpr1Fields = findObjectByKey(
                   this.genericGridsterPolicy['body'],
@@ -632,8 +639,13 @@ export class DetailViewComponent implements OnInit, OnDestroy {
                     key: 'kszxydqfeq',
                   });
                 }
-                this.restoreLayoutOfGenericPolicy();
+                setTimeout(() => {
+                  this.restoreLayoutOfGenericPolicy();
+                }, 0);
               } else if (element.changed == 'source') {
+                if (isNotPresent(this.genericdata['source'])) {
+                  return;
+                }
                 this.genericdata['source']._id = element.value;
                 const keys = [
                   'resType1',

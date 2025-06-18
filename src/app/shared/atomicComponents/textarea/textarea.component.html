@@ -262,7 +262,7 @@
       "
       (click)="openModal()"
       (input)="inputChanges($event)"
-      [placeholder]="element.placeHolder + ''"
+      [placeholder]="element.placeHolder ?? 'Enter value'"
       [ngStyle]="{
         overflow: 'hidden !important',
         cursor:
