@@ -171,13 +171,13 @@ export class AuthGuard implements CanActivate, CanDeactivate<any> {
       //   },
       // });
       const unsavedDialog = this.dialog.open(GenericDialogModalComponent, {
-      height: '10rem',
-      width: '25rem',
-      // data: element,
+        height: '10rem',
+        width: '25rem',
+        // data: element,
       });
-      unsavedDialog.afterClosed().subscribe((result:any) => { 
-      this.commonService.setDashboardChanged(false);
-      })
+      unsavedDialog.afterClosed().subscribe((result: any) => {
+        this.commonService.setDashboardChanged(false);
+      });
       // push current state again to prevent further attempts.
       history.pushState(null, ' ', location.href);
       return false;

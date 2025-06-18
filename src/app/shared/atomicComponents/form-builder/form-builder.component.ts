@@ -375,7 +375,6 @@ export class FormBuilderComponent implements OnInit, OnChanges {
           }
           // newValue.push(value);
         });
-        this.isBodyLoading = false;
         this.isLoading = false;
 
         // if (this.hardwareTimeoutSubscription) {
@@ -450,7 +449,14 @@ export class FormBuilderComponent implements OnInit, OnChanges {
     let objectKeys = Object.keys(HARDCODE_AFFECTED);
     let isHardCodeAffected = false;
     for (let key of objectKeys) {
-      if (HARDCODE_AFFECTED[key].change.includes('groupBy1')||HARDCODE_AFFECTED[key].change.includes('groupBy2')||HARDCODE_AFFECTED[key].change.includes('groupBy3')||HARDCODE_AFFECTED[key].change.includes('groupBy4')||HARDCODE_AFFECTED[key].change.includes('groupBy5')||HARDCODE_AFFECTED[key].change.includes('groupBy6')) {
+      if (
+        HARDCODE_AFFECTED[key].change.includes('groupBy1') ||
+        HARDCODE_AFFECTED[key].change.includes('groupBy2') ||
+        HARDCODE_AFFECTED[key].change.includes('groupBy3') ||
+        HARDCODE_AFFECTED[key].change.includes('groupBy4') ||
+        HARDCODE_AFFECTED[key].change.includes('groupBy5') ||
+        HARDCODE_AFFECTED[key].change.includes('groupBy6')
+      ) {
         isHardCodeAffected = true;
       }
     }
@@ -1038,7 +1044,8 @@ export class FormBuilderComponent implements OnInit, OnChanges {
     if (this.activatedRouteSubscription)
       this.activatedRouteSubscription.unsubscribe();
     if (this.socketDataSubscription) this.socketDataSubscription.unsubscribe();
-    if(this.hardcodeAffectedSubscription) this.hardcodeAffectedSubscription.unsubscribe()
+    if (this.hardcodeAffectedSubscription)
+      this.hardcodeAffectedSubscription.unsubscribe();
 
     if (this.fieldViewValRepSubscription)
       this.fieldViewValRepSubscription.unsubscribe();

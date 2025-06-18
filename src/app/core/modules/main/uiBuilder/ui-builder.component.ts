@@ -74,7 +74,7 @@ export class UiBuilderComponent {
   /**
    * This component provides a rule engine that takes merged policy as an input and outputs the UI.
    */
-  @Input() canvas:boolean=false
+  @Input() canvas: boolean = false;
   @Input() autoHeight: boolean = false;
   @Input() isListView: boolean = false;
   @Input() id!: string;

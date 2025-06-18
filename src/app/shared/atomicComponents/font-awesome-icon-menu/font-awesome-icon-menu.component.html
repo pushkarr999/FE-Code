@@ -237,19 +237,19 @@
       </mat-select>
 
       <div
-          class="deselect"
-          *ngIf="
-            isValidDropdownValue(dropdownValue) &&
-            (element.fType === 4 || element.fType === 7 || element.fType === 0)
-          "
-          (click)="clearSelection($event)"
-        >
-          <mat-icon
-            class="dropdownIcon"
-            style="height: 24px; width: 6px; stroke: #969da3 !important"
-            [svgIcon]="'modalcross'"
-          ></mat-icon>
-        </div>
+        class="deselect"
+        *ngIf="
+          isValidDropdownValue(dropdownValue) &&
+          (element.fType === 4 || element.fType === 7 || element.fType === 0)
+        "
+        (click)="clearSelection($event)"
+      >
+        <mat-icon
+          class="dropdownIcon"
+          style="height: 24px; width: 6px; stroke: #969da3 !important"
+          [svgIcon]="'modalcross'"
+        ></mat-icon>
+      </div>
 
       <mat-icon
         class="dropdownIcon"

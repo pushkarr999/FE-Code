@@ -158,10 +158,10 @@ export class GraphicalViewComponent implements OnInit, OnDestroy {
         width: '25rem',
         // data: element,
       });
-      unsavedDialog.afterClosed().subscribe((result:any) => { 
-      this.commonService.setDashboardChanged(false);
-      })
-      
+      unsavedDialog.afterClosed().subscribe((result: any) => {
+        this.commonService.setDashboardChanged(false);
+      });
+
       event.returnValue = 'Unsaved Changes on Page'; // Needed for some browsers to show a confirmation dialog
     }
   };
@@ -227,7 +227,7 @@ export class GraphicalViewComponent implements OnInit, OnDestroy {
     this.ctaListener = this.commonService
       .getCtaListener()
       .subscribe((ctaData: any) => {
-        console.log('ctalistened',ctaData)
+        console.log('ctalistened', ctaData);
         if (ctaData.cta) {
           if (ctaData.cta['click']?.type == 0) {
             this.ctaFunctionCaller(ctaData);
@@ -650,10 +650,9 @@ export class GraphicalViewComponent implements OnInit, OnDestroy {
     }
   }
   addWidgetModal(element: any) {
-
     const dashboardChanged = this.commonService.getDashboardChanged();
 
-    if(!dashboardChanged){
+    if (!dashboardChanged) {
       if (!this.isMagicModeEnabled) {
         let modalData = {
           widgets: this.widgetCardFields,
@@ -672,16 +671,15 @@ export class GraphicalViewComponent implements OnInit, OnDestroy {
           data: modalData,
         });
       }
-    }
-    else{
+    } else {
       const unsavedDialog = this.dialog.open(GenericDialogModalComponent, {
         height: '10rem',
         width: '25rem',
         data: element,
       });
-      unsavedDialog.afterClosed().subscribe((result:any) => { 
-      this.commonService.setDashboardChanged(false);
-      })
+      unsavedDialog.afterClosed().subscribe((result: any) => {
+        this.commonService.setDashboardChanged(false);
+      });
     }
   }
 

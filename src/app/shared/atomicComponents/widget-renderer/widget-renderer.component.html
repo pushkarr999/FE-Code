@@ -1,8 +1,10 @@
 <!-- <div #widgetElement> -->
-<div class="widgetContainer" [ngClass]="{ cropping: this.editMode }" 
-[matTooltip]="editMode?widgetData?.name:null"
+<div
+  class="widgetContainer"
+  [ngClass]="{ cropping: this.editMode }"
+  [matTooltip]="editMode ? widgetData?.name : null"
 >
-<!-- {{widgetData?.name}} -->
+  <!-- {{widgetData?.name}} -->
   <div
     [id]="policy._id + (isMagicModal ? 'fullScreen' : '') + 'header'"
     class="grid-stack widgetRendererHeader"

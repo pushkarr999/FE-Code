@@ -242,9 +242,9 @@ export class BreadcrumbComponent implements OnInit, OnChanges {
           width: '25rem',
           // data: element,
         });
-        unsavedDialog.afterClosed().subscribe((result:any) => { 
+        unsavedDialog.afterClosed().subscribe((result: any) => {
           this.commonService.setDashboardChanged(false);
-        })
+        });
       } else {
         this.router
           .navigateByUrl('/loader', { skipLocationChange: true })

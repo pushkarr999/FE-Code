@@ -25,7 +25,7 @@ import { MatDialogModule } from '@angular/material/dialog';
     GridstackModule,
     MatMenuModule,
     MatSnackBarModule,
-    MatDialogModule
+    MatDialogModule,
   ],
   providers: [
     { provide: LocationStrategy, useClass: HashLocationStrategy },

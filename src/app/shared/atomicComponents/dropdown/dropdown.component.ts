@@ -882,28 +882,27 @@ export class DropdownComponent
             (result: any) => {
               //storing total count of items from read result
               this.totalCount = result?.result?.data?.paginator;
-                if(this.element.fType!=7){
-
-              if (this.totalCount != null && this.dropdownValue?.length > 0) {
+              if (this.element.fType != 7) {
+                if (this.totalCount != null && this.dropdownValue?.length > 0) {
+                  this.showSeeMore =
+                    this.totalCount + this.dropdownValue?.length > 6;
+                } else if (
+                  this.totalCount == null &&
+                  this.dropdownValue?.length > 0
+                ) {
+                  this.showSeeMore = this.dropdownValue?.length > 6;
+                } else if (
+                  (this.dropdownValue?.length == 0 ||
+                    this.dropdownValue == undefined) &&
+                  this.totalCount != null
+                ) {
+                  this.showSeeMore = this.totalCount > 6;
+                  console.log('intoto', this.dropdownValue, this.totalCount);
+                }
+              } else {
                 this.showSeeMore =
-                  this.totalCount + this.dropdownValue?.length > 6;
-              } else if (
-                this.totalCount == null &&
-                this.dropdownValue?.length > 0
-              ) {
-                this.showSeeMore = this.dropdownValue?.length > 6;
-              } else if (
-                (this.dropdownValue?.length == 0 ||
-                  this.dropdownValue == undefined) &&
-                this.totalCount != null
-              ) {
-                this.showSeeMore = this.totalCount > 6;
-                console.log('intoto', this.dropdownValue, this.totalCount);
+                  this.totalCount != null && this.totalCount > 5;
               }
-            }
-            else {
-              this.showSeeMore =this.totalCount != null && this.totalCount>5
-            }
 
               console.log(
                 'checkings',
@@ -1209,7 +1208,7 @@ export class DropdownComponent
         if (this.element.key == 'fieldVal') {
           newFormValue = undefined;
           oldFormValue = undefined;
-          console.log("Form value when fieldVal Open ", formValue)
+          console.log('Form value when fieldVal Open ', formValue);
           if (formValue['oldValue'].values123) {
             newFormValue =
               formValue['newValue'].values123.paramVal || undefined;
@@ -1227,7 +1226,7 @@ export class DropdownComponent
             console.log('new form value report ');
             parameterId = newFormValue;
           } else if (oldFormValue) {
-            console.log("Old form value report ", oldFormValue)
+            console.log('Old form value report ', oldFormValue);
             for (let val of oldFormValue) {
               if (val['_id']) {
                 parameterId.push(val['_id']);
@@ -1278,7 +1277,7 @@ export class DropdownComponent
         }
         [newFormValue, foundNew] = [undefined, false];
         [oldFOrmValue, foundOld] = [undefined, false];
-        console.log("New form value in widgets ", formValue);
+        console.log('New form value in widgets ', formValue);
         //for param
         [newFormValue, foundNew] = findKeyInObject(
           formValue['newValue'],
@@ -1288,46 +1287,47 @@ export class DropdownComponent
           formValue['oldValue'],
           `params${index}`,
         );
-      //   const policy=this.commonService.getGridsterPolicy();
-      //   const parameterValue=findObjectByKey(policy?policy['body']:{},  `params${index}`)
-      //   console.log("New form value widgetPARAMS ", newFormValue, " oldFormValue ", oldFOrmValue,parameterValue?.fValue)
-        
-      //   if (foundNew) {
-      //     if (newFormValue != '' && isPresent(newFormValue)) parameterId = [newFormValue];
-      //   } 
-      // if(isPresent(parameterValue?.fValue)){
-      //     parameterId=[parameterValue.fValue]
-      //   }
-      //   else{
+        //   const policy=this.commonService.getGridsterPolicy();
+        //   const parameterValue=findObjectByKey(policy?policy['body']:{},  `params${index}`)
+        //   console.log("New form value widgetPARAMS ", newFormValue, " oldFormValue ", oldFOrmValue,parameterValue?.fValue)
 
-      //     parameterId=[]
-      console.log("WIDGET PARAMS ",structuredClone(oldFOrmValue),structuredClone(newFormValue),structuredClone(foundNew))
-      //   }
-         if (
-        foundNew
-        ) {
-          if(newFormValue == ''){
-            parameterId = []
-          }else
-          parameterId = [newFormValue];
-        } 
-        else if (
+        //   if (foundNew) {
+        //     if (newFormValue != '' && isPresent(newFormValue)) parameterId = [newFormValue];
+        //   }
+        // if(isPresent(parameterValue?.fValue)){
+        //     parameterId=[parameterValue.fValue]
+        //   }
+        //   else{
+
+        //     parameterId=[]
+        console.log(
+          'WIDGET PARAMS ',
+          structuredClone(oldFOrmValue),
+          structuredClone(newFormValue),
+          structuredClone(foundNew),
+        );
+        //   }
+        if (foundNew) {
+          if (newFormValue == '') {
+            parameterId = [];
+          } else parameterId = [newFormValue];
+        } else if (
           oldFOrmValue &&
           oldFOrmValue != '' &&
           typeof oldFOrmValue == 'string'
         ) {
-          console.log("Old form value report ", oldFOrmValue)
-            // for (let val of (oldFOrmValue) as any) {
-              // parameterId.push(oldFOrmValue['_'])
-              oldFOrmValue = (oldFOrmValue as any)
-              if (oldFOrmValue['_id']) {
-                parameterId.push(oldFOrmValue['_id']);
-              } else if (typeof oldFOrmValue != 'object') {
-                parameterId.push(oldFOrmValue);
-              }
-            // }
+          console.log('Old form value report ', oldFOrmValue);
+          // for (let val of (oldFOrmValue) as any) {
+          // parameterId.push(oldFOrmValue['_'])
+          oldFOrmValue = oldFOrmValue as any;
+          if (oldFOrmValue['_id']) {
+            parameterId.push(oldFOrmValue['_id']);
+          } else if (typeof oldFOrmValue != 'object') {
+            parameterId.push(oldFOrmValue);
+          }
+          // }
         }
-        
+
         [newFormValue, foundNew] = [undefined, false];
         [oldFOrmValue, foundOld] = [undefined, false];
 
@@ -1389,7 +1389,7 @@ export class DropdownComponent
           `srcTyp${index}`,
         );
 
-        console.log('foundNEW ',foundNew,newFormValue);
+        console.log('foundNEW ', foundNew, newFormValue);
         if (foundNew) {
           dtTypeValue = newFormValue;
         } else if (oldFOrmValue) {
@@ -1408,8 +1408,11 @@ export class DropdownComponent
         this.apiInput.filter['resourceId'] = resourceId;
         this.apiInput.filter['sourceFilter'] = sourceFilter;
         this.apiInput.filter['source'] = source;
-        if (matchingType12 &&( matchingType12.dbConfig?.collectionType||
-          matchingType12.key == 'consumptions'))
+        if (
+          matchingType12 &&
+          (matchingType12.dbConfig?.collectionType ||
+            matchingType12.key == 'consumptions')
+        )
           this.apiInput.filter['typeId'] = dtTypeValue;
         this.apiInput.filter['parameterId'] = parameterId;
       }

@@ -49,7 +49,7 @@ export class PreviewWindowComponent {
     this.commonService.getPreviewWidgetListener().subscribe((value) => {
       const valueKeys = Object.keys(value);
       valueKeys.forEach((key) => {
-        console.log('triggeredp',value)
+        console.log('triggeredp', value);
         if (PREVIEW_FIELDS.FE.includes(key)) {
           this.data = { ...this.data, ...value };
           console.log('$$ UPDATED DATA ', this.data, this.element['body']);
@@ -68,13 +68,13 @@ export class PreviewWindowComponent {
             this.widgetInfo = { ...this.widgetInfo, ...value };
             this.isLoading = true;
 
-            let element = findObjectByKey(this.element['body'],'cardIconV2')
-            console.log('trying to fine',element,value,this.widgetInfo)
+            let element = findObjectByKey(this.element['body'], 'cardIconV2');
+            console.log('trying to fine', element, value, this.widgetInfo);
 
-            this.widgetInfo.cardIconV2 =null
+            this.widgetInfo.cardIconV2 = null;
 
-            element.fValue = value[key]
-            element['1240'].fValue = value[key] 
+            element.fValue = value[key];
+            element['1240'].fValue = value[key];
             // makeGridsterPolicy(
             //   this.element['body'],
             //   this.fields,
@@ -228,17 +228,22 @@ export class PreviewWindowComponent {
 
           let getViewInformation = this.commonService.getAllViewInformation();
           let genericData = getViewInformation['generic'].data || {};
-          let typeSpecificData = getViewInformation['typeSpecific'].data || {}
+          let typeSpecificData = getViewInformation['typeSpecific'].data || {};
 
-          console.log('beforecallingapi', typeSpecificData, genericData)
+          console.log('beforecallingapi', typeSpecificData, genericData);
 
           // typeSpecificData.forEach((field:FieldInterface) =>{
 
           // })
-          let typeResult:any = this.formatReadData(typeSpecificData)
-          let genericResult:any = this.formatReadData(genericData)
-          console.log('beforecallingapi final', typeSpecificData, genericData,typeResult,genericResult)
-
+          let typeResult: any = this.formatReadData(typeSpecificData);
+          let genericResult: any = this.formatReadData(genericData);
+          console.log(
+            'beforecallingapi final',
+            typeSpecificData,
+            genericData,
+            typeResult,
+            genericResult,
+          );
 
           this.widgetInfo = {
             _id: this.resourceId,
@@ -262,34 +267,39 @@ export class PreviewWindowComponent {
     }
   }
 
-
-  formatReadData(inputData:any){
-    let result:any ={}
+  formatReadData(inputData: any) {
+    let result: any = {};
     if (typeof inputData === 'object' && inputData !== null) {
       for (let key of Object.keys(inputData)) {
         //ignore timeRange
-        if(key == 'timeRange'){
-          result[key] = inputData[key]
-        }
-        else{
+        if (key == 'timeRange') {
+          result[key] = inputData[key];
+        } else {
           const value = inputData[key];
-  
+
           // Case 1: value is an object with an _id
-          if (value && typeof value === 'object' && !Array.isArray(value) && '_id' in value) {
+          if (
+            value &&
+            typeof value === 'object' &&
+            !Array.isArray(value) &&
+            '_id' in value
+          ) {
             result[key] = value._id;
           }
-  
+
           // Case 2: value is an array of objects with _id
           else if (Array.isArray(value)) {
             const ids = value
-              .filter(item => item && typeof item === 'object' && '_id' in item)
-              .map(item => item._id);
-  
+              .filter(
+                (item) => item && typeof item === 'object' && '_id' in item,
+              )
+              .map((item) => item._id);
+
             if (ids.length > 0) {
               result[key] = ids;
             }
           }
-  
+
           // Case 3: value is any other non-null primitive
           else if (value !== null) {
             result[key] = value;
@@ -297,6 +307,6 @@ export class PreviewWindowComponent {
         }
       }
       return result;
-    }       
+    }
   }
 }

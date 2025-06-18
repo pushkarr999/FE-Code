@@ -217,9 +217,6 @@ export class MainComponent {
           CTA_TYPE_ENUM[element?.cta['click']?.type] === 'ROUTE' &&
           !this.magicModeEnabled
         ) {
-
-
-
           const dashboardChanged = this.commonService.getDashboardChanged();
           if (dashboardChanged) {
             // this.commonService.setDashboardChanged(false);
@@ -235,99 +232,95 @@ export class MainComponent {
             //   },
             // });
 
-            const unsavedDialog = this.dialog.open(GenericDialogModalComponent, {
-            height: '10rem',
-            width: '25rem',
-            // data: element,
+            const unsavedDialog = this.dialog.open(
+              GenericDialogModalComponent,
+              {
+                height: '10rem',
+                width: '25rem',
+                // data: element,
+              },
+            );
+            unsavedDialog.afterClosed().subscribe((result: any) => {
+              this.commonService.setDashboardChanged(false);
             });
-            unsavedDialog.afterClosed().subscribe((result:any) => { 
-            this.commonService.setDashboardChanged(false);
-            })
-            return
-
+            return;
           } else {
-
-
-          const url: string = element?.cta['click']?.detail?.view as string;
-          //  +
-          // '/' +
-          // element?.cta['click']?.detail?.url;
-          let queryParams: any = element?.cta['click']?.detail?.data?.params;
-          if (
-            queryParams.hasOwnProperty('collection') &&
-            typeof queryParams['collection'] === 'object'
-          ) {
-            queryParams = {
-              ...queryParams,
-              collectionId: queryParams.collection['_id'],
-              collection: queryParams.collection['key'],
-            };
-          }
-          // queryParams
-          if (this.magicModeEnabled) {
-            queryParams = { ...queryParams, magic: true };
-          }
-          if (url.includes('list')) {
-            const navbarBody = this.navbarPolicy['body'];
-            if (!!navbarBody) {
-              this.navbarPolicy['body'] = this.setSelectedModel(
-                navbarBody,
-                element._id,
-                queryParams.collection['_id'],
-              );
-            }
-            queryParams = {
-              ...queryParams,
-              tabId: this.selectedElement
-                ? this.selectedElement._id
-                : this.firstElement?._id,
-            };
-
-            this.commonService.setNavigationKey(element.key as string);
-          } else {
+            const url: string = element?.cta['click']?.detail?.view as string;
+            //  +
+            // '/' +
+            // element?.cta['click']?.detail?.url;
+            let queryParams: any = element?.cta['click']?.detail?.data?.params;
             if (
-              (element as any)['navListItem'] != null &&
-              (element as any)['navListItem'] == true
+              queryParams.hasOwnProperty('collection') &&
+              typeof queryParams['collection'] === 'object'
             ) {
               queryParams = {
                 ...queryParams,
-                tabId: queryParams.collectionId,
-                resourceId:
-                  element?.cta['click']?.detail?.data?.params.collection
-                    .resourceId,
-              };
-              console.log(
-                'setting fienal esle',
-                this.selectedElement,
-                this.firstElement,
-                queryParams,
-                element,
-              );
-            } else {
-              queryParams = {
-                ...queryParams,
-                // tabId: this.commonService.getNavigationKey(),
-                tabId: this.selectedElement
-                  ? this.selectedElement._id
-                  : this.firstElement
-                    ? this.firstElement._id
-                    : queryParams?.collectionId,
+                collectionId: queryParams.collection['_id'],
+                collection: queryParams.collection['key'],
               };
             }
-          }
+            // queryParams
+            if (this.magicModeEnabled) {
+              queryParams = { ...queryParams, magic: true };
+            }
+            if (url.includes('list')) {
+              const navbarBody = this.navbarPolicy['body'];
+              if (!!navbarBody) {
+                this.navbarPolicy['body'] = this.setSelectedModel(
+                  navbarBody,
+                  element._id,
+                  queryParams.collection['_id'],
+                );
+              }
+              queryParams = {
+                ...queryParams,
+                tabId: this.selectedElement
+                  ? this.selectedElement._id
+                  : this.firstElement?._id,
+              };
 
-          let developerMode = this.commonService.getDeveloperMode();
-          let developerAccess = this.commonService.getDeveloperAccess();
-          if (developerMode == true && developerAccess == false) {
-            developerMode = false;
-            this.commonService.setDeveloperModeSubscription(developerMode);
-          }
+              this.commonService.setNavigationKey(element.key as string);
+            } else {
+              if (
+                (element as any)['navListItem'] != null &&
+                (element as any)['navListItem'] == true
+              ) {
+                queryParams = {
+                  ...queryParams,
+                  tabId: queryParams.collectionId,
+                  resourceId:
+                    element?.cta['click']?.detail?.data?.params.collection
+                      .resourceId,
+                };
+                console.log(
+                  'setting fienal esle',
+                  this.selectedElement,
+                  this.firstElement,
+                  queryParams,
+                  element,
+                );
+              } else {
+                queryParams = {
+                  ...queryParams,
+                  // tabId: this.commonService.getNavigationKey(),
+                  tabId: this.selectedElement
+                    ? this.selectedElement._id
+                    : this.firstElement
+                      ? this.firstElement._id
+                      : queryParams?.collectionId,
+                };
+              }
+            }
 
-          queryParams = { ...queryParams, developer: developerMode };
-          
+            let developerMode = this.commonService.getDeveloperMode();
+            let developerAccess = this.commonService.getDeveloperAccess();
+            if (developerMode == true && developerAccess == false) {
+              developerMode = false;
+              this.commonService.setDeveloperModeSubscription(developerMode);
+            }
 
-
-
+            queryParams = { ...queryParams, developer: developerMode };
 
             this.router
               .navigateByUrl('/loader', { skipLocationChange: true })
@@ -937,7 +930,7 @@ export class MainComponent {
       window.location.hostname == 'localhost' ||
       window.location.hostname.includes('192.168.')
     ) {
-      socketUrl = 'https://uatapp.eazyiot.in';
+      socketUrl = 'http://192.168.1.131:3019/';
       // socketUrl = 'http://192.168.1.9:3000/';
       // socketUrl='https://app.eazyiot.in/';
     }
@@ -1156,9 +1149,10 @@ export class MainComponent {
         const navbarKeys = Object.keys(this.navbarPolicy['body']);
         navbarKeys.forEach((navFields) => {
           // if(na)
-          console.log("NavFIelds hereee ", navFields)
+          console.log('NavFIelds hereee ', navFields);
           if (
-            this.navbarPolicy['body'][navFields]['1240']?.valRepresentation == 67
+            this.navbarPolicy['body'][navFields]['1240']?.valRepresentation ==
+            67
           ) {
             console.log('navListCount ', this.navbarPolicy['body'][navFields]);
             this.navListCount++;

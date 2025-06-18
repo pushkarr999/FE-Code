@@ -1,6 +1,6 @@
 import { Component, Input, SimpleChanges } from '@angular/core';
 import {
-    HARDCODE_AFFECTED,
+  HARDCODE_AFFECTED,
   REV_VAL_REPRESENTATION,
   VISIBILITY_ENUM,
 } from 'src/app/utilities/constants/constants';
@@ -11,7 +11,6 @@ import { OnChanges } from '@angular/core';
 import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
 import { arraysAreDifferent } from 'src/app/utilities/helpers';
 import { CommonService } from 'src/app/core/commonServices/common.service';
-
 
 @Component({
   selector: 'app-font-awesome-icon-menu',
@@ -40,11 +39,7 @@ export class FontAwesomeIconMenuComponent implements ControlValueAccessor {
   filteredFIcon!: string;
   fValueToShow!: string;
 
-
-    constructor(
-    private commonService: CommonService,
-  ) {}
-
+  constructor(private commonService: CommonService) {}
 
   ngOnInit() {
     // this.findMatchingLabel(this.element.fValue)
@@ -220,7 +215,6 @@ export class FontAwesomeIconMenuComponent implements ControlValueAccessor {
     }
   }
 
-
   isValidDropdownValue(value: any): boolean {
     return (
       value !== undefined &&
@@ -235,15 +229,12 @@ export class FontAwesomeIconMenuComponent implements ControlValueAccessor {
     );
   }
 
-
-
   clearSelection(event: Event) {
     event.stopPropagation();
     this.dropdownValue = null;
     this.element.fValue = null;
-    console.log('clearings',)
-    if(this.element?.[1240])
-    this.element['1240'].fValue = null;
+    console.log('clearings');
+    if (this.element?.[1240]) this.element['1240'].fValue = null;
     // this.idFvalue = null;
     this.onChange(null);
 
@@ -310,6 +301,4 @@ export class FontAwesomeIconMenuComponent implements ControlValueAccessor {
       }
     }
   }
-
-
 }
