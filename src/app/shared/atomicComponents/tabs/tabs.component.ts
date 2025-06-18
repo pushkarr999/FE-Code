@@ -149,6 +149,8 @@ export class TabsComponent implements AfterViewInit {
       .subscribe((value: any) => {
         if (value.type == 'valuechange' && value.key == this.element.key) {
           this.cloneTabs = structuredClone(value.childs);
+          const childKeys = Object.keys(value.childs);
+          this.changeTab(this.cloneTabs[childKeys[0]], 0, true, false);
         }
       });
     if (this.element.childs == undefined || this.element.childs == null) {

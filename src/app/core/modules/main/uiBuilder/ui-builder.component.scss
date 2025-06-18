@@ -10,7 +10,28 @@
   height: 1.25rem !important;
   display: block;
 }
-
+.cronJobs {
+  ::ng-deep .form-inline {
+    display: flex;
+    gap: 5px;
+    select {
+      border-radius: 5px;
+      background-color: white;
+      :active,
+      :focus {
+        border: 1px solid #326ee9;
+      }
+      option {
+        background-color: white;
+        font-family: Poppins !important;
+        padding-inline: 1rem;
+        :hover {
+          background-color: #f8f9fa !important;
+        }
+      }
+    }
+  }
+}
 ::-webkit-scrollbar {
   width: 6px;
   flex-shrink: 0;

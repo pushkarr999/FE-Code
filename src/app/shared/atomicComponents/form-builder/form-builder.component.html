@@ -329,6 +329,20 @@
                 VAL_REPRESENTATION[item['1240'].valRepresentation] == 'TEXTBOX'
               "
             ></app-textbox>
+            <app-textarea
+              [element]="item"
+              [magicModeEnabled]="magicModeEnabled"
+              [formControlName]="item.key"
+              [inMagicModal]="inMagicModal"
+              *ngIf="
+                item.key &&
+                ((magicModeEnabled && !item['1240'].isVisible) ||
+                  item['1240'].isVisible) &&
+                item['1240'].valRepresentation &&
+                VAL_REPRESENTATION[item['1240'].valRepresentation] ==
+                  'CRON_JOB_BUTTON'
+              "
+            ></app-textarea>
 
             <app-textbox
               [element]="item"

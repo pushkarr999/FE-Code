@@ -391,8 +391,6 @@ export class DropdownComponent
         .getHardCodeAffected()
         .subscribe((value: any) => {
           if (value.type == 'valuechange' && value.key == this.element.key) {
-            console.log('DROPDOWN AFFECTED CALLED', value);
-
             this.element.fValue = value.value;
             this.dropdownValue = value.value;
 
@@ -406,7 +404,6 @@ export class DropdownComponent
             // this.element.valueOptions = [];
             if (this.element.fType != 4 && this.element.fType != 16) {
               this.element.valueOptions = [];
-              console.log('entering the dropdown log', this.element.fType);
               this.filteredOptions = [];
             }
             //-----------------------
@@ -425,6 +422,7 @@ export class DropdownComponent
           }
         });
     }
+
     this.tableCardAffectedChangesSubscription = this.commonService
       .getTableCardAffectedChanges()
       .subscribe((table: FieldInterface) => {
@@ -711,7 +709,7 @@ export class DropdownComponent
             this.apiInput.fields['listTable'][element.relation.projectionKey] =
               1;
           }
-          console.log('Dropdown element is here ', element);
+
           //make query from expr in relation
           if (element.relation?.expr) {
             if (element.dbConfig?.source) {
@@ -2340,7 +2338,7 @@ export class DropdownComponent
     this.isDropdownValueArray = this.checkDropdownValueisArray();
 
     this.valueChange.emit({
-      value: '',
+      value: null,
       key: this.element.key,
     });
 

@@ -194,7 +194,21 @@
             [item]="item.value"
           ></app-label-text>
         </div>
-
+        <div
+          *ngIf="
+            item.key &&
+            item.value['1240'].valRepresentation &&
+            ((magicModeEnabled && !item.value['1240'].isVisible) ||
+              item.value['1240'].isVisible) &&
+            VAL_REPRESENTATION[item.value['1240'].valRepresentation] ==
+              'CRON_JOB_INPUT'
+          "
+          style="padding: 0.75rem 1.5rem"
+          class="cronJobs"
+        >
+          <!-- <cron-jobs [(ngModel)]="item.value.fValue"></cron-jobs> -->
+          <app-cron-input [element]="item.value"></app-cron-input>
+        </div>
         <div
           [id]="item.key + gridKey + 'ui'"
           gs-autoPosition="false"

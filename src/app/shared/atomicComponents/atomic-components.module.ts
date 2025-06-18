@@ -104,6 +104,7 @@ import { NavbarBuilderComponent } from 'src/app/core/modules/main/navbar-builder
 import { NavListButtonComponent } from './nav-list-button/nav-list-button.component';
 import { UiViewComponent } from 'src/app/core/modules/main/ui-view/ui-view.component';
 import { GenericDialogModalComponent } from './generic-dialog-modal/generic-dialog-modal.component';
+import { CronInputComponent } from './cron-input/cron-input.component';
 // import { ChooseOrgComponent } from 'src/app/core/modules/auth/choose-org/choose-org.component';
 // import { NewFieldModalComponent } from './new-field-modal/new-field-modal.component';
 // import { NgxDaterangepickerMd } from 'ngx-daterangepicker-material';
@@ -193,6 +194,7 @@ import { GenericDialogModalComponent } from './generic-dialog-modal/generic-dial
     // FileUploaderModalComponent,
     PreviewWindowComponent,
     DetailViewModalComponent,
+    CronInputComponent,
     GenericDialogModalComponent,
     // NewFieldModalComponent,
     // ChooseOrgComponent
@@ -215,6 +217,7 @@ import { GenericDialogModalComponent } from './generic-dialog-modal/generic-dial
     NgxDaterangepickerMd.forRoot(),
     ImageCarourselComponent,
     FileUploadModule,
+  
     // AuthModule, //! Need to find a solution, this brings the auth page in nav view and search-view
   ],
   schemas: [CUSTOM_ELEMENTS_SCHEMA],

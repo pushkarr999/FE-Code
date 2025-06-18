@@ -96,6 +96,219 @@ export class TextareaComponent implements ControlValueAccessor, OnDestroy {
     }
   }
 
+  cronInputModalPolicy = {
+    '00000123': {
+      '1240': {
+        layout: {
+          x: 0,
+          y: 0,
+          rows: 1,
+          cols: 30,
+        },
+        theme: {
+          'background-color': '#484C50',
+          'font-family': 'poppins',
+          color: 'white !important',
+          'font-weight': '500',
+          'font-size': '0.75rem !important',
+          'line-height': '0.975rem',
+        },
+        isVisible: true,
+        valRepresentation: 71,
+        fIcon: 'devices',
+        name: 'Devices',
+
+        visibility: 1,
+        edit: { isEditable: false },
+        key: 'devices',
+        _id: '00000303',
+        fieldviews_id: '00001303',
+        stroke: false,
+      },
+      isVisible: true,
+      fValue: '',
+    },
+  };
+  openCronInput(event: any) {
+    if (this.element['1240'].valRepresentation == 70) {
+      // event?.preventDefault();
+      console.log('openCronInputopenCronInputopenCronInput');
+      this.cronInputModalPolicy['00000123'].fValue = this.element.fValue;
+      const dialogRef = this.dialog.open(PopupComponent, {
+        height: '30rem', // 55rem
+        width: '40rem', // 35rem
+        data: {
+          key: 'edit theme',
+          title: `Scheduler`,
+          theme: {
+            height: '2rem',
+          },
+          elementType: 8,
+          buttonLabel: 'Set',
+          buttonStyle: {
+            // 'background-color': '#282B2E !important',
+            width: '5rem !important',
+            height: '2rem !important',
+            // color: '#F36565',
+
+            position: 'absolute',
+            right: '0.75rem',
+          },
+          cronInput: this.element.fValue,
+          modalPolicy: this.cronInputModalPolicy,
+        },
+      });
+      dialogRef.afterClosed().subscribe((value) => {
+        if (isPresent(value)) {
+          console.log('dialogdialogdialog ', value);
+          this.inputChanges({
+            target: {
+              value: value,
+            },
+          });
+          this.element.fValue = value;
+          this.humanInput = this.parseCronToHuman();
+        }
+      });
+    }
+  }
+
+  parseCronToHuman(): string {
+    const [min, hour, dom, month, dow] = this.element.fValue.trim().split(' ');
+
+    // Helper functions
+    const isEvery = (val: string, total: number) =>
+      val === '*' || val === `*/1`;
+    const to12Hr = (h: number) => {
+      const period = h >= 12 ? 'PM' : 'AM';
+      const hr = h % 12 || 12;
+      return `${hr} ${period}`;
+    };
+    const formatTime = (h: string, m: string) => {
+      const hour = parseInt(h, 10);
+      const minute = parseInt(m, 10);
+      const ampm = hour >= 12 ? 'PM' : 'AM';
+      const hour12 = hour % 12 || 12;
+      return `${hour12}:${minute.toString().padStart(2, '0')} ${ampm}`;
+    };
+
+    if (
+      /^\*\/\d+$/.test(min) &&
+      hour === '*' &&
+      dom === '*' &&
+      month === '*' &&
+      dow === '*'
+    ) {
+      return `Every ${min.replace('*/', '')} minutes`;
+    }
+
+    if (
+      /^\d+$/.test(min) &&
+      hour === '*' &&
+      dom === '*' &&
+      month === '*' &&
+      dow === '*'
+    ) {
+      return `Every ${min}th minute of the hour`;
+    }
+
+    if (
+      min === '0' &&
+      /^\*\/\d+$/.test(hour) &&
+      dom === '*' &&
+      month === '*' &&
+      dow === '*'
+    ) {
+      return `Every ${hour.replace('*/', '')} hours`;
+    }
+
+    if (
+      min === '0' &&
+      hour === '*' &&
+      dom === '*' &&
+      month === '*' &&
+      dow === '*'
+    ) {
+      return `Every hour`;
+    }
+
+    if (
+      min === '0' &&
+      hour.match(/^\d+-\d+$/) &&
+      dom === '*' &&
+      month === '*' &&
+      dow === '*'
+    ) {
+      const [from, to] = hour.split('-').map(Number);
+      return `Every day between ${to12Hr(from)} to ${to12Hr(to)}`;
+    }
+
+    if (
+      min === '0' &&
+      hour === '0' &&
+      dom === '*' &&
+      month === '*' &&
+      dow === '*'
+    ) {
+      return `Every day at 12:00 AM`;
+    }
+
+    if (
+      min === '0' &&
+      hour === '0' &&
+      dom === '*' &&
+      month === '*' &&
+      dow === '1-5'
+    ) {
+      return `Every weekday`;
+    }
+
+    if (dow === '1-5') {
+      return `Every weekday at ${formatTime(hour, min)}`;
+    }
+
+    if (/^[0-6]$/.test(dow) && dom === '*' && month === '*') {
+      const days = [
+        'Sunday',
+        'Monday',
+        'Tuesday',
+        'Wednesday',
+        'Thursday',
+        'Friday',
+        'Saturday',
+      ];
+      return `Every ${days[parseInt(dow)]} at ${formatTime(hour, min)}`;
+    }
+
+    if (dow === '6,0') {
+      return `Every weekend at ${formatTime(hour, min)}`;
+    }
+
+    if (dom === '1' && month === '*' && dow === '*') {
+      return `Every 1st of the month at ${formatTime(hour, min)}`;
+    }
+
+    if (dom === '7' && month === '*' && dow === '*') {
+      return `Every 7th of the month at ${formatTime(hour, min)}`;
+    }
+
+    if (dom === '1' && hour === '0' && min === '0') {
+      return `Every month`;
+    }
+
+    if (dom === '28-31' && month === '*' && dow === '*') {
+      return `Every last day of the month at ${formatTime(hour, min)}`;
+    }
+
+    return `Unrecognized cron expression`;
+  }
+  getOrdinal(n: string | number): string {
+    const num = typeof n === 'string' ? parseInt(n) : n;
+    if ([11, 12, 13].includes(num % 100)) return 'th';
+    const lastDigit = num % 10;
+    return ['th', 'st', 'nd', 'rd'][lastDigit] || 'th';
+  }
+
   openExpressionBuilder() {
     let isInsideTable = false;
     if (this.tableInput != undefined) {
@@ -306,6 +519,7 @@ export class TextareaComponent implements ControlValueAccessor, OnDestroy {
       },
     });
   }
+  humanInput!: string;
   ngOnInit() {
     if (
       this.router.url.includes('magic=true') &&
@@ -318,7 +532,9 @@ export class TextareaComponent implements ControlValueAccessor, OnDestroy {
     if (this.tableInput != undefined) {
       this.element = structuredClone(this.element);
     }
-    this.formatValue();
+    if (this.element['1240'].valRepresentation == 70) {
+      this.humanInput = this.parseCronToHuman();
+    } else this.formatValue();
     // this.selectedValRepresentation = this.selectedElement[1240].valRepresentation ? this.selectedElement[1240].valRepresentation :
 
     // if (
@@ -615,7 +831,10 @@ export class TextareaComponent implements ControlValueAccessor, OnDestroy {
   };
 
   openModal() {
-    if (
+    console.log('OPENMODAL ', this.element);
+    if (this.element['1240'].valRepresentation == 70) {
+      this.openCronInput({});
+    } else if (
       (this.element.edit &&
         this.element.edit?.isEditable &&
         !this.magicModeEnabled) ||
@@ -680,6 +899,7 @@ export class TextareaComponent implements ControlValueAccessor, OnDestroy {
           // );
           // }
         });
+
       if (this.selectedElement['1240'].valRepresentation == 47) {
         this.openExpressionBuilder();
       } else if (this.selectedElement['1240'].valRepresentation == 28) {

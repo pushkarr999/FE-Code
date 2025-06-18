@@ -56,7 +56,7 @@ export class SocketService {
         window.location.hostname.includes('192.168.') ||
         window.location.hostname.includes('172.16')
       ) {
-        socketUrl = 'http://192.168.1.131:3019/';
+      socketUrl = 'http://192.168.1.131:3019/';
         // socketUrl = 'http://localhost:3000/';
       }
       // this.socket = io(socketUrl, {

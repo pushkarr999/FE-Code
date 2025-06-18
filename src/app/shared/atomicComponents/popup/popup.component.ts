@@ -1082,6 +1082,25 @@ export class PopupComponent implements OnInit, AfterViewInit {
     } else if (this.elementData.elementType == 7) {
       // delete
       this.dialogRef.close(this.elementData.fType);
+    } else if (this.elementData.elementType == 8) {
+      console.log(
+        'form-inline ng-pristine ng-valid ng-star-inserted ng-touched ',
+        this.bodyPolicy['00000123'],
+        showAPIStatus([], 'Invalid Input'),
+      );
+      if (this.bodyPolicy['00000123'].fValue != 'Unrecognized format')
+        this.dialogRef.close(this.bodyPolicy['00000123'].fValue);
+      else {
+        this.snackBar.openFromComponent(ToasterComponent, {
+          duration: 5000,
+          horizontalPosition: 'start',
+          verticalPosition: 'bottom',
+          data: {
+            message: 'Invalid Input',
+            isError: true,
+          },
+        });
+      }
     }
   }
   convertObjectToFormattedString(styleObject: Record<string, any>): string {
