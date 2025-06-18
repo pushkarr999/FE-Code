@@ -130,6 +130,7 @@ export class ContainerComponent {
   partialEdit: any;
   readSource: any;
   m2mTableType: any;
+    getHardCodeAffected!: Subscription;
   constructor(
     private commonService: CommonService,
     private backendService: BackendService,
@@ -219,7 +220,7 @@ export class ContainerComponent {
     // setTimeout(() => {
     //   this.initializeGridStack();
     // }, 5000);
-    this.commonService.getHardCodeAffected().subscribe((value: any) => {
+    this.getHardCodeAffected= this.commonService.getHardCodeAffected().subscribe((value: any) => {
       if (value.type == 'valuechange' && value.key == 'actionsId') {
         console.log('getHardCodeAffected CONTSINER');
         setTimeout(() => {
@@ -836,7 +837,7 @@ export class ContainerComponent {
   ngOnDestroy() {
     //tell detail that container has destroyed
     this.commonService.setGridInitialized('containerDestroy');
-
+if(this.getHardCodeAffected) this.getHardCodeAffected.unsubscribe();
     if (this.selectedSubscription) this.selectedSubscription.unsubscribe();
     if (this.activatedRouteSubscription)
       this.activatedRouteSubscription.unsubscribe();
@@ -1080,7 +1081,7 @@ export class ContainerComponent {
                   const openDialog = this.dialog.open(
                     AddRecourceModalComponent,
                     {
-                      height: '75vh',
+                      height: '80vh',
                       width: '60vw',
                       data: {
                         ...data,

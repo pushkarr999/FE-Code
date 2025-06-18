@@ -111,6 +111,7 @@ export class AccordionComponent implements AfterViewInit {
   expansionPanelIcon: FieldInterface = {
     key: 'expansionPanel',
     1240: {
+      isVisible: true,
       fValue: 'downArrow2',
       theme: {
         height: '12px',
@@ -678,6 +679,7 @@ export class AccordionComponent implements AfterViewInit {
     }
     this.appIcon = {
       1240: {
+        isVisible: true,
         fValue: this.element.fIcon,
         theme: {
           height: '16px',
@@ -1194,7 +1196,7 @@ export class AccordionComponent implements AfterViewInit {
     this.addingExistingField = true;
     this.accordionChangeDueToCreate = true;
     const dialogRef = this.dialog.open(AddRecourceModalComponent, {
-      height: '75vh',
+      height: '80vh',
       width: '60vw',
       data: data,
     });
@@ -2396,9 +2398,9 @@ export class AccordionComponent implements AfterViewInit {
   expansionPanelOpened() {
     console.log('ExpansionPanelOpened', this.element);
     // this.element.selected = true;
-    setTimeout(() => {
-      if (!this.magicModeEnabled) this.initializeGrisStack();
-    }, 100);
+    // setTimeout(() => {
+    //   if (!this.magicModeEnabled) this.initializeGrisStack();
+    // }, 100);
     if (this.element._id)
       this.commonService.setAccordionOpenEvent(this.element._id, 'open');
   }

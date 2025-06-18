@@ -10,13 +10,16 @@
   align-items: center;
 }
 ::ng-deep .first + .cdk-overlay-connected-position-bounding-box {
-  top: 8.2% !important;
-  right: 0.87% !important;
+  // top: 8.2% !important;
+  // right: 0.87% !important;
+  top: 90px !important;
+  /* right: 8.87% !important; */
+  left: 315px !important;
 }
 ::ng-deep .second + .cdk-overlay-connected-position-bounding-box {
   top: 18.5% !important;
-  right: 0px !important;
-  left: 54.8% !important;
+  right: 100px !important;
+  left: 74.8% !important;
 }
 .chip-row {
   border: 1px solid #adb5bd !important;
@@ -644,7 +647,7 @@
   position: fixed;
   background: #326ee9;
   border-radius: 8px;
-  right: 20px;
+  right: 13px;
   top: 5px;
 }
 

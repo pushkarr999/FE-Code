@@ -198,18 +198,19 @@
     <!-- <app-button [element]="addBtn"></app-button> -->
   </div>
   <div class="footer">
-    <button
+    <app-button
+      [element]="addBtn"
       class="buttonStyle"
       mat-flat-button
       (click)="addBtnClicked(addBtn)"
       [customStyle]="addBtn"
       color="primary"
     >
-      <mat-icon
+      <!-- <mat-icon
         class="iconStyle"
         mat-icon-button
-        [svgIcon]="addBtn['1240'].fIcon"
-        *ngIf="addBtn['1240'].fIcon && !isApiCalled"
+        [svgIcon]="addBtn.fIcon"
+        *ngIf="addBtn.fIcon && !isApiCalled"
       ></mat-icon>
       <p *ngIf="addBtn.name !== undefined && !isApiCalled" class="labelButton">
         {{ addBtn.name }}
@@ -219,7 +220,7 @@
         *ngIf="isApiCalled"
         class="iconStyle buttonLoader"
         [svgIcon]="'buttonLoader'"
-      ></mat-icon>
-    </button>
+      ></mat-icon> -->
+    </app-button>
   </div>
 </div>

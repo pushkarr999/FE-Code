@@ -1,7 +1,23 @@
 .uiViewComponent {
   .uiViewGrid {
-    display: grid;
-    grid-template-areas: "name  . searchBox" "addButton actionButton paginator";
-    grid-template-rows: 32px;
+    // display: grid;
+    // // grid-template-areas: ;
+    // grid-template-rows: 32px;
+    // grid-template-columns: min-content;
+    .row {
+      height: 2rem;
+      display: flex;
+      width: 100%;
+      justify-content: space-between;
+      .secondHalf {
+        display: flex;
+      }
+    }
+    .firstRow .secondHalf {
+      margin-right: 1.75rem;
+    }
+    .secondRow .secondHalf {
+      margin-right: 18px;
+    }
   }
 }

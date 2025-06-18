@@ -9,7 +9,7 @@
   position: relative;
 
   .headerListView {
-    height: 140px;
+    height: 94px;
     display: block;
     overflow-x: hidden;
     overflow-y: hidden;
@@ -19,10 +19,10 @@
   }
 
   .bodyListView {
-    height: calc(100% - 139.5px);
+    height: calc(100% - 129.5px);
     display: none;
     overflow-x: hidden;
-    overflow-y: scroll;
+    // overflow-y: scroll;
   }
   .fullScreenBody {
     height: calc(100% - 4rem);

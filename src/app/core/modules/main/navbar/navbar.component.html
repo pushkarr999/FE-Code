@@ -5,7 +5,7 @@
       [gridsterPolicy]="policy['header']"
       [gridstackOptions]="gridstackHeaderOptions"
       class="navbarHeader"
-      [bgColor]="'white'"
+      [bgColor]="'var(--navbar-header-color)'"
       [gridKey]="'navBarHeader'"
     ></app-ui-builder>
   </div>
@@ -28,12 +28,11 @@
     ></app-ui-builder> -->
     <!-- *ngIf="!magicMode" -->
     <app-navbar-builder
-      [inlinePadding]="0.25"
+      [inlinePadding]="0.75"
       [autoHeight]="isMagicModeEnabled === true ? true : false"
       class="navbarBody"
       [viewMapId]="viewMapId"
       [gridstackOptions]="gridstackOptions"
-      [bgColor]="'white'"
       [viewMap]="viewMap"
       [gridsterPolicy]="policy['body']"
       [gridKey]="'navBarBody'"
@@ -47,7 +46,7 @@
       [gridsterPolicy]="policy['footer']"
       [gridstackOptions]="gridstackFooterOptions"
       class="navbarFooter"
-      [bgColor]="'white'"
+      [bgColor]="'var(--navbar-footer-color)'"
       [gridKey]="'navBarFooter'"
       [totalColumns]="12"
     ></app-ui-builder>

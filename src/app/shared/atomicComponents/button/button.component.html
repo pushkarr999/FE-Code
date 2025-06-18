@@ -40,12 +40,21 @@
     isMagicMode && element['1240'] && !element['1240']?.isVisible
       ? 'background-color-unset'
       : '',
+    VAL_REPRESENTATION[element['1240']?.valRepresentation] ==
+    'BLUE_FILLED_BUTTON'
+      ? 'blueFilled'
+      : '',
+    VAL_REPRESENTATION[element['1240']?.valRepresentation] ==
+    'BLUE_OUTLINE_BUTTON'
+      ? 'blueOutline'
+      : '',
   ]"
 >
   <!-- asd -->
   <mat-icon
     class="iconStyle"
     mat-icon-button
+    style="z-index: 2"
     [svgIcon]="insideAccordion ? null : element['1240']?.fIcon"
     *ngIf="element['1240']?.fIcon && !isLoading"
     [ngStyle]="{
@@ -80,6 +89,15 @@
   <p
     *ngIf="element.name !== undefined && !isLoading"
     class="labelButton"
+    style="position: relative; z-index: 2"
+    [ngStyle]="{
+      'font-weight':
+        VAL_REPRESENTATION[
+          element.valRepresentation || element['1240']?.valRepresentation
+        ] == 'MODAL_BUTTON'
+          ? '500'
+          : null,
+    }"
     [ngClass]="[
       ELEMENT_TYPES[elementType] === 'ICON_BUTTON' ? 'closeButton' : '',
       element['1240']?.selected ? 'strokeClass' : 'iconRegular',
@@ -100,6 +118,21 @@
     class="iconStyle buttonLoader"
     [svgIcon]="'buttonLoader'"
   ></mat-icon>
+
+  <!-- *ngIf="
+      VAL_REPRESENTATION[
+        element.valRepresentation || element['1240']?.valRepresentation
+      ] !== 'MODAL_BUTTON'
+    " -->
+  <!-- <span class="overlay"> -->
+    <!-- &&
+      (VAL_REPRESENTATION[
+      element.valRepresentation || element['1240']?.valRepresentation
+      ] == 'BLUE_FILLED_BUTTON' ||
+        VAL_REPRESENTATION[
+        element.valRepresentation || element['1240']?.valRepresentation
+      ] == 'BLUE_OUTLINE_BUTTON')" -->
+  <!-- </span> -->
 </button>
 <!-- {{element.stroke}} -->
 <label
@@ -123,9 +156,16 @@
       VAL_REPRESENTATION[element['1240']?.valRepresentation] == 'MODAL_BUTTON',
     'background-color-unset':
       isMagicMode && element['1240'] && !element['1240']?.isVisible,
+    blueFilled:
+      VAL_REPRESENTATION[element['1240']?.valRepresentation] ==
+      'BLUE_FILLED_BUTTON',
+    blueOutline:
+      VAL_REPRESENTATION[element['1240']?.valRepresentation] ==
+      'BLUE_OUTLINE_BUTTON',
   }"
 >
   <!-- noStroke: !element.stroke, -->
+  <!-- style="fill: var(--modal-body); stroke: var(--modal-body);" -->
   <mat-icon
     class="iconStyle"
     style="fill: var(--modal-body); stroke: var(--modal-body)"
@@ -133,6 +173,20 @@
       insideAccordion ? 'accordionButton' : '',
       ELEMENT_TYPES[elementType] === 'ICON_BUTTON' ? 'closeButtonSize' : '',
     ]"
+    [ngStyle]="{
+      fill:
+        VAL_REPRESENTATION[
+          element.valRepresentation || element['1240']?.valRepresentation
+        ] == 'MODAL_BUTTON'
+          ? 'var(--modal-body)'
+          : null,
+      stroke:
+        VAL_REPRESENTATION[
+          element.valRepresentation || element['1240']?.valRepresentation
+        ] == 'MODAL_BUTTON'
+          ? 'var(--modal-body)'
+          : null,
+    }"
     mat-icon-button
     [svgIcon]="insideAccordion ? null : element['1240']?.fIcon"
     *ngIf="element['1240']?.fIcon && !isLoading"
@@ -150,6 +204,19 @@
   >
     {{ element.name }}
   </p>
+
+  <!-- *ngIf="
+      VAL_REPRESENTATION[
+        element.valRepresentation || element['1240']?.valRepresentation
+      ] !== 'MODAL_BUTTON' &&
+      (VAL_REPRESENTATION[
+        element.valRepresentation || element['1240']?.valRepresentation
+      ] == 'BLUE_FILLED_BUTTON' ||
+        VAL_REPRESENTATION[
+          element.valRepresentation || element['1240']?.valRepresentation
+        ] == 'BLUE_OUTLINE_BUTTON')
+    " -->
+  <!-- <span class="overlay"> </span> -->
 
   <mat-icon
     *ngIf="isLoading"

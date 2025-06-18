@@ -84,8 +84,10 @@ export class SeeMoreModalComponent {
   closeButtonPolicy: { [key: string]: any } = {
     '1240': {
       theme: {
+        width: '22px !important',
+        height: '22px !important',
         color: '#6C757D',
-        '--button-background-color': '#EAF1F8',
+        '--button-background-color': '#fff',
         '--button-hover-color': '#DEE2E6',
         '--button-click-color': '#CED4DA',
       },
@@ -105,21 +107,30 @@ export class SeeMoreModalComponent {
       elementType: 11,
     },
     edit: { isEditable: true },
-    name: '',
+    // name: '',
   };
 
   addBtn = {
-    valRepresentation: 2,
-    fIcon: 'selectSvg',
-    theme: {
-      border: '#326EE9 1px solid !important',
-      'margin-left': '24px',
-      width: '76px !important',
-      height: '32px !important',
-      'border-radius': '4px !important',
-      color: '#326EE9',
-      'font-family': 'Poppins',
-      // stroke: '#326EE9 !important',
+    1240: {
+      name: 'Select',
+      valRepresentation: 2,
+      fIcon: 'selectSvg',
+      edit: { isEditable: true },
+      key: 'fields.addResource',
+      _id: '00000000',
+      fieldviews_id: '00000000',
+      theme: {
+        // border: '#326EE9 1px solid !important',
+        // 'margin-left': '24px',
+        width: '76px !important',
+        height: '32px !important',
+        'border-radius': '4px !important',
+        'font-family': 'Poppins',
+        stroke: '#fff !important',
+        color: '#fff !important',
+        background: 'var(--primary-color) !important',
+      },
+      // name: 'Select',
     },
     name: 'Select',
     // cta: {

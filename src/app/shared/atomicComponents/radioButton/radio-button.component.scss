@@ -9,6 +9,7 @@
   align-items: start;
   font-family: Poppins;
   color: #6c757d;
+  color: var(--global-label-color);
   font-size: 0.75rem;
 
   .Label {
@@ -42,7 +43,8 @@
     ::ng-deep .mdc-form-field > label {
       cursor: pointer;
       // color: #6c757d;
-      color: #495057;
+      // color: #495057;
+      color: var(--global-value-color);
       font-weight: 400;
       font-family: poppins;
       font-size: 12px !important;
@@ -60,7 +62,8 @@
     ::ng-deep .mdc-form-field > label {
       cursor: not-allowed;
       // color: #6c757d;
-      color: #495057;
+      // color: #495057;
+      color: var(--global-value-color);
       font-weight: 400;
       font-family: poppins;
       font-size: 12px !important;

@@ -1,7 +1,6 @@
 export const LISTVIEW_FIELDVIEW: any = {
   textTitle: {
     '1240': {
-      valRepresentation: 0,
       visibility: 1,
       theme: {
         'font-size': '16px !important',
@@ -10,6 +9,7 @@ export const LISTVIEW_FIELDVIEW: any = {
         color: '#212529 !important',
         'margin-right': '1.5rem !important',
         'margin-left': '1.5rem !important',
+
       },
       isVisible: true,
     },
@@ -89,20 +89,15 @@ export const LISTVIEW_FIELDVIEW: any = {
     },
   },
   actionButton: {
+    access_view: true,
+    name: 'Action',
     '1240': {
       fIcon: 'settings',
       visible: {
         isVisible: true,
       },
-      layout: {
-        x: 1,
-        y: 3,
-        rows: 2,
-        cols: 1,
-      },
       theme: {
         border: '#6C757D 1px solid !important',
-        'margin-left': '24px',
         width: '104px !important',
         height: '32px !important',
         'border-radius': '4px !important',
@@ -110,7 +105,7 @@ export const LISTVIEW_FIELDVIEW: any = {
         'font-family': 'Poppins',
         stroke: '#6C757D !important',
       },
-      isVisible: true,
+      isVisible: false,
     },
     cta: {
       click: {
@@ -129,12 +124,28 @@ export const LISTVIEW_FIELDVIEW: any = {
     ],
   },
   removeButton: {
+    name: 'Remove',
+
     '1240': {
       theme: {
         color: 'var(--body-regular)',
         display: 'flex',
         'justify-items': 'flex-start',
         'justify-content': 'flex-start !important',
+      },
+      layout: {
+        x: 0,
+        y: 0,
+        cols: 1,
+        rows: 1,
+      },
+      cta: {
+        click: {
+          type: 0,
+          detail: {
+            url: 'remove',
+          },
+        },
       },
       visible: {
         isVisible: true,
@@ -151,6 +162,315 @@ export const LISTVIEW_FIELDVIEW: any = {
           view: '',
         },
       },
+    },
+  },
+};
+
+export const GRAPHICAL_FIELVIEW: any = {
+  name: {
+    '1240': {
+      visibility: 3,
+      theme: {
+        'font-size': '16px !important',
+        'font-weight': '500 !important',
+        'line-height': '20.8px !important',
+        color: '#212529 !important',
+        'margin-right': '1.5rem !important',
+        'margin-left': '1.5rem !important',
+      },
+      isVisible: true,
+    },
+  },
+  toggleEditMode: {
+    edit: {
+      isEditable: true,
+    },
+    cta: {
+      click: {
+        type: 0,
+        detail: {
+          url: 'toggleEditWidget',
+        },
+      },
+    },
+    '1240': {
+      theme: {
+        'margin-left': '20px',
+        'margin-right': '-18px',
+      },
+      edit: {
+        isEditable: true,
+      },
+      isVisible: true,
+      cta: {
+        click: {
+          type: 0,
+          detail: {
+            url: 'toggleEditWidget',
+          },
+        },
+      },
+
+      visibility: 3,
+    },
+  },
+  saveDashboard: {
+    '1240': {
+      fIcon: 'saveBlue',
+      visibility: 2,
+      valRepresentation: 68,
+      name: 'Add',
+      theme: {
+        border: '#326EE9 1px solid !important',
+        'margin-left': '24px',
+        width: '72px !important',
+        height: '32px !important',
+        'border-radius': '4px !important',
+        color: '#326EE9',
+        'font-family': 'Poppins',
+        stroke: '#326EE9 !important',
+      },
+      isVisible: false,
+      cta: {
+        click: {
+          type: 0,
+          detail: {
+            url: 'saveDashboard',
+          },
+        },
+      },
+    },
+    name: 'Save',
+  },
+  addWidget: {
+    '1240': {
+      fIcon: 'fullscreen',
+      visibility: 2,
+      valRepresentation: 69,
+      name: 'Add',
+      theme: {
+        border: '#326EE9 1px solid !important',
+        'padding-inline': '24px',
+        height: '32px !important',
+        'border-radius': '4px !important',
+        color: '#326EE9',
+        'font-family': 'Poppins',
+        stroke: '#326EE9 !important',
+      },
+      isVisible: true,
+      cta: {
+        click: {
+          type: 0,
+          detail: {
+            url: 'fullScreen',
+          },
+        },
+      },
+    },
+    name: 'Full Screen',
+  },
+};
+
+export const DETAIL_FIELDVIEW: any = {
+  name: {
+    '1240': {
+      visibility: 3,
+      theme: {
+        'font-size': '16px !important',
+        'font-weight': '500 !important',
+        'line-height': '20.8px !important',
+        color: '#212529 !important',
+        'margin-right': '1.5rem !important',
+        'margin-left': '1.5rem !important',
+        'height': '100%',
+        display: 'flex',
+        'align-items': 'end'
+      },
+      isVisible: true,
+      name: 'Device Name',
+    },
+  },
+  save: {
+    name: 'Save',
+
+    '1240': {
+      fIcon: 'saveBlue',
+      visibility: 2,
+      theme: {
+        border: '#326EE9 1px solid !important',
+        width: '72px !important',
+        height: '32px !important',
+        'border-radius': '4px !important',
+        color: '#326EE9',
+        'font-family': 'Poppins',
+        stroke: '#326EE9 !important',
+        'margin-left': '1.5rem',
+        'margin-right': '1.5rem',
+      },
+      valRepresentation: 2,
+      isVisible: true,
+      name: 'Save',
+      cta: {
+        click: {
+          type: 0,
+          detail: {
+            url: 'addResource',
+          },
+        },
+      },
+    },
+  },
+  changePassword: {
+    name: 'Change Password',
+    '1240': {
+      valRepresentation: 2,
+      fIcon: 'changePassword',
+      visible: {
+        isVisible: true,
+      },
+
+      theme: {
+        width: '150px !important',
+        height: '32px !important',
+        color: '#326EE9',
+        'font-family': 'Poppins',
+        fill: '#326EE9 !important',
+        gap: '3px',
+      },
+      isVisible: true,
+
+      cta: {
+        click: {
+          detail: {
+            url: 'changePassword',
+          },
+          type: 0,
+        },
+      },
+    },
+
+    cta: {
+      click: {
+        detail: {
+          url: 'changePassword',
+        },
+        type: 0,
+      },
+    },
+  },
+
+  export: {
+    name: 'Export',
+    '1240': {
+      valRepresentation: 2,
+      visible: {
+        isVisible: true,
+      },
+      theme: {
+        height: '32px !important',
+        color: '#326EE9',
+        'font-family': 'Poppins',
+        stroke: '#326EE9 !important',
+        'margin-left': '12px',
+        gap: '3px',
+      },
+      isVisible: true,
+      cta: {
+        click: {
+          detail: {
+            url: 'exportDetail',
+          },
+          type: 0,
+        },
+      },
+    },
+  },
+  fetch: {
+    name: 'Update',
+    '1240': {
+      cta: {
+        click: {
+          detail: {
+            url: 'updateAsset',
+          },
+          type: 0,
+        },
+      },
+      valRepresentation: 2,
+      fIcon: 'update',
+      visible: {
+        isVisible: true,
+      },
+      theme: {
+        height: '32px !important',
+        color: '#326EE9',
+        'font-family': 'Poppins',
+        stroke: '#326EE9 !important',
+        'margin-left': '12px',
+        gap: '3px',
+      },
+      isVisible: true,
+    },
+  },
+  publishAsset: {
+    name: 'Publish',
+    '1240': {
+      valRepresentation: 2,
+      fIcon: 'publish',
+      cta: {
+        click: {
+          type: 0,
+          detail: {
+            url: 'publishAsset',
+          },
+        },
+      },
+      theme: {
+        width: '87px !important',
+        height: '32px !important',
+        'border-radius': '4px !important',
+        color: '#326EE9',
+        'font-family': 'Poppins',
+        stroke: '#326EE9 !important',
+      },
+      visible: {
+        isVisible: true,
+      },
+      isVisible: true,
+    },
+    affected: [
+      {
+        action: [0],
+        dependentFields: ['00022631'],
+        expr: 'function editable(data){\n   let isEdit = true;\n    if(data[\'_id\'] == null){\n        isEdit = false\n    }\n  const returnValue={"edit.isEditable": isEdit,"1240.isVisible": isEdit};  console.log(\'$tabHIDE\',data,returnValue);  return returnValue \n}',
+      },
+    ],
+  },
+  navigatetoDetail: {
+    name: 'Detail',
+    '1240': {
+      valRepresentation: 2,
+      visible: {
+        isVisible: true,
+      },
+
+      cta: {
+        click: {
+          type: 0,
+          detail: {
+            url: 'navigateToDeviceDetailPage',
+          },
+        },
+      },
+      theme: {
+        height: '32px !important',
+        'border-radius': '4px !important',
+        color: '#326EE9',
+        'font-family': 'Poppins',
+        stroke: '#326EE9 !important',
+        'margin-right': '1.5rem',
+      },
+      isVisible: true,
     },
   },
 };

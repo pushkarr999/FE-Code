@@ -3,6 +3,7 @@
   [id]="element.key + 'form'"
   [customStyle]="element"
   [ngStyle]="{
+    'padding-bottom': numberOfChilds == 0 && !magicModeEnabled ? '4px' : null,
     'align-content': !(
       element !== undefined &&
       (formType?.length !== 0 || formType == undefined)
@@ -46,25 +47,16 @@
             !inMagicModal
               ? 'not-allowed'
               : 'pointer',
-          stroke:
-            (magicModeEnabled ||
+          fill:
+            ((magicModeEnabled ||
               resourceId == 'addRecord' ||
               resourceId == 'addResource' ||
               (element.readSource === FORM_READ_SOURCE['HARDWARE'] &&
                 isHardwareFormDisable)) &&
-            !inMagicModal
+              !inMagicModal) ||
+            noAccess
               ? '#DEE2E6'
               : '#6C757D',
-          fill:
-            element.readSource === FORM_READ_SOURCE['HARDWARE']
-              ? (magicModeEnabled ||
-                  resourceId == 'addRecord' ||
-                  resourceId == 'addResource' ||
-                  isHardwareFormDisable) &&
-                !inMagicModal
-                ? '#DEE2E6'
-                : '#6C757D'
-              : '',
         }"
         [svgIcon]="
           element.readSource === FORM_READ_SOURCE['HARDWARE']

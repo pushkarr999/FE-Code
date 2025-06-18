@@ -138,7 +138,7 @@ export class FormBuilderComponent implements OnInit, OnChanges {
     key: 'icon123',
     theme: {
       scale: 1,
-      width: '16px',
+      width: '24px',
     },
   };
 
@@ -1406,7 +1406,7 @@ export class FormBuilderComponent implements OnInit, OnChanges {
                 );
                 this.renderer.removeStyle(formElement, 'border');
                 const openDialog = this.dialog.open(AddRecourceModalComponent, {
-                  height: '75vh',
+                  height: '80vh',
                   width: '60vw',
                   data: {
                     ...data,

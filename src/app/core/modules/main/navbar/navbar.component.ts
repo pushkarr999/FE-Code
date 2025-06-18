@@ -97,7 +97,7 @@ export class NavbarComponent {
     disableResize: true,
     cellHeight: 16,
     margin: 0,
-    float: false,
+    float: true,
     minRow: 10,
     acceptWidgets: true,
     draggable: {

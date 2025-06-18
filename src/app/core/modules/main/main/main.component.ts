@@ -1711,7 +1711,7 @@ export class MainComponent {
   changeOrgModal() {
     console.log('Change Org initialized');
     this.dialog.open(ChangeOrgModalComponent, {
-      height: '75vh',
+      height: '80vh',
       width: '60vw',
     });
   }

@@ -175,6 +175,7 @@ export class ChangePasswordModalComponent {
     name: 'Forgot Password',
     key: 'forgotPassword',
     '1240': {
+      isVisible: true,
       name: 'Forgot Password',
       key: 'forgotPassword',
       theme: {
@@ -192,6 +193,7 @@ export class ChangePasswordModalComponent {
   };
   currentPasswordElement = {
     '1240': {
+      isVisible: true,
       valRepresentation: 29,
       layout: {
         rows: 1,
@@ -219,6 +221,7 @@ export class ChangePasswordModalComponent {
   };
   newPasswordElement = {
     '1240': {
+      isVisible: true,
       valRepresentation: 29,
       layout: {
         rows: 1,
@@ -238,9 +241,9 @@ export class ChangePasswordModalComponent {
     },
     key: 'trpkqhocfr',
     name: 'New Password',
-    help: `• Minimum 8 and Maximum 24 Characters 
+    help: `• Minimum 8 and Maximum 24 Characters
              • Contains 1 uppercase and 1 lowercase letter
-             • Contains 1 number 
+             • Contains 1 number
              • Contains 1 special character`,
     edit: { isEditable: true },
     isVisible: true,
@@ -252,6 +255,7 @@ export class ChangePasswordModalComponent {
     name: 'Update',
     key: 'Update',
     '1240': {
+      isVisible: true,
       name: 'Update',
       key: 'Update',
       fIcon: 'saveBlue',

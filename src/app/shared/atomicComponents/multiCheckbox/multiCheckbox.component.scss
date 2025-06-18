@@ -121,7 +121,8 @@ input {
   display: flex;
   min-width: 306px;
   // max-width: 47ch;
-  color: #6c757d;
+  // color: #6c757d;
+  color: var(--global-label-color);
   font-size: 0.75rem;
   font-family: Poppins;
   // justify-content: space-between;
@@ -150,5 +151,6 @@ input {
 
 .checkboxLabelValue {
   color: #495057 !important;
+  color: var(--global-value-color) !important;
   margin-left: 1rem;
 }

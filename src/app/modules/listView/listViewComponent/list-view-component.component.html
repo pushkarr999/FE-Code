@@ -5,9 +5,9 @@
 >
   <div class="headerListView" *ngIf="!isMagicModeEnabled">
     <app-breadcrumb></app-breadcrumb>
-    <app-ui-builder
+    <!-- <app-ui-builder
       style="height: 97px; display: block"
-      [bgColor]="'#fff'"
+      [bgColor]="'var(--global-header-background)'"
       [gridstackOptions]="gridstackHeaderOptions"
       [gridsterPolicy]="gridsterPolicy['header']"
       [gridKey]="'header'"
@@ -15,7 +15,14 @@
       [viewMapId]="viewMapId + 'header'"
       [totalColumns]="12"
       [sourceFieldView]="sourceFieldView"
-    ></app-ui-builder>
+    ></app-ui-builder> -->
+    <app-ui-view
+      *ngIf="apiData"
+      [gridsterPolicy]="gridsterPolicy['header']"
+      [sourceFieldView]="sourceFieldView"
+      [gridTemplate]="headerGrid"
+      [viewType]="1"
+    ></app-ui-view>
   </div>
 
   <div class="bodyListView">
