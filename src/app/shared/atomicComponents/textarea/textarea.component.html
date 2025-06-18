@@ -258,7 +258,7 @@
       "
       (click)="openModal()"
       (input)="inputChanges($event)"
-      [placeholder]="element.placeHolder + ''"
+      [placeholder]="element.placeHolder ?? 'Please create expression'"
       [ngStyle]="{
         overflow: 'hidden !important',
         cursor:

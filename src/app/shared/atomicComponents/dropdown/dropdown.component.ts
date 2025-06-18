@@ -1288,36 +1288,44 @@ export class DropdownComponent
           formValue['oldValue'],
           `params${index}`,
         );
-        const policy=this.commonService.getGridsterPolicy();
-        const parameterValue=findObjectByKey(policy?policy['body']:{},  `params${index}`)
-        console.log("New form value widgetPARAMS ", newFormValue, " oldFormValue ", oldFOrmValue,parameterValue.fValue)
+      //   const policy=this.commonService.getGridsterPolicy();
+      //   const parameterValue=findObjectByKey(policy?policy['body']:{},  `params${index}`)
+      //   console.log("New form value widgetPARAMS ", newFormValue, " oldFormValue ", oldFOrmValue,parameterValue?.fValue)
         
-        if (foundNew) {
-          if (newFormValue != '' && isPresent(newFormValue)) parameterId = [newFormValue];
-        } 
-        if(isPresent(parameterValue.fValue)){
-          parameterId=[parameterValue.fValue]
-        }
-        else{
+      //   if (foundNew) {
+      //     if (newFormValue != '' && isPresent(newFormValue)) parameterId = [newFormValue];
+      //   } 
+      // if(isPresent(parameterValue?.fValue)){
+      //     parameterId=[parameterValue.fValue]
+      //   }
+      //   else{
 
-          parameterId=[]
+      //     parameterId=[]
+      console.log("WIDGET PARAMS ",structuredClone(oldFOrmValue),structuredClone(newFormValue),structuredClone(foundNew))
+      //   }
+         if (
+        foundNew
+        ) {
+          if(newFormValue == ''){
+            parameterId = []
+          }else
+          parameterId = [newFormValue];
+        } 
+        else if (
+          oldFOrmValue &&
+          oldFOrmValue != '' &&
+          typeof oldFOrmValue == 'string'
+        ) {
+          console.log("Old form value report ", oldFOrmValue)
+            for (let val of (oldFOrmValue) as any) {
+              if (val['_id']) {
+                parameterId.push(val['_id']);
+              } else if (typeof val != 'object') {
+                parameterId.push(val);
+              }
+            }
         }
-        // else if (
-        //   oldFOrmValue &&
-        //   oldFOrmValue != '' &&
-        //   typeof oldFOrmValue == 'object' &&
-        //   Object.keys(oldFOrmValue).length != 0 &&
-        //   Array.isArray(oldFOrmValue) &&
-        //   oldFOrmValue.length != 0
-        // ) {
-        //   parameterId = [oldFOrmValue];
-        // } else if (
-        //   oldFOrmValue &&
-        //   oldFOrmValue != '' &&
-        //   typeof oldFOrmValue == 'string'
-        // ) {
-        //   parameterId = [oldFOrmValue];
-        // }
+        
         [newFormValue, foundNew] = [undefined, false];
         [oldFOrmValue, foundOld] = [undefined, false];
 
@@ -2327,7 +2335,7 @@ export class DropdownComponent
     this.isDropdownValueArray = this.checkDropdownValueisArray();
 
     this.valueChange.emit({
-      value: null,
+      value: '',
       key: this.element.key,
     });
 
