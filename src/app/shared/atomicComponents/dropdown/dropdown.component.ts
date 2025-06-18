@@ -1317,13 +1317,15 @@ export class DropdownComponent
           typeof oldFOrmValue == 'string'
         ) {
           console.log("Old form value report ", oldFOrmValue)
-            for (let val of (oldFOrmValue) as any) {
-              if (val['_id']) {
-                parameterId.push(val['_id']);
-              } else if (typeof val != 'object') {
-                parameterId.push(val);
+            // for (let val of (oldFOrmValue) as any) {
+              // parameterId.push(oldFOrmValue['_'])
+              oldFOrmValue = (oldFOrmValue as any)
+              if (oldFOrmValue['_id']) {
+                parameterId.push(oldFOrmValue['_id']);
+              } else if (typeof oldFOrmValue != 'object') {
+                parameterId.push(oldFOrmValue);
               }
-            }
+            // }
         }
         
         [newFormValue, foundNew] = [undefined, false];
