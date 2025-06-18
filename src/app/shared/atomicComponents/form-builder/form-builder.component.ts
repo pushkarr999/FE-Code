@@ -450,16 +450,17 @@ export class FormBuilderComponent implements OnInit, OnChanges {
     let objectKeys = Object.keys(HARDCODE_AFFECTED);
     let isHardCodeAffected = false;
     for (let key of objectKeys) {
-      if (HARDCODE_AFFECTED[key].change.includes('groupBy1')) {
+      if (HARDCODE_AFFECTED[key].change.includes('groupBy1')||HARDCODE_AFFECTED[key].change.includes('groupBy2')||HARDCODE_AFFECTED[key].change.includes('groupBy3')||HARDCODE_AFFECTED[key].change.includes('groupBy4')||HARDCODE_AFFECTED[key].change.includes('groupBy5')||HARDCODE_AFFECTED[key].change.includes('groupBy6')) {
         isHardCodeAffected = true;
       }
     }
+    // console.log("This is the widget uniquecode on form",this.commonService.getWidgetInformation())
     if (isHardCodeAffected) {
       this.hardcodeAffectedSubscription = this.commonService
         .getHardCodeAffected()
         .subscribe((value: any) => {
           console.log('Hardcode affected value ', value);
-          if (value.type == 'valuechange' && value.key == 'groupBy1') {
+          if (value.type == 'valuechange' && value.key.includes('groupBy')) {
             console.log('HARDCODE EFFECTED FOUND', value);
             this.fieldsFormArray.controls.forEach((fArr) => {
               console.log('Farrrrrrrrrrrrrrrrrrrrrrr ', fArr.get(value.key));

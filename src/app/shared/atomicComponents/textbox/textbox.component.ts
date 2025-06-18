@@ -195,7 +195,13 @@ export class TextboxComponent implements ControlValueAccessor, OnDestroy {
   // }
 
   valueChanged(value: any): void {
-    this.onChange(value);
+    console.log('textbox changed ',value,this.element);
+    if((this.element.valueType==2 ||this.element.valueType==1  ) && value==''){
+this.onChange(null)
+    }else{
+
+      this.onChange(value);
+    }
     this.element.fValue = value;
     if (this.tableInput !== undefined) {
       for (let aff of this.element?.affectee || []) {

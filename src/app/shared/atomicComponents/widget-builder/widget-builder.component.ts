@@ -9,7 +9,7 @@ import {
   SimpleChange,
   SimpleChanges,
 } from '@angular/core';
-import { EChartsOption } from 'echarts';
+import { EChartsOption, XAXisComponentOption } from 'echarts';
 import * as echarts from 'echarts';
 import { elementAt, Subscription } from 'rxjs';
 import { BackendService } from 'src/app/core/commonServices/backend.service';
@@ -22,6 +22,7 @@ import {
 import FieldInterface from 'src/app/utilities/interfaces/field.interface';
 import { ToasterComponent } from '../toaster/toaster.component';
 import { MatSnackBar } from '@angular/material/snack-bar';
+
 
 @Component({
   selector: 'app-widget-builder',
@@ -67,7 +68,7 @@ export class WidgetBuilderComponent
     private snackBar: MatSnackBar,
   ) {}
   ngOnChanges(changes: SimpleChanges): void {
-    console.log('This might be causing the load data to be called');
+    console.log('This might be causing the load data to be called ');
     if (changes['isLoading']) {
       console.log('changesloader', this.widget);
       // if (this.widget) this.widget.resize();
@@ -75,7 +76,7 @@ export class WidgetBuilderComponent
     setTimeout(() => {
       this.loadData();
       // this.isLoading = false;
-    }, 500);
+    }, 1000);
   }
   ngOnInit(): void {
     this.ctaListener = this.commonService
@@ -132,15 +133,42 @@ export class WidgetBuilderComponent
         // }, 500);
       });
   }
+  
   loadData(): void {
+    console.log("Widget options in loadData ", JSON.stringify(this.widgetOptions))
     if (!isNotPresent(this.widgetOptions)) {
       try {
+        const option = this.option
+        function xAxisLabelFormatter(value: number) {
+          const date = new Date(Number(value));
+          const dateStr = date.toLocaleDateString('en-GB', {
+            day: '2-digit',
+            month: 'short',
+            year: '2-digit'
+          }); // e.g., "13 Jun 25"
+          const timeStr = date.toLocaleTimeString('en-US', {
+            hour: '2-digit',
+            minute: '2-digit',
+            hour12: true
+          }); // e.g., "10:30 AM"
+          if((option?.xAxis as any).currentDay){
+              return `${timeStr}`
+          }
+          // console.log("Window innerWidth axis label formatter ", window.innerWidth)
+          if (window.innerWidth < 800) {
+            return `${dateStr}\n${timeStr}`;
+          } else {
+            return `${dateStr}, ${timeStr}`;
+          }
+        }
         this.option = this.widgetOptions;
         this.option = this.unstringifyFormatter(this.option);
+        console.log("E chart option is here ", this.option)
         if (
           typeof this.option.series == 'object' &&
           (this.option?.series as any).data?.length == 0
         ) {
+          console.log("This is setting the isError value to true",this.isError)
           this.isError = true;
           // throw new Error('Widget options undefined');
         } else {
@@ -164,6 +192,9 @@ export class WidgetBuilderComponent
           // Init and render the chart
           this.widget = echarts.init(this.widgetHTMLElement);
           this.option = { ...this.option, animation: false };
+          if(this.option.xAxis && (this.option.xAxis as any).axisLabel.isFormatter){
+            (this.option.xAxis as any).axisLabel.formatter = xAxisLabelFormatter
+          }
           console.log("E charts options ", this.option)
           this.widget.setOption(this.option);
 
@@ -173,10 +204,14 @@ export class WidgetBuilderComponent
           // this.renderCustomLegend();
         }
       } catch (error) {
+        console.log("This is setting the isError value to true in catch", error, this.isError,this.widgetOptions)
+
         this.isError = true;
         // console.error('Error in widget builder:', error);
       }
     } else {
+      console.log("This is setting the isError value to true",this.isError)
+
       this.isError = true;
     }
   }
@@ -317,7 +352,7 @@ export class WidgetBuilderComponent
 
     setTimeout(() => {
       // this.loadData();
-    }, 500);
+    }, 1000);
 
     //!THIS TIMEOUT SHOULD BE NOT THERE, FIND A WAY TO ELIMINATE THIS
   }
@@ -333,7 +368,8 @@ export class WidgetBuilderComponent
             console.log('Evaluating function ', obj[key]);
             obj[key] = eval(`(${obj[key]})`);
           } catch (error) {
-            console.error('Error unstringifying formatter:', error);
+            console.log('error ',obj[key]);
+            console.error('Error unstringifying formatter:', error,);
           }
         }
 

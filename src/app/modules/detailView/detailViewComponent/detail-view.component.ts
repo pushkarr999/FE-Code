@@ -6271,6 +6271,10 @@
         );
 
         //THIS IS HARDCODE FIX TEMPRRARY
+        if(differingValue?.uniquecode && differingValue.uniquecode!="UT_PIE 2861"){
+          if(isPresent(differingValue.groupBy1))
+          delete differingValue.groupBy1
+        }
         if (differingValue.hasOwnProperty('ostatus')) {
           differingValue['ostatus'] = 0;
         }
@@ -6279,6 +6283,7 @@
             delete differingValue['uniquecode'];
           }
         }
+        
 
         let keys = Object.keys(differingValue);
         let matchingFields = this.findMatchingFields(
@@ -6312,6 +6317,18 @@
           let typeCollection =
             this.collection.substring(0, this.collection.length - 1) + 'types_id';
           differingValue[typeCollection] = this.resourceType;
+
+          if(this.collection=='widgets' ){
+            const valueKeys=Object.keys(differingValue)
+            let keyToBeRemoved=''
+            valueKeys.forEach((key)=>{
+              if(key.includes('groupBy') && (this.data['uniquecode']!='UT_PIE 2861')){
+                // keyToBeRemoved=key
+                delete differingValue[key]
+              }
+            })
+          }
+
           const userCredentials = this.commonService.getUserCredentials();
           const updateData = {
             orgs_id: userCredentials.orgId,
@@ -6608,12 +6625,23 @@
         value = mergeOldandNewValue(formValue.oldValue, formValue.newValue);
       }
       console.log("This is the value while saving detail view ", value,formValue.oldValue)
-      if(formValue?.oldValue?.['commonForm1']?.uniquecode&& formValue?.oldValue?.['commonForm1']?.uniquecode!="UT_PIE 2861"){
+      if(formValue?.oldValue?.['commonForm1']?.uniquecode && formValue?.oldValue?.['commonForm1']?.uniquecode!="UT_PIE 2861"){
         
           if(isPresent(value?.groupBy1))
           delete value.groupBy1
       }
       if (errorMsg === SUCCESS) {
+
+          if(this.collection=='widgets' ){
+            const valueKeys=Object.keys(value)
+            let keyToBeRemoved=''
+            valueKeys.forEach((key)=>{
+              if(key.includes('groupBy') && (this.genericdata['uniqueCode']!='UT_PIE 2861')){
+                // keyToBeRemoved=key
+                delete value[key]
+              }
+            })
+          }
         const userCredentials = this.commonService.getUserCredentials();
 
         differingValue['_id'] = this.resourceId;
@@ -6632,12 +6660,13 @@
         // if (this.collection == 'workflows') delete updateData['typeId'];
         if (this.viewMapId) updateData.viewMapId.push(this.viewMapId);
 
-        console.log('updated data in global save', updateData);
+        console.log('updated data in global save', updateData,this.genericdata,this.data);
         this.isBodyLoading = true;
         if (this.bodyContainer) {
           this.gridInits = 0;
           this.bodyContainer.nativeElement.style.display = 'none';
         }
+
         if (this.timeOutId == undefined) this.loaderFallBackCondition();
         this.backendService.updateAPI(updateData).subscribe(
           (result: any) => {

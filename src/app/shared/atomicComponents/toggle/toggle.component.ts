@@ -241,6 +241,8 @@ export class ToggleComponent
       value: this.element.fValue,
       action: 'change',
     });
+    // console.log("FORM RAW VALUIE ",value);
+    
     this.valueChange.emit({ value: value, key: this.element.key });
     //This is for caption label
     if (this.element['1240'] && !!this.element['1240'].visibility) {

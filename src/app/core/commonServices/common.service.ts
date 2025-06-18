@@ -407,9 +407,13 @@ export class CommonService {
   }
 
   setWidgetInformation(widgetInformation: any) {
+    console.log('UODATING WIDGET UNFO ',structuredClone(widgetInformation));
+
     this.widgetInformation = widgetInformation;
   }
   updateWidgetInformation(widget: any) {
+    if(widget._id=='00120524')
+    console.log('UODATING WIDGET UNFO ',widget._id,widget);
     if (isPresent(this.widgetInformation))
       this.widgetInformation[widget._id] = {
         ...widget,
@@ -454,6 +458,7 @@ export class CommonService {
     data: any,
     isGeneric: boolean
   ) {
+    console.log('settingInfo',data)
     if (isGeneric) {
       this.genericViewInformation = {
         fields: fields,

@@ -869,7 +869,7 @@ export class PopupComponent implements OnInit, AfterViewInit {
           (newCode != undefined || newCode != '')
         ) {
           console.log('For css editor', data, this.elementData);
-          if (data.data[0]._id == 'addRecord') {
+          if (data.data[0]._id == 'addRecord'||data.data[0]._id == 'addResource') {
             this.dialogRef.close(fieldData);
             this.commonService.setUpdateModalData(fieldData[0]);
             this.commonService.setCodeUpdate(newCode);

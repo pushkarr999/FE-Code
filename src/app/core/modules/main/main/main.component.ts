@@ -1156,8 +1156,9 @@ export class MainComponent {
         const navbarKeys = Object.keys(this.navbarPolicy['body']);
         navbarKeys.forEach((navFields) => {
           // if(na)
+          console.log("NavFIelds hereee ", navFields)
           if (
-            this.navbarPolicy['body'][navFields]['1240'].valRepresentation == 67
+            this.navbarPolicy['body'][navFields]['1240']?.valRepresentation == 67
           ) {
             console.log('navListCount ', this.navbarPolicy['body'][navFields]);
             this.navListCount++;
