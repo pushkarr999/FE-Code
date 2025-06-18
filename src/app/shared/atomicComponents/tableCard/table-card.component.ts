@@ -175,7 +175,7 @@ export class TableCardComponent {
       theme: {
         'font-weight': '500 !important',
         'line-height': '20.8px !important',
-        color: '#212529 !important',
+        color: 'var(--table-card-header-color) !important',
         'margin-right': '1.5rem !important',
         'margin-left': '1.5rem !important',
         'margin-top': '16px !important',

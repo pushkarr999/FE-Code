@@ -36,97 +36,107 @@
     ></p>
 
     <div class="formIcons">
-      <mat-icon
-        [ngStyle]="{
-          cursor:
-            (magicModeEnabled ||
-              resourceId == 'addRecord' ||
-              resourceId == 'addResource' ||
-              (element.readSource === FORM_READ_SOURCE['HARDWARE'] &&
-                isHardwareFormDisable)) &&
-            !inMagicModal
-              ? 'not-allowed'
-              : 'pointer',
-          fill:
-            ((magicModeEnabled ||
-              resourceId == 'addRecord' ||
-              resourceId == 'addResource' ||
-              (element.readSource === FORM_READ_SOURCE['HARDWARE'] &&
-                isHardwareFormDisable)) &&
-              !inMagicModal) ||
-            noAccess
-              ? '#DEE2E6'
-              : '#6C757D',
-        }"
-        [svgIcon]="
-          element.readSource === FORM_READ_SOURCE['HARDWARE']
-            ? 'hw_fetch_updated'
-            : 'refresh'
-        "
-        [customStyle]="formTheme"
-        (click)="onRefresh()"
-        *ngIf="
-          !isBodyLoading &&
-          (formType == undefined ||
-            (formType != undefined && formType.includes(2)))
-        "
-        class="buttonState"
-        [customToolTip]="'Fetch'"
-      ></mat-icon>
+      <div class="formButton"           
+      *ngIf="
+      !isBodyLoading &&
+      (formType == undefined ||
+        (formType != undefined && formType.includes(2)))
+    ">
+        <mat-icon
+          [ngStyle]="{
+            cursor:
+              (magicModeEnabled ||
+                resourceId == 'addRecord' ||
+                resourceId == 'addResource' ||
+                (element.readSource === FORM_READ_SOURCE['HARDWARE'] &&
+                  isHardwareFormDisable)) &&
+              !inMagicModal
+                ? 'not-allowed'
+                : 'pointer',
+            fill:
+              ((magicModeEnabled ||
+                resourceId == 'addRecord' ||
+                resourceId == 'addResource' ||
+                (element.readSource === FORM_READ_SOURCE['HARDWARE'] &&
+                  isHardwareFormDisable)) &&
+                !inMagicModal) ||
+              noAccess
+                ? 'var(--form-disabled-color)'
+                : 'var(--form-header-color)',
+          }"
+          style="border-radius: 4px;"
+          [svgIcon]="
+            element.readSource === FORM_READ_SOURCE['HARDWARE']
+              ? 'hw_fetch_updated'
+              : 'refresh'
+          "
+          [customStyle]="formTheme"
+          (click)="onRefresh()"
+
+          class="buttonState"
+          [customToolTip]="'Fetch'"
+        ></mat-icon>
+      </div>
+      
       <mat-icon
         [svgIcon]="'smallLoader'"
         class="saveLoader"
         *ngIf="isBodyLoading"
       ></mat-icon>
-      <mat-icon
-        *ngIf="
-          !isLoading &&
-          (formType == undefined ||
-            (formType != undefined && formType.includes(1)))
-        "
-        [ngStyle]="{
-          cursor:
-            ((magicModeEnabled ||
-              resourceId == 'addRecord' ||
-              resourceId == 'addResource' ||
-              (element.readSource === FORM_READ_SOURCE['HARDWARE'] &&
-                isHardwareFormDisable)) &&
-              !inMagicModal) ||
-            noAccess
-              ? 'not-allowed'
-              : 'pointer',
-          stroke:
-            ((magicModeEnabled ||
-              resourceId == 'addRecord' ||
-              resourceId == 'addResource' ||
-              (element.readSource === FORM_READ_SOURCE['HARDWARE'] &&
-                isHardwareFormDisable)) &&
-              !inMagicModal) ||
-            noAccess
-              ? '#DEE2E6'
-              : '#6C757D',
-          fill:
+
+      
+      <div class="formButton"
+      *ngIf="
+      !isLoading &&
+      (formType == undefined ||
+        (formType != undefined && formType.includes(1)))
+    ">
+        <mat-icon
+
+          [ngStyle]="{
+            cursor:
+              ((magicModeEnabled ||
+                resourceId == 'addRecord' ||
+                resourceId == 'addResource' ||
+                (element.readSource === FORM_READ_SOURCE['HARDWARE'] &&
+                  isHardwareFormDisable)) &&
+                !inMagicModal) ||
+              noAccess
+                ? 'not-allowed'
+                : 'pointer',
+            stroke:
+              ((magicModeEnabled ||
+                resourceId == 'addRecord' ||
+                resourceId == 'addResource' ||
+                (element.readSource === FORM_READ_SOURCE['HARDWARE'] &&
+                  isHardwareFormDisable)) &&
+                !inMagicModal) ||
+              noAccess
+                ? 'var(--form-disabled-color)'
+                : 'var(--form-header-color)',
+            fill:
+              element.readSource === FORM_READ_SOURCE['HARDWARE']
+                ? ((magicModeEnabled ||
+                    resourceId == 'addRecord' ||
+                    resourceId == 'addResource' ||
+                    isHardwareFormDisable) &&
+                    !inMagicModal) ||
+                  noAccess
+                  ? 'var(--form-disabled-color)'
+                  : 'var(--form-header-color)'
+                : '',
+          }"
+          [svgIcon]="
             element.readSource === FORM_READ_SOURCE['HARDWARE']
-              ? ((magicModeEnabled ||
-                  resourceId == 'addRecord' ||
-                  resourceId == 'addResource' ||
-                  isHardwareFormDisable) &&
-                  !inMagicModal) ||
-                noAccess
-                ? '#DEE2E6'
-                : '#6C757D'
-              : '',
-        }"
-        [svgIcon]="
-          element.readSource === FORM_READ_SOURCE['HARDWARE']
-            ? 'hw_save_updated'
-            : 'save'
-        "
-        [customStyle]="formTheme"
-        (click)="onSubmit(formSubmit)"
-        class="buttonState"
-        [customToolTip]="'Save'"
-      ></mat-icon>
+              ? 'hw_save_updated'
+              : 'save'
+          "
+          [customStyle]="formTheme"
+          (click)="onSubmit(formSubmit)"
+          class="buttonState"
+          [customToolTip]="'Save'"
+        ></mat-icon>
+      </div>
       <mat-icon
         [svgIcon]="'smallLoader'"
         class="saveLoader"

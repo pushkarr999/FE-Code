@@ -54,7 +54,7 @@
       padding-right: 0px;
       //styleName: text-body-regular;
       font-family: Poppins;
-      font-size: 0.75rem;
+      font-size: var(--H3);
       font-weight: 400;
       line-height: 130%;
       text-align: left;
@@ -142,7 +142,7 @@
       padding-right: 0px;
       //styleName: text-body-regular;
       font-family: Poppins;
-      font-size: 0.75rem;
+      font-size: var(--H3);
       font-weight: 400;
       line-height: 130%;
       text-align: left;
@@ -214,7 +214,7 @@
   .popupFooter {
     label {
       color: #e3e6e8;
-      font-size: 0.75rem;
+      font-size: var(--H3);
       font-family: Poppins;
       font-weight: 400;
       line-height: 130%;
@@ -239,7 +239,7 @@
         width: 12.5rem;
         height: 1.5rem;
         border-radius: 0.25rem;
-        font-size: 0.75rem;
+        font-size: var(--H3);
         padding-left: 0.75rem;
         padding-right: 0px;
       }
@@ -272,7 +272,7 @@
   .ucPopupFooter {
     label {
       color: #6c757d;
-      font-size: 0.75rem;
+      font-size: var(--H3);
       font-family: Poppins;
       font-weight: 400;
       line-height: 130%;
@@ -297,7 +297,7 @@
         width: 12.5rem;
         height: 1.5rem;
         border-radius: 0.25rem;
-        font-size: 0.75rem;
+        font-size: var(--H3);
         padding-left: 0.75rem;
         padding-right: 0px;
       }
@@ -393,7 +393,7 @@
   width: 19.25rem;
   padding-left: 0.75rem;
   color: #e3e6e8;
-  font-size: 0.75rem;
+  font-size: var(--H3);
   font-family: Poppins;
   font-weight: 400;
   line-height: 130%;
@@ -407,7 +407,7 @@
   width: 19.25rem;
   padding-left: 0.75rem;
   color: var(--text-body-2-color);
-  font-size: 0.75rem;
+  font-size: var(--H3);
   font-family: Poppins;
   font-weight: 400;
   line-height: 130%;
@@ -467,14 +467,14 @@
 }
 
 .popup-title {
-  font-size: 0.75rem;
+  font-size: var(--H3);
   color: #e3e6e8;
   text-align: center;
   flex-grow: 1;
   cursor: default;
 }
 .uc-popup-title {
-  font-size: 0.75rem;
+  font-size: var(--H3);
   color: var(--text-body-1-color);
   text-align: start;
   font-weight: 600;
@@ -485,7 +485,7 @@
 
 .save {
   cursor: pointer;
-  font-size: 0.75rem;
+  font-size: var(--H3);
   width: 0.75rem;
   margin-right: 1.5rem;
   padding: 0.5rem;
@@ -580,7 +580,7 @@
   width: 19.25rem;
   padding-left: 0.75rem;
   color: #e3e6e8;
-  font-size: 0.75rem;
+  font-size: var(--H3);
   font-family: Poppins;
   font-weight: 400;
   line-height: 130%;
@@ -590,7 +590,7 @@
   width: 19.25rem;
   padding-left: 0.75rem;
   color: #6c757d;
-  font-size: 0.75rem;
+  font-size: var(--H3);
   font-family: Poppins;
   font-weight: 400;
   line-height: 130%;
@@ -613,7 +613,7 @@
 
 .magicTexboxLabel {
   // position: fixed;
-  font-size: 0.75rem;
+  font-size: var(--H3);
   white-space: nowrap;
   width: 44px;
   font-family: Poppins;

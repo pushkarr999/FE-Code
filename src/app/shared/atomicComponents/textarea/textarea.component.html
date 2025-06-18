@@ -49,7 +49,7 @@
               VISIBILITY_ENUM['LABEL_WITH_COLON_AND_VALUE']))
       "
       style="
-        font-size: 12px;
+        font-size: var(--H3);
         display: flex;
         padding-right: 4px;
         font-family: inherit;
@@ -139,6 +139,12 @@
     (element.visibility !== undefined &&
       element.visibility != VISIBILITY_ENUM['LABEL']))
 " [element]="element"></app-textbox> -->
+
+<div class="form-field-overlay" [ngClass]="{
+  disabled:
+  (element.edit && !element.edit?.isEditable) ||
+  (magicModeEnabled && !inMagicModal)}">
+
   <mat-form-field
     class="textAreaFormField"
     [ngStyle]="{
@@ -235,7 +241,7 @@
       [(ngModel)]="getModel"
       ngDefaultControl
     /> -->
-
+  
     <textarea
       *ngIf="
         (element['1240'].valRepresentation == 28 ||
@@ -289,6 +295,9 @@
       >{{ element.fValue }}</textarea
     >
   </mat-form-field>
+
+</div>
+
   <mat-icon
     [ngClass]="
       (element.edit && element.edit?.isEditable && !magicModeEnabled) ||

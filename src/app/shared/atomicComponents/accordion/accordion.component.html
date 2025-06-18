@@ -24,7 +24,7 @@
         <p
           class="panelTitle"
           [ngStyle]="{
-            color: element.selected ? '#326ee9' : 'var(--global-label-color)',
+            color: element.selected ? 'var(--primary-color)' : 'var(--global-label-color)',
             'font-weight': '500',
           }"
           [ngClass]="element.selected ? 'expanded' : ''"
@@ -42,7 +42,7 @@
     <ng-template matExpansionPanelContent>
       <ng-container *ngIf="!magicModeEnabled">
         <!-- [id]="element._id" -->
-        <div class="accordion" style="background-color: #f7f7f7">
+        <div class="accordion" style="background:var(--navbar-modal-button-color)">
           <div
             class="emptyState"
             *ngIf="

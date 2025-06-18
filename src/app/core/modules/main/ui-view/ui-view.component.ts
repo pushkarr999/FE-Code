@@ -64,9 +64,10 @@ export class UiViewComponent implements OnChanges {
     const policyKeys = Object.keys(this.gridsterPolicy);
     policyKeys.forEach((fieldId: string) => {
       let field: FieldInterface = this.gridsterPolicy[fieldId];
-      console.log('$UIVIEWCOMPONENT ', field.key);
+      console.log('$UIVIEWCOMPONENT ', field.key,this.gridsterPolicy);
       if (field.key == 'textTitle' || field.key == 'name') {
         field.name = collectionName;
+        field['1240'].name = collectionName;
         this.titleField = field;
         // field['1240'].name = collectionName;
       } else if (field.key?.includes('searchBox')) {
@@ -81,6 +82,7 @@ export class UiViewComponent implements OnChanges {
         this.toggleButton = field;
       } else if (field.key == 'saveDashboard' || field.key == 'save') {
         this.saveButton = field;
+        console.log('$UiViewComponent saveButton ', this.saveButton);
       } else if (field.key == 'changePassword') {
         const qParams = this.activatedRoute.snapshot.queryParams;
 

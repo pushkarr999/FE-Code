@@ -33,6 +33,7 @@ export class IconComponent implements OnDestroy {
   @Input() insideTable: boolean = false;
   @Input() rowId!: number;
   @Input() tableId!: string;
+  @Input() inMagicModal!: boolean;
   tableCardAffectedChangesSubscription!: Subscription;
   @ViewChild('menuIcon') menuIcon!: MatMenu;
   @Input() isPreview!: boolean;

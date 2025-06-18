@@ -58,7 +58,7 @@
               VISIBILITY_ENUM['LABEL_WITH_COLON_AND_VALUE']))
       "
       style="
-        font-size: 12px;
+        font-size: var(--H3);
         display: flex;
         padding-right: 4px;
         font-family: inherit;
@@ -89,61 +89,69 @@
   </div>
 
   <!-- [ngClass]="{ inputBoxDateExpr: expression }" -->
-  <mat-form-field
-    *ngIf="
-      element &&
-      ((element[1240] &&
-        element[1240].visibility !== undefined &&
-        element[1240].visibility != VISIBILITY_ENUM['LABEL']) ||
-        (element.visibility !== undefined &&
-          element.visibility != VISIBILITY_ENUM['LABEL']))
-    "
-    ngModel
-    ngDefaultControl
-    [ngStyle]="{
-      cursor:
-        element.edit && element.edit?.isEditable && !magicModeEnabled
-          ? 'text'
-          : 'not-allowed',
-    }"
-    class="inputBoxDate small"
-    appearance="outline"
-    style="--textbox-placeholder-font-color: red !important"
-  >
-    <!-- [(ngModel)]="formattedDateTime" //commenting because not defined in ts -->
-    <input
-      maxlength="25"
-      class="inputBoxValue"
-      [placeholder]="element.placeHolder || 'DD/MM/YYYY'"
-      [disabled]="magicModeEnabled || !element.edit?.isEditable"
-      [(ngModel)]="formattedDateTime"
-      matInput
-      (input)="inputChanges($event)"
+  
+  <div class="form-field-overlay" [ngClass]="{
+    disabled:
+    (element.edit && !element.edit?.isEditable) ||
+    (magicModeEnabled && !inMagicModal)}">
+
+    <mat-form-field
+      *ngIf="
+        element &&
+        ((element[1240] &&
+          element[1240].visibility !== undefined &&
+          element[1240].visibility != VISIBILITY_ENUM['LABEL']) ||
+          (element.visibility !== undefined &&
+            element.visibility != VISIBILITY_ENUM['LABEL']))
+      "
+      ngModel
+      ngDefaultControl
       [ngStyle]="{
-        '--textbox-placeholder-font-color': 'red !important',
         cursor:
-          magicModeEnabled || (element.edit && !element.edit?.isEditable)
-            ? 'not-allowed'
-            : '',
+          element.edit && element.edit?.isEditable && !magicModeEnabled
+            ? 'text'
+            : 'not-allowed',
       }"
-    />
-    <!-- [ngClass]="{ inputBoxValueExpr: expression }" -->
-    <mat-icon
-      matSuffix
-      class="iconStyle"
-      mat-icon-button
-      svgIcon="calender"
-      [customToolTip]="!validatedDate ? 'Invalid Date' : ''"
-      (click)="openMatMenu()"
-      [ngClass]="{
-        disabled:
-          magicModeEnabled || (element.edit && !element.edit?.isEditable),
-        'disable-icon': !validatedDate,
-      }"
-      [matMenuTriggerFor]="validatedDate ? dateDialog : null"
-    ></mat-icon>
-    <!-- iconStyleExpr: expression, -->
-  </mat-form-field>
+      class="inputBoxDate small"
+      appearance="outline"
+      style="--textbox-placeholder-font-color: red !important"
+    >
+      <!-- [(ngModel)]="formattedDateTime" //commenting because not defined in ts -->
+      <input
+        maxlength="25"
+        class="inputBoxValue"
+        [placeholder]="element.placeHolder || 'DD/MM/YYYY'"
+        [disabled]="magicModeEnabled || !element.edit?.isEditable"
+        [(ngModel)]="formattedDateTime"
+        matInput
+        (input)="inputChanges($event)"
+        [ngStyle]="{
+          '--textbox-placeholder-font-color': 'red !important',
+          cursor:
+            magicModeEnabled || (element.edit && !element.edit?.isEditable)
+              ? 'not-allowed'
+              : '',
+        }"
+      />
+      <!-- [ngClass]="{ inputBoxValueExpr: expression }" -->
+      <mat-icon
+        matSuffix
+        class="iconStyle"
+        mat-icon-button
+        svgIcon="calender"
+        [customToolTip]="!validatedDate ? 'Invalid Date' : ''"
+        (click)="openMatMenu()"
+        [ngClass]="{
+          disabled:
+            magicModeEnabled || (element.edit && !element.edit?.isEditable),
+          'disable-icon': !validatedDate,
+        }"
+        [matMenuTriggerFor]="validatedDate ? dateDialog : null"
+      ></mat-icon>
+      <!-- iconStyleExpr: expression, -->
+    </mat-form-field>
+
+  </div>
 
   <mat-menu
     class="dateDialog"

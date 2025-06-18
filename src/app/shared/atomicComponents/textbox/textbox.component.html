@@ -78,137 +78,145 @@
     ></mat-icon>
   </div>
 
-  <mat-form-field
-    [attr.autocomplete]="'new-password'"
-    autocomplete="off"
-    [ngClass]="{
-      maxWidth:
-        element &&
-        ((element[1240] &&
-          element[1240]?.visibility !== undefined &&
-          element[1240]?.visibility !== VISIBILITY_ENUM['VALUE']) ||
-          (element?.visibility !== undefined &&
-            element?.visibility !== VISIBILITY_ENUM['VALUE'])),
-      disabledTb:
-        (element.edit && !element.edit?.isEditable) ||
-        (magicModeEnabled && !inMagicModal),
-    }"
-    class="textBox small"
-    appearance="outline"
-    *ngIf="
-      element &&
-      ((element[1240] &&
-        element[1240]?.visibility !== undefined &&
-        element[1240]?.visibility != VISIBILITY_ENUM['LABEL']) ||
-        (element?.visibility !== undefined &&
-          element?.visibility != VISIBILITY_ENUM['LABEL']))
-    "
-  >
-    <!-- (element.canEdit ||
-          element['1240'].canEdit ||
-          element.edit?.isEditable) &&
-        (!magicModeEnabled || inMagicModal)
-          ? 'text'
-          : 'not-allowed', -->
 
-    <div *ngIf="element && element.prefixIcon" class="prefixIconClass">
-      <mat-icon
-        [svgIcon]="element.prefixIcon"
-        class="prefixIconClassInternal"
-      ></mat-icon>
-    </div>
-    <input
-      [attr.maxlength]="
-        element &&
-        ((element[1240] &&
-          element[1240].valRepresentation !== undefined &&
-          element[1240].valRepresentation ==
-            REV_VAL_REPRESENTATION['PASSWORD_TEXTBOX']) ||
-          (element.valRepresentation !== undefined &&
-            element.valRepresentation ==
-              REV_VAL_REPRESENTATION['PASSWORD_TEXTBOX'])) &&
-        hide
-          ? 24
-          : 50
-      "
-      [type]="
-        element &&
-        ((element[1240] &&
-          element[1240].valRepresentation !== undefined &&
-          element[1240].valRepresentation ==
-            REV_VAL_REPRESENTATION['PASSWORD_TEXTBOX']) ||
-          (element.valRepresentation !== undefined &&
-            element.valRepresentation ==
-              REV_VAL_REPRESENTATION['PASSWORD_TEXTBOX'])) &&
-        hide
-          ? 'password'
-          : 'text'
-      "
-      (input)="inputChanges($event)"
-      [(ngModel)]="element.fValue"
-      [attr.autocomplete]="'new-password'"
-      matInput
-      [ngStyle]="{
-        cursor:
-          element.edit &&
-          element.edit.isEditable &&
-          (!magicModeEnabled || inMagicModal)
-            ? 'text'
-            : 'not-allowed',
-      }"
-      [readonly]="(magicModeEnabled && !inMagicModal) || isEditable()"
-      [placeholder]="
-        element &&
-        ((element[1240] &&
-          element[1240].valRepresentation !== undefined &&
-          element[1240].valRepresentation ==
-            REV_VAL_REPRESENTATION['PASSWORD_TEXTBOX']) ||
-          (element.valRepresentation !== undefined &&
-            element.valRepresentation ==
-              REV_VAL_REPRESENTATION['PASSWORD_TEXTBOX']))
-          ? '*****'
-          : element.placeHolder || ''
-      "
-      (change)="valueChanged(element.fValue)"
-    />
-    <!-- <mat-icon
-      *ngIf="element['1240'].valRepresentation == 11 && element.fIcon"
-      [svgIcon]="element.fIcon"
-      style="width: 1rem"
-    ></mat-icon> -->
+  <div class="form-field-overlay" [ngClass]="{
+    disabled:
+    (element.edit && !element.edit?.isEditable) ||
+    (magicModeEnabled && !inMagicModal)}">
+    
+      <mat-form-field
+        [attr.autocomplete]="'new-password'"
+        autocomplete="off"
+        [ngClass]="{
+          maxWidth:
+            element &&
+            ((element[1240] &&
+              element[1240]?.visibility !== undefined &&
+              element[1240]?.visibility !== VISIBILITY_ENUM['VALUE']) ||
+              (element?.visibility !== undefined &&
+                element?.visibility !== VISIBILITY_ENUM['VALUE'])),
+          disabledTb:
+            (element.edit && !element.edit?.isEditable) ||
+            (magicModeEnabled && !inMagicModal),
+        }"
+        class="textBox small"
+        appearance="outline"
+        *ngIf="
+          element &&
+          ((element[1240] &&
+            element[1240]?.visibility !== undefined &&
+            element[1240]?.visibility != VISIBILITY_ENUM['LABEL']) ||
+            (element?.visibility !== undefined &&
+              element?.visibility != VISIBILITY_ENUM['LABEL']))
+        "
+      >
+        <!-- (element.canEdit ||
+              element['1240'].canEdit ||
+              element.edit?.isEditable) &&
+            (!magicModeEnabled || inMagicModal)
+              ? 'text'
+              : 'not-allowed', -->
+    
+        <div *ngIf="element && element.prefixIcon" class="prefixIconClass">
+          <mat-icon
+            [svgIcon]="element.prefixIcon"
+            class="prefixIconClassInternal"
+          ></mat-icon>
+        </div>
+        <input
+          [attr.maxlength]="
+            element &&
+            ((element[1240] &&
+              element[1240].valRepresentation !== undefined &&
+              element[1240].valRepresentation ==
+                REV_VAL_REPRESENTATION['PASSWORD_TEXTBOX']) ||
+              (element.valRepresentation !== undefined &&
+                element.valRepresentation ==
+                  REV_VAL_REPRESENTATION['PASSWORD_TEXTBOX'])) &&
+            hide
+              ? 24
+              : 50
+          "
+          [type]="
+            element &&
+            ((element[1240] &&
+              element[1240].valRepresentation !== undefined &&
+              element[1240].valRepresentation ==
+                REV_VAL_REPRESENTATION['PASSWORD_TEXTBOX']) ||
+              (element.valRepresentation !== undefined &&
+                element.valRepresentation ==
+                  REV_VAL_REPRESENTATION['PASSWORD_TEXTBOX'])) &&
+            hide
+              ? 'password'
+              : 'text'
+          "
+          (input)="inputChanges($event)"
+          [(ngModel)]="element.fValue"
+          [attr.autocomplete]="'new-password'"
+          matInput
+          [ngStyle]="{
+            cursor:
+              element.edit &&
+              element.edit.isEditable &&
+              (!magicModeEnabled || inMagicModal)
+                ? 'text'
+                : 'not-allowed',
+          }"
+          [readonly]="(magicModeEnabled && !inMagicModal) || isEditable()"
+          [placeholder]="
+            element &&
+            ((element[1240] &&
+              element[1240].valRepresentation !== undefined &&
+              element[1240].valRepresentation ==
+                REV_VAL_REPRESENTATION['PASSWORD_TEXTBOX']) ||
+              (element.valRepresentation !== undefined &&
+                element.valRepresentation ==
+                  REV_VAL_REPRESENTATION['PASSWORD_TEXTBOX']))
+              ? '*****'
+              : element.placeHolder || ''
+          "
+          (change)="valueChanged(element.fValue)"
+        />
+        <!-- <mat-icon
+          *ngIf="element['1240'].valRepresentation == 11 && element.fIcon"
+          [svgIcon]="element.fIcon"
+          style="width: 1rem"
+        ></mat-icon> -->
+    
+        <mat-icon
+          *ngIf="
+            element &&
+            ((element[1240] &&
+              element[1240].valRepresentation !== undefined &&
+              element[1240].valRepresentation ==
+                REV_VAL_REPRESENTATION['PASSWORD_TEXTBOX']) ||
+              (element.valRepresentation !== undefined &&
+                element.valRepresentation ==
+                  REV_VAL_REPRESENTATION['PASSWORD_TEXTBOX']))
+          "
+          class="iconInTextBox"
+          [svgIcon]="hide ? 'visibilityOff' : 'visibilityOn'"
+          (mousedown)="hide = false"
+          (mouseup)="hide = true"
+          (mouseout)="hide = true"
+        ></mat-icon>
+    
+        <mat-icon
+          *ngIf="
+            element &&
+            ((element[1240] &&
+              element[1240].valRepresentation !== undefined &&
+              element[1240].valRepresentation ==
+                REV_VAL_REPRESENTATION['COPY_TEXTBOX']) ||
+              (element.valRepresentation !== undefined &&
+                element.valRepresentation ==
+                  REV_VAL_REPRESENTATION['COPY_TEXTBOX']))
+          "
+          class="iconInTextBox"
+          [svgIcon]="'copy'"
+          (click)="copyClicked(element)"
+        ></mat-icon>
+      </mat-form-field>
 
-    <mat-icon
-      *ngIf="
-        element &&
-        ((element[1240] &&
-          element[1240].valRepresentation !== undefined &&
-          element[1240].valRepresentation ==
-            REV_VAL_REPRESENTATION['PASSWORD_TEXTBOX']) ||
-          (element.valRepresentation !== undefined &&
-            element.valRepresentation ==
-              REV_VAL_REPRESENTATION['PASSWORD_TEXTBOX']))
-      "
-      class="iconInTextBox"
-      [svgIcon]="hide ? 'visibilityOff' : 'visibilityOn'"
-      (mousedown)="hide = false"
-      (mouseup)="hide = true"
-      (mouseout)="hide = true"
-    ></mat-icon>
-
-    <mat-icon
-      *ngIf="
-        element &&
-        ((element[1240] &&
-          element[1240].valRepresentation !== undefined &&
-          element[1240].valRepresentation ==
-            REV_VAL_REPRESENTATION['COPY_TEXTBOX']) ||
-          (element.valRepresentation !== undefined &&
-            element.valRepresentation ==
-              REV_VAL_REPRESENTATION['COPY_TEXTBOX']))
-      "
-      class="iconInTextBox"
-      [svgIcon]="'copy'"
-      (click)="copyClicked(element)"
-    ></mat-icon>
-  </mat-form-field>
+  </div>
 </div>

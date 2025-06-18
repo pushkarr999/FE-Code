@@ -36,6 +36,7 @@ export class ToggleChipComponent implements ControlValueAccessor, OnDestroy {
   tableCardAffectedChangesSubscription!: Subscription;
   @Input() tableInput!: any;
   @Output() valueChange = new EventEmitter<any>();
+  @Input() inMagicModal !: boolean;
 
   captionLabel: string = '';
 

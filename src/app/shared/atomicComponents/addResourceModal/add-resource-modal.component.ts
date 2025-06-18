@@ -105,7 +105,7 @@ export class AddRecourceModalComponent {
         width: '22px !important',
         height: '22px !important',
         color: '#6C757D',
-        '--button-background-color': '#fff',
+        '--button-background-color': 'var(--modal-header-color)',
         '--button-hover-color': '#DEE2E6',
         '--button-click-color': '#CED4DA',
       },
@@ -166,26 +166,26 @@ export class AddRecourceModalComponent {
         height: '32px !important',
         'border-radius': '4px !important',
         'font-family': 'Poppins',
-        stroke: '#fff !important',
-        color: '#fff !important',
+        stroke: 'var(--navbar-modal-button-color) !important',
+        color: 'var(--navbar-modal-button-color) !important',
         background: 'var(--primary-color) !important',
       },
       name: 'Add',
-      cta: {
-        click: {
-          type: 1,
-          detail: {
-            url: 'addResource',
-            view: 'detail',
-            data: {
-              params: {
-                resourceId: 'addResource',
-                collection: 'devices',
-              },
-            },
-          },
-        },
-      },
+      // cta: {
+      //   click: {
+      //     type: 1,
+      //     detail: {
+      //       url: 'addResource',
+      //       view: 'detail',
+      //       data: {
+      //         params: {
+      //           resourceId: 'addResource',
+      //           collection: 'devices',
+      //         },
+      //       },
+      //     },
+      //   },
+      // },
       edit: { isEditable: true },
       key: 'fields.addResource',
       _id: '00000000',

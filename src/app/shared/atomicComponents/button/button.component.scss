@@ -5,6 +5,7 @@
   align-items: center;
   justify-content: center;
   background-color: var(--button-background-color);
+  // background-color: var(--atomic-component-background);
   border: 0;
   cursor: pointer;
   border-radius: 4px;
@@ -17,22 +18,24 @@
   // color: var(--global-label-color);
 }
 .blueOutline {
-  background: #fff !important ;
-  color: #326ee9 !important;
-  stroke: #326ee9 !important;
-  fill: #326ee9 !important;
+  background: var(--global-header-background) !important ;
+  color: var(--primary-color) !important;
+  stroke: var(--primary-color) !important;
+  fill: var(--primary-color) !important;
+  border: 1px solid var(--primary-color) !important;
 }
 .blueFilled {
-  background: #326ee9 !important ;
-  color: #fff !important;
-  stroke: white !important;
-  fill: white !important;
+  background: var(--primary-color) !important ;
+  color: var(--global-header-background) !important;
+  stroke: var(--global-header-background) !important;
+  fill: var(--global-header-background) !important;
   border: none !important;
 }
 .buttonStyle:focus-visible {
   outline: none;
 }
 .modalButton {
+  background-color: var(--navbar-modal-button-color);
   // color: var(--modal-body);
   color: var(--global-label-color);
   display: flex !important;
@@ -42,8 +45,9 @@
   gap: 0.5rem;
 }
 .accordionButton {
-  font-size: 10px !important;
-  color: #6c757d !important;
+  font-size: var(--H4) !important;
+  color: var(--text-body-1-color) !important;
+  filter: brightness(0.7);
   // stroke: #adb5bd !important;
 }
 // .buttonStyle:hover:not(.strokeClass) {
@@ -86,7 +90,7 @@
 }
 
 .downArrow {
-  stroke: red;
+  // stroke: red;
   width: 16px;
 }
 .heightClass {
@@ -113,7 +117,8 @@
 .strokeClass {
   stroke: var(--primary-color);
   color: var(--primary-color) !important;
-  background-color: #eaf1f8;
+  // background-color: #eaf1f8;
+  // background-color: var(--navbar-modal-button-selected-background);
 }
 
 .iconRegular {
@@ -219,4 +224,9 @@
 
 .buttonStyle:active:not(.strokeClass) .overlay {
   opacity: 0.08; /* 16% opacity on active state */
+}
+
+.blueOutlineSvg{
+  fill:var(--primary-color) !important;
+  stroke: var(--primary-color) !important;
 }

@@ -44,7 +44,7 @@
               VISIBILITY_ENUM['LABEL_WITH_COLON_AND_VALUE']))
       "
       style="
-        font-size: 12px;
+        font-size: var(--H3);
         display: flex;
         padding-right: 4px;
         font-family: inherit;
@@ -77,6 +77,11 @@
     ></mat-icon>
   </div>
 
+  <div class="form-field-overlay" [ngClass]="{
+    disabled:
+    (element.edit && !element.edit?.isEditable) ||
+    (magicModeEnabled && !inMagicModal)}">
+  
   <!-- [customStyle]="element['1240']" -->
   <mat-form-field
     *ngIf="
@@ -138,7 +143,7 @@
           <div class="containerIcon">
             <i
               class="fa-solid iconClass"
-              style="color: #6c757d; font-size: 14px"
+              style="color: #6c757d; font-size: var(--H2)"
               [ngClass]="element.fValue ? 'fa-' + element.fValue : 'question'"
             ></i>
           </div>
@@ -214,7 +219,7 @@
                   ></mat-icon> -->
                   <div class="containerIcon">
                     <app-font-awesome-icon
-                      style="font-size: 14px"
+                      style="font-size: var(--H2)"
                       [element]="{
                         '1240': { fValue: data.fIcon ? data.fIcon : data.key },
                       }"
@@ -242,4 +247,6 @@
       ></mat-icon>
     </div>
   </mat-form-field>
+
+  </div>
 </div>

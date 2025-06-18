@@ -5,7 +5,7 @@
   margin-bottom: -6px;
   border: none !important;
   outline: none;
-  font-size: 12px;
+  font-size: var(--H3);
   padding-top: 8px;
 }
 
@@ -80,7 +80,7 @@
   padding: 4px 8px;
   background-color: #f1f1f1; /* Light gray background for chips */
   border-radius: 16px;
-  font-size: 12px;
+  font-size: var(--H3);
   pointer-events: auto; /* Allow interaction with the chips */
 }
 
@@ -89,7 +89,7 @@
   margin-right: 8px;
   // font-weight: bold;
   color: #212529;
-  font-size: 12px;
+  font-size: var(--H3);
   margin-left: 8px;
 }
 
@@ -97,7 +97,7 @@
 .chip-input {
   border: none;
   background: transparent;
-  font-size: 12px;
+  font-size: var(--H3);
   padding: 4px 6px;
   width: auto;
   // min-width: 5ch; /* minimum width */
@@ -121,7 +121,7 @@
 
 /* Remove icon for chips */
 .mat-icon[matChipRemove] {
-  font-size: 14px;
+  font-size: var(--H2);
   color: #6c757d;
   // height: 100% !important;
   height: 16px;
@@ -190,7 +190,8 @@
   background: white !important;
 }
 ::ng-deep .matFormClass .mat-mdc-text-field-wrapper {
-  background-color: white !important;
+  // background-color: white !important;
+  background-color: var(--atomic-component-menu-background) !important;
   width: 98% !important;
   margin-left: 6px;
   padding: 0 4px;
@@ -204,7 +205,7 @@
   height: 100px !important;
 }
 .inputClass {
-  font-size: 12px !important;
+  font-size: var(--H3) !important;
   margin-bottom: 4px;
   margin-top: 2px;
   // height: 0 !important;
@@ -246,3 +247,6 @@
 .filterIconDisable {
   cursor: not-allowed !important;
 }
+
+
+

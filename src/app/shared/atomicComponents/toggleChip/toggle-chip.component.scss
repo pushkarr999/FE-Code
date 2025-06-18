@@ -26,7 +26,7 @@
 
 .custom-boolean-chip {
   display: flex;
-  border: 1px solid var(--chip-border-color);
+  border: 1px solid var(--global-outline-color-enabled);
   border-radius: 1rem;
   padding: 0rem 0.75rem;
   // background-color: var(--chip-background-color);
@@ -40,22 +40,23 @@
   -webkit-user-select: none; /* For Safari */
   -moz-user-select: none; /* For Firefox */
   -ms-user-select: none; /* For Internet Explorer */
+  // background-color: var(--atomic-component-background);
 }
 
 .custom-boolean-chip:hover {
-  background-color: var(--chip-hover-color);
+  // background-color: var(--chip-hover-color);
   cursor: pointer;
 }
 .custom-boolean-chip:active {
-  background-color: #e9ecef;
+  // background-color: #e9ecef;
   cursor: pointer;
 }
 .disabled:hover {
-  background-color: var(--chip-background-color);
+  // background-color: var(--chip-background-color);
   cursor: not-allowed;
 }
 .disabled:active {
-  background-color: var(--chip-background-color);
+  // background-color: var(--chip-background-color);
   cursor: not-allowed;
 }
 
@@ -87,7 +88,7 @@ p {
   font-family: Poppins;
   color: #6c757d;
   color: var(--global-label-color);
-  font-size: 0.75rem;
+  font-size: var(--H3);
   .Label {
     // position: fixed;
     margin-right: 4px;
@@ -108,4 +109,40 @@ p {
   font-family: inherit;
   color: inherit;
   font-size: inherit;
+}
+
+
+
+
+.form-field-overlay {
+  position: relative;
+  display: inline-block;
+
+  .custom-boolean-chip {
+    // width: 100%;
+    background-color: var(--atomic-component-background) !important; // remove Angular Material fill color
+    // border-radius: 4px;
+  }
+
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-color: #000000;
+    opacity: 0;
+    pointer-events: none;
+    border-radius: 1rem;
+    z-index: 3;
+    transition: opacity 0.1s ease;
+  }
+
+
+  // Apply only if mat-form-field is NOT disabled
+  &:not(.disabled):hover::after {
+    opacity: 0.08;
+  }
+
+  &:not(.disabled):active::after {
+    opacity: 0.16;
+  }
 }

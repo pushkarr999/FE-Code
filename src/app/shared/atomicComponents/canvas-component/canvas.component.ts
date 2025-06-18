@@ -40,7 +40,7 @@ export class CanvasComponent implements OnInit, OnDestroy, AfterViewInit {
   @Input() element: FieldInterface = {
     name: 'Graphical Component',
   };
-  svgUrl = `url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 132 50'><rect width='106' height='34' y='10' x='14' rx='4' fill='%23e5f1fa'/></svg>")`;
+  // svgUrl = `url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 132 50'><rect width='106' height='34' y='10' x='14' rx='4' fill='%23e5f1fa'/></svg>")`;
   @Input() isMagicModal = false;
   isLoading: boolean = false;
   DEFAULT_WIDGET_DIMENSIONS_RESTRICTIONS =
@@ -162,9 +162,9 @@ export class CanvasComponent implements OnInit, OnDestroy, AfterViewInit {
             this.element.childs[key + Math.random() * 1000] = addWidget[key];
         });
       });
-    window.addEventListener('resize', () =>
-      this.updateSvgBackgroundSize(this.grid)
-    );
+    // window.addEventListener('resize', () =>
+    //   this.updateSvgBackgroundSize(this.grid)
+    // );
   }
   ngOnDestroy(): void {
     this.addWidgetListener?.unsubscribe();
@@ -180,7 +180,7 @@ export class CanvasComponent implements OnInit, OnDestroy, AfterViewInit {
   ngAfterViewInit(): void {
     this.initializeGridStack();
     setTimeout(() => {
-      this.updateSvgBackgroundSize(this.grid);
+      // this.updateSvgBackgroundSize(this.grid);
     }, 1000);
   }
   onSubmit(): void {}
@@ -266,7 +266,7 @@ export class CanvasComponent implements OnInit, OnDestroy, AfterViewInit {
 
   gridstackEventListener() {
     this.grid.on('change', (event: Event, items: GridStackNode[]) => {
-      this.updateSvgBackgroundSize(this.grid);
+      // this.updateSvgBackgroundSize(this.grid);
       console.log('These are change event');
       // window.dispatchEvent(new Event('resize'));
       let changedItems: any = {};
@@ -281,7 +281,7 @@ export class CanvasComponent implements OnInit, OnDestroy, AfterViewInit {
 
       this.canvasFieldChanged(changedItems);
     });
-    this.grid.on('resizestop', () => this.updateSvgBackgroundSize(this.grid));
+    // this.grid.on('resizestop', () => this.updateSvgBackgroundSize(this.grid));
   }
 
   canvasFieldChanged(changedItem: any) {
@@ -420,23 +420,23 @@ export class CanvasComponent implements OnInit, OnDestroy, AfterViewInit {
     return item.fieldviews_id;
   }
 
-  updateSvgBackgroundSize(grid: any) {
-    const container: any = document.querySelector('.grid-stack.canvasBody');
-    console.log('containerss before', container, grid);
+  // updateSvgBackgroundSize(grid: any) {
+  //   const container: any = document.querySelector('.grid-stack.canvasBody');
+  //   console.log('containerss before', container, grid);
 
-    if (!container || !grid) return;
+  //   if (!container || !grid) return;
 
-    const colCount = grid.getColumn();
-    const containerWidth = container.clientWidth;
+  //   const colCount = grid.getColumn();
+  //   const containerWidth = container.clientWidth;
 
-    const cellWidth = containerWidth / colCount;
-    const rowHeight = parseFloat(grid.opts.cellHeight) || 60;
+  //   const cellWidth = containerWidth / colCount;
+  //   const rowHeight = parseFloat(grid.opts.cellHeight) || 60;
 
-    console.log('containerss', container, grid, cellWidth, rowHeight);
+  //   console.log('containerss', container, grid, cellWidth, rowHeight);
 
-    // Set new background-size based on current cell size
-    container.style.backgroundSize = `${cellWidth}px ${rowHeight}px`;
-  }
+  //   // Set new background-size based on current cell size
+  //   container.style.backgroundSize = `${cellWidth}px ${rowHeight}px`;
+  // }
 
   //browser window event listener to update background size on resize
 }

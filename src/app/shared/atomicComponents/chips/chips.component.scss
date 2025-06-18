@@ -5,11 +5,11 @@
   justify-content: space-between;
   color: #6c757d;
   color: var(--global-label-color);
-  font-size: 0.75rem;
+  font-size: var(--H3);
   font-family: Poppins;
   .chipsLabel {
     // position: fixed;
-    // font-size: 0.75rem;
+    // font-size: var(--H3);
     font-size: inherit;
     // color: #6c757d;
     color: inherit;
@@ -77,7 +77,7 @@
   border-radius: 25px;
   margin: 0px 2px;
   height: 24px;
-  font-size: 12px;
+  font-size: var(--H3);
   padding-inline-start: 8px;
   // margin-top: 6px;
   font-family: inherit;
@@ -85,6 +85,7 @@
   // color: #495057;
   color: var(--global-value-color) !important;
   font-size: inherit;
+  background-color: var(--atomic-component-background); ;
 }
 .hovered {
   background-color: #f8f9fa;

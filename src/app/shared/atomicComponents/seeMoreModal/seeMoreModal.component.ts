@@ -87,9 +87,9 @@ export class SeeMoreModalComponent {
         width: '22px !important',
         height: '22px !important',
         color: '#6C757D',
-        '--button-background-color': '#fff',
-        '--button-hover-color': '#DEE2E6',
-        '--button-click-color': '#CED4DA',
+        '--button-background-color': 'var(--modal-header-color)',
+        // '--button-hover-color': '#DEE2E6',
+        // '--button-click-color': '#CED4DA',
       },
       // theme: {
       //   'background-color': '#282B2E',
@@ -113,6 +113,7 @@ export class SeeMoreModalComponent {
   addBtn = {
     1240: {
       name: 'Select',
+      isVisible:true,
       valRepresentation: 2,
       fIcon: 'selectSvg',
       edit: { isEditable: true },

@@ -16,7 +16,7 @@
         [svgIcon]="'buttonLoader'"
       ></mat-icon>
     </div>
-    <div class="pageSearchDiv">
+    <div class="pageSearchDiv" *ngIf="!isLoading">
       <app-filter
         [element]="filterElement"
         #searchBar

@@ -13,6 +13,12 @@ export class IconRegistryService {
   ) {}
   registerIconsFromSVG() {
     this.iconRegistry.addSvgIcon(
+      'fullscreenButton',
+      this.sanitizer.bypassSecurityTrustResourceUrl(
+        '../assets/images/fullscreenButton.svg', //svg resource
+      ),
+    );
+    this.iconRegistry.addSvgIcon(
       'downArrow2',
       this.sanitizer.bypassSecurityTrustResourceUrl(
         '../assets/images/downArrow2.svg', //svg resource

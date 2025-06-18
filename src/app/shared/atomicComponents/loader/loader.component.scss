@@ -41,7 +41,8 @@
   left: 49%;
   border-radius: 50%;
   border: 8px solid #0000;
-  border-right-color: #326ee9;
+  // border-right-color: #326ee9;
+  border-right-color: var(--global-loader-spinner-color);
   position: relative;
   animation: l24 1s infinite linear;
 }

@@ -60,9 +60,11 @@ export class DateTimePickerComponent
     // this.ngOnInit();
     // this.recalcFvalueOnchange()
   }
+  @Input() inMagicModal!: boolean;
   @Input() tableInput!: any;
   @Output() valueChange = new EventEmitter<any>();
   VISIBILITY_ENUM = VISIBILITY_ENUM;
+  
 
   showDatepicker: boolean = true;
   validatedDate: boolean = true;

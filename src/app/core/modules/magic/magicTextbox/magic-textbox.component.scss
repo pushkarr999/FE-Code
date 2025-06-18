@@ -16,7 +16,7 @@
   }
   .magicTexboxLabel {
     // position: fixed;
-    font-size: 0.75rem;
+    font-size: var(--H3);
     margin-right: 4px;
     white-space: nowrap;
     width: 23ch;
@@ -113,7 +113,7 @@
   ::ng-deep .mdc-text-field--outlined .mdc-text-field__input {
     color: #e3e6e8 !important;
     line-height: 130%;
-    font-size: 12px;
+    font-size: var(--H3);
     font-family: var(--magic-font-family);
     caret-color: #adb5bd;
   }

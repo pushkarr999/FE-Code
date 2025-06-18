@@ -47,7 +47,7 @@
               VISIBILITY_ENUM['LABEL_WITH_COLON_AND_VALUE']))
       "
       style="
-        font-size: 12px;
+        font-size: var(--H3);
         display: flex;
         padding-right: 4px;
         font-family: inherit;
@@ -77,6 +77,11 @@
     ></mat-icon>
   </div>
 
+  <div class="form-field-overlay" [ngClass]="{
+    disabled:
+    (element.edit && !element.edit?.isEditable) ||
+    (magicModeEnabled && !inMagicModal)}">
+  
   <mat-form-field
     *ngIf="
       element &&
@@ -187,4 +192,6 @@
       autocomplete="off"
     />
   </mat-form-field>
+
+  </div>
 </div>

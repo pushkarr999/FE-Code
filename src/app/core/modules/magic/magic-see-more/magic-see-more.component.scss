@@ -11,7 +11,7 @@
   // background: #fff  ;
   background: var(--modal-header-color);
   font-family: Poppins;
-  font-size: 14px;
+  font-size: var(--H2);
   margin-bottom: 2px;
   font-weight: 500;
   line-height: 15.6px;
@@ -98,14 +98,14 @@
   width: 100%;
   .mat-mdc-header-cell {
     border: none !important;
-    font-size: 12px !important;
+    font-size: var(--H3) !important;
     font-family: "Poppins" !important;
     font-weight: 500 !important;
   }
 
   .mat-mdc-cell {
     border: none !important;
-    font-size: 12px !important;
+    font-size: var(--H3) !important;
     color: #6c757d;
     font-family: "Poppins" !important;
   }
@@ -119,7 +119,7 @@
   ); /* Change the background color of the table header */
   height: 32px; /* Set the height of the header row */
   color: white; /* Set header text color */
-  font-size: 12px !important;
+  font-size: var(--H3) !important;
   font-weight: bold;
   border: none !important;
   position: sticky;
@@ -129,7 +129,7 @@
 
 /* Customize the header cells */
 .custom-header-row .mat-header-cell {
-  font-size: 12px !important;
+  font-size: var(--H3) !important;
   border: none !important;
   text-align: center; /* Center the header content */
   padding: 16px; /* Add some padding for aesthetics */
@@ -138,12 +138,13 @@
 /* Customize the data rows */
 .custom-data-row {
   height: 32px; /* Set the height of data rows */
+  background: var(--table-body-bg-color);
 }
 
 .custom-data-row .mat-cell {
   text-align: left; /* Align cell text to the left */
   padding: 16px; /* Add padding for aesthetics */
-  font-size: 12px !important;
+  font-size: var(--H3) !important;
 }
 
 .custom-data-row:hover,
@@ -280,7 +281,7 @@ th.mat-header-cell mat-checkbox {
   justify-content: center;
   height: inherit;
   font-family: Poppins;
-  font-size: 12px;
+  font-size: var(--H3);
   font-weight: 400;
   line-height: 12px;
   text-align: left;
@@ -301,7 +302,7 @@ th.mat-header-cell mat-checkbox {
   border-radius: 25px;
   margin: 0px 2px;
   height: 20px;
-  font-size: 12px;
+  font-size: var(--H3);
   padding-inline-start: 8px;
   margin-top: 4px;
   position: absolute;

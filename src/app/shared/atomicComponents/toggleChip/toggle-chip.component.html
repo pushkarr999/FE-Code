@@ -61,7 +61,7 @@
             VISIBILITY_ENUM['LABEL_WITH_VALUE_AND_CAPTION'])
       "
       style="
-        font-size: 12px;
+        font-size: var(--H3);
         display: flex;
         align-items: center;
         padding-right: 4px;
@@ -102,20 +102,29 @@
           element.visibility !== VISIBILITY_ENUM['LABEL']))
     "
   >
-    <div
-      *ngIf="element.fType == 0"
-      class="custom-boolean-chip"
-      [ngClass]="{
-        disabled:
-          magicModeEnabled || (element.edit && !element.edit.isEditable),
-      }"
-      False
-      (click)="toggleChip(element)"
-    >
-      <!-- [customStyle]="element" -->
-      <div class="operator" style="color: inherit">
-        <p style="color: var(--global-value-color)">{{ captionLabel }}</p>
-      </div>
+
+  <div class="form-field-overlay" [ngClass]="{
+  disabled:
+  (element.edit && !element.edit?.isEditable) ||
+  (magicModeEnabled && !inMagicModal)}">
+  
+  <div
+    *ngIf="element.fType == 0"
+    class="custom-boolean-chip"
+    [ngClass]="{
+      disabled:
+        magicModeEnabled || (element.edit && !element.edit.isEditable),
+    }"
+    False
+    (click)="toggleChip(element)"
+  >
+    <!-- [customStyle]="element" -->
+    <div class="operator" style="color: inherit">
+      <p style="color: var(--global-value-color)">{{ captionLabel }}</p>
     </div>
+  </div>
+
+</div>
+
   </div>
 </div>

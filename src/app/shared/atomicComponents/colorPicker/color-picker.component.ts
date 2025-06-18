@@ -34,6 +34,7 @@ export class ColorPickerComponent implements ControlValueAccessor {
   @Input() element!: any;
   @Input() magicModeEnabled!: any;
   @Input() isGradient: boolean = false;
+  @Input() inMagicModal: boolean = false;
 
   displayLabel: string = '';
   menuOpened: boolean = false;

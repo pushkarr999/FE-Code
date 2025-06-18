@@ -81,7 +81,7 @@
     [ngClass]="isFullScreen ? 'fullScreenBody' : ''"
   >
     <app-ui-builder
-      [bgColor]="'#f6f9fc'"
+      [bgColor]="'var(--graphical-body-color)'"
       *ngIf="dashBoardViewMap && dashBoardViewMap.view"
       [gridsterPolicy]="dashBoardViewMap.view['body']"
       [unitOptions]="gridOptions"

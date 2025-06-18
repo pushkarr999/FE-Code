@@ -23,50 +23,53 @@
   >
     <!-- (click)="!magicModeEnabled ? callCta(element) : null" -->
     <!-- [expanded]="element.fValue" -->
-    <mat-expansion-panel-header
-      (click)="
-        magicModeEnabled || itemLimitExceeded || numberOfChilds == 0
-          ? callCta(element)
-          : openPanel($event)
-      "
-      class="expansionHeader"
-      [ngClass]="element.fValue ? 'expanded' : ''"
-    >
-      <mat-panel-title
-        style="gap: 8px"
-        [ngClass]="element.selected ? 'strokeClass' : 'iconRegular'"
+    <!-- <div class="expansion-overlay"> -->
+      <mat-expansion-panel-header
+        (click)="
+          magicModeEnabled || itemLimitExceeded || numberOfChilds == 0
+            ? callCta(element)
+            : openPanel($event)
+        "
+        class="expansionHeader"
+        [ngClass]="element.fValue ? 'expanded' : ''"
       >
-        <mat-icon
-          style="width: 16px; height: 16px"
-          [ngClass]="{ strokesClass: element.selected }"
-          [svgIcon]="element.fIcon ? element.fIcon : ''"
+        <mat-panel-title
+          style="gap: 8px"
+          [ngClass]="element.selected ? 'strokeClass' : 'iconRegular'"
         >
-        </mat-icon>
-        <!-- <app-icon [element]="appIcon" [selected]="element.selected"></app-icon> -->
-        <!-- (click)="callCta(element)" -->
-        <p
-          class="panelTitle"
-          [ngStyle]="{
-            color: element.selected ? '#326ee9' : 'var(--global-label-color)',
-            'font-weight': '500',
-          }"
-          [ngClass]="element.fValue ? 'expanded' : ''"
-        >
-          {{ element.name }}
-        </p>
-        <app-icon
-          *ngIf="!itemLimitExceeded || magicModeEnabled"
-          class="openIcon"
-          [element]="expansionPanelIcon"
-          [selected]="element.selected"
-        ></app-icon>
-      </mat-panel-title>
-    </mat-expansion-panel-header>
+          <mat-icon
+            style="width: 16px; height: 16px"
+            [ngClass]="{ strokesClass: element.selected }"
+            [svgIcon]="element.fIcon ? element.fIcon : ''"
+          >
+          </mat-icon>
+          <!-- <app-icon [element]="appIcon" [selected]="element.selected"></app-icon> -->
+          <!-- (click)="callCta(element)" -->
+          <p
+            class="panelTitle"
+            [ngStyle]="{
+              color: element.selected ? 'var(--primary-color)' : 'var(--global-label-color)',
+              'font-weight': '500',
+            }"
+            [ngClass]="element.fValue ? 'expanded' : ''"
+          >
+            {{ element.name }}
+          </p>
+          <app-icon
+            *ngIf="!itemLimitExceeded || magicModeEnabled"
+            class="openIcon"
+            [element]="expansionPanelIcon"
+            [selected]="element.selected"
+          ></app-icon>
+        </mat-panel-title>
+      </mat-expansion-panel-header>
+    <!-- </div> -->
+
     <ng-template matExpansionPanelContent>
       <div
         [id]="element._id"
         class="accordion"
-        style="background-color: #f7f7f7"
+        style="background-color:var(--navbar-modal-button-color)"
       >
         <!-- <div
             class="emptyState"

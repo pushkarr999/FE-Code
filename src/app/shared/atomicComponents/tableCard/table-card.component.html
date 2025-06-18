@@ -125,7 +125,7 @@
           element.headerContents == undefined
         "
         style="height: 48px; width: 100%"
-        [bgColor]="'white'"
+        [bgColor]="'var(--table-card-background)'"
         [gridsterPolicy]="gridstackPolicy['header']"
         [gridstackOptions]="gridstackHeaderOptions"
         [viewMap]="viewMap"
@@ -140,7 +140,7 @@
       <app-ui-builder
         *ngIf="gridstackPolicy && gridstackPolicy['body']"
         style="height: calc(100% - 48px); width: 100%"
-        [bgColor]="'white'"
+        [bgColor]="'var(--table-body-bg-color)'"
         [gridsterPolicy]="gridstackPolicy['body']"
         [gridstackOptions]="gridstackBodyOptions"
         [viewMap]="viewMap"

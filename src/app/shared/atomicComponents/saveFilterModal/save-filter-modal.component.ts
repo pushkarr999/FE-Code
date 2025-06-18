@@ -20,6 +20,7 @@ export class SaveFilterModalComponent {
     placeholder: 'Enter name',
     fValue: '',
     1240: {
+      isVisible:true,
       edit: { isEditable: true },
       visibility: 2,
     },
@@ -39,8 +40,10 @@ export class SaveFilterModalComponent {
         '--button-disabled-color': 'yellow  ',
       },
       fIcon: 'save',
-      valRepresentation: 2,
+      valRepresentation: 68,
     },
+    name: 'Save',
+    key: 'saveCurrentFilter',
   };
   modalClose() {
     this.dialogRef.close();

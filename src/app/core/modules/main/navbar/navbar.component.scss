@@ -100,11 +100,13 @@
 }
 /* Track */
 ::-webkit-scrollbar-track {
-  background: white;
+  // background: white;
+  background: var(--navbar-scroll-background);
+
 }
 /* Handle */
 ::-webkit-scrollbar-thumb {
-  background: #e1e4ea;
+  background: var(--navbar-scroll-thumb-color);
   border-radius: 12px;
 }
 

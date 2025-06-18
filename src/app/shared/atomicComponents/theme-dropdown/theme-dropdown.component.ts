@@ -25,6 +25,7 @@ import { arraysAreDifferent } from 'src/app/utilities/helpers';
 export class ThemeDropdownComponent implements OnChanges, ControlValueAccessor {
   @Input() element!: any;
   @Input() magicModeEnabled!: any;
+  @Input() inMagicModal!: boolean;
 
   REV_VAL_REPRESENTATION = REV_VAL_REPRESENTATION;
   VISIBILITY_ENUM = VISIBILITY_ENUM;

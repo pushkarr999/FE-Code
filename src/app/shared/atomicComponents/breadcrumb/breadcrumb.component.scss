@@ -19,7 +19,7 @@
 .leadingCrumb {
   color: var(--primary-color);
   font-weight: 500;
-  font-size: 0.75rem;
+  font-size: var(--H3);
   line-height: 0.975rem;
   cursor: default;
 }
@@ -27,13 +27,13 @@
 .trailingCrumb {
   color: var(--text-body-5-color);
   font-weight: 400;
-  font-size: 0.75rem;
+  font-size: var(--H3);
   line-height: 0.975rem;
 }
 .accordionCrumb {
   color: var(--text-body-5-color);
   font-weight: 400;
-  font-size: 0.75rem;
+  font-size: var(--H3);
   line-height: 0.975rem;
   cursor: default;
 }
@@ -65,7 +65,7 @@
   display: block;
   color: var(--text-body-6-color);
   font-weight: 400;
-  font-size: 0.75rem;
+  font-size: var(--H3);
   line-height: 0.975rem;
 }
 

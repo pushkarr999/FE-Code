@@ -43,7 +43,7 @@
               VISIBILITY_ENUM['LABEL_WITH_COLON_AND_VALUE']))
       "
       style="
-        font-size: 12px;
+        font-size: var(--H3);
         display: flex;
         padding-right: 4px;
         font-family: inherit;
@@ -111,12 +111,21 @@
       +{{ element.fValue?.length - 1 }}
     </p>
 
-    <mat-icon
-      (click)="openModal()"
-      [svgIcon]="'upload'"
-      class="fileIcons"
-      [ngStyle]="{ cursor: magicModeEnabled ? 'not-allowed' : 'pointer' }"
-      style="width: 24px; height: 24px; margin-left: 8px"
-    ></mat-icon>
+    <div class="icon-field-overlay" [ngClass]="{
+      disabled:
+      (element.edit && !element.edit?.isEditable) ||
+      (magicModeEnabled && !inMagicModal)}">
+
+      <mat-icon
+        (click)="openModal()"
+        [svgIcon]="'upload'"
+        class="fileIcons"
+        [ngStyle]="{ cursor: magicModeEnabled ? 'not-allowed' : 'pointer' }"
+        style="width: 24px; height: 24px;"
+      ></mat-icon>
+
+
+    </div>
+
   </div>
 </div>

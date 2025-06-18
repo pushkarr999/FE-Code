@@ -16,7 +16,7 @@
     .header {
       //styleName: title;
       font-family: Poppins;
-      font-size: 14px;
+      font-size: var(--H2);
       font-weight: 600;
       line-height: 21px;
       text-align: left;
@@ -26,7 +26,7 @@
     .subtitle {
       //styleName: body-regular;
       font-family: Poppins;
-      font-size: 12px;
+      font-size: var(--H3);
       font-weight: 400;
       line-height: 130%;
       text-align: left;
@@ -37,7 +37,7 @@
       margin-bottom: 1.5rem;
       //styleName: body-regular;
       font-family: Poppins;
-      font-size: 12px;
+      font-size: var(--H3);
       font-weight: 400;
       line-height: 130%;
       text-align: left;
@@ -45,7 +45,7 @@
       .expiryTime {
         //styleName: body-bold;
         font-family: Poppins;
-        font-size: 12px;
+        font-size: var(--H3);
         font-weight: 500;
         line-height: 130%;
         text-align: left;
@@ -54,7 +54,7 @@
     .resend {
       //styleName: body-bold;
       font-family: Poppins;
-      font-size: 12px;
+      font-size: var(--H3);
       font-weight: 500;
       line-height: 130%;
       text-align: left;
@@ -64,7 +64,7 @@
       .resendTime {
         //styleName: body-bold;
         font-family: Poppins;
-        font-size: 12px;
+        font-size: var(--H3);
         font-weight: 500;
         line-height: 130%;
         text-align: left;
@@ -85,7 +85,7 @@
     .couldntVerify {
       //styleName: title;
       font-family: Poppins;
-      font-size: 14px;
+      font-size: var(--H2);
       font-weight: 600;
       line-height: 21px;
       text-align: center;
@@ -96,7 +96,7 @@
     .errorMessage {
       //styleName: body-regular;
       font-family: Poppins;
-      font-size: 12px;
+      font-size: var(--H3);
       font-weight: 400;
       line-height: 130%;
       text-align: center;
@@ -106,7 +106,7 @@
     .goBack {
       //styleName: body-bold;
       font-family: Poppins;
-      font-size: 12px;
+      font-size: var(--H3);
       font-weight: 500;
       line-height: 130%;
       text-align: left;
@@ -133,7 +133,7 @@
     .header {
       //styleName: title;
       font-family: Poppins;
-      font-size: 14px;
+      font-size: var(--H2);
       font-weight: 600;
       line-height: 21px;
       text-align: left;
@@ -144,7 +144,7 @@
     .subtitle {
       //styleName: body-regular;
       font-family: Poppins;
-      font-size: 12px;
+      font-size: var(--H3);
       font-weight: 400;
       line-height: 130%;
       text-align: left;
@@ -168,7 +168,7 @@
   .couldntVerify {
     //styleName: title;
     font-family: Poppins;
-    font-size: 14px;
+    font-size: var(--H2);
     font-weight: 600;
     line-height: 21px;
     text-align: center;
@@ -179,7 +179,7 @@
   .errorMessage {
     //styleName: body-regular;
     font-family: Poppins;
-    font-size: 12px;
+    font-size: var(--H3);
     font-weight: 400;
     line-height: 130%;
     text-align: center;
@@ -190,7 +190,7 @@
   .goBack {
     //styleName: body-bold;
     font-family: Poppins;
-    font-size: 12px;
+    font-size: var(--H3);
     font-weight: 500;
     line-height: 130%;
     text-align: left;

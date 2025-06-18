@@ -581,7 +581,7 @@ export class NavListButtonComponent {
         this.resourceId,
         this.child[eachChild]['_id']
       );
-      if (this.child[eachChild]['_id'] == this.resourceId) {
+      if (this.child[eachChild]['_id'] == this.resourceId && this.element.key == this.collection) {
         (this.child as any)[eachChild]['1240']['selected'] = true;
         console.log('This is the selected child', this.child[eachChild]);
       } else {

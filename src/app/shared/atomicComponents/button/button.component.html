@@ -26,22 +26,20 @@
     element['1240']?.selected ? 'strokeClass' : 'iconRegular',
     element.key == 'applyFilter'
       ? 'applyFilter'
-      : element.key == 'saveCurrentFilter'
-      ? 'save-current-filter'
       : element.key == 'clearFilter'
       ? 'clearFilter'
       : '',
-    VAL_REPRESENTATION[
-      element.valRepresentation || element['1240']?.valRepresentation
-    ] == 'MODAL_BUTTON'
+      VAL_REPRESENTATION[
+        element.valRepresentation || element['1240']?.valRepresentation
+      ] == 'MODAL_BUTTON'
       ? 'modalButton'
       : '',
-    isEditable() || element['1240']?.disabled ? 'disabledButton' : '',
-    isMagicMode && element['1240'] && !element['1240']?.isVisible
+      isEditable() || element['1240']?.disabled ? 'disabledButton' : '',
+      isMagicMode && element['1240'] && !element['1240']?.isVisible
       ? 'background-color-unset'
       : '',
-    VAL_REPRESENTATION[element['1240']?.valRepresentation] ==
-    'BLUE_FILLED_BUTTON'
+      VAL_REPRESENTATION[element['1240']?.valRepresentation] ==
+      'BLUE_FILLED_BUTTON'
       ? 'blueFilled'
       : '',
     VAL_REPRESENTATION[element['1240']?.valRepresentation] ==
@@ -50,8 +48,10 @@
       : ''
   ]"
 >
-  <!-- asd -->
-  <mat-icon
+<!-- : element.key == 'saveCurrentFilter'
+? 'save-current-filter' -->
+<!-- asd -->
+<mat-icon
     class="iconStyle"
     mat-icon-button
     style="z-index: 2"
@@ -67,28 +67,28 @@
     }"
     [ngClass]="{
       strokeClasss: element['1240']?.selected,
-      'save-button-color': element.key === 'saveCurrentFilter',
       closeButtonSize: ELEMENT_TYPES[elementType] === 'ICON_BUTTON',
     }"
     [ngStyle]="{
       fill:
-        VAL_REPRESENTATION[
-          element.valRepresentation || element['1240']?.valRepresentation
-        ] == 'MODAL_BUTTON'
-          ? 'var(--modal-body)'
-          : null,
+      VAL_REPRESENTATION[
+        element.valRepresentation || element['1240']?.valRepresentation
+      ] == 'MODAL_BUTTON'
+      ? 'var(--modal-body)'
+      : null,
       stroke:
-        VAL_REPRESENTATION[
-          element.valRepresentation || element['1240']?.valRepresentation
-        ] == 'MODAL_BUTTON'
+      VAL_REPRESENTATION[
+        element.valRepresentation || element['1240']?.valRepresentation
+      ] == 'MODAL_BUTTON'
           ? 'var(--modal-body)'
           : null,
     }"
   ></mat-icon>
-
+  <!-- 'save-button-color': element.key === 'saveCurrentFilter', -->
+  
   <p
-    *ngIf="element.name !== undefined && !isLoading"
-    class="labelButton"
+  *ngIf="element.name !== undefined && !isLoading"
+  class="labelButton"
     style="position: relative; z-index: 2"
     [ngStyle]="{
       'font-weight':
@@ -101,7 +101,7 @@
     [ngClass]="[
       ELEMENT_TYPES[elementType] === 'ICON_BUTTON' ? 'closeButton' : '',
       element['1240']?.selected ? 'strokeClass' : 'iconRegular',
-      element.key === 'applyFilter' || element.key === 'saveCurrentFilter'
+      element.key === 'applyFilter' 
         ? 'button-text-color'
         : '',
       insideAccordion ? 'accordionButton' : '',
@@ -110,6 +110,7 @@
     #labelContent
     [customToolTip]="tooltipText != undefined ? tooltipText : ''"
   >
+  <!-- || element.key === 'saveCurrentFilter' -->
     <!-- && !element['1240']?.selected -->
     {{ element.name }}
   </p>
@@ -238,11 +239,21 @@
   [ngClass]="{
     'background-color-unset':
       isMagicMode && element['1240'] && !element['1240']?.isVisible,
+      blueFilled:
+      VAL_REPRESENTATION[element['1240']?.valRepresentation] ==
+      'BLUE_FILLED_BUTTON',
+      blueOutline:
+      VAL_REPRESENTATION[element['1240']?.valRepresentation] ==
+      'BLUE_OUTLINE_BUTTON',
   }"
 >
   <mat-icon
     class="iconStyle"
     mat-icon-button
+    [ngClass]="{
+    blueOutlineSvg:
+      VAL_REPRESENTATION[element['1240']?.valRepresentation] ==
+      'BLUE_OUTLINE_BUTTON',}"
     [svgIcon]="element['1240']?.fIcon"
     *ngIf="element['1240']?.fIcon"
   ></mat-icon>
@@ -270,6 +281,7 @@
 
     <app-ui-builder
       *ngIf="element['1240']?.childs != undefined && isMenuOpen"
+      
       style="height: 32px; width: 112px"
       class="heightClass"
       [gridsterPolicy]="element['1240']?.childs"

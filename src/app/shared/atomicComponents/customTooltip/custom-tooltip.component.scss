@@ -16,7 +16,7 @@
   max-height: 10rem;
   .tooltipText {
     // box-sizing: 0px 4px 4px 0px #ffffff40 inset;
-    font-size: 0.75rem;
+    font-size: var(--H3);
     font-family: "Poppins";
     // text-wrap: nowrap;
 
@@ -32,7 +32,7 @@
   .title {
     //styleName: text-body-bold;
     font-family: Poppins;
-    font-size: 0.75rem;
+    font-size: var(--H3);
     font-weight: 500;
     line-height: 130%;
     text-align: left;
@@ -47,7 +47,7 @@
   }
   .description {
     font-family: Poppins;
-    font-size: 0.75rem;
+    font-size: var(--H3);
     font-weight: 400;
     line-height: 130%;
     text-align: left;

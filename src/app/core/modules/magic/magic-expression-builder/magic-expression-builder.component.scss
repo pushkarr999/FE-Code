@@ -12,7 +12,7 @@
     }
     .matIcon {
       cursor: pointer;
-      font-size: 12px;
+      font-size: var(--H3);
     }
     .childExpression {
       margin-left: 2rem;
@@ -54,7 +54,7 @@
     .title {
       color: #e3e6e8;
       font-family: Poppins;
-      font-size: 12px;
+      font-size: var(--H3);
       font-weight: 500;
       text-align: left;
     }
@@ -75,7 +75,7 @@
       display: flex;
       align-items: center;
       gap: 0.5rem;
-      font-size: 12px;
+      font-size: var(--H3);
     }
   }
 }
@@ -94,7 +94,7 @@
     }
     .matIcon {
       cursor: pointer;
-      font-size: 12px;
+      font-size: var(--H3);
     }
     .childExpression {
       margin-left: 2rem;
@@ -113,7 +113,7 @@
     .title {
       color: #212529;
       font-family: Poppins;
-      font-size: 12px;
+      font-size: var(--H3);
       font-weight: 500;
       text-align: left;
     }
@@ -138,7 +138,7 @@
     .title {
       color: #e3e6e8;
       font-family: Poppins;
-      font-size: 12px;
+      font-size: var(--H3);
       font-weight: 500;
       text-align: left;
     }
@@ -159,7 +159,7 @@
       display: flex;
       align-items: center;
       // gap: 0.5rem; //?This added extra margin
-      font-size: 12px;
+      font-size: var(--H3);
     }
   }
 }
@@ -169,7 +169,7 @@
 
 .addNew {
   font-family: Poppins;
-  font-size: 12px;
+  font-size: var(--H3);
   font-weight: 400;
   text-align: left;
   color: #30d5c8;
@@ -183,7 +183,7 @@
 }
 .addNewUC {
   font-family: Poppins;
-  font-size: 12px;
+  font-size: var(--H3);
   font-weight: 400;
   text-align: left;
   color: #326ee9;
@@ -198,7 +198,7 @@
 
 .addNewUCEmpty {
   font-family: Poppins;
-  font-size: 12px;
+  font-size: var(--H3);
   font-weight: 400;
   text-align: left;
   color: #326ee9;

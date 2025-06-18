@@ -10,7 +10,7 @@
   font-family: Poppins;
   color: #6c757d;
   color: var(--global-label-color);
-  font-size: 0.75rem;
+  font-size: var(--H3);
 
   .Label {
     // position: fixed;
@@ -47,7 +47,7 @@
       color: var(--global-value-color);
       font-weight: 400;
       font-family: poppins;
-      font-size: 12px !important;
+      font-size: var(--H3) !important;
       height: 38px;
       padding-top: 2px;
       max-width: 23ch;
@@ -66,7 +66,7 @@
       color: var(--global-value-color);
       font-weight: 400;
       font-family: poppins;
-      font-size: 12px !important;
+      font-size: var(--H3) !important;
       height: 38px;
       padding-top: 2px;
       max-width: 23ch;
@@ -78,16 +78,17 @@
 
   // default
   ::ng-deep .mdc-form-field .mdc-radio__outer-circle {
-    border-color: #adb5bd !important;
+    border-color: var(--textbox-border-color) !important;
   }
 
   // hover
   ::ng-deep .mdc-form-field:hover:not(.disabled) .mdc-radio__background {
-    background-color: #f8f9fa !important;
+    // background-color: var(--atomic-component-background) !important;
+    filter: brightness(0.90) !important;
     border-radius: 50%;
   }
   ::ng-deep .mdc-form-field:hover:not(.disabled) .mdc-radio__outer-circle {
-    border-color: #adb5bd !important;
+    border-color: var(--textbox-border-hover-color) !important;
   }
 
   //disabled removing hover
@@ -107,7 +108,8 @@
 
   // click
   ::ng-deep .mdc-form-field:active:not(.disabled) .mdc-radio__background {
-    background-color: #e9ecef !important;
+    // background-color: #e9ecef !important;
+    filter: brightness(0.85) !important;
     border-radius: 50%;
   }
 
@@ -160,7 +162,7 @@
     .mdc-radio__native-control:enabled:checked
     + .mdc-radio__background
     .mdc-radio__outer-circle {
-    border-color: #326ee9 !important;
+    border-color: var(--radio-button-selected-color) !important;
   }
 
   ::ng-deep
@@ -169,7 +171,7 @@
     .mdc-radio__native-control:enabled:checked
     + .mdc-radio__background
     .mdc-radio__inner-circle {
-    border-color: #326ee9 !important;
+    border-color: var(--radio-button-selected-color) !important;
   }
 
   ::ng-deep .mat-mdc-radio-button.mat-accent {
@@ -215,6 +217,8 @@
     box-sizing: border-box;
     width: 16px;
     height: 16px;
+    background-color: var(--atomic-component-background) !important;
+    border-radius: 50%;
   }
   ::ng-deep .mat-mdc-radio-button {
     display: flex;
@@ -233,7 +237,7 @@
   display: flex;
   gap: 1rem;
   align-items: center;
-  font-size: 0.75rem;
+  font-size: var(--H3);
   color: #6c757d;
   // margin-right: 4px;
   white-space: nowrap;

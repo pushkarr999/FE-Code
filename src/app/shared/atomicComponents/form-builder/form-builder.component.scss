@@ -3,7 +3,8 @@
   width: 100%;
   box-shadow: 0px 0px 4px 0px #00000029;
   position: relative;
-  background: #ffffff;
+  // background: #ffffff;
+  background-color: var(--form-background-color);
 }
 .expansionClass {
   height: 15rem;
@@ -41,17 +42,34 @@
 }
 
 .formTitleNew {
-  // font-size: 0.75rem;
-  font-size: 12px;
+  // font-size: var(--H3);
+  font-size: var(--H3);
   font-weight: 600;
   line-height: 130%;
   // color: var(--body-title, #212529);
-  color: #181a1b;
+  color: var(--form-header-color);
 }
 
 .formIcons {
   display: flex;
   gap: 1rem;
+}
+.formButton{
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 1.5rem;
+  width: 1.5rem;
+  border-radius: 4px;
+  background-color: var(--form-background-color);
+  cursor: pointer;
+  transition: filter 0.1s ease-in-out;
+}
+.formButton:hover{
+  filter: brightness(0.90);
+}
+.formButton:active{
+  filter: brightness(0.85);
 }
 
 .formDiv {
@@ -93,19 +111,27 @@
   padding-left: 1rem;
   padding-top: 8px;
   // top: 150%;
-  font-size: 12px;
+  font-size: var(--H3);
   font-weight: 400;
   line-height: 130%;
   color: #adb5bd;
 }
 
 .buttonState:hover {
-  background-color: #f8f9fa;
+  // background-color: #f8f9fa;
+  // filter: brightness(0.95);
+  background: none;
+  border-radius: 4px;
 }
 
 .buttonState:active {
-  background-color: #e9ecef;
+  // filter: brightness(0.90);
+  // background-color: #e9ecef;
+  background: none;
+  border-radius: 4px;
 }
+
+
 
 .overlayLoader {
   width: 50px;

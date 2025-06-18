@@ -29,7 +29,7 @@ textarea {
   margin-top: 5px;
   color: #6c757d;
   font-weight: 400;
-  font-size: 12px;
+  font-size: var(--H3);
   background-color: transparent;
 }
 .labelAndIcon {
@@ -113,7 +113,7 @@ textarea {
     height: inherit;
   }
   ::ng-deep .mat-mdc-text-field-wrapper:hover:not(.mdc-text-field--disabled) {
-    background-color: var(--textbox-background-hover-color);
+    // background-color: var(--textbox-background-hover-color);
   }
 
   // ::ng-deep .mat-mdc-text-field-wrapper:hover:not(.disabled) {
@@ -142,7 +142,7 @@ textarea {
   min-width: 100%;
   max-width: 100%;
   justify-content: space-between;
-  font-size: 0.75rem;
+  font-size: var(--H3);
   color: #6c757d;
   color: var(--global-label-color);
   font-family: Poppins;
@@ -182,3 +182,42 @@ textarea {
 // .textAreaIcon.expression {
 //   left: 78%;
 // }
+
+
+
+
+
+
+
+.form-field-overlay {
+  position: relative;
+  display: inline-block;
+
+  mat-form-field {
+    width: 100%;
+    background-color: var(--atomic-component-background) !important; // remove Angular Material fill color
+    border-radius: 4px;
+  }
+
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-color: #000000;
+    opacity: 0;
+    pointer-events: none;
+    border-radius: 4px;
+    z-index: 3;
+    transition: opacity 0.1s ease;
+  }
+
+
+  // Apply only if mat-form-field is NOT disabled
+  &:not(.disabled):hover::after {
+    opacity: 0.08;
+  }
+
+  &:not(.disabled):active::after {
+    opacity: 0.16;
+  }
+}

@@ -3,19 +3,26 @@
   [ngClass]="{ 'margin-top-unset': element.page_type === 'group' }"
   [customStyle]="element"
 >
+<div class="icon-field-overlay" >
   <mat-icon
     (click)="goPreviousPage($event, startItemNo == 1)"
-    class="margin buttonState"
+    class="buttonState"
     [ngClass]="startItemNo <= 1 ? 'disabled' : 'navigation'"
     [svgIcon]="'paginatorPrevious'"
   ></mat-icon>
+</div>
+
   <div class="paginatorText">
     {{ startItemNo }}-{{ endItemNo }} / {{ itemCount }}
   </div>
-  <mat-icon
-    (click)="goNextPage($event, itemCount == endItemNo)"
-    [ngClass]="itemCount == endItemNo ? 'disabled' : 'navigation'"
-    [svgIcon]="'paginatorNext'"
-    class="buttonState"
-  ></mat-icon>
+
+  <div class="icon-field-overlay">
+    <mat-icon
+      (click)="goNextPage($event, itemCount == endItemNo)"
+      [ngClass]="itemCount == endItemNo ? 'disabled' : 'navigation'"
+      [svgIcon]="'paginatorNext'"
+      class="buttonState"
+    ></mat-icon>
+  </div>
+
 </div>

@@ -160,7 +160,7 @@ export const makeHeaderPolicy = (
           };
         }
       }
-    } else if (key?.includes('save')) {
+    } else if (key?.includes('save' )&& !key?.includes('saveDashboard')) {
       if (!importCollection.includes(collection.name + '')) {
         console.log('$makeHeader ', collection);
         // field.name = 'Add';

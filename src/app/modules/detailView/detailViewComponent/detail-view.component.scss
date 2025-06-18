@@ -75,11 +75,11 @@
 .overlayDetailLoader {
   width: 50px;
   aspect-ratio: 1;
-  top: 40%;
-  left: 49%;
+  top: 44%;
+  left: 40%;
   border-radius: 50%;
   border: 8px solid #0000;
-  border-right-color: #326ee9;
+  border-right-color: var(--global-loader-spinner-color);
   position: relative;
   animation: l24 1s infinite linear;
   z-index: 1000000000;
@@ -109,4 +109,14 @@
   z-index: 3; //BECAUSE UI BUILDER has z-index=2
   height: 17rem;
   margin-bottom: 1rem;
+}
+
+.loaderBackground {
+  // position: fixed;
+  // top: 0;
+  // left: 0;
+  width: 100vw;
+  height: 100vh;
+  background-color: var(--global-loader-background);
+  z-index: 9999;
 }

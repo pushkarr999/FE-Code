@@ -64,16 +64,20 @@ input {
   height: 16px;
   border: 1px solid #adb5bd;
   cursor: pointer;
-  // background-color: #ccc; /* Change color as desired */
-  border-radius: 3px; /* Optional: Rounded corners */
+  background-color: var(--atomic-component-background); /* Change color as desired */
+  border-radius: 3px;
 }
 
 .checkbox-container .checkbox:hover:not(.disabled) {
-  background-color: #f8f9fa;
+  // background-color: #f8f9fa;
+  background-color: var(--atomic-component-background);
+  filter: brightness(0.9);
 }
 
 .checkbox-container .checkbox:active:not(.disabled) {
-  background-color: #e9ecef;
+  // background-color: #e9ecef;
+  background-color: var(--atomic-component-background);
+  filter: brightness(0.85);
 }
 
 /* Styling the custom checkbox when checked */
@@ -86,7 +90,7 @@ input {
 /* Styling the custom checkbox when checked with a checkmark */
 .checkbox-container input[type="checkbox"]:checked + .checkbox::after {
   // content: "\2713"; /* Unicode character for checkmark */
-  // font-size: 12px; /* Adjust size of checkmark */
+  // font-size: var(--H3); /* Adjust size of checkmark */
   // color: white; /* Change color of checkmark */
   position: absolute;
   // top: 50%;
@@ -123,7 +127,7 @@ input {
   // max-width: 47ch;
   // color: #6c757d;
   color: var(--global-label-color);
-  font-size: 0.75rem;
+  font-size: var(--H3);
   font-family: Poppins;
   // justify-content: space-between;
 }

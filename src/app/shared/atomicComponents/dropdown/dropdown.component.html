@@ -79,278 +79,288 @@
     ></mat-icon>
   </div>
   <!-- [customStyle]="element['1240']" -->
-  <mat-form-field
-    *ngIf="
-      element &&
-      ((element[1240] &&
-        element[1240].visibility !== undefined &&
-        element[1240].visibility != VISIBILITY_ENUM['LABEL']) ||
-        (element.visibility !== undefined &&
-          element.visibility != VISIBILITY_ENUM['LABEL']))
-    "
-    appearance="outline"
-    class="dropDownInputField"
-    [ngStyle]="{
-      cursor:
-        (element.edit && !element.edit?.isEditable) ||
-        (magicModeEnabled && !inMagicModal)
-          ? 'not-allowed'
-          : 'pointer',
-    }"
-    [ngClass]="{
-      disabled:
-        (element.edit && !element.edit?.isEditable) ||
-        magicModeEnabled ||
-        !inMagicModal,
-      maxWidth:
+  
+  <div class="form-field-overlay" [ngClass]="{
+    disabled:
+    (element.edit && !element.edit?.isEditable) ||
+    (magicModeEnabled && !inMagicModal)}">
+  
+    <mat-form-field
+      *ngIf="
         element &&
         ((element[1240] &&
           element[1240].visibility !== undefined &&
-          element[1240].visibility != VISIBILITY_ENUM['VALUE']) ||
+          element[1240].visibility != VISIBILITY_ENUM['LABEL']) ||
           (element.visibility !== undefined &&
-            element.visibility != VISIBILITY_ENUM['VALUE'])),
-    }"
-  >
-    <!-- <div *ngFor="let data of element.valueOptions"> -->
-
-    <!-- value:{{data[keyToMap]}}</div> -->
-    <div class="dropdown">
-      <mat-select
-        class="userConsoleDropdown"
-        panelClass="userConsoleDropdown"
-        #select="matSelect"
-        #dropdown
-        ngDefaultControl
-        [disabled]="
+            element.visibility != VISIBILITY_ENUM['LABEL']))
+      "
+      appearance="outline"
+      class="dropDownInputField"
+      [ngStyle]="{
+        cursor:
           (element.edit && !element.edit?.isEditable) ||
-          (magicModeEnabled && !inMagicModal) ||
-          isEditable() ||
-          !hasAccess()
-        "
-        [(ngModel)]="dropdownValue"
-        (opened)="callAPI(element, true)"
-        (click)="startLoader()"
-        (closed)="onClose()"
-        (selectionChange)="selectionChange($event, element)"
-        [placeholder]="
-          element.placeHolder != undefined ? element.placeHolder + '' : ''
-        "
-        [multiple]="
-          element.fType == 6 ||
-          element.fType == 8 ||
-          (element &&
-            element['1240'] &&
-            element['1240'].valRepresentation == 39)
-        "
-        disableRipple
-      >
-        <!-- Customize the display of the selected option -->
-        <mat-select-trigger
-          *ngIf="
-            dropdownValue &&
-            element &&
-            element['1240'] &&
-            element['1240'].valRepresentation == 42
+          (magicModeEnabled && !inMagicModal)
+            ? 'not-allowed'
+            : 'pointer',
+      }"
+      [ngClass]="{
+        disabled:
+          (element.edit && !element.edit?.isEditable) ||
+          magicModeEnabled ||
+          !inMagicModal,
+        maxWidth:
+          element &&
+          ((element[1240] &&
+            element[1240].visibility !== undefined &&
+            element[1240].visibility != VISIBILITY_ENUM['VALUE']) ||
+            (element.visibility !== undefined &&
+              element.visibility != VISIBILITY_ENUM['VALUE'])),
+      }"
+    >
+      <!-- <div *ngFor="let data of element.valueOptions"> -->
+  
+      <!-- value:{{data[keyToMap]}}</div> -->
+      <div class="dropdown">
+        <mat-select
+          class="userConsoleDropdown"
+          panelClass="userConsoleDropdown"
+          #select="matSelect"
+          #dropdown
+          ngDefaultControl
+          [disabled]="
+            (element.edit && !element.edit?.isEditable) ||
+            (magicModeEnabled && !inMagicModal) ||
+            isEditable() ||
+            !hasAccess()
           "
-          class="matSelectTrigger"
+          [(ngModel)]="dropdownValue"
+          (opened)="callAPI(element, true)"
+          (click)="startLoader()"
+          (closed)="onClose()"
+          (selectionChange)="selectionChange($event, element)"
+          [placeholder]="
+            element.placeHolder != undefined ? element.placeHolder + '' : ''
+          "
+          [multiple]="
+            element.fType == 6 ||
+            element.fType == 8 ||
+            (element &&
+              element['1240'] &&
+              element['1240'].valRepresentation == 39)
+          "
+          disableRipple
         >
-          <!-- Conditionally display the icon if available -->
-          <mat-icon
-            [svgIcon]="dropdownValue"
-            style="width: 1rem; height: 1rem; min-width: 1rem !important"
-          >
-          </mat-icon>
-          {{ dropdownValue }}
-        </mat-select-trigger>
-
-        <mat-select-trigger
-          *ngIf="!isDropdownValueArray && idNameMap[dropdownValue] == null"
-        >
-          --
-        </mat-select-trigger>
-
-        <!-- searchbar -->
-        <div class="searchBox" (click)="inputClicked($event)">
-          <div
+          <!-- Customize the display of the selected option -->
+          <mat-select-trigger
             *ngIf="
+              dropdownValue &&
               element &&
               element['1240'] &&
               element['1240'].valRepresentation == 42
             "
-            class="searchOption"
-            (click)="inputClicked($event)"
-            disableRipple
-            (click)="$event.stopPropagation()"
+            class="matSelectTrigger"
+          >
+            <!-- Conditionally display the icon if available -->
+            <mat-icon
+              [svgIcon]="dropdownValue"
+              style="width: 1rem; height: 1rem; min-width: 1rem !important"
+            >
+            </mat-icon>
+            {{ dropdownValue }}
+          </mat-select-trigger>
+  
+          <mat-select-trigger
+            *ngIf="!isDropdownValueArray && idNameMap[dropdownValue] == null"
+          >
+            --
+          </mat-select-trigger>
+  
+          <!-- searchbar -->
+          <div class="searchBox" (click)="inputClicked($event)">
+            <div
+              *ngIf="
+                element &&
+                element['1240'] &&
+                element['1240'].valRepresentation == 42
+              "
+              class="searchOption"
+              (click)="inputClicked($event)"
+              disableRipple
+              (click)="$event.stopPropagation()"
+            >
+              <mat-icon
+                *ngIf="1"
+                class="searchIcon"
+                [svgIcon]="'search'"
+              ></mat-icon>
+              <input
+                type="text"
+                class="searchInput"
+                placeholder="Search"
+                [(ngModel)]="searchQuery"
+                (ngModelChange)="filterOptions($event)"
+                (click)="inputClicked($event)"
+              />
+            </div>
+          </div>
+  
+          <!-- *ngIf="element?.valueOptions?.length == 0 && !isLoading && isError" -->
+          <div
+            *ngIf="!isLoading"
+            value="null"
+            class="matOptions {{
+              !isLoading && element.valueOptions?.length != 0
+                ? 'display-none'
+                : 'display-flex'
+            }}"
+            disabled
+            aria-disabled="true"
           >
             <mat-icon
-              *ngIf="1"
-              class="searchIcon"
-              [svgIcon]="'search'"
+              *ngIf="isLoading"
+              class="iconStyle buttonLoader"
+              [svgIcon]="'buttonLoader'"
             ></mat-icon>
-            <input
-              type="text"
-              class="searchInput"
-              placeholder="Search"
-              [(ngModel)]="searchQuery"
-              (ngModelChange)="filterOptions($event)"
-              (click)="inputClicked($event)"
-            />
+            <span
+              *ngIf="element?.valueOptions?.length == 0 && !isLoading"
+              class="no-data"
+              >No Data</span
+            >
           </div>
-        </div>
-
-        <!-- *ngIf="element?.valueOptions?.length == 0 && !isLoading && isError" -->
-        <mat-option
-          *ngIf="!isLoading"
-          value="null"
-          class="matOptions {{
-            !isLoading && element.valueOptions?.length != 0
-              ? 'display-none'
-              : 'display-flex'
-          }}"
-          disabled
-        >
-          <mat-icon
-            *ngIf="isLoading"
-            class="iconStyle buttonLoader"
-            [svgIcon]="'buttonLoader'"
-          ></mat-icon>
-          <span
-            *ngIf="element?.valueOptions?.length == 0 && !isLoading"
-            class="no-data"
-            >No Data</span
-          >
-        </mat-option>
-
-        <div
-          *ngIf="
-            element.valueOptions &&
-            element &&
-            element['1240'] &&
-            element['1240'].valRepresentation != 42
-          "
-          [ngClass]="!isDropdownLoaded ? 'hideOption' : ''"
-        >
-          <!-- Show the selected options first -->
-
-          <ng-container
+  
+          <div
             *ngIf="
-              (isDropdownValueArray &&
-                dropdownValue &&
-                dropdownValue.length > 0) ||
-              (!isDropdownValueArray && dropdownValue)
+              element.valueOptions &&
+              element &&
+              element['1240'] &&
+              element['1240'].valRepresentation != 42
             "
+            [ngClass]="!isDropdownLoaded ? 'hideOption' : ''"
           >
-            <!-- Handle single selection ftype -->
-            <mat-option [value]="dropdownValue" *ngIf="!isDropdownValueArray">
-              {{ idNameMap[dropdownValue] || "--" }}
-            </mat-option>
-
-            <!-- Handle multiple selection ftype -->
-            <div
-              *ngFor="
-                let selectedKey of isDropdownValueArray ? dropdownValue : [];
-                let j = index
+            <!-- Show the selected options first -->
+  
+            <ng-container
+              *ngIf="
+                (isDropdownValueArray &&
+                  dropdownValue &&
+                  dropdownValue.length > 0) ||
+                (!isDropdownValueArray && dropdownValue)
               "
             >
-              <mat-option *ngIf="j < 6" [value]="selectedKey">
-                {{ idNameMap[selectedKey] || "--" }}
+              <!-- Handle single selection ftype -->
+              <mat-option [value]="dropdownValue" *ngIf="!isDropdownValueArray">
+                {{ idNameMap[dropdownValue] || "--" }}
+              </mat-option>
+  
+              <!-- Handle multiple selection ftype -->
+              <div
+                *ngFor="
+                  let selectedKey of isDropdownValueArray ? dropdownValue : [];
+                  let j = index
+                "
+              >
+                <mat-option *ngIf="j < 6" [value]="selectedKey">
+                  {{ idNameMap[selectedKey] || "--" }}
+                </mat-option>
+              </div>
+            </ng-container>
+  
+            <div *ngFor="let data of unselectedOptions; let i = index">
+              <!-- {{data[keyToMap]}} -->
+              <mat-option
+                [value]="
+                  element.valueType != 0 ? data[keyToMap] + '' : data[keyToMap]
+                "
+                *ngIf="
+                  (data.label != '' || data.name != '') &&
+                  i <
+                    6 -
+                      (isDropdownValueArray
+                        ? dropdownValue?.length
+                        : dropdownValue != null
+                          ? 1
+                          : 0)
+                "
+              >
+                {{ data.label || data.name || "--" }}
               </mat-option>
             </div>
-          </ng-container>
-
-          <div *ngFor="let data of unselectedOptions; let i = index">
-            <!-- {{data[keyToMap]}} -->
-            <mat-option
-              [value]="
-                element.valueType != 0 ? data[keyToMap] + '' : data[keyToMap]
-              "
-              *ngIf="
-                (data.label != '' || data.name != '') &&
-                i <
-                  6 -
-                    (isDropdownValueArray
-                      ? dropdownValue?.length
-                      : dropdownValue != null
-                        ? 1
-                        : 0)
-              "
-            >
-              {{ data.label || data.name || "--" }}
-            </mat-option>
           </div>
-        </div>
-
-        <!-- for dropdown with icon -->
-        <!-- [ngStyle]="{'min-height': data.hidden? '0px !important': ''}" -->
-
-        <div
-          *ngIf="
-            element.valueOptions &&
-            element &&
-            element['1240'] &&
-            element['1240'].valRepresentation == 42
-          "
-          class="dropDownIconContainer"
-        >
-          <div *ngFor="let data of filteredOptions">
-            <mat-option
-              [value]="data[keyToMap]"
-              *ngIf="data.label != ''"
-              [ngClass]="data.hidden ? 'hide' : ''"
-            >
-              <div class="dropDownIconWithLabel">
-                <mat-icon
-                  class="iconInDropdown"
-                  [svgIcon]="data.fIcon ? data.fIcon : data.key"
-                ></mat-icon>
-                {{ data.label }}
-              </div>
-            </mat-option>
+  
+          <!-- for dropdown with icon -->
+          <!-- [ngStyle]="{'min-height': data.hidden? '0px !important': ''}" -->
+  
+          <div
+            *ngIf="
+              element.valueOptions &&
+              element &&
+              element['1240'] &&
+              element['1240'].valRepresentation == 42
+            "
+            class="dropDownIconContainer"
+          >
+            <div *ngFor="let data of filteredOptions">
+              <mat-option
+                [value]="data[keyToMap]"
+                *ngIf="data.label != ''"
+                [ngClass]="data.hidden ? 'hide' : ''"
+              >
+                <div class="dropDownIconWithLabel">
+                  <mat-icon
+                    class="iconInDropdown"
+                    [svgIcon]="data.fIcon ? data.fIcon : data.key"
+                  ></mat-icon>
+                  {{ data.label }}
+                </div>
+              </mat-option>
+            </div>
           </div>
-        </div>
-
-        <mat-option class="overlayContainer" *ngIf="!isDropdownLoaded">
-          <mat-icon class="buttonLoader" [svgIcon]="'buttonLoader'"></mat-icon>
-        </mat-option>
-
-        <!-- see more -->
+  
+          <mat-option class="overlayContainer" *ngIf="!isDropdownLoaded">
+            <mat-icon class="buttonLoader" [svgIcon]="'buttonLoader'"></mat-icon>
+          </mat-option>
+  
+          <!-- see more -->
+          <div
+            class="seeMore"
+            *ngIf="showSeeMore"
+            (click)="openSeeMoreModal(select)"
+          >
+            See More...
+          </div>
+        </mat-select>
         <div
-          class="seeMore"
-          *ngIf="showSeeMore"
-          (click)="openSeeMoreModal(select)"
+          style="display: flex; height: 24px; min-width: 0; align-items: center"
         >
-          See More...
-        </div>
-      </mat-select>
-      <div
-        style="display: flex; height: 24px; min-width: 0; align-items: center"
-      >
-        <div
-          class="deselect"
-          *ngIf="
-            dropdownValue != null &&
-            (element.fType == 4 || element.fType == 7 || element.fType == 0)
-          "
-          (click)="clearSelection($event)"
-        >
+          <div
+            class="deselect"
+            *ngIf="
+              dropdownValue != null &&
+              (element.fType == 4 || element.fType == 7 || element.fType == 0)
+            "
+            (click)="clearSelection($event)"
+          >
+            <mat-icon
+              class="dropdownIcon"
+              style="height: 24px; width: 6px; stroke: #969da3 !important"
+              [svgIcon]="'modalcross'"
+            ></mat-icon>
+          </div>
+  
           <mat-icon
             class="dropdownIcon"
-            style="height: 24px; width: 6px; stroke: #969da3 !important"
-            [svgIcon]="'modalcross'"
+            [ngClass]="{
+              dropDownOpen: !dropdown.panelOpen,
+              dropDownClose: dropdown.panelOpen,
+            }"
+            [svgIcon]="'down'"
           ></mat-icon>
         </div>
-
-        <mat-icon
-          class="dropdownIcon"
-          [ngClass]="{
-            dropDownOpen: !dropdown.panelOpen,
-            dropDownClose: dropdown.panelOpen,
-          }"
-          [svgIcon]="'down'"
-        ></mat-icon>
       </div>
-    </div>
-  </mat-form-field>
+    </mat-form-field>
+    
+  </div>
+
 </div>
 
 <div *ngIf="isIcon" class="iconDropdown" [customStyle]="element">

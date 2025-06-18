@@ -3,7 +3,7 @@
   max-width: 100%;
   justify-content: space-between;
   display: flex;
-  font-size: 0.75rem;
+  font-size: var(--H3);
   color: #6c757d;
   color: var(--global-label-color);
   font-family: Poppins;
@@ -28,7 +28,7 @@
 
   .labelWithIcon {
     // position: fixed;
-    // font-size: 0.75rem;
+    // font-size: var(--H3);
     // color: #6c757d;
     font-size: inherit;
     color: inherit;
@@ -85,7 +85,7 @@
   }
 
   .message {
-    font-size: 0.75rem;
+    font-size: var(--H3);
     color: #6c757d;
     margin-right: 4px;
     white-space: nowrap;
@@ -107,7 +107,7 @@
 .value {
   // color: #495057 !important;
   color: var(--global-value-color) !important;
-  font-size: 0.75rem;
+  font-size: var(--H3);
   color: inherit;
   font-family: inherit;
   font-size: inherit;

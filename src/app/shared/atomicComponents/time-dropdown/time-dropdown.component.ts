@@ -57,6 +57,7 @@ export class TimeDropdownComponent
       endDate: dayjs(),
     };
   }
+  @Input() inMagicModal!: boolean;
   @Input() parent!: string;
   @Input() element!: any;
   @Input() menuTrigger!: MatMenuTrigger;

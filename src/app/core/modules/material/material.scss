@@ -25,7 +25,7 @@
 }
 .mat-mdc-select-placeholder,
 .mat-mdc-select-value {
-  font-size: 0.75rem;
+  font-size: var(--H3);
 }
 
 .mat-mdc-option {
@@ -40,12 +40,12 @@
 
 .mat-mdc-option.mdc-list-item--selected:not(.mdc-list-item--disabled)
   .mdc-list-item__primary-text {
-  color: #326ee9 !important;
+  color: var(--atomic-component-menu-selected-font) !important;
 }
 .mat-mdc-option.mdc-list-item--selected:not(.mdc-list-item--disabled):not(
     .mat-mdc-option-multiple
   ) {
-  background-color: #e9ecef !important;
+  background-color: var(--atomic-component-menu-selected) !important;
 }
 .mat-mdc-option .mat-pseudo-checkbox-minimal {
   display: none;
@@ -90,7 +90,7 @@
 }
 
 .mat-mdc-option.mdc-list-item {
-  font-size: 0.75rem;
+  font-size: var(--H3);
 }
 .mdc-text-field--outlined {
   padding-left: 0.75rem !important;

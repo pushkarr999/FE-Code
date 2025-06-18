@@ -49,7 +49,7 @@
       table-layout: fixed; /* Prevent column resizing */
       border-spacing: 0;
       border-collapse: collapse;
-      font-size: 0.75rem; /* Reduce text size */
+      font-size: var(--H3); /* Reduce text size */
     }
 
     .custom-table th,
@@ -66,7 +66,7 @@
       overflow: hidden; /* Prevent content from overflowing */
       white-space: nowrap; /* Keep text in a single line */
       color: #6c757d;
-      font-size: 12px;
+      font-size: var(--H3);
       font-weight: 500;
     }
 
@@ -74,7 +74,7 @@
       background-color: #e7f0fa;
       font-weight: 600;
       color: #212529 !important;
-      font-size: 14px;
+      font-size: var(--H2);
       height: 40px !important;
     }
     .custom-table tr {
@@ -88,7 +88,7 @@
   }
 }
 .tableTitle {
-  font-size: 14px;
+  font-size: var(--H2);
   color: #212529;
   font-weight: 600;
 }

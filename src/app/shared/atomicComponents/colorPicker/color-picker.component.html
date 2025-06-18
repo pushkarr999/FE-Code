@@ -40,7 +40,7 @@
               VISIBILITY_ENUM['LABEL_WITH_COLON_AND_VALUE']))
       "
       style="
-        font-size: 12px;
+        font-size: var(--H3);
         display: flex;
         padding-right: 4px;
         font-family: inherit;
@@ -72,6 +72,11 @@
       [customToolTip]="element.help"
     ></mat-icon>
   </div>
+
+  <div class="form-field-overlay" [ngClass]="{
+    disabled:
+    (element.edit && !element.edit?.isEditable) ||
+    (magicModeEnabled && !inMagicModal)}">
 
   <mat-form-field
     [matMenuTriggerFor]="
@@ -148,6 +153,8 @@
       [svgIcon]="'down'"
     ></mat-icon>
   </mat-form-field>
+
+  </div>
 
   <mat-menu
     class="colorMatMenu"

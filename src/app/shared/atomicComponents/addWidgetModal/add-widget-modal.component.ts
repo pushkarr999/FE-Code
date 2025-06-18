@@ -71,21 +71,21 @@ export class AddWidgetModalComponent {
       '--button-click-color': '#CED4DA !important',
     },
     name: 'Add',
-    cta: {
-      click: {
-        type: 1,
-        detail: {
-          url: 'addResource',
-          view: 'detail',
-          data: {
-            params: {
-              resourceId: 'addResource',
-              collection: 'devices',
-            },
-          },
-        },
-      },
-    },
+    // cta: {
+    //   click: {
+    //     type: 1,
+    //     detail: {
+    //       url: 'addResource',
+    //       view: 'detail',
+    //       data: {
+    //         params: {
+    //           resourceId: 'addResource',
+    //           collection: 'devices',
+    //         },
+    //       },
+    //     },
+    //   },
+    // },
     edit: { isEditable: true },
     key: 'fields.addResource',
     _id: '00000000',

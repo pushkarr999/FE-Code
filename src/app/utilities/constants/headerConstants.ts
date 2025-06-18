@@ -6,7 +6,7 @@ export const LISTVIEW_FIELDVIEW: any = {
         'font-size': '16px !important',
         'font-weight': '500 !important',
         'line-height': '20.8px !important',
-        color: '#212529 !important',
+        color: 'var(--text-body-1-color) !important',
         'margin-right': '1.5rem !important',
         'margin-left': '1.5rem !important',
       },
@@ -35,7 +35,7 @@ export const LISTVIEW_FIELDVIEW: any = {
   },
   addButton: {
     '1240': {
-      valRepresentation: 2,
+      valRepresentation: 68,
       fIcon: 'addIcon',
       theme: {
         border: '#326EE9 1px solid !important',
@@ -90,7 +90,9 @@ export const LISTVIEW_FIELDVIEW: any = {
   actionButton: {
     access_view: true,
     name: 'Action',
+    // valRepresentation: 68,
     '1240': {
+    valRepresentation: 69,
       fIcon: 'settings',
       visible: {
         isVisible: true,
@@ -104,7 +106,7 @@ export const LISTVIEW_FIELDVIEW: any = {
         'font-family': 'Poppins',
         stroke: '#6C757D !important',
       },
-      isVisible: false,
+      isVisible: true,
     },
     cta: {
       click: {
@@ -243,7 +245,7 @@ export const GRAPHICAL_FIELVIEW: any = {
   },
   addWidget: {
     '1240': {
-      fIcon: 'fullscreen',
+      fIcon: 'fullscreenButton',
       visibility: 2,
       valRepresentation: 69,
       name: 'Add',
@@ -303,7 +305,7 @@ export const DETAIL_FIELDVIEW: any = {
         'margin-left': '1.5rem',
         'margin-right': '1.5rem',
       },
-      valRepresentation: 2,
+      valRepresentation: 68,
       isVisible: true,
       name: 'Save',
       cta: {
@@ -358,7 +360,7 @@ export const DETAIL_FIELDVIEW: any = {
   export: {
     name: 'Export',
     '1240': {
-      valRepresentation: 2,
+      valRepresentation: 69,
       visible: {
         isVisible: true,
       },
@@ -392,7 +394,7 @@ export const DETAIL_FIELDVIEW: any = {
           type: 0,
         },
       },
-      valRepresentation: 2,
+      valRepresentation: 69,
       fIcon: 'update',
       visible: {
         isVisible: true,
@@ -411,7 +413,7 @@ export const DETAIL_FIELDVIEW: any = {
   publishAsset: {
     name: 'Publish',
     '1240': {
-      valRepresentation: 2,
+      valRepresentation: 69,
       fIcon: 'publish',
       cta: {
         click: {
@@ -445,7 +447,7 @@ export const DETAIL_FIELDVIEW: any = {
   navigatetoDetail: {
     name: 'Detail',
     '1240': {
-      valRepresentation: 2,
+      valRepresentation: 69,
       visible: {
         isVisible: true,
       },
