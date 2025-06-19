@@ -124,7 +124,7 @@
         element.valRepresentation || element['1240']?.valRepresentation
       ] !== 'MODAL_BUTTON'
     " -->
-  <!-- <span class="overlay"> -->
+  <span class="overlay">
     <!-- &&
       (VAL_REPRESENTATION[
       element.valRepresentation || element['1240']?.valRepresentation
@@ -132,7 +132,7 @@
         VAL_REPRESENTATION[
         element.valRepresentation || element['1240']?.valRepresentation
       ] == 'BLUE_OUTLINE_BUTTON')" -->
-  <!-- </span> -->
+  </span>
 </button>
 <!-- {{element.stroke}} -->
 <label
@@ -216,7 +216,7 @@
           element.valRepresentation || element['1240']?.valRepresentation
         ] == 'BLUE_OUTLINE_BUTTON')
     " -->
-  <!-- <span class="overlay"> </span> -->
+  <span class="overlay"> </span>
 
   <mat-icon
     *ngIf="isLoading"
@@ -261,6 +261,10 @@
     mat-icon-button
     [svgIcon]="'downArrow'"
     *ngIf="element['1240']?.fIcon"
+    [ngClass]="{
+    blueOutlineSvg:
+      VAL_REPRESENTATION[element['1240']?.valRepresentation] ==
+      'BLUE_OUTLINE_BUTTON',}"
   ></mat-icon>
 </button>
 

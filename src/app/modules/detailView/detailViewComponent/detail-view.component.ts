@@ -500,44 +500,44 @@ export class DetailViewComponent implements OnInit, OnDestroy {
                 );
                 const runCodeForm = findObjectByKey(tabChilds, 'runCodeForm');
 
-                // setTimeout(() => {
-                //   console.log('CONTSINER ', element.value);
-                //   if (element?.value?.includes('00000001')) {
-                //     emailTemplateForm['1240'].isVisible = true;
-                //   } else {
-                //     emailTemplateForm['1240'].isVisible = false;
-                //   }
-                //   if (element?.value?.includes('00000002')) {
-                //     smstemplateForm['1240'].isVisible = true;
-                //   } else {
-                //     smstemplateForm['1240'].isVisible = false;
-                //   }
+                setTimeout(() => {
+                  console.log('CONTSINER ', element.value);
+                  if (element?.value?.includes('00000001')) {
+                    emailTemplateForm['1240'].isVisible = true;
+                  } else {
+                    emailTemplateForm['1240'].isVisible = false;
+                  }
+                  if (element?.value?.includes('00000002')) {
+                    smstemplateForm['1240'].isVisible = true;
+                  } else {
+                    smstemplateForm['1240'].isVisible = false;
+                  }
 
-                //   if (element?.value?.includes('00000003')) {
-                //     updateForm['1240'].isVisible = true;
-                //   } else {
-                //     updateForm['1240'].isVisible = false;
-                //   }
+                  if (element?.value?.includes('00000003')) {
+                    updateForm['1240'].isVisible = true;
+                  } else {
+                    updateForm['1240'].isVisible = false;
+                  }
 
-                //   if (element?.value?.includes('00000004')) {
-                //     createForm['1240'].isVisible = true;
-                //   } else {
-                //     createForm['1240'].isVisible = false;
-                //   }
-                //   if (element?.value?.includes('00000005')) {
-                //     runCodeForm['1240'].isVisible = true;
-                //   } else {
-                //     runCodeForm['1240'].isVisible = false;
-                //   }
-                //   this.commonService.setHardCodeAffected({
-                //     type: 'valuechange',
-                //     value: '',
-                //     key: element.changed,
-                //   });
-                //   // this.restoreLayoutOfTypePolicy();
-                // }, 0);
+                  if (element?.value?.includes('00000004')) {
+                    createForm['1240'].isVisible = true;
+                  } else {
+                    createForm['1240'].isVisible = false;
+                  }
+                  if (element?.value?.includes('00000005')) {
+                    runCodeForm['1240'].isVisible = true;
+                  } else {
+                    runCodeForm['1240'].isVisible = false;
+                  }
+                  this.commonService.setHardCodeAffected({
+                    type: 'valuechange',
+                    value: '',
+                    key: element.changed,
+                  });
+                  // this.restoreLayoutOfTypePolicy();
+                }, 0);
               } else if (element.changed == 'rType') {
-                let resExpr1Fields = findObjectByKey(
+                let noCondField = findObjectByKey(
                   this.genericGridsterPolicy['body'],
                   `noCond`,
                 );
@@ -545,10 +545,11 @@ export class DetailViewComponent implements OnInit, OnDestroy {
                   this.genericGridsterPolicy['body'],
                   `source`,
                 );
-                if (element.value == '2') {
-                  resExpr1Fields.edit.isEditable = true;
-                  resExpr1Fields['1240'].isVisible = true;
-                  sourceFields['1240'].isVisible = true;
+                if (element.value == '2') {//conditonal
+                  noCondField.edit.isEditable = true;
+                  sourceFields.edit.isEditable = true;
+                  // noCondField['1240'].isVisible = true;
+                  // sourceFields['1240'].isVisible = true;
 
                   const noOFConds = this.genericdata['noCond'];
                   console.log(
@@ -584,12 +585,13 @@ export class DetailViewComponent implements OnInit, OnDestroy {
                     key: 'kszxydqfeq',
                   });
                 } else {
-                  resExpr1Fields.edit.isEditable = false;
-                  resExpr1Fields['1240'].isVisible = false;
-                  sourceFields['1240'].isVisible = false;
+                  noCondField.edit.isEditable = false;
+                  sourceFields.edit.isEditable = false;
+                  // noCondField['1240'].isVisible = false;
+                  // sourceFields['1240'].isVisible = false;
                   if (element.type != 'load') {
-                    resExpr1Fields.fValue = 1;
-                    resExpr1Fields['1240'].fValue = 1;
+                    noCondField.fValue = 1;
+                    noCondField['1240'].fValue = 1;
                     sourceFields.fValue = '';
                     sourceFields['1240'].fValue = '';
                     let getNewFormValue =
@@ -636,20 +638,21 @@ export class DetailViewComponent implements OnInit, OnDestroy {
                   const childKeys = Object.keys(tabChilds);
                   childKeys.forEach((key: string, index) => {
                     tabChilds[key]['1240'].isVisible = index == 0;
+                    console.log('$tabchidls ',tabChilds[key]['1240'].isVisible,index);
                   });
-
                   this.commonService.setHardCodeAffected({
                     type: 'valuechange',
                     value: '',
                     childs:
-                      this.genericGridsterPolicy['body']['00030683']['1240']
+                      this.genericGridsterPolicy['body'][tabsId]['1240']
                         .childs,
                     key: 'kszxydqfeq',
                   });
                 }
                 setTimeout(() => {
                   this.restoreLayoutOfGenericPolicy();
-                }, 0);
+                  this.restoreLayoutOfTypePolicy();
+                }, 10);
               } else if (element.changed == 'source') {
                 if (isNotPresent(this.genericdata['source'])) {
                   return;

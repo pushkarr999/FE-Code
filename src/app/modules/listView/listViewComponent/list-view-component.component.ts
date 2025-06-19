@@ -1627,7 +1627,7 @@ export class ListViewComponent implements OnInit {
       deleteDialog.afterClosed().subscribe((result: any) => {
         let resourceIds = this.commonService.getDeleteTableItems();
         if (!!result && resourceIds.length != 0) {
-          console.log('table items', resourceIds);
+          console.log('table items', resourceIds,result);
           const userCredentials = this.commonService.getUserCredentials();
           if (result.element.key === 'removeAction') {
             let tableItemstobeDeleted = {
