@@ -456,8 +456,11 @@ export class DetailViewComponent implements OnInit, OnDestroy {
                 const tabChilds = this.genericGridsterPolicy['body'][tabsId]
                   .childs as any;
                 const childKeys = Object.keys(tabChilds);
+                const ruleType=findObjectByKey( this.genericGridsterPolicy['body'],'rType')
+                const value=ruleType.fValue==2?element.value:0
                 childKeys.forEach((key: string, index) => {
-                  tabChilds[key]['1240'].isVisible = index <= element.value;
+                  tabChilds[key]['1240'].isVisible = index <= value;
+                  console.log('$tabchidls '   , tabChilds[key]['1240'].isVisible ,index,element.value);
                 });
 
                 this.commonService.setHardCodeAffected({
@@ -589,7 +592,7 @@ export class DetailViewComponent implements OnInit, OnDestroy {
                   sourceFields.edit.isEditable = false;
                   // noCondField['1240'].isVisible = false;
                   // sourceFields['1240'].isVisible = false;
-                  if (element.type != 'load') {
+                  // if (element.type != 'load') {
                     noCondField.fValue = 1;
                     noCondField['1240'].fValue = 1;
                     sourceFields.fValue = '';
@@ -620,7 +623,7 @@ export class DetailViewComponent implements OnInit, OnDestroy {
                       value: 0,
                       key: 'noCond',
                     });
-                  }
+                  // }
                   let tabsId = '';
                   const bodyKeys = Object.keys(
                     this.genericGridsterPolicy['body'],

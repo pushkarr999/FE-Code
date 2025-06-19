@@ -64,14 +64,14 @@ export class PreviewWindowComponent {
             this.commonService,
           );
           if (key == 'cardIconV2') {
-            this.widgetInfo = this.commonService.getWidgetInformation();
+            this.widgetInfo = {...this.widgetInfo,...this.commonService.getWidgetInformation()};
             this.widgetInfo = { ...this.widgetInfo, ...value };
             this.isLoading = true;
 
             let element = findObjectByKey(this.element['body'], 'cardIconV2');
             console.log('trying to fine', element, value, this.widgetInfo);
 
-            this.widgetInfo.cardIconV2 = null;
+            // this.widgetInfo.cardIconV2 = null;
 
             element.fValue = value[key];
             element['1240'].fValue = value[key];
