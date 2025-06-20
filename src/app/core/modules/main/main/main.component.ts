@@ -157,7 +157,7 @@ export class MainComponent {
       .subscribe((element: string) => {
         console.log('getGridInitialized ', element);
         this.navlistInit++;
-        if (this.navListCount == this.navlistInit) {
+        if (this.navListCount <= this.navlistInit) {
           this.isLoading = false;
         }
       });
@@ -1448,7 +1448,7 @@ export class MainComponent {
         };
         if (
           (this.firstElement === null &&
-            currentChild.valRepresentation != 14) ||
+            currentChild.valRepresentation != 14 && currentChild.valRepresentation != 66 ) ||
           (this.firstElement != null &&
             currentChild.layout.y <
               (
@@ -1459,11 +1459,13 @@ export class MainComponent {
                   cols: number;
                 }
               ).y &&
-            currentChild.valRepresentation != 14) // CHECK IF ACCORDION && currentChild.valRepresentation != 14
+            currentChild.valRepresentation != 14 && currentChild.valRepresentation != 66) // CHECK IF ACCORDION && currentChild.valRepresentation != 14
         ) {
           //for filtering access/view
-          if (currentChild?.isVisible && currentChild.isVisible == true)
+          if (currentChild?.isVisible && currentChild.isVisible == true){
+            console.log('checking fiels',currentChild,currentChild.valRepresentation != 66,currentChild.valRepresentation)
             this.firstElement = currentChild;
+          }
         } else if (
           currentChild.valRepresentation === 14 &&
           currentChild['childs'] &&
@@ -1725,6 +1727,10 @@ export class MainComponent {
       magicModeAccess !== null &&
       magicModeAccess == true
     ) {
+
+      this.navlistInit = 0;
+      // this.navListCount = 0;
+
       if (!this.magicModeEnabled) {
         // this.developerModeEnabled = false;
         this.viewMapRecordField.fValue = false;
@@ -1825,6 +1831,8 @@ export class MainComponent {
 
   closeMagicMode() {
     if (this.magicModeEnabled) {
+      this.navlistInit = 0;
+      this.navListCount = 0;
       // Parse the current URL into an UrlTree object
       let urlTree = this.router.parseUrl(this.router.url);
       // history.pushState(null, '', window.location.href)

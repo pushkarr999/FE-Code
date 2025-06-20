@@ -58,7 +58,7 @@
 
     <!-- This is for type viewMap -->
     <app-ui-builder
-      [bgColor]="'#F9FAFA'"
+      [bgColor]="'var(--tabs-active-background-color)'"
       [gridsterPolicy]="gridsterPolicy['body']"
       *ngIf="!noViewMapFound && collectionType"
       [gridKey]="'body'"
@@ -73,4 +73,7 @@
     ></app-ui-builder>
   </div>
 </div>
-<div *ngIf="isBodyLoading" class="overlayDetailLoader"></div>
+
+<div *ngIf="isBodyLoading" class="loaderBackground">
+  <div class="overlayDetailLoader"></div>
+</div>

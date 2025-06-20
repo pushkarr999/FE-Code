@@ -41,8 +41,10 @@ export class SaveFilterModalComponent {
         '--button-disabled-color': 'yellow  ',
       },
       fIcon: 'save',
-      valRepresentation: 2,
+      valRepresentation: 68,
     },
+    // name: 'Save',
+    key: 'saveCurrentFilter',
   };
   modalClose() {
     this.dialogRef.close();

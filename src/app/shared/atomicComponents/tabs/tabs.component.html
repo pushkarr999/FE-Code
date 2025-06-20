@@ -13,6 +13,9 @@
           class="tab"
           [id]="tab.key + 'tab'"
           [ngClass]="i == activeTabIndex ? 'activeTabUC' : ''"
+          [ngStyle]="{
+            'border-right': i == activeTabIndex - 1 ? 'none' : '',
+          }"
           (click)="changeTab(tab, i, true, false)"
           (click)="selectItem(tab.key, $event)"
           *ngIf="
@@ -21,7 +24,14 @@
               tab.value['1240'].isVisible)
           "
         >
-          {{ tab.value.name }}
+          <span
+            class="tab-name"
+            [ngStyle]="{
+              color: i == activeTabIndex ? 'var(--primary-color)' : '',
+            }"
+          >
+            {{ tab.value.name }}
+          </span>
         </div>
       </ng-container>
     </div>
@@ -57,7 +67,7 @@
     </div>
   </div>
   <app-ui-builder
-    [bgColor]="'#F6F9FC'"
+    [bgColor]="'var(--tabs-active-background-color)'"
     [gridsterPolicy]="gridsterPolicy"
     [viewMap]="viewMap"
     [gridKey]="element._id"
@@ -119,7 +129,15 @@
               color: i == activeTabIndex ? '#326EE9' : '#6C757D',
             }"
           >
-            {{ tabs[tab.key].name }}
+            <span
+              class="tab-name"
+              style="text-align: unset"
+              [ngStyle]="{
+                color: i == activeTabIndex ? 'var(--primary-color)' : '',
+              }"
+            >
+              {{ tabs[tab.key].name }}
+            </span>
             <mat-icon
               *ngIf="magicModeEnabled"
               class="dragIcon"

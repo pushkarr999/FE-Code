@@ -245,6 +245,11 @@ export class ContainerComponent {
         child['1240']?.isVisible == false
       ) {
         isValidForm = false;
+
+        //WE DO THIS TO AVOID LOADING TIMEOUT IN CASE OF RULES DUE TO AFFECTED
+        if(this.collection == 'rules'){
+          this.formsInit += 1;
+        }
       }
 
       if (
@@ -256,6 +261,7 @@ export class ContainerComponent {
       ) {
         isValidForm = false;
       }
+
 
       if (isValidForm) {
         this.numberOfFormsVisible += 1;

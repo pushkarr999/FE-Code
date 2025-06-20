@@ -16,7 +16,7 @@
   }
 }
 .labelDiv {
-  font-size: 12px !important;
+  font-size: var(--H3) !important;
   font-family: poppins;
   color: #6c757d;
   max-width: 37ch;
@@ -38,7 +38,7 @@
   // gap: 1rem;
   align-items: center;
   padding-top: 1px;
-  font-size: 0.75rem;
+  font-size: var(--H3);
   color: #6c757d;
   white-space: nowrap;
   text-overflow: ellipsis;
@@ -72,14 +72,14 @@
   min-width: 100%;
   justify-content: space-between;
   // align-items: center;
-  font-size: 0.75rem;
+  font-size: var(--H3);
   // color: #6c757d;
   color: var(--global-label-color);
   font-family: Poppins;
 
   .dropdownLabel {
     // position: fixed;
-    // font-size: 0.75rem;
+    // font-size: var(--H3);
     // color: #6c757d;
     font-size: inherit;
     color: inherit;
@@ -92,7 +92,7 @@
     overflow: hidden;
   }
   .colon {
-    font-size: 0.75rem;
+    font-size: var(--H3);
     color: #6c757d;
     margin-right: 4px;
     white-space: nowrap;
@@ -136,7 +136,7 @@
   }
 }
 .label {
-  font-size: 12px !important;
+  font-size: var(--H3) !important;
   color: #4e4f4f;
   cursor: pointer !important;
 }
@@ -193,7 +193,7 @@
   // }
 
   ::ng-deep .mat-mdc-text-field-wrapper:hover {
-    background-color: var(--textbox-background-hover-color);
+    // background-color: var(--textbox-background-hover-color);
   }
 
   ::ng-deep .mdc-notched-outline {
@@ -235,12 +235,12 @@
     height: 36px;
     font-family: Poppins !important;
     color: #6c757d !important;
-    font-size: 12px;
+    font-size: var(--H3);
     line-height: 15.6px;
     font-weight: 400;
     letter-spacing: 0%;
   }
-  font-size: 12px;
+  font-size: var(--H3);
   ::ng-deep .mdc-tab-indicator__content--underline {
     align-self: flex-start !important;
   }
@@ -286,13 +286,13 @@
 //   width: 200px;
 //   border: 1px solid #adb5bd;
 //   border-radius: 4px;
-//   font-size: 0.75rem;
+//   font-size: var(--H3);
 //   color: #6c757d;
 //   font-family: Poppins;
 // }
 
 // .hexLabel {
-//   font-size: 0.75rem;
+//   font-size: var(--H3);
 //   color: #6c757d;
 //   font-family: Poppins;
 // }
@@ -413,7 +413,7 @@
 //   // margin-right: 8px;
 //   border-radius: 4px;
 //   font-family: Poppins;
-//   font-size: 12px;
+//   font-size: var(--H3);
 //   line-height: 15.6px;
 //   letter-spacing: 0%;
 //   font-weight: 400;
@@ -433,7 +433,7 @@
 //   border: none;
 //   cursor: pointer;
 //   background: none;
-//   font-size: 12px;
+//   font-size: var(--H3);
 //   color: #6c757d;
 //   font-family: Poppins;
 // }
@@ -449,16 +449,16 @@
 // }
 
 span {
-  font-size: 12px;
+  font-size: var(--H3);
   color: #6c757d;
   font-family: Poppins;
 }
 
 input {
-  font-size: 12px !important;
+  font-size: var(--H3) !important;
   // color: #6c757d !important;
   // color: #495057 !important;
-  color: var(--global-value-color);
+  color: var(--global-value-color) !important;
 
   font-family: Poppins !important;
 }
@@ -493,4 +493,38 @@ input:focus {
   border: 1px solid #adb5bd;
   background: #868b91;
   margin-right: 1rem;
+}
+
+.form-field-overlay {
+  position: relative;
+  display: inline-block;
+
+  mat-form-field {
+    width: 100%;
+    background-color: var(
+      --atomic-component-background
+    ) !important; // remove Angular Material fill color
+    border-radius: 4px;
+  }
+
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-color: #000000;
+    opacity: 0;
+    pointer-events: none;
+    border-radius: 4px;
+    z-index: 3;
+    transition: opacity 0.1s ease-in-out;
+  }
+
+  // Apply only if mat-form-field is NOT disabled
+  &:not(.disabled):hover::after {
+    opacity: 0.08;
+  }
+
+  &:not(.disabled):active::after {
+    opacity: 0.16;
+  }
 }

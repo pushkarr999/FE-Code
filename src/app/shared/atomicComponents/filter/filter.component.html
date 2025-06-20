@@ -1,4 +1,5 @@
 <div class="overlayLoader" *ngIf="loading && isMagicModeEnabled"></div>
+
 <mat-form-field
   class="filterBox"
   appearance="outline"
@@ -12,93 +13,95 @@
     'margin-top': isInsideTableCard ? '3%' : '',
   }"
 >
-  <div
-    class="filterDiv"
-    (click)="stopPropagation($event)"
-    [ngClass]="{ modalSearchDiv: element.page_type == 'modal' }"
-  >
-    <div class="searchIconDiv" (click)="stopPropagation($event)">
-      <mat-icon
-        class="searchIcon"
-        svgIcon="searchBar"
-        [ngClass]="{ modalSearchIcon: element.page_type == 'modal' }"
-      ></mat-icon>
-    </div>
+  <div class="filter-overlay">
     <div
-      class="inputAndChip"
-      (click)="onMenuOpened()"
-      [matMenuTriggerFor]="element.page_type != 'modal' ? inputMenu : abc"
+      class="filterDiv"
+      (click)="stopPropagation($event)"
+      [ngClass]="{ modalSearchDiv: element.page_type == 'modal' }"
     >
-      <!-- [(ngModel)]="element.fValue" -->
-      <div class="chipClass" *ngIf="element.page_type != 'modal'">
-        <ng-container *ngFor="let chip of chips; let i = index">
-          <mat-chip-row
-            *ngIf="chip.type == 'value'"
-            class="chip-row"
-            [editable]="true"
-            [aria-description]="'press enter to edit ' + chip.name"
-          >
-            <!-- (removed)="removeChip(i)" -->
-            <span class="chip-name">{{ chip.name }}:</span>
-            <div class="inputDivClass">
-              <!-- [(ngModel)]="chip.editableValue" -->
-              <div class="chip-input">{{ chip.editableValue }}</div>
-              <!-- (input)="chipInput($event)" -->
-              <!-- (keyup)="backspaceCalled($event,i)" -->
-              <!-- (click)="stopPropogation($event)" -->
-            </div>
-            <!-- <mat-icon [disabled]="true" class="crossClass" [svgIcon]="'removeUC'" matChipRemove></mat-icon> -->
-            <!-- (click)="removeChip(i)" -->
-          </mat-chip-row>
-
-          <!-- Add small chip between adjacent chips if not the last chip -->
-          <ng-container *ngIf="chip.type == 'operator'">
-            <!-- (click)="toggleOperator(i)" -->
-            <mat-chip-row class="small-chip">
-              <div class="small-chip-div">{{ chip.name }}</div>
+      <div class="searchIconDiv" (click)="stopPropagation($event)">
+        <mat-icon
+          class="searchIcon"
+          svgIcon="searchBar"
+          [ngClass]="{ modalSearchIcon: element.page_type == 'modal' }"
+        ></mat-icon>
+      </div>
+      <div
+        class="inputAndChip"
+        (click)="onMenuOpened()"
+        [matMenuTriggerFor]="element.page_type != 'modal' ? inputMenu : abc"
+      >
+        <!-- [(ngModel)]="element.fValue" -->
+        <div class="chipClass" *ngIf="element.page_type != 'modal'">
+          <ng-container *ngFor="let chip of chips; let i = index">
+            <mat-chip-row
+              *ngIf="chip.type == 'value'"
+              class="chip-row"
+              [editable]="true"
+              [aria-description]="'press enter to edit ' + chip.name"
+            >
+              <!-- (removed)="removeChip(i)" -->
+              <span class="chip-name">{{ chip.name }}:</span>
+              <div class="inputDivClass">
+                <!-- [(ngModel)]="chip.editableValue" -->
+                <div class="chip-input">{{ chip.editableValue }}</div>
+                <!-- (input)="chipInput($event)" -->
+                <!-- (keyup)="backspaceCalled($event,i)" -->
+                <!-- (click)="stopPropogation($event)" -->
+              </div>
+              <!-- <mat-icon [disabled]="true" class="crossClass" [svgIcon]="'removeUC'" matChipRemove></mat-icon> -->
+              <!-- (click)="removeChip(i)" -->
             </mat-chip-row>
+
+            <!-- Add small chip between adjacent chips if not the last chip -->
+            <ng-container *ngIf="chip.type == 'operator'">
+              <!-- (click)="toggleOperator(i)" -->
+              <mat-chip-row class="small-chip">
+                <div class="small-chip-div">{{ chip.name }}</div>
+              </mat-chip-row>
+            </ng-container>
           </ng-container>
-        </ng-container>
+          <input
+            class="filterInputClass"
+            #filterInput
+            readonly="true"
+            *ngIf="element.page_type != 'modal'"
+            matInput
+            [ngClass]="
+              element.page_type != 'modal' &&
+              element.page_type != 'modal' &&
+              chips.length == 0
+                ? 'filterInputClass'
+                : 'filterInputDisabled'
+            "
+            [placeholder]="chips.length == 0 ? element.placeHolder || '' : ''"
+            [disabled]="isMagicModeEnabled"
+            (keyup.enter)="search(element)"
+            [matMenuTriggerFor]="chips.length > 0 ? inputMenu : abc"
+            (click)="onMenuOpened()"
+          />
+        </div>
         <input
-          class="filterInputClass"
-          #filterInput
-          readonly="true"
-          *ngIf="element.page_type != 'modal'"
+          *ngIf="element.page_type == 'modal'"
           matInput
-          [ngClass]="
-            element.page_type != 'modal' &&
-            element.page_type != 'modal' &&
-            chips.length == 0
-              ? 'filterInputClass'
-              : 'filterInputDisabled'
-          "
-          [placeholder]="chips.length == 0 ? element.placeHolder || '' : ''"
+          [placeholder]="element.placeHolder || ''"
           [disabled]="isMagicModeEnabled"
+          [(ngModel)]="element.fValue"
           (keyup.enter)="search(element)"
-          [matMenuTriggerFor]="chips.length > 0 ? inputMenu : abc"
-          (click)="onMenuOpened()"
         />
       </div>
-      <input
-        *ngIf="element.page_type == 'modal'"
-        matInput
-        [placeholder]="element.placeHolder || ''"
-        [disabled]="isMagicModeEnabled"
-        [(ngModel)]="element.fValue"
-        (keyup.enter)="search(element)"
-      />
-    </div>
-    <div class="filterIconDiv" *ngIf="element.page_type != 'modal'">
-      <mat-icon
-        (menuOpened)="menuOpened()"
-        (menuClosed)="menuClosed()"
-        class="filterIconMenu"
-        *ngIf="element.fIcon !== undefined"
-        [svgIcon]="'searchbar_filter'"
-        [matMenuTriggerFor]="menu"
-        #filterIcon="matMenuTrigger"
-      ></mat-icon>
-      <span class="applied-filter" *ngIf="showFilterDot()"></span>
+      <div class="filterIconDiv" *ngIf="element.page_type != 'modal'">
+        <mat-icon
+          (menuOpened)="menuOpened()"
+          (menuClosed)="menuClosed()"
+          class="filterIconMenu"
+          *ngIf="element.fIcon !== undefined"
+          [svgIcon]="'searchbar_filter'"
+          [matMenuTriggerFor]="menu"
+          #filterIcon="matMenuTrigger"
+        ></mat-icon>
+        <span class="applied-filter" *ngIf="showFilterDot()"></span>
+      </div>
     </div>
   </div>
 </mat-form-field>

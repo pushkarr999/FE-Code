@@ -44,7 +44,7 @@
               VISIBILITY_ENUM['LABEL_WITH_COLON_AND_VALUE']))
       "
       style="
-        font-size: 12px;
+        font-size: var(--H3);
         display: flex;
         padding-right: 4px;
         font-family: inherit;
@@ -77,157 +77,166 @@
     ></mat-icon>
   </div>
 
-  <!-- [customStyle]="element['1240']" -->
-  <mat-form-field
-    *ngIf="
-      element &&
-      ((element[1240] &&
-        element[1240].visibility !== undefined &&
-        element[1240].visibility != VISIBILITY_ENUM['LABEL']) ||
-        (element.visibility !== undefined &&
-          element.visibility != VISIBILITY_ENUM['LABEL']))
-    "
-    appearance="outline"
-    class="dropDownInputField themeDropdown"
-    [ngStyle]="{
-      cursor:
-        element.edit && element.edit.isEditable ? 'pointer' : 'not-allowed',
-    }"
+  <div
+    class="form-field-overlay"
     [ngClass]="{
-      maxWidth:
+      disabled:
+        (element.edit && !element.edit?.isEditable) ||
+        (magicModeEnabled && !inMagicModal),
+    }"
+  >
+    <!-- [customStyle]="element['1240']" -->
+    <mat-form-field
+      *ngIf="
         element &&
         ((element[1240] &&
           element[1240].visibility !== undefined &&
-          element[1240].visibility != VISIBILITY_ENUM['VALUE']) ||
+          element[1240].visibility != VISIBILITY_ENUM['LABEL']) ||
           (element.visibility !== undefined &&
-            element.visibility != VISIBILITY_ENUM['VALUE'])),
-    }"
-  >
-    <div class="dropdown">
-      <mat-select
-        class="userConsoleDropdown"
-        panelClass="userConsoleDropdown"
-        #dropdown
-        [(ngModel)]="dropdownValue"
-        [disabled]="
-          (element.edit && !element.edit.isEditable) || magicModeEnabled
-        "
-        ngDefaultControl
-        (selectionChange)="callDropDownCta($event, element)"
-        (openedChange)="onSelectToggle($event)"
-        [placeholder]="element.placeHolder ? element.placeHolder + '' : ''"
-        disableRipple
-      >
-        <mat-select-trigger
-          *ngIf="element['1240'].valRepresentation == 42"
-          class="matSelectTrigger"
-        >
-          <!-- Conditionally display the icon if available -->
-          <mat-icon
-            *ngIf="fValueToShow && fValueToShow.length > 0 && filteredFIcon"
-            [svgIcon]="filteredFIcon"
-            style="width: 1rem; height: 1rem; min-width: 1rem !important"
-          >
-          </mat-icon>
-          <span
-            class="labelDiv"
-            [ngClass]="
-              fValueToShow && fValueToShow.length > 0 ? '' : 'placeHolderDiv'
-            "
-          >
-            {{ fValueToShow || element.placeHolder }}
-          </span>
-        </mat-select-trigger>
-        <mat-option
-          *ngIf="element?.valueOptions?.length == 0"
-          value="null"
-          class="matOptions"
-          disabled
-        >
-          <span *ngIf="element?.valueOptions?.length == 0" class="no-data"
-            >No Data</span
-          >
-        </mat-option>
-        <div
-          *ngIf="
-            (element?.valueOptions &&
-              element['1240'].valRepresentation == 40) ||
-            element['1240'].valRepresentation == 42
+            element.visibility != VISIBILITY_ENUM['LABEL']))
+      "
+      appearance="outline"
+      class="dropDownInputField themeDropdown"
+      [ngStyle]="{
+        cursor:
+          element.edit && element.edit.isEditable ? 'pointer' : 'not-allowed',
+      }"
+      [ngClass]="{
+        maxWidth:
+          element &&
+          ((element[1240] &&
+            element[1240].visibility !== undefined &&
+            element[1240].visibility != VISIBILITY_ENUM['VALUE']) ||
+            (element.visibility !== undefined &&
+              element.visibility != VISIBILITY_ENUM['VALUE'])),
+      }"
+    >
+      <div class="dropdown">
+        <mat-select
+          class="userConsoleDropdown"
+          panelClass="userConsoleDropdown"
+          #dropdown
+          [(ngModel)]="dropdownValue"
+          [disabled]="
+            (element.edit && !element.edit.isEditable) || magicModeEnabled
           "
+          ngDefaultControl
+          (selectionChange)="callDropDownCta($event, element)"
+          (openedChange)="onSelectToggle($event)"
+          [placeholder]="element.placeHolder ? element.placeHolder + '' : ''"
+          disableRipple
         >
-          <!-- searchbar -->
+          <mat-select-trigger
+            *ngIf="element['1240'].valRepresentation == 42"
+            class="matSelectTrigger"
+          >
+            <!-- Conditionally display the icon if available -->
+            <mat-icon
+              *ngIf="fValueToShow && fValueToShow.length > 0 && filteredFIcon"
+              [svgIcon]="filteredFIcon"
+              style="width: 1rem; height: 1rem; min-width: 1rem !important"
+            >
+            </mat-icon>
+            <span
+              class="labelDiv"
+              [ngClass]="
+                fValueToShow && fValueToShow.length > 0 ? '' : 'placeHolderDiv'
+              "
+            >
+              {{ fValueToShow || element.placeHolder }}
+            </span>
+          </mat-select-trigger>
+          <mat-option
+            *ngIf="element?.valueOptions?.length == 0"
+            value="null"
+            class="matOptions"
+            disabled
+          >
+            <span *ngIf="element?.valueOptions?.length == 0" class="no-data"
+              >No Data</span
+            >
+          </mat-option>
           <div
             *ngIf="
-              element['1240'].valRepresentation == 40 ||
+              (element?.valueOptions &&
+                element['1240'].valRepresentation == 40) ||
               element['1240'].valRepresentation == 42
             "
-            class="searchOption"
-            (click)="inputClicked($event)"
-            disableRipple
           >
-            <mat-icon
-              *ngIf="1"
-              class="searchIcon"
-              [svgIcon]="'search'"
-            ></mat-icon>
-            <input
-              type="text"
-              class="searchInput"
-              placeholder="Search"
-              [(ngModel)]="searchQuery"
-              (ngModelChange)="filterOptions($event)"
+            <!-- searchbar -->
+            <div
+              *ngIf="
+                element['1240'].valRepresentation == 40 ||
+                element['1240'].valRepresentation == 42
+              "
+              class="searchOption"
               (click)="inputClicked($event)"
-            />
-          </div>
-          <div *ngIf="element['1240'].valRepresentation == 40">
-            <div *ngFor="let data of filteredOptions; let i = index">
-              <!-- {{data[keyToMap]}} -->
-              <mat-option
-                [value]="i"
-                [ngClass]="data.hidden ? 'hide' : ''"
-                class="optionClass"
-              >
-                <mat-radio-button
-                  [checked]="i == dropdownValue ? true : false"
-                  class="radioClass"
-                  ><div>
-                    <div class="label">{{ data.label }}</div>
-                    <div
-                      class="gradient"
-                      [style.background]="getGradientColor(data.key)"
-                    ></div>
+              disableRipple
+            >
+              <mat-icon
+                *ngIf="1"
+                class="searchIcon"
+                [svgIcon]="'search'"
+              ></mat-icon>
+              <input
+                type="text"
+                class="searchInput"
+                placeholder="Search"
+                [(ngModel)]="searchQuery"
+                (ngModelChange)="filterOptions($event)"
+                (click)="inputClicked($event)"
+              />
+            </div>
+            <div *ngIf="element['1240'].valRepresentation == 40">
+              <div *ngFor="let data of filteredOptions; let i = index">
+                <!-- {{data[keyToMap]}} -->
+                <mat-option
+                  [value]="i"
+                  [ngClass]="data.hidden ? 'hide' : ''"
+                  class="optionClass"
+                >
+                  <mat-radio-button
+                    [checked]="i == dropdownValue ? true : false"
+                    class="radioClass"
+                    ><div>
+                      <div class="label">{{ data.label }}</div>
+                      <div
+                        class="gradient"
+                        [style.background]="getGradientColor(data.key)"
+                      ></div>
+                    </div>
+                  </mat-radio-button>
+                  <!-- {{ data.label || data.name }} -->
+                </mat-option>
+              </div>
+            </div>
+            <div
+              *ngIf="element['1240'].valRepresentation == 42"
+              class="dropDownIconContainer"
+            >
+              <div *ngFor="let data of filteredOptions; let i = index">
+                <mat-option [value]="i" [ngClass]="data.hidden ? 'hide' : ''">
+                  <div class="dropDownIconWithLabel">
+                    <mat-icon
+                      class="iconInDropdown"
+                      [svgIcon]="data.fIcon ? data.fIcon : data.key"
+                    ></mat-icon>
+                    {{ data.label }}
                   </div>
-                </mat-radio-button>
-                <!-- {{ data.label || data.name }} -->
-              </mat-option>
+                </mat-option>
+              </div>
             </div>
           </div>
-          <div
-            *ngIf="element['1240'].valRepresentation == 42"
-            class="dropDownIconContainer"
-          >
-            <div *ngFor="let data of filteredOptions; let i = index">
-              <mat-option [value]="i" [ngClass]="data.hidden ? 'hide' : ''">
-                <div class="dropDownIconWithLabel">
-                  <mat-icon
-                    class="iconInDropdown"
-                    [svgIcon]="data.fIcon ? data.fIcon : data.key"
-                  ></mat-icon>
-                  {{ data.label }}
-                </div>
-              </mat-option>
-            </div>
-          </div>
-        </div>
-      </mat-select>
-      <mat-icon
-        class="dropdownIcon"
-        [ngClass]="{
-          dropDownOpen: !dropdown.panelOpen,
-          dropDownClose: dropdown.panelOpen,
-        }"
-        [svgIcon]="'down'"
-      ></mat-icon>
-    </div>
-  </mat-form-field>
+        </mat-select>
+        <mat-icon
+          class="dropdownIcon"
+          [ngClass]="{
+            dropDownOpen: !dropdown.panelOpen,
+            dropDownClose: dropdown.panelOpen,
+          }"
+          [svgIcon]="'down'"
+        ></mat-icon>
+      </div>
+    </mat-form-field>
+  </div>
 </div>

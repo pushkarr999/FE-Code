@@ -35,7 +35,7 @@
   max-width: 100%;
   min-width: 100%;
   justify-content: space-between;
-  font-size: 0.75rem;
+  font-size: var(--H3);
   // color: #6c757d;
   color: var(--global-label-color);
   font-family: Poppins;
@@ -53,7 +53,7 @@
     font-size: inherit;
   }
   .colon {
-    font-size: 0.75rem;
+    font-size: var(--H3);
     color: #6c757d;
     margin-right: 4px;
     white-space: nowrap;
@@ -88,13 +88,13 @@
   }
 }
 .no-data {
-  height: 5rem !important;
+  // height: 5rem !important;
   display: flex;
   align-items: center;
   justify-content: center;
-
+  width:100%;
   font-family: Poppins;
-  font-size: 0.75rem;
+  font-size: var(--H3);
   font-weight: 400;
   color: rgba(173, 181, 189, 1);
 }
@@ -103,7 +103,7 @@
     // color: #6c757d !important;
     // color: #495057 !important;
     color: var(--global-value-color) !important;
-    width: 168px;
+    width: 156px;
   }
   ::ng-deep .mat-mdc-select-min-line {
     color: inherit;
@@ -129,7 +129,7 @@
   overflow: hidden;
   color: var(--body-light) !important;
   font-family: Poppins;
-  font-size: 0.75rem;
+  font-size: var(--H3);
   line-height: 130% !important;
   text-align: left;
   position: relative;
@@ -148,7 +148,9 @@
   --mdc-outlined-text-field-focus-outline-color: var(
     --textbox-border-active-color
   );
-  --mdc-outlined-text-field-outline-color: var(--global-outline-color-enabled);
+  --mdc-outlined-text-field-outline-color: var(
+    --global-outline-color-enabled
+  ) !important;
   --mdc-outlined-text-field-hover-outline-color: var(
     --textbox-border-hover-color
   );
@@ -157,8 +159,19 @@
   );
 }
 ::ng-deep .mat-mdc-option.mat-mdc-option-active.mdc-list-item {
-  background-color: transparent !important;
+  // background-color: transparent !important;
 }
+
+::ng-deep .mat-mdc-option:focus.mdc-list-item,
+.mat-mdc-option.mat-mdc-option-active.mdc-list-item:not(:hover) {
+  background: none !important;
+}
+
+::ng-deep .mat-mdc-option:hover:not(.mdc-list-item--disabled),
+.mat-mdc-option:focus.mdc-list-item,
+.mat-mdc-option.mat-mdc-option-active.mdc-list-item {
+}
+
 // }
 .iconStyle {
   justify-content: center;
@@ -176,8 +189,13 @@
   aspect-ratio: 1;
   border-radius: 50%;
   background:
-    radial-gradient(farthest-side, #326ee9 94%, #0000) top/7px 7px no-repeat,
-    conic-gradient(#0000 30%, #326ee9);
+    radial-gradient(
+        farthest-side,
+        var(--global-loader-spinner-color) 94%,
+        #0000
+      )
+      top/7px 7px no-repeat,
+    conic-gradient(#0000 30%, var(--global-loader-spinner-color));
   -webkit-mask: radial-gradient(farthest-side, #0000 calc(100% - 6px), #000 0);
   animation: l13 1s infinite linear;
 }
@@ -198,7 +216,7 @@
   gap: 0.75rem;
   .valueText {
     font-family: Poppins;
-    font-size: 0.75rem;
+    font-size: var(--H3);
     font-weight: 400;
     line-height: 130%;
     text-wrap: nowrap;
@@ -231,8 +249,13 @@
   aspect-ratio: 1;
   border-radius: 50%;
   background:
-    radial-gradient(farthest-side, #326ee9 94%, #0000) top/4px 4px no-repeat,
-    conic-gradient(#0000 30%, #326ee9);
+    radial-gradient(
+        farthest-side,
+        var(--global-loader-spinner-color) 94%,
+        #0000
+      )
+      top/4px 4px no-repeat,
+    conic-gradient(#0000 30%, var(--global-loader-spinner-color));
   -webkit-mask: radial-gradient(farthest-side, #0000 calc(100% - 4px), #000 0);
   animation: l13 1s infinite linear;
 }
@@ -301,7 +324,7 @@
   gap: 1rem;
   align-items: center;
   padding-top: 1px;
-  font-size: 0.75rem;
+  font-size: var(--H3);
   color: #6c757d;
   white-space: nowrap;
   text-overflow: ellipsis;
@@ -322,7 +345,7 @@
   outline: none !important;
 }
 .searchInput {
-  font-size: 0.75rem;
+  font-size: var(--H3);
   color: #6c757d;
   white-space: nowrap;
   text-overflow: ellipsis;
@@ -355,7 +378,7 @@
 // }
 
 .seeMore {
-  font-size: 12px;
+  font-size: var(--H3);
   color: #326ee9;
   height: 2rem;
   display: flex;
@@ -375,7 +398,7 @@
 .dropDownInputField {
   ::ng-deep .mat-mdc-text-field-wrapper:hover {
     // background-color: black !important;;
-    background-color: #f8f9fa !important;
+    // background-color: #f8f9fa !important;
     border-radius: 4px;
   }
 }
@@ -403,3 +426,47 @@
 .deselect:active {
   background-color: #00000014;
 }
+
+.form-field-overlay {
+  position: relative;
+  display: inline-block;
+
+  mat-form-field {
+    width: 100%;
+    background-color: var(
+      --atomic-component-background
+    ) !important; // remove Angular Material fill color
+    border-radius: 4px;
+  }
+
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-color: #000000;
+    opacity: 0;
+    pointer-events: none;
+    border-radius: 4px;
+    z-index: 3;
+    transition: opacity 0.1s ease-in-out;
+  }
+
+  // Apply only if mat-form-field is NOT disabled
+  &:not(.disabled):hover::after {
+    opacity: 0.08;
+  }
+
+  &:not(.disabled):active::after {
+    opacity: 0.16;
+  }
+}
+
+::ng-deep .mat-mdc-option:hover:not(.mdc-list-item--disabled):not(.no-hover),
+.mat-mdc-option:focus.mdc-list-item,
+.mat-mdc-option.mat-mdc-option-active.mdc-list-item {
+  background: var(--atomic-component-menu-hover) !important;
+}
+
+// ::ng-deep .mat-mdc-option.mdc-list-item--selected:not(.mdc-list-item--disabled) .mdc-list-item__primary-text{
+//   color: var(--atomic-component-menu-selected) !important;
+// }

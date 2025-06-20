@@ -84,7 +84,7 @@
 .strokeColor {
   ::ng-deep svg {
     path {
-      color: #326ee9 !important;
+      color: var(--primary-color) !important;
       // stroke: #326ee9 !important;
       // transform-origin: center;
       // transform: rotate(180deg);

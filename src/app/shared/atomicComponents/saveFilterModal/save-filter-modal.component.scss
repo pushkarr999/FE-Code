@@ -14,7 +14,7 @@
     box-shadow: 0px 0px 4px 0px #00000040;
 
     font-family: "Poppins";
-    font-size: 0.75rem;
+    font-size: var(--H3);
     font-weight: 600;
     z-index: 1;
 
@@ -44,14 +44,14 @@
     align-items: center;
 
     font-family: "Poppins";
-    font-size: 0.75rem;
+    font-size: var(--H3);
 
     .content {
       // height: 2rem;
       .modalBodyText {
         font-family: Poppins;
         font-weight: 400;
-        font-size: 12px;
+        font-size: var(--H3);
         line-height: 15.6px;
         letter-spacing: 0%;
         color: var(--body-regular, #6c757d);

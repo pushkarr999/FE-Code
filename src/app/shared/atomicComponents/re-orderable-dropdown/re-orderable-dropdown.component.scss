@@ -33,7 +33,7 @@
   max-width: 100%;
   min-width: 100%;
   justify-content: space-between;
-  font-size: 0.75rem;
+  font-size: var(--H3);
   // color: #6c757d;
   color: var(--global-label-color);
   font-family: Poppins;
@@ -51,7 +51,7 @@
     font-size: inherit;
   }
   .colon {
-    font-size: 0.75rem;
+    font-size: var(--H3);
     color: var(--global-label-color);
     margin-right: 4px;
     white-space: nowrap;
@@ -89,7 +89,7 @@
   justify-content: center;
 
   font-family: Poppins;
-  font-size: 0.75rem;
+  font-size: var(--H3);
   font-weight: 400;
   color: rgba(173, 181, 189, 1);
 }
@@ -124,7 +124,7 @@
   overflow: hidden;
   color: var(--body-light) !important;
   font-family: Poppins;
-  font-size: 0.75rem;
+  font-size: var(--H3);
   line-height: 130% !important;
   text-align: left;
   position: relative;
@@ -152,7 +152,7 @@
   );
 }
 ::ng-deep .mat-mdc-option.mat-mdc-option-active.mdc-list-item {
-  background-color: transparent !important;
+  // background-color: transparent !important;
 }
 // }
 .iconStyle {
@@ -193,7 +193,7 @@
 //   gap: 0.75rem;
 //   .valueText {
 //     font-family: Poppins;
-//     font-size: 0.75rem;
+//     font-size: var(--H3);
 //     font-weight: 400;
 //     line-height: 130%;
 //     text-wrap: nowrap;
@@ -208,7 +208,8 @@
 .overlayContainer {
   position: relative;
   // top: -36px;
-  background: #fff;
+  // background: #fff;
+  background: var(--atomic-component-menu-background);
   // width: 100%;
   height: 224px !important;
 }
@@ -226,8 +227,13 @@
   aspect-ratio: 1;
   border-radius: 50%;
   background:
-    radial-gradient(farthest-side, #326ee9 94%, #0000) top/4px 4px no-repeat,
-    conic-gradient(#0000 30%, #326ee9);
+    radial-gradient(
+        farthest-side,
+        var(--global-loader-spinner-color) 94%,
+        #0000
+      )
+      top/4px 4px no-repeat,
+    conic-gradient(#0000 30%, var(--global-loader-spinner-color));
   -webkit-mask: radial-gradient(farthest-side, #0000 calc(100% - 4px), #000 0);
   animation: l13 1s infinite linear;
 }
@@ -285,7 +291,7 @@
   gap: 1rem;
   align-items: center;
   padding-top: 1px;
-  font-size: 0.75rem;
+  font-size: var(--H3);
   color: var(--global-label-color);
   white-space: nowrap;
   text-overflow: ellipsis;
@@ -306,7 +312,7 @@
   outline: none !important;
 }
 .searchInput {
-  font-size: 0.75rem;
+  font-size: var(--H3);
   color: var(--global-label-color);
   white-space: nowrap;
   text-overflow: ellipsis;
@@ -330,7 +336,7 @@
 }
 
 .seeMore {
-  font-size: 12px;
+  font-size: var(--H3);
   color: #326ee9;
   height: 2rem;
   display: flex;
@@ -343,7 +349,7 @@
 .dropDownInputFieldReorder {
   ::ng-deep .mat-mdc-text-field-wrapper:hover {
     // background-color: black !important;;
-    background-color: #f8f9fa !important;
+    // background-color: #f8f9fa !important;
     border-radius: 4px;
   }
 }
@@ -360,16 +366,19 @@
   overflow: auto;
   overflow-x: hidden;
   border: 1px solid var(--global-outline-color-enabled);
-  width: 100%;
+  width: 200px;
   height: 168px;
   border-radius: 4px;
   border-width: 1px;
   margin-top: 1rem;
-  padding: 0 2px;
+  // padding: 0 2px;
   scroll-behavior: auto;
+  background-color: var(--atomic-component-background);
+  box-sizing: border-box;
 }
 
 .cdk-drag-preview {
+  color: var(--global-value-color);
   box-sizing: border-box;
   border-radius: 0.25rem;
   display: flex;
@@ -394,7 +403,9 @@
 
 .example-custom-placeholder-uc {
   // background: #cccccc;
-  background: #eaf1f8;
+  // background: #eaf1f8;
+  background: var(--atomic-component-background);
+  filter: brightness(0.8);
   border: dotted 2px #6c757d;
   z-index: 1;
   width: 192px;
@@ -411,7 +422,7 @@
   box-sizing: border-box;
   border-radius: 0.25rem;
   display: flex;
-  background-color: #ffffff;
+  background-color: var(--atomic-component-background);
   width: 192px;
   height: 32px;
   justify-items: center;
@@ -426,7 +437,7 @@
   // width: 19.25rem;
   padding-left: 0.75rem;
   color: var(--global-view-color);
-  font-size: 0.75rem;
+  font-size: var(--H3);
   font-family: Poppins;
   font-weight: 400;
   line-height: 130%;
@@ -439,9 +450,9 @@
 .ucPopupBody {
   display: flex;
   flex-direction: column;
-  background: #ffffff;
-  width: 196px;
-  height: 168px;
+  // background: #ffffff;
+  width: 198px;
+  height: 100%;
   overflow: auto;
   overflow-x: hidden;
 }
@@ -460,9 +471,10 @@
   border-bottom: 1px solid #eaf1f8;
 }
 .popupLabels {
-  background-color: #ffffff;
+  background-color: var(--atomic-component-background);
   display: flex;
-  width: 196px;
+  // width: 196px;
+  width: 200px;
   height: 32px;
   border: none;
   border: none;
@@ -497,7 +509,7 @@
   padding-left: 1rem;
   // color: var(--text-body-2-color);
   color: var(--global-value-color);
-  font-size: 0.75rem;
+  font-size: var(--H3);
   font-family: Poppins;
   font-weight: 400;
   line-height: 130%;
@@ -505,7 +517,8 @@
 }
 
 .highlight-row {
-  background: #f8f9fa;
+  // background: #f8f9fa;
+  filter: brightness(0.95);
   margin-left: -2px;
   padding-left: 2px;
   padding-right: 4px;
@@ -514,3 +527,43 @@
 .reorderableAndDropdown {
   width: calc(100% - 190px);
 }
+
+.form-field-overlay {
+  position: relative;
+  display: inline-block;
+
+  mat-form-field {
+    width: 100%;
+    background-color: var(
+      --atomic-component-background
+    ) !important; // remove Angular Material fill color
+    border-radius: 4px;
+  }
+
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-color: #000000;
+    opacity: 0;
+    pointer-events: none;
+    border-radius: 4px;
+    z-index: 3;
+    transition: opacity 0.1s ease;
+  }
+
+  // Apply only if mat-form-field is NOT disabled
+  &:not(.disabled):hover::after {
+    opacity: 0.08;
+  }
+
+  &:not(.disabled):active::after {
+    opacity: 0.16;
+  }
+}
+
+// ::ng-deep div.mat-mdc-select-panel {
+//   background-color: red; // or any color
+//   // background-color: var(--your-background-color); // or any color
+//   // color: white; // optional, for contrast
+// }

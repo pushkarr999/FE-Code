@@ -13,7 +13,7 @@
   textarea::placeholder {
     margin-top: 0.5rem !important;
     color: #adb5bd !important;
-    font-size: 12px !important;
+    font-size: var(--H3) !important;
     padding-left: 4px;
     font-family: Poppins !important;
     font-weight: 400 !important;
@@ -110,7 +110,7 @@
     .mat-mdc-form-field-input-control.mdc-text-field__input,
   .mat-mdc-text-field-wrapper .mat-mdc-form-field-input-control {
     color: #fff !important;
-    // font-size: 10px !important;
+    // font-size: var(--H4) !important;
     // height: 3rem !important;
   }
   .textAreaIcon {
@@ -141,7 +141,7 @@
   .textAreaLabel {
     //styleName: text-body-regular;
     font-family: Poppins;
-    font-size: 12px;
+    font-size: var(--H3);
     font-weight: 400;
     line-height: 130%;
     text-align: left;
@@ -162,7 +162,7 @@
     .mat-mdc-form-field-input-control.mdc-text-field__input,
   .mat-mdc-text-field-wrapper .mat-mdc-form-field-input-control {
     color: #fff !important;
-    //font-size: 10px !important;
+    //font-size: var(--H4) !important;
     height: auto !important;
   }
   // .textAreaIcon {

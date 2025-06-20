@@ -49,12 +49,12 @@ td {
 
 .tableData {
   color: var(--text-body-2-color);
-  font-size: 0.875rem;
+  font-size: var(--H2);
 }
 
 .textRepresentation {
   color: var(--text-body-2-color) !important;
-  font-size: 0.875rem;
+  font-size: var(--H2);
 }
 
 .check {
@@ -110,7 +110,7 @@ td {
   justify-content: center;
   font-family: Poppins;
   font-weight: 500;
-  font-size: 14px;
+  font-size: var(--H2);
   line-height: 130%;
   letter-spacing: 0%;
   text-align: center;
@@ -161,7 +161,7 @@ td {
 .tableHeaderText {
   text-align: left;
   padding-left: 10px;
-  font-size: 12px !important;
+  font-size: var(--H3) !important;
   font-weight: 600 !important;
   color: var(--table-header-text-color) !important;
   text-overflow: ellipsis;
@@ -292,7 +292,7 @@ input[type="checkbox"]:disabled {
   text-overflow: ellipsis;
   overflow: hidden;
   color: var(--table-body-text-color);
-  font-size: 12px;
+  font-size: var(--H3);
 }
 
 .emptyColumn {

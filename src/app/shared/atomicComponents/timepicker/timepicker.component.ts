@@ -42,6 +42,7 @@ export class TimepickerComponent implements ControlValueAccessor, OnDestroy {
     // this.calcTime();
     // this.ngOnInit();
   }
+  @Input() inMagicModal: boolean = false;
   @Input() expression = false;
   @ViewChild('labelContent') labelContent!: ElementRef;
   @Input() insideTableCard: boolean = false;

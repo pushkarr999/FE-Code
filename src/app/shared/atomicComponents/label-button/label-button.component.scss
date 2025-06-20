@@ -4,7 +4,7 @@
   max-width: 25ch;
   justify-content: space-between;
   align-items: center;
-  font-size: 0.75rem;
+  font-size: var(--H3);
   color: #6c757d;
   font-family: Poppins;
 
@@ -80,13 +80,13 @@
     margin-right: 8px;
   }
   .text {
-    font-size: 12px;
+    font-size: var(--H3);
     color: #326ee9;
     margin-top: 16px;
   }
 }
 .colon {
-  font-size: 0.75rem;
+  font-size: var(--H3);
   color: #6c757d;
   margin-right: 4px;
   white-space: nowrap;

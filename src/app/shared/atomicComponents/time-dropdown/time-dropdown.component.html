@@ -40,7 +40,7 @@
               VISIBILITY_ENUM['LABEL_WITH_COLON_AND_VALUE']))
       "
       style="
-        font-size: 12px;
+        font-size: var(--H3);
         display: flex;
         padding-right: 4px;
         font-family: inherit;
@@ -74,27 +74,13 @@
   </div>
   <!-- class="outerFormField" -->
 
-  <mat-form-field
-    appearance="outline"
-    #matMenuTrigger
-    matInput
-    [matMenuTriggerFor]="
-      element.edit?.isEditable && !magicModeEnabled && !isPreview ? menu : null
-    "
-    (click)="(element.edit?.isEditable || magicModeEnabled) && opened()"
-    [ngClass]="[
-      parent == 'formBuilder' ? 'outerFormFieldFb' : 'outerFormField',
-      isWidgetRenderer &&
-      parentPolicy &&
-      parentPolicy['1240'] &&
-      parentPolicy['1240'].layout &&
-      parentPolicy['1240'].layout.cols >= 6
-        ? 'position-widget'
-        : '',
-      !element.edit?.isEditable || magicModeEnabled || isPreview
-        ? 'DISABLED'
-        : '',
-    ]"
+  <div
+    class="form-field-overlay"
+    [ngClass]="{
+      disabled:
+        (element.edit && !element.edit?.isEditable) ||
+        (magicModeEnabled && !inMagicModal),
+    }"
     *ngIf="
       element &&
       ((element[1240] &&
@@ -105,82 +91,106 @@
       element.edit?.isEditable &&
       !magicModeEnabled
     "
-    [ngStyle]="{
-      cursor:
-        element.edit && element.edit.isEditable && !magicModeEnabled
-          ? 'text'
-          : 'not-allowed',
-    }"
   >
-    <div
-      class="labelDiv"
-      [ngClass]="
-        fValueCalculated && fValueCalculated.length > 0 ? '' : 'placeHolderDiv'
+    <mat-form-field
+      appearance="outline"
+      #matMenuTrigger
+      matInput
+      [matMenuTriggerFor]="
+        element.edit?.isEditable && !magicModeEnabled && !isPreview
+          ? menu
+          : null
       "
-    >
-      {{ fValueCalculated || element.placeHolder }}
-    </div>
-    <div
-      class="iconInputContainer"
-      [ngClass]="
+      (click)="(element.edit?.isEditable || magicModeEnabled) && opened()"
+      [ngClass]="[
+        parent == 'formBuilder' ? 'outerFormFieldFb' : 'outerFormField',
+        isWidgetRenderer &&
+        parentPolicy &&
+        parentPolicy['1240'] &&
+        parentPolicy['1240'].layout &&
+        parentPolicy['1240'].layout.cols >= 6
+          ? 'position-widget'
+          : '',
         !element.edit?.isEditable || magicModeEnabled || isPreview
           ? 'DISABLED'
-          : ''
+          : '',
+      ]"
+      *ngIf="
+        element &&
+        ((element[1240] &&
+          element[1240].visibility !== undefined &&
+          element[1240].visibility !== VISIBILITY_ENUM['LABEL']) ||
+          (element.visibility !== undefined &&
+            element.visibility !== VISIBILITY_ENUM['LABEL'])) &&
+        element.edit?.isEditable &&
+        !magicModeEnabled
       "
+      [ngStyle]="{
+        cursor:
+          element.edit && element.edit.isEditable && !magicModeEnabled
+            ? 'text'
+            : 'not-allowed',
+      }"
     >
-      <input
-        #matMenuTrigger
-        matInput
-        [matMenuTriggerFor]="
-          element.edit?.isEditable && !magicModeEnabled && !isPreview
-            ? menu
-            : null
+      <div
+        class="labelDiv"
+        [ngClass]="
+          fValueCalculated && fValueCalculated.length > 0
+            ? ''
+            : 'placeHolderDiv'
         "
-        (click)="(element.edit?.isEditable || magicModeEnabled) && opened()"
+      >
+        {{ fValueCalculated || element.placeHolder }}
+      </div>
+      <div
+        class="iconInputContainer"
+        [ngClass]="
+          !element.edit?.isEditable || magicModeEnabled || isPreview
+            ? 'DISABLED'
+            : ''
+        "
+      >
+        <input
+          #matMenuTrigger
+          matInput
+          [matMenuTriggerFor]="
+            element.edit?.isEditable && !magicModeEnabled && !isPreview
+              ? menu
+              : null
+          "
+          (click)="(element.edit?.isEditable || magicModeEnabled) && opened()"
+          readonly
+          class="inputButton"
+          [disabled]="!element.edit?.isEditable || magicModeEnabled"
+          [ngStyle]="{
+            cursor:
+              element.edit && element.edit.isEditable && !magicModeEnabled
+                ? 'text'
+                : 'not-allowed',
+          }"
+        />
+        <mat-icon [svgIcon]="'calender'" class="icon">
+          <!-- Empty, acts as a container -->
+        </mat-icon>
+        <!-- <input
+      #matMenuTrigger
+      matInput
+        [matMenuTriggerFor]="menu"
+        (click)="opened()"
         readonly
         class="inputButton"
-        [disabled]="!element.edit?.isEditable || magicModeEnabled"
-        [ngStyle]="{
-          cursor:
-            element.edit && element.edit.isEditable && !magicModeEnabled
-              ? 'text'
-              : 'not-allowed',
-        }"
-      />
-      <mat-icon [svgIcon]="'calender'" class="icon">
-        <!-- Empty, acts as a container -->
-      </mat-icon>
-      <!-- <input
-    #matMenuTrigger
-    matInput
-      [matMenuTriggerFor]="menu"
-      (click)="opened()"
-      readonly
-      class="inputButton"
-    /> -->
-    </div>
-    <!-- [(ngModel)]="element.fValue" -->
-  </mat-form-field>
+      /> -->
+      </div>
+      <!-- [(ngModel)]="element.fValue" -->
+    </mat-form-field>
+  </div>
 
-  <mat-form-field
-    appearance="outline"
-    matInput
-    (click)="(element.edit?.isEditable || magicModeEnabled) && opened()"
-    [ngClass]="[
-      parent == 'formBuilder' ? 'outerFormFieldFb' : 'outerFormField',
-      isWidgetRenderer &&
-      parentPolicy &&
-      parentPolicy['1240'] &&
-      parentPolicy['1240'].layout &&
-      parentPolicy['1240'].layout.cols >= 6
-        ? 'position-widget'
-        : '',
-    ]"
-    [ngStyle]="{
-      cursor:
-        element.edit && element.edit.isEditable && !magicModeEnabled
-          ? 'text'
-          : 'not-allowed',
+  <div
+    class="form-field-overlay"
+    [ngClass]="{
+      disabled:
+        (element.edit && !element.edit?.isEditable) ||
+        (magicModeEnabled && !inMagicModal),
     }"
     *ngIf="
       element &&
@@ -192,48 +202,81 @@
       !element.edit?.isEditable
     "
   >
-    <div
-      class="labelDiv"
-      [ngClass]="
-        fValueCalculated && fValueCalculated.length > 0 ? '' : 'placeHolderDiv'
+    <mat-form-field
+      appearance="outline"
+      matInput
+      (click)="(element.edit?.isEditable || magicModeEnabled) && opened()"
+      [ngClass]="[
+        parent == 'formBuilder' ? 'outerFormFieldFb' : 'outerFormField',
+        isWidgetRenderer &&
+        parentPolicy &&
+        parentPolicy['1240'] &&
+        parentPolicy['1240'].layout &&
+        parentPolicy['1240'].layout.cols >= 6
+          ? 'position-widget'
+          : '',
+      ]"
+      [ngStyle]="{
+        cursor:
+          element.edit && element.edit.isEditable && !magicModeEnabled
+            ? 'text'
+            : 'not-allowed',
+      }"
+      *ngIf="
+        element &&
+        ((element[1240] &&
+          element[1240].visibility !== undefined &&
+          element[1240].visibility !== VISIBILITY_ENUM['LABEL']) ||
+          (element.visibility !== undefined &&
+            element.visibility !== VISIBILITY_ENUM['LABEL'])) &&
+        !element.edit?.isEditable
       "
     >
-      {{ fValueCalculated || element.placeHolder }}
-    </div>
-    <div class="iconInputContainer">
-      <input
-        #matMenuTrigger
-        matInput
-        [matMenuTriggerFor]="
-          element.edit?.isEditable && !magicModeEnabled && !isPreview
-            ? menu
-            : null
+      <div
+        class="labelDiv"
+        [ngClass]="
+          fValueCalculated && fValueCalculated.length > 0
+            ? ''
+            : 'placeHolderDiv'
         "
-        (click)="(element.edit?.isEditable || magicModeEnabled) && opened()"
+      >
+        {{ fValueCalculated || element.placeHolder }}
+      </div>
+      <div class="iconInputContainer">
+        <input
+          #matMenuTrigger
+          matInput
+          [matMenuTriggerFor]="
+            element.edit?.isEditable && !magicModeEnabled && !isPreview
+              ? menu
+              : null
+          "
+          (click)="(element.edit?.isEditable || magicModeEnabled) && opened()"
+          readonly
+          class="inputButton"
+          [disabled]="!element.edit?.isEditable || magicModeEnabled"
+          [ngStyle]="{
+            cursor:
+              element.edit && element.edit.isEditable && !magicModeEnabled
+                ? 'text'
+                : 'not-allowed',
+          }"
+        />
+        <mat-icon [svgIcon]="'calender'" class="icon">
+          <!-- Empty, acts as a container -->
+        </mat-icon>
+        <!-- <input
+      #matMenuTrigger
+      matInput
+        [matMenuTriggerFor]="menu"
+        (click)="opened()"
         readonly
         class="inputButton"
-        [disabled]="!element.edit?.isEditable || magicModeEnabled"
-        [ngStyle]="{
-          cursor:
-            element.edit && element.edit.isEditable && !magicModeEnabled
-              ? 'text'
-              : 'not-allowed',
-        }"
-      />
-      <mat-icon [svgIcon]="'calender'" class="icon">
-        <!-- Empty, acts as a container -->
-      </mat-icon>
-      <!-- <input
-    #matMenuTrigger
-    matInput
-      [matMenuTriggerFor]="menu"
-      (click)="opened()"
-      readonly
-      class="inputButton"
-    /> -->
-    </div>
-    <!-- [(ngModel)]="element.fValue" -->
-  </mat-form-field>
+      /> -->
+      </div>
+      <!-- [(ngModel)]="element.fValue" -->
+    </mat-form-field>
+  </div>
 </div>
 
 <mat-menu

@@ -21,7 +21,7 @@
   // min-width: 100%;
   max-width: 100%;
   justify-content: flex-end;
-  font-size: 0.75rem;
+  font-size: var(--H3);
   // color: #6c757d;
   color: var(--global-label-color);
   .timeDropdownLabel {
@@ -56,7 +56,7 @@
     span {
       color: #424242;
       font-weight: 400;
-      font-size: 12px;
+      font-size: var(--H3);
     }
     // background-color: red;
   }
@@ -65,14 +65,14 @@
   padding: 4px !important;
 }
 .datePickerClass ::ng-deep .md-drppicker .calendar tbody td {
-  font-size: 12px;
+  font-size: var(--H3);
 }
 .datePickerClass ::ng-deep .md-drppicker td.available span {
   color: var(--global-label-color);
 }
 
 .datePickerClass ::ng-deep .md-drppicker td.off span {
-  font-size: 12px !important;
+  font-size: var(--H3) !important;
   color: #adb5bd !important;
 }
 .datePickerClass ::ng-deep .md-drppicker .calendar th span,
@@ -88,7 +88,7 @@
 }
 .datePickerClass ::ng-deep .md-drppicker .calendar tr:nth-child(1) {
   th {
-    font-size: 14px;
+    font-size: var(--H2);
     font-weight: 400;
     color: var(--global-label-color);
   }
@@ -221,7 +221,7 @@ button {
   justify-content: start !important;
 }
 ::ng-deep .tabGroup .mat-mdc-tab.mdc-tab {
-  font-size: 12px;
+  font-size: var(--H3);
   font-weight: 500;
 }
 ::ng-deep .mat-mdc-form-field-subscript-wrapper {
@@ -254,7 +254,7 @@ button {
   height: 32px !important;
   border: none;
   background: none;
-  font-size: 12px !important;
+  font-size: var(--H3) !important;
   color: var(--global-label-color) !important;
 }
 .looperButtons:hover {
@@ -331,11 +331,11 @@ button {
   width: 100%;
   outline: none;
   cursor: pointer;
-  font-size: 16px;
+  font-size: var(--H1);
   padding: 0;
 }
 .labelDiv {
-  font-size: 12px !important;
+  font-size: var(--H3) !important;
   font-family: poppins;
   // color: #6c757d;
   // color: #495057 !important;
@@ -353,12 +353,12 @@ button {
   margin-left: 8px;
   margin-bottom: 8px;
   margin-right: 0px;
-  font-size: 12px;
+  font-size: var(--H3);
   color: #212529;
   font-weight: 500;
 }
 .inputButton {
-  font-size: 12px !important;
+  font-size: var(--H3) !important;
   font-family: poppins;
   color: var(--global-label-color) !important;
   display: flex !important;
@@ -392,4 +392,38 @@ button {
   position: absolute;
   top: 10px;
   right: var(--device-pixel-right, -19px);
+}
+
+.form-field-overlay {
+  position: relative;
+  display: inline-block;
+
+  mat-form-field {
+    width: 100%;
+    background-color: var(
+      --atomic-component-background
+    ) !important; // remove Angular Material fill color
+    border-radius: 4px;
+  }
+
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-color: #000000;
+    opacity: 0;
+    pointer-events: none;
+    border-radius: 4px;
+    z-index: 3;
+    transition: opacity 0.1s ease-in-out;
+  }
+
+  // Apply only if mat-form-field is NOT disabled
+  &:not(.disabled):hover::after {
+    opacity: 0.08;
+  }
+
+  &:not(.disabled):active::after {
+    opacity: 0.16;
+  }
 }

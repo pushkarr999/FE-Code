@@ -126,8 +126,9 @@ export const LISTVIEW_FIELDVIEW: any = {
   },
   removeButton: {
     name: 'Remove',
-
+    key: 'removeAction',
     '1240': {
+      key: 'removeAction',
       theme: {
         color: 'var(--body-regular)',
         display: 'flex',
@@ -254,12 +255,13 @@ export const GRAPHICAL_FIELVIEW: any = {
       name: 'Add',
       theme: {
         border: '#326EE9 1px solid !important',
-        'padding-inline': '24px',
+        'padding-inline': '20px',
         height: '32px !important',
         'border-radius': '4px !important',
         color: '#326EE9',
         'font-family': 'Poppins',
         stroke: '#326EE9 !important',
+        gap:'8px'
       },
       isVisible: true,
       cta: {

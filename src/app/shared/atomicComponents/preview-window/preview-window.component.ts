@@ -64,35 +64,35 @@ export class PreviewWindowComponent {
             this.commonService,
           );
           if (key == 'cardIconV2') {
-            this.widgetInfo = {...this.widgetInfo,...this.commonService.getWidgetInformation()};
-            this.widgetInfo = { ...this.widgetInfo, ...value };
-            this.isLoading = true;
+            // this.widgetInfo = this.commonService.getWidgetInformation();
+            // // this.widgetInfo = { ...this.widgetInfo, ...value };
+            // this.isLoading = true;
 
-            let element = findObjectByKey(this.element['body'], 'cardIconV2');
-            console.log('trying to fine', element, value, this.widgetInfo);
+            // let element = findObjectByKey(this.element['body'], 'cardIconV2');
+            // console.log('trying to fine', element, value, this.widgetInfo);
 
-            // this.widgetInfo.cardIconV2 = null;
+            // // this.widgetInfo.cardIconV2 = null;
 
-            element.fValue = value[key];
-            element['1240'].fValue = value[key];
-            // makeGridsterPolicy(
-            //   this.element['body'],
-            //   this.fields,
-            //   this.fieldviews,
-            //   this.data,
-            //   0,
-            //   0,
-            //   0,
-            //   this.commonService,
-            //   null,
-            //   null,
-            //   null,
-            //   'widgetBody',
-            // );
-            setTimeout(() => {
-              this.isLoading = false;
-            }, 0);
-            this.element = structuredClone(this.element);
+            // element.fValue = value[key];
+            // element['1240'].fValue = value[key];
+            // // makeGridsterPolicy(
+            // //   this.element['body'],
+            // //   this.fields,
+            // //   this.fieldviews,
+            // //   this.data,
+            // //   0,
+            // //   0,
+            // //   0,
+            // //   this.commonService,
+            // //   null,
+            // //   null,
+            // //   null,
+            // //   'widgetBody',
+            // // );
+            // setTimeout(() => {
+            //   this.isLoading = false;
+            // }, 0);
+            // this.element = structuredClone(this.element);
           }
         }
       });
@@ -237,14 +237,7 @@ export class PreviewWindowComponent {
           // })
           let typeResult: any = this.formatReadData(typeSpecificData);
           let genericResult: any = this.formatReadData(genericData);
-          console.log(
-            'beforecallingapi final',
-            typeSpecificData,
-            genericData,
-            typeResult,
-            genericResult,
-          );
-
+          
           this.widgetInfo = {
             _id: this.resourceId,
             // ...typeSpecificData,
@@ -255,6 +248,13 @@ export class PreviewWindowComponent {
             fieldviews: this.fieldviews,
             type: this.widgetTypeId,
           };
+          console.log(
+            'beforecallingapi final',
+            typeSpecificData,
+            genericData,
+            typeResult,
+            genericResult,
+          );
           this.isLoading = false;
         },
         (error) => {

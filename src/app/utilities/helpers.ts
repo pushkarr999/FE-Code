@@ -779,7 +779,7 @@ export const processWidgetAffecteds = (
     let getNewFormValue =
       commonService.getGlobalFormValue().newValue[`${formKey[index]}`] || {};
     getNewFormValue[key] = value;
-    console.log('GET FORM KEY', formKey[index]);
+    console.log('GET FORM KEY', formKey[index],getNewFormValue);
     commonService.setHardCodeAffected({
       type: 'valuechange',
       value: value,
@@ -1193,7 +1193,7 @@ export const makeHeaderPolicy = (
           };
         }
       }
-    } else if (key?.includes('save')) {
+    } else if (key?.includes('save') && key!=='saveDashboard' ) {
       if (!importCollection.includes(collection.name + '')) {
         console.log('$makeHeader ', collection);
         // field.name = 'Add';
@@ -3063,6 +3063,7 @@ export function getPartialEditValue(
           typeof validationValue[key] == 'object' &&
           Array.isArray(validationValue[key])
         ) {
+            
           //check for array
           if (arraysAreDifferent(formFields[key], validationValue[key])) {
             returnValue[key] = formFields[key];
@@ -3072,6 +3073,7 @@ export function getPartialEditValue(
           typeof validationValue[key] == 'object' &&
           !Array.isArray(validationValue[key])
         ) {
+            
           //check for object
           if (
             objectsAreDifferentRecursively(
@@ -3082,10 +3084,15 @@ export function getPartialEditValue(
             returnValue[key] = formFields[key];
           }
         } else if (
-          formFields[key] != validationValue[key] ||
+          formFields[key] !== validationValue[key] 
+          ||
           typeof formFields[key] == 'boolean'
-        ) {
+          //! WHY WAS THIS ADDED??
+        ) {            
           returnValue[key] = formFields[key];
+        }
+        else if( formFields[key]==null){
+            returnValue[key]=formFields[key]
         }
       } else if (
         validationValue == undefined ||
@@ -3093,17 +3100,20 @@ export function getPartialEditValue(
         !validationValue ||
         !validationValue.hasOwnProperty(key)
       ) {
+          
         returnValue[key] = formFields[key];
       }
     }
   } else {
     Object.keys(validationValue).forEach((formF) => {
+        
       if (validationValue[formF] == null) delete validationValue[formF];
     });
     returnValue = { ...validationValue, ...formFields };
   }
   return returnValue;
 }
+
 
 export function arraysAreDifferent(
   arr1: Array<any>,
@@ -3143,7 +3153,7 @@ function objectsAreDifferentRecursively(obj1: any, obj2: any) {
   ) {
     return obj1 !== obj2;
   }
-
+  
   // If both are objects, check the number of keys
   const keys1 = Object.keys(obj1);
   const keys2 = Object.keys(obj2);
@@ -3917,9 +3927,12 @@ export function getNewValuesForDifferingKeys(
             update,
             {},
           );
+          console.log('$DIFFERIFFF ',key,oldObj[key] , newObj[key]);
+
           differingKeys = { ...differingKeys, ...returnValue };
         } else if (oldObj[key] !== newObj[key]) {
           // If the values are different, store the new value
+          console.log('$DIFFERIFFF ',key,oldObj[key] , newObj[key]);
           differingKeys[fullPath] = newObj[key];
         }
       }
@@ -3934,9 +3947,13 @@ export function getNewValuesForDifferingKeys(
         if (typeof newObj[key] == 'object' && !Array.isArray(key)) {
           let objectKeys = Object.keys(newObj[key]);
           for (let k of objectKeys) {
+          console.log('$DIFFERIFFF ',key,oldObj[key] , newObj[key]);
+
             differingKeys[fullPath] = newObj[key][k];
           }
         } else {
+          console.log('$DIFFERIFFF ',key,oldObj[key] , newObj[key]);
+
           differingKeys[fullPath] = newObj[key];
         }
       }

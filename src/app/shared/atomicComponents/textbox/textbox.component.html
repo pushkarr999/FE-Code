@@ -78,7 +78,15 @@
     ></mat-icon>
   </div>
 
-  <mat-form-field
+  <div
+  class="form-field-overlay"
+  [ngClass]="{
+    disabled:
+      (element.edit && !element.edit?.isEditable) ||
+      (magicModeEnabled && !inMagicModal),
+  }"
+>
+    <mat-form-field
     [attr.autocomplete]="'new-password'"
     autocomplete="off"
     [ngClass]="{
@@ -103,7 +111,7 @@
         (element?.visibility !== undefined &&
           element?.visibility != VISIBILITY_ENUM['LABEL']))
     "
-  >
+    >
     <!-- (element.canEdit ||
           element['1240'].canEdit ||
           element.edit?.isEditable) &&
@@ -210,5 +218,7 @@
       [svgIcon]="'copy'"
       (click)="copyClicked(element)"
     ></mat-icon>
-  </mat-form-field>
+    </mat-form-field>
+  </div>
+
 </div>

@@ -6233,7 +6233,7 @@ export class TableCardComponent {
 
     data['selectedValues'] = this.originalFValue;
     const openDialog = this.dialog.open(AddRecourceModalComponent, {
-      height: '75vh',
+      height: '80vh',
       width: '60vw',
       data: data,
     });

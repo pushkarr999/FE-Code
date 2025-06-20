@@ -8,7 +8,7 @@
   <div
     [id]="policy._id + (isMagicModal ? 'fullScreen' : '') + 'header'"
     class="grid-stack widgetRendererHeader"
-    *ngIf="!isPreview"
+   
   >
     <div class="headerClass">
       <div>
@@ -25,7 +25,7 @@
       <app-icon
         class="kebabMenu"
         [resourceId]="widgetId"
-        *ngIf="this.editMode"
+        *ngIf="this.editMode && !isPreview"
         [canvasId]="canvasId"
         [element]="kebabMenuElement"
         [parentPolicy]="policy"
@@ -238,6 +238,7 @@
   <div
     #rendererBody
     class="rendererBody"
+    style="background-color: var(--widget-background-color) !important"
     [ngClass]="{
       previewBody: isPreview,
     }"

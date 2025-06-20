@@ -167,6 +167,15 @@ export class CronInputComponent implements OnInit {
     }
 
     match = input.match(
+      /^every weekday between (\d{1,2}) ?(am|pm)? to (\d{1,2}) ?(am|pm)?$/,
+    );
+    if (match) {
+      const start = to24Hour(+match[1], match[2]);
+      const end = to24Hour(+match[3], match[4]);
+      return (this.element.fValue = `0 ${start}-${end} * * 1-5`);
+    }
+
+    match = input.match(
       /^every hour between (\d{1,2})(am|pm)? to (\d{1,2})(am|pm)?$/,
     );
     if (match) {

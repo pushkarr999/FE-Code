@@ -67,7 +67,6 @@
     }"
     [ngClass]="{
       strokeClasss: element['1240']?.selected,
-      'save-button-color': element.key === 'saveCurrentFilter',
       closeButtonSize: ELEMENT_TYPES[elementType] === 'ICON_BUTTON',
     }"
     [ngStyle]="{
@@ -85,6 +84,7 @@
           : null,
     }"
   ></mat-icon>
+  <!-- 'save-button-color': element.key === 'saveCurrentFilter', -->
 
   <p
     *ngIf="element.name !== undefined && !isLoading"
@@ -101,15 +101,14 @@
     [ngClass]="[
       ELEMENT_TYPES[elementType] === 'ICON_BUTTON' ? 'closeButton' : '',
       element['1240']?.selected ? 'strokeClass' : 'iconRegular',
-      element.key === 'applyFilter' || element.key === 'saveCurrentFilter'
-        ? 'button-text-color'
-        : '',
+      element.key === 'applyFilter' ? 'button-text-color' : '',
       insideAccordion ? 'accordionButton' : '',
       isEditable() || element['1240']?.disabled ? 'disabledButton' : '',
     ]"
     #labelContent
     [customToolTip]="tooltipText != undefined ? tooltipText : ''"
   >
+    <!-- || element.key === 'saveCurrentFilter' -->
     <!-- && !element['1240']?.selected -->
     {{ element.name }}
   </p>
@@ -238,11 +237,21 @@
   [ngClass]="{
     'background-color-unset':
       isMagicMode && element['1240'] && !element['1240']?.isVisible,
+      blueFilled:
+      VAL_REPRESENTATION[element['1240']?.valRepresentation] ==
+      'BLUE_FILLED_BUTTON',
+      blueOutline:
+      VAL_REPRESENTATION[element['1240']?.valRepresentation] ==
+      'BLUE_OUTLINE_BUTTON',
   }"
 >
   <mat-icon
     class="iconStyle"
     mat-icon-button
+    [ngClass]="{
+    blueOutlineSvg:
+      VAL_REPRESENTATION[element['1240']?.valRepresentation] ==
+      'BLUE_OUTLINE_BUTTON',}"
     [svgIcon]="element['1240']?.fIcon"
     *ngIf="element['1240']?.fIcon"
   ></mat-icon>

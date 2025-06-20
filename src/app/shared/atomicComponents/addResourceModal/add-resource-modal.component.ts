@@ -11,7 +11,11 @@ import { CommonService } from 'src/app/core/commonServices/common.service';
 import { ADD_SIDEBAR_PER_VIEW } from 'src/app/utilities/constants/constants';
 import FieldInterface from 'src/app/utilities/interfaces/field.interface';
 import { FilterComponent } from '../filter/filter.component';
-import { returnAPIStatus, showAPIStatus } from 'src/app/utilities/helpers';
+import {
+  isPresent,
+  returnAPIStatus,
+  showAPIStatus,
+} from 'src/app/utilities/helpers';
 import { MatSnackBar } from '@angular/material/snack-bar';
 import { ToasterComponent } from '../toaster/toaster.component';
 import { DetailViewModalComponent } from '../detail-view-modal/detail-view-modal.component';
@@ -105,8 +109,10 @@ export class AddRecourceModalComponent {
     edit: { isEditable: true },
     '1240': {
       theme: {
+        width: '22px !important',
+        height: '22px !important',
         color: '#6C757D',
-        '--button-background-color': '#EAF1F8',
+        '--button-background-color': 'var(--modal-header-color)',
         '--button-hover-color': '#DEE2E6',
         '--button-click-color': '#CED4DA',
       },
@@ -117,7 +123,7 @@ export class AddRecourceModalComponent {
       // },
       valRepresentation: 2,
       fIcon: 'modalcross',
-      name: '',
+      name: 'Add',
       visibility: 1,
       edit: { isEditable: true },
       isVisible: true,
@@ -161,36 +167,38 @@ export class AddRecourceModalComponent {
       fIcon: 'addIcon',
       isVisible: true,
       theme: {
-        border: '#326EE9 1px solid !important',
-        'margin-left': '24px',
+        // border: '#326EE9 1px solid !important',
+        // 'margin-left': '24px',
         width: '61px !important',
         height: '32px !important',
         'border-radius': '4px !important',
-        color: '#326EE9',
         'font-family': 'Poppins',
-        stroke: '#326EE9 !important',
+        stroke: 'var(--navbar-modal-button-color) !important',
+        color: 'var(--navbar-modal-button-color) !important',
+        background: 'var(--primary-color) !important',
       },
+      name: 'Add',
+      // cta: {
+      //   click: {
+      //     type: 1,
+      //     detail: {
+      //       url: 'addResource',
+      //       view: 'detail',
+      //       data: {
+      //         params: {
+      //           resourceId: 'addResource',
+      //           collection: 'devices',
+      //         },
+      //       },
+      //     },
+      //   },
+      // },
+      edit: { isEditable: true },
+      key: 'fields.addResource',
+      _id: '00000000',
+      fieldviews_id: '00000000',
     },
-    edit: { isEditable: true },
     name: 'Add',
-    cta: {
-      click: {
-        type: 1,
-        detail: {
-          url: 'addResource',
-          view: 'detail',
-          data: {
-            params: {
-              resourceId: 'addResource',
-              collection: 'devices',
-            },
-          },
-        },
-      },
-    },
-    key: 'fields.addResource',
-    _id: '00000000',
-    fieldviews_id: '00000000',
   };
   dataSource: any = [
     // {

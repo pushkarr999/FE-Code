@@ -40,7 +40,7 @@
               VISIBILITY_ENUM['LABEL_WITH_COLON_AND_VALUE']))
       "
       style="
-        font-size: 12px;
+        font-size: var(--H3);
         display: flex;
         padding-right: 4px;
         font-family: inherit;
@@ -73,81 +73,92 @@
     ></mat-icon>
   </div>
 
-  <mat-form-field
-    [matMenuTriggerFor]="
-      !magicModeEnabled && element.edit && element.edit?.isEditable
-        ? colorMenu
-        : null
-    "
-    #menuTrigger="matMenuTrigger"
-    (click)="setViewMode()"
-    [disabled]="(element.edit && !element.edit?.isEditable) || magicModeEnabled"
-    *ngIf="
-      element &&
-      ((element[1240] &&
-        element[1240].visibility !== undefined &&
-        element[1240].visibility != VISIBILITY_ENUM['LABEL']) ||
-        (element.visibility !== undefined &&
-          element.visibility != VISIBILITY_ENUM['LABEL']))
-    "
-    appearance="outline"
-    class="inputBoxDate"
+  <div
+    class="form-field-overlay"
     [ngClass]="{
-      maxWidth:
+      disabled:
+        (element.edit && !element.edit?.isEditable) ||
+        (magicModeEnabled && !inMagicModal),
+    }"
+  >
+    <mat-form-field
+      [matMenuTriggerFor]="
+        !magicModeEnabled && element.edit && element.edit?.isEditable
+          ? colorMenu
+          : null
+      "
+      #menuTrigger="matMenuTrigger"
+      (click)="setViewMode()"
+      [disabled]="
+        (element.edit && !element.edit?.isEditable) || magicModeEnabled
+      "
+      *ngIf="
         element &&
         ((element[1240] &&
           element[1240].visibility !== undefined &&
-          element[1240].visibility != VISIBILITY_ENUM['VALUE']) ||
+          element[1240].visibility != VISIBILITY_ENUM['LABEL']) ||
           (element.visibility !== undefined &&
-            element.visibility != VISIBILITY_ENUM['VALUE'])),
-    }"
-    [ngStyle]="{ cursor: magicModeEnabled ? 'not-allowed' : '' }"
-  >
-    <!-- [ngStyle]="{ cursor: element.canEdit ? 'pointer' : 'not-allowed' }" -->
-    <!-- <div class="dropdown"> -->
-    <div
-      class="boxAndValue"
-      style="
-        display: flex;
-        align-items: center;
-        margin-right: 6px;
-        cursor: pointer !important;
+            element.visibility != VISIBILITY_ENUM['LABEL']))
       "
-    >
-      <div
-        class="colorBox"
-        *ngIf="
-          element?.['1240']?.valRepresentation !=
-            REV_VAL_REPRESENTATION['LIST_COLORPICKER'] &&
-          element?.['1240']?.valRepresentation !=
-            REV_VAL_REPRESENTATION['THRESHOLD_COLORPICKER']
-        "
-        [ngStyle]="{ background: element?.fValue ? element?.fValue : '#000' }"
-      ></div>
-
-      <input
-        readonly
-        class="userConsoleDropdown"
-        [value]="displayLabel"
-        matInput
-        [placeholder]="element.placeHolder || 'Pick a Color'"
-        [disabled]="
-          (element.edit && !element.edit?.isEditable) || magicModeEnabled
-        "
-        style="cursor: pointer"
-      />
-    </div>
-    <!-- (ngModelChange)="{}" -->
-    <!-- (input)="{}" -->
-    <mat-icon
-      class="dropdownIcon"
+      appearance="outline"
+      class="inputBoxDate"
       [ngClass]="{
-        dropDownOpen: !menuOpened,
-        dropDownClose: menuOpened,
+        maxWidth:
+          element &&
+          ((element[1240] &&
+            element[1240].visibility !== undefined &&
+            element[1240].visibility != VISIBILITY_ENUM['VALUE']) ||
+            (element.visibility !== undefined &&
+              element.visibility != VISIBILITY_ENUM['VALUE'])),
       }"
-      [svgIcon]="'down'"
-    ></mat-icon>
-  </mat-form-field>
+      [ngStyle]="{ cursor: magicModeEnabled ? 'not-allowed' : '' }"
+    >
+      <!-- [ngStyle]="{ cursor: element.canEdit ? 'pointer' : 'not-allowed' }" -->
+      <!-- <div class="dropdown"> -->
+      <div
+        class="boxAndValue"
+        style="
+          display: flex;
+          align-items: center;
+          margin-right: 6px;
+          cursor: pointer !important;
+        "
+      >
+        <div
+          class="colorBox"
+          *ngIf="
+            element?.['1240']?.valRepresentation !=
+              REV_VAL_REPRESENTATION['LIST_COLORPICKER'] &&
+            element?.['1240']?.valRepresentation !=
+              REV_VAL_REPRESENTATION['THRESHOLD_COLORPICKER']
+          "
+          [ngStyle]="{ background: element?.fValue ? element?.fValue : '#000' }"
+        ></div>
+
+        <input
+          readonly
+          class="userConsoleDropdown"
+          [value]="displayLabel"
+          matInput
+          [placeholder]="element.placeHolder || 'Pick a Color'"
+          [disabled]="
+            (element.edit && !element.edit?.isEditable) || magicModeEnabled
+          "
+          style="cursor: pointer"
+        />
+      </div>
+      <!-- (ngModelChange)="{}" -->
+      <!-- (input)="{}" -->
+      <mat-icon
+        class="dropdownIcon"
+        [ngClass]="{
+          dropDownOpen: !menuOpened,
+          dropDownClose: menuOpened,
+        }"
+        [svgIcon]="'down'"
+      ></mat-icon>
+    </mat-form-field>
+  </div>
 
   <mat-menu
     class="colorMatMenu"

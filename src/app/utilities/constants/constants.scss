@@ -72,8 +72,7 @@
   --button-line-height: 1rem;
 
   --textbox-border-color: #adb5bd;
-  --textbox-border-hover-color: #adb5bd;
-  --textbox-border-active-color: #326ee9;
+
   --textbox-border-disabled-color: #dee2e6;
   --textbox-background-hover-color: #f8f9fa;
   --textbox-placeholder-font-color: #adb5bd;
@@ -166,13 +165,23 @@
 
   font-family: var(--magic-font-family);
 
+  --text-body-1-color: #32373d; /* Global text color(new) */
+
+  --main-background-color: #ffffff; /* Main background color for the application(new) */
+
+  --global-loader-background: #ffffff; /* Dark background for loader (new) */
+  --global-loader-spinner-color: var(
+    --primary-color
+  ); /* Bright spinner color (new) */
+
   --global-header-text-color: #181a1b;
   --global-label-color: #535a61;
   --global-value-color: #32373d;
+
   --global-outline-color-enabled: #9fa6ad;
   --global-outline-color-disabled: #c1cbd4;
-
-  /* --breadcrumb-background :   ; */
+  --textbox-border-hover-color: #adb5bd;
+  --textbox-border-active-color: #326ee9;
 
   --global-header-background: #fff;
   --global-scroll-thumb-color: #adb5bd;
@@ -184,6 +193,14 @@
   --navbar-scroll-thumb-color: #e1e4ea;
   --navbar-scroll-background: #00000000;
 
+  /* new */
+  --navbar-heading-color: #32373d; /* Light text for navbar headings */
+  --navbar-heading-border-color: #6c757d; /* Muted border for navbar headings */
+  --modal-body: var(--text-body-1-color); /* icon fill/stroke */
+  --navbar-modal-button-color: #ffffff; /* Dark header for lists */
+  --primary-color: #326ee9; /* modal button selected color */
+  --navbar-modal-button-selected-background: #eaf1f8; /* Dark header for lists */
+
   --list-body-color: #c9d8f51a;
 
   --detail-body-color: #c9d8f51a;
@@ -193,9 +210,26 @@
   --graphical-body-color: #c9d8f51a;
   --graphical-grid-color: ;
 
+  --widget-background-color: #ffffff; /* Dark background for widgets (new) */
+
   --modal-header-color: #fff;
   --modal-body-color: #fff;
   --modal-footer-color: #fff;
+
+  /* (new) */
+  --form-background-color: #ffffff; /* Calming dark teal tone */
+  --form-header-color: #000000; /* Darker header for forms */
+  --form-disabled-color: #97a1b6;
+
+  --table-card-background: #ffffff; /* Dark background for table cards */
+  --table-card-header-color: #fff; /* Darker header for table cards */
+
+  --atomic-component-menu-background: #ffffff;
+  --atomic-component-menu-hover: #f8f9fa;
+  --atomic-component-menu-selected: #e9ecef;
+  --atomic-component-menu-selected-font: var(
+    --primary-color
+  ); /* Desaturated slate blue */
 
   --H1: 16px;
   --H2: 14px;
@@ -204,8 +238,15 @@
   --H5: ;
   --H6: ;
 
-  /*
-  --table-header-color: ;
-  --table-body-color: ;
-*/
+  /* new */
+  --global-caret-color: #000000; /* Default caret color */
+  caret-color: var(
+    --global-caret-color
+  ) !important; /* Change this to your desired color */
+
+  --org-card-background: #ffffff; /* Dark background for organization cards */
+
+  --groupBy-header-background: #ffffff; /* Dark background for group by cards */
+
+  --radio-button-selected-color: var(--primary-color);
 }

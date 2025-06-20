@@ -1,3 +1,36 @@
+.form-field-overlay {
+  position: relative;
+  display: inline-block;
+
+  mat-form-field {
+    width: 100%;
+    background-color: var(
+      --atomic-component-background
+    ) !important; // remove Angular Material fill color
+    border-radius: 4px;
+  }
+
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-color: #000000;
+    opacity: 0;
+    pointer-events: none;
+    border-radius: 4px;
+    z-index: 3;
+    transition: opacity 0.1s ease-in-out;
+  }
+
+  // Apply only if mat-form-field is NOT disabled
+  &:not(.disabled):hover::after {
+    opacity: 0.08;
+  }
+
+  &:not(.disabled):active::after {
+    opacity: 0.16;
+  }
+}
 .textBox {
   max-width: 80%;
   // width: 100%;
@@ -40,13 +73,15 @@
   min-width: 100%;
   max-width: 100%;
   justify-content: space-between;
-  color: #6c757d;
-  font-size: 0.75rem;
+  // color: #6c757d;
+  color: var(--global-label-color);
+
+  font-size: var(--H3);
   font-family: Poppins;
 
   .toggleLabel {
     // position: fixed;
-    // font-size: 0.75rem;
+    // font-size: var(--H3);
     font-family: inherit;
     font-size: inherit;
     color: inherit;
@@ -119,7 +154,8 @@
   }
   input {
     // color: #6c757d;
-    color: #495057;
+    // color: #495057;
+    color: var(--global-value-color);
   }
   input[type="text"]:disabled {
     pointer-events: none; /* Prevent the checkbox from blocking clicks */
@@ -163,7 +199,7 @@
   max-width: 200px;
   color: #495057 !important;
   color: #6c757d !important;
-  font-size: 0.75rem;
+  font-size: var(--H3);
   color: inherit;
   font-family: inherit;
   font-size: inherit;
@@ -185,9 +221,42 @@
   cursor: pointer;
 }
 .fileIcons:hover {
-  background-color: var(--textbox-background-hover-color);
+  // background-color: var(--textbox-background-hover-color);
 }
 
 .fileIcons:active {
-  background-color: var(--button-click-color);
+  // background-color: var(--button-click-color);
+}
+
+.icon-field-overlay {
+  position: relative;
+  display: inline-block;
+  margin-left: 8px;
+
+  // mat-form-field {
+  //   width: 100%;
+  //   background-color: var(--atomic-component-background) !important; // remove Angular Material fill color
+  //   border-radius: 4px;
+  // }
+
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-color: #000000;
+    opacity: 0;
+    pointer-events: none;
+    border-radius: 4px;
+    z-index: 3;
+    transition: opacity 0.1s ease-in-out;
+  }
+
+  // Apply only if mat-form-field is NOT disabled
+  &:not(.disabled):hover::after {
+    opacity: 0.08;
+  }
+
+  &:not(.disabled):active::after {
+    opacity: 0.16;
+  }
 }

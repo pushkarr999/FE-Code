@@ -36,3 +36,11 @@ body {
 .mat-mdc-dialog-container .mdc-dialog__surface {
   border-radius: 8px !important;
 }
+
+div.mat-mdc-select-panel {
+  background-color: var(--atomic-component-menu-background) !important;
+}
+
+.mat-mdc-menu-panel {
+  background-color: var(--atomic-component-menu-background) !important;
+}

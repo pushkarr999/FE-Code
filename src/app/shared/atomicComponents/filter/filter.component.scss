@@ -54,19 +54,19 @@
 .chip-name {
   margin-right: 8px;
   color: #212529;
-  font-size: 10px;
+  font-size: var(--H4);
   margin-left: 8px;
   max-width: 6ch;
   text-overflow: ellipsis;
   overflow: hidden;
 }
 .small-chip-div {
-  font-size: 10px;
+  font-size: var(--H4);
 }
 .chip-input {
   border: none;
   background: transparent;
-  font-size: 10px;
+  font-size: var(--H4);
   padding: 0px 6px;
   padding-right: 0;
   width: auto;
@@ -152,7 +152,7 @@
   min-width: 680px;
   margin-left: -44px;
   margin-top: -24px;
-  border: 1px solid #326ee9;
+  border: 1px solid var(--primary-color);
   transform: translate(0px, 0px);
   transform-origin: left center !important;
 }
@@ -191,15 +191,48 @@
 }
 
 .filterIconMenu:hover {
-  background-color: var(--textbox-background-hover-color);
+  // background-color: var(--textbox-background-hover-color);
   border-radius: 4px;
 }
 .filterIconDiv {
-  width: 7%;
+  // width: 7%;
+  width: 4%;
+  height: 1rem;
+  margin-right: 1rem;
+  position: relative;
+
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-color: #000000;
+    opacity: 0;
+    pointer-events: none;
+    border-radius: 4px;
+    z-index: 1;
+    transition: opacity 0.1s ease-in-out;
+  }
+
+  // Apply only if mat-form-field is NOT disabled
+  &:not(.disabled):hover::after {
+    opacity: 0.2;
+  }
+
+  &:not(.disabled):active::after {
+    opacity: 0.25;
+  }
+
+  mat-icon {
+    z-index: 2;
+  }
+
+  .applied-filter {
+    z-index: 2; /* Also stays above */
+  }
 }
 
 .filterIconMenu:active {
-  background-color: #e9ecef;
+  // background-color: #e9ecef;
   stroke: #326ee9;
   color: #326ee9;
   border-radius: 4px;
@@ -230,9 +263,9 @@
     padding-top: 0.5rem !important;
   }
 
-  ::ng-deep .mat-mdc-text-field-wrapper:hover {
-    background-color: var(--textbox-background-hover-color);
-  }
+  // ::ng-deep .mat-mdc-text-field-wrapper:hover {
+  //   background-color: var(--textbox-background-hover-color);
+  // }
 
   ::ng-deep .mdc-notched-outline {
     height: 100% !important;
@@ -254,11 +287,11 @@
   }
 }
 
-.filterBox:hover:not(:has(.filterIconMenu:hover)) {
-  ::ng-deep .mat-mdc-text-field-wrapper:hover {
-    background-color: var(--textbox-background-hover-color);
-  }
-}
+// .filterBox:hover:not(:has(.filterIconMenu:hover)) {
+//   ::ng-deep .mat-mdc-text-field-wrapper:hover {
+//     background-color: var(--textbox-background-hover-color);
+//   }
+// }
 .inputMenuDropdown {
   position: absolute;
   top: 500px;
@@ -323,7 +356,7 @@
   height: 32px !important;
   border: none;
   background: none;
-  font-size: 12px !important;
+  font-size: var(--H3) !important;
   color: #6c757d;
   border-bottom: 1px solid #eaf1f8;
 }
@@ -555,13 +588,13 @@
 .filterDiv {
   input::placeholder {
     font-family: Poppins;
-    font-size: 12px;
+    font-size: var(--H3);
     font-weight: 400;
     line-height: 130%;
     text-align: left;
     color: #adb5bd;
 
-    font-size: 12px;
+    font-size: var(--H3);
     margin-top: 12px;
   }
   .searchIcon {
@@ -581,8 +614,13 @@
   aspect-ratio: 1;
   border-radius: 50%;
   background:
-    radial-gradient(farthest-side, #326ee9 94%, #0000) top/4px 4px no-repeat,
-    conic-gradient(#0000 30%, #326ee9);
+    radial-gradient(
+        farthest-side,
+        var(--global-loader-spinner-color) 94%,
+        #0000
+      )
+      top/4px 4px no-repeat,
+    conic-gradient(#0000 30%, var(--global-loader-spinner-color));
   -webkit-mask: radial-gradient(farthest-side, #0000 calc(100% - 4px), #000 0);
   animation: l13 1s infinite linear;
 }
@@ -598,7 +636,8 @@
   justify-content: center;
   align-items: center;
   height: 100%;
-  background-color: white;
+  // background-color: white;
+  background-color: var(--global-loader-background);
   box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2);
 }
 
@@ -607,7 +646,8 @@
   justify-content: center;
   align-items: center;
   height: 224px;
-  background-color: white;
+  // background-color: white;
+  background-color: var(--global-loader-background);
   box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2);
 }
 
@@ -688,7 +728,7 @@
 // }
 
 .font-size-12_px {
-  font-size: 12px;
+  font-size: var(--H3);
 }
 
 // .filterDiv.modalSearchDiv {
@@ -716,4 +756,38 @@
 
 .selected-option {
   background-color: #97a1b6 !important;
+}
+
+.filter-overlay {
+  position: relative;
+  display: inline-block;
+
+  mat-form-field {
+    width: 100%;
+    background-color: var(
+      --atomic-component-background
+    ) !important; // remove Angular Material fill color
+    border-radius: 4px;
+  }
+
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-color: #000000;
+    opacity: 0;
+    pointer-events: none;
+    border-radius: 4px;
+    z-index: 3;
+    transition: opacity 0.1s ease-in-out;
+  }
+
+  // Apply only if mat-form-field is NOT disabled
+  &:not(.disabled):hover::after {
+    opacity: 0.08;
+  }
+
+  // &:not(.filterIconDiv:not(.disabled):active::after):active::after {
+  //   opacity: 0.16;
+  // }
 }

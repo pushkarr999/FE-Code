@@ -36,7 +36,7 @@ input[type="checkbox"]:disabled {
   font-family: Poppins;
   color: var(--global-label-color);
   // color: #6c757d;
-  font-size: 0.75rem;
+  font-size: var(--H3);
 }
 .labelAndIcon {
   display: flex;

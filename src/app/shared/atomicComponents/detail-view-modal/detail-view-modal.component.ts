@@ -251,6 +251,8 @@ export class DetailViewModalComponent implements OnInit, OnDestroy {
     this.commonService.setPreviewOpenedStatus(true);
     this.commonService.setWidgetOptions({}, 'readResource');
     this.commonService.resetGlobalFormValue();
+    this.commonService.setViewInformation([],[],{},false)
+    this.commonService.setViewInformation([],[],{},true)
   }
   ngOnInit(): void {
     let modelFields = this.commonService.getNavbarFieldsData();
@@ -1431,6 +1433,8 @@ export class DetailViewModalComponent implements OnInit, OnDestroy {
 
         this.backendService.write(updateData).subscribe(
           (result: any) => {
+            // this.commonService.setViewInformation([],[],{},true)
+       
             let apiResponse = returnAPIStatus(result.data);
             if (apiResponse.success) {
               let error = false;

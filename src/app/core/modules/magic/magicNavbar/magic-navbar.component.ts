@@ -67,7 +67,7 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
   activeTabIndex: number = 0;
   previousStateOfGridComponents: any;
   previousStateOfGridFields: any;
-  selectedElement!: FieldInterface;
+  selectedElement!: any;
   selectedElementType: number = 3;
   SELECTED_ELEMENT_TYPE_ENUM: EnumInterface = SELECTED_ELEMENT_TYPE_ENUM;
   collection!: string;
@@ -1152,6 +1152,7 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
     this.dataInMagicNavBarSubscription = this.commonService
       .getDatainMagicNavbar()
       .subscribe((magicData) => {
+        
         if (this.selectedElement) {
           // if(magicData.key === '1240.theme'){
           //   (this.selectedElement as any)[
@@ -2468,6 +2469,8 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
     } else {
       (this.selectedElement as any)[key] = value;
     }
+    
+    if(typeof this.selectedElement['1240.theme'] != 'string')
     this.selectedElement = structuredClone(this.selectedElement);
   }
 

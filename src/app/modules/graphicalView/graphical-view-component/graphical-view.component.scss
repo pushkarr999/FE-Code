@@ -16,10 +16,11 @@
     box-shadow: 0px 2px 4px 0px #0000001f;
     position: relative;
     z-index: 1;
+    background-color: var(--global-header-background);
   }
 
   .bodyListView {
-    height: calc(100% - 129.5px);
+    height: calc(100% - 94px);
     display: none;
     overflow-x: hidden;
     // overflow-y: scroll;
@@ -53,7 +54,8 @@
   left: 50%;
   border-radius: 50%;
   border: 8px solid #0000;
-  border-right-color: #326ee9;
+  // border-right-color: #326ee9;
+  border-right-color: var(--global-loader-spinner-color);
   position: relative;
   animation: l24 1s infinite linear;
 }

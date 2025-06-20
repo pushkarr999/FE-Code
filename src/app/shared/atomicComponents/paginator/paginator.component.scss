@@ -7,9 +7,9 @@
   cursor: default;
   flex-wrap: wrap;
   font-weight: 400;
-  font-size: 12px;
+  font-size: var(--H3);
   align-items: center;
-  color: #6c757d;
+  color: var(--text-body-1-color);
   margin-top: 16px;
   flex-wrap: nowrap;
   z-index: 10;
@@ -18,8 +18,8 @@
   .paginatorText {
     flex-shrink: 0;
     font-weight: 400;
-    font-size: 12px;
-    color: #535a61;
+    font-size: var(--H3);
+    color: var(--text-body-1-color);
     margin-top: 1px;
   }
 
@@ -45,4 +45,66 @@
 
 .margin-top-unset {
   margin-top: unset;
+}
+
+.paginatorIcon {
+  height: 1rem;
+  width: 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 4px;
+  background-color: black;
+  opacity: 0;
+}
+
+.paginatorIcon:hover {
+  // background-color: var(--button-hover-color);
+  // filter: brightness(0.9);
+  opacity: 0.8;
+}
+.paginatorIcon:active {
+  // background-color: var(--button-click-color);
+  // filter: brightness(0.8);
+  opacity: 0.16;
+}
+
+.buttonState:hover {
+  background: none;
+}
+
+.buttonState:active {
+  background: none;
+}
+
+.icon-field-overlay {
+  position: relative;
+  display: flex;
+
+  // mat-form-field {
+  //   width: 100%;
+  //   background-color: var(--atomic-component-background) !important; // remove Angular Material fill color
+  //   border-radius: 4px;
+  // }
+
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-color: #000000;
+    opacity: 0;
+    pointer-events: none;
+    border-radius: 4px;
+    z-index: 3;
+    transition: opacity 0.1s ease-in-out;
+  }
+
+  // Apply only if mat-form-field is NOT disabled
+  &:not(.disabled):hover::after {
+    opacity: 0.08;
+  }
+
+  &:not(.disabled):active::after {
+    opacity: 0.16;
+  }
 }

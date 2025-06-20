@@ -143,7 +143,7 @@
   }
 
   ::ng-deep .mat-mdc-text-field-wrapper:hover {
-    background-color: var(--textbox-background-hover-color);
+    // background-color: var(--textbox-background-hover-color);
   }
 
   ::ng-deep .mdc-notched-outline {
@@ -235,7 +235,7 @@ input:disabled {
   font-family: Poppins;
   // color: #6c757d;
   color: var(--global-label-color);
-  font-size: 0.75rem;
+  font-size: var(--H3);
 
   .dateLabel {
     // position: fixed;
@@ -258,7 +258,7 @@ input:disabled {
 }
 
 .inputBoxValue {
-  font-size: 0.75rem;
+  font-size: var(--H3);
   // color: #6c757d !important;
   // color: #495057 !important;
   color: var(--global-value-color) !important;
@@ -299,4 +299,38 @@ input:disabled {
 .iconStyleExpr {
   @extend .iconStyle;
   stroke: #e3e6e8 !important;
+}
+
+.form-field-overlay {
+  position: relative;
+  display: inline-block;
+
+  mat-form-field {
+    width: 100%;
+    background-color: var(
+      --atomic-component-background
+    ) !important; // remove Angular Material fill color
+    border-radius: 4px;
+  }
+
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-color: #000000;
+    opacity: 0;
+    pointer-events: none;
+    border-radius: 4px;
+    z-index: 3;
+    transition: opacity 0.1s ease-in-out;
+  }
+
+  // Apply only if mat-form-field is NOT disabled
+  &:not(.disabled):hover::after {
+    opacity: 0.08;
+  }
+
+  &:not(.disabled):active::after {
+    opacity: 0.16;
+  }
 }

@@ -27,6 +27,7 @@ import { CommonService } from 'src/app/core/commonServices/common.service';
 export class FontAwesomeIconMenuComponent implements ControlValueAccessor {
   @Input() element!: any;
   @Input() magicModeEnabled!: any;
+  @Input() inMagicModal!: boolean;
 
   REV_VAL_REPRESENTATION = REV_VAL_REPRESENTATION;
   VISIBILITY_ENUM = VISIBILITY_ENUM;

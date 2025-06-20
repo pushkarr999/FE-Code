@@ -7,7 +7,7 @@
     position: relative;
     top: -40px;
     margin-bottom: -40px;
-    font-size: 0.75rem;
+    font-size: var(--H3);
   }
 
   .rememberAndForgot {
@@ -23,7 +23,7 @@
     .forgotPasswordLink {
       //styleName: body-bold;
       font-family: Poppins;
-      font-size: 12px;
+      font-size: var(--H3);
       font-weight: 500;
       line-height: 130%;
       text-align: left;
@@ -37,7 +37,7 @@
   .signUpLink {
     //styleName: body-bold;
     font-family: Poppins;
-    font-size: 12px;
+    font-size: var(--H3);
     font-weight: 500;
     line-height: 15.6px;
     text-align: left;

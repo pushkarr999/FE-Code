@@ -46,7 +46,7 @@
               VISIBILITY_ENUM['LABEL_WITH_COLON_AND_VALUE']))
       "
       style="
-        font-size: 12px;
+        font-size: var(--H3);
         display: flex;
         padding-right: 4px;
         font-family: inherit;
@@ -79,70 +79,81 @@
       [customToolTip]="element.help"
     ></mat-icon>
   </div>
-  <mat-form-field
-    ngModel
-    ngDefaultControl
-    [ngStyle]="{
-      cursor:
-        (element.edit && !element.edit.isEditable) || magicModeEnabled
-          ? 'not-allowed'
-          : 'text',
-    }"
-    class="inputBoxDate"
-    appearance="outline"
-    *ngIf="
-      element &&
-      ((element[1240] &&
-        element[1240].visibility !== undefined &&
-        element[1240].visibility != VISIBILITY_ENUM['LABEL']) ||
-        (element.visibility !== undefined &&
-          element.visibility != VISIBILITY_ENUM['LABEL']))
-    "
+
+  <div
+    class="form-field-overlay"
     [ngClass]="{
-      maxWidth:
+      disabled:
+        (element.edit && !element.edit?.isEditable) ||
+        (magicModeEnabled && !inMagicModal),
+    }"
+  >
+    <mat-form-field
+      ngModel
+      ngDefaultControl
+      [ngStyle]="{
+        cursor:
+          (element.edit && !element.edit.isEditable) || magicModeEnabled
+            ? 'not-allowed'
+            : 'text',
+      }"
+      class="inputBoxDate"
+      appearance="outline"
+      *ngIf="
         element &&
         ((element[1240] &&
           element[1240].visibility !== undefined &&
-          element[1240].visibility != VISIBILITY_ENUM['VALUE']) ||
+          element[1240].visibility != VISIBILITY_ENUM['LABEL']) ||
           (element.visibility !== undefined &&
-            element.visibility != VISIBILITY_ENUM['VALUE'])),
-      'disabled-input':
-        (element.edit && element.edit.isEditable == false) || magicModeEnabled,
-    }"
-  >
-    <input
-      maxlength="25"
-      class="inputBoxValue"
-      [(ngModel)]="formattedDateTime"
-      (ngModelChange)="onValueChanged()"
-      matInput
-      (input)="inputChanges($event)"
-      [placeholder]="element.placeHolder || 'DD/MM/YYYY, HH:MM:SS AM'"
-      [disabled]="
-        magicModeEnabled || (element.edit && $any(!element.edit.isEditable))
+            element.visibility != VISIBILITY_ENUM['LABEL']))
       "
-    />
-    <mat-icon
-      matSuffix
-      class="iconStyle"
-      mat-icon-button
-      svgIcon="calender"
-      (click)="openMatMenu()"
-      [customToolTip]="!validatedDate ? 'Invalid Date/Time' : ''"
       [ngClass]="{
+        maxWidth:
+          element &&
+          ((element[1240] &&
+            element[1240].visibility !== undefined &&
+            element[1240].visibility != VISIBILITY_ENUM['VALUE']) ||
+            (element.visibility !== undefined &&
+              element.visibility != VISIBILITY_ENUM['VALUE'])),
         'disabled-input':
           (element.edit && element.edit.isEditable == false) ||
           magicModeEnabled,
-        'disable-icon': !validatedDate,
       }"
-      [matMenuTriggerFor]="validatedDate ? dateDialog : null"
-      [ngClass]="{
-        disabled:
-          magicModeEnabled ||
-          (element.edit && element.edit.isEditable == false),
-      }"
-    ></mat-icon>
-  </mat-form-field>
+    >
+      <input
+        maxlength="25"
+        class="inputBoxValue"
+        [(ngModel)]="formattedDateTime"
+        (ngModelChange)="onValueChanged()"
+        matInput
+        (input)="inputChanges($event)"
+        [placeholder]="element.placeHolder || 'DD/MM/YYYY, HH:MM:SS AM'"
+        [disabled]="
+          magicModeEnabled || (element.edit && $any(!element.edit.isEditable))
+        "
+      />
+      <mat-icon
+        matSuffix
+        class="iconStyle"
+        mat-icon-button
+        svgIcon="calender"
+        (click)="openMatMenu()"
+        [customToolTip]="!validatedDate ? 'Invalid Date/Time' : ''"
+        [ngClass]="{
+          'disabled-input':
+            (element.edit && element.edit.isEditable == false) ||
+            magicModeEnabled,
+          'disable-icon': !validatedDate,
+        }"
+        [matMenuTriggerFor]="validatedDate ? dateDialog : null"
+        [ngClass]="{
+          disabled:
+            magicModeEnabled ||
+            (element.edit && element.edit.isEditable == false),
+        }"
+      ></mat-icon>
+    </mat-form-field>
+  </div>
 
   <mat-menu
     class="dateTimeDialog"

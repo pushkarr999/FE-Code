@@ -1,5 +1,5 @@
 .magicDropdownLabel {
-  font-size: 0.75rem;
+  font-size: var(--H3);
   margin-right: 4px;
   white-space: nowrap;
   width: 23ch;
@@ -51,7 +51,7 @@
   .mat-mdc-select-placeholder,
   .mat-mdc-select-value {
     font-family: Poppins;
-    font-size: 12px;
+    font-size: var(--H3);
     font-weight: 400;
     line-height: 130%;
     color: #e3e6e8 !important;
@@ -64,7 +64,7 @@
     .mat-mdc-select-placeholder,
     .mat-mdc-select-value {
       font-family: Poppins;
-      font-size: 12px;
+      font-size: var(--H3);
       font-weight: 400;
       line-height: 130%;
       color: #e3e6e8 !important;
@@ -75,7 +75,7 @@
 
   ::ng-deep .mat-mdc-select-placeholder {
     font-family: Poppins;
-    font-size: 12px;
+    font-size: var(--H3);
     font-weight: 400;
     line-height: 130%;
     color: #adb5bd !important;
@@ -128,7 +128,7 @@
   .mat-mdc-select-placeholder,
   .mat-mdc-select-value {
     font-family: Poppins;
-    font-size: 12px;
+    font-size: var(--H3);
     font-weight: 400;
     line-height: 130%;
     color: var(--text-body-2-color) !important;
@@ -141,7 +141,7 @@
     .mat-mdc-select-placeholder,
     .mat-mdc-select-value {
       font-family: Poppins;
-      font-size: 12px;
+      font-size: var(--H3);
       font-weight: 400;
       line-height: 130%;
       color: #63666a !important;
@@ -156,7 +156,7 @@
 
   ::ng-deep .mat-mdc-select-placeholder {
     font-family: Poppins;
-    font-size: 12px;
+    font-size: var(--H3);
     font-weight: 400;
     line-height: 130%;
     color: #adb5bd !important;
@@ -577,7 +577,7 @@
   height: 32px !important;
   padding-left: 16px;
   padding-right: 16px;
-  font-size: 0.75rem;
+  font-size: var(--H3);
   cursor: pointer;
 }
 

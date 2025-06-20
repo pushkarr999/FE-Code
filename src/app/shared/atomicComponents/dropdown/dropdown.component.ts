@@ -2380,6 +2380,7 @@ export class DropdownComponent
             this.element.type = undefined;
             break;
         }
+        console.log("This is the key which is being cleared",this.element)
         this.commonService.setHardCodeAffected({
           changed: this.element.key,
           type: this.element.type,

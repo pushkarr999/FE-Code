@@ -27,7 +27,7 @@
 
   <div class="bodyListView">
     <app-ui-builder
-      [bgColor]="'#FFFFFF'"
+      [bgColor]="'--list-body-color'"
       [gridsterPolicy]="gridsterPolicy['body']"
       [tableData]="tableData"
       [isListView]="true"
@@ -47,7 +47,9 @@
     [svgIcon]="'buttonLoader'"
   ></mat-icon>
 </div>
-<div *ngIf="isListViewLoading && tableLoading" class="overlayLoader"></div>
+<div *ngIf="isListViewLoading && tableLoading" class="loaderBackground">
+  <div class="overlayLoader"></div>
+</div>
 <mat-icon
   *ngIf="!isListViewLoading && !viewApiSuccess"
   [svgIcon]="'listViewFail'"

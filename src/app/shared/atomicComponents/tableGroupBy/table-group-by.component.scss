@@ -23,18 +23,22 @@
 .groupByHeader {
   height: 3.25rem !important;
   border-bottom: 1px solid var(--table-border-color);
+  background-color: var(--groupBy-header-background) !important;
 }
 
 .groupByHeader:hover {
-  background: #f8f9fa !important;
+  // background: #f8f9fa !important;
+  filter: brightness(0.95) !important;
 }
 
 .groupByHeader:active {
-  background: #e9ecef !important;
+  // background: #e9ecef !important;
+  filter: brightness(0.9) !important;
 }
 
 .expansionPanelBody {
   padding-bottom: 0;
+  background-color: var(--global-loader-background);
 }
 
 .displayFlex {
@@ -71,6 +75,10 @@
       transform: rotate(0deg) !important;
     }
   }
+}
+
+::ng-deep .mat-expansion-indicator::after {
+  color: var(--text-body-1-color);
 }
 
 .transform-270deg {
@@ -140,12 +148,12 @@ td {
 
 .tableData {
   color: var(--text-body-2-color);
-  font-size: 0.875rem;
+  font-size: var(--H2);
 }
 
 .textRepresentation {
   color: var(--text-body-2-color) !important;
-  font-size: 0.875rem;
+  font-size: var(--H2);
 }
 
 .check {
@@ -244,7 +252,7 @@ td {
 .tableHeaderText {
   text-align: left;
   padding-left: 10px;
-  font-size: 12px !important;
+  font-size: var(--H3) !important;
   font-weight: 600 !important;
   color: var(--table-header-text-color) !important;
   text-overflow: ellipsis;
@@ -369,7 +377,7 @@ input[type="checkbox"]:disabled {
   text-overflow: ellipsis;
   overflow: hidden;
   color: var(--table-body-text-color);
-  font-size: 12px;
+  font-size: var(--H3);
 }
 
 .emptyColumn {
@@ -548,10 +556,11 @@ input[type="checkbox"]:disabled {
 
 .loader-container {
   height: 600px;
-  width: 80%;
+  width: 100%;
   display: flex;
   justify-content: center;
   align-items: center;
+  background-color: var(--global-loader-background);
 }
 
 .no-data-container {
@@ -564,7 +573,7 @@ input[type="checkbox"]:disabled {
   width: 80%;
   display: flex;
   justify-content: center;
-  font-size: 12px;
+  font-size: var(--H3);
   line-height: 15.6px;
 }
 

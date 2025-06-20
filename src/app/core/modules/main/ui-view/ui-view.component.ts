@@ -67,6 +67,7 @@ export class UiViewComponent implements OnChanges {
       console.log('$UIVIEWCOMPONENT ', field.key);
       if (field.key == 'textTitle' || field.key == 'name') {
         field.name = collectionName;
+        field['1240'].name = collectionName;
         this.titleField = field;
         // field['1240'].name = collectionName;
       } else if (field.key?.includes('searchBox')) {

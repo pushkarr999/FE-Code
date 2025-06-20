@@ -441,6 +441,7 @@ export class NavListButtonComponent {
   itemLimitExceeded: boolean = false;
   resourceId: any;
   itemLimit: number = 15;
+  finalData: any=[];
   constructor(
     private commonService: CommonService,
     private renderer: Renderer2,
@@ -494,7 +495,7 @@ export class NavListButtonComponent {
 
         let dataItems = result.result.data.listTable;
         this.itemCount = result.result.data.paginator;
-        let finalData: any = {};
+        
 
         if (this.itemCount > this.itemLimit) {
           //hardcoded limit for now
@@ -509,7 +510,42 @@ export class NavListButtonComponent {
         );
 
         dataItems?.forEach((item: any) => {
-          finalData[item._id] = {
+          this.finalData.push({
+            '1240': {
+              fIcon: '*@%!*^@$(#&%#*', //hardcode
+              valRepresentation: 3, //hardcode
+              isVisible: true, //hardcode
+              name: item.name,
+              navListItem: true,
+              cta: {
+                click: {
+                  type: 1,
+                  detail: {
+                    url: '',
+                    view:
+                      this.element.relation?.source == 'dashboards'
+                        ? 'graphical'
+                        : 'detail',
+                    resourceId: item._id,
+                    data: {
+                      params: {
+                        collection: {
+                          key: this.element.key,
+                          _id: this.element._id,
+                          resourceId: item._id,
+                        },
+                        // url:"",
+                        // view:this.element?.cta?.['click']?.detail?.data?.view,
+                      },
+                    },
+                  },
+                },
+              },
+            },
+            _id: item._id,
+            name: item.name ? item.name : '--',
+          });
+          this.child[item._id]={
             '1240': {
               fIcon: '*@%!*^@$(#&%#*', //hardcode
               valRepresentation: 3, //hardcode
@@ -546,16 +582,16 @@ export class NavListButtonComponent {
           };
         });
 
-        console.log('!! response from readnav final', finalData);
-        this.child = finalData;
+        console.log('!! response from readnav final', this.finalData);
+        // this.child = finalData;
 
         this.checkSelectedChilds();
         const childKeys = Object.keys(this.child);
         // setTimeout(() => {
-        if (this.router.url.includes('/main')) {
-          console.log('queryParams ', this.child, this.router);
-          this.commonService.callCta(this.child[childKeys[0]]['1240']);
-        }
+        // if (this.router.url.includes('/main')) {
+        //   console.log('queryParams ', this.child, this.router);
+        //   this.commonService.callCta(this.child[childKeys[0]]['1240']);
+        // }
         // }, 3000);
 
         if (this.child !== undefined && this.child !== null) {
@@ -566,6 +602,9 @@ export class NavListButtonComponent {
           this.numberOfChilds = 0;
         }
         console.log('numberOfChilds', this.numberOfChilds);
+        setTimeout(() => {
+          
+        }, 2000);
         this.commonService.setGridInitialized('navlist');
       },
       (err: any) => {
@@ -574,21 +613,36 @@ export class NavListButtonComponent {
     );
   }
 
+  // checkSelectedChilds() {
+  //   for (let eachChild of Object.keys(this.child)) {
+  //     console.log(
+  //       'This is the params',
+  //       this.resourceId,
+  //       this.child[eachChild]['_id'],
+  //     );
+  //     if (this.child[eachChild]['_id'] == this.resourceId) {
+  //       (this.child as any)[eachChild]['1240']['selected'] = true;
+  //       console.log('This is the selected child', this.child[eachChild]);
+  //     } else {
+  //       (this.child as any)[eachChild]['1240']['selected'] = false;
+  //     }
+  //   }
+  // }
+
+
   checkSelectedChilds() {
-    for (let eachChild of Object.keys(this.child)) {
-      console.log(
-        'This is the params',
-        this.resourceId,
-        this.child[eachChild]['_id'],
-      );
-      if (this.child[eachChild]['_id'] == this.resourceId) {
-        (this.child as any)[eachChild]['1240']['selected'] = true;
-        console.log('This is the selected child', this.child[eachChild]);
-      } else {
-        (this.child as any)[eachChild]['1240']['selected'] = false;
-      }
+  this.finalData?.forEach((childItem: any) => {
+    console.log('This is the params', this.resourceId, childItem._id);
+    
+    if (childItem._id === this.resourceId) {
+      childItem['1240'].selected = true;
+      console.log('This is the selected child', childItem);
+    } else {
+      childItem['1240'].selected = false;
     }
-  }
+  });
+}
+
 
   ngOnInit() {
     console.log('TESTT', this.element);
@@ -723,8 +777,8 @@ export class NavListButtonComponent {
           this.resourceId = params['resourceId'];
           this.checkSelectedChilds();
         } else {
-          for (let eachChild of Object.keys(this.child)) {
-            (this.child as any)[eachChild]['1240']['selected'] = false;
+          for (let eachChild of this.finalData) {
+            eachChild['1240']['selected'] = false;
           }
         }
       },
@@ -2191,14 +2245,15 @@ export class NavListButtonComponent {
     for (let ch in this.child) {
       if (this.child[ch]['1240'].selected) isChildSelected = true;
     }
-    this.element.fValue = !this.element.fValue;
-    this.element.selected = this.element.fValue
-      ? this.element.selected
-        ? true
-        : true
-      : isChildSelected
-        ? true
-        : false;
+    // this.element.fValue = !this.element.fValue;
+    // this.element.selected = this.element.fValue
+    //   ? this.element.selected
+    //     ? true
+    //     : true
+    //   : isChildSelected
+    //     ? true
+    //     : false;
+    if(isChildSelected) this.element.selected = true
   }
 
   callCta(item: FieldInterface) {
@@ -2258,4 +2313,5 @@ export class NavListButtonComponent {
   //   console.log('Minimum Rows',minRows);
   //   return minRows;
   // }
+  
 }

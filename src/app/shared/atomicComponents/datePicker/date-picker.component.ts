@@ -53,6 +53,7 @@ export class DatePickerComponent implements ControlValueAccessor, OnDestroy {
   tableCardAffectedChangesSubscription!: Subscription;
   @Input() tableInput!: any;
   @Output() valueChange = new EventEmitter<any>();
+  @Input() inMagicModal!: boolean;
 
   showDatepicker: boolean = true;
   formattedDateTime: string = '';

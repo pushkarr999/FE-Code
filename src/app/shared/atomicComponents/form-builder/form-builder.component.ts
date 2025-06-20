@@ -258,6 +258,7 @@ export class FormBuilderComponent implements OnInit, OnChanges {
   stopInprTimeout: boolean = false;
   fieldKeysArray: any;
   hardcodeAffectedSubscription!: Subscription;
+  timeout: any = null 
   isNumeric(str: string) {
     // Regular expression to check if the string contains only digits
     const regex = /^[+-]?\d+$/;
@@ -318,6 +319,7 @@ export class FormBuilderComponent implements OnInit, OnChanges {
         let policyArray = Object.values(this.gridsterPolicy);
         this.fieldsFormArray.controls.forEach((value: any, index: number) => {
           const key = Object.keys(value.controls)[0];
+          console.log("Get hardware form disable here key of fields in device ", key, " socket data keys ", socketDataKeys)
           if (socketDataKeys.includes(key)) {
             // value[key] = socketData[key];
             // value.controls.setValue(socketData[key]);
@@ -362,7 +364,7 @@ export class FormBuilderComponent implements OnInit, OnChanges {
               value.controls[key].setValue(dataOnkey.time);
             } else {
               let policy: any = policyArray.find((obj: any) => obj.key === key);
-              // console.log("THIS IS THE VALUE NOW",structuredClone(policy));
+              console.log("Get hardware form disable here THIS IS THE VALUE NOW",structuredClone(policy), " socket data ", dataOnkey);
 
               if (policy['1240'] && policy['1240'].valRepresentation != 58) {
                 value.controls[key].setValue(dataOnkey);
@@ -378,7 +380,7 @@ export class FormBuilderComponent implements OnInit, OnChanges {
         this.isLoading = false;
 
         // if (this.hardwareTimeoutSubscription) {
-        console.log('$socket fetched successfully', socketData);
+        console.log('Get hardware form disable here $socket fetched successfully', socketData);
         if (socketData.inpr == 0) {
           this.isBodyLoading = false;
           this.clearTimeout();
@@ -414,7 +416,7 @@ export class FormBuilderComponent implements OnInit, OnChanges {
         } else if (socketData.inpr == 1) {
           this.commonService.setHardwareFormDisable(true);
           this.isHardwareFormDisable = true;
-          setTimeout(() => {
+          this.timeout = setTimeout(() => {
             if (this.fetchCalledFromThisInstance) {
               this.stopInprTimeout = true;
               this.isBodyLoading = false;
@@ -441,6 +443,7 @@ export class FormBuilderComponent implements OnInit, OnChanges {
     this.hardwareFormDisableSubscription = this.commonService
       .getHardwareFormDisable()
       .subscribe((data) => {
+        console.log("Get hardware form disable here ", data)
         if (data != undefined) {
           this.isHardwareFormDisable = data;
         }
@@ -1015,7 +1018,7 @@ export class FormBuilderComponent implements OnInit, OnChanges {
       if (inprStatus == 1) {
         this.commonService.setHardwareFormDisable(true);
         this.isHardwareFormDisable = true;
-        setTimeout(() => {
+        this.timeout = setTimeout(() => {
           if (this.fetchCalledFromThisInstance) {
             this.stopInprTimeout = true;
             this.isBodyLoading = false;
@@ -1639,8 +1642,8 @@ export class FormBuilderComponent implements OnInit, OnChanges {
         console.log(
           'Setting global form value after updating form',
           structuredClone(returnValue),
-          oldValue,
-          newValue,
+          structuredClone(oldValue),
+          structuredClone(newValue),
           structuredClone(this.element),
         );
         //LOGIC FOR EXCLUDING ALREADY UPDATED DATA FROM MODALS
@@ -3691,6 +3694,7 @@ export class FormBuilderComponent implements OnInit, OnChanges {
           // this.oldValue = structuredClone(newValue);
           if (this.element.readSource === FORM_READ_SOURCE['HARDWARE']) {
             this.startTimer('save');
+            this.fetchCalledFromThisInstance = true
           }
           let resultData = result.data[0].data;
           let resultKeys = Object.keys(result.data[0].data);
@@ -4035,5 +4039,7 @@ export class FormBuilderComponent implements OnInit, OnChanges {
       this.hardwareTimeoutSubscription.unsubscribe();
       this.hardwareTimeoutSubscription = null;
     }
+    console.log("Clear timeout calling ", this.timeout)
+  if(this.timeout) clearTimeout(this.timeout)
   }
 }

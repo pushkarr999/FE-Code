@@ -2432,4 +2432,10 @@ export class AccordionComponent implements AfterViewInit {
     console.log('Minimum Rows', minRows);
     return minRows;
   }
+
+    getObjectValues(obj: FieldInterface): any[] {
+    // return policy as array
+    if (obj != undefined) return Object.values(obj);
+    else return [];
+  }
 }

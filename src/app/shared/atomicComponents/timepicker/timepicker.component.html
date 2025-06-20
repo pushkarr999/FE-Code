@@ -47,7 +47,7 @@
               VISIBILITY_ENUM['LABEL_WITH_COLON_AND_VALUE']))
       "
       style="
-        font-size: 12px;
+        font-size: var(--H3);
         display: flex;
         padding-right: 4px;
         font-family: inherit;
@@ -77,114 +77,123 @@
     ></mat-icon>
   </div>
 
-  <mat-form-field
-    *ngIf="
-      element &&
-      ((element[1240] &&
-        element[1240].visibility !== undefined &&
-        element[1240].visibility != VISIBILITY_ENUM['LABEL']) ||
-        (element.visibility !== undefined &&
-          element.visibility != VISIBILITY_ENUM['LABEL']))
-    "
-    [(ngModel)]="element.fValue"
-    ngDefaultControl
-    class="timePicker {{ expression ? 'form-field-height-unset' : '' }}"
-    appearance="outline"
-    [disabled]="
-      magicModeEnabled || (element.edit && $any(!element.edit.isEditable))
-    "
-    [ngClass]="{ component: element[1240].valRepresentation == 17 }"
+  <div
+    class="form-field-overlay"
+    [ngClass]="{
+      disabled:
+        (element.edit && !element.edit?.isEditable) ||
+        (magicModeEnabled && !inMagicModal),
+    }"
   >
-    <!-- [customStyle]="element" -->
-    <input
-      id="hours"
-      matInput
-      #hoursInput
-      [(ngModel)]="hours"
-      type="text"
-      class="form-control"
-      placeholder="HH"
-      (input)="validateInput('hours', $event)"
-      (click)="focusInput($event)"
+    <mat-form-field
+      *ngIf="
+        element &&
+        ((element[1240] &&
+          element[1240].visibility !== undefined &&
+          element[1240].visibility != VISIBILITY_ENUM['LABEL']) ||
+          (element.visibility !== undefined &&
+            element.visibility != VISIBILITY_ENUM['LABEL']))
+      "
+      [(ngModel)]="element.fValue"
+      ngDefaultControl
+      class="timePicker {{ expression ? 'form-field-height-unset' : '' }}"
+      appearance="outline"
       [disabled]="
         magicModeEnabled || (element.edit && $any(!element.edit.isEditable))
       "
-      autocomplete="off"
-      [ngStyle]="{
-        cursor:
-          (element.edit && !element.edit.isEditable) || magicModeEnabled
-            ? 'not-allowed'
-            : 'text',
-      }"
-    />
-    <!-- [customStyle]="element" -->
-    :
-    <input
-      id="minutes"
-      matInput
-      #minutesInput
-      [(ngModel)]="minutes"
-      type="text"
-      class="form-minute"
-      placeholder="MM"
-      (input)="validateInput('minutes', $event)"
-      (click)="focusInput($event)"
-      (keydown)="backSpace('minutes', $event)"
-      [disabled]="
-        magicModeEnabled || (element.edit && $any(!element.edit.isEditable))
-      "
-      [ngStyle]="{
-        cursor:
-          (element.edit && !element.edit.isEditable) || magicModeEnabled
-            ? 'not-allowed'
-            : 'text',
-      }"
-      autocomplete="off"
-    />
-    :
-    <input
-      id="seconds"
-      matInput
-      #secondsInput
-      [(ngModel)]="secs"
-      type="text"
-      class="form-control"
-      placeholder="SS"
-      (input)="validateInput('secs', $event)"
-      (click)="focusInput($event)"
-      (keydown)="backSpace('secs', $event)"
-      [disabled]="
-        magicModeEnabled || (element.edit && $any(!element.edit.isEditable))
-      "
-      [ngStyle]="{
-        cursor:
-          (element.edit && !element.edit.isEditable) || magicModeEnabled
-            ? 'not-allowed'
-            : 'text',
-      }"
-      autocomplete="off"
-    />
-    <input
-      id="meridian"
-      matInput
-      #meridianInput
-      [(ngModel)]="meridian"
-      type="text"
-      placeholder="AM/PM"
-      class="marginLeft"
-      (input)="validateAM($event); validateInput('meridian', $event)"
-      (click)="focusInput($event)"
-      (keydown)="backSpace('meridian', $event)"
-      [disabled]="
-        magicModeEnabled || (element.edit && $any(!element.edit.isEditable))
-      "
-      [ngStyle]="{
-        cursor:
-          (element.edit && !element.edit.isEditable) || magicModeEnabled
-            ? 'not-allowed'
-            : 'text',
-      }"
-      autocomplete="off"
-    />
-  </mat-form-field>
+      [ngClass]="{ component: element[1240].valRepresentation == 17 }"
+    >
+      <!-- [customStyle]="element" -->
+      <input
+        id="hours"
+        matInput
+        #hoursInput
+        [(ngModel)]="hours"
+        type="text"
+        class="form-control"
+        placeholder="HH"
+        (input)="validateInput('hours', $event)"
+        (click)="focusInput($event)"
+        [disabled]="
+          magicModeEnabled || (element.edit && $any(!element.edit.isEditable))
+        "
+        autocomplete="off"
+        [ngStyle]="{
+          cursor:
+            (element.edit && !element.edit.isEditable) || magicModeEnabled
+              ? 'not-allowed'
+              : 'text',
+        }"
+      />
+      <!-- [customStyle]="element" -->
+      :
+      <input
+        id="minutes"
+        matInput
+        #minutesInput
+        [(ngModel)]="minutes"
+        type="text"
+        class="form-minute"
+        placeholder="MM"
+        (input)="validateInput('minutes', $event)"
+        (click)="focusInput($event)"
+        (keydown)="backSpace('minutes', $event)"
+        [disabled]="
+          magicModeEnabled || (element.edit && $any(!element.edit.isEditable))
+        "
+        [ngStyle]="{
+          cursor:
+            (element.edit && !element.edit.isEditable) || magicModeEnabled
+              ? 'not-allowed'
+              : 'text',
+        }"
+        autocomplete="off"
+      />
+      :
+      <input
+        id="seconds"
+        matInput
+        #secondsInput
+        [(ngModel)]="secs"
+        type="text"
+        class="form-control"
+        placeholder="SS"
+        (input)="validateInput('secs', $event)"
+        (click)="focusInput($event)"
+        (keydown)="backSpace('secs', $event)"
+        [disabled]="
+          magicModeEnabled || (element.edit && $any(!element.edit.isEditable))
+        "
+        [ngStyle]="{
+          cursor:
+            (element.edit && !element.edit.isEditable) || magicModeEnabled
+              ? 'not-allowed'
+              : 'text',
+        }"
+        autocomplete="off"
+      />
+      <input
+        id="meridian"
+        matInput
+        #meridianInput
+        [(ngModel)]="meridian"
+        type="text"
+        placeholder="AM/PM"
+        class="marginLeft"
+        (input)="validateAM($event); validateInput('meridian', $event)"
+        (click)="focusInput($event)"
+        (keydown)="backSpace('meridian', $event)"
+        [disabled]="
+          magicModeEnabled || (element.edit && $any(!element.edit.isEditable))
+        "
+        [ngStyle]="{
+          cursor:
+            (element.edit && !element.edit.isEditable) || magicModeEnabled
+              ? 'not-allowed'
+              : 'text',
+        }"
+        autocomplete="off"
+      />
+    </mat-form-field>
+  </div>
 </div>

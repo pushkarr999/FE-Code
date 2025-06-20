@@ -825,13 +825,13 @@ export class NavbarBuilderComponent {
           if (element !== undefined) {
             this.renderer.setStyle(element, 'outline', '1px solid #30D5C8');
 
-            if (
-              this.gridsterPolicy[elementKey.key][1240].valRepresentation !=
-                REV_VAL_REPRESENTATION['ACCORDION'] &&
-              this.gridsterPolicy[elementKey.key][1240].valRepresentation !=
-                REV_VAL_REPRESENTATION['NAV_LIST_BUTTON']
-            )
-              this.renderer.setStyle(element, 'outline-offset', '-1px');
+            // if (
+            //   this.gridsterPolicy[elementKey.key][1240].valRepresentation !=
+            //     REV_VAL_REPRESENTATION['ACCORDION'] &&
+            //   this.gridsterPolicy[elementKey.key][1240].valRepresentation !=
+            //     REV_VAL_REPRESENTATION['NAV_LIST_BUTTON']
+            // )
+            //   this.renderer.setStyle(element, 'outline-offset', '-1px');
           }
         }
 

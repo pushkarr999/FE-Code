@@ -32,6 +32,7 @@ import {
 import FieldInterface from 'src/app/utilities/interfaces/field.interface';
 import { BackendService } from 'src/app/core/commonServices/backend.service';
 import {
+    findObjectByKey,
   findObjectWithValRepresentation,
   getNewValuesForDifferingKeys,
   hasMatchingKeyGroup,
@@ -1829,6 +1830,9 @@ export class WidgetRendererComponent implements AfterViewInit, OnDestroy {
               if (key == 'cardLayout') {
                 value = { ...value, area: value.cardLayout }; // Adding 'area' if 'cardLayout' is found
               }
+              if(key=='name'){
+                this.nameElement.fValue=value[key]
+              }
 
               if (key == 'cardcoloricon') {
                 value = { ...value, iconColor: value.cardcoloricon }; // Adding 'iconColor' if 'cardcoloricon' is found
@@ -2012,12 +2016,30 @@ export class WidgetRendererComponent implements AfterViewInit, OnDestroy {
                 this.widgetData.color = colors;
               }
               if (key == 'cardIconV2') {
+                // this.isLoading = true;
+    
+                let element = findObjectByKey(this.element['body'], 'cardIconV2');
+                console.log('trying to fine', element, value);
+    
+                // this.widgetInfo.cardIconV2 = null;
+    
+                element.fValue = value[key];
+                element['1240'].fValue = value[key];
+                this.cardElement.fValue = value[key];
+                this.cardElement['1240'].fValue = value[key];
+
+                this.cardElement = structuredClone(this.cardElement)
+                // setTimeout(() => {
+                //   this.isLoading = false;
+                // }, 0);
+                this.element=structuredClone(this.element)
+              // this.element={...this.element}
+
                 if (this.widgetData?.theme?.showIcon) {
                   if (isNotPresent(value[key]))
                     this.widgetData.theme.showIcon = false;
                   else this.widgetData.theme.showIcon = true;
                 }
-
                 // this.widgetData?.theme?.area.replace('icon','')
                 console.log('fianals', this.widgetData);
               }
@@ -2328,9 +2350,9 @@ export class WidgetRendererComponent implements AfterViewInit, OnDestroy {
       this.element.header,
       this.widgetData,
     );
-    // if (this.widgetInformation) {
-
-    // }
+    if (this.widgetInformation && typeof this.widgetInformation=='object' && Object.keys(this.widgetInformation).length>0) {
+      this.nameElement.fValue=this.widgetInformation?.name!=''?this.widgetInformation?.name:''
+    }
   }
   setGaugeColor(value: any) {
     function getGaugeGradient(input: any) {
@@ -2954,6 +2976,7 @@ export class WidgetRendererComponent implements AfterViewInit, OnDestroy {
     );
 
     this.widgetData = { ...this.widgetData, ...read.body.result.widgetData };
+    console.log("This is the widgetData on inittt",structuredClone(this.widgetData))
     this.nameElement.fValue = this.widgetData?.name;
 
     // console.log('$widgetDATA ', this.widgetData);
