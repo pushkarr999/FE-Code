@@ -42,6 +42,9 @@
           ? elementData.element.relation.expr
           : ''
       "
+      [fieldKey]=" elementData &&
+      elementData.element &&
+      elementData.element.key"
       (expressionChanged)="expressionChange($event)"
     ></app-expression>
     <!-- isMagicMode ? 'addNew' :  -->

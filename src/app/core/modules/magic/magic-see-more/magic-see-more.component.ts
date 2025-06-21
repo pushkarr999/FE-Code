@@ -258,8 +258,8 @@ export class MagicSeeMoreComponent {
             );
           }
         } else {
-          this.callFunctions();
           this.activepage = 1;
+          this.callFunctions();
         }
         // console.log("Data source on search ", this.dataSource)
         // this.dataSource = [];
@@ -811,6 +811,17 @@ export class MagicSeeMoreComponent {
       this.data && this.data.element && this.data.element['relation.expr']
         ? this.data.element['relation.expr']
         : `dbConfig.source eq '${this.collection}'`;
+        let fTypeQuery='fType in [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 17, 18,24]';
+        if(
+           this.collection=='rules'
+          ){
+            console.log('fieldkEKys ',this.data)
+          if(this.data.fieldKey.includes('resExpr') )
+          fTypeQuery='fType in [0, 1, 2, 3, 4, 5, 17, 18,]'; 
+    if( this.data.fieldKey.includes('condExpr'))
+          fTypeQuery='fType in [0, 1, 2, 3, 4, 5, 17, 18,24]'; 
+    
+        }
     const data: any = {
       orgs_id: userCredentials.orgId,
       // departments_id: '00000001',
@@ -827,7 +838,7 @@ export class MagicSeeMoreComponent {
           'dbConfig.source': 1,
           'relation.source': 1,
           'relation.queryKey': 1,
-          query: `${dbConfigExpr} and state eq 0 and fType in [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 17, 18]`,
+          query: `${dbConfigExpr} and state eq 0 and `+fTypeQuery,
           limit: `listTable limit ${this.itemsPerpage}`,
           skip: `listTable skip ${(this.activepage - 1) * this.itemsPerpage}`,
 

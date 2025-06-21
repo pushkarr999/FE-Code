@@ -826,8 +826,13 @@ export class DetailViewComponent implements OnInit, OnDestroy {
                     resExprField.edit.isEditable=isPresent(element.value);
                     if(navbarModal?.key=='devices'){
                       resExprField.relation.expr = `(dbConfig.source eq '${navbarModal?.key}' or dbConfig.dbType eq 1)'`;
+                      const resTypeKey=findObjectByKey(this.genericGridsterPolicy['body'],'resType'+key.slice(-1))
+                      if(isPresent(resTypeKey.fValue) && resTypeKey.fValue.length>0){
+                        resExprField.relation.expr+= ` and typeId in ['${element.value}','00000000']`
+                      }
+                      
+                      console.log('NBARMODEL ',navbarModal,resExprField.relation,resExprField.key,resTypeKey.fValue)
                     }
-                    console.log('NBARMODEL ',navbarModal,resExprField.relation)
 
                   }
                   if (element.action != 'load') {
@@ -1013,7 +1018,7 @@ export class DetailViewComponent implements OnInit, OnDestroy {
                 );
                 TimeField['1240'].isVisible = element.value;
                 sampleField['1240'].isVisible = !element.value;
-                this.restoreLayoutOfGenericPolicy();
+                // this.restoreLayoutOfGenericPolicy();
               } else if (element.changed == 'uSrc') {
                 let uResIdField = findObjectByKey(
                   this.genericGridsterPolicy['body'],
@@ -1055,8 +1060,18 @@ export class DetailViewComponent implements OnInit, OnDestroy {
                   );
                   if (isPresent(element.value)) {
                     resExprField.relation.expr = `dbConfig.source eq '${navbarModal?.key}' and typeId in ['${element.value}','00000000']`;
-                  } else
+                     if(navbarModal?.key=='devices' && key.includes('condExpr')){
+                      resExprField.relation.expr = `(dbConfig.source eq '${navbarModal?.key}' or dbConfig.dbType eq 1) and typeId in ['${element.value}','00000000']'`;
+                    }
+                  } else{
+
                     resExprField.relation.expr = `dbConfig.source eq '${navbarModal?.key}'`;
+                    if(navbarModal?.key=='devices' && key.includes('condExpr')){
+                      resExprField.relation.expr = `(dbConfig.source eq '${navbarModal?.key}' or dbConfig.dbType eq 1)`
+                    }
+                  }
+
+                    console.log('NBARMODEL ',navbarModal,resExprField.relation,resExprField.key,isPresent(element.value)) 
                   if (element.action != 'load') {
                     resExprField.fValue = '';
                     resExprField['1240'].fValue = '';
@@ -1133,6 +1148,7 @@ export class DetailViewComponent implements OnInit, OnDestroy {
                 });
               }
             }
+
 
             if (
               element.changed == 'reprtResSrc' &&

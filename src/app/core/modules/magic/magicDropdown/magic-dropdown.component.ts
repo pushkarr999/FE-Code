@@ -38,7 +38,7 @@ export class MagicDropdownComponent implements OnChanges {
     private dialog: MatDialog,
     private snackBar: MatSnackBar,
   ) {}
-
+@Input() fieldKey!:string
   queryParamsSubscription!: Subscription;
 
   @Input() element!: FieldInterface;
@@ -589,6 +589,7 @@ export class MagicDropdownComponent implements OnChanges {
       ),
       fValue: this.element.fValue,
       element: this.element,
+      fieldKey:this.fieldKey
     };
 
     const seeMore = this.dialog.open(MagicSeeMoreComponent, {

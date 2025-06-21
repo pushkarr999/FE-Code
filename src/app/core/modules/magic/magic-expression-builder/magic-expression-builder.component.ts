@@ -624,6 +624,16 @@ export class MagicExpressionBuilderComponent implements OnInit {
         : `dbConfig.source eq '${this.collection}'`;
     console.log('dbConfigExpr ', dbConfigExpr);
     const userCredentials = this.commonService.getUserCredentials();
+    let fTypeQuery='fType in [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 17, 18,24]';
+    if(
+       this.collection=='rules'
+      ){
+      if(this.elementData.element.key.includes('resExpr') )
+      fTypeQuery='fType in [0, 1, 2, 3, 4, 5, 17, 18,]'; 
+if( this.elementData.element.key.includes('condExpr'))
+      fTypeQuery='fType in [0, 1, 2, 3, 4, 5, 17, 18,24]'; 
+
+    }
     const data = {
       orgs_id: userCredentials.orgId,
       // departments_id: '00000001',
@@ -641,7 +651,7 @@ export class MagicExpressionBuilderComponent implements OnInit {
           'dbConfig.source': 1,
           'relation.source': 1,
           'relation.queryKey': 1,
-          query: `${dbConfigExpr} and state eq 0 and fType in [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 17, 18]`,
+          query: `${dbConfigExpr} and state eq 0 and ${fTypeQuery}`,
 
           // query: `dbConfig.source eq ${this.collection}`,
         },

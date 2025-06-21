@@ -26,6 +26,7 @@ import { formatStrDateandTime } from 'src/app/utilities/helpers';
 })
 export class ExpressionComponent implements OnInit {
   // @Input() fieldELement!: FieldInterface;
+  @Input() fieldKey!:string
 
   // @Input() operatorElement!: FieldInterface;
   // @Input() valueElement!: FieldInterface;

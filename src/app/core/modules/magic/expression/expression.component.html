@@ -25,6 +25,7 @@
     >
       <app-magic-dropdown
         (selectEmitter)="changeValue($event, item, 'field')"
+        [fieldKey]="fieldKey"
         *ngIf="item.expression == undefined"
         [element]="returnField(fieldELement, item.field)"
       ></app-magic-dropdown>
@@ -206,6 +207,7 @@ isMagicMode ? 'childExpressionAdd' :  -->
     >
       <app-magic-dropdown
         (selectEmitter)="changeValue($event, expression, 'field')"
+        [fieldKey]="fieldKey"
         *ngIf="expression.expression == undefined"
         [element]="
           returnField(fieldELement, expression.field, [], expression.fType)
