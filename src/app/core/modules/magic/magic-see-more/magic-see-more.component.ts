@@ -313,6 +313,11 @@ export class MagicSeeMoreComponent {
       });
     this.callFunctions();
   }
+  
+  ngOnDestroy(){
+    if(this.getSearchTextSubscription) this.getSearchTextSubscription.unsubscribe()
+    if(this.groupByPaginationSubscription) this.groupByPaginationSubscription.unsubscribe()
+  }
 
   callFunctions() {
     if (['access.view', 'access.control'].includes(this.data.element.key)) {
