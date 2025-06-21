@@ -174,6 +174,7 @@ export class TextareaComponent implements ControlValueAccessor, OnDestroy {
   }
 
   parseCronToHuman(): string {
+    
     const [min, hour, dom, month, dow] = this.element.fValue.trim().split(' ');
 
     // Helper functions

@@ -588,10 +588,10 @@ export class NavListButtonComponent {
         this.checkSelectedChilds();
         const childKeys = Object.keys(this.child);
         // setTimeout(() => {
-        // if (this.router.url.includes('/main')) {
-        //   console.log('queryParams ', this.child, this.router);
-        //   this.commonService.callCta(this.child[childKeys[0]]['1240']);
-        // }
+        if (this.router.url.includes('/main')) {
+          console.log('queryParams ', this.child, this.router);
+          this.commonService.callCta(this.child[childKeys[0]]['1240']);
+        }
         // }, 3000);
 
         if (this.child !== undefined && this.child !== null) {

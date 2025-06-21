@@ -165,10 +165,11 @@
 
   font-family: var(--magic-font-family);
 
+  --primary-color: #326ee9; /* primary color,modal button selected color */
   --text-body-1-color: #32373d; /* Global text color(new) */
 
   --main-background-color: #ffffff; /* Main background color for the application(new) */
-
+  
   --global-loader-background: #ffffff; /* Dark background for loader (new) */
   --global-loader-spinner-color: var(
     --primary-color
@@ -194,11 +195,11 @@
   --navbar-scroll-background: #00000000;
 
   /* new */
+  --navbar-child-font-color:#696969;
   --navbar-heading-color: #32373d; /* Light text for navbar headings */
   --navbar-heading-border-color: #6c757d; /* Muted border for navbar headings */
   --modal-body: var(--text-body-1-color); /* icon fill/stroke */
   --navbar-modal-button-color: #ffffff; /* Dark header for lists */
-  --primary-color: #326ee9; /* modal button selected color */
   --navbar-modal-button-selected-background: #eaf1f8; /* Dark header for lists */
 
   --list-body-color: #c9d8f51a;

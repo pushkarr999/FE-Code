@@ -101,8 +101,10 @@
       [disabled]="
         magicModeEnabled || (element.edit && $any(!element.edit.isEditable))
       "
-      [ngClass]="{ component: element[1240].valRepresentation == 17 }"
+      [ngClass]="{ component: true }"
     >
+      <!-- [ngClass]="{ component: element[1240].valRepresentation == 17 }" -->
+
       <!-- [customStyle]="element" -->
       <input
         id="hours"

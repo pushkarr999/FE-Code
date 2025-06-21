@@ -169,6 +169,8 @@ export class AccordionComponent implements AfterViewInit {
     console.log('TESTT', this.element);
     console.log('CHILDDD', this.child);
 
+    this.element.fValue = false
+
     this.getCtaListener = this.commonService
       .getCtaListener()
       .subscribe((element: FieldInterface) => {

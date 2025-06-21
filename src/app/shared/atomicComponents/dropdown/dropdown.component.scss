@@ -103,7 +103,7 @@
     // color: #6c757d !important;
     // color: #495057 !important;
     color: var(--global-value-color) !important;
-    width: 156px;
+    // width: 156px;
   }
   ::ng-deep .mat-mdc-select-min-line {
     color: inherit;
@@ -428,6 +428,7 @@
 }
 
 .form-field-overlay {
+  min-width: 0px;
   position: relative;
   display: inline-block;
 

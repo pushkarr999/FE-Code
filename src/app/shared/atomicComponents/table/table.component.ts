@@ -13,6 +13,7 @@ import {
   returnAPIStatus,
   showAPIStatus,
   unflattenObject,
+  isNotPresent
 } from './../../../utilities/helpers';
 import {
   Component,
@@ -1115,7 +1116,9 @@ export class TableComponent implements OnChanges, AfterViewInit {
         .getEmitDataListener()
         .subscribe((data: any) => {
           // this.dataSource.data = data[`${this.element.key}`]
-          const newData = data[`${this.element.key}`];
+          if(isNotPresent(data.data)) return
+          const newData = data.data[`${this.element.key}`];
+          if(isNotPresent(newData)) return
           console.log(
             'aoo table read data table ',
             aooTableReadData,

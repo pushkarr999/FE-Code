@@ -46,7 +46,8 @@
 }
 .accordionButton {
   font-size: var(--H4) !important;
-  color: var(--text-body-1-color) !important;
+  // color: var(--text-body-1-color) !important;
+  color: var(--navbar-child-font-color) !important;
   // filter: brightness(0.7);
   // stroke: #adb5bd !important;
 }

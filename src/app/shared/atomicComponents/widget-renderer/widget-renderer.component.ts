@@ -1810,7 +1810,7 @@ export class WidgetRendererComponent implements AfterViewInit, OnDestroy {
           console.log(
             '$previewSUbSCITPIOn removing ',
             value,
-            JSON.stringify(this.widgetData),
+            this.widgetData,
             this.widgetInformation,
           );
           this.widgetData = { ...this.widgetData, ...value };
@@ -1833,7 +1833,11 @@ export class WidgetRendererComponent implements AfterViewInit, OnDestroy {
               if(key=='name'){
                 this.nameElement.fValue=value[key]
               }
-
+              if(key=='minimum'&&this.widgetData?.yAxis){
+                this.widgetData.yAxis.min=value[key]
+              } if(key=='maximum' &&this.widgetData?.yAxis){
+                this.widgetData.yAxis.max=value[key]
+              }
               if (key == 'cardcoloricon') {
                 value = { ...value, iconColor: value.cardcoloricon }; // Adding 'iconColor' if 'cardcoloricon' is found
               }
@@ -2254,6 +2258,8 @@ export class WidgetRendererComponent implements AfterViewInit, OnDestroy {
           ' parameterFields ',
           this.parameterFields,
         );
+        if(isNotPresent(data.data)) return
+        data = data.data
         // if(this.parameterFields){
         // let parameterExists: any = {}
         // for(let parameterField of this.parameterFields){

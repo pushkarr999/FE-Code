@@ -225,7 +225,9 @@ export class PreviewWindowComponent {
               widgetFieldKey = field.key as string;
             }
           });
-
+          // setTimeout(() => {
+            
+          
           let getViewInformation = this.commonService.getAllViewInformation();
           let genericData = getViewInformation['generic'].data || {};
           let typeSpecificData = getViewInformation['typeSpecific'].data || {};
@@ -253,9 +255,14 @@ export class PreviewWindowComponent {
             typeSpecificData,
             genericData,
             typeResult,
+            // structuredClone(this.widgetInfo),
             genericResult,
           );
+          if(genericResult&&genericResult['name']!=undefined){
+            this.widgetInfo['name'] = genericResult['name']
+          }
           this.isLoading = false;
+        // }, 100);
         },
         (error) => {
           this.isLoading = false;

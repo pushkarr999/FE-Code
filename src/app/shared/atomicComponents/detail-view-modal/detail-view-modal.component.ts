@@ -235,6 +235,7 @@ export class DetailViewModalComponent implements OnInit, OnDestroy {
     fieldViews: [],
   };
   timeOutId!: ReturnType<typeof setTimeout>;
+  readCalled: boolean = true;
 
   constructor(
     private commonService: CommonService,
@@ -1950,6 +1951,7 @@ export class DetailViewModalComponent implements OnInit, OnDestroy {
     if (this.bodyContainer) {
       this.bodyContainer.nativeElement.style.display = 'none';
     }
+    this.readCalled=false
     this.backendService.getViewMap(data).subscribe((result: any) => {
       if (isGeneric) {
         this.genericViewMap = result.result.viewmaps[0].view;
@@ -2034,6 +2036,7 @@ export class DetailViewModalComponent implements OnInit, OnDestroy {
           // this.isBodyLoading = false;
           console.log('$MAKEPOLICY ', result.result);
           //
+          this.readCalled=true
           const selectedElementData =
             this.commonService.getselectElementForAddResource();
           if (

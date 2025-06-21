@@ -547,6 +547,8 @@ export const PREVIEW_FIELDS: {
 } = {
   FE: [
     'name',
+    'minimum',
+    'maximum',
     'cardIcon',
     'cardIconV2',
     'showLabel',
@@ -2911,7 +2913,7 @@ export const HARDCODE_AFFECTED: any = {
     change: [],
   },
   rType: {
-    change: ['noCond'],
+    change: ['noCond','source'],
   },
   source: {
     change: [

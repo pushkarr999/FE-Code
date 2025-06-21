@@ -56,7 +56,7 @@ export class SocketService {
         window.location.hostname.includes('192.168.') ||
         window.location.hostname.includes('172.16')
       ) {
-      socketUrl = 'http://192.168.1.131:3019/';
+      socketUrl = 'https://uatapp.eazyiot.in';
         // socketUrl = 'http://localhost:3000/';
       }
       // this.socket = io(socketUrl, {
@@ -114,7 +114,7 @@ export class SocketService {
     } else {
       this.socket.on('commonServiceEmitter', (message) => {
         console.log('RECIVED SOCKET:', message);
-        if (isNotPresent(message.data)) {
+        if (isNotPresent(message.data) || isNotPresent(message.data.data)) {
           return;
         } else {
           const typeSpecificPolicy: any = commonService.getGridsterPolicy();
@@ -123,19 +123,19 @@ export class SocketService {
             if (genericPolicy['header'])
               changeDataInPolicy(
                 genericPolicy['header'],
-                message.data,
+                message.data.data,
                 commonService,
               );
             if (genericPolicy['body'])
               changeDataInPolicy(
                 genericPolicy['body'],
-                message.data,
+                message.data.data,
                 commonService,
               );
             if (genericPolicy['footer'])
               changeDataInPolicy(
                 genericPolicy['footer'],
-                message.data,
+                message.data.data,
                 commonService,
               );
           }
@@ -143,20 +143,20 @@ export class SocketService {
             if (typeSpecificPolicy['header'])
               changeDataInPolicy(
                 typeSpecificPolicy['header'],
-                message.data,
+                message.data.data,
                 commonService,
               );
             if (typeSpecificPolicy['body'])
               changeDataInPolicy(
                 typeSpecificPolicy['body'],
-                message.data,
+                message.data.data,
                 commonService,
               );
 
             if (typeSpecificPolicy['footer'])
               changeDataInPolicy(
                 typeSpecificPolicy['footer'],
-                message.data,
+                message.data.data,
                 commonService,
               );
 

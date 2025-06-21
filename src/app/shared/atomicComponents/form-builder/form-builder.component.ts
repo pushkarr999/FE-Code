@@ -301,17 +301,18 @@ export class FormBuilderComponent implements OnInit, OnChanges {
       .getEmitDataListener()
       .subscribe((socketData: any) => {
         console.log('Received data from sockett', socketData);
+        if(isNotPresent(socketData.data)) return
         let hasMatch;
         if (socketData != undefined && this.fieldKeysArray != undefined) {
           hasMatch = Object.keys(this.fieldKeysArray).some(
-            (key) => key in socketData,
+            (key) => key in socketData.data,
           );
         }
-        const socketDataKeys = Object.keys(socketData);
+        const socketDataKeys = Object.keys(socketData.data);
         this.oldValue.forEach((value: any) => {
           const key = Object.keys(value)[0];
           if (socketDataKeys.includes(key)) {
-            value[key] = socketData[key];
+            value[key] = socketData.data[key];
           }
         });
         const newValue: any[] = [];
@@ -324,7 +325,7 @@ export class FormBuilderComponent implements OnInit, OnChanges {
             // value[key] = socketData[key];
             // value.controls.setValue(socketData[key]);
             // console.log("THIS IS THE SOCKET DATA",structuredClone(socketData));
-            const dataOnkey = socketData[key];
+            const dataOnkey = socketData.data[key];
             if (
               dataOnkey &&
               dataOnkey.value != undefined &&

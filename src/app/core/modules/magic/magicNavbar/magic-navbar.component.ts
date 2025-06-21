@@ -2415,6 +2415,15 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
         fieldviews['1240'].valRepresentation = 67;
       } else {
         fieldviews['1240'].valRepresentation = 3;
+
+          console.log('expandInNav false before',fieldviews)
+
+        //resetting cta to route to list view if navlist button is disabled
+        if(fieldviews?.cta?.click?.detail?.view){
+          fieldviews.cta.click.detail.view = 'list'
+          console.log('expandInNav false',fieldviews)
+        }
+        // fieldviews.view.cta.click.detail.view = 'list'
       }
     }
 

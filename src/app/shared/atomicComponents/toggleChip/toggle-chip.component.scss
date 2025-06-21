@@ -114,6 +114,7 @@ p {
 .form-field-overlay {
   position: relative;
   display: inline-block;
+  min-width: 0px;
 
   .custom-boolean-chip {
     // width: 100%;

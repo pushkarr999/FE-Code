@@ -498,6 +498,7 @@ input:focus {
 .form-field-overlay {
   position: relative;
   display: inline-block;
+  min-width: 0px;
 
   mat-form-field {
     width: 100%;

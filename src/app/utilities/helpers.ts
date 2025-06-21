@@ -1113,7 +1113,7 @@ export const makeHeaderPolicy = (
 ) => {
   console.log(
     '$MAKE HEADER POLICY ',
-    policy,
+    structuredClone(policy),
     fieldViews,
     data,
     resourceCount,
@@ -1130,7 +1130,7 @@ export const makeHeaderPolicy = (
     }
     field = { ...field, ...fieldViews[key + ''] };
     field.fValue = data[key + ''];
-    console.log('$FIVLWIS ');
+    console.log('$FIVLWIS ',key?.includes('save') && key!=='saveDashboard' ,key);
     if (key?.includes('paginator')) {
       field.itemCount = resourceCount;
       field.itemPerPage = resourcePerPage;
@@ -1194,8 +1194,8 @@ export const makeHeaderPolicy = (
         }
       }
     } else if (key?.includes('save') && key!=='saveDashboard' ) {
+      console.log('$makeHeader save', collection,key);
       if (!importCollection.includes(collection.name + '')) {
-        console.log('$makeHeader ', collection);
         // field.name = 'Add';
         (field as any)['1240'].cta = {
           click: {
@@ -1592,6 +1592,8 @@ export const makeGridsterPolicy = (
         policy[element]['1240']?.isVisible && policy[element].access_view;
     }
 
+    
+
     //setting isVisible to false for types collection if developer mode is false
     let developerMode = commonService?.getDeveloperMode();
     if (developerMode == false) {
@@ -1624,6 +1626,15 @@ export const makeGridsterPolicy = (
       );
     }
   }
+
+
+  //setting isvisible of accordion parent to false if all childs isvisible is false
+  // for(let element in policy){
+
+  // }
+
+
+
   return policy;
 };
 export function addUnits(field: FieldInterface) {
@@ -4477,6 +4488,7 @@ export function fixLayoutWithScreenSize(
   function processElement(element: any): number {
     let totalRows = 0;
     let currentY = 0;
+    if(element.key == 'createrecorddetails')
     console.log('Container Array in processElement ', structuredClone(element));
 
     // Check visibility of the current element
@@ -4664,6 +4676,9 @@ export function fixLayoutWithScreenSize(
         totalRows = element.layout.rows;
         changedElements.push(element);
       }
+
+      console.log("TOTAL ROWS NOW",childRows,totalRows, element.key);
+      
       // Update parent's rows based on children or valRepresentation
       if (element.layout.rows != totalRows) {
         changedElements.push(element);
@@ -4671,7 +4686,7 @@ export function fixLayoutWithScreenSize(
       }
 
       element.layout.y = currentY[element.layout.x];
-
+      
       maxHeight[element.layout.x] = maxHeight[element.layout.x] + totalRows;
 
       currentY[element.layout.x] = currentY[element.layout.x] + totalRows;

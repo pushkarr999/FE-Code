@@ -216,7 +216,17 @@ export class ContainerComponent {
 
   ngOnInit() {
     //calculates number of forms for loader stopping
+    this.activatedRouteSubscription = this.activatedRoute.queryParams.subscribe(
+      (params) => {
+        if (params['collection'] != undefined) {
+          this.collection = params['collection'];
+        }
 
+        if (params['tabId'] != undefined) {
+          this.tabId = params['tabId'];
+        }
+      },
+    );
     // setTimeout(() => {
     //   this.initializeGridStack();
     // }, 5000);
@@ -245,13 +255,14 @@ export class ContainerComponent {
         child['1240']?.isVisible == false
       ) {
         isValidForm = false;
-
         //WE DO THIS TO AVOID LOADING TIMEOUT IN CASE OF RULES DUE TO AFFECTED
-        if(this.collection == 'rules'){
-          this.formsInit += 1;
-        }
+        // if(this.collection == 'rules'){
+        //   this.formsInit += 1;
+        // }
       }
-
+      
+      
+      
       if (
         child['1240'].valRepresentation !=
           REV_VAL_REPRESENTATION['FORM_BUILDER'] &&
@@ -262,7 +273,8 @@ export class ContainerComponent {
         isValidForm = false;
       }
 
-
+      // console.log("FORM INIT CALLED",structuredClone(child),isValidForm,structuredClone(this.formsInit), structuredClone(this.collection));
+      
       if (isValidForm) {
         this.numberOfFormsVisible += 1;
       }
@@ -288,17 +300,7 @@ export class ContainerComponent {
     // if (this.element.childs !== undefined)
     //   this.element = this.element.childs['1240'];
     // ! SOFT_CODE THIS LATER
-    this.activatedRouteSubscription = this.activatedRoute.queryParams.subscribe(
-      (params) => {
-        if (params['collection'] != undefined) {
-          this.collection = params['collection'];
-        }
-
-        if (params['tabId'] != undefined) {
-          this.tabId = params['tabId'];
-        }
-      },
-    );
+    
 
     this.child = this.element['1240'].childs || this.element.childs || {};
 
@@ -727,8 +729,15 @@ export class ContainerComponent {
         if (element == this.element._id) {
           this.formsInit += 1;
           //check all visible forms only
-          if (this.numberOfFormsVisible == this.formsInit) {
+          // console.log("FORM INIT CALLED",structuredClone(this.formsInit), this.element.key);
+          
+          if (this.numberOfFormsVisible == this.formsInit && this.collection != 'rules') {
             this.commonService.setGridInitialized('container');
+          }
+          else if(this.collection == 'rules'){
+            if(this.formsInit > 0){
+              this.commonService.setGridInitialized('container');
+            }
           }
         }
       });
