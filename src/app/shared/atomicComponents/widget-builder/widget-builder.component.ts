@@ -383,7 +383,7 @@ export class WidgetBuilderComponent
             obj[key] = eval(`(${obj[key]})`);
           } catch (error) {
             console.log('error ', obj[key]);
-            console.error('Error unstringifying formatter:', error);
+            console.warn('Error unstringifying formatter:', error);
           }
         }
 

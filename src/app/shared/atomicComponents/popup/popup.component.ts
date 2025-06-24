@@ -257,7 +257,7 @@ export class PopupComponent implements OnInit, AfterViewInit {
     name: '',
   };
 
-  footerPolicy: { [key: string]: any } = {
+    footerPolicy: { [key: string]: any } = {
     edit: { isEditable: true },
     key: 'reportsSidebarLink',
     _id: '00000302',
@@ -284,7 +284,7 @@ export class PopupComponent implements OnInit, AfterViewInit {
           expr: '',
         },
       },
-      valRepresentation: 2,
+      valRepresentation: 68,
       fIcon: this.buttonIcon,
       name: this.buttonLabel,
       cta: {

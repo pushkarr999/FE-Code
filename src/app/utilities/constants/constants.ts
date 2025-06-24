@@ -1682,7 +1682,7 @@ export const ADD_SIDEBAR_PER_VIEW: DataInterface = {
   ],
   // '14', '15'
   //[[index of component from COMPONENT_LIST],[index of field from NEW_FIELD_LIST],[fType for exisiting field query]]
-  search: [[], ['17', '18'], [0, 7, 4]],
+  search: [[], ['17', '18'], [0, 7, 4, 1, 2]],
   navbar: [
     ['4', '6'],
     ['15', '18'],
@@ -2988,6 +2988,9 @@ export const HARDCODE_AFFECTED: any = {
   resType6: {
     change: [],
   },
+  datatype:{
+    change: ['paramVal']
+  }
   // resExprOrId2: {
   //   change: ['resExpr2', 'resId2'],
   // },

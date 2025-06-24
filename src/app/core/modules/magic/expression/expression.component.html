@@ -88,7 +88,9 @@
             item.value,
             item.valueOptions,
             item.fType,
-            item
+            item,
+            item.field,
+            item.operator
           )
         "
       ></app-magic-dropdown>
@@ -271,7 +273,9 @@ isMagicMode ? 'childExpressionAdd' :  -->
             expression.value,
             expression.valueOptions,
             expression.fType,
-            expression
+            expression,
+            expression.field,
+            expression.operator
           )
         "
       ></app-magic-dropdown>

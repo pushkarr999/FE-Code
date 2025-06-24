@@ -2409,6 +2409,7 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
     if (
       fieldviews &&
       fieldviews['expandInNav'] != null &&
+      (fieldviews['1240'].valRepresentation == 3 || fieldviews['1240'].valRepresentation == 67 ) &&
       this.router.url.includes('navbar?')
     ) {
       if (fieldviews['expandInNav'] == true) {

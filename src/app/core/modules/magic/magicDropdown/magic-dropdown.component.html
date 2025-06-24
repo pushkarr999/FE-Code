@@ -176,7 +176,7 @@
               optionDiv: !isExpr && !isInsideModal,
               optionDivExpr: isExpr || isInsideModal,
             }"
-            *ngIf="isEmpty"
+            *ngIf="isEmpty || element.valueOptions?.length === 0"
           >
             <mat-option
               [ngClass]="[

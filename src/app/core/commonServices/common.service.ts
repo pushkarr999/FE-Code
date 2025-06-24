@@ -221,6 +221,7 @@ export class CommonService {
   private wholeUrl!: string;
   private hardwareFormDisable = new Subject<boolean>();
   private hardcodeAffectedListener = new Subject<any>();
+  private updateMagicDropdownValueOptions = new Subject<any>()
 
   otherViewMapsHashmap: any = {};
   magicModalData: any = '';
@@ -572,8 +573,6 @@ export class CommonService {
   }
 
   setGlobalFormNewValue(formKey: string, value: any, key?: string) {
-    console.log('GLOBAL FORM NEW VALUE', value, formKey, key);
-
     this.globalFormValue.newValue[formKey] = {
       ...this.globalFormValue.newValue[formKey],
       ...value,
@@ -1760,5 +1759,13 @@ export class CommonService {
 
   getGroupbySelected() {
     return this.groupBySelectedTree;
+  }
+  
+  setupdateMagicDropdownValueOptions(value: any){
+    this.updateMagicDropdownValueOptions.next(value)
+  }
+  
+  getupdateMagicDropdownValueOptions(){
+    return this.updateMagicDropdownValueOptions.asObservable()
   }
 }

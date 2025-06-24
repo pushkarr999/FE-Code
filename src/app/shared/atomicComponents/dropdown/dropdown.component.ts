@@ -111,7 +111,7 @@ export class DropdownComponent
 
   @ViewChild('dropdown') dropdown!: MatSelect;
   ngOnInit(): void {
-    this.isDropdownValueArray = this.checkDropdownValueisArray();
+    console.log('dropdowninit', this.element.name,this.element)
     // console.log('$dropdownAPiLIMIT ', structuredClone(this.dropDownApiLimit), structuredClone(this.fValueCount), this.element.name, this.element.fValue);
     //setting fvalue count, isMultiple and dropdownApiLimit depeding on ftype
     if (
@@ -337,7 +337,7 @@ export class DropdownComponent
     //recalculating idnameMap
     if (
       ((Array.isArray(this.element.fValue) || this.element.fValue == null) &&
-        this.element.fType == 8) ||
+      this.element.fType == 8) ||
       this.element.fType == 9 ||
       this.element.fType == 7
     ) {
@@ -445,6 +445,9 @@ export class DropdownComponent
           });
         }
       });
+    this.isDropdownValueArray = this.checkDropdownValueisArray();
+    // console.log("Calling checkDropdownValueisArray here",structuredClone(this.dropdownValue),this.element)
+
   }
 
   ngOnDestroy() {
@@ -493,7 +496,7 @@ export class DropdownComponent
   ngOnChanges(changes: SimpleChanges): void {
     console.log(
       'This is the dropdown element',
-      this.element,
+      structuredClone(this.element),
       this.valueOptions,
     );
     if (changes['tableInput']) {
@@ -597,7 +600,7 @@ export class DropdownComponent
 
     if (changes['element']) {
       //change the keys of type number to string so that dropdown can work
-
+      console.log('dropdownchanges', structuredClone(this.element))
       this.elementChanged();
       //THIS IS A HARDCODE CONDITION FOR REPORTS
 
@@ -1109,6 +1112,7 @@ export class DropdownComponent
         let sourceFilter = '';
         let parameterId = [];
         let resourceId = [];
+        let dtType: any = '';
 
         let formValue = this.commonService.getGlobalFormValue();
         let newFormValue =
@@ -1203,6 +1207,37 @@ export class DropdownComponent
           sourceFilter = oldFormValue;
         }
 
+
+
+        newFormValue = undefined;
+        oldFormValue = undefined;
+        if (formValue['oldValue'].reportfilters23) {
+          newFormValue =
+            formValue['newValue'].reportfilters23.datatype ?? undefined;
+          oldFormValue =
+            formValue['oldValue'].reportfilters23.datatype ?? undefined;
+            console.log('THIS IS LOG', structuredClone(formValue), oldFormValue, newFormValue, formValue['newValue'].reportfilters23.datatype);
+        } 
+        else if (formValue['oldValue'].filtersform123) {
+          newFormValue =
+            formValue['newValue'].filtersform123.datatype ?? undefined;
+          oldFormValue =
+            formValue['oldValue'].filtersform123.datatype ?? undefined;
+        }                                                                                                                             
+        if (          
+          formValue['newValue'].reportfilters23?.hasOwnProperty('datatype') ||
+          formValue['newValue'].filtersform123?.hasOwnProperty('datatype')
+        ) {
+          dtType = newFormValue;
+          // console.log('THIS IS LOGsss1', dtType, newFormValue);
+        } else if (oldFormValue) {
+          dtType = oldFormValue;
+          // console.log('THIS IS LOGsss2', dtType, newFormValue);
+
+        }
+
+
+
         if (this.element.key == 'fieldVal') {
           newFormValue = undefined;
           oldFormValue = undefined;
@@ -1235,6 +1270,18 @@ export class DropdownComponent
           }
 
           this.apiInput.filter['parameterId'] = parameterId;
+        }
+
+
+        console.log('dtTypes', dtType);
+        if(dtType != null && dtType == true){
+          this.apiInput['dtType'] = 0;
+        }
+        else if(dtType != null && dtType == false){
+          this.apiInput['dtType'] = 1;
+        }
+        else{
+          this.apiInput['dtType'] = 0;
         }
 
         this.apiInput.filter['sourceFilter'] = sourceFilter;

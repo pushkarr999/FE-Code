@@ -125,13 +125,13 @@ export class ExpressionComponent implements OnInit {
         key: 'in',
         label: 'Contain',
         types: [6, 7, 8],
-        valueTypes: [0, 1, 2, 3],
+        valueTypes: [0, 1, 2, 3, 4],
       },
       {
         key: 'nin',
         label: 'Not Contain',
         types: [6, 7, 8],
-        valueTypes: [0, 1, 2, 3],
+        valueTypes: [0, 1, 2, 3, 4],
       },
     ],
     placeHolder: 'Select Operator',
@@ -295,10 +295,11 @@ export class ExpressionComponent implements OnInit {
     operator?: string,
     valueType?: number,
   ): any {
-    // console.log("THESE ARE THE VALUEOPTIONS NOW",valueOptions);
+    const prevItem = structuredClone(item)
 
     let fValueObj: { key: string; label: string } | undefined = undefined;
     field = structuredClone(field);
+    // && ![6,7,8,9].includes(item.fType)
     if (valueOptions && valueOptions?.length > 0) {
       field['valueOptions'] = valueOptions;
     }
@@ -341,9 +342,9 @@ export class ExpressionComponent implements OnInit {
             }
           },
         );
-
+        // console.log("Change data in magic dropdown is here previous fValue ", fValue, " item is here ", structuredClone(item), " valueOptions is here ", valueOption, " valueType ", valueType)
         fValue = this.findMatchingKey(valueOption, fValue as string) as string;
-        // console.log("New fvalue",fValue);
+        // console.log("Change data in magic dropdown is here New fvalue of operator ",fValue);
         item.operator = fValue;
         if (
           (item.operator == 'in' || item.operator == 'nin') &&
@@ -465,10 +466,12 @@ export class ExpressionComponent implements OnInit {
       visibility: 2,
       theme: this.dropdownStyle,
       key: field.key,
+      item: item
     };
     if (fValueObj != undefined) {
       returnField = { ...returnField, fValueObj: fValueObj };
     }
+    // console.log("Change value in expression returnField is here ", item, " prevItem ", prevItem, " returnField ", returnField)
     return returnField;
   }
   dropdownStyle: any = {
@@ -514,6 +517,8 @@ export class ExpressionComponent implements OnInit {
     return fvalue;
   }
   changeValue(event: any, item: any, key: string, init?: boolean) {
+    const prevItem = structuredClone(item)
+    // console.log("Change value in expression ", item, " key ", key, " event ", event, " prevItem ", prevItem)
     if (event.target) {
       item[key] = event.target.value;
     } else {
@@ -544,11 +549,11 @@ export class ExpressionComponent implements OnInit {
       // }
     }
     if (key == 'field') {
-      this.fieldChanged(item);
+      this.fieldChanged(item, prevItem);
     }
   }
 
-  fieldChanged(item: any) {
+  fieldChanged(item: any, prevItem: any) {
     let field = this.existingFields.find((field) => field.key == item.field);
     // console.log('Item in expression fieldChanged after find ', field);
     // if(field == undefined) field = item
@@ -560,17 +565,23 @@ export class ExpressionComponent implements OnInit {
       //   // console.log("Item in expression fieldChanged after find");
       //   // item.valRepresentation = '11';
       // }
-
       item.fType = field?.fType;
       item.valueType = field.valueType;
       // item.valueOptions = []
-
+      
       //-----WHY ARE WE CLEARING VALOPTIONS??
       // this.booleanElement['valueOptions'] = [];
       // this.expression['valueOptions'] = [];
-
+      
       if (field?.valueOptions) {
         item.valueOptions = field.valueOptions;
+      }
+      if(item.field !== prevItem.field && [REV_TYPE_ENUM['SELECTION'],REV_TYPE_ENUM['ONE2MANY'],REV_TYPE_ENUM['MANY2ONE'],REV_TYPE_ENUM['MANY2MANY'],REV_TYPE_ENUM['LINK']].includes(field.fType)){
+        // console.log("Field value has been changed!!!!!")
+        item.value = []
+        item.valueOptions = field.valueOptions && field.valueOptions.length != 0 ? field.valueOptions : []
+        item.operator = field.valueType === 4 ? 'in' : 'eq'
+        this.commonService.setupdateMagicDropdownValueOptions({item: {...item}})
       }
       if (
         item.fType == REV_TYPE_ENUM['SELECTION'] &&

@@ -158,7 +158,7 @@ export class CronInputComponent implements OnInit {
     }
 
     match = input.match(
-      /^every day between (\d{1,2}) ?(am|pm)? to (\d{1,2}) ?(am|pm)?$/,
+      /^every day between (\d{1,2}) ?(am|pm)? to (\d{1,2}) ?(am|pm)?$/
     );
     if (match) {
       const start = to24Hour(+match[1], match[2]);
@@ -167,16 +167,25 @@ export class CronInputComponent implements OnInit {
     }
 
     match = input.match(
-      /^every weekday between (\d{1,2}) ?(am|pm)? to (\d{1,2}) ?(am|pm)?$/,
+      /^every weekday between (\d{1,2}) ?(am|pm)? to (\d{1,2}) ?(am|pm)?$/
     );
     if (match) {
       const start = to24Hour(+match[1], match[2]);
       const end = to24Hour(+match[3], match[4]);
       return (this.element.fValue = `0 ${start}-${end} * * 1-5`);
     }
+    match = input.match(
+      /^every weekend between (\d{1,2}) ?(am|pm)? to (\d{1,2}) ?(am|pm)?$/
+    );
+    console.log('timeMatch ',match,input);
+    if (match) {
+      const start = to24Hour(+match[1], match[2]);
+      const end = to24Hour(+match[3], match[4]);
+      return (this.element.fValue = `0 ${start}-${end} * * 6,0`);
+    }
 
     match = input.match(
-      /^every hour between (\d{1,2})(am|pm)? to (\d{1,2})(am|pm)?$/,
+      /^every hour between (\d{1,2})(am|pm)? to (\d{1,2})(am|pm)?$/
     );
     if (match) {
       const start = to24Hour(+match[1], match[2]);
@@ -202,7 +211,7 @@ export class CronInputComponent implements OnInit {
     }
 
     match = input.match(
-      /^every (mon|tue|wed|thu|fri|sat|sun)(,\s*(mon|tue|wed|thu|fri|sat|sun))* at (\d{1,2})(:(\d{2}))? ?(am|pm)?$/,
+      /^every (mon|tue|wed|thu|fri|sat|sun)(,\s*(mon|tue|wed|thu|fri|sat|sun))* at (\d{1,2})(:(\d{2}))? ?(am|pm)?$/
     );
     if (match) {
       const days =
@@ -219,7 +228,7 @@ export class CronInputComponent implements OnInit {
     }
 
     match = input.match(
-      /^every (\w+)(?:day)? at (\d{1,2})(:(\d{2}))? ?(am|pm)?$/,
+      /^every (\w+)(?:day)? at (\d{1,2})(:(\d{2}))? ?(am|pm)?$/
     );
     if (match) {
       const dow = dayMap[match[1]] ?? shortDayMap[match[1]];
@@ -232,7 +241,7 @@ export class CronInputComponent implements OnInit {
     }
 
     match = input.match(
-      /^every (\d{1,2})(st|nd|rd|th)? of (month)( at (\d{1,2})(:(\d{2}))? ?(am|pm)?)?$/,
+      /^every (\d{1,2})(st|nd|rd|th)? of (month)( at (\d{1,2})(:(\d{2}))? ?(am|pm)?)?$/
     );
     if (match) {
       dayOfMonth = match[1];
@@ -244,7 +253,7 @@ export class CronInputComponent implements OnInit {
     }
 
     match = input.match(
-      /^every last day of the month at (\d{1,2})(:(\d{2}))? ?(am|pm)?$/,
+      /^every last day of the month at (\d{1,2})(:(\d{2}))? ?(am|pm)?$/
     );
     if (match) {
       hour = to24Hour(+match[1], match[4]).toString();
@@ -252,12 +261,12 @@ export class CronInputComponent implements OnInit {
       return (this.element.fValue = `${minute} ${hour} 28-31 * *`);
     }
     match = input.match(
-      /^every (\d{1,2})(st|nd|rd|th) of the month at (\d{1,2})(:(\d{2}))?\s*(am|pm)?$/,
+      /^every (\d{1,2})(st|nd|rd|th) of the month at (\d{1,2})(:(\d{2}))?\s*(am|pm)?$/
     );
     if (match) {
       console.log(
         '/^every (d{1,2})(st|nd|rd|th) of the month at (d{1,2})(:(d{2}))?s*(am|pm)?$/ ',
-        match,
+        match
       );
       hour = to24Hour(+match[3], match[6]).toString();
       minute = match[5] || '0';
@@ -300,11 +309,23 @@ export class CronInputComponent implements OnInit {
       return `${hr} ${period}`;
     };
     const formatTime = (h: string, m: string) => {
+      if (h.includes('-')) {
+        const timeMatch: any = h.trim().match(/^(\d+)\s*(-)\s*(\d+)$/);
+        console.log('timeMatch ', timeMatch, '-', h, '-');
+        const hourtStart = parseInt(timeMatch[1], 10);
+        const ampmStart = hourtStart >= 12 ? 'PM' : 'AM';
+        const hour12Start = hourtStart % 12 || 12;
+
+        const hourtEnd = parseInt(timeMatch[3], 10);
+        const ampmEnd = hourtEnd >= 12 ? 'PM' : 'AM';
+        const hour12End = hourtEnd % 12 || 12;
+        return `between ${hour12Start} ${ampmStart} to ${hour12End} ${ampmEnd}`;
+      }
       const hour = parseInt(h, 10);
       const minute = parseInt(m, 10);
       const ampm = hour >= 12 ? 'PM' : 'AM';
       const hour12 = hour % 12 || 12;
-      return `${hour12}:${minute.toString().padStart(2, '0')} ${ampm}`;
+      return `at ${hour12}:${minute.toString().padStart(2, '0')} ${ampm}`;
     };
 
     if (
@@ -379,7 +400,10 @@ export class CronInputComponent implements OnInit {
     }
 
     if (dow === '1-5') {
-      return `Every weekday at ${formatTime(hour, min)}`;
+      return `Every weekday ${formatTime(hour, min)}`;
+    }
+    if (dow === '6,0') {
+      return `Every weekend ${formatTime(hour, min)}`;
     }
 
     if (/^[0-6]$/.test(dow) && dom === '*' && month === '*') {
@@ -392,19 +416,20 @@ export class CronInputComponent implements OnInit {
         'Friday',
         'Saturday',
       ];
-      return `Every ${days[parseInt(dow)]} at ${formatTime(hour, min)}`;
+      return `Every ${days[parseInt(dow)]} ${formatTime(hour, min)}`;
     }
 
+
     if (dow === '6,0') {
-      return `Every weekend at ${formatTime(hour, min)}`;
+      return `Every weekend ${formatTime(hour, min)}`;
     }
 
     if (dom === '1' && month === '*' && dow === '*') {
-      return `Every 1st of the month at ${formatTime(hour, min)}`;
+      return `Every 1st of the month ${formatTime(hour, min)}`;
     }
 
     if (dom === '7' && month === '*' && dow === '*') {
-      return `Every 7th of the month at ${formatTime(hour, min)}`;
+      return `Every 7th of the month ${formatTime(hour, min)}`;
     }
 
     if (dom === '1' && hour === '0' && min === '0') {
@@ -412,7 +437,7 @@ export class CronInputComponent implements OnInit {
     }
 
     if (dom === '28-31' && month === '*' && dow === '*') {
-      return `Every last day of the month at ${formatTime(hour, min)}`;
+      return `Every last day of the month ${formatTime(hour, min)}`;
     }
 
     return `Unrecognized cron expression`;

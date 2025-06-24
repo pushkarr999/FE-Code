@@ -214,7 +214,7 @@ export class TableGroupByComponent {
                       rowValue,
                     );
                     tableField.fValue = group.childs.data.map((row: any) => {
-                      if (
+                      if ( rowValue.sfg_type != 'group' &&
                         (row.idx !== undefined &&
                           rowValue.idx !== undefined &&
                           row.idx === rowValue.idx) ||
@@ -560,6 +560,8 @@ export class TableGroupByComponent {
             group.paginator.pageNumber = this.activatePage;
             group.g_id = `${Math.floor(Math.random() * 10000000)}`;
 
+
+            
             if (group.childs.sfg_type == 'list' && !!this.childs) {
               setTimeout(() => {
                 const sortedKeys: any = Object.keys(this.childs)

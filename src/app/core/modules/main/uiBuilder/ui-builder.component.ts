@@ -2618,7 +2618,7 @@ export class UiBuilderComponent {
             let apiResponse = returnAPIStatus(fieldViewResult.data);
             if (apiResponse.success) {
               this.commonService.setMagicModeLoaderListener(false);
-
+  
               if (this.uiFieldChangeDueToReorder) {
                 this.uiFieldChangeDueToReorder = false;
                 this.commonService.setUpdateDataInPolicyListener({

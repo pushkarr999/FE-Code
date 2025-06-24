@@ -34,7 +34,7 @@
       >
         <mat-panel-title>
           <div class="alignGroup">
-            {{ group.name && group.name != "--" ? group.name : group.label }}
+            {{ (group.name != undefined && group.name != "--") ? group.name : group.label }}
             {{ " (" + group.count + ")" }}
           </div>
           <div class="margin-2-rem">

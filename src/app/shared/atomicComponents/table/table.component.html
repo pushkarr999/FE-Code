@@ -190,10 +190,11 @@
               <ng-container
                 class="tableBody"
                 *ngIf="
-                  sfgData.sfg_type == 'list' ||
-                  (!emptyTable && !magicModeEnabled)
+                  sfgData.sfg_type == 'list' 
                 "
               >
+              
+                  <!-- || (!emptyTable && !magicModeEnabled) Why this?-->
                 <div
                   *ngFor="let row of dataSource?.data; let j = index"
                   class="tableRow bgColors"

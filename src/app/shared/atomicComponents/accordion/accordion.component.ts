@@ -1485,14 +1485,19 @@ export class AccordionComponent implements AfterViewInit {
                 ),
               );
               // }
+              console.log(
+                'Accordion change due to reorder',
+                structuredClone(this.accordionChangeDueToReorder),
+                this.element._id,
+              );
               //on sucess, update policy based on action
               if (this.accordionChangeDueToReorder) {
+                this.accordionChangeDueToReorder = false;
                 console.log(
                   'Accordion change due to reorder',
-                  this.accordionChangeDueToReorder,
+                  structuredClone(this.accordionChangeDueToReorder),
                   this.element._id,
                 );
-                this.accordionChangeDueToReorder = false;
                 this.commonService.setUpdateDataInPolicyListener({
                   type: 'reorder',
                   data: {
@@ -1523,18 +1528,6 @@ export class AccordionComponent implements AfterViewInit {
                   //   }
                   // }
                 }
-
-                // setTimeout(() => {
-
-                //   if (this.element._id) {
-                //     this.commonService.setHandleAccordionDelete(
-                //       this.element._id,
-                //     );
-                //     this.commonService.setMagicModeLoaderListener(false);
-                //     console.log('Change form now');
-                //   }
-
-                //         }, 2000);
               } else if (this.accordionChangeDueToCreate) {
                 this.accordionChangeDueToCreate = false;
                 this.commonService.setUpdateDataInPolicyListener({

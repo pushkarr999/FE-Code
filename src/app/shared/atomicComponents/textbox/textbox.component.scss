@@ -114,16 +114,16 @@
 .disabledTb {
   ::ng-deep .mdc-text-field--outlined {
     --mdc-outlined-text-field-focus-outline-color: var(
-      --textbox-border-disabled-color
+      --global-outline-color-disabled
     );
     --mdc-outlined-text-field-outline-color: var(
-      --textbox-border-disabled-color
+      --global-outline-color-disabled
     ) !important;
     --mdc-outlined-text-field-hover-outline-color: var(
-      --textbox-border-disabled-color
+      --global-outline-color-disabled
     );
     --mdc-outlined-text-field-disabled-outline-color: var(
-      --textbox-border-disabled-color
+      --global-outline-color-disabled
     );
     // background-color: white;
   }

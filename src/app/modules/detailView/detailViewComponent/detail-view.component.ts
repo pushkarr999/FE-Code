@@ -607,15 +607,15 @@ export class DetailViewComponent implements OnInit, OnDestroy {
                   // noCondField['1240'].isVisible = false;
                   // sourceFields['1240'].isVisible = false;
                   // if (element.type != 'load') {
-                  noCondField.fValue = 0;
-                  noCondField['1240'].fValue = 0;
+                  noCondField.fValue = null;
+                  noCondField['1240'].fValue = null;
                   sourceFields.fValue = null;
                   sourceFields['1240'].fValue = null;
                   let getNewFormValue =
                     this.commonService.getGlobalFormValue().newValue[
                       'commonForm2'
                     ] || {};
-                  getNewFormValue['noCond'] = 0;
+                  getNewFormValue['noCond'] = null;
                   getNewFormValue['source'] = null;
                   this.commonService.setGlobalFormNewValue(
                     'commonForm2',
@@ -632,10 +632,10 @@ export class DetailViewComponent implements OnInit, OnDestroy {
                       source:null
                     });
                   }
-                  this.genericdata['noCond'] = 0;
+                  this.genericdata['noCond'] = null;
                   this.commonService.setHardCodeAffected({
                     type: 'valuechange',
-                    value: 0,
+                    value: null,
                     key: 'noCond',
                   });
                   this.commonService.setHardCodeAffected({
@@ -1018,6 +1018,9 @@ export class DetailViewComponent implements OnInit, OnDestroy {
                 );
                 TimeField['1240'].isVisible = element.value;
                 sampleField['1240'].isVisible = !element.value;
+                TimeField ['1240'].layout.y=9;
+                sampleField['1240'].layout.y=9;
+
                 // this.restoreLayoutOfGenericPolicy();
               } else if (element.changed == 'uSrc') {
                 let uResIdField = findObjectByKey(
@@ -1061,7 +1064,7 @@ export class DetailViewComponent implements OnInit, OnDestroy {
                   if (isPresent(element.value)) {
                     resExprField.relation.expr = `dbConfig.source eq '${navbarModal?.key}' and typeId in ['${element.value}','00000000']`;
                      if(navbarModal?.key=='devices' && key.includes('condExpr')){
-                      resExprField.relation.expr = `(dbConfig.source eq '${navbarModal?.key}' or dbConfig.dbType eq 1) and typeId in ['${element.value}','00000000']'`;
+                      resExprField.relation.expr = `(dbConfig.source eq '${navbarModal?.key}' or dbConfig.dbType eq 1) and typeId in ['${element.value}','00000000']`;
                     }
                   } else{
 
@@ -2802,6 +2805,124 @@ export class DetailViewComponent implements OnInit, OnDestroy {
               // resExpr1Fields = structuredClone(resExpr1Fields);
               console.log('$toggle ResExpr1 ', resExpr1Fields);
             }
+
+
+
+            if (
+              element.changed == 'datatype' &&
+              (element.type == 'meterlog') &&
+              element.action == 'change'
+            ) {
+              let paramValField = findObjectByKey(
+                this.gridsterPolicy['body'],
+                `paramVal`
+              );
+              // let resIdField = findObjectByKey(
+              //   this.gridsterPolicy['body'],
+              //   `resId1`
+              // );
+              if (element.value == null || element.value == undefined) {
+                element.value = false;
+              }
+              if (paramValField) {
+                paramValField.edit.isEditable = element.value;
+                paramValField['1240'].edit.isEditable = element.value;
+                if (!element.value) {
+                  this.commonService.setHardCodeAffected({
+                    type: 'valuechange',
+                    value: [],
+                    key: `paramVal`,
+                  });
+                }
+
+                if (element.value == false) {
+                  paramValField['1240'].fValue = [];
+                  paramValField.fValue = [];
+                  this.commonService.setHardCodeAffected({
+                    type: 'valuechange',
+                    value: [],
+                    key: 'paramVal',
+                  });
+                  this.data['paramVal'] = [];
+                  // this.genericdata['paramVal'] = '';
+
+                  let getNewFormValue =
+                    this.commonService.getGlobalFormValue().newValue[
+                      'reportfilters23'
+                    ] || {};
+                  getNewFormValue['paramVal'] = [];
+                  this.commonService.setGlobalFormNewValue(
+                    'reportfilters23',
+                    getNewFormValue
+                  );
+                }
+              }
+              // if (resIdField) {
+              //   resIdField.edit.isEditable = !element.value;
+              //   resIdField['1240'].edit.isEditable = !element.value;
+
+              //   if (element.value) {
+              //     this.commonService.setHardCodeAffected({
+              //       type: 'valuechange',
+              //       value: [],
+              //       key: `resId1`,
+              //     });
+              //   }
+
+              //   if (element.value) {
+              //     resIdField['1240'].fValue = [];
+              //     resIdField.fValue = [];
+              //     this.commonService.setHardCodeAffected({
+              //       type: 'valuechange',
+              //       value: [],
+              //       key: 'resId1',
+              //     });
+              //     this.data['resId1'] = [];
+              //     this.genericdata['resId1'] = [];
+
+              //     let getNewFormValue =
+              //       this.commonService.getGlobalFormValue().newValue[
+              //         'commonfilters'
+              //       ] || {};
+              //     getNewFormValue['resId1'] = [];
+              //     this.commonService.setGlobalFormNewValue(
+              //       'commonfilters',
+              //       getNewFormValue
+              //     );
+              //   }
+              // }
+              // paramValField = structuredClone(paramValField);
+              console.log('$toggle paramVal ', paramValField);
+            } else if (
+              element.changed == 'datatype' &&
+              ( element.type == 'meterlog') &&
+              element.action == 'load'
+            ) {
+              let paramValField = findObjectByKey(
+                this.gridsterPolicy['body'],
+                `paramVal`
+              );
+              // let resIdField = findObjectByKey(
+              //   this.gridsterPolicy['body'],
+              //   `resId1`
+              // );
+              if (element.value == null || element.value == undefined) {
+                element.value = false;
+              }
+              if (paramValField) {
+                paramValField.edit.isEditable = element.value;
+                paramValField['1240'].edit.isEditable = element.value;
+              }
+              // if (resIdField) {
+              //   resIdField.edit.isEditable = !element.value;
+              //   resIdField['1240'].edit.isEditable = !element.value;
+              // }
+              // paramValField = structuredClone(paramValField);
+              console.log('$toggle paramVal ', paramValField);
+            }
+            
+
+
 
             function findKeyInObject(
               obj: any,

@@ -56,8 +56,10 @@ export class MagicDropdownComponent implements OnChanges {
   currentCount: number = 0;
   elementFValue: any;
   isExpr = false;
+  updateMagicDropdownValueOptionsSubscription!: Subscription
 
   ngOnInit() {
+    console.log("Triggered function name ngOnInit")
     if (this.element?.showClearSelection) {
       this.showClearSelection = this.element?.showClearSelection;
     }
@@ -93,6 +95,19 @@ export class MagicDropdownComponent implements OnChanges {
         }
       },
     );
+    
+    this.updateMagicDropdownValueOptionsSubscription = this.commonService.getupdateMagicDropdownValueOptions().subscribe((changeData) => {
+      const item = (this.element as any).item
+      if((this.element.key === 'exprvalue' || this.element.key === 'exproperator') && changeData.item.field === item.field){
+        console.log("Change data in magic dropdown is here ", structuredClone(changeData), " item from element ", item, " whole element ", this.element)
+        if(this.element.key === 'exprvalue'){
+          this.updatedValueOptions = changeData.item.valueOptions
+          this.element.fValue = changeData.item.value
+        }else if(this.element.key === 'exproperator'){
+          (this.element as any).fValue = changeData.item.operator
+        }
+      }
+    })
 
     if (
       this.element.key === 'viewMaps' &&
@@ -188,6 +203,7 @@ export class MagicDropdownComponent implements OnChanges {
 
   ngOnDestroy() {
     this.queryParamsSubscription?.unsubscribe();
+    if(this.updateMagicDropdownValueOptionsSubscription) this.updateMagicDropdownValueOptionsSubscription.unsubscribe()
   }
   isDropdownMultiSelect() {
     if (
@@ -218,6 +234,7 @@ export class MagicDropdownComponent implements OnChanges {
   }
 
   ngOnChanges(changes: SimpleChanges) {
+    // console.log("Triggered function name ngOnChanges")
     if (changes['element']) {
       // this.updatedValueOption()
       if (
@@ -589,7 +606,8 @@ export class MagicDropdownComponent implements OnChanges {
       ),
       fValue: this.element.fValue,
       element: this.element,
-      fieldKey:this.fieldKey
+      fieldKey:this.fieldKey,
+      item: (this.element as any).item
     };
 
     const seeMore = this.dialog.open(MagicSeeMoreComponent, {
@@ -603,7 +621,7 @@ export class MagicDropdownComponent implements OnChanges {
 
     seeMore.afterClosed().subscribe((result) => {
       if (result) {
-        console.log('Magic dropdown see more close event ', result);
+        // console.log('Add button clicked Magic dropdown see more close event ', result);
         this.element.fValue = result.returnData;
         this.elementFValue = result.returnData;
         if (
@@ -613,7 +631,13 @@ export class MagicDropdownComponent implements OnChanges {
             this.element.key === 'saveSearch') &&
           result.valueoptions.length != 0
         ) {
-          this.element.valueOptions?.unshift(result.valueoptions[0]);
+          if((this.element as any).item && ['in', 'nin'].includes((this.element as any).item.operator)){
+            for(let valOp of result.valueoptions){
+              this.element.valueOptions?.unshift(valOp)
+            }
+          }else{
+            this.element.valueOptions?.unshift(result.valueoptions[0]); 
+          }
         } else if (
           this.element.isMultiSelect &&
           this.element.valueOptions &&

@@ -145,9 +145,11 @@ export class TextareaComponent implements ControlValueAccessor, OnDestroy {
           },
           elementType: 8,
           buttonLabel: 'Set',
+          // buttonIcon:'save',
           buttonStyle: {
             // 'background-color': '#282B2E !important',
-            width: '5rem !important',
+            // width: '5rem !important',
+            'padding-inline':'1rem',
             height: '2rem !important',
             // color: '#F36565',
 
@@ -174,7 +176,6 @@ export class TextareaComponent implements ControlValueAccessor, OnDestroy {
   }
 
   parseCronToHuman(): string {
-    
     const [min, hour, dom, month, dow] = this.element.fValue.trim().split(' ');
 
     // Helper functions
@@ -186,11 +187,23 @@ export class TextareaComponent implements ControlValueAccessor, OnDestroy {
       return `${hr} ${period}`;
     };
     const formatTime = (h: string, m: string) => {
+      if (h.includes('-')) {
+        const timeMatch: any = h.trim().match(/^(\d+)\s*(-)\s*(\d+)$/);
+        console.log('timeMatch ', timeMatch, '-', h, '-');
+        const hourtStart = parseInt(timeMatch[1], 10);
+        const ampmStart = hourtStart >= 12 ? 'PM' : 'AM';
+        const hour12Start = hourtStart % 12 || 12;
+
+        const hourtEnd = parseInt(timeMatch[3], 10);
+        const ampmEnd = hourtEnd >= 12 ? 'PM' : 'AM';
+        const hour12End = hourtEnd % 12 || 12;
+        return `between ${hour12Start} ${ampmStart} to ${hour12End} ${ampmEnd}`;
+      }
       const hour = parseInt(h, 10);
       const minute = parseInt(m, 10);
       const ampm = hour >= 12 ? 'PM' : 'AM';
       const hour12 = hour % 12 || 12;
-      return `${hour12}:${minute.toString().padStart(2, '0')} ${ampm}`;
+      return `at ${hour12}:${minute.toString().padStart(2, '0')} ${ampm}`;
     };
 
     if (
@@ -265,7 +278,10 @@ export class TextareaComponent implements ControlValueAccessor, OnDestroy {
     }
 
     if (dow === '1-5') {
-      return `Every weekday at ${formatTime(hour, min)}`;
+      return `Every weekday ${formatTime(hour, min)}`;
+    }
+    if (dow === '6,0') {
+      return `Every weekend ${formatTime(hour, min)}`;
     }
 
     if (/^[0-6]$/.test(dow) && dom === '*' && month === '*') {
@@ -278,19 +294,20 @@ export class TextareaComponent implements ControlValueAccessor, OnDestroy {
         'Friday',
         'Saturday',
       ];
-      return `Every ${days[parseInt(dow)]} at ${formatTime(hour, min)}`;
+      return `Every ${days[parseInt(dow)]} ${formatTime(hour, min)}`;
     }
 
+
     if (dow === '6,0') {
-      return `Every weekend at ${formatTime(hour, min)}`;
+      return `Every weekend ${formatTime(hour, min)}`;
     }
 
     if (dom === '1' && month === '*' && dow === '*') {
-      return `Every 1st of the month at ${formatTime(hour, min)}`;
+      return `Every 1st of the month ${formatTime(hour, min)}`;
     }
 
     if (dom === '7' && month === '*' && dow === '*') {
-      return `Every 7th of the month at ${formatTime(hour, min)}`;
+      return `Every 7th of the month ${formatTime(hour, min)}`;
     }
 
     if (dom === '1' && hour === '0' && min === '0') {
@@ -298,7 +315,7 @@ export class TextareaComponent implements ControlValueAccessor, OnDestroy {
     }
 
     if (dom === '28-31' && month === '*' && dow === '*') {
-      return `Every last day of the month at ${formatTime(hour, min)}`;
+      return `Every last day of the month ${formatTime(hour, min)}`;
     }
 
     return `Unrecognized cron expression`;

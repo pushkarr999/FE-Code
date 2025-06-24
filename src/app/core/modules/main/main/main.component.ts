@@ -1731,8 +1731,9 @@ export class MainComponent {
 
       this.navlistInit = 0;
       // this.navListCount = 0;
+      let dashboardChanged = this.commonService.getDashboardChanged();
 
-      if (!this.magicModeEnabled) {
+      if (!this.magicModeEnabled && !dashboardChanged) {
         // this.developerModeEnabled = false;
         this.viewMapRecordField.fValue = false;
         console.log('Setting into magic mode', this.developerModeEnabled);

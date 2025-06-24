@@ -1120,6 +1120,7 @@ export const makeHeaderPolicy = (
     resourcePerPage,
     activePage,
   );
+  data['toggleEditMode']=false
   const policyKeys = Object.keys(policy);
   policyKeys.forEach((fieldId: string) => {
     let field: FieldInterface = policy[fieldId];
@@ -1233,8 +1234,12 @@ export const makeHeaderPolicy = (
         ...(field as any).childs[childKeys[0]],
         ...fieldViews['removeButton'],
       };
+    } else if (key === 'toggleEditMode' && data[key] === null) {
+      console.log("We are setting toggle value", field)
+      field.fValue = false; // Set to false when null
     }
     policy[fieldId] = field;
+    // return policy
   });
 };
 export const makeGridsterPolicy = (
@@ -1633,6 +1638,28 @@ export const makeGridsterPolicy = (
 
   // }
 
+
+    for (let element in policy) {
+  const field:any = policy[element];
+    // console.log('This is the field in makeGridsterPolicy', field);
+  if (
+    field?.['1240']?.valRepresentation === 14 &&
+    field?.childs &&
+    Object.keys(field.childs).length > 0
+  ) {
+    // const allChildrenInvisible = field.childs.every(
+    //   (child: any) => !child?.['1240']?.isVisible,
+    // );
+
+    const allChildsInvisible = Object.values(policy[element].childs as any).every(
+      (child: any) => child?.['1240']?.isVisible === false
+    );
+
+    if (allChildsInvisible) {
+      field['1240'].isVisible = false;
+    }
+  }
+} 
 
 
   return policy;

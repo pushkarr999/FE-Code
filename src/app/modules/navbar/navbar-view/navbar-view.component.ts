@@ -225,6 +225,7 @@ export class NavbarViewComponent {
             {},
           );
         }
+        
         if (element.type == 'interchange') {
           // return;
           let viewMap = element.data.viewMap;
