@@ -254,6 +254,7 @@ export class DetailViewModalComponent implements OnInit, OnDestroy {
     this.commonService.resetGlobalFormValue();
     this.commonService.setViewInformation([],[],{},false)
     this.commonService.setViewInformation([],[],{},true)
+    this.commonService.resetTabIndexes()
   }
   ngOnInit(): void {
     let modelFields = this.commonService.getNavbarFieldsData();
@@ -1178,6 +1179,7 @@ export class DetailViewModalComponent implements OnInit, OnDestroy {
             //     }
             //   }
             // }
+            if(!this.isMagicModeEnabled)
             processWidgetAffecteds(
               element,
               this.gridsterPolicy,

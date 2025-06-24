@@ -25,6 +25,7 @@ import {
   showAPIStatus,
   findObjectByKey,
   makeHeaderPolicy,
+  redirectToMainIfCollectionAbsent,
 } from 'src/app/utilities/helpers';
 import ViewMapInterface from 'src/app/utilities/interfaces/viewMap.interface';
 import { MatSnackBar } from '@angular/material/snack-bar';
@@ -867,6 +868,7 @@ export class ListViewComponent implements OnInit {
         this.tableLoading = false;
         clearTimeout(this.timeoutId);
         this.viewApiSuccess = false;
+        redirectToMainIfCollectionAbsent(error,this.route,this.snackBar)
       },
     );
   }
@@ -1883,7 +1885,7 @@ export class ListViewComponent implements OnInit {
       //   this.filterObj.search = '';
       // }
     }
-
+console.log('query, projection, fieldviews_id, skip, limit, sort' ,query, projection, fieldviews_id, skip, limit, sort,this.filterObj);
     this.getViewData(query, projection, fieldviews_id, skip, limit, sort);
   }
 

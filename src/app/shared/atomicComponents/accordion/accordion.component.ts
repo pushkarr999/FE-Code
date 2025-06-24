@@ -1867,7 +1867,7 @@ export class AccordionComponent implements AfterViewInit {
           );
           if (
             !this.accordionChangeDueToIncorrectDrop &&
-            this.modelWidgetDropped
+            this.modelWidgetDropped && (this.accordionChangeDueToReorder || this.accordionChangeDueToDelete)
           ) {
             this.modelWidgetDropped = false;
             this.accordionChanged(this.changedItems);

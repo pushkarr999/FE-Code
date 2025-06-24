@@ -78,7 +78,7 @@ export class TextboxComponent implements ControlValueAccessor, OnDestroy {
     if (this.tableInput != undefined) {
       this.element = structuredClone(this.element);
     }
-
+    // this.tooltipText='Tooltip loading...'
     this.oldValue = structuredClone(this.element.fValue);
     let objectKeys = Object.keys(HARDCODE_AFFECTED);
     let isHardCodeAffected = false;
@@ -248,9 +248,11 @@ export class TextboxComponent implements ControlValueAccessor, OnDestroy {
           this.labelContent?.nativeElement?.offsetWidth
       ) {
         this.tooltipText = this.element.name;
+        // this.tooltipText='abc'
       } else {
         this.tooltipText = undefined;
       }
+      // console.log("This is the tooltip textttt",structuredClone(this.tooltipText))
     }, 1000);
   }
 }

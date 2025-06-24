@@ -1,6 +1,7 @@
 import {
   compareUrlAndObject,
   makeHeaderPolicy,
+  redirectToMainIfCollectionAbsent,
   removeFromViewMap,
   returnAPIStatus,
   showAPIStatus,
@@ -753,6 +754,8 @@ export class GraphicalViewComponent implements OnInit, OnDestroy {
     this._backendService.getViewMap(data).subscribe((getView) => {
       this.allViewmaps = getView.result.viewmaps;
       this.processViewmaps(getView.result.viewmaps, 'load');
+    },(err)=>{
+      redirectToMainIfCollectionAbsent(err,this.router,this.snackBar)
     });
   }
   processViewmaps(viewMap: any, type: string) {

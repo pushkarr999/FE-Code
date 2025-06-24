@@ -548,14 +548,14 @@ export class ExpressionComponent implements OnInit {
 
       // }
     }
-    if (key == 'field') {
-      this.fieldChanged(item, prevItem);
+    if (key == 'field' || key == 'operator') {
+      this.fieldChanged(item, prevItem, key);
     }
   }
 
-  fieldChanged(item: any, prevItem: any) {
+  fieldChanged(item: any, prevItem: any, key: string) {
     let field = this.existingFields.find((field) => field.key == item.field);
-    // console.log('Item in expression fieldChanged after find ', field);
+    console.log('Item in expression fieldChanged after find ', field);
     // if(field == undefined) field = item
     if (field) {
       item.valRepresentation =
@@ -576,11 +576,11 @@ export class ExpressionComponent implements OnInit {
       if (field?.valueOptions) {
         item.valueOptions = field.valueOptions;
       }
-      if(item.field !== prevItem.field && [REV_TYPE_ENUM['SELECTION'],REV_TYPE_ENUM['ONE2MANY'],REV_TYPE_ENUM['MANY2ONE'],REV_TYPE_ENUM['MANY2MANY'],REV_TYPE_ENUM['LINK']].includes(field.fType)){
+      if((item.field !== prevItem.field || item.operator !== prevItem.operator) && [REV_TYPE_ENUM['SELECTION'],REV_TYPE_ENUM['ONE2MANY'],REV_TYPE_ENUM['MANY2ONE'],REV_TYPE_ENUM['MANY2MANY'],REV_TYPE_ENUM['LINK']].includes(field.fType)){
         // console.log("Field value has been changed!!!!!")
         item.value = []
-        item.valueOptions = field.valueOptions && field.valueOptions.length != 0 ? field.valueOptions : []
-        item.operator = field.valueType === 4 ? 'in' : 'eq'
+        item.valueOptions = field.valueOptions && field.valueOptions.length != 0 ? field.valueOptions : [{}]
+        if(key !== "operator") item.operator = field.valueType === 4 ? 'in' : 'eq'
         this.commonService.setupdateMagicDropdownValueOptions({item: {...item}})
       }
       if (

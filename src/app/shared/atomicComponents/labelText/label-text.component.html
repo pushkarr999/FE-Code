@@ -121,14 +121,16 @@ label: visibility != 0, -->
         (item.visibility !== undefined &&
           item.visibility != VISIBILITY_ENUM['LABEL']))
     "
-    style="cursor: pointer"
     [customToolTip]="headerTooltipText != undefined ? headerTooltipText : ''"
     [ngClass]="{
       labelWithIcon: visibility == 0,
       value: visibility != 0,
+      uiView:isUiView,
       'disabled-label':
         item.edit && !item.edit.isEditable && item.fType && item.fType == 0,
     }"
+    style="cursor: pointer "
+
   >
     {{ item.fValue }}
   </label>

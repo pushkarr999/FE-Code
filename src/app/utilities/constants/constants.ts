@@ -1321,6 +1321,9 @@ export const NEW_FIELDS_DATA: DataInterface = {
         idex: false,
         dbType: 0,
       },
+      create:{
+        canStore:false,
+      },
       // visibility: 1,
       expr: {
         user: '',
@@ -1354,7 +1357,7 @@ export const NEW_FIELDS_DATA: DataInterface = {
       // visibility: 1,
       expr: {
         user: '',
-      },
+      },  
     },
     {
       '1240': {

@@ -280,6 +280,7 @@ export class MagicDropdownComponent implements OnChanges {
   callApi() {
     console.log('saveSearchout', this.element);
     // this.element.valueOptions?.length == 0 &&
+    this.isLoading = true
     if (
       this.element.key == 'saveSearch' &&
       this.element.fType == REV_TYPE_ENUM['MANY2ONE']
@@ -295,9 +296,11 @@ export class MagicDropdownComponent implements OnChanges {
       this.element.fType === REV_TYPE_ENUM['MANY2ONE']
     ) {
       this.getViewMapList();
-    } else if (this.element.key === 'exprfields') {
-      // this.getFields();
-    } else if (
+    } 
+    // else if (this.element.key === 'exprfields') {
+    //   // this.getFields();
+    // } 
+    else if (
       this.element.key === 'exprvalue' &&
       [
         REV_TYPE_ENUM['MANY2MANY'],
@@ -307,6 +310,7 @@ export class MagicDropdownComponent implements OnChanges {
     ) {
       this.getExpressionValue();
     } else {
+      this.isLoading = false
     }
   }
 
@@ -827,7 +831,7 @@ export class MagicDropdownComponent implements OnChanges {
           (newValOp) => newValOp.key != undefined,
         );
       }
-      this.isLoading = false;
+      // this.isLoading = false;
     }
   }
 
@@ -1101,6 +1105,7 @@ export class MagicDropdownComponent implements OnChanges {
             structuredClone(this.element.valueOptions),
           );
           this.isEmpty = false;
+          console.log("Value options are not empty here ", this.isEmpty)
         } else {
           this.isEmpty = true;
         }

@@ -185,8 +185,10 @@ export class TabsComponent implements AfterViewInit {
     if (tabIndexes[this.element.key] > this.lastTabIndex) {
       this.commonService.setTabIndexes(this.element.key, this.lastTabIndex);
     }
-    // console.log('TAB INIT CALLED', tabIndexes);
-
+    // console.log('TAB INIT CALLED',structuredClone(tabIndexes),this.element);
+    if(!isNotPresent(structuredClone(tabIndexes[this.element.key]))){
+      this.changeTab(this.element,tabIndexes[this.element.key],false,true)
+    }
     if (isNotPresent(tabIndexes[this.element.key])) {
       // console.log('TAB INIT CALLED', tabIndexes);
       this.activeTabKey = Object.keys(this.element.childs).sort((a, b) => {
@@ -1188,6 +1190,9 @@ export class TabsComponent implements AfterViewInit {
       data: [
         {
           fType: 102,
+          create:{
+            canStore:false
+          },
           dbConfig: {
             source: this.collection,
             idex: false,
@@ -1195,12 +1200,16 @@ export class TabsComponent implements AfterViewInit {
           },
         },
         {
+          
           fType: 104,
           dbConfig: {
             source: this.collection,
             idex: false,
             dbType: 0,
           },
+          create:{
+            canStore:false
+          }
         },
       ],
       viewMapId: this.viewMapId.substring(0, 8),

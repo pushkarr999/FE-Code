@@ -2782,7 +2782,7 @@ export class WidgetRendererComponent implements AfterViewInit, OnDestroy {
                 );
                 if (Object.keys(obj).length > 0) {
                   for (const [key, value] of Object.entries(obj)) {
-                    console.log('setting somethinggg', obj, { [key]: value });
+                    // console.log('setting somethinggg', obj, { [key]: value });
                     let previewFields = PREVIEW_FIELDS;
                     if (previewFields.FE.includes(key)) {
                       this.commonService.triggerPreviewWidget({ [key]: value });

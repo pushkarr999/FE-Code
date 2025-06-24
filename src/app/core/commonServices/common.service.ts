@@ -1329,6 +1329,9 @@ export class CommonService {
   setTabIndexes(key: string, index: number) {
     this.tabIndexes[key] = index;
   }
+  resetTabIndexes(){
+    this.tabIndexes={}
+  }
 
   // setUserDetails(details: UserDetailInterface) {
   //   this.userDetails = details;

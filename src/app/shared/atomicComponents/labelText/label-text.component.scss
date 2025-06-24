@@ -103,7 +103,9 @@
 .disabled-label {
   cursor: not-allowed;
 }
-
+.uiView{
+  max-width:100% !important
+}
 .value {
   // color: #495057 !important;
   color: var(--global-value-color) !important;

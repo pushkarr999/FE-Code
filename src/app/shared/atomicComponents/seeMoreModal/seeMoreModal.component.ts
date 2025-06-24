@@ -798,6 +798,11 @@ export class SeeMoreModalComponent {
       (error: any) => {},
     );
   }
+  globalCheckboxClicked(){
+    console.log("This is the data source now",structuredClone(this.dataSource))
+  }
+
+
   onChecked(element: any) {
     //for multi selection ftype 7 and 4
     if (!this.isMultiple) {
@@ -848,7 +853,7 @@ export class SeeMoreModalComponent {
   }
 
   addBtnClicked(addBtn: any) {
-    console.log('Add button clicked', this.selectedItems);
+    console.log('Add button clicked', this.selectedItems,this.data);
     let returnData: any;
     let valueoptions: any[];
     let keyToMap = this.data.queryKey || '_id';
@@ -871,7 +876,8 @@ export class SeeMoreModalComponent {
     if (this.data.fType == 7) {
       finalData = { ...finalData, key: this.selectedItems[0]['key'] };
     }
-    this.dialogRef.close(finalData);
+    console.log("This is the finaldata for seemoremodal",finalData)
+    // this.dialogRef.close(finalData);
 
     // console.log('This is the button ', this.data, addBtn);
     // const qParams = this.activatedRoute.snapshot.queryParams;

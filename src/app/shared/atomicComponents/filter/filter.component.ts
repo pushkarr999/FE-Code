@@ -11,6 +11,8 @@ import {
 } from '@angular/core';
 import { MatDialog } from '@angular/material/dialog';
 import { MatMenu, MatMenuTrigger } from '@angular/material/menu';
+import { MatSnackBar } from '@angular/material/snack-bar';
+
 import { ActivatedRoute, NavigationEnd, Router } from '@angular/router';
 import {
   GridItemHTMLElement,
@@ -28,6 +30,7 @@ import {
   getKeysFromViewMap,
   makeGridsterPolicy,
   newGETFormat,
+  redirectToMainIfCollectionAbsent,
   unflattenObject,
 } from 'src/app/utilities/helpers';
 import {
@@ -58,6 +61,7 @@ export class FilterComponent {
     private commonService: CommonService,
     private dialog: MatDialog,
     private overlay: Overlay,
+    private snackBar:MatSnackBar
   ) {}
   @ViewChild('filterIcon') filterIcon!: MatMenuTrigger;
   @ViewChild('menu') filterMenu!: MatMenuTrigger;
@@ -1185,6 +1189,8 @@ export class FilterComponent {
           this.noDataFound = true;
         }
         console.log('!! error from read', error);
+
+          redirectToMainIfCollectionAbsent(error,this.route,this.snackBar)
       },
     );
   }

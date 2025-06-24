@@ -111,6 +111,7 @@ export class CanvasComponent implements OnInit, OnDestroy, AfterViewInit {
       },
     },
   };
+  private outlineCooldown = new Set<HTMLElement>();
   rowOptions!: GridStackOptions;
   grid!: GridStack;
   magicModeEnabled: boolean = true;
@@ -123,6 +124,7 @@ export class CanvasComponent implements OnInit, OnDestroy, AfterViewInit {
   listeningGridEvents!: boolean;
   fullScreenSubscription!: Subscription;
   editMode: boolean = true;
+  exceededResizeLimit: boolean = false;
   constructor(
     private commonService: CommonService,
     private backendService: BackendService,
@@ -291,7 +293,295 @@ export class CanvasComponent implements OnInit, OnDestroy, AfterViewInit {
       }, 500);
       console.log('el', element);
     });
+
+
+
+
+
+
+    let previousSizeMap = new Map<HTMLElement, { w: number, h: number }>();
+
+    this.grid.on('resize', (event, el) => {
+      // const node = el?.gridstackNode || {};
+      // if (!node) return;
+
+      // const currentSize = { w: node.w, h: node.h };
+      // const prevSize = previousSizeMap.get(el);
+
+      // if(node.w && node.h ){
+
+      //   const atMinW = node.minW && node.w <= node.minW;
+      //   const atMinH = node.minH && node.h <= node.minH;
+      
+      //   const shrinkingW = prevSize && node.w < prevSize.w;
+      //   const shrinkingH = prevSize && node.h < prevSize.h;
+      
+      //   const tryingToShrinkPastMin = (atMinW && shrinkingW) || (atMinH && shrinkingH);
+      
+      //   // Update previous size for next event
+      //   previousSizeMap.set(el, { w: node.w, h: node.h });
+      
+      //   // Only show feedback if the user is actively trying to shrink past the limit
+      //   if (tryingToShrinkPastMin) {
+      //     const rendererBody = el.classList.contains('rendererBody')
+      //       ? el
+      //       : el.querySelector('.rendererBody');
+      
+      //     if (rendererBody) {
+      //       this.renderer.setStyle(rendererBody, 'outline', '2px solid red');
+      //       // this.renderer.setStyle(rendererBody, 'outline-offset', '-2px');
+      
+      //       setTimeout(() => {
+      //         this.renderer.removeStyle(rendererBody, 'outline');
+      //         // this.renderer.removeStyle(rendererBody, 'outline-offset');
+      //       }, 1500);
+      //     }
+      // }
+      // }
+
+    });
+
+
+
+// Start tracking mouse movement
+this.grid.on('resizestart', (event, el) => {
+  const node = el?.gridstackNode;
+  if (!node) return;
+
+  let lastX = -1;
+  let lastY = -1;
+
+  const onMouseMove = (e: MouseEvent) => {
+    if (lastX === -1) {
+      lastX = e.clientX;
+      lastY = e.clientY;
+      return;
+    }
+
+    const dx = e.clientX - lastX;
+    const dy = e.clientY - lastY;
+
+    lastX = e.clientX;
+    lastY = e.clientY;
+
+    // Here's the fix:
+    // If mouse is moving left and we're at min width
+    const movingLeft = dx < -2;
+    const movingUp = dy < -2;
+    if(node.w && node.h && node.minW && node.minH){
+
+      const atMinW = node.w <= node.minW;
+      const atMinH = node.h <= node.minH;
+  
+      if ((atMinW && movingLeft) || (atMinH && movingUp)) {
+        // This is the user trying to shrink past min → show feedback
+        this.flashRedOutline(el);
+      }
+    }
+  };
+
+  (el as any)._resizeMouseMove = onMouseMove;
+  window.addEventListener('mousemove', onMouseMove);
+});
+
+  // Save previous size during resize
+  this.grid.on('resize', (event, el) => {
+    const node = el?.gridstackNode;
+    if (!node) return;
+    if(node.w && node.h && node.minW && node.minH){
+      const prevSize = previousSizeMap.get(el);
+      previousSizeMap.set(el, { w: node.w, h: node.h });
+  
+      const shrinkingW = prevSize && node.w < prevSize.w;
+      const shrinkingH = prevSize && node.h < prevSize.h;
+  
+      const atMinW = node.w <= node.minW;
+      const atMinH = node.h <= node.minH;
+  
+      const tryingToShrink = (atMinW && shrinkingW) || (atMinH && shrinkingH);
+  
+      if (tryingToShrink) {
+        this.flashRedOutline(el);
+      }
+    }
+
+  });
+
+  // Clean up mouse tracking + fallback feedback
+  this.grid.on('resizestop', (event, el) => {
+    const node = el?.gridstackNode;
+    if (!node) return;
+
+    if(node.w && node.h && node.minW && node.minH){
+      const moveListener = (el as any)._resizeMouseMove;
+      if (moveListener) {
+        window.removeEventListener('mousemove', moveListener);
+        delete (el as any)._resizeMouseMove;
+      }
+  
+      const atMinW = node.w <= node.minW;
+      const atMinH = node.h <= node.minH;
+  
+      const prevSize = previousSizeMap.get(el);
+      const noChange = prevSize && node.w === prevSize.w && node.h === prevSize.h;
+  
+      if (noChange && (atMinW || atMinH)) {
+        this.flashRedOutline(el);
+      }
+    }
+    });
+
+
+
+// let previousSizeMap = new Map<HTMLElement, { w: number, h: number }>();
+// let cooldownMap = new Map<HTMLElement, number>();
+// const FEEDBACK_COOLDOWN = 500; // in milliseconds
+
+// // 🔹 Start tracking mouse movement
+// this.grid.on('resizestart', (event, el) => {
+//   const node = el?.gridstackNode;
+//   if (!node) return;
+
+//   if(node.w && node.h && node?.minW && node?.minH ){
+
+//     previousSizeMap.set(el, { w: node.w, h: node.h });
+  
+//     let lastX = -1;
+//     let lastY = -1;
+  
+//     const onMouseMove = (e: MouseEvent) => {
+//       if (lastX === -1) {
+//         lastX = e.clientX;
+//         lastY = e.clientY;
+//         return;
+//       }
+  
+//       const dx = e.clientX - lastX;
+//       const dy = e.clientY - lastY;
+  
+//       lastX = e.clientX;
+//       lastY = e.clientY;
+  
+//       const movingLeft = dx < -2;
+//       const movingUp = dy < -2;
+//   if(node.w && node.h && node?.minW && node?.minH ){
+
+//     const atMinW = node.w <= node.minW;
+//     const atMinH = node.h <= node.minH;
+
+//     const now = Date.now();
+//     const lastFeedback = cooldownMap.get(el) || 0;
+//     if (now - lastFeedback > FEEDBACK_COOLDOWN) {
+//       if ((atMinW && movingLeft) || (atMinH && movingUp)) {
+//         this.flashRedOutline(el);
+//         cooldownMap.set(el, now);
+//       }
+//     }
+//   };
+
+//   (el as any)._resizeMouseMove = onMouseMove;
+//   window.addEventListener('mousemove', onMouseMove);
+//   }
+//   }
+// });
+
+// // 🔹 Track size changes during resize
+// this.grid.on('resize', (event, el) => {
+//   const node = el?.gridstackNode;
+//   if (!node) return;
+//   if(node.w && node.h && node?.minW && node?.minH ){
+
+//   const prevSize = previousSizeMap.get(el);
+//   if (!prevSize) {
+//     previousSizeMap.set(el, { w: node.w, h: node.h });
+//     return;
+//   }
+
+  
+//     const shrinkingW = node.w < prevSize.w;
+//     const shrinkingH = node.h < prevSize.h;
+  
+//     const atMinW = node.w <= node.minW;
+//     const atMinH = node.h <= node.minH;
+  
+//     if ((atMinW && shrinkingW) || (atMinH && shrinkingH)) {
+//       const now = Date.now();
+//       const lastFeedback = cooldownMap.get(el) || 0;
+//       if (now - lastFeedback > FEEDBACK_COOLDOWN) {
+//         this.flashRedOutline(el);
+//         cooldownMap.set(el, now);
+//       }
+//     }
+  
+//     previousSizeMap.set(el, { w: node.w, h: node.h });
+//   }
+
+// });
+
+// // 🔹 Clean up + fallback check on resizestop
+// this.grid.on('resizestop', (event, el) => {
+//   const node = el?.gridstackNode;
+//   if (!node) return;
+
+//   const moveListener = (el as any)._resizeMouseMove;
+//   if (moveListener) {
+//     window.removeEventListener('mousemove', moveListener);
+//     delete (el as any)._resizeMouseMove;
+//   }
+
+
+//   if(node.w && node.h && node?.minW && node?.minH ){
+
+//     const prevSize = previousSizeMap.get(el);
+//     const noChange = prevSize && node.w === prevSize.w && node.h === prevSize.h;
+  
+//     const atMinW = node.w <= node.minW;
+//     const atMinH = node.h <= node.minH;
+  
+//     if (noChange && (atMinW || atMinH)) {
+//       const now = Date.now();
+//       const lastFeedback = cooldownMap.get(el) || 0;
+//       if (now - lastFeedback > FEEDBACK_COOLDOWN) {
+//         this.flashRedOutline(el);
+//         cooldownMap.set(el, now);
+//       }
+//     }
+  
+//     previousSizeMap.delete(el);
+//   }
+
+// });
+
+
+
   }
+
+
+  
+
+
+  flashRedOutline(el: HTMLElement) {
+  if (this.outlineCooldown.has(el)) return; // avoid flicker
+
+  const rendererBody = el.classList.contains('rendererBody')
+    ? el
+    : el.querySelector('.rendererBody');
+
+  if (rendererBody) {
+    this.renderer.setStyle(rendererBody, 'outline', '2px solid red');
+    this.renderer.setStyle(rendererBody, 'outline-offset', '-2px');
+
+    this.outlineCooldown.add(el);
+
+    // setTimeout(() => {
+    //   this.renderer.removeStyle(rendererBody, 'outline');
+    //   this.renderer.removeStyle(rendererBody, 'outline-offset');
+    //   this.outlineCooldown.delete(el);
+    // }, 500);
+  }
+}
+
+
 
   canvasFieldChanged(changedItem: any) {
     let changedKeys = Object.keys(changedItem);

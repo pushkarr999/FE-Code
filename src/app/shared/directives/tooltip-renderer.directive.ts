@@ -37,7 +37,9 @@ export class ToolTipRendererDirective {
     private _elementRef: ElementRef,
   ) {}
 
-  ngOnInit() {
+  ngOnInit(){setTimeout(() => {
+    
+
     if (!this.showToolTip && this.text == undefined) {
       return;
     }
@@ -67,6 +69,7 @@ export class ToolTipRendererDirective {
         this._overlayRef = this._overlay.create({ positionStrategy });
       }
     }
+  }, 1500); 
   }
 
   @HostListener('mouseenter', ['$event'])

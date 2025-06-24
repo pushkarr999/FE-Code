@@ -689,6 +689,7 @@ export class FormBuilderComponent implements OnInit, OnChanges {
         // Create a <style> element and append it to the grid.el
         const styleElement = this.renderer.createElement('style');
         styleElement.innerHTML = `.formClass > .${newClassName} { ${newClassStyles} }`;
+        console.log('styleElementasdas', styleElement);
         this.renderer.appendChild(this.grid.el, styleElement);
 
         this.dynamicallyAddedStyle = styleElement;
@@ -3699,7 +3700,7 @@ export class FormBuilderComponent implements OnInit, OnChanges {
     }
     this.isSaveClicked = true;
     this.isFetchClicked = false;
-    this.updateDataFromBackend = {};
+    // this.updateDataFromBackend = {};
     this.backendService.updateAPI(updateData).subscribe(
       (result: any) => {
         let apiResponse = returnAPIStatus(result.data);
@@ -4036,11 +4037,34 @@ export class FormBuilderComponent implements OnInit, OnChanges {
         // this.stopInprTimeout=true
         const updatedkeys = Object.keys(this.updateDataFromBackend);
         // updatedkeys.forEach((key: string) => {
-          // form
-          this.getObjectValues( this.gridsterPolicy).forEach((field:FieldInterface)=>{
-            console.log('fieldKey ',field.key,this.updateDataFromBackend);
-            // field.fValue=this.updateDataFromBackend[field.key+'']
-          })
+        // form
+        this.getObjectValues(this.gridsterPolicy).forEach(
+          (field: FieldInterface) => {
+            field.fValue = this.updateDataFromBackend[field.key + ''];
+            field['1240'].fValue = this.updateDataFromBackend[field.key + ''];
+            console.log(
+              ' updateDataFromBackend ',
+              field.key,
+              this.updateDataFromBackend,
+              field
+            );
+          }
+        );
+        this.commonService.setGlobalFormNewValue(
+          this.element.key + '',
+          this.updateDataFromBackend
+        );
+        // this.fieldsFormArray.value.forEach((field:any)=>{
+        //   const key=Object.keys(field);
+        //   field = {
+        //     [key[0]]: this.updateDataFromBackend[key[0]]
+        //   };
+        // })
+        this.fieldsFormArray.controls.forEach((value: any, index: number) => {
+          const key = Object.keys(value.controls)[0];
+          console.log('updateDataFromBackend ', key);
+          value.controls[key].setValue(this.updateDataFromBackend[key]);
+        });
         // });
 
         this.snackBar.openFromComponent(ToasterComponent, {
@@ -4050,7 +4074,7 @@ export class FormBuilderComponent implements OnInit, OnChanges {
           data: {
             isError: true,
             title: 'Error',
-            message: 'No Response received',
+            message: 'No Response received.',
           },
         });
       }
@@ -4062,7 +4086,11 @@ export class FormBuilderComponent implements OnInit, OnChanges {
       this.hardwareTimeoutSubscription.unsubscribe();
       this.hardwareTimeoutSubscription = null;
     }
-    console.log('Clear timeout calling ', this.timeout);
+    console.log(
+      'Clear timeout calling ',
+      this.timeout,
+      this.updateDataFromBackend
+    );
     if (this.timeout) clearTimeout(this.timeout);
   }
 }

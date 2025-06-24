@@ -126,6 +126,7 @@ $animation_speed: 0.3s !default;
     width: 10px;
     top: 15px;
     bottom: 15px;
+    right: 0px !important;
   }
   > .ui-resizable-se {
     cursor: se-resize;

@@ -214,13 +214,13 @@ export class TableGroupByComponent {
                       rowValue,
                     );
                     tableField.fValue = group.childs.data.map((row: any) => {
-                      if ( rowValue.sfg_type != 'group' &&
-                        (row.idx !== undefined &&
+                      if ( rowValue.sfg_type !== 'group' &&
+                        ((row.idx !== undefined &&
                           rowValue.idx !== undefined &&
                           row.idx === rowValue.idx) ||
                         (row.idx === undefined &&
                           rowValue.idx === undefined &&
-                          row._id === rowValue._id)
+                          row._id === rowValue._id))
                       ) {
                         console.log(
                           '$changing row due to affected ',
@@ -228,8 +228,9 @@ export class TableGroupByComponent {
                           rowValue,
                           row.idx == rowValue.idx,
                           row._id == rowValue._id,
+                          structuredClone(rowValue.sfg_type)
                         );
-                        row = rowValue;
+                        // row = rowValue; why? its causing issues in affected
                       }
                       console.log(row, 'HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH');
                       return row;

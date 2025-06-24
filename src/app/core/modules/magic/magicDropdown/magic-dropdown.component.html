@@ -234,7 +234,7 @@
           [(ngModel)]="elementFValue"
           (selectionChange)="selectionChange($event)"
           (openedChange)="onOpenChange(dropdown)"
-          (opened)="callApi()"
+          (opened)="isLoading = true; callApi()"
           [placeholder]="
             element.placeHolder != undefined ? element.placeHolder + '' : ''
           "
@@ -262,7 +262,7 @@
           >
         </mat-option> -->
 
-          <ng-container *ngIf="!element.isLoading && !isLoading">
+          <ng-container *ngIf="(!element.isLoading && !isLoading)">
             <div
               [ngClass]="{
                 optionDiv: !isExpr && !isInsideModal,
@@ -306,11 +306,12 @@
               optionDiv: !isExpr && !isInsideModal,
               optionDivExpr: isExpr || isInsideModal,
             }"
+            class="overlayContainer"
             *ngIf="element.isLoading || isLoading"
           >
             <!-- [value]="null" -->
             <mat-option
-              class="matOption"
+              class="matOption overlayContainer"
               [ngClass]="{
                 'hide-checkbox-loading': isLoading || element.isLoading,
                 matOptionExpr:
