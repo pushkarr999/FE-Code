@@ -163,7 +163,7 @@ export class MagicModalComponent {
       fIcon: 'modalcross',
       name: '',
       visibility: 1,
-
+      isVisible:true,
       stroke: false,
       white: true,
       elementType: 11,

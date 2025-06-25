@@ -487,7 +487,11 @@ export class MainComponent {
             queryParams: { ...params, developer: developerMode },
           });
         }
-
+        // console.log("Checking the navbar fields on the init of main",this.commonService.getNavbarFields(),params)
+        const dashboardFieldId = this.commonService.getNavbarFields()['dashboards']
+        if(params && params['tabId'] && params['tabId']!=dashboardFieldId){
+          this.commonService.setEditModeToggle(false)
+        }
         if (!this.router.url.includes('/loader'))
           this.commonService.setWholeUrl(this.router.url);
       },

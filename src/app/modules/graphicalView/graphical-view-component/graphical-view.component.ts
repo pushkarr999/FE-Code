@@ -323,9 +323,12 @@ export class GraphicalViewComponent implements OnInit, OnDestroy {
     clearTimeout(this.timeOutId);
     this.commonService.setDashboardChanged(false);
     // console.log("This is the toggle button element while destroying the graphical view component", structuredClone(this.toggleButtonElement))
-    if (this.toggleButtonElement && !isNotPresent(this.toggleButtonElement.fValue)) {
+    if (
+      this.toggleButtonElement &&
+      !isNotPresent(this.toggleButtonElement.fValue)
+    ) {
       // console.log("This is the toggle element",structuredClone(this.toggleButtonElement))
-      this.toggleButtonElement.fValue=false
+      // this.toggleButtonElement.fValue = false;
       this.toggleEditWidget(structuredClone(this.toggleButtonElement));
       this.toggleButtonElement = {};
     }
@@ -362,16 +365,25 @@ export class GraphicalViewComponent implements OnInit, OnDestroy {
   }
 
   toggleEditWidget(element: FieldInterface) {
-    console.log('this.dashBoardViewMap ', this.dashBoardViewMap, structuredClone(element));
+    console.log(
+      'this.dashBoardViewMap ',
+      this.dashBoardViewMap,
+      structuredClone(element)
+    );
+    let editModeState=this.commonService.getEditModeToggle()
     const headerKeys = Object.keys(this.dashBoardViewMap.view['header']);
     headerKeys.forEach((key: string) => {
       const field = this.dashBoardViewMap.view['header'][key];
 
       if (field.key == 'addWidget') {
         if (element.fValue) {
-          console.log("Setting the name and field for header fullscreen", structuredClone(field),structuredClone(element))
+          console.log(
+            'Setting the name and field for header fullscreen',
+            structuredClone(field),
+            structuredClone(element)
+          );
           field.name = 'Add';
-          field['1240'].name='Add'
+          field['1240'].name = 'Add';
           field['1240'].fIcon = 'addIcon';
           field['1240'].cta = {
             click: {
@@ -382,7 +394,11 @@ export class GraphicalViewComponent implements OnInit, OnDestroy {
             },
           };
         } else {
-          console.log("Setting the name and field for header fullscreen", structuredClone(field),structuredClone(element))  
+          console.log(
+            'Setting the name and field for header fullscreen',
+            structuredClone(field),
+            structuredClone(element)
+          );
           field.name = 'Full Screen';
           field['1240'].name = 'Full Screen';
           field['1240'].fIcon = 'fullscreenButton';
@@ -399,8 +415,9 @@ export class GraphicalViewComponent implements OnInit, OnDestroy {
       if (field.key == 'saveDashboard') {
         field['1240'].isVisible = element.fValue;
       }
-      console.log("this is the field noww",field)
+      console.log('this is the field noww',editModeState, field);
     });
+    this.commonService.setEditModeToggle(element.fValue)
   }
   saveDashboard() {
     const fieldViews = this.commonService.getDashboardFieldViews();
@@ -667,7 +684,8 @@ export class GraphicalViewComponent implements OnInit, OnDestroy {
           0,
           { name: this.collection, id: this.collectionId },
           this.dashBoardViewMap.view['body'],
-          4,this.commonService
+          4,
+          this.commonService
         );
         makeGridsterPolicy(
           this.dashBoardViewMap.view.body,
@@ -768,12 +786,15 @@ export class GraphicalViewComponent implements OnInit, OnDestroy {
       this.bodyContainer.nativeElement.style.display = 'none';
     }
     if (this.timeOutId == undefined) this.loaderFallBackCondition();
-    this._backendService.getViewMap(data).subscribe((getView) => {
-      this.allViewmaps = getView.result.viewmaps;
-      this.processViewmaps(getView.result.viewmaps, 'load');
-    },(err)=>{
-      redirectToMainIfCollectionAbsent(err,this.router,this.snackBar)
-    });
+    this._backendService.getViewMap(data).subscribe(
+      (getView) => {
+        this.allViewmaps = getView.result.viewmaps;
+        this.processViewmaps(getView.result.viewmaps, 'load');
+      },
+      (err) => {
+        redirectToMainIfCollectionAbsent(err, this.router, this.snackBar);
+      }
+    );
   }
   processViewmaps(viewMap: any, type: string) {
     let fieldViews: any = [];
@@ -1001,31 +1022,33 @@ export class GraphicalViewComponent implements OnInit, OnDestroy {
         );
       });
 
-      makeHeaderPolicy(
-        this.dashBoardViewMap.view.header,
-        GRAPHICAL_FIELVIEW,
-        data,
-        0, //pass deviceCount here
-        0, //pass items per page hardcode 50
-        0,
-        { name: this.collection, id: this.collectionId },
-        this.dashBoardViewMap.view['body'],
-        4,this.commonService
-      );
-
+      if (!this.headerLoadedOnce) {
+        makeHeaderPolicy(
+          this.dashBoardViewMap.view.header,
+          GRAPHICAL_FIELVIEW,
+          data,
+          0, //pass deviceCount here
+          0, //pass items per page hardcode 50
+          0,
+          { name: this.collection, id: this.collectionId },
+          this.dashBoardViewMap.view['body'],
+          4,
+          this.commonService
+        );
+        this.headerLoadedOnce = true;
+      }
+      console.log("Logging the dashboard viewmap header fields",this.dashBoardViewMap?.view?.header,this.commonService.getEditModeToggle())
       for (const key in this.dashBoardViewMap?.view?.header) {
         if (this.dashBoardViewMap?.view?.header[key].key === 'toggleEditMode') {
+          let editMode=this.commonService.getEditModeToggle()
+          if (this.dashBoardViewMap?.view?.header) {
+            this.dashBoardViewMap.view.header[key].fValue =  editMode ;
+        }
           this.toggleButtonElement = this.dashBoardViewMap?.view?.header[key];
           break;
         }
       }
-      console.log(
-        'This is the header policyyy',
-        structuredClone(this.dashBoardViewMap),
-        GRAPHICAL_FIELVIEW,
-        data,
-        this.toggleButtonElement
-      );
+
       // this.commonService.setWidgetData(this.widgetDataPerId);
       //You can now view at least the title and other things of widget card, everything apart from data(actual widget)
       if (this.widgetCardFields.length == 0) {
@@ -1038,7 +1061,7 @@ export class GraphicalViewComponent implements OnInit, OnDestroy {
       // this.mockSecondRead(data);
     });
   }
-
+  headerLoadedOnce = false;
   mockSecondRead(data: any) {
     this.widgetCardFields.forEach((widgetCard: any) => {
       //Get the keys of current viewMap and match the fields received in second API (can there be duplicate keys?)

@@ -2,6 +2,10 @@
   class="dateTimeContainer"
   [customStyle]="element"
   *ngIf="element['1240']?.isVisible || magicModeEnabled"
+  [customToolTip]="
+element?.edit?.isEditable || magicModeEnabled
+  ? ''
+  : element.disabled_tooltip ?? 'This is non-editable'"
 >
   <div
     class="labelAndIcon"
@@ -175,7 +179,7 @@
         class="timePicker"
         [element]="timeElement"
       ></app-timepicker>
-      <button mat-button class="setButton">Set</button>
+      <button mat-button class="setButton">Apply</button>
     </div>
   </mat-menu>
 </div>

@@ -260,6 +260,7 @@ export class ListViewComponent implements OnInit {
 
     this.activatedRouteSubscription = this.activatedRoute.queryParams.subscribe(
       (params) => {
+        // console.log("Change detected in queryParams",params)
         if (!this.isNavigateData) {
           if (params['collection'] != undefined) {
             this.collection = params['collection'];
@@ -395,7 +396,7 @@ export class ListViewComponent implements OnInit {
                   typeof unflattenData[dataKey] === 'object' &&
                   !Array.isArray(unflattenData[dataKey])
                 ) {
-                  for (let subDataKeys of Object.keys(unflattenData[dataKey])) {
+                  for (let subDataKeys of Object.keys(unflattenData[dataKey] || {})) {
                     console.log('This is updated data field ', field);
                     field[dataKey][subDataKeys] =
                       unflattenData[dataKey][subDataKeys];

@@ -108,12 +108,12 @@
   --mdc-outlined-text-field-focus-outline-color: var(
     --textbox-border-active-color
   );
-  --mdc-outlined-text-field-outline-color: var(--textbox-border-color);
+  --mdc-outlined-text-field-outline-color: var(--global-outline-color-enabled);
   --mdc-outlined-text-field-hover-outline-color: var(
     --textbox-border-hover-color
   );
   --mdc-outlined-text-field-disabled-outline-color: var(
-    --textbox-border-disabled-color
+    --global-outline-color-disabled
   );
 }
 ::ng-deep .mat-mdc-option.mat-mdc-option-active.mdc-list-item {

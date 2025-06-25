@@ -14,6 +14,13 @@ export class IconRegistryService {
   registerIconsFromSVG() {
 
     this.iconRegistry.addSvgIcon(
+      'delete2',
+      this.sanitizer.bypassSecurityTrustResourceUrl(
+        '../assets/images/delete_2.svg', //svg resource
+      ),
+    );
+
+    this.iconRegistry.addSvgIcon(
       'fullscreenButton',
       this.sanitizer.bypassSecurityTrustResourceUrl(
         '../assets/images/fullscreenButton.svg', //svg resource

@@ -88,6 +88,7 @@ export class SearchSeeMoreComponent {
       stroke: false,
       white: true,
       elementType: 11,
+      isVisible: true
     },
     edit: { isEditable: true },
     // name: '',

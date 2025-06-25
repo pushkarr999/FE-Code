@@ -577,7 +577,7 @@ export class MagicNavigationComponent implements OnInit, OnDestroy {
           const relatedModal = navbarFieldsData?.find(
             (field: any) => field.key === navBar[key].key,
           );
-          console.log('$noACCESS ', roleId, relatedModal);
+          // console.log('$noACCESS ', roleId, relatedModal);
           let typesModalKeys: any = this.commonService.getTypesNavbarFields();
           let developerMode = this.commonService.getDeveloperMode();
           if (

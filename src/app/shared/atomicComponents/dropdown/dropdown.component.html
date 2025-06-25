@@ -4,7 +4,7 @@
   [customStyle]="element"
   *ngIf="(!isIcon && element['1240'].isVisible) || magicModeEnabled"
 
-  [matTooltip]="hasAccess()?'': element.disabled_tooltip+''"
+  [customToolTip]="hasAccess() && element?.edit?.isEditable  ?'': element.disabled_tooltip??'This is non-editable'"
 >
   <div
     class="labelAndIcon"
@@ -104,7 +104,7 @@
       [ngStyle]="{
         cursor:
           (element.edit && !element.edit?.isEditable) ||
-          (magicModeEnabled && !inMagicModal) || hasAccess()
+          (magicModeEnabled && !inMagicModal) || !hasAccess()
             ? 'not-allowed'
             : 'pointer',
       }"

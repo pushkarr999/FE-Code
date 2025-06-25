@@ -3,6 +3,10 @@
   [ngStyle]="{height:element[1240].valRepresentation != 17?'32px':'24px'}"
   [customStyle]="element"
   *ngIf="element['1240']?.isVisible || magicModeEnabled"
+  [customToolTip]="
+element?.edit?.isEditable || magicModeEnabled
+  ? ''
+  : element.disabled_tooltip ?? 'This is non-editable'"
 >
   <div
     class="labelAndIcon"

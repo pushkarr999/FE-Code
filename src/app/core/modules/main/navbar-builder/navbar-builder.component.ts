@@ -1734,7 +1734,7 @@ export class NavbarBuilderComponent {
         }
         currentH += allGridItems[objectKeys[ind]].h;
       });
-      console.log("All grid items are here ", structuredClone(allGridItems))
+      // console.log("All grid items are here ", structuredClone(allGridItems))
       // return;
       // objectKeys.forEach((key: string, ind) => {
       //   if (

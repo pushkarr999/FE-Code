@@ -1055,6 +1055,7 @@ export class AccordionComponent implements AfterViewInit {
     this.backendService.updateAPI(fieldViewData).subscribe(
       (fieldViewResult: any) => {
         console.log('!! response from updateAPI', fieldViewResult);
+        this.createdFieldView = fieldViewResult.data
         this.snackBar.openFromComponent(
           ToasterComponent,
           showAPIStatus(
@@ -1254,6 +1255,7 @@ export class AccordionComponent implements AfterViewInit {
       },
       {} as { [key: string]: any },
     );
+    console.log('This is the changed item accordion ', allGridItems)
     let objectKeys = Object.keys(allGridItems).sort((a, b) => {
       const valueA = allGridItems[a].y;
       const valueB = allGridItems[b].y;
@@ -1445,7 +1447,7 @@ export class AccordionComponent implements AfterViewInit {
             fieldViews['1240'].layout.rows = changedItem[key].h;
             fieldViews['1240'].layout.cols = changedItem[key].w;
           }
-
+          console.log("This is the changed item accordion ", structuredClone(fieldViews))
           if (this.child[key].fieldviews_id != undefined) {
             changedData.push({
               view: { ...fieldViews },
@@ -1494,7 +1496,7 @@ export class AccordionComponent implements AfterViewInit {
                 this.element._id,
               );
               //on sucess, update policy based on action
-              if (this.accordionChangeDueToReorder) {
+              if (!this.accordionChangeDueToReorder) {
                 this.accordionChangeDueToReorder = false;
                 console.log(
                   'Accordion change due to reorder',
@@ -1506,6 +1508,7 @@ export class AccordionComponent implements AfterViewInit {
                   data: {
                     update: fieldViewResult.data,
                   },
+                  source: 'accordion'
                 });
                 this.commonService.setMagicModeLoaderListener(false);
               } else if (this.accordionChangeDueToDelete) {

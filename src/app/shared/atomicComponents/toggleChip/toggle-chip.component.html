@@ -19,6 +19,10 @@
   class="container"
   [customStyle]="element"
   *ngIf="element.fType == 0 && element['1240']?.isVisible"
+  [customToolTip]="
+  element?.edit?.isEditable || magicModeEnabled
+    ? ''
+    : element.disabled_tooltip ?? 'This is non-editable'"
 >
   <div
     class="labelAndIcon"

@@ -12,6 +12,10 @@
   class="dateContainer"
   [customStyle]="element"
   *ngIf="element['1240']?.isVisible || magicModeEnabled"
+  [customToolTip]="
+element?.edit?.isEditable || magicModeEnabled
+  ? ''
+  : element.disabled_tooltip ?? 'This is non-editable'"
 >
   <!-- [ngStyle]="{ color: expression ? 'var(--magic-toolbar-title-color)' : '' }" -->
   <div
@@ -168,7 +172,7 @@
         [pickerType]="'calendar'"
         #dt1
       ></owl-date-time-inline>
-      <button mat-button class="setButton">Set</button>
+      <button mat-button class="setButton">Apply</button>
     </div>
   </mat-menu>
 </div>

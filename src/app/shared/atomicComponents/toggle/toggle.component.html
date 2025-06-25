@@ -3,8 +3,10 @@
   [customStyle]="element"
   (click)="stopPropogation($event)"
   *ngIf="element['1240']?.isVisible || magicModeEnabled"
-  [matTooltip]="element?.edit?.isEditable?'': element.disabled_tooltip??'This is non-editable'"
-
+  [customToolTip]="
+  element?.edit?.isEditable || magicModeEnabled
+    ? ''
+    : element.disabled_tooltip ?? 'This is non-editable'"
 >
   <div
     class="labelAndIcon"

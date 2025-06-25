@@ -1114,16 +1114,18 @@ export const makeHeaderPolicy = (
   viewType?: number,
   commonService?: CommonService
 ) => {
-  console.log(
-    '$MAKE HEADER POLICY ',
-    structuredClone(policy),
-    fieldViews,
-    data,
-    resourceCount,
-    resourcePerPage,
-    activePage
-  );
-  data['toggleEditMode'] = false;
+  // console.log(
+  //   '$MAKE HEADER POLICY ',
+  //   structuredClone(policy),
+  //   fieldViews,
+  //   data,
+  //   resourceCount,
+  //   resourcePerPage,
+  //   activePage
+  // );
+
+  if (data) data['toggleEditMode'] = false;
+
   const policyKeys = Object.keys(policy);
   const navbarModals = commonService?.getNavbarFieldsData();
   const relatedMoal = navbarModals?.find((modal: FieldInterface) => {
@@ -1293,7 +1295,7 @@ export const makeHeaderPolicy = (
             relatedMoal?.access.updt.includes(userCred?.roleId) &&
             widgetModal?.access.crt.includes(userCred?.roleId),
         };
-        if (!field.edit?.isEditable) field.disabled_tooltip = `Access Forbidden.`;
+      if (!field.edit?.isEditable) field.disabled_tooltip = `Access Forbidden.`;
       console.log('relatedMoalrelatedMoal ', field.edit);
     }
     policy[fieldId] = field;
@@ -1314,7 +1316,6 @@ export const makeGridsterPolicy = (
   parent: any = null,
   parentGridKey?: string
 ) => {
- 
   for (let element in policy) {
     const fieldIndex = fields.findIndex((field: FieldInterface) => {
       return field.key == policy[element].key;
@@ -1355,6 +1356,7 @@ export const makeGridsterPolicy = (
         if (roleId != undefined) {
           let isVisible = fields[fieldIndex].access?.view?.includes(roleId);
           let canEdit = fields[fieldIndex].access?.updt?.includes(roleId);
+
           if (
             fields[fieldIndex].fType == 21 &&
             isVisible &&
@@ -1372,6 +1374,7 @@ export const makeGridsterPolicy = (
           }
           fields[fieldIndex].access_view = isVisible;
           fields[fieldIndex].access_control = canEdit;
+          // if(fields[fieldIndex].accessControl)
           // (fields[fieldIndex].edit as any).isEditable = canEdit;
 
           // console.log(
@@ -1390,6 +1393,7 @@ export const makeGridsterPolicy = (
         fields[fieldIndex].access_view = true;
         fields[fieldIndex].access_control = true;
       }
+
       if (fields[fieldIndex].access_view && fields[fieldIndex].access_control) {
         if (
           fields[fieldIndex].edit?.isEditable &&
@@ -1403,13 +1407,23 @@ export const makeGridsterPolicy = (
           fields[fieldIndex].edit!.isEditable =
             fields[fieldIndex].edit?.isEditable &&
             fields[fieldIndex].access_control;
-        if (fields[fieldIndex].edit&& !fields[fieldIndex].edit?.isEditable) fields[fieldIndex].disabled_tooltip = `Access Forbidden.`;
+
+          if (fields[fieldIndex].edit && !fields[fieldIndex].edit?.isEditable)
+            fields[fieldIndex].disabled_tooltip = `Access Forbidden.`;
 
           console.log(
             'Field in makeGridsterPolicy ',
             structuredClone(fields[fieldIndex])
           );
         }
+      } else {
+        if (fields[fieldIndex]?.edit && fields[fieldIndex].fType != 12  ) {
+          fields[fieldIndex].edit!.isEditable =
+            fields[fieldIndex].edit?.isEditable &&
+            fields[fieldIndex].access_control;
+        }
+        if (fields[fieldIndex].edit && !fields[fieldIndex].edit?.isEditable)
+          fields[fieldIndex].disabled_tooltip = `Access Forbidden.`;
       }
 
       //make copy of properties and insert into policy (for showing og data in magic navbar)
@@ -1483,9 +1497,12 @@ export const makeGridsterPolicy = (
           if (accessDenied) {
             (fields[fieldIndex].edit as any).isEditable = false;
 
-
             fields[fieldIndex].accessDenied = true;
-            if (fields[fieldIndex]?.edit &&! fields[fieldIndex]?.edit?.isEditable )  fields[fieldIndex].disabled_tooltip = `Access Forbidden.`;
+            if (
+              fields[fieldIndex]?.edit &&
+              !fields[fieldIndex]?.edit?.isEditable
+            )
+              fields[fieldIndex].disabled_tooltip = `Access Forbidden.`;
           }
         }
       } else if (
@@ -1541,7 +1558,8 @@ export const makeGridsterPolicy = (
         if (anyAccessDenied) {
           (fields[fieldIndex].edit as any).isEditable = false;
           fields[fieldIndex].accessDenied = true;
-          if (fields[fieldIndex].edit && !fields[fieldIndex].edit?.isEditable) fields[fieldIndex].disabled_tooltip = `Access Forbidden.`;
+          if (fields[fieldIndex].edit && !fields[fieldIndex].edit?.isEditable)
+            fields[fieldIndex].disabled_tooltip = `Access Forbidden.`;
         }
       }
 
@@ -2311,7 +2329,8 @@ export const addAffectee = (
           field.accessControl = isAccess;
           field.access_control = access_control;
           field.edit.isEditable = access_control;
-          if (field.edit && !field.edit?.isEditable) field.disabled_tooltip = `Access Forbidden.`;
+          if (field.edit && !field.edit?.isEditable)
+            field.disabled_tooltip = `Access Forbidden.`;
           // field.canEdit = access_control;
           // if (!!field['1240']) field['1240'].canEdit = access_control;
         }
@@ -2395,8 +2414,9 @@ export const evaluateEditCondtions = (
     );
     field.edit.isEditable =
       field?.edit?.isEditable && functionExpression && field.access_control;
-      field.disabled = !field.edit.isEditable; // temporarily commenting this
-      if (!field.edit?.isEditable) field.disabled_tooltip = `This is non-editable.`;
+    field.disabled = !field.edit.isEditable; // temporarily commenting this
+    if (!field.edit?.isEditable)
+      field.disabled_tooltip = `This is non-editable.`;
   }
   return field;
 };
@@ -4178,7 +4198,8 @@ export function expressionEvalution(
         matchedPolicy.disabled = !resultEdit;
         matchedPolicy['1240'].edit.isEditable = resultEdit;
         matchedPolicy['1240'].disabled = !resultEdit;
-        if (!matchedPolicy.edit?.isEditable) matchedPolicy.disabled_tooltip = `This is non-editable.`;
+        if (!matchedPolicy.edit?.isEditable)
+          matchedPolicy.disabled_tooltip = `This is non-editable.`;
       }
 
       if (

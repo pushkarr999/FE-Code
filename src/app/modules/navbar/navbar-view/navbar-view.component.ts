@@ -173,7 +173,10 @@ export class NavbarViewComponent {
               }
             }
           }
-
+          console.log(
+            'This is the updated data before ',
+            structuredClone(this.navbarPolicy['body']),
+          );
           makeGridsterPolicy(
             this.navbarPolicy['body'],
             this.fieldData,

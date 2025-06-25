@@ -37,6 +37,7 @@ export class CommonService {
   fieldProjection: any = {};
   magicMode: boolean = false;
   editMode: boolean = false;
+  editModeToggle:boolean=false
   currentUrl: any;
   globalSaveForms: { [key: string]: any } = {};
   aooFvalueArray: any = [];
@@ -261,6 +262,12 @@ export class CommonService {
   }
   getAooFvalue() {
     return this.aooFvalueArray;
+  }
+  setEditModeToggle(state:boolean){
+    this.editModeToggle=state
+  }
+  getEditModeToggle(){
+    return this.editModeToggle
   }
   setUpdateModalData(data: any) {
     this.modalUpdateData = data;
