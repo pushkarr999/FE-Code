@@ -866,8 +866,8 @@ export class AccordionComponent implements AfterViewInit {
           !this.accordionChangeDueToIncorrectDrop &&
           !this.modelWidgetDropped
         ) {
-          this.accordionChanged(changedItems);
-        }
+            this.accordionChanged(changedItems);
+          }
       });
 
       this.grid.on(
@@ -940,6 +940,7 @@ export class AccordionComponent implements AfterViewInit {
               rows: 1,
             };
             if (isNotPresent(field.childs)) {
+              this.droppedElement = fieldView
               this.updateFieldView(fieldView, fieldVIewId);
               let viewMapObj: any = {
                 key: fieldKey,
@@ -1234,6 +1235,8 @@ export class AccordionComponent implements AfterViewInit {
       this.accordionChangeDueToIncorrectDrop,
       this.modelWidgetDropped,
       this.accordionChangeDueToCreate,
+      changedItem,
+      this.droppedElement
     );
     let changedKeys = Object.keys(changedItem);
 
@@ -1886,6 +1889,7 @@ export class AccordionComponent implements AfterViewInit {
             });
             this.commonService.setMagicModeLoaderListener(false);
           } else {
+            // console.log("")
             this.commonService.setUpdateDataInPolicyListener({
               type: 'interchange',
               data: {

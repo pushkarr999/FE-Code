@@ -29,7 +29,7 @@ export class OnboardingComponent {
   formData: any[] = [];
   emailElement: any = {
     name: 'E-mail',
-    placeholder: 'user@domain.com',
+    placeholder: 'Enter E-mail',
     fValue: '',
     edit: {
       isEditable: false,
@@ -40,8 +40,8 @@ export class OnboardingComponent {
     status: '',
   };
   unameElement: any = {
-    name: 'User Name',
-    placeholder: 'John Doe',
+    name: 'Name',
+    placeholder: 'Enter Full Name',
     fValue: '',
     edit: {
       isEditable: true,
@@ -51,8 +51,8 @@ export class OnboardingComponent {
     status: '',
   };
   cnameElement: any = {
-    name: 'Company Name ',
-    placeholder: 'user@domain.com',
+    name: 'Organisation Name ',
+    placeholder: 'Enter Organisation Name',
     fValue: '',
     edit: {
       isEditable: false,
@@ -62,19 +62,19 @@ export class OnboardingComponent {
     status: '',
   };
   pnumElement: any = {
-    name: 'Phone Number',
-    placeholder: '0123456789',
+    name: 'Mobile Number',
+    placeholder: 'Enter Mobile Number',
     fValue: '',
     edit: {
       isEditable: true,
     },
     pattern: MOBILE_NUM_PATTERN,
-    error: 'Invalid Phone Number ',
+    error: 'Invalid Mobile Number ',
     status: '',
   };
   createPassElement: any = {
     name: 'Password',
-    placeholder: '*****',
+    placeholder: 'Min 6 chars, incl. A-Z, a-z, 0-9, special char',
     fValue: '',
     edit: {
       isEditable: true,

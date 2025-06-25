@@ -95,7 +95,7 @@ export class BackendService {
     headers = headers.append('token', accessToken);
     return this.http.post<{
       message: string;
-    }>(backendUrl + 'v3/read', data, { headers });
+    }>(backendUrl + 'v4/read', data, { headers });
   }
   readv3(data: any): Observable<any> {
     console.log('readv4', data);

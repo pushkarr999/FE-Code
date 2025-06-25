@@ -616,21 +616,21 @@ export class DetailViewComponent implements OnInit, OnDestroy {
                   sourceFields['1240'].fValue = null;
                   let getNewFormValue =
                     this.commonService.getGlobalFormValue().newValue[
-                      'commonForm2'
+                      'commonForm1'
                     ] || {};
                   getNewFormValue['noCond'] = null;
                   getNewFormValue['source'] = null;
                   this.commonService.setGlobalFormNewValue(
-                    'commonForm2',
+                    'commonForm1',
                     getNewFormValue
                   );
 
                   const oldFormValue =
                     this.commonService.getGlobalFormValue().oldValue[
-                      'commonForm2'
+                      'commonForm1'
                     ];
                   if (isNotPresent(oldFormValue)) {
-                    this.commonService.setGlobalFormOldValue('commonForm2', {
+                    this.commonService.setGlobalFormOldValue('commonForm1', {
                       noCond: null,
                       source:null
                     });
@@ -4258,6 +4258,8 @@ export class DetailViewComponent implements OnInit, OnDestroy {
           case 'sendCommand':
             this.sendCommand(element);
             break;
+          case 'nextRunAt':
+            this.testRule(element)
         }
       }
     }
@@ -4336,7 +4338,32 @@ export class DetailViewComponent implements OnInit, OnDestroy {
       }
     );
   }
-
+  testRule(element:FieldInterface){
+    const userCredentials=this.commonService.getUserCredentials()
+    let updateData={
+      orgs_id: userCredentials.orgId,
+      users_id: userCredentials.userId,
+      roles_id: userCredentials.roleId,
+      collection:'rulejobs',
+      action:1,
+      data:[{
+        'nextRunAt':1,
+        '_id':this.resourceId
+      }]
+    }
+    if(this.resourceId!='addResource'&& this.resourceId!='addRecord'){
+      this.backendService.updateAPI(updateData).subscribe((result:any)=>{
+        let apiResponse = returnAPIStatus(result.data);
+        this.snackBar.openFromComponent(ToasterComponent, showAPIStatus(result.data, result.message));
+      },(error: any) => {
+        //console.log('!! error from updateAPI', error);
+        this.snackBar.openFromComponent(
+          ToasterComponent,
+          showAPIStatus([], error.error.message)
+        );
+      })
+    }
+  }
   accumulateProperties(data: any): { [key: string]: any } {
     const accumulatedProperties: { [key: string]: any } = {};
 
@@ -5866,7 +5893,8 @@ export class DetailViewComponent implements OnInit, OnDestroy {
       0,
       { name: this.collection, id: this.collectionId },
       this.genericGridsterPolicy['body'],
-      2
+      2,
+      this.commonService
     );
 
     /**
@@ -5955,6 +5983,9 @@ export class DetailViewComponent implements OnInit, OnDestroy {
       let updateFields: any = {};
 
       let formValues = this.commonService.getGlobalFormValue();
+
+      console.log("ADD RECORD",structuredClone(formValues));
+      
       const differingValue = getNewValuesForDifferingKeys(
         formValues.oldValue,
         formValues.newValue,

@@ -33,8 +33,8 @@ export class RegisterComponent {
       autoComplete: false,
     },
     {
-      name: 'User Name',
-      placeholder: 'Enter User Name',
+      name: 'Name',
+      placeholder: 'Enter Full Name',
       fValue: '',
       key: 'name',
       edit: {
@@ -46,8 +46,8 @@ export class RegisterComponent {
       autoComplete: false,
     },
     {
-      name: 'Company Name',
-      placeholder: 'Enter Company Name',
+      name: 'Organisation Name',
+      placeholder: 'Enter Organisation Name',
       fValue: '',
       key: 'orgName',
       edit: {
@@ -59,21 +59,21 @@ export class RegisterComponent {
       autoComplete: false,
     },
     {
-      name: 'Phone Number',
-      placeholder: 'Enter Phone number',
+      name: 'Mobile Number',
+      placeholder: 'Enter Mobile number',
       fValue: '',
       key: 'mobNum',
       edit: {
         isEditable: true,
       },
       pattern: MOBILE_NUM_PATTERN,
-      error: 'Invalid Phone Number',
+      error: 'Invalid Mobile Number',
       status: '',
       autoComplete: false,
     },
     {
       name: 'Password',
-      placeholder: 'Enter Password',
+      placeholder: 'Min 6 chars, incl. A-Z, a-z, 0-9, special char',
       fValue: '',
       key: 'password',
       edit: {

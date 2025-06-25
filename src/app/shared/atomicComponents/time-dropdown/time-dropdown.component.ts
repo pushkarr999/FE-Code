@@ -85,10 +85,10 @@ export class TimeDropdownComponent
   fValueCalculated!: string;
   closeButtonPolicy: { [key: string]: any } = {
     edit: { isEditable: true },
-    name: 'Set',
+    name: 'Apply',
     key: 'set',
     '1240': {
-      name: 'Set',
+      name: 'Apply',
       key: 'set',
       theme: {
         stroke: 'transparent !important',
@@ -100,7 +100,7 @@ export class TimeDropdownComponent
         'font-weight': '400',
       },
       edit: { isEditable: true },
-      valRepresentation: 2,
+      valRepresentation: 68,
       isVisible: true,
       '1240': {
         cta: {
@@ -112,6 +112,37 @@ export class TimeDropdownComponent
           },
         },
       },
+    },
+  };
+  cancelButtonPolicy: { [key: string]: any } = {
+    edit: { isEditable: true },
+    name: 'Cancel',
+    key: 'set',
+    '1240': {
+      name: 'Cancel',
+      key: 'set',
+      theme: {
+        stroke: 'transparent !important',
+        color: '#326EE9',
+        '--button-hover-color': '#F8F9FA',
+        '--button-click-color': '#E9ECEF',
+        '--button-disabled-color': '#000000',
+        'font-family': 'poppins',
+        'font-weight': '400',
+      },
+      edit: { isEditable: true },
+      valRepresentation: 69,
+      isVisible: true,
+      // '1240': {
+      //   cta: {
+      //     click: {
+      //       type: 0,
+      //       detail: {
+      //         url: 'changeTimeRange',
+      //       },
+      //     },
+      //   },
+      // },
     },
   };
 
@@ -476,4 +507,10 @@ export class TimeDropdownComponent
   }
 
   registerOnTouched(onTouched: any) {}
+
+
+
+  cancelButtonClicked(){
+    this.matMenuTrigger.closeMenu()
+  }
 }

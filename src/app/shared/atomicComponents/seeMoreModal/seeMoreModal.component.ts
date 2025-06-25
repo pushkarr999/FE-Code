@@ -24,6 +24,7 @@ export class SeeMoreModalComponent {
   getSearchTextSubscription!: Subscription;
   collectionTitle!: string;
   selectedCountAfterSearch: number = 0;
+  globalCheckboxValue: boolean = false;
   constructor(
     private router: Router,
     private backendService: BackendService,
@@ -31,7 +32,7 @@ export class SeeMoreModalComponent {
     public dialogRef: MatDialogRef<SeeMoreModalComponent>,
     private activatedRoute: ActivatedRoute,
     @Inject(MAT_DIALOG_DATA) public data: any,
-    private snackBar: MatSnackBar,
+    private snackBar: MatSnackBar
   ) {}
 
   displayedColumns: string[] = ['check'];
@@ -244,8 +245,13 @@ export class SeeMoreModalComponent {
     this.collectionTitle = this.data?.apiInput?.['collection']
       ? this.data?.apiInput?.['collection']
       : this.data?.['collection']
-        ? this.data?.apiInput?.['collection']
-        : 'Options';
+      ? this.data?.apiInput?.['collection']
+      : 'Options';
+
+    if (this.collectionTitle)
+      this.collectionTitle =
+        this.collectionTitle.charAt(0).toUpperCase() +
+        this.collectionTitle.slice(1, this.collectionTitle.length);
 
     let dataa: any = [];
 
@@ -293,7 +299,7 @@ export class SeeMoreModalComponent {
         if (this.shouldCallApi <= this.activepage) {
           this.dataSource = this.dataSource.slice(
             skipForSelection,
-            falseItems.length + this.fValueCount,
+            falseItems.length + this.fValueCount
           );
         }
       } else if (this.data.fType == 4) {
@@ -330,7 +336,7 @@ export class SeeMoreModalComponent {
         if (this.shouldCallApi <= this.activepage) {
           this.dataSource = this.dataSource.slice(
             skipForSelection,
-            falseItems.length + this.fValueCount,
+            falseItems.length + this.fValueCount
           );
         }
       }
@@ -346,7 +352,7 @@ export class SeeMoreModalComponent {
         //as datasource contains skipped items, adding all values back from valueoptions
         this.dataSource = Object.keys(this.data.fValueMap).map((key) => {
           const existingCheckData = this.dataSource.find(
-            (item: any) => item._id == key,
+            (item: any) => item._id == key
           );
           return {
             _id: key,
@@ -356,7 +362,7 @@ export class SeeMoreModalComponent {
         });
         //search results
         this.dataSource = this.dataSource.filter((item: any) =>
-          item.name.toLowerCase().includes(this.searchText.toLowerCase()),
+          item.name.toLowerCase().includes(this.searchText.toLowerCase())
         );
 
         this.page_element = {
@@ -368,7 +374,7 @@ export class SeeMoreModalComponent {
         //adding limit and skip for search results
         this.dataSource = this.dataSource.slice(
           skipForSelection,
-          skipForSelection + this.itemsPerpage,
+          skipForSelection + this.itemsPerpage
         );
         this.dataSource = this.dataSource.slice(0, this.itemsPerpage);
       } else {
@@ -400,7 +406,7 @@ export class SeeMoreModalComponent {
             .filter(([key, value]) =>
               this.data.fValue.key
                 ? key == this.data.fValue.key
-                : key == this.data.fValue._id,
+                : key == this.data.fValue._id
             ) // checking for both key or _id
             .map(([key, value]) => ({
               [this.data?.queryKey == 'key' ? 'key' : '_id']: key,
@@ -495,13 +501,13 @@ export class SeeMoreModalComponent {
               this.data.apiInput.fields.listTable.query += ` and _id nin [${this.data?.fValue.map(
                 (id: any) => {
                   return `'${id}'`;
-                },
+                }
               )}] `;
           }
         } else {
           this.dataSource = Object.entries(this.data.fValueMap)
             .filter(([key, value]) =>
-              this.data?.fValue.some((fValueObj: any) => fValueObj._id == key),
+              this.data?.fValue.some((fValueObj: any) => fValueObj._id == key)
             )
             .map(([key, value]) => ({
               _id: key, // You can keep `key` as a string or convert it if needed
@@ -531,7 +537,7 @@ export class SeeMoreModalComponent {
               this.data.apiInput.fields.listTable.query += ` and _id nin [${this.data?.fValue.map(
                 (item: any) => {
                   return `'${item._id}'`;
-                },
+                }
               )}] `;
           }
         }
@@ -558,7 +564,7 @@ export class SeeMoreModalComponent {
           this.itemsPerpage;
         this.dataSource = this.dataSource.slice(
           skipForSelectedItems,
-          skipForSelectedItems + this.itemsPerpage,
+          skipForSelectedItems + this.itemsPerpage
         );
 
         //limiting selected items to itemsPerPage
@@ -578,10 +584,10 @@ export class SeeMoreModalComponent {
       //filtering datasource for selected items based on search text
       if (this.searchText && this.searchText.length > 0) {
         this.dataSource = this.dataSource.filter((item: any) =>
-          item.name?.toLowerCase().includes(this.searchText.toLowerCase()),
+          item.name?.toLowerCase().includes(this.searchText.toLowerCase())
         );
         this.selectedCountAfterSearch = this.dataSource.filter(
-          (item: any) => item.check == true,
+          (item: any) => item.check == true
         ).length;
       }
 
@@ -616,8 +622,9 @@ export class SeeMoreModalComponent {
 
         if (this.searchText && this.searchText.length > 0) {
           // this.dataSource = []
-          this.data.apiInput.fields.listTable['search'] =
-            `name regex '${this.searchText}'`;
+          this.data.apiInput.fields.listTable[
+            'search'
+          ] = `name regex '${this.searchText}'`;
 
           //resetting active page to 1 and removing skip from api input
           // this.activepage = 1
@@ -695,7 +702,7 @@ export class SeeMoreModalComponent {
             //check for selected items and set check true if present
             this.calculateCheckboxValue();
           },
-          (error: any) => {},
+          (error: any) => {}
         );
       } else {
         this.getParams();
@@ -703,6 +710,7 @@ export class SeeMoreModalComponent {
     } else {
     }
     this.isInitialized++;
+
     //store page after everthing is loaded
   }
 
@@ -795,13 +803,52 @@ export class SeeMoreModalComponent {
         //check for selected items and set check true if present
         this.calculateCheckboxValue();
       },
-      (error: any) => {},
+      (error: any) => {}
     );
   }
-  globalCheckboxClicked(){
-    console.log("This is the data source now",structuredClone(this.dataSource))
-  }
+  globalCheckboxClicked() {
+    // Get the NEW desired state (opposite of current globalCheckboxValue)
+    const newCheckState = !this.globalCheckboxValue;
 
+    console.log(
+      'This is the data source now',
+      structuredClone(this.dataSource),
+      'New state:',
+      newCheckState
+    );
+
+    // Update all checkboxes in dataSource with the NEW state
+    this.dataSource.forEach((obj: any) => {
+      obj['check'] = newCheckState;
+    });
+
+    // Update selectedItems based on the NEW state
+    if (newCheckState) {
+      // Add current page items (avoid duplicates)
+      const currentPageIds = new Set(
+        this.dataSource.map((item: { _id: any }) => item._id)
+      );
+      this.selectedItems = [
+        ...this.selectedItems.filter((item) => !currentPageIds.has(item._id)),
+        ...this.dataSource,
+      ];
+    } else {
+      // Remove only current page items
+      const currentPageIds = new Set(
+        this.dataSource.map((item: { _id: any }) => item._id)
+      );
+      this.selectedItems = this.selectedItems.filter(
+        (item) => !currentPageIds.has(item._id)
+      );
+    }
+
+    // Update the chip display
+    this.chipElement.fValue = `${this.selectedItems.length} Selected `;
+    this.chipElement = { ...this.chipElement };
+
+    // Finally, update the global checkbox to match the NEW state
+    this.globalCheckboxValue = newCheckState;
+  }
 
   onChecked(element: any) {
     //for multi selection ftype 7 and 4
@@ -834,7 +881,7 @@ export class SeeMoreModalComponent {
     else if (this.isMultiple) {
       if (element['check']) {
         const index = this.selectedItems.findIndex(
-          (option) => option._id == element._id,
+          (option) => option._id == element._id
         );
         if (index !== -1) {
           // Remove the element at that index
@@ -852,8 +899,58 @@ export class SeeMoreModalComponent {
     this.calculateCheckboxValue();
   }
 
+  calculateCheckboxValue() {
+    console.log("These are the selectedItems",structuredClone(this.selectedItems))
+    const selectedIds = new Set(
+      this.selectedItems.map((itemB: any) => itemB._id)
+    );
+    this.dataSource = this.dataSource.map((itemA: any) => ({
+      ...itemA,
+      check: selectedIds.has(itemA._id),
+    }));
+    if (this.isMultiple) {
+      // this.globalCheckboxValue=true
+      console.log(
+        'These are the selected elements array on init',
+        structuredClone(this.selectedItems),
+        structuredClone(this.dataSource)
+      );
+      if (
+        structuredClone(this.selectedItems).length > 0 &&
+        this.dataSource.length > 0
+      ) {
+        const parentIds = new Set(
+          this.selectedItems.map((item: any) => item._id)
+        );
+
+        // Step 2: Check if every child _id exists in parentIds
+        const allChildIdsExist = structuredClone(this.dataSource).every(
+          (child: any) => parentIds.has(child._id)
+        );
+
+        console.log(
+          'We are now checking selected items and datasource',
+          allChildIdsExist,
+          structuredClone(this.dataSource),
+          structuredClone(this.selectedItems),
+          parentIds
+        );
+        // Step 3: Log result
+        if (allChildIdsExist) {
+          this.globalCheckboxValue = true;
+        } else {
+          this.globalCheckboxValue = false;
+        }
+      } else if (
+        structuredClone(this.selectedItems).length == 0 ||
+        this.dataSource.length == 0
+      ) {
+        this.globalCheckboxValue = false;
+      }
+    }
+  }
   addBtnClicked(addBtn: any) {
-    console.log('Add button clicked', this.selectedItems,this.data);
+    console.log('Add button clicked', this.selectedItems, this.data);
     let returnData: any;
     let valueoptions: any[];
     let keyToMap = this.data.queryKey || '_id';
@@ -876,8 +973,8 @@ export class SeeMoreModalComponent {
     if (this.data.fType == 7) {
       finalData = { ...finalData, key: this.selectedItems[0]['key'] };
     }
-    console.log("This is the finaldata for seemoremodal",finalData)
-    // this.dialogRef.close(finalData);
+    // console.log('This is the finaldata for seemoremodal', finalData);
+    this.dialogRef.close(finalData);
 
     // console.log('This is the button ', this.data, addBtn);
     // const qParams = this.activatedRoute.snapshot.queryParams;
@@ -933,16 +1030,6 @@ export class SeeMoreModalComponent {
     //     },
     //   });
     // }
-  }
-
-  calculateCheckboxValue() {
-    const selectedIds = new Set(
-      this.selectedItems.map((itemB: any) => itemB._id),
-    );
-    this.dataSource = this.dataSource.map((itemA: any) => ({
-      ...itemA,
-      check: selectedIds.has(itemA._id),
-    }));
   }
 
   close() {

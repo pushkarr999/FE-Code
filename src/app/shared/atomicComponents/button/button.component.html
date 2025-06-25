@@ -1,4 +1,8 @@
 <button
+[customToolTip]="
+  element?.edit?.isEditable || isMagicMode
+    ? ''
+    : element.disabled_tooltip ?? 'This is non-editable'"
   *ngIf="
     !isMagicMode &&
     element['1240']?.childs == undefined &&

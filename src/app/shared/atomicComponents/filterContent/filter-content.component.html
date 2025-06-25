@@ -208,7 +208,7 @@
           <app-button
             class="footerButtons"
             (click)="buttonClicked(ele.value, $event)"
-            *ngIf="ele.value['1240'].valRepresentation === 2"
+            *ngIf="ele.value['1240'].valRepresentation === 2 || ele.value['1240'].valRepresentation === 68 || ele.value['1240'].valRepresentation === 69"
             [element]="ele.value"
           ></app-button>
 

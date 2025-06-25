@@ -5,6 +5,8 @@
   class="textareaContainer"
   [customStyle]="element"
   *ngIf="element['1240']?.isVisible || magicModeEnabled"
+  [matTooltip]="element?.edit?.isEditable?'': element.disabled_tooltip??'This is non-editable'"
+
 >
   <div
     class="labelAndIcon"

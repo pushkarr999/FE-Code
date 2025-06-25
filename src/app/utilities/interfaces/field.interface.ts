@@ -3,6 +3,7 @@ export default interface FieldInterface {
   formType?: any;
   headerContents?: any;
   parentGridKey?: string;
+  disabled_tooltip?:string
   parent?: string;
   gridKey?: string;
   allowedView?: string[];
@@ -174,4 +175,5 @@ export default interface FieldInterface {
     getSource?: number;
   };
   showClearSelection?: boolean;
+  title?: string;
 }

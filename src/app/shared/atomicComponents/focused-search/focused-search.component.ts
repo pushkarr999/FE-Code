@@ -48,7 +48,7 @@ export class FocusedSearchComponent
   enterCount = 0;
   constructor(
     private renderer: Renderer2,
-    private commonService: CommonService,
+    private commonService: CommonService
   ) {}
 
   ngOnInit() {
@@ -58,7 +58,7 @@ export class FocusedSearchComponent
       .subscribe((data: any) => {
         console.log(
           'focused search is here Receiving data from service:',
-          data,
+          data
         );
         if (!isNotPresent(data.data.key)) {
           this.addChip(data.data);
@@ -91,7 +91,7 @@ export class FocusedSearchComponent
         'Firstelememt in focused search',
         this.firstElement,
         this.inputElement,
-        this.isMenuOpen,
+        this.isMenuOpen
       );
       this.textTyped.emit('');
       if (this.inputElement) {
@@ -188,13 +188,20 @@ export class FocusedSearchComponent
 
       if (this.chips.length > 1) {
         if (this.chips[this.chips.length - 2].type === 'value') {
+          console.log('ADDING CHIP ', this.chips);
+          let chipsName = '&';
+          let chipsKey = 'and';
+          if (this.chips.length > 3) {
+            chipsName = this.chips[1]?.name ?? '&';
+            chipsKey = this.chips[1]?.key ?? 'and';
+          }
           this.chips.splice(this.chips.length - 1, 0, {
             id: (this.chips.length - 1).toString(),
-            name: '&',
+            name: chipsName,
             type: 'operator',
             editableValue: '',
             isEditing: true,
-            key: 'and',
+            key: chipsKey,
           });
         }
       }
@@ -210,11 +217,19 @@ export class FocusedSearchComponent
   }
 
   toggleOperator(index: number) {
-    if (this.chips[index] && this.chips[index].type === 'operator') {
-      this.chips[index].name = this.chips[index].name === '||' ? '&' : '||';
-      this.chips[index].key = this.chips[index].key === 'or' ? 'and' : 'or';
-      this.commonService.setChipsForFilter(this.chips);
-    }
+    this.chips.forEach((chip: any) => {
+      if (chip.type === 'operator') {
+        chip.name = chip.name === '||' ? '&' : '||';
+        chip.key = chip.key === 'or' ? 'and' : 'or';
+      }
+    });
+    this.commonService.setChipsForFilter(this.chips);
+
+    // if (this.chips[index] && this.chips[index].type === 'operator') {
+    //   this.chips[index].name = this.chips[index].name === '||' ? '&' : '||';
+    //   this.chips[index].key = this.chips[index].key === 'or' ? 'and' : 'or';
+    //   this.commonService.setChipsForFilter(this.chips);
+    // }
   }
 
   removeChip(index: number) {
@@ -241,7 +256,7 @@ export class FocusedSearchComponent
     console.log(
       'Filter data in filter.component.ts Chip removed. Updated chips:',
       this.chips,
-      this.inputElement,
+      this.inputElement
     );
   }
   clearChips(event: Event) {

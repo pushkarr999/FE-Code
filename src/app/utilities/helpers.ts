@@ -1111,7 +1111,8 @@ export const makeHeaderPolicy = (
   activePage?: number,
   collection?: any,
   BodyPolicy?: { [key: string]: FieldInterface },
-  viewType?: number
+  viewType?: number,
+  commonService?: CommonService
 ) => {
   console.log(
     '$MAKE HEADER POLICY ',
@@ -1124,6 +1125,17 @@ export const makeHeaderPolicy = (
   );
   data['toggleEditMode'] = false;
   const policyKeys = Object.keys(policy);
+  const navbarModals = commonService?.getNavbarFieldsData();
+  const relatedMoal = navbarModals?.find((modal: FieldInterface) => {
+    return modal.key == collection.name;
+  });
+  const userCred = commonService?.getUserCredentials();
+  // console.log(
+  //   'relatedMoalrelatedMoal',
+  //   relatedMoal,
+  //   collection,
+  //   userCred
+  // );
   policyKeys.forEach((fieldId: string) => {
     let field: FieldInterface = policy[fieldId];
 
@@ -1145,6 +1157,12 @@ export const makeHeaderPolicy = (
     }
     const importCollection = ['devices', 'widgets', 'reports'];
     if (key?.includes('addButton')) {
+      if (relatedMoal?.accessControl)
+        field.edit = {
+          isEditable: relatedMoal?.access.crt.includes(userCred?.roleId),
+        };
+      if (!field.edit?.isEditable)
+        field.disabled_tooltip = `Access Forbidden. `;
       if (importCollection.includes(collection.name + '')) {
         console.log('$makeHeader ', collection);
         // field.name = 'Add';
@@ -1177,6 +1195,16 @@ export const makeHeaderPolicy = (
         };
       }
       if (collection.name?.includes('users')) {
+        const roleModal = navbarModals?.find((modal) => {
+          return modal.key == 'roles';
+        });
+        field.edit = {
+          isEditable:
+            relatedMoal?.access.crt.includes(userCred?.roleId) &&
+            roleModal?.access.view.includes(userCred?.roleId),
+        };
+        if (!field.edit?.isEditable)
+          field.disabled_tooltip = `Access Forbidden. `;
         field.name = 'Invite';
         if (
           (field &&
@@ -1213,6 +1241,12 @@ export const makeHeaderPolicy = (
           },
         };
       }
+      if (relatedMoal?.accessControl)
+        field.edit = {
+          isEditable: relatedMoal?.access.updt.includes(userCred?.roleId),
+        };
+      if (!field.edit?.isEditable)
+        field.disabled_tooltip = `Access Forbidden. `;
     } else if (key?.includes('actionButton')) {
       const bodyKey = Object.keys(BodyPolicy || {});
       let checkFieldviewId;
@@ -1234,8 +1268,14 @@ export const makeHeaderPolicy = (
         checkFieldviewId,
         (BodyPolicy as any)[bodyKey[0]].fieldviews_id,
       ];
+      if (relatedMoal?.accessControl)
+        fieldViews['removeButton'].edit = {
+          isEditable: relatedMoal?.access.dlt.includes(userCred?.roleId),
+        };
+      if (!field.edit?.isEditable) field.disabled_tooltip = `Access Forbidden.`;
       const childKeys = Object.keys(field.childs || {});
       (field as any)['1240'] = { ...field, ...field['1240'] };
+
       (field as any)['1240'].childs[childKeys[0]] = {
         ...(field as any).childs[childKeys[0]],
         ...fieldViews['removeButton'],
@@ -1243,6 +1283,18 @@ export const makeHeaderPolicy = (
     } else if (key === 'toggleEditMode' && data[key] === null) {
       console.log('We are setting toggle value', field);
       field.fValue = false; // Set to false when null
+    } else if (key === 'toggleEditMode') {
+      const widgetModal = navbarModals?.find((modal) => {
+        return modal.key == 'widgets';
+      });
+      if (relatedMoal?.accessControl)
+        field.edit = {
+          isEditable:
+            relatedMoal?.access.updt.includes(userCred?.roleId) &&
+            widgetModal?.access.crt.includes(userCred?.roleId),
+        };
+        if (!field.edit?.isEditable) field.disabled_tooltip = `Access Forbidden.`;
+      console.log('relatedMoalrelatedMoal ', field.edit);
     }
     policy[fieldId] = field;
     // return policy
@@ -1262,6 +1314,7 @@ export const makeGridsterPolicy = (
   parent: any = null,
   parentGridKey?: string
 ) => {
+ 
   for (let element in policy) {
     const fieldIndex = fields.findIndex((field: FieldInterface) => {
       return field.key == policy[element].key;
@@ -1350,6 +1403,8 @@ export const makeGridsterPolicy = (
           fields[fieldIndex].edit!.isEditable =
             fields[fieldIndex].edit?.isEditable &&
             fields[fieldIndex].access_control;
+        if (fields[fieldIndex].edit&& !fields[fieldIndex].edit?.isEditable) fields[fieldIndex].disabled_tooltip = `Access Forbidden.`;
+
           console.log(
             'Field in makeGridsterPolicy ',
             structuredClone(fields[fieldIndex])
@@ -1427,7 +1482,10 @@ export const makeGridsterPolicy = (
           let accessDenied = !relatedModal?.access['view']?.includes(roleId);
           if (accessDenied) {
             (fields[fieldIndex].edit as any).isEditable = false;
+
+
             fields[fieldIndex].accessDenied = true;
+            if (fields[fieldIndex]?.edit &&! fields[fieldIndex]?.edit?.isEditable )  fields[fieldIndex].disabled_tooltip = `Access Forbidden.`;
           }
         }
       } else if (
@@ -1483,6 +1541,7 @@ export const makeGridsterPolicy = (
         if (anyAccessDenied) {
           (fields[fieldIndex].edit as any).isEditable = false;
           fields[fieldIndex].accessDenied = true;
+          if (fields[fieldIndex].edit && !fields[fieldIndex].edit?.isEditable) fields[fieldIndex].disabled_tooltip = `Access Forbidden.`;
         }
       }
 
@@ -1664,8 +1723,7 @@ export const makeGridsterPolicy = (
       }
     }
   }
-  if(parentGridKey=='genericBody')
-  console.log('makingpolicysa',policy)
+  if (parentGridKey == 'genericBody') console.log('makingpolicysa', policy);
 
   return policy;
 };
@@ -2253,6 +2311,7 @@ export const addAffectee = (
           field.accessControl = isAccess;
           field.access_control = access_control;
           field.edit.isEditable = access_control;
+          if (field.edit && !field.edit?.isEditable) field.disabled_tooltip = `Access Forbidden.`;
           // field.canEdit = access_control;
           // if (!!field['1240']) field['1240'].canEdit = access_control;
         }
@@ -2336,7 +2395,8 @@ export const evaluateEditCondtions = (
     );
     field.edit.isEditable =
       field?.edit?.isEditable && functionExpression && field.access_control;
-    field.disabled = !field.edit.isEditable; // temporarily commenting this
+      field.disabled = !field.edit.isEditable; // temporarily commenting this
+      if (!field.edit?.isEditable) field.disabled_tooltip = `This is non-editable.`;
   }
   return field;
 };
@@ -3364,26 +3424,39 @@ function parseExpression(tokens: string[]): Expression {
 
 function parseComparison(tokens: string[]): Expression {
   let [field, op, value] = tokens;
-  console.log('ParseComparsion token ', field, ' op ', op, ' value ', value, "token is here ", structuredClone(tokens));
+  console.log(
+    'ParseComparsion token ',
+    field,
+    ' op ',
+    op,
+    ' value ',
+    value,
+    'token is here ',
+    structuredClone(tokens)
+  );
   const operator = convertOperator(op);
-  const operatorIdx = tokens.indexOf(operator)
+  const operatorIdx = tokens.indexOf(operator);
   const booleanOperator = tokens.findIndex((t) => t === 'and' || t === 'or');
   if (operator === 'in' || operator === 'nin') {
     if (booleanOperator != -1) {
-      let subarr = tokens.slice( operatorIdx + 1, booleanOperator)
-      console.log("Sub arr before is here ", structuredClone(subarr))
-      const closeRoundBracketIdx = subarr.findIndex(sa => sa == ')')
-      if(closeRoundBracketIdx != -1){
-        subarr = subarr.slice(0, closeRoundBracketIdx)
+      let subarr = tokens.slice(operatorIdx + 1, booleanOperator);
+      console.log('Sub arr before is here ', structuredClone(subarr));
+      const closeRoundBracketIdx = subarr.findIndex((sa) => sa == ')');
+      if (closeRoundBracketIdx != -1) {
+        subarr = subarr.slice(0, closeRoundBracketIdx);
       }
-      console.log("subarr is here for tokens ", subarr, " closeRoundBracketsIdx ", closeRoundBracketIdx)
-      value =
-        '[' + subarr + ']';
+      console.log(
+        'subarr is here for tokens ',
+        subarr,
+        ' closeRoundBracketsIdx ',
+        closeRoundBracketIdx
+      );
+      value = '[' + subarr + ']';
     } else {
-      let subarr = tokens.slice(operatorIdx + 1)
-      const closeRoundBracketIdx = subarr.findIndex(sa => sa == ")")
-      if(closeRoundBracketIdx != -1){
-        subarr = subarr.slice(0, closeRoundBracketIdx)
+      let subarr = tokens.slice(operatorIdx + 1);
+      const closeRoundBracketIdx = subarr.findIndex((sa) => sa == ')');
+      if (closeRoundBracketIdx != -1) {
+        subarr = subarr.slice(0, closeRoundBracketIdx);
       }
       value = '[' + subarr + ']';
     }
@@ -3976,7 +4049,7 @@ export function getNewValuesForDifferingKeys(
             update,
             {}
           );
-          console.log('$DIFFERIFFF ', key, oldObj[key], newObj[key]);
+          // console.log('$DIFFERIFFF ', key, oldObj[key], newObj[key]);
 
           differingKeys = { ...differingKeys, ...returnValue };
         } else if (oldObj[key] !== newObj[key]) {
@@ -4105,6 +4178,7 @@ export function expressionEvalution(
         matchedPolicy.disabled = !resultEdit;
         matchedPolicy['1240'].edit.isEditable = resultEdit;
         matchedPolicy['1240'].disabled = !resultEdit;
+        if (!matchedPolicy.edit?.isEditable) matchedPolicy.disabled_tooltip = `This is non-editable.`;
       }
 
       if (

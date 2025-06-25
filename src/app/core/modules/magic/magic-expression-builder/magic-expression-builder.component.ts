@@ -155,7 +155,7 @@ export class MagicExpressionBuilderComponent implements OnInit {
         // border: '1px solid #326ee9 !important',
         // border: '#326EE9 1px solid !important',
         'margin-left': '24px',
-        width: '61px !important',
+        width: '72px !important',
         height: '32px !important',
         'border-radius': '4px !important',
         // color: '#326EE9',

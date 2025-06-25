@@ -283,6 +283,7 @@ export class AddRecourceModalComponent {
           this.collectionTitle.length - 1,
         );
       }
+      this.collectionTitle += ' Type' 
     }
     this.filterElement.name = this.collectionTitle;
     let collection = this.data['collection'];
@@ -299,7 +300,7 @@ export class AddRecourceModalComponent {
       this.collectionTitle,
       this.data['collection'],
     );
-    this.collectionTitle = this.typeCollection;
+    // this.collectionTitle = this.typeCollection;
 
     const userCredentials = this.commonService.getUserCredentials();
     let listPayload: any = {

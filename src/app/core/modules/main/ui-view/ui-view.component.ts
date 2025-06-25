@@ -53,7 +53,7 @@ export class UiViewComponent implements OnChanges {
   }
 
   ngOnChanges(changes: SimpleChanges): void {
-    // this.makeElements();
+    this.makeElements();
   }
   makeElements() {
     const modalFields = this.commonService.getNavbarFieldsData();

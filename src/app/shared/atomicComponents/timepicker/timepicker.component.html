@@ -1,5 +1,6 @@
 <div
   class="timeContainer {{ expression ? 'height-unset' : '' }}"
+  [ngStyle]="{height:element[1240].valRepresentation != 17?'32px':'24px'}"
   [customStyle]="element"
   *ngIf="element['1240']?.isVisible || magicModeEnabled"
 >
@@ -101,7 +102,7 @@
       [disabled]="
         magicModeEnabled || (element.edit && $any(!element.edit.isEditable))
       "
-      [ngClass]="{ component: true }"
+      [ngClass]="{ component: element[1240].valRepresentation == 17, standalone: element[1240].valRepresentation != 17 }"
     >
       <!-- [ngClass]="{ component: element[1240].valRepresentation == 17 }" -->
 

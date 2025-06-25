@@ -346,7 +346,8 @@
             (datesUpdated)="logSelectedDates($event)"
             [autoApply]="true"
             style="display: block"
-          ></ngx-daterangepicker-material>
+            ></ngx-daterangepicker-material>
+            <!-- [showDropdowns]="true"   -->
           <div class="timepickerDiv">
             <div class="timepickerWrapper">
               <p class="paragraph">Start Time</p>
@@ -390,6 +391,12 @@
       </mat-tab>
     </mat-tab-group>
     <div class="footer">
+      <app-button
+        class="buttonClass"
+        [element]="cancelButtonPolicy"
+        (click)="cancelButtonClicked()"
+      ></app-button>
+
       <app-button
         class="buttonClass"
         [element]="closeButtonPolicy"

@@ -191,8 +191,14 @@ export class MagicModalComponent {
     if (this.data) {
       console.log('data for advanced properties', this.data);
       if (this.data && this.data.field && this.data.field.name) {
-        this.modalTitle = this.data.field.name;
+        // this.modalTitle = this.data.field.name;
       }
+
+      this.modalTitle = this.data.currentTab === this.MAGIC_TAB['FIELDVIEWS'] ? 'Fieldview' :
+                  this.data.currentTab === this.MAGIC_TAB['FIELDS']     ? 'Field'     :
+                  this.data.currentTab === this.MAGIC_TAB['VIEWMAPS']   ? 'Viewmap'   :
+                  '';
+
       // this.resourceId = this.data.field._id;
       this.resourceId =
         this.data.currentTab === this.MAGIC_TAB['FIELDVIEWS']

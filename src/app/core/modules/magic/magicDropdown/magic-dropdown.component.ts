@@ -604,7 +604,7 @@ export class MagicDropdownComponent implements OnChanges {
     }
 
     const data = {
-      name: this.element.name,
+      name: this.element?.name || this.element?.title,
       valueOptions: this.element.valueOptions?.filter(
         (valOp) => valOp.key != 'see_more',
       ),

@@ -258,7 +258,7 @@ export class RoleTableComponent implements OnInit {
 
     //to filter all types collection
     if (this.typeFieldKeys)
-      data.fields.listTable.query += ` and key nin  [${this.typeFieldKeys.map(
+      data.fields.listTable.query += ` and key nin  ['navbars',${this.typeFieldKeys.map(
         (key) => {
           return `'${key}'`;
         },
@@ -552,6 +552,7 @@ export class RoleTableComponent implements OnInit {
           }
         }
       }
+
       console.log('Checked', this.updatedArray, element);
     }
   }

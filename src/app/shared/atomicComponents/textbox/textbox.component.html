@@ -2,6 +2,11 @@
   class="textboxContainer"
   [customStyle]="element"
   *ngIf="element['1240']?.isVisible || magicModeEnabled"
+  [customToolTip]="
+  element?.edit?.isEditable || magicModeEnabled
+    ? ''
+    : element.disabled_tooltip ?? 'This is non-editable'"
+
 >
   <div
     [ngStyle]="{ cursor: magicModeEnabled ? 'pointer' : '' }"

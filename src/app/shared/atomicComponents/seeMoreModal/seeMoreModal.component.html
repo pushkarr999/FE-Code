@@ -60,7 +60,8 @@
             <input
               type="checkbox"
               [disabled]="!isMultiple"
-              [ngStyle]="{cursor: isMultiple?'pointer':'not-allowed'}"
+              [(ngModel)]="globalCheckboxValue"
+              [ngStyle]="{ cursor: isMultiple ? 'pointer' : 'not-allowed' }"
               (click)="globalCheckboxClicked()"
             />
           </th>

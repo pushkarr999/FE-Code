@@ -1,4 +1,12 @@
-<div class="checkboxWIthLabel" [customStyle]="element">
+<div
+  class="checkboxWIthLabel"
+  [customStyle]="element"
+  [customToolTip]="
+    element?.edit?.isEditable || magicModeEnabled
+      ? ''
+      : element.disabled_tooltip ?? 'This is non-editable'
+  "
+>
   <div
     class="labelAndIcon"
     [ngStyle]="{ cursor: magicModeEnabled ? 'pointer' : '' }"

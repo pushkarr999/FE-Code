@@ -124,7 +124,7 @@
               VAL_REPRESENTATION[item.value['1240'].valRepresentation] ===
                 'HEADING'
             "
-            [ngStyle]="{ 'margin-top': i == 0 ? '-20px' : null }"
+            [ngStyle]="{ 'margin-top': item.value._id == firstVisibleItem.value._id ? '-20px' : null }"
             [ngClass]="{
               invisibleFieldGradient:
                 magicModeEnabled &&

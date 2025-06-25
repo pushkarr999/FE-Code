@@ -232,7 +232,10 @@ export class NavbarViewComponent {
           this.navbarPolicy['body'] = structuredClone(viewMap.view.body);
 
           //push field and fieldViews
-
+          console.log(
+            'This is the updated data before ',
+            structuredClone(this.navbarPolicy['body']),
+          );
           if (this.fieldViewData) {
             let createdFieldViews = element.data.fieldViews;
             for (let fieldViews of createdFieldViews) {

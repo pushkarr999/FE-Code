@@ -2507,7 +2507,7 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
         selectedElement: this.selectedElement,
         elementType: 7,
         buttonLabel: 'Delete',
-        buttonIcon: 'magicDelete',
+        buttonIcon: 'delete2',
         buttonStyle: {
           width: '4.5rem !important',
           'justify-content': 'space-evenly !important',

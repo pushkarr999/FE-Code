@@ -180,6 +180,7 @@ export class NavbarBuilderComponent {
   updatedViewMap: any;
   createdField: any;
   createdFieldView: any;
+  firstVisibleItem!: any;
   constructor(
     private commonService: CommonService,
     private router: Router,
@@ -216,6 +217,9 @@ export class NavbarBuilderComponent {
 
     console.log('sortedGridsterPolicy', sortedGridsterPolicy);
     this.sortedGridsterPolicy = sortedGridsterPolicy;
+
+    this.firstVisibleItem = sortedGridsterPolicy.find(
+  (item:any) => item.value['1240']?.isVisible === true)
   }
 
   ngOnInit(): void {
@@ -1177,7 +1181,7 @@ export class NavbarBuilderComponent {
       // this.grid.resizable('.grid-stack-item', true);
 
       this.grid.on('change', (event: Event, items: GridStackNode[]) => {
-        console.log('Dropped a widget ', event, items);
+        console.log('Dropped a widget change event', event, items);
         let changedItems: any = {};
         const previousGridKey = this.commonService.getFilterAndGroupByGridKey();
 
@@ -1210,6 +1214,7 @@ export class NavbarBuilderComponent {
             this.isChangeEvent &&
             this.magicModeEnabled
           ) {
+            console.log("Dropped a widget uiChanged called")
             this.uiChanged(changedItems, {});
             this.isChangeEvent = false;
           }
@@ -1227,7 +1232,7 @@ export class NavbarBuilderComponent {
         ) => {
           let element: any;
 
-          console.log('Dropped a widget ', event, previousWidget, newWidget);
+          console.log('Dropped a widget dropped event ', event, previousWidget, newWidget);
 
           element = document.getElementById(
             this.element && this.element.key
@@ -1576,6 +1581,7 @@ export class NavbarBuilderComponent {
       _id: id,
       view: { ...data },
     };
+    this.droppedFieldView = viewData.view
     const fieldViewData = {
       orgs_id: userCredentials.orgId,
       // departments_id: '00000001',
@@ -1664,7 +1670,7 @@ export class NavbarBuilderComponent {
       );
       let numberOfRows = 0;
       for (let element of droppedElement) {
-        let currentElement = element['1240']?.layout;
+        let currentElement = element['1240'] != undefined ? element['1240']?.layout : element['view']['1240'].layout;
         numberOfRows += currentElement.rows;
       }
 
@@ -1728,6 +1734,7 @@ export class NavbarBuilderComponent {
         }
         currentH += allGridItems[objectKeys[ind]].h;
       });
+      console.log("All grid items are here ", structuredClone(allGridItems))
       // return;
       // objectKeys.forEach((key: string, ind) => {
       //   if (

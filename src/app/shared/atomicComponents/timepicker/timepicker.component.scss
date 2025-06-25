@@ -1,4 +1,5 @@
 .timePicker {
+  
   height: 2rem !important;
   // width: 94% !important;
   width: 100% !important;
@@ -95,6 +96,19 @@
   }
 }
 
+.standalone {
+  height: 32px !important;
+  ::ng-deep .mat-mdc-text-field-wrapper {
+    width: 260px !important;
+  }
+
+    ::ng-deep
+    .mat-mdc-text-field-wrapper.mdc-text-field--outlined
+    .mat-mdc-form-field-infix {
+    padding: 5px !important;
+  }
+}
+
 .component {
   height: 24px !important;
   .mat-mdc-form-field-input-control.mdc-text-field__input,
@@ -123,14 +137,14 @@
     width: 3rem !important;
     margin-left: 1px !important;
     margin-right: -3px;
-    color: #6c757d !important;
+    color: var(--global-label-color) !important;
   }
 }
 
 .form-minute {
   width: 36px !important;
   margin-left: 0.5rem !important;
-  color: #6c757d !important;
+  color: var(--global-label-color) !important;
 }
 .labelAndIcon {
   display: flex;

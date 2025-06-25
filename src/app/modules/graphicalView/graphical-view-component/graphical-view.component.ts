@@ -322,10 +322,11 @@ export class GraphicalViewComponent implements OnInit, OnDestroy {
     this.commonService.resetWidgetOptions();
     clearTimeout(this.timeOutId);
     this.commonService.setDashboardChanged(false);
-    if (this.toggleButtonElement && this.toggleButtonElement.fValue) {
+    // console.log("This is the toggle button element while destroying the graphical view component", structuredClone(this.toggleButtonElement))
+    if (this.toggleButtonElement && !isNotPresent(this.toggleButtonElement.fValue)) {
       // console.log("This is the toggle element",structuredClone(this.toggleButtonElement))
       this.toggleButtonElement.fValue=false
-      this.toggleEditWidget(this.toggleButtonElement);
+      this.toggleEditWidget(structuredClone(this.toggleButtonElement));
       this.toggleButtonElement = {};
     }
     document.removeEventListener(
@@ -361,14 +362,16 @@ export class GraphicalViewComponent implements OnInit, OnDestroy {
   }
 
   toggleEditWidget(element: FieldInterface) {
-    console.log('this.dashBoardViewMap ', this.dashBoardViewMap, element);
+    console.log('this.dashBoardViewMap ', this.dashBoardViewMap, structuredClone(element));
     const headerKeys = Object.keys(this.dashBoardViewMap.view['header']);
     headerKeys.forEach((key: string) => {
       const field = this.dashBoardViewMap.view['header'][key];
 
       if (field.key == 'addWidget') {
-        if (element.fValue == true) {
+        if (element.fValue) {
+          console.log("Setting the name and field for header fullscreen", structuredClone(field),structuredClone(element))
           field.name = 'Add';
+          field['1240'].name='Add'
           field['1240'].fIcon = 'addIcon';
           field['1240'].cta = {
             click: {
@@ -379,7 +382,9 @@ export class GraphicalViewComponent implements OnInit, OnDestroy {
             },
           };
         } else {
+          console.log("Setting the name and field for header fullscreen", structuredClone(field),structuredClone(element))  
           field.name = 'Full Screen';
+          field['1240'].name = 'Full Screen';
           field['1240'].fIcon = 'fullscreenButton';
           field['1240'].cta = {
             click: {
@@ -394,6 +399,7 @@ export class GraphicalViewComponent implements OnInit, OnDestroy {
       if (field.key == 'saveDashboard') {
         field['1240'].isVisible = element.fValue;
       }
+      console.log("this is the field noww",field)
     });
   }
   saveDashboard() {
@@ -642,15 +648,26 @@ export class GraphicalViewComponent implements OnInit, OnDestroy {
         );
 
         this.dashBoardViewMap = structuredClone(this.viewMap);
-        makeGridsterPolicy(
+        // makeGridsterPolicy(
+        //   this.dashBoardViewMap.view.header,
+        //   dashboardsFields,
+        //   this.allFieldViews,
+        //   this.graphicData,
+        //   0,
+        //   0,
+        //   0,
+        //   this.commonService
+        // );
+        makeHeaderPolicy(
           this.dashBoardViewMap.view.header,
-          dashboardsFields,
-          this.allFieldViews,
-          this.graphicData,
+          GRAPHICAL_FIELVIEW,
+          data,
+          0, //pass deviceCount here
+          0, //pass items per page hardcode 50
           0,
-          0,
-          0,
-          this.commonService
+          { name: this.collection, id: this.collectionId },
+          this.dashBoardViewMap.view['body'],
+          4,this.commonService
         );
         makeGridsterPolicy(
           this.dashBoardViewMap.view.body,
@@ -992,7 +1009,8 @@ export class GraphicalViewComponent implements OnInit, OnDestroy {
         0, //pass items per page hardcode 50
         0,
         { name: this.collection, id: this.collectionId },
-        this.dashBoardViewMap.view['body']
+        this.dashBoardViewMap.view['body'],
+        4,this.commonService
       );
 
       for (const key in this.dashBoardViewMap?.view?.header) {

@@ -73,6 +73,22 @@
     background-image: none;
   }
 
+  ::ng-deep .grid-stack-item > .ui-resizable-n {
+    top: -2px !important;
+  }
+
+  ::ng-deep .grid-stack-item > .ui-resizable-w {
+    left: -2px !important;
+  }
+
+  ::ng-deep .grid-stack-item > .ui-resizable-e{
+    // top: 0px !important;
+  }
+
+  ::ng-deep .grid-stack-item > .ui-resizable-s {
+    bottom: 0px !important;
+  }
+
   // ::ng-deep .grid-stack-item:hover  {
   //   display: none;
   // }

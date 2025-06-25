@@ -1038,6 +1038,7 @@ export class ListViewComponent implements OnInit {
             this.activePage,
             { name: this.collection, id: this.collectionId },
             this.viewMap['body'],
+            1,this.commonService
           );
         } else {
           makeHeaderPolicy(
@@ -1048,7 +1049,7 @@ export class ListViewComponent implements OnInit {
             this.resourcePerPage, //pass items per page hardcode 50
             this.activePage,
             { name: this.collection, id: this.collectionId },
-            this.viewMap['body'],
+            this.viewMap['body'],1,this.commonService
           );
           for (let headerKey in this.gridsterPolicy['header']) {
             if (
@@ -1885,9 +1886,70 @@ export class ListViewComponent implements OnInit {
       //   this.filterObj.search = '';
       // }
     }
-console.log('query, projection, fieldviews_id, skip, limit, sort' ,query, projection, fieldviews_id, skip, limit, sort,this.filterObj);
+    this.filterObj.search=this.collapseOrRegexExpressions(this.filterObj.search)
+console.log('query, projection, fieldviews_id, skip, limit, sort' ,this.filterObj);
     this.getViewData(query, projection, fieldviews_id, skip, limit, sort);
   }
+  //  collapseOrRegexExpressions(input:string) {
+  //   const parts = input.split(/\s+or\s+/i);
+  //   const parsed = [];
+  
+  //   const pattern = /^(\w+)\s+(\w+)\s+'([^']+)'$/;
+  
+  //   for (const part of parts) {
+  //     const match = part.trim().match(pattern);
+  //     if (!match) return input; // invalid format, return original string
+  //     parsed.push({ key: match[1], operator: match[2], value: match[3] });
+  //   }
+  
+  //   const { key, operator } = parsed[0];
+  //   const allSame = parsed.every(p => p.key === key && p.operator === operator);
+  //   if (!allSame) return input; // mixed fields or operators
+  
+  //   const values = parsed.map(p => `'${p.value}'`);
+  //   return `${key} ${operator} [${values.join(',')}]`;
+  // }
+   collapseOrRegexExpressions(input: string): string {
+    const parts = input.split(/\s+or\s+/i);
+    const parsed: { key: string; operator: string; value: string; original: string }[] = [];
+  
+    const pattern = /^(\w+)\s+(\w+)\s+'([^']+)'$/;
+  
+    for (const part of parts) {
+      const match = part.trim().match(pattern);
+      if (!match) return input; // invalid format, return original string
+      parsed.push({
+        key: match[1],
+        operator: match[2],
+        value: match[3],
+        original: match[0]
+      });
+    }
+  
+    // Group by key + operator
+    const grouped: Record<string, string[]> = {};
+    parsed.forEach(({ key, operator, value }) => {
+      const groupKey = `${key}___${operator}`;
+      grouped[groupKey] = grouped[groupKey] || [];
+      grouped[groupKey].push(value);
+    });
+  
+    // Build the final expression
+    const resultParts: string[] = [];
+  
+    for (const [groupKey, values] of Object.entries(grouped)) {
+      const [key, operator] = groupKey.split('___');
+      if (values.length === 1) {
+        resultParts.push(`${key} ${operator} '${values[0]}'`);
+      } else {
+        const collapsedValues = values.map((v) => `'${v}'`).join(',');
+        resultParts.push(`${key} ${operator} [${collapsedValues}]`);
+      }
+    }
+  
+    return resultParts.join(' or ');
+  }
+  
 
   loaderFallBackCondition() {
     //fallback condition if loading not stopped

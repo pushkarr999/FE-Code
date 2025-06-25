@@ -24,6 +24,7 @@ export class MagicSeeMoreComponent {
   singleSelected: boolean = false;
   singleSelectedElement: any;
   singleSelectedID: string = '';
+  globalCheckboxValue: boolean = false;
   isMultiple = false;
   selectedItems: any[] = [];
   closeButtonPolicy: { [key: string]: any } = {
@@ -310,6 +311,7 @@ export class MagicSeeMoreComponent {
           this.callFunctions();
         }
         // this.getTableData();
+        this.calculateCheckboxValue();
       });
     this.callFunctions();
   }
@@ -353,6 +355,7 @@ export class MagicSeeMoreComponent {
         page_type: 'modal',
       };
     }
+    this.calculateCheckboxValue();
   }
 
   getRoles(init = false) {
@@ -467,6 +470,7 @@ export class MagicSeeMoreComponent {
         //   }
         // }
         this.isLoading = false;
+        this.calculateCheckboxValue()
       },
       (err: any) => {
         this.isLoading = false;
@@ -530,6 +534,7 @@ export class MagicSeeMoreComponent {
           page_type: 'modal',
         };
         this.isLoading = false;
+        this.calculateCheckboxValue()
       },
       (err: any) => {
         this.isLoading = false;
@@ -614,7 +619,7 @@ export class MagicSeeMoreComponent {
             page_type: 'modal',
           };
         }
-
+        this.calculateCheckboxValue()
         this.isLoading = false;
         // const viewMapId=this.commonService.getViewDetails().viewMapId
         // this.viewMapList.fValue=structuredClone(viewMapId)
@@ -792,13 +797,57 @@ export class MagicSeeMoreComponent {
     // //   this.commonService.callCta(addBtn);
     // // }
   }
+  globalCheckboxClicked() {
+    // Get the NEW desired state (opposite of current globalCheckboxValue)
+    const newCheckState = !this.globalCheckboxValue;
+
+    console.log(
+      'This is the data source now',
+      structuredClone(this.dataSource),
+      'New state:',
+      newCheckState
+    );
+
+    // Update all checkboxes in dataSource with the NEW state
+    this.dataSource.forEach((obj: any) => {
+      obj['check'] = newCheckState;
+    });
+
+    // Update selectedItems based on the NEW state
+    if (newCheckState) {
+      // Add current page items (avoid duplicates)
+      const currentPageIds = new Set(
+        this.dataSource.map((item: { _id: any }) => item._id)
+      );
+      this.selectedItems = [
+        ...this.selectedItems.filter((item) => !currentPageIds.has(item._id)),
+        ...this.dataSource,
+      ];
+    } else {
+      // Remove only current page items
+      const currentPageIds = new Set(
+        this.dataSource.map((item: { _id: any }) => item._id)
+      );
+      this.selectedItems = this.selectedItems.filter(
+        (item) => !currentPageIds.has(item._id)
+      );
+    }
+
+    // Update the chip display
+    this.chipElement.fValue = `${this.selectedItems.length} Selected `;
+    this.chipElement = { ...this.chipElement };
+
+    // Finally, update the global checkbox to match the NEW state
+    this.globalCheckboxValue = newCheckState;
+  }
 
   calculateCheckboxValue() {
+    console.log("These are the selectedItems",structuredClone(this.selectedItems))
     // itemB._id ? itemB._id :
     const selectedIds = new Set(
       this.selectedItems.map((itemB: any) => itemB.key)
     );
-    // console.log('Element in magic see more selectedIds ', selectedIds);
+    console.log('Element in magic see more selectedIds ', selectedIds,this.isMultiple);
     this.dataSource = this.dataSource.map((itemA: any) => {
       // console.log('Element in magic see more map ', itemA);
       // itemA._id ? itemA._id :
@@ -807,6 +856,46 @@ export class MagicSeeMoreComponent {
         check: selectedIds.has(itemA.key),
       };
     });
+    if (this.isMultiple) {
+      // this.globalCheckboxValue=true
+      console.log(
+        'These are the selected elements array on init',
+        structuredClone(this.selectedItems),
+        structuredClone(this.dataSource)
+      );
+      if (
+        structuredClone(this.selectedItems).length > 0 &&
+        this.dataSource.length > 0
+      ) {
+        const parentIds = new Set(
+          this.selectedItems.map((item: any) => item.key)
+        );
+
+        // Step 2: Check if every child _id exists in parentIds
+        const allChildIdsExist = structuredClone(this.dataSource).every(
+          (child: any) => parentIds.has(child._id)
+        );
+
+        console.log(
+          'We are now checking selected items and datasource',
+          allChildIdsExist,
+          structuredClone(this.dataSource),
+          structuredClone(this.selectedItems),
+          parentIds
+        );
+        // Step 3: Log result
+        if (allChildIdsExist) {
+          this.globalCheckboxValue = true;
+        } else {
+          this.globalCheckboxValue = false;
+        }
+      } else if (
+        structuredClone(this.selectedItems).length == 0 ||
+        this.dataSource.length == 0
+      ) {
+        this.globalCheckboxValue = false;
+      }
+    }
   }
 
   getFields() {
@@ -819,9 +908,9 @@ export class MagicSeeMoreComponent {
     let fTypeQuery = 'fType in [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 17, 18,24]';
     if (this.collection == 'rules') {
       console.log('fieldkEKys ', this.data);
-      if (this.data.fieldKey.includes('resExpr'))
+      if (this.data?.fieldKey?.includes('resExpr'))
         fTypeQuery = 'fType in [0, 1, 2, 3, 4, 5, 17, 18,]';
-      if (this.data.fieldKey.includes('condExpr'))
+      if (this.data?.fieldKey?.includes('condExpr'))
         fTypeQuery = 'fType in [0, 1, 2, 3, 4, 5, 17, 18,24]';
     }
     const data: any = {
@@ -903,6 +992,7 @@ export class MagicSeeMoreComponent {
           };
         }
         this.isLoading = false;
+        this.calculateCheckboxValue()
         // this.expression = this.expression.replaceAll(/\s/g, '');
         // this.expression = this.isMagicMode
         //   ? this.elementData.element['expr.user']
@@ -1043,6 +1133,7 @@ export class MagicSeeMoreComponent {
           };
         }
         this.isLoading = false;
+        this.calculateCheckboxValue()
       },
       (error) => {
         this.isLoading = false;

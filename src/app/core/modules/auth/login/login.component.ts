@@ -133,14 +133,14 @@ export class LoginComponent implements OnInit {
             this.commonService.setOrgList(uniqueOrgList);
             this.router.navigateByUrl('chooseOrg');
           }
-          this.snackbar.openFromComponent(
-            ToasterComponent,
-            showAPIStatus(
-              response.data || [{ isSuccess: true }],
-              response.body.message,
-              'login',
-            ),
-          );
+          // this.snackbar.openFromComponent(
+          //   ToasterComponent,
+          //   showAPIStatus(
+          //     response.data || [{ isSuccess: true }],
+          //     response.body.message,
+          //     'login',
+          //   ),
+          // );
         },
         (error) => {
           this.isLoading = false;
