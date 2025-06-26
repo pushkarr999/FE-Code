@@ -12,6 +12,8 @@ export class SaveFilterModalComponent {
     @Inject(MAT_DIALOG_DATA) public elementData: any,
   ) {}
 
+  clickCount:number = 0;
+
   element = {
     name: 'Save as',
     visibility: 2,
@@ -50,11 +52,14 @@ export class SaveFilterModalComponent {
     this.dialogRef.close();
   }
   SaveClicked() {
-    console.log('Save clicked...', structuredClone(this.element));
-    let obj = {
-      action: 'save',
-      name: this.element.fValue,
-    };
-    this.dialogRef.close(obj);
+    if(this.clickCount==0){
+      this.clickCount++
+      console.log('Save clicked...', structuredClone(this.element));
+      let obj = {
+        action: 'save',
+        name: this.element.fValue,
+      };
+      this.dialogRef.close(obj);
+    }
   }
 }

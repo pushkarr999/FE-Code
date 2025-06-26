@@ -40,6 +40,7 @@ export class ButtonComponent implements OnDestroy {
   @Input() insideTable: boolean = false;
   @Input() rowId!: string;
   @Input() tableId!: string;
+  @Input() showLoader!: boolean;
   tableCardAffectedChangesSubscription!: Subscription;
   @ViewChild('labelContent') labelContent!: ElementRef;
   tooltipText: any = '';

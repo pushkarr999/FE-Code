@@ -862,6 +862,7 @@ export class AccordionComponent implements AfterViewInit {
           //   Object.keys(changedItems).length;
         }
         this.changedItems = { ...this.changedItems, ...changedItems };
+        
         if (
           !this.accordionChangeDueToIncorrectDrop &&
           !this.modelWidgetDropped
@@ -941,6 +942,7 @@ export class AccordionComponent implements AfterViewInit {
             };
             if (isNotPresent(field.childs)) {
               this.droppedElement = fieldView
+              this.createdFieldView = [{data: {view: {...fieldView}, _id: fieldVIewId}}]
               this.updateFieldView(fieldView, fieldVIewId);
               let viewMapObj: any = {
                 key: fieldKey,
@@ -1460,7 +1462,7 @@ export class AccordionComponent implements AfterViewInit {
 
       //call update
       if (changedData.length > 0) {
-        // if (!this.dialogFieldDropped) {
+        // if (!this.accordionChangeDueToCreate) {
         this.commonService.setMagicModeLoaderListener(true);
         // }
         const userCredentials = this.commonService.getUserCredentials();
@@ -1496,22 +1498,23 @@ export class AccordionComponent implements AfterViewInit {
                 this.element._id,
               );
               //on sucess, update policy based on action
-              if (!this.accordionChangeDueToReorder) {
-                this.accordionChangeDueToReorder = false;
-                console.log(
-                  'Accordion change due to reorder',
-                  structuredClone(this.accordionChangeDueToReorder),
-                  this.element._id,
-                );
-                this.commonService.setUpdateDataInPolicyListener({
-                  type: 'reorder',
-                  data: {
-                    update: fieldViewResult.data,
-                  },
-                  source: 'accordion'
-                });
-                this.commonService.setMagicModeLoaderListener(false);
-              } else if (this.accordionChangeDueToDelete) {
+              // if (!this.accordionChangeDueToReorder) {
+              //   this.accordionChangeDueToReorder = false;
+              //   console.log(
+              //     'Accordion change due to reorder',
+              //     structuredClone(this.accordionChangeDueToReorder),
+              //     this.element._id,
+              //   );
+              //   this.commonService.setUpdateDataInPolicyListener({
+              //     type: 'reorder',
+              //     data: {
+              //       update: fieldViewResult.data,
+              //     },
+              //     source: 'accordion'
+              //   });
+              //   this.commonService.setMagicModeLoaderListener(false);
+              // } else 
+              if (this.accordionChangeDueToDelete) {
                 console.log(
                   'Accordion change due to delete',
                   this.accordionChangeDueToDelete,
@@ -1546,6 +1549,21 @@ export class AccordionComponent implements AfterViewInit {
                     field: this.createdField,
                     update: fieldViewResult.data || [],
                   },
+                });
+                this.commonService.setMagicModeLoaderListener(false);
+              }else {
+                this.accordionChangeDueToReorder = false;
+                console.log(
+                  'Accordion change due to reorder',
+                  structuredClone(this.accordionChangeDueToReorder),
+                  this.element._id,
+                );
+                this.commonService.setUpdateDataInPolicyListener({
+                  type: 'reorder',
+                  data: {
+                    update: fieldViewResult.data,
+                  },
+                  source: 'accordion'
                 });
                 this.commonService.setMagicModeLoaderListener(false);
               }
@@ -1872,8 +1890,8 @@ export class AccordionComponent implements AfterViewInit {
             structuredClone(this.accordionChangeDueToCreate),
           );
           if (
-            !this.accordionChangeDueToIncorrectDrop &&
-            this.modelWidgetDropped && (this.accordionChangeDueToReorder || this.accordionChangeDueToDelete)
+            (!this.accordionChangeDueToIncorrectDrop &&
+            this.modelWidgetDropped && (this.accordionChangeDueToReorder || this.accordionChangeDueToDelete)) || (Object.keys(this.changedItems).length !== 0 && (this.accordionChangeDueToReorder || this.accordionChangeDueToDelete || this.accordionChangeDueToCreate))
           ) {
             this.modelWidgetDropped = false;
             this.accordionChanged(this.changedItems);

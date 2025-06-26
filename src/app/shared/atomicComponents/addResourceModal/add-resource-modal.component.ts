@@ -30,6 +30,7 @@ export class AddRecourceModalComponent {
   groupByPaginationSubscription!: Subscription;
   getSearchTextSubscription!: Subscription;
   collectionTitle!: string;
+  clickCount: any = 0;
   constructor(
     private router: Router,
     private backendService: BackendService,
@@ -163,7 +164,7 @@ export class AddRecourceModalComponent {
 
   addBtn = {
     '1240': {
-      valRepresentation: 2,
+      valRepresentation: 68,
       fIcon: 'addIcon',
       isVisible: true,
       theme: {
@@ -198,6 +199,7 @@ export class AddRecourceModalComponent {
       _id: '00000000',
       fieldviews_id: '00000000',
     },
+    edit: { isEditable: true },
     name: 'Add',
   };
   dataSource: any = [
@@ -667,6 +669,7 @@ export class AddRecourceModalComponent {
         // }
       },
       (err) => {
+        this.clickCount = 0
         this.isApiCalled = false;
         this.snackBar.openFromComponent(
           ToasterComponent,
@@ -817,18 +820,21 @@ export class AddRecourceModalComponent {
 
   addBtnClicked(addBtn: any) {
     console.log('addBtnClicked', addBtn, this.data);
-    if (this.singleSelectedElement?.installStatus == 0) {
-      this.importResourceType(
-        this.singleSelectedElement.uniqueCode,
-        addBtn,
-        this.singleSelectedElement?.version,
-      );
-      return;
-    } else if (this.data.openInModal && this.singleSelectedElement) {
-      this.openDetail({});
-      return;
+    if(this.clickCount == 0){
+      this.clickCount++
+      if (this.singleSelectedElement?.installStatus == 0) {
+        this.importResourceType(
+          this.singleSelectedElement.uniqueCode,
+          addBtn,
+          this.singleSelectedElement?.version,
+        );
+        return;
+      } else if (this.data.openInModal && this.singleSelectedElement) {
+        this.openDetail({});
+        return;
+      }
+      this.actionAfterAddBtnClicked(addBtn);
     }
-    this.actionAfterAddBtnClicked(addBtn);
   }
   actionAfterAddBtnClicked(addBtn: any) {
     const qParams = this.activatedRoute.snapshot.queryParams;
@@ -886,6 +892,7 @@ export class AddRecourceModalComponent {
         this.dialogRef.close(this.singleSelectedID);
       }
     } else {
+      this.clickCount = 0
       this.snackBar.openFromComponent(ToasterComponent, {
         duration: 5000,
         horizontalPosition: 'start',

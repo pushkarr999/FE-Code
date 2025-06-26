@@ -804,7 +804,7 @@ export class ContainerComponent {
                 x: this.child[ch]['1240'].layout.x,
                 y: this.child[ch]['1240'].layout.y,
                 w: this.child[ch]['1240'].layout.cols,
-                h: this.child[ch]['1240'].layout.rows,
+                h: this.child[ch]['1240'].layout.rows + 1,
               });
             }
             this.grid.load(layout);

@@ -1,8 +1,5 @@
 <div class="tabs" (click)="stopPropagation($event)"
-[customToolTip]="
-element?.edit?.isEditable || magicModeEnabled
-  ? ''
-  : element.disabled_tooltip ?? 'This is non-editable'">
+>
   <mat-tab-group
     *ngIf="
       element?.['1240']?.valRepresentation !==

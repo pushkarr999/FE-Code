@@ -542,6 +542,7 @@ export class NavListButtonComponent {
                 },
               },
             },
+            edit:{isEditable:true},
             _id: item._id,
             name: item.name ? item.name : '--',
           });

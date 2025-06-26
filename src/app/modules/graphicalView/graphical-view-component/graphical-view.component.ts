@@ -1036,17 +1036,50 @@ export class GraphicalViewComponent implements OnInit, OnDestroy {
           this.commonService
         );
         this.headerLoadedOnce = true;
-      }
+      
       console.log("Logging the dashboard viewmap header fields",this.dashBoardViewMap?.view?.header,this.commonService.getEditModeToggle())
+      let editMode=this.commonService.getEditModeToggle()
       for (const key in this.dashBoardViewMap?.view?.header) {
         if (this.dashBoardViewMap?.view?.header[key].key === 'toggleEditMode') {
-          let editMode=this.commonService.getEditModeToggle()
           if (this.dashBoardViewMap?.view?.header) {
             this.dashBoardViewMap.view.header[key].fValue =  editMode ;
         }
           this.toggleButtonElement = this.dashBoardViewMap?.view?.header[key];
-          break;
+          // this.toggleButtonElement.fValue=editMode
+          
         }
+        if(this.dashBoardViewMap?.view?.header[key].key==='addWidget'){
+          let field = this.dashBoardViewMap?.view?.header[key]
+          if(editMode){
+            field.name = 'Add';
+          field['1240'].name = 'Add';
+          field['1240'].fIcon = 'addIcon';
+          field['1240'].cta = {
+            click: {
+              type: 0,
+              detail: {
+                url: 'addWidgetModal',
+              },
+            },
+          };
+          }else{
+            field.name = 'Full Screen';
+          field['1240'].name = 'Full Screen';
+          field['1240'].fIcon = 'fullscreenButton';
+          field['1240'].cta = {
+            click: {
+              detail: {
+                url: 'fullScreen',
+              },
+              type: 0,
+            },
+          };
+          }
+        }if (this.dashBoardViewMap?.view?.header[key].key == 'saveDashboard') {
+          let field = this.dashBoardViewMap?.view?.header[key]
+          field['1240'].isVisible = editMode
+        }
+      }
       }
 
       // this.commonService.setWidgetData(this.widgetDataPerId);

@@ -490,7 +490,7 @@ export class TableComponent implements OnChanges, AfterViewInit {
                     if (visibleColKeys.length - 1 == index) {
                       this.commonService.setGridInitialized('table');
                     }
-                  }, 50);
+                  }, 0); //Assigned 0 to reduce loader time, assign 50 again if any flicker effects occur
                 }
               });
           }

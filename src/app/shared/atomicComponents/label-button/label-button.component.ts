@@ -70,6 +70,9 @@ export class LabelButtonComponent implements ControlValueAccessor {
            fIcon: this.element['1240'].fIcon + '',
           // },
         valRepresentation: 2,
+      },
+      edit:{
+        isEditable: this.element.edit?.isEditable 
       }
     };
   }
