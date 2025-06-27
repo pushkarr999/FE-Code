@@ -5159,6 +5159,7 @@ export class TableCardComponent {
         );
         this.textTitleElement['1240'].name = this.element?.name;
         this.paginatorElement['1240'].fValue += 1;
+        console.log("Array of object fields is here ", )
         this.handleSoftCodeLogic();
         this.textTitleElement.name = this.element.name;
         //Triggering change detection for these elements
@@ -6216,10 +6217,10 @@ export class TableCardComponent {
     });
   }
   addRelationManyToMany(element: FieldInterface) {
-    console.log('This is the element in tablecard', element, this.viewMap.view);
+    console.log('This is the element in tablecard', element, this.viewMap.view, this.element);
 
     let data: any = {};
-    data['collection'] = 'fields';
+    data['collection'] = this.element['relation']?.source
     data['queryTypeId'] = this.resourceId;
     data['type'] = 'addRelation';
     data['isConfigsTable'] = true;
@@ -7088,6 +7089,7 @@ export class TableCardComponent {
           for (const policyKey in policy) {
             if (policy[policyKey].key === item) {
               const policyItem = policy[policyKey];
+              console.log("Policy item here in callUpdateAPI ", policyItem)
               if (policyItem.valueType != undefined) {
                 let inputValue = row[item];
                 if (
@@ -7489,6 +7491,12 @@ export class TableCardComponent {
                 if (errorMsg && errorMsg.length > 0) {
                   this.throwError(errorMsg);
                   return;
+                }
+              }
+              
+              if([6,7,8].includes(policyItem.fType)){
+                if(typeof row[item] === 'object' && !Array.isArray(row[item]) && row[item] !=  null){
+                  row[item] = row[item][policyItem.relation.queryKey]
                 }
               }
             }

@@ -2,7 +2,12 @@
     <p>Hello</p>
 </div> -->
 <!-- <mat-form-field></mat-form-field> -->
-<div class="dropdownContainer themeDropdown" [customStyle]="element">
+<div class="dropdownContainer themeDropdown" [customStyle]="element"
+
+[customToolTip]="
+  element?.edit?.isEditable 
+    ? ''
+    : element.disabled_tooltip ?? 'This is non-editable'">
   <div
     class="labelAndIcon"
     *ngIf="

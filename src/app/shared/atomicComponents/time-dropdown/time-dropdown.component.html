@@ -1,5 +1,9 @@
 <!-- <button mat-button [matMenuTriggerFor]="menu" (click)="opened()">Open Menu</button> -->
-<div class="timeDropdownContainer" [customStyle]="element">
+<div class="timeDropdownContainer" [customStyle]="element"
+[customToolTip]="
+  element?.edit?.isEditable 
+    ? ''
+    : element.disabled_tooltip ?? 'This is non-editable'">
   <div
     class="labelAndIcon"
     *ngIf="

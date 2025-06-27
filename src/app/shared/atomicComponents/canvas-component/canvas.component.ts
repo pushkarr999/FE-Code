@@ -165,6 +165,7 @@ export class CanvasComponent implements OnInit, OnDestroy, AfterViewInit {
             this.element.childs[key + Math.random() * 1000] = addWidget[key];
         });
       });
+      this.editMode=this.commonService.getEditModeToggle()
   }
   ngOnDestroy(): void {
     this.addWidgetListener?.unsubscribe();
@@ -216,7 +217,7 @@ export class CanvasComponent implements OnInit, OnDestroy, AfterViewInit {
           this.grid.destroy(false); // Destroy the existing GridStack instance to reinitialize
         }
 
-        const isEditable = this.commonService.getCanvasState(this.element.key);
+        const isEditable = this.commonService.getEditModeToggle();
         let policyKeys = Object.keys(this.element.childs || {});
         this.rowOptions = {
           animate: false,

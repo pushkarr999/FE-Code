@@ -30,7 +30,7 @@ export class AddRecourceModalComponent {
   groupByPaginationSubscription!: Subscription;
   getSearchTextSubscription!: Subscription;
   collectionTitle!: string;
-  clickCount: any = 0;
+  // clickCount: any = 0;
   constructor(
     private router: Router,
     private backendService: BackendService,
@@ -328,7 +328,7 @@ export class AddRecourceModalComponent {
         paginator: {
           sort: 'state sort -1',
         },
-        query: '',
+        // query: '',
       },
       fieldViews: [],
       collection:
@@ -371,9 +371,9 @@ export class AddRecourceModalComponent {
         }']`;
       } else {
         listPayload.fields.listTable['query'] =
-          `orgs_id in ['${userCredentials.orgId}'] and state eq 0`;
+          `${collection =='users' ? 'orgs.orgs_id' : 'orgs_id'} in ['${userCredentials.orgId}'] and state eq 0`;
         listPayload.fields.paginator['query'] =
-          `orgs_id in ['${userCredentials.orgId}'] and state eq 0`;
+          `${collection =='users' ? 'orgs.orgs_id' : 'orgs_id'} in ['${userCredentials.orgId}'] and state eq 0`;
       }
       if (
         this.data.element &&
@@ -639,7 +639,10 @@ export class AddRecourceModalComponent {
           return;
         }
         // } else {
-        this.isApiCalled = false;
+
+        setTimeout(() => {
+          this.isApiCalled = false;
+        }, 500);
         if (this.data['collection'] == 'workflows') {
           const qParams = this.activatedRoute.snapshot.queryParams;
           addBtn['cta'] = {
@@ -669,7 +672,7 @@ export class AddRecourceModalComponent {
         // }
       },
       (err) => {
-        this.clickCount = 0
+        // this.clickCount = 0
         this.isApiCalled = false;
         this.snackBar.openFromComponent(
           ToasterComponent,
@@ -681,7 +684,7 @@ export class AddRecourceModalComponent {
 
   onChecked(element: any) {
     //different expected behaviours for relational modal, existing modal and others
-    if (!this.isRelationalModal && !this.isAddExistingModal) {
+    if ((!this.isRelationalModal && !this.isAddExistingModal)||(this.isAddExistingModal&&this.data.collection=='navbars')) {
       if (element['check']) {
         this.singleSelected = false;
         this.singleSelectedID = '';
@@ -703,7 +706,7 @@ export class AddRecourceModalComponent {
             }
           : null,
       );
-    } else if (this.isAddExistingModal) {
+    } else if (this.isAddExistingModal&&this.data.collection!='navbars') {
       // console.log('SINGLE SELECTED ELEMENT', this.singleSelectedElement);
       if (this.singleSelectedID == '') {
         this.singleSelectedID = [];
@@ -819,22 +822,24 @@ export class AddRecourceModalComponent {
   }
 
   addBtnClicked(addBtn: any) {
-    console.log('addBtnClicked', addBtn, this.data);
-    if(this.clickCount == 0){
-      this.clickCount++
-      if (this.singleSelectedElement?.installStatus == 0) {
-        this.importResourceType(
-          this.singleSelectedElement.uniqueCode,
-          addBtn,
-          this.singleSelectedElement?.version,
-        );
-        return;
-      } else if (this.data.openInModal && this.singleSelectedElement) {
-        this.openDetail({});
-        return;
-      }
-      this.actionAfterAddBtnClicked(addBtn);
+    if(!this.isApiCalled){
+      console.log('addBtnClicked', addBtn, this.data);
+      // if(this.clickCount == 0){
+      //   this.clickCount++
+        if (this.singleSelectedElement?.installStatus == 0) {
+          this.importResourceType(
+            this.singleSelectedElement.uniqueCode,
+            addBtn,
+            this.singleSelectedElement?.version,
+          );
+          return;
+        } else if (this.data.openInModal && this.singleSelectedElement) {
+          this.openDetail({});
+          return;
+        }
+        this.actionAfterAddBtnClicked(addBtn);
     }
+    // }
   }
   actionAfterAddBtnClicked(addBtn: any) {
     const qParams = this.activatedRoute.snapshot.queryParams;
@@ -892,7 +897,7 @@ export class AddRecourceModalComponent {
         this.dialogRef.close(this.singleSelectedID);
       }
     } else {
-      this.clickCount = 0
+      // this.clickCount = 0
       this.snackBar.openFromComponent(ToasterComponent, {
         duration: 5000,
         horizontalPosition: 'start',

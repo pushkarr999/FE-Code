@@ -231,7 +231,7 @@ export class MainComponent {
             //       'There are few unsaved changes on the page. The changes will be lost if you proceed without saving',
             //   },
             // });
-
+            console.log("Calling the generic view dropdown")
             const unsavedDialog = this.dialog.open(
               GenericDialogModalComponent,
               {
@@ -279,6 +279,23 @@ export class MainComponent {
                   ? this.selectedElement._id
                   : this.firstElement?._id,
               };
+
+              console.log('checking navigationkey',element.key,element._id,this.commonService.getNavigationKey())
+              //resetting filter and group by if collection changed (solution for accordion childs)
+              if(element?._id !== this.commonService.getNavigationKey()){
+                this.commonService.setGroupbySelected({});
+                this.commonService.setFilter({
+                  ['']: {
+                    filterAndGroupBy: '',
+                    completeQuery: '',
+                    saved_section: '',
+                    searchText: '',
+                    query: '',
+                    groupBy: '',
+                  },
+                });
+                this.commonService.setChipsForFilter([]);
+              }
 
               this.commonService.setNavigationKey(element.key as string);
             } else {
@@ -1157,7 +1174,7 @@ export class MainComponent {
           console.log('NavFIelds hereee ', navFields);
           if (
             this.navbarPolicy['body'][navFields]['1240']?.valRepresentation ==
-            67
+            67 && this.navbarPolicy['body'][navFields]['1240'].isVisible
           ) {
             console.log('navListCount ', this.navbarPolicy['body'][navFields]);
             this.navListCount++;

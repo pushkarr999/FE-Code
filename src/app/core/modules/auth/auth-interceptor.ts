@@ -14,6 +14,8 @@ import { CommonService } from '../../commonServices/common.service';
 import { Router } from '@angular/router';
 import { UNAUTHORIZED } from 'src/app/utilities/constants/statusCode';
 import { OverlayContainer } from '@angular/cdk/overlay';
+import { MatDialog } from '@angular/material/dialog';
+import { GenericDialogModalComponent } from 'src/app/shared/atomicComponents/generic-dialog-modal/generic-dialog-modal.component';
 // import { AuthService } from './auth.service'; // Make sure you have a service to handle authentication logic
 
 @Injectable()
@@ -23,11 +25,12 @@ export class AuthInterceptorService implements HttpInterceptor {
     private overlayContainer: OverlayContainer,
     private commonService: CommonService,
     private router: Router,
+    private dialog: MatDialog
   ) {}
 
   intercept(
     req: HttpRequest<any>,
-    next: HttpHandler,
+    next: HttpHandler
   ): Observable<HttpEvent<any>> {
     let shouldProceed: boolean = this.commonService.checkUserSession();
     if (!shouldProceed && req.url.includes('/api/')) {
@@ -44,7 +47,7 @@ export class AuthInterceptorService implements HttpInterceptor {
           const refreshToken = tokens.refreshToken;
           const orgId = this.commonService.getUserCredentials().orgId;
           const tokenData = {
-            token: refreshToken,
+            token: refreshToken,//CHECK
             type: 'refreshToken',
             orgs_id: orgId,
           };
@@ -53,7 +56,7 @@ export class AuthInterceptorService implements HttpInterceptor {
               switchMap((newToken) => {
                 // Clone the original request and add the new token
                 const accessToken = newToken.headers.get(
-                  'access-token',
+                  'access-token'
                 ) as string;
                 let headers: HttpHeaders = new HttpHeaders();
                 headers = headers.append('Content-Type', 'application/json');
@@ -72,30 +75,39 @@ export class AuthInterceptorService implements HttpInterceptor {
                 // If refreshing the token fails, handle the error (e.g., redirect to login)
                 // this.authService.logout();
                 // if (err.status === UNAUTHORIZED) {
+                //! Double COMMENTS WERE ORIGNAL CODE
+                this.dialog.open(GenericDialogModalComponent, {
+                  data: {
+                    title: 'Forbidden',
+                    description: `Sorry you dont't have access to this resource`,
+                    buttonLabel: 'I understand',
+                  },
+                });
+
                 // this.snackbar.openFromComponent(ToasterComponent,showAPIStatus([],'Access Revoked'))
-                localStorage.clear();
-                sessionStorage.clear();
-                this.router.navigate(['/login']);
-                const overlayElement =
-                  this.overlayContainer.getContainerElement();
+                // //    localStorage.clear();
+                // //    sessionStorage.clear();
+                // //    this.router.navigate(['/login']);
+                // //    const overlayElement =
+                // //      this.overlayContainer.getContainerElement();
 
                 // Close and remove all overlay elements
-                overlayElement
-                  .querySelectorAll('.cdk-overlay-pane')
-                  .forEach((overlay) => {
-                    (overlay as HTMLElement).remove();
-                  });
+                // //   overlayElement
+                // //     .querySelectorAll('.cdk-overlay-pane')
+                // //     .forEach((overlay) => {
+                // //       (overlay as HTMLElement).remove();
+                // //     });
 
                 // Remove the backdrop manually (if any)
-                overlayElement
-                  .querySelectorAll('.cdk-overlay-backdrop')
-                  .forEach((backdrop) => {
-                    (backdrop as HTMLElement).remove();
-                  });
+                // // overlayElement
+                // //   .querySelectorAll('.cdk-overlay-backdrop')
+                // //   .forEach((backdrop) => {
+                // //     (backdrop as HTMLElement).remove();
+                // //   });
 
                 // }
                 return throwError(err);
-              }),
+              })
             );
           } else {
             // If the error is not a 401, just pass it along
@@ -105,7 +117,7 @@ export class AuthInterceptorService implements HttpInterceptor {
           // If the error is not a 401, just pass it along
           return throwError(error);
         }
-      }),
+      })
     );
   }
 }

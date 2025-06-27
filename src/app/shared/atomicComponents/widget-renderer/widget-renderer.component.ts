@@ -2232,9 +2232,7 @@ export class WidgetRendererComponent implements AfterViewInit, OnDestroy {
           }
         }
       });
-    this.editMode = this.commonService.getCanvasState(
-      this.policy.key as string,
-    );
+    this.editMode = this.commonService.getEditModeToggle()
 
     this.socketDataListener = this.socketService
       .getEmitDataListener()
@@ -3081,9 +3079,9 @@ export class WidgetRendererComponent implements AfterViewInit, OnDestroy {
   }
   ctaFunctionCaller(element: FieldInterface) {
     if (element.cta) {
+      
       if (element.cta['click'].detail?.url) {
         const functionName: string = element.cta['click'].detail?.url;
-        // console.log('FUNCTION: ', functionName, element);
         switch (functionName) {
           case 'removeWidget':
             this.removeWidget(element);

@@ -2715,6 +2715,10 @@ export const DEFAULT_VALREPS_FOR_TABLE: any = {
     edit: 39,
     read: 46,
   },
+  9: {
+    edit: 11,
+    read: 11
+  },
   16: {
     edit: 39,
     read: 46,

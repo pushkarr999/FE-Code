@@ -143,6 +143,7 @@ export class GraphicalViewComponent implements OnInit, OnDestroy {
   preventReload = (event: BeforeUnloadEvent) => {
     const dashboardChanged = this.commonService.getDashboardChanged();
     if (dashboardChanged) {
+      console.log("Calling the generic view dropdown")
       // this.commonService.setDashboardChanged(false);
       // event.preventDefault();
       // this.snackBar.openFromComponent(ToasterComponent, {
@@ -758,6 +759,7 @@ export class GraphicalViewComponent implements OnInit, OnDestroy {
         });
       }
     } else {
+      console.log("Calling the generic view dropdown")
       const unsavedDialog = this.dialog.open(GenericDialogModalComponent, {
         height: '10rem',
         width: '25rem',

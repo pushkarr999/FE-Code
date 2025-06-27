@@ -350,7 +350,7 @@ export class DetailViewComponent implements OnInit, OnDestroy {
             this.bodyContainer &&
             this.gridInits == this.numberOfGridsForLoaderInit
           ) {
-            console.log('Stop the loader now', this.timeOutId);
+            console.log('Stop the loader now', this.timeOutId,this.collectionType);
             if (this.collectionType == true) {
               let genericGrids = Object.keys(
                 this.entireCommonViewMap?.view?.body
@@ -387,7 +387,7 @@ export class DetailViewComponent implements OnInit, OnDestroy {
                 this.bodyContainer.nativeElement.style.transition =
                   'opacity 0.3s ease-in-out';
                 this.bodyContainer.nativeElement.style.opacity = '1';
-              }, 10); // Small delay to ensure transition works
+              }, 5); // Small delay to ensure transition works
               this.isBodyLoading = false;
               clearTimeout(this.timeOutId);
             }

@@ -160,26 +160,53 @@
 // }
 
 /* Media query for very small screens (max-width: 400px) */
-@container widgetContainer (max-width: 400px) {
+@container widgetContainer (max-width: 1000px) {
+  .cardBodyNotPreview {
+    // grid-template-areas: "icon param0" !important;
+    .label {
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 18ch;
+    }
+    .value {
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 18ch;
+    }
+    .time {
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 18ch;
+    }
+  }
+
+  // .fontAwesomeClass {
+  //   display: none !important;
+  // }
+}
+@container widgetContainer (max-width: 410px) {
   .cardBodyNotPreview {
     grid-template-areas: "param0" !important;
     .label {
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
-      max-width: 22ch;
+      max-width: 18ch;
     }
     .value {
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
-      max-width: 22ch;
+      max-width: 18ch;
     }
     .time {
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
-      max-width: 22ch;
+      max-width: 18ch;
     }
   }
 
@@ -187,34 +214,7 @@
     display: none !important;
   }
 }
-@container widgetContainer (max-width: 300px) {
-  .cardBodyNotPreview {
-    grid-template-areas: "param0" !important;
-    .label {
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      max-width: 15ch;
-    }
-    .value {
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      max-width: 15ch;
-    }
-    .time {
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      max-width: 15ch;
-    }
-  }
-
-  .fontAwesomeClass {
-    display: none !important;
-  }
-}
-@container widgetContainer (max-width: 200px) {
+@container widgetContainer (max-width: 280px) {
   .cardBodyNotPreview {
     grid-template-areas: "param0" !important;
     .label {

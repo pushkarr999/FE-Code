@@ -1,5 +1,9 @@
 <!-- element.visibility != VISIBILITY_ENUM["VALUE"] -->
-<div class="dropdownContainer" [customStyle]="element" *ngIf="!isIcon">
+<div class="dropdownContainer" [customStyle]="element" *ngIf="!isIcon"
+[customToolTip]="
+  element?.edit?.isEditable 
+    ? ''
+    : element.disabled_tooltip ?? 'This is non-editable'">
   <div
     class="labelAndIcon"
     [ngStyle]="{ cursor: magicModeEnabled ? 'pointer' : '' }"

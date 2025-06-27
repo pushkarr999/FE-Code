@@ -1,6 +1,6 @@
 <div class="modalContainer">
   <div class="modalHeader">
-    Unsaved Changes on Page
+    {{ data?.title ? data?.title : "Unsaved Changes on Page" }}
     <mat-icon
       class="authBackArrow close-icon"
       (click)="modalClose()"
@@ -8,10 +8,14 @@
     ></mat-icon>
   </div>
   <div class="modalBody">
-    There are a few unsaved changes on the page. The changes will be lost if you
-    proceed without saving
+    {{
+      data?.description
+        ? data?.description
+        : " There are a few unsaved changes on the page. The changes will be lost if you proceed without saving"
+    }}
   </div>
-  <div class="modalFooter">
+  <!-- -->
+  <div class="modalFooter" >
     <!-- <button (click)="deleteClicked()">Delete</button> -->
     <app-button
       [element]="btnElement"

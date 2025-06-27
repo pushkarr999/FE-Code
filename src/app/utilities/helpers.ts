@@ -1112,17 +1112,18 @@ export const makeHeaderPolicy = (
   collection?: any,
   BodyPolicy?: { [key: string]: FieldInterface },
   viewType?: number,
-  commonService?: CommonService
+  commonService?: CommonService,
 ) => {
-  // console.log(
-  //   '$MAKE HEADER POLICY ',
-  //   structuredClone(policy),
-  //   fieldViews,
-  //   data,
-  //   resourceCount,
-  //   resourcePerPage,
-  //   activePage
-  // );
+  console.log(
+    '$MAKE HEADER POLICY ',
+    structuredClone(policy),
+    fieldViews,
+    data,
+    collection,
+    resourceCount,
+    resourcePerPage,
+    activePage
+  );
 
   if (data) data['toggleEditMode'] = false;
 
@@ -1145,7 +1146,12 @@ export const makeHeaderPolicy = (
     if (key?.includes('searchBox')) {
       key = 'searchBox';
     }
-    field = { ...field, ...fieldViews[key + ''] };
+    if (fieldViews[key + '']) field = { ...field, ...fieldViews[key + ''] };
+    else {
+      console.log('key?.slice(0,-8)+', key?.slice(0, -8) + '');
+      field = { ...field, ...fieldViews[key?.slice(0, -8) + ''] };
+    }
+
     field.fValue = data[key + ''];
     console.log(
       '$FIVLWIS ',
@@ -1163,10 +1169,9 @@ export const makeHeaderPolicy = (
         field.edit = {
           isEditable: relatedMoal?.access.crt.includes(userCred?.roleId),
         };
-      if (!field.edit?.isEditable)
-        field.disabled_tooltip = `Access Forbidden.`;
+      if (!field.edit?.isEditable) field.disabled_tooltip = `Access Forbidden.`;
+      console.log('$makeHeader ', collection, field);
       if (importCollection.includes(collection.name + '')) {
-        console.log('$makeHeader ', collection);
         // field.name = 'Add';
         (field as any)['1240'].cta = {
           click: {
@@ -1365,8 +1370,15 @@ export const makeGridsterPolicy = (
             let relationKey = fields[fieldIndex].relation?.source;
             let modelField;
             if (relationKey) {
-              modelField = findObjectByKey(policy, relationKey);
+              const navbarFieldsData = commonService?.getNavbarFieldsData();
+              const modelField = navbarFieldsData?.find(
+                (field: any) => field.key === relationKey
+              );
+
+              // modelField = findObjectByKey(policy, relationKey);
               if (roleId != undefined && modelField != null) {
+                console.log('finalsas', modelField, modelField.access?.view);
+
                 isVisible = modelField.access?.view?.includes(roleId);
                 canEdit = modelField.access?.updt?.includes(roleId);
               }
@@ -1374,6 +1386,15 @@ export const makeGridsterPolicy = (
           }
           fields[fieldIndex].access_view = isVisible;
           fields[fieldIndex].access_control = canEdit;
+          console.log(
+            'elementpolciybefore',
+            fields[fieldIndex].key,
+            fields[fieldIndex].access?.view,
+            roleId,
+            fields[fieldIndex].access?.view?.includes(roleId),
+            fields[fieldIndex].access_view
+          );
+
           // if(fields[fieldIndex].accessControl)
           // (fields[fieldIndex].edit as any).isEditable = canEdit;
 
@@ -1409,10 +1430,9 @@ export const makeGridsterPolicy = (
           fields[fieldIndex].edit!.isEditable =
             fields[fieldIndex].edit?.isEditable &&
             fields[fieldIndex].access_control;
-  if(!fields[fieldIndex].access_control){
-    fields[fieldIndex].disabled_tooltip = `Access Forbidden.`;
-
-  }
+          if (!fields[fieldIndex].access_control) {
+            fields[fieldIndex].disabled_tooltip = `Access Forbidden.`;
+          }
 
           console.log(
             'Field in makeGridsterPolicy ',
@@ -1420,7 +1440,7 @@ export const makeGridsterPolicy = (
           );
         }
       } else {
-        if (fields[fieldIndex]?.edit && fields[fieldIndex].fType != 12  ) {
+        if (fields[fieldIndex]?.edit && fields[fieldIndex].fType != 12) {
           fields[fieldIndex].edit!.isEditable =
             fields[fieldIndex].edit?.isEditable &&
             fields[fieldIndex].access_control;
@@ -1562,7 +1582,7 @@ export const makeGridsterPolicy = (
           (fields[fieldIndex].edit as any).isEditable = false;
           fields[fieldIndex].accessDenied = true;
           if (fields[fieldIndex].edit && !fields[fieldIndex].edit?.isEditable)
-            fields[fieldIndex].disabled_tooltip = `Access Forbidden.` ;
+            fields[fieldIndex].disabled_tooltip = `Access Forbidden.`;
         }
       }
 
@@ -1684,6 +1704,12 @@ export const makeGridsterPolicy = (
     }
 
     if (policy[element] != undefined && policy[element]['1240'] !== undefined) {
+      console.log(
+        'elementpolciy',
+        policy[element],
+        policy[element]['1240']?.isVisible,
+        policy[element].access_view
+      );
       policy[element]['1240'].isVisible =
         policy[element]['1240']?.isVisible && policy[element].access_view;
     }
@@ -4929,7 +4955,10 @@ export function findObjectWithValRepresentation(
 export function fixNavbar(pol: any) {
   let currentY = 0;
   const sortedPol: any = sortBasedOnY(pol, '1240');
-  console.log("This is the updated data sortedPol ", structuredClone(sortedPol))
+  console.log(
+    'This is the updated data sortedPol ',
+    structuredClone(sortedPol)
+  );
   const sortedPolKeys = Object.keys(sortedPol);
   sortedPolKeys.forEach((key) => {
     sortedPol[key]['1240'].layout.y = currentY;
@@ -4938,8 +4967,8 @@ export function fixNavbar(pol: any) {
       sortedPol[key]['1240'].layout.rows = childRows;
       console.log('$fixNavbar childRows ', childRows, sortedPol[key].childs);
       currentY += childRows;
-      if(sortedPol[key].childs) {
-        sortedPol[key].childs = fixNavbar(sortedPol[key].childs)
+      if (sortedPol[key].childs) {
+        sortedPol[key].childs = fixNavbar(sortedPol[key].childs);
       }
     } else {
       sortedPol[key]['1240'].layout.rows = 1;
@@ -4956,31 +4985,31 @@ export function findChildsRow(element: any) {
   } else return 2;
 }
 
-function sortBasedOnYIfEqualTakeSecondElUp(element: any, screenSize: string){
+function sortBasedOnYIfEqualTakeSecondElUp(element: any, screenSize: string) {
   let sortedData = {};
-if (element) {
-  const entriesWithIndex = Object.entries(element).map((entry, index) => ({
-    key: entry[0],
-    value: entry[1],
-    originalIndex: index,
-  }));
+  if (element) {
+    const entriesWithIndex = Object.entries(element).map((entry, index) => ({
+      key: entry[0],
+      value: entry[1],
+      originalIndex: index,
+    }));
 
-  const sortedEntries = entriesWithIndex.sort((a, b) => {
-    const yA = (a.value as any)[screenSize].layout.y;
-    const yB = (b.value as any)[screenSize].layout.y;
+    const sortedEntries = entriesWithIndex.sort((a, b) => {
+      const yA = (a.value as any)[screenSize].layout.y;
+      const yB = (b.value as any)[screenSize].layout.y;
 
-    if (yA === yB) {
-      return b.originalIndex - a.originalIndex; // Reverse order when y is the same
-    }
-    return yA - yB; // Otherwise, sort by y ascending
-  });
+      if (yA === yB) {
+        return b.originalIndex - a.originalIndex; // Reverse order when y is the same
+      }
+      return yA - yB; // Otherwise, sort by y ascending
+    });
 
-  sortedData = Object.fromEntries(
-    sortedEntries.map(({ key, value }) => [key, value])
-  );
-}
+    sortedData = Object.fromEntries(
+      sortedEntries.map(({ key, value }) => [key, value])
+    );
+  }
 
-return sortedData;
+  return sortedData;
 }
 
 export function sortBasedOnY(element: any, screenSize: string) {

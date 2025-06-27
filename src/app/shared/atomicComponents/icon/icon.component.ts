@@ -41,16 +41,15 @@ export class IconComponent implements OnDestroy {
   menuRowHeight: number = 0;
   @ViewChild(MatMenuTrigger) trigger!: MatMenuTrigger;
   fullScreenSubscription!: Subscription;
+  ctaListener!: Subscription;
 
-  constructor(
-    private commonService: CommonService,
-    private router: Router,
-  ) {}
+  constructor(private commonService: CommonService, private router: Router) {}
   ngOnDestroy() {
     if (this.tableCardAffectedChangesSubscription) {
       this.tableCardAffectedChangesSubscription.unsubscribe();
     }
     this.fullScreenSubscription?.unsubscribe();
+    this.ctaListener.unsubscribe();
   }
   ngOnInit() {
     if (
@@ -61,7 +60,26 @@ export class IconComponent implements OnDestroy {
     } else {
       this.magicModeEnabled = false;
     }
-
+    this.ctaListener = this.commonService
+      .getCtaListener()
+      .subscribe((ctaData: any) => {
+        if (ctaData.cta) {
+          if (ctaData.cta['click']?.type == 1) {
+            if (
+              ctaData?.cta?.click?.detail?.view == 'detail' &&
+              ctaData.cta['click']['detail']['data'].params.collection.key ==
+                'widgets'
+            ) {
+              let dashboardChanged = this.commonService.getDashboardChanged();
+              console.log('FUNCTION: ', dashboardChanged, ctaData);
+              if (dashboardChanged) {
+                // this.closeMenu();
+                   this.trigger.closeMenu();
+              }
+            }
+          }
+        }
+      });
     this.fullScreenSubscription = this.commonService
       .getFullScreenSubscription()
       .subscribe((value: boolean) => {
@@ -92,7 +110,7 @@ export class IconComponent implements OnDestroy {
             this.element.name,
             table._id,
             this.rowId,
-            this.tableId,
+            this.tableId
           );
           if (table._id == this.tableId) {
             table.fValue.forEach((row: any) => {
@@ -126,13 +144,12 @@ export class IconComponent implements OnDestroy {
     return (
       this.element['1240'].childs &&
       (Object.values(this.element['1240'].childs).some(
-        (child: any) => child['1240'].isVisible == true,
+        (child: any) => child['1240'].isVisible == true
       ) as any)
     );
   }
-
   closeMenu() {
-    console.log('Calling closeMenu');
+    console.log('Calling closeMenu ', this.trigger);
     this.isMenuOpen = !this.isMenuOpen;
   }
 

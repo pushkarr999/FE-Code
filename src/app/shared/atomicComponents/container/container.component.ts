@@ -1402,7 +1402,7 @@ if(this.getHardCodeAffected) this.getHardCodeAffected.unsubscribe();
           fieldViews['1240'].layout.x = changedItem[key].x;
           fieldViews['1240'].layout.y = changedItem[key].y;
           //-2 is for magic mode
-          fieldViews['1240'].layout.rows = changedItem[key].h;
+          fieldViews['1240'].layout.rows = changedItem[key].h + 1;
           fieldViews['1240'].layout.cols = changedItem[key].w;
         }
 

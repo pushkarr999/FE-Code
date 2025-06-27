@@ -8,7 +8,6 @@
   <div
     [id]="policy._id + (isMagicModal ? 'fullScreen' : '') + 'header'"
     class="grid-stack widgetRendererHeader"
-   
   >
     <div class="headerClass">
       <div>
@@ -386,6 +385,10 @@
                   ? widgetData.series.data[index].color
                   : '',
                 'font-size': widgetData.fontSize + 'px',
+                'white-space': 'nowrap',
+                overflow: 'hidden',
+                'text-overflow': 'ellipsis',
+                'max-width': isPreview ? '14ch' : ''
               }"
             >
               {{ item.value }}
