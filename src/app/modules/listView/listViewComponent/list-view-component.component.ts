@@ -1683,12 +1683,23 @@ export class ListViewComponent implements OnInit {
                   toasterData.data['title'] = `Record${
                     errorCount > 1 ? 's' : ''
                   } deleted successfully`;
-                  this.applyFilter(this.filterObject);
                   // console.log('');
-                  if(successCount==this.apiData[this.tableKeys[0].key].length){
-                    this.activePage-=1
-                    this.activePage=this.activePage<=0?0:this.activePage
+                  if (
+                    successCount == this.apiData[this.tableKeys[0].key].length
+                  ) {
+                    console.log(
+                      'activePageactivePageactivePage',
+                      structuredClone(this.activePage)
+                    );
+                    this.activePage -= 1;
+                    this.activePage =
+                      this.activePage <= 0 ? 0 : this.activePage;
+                    console.log(
+                      'activePageactivePageactivePage',
+                      structuredClone(this.activePage)
+                    );
                   }
+                  this.applyFilter(this.filterObject);
                 }
                 this.snackBar.openFromComponent(ToasterComponent, toasterData);
               },
@@ -1906,7 +1917,12 @@ export class ListViewComponent implements OnInit {
     );
     console.log(
       'query, projection, fieldviews_id, skip, limit, sort',
-      this.filterObj
+      query,
+      projection,
+      fieldviews_id,
+      skip,
+      limit,
+      sort
     );
     this.getViewData(query, projection, fieldviews_id, skip, limit, sort);
   }

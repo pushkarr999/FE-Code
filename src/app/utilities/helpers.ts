@@ -1112,7 +1112,7 @@ export const makeHeaderPolicy = (
   collection?: any,
   BodyPolicy?: { [key: string]: FieldInterface },
   viewType?: number,
-  commonService?: CommonService,
+  commonService?: CommonService
 ) => {
   console.log(
     '$MAKE HEADER POLICY ',
@@ -1170,7 +1170,6 @@ export const makeHeaderPolicy = (
           isEditable: relatedMoal?.access.crt.includes(userCred?.roleId),
         };
       if (!field.edit?.isEditable) field.disabled_tooltip = `Access Forbidden.`;
-      console.log('$makeHeader ', collection, field);
       if (importCollection.includes(collection.name + '')) {
         // field.name = 'Add';
         (field as any)['1240'].cta = {
@@ -1302,6 +1301,8 @@ export const makeHeaderPolicy = (
         };
       if (!field.edit?.isEditable) field.disabled_tooltip = `Access Forbidden.`;
       console.log('relatedMoalrelatedMoal ', field.edit);
+    } else if (key == 'export') {
+      field['1240'].isVisible = !!data['_id'];
     }
     policy[fieldId] = field;
     // return policy

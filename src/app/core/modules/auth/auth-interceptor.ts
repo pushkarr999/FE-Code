@@ -12,7 +12,10 @@ import { catchError, switchMap } from 'rxjs/operators';
 import { BackendService } from '../../commonServices/backend.service';
 import { CommonService } from '../../commonServices/common.service';
 import { Router } from '@angular/router';
-import { UNAUTHORIZED } from 'src/app/utilities/constants/statusCode';
+import {
+  JWT_EXPIRED,
+  UNAUTHORIZED,
+} from 'src/app/utilities/constants/statusCode';
 import { OverlayContainer } from '@angular/cdk/overlay';
 import { MatDialog } from '@angular/material/dialog';
 import { GenericDialogModalComponent } from 'src/app/shared/atomicComponents/generic-dialog-modal/generic-dialog-modal.component';
@@ -27,94 +30,106 @@ export class AuthInterceptorService implements HttpInterceptor {
     private router: Router,
     private dialog: MatDialog
   ) {}
-
   intercept(
     req: HttpRequest<any>,
     next: HttpHandler
   ): Observable<HttpEvent<any>> {
-    let shouldProceed: boolean = this.commonService.checkUserSession();
-    if (!shouldProceed && req.url.includes('/api/')) {
-      console.log('$api failed ', req);
-      this.commonService.setInvalidSessionSubscription(false);
-      return of();
-    }
     return next.handle(req).pipe(
       catchError((error: HttpErrorResponse) => {
-        if (error.status === UNAUTHORIZED) {
-          // Call the refresh token API
-          // const refreshToken = localStorage.getItem('refreshToken') as string;
-          const tokens = this.commonService.getToken();
-          const refreshToken = tokens.refreshToken;
-          const orgId = this.commonService.getUserCredentials().orgId;
-          const tokenData = {
-            token: refreshToken,//CHECK
-            type: 'refreshToken',
-            orgs_id: orgId,
-          };
-          if (refreshToken != undefined) {
+        const rememberMe = this.commonService.getRememberMe();
+        const tokens = this.commonService.getToken();
+        const refreshToken = tokens?.refreshToken;
+        const orgId = this.commonService.getUserCredentials()?.orgId;
+
+        if (error.status === JWT_EXPIRED) {
+          if (rememberMe && refreshToken) {
+            const tokenData = {
+              token: refreshToken,
+              type: 'refreshToken',
+              orgs_id: orgId,
+            };
+
             return this.authService.getAccessTokenFromRefresh(tokenData).pipe(
               switchMap((newToken) => {
-                // Clone the original request and add the new token
                 const accessToken = newToken.headers.get(
                   'access-token'
                 ) as string;
-                let headers: HttpHeaders = new HttpHeaders();
-                headers = headers.append('Content-Type', 'application/json');
-                headers = headers.append('token', accessToken);
-                const clonedReq = req.clone({ headers });
-                // const refreshToken = newToken.headers.get(
-                //   'refresh-token'
-                // ) as string;
-                // let rememberMe=this.commonService.getRememberMe()
+                let headers = new HttpHeaders()
+                  .set('Content-Type', 'application/json')
+                  .set('token', accessToken);
 
+                const clonedReq = req.clone({ headers });
                 this.commonService.setToken(accessToken, null);
-                // Retry the original request with the new token
+
                 return next.handle(clonedReq);
               }),
               catchError((err) => {
-                // If refreshing the token fails, handle the error (e.g., redirect to login)
-                // this.authService.logout();
-                // if (err.status === UNAUTHORIZED) {
-                //! Double COMMENTS WERE ORIGNAL CODE
-                this.dialog.open(GenericDialogModalComponent, {
-                  data: {
-                    title: 'Forbidden',
-                    description: `Sorry you dont't have access to this resource`,
-                    buttonLabel: 'I understand',
-                  },
+                const dialogRef = this.dialog.open(
+                  GenericDialogModalComponent,
+                  {
+                    data: {
+                      title: 'Session Expired',
+                      description:
+                        'It looks like your session expired. Please log in again to continue.',
+                      buttonLabel: 'Log In',
+                    },
+                  }
+                );
+
+                dialogRef.afterClosed().subscribe(() => {
+                  localStorage.clear();
+                  sessionStorage.clear();
+                  this.router.navigate(['/login']);
+
+                  const overlayElement =
+                    this.overlayContainer.getContainerElement();
+                  overlayElement
+                    .querySelectorAll('.cdk-overlay-pane')
+                    .forEach((el) => (el as HTMLElement).remove());
+                  overlayElement
+                    .querySelectorAll('.cdk-overlay-backdrop')
+                    .forEach((el) => (el as HTMLElement).remove());
                 });
-
-                // this.snackbar.openFromComponent(ToasterComponent,showAPIStatus([],'Access Revoked'))
-                // //    localStorage.clear();
-                // //    sessionStorage.clear();
-                // //    this.router.navigate(['/login']);
-                // //    const overlayElement =
-                // //      this.overlayContainer.getContainerElement();
-
-                // Close and remove all overlay elements
-                // //   overlayElement
-                // //     .querySelectorAll('.cdk-overlay-pane')
-                // //     .forEach((overlay) => {
-                // //       (overlay as HTMLElement).remove();
-                // //     });
-
-                // Remove the backdrop manually (if any)
-                // // overlayElement
-                // //   .querySelectorAll('.cdk-overlay-backdrop')
-                // //   .forEach((backdrop) => {
-                // //     (backdrop as HTMLElement).remove();
-                // //   });
-
-                // }
                 return throwError(err);
               })
             );
           } else {
-            // If the error is not a 401, just pass it along
+            const dialogRef = this.dialog.open(GenericDialogModalComponent, {
+              data: {
+                title: 'Session Expired',
+                description:
+                  'It looks like your session expired. Please log in again to continue.',
+                buttonLabel: 'Log In',
+              },
+            });
+
+            dialogRef.afterClosed().subscribe(() => {
+              localStorage.clear();
+              sessionStorage.clear();
+              this.router.navigate(['/login']);
+
+              const overlayElement =
+                this.overlayContainer.getContainerElement();
+              overlayElement
+                .querySelectorAll('.cdk-overlay-pane')
+                .forEach((el) => (el as HTMLElement).remove());
+              overlayElement
+                .querySelectorAll('.cdk-overlay-backdrop')
+                .forEach((el) => (el as HTMLElement).remove());
+            });
+
             return throwError(error);
           }
+        } else if (error.status === UNAUTHORIZED) {
+          this.dialog.open(GenericDialogModalComponent, {
+            data: {
+              title: 'Forbidden',
+              description: `Sorry you don't have access to this resource`,
+              buttonLabel: 'I understand',
+            },
+          });
+          return throwError(error);
         } else {
-          // If the error is not a 401, just pass it along
           return throwError(error);
         }
       })

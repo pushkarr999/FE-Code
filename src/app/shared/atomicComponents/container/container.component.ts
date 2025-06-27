@@ -130,7 +130,7 @@ export class ContainerComponent {
   partialEdit: any;
   readSource: any;
   m2mTableType: any;
-    getHardCodeAffected!: Subscription;
+  getHardCodeAffected!: Subscription;
   constructor(
     private commonService: CommonService,
     private backendService: BackendService,
@@ -138,7 +138,7 @@ export class ContainerComponent {
     private renderer: Renderer2,
     private activatedRoute: ActivatedRoute,
     private route: Router,
-    private dialog: MatDialog,
+    private dialog: MatDialog
   ) {}
 
   private eventHandlers = new Map<
@@ -161,7 +161,7 @@ export class ContainerComponent {
       this.commonService.setSelectedElementKey(selectedElement);
 
       const element = document.getElementById(
-        selectedElement.key + this.gridKey + 'container',
+        selectedElement.key + this.gridKey + 'container'
       );
       // this.commonService.setMagicModeLoaderListener(true);
       if (element !== undefined)
@@ -225,19 +225,21 @@ export class ContainerComponent {
         if (params['tabId'] != undefined) {
           this.tabId = params['tabId'];
         }
-      },
+      }
     );
     // setTimeout(() => {
     //   this.initializeGridStack();
     // }, 5000);
-    this.getHardCodeAffected= this.commonService.getHardCodeAffected().subscribe((value: any) => {
-      if (value.type == 'valuechange' && value.key == 'actionsId') {
-        console.log('getHardCodeAffected CONTSINER');
-        setTimeout(() => {
-          this.initializeGridStack();
-        }, 0);
-      }
-    });
+    this.getHardCodeAffected = this.commonService
+      .getHardCodeAffected()
+      .subscribe((value: any) => {
+        if (value.type == 'valuechange' && value.key == 'actionsId') {
+          console.log('getHardCodeAffected CONTSINER');
+          setTimeout(() => {
+            this.initializeGridStack();
+          }, 0);
+        }
+      });
 
     if (this.element.childs == undefined) {
       this.element.childs = {};
@@ -260,9 +262,7 @@ export class ContainerComponent {
         //   this.formsInit += 1;
         // }
       }
-      
-      
-      
+
       if (
         child['1240'].valRepresentation !=
           REV_VAL_REPRESENTATION['FORM_BUILDER'] &&
@@ -274,7 +274,7 @@ export class ContainerComponent {
       }
 
       // console.log("FORM INIT CALLED",structuredClone(child),isValidForm,structuredClone(this.formsInit), structuredClone(this.collection));
-      
+
       if (isValidForm) {
         this.numberOfFormsVisible += 1;
       }
@@ -300,7 +300,6 @@ export class ContainerComponent {
     // if (this.element.childs !== undefined)
     //   this.element = this.element.childs['1240'];
     // ! SOFT_CODE THIS LATER
-    
 
     this.child = this.element['1240'].childs || this.element.childs || {};
 
@@ -342,7 +341,7 @@ export class ContainerComponent {
             this.element !== undefined
           ) {
             const element = document.getElementById(
-              preSelectedElement.key + this.gridKey + 'container',
+              preSelectedElement.key + this.gridKey + 'container'
             );
             if (element !== undefined && element !== null)
               this.renderer.setStyle(element, 'border', 'none');
@@ -363,7 +362,7 @@ export class ContainerComponent {
             this.child[preSelectedElement.key] !== undefined;
 
           return isMatchingKey; // Return true or false based on the condition
-        }),
+        })
       )
       .subscribe((elementKey: GridTypeInterface) => {
         const preSelectedElement = this.commonService.getSelectedElementKey();
@@ -384,7 +383,7 @@ export class ContainerComponent {
             this.commonService.setSelectedElementKey(elementKey);
           }, 100);
           const element = document.getElementById(
-            elementKey.key + this.gridKey + 'container',
+            elementKey.key + this.gridKey + 'container'
           );
           // this.commonService.setMagicModeLoaderListener(true);
           if (element !== undefined)
@@ -398,7 +397,7 @@ export class ContainerComponent {
           this.child[preSelectedElement.key] !== undefined
         ) {
           const element = document.getElementById(
-            preSelectedElement.key + this.gridKey + 'container',
+            preSelectedElement.key + this.gridKey + 'container'
           );
           if (element !== undefined && element !== null)
             this.renderer.setStyle(element, 'border', 'none');
@@ -411,7 +410,7 @@ export class ContainerComponent {
           this.child[preSelectedElement.key] !== undefined
         ) {
           const element = document.getElementById(
-            preSelectedElement.key + this.gridKey + 'container',
+            preSelectedElement.key + this.gridKey + 'container'
           );
           if (element !== undefined && element !== null)
             this.renderer.setStyle(element, 'border', 'none');
@@ -425,7 +424,7 @@ export class ContainerComponent {
           this.child[preSelectedElement.key] !== undefined
         ) {
           const element = document.getElementById(
-            preSelectedElement.key + this.gridKey + 'container',
+            preSelectedElement.key + this.gridKey + 'container'
           );
           this.commonService.handleSelect({
             field: this.child[preSelectedElement.key],
@@ -451,7 +450,7 @@ export class ContainerComponent {
           elementKey.key == 'addTab'
         ) {
           const element = document.getElementById(
-            preSelectedElement.key + this.gridKey + 'container',
+            preSelectedElement.key + this.gridKey + 'container'
           );
           setTimeout(() => {
             this.commonService.setSelectedElementKey({
@@ -468,7 +467,7 @@ export class ContainerComponent {
     this.widgetDeleteSubscription = this.commonService
       .getWidgetDeleted()
       .pipe(
-        filter((element: any) => element.parentGridKey === this.gridKey), // Filter based on the instance ID
+        filter((element: any) => element.parentGridKey === this.gridKey) // Filter based on the instance ID
       )
       .subscribe((element: any) => {
         let widgets: GridItemHTMLElement[] = this.grid.getGridItems();
@@ -482,7 +481,7 @@ export class ContainerComponent {
 
             //handle case where change API is not called after delete
             const isLastElementDeleted = this.isLastElementDeletedFunction(
-              element._id,
+              element._id
             );
 
             if (fieldType == 'fieldview') {
@@ -522,26 +521,26 @@ export class ContainerComponent {
                   showAPIStatus(
                     result.data || [{ isSuccess: true }],
                     'Deleted Successfully',
-                    'Delete',
-                  ),
+                    'Delete'
+                  )
                 );
                 // this.completeViewMap = this.commonService.getCompleteViewMap();
                 // this.getViewMap();
                 if (this.viewMap != undefined) {
                   removedFieldViewId = removeFromViewMap(
                     this.viewMap['body'],
-                    element.fieldviews_id,
+                    element.fieldviews_id
                   );
                   if (this.viewMap['header'] && !removedFieldViewId) {
                     removedFieldViewId = removeFromViewMap(
                       this.viewMap['header'],
-                      element.fieldviews_id,
+                      element.fieldviews_id
                     );
                   }
                   if (this.viewMap['footer'] && !removedFieldViewId) {
                     removedFieldViewId = removeFromViewMap(
                       this.viewMap['footer'],
-                      element.fieldviews_id,
+                      element.fieldviews_id
                     );
                   }
                 }
@@ -576,7 +575,7 @@ export class ContainerComponent {
                         this.updatedViewMap = result.data[0].data;
                         this.grid.removeWidget(widget, true, true);
                         this.commonService.setCompleteViewMap(
-                          result.data[0].data,
+                          result.data[0].data
                         );
 
                         if (isLastElementDeleted) {
@@ -599,8 +598,8 @@ export class ContainerComponent {
                           ToasterComponent,
                           showAPIStatus(
                             result.data || [{ isSuccess: true }],
-                            result.message,
-                          ),
+                            result.message
+                          )
                         );
                       } else {
                         this.commonService.setMagicModeLoaderListener(false);
@@ -608,8 +607,8 @@ export class ContainerComponent {
                           ToasterComponent,
                           showAPIStatus(
                             [],
-                            result.data[apiResponse.failedIndex || 0].message,
-                          ),
+                            result.data[apiResponse.failedIndex || 0].message
+                          )
                         );
                       }
                     },
@@ -617,9 +616,9 @@ export class ContainerComponent {
                       console.log('!! error from updateAPI');
                       this.snackBar.openFromComponent(
                         ToasterComponent,
-                        showAPIStatus([], error.error.message),
+                        showAPIStatus([], error.error.message)
                       );
-                    },
+                    }
                   );
                 }
               },
@@ -627,9 +626,9 @@ export class ContainerComponent {
                 console.log('!! error from delete');
                 this.snackBar.openFromComponent(
                   ToasterComponent,
-                  showAPIStatus([], error.error.message, 'Delete'),
+                  showAPIStatus([], error.error.message, 'Delete')
                 );
-              },
+              }
             );
           }
         });
@@ -730,12 +729,14 @@ export class ContainerComponent {
           this.formsInit += 1;
           //check all visible forms only
           // console.log("FORM INIT CALLED",structuredClone(this.formsInit), this.element.key);
-          
-          if (this.numberOfFormsVisible == this.formsInit && this.collection != 'rules') {
+
+          if (
+            this.numberOfFormsVisible == this.formsInit &&
+            this.collection != 'rules'
+          ) {
             this.commonService.setGridInitialized('container');
-          }
-          else if(this.collection == 'rules'){
-            if(this.formsInit > 0){
+          } else if (this.collection == 'rules') {
+            if (this.formsInit > 0) {
               this.commonService.setGridInitialized('container');
             }
           }
@@ -788,7 +789,7 @@ export class ContainerComponent {
             containerObject['1240'].childs,
             rowsBasedOnValRepresentation,
             '1240',
-            isMagicEnabled,
+            isMagicEnabled
           );
           const maxHeight = Math.max(output.maxHeight[0], output.maxHeight[1]);
           containerObject['1240'].layout.rows = Math.ceil(maxHeight * 1.5) + 5;
@@ -827,7 +828,7 @@ export class ContainerComponent {
             return (element.cta as any).click.detail.gridKey === this.gridKey;
           }
           return false;
-        }),
+        })
       )
       .subscribe((element: FieldInterface) => {
         console.log('Get cta listener from add modal ', element);
@@ -852,7 +853,7 @@ export class ContainerComponent {
   ngOnDestroy() {
     //tell detail that container has destroyed
     this.commonService.setGridInitialized('containerDestroy');
-if(this.getHardCodeAffected) this.getHardCodeAffected.unsubscribe();
+    if (this.getHardCodeAffected) this.getHardCodeAffected.unsubscribe();
     if (this.selectedSubscription) this.selectedSubscription.unsubscribe();
     if (this.activatedRouteSubscription)
       this.activatedRouteSubscription.unsubscribe();
@@ -945,7 +946,7 @@ if(this.getHardCodeAffected) this.getHardCodeAffected.unsubscribe();
           console.log(
             'This is change',
             item,
-            this.containerFieldChangeDueToIncorrectDrop,
+            this.containerFieldChangeDueToIncorrectDrop
           );
           let node: GridStackNode = item.el?.gridstackNode || {}; // {x, y, width, height, id, ....}
           let contentElement = item.el?.querySelector('.grid-stack-content');
@@ -993,7 +994,7 @@ if(this.getHardCodeAffected) this.getHardCodeAffected.unsubscribe();
         (
           event: Event,
           previousWidget: GridStackNode,
-          newWidget: GridStackNode,
+          newWidget: GridStackNode
         ) => {
           console.log('Dropped a widget');
 
@@ -1016,7 +1017,7 @@ if(this.getHardCodeAffected) this.getHardCodeAffected.unsubscribe();
           this.grid.removeWidget(elementDelete, true, false);
 
           let contentElement = previousWidget.el?.querySelector(
-            '.grid-stack-content',
+            '.grid-stack-content'
           );
           let id: string = contentElement ? contentElement.id : '';
           let dropId = previousWidget.el?.id || '';
@@ -1103,7 +1104,7 @@ if(this.getHardCodeAffected) this.getHardCodeAffected.unsubscribe();
                         presentIds: getObjectKeys(this.child),
                         availableSpace: 5,
                       },
-                    },
+                    }
                   );
                 } else {
                   this.openNewFieldDialog(
@@ -1111,7 +1112,7 @@ if(this.getHardCodeAffected) this.getHardCodeAffected.unsubscribe();
                     itemComponent,
                     id,
                     0,
-                    'components',
+                    'components'
                   );
                 }
                 // this.onEmptyCellContainer(item, itemComponent);
@@ -1134,7 +1135,7 @@ if(this.getHardCodeAffected) this.getHardCodeAffected.unsubscribe();
               this.commonService.setWidgetDropped(previousWidget.el);
             }
           }
-        },
+        }
       );
       this.grid.on('dragstart', (event: Event, el: GridItemHTMLElement) => {
         console.log('entered grid dragstart');
@@ -1212,7 +1213,7 @@ if(this.getHardCodeAffected) this.getHardCodeAffected.unsubscribe();
             flattenObj(this.child[childKey]),
             fields,
             fieldViews,
-            extra,
+            extra
           );
           fieldViews = unflattenObject(fieldViews);
           fieldViews[1240].layout.y += 2;
@@ -1306,7 +1307,7 @@ if(this.getHardCodeAffected) this.getHardCodeAffected.unsubscribe();
           flattenObj(this.child[childKey]),
           fields,
           fieldViews,
-          extra,
+          extra
         );
         fieldViews = unflattenObject(fieldViews);
         fieldViews[1240].layout.y -= 2;
@@ -1332,7 +1333,7 @@ if(this.getHardCodeAffected) this.getHardCodeAffected.unsubscribe();
       flattenObj(this.child[formKey]),
       fields,
       fieldViews,
-      extra,
+      extra
     );
     fieldViews = unflattenObject(fieldViews);
 
@@ -1343,7 +1344,7 @@ if(this.getHardCodeAffected) this.getHardCodeAffected.unsubscribe();
       'This is the child now',
       this.child,
       this.child[formKey],
-      formKey,
+      formKey
     );
 
     changedData.push({
@@ -1363,7 +1364,7 @@ if(this.getHardCodeAffected) this.getHardCodeAffected.unsubscribe();
       flattenObj(this.child[formKey]),
       fields,
       fieldViews,
-      extra,
+      extra
     );
     fieldViews = unflattenObject(fieldViews);
 
@@ -1394,7 +1395,7 @@ if(this.getHardCodeAffected) this.getHardCodeAffected.unsubscribe();
           flattenObj(this.child[key]),
           fields,
           fieldViews,
-          extra,
+          extra
         );
         fieldViews = unflattenObject(fieldViews);
 
@@ -1444,7 +1445,7 @@ if(this.getHardCodeAffected) this.getHardCodeAffected.unsubscribe();
     itemComponent: any,
     id?: string,
     type?: number,
-    componentType?: string,
+    componentType?: string
   ): void {
     let height = '248px';
     //extra height for forms
@@ -1487,10 +1488,10 @@ if(this.getHardCodeAffected) this.getHardCodeAffected.unsubscribe();
         (inputId == '16' && dropId! == 'compenents')
           ? '323px'
           : inputId == '8' && dropId !== 'components'
-            ? '400px'
-            : inputId == '5' && dropId == 'components'
-              ? '435px'
-              : '350px', //greater height for valuetype and form header(form header configs not implemented yet)
+          ? '400px'
+          : inputId == '5' && dropId == 'components'
+          ? '435px'
+          : '350px', //greater height for valuetype and form header(form header configs not implemented yet)
       width: '320px',
       data: {
         id:
@@ -1500,15 +1501,15 @@ if(this.getHardCodeAffected) this.getHardCodeAffected.unsubscribe();
           inputId == '8'
             ? inputId
             : inputId == '5' && dropId == 'components'
-              ? inputId
-              : null,
+            ? inputId
+            : null,
         item: item,
         componentType:
           inputId == '6' || inputId == '8'
             ? 'o2mm2m'
             : inputId == '5' && dropId == 'components'
-              ? 'components'
-              : null,
+            ? 'components'
+            : null,
       },
     });
 
@@ -1558,7 +1559,7 @@ if(this.getHardCodeAffected) this.getHardCodeAffected.unsubscribe();
           'finalnewfieldmodal',
           fieldName,
           fieldkey,
-          this.m2mTableType,
+          this.m2mTableType
         );
 
         // this.onEmptyCellContainer(updatedItem, layout, id, type)
@@ -1609,7 +1610,7 @@ if(this.getHardCodeAffected) this.getHardCodeAffected.unsubscribe();
                 'injecting field name and key',
                 structuredClone(fieldData),
                 fieldName,
-                fieldkey,
+                fieldkey
               );
               //!do we need to insert typeId for o2m field
               if (this.viewMapType !== undefined) {
@@ -1735,8 +1736,8 @@ if(this.getHardCodeAffected) this.getHardCodeAffected.unsubscribe();
               showAPIStatus(
                 result.data || [{ isSuccess: true }],
                 result.message,
-                'Create',
-              ),
+                'Create'
+              )
             );
             this.createFieldViewsForAOO(result.data, droppedWidget);
           } else if ('error' in result) {
@@ -1745,8 +1746,8 @@ if(this.getHardCodeAffected) this.getHardCodeAffected.unsubscribe();
               ToasterComponent,
               showAPIStatus(
                 [],
-                result.data[apiResponse.failedIndex || 0].message,
-              ),
+                result.data[apiResponse.failedIndex || 0].message
+              )
             );
           }
         } else {
@@ -1756,15 +1757,15 @@ if(this.getHardCodeAffected) this.getHardCodeAffected.unsubscribe();
             showAPIStatus(
               [],
               result.data[apiResponse.failedIndex || 0].message,
-              'write',
-            ),
+              'write'
+            )
           );
         }
       },
       (err) => {
         this.commonService.setMagicModeLoaderListener(false);
         console.log('Error in tab while adding fields: ', err);
-      },
+      }
     );
   }
 
@@ -1772,7 +1773,7 @@ if(this.getHardCodeAffected) this.getHardCodeAffected.unsubscribe();
     apiData: any,
     component: string,
     droppedWidget: any,
-    tableCardData?: any,
+    tableCardData?: any
   ) {
     this.backendService.write(apiData).subscribe(
       (result: any) => {
@@ -1790,8 +1791,8 @@ if(this.getHardCodeAffected) this.getHardCodeAffected.unsubscribe();
               showAPIStatus(
                 result.data || [{ isSuccess: true }],
                 result.message,
-                'Create',
-              ),
+                'Create'
+              )
             );
             this.createFieldViewsForTable(result.data, droppedWidget);
           } else if ('error' in result) {
@@ -1800,25 +1801,22 @@ if(this.getHardCodeAffected) this.getHardCodeAffected.unsubscribe();
               ToasterComponent,
               showAPIStatus(
                 [],
-                result.data[apiResponse.failedIndex || 0].message,
-              ),
+                result.data[apiResponse.failedIndex || 0].message
+              )
             );
           }
         } else {
           this.commonService.setMagicModeLoaderListener(false);
           this.snackBar.openFromComponent(
             ToasterComponent,
-            showAPIStatus(
-              [],
-              result.data[apiResponse.failedIndex || 0].message,
-            ),
+            showAPIStatus([], result.data[apiResponse.failedIndex || 0].message)
           );
         }
       },
       (err) => {
         this.commonService.setMagicModeLoaderListener(false);
         console.log('Error in tab while adding fields: ');
-      },
+      }
     );
   }
 
@@ -1935,15 +1933,15 @@ if(this.getHardCodeAffected) this.getHardCodeAffected.unsubscribe();
                 ToasterComponent,
                 showAPIStatus(
                   [],
-                  result.data[apiResponse.failedIndex || 0].message,
-                ),
+                  result.data[apiResponse.failedIndex || 0].message
+                )
               );
             }
           },
           (error) => {
             this.commonService.setMagicModeLoaderListener(false);
             console.log('Error in tab while adding field view ', error);
-          },
+          }
         );
       }
     }
@@ -1986,7 +1984,7 @@ if(this.getHardCodeAffected) this.getHardCodeAffected.unsubscribe();
             }
             fieldViewData.push({
               fields_id: data.data._id,
-              name: data.data._id,
+              name: data.data._id || 'TEST',
               view: viewObject,
             });
           } else if (data.data.fType != 100) {
@@ -2006,7 +2004,7 @@ if(this.getHardCodeAffected) this.getHardCodeAffected.unsubscribe();
             viewObject = { ...viewObject, headerContents: this.headerContents };
             fieldViewData.push({
               fields_id: data.data._id,
-              name: data.data._id,
+              name: data.data._id || 'TEST',
               view: viewObject,
             });
           }
@@ -2054,14 +2052,14 @@ if(this.getHardCodeAffected) this.getHardCodeAffected.unsubscribe();
                 ToasterComponent,
                 showAPIStatus(
                   [],
-                  result.data[apiResponse.failedIndex || 0].message,
-                ),
+                  result.data[apiResponse.failedIndex || 0].message
+                )
               );
             }
           },
           (error) => {
             this.commonService.setMagicModeLoaderListener(false);
-          },
+          }
         );
       }
     }
@@ -2072,7 +2070,7 @@ if(this.getHardCodeAffected) this.getHardCodeAffected.unsubscribe();
     viewMapId: string,
     createViewMap = false,
     tableF?: any,
-    tablefV?: any,
+    tablefV?: any
   ) {
     let fieldViewData: any = [];
     let tableField: any = {};
@@ -2146,16 +2144,13 @@ if(this.getHardCodeAffected) this.getHardCodeAffected.unsubscribe();
           this.commonService.setMagicModeLoaderListener(false);
           this.snackBar.openFromComponent(
             ToasterComponent,
-            showAPIStatus(
-              [],
-              result.data[apiResponse.failedIndex || 0].message,
-            ),
+            showAPIStatus([], result.data[apiResponse.failedIndex || 0].message)
           );
         }
       },
       (error) => {
         this.commonService.setMagicModeLoaderListener(false);
-      },
+      }
     );
   }
 
@@ -2214,14 +2209,14 @@ if(this.getHardCodeAffected) this.getHardCodeAffected.unsubscribe();
               ToasterComponent,
               showAPIStatus(
                 [],
-                result.data[apiResponse.failedIndex || 0].message,
-              ),
+                result.data[apiResponse.failedIndex || 0].message
+              )
             );
           }
         },
         (error) => {
           this.commonService.setMagicModeLoaderListener(false);
-        },
+        }
       );
     }
   }
@@ -2272,8 +2267,8 @@ if(this.getHardCodeAffected) this.getHardCodeAffected.unsubscribe();
               showAPIStatus(
                 result.data || [{ isSuccess: true }],
                 result.message,
-                'Update',
-              ),
+                'Update'
+              )
             );
           } else {
             this.commonService.setMagicModeLoaderListener(false);
@@ -2281,8 +2276,8 @@ if(this.getHardCodeAffected) this.getHardCodeAffected.unsubscribe();
               ToasterComponent,
               showAPIStatus(
                 [],
-                result.data[apiResponse.failedIndex || 0].message,
-              ),
+                result.data[apiResponse.failedIndex || 0].message
+              )
             );
           }
         },
@@ -2290,9 +2285,9 @@ if(this.getHardCodeAffected) this.getHardCodeAffected.unsubscribe();
           this.commonService.setMagicModeLoaderListener(false);
           this.snackBar.openFromComponent(
             ToasterComponent,
-            showAPIStatus([], err.error.message),
+            showAPIStatus([], err.error.message)
           );
-        },
+        }
       );
     }
   }
@@ -2333,7 +2328,7 @@ if(this.getHardCodeAffected) this.getHardCodeAffected.unsubscribe();
   throwError(message: string) {
     this.snackBar.openFromComponent(
       ToasterComponent,
-      showAPIStatus([], message),
+      showAPIStatus([], message)
     );
   }
 
@@ -2363,17 +2358,14 @@ if(this.getHardCodeAffected) this.getHardCodeAffected.unsubscribe();
             showAPIStatus(
               result.data || [{ isSuccess: true }],
               result.message,
-              'Create',
-            ),
+              'Create'
+            )
           );
         } else {
           this.commonService.setMagicModeLoaderListener(false);
           this.snackBar.openFromComponent(
             ToasterComponent,
-            showAPIStatus(
-              [],
-              result.data[apiResponse.failedIndex || 0].message,
-            ),
+            showAPIStatus([], result.data[apiResponse.failedIndex || 0].message)
           );
         }
       },
@@ -2381,9 +2373,9 @@ if(this.getHardCodeAffected) this.getHardCodeAffected.unsubscribe();
         this.commonService.setMagicModeLoaderListener(false);
         this.snackBar.openFromComponent(
           ToasterComponent,
-          showAPIStatus([], error.error.message, 'Create'),
+          showAPIStatus([], error.error.message, 'Create')
         );
-      },
+      }
     );
   }
 
@@ -2443,25 +2435,22 @@ if(this.getHardCodeAffected) this.getHardCodeAffected.unsubscribe();
             showAPIStatus(
               result.data || [{ isSuccess: true }],
               result.message,
-              'Create',
-            ),
+              'Create'
+            )
           );
         } else {
           this.snackBar.openFromComponent(
             ToasterComponent,
-            showAPIStatus(
-              [],
-              result.data[apiResponse.failedIndex || 0].message,
-            ),
+            showAPIStatus([], result.data[apiResponse.failedIndex || 0].message)
           );
         }
       },
       (error) => {
         this.snackBar.openFromComponent(
           ToasterComponent,
-          showAPIStatus([], error.error.message, 'Create'),
+          showAPIStatus([], error.error.message, 'Create')
         );
-      },
+      }
     );
   }
 
@@ -2505,17 +2494,14 @@ if(this.getHardCodeAffected) this.getHardCodeAffected.unsubscribe();
             showAPIStatus(
               result.data || [{ isSuccess: true }],
               result.message,
-              'Create',
-            ),
+              'Create'
+            )
           );
         } else {
           this.commonService.setMagicModeLoaderListener(false);
           this.snackBar.openFromComponent(
             ToasterComponent,
-            showAPIStatus(
-              [],
-              result.data[apiResponse.failedIndex || 0].message,
-            ),
+            showAPIStatus([], result.data[apiResponse.failedIndex || 0].message)
           );
         }
       },
@@ -2523,9 +2509,9 @@ if(this.getHardCodeAffected) this.getHardCodeAffected.unsubscribe();
         this.commonService.setMagicModeLoaderListener(false);
         this.snackBar.openFromComponent(
           ToasterComponent,
-          showAPIStatus([], error.error.message, 'Create'),
+          showAPIStatus([], error.error.message, 'Create')
         );
-      },
+      }
     );
   }
 
@@ -2616,17 +2602,14 @@ if(this.getHardCodeAffected) this.getHardCodeAffected.unsubscribe();
             showAPIStatus(
               result.data || [{ isSuccess: true }],
               result.message,
-              'Update',
-            ),
+              'Update'
+            )
           );
         } else {
           this.commonService.setMagicModeLoaderListener(false);
           this.snackBar.openFromComponent(
             ToasterComponent,
-            showAPIStatus(
-              [],
-              result.data[apiResponse.failedIndex || 0].message,
-            ),
+            showAPIStatus([], result.data[apiResponse.failedIndex || 0].message)
           );
         }
       },
@@ -2635,9 +2618,9 @@ if(this.getHardCodeAffected) this.getHardCodeAffected.unsubscribe();
         this.commonService.setMagicModeLoaderListener(false);
         this.snackBar.openFromComponent(
           ToasterComponent,
-          showAPIStatus([], error.error.message),
+          showAPIStatus([], error.error.message)
         );
-      },
+      }
     );
 
     let newField = { ...field, ...fieldView.view };
@@ -2753,7 +2736,7 @@ if(this.getHardCodeAffected) this.getHardCodeAffected.unsubscribe();
       flattenObj(this.element),
       fields,
       fieldViews,
-      extra,
+      extra
     );
     fieldViews = unflattenObject(fieldViews);
     // let containerHeight = fieldViews[1240].layout.rows;
@@ -2782,8 +2765,8 @@ if(this.getHardCodeAffected) this.getHardCodeAffected.unsubscribe();
             showAPIStatus(
               fieldViewResult.data || [{ isSuccess: true }],
               fieldViewResult.message,
-              'Update',
-            ),
+              'Update'
+            )
           );
 
           console.log('ON CHANGE HAS BEEN CALLED');
@@ -2832,8 +2815,8 @@ if(this.getHardCodeAffected) this.getHardCodeAffected.unsubscribe();
             showAPIStatus(
               [],
               fieldViewResult.data[apiResponse.failedIndex || 0].message,
-              'Update',
-            ),
+              'Update'
+            )
           );
         }
       },
@@ -2841,9 +2824,9 @@ if(this.getHardCodeAffected) this.getHardCodeAffected.unsubscribe();
         this.commonService.setMagicModeLoaderListener(false);
         this.snackBar.openFromComponent(
           ToasterComponent,
-          showAPIStatus([], error.error.message),
+          showAPIStatus([], error.error.message)
         );
-      },
+      }
     );
     // }
   }
@@ -2858,7 +2841,7 @@ if(this.getHardCodeAffected) this.getHardCodeAffected.unsubscribe();
       flattenObj(this.element),
       fields,
       fieldViews,
-      extra,
+      extra
     );
     fieldViews = unflattenObject(fieldViews);
     fieldViews[1240].layout.rows += height;
@@ -2899,8 +2882,8 @@ if(this.getHardCodeAffected) this.getHardCodeAffected.unsubscribe();
             showAPIStatus(
               [],
               fieldViewResult.data[apiResponse.failedIndex || 0].message,
-              'Update',
-            ),
+              'Update'
+            )
           );
         }
       },
@@ -2908,9 +2891,9 @@ if(this.getHardCodeAffected) this.getHardCodeAffected.unsubscribe();
         this.commonService.setMagicModeLoaderListener(false);
         this.snackBar.openFromComponent(
           ToasterComponent,
-          showAPIStatus([], error.error.message),
+          showAPIStatus([], error.error.message)
         );
-      },
+      }
     );
   }
 
@@ -2922,7 +2905,7 @@ if(this.getHardCodeAffected) this.getHardCodeAffected.unsubscribe();
       flattenObj(this.element),
       fields,
       fieldViews,
-      extra,
+      extra
     );
     fieldViews = unflattenObject(fieldViews);
     fieldViews[1240].layout.rows -= 2;
@@ -2950,8 +2933,8 @@ if(this.getHardCodeAffected) this.getHardCodeAffected.unsubscribe();
             showAPIStatus(
               fieldViewResult.data || [{ isSuccess: true }],
               fieldViewResult.message,
-              'Update',
-            ),
+              'Update'
+            )
           );
           this.commonService.changePage(0);
         } else {
@@ -2960,17 +2943,17 @@ if(this.getHardCodeAffected) this.getHardCodeAffected.unsubscribe();
             showAPIStatus(
               [],
               fieldViewResult.data[apiResponse.failedIndex || 0].message,
-              'Update',
-            ),
+              'Update'
+            )
           );
         }
       },
       (error: any) => {
         this.snackBar.openFromComponent(
           ToasterComponent,
-          showAPIStatus([], error.error.message),
+          showAPIStatus([], error.error.message)
         );
-      },
+      }
     );
   }
 
@@ -3035,6 +3018,7 @@ if(this.getHardCodeAffected) this.getHardCodeAffected.unsubscribe();
 
   addExistingFieldTable(element: FieldInterface) {
     const ctaData = (element.cta as any).click.detail.data;
+    console.log('addExistingFieldTable ', element, ctaData);
     const userCredentails = this.commonService.getUserCredentials();
     const apiData = {
       orgs_id: userCredentails.orgId,
@@ -3043,7 +3027,7 @@ if(this.getHardCodeAffected) this.getHardCodeAffected.unsubscribe();
       source:
         ctaData && ctaData['relation.source']
           ? ctaData['relation.source']._id
-          : this.tabId,
+          : this.tabId || ctaData[0]._id,
       viewType: 1,
       tabId: ctaData._id,
     };
@@ -3069,7 +3053,7 @@ if(this.getHardCodeAffected) this.getHardCodeAffected.unsubscribe();
               'Get read of relation fieldKeys ',
               fieldKeys,
               ' fieldviewIds ',
-              fieldViewIDs,
+              fieldViewIDs
             );
             this.getViewData(
               query,
@@ -3077,7 +3061,7 @@ if(this.getHardCodeAffected) this.getHardCodeAffected.unsubscribe();
               fieldViewIDs,
               element,
               viMap.view,
-              viMap._id,
+              viMap._id
             );
           });
         } else {
@@ -3091,7 +3075,7 @@ if(this.getHardCodeAffected) this.getHardCodeAffected.unsubscribe();
           this.commonService.setMagicModeLoaderListener(false);
           this.snackBar.openFromComponent(
             ToasterComponent,
-            showAPIStatus([], error.error.message),
+            showAPIStatus([], error.error.message)
           );
         } else {
           if (ctaData.fType == 19) {
@@ -3099,9 +3083,9 @@ if(this.getHardCodeAffected) this.getHardCodeAffected.unsubscribe();
             const apiData: any = [
               {
                 data: {
-                  fType: ctaData.fType,
-                  key: ctaData.key,
-                  _id: ctaData._id,
+                  fType: ctaData[0].fType,
+                  key: ctaData[0].key,
+                  _id: ctaData[0]._id,
                 },
               },
             ];
@@ -3112,7 +3096,7 @@ if(this.getHardCodeAffected) this.getHardCodeAffected.unsubscribe();
             const fieldData = [
               {
                 dbConfig: {
-                  source: ctaData['relation.source'].key,
+                  source: ctaData['relation.source']?.key,
                   idex: false,
                   dbType: 0,
                 },
@@ -3137,11 +3121,11 @@ if(this.getHardCodeAffected) this.getHardCodeAffected.unsubscribe();
               apiData,
               'table',
               { ...(element.cta as any).click.detail.layout },
-              ctaData,
+              ctaData
             );
           }
         }
-      },
+      }
     );
     this.updateField(ctaData.typeId, ctaData._id || '', false);
   }
@@ -3152,7 +3136,7 @@ if(this.getHardCodeAffected) this.getHardCodeAffected.unsubscribe();
     fieldViewId: string[],
     element: FieldInterface,
     view: any,
-    viewMapId: string,
+    viewMapId: string
   ) {
     let newFieldFormat = newGETFormat(projection, '', [], query, '', '', '');
     const userCredentials = this.commonService.getUserCredentials();
@@ -3181,14 +3165,14 @@ if(this.getHardCodeAffected) this.getHardCodeAffected.unsubscribe();
           fields,
           fieldViews,
           view['header'],
-          present,
+          present
         );
         if (present) {
           present = this.checkFieldAndFieldViewsPresentInViewMap(
             fields,
             fieldViews,
             view['body'],
-            present,
+            present
           );
         }
         let tableField: any;
@@ -3198,7 +3182,7 @@ if(this.getHardCodeAffected) this.getHardCodeAffected.unsubscribe();
           if (field && field.fType === 100) {
             tableField = field;
             const fieldView = fieldViews.find(
-              (fV: any) => fV.fields_id === field._id,
+              (fV: any) => fV.fields_id === field._id
             );
             if (fieldView) {
               tableFieldView = fieldView;
@@ -3211,7 +3195,7 @@ if(this.getHardCodeAffected) this.getHardCodeAffected.unsubscribe();
           this.createFieldViewsForTableExisting(
             (element.cta as any).click.detail,
             viewMapId,
-            false,
+            false
           );
         } else {
           // create field view
@@ -3220,7 +3204,7 @@ if(this.getHardCodeAffected) this.getHardCodeAffected.unsubscribe();
             viewMapId,
             true,
             tableField,
-            tableFieldView,
+            tableFieldView
           );
         }
       },
@@ -3229,9 +3213,9 @@ if(this.getHardCodeAffected) this.getHardCodeAffected.unsubscribe();
         this.commonService.setMagicModeLoaderListener(false);
         this.snackBar.openFromComponent(
           ToasterComponent,
-          showAPIStatus([], error.error.message),
+          showAPIStatus([], error.error.message)
         );
-      },
+      }
     );
   }
 
@@ -3239,13 +3223,13 @@ if(this.getHardCodeAffected) this.getHardCodeAffected.unsubscribe();
     fields: Array<FieldInterface>,
     fieldViews: any,
     view: { [key: string]: FieldInterface },
-    present: boolean,
+    present: boolean
   ) {
     for (let key in view) {
       const fieldIndex = fields.findIndex((f) => f._id === key);
       if (fieldIndex != -1) {
         const fieldViewIndex = fieldViews.findIndex(
-          (fV: any) => fV._id === view[key].fieldviews_id,
+          (fV: any) => fV._id === view[key].fieldviews_id
         );
         if (fieldViewIndex != -1) {
           if (view[key].childs) {
@@ -3253,7 +3237,7 @@ if(this.getHardCodeAffected) this.getHardCodeAffected.unsubscribe();
               fields,
               fieldViews,
               view[key].childs as { [key: string]: FieldInterface },
-              present,
+              present
             );
           }
         } else {
@@ -3318,14 +3302,14 @@ if(this.getHardCodeAffected) this.getHardCodeAffected.unsubscribe();
               showAPIStatus(
                 result.data || [{ isSuccess: true }],
                 result.message,
-                'Update',
-              ),
+                'Update'
+              )
             );
           } else {
             this.commonService.setMagicModeLoaderListener(false);
             this.snackBar.openFromComponent(
               ToasterComponent,
-              showAPIStatus([], result.data[apiResponse.failedIndex || 0]),
+              showAPIStatus([], result.data[apiResponse.failedIndex || 0])
             );
           }
         },
@@ -3334,9 +3318,9 @@ if(this.getHardCodeAffected) this.getHardCodeAffected.unsubscribe();
           this.commonService.setMagicModeLoaderListener(false);
           this.snackBar.openFromComponent(
             ToasterComponent,
-            showAPIStatus([], error.error.message),
+            showAPIStatus([], error.error.message)
           );
-        },
+        }
       );
     }
   }
