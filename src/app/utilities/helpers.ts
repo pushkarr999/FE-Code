@@ -1099,6 +1099,12 @@ export const processWidgetAffecteds = (
         labelName['1240'].edit.isEditable = true;
       }
     }
+  } else if (element.changed == 'mOp1' && WIDGET_AFFECTED_KEYS.includes(element.type) && element.type=='lineWidget'){
+    if(element.action=='load' && commonService.resourceId=='addResource'){
+      let key='mOp1'
+      let mOpField=findObjectByKey(gridsterPolicy['body'],key)
+      
+    }
   }
 };
 

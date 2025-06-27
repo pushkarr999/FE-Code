@@ -160,7 +160,7 @@ export class SeeMoreModalComponent {
   ngOnInit() {
     this.fValueCount = this.data.fValueCount;
     if(this.data?.fType==7){
-      if(typeof this.data.fValue=='object'){
+      if(typeof this.data.fValue=='object' && this.data.fValue != null){
         this.data.fValue=this.data.fValue['_id']
       }
     }
