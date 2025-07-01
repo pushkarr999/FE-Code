@@ -158,5 +158,6 @@ input {
 .checkboxLabelValue {
   color: #495057 !important;
   color: var(--global-value-color) !important;
-  margin-left: 1rem;
+  padding-left: 1rem;
+  cursor: pointer;
 }

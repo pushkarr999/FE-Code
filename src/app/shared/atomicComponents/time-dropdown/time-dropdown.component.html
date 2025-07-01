@@ -1,9 +1,13 @@
 <!-- <button mat-button [matMenuTriggerFor]="menu" (click)="opened()">Open Menu</button> -->
-<div class="timeDropdownContainer" [customStyle]="element"
-[customToolTip]="
-  element?.edit?.isEditable 
-    ? ''
-    : element.disabled_tooltip ?? 'This is non-editable'">
+<div
+  class="timeDropdownContainer"
+  [customStyle]="element"
+  [customToolTip]="
+    element?.edit?.isEditable
+      ? ''
+      : element.disabled_tooltip ?? 'This is non-editable'
+  "
+>
   <div
     class="labelAndIcon"
     *ngIf="
@@ -117,7 +121,7 @@
           : '',
         !element.edit?.isEditable || magicModeEnabled || isPreview
           ? 'DISABLED'
-          : '',
+          : ''
       ]"
       *ngIf="
         element &&
@@ -173,7 +177,7 @@
                 : 'not-allowed',
           }"
         />
-        <mat-icon [svgIcon]="'calender'" class="icon">
+        <mat-icon [svgIcon]="'calender'" class="icon" style="margin-top: -4px">
           <!-- Empty, acts as a container -->
         </mat-icon>
         <!-- <input
@@ -218,7 +222,7 @@
         parentPolicy['1240'].layout &&
         parentPolicy['1240'].layout.cols >= 6
           ? 'position-widget'
-          : '',
+          : ''
       ]"
       [ngStyle]="{
         cursor:
@@ -265,7 +269,7 @@
                 ? 'pointer'
                 : 'not-allowed',
           }"
-        />
+        />bsd
         <mat-icon [svgIcon]="'calender'" class="icon">
           <!-- Empty, acts as a container -->
         </mat-icon>
@@ -350,8 +354,8 @@
             (datesUpdated)="logSelectedDates($event)"
             [autoApply]="true"
             style="display: block"
-            ></ngx-daterangepicker-material>
-            <!-- [showDropdowns]="true"   -->
+          ></ngx-daterangepicker-material>
+          <!-- [showDropdowns]="true"   -->
           <div class="timepickerDiv">
             <div class="timepickerWrapper">
               <p class="paragraph">Start Time</p>

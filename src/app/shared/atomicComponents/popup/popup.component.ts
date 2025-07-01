@@ -37,7 +37,7 @@ export class PopupComponent implements OnInit, AfterViewInit {
     private snackBar: MatSnackBar,
     private commonService: CommonService,
     private backendService: BackendService,
-    private socketService: SocketService,
+    private socketService: SocketService
   ) {}
   noOfColumns: number = 30;
   fixedRowHeight: number = 16;
@@ -257,7 +257,7 @@ export class PopupComponent implements OnInit, AfterViewInit {
     name: '',
   };
 
-    footerPolicy: { [key: string]: any } = {
+  footerPolicy: { [key: string]: any } = {
     edit: { isEditable: true },
     key: 'reportsSidebarLink',
     _id: '00000302',
@@ -457,6 +457,228 @@ export class PopupComponent implements OnInit, AfterViewInit {
     //   }
   }
 
+  onCronInputChange(value: string) {
+    console.log('This is the value in popup', value);
+    this.footerPolicy['edit']['isEditable'] = this.convertToCron(value);
+  }
+
+  convertToCron(value: any) {
+    if (value && value != null) {
+      const input = value?.toLowerCase().trim().replace(/\s+/g, ' ');
+
+      const dayMap: Record<string, string> = {
+        sunday: '0',
+        monday: '1',
+        tuesday: '2',
+        wednesday: '3',
+        thursday: '4',
+        friday: '5',
+        saturday: '6',
+      };
+
+      const shortDayMap: Record<string, number> = {
+        sun: 0,
+        mon: 1,
+        tue: 2,
+        wed: 3,
+        thu: 4,
+        fri: 5,
+        sat: 6,
+      };
+
+      const to24Hour = (hour: number, ampm?: string): number => {
+        if (!ampm) return hour;
+        if (ampm === 'pm' && hour < 12) return hour + 12;
+        if (ampm === 'am' && hour === 12) return 0;
+        return hour;
+      };
+
+      let minute = '0',
+        hour = '0',
+        dayOfMonth = '*',
+        month = '*',
+        dayOfWeek = '*';
+
+      let match: RegExpMatchArray | null;
+
+      match = input.match(/^every (\d+)(st|nd|rd|th)? minute of (the )?hour$/);
+      if (match) {
+        return true;
+      }
+      match = input.match(/^every (\d+)(st|nd|rd|th)? (minute|min)s?$/);
+      if (match) {
+        return true;
+      }
+
+      match = input.match(/^every (\d+)(st|nd|rd|th)? (hour|hr|hrs)$/);
+      if (match) {
+        return true;
+      }
+
+      match = input.match(/^every hour$/);
+      if (match) {
+        return true;
+      }
+
+      match = input.match(/^every minute$/);
+      if (match) {
+        return true;
+      }
+
+      match = input.match(/^every day$/);
+      if (match) {
+        return true;
+      }
+
+      match = input.match(/^every month$/);
+      if (match) {
+        return true;
+      }
+
+      match = input.match(/^every day at (\d{1,2})(:(\d{2}))? ?(am|pm)?$/);
+      if (match) {
+        hour = to24Hour(+match[1], match[4]).toString();
+        minute = match[3] || '0';
+
+        return true;
+      }
+
+      match = input.match(
+        /^every day between (\d{1,2}) ?(am|pm)? to (\d{1,2}) ?(am|pm)?$/
+      );
+      if (match) {
+        const start = to24Hour(+match[1], match[2]);
+        const end = to24Hour(+match[3], match[4]);
+
+        return true;
+      }
+
+      match = input.match(
+        /^every weekday between (\d{1,2}) ?(am|pm)? to (\d{1,2}) ?(am|pm)?$/
+      );
+      if (match) {
+        const start = to24Hour(+match[1], match[2]);
+        const end = to24Hour(+match[3], match[4]);
+
+        return true;
+      }
+      match = input.match(
+        /^every weekend between (\d{1,2}) ?(am|pm)? to (\d{1,2}) ?(am|pm)?$/
+      );
+      console.log('timeMatch ', match, input);
+      if (match) {
+        const start = to24Hour(+match[1], match[2]);
+        const end = to24Hour(+match[3], match[4]);
+
+        return true;
+      }
+
+      match = input.match(
+        /^every hour between (\d{1,2})(am|pm)? to (\d{1,2})(am|pm)?$/
+      );
+      if (match) {
+        const start = to24Hour(+match[1], match[2]);
+        const end = to24Hour(+match[3], match[4]);
+
+        return true;
+      }
+
+      match = input.match(/^every weekday$/);
+      if (match) {
+        return true;
+      }
+
+      match = input.match(/^every weekday at (\d{1,2})(:(\d{2}))? ?(am|pm)?$/);
+      if (match) {
+        hour = to24Hour(+match[1], match[4]).toString();
+        minute = match[3] || '0';
+
+        return true;
+      }
+
+      match = input.match(/^every weekend at (\d{1,2})(:(\d{2}))? ?(am|pm)?$/);
+      if (match) {
+        hour = to24Hour(+match[1], match[4]).toString();
+        minute = match[3] || '0';
+
+        return true;
+      }
+
+      match = input.match(
+        /^every (mon|tue|wed|thu|fri|sat|sun)(,\s*(mon|tue|wed|thu|fri|sat|sun))* at (\d{1,2})(:(\d{2}))? ?(am|pm)?$/
+      );
+      if (match) {
+        const days =
+          input
+            .match(/(mon|tue|wed|thu|fri|sat|sun)/g)
+            ?.map((d: string | number) => shortDayMap[d])
+            .join(',') ?? '*';
+        const timeMatch = input.match(/(\d{1,2})(:(\d{2}))? ?(am|pm)?$/);
+        if (timeMatch) {
+          hour = to24Hour(+timeMatch[1], timeMatch[4]).toString();
+          minute = timeMatch[3] || '0';
+        }
+
+        return true;
+      }
+
+      match = input.match(
+        /^every (\w+)(?:day)? at (\d{1,2})(:(\d{2}))? ?(am|pm)?$/
+      );
+      if (match) {
+        const dow = dayMap[match[1]] ?? shortDayMap[match[1]];
+        if (dow !== undefined) {
+          dayOfWeek = dow;
+          hour = to24Hour(+match[2], match[5]).toString();
+          minute = match[4] || '0';
+
+          return true;
+        }
+      }
+
+      match = input.match(
+        /^every (\d{1,2})(st|nd|rd|th)? of (month)( at (\d{1,2})(:(\d{2}))? ?(am|pm)?)?$/
+      );
+      if (match) {
+        dayOfMonth = match[1];
+        if (match[5]) {
+          hour = to24Hour(+match[5], match[8]).toString();
+          minute = match[7] || '0';
+        }
+
+        return true;
+      }
+
+      match = input.match(
+        /^every last day of the month at (\d{1,2})(:(\d{2}))? ?(am|pm)?$/
+      );
+      if (match) {
+        hour = to24Hour(+match[1], match[4]).toString();
+        minute = match[3] || '0';
+
+        return true;
+      }
+      match = input.match(
+        /^every (\d{1,2})(st|nd|rd|th) of the month at (\d{1,2})(:(\d{2}))?\s*(am|pm)?$/
+      );
+      if (match) {
+        console.log(
+          '/^every (d{1,2})(st|nd|rd|th) of the month at (d{1,2})(:(d{2}))?s*(am|pm)?$/ ',
+          match
+        );
+        hour = to24Hour(+match[3], match[6]).toString();
+        minute = match[5] || '0';
+        let date = match[1] || '*';
+
+        return true;
+      }
+
+      return false;
+    } else {
+      return true;
+    }
+  }
+
   setHeaderOptions(colWidth: number) {
     this.headerAndFooterGridsterOptions = {
       gridType: GridType.Fixed,
@@ -642,7 +864,7 @@ export class PopupComponent implements OnInit, AfterViewInit {
           this.commonService.setDatainMagicNavbar(
             this.elementData.key,
             newCode,
-            'update',
+            'update'
           );
           this.dialogRef.close();
           return;
@@ -650,7 +872,7 @@ export class PopupComponent implements OnInit, AfterViewInit {
           console.log(
             'NEW CODE BEFORE PARSE',
             structuredClone(newCode),
-            typeof structuredClone(newCode),
+            typeof structuredClone(newCode)
           );
 
           let value;
@@ -690,7 +912,7 @@ export class PopupComponent implements OnInit, AfterViewInit {
           console.log(
             'NEW CODE BEFORE PARSE',
             structuredClone(newCode),
-            typeof structuredClone(newCode),
+            typeof structuredClone(newCode)
           );
         }
         let data: any = {
@@ -708,7 +930,7 @@ export class PopupComponent implements OnInit, AfterViewInit {
         });
         console.log(
           'LOGGING COLLECTION FIELDS DATA FOR POPUP',
-          collectionField,
+          collectionField
         );
         if (
           this.elementData?.apiData?.typeId != null &&
@@ -724,7 +946,7 @@ export class PopupComponent implements OnInit, AfterViewInit {
           data = {
             ...data,
             viewMapId: parseInt(
-              this.elementData?.viewmapId ? this.elementData?.viewmapId : '',
+              this.elementData?.viewmapId ? this.elementData?.viewmapId : ''
             )
               .toString()
               .padStart(8, '0'),
@@ -737,7 +959,7 @@ export class PopupComponent implements OnInit, AfterViewInit {
           typeof structuredClone(newCode),
           structuredClone(newCode),
           this.inputValue,
-          typeof this.inputValue,
+          typeof this.inputValue
         );
         if (
           (this.inputValue == undefined ||
@@ -749,7 +971,7 @@ export class PopupComponent implements OnInit, AfterViewInit {
             typeof newCode,
             newCode,
             typeof this.inputValue,
-            this.inputValue,
+            this.inputValue
           );
           this.dialogRef.close();
           this.commonService.setCodeUpdate(newCode);
@@ -778,7 +1000,7 @@ export class PopupComponent implements OnInit, AfterViewInit {
             try {
               // Attempt to parse inputValue and newCode if they are valid JSON
               const parsedInputValue = JSON.parse(
-                JSON.stringify(this.inputValue),
+                JSON.stringify(this.inputValue)
               );
               const parsedNewCode = JSON.parse(newCode);
               console.log(
@@ -787,7 +1009,7 @@ export class PopupComponent implements OnInit, AfterViewInit {
                 newCode,
                 typeof this.inputValue,
                 this.inputValue,
-                isDifferent,
+                isDifferent
               );
 
               // Compare the parsed objects
@@ -825,11 +1047,11 @@ export class PopupComponent implements OnInit, AfterViewInit {
                 (result: any) => {
                   this.snackBar.openFromComponent(
                     ToasterComponent,
-                    showAPIStatus(result.data, result.message, 'Update'),
+                    showAPIStatus(result.data, result.message, 'Update')
                   );
                   this.dialogRef.close(fieldData);
                   this.commonService.setUpdateModalData(
-                    structuredClone(fieldData[0]),
+                    structuredClone(fieldData[0])
                   );
                   this.commonService.setCodeUpdate(newCode);
 
@@ -849,15 +1071,15 @@ export class PopupComponent implements OnInit, AfterViewInit {
                     (fieldData = {
                       [this.elementData.apiData.key]: newCode,
                       _id: id,
-                    }),
+                    })
                   );
                 },
                 (error: any) => {
                   this.snackBar.openFromComponent(
                     ToasterComponent,
-                    showAPIStatus([], error.error.message, 'Update'),
+                    showAPIStatus([], error.error.message, 'Update')
                   );
-                },
+                }
               );
             } else {
               this.dialogRef.close();
@@ -883,7 +1105,7 @@ export class PopupComponent implements OnInit, AfterViewInit {
             this.backendService.updateAPI(data).subscribe((result: any) => {
               this.snackBar.openFromComponent(
                 ToasterComponent,
-                showAPIStatus(result.data, result.message, 'Update'),
+                showAPIStatus(result.data, result.message, 'Update')
               );
               this.dialogRef.close(fieldData);
               this.commonService.setUpdateModalData(fieldData[0]);
@@ -897,7 +1119,7 @@ export class PopupComponent implements OnInit, AfterViewInit {
               (error: any) => {
                 this.snackBar.openFromComponent(
                   ToasterComponent,
-                  showAPIStatus([], error.error.message, 'Update'),
+                  showAPIStatus([], error.error.message, 'Update')
                 );
               };
           }
@@ -909,13 +1131,13 @@ export class PopupComponent implements OnInit, AfterViewInit {
             newCode,
             typeof this.inputValue,
             this.inputValue,
-            isDifferent,
+            isDifferent
           );
 
           try {
             // Attempt to parse inputValue and newCode if they are valid JSON
             const parsedInputValue = JSON.parse(
-              JSON.stringify(this.inputValue),
+              JSON.stringify(this.inputValue)
             );
             const parsedNewCode = JSON.parse(newCode);
 
@@ -964,14 +1186,14 @@ export class PopupComponent implements OnInit, AfterViewInit {
               this.commonService.setDatainMagicNavbar(
                 this.elementData.key,
                 newCode,
-                'update',
+                'update'
               );
               this.dialogRef.close();
             } else {
               this.backendService.updateAPI(data).subscribe((result: any) => {
                 this.snackBar.openFromComponent(
                   ToasterComponent,
-                  showAPIStatus(result.data, result.message, 'Update'),
+                  showAPIStatus(result.data, result.message, 'Update')
                 );
                 this.dialogRef.close(fieldData);
                 this.commonService.setUpdateModalData(fieldData[0]);
@@ -981,7 +1203,7 @@ export class PopupComponent implements OnInit, AfterViewInit {
                 (error: any) => {
                   this.snackBar.openFromComponent(
                     ToasterComponent,
-                    showAPIStatus([], error.error.message, 'Update'),
+                    showAPIStatus([], error.error.message, 'Update')
                   );
                 };
             }
@@ -1002,7 +1224,7 @@ export class PopupComponent implements OnInit, AfterViewInit {
             try {
               // Attempt to parse inputValue and newCode if they are valid JSON
               const parsedInputValue = JSON.parse(
-                JSON.stringify(this.inputValue),
+                JSON.stringify(this.inputValue)
               );
               const parsedNewCode = JSON.parse(newCode);
               console.log(
@@ -1011,7 +1233,7 @@ export class PopupComponent implements OnInit, AfterViewInit {
                 newCode,
                 typeof this.inputValue,
                 this.inputValue,
-                isDifferent,
+                isDifferent
               );
 
               // Compare the parsed objects
@@ -1049,7 +1271,7 @@ export class PopupComponent implements OnInit, AfterViewInit {
                 (result: any) => {
                   this.snackBar.openFromComponent(
                     ToasterComponent,
-                    showAPIStatus(result.data, result.message, 'Update'),
+                    showAPIStatus(result.data, result.message, 'Update')
                   );
                   this.dialogRef.close(fieldData);
                   this.commonService.setUpdateModalData(fieldData[0]);
@@ -1059,15 +1281,15 @@ export class PopupComponent implements OnInit, AfterViewInit {
                     (fieldData = {
                       [this.elementData.apiData.key]: newCode,
                       _id: id,
-                    }),
+                    })
                   );
                 },
                 (error: any) => {
                   this.snackBar.openFromComponent(
                     ToasterComponent,
-                    showAPIStatus([], error.error.message, 'Update'),
+                    showAPIStatus([], error.error.message, 'Update')
                   );
-                },
+                }
               );
             } else {
               this.dialogRef.close();
@@ -1089,11 +1311,12 @@ export class PopupComponent implements OnInit, AfterViewInit {
       console.log(
         'form-inline ng-pristine ng-valid ng-star-inserted ng-touched ',
         this.bodyPolicy['00000123'],
-        showAPIStatus([], 'Invalid Input'),
+        showAPIStatus([], 'Invalid Input')
       );
       if (this.bodyPolicy['00000123'].fValue != 'Unrecognized format')
         this.dialogRef.close(this.bodyPolicy['00000123'].fValue);
       else {
+        this.footerPolicy['edit']['isEditable'] = false;
         this.snackBar.openFromComponent(ToasterComponent, {
           duration: 5000,
           horizontalPosition: 'start',

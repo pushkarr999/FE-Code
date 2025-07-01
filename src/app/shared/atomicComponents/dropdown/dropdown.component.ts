@@ -1675,7 +1675,34 @@ export class DropdownComponent
     }
 
     this.element.fValue = event.value;
-    this.valueChange.emit({ value: event.value, key: this.element.key });
+    let tempValOp = event.value
+    if(typeof event.value === 'string'){
+      const findValOp = this.element.valueOptions?.find((valOp) => valOp[this.keyToMap] === event.value)
+      if(findValOp){
+        tempValOp = {[this.keyToMap]: tempValOp}
+        if(findValOp.name){
+          tempValOp['name'] = findValOp.name
+        }else if(findValOp.label){
+          tempValOp['label'] = findValOp.label
+        }
+      }
+    }else if(typeof event.value === 'object' && Array.isArray(event.value)){
+      tempValOp = [...event.value]
+      for(let val = 0; val < tempValOp.length; val++){
+        const findValOp = this.element.valueOptions?.find((valOp) => valOp[this.keyToMap] === tempValOp[val])
+        console.log("Find val in dropdown is here ", findValOp)
+        if(findValOp){
+          tempValOp[val] = {[this.keyToMap]: tempValOp[val]}
+          if(findValOp.name){
+            tempValOp[val]['name'] = findValOp.name
+          }else if(findValOp.label){
+            tempValOp[val]['label'] = findValOp.label
+          }
+        }
+      }
+    }
+    console.log("Value before emit is here ", tempValOp)
+    this.valueChange.emit({ value: tempValOp, key: this.element.key });
     //ngModel is binded on this
     this.dropdownValue = this.element.fValue;
 

@@ -244,7 +244,8 @@ export class SearchSeeMoreComponent {
         this.collectionTitle.length - 1,
       );
     }
-    this.filterElement.placeHolder = this.collectionTitle;
+    // this.filterElement.placeHolder = this.collectionTitle;
+    this.filterElement.placeHolder = 'Search Field';
     this.filterElement.name = this.collectionTitle;
 
     // if(this.activepage!=1){

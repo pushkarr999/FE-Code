@@ -5158,7 +5158,7 @@ export class TableCardComponent {
           this.gridstackPolicy,
         );
         this.textTitleElement['1240'].name = this.element?.name;
-        this.paginatorElement['1240'].fValue += 1;
+        // this.paginatorElement['1240'].fValue += 1;
         console.log("Array of object fields is here ", )
         this.handleSoftCodeLogic();
         this.textTitleElement.name = this.element.name;
@@ -5178,6 +5178,7 @@ export class TableCardComponent {
           );
 
           columnKeys.forEach((fieldId: string) => {
+            console.log("Child column keys in columnKeys is here ", structuredClone(this.gridstackPolicy['body'][keys[0]].childs[fieldId]))
             let valueType =
               this.gridstackPolicy['body'][keys[0]].childs[fieldId].valueType;
             let nullValue = EMPTY_VALUES_PER_VALUETYPE[valueType];
@@ -5722,7 +5723,7 @@ export class TableCardComponent {
                   inputValue !== null &&
                   inputValue.length > 0
                 ) {
-                  //console.log('$tablecard in validation of boolean', typeof inputValue);
+                  // console.log('$tablecard in validation of boolean', typeof inputValue);
                   if (inputValue !== 'true' && inputValue !== 'false') {
                     if (errorMsg.length > 0) {
                       errorMsg += `, ${policyItem.name} should be a boolean`;
@@ -7471,13 +7472,15 @@ export class TableCardComponent {
                   inputValue !== null &&
                   inputValue.length > 0
                 ) {
-                  //console.log('$tablecard in validation of boolean', typeof inputValue);
-                  if (inputValue !== 'true' && inputValue !== 'false') {
+                  console.log('$tablecard in validation of boolean', typeof inputValue, inputValue);
+                  if (inputValue.toLowerCase() !== 'true' && inputValue.toLowerCase() !== 'false') {
                     if (errorMsg.length > 0) {
                       errorMsg += `, ${policyItem.name} should be a boolean`;
                     } else {
                       errorMsg += `${policyItem.name} should be a boolean`;
                     }
+                  }else{
+                    row[item] = inputValue.toLowerCase() === 'true' ? true : false
                   }
                 } else if (
                   VALUE_TYPE_ENUM[policyItem.valueType] == 'string' &&

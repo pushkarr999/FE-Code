@@ -75,7 +75,7 @@ export class DateTimePickerComponent
       isVisible:true
     },
     edit: { isEditable: true },
-    fValue: '',
+    fValue: 0,
   };
   public dateTimeInput!: Date | null;
   public dateTimePicker!: Date | null;

@@ -350,7 +350,11 @@ export class DetailViewComponent implements OnInit, OnDestroy {
             this.bodyContainer &&
             this.gridInits == this.numberOfGridsForLoaderInit
           ) {
-            console.log('Stop the loader now', this.timeOutId,this.collectionType);
+            console.log(
+              'Stop the loader now',
+              this.timeOutId,
+              this.collectionType
+            );
             if (this.collectionType == true) {
               let genericGrids = Object.keys(
                 this.entireCommonViewMap?.view?.body
@@ -408,8 +412,8 @@ export class DetailViewComponent implements OnInit, OnDestroy {
     this.hardcodeAffectedSubscription = this.commonService
       .getHardCodeAffected()
       .subscribe((element: any) => {
-        if(this.isMagicModeEnabled)return
-        
+        if (this.isMagicModeEnabled) return;
+
         const delay = element.action == 'load' ? 100 : 0;
 
         (delay ? setTimeout : (fn: any) => fn())(() => {
@@ -551,8 +555,7 @@ export class DetailViewComponent implements OnInit, OnDestroy {
                   });
                   // this.restoreLayoutOfTypePolicy();
                 }, 0);
-              }
-               else if (element.changed == 'rType') {
+              } else if (element.changed == 'rType') {
                 let noCondField = findObjectByKey(
                   this.genericGridsterPolicy['body'],
                   `noCond`
@@ -562,8 +565,8 @@ export class DetailViewComponent implements OnInit, OnDestroy {
                   `source`
                 );
 
-                if(isNotPresent(element.value)){
-                  this.genericdata['source']=null
+                if (isNotPresent(element.value)) {
+                  this.genericdata['source'] = null;
                 }
 
                 if (element.value == '2') {
@@ -606,7 +609,6 @@ export class DetailViewComponent implements OnInit, OnDestroy {
                     key: 'kszxydqfeq',
                   });
                 } else {
-             
                   // noCondField['1240'].isVisible = false;
                   // sourceFields['1240'].isVisible = false;
                   // if (element.type != 'load') {
@@ -632,7 +634,7 @@ export class DetailViewComponent implements OnInit, OnDestroy {
                   if (isNotPresent(oldFormValue)) {
                     this.commonService.setGlobalFormOldValue('commonForm1', {
                       noCond: null,
-                      source:null
+                      source: null,
                     });
                   }
                   this.genericdata['noCond'] = null;
@@ -684,8 +686,7 @@ export class DetailViewComponent implements OnInit, OnDestroy {
                   // this.restoreLayoutOfGenericPolicy();
                   // this.restoreLayoutOfTypePolicy();
                 }, 10);
-              } 
-              else if (element.changed == 'source') {
+              } else if (element.changed == 'source') {
                 const sourceField = findObjectByKey(
                   this.genericGridsterPolicy['body'],
                   'source'
@@ -694,10 +695,10 @@ export class DetailViewComponent implements OnInit, OnDestroy {
                   // return;
                 }
 
-                if(element.action != 'load')
-                this.genericdata['source'] = {
-                  _id: element.value,
-                };
+                if (element.action != 'load')
+                  this.genericdata['source'] = {
+                    _id: element.value,
+                  };
                 const resExprOrIdKeys = [
                   'resExprOrId1',
                   'resExprOrId2',
@@ -713,10 +714,8 @@ export class DetailViewComponent implements OnInit, OnDestroy {
                   );
                   if (isNotPresent(sourceField.fValue)) {
                     resExprOrIdFields.edit.isEditable = false;
-                  } 
-                  else{
+                  } else {
                     resExprOrIdFields.edit.isEditable = true;
-
                   }
                 });
 
@@ -754,7 +753,7 @@ export class DetailViewComponent implements OnInit, OnDestroy {
                     navbarModal?.key?.slice(0, -1) + 'types';
                   resTypeFields.edit.isEditable =
                     navbarModal?.dbConfig?.collectionType;
-                    console.log('navbarModal ', navbarModal, element);
+                  console.log('navbarModal ', navbarModal, element);
 
                   if (element.action != 'load') {
                     resTypeFields.fValue = null;
@@ -825,20 +824,31 @@ export class DetailViewComponent implements OnInit, OnDestroy {
                     this.genericGridsterPolicy['body'],
                     key
                   );
-                  resExprField.edit.isEditable = false
+                  resExprField.edit.isEditable = false;
                   resExprField.relation.expr = `dbConfig.source eq '${navbarModal?.key}'`;
-                  if(key.includes('condExpr')){
-                    resExprField.edit.isEditable=isPresent(element.value);
-                    if(navbarModal?.key=='devices'){
+                  if (key.includes('condExpr')) {
+                    resExprField.edit.isEditable = isPresent(element.value);
+                    if (navbarModal?.key == 'devices') {
                       resExprField.relation.expr = `(dbConfig.source eq '${navbarModal?.key}' or dbConfig.dbType eq 1)'`;
-                      const resTypeKey=findObjectByKey(this.genericGridsterPolicy['body'],'resType'+key.slice(-1))
-                      if(isPresent(resTypeKey.fValue) && resTypeKey.fValue.length>0){
-                        resExprField.relation.expr+= ` and typeId in ['${element.value}','00000000']`
+                      const resTypeKey = findObjectByKey(
+                        this.genericGridsterPolicy['body'],
+                        'resType' + key.slice(-1)
+                      );
+                      if (
+                        isPresent(resTypeKey.fValue) &&
+                        resTypeKey.fValue.length > 0
+                      ) {
+                        resExprField.relation.expr += ` and typeId in ['${element.value}','00000000']`;
                       }
-                      
-                      console.log('NBARMODEL ',navbarModal,resExprField.relation,resExprField.key,resTypeKey.fValue)
-                    }
 
+                      console.log(
+                        'NBARMODEL ',
+                        navbarModal,
+                        resExprField.relation,
+                        resExprField.key,
+                        resTypeKey.fValue
+                      );
+                    }
                   }
                   if (element.action != 'load') {
                     resExprField.fValue = '';
@@ -894,8 +904,8 @@ export class DetailViewComponent implements OnInit, OnDestroy {
                     key
                   );
                   resExprField.relation.source = navbarModal?.key;
-                  resExprField.relation.expr =null;
-                  resExprField.edit.isEditable =isPresent(element.value);
+                  resExprField.relation.expr = null;
+                  resExprField.edit.isEditable = isPresent(element.value);
 
                   console.log('resExprField ', resExprField);
                   if (element.action != 'load') {
@@ -941,10 +951,17 @@ export class DetailViewComponent implements OnInit, OnDestroy {
                   this.genericGridsterPolicy['body'],
                   `resId${index}`
                 );
-                resExpr1Field.edit.isEditable = element.value;
-                resId1Field.edit.isEditable = !element.value;
-
-               
+                let resExprToggleField = findObjectByKey(
+                  this.genericGridsterPolicy['body'],
+                  `resExprOrId${index}`
+                );
+                if (resExprToggleField.edit.isEditable == true) {
+                  resExpr1Field.edit.isEditable = element.value;
+                  resId1Field.edit.isEditable = !element.value;
+                } else {
+                  resExpr1Field.edit.isEditable = false;
+                  resId1Field.edit.isEditable = false;
+                }
 
                 if (element.action != 'load') {
                   resId1Field.fValue = [];
@@ -975,8 +992,6 @@ export class DetailViewComponent implements OnInit, OnDestroy {
                     key: `resId${index}`,
                   });
 
-
-                  
                   resExpr1Field.fValue = '';
                   resExpr1Field['1240'].fValue = '';
 
@@ -1005,9 +1020,6 @@ export class DetailViewComponent implements OnInit, OnDestroy {
                     key: `resExpr${index}`,
                   });
                 }
-
-                
-              
               } else if (element.changed.includes('timeOrSmpl')) {
                 let index = parseInt(
                   (element.changed.match(/\d+$/) || [])[0],
@@ -1023,8 +1035,8 @@ export class DetailViewComponent implements OnInit, OnDestroy {
                 );
                 TimeField['1240'].isVisible = element.value;
                 sampleField['1240'].isVisible = !element.value;
-                TimeField ['1240'].layout.y=9;
-                sampleField['1240'].layout.y=9;
+                TimeField['1240'].layout.y = 9;
+                sampleField['1240'].layout.y = 9;
 
                 // this.restoreLayoutOfGenericPolicy();
               } else if (element.changed == 'uSrc') {
@@ -1068,18 +1080,29 @@ export class DetailViewComponent implements OnInit, OnDestroy {
                   );
                   if (isPresent(element.value)) {
                     resExprField.relation.expr = `dbConfig.source eq '${navbarModal?.key}' and typeId in ['${element.value}','00000000']`;
-                     if(navbarModal?.key=='devices' && key.includes('condExpr')){
+                    if (
+                      navbarModal?.key == 'devices' &&
+                      key.includes('condExpr')
+                    ) {
                       resExprField.relation.expr = `(dbConfig.source eq '${navbarModal?.key}' or dbConfig.dbType eq 1) and typeId in ['${element.value}','00000000']`;
                     }
-                  } else{
-
+                  } else {
                     resExprField.relation.expr = `dbConfig.source eq '${navbarModal?.key}'`;
-                    if(navbarModal?.key=='devices' && key.includes('condExpr')){
-                      resExprField.relation.expr = `(dbConfig.source eq '${navbarModal?.key}' or dbConfig.dbType eq 1)`
+                    if (
+                      navbarModal?.key == 'devices' &&
+                      key.includes('condExpr')
+                    ) {
+                      resExprField.relation.expr = `(dbConfig.source eq '${navbarModal?.key}' or dbConfig.dbType eq 1)`;
                     }
                   }
 
-                    console.log('NBARMODEL ',navbarModal,resExprField.relation,resExprField.key,isPresent(element.value)) 
+                  console.log(
+                    'NBARMODEL ',
+                    navbarModal,
+                    resExprField.relation,
+                    resExprField.key,
+                    isPresent(element.value)
+                  );
                   if (element.action != 'load') {
                     resExprField.fValue = '';
                     resExprField['1240'].fValue = '';
@@ -1154,9 +1177,15 @@ export class DetailViewComponent implements OnInit, OnDestroy {
                     });
                   }
                 });
+              } else if (element.changed == 'status') {
+                let testNowButtonField = findObjectByKey(
+                  this.genericGridsterPolicy['body'],
+                  'testnow'
+                );
+
+                testNowButtonField.edit.isEditable = element.value;
               }
             }
-
 
             if (
               element.changed == 'reprtResSrc' &&
@@ -2811,11 +2840,9 @@ export class DetailViewComponent implements OnInit, OnDestroy {
               console.log('$toggle ResExpr1 ', resExpr1Fields);
             }
 
-
-
             if (
               element.changed == 'datatype' &&
-              (element.type == 'meterlog') &&
+              element.type == 'meterlog' &&
               element.action == 'change'
             ) {
               let paramValField = findObjectByKey(
@@ -2900,7 +2927,7 @@ export class DetailViewComponent implements OnInit, OnDestroy {
               console.log('$toggle paramVal ', paramValField);
             } else if (
               element.changed == 'datatype' &&
-              ( element.type == 'meterlog') &&
+              element.type == 'meterlog' &&
               element.action == 'load'
             ) {
               let paramValField = findObjectByKey(
@@ -2925,9 +2952,6 @@ export class DetailViewComponent implements OnInit, OnDestroy {
               // paramValField = structuredClone(paramValField);
               console.log('$toggle paramVal ', paramValField);
             }
-            
-
-
 
             function findKeyInObject(
               obj: any,
@@ -4210,7 +4234,7 @@ export class DetailViewComponent implements OnInit, OnDestroy {
       gridKey: '',
     });
     clearTimeout(this.timeOutId);
-    this.commonService.resetTabIndexes()
+    this.commonService.resetTabIndexes();
   }
 
   ctaFunctionCaller(element: FieldInterface) {
@@ -4259,7 +4283,7 @@ export class DetailViewComponent implements OnInit, OnDestroy {
             this.sendCommand(element);
             break;
           case 'nextRunAt':
-            this.testRule(element)
+            this.testRule(element);
         }
       }
     }
@@ -4338,30 +4362,43 @@ export class DetailViewComponent implements OnInit, OnDestroy {
       }
     );
   }
-  testRule(element:FieldInterface){
-    const userCredentials=this.commonService.getUserCredentials()
-    let updateData={
+  testRule(element: FieldInterface) {
+    const userCredentials = this.commonService.getUserCredentials();
+    let updateData = {
       orgs_id: userCredentials.orgId,
       users_id: userCredentials.userId,
       roles_id: userCredentials.roleId,
-      collection:'rulejobs',
-      action:1,
-      data:[{
-        'nextRunAt':1,
-        '_id':this.resourceId
-      }]
-    }
-    if(this.resourceId!='addResource'&& this.resourceId!='addRecord'){
-      this.backendService.updateAPI(updateData).subscribe((result:any)=>{
-        let apiResponse = returnAPIStatus(result.data);
-        this.snackBar.openFromComponent(ToasterComponent, showAPIStatus(result.data, result.message));
-      },(error: any) => {
-        //console.log('!! error from updateAPI', error);
-        this.snackBar.openFromComponent(
-          ToasterComponent,
-          showAPIStatus([], error.error.message)
-        );
-      })
+      collection: 'rulejobs',
+      action: 1,
+      data: [
+        {
+          nextRunAt: 1,
+          _id: this.resourceId,
+        },
+      ],
+    };
+    if (this.resourceId != 'addResource' && this.resourceId != 'addRecord') {
+      this.backendService.updateAPI(updateData).subscribe(
+        (result: any) => {
+          let apiResponse = returnAPIStatus(result.data);
+          this.snackBar.openFromComponent(
+            ToasterComponent,
+            showAPIStatus(result.data, result.message)
+          );
+        },
+        (error: any) => {
+          //console.log('!! error from updateAPI', error);
+          this.snackBar.openFromComponent(
+            ToasterComponent,
+            showAPIStatus([], error.error.message)
+          );
+        }
+      );
+    } else {
+      this.snackBar.openFromComponent(
+        ToasterComponent,
+        showAPIStatus([], 'Cannot test a rule before creation')
+      );
     }
   }
   accumulateProperties(data: any): { [key: string]: any } {
@@ -4891,11 +4928,11 @@ export class DetailViewComponent implements OnInit, OnDestroy {
         this.noViewMapFound = false;
       },
       (error) => {
-        console.log('errorINDETAILVIEW',error);
+        console.log('errorINDETAILVIEW', error);
         this.isLoading = false;
 
         this.noViewMapFound = true;
-        redirectToMainIfCollectionAbsent(error,this.route,this.snackBar)
+        redirectToMainIfCollectionAbsent(error, this.route, this.snackBar);
       }
     );
   }
@@ -5326,6 +5363,17 @@ export class DetailViewComponent implements OnInit, OnDestroy {
               this.commonService.setMagicModeLoaderListener(false);
             }
           } else {
+            if (
+              this.data != null &&
+              result.result.data['uniquecode'] == 'UT_LINE9007'
+            ) {
+              this.data['mOp1'] = -1;
+              this.data['mOp2'] = -1;
+              this.data['mOp3'] = -1;
+              this.data['mOp4'] = -1;
+              this.data['mOp5'] = -1;
+              this.data['mOp6'] = -1;
+            }
             this.makePolicy();
             this.commonService.emitGridster(this.gridsterPolicy);
 
@@ -5784,6 +5832,7 @@ export class DetailViewComponent implements OnInit, OnDestroy {
 
   makePolicy() {
     this.gridsterPolicy['header'] = structuredClone(this.viewMap.header) as any;
+
     makeGridsterPolicy(
       this.gridsterPolicy['header'],
       this.fields,
@@ -5958,7 +6007,12 @@ export class DetailViewComponent implements OnInit, OnDestroy {
         this.activatedRoute.snapshot.queryParams
       );
     }
-    console.log('makingPolicy',this.genericGridsterPolicy,structuredClone(this.genericdata),this.genericFields)
+    console.log(
+      'makingPolicy',
+      this.genericGridsterPolicy,
+      structuredClone(this.genericdata),
+      this.genericFields
+    );
     this.genericGridsterPolicy['body'] = structuredClone(
       this.genericViewMap.body
     ) as any;
@@ -5984,8 +6038,8 @@ export class DetailViewComponent implements OnInit, OnDestroy {
 
       let formValues = this.commonService.getGlobalFormValue();
 
-      console.log("ADD RECORD",structuredClone(formValues));
-      
+      console.log('ADD RECORD', structuredClone(formValues));
+
       const differingValue = getNewValuesForDifferingKeys(
         formValues.oldValue,
         formValues.newValue,
@@ -6107,6 +6161,17 @@ export class DetailViewComponent implements OnInit, OnDestroy {
               }
             },
             (error) => {
+              this.isBodyLoading = false;
+              if (this.bodyContainer) {
+                this.bodyContainer.nativeElement.style.opacity = '0';
+                this.bodyContainer.nativeElement.style.display = 'block';
+
+                setTimeout(() => {
+                  this.bodyContainer.nativeElement.style.transition =
+                    'opacity 0.3s ease-in-out';
+                  this.bodyContainer.nativeElement.style.opacity = '1';
+                }, 10); // Small delay to ensure transition works
+              }
               this.snackBar.openFromComponent(
                 ToasterComponent,
                 showAPIStatus([], error.error.message)
@@ -6564,7 +6629,12 @@ export class DetailViewComponent implements OnInit, OnDestroy {
           if (apiResponse.success) {
             //!------THERE WAS FLATTEN HERE, WHICH WAS INCORRECT
             const updatedData = result.data[0].data;
-            console.log('UPDATE API RESULTS ', result,structuredClone(this.genericdata),structuredClone(updatedData));
+            console.log(
+              'UPDATE API RESULTS ',
+              result,
+              structuredClone(this.genericdata),
+              structuredClone(updatedData)
+            );
             this.data = { ...this.data, ...updatedData };
             this.genericdata = { ...this.genericdata, ...updatedData };
             if (this.viewMap) {

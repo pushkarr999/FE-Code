@@ -159,9 +159,9 @@ export class SeeMoreModalComponent {
 
   ngOnInit() {
     this.fValueCount = this.data.fValueCount;
-    if(this.data?.fType==7){
-      if(typeof this.data.fValue=='object'){
-        this.data.fValue=this.data.fValue['_id']
+    if (this.data?.fType == 7 && this.data.fValue != null) {
+      if (typeof this.data?.fValue == 'object') {
+        this.data.fValue = this.data.fValue['_id'];
       }
     }
     if (this.data.fValue == null) this.fValueCount = 0;
@@ -486,7 +486,10 @@ export class SeeMoreModalComponent {
               name: value,
               check: true,
             }));
-            console.log("This is the data in seemoremodal",structuredClone(this.data))
+          console.log(
+            'This is the data in seemoremodal',
+            structuredClone(this.data)
+          );
           //removing older query and setting proper query for changed fvalue
           if (!isGetParam) {
             const index =
@@ -519,7 +522,10 @@ export class SeeMoreModalComponent {
               name: value,
               check: true,
             }));
-            console.log("This is the data in seemoremodal",structuredClone(this.data))
+          console.log(
+            'This is the data in seemoremodal',
+            structuredClone(this.data)
+          );
           //removing older query and setting proper query for changed fvalue
           if (!isGetParam) {
             const index =
@@ -538,7 +544,7 @@ export class SeeMoreModalComponent {
               this.data?.fValue.map((item: any) => {
                 return `'${item._id}'`;
               }).length > 0
-            ) 
+            )
               this.data.apiInput.fields.listTable.query += ` and _id nin [${this.data?.fValue.map(
                 (item: any) => {
                   return `'${item._id}'`;

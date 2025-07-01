@@ -156,9 +156,10 @@ export class TableGroupByComponent {
 
     // to recursively load previously selected gorupbys when coming back from another page
     let selected = this.commonService.getGroupbySelected();
-    if (Object.keys(selected.selectedTree).length > 0) {
+    if (Object.keys(selected.selectedTree).length > 0 && Array.isArray(this.dataSource) && this.dataSource.length>0 ) {
       //also update selectedtree
       this.selectedTree = selected.selectedTree;
+      console.log('getselectaedGroups before', selected.selectedTree,Object.keys(selected.selectedTree).length > 0)
       this.getSelectedGroups(this.dataSource, selected.selectedTree);
     }
   }
@@ -491,7 +492,7 @@ export class TableGroupByComponent {
           });
 
           const listTable = result.result.data.listTable;
-          listTable.forEach((fV: any, index: number) => {
+          listTable?.forEach((fV: any, index: number) => {
             Object.values(this.childs).forEach((col) => {
               const valueReturn = parseTypeSelectionAndM2MField(col, fV, true);
               fV[col.key as string] = valueReturn;
@@ -1040,7 +1041,7 @@ export class TableGroupByComponent {
   setAutoScroll($group: IGroupBy) {
     setTimeout(() => {
       // const panel = this.expansionPanels.toArray()[index].nativeElement;
-      const panel = document.getElementById($group.g_id);
+      const panel = document.getElementById($group?.g_id);
       this.scrollToPanel(panel as HTMLElement);
       console.log('panel', panel, $group);
 
@@ -1342,6 +1343,8 @@ export class TableGroupByComponent {
   //to load the data using data source and selected structure
   getSelectedGroups(data: any[], selected: any) {
     this.isGroupbyLoading = true;
+
+    console.log('inside getselectedGroups',data,selected)
 
     for (const index in selected) {
       const i = +index;

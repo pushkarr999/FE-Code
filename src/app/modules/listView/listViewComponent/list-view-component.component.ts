@@ -280,6 +280,17 @@ export class ListViewComponent implements OnInit {
               this.sourceFieldView = navbarPolicy['body'][this.tabId]
                 .fieldviews_id as string;
             }
+
+            // alternative to finding sourceFieldview, checking clicked navbar field and matching with tab id
+            if (!this.sourceFieldView) {
+              const currentModel = this.commonService.getClickedNavbarField();
+              this.sourceFieldView = currentModel?.fieldviews_id;
+              console.log(
+                'soruceFieldviews after',
+                this.sourceFieldView,
+                currentModel
+              );
+            }
           }
         }
         //re-init flag when route params are changed
@@ -337,7 +348,7 @@ export class ListViewComponent implements OnInit {
     this.applyFilterSubscription = this.commonService
       .getApplyFilterListener()
       .subscribe((obj1) => {
-        console.log('Obj of applyFilterSubscription ', obj1);
+        // console.trace('Obj of applyFilterSubscription ', obj1);
         if (obj1[this.sourceFieldView]) {
           const obj = obj1[this.sourceFieldView];
           obj.groupBy.length > 0
@@ -1648,6 +1659,8 @@ export class ListViewComponent implements OnInit {
               collection: this.collection,
               resourceIds: resourceIds,
             };
+            this.isListViewLoading = true;
+            this.tableLoading = true;
             this.backendService.delete(tableItemstobeDeleted).subscribe(
               (deleteResult) => {
                 let errorCount = 0;
@@ -1685,14 +1698,22 @@ export class ListViewComponent implements OnInit {
                   } deleted successfully`;
                   this.applyFilter(this.filterObject);
                   // console.log('');
-                  if(successCount==this.apiData[this.tableKeys[0].key].length){
-                    this.activePage-=1
-                    this.activePage=this.activePage<=0?0:this.activePage
+                  if (
+                    successCount == this.apiData[this.tableKeys[0].key].length
+                  ) {
+                    this.activePage -= 1;
+                    this.activePage =
+                      this.activePage <= 0 ? 0 : this.activePage;
                   }
                 }
+                this.isListViewLoading = false;
+                this.tableLoading = false;
+
                 this.snackBar.openFromComponent(ToasterComponent, toasterData);
               },
               (error) => {
+                this.isListViewLoading = false;
+                this.tableLoading = true;
                 console.log('Error while deleting');
                 let toasterData: IToaster = {
                   duration: 5000,

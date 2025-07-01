@@ -68,6 +68,7 @@ import {
   addUnits,
   areObjectsEqual,
   fieldValidationAccordingToValueType,
+  addUnitsAndReturnValue,
 } from 'src/app/utilities/helpers';
 import FieldInterface from 'src/app/utilities/interfaces/field.interface';
 import ViewMapInterface from 'src/app/utilities/interfaces/viewMap.interface';
@@ -427,6 +428,23 @@ export class FormBuilderComponent implements OnInit, OnChanges {
           ) {
             this.commonService.setHardwareFormDisable(false);
             this.stopInprTimeout = false;
+          } else if (
+            this.fetchCalledFromThisInstance &&
+            !this.stopInprTimeout &&
+            !hasMatch
+          ) {
+            this.commonService.setHardwareFormDisable(false);
+            this.stopInprTimeout = false;
+            this.snackBar.openFromComponent(ToasterComponent, {
+              duration: 5000,
+              horizontalPosition: 'start',
+              verticalPosition: 'bottom',
+              data: {
+                isError: true,
+                title: 'Error',
+                message: 'No Response received',
+              },
+            });
           }
           // }
         } else if (socketData.inpr == 1) {
@@ -901,6 +919,8 @@ export class FormBuilderComponent implements OnInit, OnChanges {
             }
 
             if (Object.keys(data).length > 0) {
+              this.commonService.setMagicModeLoaderListener(true);
+
               this.backendService.delete(data).subscribe(
                 (result) => {
                   //console.log('!! response from delete', result);
@@ -989,6 +1009,8 @@ export class FormBuilderComponent implements OnInit, OnChanges {
                           //     // );
                           // }
                           // this.notifyMain();
+                          this.commonService.setMagicModeLoaderListener(false);
+
                           this.snackBar.openFromComponent(
                             ToasterComponent,
                             showAPIStatus(
@@ -998,6 +1020,8 @@ export class FormBuilderComponent implements OnInit, OnChanges {
                             )
                           );
                         } else {
+                          this.commonService.setMagicModeLoaderListener(false);
+
                           this.snackBar.openFromComponent(
                             ToasterComponent,
                             showAPIStatus(
@@ -1008,6 +1032,8 @@ export class FormBuilderComponent implements OnInit, OnChanges {
                         }
                       },
                       (error: any) => {
+                        this.commonService.setMagicModeLoaderListener(false);
+
                         //console.log('!! error from updateAPI', error);
                         this.snackBar.openFromComponent(
                           ToasterComponent,
@@ -3791,6 +3817,7 @@ export class FormBuilderComponent implements OnInit, OnChanges {
       }
     );
   }
+
   onRefresh() {
     //console.log('Inside onrefresh');
     // this.commonService.changePage(0);
@@ -3812,6 +3839,7 @@ export class FormBuilderComponent implements OnInit, OnChanges {
     this.getViewData(fieldKeys);
     this.fetchCalledFromThisInstance = true;
   }
+
   getViewData(fieldKeys: any) {
     const userCredentials = this.commonService.getUserCredentials();
     const readSource = isNotPresent(this.element.readSource)
@@ -3862,30 +3890,34 @@ export class FormBuilderComponent implements OnInit, OnChanges {
               result.result.data['magicModal' + key] = result.result.data[key];
             });
           }
-          // Object.keys(this.gridsterPolicy).forEach((gridKey: string) => {
-          //   let parsedValues: any = structuredClone(
-          //     parseTypeSelectionAndM2MField(
-          //       this.gridsterPolicy[gridKey],
-          //       result.result.data || {},
-          //     ),
-          //   );
-          //   this.gridsterPolicy[gridKey].fValue = parsedValues;
-          //   console.log("This is the parsedValue in form builder on refresh",parsedValues)
-          //   // this.gridsterPolicy[gridKey].valueOptions = parsedValues.valueOptions
+          Object.keys(this.gridsterPolicy).forEach((gridKey: string) => {
+            let parsedValues: any = structuredClone(
+              parseTypeSelectionAndM2MField(
+                this.gridsterPolicy[gridKey],
+                result.result.data || {}
+              )
+            );
+            this.gridsterPolicy[gridKey].fValue = parsedValues;
+            console.log(
+              'This is the parsedValue in form builder on refresh',
+              parsedValues
+            );
+            // this.gridsterPolicy[gridKey].valueOptions = parsedValues.valueOptions
 
-          //   // this.gridsterPolicy = {
-          //   //   ...this.gridsterPolicy, // spread the current gridsterPolicy to maintain other properties
-          //   //   [gridKey]: {
-          //   //     ...this.gridsterPolicy[gridKey], // spread the specific gridKey object to maintain other properties
-          //   //     fValue: parseTypeSelectionAndM2MField(
-          //   //       this.gridsterPolicy[gridKey],
-          //   //       result.result.data
-          //   //     )
-          //   //   }
-          //   // }
+            // this.gridsterPolicy = {
+            //   ...this.gridsterPolicy, // spread the current gridsterPolicy to maintain other properties
+            //   [gridKey]: {
+            //     ...this.gridsterPolicy[gridKey], // spread the specific gridKey object to maintain other properties
+            //     fValue: parseTypeSelectionAndM2MField(
+            //       this.gridsterPolicy[gridKey],
+            //       result.result.data
+            //     )
+            //   }
+            // }
 
-          //   // result.result.data[this.gridsterPolicy[gridKey].key + ''];
-          // });
+            // result.result.data[this.gridsterPolicy[gridKey].key + ''];
+          });
+
           makeGridsterPolicy(
             this.gridsterPolicy,
             result.result.fields,
@@ -3896,6 +3928,9 @@ export class FormBuilderComponent implements OnInit, OnChanges {
             0,
             this.commonService
           );
+
+          this.updateDataFromBackend = result.result.data;
+
           const transformedData: Record<string, any> = {};
           Object.keys(result.result.data).forEach((key) => {
             const matchedEntry: any = Object.values(
@@ -3908,18 +3943,12 @@ export class FormBuilderComponent implements OnInit, OnChanges {
               transformedData[key] = result.result.data[key]; // Keep original if not found in policy
             }
           });
+
           console.log(
-            'Logging gridsterpolicy and result data for checking form value',
-            structuredClone(this.gridsterPolicy),
-            result.result.data
+            'RESULT DATA RECEIVED',
+            structuredClone(result.result.data)
           );
 
-          // Object.keys(transformedData|| {}).forEach((dkey) => {
-          //   this.dropDownSelectionChanged(
-          //     { value: transformedData[dkey] },
-          //     dkey,
-          //   );
-          // });
           Object.keys(result.result.data || {}).forEach((dkey) => {
             let value: any | null = null;
             for (let gPolicy in this.gridsterPolicy) {
@@ -3927,12 +3956,20 @@ export class FormBuilderComponent implements OnInit, OnChanges {
                 value = this.gridsterPolicy[gPolicy].fValue;
               }
             }
+            console.log(
+              'DROPDOWN VALUE CHANGED',
+              value,
+              structuredClone(value),
+              dkey,
+              structuredClone(this.gridsterPolicy)
+            );
+
             this.dropDownSelectionChanged(
               { value: value != null ? value : result.result.data[dkey] },
               dkey
             );
           });
-          // this.addControls();
+
           const resultData = result.result.data;
           const resultKeys = Object.keys(resultData || {});
           for (let resultKey of resultKeys) {
@@ -3981,9 +4018,23 @@ export class FormBuilderComponent implements OnInit, OnChanges {
           // 'with',structuredClone( newValue[this.element.childs[ch].key as string]), structuredClone(newValue));
           this.element.childs[ch].fValue =
             newValue[this.element.childs[ch].key as string];
+
           if (!!this.element.childs[ch]['1240']) {
-            this.element.childs[ch]['1240'].fValue =
-              newValue[this.element.childs[ch].key as string];
+            //HAD TO DO THIS BECAUSE IT WAS CREATING PROBLEMS IN SOCKET, INTERMITTENTLY DATA WAS DISAPPEARING
+            if (
+              this.element.childs[ch]['1240'].valRepresentation == 60 &&
+              typeof newValue[this.element.childs[ch].key as string] != 'object'
+            ) {
+              this.element.childs[ch]['1240'].fValue = {
+                value: newValue[this.element.childs[ch].key as string],
+              };
+              this.element.childs[ch].fValue = {
+                value: newValue[this.element.childs[ch].key as string],
+              };
+            } else {
+              this.element.childs[ch]['1240'].fValue =
+                newValue[this.element.childs[ch].key as string];
+            }
           }
         }
       }
@@ -3997,9 +4048,12 @@ export class FormBuilderComponent implements OnInit, OnChanges {
   // Handler for selection change event
   dropDownSelectionChanged(event: any, key: string) {
     // Update the FormArray value if needed
+
     this.fieldsFormArray.controls.forEach((ctrl: any) => {
       const controlByKey = ctrl.controls[key];
       if (!!controlByKey) {
+        console.log('DROPDOWN VALUE CHANGED', controlByKey, event.value);
+
         controlByKey.setValue(event.value);
       }
     });
@@ -4024,61 +4078,69 @@ export class FormBuilderComponent implements OnInit, OnChanges {
 
   startTimer(type: string) {
     this.clearTimeout();
-    this.hardwareTimeoutSubscription = timer(10000).subscribe(() => {
-      if (type === 'save') {
-        this.isLoading = false;
-      } else {
-        this.isBodyLoading = false;
-      }
-      console.log('$socket fetched error');
-      this.commonService.setHardwareFormDisable(false);
-      if (!this.stopInprTimeout && this.fetchCalledFromThisInstance) {
-        this.fetchCalledFromThisInstance = false;
-        // this.stopInprTimeout=true
-        const updatedkeys = Object.keys(this.updateDataFromBackend);
-        // updatedkeys.forEach((key: string) => {
-        // form
-        this.getObjectValues(this.gridsterPolicy).forEach(
-          (field: FieldInterface) => {
-            field.fValue = this.updateDataFromBackend[field.key + ''];
-            field['1240'].fValue = this.updateDataFromBackend[field.key + ''];
-            console.log(
-              ' updateDataFromBackend ',
-              field.key,
-              this.updateDataFromBackend,
-              field
-            );
-          }
-        );
-        this.commonService.setGlobalFormNewValue(
-          this.element.key + '',
-          this.updateDataFromBackend
-        );
-        // this.fieldsFormArray.value.forEach((field:any)=>{
-        //   const key=Object.keys(field);
-        //   field = {
-        //     [key[0]]: this.updateDataFromBackend[key[0]]
-        //   };
-        // })
-        this.fieldsFormArray.controls.forEach((value: any, index: number) => {
-          const key = Object.keys(value.controls)[0];
-          console.log('updateDataFromBackend ', key);
-          value.controls[key].setValue(this.updateDataFromBackend[key]);
-        });
-        // });
+    this.hardwareTimeoutSubscription = timer(FORM_INPR_FIELD_TIMEOUT).subscribe(
+      () => {
+        if (type === 'save') {
+          this.isLoading = false;
+        } else {
+          this.isBodyLoading = false;
+        }
+        console.log('$socket fetched error');
+        this.commonService.setHardwareFormDisable(false);
+        if (!this.stopInprTimeout && this.fetchCalledFromThisInstance) {
+          this.fetchCalledFromThisInstance = false;
+          // this.stopInprTimeout=true
+          const updatedkeys = Object.keys(this.updateDataFromBackend);
+          // updatedkeys.forEach((key: string) => {
+          // form
+          let updatedUnits: any = {};
+          this.getObjectValues(this.gridsterPolicy).forEach(
+            (field: FieldInterface) => {
+              field.fValue = this.updateDataFromBackend[field.key + ''];
+              field['1240'].fValue = this.updateDataFromBackend[field.key + ''];
+              let value = addUnitsAndReturnValue(field);
 
-        this.snackBar.openFromComponent(ToasterComponent, {
-          duration: 5000,
-          horizontalPosition: 'start',
-          verticalPosition: 'bottom',
-          data: {
-            isError: true,
-            title: 'Error',
-            message: 'No Response received.',
-          },
-        });
+              if (value != this.updateDataFromBackend[field.key + '']) {
+                field.fValue = value;
+                field['1240'].fValue = value;
+                updatedUnits[field.key + ''] = value;
+              }
+            }
+          );
+          this.commonService.setGlobalFormNewValue(
+            this.element.key + '',
+            this.updateDataFromBackend
+          );
+          // this.fieldsFormArray.value.forEach((field:any)=>{
+          //   const key=Object.keys(field);
+          //   field = {
+          //     [key[0]]: this.updateDataFromBackend[key[0]]
+          //   };
+          // })
+          this.fieldsFormArray.controls.forEach((value: any, index: number) => {
+            const key = Object.keys(value.controls)[0];
+            console.log('updateDataFromBackend ', key);
+            if (updatedUnits.hasOwnProperty(key)) {
+              value.controls[key].setValue(updatedUnits[key]);
+            } else {
+              value.controls[key].setValue(this.updateDataFromBackend[key]);
+            }
+          });
+          // });
+
+          this.snackBar.openFromComponent(ToasterComponent, {
+            duration: 5000,
+            horizontalPosition: 'start',
+            verticalPosition: 'bottom',
+            data: {
+              isError: true,
+              title: 'Error',
+              message: 'No Response received.',
+            },
+          });
+        }
       }
-    });
+    );
   }
 
   clearTimeout() {

@@ -75,7 +75,7 @@ export class ToggleComponent
     if (this.tableInput != undefined) {
       this.element = structuredClone(this.element);
 
-      this.element.fValue = structuredClone(this.tableInput);
+      this.element.fValue = typeof this.tableInput === 'string' ? this.tableInput.toLowerCase() == 'true' : structuredClone(this.tableInput);
     }
 
     //!WHAT WAS THIS USED FOR
@@ -90,7 +90,7 @@ export class ToggleComponent
       this.tableInput == undefined
     ) {
       // console.log('$toggleOnInit yes', this.element, toggleValue, this.inDashboard);
-      this.element.fValue = toggleValue;
+      this.element.fValue = typeof toggleValue === 'string' ? (toggleValue as string).toLowerCase() == 'true' : toggleValue;
     }
 
     let developerMode = this.commonService.getDeveloperMode();
@@ -104,7 +104,7 @@ export class ToggleComponent
       this.element.key == 'developerToggle' &&
       this.element['dbConfig']?.source == 'navbars'
     ) {
-      this.element.fValue = developerMode;
+      this.element.fValue = typeof developerMode === 'string' ? (developerMode as string).toLowerCase() == 'true' : developerMode;
     }
 
     //Set the value of caption label
@@ -210,9 +210,9 @@ export class ToggleComponent
   ngOnChanges(changes: SimpleChanges) {
     // console.log("CHANGE HAS TRIGGERED");
     if (changes['tableInput'] != undefined) {
-      this.element.fValue = changes['tableInput'].currentValue;
+      this.element.fValue = typeof changes['tableInput'].currentValue === 'string' ? changes['tableInput'].currentValue.toLowerCase() === 'true' : changes['tableInput'].currentValue;
     } else {
-      this.element.fValue = this.element.fValue;
+      this.element.fValue = typeof this.element.fValue === 'string' ? this.element.fValue === 'true' : this.element.fValue;
       if (!this.runAffectedOnce) {
         this.runAffectedOnce = true;
         this.commonService.setHardCodeAffected({
@@ -234,7 +234,7 @@ export class ToggleComponent
   }
   valueChanged(value: boolean) {
     // console.log('$toggle change ');
-    this.element.fValue = value;
+    this.element.fValue = typeof value === 'string' ? (value as string).toLowerCase() === 'true' : value;
     this.commonService.setHardCodeAffected({
       changed: this.element.key,
       type: this.element.type,
@@ -272,9 +272,9 @@ export class ToggleComponent
     // console.log("CHANGE HAS TRIGGERED");
 
     if (this.tableInput != undefined) {
-      this.element.fValue = structuredClone(this.tableInput);
+      this.element.fValue = typeof this.tableInput === 'string' ? this.tableInput.toLowerCase() === 'true' : structuredClone(this.tableInput);
     } else {
-      this.element.fValue = input;
+      this.element.fValue = typeof input === 'string' ? input.toLowerCase() === 'true' : input;
     }
     if (this.element['1240'] && !!this.element['1240'].visibility) {
       const visibility = this.element['1240'].visibility;

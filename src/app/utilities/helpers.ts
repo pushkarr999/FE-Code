@@ -1112,7 +1112,7 @@ export const makeHeaderPolicy = (
   collection?: any,
   BodyPolicy?: { [key: string]: FieldInterface },
   viewType?: number,
-  commonService?: CommonService,
+  commonService?: CommonService
 ) => {
   console.log(
     '$MAKE HEADER POLICY ',
@@ -1125,7 +1125,7 @@ export const makeHeaderPolicy = (
     activePage
   );
 
-  if (data) data['toggleEditMode'] = false;
+  // if (data) data['toggleEditMode'] = false;
 
   const policyKeys = Object.keys(policy);
   const navbarModals = commonService?.getNavbarFieldsData();
@@ -1141,7 +1141,6 @@ export const makeHeaderPolicy = (
   // );
   policyKeys.forEach((fieldId: string) => {
     let field: FieldInterface = policy[fieldId];
-
     let key = field.key;
     if (key?.includes('searchBox')) {
       key = 'searchBox';
@@ -1151,12 +1150,14 @@ export const makeHeaderPolicy = (
       console.log('key?.slice(0,-8)+', key?.slice(0, -8) + '');
       field = { ...field, ...fieldViews[key?.slice(0, -8) + ''] };
     }
+    // console.log("This is the key on formation of function", structuredClone(field))
 
     field.fValue = data[key + ''];
     console.log(
       '$FIVLWIS ',
       key?.includes('save') && key !== 'saveDashboard',
-      key
+      key,
+      field
     );
     if (key?.includes('paginator')) {
       field.itemCount = resourceCount;
@@ -1287,9 +1288,9 @@ export const makeHeaderPolicy = (
         ...(field as any).childs[childKeys[0]],
         ...fieldViews['removeButton'],
       };
-    } else if (key === 'toggleEditMode' && data[key] === null) {
+    } else if (key === 'toggleEditMode' && data[key] == null) {
       console.log('We are setting toggle value', field);
-      field.fValue = false; // Set to false when null
+      field.fValue = commonService?.getEditModeToggle(); // Set to false when null
     } else if (key === 'toggleEditMode') {
       const widgetModal = navbarModals?.find((modal) => {
         return modal.key == 'widgets';
@@ -1303,10 +1304,12 @@ export const makeHeaderPolicy = (
       if (!field.edit?.isEditable) field.disabled_tooltip = `Access Forbidden.`;
       console.log('relatedMoalrelatedMoal ', field.edit);
     }
+
     policy[fieldId] = field;
     // return policy
   });
 };
+
 export const makeGridsterPolicy = (
   policy: { [key: string]: FieldInterface },
   fields: FieldInterface[] = [],
@@ -1718,12 +1721,22 @@ export const makeGridsterPolicy = (
     let developerMode = commonService?.getDeveloperMode();
     if (developerMode == false) {
       let typesKeys: any = commonService?.getTypesNavbarFields();
-      if (typesKeys?.includes(policy[element].key)) {
+      if (
+        typesKeys?.includes(policy[element].key) ||
+        policy[element].key == 'fields' ||
+        policy[element].key == 'fieldviews' ||
+        policy[element].key == 'viewmaps'
+      ) {
         policy[element]['1240'].isVisible = false;
       }
     } else {
       let typesKeys: any = commonService?.getTypesNavbarFields();
-      if (typesKeys?.includes(policy[element].key)) {
+      if (
+        typesKeys?.includes(policy[element].key) ||
+        policy[element].key == 'fields' ||
+        policy[element].key == 'fieldviews' ||
+        policy[element].key == 'viewmaps'
+      ) {
         policy[element]['1240'].isVisible = true;
       }
     }
@@ -1751,7 +1764,7 @@ export const makeGridsterPolicy = (
 
   for (let element in policy) {
     const field: any = policy[element];
-    // console.log('This is the field in makeGridsterPolicy', field);
+    console.log('This is the field in makeGridsterPolicyss', field, field.key);
     if (
       field?.['1240']?.valRepresentation === 14 &&
       field?.childs &&
@@ -1765,12 +1778,15 @@ export const makeGridsterPolicy = (
         policy[element].childs as any
       ).every((child: any) => child?.['1240']?.isVisible === false);
 
+      console.log('allchildsinvi', allChildsInvisible, field.key, field);
       if (allChildsInvisible) {
         field['1240'].isVisible = false;
       }
+    } else if (field?.childs && Object.keys(field.childs).length == 0) {
+      field['1240'].isVisible = false;
     }
   }
-  if (parentGridKey == 'genericBody') console.log('makingpolicysa', policy);
+  // if (parentGridKey == 'genericBody') console.log('makingpolicysa', policy);
 
   return policy;
 };
@@ -1837,9 +1853,77 @@ export function addUnits(field: FieldInterface) {
     } else {
       field.fValue = value;
     }
-    // console.log('$USE UNIT final value else', value);
   }
+  console.log('$USE UNIT final value else', value);
 }
+
+export function addUnitsAndReturnValue(field: FieldInterface): any {
+  console.log('$USE UNIT', field, (field as any)?.unit);
+  let value = structuredClone(field.fValue);
+
+  // if((value != null || value != undefined ) && typeof value == 'object' && value.hasOwnProperty('value')){
+  //   if(value.value == null){
+  //     value.value = ''
+  //   }
+  // }
+  if (
+    isPresent((field as any)?.unit?.condition?.expr) &&
+    typeof (field as any)?.unit?.condition?.expr === 'string' &&
+    (field as any)?.unit?.condition?.expr &&
+    isPresent(field.fValue) &&
+    (field as any)?.unit?.autoScalling
+  ) {
+    const data = field.fValue;
+    value = evaluateFunction((field as any)?.unit?.condition?.expr, data, []);
+  } else if (isPresent((field as any)?.unit?.value) && isPresent(value)) {
+    // Ensure we extract the numeric part if `value` is an object
+
+    if (typeof value === 'object' && value.hasOwnProperty('value')) {
+      value = value.value; // Extract the number before concatenation
+    }
+    value = value + ' ' + (field as any)?.unit?.value;
+  }
+
+  if (isPresent((field as any)?.unit?.resolution) && isPresent(value)) {
+    value = limitDecimalInString(
+      typeof value === 'object' && isPresent(value.value)
+        ? value.value + ''
+        : value + '',
+      (field as any)?.unit?.resolution
+    );
+  }
+
+  // console.log('$USE UNIT', structuredClone(value));
+  if (typeof field.fValue == 'object') {
+    field.fValue = {};
+    if (value != undefined && value != null) {
+      // console.log('$USE UNIT', structuredClone(value));
+      if (typeof value === 'object' && isPresent(value?.value)) {
+        // console.log('$USE UNIT', structuredClone(value));
+        if (isPresent(value?.value)) {
+          field.fValue['value'] = value?.value;
+        }
+      } else {
+        field.fValue = {};
+        field.fValue['value'] = value;
+      }
+    } else {
+      // console.log('$USE UNIT', structuredClone(value));
+      field.fValue = {};
+      field.fValue['value'] = value;
+    }
+  } else {
+    if (field['1240']?.valRepresentation == 60) {
+      field.fValue = {
+        value: value,
+      };
+    } else {
+      field.fValue = value;
+    }
+  }
+  return value;
+}
+
 export function limitDecimalInString(input: string, decimalPlaces: number) {
   // Match the number part and the unit part from the input string
   const match = input.match(/^(\d*\.?\d+)\s*(\D+)$/);

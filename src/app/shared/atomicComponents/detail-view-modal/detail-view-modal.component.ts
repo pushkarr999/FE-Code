@@ -242,7 +242,7 @@ export class DetailViewModalComponent implements OnInit, OnDestroy {
     public dialogRef: MatDialogRef<DetailViewModalComponent>,
     private backendService: BackendService,
     private snackBar: MatSnackBar,
-    @Inject(MAT_DIALOG_DATA) public dialogData: any,
+    @Inject(MAT_DIALOG_DATA) public dialogData: any
   ) {}
 
   ngOnDestroy(): void {
@@ -252,9 +252,9 @@ export class DetailViewModalComponent implements OnInit, OnDestroy {
     this.commonService.setPreviewOpenedStatus(true);
     this.commonService.setWidgetOptions({}, 'readResource');
     this.commonService.resetGlobalFormValue();
-    this.commonService.setViewInformation([],[],{},false)
-    this.commonService.setViewInformation([],[],{},true)
-    this.commonService.resetTabIndexes()
+    this.commonService.setViewInformation([], [], {}, false);
+    this.commonService.setViewInformation([], [], {}, true);
+    this.commonService.resetTabIndexes();
   }
   ngOnInit(): void {
     let modelFields = this.commonService.getNavbarFieldsData();
@@ -314,13 +314,13 @@ export class DetailViewModalComponent implements OnInit, OnDestroy {
               'affected triggered hardcode',
               structuredClone(element),
               /^src\d+$/.test(element.changed),
-              WIDGET_AFFECTED_KEYS.includes(element.type),
+              WIDGET_AFFECTED_KEYS.includes(element.type)
             );
 
             function findKeyInObject(
               obj: any,
               key: string,
-              maxDepth = 2,
+              maxDepth = 2
             ): [any, boolean] {
               // Check top-level keys first
               if (obj.hasOwnProperty(key)) {
@@ -334,7 +334,7 @@ export class DetailViewModalComponent implements OnInit, OnDestroy {
                     const [foundValue, found] = findKeyInObject(
                       obj[prop],
                       key,
-                      maxDepth - 1,
+                      maxDepth - 1
                     );
                     if (found) {
                       return [foundValue, true];
@@ -1179,13 +1179,13 @@ export class DetailViewModalComponent implements OnInit, OnDestroy {
             //     }
             //   }
             // }
-            if(!this.isMagicModeEnabled)
-            processWidgetAffecteds(
-              element,
-              this.gridsterPolicy,
-              this.commonService,
-              this.data,
-            );
+            if (!this.isMagicModeEnabled)
+              processWidgetAffecteds(
+                element,
+                this.gridsterPolicy,
+                this.commonService,
+                this.data
+              );
             // console.log('BEFORE', structuredClone(this.gridsterPolicy['body']));
 
             // setTimeout(() => {
@@ -1203,14 +1203,14 @@ export class DetailViewModalComponent implements OnInit, OnDestroy {
       .pipe(
         filter((element: string) => {
           return element != undefined && element.includes('container');
-        }),
+        })
       )
       .subscribe((element: string) => {
         console.log(
           '$GRIDINIT ',
           element,
           this.gridInits,
-          this.numberOfGridsForLoaderInit,
+          this.numberOfGridsForLoaderInit
         );
         if (element == 'containerInit') {
           this.numberOfGridsForLoaderInit += 1;
@@ -1226,13 +1226,13 @@ export class DetailViewModalComponent implements OnInit, OnDestroy {
             console.log('Stop the loader now', this.timeOutId);
             if (this.collectionType == true) {
               let genericGrids = Object.keys(
-                this.entireCommonViewMap?.view?.body,
+                this.entireCommonViewMap?.view?.body
               ).length;
 
               let typeSpecificGrids = 0;
               if (this.entireTypeViewMap) {
                 typeSpecificGrids = Object.keys(
-                  this.entireTypeViewMap?.view?.body,
+                  this.entireTypeViewMap?.view?.body
                 ).length;
               }
               if (
@@ -1312,7 +1312,7 @@ export class DetailViewModalComponent implements OnInit, OnDestroy {
   }
   findMatchingFields(
     policy: { [key: string]: FieldInterface },
-    keys: string[],
+    keys: string[]
   ): { [key: string]: FieldInterface }[] {
     let result: { [key: string]: FieldInterface }[] = []; // Result is now an array of objects
 
@@ -1354,9 +1354,16 @@ export class DetailViewModalComponent implements OnInit, OnDestroy {
     const differingValue = getNewValuesForDifferingKeys(
       formValues.oldValue,
       formValues.newValue,
-      false,
+      false
     );
     console.log('This is the widget type id', differingValue);
+    const resourceType = this.commonService.getResourceType();
+    if (
+      differingValue['widgettypes_id'] &&
+      differingValue['widgettypes_id'] != resourceType
+    ) {
+      differingValue['widgettypes_id'] = resourceType;
+    }
     if (
       differingValue?.uniquecode &&
       differingValue.uniquecode != 'UT_PIE 2861'
@@ -1366,11 +1373,11 @@ export class DetailViewModalComponent implements OnInit, OnDestroy {
     let keys = Object.keys(differingValue);
     let matchingFields = this.findMatchingFields(
       this.genericGridsterPolicy['body'],
-      keys,
+      keys
     );
     if (keys.length > 0) {
       matchingFields = matchingFields.concat(
-        this.findMatchingFields(this.gridsterPolicy['body'], keys),
+        this.findMatchingFields(this.gridsterPolicy['body'], keys)
       );
     }
     let errorMsg = FAILURE;
@@ -1387,7 +1394,7 @@ export class DetailViewModalComponent implements OnInit, OnDestroy {
           policyItem,
           differingValue,
           key,
-          this.snackBar,
+          this.snackBar
         );
         if (errorMsg === FAILURE) return;
       }
@@ -1400,7 +1407,7 @@ export class DetailViewModalComponent implements OnInit, OnDestroy {
         console.log(
           'DLEELLELELE ',
           this.genericdata['uniqueCode'],
-          this.data['uniquecode'],
+          this.data['uniquecode']
         );
         valueKeys.forEach((key) => {
           if (
@@ -1437,7 +1444,7 @@ export class DetailViewModalComponent implements OnInit, OnDestroy {
         this.backendService.write(updateData).subscribe(
           (result: any) => {
             // this.commonService.setViewInformation([],[],{},true)
-       
+
             let apiResponse = returnAPIStatus(result.data);
             if (apiResponse.success) {
               let error = false;
@@ -1447,7 +1454,7 @@ export class DetailViewModalComponent implements OnInit, OnDestroy {
                   error = true;
                   this.snackBar.openFromComponent(
                     ToasterComponent,
-                    showAPIStatus([], d.message, 'write'),
+                    showAPIStatus([], d.message, 'write')
                   );
                 }
               });
@@ -1459,12 +1466,12 @@ export class DetailViewModalComponent implements OnInit, OnDestroy {
                 if (developerMode == true && developerAccess == false) {
                   developerMode = false;
                   this.commonService.setDeveloperModeSubscription(
-                    developerMode,
+                    developerMode
                   );
                 }
                 this.snackBar.openFromComponent(
                   ToasterComponent,
-                  showAPIStatus(result.data, result.message),
+                  showAPIStatus(result.data, result.message)
                 );
                 console.log('result.data ', result);
                 this.selectedWidgets.push(result?.data[0]?.data?._id);
@@ -1496,8 +1503,8 @@ export class DetailViewModalComponent implements OnInit, OnDestroy {
                 showAPIStatus(
                   [],
                   result.data[apiResponse.failedIndex || 0].message,
-                  'write',
-                ),
+                  'write'
+                )
               );
             }
             setTimeout(() => {
@@ -1508,9 +1515,9 @@ export class DetailViewModalComponent implements OnInit, OnDestroy {
             this.isApiCalled = false;
             this.snackBar.openFromComponent(
               ToasterComponent,
-              showAPIStatus([], error.error.message),
+              showAPIStatus([], error.error.message)
             );
-          },
+          }
         );
       }
       console.log('Add Record has been called');
@@ -1518,7 +1525,7 @@ export class DetailViewModalComponent implements OnInit, OnDestroy {
       this.isApiCalled = false;
       this.snackBar.openFromComponent(
         ToasterComponent,
-        showAPIStatus([], 'No data to save', 'write'),
+        showAPIStatus([], 'No data to save', 'write')
       );
     }
   }
@@ -1541,7 +1548,7 @@ export class DetailViewModalComponent implements OnInit, OnDestroy {
     let data: any = {};
 
     data[dashboardData.canvasKey] = this.alreadyAddedWidgetsInArray.concat(
-      this.selectedWidgets,
+      this.selectedWidgets
     );
 
     //!TEMPORARY FIX OF ARRAY OF ARRAY INSERTING IN CANVAS KEY IN DASHBOARD
@@ -1588,7 +1595,7 @@ export class DetailViewModalComponent implements OnInit, OnDestroy {
         } else {
           this.showToaster(
             { isError: true },
-            result.data[apiResponse.failedIndex || 0].message,
+            result.data[apiResponse.failedIndex || 0].message
           );
         }
       },
@@ -1598,9 +1605,9 @@ export class DetailViewModalComponent implements OnInit, OnDestroy {
         }
         this.showToaster(
           { isError: true },
-          'Failed to add widget. Please try again.',
+          'Failed to add widget. Please try again.'
         );
-      },
+      }
     );
   }
 
@@ -1615,7 +1622,7 @@ export class DetailViewModalComponent implements OnInit, OnDestroy {
       selectedWidgets,
       this.collection,
       selectedModal,
-      widgetField,
+      widgetField
     );
     let source = '';
     for (const obj in widgetField) {
@@ -1651,9 +1658,9 @@ export class DetailViewModalComponent implements OnInit, OnDestroy {
           this.isLoading = false;
           this.showToaster(
             { isError: true },
-            'Failed to add widget. Please try again.',
+            'Failed to add widget. Please try again.'
           );
-        },
+        }
       );
     });
   }
@@ -1728,13 +1735,13 @@ export class DetailViewModalComponent implements OnInit, OnDestroy {
       (error) => {
         this.showToaster(
           { isError: true },
-          'Failed to add widget. Please try again.',
+          'Failed to add widget. Please try again.'
         );
         this.commonService.setGraphicData({
           isLoading: false,
           data: null,
         });
-      },
+      }
     );
   }
 
@@ -1820,21 +1827,21 @@ export class DetailViewModalComponent implements OnInit, OnDestroy {
         } else {
           this.showToaster(
             { isError: true },
-            result.data[apiResponse.failedIndex || 0].message,
+            result.data[apiResponse.failedIndex || 0].message
           );
         }
       },
       (error) => {
         this.showToaster(
           { isError: true },
-          'Failed to add widget. Please try again.',
+          'Failed to add widget. Please try again.'
         );
         this.commonService.setGraphicData({
           isLoading: false,
           data: null,
         });
         console.log('!! error from write', error);
-      },
+      }
     );
   }
 
@@ -1869,12 +1876,12 @@ export class DetailViewModalComponent implements OnInit, OnDestroy {
   }
   insertWidgetsIntoViewMap(viewMapObjects: any) {
     let viewMapUpdated = structuredClone(
-      this.dialogData.addWidgetData.dashboard.viewMap.view,
+      this.dialogData.addWidgetData.dashboard.viewMap.view
     );
     this.viewMapHelperFunction(
       viewMapUpdated.body,
       this.dialogData.addWidgetData.dashboard.canvasKey,
-      viewMapObjects,
+      viewMapObjects
     );
 
     const userCredentials = this.commonService.getUserCredentials();
@@ -1907,16 +1914,16 @@ export class DetailViewModalComponent implements OnInit, OnDestroy {
         } else {
           this.showToaster(
             { isError: true },
-            result.data[apiResponse.failedIndex || 0].message,
+            result.data[apiResponse.failedIndex || 0].message
           );
         }
       },
       (error) => {
         this.showToaster(
           { isError: true },
-          'Failed to add widget. Please try again.',
+          'Failed to add widget. Please try again.'
         );
-      },
+      }
     );
   }
   showToaster(toasterData: any, title: string) {
@@ -1953,7 +1960,7 @@ export class DetailViewModalComponent implements OnInit, OnDestroy {
     if (this.bodyContainer) {
       this.bodyContainer.nativeElement.style.display = 'none';
     }
-    this.readCalled=false
+    this.readCalled = false;
     this.backendService.getViewMap(data).subscribe((result: any) => {
       if (isGeneric) {
         this.genericViewMap = result.result.viewmaps[0].view;
@@ -2000,7 +2007,7 @@ export class DetailViewModalComponent implements OnInit, OnDestroy {
     fieldviews_id: string[],
     isGeneric?: boolean,
     element?: FieldInterface,
-    tabKeys?: any,
+    tabKeys?: any
   ) {
     let newFieldFormat = newGETFormat(projection, '', [], query, '', '', '');
     const userCredentials = this.commonService.getUserCredentials();
@@ -2038,7 +2045,7 @@ export class DetailViewModalComponent implements OnInit, OnDestroy {
           // this.isBodyLoading = false;
           console.log('$MAKEPOLICY ', result.result);
           //
-          this.readCalled=true
+          this.readCalled = true;
           const selectedElementData =
             this.commonService.getselectElementForAddResource();
           if (
@@ -2061,26 +2068,26 @@ export class DetailViewModalComponent implements OnInit, OnDestroy {
             this.genericFieldViews = result.result.fieldView;
             this.genericdata = result.result.data || {};
             this.genericGridsterPolicy = structuredClone(
-              this.genericViewMap,
+              this.genericViewMap
             ) as any;
 
             this.makePolicy(
               this.genericGridsterPolicy,
               this.genericFields,
               this.genericFieldViews,
-              this.genericdata,
+              this.genericdata
             );
             this.commonService.setViewInformation(
               this.genericFields,
               this.genericFieldViews,
               this.genericdata,
-              true,
+              true
             );
             console.log(
               '$POLICY G',
               this.genericGridsterPolicy,
               this.genericdata,
-              this.data,
+              this.data
             );
             this.restoreLayoutOfGenericPolicy();
           } else {
@@ -2092,13 +2099,24 @@ export class DetailViewModalComponent implements OnInit, OnDestroy {
               this.fields,
               this.fieldViews,
               this.data,
-              false,
+              false
             );
+            if (
+              this.data != null &&
+              result.result.data['uniquecode'] == 'UT_LINE9007'
+            ) {
+              this.data['mOp1'] = -1;
+              this.data['mOp2'] = -1;
+              this.data['mOp3'] = -1;
+              this.data['mOp4'] = -1;
+              this.data['mOp5'] = -1;
+              this.data['mOp6'] = -1;
+            }
             this.makePolicy(
               this.gridsterPolicy,
               this.fields,
               this.fieldViews,
-              this.data,
+              this.data
             );
             this.restoreLayoutOfTypePolicy();
           }
@@ -2109,7 +2127,7 @@ export class DetailViewModalComponent implements OnInit, OnDestroy {
           this.commonService.setMagicModeLoaderListener(false);
 
           this.isLoading = false;
-        },
+        }
       );
     } else {
       this.isLoading = false;
@@ -2138,7 +2156,7 @@ export class DetailViewModalComponent implements OnInit, OnDestroy {
       0,
       0,
       0,
-      this.commonService,
+      this.commonService
     );
 
     //  policy['body'] = structuredClone(this.viewMap.body) as any;
@@ -2155,7 +2173,7 @@ export class DetailViewModalComponent implements OnInit, OnDestroy {
       null,
       null,
       null,
-      'body',
+      'body'
     );
     //
   }
@@ -2171,7 +2189,7 @@ export class DetailViewModalComponent implements OnInit, OnDestroy {
       this.genericGridsterPolicy['body'],
       '1240',
       26,
-      [],
+      []
     );
 
     const isMagicEnabled = this.isMagicModeEnabled;
@@ -2182,7 +2200,7 @@ export class DetailViewModalComponent implements OnInit, OnDestroy {
         rowsBasedOnValRepresentation,
         '1240',
         isMagicEnabled,
-        this.commonService,
+        this.commonService
       );
       const maxHeight = Math.max(output.maxHeight[0], output.maxHeight[1]);
       containerObject['1240'].layout.rows = Math.ceil(maxHeight * 1.5) + 3;
@@ -2197,7 +2215,7 @@ export class DetailViewModalComponent implements OnInit, OnDestroy {
         this.gridsterPolicy['body'],
         '1240',
         26,
-        [],
+        []
       );
       const isMagicEnabled = this.isMagicModeEnabled;
 
@@ -2208,7 +2226,7 @@ export class DetailViewModalComponent implements OnInit, OnDestroy {
           rowsBasedOnValRepresentation,
           '1240',
           isMagicEnabled,
-          this.commonService,
+          this.commonService
         );
         const maxHeight = Math.max(output.maxHeight[0], output.maxHeight[1]);
         containerObject['1240'].layout.rows = Math.ceil(maxHeight * 1.5) + 5;

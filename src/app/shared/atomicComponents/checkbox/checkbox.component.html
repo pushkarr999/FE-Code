@@ -166,7 +166,7 @@
         ></label>
       </div>
       <!-- this is for the caption -->
-      <div class="captions">
+      <div class="captions" (click)="toggleCheckbox(element.key + '')">
         <label
           class="captionValue"
           *ngIf="

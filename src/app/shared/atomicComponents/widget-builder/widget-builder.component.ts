@@ -64,7 +64,7 @@ export class WidgetBuilderComponent
   constructor(
     private _backendService: BackendService,
     private commonService: CommonService,
-    private snackBar: MatSnackBar,
+    private snackBar: MatSnackBar
   ) {}
   ngOnChanges(changes: SimpleChanges): void {
     console.log('This might be causing the load data to be called ');
@@ -96,7 +96,7 @@ export class WidgetBuilderComponent
             '$widgetBuilder resized ',
             id,
             this.widgetInformation,
-            this.widget,
+            this.widget
           );
           // have to put widget id ( field Id of widget in chart field)
           setTimeout(() => {
@@ -134,10 +134,10 @@ export class WidgetBuilderComponent
   }
 
   loadData(): void {
-    console.log(
-      'Widget options in loadData ',
-      JSON.stringify(this.widgetOptions),
-    );
+    // console.log(
+    //   // 'Widget options in loadData ',
+    //   JSON.stringify(this.widgetOptions),
+    // );
     if (!isNotPresent(this.widgetOptions)) {
       try {
         const option = this.option;
@@ -172,7 +172,7 @@ export class WidgetBuilderComponent
         ) {
           console.log(
             'This is setting the isError value to true',
-            this.isError,
+            this.isError
           );
           this.isError = true;
           // throw new Error('Widget options undefined');
@@ -182,7 +182,7 @@ export class WidgetBuilderComponent
           this.widgetHTMLElement = document.getElementById(
             'widget' +
               (this.isMagicModal ? 'fullScreen' : '') +
-              this.widgetCardId,
+              this.widgetCardId
           ) as HTMLElement;
           // Remove internal legend from chart
           // this.option.legend = { show: false };
@@ -192,7 +192,7 @@ export class WidgetBuilderComponent
             this.widget,
             this.option,
             this.widgetOptions,
-            this.widgetData.options,
+            this.widgetData.options
           );
           // Init and render the chart
           this.widget = echarts.init(this.widgetHTMLElement);
@@ -217,7 +217,7 @@ export class WidgetBuilderComponent
           'This is setting the isError value to true in catch',
           error,
           this.isError,
-          this.widgetOptions,
+          this.widgetOptions
         );
 
         this.isError = true;
@@ -295,7 +295,7 @@ export class WidgetBuilderComponent
 
   renderCustomLegend(): void {
     const legendContainer = document.getElementById(
-      `legend-${this.widgetCardId}`,
+      `legend-${this.widgetCardId}`
     );
     if (!legendContainer || !this.widget) return;
 
@@ -309,8 +309,8 @@ export class WidgetBuilderComponent
       legendItem.innerText = seriesItem.name
         ? seriesItem.name
         : seriesItem.data[0].name
-          ? seriesItem.data[0].name
-          : '';
+        ? seriesItem.data[0].name
+        : '';
       legendItem.className = 'custom-legend-item';
       legendItem.style.cursor = 'pointer';
       legendItem.style.margin = '4px';
@@ -361,7 +361,7 @@ export class WidgetBuilderComponent
   ngAfterViewInit(): void {
     console.log('loadadad');
     this.widgetHTMLElement = document.getElementById(
-      'widget' + (this.isMagicModal ? 'fullScreen' : '') + this.widgetCardId,
+      'widget' + (this.isMagicModal ? 'fullScreen' : '') + this.widgetCardId
     ) as HTMLElement;
 
     setTimeout(() => {

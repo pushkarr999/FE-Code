@@ -151,6 +151,7 @@ input {
   max-width: 19ch;
   color: inherit;
   font-family: inherit;
+  cursor: pointer;
 }
 
 .checkboxAndCaption {
@@ -160,6 +161,7 @@ input {
 }
 
 .captionValue {
+  cursor: pointer;
   color: inherit;
   // color: #495057;
   color: var(--global-value-color);

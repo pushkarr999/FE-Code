@@ -24,6 +24,10 @@
   fill: var(--primary-color) !important;
   border: 1px solid var(--primary-color) !important;
 }
+.blueOutlineDisabled {
+  border: 1px solid #adb5bd !important;
+}
+
 .blueFilled {
   background: var(--primary-color) !important ;
   color: var(--global-header-background) !important;
@@ -228,7 +232,7 @@
   opacity: 0.08; /* 16% opacity on active state */
 }
 
-.blueOutlineSvg{
-  fill:var(--primary-color) !important;
+.blueOutlineSvg {
+  fill: var(--primary-color) !important;
   stroke: var(--primary-color) !important;
 }

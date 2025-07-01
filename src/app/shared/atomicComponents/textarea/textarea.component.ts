@@ -43,7 +43,7 @@ export class TextareaComponent implements ControlValueAccessor, OnDestroy {
     public dialogRef: MatDialogRef<PopupComponent>,
     private dialog: MatDialog,
     private commonService: CommonService,
-    private router: Router,
+    private router: Router
   ) {}
   @Input() magicModeEnabled: boolean = false;
   @Input() element!: FieldInterface;
@@ -58,6 +58,7 @@ export class TextareaComponent implements ControlValueAccessor, OnDestroy {
   @Input() insideTableCard: boolean = false;
   @Input() rowId!: number;
   @Input() tableId!: string;
+  @Input() isError: boolean = false;
   tableCardAffectedChangesSubscription!: Subscription;
   tooltipText: any = '';
 
@@ -149,7 +150,7 @@ export class TextareaComponent implements ControlValueAccessor, OnDestroy {
           buttonStyle: {
             // 'background-color': '#282B2E !important',
             // width: '5rem !important',
-            'padding-inline':'1rem',
+            'padding-inline': '1rem',
             height: '2rem !important',
             // color: '#F36565',
 
@@ -296,7 +297,6 @@ export class TextareaComponent implements ControlValueAccessor, OnDestroy {
       ];
       return `Every ${days[parseInt(dow)]} ${formatTime(hour, min)}`;
     }
-
 
     if (dow === '6,0') {
       return `Every weekend ${formatTime(hour, min)}`;
@@ -589,7 +589,7 @@ export class TextareaComponent implements ControlValueAccessor, OnDestroy {
                 table.fValue,
                 this.rowId,
                 this.tableId,
-                row,
+                row
               );
               if (
                 (row.idx == this.rowId || row._id == this.rowId) &&
@@ -649,7 +649,7 @@ export class TextareaComponent implements ControlValueAccessor, OnDestroy {
         this.isObject = false;
       } else if (
         /parsing\.[^.]+\.parsing$|[^.]+\.condition\.expr$/.test(
-          this.selectedElement.key,
+          this.selectedElement.key
         ) ||
         this.selectedElement['1240'].valRepresentation == 28
       ) {

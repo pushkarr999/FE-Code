@@ -19,7 +19,7 @@ export class FlowViewComponent implements OnInit, OnDestroy {
   constructor(
     private sanitizer: DomSanitizer,
     private commonService: CommonService,
-    private cdr: ChangeDetectorRef, // Inject ChangeDetectorRef
+    private cdr: ChangeDetectorRef // Inject ChangeDetectorRef
   ) {}
 
   // Function to sanitize the URL
@@ -30,7 +30,13 @@ export class FlowViewComponent implements OnInit, OnDestroy {
   ngOnInit() {
     // Subscribe to the trigger flow changes
     const workflowToken = this.commonService.getWorkflowToken();
-    this.baseUrl = `${window.location.protocol == 'http:' ? 'https:' : window.location.protocol}//${window.location.hostname == 'localhost' ? 'uatapp.eazyiot.in' : window.location.hostname}:1880?access_token=${workflowToken}&expires_in=604800&token_type=Bearer/#flow/`;
+    this.baseUrl = `${
+      window.location.protocol == 'http:' ? 'https:' : window.location.protocol
+    }//${
+      window.location.hostname == 'localhost'
+        ? 'app.eazyiot.in'
+        : window.location.hostname
+    }:1880?access_token=${workflowToken}&expires_in=604800&token_type=Bearer/#flow/`;
     this.triggerFlowChanged = this.commonService
       .getTriggerFlowChange()
       .subscribe((data: any) => {
