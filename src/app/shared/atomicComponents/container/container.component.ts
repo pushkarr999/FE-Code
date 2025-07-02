@@ -262,7 +262,7 @@ export class ContainerComponent {
         //   this.formsInit += 1;
         // }
       }
-
+      console.log('child[ ', child);
       if (
         child['1240'].valRepresentation !=
           REV_VAL_REPRESENTATION['FORM_BUILDER'] &&
@@ -1781,8 +1781,9 @@ export class ContainerComponent {
         if (apiResponse.success) {
           if (result.data != undefined) {
             if (tableCardData) {
+              console.log('apiResult apiResult ', tableCardData);
               result.data.push({
-                data: { _id: tableCardData._id, key: tableCardData.key },
+                data: { _id: tableCardData[0]._id, key: tableCardData[0].key },
               });
             }
             this.createdField = result.data;
@@ -1848,6 +1849,7 @@ export class ContainerComponent {
                 valRepresentation: 4,
                 isVisible: true,
               },
+              headerContents: [0, 2],
             };
             viewObject1 = {
               ...viewObject1,
@@ -1951,6 +1953,7 @@ export class ContainerComponent {
     let fieldViewData: any = [];
     let tableField: any = {};
     let tableCardField: any = {};
+    console.log('apiResult apiResult ', apiResult);
     //Only proceed if all 3 fields are created
     if (apiResult.length == 2) {
       apiResult.forEach((data: any) => {
@@ -2027,6 +2030,7 @@ export class ContainerComponent {
         this.backendService.write(fieldViewApiData).subscribe(
           (result) => {
             let apiResponse = returnAPIStatus(result.data);
+            console.log('result.dataresult.data ', result.data, apiResponse);
             if (apiResponse.success) {
               let tableFieldView = {};
               let tableCardFieldView = {};
@@ -2072,13 +2076,14 @@ export class ContainerComponent {
     tableF?: any,
     tablefV?: any
   ) {
+    console.log('createFieldViewsForTableExisting ', data);
     let fieldViewData: any = [];
     let tableField: any = {};
     let tableCardField: any = {};
     //Only proceed if all 3 fields are created
-    const fieldId = data.data._id;
+    const fieldId = data.data._id || data.data[0]._id;
     tableCardField['_id'] = fieldId;
-    tableCardField['key'] = data.data.key;
+    tableCardField['key'] = data.data.key || data.data[0].key;
     const fieldView = {
       '1240': {
         layout: {
@@ -2090,10 +2095,11 @@ export class ContainerComponent {
         valRepresentation: 44,
         isVisible: true,
       },
+      headerContents: [0, 2],
     };
     fieldViewData.push({
       fields_id: fieldId,
-      name: fieldId,
+      name: fieldId || 'TABLE_FIELDVIEW',
       view: fieldView,
     });
     const userCredentials = this.commonService.getUserCredentials();
@@ -2110,12 +2116,14 @@ export class ContainerComponent {
     this.backendService.write(fieldViewApiData).subscribe(
       (result) => {
         let apiResponse = returnAPIStatus(result.data);
+        console.log('createFieldViewsForTableExisting ', apiResponse, result);
         if (apiResponse.success) {
           let tableFieldView: any = {};
           let tableCardFieldView: any = {};
           this.createdFieldView = result.data;
           result.data.forEach((data: any) => {
             if (data.data) {
+              console.log('data.data[0].data', data.data);
               //this is a table
               if (data.data.view['1240'].valRepresentation == 4) {
                 tableFieldView = data.data;
@@ -2124,7 +2132,13 @@ export class ContainerComponent {
               }
             }
           });
-
+          console.log(
+            '(createViewMap && tableF && tablefV ',
+            createViewMap,
+            tableF,
+            tablefV,
+            tableCardFieldView
+          );
           //store field and fieldView of table and table card
           if (createViewMap && tableF && tablefV) {
             tableField = tableF;
@@ -2134,7 +2148,7 @@ export class ContainerComponent {
             this.createListViewMap(tableData, tableCardData);
           } else {
             let viewObject = {
-              key: data.data.key,
+              key: data.data.key || data.data[0].key,
               fieldviews_id: tableCardFieldView._id,
               viewMapId: viewMapId,
             };
@@ -2156,7 +2170,15 @@ export class ContainerComponent {
 
   //this function calls a write API to create a new list viewMap for o2m,m2m,aoo
   createListViewMap(tableData: any, tableCardData: any) {
-    // console.log("This is the create listView", fieldData, fieldViewData);
+    console.log(
+      'This is the create listView',
+      tableData,
+      tableCardData,
+      tableData[0]._id &&
+        tableData[1]._id &&
+        tableCardData[0]._id &&
+        tableCardData[1]._id
+    );
 
     //check if both fields and fieldViews are properly created
     if (
@@ -2192,7 +2214,7 @@ export class ContainerComponent {
         data: [viewMap],
         collection: 'viewmaps',
       };
-
+      console.log('ceataing viewmpa');
       this.backendService.write(fieldViewApiData).subscribe(
         (result) => {
           let apiResponse = returnAPIStatus(result.data);
@@ -2224,6 +2246,7 @@ export class ContainerComponent {
   //should optimize this later
   insertTableIntoViewMap(fieldId: string, viewObj: any) {
     //ensure if all field views are created
+    console.log('insertTableIntoViewMap ', fieldId, viewObj);
     if (fieldId) {
       let viewMap: any = structuredClone(this.viewMap);
 
@@ -2381,6 +2404,7 @@ export class ContainerComponent {
 
   // This creates field views on drag and drop of existing fields
   createExistingFieldViews(itemComponent: any, item: any) {
+    console.log('createExistingFieldViews', item);
     let fieldId: string = item['1240'].key;
     let fieldKey: string = item['1240'].field_key;
 
@@ -3025,11 +3049,11 @@ export class ContainerComponent {
       users_id: userCredentails.userId,
       roles_id: userCredentails.roleId,
       source:
-        ctaData && ctaData['relation.source']
-          ? ctaData['relation.source']._id
-          : this.tabId || ctaData[0]._id,
+        ctaData && ctaData[0]['relation.source']
+          ? ctaData[0]['relation.source']._id
+          : this.tabId,
       viewType: 1,
-      tabId: ctaData._id,
+      tabId: ctaData[0]._id,
     };
     //Set loader true here
     this.commonService.setMagicModeLoaderListener(true);
@@ -3070,7 +3094,7 @@ export class ContainerComponent {
       },
       (error) => {
         //Set loader false
-        console.log('Error while getting getViewMap ', error);
+        console.log('Error while getting getViewMap ', error, ctaData);
         if (error.status !== 404) {
           this.commonService.setMagicModeLoaderListener(false);
           this.snackBar.openFromComponent(
@@ -3078,7 +3102,7 @@ export class ContainerComponent {
             showAPIStatus([], error.error.message)
           );
         } else {
-          if (ctaData.fType == 19) {
+          if (ctaData.fType == 19 || ctaData[0].fType == 19) {
             console.log('Add fieldview for AoO ctaData ', ctaData);
             const apiData: any = [
               {
@@ -3096,7 +3120,7 @@ export class ContainerComponent {
             const fieldData = [
               {
                 dbConfig: {
-                  source: ctaData['relation.source']?.key,
+                  source: ctaData[0]['relation.source']?.key,
                   idex: false,
                   dbType: 0,
                 },
@@ -3140,6 +3164,12 @@ export class ContainerComponent {
   ) {
     let newFieldFormat = newGETFormat(projection, '', [], query, '', '', '');
     const userCredentials = this.commonService.getUserCredentials();
+    console.log(
+      '(element.cta as any).click.detail.data ',
+      (element.cta as any).click.detail.data,
+      element,
+      this.collection
+    );
     const data = {
       orgs_id: userCredentials.orgId,
       users_id: userCredentials.userId,
@@ -3148,8 +3178,8 @@ export class ContainerComponent {
       fieldViews: fieldViewId.filter((fv_id) => fv_id != null),
       collection:
         (element.cta as any).click.detail.data &&
-        (element.cta as any).click.detail.data['relation.source']
-          ? (element.cta as any).click.detail.data['relation.source'].key
+        (element.cta as any).click.detail.data[0]['relation.source']
+          ? (element.cta as any).click.detail.data[0]['relation.source'].key
           : this.collection,
     };
     this.commonService.setMagicModeLoaderListener(true);
