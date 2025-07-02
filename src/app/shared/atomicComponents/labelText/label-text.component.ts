@@ -31,7 +31,7 @@ export class LabelTextComponent implements OnInit, OnDestroy {
     private commonService: CommonService,
   ) {}
   @Input() item!: FieldInterface;
-  @Input() isUiView!:boolean
+  @Input() isUiView!: boolean;
   @Input() element!: FieldInterface;
   @Input() visibility!: any;
   @Input() isMagicModeEnabled!: boolean;
@@ -181,7 +181,7 @@ export class LabelTextComponent implements OnInit, OnDestroy {
         }
       } else if (this.item.fType == REV_TYPE_ENUM['DATETIME']) {
         console.log('Date time is here ', this.tableInput);
-        if(this.tableInput!=null && this.tableInput!='--'){
+        if (this.tableInput != null && this.tableInput != '--') {
           const date = new Date(this.tableInput * 1000);
           const day = date.getDate();
           const month = date.toLocaleString('default', { month: 'long' });
@@ -192,9 +192,7 @@ export class LabelTextComponent implements OnInit, OnDestroy {
           const amPm = hours >= 12 ? 'PM' : 'AM';
           hours = hours % 12 || 12;
           this.item.fValue = `${day} ${month} ${year} ${hours}:${minutes}:${seconds} ${amPm}`;
-        }else(
-          this.item.fValue='No data'
-        )
+        } else this.item.fValue = 'No data';
       } else if (this.item.fType == REV_TYPE_ENUM['BOOLEAN']) {
         let value = this.tableInput;
         if (this.item.valueOptions && this.item.valueOptions.length > 0) {

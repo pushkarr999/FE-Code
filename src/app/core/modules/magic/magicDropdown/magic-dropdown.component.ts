@@ -38,7 +38,7 @@ export class MagicDropdownComponent implements OnChanges {
     private dialog: MatDialog,
     private snackBar: MatSnackBar,
   ) {}
-@Input() fieldKey!:string
+  @Input() fieldKey!: string;
   queryParamsSubscription!: Subscription;
 
   @Input() element!: FieldInterface;
@@ -56,10 +56,10 @@ export class MagicDropdownComponent implements OnChanges {
   currentCount: number = 0;
   elementFValue: any;
   isExpr = false;
-  updateMagicDropdownValueOptionsSubscription!: Subscription
+  updateMagicDropdownValueOptionsSubscription!: Subscription;
 
   ngOnInit() {
-    console.log("Triggered function name ngOnInit")
+    console.log('Triggered function name ngOnInit');
     if (this.element?.showClearSelection) {
       this.showClearSelection = this.element?.showClearSelection;
     }
@@ -95,19 +95,32 @@ export class MagicDropdownComponent implements OnChanges {
         }
       },
     );
-    
-    this.updateMagicDropdownValueOptionsSubscription = this.commonService.getupdateMagicDropdownValueOptions().subscribe((changeData) => {
-      const item = (this.element as any).item
-      if((this.element.key === 'exprvalue' || this.element.key === 'exproperator') && changeData.item.field === item.field){
-        console.log("Change data in magic dropdown is here ", structuredClone(changeData), " item from element ", item, " whole element ", this.element)
-        if(this.element.key === 'exprvalue'){
-          this.updatedValueOptions = changeData.item.valueOptions
-          this.element.fValue = changeData.item.value
-        }else if(this.element.key === 'exproperator'){
-          (this.element as any).fValue = changeData.item.operator
+
+    this.updateMagicDropdownValueOptionsSubscription = this.commonService
+      .getupdateMagicDropdownValueOptions()
+      .subscribe((changeData) => {
+        const item = (this.element as any).item;
+        if (
+          (this.element.key === 'exprvalue' ||
+            this.element.key === 'exproperator') &&
+          changeData.item.field === item.field
+        ) {
+          console.log(
+            'Change data in magic dropdown is here ',
+            structuredClone(changeData),
+            ' item from element ',
+            item,
+            ' whole element ',
+            this.element,
+          );
+          if (this.element.key === 'exprvalue') {
+            this.updatedValueOptions = changeData.item.valueOptions;
+            this.element.fValue = changeData.item.value;
+          } else if (this.element.key === 'exproperator') {
+            (this.element as any).fValue = changeData.item.operator;
+          }
         }
-      }
-    })
+      });
 
     if (
       this.element.key === 'viewMaps' &&
@@ -203,7 +216,8 @@ export class MagicDropdownComponent implements OnChanges {
 
   ngOnDestroy() {
     this.queryParamsSubscription?.unsubscribe();
-    if(this.updateMagicDropdownValueOptionsSubscription) this.updateMagicDropdownValueOptionsSubscription.unsubscribe()
+    if (this.updateMagicDropdownValueOptionsSubscription)
+      this.updateMagicDropdownValueOptionsSubscription.unsubscribe();
   }
   isDropdownMultiSelect() {
     if (
@@ -280,7 +294,7 @@ export class MagicDropdownComponent implements OnChanges {
   callApi() {
     console.log('saveSearchout', this.element);
     // this.element.valueOptions?.length == 0 &&
-    this.isLoading = true
+    this.isLoading = true;
     if (
       this.element.key == 'saveSearch' &&
       this.element.fType == REV_TYPE_ENUM['MANY2ONE']
@@ -296,10 +310,10 @@ export class MagicDropdownComponent implements OnChanges {
       this.element.fType === REV_TYPE_ENUM['MANY2ONE']
     ) {
       this.getViewMapList();
-    } 
+    }
     // else if (this.element.key === 'exprfields') {
     //   // this.getFields();
-    // } 
+    // }
     else if (
       this.element.key === 'exprvalue' &&
       [
@@ -310,7 +324,7 @@ export class MagicDropdownComponent implements OnChanges {
     ) {
       this.getExpressionValue();
     } else {
-      this.isLoading = false
+      this.isLoading = false;
     }
   }
 
@@ -610,8 +624,8 @@ export class MagicDropdownComponent implements OnChanges {
       ),
       fValue: this.element.fValue,
       element: this.element,
-      fieldKey:this.fieldKey,
-      item: (this.element as any).item
+      fieldKey: this.fieldKey,
+      item: (this.element as any).item,
     };
 
     const seeMore = this.dialog.open(MagicSeeMoreComponent, {
@@ -635,12 +649,15 @@ export class MagicDropdownComponent implements OnChanges {
             this.element.key === 'saveSearch') &&
           result.valueoptions.length != 0
         ) {
-          if((this.element as any).item && ['in', 'nin'].includes((this.element as any).item.operator)){
-            for(let valOp of result.valueoptions){
-              this.element.valueOptions?.unshift(valOp)
+          if (
+            (this.element as any).item &&
+            ['in', 'nin'].includes((this.element as any).item.operator)
+          ) {
+            for (let valOp of result.valueoptions) {
+              this.element.valueOptions?.unshift(valOp);
             }
-          }else{
-            this.element.valueOptions?.unshift(result.valueoptions[0]); 
+          } else {
+            this.element.valueOptions?.unshift(result.valueoptions[0]);
           }
         } else if (
           this.element.isMultiSelect &&
@@ -1105,7 +1122,7 @@ export class MagicDropdownComponent implements OnChanges {
             structuredClone(this.element.valueOptions),
           );
           this.isEmpty = false;
-          console.log("Value options are not empty here ", this.isEmpty)
+          console.log('Value options are not empty here ', this.isEmpty);
         } else {
           this.isEmpty = true;
         }

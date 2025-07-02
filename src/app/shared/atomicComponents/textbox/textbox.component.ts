@@ -191,7 +191,7 @@ export class TextboxComponent implements ControlValueAccessor, OnDestroy {
   }
 
   // toggleVisibility() {
-//   this.hide = !this.hide;
+  //   this.hide = !this.hide;
   // }
 
   valueChanged(value: any): void {

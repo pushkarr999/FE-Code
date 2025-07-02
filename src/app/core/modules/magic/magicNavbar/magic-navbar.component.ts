@@ -1152,7 +1152,6 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
     this.dataInMagicNavBarSubscription = this.commonService
       .getDatainMagicNavbar()
       .subscribe((magicData) => {
-        
         if (this.selectedElement) {
           // if(magicData.key === '1240.theme'){
           //   (this.selectedElement as any)[
@@ -2409,7 +2408,8 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
     if (
       fieldviews &&
       fieldviews['expandInNav'] != null &&
-      (fieldviews['1240'].valRepresentation == 3 || fieldviews['1240'].valRepresentation == 67 ) &&
+      (fieldviews['1240'].valRepresentation == 3 ||
+        fieldviews['1240'].valRepresentation == 67) &&
       this.router.url.includes('navbar?')
     ) {
       if (fieldviews['expandInNav'] == true) {
@@ -2417,12 +2417,12 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
       } else {
         fieldviews['1240'].valRepresentation = 3;
 
-          console.log('expandInNav false before',fieldviews)
+        console.log('expandInNav false before', fieldviews);
 
         //resetting cta to route to list view if navlist button is disabled
-        if(fieldviews?.cta?.click?.detail?.view){
-          fieldviews.cta.click.detail.view = 'list'
-          console.log('expandInNav false',fieldviews)
+        if (fieldviews?.cta?.click?.detail?.view) {
+          fieldviews.cta.click.detail.view = 'list';
+          console.log('expandInNav false', fieldviews);
         }
         // fieldviews.view.cta.click.detail.view = 'list'
       }
@@ -2479,9 +2479,9 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
     } else {
       (this.selectedElement as any)[key] = value;
     }
-    
-    if(typeof this.selectedElement['1240.theme'] != 'string')
-    this.selectedElement = structuredClone(this.selectedElement);
+
+    if (typeof this.selectedElement['1240.theme'] != 'string')
+      this.selectedElement = structuredClone(this.selectedElement);
   }
 
   autoResizeTable(id: string) {

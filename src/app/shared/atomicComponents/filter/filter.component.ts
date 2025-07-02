@@ -61,7 +61,7 @@ export class FilterComponent {
     private commonService: CommonService,
     private dialog: MatDialog,
     private overlay: Overlay,
-    private snackBar: MatSnackBar
+    private snackBar: MatSnackBar,
   ) {}
   @ViewChild('filterIcon') filterIcon!: MatMenuTrigger;
   @ViewChild('menu') filterMenu!: MatMenuTrigger;
@@ -425,7 +425,7 @@ export class FilterComponent {
       'Something is being typed in focused-search',
       event,
       trigger,
-      menu
+      menu,
     );
     // if (!this.apiCalled) {
     //   this.callReadForDropdown();
@@ -531,7 +531,7 @@ export class FilterComponent {
     this.backendService.readv4(data).subscribe(
       (result) => {
         const getNameField = result.result.data.listTable.find(
-          (lT: any) => lT.key === 'name'
+          (lT: any) => lT.key === 'name',
         );
         if (getNameField != undefined) {
           this.firstElement = getNameField;
@@ -542,7 +542,7 @@ export class FilterComponent {
           'Logging result for deropdown read',
           result,
           result.result.data.paginator,
-          this.firstElement
+          this.firstElement,
         );
         this.apiData = result;
         if (result.result.data.paginator > 6) {
@@ -569,7 +569,7 @@ export class FilterComponent {
       (error) => {
         this.isLoading = false;
         this.noData = true;
-      }
+      },
     );
   }
   optionButtonClicked(options: any) {
@@ -630,7 +630,7 @@ export class FilterComponent {
                     !Array.isArray(unflattenData[dataKey])
                   ) {
                     for (let subDataKeys of Object.keys(
-                      unflattenData[dataKey]
+                      unflattenData[dataKey],
                     )) {
                       field[dataKey][subDataKeys] =
                         unflattenData[dataKey][subDataKeys];
@@ -646,7 +646,7 @@ export class FilterComponent {
               this.filterPolicy['body'],
               this.fieldData,
               this.fieldViewData,
-              {}
+              {},
             );
           }
         }
@@ -668,7 +668,7 @@ export class FilterComponent {
             this.filterPolicy['body'],
             this.fieldData,
             this.fieldViewData,
-            {}
+            {},
           );
         }
 
@@ -691,7 +691,7 @@ export class FilterComponent {
             this.filterPolicy['body'],
             this.fieldData,
             this.fieldViewData,
-            {}
+            {},
           );
         }
 
@@ -712,7 +712,7 @@ export class FilterComponent {
             this.filterPolicy['body'],
             this.fieldData,
             this.fieldViewData,
-            {}
+            {},
           );
         }
 
@@ -751,7 +751,7 @@ export class FilterComponent {
             this.filterPolicy['body'],
             this.fieldData,
             this.fieldViewData,
-            {}
+            {},
           );
         }
 
@@ -778,7 +778,7 @@ export class FilterComponent {
             this.filterPolicy['body'],
             this.fieldData,
             this.fieldViewData,
-            {}
+            {},
           );
         }
 
@@ -802,7 +802,7 @@ export class FilterComponent {
             this.filterPolicy['body'],
             this.fieldData,
             this.fieldViewData,
-            {}
+            {},
           );
         }
       });
@@ -811,7 +811,7 @@ export class FilterComponent {
       .pipe(
         filter((element: string) => {
           return element == 'search' || element == 'searchDestroyed';
-        })
+        }),
       )
       .subscribe((element: string) => {
         if (element == 'search') {
@@ -863,7 +863,7 @@ export class FilterComponent {
         // if (!this.apiCalled) {
         //   this.callReadForDropdown();
         // }
-      }
+      },
     );
 
     console.log('on init', structuredClone(this.element));
@@ -872,7 +872,7 @@ export class FilterComponent {
     this.pageListenerSubscription = this.commonService
       .getPageListener()
       .pipe(
-        filter((element: any) => element == 0) // Filter only if filter page change is called
+        filter((element: any) => element == 0), // Filter only if filter page change is called
       )
       .subscribe((page: number) => {
         console.log('Change page has been called');
@@ -925,7 +925,7 @@ export class FilterComponent {
     console.log(
       'on changes',
       structuredClone(this.filterPolicy),
-      structuredClone(this.viewMap)
+      structuredClone(this.viewMap),
     );
     if (this.filterIcon) this.filterIcon.closeMenu();
   }
@@ -1002,7 +1002,7 @@ export class FilterComponent {
   }
   private updateOverlayZIndex() {
     const overlayContainer = this.document.querySelector(
-      '.cdk-overlay-container'
+      '.cdk-overlay-container',
     );
     if (overlayContainer) {
       const zIndex = this.isMagicModeEnabled ? '0' : '1000000'; // Change '1000' to the desired z-index
@@ -1041,13 +1041,13 @@ export class FilterComponent {
       console.log(
         'grid init in body..',
         structuredClone(this.filterPolicy),
-        sections
+        sections,
       );
 
       console.log(
         '...check',
         structuredClone(sections),
-        structuredClone(filterBody)
+        structuredClone(filterBody),
       );
       sections.forEach((section: any, i: any) => {
         let currentGrid!: GridStack;
@@ -1089,7 +1089,7 @@ export class FilterComponent {
         query: this.savedFilter?.query || '',
         groupBy: this.savedFilter?.groupBy || '',
         parameters: this.chips || [],
-      }
+      },
     );
     this.searchText = searchElement.fValue;
     console.log('Type of page of element', this.element.page_type);
@@ -1191,7 +1191,7 @@ export class FilterComponent {
         console.log('!! error from read', error);
 
         redirectToMainIfCollectionAbsent(error, this.route, this.snackBar);
-      }
+      },
     );
   }
   getViewData(query: any, projection: any, fieldviews_id: string[]) {
@@ -1199,7 +1199,7 @@ export class FilterComponent {
       'getviewdata...',
       structuredClone(projection),
       fieldviews_id,
-      query
+      query,
     );
 
     let newFieldFormat = newGETFormat(projection, '', [], query, '', '', '');
@@ -1221,7 +1221,7 @@ export class FilterComponent {
         console.log('!! response from read', result);
         // ! softCode this later
         this.filterPolicy['header'] = structuredClone(
-          this.viewMap.header
+          this.viewMap.header,
         ) as any;
         result.result.fields.forEach((field: FieldInterface) => {
           if (field.edit) field.edit.isEditable = true;
@@ -1231,7 +1231,7 @@ export class FilterComponent {
           this.filterPolicy['header'],
           result.result.fields,
           result.result.fieldView,
-          {}
+          {},
         );
 
         this.filterPolicy['body'] = structuredClone(this.viewMap.body) as any;
@@ -1239,20 +1239,20 @@ export class FilterComponent {
           this.filterPolicy['body'],
           result.result.fields,
           result.result.fieldView,
-          {}
+          {},
         );
 
         this.fieldData = result.result.fields;
         this.fieldViewData = result.result.fieldView;
 
         this.filterPolicy['footer'] = structuredClone(
-          this.viewMap.footer
+          this.viewMap.footer,
         ) as any;
         makeGridsterPolicy(
           this.filterPolicy['footer'],
           result.result.fields,
           result.result.fieldView,
-          {}
+          {},
         );
 
         // Also check if filters are not already applied on savedFilter
@@ -1270,7 +1270,7 @@ export class FilterComponent {
           console.log(
             'disabling buttons',
             this.filterPolicy['footer'],
-            buttons
+            buttons,
           );
 
           if (footer && buttons) {
@@ -1278,7 +1278,7 @@ export class FilterComponent {
               console.log(
                 'disabling buttons',
                 footer[button],
-                footer[button].key
+                footer[button].key,
               );
               if (
                 footer[button].key == 'saveCurrentFilter' ||
@@ -1325,7 +1325,7 @@ export class FilterComponent {
           this.noDataFound = true;
         }
         console.log('!! error from read', error);
-      }
+      },
     );
   }
   // showFilterMenu() {
@@ -1337,7 +1337,7 @@ export class FilterComponent {
     this.testFlag = true;
     console.log('... menu opened');
     const overlayPane = document.querySelector(
-      '.cdk-overlay-pane .mat-mdc-menu-panel'
+      '.cdk-overlay-pane .mat-mdc-menu-panel',
     );
     if (overlayPane) {
       (overlayPane as HTMLElement).style.marginTop = '20px';
@@ -1381,7 +1381,7 @@ export class FilterComponent {
         parent.fValue.push(child);
       } else {
         const index = parent.fValue.findIndex(
-          (obj: any) => obj.key === child.key
+          (obj: any) => obj.key === child.key,
         );
 
         if ((parent.key == 'Filter' || parent.key == 'GroupBy') && index != 0) {

@@ -44,7 +44,7 @@ export class MagicTextareaComponent implements OnInit, OnDestroy {
       width: '79%', // 35rem
       panelClass: 'custom-panel-class',
       data: {
-        element: {...this.selectedElement, key: 'expr.user'},
+        element: { ...this.selectedElement, key: 'expr.user' },
         apiData: { collection: 'fields' },
       },
     });

@@ -156,10 +156,18 @@ export class TableGroupByComponent {
 
     // to recursively load previously selected gorupbys when coming back from another page
     let selected = this.commonService.getGroupbySelected();
-    if (Object.keys(selected.selectedTree).length > 0 && Array.isArray(this.dataSource) && this.dataSource.length>0 ) {
+    if (
+      Object.keys(selected.selectedTree).length > 0 &&
+      Array.isArray(this.dataSource) &&
+      this.dataSource.length > 0
+    ) {
       //also update selectedtree
       this.selectedTree = selected.selectedTree;
-      console.log('getselectaedGroups before', selected.selectedTree,Object.keys(selected.selectedTree).length > 0)
+      console.log(
+        'getselectaedGroups before',
+        selected.selectedTree,
+        Object.keys(selected.selectedTree).length > 0,
+      );
       this.getSelectedGroups(this.dataSource, selected.selectedTree);
     }
   }
@@ -215,13 +223,14 @@ export class TableGroupByComponent {
                       rowValue,
                     );
                     tableField.fValue = group.childs.data.map((row: any) => {
-                      if ( rowValue.sfg_type !== 'group' &&
+                      if (
+                        rowValue.sfg_type !== 'group' &&
                         ((row.idx !== undefined &&
                           rowValue.idx !== undefined &&
                           row.idx === rowValue.idx) ||
-                        (row.idx === undefined &&
-                          rowValue.idx === undefined &&
-                          row._id === rowValue._id))
+                          (row.idx === undefined &&
+                            rowValue.idx === undefined &&
+                            row._id === rowValue._id))
                       ) {
                         console.log(
                           '$changing row due to affected ',
@@ -229,7 +238,7 @@ export class TableGroupByComponent {
                           rowValue,
                           row.idx == rowValue.idx,
                           row._id == rowValue._id,
-                          structuredClone(rowValue.sfg_type)
+                          structuredClone(rowValue.sfg_type),
                         );
                         // row = rowValue; why? its causing issues in affected
                       }
@@ -562,8 +571,6 @@ export class TableGroupByComponent {
             group.paginator.pageNumber = this.activatePage;
             group.g_id = `${Math.floor(Math.random() * 10000000)}`;
 
-
-            
             if (group.childs.sfg_type == 'list' && !!this.childs) {
               setTimeout(() => {
                 const sortedKeys: any = Object.keys(this.childs)
@@ -1344,7 +1351,7 @@ export class TableGroupByComponent {
   getSelectedGroups(data: any[], selected: any) {
     this.isGroupbyLoading = true;
 
-    console.log('inside getselectedGroups',data,selected)
+    console.log('inside getselectedGroups', data, selected);
 
     for (const index in selected) {
       const i = +index;

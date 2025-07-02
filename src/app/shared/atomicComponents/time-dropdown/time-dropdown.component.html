@@ -5,7 +5,7 @@
   [customToolTip]="
     element?.edit?.isEditable
       ? ''
-      : element.disabled_tooltip ?? 'This is non-editable'
+      : (element.disabled_tooltip ?? 'This is non-editable')
   "
 >
   <div
@@ -121,7 +121,7 @@
           : '',
         !element.edit?.isEditable || magicModeEnabled || isPreview
           ? 'DISABLED'
-          : ''
+          : '',
       ]"
       *ngIf="
         element &&
@@ -222,7 +222,7 @@
         parentPolicy['1240'].layout &&
         parentPolicy['1240'].layout.cols >= 6
           ? 'position-widget'
-          : ''
+          : '',
       ]"
       [ngStyle]="{
         cursor:

@@ -205,10 +205,12 @@ export class NavbarViewComponent {
           if (this.fieldViewData) {
             let createdFieldViews = element.data.fieldViews;
             for (let fieldViews of createdFieldViews) {
-              const fvIndex = this.fieldViewData.findIndex((fv: any) => fv._id === fieldViews.data._id)
-              if(fvIndex != -1){
-                this.fieldViewData[fvIndex] = fieldViews.data
-              }else{
+              const fvIndex = this.fieldViewData.findIndex(
+                (fv: any) => fv._id === fieldViews.data._id,
+              );
+              if (fvIndex != -1) {
+                this.fieldViewData[fvIndex] = fieldViews.data;
+              } else {
                 this.fieldViewData.push(fieldViews.data);
               }
             }
@@ -233,7 +235,7 @@ export class NavbarViewComponent {
             {},
           );
         }
-        
+
         if (element.type == 'interchange') {
           // return;
           let viewMap = element.data.viewMap;
@@ -254,7 +256,10 @@ export class NavbarViewComponent {
                 },
               );
               console.log(
-                'This is the updated data fieldview index ', index, " fieldview is here ", fieldViews
+                'This is the updated data fieldview index ',
+                index,
+                ' fieldview is here ',
+                fieldViews,
               );
               if (index != -1) {
                 this.fieldViewData[index] = fieldViews.data;

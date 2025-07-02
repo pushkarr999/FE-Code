@@ -72,7 +72,7 @@ export class DateTimePickerComponent
     1240: {
       valRepresentation: 18,
       visibility: 3,
-      isVisible:true
+      isVisible: true,
     },
     edit: { isEditable: true },
     fValue: 0,

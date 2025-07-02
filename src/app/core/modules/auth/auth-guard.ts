@@ -170,7 +170,7 @@ export class AuthGuard implements CanActivate, CanDeactivate<any> {
       //       'There are few unsaved changes on the page. The changes will be lost if you proceed without saving',
       //   },
       // });
-      console.log("Calling the generic view dropdown")
+      console.log('Calling the generic view dropdown');
       const unsavedDialog = this.dialog.open(GenericDialogModalComponent, {
         height: '10rem',
         width: '25rem',

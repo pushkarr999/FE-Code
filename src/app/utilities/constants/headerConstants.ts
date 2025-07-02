@@ -12,9 +12,9 @@ export const LISTVIEW_FIELDVIEW: any = {
       },
       isVisible: true,
     },
-    edit:{
-      isEditable:true
-    }
+    edit: {
+      isEditable: true,
+    },
   },
   searchBox: {
     page_type: '',
@@ -35,9 +35,9 @@ export const LISTVIEW_FIELDVIEW: any = {
         expr: '',
       },
     },
-    edit:{
-      isEditable:true
-    }
+    edit: {
+      isEditable: true,
+    },
   },
   addButton: {
     '1240': {
@@ -92,17 +92,16 @@ export const LISTVIEW_FIELDVIEW: any = {
         },
       },
     },
-    edit:{
-      isEditable:true
-    }
-   
+    edit: {
+      isEditable: true,
+    },
   },
   actionButton: {
     access_view: true,
     name: 'Action',
     // valRepresentation: 68,
     '1240': {
-    valRepresentation: 69,
+      valRepresentation: 69,
       fIcon: 'settings',
       visible: {
         isVisible: true,
@@ -133,9 +132,9 @@ export const LISTVIEW_FIELDVIEW: any = {
         expr: "function editable(data) {\n    let isVisible = false;\n   const checkChilds = (item) => {\n        if (item.check !== undefined) {\n            return item.check;\n        }\n        if (item.childs && item.childs.data) {\n            for (let child of item.childs.data) {\n                if (checkChilds(child)) {\n                    return true;\n                }\n            }\n        }\n        return false;\n    };\n\n    if (data.listTable) {\n        isVisible = data.listTable.some(row => checkChilds(row));\n    }\n\n    const returnValue = { '1240.isVisible': isVisible };\n    console.log('$actionButtonHide', data, returnValue);\n    return returnValue;\n}\n",
       },
     ],
-    edit:{
-      isEditable:true
-    }
+    edit: {
+      isEditable: true,
+    },
   },
   removeButton: {
     name: 'Remove',
@@ -178,9 +177,9 @@ export const LISTVIEW_FIELDVIEW: any = {
         },
       },
     },
-    edit:{
-      isEditable:true
-    }
+    edit: {
+      isEditable: true,
+    },
   },
 };
 
@@ -195,18 +194,17 @@ export const GRAPHICAL_FIELVIEW: any = {
         color: '#212529 !important',
         'margin-right': '1.5rem !important',
         'margin-left': '1.5rem !important',
-        'height': '100%',
+        height: '100%',
         display: 'flex',
-        'align-items': 'end'
+        'align-items': 'end',
       },
       isVisible: true,
     },
-    edit:{
-      isEditable:true
-    }
+    edit: {
+      isEditable: true,
+    },
   },
   toggleEditMode: {
-   
     cta: {
       click: {
         type: 0,
@@ -235,9 +233,9 @@ export const GRAPHICAL_FIELVIEW: any = {
 
       visibility: 3,
     },
-    edit:{
-      isEditable:true
-    }
+    edit: {
+      isEditable: true,
+    },
   },
   saveDashboard: {
     '1240': {
@@ -266,9 +264,9 @@ export const GRAPHICAL_FIELVIEW: any = {
       },
     },
     name: 'Save',
-    edit:{
-      isEditable:true
-    }
+    edit: {
+      isEditable: true,
+    },
   },
   addWidget: {
     '1240': {
@@ -284,7 +282,7 @@ export const GRAPHICAL_FIELVIEW: any = {
         color: '#326EE9',
         'font-family': 'Poppins',
         stroke: '#326EE9 !important',
-        gap:'8px'
+        gap: '8px',
       },
       isVisible: true,
       cta: {
@@ -297,9 +295,9 @@ export const GRAPHICAL_FIELVIEW: any = {
       },
     },
     name: 'Full Screen',
-    edit:{
-      isEditable:true
-    }
+    edit: {
+      isEditable: true,
+    },
   },
 };
 
@@ -314,16 +312,16 @@ export const DETAIL_FIELDVIEW: any = {
         color: '#212529 !important',
         'margin-right': '1.5rem !important',
         'margin-left': '1.5rem !important',
-        'height': '100%',
+        height: '100%',
         display: 'flex',
-        'align-items': 'end'
+        'align-items': 'end',
       },
       isVisible: true,
       name: 'Device Name',
     },
-    edit:{
-      isEditable:true
-    }
+    edit: {
+      isEditable: true,
+    },
   },
   save: {
     name: 'Save',
@@ -354,9 +352,9 @@ export const DETAIL_FIELDVIEW: any = {
         },
       },
     },
-    edit:{
-      isEditable:true
-    }
+    edit: {
+      isEditable: true,
+    },
   },
   changePassword: {
     name: 'Change Password',
@@ -395,9 +393,9 @@ export const DETAIL_FIELDVIEW: any = {
         type: 0,
       },
     },
-    edit:{
-      isEditable:true
-    }
+    edit: {
+      isEditable: true,
+    },
   },
 
   export: {
@@ -425,9 +423,9 @@ export const DETAIL_FIELDVIEW: any = {
         },
       },
     },
-    edit:{
-      isEditable:true
-    }
+    edit: {
+      isEditable: true,
+    },
   },
   fetch: {
     name: 'Update',
@@ -455,9 +453,9 @@ export const DETAIL_FIELDVIEW: any = {
       },
       isVisible: true,
     },
-    edit:{
-      isEditable:true
-    }
+    edit: {
+      isEditable: true,
+    },
   },
   publishAsset: {
     name: 'Publish',
@@ -492,9 +490,9 @@ export const DETAIL_FIELDVIEW: any = {
         expr: 'function editable(data){\n   let isEdit = true;\n    if(data[\'_id\'] == null){\n        isEdit = false\n    }\n  const returnValue={"edit.isEditable": isEdit,"1240.isVisible": isEdit};  console.log(\'$tabHIDE\',data,returnValue);  return returnValue \n}',
       },
     ],
-    edit:{
-      isEditable:true
-    }
+    edit: {
+      isEditable: true,
+    },
   },
   navigatetoDetail: {
     name: 'Detail',
@@ -522,8 +520,8 @@ export const DETAIL_FIELDVIEW: any = {
       },
       isVisible: true,
     },
-    edit:{
-      isEditable:true
-    }
+    edit: {
+      isEditable: true,
+    },
   },
 };

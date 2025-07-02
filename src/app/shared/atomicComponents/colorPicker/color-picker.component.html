@@ -1,8 +1,12 @@
-<div class="dropdownContainer themeDropdown" [customStyle]="element"
-[customToolTip]="
-element?.edit?.isEditable || magicModeEnabled
-  ? ''
-  : element.disabled_tooltip ?? 'This is non-editable'">
+<div
+  class="dropdownContainer themeDropdown"
+  [customStyle]="element"
+  [customToolTip]="
+    element?.edit?.isEditable || magicModeEnabled
+      ? ''
+      : (element.disabled_tooltip ?? 'This is non-editable')
+  "
+>
   <div
     class="labelAndIcon"
     *ngIf="

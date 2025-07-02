@@ -38,14 +38,14 @@ export class SocketService {
     tableData: any = {},
     fValue: any = {},
     columnData: any = {},
-    realTimeUpdate: any = true
+    realTimeUpdate: any = true,
   ): any {
     console.log(
       '$Socket CONNECTING  ',
       tableData,
       columnData,
       fValue,
-      nameSpace
+      nameSpace,
     );
     if (this.nameSpaceConnected != nameSpace) {
       // if (this.socket) this.socket.disconnect();
@@ -57,7 +57,7 @@ export class SocketService {
         window.location.hostname.includes('192.168.') ||
         window.location.hostname.includes('172.16')
       ) {
-        socketUrl = 'https://app.eazyiot.in';
+        socketUrl = 'https://uatapp.eazyiot.in';
         // socketUrl = 'http://localhost:3000/';
       }
       // this.socket = io(socketUrl, {
@@ -107,7 +107,7 @@ export class SocketService {
           const tableKeys = Object.keys(tableData);
           const ignoreKeys = ['_id', 'inpr'];
           const shouldRun = dataKey.some(
-            (item) => tableKeys.includes(item) && !ignoreKeys.includes(item)
+            (item) => tableKeys.includes(item) && !ignoreKeys.includes(item),
           );
           if (shouldRun) {
             dataKey.forEach((key) => {
@@ -118,7 +118,7 @@ export class SocketService {
               const valueReturn: any = parseTypeSelectionAndM2MField(
                 col,
                 tableData,
-                true
+                true,
               );
               fValue[col.key as string] = valueReturn;
             });
@@ -143,19 +143,19 @@ export class SocketService {
               changeDataInPolicy(
                 genericPolicy['header'],
                 message.data.data,
-                commonService
+                commonService,
               );
             if (genericPolicy['body'])
               changeDataInPolicy(
                 genericPolicy['body'],
                 message.data.data,
-                commonService
+                commonService,
               );
             if (genericPolicy['footer'])
               changeDataInPolicy(
                 genericPolicy['footer'],
                 message.data.data,
-                commonService
+                commonService,
               );
           }
           if (typeSpecificPolicy) {
@@ -163,20 +163,20 @@ export class SocketService {
               changeDataInPolicy(
                 typeSpecificPolicy['header'],
                 message.data.data,
-                commonService
+                commonService,
               );
             if (typeSpecificPolicy['body'])
               changeDataInPolicy(
                 typeSpecificPolicy['body'],
                 message.data.data,
-                commonService
+                commonService,
               );
 
             if (typeSpecificPolicy['footer'])
               changeDataInPolicy(
                 typeSpecificPolicy['footer'],
                 message.data.data,
-                commonService
+                commonService,
               );
 
             // makeGridsterPolicy(

@@ -163,7 +163,7 @@ export class MagicModalComponent {
       fIcon: 'modalcross',
       name: '',
       visibility: 1,
-      isVisible:true,
+      isVisible: true,
       stroke: false,
       white: true,
       elementType: 11,
@@ -194,10 +194,14 @@ export class MagicModalComponent {
         // this.modalTitle = this.data.field.name;
       }
 
-      this.modalTitle = this.data.currentTab === this.MAGIC_TAB['FIELDVIEWS'] ? 'Fieldview' :
-                  this.data.currentTab === this.MAGIC_TAB['FIELDS']     ? 'Field'     :
-                  this.data.currentTab === this.MAGIC_TAB['VIEWMAPS']   ? 'Viewmap'   :
-                  '';
+      this.modalTitle =
+        this.data.currentTab === this.MAGIC_TAB['FIELDVIEWS']
+          ? 'Fieldview'
+          : this.data.currentTab === this.MAGIC_TAB['FIELDS']
+            ? 'Field'
+            : this.data.currentTab === this.MAGIC_TAB['VIEWMAPS']
+              ? 'Viewmap'
+              : '';
 
       // this.resourceId = this.data.field._id;
       this.resourceId =

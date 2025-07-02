@@ -29,7 +29,7 @@ export class SearchSeeMoreComponent {
     private snackBar: MatSnackBar,
     private route: Router,
 
-    @Inject(MAT_DIALOG_DATA) public data: any,
+    @Inject(MAT_DIALOG_DATA) public data: any
   ) {}
 
   displayedColumns: string[] = ['check'];
@@ -51,6 +51,14 @@ export class SearchSeeMoreComponent {
   hoveredRow: any;
 
   page_element!: FieldInterface & { page_type: string };
+
+  chipElement: FieldInterface = {
+    fValue: 0,
+    valRepresentation: 8,
+    1240: {
+      visibility: 2,
+    },
+  };
 
   filterElement: FieldInterface & { page_type: string } = {
     valRepresentation: 10,
@@ -88,7 +96,7 @@ export class SearchSeeMoreComponent {
       stroke: false,
       white: true,
       elementType: 11,
-      isVisible: true
+      isVisible: true,
     },
     edit: { isEditable: true },
     // name: '',
@@ -189,7 +197,7 @@ export class SearchSeeMoreComponent {
         if (params['tabId'] == undefined) {
           this.route.navigateByUrl('noPageFound');
         }
-      },
+      }
     );
     if (
       (this.data && !this.data['isFieldList']) ||
@@ -241,7 +249,7 @@ export class SearchSeeMoreComponent {
     if (this.collectionTitle.endsWith('s')) {
       this.collectionTitle = this.collectionTitle.slice(
         0,
-        this.collectionTitle.length - 1,
+        this.collectionTitle.length - 1
       );
     }
     // this.filterElement.placeHolder = this.collectionTitle;
@@ -277,10 +285,12 @@ export class SearchSeeMoreComponent {
       },
     };
     if (this.data && this.data.data && this.data.data['expr_user']) {
-      data['fields']['listTable']['query'] +=
-        ` and ${this.data.data['expr_user']}`;
-      data['fields']['paginator']['query'] +=
-        ` and ${this.data.data['expr_user']}`;
+      data['fields']['listTable'][
+        'query'
+      ] += ` and ${this.data.data['expr_user']}`;
+      data['fields']['paginator'][
+        'query'
+      ] += ` and ${this.data.data['expr_user']}`;
     }
     if (this.searchText && this.searchText.length > 0) {
       if (!this.data['isFieldList']) {
@@ -371,6 +381,9 @@ export class SearchSeeMoreComponent {
       if (this.data && this.data.data && this.data.data.selectedOption)
         this.data.data.selectedOption.check = true;
     }
+
+    this.chipElement.fValue = this.singleSelectedElement.length;
+    this.chipElement = { ...this.chipElement };
     // this.commonService.setselectElementForAddResource(
     //   this.singleSelectedElement != null
     //     ? {

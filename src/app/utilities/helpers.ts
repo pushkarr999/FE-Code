@@ -3805,7 +3805,7 @@ export function findFieldInPolicy(nestedObj: any, targetKey: string): any {
 }
 export function findObjectByKey(data: any, searchKey: string) {
   for (const key in data) {
-    if (data[key].key === searchKey) {
+    if (data[key]?.key === searchKey) {
       return data[key];
     }
     // If there are nested objects under 'childs', recurse into them

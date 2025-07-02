@@ -5159,7 +5159,7 @@ export class TableCardComponent {
         );
         this.textTitleElement['1240'].name = this.element?.name;
         // this.paginatorElement['1240'].fValue += 1;
-        console.log("Array of object fields is here ", )
+        console.log('Array of object fields is here ');
         this.handleSoftCodeLogic();
         this.textTitleElement.name = this.element.name;
         //Triggering change detection for these elements
@@ -5178,7 +5178,12 @@ export class TableCardComponent {
           );
 
           columnKeys.forEach((fieldId: string) => {
-            console.log("Child column keys in columnKeys is here ", structuredClone(this.gridstackPolicy['body'][keys[0]].childs[fieldId]))
+            console.log(
+              'Child column keys in columnKeys is here ',
+              structuredClone(
+                this.gridstackPolicy['body'][keys[0]].childs[fieldId],
+              ),
+            );
             let valueType =
               this.gridstackPolicy['body'][keys[0]].childs[fieldId].valueType;
             let nullValue = EMPTY_VALUES_PER_VALUETYPE[valueType];
@@ -6218,10 +6223,15 @@ export class TableCardComponent {
     });
   }
   addRelationManyToMany(element: FieldInterface) {
-    console.log('This is the element in tablecard', element, this.viewMap.view, this.element);
+    console.log(
+      'This is the element in tablecard',
+      element,
+      this.viewMap.view,
+      this.element,
+    );
 
     let data: any = {};
-    data['collection'] = this.element['relation']?.source
+    data['collection'] = this.element['relation']?.source;
     data['queryTypeId'] = this.resourceId;
     data['type'] = 'addRelation';
     data['isConfigsTable'] = true;
@@ -6876,20 +6886,22 @@ export class TableCardComponent {
         }
       }
     } else {
-      for (let value of fValue) {
-        let valueObj = Object.keys(value);
-        let insertObj: any = {};
-        for (let key of valueObj) {
-          if (
-            value[key] != '--' &&
-            value[key] != undefined &&
-            value[key] != null &&
-            key != 'check'
-          ) {
-            insertObj[key] = value[key];
+      if (fValue != null) {
+        for (let value of fValue) {
+          let valueObj = Object.keys(value);
+          let insertObj: any = {};
+          for (let key of valueObj) {
+            if (
+              value[key] != '--' &&
+              value[key] != undefined &&
+              value[key] != null &&
+              key != 'check'
+            ) {
+              insertObj[key] = value[key];
+            }
           }
+          differingObjects.push(insertObj);
         }
-        differingObjects.push(insertObj);
       }
     }
     // let differingObject = this.findDifferingObjectsByValues(this.tablefValue,fValue)
@@ -7090,7 +7102,7 @@ export class TableCardComponent {
           for (const policyKey in policy) {
             if (policy[policyKey].key === item) {
               const policyItem = policy[policyKey];
-              console.log("Policy item here in callUpdateAPI ", policyItem)
+              console.log('Policy item here in callUpdateAPI ', policyItem);
               if (policyItem.valueType != undefined) {
                 let inputValue = row[item];
                 if (
@@ -7472,15 +7484,23 @@ export class TableCardComponent {
                   inputValue !== null &&
                   inputValue.length > 0
                 ) {
-                  console.log('$tablecard in validation of boolean', typeof inputValue, inputValue);
-                  if (inputValue.toLowerCase() !== 'true' && inputValue.toLowerCase() !== 'false') {
+                  console.log(
+                    '$tablecard in validation of boolean',
+                    typeof inputValue,
+                    inputValue,
+                  );
+                  if (
+                    inputValue.toLowerCase() !== 'true' &&
+                    inputValue.toLowerCase() !== 'false'
+                  ) {
                     if (errorMsg.length > 0) {
                       errorMsg += `, ${policyItem.name} should be a boolean`;
                     } else {
                       errorMsg += `${policyItem.name} should be a boolean`;
                     }
-                  }else{
-                    row[item] = inputValue.toLowerCase() === 'true' ? true : false
+                  } else {
+                    row[item] =
+                      inputValue.toLowerCase() === 'true' ? true : false;
                   }
                 } else if (
                   VALUE_TYPE_ENUM[policyItem.valueType] == 'string' &&
@@ -7496,10 +7516,14 @@ export class TableCardComponent {
                   return;
                 }
               }
-              
-              if([6,7,8].includes(policyItem.fType)){
-                if(typeof row[item] === 'object' && !Array.isArray(row[item]) && row[item] !=  null){
-                  row[item] = row[item][policyItem.relation.queryKey]
+
+              if ([6, 7, 8].includes(policyItem.fType)) {
+                if (
+                  typeof row[item] === 'object' &&
+                  !Array.isArray(row[item]) &&
+                  row[item] != null
+                ) {
+                  row[item] = row[item][policyItem.relation.queryKey];
                 }
               }
             }

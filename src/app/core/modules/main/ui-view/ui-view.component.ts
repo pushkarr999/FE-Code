@@ -66,7 +66,7 @@ export class UiViewComponent implements OnChanges {
 
     policyKeys.forEach((fieldId: string) => {
       let field: FieldInterface = this.gridsterPolicy[fieldId];
-      console.log('$UIVIEWCOMPONENT ', field.key,collectionName, field);
+      console.log('$UIVIEWCOMPONENT ', field.key);
       if (field.key == 'textTitle' || field.key == 'name') {
         field.name = collectionName;
         field['1240'].name = collectionName;
@@ -94,7 +94,9 @@ export class UiViewComponent implements OnChanges {
           qParams['resourceId'] == userCreds.userId;
       } else if (
         field.key == 'export' ||
-        (field.key == 'fetch' && collectionName && importCollection?.includes(selectedModal?.key as any)) ||
+        (field.key == 'fetch' &&
+          collectionName &&
+          importCollection?.includes(selectedModal?.key as any)) ||
         field.key == 'publishAsset'
       ) {
         this.secondaryButton = field;
@@ -103,6 +105,12 @@ export class UiViewComponent implements OnChanges {
       }
       this.gridsterPolicy[fieldId] = field;
     });
-    console.log('$UiViewComponent ', this.gridsterPolicy, this.saveButton,collectionName,selectedModal);
+    console.log(
+      '$UiViewComponent ',
+      this.gridsterPolicy,
+      this.saveButton,
+      collectionName,
+      selectedModal,
+    );
   }
 }

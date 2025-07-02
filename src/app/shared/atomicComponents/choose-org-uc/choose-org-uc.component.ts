@@ -45,7 +45,7 @@ export class ChooseOrgUcComponent implements OnInit, OnChanges {
     private commonService: CommonService,
     private backendService: BackendService,
     private snackBar: MatSnackBar,
-    private router: Router
+    private router: Router,
   ) {}
   isLoading: boolean = false;
   searchOrg() {
@@ -125,7 +125,7 @@ export class ChooseOrgUcComponent implements OnInit, OnChanges {
     this.orgList = [];
     orgs?.forEach((org) => {
       const indexOf = this.orgList.findIndex(
-        (savedOrg) => savedOrg.orgs_id == org.orgs_id
+        (savedOrg) => savedOrg.orgs_id == org.orgs_id,
       );
       if (indexOf == -1) {
         this.orgList.push({
@@ -152,7 +152,7 @@ export class ChooseOrgUcComponent implements OnInit, OnChanges {
       token,
       type,
       org.orgs_id,
-      org.departments_id
+      org.departments_id,
     );
     this.getToken(token, type, org.orgs_id);
   }
@@ -254,9 +254,9 @@ export class ChooseOrgUcComponent implements OnInit, OnChanges {
       (error: any) => {
         this.snackBar.openFromComponent(
           ToasterComponent,
-          showAPIStatus([], error.error.message, 'chooseOrg')
+          showAPIStatus([], error.error.message, 'chooseOrg'),
         );
-      }
+      },
     );
   }
 }

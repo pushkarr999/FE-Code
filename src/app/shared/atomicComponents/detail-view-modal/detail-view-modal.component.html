@@ -10,7 +10,10 @@
 <div class="detailViewComponent" #bodyContainer>
   <div class="bodydetailView">
     <div class="previewWindow">
-      <app-preview-window [widgetTypeId]="typeId" *ngIf="readCalled"></app-preview-window>
+      <app-preview-window
+        [widgetTypeId]="typeId"
+        *ngIf="readCalled"
+      ></app-preview-window>
     </div>
     <!-- This is for common viewMap -->
     <app-ui-builder

@@ -37,6 +37,10 @@ import { Location } from '@angular/common';
 import { io } from 'socket.io-client';
 import { SocketService } from 'src/app/core/realTimeService/socketService';
 import { GenericDialogModalComponent } from 'src/app/shared/atomicComponents/generic-dialog-modal/generic-dialog-modal.component';
+import {
+  JWT_EXPIRED,
+  UNAUTHORIZED,
+} from 'src/app/utilities/constants/statusCode';
 
 @Component({
   selector: 'app-main',
@@ -974,7 +978,7 @@ export class MainComponent {
       window.location.hostname == 'localhost' ||
       window.location.hostname.includes('192.168.')
     ) {
-      socketUrl = 'https://app.eazyiot.in/';
+      socketUrl = 'https://uatapp.eazyiot.in/';
       // socketUrl = 'http://192.168.1.131:3009/';
       // socketUrl='https://app.eazyiot.in/';
     }
@@ -1053,16 +1057,9 @@ export class MainComponent {
         this.getViewData(query, projection, fieldviews_id);
       },
       (err) => {
-        this.logout();
+        console.log('erorr ', err);
         this.isLoading = false;
-        this.snackBar.openFromComponent(
-          ToasterComponent,
-          showAPIStatus(
-            [],
-            err.error & err.error.message ? err.error.message : 'Error',
-            'Load'
-          )
-        );
+
         // this.redirectToChooseOrg();
       }
     );
@@ -1324,7 +1321,7 @@ export class MainComponent {
                 ToasterComponent,
                 showAPIStatus([], 'No model to redirect', 'main')
               );
-              this.logout();
+              // this.logout();
             }
           } else {
             // this.isLoading = false;
@@ -1448,15 +1445,12 @@ export class MainComponent {
             ToasterComponent,
             showAPIStatus([], 'Model does not exist', 'main')
           );
-          this.logout();
+          // this.logout();
         }
       },
       (error) => {
-        this.logout();
-        this.snackBar.openFromComponent(
-          ToasterComponent,
-          showAPIStatus([], 'Something went wrong', 'main')
-        );
+        this.isLoading = false;
+        console.log('erorr', error);
       }
     );
   }

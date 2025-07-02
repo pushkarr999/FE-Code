@@ -67,12 +67,9 @@ export class PreviewWindowComponent {
             // this.widgetInfo = this.commonService.getWidgetInformation();
             // // this.widgetInfo = { ...this.widgetInfo, ...value };
             // this.isLoading = true;
-
             // let element = findObjectByKey(this.element['body'], 'cardIconV2');
             // console.log('trying to fine', element, value, this.widgetInfo);
-
             // // this.widgetInfo.cardIconV2 = null;
-
             // element.fValue = value[key];
             // element['1240'].fValue = value[key];
             // // makeGridsterPolicy(
@@ -226,8 +223,7 @@ export class PreviewWindowComponent {
             }
           });
           // setTimeout(() => {
-            
-          
+
           let getViewInformation = this.commonService.getAllViewInformation();
           let genericData = getViewInformation['generic'].data || {};
           let typeSpecificData = getViewInformation['typeSpecific'].data || {};
@@ -239,7 +235,7 @@ export class PreviewWindowComponent {
           // })
           let typeResult: any = this.formatReadData(typeSpecificData);
           let genericResult: any = this.formatReadData(genericData);
-          
+
           this.widgetInfo = {
             _id: this.resourceId,
             // ...typeSpecificData,
@@ -258,11 +254,11 @@ export class PreviewWindowComponent {
             // structuredClone(this.widgetInfo),
             genericResult,
           );
-          if(genericResult&&genericResult['name']!=undefined){
-            this.widgetInfo['name'] = genericResult['name']
+          if (genericResult && genericResult['name'] != undefined) {
+            this.widgetInfo['name'] = genericResult['name'];
           }
           this.isLoading = false;
-        // }, 100);
+          // }, 100);
         },
         (error) => {
           this.isLoading = false;

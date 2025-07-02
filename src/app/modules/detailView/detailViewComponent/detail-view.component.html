@@ -24,7 +24,12 @@
   <div class="bodydetailView">
     <div
       class="previewWindow"
-      *ngIf="viewMapType && collection == 'widgets' && isapiLoaded"
+      *ngIf="
+        viewMapType &&
+        collection == 'widgets' &&
+        isapiLoaded &&
+        !isMagicModeEnabled
+      "
     >
       <!-- && !isBodyLoading MAGIC MODE small preview fix -->
       <app-preview-window [widgetTypeId]="viewMapType"></app-preview-window>

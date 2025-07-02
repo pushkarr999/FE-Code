@@ -76,7 +76,7 @@ export class MagicNavigationComponent implements OnInit, OnDestroy {
   viewMapList: FieldInterface = {
     key: 'viewMaps',
     fType: REV_TYPE_ENUM['MANY2ONE'],
-    title:'Viewmap',
+    title: 'Viewmap',
     // name: 'Types',
     // valRepresentation: 20,
     edit: { isEditable: true },
@@ -85,7 +85,7 @@ export class MagicNavigationComponent implements OnInit, OnDestroy {
 
   flowType: FieldInterface = {
     key: 'flow',
-    title:'Flow',
+    title: 'Flow',
     // label: 'Types',
     // valRepresentation: 20,
     fValue: '00000000',

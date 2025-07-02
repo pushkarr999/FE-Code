@@ -165,7 +165,7 @@ export class CanvasComponent implements OnInit, OnDestroy, AfterViewInit {
             this.element.childs[key + Math.random() * 1000] = addWidget[key];
         });
       });
-      this.editMode=this.commonService.getEditModeToggle()
+    this.editMode = this.commonService.getEditModeToggle();
   }
   ngOnDestroy(): void {
     this.addWidgetListener?.unsubscribe();
@@ -295,13 +295,7 @@ export class CanvasComponent implements OnInit, OnDestroy, AfterViewInit {
       console.log('el', element);
     });
 
-
-
-
-
-
     // let previousSizeMap = new Map<HTMLElement, { w: number, h: number }>();
-
 
     // // Start tracking mouse movement
     // this.grid.on('resizestart', (event, el) => {
@@ -332,7 +326,7 @@ export class CanvasComponent implements OnInit, OnDestroy, AfterViewInit {
 
     //       const atMinW = node.w <= node.minW;
     //       const atMinH = node.h <= node.minH;
-      
+
     //       if ((atMinW && movingLeft) || (atMinH && movingUp)) {
     //         // This is the user trying to shrink past min → show feedback
     //         this.flashRedOutline(el);
@@ -351,15 +345,15 @@ export class CanvasComponent implements OnInit, OnDestroy, AfterViewInit {
     //     if(node.w && node.h && node.minW && node.minH){
     //       const prevSize = previousSizeMap.get(el);
     //       previousSizeMap.set(el, { w: node.w, h: node.h });
-      
+
     //       const shrinkingW = prevSize && node.w < prevSize.w;
     //       const shrinkingH = prevSize && node.h < prevSize.h;
-      
+
     //       const atMinW = node.w <= node.minW;
     //       const atMinH = node.h <= node.minH;
-      
+
     //       const tryingToShrink = (atMinW && shrinkingW) || (atMinH && shrinkingH);
-      
+
     //       if (tryingToShrink) {
     //         this.flashRedOutline(el);
     //       }
@@ -378,49 +372,40 @@ export class CanvasComponent implements OnInit, OnDestroy, AfterViewInit {
     //         window.removeEventListener('mousemove', moveListener);
     //         delete (el as any)._resizeMouseMove;
     //       }
-      
+
     //       const atMinW = node.w <= node.minW;
     //       const atMinH = node.h <= node.minH;
-      
+
     //       const prevSize = previousSizeMap.get(el);
     //       const noChange = prevSize && node.w === prevSize.w && node.h === prevSize.h;
-      
+
     //       if (noChange && (atMinW || atMinH)) {
     //         this.flashRedOutline(el);
     //       }
     //     }
     //     });
-
-
-
   }
 
+  //   flashRedOutline(el: HTMLElement) {
+  //   if (this.outlineCooldown.has(el)) return; // avoid flicker
 
-  
+  //   const rendererBody = el.classList.contains('rendererBody')
+  //     ? el
+  //     : el.querySelector('.rendererBody');
 
+  //   if (rendererBody) {
+  //     this.renderer.setStyle(rendererBody, 'outline', '2px solid red');
+  //     this.renderer.setStyle(rendererBody, 'outline-offset', '-2px');
 
-//   flashRedOutline(el: HTMLElement) {
-//   if (this.outlineCooldown.has(el)) return; // avoid flicker
+  //     this.outlineCooldown.add(el);
 
-//   const rendererBody = el.classList.contains('rendererBody')
-//     ? el
-//     : el.querySelector('.rendererBody');
-
-//   if (rendererBody) {
-//     this.renderer.setStyle(rendererBody, 'outline', '2px solid red');
-//     this.renderer.setStyle(rendererBody, 'outline-offset', '-2px');
-
-//     this.outlineCooldown.add(el);
-
-//     setTimeout(() => {
-//       this.renderer.removeStyle(rendererBody, 'outline');
-//       this.renderer.removeStyle(rendererBody, 'outline-offset');
-//       this.outlineCooldown.delete(el);
-//     }, 1500);
-//   }
-// }
-
-
+  //     setTimeout(() => {
+  //       this.renderer.removeStyle(rendererBody, 'outline');
+  //       this.renderer.removeStyle(rendererBody, 'outline-offset');
+  //       this.outlineCooldown.delete(el);
+  //     }, 1500);
+  //   }
+  // }
 
   canvasFieldChanged(changedItem: any) {
     let changedKeys = Object.keys(changedItem);

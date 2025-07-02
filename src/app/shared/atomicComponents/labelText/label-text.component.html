@@ -125,12 +125,11 @@ label: visibility != 0, -->
     [ngClass]="{
       labelWithIcon: visibility == 0,
       value: visibility != 0,
-      uiView:isUiView,
+      uiView: isUiView,
       'disabled-label':
         item.edit && !item.edit.isEditable && item.fType && item.fType == 0,
     }"
-    style="cursor: pointer "
-
+    style="cursor: pointer"
   >
     {{ item.fValue }}
   </label>

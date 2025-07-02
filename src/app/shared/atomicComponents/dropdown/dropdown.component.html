@@ -3,8 +3,11 @@
   class="dropdownContainer"
   [customStyle]="element"
   *ngIf="(!isIcon && element['1240'].isVisible) || magicModeEnabled"
-
-  [customToolTip]="hasAccess() && element?.edit?.isEditable  ?'': element.disabled_tooltip??'This is non-editable'"
+  [customToolTip]="
+    hasAccess() && element?.edit?.isEditable
+      ? ''
+      : (element.disabled_tooltip ?? 'This is non-editable')
+  "
 >
   <div
     class="labelAndIcon"
@@ -104,7 +107,8 @@
       [ngStyle]="{
         cursor:
           (element.edit && !element.edit?.isEditable) ||
-          (magicModeEnabled && !inMagicModal) || !hasAccess()
+          (magicModeEnabled && !inMagicModal) ||
+          !hasAccess()
             ? 'not-allowed'
             : 'pointer',
       }"
@@ -123,7 +127,7 @@
       }"
     >
       <!-- <div *ngFor="let data of element.valueOptions"> -->
-        <!-- {{element.fValue}} -->
+      <!-- {{element.fValue}} -->
       <!-- value:{{data[keyToMap]}}</div> -->
       <div class="dropdown">
         <mat-select
@@ -138,7 +142,6 @@
             isEditable() ||
             !hasAccess()
           "
-
           [(ngModel)]="dropdownValue"
           (opened)="callAPI(element, true)"
           (click)="startLoader()"
@@ -339,7 +342,14 @@
           </div>
         </mat-select>
         <div
-          style="display: flex; height: 24px; min-width: 0; align-items: center; width: 28px;justify-content: end;"
+          style="
+            display: flex;
+            height: 24px;
+            min-width: 0;
+            align-items: center;
+            width: 28px;
+            justify-content: end;
+          "
         >
           <div
             class="deselect"

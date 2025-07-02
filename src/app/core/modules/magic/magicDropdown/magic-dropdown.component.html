@@ -262,7 +262,7 @@
           >
         </mat-option> -->
 
-          <ng-container *ngIf="(!element.isLoading && !isLoading)">
+          <ng-container *ngIf="!element.isLoading && !isLoading">
             <div
               [ngClass]="{
                 optionDiv: !isExpr && !isInsideModal,

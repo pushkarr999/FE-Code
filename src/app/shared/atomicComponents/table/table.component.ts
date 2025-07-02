@@ -13,7 +13,7 @@ import {
   returnAPIStatus,
   showAPIStatus,
   unflattenObject,
-  isNotPresent
+  isNotPresent,
 } from './../../../utilities/helpers';
 import {
   Component,
@@ -1116,9 +1116,9 @@ export class TableComponent implements OnChanges, AfterViewInit {
         .getEmitDataListener()
         .subscribe((data: any) => {
           // this.dataSource.data = data[`${this.element.key}`]
-          if(isNotPresent(data.data)) return
+          if (isNotPresent(data.data)) return;
           const newData = data.data[`${this.element.key}`];
-          if(isNotPresent(newData)) return
+          if (isNotPresent(newData)) return;
           console.log(
             'aoo table read data table ',
             aooTableReadData,
@@ -3711,16 +3711,22 @@ export class TableComponent implements OnChanges, AfterViewInit {
 
   //listens to changes in table and sets to fValue
   setProperty(event: any, index: number) {
-    let fValue = this.element.fValue
-    let value = event.value
-    console.log("Event on setProperty is here ", structuredClone(fValue), structuredClone(value))
-    if(typeof event.value === "object"){
-      if(Array.isArray(event.value)){
+    let fValue = this.element.fValue;
+    let value = event.value;
+    console.log(
+      'Event on setProperty is here ',
+      structuredClone(fValue),
+      structuredClone(value),
+    );
+    if (typeof event.value === 'object') {
+      if (Array.isArray(event.value)) {
         // fValue = fValue.map(({key, _id, ...rest}: any) => key != undefined ? key : _id)
-        value = event.value.map(({key, _id, ...rest}: any) => key != undefined ? key : _id)
-      }else{
+        value = event.value.map(({ key, _id, ...rest }: any) =>
+          key != undefined ? key : _id,
+        );
+      } else {
         // fValue = fValue['key'] != undefined ? fValue['key'] : fValue['_id']
-        value = value['key'] != undefined ? value['key'] : value['_id']
+        value = value['key'] != undefined ? value['key'] : value['_id'];
       }
     }
     let key = event.key;
@@ -3732,7 +3738,7 @@ export class TableComponent implements OnChanges, AfterViewInit {
       }
     }
     this.element.fValue = fValue;
-    this.element.valueOptions = event.value
+    this.element.valueOptions = event.value;
     this.columnData = fValue;
     this.fullData = fValue;
     this.dataSource = new MatTableDataSource<any>(this.element.fValue);
@@ -3777,14 +3783,18 @@ export class TableComponent implements OnChanges, AfterViewInit {
       }
     }
   }
-  
-  getValueOptions(row: any, column:FieldInterface){
+
+  getValueOptions(row: any, column: FieldInterface) {
     // typeof row[column?.value?.key] === 'string' ? {[column.value.relation.querykey]: row[column.value.key]} : row[column?.value?.key || '_id']
-    
-    if(typeof row[column.key as string] === 'string'){
-      return {[(column.relation?.queryKey as string)]: row[(column.key as string)], [(column.relation?.queryKey as string) === '_id' ? 'key' : '_id']: row[(column.key as string)]}
-    }else{
-      return row[(column.key as string)]
+
+    if (typeof row[column.key as string] === 'string') {
+      return {
+        [column.relation?.queryKey as string]: row[column.key as string],
+        [(column.relation?.queryKey as string) === '_id' ? 'key' : '_id']:
+          row[column.key as string],
+      };
+    } else {
+      return row[column.key as string];
     }
   }
 }

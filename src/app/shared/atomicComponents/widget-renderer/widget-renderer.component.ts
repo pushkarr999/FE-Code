@@ -32,7 +32,7 @@ import {
 import FieldInterface from 'src/app/utilities/interfaces/field.interface';
 import { BackendService } from 'src/app/core/commonServices/backend.service';
 import {
-    findObjectByKey,
+  findObjectByKey,
   findObjectWithValRepresentation,
   getNewValuesForDifferingKeys,
   hasMatchingKeyGroup,
@@ -1830,13 +1830,14 @@ export class WidgetRendererComponent implements AfterViewInit, OnDestroy {
               if (key == 'cardLayout') {
                 value = { ...value, area: value.cardLayout }; // Adding 'area' if 'cardLayout' is found
               }
-              if(key=='name'){
-                this.nameElement.fValue=value[key]
+              if (key == 'name') {
+                this.nameElement.fValue = value[key];
               }
-              if(key=='minimum'&&this.widgetData?.yAxis){
-                this.widgetData.yAxis.min=value[key]
-              } if(key=='maximum' &&this.widgetData?.yAxis){
-                this.widgetData.yAxis.max=value[key]
+              if (key == 'minimum' && this.widgetData?.yAxis) {
+                this.widgetData.yAxis.min = value[key];
+              }
+              if (key == 'maximum' && this.widgetData?.yAxis) {
+                this.widgetData.yAxis.max = value[key];
               }
               if (key == 'cardcoloricon') {
                 value = { ...value, iconColor: value.cardcoloricon }; // Adding 'iconColor' if 'cardcoloricon' is found
@@ -2021,23 +2022,26 @@ export class WidgetRendererComponent implements AfterViewInit, OnDestroy {
               }
               if (key == 'cardIconV2') {
                 // this.isLoading = true;
-    
-                let element = findObjectByKey(this.element['body'], 'cardIconV2');
+
+                let element = findObjectByKey(
+                  this.element['body'],
+                  'cardIconV2',
+                );
                 console.log('trying to fine', element, value);
-    
+
                 // this.widgetInfo.cardIconV2 = null;
-    
+
                 element.fValue = value[key];
                 element['1240'].fValue = value[key];
                 this.cardElement.fValue = value[key];
                 this.cardElement['1240'].fValue = value[key];
 
-                this.cardElement = structuredClone(this.cardElement)
+                this.cardElement = structuredClone(this.cardElement);
                 // setTimeout(() => {
                 //   this.isLoading = false;
                 // }, 0);
-                this.element=structuredClone(this.element)
-              // this.element={...this.element}
+                this.element = structuredClone(this.element);
+                // this.element={...this.element}
 
                 if (this.widgetData?.theme?.showIcon) {
                   if (isNotPresent(value[key]))
@@ -2168,6 +2172,13 @@ export class WidgetRendererComponent implements AfterViewInit, OnDestroy {
       this.cardElement,
       this.isPreview,
     );
+    if (allWidgetData.hasOwnProperty('builderType')) {
+      if (allWidgetData.builderType == 2) {
+        this.isCard = true;
+      } else {
+        this.isCard = false; //Check if this creates any issues in other widgettypes
+      }
+    }
     if (!this.isPreview) {
       // this.widgetInformation = allWidgetData?.find((widget: any) => {
       //   // console.log('$widgetInfo ', widget.widgetCardId, this.policy._id);
@@ -2232,7 +2243,7 @@ export class WidgetRendererComponent implements AfterViewInit, OnDestroy {
           }
         }
       });
-    this.editMode = this.commonService.getEditModeToggle()
+    this.editMode = this.commonService.getEditModeToggle();
 
     this.socketDataListener = this.socketService
       .getEmitDataListener()
@@ -2256,8 +2267,8 @@ export class WidgetRendererComponent implements AfterViewInit, OnDestroy {
           ' parameterFields ',
           this.parameterFields,
         );
-        if(isNotPresent(data.data)) return
-        data = data.data
+        if (isNotPresent(data.data)) return;
+        data = data.data;
         // if(this.parameterFields){
         // let parameterExists: any = {}
         // for(let parameterField of this.parameterFields){
@@ -2352,10 +2363,32 @@ export class WidgetRendererComponent implements AfterViewInit, OnDestroy {
       structuredClone(this.widgetInformation),
       this.commonService.getWidgetInformation(),
       this.element.header,
-      this.widgetData,
+      structuredClone(this.widgetData),
     );
-    if (this.widgetInformation && typeof this.widgetInformation=='object' && Object.keys(this.widgetInformation).length>0) {
-      this.nameElement.fValue=this.widgetInformation?.name!=''?this.widgetInformation?.name:''
+    const widgetOpts = this.commonService.getWidgetOptions(
+      this.widgetInformation._id,
+    );
+    if (
+      this.widgetInformation &&
+      typeof this.widgetInformation == 'object' &&
+      Object.keys(this.widgetInformation).length > 0
+    ) {
+      this.nameElement.fValue =
+        widgetOpts &&
+        widgetOpts != undefined &&
+        widgetOpts.hasOwnProperty('name')
+          ? widgetOpts['name']
+          : this.widgetInformation?.name != ''
+            ? this.widgetInformation?.name
+            : '';
+      //   this.nameElement.fValue =
+      // widgetOpts &&
+      // widgetOpts != undefined &&
+      // widgetOpts.hasOwnProperty('name')
+      //   ? widgetOpts['name']
+      //   : this.widgetInformation?.name != ''
+      //   ? this.widgetInformation?.name
+      //   : '';
     }
   }
   setGaugeColor(value: any) {
@@ -2980,7 +3013,10 @@ export class WidgetRendererComponent implements AfterViewInit, OnDestroy {
     );
 
     this.widgetData = { ...this.widgetData, ...read.body.result.widgetData };
-    console.log("This is the widgetData on inittt",structuredClone(this.widgetData))
+    console.log(
+      'This is the widgetData on inittt',
+      structuredClone(this.widgetData),
+    );
     this.nameElement.fValue = this.widgetData?.name;
 
     // console.log('$widgetDATA ', this.widgetData);
@@ -3079,7 +3115,6 @@ export class WidgetRendererComponent implements AfterViewInit, OnDestroy {
   }
   ctaFunctionCaller(element: FieldInterface) {
     if (element.cta) {
-      
       if (element.cta['click'].detail?.url) {
         const functionName: string = element.cta['click'].detail?.url;
         switch (functionName) {

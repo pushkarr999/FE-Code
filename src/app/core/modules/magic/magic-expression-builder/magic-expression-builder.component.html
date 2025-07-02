@@ -42,9 +42,7 @@
           ? elementData.element.relation.expr
           : ''
       "
-      [fieldKey]=" elementData &&
-      elementData.element &&
-      elementData.element.key"
+      [fieldKey]="elementData && elementData.element && elementData.element.key"
       (expressionChanged)="expressionChange($event)"
     ></app-expression>
     <!-- isMagicMode ? 'addNew' :  -->
@@ -54,7 +52,7 @@
           ? 'addNewUC'
           : 'addNewUCEmpty'
       "
-      style="cursor: pointer; width: 7.5rem;"
+      style="cursor: pointer; width: 7.5rem"
       *ngIf="!isLoading"
       (click)="addNewRule()"
     >

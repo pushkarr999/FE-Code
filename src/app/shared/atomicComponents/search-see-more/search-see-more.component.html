@@ -22,6 +22,17 @@
         #searchBar
         style="height: 1.25rem"
       ></app-filter>
+
+      <!-- *ngIf="isAddExistingModal" -->
+      <div
+        class="custom-chips"
+        [ngClass]="{
+          stateDisabled: chipElement['1240']?.valRepresentation == 8,
+        }"
+      >
+        <p class="chipLabel">{{ chipElement.fValue }} Selected</p>
+      </div>
+
       <!-- adding #searchBar reference to get ngOnDestory method in ts -->
       <app-paginator
         *ngIf="!isLoading"

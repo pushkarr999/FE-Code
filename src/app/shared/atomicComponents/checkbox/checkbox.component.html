@@ -4,7 +4,7 @@
   [customToolTip]="
     element?.edit?.isEditable || magicModeEnabled
       ? ''
-      : element.disabled_tooltip ?? 'This is non-editable'
+      : (element.disabled_tooltip ?? 'This is non-editable')
   "
 >
   <div

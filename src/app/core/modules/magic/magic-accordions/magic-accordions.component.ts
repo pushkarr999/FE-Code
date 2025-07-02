@@ -1883,7 +1883,7 @@ export class MagicAccordionsComponent implements OnInit, OnChanges {
     });
 
     if (this.element) {
-      (this.defaultViewDropdown1440.fValue =
+      ((this.defaultViewDropdown1440.fValue =
         this.element['1440.defaultView'] == undefined
           ? ''
           : this.element['1440.defaultView']),
@@ -1902,7 +1902,7 @@ export class MagicAccordionsComponent implements OnInit, OnChanges {
         (this.defaultViewDropdown500.fValue = this.element['500.defaultView']
           ? this.element['500.defaultView']
           : ''),
-        (this.defaultViewDropdown1440.valueOptions = defaultViewOption);
+        (this.defaultViewDropdown1440.valueOptions = defaultViewOption));
       this.defaultViewDropdown1240.valueOptions = defaultViewOption;
       this.defaultViewDropdown900.valueOptions = defaultViewOption;
       this.defaultViewDropdown600.valueOptions = defaultViewOption;

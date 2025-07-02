@@ -1,6 +1,6 @@
 * {
-  --h1-medium-color: #212529 --h1-semibold-color: #212529 --h1-medium-weight:
-    500 --h1-semibold-weight: 600 --white-color: #ffffff;
+  --h1-medium-color: #212529 --h1-semibold-color: #212529
+    --h1-medium-weight: 500 --h1-semibold-weight: 600 --white-color: #ffffff;
   --primary-color: #326ee9;
   --text-body-1-color: #535a61;
   --text-body-2-color: #5b6885;
@@ -169,7 +169,7 @@
   --text-body-1-color: #32373d; /* Global text color(new) */
 
   --main-background-color: #ffffff; /* Main background color for the application(new) */
-  
+
   --global-loader-background: #ffffff; /* Dark background for loader (new) */
   --global-loader-spinner-color: var(
     --primary-color
@@ -195,7 +195,7 @@
   --navbar-scroll-background: #00000000;
 
   /* new */
-  --navbar-child-font-color:#696969;
+  --navbar-child-font-color: #696969;
   --navbar-heading-color: #32373d; /* Light text for navbar headings */
   --navbar-heading-border-color: #6c757d; /* Muted border for navbar headings */
   --modal-body: var(--text-body-1-color); /* icon fill/stroke */

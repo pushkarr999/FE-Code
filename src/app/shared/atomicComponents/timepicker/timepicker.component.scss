@@ -1,5 +1,4 @@
 .timePicker {
-  
   height: 2rem !important;
   // width: 94% !important;
   width: 100% !important;
@@ -102,7 +101,7 @@
     width: 260px !important;
   }
 
-    ::ng-deep
+  ::ng-deep
     .mat-mdc-text-field-wrapper.mdc-text-field--outlined
     .mat-mdc-form-field-infix {
     padding: 5px !important;

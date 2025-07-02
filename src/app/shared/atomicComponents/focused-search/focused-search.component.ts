@@ -48,7 +48,7 @@ export class FocusedSearchComponent
   enterCount = 0;
   constructor(
     private renderer: Renderer2,
-    private commonService: CommonService
+    private commonService: CommonService,
   ) {}
 
   ngOnInit() {
@@ -58,7 +58,7 @@ export class FocusedSearchComponent
       .subscribe((data: any) => {
         console.log(
           'focused search is here Receiving data from service:',
-          data
+          data,
         );
         if (!isNotPresent(data.data.key)) {
           this.addChip(data.data);
@@ -91,7 +91,7 @@ export class FocusedSearchComponent
         'Firstelememt in focused search',
         this.firstElement,
         this.inputElement,
-        this.isMenuOpen
+        this.isMenuOpen,
       );
       this.textTyped.emit('');
       if (this.inputElement) {
@@ -256,7 +256,7 @@ export class FocusedSearchComponent
     console.log(
       'Filter data in filter.component.ts Chip removed. Updated chips:',
       this.chips,
-      this.inputElement
+      this.inputElement,
     );
   }
   clearChips(event: Event) {
