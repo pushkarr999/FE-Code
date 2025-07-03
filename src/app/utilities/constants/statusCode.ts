@@ -34,6 +34,7 @@ export const NOT_ACCEPTABLE: number = 406;
 export const REQUEST_TIMEOUT: number = 408;
 export const DUPLICATE: number = 409;
 export const GONE: number = 410;
+export const JWT_EXPIRED: number = 419;
 // 412 Precondition Failed
 export const TOO_MANY_REQUESTS: number = 429;
 

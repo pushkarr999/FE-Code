@@ -508,9 +508,7 @@ export class TimeDropdownComponent
 
   registerOnTouched(onTouched: any) {}
 
-
-
-  cancelButtonClicked(){
-    this.matMenuTrigger.closeMenu()
+  cancelButtonClicked() {
+    this.matMenuTrigger.closeMenu();
   }
 }

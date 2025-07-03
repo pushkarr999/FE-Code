@@ -1,9 +1,13 @@
 <!-- <button mat-button [matMenuTriggerFor]="menu" (click)="opened()">Open Menu</button> -->
-<div class="timeDropdownContainer" [customStyle]="element"
-[customToolTip]="
-  element?.edit?.isEditable 
-    ? ''
-    : element.disabled_tooltip ?? 'This is non-editable'">
+<div
+  class="timeDropdownContainer"
+  [customStyle]="element"
+  [customToolTip]="
+    element?.edit?.isEditable
+      ? ''
+      : (element.disabled_tooltip ?? 'This is non-editable')
+  "
+>
   <div
     class="labelAndIcon"
     *ngIf="
@@ -173,7 +177,7 @@
                 : 'not-allowed',
           }"
         />
-        <mat-icon [svgIcon]="'calender'" class="icon">
+        <mat-icon [svgIcon]="'calender'" class="icon" style="margin-top: -4px">
           <!-- Empty, acts as a container -->
         </mat-icon>
         <!-- <input
@@ -350,8 +354,8 @@
             (datesUpdated)="logSelectedDates($event)"
             [autoApply]="true"
             style="display: block"
-            ></ngx-daterangepicker-material>
-            <!-- [showDropdowns]="true"   -->
+          ></ngx-daterangepicker-material>
+          <!-- [showDropdowns]="true"   -->
           <div class="timepickerDiv">
             <div class="timepickerWrapper">
               <p class="paragraph">Start Time</p>

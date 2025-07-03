@@ -35,6 +35,9 @@
       (click)="closeFullScreen()"
       [element]="{
         name: 'Exit Full Screen',
+        edit: {
+          isEditable: true,
+        },
         '1240': {
           isVisible: true,
           valRepresentation: 2,
@@ -96,6 +99,7 @@
     [svgIcon]="'noData'"
     class="emptyPage"
   ></mat-icon>
+  <!-- {{ isBodyLoading }} -->
   <div *ngIf="isHeaderLoading || isBodyLoading" class="overlayContainer">
     <div class="overlayLoader"></div>
   </div>

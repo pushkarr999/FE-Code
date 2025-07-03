@@ -52,6 +52,14 @@ export class SearchSeeMoreComponent {
 
   page_element!: FieldInterface & { page_type: string };
 
+  chipElement: FieldInterface = {
+    fValue: 0,
+    valRepresentation: 8,
+    1240: {
+      visibility: 2,
+    },
+  };
+
   filterElement: FieldInterface & { page_type: string } = {
     valRepresentation: 10,
     placeHolder: 'Fields',
@@ -88,7 +96,7 @@ export class SearchSeeMoreComponent {
       stroke: false,
       white: true,
       elementType: 11,
-      isVisible: true
+      isVisible: true,
     },
     edit: { isEditable: true },
     // name: '',
@@ -244,7 +252,8 @@ export class SearchSeeMoreComponent {
         this.collectionTitle.length - 1,
       );
     }
-    this.filterElement.placeHolder = this.collectionTitle;
+    // this.filterElement.placeHolder = this.collectionTitle;
+    this.filterElement.placeHolder = 'Search Field';
     this.filterElement.name = this.collectionTitle;
 
     // if(this.activepage!=1){
@@ -351,8 +360,6 @@ export class SearchSeeMoreComponent {
   }
 
   onChecked(element: any) {
-    //different expected behaviours for relational modal and others
-    // if(!this.isRelationalModal){
     if (element['check']) {
       this.singleSelected = false;
       this.singleSelectedID = '';
@@ -360,6 +367,8 @@ export class SearchSeeMoreComponent {
       this.singleSelectedElement = null;
       if (this.data && this.data.data && this.data.data.selectedOption)
         this.data.data.selectedOption.check = false;
+
+      this.chipElement.fValue = 0;
     } else {
       this.singleSelected = true;
       console.log('Not relational modal');
@@ -369,7 +378,12 @@ export class SearchSeeMoreComponent {
       this.data.data.selectedOption = element;
       if (this.data && this.data.data && this.data.data.selectedOption)
         this.data.data.selectedOption.check = true;
+
+      this.chipElement.fValue = 1;
     }
+
+    // this.chipElement.fValue = this.singleSelectedElement.length;
+    this.chipElement = { ...this.chipElement };
     // this.commonService.setselectElementForAddResource(
     //   this.singleSelectedElement != null
     //     ? {

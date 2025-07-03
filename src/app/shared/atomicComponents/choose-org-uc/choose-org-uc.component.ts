@@ -33,7 +33,11 @@ export class ChooseOrgUcComponent implements OnInit, OnChanges {
     prefixIcon: 'search',
     visibility: 3,
     '1240': {
+      isVisible: true,
       valRepresentation: 11,
+      theme: {
+        height: '24px !important;',
+      },
     },
   };
   getTokenRequest: any;

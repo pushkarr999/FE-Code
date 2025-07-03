@@ -441,7 +441,7 @@ export class NavListButtonComponent {
   itemLimitExceeded: boolean = false;
   resourceId: any;
   itemLimit: number = 15;
-  finalData: any=[];
+  finalData: any = [];
   constructor(
     private commonService: CommonService,
     private renderer: Renderer2,
@@ -495,7 +495,6 @@ export class NavListButtonComponent {
 
         let dataItems = result.result.data.listTable;
         this.itemCount = result.result.data.paginator;
-        
 
         if (this.itemCount > this.itemLimit) {
           //hardcoded limit for now
@@ -542,11 +541,11 @@ export class NavListButtonComponent {
                 },
               },
             },
-            edit:{isEditable:true},
+            edit: { isEditable: true },
             _id: item._id,
             name: item.name ? item.name : '--',
           });
-          this.child[item._id]={
+          this.child[item._id] = {
             '1240': {
               fIcon: '*@%!*^@$(#&%#*', //hardcode
               valRepresentation: 3, //hardcode
@@ -603,9 +602,7 @@ export class NavListButtonComponent {
           this.numberOfChilds = 0;
         }
         console.log('numberOfChilds', this.numberOfChilds);
-        setTimeout(() => {
-          
-        }, 2000);
+        setTimeout(() => {}, 2000);
         this.commonService.setGridInitialized('navlist');
       },
       (err: any) => {
@@ -630,20 +627,18 @@ export class NavListButtonComponent {
   //   }
   // }
 
-
   checkSelectedChilds() {
-  this.finalData?.forEach((childItem: any) => {
-    console.log('This is the params', this.resourceId, childItem._id);
-    
-    if (childItem._id === this.resourceId) {
-      childItem['1240'].selected = true;
-      console.log('This is the selected child', childItem);
-    } else {
-      childItem['1240'].selected = false;
-    }
-  });
-}
+    this.finalData?.forEach((childItem: any) => {
+      console.log('This is the params', this.resourceId, childItem._id);
 
+      if (childItem._id === this.resourceId) {
+        childItem['1240'].selected = true;
+        console.log('This is the selected child', childItem);
+      } else {
+        childItem['1240'].selected = false;
+      }
+    });
+  }
 
   ngOnInit() {
     console.log('TESTT', this.element);
@@ -2254,7 +2249,7 @@ export class NavListButtonComponent {
     //   : isChildSelected
     //     ? true
     //     : false;
-    if(isChildSelected) this.element.selected = true
+    if (isChildSelected) this.element.selected = true;
   }
 
   callCta(item: FieldInterface) {
@@ -2314,5 +2309,4 @@ export class NavListButtonComponent {
   //   console.log('Minimum Rows',minRows);
   //   return minRows;
   // }
-  
 }

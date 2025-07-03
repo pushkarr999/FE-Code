@@ -15,10 +15,11 @@
     }}
   </div>
   <!-- -->
-  <div class="modalFooter" >
+  <div class="modalFooter">
     <!-- <button (click)="deleteClicked()">Delete</button> -->
     <app-button
       [element]="btnElement"
+      [dontCheckMagicMode]="true"
       (submitEmitter)="buttonClicked()"
     ></app-button>
   </div>

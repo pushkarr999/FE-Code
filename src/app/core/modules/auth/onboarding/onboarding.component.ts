@@ -160,9 +160,9 @@ export class OnboardingComponent {
     let password = '';
 
     this.formData.forEach((element) => {
-      if (element.name === 'User Name') {
+      if (element.name === 'Name') {
         name = element.value;
-      } else if (element.name === 'Phone Number') {
+      } else if (element.name === 'Mobile Number') {
         mobNum = element.value;
       } else if (element.name === 'Password') {
         password = element.value;

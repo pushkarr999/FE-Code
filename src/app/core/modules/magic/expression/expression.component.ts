@@ -17,7 +17,7 @@ import {
   REV_VAL_REPRESENTATION,
 } from 'src/app/utilities/constants/constants';
 import FieldInterface from 'src/app/utilities/interfaces/field.interface';
-import { formatStrDateandTime } from 'src/app/utilities/helpers';
+import { formatStrDateandTime, isPresent } from 'src/app/utilities/helpers';
 
 @Component({
   selector: 'app-expression',
@@ -26,7 +26,7 @@ import { formatStrDateandTime } from 'src/app/utilities/helpers';
 })
 export class ExpressionComponent implements OnInit {
   // @Input() fieldELement!: FieldInterface;
-  @Input() fieldKey!:string
+  @Input() fieldKey!: string;
 
   // @Input() operatorElement!: FieldInterface;
   // @Input() valueElement!: FieldInterface;
@@ -36,6 +36,7 @@ export class ExpressionComponent implements OnInit {
   @Input() isParent: boolean = true;
   @Input() expressionRelationValue: Array<any> = [];
   @Input() fieldSource!: string;
+  @Input() fieldRelationSource!: string;
   collection!: string;
   activatedRouteSubscription!: Subscription;
   isMagicMode: boolean = false;
@@ -57,6 +58,9 @@ export class ExpressionComponent implements OnInit {
     fType: 7,
     '1240': {
       visibility: 1,
+    },
+    relation: {
+      source: null,
     },
     valueOptions: [
       {
@@ -223,7 +227,15 @@ export class ExpressionComponent implements OnInit {
     this.changed += 1;
   }
   ngOnInit(): void {
-    // console.log("THIS IS ON INIT",structuredClone(this.expression));
+    console.log(
+      'THIS IS ON INITOFAPPAEXPRESSION',
+      structuredClone(this.expression),
+      this.fieldELement,
+      this.fieldRelationSource,
+    );
+    if (isPresent(this.fieldRelationSource)) {
+      this.fieldELement.relation.source = this.fieldRelationSource;
+    }
 
     this.isMagicMode = this.commonService.getMagicMode();
     this.fieldELement.valueOptions = this.existingFields;
@@ -295,7 +307,7 @@ export class ExpressionComponent implements OnInit {
     operator?: string,
     valueType?: number,
   ): any {
-    const prevItem = structuredClone(item)
+    const prevItem = structuredClone(item);
 
     let fValueObj: { key: string; label: string } | undefined = undefined;
     field = structuredClone(field);
@@ -466,7 +478,7 @@ export class ExpressionComponent implements OnInit {
       visibility: 2,
       theme: this.dropdownStyle,
       key: field.key,
-      item: item
+      item: item,
     };
     if (fValueObj != undefined) {
       returnField = { ...returnField, fValueObj: fValueObj };
@@ -517,7 +529,7 @@ export class ExpressionComponent implements OnInit {
     return fvalue;
   }
   changeValue(event: any, item: any, key: string, init?: boolean) {
-    const prevItem = structuredClone(item)
+    const prevItem = structuredClone(item);
     // console.log("Change value in expression ", item, " key ", key, " event ", event, " prevItem ", prevItem)
     if (event.target) {
       item[key] = event.target.value;
@@ -568,20 +580,36 @@ export class ExpressionComponent implements OnInit {
       item.fType = field?.fType;
       item.valueType = field.valueType;
       // item.valueOptions = []
-      
+
       //-----WHY ARE WE CLEARING VALOPTIONS??
       // this.booleanElement['valueOptions'] = [];
       // this.expression['valueOptions'] = [];
-      
+
       if (field?.valueOptions) {
         item.valueOptions = field.valueOptions;
       }
-      if((item.field !== prevItem.field || item.operator !== prevItem.operator) && [REV_TYPE_ENUM['SELECTION'],REV_TYPE_ENUM['ONE2MANY'],REV_TYPE_ENUM['MANY2ONE'],REV_TYPE_ENUM['MANY2MANY'],REV_TYPE_ENUM['LINK']].includes(field.fType)){
+      if (
+        (item.field !== prevItem.field ||
+          item.operator !== prevItem.operator) &&
+        [
+          REV_TYPE_ENUM['SELECTION'],
+          REV_TYPE_ENUM['ONE2MANY'],
+          REV_TYPE_ENUM['MANY2ONE'],
+          REV_TYPE_ENUM['MANY2MANY'],
+          REV_TYPE_ENUM['LINK'],
+        ].includes(field.fType)
+      ) {
         // console.log("Field value has been changed!!!!!")
-        item.value = []
-        item.valueOptions = field.valueOptions && field.valueOptions.length != 0 ? field.valueOptions : [{}]
-        if(key !== "operator") item.operator = field.valueType === 4 ? 'in' : 'eq'
-        this.commonService.setupdateMagicDropdownValueOptions({item: {...item}})
+        item.value = [];
+        item.valueOptions =
+          field.valueOptions && field.valueOptions.length != 0
+            ? field.valueOptions
+            : [{}];
+        if (key !== 'operator')
+          item.operator = field.valueType === 4 ? 'in' : 'eq';
+        this.commonService.setupdateMagicDropdownValueOptions({
+          item: { ...item },
+        });
       }
       if (
         item.fType == REV_TYPE_ENUM['SELECTION'] &&

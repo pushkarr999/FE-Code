@@ -130,7 +130,7 @@ export class ContainerComponent {
   partialEdit: any;
   readSource: any;
   m2mTableType: any;
-    getHardCodeAffected!: Subscription;
+  getHardCodeAffected!: Subscription;
   constructor(
     private commonService: CommonService,
     private backendService: BackendService,
@@ -230,14 +230,16 @@ export class ContainerComponent {
     // setTimeout(() => {
     //   this.initializeGridStack();
     // }, 5000);
-    this.getHardCodeAffected= this.commonService.getHardCodeAffected().subscribe((value: any) => {
-      if (value.type == 'valuechange' && value.key == 'actionsId') {
-        console.log('getHardCodeAffected CONTSINER');
-        setTimeout(() => {
-          this.initializeGridStack();
-        }, 0);
-      }
-    });
+    this.getHardCodeAffected = this.commonService
+      .getHardCodeAffected()
+      .subscribe((value: any) => {
+        if (value.type == 'valuechange' && value.key == 'actionsId') {
+          console.log('getHardCodeAffected CONTSINER');
+          setTimeout(() => {
+            this.initializeGridStack();
+          }, 0);
+        }
+      });
 
     if (this.element.childs == undefined) {
       this.element.childs = {};
@@ -260,9 +262,7 @@ export class ContainerComponent {
         //   this.formsInit += 1;
         // }
       }
-      
-      
-      
+
       if (
         child['1240'].valRepresentation !=
           REV_VAL_REPRESENTATION['FORM_BUILDER'] &&
@@ -274,7 +274,7 @@ export class ContainerComponent {
       }
 
       // console.log("FORM INIT CALLED",structuredClone(child),isValidForm,structuredClone(this.formsInit), structuredClone(this.collection));
-      
+
       if (isValidForm) {
         this.numberOfFormsVisible += 1;
       }
@@ -300,7 +300,6 @@ export class ContainerComponent {
     // if (this.element.childs !== undefined)
     //   this.element = this.element.childs['1240'];
     // ! SOFT_CODE THIS LATER
-    
 
     this.child = this.element['1240'].childs || this.element.childs || {};
 
@@ -730,12 +729,14 @@ export class ContainerComponent {
           this.formsInit += 1;
           //check all visible forms only
           // console.log("FORM INIT CALLED",structuredClone(this.formsInit), this.element.key);
-          
-          if (this.numberOfFormsVisible == this.formsInit && this.collection != 'rules') {
+
+          if (
+            this.numberOfFormsVisible == this.formsInit &&
+            this.collection != 'rules'
+          ) {
             this.commonService.setGridInitialized('container');
-          }
-          else if(this.collection == 'rules'){
-            if(this.formsInit > 0){
+          } else if (this.collection == 'rules') {
+            if (this.formsInit > 0) {
               this.commonService.setGridInitialized('container');
             }
           }
@@ -852,7 +853,7 @@ export class ContainerComponent {
   ngOnDestroy() {
     //tell detail that container has destroyed
     this.commonService.setGridInitialized('containerDestroy');
-if(this.getHardCodeAffected) this.getHardCodeAffected.unsubscribe();
+    if (this.getHardCodeAffected) this.getHardCodeAffected.unsubscribe();
     if (this.selectedSubscription) this.selectedSubscription.unsubscribe();
     if (this.activatedRouteSubscription)
       this.activatedRouteSubscription.unsubscribe();
@@ -1781,7 +1782,7 @@ if(this.getHardCodeAffected) this.getHardCodeAffected.unsubscribe();
           if (result.data != undefined) {
             if (tableCardData) {
               result.data.push({
-                data: { _id: tableCardData._id, key: tableCardData.key },
+                data: { _id: tableCardData[0]._id, key: tableCardData[0].key },
               });
             }
             this.createdField = result.data;
@@ -1850,6 +1851,7 @@ if(this.getHardCodeAffected) this.getHardCodeAffected.unsubscribe();
                 valRepresentation: 4,
                 isVisible: true,
               },
+              headerContents: [0, 2],
             };
             viewObject1 = {
               ...viewObject1,
@@ -1986,7 +1988,7 @@ if(this.getHardCodeAffected) this.getHardCodeAffected.unsubscribe();
             }
             fieldViewData.push({
               fields_id: data.data._id,
-              name: data.data._id,
+              name: data.data._id || 'TEST',
               view: viewObject,
             });
           } else if (data.data.fType != 100) {
@@ -2006,7 +2008,7 @@ if(this.getHardCodeAffected) this.getHardCodeAffected.unsubscribe();
             viewObject = { ...viewObject, headerContents: this.headerContents };
             fieldViewData.push({
               fields_id: data.data._id,
-              name: data.data._id,
+              name: data.data._id || 'TEST',
               view: viewObject,
             });
           }
@@ -2078,9 +2080,9 @@ if(this.getHardCodeAffected) this.getHardCodeAffected.unsubscribe();
     let tableField: any = {};
     let tableCardField: any = {};
     //Only proceed if all 3 fields are created
-    const fieldId = data.data._id;
+    const fieldId = data.data._id || data.data[0]._id;
     tableCardField['_id'] = fieldId;
-    tableCardField['key'] = data.data.key;
+    tableCardField['key'] = data.data.key || data.data[0].key;
     const fieldView = {
       '1240': {
         layout: {
@@ -2092,10 +2094,11 @@ if(this.getHardCodeAffected) this.getHardCodeAffected.unsubscribe();
         valRepresentation: 44,
         isVisible: true,
       },
+      headerContents: [0, 2],
     };
     fieldViewData.push({
       fields_id: fieldId,
-      name: fieldId,
+      name: fieldId || 'TABLE_FIELDVIEW',
       view: fieldView,
     });
     const userCredentials = this.commonService.getUserCredentials();
@@ -2136,7 +2139,7 @@ if(this.getHardCodeAffected) this.getHardCodeAffected.unsubscribe();
             this.createListViewMap(tableData, tableCardData);
           } else {
             let viewObject = {
-              key: data.data.key,
+              key: data.data.key || data.data[0].key,
               fieldviews_id: tableCardFieldView._id,
               viewMapId: viewMapId,
             };
@@ -3041,11 +3044,11 @@ if(this.getHardCodeAffected) this.getHardCodeAffected.unsubscribe();
       users_id: userCredentails.userId,
       roles_id: userCredentails.roleId,
       source:
-        ctaData && ctaData['relation.source']
-          ? ctaData['relation.source']._id
+        ctaData && ctaData[0]['relation.source']
+          ? ctaData[0]['relation.source']._id
           : this.tabId,
       viewType: 1,
-      tabId: ctaData._id,
+      tabId: ctaData[0]._id,
     };
     //Set loader true here
     this.commonService.setMagicModeLoaderListener(true);
@@ -3086,7 +3089,7 @@ if(this.getHardCodeAffected) this.getHardCodeAffected.unsubscribe();
       },
       (error) => {
         //Set loader false
-        console.log('Error while getting getViewMap ', error);
+        console.log('Error while getting getViewMap ', error, ctaData);
         if (error.status !== 404) {
           this.commonService.setMagicModeLoaderListener(false);
           this.snackBar.openFromComponent(
@@ -3094,14 +3097,14 @@ if(this.getHardCodeAffected) this.getHardCodeAffected.unsubscribe();
             showAPIStatus([], error.error.message),
           );
         } else {
-          if (ctaData.fType == 19) {
+          if (ctaData.fType == 19 || ctaData[0].fType == 19) {
             console.log('Add fieldview for AoO ctaData ', ctaData);
             const apiData: any = [
               {
                 data: {
-                  fType: ctaData.fType,
-                  key: ctaData.key,
-                  _id: ctaData._id,
+                  fType: ctaData[0].fType,
+                  key: ctaData[0].key,
+                  _id: ctaData[0]._id,
                 },
               },
             ];
@@ -3112,7 +3115,7 @@ if(this.getHardCodeAffected) this.getHardCodeAffected.unsubscribe();
             const fieldData = [
               {
                 dbConfig: {
-                  source: ctaData['relation.source'].key,
+                  source: ctaData[0]['relation.source']?.key,
                   idex: false,
                   dbType: 0,
                 },
@@ -3164,8 +3167,8 @@ if(this.getHardCodeAffected) this.getHardCodeAffected.unsubscribe();
       fieldViews: fieldViewId.filter((fv_id) => fv_id != null),
       collection:
         (element.cta as any).click.detail.data &&
-        (element.cta as any).click.detail.data['relation.source']
-          ? (element.cta as any).click.detail.data['relation.source'].key
+        (element.cta as any).click.detail.data[0]['relation.source']
+          ? (element.cta as any).click.detail.data[0]['relation.source'].key
           : this.collection,
     };
     this.commonService.setMagicModeLoaderListener(true);

@@ -5,7 +5,7 @@ export const PROD = true;
 export const HOVER_DEBOUNCE_TIME_IN_MS = 100;
 export const ONE_SECS_IN_MS = 1000;
 export const LINK_EXPIRY_TIME = 900000;
-export const FORM_INPR_FIELD_TIMEOUT = 5000;
+export const FORM_INPR_FIELD_TIMEOUT = 60000;
 export const LOADER_FALLBACK_TIMEOUT = 20000;
 export const EMAIL_PATTERN =
   '^[a-zA-Z]{1,}[.+_-]{0,1}[a-zA-Z0-9]{1,}@[a-zA-Z]{1,}[.+_-]{1}[a-zA-Z]{2,}[.+_-]{0,1}[a-zA-Z]{0,3}$';
@@ -1321,8 +1321,8 @@ export const NEW_FIELDS_DATA: DataInterface = {
         idex: false,
         dbType: 0,
       },
-      create:{
-        canStore:false,
+      create: {
+        canStore: false,
       },
       // visibility: 1,
       expr: {
@@ -1357,7 +1357,7 @@ export const NEW_FIELDS_DATA: DataInterface = {
       // visibility: 1,
       expr: {
         user: '',
-      },  
+      },
     },
     {
       '1240': {
@@ -2407,9 +2407,9 @@ export const ALL_VALREPS_FOR_MAGIC_ACCORDION: any[] = [
     canEdit: true,
     visibleTypes: [1, 2, 3],
     visibleFTypesPerParentGrids: {
-      1: { visibleParentGrids: [1, 4] },
-      2: { visibleParentGrids: [1, 4] },
-      3: { visibleParentGrids: [1, 4] },
+      1: { visibleParentGrids: [1, 4, 2] },
+      2: { visibleParentGrids: [1, 4, 2] },
+      3: { visibleParentGrids: [1, 4, 2] },
     },
   },
   {
@@ -2462,7 +2462,7 @@ export const ALL_VALREPS_FOR_MAGIC_ACCORDION: any[] = [
     canEdit: true,
     visibleTypes: [5],
     visibleFTypesPerParentGrids: {
-      5: { visibleParentGrids: [1, 4] },
+      5: { visibleParentGrids: [1, 4, 2] },
     },
   },
   {
@@ -2485,7 +2485,7 @@ export const ALL_VALREPS_FOR_MAGIC_ACCORDION: any[] = [
     visibleTypes: [0, 4, 7],
     visibleFTypesPerParentGrids: {
       0: { visibleParentGrids: [1, 4] },
-      4: { visibleParentGrids: [1, 4] },
+      4: { visibleParentGrids: [1, 4, 2] },
       7: { visibleParentGrids: [1, 4] },
     },
   },
@@ -2543,7 +2543,7 @@ export const ALL_VALREPS_FOR_MAGIC_ACCORDION: any[] = [
     visibleTypes: [8, 16],
     visibleFTypesPerParentGrids: {
       8: { visibleParentGrids: [1] },
-      16: { visibleParentGrids: [1] },
+      16: { visibleParentGrids: [1, 2] },
     },
   },
   {
@@ -2701,7 +2701,7 @@ export const DEFAULT_VALREPS_FOR_TABLE: any = {
   },
   5: {
     edit: 18,
-    read: 0,
+    read: 58,
   },
   6: {
     edit: 0,
@@ -2717,7 +2717,7 @@ export const DEFAULT_VALREPS_FOR_TABLE: any = {
   },
   9: {
     edit: 11,
-    read: 11
+    read: 11,
   },
   16: {
     edit: 39,
@@ -2920,7 +2920,7 @@ export const HARDCODE_AFFECTED: any = {
     change: [],
   },
   rType: {
-    change: ['noCond','source'],
+    change: ['noCond', 'source'],
   },
   source: {
     change: [
@@ -2955,6 +2955,9 @@ export const HARDCODE_AFFECTED: any = {
   },
   resExprOrId6: {
     change: ['resExpr6', 'resId6'],
+  },
+  status: {
+    change: ['testnow'],
   },
   timeOrSmpl1: {
     change: [],
@@ -2995,9 +2998,9 @@ export const HARDCODE_AFFECTED: any = {
   resType6: {
     change: [],
   },
-  datatype:{
-    change: ['paramVal']
-  }
+  datatype: {
+    change: ['paramVal'],
+  },
   // resExprOrId2: {
   //   change: ['resExpr2', 'resId2'],
   // },

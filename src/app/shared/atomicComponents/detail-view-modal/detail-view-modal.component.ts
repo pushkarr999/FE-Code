@@ -252,9 +252,9 @@ export class DetailViewModalComponent implements OnInit, OnDestroy {
     this.commonService.setPreviewOpenedStatus(true);
     this.commonService.setWidgetOptions({}, 'readResource');
     this.commonService.resetGlobalFormValue();
-    this.commonService.setViewInformation([],[],{},false)
-    this.commonService.setViewInformation([],[],{},true)
-    this.commonService.resetTabIndexes()
+    this.commonService.setViewInformation([], [], {}, false);
+    this.commonService.setViewInformation([], [], {}, true);
+    this.commonService.resetTabIndexes();
   }
   ngOnInit(): void {
     let modelFields = this.commonService.getNavbarFieldsData();
@@ -1179,13 +1179,13 @@ export class DetailViewModalComponent implements OnInit, OnDestroy {
             //     }
             //   }
             // }
-            if(!this.isMagicModeEnabled)
-            processWidgetAffecteds(
-              element,
-              this.gridsterPolicy,
-              this.commonService,
-              this.data,
-            );
+            if (!this.isMagicModeEnabled)
+              processWidgetAffecteds(
+                element,
+                this.gridsterPolicy,
+                this.commonService,
+                this.data,
+              );
             // console.log('BEFORE', structuredClone(this.gridsterPolicy['body']));
 
             // setTimeout(() => {
@@ -1357,6 +1357,13 @@ export class DetailViewModalComponent implements OnInit, OnDestroy {
       false,
     );
     console.log('This is the widget type id', differingValue);
+    const resourceType = this.commonService.getResourceType();
+    if (
+      differingValue['widgettypes_id'] &&
+      differingValue['widgettypes_id'] != resourceType
+    ) {
+      differingValue['widgettypes_id'] = resourceType;
+    }
     if (
       differingValue?.uniquecode &&
       differingValue.uniquecode != 'UT_PIE 2861'
@@ -1437,7 +1444,7 @@ export class DetailViewModalComponent implements OnInit, OnDestroy {
         this.backendService.write(updateData).subscribe(
           (result: any) => {
             // this.commonService.setViewInformation([],[],{},true)
-       
+
             let apiResponse = returnAPIStatus(result.data);
             if (apiResponse.success) {
               let error = false;
@@ -1953,7 +1960,7 @@ export class DetailViewModalComponent implements OnInit, OnDestroy {
     if (this.bodyContainer) {
       this.bodyContainer.nativeElement.style.display = 'none';
     }
-    this.readCalled=false
+    this.readCalled = false;
     this.backendService.getViewMap(data).subscribe((result: any) => {
       if (isGeneric) {
         this.genericViewMap = result.result.viewmaps[0].view;
@@ -2038,7 +2045,7 @@ export class DetailViewModalComponent implements OnInit, OnDestroy {
           // this.isBodyLoading = false;
           console.log('$MAKEPOLICY ', result.result);
           //
-          this.readCalled=true
+          this.readCalled = true;
           const selectedElementData =
             this.commonService.getselectElementForAddResource();
           if (
@@ -2094,6 +2101,17 @@ export class DetailViewModalComponent implements OnInit, OnDestroy {
               this.data,
               false,
             );
+            if (
+              this.data != null &&
+              result.result.data['uniquecode'] == 'UT_LINE9007'
+            ) {
+              this.data['mOp1'] = -1;
+              this.data['mOp2'] = -1;
+              this.data['mOp3'] = -1;
+              this.data['mOp4'] = -1;
+              this.data['mOp5'] = -1;
+              this.data['mOp6'] = -1;
+            }
             this.makePolicy(
               this.gridsterPolicy,
               this.fields,

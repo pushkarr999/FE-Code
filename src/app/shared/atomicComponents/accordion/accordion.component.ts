@@ -169,7 +169,7 @@ export class AccordionComponent implements AfterViewInit {
     console.log('TESTT', this.element);
     console.log('CHILDDD', this.child);
 
-    this.element.fValue = false
+    this.element.fValue = false;
 
     this.getCtaListener = this.commonService
       .getCtaListener()
@@ -862,13 +862,13 @@ export class AccordionComponent implements AfterViewInit {
           //   Object.keys(changedItems).length;
         }
         this.changedItems = { ...this.changedItems, ...changedItems };
-        
+
         if (
           !this.accordionChangeDueToIncorrectDrop &&
           !this.modelWidgetDropped
         ) {
-            this.accordionChanged(changedItems);
-          }
+          this.accordionChanged(changedItems);
+        }
       });
 
       this.grid.on(
@@ -941,8 +941,10 @@ export class AccordionComponent implements AfterViewInit {
               rows: 1,
             };
             if (isNotPresent(field.childs)) {
-              this.droppedElement = fieldView
-              this.createdFieldView = [{data: {view: {...fieldView}, _id: fieldVIewId}}]
+              this.droppedElement = fieldView;
+              this.createdFieldView = [
+                { data: { view: { ...fieldView }, _id: fieldVIewId } },
+              ];
               this.updateFieldView(fieldView, fieldVIewId);
               let viewMapObj: any = {
                 key: fieldKey,
@@ -1057,7 +1059,7 @@ export class AccordionComponent implements AfterViewInit {
     this.backendService.updateAPI(fieldViewData).subscribe(
       (fieldViewResult: any) => {
         console.log('!! response from updateAPI', fieldViewResult);
-        this.createdFieldView = fieldViewResult.data
+        this.createdFieldView = fieldViewResult.data;
         this.snackBar.openFromComponent(
           ToasterComponent,
           showAPIStatus(
@@ -1239,7 +1241,7 @@ export class AccordionComponent implements AfterViewInit {
       this.modelWidgetDropped,
       this.accordionChangeDueToCreate,
       changedItem,
-      this.droppedElement
+      this.droppedElement,
     );
     let changedKeys = Object.keys(changedItem);
 
@@ -1257,7 +1259,7 @@ export class AccordionComponent implements AfterViewInit {
       },
       {} as { [key: string]: any },
     );
-    console.log('This is the changed item accordion ', allGridItems)
+    console.log('This is the changed item accordion ', allGridItems);
     let objectKeys = Object.keys(allGridItems).sort((a, b) => {
       const valueA = allGridItems[a].y;
       const valueB = allGridItems[b].y;
@@ -1449,7 +1451,10 @@ export class AccordionComponent implements AfterViewInit {
             fieldViews['1240'].layout.rows = changedItem[key].h;
             fieldViews['1240'].layout.cols = changedItem[key].w;
           }
-          console.log("This is the changed item accordion ", structuredClone(fieldViews))
+          console.log(
+            'This is the changed item accordion ',
+            structuredClone(fieldViews),
+          );
           if (this.child[key].fieldviews_id != undefined) {
             changedData.push({
               view: { ...fieldViews },
@@ -1513,7 +1518,7 @@ export class AccordionComponent implements AfterViewInit {
               //     source: 'accordion'
               //   });
               //   this.commonService.setMagicModeLoaderListener(false);
-              // } else 
+              // } else
               if (this.accordionChangeDueToDelete) {
                 console.log(
                   'Accordion change due to delete',
@@ -1551,7 +1556,7 @@ export class AccordionComponent implements AfterViewInit {
                   },
                 });
                 this.commonService.setMagicModeLoaderListener(false);
-              }else {
+              } else {
                 this.accordionChangeDueToReorder = false;
                 console.log(
                   'Accordion change due to reorder',
@@ -1563,7 +1568,7 @@ export class AccordionComponent implements AfterViewInit {
                   data: {
                     update: fieldViewResult.data,
                   },
-                  source: 'accordion'
+                  source: 'accordion',
                 });
                 this.commonService.setMagicModeLoaderListener(false);
               }
@@ -1891,7 +1896,13 @@ export class AccordionComponent implements AfterViewInit {
           );
           if (
             (!this.accordionChangeDueToIncorrectDrop &&
-            this.modelWidgetDropped && (this.accordionChangeDueToReorder || this.accordionChangeDueToDelete)) || (Object.keys(this.changedItems).length !== 0 && (this.accordionChangeDueToReorder || this.accordionChangeDueToDelete || this.accordionChangeDueToCreate))
+              this.modelWidgetDropped &&
+              (this.accordionChangeDueToReorder ||
+                this.accordionChangeDueToDelete)) ||
+            (Object.keys(this.changedItems).length !== 0 &&
+              (this.accordionChangeDueToReorder ||
+                this.accordionChangeDueToDelete ||
+                this.accordionChangeDueToCreate))
           ) {
             this.modelWidgetDropped = false;
             this.accordionChanged(this.changedItems);
@@ -2429,6 +2440,7 @@ export class AccordionComponent implements AfterViewInit {
     if (this.accordionInitialzed) {
       console.log('ExpansionPanelClosed', structuredClone(this.element));
       // this.element.selected = false;
+      this.element.fValue = false;
       console.log('ExpansionPanelClosed after', structuredClone(this.element));
       if (this.element._id)
         this.commonService.setAccordionOpenEvent(this.element._id, 'close');
@@ -2453,7 +2465,7 @@ export class AccordionComponent implements AfterViewInit {
     return minRows;
   }
 
-    getObjectValues(obj: FieldInterface): any[] {
+  getObjectValues(obj: FieldInterface): any[] {
     // return policy as array
     if (obj != undefined) return Object.values(obj);
     else return [];

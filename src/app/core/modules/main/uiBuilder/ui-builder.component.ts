@@ -95,6 +95,7 @@ export class UiBuilderComponent {
   //signifies if it is inside table card
   @Input() isInsideTableCard: boolean = false;
   @Input() matMenuElement: any;
+  @Output() valueChange = new EventEmitter<string>();
 
   @Input() bgColor!: string;
   VAL_REPRESENTATION: EnumInterface = VAL_REPRESENTATION;
@@ -203,7 +204,9 @@ export class UiBuilderComponent {
     HTMLElement,
     { mouseover: any; mouseleave: any }
   >();
-
+  onCronValueChange(value: string) {
+    this.valueChange.emit(value);
+  }
   ngOnInit(): void {
     console.log('gridster policy in uibuilder init', this.gridsterPolicy);
 
@@ -2618,7 +2621,7 @@ export class UiBuilderComponent {
             let apiResponse = returnAPIStatus(fieldViewResult.data);
             if (apiResponse.success) {
               this.commonService.setMagicModeLoaderListener(false);
-  
+
               if (this.uiFieldChangeDueToReorder) {
                 this.uiFieldChangeDueToReorder = false;
                 this.commonService.setUpdateDataInPolicyListener({

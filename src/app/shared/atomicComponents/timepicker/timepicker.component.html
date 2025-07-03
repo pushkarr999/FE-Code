@@ -1,12 +1,15 @@
 <div
   class="timeContainer {{ expression ? 'height-unset' : '' }}"
-  [ngStyle]="{height:element[1240].valRepresentation != 17?'32px':'24px'}"
+  [ngStyle]="{
+    height: element[1240].valRepresentation != 17 ? '32px' : '24px',
+  }"
   [customStyle]="element"
   *ngIf="element['1240']?.isVisible || magicModeEnabled"
   [customToolTip]="
-element?.edit?.isEditable || magicModeEnabled
-  ? ''
-  : element.disabled_tooltip ?? 'This is non-editable'"
+    element?.edit?.isEditable || magicModeEnabled
+      ? ''
+      : (element.disabled_tooltip ?? 'This is non-editable')
+  "
 >
   <div
     class="labelAndIcon"
@@ -106,7 +109,10 @@ element?.edit?.isEditable || magicModeEnabled
       [disabled]="
         magicModeEnabled || (element.edit && $any(!element.edit.isEditable))
       "
-      [ngClass]="{ component: element[1240].valRepresentation == 17, standalone: element[1240].valRepresentation != 17 }"
+      [ngClass]="{
+        component: element[1240].valRepresentation == 17,
+        standalone: element[1240].valRepresentation != 17,
+      }"
     >
       <!-- [ngClass]="{ component: element[1240].valRepresentation == 17 }" -->
 

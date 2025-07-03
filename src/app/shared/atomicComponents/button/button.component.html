@@ -1,8 +1,9 @@
 <button
-[customToolTip]="
-  element?.edit?.isEditable || isMagicMode
-    ? ''
-    : element.disabled_tooltip ?? 'This is non-editable'"
+  [customToolTip]="
+    element?.edit?.isEditable || isMagicMode
+      ? ''
+      : (element.disabled_tooltip ?? 'This is non-editable')
+  "
   *ngIf="
     !isMagicMode &&
     element['1240']?.childs == undefined &&
@@ -52,107 +53,106 @@
     'BLUE_OUTLINE_BUTTON'
       ? 'blueOutline'
       : '',
+    VAL_REPRESENTATION[element['1240']?.valRepresentation] ==
+      'BLUE_OUTLINE_BUTTON' &&
+    (isEditable() || element['1240']?.disabled)
+      ? 'blueOutlineDisabled'
+      : '',
   ]"
 >
+  <!-- Loader -->
+  <div class="globalLoader" *ngIf="showLoader">
+    <mat-icon
+      class="iconStyle buttonLoader"
+      [svgIcon]="'buttonLoader'"
+    ></mat-icon>
+  </div>
 
+  <!-- content -->
+  <ng-container *ngIf="!showLoader">
+    <mat-icon
+      class="iconStyle"
+      mat-icon-button
+      style="z-index: 2"
+      [svgIcon]="insideAccordion ? null : element['1240']?.fIcon"
+      *ngIf="element['1240']?.fIcon && !isLoading"
+      [ngStyle]="{
+        fill:
+          element['1240']?.theme?.fill && !element['1240']?.disabled
+            ? element['1240']?.theme?.fill
+            : element['1240']?.disabled
+              ? element['1240']?.theme?.disabledFill
+              : '',
+      }"
+      [ngClass]="{
+        strokeClasss: element['1240']?.selected,
+        closeButtonSize: ELEMENT_TYPES[elementType] === 'ICON_BUTTON',
+      }"
+      [ngStyle]="{
+        fill:
+          VAL_REPRESENTATION[
+            element.valRepresentation || element['1240']?.valRepresentation
+          ] == 'MODAL_BUTTON'
+            ? 'var(--modal-body)'
+            : null,
+        stroke:
+          VAL_REPRESENTATION[
+            element.valRepresentation || element['1240']?.valRepresentation
+          ] == 'MODAL_BUTTON'
+            ? 'var(--modal-body)'
+            : null,
+      }"
+    ></mat-icon>
+    <!-- 'save-button-color': element.key === 'saveCurrentFilter', -->
 
+    <p
+      *ngIf="element.name !== undefined && !isLoading"
+      class="labelButton"
+      style="position: relative; z-index: 2"
+      [ngStyle]="{
+        'font-weight':
+          VAL_REPRESENTATION[
+            element.valRepresentation || element['1240']?.valRepresentation
+          ] == 'MODAL_BUTTON'
+            ? '500'
+            : null,
+      }"
+      [ngClass]="[
+        ELEMENT_TYPES[elementType] === 'ICON_BUTTON' ? 'closeButton' : '',
+        element['1240']?.selected ? 'strokeClass' : 'iconRegular',
+        insideAccordion ? 'accordionButton' : '',
+        isEditable() || element['1240']?.disabled ? 'disabledButton' : '',
+      ]"
+      #labelContent
+      [customToolTip]="tooltipText != undefined ? tooltipText : ''"
+    >
+      <!-- element.key === 'applyFilter' ? 'button-text-color' : '', -->
+      <!-- || element.key === 'saveCurrentFilter' -->
+      <!-- && !element['1240']?.selected -->
+      {{ element.name }}
+    </p>
+    <mat-icon
+      *ngIf="isLoading"
+      class="iconStyle buttonLoader"
+      [svgIcon]="'buttonLoader'"
+    ></mat-icon>
 
-<!-- Loader -->
-<div class="globalLoader" *ngIf="showLoader">
-  <mat-icon
-    class="iconStyle buttonLoader"
-    [svgIcon]="'buttonLoader'"
-  ></mat-icon>
-</div>
-
-<!-- content -->
-<ng-container *ngIf = "!showLoader">
-  <mat-icon
-    class="iconStyle"
-    mat-icon-button
-    style="z-index: 2"
-    [svgIcon]="insideAccordion ? null : element['1240']?.fIcon"
-    *ngIf="element['1240']?.fIcon && !isLoading"
-    [ngStyle]="{
-      fill:
-        element['1240']?.theme?.fill && !element['1240']?.disabled
-          ? element['1240']?.theme?.fill
-          : element['1240']?.disabled
-            ? element['1240']?.theme?.disabledFill
-            : '',
-    }"
-    [ngClass]="{
-      strokeClasss: element['1240']?.selected,
-      closeButtonSize: ELEMENT_TYPES[elementType] === 'ICON_BUTTON',
-    }"
-    [ngStyle]="{
-      fill:
-        VAL_REPRESENTATION[
-          element.valRepresentation || element['1240']?.valRepresentation
-        ] == 'MODAL_BUTTON'
-          ? 'var(--modal-body)'
-          : null,
-      stroke:
-        VAL_REPRESENTATION[
-          element.valRepresentation || element['1240']?.valRepresentation
-        ] == 'MODAL_BUTTON'
-          ? 'var(--modal-body)'
-          : null,
-    }"
-  ></mat-icon>
-  <!-- 'save-button-color': element.key === 'saveCurrentFilter', -->
-  
-  <p
-    *ngIf="element.name !== undefined && !isLoading"
-    class="labelButton"
-    style="position: relative; z-index: 2"
-    [ngStyle]="{
-      'font-weight':
-        VAL_REPRESENTATION[
-          element.valRepresentation || element['1240']?.valRepresentation
-        ] == 'MODAL_BUTTON'
-          ? '500'
-          : null,
-    }"
-    [ngClass]="[
-      ELEMENT_TYPES[elementType] === 'ICON_BUTTON' ? 'closeButton' : '',
-      element['1240']?.selected ? 'strokeClass' : 'iconRegular',
-      element.key === 'applyFilter' ? 'button-text-color' : '',
-      insideAccordion ? 'accordionButton' : '',
-      isEditable() || element['1240']?.disabled ? 'disabledButton' : '',
-    ]"
-    #labelContent
-    [customToolTip]="tooltipText != undefined ? tooltipText : ''"
-  >
-    <!-- || element.key === 'saveCurrentFilter' -->
-    <!-- && !element['1240']?.selected -->
-    {{ element.name }}
-  </p>
-  <mat-icon
-    *ngIf="isLoading"
-    class="iconStyle buttonLoader"
-    [svgIcon]="'buttonLoader'"
-  ></mat-icon>
-  
-  <!-- *ngIf="
+    <!-- *ngIf="
       VAL_REPRESENTATION[
         element.valRepresentation || element['1240']?.valRepresentation
       ] !== 'MODAL_BUTTON'
     " -->
-  <span class="overlay">
-    <!-- &&
+    <span class="overlay">
+      <!-- &&
       (VAL_REPRESENTATION[
       element.valRepresentation || element['1240']?.valRepresentation
       ] == 'BLUE_FILLED_BUTTON' ||
         VAL_REPRESENTATION[
         element.valRepresentation || element['1240']?.valRepresentation
       ] == 'BLUE_OUTLINE_BUTTON')" -->
-  </span>
-</ng-container>  
+    </span>
+  </ng-container>
 </button>
-
-
-
 
 <!-- {{element.stroke}} -->
 <label
@@ -182,11 +182,14 @@
     blueOutline:
       VAL_REPRESENTATION[element['1240']?.valRepresentation] ==
       'BLUE_OUTLINE_BUTTON',
+    blueOutlineDisabled:
+      VAL_REPRESENTATION[element['1240']?.valRepresentation] ==
+        'BLUE_OUTLINE_BUTTON' &&
+      (isEditable() || element['1240']?.disabled),
   }"
 >
   <!-- noStroke: !element.stroke, -->
   <!-- style="fill: var(--modal-body); stroke: var(--modal-body);" -->
-
 
   <!-- Loader -->
   <div class="globalLoader" *ngIf="showLoader">
@@ -197,7 +200,7 @@
   </div>
 
   <!-- content -->
-  <ng-container *ngIf = "!showLoader">
+  <ng-container *ngIf="!showLoader">
     <mat-icon
       class="iconStyle"
       style="fill: var(--modal-body); stroke: var(--modal-body)"
@@ -236,7 +239,7 @@
     >
       {{ element.name }}
     </p>
-  
+
     <!-- *ngIf="
         VAL_REPRESENTATION[
           element.valRepresentation || element['1240']?.valRepresentation
@@ -249,7 +252,7 @@
           ] == 'BLUE_OUTLINE_BUTTON')
       " -->
     <span class="overlay"> </span>
-  
+
     <mat-icon
       *ngIf="isLoading"
       class="iconStyle buttonLoader"
@@ -257,9 +260,6 @@
     ></mat-icon>
   </ng-container>
 </label>
-
-
-
 
 <button
   *ngIf="element['1240']?.childs != undefined && element['1240']?.isVisible"
@@ -274,21 +274,26 @@
   [ngClass]="{
     'background-color-unset':
       isMagicMode && element['1240'] && !element['1240']?.isVisible,
-      blueFilled:
+    blueFilled:
       VAL_REPRESENTATION[element['1240']?.valRepresentation] ==
       'BLUE_FILLED_BUTTON',
-      blueOutline:
+    blueOutline:
       VAL_REPRESENTATION[element['1240']?.valRepresentation] ==
       'BLUE_OUTLINE_BUTTON',
+    blueOutlineDisabled:
+      VAL_REPRESENTATION[element['1240']?.valRepresentation] ==
+        'BLUE_OUTLINE_BUTTON' &&
+      (isEditable() || element['1240']?.disabled),
   }"
 >
   <mat-icon
     class="iconStyle"
     mat-icon-button
     [ngClass]="{
-    blueOutlineSvg:
-      VAL_REPRESENTATION[element['1240']?.valRepresentation] ==
-      'BLUE_OUTLINE_BUTTON',}"
+      blueOutlineSvg:
+        VAL_REPRESENTATION[element['1240']?.valRepresentation] ==
+        'BLUE_OUTLINE_BUTTON',
+    }"
     [svgIcon]="element['1240']?.fIcon"
     *ngIf="element['1240']?.fIcon"
   ></mat-icon>
@@ -308,9 +313,10 @@
     [svgIcon]="'downArrow'"
     *ngIf="element['1240']?.fIcon"
     [ngClass]="{
-    blueOutlineSvg:
-      VAL_REPRESENTATION[element['1240']?.valRepresentation] ==
-      'BLUE_OUTLINE_BUTTON',}"
+      blueOutlineSvg:
+        VAL_REPRESENTATION[element['1240']?.valRepresentation] ==
+        'BLUE_OUTLINE_BUTTON',
+    }"
   ></mat-icon>
 </button>
 

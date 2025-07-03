@@ -12,7 +12,6 @@ export class IconRegistryService {
     private sanitizer: DomSanitizer,
   ) {}
   registerIconsFromSVG() {
-
     this.iconRegistry.addSvgIcon(
       'delete2',
       this.sanitizer.bypassSecurityTrustResourceUrl(

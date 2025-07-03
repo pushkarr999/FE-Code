@@ -37,11 +37,11 @@ export class CommonService {
   fieldProjection: any = {};
   magicMode: boolean = false;
   editMode: boolean = false;
-  editModeToggle:boolean=false
+  editModeToggle: boolean = false;
   currentUrl: any;
   globalSaveForms: { [key: string]: any } = {};
   aooFvalueArray: any = [];
-
+  magicModalDbConfigSource: string = '';
   globalFormValue: any = {
     oldValue: {},
     newValue: {},
@@ -222,7 +222,7 @@ export class CommonService {
   private wholeUrl!: string;
   private hardwareFormDisable = new Subject<boolean>();
   private hardcodeAffectedListener = new Subject<any>();
-  private updateMagicDropdownValueOptions = new Subject<any>()
+  private updateMagicDropdownValueOptions = new Subject<any>();
 
   otherViewMapsHashmap: any = {};
   magicModalData: any = '';
@@ -257,17 +257,24 @@ export class CommonService {
   getPreviewOpenedStatus() {
     return this.previewStatus;
   }
+
+  setMagicModalDbConfigSource(source: string) {
+    this.magicModalDbConfigSource = source;
+  }
+  getMagicModalDbConfigSource() {
+    return this.magicModalDbConfigSource;
+  }
   setAooFvalue(value: any) {
     this.aooFvalueArray = value;
   }
   getAooFvalue() {
     return this.aooFvalueArray;
   }
-  setEditModeToggle(state:boolean){
-    this.editModeToggle=state
+  setEditModeToggle(state: boolean) {
+    this.editModeToggle = state;
   }
-  getEditModeToggle(){
-    return this.editModeToggle
+  getEditModeToggle() {
+    return this.editModeToggle;
   }
   setUpdateModalData(data: any) {
     this.modalUpdateData = data;
@@ -1336,8 +1343,8 @@ export class CommonService {
   setTabIndexes(key: string, index: number) {
     this.tabIndexes[key] = index;
   }
-  resetTabIndexes(){
-    this.tabIndexes={}
+  resetTabIndexes() {
+    this.tabIndexes = {};
   }
 
   // setUserDetails(details: UserDetailInterface) {
@@ -1348,7 +1355,7 @@ export class CommonService {
   // }
 
   callCta(element: FieldInterface) {
-    this.ctaListener.next(element);
+    this.ctaListener?.next(element);
   }
 
   getBreadcrumbListener() {
@@ -1770,12 +1777,12 @@ export class CommonService {
   getGroupbySelected() {
     return this.groupBySelectedTree;
   }
-  
-  setupdateMagicDropdownValueOptions(value: any){
-    this.updateMagicDropdownValueOptions.next(value)
+
+  setupdateMagicDropdownValueOptions(value: any) {
+    this.updateMagicDropdownValueOptions.next(value);
   }
-  
-  getupdateMagicDropdownValueOptions(){
-    return this.updateMagicDropdownValueOptions.asObservable()
+
+  getupdateMagicDropdownValueOptions() {
+    return this.updateMagicDropdownValueOptions.asObservable();
   }
 }

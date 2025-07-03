@@ -45,8 +45,7 @@ export class LabelButtonComponent implements ControlValueAccessor {
     // ];
 
     this.buttonElement = {
-      1240:{
-
+      1240: {
         // disabled: !this.element.edit?.isEditable,
         name: this.element.value ? this.element.value[0] : 'Edit',
         key: 'edit',
@@ -66,14 +65,14 @@ export class LabelButtonComponent implements ControlValueAccessor {
           'justify-content': 'space-around !important',
         },
         // '1240': {
-           isVisible: true ,
-           fIcon: this.element['1240'].fIcon + '',
-          // },
+        isVisible: true,
+        fIcon: this.element['1240'].fIcon + '',
+        // },
         valRepresentation: 2,
       },
-      edit:{
-        isEditable: this.element.edit?.isEditable 
-      }
+      edit: {
+        isEditable: this.element.edit?.isEditable,
+      },
     };
   }
   ngOnChanges(changes: SimpleChanges) {

@@ -44,7 +44,36 @@
   background-clip: padding-box; /* Ensures the transparent border doesn't cover the thumb */
 }
 
-/* Optional: Hover state for the thumb to change color */
+/* Optional: Hover state for the thumb to 
+
+
+
+.custom-chips {
+  display: inline-flex;
+  align-items: center;
+  cursor: default;
+  padding: 0px 5px;
+  background-color: #eff3f6;
+  border: 1px solid #adb5bd;
+  border-radius: 25px;
+  margin: 0px 2px;
+  height: 20px;
+  font-size: var(--H3);
+  padding-inline-start: 8px;
+  margin-top: 4px;
+  position: absolute;
+  left: 227px;
+}
+  
+.chipLabel {
+  width: auto;
+  color: #6c757d;
+  max-width: 21ch;
+  overflow: hidden;
+  padding-right: 2px;
+  text-overflow: ellipsis;
+}
+ange color */
 .fullTable::-webkit-scrollbar-thumb:hover {
   background-color: var(
     --global-scroll-thumb-color
@@ -282,4 +311,30 @@ th.mat-header-cell mat-checkbox {
   line-height: 12px;
   text-align: left;
   color: #adb5bd;
+}
+
+.custom-chips {
+  display: inline-flex;
+  align-items: center;
+  cursor: default;
+  padding: 0px 5px;
+  background-color: #eff3f6;
+  border: 1px solid #adb5bd;
+  border-radius: 25px;
+  margin: 0px 2px;
+  height: 20px;
+  font-size: var(--H3);
+  padding-inline-start: 8px;
+  margin-top: 4px;
+  position: absolute;
+  left: 227px;
+}
+
+.chipLabel {
+  width: auto;
+  color: #6c757d;
+  max-width: 21ch;
+  overflow: hidden;
+  padding-right: 2px;
+  text-overflow: ellipsis;
 }

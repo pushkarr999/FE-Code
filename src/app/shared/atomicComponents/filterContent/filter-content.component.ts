@@ -212,12 +212,13 @@ export class FilterContentComponent implements OnChanges {
                 .subscribe((result: any) => {
                   this.setGridStackOptions();
                   // if (filter.fValue == true) {
-                  //   this.filterChips = [];
-                  //   this.groupByChips = [];
+                  this.filterChips = [];
+                  this.groupByChips = [];
                   // }
                   if (!!this.savedFilter) {
+                    //whyyyy
                     // this.savedFilter.filterAndGroupBy = '';
-                    this.savedFilter.saved_section = undefined;
+                    // this.savedFilter.saved_section = undefined;
                   }
                   this.updatedViewMap = result.data[0].data;
                   let y = filter['1240'].layout.y;
@@ -256,10 +257,79 @@ export class FilterContentComponent implements OnChanges {
         } else {
           this.checkBoxClicked(data);
         }
+
+        if (
+          (obj.sectionKey == 'groupByField' ||
+            obj.sectionKey == 'filter' ||
+            obj.sectionKey == 'saved') &&
+          (this.filterChips?.length > 0 || this.groupByChips?.length > 0)
+        ) {
+          //enabling all footer buttons
+          let footer: any = this.filterPolicy['footer'];
+          let buttons: any = Object.keys(footer);
+          // console.log('disabling buttons',this.filterPolicy['footer'],buttons)
+
+          if (footer && buttons) {
+            buttons.forEach((button: any) => {
+              // console.log('disabling buttons',footer[button],footer[button].key)
+              if (
+                footer[button].key == 'saveCurrentFilter' ||
+                footer[button].key == 'clearFilter' ||
+                footer[button].key == 'applyFilter'
+              ) {
+                footer[button].edit.isEditable = true;
+              }
+            });
+          }
+        } else if (
+          this.filterChips?.length == 0 ||
+          this.groupByChips?.length == 0
+        ) {
+          let footer: any = this.filterPolicy['footer'];
+          let buttons: any = Object.keys(footer);
+          // console.log('disabling buttons',this.filterPolicy['footer'],buttons)
+
+          if (footer && buttons) {
+            buttons.forEach((button: any) => {
+              // console.log('disabling buttons',footer[button],footer[button].key)
+              if (
+                footer[button].key == 'saveCurrentFilter' ||
+                footer[button].key == 'clearFilter' ||
+                footer[button].key == 'applyFilter'
+              ) {
+                footer[button].edit.isEditable = false;
+              }
+            });
+          }
+        }
       });
 
     if (this.savedFilter && !!this.savedFilter.saved_section) {
       this.saved_key = this.savedFilter.saved_section;
+    }
+
+    //disabling all footer buttons on init
+
+    let footer: any = this.filterPolicy['footer'];
+    let buttons: any = Object.keys(footer);
+    console.log(
+      'disabling buttons',
+      this.filterPolicy['footer'],
+      buttons,
+      this.filterPolicy,
+    );
+
+    if (footer && buttons) {
+      buttons.forEach((button: any) => {
+        console.log('disabling buttons', footer[button], footer[button].key);
+        if (
+          footer[button].key == 'saveCurrentFilter' ||
+          footer[button].key == 'clearFilter' ||
+          footer[button].key == 'applyFilter'
+        ) {
+          footer[button].edit.isEditable = false;
+        }
+      });
     }
 
     // this.saved_key = this.savedFilter.saved_section;
@@ -1265,11 +1335,30 @@ export class FilterContentComponent implements OnChanges {
             }
           }
         });
+
+        //checking if save search is selected
+        let menuBody: any = this.filterPolicy['body'];
+        let sections: any = Object.keys(menuBody);
+        let saveSearchFound: any = {};
+        if (menuBody && sections) {
+          sections.forEach((section: any) => {
+            if (menuBody[section].key == 'saved') {
+              if (!!menuBody[section] && !!menuBody[section].childs) {
+                saveSearchFound = Object.values(menuBody[section].childs).find(
+                  (obj: any) => obj.fValue === true,
+                );
+                console.log('foundSection', saveSearchFound);
+              }
+            }
+          });
+        }
+
         this.commonService.updateApplyFilterListener({
           [this.sourceFieldView as string]: {
             filterAndGroupBy: saveOutput,
             completeQuery: applyOutput,
-            saved_section: this.saved_key || '',
+            saved_section:
+              saveSearchFound !== undefined ? this.saved_key || '' : '',
             searchText:
               !!appliedFilter && typeof appliedFilter['searchText'] === 'string'
                 ? appliedFilter['searchText']
@@ -1475,6 +1564,11 @@ export class FilterContentComponent implements OnChanges {
         let apiResponse = returnAPIStatus(result.data);
         if (apiResponse.success) {
           if (result.data[0].status === CREATED) {
+            //if saved filter created, update savedFilter object
+            if (result.data[0] && result.data[0].data.fType == 13) {
+              this.savedFilter.saved_section = result?.data[0].data?.key;
+            }
+
             this.fields = result.data;
             this.createFieldViews(fieldViews, result.data[0].data);
           }
@@ -1703,8 +1797,8 @@ export class FilterContentComponent implements OnChanges {
             this.filterChips = [];
             this.groupByChips = [];
             if (!!this.savedFilter) {
-              this.savedFilter.filterAndGroupBy = '';
-              this.savedFilter.saved_section = undefined;
+              // this.savedFilter.filterAndGroupBy = '';
+              // this.savedFilter.saved_section = undefined;
             }
             this.commonService.setUpdate(this.viewMap);
             this.updatedViewMap = result.data[0].data;

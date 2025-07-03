@@ -58,6 +58,7 @@ export class TextareaComponent implements ControlValueAccessor, OnDestroy {
   @Input() insideTableCard: boolean = false;
   @Input() rowId!: number;
   @Input() tableId!: string;
+  @Input() isError: boolean = false;
   tableCardAffectedChangesSubscription!: Subscription;
   tooltipText: any = '';
 
@@ -149,7 +150,7 @@ export class TextareaComponent implements ControlValueAccessor, OnDestroy {
           buttonStyle: {
             // 'background-color': '#282B2E !important',
             // width: '5rem !important',
-            'padding-inline':'1rem',
+            'padding-inline': '1rem',
             height: '2rem !important',
             // color: '#F36565',
 
@@ -297,7 +298,6 @@ export class TextareaComponent implements ControlValueAccessor, OnDestroy {
       return `Every ${days[parseInt(dow)]} ${formatTime(hour, min)}`;
     }
 
-
     if (dow === '6,0') {
       return `Every weekend ${formatTime(hour, min)}`;
     }
@@ -349,6 +349,12 @@ export class TextareaComponent implements ControlValueAccessor, OnDestroy {
         },
       }) as any;
     } else if (!this.magicModeEnabled || this.inMagicModal) {
+      const magicModalDbConfigSource =
+        this.commonService.getMagicModalDbConfigSource();
+      if (magicModalDbConfigSource && magicModalDbConfigSource.length > 0) {
+        (this.element as any)['relation.source'] = magicModalDbConfigSource;
+      }
+
       this.dialogRef = this.dialog.open(MagicExpressionBuilderComponent, {
         height: '79.53%', // 55rem
         width: '79.1%', // 35rem
@@ -357,6 +363,7 @@ export class TextareaComponent implements ControlValueAccessor, OnDestroy {
           element: this.element,
           viewmapId: this.viewMapId,
           isInsideTable: isInsideTable,
+          inMagicModal: this.inMagicModal,
           apiData: {
             typeId: this.typeId,
             key: this.element.key,

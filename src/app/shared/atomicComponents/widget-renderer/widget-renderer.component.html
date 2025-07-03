@@ -373,6 +373,10 @@
                   ? widgetData.series.data[index].labelColor
                   : '',
                 'font-size': widgetData.labelFontSize + 'px',
+                'white-space': 'nowrap',
+                overflow: 'hidden',
+                'text-overflow': 'ellipsis',
+                'max-width': isPreview ? '14ch' : '',
               }"
             >
               {{ item.name }}
@@ -388,7 +392,7 @@
                 'white-space': 'nowrap',
                 overflow: 'hidden',
                 'text-overflow': 'ellipsis',
-                'max-width': isPreview ? '14ch' : ''
+                'max-width': isPreview ? '14ch' : '',
               }"
             >
               {{ item.value }}
@@ -402,6 +406,10 @@
                   ? widgetData.series.data[index].timeColor
                   : '',
                 'font-size': widgetData.timeFontSize + 'px',
+                'white-space': 'nowrap',
+                overflow: 'hidden',
+                'text-overflow': 'ellipsis',
+                'max-width': isPreview ? '14ch' : '',
               }"
             >
               {{ item.time }}

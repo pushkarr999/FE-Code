@@ -285,7 +285,7 @@ export class AddRecourceModalComponent {
           this.collectionTitle.length - 1,
         );
       }
-      this.collectionTitle += ' Type' 
+      this.collectionTitle += ' Type';
     }
     this.filterElement.name = this.collectionTitle;
     let collection = this.data['collection'];
@@ -370,10 +370,12 @@ export class AddRecourceModalComponent {
           this.data['queryTypeId']
         }']`;
       } else {
-        listPayload.fields.listTable['query'] =
-          `${collection =='users' ? 'orgs.orgs_id' : 'orgs_id'} in ['${userCredentials.orgId}'] and state eq 0`;
-        listPayload.fields.paginator['query'] =
-          `${collection =='users' ? 'orgs.orgs_id' : 'orgs_id'} in ['${userCredentials.orgId}'] and state eq 0`;
+        listPayload.fields.listTable['query'] = `${
+          collection == 'users' ? 'orgs.orgs_id' : 'orgs_id'
+        } in ['${userCredentials.orgId}'] and state eq 0`;
+        listPayload.fields.paginator['query'] = `${
+          collection == 'users' ? 'orgs.orgs_id' : 'orgs_id'
+        } in ['${userCredentials.orgId}'] and state eq 0`;
       }
       if (
         this.data.element &&
@@ -634,6 +636,7 @@ export class AddRecourceModalComponent {
           showAPIStatus([{ isSuccess: true }], result.body.message, 'Import'),
         );
         this.singleSelectedID = result.body.data[0]._id;
+        this.singleSelectedElement['_id'] = result.body.data[0]._id;
         if (this.data.openInModal && this.singleSelectedElement) {
           this.openDetail({});
           return;
@@ -684,7 +687,10 @@ export class AddRecourceModalComponent {
 
   onChecked(element: any) {
     //different expected behaviours for relational modal, existing modal and others
-    if ((!this.isRelationalModal && !this.isAddExistingModal)||(this.isAddExistingModal&&this.data.collection=='navbars')) {
+    if (
+      (!this.isRelationalModal && !this.isAddExistingModal) ||
+      (this.isAddExistingModal && this.data.collection == 'navbars')
+    ) {
       if (element['check']) {
         this.singleSelected = false;
         this.singleSelectedID = '';
@@ -706,7 +712,7 @@ export class AddRecourceModalComponent {
             }
           : null,
       );
-    } else if (this.isAddExistingModal&&this.data.collection!='navbars') {
+    } else if (this.isAddExistingModal && this.data.collection != 'navbars') {
       // console.log('SINGLE SELECTED ELEMENT', this.singleSelectedElement);
       if (this.singleSelectedID == '') {
         this.singleSelectedID = [];
@@ -822,22 +828,22 @@ export class AddRecourceModalComponent {
   }
 
   addBtnClicked(addBtn: any) {
-    if(!this.isApiCalled){
+    if (!this.isApiCalled) {
       console.log('addBtnClicked', addBtn, this.data);
       // if(this.clickCount == 0){
       //   this.clickCount++
-        if (this.singleSelectedElement?.installStatus == 0) {
-          this.importResourceType(
-            this.singleSelectedElement.uniqueCode,
-            addBtn,
-            this.singleSelectedElement?.version,
-          );
-          return;
-        } else if (this.data.openInModal && this.singleSelectedElement) {
-          this.openDetail({});
-          return;
-        }
-        this.actionAfterAddBtnClicked(addBtn);
+      if (this.singleSelectedElement?.installStatus == 0) {
+        this.importResourceType(
+          this.singleSelectedElement.uniqueCode,
+          addBtn,
+          this.singleSelectedElement?.version,
+        );
+        return;
+      } else if (this.data.openInModal && this.singleSelectedElement) {
+        this.openDetail({});
+        return;
+      }
+      this.actionAfterAddBtnClicked(addBtn);
     }
     // }
   }

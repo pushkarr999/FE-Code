@@ -16,7 +16,7 @@ export class GenericDialogModalComponent {
     private router: Router,
     @Inject(MAT_DIALOG_DATA) public data: any,
     private activatedRoute: ActivatedRoute,
-    private commonService: CommonService
+    private commonService: CommonService,
   ) {}
   // @Input() element!:any;
   // modalType!: string;
@@ -42,7 +42,7 @@ export class GenericDialogModalComponent {
         'font-weight': '400',
       },
       fIcon: 'saveBlue',
-      valRepresentation: 2,
+      valRepresentation: 69,
       cta: {
         click: {
           //softcode cta later
@@ -62,6 +62,7 @@ export class GenericDialogModalComponent {
     console.log('This is the data in delete filter modal', this.data);
     if (isPresent(this.data)) {
       this.btnElement.name = this.data.buttonLabel ?? 'Save';
+      this.btnElement['1240'].fIcon = this.data.buttonIcon ?? 'Save';
     }
     this.activatedRouteSubscription = this.activatedRoute.queryParams.subscribe(
       (params) => {
@@ -69,7 +70,7 @@ export class GenericDialogModalComponent {
           this.collection = params['collection'];
           // this.viewMapKey =
         }
-      }
+      },
     );
   }
 

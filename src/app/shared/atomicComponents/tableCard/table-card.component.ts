@@ -3890,7 +3890,7 @@ export class TableCardComponent {
         }
       },
     );
-
+    this.toggleButtonElement.edit.isEditable = !this.isMagicModeEnabled;
     //this is a typical cta listener
     this.subscription = this.commonService
       .getCtaListener()
@@ -4746,7 +4746,10 @@ export class TableCardComponent {
           this.oldM2mRows = structuredClone(
             this.gridstackPolicy['body'][tableField._id]['1240']['fValue'],
           );
-
+        console.log('This is the log for editmodetoggle', editModeToggle);
+        if (this.isMagicModeEnabled) {
+          editModeToggle = {};
+        }
         if (Object.keys(editModeToggle).length > 0)
           this.editModeToggle(editModeToggle);
         // console.log("to be added in groupby element", result);
@@ -5158,8 +5161,8 @@ export class TableCardComponent {
           this.gridstackPolicy,
         );
         this.textTitleElement['1240'].name = this.element?.name;
-        this.paginatorElement['1240'].fValue += 1;
-        console.log("Array of object fields is here ", )
+        // this.paginatorElement['1240'].fValue += 1;
+        console.log('Array of object fields is here ');
         this.handleSoftCodeLogic();
         this.textTitleElement.name = this.element.name;
         //Triggering change detection for these elements
@@ -5722,7 +5725,7 @@ export class TableCardComponent {
                   inputValue !== null &&
                   inputValue.length > 0
                 ) {
-                  //console.log('$tablecard in validation of boolean', typeof inputValue);
+                  // console.log('$tablecard in validation of boolean', typeof inputValue);
                   if (inputValue !== 'true' && inputValue !== 'false') {
                     if (errorMsg.length > 0) {
                       errorMsg += `, ${policyItem.name} should be a boolean`;
@@ -6217,10 +6220,15 @@ export class TableCardComponent {
     });
   }
   addRelationManyToMany(element: FieldInterface) {
-    console.log('This is the element in tablecard', element, this.viewMap.view, this.element);
+    console.log(
+      'This is the element in tablecard',
+      element,
+      this.viewMap.view,
+      this.element,
+    );
 
     let data: any = {};
-    data['collection'] = this.element['relation']?.source
+    data['collection'] = this.element['relation']?.source;
     data['queryTypeId'] = this.resourceId;
     data['type'] = 'addRelation';
     data['isConfigsTable'] = true;
@@ -6875,20 +6883,22 @@ export class TableCardComponent {
         }
       }
     } else {
-      for (let value of fValue) {
-        let valueObj = Object.keys(value);
-        let insertObj: any = {};
-        for (let key of valueObj) {
-          if (
-            value[key] != '--' &&
-            value[key] != undefined &&
-            value[key] != null &&
-            key != 'check'
-          ) {
-            insertObj[key] = value[key];
+      if (fValue != null) {
+        for (let value of fValue) {
+          let valueObj = Object.keys(value);
+          let insertObj: any = {};
+          for (let key of valueObj) {
+            if (
+              value[key] != '--' &&
+              value[key] != undefined &&
+              value[key] != null &&
+              key != 'check'
+            ) {
+              insertObj[key] = value[key];
+            }
           }
+          differingObjects.push(insertObj);
         }
-        differingObjects.push(insertObj);
       }
     }
     // let differingObject = this.findDifferingObjectsByValues(this.tablefValue,fValue)
@@ -7089,7 +7099,7 @@ export class TableCardComponent {
           for (const policyKey in policy) {
             if (policy[policyKey].key === item) {
               const policyItem = policy[policyKey];
-              console.log("Policy item here in callUpdateAPI ", policyItem)
+              console.log('Policy item here in callUpdateAPI ', policyItem);
               if (policyItem.valueType != undefined) {
                 let inputValue = row[item];
                 if (
@@ -7471,13 +7481,19 @@ export class TableCardComponent {
                   inputValue !== null &&
                   inputValue.length > 0
                 ) {
-                  //console.log('$tablecard in validation of boolean', typeof inputValue);
-                  if (inputValue !== 'true' && inputValue !== 'false') {
+                 
+                  if (
+                    inputValue.toLowerCase() !== 'true' &&
+                    inputValue.toLowerCase() !== 'false'
+                  ) {
                     if (errorMsg.length > 0) {
                       errorMsg += `, ${policyItem.name} should be a boolean`;
                     } else {
                       errorMsg += `${policyItem.name} should be a boolean`;
                     }
+                  } else {
+                    row[item] =
+                      inputValue.toLowerCase() === 'true' ? true : false;
                   }
                 } else if (
                   VALUE_TYPE_ENUM[policyItem.valueType] == 'string' &&
@@ -7493,10 +7509,14 @@ export class TableCardComponent {
                   return;
                 }
               }
-              
-              if([6,7,8].includes(policyItem.fType)){
-                if(typeof row[item] === 'object' && !Array.isArray(row[item]) && row[item] !=  null){
-                  row[item] = row[item][policyItem.relation.queryKey]
+
+              if ([6, 7, 8].includes(policyItem.fType)) {
+                if (
+                  typeof row[item] === 'object' &&
+                  !Array.isArray(row[item]) &&
+                  row[item] != null
+                ) {
+                  row[item] = row[item][policyItem.relation.queryKey];
                 }
               }
             }

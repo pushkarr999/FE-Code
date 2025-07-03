@@ -94,7 +94,9 @@ export class UiViewComponent implements OnChanges {
           qParams['resourceId'] == userCreds.userId;
       } else if (
         field.key == 'export' ||
-        (field.key == 'fetch' && collectionName && importCollection?.includes(selectedModal?.key as any)) ||
+        (field.key == 'fetch' &&
+          collectionName &&
+          importCollection?.includes(selectedModal?.key as any)) ||
         field.key == 'publishAsset'
       ) {
         this.secondaryButton = field;
@@ -103,6 +105,12 @@ export class UiViewComponent implements OnChanges {
       }
       this.gridsterPolicy[fieldId] = field;
     });
-    console.log('$UiViewComponent ', this.gridsterPolicy, this.saveButton,collectionName,selectedModal);
+    console.log(
+      '$UiViewComponent ',
+      this.gridsterPolicy,
+      this.saveButton,
+      collectionName,
+      selectedModal,
+    );
   }
 }

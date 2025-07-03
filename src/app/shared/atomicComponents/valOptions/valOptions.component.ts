@@ -676,8 +676,8 @@ export class ValOptionsComponent implements OnInit, AfterViewInit {
           };
           let valOpts;
           if (this.magicModeEnabled) {
-            if(this.elementData.valOptions)
-            valOpts = this.extractKeyValue(this.elementData.valOptions);
+            if (this.elementData.valOptions)
+              valOpts = this.extractKeyValue(this.elementData.valOptions);
           } else {
             valOpts = this.elementData.valOptions;
           }

@@ -54,12 +54,12 @@ export class SaveFilterModalComponent {
   SaveClicked() {
     // if(this.clickCount==0){
     //   this.clickCount++
-      console.log('Save clicked...', structuredClone(this.element));
-      let obj = {
-        action: 'save',
-        name: this.element.fValue,
-      };
-      this.dialogRef.close(obj);
+    console.log('Save clicked...', structuredClone(this.element));
+    let obj = {
+      action: 'save',
+      name: this.element.fValue,
+    };
+    this.dialogRef.close(obj);
     // }
   }
 }

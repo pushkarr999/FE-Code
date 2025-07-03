@@ -156,7 +156,11 @@ export class TableGroupByComponent {
 
     // to recursively load previously selected gorupbys when coming back from another page
     let selected = this.commonService.getGroupbySelected();
-    if (Object.keys(selected.selectedTree).length > 0) {
+    if (
+      Object.keys(selected.selectedTree).length > 0 &&
+      Array.isArray(this.dataSource) &&
+      this.dataSource.length > 0
+    ) {
       //also update selectedtree
       this.selectedTree = selected.selectedTree;
       this.getSelectedGroups(this.dataSource, selected.selectedTree);
@@ -214,13 +218,14 @@ export class TableGroupByComponent {
                       rowValue,
                     );
                     tableField.fValue = group.childs.data.map((row: any) => {
-                      if ( rowValue.sfg_type !== 'group' &&
+                      if (
+                        rowValue.sfg_type !== 'group' &&
                         ((row.idx !== undefined &&
                           rowValue.idx !== undefined &&
                           row.idx === rowValue.idx) ||
-                        (row.idx === undefined &&
-                          rowValue.idx === undefined &&
-                          row._id === rowValue._id))
+                          (row.idx === undefined &&
+                            rowValue.idx === undefined &&
+                            row._id === rowValue._id))
                       ) {
                         console.log(
                           '$changing row due to affected ',
@@ -228,7 +233,7 @@ export class TableGroupByComponent {
                           rowValue,
                           row.idx == rowValue.idx,
                           row._id == rowValue._id,
-                          structuredClone(rowValue.sfg_type)
+                          structuredClone(rowValue.sfg_type),
                         );
                         // row = rowValue; why? its causing issues in affected
                       }
@@ -491,7 +496,7 @@ export class TableGroupByComponent {
           });
 
           const listTable = result.result.data.listTable;
-          listTable.forEach((fV: any, index: number) => {
+          listTable?.forEach((fV: any, index: number) => {
             Object.values(this.childs).forEach((col) => {
               const valueReturn = parseTypeSelectionAndM2MField(col, fV, true);
               fV[col.key as string] = valueReturn;
@@ -561,8 +566,6 @@ export class TableGroupByComponent {
             group.paginator.pageNumber = this.activatePage;
             group.g_id = `${Math.floor(Math.random() * 10000000)}`;
 
-
-            
             if (group.childs.sfg_type == 'list' && !!this.childs) {
               setTimeout(() => {
                 const sortedKeys: any = Object.keys(this.childs)
@@ -1040,7 +1043,7 @@ export class TableGroupByComponent {
   setAutoScroll($group: IGroupBy) {
     setTimeout(() => {
       // const panel = this.expansionPanels.toArray()[index].nativeElement;
-      const panel = document.getElementById($group.g_id);
+      const panel = document.getElementById($group?.g_id);
       this.scrollToPanel(panel as HTMLElement);
       console.log('panel', panel, $group);
 

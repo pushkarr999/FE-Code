@@ -20,7 +20,7 @@ export class SocketService {
   nameSpaceConnected: any = '';
   socket!: ReturnType<typeof io>;
   rooms: any[] = [];
-  isDisconnected = false
+  isDisconnected = false;
   public message$: BehaviorSubject<string> = new BehaviorSubject('');
 
   public emitDataListener = new Subject<any>();
@@ -57,7 +57,7 @@ export class SocketService {
         window.location.hostname.includes('192.168.') ||
         window.location.hostname.includes('172.16')
       ) {
-      socketUrl = 'https://uatapp.eazyiot.in';
+        socketUrl = 'https://uatapp.eazyiot.in';
         // socketUrl = 'http://localhost:3000/';
       }
       // this.socket = io(socketUrl, {
@@ -74,28 +74,28 @@ export class SocketService {
     this.socket.on('connect_error', (err) => {
       console.error('$Socket got Connection Error:', err);
     });
-    this.socket.off('connect')
-    this.socket.on('connect', () =>  {
-      console.log("$Socket got connected here")
-      if(this.isDisconnected){
+    this.socket.off('connect');
+    this.socket.on('connect', () => {
+      console.log('$Socket got connected here');
+      if (this.isDisconnected) {
         //reconnect logic here
-        console.log("$Socket got disconnected connecting again ")
-        for(let room of this.rooms){
-          this.joinRoom(room, this.socket)
+        console.log('$Socket got disconnected connecting again ');
+        for (let room of this.rooms) {
+          this.joinRoom(room, this.socket);
         }
-        this.isDisconnected = false
+        this.isDisconnected = false;
       }
-    })
+    });
 
     this.socket.on('disconnect', (reason) => {
       console.warn('$Socket got Disconnected:', reason);
-      this.isDisconnected = true
+      this.isDisconnected = true;
     });
-    
+
     this.socket.on('reconnect', () => {
-      console.log("$Socket got reconnected here ")
-    })
-    
+      console.log('$Socket got reconnected here ');
+    });
+
     if (Object.keys(tableData).length > 0) {
       this.socket.on('commonServiceEmitter', (message) => {
         // console.log('RECIVED SOCKET:', message);
@@ -212,9 +212,9 @@ export class SocketService {
   }
   joinRoom(roomId: string, socket: Socket) {
     // console.log('$socket, join room', roomId, socket);
-    const roomidx = this.rooms.findIndex(r => r == roomId)
-    if(roomidx == -1){
-      this.rooms.push(roomId)
+    const roomidx = this.rooms.findIndex((r) => r == roomId);
+    if (roomidx == -1) {
+      this.rooms.push(roomId);
     }
     socket.emit('joinRoom', roomId);
   }
@@ -222,11 +222,11 @@ export class SocketService {
     // console.log('$socket, leave room', roomId, socket);
     if (socket) {
       socket.emit('leaveRoom', roomId);
-      let copyOfRooms = [...this.rooms]
-      const roomIdx = copyOfRooms.findIndex((r) => r == roomId)
-      if(roomIdx != -1){
-        copyOfRooms.splice(roomIdx, 1)
-        this.rooms = [...copyOfRooms]
+      let copyOfRooms = [...this.rooms];
+      const roomIdx = copyOfRooms.findIndex((r) => r == roomId);
+      if (roomIdx != -1) {
+        copyOfRooms.splice(roomIdx, 1);
+        this.rooms = [...copyOfRooms];
       }
       // socket.off('commonServiceEmitter');
     }

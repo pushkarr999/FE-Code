@@ -61,7 +61,7 @@ export class FilterComponent {
     private commonService: CommonService,
     private dialog: MatDialog,
     private overlay: Overlay,
-    private snackBar:MatSnackBar
+    private snackBar: MatSnackBar,
   ) {}
   @ViewChild('filterIcon') filterIcon!: MatMenuTrigger;
   @ViewChild('menu') filterMenu!: MatMenuTrigger;
@@ -451,7 +451,7 @@ export class FilterComponent {
         const leftPosition = rect.left + window.scrollX;
 
         setTimeout(() => {
-          let overlayRef = trigger._overlayRef._pane;
+          let overlayRef = trigger._overlayRef?._pane;
           if (overlayRef) {
             // Modify the position of the menu by setting the left property
             overlayRef.style.left = `${270}px`;
@@ -774,6 +774,9 @@ export class FilterComponent {
             }
           }
 
+          //for triggering ngonchanges in filter-content
+          this.savedFilter = structuredClone(this.savedFilter);
+
           makeGridsterPolicy(
             this.filterPolicy['body'],
             this.fieldData,
@@ -797,6 +800,9 @@ export class FilterComponent {
               }
             }
           }
+
+          //for triggering ngonchanges in filter-content
+          this.savedFilter = structuredClone(this.savedFilter);
 
           makeGridsterPolicy(
             this.filterPolicy['body'],
@@ -1190,7 +1196,7 @@ export class FilterComponent {
         }
         console.log('!! error from read', error);
 
-          redirectToMainIfCollectionAbsent(error,this.route,this.snackBar)
+        redirectToMainIfCollectionAbsent(error, this.route, this.snackBar);
       },
     );
   }
@@ -1254,6 +1260,42 @@ export class FilterComponent {
           result.result.fieldView,
           {},
         );
+
+        // Also check if filters are not already applied on savedFilter
+        if (
+          !(
+            this.savedFilter &&
+            (this.savedFilter?.['filterAndGroupBy']?.length > 0 ||
+              this.savedFilter?.['groupBy']?.length > 0 ||
+              this.savedFilter?.['saved_section']?.length > 0)
+          )
+        ) {
+          //disabling all footer buttons on init
+          let footer: any = this.filterPolicy['footer'];
+          let buttons: any = Object.keys(footer);
+          console.log(
+            'disabling buttons',
+            this.filterPolicy['footer'],
+            buttons,
+          );
+
+          if (footer && buttons) {
+            buttons.forEach((button: any) => {
+              console.log(
+                'disabling buttons',
+                footer[button],
+                footer[button].key,
+              );
+              if (
+                footer[button].key == 'saveCurrentFilter' ||
+                footer[button].key == 'clearFilter' ||
+                footer[button].key == 'applyFilter'
+              ) {
+                footer[button].edit.isEditable = false;
+              }
+            });
+          }
+        }
 
         // this.dataPack.completeViewMap = this.completeViewMap;
         // this.dataPack.filterPolicy = this.filterPolicy;

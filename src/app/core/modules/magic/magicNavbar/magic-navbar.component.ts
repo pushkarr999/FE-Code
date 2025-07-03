@@ -1152,7 +1152,6 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
     this.dataInMagicNavBarSubscription = this.commonService
       .getDatainMagicNavbar()
       .subscribe((magicData) => {
-        
         if (this.selectedElement) {
           // if(magicData.key === '1240.theme'){
           //   (this.selectedElement as any)[
@@ -1243,6 +1242,7 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
         }, 500);
 
         if (this.isListPage) {
+          this.callSaveSearchFields(params['collection']);
           this.viewMapTabProperties[0].isVisible = false;
           this.viewMapTabProperties[2].isVisible = true;
           this.viewMapTabProperties[3].isVisible = true;
@@ -2409,7 +2409,8 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
     if (
       fieldviews &&
       fieldviews['expandInNav'] != null &&
-      (fieldviews['1240'].valRepresentation == 3 || fieldviews['1240'].valRepresentation == 67 ) &&
+      (fieldviews['1240'].valRepresentation == 3 ||
+        fieldviews['1240'].valRepresentation == 67) &&
       this.router.url.includes('navbar?')
     ) {
       if (fieldviews['expandInNav'] == true) {
@@ -2417,12 +2418,12 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
       } else {
         fieldviews['1240'].valRepresentation = 3;
 
-          console.log('expandInNav false before',fieldviews)
+        console.log('expandInNav false before', fieldviews);
 
         //resetting cta to route to list view if navlist button is disabled
-        if(fieldviews?.cta?.click?.detail?.view){
-          fieldviews.cta.click.detail.view = 'list'
-          console.log('expandInNav false',fieldviews)
+        if (fieldviews?.cta?.click?.detail?.view) {
+          fieldviews.cta.click.detail.view = 'list';
+          console.log('expandInNav false', fieldviews);
         }
         // fieldviews.view.cta.click.detail.view = 'list'
       }
@@ -2479,9 +2480,9 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
     } else {
       (this.selectedElement as any)[key] = value;
     }
-    
-    if(typeof this.selectedElement['1240.theme'] != 'string')
-    this.selectedElement = structuredClone(this.selectedElement);
+
+    if (typeof this.selectedElement['1240.theme'] != 'string')
+      this.selectedElement = structuredClone(this.selectedElement);
   }
 
   autoResizeTable(id: string) {
@@ -2700,7 +2701,7 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
         selectedElement: this.selectedElement,
         elementType: 7,
         buttonLabel: 'Delete',
-        buttonIcon: 'magicDelete',
+        buttonIcon: 'delete2',
         buttonStyle: {
           width: '4.5rem !important',
           'justify-content': 'space-evenly !important',
@@ -2984,6 +2985,44 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
         field: this.selectedElement,
       },
     });
+  }
+  callSaveSearchFields(source: string) {
+    const userCredentials = this.commonService.getUserCredentials();
+    const data = {
+      orgs_id: userCredentials.orgId,
+      users_id: userCredentials.userId,
+      roles_id: userCredentials.roleId,
+      fields: {
+        listTable: {
+          _id: 1,
+          name: 1,
+          sort: '_id sort 1',
+          limit: 'listTable limit 6',
+          skip: 'listTable skip 0',
+          query: `dbConfig.source eq '${source}' and state eq 0 and fType eq 13`,
+        },
+        paginator: {
+          _id: 1,
+          query: `dbConfig.source eq '${source}' and state eq 0 and fType eq 13`,
+        },
+        query: '',
+      },
+      collection: 'fields',
+    };
+    this.backendService.readv4(data).subscribe(
+      (result: any) => {
+        this.viewMapTabProperties[5].valueOptions =
+          result.result.data['listTable'];
+        console.log(
+          'result of GetSavedSearch ',
+          result,
+          this.viewMapTabProperties[5],
+        );
+      },
+      (err: any) => {
+        console.error('Error in GetSavedSearch ', err);
+      },
+    );
   }
   openAdvanceViewMapProperties(activeTab: number) {
     const viewMapId = this.commonService.getViewDetails().viewMapId;

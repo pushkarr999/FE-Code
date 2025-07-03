@@ -217,7 +217,7 @@ import { CronInputComponent } from './cron-input/cron-input.component';
     NgxDaterangepickerMd.forRoot(),
     ImageCarourselComponent,
     FileUploadModule,
-  
+
     // AuthModule, //! Need to find a solution, this brings the auth page in nav view and search-view
   ],
   schemas: [CUSTOM_ELEMENTS_SCHEMA],

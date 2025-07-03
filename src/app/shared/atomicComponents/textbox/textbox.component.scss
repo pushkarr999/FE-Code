@@ -1,5 +1,5 @@
 .textBox {
-  max-width: 80%;
+  // max-width: 80%;
   // width: 100%;
   // width: 280px !important;
   height: 1.5rem;
@@ -176,7 +176,9 @@
 
   mat-form-field {
     width: 100%;
-    background-color: var(--atomic-component-background) !important; // remove Angular Material fill color
+    background-color: var(
+      --atomic-component-background
+    ) !important; // remove Angular Material fill color
     border-radius: 4px;
   }
 
@@ -201,4 +203,3 @@
     opacity: 0.16;
   }
 }
-

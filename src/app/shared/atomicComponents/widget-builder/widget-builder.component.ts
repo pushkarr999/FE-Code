@@ -134,10 +134,10 @@ export class WidgetBuilderComponent
   }
 
   loadData(): void {
-    console.log(
-      'Widget options in loadData ',
-      JSON.stringify(this.widgetOptions),
-    );
+    // console.log(
+    //   // 'Widget options in loadData ',
+    //   JSON.stringify(this.widgetOptions),
+    // );
     if (!isNotPresent(this.widgetOptions)) {
       try {
         const option = this.option;

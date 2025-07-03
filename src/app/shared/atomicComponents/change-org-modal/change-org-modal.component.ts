@@ -36,7 +36,7 @@ export class ChangeOrgModalComponent {
   closeButtonPolicy: { [key: string]: any } = {
     edit: { isEditable: true },
     '1240': {
-      isVisible:true,
+      isVisible: true,
       theme: {
         width: '22px !important',
         height: '22px !important',

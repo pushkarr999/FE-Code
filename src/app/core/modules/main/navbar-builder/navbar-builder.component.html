@@ -35,8 +35,8 @@
             item.value &&
             item.value['1240'] &&
             item.value['1240'] !== undefined &&
-              VAL_REPRESENTATION[item.value['1240'].valRepresentation] !==
-                'HEADING'
+            VAL_REPRESENTATION[item.value['1240'].valRepresentation] !==
+              'HEADING'
               ? inlinePadding == 0
                 ? 'dont-apply'
                 : 'calc(100% - ' + inlinePadding * 2 + 'rem + 3px) '
@@ -46,8 +46,8 @@
             item.value &&
             item.value['1240'] &&
             item.value['1240'] !== undefined &&
-              VAL_REPRESENTATION[item.value['1240'].valRepresentation] !==
-                'HEADING'
+            VAL_REPRESENTATION[item.value['1240'].valRepresentation] !==
+              'HEADING'
               ? inlinePadding + 'rem'
               : '',
         }"
@@ -124,7 +124,10 @@
               VAL_REPRESENTATION[item.value['1240'].valRepresentation] ===
                 'HEADING'
             "
-            [ngStyle]="{ 'margin-top': item.value._id == firstVisibleItem.value._id ? '-20px' : null }"
+            [ngStyle]="{
+              'margin-top':
+                item.value._id == firstVisibleItem.value._id ? '-20px' : null,
+            }"
             [ngClass]="{
               invisibleFieldGradient:
                 magicModeEnabled &&

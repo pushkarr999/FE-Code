@@ -37,6 +37,10 @@ import { Location } from '@angular/common';
 import { io } from 'socket.io-client';
 import { SocketService } from 'src/app/core/realTimeService/socketService';
 import { GenericDialogModalComponent } from 'src/app/shared/atomicComponents/generic-dialog-modal/generic-dialog-modal.component';
+import {
+  JWT_EXPIRED,
+  UNAUTHORIZED,
+} from 'src/app/utilities/constants/statusCode';
 
 @Component({
   selector: 'app-main',
@@ -231,7 +235,7 @@ export class MainComponent {
             //       'There are few unsaved changes on the page. The changes will be lost if you proceed without saving',
             //   },
             // });
-            console.log("Calling the generic view dropdown")
+            console.log('Calling the generic view dropdown');
             const unsavedDialog = this.dialog.open(
               GenericDialogModalComponent,
               {
@@ -280,22 +284,28 @@ export class MainComponent {
                   : this.firstElement?._id,
               };
 
-              console.log('checking navigationkey',element.key,element._id,this.commonService.getNavigationKey())
-              //resetting filter and group by if collection changed (solution for accordion childs)
-              if(element?._id !== this.commonService.getNavigationKey()){
-                this.commonService.setGroupbySelected({});
-                this.commonService.setFilter({
-                  ['']: {
-                    filterAndGroupBy: '',
-                    completeQuery: '',
-                    saved_section: '',
-                    searchText: '',
-                    query: '',
-                    groupBy: '',
-                  },
-                });
-                this.commonService.setChipsForFilter([]);
-              }
+              // console.log(
+              //   'checking navigationkey',
+              //   element,
+              //   element.key,
+              //   element._id,
+              //   this.commonService.getNavigationKey()
+              // );
+              // //resetting filter and group by if collection changed (solution for accordion childs) deprecated
+              // if (element?._id !== this.commonService.getNavigationKey()) {
+              //   this.commonService.setGroupbySelected({});
+              //   this.commonService.setFilter({
+              //     ['']: {
+              //       filterAndGroupBy: '',
+              //       completeQuery: '',
+              //       saved_section: '',
+              //       searchText: '',
+              //       query: '',
+              //       groupBy: '',
+              //     },
+              //   });
+              //   this.commonService.setChipsForFilter([]);
+              // }
 
               this.commonService.setNavigationKey(element.key as string);
             } else {
@@ -505,9 +515,14 @@ export class MainComponent {
           });
         }
         // console.log("Checking the navbar fields on the init of main",this.commonService.getNavbarFields(),params)
-        const dashboardFieldId = this.commonService.getNavbarFields()['dashboards']
-        if(params && params['tabId'] && params['tabId']!=dashboardFieldId){
-          this.commonService.setEditModeToggle(false)
+        const dashboardFieldId =
+          this.commonService.getNavbarFields()['dashboards'];
+        if (
+          (params && params['tabId'] && params['tabId'] != dashboardFieldId) ||
+          (params['tabId'] == dashboardFieldId &&
+            this.router.url.includes('/list?'))
+        ) {
+          this.commonService.setEditModeToggle(false);
         }
         if (!this.router.url.includes('/loader'))
           this.commonService.setWholeUrl(this.router.url);
@@ -540,7 +555,18 @@ export class MainComponent {
         this.openMagicMode();
       }
     }
-    
+
+    if (
+      event.ctrlKey &&
+      event.shiftKey &&
+      event.key.toLowerCase() === 'd' &&
+      magicModeAccess === true &&
+      !this.isFullScreen
+    ) {
+      event.preventDefault(); // Prevent default browser action
+
+      this.toggleDeveloperMode();
+    }
   }
 
   setBreadCrumb(
@@ -919,7 +945,7 @@ export class MainComponent {
           for (let nbodychilds in navbarBody[bodyKey].childs) {
             childSelected = (
               navbarBody[bodyKey].childs as { [key: string]: FieldInterface }
-            )[nbodychilds]['1240'].selected;
+            )[nbodychilds]['1240']?.selected;
             if (childSelected) {
               navbarBody[bodyKey]['1240'].selected = true;
               this.selectedElement = (
@@ -1031,16 +1057,9 @@ export class MainComponent {
         this.getViewData(query, projection, fieldviews_id);
       },
       (err) => {
-        this.logout();
+        console.log('erorr ', err);
         this.isLoading = false;
-        this.snackBar.openFromComponent(
-          ToasterComponent,
-          showAPIStatus(
-            [],
-            err.error & err.error.message ? err.error.message : 'Error',
-            'Load',
-          ),
-        );
+
         // this.redirectToChooseOrg();
       },
     );
@@ -1174,7 +1193,8 @@ export class MainComponent {
           console.log('NavFIelds hereee ', navFields);
           if (
             this.navbarPolicy['body'][navFields]['1240']?.valRepresentation ==
-            67 && this.navbarPolicy['body'][navFields]['1240'].isVisible
+              67 &&
+            this.navbarPolicy['body'][navFields]['1240'].isVisible
           ) {
             console.log('navListCount ', this.navbarPolicy['body'][navFields]);
             this.navListCount++;
@@ -1301,7 +1321,7 @@ export class MainComponent {
                 ToasterComponent,
                 showAPIStatus([], 'No model to redirect', 'main'),
               );
-              this.logout();
+              // this.logout();
             }
           } else {
             // this.isLoading = false;
@@ -1425,15 +1445,12 @@ export class MainComponent {
             ToasterComponent,
             showAPIStatus([], 'Model does not exist', 'main'),
           );
-          this.logout();
+          // this.logout();
         }
       },
       (error) => {
-        this.logout();
-        this.snackBar.openFromComponent(
-          ToasterComponent,
-          showAPIStatus([], 'Something went wrong', 'main'),
-        );
+        this.isLoading = false;
+        console.log('erorr', error);
       },
     );
   }
@@ -1470,7 +1487,8 @@ export class MainComponent {
         };
         if (
           (this.firstElement === null &&
-            currentChild.valRepresentation != 14 && currentChild.valRepresentation != 66 ) ||
+            currentChild.valRepresentation != 14 &&
+            currentChild.valRepresentation != 66) ||
           (this.firstElement != null &&
             currentChild.layout.y <
               (
@@ -1481,11 +1499,17 @@ export class MainComponent {
                   cols: number;
                 }
               ).y &&
-            currentChild.valRepresentation != 14 && currentChild.valRepresentation != 66) // CHECK IF ACCORDION && currentChild.valRepresentation != 14
+            currentChild.valRepresentation != 14 &&
+            currentChild.valRepresentation != 66) // CHECK IF ACCORDION && currentChild.valRepresentation != 14
         ) {
           //for filtering access/view
-          if (currentChild?.isVisible && currentChild.isVisible == true){
-            console.log('checking fiels',currentChild,currentChild.valRepresentation != 66,currentChild.valRepresentation)
+          if (currentChild?.isVisible && currentChild.isVisible == true) {
+            console.log(
+              'checking fiels',
+              currentChild,
+              currentChild.valRepresentation != 66,
+              currentChild.valRepresentation,
+            );
             this.firstElement = currentChild;
           }
         } else if (
@@ -1749,7 +1773,6 @@ export class MainComponent {
       magicModeAccess !== null &&
       magicModeAccess == true
     ) {
-
       this.navlistInit = 0;
       // this.navListCount = 0;
       let dashboardChanged = this.commonService.getDashboardChanged();

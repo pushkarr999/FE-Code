@@ -72,10 +72,10 @@ export class DateTimePickerComponent
     1240: {
       valRepresentation: 18,
       visibility: 3,
-      isVisible:true
+      isVisible: true,
     },
     edit: { isEditable: true },
-    fValue: '',
+    fValue: 0,
   };
   public dateTimeInput!: Date | null;
   public dateTimePicker!: Date | null;
@@ -146,8 +146,16 @@ export class DateTimePickerComponent
   formatOnTime() {
     let dateIntermediate: any;
 
-    if (!this.element?.fValue || this.element?.fValue == null) {
+    // Handle empty/null/-- cases first
+    if (
+      !this.element?.fValue ||
+      this.element?.fValue === null ||
+      this.element?.fValue === '--'
+    ) {
       this.formattedDateTime = '';
+      this.dateTimeInput = null;
+      this.timeElement.fValue = null;
+      return; // Exit early
     } else if (Math.abs(this.element.fValue) <= 86401) {
       //valrep switch from time to date
       dateIntermediate = new Date().setHours(0, 0, 0, 0);
@@ -166,11 +174,6 @@ export class DateTimePickerComponent
       }
 
       this.formattedDateTime = this.formatDateTime(this.dateTimeInput);
-
-      // setTimeout(() => {
-      //   this.valueChanged(this.formattedDateTime);
-      // }, 100);
-      console.log('time element set', this.timeElement, this.element.key);
 
       let date = this.formattedDateTime;
       //set time element fvalue
@@ -284,7 +287,16 @@ export class DateTimePickerComponent
   writeValue(input: any) {
     console.log('Form value global add record write value ', input);
     this.validatedDate = true; //resetting flag after fetching new value
-    if (input) this.element.fValue = input;
+
+    // Handle empty/null/-- cases first
+    if (!input || input === null || input === '--') {
+      this.element.fValue = '';
+      this.formattedDateTime = '';
+      this.dateTimeInput = null;
+      this.timeElement.fValue = null;
+      return;
+    }
+
     this.element.fValue = input;
     if (
       this.element.fValue &&

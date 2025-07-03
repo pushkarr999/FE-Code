@@ -219,7 +219,8 @@ export class NavbarBuilderComponent {
     this.sortedGridsterPolicy = sortedGridsterPolicy;
 
     this.firstVisibleItem = sortedGridsterPolicy.find(
-  (item:any) => item.value['1240']?.isVisible === true)
+      (item: any) => item.value['1240']?.isVisible === true,
+    );
   }
 
   ngOnInit(): void {
@@ -1214,7 +1215,7 @@ export class NavbarBuilderComponent {
             this.isChangeEvent &&
             this.magicModeEnabled
           ) {
-            console.log("Dropped a widget uiChanged called")
+            console.log('Dropped a widget uiChanged called');
             this.uiChanged(changedItems, {});
             this.isChangeEvent = false;
           }
@@ -1232,7 +1233,12 @@ export class NavbarBuilderComponent {
         ) => {
           let element: any;
 
-          console.log('Dropped a widget dropped event ', event, previousWidget, newWidget);
+          console.log(
+            'Dropped a widget dropped event ',
+            event,
+            previousWidget,
+            newWidget,
+          );
 
           element = document.getElementById(
             this.element && this.element.key
@@ -1581,7 +1587,7 @@ export class NavbarBuilderComponent {
       _id: id,
       view: { ...data },
     };
-    this.droppedFieldView = viewData.view
+    this.droppedFieldView = viewData.view;
     const fieldViewData = {
       orgs_id: userCredentials.orgId,
       // departments_id: '00000001',
@@ -1670,7 +1676,10 @@ export class NavbarBuilderComponent {
       );
       let numberOfRows = 0;
       for (let element of droppedElement) {
-        let currentElement = element['1240'] != undefined ? element['1240']?.layout : element['view']['1240'].layout;
+        let currentElement =
+          element['1240'] != undefined
+            ? element['1240']?.layout
+            : element['view']['1240'].layout;
         numberOfRows += currentElement.rows;
       }
 
@@ -2993,9 +3002,13 @@ export class NavbarBuilderComponent {
       // let fields: any = {};
       const keys = [];
       let fields = this.commonService.getNavbarFieldsData();
-      for (let field of data) {
-        // fields[field.key] = 1;
-        keys.push(field.key);
+      if (Array.isArray(data))
+        for (let field of data) {
+          // fields[field.key] = 1;
+          keys.push(field.key);
+        }
+      else {
+        keys.push(data.key);
       }
       // fields['_id'] = 1;
       // fields['name'] = 1;

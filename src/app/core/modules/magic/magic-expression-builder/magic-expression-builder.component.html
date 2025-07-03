@@ -36,15 +36,23 @@
       [expressionRelationValue]="expressionRelationalValue"
       [fieldSource]="
         elementData &&
-        elementData.element &&
-        elementData.element.relation &&
-        elementData.element.relation.expr
-          ? elementData.element.relation.expr
+        ((this.elementData.element.relation &&
+          this.elementData.element.relation.expr) ||
+          this.elementData.element['relation.expr'])
+          ? (elementData.element?.relation?.expr ??
+            this.elementData.element['relation.expr'])
           : ''
       "
-      [fieldKey]=" elementData &&
-      elementData.element &&
-      elementData.element.key"
+      [fieldRelationSource]="
+        elementData &&
+        ((this.elementData.element.relation &&
+          this.elementData.element.relation.source) ||
+          this.elementData.element['relation.source'])
+          ? (elementData.element?.relation?.source ??
+            this.elementData.element['relation.source'])
+          : ''
+      "
+      [fieldKey]="elementData && elementData.element && elementData.element.key"
       (expressionChanged)="expressionChange($event)"
     ></app-expression>
     <!-- isMagicMode ? 'addNew' :  -->
@@ -54,7 +62,7 @@
           ? 'addNewUC'
           : 'addNewUCEmpty'
       "
-      style="cursor: pointer; width: 7.5rem;"
+      style="cursor: pointer; width: 7.5rem"
       *ngIf="!isLoading"
       (click)="addNewRule()"
     >

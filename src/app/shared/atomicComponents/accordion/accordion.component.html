@@ -88,9 +88,8 @@
                         i['1240'].isVisible) &&
                       (VAL_REPRESENTATION[i['1240'].valRepresentation] ===
                         'BUTTON' ||
-                        VAL_REPRESENTATION[
-                          i['1240'].valRepresentation
-                        ] === 'MODAL_BUTTON')
+                        VAL_REPRESENTATION[i['1240'].valRepresentation] ===
+                          'MODAL_BUTTON')
                     "
                     (click)="selectItem(i.key, $event)"
                     [ngClass]="{
@@ -193,7 +192,11 @@
                 [attr.gs-x]="i.value['1240'].layout.x"
                 [attr.gs-y]="i.value['1240'].layout.y"
                 [attr.gs-h]="i.value['1240'].layout.rows"
-                [attr.gs-w]="i.value['1240'].layout.cols == 1 ? 12 : i.value['1240'].layout.cols"
+                [attr.gs-w]="
+                  i.value['1240'].layout.cols == 1
+                    ? 12
+                    : i.value['1240'].layout.cols
+                "
                 [attr.gs-id]="i.value.fieldviews_id"
                 [attr.fieldId]="i.key"
                 [attr.fieldKey]="i.value.key"

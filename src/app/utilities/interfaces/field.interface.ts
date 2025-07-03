@@ -3,7 +3,7 @@ export default interface FieldInterface {
   formType?: any;
   headerContents?: any;
   parentGridKey?: string;
-  disabled_tooltip?:string
+  disabled_tooltip?: string;
   parent?: string;
   gridKey?: string;
   allowedView?: string[];

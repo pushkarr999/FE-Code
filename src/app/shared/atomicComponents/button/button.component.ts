@@ -41,6 +41,7 @@ export class ButtonComponent implements OnDestroy {
   @Input() rowId!: string;
   @Input() tableId!: string;
   @Input() showLoader!: boolean;
+  @Input() dontCheckMagicMode: boolean = false;
   tableCardAffectedChangesSubscription!: Subscription;
   @ViewChild('labelContent') labelContent!: ElementRef;
   tooltipText: any = '';
@@ -72,7 +73,8 @@ export class ButtonComponent implements OnDestroy {
         if (
           params['magic'] != 'undefined' &&
           params['magic'] == 'true' &&
-          this.commonService.getMagicModeAccess() == true
+          this.commonService.getMagicModeAccess() == true &&
+          !this.dontCheckMagicMode
         )
           this.isMagicMode = true;
         else {

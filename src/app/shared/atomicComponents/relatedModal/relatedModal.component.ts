@@ -277,7 +277,7 @@ export class RelatedModalComponent implements OnInit, AfterViewInit {
     if (this.butId == '9') {
       this.query = [];
       // this.query.push(['fieldListTable', 'skip', 0]);
-      this.query = `dbConfig.source eq '${relation.key}'`;
+      this.query = `dbConfig.source eq '${relation.key}' and fType in [0,1,2,3,4,5,6,7,8,9,17,18]`;
     }
     this.getExistingFields(relation.key);
   }

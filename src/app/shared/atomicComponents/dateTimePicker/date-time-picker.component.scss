@@ -264,11 +264,12 @@
   font-size: var(--date-picker-set-btn-font-size);
   line-height: var(--date-picker-set-btn-line-height);
   font-weight: var(--date-picker-set-btn-font-weight) !important;
-  margin-top: 2rem;
+  margin-top: 16px;
   float: right;
   margin-inline: 0.75rem;
-  height: 24px;
-  width: 35px;
+  // height: 24px;
+  // width: 35px;
+  padding: 8px;
   border-radius: 4px;
   cursor: pointer;
 }

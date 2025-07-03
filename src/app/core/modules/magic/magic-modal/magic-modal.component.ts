@@ -29,6 +29,7 @@ import {
   returnAPIStatus,
   showAPIStatus,
   areObjectsEqual,
+  isPresent,
 } from 'src/app/utilities/helpers';
 import FieldInterface from 'src/app/utilities/interfaces/field.interface';
 import ViewMapInterface from 'src/app/utilities/interfaces/viewMap.interface';
@@ -163,7 +164,7 @@ export class MagicModalComponent {
       fIcon: 'modalcross',
       name: '',
       visibility: 1,
-      isVisible:true,
+      isVisible: true,
       stroke: false,
       white: true,
       elementType: 11,
@@ -194,10 +195,14 @@ export class MagicModalComponent {
         // this.modalTitle = this.data.field.name;
       }
 
-      this.modalTitle = this.data.currentTab === this.MAGIC_TAB['FIELDVIEWS'] ? 'Fieldview' :
-                  this.data.currentTab === this.MAGIC_TAB['FIELDS']     ? 'Field'     :
-                  this.data.currentTab === this.MAGIC_TAB['VIEWMAPS']   ? 'Viewmap'   :
-                  '';
+      this.modalTitle =
+        this.data.currentTab === this.MAGIC_TAB['FIELDVIEWS']
+          ? 'Fieldview'
+          : this.data.currentTab === this.MAGIC_TAB['FIELDS']
+            ? 'Field'
+            : this.data.currentTab === this.MAGIC_TAB['VIEWMAPS']
+              ? 'Viewmap'
+              : '';
 
       // this.resourceId = this.data.field._id;
       this.resourceId =
@@ -261,6 +266,7 @@ export class MagicModalComponent {
 
   ngOnDestroy() {
     this.activatedRouteSubscription?.unsubscribe();
+    this.commonService.setMagicModalDbConfigSource('');
   }
   getValueFromForm(data: any) {
     let values: any = {};
@@ -724,6 +730,11 @@ export class MagicModalComponent {
       (result: any) => {
         this.isLoading = false;
         // this.isBodyLoading = false;
+        if (isPresent(result?.result?.data['relation.source']?.key)) {
+          this.commonService.setMagicModalDbConfigSource(
+            result?.result?.data['relation.source'].key,
+          );
+        }
         if (isGeneric) {
           this.genericFields = result.result.fields;
           this.genericFieldViews = result.result.fieldView;

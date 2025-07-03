@@ -1,8 +1,12 @@
-<div class="multiCheckboxWIthLabel" [customStyle]="element"
-[customToolTip]="
-  element?.edit?.isEditable 
-    ? ''
-    : element.disabled_tooltip ?? 'This is non-editable'">
+<div
+  class="multiCheckboxWIthLabel"
+  [customStyle]="element"
+  [customToolTip]="
+    element?.edit?.isEditable
+      ? ''
+      : (element.disabled_tooltip ?? 'This is non-editable')
+  "
+>
   <div
     class="labelAndIcon"
     *ngIf="

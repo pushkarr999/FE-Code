@@ -220,7 +220,10 @@
           class="cronJobs"
         >
           <!-- <cron-jobs [(ngModel)]="item.value.fValue"></cron-jobs> -->
-          <app-cron-input [element]="item.value"></app-cron-input>
+          <app-cron-input
+            (valueChange)="onCronValueChange($event)"
+            [element]="item.value"
+          ></app-cron-input>
         </div>
         <div
           [id]="item.key + gridKey + 'ui'"

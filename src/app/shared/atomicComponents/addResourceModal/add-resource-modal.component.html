@@ -15,11 +15,12 @@
     <div *ngIf="isLoading" class="loaderContainer">
       <mat-icon
         *ngIf="isLoading"
-        class="iconStyle buttonLoader" [svgIcon]="'buttonLoader'"
+        class="iconStyle buttonLoader"
+        [svgIcon]="'buttonLoader'"
       ></mat-icon>
     </div>
     <div class="pageSearchDiv" *ngIf="!isLoading">
-     <app-filter
+      <app-filter
         [element]="filterElement"
         style="height: 1.25rem"
         #searchBar
@@ -205,7 +206,7 @@
       [customStyle]="addBtn"
       color="primary"
       [showLoader]="isApiCalled"
-      >
+    >
       <!-- [showLoader]="isApiCalled" -->
       <!-- <mat-icon
         class="iconStyle"

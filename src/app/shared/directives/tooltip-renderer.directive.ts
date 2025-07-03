@@ -37,39 +37,38 @@ export class ToolTipRendererDirective {
     private _elementRef: ElementRef,
   ) {}
 
-  ngOnInit(){setTimeout(() => {
-    
-
-    if (!this.showToolTip && this.text == undefined) {
-      return;
-    }
-
-    // Only create overlay if tooltip should be shown and text exists
-    if (!this.showToolTip || !this.text?.trim()) {
-      return;
-    }
-
-    if (this.text != undefined) {
-      if (this.useMousePosition) {
-        // No position strategy when using mouse position
-        this._overlayRef = this._overlay.create();
-      } else {
-        // Use position strategy based on the host element
-        const positionStrategy = this._overlayPositionBuilder
-          .flexibleConnectedTo(this._elementRef)
-          .withPositions([
-            {
-              originX: 'center',
-              originY: 'bottom',
-              overlayX: 'center',
-              overlayY: 'top',
-              offsetY: 5,
-            },
-          ]);
-        this._overlayRef = this._overlay.create({ positionStrategy });
+  ngOnInit() {
+    setTimeout(() => {
+      if (!this.showToolTip && this.text == undefined) {
+        return;
       }
-    }
-  }, 1500); 
+
+      // Only create overlay if tooltip should be shown and text exists
+      if (!this.showToolTip || !this.text?.trim()) {
+        return;
+      }
+
+      if (this.text != undefined) {
+        if (this.useMousePosition) {
+          // No position strategy when using mouse position
+          this._overlayRef = this._overlay.create();
+        } else {
+          // Use position strategy based on the host element
+          const positionStrategy = this._overlayPositionBuilder
+            .flexibleConnectedTo(this._elementRef)
+            .withPositions([
+              {
+                originX: 'center',
+                originY: 'bottom',
+                overlayX: 'center',
+                overlayY: 'top',
+                offsetY: 5,
+              },
+            ]);
+          this._overlayRef = this._overlay.create({ positionStrategy });
+        }
+      }
+    }, 1500);
   }
 
   @HostListener('mouseenter', ['$event'])
