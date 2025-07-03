@@ -1421,16 +1421,16 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
           }
 
           if (field.key == 'saveSearch') {
-            console.log('saving searches', field);
+            console.log('saving searches', field, saveSearch);
             field.fValue = '';
-            field.valueOptions =
-              Array.isArray(saveSearch) && saveSearch.length != 0
-                ? saveSearch.map((ss) => ({
-                    ...ss,
-                    key: ss._id,
-                    label: ss.name,
-                  }))
-                : [];
+            // field.valueOptions =
+            //   Array.isArray(saveSearch) && saveSearch.length != 0
+            //     ? saveSearch.map((ss) => ({
+            //         ...ss,
+            //         key: ss._id,
+            //         label: ss.name,
+            //       }))
+            //     : [];
             field.fValue =
               Array.isArray(saveSearch) &&
               saveSearch.length != 0 &&
@@ -3003,6 +3003,7 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
       },
       collection: 'fields',
     };
+    // return;
     this.backendService.readv4(data).subscribe(
       (result: any) => {
         this.viewMapTabProperties[5].valueOptions =
@@ -3010,7 +3011,8 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
         console.log(
           'result of GetSavedSearch ',
           result,
-          this.viewMapTabProperties[5]
+          result.result.data['listTable'],
+          structuredClone(this.viewMapTabProperties[5])
         );
       },
       (err: any) => {
