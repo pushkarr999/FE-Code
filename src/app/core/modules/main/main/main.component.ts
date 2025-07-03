@@ -945,7 +945,7 @@ export class MainComponent {
           for (let nbodychilds in navbarBody[bodyKey].childs) {
             childSelected = (
               navbarBody[bodyKey].childs as { [key: string]: FieldInterface }
-            )[nbodychilds]['1240'].selected;
+            )[nbodychilds]['1240']?.selected;
             if (childSelected) {
               navbarBody[bodyKey]['1240'].selected = true;
               this.selectedElement = (

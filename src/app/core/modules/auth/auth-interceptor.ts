@@ -65,6 +65,7 @@ export class AuthInterceptorService implements HttpInterceptor {
                 return next.handle(clonedReq);
               }),
               catchError((err) => {
+                this.commonService.setMagicModeLoaderListener(false);
                 const dialogRef = this.dialog.open(
                   GenericDialogModalComponent,
                   {
@@ -96,6 +97,8 @@ export class AuthInterceptorService implements HttpInterceptor {
               })
             );
           } else {
+            this.commonService.setMagicModeLoaderListener(false);
+
             const dialogRef = this.dialog.open(GenericDialogModalComponent, {
               data: {
                 title: 'Session Expired',
@@ -124,6 +127,8 @@ export class AuthInterceptorService implements HttpInterceptor {
             return throwError(error);
           }
         } else if (error.status === UNAUTHORIZED) {
+          this.commonService.setMagicModeLoaderListener(false);
+
           this.dialog.open(GenericDialogModalComponent, {
             data: {
               title: 'Forbidden',

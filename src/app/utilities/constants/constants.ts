@@ -2462,7 +2462,7 @@ export const ALL_VALREPS_FOR_MAGIC_ACCORDION: any[] = [
     canEdit: true,
     visibleTypes: [5],
     visibleFTypesPerParentGrids: {
-      5: { visibleParentGrids: [1, 4] },
+      5: { visibleParentGrids: [1, 4, 2] },
     },
   },
   {
@@ -2485,7 +2485,7 @@ export const ALL_VALREPS_FOR_MAGIC_ACCORDION: any[] = [
     visibleTypes: [0, 4, 7],
     visibleFTypesPerParentGrids: {
       0: { visibleParentGrids: [1, 4] },
-      4: { visibleParentGrids: [1, 4] },
+      4: { visibleParentGrids: [1, 4, 2] },
       7: { visibleParentGrids: [1, 4] },
     },
   },
@@ -2543,7 +2543,7 @@ export const ALL_VALREPS_FOR_MAGIC_ACCORDION: any[] = [
     visibleTypes: [8, 16],
     visibleFTypesPerParentGrids: {
       8: { visibleParentGrids: [1] },
-      16: { visibleParentGrids: [1] },
+      16: { visibleParentGrids: [1, 2] },
     },
   },
   {

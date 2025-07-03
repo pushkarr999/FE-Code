@@ -25,7 +25,7 @@ export class MagicTextareaComponent implements OnInit, OnDestroy {
   constructor(
     public dialogRef: MatDialogRef<PopupComponent>,
     private dialog: MatDialog,
-    private commonService: CommonService,
+    private commonService: CommonService
   ) {}
   @Input() element!: FieldInterface;
   @Input() selectedElement!: any;
@@ -44,7 +44,11 @@ export class MagicTextareaComponent implements OnInit, OnDestroy {
       width: '79%', // 35rem
       panelClass: 'custom-panel-class',
       data: {
-        element: { ...this.selectedElement, key: 'expr.user' },
+        element: {
+          ...this.selectedElement,
+          key: 'expr.user',
+          'dbConfig.source': 'fields',
+        },
         apiData: { collection: 'fields' },
       },
     });
@@ -98,8 +102,8 @@ export class MagicTextareaComponent implements OnInit, OnDestroy {
       this.valueOptionsFValue = this.element.fValue.map(
         (
           fV: { key: string | number | boolean; label: string },
-          index: number,
-        ) => (index != 0 ? ' ' + fV.label : fV.label),
+          index: number
+        ) => (index != 0 ? ' ' + fV.label : fV.label)
       );
     }
 
@@ -338,7 +342,7 @@ export class MagicTextareaComponent implements OnInit, OnDestroy {
           return match.trim();
         }
         return insideQuotes ? match : '';
-      },
+      }
     );
     return result;
   }
@@ -400,7 +404,7 @@ export class MagicTextareaComponent implements OnInit, OnDestroy {
                   label: item.label,
                   key: item.key,
                 };
-              },
+              }
             );
 
             // this.selectedElement.valueOptions = newCode;
@@ -409,8 +413,8 @@ export class MagicTextareaComponent implements OnInit, OnDestroy {
             this.valueOptionsFValue = newCode.map(
               (
                 fV: { key: string | number | boolean; label: string },
-                index: number,
-              ) => (index != 0 ? ' ' + fV.label : fV.label),
+                index: number
+              ) => (index != 0 ? ' ' + fV.label : fV.label)
             );
           } else {
             this.selectedElement.valueOptions = newCode;
@@ -421,7 +425,7 @@ export class MagicTextareaComponent implements OnInit, OnDestroy {
             'In else of newDataSubscriptions ',
             structuredClone(newCode),
             ' typeof ',
-            typeof newCode,
+            typeof newCode
           );
           // if (
           //   newCode != undefined && (newCode.includes('\n') ||
@@ -440,7 +444,7 @@ export class MagicTextareaComponent implements OnInit, OnDestroy {
               [`${this.element.key}`]: {},
             };
             this.selectedElement[`${this.element.key}`] = JSON.stringify(
-              structuredClone(newCode),
+              structuredClone(newCode)
             );
             // newCode=JSON.parse(newCode);
 
@@ -448,7 +452,7 @@ export class MagicTextareaComponent implements OnInit, OnDestroy {
             this.commonService.setDatainMagicNavbar(
               `${this.element.key}`,
               newCode,
-              'save',
+              'save'
             );
             this.newDataSubscription && this.newDataSubscription.unsubscribe();
             // console.log(

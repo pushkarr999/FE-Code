@@ -36,10 +36,20 @@
       [expressionRelationValue]="expressionRelationalValue"
       [fieldSource]="
         elementData &&
-        elementData.element &&
-        elementData.element.relation &&
-        elementData.element.relation.expr
-          ? elementData.element.relation.expr
+        ((this.elementData.element.relation &&
+          this.elementData.element.relation.expr) ||
+          this.elementData.element['relation.expr'])
+          ? elementData.element?.relation?.expr ??
+            this.elementData.element['relation.expr']
+          : ''
+      "
+      [fieldRelationSource]="
+        elementData &&
+        ((this.elementData.element.relation &&
+          this.elementData.element.relation.source) ||
+          this.elementData.element['relation.source'])
+          ? elementData.element?.relation?.source ??
+            this.elementData.element['relation.source']
           : ''
       "
       [fieldKey]="elementData && elementData.element && elementData.element.key"

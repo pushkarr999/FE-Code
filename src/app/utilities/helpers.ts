@@ -3656,6 +3656,7 @@ function simplifyExpression(expr: Expression): Expression {
   return expr;
 }
 export function jsonToInfix(json: any) {
+  console.log('json', json);
   function convertToEpoch(value: string, expression: any) {
     if (
       expression.valRepresentation == REV_VAL_REPRESENTATION['DATE_TIME_PICKER']
@@ -3732,6 +3733,8 @@ export function jsonToInfix(json: any) {
               REV_TYPE_ENUM['TIME'],
             ].includes(expression.fType)
             ? convertToEpoch(expression.value, expression)
+            : expression?.valueType == 2 || expression?.valueType == 1
+            ? `${parseFloat(expression.value)}`
             : `'${expression.value}'`
           : Array.isArray(expression.value)
           ? `[${expression.value.map((v: any) => `'${v}'`).join(', ')}]`
@@ -3809,7 +3812,7 @@ export function findObjectByKey(data: any, searchKey: string) {
       return data[key];
     }
     // If there are nested objects under 'childs', recurse into them
-    if (data[key].childs) {
+    if (data[key]?.childs) {
       const result: FieldInterface = findObjectByKey(
         data[key].childs,
         searchKey
@@ -5801,6 +5804,10 @@ export function fieldValidationAccordingToValueType(
   return SUCCESS;
 }
 export function formatStrDateandTime(dateStr: string) {
+  //console.log('We are in this function', dateStr);
+  if (dateStr == '--') {
+    return null;
+  }
   let [datePart, timePart] = dateStr.split(', ');
   let year = 0,
     month = 0;

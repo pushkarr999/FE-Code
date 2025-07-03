@@ -42,7 +42,7 @@ export class DateTimePickerComponent
 {
   constructor(
     private snackBar: MatSnackBar,
-    private commonService: CommonService,
+    private commonService: CommonService
   ) {}
 
   @ViewChild('labelContent') labelContent!: ElementRef;
@@ -121,7 +121,7 @@ export class DateTimePickerComponent
             this.element.name,
             table._id,
             this.rowId,
-            this.tableId,
+            this.tableId
           );
           if (table._id == this.tableId) {
             table.fValue.forEach((row: any) => {
@@ -146,8 +146,16 @@ export class DateTimePickerComponent
   formatOnTime() {
     let dateIntermediate: any;
 
-    if (!this.element?.fValue || this.element?.fValue == null) {
+    // Handle empty/null/-- cases first
+    if (
+      !this.element?.fValue ||
+      this.element?.fValue === null ||
+      this.element?.fValue === '--'
+    ) {
       this.formattedDateTime = '';
+      this.dateTimeInput = null;
+      this.timeElement.fValue = null;
+      return; // Exit early
     } else if (Math.abs(this.element.fValue) <= 86401) {
       //valrep switch from time to date
       dateIntermediate = new Date().setHours(0, 0, 0, 0);
@@ -160,17 +168,25 @@ export class DateTimePickerComponent
           this.element.fValue.includes(':'))
       ) {
         this.dateTimeInput = formatStrDateandTime(this.element.fValue);
+        console.log(
+          'This is the fvalue before passing to formaStrDateandTime',
+          this.element.fValue,
+          this.dateTimeInput
+        );
       } else {
         dateIntermediate = this.epochToUtc(this.element.fValue);
         this.dateTimeInput = this.utcToLocal(structuredClone(dateIntermediate));
       }
 
+      console.log(
+        'time element set',
+        this.timeElement,
+        this.element.key,
+        'asdasd',
+        this.formattedDateTime,
+        this.dateTimeInput
+      );
       this.formattedDateTime = this.formatDateTime(this.dateTimeInput);
-
-      // setTimeout(() => {
-      //   this.valueChanged(this.formattedDateTime);
-      // }, 100);
-      console.log('time element set', this.timeElement, this.element.key);
 
       let date = this.formattedDateTime;
       //set time element fvalue
@@ -284,7 +300,16 @@ export class DateTimePickerComponent
   writeValue(input: any) {
     console.log('Form value global add record write value ', input);
     this.validatedDate = true; //resetting flag after fetching new value
-    if (input) this.element.fValue = input;
+
+    // Handle empty/null/-- cases first
+    if (!input || input === null || input === '--') {
+      this.element.fValue = '';
+      this.formattedDateTime = '';
+      this.dateTimeInput = null;
+      this.timeElement.fValue = null;
+      return;
+    }
+
     this.element.fValue = input;
     if (
       this.element.fValue &&
@@ -292,12 +317,17 @@ export class DateTimePickerComponent
     ) {
       if (typeof this.element.fValue === 'string') {
         this.dateTimeInput = formatStrDateandTime(this.element.fValue);
+        console.log(
+          'This is the fvalue before passing to formaStrDateandTime',
+          this.element.fValue,
+          this.dateTimeInput
+        );
       } else {
         this.dateTimeInput = new Date(epochToUtc(this.element.fValue));
       }
 
       this.formattedDateTime = structuredClone(
-        this.formatDateTime(this.dateTimeInput),
+        this.formatDateTime(this.dateTimeInput)
       );
     } else {
       this.formattedDateTime = '';
@@ -394,7 +424,7 @@ export class DateTimePickerComponent
     };
 
     let formattedDate = new Intl.DateTimeFormat('en-GB', options).format(
-      validDate,
+      validDate
     );
 
     // Replace comma with hyphen (leave AM/PM as uppercase)
@@ -411,7 +441,7 @@ export class DateTimePickerComponent
       minutes: string;
       seconds: string;
       meridian: string;
-    },
+    }
   ): Date | null {
     if (!dateObj) {
       console.log('Invalid date object');
@@ -440,7 +470,7 @@ export class DateTimePickerComponent
       day,
       hours24,
       parseInt(minutes, 10),
-      parseInt(seconds, 10),
+      parseInt(seconds, 10)
     );
 
     return updatedDate;
@@ -461,7 +491,7 @@ export class DateTimePickerComponent
       this.element.key,
       date.length,
       formatRegex.test(date),
-      this.isValidDateTime(date),
+      this.isValidDateTime(date)
     );
 
     if (date.length == 0) {
@@ -512,6 +542,7 @@ export class DateTimePickerComponent
 
   //frontend to ui (utc to local)
   utcToLocal(utcDateString: string): Date {
+    console.log('We are in this function', utcDateString);
     const utcDate = new Date(utcDateString);
     const localTime = new Date(utcDate.getTime());
     return localTime;

@@ -43,7 +43,7 @@ export class TextareaComponent implements ControlValueAccessor, OnDestroy {
     public dialogRef: MatDialogRef<PopupComponent>,
     private dialog: MatDialog,
     private commonService: CommonService,
-    private router: Router,
+    private router: Router
   ) {}
   @Input() magicModeEnabled: boolean = false;
   @Input() element!: FieldInterface;
@@ -349,6 +349,12 @@ export class TextareaComponent implements ControlValueAccessor, OnDestroy {
         },
       }) as any;
     } else if (!this.magicModeEnabled || this.inMagicModal) {
+      const magicModalDbConfigSource =
+        this.commonService.getMagicModalDbConfigSource();
+      if (magicModalDbConfigSource && magicModalDbConfigSource.length > 0) {
+        (this.element as any)['relation.source'] = magicModalDbConfigSource;
+      }
+
       this.dialogRef = this.dialog.open(MagicExpressionBuilderComponent, {
         height: '79.53%', // 55rem
         width: '79.1%', // 35rem
@@ -357,6 +363,7 @@ export class TextareaComponent implements ControlValueAccessor, OnDestroy {
           element: this.element,
           viewmapId: this.viewMapId,
           isInsideTable: isInsideTable,
+          inMagicModal: this.inMagicModal,
           apiData: {
             typeId: this.typeId,
             key: this.element.key,
@@ -589,7 +596,7 @@ export class TextareaComponent implements ControlValueAccessor, OnDestroy {
                 table.fValue,
                 this.rowId,
                 this.tableId,
-                row,
+                row
               );
               if (
                 (row.idx == this.rowId || row._id == this.rowId) &&
@@ -649,7 +656,7 @@ export class TextareaComponent implements ControlValueAccessor, OnDestroy {
         this.isObject = false;
       } else if (
         /parsing\.[^.]+\.parsing$|[^.]+\.condition\.expr$/.test(
-          this.selectedElement.key,
+          this.selectedElement.key
         ) ||
         this.selectedElement['1240'].valRepresentation == 28
       ) {
