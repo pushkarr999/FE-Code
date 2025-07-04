@@ -2,7 +2,7 @@
   [customToolTip]="
     element?.edit?.isEditable || isMagicMode
       ? ''
-      : (element.disabled_tooltip ?? 'This is non-editable')
+      : element.disabled_tooltip ?? 'This is Disabled'
   "
   *ngIf="
     !isMagicMode &&
@@ -32,10 +32,10 @@
     element.key == 'applyFilter'
       ? 'applyFilter'
       : element.key == 'saveCurrentFilter'
-        ? 'save-current-filter'
-        : element.key == 'clearFilter'
-          ? 'clearFilter'
-          : '',
+      ? 'save-current-filter'
+      : element.key == 'clearFilter'
+      ? 'clearFilter'
+      : '',
     VAL_REPRESENTATION[
       element.valRepresentation || element['1240']?.valRepresentation
     ] == 'MODAL_BUTTON'
@@ -57,7 +57,7 @@
       'BLUE_OUTLINE_BUTTON' &&
     (isEditable() || element['1240']?.disabled)
       ? 'blueOutlineDisabled'
-      : '',
+      : ''
   ]"
 >
   <!-- Loader -->
@@ -121,7 +121,7 @@
         ELEMENT_TYPES[elementType] === 'ICON_BUTTON' ? 'closeButton' : '',
         element['1240']?.selected ? 'strokeClass' : 'iconRegular',
         insideAccordion ? 'accordionButton' : '',
-        isEditable() || element['1240']?.disabled ? 'disabledButton' : '',
+        isEditable() || element['1240']?.disabled ? 'disabledButton' : ''
       ]"
       #labelContent
       [customToolTip]="tooltipText != undefined ? tooltipText : ''"
@@ -206,7 +206,7 @@
       style="fill: var(--modal-body); stroke: var(--modal-body)"
       [ngClass]="[
         insideAccordion ? 'accordionButton' : '',
-        ELEMENT_TYPES[elementType] === 'ICON_BUTTON' ? 'closeButtonSize' : '',
+        ELEMENT_TYPES[elementType] === 'ICON_BUTTON' ? 'closeButtonSize' : ''
       ]"
       [ngStyle]="{
         fill:
@@ -232,7 +232,7 @@
       [ngClass]="[
         element['1240']?.stroke ? 'strokeClass' : 'iconRegular',
         ELEMENT_TYPES[elementType] === 'ICON_BUTTON' ? 'closeButton' : '',
-        insideAccordion ? 'accordionButton' : '',
+        insideAccordion ? 'accordionButton' : ''
       ]"
       #labelContent
       [customToolTip]="tooltipText != undefined ? tooltipText : ''"

@@ -50,7 +50,7 @@
       magicModeEnabled && !isInsideTableCard
         ? 'listViewListMagic'
         : 'listViewListNormal',
-      isInsideTableCard ? '' : 'boxShadow',
+      isInsideTableCard ? '' : 'boxShadow'
     ]"
     [ngStyle]="{
       'overflow-y':
@@ -82,7 +82,7 @@
         [ngStyle]="{ width: magicModeEnabled ? '' : '0px' }"
       ></div>
       <ng-container
-        *ngFor="let column of columns | keyvalue: compareFn; let i = index"
+        *ngFor="let column of columns | keyvalue : compareFn; let i = index"
       >
         <div
           class="grid-stack-item tableColumns"
@@ -461,7 +461,9 @@
                           <app-dropdown
                             [magicModeEnabled]="magicModeEnabled"
                             [element]="column.value"
-                            (valueChange)="setProperty($event, j)"
+                            (valueChange)="
+                              setProperty($event, j, row['idx'] || row['_id'])
+                            "
                             [insideTableCard]="isInsideTableCard"
                             [rowId]="row['idx'] || row['_id']"
                             [tableId]="element['_id'] + ''"
@@ -476,6 +478,7 @@
                             [insideTableCard]="isInsideTableCard"
                             [rowId]="row['idx'] || row['_id']"
                             [tableId]="element['_id'] + ''"
+                            [idNameMapFromTable]="idNameMap"
                           ></app-dropdown>
                         </div>
 
@@ -754,7 +757,7 @@
     *ngIf="sfgData.sfg_type == 'list'"
   >
     <ng-container
-      *ngFor="let column of columns | keyvalue: compareFn; let i = index"
+      *ngFor="let column of columns | keyvalue : compareFn; let i = index"
     >
       <div
         *ngIf="column.value.key !== 'check'"

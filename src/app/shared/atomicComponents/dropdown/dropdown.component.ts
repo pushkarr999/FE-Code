@@ -66,7 +66,7 @@ export class DropdownComponent
   @Input() rowId!: number;
   @Input() tableId!: string;
   @Input() affectedValue!: any;
-
+  @Input() idNameMapFromTable!: {};
   @Input() magicModeEnabled!: boolean;
   @Input() inMagicModal: boolean = false;
   @Input() isLoading: boolean = false;
@@ -342,7 +342,13 @@ export class DropdownComponent
       this.element.fType == 7
     ) {
       this.idNameMap = {};
-
+      console.log(
+        'These are the valueOptions noww in dropdownn',
+        this.element.valueOptions,
+        this.idNameMap,
+        this.idNameMapFromTable,
+        this.rowId
+      );
       if (this.element.valueOptions && Array.isArray(this.element.valueOptions))
         this.element.valueOptions?.forEach((item: any) => {
           if (
@@ -493,11 +499,11 @@ export class DropdownComponent
   }
   runAffectedOnce = false;
   ngOnChanges(changes: SimpleChanges): void {
-    console.log(
-      'This is the dropdown element',
-      structuredClone(this.element),
-      this.valueOptions
-    );
+    // console.log(
+    //   'This is the dropdown element',
+    //   structuredClone(this.element),
+    //   this.valueOptions
+    // );
     if (changes['tableInput']) {
       if (this.tableInput != undefined) {
         this.rowId = structuredClone(this.rowId);
@@ -1705,8 +1711,21 @@ export class DropdownComponent
         }
       }
     }
-    console.log('Value before emit is here ', tempValOp);
+    console.log(
+      'Value before emit is here ',
+      tempValOp,
+      this.idNameMap,
+      this.element.fValue
+    );
     this.valueChange.emit({ value: tempValOp, key: this.element.key });
+    this.commonService.setTableCardValueChanges({
+      type: 'tableChange',
+      name: tempValOp.label,
+      _id: tempValOp._id,
+      key: tempValOp._id,
+      label: tempValOp.label,
+      elementId: this.element._id,
+    });
     //ngModel is binded on this
     this.dropdownValue = this.element.fValue;
 
@@ -1794,11 +1813,11 @@ export class DropdownComponent
         });
       }
     }
-    console.log(
-      'This is the dropdown current element',
-      structuredClone(this.element),
-      structuredClone(this.idFvalue)
-    );
+    // console.log(
+    //   'This is the dropdown current element',
+    //   structuredClone(this.element),
+    //   structuredClone(this.idFvalue)
+    // );
     this.onChange(this.idFvalue);
   }
   isValidDropdownValue(value: any): boolean {
@@ -1849,6 +1868,7 @@ export class DropdownComponent
           });
         }
       }
+      // this.setIdNameMapForTable(structuredClone(this.idNameMap));
     } else if (
       (input && Array.isArray(input) && this.element.fType == 16) ||
       this.element.fType == 4
@@ -1873,6 +1893,7 @@ export class DropdownComponent
       this.idNameMap[input[tempKeytomap]] = input.name
         ? input['name']
         : input['label'];
+      // this.setIdNameMapForTable(structuredClone(this.idNameMap));
     }
     // else if(input && this.element.fType == 4){
     //   this.idNameMap = {}
@@ -1957,6 +1978,19 @@ export class DropdownComponent
       this.element.fValue = parseFloat(this.element.value);
       input = parseFloat(input);
     }
+  }
+  setIdNameMapForTable(arg0: { [key: string]: string }) {
+    this.valueChange.emit({
+      value: arg0,
+      key: this.element.key,
+      idNameMap: this.idNameMap,
+    });
+    // this.commonService.setTableCardValueChanges({
+    //   name: 'Logout',
+    //   _id: '00057625',
+    //   key: '00057625',
+    //   label: 'Logout',
+    // });
   }
 
   openSeeMoreModal(select: MatSelect) {
@@ -2161,11 +2195,43 @@ export class DropdownComponent
               });
             }
           }
+
           this.onChange(result.returnData);
           this.valueChange.emit({
             value: result.returnData,
             key: this.element.key,
           });
+          // this.commonService.setTableCardValueChanges({
+          //   name: 'Logout',
+          //   _id: '00057625',
+          //   key: '00057625',
+          //   label: 'Logout',
+          // });
+
+          console.log(
+            'editableseditableseditables ',
+            this.tableInput,
+            this.element.affectee
+          );
+          if (this.tableInput !== undefined) {
+            for (let aff of this.element?.affectee || []) {
+              if (
+                !!aff &&
+                !!aff.action &&
+                (aff.action as any).includes(AFFECTED_ACTION['onChange'])
+              ) {
+                this.commonService.setTableCardValueChanges({
+                  id: this.rowId,
+                  aff: aff,
+                  element: {
+                    key: this.element.key,
+                    valueOptions: this.element.valueOptions,
+                  },
+                });
+                // this.commonService.setApplyAffectee(aff);
+              }
+            }
+          }
         }
         if (result == null || result == undefined) {
         }
@@ -2252,11 +2318,14 @@ export class DropdownComponent
           !!aff.action &&
           (aff.action as any).includes(AFFECTED_ACTION['onChange'])
         ) {
-          console.log('$affectee in dropdown ', this.element, aff);
-
           this.commonService.setTableCardValueChanges({
             id: this.rowId,
+            type: 'affected',
             aff: aff,
+            element: {
+              key: this.element.key,
+              valueOptions: this.element.valueOptions,
+            },
           });
           // this.commonService.setApplyAffectee(aff);
         }

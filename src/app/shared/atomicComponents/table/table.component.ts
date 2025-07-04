@@ -155,6 +155,12 @@ export class TableComponent implements OnChanges, AfterViewInit {
   createdFieldView: any;
   socketSubscription!: Subscription;
   dataAppenededInTable: boolean = false;
+  idNameMap: { name: any; key: any; idx: number | undefined; _id: any } = {
+    name: 'yo',
+    key: undefined,
+    idx: undefined,
+    _id: undefined,
+  };
   //!EXP
 
   constructor(
@@ -1067,6 +1073,7 @@ export class TableComponent implements OnChanges, AfterViewInit {
   };
 
   ngOnInit() {
+    console.log('Init of table card component');
     const navigateData = this.router.getCurrentNavigation();
     this.isListView = this.router.url.includes('list');
     this.selectIcon = {
@@ -3695,11 +3702,14 @@ export class TableComponent implements OnChanges, AfterViewInit {
   }
 
   //listens to changes in table and sets to fValue
-  setProperty(event: any, index: number) {
+  setProperty(event: any, index: number, idx?: number) {
     let fValue = this.element.fValue;
     let value = event.value;
     console.log(
       'Event on setProperty is here ',
+      event,
+      idx,
+      index,
       structuredClone(fValue),
       structuredClone(value)
     );
@@ -3727,6 +3737,18 @@ export class TableComponent implements OnChanges, AfterViewInit {
     this.columnData = fValue;
     this.fullData = fValue;
     this.dataSource = new MatTableDataSource<any>(this.element.fValue);
+    this.idNameMap = {
+      name: value.label,
+      key: event.key,
+      idx: idx,
+      _id: value._id,
+    };
+    // this.element?.childs?.['00129578'].valueOptions?.push({
+    //   name: 'Logout',
+    //   _id: '00057625',
+    //   key: '00057625',
+    //   label: 'Logout',
+    // });
     // console.log('eventt  ',event, index, this.columnData);
   }
 

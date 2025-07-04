@@ -1,12 +1,4 @@
-<div
-  class="textboxContainer"
-  [customStyle]="element"
-  [customToolTip]="
-    element?.edit?.isEditable
-      ? ''
-      : (element.disabled_tooltip ?? 'This is non-editable')
-  "
->
+<div class="textboxContainer" [customStyle]="element">
   <div
     class="labelAndIcon"
     [ngStyle]="{ cursor: magicModeEnabled ? 'pointer' : '' }"
@@ -121,6 +113,11 @@
 
     <div
       class="icon-field-overlay"
+      [customToolTip]="
+        element?.edit?.isEditable
+          ? ''
+          : element.disabled_tooltip ?? 'This is non-editable'
+      "
       [ngClass]="{
         disabled:
           (element.edit && !element.edit?.isEditable) ||

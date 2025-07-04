@@ -23,7 +23,7 @@ export class OnboardingComponent {
     private activatedRoute: ActivatedRoute,
     private snackBar: MatSnackBar,
     private router: Router,
-    private commonService: CommonService,
+    private commonService: CommonService
   ) {}
   verifyData: any = {};
   formData: any[] = [];
@@ -183,7 +183,6 @@ export class OnboardingComponent {
       this.pnumElement.status == 'VALID'
     ) {
       if (!this.validatePassword(password)) {
-        console.log('invalid password');
         this.snackBar.openFromComponent(ToasterComponent, {
           duration: 5000,
           horizontalPosition: 'start',
@@ -212,7 +211,6 @@ export class OnboardingComponent {
       this.backendService
         .register(apiInput, this.verifyData[1])
         .subscribe((result: any) => {
-          console.log('Result for register:', result);
           this.commonService.resetAuthDetail();
           this.router.navigateByUrl('/login');
         });
@@ -224,7 +222,7 @@ export class OnboardingComponent {
 
     // Check if the element already exists in the array, update it if necessary
     const existingElement = this.formData.find(
-      (data) => data.name === element.name,
+      (data) => data.name === element.name
     );
 
     if (existingElement) {

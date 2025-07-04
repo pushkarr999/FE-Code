@@ -3006,8 +3006,15 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
     // return;
     this.backendService.readv4(data).subscribe(
       (result: any) => {
-        this.viewMapTabProperties[5].valueOptions =
-          result.result.data['listTable'];
+        const options: any = [];
+        if (result.result.data.listTable)
+          result.result.data.listTable.forEach((value: any) => {
+            options.push({
+              key: value._id,
+              label: value.name,
+            });
+          });
+        this.viewMapTabProperties[5].valueOptions = options;
         console.log(
           'result of GetSavedSearch ',
           result,

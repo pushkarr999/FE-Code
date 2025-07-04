@@ -54,7 +54,7 @@
     <div
       class="grid-stack-item sections"
       *ngFor="
-        let section of filterPolicy['body'] | keyvalue: compareFn;
+        let section of filterPolicy['body'] | keyvalue : compareFn;
         let i = index
       "
       [attr.gs-x]="section.value['1240'].layout.x"

@@ -910,8 +910,10 @@ export class MagicSeeMoreComponent {
     const userCredentials = this.commonService.getUserCredentials();
     console.log('getExistingFields ', this.data.element);
     const dbConfigExpr =
-      this.data && this.data.element && this.data.element.relation.expr
-        ? this.data.element.relation.expr
+      this.data &&
+      this.data.element &&
+      (this.data.element.relation.expr || this.data.element['relation.expr'])
+        ? this.data.element.relation.expr ?? this.data.element['relation.expr']
         : `dbConfig.source eq '${
             this.data?.element?.relation?.source || this.collection
           }'`;

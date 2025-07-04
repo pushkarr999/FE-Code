@@ -4096,11 +4096,18 @@ export class FormBuilderComponent implements OnInit, OnChanges {
           let updatedUnits: any = {};
           this.getObjectValues(this.gridsterPolicy).forEach(
             (field: FieldInterface) => {
-              field.fValue = this.updateDataFromBackend[field.key + ''];
-              field['1240'].fValue = this.updateDataFromBackend[field.key + ''];
+              if (isPresent(this.updateDataFromBackend[field.key + ''])) {
+                field.fValue = this.updateDataFromBackend[field.key + ''];
+                field['1240'].fValue =
+                  this.updateDataFromBackend[field.key + ''];
+              }
               let value = addUnitsAndReturnValue(field);
 
-              if (value != this.updateDataFromBackend[field.key + '']) {
+              if (
+                value != this.updateDataFromBackend[field.key + ''] &&
+                isPresent(this.updateDataFromBackend[field.key + ''])
+              ) {
+                console.log('updateDataFromBackend ');
                 field.fValue = value;
                 field['1240'].fValue = value;
                 updatedUnits[field.key + ''] = value;
@@ -4120,10 +4127,12 @@ export class FormBuilderComponent implements OnInit, OnChanges {
           this.fieldsFormArray.controls.forEach((value: any, index: number) => {
             const key = Object.keys(value.controls)[0];
             console.log('updateDataFromBackend ', key);
-            if (updatedUnits.hasOwnProperty(key)) {
-              value.controls[key].setValue(updatedUnits[key]);
-            } else {
-              value.controls[key].setValue(this.updateDataFromBackend[key]);
+            if (isPresent(this.updateDataFromBackend[key + ''])) {
+              if (updatedUnits.hasOwnProperty(key)) {
+                value.controls[key].setValue(updatedUnits[key]);
+              } else {
+                value.controls[key].setValue(this.updateDataFromBackend[key]);
+              }
             }
           });
           // });

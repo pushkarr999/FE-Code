@@ -9,7 +9,7 @@ import { MAT_DIALOG_DATA, MatDialogRef } from '@angular/material/dialog';
 export class SaveFilterModalComponent {
   constructor(
     public dialogRef: MatDialogRef<SaveFilterModalComponent>,
-    @Inject(MAT_DIALOG_DATA) public elementData: any,
+    @Inject(MAT_DIALOG_DATA) public elementData: any
   ) {}
 
   // clickCount:number = 0;
@@ -24,7 +24,7 @@ export class SaveFilterModalComponent {
     1240: {
       isVisible: true,
       edit: { isEditable: true },
-      visibility: 2,
+      visibility: 68,
     },
   };
 

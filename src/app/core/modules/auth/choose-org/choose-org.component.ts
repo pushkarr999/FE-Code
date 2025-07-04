@@ -134,7 +134,7 @@ export class ChooseOrgComponent implements OnInit {
     private commonService: CommonService,
     private backendService: BackendService,
     private snackBar: MatSnackBar,
-    private router: Router,
+    private router: Router
   ) {}
   searchOrg() {
     const filtered = this.orgList.filter((org) => {
@@ -159,7 +159,6 @@ export class ChooseOrgComponent implements OnInit {
         },
       };
       this.backendService.readv4(data).subscribe((result: any) => {
-        console.log('orgs list read result', result.result.data.nameOfOrgs);
         if (result.result.data.nameOfOrgs) {
           orgs = result.result.data.nameOfOrgs.map((org: any) => ({
             title: name,
@@ -169,7 +168,7 @@ export class ChooseOrgComponent implements OnInit {
 
           orgs?.forEach((org) => {
             const indexOf = this.orgList.findIndex(
-              (savedOrg) => savedOrg.orgs_id == org.orgs_id,
+              (savedOrg) => savedOrg.orgs_id == org.orgs_id
             );
             if (indexOf == -1) {
               this.orgList.push({
@@ -186,7 +185,7 @@ export class ChooseOrgComponent implements OnInit {
     this.orgList = [];
     orgs?.forEach((org) => {
       const indexOf = this.orgList.findIndex(
-        (savedOrg) => savedOrg.orgs_id == org.orgs_id,
+        (savedOrg) => savedOrg.orgs_id == org.orgs_id
       );
       if (indexOf == -1) {
         this.orgList.push({
@@ -198,7 +197,6 @@ export class ChooseOrgComponent implements OnInit {
       }
     });
 
-    console.log('$chooseOrg Init', orgs, this.orgList);
     this.filteredOrgList = this.orgList || [];
   }
   chooseOrg(org: any) {
@@ -215,10 +213,6 @@ export class ChooseOrgComponent implements OnInit {
     const rememberMe = this.commonService.getRememberMe();
     const sessionToken = sessionStorage.getItem('refreshToken');
     const localToken = localStorage.getItem('refreshToken');
-
-    console.log('rememberMe flag for choose Org:', rememberMe);
-    console.log('localStorage accessToken:', localToken);
-    console.log('sessionStorage accessToken:', sessionToken);
 
     if (rememberMe) {
       // Use the token from localStorage
@@ -243,11 +237,9 @@ export class ChooseOrgComponent implements OnInit {
       (getTokenResult: any) => {
         this.isLoading = false;
         this.commonService.setOrgList([]);
-        console.log('Token getTokenResult is here ', getTokenResult.headers);
         const accessToken = getTokenResult.headers.get('access-token');
         const refreshToken = getTokenResult.headers.get('refresh-token');
         const workflowToken = getTokenResult.headers.get('workflow-token');
-        console.log('Workflow token here ', workflowToken);
         this.commonService.setToken(accessToken, refreshToken);
         this.commonService.setWorkflowToken(workflowToken);
 
@@ -299,9 +291,9 @@ export class ChooseOrgComponent implements OnInit {
 
         this.snackBar.openFromComponent(
           ToasterComponent,
-          showAPIStatus([], error.error.message, 'chooseOrg'),
+          showAPIStatus([], error.error.message, 'chooseOrg')
         );
-      },
+      }
     );
   }
 }

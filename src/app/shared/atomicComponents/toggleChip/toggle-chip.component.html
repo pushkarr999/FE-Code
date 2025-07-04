@@ -19,11 +19,6 @@
   class="container"
   [customStyle]="element"
   *ngIf="element.fType == 0 && element['1240']?.isVisible"
-  [customToolTip]="
-    element?.edit?.isEditable || magicModeEnabled
-      ? ''
-      : (element.disabled_tooltip ?? 'This is non-editable')
-  "
 >
   <div
     class="labelAndIcon"
@@ -109,6 +104,11 @@
   >
     <div
       class="form-field-overlay"
+      [customToolTip]="
+        element?.edit?.isEditable || magicModeEnabled
+          ? ''
+          : element.disabled_tooltip ?? 'This is non-editable'
+      "
       [ngClass]="{
         disabled:
           (element.edit && !element.edit?.isEditable) ||

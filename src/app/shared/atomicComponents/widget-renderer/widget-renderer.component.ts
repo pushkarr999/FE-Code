@@ -2175,14 +2175,15 @@ export class WidgetRendererComponent implements AfterViewInit, OnDestroy {
       allWidgetData.hasOwnProperty('builderType') ||
       allWidgetData[this.policy._id]?.uniquecode != null
     ) {
-      if (
-        allWidgetData.builderType == 2 ||
-        allWidgetData[this.policy._id]?.uniquecode == 'UT_CARD2392'
-      ) {
-        this.isCard = true;
-      } else {
-        this.isCard = false; //Check if this creates any issues in other widgettypes
-      }
+      //! COMMENTING THIS FOR TESTING READWIDGET FAIL, UNCOMMENT LATER
+      // if (
+      //   allWidgetData.builderType == 2 ||
+      //   allWidgetData[this.policy._id]?.uniquecode == 'UT_CARD2392'
+      // ) {
+      //   this.isCard = true;
+      // } else {
+      //   this.isCard = false; //Check if this creates any issues in other widgettypes
+      // }
     }
     if (!this.isPreview) {
       // this.widgetInformation = allWidgetData?.find((widget: any) => {
@@ -2476,7 +2477,6 @@ export class WidgetRendererComponent implements AfterViewInit, OnDestroy {
       0: 'black',
       1000: 'black',
     };
-    console.log('Value for setting card color', themeObject);
 
     const getThresholdColor = (value: any) => {
       const thresholds = Object.keys(themeObject)
@@ -2491,7 +2491,7 @@ export class WidgetRendererComponent implements AfterViewInit, OnDestroy {
           return themeObject[thresholds[i]];
         }
       }
-      return 'black';
+      return '#000';
     };
     function hexToRgba(hex: any, opacity = 0.64) {
       // Remove the hash if present
@@ -2524,16 +2524,21 @@ export class WidgetRendererComponent implements AfterViewInit, OnDestroy {
 
       return `rgba(${r}, ${g}, ${b}, ${a})`;
     }
+    console.log(
+      'Value for setting card color',
+      themeObject,
+      this.widgetData?.series?.data[0].value
+    );
     if (value && this.widgetData && this.widgetData.series) {
       this.widgetData.series.data[0].color = getThresholdColor(
-        parseFloat(this.widgetData?.series?.data[0].value)
+        this.widgetData?.series?.data[0].value
       );
       this.widgetData.series.data[0].labelColor = hexToRgba(
-        getThresholdColor(parseFloat(this.widgetData?.series?.data[0].value)),
+        getThresholdColor(this.widgetData?.series?.data[0].value),
         0.64
       );
       this.widgetData.series.data[0].timeColor = hexToRgba(
-        getThresholdColor(parseFloat(this.widgetData?.series?.data[0].value)),
+        getThresholdColor(this.widgetData?.series?.data[0].value),
         0.48
       );
     }

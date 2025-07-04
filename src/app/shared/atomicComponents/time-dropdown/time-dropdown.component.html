@@ -1,13 +1,5 @@
 <!-- <button mat-button [matMenuTriggerFor]="menu" (click)="opened()">Open Menu</button> -->
-<div
-  class="timeDropdownContainer"
-  [customStyle]="element"
-  [customToolTip]="
-    element?.edit?.isEditable
-      ? ''
-      : (element.disabled_tooltip ?? 'This is non-editable')
-  "
->
+<div class="timeDropdownContainer" [customStyle]="element">
   <div
     class="labelAndIcon"
     *ngIf="
@@ -84,6 +76,11 @@
 
   <div
     class="form-field-overlay"
+    [customToolTip]="
+      element?.edit?.isEditable
+        ? ''
+        : element.disabled_tooltip ?? 'This is non-editable'
+    "
     [ngClass]="{
       disabled:
         (element.edit && !element.edit?.isEditable) ||
@@ -121,7 +118,7 @@
           : '',
         !element.edit?.isEditable || magicModeEnabled || isPreview
           ? 'DISABLED'
-          : '',
+          : ''
       ]"
       *ngIf="
         element &&
@@ -222,7 +219,7 @@
         parentPolicy['1240'].layout &&
         parentPolicy['1240'].layout.cols >= 6
           ? 'position-widget'
-          : '',
+          : ''
       ]"
       [ngStyle]="{
         cursor:
@@ -269,7 +266,7 @@
                 ? 'pointer'
                 : 'not-allowed',
           }"
-        />bsd
+        />
         <mat-icon [svgIcon]="'calender'" class="icon">
           <!-- Empty, acts as a container -->
         </mat-icon>

@@ -95,7 +95,13 @@ export class MagicDropdownComponent implements OnChanges {
         }
       }
     );
-
+    // if (
+    //   this.element.key == 'saveSearch' &&
+    //   this.element.fType == REV_TYPE_ENUM['MANY2ONE']
+    // ) {
+    //   this.isLoading = true;
+    //   this.getDefaultSearch();
+    // }
     this.updateMagicDropdownValueOptionsSubscription = this.commonService
       .getupdateMagicDropdownValueOptions()
       .subscribe((changeData) => {

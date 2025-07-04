@@ -37,6 +37,9 @@ export class AuthInterceptorService implements HttpInterceptor {
   ): Observable<HttpEvent<any>> {
     return next.handle(req).pipe(
       catchError((error: HttpErrorResponse) => {
+        if (req.url.includes('api/auth/')) {
+          return throwError(error);
+        }
         const rememberMe = this.commonService.getRememberMe();
         const tokens = this.commonService.getToken();
         const refreshToken = tokens?.refreshToken;

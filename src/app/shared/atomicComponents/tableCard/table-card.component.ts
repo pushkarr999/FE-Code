@@ -3136,7 +3136,7 @@ export class TableCardComponent {
         {
           action: [2, 0],
           dependentFields: ['00023082'],
-          expr: "function showBtn(data){        \n    let show = false;       \n    if(data.toggleArrayOfObject00024225){ //key of edit mode toggle\n        show = true       \n        }   \n    return { 'edit.isEditable': show }\n}",
+          expr: "function showBtn(data){        \n    let show = false;       \n   console.log('this is the log for affected in affected',data); \n    if(data.toggleArrayOfObject00024225){ //key of edit mode toggle\n        show = true       \n        }   \n    return { 'edit.isEditable': show }\n}",
         },
       ],
       edit: {
@@ -3173,7 +3173,7 @@ export class TableCardComponent {
       {
         action: [2, 0],
         dependentFields: ['00023082'],
-        expr: "function showBtn(data){        \n    let show = false;       \n    if(data.toggleArrayOfObject00024225){ //key of edit mode toggle\n        show = true       \n        }   \n    return { 'edit.isEditable': show }\n}",
+        expr: "function showBtn(data){        \n    let show = false;       \n  console.log('this is the log for affected in affected',data); \n if(data.toggleArrayOfObject00024225){ //key of edit mode toggle\n        show = true       \n        }   \n    return { 'edit.isEditable': show }\n}",
       },
     ],
     _id: '00061781',
@@ -3804,6 +3804,7 @@ export class TableCardComponent {
   hardwareFormDisableSubscription!: Subscription;
   isHardwareFormDisable!: boolean;
   paginationFvalueSubscription!: Subscription;
+  getTableCardValueChangesSubscription: Subscription;
 
   constructor(
     private commonService: CommonService,
@@ -3818,6 +3819,7 @@ export class TableCardComponent {
     this.applyAffecteeSubscription = this.commonService
       .getApplyAffectee()
       .subscribe((data) => {
+        console.log('Affectee log triggered in tablecard', data);
         if (data && data.field && !this.isMagicModeEnabled) {
           applyAffectedv2(
             data,
@@ -3828,44 +3830,102 @@ export class TableCardComponent {
           );
         }
       });
-    commonService.getTableCardValueChanges().subscribe((data: any) => {
-      console.log('$tablecard $getTableCardValueChanges ', data);
-      const rowId = data.id;
-      const tableField = structuredClone(
-        findObjectByKey(this.gridstackPolicy['body'], this.tableKeys[0].key)
-      );
-      let rowValue = tableField['1240']?.fValue?.find((row: any) => {
-        return row.idx == rowId || row._id == rowId;
-      });
-      if (isPresent(rowValue) && data && data.aff && !this.isMagicModeEnabled) {
-        const affected = { field: data.aff };
-        rowValue = applyAffectedv2(
-          affected,
-          this.gridstackPolicy,
-          commonService,
-          false,
-          true,
-          rowValue
-        );
 
-        tableField.fValue = tableField.fValue.map((row: any) => {
+    this.getTableCardValueChangesSubscription = this.commonService
+      .getTableCardValueChanges()
+      .subscribe((data: any) => {
+        if (data && data.type && data.type == 'tableChange') {
+          // this.gridstackPolicy['body']['00126324']['childs'][
+          //   '00129578'
+          // ].valueOptions.push({
+          //   name: 'Logout',
+          //   _id: '00057625',
+          //   key: '00057625',
+          //   label: 'Logout',
+          // });
+          const matchingField = this.fields?.find(
+            (obj: any) => obj._id === data.elementId
+          );
           if (
-            (row.idx !== undefined &&
-              rowValue.idx !== undefined &&
-              row.idx === rowValue.idx) ||
-            (row.idx === undefined &&
-              rowValue.idx === undefined &&
-              row._id === rowValue._id)
+            matchingField &&
+            typeof matchingField == 'object' &&
+            Object.keys(matchingField).length > 0
           ) {
-            row = rowValue;
+            if (matchingField.valueOptions != undefined) {
+              matchingField.valueOptions.push({
+                key: data.key,
+                label: data.label,
+                _id: data._id,
+                name: data.name,
+              });
+            } else {
+              matchingField.valueOptions = [
+                {
+                  key: data.key,
+                  label: data.label,
+                  _id: data._id,
+                  name: data.name,
+                },
+              ];
+            }
           }
-          return row;
-        });
+        } else {
+          ////////////////////////////////////commenting the below code for testing
+          if (isPresent(data.element)) {
+            const changedField = findObjectByKey(
+              this.gridstackPolicy['body'],
+              data.element.key
+            );
+            console.log('$tablecard $getTableCardValueChanges ', changedField);
+            changedField.valueOptions = data.element.valueOptions;
+          }
+          console.log(
+            '$tablecard $getTableCardValueChanges ',
+            data,
+            this.gridstackPolicy
+          );
+          const rowId = data.id;
+          const tableField = structuredClone(
+            findObjectByKey(this.gridstackPolicy['body'], this.tableKeys[0].key)
+          );
+          let rowValue = tableField['1240']?.fValue?.find((row: any) => {
+            return row.idx == rowId || row._id == rowId;
+          });
+          if (
+            isPresent(rowValue) &&
+            data &&
+            data.aff &&
+            !this.isMagicModeEnabled
+          ) {
+            const affected = { field: data.aff };
+            rowValue = applyAffectedv2(
+              affected,
+              this.gridstackPolicy,
+              commonService,
+              false,
+              true,
+              rowValue
+            );
 
-        commonService.setTableCardAffectedChanges(tableField);
-        // }
-      }
-    });
+            tableField.fValue = tableField.fValue.map((row: any) => {
+              if (
+                (row.idx !== undefined &&
+                  rowValue.idx !== undefined &&
+                  row.idx === rowValue.idx) ||
+                (row.idx === undefined &&
+                  rowValue.idx === undefined &&
+                  row._id === rowValue._id)
+              ) {
+                row = rowValue;
+              }
+              return row;
+            });
+
+            commonService.setTableCardAffectedChanges(tableField);
+            // }
+          }
+        }
+      });
   }
 
   ngOnInit() {
@@ -3993,6 +4053,7 @@ export class TableCardComponent {
     }
 
     this.checkAccess();
+    console.log('Init of table card component');
   }
   runFetchAffectedLogic() {
     throw new Error('Method not implemented.');
@@ -4092,6 +4153,8 @@ export class TableCardComponent {
     if (this.pageListenerSubscription)
       this.pageListenerSubscription.unsubscribe();
     if (this.subscription) this.subscription.unsubscribe();
+    if (this.getTableCardValueChangesSubscription)
+      this.getTableCardValueChangesSubscription.unsubscribe();
     if (this.hardwareFormDisableSubscription)
       this.hardwareFormDisableSubscription.unsubscribe();
     this.commonService.setAooFvalue([]);
@@ -4793,11 +4856,11 @@ export class TableCardComponent {
       this.gridstackPolicy['body']
     );
     for (let table in this.gridstackPolicy['body']) {
-      console.log('$tablecard perPOl ', table);
+      // console.log('$tablecard perPOl ', table);
 
       for (let pol in this.gridstackPolicy['body'][table].childs) {
         const perPol = this.gridstackPolicy['body'][table].childs[pol];
-        console.log('$tablecard perPOl ', perPol);
+        // console.log('$tablecard perPOl ', perPol);
         if (
           (!!perPol.affectee && perPol.affectee.length != 0) ||
           (!!perPol['1240'] &&
@@ -4805,19 +4868,19 @@ export class TableCardComponent {
             perPol['1240'].affectee.length != 0)
         ) {
           const affectee = perPol.affectee;
-          console.log(
-            '$tablecard Per pol affectee is here $tablecard',
-            affectee
-          );
+          // console.log(
+          //   '$tablecard Per pol affectee is here $tablecard',
+          //   affectee
+          // );
           for (let aff of affectee) {
             if (
               !!aff.action &&
               aff.action.includes(AFFECTED_ACTION['onLoad'])
             ) {
-              console.log(
-                'Logging the state of componentPolicy',
-                this.gridstackPolicy
-              );
+              // console.log(
+              //   'Logging the state of componentPolicy',
+              //   this.gridstackPolicy
+              // );
               const tableField = structuredClone(
                 findObjectByKey(
                   this.gridstackPolicy['body'],
@@ -4849,7 +4912,7 @@ export class TableCardComponent {
                     }
                     return row;
                   });
-                  console.log('$tablecard $rowID ', tableField._id, rowValue);
+                  // console.log('$tablecard $rowID ', tableField._id, rowValue);
 
                   this.commonService.setTableCardAffectedChanges(tableField);
                   // }, 5000);
@@ -5055,7 +5118,7 @@ export class TableCardComponent {
         {
           action: [2, 0],
           dependentFields: dependentFields,
-          expr: `function showBtn(data){\n    let show = false;\n    if(data.${elementKey}){\n        for(let lT of data.${elementKey}){\n            if(lT.check) show = true;\n        }\n    }\n    return { 'edit.isEditable': show };\n}`,
+          expr: `function showBtn(data){\n    let show = false;\n    console.log('this is the log for affected in affected',data); \n    if(data.${elementKey}){\n        for(let lT of data.${elementKey}){\n            if(lT.check) show = true;\n        }\n    }\n    return { 'edit.isEditable': show };\n}`,
         },
       ];
       this.removeElement['1240'].affected = affectedForRemoveButton;
@@ -5110,11 +5173,15 @@ export class TableCardComponent {
         ...this.kebabMenuElement,
         childs: {}, // Initialize childs
       };
-
       kebabKeys.forEach((key) => {
         this.gridstackPolicy['header']['00000003']['1240'].childs[key] =
           kebabChildMap[key];
       });
+      console.log(
+        'These are the elements for headers',
+        structuredClone(this.deleteRowsElement),
+        structuredClone(this.kebabMenuElement)
+      );
     }
     if (this.viewMap?.view?.header) {
       this.viewMap.view.header = this.gridstackPolicy['header'];
@@ -5155,20 +5222,15 @@ export class TableCardComponent {
 
     this.backendService.updateAPI(apiData).subscribe(
       (result) => {
-        console.log(
-          'THIS IS THE ELEMENT WHILE UPDATING THE DATA',
-          structuredClone(this.element),
-          this.gridstackPolicy
-        );
         this.textTitleElement['1240'].name = this.element?.name;
         // this.paginatorElement['1240'].fValue += 1;
-        console.log('Array of object fields is here ');
         this.handleSoftCodeLogic();
+
         this.textTitleElement.name = this.element.name;
         //Triggering change detection for these elements
         this.textTitleElement = { ...structuredClone(this.textTitleElement) };
         this.paginatorElement = { ...structuredClone(this.paginatorElement) };
-        this.gridstackPolicy = { ...structuredClone(this.gridstackPolicy) };
+        // this.gridstackPolicy = { ...structuredClone(this.gridstackPolicy) };
 
         let apiResponse = returnAPIStatus(result.data);
         if (apiResponse.success) {
@@ -5181,12 +5243,6 @@ export class TableCardComponent {
           );
 
           columnKeys.forEach((fieldId: string) => {
-            console.log(
-              'Child column keys in columnKeys is here ',
-              structuredClone(
-                this.gridstackPolicy['body'][keys[0]].childs[fieldId]
-              )
-            );
             let valueType =
               this.gridstackPolicy['body'][keys[0]].childs[fieldId].valueType;
             let nullValue = EMPTY_VALUES_PER_VALUETYPE[valueType];
@@ -5261,23 +5317,23 @@ export class TableCardComponent {
 
           data[this.gridstackPolicy['body'][keys[0]].key] = tableData;
           this.tablefValue = structuredClone(tableData);
-          console.log('This is the data now', data);
-          makeGridsterPolicy(
-            this.gridstackPolicy['header'],
-            this.fields,
-            this.fieldView,
-            data,
-            150, //pass deviceCount here
-            this.resourcePerPage, //pass items per page hardcode 50
-            this.activePage, //always first page is 1 while init
-            this.commonService,
-            'list',
-            {},
-            null,
-            this.viewMap.view.body[Object.keys(this.viewMap.view.body)[0]]
-              .fieldviews_id + ''
-          );
-          // this.element.fValue = result.data[0].data[this.element.key || ''];
+
+          // makeGridsterPolicy(
+          //   this.gridstackPolicy['header'],
+          //   this.fields,
+          //   this.fieldView,
+          //   data,
+          //   150, //pass deviceCount here
+          //   this.resourcePerPage, //pass items per page hardcode 50
+          //   this.activePage, //always first page is 1 while init
+          //   this.commonService,
+          //   'list',
+          //   {},
+          //   null,
+          //   this.viewMap.view.body[Object.keys(this.viewMap.view.body)[0]]
+          //     .fieldviews_id + ''
+          // );
+
           makeGridsterPolicy(
             this.gridstackPolicy['body'],
             this.fields,
@@ -5298,6 +5354,12 @@ export class TableCardComponent {
           if (Object.keys(editModeToggleObject).length > 0) {
             this.editModeToggle(editModeToggleObject);
           }
+
+          console.log(
+            'Array of object fields is here ',
+            this.gridstackPolicy,
+            this.fields
+          );
           this.snackBar.openFromComponent(
             ToasterComponent,
             showAPIStatus(

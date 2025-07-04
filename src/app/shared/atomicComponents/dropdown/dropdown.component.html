@@ -3,11 +3,6 @@
   class="dropdownContainer"
   [customStyle]="element"
   *ngIf="(!isIcon && element['1240'].isVisible) || magicModeEnabled"
-  [customToolTip]="
-    hasAccess() && element?.edit?.isEditable
-      ? ''
-      : (element.disabled_tooltip ?? 'This is non-editable')
-  "
 >
   <div
     class="labelAndIcon"
@@ -87,6 +82,11 @@
 
   <div
     class="form-field-overlay"
+    [customToolTip]="
+      hasAccess() && element?.edit?.isEditable
+        ? ''
+        : element.disabled_tooltip ?? 'This is non-editable'
+    "
     [ngClass]="{
       disabled:
         (element.edit && !element.edit?.isEditable) ||
@@ -147,6 +147,7 @@
           (click)="startLoader()"
           (closed)="onClose()"
           (selectionChange)="selectionChange($event, element)"
+          style="max-width: 80%; width: auto"
           [placeholder]="
             element.placeHolder != undefined ? element.placeHolder + '' : ''
           "
@@ -287,8 +288,8 @@
                       (isDropdownValueArray
                         ? dropdownValue?.length
                         : dropdownValue != null
-                          ? 1
-                          : 0)
+                        ? 1
+                        : 0)
                 "
               >
                 {{ data.label || data.name || "--" }}
