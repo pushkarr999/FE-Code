@@ -1692,12 +1692,13 @@ export const makeGridsterPolicy = (
             policy[element].tempfValue = structuredClone(
               data[policy[element].key + '']
             );
-
+          console.log('dropdownfix', structuredClone(policy[element]));
           policy[element].fValue = parseTypeSelectionAndM2MField(
             policy[element],
             data,
             type == 'group'
           );
+          console.log('dropdownfix after', structuredClone(policy[element]));
           // if(policy[element]?.key !== undefined && policy[element]?.key == 'developerToggle' && policy[element]?.['dbConfig']?.source == 'navbars') {
           //   let developer = commonService?.getDeveloperMode()
           //     fields[fieldIndex].fValue= developer
@@ -3676,13 +3677,13 @@ function convertValue(value: any): any {
   if (value === 'true') return true;
   if (value === 'false') return false;
   if (
-    (value.startsWith('"') && value.endsWith('"')) ||
-    (value.startsWith("'") && value.endsWith("'"))
+    (value?.startsWith('"') && value?.endsWith('"')) ||
+    (value?.startsWith("'") && value?.endsWith("'"))
   ) {
     return value.slice(1, -1);
   }
 
-  if (value.startsWith('[') && value.endsWith(']')) {
+  if (value?.startsWith('[') && value?.endsWith(']')) {
     return JSON.parse(value.replace(/'/g, '"'));
   }
 
@@ -4656,7 +4657,7 @@ export function parseTypeSelectionAndM2MField(
         case REV_TYPE_ENUM['MANY2MANY']:
           console.log(
             'Type selection returning multi: ',
-            element,
+            structuredClone(element),
             value[element.key as string]
           );
           let keyOrId = '_id';
@@ -4671,6 +4672,8 @@ export function parseTypeSelectionAndM2MField(
           const data = value[element.key as string];
           element.valueOptions = data;
           const values = data?.map((item: any) => item[keyOrId]);
+
+          console.log('checking dropdown valuesss', values, element.key);
           return values;
         default:
           return value[element.key as string] != undefined
@@ -5993,6 +5996,7 @@ export function applyAffectedv2(
   checkPolicy?: boolean,
   rowValue?: any
 ) {
+  console.log('getApplyAffectee ', data);
   const aff = data.field;
   const commonservice = new CommonService();
 

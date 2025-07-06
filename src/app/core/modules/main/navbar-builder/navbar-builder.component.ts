@@ -818,14 +818,14 @@ export class NavbarBuilderComponent {
             parentGrid: 'ui',
             action: 'edit',
             type: 3, //? 1 because we have to hide fields tab
-          }); // > SELECTED_ELEMENT_TYPE_ENUM for reference
+          }); // > SELECTED_ELEM  ENT_TYPE_ENUM for reference
           setTimeout(() => {
             this.commonService.setSelectedElementKey(elementKey);
           }, 100);
           const element = document.getElementById(
             elementKey.key + this.gridKey + 'ui'
           );
-          console.log('elemenkey', element, elementKey, this.gridKey);
+          console.log(' ', element, elementKey, this.gridKey);
           // this.commonService.setMagicModeLoaderListener(true);
           if (element !== undefined) {
             this.renderer.setStyle(element, 'outline', '1px solid #30D5C8');
@@ -2710,7 +2710,15 @@ export class NavbarBuilderComponent {
     multiObj?: any
   ) {
     let id: string = field._id || '';
-    console.log('MUTLIONJ ', multiObj, this.gridKey);
+    console.log(
+      'MUTLIONJ ',
+      obj,
+      field,
+      fieldView,
+      action,
+      multiObj,
+      this.gridKey
+    );
     if (id !== '' && isNotPresent(multiObj)) {
       if (this.gridKey == 'header') {
         this.viewMap.header[id] = obj;
@@ -2863,6 +2871,7 @@ export class NavbarBuilderComponent {
     const handleSelectField = {
       ...structuredClone(newField),
       ...newField['1240'],
+      relation: { source: obj?.key },
     };
     this.commonService.handleSelect({
       field: handleSelectField,

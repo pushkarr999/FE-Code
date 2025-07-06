@@ -111,7 +111,11 @@ export class DropdownComponent
 
   @ViewChild('dropdown') dropdown!: MatSelect;
   ngOnInit(): void {
-    console.log('dropdowninit', this.element.name, this.element);
+    console.log(
+      'dropdowninit',
+      this.element.name,
+      structuredClone(this.element)
+    );
     // console.log('$dropdownAPiLIMIT ', structuredClone(this.dropDownApiLimit), structuredClone(this.fValueCount), this.element.name, this.element.fValue);
     //setting fvalue count, isMultiple and dropdownApiLimit depeding on ftype
     if (
@@ -896,6 +900,12 @@ export class DropdownComponent
             (result: any) => {
               //storing total count of items from read result
               this.totalCount = result?.result?.data?.paginator;
+              console.log(
+                'checkingseemore',
+                this.totalCount,
+                this.dropdownValue,
+                this.element.fType != 7
+              );
               if (this.element.fType != 7) {
                 if (this.totalCount != null && this.dropdownValue?.length > 0) {
                   this.showSeeMore =
@@ -1519,7 +1529,28 @@ export class DropdownComponent
           console.log('THIS IS LOG', result);
 
           this.totalCount = result?.body?.data[0]?.paginator;
-          if (this.totalCount) this.showSeeMore = this.totalCount > 6;
+          // if (this.totalCount) this.showSeeMore = this.totalCount > 6;
+
+          if (this.element.fType != 7) {
+            if (this.totalCount != null && this.dropdownValue?.length > 0) {
+              this.showSeeMore =
+                this.totalCount + this.dropdownValue?.length > 6;
+            } else if (
+              this.totalCount == null &&
+              this.dropdownValue?.length > 0
+            ) {
+              this.showSeeMore = this.dropdownValue?.length > 6;
+            } else if (
+              (this.dropdownValue?.length == 0 ||
+                this.dropdownValue == undefined) &&
+              this.totalCount != null
+            ) {
+              this.showSeeMore = this.totalCount > 6;
+              console.log('intoto', this.dropdownValue, this.totalCount);
+            }
+          } else {
+            this.showSeeMore = this.totalCount != null && this.totalCount > 5;
+          }
 
           //check if we got the list data
           //Here listTable has the data that is shown inside valueOptions
@@ -1847,6 +1878,13 @@ export class DropdownComponent
 
   //The writeValue() method updates the value of the custom form control and calls the onChange() callback function.
   writeValue(input: any) {
+    console.log(
+      'valueoptionsss',
+      structuredClone(input),
+      structuredClone(this.element.fValue),
+      this.element.name,
+      this.element
+    );
     this.element.fValue = input;
     this.fvalueCopy = structuredClone(input);
 
@@ -1904,6 +1942,7 @@ export class DropdownComponent
 
     //if dropdown in multi-select
     if (input != null && typeof input === 'object') {
+      console.log('testingValop', structuredClone(input), this.element.name);
       if (!this.isDropdownLoaded) {
         if (this.element.fType != 8 && this.element.fType == 7) {
           // this.element.valueOptions = [{ ...input, _id: input.key }];

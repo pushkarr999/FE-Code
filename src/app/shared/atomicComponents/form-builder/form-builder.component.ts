@@ -2545,6 +2545,7 @@ export class FormBuilderComponent implements OnInit, OnChanges {
           name: fieldId,
           fields_id: fieldId,
           view: fieldViews,
+          viewType: 2,
         },
       ],
       collection: 'fieldviews',
@@ -3900,7 +3901,8 @@ export class FormBuilderComponent implements OnInit, OnChanges {
             this.gridsterPolicy[gridKey].fValue = parsedValues;
             console.log(
               'This is the parsedValue in form builder on refresh',
-              parsedValues
+              parsedValues,
+              structuredClone(this.gridsterPolicy[gridKey])
             );
             // this.gridsterPolicy[gridKey].valueOptions = parsedValues.valueOptions
 
@@ -3929,6 +3931,12 @@ export class FormBuilderComponent implements OnInit, OnChanges {
             this.commonService
           );
 
+          console.log(
+            'This is the parsedValue in form builder on refresh after',
+
+            structuredClone(this.gridsterPolicy)
+          );
+
           this.updateDataFromBackend = result.result.data;
 
           const transformedData: Record<string, any> = {};
@@ -3946,7 +3954,8 @@ export class FormBuilderComponent implements OnInit, OnChanges {
 
           console.log(
             'RESULT DATA RECEIVED',
-            structuredClone(result.result.data)
+            structuredClone(result.result.data),
+            structuredClone(this.gridsterPolicy)
           );
 
           Object.keys(result.result.data || {}).forEach((dkey) => {
@@ -3954,6 +3963,11 @@ export class FormBuilderComponent implements OnInit, OnChanges {
             for (let gPolicy in this.gridsterPolicy) {
               if (this.gridsterPolicy[gPolicy].key === dkey) {
                 value = this.gridsterPolicy[gPolicy].fValue;
+                console.log(
+                  'valuefvalue',
+                  structuredClone(value),
+                  this.gridsterPolicy[gPolicy]
+                );
               }
             }
             console.log(
@@ -3961,6 +3975,7 @@ export class FormBuilderComponent implements OnInit, OnChanges {
               value,
               structuredClone(value),
               dkey,
+              result.result.data[dkey],
               structuredClone(this.gridsterPolicy)
             );
 

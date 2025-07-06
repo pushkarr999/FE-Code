@@ -4359,7 +4359,7 @@ export class DetailViewComponent implements OnInit, OnDestroy {
       .getApplyAffectee()
       .subscribe((data) => {
         if (data && data.field && !this.isMagicModeEnabled) {
-          console.log('THIS IS THE DATA', data);
+          console.log('THIS IS THE DATA for getApplyAffectee', data);
 
           applyAffectedv2(
             data,
@@ -5426,7 +5426,7 @@ export class DetailViewComponent implements OnInit, OnDestroy {
 
             this.commonService.setMagicModeLoaderListener(false);
           }
-          addAffectee(this.commonService);
+          if (!this.isMagicModeEnabled) addAffectee(this.commonService);
           //!THIS IS NOW FOR WIDGETS AND CANVAS
           if (isGeneric) {
             //! ASSUMING WIDGET TYPE 109
@@ -7139,7 +7139,7 @@ export class DetailViewComponent implements OnInit, OnDestroy {
             this.commonService.setMagicModeLoaderListener(false);
           }
           console.log('ADDINGAFECTE');
-          addAffectee(this.commonService);
+          if (!this.isMagicModeEnabled) addAffectee(this.commonService);
         },
         (error) => {
           console.log('!! error from read', error);

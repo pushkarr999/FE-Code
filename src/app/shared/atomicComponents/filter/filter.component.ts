@@ -436,30 +436,56 @@ export class FilterComponent {
     // if (!this.inputMenuDropdown.) {
     // this.inputMenuDropdown.closed = false;
     if (event.length > 0) {
-      console.log('calling open menu');
-      trigger.openMenu();
-      this.opened = true;
-      if (!this.apiCalled) {
-        this.callReadForDropdown();
-      }
-      let focusSearchDocument = document.getElementById('focusedSearch');
-      if (focusSearchDocument) {
-        // Using getBoundingClientRect to get position relative to the viewport
-        const rect = focusSearchDocument.getBoundingClientRect();
+      // console.log('calling open menu');
+      // trigger.openMenu();
+      // this.opened = true;
+      // if (!this.apiCalled) {
+      //   this.callReadForDropdown();
+      // }
+      // let focusSearchDocument = document.getElementById('focusedSearch');
+      // if (focusSearchDocument) {
+      //   // Using getBoundingClientRect to get position relative to the viewport
+      //   const rect = focusSearchDocument.getBoundingClientRect();
 
-        // Get the left position relative to the document
+      //   // Get the left position relative to the document
+      //   const leftPosition = rect.left + window.scrollX;
+
+      //   setTimeout(() => {
+      //     let overlayRef = trigger._overlayRef?._pane;
+      //     if (overlayRef) {
+      //       // Modify the position of the menu by setting the left property
+      //       overlayRef.style.left = `${270}px`;
+      //       overlayRef.style.top = `${171}px`;
+      //       overlayRef.style.position = 'fixed';
+      //     }
+      //   }, 0);
+      // }
+
+      console.log('calling open menu');
+      trigger.openMenu(); // open menu – may trigger DOM changes
+      this.opened = true;
+
+      if (!this.apiCalled) {
+        this.callReadForDropdown(); // avoid doing heavy work here if possible
+      }
+
+      setTimeout(() => {
+        const focusSearchDocument = document.getElementById('focusedSearch');
+
+        if (!focusSearchDocument) return;
+
+        const rect = focusSearchDocument.getBoundingClientRect(); // read layout
         const leftPosition = rect.left + window.scrollX;
 
-        setTimeout(() => {
-          let overlayRef = trigger._overlayRef?._pane;
-          if (overlayRef) {
-            // Modify the position of the menu by setting the left property
-            overlayRef.style.left = `${270}px`;
-            overlayRef.style.top = `${171}px`;
-            overlayRef.style.position = 'fixed';
-          }
-        }, 0);
-      }
+        const overlayRef = trigger._overlayRef?._pane;
+
+        if (overlayRef) {
+          // Batch DOM writes after reads
+          overlayRef.style.left = '270px';
+          overlayRef.style.top = '171px';
+          overlayRef.style.position = 'fixed';
+        }
+      }, 0);
     } else if (event.length <= 0) {
       trigger.closeMenu();
       this.opened = false;

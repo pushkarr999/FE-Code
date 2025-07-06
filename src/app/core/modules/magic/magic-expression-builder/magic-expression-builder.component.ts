@@ -264,10 +264,26 @@ export class MagicExpressionBuilderComponent implements OnInit {
   checkValidExpression(expressionObj: any) {
     // Base case: if this node has a field, check if it's not empty
     if ('field' in expressionObj) {
-      if (!expressionObj.field || expressionObj.field.trim() === '') {
+      if (
+        !expressionObj.field ||
+        expressionObj.field.trim() === '' ||
+        !expressionObj.value ||
+        expressionObj.value === undefined ||
+        expressionObj.value === null ||
+        (typeof expressionObj.value === 'number' && isNaN(expressionObj.value))
+      ) {
         return false;
       }
     }
+
+    // (Array.isArray(expressionObj.value) &&
+    //   expressionObj.value.length === 0) ||
+    // (typeof expressionObj.value === 'object' &&
+    //   !Array.isArray(expressionObj.value) &&
+    //   Object.keys(expressionObj.value).length === 0)
+    // expressionObj.value === '' ||
+    //     (typeof expressionObj.value === 'string' &&
+    //       expressionObj.value.trim() === '') ||
 
     // If it's a nested expression group
     if (expressionObj.expression && Array.isArray(expressionObj.expression)) {

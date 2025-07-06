@@ -1575,7 +1575,12 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
           } else {
             this.isDataTable = false;
           }
-          console.log('PRINTING HEADEROPTIONS', headerOptions, matchedField);
+          console.log(
+            'PRINTING HEADEROPTIONS',
+            headerOptions,
+            matchedField,
+            this.completeElement?.field
+          );
           this.fieldsViewProperties = this.fieldsViewProperties.map((item) =>
             item.key === 'headerContents'
               ? { ...item, valueOptions: headerOptions }

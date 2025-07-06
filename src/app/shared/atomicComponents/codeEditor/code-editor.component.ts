@@ -20,7 +20,7 @@ export class CodeEditorComponent implements AfterViewInit {
   constructor(
     private commonService: CommonService,
     public dialogRef: MatDialogRef<CodeEditorComponent>,
-    @Inject(MAT_DIALOG_DATA) public data: any,
+    @Inject(MAT_DIALOG_DATA) public data: any
   ) {}
   @ViewChild('editor') private editor!: ElementRef<HTMLElement>;
   @Input() inputValue!: any;
@@ -36,13 +36,14 @@ export class CodeEditorComponent implements AfterViewInit {
     this.magicModeEnabled = this.commonService.getMagicMode();
     // this.inputValue = '{height:"2rem", width: "2rem",}'
     this.type = this.data.aceType;
-    // console.log(
-    //   '$inMagicModal ',
-    //   this.inMagicModal,
-    //   this.inputValue,
-    //   this.type,
-    // );
     if (typeof this.inputValue == 'string') {
+      console.log(
+        '$codeEditor ',
+        structuredClone(this.inputValue),
+        typeof this.inputValue,
+        this.inputValue.includes('\n')
+      );
+
       this.inputValue = JSON.parse(this.inputValue);
     }
     if (this.type == 'json') {
@@ -50,14 +51,29 @@ export class CodeEditorComponent implements AfterViewInit {
     } else {
       this.inputValue = this.convertObjectToCssString(this.inputValue);
     }
+    console.log(
+      '$codeEditor ',
+      this.element,
+      this.inMagicModal,
+      this.inputValue,
+      this.type
+    );
     // this.inputValue = JSON.stringify(this.inputValue, null, 3);
   }
   convertObjectToCssString(cssObject: { [key: string]: string }): string {
-    const cssRules = Object.entries(cssObject)
-      .map(([key, value]) => `${key}: ${value};`)
-      .join('\n');
+    console.log('convertObjectToCssString ', cssObject, typeof cssObject);
+    if (typeof cssObject == 'string') {
+      // cssObject = (cssObject as string)?.replaceAll('\n', '') as any;
 
-    return `{\n${cssRules}\n}`;
+      console.log('returnreturnreturn ', cssObject);
+      return cssObject as any;
+    } else {
+      const cssRules = Object.entries(cssObject)
+        .map(([key, value]) => `${key}: ${value};`)
+        .join('\n');
+
+      return `{\n${cssRules}\n}`;
+    }
   }
   ngAfterViewInit(): void {
     this.aceEditor = ace.edit(this.editor.nativeElement);
@@ -67,7 +83,7 @@ export class CodeEditorComponent implements AfterViewInit {
     }, 100);
     ace.config.set(
       'basePath',
-      'https://unpkg.com/ace-builds@1.4.12/src-noconflict',
+      'https://unpkg.com/ace-builds@1.4.12/src-noconflict'
     );
 
     // content to be shown in code editor
