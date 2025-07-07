@@ -4665,7 +4665,7 @@ export class TableCardComponent {
                     true,
                     rowValue
                   );
-                  tableField.fValue = tableField.fValue.map((row: any) => {
+                  tableField.fValue = tableField.fValue?.map((row: any) => {
                     if (
                       (row.idx !== undefined &&
                         rowValue.idx !== undefined &&
@@ -4985,7 +4985,7 @@ export class TableCardComponent {
         apiData['typeId'] = resourceType;
       }
     }
-
+    this.tableCardLoading = true;
     this.backendService.updateAPI(apiData).subscribe(
       (result) => {
         this.textTitleElement['1240'].name = this.element?.name;
@@ -5134,7 +5134,9 @@ export class TableCardComponent {
               'Update'
             )
           );
+          this.tableCardLoading = false;
         } else {
+          this.tableCardLoading = false;
           this.snackBar.openFromComponent(
             ToasterComponent,
             showAPIStatus([], result.data[apiResponse.failedIndex || 0].message)
@@ -5142,6 +5144,7 @@ export class TableCardComponent {
         }
       },
       (error: any) => {
+        this.tableCardLoading = false;
         this.snackBar.openFromComponent(
           ToasterComponent,
           showAPIStatus([], error.error.message)
@@ -6023,7 +6026,7 @@ export class TableCardComponent {
       this.element.headerContents.length > 0
     ) {
       this.handleSoftCodeLogic();
-      addAffectee(this.commonService, this.gridstackPolicy);
+      // addAffectee(this.commonService, this.gridstackPolicy);
       this.applyAffecteeInTable();
     } else {
       makeGridsterPolicy(

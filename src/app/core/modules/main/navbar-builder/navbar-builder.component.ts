@@ -1857,7 +1857,8 @@ export class NavbarBuilderComponent {
               this.commonService.setMagicModeLoaderListener(false);
               console.log(
                 'uiFieldChangeDueToReorder ',
-                structuredClone(this.uiFieldChangeDueToReorder)
+                structuredClone(this.uiFieldChangeDueToReorder),
+                this.createdField
               );
               if (this.uiFieldChangeDueToReorder) {
                 this.uiFieldChangeDueToReorder = false;
@@ -1915,6 +1916,28 @@ export class NavbarBuilderComponent {
                   fieldViewResult?.body?.message
                 )
               );
+
+              const elementKey = this.createdField[0]?.data?._id;
+              setTimeout(() => {
+                this.commonService.setSelectedElementKey(elementKey);
+                const element = document.getElementById(
+                  elementKey + this.gridKey + 'ui'
+                );
+                console.log(
+                  'uiFieldChangeDueToReorder ',
+                  elementKey,
+                  this.gridKey,
+                  element
+                );
+                // this.commonService.setMagicModeLoaderListener(true);
+                if (element !== undefined) {
+                  this.renderer.setStyle(
+                    element,
+                    'outline',
+                    '2px solid #30D5C8'
+                  );
+                }
+              }, 1000);
             } else {
               this.commonService.setMagicModeLoaderListener(false);
               this.snackBar.openFromComponent(

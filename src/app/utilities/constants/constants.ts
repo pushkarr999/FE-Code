@@ -562,6 +562,8 @@ export const PREVIEW_FIELDS: {
     'labelName6',
     'cardLayout',
     'colorThemeForGraph',
+    // 'fillersvg',
+    // 'skeletalsvg',
     'cardiconsize',
     'fontSize',
     'timeFontSize',
@@ -600,6 +602,8 @@ export const PREVIEW_FIELDS: {
   ],
   BE: [
     'timeRange',
+    'fillersvg',
+    'skeletalsvg',
     'flds1',
     'resId1',
     'srcTyp1',
@@ -651,6 +655,7 @@ export const PREVIEW_FIELDS: {
     'interval1',
     'interval2',
     'interval3',
+    'conditionalparsingforpict',
     'interval4',
     'interval5',
     'interval6',
@@ -712,6 +717,8 @@ export const PREVIEW_FIELDS: {
       ['src1', 'flds1', 'timeRange', 'mOp1'],
       ['params1', 'src1', 'timeRange', 'mOp1'],
     ],
+    fillersvg: [['src1']],
+    skeletalsvg: [['src1']],
     params1: [['resId1', 'src1', 'timeRange', 'mOp1']],
     src1: [
       ['mOp1'],
@@ -744,6 +751,7 @@ export const PREVIEW_FIELDS: {
     resExpr3: [['src3', 'isExpr3']],
     params3: [['src3']],
     src3: [['flds3']],
+    conditionalparsingforpict: [['src1']],
     flds4: [['src4']],
     resId4: [['src4', 'flds4']],
     srcTyp4: [
@@ -2072,6 +2080,7 @@ export const WIDGET_AFFECTED_KEYS: any = [
   'lineWidget',
   'pieWidget',
   'cardWidget',
+  'pictorialWidget',
 ];
 
 export const DEFAULT_WIDGET_DIMENSIONS_PER_WIDGETTYPE: any = {
@@ -2758,6 +2767,7 @@ export const FORM_KEYS_FOR_WIDGET_AFFECTED: any = {
     'dataconfigurationsix',
   ],
   cardWidget: ['', 'dataconfigurationcard'],
+  pictorialWidget: ['', 'dataconfigurationforpict'],
 };
 export const HARDCODE_AFFECTED: any = {
   reprtResSrc: {

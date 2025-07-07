@@ -1772,7 +1772,14 @@ export const makeGridsterPolicy = (
         policy[element].key == 'fieldviews' ||
         policy[element].key == 'viewmaps'
       ) {
-        policy[element]['1240'].isVisible = true;
+        if (
+          policy[element]?.key?.endsWith('types') &&
+          policy[element]?.access_view == false
+        ) {
+          policy[element]['1240'].isVisible = false; // to set visible false if developer is true but we dont have acess to collection
+        } else {
+          policy[element]['1240'].isVisible = true;
+        }
       }
     }
 

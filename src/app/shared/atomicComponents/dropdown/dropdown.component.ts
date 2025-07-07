@@ -642,6 +642,9 @@ export class DropdownComponent
               case 'UT_CARD2392':
                 this.element.type = 'cardWidget';
                 break;
+              case 'UT_PICT3655':
+                this.element.type = 'pictorialWidget';
+                break;
               default:
                 this.element.type = undefined;
                 break;
@@ -1511,6 +1514,9 @@ export class DropdownComponent
           case 'UT_CARD2392':
             this.apiInput['fDbType'] = 2;
             break;
+          case 'UT_PICT3655':
+            this.apiInput['fDbType'] = 2;
+            break;
           default:
             this.apiInput['fDbType'] = constObj['fDbType'];
             break;
@@ -1830,6 +1836,9 @@ export class DropdownComponent
             break;
           case 'UT_CARD2392':
             this.element.type = 'cardWidget';
+            break;
+          case 'UT_PICT3655':
+            this.element.type = 'pictorialWidget';
             break;
           default:
             this.element.type = undefined;
@@ -2214,6 +2223,9 @@ export class DropdownComponent
                 case 'UT_CARD2392':
                   this.element.type = 'cardWidget';
                   break;
+                case 'UT_PICT3655':
+                  this.element.type = 'pictorialWidget';
+                  break;
                 default:
                   this.element.type = undefined;
                   break;
@@ -2578,6 +2590,9 @@ export class DropdownComponent
             break;
           case 'UT_CARD2392':
             this.element.type = 'cardWidget';
+            break;
+          case 'UT_PICT3655':
+            this.element.type = 'pictorialWidget';
             break;
           default:
             this.element.type = undefined;

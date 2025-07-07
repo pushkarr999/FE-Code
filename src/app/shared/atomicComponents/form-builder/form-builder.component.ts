@@ -2917,18 +2917,34 @@ export class FormBuilderComponent implements OnInit, OnChanges {
         //   item.type,
         // );
         if (item.fType === 8 && /^access.(view|control)$/g.test(item.key)) {
-          //console.log('Item key hereeeeeeeee ', item.key);
-          returnGroup = this.formBuilder.group({
-            [item.key]: new FormControl(
-              {
-                value: Array.isArray(item.fValue)
-                  ? item.fValue.map((val: any) => val._id)
-                  : [],
-                disabled: !item.edit.isEditable,
-              },
-              []
-            ),
-          });
+          // console.log(
+          //   'Item key hereeeeeeeee ',
+          //   item.key,
+          //   structuredClone(item)
+          // );
+          if (item && item?.fValue && item?.fValue[0]?._id) {
+            returnGroup = this.formBuilder.group({
+              [item.key]: new FormControl(
+                {
+                  value: Array.isArray(item.fValue)
+                    ? item.fValue.map((val: any) => val._id)
+                    : [],
+                  disabled: !item.edit.isEditable,
+                },
+                []
+              ),
+            });
+          } else {
+            returnGroup = this.formBuilder.group({
+              [item.key]: new FormControl(
+                {
+                  value: item.fValue,
+                  disabled: !item.edit.isEditable,
+                },
+                []
+              ),
+            });
+          }
         } else {
           returnGroup = this.formBuilder.group({
             [item.key]: new FormControl(
@@ -3883,14 +3899,18 @@ export class FormBuilderComponent implements OnInit, OnChanges {
         console.log('OUTPUT OF FETCH  ', result);
         if (this.element.readSource === FORM_READ_SOURCE['HARDWARE']) {
           this.startTimer('fetch');
-        }
-        if (result.result.data && Object.keys(result.result.data).length != 0) {
+          this.updateDataFromBackend = result.result.data;
+        } else if (
+          result.result.data &&
+          Object.keys(result.result.data).length != 0
+        ) {
           if (this.inMagicModal) {
             const dataKeys = Object.keys(result.result.data || {});
             dataKeys.forEach((key: string) => {
               result.result.data['magicModal' + key] = result.result.data[key];
             });
           }
+
           Object.keys(this.gridsterPolicy).forEach((gridKey: string) => {
             let parsedValues: any = structuredClone(
               parseTypeSelectionAndM2MField(

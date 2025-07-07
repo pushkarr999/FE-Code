@@ -432,7 +432,6 @@ export class FilterComponent {
     // }
     this.event = event;
     this.trigger = trigger;
-    this.showDropdown = true; // Show the dropdown on typing
     // if (!this.inputMenuDropdown.) {
     // this.inputMenuDropdown.closed = false;
     if (event.length > 0) {
@@ -485,6 +484,7 @@ export class FilterComponent {
           overlayRef.style.top = '171px';
           overlayRef.style.position = 'fixed';
         }
+        this.showDropdown = true; // Show the dropdown on typing
       }, 0);
     } else if (event.length <= 0) {
       trigger.closeMenu();
@@ -1539,5 +1539,10 @@ export class FilterComponent {
       this.options = this.options.map((op) => ({ ...op, check: false }));
       this.selectedOptions = undefined;
     }
+  }
+
+  dropdownClosed() {
+    this.showDropdown = false;
+    console.log('dropdownclosed');
   }
 }

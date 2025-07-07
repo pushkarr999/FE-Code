@@ -1568,9 +1568,9 @@ export class FilterContentComponent implements OnChanges {
         if (apiResponse.success) {
           if (result.data[0].status === CREATED) {
             //if saved filter created, update savedFilter object
-            if (result.data[0] && result.data[0].data.fType == 13) {
-              this.savedFilter.saved_section = result?.data[0].data?.key;
-            }
+            // if (result.data[0] && result.data[0].data.fType == 13) {
+            //   this.savedFilter.saved_section = result?.data[0].data?.key;
+            // }
 
             console.log(
               'savedSection saving',
