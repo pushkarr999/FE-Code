@@ -4726,6 +4726,7 @@ export class DetailViewComponent implements OnInit, OnDestroy {
   }
   publishAsset(field: FieldInterface) {
     const formValue = this.commonService.getGlobalFormValue();
+    console.log("These are the old and new form values in detail view", structuredClone)
     const differingValue = getNewValuesForDifferingKeys(
       formValue.oldValue,
       formValue.newValue
@@ -6047,7 +6048,7 @@ export class DetailViewComponent implements OnInit, OnDestroy {
     });
     // }
 
-    console.log('Detail component.ts nameField ', this.nameField);
+    console.log('Detail component.ts nameField ', this.nameField,this.nameField.fValue);
     if (this.nameField != null && !this.isMagicModeEnabled) {
       this.setBreadCrumb(
         { name: this.nameField.fValue },

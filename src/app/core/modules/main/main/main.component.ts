@@ -386,10 +386,7 @@ export class MainComponent {
                 }
                 this.setBreadCrumb(element, url, queryParams);
                 element['stroke'] = true;
-              } else if (
-                element?.cta?.['click']?.detail?.data.params.resourceId ==
-                'addRecord'
-              ) {
+              } else if (element?.cta?.['click']?.detail?.data.params.resourceId == 'addRecord') {
                 let poppedItems: BreadcrumbInterface[] = [];
                 //push 'Add Record' to breadcrumb
                 this.setBreadCrumb(
@@ -400,6 +397,7 @@ export class MainComponent {
                 );
                 // {} as BreadcrumbInterface[]
               } else {
+                console.log()
                 let poppedItems: BreadcrumbInterface[] = JSON.parse(
                   sessionStorage.getItem('poppedItem') as string
                 );
