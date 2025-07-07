@@ -4726,7 +4726,10 @@ export class DetailViewComponent implements OnInit, OnDestroy {
   }
   publishAsset(field: FieldInterface) {
     const formValue = this.commonService.getGlobalFormValue();
-    console.log("These are the old and new form values in detail view", structuredClone)
+    console.log(
+      'These are the old and new form values in detail view',
+      structuredClone(formValue)
+    );
     const differingValue = getNewValuesForDifferingKeys(
       formValue.oldValue,
       formValue.newValue
@@ -6048,7 +6051,11 @@ export class DetailViewComponent implements OnInit, OnDestroy {
     });
     // }
 
-    console.log('Detail component.ts nameField ', this.nameField,this.nameField.fValue);
+    console.log(
+      'Detail component.ts nameField ',
+      this.nameField,
+      this.nameField?.fValue
+    );
     if (this.nameField != null && !this.isMagicModeEnabled) {
       this.setBreadCrumb(
         { name: this.nameField.fValue },
@@ -6264,10 +6271,11 @@ export class DetailViewComponent implements OnInit, OnDestroy {
 
       //THIS IS HARDCODE FIX TEMPRRARY
       if (
-        differingValue?.uniquecode &&
-        differingValue.uniquecode != 'UT_PIE 2861'
+        differingValue?.['uniquecode'] &&
+        differingValue['uniquecode'] != 'UT_PIE 2861'
       ) {
-        if (isPresent(differingValue.groupBy1)) delete differingValue.groupBy1;
+        if (isPresent(differingValue['groupBy1']))
+          delete differingValue['groupBy1'];
       }
       if (differingValue.hasOwnProperty('ostatus')) {
         differingValue['ostatus'] = 0;
@@ -7286,6 +7294,7 @@ export class DetailViewComponent implements OnInit, OnDestroy {
         this.breadcrumb.push(crumb);
       }
     }
+    console.log('settingb');
     this.commonService.setBreadcrumb(this.breadcrumb, popped);
   }
 

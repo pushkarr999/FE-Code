@@ -1686,7 +1686,7 @@ export class FormBuilderComponent implements OnInit, OnChanges {
           'Setting global form value after updating form',
           structuredClone(returnValue)
           // structuredClone(oldValue),
-          // structuredClone(newValue),
+          // structuredClone(newValue)
           // structuredClone(this.element),
         );
         //LOGIC FOR EXCLUDING ALREADY UPDATED DATA FROM MODALS

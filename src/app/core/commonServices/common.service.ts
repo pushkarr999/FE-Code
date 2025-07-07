@@ -1353,6 +1353,8 @@ export class CommonService {
     // if(breadcrumb.length > 1 && breadcrumb[0].name === 'toBeRemoved'){
     //     this.breadcrumb = breadcrumb.slice(1);
     // }
+
+    console.log('settingbreadcrumb', breadcrumb, poppedItemArr);
     this.breadcrumb = breadcrumb;
     this.visibleCrumb = this.breadcrumb;
     if (poppedItemArr) this.poppedItem = poppedItemArr;

@@ -3377,7 +3377,7 @@ export function getPartialEditValue(
           //! WHY WAS THIS ADDED??
         ) {
           returnValue[key] = formFields[key];
-        } else if (formFields[key] == null) {
+        } else if (formFields[key] == null && validationValue[key] != null) {
           returnValue[key] = formFields[key];
         }
       } else if (
