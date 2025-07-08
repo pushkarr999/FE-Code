@@ -7278,7 +7278,9 @@ export class DetailViewComponent implements OnInit, OnDestroy {
           secondLastCrumb.url == 'graphical' &&
           crumb.url == lastCrumb.url) ||
         (crumb.url != lastCrumb.url &&
-          crumb.params.collectionId == lastCrumb.params.collectionId)
+          crumb.params.collectionId == lastCrumb.params.collectionId) ||
+        (crumb.url == lastCrumb.url &&
+        crumb.params.collectionId == lastCrumb.params.collectionId && crumb.name != lastCrumb.name)
       ) {
         console.log('Detail component.ts common else inside if stasified');
         if (
@@ -7286,7 +7288,9 @@ export class DetailViewComponent implements OnInit, OnDestroy {
             secondLastCrumb.url == 'graphical' &&
             crumb.url == lastCrumb.url) ||
           (lastCrumb.params.collectionId != crumb.params.collectionId &&
-            lastCrumb.params.tabId != crumb.params.tabId)
+            lastCrumb.params.tabId != crumb.params.tabId) ||
+          (crumb.url == lastCrumb.url &&
+          crumb.params.collectionId == lastCrumb.params.collectionId && crumb.name != lastCrumb.name)
         ) {
           this.breadcrumb.pop();
         }

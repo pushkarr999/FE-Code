@@ -1365,6 +1365,7 @@ export class CommonService {
     }
     // this.wholeBreadcrumb = [...this.wholeBreadcrumb, ...this.breadcrumb, ...this.poppedItem]
     for (let breadc of breadcrumb) {
+      // console.log('breadc', breadc,this.wholeBreadcrumb);
       const isExists = this.wholeBreadcrumb.find(
         (wBreadC) =>
           wBreadC.url === breadc.url &&
@@ -1372,6 +1373,11 @@ export class CommonService {
       );
       if (!isExists) {
         this.wholeBreadcrumb.push(breadc);
+      // console.log('updated nameno', breadc.name);
+
+      } else if (isExists.name !== breadc.name) {
+      isExists.name = breadc.name; // update the name
+      // console.log('updated name', isExists.name, breadc.name);
       }
     }
 

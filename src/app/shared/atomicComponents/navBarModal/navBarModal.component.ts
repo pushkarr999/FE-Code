@@ -171,7 +171,7 @@ export class NavBarModalComponent implements OnInit, AfterViewInit {
     // for (let ids in existingIds) {
     //   idsForQuery.push(existingIds[ids]);
     // }
-    this.query = `dbConfig.source eq 'navbars' and fType in [12] and state eq 0 `;
+    this.query = `dbConfig.source eq 'navbars' and fType in [12] and state eq 0 and dbConfig.dbType eq 0`;
     // if (idsForQuery.length > 0) {
     //   this.query += `and _id nin [${idsForQuery
     //     .map((id) => `'${id}'`)
