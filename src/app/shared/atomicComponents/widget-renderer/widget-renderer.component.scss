@@ -268,8 +268,9 @@
   // border-radius: 4px;
 }
 .widgetContainer .kebabMenu {
-  display: none;
+  display: block;
   margin-right: 8px;
+  pointer-events: auto !important;
   // margin-top: 8px;
 }
 

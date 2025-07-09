@@ -2258,6 +2258,7 @@ export class WidgetRendererComponent implements AfterViewInit, OnDestroy {
     this.ctaListener = this.commonService
       .getCtaListener()
       .subscribe((ctaData: any) => {
+        
         if (ctaData.cta) {
           if (ctaData.cta['click']?.type == 0) {
             this.ctaFunctionCaller(ctaData);

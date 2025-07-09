@@ -4,12 +4,18 @@
   [customStyle]="element"
   [ngStyle]="{
     'padding-bottom': numberOfChilds == 0 && !magicModeEnabled ? '4px' : null,
-    'align-content': !(
+    'align-items': !(
       element !== undefined &&
       (formType?.length !== 0 || formType == undefined)
     )
       ? 'center'
       : null,
+    'display': !(
+    element !== undefined &&
+    (formType?.length !== 0 || formType == undefined)
+  )
+    ? 'flex'
+    : null,
   }"
 >
   <div

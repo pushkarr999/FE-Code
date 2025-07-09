@@ -282,8 +282,8 @@ export class CanvasComponent implements OnInit, OnDestroy, AfterViewInit {
     this.grid.on('dragstart', (event, el) => {
       // el.style.cursor = 'move';
       const element = document.getElementById(el.id);
-      this.renderer.setStyle(element, 'cursor', `move`);
-      console.log('el', element);
+      this.renderer.setStyle(element, 'cursor', `grabbing !important`);
+      console.log('elementtttt in canvas ', element, event, el);
     });
     this.grid.on('dragstop', (event, el) => {
       // el.style.cursor = '';

@@ -528,36 +528,40 @@ export class DetailViewComponent implements OnInit, OnDestroy {
 
                 setTimeout(() => {
                   console.log('CONTSINER ', element.value);
-                  if (element?.value?.includes('00000001')) {
+                  if (element?.value?.includes('00000001')&&emailTemplateForm) {
                     emailTemplateForm['1240'].isVisible = true;
-                  } else {
+                  } else {if(emailTemplateForm)
                     emailTemplateForm['1240'].isVisible = false;
                   }
-                  if (element?.value?.includes('00000002')) {
+                  if (element?.value?.includes('00000002')&&smstemplateForm) {
                     smstemplateForm['1240'].isVisible = true;
                   } else {
+                    if(smstemplateForm)
                     smstemplateForm['1240'].isVisible = false;
                   }
 
-                  if (element?.value?.includes('00000003')) {
+                  if (element?.value?.includes('00000003')&&updateForm) {
                     updateForm['1240'].isVisible = true;
                   } else {
+                    if(updateForm)
                     updateForm['1240'].isVisible = false;
                   }
 
-                  if (element?.value?.includes('00000004')) {
+                  if (element?.value?.includes('00000004')&&createForm) {
                     createForm['1240'].isVisible = true;
                   } else {
+                    if(createForm)
                     createForm['1240'].isVisible = false;
                   }
-                  if (element?.value?.includes('00000005')) {
+                  if (element?.value?.includes('00000005')&&runCodeForm) {
                     runCodeForm['1240'].isVisible = true;
                   } else {
+                    if(runCodeForm)
                     runCodeForm['1240'].isVisible = false;
                   }
-                  if (element?.value?.includes('00000006')) {
+                  if (element?.value?.includes('00000006')&& whatsappTemplateForm) {
                     whatsappTemplateForm['1240'].isVisible = true;
-                  } else {
+                  } else {if(whatsappTemplateForm)
                     whatsappTemplateForm['1240'].isVisible = false;
                   }
                   this.commonService.setHardCodeAffected({
@@ -1311,6 +1315,13 @@ export class DetailViewComponent implements OnInit, OnDestroy {
 
                 resExpr1Fields['1240'].fValue = false;
                 resExpr1Fields.fValue = false;
+                if(element.value==null){
+                  resExpr1Fields.edit.isEditable=false
+                  resExpr1Fields['1240'].edit.isEditable=false
+                }else{
+                  resExpr1Fields.edit.isEditable=true
+                  fieldId.edit.isEditable=true
+                }
                 this.commonService.setHardCodeAffected({
                   type: 'valuechange',
                   value: false,
@@ -1599,6 +1610,7 @@ export class DetailViewComponent implements OnInit, OnDestroy {
               } else {
                 fieldDType.edit.isEditable = false;
                 fieldFilters.edit.isEditable = false;
+                resExpr1Fields.edit.isEditable=false
                 fieldParams.edit.isEditable = false;
                 fieldFields.edit.isEditable = false;
                 fieldDataType.edit.isEditable = false;
@@ -1986,6 +1998,13 @@ export class DetailViewComponent implements OnInit, OnDestroy {
 
                 resExpr1Fields['1240'].fValue = false;
                 resExpr1Fields.fValue = false;
+                if(element.value==null){
+                  resExpr1Fields.edit.isEditable=false
+                  resExpr1Fields['1240'].edit.isEditable=false
+                }else{
+                  resExpr1Fields.edit.isEditable=true
+                  fieldId.edit.isEditable=true
+                }
                 this.commonService.setHardCodeAffected({
                   type: 'valuechange',
                   value: false,
@@ -2328,6 +2347,8 @@ export class DetailViewComponent implements OnInit, OnDestroy {
                 }
               } else {
                 fieldDType.edit.isEditable = false;
+                resExpr1Fields.edit.isEditable=false
+                // fieldId.edit.isEditable=false
                 // fieldFilters.edit.isEditable = false;
                 fieldParams.edit.isEditable = false;
                 // fieldFields.edit.isEditable = false;
@@ -2835,6 +2856,10 @@ export class DetailViewComponent implements OnInit, OnDestroy {
                 this.genericGridsterPolicy['body'],
                 `resExpr1`
               );
+              let isExpr1Fields = findObjectByKey(
+                this.genericGridsterPolicy['body'],
+                `isExpr1`
+              );
               let resIdField = findObjectByKey(
                 this.genericGridsterPolicy['body'],
                 `resId1`
@@ -2846,9 +2871,15 @@ export class DetailViewComponent implements OnInit, OnDestroy {
                 resExpr1Fields.edit.isEditable = element.value;
                 resExpr1Fields['1240'].edit.isEditable = element.value;
               }
-              if (resIdField) {
-                resIdField.edit.isEditable = !element.value;
-                resIdField['1240'].edit.isEditable = !element.value;
+              if (resIdField && isExpr1Fields) {
+                if(isExpr1Fields.edit.isEditable){
+                  resIdField.edit.isEditable = !element.value;
+                  resIdField['1240'].edit.isEditable = !element.value;
+
+                }else{
+                  resIdField.edit.isEditable = false;
+                  resIdField['1240'].edit.isEditable = false;
+                }
               }
               // resExpr1Fields = structuredClone(resExpr1Fields);
               console.log('$toggle ResExpr1 ', resExpr1Fields);
@@ -6555,6 +6586,7 @@ export class DetailViewComponent implements OnInit, OnDestroy {
 
   globalSubmit(element: FieldInterface) {
     const formValue = this.commonService.getGlobalFormValue();
+    console.log("These are the global form values", structuredClone(formValue))
     const differingValue = getNewValuesForDifferingKeys(
       formValue.oldValue,
       formValue.newValue
@@ -6586,12 +6618,6 @@ export class DetailViewComponent implements OnInit, OnDestroy {
         const foundField = matchingFields.find((item: any) => item[key]);
         if (foundField) {
           let policyItem = foundField[key];
-          console.log(
-            'Global Submit has been called',
-            formValue,
-            structuredClone(policyItem),
-            structuredClone(differingValue)
-          );
           errorMsg = fieldValidationAccordingToValueType(
             policyItem,
             differingValue,
@@ -6735,7 +6761,7 @@ export class DetailViewComponent implements OnInit, OnDestroy {
           this.setBodyLoaderFalse();
           this.snackBar.openFromComponent(
             ToasterComponent,
-            showAPIStatus([], '')
+            showAPIStatus([], error?.error?.data?.[0]?.message)
           );
         }
       );

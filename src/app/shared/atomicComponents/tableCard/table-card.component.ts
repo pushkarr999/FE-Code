@@ -3571,6 +3571,7 @@ export class TableCardComponent {
   isHardwareFormDisable!: boolean;
   paginationFvalueSubscription!: Subscription;
   getTableCardValueChangesSubscription: Subscription;
+  collection!: any;
 
   constructor(
     private commonService: CommonService,
@@ -3702,6 +3703,11 @@ export class TableCardComponent {
         if (params['resourceId'] != undefined) {
           this.resourceId = params['resourceId'];
         }
+
+        if(params['collection'] != undefined){
+          this.collection = params['collection'];
+        }
+
 
         if (params['collectionId'] != undefined) {
           this.collectionId = params['collectionId'];
@@ -4327,10 +4333,25 @@ export class TableCardComponent {
             field.name = this.element.name;
           }
         }
+
+        //THIS IS JUST FOR ORGS AOO - TEMPORRARY
+        let count = 0;
+        if(result.result.data.orgs){
+          for(let org of result.result.data.orgs){
+            if(org.idx == null || org.idx == undefined){
+              org['idx'] = count;
+              count += 1
+            }
+          }
+
+        }
+
         //store data for pagination
         this.fields = structuredClone(result.result.fields);
         this.fieldView = structuredClone(result.result.fieldView);
         this.data = structuredClone(result.result.data);
+
+        
         let editModeToggle = {};
         let headerKeys = Object.keys(this.gridstackPolicy['header']);
         let paginatorValue;
@@ -6309,6 +6330,8 @@ export class TableCardComponent {
             columnPolicy['1240'].valRepresentation = readRepresentation;
           }
         }
+        
+        // console.log('columnPolicy', columnPolicy);
       });
     }
     // setTimeout(() => {

@@ -242,7 +242,7 @@ export class TableGroupByComponent {
                         );
                         // row = rowValue; why? its causing issues in affected
                       }
-                      console.log(row, 'HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH');
+                      // console.log(row, 'HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH');
                       return row;
                     });
                     group.childs.data = tableField.fValue;
@@ -585,7 +585,7 @@ export class TableGroupByComponent {
                       this.childs[ch]['1240'] &&
                       this.childs[ch]['1240'].isVisible
                     ) {
-                      const id = `${this.childs[ch].fieldviews_id}${this.childs[ch]._id}${group.childs.parentValue}groupby`;
+                      const id = `${this.childs[ch].fieldviews_id}${this.childs[ch]._id}${group.childs?.parentValue}groupby`;
                       const rowItem = document.getElementById(id);
 
                       if (!!rowItem) {

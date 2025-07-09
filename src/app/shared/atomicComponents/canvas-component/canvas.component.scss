@@ -139,7 +139,7 @@
   background-color: #e7f5e9;
 }
 .cropping:hover .borderbirder {
-  // cursor: move;
+  cursor: grab;
   position: relative;
   border: 2px solid rgba(0, 102, 255, 0.6);
   box-shadow: 0 0 4px rgba(0, 102, 255, 0.4);
@@ -148,13 +148,13 @@
 .cropping:hover .borderbirder::before {
   content: "";
   position: absolute;
+  // cursor: move;
   top: 0;
   left: 0;
   right: 0;
   bottom: 0;
   pointer-events: none;
-  background:
-    linear-gradient(#2962ff 0 0) top left,
+  background: linear-gradient(#2962ff 0 0) top left,
     linear-gradient(#2962ff 0 0) top center,
     linear-gradient(#2962ff 0 0) top right,
     linear-gradient(#2962ff 0 0) center left,
@@ -164,18 +164,27 @@
     linear-gradient(#2962ff 0 0) bottom right;
   background-size: 8px 8px;
   background-repeat: no-repeat;
-  background-position:
-    top left,
-    top center,
-    top right,
-    center left,
-    center right,
-    bottom left,
-    bottom center,
-    bottom right;
+  background-position: top left, top center, top right, center left,
+    center right, bottom left, bottom center, bottom right;
   z-index: 1;
 }
+.cropping:hover {
+  cursor: grab !important;
+}
+.cropping:active {
+  cursor: grabbing !important;
+  z-index: 100000;
+}
 
+.cropping:hover * {
+  cursor: inherit !important;
+  pointer-events: none !important;
+}
+
+.cropping:hover .borderbirder {
+  pointer-events: auto !important;
+  
+}
 // .cropping:hover .borderbirder::before {
 //   content: '';
 //   position: absolute;

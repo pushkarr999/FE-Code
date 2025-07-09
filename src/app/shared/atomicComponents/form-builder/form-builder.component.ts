@@ -1681,14 +1681,12 @@ export class FormBuilderComponent implements OnInit, OnChanges {
         let formValue = this.commonService.getGlobalFormValue().oldValue;
         const newValue = mergeArrayOfObjects(structuredClone(value));
         const oldValue = formValue[this.element.key];
-        const returnValue = getPartialEditValue(newValue, oldValue);
-        console.log(
-          'Setting global form value after updating form',
-          structuredClone(returnValue)
-          // structuredClone(oldValue),
-          // structuredClone(newValue)
-          // structuredClone(this.element),
-        );
+        const returnValue = structuredClone(newValue)
+        // const returnValue = getPartialEditValue(newValue, oldValue);
+        // console.log(
+        //   'Setting global form value after updating form',
+        //   structuredClone(returnValue),structuredClone(newValue),structuredClone(oldValue)
+        // );
         //LOGIC FOR EXCLUDING ALREADY UPDATED DATA FROM MODALS
         // let updatedModalData=this.commonService.getModalUpdateData()
         // if(updatedModalData&&updatedModalData!=undefined){
@@ -3582,13 +3580,13 @@ export class FormBuilderComponent implements OnInit, OnChanges {
       );
       const oldValue = mergeArrayOfObjects(this.oldValue);
       const returnValue = getPartialEditValue(newValue, oldValue);
-      console.log(
-        'this is the form value changed ',
-        oldValue,
-        returnValue,
-        setOldValue,
-        newValue
-      );
+      // console.log(
+      //   'this is the form value changed ',
+      //   oldValue,
+      //   returnValue,
+      //   setOldValue,
+      //   newValue,structuredClone(this.fieldsFormArray.value)
+      // );
       item.fValue = returnValue;
 
       //! HARDCODE CHANGE AFTERWARDS
@@ -3824,12 +3822,14 @@ export class FormBuilderComponent implements OnInit, OnChanges {
         if (this.element.readSource === FORM_READ_SOURCE['HARDWARE']) {
           this.commonService.setHardwareFormDisable(false);
         }
+        
+        // console.log('Error in updateAPI', error);
         this.isLoading = false;
         this.isSaveClicked = false;
         this.isFetchClicked = false;
         this.snackBar.openFromComponent(
           ToasterComponent,
-          showAPIStatus([], 'An error occured', 'Update')
+          showAPIStatus([], error?.error?.data?.[0]?.message, 'Update')
         );
       }
     );

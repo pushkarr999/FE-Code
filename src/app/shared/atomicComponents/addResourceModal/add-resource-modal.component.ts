@@ -689,6 +689,7 @@ export class AddRecourceModalComponent {
   }
 
   onChecked(element: any) {
+    // console.log('This is the element', element, this.data);
     //different expected behaviours for relational modal, existing modal and others
     if (
       (!this.isRelationalModal && !this.isAddExistingModal) ||
@@ -704,6 +705,13 @@ export class AddRecourceModalComponent {
         this.singleSelectedID = element._id;
         element['check'] = true;
         this.singleSelectedElement = element;
+        
+        //setting checkboxes false once something else is selected
+        this.dataSource.forEach((element:any) => {
+          if (element._id != this.singleSelectedElement._id) {
+            element['check'] = false;
+          }
+        });
       }
       this.commonService.setselectElementForAddResource(
         this.singleSelectedElement != null

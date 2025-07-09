@@ -877,7 +877,9 @@ export class MagicDropdownComponent implements OnChanges {
   }
 
   onSelectClick(isOpen: boolean, event: Event) {
-    if (!isOpen) this.isLoading = true;
+    // console.log('checking for open',isOpen, ' event ', event);
+    // if (!isOpen) this.isLoading = true;
+    this.isLoading = true;
   }
 
   getFields() {
@@ -997,7 +999,7 @@ export class MagicDropdownComponent implements OnChanges {
           name: 1,
           limit: 'listTable limit 6',
           skip: 'listTable skip 0',
-          [(this.element as any)['relation.queryKey'].key]: 1,
+          [(this.element as any)['relation.queryKey']?.key]: 1,
         },
         paginator: { _id: 1 },
       },

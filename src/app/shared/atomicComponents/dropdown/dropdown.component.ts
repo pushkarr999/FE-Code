@@ -1283,7 +1283,7 @@ export class DropdownComponent
             formValue['newValue'].column?.hasOwnProperty('paramVal') ||
             formValue['newValue'].values123?.hasOwnProperty('paramVal')
           ) {
-            console.log('new form value report ');
+            console.log('new form value report ',newFormValue);
             parameterId = newFormValue;
           } else if (oldFormValue) {
             console.log('Old form value report ', oldFormValue);

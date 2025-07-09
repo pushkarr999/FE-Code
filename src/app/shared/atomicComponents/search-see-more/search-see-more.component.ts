@@ -381,6 +381,13 @@ export class SearchSeeMoreComponent {
       if (this.data && this.data.data && this.data.data.selectedOption)
         this.data.data.selectedOption.check = true;
 
+      //setting checkboxes false once something else is selected
+        this.dataSource.forEach((element:any) => {
+          if (element._id != this.singleSelectedElement._id) {
+            element['check'] = false;
+          }
+        });
+
       this.chipElement.fValue = 1;
     }
 

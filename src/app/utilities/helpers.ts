@@ -3372,10 +3372,10 @@ export function getPartialEditValue(
             returnValue[key] = formFields[key];
           }
         } else if (
-          formFields[key] !== validationValue[key] ||
-          typeof formFields[key] == 'boolean'
+          formFields[key] !== validationValue[key] 
           //! WHY WAS THIS ADDED??
         ) {
+          // console.log("These are the validation and form fields in helpers", formFields[key], validationValue[key])
           returnValue[key] = formFields[key];
         } else if (formFields[key] == null && validationValue[key] != null) {
           returnValue[key] = formFields[key];
