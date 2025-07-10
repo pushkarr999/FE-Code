@@ -4778,7 +4778,8 @@ export function fixLayoutWithScreenSize(
   rowsBasedOnValRepresentation: { [key: number]: any },
   screenSize: string, // Accept screen size as input
   isMagicEnabled: boolean, //Is Magic Mode enabled
-  commonService: any = null
+  commonService: any = null,
+  isHorizantal: boolean = true
 ): {
   updatedLayout: any;
   changedElements: any[];
@@ -4942,8 +4943,11 @@ export function fixLayoutWithScreenSize(
 
       element.layout.y = currentY[element.layout.x];
 
-      maxHeight[element.layout.x] = maxHeight[element.layout.x] + totalRows;
-      currentY[element.layout.x] = currentY[element.layout.x] + totalRows;
+      maxHeight[isHorizantal ? element.layout.x : 0] =
+        maxHeight[isHorizantal ? (isHorizantal ? element.layout.x : 0) : 0] +
+        totalRows;
+      currentY[isHorizantal ? element.layout.x : 0] =
+        currentY[isHorizantal ? element.layout.x : 0] + totalRows;
     } else if (element.layout.cols == 2) {
       let childRows = element.layout.rows;
       let extraRowForMagicMode = isMagicEnabled ? 2 : 0;
@@ -4995,9 +4999,11 @@ export function fixLayoutWithScreenSize(
 
       element.layout.y = currentY[element.layout.x];
 
-      maxHeight[element.layout.x] = maxHeight[element.layout.x] + totalRows;
+      maxHeight[isHorizantal ? element.layout.x : 0] =
+        maxHeight[isHorizantal ? element.layout.x : 0] + totalRows;
 
-      currentY[element.layout.x] = currentY[element.layout.x] + totalRows;
+      currentY[isHorizantal ? element.layout.x : 0] =
+        currentY[isHorizantal ? element.layout.x : 0] + totalRows;
     } else if (rowConfig?.ignoreElement) {
       //if ignoreElement then directly use original layouts
       let childRows = element.layout.rows;
@@ -5012,9 +5018,11 @@ export function fixLayoutWithScreenSize(
       //a buffer of 2 is added
       const totalRows = Math.ceil(childRows) + extraRowForMagicMode + 2;
 
-      maxHeight[element.layout.x] = maxHeight[element.layout.x] + totalRows;
+      maxHeight[isHorizantal ? element.layout.x : 0] =
+        maxHeight[isHorizantal ? element.layout.x : 0] + totalRows;
 
-      currentY[element.layout.x] = currentY[element.layout.x] + totalRows;
+      currentY[isHorizantal ? element.layout.x : 0] =
+        currentY[isHorizantal ? element.layout.x : 0] + totalRows;
     }
   }
 

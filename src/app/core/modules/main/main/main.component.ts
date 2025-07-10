@@ -5,7 +5,13 @@ import {
   OverlayRef,
 } from '@angular/cdk/overlay';
 import { ComponentPortal } from '@angular/cdk/portal';
-import { Component, ComponentRef, HostListener } from '@angular/core';
+import {
+  Component,
+  ComponentRef,
+  ElementRef,
+  HostListener,
+  ViewChild,
+} from '@angular/core';
 import { MatSnackBar } from '@angular/material/snack-bar';
 import { ActivatedRoute, Router } from '@angular/router';
 import { CustomTooltipComponent } from 'src/app/shared/atomicComponents/customTooltip/custom-tooltip.component';
@@ -41,6 +47,7 @@ import {
   JWT_EXPIRED,
   UNAUTHORIZED,
 } from 'src/app/utilities/constants/statusCode';
+import { MatDrawer } from '@angular/material/sidenav';
 
 @Component({
   selector: 'app-main',
@@ -53,6 +60,8 @@ export class MainComponent {
   isFullScreen: boolean = false;
   fullScreenSubscription!: Subscription;
   navlistInit: number = 0;
+  @ViewChild('drawer') sideNavbar!: MatDrawer;
+
   constructor(
     private commonService: CommonService,
     private _overlay: Overlay,
@@ -221,6 +230,7 @@ export class MainComponent {
           CTA_TYPE_ENUM[element?.cta['click']?.type] === 'ROUTE' &&
           !this.magicModeEnabled
         ) {
+          this.sideNavbar?.close();
           const dashboardChanged = this.commonService.getDashboardChanged();
           if (dashboardChanged) {
             // this.commonService.setDashboardChanged(false);
@@ -386,7 +396,10 @@ export class MainComponent {
                 }
                 this.setBreadCrumb(element, url, queryParams);
                 element['stroke'] = true;
-              } else if (element?.cta?.['click']?.detail?.data.params.resourceId == 'addRecord') {
+              } else if (
+                element?.cta?.['click']?.detail?.data.params.resourceId ==
+                'addRecord'
+              ) {
                 let poppedItems: BreadcrumbInterface[] = [];
                 //push 'Add Record' to breadcrumb
                 this.setBreadCrumb(
@@ -397,7 +410,7 @@ export class MainComponent {
                 );
                 // {} as BreadcrumbInterface[]
               } else {
-                console.log()
+                console.log();
                 let poppedItems: BreadcrumbInterface[] = JSON.parse(
                   sessionStorage.getItem('poppedItem') as string
                 );

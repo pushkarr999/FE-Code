@@ -4,6 +4,8 @@ import {
   OnInit,
   ElementRef,
   ViewChild,
+  AfterViewInit,
+  HostListener,
 } from '@angular/core';
 import { MatDialog } from '@angular/material/dialog';
 import { MatSnackBar, MatSnackBarRef } from '@angular/material/snack-bar';
@@ -27,6 +29,7 @@ import {
   HARDCODE_AFFECTED,
   WIDGET_AFFECTED_KEYS,
   FORM_KEYS_FOR_WIDGET_AFFECTED,
+  CONTAINER_BREAKPOINT,
 } from 'src/app/utilities/constants/constants';
 import {
   addAffectee,
@@ -82,7 +85,7 @@ import {
   templateUrl: './detail-view.component.html',
   styleUrls: ['./detail-view.component.scss'],
 })
-export class DetailViewComponent implements OnInit, OnDestroy {
+export class DetailViewComponent implements OnInit, OnDestroy, AfterViewInit {
   headerGrid: string = "'name . . . . . fetch save'";
   tableData: { [key: string]: any } = {};
   sfgData: any = {
@@ -206,7 +209,7 @@ export class DetailViewComponent implements OnInit, OnDestroy {
     },
   };
   viewMapType!: string;
-
+  isHorizontal: boolean = true;
   //this variable stores other viewmaps that are present within current viewMap
   otherViewMapsMappedAgainstFieldId: any = {};
 
@@ -242,6 +245,7 @@ export class DetailViewComponent implements OnInit, OnDestroy {
   gridInits: number = 0;
   numberOfGridsForLoaderInit: number = 0;
   @ViewChild('bodyContainer') bodyContainer!: ElementRef;
+  @ViewChild('detailViewComponent') detailViewComponent!: ElementRef;
   foundValueTypeField: any;
   commonReadSource!: number;
   typeReadSource!: number;
@@ -251,6 +255,25 @@ export class DetailViewComponent implements OnInit, OnDestroy {
       this.resourceId,
       this.socketConnected
     );
+  }
+  ngAfterViewInit(): void {
+    this.isHorizontal = window.innerWidth > CONTAINER_BREAKPOINT + 20; //20 for margin
+    //   this.detailViewComponent?.nativeElement?.getBoundingClientRect()?.width >
+    //   CONTAINER_BREAKPOINT + 20; //20 for margin
+    console.log(
+      'detailViewComponentdetailViewComponent ',
+      window.innerWidth,
+      // this.detailViewComponent.nativeElement.getBoundingClientRect().width,
+      this.isHorizontal
+    );
+  }
+  @HostListener('window:resize', ['$event'])
+  onResize(event: any) {
+    this.isHorizontal = window.innerWidth > CONTAINER_BREAKPOINT + 20; //20 for margin
+    // this.detailViewComponent?.nativeElement?.getBoundingClientRect()?.width >
+    // CONTAINER_BREAKPOINT + 20; //20 for margin
+    this.restoreLayoutOfTypePolicy();
+    this.restoreLayoutOfGenericPolicy();
   }
   ngOnInit(): void {
     //clear viewmap hashmap
@@ -3387,7 +3410,8 @@ export class DetailViewComponent implements OnInit, OnDestroy {
                 rowsBasedOnValRepresentation,
                 '1240',
                 isMagicEnabled,
-                this.commonService
+                this.commonService,
+                this.isHorizontal
               );
               const maxHeight = Math.max(
                 output.maxHeight[0],
@@ -3442,7 +3466,8 @@ export class DetailViewComponent implements OnInit, OnDestroy {
                 rowsBasedOnValRepresentation,
                 '1240',
                 isMagicEnabled,
-                this.commonService
+                this.commonService,
+                this.isHorizontal
               );
               const maxHeight = Math.max(
                 output.maxHeight[0],
@@ -3503,7 +3528,8 @@ export class DetailViewComponent implements OnInit, OnDestroy {
                 rowsBasedOnValRepresentation,
                 '1240',
                 isMagicEnabled,
-                this.commonService
+                this.commonService,
+                this.isHorizontal
               );
               const maxHeight = Math.max(
                 output.maxHeight[0],
@@ -3557,7 +3583,8 @@ export class DetailViewComponent implements OnInit, OnDestroy {
                 rowsBasedOnValRepresentation,
                 '1240',
                 isMagicEnabled,
-                this.commonService
+                this.commonService,
+                this.isHorizontal
               );
               const maxHeight = Math.max(
                 output.maxHeight[0],
@@ -3622,7 +3649,8 @@ export class DetailViewComponent implements OnInit, OnDestroy {
                 rowsBasedOnValRepresentation,
                 '1240',
                 isMagicEnabled,
-                this.commonService
+                this.commonService,
+                this.isHorizontal
               );
               const maxHeight = Math.max(
                 output.maxHeight[0],
@@ -3677,7 +3705,8 @@ export class DetailViewComponent implements OnInit, OnDestroy {
                 rowsBasedOnValRepresentation,
                 '1240',
                 isMagicEnabled,
-                this.commonService
+                this.commonService,
+                this.isHorizontal
               );
               const maxHeight = Math.max(
                 output.maxHeight[0],
@@ -3711,7 +3740,8 @@ export class DetailViewComponent implements OnInit, OnDestroy {
                 rowsBasedOnValRepresentation,
                 '1240',
                 isMagicEnabled,
-                this.commonService
+                this.commonService,
+                this.isHorizontal
               );
               const maxHeight = Math.max(
                 output.maxHeight[0],
@@ -3747,7 +3777,8 @@ export class DetailViewComponent implements OnInit, OnDestroy {
                 rowsBasedOnValRepresentation,
                 '1240',
                 isMagicEnabled,
-                this.commonService
+                this.commonService,
+                this.isHorizontal
               );
               const maxHeight = Math.max(
                 output.maxHeight[0],
@@ -3851,7 +3882,8 @@ export class DetailViewComponent implements OnInit, OnDestroy {
                 rowsBasedOnValRepresentation,
                 '1240',
                 isMagicEnabled,
-                this.commonService
+                this.commonService,
+                this.isHorizontal
               );
               const maxHeight = Math.max(
                 output.maxHeight[0],
@@ -3906,7 +3938,8 @@ export class DetailViewComponent implements OnInit, OnDestroy {
                 rowsBasedOnValRepresentation,
                 '1240',
                 isMagicEnabled,
-                this.commonService
+                this.commonService,
+                this.isHorizontal
               );
               const maxHeight = Math.max(
                 output.maxHeight[0],
@@ -3940,7 +3973,8 @@ export class DetailViewComponent implements OnInit, OnDestroy {
                 rowsBasedOnValRepresentation,
                 '1240',
                 isMagicEnabled,
-                this.commonService
+                this.commonService,
+                this.isHorizontal
               );
               const maxHeight = Math.max(
                 output.maxHeight[0],
@@ -3993,7 +4027,8 @@ export class DetailViewComponent implements OnInit, OnDestroy {
                 rowsBasedOnValRepresentation,
                 '1240',
                 isMagicEnabled,
-                this.commonService
+                this.commonService,
+                this.isHorizontal
               );
               const maxHeight = Math.max(
                 output.maxHeight[0],
@@ -4069,7 +4104,8 @@ export class DetailViewComponent implements OnInit, OnDestroy {
                 rowsBasedOnValRepresentation,
                 '1240',
                 isMagicEnabled,
-                this.commonService
+                this.commonService,
+                this.isHorizontal
               );
               const maxHeight = Math.max(
                 output.maxHeight[0],
@@ -4123,7 +4159,8 @@ export class DetailViewComponent implements OnInit, OnDestroy {
                 rowsBasedOnValRepresentation,
                 '1240',
                 isMagicEnabled,
-                this.commonService
+                this.commonService,
+                this.isHorizontal
               );
               const maxHeight = Math.max(
                 output.maxHeight[0],
@@ -4157,7 +4194,8 @@ export class DetailViewComponent implements OnInit, OnDestroy {
                 rowsBasedOnValRepresentation,
                 '1240',
                 isMagicEnabled,
-                this.commonService
+                this.commonService,
+                this.isHorizontal
               );
               const maxHeight = Math.max(
                 output.maxHeight[0],
@@ -4209,7 +4247,8 @@ export class DetailViewComponent implements OnInit, OnDestroy {
                 rowsBasedOnValRepresentation,
                 '1240',
                 isMagicEnabled,
-                this.commonService
+                this.commonService,
+                this.isHorizontal
               );
               const maxHeight = Math.max(
                 output.maxHeight[0],
@@ -5940,7 +5979,8 @@ export class DetailViewComponent implements OnInit, OnDestroy {
         rowsBasedOnValRepresentation,
         '1240',
         isMagicEnabled,
-        this.commonService
+        this.commonService,
+        this.isHorizontal
       );
       const maxHeight = Math.max(output.maxHeight[0], output.maxHeight[1]);
       containerObject['1240'].layout.rows = Math.ceil(maxHeight * 1.5) + 3;
@@ -5966,7 +6006,8 @@ export class DetailViewComponent implements OnInit, OnDestroy {
           rowsBasedOnValRepresentation,
           '1240',
           isMagicEnabled,
-          this.commonService
+          this.commonService,
+          this.isHorizontal
         );
         const maxHeight = Math.max(output.maxHeight[0], output.maxHeight[1]);
         containerObject['1240'].layout.rows = Math.ceil(maxHeight * 1.5) + 5;
@@ -7083,7 +7124,8 @@ export class DetailViewComponent implements OnInit, OnDestroy {
                 rowsBasedOnValRepresentation,
                 '1240',
                 isMagicEnabled,
-                this.commonService
+                this.commonService,
+                this.isHorizontal
               );
               const maxHeight = Math.max(
                 output.maxHeight[0],
@@ -7133,7 +7175,8 @@ export class DetailViewComponent implements OnInit, OnDestroy {
                 rowsBasedOnValRepresentation,
                 '1240',
                 isMagicEnabled,
-                this.commonService
+                this.commonService,
+                this.isHorizontal
               );
               const maxHeight = Math.max(
                 output.maxHeight[0],
@@ -7280,7 +7323,8 @@ export class DetailViewComponent implements OnInit, OnDestroy {
         (crumb.url != lastCrumb.url &&
           crumb.params.collectionId == lastCrumb.params.collectionId) ||
         (crumb.url == lastCrumb.url &&
-        crumb.params.collectionId == lastCrumb.params.collectionId && crumb.name != lastCrumb.name)
+          crumb.params.collectionId == lastCrumb.params.collectionId &&
+          crumb.name != lastCrumb.name)
       ) {
         console.log('Detail component.ts common else inside if stasified');
         if (
@@ -7290,7 +7334,8 @@ export class DetailViewComponent implements OnInit, OnDestroy {
           (lastCrumb.params.collectionId != crumb.params.collectionId &&
             lastCrumb.params.tabId != crumb.params.tabId) ||
           (crumb.url == lastCrumb.url &&
-          crumb.params.collectionId == lastCrumb.params.collectionId && crumb.name != lastCrumb.name)
+            crumb.params.collectionId == lastCrumb.params.collectionId &&
+            crumb.name != lastCrumb.name)
         ) {
           this.breadcrumb.pop();
         }

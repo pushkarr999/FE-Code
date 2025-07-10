@@ -18,6 +18,7 @@ import { Component, Input, Renderer2, SimpleChanges } from '@angular/core';
 import { CommonService } from 'src/app/core/commonServices/common.service';
 import {
   ALLOWED_PLACEHOLDER,
+  CONTAINER_BREAKPOINT,
   CONTAINER_FIELDS,
   GRID_TYPES,
   NEW_COMPONENT_DATA,
@@ -197,7 +198,11 @@ export class ContainerComponent {
         },
         //resizable: {
         // handles: 'e, se, s, sw, w',
-        //},
+        //}
+        columnOpts: {
+          breakpoints: [{ w: CONTAINER_BREAKPOINT, c: 1 }],
+          // breakpointForWindow: true,
+        },
       };
       this.grid = GridStack.init(this.rowOptions, element);
       this.grid.column(2, 'none');
@@ -1174,6 +1179,16 @@ export class ContainerComponent {
         }
       });
     }
+    let lastCols = this.grid.getColumn();
+    console.log('Breakpoint crossed! Now ', lastCols);
+    this.grid.on('resize', (e, el) => {
+      const cols = this.grid.getColumn();
+      console.log('Breakpoint crossed! Now', cols, 'cols');
+      if (cols !== lastCols) {
+        lastCols = cols;
+        // Your custom logic here
+      }
+    });
   }
 
   //This function updates the x manually of all forms beneath dropped form

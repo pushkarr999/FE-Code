@@ -11,6 +11,7 @@
   background: #ffffff;
   z-index: 101;
 }
+
 .fullScreenBody {
   width: 100% !important;
 }
@@ -65,6 +66,29 @@
       background-color: var(--magic-toolbar-background-color);
       height: 50%;
     }
+  }
+}
+.sideNavContainer {
+  width: 100vw;
+  height: 100dvh;
+}
+.verticalNavbarHamburger {
+  display: none;
+}
+@media (max-width: 1000px) {
+  .verticalNavbarHamburger {
+    display: block;
+    position: absolute;
+    z-index: 2;
+    box-shadow: 0px 0px 4px 0px #00000014;
+    cursor: pointer;
+    left: 20px;
+  }
+  .navBarContainer {
+    width: 0rem;
+  }
+  .bodyContainer {
+    width: 100%;
   }
 }
 .backdropClass {

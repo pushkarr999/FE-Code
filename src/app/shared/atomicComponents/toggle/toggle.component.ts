@@ -50,6 +50,9 @@ export class ToggleComponent
   @Input() insideTableCard: boolean = false;
   @Input() rowId!: number;
   @Input() tableId!: string;
+  @Input() inHeader: boolean = false;
+  @Input() hideInVertical: boolean = false;
+
   tableCardAffectedChangesSubscription!: Subscription;
   tooltipText: any = '';
 

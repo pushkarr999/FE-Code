@@ -42,6 +42,8 @@ export class ButtonComponent implements OnDestroy {
   @Input() tableId!: string;
   @Input() showLoader!: boolean;
   @Input() dontCheckMagicMode: boolean = false;
+  @Input() inHeader: boolean = false;
+  @Input() hideInVertical: boolean = false;
   tableCardAffectedChangesSubscription!: Subscription;
   @ViewChild('labelContent') labelContent!: ElementRef;
   tooltipText: any = '';

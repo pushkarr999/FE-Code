@@ -402,6 +402,7 @@ export const DETAIL_FIELDVIEW: any = {
     name: 'Export',
     '1240': {
       valRepresentation: 69,
+      fIcon: 'export',
       visible: {
         isVisible: true,
       },
@@ -501,7 +502,7 @@ export const DETAIL_FIELDVIEW: any = {
       visible: {
         isVisible: true,
       },
-
+      fIcon: 'detailview',
       cta: {
         click: {
           type: 0,

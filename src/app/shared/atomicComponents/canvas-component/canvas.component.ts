@@ -17,6 +17,7 @@ import { Subscription } from 'rxjs';
 import { BackendService } from 'src/app/core/commonServices/backend.service';
 import { CommonService } from 'src/app/core/commonServices/common.service';
 import {
+  CONTAINER_BREAKPOINT,
   DEFAULT_WIDGET_DIMENSIONS_PER_WIDGETTYPE,
   DEFAULT_WIDGET_DIMENSIONS_RESTRICTIONS,
   VAL_REPRESENTATION,
@@ -130,7 +131,7 @@ export class CanvasComponent implements OnInit, OnDestroy, AfterViewInit {
     private backendService: BackendService,
     private snackBar: MatSnackBar,
 
-    private renderer: Renderer2,
+    private renderer: Renderer2
   ) {}
   ngOnInit(): void {
     this.widgetPolicies = this.commonService.getWidgetPolicies();
@@ -151,7 +152,7 @@ export class CanvasComponent implements OnInit, OnDestroy, AfterViewInit {
           this.grid.disable();
           this.commonService.setCanvasState(
             this.toggleElement.key as string,
-            false,
+            false
           );
         }
       });
@@ -244,6 +245,10 @@ export class CanvasComponent implements OnInit, OnDestroy, AfterViewInit {
           },
           resizable: {
             handles: 'se, sw, ne, nw, e, w, n, s',
+          },
+          columnOpts: {
+            breakpoints: [{ w: CONTAINER_BREAKPOINT, c: 1 }],
+            // breakpointForWindow: true,
           },
         };
 
@@ -425,7 +430,7 @@ export class CanvasComponent implements OnInit, OnDestroy, AfterViewInit {
           flattenObj(this.element.childs[key]),
           fields,
           fieldViews,
-          extra,
+          extra
         );
         fieldViews = unflattenObject(fieldViews);
 
@@ -533,7 +538,7 @@ export class CanvasComponent implements OnInit, OnDestroy, AfterViewInit {
     this.editMode = toggleElement.fValue;
     this.commonService.setCanvasState(
       this.element.key as string,
-      toggleElement.fValue,
+      toggleElement.fValue
     );
   }
 

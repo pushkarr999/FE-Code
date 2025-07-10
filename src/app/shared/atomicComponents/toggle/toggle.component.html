@@ -6,8 +6,12 @@
   [customToolTip]="
     element?.edit?.isEditable || magicModeEnabled
       ? ''
-      : (element.disabled_tooltip ?? 'This is non-editable')
+      : element.disabled_tooltip ?? 'This is non-editable'
   "
+  [ngClass]="[
+    inHeader ? 'headerToggle' : '',
+    hideInVertical ? 'hideInVertical' : ''
+  ]"
 >
   <div
     class="labelAndIcon"

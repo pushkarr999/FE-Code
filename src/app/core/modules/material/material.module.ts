@@ -17,7 +17,7 @@ import {
   OwlDateTimeModule,
   OwlNativeDateTimeModule,
 } from '@danielmoncada/angular-datetime-picker';
-
+import { MatSidenavModule } from '@angular/material/sidenav';
 import { MatSnackBarModule } from '@angular/material/snack-bar';
 import { MatSelectModule } from '@angular/material/select';
 import { MatTabsModule } from '@angular/material/tabs';
@@ -41,7 +41,7 @@ import { MatRadioGroup, MatRadioModule } from '@angular/material/radio';
     FormsModule,
     RouterModule,
     MatRadioModule,
-
+    MatSidenavModule,
     MatChipsModule,
     MatDatepickerModule,
     MatNativeDateModule,
@@ -67,7 +67,7 @@ import { MatRadioGroup, MatRadioModule } from '@angular/material/radio';
     MatTableModule,
     FormsModule,
     MatRadioModule,
-
+    MatSidenavModule,
     MatChipsModule,
     MatDatepickerModule,
     MatNativeDateModule,

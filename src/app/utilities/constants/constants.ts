@@ -17,7 +17,7 @@ export const MOBILE_NUM_PATTERN = '^\\d{10}$';
 export const CONFIG = {
   SOCKET_URL: 'https://uatworkflow.eazyiot.in/',
 };
-
+export const CONTAINER_BREAKPOINT = 700;
 export const PASSWORD_PATTERN =
   '^(?=.*[a-z])(?=.*[A-Z])(?=.*\\d)(?=.*[@$!%*?&])[A-Za-z\\d@$!%*?&]{8,24}$';
 export const VIEW_MAP_TYPE: EnumInterface = {

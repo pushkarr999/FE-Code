@@ -29,7 +29,9 @@
       <div
         class="inputAndChip"
         (click)="onMenuOpened()"
-        [matMenuTriggerFor]="element.page_type != 'modal' ? inputMenu : abc"
+        [matMenuTriggerFor]="
+          element.page_type != 'modal' && isHorizontal ? inputMenu : abc
+        "
       >
         <!-- [(ngModel)]="element.fValue" -->
         <div class="chipClass" *ngIf="element.page_type != 'modal'">

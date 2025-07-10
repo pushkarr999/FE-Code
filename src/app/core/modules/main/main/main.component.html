@@ -59,7 +59,23 @@
             <app-magic-navigation></app-magic-navigation>
           </div>
         </div>
-        <router-outlet></router-outlet>
+        <mat-drawer-container class="sideNavContainer" [hasBackdrop]="true">
+          <mat-drawer #drawer [mode]="'over'">
+            <app-navbar
+              *ngIf="!magicModeEnabled"
+              class="navbar"
+              [policy]="navbarPolicy"
+              [magicMode]="magicModeEnabled"
+            ></app-navbar
+          ></mat-drawer>
+          <mat-icon
+            *ngIf="isLoading != true"
+            class="verticalNavbarHamburger"
+            (click)="drawer.toggle()"
+            [svgIcon]="'hamburger'"
+          ></mat-icon>
+          <router-outlet></router-outlet>
+        </mat-drawer-container>
       </div>
     </div>
   </div>

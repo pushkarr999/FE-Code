@@ -24,6 +24,8 @@
   [disabled]="isEditable() ? isEditable() : element['1240']?.disabled"
   color="primary"
   [ngClass]="[
+    inHeader ? 'headerBtn' : '',
+    hideInVertical ? 'hideInVertical' : '',
     ELEMENT_TYPES[elementType] === 'ICON_BUTTON' ? 'closeButtonStroke' : '',
     ELEMENT_TYPES[elementType] === 'ICON_BUTTON' && !element['1240']?.stroke
       ? 'noStroke'
@@ -271,7 +273,8 @@
   [disabled]="element['1240']?.disabled"
   color="primary"
   #menuTrigger="matMenuTrigger"
-  [ngClass]="{
+  [ngClass]="{  'headerBtn':inHeader,
+    'hideInVertical' : hideInVertical,
     'background-color-unset':
       isMagicMode && element['1240'] && !element['1240']?.isVisible,
     blueFilled:

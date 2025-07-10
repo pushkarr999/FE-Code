@@ -24,7 +24,10 @@ import { GridstackComponent } from 'gridstack/dist/angular';
 import { BehaviorSubject, Subject, Subscription, filter } from 'rxjs';
 import { BackendService } from 'src/app/core/commonServices/backend.service';
 import { CommonService } from 'src/app/core/commonServices/common.service';
-import { VAL_REPRESENTATION } from 'src/app/utilities/constants/constants';
+import {
+  CONTAINER_BREAKPOINT,
+  VAL_REPRESENTATION,
+} from 'src/app/utilities/constants/constants';
 import { NOT_FOUND } from 'src/app/utilities/constants/statusCode';
 import {
   getKeysFromViewMap,
@@ -52,6 +55,7 @@ export class FilterComponent {
   collectionId!: string;
   tabId: any;
   abc: any;
+  isHorizontal: boolean = true;
   constructor(
     private backendService: BackendService,
     private renderer: Renderer2,
@@ -965,6 +969,9 @@ export class FilterComponent {
       structuredClone(this.filterPolicy),
       structuredClone(this.viewMap)
     );
+    if (window) {
+      this.isHorizontal = window.innerWidth > CONTAINER_BREAKPOINT;
+    }
     if (this.filterIcon) this.filterIcon.closeMenu();
   }
   ngAfterViewInit() {

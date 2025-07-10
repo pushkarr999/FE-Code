@@ -237,3 +237,13 @@
   fill: var(--primary-color) !important;
   stroke: var(--primary-color) !important;
 }
+@media (max-width: 700px) {
+  .headerBtn {
+    width: auto !important;
+    margin-right: 0 !important;
+    margin-left: 1rem !important;
+    .labelButton {
+      display: none;
+    }
+  }
+}

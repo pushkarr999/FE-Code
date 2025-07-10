@@ -6,7 +6,10 @@
 .mat-mdc-select-arrow-wrapper {
   display: none !important;
 }
-
+.mat-drawer {
+  width: 50%;
+  max-width: 15.75rem;
+}
 .mat-form-field-disabled {
   .mat-mdc-select-placeholder {
     color: #dee2e6;

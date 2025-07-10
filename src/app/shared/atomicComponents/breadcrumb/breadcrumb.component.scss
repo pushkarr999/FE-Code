@@ -118,3 +118,11 @@
   background: var(--global-scroll-thumb-color);
   border-radius: 12px;
 }
+@media (max-width: 1000px) {
+  .breadcrumbIcon {
+    display: none;
+  }
+  .breadcrumb {
+    padding-left: 3.25rem;
+  }
+}

@@ -44,3 +44,9 @@ div.mat-mdc-select-panel {
 .mat-mdc-menu-panel {
   background-color: var(--atomic-component-menu-background) !important;
 }
+
+@media (max-width: 700px) {
+  .hideInVertical {
+    display: none !important;
+  }
+}

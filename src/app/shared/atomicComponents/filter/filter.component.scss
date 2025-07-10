@@ -613,8 +613,7 @@
   height: auto;
   aspect-ratio: 1;
   border-radius: 50%;
-  background:
-    radial-gradient(
+  background: radial-gradient(
         farthest-side,
         var(--global-loader-spinner-color) 94%,
         #0000
@@ -790,4 +789,10 @@
   // &:not(.filterIconDiv:not(.disabled):active::after):active::after {
   //   opacity: 0.16;
   // }
+}
+
+@media (max-width: 700px) {
+  .filterBox {
+    max-width: 200px;
+  }
 }
