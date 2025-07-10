@@ -2191,14 +2191,14 @@ export class WidgetRendererComponent implements AfterViewInit, OnDestroy {
       allWidgetData[this.policy._id]?.uniquecode != null
     ) {
       //! COMMENTING THIS FOR TESTING READWIDGET FAIL, UNCOMMENT LATER
-      // if (
-      //   allWidgetData.builderType == 2 ||
-      //   allWidgetData[this.policy._id]?.uniquecode == 'UT_CARD2392'
-      // ) {
-      //   this.isCard = true;
-      // } else {
-      //   this.isCard = false; //Check if this creates any issues in other widgettypes
-      // }
+      if (
+        allWidgetData.builderType == 2 ||
+        allWidgetData[this.policy._id]?.uniquecode == 'UT_CARD2392'
+      ) {
+        this.isCard = true;
+      } else {
+        this.isCard = false; //Check if this creates any issues in other widgettypes
+      }
     }
     if (!this.isPreview) {
       // this.widgetInformation = allWidgetData?.find((widget: any) => {
