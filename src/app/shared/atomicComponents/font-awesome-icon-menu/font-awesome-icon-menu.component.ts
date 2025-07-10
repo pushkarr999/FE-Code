@@ -289,6 +289,9 @@ export class FontAwesomeIconMenuComponent implements ControlValueAccessor {
           case 'UT_CARD2392':
             this.element.type = 'cardWidget';
             break;
+          case 'UT_PICT3655':
+            this.element.type = 'pictorialWidget';
+            break;
           default:
             this.element.type = undefined;
             break;

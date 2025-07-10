@@ -384,10 +384,12 @@ export class MainComponent {
                   let accordionElement = { name: element.parent };
                   this.setBreadCrumb(accordionElement, '', {});
                 }
-
                 this.setBreadCrumb(element, url, queryParams);
                 element['stroke'] = true;
-              } else if (element.cta['click'].detail.url == 'addRecord') {
+              } else if (
+                element?.cta?.['click']?.detail?.data.params.resourceId ==
+                'addRecord'
+              ) {
                 let poppedItems: BreadcrumbInterface[] = [];
                 //push 'Add Record' to breadcrumb
                 this.setBreadCrumb(

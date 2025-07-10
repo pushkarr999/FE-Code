@@ -116,7 +116,6 @@ export class LoginComponent implements OnInit {
           //     uniqueOrgList.push(org);
           //   }
           // });
-          console.log('org ', structuredClone(uniqueOrgList));
 
           if (uniqueOrgList.length == 1) {
             this.getToken(
@@ -201,14 +200,10 @@ export class LoginComponent implements OnInit {
               ? getTokenResult.body.result.roleDoc.rolelevel
               : 10;
 
-          console.log('settingrolelevel', rolelevel);
-
           this.commonService.setDeveloperAccess(hasDeveloperModeAccess);
           this.commonService.setWorkflowAccess(hasWorkflowAccess);
           this.commonService.setMagicModeAccess(hasMagicModeAccess);
           this.commonService.setRoleLevel(rolelevel);
-
-          console.log('setttingrolelevelww', this.commonService.getRoleLevel());
 
           const data = {
             orgId: orgId,

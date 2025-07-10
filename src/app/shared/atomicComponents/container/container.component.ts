@@ -2100,6 +2100,7 @@ export class ContainerComponent {
       fields_id: fieldId,
       name: fieldId || 'TABLE_FIELDVIEW',
       view: fieldView,
+      viewType: 2,
     });
     const userCredentials = this.commonService.getUserCredentials();
 
@@ -2420,6 +2421,7 @@ export class ContainerComponent {
           name: fieldId,
           fields_id: fieldId,
           view: fieldViews,
+          viewType: 2,
         },
       ],
       action: 1,
@@ -2484,6 +2486,7 @@ export class ContainerComponent {
           name: fieldId,
           fields_id: fieldId,
           view: fieldViews,
+          viewType: 2,
         },
       ],
       action: 1,
@@ -2938,7 +2941,13 @@ export class ContainerComponent {
       users_id: userCredentials.userId,
       roles_id: userCredentials.roleId,
       action: 1,
-      data: [{ view: { ...fieldViews }, _id: this.element.fieldviews_id }],
+      data: [
+        {
+          view: { ...fieldViews },
+          _id: this.element.fieldviews_id,
+          viewType: 2,
+        },
+      ],
       collection: 'fieldviews',
       // "viewMapId": "00000001",
       // query: [['_id', 'in', [this.element.fieldviews_id]]],

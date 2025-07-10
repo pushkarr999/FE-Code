@@ -107,6 +107,7 @@
             (click)="stopPropogation($event)"
             (input)="onInput($event)"
             (keydown.enter)="enterPressed($event)"
+            (keydown.backspace)="backspacePressed($event)"
           />
           <!-- [autofocus]="true"  -->
         </mat-chip-grid>

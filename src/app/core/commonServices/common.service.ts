@@ -315,16 +315,10 @@ export class CommonService {
       this.dashboardFieldviews,
       fieldviews,
     );
-    console.log(
-      '$setDashboardFieldviews ',
-      this.dashboardFieldviews,
-      fieldviews,
-    );
   }
   removeDashboardFieldViews(fieldViewId: any) {
     const index = this.dashboardFieldviews.findIndex(
       (field: FieldInterface) => {
-        console.log('$removing ', fieldViewId, field._id);
         return field._id == fieldViewId;
       },
     );
@@ -395,7 +389,6 @@ export class CommonService {
     return this.developerModeSubscription;
   }
   setDeveloperModeSubscription(event: boolean) {
-    console.log('$settings.developerModeSubscription');
     this.developerModeEnabled = event;
     this.developerModeSubscription.next(event);
   }
@@ -410,7 +403,6 @@ export class CommonService {
     return this.sessionInvalidSubscription;
   }
   setInvalidSessionSubscription(event: boolean) {
-    console.log('$settings.InvalidSessionSubscription');
     this.sessionInvalidSubscription.next(event);
   }
   getDeveloperMode() {
@@ -422,13 +414,9 @@ export class CommonService {
   }
 
   setWidgetInformation(widgetInformation: any) {
-    console.log('UODATING WIDGET UNFO ', structuredClone(widgetInformation));
-
     this.widgetInformation = widgetInformation;
   }
   updateWidgetInformation(widget: any) {
-    if (widget._id == '00120524')
-      console.log('UODATING WIDGET UNFO ', widget._id, widget);
     if (isPresent(this.widgetInformation))
       this.widgetInformation[widget._id] = {
         ...widget,
@@ -473,7 +461,6 @@ export class CommonService {
     data: any,
     isGeneric: boolean,
   ) {
-    console.log('settingInfo', data);
     if (isGeneric) {
       this.genericViewInformation = {
         fields: fields,
@@ -975,7 +962,6 @@ export class CommonService {
   }
 
   setRememberMe(rememberMe: boolean) {
-    console.log('$setting.rememberMe ', rememberMe);
     this.rememberMe = rememberMe;
     if (rememberMe == true) {
       localStorage.setItem('rememberMe', rememberMe as any);
@@ -1010,9 +996,7 @@ export class CommonService {
     if (refreshToken != undefined || refreshToken != null) {
       this.refreshToken = refreshToken;
     }
-    console.log('$rememberMe ', structuredClone(rememberMe));
     if (rememberMe) {
-      console.log('$rememberMe is true');
       localStorage.setItem('accessToken', accessToken);
       // localStorage.setItem('rememberMe', rememberMe as any);
       if (refreshToken) {
@@ -1386,6 +1370,10 @@ export class CommonService {
       );
       if (!isExists) {
         this.wholeBreadcrumb.push(breadc);
+        // console.log('updated nameno', breadc.name);
+      } else if (isExists.name !== breadc.name) {
+        isExists.name = breadc.name; // update the name
+        // console.log('updated name', isExists.name, breadc.name);
       }
     }
 
@@ -1733,7 +1721,6 @@ export class CommonService {
     return this.previousUrl;
   }
   setWholeUrl(url: string) {
-    console.log('Set whole url ', url);
     this.wholeUrl = url;
   }
 

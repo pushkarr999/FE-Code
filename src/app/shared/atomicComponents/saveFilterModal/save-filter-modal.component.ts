@@ -24,7 +24,7 @@ export class SaveFilterModalComponent {
     1240: {
       isVisible: true,
       edit: { isEditable: true },
-      visibility: 2,
+      visibility: 68,
     },
   };
 

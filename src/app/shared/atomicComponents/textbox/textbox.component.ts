@@ -124,15 +124,9 @@ export class TextboxComponent implements ControlValueAccessor, OnDestroy {
       this.tableCardAffectedChangesSubscription = this.commonService
         .getTableCardAffectedChanges()
         .subscribe((table: FieldInterface) => {
-          console.log(
-            '$tableCardAffectedChangesSubscription ',
-            this.element.name,
-            table._id,
-            this.rowId,
-            this.tableId,
-          );
           if (table._id == this.tableId) {
-            table.fValue.forEach((row: any) => {
+           
+            table.fValue?.forEach((row: any) => {
               if (
                 (row.idx == this.rowId || row._id == this.rowId) &&
                 isPresent(row?.$affected)

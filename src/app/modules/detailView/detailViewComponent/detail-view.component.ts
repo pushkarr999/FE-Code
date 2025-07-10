@@ -438,6 +438,9 @@ export class DetailViewComponent implements OnInit, OnDestroy {
               case 'UT_CARD2392':
                 element.type = 'cardWidget';
                 break;
+              case 'UT_PICT3655':
+                element.type = 'pictorialWidget';
+                break;
               default:
                 element.type = undefined;
                 break;
@@ -525,37 +528,46 @@ export class DetailViewComponent implements OnInit, OnDestroy {
 
                 setTimeout(() => {
                   console.log('CONTSINER ', element.value);
-                  if (element?.value?.includes('00000001')) {
+                  if (
+                    element?.value?.includes('00000001') &&
+                    emailTemplateForm
+                  ) {
                     emailTemplateForm['1240'].isVisible = true;
                   } else {
-                    emailTemplateForm['1240'].isVisible = false;
+                    if (emailTemplateForm)
+                      emailTemplateForm['1240'].isVisible = false;
                   }
-                  if (element?.value?.includes('00000002')) {
+                  if (element?.value?.includes('00000002') && smstemplateForm) {
                     smstemplateForm['1240'].isVisible = true;
                   } else {
-                    smstemplateForm['1240'].isVisible = false;
+                    if (smstemplateForm)
+                      smstemplateForm['1240'].isVisible = false;
                   }
 
-                  if (element?.value?.includes('00000003')) {
+                  if (element?.value?.includes('00000003') && updateForm) {
                     updateForm['1240'].isVisible = true;
                   } else {
-                    updateForm['1240'].isVisible = false;
+                    if (updateForm) updateForm['1240'].isVisible = false;
                   }
 
-                  if (element?.value?.includes('00000004')) {
+                  if (element?.value?.includes('00000004') && createForm) {
                     createForm['1240'].isVisible = true;
                   } else {
-                    createForm['1240'].isVisible = false;
+                    if (createForm) createForm['1240'].isVisible = false;
                   }
-                  if (element?.value?.includes('00000005')) {
+                  if (element?.value?.includes('00000005') && runCodeForm) {
                     runCodeForm['1240'].isVisible = true;
                   } else {
-                    runCodeForm['1240'].isVisible = false;
+                    if (runCodeForm) runCodeForm['1240'].isVisible = false;
                   }
-                  if (element?.value?.includes('00000006')) {
+                  if (
+                    element?.value?.includes('00000006') &&
+                    whatsappTemplateForm
+                  ) {
                     whatsappTemplateForm['1240'].isVisible = true;
                   } else {
-                    whatsappTemplateForm['1240'].isVisible = false;
+                    if (whatsappTemplateForm)
+                      whatsappTemplateForm['1240'].isVisible = false;
                   }
                   this.commonService.setHardCodeAffected({
                     type: 'valuechange',
@@ -1308,6 +1320,13 @@ export class DetailViewComponent implements OnInit, OnDestroy {
 
                 resExpr1Fields['1240'].fValue = false;
                 resExpr1Fields.fValue = false;
+                if (element.value == null) {
+                  resExpr1Fields.edit.isEditable = false;
+                  resExpr1Fields['1240'].edit.isEditable = false;
+                } else {
+                  resExpr1Fields.edit.isEditable = true;
+                  fieldId.edit.isEditable = true;
+                }
                 this.commonService.setHardCodeAffected({
                   type: 'valuechange',
                   value: false,
@@ -1596,6 +1615,7 @@ export class DetailViewComponent implements OnInit, OnDestroy {
               } else {
                 fieldDType.edit.isEditable = false;
                 fieldFilters.edit.isEditable = false;
+                resExpr1Fields.edit.isEditable = false;
                 fieldParams.edit.isEditable = false;
                 fieldFields.edit.isEditable = false;
                 fieldDataType.edit.isEditable = false;
@@ -1675,6 +1695,8 @@ export class DetailViewComponent implements OnInit, OnDestroy {
                   key: 'fieldVal',
                 });
                 this.data['fieldVal'] = [];
+
+                console.log('reset fieldval', this.data, fieldFields);
 
                 fieldParams['1240'].fValue = [];
                 fieldParams.fValue = [];
@@ -1981,6 +2003,13 @@ export class DetailViewComponent implements OnInit, OnDestroy {
 
                 resExpr1Fields['1240'].fValue = false;
                 resExpr1Fields.fValue = false;
+                if (element.value == null) {
+                  resExpr1Fields.edit.isEditable = false;
+                  resExpr1Fields['1240'].edit.isEditable = false;
+                } else {
+                  resExpr1Fields.edit.isEditable = true;
+                  fieldId.edit.isEditable = true;
+                }
                 this.commonService.setHardCodeAffected({
                   type: 'valuechange',
                   value: false,
@@ -2323,6 +2352,8 @@ export class DetailViewComponent implements OnInit, OnDestroy {
                 }
               } else {
                 fieldDType.edit.isEditable = false;
+                resExpr1Fields.edit.isEditable = false;
+                // fieldId.edit.isEditable=false
                 // fieldFilters.edit.isEditable = false;
                 fieldParams.edit.isEditable = false;
                 // fieldFields.edit.isEditable = false;
@@ -2830,6 +2861,10 @@ export class DetailViewComponent implements OnInit, OnDestroy {
                 this.genericGridsterPolicy['body'],
                 `resExpr1`,
               );
+              let isExpr1Fields = findObjectByKey(
+                this.genericGridsterPolicy['body'],
+                `isExpr1`,
+              );
               let resIdField = findObjectByKey(
                 this.genericGridsterPolicy['body'],
                 `resId1`,
@@ -2841,9 +2876,14 @@ export class DetailViewComponent implements OnInit, OnDestroy {
                 resExpr1Fields.edit.isEditable = element.value;
                 resExpr1Fields['1240'].edit.isEditable = element.value;
               }
-              if (resIdField) {
-                resIdField.edit.isEditable = !element.value;
-                resIdField['1240'].edit.isEditable = !element.value;
+              if (resIdField && isExpr1Fields) {
+                if (isExpr1Fields.edit.isEditable) {
+                  resIdField.edit.isEditable = !element.value;
+                  resIdField['1240'].edit.isEditable = !element.value;
+                } else {
+                  resIdField.edit.isEditable = false;
+                  resIdField['1240'].edit.isEditable = false;
+                }
               }
               // resExpr1Fields = structuredClone(resExpr1Fields);
               console.log('$toggle ResExpr1 ', resExpr1Fields);
@@ -2857,6 +2897,11 @@ export class DetailViewComponent implements OnInit, OnDestroy {
               let paramValField = findObjectByKey(
                 this.gridsterPolicy['body'],
                 `paramVal`,
+              );
+
+              let fieldFields = findObjectByKey(
+                this.gridsterPolicy['body'],
+                `fieldVal`,
               );
               // let resIdField = findObjectByKey(
               //   this.gridsterPolicy['body'],
@@ -2898,6 +2943,39 @@ export class DetailViewComponent implements OnInit, OnDestroy {
                   );
                 }
               }
+              if (fieldFields) {
+                // fieldFields.edit.isEditable = element.value;
+                // fieldFields['1240'].edit.isEditable = element.value;
+                if (!element.value) {
+                  this.commonService.setHardCodeAffected({
+                    type: 'valuechange',
+                    value: [],
+                    key: `fieldVal`,
+                  });
+                }
+
+                if (element.value == false) {
+                  fieldFields['1240'].fValue = [];
+                  fieldFields.fValue = [];
+                  this.commonService.setHardCodeAffected({
+                    type: 'valuechange',
+                    value: [],
+                    key: 'fieldVal',
+                  });
+                  this.data['fieldVal'] = [];
+                  // this.genericdata['fieldVal'] = '';
+
+                  let getNewFormValue =
+                    this.commonService.getGlobalFormValue().newValue[
+                      'reportfilters23'
+                    ] || {};
+                  getNewFormValue['fieldVal'] = [];
+                  this.commonService.setGlobalFormNewValue(
+                    'reportfilters23',
+                    getNewFormValue,
+                  );
+                }
+              }
               // if (resIdField) {
               //   resIdField.edit.isEditable = !element.value;
               //   resIdField['1240'].edit.isEditable = !element.value;
@@ -2932,7 +3010,7 @@ export class DetailViewComponent implements OnInit, OnDestroy {
               //     );
               //   }
               // }
-              // paramValField = structuredClone(paramValField);
+              // fieldFields = structuredClone(fieldFields);
               console.log('$toggle paramVal ', paramValField);
             } else if (
               element.changed == 'datatype' &&
@@ -4319,7 +4397,7 @@ export class DetailViewComponent implements OnInit, OnDestroy {
       .getApplyAffectee()
       .subscribe((data) => {
         if (data && data.field && !this.isMagicModeEnabled) {
-          console.log('THIS IS THE DATA', data);
+          console.log('THIS IS THE DATA for getApplyAffectee', data);
 
           applyAffectedv2(
             data,
@@ -4373,6 +4451,7 @@ export class DetailViewComponent implements OnInit, OnDestroy {
       },
       (error: any) => {
         //console.log('!! error from updateAPI', error);
+        // this.setBodyLoaderFalse();
         this.snackBar.openFromComponent(
           ToasterComponent,
           showAPIStatus([], error.error.message),
@@ -4406,6 +4485,7 @@ export class DetailViewComponent implements OnInit, OnDestroy {
         },
         (error: any) => {
           //console.log('!! error from updateAPI', error);
+          // this.setBodyLoaderFalse();
           this.snackBar.openFromComponent(
             ToasterComponent,
             showAPIStatus([], error.error.message),
@@ -4538,6 +4618,7 @@ export class DetailViewComponent implements OnInit, OnDestroy {
             title: 'Error while Exporting Report',
           },
         });
+        // this.setBodyLoaderFalse();
       },
     );
   }
@@ -4604,7 +4685,7 @@ export class DetailViewComponent implements OnInit, OnDestroy {
             },
             fIcon: 'update',
             isVisible: true,
-            valRepresentation: 2,
+            valRepresentation: 69,
           },
         },
       },
@@ -4666,15 +4747,8 @@ export class DetailViewComponent implements OnInit, OnDestroy {
             }
           },
           (err) => {
-            this.isBodyLoading = false;
-            this.bodyContainer.nativeElement.style.opacity = '0';
-            this.bodyContainer.nativeElement.style.display = 'block';
+            this.setBodyLoaderFalse();
 
-            setTimeout(() => {
-              this.bodyContainer.nativeElement.style.transition =
-                'opacity 0.3s ease-in-out';
-              this.bodyContainer.nativeElement.style.opacity = '1';
-            }, 10); // Small delay to ensure transition works
             console.log('$Asset update error', err);
             this.snackBar.openFromComponent(
               ToasterComponent,
@@ -4720,7 +4794,7 @@ export class DetailViewComponent implements OnInit, OnDestroy {
               border: '1px solid #326EE9 !important',
             },
             // fIcon: 'publish',
-            valRepresentation: 2,
+            valRepresentation: 69,
             '1240': {
               name: 'Publish Anyway',
               isVisible: true,
@@ -4733,7 +4807,7 @@ export class DetailViewComponent implements OnInit, OnDestroy {
                 border: '1px solid #326EE9 !important',
               },
               // fIcon: 'publish',
-              valRepresentation: 2,
+              valRepresentation: 69,
             },
           },
         },
@@ -4766,7 +4840,7 @@ export class DetailViewComponent implements OnInit, OnDestroy {
               '--button-disabled-color': 'yellow  ',
             },
             fIcon: 'publish',
-            valRepresentation: 2,
+            valRepresentation: 69,
             1240: {
               name: 'Publish',
               key: 'saveCurrentFilter',
@@ -4779,7 +4853,7 @@ export class DetailViewComponent implements OnInit, OnDestroy {
                 '--button-disabled-color': 'yellow  ',
               },
               fIcon: 'publish',
-              valRepresentation: 2,
+              valRepresentation: 69,
             },
           },
         },
@@ -4850,16 +4924,8 @@ export class DetailViewComponent implements OnInit, OnDestroy {
       },
       (err) => {
         console.log('$Asset published error', err);
+        this.setBodyLoaderFalse();
 
-        this.bodyContainer.nativeElement.style.opacity = '0';
-        this.bodyContainer.nativeElement.style.display = 'block';
-
-        setTimeout(() => {
-          this.bodyContainer.nativeElement.style.transition =
-            'opacity 0.3s ease-in-out';
-          this.bodyContainer.nativeElement.style.opacity = '1';
-        }, 10); // Small delay to ensure transition works
-        this.isBodyLoading = false;
         this.snackBar.openFromComponent(
           ToasterComponent,
           showAPIStatus([], err.error?.message || 'An Error occurred '),
@@ -4948,6 +5014,7 @@ export class DetailViewComponent implements OnInit, OnDestroy {
       (error) => {
         console.log('errorINDETAILVIEW', error);
         this.isLoading = false;
+        this.setBodyLoaderFalse();
 
         this.noViewMapFound = true;
         redirectToMainIfCollectionAbsent(error, this.route, this.snackBar);
@@ -5397,7 +5464,7 @@ export class DetailViewComponent implements OnInit, OnDestroy {
 
             this.commonService.setMagicModeLoaderListener(false);
           }
-          addAffectee(this.commonService);
+          if (!this.isMagicModeEnabled) addAffectee(this.commonService);
           //!THIS IS NOW FOR WIDGETS AND CANVAS
           if (isGeneric) {
             //! ASSUMING WIDGET TYPE 109
@@ -5615,6 +5682,7 @@ export class DetailViewComponent implements OnInit, OnDestroy {
           console.log('!! error from read');
           this.commonService.setMagicModeLoaderListener(false);
           this.isLoading = false;
+          this.setBodyLoaderFalse();
         },
       );
     } else {
@@ -5951,7 +6019,7 @@ export class DetailViewComponent implements OnInit, OnDestroy {
     // );
     makeHeaderPolicy(
       this.genericGridsterPolicy['header'],
-      structuredClone(DETAIL_FIELDVIEW),
+      DETAIL_FIELDVIEW,
       this.genericdata,
       0, //pass deviceCount here
       0, //pass items per page hardcode 50
@@ -5992,23 +6060,6 @@ export class DetailViewComponent implements OnInit, OnDestroy {
       } else if (
         this.genericGridsterPolicy['header'][gheader] &&
         this.genericGridsterPolicy['header'][gheader].key === 'fetch' &&
-        (this.resourceId === 'addRecord' || this.resourceId === 'addResource')
-      ) {
-        if (this.genericGridsterPolicy['header'][gheader]['1240']) {
-          // this.genericGridsterPolicy['header'][gheader][
-          //   '1240'
-          // ].visible.isVisible = false;
-          this.genericGridsterPolicy['header'][gheader]['1240'].isVisible =
-            false;
-        }
-        // if (this.genericGridsterPolicy['header'][gheader]) {
-        //   this.genericGridsterPolicy['header'][gheader].visible.isVisible =
-        //     false;
-        //   this.genericGridsterPolicy['header'][gheader].isVisible = false;
-        // }
-      } else if (
-        this.genericGridsterPolicy['header'][gheader] &&
-        this.genericGridsterPolicy['header'][gheader].key === 'export' &&
         (this.resourceId === 'addRecord' || this.resourceId === 'addResource')
       ) {
         if (this.genericGridsterPolicy['header'][gheader]['1240']) {
@@ -6192,17 +6243,18 @@ export class DetailViewComponent implements OnInit, OnDestroy {
               }
             },
             (error) => {
-              this.isBodyLoading = false;
-              if (this.bodyContainer) {
-                this.bodyContainer.nativeElement.style.opacity = '0';
-                this.bodyContainer.nativeElement.style.display = 'block';
+              // this.isBodyLoading = false;
+              // if (this.bodyContainer) {
+              //   this.bodyContainer.nativeElement.style.opacity = '0';
+              //   this.bodyContainer.nativeElement.style.display = 'block';
 
-                setTimeout(() => {
-                  this.bodyContainer.nativeElement.style.transition =
-                    'opacity 0.3s ease-in-out';
-                  this.bodyContainer.nativeElement.style.opacity = '1';
-                }, 10); // Small delay to ensure transition works
-              }
+              //   setTimeout(() => {
+              //     this.bodyContainer.nativeElement.style.transition =
+              //       'opacity 0.3s ease-in-out';
+              //     this.bodyContainer.nativeElement.style.opacity = '1';
+              //   }, 10); // Small delay to ensure transition works
+              // }
+              this.setBodyLoaderFalse();
               this.snackBar.openFromComponent(
                 ToasterComponent,
                 showAPIStatus([], error.error.message),
@@ -6242,10 +6294,11 @@ export class DetailViewComponent implements OnInit, OnDestroy {
 
       //THIS IS HARDCODE FIX TEMPRRARY
       if (
-        differingValue?.uniquecode &&
-        differingValue.uniquecode != 'UT_PIE 2861'
+        differingValue?.['uniquecode'] &&
+        differingValue['uniquecode'] != 'UT_PIE 2861'
       ) {
-        if (isPresent(differingValue.groupBy1)) delete differingValue.groupBy1;
+        if (isPresent(differingValue['groupBy1']))
+          delete differingValue['groupBy1'];
       }
       if (differingValue.hasOwnProperty('ostatus')) {
         differingValue['ostatus'] = 0;
@@ -6404,7 +6457,7 @@ export class DetailViewComponent implements OnInit, OnDestroy {
             },
             (error) => {
               console.log('!! error from updateAPI');
-
+              this.setBodyLoaderFalse();
               this.snackBar.openFromComponent(
                 ToasterComponent,
                 showAPIStatus([], error.error.message),
@@ -6556,12 +6609,6 @@ export class DetailViewComponent implements OnInit, OnDestroy {
         const foundField = matchingFields.find((item: any) => item[key]);
         if (foundField) {
           let policyItem = foundField[key];
-          console.log(
-            'Global Submit has been called',
-            formValue,
-            structuredClone(policyItem),
-            structuredClone(differingValue),
-          );
           errorMsg = fieldValidationAccordingToValueType(
             policyItem,
             differingValue,
@@ -6702,20 +6749,10 @@ export class DetailViewComponent implements OnInit, OnDestroy {
         },
         (error) => {
           console.log('!! error from updateAPI');
-          this.isBodyLoading = false;
-          if (this.bodyContainer) {
-            this.bodyContainer.nativeElement.style.opacity = '0';
-            this.bodyContainer.nativeElement.style.display = 'block';
-
-            setTimeout(() => {
-              this.bodyContainer.nativeElement.style.transition =
-                'opacity 0.3s ease-in-out';
-              this.bodyContainer.nativeElement.style.opacity = '1';
-            }, 10); // Small delay to ensure transition works
-          }
+          this.setBodyLoaderFalse();
           this.snackBar.openFromComponent(
             ToasterComponent,
-            showAPIStatus([], ''),
+            showAPIStatus([], error?.error?.data?.[0]?.message),
           );
         },
       );
@@ -7134,7 +7171,7 @@ export class DetailViewComponent implements OnInit, OnDestroy {
             this.commonService.setMagicModeLoaderListener(false);
           }
           console.log('ADDINGAFECTE');
-          addAffectee(this.commonService);
+          if (!this.isMagicModeEnabled) addAffectee(this.commonService);
         },
         (error) => {
           console.log('!! error from read', error);
@@ -7203,21 +7240,23 @@ export class DetailViewComponent implements OnInit, OnDestroy {
             },
           },
         });
-        this.isBodyLoading = false;
-        if (this.bodyContainer) {
-          this.bodyContainer.nativeElement.style.opacity = '0';
-          this.bodyContainer.nativeElement.style.display = 'block';
-
-          setTimeout(() => {
-            this.bodyContainer.nativeElement.style.transition =
-              'opacity 0.3s ease-in-out';
-            this.bodyContainer.nativeElement.style.opacity = '1';
-          }, 10); // Small delay to ensure transition works
-        }
+        this.setBodyLoaderFalse();
       }
     }, LOADER_FALLBACK_TIMEOUT);
   }
+  setBodyLoaderFalse() {
+    this.isBodyLoading = false;
+    if (this.bodyContainer) {
+      this.bodyContainer.nativeElement.style.opacity = '0';
+      this.bodyContainer.nativeElement.style.display = 'block';
 
+      setTimeout(() => {
+        this.bodyContainer.nativeElement.style.transition =
+          'opacity 0.3s ease-in-out';
+        this.bodyContainer.nativeElement.style.opacity = '1';
+      }, 10); // Small delay to ensure transition works
+    }
+  }
   setBreadCrumb(
     element: any,
     url: any,
@@ -7259,7 +7298,10 @@ export class DetailViewComponent implements OnInit, OnDestroy {
           secondLastCrumb.url == 'graphical' &&
           crumb.url == lastCrumb.url) ||
         (crumb.url != lastCrumb.url &&
-          crumb.params.collectionId == lastCrumb.params.collectionId)
+          crumb.params.collectionId == lastCrumb.params.collectionId) ||
+        (crumb.url == lastCrumb.url &&
+          crumb.params.collectionId == lastCrumb.params.collectionId &&
+          crumb.name != lastCrumb.name)
       ) {
         console.log('Detail component.ts common else inside if stasified');
         if (
@@ -7267,7 +7309,10 @@ export class DetailViewComponent implements OnInit, OnDestroy {
             secondLastCrumb.url == 'graphical' &&
             crumb.url == lastCrumb.url) ||
           (lastCrumb.params.collectionId != crumb.params.collectionId &&
-            lastCrumb.params.tabId != crumb.params.tabId)
+            lastCrumb.params.tabId != crumb.params.tabId) ||
+          (crumb.url == lastCrumb.url &&
+            crumb.params.collectionId == lastCrumb.params.collectionId &&
+            crumb.name != lastCrumb.name)
         ) {
           this.breadcrumb.pop();
         }

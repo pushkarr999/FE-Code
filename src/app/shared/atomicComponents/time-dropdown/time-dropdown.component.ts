@@ -285,6 +285,10 @@ export class TimeDropdownComponent
         startDate: startDate,
         endDate: endDate,
       };
+
+      this.timeElement1.fValue = this.extractTimeFromEpoch(startDate);
+      this.timeElement2.fValue = this.extractTimeFromEpoch(endDate);
+
       this.startDate = this.selected.startDate;
       this.endDate = this.selected.endDate;
       // this.startDate=this.convertUnixToDates(this.element.fValue)[1]
@@ -494,6 +498,13 @@ export class TimeDropdownComponent
   }
   valueChanged(event: any): void {
     this.onChange(event);
+  }
+  extractTimeFromEpoch(epoch: any) {
+    const date = new Date(epoch);
+
+    const secondsSinceMidnight =
+      date.getHours() * 3600 + date.getMinutes() * 60 + date.getSeconds();
+    return secondsSinceMidnight;
   }
   writeValue(input: any) {
     if (input && input != null) this.element.fValue = input;

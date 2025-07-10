@@ -143,7 +143,7 @@ export class FilterContentComponent implements OnChanges {
   // viewMap!: ViewMapInterface;
 
   ngOnInit() {
-    console.log('Filter content is getting init');
+    console.log('Filter content is getting init', this.savedFilter);
     this.activatedRouteSubscription = this.activatedRoute.queryParams.subscribe(
       (params) => {
         if (params['collection'] != undefined) {
@@ -248,6 +248,7 @@ export class FilterContentComponent implements OnChanges {
     this.checkboxListenerSubscription = this.commonService
       .getCheckBoxListener()
       .subscribe((obj: any) => {
+        // console.log('clickedCheckbox',obj)
         let data = obj.element;
         let sectionKey = obj.sectionKey;
         // if (sectionKey == 'saved')
@@ -1565,9 +1566,15 @@ export class FilterContentComponent implements OnChanges {
         if (apiResponse.success) {
           if (result.data[0].status === CREATED) {
             //if saved filter created, update savedFilter object
-            if (result.data[0] && result.data[0].data.fType == 13) {
-              this.savedFilter.saved_section = result?.data[0].data?.key;
-            }
+            // if (result.data[0] && result.data[0].data.fType == 13) {
+            //   this.savedFilter.saved_section = result?.data[0].data?.key;
+            // }
+
+            console.log(
+              'savedSection saving',
+              result?.data[0].data?.key,
+              result,
+            );
 
             this.fields = result.data;
             this.createFieldViews(fieldViews, result.data[0].data);

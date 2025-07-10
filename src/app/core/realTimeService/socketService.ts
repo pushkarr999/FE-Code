@@ -40,13 +40,13 @@ export class SocketService {
     columnData: any = {},
     realTimeUpdate: any = true,
   ): any {
-    console.log(
-      '$Socket CONNECTING  ',
-      tableData,
-      columnData,
-      fValue,
-      nameSpace,
-    );
+    // console.log(
+    //   '$Socket CONNECTING  ',
+    //   tableData,
+    //   columnData,
+    //   fValue,
+    //   nameSpace,
+    // );
     if (this.nameSpaceConnected != nameSpace) {
       // if (this.socket) this.socket.disconnect();
 

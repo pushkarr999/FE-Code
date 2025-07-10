@@ -1681,14 +1681,12 @@ export class FormBuilderComponent implements OnInit, OnChanges {
         let formValue = this.commonService.getGlobalFormValue().oldValue;
         const newValue = mergeArrayOfObjects(structuredClone(value));
         const oldValue = formValue[this.element.key];
-        const returnValue = getPartialEditValue(newValue, oldValue);
-        console.log(
-          'Setting global form value after updating form',
-          structuredClone(returnValue),
-          // structuredClone(oldValue),
-          // structuredClone(newValue),
-          // structuredClone(this.element),
-        );
+        const returnValue = structuredClone(newValue);
+        // const returnValue = getPartialEditValue(newValue, oldValue);
+        // console.log(
+        //   'Setting global form value after updating form',
+        //   structuredClone(returnValue),structuredClone(newValue),structuredClone(oldValue)
+        // );
         //LOGIC FOR EXCLUDING ALREADY UPDATED DATA FROM MODALS
         // let updatedModalData=this.commonService.getModalUpdateData()
         // if(updatedModalData&&updatedModalData!=undefined){
@@ -2548,6 +2546,7 @@ export class FormBuilderComponent implements OnInit, OnChanges {
           name: fieldId,
           fields_id: fieldId,
           view: fieldViews,
+          viewType: 2,
         },
       ],
       collection: 'fieldviews',
@@ -2919,18 +2918,34 @@ export class FormBuilderComponent implements OnInit, OnChanges {
         //   item.type,
         // );
         if (item.fType === 8 && /^access.(view|control)$/g.test(item.key)) {
-          //console.log('Item key hereeeeeeeee ', item.key);
-          returnGroup = this.formBuilder.group({
-            [item.key]: new FormControl(
-              {
-                value: Array.isArray(item.fValue)
-                  ? item.fValue.map((val: any) => val._id)
-                  : [],
-                disabled: !item.edit.isEditable,
-              },
-              [],
-            ),
-          });
+          // console.log(
+          //   'Item key hereeeeeeeee ',
+          //   item.key,
+          //   structuredClone(item)
+          // );
+          if (item && item?.fValue && item?.fValue[0]?._id) {
+            returnGroup = this.formBuilder.group({
+              [item.key]: new FormControl(
+                {
+                  value: Array.isArray(item.fValue)
+                    ? item.fValue.map((val: any) => val._id)
+                    : [],
+                  disabled: !item.edit.isEditable,
+                },
+                [],
+              ),
+            });
+          } else {
+            returnGroup = this.formBuilder.group({
+              [item.key]: new FormControl(
+                {
+                  value: item.fValue,
+                  disabled: !item.edit.isEditable,
+                },
+                [],
+              ),
+            });
+          }
         } else {
           returnGroup = this.formBuilder.group({
             [item.key]: new FormControl(
@@ -3568,13 +3583,13 @@ export class FormBuilderComponent implements OnInit, OnChanges {
       );
       const oldValue = mergeArrayOfObjects(this.oldValue);
       const returnValue = getPartialEditValue(newValue, oldValue);
-      console.log(
-        'this is the form value changed ',
-        oldValue,
-        returnValue,
-        setOldValue,
-        newValue,
-      );
+      // console.log(
+      //   'this is the form value changed ',
+      //   oldValue,
+      //   returnValue,
+      //   setOldValue,
+      //   newValue,structuredClone(this.fieldsFormArray.value)
+      // );
       item.fValue = returnValue;
 
       //! HARDCODE CHANGE AFTERWARDS
@@ -3810,12 +3825,14 @@ export class FormBuilderComponent implements OnInit, OnChanges {
         if (this.element.readSource === FORM_READ_SOURCE['HARDWARE']) {
           this.commonService.setHardwareFormDisable(false);
         }
+
+        // console.log('Error in updateAPI', error);
         this.isLoading = false;
         this.isSaveClicked = false;
         this.isFetchClicked = false;
         this.snackBar.openFromComponent(
           ToasterComponent,
-          showAPIStatus([], 'An error occured', 'Update'),
+          showAPIStatus([], error?.error?.data?.[0]?.message, 'Update'),
         );
       },
     );
@@ -3885,14 +3902,18 @@ export class FormBuilderComponent implements OnInit, OnChanges {
         console.log('OUTPUT OF FETCH  ', result);
         if (this.element.readSource === FORM_READ_SOURCE['HARDWARE']) {
           this.startTimer('fetch');
-        }
-        if (result.result.data && Object.keys(result.result.data).length != 0) {
+          this.updateDataFromBackend = result.result.data;
+        } else if (
+          result.result.data &&
+          Object.keys(result.result.data).length != 0
+        ) {
           if (this.inMagicModal) {
             const dataKeys = Object.keys(result.result.data || {});
             dataKeys.forEach((key: string) => {
               result.result.data['magicModal' + key] = result.result.data[key];
             });
           }
+
           Object.keys(this.gridsterPolicy).forEach((gridKey: string) => {
             let parsedValues: any = structuredClone(
               parseTypeSelectionAndM2MField(
@@ -4088,11 +4109,18 @@ export class FormBuilderComponent implements OnInit, OnChanges {
           let updatedUnits: any = {};
           this.getObjectValues(this.gridsterPolicy).forEach(
             (field: FieldInterface) => {
-              field.fValue = this.updateDataFromBackend[field.key + ''];
-              field['1240'].fValue = this.updateDataFromBackend[field.key + ''];
+              if (isPresent(this.updateDataFromBackend[field.key + ''])) {
+                field.fValue = this.updateDataFromBackend[field.key + ''];
+                field['1240'].fValue =
+                  this.updateDataFromBackend[field.key + ''];
+              }
               let value = addUnitsAndReturnValue(field);
 
-              if (value != this.updateDataFromBackend[field.key + '']) {
+              if (
+                value != this.updateDataFromBackend[field.key + ''] &&
+                isPresent(this.updateDataFromBackend[field.key + ''])
+              ) {
+                console.log('updateDataFromBackend ');
                 field.fValue = value;
                 field['1240'].fValue = value;
                 updatedUnits[field.key + ''] = value;
@@ -4112,10 +4140,12 @@ export class FormBuilderComponent implements OnInit, OnChanges {
           this.fieldsFormArray.controls.forEach((value: any, index: number) => {
             const key = Object.keys(value.controls)[0];
             console.log('updateDataFromBackend ', key);
-            if (updatedUnits.hasOwnProperty(key)) {
-              value.controls[key].setValue(updatedUnits[key]);
-            } else {
-              value.controls[key].setValue(this.updateDataFromBackend[key]);
+            if (isPresent(this.updateDataFromBackend[key + ''])) {
+              if (updatedUnits.hasOwnProperty(key)) {
+                value.controls[key].setValue(updatedUnits[key]);
+              } else {
+                value.controls[key].setValue(this.updateDataFromBackend[key]);
+              }
             }
           });
           // });

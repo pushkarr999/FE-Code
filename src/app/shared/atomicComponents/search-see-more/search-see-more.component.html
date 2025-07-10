@@ -57,25 +57,22 @@
             />
           </th>
           <td mat-cell *matCellDef="let element" class="check-column">
-            <input
-              type="checkbox"
-              [ngStyle]="{
-                cursor:
-                  !isRelationalModal &&
-                  singleSelected &&
-                  singleSelectedID != element._id
-                    ? 'not-allowed'
-                    : 'pointer',
-              }"
-              [disabled]="
+            <input type="checkbox" [(ngModel)]="element.check" />
+            <!-- [ngStyle]="{
+              cursor:
                 !isRelationalModal &&
+                singleSelected &&
+                singleSelectedID != element._id
+                  ? 'not-allowed'
+                  : 'pointer',
+            }" -->
+            <!-- [disabled]="
+            !isRelationalModal &&
                 singleSelected &&
                 singleSelectedID != element._id
                   ? true
                   : false
-              "
-              [(ngModel)]="element.check"
-            />
+              " -->
             <!-- (click)="onChecked(element)" -->
           </td>
         </ng-container>
@@ -115,18 +112,19 @@
           mat-row
           *matRowDef="let row; columns: displayedColumns"
           class="custom-data-row"
+          (click)="onChecked(row)"
           [ngClass]="{
             'highlight-row': hoveredRow === row && !row.check,
             'selected-row': row.check,
           }"
-          (click)="
-            !isRelationalModal && singleSelected && singleSelectedID != row._id
-              ? ''
-              : onChecked(row)
-          "
           (mouseenter)="hoveredRow = row"
           (mouseleave)="hoveredRow = null"
         ></tr>
+        <!-- (click)="
+            !isRelationalModal && singleSelected && singleSelectedID != row._id
+              ? ''
+              : onChecked(row)
+          " -->
       </table>
 
       <div class="emptyState" *ngIf="dataSource && dataSource.length == 0">

@@ -818,14 +818,14 @@ export class NavbarBuilderComponent {
             parentGrid: 'ui',
             action: 'edit',
             type: 3, //? 1 because we have to hide fields tab
-          }); // > SELECTED_ELEMENT_TYPE_ENUM for reference
+          }); // > SELECTED_ELEM  ENT_TYPE_ENUM for reference
           setTimeout(() => {
             this.commonService.setSelectedElementKey(elementKey);
           }, 100);
           const element = document.getElementById(
             elementKey.key + this.gridKey + 'ui',
           );
-          console.log('elemenkey', element, elementKey, this.gridKey);
+          console.log(' ', element, elementKey, this.gridKey);
           // this.commonService.setMagicModeLoaderListener(true);
           if (element !== undefined) {
             this.renderer.setStyle(element, 'outline', '1px solid #30D5C8');
@@ -1864,6 +1864,7 @@ export class NavbarBuilderComponent {
               console.log(
                 'uiFieldChangeDueToReorder ',
                 structuredClone(this.uiFieldChangeDueToReorder),
+                this.createdField,
               );
               if (this.uiFieldChangeDueToReorder) {
                 this.uiFieldChangeDueToReorder = false;
@@ -1921,6 +1922,28 @@ export class NavbarBuilderComponent {
                   fieldViewResult?.body?.message,
                 ),
               );
+
+              const elementKey = this.createdField[0]?.data?._id;
+              setTimeout(() => {
+                this.commonService.setSelectedElementKey(elementKey);
+                const element = document.getElementById(
+                  elementKey + this.gridKey + 'ui',
+                );
+                console.log(
+                  'uiFieldChangeDueToReorder ',
+                  elementKey,
+                  this.gridKey,
+                  element,
+                );
+                // this.commonService.setMagicModeLoaderListener(true);
+                if (element !== undefined) {
+                  this.renderer.setStyle(
+                    element,
+                    'outline',
+                    '2px solid #30D5C8',
+                  );
+                }
+              }, 1000);
             } else {
               this.commonService.setMagicModeLoaderListener(false);
               this.snackBar.openFromComponent(
@@ -2872,6 +2895,7 @@ export class NavbarBuilderComponent {
     const handleSelectField = {
       ...structuredClone(newField),
       ...newField['1240'],
+      relation: { source: obj?.key },
     };
     this.commonService.handleSelect({
       field: handleSelectField,

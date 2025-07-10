@@ -66,7 +66,7 @@ export class DropdownComponent
   @Input() rowId!: number;
   @Input() tableId!: string;
   @Input() affectedValue!: any;
-
+  @Input() idNameMapFromTable!: {};
   @Input() magicModeEnabled!: boolean;
   @Input() inMagicModal: boolean = false;
   @Input() isLoading: boolean = false;
@@ -111,7 +111,11 @@ export class DropdownComponent
 
   @ViewChild('dropdown') dropdown!: MatSelect;
   ngOnInit(): void {
-    console.log('dropdowninit', this.element.name, this.element);
+    console.log(
+      'dropdowninit',
+      this.element.name,
+      structuredClone(this.element),
+    );
     // console.log('$dropdownAPiLIMIT ', structuredClone(this.dropDownApiLimit), structuredClone(this.fValueCount), this.element.name, this.element.fValue);
     //setting fvalue count, isMultiple and dropdownApiLimit depeding on ftype
     if (
@@ -493,11 +497,11 @@ export class DropdownComponent
   }
   runAffectedOnce = false;
   ngOnChanges(changes: SimpleChanges): void {
-    console.log(
-      'This is the dropdown element',
-      structuredClone(this.element),
-      this.valueOptions,
-    );
+    // console.log(
+    //   'This is the dropdown element',
+    //   structuredClone(this.element),
+    //   this.valueOptions
+    // );
     if (changes['tableInput']) {
       if (this.tableInput != undefined) {
         this.rowId = structuredClone(this.rowId);
@@ -631,6 +635,9 @@ export class DropdownComponent
                 break;
               case 'UT_CARD2392':
                 this.element.type = 'cardWidget';
+                break;
+              case 'UT_PICT3655':
+                this.element.type = 'pictorialWidget';
                 break;
               default:
                 this.element.type = undefined;
@@ -1256,7 +1263,7 @@ export class DropdownComponent
             formValue['newValue'].column?.hasOwnProperty('paramVal') ||
             formValue['newValue'].values123?.hasOwnProperty('paramVal')
           ) {
-            console.log('new form value report ');
+            console.log('new form value report ', newFormValue);
             parameterId = newFormValue;
           } else if (oldFormValue) {
             console.log('Old form value report ', oldFormValue);
@@ -1487,6 +1494,9 @@ export class DropdownComponent
           case 'UT_CARD2392':
             this.apiInput['fDbType'] = 2;
             break;
+          case 'UT_PICT3655':
+            this.apiInput['fDbType'] = 2;
+            break;
           default:
             this.apiInput['fDbType'] = constObj['fDbType'];
             break;
@@ -1505,7 +1515,28 @@ export class DropdownComponent
           console.log('THIS IS LOG', result);
 
           this.totalCount = result?.body?.data[0]?.paginator;
-          if (this.totalCount) this.showSeeMore = this.totalCount > 6;
+          // if (this.totalCount) this.showSeeMore = this.totalCount > 6;
+
+          if (this.element.fType != 7) {
+            if (this.totalCount != null && this.dropdownValue?.length > 0) {
+              this.showSeeMore =
+                this.totalCount + this.dropdownValue?.length > 6;
+            } else if (
+              this.totalCount == null &&
+              this.dropdownValue?.length > 0
+            ) {
+              this.showSeeMore = this.dropdownValue?.length > 6;
+            } else if (
+              (this.dropdownValue?.length == 0 ||
+                this.dropdownValue == undefined) &&
+              this.totalCount != null
+            ) {
+              this.showSeeMore = this.totalCount > 6;
+              console.log('intoto', this.dropdownValue, this.totalCount);
+            }
+          } else {
+            this.showSeeMore = this.totalCount != null && this.totalCount > 5;
+          }
 
           //check if we got the list data
           //Here listTable has the data that is shown inside valueOptions
@@ -1699,6 +1730,14 @@ export class DropdownComponent
     }
     console.log('Value before emit is here ', tempValOp);
     this.valueChange.emit({ value: tempValOp, key: this.element.key });
+    this.commonService.setTableCardValueChanges({
+      type: 'tableChange',
+      name: tempValOp.label,
+      _id: tempValOp._id,
+      key: tempValOp._id,
+      label: tempValOp.label,
+      elementId: this.element._id,
+    });
     //ngModel is binded on this
     this.dropdownValue = this.element.fValue;
 
@@ -1773,6 +1812,9 @@ export class DropdownComponent
           case 'UT_CARD2392':
             this.element.type = 'cardWidget';
             break;
+          case 'UT_PICT3655':
+            this.element.type = 'pictorialWidget';
+            break;
           default:
             this.element.type = undefined;
             break;
@@ -1786,11 +1828,11 @@ export class DropdownComponent
         });
       }
     }
-    console.log(
-      'This is the dropdown current element',
-      structuredClone(this.element),
-      structuredClone(this.idFvalue),
-    );
+    // console.log(
+    //   'This is the dropdown current element',
+    //   structuredClone(this.element),
+    //   structuredClone(this.idFvalue)
+    // );
     this.onChange(this.idFvalue);
   }
   isValidDropdownValue(value: any): boolean {
@@ -1841,6 +1883,7 @@ export class DropdownComponent
           });
         }
       }
+      // this.setIdNameMapForTable(structuredClone(this.idNameMap));
     } else if (
       (input && Array.isArray(input) && this.element.fType == 16) ||
       this.element.fType == 4
@@ -1865,6 +1908,7 @@ export class DropdownComponent
       this.idNameMap[input[tempKeytomap]] = input.name
         ? input['name']
         : input['label'];
+      // this.setIdNameMapForTable(structuredClone(this.idNameMap));
     }
     // else if(input && this.element.fType == 4){
     //   this.idNameMap = {}
@@ -1949,6 +1993,19 @@ export class DropdownComponent
       this.element.fValue = parseFloat(this.element.value);
       input = parseFloat(input);
     }
+  }
+  setIdNameMapForTable(arg0: { [key: string]: string }) {
+    this.valueChange.emit({
+      value: arg0,
+      key: this.element.key,
+      idNameMap: this.idNameMap,
+    });
+    // this.commonService.setTableCardValueChanges({
+    //   name: 'Logout',
+    //   _id: '00057625',
+    //   key: '00057625',
+    //   label: 'Logout',
+    // });
   }
 
   openSeeMoreModal(select: MatSelect) {
@@ -2133,6 +2190,9 @@ export class DropdownComponent
                 case 'UT_CARD2392':
                   this.element.type = 'cardWidget';
                   break;
+                case 'UT_PICT3655':
+                  this.element.type = 'pictorialWidget';
+                  break;
                 default:
                   this.element.type = undefined;
                   break;
@@ -2153,11 +2213,43 @@ export class DropdownComponent
               });
             }
           }
+
           this.onChange(result.returnData);
           this.valueChange.emit({
             value: result.returnData,
             key: this.element.key,
           });
+          // this.commonService.setTableCardValueChanges({
+          //   name: 'Logout',
+          //   _id: '00057625',
+          //   key: '00057625',
+          //   label: 'Logout',
+          // });
+
+          console.log(
+            'editableseditableseditables ',
+            this.tableInput,
+            this.element.affectee,
+          );
+          if (this.tableInput !== undefined) {
+            for (let aff of this.element?.affectee || []) {
+              if (
+                !!aff &&
+                !!aff.action &&
+                (aff.action as any).includes(AFFECTED_ACTION['onChange'])
+              ) {
+                this.commonService.setTableCardValueChanges({
+                  id: this.rowId,
+                  aff: aff,
+                  element: {
+                    key: this.element.key,
+                    valueOptions: this.element.valueOptions,
+                  },
+                });
+                // this.commonService.setApplyAffectee(aff);
+              }
+            }
+          }
         }
         if (result == null || result == undefined) {
         }
@@ -2244,11 +2336,14 @@ export class DropdownComponent
           !!aff.action &&
           (aff.action as any).includes(AFFECTED_ACTION['onChange'])
         ) {
-          console.log('$affectee in dropdown ', this.element, aff);
-
           this.commonService.setTableCardValueChanges({
             id: this.rowId,
+            type: 'affected',
             aff: aff,
+            element: {
+              key: this.element.key,
+              valueOptions: this.element.valueOptions,
+            },
           });
           // this.commonService.setApplyAffectee(aff);
         }
@@ -2462,6 +2557,9 @@ export class DropdownComponent
             break;
           case 'UT_CARD2392':
             this.element.type = 'cardWidget';
+            break;
+          case 'UT_PICT3655':
+            this.element.type = 'pictorialWidget';
             break;
           default:
             this.element.type = undefined;

@@ -435,6 +435,13 @@ export class PopupComponent implements OnInit, AfterViewInit {
   ngOnInit(): void {
     this.magicModeEnabled = this.commonService.getMagicMode();
     console.log('$popupComponent ', this.elementData, this.inMagicModal);
+    this.elementData.theme = {
+      'font-weight': 400,
+      color: '#5B6885',
+      cursor: 'pointer',
+    };
+
+    // "\"{\\nfont-weight: 400;\\ncolor: #5B6885;\\ncursor: pointer;\\n}\""
   }
   ngAfterViewInit(): void {
     setTimeout(() => {
@@ -1102,7 +1109,7 @@ export class PopupComponent implements OnInit, AfterViewInit {
             this.commonService.setUpdateModalData(fieldData[0]);
             this.commonService.setCodeUpdate(newCode);
           } else {
-            this.backendService.updateAPI(data).subscribe((result: any) => {
+            (this.backendService.updateAPI(data).subscribe((result: any) => {
               this.snackBar.openFromComponent(
                 ToasterComponent,
                 showAPIStatus(result.data, result.message, 'Update'),
@@ -1121,7 +1128,7 @@ export class PopupComponent implements OnInit, AfterViewInit {
                   ToasterComponent,
                   showAPIStatus([], error.error.message, 'Update'),
                 );
-              };
+              });
           }
         } else if (typeof newCode === 'object') {
           let isDifferent = false;
@@ -1190,7 +1197,7 @@ export class PopupComponent implements OnInit, AfterViewInit {
               );
               this.dialogRef.close();
             } else {
-              this.backendService.updateAPI(data).subscribe((result: any) => {
+              (this.backendService.updateAPI(data).subscribe((result: any) => {
                 this.snackBar.openFromComponent(
                   ToasterComponent,
                   showAPIStatus(result.data, result.message, 'Update'),
@@ -1205,7 +1212,7 @@ export class PopupComponent implements OnInit, AfterViewInit {
                     ToasterComponent,
                     showAPIStatus([], error.error.message, 'Update'),
                   );
-                };
+                });
             }
           } else {
             this.dialogRef.close();

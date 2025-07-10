@@ -1450,240 +1450,6 @@ export class TableCardComponent {
         tempfValue: null,
         fValue: null,
       },
-      // '00061648': {
-      //   '1240': {
-      //     theme: {
-      //       color: 'var(--body-regular)',
-      //       display: 'flex',
-      //       'justify-items': 'flex-start',
-      //       'justify-content': 'flex-start !important',
-      //     },
-      //     layout: {
-      //       x: 0,
-      //       y: 4,
-      //       rows: 2,
-      //       cols: 1,
-      //     },
-      //     visible: {
-      //       isVisible: true,
-      //       condition: {
-      //         dependentField: [],
-      //         expr: '',
-      //       },
-      //     },
-      //     valRepresentation: 2,
-      //     fIcon: '',
-      //     isVisible: true,
-      //     name: 'Export',
-      //     cta: {
-      //       click: {
-      //         type: 0,
-      //         detail: {
-      //           url: 'export',
-      //           view: '',
-      //         },
-      //       },
-      //     },
-      //     placeHolder: '',
-      //     fType: 0,
-      //     key: 'exportManyToMany00061643',
-      //     _id: '00061648',
-      //     fieldviews_id: '00061462',
-      //     parent: 'Options',
-      //     parentGridKey: '00061646',
-      //     edit: {
-      //       isEditable: true,
-      //       condition: {
-      //         dependentField: [],
-      //         expr: '',
-      //       },
-      //     },
-      //     access_view: true,
-      //     access_control: true,
-      //     accessControl: false,
-      //     relation: {
-      //       expr: null,
-      //       source: null,
-      //       localKey: '',
-      //       queryKey: null,
-      //       projectionKey: null,
-      //       rfType: null,
-      //     },
-      //   },
-      //   fieldviews_id: '00061462',
-      //   key: 'exportManyToMany00061643',
-      //   cta: {
-      //     click: {
-      //       type: 0,
-      //       detail: {
-      //         url: 'export',
-      //         view: '',
-      //       },
-      //     },
-      //   },
-      //   _id: '00061648',
-      //   name: 'Export',
-      //   valueType: 0,
-      //   valueOptions: [{}],
-      //   create: {
-      //     canStore: false,
-      //     condition: {
-      //       dependentField: [],
-      //       expr: '',
-      //     },
-      //   },
-      //   edit: {
-      //     isEditable: true,
-      //     condition: {
-      //       dependentField: [],
-      //       expr: '',
-      //     },
-      //   },
-      //   visible: {
-      //     isVisible: true,
-      //     condition: {
-      //       dependentField: [],
-      //       expr: '',
-      //     },
-      //   },
-      //   updt: {
-      //     updateSource: 0,
-      //     sendToDevice: false,
-      //     condition: {
-      //       dependentField: [],
-      //       expr: '',
-      //     },
-      //     conditionalSend: [],
-      //   },
-      //   onDelete: {
-      //     dType: 3,
-      //     value: null,
-      //     type: 0,
-      //   },
-      //   parsing: {
-      //     ui2db: {
-      //       dependentField: [],
-      //       parsing: '',
-      //     },
-      //     db2ui: {
-      //       dependentField: [],
-      //       parsing: '',
-      //     },
-      //     device2db: {
-      //       dependentField: [],
-      //       parsing: '',
-      //     },
-      //     db2device: {
-      //       dependentField: [],
-      //       parsing: '',
-      //     },
-      //   },
-      //   expr: {
-      //     user: '',
-      //     sys: '',
-      //     default: '',
-      //   },
-      //   validation: [],
-      //   realTimeUpdate: false,
-      //   read: {
-      //     getSource: 0,
-      //     condition: {
-      //       dependentField: [],
-      //       expr: '',
-      //     },
-      //   },
-      //   fType: 0,
-      //   copyValue: true,
-      //   help: '',
-      //   typeId: [],
-      //   relation: {
-      //     expr: null,
-      //     source: null,
-      //     localKey: '',
-      //     queryKey: null,
-      //     projectionKey: null,
-      //     rfType: null,
-      //   },
-      //   dbConfig: {
-      //     dbType: 0,
-      //     source: 'fields',
-      //     idex: false,
-      //     primaryKey: '_id',
-      //     collectionType: false,
-      //   },
-      //   orgs_id: ['00000039'],
-      //   groups: [],
-      //   groups_id: [],
-      //   group: [],
-      //   systemField: true,
-      //   placeHolder: '',
-      //   logChanges: false,
-      //   createdAt: 1741352183,
-      //   createdBy: '00000000',
-      //   updatedAt: 1741352183,
-      //   updatedBy: '00000000',
-      //   state: 0,
-      //   accessControl: false,
-      //   access: {
-      //     view: ['00000001'],
-      //     control: ['00000001'],
-      //     crt: [],
-      //     updt: [],
-      //     dlt: [],
-      //   },
-      //   parentId: [],
-      //   value: null,
-      //   isDefault: false,
-      //   unit: {
-      //     value: null,
-      //     autoScalling: false,
-      //     resolution: null,
-      //     condition: {
-      //       dependentField: [],
-      //       expr: '',
-      //     },
-      //   },
-      //   defv: {
-      //     isDefault: false,
-      //     value: 0,
-      //     condition: {
-      //       dependentField: [],
-      //       expr: '',
-      //     },
-      //   },
-      //   reqv: {
-      //     isRequired: false,
-      //     condition: {
-      //       dependentField: [],
-      //       expr: '',
-      //     },
-      //   },
-      //   chkv: {
-      //     isValueCheck: false,
-      //     condition: {
-      //       dependentField: [],
-      //       expr: '',
-      //     },
-      //   },
-      //   unqv: {
-      //     isUnique: false,
-      //     condition: {
-      //       dependentField: [],
-      //       expr: '',
-      //     },
-      //   },
-      //   childOf: [],
-      //   __v: 0,
-      //   parent: 'Options',
-      //   parentGridKey: '00061646',
-      //   access_view: true,
-      //   access_control: true,
-      //   originalValueOptions: [{}],
-      //   originalHelp: '',
-      //   originalName: 'Export',
-      //   tempfValue: null,
-      //   fValue: null,
-      // },
       '00061649': {
         '1240': {
           theme: {
@@ -3136,7 +2902,7 @@ export class TableCardComponent {
         {
           action: [2, 0],
           dependentFields: ['00023082'],
-          expr: "function showBtn(data){        \n    let show = false;       \n    if(data.toggleArrayOfObject00024225){ //key of edit mode toggle\n        show = true       \n        }   \n    return { 'edit.isEditable': show }\n}",
+          expr: "function showBtn(data){        \n    let show = false;       \n   console.log('this is the log for affected in affected',data); \n    if(data.toggleArrayOfObject00024225){ //key of edit mode toggle\n        show = true       \n        }   \n    return { 'edit.isEditable': show }\n}",
         },
       ],
       edit: {
@@ -3173,7 +2939,7 @@ export class TableCardComponent {
       {
         action: [2, 0],
         dependentFields: ['00023082'],
-        expr: "function showBtn(data){        \n    let show = false;       \n    if(data.toggleArrayOfObject00024225){ //key of edit mode toggle\n        show = true       \n        }   \n    return { 'edit.isEditable': show }\n}",
+        expr: "function showBtn(data){        \n    let show = false;       \n  console.log('this is the log for affected in affected',data); \n if(data.toggleArrayOfObject00024225){ //key of edit mode toggle\n        show = true       \n        }   \n    return { 'edit.isEditable': show }\n}",
       },
     ],
     _id: '00061781',
@@ -3804,6 +3570,8 @@ export class TableCardComponent {
   hardwareFormDisableSubscription!: Subscription;
   isHardwareFormDisable!: boolean;
   paginationFvalueSubscription!: Subscription;
+  getTableCardValueChangesSubscription: Subscription;
+  collection!: any;
 
   constructor(
     private commonService: CommonService,
@@ -3828,44 +3596,105 @@ export class TableCardComponent {
           );
         }
       });
-    commonService.getTableCardValueChanges().subscribe((data: any) => {
-      console.log('$tablecard $getTableCardValueChanges ', data);
-      const rowId = data.id;
-      const tableField = structuredClone(
-        findObjectByKey(this.gridstackPolicy['body'], this.tableKeys[0].key),
-      );
-      let rowValue = tableField['1240']?.fValue?.find((row: any) => {
-        return row.idx == rowId || row._id == rowId;
-      });
-      if (isPresent(rowValue) && data && data.aff && !this.isMagicModeEnabled) {
-        const affected = { field: data.aff };
-        rowValue = applyAffectedv2(
-          affected,
-          this.gridstackPolicy,
-          commonService,
-          false,
-          true,
-          rowValue,
-        );
 
-        tableField.fValue = tableField.fValue.map((row: any) => {
+    this.getTableCardValueChangesSubscription = this.commonService
+      .getTableCardValueChanges()
+      .subscribe((data: any) => {
+        if (data && data.type && data.type == 'tableChange') {
+          // this.gridstackPolicy['body']['00126324']['childs'][
+          //   '00129578'
+          // ].valueOptions.push({
+          //   name: 'Logout',
+          //   _id: '00057625',
+          //   key: '00057625',
+          //   label: 'Logout',
+          // });
+          const matchingField = this.fields?.find(
+            (obj: any) => obj._id === data.elementId,
+          );
           if (
-            (row.idx !== undefined &&
-              rowValue.idx !== undefined &&
-              row.idx === rowValue.idx) ||
-            (row.idx === undefined &&
-              rowValue.idx === undefined &&
-              row._id === rowValue._id)
+            matchingField &&
+            typeof matchingField == 'object' &&
+            Object.keys(matchingField).length > 0
           ) {
-            row = rowValue;
+            if (matchingField.valueOptions != undefined) {
+              matchingField.valueOptions.push({
+                key: data.key,
+                label: data.label,
+                _id: data._id,
+                name: data.name,
+              });
+            } else {
+              matchingField.valueOptions = [
+                {
+                  key: data.key,
+                  label: data.label,
+                  _id: data._id,
+                  name: data.name,
+                },
+              ];
+            }
           }
-          return row;
-        });
+        } else {
+          ////////////////////////////////////commenting the below code for testing
+          if (isPresent(data.element)) {
+            const changedField = findObjectByKey(
+              this.gridstackPolicy['body'],
+              data.element.key,
+            );
+            console.log('$tablecard $getTableCardValueChanges ', changedField);
+            changedField.valueOptions = data.element.valueOptions;
+          }
+          console.log(
+            '$tablecard $getTableCardValueChanges ',
+            data,
+            this.gridstackPolicy,
+          );
+          const rowId = data.id;
+          const tableField = structuredClone(
+            findObjectByKey(
+              this.gridstackPolicy['body'],
+              this.tableKeys[0].key,
+            ),
+          );
+          let rowValue = tableField['1240']?.fValue?.find((row: any) => {
+            return row.idx == rowId || row._id == rowId;
+          });
+          if (
+            isPresent(rowValue) &&
+            data &&
+            data.aff &&
+            !this.isMagicModeEnabled
+          ) {
+            const affected = { field: data.aff };
+            rowValue = applyAffectedv2(
+              affected,
+              this.gridstackPolicy,
+              commonService,
+              false,
+              true,
+              rowValue,
+            );
 
-        commonService.setTableCardAffectedChanges(tableField);
-        // }
-      }
-    });
+            tableField.fValue = tableField.fValue.map((row: any) => {
+              if (
+                (row.idx !== undefined &&
+                  rowValue.idx !== undefined &&
+                  row.idx === rowValue.idx) ||
+                (row.idx === undefined &&
+                  rowValue.idx === undefined &&
+                  row._id === rowValue._id)
+              ) {
+                row = rowValue;
+              }
+              return row;
+            });
+
+            commonService.setTableCardAffectedChanges(tableField);
+            // }
+          }
+        }
+      });
   }
 
   ngOnInit() {
@@ -3875,6 +3704,10 @@ export class TableCardComponent {
       (params) => {
         if (params['resourceId'] != undefined) {
           this.resourceId = params['resourceId'];
+        }
+
+        if (params['collection'] != undefined) {
+          this.collection = params['collection'];
         }
 
         if (params['collectionId'] != undefined) {
@@ -4092,6 +3925,8 @@ export class TableCardComponent {
     if (this.pageListenerSubscription)
       this.pageListenerSubscription.unsubscribe();
     if (this.subscription) this.subscription.unsubscribe();
+    if (this.getTableCardValueChangesSubscription)
+      this.getTableCardValueChangesSubscription.unsubscribe();
     if (this.hardwareFormDisableSubscription)
       this.hardwareFormDisableSubscription.unsubscribe();
     this.commonService.setAooFvalue([]);
@@ -4498,10 +4333,23 @@ export class TableCardComponent {
             field.name = this.element.name;
           }
         }
+
+        //THIS IS JUST FOR ORGS AOO - TEMPORRARY
+        let count = 0;
+        if (result.result.data.orgs) {
+          for (let org of result.result.data.orgs) {
+            if (org.idx == null || org.idx == undefined) {
+              org['idx'] = count;
+              count += 1;
+            }
+          }
+        }
+
         //store data for pagination
         this.fields = structuredClone(result.result.fields);
         this.fieldView = structuredClone(result.result.fieldView);
         this.data = structuredClone(result.result.data);
+
         let editModeToggle = {};
         let headerKeys = Object.keys(this.gridstackPolicy['header']);
         let paginatorValue;
@@ -4793,11 +4641,11 @@ export class TableCardComponent {
       this.gridstackPolicy['body'],
     );
     for (let table in this.gridstackPolicy['body']) {
-      console.log('$tablecard perPOl ', table);
+      // console.log('$tablecard perPOl ', table);
 
       for (let pol in this.gridstackPolicy['body'][table].childs) {
         const perPol = this.gridstackPolicy['body'][table].childs[pol];
-        console.log('$tablecard perPOl ', perPol);
+        // console.log('$tablecard perPOl ', perPol);
         if (
           (!!perPol.affectee && perPol.affectee.length != 0) ||
           (!!perPol['1240'] &&
@@ -4805,19 +4653,19 @@ export class TableCardComponent {
             perPol['1240'].affectee.length != 0)
         ) {
           const affectee = perPol.affectee;
-          console.log(
-            '$tablecard Per pol affectee is here $tablecard',
-            affectee,
-          );
+          // console.log(
+          //   '$tablecard Per pol affectee is here $tablecard',
+          //   affectee
+          // );
           for (let aff of affectee) {
             if (
               !!aff.action &&
               aff.action.includes(AFFECTED_ACTION['onLoad'])
             ) {
-              console.log(
-                'Logging the state of componentPolicy',
-                this.gridstackPolicy,
-              );
+              // console.log(
+              //   'Logging the state of componentPolicy',
+              //   this.gridstackPolicy
+              // );
               const tableField = structuredClone(
                 findObjectByKey(
                   this.gridstackPolicy['body'],
@@ -4836,7 +4684,7 @@ export class TableCardComponent {
                     true,
                     rowValue,
                   );
-                  tableField.fValue = tableField.fValue.map((row: any) => {
+                  tableField.fValue = tableField.fValue?.map((row: any) => {
                     if (
                       (row.idx !== undefined &&
                         rowValue.idx !== undefined &&
@@ -4849,7 +4697,7 @@ export class TableCardComponent {
                     }
                     return row;
                   });
-                  console.log('$tablecard $rowID ', tableField._id, rowValue);
+                  // console.log('$tablecard $rowID ', tableField._id, rowValue);
 
                   this.commonService.setTableCardAffectedChanges(tableField);
                   // }, 5000);
@@ -5055,7 +4903,7 @@ export class TableCardComponent {
         {
           action: [2, 0],
           dependentFields: dependentFields,
-          expr: `function showBtn(data){\n    let show = false;\n    if(data.${elementKey}){\n        for(let lT of data.${elementKey}){\n            if(lT.check) show = true;\n        }\n    }\n    return { 'edit.isEditable': show };\n}`,
+          expr: `function showBtn(data){\n    let show = false;\n    console.log('this is the log for affected in affected',data); \n    if(data.${elementKey}){\n        for(let lT of data.${elementKey}){\n            if(lT.check) show = true;\n        }\n    }\n    return { 'edit.isEditable': show };\n}`,
         },
       ];
       this.removeElement['1240'].affected = affectedForRemoveButton;
@@ -5110,7 +4958,6 @@ export class TableCardComponent {
         ...this.kebabMenuElement,
         childs: {}, // Initialize childs
       };
-
       kebabKeys.forEach((key) => {
         this.gridstackPolicy['header']['00000003']['1240'].childs[key] =
           kebabChildMap[key];
@@ -5152,23 +4999,18 @@ export class TableCardComponent {
         apiData['typeId'] = resourceType;
       }
     }
-
+    this.tableCardLoading = true;
     this.backendService.updateAPI(apiData).subscribe(
       (result) => {
-        console.log(
-          'THIS IS THE ELEMENT WHILE UPDATING THE DATA',
-          structuredClone(this.element),
-          this.gridstackPolicy,
-        );
         this.textTitleElement['1240'].name = this.element?.name;
         // this.paginatorElement['1240'].fValue += 1;
-        console.log('Array of object fields is here ');
         this.handleSoftCodeLogic();
+
         this.textTitleElement.name = this.element.name;
         //Triggering change detection for these elements
         this.textTitleElement = { ...structuredClone(this.textTitleElement) };
         this.paginatorElement = { ...structuredClone(this.paginatorElement) };
-        this.gridstackPolicy = { ...structuredClone(this.gridstackPolicy) };
+        // this.gridstackPolicy = { ...structuredClone(this.gridstackPolicy) };
 
         let apiResponse = returnAPIStatus(result.data);
         if (apiResponse.success) {
@@ -5255,23 +5097,23 @@ export class TableCardComponent {
 
           data[this.gridstackPolicy['body'][keys[0]].key] = tableData;
           this.tablefValue = structuredClone(tableData);
-          console.log('This is the data now', data);
-          makeGridsterPolicy(
-            this.gridstackPolicy['header'],
-            this.fields,
-            this.fieldView,
-            data,
-            150, //pass deviceCount here
-            this.resourcePerPage, //pass items per page hardcode 50
-            this.activePage, //always first page is 1 while init
-            this.commonService,
-            'list',
-            {},
-            null,
-            this.viewMap.view.body[Object.keys(this.viewMap.view.body)[0]]
-              .fieldviews_id + '',
-          );
-          // this.element.fValue = result.data[0].data[this.element.key || ''];
+
+          // makeGridsterPolicy(
+          //   this.gridstackPolicy['header'],
+          //   this.fields,
+          //   this.fieldView,
+          //   data,
+          //   150, //pass deviceCount here
+          //   this.resourcePerPage, //pass items per page hardcode 50
+          //   this.activePage, //always first page is 1 while init
+          //   this.commonService,
+          //   'list',
+          //   {},
+          //   null,
+          //   this.viewMap.view.body[Object.keys(this.viewMap.view.body)[0]]
+          //     .fieldviews_id + ''
+          // );
+
           makeGridsterPolicy(
             this.gridstackPolicy['body'],
             this.fields,
@@ -5300,7 +5142,9 @@ export class TableCardComponent {
               'Update',
             ),
           );
+          this.tableCardLoading = false;
         } else {
+          this.tableCardLoading = false;
           this.snackBar.openFromComponent(
             ToasterComponent,
             showAPIStatus(
@@ -5311,6 +5155,7 @@ export class TableCardComponent {
         }
       },
       (error: any) => {
+        this.tableCardLoading = false;
         this.snackBar.openFromComponent(
           ToasterComponent,
           showAPIStatus([], error.error.message),
@@ -6192,6 +6037,8 @@ export class TableCardComponent {
       this.element.headerContents.length > 0
     ) {
       this.handleSoftCodeLogic();
+      // addAffectee(this.commonService, this.gridstackPolicy);
+      this.applyAffecteeInTable();
     } else {
       makeGridsterPolicy(
         this.gridstackPolicy['header'],
@@ -6473,6 +6320,8 @@ export class TableCardComponent {
             columnPolicy['1240'].valRepresentation = readRepresentation;
           }
         }
+
+        // console.log('columnPolicy', columnPolicy);
       });
     }
     // setTimeout(() => {
@@ -7481,7 +7330,6 @@ export class TableCardComponent {
                   inputValue !== null &&
                   inputValue.length > 0
                 ) {
-                 
                   if (
                     inputValue.toLowerCase() !== 'true' &&
                     inputValue.toLowerCase() !== 'false'

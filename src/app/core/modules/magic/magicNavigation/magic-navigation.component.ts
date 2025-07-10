@@ -132,12 +132,24 @@ export class MagicNavigationComponent implements OnInit, OnDestroy {
     }
   }
 
+  removeDuplicates<T>(arr: any, key: keyof T): T[] {
+    const seen = new Set();
+    return arr.filter((item: any) => {
+      const keyValue = item[key];
+      if (seen.has(keyValue)) {
+        return false;
+      }
+      seen.add(keyValue);
+      return true;
+    });
+  }
+
   ngOnInit(): void {
     this.hasWorkflowAccess = this.commonService.getWorkflowAccess();
+    this.navigationType.valueOptions = [];
 
     this.commonService.getNavbarPolicyListener().subscribe((nav) => {
       this.navbarPolicy = nav;
-
       this.populateNavigationType(this.navbarPolicy['body']);
     });
 
@@ -565,7 +577,7 @@ export class MagicNavigationComponent implements OnInit, OnDestroy {
       const navbarFieldsData = this.commonService?.getNavbarFieldsData();
       // 🔄 Find related modals for each source
       const roleId = this.commonService?.getUserCredentials().roleId;
-      this.navigationType.valueOptions = [];
+      // this.navigationType.valueOptions = [];
       Keys.forEach((key) => {
         if (!!navBar[key] && !!navBar[key][1240]) {
           const newType: any = {
@@ -606,6 +618,10 @@ export class MagicNavigationComponent implements OnInit, OnDestroy {
         }
       });
     }
+    this.navigationType['valueOptions'] = this.removeDuplicates(
+      this.navigationType['valueOptions'],
+      'key',
+    );
   }
 
   getWorkflowList() {

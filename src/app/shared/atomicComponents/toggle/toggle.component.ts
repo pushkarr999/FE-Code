@@ -147,14 +147,14 @@ export class ToggleComponent
       this.tableCardAffectedChangesSubscription = this.commonService
         .getTableCardAffectedChanges()
         .subscribe((table: FieldInterface) => {
-          console.log(
-            '$tableCardAffectedChangesSubscription ',
-            this.element.name,
-            table._id,
-            this.rowId,
-            this.tableId,
-          );
-          console.log('$VALUS SETTOGGLE ', table, this.tableId, this.element);
+          // console.log(
+          //   '$tableCardAffectedChangesSubscription ',
+          //   this.element.name,
+          //   table._id,
+          //   this.rowId,
+          //   this.tableId
+          // );
+          // console.log('$VALUS SETTOGGLE ', table, this.tableId, this.element);
 
           if (table._id == this.tableId) {
             table.fValue.forEach((row: any) => {

@@ -303,6 +303,9 @@ export class DetailViewModalComponent implements OnInit, OnDestroy {
               case 'UT_CARD2392':
                 element.type = 'cardWidget';
                 break;
+              case 'UT_PICT3655':
+                element.type = 'pictorialWidget';
+                break;
               default:
                 element.type = undefined;
                 break;

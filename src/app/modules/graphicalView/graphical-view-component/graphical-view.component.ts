@@ -859,6 +859,8 @@ export class GraphicalViewComponent implements OnInit, OnDestroy {
         this.isBodyLoading = false;
         this.isHeaderLoading = false;
         this.isEmpty = true;
+        this.setBodyLoaderFalse();
+
         redirectToMainIfCollectionAbsent(err, this.router, this.snackBar);
       },
     );
@@ -1173,6 +1175,7 @@ export class GraphicalViewComponent implements OnInit, OnDestroy {
       (error: any) => {
         this.isBodyLoading = false;
         this.isHeaderLoading = false;
+        this.setBodyLoaderFalse();
         this.isEmpty = true;
         clearTimeout(this.timeOutId);
       },
@@ -1314,19 +1317,22 @@ export class GraphicalViewComponent implements OnInit, OnDestroy {
             },
           },
         });
-        this.isBodyLoading = false;
-        if (this.bodyContainer) {
-          this.bodyContainer.nativeElement.style.opacity = '0';
-          this.bodyContainer.nativeElement.style.display = 'block';
-
-          setTimeout(() => {
-            this.bodyContainer.nativeElement.style.transition =
-              'opacity 0.3s ease-in-out';
-            this.bodyContainer.nativeElement.style.opacity = '1';
-          }, 10); // Small delay to ensure transition works
-        }
+        this.setBodyLoaderFalse();
       }
     }, LOADER_FALLBACK_TIMEOUT);
+  }
+  setBodyLoaderFalse() {
+    this.isBodyLoading = false;
+    if (this.bodyContainer) {
+      this.bodyContainer.nativeElement.style.opacity = '0';
+      this.bodyContainer.nativeElement.style.display = 'block';
+
+      setTimeout(() => {
+        this.bodyContainer.nativeElement.style.transition =
+          'opacity 0.3s ease-in-out';
+        this.bodyContainer.nativeElement.style.opacity = '1';
+      }, 10); // Small delay to ensure transition works
+    }
   }
   closeFullScreen() {
     if (document.exitFullscreen) {

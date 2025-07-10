@@ -908,8 +908,11 @@ export class MagicSeeMoreComponent {
     this.isLoading = true;
     const userCredentials = this.commonService.getUserCredentials();
     const dbConfigExpr =
-      this.data && this.data.element && this.data.element.relation.expr
-        ? this.data.element.relation.expr
+      this.data &&
+      this.data.element &&
+      (this.data.element.relation.expr || this.data.element['relation.expr'])
+        ? (this.data.element.relation.expr ??
+          this.data.element['relation.expr'])
         : `dbConfig.source eq '${
             this.data?.element?.relation?.source || this.collection
           }'`;

@@ -68,8 +68,9 @@
 
 .disabledButton {
   stroke: #adb5bd !important;
-  color: #adb5bd !important;
+  // color: #adb5bd !important;
   cursor: not-allowed;
+  opacity: 0.6;
 }
 
 .buttonStyle:disabled {

@@ -181,6 +181,7 @@
   xPosition="before"
   [backdropClass]="'second'"
   style="top: 400px"
+  (closed)="dropdownClosed()"
   (click)="stopPropagation($event)"
 >
   <div class="inputMenuContent" id="filterComponent">

@@ -960,7 +960,7 @@ export class ListViewComponent implements OnInit {
       console.log('input for filter... updatedd ', this.selectedNavbarField);
       if (!!newFieldFormat[tableKey]) {
         // newFieldFormat.paginator = { _id: 1 };
-        if (newFieldFormat[tableKey].query)
+        if (newFieldFormat[tableKey].query) {
           if (newFieldFormat[tableKey].search)
             if (newFieldFormat[tableKey].groupBy)
               if (this.selectedNavbarField?.expr?.user) {
@@ -983,6 +983,23 @@ export class ListViewComponent implements OnInit {
                 }
                 // newFieldFormat.paginator.query+= this.selectedNavbarField.expr.user  //!SHUBHAM CHANGE THIS LATER
               }
+        }
+        console.log(
+          'adding query',
+          this.selectedNavbarField?.expr?.user,
+          newFieldFormat,
+        );
+        if (this.selectedNavbarField?.expr?.user) {
+          if (newFieldFormat[tableKey]['query']) {
+            newFieldFormat[tableKey]['query'] +=
+              this.selectedNavbarField.expr.user;
+            newFieldFormat.paginator['query'] +=
+              this.selectedNavbarField.expr.user;
+          } else {
+            newFieldFormat[tableKey].query = this.selectedNavbarField.expr.user;
+            // newFieldFormat.paginator.query = this.selectedNavbarField.expr.user;
+          }
+        }
       }
     }
 
@@ -997,7 +1014,7 @@ export class ListViewComponent implements OnInit {
     };
 
     this.commonService.setDeleteTableItems([]);
-    this.commonService.setTableDataLoader(true);
+    this.commonService.setTableDataLoader(true); //save mat kar na bhai error aagayaaaa
     this.backendService.readv4(data).subscribe(
       (result: any) => {
         console.log('!! response from read');
@@ -1057,7 +1074,7 @@ export class ListViewComponent implements OnInit {
             1,
             this.commonService,
           );
-        } else {
+        } else if (!this.isMagicModeEnabled) {
           makeHeaderPolicy(
             this.gridsterPolicy['header'],
             LISTVIEW_FIELDVIEW,
@@ -1378,7 +1395,7 @@ export class ListViewComponent implements OnInit {
             },
             isVisible: true,
             // fIcon: 'publish',
-            valRepresentation: 2,
+            valRepresentation: 69,
           },
         },
       },
@@ -1825,6 +1842,8 @@ export class ListViewComponent implements OnInit {
               },
               (error) => {
                 console.log('Error while updating');
+                this.isListViewLoading = true;
+                this.tableLoading = true;
                 let toasterData: IToaster = {
                   duration: 5000,
                   horizontalPosition: 'start',

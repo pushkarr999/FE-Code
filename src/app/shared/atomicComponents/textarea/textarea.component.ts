@@ -589,15 +589,15 @@ export class TextareaComponent implements ControlValueAccessor, OnDestroy {
         .subscribe((table: FieldInterface) => {
           if (table._id == this.tableId) {
             table.fValue.forEach((row: any) => {
-              console.log(
-                '$tableCardAffectedChangesSubscriptionTEXTAREA ',
-                this.element.name,
-                table._id,
-                table.fValue,
-                this.rowId,
-                this.tableId,
-                row,
-              );
+              // console.log(
+              //   '$tableCardAffectedChangesSubscriptionTEXTAREA ',
+              //   this.element.name,
+              //   table._id,
+              //   table.fValue,
+              //   this.rowId,
+              //   this.tableId,
+              //   row
+              // );
               if (
                 (row.idx == this.rowId || row._id == this.rowId) &&
                 isPresent(row?.$affected)

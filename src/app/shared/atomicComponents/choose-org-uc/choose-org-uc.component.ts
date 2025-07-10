@@ -12,7 +12,10 @@ import { Router } from '@angular/router';
 import { BackendService } from 'src/app/core/commonServices/backend.service';
 import { CommonService } from 'src/app/core/commonServices/common.service';
 import { ToasterComponent } from 'src/app/shared/atomicComponents/toaster/toaster.component';
-import { showAPIStatus } from 'src/app/utilities/helpers';
+import { isNotPresent, showAPIStatus } from 'src/app/utilities/helpers';
+import { GenericDialogModalComponent } from '../generic-dialog-modal/generic-dialog-modal.component';
+import { MatDialog } from '@angular/material/dialog';
+import { OverlayContainer } from '@angular/cdk/overlay';
 
 @Component({
   selector: 'app-choose-org-uc',
@@ -46,6 +49,8 @@ export class ChooseOrgUcComponent implements OnInit, OnChanges {
     private backendService: BackendService,
     private snackBar: MatSnackBar,
     private router: Router,
+    private overlayContainer: OverlayContainer,
+    private dialog: MatDialog,
   ) {}
   isLoading: boolean = false;
   searchOrg() {
@@ -87,40 +92,45 @@ export class ChooseOrgUcComponent implements OnInit, OnChanges {
         },
       };
       this.isLoading = true;
-      this.backendService.readv4(data).subscribe((result: any) => {
-        console.log('orgs list read result', result.result.data);
-        if (result.result.data.orgs) {
-          // orgs = result.result.data.nameOfOrgs.map((org: any) => ({
-          //   title: name,
-          //   orgs_id: org._id,
-          //   orgs_name: org.name,
-          // }));
-          const orgs = result.result.data.orgs.map((org: any) => ({
-            title: org?.orgs_id?.name,
-            orgs_id: org?.orgs_id?._id,
-            orgs_name: org?.orgs_id?.name,
-            icon: 'magicAdd',
-          }));
-          this.orgList = orgs;
-          console.log('$orgList ', this.orgList, userCredentials.orgId);
-          // orgs?.forEach(
-          //   (org: { orgs_id: any; orgs_name: any; }) => {
-          //     const indexOf = this.orgList.findIndex(
-          //       (savedOrg) => savedOrg.orgs_id == org.orgs_id,
-          //     );
-          //     if (indexOf == -1) {
-          //       this.orgList.push({
-          //         title: org.orgs_id.orgs_name,
-          //         orgs_id: org.orgs_id._id,
-          //         icon: 'magicAdd',
-          //       });
-          //     }
-          //   },
-          // );
-          this.filteredOrgList = this.orgList || [];
-        }
-        this.isLoading = false;
-      });
+      this.backendService.readv4(data).subscribe(
+        (result: any) => {
+          console.log('orgs list read result', result.result.data);
+          if (result.result.data.orgs) {
+            // orgs = result.result.data.nameOfOrgs.map((org: any) => ({
+            //   title: name,
+            //   orgs_id: org._id,
+            //   orgs_name: org.name,
+            // }));
+            const orgs = result.result.data.orgs.map((org: any) => ({
+              title: org?.orgs_id?.name,
+              orgs_id: org?.orgs_id?._id,
+              orgs_name: org?.orgs_id?.name,
+              icon: 'magicAdd',
+            }));
+            this.orgList = orgs;
+            console.log('$orgList ', this.orgList, userCredentials.orgId);
+            // orgs?.forEach(
+            //   (org: { orgs_id: any; orgs_name: any; }) => {
+            //     const indexOf = this.orgList.findIndex(
+            //       (savedOrg) => savedOrg.orgs_id == org.orgs_id,
+            //     );
+            //     if (indexOf == -1) {
+            //       this.orgList.push({
+            //         title: org.orgs_id.orgs_name,
+            //         orgs_id: org.orgs_id._id,
+            //         icon: 'magicAdd',
+            //       });
+            //     }
+            //   },
+            // );
+            this.filteredOrgList = this.orgList || [];
+          }
+          this.isLoading = false;
+        },
+        (error: any) => {
+          this.isLoading = false;
+        },
+      );
     }
     this.orgList = [];
     orgs?.forEach((org) => {
@@ -154,7 +164,32 @@ export class ChooseOrgUcComponent implements OnInit, OnChanges {
       org.orgs_id,
       org.departments_id,
     );
-    this.getToken(token, type, org.orgs_id);
+    if (isNotPresent(token) || token?.length == 0) {
+      const dialogRef = this.dialog.open(GenericDialogModalComponent, {
+        data: {
+          title: 'Session Expired',
+          description: 'It looks like your session expired. Please log out.',
+          buttonLabel: 'Log Out',
+          buttonIcon: '',
+        },
+      });
+
+      dialogRef.afterClosed().subscribe(() => {
+        localStorage.clear();
+        sessionStorage.clear();
+        this.router.navigate(['/login']);
+
+        const overlayElement = this.overlayContainer.getContainerElement();
+        overlayElement
+          .querySelectorAll('.cdk-overlay-pane')
+          .forEach((el) => (el as HTMLElement).remove());
+        overlayElement
+          .querySelectorAll('.cdk-overlay-backdrop')
+          .forEach((el) => (el as HTMLElement).remove());
+      });
+    } else {
+      this.getToken(token, type, org.orgs_id);
+    }
   }
   getTokenForModal(): string {
     const rememberMe = localStorage.getItem('rememberMe');

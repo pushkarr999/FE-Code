@@ -81,13 +81,13 @@ export class DatePickerComponent implements ControlValueAccessor, OnDestroy {
       this.tableCardAffectedChangesSubscription = this.commonService
         .getTableCardAffectedChanges()
         .subscribe((table: FieldInterface) => {
-          console.log(
-            '$tableCardAffectedChangesSubscription ',
-            this.element.name,
-            table._id,
-            this.rowId,
-            this.tableId,
-          );
+          // console.log(
+          //   '$tableCardAffectedChangesSubscription ',
+          //   this.element.name,
+          //   table._id,
+          //   this.rowId,
+          //   this.tableId,
+          // );
           if (table._id == this.tableId) {
             table.fValue.forEach((row: any) => {
               if (

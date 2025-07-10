@@ -1,12 +1,4 @@
-<div
-  class="multiCheckboxWIthLabel"
-  [customStyle]="element"
-  [customToolTip]="
-    element?.edit?.isEditable
-      ? ''
-      : (element.disabled_tooltip ?? 'This is non-editable')
-  "
->
+<div class="multiCheckboxWIthLabel" [customStyle]="element">
   <div
     class="labelAndIcon"
     *ngIf="
@@ -95,6 +87,15 @@
       <div
         *ngFor="let child of element.valueOptions; let i = index"
         class="unitCheckboxLabel"
+        [customToolTip]="
+          !(element?.edit?.isEditable || magicModeEnabled)
+            ? element?.edit?.isEditable || magicModeEnabled
+              ? ''
+              : (element.disabled_tooltip ?? 'This is non-editable')
+            : child.label!.length >= 25
+              ? child.label + ''
+              : ''
+        "
       >
         <div class="checkbox-container">
           <input
@@ -131,8 +132,8 @@
               ? 'disabled'
               : ''
           "
-          [customToolTip]="child.label!.length >= 25 ? child.label + '' : ''"
         >
+          <!-- [customToolTip]="child.label!.length >= 25 ? child.label + '' : ''" -->
           {{ child.label }}
         </label>
       </div>

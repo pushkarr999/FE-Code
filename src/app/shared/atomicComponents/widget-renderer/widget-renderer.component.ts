@@ -1846,7 +1846,22 @@ export class WidgetRendererComponent implements AfterViewInit, OnDestroy {
               if (key == 'cardiconsize') {
                 value = { ...value, iconSize: value.cardiconsize }; // Adding 'iconSize' if 'cardiconsize' is found
               }
-
+              function mergeSvgPaths(svgString: any) {
+                const dAttributes = [
+                  ...svgString.matchAll(/<path[^>]*d="([^"]+)"/g),
+                ];
+                return dAttributes.map((match) => match[1].trim()).join(' ');
+              }
+              if (key == 'fillersvg') {
+                const svgValue = mergeSvgPaths(value[key]);
+                this.widgetData.fillersvg = svgValue;
+                this.widgetData.series[0].symbol = svgValue;
+              }
+              if (key == 'skeletalsvg') {
+                const svgValue = mergeSvgPaths(value[key]);
+                this.widgetData.skeletalsvg = svgValue;
+                this.widgetData.series[1].symbol = svgValue;
+              }
               if (key.includes('graphType')) {
                 this.updateGraphType(key, value);
               } else if (key.includes('showBaseline')) {
@@ -2370,7 +2385,7 @@ export class WidgetRendererComponent implements AfterViewInit, OnDestroy {
       structuredClone(this.widgetInformation),
       this.commonService.getWidgetInformation(),
       this.element.header,
-      (this.widgetData),
+      structuredClone(this.widgetData),
     );
     const widgetOpts = this.commonService.getWidgetOptions(
       this.widgetInformation._id,
@@ -2478,7 +2493,6 @@ export class WidgetRendererComponent implements AfterViewInit, OnDestroy {
       0: 'black',
       1000: 'black',
     };
-    console.log('Value for setting card color', themeObject);
 
     const getThresholdColor = (value: any) => {
       const thresholds = Object.keys(themeObject)
@@ -2493,7 +2507,7 @@ export class WidgetRendererComponent implements AfterViewInit, OnDestroy {
           return themeObject[thresholds[i]];
         }
       }
-      return 'black';
+      return '#000';
     };
     function hexToRgba(hex: any, opacity = 0.64) {
       // Remove the hash if present
@@ -2528,14 +2542,14 @@ export class WidgetRendererComponent implements AfterViewInit, OnDestroy {
     }
     if (value && this.widgetData && this.widgetData.series) {
       this.widgetData.series.data[0].color = getThresholdColor(
-        parseFloat(this.widgetData?.series?.data[0].value),
+        this.widgetData?.series?.data[0].value,
       );
       this.widgetData.series.data[0].labelColor = hexToRgba(
-        getThresholdColor(parseFloat(this.widgetData?.series?.data[0].value)),
+        getThresholdColor(this.widgetData?.series?.data[0].value),
         0.64,
       );
       this.widgetData.series.data[0].timeColor = hexToRgba(
-        getThresholdColor(parseFloat(this.widgetData?.series?.data[0].value)),
+        getThresholdColor(this.widgetData?.series?.data[0].value),
         0.48,
       );
     }

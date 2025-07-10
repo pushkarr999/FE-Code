@@ -1,13 +1,5 @@
 <!-- <button mat-button [matMenuTriggerFor]="menu" (click)="opened()">Open Menu</button> -->
-<div
-  class="timeDropdownContainer"
-  [customStyle]="element"
-  [customToolTip]="
-    element?.edit?.isEditable
-      ? ''
-      : (element.disabled_tooltip ?? 'This is non-editable')
-  "
->
+<div class="timeDropdownContainer" [customStyle]="element">
   <div
     class="labelAndIcon"
     *ngIf="
@@ -84,6 +76,11 @@
 
   <div
     class="form-field-overlay"
+    [customToolTip]="
+      element?.edit?.isEditable
+        ? ''
+        : (element.disabled_tooltip ?? 'This is non-editable')
+    "
     [ngClass]="{
       disabled:
         (element.edit && !element.edit?.isEditable) ||

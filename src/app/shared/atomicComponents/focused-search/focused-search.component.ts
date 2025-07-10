@@ -144,6 +144,26 @@ export class FocusedSearchComponent
     this.commonService.setChipsForFilter(this.chips);
   }
 
+  backspacePressed(event: Event) {
+    // console.log('Backspace pressed in focused search',this.chips,this.chips.length - 1);
+    event.stopImmediatePropagation();
+    // if (event.key === 'Backspace') {
+    // }
+    // if (event instanceof KeyboardEvent && event.key == 'Enter') {
+    if (this.inputElement) {
+      this.inputElement.nativeElement.focus();
+      this.stopPropogation(event);
+    }
+    // if (this.chips[this.chips.length - 1].editableValue === '') {
+    if (
+      (this.chips && this.chips.length > 0 && this.fValue == '') ||
+      this.fValue == null
+    ) {
+      this.removeChip(this.chips.length - 1);
+    }
+    // }
+  }
+
   onInput(event: Event, chip?: any, index?: any): void {
     if (event instanceof InputEvent) {
       // Handle InputEvent logic

@@ -183,7 +183,6 @@ export class OnboardingComponent {
       this.pnumElement.status == 'VALID'
     ) {
       if (!this.validatePassword(password)) {
-        console.log('invalid password');
         this.snackBar.openFromComponent(ToasterComponent, {
           duration: 5000,
           horizontalPosition: 'start',
@@ -212,7 +211,6 @@ export class OnboardingComponent {
       this.backendService
         .register(apiInput, this.verifyData[1])
         .subscribe((result: any) => {
-          console.log('Result for register:', result);
           this.commonService.resetAuthDetail();
           this.router.navigateByUrl('/login');
         });

@@ -233,6 +233,10 @@ export class NavbarViewComponent {
             this.fieldData,
             this.fieldViewData,
             {},
+            0,
+            0,
+            0,
+            this.commonService,
           );
         }
 

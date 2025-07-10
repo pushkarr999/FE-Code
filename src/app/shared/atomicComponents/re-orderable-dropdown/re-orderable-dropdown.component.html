@@ -1,14 +1,5 @@
 <!-- element.visibility != VISIBILITY_ENUM["VALUE"] -->
-<div
-  class="dropdownContainer"
-  [customStyle]="element"
-  *ngIf="!isIcon"
-  [customToolTip]="
-    element?.edit?.isEditable
-      ? ''
-      : (element.disabled_tooltip ?? 'This is non-editable')
-  "
->
+<div class="dropdownContainer" [customStyle]="element" *ngIf="!isIcon">
   <div
     class="labelAndIcon"
     [ngStyle]="{ cursor: magicModeEnabled ? 'pointer' : '' }"
@@ -88,6 +79,11 @@
   <div class="reorderableAndDropdown">
     <div
       class="form-field-overlay"
+      [customToolTip]="
+        element?.edit?.isEditable
+          ? ''
+          : (element.disabled_tooltip ?? 'This is non-editable')
+      "
       [ngClass]="{
         disabled:
           (element.edit && !element.edit?.isEditable) ||

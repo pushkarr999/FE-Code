@@ -1236,7 +1236,10 @@ export const makeHeaderPolicy = (
       }
     } else if (key?.includes('save') && key !== 'saveDashboard') {
       console.log('$makeHeader save', collection, key);
-      if (!importCollection.includes(collection.name + '')) {
+      if (
+        !importCollection.includes(collection.name + '') &&
+        (field as any)['1240']
+      ) {
         // field.name = 'Add';
         (field as any)['1240'].cta = {
           click: {
@@ -1339,10 +1342,12 @@ export const makeGridsterPolicy = (
         ...fieldViews[fieldViewIndex].view,
       };
     }
+    // console.log('fieldindexs', fieldIndex, fieldViewIndex, fields[fieldIndex]);
     if (fieldIndex != -1) {
       if (parent != null) {
         fields[fieldIndex].parent = parent;
       } // adding parent label if available
+      const roleId = commonService?.getUserCredentials().roleId;
 
       fields[fieldIndex].parentGridKey = parentGridKey;
       if (
@@ -1350,7 +1355,19 @@ export const makeGridsterPolicy = (
         isPresent(fieldViews[fieldViewIndex]['1240'])
       )
         fieldViews[fieldViewIndex]['1240'].parentGridKey = parentGridKey;
-      const roleId = commonService?.getUserCredentials().roleId;
+
+      // console.log(
+      //   'fieldindexs2',
+      //   fieldIndex,
+      //   fieldViewIndex,
+      //   fields[fieldIndex],
+      //   fields[fieldIndex].accessControl ||
+      //     (fields[fieldIndex].accessControl == false &&
+      //       fields[fieldIndex].fType == 21),
+      //   roleId,
+      //   commonService?.getUserCredentials().roleId,
+      //   commonService
+      // );
 
       //to filter out type 21 fields with type 12 fields having view/control false
 
@@ -1362,14 +1379,27 @@ export const makeGridsterPolicy = (
         if (roleId != undefined) {
           let isVisible = fields[fieldIndex].access?.view?.includes(roleId);
           let canEdit = fields[fieldIndex].access?.updt?.includes(roleId);
+          // console.log(
+          //   'finalsas1',
+          //   fields[fieldIndex].key,
+          //   isVisible,
+          //   commonService?.getNavbarFieldsData(),
+          //   roleId
+          // );
 
           if (
             fields[fieldIndex].fType == 21 &&
-            isVisible &&
+            (isVisible || fields[fieldIndex].accessControl == false) &&
             fields[fieldIndex]?.relation?.source != null
           ) {
             let relationKey = fields[fieldIndex].relation?.source;
             let modelField;
+
+            // console.log(
+            //   'finalsas',
+            //   relationKey,
+            //   commonService?.getNavbarFieldsData()
+            // );
             if (relationKey) {
               const navbarFieldsData = commonService?.getNavbarFieldsData();
               const modelField = navbarFieldsData?.find(
@@ -1427,6 +1457,7 @@ export const makeGridsterPolicy = (
           evaluateEditCondtions(fields[fieldIndex], data, fields);
         } else {
           if (fields[fieldIndex].edit && !fields[fieldIndex].edit?.isEditable)
+            // console.log('onoedit',fields[fieldIndex])
             fields[fieldIndex].disabled_tooltip = `This is non-editable`;
           fields[fieldIndex].edit!.isEditable =
             fields[fieldIndex].edit?.isEditable &&
@@ -1711,6 +1742,9 @@ export const makeGridsterPolicy = (
         policy[element]['1240']?.isVisible,
         policy[element].access_view,
       );
+
+      // if(policy[element].fType == 21 && )
+
       policy[element]['1240'].isVisible =
         policy[element]['1240']?.isVisible && policy[element].access_view;
     }
@@ -1735,7 +1769,14 @@ export const makeGridsterPolicy = (
         policy[element].key == 'fieldviews' ||
         policy[element].key == 'viewmaps'
       ) {
-        policy[element]['1240'].isVisible = true;
+        if (
+          policy[element]?.key?.endsWith('types') &&
+          policy[element]?.access_view == false
+        ) {
+          policy[element]['1240'].isVisible = false; // to set visible false if developer is true but we dont have acess to collection
+        } else {
+          policy[element]['1240'].isVisible = true;
+        }
       }
     }
 
@@ -1776,11 +1817,24 @@ export const makeGridsterPolicy = (
         policy[element].childs as any,
       ).every((child: any) => child?.['1240']?.isVisible === false);
 
+      console.log('allchildsinvi', allChildsInvisible, field.key, field);
       if (allChildsInvisible) {
         field['1240'].isVisible = false;
       }
     } else if (field?.childs && Object.keys(field.childs).length == 0) {
       field['1240'].isVisible = false;
+    }
+
+    if (
+      [2, 3, 68, 69].includes(policy[element]['1240']?.valRepresentation) &&
+      policy[element]?.disabled_tooltip
+    ) {
+      console.log(
+        'found buttons',
+        policy[element],
+        policy[element]?.disabled_tooltip == 'This is non-editable',
+      );
+      policy[element].disabled_tooltip = 'This is Disabled';
     }
   }
   // if (parentGridKey == 'genericBody') console.log('makingpolicysa', policy);
@@ -3314,12 +3368,12 @@ export function getPartialEditValue(
             returnValue[key] = formFields[key];
           }
         } else if (
-          formFields[key] !== validationValue[key] ||
-          typeof formFields[key] == 'boolean'
+          formFields[key] !== validationValue[key]
           //! WHY WAS THIS ADDED??
         ) {
+          // console.log("These are the validation and form fields in helpers", formFields[key], validationValue[key])
           returnValue[key] = formFields[key];
-        } else if (formFields[key] == null) {
+        } else if (formFields[key] == null && validationValue[key] != null) {
           returnValue[key] = formFields[key];
         }
       } else if (
@@ -3626,13 +3680,13 @@ function convertValue(value: any): any {
   if (value === 'true') return true;
   if (value === 'false') return false;
   if (
-    (value.startsWith('"') && value.endsWith('"')) ||
-    (value.startsWith("'") && value.endsWith("'"))
+    (value?.startsWith('"') && value?.endsWith('"')) ||
+    (value?.startsWith("'") && value?.endsWith("'"))
   ) {
     return value.slice(1, -1);
   }
 
-  if (value.startsWith('[') && value.endsWith(']')) {
+  if (value?.startsWith('[') && value?.endsWith(']')) {
     return JSON.parse(value.replace(/'/g, '"'));
   }
 
@@ -3652,6 +3706,7 @@ function simplifyExpression(expr: Expression): Expression {
   return expr;
 }
 export function jsonToInfix(json: any) {
+  console.log('json', json);
   function convertToEpoch(value: string, expression: any) {
     if (
       expression.valRepresentation == REV_VAL_REPRESENTATION['DATE_TIME_PICKER']
@@ -4605,7 +4660,7 @@ export function parseTypeSelectionAndM2MField(
         case REV_TYPE_ENUM['MANY2MANY']:
           console.log(
             'Type selection returning multi: ',
-            element,
+            structuredClone(element),
             value[element.key as string],
           );
           let keyOrId = '_id';
@@ -6317,7 +6372,7 @@ export function changeValueAccordingToValueType(policy: any, values: any) {
         values[value],
       );
       if (field.fType == 8) {
-        const newValue = values[value].map((val: any) => {
+        const newValue = values[value]?.map((val: any) => {
           return val?._id || val;
         });
         console.log('newValue ', newValue);
