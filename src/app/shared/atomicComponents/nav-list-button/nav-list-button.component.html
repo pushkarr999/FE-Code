@@ -7,7 +7,7 @@
     [expanded]="
       magicModeEnabled
         ? false
-        : !magicModeEnabled && (itemLimitExceeded || numberOfChilds == 0)
+        : !magicModeEnabled && (itemLimitExceeded || numberOfChilds == 0) || ( isFirstItem!=undefined && !isFirstItem)
           ? false
           : true
     "

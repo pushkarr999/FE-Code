@@ -604,7 +604,7 @@ export class ListViewComponent implements OnInit {
             console.log(
               'navbar policy in list view',
               this.navbarPolicy,
-              this.selectedNavbarField.expr.user
+              this.selectedNavbarField?.expr?.user
             );
           }
         }

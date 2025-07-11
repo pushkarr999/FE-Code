@@ -2533,6 +2533,11 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
           this.selectedElement['fieldType'] = 'fieldview';
           this.commonService.setWidgetDeleted(this.selectedElement);
 
+          if( this.selectedElement.fType == 12) {
+            console.log('Deleting fieldview for datatable',this.selectedElement,this.selectedElement.fType == 12,this.collectionId, this.collectionId == this.selectedElement._id);
+
+          }
+
           setTimeout(() => {
             this.activeTabIndex = 0;
 

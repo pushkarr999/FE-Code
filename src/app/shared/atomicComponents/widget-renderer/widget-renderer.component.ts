@@ -1887,7 +1887,8 @@ export class WidgetRendererComponent implements AfterViewInit, OnDestroy {
 
               if (
                 key == 'showLabel1' &&
-                this.widgetInformation?.builderType == 2
+                (this.widgetInformation?.builderType == 2 ||
+                  this.widgetInformation?.uniquecode == 'UT_CARD2392')
               ) {
                 this.widgetData.theme = {
                   ...this.widgetData.theme,
@@ -1895,17 +1896,24 @@ export class WidgetRendererComponent implements AfterViewInit, OnDestroy {
                 };
               } else if (
                 key == 'showLabel1' &&
-                this.widgetInformation?.builderType == 1
+                (this.widgetInformation?.builderType == 1 ||
+                  this.widgetInformation?.uniquecode != 'UT_CARD2392')
               ) {
                 this.widgetData.series[0].title.show =
                   value.showLabel1 == true ? 1 : 0;
                 this.widgetData = { ...this.widgetData };
               }
-              console.log('labelName1', this.widgetData, value);
+              console.log(
+                'labelName1',
+                this.widgetData,
+                value,
+                structuredClone(this.widgetInformation)
+              );
 
               if (
                 key === 'labelName1' &&
-                this.widgetInformation?.builderType == 2
+                (this.widgetInformation?.builderType == 2 ||
+                  this.widgetInformation?.uniquecode == 'UT_CARD2392')
               ) {
                 console.log(' labelName1 ', this.widgetData.series);
                 const dynamicKey = 'data[0].name';
@@ -2187,8 +2195,8 @@ export class WidgetRendererComponent implements AfterViewInit, OnDestroy {
     //   structuredClone(allWidgetData[this.policy._id]?.uniquecode)
     // );
     if (
-      allWidgetData.hasOwnProperty('builderType') ||
-      allWidgetData[this.policy._id]?.uniquecode != null
+      allWidgetData?.hasOwnProperty('builderType') ||
+      allWidgetData?.[this.policy._id]?.uniquecode != null
     ) {
       //! COMMENTING THIS FOR TESTING READWIDGET FAIL, UNCOMMENT LATER
       if (
@@ -2258,7 +2266,6 @@ export class WidgetRendererComponent implements AfterViewInit, OnDestroy {
     this.ctaListener = this.commonService
       .getCtaListener()
       .subscribe((ctaData: any) => {
-        
         if (ctaData.cta) {
           if (ctaData.cta['click']?.type == 0) {
             this.ctaFunctionCaller(ctaData);
@@ -2547,14 +2554,24 @@ export class WidgetRendererComponent implements AfterViewInit, OnDestroy {
     );
     if (value && this.widgetData && this.widgetData.series) {
       this.widgetData.series.data[0].color = getThresholdColor(
-        this.widgetData?.series?.data[0].value
+        this.widgetData?.series?.data[0].oldValue
+          ? parseFloat(this.widgetData?.series?.data[0].oldValue)
+          : this.widgetData?.series?.data[0].value
       );
       this.widgetData.series.data[0].labelColor = hexToRgba(
-        getThresholdColor(this.widgetData?.series?.data[0].value),
+        getThresholdColor(
+          this.widgetData?.series?.data[0].oldValue
+            ? parseFloat(this.widgetData?.series?.data[0].oldValue)
+            : this.widgetData?.series?.data[0].value
+        ),
         0.64
       );
       this.widgetData.series.data[0].timeColor = hexToRgba(
-        getThresholdColor(this.widgetData?.series?.data[0].value),
+        getThresholdColor(
+          this.widgetData?.series?.data[0].oldValue
+            ? parseFloat(this.widgetData?.series?.data[0].oldValue)
+            : this.widgetData?.series?.data[0].value
+        ),
         0.48
       );
     }

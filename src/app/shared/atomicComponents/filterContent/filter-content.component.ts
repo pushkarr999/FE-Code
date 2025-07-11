@@ -1259,6 +1259,7 @@ export class FilterContentComponent implements OnChanges {
   }
 
   buttonClicked(element: any, event: any) {
+    console.log("Button clicked calledd",element,event)
     let appliedFilter: any;
     if (this.commonService.getFilter()) {
       appliedFilter =
@@ -1274,7 +1275,7 @@ export class FilterContentComponent implements OnChanges {
       let filterOutput: any = '';
       let groupByOutput: any = '';
 
-      if (element.key == 'applyFilter') {
+      if (element.key.includes('applyFilter')) {
         let saveCopy: any = [];
         let filterCopy: any = [];
         let groupByCopy: any = [];
@@ -1466,7 +1467,7 @@ export class FilterContentComponent implements OnChanges {
         }, 200);
       }
     } else {
-      if (element.key == 'applyFilter') {
+      if (element.key.includes('applyFilter')) {
         // this.throwError('Empty query, please select some fields!');
         this.commonService.updateApplyFilterListener({
           [this.sourceFieldView as string]: {

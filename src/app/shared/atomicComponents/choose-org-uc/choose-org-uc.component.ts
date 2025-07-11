@@ -287,10 +287,43 @@ export class ChooseOrgUcComponent implements OnInit, OnChanges {
           });
       },
       (error: any) => {
-        this.snackBar.openFromComponent(
-          ToasterComponent,
-          showAPIStatus([], error.error.message, 'chooseOrg')
-        );
+        // console.log("jwt expiredddd", error)
+        if(error.status==419){
+          const dialogRef = this.dialog.open(
+            GenericDialogModalComponent,
+            {
+              data: {
+                title: 'Session Expired',
+                description:
+                  'It looks like your session expired. Please log out.',
+                buttonLabel: 'Log Out',
+                buttonIcon: '',
+              },
+            }
+          );
+  
+          dialogRef.afterClosed().subscribe(() => {
+            localStorage.clear();
+            sessionStorage.clear();
+            this.router.navigate(['/login']);
+  
+            const overlayElement =
+              this.overlayContainer.getContainerElement();
+            overlayElement
+              .querySelectorAll('.cdk-overlay-pane')
+              .forEach((el) => (el as HTMLElement).remove());
+            overlayElement
+              .querySelectorAll('.cdk-overlay-backdrop')
+              .forEach((el) => (el as HTMLElement).remove());
+          });
+        }
+       else{
+
+         this.snackBar.openFromComponent(
+           ToasterComponent,
+           showAPIStatus([], error.error.message, 'chooseOrg')
+         );
+       }
       }
     );
   }

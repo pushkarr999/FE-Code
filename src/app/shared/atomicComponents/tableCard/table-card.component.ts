@@ -4334,6 +4334,7 @@ export class TableCardComponent {
           }
         }
 
+        // console.log('This is the result of read API', result);
         //THIS IS JUST FOR ORGS AOO - TEMPORRARY
         let count = 0;
         if(result.result.data.orgs){
@@ -4687,6 +4688,8 @@ export class TableCardComponent {
                     rowValue
                   );
                   tableField.fValue = tableField.fValue?.map((row: any) => {
+                      console.log('$tablecard rowValue ', rowValue,row.idx,rowValue.idx);
+
                     if (
                       (row.idx !== undefined &&
                         rowValue.idx !== undefined &&
@@ -4695,11 +4698,13 @@ export class TableCardComponent {
                         rowValue.idx === undefined &&
                         row._id === rowValue._id)
                     ) {
+                      // console.log('$tablecard rowValue ', rowValue,row.idx,rowValue.idx);
+                      // console.log('$tablecard row ', row);
                       row = rowValue;
                     }
                     return row;
                   });
-                  // console.log('$tablecard $rowID ', tableField._id, rowValue);
+                  console.log('$tablecard $rowID ', tableField._id, rowValue, tableField,rowValue?.$affected?.[0]?.key);
 
                   this.commonService.setTableCardAffectedChanges(tableField);
                   // }, 5000);

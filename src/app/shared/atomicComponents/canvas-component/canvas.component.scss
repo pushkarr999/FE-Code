@@ -180,10 +180,102 @@
   cursor: inherit !important;
   pointer-events: none !important;
 }
+/* Base glow effect */
+.grid-stack-item::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 12px;
+  bottom: 12px;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.3s;
+  z-index: 1;
+}
 
+/* Max width hit - glow on sides */
+.max-width-hit::before {
+  opacity: 1;
+  box-shadow: 
+    0 0 16px 4px rgba(255, 0, 0, 0.4),
+    inset 4px 0 8px -4px rgba(255, 0, 0, 0.8),
+    inset -4px 0 8px -4px rgba(255, 0, 0, 0.8);
+}
+
+/* Max height hit - glow on top/bottom */
+.max-height-hit::before {
+  opacity: 1;
+  box-shadow: 
+    0 0 16px 4px rgba(255, 0, 0, 0.4),
+    inset 0 4px 8px -4px rgba(255, 0, 0, 0.8),
+    inset 0 -4px 8px -4px rgba(255, 0, 0, 0.8);
+}
+
+/* Min width hit - glow on left */
+.min-width-hit::before {
+  opacity: 1;
+  box-shadow: 
+    0 0 16px 4px rgba(255, 165, 0, 0.4),
+    inset -8px 0 12px -8px rgba(255, 165, 0, 0.8),
+    inset 8px 0 12px -8px rgba(255, 165, 0, 0.8);
+}
+
+/* Min height hit - glow on top */
+.min-height-hit::before {
+  opacity: 1;
+  box-shadow: 
+    0 0 16px 4px rgba(255, 165, 0, 0.4),
+    inset 0 -8px 12px -8px rgba(255, 165, 0, 0.8),
+    inset 0 8px 12px -8px rgba(255, 165, 0, 0.8);
+}
+
+/* Combined max limits */
+.max-both-hit::before {
+  opacity: 1;
+  box-shadow: 
+    0 0 8px 2px rgba(255, 0, 0, 0.4),
+    0 0 20px 8px rgba(255, 0, 0, 0.3),
+    inset 4px 4px 12px -4px rgba(255, 0, 0, 0.8);
+}
+
+/* Combined min limits */
+.min-both-hit::before {
+  opacity: 1;
+  box-shadow: 
+    0 0 8px 2px rgba(255, 165, 0, 0.4),
+    0 0 20px 8px rgba(255, 165, 0, 0.3),
+    inset -8px -8px 16px -8px rgba(255, 165, 0, 0.8);
+}
+
+/* Mixed max-width + min-height */
+.max-width-min-height-hit::before {
+  opacity: 1;
+  box-shadow: 
+    0 0 8px 2px rgba(255, 0, 0, 0.4),
+    0 0 20px 8px rgba(255, 0, 0, 0.3),
+    inset 4px 0 8px -4px rgba(255, 0, 0, 0.8),
+    inset 0 -8px 12px -8px rgba(255, 165, 0, 0.8);
+}
+
+/* Mixed min-width + max-height */
+.min-width-max-height-hit::before {
+  opacity: 1;
+  box-shadow: 
+    0 0 8px 2px rgba(255, 165, 0, 0.4),
+    0 0 20px 8px rgba(255, 165, 0, 0.3),
+    inset -8px 0 12px -8px rgba(255, 165, 0, 0.8),
+    inset 0 4px 8px -4px rgba(255, 0, 0, 0.8);
+}
+
+/* Opacity rules remain unchanged */
+.max-width-hit:not(.resizing-width)::before,
+.max-height-hit:not(.resizing-height)::before {
+  opacity: 0.5;
+}
 .cropping:hover .borderbirder {
   pointer-events: auto !important;
-  
 }
 // .cropping:hover .borderbirder::before {
 //   content: '';
