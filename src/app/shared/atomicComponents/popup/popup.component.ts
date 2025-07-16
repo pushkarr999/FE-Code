@@ -18,12 +18,15 @@ import { CommonService } from 'src/app/core/commonServices/common.service';
 import {
   VAL_REPRESENTATION,
   REV_VAL_REPRESENTATION,
+  CONTAINER_BREAKPOINT,
 } from 'src/app/utilities/constants/constants';
 import { isNotPresent, showAPIStatus } from 'src/app/utilities/helpers';
 import FieldInterface from 'src/app/utilities/interfaces/field.interface';
 import { ToasterComponent } from '../toaster/toaster.component';
 import { MatSnackBar } from '@angular/material/snack-bar';
 import { SocketService } from 'src/app/core/realTimeService/socketService';
+import { MAT_BOTTOM_SHEET_DATA } from '@angular/material/bottom-sheet';
+import { CdkDragEnd, CdkDragMove } from '@angular/cdk/drag-drop';
 
 @Component({
   selector: 'app-popup',
@@ -31,8 +34,13 @@ import { SocketService } from 'src/app/core/realTimeService/socketService';
   styleUrls: ['./popup.component.scss'],
 })
 export class PopupComponent implements OnInit, AfterViewInit {
+  isMobile = window.innerWidth <= CONTAINER_BREAKPOINT;
+  // public elementData: any;
+  dialogContainer: any;
   constructor(
+    private hostElement: ElementRef,
     @Inject(MAT_DIALOG_DATA) public elementData: any,
+    // @Optional() @Inject(MAT_BOTTOM_SHEET_DATA) private sheetData: any,
     public dialogRef: MatDialogRef<PopupComponent>,
     private snackBar: MatSnackBar,
     private commonService: CommonService,
@@ -431,7 +439,13 @@ export class PopupComponent implements OnInit, AfterViewInit {
       scroll: true,
     },
   };
+  onDragEnd(event: CdkDragEnd) {
+    const distance = event.distance.y;
 
+    if (distance > 150) {
+      this.dialogRef.close();
+    }
+  }
   ngOnInit(): void {
     this.magicModeEnabled = this.commonService.getMagicMode();
     console.log('$popupComponent ', this.elementData, this.inMagicModal);
@@ -458,6 +472,9 @@ export class PopupComponent implements OnInit, AfterViewInit {
       this.headerPolicyUC['name'] = this.elementData.title;
       this.bodyPolicy = structuredClone(this.bodyPolicy);
       this.footerPolicy = structuredClone(this.footerPolicy);
+      this.dialogContainer = this.hostElement.nativeElement.closest(
+        '.mat-mdc-dialog-container'
+      );
     }, 20);
     // if(this.popupContainer.nativeElement&& this.popupContainer.nativeElement.offsetWidth){
 
@@ -873,7 +890,7 @@ export class PopupComponent implements OnInit, AfterViewInit {
             newCode,
             'update'
           );
-          this.dialogRef.close();
+          this.dialogRef?.close();
           return;
         } else {
           console.log(
@@ -980,7 +997,7 @@ export class PopupComponent implements OnInit, AfterViewInit {
             typeof this.inputValue,
             this.inputValue
           );
-          this.dialogRef.close();
+          this.dialogRef?.close();
           this.commonService.setCodeUpdate(newCode);
         }
         // else if (
@@ -1000,7 +1017,7 @@ export class PopupComponent implements OnInit, AfterViewInit {
           typeof newCode === 'string' // Not an empty object
         ) {
           if (newCode === undefined || newCode === null) {
-            this.dialogRef.close();
+            this.dialogRef?.close();
           } else if (typeof newCode === 'string') {
             let isDifferent = false;
 
@@ -1056,7 +1073,7 @@ export class PopupComponent implements OnInit, AfterViewInit {
                     ToasterComponent,
                     showAPIStatus(result.data, result.message, 'Update')
                   );
-                  this.dialogRef.close(fieldData);
+                  this.dialogRef?.close(fieldData);
                   this.commonService.setUpdateModalData(
                     structuredClone(fieldData[0])
                   );
@@ -1089,7 +1106,7 @@ export class PopupComponent implements OnInit, AfterViewInit {
                 }
               );
             } else {
-              this.dialogRef.close();
+              this.dialogRef?.close();
               this.commonService.setCodeUpdate(newCode);
             }
           }
@@ -1105,7 +1122,7 @@ export class PopupComponent implements OnInit, AfterViewInit {
             data.data[0]._id == 'addRecord' ||
             data.data[0]._id == 'addResource'
           ) {
-            this.dialogRef.close(fieldData);
+            this.dialogRef?.close(fieldData);
             this.commonService.setUpdateModalData(fieldData[0]);
             this.commonService.setCodeUpdate(newCode);
           } else {
@@ -1114,7 +1131,7 @@ export class PopupComponent implements OnInit, AfterViewInit {
                 ToasterComponent,
                 showAPIStatus(result.data, result.message, 'Update')
               );
-              this.dialogRef.close(fieldData);
+              this.dialogRef?.close(fieldData);
               this.commonService.setUpdateModalData(fieldData[0]);
               this.commonService.setCodeUpdate(newCode);
 
@@ -1179,7 +1196,7 @@ export class PopupComponent implements OnInit, AfterViewInit {
           }
 
           if (isDifferent) {
-            // this.dialogRef.close();
+            // this.dialogRef?.close();
             //   this.commonService.setCodeUpdate(newCode);//!remove these two lines
             console.log('Checking for if condition', structuredClone(newCode));
             if (
@@ -1195,14 +1212,14 @@ export class PopupComponent implements OnInit, AfterViewInit {
                 newCode,
                 'update'
               );
-              this.dialogRef.close();
+              this.dialogRef?.close();
             } else {
               this.backendService.updateAPI(data).subscribe((result: any) => {
                 this.snackBar.openFromComponent(
                   ToasterComponent,
                   showAPIStatus(result.data, result.message, 'Update')
                 );
-                this.dialogRef.close(fieldData);
+                this.dialogRef?.close(fieldData);
                 this.commonService.setUpdateModalData(fieldData[0]);
                 console.log('For css editor', newCode, typeof newCode);
                 this.commonService.setCodeUpdate(newCode);
@@ -1215,11 +1232,11 @@ export class PopupComponent implements OnInit, AfterViewInit {
                 };
             }
           } else {
-            this.dialogRef.close();
+            this.dialogRef?.close();
             this.commonService.setCodeUpdate(newCode);
           }
         } else if (newCode === undefined) {
-          this.dialogRef.close();
+          this.dialogRef?.close();
         } else if (
           (this.inputValue != undefined ||
             Object.entries(this.inputValue).length != 0) &&
@@ -1280,7 +1297,7 @@ export class PopupComponent implements OnInit, AfterViewInit {
                     ToasterComponent,
                     showAPIStatus(result.data, result.message, 'Update')
                   );
-                  this.dialogRef.close(fieldData);
+                  this.dialogRef?.close(fieldData);
                   this.commonService.setUpdateModalData(fieldData[0]);
                   this.commonService.setCodeUpdate(newCode);
 
@@ -1299,21 +1316,21 @@ export class PopupComponent implements OnInit, AfterViewInit {
                 }
               );
             } else {
-              this.dialogRef.close();
+              this.dialogRef?.close();
               this.commonService.setCodeUpdate(newCode);
             }
           }
         }
       } else {
         console.log('In Else of popup');
-        this.dialogRef.close();
+        this.dialogRef?.close();
         this.commonService.setCodeUpdate(newCode);
       }
 
       // this.commonService.setCodeUpdate(JSON.stringify(newCode));
     } else if (this.elementData.elementType == 7) {
       // delete
-      this.dialogRef.close(this.elementData.fType);
+      this.dialogRef?.close(this.elementData.fType);
     } else if (this.elementData.elementType == 8) {
       console.log(
         'form-inline ng-pristine ng-valid ng-star-inserted ng-touched ',
@@ -1321,7 +1338,7 @@ export class PopupComponent implements OnInit, AfterViewInit {
         showAPIStatus([], 'Invalid Input')
       );
       if (this.bodyPolicy['00000123'].fValue != 'Unrecognized format')
-        this.dialogRef.close(this.bodyPolicy['00000123'].fValue);
+        this.dialogRef?.close(this.bodyPolicy['00000123'].fValue);
       else {
         this.footerPolicy['edit']['isEditable'] = false;
         this.snackBar.openFromComponent(ToasterComponent, {
@@ -1349,7 +1366,7 @@ export class PopupComponent implements OnInit, AfterViewInit {
   close() {
     console.log('close called..');
 
-    this.dialogRef.close();
+    this.dialogRef?.close();
   }
 
   callCta(item: FieldInterface) {

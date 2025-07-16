@@ -967,7 +967,8 @@ export class FilterComponent {
     console.log(
       'on changes',
       structuredClone(this.filterPolicy),
-      structuredClone(this.viewMap)
+      structuredClone(this.viewMap),
+      window
     );
     if (window) {
       this.isHorizontal = window.innerWidth > CONTAINER_BREAKPOINT;

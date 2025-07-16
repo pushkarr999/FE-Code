@@ -33,6 +33,7 @@ import {
 
 import { MagicExpressionBuilderComponent } from '../../magic/magic-expression-builder/magic-expression-builder.component';
 import {
+  CONTAINER_BREAKPOINT,
   CTA_TYPE_ENUM,
   REV_TYPE_ENUM,
   VIEW_URL_ENUM,
@@ -1771,12 +1772,25 @@ export class MainComponent {
   }
   changeOrgModal() {
     console.log('Change Org initialized');
+    const isMobile = window.innerWidth <= CONTAINER_BREAKPOINT;
+
     this.dialog.open(ChangeOrgModalComponent, {
       height: '80vh',
-      width: '60vw',
+      // width: '60vw',
+      width: isMobile ? '100%' : '60vw',
+      maxWidth: '100vw',
+      maxHeight: '90vh',
+      hasBackdrop: true,
+      autoFocus: false,
+      position: isMobile ? { bottom: '0' } : undefined,
+      panelClass: isMobile ? 'mobile-dialog' : 'desktop-dialog',
     });
   }
   openMagicMode() {
+    if (window.innerWidth <= CONTAINER_BREAKPOINT) {
+      console.warn('CANNOT ENTER MAGIC MODE IN VERTICAL MODE');
+      return;
+    }
     console.log('magic mode enabled??', this.magicModeEnabled);
 
     const magicModeAccess = this.commonService.getMagicModeAccess();

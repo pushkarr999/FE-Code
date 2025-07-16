@@ -25,6 +25,7 @@ import { MatRippleModule } from '@angular/material/core';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { MatDialogModule, MatDialogRef } from '@angular/material/dialog';
 import { MatRadioGroup, MatRadioModule } from '@angular/material/radio';
+import {MatBottomSheetModule} from '@angular/material/bottom-sheet';
 
 @NgModule({
   declarations: [],
@@ -54,7 +55,7 @@ import { MatRadioGroup, MatRadioModule } from '@angular/material/radio';
     FormsModule,
     ReactiveFormsModule,
     MatDialogModule,
-    DragDropModule,
+    DragDropModule,MatBottomSheetModule
   ],
   exports: [
     MatTooltipModule,
@@ -80,7 +81,7 @@ import { MatRadioGroup, MatRadioModule } from '@angular/material/radio';
     FormsModule,
     ReactiveFormsModule,
     MatDialogModule,
-    DragDropModule,
+    DragDropModule,MatBottomSheetModule
   ],
   providers: [
     {

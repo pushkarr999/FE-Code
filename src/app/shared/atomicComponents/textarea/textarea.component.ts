@@ -17,6 +17,7 @@ import { CommonService } from 'src/app/core/commonServices/common.service';
 import { MagicExpressionBuilderComponent } from 'src/app/core/modules/magic/magic-expression-builder/magic-expression-builder.component';
 import { ValOptionsComponent } from '../valOptions/valOptions.component';
 import {
+  CONTAINER_BREAKPOINT,
   HARDCODE_AFFECTED,
   REV_VALUETYPE_ENUM,
   REV_VAL_REPRESENTATION,
@@ -24,6 +25,7 @@ import {
 } from 'src/app/utilities/constants/constants';
 import { Router } from '@angular/router';
 import { isPresent, updateJSON } from 'src/app/utilities/helpers';
+import { MatBottomSheet } from '@angular/material/bottom-sheet';
 
 @Component({
   selector: 'app-textarea',
@@ -43,7 +45,8 @@ export class TextareaComponent implements ControlValueAccessor, OnDestroy {
     public dialogRef: MatDialogRef<PopupComponent>,
     private dialog: MatDialog,
     private commonService: CommonService,
-    private router: Router
+    private router: Router,
+    private _bottomSheet: MatBottomSheet
   ) {}
   @Input() magicModeEnabled: boolean = false;
   @Input() element!: FieldInterface;
@@ -135,9 +138,17 @@ export class TextareaComponent implements ControlValueAccessor, OnDestroy {
       // event?.preventDefault();
       console.log('openCronInputopenCronInputopenCronInput');
       this.cronInputModalPolicy['00000123'].fValue = this.element.fValue;
+      const isMobile = window.innerWidth <= CONTAINER_BREAKPOINT;
+
       const dialogRef = this.dialog.open(PopupComponent, {
         height: '30rem', // 55rem
-        width: '40rem', // 35rem
+        width: isMobile ? '100%' : '75vw',
+        maxWidth: '100vw',
+        maxHeight: '90vh',
+        hasBackdrop: true,
+        autoFocus: false,
+        position: isMobile ? { bottom: '0' } : undefined,
+        panelClass: isMobile ? 'mobile-dialog' : 'desktop-dialog',
         data: {
           key: 'edit theme',
           title: `Scheduler`,
@@ -378,10 +389,19 @@ export class TextareaComponent implements ControlValueAccessor, OnDestroy {
   }
   openCodeEditor() {
     console.log('$openCodeEditor', this.element);
+
+    const isMobile = window.innerWidth <= CONTAINER_BREAKPOINT;
+
     if (this.magicModeEnabled && !this.inMagicModal) {
       this.dialogRef = this.dialog.open(PopupComponent, {
         height: '75vh', // 55rem
-        width: '75vw', // 35rem
+        width: isMobile ? '100%' : '75vw',
+        maxWidth: '100vw',
+        maxHeight: '90vh',
+        hasBackdrop: true,
+        autoFocus: false,
+        position: isMobile ? { bottom: '0' } : undefined,
+        panelClass: isMobile ? 'mobile-dialog' : 'desktop-dialog',
         data: {
           buttonLabel: 'Save',
           title: `${this.element?.name} Code Editor`,
@@ -427,7 +447,13 @@ export class TextareaComponent implements ControlValueAccessor, OnDestroy {
     } else if (!this.magicModeEnabled || this.inMagicModal) {
       this.dialogRef = this.dialog.open(PopupComponent, {
         height: '75vh', //'44.18rem', // 55rem
-        width: '75vw', //'49rem', // 35rem
+        width: isMobile ? '100%' : '75vw',
+        maxWidth: '100vw',
+        maxHeight: '90vh',
+        hasBackdrop: true,
+        autoFocus: false,
+        position: isMobile ? { bottom: '0' } : undefined,
+        panelClass: isMobile ? 'mobile-dialog' : 'desktop-dialog',
         data: {
           buttonLabel: 'Save',
           buttonIcon: 'save',
@@ -476,9 +502,61 @@ export class TextareaComponent implements ControlValueAccessor, OnDestroy {
     }
   }
   openJsonEditor() {
+    // this._bottomSheet.open(PopupComponent, {
+    //   closeOnNavigation: true,
+    //   panelClass: 'custom-bottom-sheet',
+    //   data: {
+    //     buttonLabel: 'Save',
+    //     buttonIcon: 'save',
+    //     key: this.element.name,
+    //     valRepresentation: REV_VAL_REPRESENTATION['JSON_EDITOR'],
+    //     title: `${this.element?.name} JSON Editor`,
+    //     aceType: 'json',
+    //     // theme: '{xyz:abcd}',
+    //     theme: this.element.fValue,
+    //     elementType: 6,
+    //     apiData: {
+    //       typeId: this.typeId,
+    //       key: this.element.key,
+    //       collection: this.element.dbConfig?.source,
+    //     },
+    //     buttonStyle: {
+    //       '--button-background-color': '#FFFFFF ',
+    //       '--button-hover-color': '#F8F9FA',
+    //       '--button-active-color': '#E9ECEF',
+    //       height: '2rem !important',
+    //       // width: '5rem !important',
+    //       // color: '#326EE9',
+    //       position: 'absolute',
+    //       right: '1.5rem',
+    //       '--body-regular': '#326EE9',
+    //       width: 'fit-content !important',
+    //       border: '1px solid  #326EE9 !important',
+    //       'border-radius': '4px !important',
+    //       color: '#326EE9',
+    //       fill: '#326EE9',
+    //       stroke: '#326EE9',
+    //     },
+    //     modalPolicy: this.codeModalPolicy,
+    //     inMagicModal: this.inMagicModal,
+    //     viewmapId: this.viewMapId,
+    //     // toBeUpdated: this.selectedElement['1240.theme'],
+    //   },
+    // });
+    // return;
+    const isMobile = window.innerWidth <= CONTAINER_BREAKPOINT;
     this.dialogRef = this.dialog.open(PopupComponent, {
       height: '75vh', // 55rem
-      width: '75vw', // 35rem
+      // width: '75vw', // 35rem
+      width: isMobile ? '100%' : '75vw',
+      maxWidth: '100vw',
+      maxHeight: '90vh',
+      hasBackdrop: true,
+      autoFocus: false,
+      position: isMobile ? { bottom: '0' } : undefined,
+      panelClass: isMobile ? 'mobile-dialog' : 'desktop-dialog',
+      // restoreFocus: true,
+
       data: {
         buttonLabel: 'Save',
         buttonIcon: 'save',
@@ -945,10 +1023,17 @@ export class TextareaComponent implements ControlValueAccessor, OnDestroy {
         if (!(typeof theme == 'string')) {
           // theme = JSON.stringify(theme);
         }
+        const isMobile = window.innerWidth <= CONTAINER_BREAKPOINT;
 
         this.dialogRef = this.dialog.open(PopupComponent, {
           height: '75vh', //'44.18rem', // 55rem
-          width: '75vw', //49rem', // 35rem
+          width: isMobile ? '100%' : '75vw',
+          maxWidth: '100vw',
+          maxHeight: '90vh',
+          hasBackdrop: true,
+          autoFocus: false,
+          position: isMobile ? { bottom: '0' } : undefined,
+          panelClass: isMobile ? 'mobile-dialog' : 'desktop-dialog',
           data: {
             viewmapId: this.viewMapId,
             buttonLabel: 'Save',
@@ -1031,15 +1116,23 @@ export class TextareaComponent implements ControlValueAccessor, OnDestroy {
 
       // })
       // }
-      this.dialogRef.afterClosed().subscribe(() => {
-        this.newDataSubscription?.unsubscribe();
-      });
+      // this.dialogRef.afterClosed().subscribe(() => {
+      //   this.newDataSubscription?.unsubscribe();
+      // });
     }
   }
   openCssEditor() {
+    const isMobile = window.innerWidth <= CONTAINER_BREAKPOINT;
+
     this.dialogRef = this.dialog.open(PopupComponent, {
       height: '75vh', // 55rem
-      width: '75vw', // 35rem
+      width: isMobile ? '100%' : '75vw',
+      maxWidth: '100vw',
+      maxHeight: '90vh',
+      hasBackdrop: true,
+      autoFocus: false,
+      position: isMobile ? { bottom: '0' } : undefined,
+      panelClass: isMobile ? 'mobile-dialog' : 'desktop-dialog',
 
       data: {
         viewmapId: this.viewMapId,

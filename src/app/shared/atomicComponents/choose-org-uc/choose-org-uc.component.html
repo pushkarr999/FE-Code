@@ -6,7 +6,7 @@
       [svgIcon]="'buttonLoader'"
     ></mat-icon>
   </div>
-  <div class="searchField" *ngIf="!isLoading">
+  <div class="searchField" *ngIf="!isLoading" [ngClass]="isHorizantal?'horizontalSearch':''">
     <div class="internalSearch">
       <app-textbox
         (input)="searchOrg()"

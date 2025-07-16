@@ -99,7 +99,7 @@
           class="filterIconMenu"
           *ngIf="element.fIcon !== undefined"
           [svgIcon]="'searchbar_filter'"
-          [matMenuTriggerFor]="menu"
+          [matMenuTriggerFor]="isHorizontal?menu:abc"
           #filterIcon="matMenuTrigger"
         ></mat-icon>
         <span class="applied-filter" *ngIf="showFilterDot()"></span>

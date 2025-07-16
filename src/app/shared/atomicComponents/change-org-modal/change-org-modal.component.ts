@@ -1,10 +1,19 @@
-import { Component, Inject, SimpleChanges, ViewChild } from '@angular/core';
+import {
+  AfterViewInit,
+  Component,
+  Inject,
+  SimpleChanges,
+  ViewChild,
+} from '@angular/core';
 import { MAT_DIALOG_DATA, MatDialogRef } from '@angular/material/dialog';
 import { ActivatedRoute, Router } from '@angular/router';
 import { Subscription } from 'rxjs';
 import { BackendService } from 'src/app/core/commonServices/backend.service';
 import { CommonService } from 'src/app/core/commonServices/common.service';
-import { ADD_SIDEBAR_PER_VIEW } from 'src/app/utilities/constants/constants';
+import {
+  ADD_SIDEBAR_PER_VIEW,
+  CONTAINER_BREAKPOINT,
+} from 'src/app/utilities/constants/constants';
 import FieldInterface from 'src/app/utilities/interfaces/field.interface';
 import { FilterComponent } from '../filter/filter.component';
 @Component({
@@ -26,7 +35,7 @@ export class ChangeOrgModalComponent {
 
     private route: Router,
 
-    @Inject(MAT_DIALOG_DATA) public data: any,
+    @Inject(MAT_DIALOG_DATA) public data: any
   ) {}
 
   displayedColumns: string[] = ['check'];

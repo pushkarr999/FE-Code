@@ -104,3 +104,41 @@
 .mat-mdc-text-field-wrapper .mat-mdc-form-field-input-control {
   padding-top: 2px !important;
 }
+
+/* styles.scss */
+.mobile-dialog .mat-dialog-container {
+  border-top-left-radius: 16px;
+  border-top-right-radius: 16px;
+  position: absolute;
+  bottom: 0;
+  padding: 0;
+  animation: slideUp 0.3s ease-out;
+  width: 100%;
+  max-height: 80vh;
+  overflow-y: auto;
+}
+
+.desktop-dialog .mat-dialog-container {
+  border-radius: 8px;
+  animation: fadeIn 0.2s ease-in;
+}
+
+@keyframes slideUp {
+  from {
+    transform: translateY(100%);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}

@@ -4785,6 +4785,7 @@ export function fixLayoutWithScreenSize(
   changedElements: any[];
   maxHeight: any;
 } {
+  console.log(' fixLayoutWithScreenSize ', layoutData);
   const changedElements: any[] = [];
   let maxHeight: any = {
     0: 0,

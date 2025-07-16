@@ -199,11 +199,18 @@ export class ContainerComponent {
         //resizable: {
         // handles: 'e, se, s, sw, w',
         //}
-        columnOpts: {
+        // columnOpts: {
+        //   breakpoints: [{ w: CONTAINER_BREAKPOINT, c: 1 }],
+        //   // breakpointForWindow: true,
+        // },
+      };
+      if (window.innerWidth < 1000) {
+        //ADDING THIS because container sometime does not get proper width during init, this will only work
+        this.rowOptions['columnOpts'] = {
           breakpoints: [{ w: CONTAINER_BREAKPOINT, c: 1 }],
           // breakpointForWindow: true,
-        },
-      };
+        };
+      }
       this.grid = GridStack.init(this.rowOptions, element);
       this.grid.column(2, 'none');
 

@@ -4,8 +4,10 @@ import {
   ElementRef,
   Inject,
   Input,
+  Optional,
   ViewChild,
 } from '@angular/core';
+import { MAT_BOTTOM_SHEET_DATA } from '@angular/material/bottom-sheet';
 import { MAT_DIALOG_DATA, MatDialogRef } from '@angular/material/dialog';
 import * as ace from 'ace-builds';
 import { Subscription } from 'rxjs';
@@ -17,11 +19,16 @@ import { CommonService } from 'src/app/core/commonServices/common.service';
   styleUrls: ['./code-editor.component.scss'],
 })
 export class CodeEditorComponent implements AfterViewInit {
+  data: any;
   constructor(
     private commonService: CommonService,
-    public dialogRef: MatDialogRef<CodeEditorComponent>,
-    @Inject(MAT_DIALOG_DATA) public data: any
-  ) {}
+    // public dialogRef: MatDialogRef<CodeEditorComponent>,
+
+    @Optional() @Inject(MAT_DIALOG_DATA) private dialogData: any,
+    @Optional() @Inject(MAT_BOTTOM_SHEET_DATA) private sheetData: any // @Inject(MAT_DIALOG_DATA) public data: any
+  ) {
+    this.data = dialogData || sheetData;
+  }
   @ViewChild('editor') private editor!: ElementRef<HTMLElement>;
   @Input() inputValue!: any;
   @Input() element!: any;

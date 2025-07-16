@@ -1,4 +1,5 @@
 import {
+  AfterViewInit,
   Component,
   EventEmitter,
   Input,
@@ -16,16 +17,18 @@ import { isNotPresent, showAPIStatus } from 'src/app/utilities/helpers';
 import { GenericDialogModalComponent } from '../generic-dialog-modal/generic-dialog-modal.component';
 import { MatDialog } from '@angular/material/dialog';
 import { OverlayContainer } from '@angular/cdk/overlay';
+import { CONTAINER_BREAKPOINT } from 'src/app/utilities/constants/constants';
 
 @Component({
   selector: 'app-choose-org-uc',
   templateUrl: './choose-org-uc.component.html',
   styleUrls: ['./choose-org-uc.component.scss'],
 })
-export class ChooseOrgUcComponent implements OnInit, OnChanges {
+export class ChooseOrgUcComponent implements OnInit, OnChanges, AfterViewInit {
   @Input() isChangeOrgModal: boolean = false;
   @Input() dialogRef!: any;
   @Output() orgSelected: EventEmitter<any> = new EventEmitter<any>();
+  isHorizantal: boolean = true;
   // @Output() loader: EventEmitter<boolean> = new EventEmitter<boolean>();
   orgList: Array<any> = [];
   filteredOrgList: Array<any> = [];
@@ -53,6 +56,9 @@ export class ChooseOrgUcComponent implements OnInit, OnChanges {
     private dialog: MatDialog
   ) {}
   isLoading: boolean = false;
+  ngAfterViewInit(): void {
+    this.isHorizantal = window.innerWidth > CONTAINER_BREAKPOINT;
+  }
   searchOrg() {
     const filtered = this.orgList.filter((org) => {
       return org.title

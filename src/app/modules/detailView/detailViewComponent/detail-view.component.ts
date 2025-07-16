@@ -267,14 +267,14 @@ export class DetailViewComponent implements OnInit, OnDestroy, AfterViewInit {
       this.isHorizontal
     );
   }
-  @HostListener('window:resize', ['$event'])
-  onResize(event: any) {
-    this.isHorizontal = window.innerWidth > CONTAINER_BREAKPOINT + 20; //20 for margin
-    // this.detailViewComponent?.nativeElement?.getBoundingClientRect()?.width >
-    // CONTAINER_BREAKPOINT + 20; //20 for margin
-    this.restoreLayoutOfTypePolicy();
-    this.restoreLayoutOfGenericPolicy();
-  }
+  // @HostListener('window:resize', ['$event'])
+  // onResize(event: any) {
+  //   this.isHorizontal = window.innerWidth > CONTAINER_BREAKPOINT + 20; //20 for margin
+  //   // this.detailViewComponent?.nativeElement?.getBoundingClientRect()?.width >
+  //   // CONTAINER_BREAKPOINT + 20; //20 for margin
+  //   this.restoreLayoutOfTypePolicy();
+  //   this.restoreLayoutOfGenericPolicy();
+  // }
   ngOnInit(): void {
     //clear viewmap hashmap
     this.otherViewMapsMappedAgainstFieldId = {};
@@ -361,7 +361,13 @@ export class DetailViewComponent implements OnInit, OnDestroy, AfterViewInit {
         })
       )
       .subscribe((element: string) => {
-        console.log('GRIDINIT');
+        console.log(
+          'GRIDINIT ',
+          this.numberOfGridsForLoaderInit,
+          this.gridInits,
+          element
+        );
+
         if (element == 'containerInit') {
           this.numberOfGridsForLoaderInit += 1;
         } else if (element == 'containerDestroy') {
@@ -371,7 +377,7 @@ export class DetailViewComponent implements OnInit, OnDestroy, AfterViewInit {
           this.isBodyLoading = true;
           if (
             this.bodyContainer &&
-            this.gridInits == this.numberOfGridsForLoaderInit
+            this.gridInits >= this.numberOfGridsForLoaderInit
           ) {
             console.log(
               'Stop the loader now',
@@ -551,37 +557,49 @@ export class DetailViewComponent implements OnInit, OnDestroy, AfterViewInit {
 
                 setTimeout(() => {
                   console.log('CONTSINER ', element.value);
-                  if (element?.value?.includes('00000001')) {
-                    emailTemplateForm['1240'].isVisible = true;
-                  } else {
-                    emailTemplateForm['1240'].isVisible = false;
-                  }
-                  if (element?.value?.includes('00000002')) {
-                    smstemplateForm['1240'].isVisible = true;
-                  } else {
-                    smstemplateForm['1240'].isVisible = false;
+                  if (isPresent(emailTemplateForm)) {
+                    if (element?.value?.includes('00000001')) {
+                      emailTemplateForm['1240'].isVisible = true;
+                    } else {
+                      emailTemplateForm['1240'].isVisible = false;
+                    }
                   }
 
-                  if (element?.value?.includes('00000003')) {
-                    updateForm['1240'].isVisible = true;
-                  } else {
-                    updateForm['1240'].isVisible = false;
+                  if (isPresent(smstemplateForm)) {
+                    if (element?.value?.includes('00000002')) {
+                      smstemplateForm['1240'].isVisible = true;
+                    } else {
+                      smstemplateForm['1240'].isVisible = false;
+                    }
                   }
 
-                  if (element?.value?.includes('00000004')) {
-                    createForm['1240'].isVisible = true;
-                  } else {
-                    createForm['1240'].isVisible = false;
+                  if (isPresent(updateForm)) {
+                    if (element?.value?.includes('00000003')) {
+                      updateForm['1240'].isVisible = true;
+                    } else {
+                      updateForm['1240'].isVisible = false;
+                    }
                   }
-                  if (element?.value?.includes('00000005')) {
-                    runCodeForm['1240'].isVisible = true;
-                  } else {
-                    runCodeForm['1240'].isVisible = false;
+                  if (isPresent(createForm)) {
+                    if (element?.value?.includes('00000004')) {
+                      createForm['1240'].isVisible = true;
+                    } else {
+                      createForm['1240'].isVisible = false;
+                    }
                   }
-                  if (element?.value?.includes('00000006')) {
-                    whatsappTemplateForm['1240'].isVisible = true;
-                  } else {
-                    whatsappTemplateForm['1240'].isVisible = false;
+                  if (isPresent(runCodeForm)) {
+                    if (element?.value?.includes('00000005')) {
+                      runCodeForm['1240'].isVisible = true;
+                    } else {
+                      runCodeForm['1240'].isVisible = false;
+                    }
+                  }
+                  if (isPresent(whatsappTemplateForm)) {
+                    if (element?.value?.includes('00000006')) {
+                      whatsappTemplateForm['1240'].isVisible = true;
+                    } else {
+                      whatsappTemplateForm['1240'].isVisible = false;
+                    }
                   }
                   this.commonService.setHardCodeAffected({
                     type: 'valuechange',
@@ -7268,6 +7286,7 @@ export class DetailViewComponent implements OnInit, OnDestroy, AfterViewInit {
     }, LOADER_FALLBACK_TIMEOUT);
   }
   setBodyLoaderFalse() {
+    console.log('this.setBodyLoaderFalse();');
     this.isBodyLoading = false;
     if (this.bodyContainer) {
       this.bodyContainer.nativeElement.style.opacity = '0';

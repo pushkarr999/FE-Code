@@ -1,3 +1,55 @@
+<div
+  *ngIf="isMobile"
+  cdkDrag
+  cdkDragLockAxis="y"
+  (cdkDragEnded)="onDragEnd($event)"
+
+  class="mobile-drag-wrapper"
+  >
+  <!-- (cdkDragMoved)="onDragMove($event)"
+
+  [ngStyle]="{ transform: translateY }" -->
+  <!-- <div cdkDragHandle class="drag-handle"
+    <div class="drag-bar"></div>
+  </div> -->
+  <div class="content">
+    <div #popupContainer class="popupContainer">
+      <div [ngClass]="'popupHeaderUC'">
+        <div class="headerContainer">
+          <app-label-text [item]="headerPolicyUC"></app-label-text>
+          <!-- <app-button (click)="close()" [element]="closePolicyUC"></app-button> -->
+          <div class="closeButton" (click)="close()">
+            <mat-icon style="stroke: #535a61; width: 10px" svgIcon="modalcross">
+            </mat-icon>
+          </div>
+        </div>
+      </div>
+
+      <div class="popupBody">
+        <app-ui-builder
+          #popupBody
+          [bgColor]="'var(--modal-body-color)'"
+          [gridsterOptions]="bodyGridsterOptions"
+          [gridsterPolicy]="bodyPolicy"
+          [inputValue]="inputValue"
+          [unitOptions]="rowOptions"
+          [inMagicModal]="inMagicModal"
+          [cronJobInput]="elementData.cronInput"
+          (valueChange)="onCronInputChange($event)"
+        ></app-ui-builder>
+      </div>
+
+      <div [ngClass]="'popupFooterUC'">
+        <div class="footerContainer">
+          <app-button (click)="action()" [element]="footerPolicy"></app-button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div *ngIf="!isMobile" class="content">
+
 <div #popupContainer class="popupContainer">
   <div [ngClass]="'popupHeaderUC'">
     <div class="headerContainer">
@@ -29,4 +81,5 @@
       <app-button (click)="action()" [element]="footerPolicy"></app-button>
     </div>
   </div>
+</div>
 </div>

@@ -1,4 +1,5 @@
 import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
+import { CONTAINER_BREAKPOINT } from 'src/app/utilities/constants/constants';
 
 @Component({
   selector: 'app-org-cards',
@@ -14,6 +15,11 @@ export class OrgCardsComponent {
     '#E5FCFD',
     '#F3FDE5',
   ];
+  isHorizantal: boolean = true;
+
+  ngAfterViewInit(): void {
+    this.isHorizantal = window.innerWidth > CONTAINER_BREAKPOINT;
+  }
   ngOnInit(): void {
     this.elementList.forEach((item) => {
       const index = Math.floor(Math.random() * 4);

@@ -1,4 +1,4 @@
-<div class="authCardsContainer">
+<div class="authCardsContainer" [ngClass]="isHorizantal?'':'verticalCard'" >
   <div
     class="authCards"
     *ngFor="let card of elementList"
