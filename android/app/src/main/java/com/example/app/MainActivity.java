@@ -1,4 +1,4 @@
-package com.utopiatech.eazyiot;
+package com.example.app;
 
 import com.getcapacitor.BridgeActivity;
 
