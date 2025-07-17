@@ -3334,7 +3334,7 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
 
 
   getFirstModel(navBarBody: { [key: string]: FieldInterface }) {
-    console.log('getting first model', navBarBody, this.commonService.getNavbarFields());
+    // console.log('getting first model', navBarBody, this.commonService.getNavbarFields());
       for (let nbody in navBarBody) {
         if (
           navBarBody[nbody] &&
@@ -3365,13 +3365,13 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
           ) {
             //for filtering access/view
             if (currentChild?.isVisible && currentChild.isVisible == true) {
-              console.log(
-                'checking fiels',
-                currentChild,
-                currentChild.valRepresentation != 66,
-                currentChild.valRepresentation
-              );
-              console
+              // console.log(
+              //   'checking fiels',
+              //   currentChild,
+              //   currentChild.valRepresentation != 66,
+              //   currentChild.valRepresentation
+              // );
+              // console
               this.firstElement = currentChild;
             }
           } else if (

@@ -1632,7 +1632,7 @@ export class CommonService {
     return this.tableCardValueChanges.asObservable();
   }
   setTableCardAffectedChanges(row: any) {
-    console.log('setTableCardAffectedChangescom',row, row?.fValue[0]?.$affected[0]?.key);
+    // console.log('setTableCardAffectedChangescom',row, row?.fValue[0]?.$affected[0]?.key);
     // this.tableCardAffectedChanges.next(row);
     this.tableCardAffectedChanges.next(row);
   }
