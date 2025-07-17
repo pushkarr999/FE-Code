@@ -76,7 +76,7 @@ export class AuthInterceptorService implements HttpInterceptor {
                       title: 'Session Expired',
                       description:
                         'It looks like your session expired. Please log out.',
-                      buttonLabel: 'Log Out',
+                      buttonLabel: 'Sign in Again',
                       buttonIcon: '',
                     },
                   }
@@ -107,7 +107,7 @@ export class AuthInterceptorService implements HttpInterceptor {
                 title: 'Session Expired',
                 description:
                   'It looks like your session expired. Please log out.',
-                buttonLabel: 'Log Out',
+                buttonLabel: 'Sign in Again',
                 buttonIcon: '',
               },
             });
@@ -141,7 +141,39 @@ export class AuthInterceptorService implements HttpInterceptor {
             },
           });
           return throwError(error);
-        } else {
+        } else if (error.status === 404 && req?.body?.viewType == 0) {
+          console.log('404 error occurred:', error, req, next);
+
+          this.commonService.setMagicModeLoaderListener(false);
+
+          const dialogRef = this.dialog.open(GenericDialogModalComponent, {
+            data: {
+              title: 'Forbidden',
+              description: `Sorry you don't have access to this resource.`,
+              buttonLabel: 'Log Out',
+              buttonIcon: '',
+            },
+          });
+
+          dialogRef.afterClosed().subscribe(() => {
+            localStorage.clear();
+            sessionStorage.clear();
+            this.router.navigate(['/login']);
+
+            const overlayElement =
+              this.overlayContainer.getContainerElement();
+            overlayElement
+              .querySelectorAll('.cdk-overlay-pane')
+              .forEach((el) => (el as HTMLElement).remove());
+            overlayElement
+              .querySelectorAll('.cdk-overlay-backdrop')
+              .forEach((el) => (el as HTMLElement).remove());
+          });
+
+          return throwError(error);
+        }
+        else {
+          console.log('Error occurred:', error,req,next);
           // If the error is not a 401, just pass it along
           return throwError(error);
         }

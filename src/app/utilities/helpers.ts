@@ -6166,6 +6166,7 @@ export function applyAffectedv2(
               !checkReturnKeyAreValid(exprReturn)
             ) {
               const unflattenExprR = unflattenExprReturn(exprReturn);
+              console.log('plseasehelp',rowValue)
               if (isPresent(rowValue['$affected'])) {
                 let rowIndex = rowValue['$affected'].findIndex((aff: any) => {
                   if (aff.key == fieldDef.key) {
@@ -6185,10 +6186,12 @@ export function applyAffectedv2(
                   });
                 }
               } else {
+                
                 rowValue = {
                   ...rowValue,
                   $affected: [{ ...unflattenExprR, key: fieldDef.key }],
                 };
+                console.log('plseasehelpafter',rowValue)
               }
               console.log('affected ', rowValue);
             } else if (
@@ -6222,6 +6225,7 @@ export function applyAffectedv2(
     // }
   }
   if (isPresent(rowValue)) {
+    console.log('plseasehelpafterfinal',rowValue)
     return rowValue;
   }
 }

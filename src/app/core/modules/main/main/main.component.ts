@@ -1190,7 +1190,7 @@ export class MainComponent {
         const navbarKeys = Object.keys(this.navbarPolicy['body']);
         navbarKeys.forEach((navFields) => {
           // if(na)
-          console.log('NavFIelds hereee ', navFields);
+          // console.log('NavFIelds hereee ', navFields);
           if (
             this.navbarPolicy['body'][navFields]['1240']?.valRepresentation ==
               67 &&
@@ -1504,12 +1504,12 @@ export class MainComponent {
         ) {
           //for filtering access/view
           if (currentChild?.isVisible && currentChild.isVisible == true) {
-            console.log(
-              'checking fiels',
-              currentChild,
-              currentChild.valRepresentation != 66,
-              currentChild.valRepresentation
-            );
+            // console.log(
+            //   'checking fiels',
+            //   currentChild,
+            //   currentChild.valRepresentation != 66,
+            //   currentChild.valRepresentation
+            // );
             this.firstElement = currentChild;
           }
         } else if (

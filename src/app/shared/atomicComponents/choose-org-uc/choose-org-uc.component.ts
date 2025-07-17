@@ -169,7 +169,7 @@ export class ChooseOrgUcComponent implements OnInit, OnChanges {
         data: {
           title: 'Session Expired',
           description: 'It looks like your session expired. Please log out.',
-          buttonLabel: 'Log Out',
+          buttonLabel: 'Sign in Again',
           buttonIcon: '',
         },
       });
@@ -296,7 +296,7 @@ export class ChooseOrgUcComponent implements OnInit, OnChanges {
                 title: 'Session Expired',
                 description:
                   'It looks like your session expired. Please log out.',
-                buttonLabel: 'Log Out',
+                buttonLabel: 'Sign in Again',
                 buttonIcon: '',
               },
             }

@@ -623,6 +623,7 @@ export class MagicNavigationComponent implements OnInit, OnDestroy {
       this.navigationType['valueOptions'],
       'key'
     );
+    console.log('finalValueOpts', this.navigationType.valueOptions);
   }
 
   getWorkflowList() {

@@ -31,6 +31,7 @@ export class FocusedSearchComponent
     id: string;
     name: string;
     editableValue: any;
+    valueType?:any,
     isEditing: boolean;
     type: string;
     key: any;
@@ -198,6 +199,7 @@ export class FocusedSearchComponent
         id: data._id,
         name: data.name,
         editableValue: this.fValue,
+        valueType:data.valueType,
         isEditing: true,
         type: 'value',
         key: data.key,
@@ -205,7 +207,7 @@ export class FocusedSearchComponent
 
       if (this.chips.length > 1) {
         if (this.chips[this.chips.length - 2].type === 'value') {
-          console.log('ADDING CHIP ', this.chips);
+          console.log('ADDING CHIP ', this.chips,data);
           let chipsName = '&';
           let chipsKey = 'and';
           if (this.chips.length > 3) {

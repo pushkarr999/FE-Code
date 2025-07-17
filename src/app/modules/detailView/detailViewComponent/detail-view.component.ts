@@ -1304,6 +1304,9 @@ export class DetailViewComponent implements OnInit, OnDestroy {
                 });
                 this.data['paramVal'] = [];
 
+
+                console.log('dasdsad',element)
+
                 fieldFields['1240'].fValue = [];
                 fieldFields.fValue = [];
                 this.commonService.setHardCodeAffected({
@@ -1383,6 +1386,10 @@ export class DetailViewComponent implements OnInit, OnDestroy {
                     matchingType12
                   );
 
+                  // if(matchingType12?.key && matchingType12.key == 'consumptions'){
+                  //   fieldParams.dbConfig.source = 
+                  // }
+
                   //---------------get dtType
                   let dtTypeValue = [];
                   let formValue = this.commonService.getGlobalFormValue();
@@ -1409,6 +1416,10 @@ export class DetailViewComponent implements OnInit, OnDestroy {
                   //------------------------------------------------
 
                   if (matchingType12.dbConfig?.collectionType) {
+
+
+                    console.log('adadas',matchingType12)
+
                     //for resource type
                     fieldDType.edit.isEditable = true;
                     fieldFilters.edit.isEditable = true;
@@ -1605,6 +1616,10 @@ export class DetailViewComponent implements OnInit, OnDestroy {
                   } else {
                     fieldParams.edit.isEditable = false;
                     fieldDataType.edit.isEditable = false;
+                  }
+
+                  if (matchingType12 && matchingType12.key == 'consumptions') {
+                    fieldParams.edit.isEditable = true;
                   }
                 }
               } else {

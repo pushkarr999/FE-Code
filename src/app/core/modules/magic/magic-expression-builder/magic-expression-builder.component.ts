@@ -269,7 +269,8 @@ export class MagicExpressionBuilderComponent implements OnInit {
         expressionObj.field.trim() === '' ||
         expressionObj.value === undefined ||
         expressionObj.value === null ||
-        (typeof expressionObj.value === 'number' && isNaN(expressionObj.value))
+        (typeof expressionObj.value === 'number' && isNaN(expressionObj.value)) ||
+        expressionObj.operator === undefined
       ) {
         return false;
       }

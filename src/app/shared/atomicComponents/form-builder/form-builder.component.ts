@@ -3061,7 +3061,7 @@ export class FormBuilderComponent implements OnInit, OnChanges {
         for (let field of data) {
           fields[field.key] = 1;
         }
-        let readData = {
+        let readData:any = {
           orgs_id: userCredentials.orgId,
           users_id: userCredentials.userId,
           roles_id: userCredentials.roleId,
@@ -3069,6 +3069,12 @@ export class FormBuilderComponent implements OnInit, OnChanges {
           fieldViews: [],
           collection: this.collection,
         };
+
+        let resourceType:any = this.commonService.getResourceType();
+        if (resourceType && resourceType.length > 0 && this.collection == 'devices') {
+          console.log('resourceType in addExistingField', resourceType);
+          readData.typeId = resourceType
+        }
         this.formFieldChangeDueToDrop = true;
         //read api to insert in policy
         this.backendService.readv4(readData).subscribe(
