@@ -5875,6 +5875,7 @@ export class TableCardComponent {
       'dbConfig.dbType': 1,
       // 'ParentId': 'abcd',
       'edit.isEditable': true,
+      'read.getSource': 2,
       'create.canStore': true,
     };
     if (this.element.key == 'configs') {

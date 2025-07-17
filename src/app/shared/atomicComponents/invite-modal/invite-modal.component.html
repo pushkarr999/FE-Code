@@ -80,7 +80,8 @@
     <!-- <button class="inviteButton">Invite</button> -->
     <app-button
       [element]="inviteBtn"
-      (submitEmitter)="inviteClicked()"
+      (submitEmitter)="!isLoading ? inviteClicked(): {}"
+      [showLoader]="isLoading"
       class="inviteButton"
     ></app-button>
   </div>

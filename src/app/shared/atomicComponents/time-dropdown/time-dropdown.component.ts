@@ -83,6 +83,11 @@ export class TimeDropdownComponent
   duration: number | null = null;
   unitOfTime: string | null = null;
   fValueCalculated!: string;
+
+  timeMin:any = 1420074000;
+  timeMax:any = 1893459600;
+
+
   closeButtonPolicy: { [key: string]: any } = {
     edit: { isEditable: true },
     name: 'Apply',
@@ -356,6 +361,8 @@ export class TimeDropdownComponent
       this.event?.endDate
     );
 
+
+
     if (this.event?.endDate == undefined && !this.isRelative) {
       this.snackBar.openFromComponent(ToasterComponent, {
         duration: 2000,
@@ -398,6 +405,21 @@ export class TimeDropdownComponent
 
       const timepicker1Unix = updatedStartDate.unix();
       const timepicker2Unix = updatedEndDate.unix();
+
+      console.log('finaltimevalues', timepicker1Unix, timepicker2Unix);
+
+      if(timepicker1Unix < this.timeMin || timepicker2Unix > this.timeMax){
+        this.snackBar.openFromComponent(ToasterComponent, {
+        duration: 2000,
+        horizontalPosition: 'start',
+        verticalPosition: 'bottom',
+        data: {
+          isError: true,
+          title: 'Min/Max sTime Limit Exceeded',
+        },
+      });
+      return;
+      }
 
       // Check if the new values differ from the current fValue
       if (

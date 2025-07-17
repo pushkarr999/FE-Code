@@ -1003,6 +1003,8 @@ export class ListViewComponent implements OnInit {
       }
     }
 
+    fieldviews_id = fieldviews_id.filter((_id: string) => _id != '');
+
     const data = {
       orgs_id: userCredentials.orgId,
       users_id: userCredentials.userId,

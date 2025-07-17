@@ -1252,10 +1252,13 @@ export const makeHeaderPolicy = (
           },
         };
       }
-      if (relatedMoal?.accessControl)
+      if (relatedMoal?.accessControl && collection?.resourceId != 'addRecord' && collection?.resourceId != 'addResource'
+      ){
+        console.log('header accessControl inse', relatedMoal?.accessControl, collection);
         field.edit = {
           isEditable: relatedMoal?.access.updt.includes(userCred?.roleId),
         };
+      }
       if (!field.edit?.isEditable)
         field.disabled_tooltip = `Access Forbidden. `;
     } else if (key?.includes('actionButton')) {
@@ -2285,6 +2288,7 @@ export const addAffectee = (
               ref_id: `header.${headerPath}`,
               action: action,
             });
+            console.log('This is the generic header path', headerPath, policy.header, referenceField);
             if (!!perPol['1240'] && perPol['1240'].affectee instanceof Set) {
               perPol['1240'].affectee.add({
                 ref_id: `header.${headerPath}`,
@@ -2324,6 +2328,7 @@ export const addAffectee = (
             genericPolicy.header,
             referenceField
           );
+          console.log('This is the generic header path', headerPathGeneric);
           if (headerPathGeneric && perPol.affectee instanceof Set) {
             perPol.affectee.add({
               ref_id: `header.${headerPathGeneric}`,
@@ -2450,6 +2455,15 @@ export const addAffectee = (
     for (let pol in policy) {
       const perPol = policy[pol];
       const currentPath = path ? `${path}.${pol}` : pol;
+      console.log(
+        'in getfullpathh',
+        perPol,
+        'ss', 
+        currentPath,
+        pol,
+        referenceField,
+        policy
+      );
       if (perPol.fieldviews_id === referenceField.fieldviews_id) {
         return currentPath;
       }

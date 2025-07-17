@@ -3186,24 +3186,24 @@ export class UiBuilderComponent {
           'font-weight': '400',
         },
         isVisible: true,
-      },
-      cta: {
-        click: {
-          type: 1,
-          detail: {
-            url: '',
-            view: 'list',
-            data: {
-              params: {
-                collection: {
-                  key: item?.['relation.source'],
-                  _id: id,
-                },
-              },
-            },
-          },
-        },
-      },
+      }
+      // cta: {
+      //   click: {
+      //     type: 1,
+      //     detail: {
+      //       url: '',
+      //       view: 'list',
+      //       data: {
+      //         params: {
+      //           collection: {
+      //             key: item?.['relation.source'],
+      //             _id: id,
+      //           },
+      //         },
+      //       },
+      //     },
+      //   },
+      // },
     };
     const userCredentials = this.commonService.getUserCredentials();
     const data = {

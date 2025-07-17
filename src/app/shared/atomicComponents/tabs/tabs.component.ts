@@ -1048,7 +1048,7 @@ export class TabsComponent implements AfterViewInit {
       }
 
       let containerKey = Object.keys(
-        this.element.childs[this.activeTabKey]?.['1240'].childs,
+        this.element?.childs?.[this.activeTabKey]?.['1240'].childs,
       );
 
       if (
