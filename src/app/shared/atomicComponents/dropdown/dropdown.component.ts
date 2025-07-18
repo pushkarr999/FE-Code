@@ -1,4 +1,7 @@
-import { GETPARAMS_API } from './../../../utilities/constants/constants';
+import {
+  CONTAINER_BREAKPOINT,
+  GETPARAMS_API,
+} from './../../../utilities/constants/constants';
 import {
   Component,
   Input,
@@ -2118,11 +2121,20 @@ export class DropdownComponent
     };
     if (!this.magicModeEnabled || this.inMagicModal) {
       // element['collection'] = this.collection;
+      const isVertical = window.innerWidth <= CONTAINER_BREAKPOINT;
+
       const openDialog = this.dialog.open(SeeMoreModalComponent, {
         // height: '75vh',
         // width: '60vw',
         height: '75vh',
-        width: '75vw',
+        // width: '75vw',
+        width: isVertical ? '100%' : '60vw',
+        maxWidth: '100vw',
+        maxHeight: '90vh',
+        hasBackdrop: true,
+        autoFocus: false,
+        position: isVertical ? { bottom: '0' } : undefined,
+        panelClass: isVertical ? 'mobile-dialog' : 'desktop-dialog',
         data: data,
       });
 

@@ -25,6 +25,7 @@ import {
 } from '@angular/core';
 import {
   ALLOWED_PLACEHOLDER,
+  CONTAINER_BREAKPOINT,
   FILTER_FIELDS,
   GRID_TYPES,
   GROUPBY_FIELDS,
@@ -1457,9 +1458,18 @@ export class NavbarBuilderComponent {
         };
         data['gridKey'] = this.gridKey;
 
+        const isVertical = window.innerWidth <= CONTAINER_BREAKPOINT;
         const openDialog = this.dialog.open(AddRecourceModalComponent, {
           height: '80vh',
-          width: '60vw',
+          // width: '60vw',
+
+          width: isVertical ? '100%' : '60vw',
+          maxWidth: '100vw',
+          maxHeight: '90vh',
+          hasBackdrop: true,
+          autoFocus: false,
+          position: isVertical ? { bottom: '0' } : undefined,
+          panelClass: isVertical ? 'mobile-dialog' : 'desktop-dialog',
           data: { ...data, presentIds: getObjectKeys(this.gridsterPolicy) },
         });
       }

@@ -2,6 +2,12 @@
   display: flex;
   gap: 2.25rem;
   margin-top: 1rem;
+  flex-wrap: wrap;
+}
+@media (max-width: 1000px) {
+  .expression {
+    gap: 1rem;
+  }
 }
 .custom-chip-toggle {
   display: flex;

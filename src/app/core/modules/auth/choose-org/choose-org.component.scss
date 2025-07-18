@@ -17,11 +17,13 @@
   }
 
   .searchField {
-    width: 100%;
+    // width: 100%;
   }
 
   .orgCards {
     width: 100%;
+    height: 70vh;
+    overflow-y: auto;
   }
 }
 
@@ -64,5 +66,10 @@
 @keyframes l24 {
   100% {
     transform: rotate(1turn);
+  }
+}
+@media (min-width: 1000px) {
+  .searchField {
+    width: 100%;
   }
 }

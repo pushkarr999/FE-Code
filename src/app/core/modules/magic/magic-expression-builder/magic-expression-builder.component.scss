@@ -241,3 +241,24 @@
     transform: rotate(1turn);
   }
 }
+
+@keyframes slideUp {
+  from {
+    transform: translateY(100%);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+
+::ng-deep .mobile-dialog .mat-mdc-dialog-container .mdc-dialog__surface {
+  // height: auto;
+}
+
+::ng-deep .mobile-dialog .mat-mdc-dialog-container .mdc-dialog__surface {
+  height: 70vh;
+  position: absolute;
+  bottom: 0;
+
+  animation: slideUp 0.3s ease-out;
+}

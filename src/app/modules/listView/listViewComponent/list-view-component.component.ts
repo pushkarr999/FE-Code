@@ -39,6 +39,7 @@ import { DeleteFilterModalComponent } from 'src/app/shared/atomicComponents/dele
 import {
   AFFECTED_ACTION,
   API_SUCCESS,
+  CONTAINER_BREAKPOINT,
   LOADER_FALLBACK_TIMEOUT,
   REV_TYPE_ENUM,
   REV_VAL_REPRESENTATION,
@@ -1612,9 +1613,18 @@ export class ListViewComponent implements OnInit {
   addResourceModal(element: any) {
     if (!this.isMagicModeEnabled) {
       element['collection'] = this.collection;
+      const isVertical = window.innerWidth <= CONTAINER_BREAKPOINT;
       const openDialog = this.dialog.open(AddRecourceModalComponent, {
         height: '80vh',
-        width: '60vw',
+        // width: '60vw',
+
+        width: isVertical ? '100%' : '60vw',
+        maxWidth: '100vw',
+        maxHeight: '90vh',
+        hasBackdrop: true,
+        autoFocus: false,
+        position: isVertical ? { bottom: '0' } : undefined,
+        panelClass: isVertical ? 'mobile-dialog' : 'desktop-dialog',
         data: element,
       });
     }
@@ -1624,9 +1634,18 @@ export class ListViewComponent implements OnInit {
     if (!this.isMagicModeEnabled) {
       element['collection'] = this.collection;
       element['useImport'] = true;
+      const isVertical = window.innerWidth <= CONTAINER_BREAKPOINT;
       const openDialog = this.dialog.open(AddRecourceModalComponent, {
         height: '80vh',
-        width: '60vw',
+        // width: '60vw',
+
+        width: isVertical ? '100%' : '60vw',
+        maxWidth: '100vw',
+        maxHeight: '90vh',
+        hasBackdrop: true,
+        autoFocus: false,
+        position: isVertical ? { bottom: '0' } : undefined,
+        panelClass: isVertical ? 'mobile-dialog' : 'desktop-dialog',
         data: element,
       });
     }
@@ -1634,10 +1653,11 @@ export class ListViewComponent implements OnInit {
   inviteModal(element: any) {
     if (!this.isMagicModeEnabled) {
       element['collection'] = this.collection;
+      const isVertical = window.innerWidth <= CONTAINER_BREAKPOINT;
 
       const inviteDialog = this.dialog.open(InviteModalComponent, {
         height: '265px',
-        width: '250px',
+        width: isVertical ? '80vw' : '250px',
         data: element,
       });
 

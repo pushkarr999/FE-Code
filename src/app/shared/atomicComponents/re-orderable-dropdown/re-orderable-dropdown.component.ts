@@ -22,6 +22,7 @@ import {
   REV_VALUETYPE_ENUM,
   AFFECTED_ACTION,
   HARDCODE_AFFECTED,
+  CONTAINER_BREAKPOINT,
 } from 'src/app/utilities/constants/constants';
 import IValueOptions from 'src/app/utilities/interfaces/common.interface';
 import FieldInterface from 'src/app/utilities/interfaces/field.interface';
@@ -53,7 +54,7 @@ export class ReOrderableDropdownComponent
     private activatedRoute: ActivatedRoute,
     private dialog: MatDialog,
     private dragDrop: DragDrop,
-    private zone: NgZone,
+    private zone: NgZone
   ) {}
 
   @ViewChild('scrollMe') scrollMe!: ElementRef;
@@ -160,7 +161,7 @@ export class ReOrderableDropdownComponent
         if (params['collection']) {
           this.selectedCollection = params['collection'];
         }
-      },
+      }
     );
 
     //THIS IS FOR HARDCODE AFFECTED
@@ -233,7 +234,7 @@ export class ReOrderableDropdownComponent
         this.idFvalue = structuredClone(this.element.fValue).map(
           (item: { _id: any }) => {
             return item?._id || item;
-          },
+          }
         );
 
         //assign empty if already undefined
@@ -254,7 +255,7 @@ export class ReOrderableDropdownComponent
         'valueOps before',
         this.element.key,
         structuredClone(this.element.valueOptions),
-        this.element,
+        this.element
       );
     this.element.valueOptions = this.element.valueOptions?.map(
       (valueOption: any) => {
@@ -265,7 +266,7 @@ export class ReOrderableDropdownComponent
           oldKey: valueOption['key'],
           key: valueOption[this.keyToMap],
         };
-      },
+      }
     );
     // }
     console.log('valueOps after', structuredClone(this.element.valueOptions));
@@ -599,7 +600,7 @@ export class ReOrderableDropdownComponent
             this.apiInput.fields['listTable']['query'] =
               element.relation.expr.replace(
                 '${dbConfig.source}',
-                `'${element.dbConfig.source}'`,
+                `'${element.dbConfig.source}'`
               );
           } else {
             this.apiInput.fields['listTable']['query'] = element.relation.expr;
@@ -610,35 +611,42 @@ export class ReOrderableDropdownComponent
         if (this.apiInput.fields['listTable']['query']) {
           if (this.apiInput.fields['listTable']['query'] != '') {
             if (element.relation?.source == 'users') {
-              this.apiInput.fields['listTable']['query'] +=
-                ` and orgs.orgs_id eq '${userCredentials.orgId}'`;
+              this.apiInput.fields['listTable'][
+                'query'
+              ] += ` and orgs.orgs_id eq '${userCredentials.orgId}'`;
             } else {
-              this.apiInput.fields['listTable']['query'] +=
-                ` and orgs_id eq '${userCredentials.orgId}'`;
+              this.apiInput.fields['listTable'][
+                'query'
+              ] += ` and orgs_id eq '${userCredentials.orgId}'`;
             }
           } else {
             if (element.relation?.source == 'users') {
-              this.apiInput.fields['listTable']['query'] =
-                `orgs.orgs_id eq '${userCredentials.orgId}'`;
+              this.apiInput.fields['listTable'][
+                'query'
+              ] = `orgs.orgs_id eq '${userCredentials.orgId}'`;
             } else {
-              this.apiInput.fields['listTable']['query'] =
-                `orgs_id eq '${userCredentials.orgId}'`;
+              this.apiInput.fields['listTable'][
+                'query'
+              ] = `orgs_id eq '${userCredentials.orgId}'`;
             }
           }
         } else {
           if (element.relation?.source == 'users') {
-            this.apiInput.fields['listTable']['query'] =
-              `orgs.orgs_id eq '${userCredentials.orgId}'`;
+            this.apiInput.fields['listTable'][
+              'query'
+            ] = `orgs.orgs_id eq '${userCredentials.orgId}'`;
           } else {
-            this.apiInput.fields['listTable']['query'] =
-              `orgs_id eq '${userCredentials.orgId}'`;
+            this.apiInput.fields['listTable'][
+              'query'
+            ] = `orgs_id eq '${userCredentials.orgId}'`;
           }
         }
 
         //setting limit
         if (this.dropDownApiLimit > 0)
-          this.apiInput.fields['listTable']['limit'] =
-            `listTable limit ${this.dropDownApiLimit}`;
+          this.apiInput.fields['listTable'][
+            'limit'
+          ] = `listTable limit ${this.dropDownApiLimit}`;
         // apiInput.fields['listTable']['limit'] = `listTable limit 6`;
         //asking for paginator data
         this.apiInput.fields['paginator'] = {
@@ -694,13 +702,13 @@ export class ReOrderableDropdownComponent
               this.apiInput.fields.listTable.query += ` and _id nin [${this.element.fValue.map(
                 (item: any) => {
                   return `'${item?._id || item?.key || item}'`;
-                },
+                }
               )}] `;
             } else if (this.keyToMap == 'key') {
               this.apiInput.fields.listTable.query += ` and key nin [${this.element.fValue.map(
                 (item: any) => {
                   return `'${item._id}'`;
-                },
+                }
               )}] `;
             }
           }
@@ -732,7 +740,7 @@ export class ReOrderableDropdownComponent
                     if (item._id) {
                       // Find the key that is not `_id`
                       const otherKey = Object.keys(item).find(
-                        (key) => key !== '_id',
+                        (key) => key !== '_id'
                       );
                       const labelValue = otherKey ? item[otherKey] : 'name';
 
@@ -747,7 +755,7 @@ export class ReOrderableDropdownComponent
                       // If `_id` is missing, return item as-is or handle it differently
                       return item;
                     }
-                  },
+                  }
                 );
 
               //assign valueOptions
@@ -755,7 +763,7 @@ export class ReOrderableDropdownComponent
               console.log(
                 'finalresultsbefore',
                 element.valueOptions,
-                result.result.data.listTable,
+                result.result.data.listTable
               );
 
               //concat existing and result
@@ -800,7 +808,7 @@ export class ReOrderableDropdownComponent
             this.isDropdownLoaded = true;
             this.isError = true;
             this.element.valueOptions = [];
-          },
+          }
         );
       }
     }
@@ -935,11 +943,11 @@ export class ReOrderableDropdownComponent
   getObjectById(id: string) {
     console.log('recalcobj', id, this.element.valueOptions);
     let value = this.element.valueOptions?.find(
-      (option: IValueOptions) => option['key'] == id,
+      (option: IValueOptions) => option['key'] == id
     );
     if (value == undefined) {
       value = this.element.valueOptions?.find(
-        (option: IValueOptions) => option['_id'] == id,
+        (option: IValueOptions) => option['_id'] == id
       );
     }
     return value;
@@ -1119,11 +1127,20 @@ export class ReOrderableDropdownComponent
     };
     if (!this.magicModeEnabled || this.inMagicModal) {
       // element['collection'] = this.collection;
+      const isVertical = window.innerWidth <= CONTAINER_BREAKPOINT;
+
       const openDialog = this.dialog.open(SeeMoreModalComponent, {
         // height: '75vh',
         // width: '60vw',
         height: '80vh',
-        width: '60vw',
+        // width: '60vw',
+        width: isVertical ? '100%' : '60vw',
+        maxWidth: '100vw',
+        maxHeight: '90vh',
+        hasBackdrop: true,
+        autoFocus: false,
+        position: isVertical ? { bottom: '0' } : undefined,
+        panelClass: isVertical ? 'mobile-dialog' : 'desktop-dialog',
         data: data,
       });
 
@@ -1137,7 +1154,7 @@ export class ReOrderableDropdownComponent
           ) {
             if (Array.isArray(result.returnData)) {
               result.returnData = result.returnData.map((str: any) =>
-                parseInt(str, 10),
+                parseInt(str, 10)
               );
             }
           } else if (
@@ -1145,7 +1162,7 @@ export class ReOrderableDropdownComponent
           ) {
             if (Array.isArray(result.returnData)) {
               result.returnData = result.returnData.map((str: any) =>
-                parseFloat(str),
+                parseFloat(str)
               );
             }
           }
@@ -1158,7 +1175,7 @@ export class ReOrderableDropdownComponent
           if (this.element.valueOptions)
             this.element.valueOptions = this.mergeArraysWithoutDuplicates(
               this.element?.valueOptions,
-              result.valueOptions,
+              result.valueOptions
             );
           this.dropdownValue = result.returnData;
           this.isDropdownValueArray = this.checkDropdownValueisArray();
@@ -1294,11 +1311,11 @@ export class ReOrderableDropdownComponent
       }
       if (typeof selectedKeys[0] == 'string') {
         return options.filter(
-          (opt: any) => !selectedKeys.includes(String(opt[this.keyToMap])),
+          (opt: any) => !selectedKeys.includes(String(opt[this.keyToMap]))
         );
       } else {
         return options.filter(
-          (opt: any) => !selectedKeys.includes(opt[this.keyToMap]),
+          (opt: any) => !selectedKeys.includes(opt[this.keyToMap])
         );
       }
     } //for boolean
@@ -1315,7 +1332,7 @@ export class ReOrderableDropdownComponent
           options = this.element.valueOptions;
         }
         return options.filter(
-          (opt: any) => !selectedKeys.includes(Boolean(opt[this.keyToMap])),
+          (opt: any) => !selectedKeys.includes(Boolean(opt[this.keyToMap]))
         );
       } else if (typeof selectedKeys[0] == 'string') {
         let options: any = [];
@@ -1326,7 +1343,7 @@ export class ReOrderableDropdownComponent
           options = this.element.valueOptions;
         }
         return options.filter(
-          (opt: any) => !selectedKeys.includes(String(opt[this.keyToMap])),
+          (opt: any) => !selectedKeys.includes(String(opt[this.keyToMap]))
         );
       } else {
         return [];
@@ -1342,7 +1359,7 @@ export class ReOrderableDropdownComponent
       }
 
       return options.filter(
-        (opt: any) => !selectedKeys.includes(opt['_id'] || opt['key']),
+        (opt: any) => !selectedKeys.includes(opt['_id'] || opt['key'])
       );
     }
   }
@@ -1350,7 +1367,7 @@ export class ReOrderableDropdownComponent
   getOptionLabel(optionKey: string | null): string {
     if (!optionKey) return '';
     const option = this.element.valueOptions?.find(
-      (opt) => opt[this.keyToMap] === optionKey,
+      (opt) => opt[this.keyToMap] === optionKey
     );
     return option?.label || option?.name || '';
   }
@@ -1368,7 +1385,7 @@ export class ReOrderableDropdownComponent
     // 🔄 Find related modals for each source
     const roleId = this.commonService?.getUserCredentials().roleId;
     const relatedModal = navbarFieldsData?.find(
-      (field: any) => field.key === this.element.relation?.source,
+      (field: any) => field.key === this.element.relation?.source
     );
     if (
       relatedModal &&
@@ -1381,7 +1398,7 @@ export class ReOrderableDropdownComponent
   }
   mergeArraysWithoutDuplicates<T extends { key: any }>(
     arr1: T[],
-    arr2: T[],
+    arr2: T[]
   ): T[] {
     const map = new Map<any, T>();
     for (const item of arr1) {
@@ -1416,12 +1433,12 @@ export class ReOrderableDropdownComponent
         isKeyError: boolean;
         isLabelError: boolean;
       }[]
-    >,
+    >
   ) {
     moveItemInArray(
       this.dropdownValue,
       event.previousIndex,
-      event.currentIndex,
+      event.currentIndex
     );
     moveItemInArray(this.idFvalue, event.previousIndex, event.currentIndex);
     this.onChange(this.idFvalue);

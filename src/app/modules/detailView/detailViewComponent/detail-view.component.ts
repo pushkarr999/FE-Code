@@ -6596,9 +6596,11 @@ export class DetailViewComponent implements OnInit, OnDestroy, AfterViewInit {
   }
   changePassword(element: FieldInterface) {
     console.log('change password called in detail view');
+    const isVertical = window.innerWidth <= CONTAINER_BREAKPOINT;
+
     const changePasswordDialog = this.dialog.open(
       ChangePasswordModalComponent,
-      { height: '29vh', width: '24vw' }
+      { height: '29vh', width: isVertical ? '80vw' : '24vw' }
     );
   }
   globalFetch(element: FieldInterface) {

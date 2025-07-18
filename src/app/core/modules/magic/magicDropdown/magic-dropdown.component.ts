@@ -16,6 +16,7 @@ import { skip, Subscription } from 'rxjs';
 import { MatDialog } from '@angular/material/dialog';
 import { MagicSeeMoreComponent } from 'src/app/core/modules/magic/magic-see-more/magic-see-more.component';
 import {
+  CONTAINER_BREAKPOINT,
   REV_TYPE_ENUM,
   TYPE_ENUM_ICON,
 } from 'src/app/utilities/constants/constants';
@@ -638,12 +639,17 @@ export class MagicDropdownComponent implements OnChanges {
       item: (this.element as any).item,
     };
 
+    const isVertical = window.innerWidth <= CONTAINER_BREAKPOINT;
     const seeMore = this.dialog.open(MagicSeeMoreComponent, {
       height: '80vh',
-      width: '60vw',
-      // height: '80%', // 55rem
-      // width: '79%', // 35rem
-      // panelClass: 'custom-panel-class',
+      // width: '60vw',
+      width: isVertical ? '100%' : '60vw',
+      maxWidth: '100vw',
+      maxHeight: '90vh',
+      hasBackdrop: true,
+      autoFocus: false,
+      position: isVertical ? { bottom: '0' } : undefined,
+      panelClass: isVertical ? 'mobile-dialog' : 'desktop-dialog',
       data: data,
     });
 

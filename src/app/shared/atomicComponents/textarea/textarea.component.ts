@@ -343,11 +343,18 @@ export class TextareaComponent implements ControlValueAccessor, OnDestroy {
     if (this.tableInput != undefined) {
       isInsideTable = true;
     }
+    const isMobile = window.innerWidth <= CONTAINER_BREAKPOINT;
+    console.log('isMobileisMobile');
     if (this.magicModeEnabled && !this.inMagicModal) {
       this.dialogRef = this.dialog.open(MagicExpressionBuilderComponent, {
         height: '75vh', // '80%', // 55rem
-        width: '75vw', //'79%', // 35rem
-        panelClass: 'custom-panel-class',
+        width: isMobile ? '100%' : '75vw',
+        maxWidth: '100vw',
+        maxHeight: '90vh',
+        hasBackdrop: true,
+        autoFocus: false,
+        position: isMobile ? { bottom: '0' } : undefined,
+        panelClass: isMobile ? 'mobile-dialog' : 'desktop-dialog',
         data: {
           element: this.selectedElement,
           viewmapId: this.viewMapId,
@@ -368,8 +375,13 @@ export class TextareaComponent implements ControlValueAccessor, OnDestroy {
 
       this.dialogRef = this.dialog.open(MagicExpressionBuilderComponent, {
         height: '79.53%', // 55rem
-        width: '79.1%', // 35rem
-        panelClass: '',
+        width: isMobile ? '100%' : '75vw',
+        maxWidth: '100vw',
+        maxHeight: '90vh',
+        hasBackdrop: true,
+        autoFocus: false,
+        position: isMobile ? { bottom: '0' } : undefined,
+        panelClass: isMobile ? 'mobile-dialog' : 'desktop-dialog',
         data: {
           element: this.element,
           viewmapId: this.viewMapId,

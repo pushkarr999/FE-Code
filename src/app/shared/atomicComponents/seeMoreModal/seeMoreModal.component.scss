@@ -237,8 +237,7 @@ th.mat-header-cell mat-checkbox {
   height: auto;
   aspect-ratio: 1;
   border-radius: 50%;
-  background:
-    radial-gradient(
+  background: radial-gradient(
         farthest-side,
         var(--global-loader-spinner-color) 94%,
         #0000
@@ -325,4 +324,20 @@ th.mat-header-cell mat-checkbox {
   overflow: hidden;
   padding-right: 2px;
   text-overflow: ellipsis;
+}
+
+@keyframes slideUp {
+  from {
+    transform: translateY(100%);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+
+::ng-deep .mobile-dialog .mat-mdc-dialog-container .mdc-dialog__surface {
+  height: 70vh;
+  position: absolute;
+  bottom: 0;
+  animation: slideUp 0.3s ease-out;
 }

@@ -32,9 +32,10 @@
 
   .orgCards {
     width: 100%;
-    height: calc(100% - 80px);
+    height: calc(100% - 100px);
     overflow: auto;
     padding-block: 8px;
+    overflow-y: auto;
   }
 }
 
@@ -78,4 +79,9 @@
   align-items: center;
   justify-content: center;
   height: 100%;
+}
+@media (max-width: 1000px) {
+  .orgCards {
+    height: 60vh;
+  }
 }
