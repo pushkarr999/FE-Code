@@ -528,41 +528,46 @@ export class DetailViewComponent implements OnInit, OnDestroy {
 
                 setTimeout(() => {
                   console.log('CONTSINER ', element.value);
-                  if (element?.value?.includes('00000001')&&emailTemplateForm) {
+                  if (
+                    element?.value?.includes('00000001') &&
+                    emailTemplateForm
+                  ) {
                     emailTemplateForm['1240'].isVisible = true;
-                  } else {if(emailTemplateForm)
-                    emailTemplateForm['1240'].isVisible = false;
+                  } else {
+                    if (emailTemplateForm)
+                      emailTemplateForm['1240'].isVisible = false;
                   }
-                  if (element?.value?.includes('00000002')&&smstemplateForm) {
+                  if (element?.value?.includes('00000002') && smstemplateForm) {
                     smstemplateForm['1240'].isVisible = true;
                   } else {
-                    if(smstemplateForm)
-                    smstemplateForm['1240'].isVisible = false;
+                    if (smstemplateForm)
+                      smstemplateForm['1240'].isVisible = false;
                   }
 
-                  if (element?.value?.includes('00000003')&&updateForm) {
+                  if (element?.value?.includes('00000003') && updateForm) {
                     updateForm['1240'].isVisible = true;
                   } else {
-                    if(updateForm)
-                    updateForm['1240'].isVisible = false;
+                    if (updateForm) updateForm['1240'].isVisible = false;
                   }
 
-                  if (element?.value?.includes('00000004')&&createForm) {
+                  if (element?.value?.includes('00000004') && createForm) {
                     createForm['1240'].isVisible = true;
                   } else {
-                    if(createForm)
-                    createForm['1240'].isVisible = false;
+                    if (createForm) createForm['1240'].isVisible = false;
                   }
-                  if (element?.value?.includes('00000005')&&runCodeForm) {
+                  if (element?.value?.includes('00000005') && runCodeForm) {
                     runCodeForm['1240'].isVisible = true;
                   } else {
-                    if(runCodeForm)
-                    runCodeForm['1240'].isVisible = false;
+                    if (runCodeForm) runCodeForm['1240'].isVisible = false;
                   }
-                  if (element?.value?.includes('00000006')&& whatsappTemplateForm) {
+                  if (
+                    element?.value?.includes('00000006') &&
+                    whatsappTemplateForm
+                  ) {
                     whatsappTemplateForm['1240'].isVisible = true;
-                  } else {if(whatsappTemplateForm)
-                    whatsappTemplateForm['1240'].isVisible = false;
+                  } else {
+                    if (whatsappTemplateForm)
+                      whatsappTemplateForm['1240'].isVisible = false;
                   }
                   this.commonService.setHardCodeAffected({
                     type: 'valuechange',
@@ -1304,8 +1309,7 @@ export class DetailViewComponent implements OnInit, OnDestroy {
                 });
                 this.data['paramVal'] = [];
 
-
-                console.log('dasdsad',element)
+                console.log('dasdsad', element);
 
                 fieldFields['1240'].fValue = [];
                 fieldFields.fValue = [];
@@ -1318,12 +1322,12 @@ export class DetailViewComponent implements OnInit, OnDestroy {
 
                 resExpr1Fields['1240'].fValue = false;
                 resExpr1Fields.fValue = false;
-                if(element.value==null){
-                  resExpr1Fields.edit.isEditable=false
-                  resExpr1Fields['1240'].edit.isEditable=false
-                }else{
-                  resExpr1Fields.edit.isEditable=true
-                  fieldId.edit.isEditable=true
+                if (element.value == null) {
+                  resExpr1Fields.edit.isEditable = false;
+                  resExpr1Fields['1240'].edit.isEditable = false;
+                } else {
+                  resExpr1Fields.edit.isEditable = true;
+                  fieldId.edit.isEditable = true;
                 }
                 this.commonService.setHardCodeAffected({
                   type: 'valuechange',
@@ -1387,7 +1391,7 @@ export class DetailViewComponent implements OnInit, OnDestroy {
                   );
 
                   // if(matchingType12?.key && matchingType12.key == 'consumptions'){
-                  //   fieldParams.dbConfig.source = 
+                  //   fieldParams.dbConfig.source =
                   // }
 
                   //---------------get dtType
@@ -1416,9 +1420,7 @@ export class DetailViewComponent implements OnInit, OnDestroy {
                   //------------------------------------------------
 
                   if (matchingType12.dbConfig?.collectionType) {
-
-
-                    console.log('adadas',matchingType12)
+                    console.log('adadas', matchingType12);
 
                     //for resource type
                     fieldDType.edit.isEditable = true;
@@ -1625,7 +1627,7 @@ export class DetailViewComponent implements OnInit, OnDestroy {
               } else {
                 fieldDType.edit.isEditable = false;
                 fieldFilters.edit.isEditable = false;
-                resExpr1Fields.edit.isEditable=false
+                resExpr1Fields.edit.isEditable = false;
                 fieldParams.edit.isEditable = false;
                 fieldFields.edit.isEditable = false;
                 fieldDataType.edit.isEditable = false;
@@ -2013,12 +2015,12 @@ export class DetailViewComponent implements OnInit, OnDestroy {
 
                 resExpr1Fields['1240'].fValue = false;
                 resExpr1Fields.fValue = false;
-                if(element.value==null){
-                  resExpr1Fields.edit.isEditable=false
-                  resExpr1Fields['1240'].edit.isEditable=false
-                }else{
-                  resExpr1Fields.edit.isEditable=true
-                  fieldId.edit.isEditable=true
+                if (element.value == null) {
+                  resExpr1Fields.edit.isEditable = false;
+                  resExpr1Fields['1240'].edit.isEditable = false;
+                } else {
+                  resExpr1Fields.edit.isEditable = true;
+                  fieldId.edit.isEditable = true;
                 }
                 this.commonService.setHardCodeAffected({
                   type: 'valuechange',
@@ -2362,7 +2364,7 @@ export class DetailViewComponent implements OnInit, OnDestroy {
                 }
               } else {
                 fieldDType.edit.isEditable = false;
-                resExpr1Fields.edit.isEditable=false
+                resExpr1Fields.edit.isEditable = false;
                 // fieldId.edit.isEditable=false
                 // fieldFilters.edit.isEditable = false;
                 fieldParams.edit.isEditable = false;
@@ -2887,11 +2889,10 @@ export class DetailViewComponent implements OnInit, OnDestroy {
                 resExpr1Fields['1240'].edit.isEditable = element.value;
               }
               if (resIdField && isExpr1Fields) {
-                if(isExpr1Fields.edit.isEditable){
+                if (isExpr1Fields.edit.isEditable) {
                   resIdField.edit.isEditable = !element.value;
                   resIdField['1240'].edit.isEditable = !element.value;
-
-                }else{
+                } else {
                   resIdField.edit.isEditable = false;
                   resIdField['1240'].edit.isEditable = false;
                 }
@@ -5334,7 +5335,9 @@ export class DetailViewComponent implements OnInit, OnDestroy {
         users_id: userCredentials.userId,
         roles_id: userCredentials.roleId,
         fields: newFieldFormat,
-        fieldViews: fieldviews_id.filter((fv_id) => fv_id != null && fv_id != ""),
+        fieldViews: fieldviews_id.filter(
+          (fv_id) => fv_id != null && fv_id != ''
+        ),
         conditionSource: `getSource eq ${
           isGeneric && this.commonReadSource != undefined
             ? this.commonReadSource
@@ -6041,7 +6044,11 @@ export class DetailViewComponent implements OnInit, OnDestroy {
       0, //pass deviceCount here
       0, //pass items per page hardcode 50
       0,
-      { name: this.collection, id: this.collectionId, resourceId: this.resourceId },
+      {
+        name: this.collection,
+        id: this.collectionId,
+        resourceId: this.resourceId,
+      },
       this.genericGridsterPolicy['body'],
       2,
       this.commonService
@@ -6138,7 +6145,7 @@ export class DetailViewComponent implements OnInit, OnDestroy {
   }
 
   addRecord(element: FieldInterface) {
-    if (this.resourceId == 'addRecord') {
+    if (this.resourceId == 'addRecord' || this.resourceId == 'addResource') {
       let updateFields: any = {};
 
       let formValues = this.commonService.getGlobalFormValue();
@@ -6601,7 +6608,7 @@ export class DetailViewComponent implements OnInit, OnDestroy {
 
   globalSubmit(element: FieldInterface) {
     const formValue = this.commonService.getGlobalFormValue();
-    console.log("These are the global form values", structuredClone(formValue))
+    console.log('These are the global form values', structuredClone(formValue));
     const differingValue = getNewValuesForDifferingKeys(
       formValue.oldValue,
       formValue.newValue
@@ -7321,7 +7328,8 @@ export class DetailViewComponent implements OnInit, OnDestroy {
         (crumb.url != lastCrumb.url &&
           crumb.params.collectionId == lastCrumb.params.collectionId) ||
         (crumb.url == lastCrumb.url &&
-        crumb.params.collectionId == lastCrumb.params.collectionId && crumb.name != lastCrumb.name)
+          crumb.params.collectionId == lastCrumb.params.collectionId &&
+          crumb.name != lastCrumb.name)
       ) {
         console.log('Detail component.ts common else inside if stasified');
         if (
@@ -7331,7 +7339,8 @@ export class DetailViewComponent implements OnInit, OnDestroy {
           (lastCrumb.params.collectionId != crumb.params.collectionId &&
             lastCrumb.params.tabId != crumb.params.tabId) ||
           (crumb.url == lastCrumb.url &&
-          crumb.params.collectionId == lastCrumb.params.collectionId && crumb.name != lastCrumb.name)
+            crumb.params.collectionId == lastCrumb.params.collectionId &&
+            crumb.name != lastCrumb.name)
         ) {
           this.breadcrumb.pop();
         }

@@ -3704,10 +3704,9 @@ export class TableCardComponent {
           this.resourceId = params['resourceId'];
         }
 
-        if(params['collection'] != undefined){
+        if (params['collection'] != undefined) {
           this.collection = params['collection'];
         }
-
 
         if (params['collectionId'] != undefined) {
           this.collectionId = params['collectionId'];
@@ -4291,7 +4290,7 @@ export class TableCardComponent {
       users_id: userCredentials.userId,
       roles_id: userCredentials.roleId,
       fields: newFieldFormat,
-      fieldViews: fieldviews_id,
+      fieldViews: fieldviews_id.filter((_id: string) => _id != ''),
       collection:
         this.element.relation?.source || this.element.dbConfig?.source,
       showHidden: false,
@@ -4337,14 +4336,13 @@ export class TableCardComponent {
         // console.log('This is the result of read API', result);
         //THIS IS JUST FOR ORGS AOO - TEMPORRARY
         let count = 0;
-        if(result?.result?.data?.orgs){
-          for(let org of result.result.data.orgs){
-            if(org.idx == null || org.idx == undefined){
+        if (result?.result?.data?.orgs) {
+          for (let org of result.result.data.orgs) {
+            if (org.idx == null || org.idx == undefined) {
               org['idx'] = count;
-              count += 1
+              count += 1;
             }
           }
-
         }
 
         //store data for pagination
@@ -4352,8 +4350,7 @@ export class TableCardComponent {
         this.fieldView = structuredClone(result.result.fieldView);
         this.data = structuredClone(result.result.data);
 
-        
-        let editModeToggle:any = {};
+        let editModeToggle: any = {};
         let headerKeys = Object.keys(this.gridstackPolicy['header']);
         let paginatorValue;
         headerKeys.forEach((headerKey: string) => {
@@ -4382,8 +4379,8 @@ export class TableCardComponent {
               fValue = false;
             }
             editModeToggle = this.gridstackPolicy['header'][headerKey];
-            editModeToggle.fValue=fValue
-            this.toggleButtonElement.fValue=fValue
+            editModeToggle.fValue = fValue;
+            this.toggleButtonElement.fValue = fValue;
             this.data[this.gridstackPolicy['header'][headerKey].key] = fValue;
           }
         });
@@ -4606,9 +4603,19 @@ export class TableCardComponent {
                     true,
                     rowValue
                   );
-                  console.log('$tablecard rowValue policy',structuredClone(this.gridstackPolicy), rowValue, aff);
+                  console.log(
+                    '$tablecard rowValue policy',
+                    structuredClone(this.gridstackPolicy),
+                    rowValue,
+                    aff
+                  );
                   tableField.fValue = tableField.fValue?.map((row: any) => {
-                      console.log('$tablecard rowValue ', rowValue,row.idx,rowValue.idx);
+                    console.log(
+                      '$tablecard rowValue ',
+                      rowValue,
+                      row.idx,
+                      rowValue.idx
+                    );
 
                     if (
                       (row.idx !== undefined &&
@@ -4624,9 +4631,19 @@ export class TableCardComponent {
                     }
                     return row;
                   });
-                  console.log('$tablecard $rowID ', tableField._id, rowValue, structuredClone(tableField),structuredClone(tableField?.fValue?.[0]?.$affected?.[0]?.key));
+                  console.log(
+                    '$tablecard $rowID ',
+                    tableField._id,
+                    rowValue,
+                    structuredClone(tableField),
+                    structuredClone(
+                      tableField?.fValue?.[0]?.$affected?.[0]?.key
+                    )
+                  );
 
-                  this.commonService.setTableCardAffectedChanges(structuredClone(tableField));
+                  this.commonService.setTableCardAffectedChanges(
+                    structuredClone(tableField)
+                  );
                   // }, 5000);
                 }
               });
@@ -6256,7 +6273,7 @@ export class TableCardComponent {
             columnPolicy['1240'].valRepresentation = readRepresentation;
           }
         }
-        
+
         // console.log('columnPolicy', columnPolicy);
       });
     }

@@ -386,7 +386,10 @@ export class MainComponent {
                 }
                 this.setBreadCrumb(element, url, queryParams);
                 element['stroke'] = true;
-              } else if (element?.cta?.['click']?.detail?.data.params.resourceId == 'addRecord') {
+              } else if (
+                element?.cta?.['click']?.detail?.data.params.resourceId ==
+                'addRecord'
+              ) {
                 let poppedItems: BreadcrumbInterface[] = [];
                 //push 'Add Record' to breadcrumb
                 this.setBreadCrumb(
@@ -397,7 +400,7 @@ export class MainComponent {
                 );
                 // {} as BreadcrumbInterface[]
               } else {
-                console.log()
+                console.log();
                 let poppedItems: BreadcrumbInterface[] = JSON.parse(
                   sessionStorage.getItem('poppedItem') as string
                 );
@@ -1482,6 +1485,11 @@ export class MainComponent {
         navBarBody[nbody]['1240'].layout
       ) {
         let currentChild = structuredClone(navBarBody[nbody]['1240']);
+        console.log(
+          'curent childs',
+          navBarBody[nbody] as any,
+          (navBarBody[nbody] as any)['expandInNav']
+        );
         currentChild = {
           ...currentChild,
           expanded: (navBarBody[nbody] as any)['expandInNav'],
@@ -1535,11 +1543,12 @@ export class MainComponent {
               // console.log('soss',currentChild['childs'][sortedChildY[i]]['1240'],currentChild['childs'][sortedChildY[i]],i)
               const previousLayout =
                 currentChild['childs']?.[sortedChildY[i - 1]]?.['1240']?.layout;
-              if(currentChild['childs']?.[sortedChildY[i]]?.['1240']?.layout)
-              currentChild['childs'][sortedChildY[i]]['1240'].layout = {
-                ...currentChild['childs']?.[sortedChildY[i]]?.['1240']?.layout,
-                y: previousLayout.y + previousLayout.rows,
-              };
+              if (currentChild['childs']?.[sortedChildY[i]]?.['1240']?.layout)
+                currentChild['childs'][sortedChildY[i]]['1240'].layout = {
+                  ...currentChild['childs']?.[sortedChildY[i]]?.['1240']
+                    ?.layout,
+                  y: previousLayout.y + previousLayout.rows,
+                };
             }
           }
           this.getFirstModel(currentChild['childs']);
