@@ -4291,7 +4291,7 @@ export class TableCardComponent {
       users_id: userCredentials.userId,
       roles_id: userCredentials.roleId,
       fields: newFieldFormat,
-      fieldViews: fieldviews_id,
+      fieldViews: fieldviews_id.filter((_id: string) => _id != ''),
       collection:
         this.element.relation?.source || this.element.dbConfig?.source,
       showHidden: false,

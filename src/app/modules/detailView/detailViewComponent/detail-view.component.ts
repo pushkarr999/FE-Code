@@ -6029,7 +6029,7 @@ export class DetailViewComponent implements OnInit, OnDestroy {
     // );
     makeHeaderPolicy(
       this.genericGridsterPolicy['header'],
-      DETAIL_FIELDVIEW,
+      structuredClone(DETAIL_FIELDVIEW),
       this.genericdata,
       0, //pass deviceCount here
       0, //pass items per page hardcode 50
@@ -6088,6 +6088,23 @@ export class DetailViewComponent implements OnInit, OnDestroy {
         //     false;
         //   this.genericGridsterPolicy['header'][gheader].isVisible = false;
         // }
+      } else if (
+        this.genericGridsterPolicy['header'][gheader] &&
+        this.genericGridsterPolicy['header'][gheader].key === 'export' &&
+        (this.resourceId === 'addRecord' || this.resourceId === 'addResource')
+      ) {
+        if (this.genericGridsterPolicy['header'][gheader]['1240']) {
+          // this.genericGridsterPolicy['header'][gheader][
+          //   '1240'
+          // ].visible.isVisible = false;
+          this.genericGridsterPolicy['header'][gheader]['1240'].isVisible =
+            false;
+        }
+        // if (this.genericGridsterPolicy['header'][gheader]) {
+        //   this.genericGridsterPolicy['header'][gheader].visible.isVisible =
+        //     false;
+        //   this.genericGridsterPolicy['header'][gheader].isVisible = false;
+        // }
       }
     });
     // }
@@ -6129,7 +6146,7 @@ export class DetailViewComponent implements OnInit, OnDestroy {
   }
 
   addRecord(element: FieldInterface) {
-    if (this.resourceId == 'addRecord') {
+    if (this.resourceId == 'addRecord' || this.resourceId == 'addResource') {
       let updateFields: any = {};
 
       let formValues = this.commonService.getGlobalFormValue();

@@ -99,6 +99,7 @@ export const LISTVIEW_FIELDVIEW: any = {
   actionButton: {
     access_view: true,
     name: 'Action',
+    fieldviews_id: 'actionButton',
     // valRepresentation: 68,
     '1240': {
       valRepresentation: 69,
