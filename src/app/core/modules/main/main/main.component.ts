@@ -1292,6 +1292,7 @@ export class MainComponent {
               console.log(
                 'queryParams firstElement ',
                 this.firstElement,
+                queryParam,
                 urlView
               );
 
@@ -1518,22 +1519,25 @@ export class MainComponent {
           Object.keys(currentChild['childs']).length > 0
         ) {
           this.firstAccordion = navBarBody[nbody];
+          // console.log("SOS", this.firstAccordion, currentChild)
           const sortedChildY = Object.keys(currentChild['childs']).sort(
             (a, b) =>
-              currentChild['childs'][a]['1240'].layout.y -
-              currentChild['childs'][b]['1240'].layout.y
+              currentChild['childs'][a]?.['1240']?.layout?.y -
+              currentChild['childs'][b]?.['1240']?.layout?.y
           );
           for (let i = 0; i < sortedChildY.length; i++) {
             if (i == 0) {
               currentChild['childs'][sortedChildY[i]]['1240'].layout = {
-                ...currentChild['childs'][sortedChildY[i]]['1240'].layout,
-                y: currentChild.layout.y + 1,
+                ...currentChild['childs']?.[sortedChildY[i]]?.['1240']?.layout,
+                y: currentChild.layout?.y + 1,
               };
             } else {
+              // console.log('soss',currentChild['childs'][sortedChildY[i]]['1240'],currentChild['childs'][sortedChildY[i]],i)
               const previousLayout =
-                currentChild['childs'][sortedChildY[i - 1]]['1240'].layout;
+                currentChild['childs']?.[sortedChildY[i - 1]]?.['1240']?.layout;
+              if(currentChild['childs']?.[sortedChildY[i]]?.['1240']?.layout)
               currentChild['childs'][sortedChildY[i]]['1240'].layout = {
-                ...currentChild['childs'][sortedChildY[i]]['1240'].layout,
+                ...currentChild['childs']?.[sortedChildY[i]]?.['1240']?.layout,
                 y: previousLayout.y + previousLayout.rows,
               };
             }

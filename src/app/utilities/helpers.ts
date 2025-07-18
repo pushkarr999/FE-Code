@@ -1252,9 +1252,16 @@ export const makeHeaderPolicy = (
           },
         };
       }
-      if (relatedMoal?.accessControl && collection?.resourceId != 'addRecord' && collection?.resourceId != 'addResource'
-      ){
-        console.log('header accessControl inse', relatedMoal?.accessControl, collection);
+      if (
+        relatedMoal?.accessControl &&
+        collection?.resourceId != 'addRecord' &&
+        collection?.resourceId != 'addResource'
+      ) {
+        console.log(
+          'header accessControl inse',
+          relatedMoal?.accessControl,
+          collection
+        );
         field.edit = {
           isEditable: relatedMoal?.access.updt.includes(userCred?.roleId),
         };
@@ -1428,7 +1435,8 @@ export const makeGridsterPolicy = (
             fields[fieldIndex].access?.view,
             roleId,
             fields[fieldIndex].access?.view?.includes(roleId),
-            fields[fieldIndex].access_view
+            fields[fieldIndex].access_view,
+            canEdit
           );
 
           // if(fields[fieldIndex].accessControl)
@@ -1477,7 +1485,11 @@ export const makeGridsterPolicy = (
           );
         }
       } else {
-        if (fields[fieldIndex]?.edit && fields[fieldIndex].fType != 12) {
+        if (
+          fields[fieldIndex]?.edit &&
+          fields[fieldIndex].fType != 12 &&
+          fields[fieldIndex].fType != 21
+        ) {
           fields[fieldIndex].edit!.isEditable =
             fields[fieldIndex].edit?.isEditable &&
             fields[fieldIndex].access_control;
@@ -1809,7 +1821,7 @@ export const makeGridsterPolicy = (
 
   for (let element in policy) {
     const field: any = policy[element];
-    console.log('This is the field in makeGridsterPolicyss', field, field.key);
+    // console.log('This is the field in makeGridsterPolicyss', field, field.key);
     if (
       field?.['1240']?.valRepresentation === 14 &&
       field?.childs &&
@@ -1823,12 +1835,12 @@ export const makeGridsterPolicy = (
         policy[element].childs as any
       ).every((child: any) => child?.['1240']?.isVisible === false);
 
-      console.log('allchildsinvi', allChildsInvisible, field.key, field);
       if (allChildsInvisible) {
         field['1240'].isVisible = false;
       }
     } else if (field?.childs && Object.keys(field.childs).length == 0) {
-      field['1240'].isVisible = false;
+      // console.log('allchildsinvi', field.key, field);
+      // field['1240'].isVisible = false;
     }
 
     if (
@@ -2285,12 +2297,28 @@ export const addAffectee = (
           const headerPath = getFullPath(policy.header, referenceField);
           if (headerPath && perPol.affectee instanceof Set) {
             perPol.affectee.add({
+              // ref_id: /^\d+$/.test(headerPath)
+              //   ? `header.${headerPath}`
+              //   : `header.${Math.floor(
+              //       10000000 + Math.random() * 90000000
+              //     ).toString()}`,
               ref_id: `header.${headerPath}`,
               action: action,
             });
-            console.log('This is the generic header path', headerPath, policy.header, referenceField);
+            console.log(
+              'This is the generic header path',
+              !Number.isNaN(parseInt(headerPath)),
+              headerPath,
+              policy.header,
+              referenceField
+            );
             if (!!perPol['1240'] && perPol['1240'].affectee instanceof Set) {
               perPol['1240'].affectee.add({
+                // ref_id: /^\d+$/.test(headerPath)
+                //   ? `header.${headerPath}`
+                //   : `header.${Math.floor(
+                //       10000000 + Math.random() * 90000000
+                //     ).toString()}`,
                 ref_id: `header.${headerPath}`,
                 action: action,
               });
@@ -2328,14 +2356,28 @@ export const addAffectee = (
             genericPolicy.header,
             referenceField
           );
-          console.log('This is the generic header path', headerPathGeneric);
+          console.log(
+            'This is the generic header path',
+            parseInt(headerPathGeneric),
+            headerPathGeneric
+          );
           if (headerPathGeneric && perPol.affectee instanceof Set) {
             perPol.affectee.add({
+              // ref_id: /^\d+$/.test(headerPathGeneric)
+              //   ? `header.${headerPathGeneric}`
+              //   : `header.${Math.floor(
+              //       10000000 + Math.random() * 90000000
+              //     ).toString()}`,
               ref_id: `header.${headerPathGeneric}`,
               action: action,
             });
             if (!!perPol['1240'] && perPol['1240'].affectee instanceof Set) {
               perPol['1240'].affectee.add({
+                // ref_id: /^\d+$/.test(headerPathGeneric)
+                //   ? `header.${headerPathGeneric}`
+                //   : `header.${Math.floor(
+                //       10000000 + Math.random() * 90000000
+                //     ).toString()}`,
                 ref_id: `header.${headerPathGeneric}`,
                 action: action,
               });
@@ -2455,16 +2497,16 @@ export const addAffectee = (
     for (let pol in policy) {
       const perPol = policy[pol];
       const currentPath = path ? `${path}.${pol}` : pol;
-      console.log(
-        'in getfullpathh',
-        perPol,
-        'ss', 
-        currentPath,
-        pol,
-        referenceField,
-        policy
-      );
       if (perPol.fieldviews_id === referenceField.fieldviews_id) {
+        console.log(
+          'in getfullpathh',
+          perPol,
+          'ss',
+          currentPath,
+          pol,
+          referenceField,
+          policy
+        );
         return currentPath;
       }
 
@@ -3386,7 +3428,7 @@ export function getPartialEditValue(
             returnValue[key] = formFields[key];
           }
         } else if (
-          formFields[key] !== validationValue[key] 
+          formFields[key] !== validationValue[key]
           //! WHY WAS THIS ADDED??
         ) {
           // console.log("These are the validation and form fields in helpers", formFields[key], validationValue[key])
@@ -6047,6 +6089,13 @@ export function applyAffectedv2(
         ) {
           fieldDef = findFieldByKeyInPolicy(aff, gridsterPolicy['header']);
         }
+        // console.log(
+        //   'This is the fielddef for header',
+        //   fieldDef,
+        //   aff,
+        //   genericPolicy,
+        //   gridsterPolicy
+        // );
 
         // if (
         //   fieldDef == undefined &&
@@ -6180,7 +6229,7 @@ export function applyAffectedv2(
               !checkReturnKeyAreValid(exprReturn)
             ) {
               const unflattenExprR = unflattenExprReturn(exprReturn);
-              console.log('plseasehelp',rowValue)
+              console.log('plseasehelp', rowValue);
               if (isPresent(rowValue['$affected'])) {
                 let rowIndex = rowValue['$affected'].findIndex((aff: any) => {
                   if (aff.key == fieldDef.key) {
@@ -6200,12 +6249,11 @@ export function applyAffectedv2(
                   });
                 }
               } else {
-                
                 rowValue = {
                   ...rowValue,
                   $affected: [{ ...unflattenExprR, key: fieldDef.key }],
                 };
-                console.log('plseasehelpafter',rowValue)
+                // console.log('plseasehelpafter', rowValue);
               }
               console.log('affected ', rowValue);
             } else if (
@@ -6239,7 +6287,7 @@ export function applyAffectedv2(
     // }
   }
   if (isPresent(rowValue)) {
-    console.log('plseasehelpafterfinal',rowValue)
+    // console.log('plseasehelpafterfinal',rowValue)
     return rowValue;
   }
 }

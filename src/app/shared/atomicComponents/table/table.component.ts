@@ -245,6 +245,7 @@ export class TableComponent implements OnChanges, AfterViewInit {
     return element.offsetWidth < element.scrollWidth;
   }
   compareFn(a: KeyValue<string, any>, b: KeyValue<string, any>): number {
+    console.log("Logging the compare function parameters", a, b)
     return a?.value[1240]?.layout.x - b?.value[1240]?.layout.x;
   }
 
@@ -1073,7 +1074,7 @@ export class TableComponent implements OnChanges, AfterViewInit {
   };
 
   ngOnInit() {
-    console.log('Init of table card component');
+    
     const navigateData = this.router.getCurrentNavigation();
     this.isListView = this.router.url.includes('list');
     this.selectIcon = {
@@ -1090,7 +1091,7 @@ export class TableComponent implements OnChanges, AfterViewInit {
     this.devicePixelRatio = window.devicePixelRatio;
     // this.element.fValue = [];
     this.hamburgerItems = structuredClone(this.columns) || {};
-
+    console.log("Hamburger columns ",structuredClone(this.columns))
     Object.keys(this.hamburgerItems).forEach((item: any) => {
       if (this.hamburgerItems[item].key == 'check') {
         this.checkKey = this.hamburgerItems[item].fieldviews_id || '';
@@ -1949,6 +1950,7 @@ export class TableComponent implements OnChanges, AfterViewInit {
     //   this.setGridsterOptions();
     //   this.initializeGridStack();
     // });
+    console.log('Init of table card component',this.element);
   }
 
   ngOnDestroy() {

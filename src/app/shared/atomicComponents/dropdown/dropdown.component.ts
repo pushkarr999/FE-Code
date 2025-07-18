@@ -1081,7 +1081,7 @@ export class DropdownComponent
         ) {
           // this.apiInput.fields['listTable']['query'] +=
           //   `and _id ne '${this.element.fValue['key']}'`;
-
+          console.log("This is the fvalue for dropdown to be sent in getParams", this.element.fValue['_id'])
           if (this.keyToMap == '_id')
             filter = `_id nin ['${
               this.element.fValue['_id']
@@ -1101,7 +1101,7 @@ export class DropdownComponent
         ) {
           // this.apiInput.fields['listTable']['query'] +=
           //   `and _id ne '${this.element.fValue['key']}'`;
-
+          console.log("This is the fvalue for dropdown to be sent in getParams", this.element.fValue)
           if (this.keyToMap == '_id')
             filter = `_id nin ['${this.element.fValue}'] `;
           else if (this.keyToMap == 'key')
@@ -1117,7 +1117,7 @@ export class DropdownComponent
           //   this.apiInput.fields['listTable']['query'] +=
           //     ` and _id ne '${item._id}'`;
           // });
-
+          console.log("This is the fvalue for dropdown to be sent in getParams", this.element.fValue)
           if (this.keyToMap == '_id') {
             filter = `_id nin [${this.element.fValue.map((item: any) => {
               return `'${item?._id || item?.key || item}'`;
@@ -1213,21 +1213,23 @@ export class DropdownComponent
 
         newFormValue = undefined;
         oldFormValue = undefined;
-        if (formValue['oldValue'].reportfilters23) {
+        if (formValue['oldValue'].commonfilters) {
           newFormValue =
-            formValue['newValue'].reportfilters23.filters || undefined;
+            formValue['newValue'].commonfilters.resExpr1 || undefined;
           oldFormValue =
-            formValue['oldValue'].reportfilters23.filters || undefined;
-        } else if (formValue['oldValue'].filtersform123) {
-          newFormValue =
-            formValue['newValue'].filtersform123.filters || undefined;
-          oldFormValue =
-            formValue['oldValue'].filtersform123.filters || undefined;
-        }
+            formValue['oldValue'].commonfilters.resExpr1 || undefined;
+        } 
+        // else if (formValue['oldValue'].filtersform123) {
+        //   newFormValue =
+        //     formValue['newValue'].filtersform123.filters || undefined;
+        //   oldFormValue =
+        //     formValue['oldValue'].filtersform123.filters || undefined;
+        // }
         console.log('THIS IS LOG', formValue, oldFormValue, newFormValue);
-        if (
-          formValue['newValue'].reportfilters23?.hasOwnProperty('filters') ||
-          formValue['newValue'].filtersform123?.hasOwnProperty('filters')
+        if (formValue['newValue'].commonfilters?.hasOwnProperty('resExpr1') 
+          // ||
+          // formValue['newValue'].reportfilters23?.hasOwnProperty('filters') ||
+          // formValue['newValue'].filtersform123?.hasOwnProperty('filters')
         ) {
           sourceFilter = newFormValue;
         } else if (oldFormValue) {
@@ -2102,6 +2104,65 @@ export class DropdownComponent
       this.element.fValue != null
     )
       this.fValueCount = 1;
+      let filter = ''
+      if (this.element.fValue) {
+        if (
+          typeof this.element.fValue == 'object' &&
+          (this.element.fType == 6 || this.element.fType == 7)
+        ) {
+          // this.apiInput.fields['listTable']['query'] +=
+          //   `and _id ne '${this.element.fValue['key']}'`;
+          console.log("This is the fvalue for dropdown to be sent in getParams", this.element.fValue['_id'])
+          if (this.keyToMap == '_id')
+            filter = `_id nin ['${
+              this.element.fValue['_id']
+                ? this.element.fValue['_id']
+                : this.element.fValue['key']
+            }'] `;
+          else if (this.keyToMap == 'key')
+            filter = `key nin ['${
+              this.element.fValue['_id']
+                ? this.element.fValue['_id']
+                : this.element.fValue['key']
+            }'] `;
+          // this.apiInput.fields.listTable.query += ` and _id nin ['${this.element.fValue['key']}'] `;
+        } else if (
+          typeof this.element.fValue == 'string' &&
+          this.element.fType == 7
+        ) {
+          // this.apiInput.fields['listTable']['query'] +=
+          //   `and _id ne '${this.element.fValue['key']}'`;
+          console.log("This is the fvalue for dropdown to be sent in getParams", this.element.fValue)
+          if (this.keyToMap == '_id')
+            filter = `_id nin ['${this.element.fValue}'] `;
+          else if (this.keyToMap == 'key')
+            filter = `key nin ['${this.element.fValue}'] `;
+          // this.apiInput.fields.listTable.query += ` and _id nin ['${this.element.fValue['key']}'] `;
+        } else if (
+          Array.isArray(this.element.fValue) &&
+          (this.element.fType == 8 ||
+            this.element.fType == 9 ||
+            this.element.fType == 16)
+        ) {
+          // this.element.fValue.forEach((item) => {
+          //   this.apiInput.fields['listTable']['query'] +=
+          //     ` and _id ne '${item._id}'`;
+          // });
+          console.log("This is the fvalue for dropdown to be sent in getParams", this.element.fValue)
+          if (this.keyToMap == '_id') {
+            filter = `_id nin [${this.element.fValue.map((item: any) => {
+              return `'${item?._id || item?.key || item}'`;
+            })}] `;
+          } else if (this.keyToMap == 'key') {
+            filter = `key nin [${this.element.fValue.map((item: any) => {
+              return `'${item._id}'`;
+            })}] `;
+          }
+        }
+      }
+      if(filter!=''){
+        this.apiInput.filter['filter']=filter
+      }
     let data = {
       fValueCopy: this.fvalueCopy,
       fValueMap: this.idNameMap,
@@ -2116,6 +2177,7 @@ export class DropdownComponent
       dbConfig: this.element.dbConfig?.source,
       queryKey: this.element.relation?.queryKey || 'key',
     };
+    console.log("This is the data being passed to the seemore component", data)
     if (!this.magicModeEnabled || this.inMagicModal) {
       // element['collection'] = this.collection;
       const openDialog = this.dialog.open(SeeMoreModalComponent, {

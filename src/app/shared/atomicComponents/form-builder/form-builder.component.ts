@@ -759,16 +759,16 @@ export class FormBuilderComponent implements OnInit, OnChanges {
       .pipe(
         filter((elementKey: GridTypeInterface) => {
           const preSelectedElement = this.commonService.getSelectedElementKey();
-
           const isMatchingKey =
-            elementKey.gridKey === this.gridKey ||
-            this.gridsterPolicy[preSelectedElement.key] !== undefined;
-
+          elementKey.gridKey === this.gridKey ||
+          this.gridsterPolicy[preSelectedElement.key] !== undefined;
+          
           return isMatchingKey; // Return true or false based on the condition
         })
       )
       .subscribe((elementKey: GridTypeInterface) => {
         const preSelectedElement = this.commonService.getSelectedElementKey();
+        console.log("elementkey in formbuilderr",elementKey,this.gridsterPolicy, this.gridsterPolicy[elementKey.key]!== undefined, elementKey.gridKey == this.gridKey,preSelectedElement.key !== elementKey.key )
         if (
           this.magicModeEnabled &&
           elementKey.grid == GRID_TYPES[1] &&
@@ -776,7 +776,7 @@ export class FormBuilderComponent implements OnInit, OnChanges {
           elementKey.gridKey == this.gridKey &&
           this.gridsterPolicy[elementKey.key] !== undefined
         ) {
-          //console.log('Inside first if');
+          console.log('Inside first if elementkey in formbuilderr');
           this.commonService.handleSelect({
             field: this.gridsterPolicy[elementKey.key],
             action: 'edit',
@@ -2778,9 +2778,11 @@ export class FormBuilderComponent implements OnInit, OnChanges {
 
   selectItem(item: any, event?: any): void {
     // function called when clicked on element in magic mode.
+    console.log('selectItem', item, event);
     if (event != undefined) event.stopPropagation();
     if (this.magicModeEnabled && !this.inMagicModal) {
       if (item !== undefined)
+        console.log('selectItemss', item);
         this.commonService.setSelectedElement({
           key: item,
           grid: GRID_TYPES[1],

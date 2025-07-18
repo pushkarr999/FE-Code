@@ -545,6 +545,7 @@ export class SeeMoreModalComponent {
                 return `'${item._id}'`;
               }).length > 0
             )
+            console.log("We are hereeeeeeeee", structuredClone(this.data))
               this.data.apiInput.fields.listTable.query += ` and _id nin [${this.data?.fValue.map(
                 (item: any) => {
                   return `'${item._id}'`;

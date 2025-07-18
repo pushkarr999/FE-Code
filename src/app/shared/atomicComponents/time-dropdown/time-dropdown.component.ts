@@ -84,9 +84,8 @@ export class TimeDropdownComponent
   unitOfTime: string | null = null;
   fValueCalculated!: string;
 
-  timeMin:any = 1420074000;
-  timeMax:any = 1893459600;
-
+  timeMin: any = 1734436397; //declare minimum selectable date time here (declared in oninit)
+  timeMax: any = 1765972397; //declare maximum selectable date time here (declared in oninit)
 
   closeButtonPolicy: { [key: string]: any } = {
     edit: { isEditable: true },
@@ -276,6 +275,20 @@ export class TimeDropdownComponent
     // if (this.pickerDirective) {
     //   this.pickerDirective.open(); // Automatically opens the datepicker
     // }
+
+    // Get current date
+    const currentDate = new Date();
+    // Get current epoch time (milliseconds since Jan 1, 1970)
+    const currentEpochTime = currentDate.getTime() / 1000;
+    // Subtract 1 year from the current date
+    currentDate.setFullYear(currentDate.getFullYear() - 1);
+    // Get epoch time for one year before
+    const oneYearBeforeEpochTime = currentDate.getTime() / 1000;
+
+    //set max and min time
+    this.timeMin = oneYearBeforeEpochTime;
+    this.timeMax = currentEpochTime;
+
     this.fullScreenSubscription = this.commonService
       .getFullScreenSubscription()
       .subscribe((value: boolean) => {
@@ -295,8 +308,8 @@ export class TimeDropdownComponent
         endDate: endDate,
       };
 
-      this.timeElement1.fValue=this.extractTimeFromEpoch(startDate)
-      this.timeElement2.fValue=this.extractTimeFromEpoch(endDate)
+      this.timeElement1.fValue = this.extractTimeFromEpoch(startDate);
+      this.timeElement2.fValue = this.extractTimeFromEpoch(endDate);
 
       this.startDate = this.selected.startDate;
       this.endDate = this.selected.endDate;
@@ -361,8 +374,6 @@ export class TimeDropdownComponent
       this.event?.endDate
     );
 
-
-
     if (this.event?.endDate == undefined && !this.isRelative) {
       this.snackBar.openFromComponent(ToasterComponent, {
         duration: 2000,
@@ -408,17 +419,20 @@ export class TimeDropdownComponent
 
       console.log('finaltimevalues', timepicker1Unix, timepicker2Unix);
 
-      if(timepicker1Unix < this.timeMin || timepicker2Unix > this.timeMax){
+      if (timepicker1Unix < this.timeMin || timepicker2Unix > this.timeMax) {
         this.snackBar.openFromComponent(ToasterComponent, {
-        duration: 2000,
-        horizontalPosition: 'start',
-        verticalPosition: 'bottom',
-        data: {
-          isError: true,
-          title: 'Min/Max sTime Limit Exceeded',
-        },
-      });
-      return;
+          duration: 2000,
+          horizontalPosition: 'start',
+          verticalPosition: 'bottom',
+          data: {
+            isError: true,
+            title: 'Min/Max Time Limit Exceeded',
+            // title: `${timepicker1Unix < this.timeMin ? 'Min' : timepicker2Unix > this.timeMax? 'Max' : '' } Time Limit Exceeded`,
+            message: `Please select Time Range between \n
+            Today and One Year from Today`,
+          },
+        });
+        return;
       }
 
       // Check if the new values differ from the current fValue
@@ -529,9 +543,7 @@ export class TimeDropdownComponent
     const date = new Date(epoch);
 
     const secondsSinceMidnight =
-      date.getHours() * 3600 +
-      date.getMinutes() * 60 +
-      date.getSeconds();
+      date.getHours() * 3600 + date.getMinutes() * 60 + date.getSeconds();
     return secondsSinceMidnight;
   }
   writeValue(input: any) {
