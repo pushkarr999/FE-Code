@@ -711,7 +711,8 @@ export class MagicModalComponent {
       users_id: userCredentials.userId,
       roles_id: userCredentials.roleId,
       fields: { ...newFieldFormat, query: `_id eq '${this.resourceId}' ` },
-      fieldViews: fieldviews_id.filter((fv_id) => fv_id != null),
+      // fieldViews: fieldviews_id.filter((fv_id) => fv_id != null),
+      fieldViews: fieldviews_id.filter((fv_id) => fv_id != ''),
       conditionSource: `getSource eq ${readSource}`,
       collection:
         this.data.currentTab !== this.MAGIC_TAB['FIELDS']
