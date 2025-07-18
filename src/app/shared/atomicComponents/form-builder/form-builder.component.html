@@ -3,6 +3,8 @@
   [id]="element.key + 'form'"
   [customStyle]="element"
   [ngStyle]="{
+    'background-color':
+      isMagic && !inMagicModal && !element['1240'].isVisible ? '' : '#fff',
     'padding-bottom': numberOfChilds == 0 && !magicModeEnabled ? '4px' : null,
     'align-items': !(
       element !== undefined &&

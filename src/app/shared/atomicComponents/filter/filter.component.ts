@@ -542,6 +542,7 @@ export class FilterComponent {
           name: 1,
           key: 1,
           _id: 1,
+          valueType: 1,
           limit: 'listTable limit 20',
           skip: 'listTable skip 0',
           query: `dbConfig.source eq '${this.collection}' and state eq 0 and fType in [0,1,2,3,4,5,6,7,8,9]`,
@@ -578,6 +579,7 @@ export class FilterComponent {
             .map((item: any) => ({
               name: item.name,
               key: item.key,
+              valueType: item.valueType,
             }));
           console.log('options in listTable', this.options);
         } else {

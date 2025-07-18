@@ -915,6 +915,7 @@ export class GraphicalViewComponent implements OnInit, OnDestroy {
     });
 
     const userCredentials = this.commonService.getUserCredentials();
+    fieldViews = fieldViews.filter((_id: string) => _id != '');
     const readData = {
       orgs_id: userCredentials.orgId,
       users_id: userCredentials.userId,

@@ -106,6 +106,9 @@
           <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
           <tr mat-row *matRowDef="let row; columns: displayedColumns"></tr>
         </table>
+        <div *ngIf="dataSource && dataSource.length == 0" class="noData">
+          No Data
+        </div>
       </div>
     </div>
   </div>

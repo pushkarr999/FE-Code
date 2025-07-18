@@ -2,12 +2,12 @@
   class="customcheckboxContainer"
   [ngClass]="{
     disabled:
-      (isMagicModeEnabled && section?.key === 'saved') ||
+      (isMagicModeEnabled && section?.key.includes('saved')) ||
       (!isMagicModeEnabled &&
         completeElement.edit &&
         !completeElement.edit.isEditable),
     checkbox:
-      (isMagicModeEnabled && section?.key !== 'saved') ||
+      (isMagicModeEnabled && !section?.key.includes('saved')) ||
       (!isMagicModeEnabled &&
         completeElement.edit &&
         completeElement.edit.isEditable),
@@ -27,12 +27,12 @@
       "
       [ngClass]="{
         disabled:
-          (isMagicModeEnabled && section?.key === 'saved') ||
+          (isMagicModeEnabled && section?.key.includes('saved')) ||
           (!isMagicModeEnabled &&
             completeElement.edit &&
             !completeElement.edit.isEditable),
         checkbox:
-          (isMagicModeEnabled && section?.key !== 'saved') ||
+          (isMagicModeEnabled && !section?.key.includes('saved')) ||
           (!isMagicModeEnabled &&
             completeElement.edit &&
             completeElement.edit.isEditable),
@@ -66,7 +66,7 @@
         skipValidation: false,
         edit: {
           isEditable:
-            (isMagicModeEnabled && section?.key !== 'saved') ||
+            (isMagicModeEnabled && !section?.key.includes('saved')) ||
             (!isMagicModeEnabled &&
               completeElement.edit &&
               completeElement.edit.isEditable),
@@ -76,12 +76,12 @@
       [isMagicModeEnabled]="isMagicModeEnabled"
       [ngClass]="{
         disabled:
-          (isMagicModeEnabled && section?.key === 'saved') ||
+          (isMagicModeEnabled && section?.key.includes('saved')) ||
           (!isMagicModeEnabled &&
             completeElement.edit &&
             !completeElement.edit.isEditable),
         checkbox:
-          (isMagicModeEnabled && section?.key !== 'saved') ||
+          (isMagicModeEnabled && !section?.key.includes('saved')) ||
           (!isMagicModeEnabled &&
             completeElement.edit &&
             completeElement.edit.isEditable),

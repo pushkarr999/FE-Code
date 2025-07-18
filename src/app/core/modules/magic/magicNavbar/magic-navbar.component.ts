@@ -792,6 +792,9 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
   isError: boolean = false;
   completeElement: any;
   isDataTable: boolean = false;
+  // firstElement: any;
+  firstElement: FieldInterface | null = null;
+
   showHiddenElements(event: any, key: string | undefined) {
     if (key == 'showHiddenElements') {
       this.commonService.setHiddenElements(event);
@@ -2492,15 +2495,15 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
 
   deleteFieldView() {
     this.alertModalPolicy['00000123']['1240']['name'] =
-      'Are you sure you want to delete this fieldview?';
+      'Are you sure you want to Delete this fieldview?';
     this.alertModalPolicy['00000123']['name'] =
-      'Are you sure you want to delete this fieldview?';
+      'Are you sure you want to Delete this fieldview?';
     const deleteFieldViewAlert = this.dialog.open(PopupComponent, {
       height: '10rem', // 55rem
       width: '20rem', // 35rem
       data: {
         key: 'Delete Field View',
-        title: `Delete Fieldview`,
+        title: `Delete`,
         theme: {
           color: 'red',
           height: '2rem',
@@ -2521,6 +2524,7 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
           right: '1.5rem',
           // 'margin-top': '4px',
         },
+        skipValidation: true,
         fType: 'deleteFieldView',
         modalPolicy: this.alertModalPolicy,
       },
@@ -2533,6 +2537,56 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
         if (data == 'deleteFieldView') {
           this.selectedElement['fieldType'] = 'fieldview';
           this.commonService.setWidgetDeleted(this.selectedElement);
+
+          console.log(
+            'Deleting fieldview for datatable',
+            this.selectedElement,
+            this.selectedElement.fType == 12 ||
+              this.selectedElement?.fType == 21,
+            this.collectionId == this.selectedElement._id ||
+              this.paramsKey == this.selectedElement._id,
+            this.paramsKey,
+            this.firstElement,
+          );
+
+          if (
+            (this.selectedElement.fType == 12 ||
+              this.selectedElement?.fType == 21) &&
+            (this.collectionId == this.selectedElement._id ||
+              this.paramsKey == this.selectedElement._id)
+          ) {
+            let navbarBody: any = this.commonService.getNavbarPolicy()['body'];
+            this.getFirstModel(navbarBody);
+
+            // Get current query params
+            const currentParams = {
+              ...this.activatedRoute.snapshot.queryParams,
+            };
+            currentParams['collection'] = this.firstElement?.relation?.source;
+            currentParams['tabId'] = this.firstElement?._id;
+            currentParams['collectionId'] = this.firstElement?._id;
+
+            if (this.firstElement?.fType == 21) {
+              // Update the ones you want
+              let sourceId: any;
+              if (this.firstElement?.relation?.source) {
+                sourceId =
+                  this.commonService.getNavbarFields()[
+                    this.firstElement?.relation?.source
+                  ];
+              }
+              currentParams['collectionId'] = sourceId;
+            }
+            console.log('Current Params before navigation', currentParams);
+
+            // Navigate to the same path with updated query params
+            this.router.navigate([], {
+              relativeTo: this.activatedRoute,
+              queryParams: currentParams,
+              queryParamsHandling: 'merge', // optional if you want to merge existing ones
+              // fragment: this.activatedRoute?.snapshot?.fragment // keep hash if using fragments
+            });
+          }
 
           setTimeout(() => {
             this.activeTabIndex = 0;
@@ -2693,7 +2747,7 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
       width: '20rem', // 35rem
       data: {
         key: 'Delete Field',
-        title: `Delete Field`,
+        title: `Delete`,
         theme: {
           color: 'red',
           height: '2rem',
@@ -2715,6 +2769,7 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
           // 'margin-top': '4px',
         },
         fType: 'deleteField',
+        skipValidation: true,
         modalPolicy: this.alertModalPolicy,
       },
     });
@@ -2743,6 +2798,45 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
 
             this.selectTab(this.activeTabIndex, false);
           }, 100);
+
+          if (
+            (this.selectedElement.fType == 12 ||
+              this.selectedElement?.fType == 21) &&
+            (this.collectionId == this.selectedElement._id ||
+              this.paramsKey == this.selectedElement._id)
+          ) {
+            let navbarBody: any = this.commonService.getNavbarPolicy()['body'];
+            this.getFirstModel(navbarBody);
+
+            // Get current query params
+            const currentParams = {
+              ...this.activatedRoute.snapshot.queryParams,
+            };
+            currentParams['collection'] = this.firstElement?.relation?.source;
+            currentParams['tabId'] = this.firstElement?._id;
+            currentParams['collectionId'] = this.firstElement?._id;
+
+            if (this.firstElement?.fType == 21) {
+              // Update the ones you want
+              let sourceId: any;
+              if (this.firstElement?.relation?.source) {
+                sourceId =
+                  this.commonService.getNavbarFields()[
+                    this.firstElement?.relation?.source
+                  ];
+              }
+              currentParams['collectionId'] = sourceId;
+            }
+            console.log('Current Params before navigation', currentParams);
+
+            // Navigate to the same path with updated query params
+            this.router.navigate([], {
+              relativeTo: this.activatedRoute,
+              queryParams: currentParams,
+              queryParamsHandling: 'merge', // optional if you want to merge existing ones
+              // fragment: this.activatedRoute?.snapshot?.fragment // keep hash if using fragments
+            });
+          }
           // delete fieldviews
           // this.backendService.delete(fieldViewToBeDeleted).subscribe(
           //   (result) => {
@@ -3009,6 +3103,7 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
       },
       collection: 'fields',
     };
+    // return;
     this.backendService.readv4(data).subscribe(
       (result: any) => {
         const options: any = [];
@@ -3257,5 +3352,78 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
 
     this.toggleDisabledTabs(false);
     this.selectTab(3, false);
+  }
+
+  getFirstModel(navBarBody: { [key: string]: FieldInterface }) {
+    // console.log('getting first model', navBarBody, this.commonService.getNavbarFields());
+    for (let nbody in navBarBody) {
+      if (
+        navBarBody[nbody] &&
+        navBarBody[nbody]['1240'] &&
+        navBarBody[nbody]['1240'].layout
+      ) {
+        let currentChild = structuredClone(navBarBody[nbody]['1240']);
+        currentChild = {
+          ...currentChild,
+          expanded: (navBarBody[nbody] as any)['expandInNav'],
+        };
+        if (
+          (this.firstElement === null &&
+            currentChild.valRepresentation != 14 &&
+            currentChild.valRepresentation != 66) ||
+          (this.firstElement != null &&
+            currentChild.layout.y <
+              (
+                this.firstElement?.layout as {
+                  x: number;
+                  y: number;
+                  rows: number;
+                  cols: number;
+                }
+              ).y &&
+            currentChild.valRepresentation != 14 &&
+            currentChild.valRepresentation != 66) // CHECK IF ACCORDION && currentChild.valRepresentation != 14
+        ) {
+          //for filtering access/view
+          if (currentChild?.isVisible && currentChild.isVisible == true) {
+            // console.log(
+            //   'checking fiels',
+            //   currentChild,
+            //   currentChild.valRepresentation != 66,
+            //   currentChild.valRepresentation
+            // );
+            // console
+            this.firstElement = currentChild;
+          }
+        } else if (
+          currentChild.valRepresentation === 14 &&
+          currentChild['childs'] &&
+          Object.keys(currentChild['childs']).length > 0
+        ) {
+          // this.firstAccordion = navBarBody[nbody];
+          const sortedChildY = Object.keys(currentChild['childs']).sort(
+            (a, b) =>
+              currentChild['childs'][a]['1240'].layout.y -
+              currentChild['childs'][b]['1240'].layout.y,
+          );
+          for (let i = 0; i < sortedChildY.length; i++) {
+            if (i == 0) {
+              currentChild['childs'][sortedChildY[i]]['1240'].layout = {
+                ...currentChild['childs'][sortedChildY[i]]['1240'].layout,
+                y: currentChild.layout.y + 1,
+              };
+            } else {
+              const previousLayout =
+                currentChild['childs'][sortedChildY[i - 1]]['1240'].layout;
+              currentChild['childs'][sortedChildY[i]]['1240'].layout = {
+                ...currentChild['childs'][sortedChildY[i]]['1240'].layout,
+                y: previousLayout.y + previousLayout.rows,
+              };
+            }
+          }
+          this.getFirstModel(currentChild['childs']);
+        }
+      }
+    }
   }
 }

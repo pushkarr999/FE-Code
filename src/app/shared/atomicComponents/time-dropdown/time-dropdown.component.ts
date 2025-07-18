@@ -83,6 +83,10 @@ export class TimeDropdownComponent
   duration: number | null = null;
   unitOfTime: string | null = null;
   fValueCalculated!: string;
+
+  timeMin: any = 1734436397; //declare minimum selectable date time here (declared in oninit)
+  timeMax: any = 1765972397; //declare maximum selectable date time here (declared in oninit)
+
   closeButtonPolicy: { [key: string]: any } = {
     edit: { isEditable: true },
     name: 'Apply',
@@ -271,6 +275,20 @@ export class TimeDropdownComponent
     // if (this.pickerDirective) {
     //   this.pickerDirective.open(); // Automatically opens the datepicker
     // }
+
+    // Get current date
+    const currentDate = new Date();
+    // Get current epoch time (milliseconds since Jan 1, 1970)
+    const currentEpochTime = currentDate.getTime() / 1000;
+    // Subtract 1 year from the current date
+    currentDate.setFullYear(currentDate.getFullYear() - 1);
+    // Get epoch time for one year before
+    const oneYearBeforeEpochTime = currentDate.getTime() / 1000;
+
+    //set max and min time
+    this.timeMin = oneYearBeforeEpochTime;
+    this.timeMax = currentEpochTime;
+
     this.fullScreenSubscription = this.commonService
       .getFullScreenSubscription()
       .subscribe((value: boolean) => {
@@ -394,6 +412,24 @@ export class TimeDropdownComponent
 
       const timepicker1Unix = updatedStartDate.unix();
       const timepicker2Unix = updatedEndDate.unix();
+
+      console.log('finaltimevalues', timepicker1Unix, timepicker2Unix);
+
+      if (timepicker1Unix < this.timeMin || timepicker2Unix > this.timeMax) {
+        this.snackBar.openFromComponent(ToasterComponent, {
+          duration: 2000,
+          horizontalPosition: 'start',
+          verticalPosition: 'bottom',
+          data: {
+            isError: true,
+            title: 'Min/Max Time Limit Exceeded',
+            // title: `${timepicker1Unix < this.timeMin ? 'Min' : timepicker2Unix > this.timeMax? 'Max' : '' } Time Limit Exceeded`,
+            message: `Please select Time Range between \n
+            Today and One Year from Today`,
+          },
+        });
+        return;
+      }
 
       // Check if the new values differ from the current fValue
       if (

@@ -267,26 +267,28 @@ export class RoleTableComponent implements OnInit {
     this.backendService.readv4(data).subscribe(
       (result: any) => {
         // console.log('fields', result.result.data.paginator);
-        this.arrayOfModel = result.result.data.listTable;
         this.page_element = {
           fValue: result.result.data.paginator,
           itemPerPage: this.itemsPerpage,
           pageNumber: this.activepage > 0 ? this.activepage : 1,
           page_type: 'modal',
         };
-        // this.dataSource=result.data
-        this.dataSource = this.createDataSource(result.result.data.listTable);
-        console.log(
-          'Logging datasource',
-          this.dataSource,
-          this.updatedArray,
-          this.resourceId,
-        );
-        this.dataSource = this.updateAccessFromArrays(
-          this.updatedArray,
-          this.dataSource,
-          this.resourceId,
-        );
+        if (result?.result?.data?.listTable) {
+          this.arrayOfModel = result.result.data.listTable;
+          // this.dataSource=result.data
+          this.dataSource = this.createDataSource(result.result.data.listTable);
+          console.log(
+            'Logging datasource',
+            this.dataSource,
+            this.updatedArray,
+            this.resourceId,
+          );
+          this.dataSource = this.updateAccessFromArrays(
+            this.updatedArray,
+            this.dataSource,
+            this.resourceId,
+          );
+        }
         this.isTableLoading = false;
       },
       (error: any) => {

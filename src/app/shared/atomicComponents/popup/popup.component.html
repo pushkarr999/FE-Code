@@ -26,7 +26,11 @@
 
   <div [ngClass]="'popupFooterUC'">
     <div class="footerContainer">
-      <app-button (click)="action()" [element]="footerPolicy"></app-button>
+      <app-button
+        (click)="action()"
+        [element]="footerPolicy"
+        [showLoader]="isLoading"
+      ></app-button>
     </div>
   </div>
 </div>

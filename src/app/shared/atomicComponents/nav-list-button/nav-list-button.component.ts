@@ -68,6 +68,7 @@ export class NavListButtonComponent {
   @Input() gridKey!: string; // what is parent of formBuilder component
   @Input() viewMap!: ViewMapInterface;
   @Input() gridFieldKey!: string;
+  @Input() isFirstItem!: boolean;
 
   itemCount: number = 0;
   //sample data

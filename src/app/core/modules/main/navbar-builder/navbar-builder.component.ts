@@ -181,6 +181,8 @@ export class NavbarBuilderComponent {
   createdField: any;
   createdFieldView: any;
   firstVisibleItem!: any;
+  firstVisibleItemIndex!: any;
+  firstNavListButton!: any;
   constructor(
     private commonService: CommonService,
     private router: Router,
@@ -218,12 +220,48 @@ export class NavbarBuilderComponent {
     console.log('sortedGridsterPolicy', sortedGridsterPolicy);
     this.sortedGridsterPolicy = sortedGridsterPolicy;
 
-    this.firstVisibleItem = sortedGridsterPolicy.find(
+    const firstVisibleIndex = sortedGridsterPolicy.findIndex(
       (item: any) => item.value['1240']?.isVisible === true,
     );
-  }
 
-  ngOnInit(): void {
+    this.firstVisibleItemIndex = firstVisibleIndex;
+    this.firstVisibleItem =
+      firstVisibleIndex !== -1 ? sortedGridsterPolicy[firstVisibleIndex] : null;
+
+    // let item
+    if (
+      VAL_REPRESENTATION[
+        sortedGridsterPolicy[this.firstVisibleItemIndex]?.value['1240']
+          ?.valRepresentation
+      ] == 'NAV_LIST_BUTTON'
+    ) {
+      this.firstNavListButton = this.firstVisibleItemIndex;
+    } else if (
+      VAL_REPRESENTATION[
+        sortedGridsterPolicy[this.firstVisibleItemIndex]?.value['1240']
+          ?.valRepresentation
+      ] == 'HEADING' &&
+      VAL_REPRESENTATION[
+        sortedGridsterPolicy[this.firstVisibleItemIndex + 1]?.value['1240']
+          ?.valRepresentation
+      ] == 'NAV_LIST_BUTTON'
+    ) {
+      this.firstNavListButton = this.firstVisibleItemIndex + 1;
+    }
+    // this.isFirstItemNavListButton = true;
+
+    console.log(
+      'firstitemnavlist',
+      VAL_REPRESENTATION[
+        sortedGridsterPolicy[this.firstVisibleItemIndex]?.value['1240']
+          ?.valRepresentation
+      ] == 'NAV_LIST_BUTTON',
+      sortedGridsterPolicy[this.firstVisibleItemIndex],
+    );
+    // this.firstVisibleItem = sortedGridsterPolicy.find(
+    //   (item: any) => item.value['1240']?.isVisible === true
+    // );
+
     // this.sortGridsterPolicy();
     console.log('gridster policy in uibuilder init', this.gridsterPolicy);
 
@@ -1162,7 +1200,7 @@ export class NavbarBuilderComponent {
   gridstackBlockEventListeners() {
     if (!this.magicModeEnabled && this.grid) {
       console.log('Blocking events');
-      this.grid.setStatic(true);
+      this.grid?.setStatic(true);
       this.grid.opts.disableDrag = true;
       this.listeningGridEvents = false;
     }

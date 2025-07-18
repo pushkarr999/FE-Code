@@ -1048,11 +1048,11 @@ export class TabsComponent implements AfterViewInit {
       }
 
       let containerKey = Object.keys(
-        this.element.childs[this.activeTabKey]['1240'].childs,
+        this.element?.childs?.[this.activeTabKey]?.['1240'].childs,
       );
 
       if (
-        this.element.childs[this.activeTabKey]['1240'].childs[containerKey[0]]
+        this.element.childs[this.activeTabKey]?.['1240'].childs[containerKey[0]]
           ._id
       ) {
         //checks if ui-builder has a tab and sets the rows of the height properly
@@ -1060,9 +1060,9 @@ export class TabsComponent implements AfterViewInit {
         //screen size might come here later
 
         let containerRows =
-          this.element.childs[this.activeTabKey]['1240'].childs[
+          this.element.childs[this.activeTabKey]?.['1240'].childs[
             containerKey[0]
-          ]['1240'].layout.rows;
+          ]?.['1240'].layout.rows;
         this.element.layout.rows = containerRows + 4;
         console.log('Active tab keyy', this.activeTabKey);
         this.commonService.setTabIndexes(this.element.key, this.activeTabIndex);

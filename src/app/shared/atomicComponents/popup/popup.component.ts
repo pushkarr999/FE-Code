@@ -31,6 +31,7 @@ import { SocketService } from 'src/app/core/realTimeService/socketService';
   styleUrls: ['./popup.component.scss'],
 })
 export class PopupComponent implements OnInit, AfterViewInit {
+  isLoading!: boolean;
   constructor(
     @Inject(MAT_DIALOG_DATA) public elementData: any,
     public dialogRef: MatDialogRef<PopupComponent>,
@@ -1109,6 +1110,7 @@ export class PopupComponent implements OnInit, AfterViewInit {
             this.commonService.setUpdateModalData(fieldData[0]);
             this.commonService.setCodeUpdate(newCode);
           } else {
+            this.isLoading = true;
             (this.backendService.updateAPI(data).subscribe((result: any) => {
               this.snackBar.openFromComponent(
                 ToasterComponent,
@@ -1122,8 +1124,10 @@ export class PopupComponent implements OnInit, AfterViewInit {
                 ? this.elementData.apiData.key.replace('magicModal', '')
                 : this.elementData.apiData.key;
               this.commonService.mergeNewValueIntoGlobalForm(key, newCode);
+              this.isLoading = false;
             }),
               (error: any) => {
+                this.isLoading = false;
                 this.snackBar.openFromComponent(
                   ToasterComponent,
                   showAPIStatus([], error.error.message, 'Update'),

@@ -4336,7 +4336,7 @@ export class TableCardComponent {
 
         //THIS IS JUST FOR ORGS AOO - TEMPORRARY
         let count = 0;
-        if (result.result.data.orgs) {
+        if (result?.result?.data?.orgs) {
           for (let org of result.result.data.orgs) {
             if (org.idx == null || org.idx == undefined) {
               org['idx'] = count;
@@ -4350,7 +4350,7 @@ export class TableCardComponent {
         this.fieldView = structuredClone(result.result.fieldView);
         this.data = structuredClone(result.result.data);
 
-        let editModeToggle = {};
+        let editModeToggle: any = {};
         let headerKeys = Object.keys(this.gridstackPolicy['header']);
         let paginatorValue;
         headerKeys.forEach((headerKey: string) => {
@@ -4379,6 +4379,8 @@ export class TableCardComponent {
               fValue = false;
             }
             editModeToggle = this.gridstackPolicy['header'][headerKey];
+            editModeToggle.fValue = fValue;
+            this.toggleButtonElement.fValue = fValue;
             this.data[this.gridstackPolicy['header'][headerKey].key] = fValue;
           }
         });
@@ -4426,89 +4428,6 @@ export class TableCardComponent {
           this.element.headerContents &&
           this.element.headerContents.length > 0
         ) {
-          // this.textTitleElement['1240'].name=this.element.name
-          // this.paginatorElement['1240'].fValue=result?.result?.data?.paginator
-          // this.kebabMenuElement._id=this.element.fieldviews_id
-          // //setting parentGridKey for ctas for all the elements
-          // this.addRowsElement.parentGridKey=this.element.fieldviews_id
-          // this.addRowsElement['1240'].parentGridKey= this.element.fieldviews_id
-
-          // this.toggleButtonElement.parentGridKey=this.element.fieldviews_id
-          // this.toggleButtonElement['1240'].parentGridKey= this.element.fieldviews_id
-
-          // this.fetchDataButton.parentGridKey= this.element.fieldviews_id
-          // this.fetchDataButton['1240'].parentGridKey= this.element.fieldviews_id
-
-          // this.paginatorElement.parentGridKey= this.element.fieldviews_id
-          // this.paginatorElement['1240'].parentGridKey= this.element.fieldviews_id
-
-          // this.removeElement.parentGridKey= this.element.fieldviews_id
-          // this.removeElement['1240'].parentGridKey= this.element.fieldviews_id
-
-          // this.exportElement.parentGridKey= this.element.fieldviews_id
-          // this.exportElement['1240'].parentGridKey= this.element.fieldviews_id
-
-          // this.saveButtonElement.parentGridKey= this.element.fieldviews_id
-          // this.saveButtonElement['1240'].parentGridKey= this.element.fieldviews_id
-
-          // this.deleteRowsElement.parentGridKey= this.element.fieldviews_id
-          // this.deleteRowsElement['1240'].parentGridKey= this.element.fieldviews_id
-
-          // this.fetchForAoO.parentGridKey= this.element.fieldviews_id
-          // this.fetchForAoO['1240'].parentGridKey= this.element.fieldviews_id
-
-          // this.addElement.parentGridKey=this.element.fieldviews_id
-          // this.addElement['1240'].parentGridKey= this.element.fieldviews_id
-          // console.log("LOGGING ALL THE ELEMENTS",this.element,this.addElement)
-          // const elementMap: Record<number, { key: string; value: any }> = {
-          //   0: { key: '00000000', value: this.textTitleElement },
-          //   1: { key: '00000001', value: this.fetchDataButton },
-          //   2: { key: '00000002', value: this.paginatorElement },
-          //   3: { key: '00000003', value: this.kebabMenuElement },
-          //   4: { key: '00000004', value: this.addElement  },
-          //   5: { key: '00000005', value: this.removeElement },
-          //   6: { key: '00000006', value: this.exportElement },
-          //   7: { key: '00000007', value: this.toggleButtonElement },
-          //   8: { key: '00000008', value: this.saveButtonElement },
-          //   9: { key: '00000009', value: this.addRowsElement },
-          //   10: { key: '00000010', value: this.deleteRowsElement },
-          //   11: { key: '00000011', value: this.fetchForAoO }
-          // };
-
-          // const kebabChildMap: Record<number, any> = {
-          //   4: this.addElement,
-          //   5: this.removeElement,
-          //   6: this.exportElement,
-          //   9: this.addRowsElement,
-          //   10: this.deleteRowsElement,
-          //   11:this.fetchForAoO
-          // };
-
-          // this.gridstackPolicy['header'] = {}; // Initialize header
-
-          // // Add elements from elementMap to the header
-          // this.element.headerContents.forEach((num: number) => {
-          //   if (elementMap[num]) {
-          //     this.gridstackPolicy['header'][elementMap[num].key] = elementMap[num].value;
-          //   }
-          // });
-
-          // // Check if 4, 5, or 6 is present in headerContents to add kebabMenu
-          // const kebabKeys = [4, 5, 6, 9, 10,11].filter((key) => this.element.headerContents.includes(key));
-
-          // if (kebabKeys.length > 0) {
-          //   this.gridstackPolicy['header']['00000003'] = {
-          //     ...this.kebabMenuElement,
-          //     childs: {} // Initialize childs
-          //   };
-
-          //   kebabKeys.forEach((key) => {
-          //     this.gridstackPolicy['header']['00000003']['1240'].childs[key] = kebabChildMap[key];
-          //   });
-          // }
-          // if(this.viewMap?.view?.header){
-          //   this.viewMap.view.header=this.gridstackPolicy['header']
-          // }
           this.handleSoftCodeLogic();
           this.paginatorElement['1240'].pageNumber = this.activePage;
           this.paginatorElement['1240'].itemPerPage = this.limitFromViewMap;
@@ -4699,7 +4618,9 @@ export class TableCardComponent {
                   });
                   // console.log('$tablecard $rowID ', tableField._id, rowValue);
 
-                  this.commonService.setTableCardAffectedChanges(tableField);
+                  this.commonService.setTableCardAffectedChanges(
+                    structuredClone(tableField),
+                  );
                   // }, 5000);
                 }
               });
@@ -5940,6 +5861,7 @@ export class TableCardComponent {
       'dbConfig.dbType': 1,
       // 'ParentId': 'abcd',
       'edit.isEditable': true,
+      'read.getSource': 2,
       'create.canStore': true,
     };
     if (this.element.key == 'configs') {
@@ -6038,7 +5960,7 @@ export class TableCardComponent {
     ) {
       this.handleSoftCodeLogic();
       // addAffectee(this.commonService, this.gridstackPolicy);
-      this.applyAffecteeInTable();
+      // this.applyAffecteeInTable();
     } else {
       makeGridsterPolicy(
         this.gridstackPolicy['header'],

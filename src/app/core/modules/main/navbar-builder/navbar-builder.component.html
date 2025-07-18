@@ -195,6 +195,7 @@
               [gridKey]="item.key"
               [gridFieldKey]="item.value.key || ''"
               [child]="item.value['1240'].childs || {}"
+              [isFirstItem]="firstNavListButton === i"
             ></app-nav-list-button>
           </div>
         </ng-container>

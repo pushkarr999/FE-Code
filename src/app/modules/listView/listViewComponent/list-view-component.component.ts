@@ -604,7 +604,7 @@ export class ListViewComponent implements OnInit {
             console.log(
               'navbar policy in list view',
               this.navbarPolicy,
-              this.selectedNavbarField.expr.user,
+              this.selectedNavbarField?.expr?.user,
             );
           }
         }
@@ -1002,6 +1002,8 @@ export class ListViewComponent implements OnInit {
         }
       }
     }
+
+    fieldviews_id = fieldviews_id.filter((_id: string) => _id != '');
 
     const data = {
       orgs_id: userCredentials.orgId,
@@ -1925,6 +1927,7 @@ export class ListViewComponent implements OnInit {
         this.filterObj.search = '';
         obj.parameters.forEach((obj: any) => {
           if (obj.type == 'value') {
+            console.log('This is the value for search', obj);
             this.filterObj.search += `${obj.key} regex '${obj.editableValue}' `;
           } else if (obj.type == 'operator') {
             this.filterObj.search += `${obj.key} `;

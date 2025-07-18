@@ -293,7 +293,111 @@ export class CanvasComponent implements OnInit, OnDestroy, AfterViewInit {
       }, 500);
       console.log('el', element);
     });
+    this.grid.on('resizestart', (event: any, elem) => {
+      const node = (elem as any).gridstackNode;
 
+      // Clear all limit classes (same as your resize handler)
+      elem.classList.remove(
+        'max-width-hit',
+        'max-height-hit',
+        'min-width-hit',
+        'min-height-hit',
+        'max-both-hit',
+        'min-both-hit',
+        'max-width-min-height-hit',
+        'min-width-max-height-hit',
+      );
+
+      const tolerance = 0.1;
+      const maxWidthHit =
+        node.maxW !== undefined && Math.abs(node.w - node.maxW) < tolerance;
+      const maxHeightHit =
+        node.maxH !== undefined && Math.abs(node.h - node.maxH) < tolerance;
+      const minWidthHit =
+        node.minW !== undefined && Math.abs(node.w - node.minW) < tolerance;
+      const minHeightHit =
+        node.minH !== undefined && Math.abs(node.h - node.minH) < tolerance;
+
+      // Apply all possible combinations (same logic as resize handler)
+      if (maxWidthHit && maxHeightHit) {
+        elem.classList.add('max-both-hit');
+      } else if (minWidthHit && minHeightHit) {
+        elem.classList.add('min-both-hit');
+      } else if (maxWidthHit && minHeightHit) {
+        elem.classList.add('max-width-min-height-hit');
+      } else if (minWidthHit && maxHeightHit) {
+        elem.classList.add('min-width-max-height-hit');
+      } else {
+        // Individual limits
+        if (maxWidthHit) elem.classList.add('max-width-hit');
+        if (maxHeightHit) elem.classList.add('max-height-hit');
+        if (minWidthHit) elem.classList.add('min-width-hit');
+        if (minHeightHit) elem.classList.add('min-height-hit');
+      }
+    });
+
+    this.grid.on('resize', (event: Event, elem: HTMLElement) => {
+      const node = (elem as any).gridstackNode;
+
+      // Clear all limit classes
+      elem.classList.remove(
+        'max-width-hit',
+        'max-height-hit',
+        'min-width-hit',
+        'min-height-hit',
+        'max-both-hit',
+        'min-both-hit',
+        'max-width-min-height-hit',
+        'min-width-max-height-hit',
+      );
+
+      const tolerance = 0.1;
+      const maxWidthHit =
+        node.maxW !== undefined && Math.abs(node.w - node.maxW) < tolerance;
+      const maxHeightHit =
+        node.maxH !== undefined && Math.abs(node.h - node.maxH) < tolerance;
+      const minWidthHit =
+        node.minW !== undefined && Math.abs(node.w - node.minW) < tolerance;
+      const minHeightHit =
+        node.minH !== undefined && Math.abs(node.h - node.minH) < tolerance;
+
+      // Check all possible combinations
+      if (maxWidthHit && maxHeightHit) {
+        elem.classList.add('max-both-hit');
+      } else if (minWidthHit && minHeightHit) {
+        elem.classList.add('min-both-hit');
+      } else if (maxWidthHit && minHeightHit) {
+        elem.classList.add('max-width-min-height-hit');
+      } else if (minWidthHit && maxHeightHit) {
+        elem.classList.add('min-width-max-height-hit');
+      } else {
+        // Individual limits
+        if (maxWidthHit) elem.classList.add('max-width-hit');
+        if (maxHeightHit) elem.classList.add('max-height-hit');
+        if (minWidthHit) elem.classList.add('min-width-hit');
+        if (minHeightHit) elem.classList.add('min-height-hit');
+      }
+    });
+
+    this.grid.on('resizestop', (event, elem) => {
+      const node = elem.gridstackNode;
+      console.log('Resize complete:');
+      elem.classList.remove(
+        'max-width-hit',
+        'max-height-hit',
+        'min-width-hit',
+        'min-height-hit',
+        'max-both-hit',
+        'max-width-hit',
+        'max-height-hit',
+        'min-width-hit',
+        'min-height-hit',
+        'max-both-hit',
+        'min-both-hit',
+        'max-width-min-height-hit',
+        'min-width-max-height-hit',
+      );
+    });
     // let previousSizeMap = new Map<HTMLElement, { w: number, h: number }>();
 
     // // Start tracking mouse movement

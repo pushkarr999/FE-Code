@@ -97,7 +97,7 @@
                 optionDiv: !isExpr && !isInsideModal,
                 optionDivExpr: isExpr || isInsideModal,
               }"
-              *ngFor="let data of updatedValueOptions"
+              *ngFor="let data of updatedValueOptions; let i = index"
             >
               <mat-option
                 [value]="dataMapping(data)"
@@ -109,7 +109,9 @@
                     ? 'matOptionExpr'
                     : 'matOption',
                 ]"
-                *ngIf="data && data.label != '' && data.key != 'see_more'"
+                *ngIf="
+                  data && data.label != '' && data.key != 'see_more' && i < 6
+                "
                 [customToolTip]="isTimeDropdown ? data.key : ''"
                 >{{ data.label }}</mat-option
               >
@@ -268,7 +270,7 @@
                 optionDiv: !isExpr && !isInsideModal,
                 optionDivExpr: isExpr || isInsideModal,
               }"
-              *ngFor="let data of updatedValueOptions"
+              *ngFor="let data of updatedValueOptions; let i = index"
             >
               <mat-option
                 [value]="dataMapping(data)"
@@ -280,7 +282,9 @@
                     ? 'matOptionExpr'
                     : 'matOption',
                 ]"
-                *ngIf="data && data.label != '' && data.key != 'see_more'"
+                *ngIf="
+                  data && data.label != '' && data.key != 'see_more' && i < 6
+                "
                 >{{ data.label }}</mat-option
               >
               <div

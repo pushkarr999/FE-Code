@@ -485,7 +485,7 @@ export class TableGroupByComponent {
         if (result.result.data) {
           let tempFilterObj: any = {};
           tableKeys.forEach((tableKey: any) => {
-            if (tableKey.key == 'listTable') {
+            if (tableKey.key.includes('listTable')) {
               if (newFieldFormat[tableKey.key]['search'])
                 tempFilterObj['search'] =
                   newFieldFormat[tableKey.key]['search'];
@@ -495,7 +495,17 @@ export class TableGroupByComponent {
             }
           });
 
-          const listTable = result.result.data.listTable;
+          const keys = Object.keys(result.result.data);
+          const matchKey: any = keys?.find((k) => k.includes('listTable'));
+
+          const listTable = result.result.data[matchKey];
+
+          console.log(
+            'This is the key in table groupby',
+            newFieldFormat,
+            listTable,
+            tempFilterObj,
+          );
           listTable?.forEach((fV: any, index: number) => {
             Object.values(this.childs).forEach((col) => {
               const valueReturn = parseTypeSelectionAndM2MField(col, fV, true);
@@ -586,7 +596,9 @@ export class TableGroupByComponent {
                       if (!!rowItem) {
                         // if cols of any column is 0 then we are giving it 5
                         const gridWidth = getCSSRuleValue(
-                          `.gs-${this.totalColumns} > .grid-stack-item[gs-w="${this.childs[ch]['1240'].layout.cols || 5}"]`,
+                          `.gs-${this.totalColumns} > .grid-stack-item[gs-w="${
+                            this.childs[ch]['1240'].layout.cols || 5
+                          }"]`,
                           'width',
                         );
                         console.log(

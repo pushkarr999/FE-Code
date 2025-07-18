@@ -111,8 +111,11 @@
         [ngClass]="{
           'border-footer':
             ele?.value?.key !== 'applyFilter' &&
+            !ele?.value?.key?.includes('applyFilter') &&
             ele?.value?.key !== 'saveCurrentFilter' &&
-            ele?.value?.key !== 'clearFilter',
+              !ele?.value?.key?.includes('saveCurrentFilter') &&
+            ele?.value?.key !== 'clearFilter' &&
+              !ele?.value?.key?.includes('clearFilter'),
           chipsInside:
             ele &&
             ele.value &&
@@ -132,7 +135,9 @@
             class="chipsContainer"
             *ngIf="ele.value['1240'].valRepresentation === 26"
           >
-            <ng-container *ngIf="ele.value.key == 'filterChipsContainer'">
+            <ng-container
+              *ngIf="ele.value.key?.includes('filterChipsContainer')"
+            >
               <div
                 class="chipsWrapper"
                 *ngFor="let filter of filterChips; let i = index"
@@ -170,8 +175,10 @@
                 </div>
               </div>
             </ng-container>
-
-            <ng-container *ngIf="ele.value.key == 'groupByChipsContainer'">
+            <!-- {{ele.value.key}} -->
+            <ng-container
+              *ngIf="ele.value.key?.includes('groupByChipsContainer')"
+            >
               <div *ngFor="let group of groupByChips; let i = index">
                 <div class="custom-chip">
                   <!-- <p class="chipLabel">{{group.label}}</p> -->

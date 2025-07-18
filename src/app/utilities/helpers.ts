@@ -1140,7 +1140,6 @@ export const makeHeaderPolicy = (
   // );
   policyKeys.forEach((fieldId: string) => {
     let field: FieldInterface = policy[fieldId];
-
     let key = field.key;
     if (key?.includes('searchBox')) {
       key = 'searchBox';
@@ -1250,10 +1249,20 @@ export const makeHeaderPolicy = (
           },
         };
       }
-      if (relatedMoal?.accessControl)
+      if (
+        relatedMoal?.accessControl &&
+        collection?.resourceId != 'addRecord' &&
+        collection?.resourceId != 'addResource'
+      ) {
+        console.log(
+          'header accessControl inse',
+          relatedMoal?.accessControl,
+          collection,
+        );
         field.edit = {
           isEditable: relatedMoal?.access.updt.includes(userCred?.roleId),
         };
+      }
       if (!field.edit?.isEditable)
         field.disabled_tooltip = `Access Forbidden. `;
     } else if (key?.includes('actionButton')) {
@@ -1472,7 +1481,11 @@ export const makeGridsterPolicy = (
           );
         }
       } else {
-        if (fields[fieldIndex]?.edit && fields[fieldIndex].fType != 12) {
+        if (
+          fields[fieldIndex]?.edit &&
+          fields[fieldIndex].fType != 12 &&
+          fields[fieldIndex].fType != 21
+        ) {
           fields[fieldIndex].edit!.isEditable =
             fields[fieldIndex].edit?.isEditable &&
             fields[fieldIndex].access_control;
@@ -1690,7 +1703,6 @@ export const makeGridsterPolicy = (
             policy[element].tempfValue = structuredClone(
               data[policy[element].key + ''],
             );
-
           policy[element].fValue = parseTypeSelectionAndM2MField(
             policy[element],
             data,

@@ -1388,6 +1388,10 @@ export class DetailViewComponent implements OnInit, OnDestroy {
                     matchingType12,
                   );
 
+                  // if(matchingType12?.key && matchingType12.key == 'consumptions'){
+                  //   fieldParams.dbConfig.source =
+                  // }
+
                   //---------------get dtType
                   let dtTypeValue = [];
                   let formValue = this.commonService.getGlobalFormValue();
@@ -1610,6 +1614,10 @@ export class DetailViewComponent implements OnInit, OnDestroy {
                   } else {
                     fieldParams.edit.isEditable = false;
                     fieldDataType.edit.isEditable = false;
+                  }
+
+                  if (matchingType12 && matchingType12.key == 'consumptions') {
+                    fieldParams.edit.isEditable = true;
                   }
                 }
               } else {
@@ -5319,7 +5327,9 @@ export class DetailViewComponent implements OnInit, OnDestroy {
         users_id: userCredentials.userId,
         roles_id: userCredentials.roleId,
         fields: newFieldFormat,
-        fieldViews: fieldviews_id.filter((fv_id) => fv_id != null),
+        fieldViews: fieldviews_id.filter(
+          (fv_id) => fv_id != null && fv_id != '',
+        ),
         conditionSource: `getSource eq ${
           isGeneric && this.commonReadSource != undefined
             ? this.commonReadSource
@@ -6024,7 +6034,11 @@ export class DetailViewComponent implements OnInit, OnDestroy {
       0, //pass deviceCount here
       0, //pass items per page hardcode 50
       0,
-      { name: this.collection, id: this.collectionId },
+      {
+        name: this.collection,
+        id: this.collectionId,
+        resourceId: this.resourceId,
+      },
       this.genericGridsterPolicy['body'],
       2,
       this.commonService,

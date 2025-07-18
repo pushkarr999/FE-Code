@@ -166,6 +166,7 @@ export class RelatedModalComponent implements OnInit, AfterViewInit {
   ngAfterViewInit(): void {}
 
   getExistingFields(source: string = 'devices') {
+    this.query += ` and dbConfig.dbType eq 0`;
     //! OLD INPUT
     const userCredentials = this.commonService.getUserCredentials();
     const data = {
@@ -277,7 +278,7 @@ export class RelatedModalComponent implements OnInit, AfterViewInit {
     if (this.butId == '9') {
       this.query = [];
       // this.query.push(['fieldListTable', 'skip', 0]);
-      this.query = `dbConfig.source eq '${relation.key}' and fType in [0,1,2,3,4,5,6,7,8,9,17,18]`;
+      this.query = `dbConfig.source eq '${relation.key}' and fType in [0,1,2,3,4,5,17,18]`; //,6,7,8,9
     }
     this.getExistingFields(relation.key);
   }
