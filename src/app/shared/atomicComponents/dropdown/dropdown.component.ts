@@ -2160,7 +2160,12 @@ export class DropdownComponent
           }
         }
       }
-      if(filter!=''){
+      let isGetParam =
+        this.element.key&&
+          GETPARAMS_API[this.element.key] &&
+          GETPARAMS_API[this.element.key]['dbConfig.source'] ==
+            this.element.dbConfig?.source;
+      if(filter!='' &&isGetParam){
         this.apiInput.filter['filter']=filter
       }
     let data = {

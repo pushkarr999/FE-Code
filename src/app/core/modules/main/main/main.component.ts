@@ -31,7 +31,7 @@ import {
   REV_TYPE_ENUM,
   VIEW_URL_ENUM,
 } from 'src/app/utilities/constants/constants';
-import { Subscription, filter } from 'rxjs';
+import { Subscription, filter, min } from 'rxjs';
 import { ChangeOrgModalComponent } from 'src/app/shared/atomicComponents/change-org-modal/change-org-modal.component';
 import { Location } from '@angular/common';
 import { io } from 'socket.io-client';
@@ -1494,12 +1494,15 @@ export class MainComponent {
           ...currentChild,
           expanded: (navBarBody[nbody] as any)['expandInNav'],
         };
+
+        let minY = Infinity
+        let minYelement:any
         if (
           (this.firstElement === null &&
             currentChild.valRepresentation != 14 &&
             currentChild.valRepresentation != 66) ||
           (this.firstElement != null &&
-            currentChild.layout.y <
+            (currentChild.layout.y <
               (
                 this.firstElement?.layout as {
                   x: number;
@@ -1507,10 +1510,51 @@ export class MainComponent {
                   rows: number;
                   cols: number;
                 }
-              ).y &&
+              ).y || this.commonService.getNotFoundIds().size>0) &&
             currentChild.valRepresentation != 14 &&
             currentChild.valRepresentation != 66) // CHECK IF ACCORDION && currentChild.valRepresentation != 14
         ) {
+
+          if(this.firstElement != null &&
+            (currentChild.layout.y >
+              (
+                this.firstElement?.layout as {
+                  x: number;
+                  y: number;
+                  rows: number;
+                  cols: number;
+                }
+              ).y) && currentChild.layout.y < minY){
+                minY = currentChild.layout.y;
+                minYelement = currentChild
+              }
+          console.log('finding childs', currentChild,this.commonService.getNotFoundIds());
+
+          let notFoundIDs = this.commonService.getNotFoundIds();
+          if (notFoundIDs) {
+            if(!notFoundIDs.has(currentChild._id) && this.firstElement != null &&
+            (currentChild.layout.y <
+              (
+                this.firstElement?.layout as {
+                  x: number;
+                  y: number;
+                  rows: number;
+                  cols: number;
+                }
+              ).y) && currentChild.layout.y < minY){
+              console.log('Retry message:', notFoundIDs, currentChild, this.firstElement?.layout?.y, currentChild.layout.y,minY);
+                minY = currentChild.layout.y;
+                minYelement = currentChild
+              this.firstElement = currentChild;
+            }
+            // else{
+            //   this.commonService.removeNotFoundId(currentChild)
+            // }
+          }
+          else{
+            this.firstElement = currentChild;
+          }
+
           //for filtering access/view
           if (currentChild?.isVisible && currentChild.isVisible == true) {
             // console.log(

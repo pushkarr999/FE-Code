@@ -224,6 +224,8 @@ export class CommonService {
   private hardcodeAffectedListener = new Subject<any>();
   private updateMagicDropdownValueOptions = new Subject<any>();
 
+  private collectionIdsNotFound = new Set<string>();
+
   otherViewMapsHashmap: any = {};
   magicModalData: any = '';
   resourceType: string = '';
@@ -1777,5 +1779,19 @@ export class CommonService {
 
   getupdateMagicDropdownValueOptions() {
     return this.updateMagicDropdownValueOptions.asObservable();
+  }
+
+  setNotFoundId(id: string) { 
+    console.log('setNotFoundId', id);
+    this.collectionIdsNotFound.add(id);
+  }
+
+  removeNotFoundId(id: string) {
+    console.log('removeNotFoundId', id);
+    this.collectionIdsNotFound.delete(id);
+  }
+
+  getNotFoundIds() {
+    return this.collectionIdsNotFound;
   }
 }
