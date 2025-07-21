@@ -884,6 +884,9 @@ export class ListViewComponent implements OnInit {
         this.tableLoading = false;
         clearTimeout(this.timeoutId);
         this.viewApiSuccess = false;
+        console.log('Error in getting view map', error, data);
+        this.commonService.setNotFoundId(data.tabId);
+
         redirectToMainIfCollectionAbsent(error, this.route, this.snackBar);
       },
     );

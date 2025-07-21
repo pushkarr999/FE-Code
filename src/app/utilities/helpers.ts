@@ -1834,7 +1834,8 @@ export const makeGridsterPolicy = (
         field['1240'].isVisible = false;
       }
     } else if (field?.childs && Object.keys(field.childs).length == 0) {
-      field['1240'].isVisible = false;
+      // console.log('allchildsinvi', field.key, field);
+      // field['1240'].isVisible = false;
     }
 
     if (

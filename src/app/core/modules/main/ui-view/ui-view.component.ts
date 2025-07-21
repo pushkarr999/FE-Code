@@ -32,7 +32,7 @@ export class UiViewComponent implements OnChanges {
   collection: string | undefined;
   constructor(
     private activatedRoute: ActivatedRoute,
-    private commonService: CommonService
+    private commonService: CommonService,
   ) {}
   ngOnInit() {
     this.activatedRouteSubscription = this.activatedRoute.queryParams.subscribe(
@@ -43,12 +43,12 @@ export class UiViewComponent implements OnChanges {
 
           console.log(
             ' $UiViewComponent ',
-            this.gridsterPolicy
+            this.gridsterPolicy,
             // this.apiData,
             // this.activePage
           );
         }
-      }
+      },
     );
   }
 
@@ -71,7 +71,7 @@ export class UiViewComponent implements OnChanges {
         field.key,
         field,
         collectionName,
-        fieldId
+        fieldId,
       );
       if (field.key == 'textTitle' || field.key == 'name') {
         field.name = collectionName;
@@ -116,7 +116,7 @@ export class UiViewComponent implements OnChanges {
       this.gridsterPolicy,
       this.saveButton,
       collectionName,
-      selectedModal
+      selectedModal,
     );
   }
 }
