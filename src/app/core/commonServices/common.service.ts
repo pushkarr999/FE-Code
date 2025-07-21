@@ -1786,9 +1786,9 @@ export class CommonService {
     this.collectionIdsNotFound.add(id);
   }
 
-  removeNotFoundId(id: string) {
-    console.log('removeNotFoundId', id);
-    this.collectionIdsNotFound.delete(id);
+  clearNotFoundId() {
+    console.log('removeNotFoundId');
+    this.collectionIdsNotFound.clear();
   }
 
   getNotFoundIds() {

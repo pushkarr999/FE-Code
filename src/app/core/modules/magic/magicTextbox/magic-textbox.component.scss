@@ -126,6 +126,7 @@
     .mat-mdc-form-field-input-control.mdc-text-field__input,
   .mat-mdc-text-field-wrapper .mat-mdc-form-field-input-control {
     margin-top: 2px;
+    caret-color: white !important;
   }
 
   .shortHeight {
@@ -144,6 +145,7 @@
   .exprColor {
     ::ng-deep .mdc-text-field--outlined .mdc-text-field__input {
       color: var(--text-body-2-color) !important;
+      caret-color: var(--text-body-2-color) !important;
     }
   }
   .error {

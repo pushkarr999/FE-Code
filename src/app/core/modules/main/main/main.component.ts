@@ -2103,6 +2103,7 @@ export class MainComponent {
     // localStorage.removeItem('refreshToken');
     // sessionStorage.removeItem('accessToken');
     // sessionStorage.removeItem('refreshToken');
+    this.commonService.clearNotFoundId();
     localStorage.clear();
     sessionStorage.clear();
     //resetting developer mode

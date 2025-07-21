@@ -188,6 +188,7 @@ export class ChooseOrgUcComponent implements OnInit, OnChanges {
           .forEach((el) => (el as HTMLElement).remove());
       });
     } else {
+      this.commonService.clearNotFoundId();
       this.getToken(token, type, org.orgs_id);
     }
   }
