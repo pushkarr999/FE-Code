@@ -1,7 +1,5 @@
 <!-- this is the main screen div -->
-<!-- <header class="app-header">
-  <img src="../assets/images/logo.png" alt="EazyIoT Logo" class="logo" />
-</header> -->
+
 <app-loader
   class="loader"
   *ngIf="isLoading == true || magicModeLoader == true"
@@ -77,6 +75,9 @@
             (click)="drawer.toggle()"
             [svgIcon]="'hamburger'"
           ></mat-icon>
+          <!-- <header class="app-header">
+            <img src="../assets/images/logo.png" alt="EazyIoT Logo" class="logo" />
+          </header> -->
           <router-outlet></router-outlet>
         </mat-drawer-container>
       </div>

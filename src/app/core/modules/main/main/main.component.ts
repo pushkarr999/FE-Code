@@ -81,6 +81,7 @@ export class MainComponent {
         this.toggleFullScreen();
       });
   }
+
   breadcrumb!: BreadcrumbInterface[];
   magicModeEnabled: boolean = false;
   selectedView: string = '';
@@ -1044,7 +1045,7 @@ export class MainComponent {
 
     this.backendService.getViewMap(data).subscribe(
       (result: any) => {
-        // this.isLoading = false;
+        this.isLoading = false;
         this.viewMap = result.result.viewmaps[0].view;
         this.sourceCollection = result.result.viewmaps[0].source;
         // this.viewMap = result.result.data.view;

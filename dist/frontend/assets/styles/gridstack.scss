@@ -205,7 +205,7 @@ $animation_speed: 0.3s !default;
 }
 
 .gs-#{$columns} > .grid-stack-item {
-  width: fixed(calc(100% / $columns));
+  width: fixed(calc(100% / $columns)) * 2;
   @for $i from 1 through ($columns - 1) {
     &[gs-x="#{$i}"] {
       left: fixed(calc(100% / $columns) * $i);

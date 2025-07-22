@@ -22,6 +22,23 @@ $end: 100 !default;
       }
     }
   }
+
+  // 📱 Mobile: Halve columns, double widths
+  @media (max-width: 750px) {
+    $mobileColumns: ceil($columns / 2);
+    .gs-#{$columns} > .grid-stack-item {
+      width: fixed(calc(100% / $mobileColumns));
+
+      @for $i from 1 through $mobileColumns - 1 {
+        &[gs-x="#{$i}"] {
+          left: fixed(calc(100% / $mobileColumns) * $i);
+        }
+        &[gs-w="#{$i+1}"] {
+          width: fixed(calc(100% / $mobileColumns) * ($i + 1));
+        }
+      }
+    }
+  }
 }
 
 @for $j from $start through $end {
