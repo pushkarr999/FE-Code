@@ -2,9 +2,11 @@
   class="checkboxWIthLabel"
   [customStyle]="element"
   [customToolTip]="
-    element?.edit?.isEditable || magicModeEnabled
+    magicModeEnabled
       ? ''
-      : (element.disabled_tooltip ?? 'This is non-editable')
+      : element?.edit?.isEditable
+      ? ''
+      : element.disabled_tooltip ?? 'This is non-editable'
   "
 >
   <div

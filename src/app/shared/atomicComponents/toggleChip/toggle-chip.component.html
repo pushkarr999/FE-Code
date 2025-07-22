@@ -105,7 +105,9 @@
     <div
       class="form-field-overlay"
       [customToolTip]="
-        element?.edit?.isEditable || magicModeEnabled
+        magicModeEnabled
+          ? ''
+          : element?.edit?.isEditable
           ? ''
           : element.disabled_tooltip ?? 'This is non-editable'
       "

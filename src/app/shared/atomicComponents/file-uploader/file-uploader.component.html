@@ -114,7 +114,9 @@
     <div
       class="icon-field-overlay"
       [customToolTip]="
-        element?.edit?.isEditable
+        magicModeEnabled
+          ? ''
+          : element?.edit?.isEditable
           ? ''
           : element.disabled_tooltip ?? 'This is non-editable'
       "

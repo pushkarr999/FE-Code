@@ -3774,12 +3774,16 @@ export class TableCardComponent {
     this.selectedSubscription = this.commonService
       .getSelectedElement()
       .subscribe((elementKey: GridTypeInterface) => {
-        console.log('$tablecard This is a table card', elementKey);
+        // console.log(
+        //   '$tablecard This is a table card',
+        //   elementKey,
+        //   this.element._id
+        // );
 
         if (elementKey.key == this.element._id) {
           this.isElementSelectedInMagicMode =
             !this.isElementSelectedInMagicMode;
-        } else if (elementKey.key != 'addTab') {
+        } else {
           this.isElementSelectedInMagicMode = false;
         }
       });

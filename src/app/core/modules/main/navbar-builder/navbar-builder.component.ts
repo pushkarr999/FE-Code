@@ -214,32 +214,50 @@ export class NavbarBuilderComponent {
       .map((key) => ({ key, value: this.gridsterPolicy[key] })) // Convert object to array of key-value pairs
       .sort(
         (a, b) =>
-          a.value['1240']['layout']['y'] - b.value['1240']['layout']['y']
+          a?.value?.['1240']['layout']['y'] - b?.value?.['1240']['layout']['y']
       ); // Sort by 'y' value
 
     console.log('sortedGridsterPolicy', sortedGridsterPolicy);
     this.sortedGridsterPolicy = sortedGridsterPolicy;
 
-
     const firstVisibleIndex = sortedGridsterPolicy.findIndex(
-    (item: any) => item.value['1240']?.isVisible === true
+      (item: any) => item.value['1240']?.isVisible === true
     );
 
     this.firstVisibleItemIndex = firstVisibleIndex;
-    this.firstVisibleItem = firstVisibleIndex !== -1 ? sortedGridsterPolicy[firstVisibleIndex] : null;
+    this.firstVisibleItem =
+      firstVisibleIndex !== -1 ? sortedGridsterPolicy[firstVisibleIndex] : null;
 
-
-    // let item 
-    if(VAL_REPRESENTATION[sortedGridsterPolicy[this.firstVisibleItemIndex]?.value['1240']?.valRepresentation] == 'NAV_LIST_BUTTON' ){
-      this.firstNavListButton = this.firstVisibleItemIndex
+    // let item
+    if (
+      VAL_REPRESENTATION[
+        sortedGridsterPolicy[this.firstVisibleItemIndex]?.value['1240']
+          ?.valRepresentation
+      ] == 'NAV_LIST_BUTTON'
+    ) {
+      this.firstNavListButton = this.firstVisibleItemIndex;
+    } else if (
+      VAL_REPRESENTATION[
+        sortedGridsterPolicy[this.firstVisibleItemIndex]?.value['1240']
+          ?.valRepresentation
+      ] == 'HEADING' &&
+      VAL_REPRESENTATION[
+        sortedGridsterPolicy[this.firstVisibleItemIndex + 1]?.value['1240']
+          ?.valRepresentation
+      ] == 'NAV_LIST_BUTTON'
+    ) {
+      this.firstNavListButton = this.firstVisibleItemIndex + 1;
     }
-    else if(VAL_REPRESENTATION[sortedGridsterPolicy[this.firstVisibleItemIndex]?.value['1240']?.valRepresentation] == 'HEADING' && 
-      VAL_REPRESENTATION[sortedGridsterPolicy[this.firstVisibleItemIndex + 1]?.value['1240']?.valRepresentation] == 'NAV_LIST_BUTTON'){
-      this.firstNavListButton = this.firstVisibleItemIndex + 1
-    }
-      // this.isFirstItemNavListButton = true;
+    // this.isFirstItemNavListButton = true;
 
-    console.log('firstitemnavlist',VAL_REPRESENTATION[ sortedGridsterPolicy[this.firstVisibleItemIndex]?.value['1240']?.valRepresentation ]== 'NAV_LIST_BUTTON',sortedGridsterPolicy[this.firstVisibleItemIndex])
+    console.log(
+      'firstitemnavlist',
+      VAL_REPRESENTATION[
+        sortedGridsterPolicy[this.firstVisibleItemIndex]?.value['1240']
+          ?.valRepresentation
+      ] == 'NAV_LIST_BUTTON',
+      sortedGridsterPolicy[this.firstVisibleItemIndex]
+    );
     // this.firstVisibleItem = sortedGridsterPolicy.find(
     //   (item: any) => item.value['1240']?.isVisible === true
     // );

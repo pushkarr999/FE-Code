@@ -131,7 +131,7 @@ export class AuthInterceptorService implements HttpInterceptor {
           }
         } else if (error.status === UNAUTHORIZED) {
           this.commonService.setMagicModeLoaderListener(false);
-
+          console.log('Triggering the forbidden resource modal');
           this.dialog.open(GenericDialogModalComponent, {
             data: {
               title: 'Forbidden',
@@ -160,8 +160,7 @@ export class AuthInterceptorService implements HttpInterceptor {
             sessionStorage.clear();
             this.router.navigate(['/login']);
 
-            const overlayElement =
-              this.overlayContainer.getContainerElement();
+            const overlayElement = this.overlayContainer.getContainerElement();
             overlayElement
               .querySelectorAll('.cdk-overlay-pane')
               .forEach((el) => (el as HTMLElement).remove());
@@ -171,9 +170,8 @@ export class AuthInterceptorService implements HttpInterceptor {
           });
 
           return throwError(error);
-        }
-        else {
-          console.log('Error occurred:', error,req,next);
+        } else {
+          console.log('Error occurred:', error, req, next);
           // If the error is not a 401, just pass it along
           return throwError(error);
         }
