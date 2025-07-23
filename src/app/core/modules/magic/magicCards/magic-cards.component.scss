@@ -43,6 +43,10 @@
   justify-content: center;
   cursor: grab;
 
+  &:active {
+    cursor: grabbing;
+  }
+
   .cardLabel {
     height: 2.5rem;
     align-content: center;
@@ -67,7 +71,12 @@
     align-items: center;
 
     cursor: grab;
+
+    &:active {
+      cursor: grabbing;
+    }
   }
+  
   .magicCardsIcon {
     width: 1rem;
   }

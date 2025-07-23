@@ -3129,7 +3129,11 @@ export class DetailViewComponent implements OnInit, OnDestroy {
           this.viewMapTypes[1] = { _id: data.id };
 
           //giving error in case of magic mode change viewMap
-          if (this.collectionId) this.getViewMap(data.id, false, true);
+          if (this.collectionId) {
+            this.isLoading=true
+            this.isBodyLoading=true
+            this.getViewMap(data.id, false, true);
+          }
         }
       });
 
@@ -5019,6 +5023,7 @@ export class DetailViewComponent implements OnInit, OnDestroy {
     if (this.timeOutId == undefined) this.loaderFallBackCondition();
     this.noViewMapFound = false;
     this.isapiLoaded = false;
+    // this.isBodyLoading=true
     this.backendService.getViewMap(data).subscribe(
       (result: any) => {
         this.getViewMapResult = result;
