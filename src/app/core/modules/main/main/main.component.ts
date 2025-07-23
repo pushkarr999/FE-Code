@@ -6,6 +6,7 @@ import {
 } from '@angular/cdk/overlay';
 import { ComponentPortal } from '@angular/cdk/portal';
 import {
+  AfterViewInit,
   Component,
   ComponentRef,
   ElementRef,
@@ -30,7 +31,6 @@ import {
   showAPIStatus,
   addAffectee,
 } from 'src/app/utilities/helpers';
-
 import { MagicExpressionBuilderComponent } from '../../magic/magic-expression-builder/magic-expression-builder.component';
 import {
   CONTAINER_BREAKPOINT,
@@ -49,13 +49,17 @@ import {
   UNAUTHORIZED,
 } from 'src/app/utilities/constants/statusCode';
 import { MatDrawer } from '@angular/material/sidenav';
-
+import { Capacitor } from '@capacitor/core';
+import { StatusBar } from '@capacitor/status-bar';
+declare var require: any;
+const AlloyFinger = require('alloyfinger');
+import { App as CapacitorApp } from '@capacitor/app';
 @Component({
   selector: 'app-main',
   templateUrl: './main.component.html',
   styleUrls: ['./main.component.scss'],
 })
-export class MainComponent {
+export class MainComponent implements AfterViewInit {
   socket!: ReturnType<typeof io>;
   invalidSessionSubscription!: Subscription;
   isFullScreen: boolean = false;
@@ -141,7 +145,34 @@ export class MainComponent {
     this.commonService.setViewmapModeSubscription(event);
     localStorage.setItem('viewMapMode', event + '');
   }
+  @ViewChild('gestureBox', { static: true }) gestureBox!: ElementRef;
+  ngAfterViewInit(): void {
+    console.log('gestureBoxgestureBox ', this.gestureBox);
 
+    new AlloyFinger(this.gestureBox.nativeElement, {
+      swipe: (evt: any) => {
+        console.log('this.sideNavbar? ', this.sideNavbar);
+        if (evt.direction === 'Left') {
+          this.sideNavbar?.close();
+        }
+        if (evt.direction === 'Right') this.sideNavbar?.open();
+      },
+      tap: () => console.log('Tapped'),
+      rotate: (evt: any) => console.log('Rotated ' + evt.angle),
+    });
+
+    // CapacitorApp.addListener('backButton', ({ canGoBack }) => {
+    //   // Example: prevent exit on root page
+    //   if (this.router.url === '/login') {
+    //     // Show confirmation or do nothing to prevent exit
+    //     CapacitorApp.exitApp();
+    //     console.log('Back gesture blocked on home');
+    //   } else {
+    //     // Navigate back in Angular routing
+    //     window.history.back();
+    //   }
+    // });
+  }
   toggleDeveloperMode() {
     this.developerModeEnabled = !this.developerModeEnabled;
 
@@ -159,6 +190,10 @@ export class MainComponent {
   }
 
   ngOnInit() {
+    if (Capacitor.getPlatform() === 'android') {
+      document.body.classList.add('android-device');
+      StatusBar.setOverlaysWebView({ overlay: false });
+    }
     console.log('main component init', window.location.host);
     // this.gridInitSubscription =
     this.commonService

@@ -4,6 +4,9 @@
   overflow: hidden;
   width: 100%;
 }
+// .mainContainer:has(.android-device) {
+//   height: calc(100vh - env(safe-area-inset-top));
+// }
 
 .navBarContainer {
   width: 15.75rem;

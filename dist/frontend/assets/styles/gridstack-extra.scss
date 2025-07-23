@@ -25,16 +25,18 @@ $end: 100 !default;
 
   // 📱 Mobile: Halve columns, double widths
   @media (max-width: 750px) {
-    $mobileColumns: ceil($columns / 2);
-    .gs-#{$columns} > .grid-stack-item {
-      width: fixed(calc(100% / $mobileColumns));
+    .listView {
+      $width: 20px;
+      .gs-#{$columns} > .grid-stack-item {
+        width: fixed($width);
 
-      @for $i from 1 through $mobileColumns - 1 {
-        &[gs-x="#{$i}"] {
-          left: fixed(calc(100% / $mobileColumns) * $i);
-        }
-        &[gs-w="#{$i+1}"] {
-          width: fixed(calc(100% / $mobileColumns) * ($i + 1));
+        @for $i from 1 through $columns - 1 {
+          &[gs-x="#{$i}"] {
+            left: fixed($width * $i);
+          }
+          &[gs-w="#{$i+1}"] {
+            width: fixed($width * ($i + 1));
+          }
         }
       }
     }
