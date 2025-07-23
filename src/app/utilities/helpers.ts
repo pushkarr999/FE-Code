@@ -1469,13 +1469,16 @@ export const makeGridsterPolicy = (
         ) {
           evaluateEditCondtions(fields[fieldIndex], data, fields);
         } else {
-          if (fields[fieldIndex].edit && !fields[fieldIndex].edit?.isEditable)
-            // console.log('onoedit',fields[fieldIndex])
+          if (fields[fieldIndex] && fields[fieldIndex]?.edit && !fields[fieldIndex]?.edit?.isEditable){
+            // console.log('onoedit',fields[fieldIndex],fields[fieldIndex].edit!.isEditable)
             fields[fieldIndex].disabled_tooltip = `This is non-editable`;
+          }
+          
+          if (fields[fieldIndex] && fields[fieldIndex]?.edit && fields[fieldIndex]?.edit!.isEditable)
           fields[fieldIndex].edit!.isEditable =
-            fields[fieldIndex].edit?.isEditable &&
-            fields[fieldIndex].access_control;
-          if (!fields[fieldIndex].access_control) {
+            fields[fieldIndex]?.edit?.isEditable &&
+            fields[fieldIndex]?.access_control;
+          if (!fields[fieldIndex]?.access_control) {
             fields[fieldIndex].disabled_tooltip = `Access Forbidden.`;
           }
 
@@ -6229,7 +6232,7 @@ export function applyAffectedv2(
               !checkReturnKeyAreValid(exprReturn)
             ) {
               const unflattenExprR = unflattenExprReturn(exprReturn);
-              console.log('plseasehelp', rowValue);
+              console.log('plseasehelp', structuredClone(rowValue));
               if (isPresent(rowValue['$affected'])) {
                 let rowIndex = rowValue['$affected'].findIndex((aff: any) => {
                   if (aff.key == fieldDef.key) {
@@ -6243,6 +6246,8 @@ export function applyAffectedv2(
                     key: fieldDef.key,
                   };
                 } else {
+              console.log('plseasehelppush', structuredClone(rowValue));
+
                   rowValue['$affected'].push({
                     ...unflattenExprR,
                     key: fieldDef.key,

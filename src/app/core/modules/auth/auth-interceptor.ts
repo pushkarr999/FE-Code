@@ -150,7 +150,7 @@ export class AuthInterceptorService implements HttpInterceptor {
             data: {
               title: 'Forbidden',
               description: `Sorry you don't have access to this resource.`,
-              buttonLabel: 'Log Out',
+              buttonLabel: 'Sign in Again',
               buttonIcon: '',
             },
           });

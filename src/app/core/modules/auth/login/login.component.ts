@@ -166,6 +166,7 @@ export class LoginComponent implements OnInit {
     };
     this.backendService.getToken(tokenData).subscribe(
       (getTokenResult: any) => {
+        this.commonService.setLoginGetTokenCalled(true);
         this.commonService.setOrgList([]);
 
         // console.log('!! rememberMe', this.rememberMeElement.fValue);

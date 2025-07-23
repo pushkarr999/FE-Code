@@ -237,6 +237,8 @@ export class CommonService {
   isDetailViewModal!: boolean;
   dbInprStatus!: any;
 
+  loginGetTokenCalled: boolean = false;
+
   setmagicNavbarData(data: any, collection: string) {
     const subscriptionData = {
       data: data,
@@ -1794,4 +1796,14 @@ export class CommonService {
   getNotFoundIds() {
     return this.collectionIdsNotFound;
   }
+
+  //to avoid 2 calls of getToken() on main login
+  setLoginGetTokenCalled(value: boolean) {
+    // console.log('calling get token from asd',value)
+    this.loginGetTokenCalled = value;
+  }
+
+  getLoginGetTokenCalled() {
+    return this.loginGetTokenCalled;
+  } 
 }
