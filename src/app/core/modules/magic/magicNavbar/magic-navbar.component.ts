@@ -794,7 +794,7 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
   isDataTable: boolean = false;
   // firstElement: any;
   firstElement: FieldInterface | null = null;
-  
+
   showHiddenElements(event: any, key: string | undefined) {
     if (key == 'showHiddenElements') {
       this.commonService.setHiddenElements(event);
@@ -2537,28 +2537,42 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
           this.selectedElement['fieldType'] = 'fieldview';
           this.commonService.setWidgetDeleted(this.selectedElement);
 
-        console.log('Deleting fieldview for datatable',this.selectedElement,
-          (this.selectedElement.fType == 12 || this.selectedElement?.fType == 21),
-          (this.collectionId == this.selectedElement._id || this.paramsKey == this.selectedElement._id),
-          this.paramsKey,this.firstElement);
+          console.log(
+            'Deleting fieldview for datatable',
+            this.selectedElement,
+            this.selectedElement.fType == 12 ||
+              this.selectedElement?.fType == 21,
+            this.collectionId == this.selectedElement._id ||
+              this.paramsKey == this.selectedElement._id,
+            this.paramsKey,
+            this.firstElement
+          );
 
+          if (
+            (this.selectedElement.fType == 12 ||
+              this.selectedElement?.fType == 21) &&
+            (this.collectionId == this.selectedElement._id ||
+              this.paramsKey == this.selectedElement._id)
+          ) {
+            let navbarBody: any = this.commonService.getNavbarPolicy()['body'];
+            this.getFirstModel(navbarBody);
 
-          if( (this.selectedElement.fType == 12 || this.selectedElement?.fType == 21) && (this.collectionId == this.selectedElement._id || this.paramsKey == this.selectedElement._id) ) {
-            
-            let navbarBody:any = this.commonService.getNavbarPolicy()['body']
-            this.getFirstModel(navbarBody)
-            
             // Get current query params
-            const currentParams = { ...this.activatedRoute.snapshot.queryParams };
+            const currentParams = {
+              ...this.activatedRoute.snapshot.queryParams,
+            };
             currentParams['collection'] = this.firstElement?.relation?.source;
             currentParams['tabId'] = this.firstElement?._id;
             currentParams['collectionId'] = this.firstElement?._id;
-            
-            if(this.firstElement?.fType == 21){
+
+            if (this.firstElement?.fType == 21) {
               // Update the ones you want
-              let sourceId:any;
-              if(this.firstElement?.relation?.source){
-                sourceId = this.commonService.getNavbarFields()[this.firstElement?.relation?.source]
+              let sourceId: any;
+              if (this.firstElement?.relation?.source) {
+                sourceId =
+                  this.commonService.getNavbarFields()[
+                    this.firstElement?.relation?.source
+                  ];
               }
               currentParams['collectionId'] = sourceId;
             }
@@ -2780,40 +2794,47 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
             this.activeTabIndex = 0;
 
             this.commonService.setGridStackInitListener('existingFields');
-            
-            
+
             this.selectTab(this.activeTabIndex, false);
           }, 100);
-          
-          
-          if( (this.selectedElement.fType == 12 || this.selectedElement?.fType == 21) && (this.collectionId == this.selectedElement._id || this.paramsKey == this.selectedElement._id) ) {
-          
-          let navbarBody:any = this.commonService.getNavbarPolicy()['body']
-          this.getFirstModel(navbarBody)
-          
-          // Get current query params
-          const currentParams = { ...this.activatedRoute.snapshot.queryParams };
-          currentParams['collection'] = this.firstElement?.relation?.source;
-          currentParams['tabId'] = this.firstElement?._id;
-          currentParams['collectionId'] = this.firstElement?._id;
-          
-          if(this.firstElement?.fType == 21){
-            // Update the ones you want
-            let sourceId:any;
-            if(this.firstElement?.relation?.source){
-              sourceId = this.commonService.getNavbarFields()[this.firstElement?.relation?.source]
-            }
-            currentParams['collectionId'] = sourceId;
-          }
-          console.log('Current Params before navigation', currentParams);
 
-          // Navigate to the same path with updated query params
-          this.router.navigate([], {
-            relativeTo: this.activatedRoute,
-            queryParams: currentParams,
-            queryParamsHandling: 'merge', // optional if you want to merge existing ones
-            // fragment: this.activatedRoute?.snapshot?.fragment // keep hash if using fragments
-          });
+          if (
+            (this.selectedElement.fType == 12 ||
+              this.selectedElement?.fType == 21) &&
+            (this.collectionId == this.selectedElement._id ||
+              this.paramsKey == this.selectedElement._id)
+          ) {
+            let navbarBody: any = this.commonService.getNavbarPolicy()['body'];
+            this.getFirstModel(navbarBody);
+
+            // Get current query params
+            const currentParams = {
+              ...this.activatedRoute.snapshot.queryParams,
+            };
+            currentParams['collection'] = this.firstElement?.relation?.source;
+            currentParams['tabId'] = this.firstElement?._id;
+            currentParams['collectionId'] = this.firstElement?._id;
+
+            if (this.firstElement?.fType == 21) {
+              // Update the ones you want
+              let sourceId: any;
+              if (this.firstElement?.relation?.source) {
+                sourceId =
+                  this.commonService.getNavbarFields()[
+                    this.firstElement?.relation?.source
+                  ];
+              }
+              currentParams['collectionId'] = sourceId;
+            }
+            console.log('Current Params before navigation', currentParams);
+
+            // Navigate to the same path with updated query params
+            this.router.navigate([], {
+              relativeTo: this.activatedRoute,
+              queryParams: currentParams,
+              queryParamsHandling: 'merge', // optional if you want to merge existing ones
+              // fragment: this.activatedRoute?.snapshot?.fragment // keep hash if using fragments
+            });
           }
           // delete fieldviews
           // this.backendService.delete(fieldViewToBeDeleted).subscribe(
@@ -3329,80 +3350,79 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
     this.commonService.setMagicModeLoaderListener(false);
 
     this.toggleDisabledTabs(false);
-    this.selectTab(3, false);
+    this.selectTab(2, false);
   }
-
 
   getFirstModel(navBarBody: { [key: string]: FieldInterface }) {
     // console.log('getting first model', navBarBody, this.commonService.getNavbarFields());
-      for (let nbody in navBarBody) {
+    for (let nbody in navBarBody) {
+      if (
+        navBarBody[nbody] &&
+        navBarBody[nbody]['1240'] &&
+        navBarBody[nbody]['1240'].layout
+      ) {
+        let currentChild = structuredClone(navBarBody[nbody]['1240']);
+        currentChild = {
+          ...currentChild,
+          expanded: (navBarBody[nbody] as any)['expandInNav'],
+        };
         if (
-          navBarBody[nbody] &&
-          navBarBody[nbody]['1240'] &&
-          navBarBody[nbody]['1240'].layout
+          (this.firstElement === null &&
+            currentChild.valRepresentation != 14 &&
+            currentChild.valRepresentation != 66) ||
+          (this.firstElement != null &&
+            currentChild.layout.y <
+              (
+                this.firstElement?.layout as {
+                  x: number;
+                  y: number;
+                  rows: number;
+                  cols: number;
+                }
+              ).y &&
+            currentChild.valRepresentation != 14 &&
+            currentChild.valRepresentation != 66) // CHECK IF ACCORDION && currentChild.valRepresentation != 14
         ) {
-          let currentChild = structuredClone(navBarBody[nbody]['1240']);
-          currentChild = {
-            ...currentChild,
-            expanded: (navBarBody[nbody] as any)['expandInNav'],
-          };
-          if (
-            (this.firstElement === null &&
-              currentChild.valRepresentation != 14 &&
-              currentChild.valRepresentation != 66) ||
-            (this.firstElement != null &&
-              currentChild.layout.y <
-                (
-                  this.firstElement?.layout as {
-                    x: number;
-                    y: number;
-                    rows: number;
-                    cols: number;
-                  }
-                ).y &&
-              currentChild.valRepresentation != 14 &&
-              currentChild.valRepresentation != 66) // CHECK IF ACCORDION && currentChild.valRepresentation != 14
-          ) {
-            //for filtering access/view
-            if (currentChild?.isVisible && currentChild.isVisible == true) {
-              // console.log(
-              //   'checking fiels',
-              //   currentChild,
-              //   currentChild.valRepresentation != 66,
-              //   currentChild.valRepresentation
-              // );
-              // console
-              this.firstElement = currentChild;
-            }
-          } else if (
-            currentChild.valRepresentation === 14 &&
-            currentChild['childs'] &&
-            Object.keys(currentChild['childs']).length > 0
-          ) {
-            // this.firstAccordion = navBarBody[nbody];
-            const sortedChildY = Object.keys(currentChild['childs']).sort(
-              (a, b) =>
-                currentChild['childs'][a]['1240'].layout.y -
-                currentChild['childs'][b]['1240'].layout.y
-            );
-            for (let i = 0; i < sortedChildY.length; i++) {
-              if (i == 0) {
-                currentChild['childs'][sortedChildY[i]]['1240'].layout = {
-                  ...currentChild['childs'][sortedChildY[i]]['1240'].layout,
-                  y: currentChild.layout.y + 1,
-                };
-              } else {
-                const previousLayout =
-                  currentChild['childs'][sortedChildY[i - 1]]['1240'].layout;
-                currentChild['childs'][sortedChildY[i]]['1240'].layout = {
-                  ...currentChild['childs'][sortedChildY[i]]['1240'].layout,
-                  y: previousLayout.y + previousLayout.rows,
-                };
-              }
-            }
-            this.getFirstModel(currentChild['childs']);
+          //for filtering access/view
+          if (currentChild?.isVisible && currentChild.isVisible == true) {
+            // console.log(
+            //   'checking fiels',
+            //   currentChild,
+            //   currentChild.valRepresentation != 66,
+            //   currentChild.valRepresentation
+            // );
+            // console
+            this.firstElement = currentChild;
           }
+        } else if (
+          currentChild.valRepresentation === 14 &&
+          currentChild['childs'] &&
+          Object.keys(currentChild['childs']).length > 0
+        ) {
+          // this.firstAccordion = navBarBody[nbody];
+          const sortedChildY = Object.keys(currentChild['childs']).sort(
+            (a, b) =>
+              currentChild['childs'][a]['1240'].layout.y -
+              currentChild['childs'][b]['1240'].layout.y
+          );
+          for (let i = 0; i < sortedChildY.length; i++) {
+            if (i == 0) {
+              currentChild['childs'][sortedChildY[i]]['1240'].layout = {
+                ...currentChild['childs'][sortedChildY[i]]['1240'].layout,
+                y: currentChild.layout.y + 1,
+              };
+            } else {
+              const previousLayout =
+                currentChild['childs'][sortedChildY[i - 1]]['1240'].layout;
+              currentChild['childs'][sortedChildY[i]]['1240'].layout = {
+                ...currentChild['childs'][sortedChildY[i]]['1240'].layout,
+                y: previousLayout.y + previousLayout.rows,
+              };
+            }
+          }
+          this.getFirstModel(currentChild['childs']);
         }
       }
     }
+  }
 }

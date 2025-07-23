@@ -71,6 +71,7 @@ export class CommonService {
   refreshToken!: string;
   workflowToken!: string;
   authDetail!: any;
+  fieldViews!: any;
   orgList!: any[];
   loginToken!: string;
   loginTokenType!: string;
@@ -277,6 +278,12 @@ export class CommonService {
   }
   getEditModeToggle() {
     return this.editModeToggle;
+  }
+  setFieldviewsData(fieldViews: any) {
+    this.fieldViews = fieldViews;
+  }
+  getFieldViewsData() {
+    return this.fieldViews;
   }
   setUpdateModalData(data: any) {
     this.modalUpdateData = data;
@@ -1375,11 +1382,10 @@ export class CommonService {
       );
       if (!isExists) {
         this.wholeBreadcrumb.push(breadc);
-      // console.log('updated nameno', breadc.name);
-
+        // console.log('updated nameno', breadc.name);
       } else if (isExists.name !== breadc.name) {
-      isExists.name = breadc.name; // update the name
-      // console.log('updated name', isExists.name, breadc.name);
+        isExists.name = breadc.name; // update the name
+        // console.log('updated name', isExists.name, breadc.name);
       }
     }
 
@@ -1781,7 +1787,7 @@ export class CommonService {
     return this.updateMagicDropdownValueOptions.asObservable();
   }
 
-  setNotFoundId(id: string) { 
+  setNotFoundId(id: string) {
     console.log('setNotFoundId', id);
     this.collectionIdsNotFound.add(id);
   }

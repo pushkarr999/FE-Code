@@ -5330,7 +5330,7 @@ export class DetailViewComponent implements OnInit, OnDestroy {
         };
       }
       // const getSource =
-      const data = {
+      let data: any = {
         orgs_id: userCredentials.orgId,
         users_id: userCredentials.userId,
         roles_id: userCredentials.roleId,
@@ -5347,6 +5347,28 @@ export class DetailViewComponent implements OnInit, OnDestroy {
         }`,
         collection: this.collection,
       };
+      let matchingType12 = this.commonService
+        .getNavbarFieldsData()
+        .find((obj) => obj['_id'] == this.collectionId);
+      console.log(
+        'This is the read api payload here ',
+        this.collectionType,
+        this.viewMapType != '',
+        this.resourceId,
+        this.collection,
+        matchingType12,
+        this.commonService.getNavbarFieldsData()
+      );
+      if (
+        matchingType12 &&
+        matchingType12['dbConfig']?.['collectionType'] == true &&
+        this.viewMapType != '' &&
+        (this.resourceId == 'addResource' ||
+          this.resourceId == 'addRecord' ||
+          this.resourceId == undefined)
+      ) {
+        data = { ...data, typeId: this.viewMapType };
+      }
       //this loader should only come in user mode
       //-----------remove loader here
       // if (!this.isMagicModeEnabled) {

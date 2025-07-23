@@ -223,6 +223,7 @@ export class ButtonComponent implements OnDestroy {
         }
 
         if (!isNotPresent(item?.cta)) {
+          // console.log('list view loading, cta called');
           this.commonService.callCta(item);
         }
         if (!this.insideForm) this.submitEmitter.emit();

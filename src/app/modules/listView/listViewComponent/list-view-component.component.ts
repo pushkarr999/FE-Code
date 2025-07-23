@@ -592,8 +592,9 @@ export class ListViewComponent implements OnInit {
 
     this.ctaSubscription = this.commonService
       .getCtaListener()
-      .pipe(debounceTime(300))
+      // .pipe(debounceTime(100)) //!WHY DO WE HAVE THIS DEBOUNCE? IT MESSES UP THE ADDRESOURCEMODAL OPENING TIME
       .subscribe((element: FieldInterface) => {
+        // console.log('list view loading, cta called');
         if (element.cta) {
           if (element.cta['click']?.type == 0) {
             this.ctaFunctionCaller(element);
@@ -879,13 +880,13 @@ export class ListViewComponent implements OnInit {
         }
       },
       (error) => {
-        console.log('!! error from read',error,data);
+        console.log('!! error from read', error, data);
         this.isListViewLoading = false;
         this.tableLoading = false;
         clearTimeout(this.timeoutId);
         this.viewApiSuccess = false;
-        console.log('Error in getting view map', error,data);
-        this.commonService.setNotFoundId(data.tabId)
+        console.log('Error in getting view map', error, data);
+        this.commonService.setNotFoundId(data.tabId);
 
         redirectToMainIfCollectionAbsent(error, this.route, this.snackBar);
       }
@@ -1930,7 +1931,7 @@ export class ListViewComponent implements OnInit {
         this.filterObj.search = '';
         obj.parameters.forEach((obj: any) => {
           if (obj.type == 'value') {
-            console.log("This is the value for search",obj)
+            console.log('This is the value for search', obj);
             this.filterObj.search += `${obj.key} regex '${obj.editableValue}' `;
           } else if (obj.type == 'operator') {
             this.filterObj.search += `${obj.key} `;

@@ -4607,19 +4607,19 @@ export class TableCardComponent {
                     true,
                     rowValue
                   );
-                  console.log(
-                    '$tablecard rowValue policy',
-                    structuredClone(this.gridstackPolicy),
-                    rowValue,
-                    aff
-                  );
+                  // console.log(
+                  //   '$tablecard rowValue policy',
+                  //   structuredClone(this.gridstackPolicy),
+                  //   rowValue,
+                  //   aff
+                  // );
                   tableField.fValue = tableField.fValue?.map((row: any) => {
-                    console.log(
-                      '$tablecard rowValue ',
-                      rowValue,
-                      row.idx,
-                      rowValue.idx
-                    );
+                    // console.log(
+                    //   '$tablecard rowValue ',
+                    //   rowValue,
+                    //   row.idx,
+                    //   rowValue.idx
+                    // );
 
                     if (
                       (row.idx !== undefined &&

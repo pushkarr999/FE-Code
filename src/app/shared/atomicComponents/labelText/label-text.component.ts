@@ -28,7 +28,7 @@ export class LabelTextComponent implements OnInit, OnDestroy {
   headerTooltipText: string | undefined;
   constructor(
     private snackBar: MatSnackBar,
-    private commonService: CommonService,
+    private commonService: CommonService
   ) {}
   @Input() item!: FieldInterface;
   @Input() isUiView!: boolean;
@@ -92,7 +92,7 @@ export class LabelTextComponent implements OnInit, OnDestroy {
       this.tableCardAffectedChangesSubscription = this.commonService
         .getTableCardAffectedChanges()
         .subscribe((table: FieldInterface) => {
-          console.log('$tablecard affected changes in label text', table,structuredClone(table?.fValue?.[0]?.$affected?.[0]?.key))
+          // console.log('$tablecard affected changes in label text', table,structuredClone(table?.fValue?.[0]?.$affected?.[0]?.key))
           if (table._id == this.tableId) {
             table.fValue.forEach((row: any) => {
               if (
@@ -230,8 +230,8 @@ export class LabelTextComponent implements OnInit, OnDestroy {
         this.headerTooltipText = this.item.fValue
           ? this.item.fValue
           : this.item.name
-            ? this.item.name
-            : '';
+          ? this.item.name
+          : '';
       } else {
         this.tooltipText = undefined;
         this.headerTooltipText = undefined;
