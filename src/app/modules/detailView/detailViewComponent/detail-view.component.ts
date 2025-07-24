@@ -3130,8 +3130,6 @@ export class DetailViewComponent implements OnInit, OnDestroy {
 
           //giving error in case of magic mode change viewMap
           if (this.collectionId) {
-            this.isLoading=true
-            this.isBodyLoading=true
             this.getViewMap(data.id, false, true);
           }
         }

@@ -1120,19 +1120,20 @@ export class TableComponent implements OnChanges, AfterViewInit {
           if (isNotPresent(data.data)) return;
           const newData = data.data[`${this.element.key}`];
           if (isNotPresent(newData)) return;
-          console.log(
-            'aoo table read data table ',
-            aooTableReadData,
-            this.dataSource.data.length,
-            this.viewMap?.lmt,
-            matchAoo,
-            newData.some(
-              (newItem: any) =>
-                !Object.values(matchAoo as Record<string, any>)[0].includes(
-                  newItem.idx
-                )
-            )
-          );
+          // console.log(
+          //   'aoo table read data table ',
+          //   aooTableReadData,
+          //   data,
+          //   this.dataSource.data.length,
+          //   this.viewMap?.lmt,
+          //   matchAoo,
+          //   newData.some(
+          //     (newItem: any) =>
+          //       !Object.values(matchAoo as Record<string, any>)[0].includes(
+          //         newItem.idx
+          //       )
+          //   )
+          // );
           newData.forEach((newItem: any) => {
             const matchIndex = this.dataSource.data.findIndex(
               (item) => item.idx === newItem.idx
@@ -1140,7 +1141,9 @@ export class TableComponent implements OnChanges, AfterViewInit {
 
             if (matchIndex !== -1) {
               // If a match is found, update the existing item
+
               this.dataSource.data[matchIndex] = {
+                ...this.dataSource.data[matchIndex],
                 ...newItem,
                 check: this.dataSource.data[matchIndex].check,
               };

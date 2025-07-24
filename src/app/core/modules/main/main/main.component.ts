@@ -1002,7 +1002,7 @@ export class MainComponent {
       window.location.hostname == 'localhost' ||
       window.location.hostname.includes('192.168.')
     ) {
-      socketUrl = 'https://uatapp.eazyiot.in/';
+      socketUrl = 'https://app.eazyiot.in/';
       // socketUrl = 'http://192.168.1.131:3009/';
       // socketUrl='https://app.eazyiot.in/';
     }
